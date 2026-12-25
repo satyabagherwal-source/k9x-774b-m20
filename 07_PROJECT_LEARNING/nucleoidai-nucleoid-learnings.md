@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source**: github ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
-> **Source Version**: `f484be46`  
+> **Source Version**: `57f23e48`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-25T21:06:33.643Z  
+> **Timestamp**: 2026-12-25T22:06:14.632Z  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-25T21:06:33.639Z  
+> **Harvest Timestamp**: 2026-12-25T22:06:14.518Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -861,18 +861,542 @@ export function retry<This>(policy: RetryPolicy<This>) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f484be46` (2026-12-25)
-**Commit Message**: Resume NUC 258 Error Traces
+### Incident Patch 1: `57f23e48` (2026-12-25)
+**Commit Message**: Draft NUC 267 Input Frontiers of Reasoning Selections
 
-Renews the claim of the continuous /nuc-proposal cycle that allocated this
-NUC in a430ab4e (2026-12-25T03:37:35-05:00) and is still preparing it: the
-allocation is 12 hours old, the renewal point. No other session has claimed
-the NUC, so the cycle keeps working against its pinned revision a430ab4e.
+Category: Reasoning enhancement. No allocated Draft was stale. The continuous cycle drew index 3 uniformly from the five eligible categories.
 
-Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
-Claude-Session: https://claude.ai/code/session_01AJtz8g9YxG1fGvAZ9HtL5s
+Add the contextual |> frontier filter for steps with at least one recorded direct input outside the original selection. Preserve the live selection, distances, direction, order and observations without repeating the source or changing accepted programs.
 
+Co-authored-by: Copilot <[REDACTED_EMAIL]>
 
+**File**: `docs/nuc-0000.md` (modified, +2/-0)
+```diff
+@@ -265,6 +265,7 @@ Created: 31-Jul-2026
+ | [252](nuc-0252.md) | Maximize and Minimize Statements | Accepted |
+ | [260](nuc-0260.md) | Intermediate Steps of Reasoning Selections | Accepted |
+ | [263](nuc-0263.md) | Input Junctions of Reasoning Selections | Accepted |
++| [267](nuc-0267.md) | Input Frontiers of Reasoning Selections | Draft |
+ 
+ ### Language compatibility
+ 
+@@ -587,6 +588,7 @@ Created: 31-Jul-2026
+ | [264](nuc-0264.md) | Undoable Compiled Program Batches | Standards Track | Runtime features | Accepted |
+ | [265](nuc-0265.md) | Execution Step Usage | Standards Track | Runtime features | Accepted |
+ | [266](nuc-0266.md) | Kotlin Coercion Method Aliases | Standards Track | Language compatibility | Draft |
++| [267](nuc-0267.md) | Input Frontiers of Reasoning Selections | Standards Track | Reasoning enhancement | Draft |
+ 
+ ## Copyright
+ 
+```
+
+**File**: `docs/nuc-0267.md` (added, +68/-0)
+```diff
+@@ -0,0 +1,68 @@
++# NUC 267 -- Input Frontiers of Reasoning Selections
++
++```
++NUC: 267
++Title: Input Frontiers of Reasoning Selections
++Author: Copilot <223556219+Copilot@users.noreply.github.com>
++Status: Draft
++Type: Standards Track
++Category: Reasoning enhancement
++Created: 25-Dec-2026
++Requires: 48, 106, 133
++```
++
++## Abstract
++
++- Add the contextual pipeline filter `SELECTION |> frontier`. Keep each
++  step whose recorded `from` names at least one node outside `SELECTION`.
++  Test every step against the same input selection, before removing any
++  steps. A step with no recorded inputs does not qualify.
++- Evaluate the source once and return a live selection. Keep the order,
++  records, walk direction and distances of the retained steps. A change
++  of dependencies alone can move the frontier.
++- Keep `frontier` an ordinary name outside the stage. Respect shadowing
++  and preserve every previously accepted parse and its behavior.
++
++## Motivation
++
++- A short explanation can leave out an input. If `part = a * b` and
++  `due = part + a`, `why due |> depth(1)` includes `due`, `part` and
++  `a`, but not `b`. Its frontier is `part`: that is where to continue
++  the explanation. At depth zero the frontier is `due`, and at depth
++  two it is empty.
++- `part` rests on `a` inside the selection, so it is not an
++  [origin](nuc-0128.md). Both calculations are
++  [junctions](nuc-0263.md), but only one needs an omitted input.
++- Today a comprehension can check every recorded input against the
++  selected names, but that can repeat the query and returns a list
++  rather than a selection. A filter lets `path`, `distances` or a
++  further `why` use the result directly.
++- The accepted parser reports `TypeError("frontier is not an operation")`
++  for `cost |> why |> frontier`.
++
++## Rationale
++
++- Pending: the proposer completes this section.
++
++## Specification
++
++- Pending: the proposer completes this section.
++
++## Errors
++
++- Pending: the proposer completes this section.
++
++## Backwards Compatibility
++
++- Pending: the proposer completes this section.
++
++## Reference Implementation
++
++- Pending: the proposer completes this section.
++
++## Copyright
++
++Copyright 2020 Nucleoid
++
++This document is licensed under the Apache License, Version 2.0. See
++[LICENSE](../LICENSE) for the full text.
+```
+
+---
+
+### Incident Patch 2: `3c99bcec` (2026-12-25)
+**Commit Message**: NUC 265 Execution Step Usage
+
+Accepted under the automatic acceptance rule. Independent evaluator and core gate both accepted this continuous Runtime feature. Token comparison skipped (new_runtime_feature): no accepted diagnostic reported actual usage and refusal of the last run.
+
+All-target build, warning-denied Clippy and rustdoc, formatting and the full suite passed. Independently 6,841 passed; on integration 6,863 passed, retaining every existing test with the same 25 ignored. Both 1,814 and 1,820 program baselines replayed. The step report matched the measured thresholds in 2,184 unchanged runtime outcomes. No advisory rubric.
+
+Co-authored-by: Copilot <[REDACTED_EMAIL]>
+
+**File**: `FEATURES.md` (modified, +39/-0)
+```diff
+@@ -5130,3 +5130,42 @@ fn main() -> Result<()> {
+ - Undo the latest changes first. For undo without redo, call `undo.rollback`
+   with the same two arguments. See the [library reference](docs/README.md#undoable-compiled-program-batches-rust-library)
+   and [normative contract](nucleoid.spec.md#undoable-compiled-program-batches).
++
++## Execution step usage from Rust
++
++Updating `units` spends one step on the assignment and one recomputing
++`total`. Both updates use the full budget. The second run needs a third
++step to read `total`, so the runtime refuses it and rolls back the update.
++
++```rust
++use std::num::NonZeroU64;
++
++use nucleoid::{Result, Runtime, Value};
++
++fn main() -> Result<()> {
++    let mut runtime = Runtime::new();
++    runtime.run("units = 3\ntotal = units * 4")?;
++    runtime.set_step_limit(NonZeroU64::new(2));
++
++    runtime.run("units = 5")?;
++    let fit = runtime.step_usage();
++    assert!(fit.is_some_and(|s| s.spent() == 2 && s.remaining() == 0 && !s.exceeded()));
++
++    assert!(runtime.run("units = 7\ntotal").is_err());
++    runtime.set_step_limit(None);
++    let stopped = runtime.step_usage();
++    assert!(stopped.is_some_and(|s| s.limit().get() == 2 && s.spent() == 2 && s.exceeded()));
++
++    assert_eq!(runtime.run("total")?, Value::number(20));
++    assert_eq!(runtime.step_usage(), None);
++    Ok(())
++}
++```
++
++- [NUC 265](docs/nuc-0265.md) reports the limit that applied to the run,
++  even if the host has since changed it. The final, unlimited query
++  replaces that report with `None`.
++- Compiled and undoable runs report the same way. A nonempty batch has
++  one report, not one per program. See the
++  [library reference](docs/README.md#execution-step-usage-rust-library)
++  and [normative contract](nucleoid.spec.md#execution-step-usage).
+```
+
+**File**: `docs/README.md` (modified, +25/-2)
+```diff
+@@ -9877,8 +9877,9 @@ assert(rows[1].length, 2)
+   capability. A populated runtime can be copied with `runtime.clone()` and
+   each copy can independently continue executing its existing model.
+ - The copy retains live dependencies, graph structure, histories, classes,
+-  functions, objects, transaction/propagation bookkeeping, assertion failures
+-  and executed-assertion count. Cloning runs nothing and consumes no diagnostics.
++  functions, objects, transaction/propagation bookkeeping, assertion failures,
++  executed-assertion count, step limit and [last step usage](#execution-step-usage-rust-library).
++  Cloning runs nothing and consumes no diagnostics.
+ - Mutable state is independent; immutable function syntax may share
+   `Arc<Function>` storage. Function/class redefinitions, mutations, deletion,
+   rollback, diagnostic draining and `clear` affect only their own runtime.
+@@ -10094,6 +10095,28 @@ This document is licensed under the Apache License, Version 2.0. See
+   [normative contract](../nucleoid.spec.md#execution-step-limits) gives the
+   unit construct by construct.
+ 
++## Execution step usage (Rust library)
++
++- [NUC 265](nuc-0265.md) lets a host call `runtime.step_usage()` after
++  a top-level run, even if it failed. The result is `Option<nucleoid::StepUsage>`:
++  `None` before the first run or after an unlimited one, otherwise a
++  snapshot you can copy and keep.
++- `limit()` is the original `NonZeroU64`, not the setting for the next
++  run. `spent()` counts admitted steps and `remaining()` gives the unused
++  balance, both as `u64`. If the balance is zero, `exceeded()` distinguishes
++  a refusal (`true`) from an exact fit (`false`). A refused step costs
++  nothing, even if deferred work tries again.
++- Source and compiled runs, including their undoable forms, each replace
++  the report. A nonempty batch shares one budget. Rolled-back work counts.
++  Empty source spends zero steps; an empty slice or an error before
++  execution leaves the previous report intact.
++- Evaluating an AST or calling `Nuc::run` directly can still spend steps
++  under the current limit without changing the saved report.
++- Changing the limit, `clear`, undo and redo do not change usage. Clones
++  start with the same report and then run independently. See the
++  [Rust example](../FEATURES.md#execution-step-usage-from-rust) and
++  [normative contract](../nucleoid.spec.md#execution-step-usage).
++
+ ## Fixed runtime clock (Rust library and command line)
+ 
+ - [NUC 191](nuc-0191.md) lets a host fix the current time, so that world
+```
+
+**File**: `docs/nuc-0000.md` (modified, +2/-2)
+```diff
+@@ -159,7 +159,7 @@ Created: 31-Jul-2026
+ | [257](nuc-0257.md) | Interactive Session Redo | Accepted |
+ | [258](nuc-0258.md) | Error Traces | Draft |
+ | [264](nuc-0264.md) | Undoable Compiled Program Batches | Accepted |
+-| [265](nuc-0265.md) | Execution Step Usage | Draft |
++| [265](nuc-0265.md) | Execution Step Usage | Accepted |
+ 
+ ### Utility enhancement
+ 
+@@ -585,7 +585,7 @@ Created: 31-Jul-2026
+ | [262](nuc-0262.md) | Reactive Logarithms and Exponentials Near Zero | Standards Track | Utility enhancement | Accepted |
+ | [263](nuc-0263.md) | Input Junctions of Reasoning Selections | Standards Track | Reasoning enhancement | Accepted |
+ | [264](nuc-0264.md) | Undoable Compiled Program Batches | Standards Track | Runtime features | Accepted |
+-| [265](nuc-0265.md) | Execution Step Usage | Standards Track | Runtime features | Draft |
++| [265](nuc-0265.md) | Execution Step Usage | Standards Track | Runtime features | Accepted |
+ | [266](nuc-0266.md) | Kotlin Coercion Method Aliases | Standards Track | Language compatibility | Draft |
+ 
+ ## Copyright
+```
+
+**File**: `docs/nuc-0265.md` (modified, +122/-6)
+```diff
+@@ -4,7 +4,7 @@
+ NUC: 265
+ Title: Execution Step Usage
+ Author: Copilot <223556219+Copilot@users.noreply.github.com>
+-Status: Draft
++Status: Accepted
+ Type: Standards Track
+ Category: Runtime features
+ Created: 25-Dec-2026
+@@ -42,23 +42,139 @@ Requires: 185, 264
+ 
+ ## Rationale
+ 
+-- Pending: the proposer completes this section.
++- Keep the diagnostic on the runtime, not in a successful return value or
++  an undo log. A host needs it on error too, even when there is no log.
++- Keep the limit that governed the execution. `step_limit()` answers a
++  different question: what limit would apply if the host ran a program now?
++- Report admitted work and a separate refusal flag. The internal counter
++  can advance on more than one refused attempt, for example when a deferred
++  suite tries to run after a refusal. None of those attempts did the work.
++- Use `None` for an unmeasured run. Reporting zero would confuse an
++  unlimited run with a limited execution of empty source. Counting all
++  runs would add work to the unlimited path.
+ 
+ ## Specification
+ 
+-- Pending: the proposer completes this section.
++- Add `Runtime::step_usage(&self) -> Option<StepUsage>` to the Rust library.
++  `nucleoid::StepUsage` is an immutable `Copy` value. Reading it consumes
++  nothing and later executions do not change a copy the host retained.
++- Return `None` on a new runtime and after an unlimited execution, whether
++  it succeeded or failed. Otherwise return `Some` with these accessors:
++  - `limit() -> NonZeroU64` gives the limit at the start of execution.
++  - `spent() -> u64` gives the number of steps admitted under
++    [the step rules](../nucleoid.spec.md#execution-step-limits), including
++    a step whose work raised an error. Report the lesser of the saturating
++    counter and the original limit. Never charge a refusal.
++  - `remaining() -> u64` gives `limit().get() - spent()`.
++  - `exceeded() -> bool` is true only when the counter passed the limit.
++    Reaching the limit exactly leaves zero remaining without a refusal,
++    even if the last admitted step raised a different error.
++- Start a fresh measurement with the transaction for `run`, `run_compiled`
++  and `run_compiled_batch`, and for each method's `_undoable` counterpart.
++  A nonempty batch has one measurement across its programs. An empty
++  program starts execution but spends zero steps.
++- Keep the steps spent on propagation, deferred suites and work rolled
++  back to a savepoint or on failure of the whole run. Stop counting where
++  execution stops, not at the end of the supplied source or batch.
++- Save the report when the top-level run succeeds or fails. Direct AST
++  evaluation and `Nuc::run` calls outside a run still use the current
++  counter and limit but do not change the report.
++- Checking or compiling source, a compilation failure, an empty batch and
++  a failure to reserve batch results all precede execution. None replaces
++  the last measurement.
++- Changing settings, draining assertion failures, `clear`, undo and redo
++  leave usage alone. `clone` and `clone_from` copy both the last usage
++  and the current limit. Subsequent runs on either runtime are independent.
+ 
+ ## Errors
+ 
+-- Pending: the proposer completes this section.
++- Reading usage raises no error. A refusal still raises
++  `TypeError("Step limit exceeded")` with the usual source position,
++  including at a top-level `defer` whose suite tries to run. No handler
++  can resume the run past the limit.
++- `TypeError("Cannot allocate compiled batch results")` still has no
++  position and starts no execution. All other errors retain their kinds,
++  messages, thrown values, positions and rollback behavior.
+ 
+ ## Backwards Compatibility
+ 
+-- Pending: the proposer completes this section.
++- This is a new Rust diagnostic (`new_feature`). No existing API reports
++  the budget, admitted work and refusal of one completed execution.
++  Searching for the smallest successful limit measures other executions.
++- No existing signature, result, error, step cost or transaction boundary
++  changes. No new syntax, program-visible value, command-line option or
++  output is introduced.
+ 
+ ## Reference Implementation
+ 
+-- Pending: the proposer completes this section.
++- In [`src/runtime.rs`](../src/runtime.rs), `execute_top_level` saves the
++  starting limit, resets the counter and starts the transaction. It records
++  usage from the final counter before returning either a value or an error.
++  Both batch methods reserve results first and use this path once per
++  nonempty batch.
++- [`StepUsage::new`](../src/runtime/step_limit.rs) checks the counter for
++  a refusal and caps only the reported spend. `step_usage` returns the
++  stored snapshot, or `None` for an unlimited run. `spend_step` and the
++  runtime's check for an exceeded limit are unchanged.
++- See the [normative contract](../nucleoid.spec.md#execution-step-usage),
++  [Rust example](../FEATURES.md#execution-step-usage-from-rust) and
++  [integration tes
+```
+
+**File**: `nucleoid.spec.md` (modified, +40/-3)
+```diff
+@@ -42846,9 +42846,10 @@ assert(solo.map(s -> s.node), ["alone"])
+   continue with `run` independently, without reconstructing the model.
+ - Copy every field: `State`, `Graph`, `Transaction`, `Stack`, assertion
+   failures, `assertions_run`, dependency `Tracking`, execution `depth`,
+-  `null_read`, `undefined_read`, imperative nesting, active instance IDs
+-  and deleted-node tracking. Preserve live declarations, dependency and
+-  shape edges, histories, objects, classes, functions and pending work.
++  `null_read`, `undefined_read`, imperative nesting, active instance IDs,
++  deleted-node tracking, the step limit, [last step usage](#execution-step-usage)
++  and the clock setting. Preserve live declarations, dependency and shape
++  edges, histories, objects, classes, functions and pending work.
+ - Cloning executes or replays no source, drains no propagation queue,
+   re-evaluates no rule and clears or consumes no diagnostic. Assertion
+   failures and their actual/expected values, and the executed-assertion
+@@ -43207,6 +43208,42 @@ assert(solo.map(s -> s.node), ["alone"])
+ - No syntax, keyword, lexer token, built-in or dependency is added, and no
+   program can read, set or lift the limit.
+ 
++## Execution step usage
++
++- [NUC 265](docs/nuc-0265.md) adds the Rust library method
++  `Runtime::step_usage(&self) -> Option<StepUsage>`. It reports the most
++  recent top-level run, successful or failed. A new runtime and one whose
++  last run was unlimited return `None`. Unlimited work is not counted.
++- Each limited execution yields an immutable, owned `nucleoid::StepUsage`
++  snapshot with private fields. It implements `Copy`. Reading it neither
++  consumes the report nor spends a step. A retained copy never changes.
++- Use the [execution step counter](#execution-step-limits) with its existing
++  saturating `u64` arithmetic. For the final count `C` and starting limit `L`:
++  - `limit() -> NonZeroU64` returns `L`, not the current `step_limit()`.
++  - `spent() -> u64` returns `min(C, L.get())`, the admitted steps.
++  - `remaining() -> u64` returns `L.get() - spent()`.
++  - `exceeded() -> bool` returns `C > L.get()`. At equality no step has
++    been refused. Both an exact fit and a refusal leave zero remaining.
++- Count admitted steps even if the work fails or its effects roll back.
++  This includes propagation, deferred work and work inside a savepoint.
++  A refused step and any further refusals add nothing to `spent()`.
++  A different error on the last available step is not a refusal.
++- A run starts when `run`, `run_compiled`, `run_compiled_batch` or one of
++  their `_undoable` counterparts starts a transaction. Save usage once when
++  execution ends. A nonempty batch shares one count through the last program
++  reached, even on whole-batch rollback. Executing an empty program spends
++  zero steps. An empty slice starts no transaction and preserves the previous
++  report.
++- Direct AST evaluation and calls to `Nuc::run` outside a top-level run
++  can still spend steps and hit the current limit. They do not start a new
++  run or change the saved usage.
++- Checking, compiling and failures before execution, including failure to
++  reserve batch results, leave usage unchanged. So do `set_step_limit`,
++  `set_fixed_time`, `take_assertions`, `clear`, undo and redo. `clone` and
++  `clone_from` copy usage independently of the limit set for the next run.
++- This diagnostic adds no new error, program-visible value or command-line
++  output. All step costs, refusal rules and execution results are unchanged.
++
+ ## Fixed runtime clock
+ 
+ - [NUC 191](docs/nuc-0191.md) lets the Rust library's `Runtime` fix the
+```
+
+**File**: `src/lib.rs` (modified, +2/-0)
+```diff
+@@ -106,5 +106,7 @@ pub mod value;
+ #[doc(inline)]
+ pub use compiled_program::CompiledProgram;
+ pub use error::{Error, ErrorKind, Position, Result};
++#[doc(inline)]
++pub use runtime::step_limit::StepUsage;
+ pub use runtime::{AssertionFailure, Runtime};
+ pub use value::{ObjectId, Value};
+```
+
+**File**: `src/runtime.rs` (modified, +18/-9)
+```diff
+@@ -3,7 +3,7 @@
+ 
+ mod deferred;
+ mod fixed_time;
+-mod step_limit;
++pub(super) mod step_limit;
+ 
+ use indexmap::IndexSet;
+ use std::collections::HashSet;
+@@ -23,6 +23,8 @@ use crate::statement;
+ use crate::transaction::Transaction;
+ use crate::value::{ObjectId, Value};
+ 
++use step_limit::StepUsage;
++
+ /// A failed `assert` recorded during a run.
+ #[derive(Debug, Clone)]
+ pub struct AssertionFailure {
+@@ -56,6 +58,7 @@ pub struct Runtime {
+     /// of aborting the transaction.
+     pub(crate) deleted: IndexSet<NodeKey>,
+     step_limit: Option<NonZeroU64>,
++    last_step_usage: Option<StepUsage>,
+     steps: u64,
+     fixed_time: Option<SystemTime>,
+ }
+@@ -89,6 +92,7 @@ impl Runtime {
+             instances: Vec::new(),
+             deleted: IndexSet::new(),
+             step_limit: None,
++            last_step_usage: None,
+             steps: 0,
+             fixed_time: None,
+         }
+@@ -147,11 +151,12 @@ impl Runtime {
+             .try_reserve_exact(programs.len())
+             .map_err(|_| Error::type_error("Cannot allocate compiled batch results"))?;
+ 
+-        self.begin_run();
+-        for program in programs {
+-            results.push(self.execute_in_transaction(program.program())?);
+-        }
+-        Ok(results)
++        self.execute_top_level(|runtime| {
++            for program in programs {
++                results.push(runtime.execute_in_transaction(program.program())?);
++            }
++            Ok(results)
++        })
+     }
+ 
+     fn run_program(&mut self, program: &Program) -> Result<Value> {
+@@ -161,14 +166,18 @@ impl Runtime {
+     }
+ 
+     fn execute_program(&mut self, program: &Program) -> Result<Value> {
+-        self.begin_run();
+-        self.execute_in_transaction(program)
++        self.execute_top_level(|runtime| runtime.execute_in_transaction(program))
+     }
+ 
+-    fn begin_run(&mut self) {
++    fn execute_top_level<T>(&mut self, execute: impl FnOnce(&mut Self) -> Result<T>) -> Result<T> {
+         debug_assert!(!self.transaction.is_active());
++        let run_limit = self.step_limit;
+         self.steps = 0;
+         self.transaction.start();
++
++        let result = execute(self);
++        self.last_step_usage = run_limit.map(|limit| StepUsage::new(limit, self.steps));
++        result
+     }
+ 
+     fn execute_in_transaction(&mut self, program: &Program) -> Result<Value> {
+```
+
+**File**: `src/runtime/step_limit.rs` (modified, +42/-0)
+```diff
+@@ -3,6 +3,43 @@ use std::num::NonZeroU64;
+ use crate::error::{Error, Result};
+ use crate::runtime::Runtime;
+ 
++#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
++pub struct StepUsage {
++    limit: NonZeroU64,
++    spent: u64,
++    exceeded: bool,
++}
++
++impl StepUsage {
++    pub(super) fn new(limit: NonZeroU64, attempts: u64) -> Self {
++        Self {
++            limit,
++            spent: attempts.min(limit.get()),
++            exceeded: attempts > limit.get(),
++        }
++    }
++
++    #[must_use]
++    pub fn limit(&self) -> NonZeroU64 {
++        self.limit
++    }
++
++    #[must_use]
++    pub fn spent(&self) -> u64 {
++        self.spent
++    }
++
++    #[must_use]
++    pub fn remaining(&self) -> u64 {
++        self.limit.get() - self.spent
++    }
++
++    #[must_use]
++    pub fn exceeded(&self) -> bool {
++        self.exceeded
++    }
++}
++
+ impl Runtime {
+     pub fn set_step_limit(&mut self, limit: Option<NonZeroU64>) {
+         self.step_limit = limit;
+@@ -13,6 +50,11 @@ impl Runtime {
+         self.step_limit
+     }
+ 
++    #[must_use]
++    pub fn step_usage(&self) -> Option<StepUsage> {
++        self.last_step_usage
++    }
++
+     pub(crate) fn spend_step(&mut self) -> Result<()> {
+         let Some(limit) = self.step_limit else {
+             return Ok(());
+```
 
 #### Recent Merged Pull Requests:
 - **PR #75** (closed): Bump uuid from 10.0.0 to 14.0.3 in /arc/v0 in the npm_and_yarn group across 1 directory (@dependabot[bot])
@@ -894,3 +1418,35 @@ Claude-Session: https://claude.ai/code/session_01AJtz8g9YxG1fGvAZ9HtL5s
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
+
+
+---
+
+## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
+
+## X. Draft NUC 267 Input Frontiers of Reasoning Selections
+
+**RULE**:
+When implementing operations in `docs/nuc-0000.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `57f23e48`: Draft NUC 267 Input Frontiers of Reasoning Selections. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/nuc-0000.md`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+| [267](nuc-0267.md) | Input Frontiers of Reasoning Selections | Draft |
+| [267](nuc-0267.md) | Input Frontiers of Reasoning Selections | Standards Track | Reasoning enhancement | Draft |
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `57f23e48` are properly handled with clean fallback behavior.

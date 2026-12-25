@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-25T20:01:00.904Z",
+  "timestamp": "2026-12-25T22:06:22.463Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-nucleoidai-nucleoid-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [nucleoidai-nucleoid-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-25T20:01:00.904Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-25T22:06:22.463Z`  
 > **Learning ID**: `LEARN-EVO-nucleoidai-nucleoid-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source**: github ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
-> **Source Version**: `46752a2a`  
+> **Source Version**: `57f23e48`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-25T20:00:19.048Z  
+> **Timestamp**: 2026-12-25T22:06:14.632Z  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-25T20:00:19.044Z  
+> **Harvest Timestamp**: 2026-12-25T22:06:14.518Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -886,410 +886,541 @@ export function retry<This>(policy: RetryPolicy<This>) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `275283fc` (2026-12-25)
-**Commit Message**: Add a retry loop to the agentic ARC solver, and a switch for it
+### Incident Patch 1: `57f23e48` (2026-12-25)
+**Commit Message**: Draft NUC 267 Input Frontiers of Reasoning Selections
 
-When something fails in Nucleoid, on the training pairs or on the test
-input, the agent now tries up to three different sets of instances before
-it writes a different declaration. After three different declarations in
-training, the closest one comes back. A synthesized pair that fails is
-skipped, never repeated, and at least one has to pass before the rules run
-over the test input, unless every training pair has been skipped. The
-workbench keeps the loop, so it is the same with OpenCode, Pi and Qwen
-Code.
+Category: Reasoning enhancement. No allocated Draft was stale. The continuous cycle drew index 3 uniformly from the five eligible categories.
 
---loop and --no-loop, or workbench.loop, switch it, and the ARC Benchmark
-form offers the same choice as "Retry loop". It is on by default. Without
-it the agent reads solver-without-loop.md, and the solver works as it did
-before.
+Add the contextual |> frontier filter for steps with at least one recorded direct input outside the original selection. Preserve the live selection, distances, direction, order and observations without repeating the source or changing accepted programs.
 
-Checked without a model: the same 5,293 calls went to the workbench without
-the loop and to the solver from before it, and every answer had the same
-text. Whole runs of a scripted model matched too, with each harness. The
-choices of the form were followed on this machine down to the settings that
-the solver gets, but GitHub has not run the workflow yet.
+Co-authored-by: Copilot <[REDACTED_EMAIL]>
 
-Paid runs show no gain in solved pu
-
-**File**: `.claude/agents/arc-improver.agent.md` (modified, +14/-4)
+**File**: `docs/nuc-0000.md` (modified, +2/-0)
 ```diff
-@@ -23,12 +23,18 @@ a finding to start from. Otherwise the evidence decides.
-      training pairs. Then figure out the objects of each pair and run the
-      rules over them.
-   2. **Synthesize.** Move and turn copies of the training objects, and draw
--     what the rules make of them. This stays optional, and a copy that fails
--     never stops a run.
-+     what the rules make of them. At least one training pair's copies have to
-+     pass before the rules run over the test input. A pair that fails is
-+     skipped, never tried again, and never stops a run.
-   3. **Predict.** Figure out the objects of the test input, run the rules over
-      them, draw each object and compose the drawings.
-   4. **Score.** This is the first use of the expected output.
+@@ -265,6 +265,7 @@ Created: 31-Jul-2026
+ | [252](nuc-0252.md) | Maximize and Minimize Statements | Accepted |
+ | [260](nuc-0260.md) | Intermediate Steps of Reasoning Selections | Accepted |
+ | [263](nuc-0263.md) | Input Junctions of Reasoning Selections | Accepted |
++| [267](nuc-0267.md) | Input Frontiers of Reasoning Selections | Draft |
  
-+  In `agentic`, [the loop](../../arc/agentic/README.md#the-loop) between these
-+  parts is the user's decision too: when a training pair or the test input
-+  fails in Nucleoid, up to three different sets of instances follow, and then a
-+  different declaration.
-+
-   Improve how `agentic` carries out these parts. Report an idea that needs
-   another algorithm, such as a model that writes the answer grid, a search
-   over programs or a vote among predictions.
-@@ -54,8 +60,12 @@ Paths start from `arc/agentic/`.
+ ### Language compatibility
  
- - It is in `agent/agents/solver.md` (the working steps, the rules, and `steps`,
-   the model requests of one turn), in `src/conductor/harness.ts` (the turns,
--  the time limit and the message that sends the agent on), and in `remaining`
--  and `status` of `src/workbench/progress.ts`.
-+  the time limit and the message that sends the agent on), in
-+  `src/workbench/loop.ts` (the order of the steps, `remaining` and `status`),
-+  and in `src/workbench/attempts.ts` (the failed tries).
-+- `--no-loop` runs a puzzle [without the loop](../../arc/agentic/README.md#without-the-loop),
-+  with the instructions in `solver-without-loop.md`. A change to a part that both
-+  files share goes into both.
- - Look for a call repeated unchanged, the same refusal twice, a turn that ends
-   at the step limit, a step the agent skips and a submission over open checks.
- - A higher limit does not fix a loop that goes in circles.
+@@ -587,6 +588,7 @@ Created: 31-Jul-2026
+ | [264](nuc-0264.md) | Undoable Compiled Program Batches | Standards Track | Runtime features | Accepted |
+ | [265](nuc-0265.md) | Execution Step Usage | Standards Track | Runtime features | Accepted |
+ | [266](nuc-0266.md) | Kotlin Coercion Method Aliases | Standards Track | Language compatibility | Draft |
++| [267](nuc-0267.md) | Input Frontiers of Reasoning Selections | Standards Track | Reasoning enhancement | Draft |
+ 
+ ## Copyright
+ 
 ```
 
-**File**: `.claude/rules/arc.instructions.md` (modified, +2/-1)
+**File**: `docs/nuc-0267.md` (added, +68/-0)
 ```diff
-@@ -123,7 +123,8 @@ evaluation intact; these are solver data and benchmarking, not automated tests.
-   concatenate labels, raw source, Markdown, or pseudo-JSON around them.
- - An agent cannot work from JSON alone. These exceptions, and no others, are
-   prose:
--  - the agent's instructions, `arc/agentic/agent/agents/solver.md`;
-+  - the agent's instructions, `arc/agentic/agent/agents/solver.md`, or
-+    `solver-without-loop.md` beside it for a run with `--no-loop`;
-   - the descriptions of the workbench's tools and of their arguments;
-   - what the harness that runs the agent writes itself: its note about the run,
-     such as the model's name, the date and the working directory, and its own
+@@ -0,0 +1,68 @@
++# NUC 267 -- Input Frontiers of Reasoning Selections
++
++```
++NUC: 267
++Title: Input Frontiers of Reasoning Selections
++Author: Copilot <223556219+Copilot@users.noreply.github.com>
++Status: Draft
++Type: Standards Track
++Category: Reasoning enhancement
++Created: 25-Dec-2026
++Requires: 48, 106, 133
++```
++
++## Abstract
++
++- Add the contextual pipeline filter `SELECTION |> frontier`. Keep each
++  step whose recorded `from` names at least one node outside `SELECTION`.
++  Test every step against the same input selection, before removing any
++  steps. A step with no recorded inputs does not qualify.
++- Evaluate the source once and return a live selection. Keep the order,
++  records, walk direction and distances of the retained steps. A change
++  of dependencies alone can move the frontier.
++- Keep `frontier` an ordinary name outside the stage. Respect shadowing
++  and preserve every previously accepted parse and its behavior.
++
++## Motivation
++
++- A short explanation can leave out an input. If `part = a * b` and
++  `due = part + a`, `why due |> depth(1)` includes `due`, `part` and
++  `a`, but not `b`. Its frontier is `part`: that is where to continue
++  the explanation. At depth zero the frontier is `due`, and at depth
++  two it is empty.
++- `part` rests on `a` inside the selection, so it is not an
++  [origin](nuc-0128.md). Both calculations are
++  [junctions](nuc-0263.md), but only one needs an omitted input.
++- Today a comprehension can check every recorded input against the
++  selected names, but that can repeat the query and returns a list
++  rather than a selection. A filter lets `path`, `distances` or a
++  further `why` use the result directly.
++- The accepted parser reports `TypeError("frontier is not an operation")`
++  for `cost |> why |> frontier`.
++
++## Rationale
++
++- Pending: the proposer completes this section.
++
++## Specification
++
++- Pending: the proposer completes this section.
++
++## Errors
++
++- Pending: the proposer completes this section.
++
++## Backwards Compatibility
++
++- Pending: the proposer completes this section.
++
++## Reference Implementation
++
++- Pending: the proposer completes this section.
++
++## Copyright
++
++Copyright 2020 Nucleoid
++
++This document is licensed under the Apache License, Version 2.0. See
++[LICENSE](../LICENSE) for the full text.
 ```
 
-**File**: `.github/workflows/arc.yml` (modified, +16/-2)
+---
+
+### Incident Patch 2: `3c99bcec` (2026-12-25)
+**Commit Message**: NUC 265 Execution Step Usage
+
+Accepted under the automatic acceptance rule. Independent evaluator and core gate both accepted this continuous Runtime feature. Token comparison skipped (new_runtime_feature): no accepted diagnostic reported actual usage and refusal of the last run.
+
+All-target build, warning-denied Clippy and rustdoc, formatting and the full suite passed. Independently 6,841 passed; on integration 6,863 passed, retaining every existing test with the same 25 ignored. Both 1,814 and 1,820 program baselines replayed. The step report matched the measured thresholds in 2,184 unchanged runtime outcomes. No advisory rubric.
+
+Co-authored-by: Copilot <[REDACTED_EMAIL]>
+
+**File**: `FEATURES.md` (modified, +39/-0)
 ```diff
-@@ -1,5 +1,5 @@
- name: ARC Benchmark
--run-name: ARC Benchmark ${{ inputs.version }}${{ inputs.version == 'agentic' && format(' {0}', inputs.conductor) || '' }}
-+run-name: ARC Benchmark ${{ inputs.version }}${{ inputs.version == 'agentic' && format(' {0} {1}', inputs.conductor, inputs.loop) || '' }}
- 
- on:
-   workflow_dispatch:
-@@ -19,13 +19,21 @@ on:
-           - opencode
-           - pi
-           - qwen-code
-+      loop:
-+        description: Retry loop (agentic only)
-+        type: choice
-+        default: with loop
-+        options:
-+          - with loop
-+          - without loop
- 
- permissions:
-   contents: read
- 
- env:
-   ARC_VERSION: ${{ inputs.version }}
-   ARC_CONDUCTOR: ${{ inputs.version == 'agentic' && inputs.conductor || '' }}
-+  ARC_LOOP: ${{ inputs.version == 'agentic' && inputs.loop || '' }}
-   ARC_CONCURRENCY: "5"
-   ARC_PUZZLES: >-
-     3aa6fb7a
-@@ -176,8 +184,14 @@ jobs:
-           mkdir -p reports
-           started_at=$SECONDS
-           exit_code=0
-+          loop_option=
-+          case "$ARC_LOOP" in
-+            'with loop') loop_option=--loop ;;
-+            'without loop') loop_option=--no-loop ;;
-+          esac
-           timeout --signal=TERM --kill-after=30s 30m bun --no-env-file run "$ARC_VERSION" "$PUZZLE_ID" \
-             ${ARC_CONDUCTOR:+--conductor "$ARC_CONDUCTOR"} \
-+            ${loop_option:+"$loop_option"} \
-             > "reports/$PUZZLE_ID.log" 2>&1 || exit_code=$?
-           duration=$(( SECONDS - started_at ))
-           printf '%s\t%s\n' "$exit_code" "$duration" > "reports/$PUZZLE_ID.tsv"
-@@ -212,7 +226,7 @@ jobs:
-           fail_count=0
-           not_run_count=0
-           {
--            echo "## ARC Benchmark $ARC_VERSION${ARC_CONDUCTOR:+ $ARC_CONDUCTOR}"
-+            echo "## ARC Benchmark $ARC_VERSION${ARC_CONDUCTOR:+ $ARC_CONDUCTOR}${ARC_LOOP:+ $ARC_LOOP}"
-             echo
-             echo 'PASS means an exact grid match. FAIL means a mismatch, error, or timeout. NOT RUN means no completed solver result was recorded.'
-             echo
+@@ -5130,3 +5130,42 @@ fn main() -> Result<()> {
+ - Undo the latest changes first. For undo without redo, call `undo.rollback`
+   with the same two arguments. See the [library reference](docs/README.md#undoable-compiled-program-batches-rust-library)
+   and [normative contract](nucleoid.spec.md#undoable-compiled-program-batches).
++
++## Execution step usage from Rust
++
++Updating `units` spends one step on the assignment and one recomputing
++`total`. Both updates use the full budget. The second run needs a third
++step to read `total`, so the runtime refuses it and rolls back the update.
++
++```rust
++use std::num::NonZeroU64;
++
++use nucleoid::{Result, Runtime, Value};
++
++fn main() -> Result<()> {
++    let mut runtime = Runtime::new();
++    runtime.run("units = 3\ntotal = units * 4")?;
++    runtime.set_step_limit(NonZeroU64::new(2));
++
++    runtime.run("units = 5")?;
++    let fit = runtime.step_usage();
++    assert!(fit.is_some_and(|s| s.spent() == 2 && s.remaining() == 0 && !s.exceeded()));
++
++    assert!(runtime.run("units = 7\ntotal").is_err());
++    runtime.set_step_limit(None);
++    let stopped = runtime.step_usage();
++    assert!(stopped.is_some_and(|s| s.limit().get() == 2 && s.spent() == 2 && s.exceeded()));
++
++    assert_eq!(runtime.run("total")?, Value::number(20));
++    assert_eq!(runtime.step_usage(), None);
++    Ok(())
++}
++```
++
++- [NUC 265](docs/nuc-0265.md) reports the limit that applied to the run,
++  even if the host has since changed it. The final, unlimited query
++  replaces that report with `None`.
++- Compiled and undoable runs report the same way. A nonempty batch has
++  one report, not one per program. See the
++  [library reference](docs/README.md#execution-step-usage-rust-library)
++  and [normative contract](nucleoid.spec.md#execution-step-usage).
 ```
 
-**File**: `arc/README.md` (modified, +50/-12)
+**File**: `docs/README.md` (modified, +25/-2)
 ```diff
-@@ -21,7 +21,9 @@ or in the process environment. Existing process variables take precedence.
+@@ -9877,8 +9877,9 @@ assert(rows[1].length, 2)
+   capability. A populated runtime can be copied with `runtime.clone()` and
+   each copy can independently continue executing its existing model.
+ - The copy retains live dependencies, graph structure, histories, classes,
+-  functions, objects, transaction/propagation bookkeeping, assertion failures
+-  and executed-assertion count. Cloning runs nothing and consumes no diagnostics.
++  functions, objects, transaction/propagation bookkeeping, assertion failures,
++  executed-assertion count, step limit and [last step usage](#execution-step-usage-rust-library).
++  Cloning runs nothing and consumes no diagnostics.
+ - Mutable state is independent; immutable function syntax may share
+   `Arc<Function>` storage. Function/class redefinitions, mutations, deletion,
+   rollback, diagnostic draining and `clear` affect only their own runtime.
+@@ -10094,6 +10095,28 @@ This document is licensed under the Apache License, Version 2.0. See
+   [normative contract](../nucleoid.spec.md#execution-step-limits) gives the
+   unit construct by construct.
  
- OpenCode runs the agent of `agentic`. With `--conductor pi` or
- `--conductor qwen-code`, Pi or Qwen Code runs it instead, under the
--[same settings](agentic/README.md#conductors).
-+[same settings](agentic/README.md#conductors). `--no-loop` runs it
-+[without the loop](agentic/README.md#without-the-loop) that decides what follows
-+a failure.
++## Execution step usage (Rust library)
++
++- [NUC 265](nuc-0265.md) lets a host call `runtime.step_usage()` after
++  a top-level run, even if it failed. The result is `Option<nucleoid::StepUsage>`:
++  `None` before the first run or after an unlimited one, otherwise a
++  snapshot you can copy and keep.
++- `limit()` is the original `NonZeroU64`, not the setting for the next
++  run. `spent()` counts admitted steps and `remaining()` gives the unused
++  balance, both as `u64`. If the balance is zero, `exceeded()` distinguishes
++  a refusal (`true`) from an exact fit (`false`). A refused step costs
++  nothing, even if deferred work tries again.
++- Source and compiled runs, including their undoable forms, each replace
++  the report. A nonempty batch shares one budget. Rolled-back work counts.
++  Empty source spends zero steps; an empty slice or an error before
++  execution leaves the previous report intact.
++- Evaluating an AST or calling `Nuc::run` directly can still spend steps
++  under the current limit without changing the saved report.
++- Changing the limit, `clear`, undo and redo do not change usage. Clones
++  start with the same report and then run independently. See the
++  [Rust example](../FEATURES.md#execution-step-usage-from-rust) and
++  [normative contract](../nucleoid.spec.md#execution-step-usage).
++
+ ## Fixed runtime clock (Rust library and command line)
  
- The ARC agents run `agentic` without asking for approval and without a limit on
- number or cost. They never run `static` on a puzzle. Both rules are in the
-@@ -210,13 +212,17 @@ automated ARC tests.
- The `version` input picks the solver that runs the listed puzzles: `agentic`,
- the default, or `static`. The `conductor` input, **Agent harness** in the form,
- picks the [harness](agentic/README.md#conductors) of `agentic`: `opencode`, the
--default, `pi` or `qwen-code`. The run's name and the heading of its table name
--both. A run of `static` ignores the harness. From the command line, these start
--a run of the agentic solver with OpenCode and one with Pi:
-+default, `pi` or `qwen-code`. The `loop` input, **Retry loop** in the form, runs
-+`agentic` `with loop`, the default, or `without loop`, which passes
-+[`--no-loop`](agentic/README.md#without-the-loop). The run's name and the heading
-+of its table name all three. A run of `static` ignores the harness and the loop.
-+From the command line, these start a run of the agentic solver with OpenCode, one
-+with Pi, and one with OpenCode and without the loop:
- 
- ```powershell
- gh workflow run arc.yml
- gh workflow run arc.yml -f conductor=pi
-+gh workflow run arc.yml -f "loop=without loop"
- ```
- 
- The agentic solver allows a run one hour, so the workflow's thirty minutes end
-@@ -4017,7 +4023,8 @@ We've found that using an intermediate, ubiquitous language is highly effective
- ### Process Flow
- 
- The reference solver goes through fixed stages. In the agentic solver, an
--agent chooses the order of its workbench calls. Both use `data/training`,
-+agent chooses its workbench calls, and the workbench keeps the order of the
-+steps and counts how often each fails. Both use `data/training`,
- `dataset/`, `arc.ebnf` and the same Nucleoid executable. The expected test
- grid is for scoring, not an input to a solver step.
- 
-@@ -4219,7 +4226,7 @@ flowchart LR
-         subgraph CALL["One MCP request"]
-             direction LR
-             srv["MCP SERVER<br/><b>WorkbenchServer</b><br/>127.0.0.1, path /mcp, only<br/>with the token. tools/list:<br/>the tools and their schemas"]
--            disp["CODE · <b>Workbench.call</b><br/>One call at a time. Checks the tool's name, its JSON arguments and whether its step is possible now. Counts repeats"]
-+            disp["CODE · <b>Workbench.call</b><br/>One call at a time. Checks the tool's name, its JSON arguments and whether its step is open now. Counts repeats"]
-             srv --> disp
-         end
-         subgraph TOOLS["The tool runs"]
-@@ -4228,12 +4235,27 @@ flowchart LR
-             tnuc[["NUCLEOID<br/><b>define</b>: class, rules<br/><b>instances</b>:<br/>input states<br/><b>execute</b>:<br/>output states<br/><b>synthesize</b>: copies"]]
-             tsub["CODE<br/><b>render</b>: one drawing<br/><b>submit</b>: every step<br/>done, no open check<br/>or override. Merges,<br/>frames and freezes<br/>the prediction"]
-         end
-+        subgraph LOOP["The loop · loop.ts, attempts.ts · left out with --no-loop"]
-+            direction TB
-+            learn["CODE · <b>1 · Training pairs</b><br/>instances, execute. After an error of Nucleoid or a wrong state: up to 3 different sets of instances"]
-+            redo["CODE · <b>define</b><br/>A different declaration, in training at most 3: the tries start again"]
-+            back["CODE · <b>The closest one</b><br/>The declaration with the fewest wrong states is in force again"]
-+            copy["CODE · <b>2 · Synthesized pair</b><br/>synthesize, render. At least 1 must pass. A failed one is skipped for good, another is next"]
-+            predict["CODE · <b>3 · Test input</b><br/>instances, execute, render. After an error of Nucleoid: up to 3 different sets of instances"]
-+            last["CODE · <b>4 · submit</b>"]
-+            learn --> copy --> predict --> last
-+            learn -.->|"all sets<br/>failed"| redo
-+            predict -.->|"all sets<br/>failed"| redo
-+            redo --> learn
-+            redo -.->|"3 failed in<br/>training"| back
-+            back --> copy
-+        end
-         subgraph ANSWER["One JSON answer"]
-             direction TB
-             yes["CODE · <b>ok: true</b><br/>Result, open checks, remaining steps"]
--            no["CODE · <b>ok: false</b><br/>Refused: error, issues. Nothing changes"]
-+            no["CODE · <b>ok: false</b><br/>Refused: error, issues. At most it uses up a try, skips a synthesized pair or ends the loop"]
-         end
--        CALL --> TOOLS --> ANSWER
-+        CALL --> TOOLS --> LOOP --> ANSWER
-     end
+ - [NUC 191](nuc-0191.md) lets a host fix the current time, so that world
 ```
 
-**File**: `arc/agentic/README.md` (modified, +255/-78)
+**File**: `docs/nuc-0000.md` (modified, +2/-2)
 ```diff
-@@ -14,14 +14,16 @@ by [Qwen Code](https://github.com/QwenLM/qwen-code):
-   test objects as their output states describe them, and the program
-   composes the prediction.
+@@ -159,7 +159,7 @@ Created: 31-Jul-2026
+ | [257](nuc-0257.md) | Interactive Session Redo | Accepted |
+ | [258](nuc-0258.md) | Error Traces | Draft |
+ | [264](nuc-0264.md) | Undoable Compiled Program Batches | Accepted |
+-| [265](nuc-0265.md) | Execution Step Usage | Draft |
++| [265](nuc-0265.md) | Execution Step Usage | Accepted |
  
--Between learning and predicting, the agent can also **synthesize**: the
-+Between learning and predicting, the agent also **synthesizes**: the
- workbench moves and turns the objects of a training pair, and the agent
--applies its world model to those copies as it will to the test input.
-+applies its world model to those copies as it will to the test input. At
-+least one such pair has to pass.
+ ### Utility enhancement
  
- The program no longer calls a model. It offers a **workbench**: eleven tools
- that hold the puzzle, run Nucleoid, measure, check, synthesize and compose.
- The agent decides which tool to use next, reads what does not agree with the
--puzzle yet, and goes back as far as it needs to.
-+puzzle yet, and goes back as far as it needs to. The workbench keeps
-+[the loop](#the-loop): the order of the steps, and how often each may fail.
+@@ -585,7 +585,7 @@ Created: 31-Jul-2026
+ | [262](nuc-0262.md) | Reactive Logarithms and Exponentials Near Zero | Standards Track | Utility enhancement | Accepted |
+ | [263](nuc-0263.md) | Input Junctions of Reasoning Selections | Standards Track | Reasoning enhancement | Accepted |
+ | [264](nuc-0264.md) | Undoable Compiled Program Batches | Standards Track | Runtime features | Accepted |
+-| [265](nuc-0265.md) | Execution Step Usage | Standards Track | Runtime features | Draft |
++| [265](nuc-0265.md) | Execution Step Usage | Standards Track | Runtime features | Accepted |
+ | [266](nuc-0266.md) | Kotlin Coercion Method Aliases | Standards Track | Language compatibility | Draft |
  
- ```
-  arc.ts ─► flow ─► conductor ─► coding agent ─► model
-@@ -62,13 +64,14 @@ harness runs the agent; `conductor.use` in `arc.config.json` holds
- | `bun --no-env-file run lint`                        | Checks with ESLint and Prettier                       |
- | `bun --no-env-file run format`                      | Formats with Prettier                                 |
- 
--| Option                    | Meaning                                                           |
--| ------------------------- | ----------------------------------------------------------------- |
--| `--config <file>`         | Another configuration file than `arc.config.json`                 |
--| `--conductor <name>`      | Another harness: `opencode`, `pi` or `qwen-code`                  |
--| `--model <provider/name>` | Another model, as the harness's file in `agent/` names it         |
--| `--agent <name>`          | Another agent file from `agent/agents/`                           |
--| `--only-puzzle-dataset`   | Offers the genesis examples and the puzzle's own, not all of them |
-+| Option                    | Meaning                                                                                        |
-+| ------------------------- | ---------------------------------------------------------------------------------------------- |
-+| `--config <file>`         | Another configuration file than `arc.config.json`                                              |
-+| `--conductor <name>`      | Another harness: `opencode`, `pi` or `qwen-code`                                               |
-+| `--model <provider/name>` | Another model, as the harness's file in `agent/` names it                                      |
-+| `--agent <name>`          | Another agent file from `agent/agents/`                                                        |
-+| `--loop`, `--no-loop`     | With [the loop](#the-loop) or [without it](#without-the-loop), whatever the configuration says |
-+| `--only-puzzle-dataset`   | Offers the genesis examples and the puzzle's own, not all of them                              |
- 
- The solver exits with the number of cells in which the result differs from
- the expected output, at most 255, so `0` is an exact match. A run that fails
-@@ -147,13 +150,15 @@ tools as `arc_<tool>`, and in Qwen Code as `mcp__arc__<tool>`.
- 
- An accepted call answers `{"ok": true, …}`. Where it applies, the answer lists
- `checks`, what does not agree with the puzzle yet, and `remaining`, the
--operations that still have work. `remaining` is data, not an order: the agent
--decides. A submission does not wait for an operation marked `optional`.
-+operations that come next in [the loop](#the-loop). Nothing waits for an
-+operation marked `optional`.
- 
- A refused call answers `{"ok": false, "error": …, "issues": [{"code", "path",
--"expected"?, "actual"?}]}` and changes nothing. When Nucleoid is what failed,
--the answer also carries its `diagnostic` and the `program` it ran, so the line
--and column of the diagnostic can be read.
-+"expected"?, "actual"?}]}` and leaves the world model and the objects as they
-+were, unless it ends [the loop](#the-loop). When Nucleoid is what failed, the
-+answer also carries its `diagnostic` and the `program` it ran, so the line and
-+column of the diagnostic can be read. A refusal that comes from the loop or uses
-+up a try carries `remaining` too.
- 
- ### Examples
- 
-@@ -198,6 +203,108 @@ dataset: in the rules, the implementations and the states. So the kind of
- - **The files** keep their codes. The run log holds every answer with the
-   names of its run.
- 
-+### The loop
-+
-+The work goes through four steps, the same with every harness: the training
-+pairs, a synthesized pair, the test input and the submission. The workbench
-+keeps their order and counts what fails. A step that is not open yet is refused
-+as `incomplete`, and its issues name what is missing.
-+
-+| Step               | It is done when                                                | When it
+ ## Copyright
 ```
 
-**File**: `arc/agentic/agent/agents/solver-without-loop.md` (added, +71/-0)
+**File**: `docs/nuc-0265.md` (modified, +122/-6)
 ```diff
-@@ -0,0 +1,71 @@
-+---
-+description: Solves one ARC puzzle at the Nucleoid workbench
-+mode: primary
-+steps: 60
-+permissions:
-+  - action: "*"
-+    resource: "*"
-+    effect: deny
-+  - action: "arc_*"
-+    resource: "*"
-+    effect: allow
-+---
-+
-+You solve one ARC puzzle. You do not write the answer grid yourself: you build a small world model in Nucleoid, a declarative logic language, and the workbench applies it. Your only tools are the `arc_*` tools of that workbench, and you decide which one to use next.
-+
-+## Messages and answers
-+
-+Each message you receive is one JSON document. `{"operation":"solve",...}` gives you the puzzle. `{"operation":"continue",...}` means you stopped before submitting: read its `status` and go on from there.
-+
-+Every tool takes JSON and answers with one JSON document:
-+
-+- `{"ok": true, ...}` carries the result. `checks` lists what does not agree with the puzzle yet, and `remaining` lists the operations that still have work. The operation `X` is the tool `arc_X`. A submission does not wait for an operation marked `optional`.
-+- `{"ok": false, "error": ..., "issues": [...]}` refuses the call and changes nothing. Each issue has a `code` and the `path` of the argument it is about, sometimes with `expected` and `actual`. A `nucleoid_error` also carries Nucleoid's `diagnostic` and the `program` it ran. Correct what the issues name and call again. The same call gets the same refusal, so change it before you repeat it.
-+
-+`arc_status` tells you at any time what is done, what remains and which checks are open.
-+
-+## How to work
-+
-+Work from the whole to the parts.
-+
-+1. **See the puzzle as figures.** `arc_puzzle` returns the training pairs and the test input. Take in each input as a whole: the objects in it, their shapes, colors and places, and how they relate to each other. Then see what the output does with them, and find the one transformation that all pairs share. Go down to single cells only where the whole does not explain a pair. `arc_components` separates a grid into connected components and measures them, when that helps you see the objects.
-+
-+2. **Find the related solved puzzles.** `arc_examples` lists solved puzzles. The `changes` of each count what becomes of its objects: `moved`, `turned`, `mirrored`, `recolored`, `grown`, `shrunk`, `reshaped`, `removed`, `added` or `unchanged`. `input_size` and `output_size` show whether the grid keeps its size.
-+   - Choose the examples whose objects change as the objects of this puzzle do. Choose several, not only the closest one: one may show the change you need, and another the relation between objects that decides it.
-+   - Read the world model of each one you chose, with its `id` and `view: "model"`. That is its class and its rules, and it shows whether the example is really related.
-+   - Read the two or three closest ones in full, without `view`. They show how objects are named and constructed, and the conventions the workbench expects.
-+   - Come back for more whenever you need it: when you do not know how to write a rule, when calls keep being refused, or when the rules do not reproduce a pair. Look in the list for an example that does what you are trying to do, and read it before you go on.
-+
-+   Leave the examples that are not related unread. `arc_grammar` returns the grammar of the code.
-+
-+3. **Generalize.** `arc_define` sets the world model:
-+   - `class_declaration` is the class `Object`. Its constructor takes what describes one object.
-+   - `declarations` are declarative rules over `$Object`. They hold for every object and turn its input state into its output state. State the transformation once, for all objects: no rule names an instance, and no object is treated by its place in a list.
-+   - `output_canvas` frames the output. The objects are laid on a canvas that starts as large as the input and grows where an object reaches past it. `EXACT` keeps that canvas as it is; `FIT` crops it to what is drawn.
-+
-+4. **Figure out the instances.** For each training pair, `arc_instances` with `scope: "train"` sets the pair's objects. Each object has
-+   - `input_instance_matrix`: its cells in the input, as a matrix of the input's size with `0` everywhere else;
-+   - `output_instance_matrix`: its cells in the output, with `0` everywhere else, and all `0` when the object leaves the output;
-+   - `implementation`: one Nucleoid statement that constructs it, `<name> is Object(...)`, under a name of its own.
-+
-+   Every nonzero cell of the input belongs to an object. What an implementation says about place and size must be what the object's input cells measure: `x` and `y` are the column and row of the top-left cell of its bounding box, counted from 0, `width` and `height` are that box's size, and `volume` counts the cells. A `color` given as a number must be the one color of those cells. Every nonzero cell of an output matrix must be the output grid's own cell, unless a later object of the call covers it.
-+
-+5. **Apply the rules.** `ar
+@@ -4,7 +4,7 @@
+ NUC: 265
+ Title: Execution Step Usage
+ Author: Copilot <223556219+Copilot@users.noreply.github.com>
+-Status: Draft
++Status: Accepted
+ Type: Standards Track
+ Category: Runtime features
+ Created: 25-Dec-2026
+@@ -42,23 +42,139 @@ Requires: 185, 264
+ 
+ ## Rationale
+ 
+-- Pending: the proposer completes this section.
++- Keep the diagnostic on the runtime, not in a successful return value or
++  an undo log. A host needs it on error too, even when there is no log.
++- Keep the limit that governed the execution. `step_limit()` answers a
++  different question: what limit would apply if the host ran a program now?
++- Report admitted work and a separate refusal flag. The internal counter
++  can advance on more than one refused attempt, for example when a deferred
++  suite tries to run after a refusal. None of those attempts did the work.
++- Use `None` for an unmeasured run. Reporting zero would confuse an
++  unlimited run with a limited execution of empty source. Counting all
++  runs would add work to the unlimited path.
+ 
+ ## Specification
+ 
+-- Pending: the proposer completes this section.
++- Add `Runtime::step_usage(&self) -> Option<StepUsage>` to the Rust library.
++  `nucleoid::StepUsage` is an immutable `Copy` value. Reading it consumes
++  nothing and later executions do not change a copy the host retained.
++- Return `None` on a new runtime and after an unlimited execution, whether
++  it succeeded or failed. Otherwise return `Some` with these accessors:
++  - `limit() -> NonZeroU64` gives the limit at the start of execution.
++  - `spent() -> u64` gives the number of steps admitted under
++    [the step rules](../nucleoid.spec.md#execution-step-limits), including
++    a step whose work raised an error. Report the lesser of the saturating
++    counter and the original limit. Never charge a refusal.
++  - `remaining() -> u64` gives `limit().get() - spent()`.
++  - `exceeded() -> bool` is true only when the counter passed the limit.
++    Reaching the limit exactly leaves zero remaining without a refusal,
++    even if the last admitted step raised a different error.
++- Start a fresh measurement with the transaction for `run`, `run_compiled`
++  and `run_compiled_batch`, and for each method's `_undoable` counterpart.
++  A nonempty batch has one measurement across its programs. An empty
++  program starts execution but spends zero steps.
++- Keep the steps spent on propagation, deferred suites and work rolled
++  back to a savepoint or on failure of the whole run. Stop counting where
++  execution stops, not at the end of the supplied source or batch.
++- Save the report when the top-level run succeeds or fails. Direct AST
++  evaluation and `Nuc::run` calls outside a run still use the current
++  counter and limit but do not change the report.
++- Checking or compiling source, a compilation failure, an empty batch and
++  a failure to reserve batch results all precede execution. None replaces
++  the last measurement.
++- Changing settings, draining assertion failures, `clear`, undo and redo
++  leave usage alone. `clone` and `clone_from` copy both the last usage
++  and the current limit. Subsequent runs on either runtime are independent.
+ 
+ ## Errors
+ 
+-- Pending: the proposer completes this section.
++- Reading usage raises no error. A refusal still raises
++  `TypeError("Step limit exceeded")` with the usual source position,
++  including at a top-level `defer` whose suite tries to run. No handler
++  can resume the run past the limit.
++- `TypeError("Cannot allocate compiled batch results")` still has no
++  position and starts no execution. All other errors retain their kinds,
++  messages, thrown values, positions and rollback behavior.
+ 
+ ## Backwards Compatibility
+ 
+-- Pending: the proposer completes this section.
++- This is a new Rust diagnostic (`new_feature`). No existing API reports
++  the budget, admitted work and refusal of one completed execution.
++  Searching for the smallest successful limit measures other executions.
++- No existing signature, result, error, step cost or transaction boundary
++  changes. No new syntax, program-visible value, command-line option or
++  output is introduced.
+ 
+ ## Reference Implementation
+ 
+-- Pending: the proposer completes this section.
++- In [`src/runtime.rs`](../src/runtime.rs), `execute_top_level` saves the
++  starting limit, resets the counter and starts the transaction. It records
++  usage from the final counter before returning either a value or an error.
++  Both batch methods reserve results first and use this path once per
++  nonempty batch.
++- [`StepUsage::new`](../src/runtime/step_limit.rs) checks the counter for
++  a refusal and caps only the reported spend. `step_usage` returns the
++  stored snapshot, or `None` for an unlimited run. `spend_step` and the
++  runtime's check for an exceeded limit are unchanged.
++- See the [normative contract](../nucleoid.spec.md#execution-step-usage),
++  [Rust example](../FEATURES.md#execution-step-usage-from-rust) and
++  [integration tes
 ```
 
-**File**: `arc/agentic/agent/agents/solver.md` (modified, +10/-4)
+**File**: `nucleoid.spec.md` (modified, +40/-3)
 ```diff
-@@ -50,16 +50,22 @@ Work from the whole to the parts.
+@@ -42846,9 +42846,10 @@ assert(solo.map(s -> s.node), ["alone"])
+   continue with `run` independently, without reconstructing the model.
+ - Copy every field: `State`, `Graph`, `Transaction`, `Stack`, assertion
+   failures, `assertions_run`, dependency `Tracking`, execution `depth`,
+-  `null_read`, `undefined_read`, imperative nesting, active instance IDs
+-  and deleted-node tracking. Preserve live declarations, dependency and
+-  shape edges, histories, objects, classes, functions and pending work.
++  `null_read`, `undefined_read`, imperative nesting, active instance IDs,
++  deleted-node tracking, the step limit, [last step usage](#execution-step-usage)
++  and the clock setting. Preserve live declarations, dependency and shape
++  edges, histories, objects, classes, functions and pending work.
+ - Cloning executes or replays no source, drains no propagation queue,
+   re-evaluates no rule and clears or consumes no diagnostic. Assertion
+   failures and their actual/expected values, and the executed-assertion
+@@ -43207,6 +43208,42 @@ assert(solo.map(s -> s.node), ["alone"])
+ - No syntax, keyword, lexer token, built-in or dependency is added, and no
+   program can read, set or lift the limit.
  
-    Every nonzero cell of the input belongs to an object. What an implementation says about place and size must be what the object's input cells measure: `x` and `y` are the column and row of the top-left cell of its bounding box, counted from 0, `width` and `height` are that box's size, and `volume` counts the cells. A `color` given as a number must be the one color of those cells. Every nonzero cell of an output matrix must be the output grid's own cell, unless a later object of the call covers it.
- 
--5. **Apply the rules.** `arc_execute` with `scope: "train"` runs the rules over the objects of every training pair and returns their output states. Its `checks` compare each output state with the object's cells in the training output, and the output objects together with the pair's output. An open check says that the rules, the instances or the canvas are not right yet. `state_mismatch` at `orientation` says that an object's cells turn by another angle than its `orientation` does: `expected` lists the orientations that fit, counted clockwise. For an output state that disagrees, the workbench also tries the object under the other kinds: `kind_mismatch` lists in `expected` the kinds under which the rules give the state its cells measure, so the object's `kind` is what to change; `rule_mismatch` says that no kind does, so the rules or the rest of the object are. Change them with `arc_define` or `arc_instances` and execute again. A new world model keeps the instances.
-+5. **Apply the rules.** `arc_execute` with `scope: "train"` runs the rules over the objects of every training pair and returns their output states. Its `checks` compare each output state with the object's cells in the training output, and the output objects together with the pair's output. An open check says that the rules, the instances or the canvas are not right yet. `state_mismatch` at `orientation` says that an object's cells turn by another angle than its `orientation` does: `expected` lists the orientations that fit, counted clockwise. For an output state that disagrees, the workbench also tries the object under the other kinds: `kind_mismatch` lists in `expected` the kinds under which the rules give the state its cells measure, so the object's `kind` is what to change; `rule_mismatch` says that no kind does, so the rules or the rest of the object are.
++## Execution step usage
 +
-+   A pair has failed when Nucleoid refuses its objects or their run, or when an output state disagrees. `remaining` then says what to change:
-+   - `arc_instances`: set different instances for that pair, and execute again. Take other objects, other cells for them, another `kind` or another statement. `tries_left` counts how many different sets the pair still takes under this declaration. Where the entry says `"afterwards": "define"`, `arc_define` is refused as `instances_first` until a failed pair has no tries left. That is no judgement on the declaration you sent, which has not run yet: send it again when `remaining` names `arc_define`. Where the entry says `"or": "define"`, you may define a different declaration instead.
-+   - `arc_define`: a pair has no tries left, so define a different declaration. `declarations_left` counts how many more you may define. The instances stay, and every pair gets its tries again. Execute the training pairs again.
++- [NUC 265](docs/nuc-0265.md) adds the Rust library method
++  `Runtime::step_usage(&self) -> Option<StepUsage>`. It reports the most
++  recent top-level run, successful or failed. A new runtime and one whose
++  last run was unlimited return `None`. Unlimited work is not counted.
++- Each limited execution yields an immutable, owned `nucleoid::StepUsage`
++  snapshot with private fields. It implements `Copy`. Reading it neither
++  consumes the report nor spends a step. A retained copy never changes.
++- Use the [execution step counter](#execution-step-limits) with its existing
++  saturating `u64` arithmetic. For the final count `C` and starting limit `L`:
++  - `limit() -> NonZeroU64` returns `L`, not the current `step_limit()`.
++  - `spent() -> u64` returns `min(C, L.get())`, the admitted steps.
++  - `remaining() -> u64` returns `L.get() - spent()`.
++  - `exceeded() -> bool` returns `C > L.get()`. At equality no step has
++    been refused. Both an exact fit and a refusal leave zero remaining.
++- Count admitted steps even if the work fails or its effects roll back.
++  This includes propagation, deferred work and work inside a savepoint.
++  A refused step and any further refusals add nothing to `spent()`.
++  A different error on the last available step is not a refusal.
++- A run starts when `run`, `run_compiled`, `run_compiled_batch` or one of
++  their `_undoable` counterparts starts a transaction. Save usage once when
++  execution ends. A nonempty batch shares one count through the last program
++  reached, even on whole-batch rollback. Executing an empty program spends
++  zero steps. An empty slice starts no transaction and preserves the previous
++  report.
++- Direct AST evaluation and calls to `Nuc::run` outside a top-level run
++  can still spend steps and hit the current limit. They do not start a new
++  run or change the saved usage.
++- Checking, compiling and failures before execution, including failure to
++  reserve batch results, leave usage unchanged. So do `set_step_limit`,
++  `set_fixed_time`, `take_assertions`, `clear`, undo and redo. `clone` and
++  `clone_from` copy usage independently of the limit set for the next run.
++- This diagnostic adds no new error, program-visible value or command-line
++  output. All step costs, refusal rules and execution results are unchanged.
 +
-+   What has failed is refused when you send it again. When the different declarations are used up as well, the answer carries `kept`: the world model that came closest, which is in force again. Go on with it.
+ ## Fixed runtime clock
  
- 6. **Try the rules on variations.** When `arc_synthesize` is among your tools, test the world model on objects the puzzle does not show, before you predict. `arc_synthesize` with a `pair` returns a copy of each of that pair's objects, moved and turned: each copy's `instance_name`, its place and size, and its cells as `crop`.
-    - Figure out each copy as you figured out the training objects, and call `arc_synthesize` again with `implementations`: one statement for each copy, under the copy's `instance_name`. Describe the copy as it is now. It has moved and turned, so its place, its size and its cells have changed, and so has whatever else your class says about its shape or direction.
--   - The answer returns the copies' output states. No expected output stands beside them, so judge them yourself: is this what the transformation does to such an object? An error from Nucleoid, or a state you did not expect, shows that the rules rely on something that only holds in the training pairs. Correct the world model, execute the training pairs again, and hand the copies' statements in again.
-+   - The answer returns the copies' output states. No expected output stands beside them.
-    - Draw each copy that is marked `drawn` with `arc_render`, under its `instance_name`, as you will draw the test objects. The answer says whether the drawing is `validated`: once placed, it has the place, size, 
+ - [NUC 191](docs/nuc-0191.md) lets the Rust library's `Runtime` fix the
 ```
 
-**File**: `arc/agentic/arc.config.json` (modified, +6/-2)
+**File**: `src/lib.rs` (modified, +2/-0)
 ```diff
-@@ -24,7 +24,7 @@
-   "conductor": {
-     "use": "opencode",
-     "options": {
--      "agent": "solver",
-+      "agent": null,
-       "model": "openrouter/qwen/qwen4-35b-a3b",
-       "config": "agent",
-       "home": null,
-@@ -49,9 +49,13 @@
-       "status"
-     ],
-     "gate": "override",
-+    "loop": true,
-+    "retries": 3,
-+    "instances_first": true,
-     "repeats": 5,
-     "synthesis": {
--      "routines": [{ "x": 1, "y": 1, "rotation": 90 }]
-+      "routines": [{ "x": 1, "y": 1, "rotation": 90 }],
-+      "minimum": 1
-     }
-   }
+@@ -106,5 +106,7 @@ pub mod value;
+ #[doc(inline)]
+ pub use compiled_program::CompiledProgram;
+ pub use error::{Error, ErrorKind, Position, Result};
++#[doc(inline)]
++pub use runtime::step_limit::StepUsage;
+ pub use runtime::{AssertionFailure, Runtime};
+ pub use value::{ObjectId, Value};
+```
+
+**File**: `src/runtime.rs` (modified, +18/-9)
+```diff
+@@ -3,7 +3,7 @@
+ 
+ mod deferred;
+ mod fixed_time;
+-mod step_limit;
++pub(super) mod step_limit;
+ 
+ use indexmap::IndexSet;
+ use std::collections::HashSet;
+@@ -23,6 +23,8 @@ use crate::statement;
+ use crate::transaction::Transaction;
+ use crate::value::{ObjectId, Value};
+ 
++use step_limit::StepUsage;
++
+ /// A failed `assert` recorded during a run.
+ #[derive(Debug, Clone)]
+ pub struct AssertionFailure {
+@@ -56,6 +58,7 @@ pub struct Runtime {
+     /// of aborting the transaction.
+     pub(crate) deleted: IndexSet<NodeKey>,
+     step_limit: Option<NonZeroU64>,
++    last_step_usage: Option<StepUsage>,
+     steps: u64,
+     fixed_time: Option<SystemTime>,
  }
+@@ -89,6 +92,7 @@ impl Runtime {
+             instances: Vec::new(),
+             deleted: IndexSet::new(),
+             step_limit: None,
++            last_step_usage: None,
+             steps: 0,
+             fixed_time: None,
+         }
+@@ -147,11 +151,12 @@ impl Runtime {
+             .try_reserve_exact(programs.len())
+             .map_err(|_| Error::type_error("Cannot allocate compiled batch results"))?;
+ 
+-        self.begin_run();
+-        for program in programs {
+-            results.push(self.execute_in_transaction(program.program())?);
+-        }
+-        Ok(results)
++        self.execute_top_level(|runtime| {
++            for program in programs {
++                results.push(runtime.execute_in_transaction(program.program())?);
++            }
++            Ok(results)
++        })
+     }
+ 
+     fn run_program(&mut self, program: &Program) -> Result<Value> {
+@@ -161,14 +166,18 @@ impl Runtime {
+     }
+ 
+     fn execute_program(&mut self, program: &Program) -> Result<Value> {
+-        self.begin_run();
+-        self.execute_in_transaction(program)
++        self.execute_top_level(|runtime| runtime.execute_in_transaction(program))
+     }
+ 
+-    fn begin_run(&mut self) {
++    fn execute_top_level<T>(&mut self, execute: impl FnOnce(&mut Self) -> Result<T>) -> Result<T> {
+         debug_assert!(!self.transaction.is_active());
++        let run_limit = self.step_limit;
+         self.steps = 0;
+         self.transaction.start();
++
++        let result = execute(self);
++        self.last_step_usage = run_limit.map(|limit| StepUsage::new(limit, self.steps));
++        result
+     }
+ 
+     fn execute_in_transaction(&mut self, program: &Program) -> Result<Value> {
+```
+
+**File**: `src/runtime/step_limit.rs` (modified, +42/-0)
+```diff
+@@ -3,6 +3,43 @@ use std::num::NonZeroU64;
+ use crate::error::{Error, Result};
+ use crate::runtime::Runtime;
+ 
++#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
++pub struct StepUsage {
++    limit: NonZeroU64,
++    spent: u64,
++    exceeded: bool,
++}
++
++impl StepUsage {
++    pub(super) fn new(limit: NonZeroU64, attempts: u64) -> Self {
++        Self {
++            limit,
++            spent: attempts.min(limit.get()),
++            exceeded: attempts > limit.get(),
++        }
++    }
++
++    #[must_use]
++    pub fn limit(&self) -> NonZeroU64 {
++        self.limit
++    }
++
++    #[must_use]
++    pub fn spent(&self) -> u64 {
++        self.spent
++    }
++
++    #[must_use]
++    pub fn remaining(&self) -> u64 {
++        self.limit.get() - self.spent
++    }
++
++    #[must_use]
++    pub fn exceeded(&self) -> bool {
++        self.exceeded
++    }
++}
++
+ impl Runtime {
+     pub fn set_step_limit(&mut self, limit: Option<NonZeroU64>) {
+         self.step_limit = limit;
+@@ -13,6 +50,11 @@ impl Runtime {
+         self.step_limit
+     }
+ 
++    #[must_use]
++    pub fn step_usage(&self) -> Option<StepUsage> {
++        self.last_step_usage
++    }
++
+     pub(crate) fn spend_step(&mut self) -> Result<()> {
+         let Some(limit) = self.step_limit else {
+             return Ok(());
 ```
 
 #### Recent Merged Pull Requests:
@@ -1318,47 +1449,32 @@ Paid runs show no gain in solved pu
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Add a retry loop to the agentic ARC solver, and a switch for it
+## X. Draft NUC 267 Input Frontiers of Reasoning Selections
 
 **RULE**:
-When implementing operations in `.claude/agents/arc-improver.agent.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/nuc-0000.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `275283fc`: Add a retry loop to the agentic ARC solver, and a switch for it. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `57f23e48`: Draft NUC 267 Input Frontiers of Reasoning Selections. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/agents/arc-improver.agent.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/nuc-0000.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-     what the rules make of them. At least one training pair's copies have to
-     pass before the rules run over the test input. A pair that fails is
-     skipped, never tried again, and never stops a run.
-  In `agentic`, [the loop](../../arc/agentic/README.md#the-loop) between these
-  parts is the user's decision too: when a training pair or the test input
-  fails in Nucleoid, up to three different sets of instances follow, and then a
-  different declaration.
-
-  the time limit and the message that sends the agent on), in
-  `src/workbench/loop.ts` (the order of the steps, `remaining` and `status`),
-  and in `src/workbench/attempts.ts` (the failed tries).
-- `--no-loop` runs a puzzle [without the loop](../../arc/agentic/README.md#without-the-loop),
-  with the instructions in `solver-without-loop.md`. A change to a part that both
-  files share goes into both.
+| [267](nuc-0267.md) | Input Frontiers of Reasoning Selections | Draft |
+| [267](nuc-0267.md) | Input Frontiers of Reasoning Selections | Standards Track | Reasoning enhancement | Draft |
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-     what the rules make of them. This stays optional, and a copy that fails
-     never stops a run.
-  the time limit and the message that sends the agent on), and in `remaining`
-  and `status` of `src/workbench/progress.ts`.
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `275283fc` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `57f23e48` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

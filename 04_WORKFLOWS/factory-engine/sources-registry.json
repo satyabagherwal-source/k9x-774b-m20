@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-25T21:52:51.997Z",
-    "lastVerified": "2026-12-25T21:52:51.997Z",
+    "lastChecked": "2026-12-25T22:06:20.719Z",
+    "lastVerified": "2026-12-25T22:06:20.719Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -292,14 +292,14 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-25T21:06:33.639Z",
-    "lastVerified": "2026-12-25T21:06:33.639Z",
+    "lastChecked": "2026-12-25T22:06:14.518Z",
+    "lastVerified": "2026-12-25T22:06:14.518Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "c6d6d010e58e341046a28886a87c7ec272aafd72b2b99a176ddcc156734db036",
-    "promotedRulesCount": 0,
-    "recentFixesCount": 1,
+    "contentHash": "f8975ae211f28bb30289aa26bcadf22a91ee2df693d631f7b55c47303edb74d9",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -1497,9 +1497,9 @@
   "nexus-xyz-nexus-zkvm": {
     "name": "nexus-zkvm",
     "officialUrl": "https://github.com/nexus-xyz/nexus-zkvm",
-    "lastChecked": "2026-12-25T12:32:43.583Z",
+    "lastChecked": "2026-12-25T22:06:05.797Z",
     "revisionIdentifier": "f2ad1265",
-    "lastVerified": "2026-12-25T12:32:43.583Z"
+    "lastVerified": "2026-12-25T22:06:05.797Z"
   },
   "memvid-memvid": {
     "name": "memvid",
@@ -2048,9 +2048,9 @@
   "sayanarijit-xplr": {
     "name": "xplr",
     "officialUrl": "https://github.com/sayanarijit/xplr",
-    "lastChecked": "2026-12-23T22:54:11.868Z",
+    "lastChecked": "2026-12-25T22:05:55.837Z",
     "revisionIdentifier": "e91f74b1",
-    "lastVerified": "2026-12-23T22:54:11.868Z"
+    "lastVerified": "2026-12-25T22:05:55.837Z"
   },
   "hf-taichuai-zdtaichu5.0-9b": {
     "name": "TaichuAI/ZDTaichu5.0-9B",
@@ -4688,9 +4688,9 @@
   "orbitinghail-sqlsync": {
     "name": "sqlsync",
     "officialUrl": "https://github.com/orbitinghail/sqlsync",
-    "lastChecked": "2026-12-24T10:37:53.107Z",
+    "lastChecked": "2026-12-25T22:06:08.317Z",
     "revisionIdentifier": "7dc1af6b",
-    "lastVerified": "2026-12-24T10:37:53.107Z"
+    "lastVerified": "2026-12-25T22:06:08.317Z"
   },
   "telemt-telemt": {
     "name": "telemt",
@@ -5263,9 +5263,9 @@
   "diggerhq-digger": {
     "name": "digger",
     "officialUrl": "https://github.com/diggerhq/digger",
-    "lastChecked": "2026-12-24T14:28:28.295Z",
+    "lastChecked": "2026-12-25T22:06:03.338Z",
     "revisionIdentifier": "46af362b",
-    "lastVerified": "2026-12-24T14:28:28.295Z"
+    "lastVerified": "2026-12-25T22:06:03.338Z"
   },
   "trinodb-trino": {
     "name": "trinodb/trino",
@@ -9702,5 +9702,19 @@
     "lastChecked": "2026-12-25T21:52:41.815Z",
     "revisionIdentifier": "082e63e6",
     "lastVerified": "2026-12-25T21:52:41.815Z"
+  },
+  "a4csi-schema-org-validate": {
+    "name": "schema-org-validate",
+    "officialUrl": "https://github.com/a4csi/schema-org-validate",
+    "lastChecked": "2026-12-25T22:05:58.299Z",
+    "revisionIdentifier": "79086e29",
+    "lastVerified": "2026-12-25T22:05:58.299Z"
+  },
+  "obytes-react-native-template-obytes": {
+    "name": "react-native-template-obytes",
+    "officialUrl": "https://github.com/obytes/react-native-template-obytes",
+    "lastChecked": "2026-12-25T22:06:00.818Z",
+    "revisionIdentifier": "fd9b358e",
+    "lastVerified": "2026-12-25T22:06:00.818Z"
   }
 }
