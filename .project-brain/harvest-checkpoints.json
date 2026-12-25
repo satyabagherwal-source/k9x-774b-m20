@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-25T19:09:19.695Z",
+  "last_updated": "2026-12-25T19:47:56.674Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3681,14 +3681,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dathere-qsv",
-      "content_hash": "ab1e5d0005103a279302442d65650bb74f930d2a451ac0c995e2914abd70ce69",
-      "verified_at": "2026-12-25T18:37:23.881Z",
+      "content_hash": "a4deec058f8c94acac4f01be8288c815fd55fadc852bd69c290ea991d33048db",
+      "verified_at": "2026-12-25T19:47:56.673Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-25T18:37:23.881Z"
+      "last_updated": "2026-12-25T19:47:56.673Z"
     },
     "assistant-ui/assistant-ui": {
       "repository": "assistant-ui/assistant-ui",
@@ -4086,14 +4086,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-bee-san-ciphey",
-      "content_hash": "7c0430a6078225a938c2d0345b6a72e15aa8e12d39158d9a32f095a256784d91",
-      "verified_at": "2026-12-25T08:37:57.589Z",
+      "content_hash": "f104d175d9a4df73496b67b582d66d067eb268c6b59352b62b0bc55e4fdc2e9f",
+      "verified_at": "2026-12-25T19:47:51.814Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-25T08:37:57.589Z"
+      "last_updated": "2026-12-25T19:47:51.814Z"
     },
     "pingcap/autoflow": {
       "repository": "pingcap/autoflow",
@@ -6606,14 +6606,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-typedb-typedb",
-      "content_hash": "300f45279677104f8b6aecca9b5ef09041a190759046cf930f193db80a4fe1f3",
-      "verified_at": "2026-12-22T18:18:56.546Z",
+      "content_hash": "5e0f78d423f0f85d41d25cb5f601d10780abd39b1154b7d22367c90675af5ded",
+      "verified_at": "2026-12-25T19:47:55.009Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T18:18:56.546Z"
+      "last_updated": "2026-12-25T19:47:55.009Z"
     },
     "mfontanini/presenterm": {
       "repository": "mfontanini/presenterm",

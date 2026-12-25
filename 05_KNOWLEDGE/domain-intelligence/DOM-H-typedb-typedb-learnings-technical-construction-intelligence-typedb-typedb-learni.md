@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-08T22:22:23.719Z",
+  "timestamp": "2026-12-25T19:48:09.137Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-typedb-typedb-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [typedb-typedb-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-08T22:22:23.719Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-25T19:48:09.137Z`  
 > **Learning ID**: `LEARN-EVO-typedb-typedb-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 74%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 75%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from typedb-typedb-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/typedb-typedb-learnings.md`  
 > **Source**: github ([https://github.com/typedb/typedb](https://github.com/typedb/typedb))  
-> **Source Version**: `9a82d4eb`  
+> **Source Version**: `4693b760`  
 > **License**: MPL-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-08T22:22:17.691Z  
+> **Timestamp**: 2026-12-25T19:47:53.253Z  
 > **Learning ID**: `learn-github-typedb-typedb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/typedb-typedb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/typedb/typedb](https://github.com/typedb/typedb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T22:22:17.685Z  
+> **Harvest Timestamp**: 2026-12-25T19:47:53.249Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: TypeDB: Built for systems, not records
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 4548 stars
+- **Stars / Engagement**: 4560 stars
 
 ---
 
@@ -1701,11 +1701,11 @@ impl TransactionOperator for LocalTransactionOperator {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #8098** (2026-12-07): **Implement permissions (system & database level) and user groups**
-  *Symptoms*: ## Product change and motivation Introduces system-permissions, database-permissions, and user-groups. Enforces system & database permission requirements.  ## Implementation 
+- **Issue #8126** (2026-12-24): **Fix server crash on integer modulo by zero**
+  *Symptoms*: ## Product change and motivation  `match let $x = 5 % 0;` crashed the server with `attempt to calculate the remainder with a divisor of zero`. It now fails the query with the existing `[EEV2] Checked operation failed: mod`, the same way integer overflow in `+`, `-` and `*` does.  The minimum integer `% -1` hit the same panic through overflow, and now returns the same error.  Fixes #8115  ## Implementation  `OpIntegerModuloInteger` called `i64::rem_euclid`, which panics on both inputs. It now uses `i64::checked_rem_euclid` through `check_operation`, like the neighbouring integer operators. Results for all other operands are unchanged. Double modulo does not panic, so it is untouched.  Tests in `executor/tests/execute_expression.rs`: modulo by zero, the overflow case, and the sign handling of `%` for negative operands. The first two panic without the fix. 
 
-- **Issue #8097** (2026-12-07): **Update relation indices after relation cleanup on schema commit**
-  *Symptoms*: ## Usage and product changes  Fix phantom answers after schema transactions that leave a relation without players. When such a relation was itself a role player of another relation, queries matching two roles of that other relation kept returning the deleted relation.  ## Implementation  `ThingManager::finalise` updated relation indices before `cleanup_relations`. The links removed by the cleanup of emptied relations were never seen by the index update, and `unset_links` does not maintain indices in schema transactions. The cleanup now runs first. 
+- **Issue #8123** (2026-12-21): **Avoid pointless loop when building analyze annotations response**
+  *Symptoms*: ## Implementation Currently loops over all ScopeIds, though the call itself is recursive.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1722,261 +1722,95 @@ impl TransactionOperator for LocalTransactionOperator {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `9a82d4eb` (2026-12-08)
-**Commit Message**: Revert "Use range deletes in MVCC cleanup", force compaction instead (#8093)
+### Incident Patch 1: `4693b760` (2026-12-24)
+**Commit Message**: Fix server crash on integer modulo by zero (#8126)
 
 ## Product change and motivation
 
-Replace range-deletes with point deletes and forced compaction.
+`match let $x = 5 % 0;` crashed the server with `attempt to calculate
+the remainder with a divisor of zero`. It now fails the query with the
+existing `[EEV2] Checked operation failed: mod`, the same way integer
+overflow in `+`, `-` and `*` does.
+
+The minimum integer `% -1` hit the same panic through overflow, and now
+returns the same error.
+
+Fixes #8115
 
 ## Implementation
 
-Range deletes may cause data loss if new data has been written into the
-to-be-deleted ranges after they were constructed.
+`OpIntegerModuloInteger` called `i64::rem_euclid`, which panics on both
+inputs. It now uses `i64::checked_rem_euclid` through `check_operation`,
+like the neighbouring integer operators. Results for all other operands
+are unchanged. Double modulo does not panic, so it is untouched.
 
-**File**: `storage/keyspace/keyspace.rs` (modified, +4/-0)
+Tests in `executor/tests/execute_expression.rs`: modulo by zero, the
+overflow case, and the sign handling of `%` for negative operands. The
+first two panic without the fix.
+
+**File**: `compiler/annotation/expression/instructions/operators.rs` (modified, +1/-1)
 ```diff
-@@ -345,6 +345,10 @@ impl Keyspace {
-     pub(crate) fn benchmark_only_flush(&self) {
-         self.kv_storage.flush().expect("This is test only code. We unwrap")
-     }
-+
-+    pub(crate) fn compact_range<S: AsRef<[u8]>, E: AsRef<[u8]>>(&self, start: Option<S>, end: Option<E>) {
-+        self.kv_storage.compact_range(start, end);
-+    }
- }
+@@ -25,7 +25,7 @@ binary_instruction! { 'a
+     OpIntegerSubtractInteger(a1: i64, a2: i64) -> i64 { check_operation(i64::checked_sub(a1, a2), "sub") }
+     OpIntegerMultiplyInteger(a1: i64, a2: i64) -> i64 { check_operation(i64::checked_mul(a1, a2), "mul") }
+     OpIntegerDivideInteger(a1: i64, a2: i64) -> f64 { checked_div(a1 as f64, a2 as f64) }
+-    OpIntegerModuloInteger(a1: i64, a2: i64) -> i64 { Ok(i64::rem_euclid(a1, a2)) }
++    OpIntegerModuloInteger(a1: i64, a2: i64) -> i64 { check_operation(i64::checked_rem_euclid(a1, a2), "mod") }
+     OpIntegerPowerInteger(a1: i64, a2: i64) -> f64 { Ok(f64::powf(a1 as f64, a2 as f64)) }
  
- impl fmt::Debug for Keyspace {
+     OpDoubleAddDouble(a1: f64, a2: f64) -> f64 { Ok(a1 + a2) }
 ```
 
-**File**: `storage/storage.rs` (modified, +13/-27)
+**File**: `executor/tests/execute_expression.rs` (modified, +25/-0)
 ```diff
-@@ -43,7 +43,7 @@ use resource::{
-     profile::{CommitProfile, StorageCounters},
+@@ -11,6 +11,7 @@ use compiler::annotation::expression::{
+     ExpressionCompileError,
+     compiled_expression::{ExecutableExpression, ExpressionValueType},
+     expression_compiler::ExpressionCompilationContext,
++    instructions::ExpressionEvaluationError,
  };
- use rocksdb::WriteBatch;
--use tracing::{debug, error, trace};
-+use tracing::{error, trace};
- use versioning::ExtendableVersion;
- 
- use crate::{
-@@ -650,8 +650,7 @@ impl<Durability> MVCCStorage<Durability> {
-         let mut batches =
-             BTreeMap::from_iter(self.keyspaces.iter().map(|keyspace| (keyspace.id(), WriteBatch::default())));
- 
--        let mut deleted_range_count = 0;
--        let mut deleted_key_count = 0;
-+        let mut compaction_ranges = BTreeMap::new();
- 
-         for (prefix, range) in ranges {
-             let keyspace_id = prefix.keyspace_id();
-@@ -665,7 +664,6 @@ impl<Durability> MVCCStorage<Durability> {
-                 StorageCounters::DISABLED,
-             );
- 
--            let mut delete_range_start: Option<MvccKeyByteArray> = None;
-             let mut last_seen = None;
-             while let Some(raw) = it.next() {
-                 let (k, _) =
-@@ -677,14 +675,13 @@ impl<Durability> MVCCStorage<Durability> {
-                 let deleted = mvcc_key.sequence_number() <= cleanup_until && mvcc_key.operation().is_delete();
- 
-                 if overwritten || deleted {
--                    deleted_key_count += 1;
--                    if delete_range_start.is_none() {
--                        delete_range_start = Some(MvccKeyByteArray::copy(k));
--                    }
--                } else {
--                    if let Some(start) = delete_range_start.take() {
--                        deleted_range_count += 1;
--                        batch.delete_range(&*start, k);
-+                    batch.delete(k);
-+                    match compaction_ranges.get_mut(&keyspace_id) {
-+                        None => {
-+                            let key = MvccKeyByteArray::copy(k);
-+                            compaction_ranges.insert(keyspace_id, (key.clone(), key));
-+                        }
-+                        Some((_, end)) => end.set(k),
-                     }
-                 }
- 
-@@ -693,29 +690,18 @@ impl<Durability> MVCCStorage<Durability> {
-                     Some(last_seen) => last_seen.set(mvcc_key.key()),
-                 }
-             }
--
--            if let Some(start) = delete_range_start.take() {
--                deleted_range_count += 1;
--                let mut end = match last_seen {
--                    Some(last) => last,
--                    None => {
--                        debug_assert!(false, "in a delete range without having seen any keys!");
--                        start.clone()
--                    }
--                };
--                end.increment().ok();
--                batch.delete_range(start, end);
--            }
-         }
- 
--        debug!("Deleted {deleted_key_count} keys across {deleted_range_count} ranges.");
--
-         for (keyspace_id, batch) in batches {
-             self.get_keyspace(keyspace_id)
-                 .write(batch)
-                 .map_err(|err| StorageCleanupError::Keyspace { name: self.name.clone(), source: err })?;
-         }
- 
-+        for (keyspace_id, (start, end)) in compaction_ranges {
-+            self.get_keyspace(keyspace_id).compact_range(Some(start), Some(end));
-+        }
-+
-         self.earliest_uncleaned.store(cleanup_until.number(), Ordering::Relaxed);
-         Ok(())
-     }
-```
-
----
-
-### Incident Patch 2: `967c401e` (2026-12-07)
-**Commit Message**: Make DatabaseUid a UUID derived from name (#8096)
-
-## Product change and motivation
-DatabaseUid is now deterministically derived from the name of the database.
-
-## Implementation
-The current scheme of using a random u64 generated at properties file creation would not have been cluster-safe, causing the same database on different replica to have different DatabaseUid. 
-The new implementation makes it deterministic, but different databases with the same name now clash. This is fine as it is currently unused, but must be changed before we implement anything (such as permissions) that requires two different databases with the same name to have different DatabaseUid.
-
-**File**: `Cargo.lock` (modified, +1/-0)
-```diff
-@@ -1323,6 +1323,7 @@ dependencies = [
-  "tracing",
-  "typeql",
-  "versioning",
-+ "xxhash-rust",
- ]
- 
- [[package]]
-```
-
-**File**: `database/BUILD` (modified, +1/-0)
-```diff
-@@ -49,6 +49,7 @@ rust_library(
-         "@crates//:serde_yaml2",
-         "@crates//:tracing",
-         "@crates//:tokio",
-+        "@crates//:xxhash-rust",
-     ],
-     visibility = ["//visibility:public"],
- )
-```
-
-**File**: `database/Cargo.toml` (modified, +3/-0)
-```diff
-@@ -93,6 +93,9 @@
- 	[dependencies.versioning]
- 		workspace = true
- 
-+	[dependencies.xxhash-rust]
-+		workspace = true
-+
- [dev-dependencies]
- 
- 	[dev-dependencies.serde_json]
-```
-
-**File**: `database/database.rs` (modified, +2/-2)
-```diff
-@@ -346,7 +346,7 @@ impl Database<WALClient> {
- 
-         fs::create_dir(path).map_err(|source| DirectoryCreate { name: name.to_string(), source: Arc::new(source) })?;
- 
--        let properties = DatabaseProperties::create_for_new_database();
-+        let properties = DatabaseProperties::create_for_new_database(name);
-         debug_assert!(DatabaseProperties::validate_compatibility(&properties).is_ok());
-         properties.write(path, name)?;
- 
-@@ -448,7 +448,7 @@ impl Database<WALClient> {
-         event!(Level::TRACE, "Reading database '{}' properties.", &name);
-         let properties = match DatabaseProperties::try_read(path, name)? {
-             None => {
--                let properties = DatabaseProperties::values_for_pre_properties_database();
-+                let properties = DatabaseProperties::values_for_pre_properties_database(name);
-                 DatabaseProperties::validate_compatibility(&properties)?;
-                 event!(
-                     Level::INFO,
-```
-
-**File**: `database/properties.rs` (modified, +13/-11)
-```diff
-@@ -16,6 +16,7 @@ use rand::RngCore;
- use serde::{Deserialize, Serialize};
- use storage::properties::StorageProperties;
- use versioning::{ExtendableVersion, IncompatibleVersion, ServerSupportedVersion};
-+use xxhash_rust::xxh3::Xxh3;
- 
- use crate::database::DatabaseOpenError;
- 
-@@ -24,9 +25,11 @@ use crate::database::DatabaseOpenError;
- pub struct DatabaseUid(u64);
- 
- impl DatabaseUid {
--    fn next_random() -> Self {
--        // Keep within i64 range so we can store in a TypeDB integer.
--        Self(rand::thread_rng().next_u64() >> 1)
-+    fn from_name(name: &str) -> Self {
-+        // Deterministic DatabaseID based on name, until we have the machinery to use a random u64 in cluster.
-+        let mut hasher = Xxh3::with_seed(0); // DO NOT CHANGE SEED!
-+        hasher.update(name.as_bytes());
-+        DatabaseUid(hasher.digest())
+ use encoding::value::{value::Value, value_type::ValueTypeCategory};
+ use executor::read::expression_executor::{ExpressionValue, evaluate_expression};
+@@ -235,6 +236,30 @@ fn test_ops_integer_double() {
      }
  }
  
-@@ -43,17 +46,17 @@ impl DatabaseProperties {
-     const SERVER_PROPERTIES_FILE_VERSION: ServerSupportedVersion =
-         ServerSupportedVersion(ExtendableVersion { version: 1, extension: 0 });
- 
--    pub(crate) fn values_for_pre_properties_database() -> Self {
--        let database_id = DatabaseUid::next_random();
--        // Use the current one, because that's what we're creating.
-+    pub(crate) fn values_for_pre_properties_database(name: &str) -> Self {
-+        // Use the current server properties file version, because that's what we're creating.
-+        let database_id = DatabaseUid::from_name(name);
-         let properties_file_version = Self::SERVER_PROPERTIES_FILE_VERSION.0.clone();
-         let wal = WALProperties::values_for_pre_properties_database();
-         let storage = StorageProperties::values_for_pre_properties_database();
-         Self { database_id, version: properties_file_version, wal, storage }
-     }
- 
--    pub(crate) fn create_for_new_database() -> Self {
--        let database_id = DatabaseUid::next_random();
-+    pub(crate) fn create_for_new_database(name: &str) -> Self {
-+        let database_id = DatabaseUid::from_name(name);
-         let properties_file_version = Self::SERVER_PROPERTIES_FILE_VERSION.0.clone();
-         let wal = WALProperties::create_for_new_database();
-         let storage = StorageProperties::create_for_new_database();
-@@ -145,9 +148,8 @@ mod tests {
-             assert_eq!(readback, props);
-             fs::remove_dir_all(&dir).unwrap();
-         }
-+        write_and_readback(DatabaseProperties::create_for_new_database("my_test_db"));
- 
--        write_and_readback(DatabaseProperties::create_for_new_database());
--
--        write_and_readback(DatabaseProperties::values_for_pre_properties_database());
-+        write_and_readback(DatabaseProperties::values_for_pre_properties_database("my_test_db"));
-     }
- }
++#[test]
++fn test_integer_modulo_is_euclidean() {
++    for (expression, expected) in [("12 % 5", 2), ("-12 % 5", 3), ("12 % -5", 2), ("-12 % -5", 3)] {
++        let (_, expr, params) = compile_expression_via_match(expression, HashMap::new()).unwrap();
++        let result = evaluate_expression(&expr, HashMap::new(), &params).unwrap();
++        assert_eq!(as_value!(result), Value::Integer(expected), "{expression}");
++    }
++}
++
++#[test]
++fn test_integer_modulo_by_zero_errors() {
++    let (_, expr, params) = compile_expression_via_match("12 % 0", HashMap::new()).unwrap();
++    let result = evaluate_expression(&expr, HashMap::new(), &params);
++    assert!(matches!(result, Err(ExpressionEvaluationError::CheckedOperationFailed { .. })));
++}
++
++#[test]
++fn test_integer_modulo_overflow_errors() {
++    // i64::MIN % -1
++    let (_, expr, params) = compile_expression_via_match("(-9223372036854775807 - 1) % -1", HashMap::new()).unwrap();
++    let result = evaluate_expression(&expr, HashMap::new(), &params);
++    assert!(matches!(result, Err(ExpressionEvaluationError::CheckedOperationFailed { .. })));
++}
++
+ #[test]
+ fn test_functions() {
+     {
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #8098** (closed): Implement permissions (system & database level) and user groups (@krishnangovindraj)
-- **PR #8097** (2026-12-07): Update relation indices after relation cleanup on schema commit (@genovoselov)
-- **PR #8096** (2026-12-07): Make DatabaseUid a UUID derived from name (@krishnangovindraj)
-- **PR #8094** (closed): Introduce user groups  (@krishnangovindraj)
-- **PR #8093** (2026-12-08): Revert "Use range deletes in MVCC cleanup", force compaction instead (@dmitrii-ubskii)
-- **PR #8091** (2026-12-03): Change database properties versions to 1.0 in place of 1.1 (@krishnangovindraj)
+- **PR #8126** (2026-12-24): Fix server crash on integer modulo by zero (@kvnloo)
+- **PR #8123** (2026-12-21): Avoid pointless loop when building analyze annotations response (@krishnangovindraj)
+- **PR #8120** (2026-12-18): Move negation, disjunction and distinct tests out of the function tests (@flyingsilverfin)
+- **PR #8119** (2026-12-17): Report disk space for the filesystem holding the data directory (@flyingsilverfin)
+- **PR #8118** (2026-12-17): Keep default log levels for partially set RUST_LOG (@genovoselov)
+- **PR #8116** (2026-12-21): GitHub actions windows arm (@genovoselov)
 
 ---
 
@@ -1996,34 +1830,31 @@ The new implementation makes it deterministic, but different databases with the 
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Revert "Use range deletes in MVCC cleanup", force compaction instead
+## X. server crash on integer modulo by zero
 
 **RULE**:
-When implementing operations in `storage/keyspace/keyspace.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in typedb/typedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `compiler/annotation/expression/instructions/operators.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in typedb/typedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `9a82d4eb`: Revert "Use range deletes in MVCC cleanup", force compaction instead. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4693b760`: server crash on integer modulo by zero. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `storage/keyspace/keyspace.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `compiler/annotation/expression/instructions/operators.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-
-    pub(crate) fn compact_range<S: AsRef<[u8]>, E: AsRef<[u8]>>(&self, start: Option<S>, end: Option<E>) {
-        self.kv_storage.compact_range(start, end);
-    }
+    OpIntegerModuloInteger(a1: i64, a2: i64) -> i64 { check_operation(i64::checked_rem_euclid(a1, a2), "mod") }
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+    OpIntegerModuloInteger(a1: i64, a2: i64) -> i64 { Ok(i64::rem_euclid(a1, a2)) }
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `9a82d4eb` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4693b760` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

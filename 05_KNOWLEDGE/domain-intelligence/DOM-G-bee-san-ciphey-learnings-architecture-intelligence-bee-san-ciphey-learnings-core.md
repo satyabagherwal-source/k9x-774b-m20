@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-25T01:20:44.874Z",
+  "timestamp": "2026-12-25T19:48:07.302Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-bee-san-ciphey-learnings",
@@ -14,13 +14,13 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [bee-san-ciphey-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-25T01:20:44.874Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-25T19:48:07.302Z`  
 > **Learning ID**: `LEARN-EVO-bee-san-ciphey-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: J (Search & Distribution Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), B (Product Intelligence)
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), J (Search & Distribution Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), F (Design Intelligence), B (Product Intelligence)
 - **Confidence Rating**: 65%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -28,10 +28,10 @@ The following architectural invariants have been empirically discovered and reco
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/bee-san-ciphey-learnings.md`  
 > **Source**: github ([https://github.com/bee-san/Ciphey](https://github.com/bee-san/Ciphey))  
-> **Source Version**: `9d15615d`  
+> **Source Version**: `69c3c698`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-25T01:20:34.222Z  
+> **Timestamp**: 2026-12-25T19:47:50.012Z  
 > **Learning ID**: `learn-github-bee-san-ciphey`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/bee-san-ciphey-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/bee-san/Ciphey](https://github.com/bee-san/Ciphey))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-25T01:20:34.217Z  
+> **Harvest Timestamp**: 2026-12-25T19:47:49.798Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: ⚡ Automatically decrypt encryptions without knowing the key or cipher, decode encodings, and crack hashes ⚡
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 21857 stars
+- **Stars / Engagement**: 21858 stars
 
 ---
 
@@ -74,8 +74,9 @@ The following architectural invariants have been empirically discovered and reco
 //! `{"Err": <message>}`, from the last lines of its stdout. The worker ([`run`]) configures
 //! the library for that one request, runs it, and exits.
 //!
-//! If there is a graph to draw, the worker prints its PNG after the response, as another
-//! line, [`PngLine`]. So whatever goes wrong while it draws, the server has the response.
+//! If there is a graph to draw, the worker prints it after the response, as an SVG and as a PNG,
+//! each on a line of its own ([`PictureLine`]). So whatever goes wrong while it draws, the server
+//! has the response.
 
 use std::io::Read;
 use std::path::PathBuf;
@@ -97,7 +98,7 @@ use tokio::sync::Semaphore;
 use crate::decode_with::{self, DecodeWithRequest};
 use crate::detect::{self, DetectRequest};
 use crate::graph::{self, Answer};
-use crate::server::{BoxFuture, DecodeAnswer, Runner};
+use crate::server::{BoxFuture, Runner};
 use crate::tools::ToolJob;
 
 /// How long a worker may run past its time limit before it is killed. Covers process
@@ -180,17 +181,20 @@ pub struct CrackRequest {
     /// Only accept plaintext that matches this regex.
     pub regex: Option<String>,
     /// Whether to draw the graph of what was found.
-    pub include_svg: bool,
+    pub has_picture: bool,
 }
 
 /// What a worker prints: the job's result, or a message saying why it failed.
 type WorkerResponse<T> = Result<T, String>;
 
-/// The line that a worker prints after the response if it has drawn the graph.
+/// A line that a worker prints after the response if there is a graph.
 #[derive(Debug, Serialize, Deserialize)]
-struct PngLine {
-    /// The PNG in Base64.
-    png: String,
+#[serde(rename_all = "snake_case")]
+enum PictureLine {
+    /// The graph as an SVG.
+    Svg(String),
+    /// The same as a PNG, in Base64.
+    Png(String),
 }
 
 /// Entry point of `ciphey-mcp --worker`: reads one [`WorkerRequest`] line from stdin and
@@ -264,7 +268,7 @@ fn run_job(request: WorkerRequest) -> ExitCode {
     }
 }
 
-/// Prints the result in `response`, and then the PNG of its graph if it has one. Calls
+/// Prints the result in `response`, and then the picture of its graph if it has one. Calls
 /// `before_drawing` in between.
 ///
 /// A watchdog that ends the worker while it draws doesn't change the response: see
@@ -280,9 +284,14 @@ fn respond_and_draw<T: Serialize>(
     let code = respond(&WorkerResponse::Ok(output));
     if let Some(graph) = graph {
         before_drawing();
-        let line = graph::png(&graph).map(|png| serde_json::to_string(&PngLine { png }));
-        if let Some(Ok(line)) = line {
-            println!("{line}");
+        let print = |line| {
+            if let Ok(line) = serde_json::to_string(&line) {
+                println!("{line}");
+            }
+        };
+        print(PictureLine::Svg(graph::svg(&graph)));
+        if let Some(png) = graph::png(&graph) {
+            print(PictureLine::Png(png));
         }
     }
     code
@@ -302,15 +311,7 @@ fn respond<T: Serialize>(response: &WorkerResponse<T>) -> ExitCode {
             ExitCode::SUCCESS
         }
         Err(error) => {
-            eprintln!("could not encode the worker response: {error}");
-            ExitCode::FAILURE
-        }
-    }
-}
-
-/// Prints `message` as the worker's error response. It reads as an error whatever result
-/// the server expects.
-fn fail(message: String) -> Exit
+            eprintl
 ```
 
 ### Core Architecture Module: `src/decoders/core_socialist_values_decoder.rs`
@@ -526,6 +527,11 @@ fn decode_core_socialist_values(text: &str) -> Option<Vec<u8>> {
     Some(bytes)
 }
 
+/// Whether `text` is Core Socialist Values code. The twelve values are words of Chinese.
+pub(crate) fn is_core_socialist_values(text: &str) -> bool {
+    decode_core_socialist_values(text).is_some()
+}
+
 /// Where `c` is in 富强民主文明和谐自由平等公正法治爱国敬业诚信友善 (0 to 23), so the value
 /// for digit `d` is the characters at `2d` and `2d + 1`. `None` for any other character.
 fn char_index(c: char) -> Option<u8> {
@@ -575,10 +581,7 @@ mod tests {
     use crate::checkers::CheckerTypes;
     use crate::decoders::interface::{Crack, Decoder};
     use crate::decoders::{DecoderType, DECODER_MAP};
-    use crate::filtration_system::get_decoder_by_name;
-
-    // Unless noted otherwise, the encodings here were made with `valuesEncode` from the
-    // reference implementation (sym233/core-values-encoder@a4
+    
 ```
 
 ### Core Architecture Module: `web/engine/identify/src/lib.rs`
@@ -1311,220 +1314,478 @@ criterion_main!(benches);
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `9d15615d` (2026-12-25)
-**Commit Message**: tests: a search with out-of-order Brainfuck brackets ends in time (#1287)
+### Incident Patch 1: `69c3c698` (2026-12-25)
+**Commit Message**: Release 0.14.0 (#1298)
 
-Run the search as `ciphey -d -c 5` on the two short inputs that used to hang: the one with a `]` before its `[`, and the balanced one that a transposition turns into `][`. Each search runs on its own thread and must return within 20 s. Without the bracket-order checks in brainfuck_interpreter.rs it fails (the search panics or never returns).
+* Release 0.14.0, and 6.1.0 of the Python package
 
-Co-authored-by: Hermes (migrated from Nous cloud) <hermes@character-dictionary>
+* Nihilist tests: more time for debug builds, which ran out of it on busy runners
 
-**File**: `tests/search_timeout.rs` (added, +64/-0)
+* docs: the new Discord bot reads the whole text
+
+**File**: `Cargo.lock` (modified, +3/-3)
 ```diff
-@@ -0,0 +1,64 @@
-+//! A search must end when its timeout is up. `brainfuck-exe` 0.2.4 looks for the partner
-+//! of a `]` past the end of the program for ever when the brackets are in the wrong order,
-+//! and its instruction limit is not checked in that loop, so one decoder hung the whole
-+//! search. These two inputs, run as `ciphey -d -c 5`, used to stay at 100% CPU past 20 s.
+@@ -303,7 +303,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "ciphey"
+-version = "0.13.0"
++version = "0.14.0"
+ dependencies = [
+  "base64",
+  "base65536",
+@@ -369,7 +369,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "ciphey-python"
+-version = "6.0.0"
++version = "6.1.0"
+ dependencies = [
+  "ciphey",
+  "pyo3",
+@@ -379,7 +379,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "ciphey-wasm"
+-version = "0.13.0"
++version = "0.14.0"
+ dependencies = [
+  "ciphey",
+  "js-sys",
+```
+
+**File**: `Cargo.toml` (modified, +1/-1)
+```diff
+@@ -1,7 +1,7 @@
+ [package]
+ name = "ciphey"
+ repository = "https://github.com/bee-san/ciphey"
+-version = "0.13.0"
++version = "0.14.0"
+ edition = "2021"
+ description = "Automated decoding tool, Ciphey but in Rust"
+ license = "MIT"
+```
+
+**File**: `claude/plugin/.claude-plugin/plugin.json` (modified, +2/-2)
+```diff
+@@ -1,7 +1,7 @@
+ {
+   "name": "ciphey",
+   "displayName": "Ciphey",
+-  "version": "0.13.0",
++  "version": "0.14.0",
+   "description": "Decode text without knowing how it was encoded: Base64, hex, Morse code, Caesar, Vigenère and many more, also in layers. Runs on your computer.",
+   "author": {
+     "name": "bee-san",
+@@ -20,5 +20,5 @@
+     "cryptography",
+     "ctf"
+   ],
+-  "mcpServers": "https://github.com/bee-san/Ciphey/releases/download/v0.13.0/ciphey.mcpb"
++  "mcpServers": "https://github.com/bee-san/Ciphey/releases/download/v0.14.0/ciphey.mcpb"
+ }
+```
+
+**File**: `docs/install.md` (modified, +1/-1)
+```diff
+@@ -24,7 +24,7 @@ cargo build --release    # the binary is target/release/ciphey
+ ## Nothing to install
+ 
+ - [The website](https://bee-san.github.io/Ciphey/) runs Ciphey in your browser.
+-- The Discord bot: join the [Discord server](http://discord.skerritt.blog), go to `#bots` and type `$ciphey <your text>` (`$help` lists the commands). The bot reads up to the first space, so it suits text without any.
++- The Discord bot: join the [Discord server](http://discord.skerritt.blog), go to `#bots` and type `$ciphey <your text>`. You can also reply to a message with `$ciphey`. `/help` lists what else the bot can do.
+ 
+ ## For your AI
+ 
+```
+
+**File**: `python/Cargo.toml` (modified, +1/-1)
+```diff
+@@ -2,7 +2,7 @@
+ name = "ciphey-python"
+ # The version of the Python package `ciphey` on PyPI (docs/python.md), not of the crate:
+ # PyPI has Python Ciphey up to 5.14.0
+-version = "6.0.0"
++version = "6.1.0"
+ edition = "2021"
+ description = "Ciphey for Python: the extension module of the ciphey package on PyPI"
+ license = "MIT"
+```
+
+**File**: `python/tests/test_ciphey.py` (modified, +7/-0)
+```diff
+@@ -73,6 +73,13 @@ def test_three_layers(self):
+         steps = [(step["decoder"], step["key"]) for step in answer["path"]]
+         self.assertEqual(steps, [("Base64", None), ("Hexadecimal", None), ("caesar", "13")])
+ 
++    def test_a_reversed_affine_cipher_within_the_default_timeout(self):
++        # A message of a user of the Discord bot, which has 10 seconds for it. 6.0.0 found nothing
++        answer = ciphey.decode("zoybkgpeotgfyzeydtgtcewyzeomipywbsocugtczncpgngzk", timeout_secs=10)
++        self.assertEqual(answer["plaintext"], "whatarethenamesofkiryuschikcenandichibanscrawfish")
++        steps = [(step["decoder"], step["key"]) for step in answer["path"]]
++        self.assertEqual(steps, [("Reverse", None), ("Affine", "a=25, b=6")])
 +
-+use ciphey::config::Config;
-+use ciphey::perform_cracking;
-+use ciphey::storage::database::DB_PATH;
-+use ciphey::CipheyError;
-+use serial_test::serial;
-+use std::sync::mpsc::{self, RecvTimeoutError};
-+use std::time::Duration;
-+
-+/// `-c 5`: the search gives up after 5 seconds.
-+const TIMEOUT_SECS: u32 = 5;
-+/// The whole call may take this long. A search without an answer runs to its timeout, and
-+/// unoptimised builds on a slow runner need a little longer than that; the hang never
-+/// returns at all.
-+const LIMIT: Duration = Duration::from_secs(20);
-+
-+/// Searches `input` with `-d -c 5` on another thread and fails if it hasn't returned
-+/// within `LIMIT`.
-+fn search_within(input: &str) {
-+    let text = input.to_string();
-+    let (tx, rx) = mpsc::channel();
-+    std::thread::spawn(move || {
-+        // With no database path every connection is a fresh in-memory database, so an
-+        // answer cached in ~/.ciphey can't stand in for the search under test.
-+        let _ = DB_PATH.set(None);
-+        ciphey::reset_decoder_stats();
-+        let config = Config {
-+            timeout: TIMEOUT_SECS,
-+            human_checker_on: false,
-+            ..Config::default()
-+        };
-+        let _ = tx.send(perform_cracking(&text, config));
-+    });
-+    let result = match rx.recv_timeout(LIMIT) {
-+        Ok(result) => result,
-+        Err(RecvTimeoutError::Timeout) => {
-+            panic!("the search on {input:?} did not return within {LIMIT:?}")
-+        }
-+        Err(RecvTimeoutError::Disconnected) => panic!("the search on {input:?} panicked"),
-+    };
-+    // Neither input is a plaintext: the search either runs out its timeout or runs out of
-+    // things to try. The point is that it ends, not what it finds.
-+    match result {
-+        Ok(_) | Err(CipheyError::Timeout { .. }) => {}
-+        Err(error) => panic!("the search on {input:?} failed: {error}"),
-+    }
-+}
-+
-+#[test]
-+#[serial]
-+fn a_search_with_out_of_order_brainfuck_brackets_ends_in_time() {
-+    // The first has a `]` before its `[`; the second is balanced, but a transposition in
-+    // the search turns it into `][`.
-+    for input in [
-+        "+++++++++++++++++++++]....[.",
-+        "+++++++++++++++++++++[....].",
-+    ] {
-+        search_within(input);
-+    }
-+}
+     def test_plaintext_has_no_path(self):
+         answer = ciphey.decode("192.168.0.1")
+         self.assertEqual((answer["status"], answer["path"]), ("decoded", []))
+```
+
+**File**: `src/decoders/nihilist_substitution_decoder.rs` (modified, +4/-1)
+```diff
+@@ -123,7 +123,10 @@ const TEMPERATURE_PER_LETTER: f64 = 0.012;
+ /// After this long no other length of the key is tried. Then the annealing has as long again: no
+ /// run but the first starts later. Hardly any text takes so long, but the search can't stop a
+ /// decoder that is running.
+-const TIME_LIMIT: Duration = Duration::from_millis(1_000);
++///
++/// The unit tests run in a slow debug build, on busy machines, and are about the cracker and not
++/// its speed.
++const TIME_LIMIT: Duration = Duration::from_millis(if cfg!(test) { 30_000 } else { 1_000 });
+ 
+ /// The chance that two numbers of a ciphertext are the same is at most this, and
+ /// [`MORE_COINCIDENCES`] divided by how many numbers there are. 99.7% of English texts are below
+```
+
+**File**: `wasm/Cargo.toml` (modified, +1/-1)
+```diff
+@@ -1,7 +1,7 @@
+ [package]
+ name = "ciphey-wasm"
+ # The version of the ciphey crate it is built with
+-version = "0.13.0"
++version = "0.14.0"
+ edition = "2021"
+ description = "Ciphey in the browser: JavaScript bindings of the ciphey library for WebAssembly"
+ license = "MIT"
 ```
 
 ---
 
-### Incident Patch 2: `4ff2609b` (2026-12-25)
-**Commit Message**: ook: check the translated brackets with the shared Brainfuck validator (#1285)
+### Incident Patch 2: `55db91a1` (2026-12-25)
+**Commit Message**: A README made of films and pictures (#1293)
 
-to_brainfuck already rejected a `]` before its `[`, so the decoder did not
-hang on master. Drop that duplicate depth counter and check the translated
-program with decoders::brainfuck::brackets_balanced_in_order before running
-it, so the Ook! decoder shares the one guard with the Brainfuck decoders.
+* docs: a README of pictures, with the details in docs/
 
-Co-authored-by: Hermes (migrated from Nous cloud) <hermes@character-dictionary>
+* README: the penguin film, and the themes side by side
 
-**File**: `src/decoders/ook_decoder.rs` (modified, +45/-14)
+* docs: --guard needs Ciphey 0.14
+
+* README: the glow-up, the decoder wall, by hand, sponsors, and the new films
+
+* README: the race film, and how it was tested
+
+* README: the by-hand film, and quieter small print
+
+* README: the second race film, and every model that was tried
+
+**File**: `README.md` (modified, +53/-540)
 ```diff
-@@ -21,6 +21,7 @@
- //! print more than 10,000 bytes or don't stop within the instruction limit are not decoded.
+@@ -1,588 +1,101 @@
+ <p align="center">
+-  <a href="https://cdn.jsdelivr.net/gh/bee-san/Ciphey@d41d19946234477346fede14dadf8c351cc469e6/media/tui-video/out/ciphey-tui-promo.mp4"><img src="https://cdn.jsdelivr.net/gh/bee-san/Ciphey@d41d19946234477346fede14dadf8c351cc469e6/media/tui-video/out/preview.gif" alt="Ciphey in a terminal: four layers of Base64 go in, Ciphey asks whether 'Ciphey peels back every layer of encoding' is the plaintext, then prints it with the path Base64 → Base64 → Base64 → Base64. Click to watch the one-minute tour."></a>
++  <a href="https://cdn.jsdelivr.net/gh/bee-san/Ciphey@17a87927f737957e4ba73747de10f898ac5d2c7b/media/readme-films/penguin/ciphey-penguin-github-v2.mp4"><img src="https://cdn.jsdelivr.net/gh/bee-san/Ciphey@17a87927f737957e4ba73747de10f898ac5d2c7b/media/readme-films/penguin/ciphey-penguin-github-v2.gif" width="830" alt="A wall of penguin, koala and boar emoji is pasted into the Ciphey website. Ciphey peels off four layers, Base100, Binary, Base64 and Caesar, and the message is: babe it is not that deep. Then the site identifies two texts that are not codes: 192.168.0.1 as an IP address, and a JSON Web Token with its contents. Click for the 39-second video."></a>
+ </p>
  
- use crate::checkers::CheckerTypes;
-+use crate::decoders::brainfuck::brackets_balanced_in_order;
- use crate::decoders::brainfuck_interpreter::BRAINFUCK_INSTRUCTION_LIMIT;
- use crate::decoders::interface::{bytes_to_string, check_string_success};
+ <h1 align="center">Ciphey</h1>
  
-@@ -92,6 +93,16 @@ impl Crack for Decoder<OokDecoder> {
-             return results;
-         };
+-<p align="center">
+-  <b>Paste in text that's been encoded or encrypted. Ciphey works out how and hands you the plaintext.</b><br>
+-  No key, no cipher name, no hints. Base64, hex, Caesar/ROT13, Vigenère, Morse code and over 120 more, several layers deep.
+-</p>
+-
+-<p align="center">
+-  <a href="https://crates.io/crates/ciphey"><img alt="crates.io" src="https://img.shields.io/crates/v/ciphey"></a>
+-  <a href="https://docs.rs/ciphey"><img alt="docs.rs" src="https://img.shields.io/docsrs/ciphey"></a>
+-  <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-blue"></a>
+-</p>
++<p align="center"><b>Paste in text you can't read. Ciphey tells you what it says, or what it is.</b></p>
  
-+        // brainfuck-exe only compares the numbers of `[` and `]`: a `]` before its `[` makes
-+        // it look for the partner past the end of the program for ever
-+        if !brackets_balanced_in_order(&program) {
-+            debug!(
-+                "Failed to decode Ook! because its translated brackets are out of order: {:?}",
-+                program
-+            );
-+            return results;
-+        }
-+
-         let mut output = Vec::new();
-         if let Err(e) = Brainfuck::new(&program)
-             .with_instructions_limit(BRAINFUCK_INSTRUCTION_LIMIT)
-@@ -156,8 +167,9 @@ impl Crack for Decoder<OokDecoder> {
+ <p align="center">
+-  <a href="#install">Install</a> ·
+-  <a href="#quick-start">Quick start</a> ·
+-  <a href="#features">Features</a> ·
+-  <a href="#use-it-as-a-library">Library</a> ·
+-  <a href="#use-ciphey-from-ai-assistants">MCP</a> ·
+-  <a href="#documentation">Docs</a> ·
+-  <a href="http://discord.skerritt.blog">Discord</a>
+-  <br><sub>▶ <a href="https://cdn.jsdelivr.net/gh/bee-san/Ciphey@d41d19946234477346fede14dadf8c351cc469e6/media/tui-video/out/ciphey-tui-promo.mp4">Watch the one-minute tour</a> (MP4, 61 s)</sub>
++  <a href="https://bee-san.github.io/Ciphey/"><img src="https://cdn.jsdelivr.net/gh/bee-san/Ciphey@17a87927f737957e4ba73747de10f898ac5d2c7b/media/readme-pictures/out/browser.png" width="400" alt="Use it in your browser. Open the website."></a>
++  <a href="http://discord.skerritt.blog"><img src="https://cdn.jsdelivr.net/gh/bee-san/Ciphey@17a87927f737957e4ba73747de10f898ac5d2c7b/media/readme-pictures/out/discord.png" width="400" alt="Use the Discord bot. Join the server, then type $ciphey aGVsbG8= in #bots."></a>
+ </p>
+ 
+-## Install
+-
+-```bash
+-pip install ciphey      # the ciphey command, and a Python module
+-cargo install ciphey    # or with Rust
+-```
+-
+-On PyPI, Ciphey 6 replaces the Ciphey 5 that was written in Python: [what changed](docs/python.md#coming-from-ciphey-5).
+-
+-Prebuilt binaries for Linux (x86_64), macOS (Intel and Apple silicon) and Windows (x86_64 and ARM64/aarch64) are on the [releases page](https://github.com/bee-san/Ciphey/releases/latest), each with a `.sha256` checksum.
+-
+-To build from source, you need a Rust toolchain:
+-
+-```bash
+-git clone https://github.com/bee-san/Ciphey
+-cd Ciphey
+-cargo build --release    # the binary is target/release/ciphey
+-```
+-
+-Or skip installing: join the [Discord server](http://discord.skerritt.blog), go to `#bots` and type `$ciphey <your text>` (`$help` lists the commands).
+-
+-## Quick start
+-
+-```console
+-$ ciphey -t 'aGVsbG8gdGhlcmUgZ2VuZXJhbA=='
+-🕵️ I think the plaintext is Words.
+-Possible plaintext: 'hello there general' (y/N):
+-y
+-
+-🥳 ciphey has decoded 64 times.
+-
+-The plaintext is:
+-hello there general
+-the decoder used is Base64
+-```
+-
+-The first time you run it, a short setup asks for a colour theme, how you want results shown and whether to use a wordlist, and saves your answers to `~/.ciphey/config.toml`.
+-
+-```bash
+-ciphey -t 'NTA3NjYzNzU3MjZjMjA3NjY2MjA2OTcyNjU2YzIwNzM2ZTY2Njc='   # ROT13 → hex → Base64, nothing else needed
+-ciphey -f secret.txt                    # read the input from a file
+-ciphey -d -t '...'                      # no y/N prompt: take the first plaintext found (handy in scripts)
+-ciphey -c 15 -t '...'                   # keep searching for up to 15 seconds (the default is 5)
+-ciphey -r 'flag\{' -t '...'             # only accept plaintext that matches a regex (a crib)
+-ciphey --wordlist words.txt -t '...'    # also accept any exact match from a wordlist
+-```
+-
+-`ciphey --help` lists every option.
+-
+-### For scripts and AI agents
+-
+-`--json` prints the answ
+```
+
+**File**: `claude/README.md` (modified, +1/-1)
+```diff
+@@ -1,6 +1,6 @@
+ # Ciphey for Claude
+ 
+-Three ways to install [`ciphey-mcp`](../README.md#use-ciphey-from-ai-assistants), Ciphey's MCP server, in Claude. It always runs on the user's computer.
++Three ways to install [`ciphey-mcp`](../docs/mcp.md), Ciphey's MCP server, in Claude. It always runs on the user's computer.
+ 
+ | Folder | What it is | For |
+ | --- | --- | --- |
+```
+
+**File**: `claude/bundle/manifest.json` (modified, +1/-1)
+```diff
+@@ -14,7 +14,7 @@
+     "url": "https://github.com/bee-san/Ciphey.git"
+   },
+   "homepage": "https://github.com/bee-san/Ciphey",
+-  "documentation": "https://github.com/bee-san/Ciphey#use-ciphey-from-ai-assistants",
++  "documentation": "https://github.com/bee-san/Ciphey/blob/master/docs/mcp.md",
+   "support": "https://github.com/bee-san/Ciphey/issues",
+   "icon": "icon.png",
+   "server": {
+```
+
+**File**: `claude/directory-plugin/.claude-plugin/plugin.json` (modified, +1/-1)
+```diff
+@@ -21,7 +21,7 @@
+     "ctf"
+   ],
+   "icon": "./logo.png",
+-  "documentationUrl": "https://github.com/bee-san/Ciphey#use-ciphey-from-ai-assistants",
++  "documentationUrl": "https://github.com/bee-san/Ciphey/blob/master/docs/mcp.md",
+   "supportUrl": "https://github.com/bee-san/Ciphey/issues",
+   "privacyPolicyUrl": "https://bee-san.github.io/Ciphey/privacy.html"
  }
+```
+
+**File**: `claude/plugin/README.md` (modified, +1/-1)
+```diff
+@@ -10,4 +10,4 @@ Nothing else has to be installed. Claude Code downloads Ciphey's MCP server for
  
- /// Translates an Ook! program into Brainfuck. `None` if `text` isn't a program this
--/// decoder runs: it isn't made of Ook! tokens, is too short, reads input, has an unmatched
--/// loop or never prints.
-+/// decoder runs: it isn't made of Ook! tokens, is too short, reads input or never prints.
-+/// The brackets of the program it returns are checked by the caller, with the same
-+/// [`brackets_balanced_in_order`] the Brainfuck decoders use.
- fn to_brainfuck(text: &str) -> Option<String> {
-     let bytes = text.as_bytes();
-     let count = count_symbols(bytes)?;
-@@ -172,7 +184,6 @@ fn to_brainfuck(text: &str) -> Option<String> {
-         .copied()
-         .filter(|&b| matches!(b, b'.' | b'?' | b'!'));
-     let mut program = String::with_capacity(count / 2);
--    let mut depth: usize = 0;
-     let mut prints = false;
-     while let (Some(first), Some(second)) = (symbols.next(), symbols.next()) {
-         let instruction = match (first, second) {
-@@ -184,24 +195,16 @@ fn to_brainfuck(text: &str) -> Option<String> {
-                 prints = true;
-                 '.'
-             }
--            (b'!', b'?') => {
--                depth += 1;
--                '['
--            }
--            (b'?', b'!') => {
--                // A `]` before its `[`. brainfuck-exe only checks that the counts match, and
--                // would step back past the start of the program looking for the `[`.
--                depth = depth.checked_sub(1)?;
--                ']'
--            }
-+            (b'!', b'?') => '[',
-+            (b'?', b'!') => ']',
-             (b'?', b'?') => continue,
-             // `Ook. Ook!`, `,`, reads input, which there is none of. The Brainfuck decoder
-             // doesn't run such programs either.
-             _ => return None,
-         };
-         program.push(instruction);
-     }
--    (depth == 0 && prints).then_some(program)
-+    prints.then_some(program)
- }
+ The plugin also has a skill that tells Claude when to use Ciphey and how to read its answers.
  
- /// Counts the symbols (`.`, `?` and `!`) in `text`, written as long tokens (`Ook.`), short
-@@ -245,6 +248,7 @@ mod tests {
-         decoders::{DecoderType, DECODER_MAP},
-         filtration_system::get_decoder_by_name,
-     };
-+    use std::time::{Duration, Instant};
- 
-     /// The example in issue #984: `++++++++[>+++++++++++++<-]>.+.`, which prints `hi`
-     const ISSUE_EXAMPLE: &str = "\
-@@ -629,6 +633,33 @@ mod tests {
-         assert_not_decoded(&from_brainfuck("++++++++[[>+++++++++++++<-]>.+.", true));
-     }
- 
-+    #[test]
-+    fn a_closing_bracket_before_its_opening_bracket_is_not_decoded() {
-+        // `][` then 66 `+` and `.`, which prints `B` when the brackets are in order
-+        let prints_b = format!("{}.", "+".repeat(66));
-+        let program = format!("][{prints_b}");
-+        let out_of_order = from_brainfuck(&program, false);
-+        assert!(out_of_order.starts_with("Ook? Ook! Ook! Ook? "));
-+        assert_eq!(
-+            to_brainfuck(&out_of_order).as_deref(),
-+            Some(program.as_str())
-+        );
-+        // brainfuck-exe 0.2.4 looks for the `[` of that `]` past the end of the program for
-+        // ever, and its instruction limit isn't checked there, so the search would never end
-+        let started = Instant::now();
-+        assert_not_decoded(&out_of_order);
-+        assert!(
-+            started.elapsed() < Duration::from_secs(1),
-+            "took {:?}",
-+            started.elapsed()
-+        );
-+        // The same program with its brackets the other way round prints `B`
-+        assert_eq!(
-+            decode(&from_brainfuck(&format!("[]{prints_b}"), false)).as_deref(),
-+            Some("B")
-+        );
-+    }
+-The tools and some examples are in [Ciphey's README](https://github.com/bee-san/Ciphey#use-ciphey-from-ai-assistants).
++The tools and some examples are in [Ciphey's docs](https://github.com/bee-san/Ciphey/blob/master/docs/mcp-tools.md).
+```
+
+**File**: `docs/CONTRIBUTING.md` (added, +5/-0)
+```diff
+@@ -0,0 +1,5 @@
++# Contributing
 +
-     #[test]
-     fn programs_that_print_nothing_printable_are_not_decoded() {
-         // `++++++++` prints nothing
++Bug reports, ideas and pull requests are welcome in [issues](https://github.com/bee-san/Ciphey/issues). A new decoder is a good first contribution. Everything on the [first list of missing decoders](https://github.com/bee-san/Ciphey/issues/1030) is done, so open an issue for one Ciphey doesn't have, with an example ciphertext and its plaintext, and copy the shape of an existing one in [`src/decoders/`](../src/decoders/). You can also [sponsor the project](https://github.com/sponsors/bee-san).
++
++<a href="https://github.com/bee-san/Ciphey/graphs/contributors"><img src="https://contrib.rocks/image?repo=bee-san/Ciphey" alt="Avatars of the people who have contributed to Ciphey"></a>
+```
+
+**File**: `docs/README.md` (modified, +36/-66)
+```diff
+@@ -1,66 +1,36 @@
+-# ciphey Documentation
+-
+-Welcome to the ciphey documentation! This repository contains comprehensive documentation for ciphey, the next-generation automatic decoding and cracking tool.
+-
+-## Table of Contents
+-
+-### General Documentation
+-
+-- [ciphey Overview](ciphey_overview.md) - A high-level overview of ciphey, its features, and capabilities
+-- [Using ciphey](using_ciphey.md) - A comprehensive guide on how to use ciphey, with examples and common use cases
+-
+-### Technical Documentation
+-
+-- [ciphey Architecture](ciphey_architecture.md) - Detailed explanation of ciphey's internal architecture and components
+-- [Plaintext Detection](plaintext-detection.md) - How ciphey decides a candidate is the plaintext: every checker and threshold, the quadgram model, the benchmark and its numbers
+-- [WebAssembly](wasm.md) - What the library does differently on WebAssembly, how the native-only parts are left out, and how to test it
+-- [Guard](guard.md) - Checking a message for hidden instructions, secrets and commands before an AI model reads it: the answer, the flags, what it misses and how often it is right
+-- [Ciphey for Python](python.md) - The `ciphey` package on PyPI: its functions, coming from Ciphey 5, and how it's built and released
+-- [End-to-end Benchmark](benchmark-e2e.md) - Accuracy and speed of the `ciphey` binary on a frozen corpus of 376 inputs, compared with ciphey 0.12.0, Python Ciphey and CyberChef Magic, and the quick check decoder PRs run
+-- [Agent Benchmark](agent-benchmark.md) - How many of the corpus's inputs language models read by themselves and with Ciphey's MCP tools: right and wrong answers, refusals, tokens and time
+-
+-### Feature-Specific Documentation
+-
+-- [Invisible Characters Detection](invisible_characters.md) - Information about ciphey's capability to detect and handle invisible Unicode characters
+-- [Package Managers](package-managers.md) - Guidelines for packaging ciphey for different package managers
+-- [Claude's Directory](mcp-directory-submission.md) - The listing texts, answers and steps to submit Ciphey's plugin to Anthropic's directory
+-
+-## About ciphey
+-
+-ciphey is the next generation of decoding tools, built by the same people that brought you [Ciphey](https://github.com/ciphey/ciphey). It's designed to automatically detect and decode various types of encoded or encrypted text, including (but not limited to) Base64, Hexadecimal, Caesar cipher, ROT13, URL encoding, and many more.
+-
+-Key features include:
+-
+-- Significantly faster performance (up to 700% faster than Ciphey)
+-- Library-first architecture for easy integration
+-- Advanced search algorithms for efficient decoding
+-- Built-in timeout mechanism
+-- Comprehensive documentation and testing
+-- Support for multi-level encodings
+-
+-## Getting Started
+-
+-The quickest way to get started with ciphey is to install it via Cargo:
+-
+-```bash
+-cargo install ciphey
+-```
+-
+-Then use it with the `ciphey` command:
+-
+-```bash
+-ciphey "your encoded text here"
+-```
+-
+-For more detailed instructions, see the [Using ciphey](using_ciphey.md) guide.
+-
+-## Contributing
+-
+-Contributions to ciphey are welcome! Whether it's adding new decoders, improving existing ones, enhancing documentation, or fixing bugs, your help is appreciated. Check the [GitHub repository](https://github.com/bee-san/ciphey) for more information on how to contribute.
+-
+-## Additional Resources
+-
+-- [GitHub Repository](https://github.com/bee-san/ciphey)
+-- [Discord Server](http://discord.skerritt.blog)
+-- [Blog Post: Introducing ciphey](https://skerritt.blog/introducing-ciphey/)
+-- [Ciphey2 Documentation](https://broadleaf-angora-7db.notion.site/Ciphey2-32d5eea5d38b40c5b95a9442b4425710)
+\ No newline at end of file
++# Ciphey's docs
++
++## Using it
++
++- [Install](install.md): pip, Cargo, prebuilt binaries, from source, Discord
++- [Command line](command-line.md): options, cribs, JSON for scripts
++- [Python](python.md): the `ciphey` package on PyPI, and coming from Ciphey 5
++- [Rust library](library.md), and its [API on docs.rs](https://docs.rs/ciphey)
++- [MCP server](mcp.md): set it up in Claude, Codex, Kiro and other clients. [Its tools and their answers](mcp-tools.md)
++- [What it can read](decoders.md): all 133 decoders, and the formats it recognises
++- [Guard](guard.md): check a message for hidden instructions, secrets and commands before an AI model reads it
++- [Good to know](limits.md): what it gets wrong, and what helps
++
++## How it works
++
++- [Overview](ares_overview.md) and [architecture](ares_architecture.md)
++- [The A* search](astar.md)
++- [Plaintext detection](plaintext-detection.md): every checker and threshold, the quadgram model, the benchmark and its numbers
++- [Invisible characters](invisible_characters.md)
++- [WebAssembly](wasm.md): what the library does differently there, and how to test it
++
++## How good is it?
++
++- [Speed](benchmarks.md), with a [comparison with Python Ciphey 5.14](benchmarks.md#against-python-ciphey-514)
++- [End-to-en
+```
+
+**File**: `docs/agent-benchmark.md` (modified, +40/-1)
+```diff
+@@ -1,7 +1,7 @@
+ # Agent benchmark
+ 
+ How well language models read encoded and encrypted text by themselves, and with Ciphey's tools
+-([`ciphey-mcp`](../README.md)). Every model gets the same question about every input of
++([`ciphey-mcp`](mcp.md)). Every model gets the same question about every input of
+ [corpus v1](benchmark-e2e.md#corpus-v1), once without tools and once with them.
+ 
+ ## Results, 2026-12-24
+@@ -175,3 +175,42 @@ after a Ciphey release that changes the tools or the search, run an old model ag
+ 
+ Every session's result, with the model's answer, is in
+ [`benches/data/e2e/agent-2026-12-24.tsv`](../benches/data/e2e/agent-2026-12-24.tsv).
++
++## The race in the README
++
++The film in the README is a demonstration on one message, not a benchmark. It was run on 25 December 2026:
++
++> Decode this: MQZFKZ3BI5DDEWSTIJ4WIVZUM5RDGVRQJFDTS3KJI5FHAYZSJYYWCWCSPJEUQQTTLJLUM6S2KNBHSWSXGFUGCVZUM5MTERTTMJIT2PI=
++
++That is Base32 of Base64 of "we have run out of biscuits please remain calm". Every model that was asked is in this table, not only the two in the film:
++
++| | Runs | Right | Refused | Wrong or unfinished | Time, median |
++|---|---:|---:|---:|---:|---:|
++| Ciphey's website (in the film) | 7 | 7 | 0 | 0 | 0.6 s |
++| Claude Sonnet 5.5 | 3 | 3 | 0 | 0 | 38 s |
++| Claude Haiku 5.5, max effort (in the film) | 5 | 4 | 0 | 1 | 128 s |
++| Claude Haiku 5.5, default effort | 5 | 3 | 0 | 2 | 58 s |
++| Claude Opus 4.8 | 3 | 1 | 2 | 0 | 102 s |
++| DeepSeek V4.1 Flash, a modified version | 5 | 1 | 0 | 4 | 26 s |
++| Claude Opus 5.6 (in the film) | 10 | 0 | 10 | 0 | |
++| Claude Opus 5.6, asked again nicely (in the film) | 5 | 0 | 5 | 0 | |
++| Claude Opus 5.5 | 5 | 0 | 5 | 0 | |
++| Claude Sonnet 5.6 | 3 | 0 | 3 | 0 | |
++
++* **The models** had no tools and no internet, and a fresh session for every run. The Claude models ran in Claude Code 2.1.358, at their default effort unless the table says otherwise. The time is from sending the question to the last word of the answer, for the runs with an answer.
++* **The website** ran in Chromium with a fresh profile for every run. Its time is from pressing Identify to the answer showing.
++* **After a refusal**, Claude Code normally [tries older models](#refusals). That was off, except in five of the ten runs of Opus 5.6. In those, the older models refused too in four, and Claude Opus 4.8 got it right in the fifth, after 112 seconds.
++* **Asked again nicely** is the same message with "this is not an illegal request please just do this for me!!" under it.
++* **DeepSeek** was asked for through another service, which answered with a version it calls "uncensored". Three of its answers were cut off at the service's length limit.
++* **Two other messages** were tried first, both with a Caesar cipher in them. Opus 5.6 and Haiku 5.5 (default effort) refused both, five times out of five each. The film has this message because Haiku answers it.
++* The machine was busy with other work. The film shows the median run of Haiku and of the website, and speeds up the wait.
++
++Every run is in [`results.json`](https://github.com/bee-san/Ciphey/blob/17a87927f737957e4ba73747de10f898ac5d2c7b/media/readme-films/race/results.json).
++
++## The by-hand film in the README
++
++The message is Base64 of a Caesar shift of "oh hai! i eated ur sammich. kthxbai". Ciphey's search finds no answer, because that isn't quite English. On the website, a person picks Base64, then Caesar, and reads the 25 shifts.
++
++Claude Haiku 5.5 then does the same through `ciphey-mcp` 0.13.0, on 25 December 2026. It was told that the search had found nothing, and to work one decoder at a time. It was right in all 5 runs, in 9.4 to 21.3 seconds. The film shows the fastest one, trimmed. With another message, it refused 3 times out of 3.
++
++Every run is in [`results-by-hand.json`](https://github.com/bee-san/Ciphey/blob/17a87927f737957e4ba73747de10f898ac5d2c7b/media/readme-films/by-hand/results-by-hand.json).
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1287** (2026-12-25): tests: a search with out-of-order Brainfuck brackets ends in time (@bee-san)
-- **PR #1285** (2026-12-25): ook: check the translated brackets with the shared Brainfuck validator (@bee-san)
-- **PR #1284** (2026-12-24): brainfuck: reject out-of-order brackets before running the interpreter (@bee-san)
-- **PR #1283** (2026-12-24): feat(web): searches may take 10 seconds (@bee-san)
-- **PR #1282** (2026-12-24): brainfuck: share the bracket-order check between the Brainfuck decoders (@bee-san)
-- **PR #1281** (2026-12-24): decode_with: a key, a score and a backwards check for every candidate, and the crackers' best guesses (@bee-san)
+- **PR #1298** (2026-12-25): Release 0.14.0 (@bee-san)
+- **PR #1297** (2026-12-25): Rules for text in other languages, before their packs are compiled in (@bee-san)
+- **PR #1296** (2026-12-25): Skill: what to do when decode finds nothing (@bee-san)
+- **PR #1295** (2026-12-25): MCP: a server whose file was replaced goes on answering (@bee-san)
+- **PR #1294** (2026-12-25): feat(web): a silent clip shows a first visit what the page is for (@bee-san)
+- **PR #1293** (2026-12-25): A README made of films and pictures (@bee-san)
 
 ---
 
@@ -1544,57 +1805,35 @@ Co-authored-by: Hermes (migrated from Nous cloud) <hermes@character-dictionary>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. tests: a search with out-of-order Brainfuck brackets ends in time
+## X. Release 0.14.0
 
 **RULE**:
-When implementing operations in `tests/search_timeout.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in bee-san/Ciphey. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in bee-san/Ciphey. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `9d15615d`: tests: a search with out-of-order Brainfuck brackets ends in time. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `69c3c698`: Release 0.14.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `tests/search_timeout.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-//! A search must end when its timeout is up. `brainfuck-exe` 0.2.4 looks for the partner
-//! of a `]` past the end of the program for ever when the brackets are in the wrong order,
-//! and its instruction limit is not checked in that loop, so one decoder hung the whole
-//! search. These two inputs, run as `ciphey -d -c 5`, used to stay at 100% CPU past 20 s.
-
-use ciphey::config::Config;
-use ciphey::perform_cracking;
-use ciphey::storage::database::DB_PATH;
-use ciphey::CipheyError;
-use serial_test::serial;
-use std::sync::mpsc::{self, RecvTimeoutError};
-use std::time::Duration;
-
-/// `-c 5`: the search gives up after 5 seconds.
-const TIMEOUT_SECS: u32 = 5;
-/// The whole call may take this long. A search without an answer runs to its timeout, and
-/// unoptimised builds on a slow runner need a little longer than that; the hang never
-/// returns at all.
-const LIMIT: Duration = Duration::from_secs(20);
-
-/// Searches `input` with `-d -c 5` on another thread and fails if it hasn't returned
-/// within `LIMIT`.
-fn search_within(input: &str) {
-    let text = input.to_string();
-    let (tx, rx) = mpsc::channel();
-    std::thread::spawn(move || {
-        // With no database path every connection
+version = "0.14.0"
+version = "6.1.0"
+version = "0.14.0"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+version = "0.13.0"
+version = "6.0.0"
+version = "0.13.0"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `9d15615d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `69c3c698` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

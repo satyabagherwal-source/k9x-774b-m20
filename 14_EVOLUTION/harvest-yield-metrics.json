@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-25T19:09:19.691Z",
-  "total_cycles_completed": 20517,
-  "total_learnings_persisted": 20517,
-  "total_rules_promoted": 17252,
+  "last_updated": "2026-12-25T19:47:56.670Z",
+  "total_cycles_completed": 20520,
+  "total_learnings_persisted": 20520,
+  "total_rules_promoted": 17255,
   "history": [
-    {
-      "timestamp": "2026-12-24T19:56:56.129Z",
-      "repository": "RustCrypto/hashes",
-      "learningId": "learn-github-rustcrypto-hashes",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-24T19:56:59.290Z",
-      "repository": "dragonflydb/dragonfly",
-      "learningId": "learn-github-dragonflydb-dragonfly",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-24T20:13:21.021Z",
-      "repository": "axoviq-ai/synthadoc",
-      "learningId": "learn-github-axoviq-ai-synthadoc",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-24T20:13:23.887Z",
       "repository": "mudler/locate-anything.cpp-gguf",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-25T19:09:19.691Z",
       "repository": "komako-workshop/stringers",
       "learningId": "learn-github-komako-workshop-stringers",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-25T19:47:51.811Z",
+      "repository": "bee-san/Ciphey",
+      "learningId": "learn-github-bee-san-ciphey",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-25T19:47:55.006Z",
+      "repository": "typedb/typedb",
+      "learningId": "learn-github-typedb-typedb",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-25T19:47:56.670Z",
+      "repository": "dathere/qsv",
+      "learningId": "learn-github-dathere-qsv",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

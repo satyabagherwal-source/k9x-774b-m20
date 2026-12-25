@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-25T19:33:39.471Z",
-    "lastVerified": "2026-12-25T19:33:39.471Z",
+    "lastChecked": "2026-12-25T19:48:00.773Z",
+    "lastVerified": "2026-12-25T19:48:00.773Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -202,14 +202,14 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-25T18:37:21.459Z",
-    "lastVerified": "2026-12-25T18:37:21.459Z",
+    "lastChecked": "2026-12-25T19:47:54.817Z",
+    "lastVerified": "2026-12-25T19:47:54.817Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
-    "contentHash": "ab1e5d0005103a279302442d65650bb74f930d2a451ac0c995e2914abd70ce69",
+    "contentHash": "a4deec058f8c94acac4f01be8288c815fd55fadc852bd69c290ea991d33048db",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -801,13 +801,13 @@
     "officialUrl": "https://github.com/bee-san/Ciphey",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-25T08:33:14.775Z",
-    "lastVerified": "2026-12-25T08:33:14.775Z",
+    "lastChecked": "2026-12-25T19:47:49.798Z",
+    "lastVerified": "2026-12-25T19:47:49.798Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-bee-san-ciphey",
-    "contentHash": "7c0430a6078225a938c2d0345b6a72e15aa8e12d39158d9a32f095a256784d91",
-    "promotedRulesCount": 3,
+    "contentHash": "f104d175d9a4df73496b67b582d66d067eb268c6b59352b62b0bc55e4fdc2e9f",
+    "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
@@ -1312,9 +1312,9 @@
   "googleworkspace-cli": {
     "name": "cli",
     "officialUrl": "https://github.com/googleworkspace/cli",
-    "lastChecked": "2026-12-23T20:17:51.616Z",
+    "lastChecked": "2026-12-25T19:47:35.762Z",
     "revisionIdentifier": "a03c82b8",
-    "lastVerified": "2026-12-23T20:17:51.616Z"
+    "lastVerified": "2026-12-25T19:47:35.762Z"
   },
   "hf-lightricks-ltx-2.5": {
     "name": "Lightricks/LTX-2.5",
@@ -4077,11 +4077,21 @@
     "lastVerified": "2026-12-25T16:33:47.676Z"
   },
   "typedb-typedb": {
-    "name": "typedb",
+    "name": "typedb/typedb",
     "officialUrl": "https://github.com/typedb/typedb",
-    "lastChecked": "2026-12-24T07:15:12.446Z",
-    "revisionIdentifier": "65d0fba3",
-    "lastVerified": "2026-12-24T07:15:12.446Z"
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-25T19:47:53.249Z",
+    "lastVerified": "2026-12-25T19:47:53.249Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-typedb-typedb",
+    "contentHash": "5e0f78d423f0f85d41d25cb5f601d10780abd39b1154b7d22367c90675af5ded",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 1,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "sharkdp-pastel": {
     "name": "pastel",
@@ -4684,9 +4694,9 @@
   "infracost-infracost": {
     "name": "infracost",
     "officialUrl": "https://github.com/infracost/infracost",
-    "lastChecked": "2026-12-24T11:03:05.970Z",
+    "lastChecked": "2026-12-25T19:47:43.277Z",
     "revisionIdentifier": "5179e435",
-    "lastVerified": "2026-12-24T11:03:05.970Z"
+    "lastVerified": "2026-12-25T19:47:43.277Z"
   },
   "skytable-skytable": {
     "name": "skytable",
@@ -9485,5 +9495,19 @@
     "lastChecked": "2026-12-25T19:33:29.478Z",
     "revisionIdentifier": "59e78e1a",
     "lastVerified": "2026-12-25T19:33:29.478Z"
+  },
+  "indexcraft-ai-seo-audit-agent": {
+    "name": "ai-seo-audit-agent",
+    "officialUrl": "https://github.com/indexcraft/ai-seo-audit-agent",
+    "lastChecked": "2026-12-25T19:47:38.243Z",
+    "revisionIdentifier": "20d2e73081",
+    "lastVerified": "2026-12-25T19:47:38.243Z"
+  },
+  "sayaka-sh-spmp": {
+    "name": "spmp",
+    "officialUrl": "https://github.com/sayaka-sh/spmp",
+    "lastChecked": "2026-12-25T19:47:40.748Z",
+    "revisionIdentifier": "2fb03e84",
+    "lastVerified": "2026-12-25T19:47:40.748Z"
   }
 }

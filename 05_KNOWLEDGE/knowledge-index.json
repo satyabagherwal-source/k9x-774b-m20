@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-25T19:33:45.935Z",
+  "last_updated": "2026-12-25T19:48:15.919Z",
   "total_verified_learnings": 9412,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 41003,
+  "total_items": 41009,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112142,10 +112142,10 @@
       "relative_path": "08_VERIFICATION/dathere-qsv-verification-protocol-empirical-defect-shield-for-dathere-qsv.md",
       "title": "Verification Protocol: Empirical Defect Shield for dathere/qsv",
       "repository": "dathere/qsv",
-      "source_version": "e49baba9",
-      "content_hash": "c8cef5f4abffe7a7459b7d34e9a26b94e01f4355c2054f978259321bbc01a7a1",
+      "source_version": "8497fa1d",
+      "content_hash": "d778c4ae943ea33a015b7f70acd63b588491af7d38a547f27e40a57b86e7914b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T18:37:25.434Z"
+      "persisted_at": "2026-12-25T19:47:57.865Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i",
@@ -112179,9 +112179,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for dathere-qsv-learnings",
       "repository": "dathere-qsv-learnings",
       "source_version": "HEAD",
-      "content_hash": "8f31edb710ab5bd96952dc2469a9d94562472de5d151b1d9cba2798b90579d73",
+      "content_hash": "77f4539ed072aa8e72b0314258c8abdd4100e4832177820368d414cd446348b7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T18:37:39.176Z"
+      "persisted_at": "2026-12-25T19:48:15.919Z"
     },
     "candidate_directive-export-fix-consent-of-former-subscribers-covering-private-channels": {
       "item_id": "candidate_directive-export-fix-consent-of-former-subscribers-covering-private-channels",
@@ -227142,10 +227142,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-architecture-intelligence-dathere-qsv-core-invariants.md",
       "title": "Architecture Intelligence: dathere/qsv Core Invariants",
       "repository": "dathere/qsv",
-      "source_version": "e49baba9",
-      "content_hash": "1cf833091abd5199362f9e3ae6f6cd8481fecc01af410eecede17e168261b2f4",
+      "source_version": "8497fa1d",
+      "content_hash": "a8f8e9baadba3ab915f5cbe127361c54c8e348fb2c1d535018635dd95b2001ad",
       "domain_letter": "G",
-      "persisted_at": "2026-12-25T18:37:24.926Z"
+      "persisted_at": "2026-12-25T19:47:57.475Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-h3-learnings-core-invariant": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-h3-learnings-core-invariant",
@@ -227215,9 +227215,9 @@
       "title": "Architecture Intelligence: dathere-qsv-learnings Core Invariants",
       "repository": "dathere-qsv-learnings",
       "source_version": "HEAD",
-      "content_hash": "a3bcb172e7a5da0f51374236aaac7207fdeeeb94807a44f7d402f04f4536073e",
+      "content_hash": "7fd4af07def662598454fe603242ef4238fe0ea600f8e3f47ee039971746feff",
       "domain_letter": "G",
-      "persisted_at": "2026-12-25T18:37:38.748Z"
+      "persisted_at": "2026-12-25T19:48:15.549Z"
     },
     "learn-huggingface-qwen-qwen3-8-flash-next": {
       "learning_id": "learn-huggingface-qwen-qwen3-8-flash-next",
@@ -237252,8 +237252,8 @@
       "slug": "typedb-typedb",
       "platform": "github",
       "source_url": "https://github.com/typedb/typedb",
-      "source_version": "65d0fba3",
-      "content_hash": "300f45279677104f8b6aecca9b5ef09041a190759046cf930f193db80a4fe1f3",
+      "source_version": "4693b760",
+      "content_hash": "5e0f78d423f0f85d41d25cb5f601d10780abd39b1154b7d22367c90675af5ded",
       "dossier_path": "07_PROJECT_LEARNING/typedb-typedb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/typedb-typedb-learnings.md",
       "promoted_rules": [
@@ -237331,6 +237331,11 @@
           "number": 15487,
           "title": "Avoid pointless loop when building analyze annotations response",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15952,
+          "title": "server crash on integer modulo by zero",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -237338,7 +237343,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-22T18:18:56.005Z",
+      "verified_at": "2026-12-25T19:47:54.494Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -237380,10 +237385,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-typedb-typedb-technical-construction-intelligence-typedb-typedb-core-invariants.md",
       "title": "Technical Construction Intelligence: typedb/typedb Core Invariants",
       "repository": "typedb/typedb",
-      "source_version": "65d0fba3",
-      "content_hash": "ce18cf181b6e9cdba1e0ceb5bfccc4316538070eb25c3cad101883c52bd3b450",
+      "source_version": "4693b760",
+      "content_hash": "bd95a9d6962d12dbdabfa4b8dd04c770c6c6cce2074d5f6224169239ba0b467b",
       "domain_letter": "H",
-      "persisted_at": "2026-12-22T18:18:57.449Z"
+      "persisted_at": "2026-12-25T19:47:55.830Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-typedb-typedb": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-typedb-typedb",
@@ -237392,10 +237397,10 @@
       "relative_path": "08_VERIFICATION/typedb-typedb-verification-protocol-empirical-defect-shield-for-typedb-typedb.md",
       "title": "Verification Protocol: Empirical Defect Shield for typedb/typedb",
       "repository": "typedb/typedb",
-      "source_version": "65d0fba3",
-      "content_hash": "c2f4ab0d8215890d93d9da87cb9ee562feac8c5538a22ace4b3f8522257a8536",
+      "source_version": "4693b760",
+      "content_hash": "39b3260321f95b4b7109d4e2b64e515fcbc7d18063db7ffe00cdb32cd1b1bb45",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T18:18:57.900Z"
+      "persisted_at": "2026-12-25T19:47:56.173Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-sentence-transformers-all-mpnet-base-v2-learn": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-sentence-transformers-all-mpnet-base-v2-learn",
@@ -237429,9 +237434,9 @@
       "title": "Technical Construction Intelligence: typedb-typedb-learnings Core Invariants",
       "repository": "typedb-typedb-learnings",
       "source_version": "HEAD",
-      "content_hash": "4345ea4e1468dac537e02648663af0969f9615d51baba3a0b89eb9882fff1c71",
+      "content_hash": "e8d23efba0d830df2378b0dda6a9766757fa776a3254002f9dca11137b6421d2",
       "domain_letter": "H",
-      "persisted_at": "2026-12-08T22:22:24.113Z"
+      "persisted_at": "2026-12-25T19:48:09.691Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-typedb-typedb-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-typedb-typedb-learnings",
@@ -237441,9 +237446,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for typedb-typedb-learnings",
       "repository": "typedb-typedb-learnings",
       "source_version": "HEAD",
-      "content_hash": "3d03680d00ea7bba204623ca1e75f275e21e580fb5707a7ca4017a7f3e8489dd",
+      "content_hash": "85063828eeb0cc8dce5f88741111aed41dd0ead149cd3137a8f24b2acc2f7e74",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T22:22:24.362Z"
+      "persisted_at": "2026-12-25T19:48:10.049Z"
     },
     "learn-github-wix-react-native-ui-lib": {
       "learning_id": "learn-github-wix-react-native-ui-lib",
@@ -554778,8 +554783,8 @@
       "slug": "bee-san-ciphey",
       "platform": "github",
       "source_url": "https://github.com/bee-san/Ciphey",
-      "source_version": "a949fd42",
-      "content_hash": "7c0430a6078225a938c2d0345b6a72e15aa8e12d39158d9a32f095a256784d91",
+      "source_version": "69c3c698",
+      "content_hash": "f104d175d9a4df73496b67b582d66d067eb268c6b59352b62b0bc55e4fdc2e9f",
       "dossier_path": "07_PROJECT_LEARNING/bee-san-ciphey-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/bee-san-ciphey-learnings.md",
       "promoted_rules": [
@@ -554832,6 +554837,11 @@
           "number": 15889,
           "title": "Non-Allocating Structural Validation Gate (Zero-Copy Lexer Filter)",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15951,
+          "title": "Release 0.14.0",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -554839,7 +554849,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-25T08:37:56.876Z",
+      "verified_at": "2026-12-25T19:47:51.268Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -554881,10 +554891,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-bee-san-ciphey-architecture-intelligence-bee-san-ciphey-core-invariants.md",
       "title": "Architecture Intelligence: bee-san/Ciphey Core Invariants",
       "repository": "bee-san/Ciphey",
-      "source_version": "a949fd42",
-      "content_hash": "53fd8651ba33927699cefd201597c3cb700421de951bfeb6a7603b4d721718b4",
+      "source_version": "69c3c698",
+      "content_hash": "d31040ac92a7af2335d26e17eb119b33a2af8336a030cd9899056394c0dfd1ee",
       "domain_letter": "G",
-      "persisted_at": "2026-12-25T08:37:59.712Z"
+      "persisted_at": "2026-12-25T19:47:52.594Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-bee-san-ciphey": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-bee-san-ciphey",
@@ -554893,10 +554903,10 @@
       "relative_path": "08_VERIFICATION/bee-san-ciphey-verification-protocol-empirical-defect-shield-for-bee-san-ciphey.md",
       "title": "Verification Protocol: Empirical Defect Shield for bee-san/Ciphey",
       "repository": "bee-san/Ciphey",
-      "source_version": "a949fd42",
-      "content_hash": "426c627db55f43be036896c14824a3a586eeb31c9e91858842ae3f0a853e1e05",
+      "source_version": "69c3c698",
+      "content_hash": "669d9f16eb90782b8d565ca703836a57bf38023a1cb30b2372d7e45a81ec4efe",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T08:38:00.646Z"
+      "persisted_at": "2026-12-25T19:47:52.963Z"
     },
     "rule-15318": {
       "learning_id": "rule-15318",
@@ -554944,9 +554954,9 @@
       "title": "Architecture Intelligence: bee-san-ciphey-learnings Core Invariants",
       "repository": "bee-san-ciphey-learnings",
       "source_version": "HEAD",
-      "content_hash": "6bc7f58e3da5e5180d1f645ec3d3e106633a72dd6441420a1ce06a100c704c9f",
+      "content_hash": "e06d3590c680fe3388a40500445ed461923fafe3ce7bb8ab761007c42a6cf0e7",
       "domain_letter": "G",
-      "persisted_at": "2026-12-25T01:20:45.430Z"
+      "persisted_at": "2026-12-25T19:48:07.864Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-bee-san-ciphey-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-bee-san-ciphey-learnings",
@@ -554956,9 +554966,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for bee-san-ciphey-learnings",
       "repository": "bee-san-ciphey-learnings",
       "source_version": "HEAD",
-      "content_hash": "c79e411440b92d274c1a95e059838355702cc5b04ca176921a61eb1a222581e3",
+      "content_hash": "0c6ff6c6b3748e140affe51125389a23dbbe4b14df2df495bb88defebfad301e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T01:20:45.747Z"
+      "persisted_at": "2026-12-25T19:48:08.257Z"
     },
     "rule-15319": {
       "learning_id": "rule-15319",
@@ -577460,6 +577470,82 @@
       "content_hash": "1c244c10fd28e471adca74ef558f6c3d89473c6c9e126c4633fdd8b8b93618bf",
       "domain_letter": "K",
       "persisted_at": "2026-12-25T19:09:35.519Z"
+    },
+    "rule-15951": {
+      "learning_id": "rule-15951",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15951,
+      "title": "Release 0.14.0",
+      "source_url": "https://github.com/bee-san/Ciphey",
+      "source_version": "69c3c698",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-25T19:47:51.268Z"
+    },
+    "candidate_directive-release-0-14-0": {
+      "item_id": "candidate_directive-release-0-14-0",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-KOF9-release-0-14-0.md",
+      "title": "Release 0.14.0",
+      "repository": "bee-san-ciphey-learnings",
+      "source_version": "HEAD",
+      "content_hash": "57f0256c7f3c2868a45c9895de2671e37661b18f07b8df4eafd69a7888d22cf7",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-25T19:48:07.462Z"
+    },
+    "rule-15952": {
+      "learning_id": "rule-15952",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15952,
+      "title": "server crash on integer modulo by zero",
+      "source_url": "https://github.com/typedb/typedb",
+      "source_version": "4693b760",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-25T19:47:54.494Z"
+    },
+    "candidate_directive-server-crash-on-integer-modulo-by-zero": {
+      "item_id": "candidate_directive-server-crash-on-integer-modulo-by-zero",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-KPTZ-server-crash-on-integer-modulo-by-zero.md",
+      "title": "server crash on integer modulo by zero",
+      "repository": "typedb-typedb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a0e40b0a9f6c7da79795cf2a7b98821f52784412b0db4e11daf5a6e905048cb7",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-25T19:48:09.288Z"
+    },
+    "candidate_directive-bump-polars-to-dd45107-41-commits-past-fb0949a": {
+      "item_id": "candidate_directive-bump-polars-to-dd45107-41-commits-past-fb0949a",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-KGEC-bump-polars-to-dd45107-41-commits-past-fb0949a.md",
+      "title": "bump polars to dd45107 (41 commits past fb0949a)",
+      "repository": "dathere/qsv",
+      "source_version": "8497fa1d",
+      "content_hash": "4421a1563f52a9dbae43859ed9daf460e17dc0587eb872890c51d0d8b7d1f5f7",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-25T19:47:57.061Z"
+    },
+    "candidate_directive-deps-bump-polars-to-dd45107-41-commits-past-fb0949a": {
+      "item_id": "candidate_directive-deps-bump-polars-to-dd45107-41-commits-past-fb0949a",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-KUDJ-deps-bump-polars-to-dd45107-41-commits-past-fb0949a.md",
+      "title": "deps: bump polars to dd45107 (41 commits past fb0949a)",
+      "repository": "dathere-qsv-learnings",
+      "source_version": "HEAD",
+      "content_hash": "667fab6f959213d28815b272848e30f8c169d24a0e3da4ab38294254a18304dd",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-25T19:48:15.176Z"
     }
   },
   "ai-builder-brain": {

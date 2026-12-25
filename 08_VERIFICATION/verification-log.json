@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261223-7I7X",
-    "timestamp": "2026-12-23T14:26:36.669Z",
-    "repository": "dathere/qsv",
-    "learningId": "learn-github-dathere-qsv",
-    "contentHash": "2e16ea7f2a924869f4400b9767d96ab0ac3ee45878f9cc07e93085631c842e1f",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261223-T3P4",
-    "timestamp": "2026-12-23T14:43:24.280Z",
-    "repository": "svenstaro/miniserve",
-    "learningId": "learn-github-svenstaro-miniserve",
-    "contentHash": "33b4a7f4f5fbf08c04b1dccaad6850c12f404421918aa91e549d691a6db4bae5",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261223-T6OB",
-    "timestamp": "2026-12-23T14:43:28.139Z",
-    "repository": "maotoumao/MusicFree",
-    "learningId": "learn-github-maotoumao-musicfree",
-    "contentHash": "3aa3e5b644cb82f1a245ab1a15283e277c4b3a8138c77d98b00bfc79809147f6",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261223-BWR9",
     "timestamp": "2026-12-23T14:58:01.749Z",
     "repository": "inworld/voice-isolator",
@@ -7490,6 +7445,51 @@
     "repository": "komako-workshop/stringers",
     "learningId": "learn-github-komako-workshop-stringers",
     "contentHash": "352c0649b52b311c5b0de0b0a40aed223330163cde1f2f7b6b5dd74244a7f34b",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261225-KCC9",
+    "timestamp": "2026-12-25T19:47:51.801Z",
+    "repository": "bee-san/Ciphey",
+    "learningId": "learn-github-bee-san-ciphey",
+    "contentHash": "f104d175d9a4df73496b67b582d66d067eb268c6b59352b62b0bc55e4fdc2e9f",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261225-KESY",
+    "timestamp": "2026-12-25T19:47:54.995Z",
+    "repository": "typedb/typedb",
+    "learningId": "learn-github-typedb-typedb",
+    "contentHash": "5e0f78d423f0f85d41d25cb5f601d10780abd39b1154b7d22367c90675af5ded",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261225-KG37",
+    "timestamp": "2026-12-25T19:47:56.659Z",
+    "repository": "dathere/qsv",
+    "learningId": "learn-github-dathere-qsv",
+    "contentHash": "a4deec058f8c94acac4f01be8288c815fd55fadc852bd69c290ea991d33048db",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

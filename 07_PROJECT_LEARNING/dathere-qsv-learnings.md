@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source**: github ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
-> **Source Version**: `e49baba9`  
+> **Source Version**: `8497fa1d`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-25T18:37:21.469Z  
+> **Timestamp**: 2026-12-25T19:47:54.824Z  
 > **Learning ID**: `learn-github-dathere-qsv`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-25T18:37:21.459Z  
+> **Harvest Timestamp**: 2026-12-25T19:47:54.817Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -2225,235 +2225,425 @@ mod tests;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e49baba9` (2026-12-25)
-**Commit Message**: fix(rename): keep an existing output file when the new names are invalid (#5250)
+### Incident Patch 1: `8497fa1d` (2026-12-25)
+**Commit Message**: deps: bump polars to dd45107 (41 commits past fb0949a) (#5252)
 
-* fix(rename): keep an existing output file when the new names are invalid
+* deps: bump polars to dd45107 (41 commits past fb0949a)
 
-`rename` opened --output, truncating it, before it checked the new column
-names. A mistyped old name or a wrong number of names then left an existing
-file empty. Open the output only once the names are validated.
+Mostly SQL subquery fixes, Iceberg/Delta work, and faster streaming
+group-bys and sorts. The toolchain, root manifest and features are
+unchanged; the lock moves only the 27 polars source lines.
+
+sqlp result changes, each with a test that fails on fb0949a:
+- correlated subqueries can read the outer row in more places
+  (pola-rs/polars#31385, #31793, #31806), and q.l stays readable after
+  CROSS JOIN UNNEST(q.l) AS u(l) (#31836); these errored before
+- wrong results fixed: outer names hidden by unaliased expressions
+  (#31793), ORDER BY in nested queries (#31826), ROLLUP totals (#31835),
+  RANDOM() per outer row and group (#31827)
+- accurate LOG10/LOG (#31764), grouped REAL sums in f64 (#31747)
+
+joinp and pivotp: no result changes beyond existing float-sum jitter.
+QSV_SQL_DISABLE_FILE_WRITES still blocks COPY TO; USE errors, as qsv
+has no attached catalogs.
 
 Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
-* docs: add the rename output file fix to the CHANGELOG
+* docs(changelog): cite #5252
 
 Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
-* fix: refuse to run when --output is the file stdin is redirected from
+* test(sqlp): make two correlated-subquery cases depend on the outer row
 
-The guard against --output naming an input only saw the arguments, so
-`qsv rename a,b -o data.csv < data.csv` still truncated data.csv. Since
-rename now opens its output later, that left partial output and exit code 0.
-Compare stdin's file identity with the output's as well, for all commands.
 
-Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
----------
-
-Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
-
-**File**: `CHANGELOG.md` (modified, +2/-0)
+**File**: `CHANGELOG.md` (modified, +9/-1)
 ```diff
-@@ -92,6 +92,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
- - `tojsonl` writes `00` in an integer column as `0`. It was written as is, which isn't valid JSON ([#5233](https://github.com/dathere/qsv/pull/5233)).
- - `rename --pairwise` no longer renames columns by position when it can't use the pairs. With `id,dob` as headers, `--pairwise ID,birthdate` relabeled both columns instead of reporting that there is no `ID` column. It is now an error when none of the old names exist, or when the number of names is odd. If only some are missing, the rest are still renamed, and a warning lists the ones that were skipped. Quoted names that contain commas now work too, e.g. `--pairwise '"Name, full",name'` ([#5246](https://github.com/dathere/qsv/pull/5246)).
- - `rename --pairwise` is now an error when the CSV has no header row (`--no-headers`, `QSV_NO_HEADERS` or `QSV_TOGGLE_HEADERS`), as there are no old names to match. `--no-headers` used to ignore `--pairwise` and insert the pairs as the header row, and with the environment variables the first data row was treated as column names ([#5249](https://github.com/dathere/qsv/pull/5249)).
-+- `rename` no longer empties an existing `--output` file when the new column names are invalid, e.g. a wrong number of names, or `--pairwise` with no matching old name. The output is now opened only once the names are validated ([#5250](https://github.com/dathere/qsv/pull/5250)).
-+- Commands now refuse to run when `--output` is the file that stdin is redirected from (`qsv rename a,b -o data.csv < data.csv`), instead of truncating it before reading it. Naming the input as the `--output` was already refused. A pipe (`cat data.csv | qsv … -o data.csv`) can't be detected ([#5250](https://github.com/dathere/qsv/pull/5250)).
- - `stats --cache-threshold 0` now works in read-only input directories. It no longer writes a stats CSV beside the input just to delete it. The same applies to deprecated negative thresholds ending in 5 ([#5217](https://github.com/dathere/qsv/pull/5217), refs [#5214](https://github.com/dathere/qsv/issues/5214)).
- - `stats` no longer fails when it isn't permitted to write its cache: the input is in a read-only directory or on a read-only mount. Other write failures, such as a full disk, are still errors. It returns the stats without a cache, and warns only if a cache was asked for (`--stats-jsonl`, `--cache-threshold 1`) or the run was slow enough to earn one. `frequency` and `schema --stdout`, which run `stats` internally, work there too. `moarstats` and `pragmastat` still need a writable directory when they have to recompute the stats, because they read `<FILESTEM>.stats.csv` from disk. `scoresql` warns that its score may be inaccurate when it can't refresh a stale stats cache there. Options that write a file beside the input still need one too (`schema` without `--stdout`, `--frequency-jsonl`, `--cache-schema`) ([#5218](https://github.com/dathere/qsv/pull/5218), fixes [#5214](https://github.com/dathere/qsv/issues/5214)).
- - `geoconvert` GeoJSON → GeoJSONL output is valid JSON again: every feature after the first had a stray comma before its geometry (`"geometry": ,{…}`). geozero's GeoJSON reader passes each feature's index as its geometry's, and the GeoJSONL writer took that as a cue for a separator ([#5202](https://github.com/dathere/qsv/pull/5202), fixes [#5201](https://github.com/dathere/qsv/issues/5201)).
+@@ -24,6 +24,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+ - `sqlp` SQL from Polars b70a8ad: negative INTERVALs (`d + INTERVAL '-1 day'`), `EXTRACT` of a time part from a DATE, `ERROR`, `ASCII`, `UNICODE`, `FACTORIAL`, `LAST_DAY`, `TIMEZONE` and one-argument `LOG` (base 10), `ORDER BY` inside any aggregate (`FIRST(id ORDER BY ts DESC)`), `[NOT] MATERIALIZED` CTEs, and `CREATE OR REPLACE TABLE` ([#5163](https://github.com/dathere/qsv/pull/5163)).
+ - `sqlp` SQL from Polars bb50785: a `LATERAL` subquery with `LIMIT` sees the outer row, `generate_series` in `FROM` can take its bounds from an earlier table (`FROM t, generate_series(1, t.n) AS g(v)`), an unqualified outer column resolves inside a correlated subquery's derived table, and a correlated `EXISTS` works in a derived table of a scalar subquery or in a `LATERAL`. Each of these errored before ([pola-rs/polars#31338](https://github.com/pola-rs/polars/pull/31338), [pola-rs/polars#31367](https://github.com/pola-rs/polars/pull/31367), [#5168](https://github.com/dathere/qsv/pull/5168)).
+ - `sqlp` SQL from Polars fb0949a: `UNNEST` of a value that isn't a list returns it unchanged instead of erroring ("`explode` operation not supported for dtype"). On a column that gives one row per input row, and a literal broadcasts like any scalar (`SELECT id, UNNEST(7) …` gives 7 on every row) ([pola-rs/polars#31633](https://github.com/pola-rs/polars/pull/31633), [#5229](https://github.com/dathere/qsv/pull/5229)).
++- `sqlp` SQL from Polars dd45107: a correlated subquery can read the outer row in more places. That covers its `SELECT` list and aggregates (`SUM(a * o.x)`), `ORDER BY`, nested derived tables, `UNION` branches, and subqueries within it. It can also use `LIMIT 1 OFFSET n`, and `> ALL (…)` can take a correlated subquery. After `CROSS JOIN UNNEST(q.l) AS u(l)`, both the list `q.l` and its values `u.l` are readable. Each of these errored before ([pola-rs/polars#31385](https://github.com/pola-rs/polars/pull/31385), [pola-rs/polars#31793](https://github.com/pola-rs/polars/pull/31793), [pola-rs/polars#31806](https://github.com/pola-rs/polars/pull/31806), [pola-rs/polars#31836](https://github.com/pola-rs/polars/pull/31836), [#5252](https://github.com/dathere/qsv/pull/5252)).
+ - The Windows prebuilt binaries (x86_64 MSVC and GNU, ARM64 MSVC and GNU-LLVM, `qsvpy` and `qsv-nightly`) now include `synthesize` and `profile`. Both were added to the Linux and macOS prebuilts in 23.0.1 ([#4371](https://github.com/dathere/qsv/pull/4371)), and Windows was meant to follow. Windows CI now also builds and tests them. ([#5180](https://github.com/dathere/qsv/pull/5180))
+ - `excel --error-format formula|both` now works on ODS files. Their error cells used to be read as plain text, so the formula was never shown. This covers ODS files saved by LibreOffice (including its own codes such as `Err:502`) and by Excel. ODS formulas are shown without their `of:` namespace prefix (`#=1/0`, not `#=of:=1/0`) but keep ODS cell-reference syntax (`[.A1]`) ([#5174](https://github.com/dathere/qsv/pull/5174)).
+ - `stats --quantile-method approx` now works with `--weight`, which it used to reject. Weighted runs use Apache DataSketches' UDDSketch: about 250 KB per numeric column, error bounded relative to the value, and the same result for any `--jobs` value. On 20M rows it used ~29 MB instead of 1,250 MB, at about exact's speed, with ≤ 0.4% relative error. UDDSketch weights are whole numbers, so weights are scaled to fit a 10,000-row sample's median and estimated total weight. The sample is spread over the whole file if it's indexed. Weights that would overflow are an error before any output is written; weights too small for the scale are ignored with a warning that says how much of a column's weight they were, and fail the run if they are all of a column's weight (its quantiles would be blank). The OOM fallback's automatic switch to `approx` now covers weighted runs too ([#5189](https://github.com/dathere/qsv/pull/5189)).
+@@ -68,7 +69,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+ - `jsonschema` 0.64: `validate` no longer fails to compile a schema whose `then` or `else` (without an `if`) holds an external `$ref` that can't be fetched, e.g. with `--offline` ([jsonschema#2056](https://github.com/Stranger6667/jsonschema/issues/2056), [#5153](https://github.com/dathere/qsv/pull/5153)).
+ - **Security:** `self_update` 1.3.4 now uses `curve25519-dalek` 5.1.0, which fixes [RUSTSEC-2026-0620](https://rustsec.org/advisories/RUSTSEC-2026-0620). `cargo audit` no longer ignores that advisory, and the `qsv-nightly` x86_64 builds no longer force `curve25519-dalek`'s serial backend.
+ - **Security:** `rustls` 0.23.48 always prefers post-quantum TLS key exchange. All of qsv's HTTPS requests go through `reqwest` with `rustls` and the `aws-lc-rs` provider, so they use post-quantum key exchange whenever the server supports it. qsv never builds `ri
 ```
 
-**File**: `src/cmd/rename.rs` (modified, +7/-3)
+**File**: `Cargo.lock` (modified, +27/-27)
 ```diff
-@@ -92,14 +92,16 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
-     }
- 
-     let mut rdr = rconfig.reader()?;
--    let mut wtr = Config::new(args.flag_output.as_ref()).writer()?;
-+    // opening the output truncates it, so only do so once the new headers are validated
-+    let open_output = || Config::new(args.flag_output.as_ref()).writer();
-+    let mut wtr;
- 
-     if no_headers {
-         // Input has no header row, so read the first record to determine column count
-         let mut record = csv::ByteRecord::new();
-         if !rdr.read_byte_record(&mut record)? {
--            // No data
--            return Ok(());
-+            // No data, so the output is empty
-+            return Ok(open_output()?.flush()?);
-         }
-         // Determine new headers
-         let num_cols = record.len();
-@@ -117,6 +119,7 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
-                 new_headers.len()
-             );
-         }
-+        wtr = open_output()?;
-         wtr.write_record(&new_headers)?;
-         wtr.write_record(&record)?;
-         while rdr.read_byte_record(&mut record)? {
-@@ -143,6 +146,7 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
-             }
-             new_headers
-         };
-+        wtr = open_output()?;
-         wtr.write_record(&new_headers)?;
-         let mut record = csv::ByteRecord::new();
-         while rdr.read_byte_record(&mut record)? {
+@@ -5928,7 +5928,7 @@ dependencies = [
+ [[package]]
+ name = "polars"
+ version = "0.55.1"
+-source = "git+https://github.com/pola-rs/polars?rev=fb0949a5fa9a057e08b95692af0e17594c4268a6#fb0949a5fa9a057e08b95692af0e17594c4268a6"
++source = "git+https://github.com/pola-rs/polars?rev=dd451077c4200c173f1b94ca747ce29aac7c80b0#dd451077c4200c173f1b94ca747ce29aac7c80b0"
+ dependencies = [
+  "getrandom 0.2.17",
+  "getrandom 0.4.4",
+@@ -5953,7 +5953,7 @@ dependencies = [
+ [[package]]
+ name = "polars-arrow"
+ version = "0.55.1"
+-source = "git+https://github.com/pola-rs/polars?rev=fb0949a5fa9a057e08b95692af0e17594c4268a6#fb0949a5fa9a057e08b95692af0e17594c4268a6"
++source = "git+https://github.com/pola-rs/polars?rev=dd451077c4200c173f1b94ca747ce29aac7c80b0#dd451077c4200c173f1b94ca747ce29aac7c80b0"
+ dependencies = [
+  "avro-schema",
+  "bitflags 2.13.2",
+@@ -5996,7 +5996,7 @@ dependencies = [
+ [[package]]
+ name = "polars-async"
+ version = "0.55.1"
+-source = "git+https://github.com/pola-rs/polars?rev=fb0949a5fa9a057e08b95692af0e17594c4268a6#fb0949a5fa9a057e08b95692af0e17594c4268a6"
++source = "git+https://github.com/pola-rs/polars?rev=dd451077c4200c173f1b94ca747ce29aac7c80b0#dd451077c4200c173f1b94ca747ce29aac7c80b0"
+ dependencies = [
+  "atomic-waker",
+  "crossbeam-channel",
+@@ -6016,7 +6016,7 @@ dependencies = [
+ [[package]]
+ name = "polars-buffer"
+ version = "0.55.1"
+-source = "git+https://github.com/pola-rs/polars?rev=fb0949a5fa9a057e08b95692af0e17594c4268a6#fb0949a5fa9a057e08b95692af0e17594c4268a6"
++source = "git+https://github.com/pola-rs/polars?rev=dd451077c4200c173f1b94ca747ce29aac7c80b0#dd451077c4200c173f1b94ca747ce29aac7c80b0"
+ dependencies = [
+  "bytemuck",
+  "either",
+@@ -6028,7 +6028,7 @@ dependencies = [
+ [[package]]
+ name = "polars-compute"
+ version = "0.55.1"
+-source = "git+https://github.com/pola-rs/polars?rev=fb0949a5fa9a057e08b95692af0e17594c4268a6#fb0949a5fa9a057e08b95692af0e17594c4268a6"
++source = "git+https://github.com/pola-rs/polars?rev=dd451077c4200c173f1b94ca747ce29aac7c80b0#dd451077c4200c173f1b94ca747ce29aac7c80b0"
+ dependencies = [
+  "atoi_simd",
+  "bytemuck",
+@@ -6054,7 +6054,7 @@ dependencies = [
+ [[package]]
+ name = "polars-config"
+ version = "0.55.1"
+-source = "git+https://github.com/pola-rs/polars?rev=fb0949a5fa9a057e08b95692af0e17594c4268a6#fb0949a5fa9a057e08b95692af0e17594c4268a6"
++source = "git+https://github.com/pola-rs/polars?rev=dd451077c4200c173f1b94ca747ce29aac7c80b0#dd451077c4200c173f1b94ca747ce29aac7c80b0"
+ dependencies = [
+  "polars-error",
+  "serde",
+@@ -6064,7 +6064,7 @@ dependencies = [
+ [[package]]
+ name = "polars-core"
+ version = "0.55.1"
+-source = "git+https://github.com/pola-rs/polars?rev=fb0949a5fa9a057e08b95692af0e17594c4268a6#fb0949a5fa9a057e08b95692af0e17594c4268a6"
++source = "git+https://github.com/pola-rs/polars?rev=dd451077c4200c173f1b94ca747ce29aac7c80b0#dd451077c4200c173f1b94ca747ce29aac7c80b0"
+ dependencies = [
+  "atoi_simd",
+  "bitflags 2.13.2",
+@@ -6105,7 +6105,7 @@ dependencies = [
+ [[package]]
+ name = "polars-defs"
+ version = "0.55.1"
+-source = "git+https://github.com/pola-rs/polars?rev=fb0949a5fa9a057e08b95692af0e17594c4268a6#fb0949a5fa9a057e08b95692af0e17594c4268a6"
++source = "git+https://github.com/pola-rs/polars?rev=dd451077c4200c173f1b94ca747ce29aac7c80b0#dd451077c4200c173f1b94ca747ce29aac7c80b0"
+ dependencies = [
+  "chrono",
+  "chrono-tz",
+@@ -6120,7 +6120,7 @@ dependencies = [
+ [[package]]
+ name = "polars-descriptions"
+ version = "0.55.1"
+-source = "git+https://github.com/pola-rs/polars?rev=fb0949a5fa9a057e08b95692af0e17594c4268a6#fb0949a5fa9a057e08b95692af0e17594c4268a6"
++source = "git+https://github.com/pola-rs/polars?rev=dd451077c4200c173f1b94ca747ce29aac7c80b0#dd451077c4200c173f1b94ca747ce29aac7c80b0"
+ dependencies = [
+  "serde",
+  "strum_macros 0.28.0",
+@@ -6129,7 +6129,7 @@ dependencies = [
+ [[package]]
+ name = "polars-dtype"
+ version = "0.55.1"
+-source = "git+https://github.com/pola-rs/polars?rev=fb0949a5fa9a057e08b95692af0e17594c4268a6#fb0949a5fa9a057e08b95692af0e17594c4268a6"
++source = "git+https://github.com/pola-rs/polars?rev=dd451077c4200c173f1b94ca747ce29aac7c80b0#dd451077c4200c173f1b94ca747ce29aac7c80b0"
+ dependencies = [
+  "boxcar",
+  "hashbrown 0.17.1",
+@@ -6143,7 +6143,7 @@ dependencies = [
+ [[package]]
+ name = "polars-error"
+ version = "0.55.1"
+-source = "git+https://github.com/pola-rs/polars?rev=fb0949a5fa9a057e08b95692af0e17594c4268a6#fb0949a5fa9a057e08b95692af0e17594c4268a6"
++source = "git+https://github.com/pola-rs/polars?rev=dd451077c4200c173f1b94ca747ce29aac7c80b0#dd451077c4200c173f1b94ca747ce29aac7c80b0"
+ dependencies = [
+  "avro-schema",
+  "parking_lot 0.12.5",
+@@ -6156,7 +6156,7 @@ dependencies = [
+ [[package]]
+ name = "polars-expr"
+ version = "0.55.1"
+-source = "git+https://github.com/pola-rs/polars?rev=fb0949a5fa9a057e08b95692af0e17594c4268a6#fb0949a5fa9a057e08b95692af0e17594c4268a6"
++source = "git+https://github.com/pola-rs/polars?rev=dd451077c4200c173f1b94ca747ce29aac7c80b0#dd451077c4200c173f1b94ca747ce29aac7c80b0"
+ dependencies = 
 ```
 
-**File**: `src/util/args.rs` (modified, +17/-1)
+**File**: `Cargo.toml` (modified, +4/-4)
 ```diff
-@@ -39,7 +39,11 @@ const DEFAULT_FREEMEMORY_HEADROOM_PCT: u8 = 20;
- /// Windows) and therefore catches `./data.csv`, symlinks AND hard links. Canonicalizing
- /// cannot: two hard links to one inode have two distinct canonical paths.
- ///
--/// Two known bounds, both accepted deliberately:
-+/// Stdin counts as an input too: `qsv rename a,b -o data.csv < data.csv` truncates the file
-+/// that stdin still reads from. A pipe (`cat data.csv | qsv … -o data.csv`) can't be caught, as
-+/// it doesn't tell where its data came from.
-+///
-+/// Known bounds, accepted deliberately:
- ///  - Docopt reports values, not their ROLE, so any USER-SUPPLIED argument that happens to name an
- ///    existing file is treated as an input. `qsv select letter in.csv -o letter`, with a file named
- ///    `letter` present, is refused even though the selector is not an input. Distinguishing them
-@@ -49,6 +53,8 @@ const DEFAULT_FREEMEMORY_HEADROOM_PCT: u8 = 20;
- ///    passed.
- ///  - A path named inside a query string — `qsv sqlp "select * from read_csv('d.csv')" -o d.csv` —
- ///    is not a value of its own and is not seen.
-+///  - Stdin is refused even if the command wouldn't read it, for the same reason as the first
-+///    bound.
- pub(super) fn check_output_is_not_input(vals: &ArgvMap, argv: &[&str]) -> CliResult<()> {
-     let Some(out_val) = vals.find("--output") else {
-         // this command has no --output flag at all
-@@ -67,6 +73,16 @@ pub(super) fn check_output_is_not_input(vals: &ArgvMap, argv: &[&str]) -> CliRes
-         return Ok(());
-     }
+@@ -558,8 +558,8 @@ serial_test = { version = "4.0", features = ["file_locks"] }
+ [patch.crates-io]
+ # polars-readstat-rs depends on these directly; redirect them onto the same git polars
+ # revision qsv pins, otherwise a second, incompatible polars tree resolves from crates.io. (#5021)
+-polars-core  = { git = "https://github.com/pola-rs/polars", rev = "fb0949a5fa9a057e08b95692af0e17594c4268a6" }
+-polars-arrow = { git = "https://github.com/pola-rs/polars", rev = "fb0949a5fa9a057e08b95692af0e17594c4268a6" }
++polars-core  = { git = "https://github.com/pola-rs/polars", rev = "dd451077c4200c173f1b94ca747ce29aac7c80b0" }
++polars-arrow = { git = "https://github.com/pola-rs/polars", rev = "dd451077c4200c173f1b94ca747ce29aac7c80b0" }
+ # polars-readstat-rs 0.27.1 calls DataFrame/Series::slice(offset, len), which polars main
+ # replaced with slice(impl Into<Slice>) (pola-rs/polars#30887), polars main's struct dtype
+ # now holds a Schema (pola-rs/polars#31257), and polars-core dropped the SchemaRef alias
+@@ -637,9 +637,9 @@ compact_bytes = { git = "https://github.com/jqnatividad/compact_bytes", branch =
+ #      and the commit hash 52ea381)
+ # ================================
+ # Keep the next line bare: build.rs reads everything after `=` into --version.
+-# QSV_POLARS_REV=py-2.2.0:fb0949a
++# QSV_POLARS_REV=py-2.2.0:dd45107
+ # polars = { git = "https://github.com/pola-rs/polars", tag = "py-2.2.0", optional = true }
+-polars = { git = "https://github.com/pola-rs/polars", rev = "fb0949a5fa9a057e08b95692af0e17594c4268a6", optional = true }
++polars = { git = "https://github.com/pola-rs/polars", rev = "dd451077c4200c173f1b94ca747ce29aac7c80b0", optional = true }
  
-+    let stdin_is_output = same_file::Handle::stdin()
-+        .and_then(|stdin| Ok(stdin == same_file::Handle::from_path(out_path)?))
-+        .unwrap_or(false);
-+    if stdin_is_output {
-+        return fail_clierror!(
-+            "--output ({output}) is the same file as an input (stdin). qsv would truncate the \
-+             input before reading it, losing the data. Pass a different --output."
-+        );
-+    }
-+
-     // Compare by pointer, not by key or by string. Docopt stores `-o` and `--output` as
-     // synonyms of ONE entry and which key is canonical is an implementation detail; and
-     // skipping by string would be outright wrong, since `qsv fmt data.csv -o data.csv` is
+ # Apache DataSketches (t-digest, HLL, Frequent Items) — upstream C++ does not
+ # support big-endian targets, so we exclude the crate on big-endian builds.
 ```
 
-**File**: `tests/test_output_guard.rs` (modified, +44/-0)
+**File**: `README.md` (modified, +1/-1)
 ```diff
-@@ -247,3 +247,47 @@ fn output_guard_still_catches_a_user_typed_value_matching_the_output() {
-         "a refusal must leave the file untouched"
-     );
+@@ -116,7 +116,7 @@
+ 🧠: expensive operations are memoized with available inter-session Redis/Disk caching for fetch commands.  
+ 🗄️: [Extended input support](#extended-input-support).  
+ 🗃️: [Limited Extended input support](#limited-extended-input-support).  
+-🐻‍❄️: command powered/accelerated by [![polars 0.55.1 at py-2.2.0:fb0949a](https://img.shields.io/badge/polars-0.55.1:py--2.2.0:fb0949a-blue?logo=polars)](https://github.com/pola-rs/polars/releases/tag/py-2.2.0) vectorized query engine.  
++🐻‍❄️: command powered/accelerated by [![polars 0.55.1 at py-2.2.0:dd45107](https://img.shields.io/badge/polars-0.55.1:py--2.2.0:dd45107-blue?logo=polars)](https://github.com/pola-rs/polars/releases/tag/py-2.2.0) vectorized query engine.  
+ 🤖: command uses Natural Language Processing or Generative AI.  
+ 🏎️: multithreaded and/or faster when an index (📇) is available.  
+ 🚀: multithreaded even without an index.  
+```
+
+**File**: `docs/help/TableOfContents.md` (modified, +1/-1)
+```diff
+@@ -97,7 +97,7 @@
+ 🧠: expensive operations are memoized with available inter-session Redis/Disk caching for fetch commands.  
+ 🗄️: [Extended input support](../../README.md#extended-input-support).  
+ 🗃️: [Limited Extended input support](../../README.md#limited-extended-input-support).  
+-🐻‍❄️: command powered/accelerated by [![polars 0.55.1 at py-2.2.0:fb0949a](https://img.shields.io/badge/polars-0.55.1:py--2.2.0:fb0949a-blue?logo=polars)](https://github.com/pola-rs/polars/releases/tag/py-2.2.0) vectorized query engine.  
++🐻‍❄️: command powered/accelerated by [![polars 0.55.1 at py-2.2.0:dd45107](https://img.shields.io/badge/polars-0.55.1:py--2.2.0:dd45107-blue?logo=polars)](https://github.com/pola-rs/polars/releases/tag/py-2.2.0) vectorized query engine.  
+ 🤖: command uses Natural Language Processing or Generative AI.  
+ 🏎️: multithreaded and/or faster when an index (📇) is available.  
+ 🚀: multithreaded even without an index.  
+```
+
+**File**: `tests/test_sqlp.rs` (modified, +242/-0)
+```diff
+@@ -9397,3 +9397,245 @@ fn sqlp_select_star_order_and_aggregate_fixes() {
+     ];
+     assert_eq!(got, expected);
  }
 +
-+/// `qsv select ... -o in.csv < in.csv`: no argument names the input, but stdin reads from it.
-+/// The input is larger than the read buffer, so a missing guard leaves partial output.
-+#[test]
-+fn output_guard_blocks_redirected_stdin() {
-+    let wrk = Workdir::new("output_guard_blocks_redirected_stdin");
-+    let data = format!("letter,number\n{}", "alpha,13\n".repeat(100_000));
++/// Runs each query with and without `--streaming` against `o`, `i` and `t`.
++fn assert_outer_row_queries(name: &str, cases: &[(&str, Vec<Vec<String>>)]) {
++    let wrk = Workdir::new(name);
++    wrk.create(
++        "o.csv",
++        vec![
++            svec!["x", "v"],
++            svec!["1", "0"],
++            svec!["2", "2"],
++            svec!["6", "5"],
++        ],
++    );
++    wrk.create(
++        "i.csv",
++        vec![
++            svec!["k", "g"],
++            svec!["1", "5"],
++            svec!["1", "6"],
++            svec!["2", "2"],
++            svec!["3", "1"],
++        ],
++    );
++    wrk.create(
++        "t.csv",
++        vec![
++            svec!["k", "a"],
++            svec!["1", "10"],
++            svec!["1", "20"],
++            svec!["2", "30"],
++        ],
++    );
 +
-+    for args in [&["select", "letter,number"][..], &["rename", "a,b"][..]] {
-+        wrk.create_from_string("in.csv", &data);
-+
-+        let mut cmd = wrk.command(args[0]);
-+        cmd.arg(args[1])
-+            .args(["--output", "in.csv"])
-+            .stdin(std::fs::File::open(wrk.path("in.csv")).unwrap());
-+        let got = cmd.output().unwrap();
-+
-+        assert!(!got.status.success(), "{args:?}");
-+        let stderr = String::from_utf8_lossy(&got.stderr);
-+        assert!(
-+            stderr.contains("is the same file as an input (stdin)"),
-+            "{args:?}: {stderr}"
-+        );
-+        assert!(
-+            wrk.read_to_string("in.csv").unwrap() == data,
-+            "{args:?}: the input must be left untouched"
-+        );
++    for streaming in [false, true] {
++        for (sql, expected) in cases {
++            let mut cmd = wrk.command("sqlp");
++            cmd.args(["o.csv", "i.csv", "t.csv"]).arg(sql);
++            if streaming {
++                cmd.arg("--streaming");
++            }
++            let got: Vec<Vec<String>> = wrk.read_stdout_on_success(&mut cmd);
++            assert_eq!(&got, expected, "query: {sql}, streaming: {streaming}");
++        }
 +    }
 +}
 +
-+/// Negative case: stdin redirected from another file may overwrite an existing output.
 +#[test]
-+fn output_guard_allows_redirected_stdin_to_other_file() {
-+    let wrk = setup("output_guard_allows_redirected_stdin_to_other_file");
-+    wrk.create_from_string("other.csv", "stale\n1\n");
-+
-+    let mut cmd = wrk.command("select");
-+    cmd.arg("letter,number")
-+        .args(["--output", "other.csv"])
-+        .stdin(std::fs::File::open(wrk.path("in.csv")).unwrap());
-+    wrk.assert_success(&mut cmd);
-+
-+    assert_eq!(wrk.read_to_string("other.csv").unwrap(), DATA);
++fn sqlp_correlated_subquery_reads_outer_row_anywhere() {
++    // pola-rs/polars#31385, #31793, #31806: a subquery may read the outer row in its SELECT
++    // list, ORDER BY, nested derived tables, set operations and nested subqueries, with
++    // OFFSET, and under ALL. Each of these errored before. Expected rows match DuckDB.
++    assert_outer_row_queries(
++        "sqlp_correlated_subquery_reads_outer_row_anywhere",
++        &[
++            (
++                "SELECT x, (SELECT SUM(a * o.x) FROM t WHERE t.k = o.x) AS n FROM o ORDER BY x",
++                vec![
++                    svec!["x", "n"],
++                    svec!["1", "30"],
++                    svec!["2", "60"],
++                    svec!["6", ""],
++                ],
++            ),
++            (
++                // the sort key is a, then -3a: the outer row sets the direction
++                "SELECT x, (SELECT a FROM t WHERE t.k < o.x ORDER BY a * (3 - o.x) DESC LIMIT 1) \
++                 AS n FROM o ORDER BY x",
++                vec![
++                    svec!["x", "n"],
++                    svec!["1", ""],
++                    svec!["2", "20"],
++                    svec!["6", "10"],
++                ],
++            ),
++            (
++                "SELECT x, (SELECT a FROM t WHERE t.k = o.x ORDER BY a LIMIT 1 OFFSET 1) AS n \
++                 FROM o ORDER BY x",
++                vec![
++                    svec!["x", "n"],
++                    svec!["1", "20"],
++                    svec!["2", ""],
++                    svec!["6", ""],
++                ],
++            ),
++            (
++                "SELECT x, (SELECT COUNT(*) FROM (SELECT DISTINCT * FROM (SELECT a FROM t WHERE k \
++                 = x) AS d1) AS d2) AS n FROM o ORDER BY x",
++                vec![
++                    svec!["x", "n"],
++                    svec!["1", "2"],
++                    svec!["2", "1"],
++                    svec!["6", "0"],
++                ],
++            ),
++            (
++                "SELECT x, (SELECT COUNT(*) FROM (SELECT a FROM t WHERE k = x UNION SELECT a FROM \
++                 t WHERE k = x + 1) AS d) AS n FROM o ORDER BY x",
++                vec![
++                    svec!["x", "n"],
++                    svec!["1", "3"],
++                    svec!["2", "1"],
++                    svec!["6", "0"],
++                ],
++            ),
++            (
++                "SELECT x FROM o WHERE x IN (SELECT k FROM i WHERE k NOT IN (SELECT t.k FROM t \
++                 WHERE t.k = o.v)) ORDER BY x",
++                vec![svec!["x"], svec!["1"]],
++            ),
++            (
++                // x = 1 compares with no rows (true), x = 6 with 1 and 5 (false)
++                "SELECT x FROM o WHERE v > ALL (SELECT 2 * y.v + 1 FROM o AS y WHERE y.x < o.x) \
++                 ORDER BY x",
++                vec![svec!["x"], svec!["1"], svec!["2"]],
++            ),
++            (
++                "SELECT x, l.kk FROM o, LATERAL (SELECT k AS kk FROM i WHERE k = o.x UNION ALL \
++                 SELECT v) AS l ORDER BY 1, 2",
++                vec![
++                    svec!["x", "kk"],
++                    svec!["1", "0"],
++                    svec!["1", "1"],
++                    svec!["1", "1"],
++                    svec!["2", "2"],
++                    svec!["2", "2"],
++                    svec!["6", "5"],
++                ],
++            ),
++        ],
++    );
 +}
++
++#[test]
++fn sqlp_correlated_subquery_wrong_results_fixed() {
++    // Each query ran before, but returned wrong rows. Expected rows match DuckDB.
++    assert_outer_row_queries(
++        "sqlp_correlated_subquery_wrong_resul
 ```
 
-**File**: `tests/test_rename.rs` (modified, +38/-0)
+---
+
+### Incident Patch 2: `c71e40d1` (2026-12-25)
+**Commit Message**: test(excel): cover a malformed XLSB file
+
+Extend the malformed XLS test with calamine's empty_begin_sst_record.xlsb,
+which calamine 0.40 panicked on and 0.41 rejects with an error (#5251).
+
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
+
+**File**: `tests/test_excel.rs` (modified, +23/-11)
 ```diff
-@@ -440,3 +440,41 @@ fn rename_pairwise_full_match_no_warning() {
-     assert!(got.status.success());
-     assert!(got.stderr.is_empty());
+@@ -2095,18 +2095,30 @@ fn excel_xlsb_choose_formula_with_error_format() {
  }
-+
-+#[test]
-+fn rename_error_keeps_existing_output() {
-+    let wrk = Workdir::new("rename_error_keeps_existing_output");
-+    wrk.create("in.csv", vec![svec!["id", "dob"], svec!["1", "1990-01-01"]]);
-+
-+    for args in [
-+        &["--pairwise", "missing,key"][..],
-+        &["a,b,c"][..],
-+        &["--no-headers", "a,b,c"][..],
+ 
+ #[test]
+-fn excel_malformed_xls_errors_without_panicking() {
+-    // calamine < 0.41 panicked on a shared string followed by an empty CONTINUE record
+-    let wrk = Workdir::new("excel_malformed_xls_errors_without_panicking");
+-    let file = wrk.load_test_file("excel-calamine-sst-empty-continue.xls");
++fn excel_malformed_files_error_without_panicking() {
++    // calamine < 0.41 panicked on an XLS shared string followed by an empty CONTINUE record,
++    // and on an XLSB shared string table header with no data
++    let wrk = Workdir::new("excel_malformed_files_error_without_panicking");
+ 
+-    let mut cmd = wrk.command("excel");
+-    cmd.arg(file);
+-    let stderr = wrk.stderr_on_error(&mut cmd);
+-    assert!(
+-        stderr.contains("Continued record too short") && !stderr.contains("panicked"),
+-        "unexpected stderr: {stderr}"
+-    );
++    for (fixture, message) in [
++        (
++            "excel-calamine-sst-empty-continue.xls",
++            "Continued record too short",
++        ),
++        (
++            "excel-calamine-empty-begin-sst.xlsb",
++            "Unrecognized BrtBeginSst record length",
++        ),
 +    ] {
-+        wrk.create_from_string("out.csv", "keep me");
-+
-+        let mut cmd = wrk.command("rename");
-+        cmd.args(args).args(["--output", "out.csv", "in.csv"]);
-+
-+        let got = cmd.output().unwrap();
-+        assert!(!got.status.success(), "{args:?}");
-+        assert_eq!(
-+            std::fs::read_to_string(wrk.path("out.csv")).unwrap(),
-+            "keep me",
-+            "{args:?}"
++        let file = wrk.load_test_file(fixture);
++        let mut cmd = wrk.command("excel");
++        cmd.arg(file);
++        let stderr = wrk.stderr_on_error(&mut cmd);
++        assert!(
++            stderr.contains(message) && !stderr.contains("panicked"),
++            "{fixture}: unexpected stderr: {stderr}"
 +        );
 +    }
-+}
-+
-+#[test]
-+fn rename_no_headers_empty_input_empties_output() {
-+    let wrk = Workdir::new("rename_no_headers_empty_input_empties_output");
-+    wrk.create_from_string("in.csv", "");
-+    wrk.create_from_string("out.csv", "old output");
-+
-+    let mut cmd = wrk.command("rename");
-+    cmd.args(["--no-headers", "a,b", "--output", "out.csv", "in.csv"]);
-+
-+    wrk.assert_success(&mut cmd);
-+    assert_eq!(std::fs::read_to_string(wrk.path("out.csv")).unwrap(), "");
-+}
+ }
+ 
+ #[test]
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5252** (2026-12-25): deps: bump polars to dd45107 (41 commits past fb0949a) (@jqnatividad)
+- **PR #5251** (2026-12-25): deps: bump calamine to 0.41 (@jqnatividad)
 - **PR #5250** (2026-12-25): fix(rename): keep an existing output file when the new names are invalid (@jqnatividad)
 - **PR #5249** (2026-12-25): fix(rename): reject --pairwise when the CSV has no header row (@jqnatividad)
 - **PR #5248** (2026-12-25): docs: list flags missing from the rename and datefmt help pages (@jqnatividad)
 - **PR #5247** (2026-12-25): ci: trim local paths from the macOS prebuilt binaries (@jqnatividad)
-- **PR #5246** (2026-12-25): fix(rename): don't fall back to positional renaming with --pairwise (@ZhenyangZent)
-- **PR #5244** (2026-12-24): deps(diff): switch from the patched csv-diff to qsv-diff 0.2 (@jqnatividad)
 
 ---
 
@@ -2473,13 +2663,13 @@ Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. rename): keep an existing output file when the new names are invalid
+## X. deps: bump polars to dd45107 (41 commits past fb0949a)
 
 **RULE**:
 When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e49baba9`: rename): keep an existing output file when the new names are invalid. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `8497fa1d`: deps: bump polars to dd45107 (41 commits past fb0949a). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
@@ -2487,8 +2677,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- `rename` no longer empties an existing `--output` file when the new column names are invalid, e.g. a wrong number of names, or `--pairwise` with no matching old name. The output is now opened only once the names are validated ([#5250](https://github.com/dathere/qsv/pull/5250)).
-- Commands now refuse to run when `--output` is the file that stdin is redirected from (`qsv rename a,b -o data.csv < data.csv`), instead of truncating it before reading it. Naming the input as the `--output` was already refused. A pipe (`cat data.csv | qsv … -o data.csv`) can't be detected ([#5250](https://github.com/dathere/qsv/pull/5250)).
+- `sqlp` SQL from Polars dd45107: a correlated subquery can read the outer row in more places. That covers its `SELECT` list and aggregates (`SUM(a * o.x)`), `ORDER BY`, nested derived tables, `UNION` branches, and subqueries within it. It can also use `LIMIT 1 OFFSET n`, and `> ALL (…)` can take a correlated subquery. After `CROSS JOIN UNNEST(q.l) AS u(l)`, both the list `q.l` and its values `u.l` are readable. Each of these errored before ([pola-rs/polars#31385](https://github.com/pola-rs/polars/pull/31385), [pola-rs/polars#31793](https://github.com/pola-rs/polars/pull/31793), [pola-rs/polars#31806](https://github.com/pola-rs/polars/pull/31806), [pola-rs/polars#31836](https://github.com/pola-rs/polars/pull/31836), [#5252](https://github.com/dathere/qsv/pull/5252)).
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2498,4 +2687,4 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e49baba9` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `8497fa1d` are properly handled with clean fallback behavior.

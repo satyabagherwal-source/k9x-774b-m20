@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-25T19:33:45.628Z",
+  "last_updated": "2026-12-25T19:48:15.549Z",
   "total_records": 4795,
   "domains": {
     "A": {
@@ -14852,8 +14852,8 @@
       "title": "Architecture Intelligence: dathere/qsv Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-architecture-intelligence-dathere-qsv-core-invariants.md",
       "repository": "dathere/qsv",
-      "content_hash": "1cf833091abd5199362f9e3ae6f6cd8481fecc01af410eecede17e168261b2f4",
-      "created_at": "2026-12-25T18:37:24.926Z"
+      "content_hash": "a8f8e9baadba3ab915f5cbe127361c54c8e348fb2c1d535018635dd95b2001ad",
+      "created_at": "2026-12-25T19:47:57.475Z"
     },
     "DOM-D-F5645095": {
       "record_id": "DOM-D-F5645095",
@@ -14921,8 +14921,8 @@
       "title": "Architecture Intelligence: dathere-qsv-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-learnings-architecture-intelligence-dathere-qsv-learnings-core-invar.md",
       "repository": "dathere-qsv-learnings",
-      "content_hash": "a3bcb172e7a5da0f51374236aaac7207fdeeeb94807a44f7d402f04f4536073e",
-      "created_at": "2026-12-25T18:37:38.748Z"
+      "content_hash": "7fd4af07def662598454fe603242ef4238fe0ea600f8e3f47ee039971746feff",
+      "created_at": "2026-12-25T19:48:15.549Z"
     },
     "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8-flash-next-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8-flash-next-core-invariants",
@@ -17257,8 +17257,8 @@
       "title": "Technical Construction Intelligence: typedb/typedb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-typedb-typedb-technical-construction-intelligence-typedb-typedb-core-invariants.md",
       "repository": "typedb/typedb",
-      "content_hash": "ce18cf181b6e9cdba1e0ceb5bfccc4316538070eb25c3cad101883c52bd3b450",
-      "created_at": "2026-12-22T18:18:57.449Z"
+      "content_hash": "bd95a9d6962d12dbdabfa4b8dd04c770c6c6cce2074d5f6224169239ba0b467b",
+      "created_at": "2026-12-25T19:47:55.830Z"
     },
     "DOM-D-6D95F34C": {
       "record_id": "DOM-D-6D95F34C",
@@ -17317,8 +17317,8 @@
       "title": "Technical Construction Intelligence: typedb-typedb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-typedb-typedb-learnings-technical-construction-intelligence-typedb-typedb-learni.md",
       "repository": "typedb-typedb-learnings",
-      "content_hash": "4345ea4e1468dac537e02648663af0969f9615d51baba3a0b89eb9882fff1c71",
-      "created_at": "2026-12-08T22:22:24.113Z"
+      "content_hash": "e8d23efba0d830df2378b0dda6a9766757fa776a3254002f9dca11137b6421d2",
+      "created_at": "2026-12-25T19:48:09.691Z"
     },
     "domain_intelligence-technical-construction-intelligence-wix-react-native-ui-lib-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-wix-react-native-ui-lib-core-invariants",
@@ -82696,8 +82696,8 @@
       "title": "Architecture Intelligence: bee-san/Ciphey Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-bee-san-ciphey-architecture-intelligence-bee-san-ciphey-core-invariants.md",
       "repository": "bee-san/Ciphey",
-      "content_hash": "53fd8651ba33927699cefd201597c3cb700421de951bfeb6a7603b4d721718b4",
-      "created_at": "2026-12-25T08:37:59.712Z"
+      "content_hash": "d31040ac92a7af2335d26e17eb119b33a2af8336a030cd9899056394c0dfd1ee",
+      "created_at": "2026-12-25T19:47:52.594Z"
     },
     "domain_intelligence-architecture-intelligence-bee-san-ciphey-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-bee-san-ciphey-learnings-core-invariants",
@@ -82705,8 +82705,8 @@
       "title": "Architecture Intelligence: bee-san-ciphey-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-bee-san-ciphey-learnings-architecture-intelligence-bee-san-ciphey-learnings-core.md",
       "repository": "bee-san-ciphey-learnings",
-      "content_hash": "6bc7f58e3da5e5180d1f645ec3d3e106633a72dd6441420a1ce06a100c704c9f",
-      "created_at": "2026-12-25T01:20:45.430Z"
+      "content_hash": "e06d3590c680fe3388a40500445ed461923fafe3ce7bb8ab761007c42a6cf0e7",
+      "created_at": "2026-12-25T19:48:07.864Z"
     },
     "DOM-L-969D98A4": {
       "record_id": "DOM-L-969D98A4",

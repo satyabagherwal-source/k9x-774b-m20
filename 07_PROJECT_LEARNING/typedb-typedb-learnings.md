@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/typedb-typedb-learnings.md`  
 > **Source**: github ([https://github.com/typedb/typedb](https://github.com/typedb/typedb))  
-> **Source Version**: `65d0fba3`  
+> **Source Version**: `4693b760`  
 > **License**: MPL-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-22T18:18:54.497Z  
+> **Timestamp**: 2026-12-25T19:47:53.253Z  
 > **Learning ID**: `learn-github-typedb-typedb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/typedb-typedb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/typedb/typedb](https://github.com/typedb/typedb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-22T18:18:54.490Z  
+> **Harvest Timestamp**: 2026-12-25T19:47:53.249Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: TypeDB: Built for systems, not records
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 4559 stars
+- **Stars / Engagement**: 4560 stars
 
 ---
 
@@ -1673,11 +1673,11 @@ impl TransactionOperator for LocalTransactionOperator {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #8126** (2026-12-24): **Fix server crash on integer modulo by zero**
+  *Symptoms*: ## Product change and motivation  `match let $x = 5 % 0;` crashed the server with `attempt to calculate the remainder with a divisor of zero`. It now fails the query with the existing `[EEV2] Checked operation failed: mod`, the same way integer overflow in `+`, `-` and `*` does.  The minimum integer `% -1` hit the same panic through overflow, and now returns the same error.  Fixes #8115  ## Implementation  `OpIntegerModuloInteger` called `i64::rem_euclid`, which panics on both inputs. It now uses `i64::checked_rem_euclid` through `check_operation`, like the neighbouring integer operators. Results for all other operands are unchanged. Double modulo does not panic, so it is untouched.  Tests in `executor/tests/execute_expression.rs`: modulo by zero, the overflow case, and the sign handling of `%` for negative operands. The first two panic without the fix. 
+
 - **Issue #8123** (2026-12-21): **Avoid pointless loop when building analyze annotations response**
   *Symptoms*: ## Implementation Currently loops over all ScopeIds, though the call itself is recursive.
-
-- **Issue #8120** (2026-12-18): **Move negation, disjunction and distinct tests out of the function tests**
-  *Symptoms*: ## Product change and motivation  Internal change, tests only. Addresses the review comments on #8068 about test locations ([1](https://github.com/typedb/typedb/pull/8068#discussion_r4758017067), [2](https://github.com/typedb/typedb/pull/8068#discussion_r4758014278), [3](https://github.com/typedb/typedb/pull/8068#discussion_r4758023255)). The three regression tests added there went into `executor/tests/execute_function.rs`, but none of them test functions.  ## Implementation  | Test | Moved to | Why | |---|---|---| | `negation_stops_within_cartesian_product` | new `executor/tests/execute_subpatterns.rs` | tests a negation | | `disjunction_branch_with_duplicate_answers` | new `executor/tests/execute_subpatterns.rs` | tests a disjunction | | `distinct_after_disjunction` | `executor/tests/pipelines.rs` | the bug it covers (#8062) was in the `distinct` stage, `DistinctStageIterator` | 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1694,48 +1694,95 @@ impl TransactionOperator for LocalTransactionOperator {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `65d0fba3` (2026-12-21)
-**Commit Message**: Avoid pointless loop when building analyze annotations response (#8123)
+### Incident Patch 1: `4693b760` (2026-12-24)
+**Commit Message**: Fix server crash on integer modulo by zero (#8126)
+
+## Product change and motivation
+
+`match let $x = 5 % 0;` crashed the server with `attempt to calculate
+the remainder with a divisor of zero`. It now fails the query with the
+existing `[EEV2] Checked operation failed: mod`, the same way integer
+overflow in `+`, `-` and `*` does.
+
+The minimum integer `% -1` hit the same panic through overflow, and now
+returns the same error.
+
+Fixes #8115
 
 ## Implementation
-Currently loops over all ScopeIds, though the call itself is recursive.
 
-**File**: `query/analyse.rs` (modified, +8/-10)
+`OpIntegerModuloInteger` called `i64::rem_euclid`, which panics on both
+inputs. It now uses `i64::checked_rem_euclid` through `check_operation`,
+like the neighbouring integer operators. Results for all other operands
+are unchanged. Double modulo does not panic, so it is untouched.
+
+Tests in `executor/tests/execute_expression.rs`: modulo by zero, the
+overflow case, and the sign handling of `%` for negative operands. The
+first two panic without the fix.
+
+**File**: `compiler/annotation/expression/instructions/operators.rs` (modified, +1/-1)
 ```diff
-@@ -152,16 +152,14 @@ pub fn build_pipeline_annotations(
-         | AnnotatedStage::Insert { block, annotations: block_annotations, .. }
-         | AnnotatedStage::Update { block, annotations: block_annotations, .. }
-         | AnnotatedStage::Delete { block, annotations: block_annotations, .. } => {
--            block_annotations.type_annotations().iter().for_each(|(_scope_id, _annotations)| {
--                insert_pipeline_annotations_recursive(
--                    variable_registry,
--                    structure,
--                    StageIndex(index),
--                    block_annotations,
--                    block.conjunction(),
--                    &mut pipeline_annotations,
--                )
--            })
-+            insert_pipeline_annotations_recursive(
-+                variable_registry,
-+                structure,
-+                StageIndex(index),
-+                block_annotations,
-+                block.conjunction(),
-+                &mut pipeline_annotations,
-+            )
-         }
-         AnnotatedStage::Select(_)
-         | AnnotatedStage::Sort(_)
+@@ -25,7 +25,7 @@ binary_instruction! { 'a
+     OpIntegerSubtractInteger(a1: i64, a2: i64) -> i64 { check_operation(i64::checked_sub(a1, a2), "sub") }
+     OpIntegerMultiplyInteger(a1: i64, a2: i64) -> i64 { check_operation(i64::checked_mul(a1, a2), "mul") }
+     OpIntegerDivideInteger(a1: i64, a2: i64) -> f64 { checked_div(a1 as f64, a2 as f64) }
+-    OpIntegerModuloInteger(a1: i64, a2: i64) -> i64 { Ok(i64::rem_euclid(a1, a2)) }
++    OpIntegerModuloInteger(a1: i64, a2: i64) -> i64 { check_operation(i64::checked_rem_euclid(a1, a2), "mod") }
+     OpIntegerPowerInteger(a1: i64, a2: i64) -> f64 { Ok(f64::powf(a1 as f64, a2 as f64)) }
+ 
+     OpDoubleAddDouble(a1: f64, a2: f64) -> f64 { Ok(a1 + a2) }
+```
+
+**File**: `executor/tests/execute_expression.rs` (modified, +25/-0)
+```diff
+@@ -11,6 +11,7 @@ use compiler::annotation::expression::{
+     ExpressionCompileError,
+     compiled_expression::{ExecutableExpression, ExpressionValueType},
+     expression_compiler::ExpressionCompilationContext,
++    instructions::ExpressionEvaluationError,
+ };
+ use encoding::value::{value::Value, value_type::ValueTypeCategory};
+ use executor::read::expression_executor::{ExpressionValue, evaluate_expression};
+@@ -235,6 +236,30 @@ fn test_ops_integer_double() {
+     }
+ }
+ 
++#[test]
++fn test_integer_modulo_is_euclidean() {
++    for (expression, expected) in [("12 % 5", 2), ("-12 % 5", 3), ("12 % -5", 2), ("-12 % -5", 3)] {
++        let (_, expr, params) = compile_expression_via_match(expression, HashMap::new()).unwrap();
++        let result = evaluate_expression(&expr, HashMap::new(), &params).unwrap();
++        assert_eq!(as_value!(result), Value::Integer(expected), "{expression}");
++    }
++}
++
++#[test]
++fn test_integer_modulo_by_zero_errors() {
++    let (_, expr, params) = compile_expression_via_match("12 % 0", HashMap::new()).unwrap();
++    let result = evaluate_expression(&expr, HashMap::new(), &params);
++    assert!(matches!(result, Err(ExpressionEvaluationError::CheckedOperationFailed { .. })));
++}
++
++#[test]
++fn test_integer_modulo_overflow_errors() {
++    // i64::MIN % -1
++    let (_, expr, params) = compile_expression_via_match("(-9223372036854775807 - 1) % -1", HashMap::new()).unwrap();
++    let result = evaluate_expression(&expr, HashMap::new(), &params);
++    assert!(matches!(result, Err(ExpressionEvaluationError::CheckedOperationFailed { .. })));
++}
++
+ #[test]
+ fn test_functions() {
+     {
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #8126** (2026-12-24): Fix server crash on integer modulo by zero (@kvnloo)
 - **PR #8123** (2026-12-21): Avoid pointless loop when building analyze annotations response (@krishnangovindraj)
 - **PR #8120** (2026-12-18): Move negation, disjunction and distinct tests out of the function tests (@flyingsilverfin)
 - **PR #8119** (2026-12-17): Report disk space for the filesystem holding the data directory (@flyingsilverfin)
 - **PR #8118** (2026-12-17): Keep default log levels for partially set RUST_LOG (@genovoselov)
 - **PR #8116** (2026-12-21): GitHub actions windows arm (@genovoselov)
-- **PR #8100** (2026-12-17): Preserve source spans in schema function diagnostics (@Manoj7ar)
 
 ---
 
@@ -1755,44 +1802,28 @@ Currently loops over all ScopeIds, though the call itself is recursive.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Avoid pointless loop when building analyze annotations response
+## X. server crash on integer modulo by zero
 
 **RULE**:
-When implementing operations in `query/analyse.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in typedb/typedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `compiler/annotation/expression/instructions/operators.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in typedb/typedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `65d0fba3`: Avoid pointless loop when building analyze annotations response. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4693b760`: server crash on integer modulo by zero. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `query/analyse.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `compiler/annotation/expression/instructions/operators.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-            insert_pipeline_annotations_recursive(
-                variable_registry,
-                structure,
-                StageIndex(index),
-                block_annotations,
-                block.conjunction(),
-                &mut pipeline_annotations,
-            )
+    OpIntegerModuloInteger(a1: i64, a2: i64) -> i64 { check_operation(i64::checked_rem_euclid(a1, a2), "mod") }
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-            block_annotations.type_annotations().iter().for_each(|(_scope_id, _annotations)| {
-                insert_pipeline_annotations_recursive(
-                    variable_registry,
-                    structure,
-                    StageIndex(index),
-                    block_annotations,
-                    block.conjunction(),
-                    &mut pipeline_annotations,
-                )
-            })
+    OpIntegerModuloInteger(a1: i64, a2: i64) -> i64 { Ok(i64::rem_euclid(a1, a2)) }
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `65d0fba3` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4693b760` are properly handled with clean fallback behavior.

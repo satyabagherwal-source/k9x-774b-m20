@@ -21900,3 +21900,6 @@ Every entry in this ledger must capture:
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `38859499` | Multi-dimensional audit evidence | 2026-12-25T18:49:19.581Z |
 | `learn-dom-d-eb17919d` | `project://jellyfin-swiftfin` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/jellyfin-swiftfin-learnings.md` | 2026-12-25T18:49:56.529Z |
 | `learn-github-komako-workshop-stringers` | `https://github.com/komako-workshop/stringers` | `b15986ec` | Multi-dimensional audit evidence | 2026-12-25T19:09:19.683Z |
+| `learn-github-bee-san-ciphey` | `https://github.com/bee-san/Ciphey` | `69c3c698` | Multi-dimensional audit evidence | 2026-12-25T19:47:51.805Z |
+| `learn-github-typedb-typedb` | `https://github.com/typedb/typedb` | `4693b760` | Multi-dimensional audit evidence | 2026-12-25T19:47:55.000Z |
+| `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `8497fa1d` | Multi-dimensional audit evidence | 2026-12-25T19:47:56.664Z |
