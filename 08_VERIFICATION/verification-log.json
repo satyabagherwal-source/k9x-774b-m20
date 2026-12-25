@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261223-OK0Y",
-    "timestamp": "2026-12-23T12:47:53.698Z",
-    "repository": "dkhamsing/open-source-ios-apps",
-    "learningId": "learn-github-dkhamsing-open-source-ios-apps",
-    "contentHash": "740e06d1b14f32805712451a8d4e5b128ec08b46fb7f7ac3239d55957609f98b",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261223-ON15",
-    "timestamp": "2026-12-23T12:47:57.593Z",
-    "repository": "temporalio/temporal",
-    "learningId": "learn-github-temporalio-temporal",
-    "contentHash": "68c5a7f15d99ee779be02b6a8984508fc3be7e0d90791099039ca24ef18cf1b7",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261223-BGNK",
-    "timestamp": "2026-12-23T13:05:42.416Z",
-    "repository": "harness-hub/Qwen3.8-27B-pi-adapted",
-    "learningId": "learn-huggingface-harness-hub-qwen3-8-27b-pi-adapted",
-    "contentHash": "55b079269b2eef0bb7b0d7be9a6286b3c06ba601064900dc5665e2cc2e9948f1",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261223-BJAS",
     "timestamp": "2026-12-23T13:05:45.844Z",
     "repository": "Nasiko-Labs/nasiko",
@@ -7490,6 +7445,51 @@
     "repository": "sxyazi/yazi",
     "learningId": "learn-github-sxyazi-yazi",
     "contentHash": "f95ae1cedd78828f7ff0fb3a1dcd09367d9410fc1f7e15ee81895b2302669d62",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261225-B9NW",
+    "timestamp": "2026-12-25T15:28:51.884Z",
+    "repository": "lapce/lapce",
+    "learningId": "learn-github-lapce-lapce",
+    "contentHash": "5f6b6a7abc5c15db5403c1be4bfdef9c5c5f9800fc837322fffce6ce33de6bd6",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261225-BD1Y",
+    "timestamp": "2026-12-25T15:28:56.278Z",
+    "repository": "maziyarpanahi/openmed",
+    "learningId": "learn-github-maziyarpanahi-openmed",
+    "contentHash": "a86c9ea6d65947d34260c9ec35efe7df0d398996311dea1dbd1ec09d9625f723",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261225-BKQV",
+    "timestamp": "2026-12-25T15:29:06.247Z",
+    "repository": "dathere/qsv",
+    "learningId": "learn-github-dathere-qsv",
+    "contentHash": "c999ea61fd57caa3ce78e6fa11886e37fcb0f79f8642149edb6968c67bac898c",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

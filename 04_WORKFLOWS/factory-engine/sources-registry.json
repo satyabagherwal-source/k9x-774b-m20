@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-25T15:05:15.798Z",
-    "lastVerified": "2026-12-25T15:05:15.798Z",
+    "lastChecked": "2026-12-25T15:29:10.327Z",
+    "lastVerified": "2026-12-25T15:29:10.327Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -198,22 +198,21 @@
     "lastVerified": "2026-12-25T00:23:27.669Z"
   },
   "dathere-qsv": {
-    "name": "qsv",
+    "name": "dathere/qsv",
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-25T13:51:47.016Z",
-    "lastVerified": "2026-12-25T13:51:47.016Z",
+    "lastChecked": "2026-12-25T15:29:04.463Z",
+    "lastVerified": "2026-12-25T15:29:04.463Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
-    "contentHash": "90dc0bc4152758888f41c421edb56a72fa6742216d6d47c8bcbd444dcbf53ff7",
+    "contentHash": "c999ea61fd57caa3ce78e6fa11886e37fcb0f79f8642149edb6968c67bac898c",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "15d47d90"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -305,11 +304,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "lapce-lapce": {
-    "name": "lapce",
+    "name": "lapce/lapce",
     "officialUrl": "https://github.com/lapce/lapce",
-    "lastChecked": "2026-12-23T16:55:51.650Z",
-    "revisionIdentifier": "fb9151b0",
-    "lastVerified": "2026-12-23T16:55:51.650Z"
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-25T15:28:49.950Z",
+    "lastVerified": "2026-12-25T15:28:49.950Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-lapce-lapce",
+    "contentHash": "5f6b6a7abc5c15db5403c1be4bfdef9c5c5f9800fc837322fffce6ce33de6bd6",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 2,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "hf-sentence-transformers-all-minilm-l6-v2": {
     "name": "sentence-transformers/all-MiniLM-L6-v2",
@@ -1981,9 +1990,9 @@
   "mitmproxy-mitmproxy": {
     "name": "mitmproxy",
     "officialUrl": "https://github.com/mitmproxy/mitmproxy",
-    "lastChecked": "2026-12-25T05:16:54.097Z",
+    "lastChecked": "2026-12-25T15:28:55.614Z",
     "revisionIdentifier": "484d8a5b",
-    "lastVerified": "2026-12-25T05:16:54.097Z"
+    "lastVerified": "2026-12-25T15:28:55.614Z"
   },
   "paradedb-paradedb": {
     "name": "paradedb/paradedb",
@@ -3416,9 +3425,9 @@
   "parthsarthi03-raptor": {
     "name": "raptor",
     "officialUrl": "https://github.com/parthsarthi03/raptor",
-    "lastChecked": "2026-12-24T04:21:22.101Z",
+    "lastChecked": "2026-12-25T15:28:58.033Z",
     "revisionIdentifier": "7da1d48a",
-    "lastVerified": "2026-12-24T04:21:22.101Z"
+    "lastVerified": "2026-12-25T15:28:58.033Z"
   },
   "nasiko-labs-nasiko": {
     "name": "Nasiko-Labs/nasiko",
@@ -3941,9 +3950,9 @@
   "sealerio-sealer": {
     "name": "sealer",
     "officialUrl": "https://github.com/sealerio/sealer",
-    "lastChecked": "2026-12-24T06:42:28.308Z",
+    "lastChecked": "2026-12-25T15:28:53.306Z",
     "revisionIdentifier": "e426153a",
-    "lastVerified": "2026-12-24T06:42:28.308Z"
+    "lastVerified": "2026-12-25T15:28:53.306Z"
   },
   "trailbaseio-trailbase": {
     "name": "trailbase",
@@ -9247,5 +9256,29 @@
     "lastChecked": "2026-12-25T15:05:05.786Z",
     "revisionIdentifier": "d8192c12",
     "lastVerified": "2026-12-25T15:05:05.786Z"
+  },
+  "iaincollins-structured-data-testing-tool": {
+    "name": "structured-data-testing-tool",
+    "officialUrl": "https://github.com/iaincollins/structured-data-testing-tool",
+    "lastChecked": "2026-12-25T15:28:47.976Z",
+    "revisionIdentifier": "8300079044",
+    "lastVerified": "2026-12-25T15:28:47.976Z"
+  },
+  "maziyarpanahi-openmed": {
+    "name": "maziyarpanahi/openmed",
+    "officialUrl": "https://github.com/maziyarpanahi/openmed",
+    "sourceType": "github",
+    "technology": "Python",
+    "lastChecked": "2026-12-25T15:28:54.741Z",
+    "lastVerified": "2026-12-25T15:28:54.741Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-maziyarpanahi-openmed",
+    "contentHash": "a86c9ea6d65947d34260c9ec35efe7df0d398996311dea1dbd1ec09d9625f723",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 6,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   }
 }

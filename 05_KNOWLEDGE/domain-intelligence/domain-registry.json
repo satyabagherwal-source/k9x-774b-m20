@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-25T15:05:24.726Z",
-  "total_records": 4789,
+  "last_updated": "2026-12-25T15:29:17.348Z",
+  "total_records": 4791,
   "domains": {
     "A": {
       "total": 61,
@@ -71,7 +71,7 @@
       ]
     },
     "B": {
-      "total": 61,
+      "total": 63,
       "record_ids": [
         "DOM-B-44DC921B",
         "DOM-B-1CC83E41",
@@ -133,7 +133,9 @@
         "domain_intelligence-product-intelligence-ontos-ai-knowhere-learnings-core-invariants",
         "DOM-B-A1C0CB42",
         "DOM-B-7E62502D",
-        "DOM-B-00CB69E6"
+        "DOM-B-00CB69E6",
+        "domain_intelligence-product-intelligence-lapce-lapce-core-invariants",
+        "domain_intelligence-product-intelligence-lapce-lapce-learnings-core-invariants"
       ]
     },
     "C": {
@@ -14846,8 +14848,8 @@
       "title": "Architecture Intelligence: dathere/qsv Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-architecture-intelligence-dathere-qsv-core-invariants.md",
       "repository": "dathere/qsv",
-      "content_hash": "f69d1d905e0d21f0ec72d439ea3540e9d1ce896824b395051767c1980c653b5a",
-      "created_at": "2026-12-24T13:49:02.623Z"
+      "content_hash": "dd20c25c6a499e02cc99b23c02e0891b6778f71048e37149ea7fefef0eb8c165",
+      "created_at": "2026-12-25T15:29:07.050Z"
     },
     "DOM-D-F5645095": {
       "record_id": "DOM-D-F5645095",
@@ -14915,8 +14917,8 @@
       "title": "Architecture Intelligence: dathere-qsv-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-learnings-architecture-intelligence-dathere-qsv-learnings-core-invar.md",
       "repository": "dathere-qsv-learnings",
-      "content_hash": "b4603a3d9b55b077797f07ecff593567411b8280aae238d46ff49a93541a49a4",
-      "created_at": "2026-12-24T01:38:31.570Z"
+      "content_hash": "d1fdbb04644fc14cad06ebf1e48b78d700ab86a29610ac085fcd5bff81da8d79",
+      "created_at": "2026-12-25T15:29:17.348Z"
     },
     "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8-flash-next-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8-flash-next-core-invariants",
@@ -50142,8 +50144,8 @@
       "title": "Quality & Verification Intelligence: maziyarpanahi/openmed Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-maziyarpanahi-openmed-quality-verification-intelligence-maziyarpanahi-openmed-co.md",
       "repository": "maziyarpanahi/openmed",
-      "content_hash": "9263853e75afef40b92a0bd49d21d68072d53f95a4a7b7ee9e8f1a06d519ff3d",
-      "created_at": "2026-12-21T18:02:01.433Z"
+      "content_hash": "1d030e52592f3085e86f226f12a57b5b0ed93009874b3c0b1b6e00e4951c3e4b",
+      "created_at": "2026-12-25T15:28:57.060Z"
     },
     "domain_intelligence-quality-verification-intelligence-maziyarpanahi-openmed-learnings-core-invariant": {
       "record_id": "domain_intelligence-quality-verification-intelligence-maziyarpanahi-openmed-learnings-core-invariant",
@@ -50151,8 +50153,8 @@
       "title": "Quality & Verification Intelligence: maziyarpanahi-openmed-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-maziyarpanahi-openmed-learnings-quality-verification-intelligence-maziyarpanahi-.md",
       "repository": "maziyarpanahi-openmed-learnings",
-      "content_hash": "5123d2f9a0a3c0e429239578f0a8afa45b3a4b3fdf5fc501e0aceada963ad8f8",
-      "created_at": "2026-12-21T18:02:17.234Z"
+      "content_hash": "b454cd15f94b4e08eb5c48557cc242361e8ab9d9e28fa557b48add6526b3c2b3",
+      "created_at": "2026-12-25T15:29:13.513Z"
     },
     "domain_intelligence-research-knowledge-intelligence-openuncensored-inkling-2-mini-uncensored-core-in": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-openuncensored-inkling-2-mini-uncensored-core-in",
@@ -87131,6 +87133,24 @@
       "confidence": 1,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-25T14:07:29.309Z"
+    },
+    "domain_intelligence-product-intelligence-lapce-lapce-core-invariants": {
+      "record_id": "domain_intelligence-product-intelligence-lapce-lapce-core-invariants",
+      "domain_letter": "B",
+      "title": "Product Intelligence: lapce/lapce Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-lapce-lapce-product-intelligence-lapce-lapce-core-invariants.md",
+      "repository": "lapce/lapce",
+      "content_hash": "4b11ffd4e2861b1a1c6526cdfe321b6cdc6f9781a39ee93f623d3dc854a6d5fc",
+      "created_at": "2026-12-25T15:28:52.718Z"
+    },
+    "domain_intelligence-product-intelligence-lapce-lapce-learnings-core-invariants": {
+      "record_id": "domain_intelligence-product-intelligence-lapce-lapce-learnings-core-invariants",
+      "domain_letter": "B",
+      "title": "Product Intelligence: lapce-lapce-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-lapce-lapce-learnings-product-intelligence-lapce-lapce-learnings-core-invariants.md",
+      "repository": "lapce-lapce-learnings",
+      "content_hash": "ad89221c814a47af0c4803e0a6d4d899f3ad5d0e1175eda30d4c5bfd0f9a2d61",
+      "created_at": "2026-12-25T15:29:11.521Z"
     }
   }
 }

@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source**: github ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
-> **Source Version**: `15d47d90`  
+> **Source Version**: `d5c873ef`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-24T13:48:58.836Z  
+> **Timestamp**: 2026-12-25T15:29:04.467Z  
 > **Learning ID**: `learn-github-dathere-qsv`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-24T13:48:58.826Z  
+> **Harvest Timestamp**: 2026-12-25T15:29:04.463Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Blazing-fast, Neuro-symbolic Data-Wrangling toolkit
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3934 stars
+- **Stars / Engagement**: 3936 stars
 
 ---
 
@@ -2225,26 +2225,145 @@ mod tests;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `15d47d90` (2026-12-24)
-**Commit Message**: fix(tojsonl): keep two-value text columns as text, write 00 as 0 (#5233)
+### Incident Patch 1: `c386a21b` (2026-12-25)
+**Commit Message**: ci: trim local paths from the macOS prebuilt binaries (#5247)
 
-* fix(tojsonl): keep two-value text columns as text, write 00 as 0
+* ci: trim local paths from the macOS prebuilt binaries
 
-boolcheck returned the same marker for null and for any other text, so a
-column of 1 and pending matched the 1/null rule and became true/false.
-All-zero integers such as 00 were written as is, which is not valid JSON.
+The Apple Silicon prebuilts are built on a self-hosted runner, so its home
+directory was embedded in every binary's source paths. Set Cargo's
+trim-paths (1.101+) for the Rust paths, -ffile-prefix-map for the C/C++
+dependencies, and WEBDRIVER_PATH so plotly_static doesn't compile in the
+chromedriver location.
 
-* docs(tojsonl): clarify that null means an empty value in boolean inference
-
-Literal text such as NULL or N/A no longer pairs with 1, t or y, so those
-columns stay strings. Say so in the usage text, help and CHANGELOG.
+The settings are environment variables, so the MSRV stays at 1.100.
 
 Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
-* docs(tojsonl): list the exact values accepted for boolean inference
+* docs(changelog): macOS prebuilts no longer embed local paths (#5247)
 
-The usage text said only the first character of a value mattered. Multi-character
-values must be the full words true, false, yes or no.
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
+
+* ci: warn if a macOS prebuilt still contains a local path
+
+Warns instead of failing, so a stray path can't block a release.
+
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
+
+---------
+
+Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
+
+**File**: `.github/workflows/macOS-arm64-selfhosted-publish-qsvpy.yml` (modified, +24/-0)
+```diff
+@@ -60,6 +60,21 @@ jobs:
+       with:
+         submodules: recursive
+         ref: ${{ needs.analyze-tags.outputs.previous-tag }}
++    # This runner's home directory (and so the username) ends up in the binaries' embedded source
++    # paths. trim-paths (cargo 1.101+) rewrites the Rust ones; -ffile-prefix-map covers the C/C++
++    # deps (e.g. Luau's __FILE__ asserts), which trim-paths doesn't reach.
++    # With WEBDRIVER_PATH set, plotly_static's build.rs doesn't compile in the driver's location;
++    # qsv looks for chromedriver at run time anyway.
++    - name: Trim local paths from binaries
++      shell: bash
++      run: |
++        {
++          echo "CARGO_PROFILE_RELEASE_TRIM_PATHS=object"
++          echo "CARGO_PROFILE_RELEASE_LUAU_TRIM_PATHS=object"
++          echo "CFLAGS=-ffile-prefix-map=$HOME=~"
++          echo "CXXFLAGS=-ffile-prefix-map=$HOME=~"
++          echo "WEBDRIVER_PATH=$HOME/.local/bin/chromedriver"
++        } >> "$GITHUB_ENV"
+ 
+     - uses: actions/setup-python@v7
+       with:
+@@ -177,6 +192,15 @@ jobs:
+         zipsign unsign zip qsv-${{ needs.analyze-tags.outputs.previous-tag }}-${{ matrix.job.target }}.zip
+     - name: install 7zip
+       run: brew install sevenzip
++    # Warn only: an embedded path is minor and shouldn't block a release.
++    - name: Check binaries for local paths
++      shell: bash
++      run: |
++        for f in qsv-${{ needs.analyze-tags.outputs.previous-tag }}/qsv*; do
++          if LC_ALL=C grep -qaF "$HOME/" "$f"; then
++            echo "::warning::$(basename "$f") contains the runner's home directory path"
++          fi
++        done
+     - name: add/update qsvpy files to zip
+       run: 7zz u -tzip qsv-${{ needs.analyze-tags.outputs.previous-tag }}-${{ matrix.job.target }}.zip ./qsv-${{ needs.analyze-tags.outputs.previous-tag }}/qsv* ./qsv-${{ needs.analyze-tags.outputs.previous-tag }}/LICENSE-MIT ./qsv-${{ needs.analyze-tags.outputs.previous-tag }}/COPYING ./qsv-${{ needs.analyze-tags.outputs.previous-tag }}/THIRD_PARTY_NOTICES.md -mx=9 -mmt=on
+     - name: re-zipsign zip archive
+```
+
+**File**: `.github/workflows/macOS-arm64-selfhosted-publish.yml` (modified, +24/-0)
+```diff
+@@ -65,6 +65,21 @@ jobs:
+       with:
+         submodules: recursive
+         ref: ${{ needs.analyze-tags.outputs.previous-tag }}
++    # This runner's home directory (and so the username) ends up in the binaries' embedded source
++    # paths. trim-paths (cargo 1.101+) rewrites the Rust ones; -ffile-prefix-map covers the C/C++
++    # deps (e.g. Luau's __FILE__ asserts), which trim-paths doesn't reach.
++    # With WEBDRIVER_PATH set, plotly_static's build.rs doesn't compile in the driver's location;
++    # qsv looks for chromedriver at run time anyway.
++    - name: Trim local paths from binaries
++      shell: bash
++      run: |
++        {
++          echo "CARGO_PROFILE_RELEASE_TRIM_PATHS=object"
++          echo "CARGO_PROFILE_RELEASE_LUAU_TRIM_PATHS=object"
++          echo "CFLAGS=-ffile-prefix-map=$HOME=~"
++          echo "CXXFLAGS=-ffile-prefix-map=$HOME=~"
++          echo "WEBDRIVER_PATH=$HOME/.local/bin/chromedriver"
++        } >> "$GITHUB_ENV"
+     # ensure 7zip is present so PGO training can use the full NYC-311 dataset (the
+     # later "install 7zip" step runs post-build; this is idempotent on the self-hosted runner)
+     - name: install 7zip (for PGO training)
+@@ -134,6 +149,15 @@ jobs:
+         cat docs/publishing_assets/README.txt docs/publishing_assets/qsv-${{ matrix.job.target }}.txt > qsv-${{ needs.analyze-tags.outputs.previous-tag }}/README
+     - name: install 7zip
+       run: brew install sevenzip
++    # Warn only: an embedded path is minor and shouldn't block a release.
++    - name: Check binaries for local paths
++      shell: bash
++      run: |
++        for f in qsv-${{ needs.analyze-tags.outputs.previous-tag }}/qsv*; do
++          if LC_ALL=C grep -qaF "$HOME/" "$f"; then
++            echo "::warning::$(basename "$f") contains the runner's home directory path"
++          fi
++        done
+     - name: zip up binaries
+       run: 7zz a -tzip qsv-${{ needs.analyze-tags.outputs.previous-tag }}-${{ matrix.job.target }}.zip ./qsv-${{ needs.analyze-tags.outputs.previous-tag }}/* -mx=9 -mmt=on
+     - name: install zipsign
+```
+
+**File**: `CHANGELOG.md` (modified, +1/-0)
+```diff
+@@ -109,6 +109,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+   - `CASE`/`IF` mixing a date/time branch with an ISO string literal now returns a date/time column instead of a string column, so comparisons on it match and every row prints the same way (with `--try-parsedates`: `2021-01-01T00:00:00.000000`, not `2021-01-01` beside `2020-01-01 12:00:00.000000`) ([pola-rs/polars#31531](https://github.com/pola-rs/polars/pull/31531)).
+ - `viz smart` data drawers expose one set of column controls to assistive technology. The scrolling table retains its column headings ([#4593](https://github.com/dathere/qsv/issues/4593)).
+ - `stats --quantile-method approx` could print Date quartiles and percentiles one day early: the t-digest's estimate was truncated to the previous day when it landed before midnight. Approx Date quantiles are now snapped to the nearest day, so they can move by one day and match exact quantiles more often ([#5187](https://github.com/dathere/qsv/pull/5187)).
++- The Apple Silicon prebuilt binaries no longer contain the build machine's home directory in their embedded source paths ([#5247](https://github.com/dathere/qsv/pull/5247)).
+ 
+ ## [30.0.0] - 2026-11-30 🧬 The "Data Twins & Time Buckets" Release ⏱️
+ 
+```
+
+---
+
+### Incident Patch 2: `d5c873ef` (2026-12-25)
+**Commit Message**: fix(rename): don't fall back to positional renaming with --pairwise (#5246)
+
+* fix(rename): don't fall back to positional renaming with --pairwise
+
+* fix(rename): reject --pairwise names that span several lines
+
+* feat(rename): warn about --pairwise names that aren't in the CSV
+
+When only some of the old names exist, the rest were ignored silently, so
+a typo went unnoticed. They are still skipped, but are now listed in a
+warning on stderr.
 
 Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
@@ -2253,167 +2372,266 @@ Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 Co-authored-by: Joel Natividad <[REDACTED_EMAIL]>
 Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
-**File**: `CHANGELOG.md` (modified, +2/-0)
+**File**: `.claude/skills/qsv/qsv-rename.json` (modified, +1/-1)
 ```diff
-@@ -88,6 +88,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
- - `split --chunks` on an indexed CSV no longer fails with "invalid record index" when the rows fill fewer chunks than requested (e.g. 10 rows in 6 chunks). It could stop before writing every row: 1,000 rows in 300 chunks left some of them out. It now writes the same files as without an index ([#5232](https://github.com/dathere/qsv/pull/5232)).
- - `stats --weight --percentiles` no longer returns the value one rank too high when a percentile falls exactly on a cumulative-weight boundary. Float rounding made the target slightly too large (`0.07 × 100` is `7.000000000000001`), so with unit weights on 1..100, p7, p14, p28, p55 and p56 returned 8, 15, 29, 56 and 57. The target is now the smaller of `p / 100 × total` and `p × total / 100`, which is exact for integer weights, and p100 is the total weight itself. With fractional weights a percentile on an exact boundary can still land one rank late, because the running sum of the weights rounds too ([#5226](https://github.com/dathere/qsv/pull/5226), fixes [#5225](https://github.com/dathere/qsv/issues/5225)).
+@@ -38,7 +38,7 @@
+       {
+         "flag": "--pairwise",
+         "type": "flag",
+-        "description": "Invoke pairwise renaming."
++        "description": "Invoke pairwise renaming. Old names that are not in the CSV are skipped with a warning. It is an error if none of the old names are in the CSV."
+       }
+     ]
+   },
+```
+
+**File**: `CHANGELOG.md` (modified, +1/-0)
+```diff
+@@ -90,6 +90,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
  - `cat rowskey` now stops before writing a record with non-empty fields beyond its own file’s header. It used to silently discard those values. Use `--flexible` to keep that behavior. Extra empty fields are still ignored, short records are padded, and `--no-headers` keeps every field ([#5220](https://github.com/dathere/qsv/pull/5220)).
-+- `tojsonl` no longer turns a two-value text column into booleans when one value is `1`, `t`, `true`, `y` or `yes`. Any other text was treated like an empty value, so `1`/`pending` became `true`/`false` and `pending` was lost. An empty value still counts as false, but literal text such as `NULL` or `N/A` no longer does: `1`/`NULL` and `y`/`NA` columns, which used to become booleans, now stay strings ([#5233](https://github.com/dathere/qsv/pull/5233)).
-+- `tojsonl` writes `00` in an integer column as `0`. It was written as is, which isn't valid JSON ([#5233](https://github.com/dathere/qsv/pull/5233)).
+ - `tojsonl` no longer turns a two-value text column into booleans when one value is `1`, `t`, `true`, `y` or `yes`. Any other text was treated like an empty value, so `1`/`pending` became `true`/`false` and `pending` was lost. An empty value still counts as false, but literal text such as `NULL` or `N/A` no longer does: `1`/`NULL` and `y`/`NA` columns, which used to become booleans, now stay strings ([#5233](https://github.com/dathere/qsv/pull/5233)).
+ - `tojsonl` writes `00` in an integer column as `0`. It was written as is, which isn't valid JSON ([#5233](https://github.com/dathere/qsv/pull/5233)).
++- `rename --pairwise` no longer renames columns by position when it can't use the pairs. With `id,dob` as headers, `--pairwise ID,birthdate` relabeled both columns instead of reporting that there is no `ID` column. It is now an error when none of the old names exist, or when the number of names is odd. If only some are missing, the rest are still renamed, and a warning lists the ones that were skipped. Quoted names that contain commas now work too, e.g. `--pairwise '"Name, full",name'` ([#5246](https://github.com/dathere/qsv/pull/5246)).
  - `stats --cache-threshold 0` now works in read-only input directories. It no longer writes a stats CSV beside the input just to delete it. The same applies to deprecated negative thresholds ending in 5 ([#5217](https://github.com/dathere/qsv/pull/5217), refs [#5214](https://github.com/dathere/qsv/issues/5214)).
  - `stats` no longer fails when it isn't permitted to write its cache: the input is in a read-only directory or on a read-only mount. Other write failures, such as a full disk, are still errors. It returns the stats without a cache, and warns only if a cache was asked for (`--stats-jsonl`, `--cache-threshold 1`) or the run was slow enough to earn one. `frequency` and `schema --stdout`, which run `stats` internally, work there too. `moarstats` and `pragmastat` still need a writable directory when they have to recompute the stats, because they read `<FILESTEM>.stats.csv` from disk. `scoresql` warns that its score may be inaccurate when it can't refresh a stale stats cache there. Options that write a file beside the input still need one too (`schema` without `--stdout`, `--frequency-jsonl`, `--cache-schema`) ([#5218](https://github.com/dathere/qsv/pull/5218), fixes [#5214](https://github.com/dathere/qsv/issues/5214)).
  - `geoconvert` GeoJSON → GeoJSONL output is valid JSON again: every feature after the first had a stray comma before its geometry (`"geometry": ,{…}`). geozero's GeoJSON reader passes each feature's index as its geometry's, and the GeoJSONL writer took that as a cue for a separator ([#5202](https://github.com/dathere/qsv/pull/5202), fixes [#5201](https://github.com/dathere/qsv/issues/5201)).
 ```
 
-**File**: `docs/help/tojsonl.md` (modified, +5/-2)
+**File**: `src/cmd/rename.rs` (modified, +39/-44)
 ```diff
-@@ -16,9 +16,12 @@ Smartly converts CSV to a newline-delimited JSON (JSONL/NDJSON).
- By computing stats on the CSV first, it "smartly" infers the appropriate JSON data type
- for each column (string, number, boolean, null).
+@@ -41,7 +41,9 @@ rename arguments:
+                            the format "_col_N" where N is the 1-based column index.
+                            Alternatively, specify pairs of old,new column names
+                            to rename only specific columns.
+-    --pairwise             Invoke pairwise renaming.
++    --pairwise             Invoke pairwise renaming. Old names that are not in the
++                           CSV are skipped with a warning. It is an error if none
++                           of the old names are in the CSV.
  
--It will infer a column as boolean if its cardinality is 2, and the first character of
--the values are one of the following case-insensitive combinations:  
-+It will infer a column as boolean if its cardinality is 2, and its values are one of
-+the following case-insensitive combinations:  
- t/f; t/null; 1/0; 1/null; y/n & y/null are treated as true/false.
-+The full words true, false, yes & no can be used in place of t, f, y & n.
-+Here, null means an empty value. Any other text, like "NULL" or "N/A", is not treated
-+as null, so a column with the values 1 and NULL stays a string column.
- 
- The `tojsonl` command will reuse a `stats.csv.data.jsonl` file if it exists and is
- current (i.e. stats generated with --cardinality and --infer-dates options) and will
-```
-
-**File**: `src/cmd/tojsonl.rs` (modified, +20/-5)
-```diff
-@@ -4,9 +4,12 @@ Smartly converts CSV to a newline-delimited JSON (JSONL/NDJSON).
- By computing stats on the CSV first, it "smartly" infers the appropriate JSON data type
- for each column (string, number, boolean, null).
- 
--It will infer a column as boolean if its cardinality is 2, and the first character of
--the values are one of the following case-insensitive combinations:
-+It will infer a column as boolean if its cardinality is 2, and its values are one of
-+the following case-insensitive combinations:
-   t/f; t/null; 1/0; 1/null; y/n & y/null are treated as true/false.
-+The full words true, false, yes & no can be used in place of t, f, y & n.
-+Here, null means an empty value. Any other text, like "NULL" or "N/A", is not treated
-+as null, so a column with the values 1 and NULL stays a string column.
- 
- The `tojsonl` command will reuse a `stats.csv.data.jsonl` file if it exists and is
- current (i.e. stats generated with --cardinality and --infer-dates options) and will
-@@ -352,6 +355,14 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
-                                 }
-                             },
-                             JsonlType::Null => "null",
-+                            // stats infers all-zero values like "00" as Integer, but JSON
-+                            // numbers can't have leading zeros
-+                            JsonlType::Integer
-+                                if field.len() > 1
-+                                    && field.trim_start_matches(['-', '0']).is_empty() =>
-+                            {
-+                                "0"
-+                            },
-                             JsonlType::Integer => field,
-                             JsonlType::Number => {
-                                 if field.is_empty() {
-@@ -420,20 +431,24 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
- /// check if a field is a boolean
- /// by checking the first character of the field
- /// and the field's domain is true/false, yes/no
-+/// returns '_' for an empty field (null) and '*' for any other value,
-+/// so a value like "pending" isn't mistaken for the null in 1/null
- fn boolcheck(field_str: &str, lowercase_buffer: &mut String) -> char {
-     let mut chars = field_str.chars();
--    let mut first_char = chars.next().unwrap_or('_');
-+    let Some(mut first_char) = chars.next() else {
-+        return '_';
-+    };
-     first_char.make_ascii_lowercase();
- 
-     if field_str.len() < 2 {
--        return first_char;
-+        return if first_char == '_' { '*' } else { first_char };
+ Common options:
+     -h, --help             Display this message
+@@ -111,33 +113,12 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
+     } else {
+         // Input has a header row, so use the original logic
+         let headers = rdr.byte_headers()?;
+-        let header_parts: Vec<&str> = args.arg_headers.split(',').collect();
+-        let is_pairs = header_parts.len().is_multiple_of(2)
+-            && header_parts.len() >= 2
+-            && header_parts.chunks(2).any(|chunk| {
+-                chunk.len() == 2
+-                    && headers
+-                        .iter()
+-                        .any(|h| std::str::from_utf8(h).unwrap_or("") == chunk[0])
+-            });
+-        let has_matching_old = header_parts.chunks(2).any(|chunk| {
+-            chunk.len() == 2
+-                && headers
+-                    .iter()
+-                    .any(|h| std::str::from_utf8(h).unwrap_or("") == chunk[0])
+-        });
+         let new_headers = if args.arg_headers.to_lowercase() == "_all_generic" {
+             let s = rename_headers_all_generic(headers.len());
+             let mut new_rdr = csv::Reader::from_reader(s.as_bytes());
+             new_rdr.byte_headers()?.clone()
+-        } else if is_pairs && has_matching_old && args.flag_pairwise {
+-            // Use pairwise renaming only when explicitly requested with --pairwise flag
+-            if let Ok(renamed_headers) = parse_rename_pairs(&args.arg_headers, headers) {
+-                renamed_headers
+-            } else {
+-                let mut new_rdr = csv::Reader::from_reader(args.arg_headers.as_bytes());
+-                new_rdr.byte_headers()?.clone()
+-            }
++        } else if args.flag_pairwise {
++            parse_rename_pairs(&args.arg_headers, headers)?
+         } else {
+             let mut new_rdr = csv::Reader::from_reader(args.arg_headers.as_bytes());
+             let new_headers = new_rdr.byte_headers()?.clone();
+@@ -163,7 +144,15 @@ fn parse_rename_pairs(
+     pairs_str: &str,
+     original_headers: &csv::ByteRecord,
+ ) -> CliResult<csv::ByteRecord> {
+-    let pairs: Vec<&str> = pairs_str.split(',').collect();
++    // parse the pairs as CSV, so quoted column names can contain commas
++    let mut pairs_rdr = csv::Reader::from_reader(pairs_str.as_bytes());
++    let pairs = pairs_rdr.byte_headers()?.clone();
++    // only the first CSV record is used, so don't silently drop the rest
++    if pairs_rdr.byte_records().next().is_some() {
++        return fail_incorrectusage_clierror!(
++            "The --pairwise names must be on a single line. Separate them with commas."
++        );
++    }
+     if !pairs.len().is_multiple_of(2) {
+         return fail_incorrectusage_clierror!(
+             "Invalid number of arguments for pair-based renaming. Expected even number of values, \
+@@ -173,30 +162,36 @@ fn parse_rename_pairs(
      }
  
-     // we use to_lowercase_into to avoid allocations for this function
-     // which is called in a hot loop
-     util::to_lowercase_into(field_str, lowercase_buffer);
-     match lowercase_buffer.as_str() {
-         "true" | "false" | "yes" | "no" => first_char,
--        _ => '_',
-+        _ => '*',
+     // Create a mapping from old names to new names
+-    let mut rename_map = HashMap::new();
+-    for chunk in pairs.chunks(2) {
+-        if chunk.len() == 2 {
+-            // this assert is really just for the compiler to skip bounds checking below
+-            // per clippy::missing_asserts_for_indexing
+-            assert!(chunk.len() > 1);
+-            rename_map.insert(chunk[0], chunk[1]);
+-        }
++    let mut rename_map: HashMap<&[u8], &[u8]> = HashMap::new();
++    let mut pairs_iter = pairs.iter();
++    while let (Some(old_name), Some(new_name)) = (pairs_iter.next(), pairs_iter.next()) {
++        rename_map.insert(old_name, new_name);
      }
- }
+ 
+-    // Create new headers by applying the rename map
+-    let mut new_headers = csv::ByteRecord::new();
+-    for header in original_headers {
+-        let header_str =
+-            std::str::from_utf8(header).map_err(|_| "Invalid UTF-8 in header".to_string())?;
++    if !original_headers.iter().any(|h| rename_map.contains_key(h)) {
++        return fail_incorrectusage_clierror!(
++            "None of the old column names given with --pairwise were found in the CSV headers."
++        );
++    }
+ 
+-        if let Some(&new_name) = rename_map.get(header_str) {
+-            new_headers.push_field(new_name.as_bytes());
+-        } else {
+-            new_headers.push_field(header);
+-        }
++    let not_found: Vec<String> = pairs
++        .iter()
++        .step_by(2)
++        .filter(|old_name| !original_headers.iter().any(|h| h == *old_name))
++        .map(|old_name| format!("\"{}\"", String::from_utf8_lossy(old_name)))
++      
 ```
 
-**File**: `tests/test_tojsonl.rs` (modified, +49/-0)
+**File**: `tests/test_rename.rs` (modified, +112/-0)
 ```diff
-@@ -434,6 +434,55 @@ fn tojsonl_boolean_y_null() {
+@@ -268,3 +268,115 @@ fn rename_pairwise_flag() {
+     ];
      assert_eq!(got, expected);
  }
- 
-+// only an empty value pairs up with t/1/y as null, any other text keeps the column a string
++
 +#[test]
-+#[serial]
-+fn tojsonl_not_boolean_truthy_and_text() {
-+    let wrk = Workdir::new("tojsonl_not_boolean_truthy_and_text");
++fn rename_pairwise_quoted_names() {
++    let wrk = Workdir::new("rename_pairwise_quoted_names");
 +    wrk.create(
 +        "in.csv",
-+        vec![
-+            svec!["status", "answer", "flag", "ok", "mark", "active"],
-+            svec!["1", "yes", "Y", "t", "1", "1"],
-+            svec!["pending", "unknown", "N/A", "error", "_", ""],
-+            svec!["1", "yes", "Y", "t", "1", "1"],
-+        ],
++        vec![svec!["id", "Name, full", "dob"], svec!["1", "Ann", "1990"]],
 +    );
 +
-+    let mut cmd = wrk.command("tojsonl");
-+    cmd.arg("in.csv");
++    let mut cmd = wrk.command("rename");
++    cmd.arg("--pairwise")
++        .arg(r#""Name, full",name,"dob","birth, date""#)
++        .arg("in.csv");
 +
-+    let got: String = wrk.stdout_on_success(&mut cmd);
-+    let expected = r#"{"status":"1","answer":"yes","flag":"Y","ok":"t","mark":"1","active":true}
-+{"status":"pending","answer":"unknown","flag":"N/A","ok":"error","mark":"_","active":false}
-+{"status":"1","answer":"yes","flag":"Y","ok":"t","mark":"1","active":true}"#;
++    let got: Vec<Vec<String>> = wrk.read_stdout(&mut cmd);
++    let expected = vec![
++        svec!["id", "name", "birth, date"],
++        svec!["1", "Ann", "1990"],
++    ];
 +    assert_eq!(got, expected);
 +}
 +
 +#[test]
-+#[serial]
-+fn tojsonl_integer_all_zeros_is_valid_json() {
-+    let wrk = Workdir::new("tojsonl_integer_all_zeros_is_valid_json");
-+    wrk.create(
-+        "in.csv",
-+        vec![
-+            svec!["a", "b"],
-+            svec!["00", "-10"],
-+            svec!["1", "000"],
-+            svec!["5", "0"],
-+        ],
++fn rename_pairwise_no_match() {
++    let wrk = Workdir::new("rename_pairwise_no_match");
++    wrk.create("in.csv", vec![svec!["id", "dob"], svec!["1", "1990-01-01"]]);
++
++    // "ID" is not a column. This must not fall back to renaming both columns by position.
++    let mut cmd = wrk.command("rename");
++    cmd.arg("--pairwise").arg("ID,birthdate").arg("in.csv");
++
++    let got = cmd.output().unwrap();
++    assert!(!got.status.success());
++    assert!(got.stdout.is_empty());
++    assert_eq!(
++        String::from_utf8_lossy(&got.stderr),
++        "usage error: None of the old column names given with --pairwise were found in the CSV \
++         headers.\n"
 +    );
-+
-+    let mut cmd = wrk.command("tojsonl");
-+    cmd.arg("in.csv");
-+
-+    let got: String = wrk.stdout_on_success(&mut cmd);
-+    let expected = r#"{"a":0,"b":-10}
-+{"a":1,"b":0}
-+{"a":5,"b":0}"#;
-+    assert_eq!(got, expected);
 +}
 +
- #[test]
- #[serial]
- fn tojsonl_nested() {
++#[test]
++fn rename_pairwise_odd_number() {
++    let wrk = Workdir::new("rename_pairwise_odd_number");
++    wrk.create("in.csv", vec![svec!["id", "dob"], svec!["1", "1990-01-01"]]);
++
++    let mut cmd = wrk.command("rename");
++    cmd.arg("--pairwise").arg("id,key,dob").arg("in.csv");
++
++    let got = cmd.output().unwrap();
++    assert!(!got.status.success());
++    assert_eq!(
++        String::from_utf8_lossy(&got.stderr),
++        "usage error: Invalid number of arguments for pair-based renaming. Expected even number \
++         of values, got 3.\n"
++    );
++}
++
++#[test]
++fn rename_pairwise_multiline() {
++    let wrk = Workdir::new("rename_pairwise_multiline");
++    wrk.create("in.csv", vec![svec!["id", "dob"], svec!["1", "1990-01-01"]]);
++
++    // the second line must not be silently ignored
++    let mut cmd = wrk.command("rename");
++    cmd.arg("--pairwise")
++        .arg("id,key\ndob,birthdate")
++        .arg("in.csv");
++
++    let got = cmd.output().unwrap();
++    assert!(!got.status.success());
++    assert!(got.stdout.is_empty());
++    assert_eq!(
++        String::from_utf8_lossy(&got.stderr),
++        "usage error: The --pairwise names must be on a single line. Separate them with commas.\n"
++    );
++}
++
++#[test]
++fn rename_pairwise_partial_match_warns() {
++    let wrk = Workdir::new("rename_pairwise_partial_match_warns");
++    wrk.create("in.csv", vec![svec!["id", "dob"], svec!["1", "1990-01-01"]]);
++
++    let mut cmd = wrk.command("rename");
++    cmd.arg("--pairwise")
++        .arg(r#"id,key,DOB,birthdate,"Name, full",name"#)
++        .arg("in.csv");
++
++    let got = cmd.output().unwrap();
++    assert!(got.status.success());
++    assert_eq!(
++        String::from_utf8_lossy(&got.stdout),
++        "key,dob\n1,1990-01-01\n"
++    );
++    assert_eq!(
++        String::from_utf8_lossy(&got.stderr),
++        "Warning: --pairwise columns not found, skipped: \"DOB\", \"Name, full\"\n"
++    );
++}
++
++#[test]
++fn rename_pairwise_full_match_no_warning() {
++    let wrk = Workdir::new("rename_pairwise_full_match_no_warning");
++    wrk.create("in.csv", vec![svec!["id", "dob"], svec!["1", "1990-01-01"]]);
++
++    let mut cmd = wrk.command("rename");
++    cmd.arg("--pairwise").arg("id,key").arg("in.csv");
++
++    let got = cmd.output().unwrap();
++    assert!(got.status.success());
++    assert!(got.stderr.is_empty());
++}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5247** (2026-12-25): ci: trim local paths from the macOS prebuilt binaries (@jqnatividad)
+- **PR #5246** (2026-12-25): fix(rename): don't fall back to positional renaming with --pairwise (@ZhenyangZent)
 - **PR #5244** (2026-12-24): deps(diff): switch from the patched csv-diff to qsv-diff 0.2 (@jqnatividad)
 - **PR #5243** (2026-12-24): perf(diff): pin csv-diff with batched streaming (@jqnatividad)
 - **PR #5242** (2026-12-24): ci: run Rustfmt on Linux (@jqnatividad)
 - **PR #5241** (2026-12-24): fix(diff): don't hang on headerless CSVs with one rayon thread (@jqnatividad)
-- **PR #5240** (2026-12-23): feat(diff)!: add --check-keys to detect duplicate keys (@jqnatividad)
-- **PR #5239** (2026-12-23): fix(diff): reject key and sort column indices that are out of range (@jqnatividad)
 
 ---
 
@@ -2433,22 +2651,44 @@ Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. tojsonl): keep two-value text columns as text, write 00 as 0
+## X. ci: trim local paths from the macOS prebuilt binaries
 
 **RULE**:
-When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/macOS-arm64-selfhosted-publish-qsvpy.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `15d47d90`: tojsonl): keep two-value text columns as text, write 00 as 0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c386a21b`: ci: trim local paths from the macOS prebuilt binaries. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/macOS-arm64-selfhosted-publish-qsvpy.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- `tojsonl` no longer turns a two-value text column into booleans when one value is `1`, `t`, `true`, `y` or `yes`. Any other text was treated like an empty value, so `1`/`pending` became `true`/`false` and `pending` was lost. An empty value still counts as false, but literal text such as `NULL` or `N/A` no longer does: `1`/`NULL` and `y`/`NA` columns, which used to become booleans, now stay strings ([#5233](https://github.com/dathere/qsv/pull/5233)).
-- `tojsonl` writes `00` in an integer column as `0`. It was written as is, which isn't valid JSON ([#5233](https://github.com/dathere/qsv/pull/5233)).
+    # This runner's home directory (and so the username) ends up in the binaries' embedded source
+    # paths. trim-paths (cargo 1.101+) rewrites the Rust ones; -ffile-prefix-map covers the C/C++
+    # deps (e.g. Luau's __FILE__ asserts), which trim-paths doesn't reach.
+    # With WEBDRIVER_PATH set, plotly_static's build.rs doesn't compile in the driver's location;
+    # qsv looks for chromedriver at run time anyway.
+    - name: Trim local paths from binaries
+      shell: bash
+      run: |
+        {
+          echo "CARGO_PROFILE_RELEASE_TRIM_PATHS=object"
+          echo "CARGO_PROFILE_RELEASE_LUAU_TRIM_PATHS=object"
+          echo "CFLAGS=-ffile-prefix-map=$HOME=~"
+          echo "CXXFLAGS=-ffile-prefix-map=$HOME=~"
+          echo "WEBDRIVER_PATH=$HOME/.local/bin/chromedriver"
+        } >> "$GITHUB_ENV"
+    # Warn only: an embedded path is minor and shouldn't block a release.
+    - name: Check binaries for local paths
+      shell: bash
+      run: |
+        for f in qsv-${{ needs.analyze-tags.outputs.previous-tag }}/qsv*; do
+          if LC_ALL=C grep -qaF "$HOME/" "$f"; then
+            echo "::warning::$(basename "$f") contains the runner's home directory path"
+          fi
+     
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2458,4 +2698,4 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `15d47d90` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c386a21b` are properly handled with clean fallback behavior.

@@ -21875,3 +21875,6 @@ Every entry in this ledger must capture:
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `7890617a` | Multi-dimensional audit evidence | 2026-12-25T14:06:51.933Z |
 | `learn-dom-h-20bc4867` | `project://doobidoo-mcp-memory-service` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/doobidoo-mcp-memory-service-learnings.md` | 2026-12-25T14:07:29.380Z |
 | `learn-github-sxyazi-yazi` | `https://github.com/sxyazi/yazi` | `1c46bfbb` | Multi-dimensional audit evidence | 2026-12-25T14:42:10.195Z |
+| `learn-github-lapce-lapce` | `https://github.com/lapce/lapce` | `17e106ff` | Multi-dimensional audit evidence | 2026-12-25T15:28:51.888Z |
+| `learn-github-maziyarpanahi-openmed` | `https://github.com/maziyarpanahi/openmed` | `47ed5573` | Multi-dimensional audit evidence | 2026-12-25T15:28:56.282Z |
+| `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `d5c873ef` | Multi-dimensional audit evidence | 2026-12-25T15:29:06.252Z |

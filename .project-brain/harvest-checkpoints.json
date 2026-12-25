@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-25T14:42:10.205Z",
+  "last_updated": "2026-12-25T15:29:06.262Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3681,14 +3681,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dathere-qsv",
-      "content_hash": "90dc0bc4152758888f41c421edb56a72fa6742216d6d47c8bcbd444dcbf53ff7",
-      "verified_at": "2026-12-24T13:49:01.586Z",
+      "content_hash": "c999ea61fd57caa3ce78e6fa11886e37fcb0f79f8642149edb6968c67bac898c",
+      "verified_at": "2026-12-25T15:29:06.261Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-24T13:49:01.586Z"
+      "last_updated": "2026-12-25T15:29:06.261Z"
     },
     "assistant-ui/assistant-ui": {
       "repository": "assistant-ui/assistant-ui",
@@ -11901,14 +11901,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-lapce-lapce",
-      "content_hash": "3f096b71d35ba1ed3ed16c5c8708af12db92705cb559915d13b496bd857d350c",
-      "verified_at": "2026-12-23T01:34:21.517Z",
+      "content_hash": "5f6b6a7abc5c15db5403c1be4bfdef9c5c5f9800fc837322fffce6ce33de6bd6",
+      "verified_at": "2026-12-25T15:28:51.900Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-23T01:34:21.517Z"
+      "last_updated": "2026-12-25T15:28:51.900Z"
     },
     "sindresorhus/Gifski": {
       "repository": "sindresorhus/Gifski",
@@ -12381,14 +12381,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-maziyarpanahi-openmed",
-      "content_hash": "d0641fbffe2d25058b49c0f56658fd883a852431c04d77b98a9f7fd8586533d5",
-      "verified_at": "2026-12-21T18:02:00.722Z",
+      "content_hash": "a86c9ea6d65947d34260c9ec35efe7df0d398996311dea1dbd1ec09d9625f723",
+      "verified_at": "2026-12-25T15:28:56.291Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-21T18:02:00.722Z"
+      "last_updated": "2026-12-25T15:28:56.291Z"
     },
     "bernaferrari/FigmaToCode": {
       "repository": "bernaferrari/FigmaToCode",

@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-25T14:42:10.201Z",
-  "total_cycles_completed": 20494,
-  "total_learnings_persisted": 20494,
-  "total_rules_promoted": 17232,
+  "last_updated": "2026-12-25T15:29:06.258Z",
+  "total_cycles_completed": 20497,
+  "total_learnings_persisted": 20497,
+  "total_rules_promoted": 17235,
   "history": [
-    {
-      "timestamp": "2026-12-24T18:03:00.939Z",
-      "repository": "lysine-dev/okio",
-      "learningId": "learn-github-lysine-dev-okio",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-24T18:03:03.020Z",
-      "repository": "juicedata/juicefs",
-      "learningId": "learn-github-juicedata-juicefs",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-24T18:03:06.310Z",
-      "repository": "StarTrail-org/LEANN",
-      "learningId": "learn-github-startrail-org-leann",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-24T18:16:07.857Z",
       "repository": "BAAI/bge-base-en-v1.5",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-25T14:42:10.201Z",
       "repository": "sxyazi/yazi",
       "learningId": "learn-github-sxyazi-yazi",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-25T15:28:51.894Z",
+      "repository": "lapce/lapce",
+      "learningId": "learn-github-lapce-lapce",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-25T15:28:56.288Z",
+      "repository": "maziyarpanahi/openmed",
+      "learningId": "learn-github-maziyarpanahi-openmed",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-25T15:29:06.258Z",
+      "repository": "dathere/qsv",
+      "learningId": "learn-github-dathere-qsv",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

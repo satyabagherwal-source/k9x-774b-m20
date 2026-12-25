@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/lapce-lapce-learnings.md`  
 > **Source**: github ([https://github.com/lapce/lapce](https://github.com/lapce/lapce))  
-> **Source Version**: `fb9151b0`  
+> **Source Version**: `17e106ff`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-23T01:34:19.836Z  
+> **Timestamp**: 2026-12-25T15:28:50.089Z  
 > **Learning ID**: `learn-github-lapce-lapce`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/lapce-lapce-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/lapce/lapce](https://github.com/lapce/lapce))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-23T01:34:19.829Z  
+> **Harvest Timestamp**: 2026-12-25T15:28:49.950Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Lightning-fast and Powerful Code Editor written in Rust
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 39267 stars
+- **Stars / Engagement**: 39281 stars
 
 ---
 
@@ -1586,11 +1586,11 @@ pub fn create_delete_edit(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #4042** (2026-12-22): **Style Lapce's own scroll bars on the new floem**
-  *Symptoms*: Lapce takes the new floem, floem_mcp and floem-editor-core, and styles its own scroll bars.  Lapce turns floem's default theme off, and floem now keeps that theme's look out of Lapce's views. The scroll bar handle's round corners and its change of colour under the pointer came from it, so Lapce sets them itself, for the window and for the settings dropdowns' lists:  - The corners are 4 px, as before. On macOS the handle keeps floem's fully round shape; that was not looked at on a Mac. - At rest the colour is still the theme's `lapce.scroll_bar`. Under the pointer and while dragged it is `editor.foreground` at half strength, with a 300 ms fade. The colour before came from floem's own theme, and in Lapce Dark the handle nearly vanished under the pointer.  What else changes for a Lapce user:  - The scroll bar's track no longer lights up under the pointer. - Text that sets no line height of its own moves by 1 to 3 px wherever it shows, since floem's theme no longer gives it one. For example, on Linux panel headers, tab titles and the status bar sit 1 px higher, text in settings 2 to 3 px higher, and tooltips and the palette's shortcut boxes are 2 px shorter. - A view no longer gets another view's style, or its own from before a change, from floem's style cache. - A list with next to no room no longer hangs the window. - A window closed while it is still opening no longer ends Lapce with a panic.  Tests, in headless Lapce:  - A handle's corners are round in the file explorer, the 
+- **Issue #4077** (2026-12-25): **Fix dropping a tab that was closed while dragged**
+  *Symptoms*: Fixes three faults around dragging tabs.  - **A tab closed while it is dragged.** Close the dragged tab with the keyboard and let go: Lapce crashed when it was the last of its group (`removal index (is 2) should be < len (is 2)`), and moved the next tab when it was not. The same went for workspace tabs. The drag kept the tab's place; it now keeps the tab, and its place is looked up at the drop. If the tab is gone, nothing moves. - **Clicks into the editor after that.** A view that is removed while dragged gets no `DragEnd`, so the layer that takes the drop stayed over the editor and took every click. The tab's view now ends the drag when it goes. - **Moving a workspace tab.** The marker for the new place took the pointer from the tab below it, so every second move of the pointer left the tab, and a drop then did nothing. The marker now lets the pointer through.  Five tests close a tab while it is dragged, over a tab, an editor and an editor's edge, and click into the text afterwards. The tests that drop a tab beside another now move the pointer once more before the drop, which shows the third fault. 
 
-- **Issue #4041** (2026-12-22): **Take floem from its current main**
-  *Symptoms*: Lapce takes floem, floem_mcp and floem-editor-core from floem's current main. New to Lapce with it: keys and IME go to the app's view when nothing is focused, and headless windows are built, resized and closed the way real ones are.  User-visible change: a character typed while floem has nothing focused now goes to the editor Lapce has focused, or nowhere when Lapce's focus takes no text. It was dropped before. Shortcuts already worked there.  A headless integration test now leaves nothing behind. Closing a headless window makes Lapce save it, as closing a real one does. That save ran after the test's profile folder was deleted and recreated part of it, one folder per test in the OS temp folder. Lapce now stops first, with its windows closed and its saves written, for a test that passes and one that fails. `SaveEvent::Written`, behind the `test-support` feature, is how the driver waits for the saves.  Tests:  - A passing test and a failing one leave no profile or workspace folder. - Stopping headless Lapce leaves its open window in the profile's database, and every save queued before the stop is written. - With nothing focused in floem, a shortcut runs its command once. A typed character goes once into the editor Lapce has focused, and changes no editor when Lapce's focus is the file explorer. 
+- **Issue #4076** (2026-12-25): **Fix a crash on closing messages with quick clicks**
+  *Symptoms*: Two quick clicks on the X of a message crashed Lapce when two messages were shown, with "removal index (is 0) should be < len (is 0)". With three, they closed all three, the third one unread.  The first click closes a message, and the next one moves up under the pointer. The second click closes that one, as it should. With it came a double click, which went on to the message around the X and closed whatever was then at its old place in the list.  - A message has an id and is closed by it. Closing one twice does nothing. - A double click on the X is not one on the message. - The messages that stay keep their views, where each change made all of them anew.  A double click on a message's text still closes it, and a right click still copies the text. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1607,159 +1607,526 @@ pub fn create_delete_edit(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ea10716e` (2026-12-22)
-**Commit Message**: Merge pull request #4037 from lapce/floem-bug-round
+### Incident Patch 1: `5930b23a` (2026-12-24)
+**Commit Message**: Make channels to the UI thread by Scope::create_sender
 
-Build on floem's fixes for closed windows, text inputs and scroll ranges
-
-**File**: `Cargo.lock` (modified, +14/-14)
+**File**: `lapce-app/src/app.rs` (modified, +1/-2)
 ```diff
-@@ -1633,7 +1633,7 @@ checksum = "98de4bbd547a563b716d8dfa9aad1cb19bfab00f4fa09a6a4ed21dbcf44ce9c4"
- [[package]]
- name = "floem"
- version = "0.2.0"
--source = "git+https://github.com/lapce/floem?rev=df331a92a06a24ceafd556d4d7772c453b170b32#df331a92a06a24ceafd556d4d7772c453b170b32"
-+source = "git+https://github.com/lapce/floem?rev=ac03f334e1a61b8a8d1a2f895607de99df38e7cf#ac03f334e1a61b8a8d1a2f895607de99df38e7cf"
- dependencies = [
-  "accesskit",
-  "bitflags 2.13.2",
-@@ -1695,7 +1695,7 @@ dependencies = [
- [[package]]
- name = "floem-editor-core"
- version = "0.2.0"
--source = "git+https://github.com/lapce/floem?rev=df331a92a06a24ceafd556d4d7772c453b170b32#df331a92a06a24ceafd556d4d7772c453b170b32"
-+source = "git+https://github.com/lapce/floem?rev=ac03f334e1a61b8a8d1a2f895607de99df38e7cf#ac03f334e1a61b8a8d1a2f895607de99df38e7cf"
- dependencies = [
-  "bitflags 2.13.2",
-  "floem_style",
-@@ -1711,7 +1711,7 @@ dependencies = [
- [[package]]
- name = "floem-vger"
- version = "0.3.2"
--source = "git+https://github.com/lapce/floem?rev=df331a92a06a24ceafd556d4d7772c453b170b32#df331a92a06a24ceafd556d4d7772c453b170b32"
-+source = "git+https://github.com/lapce/floem?rev=ac03f334e1a61b8a8d1a2f895607de99df38e7cf#ac03f334e1a61b8a8d1a2f895607de99df38e7cf"
- dependencies = [
-  "euclid",
-  "linebender_resource_handle",
-@@ -1722,7 +1722,7 @@ dependencies = [
- [[package]]
- name = "floem_box_tree"
- version = "0.0.1"
--source = "git+https://github.com/lapce/floem?rev=df331a92a06a24ceafd556d4d7772c453b170b32#df331a92a06a24ceafd556d4d7772c453b170b32"
-+source = "git+https://github.com/lapce/floem?rev=ac03f334e1a61b8a8d1a2f895607de99df38e7cf#ac03f334e1a61b8a8d1a2f895607de99df38e7cf"
- dependencies = [
-  "bitflags 2.13.2",
-  "floem_index",
-@@ -1732,23 +1732,23 @@ dependencies = [
- [[package]]
- name = "floem_event_state"
- version = "0.1.0"
--source = "git+https://github.com/lapce/floem?rev=df331a92a06a24ceafd556d4d7772c453b170b32#df331a92a06a24ceafd556d4d7772c453b170b32"
-+source = "git+https://github.com/lapce/floem?rev=ac03f334e1a61b8a8d1a2f895607de99df38e7cf#ac03f334e1a61b8a8d1a2f895607de99df38e7cf"
- dependencies = [
-  "kurbo",
- ]
- 
- [[package]]
- name = "floem_focus"
- version = "0.1.0"
--source = "git+https://github.com/lapce/floem?rev=df331a92a06a24ceafd556d4d7772c453b170b32#df331a92a06a24ceafd556d4d7772c453b170b32"
-+source = "git+https://github.com/lapce/floem?rev=ac03f334e1a61b8a8d1a2f895607de99df38e7cf#ac03f334e1a61b8a8d1a2f895607de99df38e7cf"
- dependencies = [
-  "kurbo",
- ]
- 
- [[package]]
- name = "floem_index"
- version = "0.0.1"
--source = "git+https://github.com/lapce/floem?rev=df331a92a06a24ceafd556d4d7772c453b170b32#df331a92a06a24ceafd556d4d7772c453b170b32"
-+source = "git+https://github.com/lapce/floem?rev=ac03f334e1a61b8a8d1a2f895607de99df38e7cf#ac03f334e1a61b8a8d1a2f895607de99df38e7cf"
- dependencies = [
-  "hashbrown 0.17.1",
-  "smallvec",
-@@ -1757,7 +1757,7 @@ dependencies = [
- [[package]]
- name = "floem_mcp"
- version = "0.2.0"
--source = "git+https://github.com/lapce/floem?rev=df331a92a06a24ceafd556d4d7772c453b170b32#df331a92a06a24ceafd556d4d7772c453b170b32"
-+source = "git+https://github.com/lapce/floem?rev=ac03f334e1a61b8a8d1a2f895607de99df38e7cf#ac03f334e1a61b8a8d1a2f895607de99df38e7cf"
- dependencies = [
-  "accesskit_consumer",
-  "base64 0.22.0",
-@@ -1780,7 +1780,7 @@ dependencies = [
- [[package]]
- name = "floem_reactive"
- version = "0.2.0"
--source = "git+https://github.com/lapce/floem?rev=df331a92a06a24ceafd556d4d7772c453b170b32#df331a92a06a24ceafd556d4d7772c453b170b32"
-+source = "git+https://github.com/lapce/floem?rev=ac03f334e1a61b8a8d1a2f895607de99df38e7cf#ac03f334e1a61b8a8d1a2f895607de99df38e7cf"
- dependencies = [
-  "parking_lot",
-  "rustc-hash 2.1.1",
-@@ -1791,7 +1791,7 @@ dependencies = [
- [[package]]
- name = "floem_renderer"
- version = "0.2.0"
--source = "git+https://github.com/lapce/floem?rev=df331a92a06a24ceafd556d4d7772c453b170b32#df331a92a06a24ceafd556d4d7772c453b170b32"
-+source = "git+https://github.com/lapce/floem?rev=ac03f334e1a61b8a8d1a2f895607de99df38e7cf#ac03f334e1a61b8a8d1a2f895607de99df38e7cf"
- dependencies = [
-  "floem_style",
-  "fontique",
-@@ -1808,7 +1808,7 @@ dependencies = [
- [[package]]
- name = "floem_style"
- version = "0.2.0"
--source = "git+https://github.com/lapce/floem?rev=df331a92a06a24ceafd556d4d7772c453b170b32#df331a92a06a24ceafd556d4d7772c453b170b32"
-+source = "git+https://github.com/lapce/floem?rev=ac03f334e1a61b8a8d1a2f895607de99df38e7cf#ac03f334e1a61b8a8d1a2f895607de99df38e7cf"
- dependencies = [
-  "bitflags 2.13.2",
-  "floem_reactive",
-@@ -1824,7 +1824,7 @@ dependencies = [
- [[package]]
- name = "floem_tiny_skia_renderer"
- version = "0.2.0"
--source = "git+https://github.com/lapce/floem?rev=df331a92a06a24ceafd556d4d7772c453b170b32#df331a92a06a24ceafd556d4d7772c453b170b32"
-+source = "git+https://github.com/lapce/floem?rev=ac03f334e1a61b8a8d1a2f895607de99df38e7cf#ac03f334e1a61b8a8d1a2f895607de99df38e7cf"
- dependencies = [
-  "anyhow",
-  "floem_renderer",
-@@ -1840,7 +1840,7 @@ dependencies = [
- [[package]]
- nam
+@@ -25,7 +25,6 @@ use floem::{
+     accesskit::Role,
+     action::show_context_menu,
+     event::{EventPropagation, listener},
+-    ext_event::create_ext_action,
+     menu::Menu,
+     peniko::{
+         Color,
+@@ -4594,7 +4593,7 @@ pub fn launch() {
+     {
+         let cx = Scope::new();
+         let app_data = app_data.clone();
+-        let send = create_ext_action(cx, move |updated| {
++        let send = cx.create_sender(move |updated| {
+             if updated {
+                 trace!(
+                     TraceLevel::INFO,
 ```
 
-**File**: `Cargo.toml` (modified, +3/-3)
+**File**: `lapce-app/src/debug.rs` (modified, +1/-2)
 ```diff
-@@ -77,18 +77,18 @@ lapce-proxy = { path = "./lapce-proxy" }
- [workspace.dependencies.floem]
- # path = "../floem"
- git      = "https://github.com/lapce/floem"
--rev      = "df331a92a06a24ceafd556d4d7772c453b170b32"
-+rev      = "ac03f334e1a61b8a8d1a2f895607de99df38e7cf"
- features = ["editor", "serde", "default-image-formats"]
+@@ -7,7 +7,6 @@ use std::{
+ };
  
- [workspace.dependencies.floem_mcp]
- # path = "../floem/crates/mcp/"
- git = "https://github.com/lapce/floem"
--rev = "df331a92a06a24ceafd556d4d7772c453b170b32"
-+rev = "ac03f334e1a61b8a8d1a2f895607de99df38e7cf"
+ use floem::{
+-    ext_event::create_ext_action,
+     reactive::{Memo, RwSignal, Scope, SignalGet, SignalUpdate, SignalWith},
+     views::VirtualVector,
+ };
+@@ -360,7 +359,7 @@ impl DapData {
+         let parent = parent.to_vec();
+         let variables_id = self.variables_id;
  
- [workspace.dependencies.floem-editor-core]
- # path = "../floem/crates/editor_core/"
- git      = "https://github.com/lapce/floem"
--rev      = "df331a92a06a24ceafd556d4d7772c453b170b32"
-+rev      = "ac03f334e1a61b8a8d1a2f895607de99df38e7cf"
- features = ["serde"]
+-        let send = create_ext_action(self.common.scope, move |result| {
++        let send = self.common.scope.create_sender(move |result| {
+             if let Ok(ProxyResponse::DapVariableResponse { variables }) = result {
+                 variables_id.update(|id| {
+                     *id += 1;
+```
+
+**File**: `lapce-app/src/doc.rs` (modified, +14/-15)
+```diff
+@@ -16,7 +16,6 @@ use std::{
+ use floem::{
+     ViewId,
+     action::exec_after,
+-    ext_event::create_ext_action,
+     peniko::Color,
+     reactive::{
+         Effect, ReadSignal, RwSignal, Scope, SignalGet, SignalUpdate, SignalWith,
+@@ -1027,7 +1026,7 @@ impl Doc {
+                         let formatted = doc.clone();
+                         let format = move |by, over, after| {
+                             let proxy = formatted.common.proxy.clone();
+-                            let send = create_ext_action(scope, move |result| {
++                            let send = scope.create_sender(move |result| {
+                                 let doc = formatted;
+                                 let current_rev = doc.rev();
+                                 if current_rev != rev
+@@ -1092,7 +1091,7 @@ impl Doc {
+             self.buffer.with_untracked(|b| (b.rev(), b.text().clone()));
  
- [patch.crates-io]
+         let doc = self.clone();
+-        let send = create_ext_action(self.scope, move |syntax| {
++        let send = self.scope.create_sender(move |syntax| {
+             if doc.buffer.with_untracked(|b| b.rev()) == rev {
+                 doc.syntax.set(syntax);
+                 doc.do_bracket_colorization();
+@@ -1187,7 +1186,7 @@ impl Doc {
+             .with_untracked(|b| (b.atomic_rev(), b.rev(), b.len()));
+ 
+         let doc = self.clone();
+-        let send = create_ext_action(self.scope, move |styles| {
++        let send = self.scope.create_sender(move |styles| {
+             if let Some(styles) = styles {
+                 if doc.buffer.with_untracked(|b| b.rev()) == rev {
+                     doc.semantic_styles.set(Some(styles));
+@@ -1236,7 +1235,7 @@ impl Doc {
+         });
+         let rev = self.rev();
+         if let DocContent::File { path, .. } = doc.content.get_untracked() {
+-            let send = create_ext_action(cx, move |result| {
++            let send = cx.create_sender(move |result| {
+                 if rev != doc.rev() {
+                     return;
+                 }
+@@ -1280,7 +1279,7 @@ impl Doc {
+         let doc = self.clone();
+         let rev = self.rev();
+         if let DocContent::File { path, .. } = doc.content.get_untracked() {
+-            let send = create_ext_action(cx, {
++            let send = cx.create_sender({
+                 let path = path.clone();
+                 move |result| {
+                     if rev != doc.rev() {
+@@ -1333,7 +1332,7 @@ impl Doc {
+             .with_untracked(|b| (b.clone(), b.rev(), b.len()));
+ 
+         let doc = self.clone();
+-        let send = create_ext_action(self.scope, move |hints| {
++        let send = self.scope.create_sender(move |hints| {
+             if doc.buffer.with_untracked(|b| b.rev()) == rev {
+                 doc.inlay_hints.set(Some(hints));
+                 doc.clear_text_cache();
+@@ -1405,7 +1404,7 @@ impl Doc {
+         // let doc = self.clone();
+         // let rev = self.rev();
+         // if let DocContent::File { path, .. } = doc.content.get_untracked() {
+-        //     let send = create_ext_action(cx, {
++        //     let send = cx.create_sender({
+         //         move |result| {
+         //             if rev != doc.rev() {
+         //                 return;
+@@ -1577,7 +1576,7 @@ impl Doc {
+             .set(FindProgress::InProgress(Selection::new()));
+ 
+         let find_result = self.find_result.clone();
+-        let send = create_ext_action(self.scope, move |occurrences: Selection| {
++        let send = self.scope.create_sender(move |occurrences: Selection| {
+             find_result.occurrences.set(occurrences);
+             find_result.progress.set(FindProgress::Ready);
+         });
+@@ -1640,7 +1639,7 @@ impl Doc {
+             let send = {
+                 let path = path.clone();
+                 let doc = self.clone();
+-                create_ext_action(self.scope, move |result| {
++                self.scope.create_sender(move |result| {
+                     if let Ok(ProxyResponse::BufferHeadResponse {
+                         content, ..
+                     }) = result
+@@ -1690,7 +1689,7 @@ impl Doc {
+         let send = {
+             let atomic_rev = atomic_rev.clone();
+             let head_changes = self.head_changes;
+-            create_ext_action(self.scope, move |changes| {
++            self.scope.create_sender(move |changes| {
+                 let changes = if let Some(changes) = changes {
+                     changes
+                 } else {
+@@ -1724,7 +1723,7 @@ impl Doc {
+             let doc = self.clone();
+             let file = path.clone();
+             let autosave = matches!(by, SaveBy::Autosave);
+-            let send = create_ext_action(self.scope, move |result| {
++            let send = self.scope.create_sender(move |result| {
+                 let failed = |message: String| {
+                     if !(autosave && doc.autosave_failed.replace(true)) {
+                         let message =
+@@ -1793,7 +1792,7 @@ impl Doc {
+         let file = path.clone();
+         let send = {
+            
+```
+
+**File**: `lapce-app/src/editor.rs` (modified, +21/-24)
+```diff
+@@ -11,7 +11,6 @@ use crossbeam_channel::RecvTimeoutError;
+ use floem::{
+     ViewId,
+     action::{exec_after, show_context_menu},
+-    ext_event::create_ext_action,
+     kurbo::{Point, Rect, Vec2},
+     menu::Menu,
+     prelude::SignalTrack,
+@@ -1327,7 +1326,7 @@ impl EditorData {
+ 
+         let internal_command = self.common.internal_command;
+         let cursor = self.cursor().read_only();
+-        let send = create_ext_action(self.scope, move |d| {
++        let send = self.scope.create_sender(move |d| {
+             let current_offset = cursor.with_untracked(|c| c.offset());
+             if current_offset != offset {
+                 return;
+@@ -1466,7 +1465,7 @@ impl EditorData {
+         self.common.proxy.show_call_hierarchy(
+             path,
+             position,
+-            create_ext_action(self.scope, move |result| {
++            self.scope.create_sender(move |result| {
+                 if let Ok(ProxyResponse::ShowCallHierarchyResponse {
+                     items, ..
+                 }) = result
+@@ -1515,7 +1514,7 @@ impl EditorData {
+             (start_position, position)
+         });
+         let scope = window_tab_data.scope;
+-        let update_implementation = create_ext_action(self.scope, {
++        let update_implementation = self.scope.create_sender({
+             let window_tab_data = window_tab_data.clone();
+             move |result| {
+                 if let Ok(ProxyResponse::ReferencesResolveResponse { items }) =
+@@ -1533,7 +1532,7 @@ impl EditorData {
+         self.common.proxy.get_references(
+             path,
+             position,
+-            create_ext_action(self.scope, move |result| {
++            self.scope.create_sender(move |result| {
+                 if let Ok(ProxyResponse::GetReferencesResponse { references }) =
+                     result
+                 {
+@@ -1571,7 +1570,7 @@ impl EditorData {
+             (start_position, position)
+         });
+         let scope = window_tab_data.scope;
+-        let update_implementation = create_ext_action(self.scope, {
++        let update_implementation = self.scope.create_sender({
+             let window_tab_data = window_tab_data.clone();
+             move |result| {
+                 if let Ok(ProxyResponse::ReferencesResolveResponse { items }) =
+@@ -1589,7 +1588,7 @@ impl EditorData {
+         self.common.proxy.go_to_implementation(
+             path,
+             position,
+-            create_ext_action(self.scope, {
++            self.scope.create_sender({
+                 move |result| {
+                     if let Ok(ProxyResponse::GotoImplementationResponse {
+                         resp,
+@@ -1733,8 +1732,7 @@ impl EditorData {
+         }
+ 
+         let path2 = path.clone();
+-        let send = create_ext_action(
+-            self.scope,
++        let send = self.scope.create_sender(
+             move |items: Vec<lsp_types::InlineCompletionItem>| {
+                 let items = doc.buffer.with_untracked(|buffer| {
+                     items
+@@ -1796,7 +1794,7 @@ impl EditorData {
+                 let offset = self.cursor().with_untracked(|c| c.offset());
+                 let buffer = doc.buffer;
+                 let content = doc.content;
+-                let send = create_ext_action(self.scope, move |item| {
++                let send = self.scope.create_sender(move |item| {
+                     if editor.cursor().with_untracked(|c| c.offset() != offset) {
+                         return;
+                     }
+@@ -2330,16 +2328,15 @@ impl EditorData {
+             (position, rev, diagnostics)
+         });
+ 
+-        let send = create_ext_action(
+-            self.scope,
+-            move |resp: (PluginId, CodeActionResponse)| {
+-                if doc.rev() == rev {
+-                    doc.code_actions().update(|c| {
+-                        c.insert(offset, (resp.0, resp.1.into()));
+-                    });
+-                }
+-            },
+-        );
++        let send =
++            self.scope
++                .create_sender(move |resp: (PluginId, CodeActionResponse)| {
++                    if doc.rev() == rev {
++                        doc.code_actions().update(|c| {
++                            c.insert(offset, (resp.0, resp.1.into()));
++                        });
++                    }
++                });
+ 
+         self.common.proxy.get_code_actions(
+             path,
+@@ -2473,7 +2470,7 @@ impl EditorData {
+     ) {
+         let rev = self.doc().rev();
+         let editor = self.clone();
+-        let send = create_ext_action(self.scope, move |result| {
++        let send = self.scope.create_sender(move |result| {
+             if let Ok(Ok(ProxyResponse::GetDocumentFormatting { edits })) = result {
+                 let current_rev = editor.doc().rev();
+                 if current_rev == rev {
+@@ -2517,7 +2514,7 @@ impl EditorData {
+ 
+         if let DocContent::File { path, .. } = content {
+             let editor = self.clone();
+-            let send = create_ext_action(self.scope, move |result| {
++    
+```
+
+**File**: `lapce-app/src/editor/diff.rs` (modified, +2/-3)
+```diff
+@@ -3,7 +3,6 @@ use std::{rc::Rc, sync::atomic};
+ use floem::{
+     ParentView, View,
+     event::listener,
+-    ext_event::create_ext_action,
+     reactive::{RwSignal, Scope, SignalGet, SignalUpdate, SignalWith},
+     style::CursorStyle,
+     views::{Clip, Decorators, Empty, Label, Stack, Svg, editor::id::EditorId},
+@@ -71,7 +70,7 @@ impl DiffEditorInfo {
+ 
+                     {
+                         let doc = doc.clone();
+-                        let send = create_ext_action(cx, move |result| {
++                        let send = cx.create_sender(move |result| {
+                             if let Ok(ProxyResponse::BufferHeadResponse {
+                                 content,
+                                 ..
+@@ -262,7 +261,7 @@ impl DiffEditorData {
+ 
+             let send = {
+                 let right_atomic_rev = right_atomic_rev.clone();
+-                create_ext_action(cx, move |changes: Option<Vec<DiffLines>>| {
++                cx.create_sender(move |changes: Option<Vec<DiffLines>>| {
+                     let changes = if let Some(changes) = changes {
+                         changes
+                     } else {
+```
+
+**File**: `lapce-app/src/file_explorer/data.rs` (modified, +1/-2)
+```diff
+@@ -10,7 +10,6 @@ use std::{
+ use floem::{
+     action::show_context_menu,
+     event::EventPropagation,
+-    ext_event::create_ext_action,
+     menu::Menu,
+     reactive::{ReadSignal, RwSignal, Scope, SignalGet, SignalUpdate, SignalWith},
+     ui_events::keyboard::Modifiers,
+@@ -231,7 +230,7 @@ impl FileExplorerData {
+         let config = self.common.config;
+         let send = {
+             let path = path.to_path_buf();
+-            create_ext_action(self.common.scope, move |result| {
++            self.common.scope.create_sender(move |result| {
+                 let Ok(ProxyResponse::ReadDirResponse { mut items, .. }) = result
+                 else {
+                     done(false);
+```
+
+**File**: `lapce-app/src/global_search.rs` (modified, +1/-2)
+```diff
+@@ -1,7 +1,6 @@
+ use std::{ops::Range, path::PathBuf, rc::Rc};
+ 
+ use floem::{
+-    ext_event::create_ext_action,
+     reactive::{Memo, RwSignal, Scope, SignalGet, SignalUpdate, SignalWith},
+     ui_events::keyboard::Modifiers,
+     views::VirtualVector,
+@@ -134,7 +133,7 @@ impl GlobalSearchData {
+                 let is_regex = global_search.common.find.is_regex.get();
+                 let send = {
+                     let global_search = global_search.clone();
+-                    create_ext_action(cx, move |result| {
++                    cx.create_sender(move |result| {
+                         if let Ok(ProxyResponse::GlobalSearchResponse { matches }) =
+                             result
+                         {
+```
+
+**File**: `lapce-app/src/main_split.rs` (modified, +4/-5)
+```diff
+@@ -7,7 +7,6 @@ use std::{
+ 
+ use floem::{
+     action::{exec_after, save_as},
+-    ext_event::create_ext_action,
+     file::{FileDialogOptions, FileInfo},
+     peniko::kurbo::{Point, Rect, Vec2},
+     reactive::{Effect, Memo, RwSignal, Scope, SignalGet, SignalUpdate, SignalWith},
+@@ -781,7 +780,7 @@ impl MainSplitData {
+             {
+                 let doc = doc.clone();
+                 let local_doc = doc.clone();
+-                let send = create_ext_action(cx, move |result| {
++                let send = cx.create_sender(move |result| {
+                     if let Ok(ProxyResponse::NewBufferResponse {
+                         content,
+                         read_only,
+@@ -868,7 +867,7 @@ impl MainSplitData {
+ 
+         let send = {
+             let left = left.clone();
+-            create_ext_action(self.scope, move |result| {
++            self.scope.create_sender(move |result| {
+                 if let Ok(ProxyResponse::BufferHeadResponse { content, .. }) = result
+                 {
+                     left.init_content(Rope::from(content));
+@@ -2386,7 +2385,7 @@ impl MainSplitData {
+     /// Resolve a code action and apply its held workspace edit
+     fn resolve_code_action(&self, plugin_id: PluginId, action: CodeAction) {
+         let main_split = self.clone();
+-        let send = create_ext_action(self.scope, move |edit| {
++        let send = self.scope.create_sender(move |edit| {
+             main_split.apply_workspace_edit(&edit);
+         });
+         self.common
+@@ -2645,7 +2644,7 @@ impl MainSplitData {
+         let send = {
+             let path = path.clone();
+             let main_split = self.clone();
+-            create_ext_action(self.scope, move |result| {
++            self.scope.create_sender(move |result| {
+                 if let Ok(ProxyResponse::SaveResponse { on_disk }) = &result {
+                     doc.text_from.borrow_mut().clone_from(on_disk);
+                 }
+```
+
+---
+
+### Incident Patch 2: `264cb2be` (2026-12-25)
+**Commit Message**: Test quick clicks that close messages
+
+**File**: `lapce-app/tests/app/tests.rs` (modified, +84/-0)
+```diff
+@@ -1039,6 +1039,22 @@ pub const ALL: &[Test] = &[
+         "a_message_wraps_a_long_path",
+         a_message_wraps_a_long_path,
+     ),
++    Test::headless_only(
++        "two_quick_clicks_on_the_x_close_two_messages",
++        two_quick_clicks_on_the_x_close_two_messages,
++    ),
++    Test::headless_only(
++        "two_quick_clicks_on_the_x_leave_the_third_message",
++        two_quick_clicks_on_the_x_leave_the_third_message,
++    ),
++    Test::headless_only(
++        "a_message_that_comes_between_two_clicks_stays",
++        a_message_that_comes_between_two_clicks_stays,
++    ),
++    Test::headless_only(
++        "a_double_click_on_a_messages_text_closes_that_one",
++        a_double_click_on_a_messages_text_closes_that_one,
++    ),
+     Test::headless_only(
+         "a_file_that_was_not_there_and_was_made_since_is_asked_about",
+         a_file_that_was_not_there_and_was_made_since_is_asked_about,
+@@ -9933,6 +9949,74 @@ fn an_autosave_due_as_the_file_is_deleted_does_not_write_it() {
+     assert!(messages.is_empty(), "no message: {messages:?}");
+ }
+ 
++/// Shows `texts` as messages, in order.
++fn show_messages(lapce: &mut Lapce, texts: &'static [&'static str]) {
++    with_first_tab(lapce, move |tab| {
++        for text in texts {
++            tab.common.show_error("Said", text.to_string());
++        }
++    });
++    lapce.settle();
++}
++
++/// The middle of the X of the first message.
++fn first_messages_x(lapce: &mut Lapce) -> (f64, f64) {
++    let outline = lapce.snapshot();
++    let title = find_node(&outline, "Label value=\"Said\"").and_then(bounds);
++    let (left, top, _, height) = title.expect("a message");
++    let x = nodes(&outline)
++        .filter(|node| node.trim_start().starts_with("Button \"Close\""))
++        .filter_map(bounds)
++        .find(|(x, y, _, _)| *x > left && (*y - top).abs() < height)
++        .unwrap_or_else(|| panic!("no X in\n{outline}"));
++    (x.0 + x.2 / 2.0, x.1 + x.3 / 2.0)
++}
++
++fn two_quick_clicks_on_the_x_close_two_messages() {
++    let mut lapce = Lapce::start(two_files());
++    show_messages(&mut lapce, &["one", "two"]);
++    let (x, y) = first_messages_x(&mut lapce);
++    lapce.click_at(x, y);
++    lapce.click_at(x, y);
++    lapce.settle();
++    assert!(messages(&lapce).is_empty(), "{:?}", messages(&lapce));
++}
++
++fn two_quick_clicks_on_the_x_leave_the_third_message() {
++    let mut lapce = Lapce::start(two_files());
++    show_messages(&mut lapce, &["one", "two", "three"]);
++    let (x, y) = first_messages_x(&mut lapce);
++    lapce.click_at(x, y);
++    lapce.click_at(x, y);
++    lapce.settle();
++    assert_eq!(messages(&lapce), ["three"]);
++}
++
++fn a_message_that_comes_between_two_clicks_stays() {
++    let mut lapce = Lapce::start(two_files());
++    show_messages(&mut lapce, &["one", "two"]);
++    let (x, y) = first_messages_x(&mut lapce);
++    lapce.click_at(x, y);
++    show_messages(&mut lapce, &["three"]);
++    lapce.click_at(x, y);
++    lapce.settle();
++    assert_eq!(messages(&lapce), ["three"]);
++}
++
++fn a_double_click_on_a_messages_text_closes_that_one() {
++    let mut lapce = Lapce::start(two_files());
++    show_messages(&mut lapce, &["one", "two", "three"]);
++    let outline = lapce.snapshot();
++    let text = find_node(&outline, "Label value=\"two\"").and_then(bounds);
++    let (x, y, width, height) = text.expect("the text");
++    let middle = (x + width / 2.0, y + height / 2.0);
++    lapce.click_at(middle.0, middle.1);
++    assert_eq!(messages(&lapce), ["one", "two", "three"], "after one click");
++    lapce.click_at(middle.0, middle.1);
++    lapce.settle();
++    assert_eq!(messages(&lapce), ["one", "three"]);
++}
++
+ fn messages(lapce: &Lapce) -> Vec<String> {
+     read_first_tab(lapce, |tab| {
+         use floem::reactive::SignalGet;
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #4042** (2026-12-22): Style Lapce's own scroll bars on the new floem (@dzhou121)
-- **PR #4041** (2026-12-22): Take floem from its current main (@dzhou121)
-- **PR #4040** (2026-12-22): Fit settings text inputs and dropdowns to a narrow settings list (@dzhou121)
-- **PR #4039** (2026-12-22): List editor groups in their order on screen (@dzhou121)
-- **PR #4038** (2026-12-22): Bind mouse buttons in keymaps (@dzhou121)
-- **PR #4037** (2026-12-22): Build on floem's fixes for closed windows, text inputs and scroll ranges (@dzhou121)
+- **PR #4077** (2026-12-25): Fix dropping a tab that was closed while dragged (@dzhou121)
+- **PR #4076** (2026-12-25): Fix a crash on closing messages with quick clicks (@dzhou121)
+- **PR #4075** (2026-12-25): Use floem's new names (@dzhou121)
+- **PR #4074** (2026-12-25): Wrap the text of a question and of a message (@dzhou121)
+- **PR #4073** (2026-12-25): Show every error that the status line counts (@dzhou121)
+- **PR #4072** (2026-12-25): Hold a save's line endings by a test, and wait where two tests did not (@dzhou121)
 
 ---
 
@@ -1779,46 +2146,29 @@ Build on floem's fixes for closed windows, text inputs and scroll ranges
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in Cargo.lock
+## X. Make channels to the UI thread by Scope::create_sender
 
 **RULE**:
-When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lapce/lapce. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `lapce-app/src/app.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lapce/lapce. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ea10716e`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `5930b23a`: Make channels to the UI thread by Scope::create_sender. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `lapce-app/src/app.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-source = "git+https://github.com/lapce/floem?rev=ac03f334e1a61b8a8d1a2f895607de99df38e7cf#ac03f334e1a61b8a8d1a2f895607de99df38e7cf"
-source = "git+https://github.com/lapce/floem?rev=ac03f334e1a61b8a8d1a2f895607de99df38e7cf#ac03f334e1a61b8a8d1a2f895607de99df38e7cf"
-source = "git+https://github.com/lapce/floem?rev=ac03f334e1a61b8a8d1a2f895607de99df38e7cf#ac03f334e1a61b8a8d1a2f895607de99df38e7cf"
-source = "git+https://github.com/lapce/floem?rev=ac03f334e1a61b8a8d1a2f895607de99df38e7cf#ac03f334e1a61b8a8d1a2f895607de99df38e7cf"
-source = "git+https://github.com/lapce/floem?rev=ac03f334e1a61b8a8d1a2f895607de99df38e7cf#ac03f334e1a61b8a8d1a2f895607de99df38e7cf"
-source = "git+https://github.com/lapce/floem?rev=ac03f334e1a61b8a8d1a2f895607de99df38e7cf#ac03f334e1a61b8a8d1a2f895607de99df38e7cf"
-source = "git+https://github.com/lapce/floem?rev=ac03f334e1a61b8a8d1a2f895607de99df38e7cf#ac03f334e1a61b8a8d1a2f895607de99df38e7cf"
-source = "git+https://github.com/lapce/floem?rev=ac03f334e1a61b8a8d1a2f895607de99df38e7cf#ac03f334e1a61b8a8d1a2f895607de99df38e7cf"
-source = "git+https://github.com/lapce/floem?rev=ac03f334e1a61b8a8d1a2f895607de99df38e7cf#ac03f334e1a61b8a8d1a2f895607de99df38e7cf"
-source = "gi
+        let send = cx.create_sender(move |updated| {
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-source = "git+https://github.com/lapce/floem?rev=df331a92a06a24ceafd556d4d7772c453b170b32#df331a92a06a24ceafd556d4d7772c453b170b32"
-source = "git+https://github.com/lapce/floem?rev=df331a92a06a24ceafd556d4d7772c453b170b32#df331a92a06a24ceafd556d4d7772c453b170b32"
-source = "git+https://github.com/lapce/floem?rev=df331a92a06a24ceafd556d4d7772c453b170b32#df331a92a06a24ceafd556d4d7772c453b170b32"
-source = "git+https://github.com/lapce/floem?rev=df331a92a06a24ceafd556d4d7772c453b170b32#df331a92a06a24ceafd556d4d7772c453b170b32"
-source = "git+https://github.com/lapce/floem?rev=df331a92a06a24ceafd556d4d7772c453b170b32#df331a92a06a24ceafd556d4d7772c453b170b32"
-source = "git+https://github.com/lapce/floem?rev=df331a92a06a24ceafd556d4d7772c453b170b32#df331a92a06a24ceafd556d4d7772c453b170b32"
-source = "git+https://github.com/lapce/floem?rev=df331a92a06a24ceafd556d4d7772c453b170b32#df331a92a06a24ceafd556d4d7772c453b170b32"
-source = "git+https://github.com/lapce/floem?rev=df331a92a06a24ceafd556d4d7772c453b170b32#df331a92a06a24ceafd556d4d7772c453b170b32"
-source = "git+https://github.com/lapce/floem?rev=df331a92a06a24ceafd556d4d7772c453b170b32#df331a92a06a24ceafd556d4d7772c453b170b32"
-source = "gi
+    ext_event::create_ext_action,
+        let send = create_ext_action(cx, move |updated| {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ea10716e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `5930b23a` are properly handled with clean fallback behavior.

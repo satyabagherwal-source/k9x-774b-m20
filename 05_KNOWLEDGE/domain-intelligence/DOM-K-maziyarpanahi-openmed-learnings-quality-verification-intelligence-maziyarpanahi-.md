@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-21T18:02:16.763Z",
+  "timestamp": "2026-12-25T15:29:12.992Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-maziyarpanahi-openmed-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [maziyarpanahi-openmed-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-21T18:02:16.763Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-25T15:29:12.992Z`  
 > **Learning ID**: `LEARN-EVO-maziyarpanahi-openmed-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain K (Quality & Verification Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 78%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), B (Product Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 59%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from maziyarpanahi-openmed-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/maziyarpanahi-openmed-learnings.md`  
 > **Source**: github ([https://github.com/maziyarpanahi/openmed](https://github.com/maziyarpanahi/openmed))  
-> **Source Version**: `c2fb96e5`  
+> **Source Version**: `47ed5573`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-21T18:01:59.101Z  
+> **Timestamp**: 2026-12-25T15:28:54.745Z  
 > **Learning ID**: `learn-github-maziyarpanahi-openmed`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/maziyarpanahi-openmed-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/maziyarpanahi/openmed](https://github.com/maziyarpanahi/openmed))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T18:01:59.097Z  
+> **Harvest Timestamp**: 2026-12-25T15:28:54.741Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Local-first healthcare AI: clinical NER and HIPAA PII de-identification on hardware you control. 2,200+ medical models, 35 model-backed PII languages, and Python, MLX, Android and browser runtimes. Apache-2.0 SDK.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md, Dockerfile
-- **Stars / Engagement**: 6301 stars
+- **Stars / Engagement**: 6313 stars
 
 ---
 
@@ -1701,11 +1701,11 @@ if (parentPort) {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #6252** (2026-12-25): **Warn about shift_dates on every public API that accepts it**
+  *Symptoms*: ## Changes  4.3 deprecates the `shift_dates` boolean, but only `openmed.deidentify` warned. The other public APIs that accept it passed it through silently, and the REST fields were not marked deprecated. Run against the v5.0 stack, the 5.0 removal gate reported 26 surfaces with no released deprecation. This fixes that before 4.3.0 is published.  - `deprecated_parameter` can decorate a class. It wraps only the constructor, so dataclass fields warn. The new `ignore_default=True` keeps it quiet for the default value, which fits MCP tools that receive every argument and `dataclasses.replace`. - A forwarded argument warns once, at the outermost public call. A context variable marks the warned parameter, so threads and tasks that inherit the context (such as `asyncio.to_thread` in `adeidentify`) stay quiet. - These now warn at the caller with the same notice: `adeidentify`, `Pipeline.run`, `StreamingDeidentifier`, `DocumentStreamDeidentifier`, `PrivacyGatewayConfig`, the REST client's `OpenMedClient.deidentify` and `PIIDeidentifyRequest`, the GraphQL `DeidentifyInput` and the `openmed_deidentify` MCP tool. - Internal callers forward `shift_dates` only when it is set, so method-only requests stay quiet: `deidentify` into `Pipeline.run`, the streaming windows, and the gRPC and REST streaming endpoints. - The OpenAPI document marks `shift_dates` `deprecated` on `PIIDeidentifyRequest`, `PIIDeidentifyStreamRequest` and `DeidentifyJobRequest`. The REST response header is unchanged. - Th
+
 - **Issue #5703** (2026-11-20): **test: expect canonical [PERSON] mask in malformed ISCII fuzz case**
   *Symptoms*: # Pull Request  ## Description Fixes the stale expectation in `test_malformed_iscii_preserves_clinical_text_and_identifier_spans`. Mask placeholders use the canonical taxonomy label (`_placeholder_label`), so a `NAME` span masks as `[PERSON]`, but the test still expected `[NAME]` and failed in all 4 subtests on `master`. The span, coverage and leakage assertions already passed; only the exact-string expectation was wrong. No library code changes.  ## Type of Change - [ ] Bug fix (non-breaking change which fixes an issue) - [ ] New feature (non-breaking change which adds functionality) - [ ] Breaking change (fix or feature that would cause existing functionality to not work as expected) - [ ] Documentation update - [ ] Code refactoring - [ ] Performance improvement - [x] Test addition/improvement  ## Changes Made - `tests/fuzz/test_deidentify_fuzz.py`: expect `text.replace(value, "[PERSON]")` and add a short comment pointing at `_placeholder_label`.  ## Testing - [ ] I have added tests that prove my fix is effective or that my feature works - [x] New and existing unit tests pass locally with my changes - [ ] I have tested this change with different models/inputs  Commands run: - `uv run --frozen --extra dev pytest "tests/fuzz/test_deidentify_fuzz.py::test_malformed_iscii_preserves_clinical_text_and_identifier_spans" -q` (fails 4 subtests on `master` e8325586e, passes with this change) - `uv run --frozen --extra dev pytest tests/fuzz/test_deidentify_fuzz
-
-- **Issue #5702** (2026-11-20): **[BUG] Malformed-ISCII fuzz test expects [NAME] but mask placeholders are canonical [PERSON]**
-  *Symptoms*: ### Bug description  On `master` (e8325586e), `tests/fuzz/test_deidentify_fuzz.py::test_malformed_iscii_preserves_clinical_text_and_identifier_spans` fails in all 4 subtests (`prefix` in `["", "ïB"]` x `use_safety_sweep` in `[False, True]`).  The 2-character length difference is the mask placeholder. `_mask_placeholder` renders `_placeholder_label(entity)`, which returns the canonical taxonomy label, so a `NAME` span masks as `[PERSON]`. The test's last assertion still builds the expected text with `text.replace(value, "[NAME]")`, which matched the older `f"[{entity.entity_type}]"` placeholder. The test arrived through the #4406 merge from a branch that predates canonical placeholders, so it has not passed on `master`.  The privacy invariants in the same test all pass: the canonical source text equals the input, spans are in bounds and non-overlapping, the planted identifier span is covered, and the identifier does not survive in the masked output. Only the exact-string expectation is stale. The case carries the `fuzz` marker, so the default `-m "not slow and not fuzz"` run does not catch it.  ### Minimal reproduction  uv run --frozen --extra dev pytest \   "tests/fuzz/test_deidentify_fuzz.py::test_malformed_iscii_preserves_clinical_text_and_identifier_spans" -q  ### Expected behavior  The test expects the canonical placeholder (`text.replace(value, "[PERSON]")`) and passes. This is a one-line test change; no library change is needed.  ### Error output  AssertionError: masked
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1722,266 +1722,524 @@ if (parentPort) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c2fb96e5` (2026-12-20)
-**Commit Message**: Merge pull request #5961 from maziyarpanahi/fix/npm-release-audit-shipped-tree
+### Incident Patch 1: `b7159866` (2026-12-23)
+**Commit Message**: Stop the throttle tests from timing out on stalled runners
 
-Unblock the npm release gate and remove the never-passing summary evidence workflows
+Master's macOS 3.11 full run failed
+test_abandoned_queued_batch_does_not_start_model_work[True] with a
+TimeoutError: the test gave the request two seconds to reach the batch
+queue. Locally that takes about 2 ms, so the miss was a runner stall,
+and docs/testing.md rules out wall-clock assertions.
 
-**File**: `.github/workflows/publish.yml` (modified, +9/-2)
+Replace the three two-second event-loop bounds in this file with one
+named 30-second hang guard, like the existing worker-start guard. It
+stays below the test's 60-second batch flush, so the flush still cannot
+start the model before the guard fires. The queue wait now also fails
+at once, with the response, if the request finishes without being
+queued.
+
+**File**: `tests/unit/service/test_throttle.py` (modified, +11/-3)
 ```diff
-@@ -66,9 +66,16 @@ jobs:
-         working-directory: js/openmedkit-web
-         run: npm ci
+@@ -21,6 +21,11 @@
+ # Bounds the wait for a model worker thread to start. A loaded runner can
+ # stall thread scheduling for most of a second; passing runs return at once.
+ _WORKER_START_WAIT_SECONDS = 5
++# Bounds waits on the event loop itself: a request reaching the batch queue,
++# a response after its worker is released, and in-flight work draining. Passing
++# runs return within milliseconds, but a loaded shared runner can pause the loop
++# for seconds, so this only stops a test that is genuinely stuck.
++_LOOP_HANG_GUARD_SECONDS = 30
+ # One token per 100 s, so a slow runner cannot refill a one-token bucket
+ # between back-to-back requests.
+ _SLOW_REFILL_RATE_LIMIT_RPS = "0.01"
+@@ -322,7 +327,7 @@ async def wait():
+         while app.state.inflight or _orphaned_work(app):
+             await asyncio.sleep(0.01)
  
--      - name: Audit npm dependencies
-+      # Any advisory in the shipped (non-dev) dependency tree blocks the release.
-+      # Build-only tooling never enters the tarball, so there only high or
-+      # critical advisories block it.
-+      - name: Audit shipped npm dependencies
-         working-directory: js/openmedkit-web
--        run: npm audit --audit-level=low
-+        run: npm audit --omit=dev --audit-level=low
-+
-+      - name: Audit npm build tooling
-+        working-directory: js/openmedkit-web
-+        run: npm audit --audit-level=high
+-    await asyncio.wait_for(wait(), 2)
++    await asyncio.wait_for(wait(), _LOOP_HANG_GUARD_SECONDS)
  
-       - name: Build, typecheck, and test npm package
-         working-directory: js/openmedkit-web
-```
-
-**File**: `.github/workflows/release-gates.yml` (modified, +0/-16)
-```diff
-@@ -60,22 +60,6 @@ permissions:
-   issues: write
  
- jobs:
--  summary-evidence:
--    if: github.event_name != 'repository_dispatch'
--    runs-on: ubuntu-latest
--    steps:
--      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
--      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7
--        with:
--          python-version: "3.11"
--      - name: Install evaluation dependencies
--        run: python -m pip install -e ".[dev]"
--      - name: Enforce committed summary evidence
--        run: |
--          python -m openmed.eval.summary_benchmark --verify \
--            eval/suites/summaries/extractive.json \
--            eval/suites/summaries/mlx.json
--
-   service-no-egress:
-     # Release evidence that the cached service workflow completes inside an
-     # OS-enforced boundary with only loopback. An unsupported host exits 3,
-```
-
-**File**: `.github/workflows/summary-evidence.yml` (removed, +0/-25)
-```diff
-@@ -1,25 +0,0 @@
--name: Summary Release Evidence
--
--on:
--  schedule:
--    - cron: "17 6 * * *"
--  workflow_dispatch:
--
--permissions:
--  contents: read
--
--jobs:
--  summary-evidence:
--    runs-on: ubuntu-latest
--    steps:
--      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
--      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7
--        with:
--          python-version: "3.11"
--      - name: Install evaluation dependencies
--        run: python -m pip install -e ".[dev]"
--      - name: Enforce committed summary evidence
--        run: |
--          python -m openmed.eval.summary_benchmark --verify \
--            eval/suites/summaries/extractive.json \
--            eval/suites/summaries/mlx.json
-```
-
-**File**: `docs/eval-harness.md` (modified, +4/-5)
-```diff
-@@ -17,11 +17,10 @@ are counts-only `BenchmarkReport` records with deterministic content digests.
- They record actual runs, not a claim that either backend is release-ready.
+ def _advance_loop_clock(monkeypatch: pytest.MonkeyPatch, seconds: float) -> None:
+@@ -546,7 +551,7 @@ async def scenario():
+                     _assert_error_payload(busy, 503, "service_busy")
+                 finally:
+                     release.set()
+-                    response = await asyncio.wait_for(request, 2)
++                    response = await asyncio.wait_for(request, _LOOP_HANG_GUARD_SECONDS)
+                     await _wait_for_work_to_finish(app)
+                 assert response.status_code == 200
+                 if limit == 1:
+@@ -598,9 +603,12 @@ async def scenario():
  
- `python -m openmed.eval.summary_benchmark --verify report.json` returns exit 1
--for failed, missing or invalid evidence. The daily summary-evidence job consumes
--the committed reports and stays red while their release checks fail; it does
--not skip for a missing candidate. It runs in `summary-evidence.yml`, separate
--from the manual-only model release workflow; manual `release-gates.yml` also
--consumes the same reports. Synthetic checks never authorize clinical use.
-+for failed, missing or invalid evidence. It is a local tool: no CI workflow
-+runs it, because the committed reports have no clinician-adjudicated citation
-+support and would fail it by design. Synthetic checks never authorize clinical
-+use.
+                     async def wait_for_queue():
+                         while not sum((await batcher.queue_depths()).values()):
++                            # A request that finishes before it is queued would
++                            # otherwise spin until the guard; show its response.
++                            assert not request.done(), request.result()
+                             await asyncio.sleep(0)
  
- Credentialed evaluations can call `load_summary_eval_dataset("mimic-iv-bhc",
- path=...)`. This delegates to the existing local-only DUA loader and refuses an
-```
-
-**File**: `docs/release/trusted-publishing.md` (modified, +4/-1)
-```diff
-@@ -69,7 +69,10 @@ under the existing unscoped npm name `openmed`.
- - `js/openmedkit-web/package.json`, `openmed/__about__.py`, and the `v*` tag must
-   contain the same semantic version.
- - The `npm-verify` job uses Node.js 24, installs only from the committed lockfile,
--  rejects any npm audit finding, builds both ESM and CommonJS distributions,
-+  rejects any npm audit finding in the shipped dependency tree
-+  (`npm audit --omit=dev --audit-level=low`), rejects high or critical findings
-+  in the build-only tooling that never enters the tarball
-+  (`npm audit --audit-level=high`), builds both ESM and CommonJS distributions,
-   typechecks the public API, runs the Web runtime tests, and inspects the package
-   tarball.
- - PyPI and npm publication both depend on the Python provenance job and the npm
-```
-
-**File**: `tests/unit/eval/test_summary_gate.py` (modified, +0/-14)
-```diff
-@@ -164,17 +164,3 @@ def test_report_verification_rejects_missing_mutated_and_empty_evidence(tmp_path
-     report["fixture_count"] = 0
-     assert not verify_summary_report(report)
-     assert main(["--verify", str(tmp_path / "absent.json")]) == 1
--
--
--def test_daily_workflow_always_consumes_both_reports():
--    import yaml
--
--    workflow = yaml.safe_load(
--        (BASELINE.parent.parent / ".github/workflows/summary-evidence.yml").read_text()
--    )
--    job = workflow["jobs"]["summary-evidence"]
--    command = job["steps"][-1]["run"]
--    assert "--verify" in command
--    assert "eval/suites/summaries/extractive.json" in command
--    assert "eval/suites/summaries/mlx.json" in command
--    assert "continue-on-error" not in job["steps"][-1]
-```
-
-**File**: `tests/unit/test_publish_workflow_version.py` (modified, +15/-1)
-```diff
-@@ -432,7 +432,21 @@ def test_publish_workflow_verifies_and_publishes_npm_package():
-     assert "actions/setup-node@" in content
-     assert "node-version: '24'" in content
-     assert "package-manager-cache: false" in content
--    assert "npm audit --audit-level=low" in content
-+    npm_verify_steps = {step.get("name"): step for step in npm_verify["steps"]}
-+    shipped_audit = npm_verify_steps["Audit shipped npm dependencies"]
-+    tooling_audit = npm_verify_steps["Audit npm build tooling"]
-+    assert shipped_audit["run"] == "npm audit --omit=dev --audit-level=low"
-+    assert tooling_audit["run"] == "npm audit --audit-level=high"
-+    for step in (shipped_audit, tooling_audit):
-+        assert step["working-directory"] == "js/openmedkit-web"
-+        assert "continue-on-error" not in step
-+    step_names = list(npm_verify_steps)
-+    assert step_names.index("Install npm dependencies") < step_names.index(
-+        "Audit shipped npm dependencies"
-+    )
-+    assert step_names.index("Audit npm build tooling") < step_names.index(
-+        "Build, typecheck, and test npm package"
-+    )
-     assert "npm test" in content
-     assert "npm pack --dry-run" in content
-     assert "NPM_VERSION" in content
+-                    await asyncio.wait_for(wait_for_queue(), 2)
++                    await asyncio.wait_for(wait_for_queue(), _LOOP_HANG_GUARD_SECONDS)
+                     request.cancel()
+                     with pytest.raises(asyncio.CancelledError):
+                         await request
 ```
 
 ---
 
-### Incident Patch 2: `9b2f7677` (2026-12-20)
-**Commit Message**: fix: block npm releases on shipped-tree advisories, not dev-only moderates
+### Incident Patch 2: `bfdd6d7e` (2026-12-23)
+**Commit Message**: Fix what the SDK readiness check found against v4.2.0
 
-The v4.2.0 tag run stopped in npm-verify because GHSA-rfgr-cjwv-66j6
-(semver ReDoS, moderate) reaches the lockfile only through tsup and
-@microsoft/api-extractor, which pin semver below the patched 7.8.6.
-The openmed npm package declares no runtime dependencies, so that code
-never enters the tarball.
+The release-candidate readiness check reported NOT_READY for 4.3.0.
 
-Audit the shipped tree with --omit=dev at level low, and keep a second
-full-tree audit that blocks on high or critical advisories in build
-tooling. Since PyPI publication also needs npm-verify, nothing was
-uploaded, and the existing tag can be recovered with the documented
-workflow_dispatch from master.
+Restore the four deprecated environment helpers on openmed.service.app.
+The migration guide says these 4.2 import paths warn and leave in 5.0,
+but the settings-registry change had dropped them, so importing them
+from openmed.service.app failed in a minor release.
 
-**File**: `.github/workflows/publish.yml` (modified, +9/-2)
+Count members a public class inherits from a base class in the same
+module in the static API diff. HashChainAuditLog's methods moved to a
+private base and still work, but the diff reported ten removals. Bases
+from other modules stay opaque, and removing a member from the private
+base is still reported.
+
+Let the SDK model-continuity check accept a row's first intended-use
+declaration when the capability is registered and the regulatory tier
+matches it. Reclassifying a row, or changing any artifact, metric or
+pointer, still fails the check.
+
+**File**: `CHANGELOG.md` (modified, +14/-0)
 ```diff
-@@ -66,9 +66,16 @@ jobs:
-         working-directory: js/openmedkit-web
-         run: npm ci
+@@ -242,6 +242,20 @@ been recorded yet.
+   non-loopback listener. OpenMed 5.0 will refuse that bind. For remote access,
+   place the loopback listener behind an authenticated reverse proxy (#5269).
  
--      - name: Audit npm dependencies
-+      # Any advisory in the shipped (non-dev) dependency tree blocks the release.
-+      # Build-only tooling never enters the tarball, so there only high or
-+      # critical advisories block it.
-+      - name: Audit shipped npm dependencies
-         working-directory: js/openmedkit-web
--        run: npm audit --audit-level=low
-+        run: npm audit --omit=dev --audit-level=low
++### Fixed
 +
-+      - name: Audit npm build tooling
-+        working-directory: js/openmedkit-web
-+        run: npm audit --audit-level=high
++- Keep `request_limits_from_env`, `request_body_read_limits_from_env`,
++  `service_log_config_from_env` and `service_tracing_from_env` importable from
++  `openmed.service.app`, as the 4.2-to-4.3 migration guide documents. The
++  settings-registry change had dropped these 4.2 import paths. They warn on
++  call and leave in 5.0 with their home modules.
++- The release API-surface diff now counts members a public class inherits
++  from a base class in the same module. Moving `HashChainAuditLog`'s methods
++  onto a private base is no longer reported as a removal.
++- The SDK readiness check accepts a first intended-use declaration
++  (`capability` with its registered `regulatory_tier`) on an unchanged model
++  row. Changing a classification a row already carries still fails the check.
++
+ ### Security
  
-       - name: Build, typecheck, and test npm package
-         working-directory: js/openmedkit-web
+ - Lock Transformers 5.27.1 (CVE-2026-145808), Docutils 0.23.2
 ```
 
-**File**: `docs/release/trusted-publishing.md` (modified, +4/-1)
+**File**: `openmed/eval/release_readiness.py` (modified, +28/-1)
 ```diff
-@@ -69,7 +69,10 @@ under the existing unscoped npm name `openmed`.
- - `js/openmedkit-web/package.json`, `openmed/__about__.py`, and the `v*` tag must
-   contain the same semantic version.
- - The `npm-verify` job uses Node.js 24, installs only from the committed lockfile,
--  rejects any npm audit finding, builds both ESM and CommonJS distributions,
-+  rejects any npm audit finding in the shipped dependency tree
-+  (`npm audit --omit=dev --audit-level=low`), rejects high or critical findings
-+  in the build-only tooling that never enters the tarball
-+  (`npm audit --audit-level=high`), builds both ESM and CommonJS distributions,
-   typechecks the public API, runs the Web runtime tests, and inspects the package
-   tarball.
- - PyPI and npm publication both depend on the Python provenance job and the npm
+@@ -564,7 +564,7 @@ def indexed_rows(content: bytes) -> dict[str, dict[str, Any]]:
+     if before.keys() != after.keys():
+         raise ValueError("model inventory changed")
+     metadata: dict[str, list[str]] = {}
+-    allowed = {"languages", "script_coverage"}
++    allowed = {"languages", "script_coverage", *_INTENDED_USE_KEYS}
+     for model_id, row in before.items():
+         updated = after[model_id]
+         if _canonical_json(
+@@ -606,13 +606,40 @@ def indexed_rows(content: bytes) -> dict[str, dict[str, Any]]:
+                     not in {"supported", "unsupported", "unclaimed"}
+                 ):
+                     raise ValueError("script metrics changed")
++        if changed & _INTENDED_USE_KEYS:
++            _check_intended_use_backfill(row, updated)
+         if changed:
+             metadata[model_id] = sorted(changed)
+     if not metadata:
+         raise ValueError("unexplained model evidence rewrite")
+     return metadata
+ 
+ 
++_INTENDED_USE_KEYS = frozenset({"capability", "regulatory_tier"})
++
++
++def _check_intended_use_backfill(
++    row: Mapping[str, Any], updated: Mapping[str, Any]
++) -> None:
++    """Allow a first intended-use declaration, never a reclassification.
++
++    An SDK release may record what an unchanged model is for: a registered
++    capability code and the regulatory tier that code declares. Changing a
++    classification a row already carries is a model-governance decision and
++    needs the signed model gates instead.
++    """
++
++    from openmed.core.intended_use import load_intended_use_registry
++
++    if any(row.get(key) is not None for key in _INTENDED_USE_KEYS):
++        raise ValueError("intended-use classification changed")
++    capability, tier = updated.get("capability"), updated.get("regulatory_tier")
++    declarations = load_intended_use_registry().declarations
++    declaration = declarations.get(capability) if isinstance(capability, str) else None
++    if declaration is None or tier != declaration.regulatory_tier.value:
++        raise ValueError("unregistered or inconsistent intended-use declaration")
++
++
+ def _summary_policy_added(previous: bytes, current: bytes) -> bool:
+     """Permit a new fail-closed summary policy, never rewrite retained evidence."""
+     from openmed.eval.summary_gate import THRESHOLD_KEYS
 ```
 
-**File**: `tests/unit/test_publish_workflow_version.py` (modified, +15/-1)
+**File**: `openmed/service/app.py` (modified, +4/-0)
 ```diff
-@@ -432,7 +432,21 @@ def test_publish_workflow_verifies_and_publishes_npm_package():
-     assert "actions/setup-node@" in content
-     assert "node-version: '24'" in content
-     assert "package-manager-cache: false" in content
--    assert "npm audit --audit-level=low" in content
-+    npm_verify_steps = {step.get("name"): step for step in npm_verify["steps"]}
-+    shipped_audit = npm_verify_steps["Audit shipped npm dependencies"]
-+    tooling_audit = npm_verify_steps["Audit npm build tooling"]
-+    assert shipped_audit["run"] == "npm audit --omit=dev --audit-level=low"
-+    assert tooling_audit["run"] == "npm audit --audit-level=high"
-+    for step in (shipped_audit, tooling_audit):
-+        assert step["working-directory"] == "js/openmedkit-web"
-+        assert "continue-on-error" not in step
-+    step_names = list(npm_verify_steps)
-+    assert step_names.index("Install npm dependencies") < step_names.index(
-+        "Audit shipped npm dependencies"
+@@ -163,6 +163,7 @@
+     _service_log_config_from_env,
+     current_request_id,
+     request_scope_path,
++    service_log_config_from_env,  # noqa: F401 - 4.2 path, removed in 5.0
+     set_access_log_brief,
+     set_access_log_grounding,
+     set_access_log_model_name,
+@@ -225,6 +226,8 @@
+     _request_body_read_limits_from_env,
+     _request_limits_from_env,
+     connection_rejection_count,
++    request_body_read_limits_from_env,  # noqa: F401 - 4.2 path, removed in 5.0
++    request_limits_from_env,  # noqa: F401 - 4.2 path, removed in 5.0
+ )
+ from .request_signing import install_request_signing
+ from .resilience import CircuitBreakerOpenError, circuit_breaker_details
+@@ -296,6 +299,7 @@
+     _service_tracing_from_env,
+     operational_trace_attributes,
+     result_summary_attributes,
++    service_tracing_from_env,  # noqa: F401 - 4.2 path, removed in 5.0
+     set_current_span_attributes,
+     trace_service_stage,
+ )
+```
+
+**File**: `scripts/release/api_surface_diff.py` (modified, +58/-3)
+```diff
+@@ -585,11 +585,45 @@ def _self_attributes(node: ast.FunctionDef | ast.AsyncFunctionDef) -> set[str]:
+     return attributes
+ 
+ 
+-def _class_symbols(node: ast.ClassDef, module: str) -> dict[str, Symbol]:
++def _same_module_bases(
++    node: ast.ClassDef, classes: Mapping[str, ast.ClassDef]
++) -> tuple[ast.ClassDef, ...]:
++    """Return base classes defined in the same module, nearest first.
++
++    A public class keeps the public members it inherits, even when they live on
++    a private helper base. Bases are walked depth-first, left to right, which
++    matches the method resolution order for the single-inheritance chains the
++    package uses. Bases imported from other modules stay opaque.
++    """
++
++    order: list[ast.ClassDef] = []
++    seen = {node.name}
++
++    def visit(current: ast.ClassDef) -> None:
++        for base in current.bases:
++            if (
++                isinstance(base, ast.Name)
++                and base.id in classes
++                and base.id not in seen
++            ):
++                seen.add(base.id)
++                order.append(classes[base.id])
++                visit(classes[base.id])
++
++    visit(node)
++    return tuple(order)
++
++
++def _class_symbols(
++    node: ast.ClassDef,
++    module: str,
++    bases: Sequence[ast.ClassDef] = (),
++) -> dict[str, Symbol]:
+     constructor = next(
+         (
+             statement
+-            for statement in node.body
++            for owner in (node, *bases)
++            for statement in owner.body
+             if isinstance(statement, (ast.FunctionDef, ast.AsyncFunctionDef))
+             and statement.name == "__init__"
+         ),
+@@ -672,6 +706,20 @@ def _class_symbols(node: ast.ClassDef, module: str) -> dict[str, Symbol]:
+                 ).hexdigest(),
+             ),
+         )
++    for base in bases:
++        base_prefix = f"{module}.{base.name}."
++        for full_name, member in _class_symbols(base, module).items():
++            if not full_name.startswith(base_prefix):
++                continue
++            suffix = full_name[len(base_prefix) :]
++            symbols.setdefault(
++                f"{class_name}.{suffix}",
++                replace(
++                    member,
++                    name=f"{class_name}.{suffix}",
++                    qualname=f"{node.name}.{suffix}",
++                ),
++            )
+     return symbols
+ 
+ 
+@@ -730,6 +778,11 @@ def selected_root(name: str) -> bool:
+ 
+     local: dict[str, Symbol] = {}
+     deprecated_module_target: str | None = None
++    classes = {
++        statement.name: statement
++        for statement in tree.body
++        if isinstance(statement, ast.ClassDef)
++    }
+     for statement in tree.body:
+         if isinstance(statement, (ast.FunctionDef, ast.AsyncFunctionDef)):
+             if not selected_root(statement.name):
+@@ -738,7 +791,9 @@ def selected_root(name: str) -> bool:
+         elif isinstance(statement, ast.ClassDef):
+             if not selected_root(statement.name):
+                 continue
+-            class_symbols = _class_symbols(statement, module)
++            class_symbols = _class_symbols(
++                statement, module, _same_module_bases(statement, classes)
++            )
+             local[statement.name] = class_symbols[f"{module}.{statement.name}"]
+             for full_name, symbol in class_symbols.items():
+                 if full_name != f"{module}.{statement.name}":
+```
+
+**File**: `tests/unit/eval/test_release_readiness.py` (modified, +54/-0)
+```diff
+@@ -869,6 +869,60 @@ def test_sdk_catalog_edits_cannot_change_tokenizer_measurements(tmp_path):
+     assert report.decision == NOT_READY
+ 
+ 
++def test_sdk_continuity_accepts_a_first_intended_use_declaration(tmp_path):
++    root = _sdk_repository(tmp_path)
++    path = root / "models.jsonl"
++    row = json.loads(path.read_text())
++    row.update(capability="extract_pii", regulatory_tier="non_clinical")
++    path.write_text(json.dumps(row) + "\n")
++    report = evaluate_readiness(repo_root=root, sdk_baseline="v1.0.0")
++    assert report.decision == READY, report.to_dict()
++    assert report.checks[0].details["catalog_metadata_changes"] == {
++        "synthetic/model": ["capability", "regulatory_tier"]
++    }
++
++
++def test_sdk_continuity_rejects_unregistered_or_inconsistent_intended_use(
++    subtests, tmp_path
++):
++    case_root = tmp_path
++    for declaration in [
++        {"capability": "made_up_capability", "regulatory_tier": "non_clinical"},
++        {"capability": "extract_pii", "regulatory_tier": "assistive_review"},
++        {"capability": "extract_pii"},
++        {"regulatory_tier": "non_clinical"},
++    ]:
++        with subtests.test(declaration=declaration):
++            tmp_path = case_root / str(len(list(case_root.iterdir())))
++            tmp_path.mkdir()
++            root = _sdk_repository(tmp_path)
++            path = root / "models.jsonl"
++            row = json.loads(path.read_text())
++            row.update(declaration)
++            path.write_text(json.dumps(row) + "\n")
++            report = evaluate_readiness(repo_root=root, sdk_baseline="v1.0.0")
++            assert report.decision == NOT_READY
++            assert not report.checks[0].passed
++
++
++def test_sdk_catalog_edits_cannot_reclassify_intended_use():
++    from openmed.eval import release_readiness
++
++    declared = {
++        "repo_id": "synthetic/model",
++        "license": "apache-2.0",
++        "capability": "extract_pii",
++        "regulatory_tier": "non_clinical",
++    }
++    reclassified = dict(
++        declared, capability="analyze_text", regulatory_tier="assistive_review"
 +    )
-+    assert step_names.index("Audit npm build tooling") < step_names.index(
-+        "Build, typecheck, and test npm package"
++    with pytest.raises(ValueError, match="intended-use classification changed"):
++        release_readiness._catalog_metadata_changes(
++            json.dumps(declared).encode(), json.dumps(reclassified).encode()
++        )
++
++
+ def _add_summary_policy(root: Path) -> dict:
+     path = root / "gates/baseline.json"
+     payload = json.loads(path.read_text())
+```
+
+**File**: `tests/unit/release/test_api_surface_diff.py` (modified, +101/-0)
+```diff
+@@ -394,6 +394,107 @@ def test_lazy_reexport_map_honors_attribute_aliases():
+     assert surface["fixturepkg.public"].source_target == "fixturepkg.api.implementation"
+ 
+ 
++_DIRECT_LOG = (
++    "class AuditLog:\n"
++    "    GENESIS: str = 'genesis'\n"
++    "    def __init__(self, limit: int = 10) -> None:\n"
++    "        self.limit = limit\n"
++    "    def append(self, event: str) -> None:\n"
++    "        pass\n"
++    "    def verify(self) -> bool:\n"
++    "        return True\n"
++)
++
++_INHERITED_LOG = (
++    "class _RecordLog:\n"
++    "    GENESIS: str = 'genesis'\n"
++    "    def __init__(self, limit: int = 10) -> None:\n"
++    "        self.limit = limit\n"
++    "    def append(self, event: str) -> None:\n"
++    "        pass\n"
++    "    def verify(self) -> bool:\n"
++    "        return True\n"
++    "class AuditLog(_RecordLog):\n"
++    "    pass\n"
++)
++
++
++def _log_surface(source: str) -> dict[str, object]:
++    return api_surface_diff.extract_surface_from_sources(
++        {
++            PurePosixPath("fixturepkg/__init__.py"): (
++                "from .audit import AuditLog\n__all__ = ['AuditLog']\n"
++            ),
++            PurePosixPath("fixturepkg/audit.py"): source,
++        },
++        "fixturepkg",
 +    )
-     assert "npm test" in content
-     assert "npm pack --dry-run" in content
-     assert "NPM_VERSION" in content
++
++
++def test_members_moved_to_a_private_same_module_base_are_not_breaking():
++    before = _log_surface(_DIRECT_LOG)
++    after = _log_surface(_INHERITED_LOG)
++
++    diff = api_surface_diff.diff_surfaces(before, after, package="fixturepkg")
++
++    assert diff.breaking == ()
++    for name in ("GENESIS", "append", "verify", "limit"):
++        assert f"fixturepkg.AuditLog.{name}" in after
++        assert f"fixturepkg.audit.AuditLog.{name}" in after
++    assert "fixturepkg.audit._RecordLog" not in after
++    assert after["fixturepkg.AuditLog"].signature == "(limit: int = 10) -> None"
++    assert after["fixturepkg.AuditLog.append"].qualname == "AuditLog.append"
++
++
++def test_member_removed_from_a_private_base_is_still_breaking():
++    before = _log_surface(_INHERITED_LOG)
++    after = _log_surface(
++        _INHERITED_LOG.replace(
++            "    def verify(self) -> bool:\n        return True\n", ""
++        )
++    )
++
++    diff = api_surface_diff.diff_surfaces(before, after, package="fixturepkg")
++
++    assert {change.symbol for change in diff.breaking} == {
++        "fixturepkg.AuditLog.verify",
++        "fixturepkg.audit.AuditLog.verify",
++    }
++
++
++def test_subclass_member_overrides_the_inherited_one():
++    surface = _log_surface(
++        _INHERITED_LOG.replace(
++            "class AuditLog(_RecordLog):\n    pass\n",
++            "class AuditLog(_RecordLog):\n"
++            "    def append(self, event: str, *, strict: bool = False) -> None:\n"
++            "        pass\n",
++        )
++    )
++
++    assert surface["fixturepkg.audit.AuditLog.append"].signature == (
++        "(event: str, *, strict: bool = False) -> None"
++    )
++
++
++def test_bases_imported_from_other_modules_stay_opaque():
++    surface = api_surface_diff.extract_surface_from_sources(
++        {
++            PurePosixPath("fixturepkg/__init__.py"): "",
++            PurePosixPath("fixturepkg/base.py"): (
++                "class Base:\n    def ping(self) -> None:\n        pass\n"
++            ),
++            PurePosixPath("fixturepkg/child.py"): (
++                "from .base import Base\nclass Child(Base):\n    pass\n"
++            ),
++        },
++        "fixturepkg",
++    )
++
++    assert "fixturepkg.base.Base.ping" in surface
++    assert "fixturepkg.child.Child.ping" not in surface
++
++
+ def test_resolving_a_previously_opaque_import_is_not_breaking():
+     before = {
+         "fixturepkg.VALUE": api_surface_diff.Symbol(
+```
+
+**File**: `tests/unit/service/test_settings_deprecation.py` (modified, +13/-0)
+```diff
+@@ -100,3 +100,16 @@ def legacy(seen):
+         check=True,
+         env=env,
+     )
++
++
++def test_4_2_app_import_paths_stay_the_deprecated_helpers():
++    import openmed.service.app as app
++    from openmed.service import logging, request_limits, tracing
++
++    assert app.service_log_config_from_env is logging.service_log_config_from_env
++    assert app.request_limits_from_env is request_limits.request_limits_from_env
++    assert (
++        app.request_body_read_limits_from_env
++        is request_limits.request_body_read_limits_from_env
++    )
++    assert app.service_tracing_from_env is tracing.service_tracing_from_env
+```
+
+---
+
+### Incident Patch 3: `443ab713` (2026-12-22)
+**Commit Message**: Build the crisis banner on the main actor in the routing vector test
+
+The strict concurrency lane flagged the SwiftUI banner initializer being
+called from the nonisolated contract-gate closure. The test now runs on
+the main actor, like the other SwiftUI view tests.
+
+**File**: `swift/OpenMedKit/Tests/OpenMedKitTests/OpenMedCrisisRoutingTests.swift` (modified, +2/-0)
+```diff
+@@ -17,6 +17,8 @@ final class OpenMedCrisisRoutingTests: ContractGateTestCase {
+         let cases: [Case]
+     }
+ 
++    // The banner is a SwiftUI view, so it is built on the main actor.
++    @MainActor
+     func testSharedOfflineVectorsAndUserInitiatedLinks() throws {
+         var root = URL(fileURLWithPath: #filePath)
+         for _ in 0..<5 { root.deleteLastPathComponent() }
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5961** (2026-12-20): Unblock the npm release gate and remove the never-passing summary evidence workflows (@maziyarpanahi)
-- **PR #5956** (closed): Bump the python-dependencies group across 1 directory with 15 updates (@dependabot[bot])
-- **PR #5955** (2026-12-20): Prepare the OpenMed v4.2.0 SDK release (@maziyarpanahi)
-- **PR #5933** (2026-12-13): Integrate private training, federated round controls and release evidence (@maziyarpanahi)
-- **PR #5931** (2026-12-13): test: make the privacy proxy signature check deterministic (@maziyarpanahi)
-- **PR #5930** (2026-12-13): docs: refresh expired public metrics for the 4.1 release (@maziyarpanahi)
+- **PR #6252** (2026-12-25): Warn about shift_dates on every public API that accepts it (@maziyarpanahi)
+- **PR #6149** (2026-12-23): Stop the throttle tests from timing out on stalled runners (@maziyarpanahi)
+- **PR #6148** (closed): Rewrite the WAV metadata page as a reference with every refusal category (@Torch4084)
+- **PR #6142** (2026-12-23): Prepare the OpenMed v4.3.0 SDK release (@maziyarpanahi)
+- **PR #6141** (closed): fix: automated resolution for issue 20 (@AhmadBilalDSA)
+- **PR #6140** (closed): fix: automated resolution for issue 19 (@AhmadBilalDSA)
 
 ---
 
@@ -2001,40 +2259,43 @@ workflow_dispatch from master.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in publish.yml
+## X. Stop the throttle tests from timing out on stalled runners
 
 **RULE**:
-When implementing operations in `.github/workflows/publish.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in maziyarpanahi/openmed. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `tests/unit/service/test_throttle.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in maziyarpanahi/openmed. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c2fb96e5`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b7159866`: Stop the throttle tests from timing out on stalled runners. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/publish.yml`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `tests/unit/service/test_throttle.py`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-      # Any advisory in the shipped (non-dev) dependency tree blocks the release.
-      # Build-only tooling never enters the tarball, so there only high or
-      # critical advisories block it.
-      - name: Audit shipped npm dependencies
-        run: npm audit --omit=dev --audit-level=low
-
-      - name: Audit npm build tooling
-        working-directory: js/openmedkit-web
-        run: npm audit --audit-level=high
+# Bounds waits on the event loop itself: a request reaching the batch queue,
+# a response after its worker is released, and in-flight work draining. Passing
+# runs return within milliseconds, but a loaded shared runner can pause the loop
+# for seconds, so this only stops a test that is genuinely stuck.
+_LOOP_HANG_GUARD_SECONDS = 30
+    await asyncio.wait_for(wait(), _LOOP_HANG_GUARD_SECONDS)
+                    response = await asyncio.wait_for(request, _LOOP_HANG_GUARD_SECONDS)
+                            # A request that finishes before it is queued would
+                            # otherwise spin until the guard; show its response.
+                            assert not request.done(), request.result()
+                    await asyncio.wait_for(wait_for_queue(), _LOOP_HANG_GUARD_SECONDS)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-      - name: Audit npm dependencies
-        run: npm audit --audit-level=low
+    await asyncio.wait_for(wait(), 2)
+                    response = await asyncio.wait_for(request, 2)
+                    await asyncio.wait_for(wait_for_queue(), 2)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c2fb96e5` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b7159866` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

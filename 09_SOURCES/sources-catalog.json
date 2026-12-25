@@ -2363,10 +2363,10 @@
     "repository": "dathere/qsv",
     "platform": "github",
     "sourceUrl": "https://github.com/dathere/qsv",
-    "sourceVersion": "15d47d90",
+    "sourceVersion": "d5c873ef",
     "license": "NOASSERTION",
-    "contentHash": "90dc0bc4152758888f41c421edb56a72fa6742216d6d47c8bcbd444dcbf53ff7",
-    "lastHarvestedAt": "2026-12-24T13:49:01.573Z",
+    "contentHash": "c999ea61fd57caa3ce78e6fa11886e37fcb0f79f8642149edb6968c67bac898c",
+    "lastHarvestedAt": "2026-12-25T15:29:06.252Z",
     "learningId": "learn-github-dathere-qsv"
   },
   "assistant-ui-assistant-ui": {
@@ -7913,10 +7913,10 @@
     "repository": "lapce/lapce",
     "platform": "github",
     "sourceUrl": "https://github.com/lapce/lapce",
-    "sourceVersion": "fb9151b0",
+    "sourceVersion": "17e106ff",
     "license": "Apache-2.0",
-    "contentHash": "3f096b71d35ba1ed3ed16c5c8708af12db92705cb559915d13b496bd857d350c",
-    "lastHarvestedAt": "2026-12-23T01:34:21.504Z",
+    "contentHash": "5f6b6a7abc5c15db5403c1be4bfdef9c5c5f9800fc837322fffce6ce33de6bd6",
+    "lastHarvestedAt": "2026-12-25T15:28:51.888Z",
     "learningId": "learn-github-lapce-lapce"
   },
   "sindresorhus-gifski": {
@@ -8233,10 +8233,10 @@
     "repository": "maziyarpanahi/openmed",
     "platform": "github",
     "sourceUrl": "https://github.com/maziyarpanahi/openmed",
-    "sourceVersion": "c2fb96e5",
+    "sourceVersion": "47ed5573",
     "license": "Apache-2.0",
-    "contentHash": "d0641fbffe2d25058b49c0f56658fd883a852431c04d77b98a9f7fd8586533d5",
-    "lastHarvestedAt": "2026-12-21T18:02:00.714Z",
+    "contentHash": "a86c9ea6d65947d34260c9ec35efe7df0d398996311dea1dbd1ec09d9625f723",
+    "lastHarvestedAt": "2026-12-25T15:28:56.282Z",
     "learningId": "learn-github-maziyarpanahi-openmed"
   },
   "bernaferrari-figmatocode": {

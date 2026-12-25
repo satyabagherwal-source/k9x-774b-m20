@@ -21842,3 +21842,6 @@
 | `CYCLE-20261225-DTEE` | `2026-12-25T14:06:51.926Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15931` | Yes (`49e2ed71...`) |
 | `CYCLE-2026-12-25-PROJ-EVOLVE` | `2026-12-25T14:07:29.380Z` | `doobidoo-mcp-memory-service` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-20BC4867` [Domain H] | Yes (`bc758008...`) |
 | `CYCLE-20261225-N7V0` | `2026-12-25T14:42:10.188Z` | `sxyazi/yazi` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15932` | Yes (`f95ae1ce...`) |
+| `CYCLE-20261225-B9NW` | `2026-12-25T15:28:51.884Z` | `lapce/lapce` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15933` | Yes (`5f6b6a7a...`) |
+| `CYCLE-20261225-BD1Y` | `2026-12-25T15:28:56.278Z` | `maziyarpanahi/openmed` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15934` | Yes (`a86c9ea6...`) |
+| `CYCLE-20261225-BKQV` | `2026-12-25T15:29:06.247Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15935` | Yes (`c999ea61...`) |
