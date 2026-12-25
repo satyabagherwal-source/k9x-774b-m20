@@ -21831,3 +21831,8 @@ Every entry in this ledger must capture:
 | `learn-github-maatify-php-seo` | `https://github.com/Maatify/seo` | `8dd9da37` | Multi-dimensional audit evidence | 2026-12-25T08:36:24.406Z |
 | `learn-github-bee-san-ciphey` | `https://github.com/bee-san/Ciphey` | `a949fd42` | Multi-dimensional audit evidence | 2026-12-25T08:37:57.576Z |
 | `learn-github-okteto-okteto` | `https://github.com/okteto/okteto` | `919a4992` | Multi-dimensional audit evidence | 2026-12-25T08:38:18.038Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `a430ab4e` | Multi-dimensional audit evidence | 2026-12-25T09:06:29.281Z |
+| `learn-github-apache-maka` | `https://github.com/apache/maka` | `3a362c9d` | Multi-dimensional audit evidence | 2026-12-25T09:06:49.859Z |
+| `learn-dom-k-621db276` | `project://apache-maka` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/apache-maka-learnings.md` | 2026-12-25T09:07:35.285Z |
+| `learn-dom-h-b4de403f` | `project://apache-maka` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/apache-maka-learnings.md` | 2026-12-25T09:08:25.190Z |
+| `learn-dom-k-05066771` | `project://nucleoidai-nucleoid` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md` | 2026-12-25T09:09:31.658Z |

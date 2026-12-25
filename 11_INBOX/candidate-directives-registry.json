@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-25T08:38:30.921Z",
+  "last_updated": "2026-12-25T09:09:42.777Z",
   "directives": [
     {
       "id": "CD-001",
@@ -187870,11 +187870,11 @@
       "domain_letter": "H"
     },
     {
-      "id": "CD-T6GO",
+      "id": "CD-ROC8",
       "directive_title": "index): skip password-protected PDFs and unsupported security handlers",
       "source_repo": "zvec-ai-zvec-grep-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-T6GO-index-skip-password-protected-pdfs-and-unsupported-security-handlers.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-ROC8-index-skip-password-protected-pdfs-and-unsupported-security-handlers.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-25",
@@ -189350,6 +189350,70 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-25",
       "domain_letter": "I"
+    },
+    {
+      "id": "CD-RGOJ",
+      "directive_title": "Strict Promise-Tail Queue Serialization for Concurrency Race Invariants",
+      "source_repo": "nucleoidai-nucleoid-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-RGOJ-strict-promise-tail-queue-serialization-for-concurrency-race-invariants.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-25",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-RGOL",
+      "directive_title": "Static Prototype Class Naming for V8/V8-Derived Stack Trace Integrity",
+      "source_repo": "nucleoidai-nucleoid-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-RGOL-static-prototype-class-naming-for-v8-v8-derived-stack-trace-integrity.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-25",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-Q12O",
+      "directive_title": "Heap Allocation of Deep Async State Machines via Non-Inlined Constructor Wrappers",
+      "source_repo": "apache-maka-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-Q12O-heap-allocation-of-deep-async-state-machines-via-non-inlined-constructor-wrapper.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-25",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-Q12P",
+      "directive_title": "Transactional Pre-Mutation Persistence of Sandbox Isolation Mounts",
+      "source_repo": "apache-maka-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-Q12P-transactional-pre-mutation-persistence-of-sandbox-isolation-mounts.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-25",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-RGOK",
+      "directive_title": "Multi-Argument Trie-Structured Instance-Bound Memoization",
+      "source_repo": "nucleoidai-nucleoid-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-RGOK-multi-argument-trie-structured-instance-bound-memoization.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-25",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-DDF437",
+      "directive_title": "index): skip password-protected PDFs and unsupported security handlers",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zvec-ai-zvec-grep",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-DDF437-index-skip-password-protected-pdfs-and-u.md",
+      "staged_date": "2026-12-25"
     }
   ]
 }

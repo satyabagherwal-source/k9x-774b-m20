@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "6f6502ce",
+    "sourceVersion": "a430ab4e",
     "license": "Apache-2.0",
-    "contentHash": "745fc3305d1290106fc30df11bfbe69d0b6310cf2bac74d52ae4ef6b0866cbfa",
-    "lastHarvestedAt": "2026-12-24T23:43:07.316Z",
+    "contentHash": "83c0bf6205aa8629cec057b85adfb0c5a7b281419aaeb333abd361a37fc11e1c",
+    "lastHarvestedAt": "2026-12-25T09:06:29.281Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -13163,10 +13163,10 @@
     "repository": "apache/maka",
     "platform": "github",
     "sourceUrl": "https://github.com/apache/maka",
-    "sourceVersion": "40e3fa24",
+    "sourceVersion": "3a362c9d",
     "license": "Apache-2.0",
-    "contentHash": "9fb1f3b50990d2b35aa546e1b0a7d314c04da39686b6676303b08199ad210410",
-    "lastHarvestedAt": "2026-12-22T23:09:07.720Z",
+    "contentHash": "f40a99f96ce9884a06d9a07dd1b9c7be38a6f9cff38a8ccda2ae3d725c2c3450",
+    "lastHarvestedAt": "2026-12-25T09:06:49.859Z",
     "learningId": "learn-github-apache-maka"
   },
   "hf-lakonik-pi-h3": {

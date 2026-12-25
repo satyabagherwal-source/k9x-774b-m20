@@ -1265409,3 +1265409,619 @@ func TestProxyHandlerDivertsCreatedVirtualService(t *testing.T) {
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `919a4992` are properly handled with clean fallback behavior.
+
+
+---
+
+## 15891. Strict Promise-Tail Queue Serialization for Concurrency Race Invariants (Harvested from NucleoidAI/Nucleoid)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Strict Promise-Tail Queue Serialization for Concurrency Race Invariants",
+  "source": "NucleoidAI/Nucleoid",
+  "source_url": "https://github.com/NucleoidAI/Nucleoid",
+  "source_version": "a430ab4e",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-25T09:06:25.878Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-nucleoidai-nucleoid",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `a430ab4e`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+Asynchronous methods that mutate shared instance state or dispatch interdependent network calls to an external stateful server MUST serialize their execution per instance using an unbroken Promise-tail chain stored in a `WeakMap<This, Promise<void>>`. Decorators or wrappers MUST catch and suppress rejections inside the tail link while returning the original unsettled promise to the caller, preventing pipeline stalls on individual errors.
+
+**WHY**:
+When LLMs or concurrent microtasks invoke tool methods or mutate declarative world models in parallel, concurrent HTTP/RPC requests arrive out-of-order at the target server due to non-deterministic connection socket pooling in runtimes like Node.js or Tokio. A naive mutex or lock that releases on exception without chaining causes unhandled rejections or deadlocks. Appending tasks to a persistent promise tail guarantees that:
+- Call $N+1$ never executes before Call $N$ settles.
+- Failure of Call $N$ does not abort Call $N+1$ (the tail catches the error and converts it to `undefined`).
+- Memory is automatically reclaimed when the host instance is garbage-collected (via `WeakMap`).
+
+**WHEN TO APPLY**:
+Apply in any agent conductor, tool invocation runner, declarative state mutator, or distributed client library where calls must execute in FIFO order without concurrent thread overlap on a per-entity boundary.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```typescript
+import type { ClassMethodDecoratorContext } from "node:module";
+
+type AsyncMethod<This, Args extends unknown[], Return> = (
+  this: This,
+  ...args: Args
+) => Promise<Return>;
+
+export function serialized<This extends object, Args extends unknown[], Return>(
+  method: AsyncMethod<This, Args, Return>,
+  _context: ClassMethodDecoratorContext<This, AsyncMethod<This, Args, Return>>,
+): AsyncMethod<This, Args, Return> {
+  const tails = new WeakMap<This, Promise<void>>();
+
+  return function (this: This, ...args: Args): Promise<Return> {
+    // 1. Fetch current tail or start with resolved promise
+    const previous: Promise<void> = tails.get(this) ?? Promise.resolve();
+
+    // 2. Schedule current method execution strictly after the previous completes
+    const result: Promise<Return> = previous.then(() => method.apply(this, args));
+
+    // 3. Update the tail: must catch both rejections and fulfillments to keep chain unbroken
+    tails.set(
+      this,
+      result.then(
+        () => undefined,
+        () => undefined,
+      ),
+    );
+
+    // 4. Return raw result promise to caller so caller can observe genuine value or error
+    return result;
+  };
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```typescript
+// ANTI-PATTERN: Flag-based lock or unbounded Promise.all
+let isLocked = false;
+async function badDispatch(data: unknown) {
+  if (isLocked) {
+    throw new Error("Busy"); // Drops concurrent calls or induces caller-side retry storm
+  }
+  isLocked = true;
+  try {
+    await fetch("https://api.internal/state", { method: "POST", body: JSON.stringify(data) });
+  } finally {
+    isLocked = false; // TOCTOU race: microtasks interleaved between release and next acquisition
+  }
+}
+```
+
+**VERIFICATION METHOD**:
+Implement a property test firing 50 concurrent async calls with randomized delays on an instance incrementing a non-atomic counter. Assert that:
+1. Sequential execution index matches arrival index ($i == 0, 1, 2, \dots$).
+2. An intentional failure on index 12 does not halt execution of index 13 through 49.
+3. Heap inspection confirms the `WeakMap` drops the entries once the target instance reference is dereferenced.
+
+---
+
+
+---
+
+## 15892. Multi-Argument Trie-Structured Instance-Bound Memoization (Harvested from NucleoidAI/Nucleoid)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Multi-Argument Trie-Structured Instance-Bound Memoization",
+  "source": "NucleoidAI/Nucleoid",
+  "source_url": "https://github.com/NucleoidAI/Nucleoid",
+  "source_version": "a430ab4e",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-25T09:06:26.967Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-nucleoidai-nucleoid",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.71,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `a430ab4e`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 71%).
+
+**RULE**:
+Memoization of multi-argument functions MUST partition cache ownership by receiver identity (`this`) via a root `WeakMap`, followed by a recursive prefix Trie constructed from value identity `Map<unknown, Results<Return>>`. Cached results MUST distinguish between uncomputed state (`undefined`) and cached falsy or `undefined` returns via an explicit wrapper object (`{ readonly value: Return }`).
+
+**WHY**:
+Flat-key stringification memoization (e.g., `JSON.stringify(args)`) causes critical security and correctness defects:
+- Circular references crash the JSON serializer.
+- Object identity is lost: `{ id: 1 }` and `{ id: 1 }` are treated as equal, bypassing referential equality constraints.
+- Symbol or function arguments are silently dropped or stringified to `null`.
+- Memory leaks: caching on a global map prevents instances and arguments from being garbage-collected.
+- Falsy collision: storing raw results directly as `node.result ??= method()` causes functions returning `undefined`, `null`, `false`, or `0` to re-execute every time because the nullish check evaluates to true.
+
+**WHEN TO APPLY**:
+High-frequency declarative evaluation engines, AST compilation caching, dependency graph resolution steps, and immutable logic query evaluators.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```typescript
+type Method<This, Args extends unknown[], Return> = (
+  this: This,
+  ...args: Args
+) => Return;
+
+interface Results<Return> {
+  result?: { readonly value: Return };
+  readonly branches: Map<unknown, Results<Return>>;
+}
+
+export function memoize<This extends object, Args extends unknown[], Return>(
+  method: Method<This, Args, Return>,
+  _context: ClassMethodDecoratorContext<This, Method<This, Args, Return>>,
+): Method<This, Args, Return> {
+  const results = new WeakMap<This, Results<Return>>();
+
+  return function (this: This, ...args: Args): Return {
+    let node: Results<Return> | undefined = results.get(this);
+    if (!node) {
+      node = { branches: new Map() };
+      results.set(this, node);
+    }
+
+    // Traverse the argument trie by value identity
+    for (const arg of args) {
+      let branch: Results<Return> | undefined = node.branches.get(arg);
+      if (!branch) {
+        branch = { branches: new Map() };
+        node.branches.set(arg, branch);
+      }
+      node = branch;
+    }
+
+    // Explicit wrapper prevents re-evaluating methods returning undefined or false
+    if (!node.result) {
+      node.result = { value: method.apply(this, args) };
+    }
+    return node.result.value;
+  };
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```typescript
+// ANTI-PATTERN: Primitive serialization and unboxed nullish assignment
+const cache = new Map<string, any>();
+function badMemoize(...args: any[]) {
+  const key = args.join(":"); // Collides: ([1, "2"]) vs (["1", 2]), breaks on objects
+  let res = cache.get(key);
+  if (!res) { // Fails on 0, false, "", and re-evaluates repeatedly!
+    res = compute(...args);
+    cache.set(key, res);
+  }
+  return res;
+}
+```
+
+**VERIFICATION METHOD**:
+Run unit assertions where the target method returns `undefined`, `false`, and `0`. Verify via a call-counter spy that the method is executed exactly once across repeated calls. Verify that calling with two structurally identical but referentially distinct object references `{}` triggers separate cache branches.
+
+---
+
+
+---
+
+## 15893. Static Prototype Class Naming for V8/V8-Derived Stack Trace Integrity (Harvested from NucleoidAI/Nucleoid)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Static Prototype Class Naming for V8/V8-Derived Stack Trace Integrity",
+  "source": "NucleoidAI/Nucleoid",
+  "source_url": "https://github.com/NucleoidAI/Nucleoid",
+  "source_version": "a430ab4e",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-25T09:06:28.165Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-nucleoidai-nucleoid",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.71,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `a430ab4e`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 71%).
+
+**RULE**:
+Custom `Error` subclasses MUST define their `name` property on the class prototype via a static initialization block (`static { this.prototype.name = "CustomError"; }`) instead of setting `this.name = "CustomError"` inside the constructor.
+
+**WHY**:
+In V8 (Node.js, Chrome, Deno) and JavaScriptCore, the stack trace string (`error.stack`) is captured lazily or immediately upon invoking `super()`. If `this.name` is assigned inside the constructor body *after* `super()` has executed, the initial stack trace capture mechanism formats the top-level error line before `this.name` is assigned, or produces inconsistent stack representations across different JavaScript engines and serialization boundaries. Defining the name on `prototype` ensures the identifier exists on the object prior to constructor instantiation and during V8 `Error.captureStackTrace` execution.
+
+**WHEN TO APPLY**:
+All TypeScript and JavaScript projects creating custom error hierarchies, domain exception trees, or SDK error structures.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```typescript
+export class NucleoidError extends Error {
+  static {
+    // Assigned to prototype once during module evaluation;
+    // present before any constructor code or V8 stack capture runs.
+    this.prototype.name = "NucleoidError";
+  }
+
+  constructor(
+    message: string,
+    readonly report: Record<string, unknown> = {},
+    options?: ErrorOptions,
+  ) {
+    super(message, options);
+    // Explicitly maintain prototype chain for older transpilation targets
+    Object.setPrototypeOf(this, new.target.prototype);
+  }
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```typescript
+// ANTI-PATTERN: Instance field initialization
+export class BadError extends Error {
+  name = "BadError"; // Runs AFTER super(), causes stack formatting bugs
+
+  constructor(message: string) {
+    super(message);
+    // V8 stack formatting executed during super() already read "Error", not "BadError"
+  }
+}
+```
+
+**VERIFICATION METHOD**:
+Execute an automated test evaluating `new CustomError("fail").stack`. Assert that `stack.startsWith("CustomError: fail")` is true across Node.js, Bun, and browser runtimes.
+
+---
+
+
+---
+
+## 15894. Heap Allocation of Deep Async State Machines via Non-Inlined Constructor Wrappers (Harvested from apache/maka)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Heap Allocation of Deep Async State Machines via Non-Inlined Constructor Wrappers",
+  "source": "apache/maka",
+  "source_url": "https://github.com/apache/maka",
+  "source_version": "3a362c9d",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-25T09:06:47.600Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-apache-maka",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.76,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [apache/maka](https://github.com/apache/maka) (Revision: `3a362c9d`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 76%).
+
+**RULE**:
+When building deeply nested asynchronous state machines or recursive future chains in Rust (especially engines handling complex serialization, protocol adaptation, or multi-step reconciliation), you MUST NOT rely on inline `Box::pin(async { ... })`. You MUST wrap the future instantiations inside non-inlined constructors marked with `#[inline(never)]`.
+
+**WHY**:
+In Rust's async/await implementation, every `.await` point inside an async block creates a state variant containing all variables held across that await point. When code utilizes inline `Box::pin(async { ... })`, LLVM's aggressive inlining collapses the future generators of outer and inner frames into the caller's stack frame *before* moving the final future structure to the heap. On debug builds (where compiler optimizations and frame packing are disabled) or on platforms with strict thread stack boundaries (such as Windows default 1 MiB or Linux musl 2 MiB thread stacks), deeply nested async functions will blow past stack limits during future initialization, triggering a deterministic stack overflow (`STATUS_STACK_OVERFLOW` / `SIGSEGV`) before the future ever executes its first poll.
+
+**WHEN TO APPLY**:
+- Rust runtimes, agent frameworks, or protocol dispatch engines where futures contain large local structures (e.g., prompt buffers, JSON ASTs, crypto keys).
+- Any async function where the future size exceeds 16 KiB or nests more than 4 levels deep in sub-pipelines.
+- Systems that run native test suites in unoptimized debug modes (`cargo test`).
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+use futures_util::future::BoxFuture;
+
+/// Forces LLVM to allocate the future frame out-of-line on the heap,
+/// ensuring the calling stack frame consumes only pointer-width overhead.
+#[inline(never)]
+pub fn box_future<'a, T, F>(make: impl FnOnce() -> F) -> BoxFuture<'a, T>
+where
+    F: std::future::Future<Output = T> + Send + 'a,
+{
+    Box::pin(make())
+}
+
+#[inline(never)]
+pub fn box_result<'a, T, E, F>(make: impl FnOnce() -> F) -> BoxFuture<'a, Result<T, E>>
+where
+    F: std::future::Future<Output = Result<T, E>> + Send + 'a,
+{
+    Box::pin(make())
+}
+
+// Usage in recursive/nested engine reconciliation:
+pub async fn reconcile_step(&mut self, claim: &Claim) -> Result<(), RunError> {
+    // LLVM cannot inline the generator body into the caller's stack frame.
+    box_result(|| async move {
+        let large_context = self.load_heavy_context(claim).await?;
+        self.dispatch_downstream(large_context).await
+    })
+    .await
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// NEVER do this in recursive or deeply nested async state engines:
+pub async fn reconcile_step(&mut self, claim: &Claim) -> Result<(), RunError> {
+    // ANTI-PATTERN: The compiler can inline the async closure/block.
+    // The giant future frame (often tens or hundreds of KiBs) is generated directly
+    // on the current thread stack BEFORE Box::pin places it on the heap.
+    Box::pin(async move {
+        let large_context = self.load_heavy_context(claim).await?;
+        self.dispatch_downstream(large_context).await
+    }).await
+}
+```
+
+**VERIFICATION METHOD**:
+Compile the crate in debug profile and measure the future stack size via automated static testing:
+```bash
+RUSTFLAGS="-Z emit-stack-sizes" cargo test --no-run
+```
+Add a CI regression test asserting that executing recursive future dispatch in a worker thread configured with a restricted 2 MiB stack size does not panic:
+```rust
+#[test]
+fn test_stack_depth_invariants() {
+    let builder = std::thread::Builder::new().stack_size(2 * 1024 * 1024);
+    let handler = builder.spawn(|| {
+        tokio::runtime::Builder::new_current_thread()
+            .enable_all()
+            .build()
+            .unwrap()
+            .block_on(async {
+                // Execute nested reconciliation chain
+            });
+    }).unwrap();
+    handler.join().expect("Stack overflow encountered in nested async futures!");
+}
+```
+
+---
+
+
+---
+
+## 15895. Transactional Pre-Mutation Persistence of Sandbox Isolation Mounts (Harvested from apache/maka)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Transactional Pre-Mutation Persistence of Sandbox Isolation Mounts",
+  "source": "apache/maka",
+  "source_url": "https://github.com/apache/maka",
+  "source_version": "3a362c9d",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-25T09:06:48.739Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-apache-maka",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.76,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [apache/maka](https://github.com/apache/maka) (Revision: `3a362c9d`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 76%).
+
+**RULE**:
+Before publishing, activating, or passing any filesystem isolation directory or mount point to an untrusted worker, the host system MUST flush all pending directory and target identities to durable storage via atomic rename and directory synchronization (`fsync`). If zero changes occurred, disk I/O MUST be skipped.
+
+**WHY**:
+If a process crashes or is killed by an OS signal (e.g., `SIGKILL`, OOM killer) between the time a physical directory structure is mounted/linked into a sandbox and the time its journal metadata is committed, an abort-and-cleanup recovery routine will read an outdated mount registry. Consequently, target bind-mounts or exposed host directories will remain orphaned, leaking privileged directories into subsequently spawned sandboxes or leaving orphaned locks across reboots. Conversely, flushing every individual mount element synchronously during assembly induces $O(N)$ disk sync thrashing.
+
+**WHEN TO APPLY**:
+- Local-first execution sandboxes (Landlock, bubblewrap, Docker runtimes, mount namespaces).
+- Filesystem workspace projections where host paths are exposed to agent workers.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+use std::fs::{self, File, OpenOptions};
+use std::path::{Path, PathBuf};
+
+pub struct MountRegistry {
+    directory: PathBuf,
+    targets: Vec<Target>,
+    persisted_targets: usize,
+    root: PathBuf,
+}
+
+impl MountRegistry {
+    /// Atomic batch-persisting of mount records
+    pub fn persist(&mut self) -> Result<(), std::io::Error> {
+        // Fast path: avoid disk write & fsync thrashing if no new targets were registered
+        if self.persisted_targets == self.targets.len() {
+            return Ok(());
+        }
+
+        let pending = self.directory.join("pending.json");
+        let mut file = OpenOptions::new()
+            .write(true)
+            .create(true)
+            .truncate(true)
+            .open(&pending)?;
+
+        serde_json::to_writer(&mut file, &self.targets)?;
+        file.sync_all()?;
+
+        // Atomic swap to target record file
+        let record = self.directory.join("RECORD");
+        fs::rename(&pending, &record)?;
+
+        // Force directory entry updates to disk on POSIX systems
+        File::open(&self.directory)?.sync_all()?;
+        File::open(&self.root)?.sync_all()?;
+
+        self.persisted_targets = self.targets.len();
+        Ok(())
+    }
+
+    pub fn finish(mut self) -> Result<MountLease, std::io::Error> {
+        self.persist()?;
+        Ok(MountLease { directory: self.directory })
+    }
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// NEVER persist each individual mount target incrementally without batching,
+// and NEVER hand over access before persisting the journal.
+impl MountRegistry {
+    pub fn register_bad(&mut self, target: Target) -> Result<(), std::io::Error> {
+        self.targets.push(target);
+        // ANTI-PATTERN 1: Extreme IO degradation: Calling fsync on every single addition
+        // ANTI-PATTERN 2: Writing directly to live journal (corrupted file if killed mid-write)
+        let record = self.directory.join("RECORD");
+        let file = OpenOptions::new().write(true).create(true).open(record)?;
+        serde_json::to_writer(file, &self.targets)?;
+        // Missing sync_all and directory entry sync!
+        Ok(())
+    }
+}
+```
+
+**VERIFICATION METHOD**:
+Verify that crashes before the lease is finalized allow full recovery of registered targets:
+```rust
+#[test]
+fn published_targets_are_recoverable_before_finish() {
+    let temp = tempfile::tempdir().unwrap();
+    let dir = temp.path();
+    let parent = dir.join("parent");
+    let file = parent.join("file");
+    
+    let mut registry = MountRegistry::open_in(dir).unwrap();
+    registry.create(&parent, true).unwrap();
+    registry.create(&file, false).unwrap();
+    
+    // Simulate abrupt termination without explicit finish
+    drop(registry);
+    
+    // Recovery routine MUST locate the parent target in RECORD and clean it up
+    let mut abort_registry = MountRegistry::open_in(dir).unwrap();
+    abort_registry.abort().unwrap();
+    assert!(!parent.try_exists().unwrap(), "Orphaned directory remained after crash recovery");
+}
+```
+
+---

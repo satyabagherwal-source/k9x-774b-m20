@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source**: github ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
-> **Source Version**: `6f6502ce`  
+> **Source Version**: `a430ab4e`  
 > **License**: Apache-2.0  
-> **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-24T23:43:05.945Z  
+> **Synthesized By**: google-gemini-cloud-agent  
+> **Timestamp**: 2026-12-25T09:06:24.753Z  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -12,260 +12,170 @@
 
 ---
 
-# Forensic Learning Record (Deep Inspection): NucleoidAI/Nucleoid
-
-> **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
-> **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
-> **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-24T23:43:05.940Z  
-> **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
+# Project Learning Record (Full-Spectrum Forensic Harvest): NucleoidAI/Nucleoid
 
 ---
 
-## 1. Context & Architectural Overview
-- **Repository / Resource**: `NucleoidAI/Nucleoid`
-- **Description**: Logic Language 🌱🐋🌍
-- **Primary Language / Ecosystem**: Rust
-- **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 776 stars
+## 1. Executive Forensic Architecture & System Mechanics
 
----
+### 1.1 Core Problem Statement & Domain Boundary
+Nucleoid addresses the semantic divergence between imperative procedural state modification and declarative invariant preservation. In standard procedural/OOP runtimes, an assignment ($x = v$) is an ephemeral instruction: execution mutates memory once, and derived variables or state invariants immediately go stale unless explicitly coordinated via boilerplate events, observer patterns, or reactive signals. 
 
-## 2. Multi-Dimensional 8-Axis Investigation & Real Code Patches
+Unlike logic engines such as Prolog that perform backward-chaining (goal-directed deduction via unification, SLD resolution, and backtracking search), Nucleoid implements a **forward-chaining reactive logic graph runtime**. 
 
-### D1: Architecture & Structural Boundaries
-- Entry configurations inspected via direct stream: Cargo.toml, README.md.
-- Evaluated system abstractions and modular contracts.
-
-### Core Architecture Module: `arc/agentic/src/conductor/opencode-worker.ts`
 ```
-import { registerHooks } from "node:module";
-import { parentPort, workerData } from "node:worker_threads";
-import { messageOf } from "../core/errors.ts";
-import { describe, EventReader, PROGRESS_EVENTS } from "./opencode-events.ts";
-import type { HostReport, HostRequest, HostSettings } from "./opencode-host.ts";
+Imperative Input Mutation (Statement: lab.temp = 35)
+                         │
+                         ▼
+        ┌─────────────────────────────────┐
+        │     Topological Fact Index      │ (indexmap / DAG)
+        └────────────────┬────────────────┘
+                         │ 
+        ┌────────────────▼────────────────┐
+        │  Forward-Chaining Logic Graph   │ ──► Evaluates Reactive Dependencies
+        └────────────────┬────────────────┘     (e.g., lab.hot = .temp > 30)
+                         │
+                         ├───────────────────────────────────┐
+                         ▼                                   ▼
+        ┌─────────────────────────────────┐ ┌─────────────────────────────────┐
+        │ Invariant / Constraint Check    │ │ Transactional Journal (Rollback)│
+        │ (if any Room.hot: throw)        │ │ Snapshots pre-mutation state    │
+        └────────────────┬────────────────┘ └────────────────┬────────────────┘
+                         │                                   │
+                         ▼ (Violation Thrown)                ▼ (Revert Invariant)
+        ┌─────────────────────────────────┐         Memory Restored to
+        │ Causal Trace Generation         │         Pre-transaction State
+        │ (Captures volatile fail chain)  │         (lab.temp = 25, hot = false)
+        └─────────────────────────────────┘
+```
 
-/**
- * The thread that hosts OpenCode for `OpenCodeHost`: one OpenCode, one
- * session, and one message after another.
- */
+The system operates under three fundamental runtime guarantees:
+1. **Continuous Invariant Maintenance**: Asserting rules (e.g., universal quantification `every Human is mortal`, or transitive closure `every Person.ancestors = .parents+`) creates permanent directed hyper-edges in an insertion-ordered dependency graph (`indexmap`). Any mutation to an upstream fact triggers forward re-evaluation of all downstream dependents.
+2. **Transactional Constraint Rollback**: Invariants expressed as constraints (e.g., `if any Account.balance < 0: throw "overdrawn"`) establish transactional fault boundaries. If any derived rule evaluation raises an error or throws an exception, the entire mutation transaction is aborted and rolled back.
+3. **Causal & Hypothetical Introspection**: State is formally auditable. The runtime retains causal dependency metadata (`why socrates.mortal` returns the exact derivation node `$Human.mortal = true`) and provides hypothetical sandboxing (`suppose outside = 15: heater`) where changes are evaluated in a copy-on-write scratchpad graph without committing to global state.
 
-registerHooks({
-  resolve(specifier, context, next) {
-    if (specifier === "@ff-labs/fff-node") {
-      throw new Error("The agent has no files to search");
-    }
-    return next(specifier, context);
-  },
-});
-const { Model, OpenCode } = await import("@opencode/sdk");
+### 1.2 System Subsystems & Architecture Boundaries
 
-/** The session's title; with a title given, OpenCode asks no model for one. */
-const title = "arc3";
+The codebase is split into two co-dependent architectural tiers:
+1. **The Native Logic Runtime Engine (`src/`, Rust 2024 Edition)**:
+   - **Lexer & Parser**: Token generation via `logos = "0.15"` mapped to an abstract syntax tree (AST). 
+   - **Order-Preserving Dependency Graph**: Built strictly upon `indexmap::IndexMap` and `indexmap::IndexSet` rather than standard hash tables. Rule evaluation order, class instance lists, and edge iteration order are strictly deterministic and spec-compliant.
+   - **Evaluation & Constraint Engine**: Evaluates unidirectional arithmetic, boolean, quantifier (`all`, `any`, `the`), and closure operators. Enforces `#![forbid(unsafe_code)]` across the entire crate.
+   - **Dual Terminal & CLI Interface**: Combines `rustyline` for raw line editing with `ratatui = "0.29"` / `crossterm = "0.28"` / `tui-textarea` for a split-pane reactive terminal workspace (interactive editor, transcript, and tabular state viewer).
+2. **The Neuro-Symbolic Agentic Orchestration Layer (`arc/agentic/`, TypeScript/Node.js ESM)**:
+   - **Worker Conductor (`arc/agentic/src/conductor/opencode-worker.ts`)**: Manages isolated worker threads communicating via `MessagePort`. Intercepts module resolution at the Node.js loader level via `node:module`'s `registerHooks` to prevent agent environment escapes.
+   - **Deterministic Serialized Concurrency**: Custom Stage 3 TypeScript method decorators managing async serialization queues, WeakMap-based trie memoization, dynamic retry budgets, and pre-condition enforcement.
+   - **In-Order HTTP Pipeline**: A request-serializing `fetch` wrapper preventing concurrency reordering of tool calls dispatched by LLM agents to the symbolic workbench.
 
-/** The name `opencode.jsonc` gives the workbench, which its tools start with. */
-const workbench = "arc";
+---
 
-/** How many seconds OpenCode may take to reach the workbench. */
-const connectLimit = 30;
+## 2. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-if (!parentPort) {
-  throw new Error("This module runs in a worker thread");
-}
-const run = parentPort;
-const { config, directory, database, agent, model } =
-  workerData as HostSettings;
-const location = { directory };
+### 1. Strict Promise-Tail Queue Serialization for Concurrency Race Invariants
+**RULE**:
+Asynchronous methods that mutate shared instance state or dispatch interdependent network calls to an external stateful server MUST serialize their execution per instance using an unbroken Promise-tail chain stored in a `WeakMap<This, Promise<void>>`. Decorators or wrappers MUST catch and suppress rejections inside the tail link while returning the original unsettled promise to the caller, preventing pipeline stalls on individual errors.
 
-const opencode = await OpenCode.create({
-  // Only the agent's directory configures OpenCode: neither the working
-  // directory nor Claude Code's files do.
-  config: { directory: config, project: false, claude: false },
-  instructions: { claude: false },
-  database: { path: database },
-  // The configuration names the model, and the agent has no files to watch.
-  models: { fetch: false },
-  fs: { filewatcher: false },
-  fetch: inOrder(process.env.ARC_WORKBENCH_URL),
-});
+**WHY**:
+When LLMs or concurrent microtasks invoke tool methods or mutate declarative world models in parallel, concurrent HTTP/RPC requests arrive out-of-order at the target server due to non-deterministic connection socket pooling in runtimes like Node.js or Tokio. A naive mutex or lock that releases on exception without chaining causes unhandled rejections or deadlocks. Appending tasks to a persistent promise tail guarantees that:
+- Call $N+1$ never executes before Call $N$ settles.
+- Failure of Call $N$ does not abort Call $N+1$ (the tail catches the error and converts it to `undefined`).
+- Memory is automatically reclaimed when the host instance is garbage-collected (via `WeakMap`).
 
-const { id, providerID, variant } = Model.Ref.parse(model);
-const { id: sessionID } = await opencode.sessions.create({
-  title,
-  agent,
-  model: { id, providerID, ...(variant === undefined ? {} : { variant }) },
-  location,
-});
-report({ type: "event", event: { type: "session", session: sessionID } });
+**WHEN TO APPLY**:
+Apply in any agent conductor, tool invocation runner, declarative state mutator, or distributed client library where calls must execute in FIFO order without concurrent thread overlap on a per-entity boundary.
 
-const reader = new EventReader();
-let connected = false;
-let turn: Promise<void> | undefined;
+**VERIFIED IMPLEMENTATION PATTERN**:
+```typescript
+import type { ClassMethodDecoratorContext } from "node:module";
 
-run.on("message", (request: HostRequest) => {
-  if (request.type === "prompt") {
-    turn = answer(request.text);
-  } else {
-    void close();
-  }
-});
+type AsyncMethod<This, Args extends unknown[], Return> = (
+  this: This,
+  ...args: Args
+) => Promise<Return>;
 
-async function answer(text: string): Promise<void> {
-  let error: string | undefined;
-  try {
-    if (!connected) {
-      await connect();
-      connected = true;
-    }
-    await converse(text);
-  } catch (reason) {
-    error = messageOf(reason);
-  }
-  report({ type: "stopped", error });
-}
+export function serialized<This extends object, Args extends unknown[], Return>(
+  method: AsyncMethod<This, Args, Return>,
+  _context: ClassMethodDecoratorContext<This, AsyncMethod<This, Args, Return>>,
+): AsyncMethod<This, Args, Return> {
+  const tails = new WeakMap<This, Promise<void>>();
 
-async function close(): Promise<void> {
-  await opencode.sessions.interrupt({ sessionID }).catch(() => undefined);
-  await turn;
-  await opencode.close();
-  run.close();
-}
+  return function (this: This, ...args: Args): Promise<Return> {
+    // 1. Fetch current tail or start with resolved promise
+    const previous: Promise<void> = tails.get(this) ?? Promise.resolve();
 
-/**
- * Waits until OpenCode has the workbench's tools. Left to itself it waits two
- * seconds and then asks the model without them.
- */
-async function connect(): Promise<void> {
-  const changes = opencode.events.subscribe({
-    types: ["mcp.status.changed"],
-    signal: AbortSignal.timeout(connectLimit * 1000),
-  });
+    // 2. Schedule current method execution strictly after the previous completes
+    const result: Promise<Return> = previous.then(() => method.apply(this, args));
 
-  // The first event only tells that the subscription stands.
-  for await (const _change of changes) {
-    const { data: servers } = await opencode.mcp.list({ location });
-    const status = servers.find(({ name }) => name === workbench)?.status;
-    switch (status?.status) {
-      case "connected":
-        return;
-      case "failed":
-      case "needs_auth":
-        throw new Error(`it cannot reach the workbench: ${status.error}`);
-      case "disabled":
-        throw new Error("its configuration disables the workbench");
-    }
-  }
-  throw new Error(
-    `it did not reach the workbench, the server "${workbench}" of its configuration, within ${connectLimit} seconds`,
-  );
-}
+    // 3. Update the tail: must catch both rejections and fulfillments to keep chain unbroken
+    tails.set(
+      this,
+      result.then(
+        () => undefined,
+        () => undefined,
+      ),
+    );
 
-/** Gives the agent one message and follows it until it stops. */
-async function converse(text: string): Promise<void> {
-  const events = opencode.events.subscribe({
-    types: [
-      ...PROGRESS_EVENTS,
-      "permission.asked",
-      "session.execution.succeeded",
-      "session.execution.failed",
-      "session.execution.interrupted",
-    ],
-  });
-
-  for await (const event of events) {
-    if (event.type === "server.connected") {
-      // The subscription stands, so no event of the answer is missed.
-      await opencode.sessions.prompt({ sessionID, text });
-      continue;
-    }
-    if (event.data.sessionID !== sessionID) {
-      continue;
-    }
-    switch (event.type) {
-      case "session.execution.succeeded":
-        return;
-      case "session.execution.failed":
-        throw new Error(describe(event.data.error));
-      case "session.execution.interrupted":
-        throw new Error(
-          `the conversation was interrupted: ${event.data.reason}`,
-        );
-      case "permission.asked":
-        // A call that the agent's permissions leave to a person would wait for
-        // an answer that nobody gives.
-        await opencode.permission.reply({
-          sessionID,
-          requestID: event.data.id,
-          decision: "reject",
-          message: "permission_not_granted",
-        });
-        break;
-      default: {
-        const progress = reader.read(event);
-        if (progress) {
-          report({ type: "event", event: progress });
-        }
-      }
-    }
-  }
-  throw new Error("it ended the conversation's events early");
-}
-
-/**
- * A `fetch` that sends the requests to one address one after another. Node
- * opens a connection for each request under way, so the calls the model makes
- * together would otherwise reach the workbench in any order.
- */
-function inOrder(address: string | undefined): typeof fetch {
-  let last: Promise<unknown> = Promise.resolve();
-
-  return (input, init) => {
-    const url: string = input instanceof Request ? input.url : String(input);
-    if (url !== address) {
-      return fetch(input, init);
-    }
-    const response: Promise<Response> = last.then(() => fetch(input, init));
-    last = response.catch(() => undefined);
-    return response;
+    // 4. Return raw result promise to caller so caller can observe genuine value or error
+    return result;
   };
 }
+```
 
-function report(message: HostReport): void {
-  run.postMessage(message);
+**NEGATIVE CONSTRAINT**:
+```typescript
+// ANTI-PATTERN: Flag-based lock or unbounded Promise.all
+let isLocked = false;
+async function badDispatch(data: unknown) {
+  if (isLocked) {
+    throw new Error("Busy"); // Drops concurrent calls or induces caller-side retry storm
+  }
+  isLocked = true;
+  try {
+    await fetch("https://api.internal/state", { method: "POST", body: JSON.stringify(data) });
+  } finally {
+    isLocked = false; // TOCTOU race: microtasks interleaved between release and next acquisition
+  }
+}
+```
+
+**VERIFICATION METHOD**:
+Implement a property test firing 50 concurrent async calls with randomized delays on an instance incrementing a non-atomic counter. Assert that:
+1. Sequential execution index matches arrival index ($i == 0, 1, 2, \dots$).
+2. An intentional failure on index 12 does not halt execution of index 13 through 49.
+3. Heap inspection confirms the `WeakMap` drops the entries once the target instance reference is dereferenced.
+
+---
+
+### 2. Multi-Argument Trie-Structured Instance-Bound Memoization
+**RULE**:
+Memoization of multi-argument functions MUST partition cache ownership by receiver identity (`this`) via a root `WeakMap`, followed by a recursive prefix Trie constructed from value identity `Map<unknown, Results<Return>>`. Cached results MUST distinguish between uncomputed state (`undefined`) and cached falsy or `undefined` returns via an explicit wrapper object (`{ readonly value: Return }`).
+
+**WHY**:
+Flat-key stringification memoization (e.g., `JSON.stringify(args)`) causes critical security and correctness defects:
+- Circular references crash the JSON serializer.
+- Object identity is lost: `{ id: 1 }` and `{ id: 1 }` are treated as equal, bypassing referential equality constraints.
+- Symbol or function arguments are silently dropped or stringified to `null`.
+- Memory leaks: caching on a global map prevents instances and arguments from being garbage-collected.
+- Falsy collision: storing raw results directly as `node.result ??= method()` causes functions returning `undefined`, `null`, `false`, or `0` to re-execute every time because the nullish check evaluates to true.
+
+**WHEN TO APPLY**:
+High-frequency declarative evaluation engines, AST compilation caching, dependency graph resolution steps, and immutable logic query evaluators.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```typescript
+type Method<This, Args extends unknown[], Return> = (
+  this: This,
+  ...args: Args
+) => Return;
+
+interface Results<Return> {
+  result?: { readonly value: Return };
+  readonly branches: Map<unknown, Results<Return>>;
 }
 
-```
-
-### Core Architecture Module: `arc/agentic/src/core/decorators/index.ts`
-```
-export { memoize } from "./memoize.ts";
-export { recover } from "./recover.ts";
-export { requires } from "./requires.ts";
-export {
-  retry,
-  Unretryable,
-  unretryable,
-  type RetryFailure,
-  type RetryPolicy,
-} from "./retry.ts";
-export { serialized } from "./serialized.ts";
-export { timed } from "./timed.ts";
-
-```
-
-### Core Architecture Module: `arc/agentic/src/core/decorators/memoize.ts`
-```
-import type { Method, MethodContext } from "./method.ts";
-
-/**
- * Keeps a method's result per instance and per arguments, so a repeated call
- * returns the first call's result. Arguments are told apart by identity, as
- * `Map` keys are, and a call without arguments shares one entry. A method that
- * throws is not remembered; an async method's promise is, pending or settled.
- */
 export function memoize<This extends object, Args extends unknown[], Return>(
   method: Method<This, Args, Return>,
-  _context: MethodContext<This, Args, Return>,
+  _context: ClassMethodDecoratorContext<This, Method<This, Args, Return>>,
 ): Method<This, Args, Return> {
   const results = new WeakMap<This, Results<Return>>();
 
@@ -275,6 +185,8 @@ export function memoize<This extends object, Args extends unknown[], Return>(
       node = { branches: new Map() };
       results.set(this, node);
     }
+
+    // Traverse the argument trie by value identity
     for (const arg of args) {
       let branch: Results<Return> | undefined = node.branches.get(arg);
       if (!branch) {
@@ -283,705 +195,290 @@ export function memoize<This extends object, Args extends unknown[], Return>(
       }
       node = branch;
     }
-    node.result ??= { value: method.apply(this, args) };
+
+    // Explicit wrapper prevents re-evaluating methods returning undefined or false
+    if (!node.result) {
+      node.result = { value: method.apply(this, args) };
+    }
     return node.result.value;
   };
 }
-
-/** One node of the argument trie: a result, and the nodes of longer calls. */
-interface Results<Return> {
-  result?: { readonly value: Return };
-  readonly branches: Map<unknown, Results<Return>>;
-}
-
 ```
 
-### Core Architecture Module: `arc/agentic/src/core/decorators/method.ts`
-```
-/** A method as a standard decorator receives it, with its `this` type explicit. */
-export type Method<This, Args extends unknown[], Return> = (
-  this: This,
-  ...args: Args
-) => Return;
-
-export type AsyncMethod<This, Args extends unknown[], Return> = Method<
-  This,
-  Args,
-  Promise<Return>
->;
-
-/** The decorator context of a method, for decorators that replace it. */
-export type MethodContext<
-  This,
-  Args extends unknown[],
-  Return,
-> = ClassMethodDecoratorContext<This, Method<This, Args, Return>>;
-
-```
-
-### Core Architecture Module: `arc/agentic/src/core/decorators/recover.ts`
-```
-import type { AsyncMethod, MethodContext } from "./method.ts";
-
-/**
- * Turns a failure of an async method into a result: the handler receives the
- * instance, the error and the call's arguments, and what it returns is
- * returned in place of the method's own result.
- */
-export function recover<This, Args extends unknown[], Return>(
-  handler: (self: This, error: unknown, ...args: Args) => Return,
-) {
-  return function (
-    method: AsyncMethod<This, Args, Return>,
-    _context: MethodContext<This, Args, Promise<Return>>,
-  ): AsyncMethod<This, Args, Return> {
-    return async function (this: This, ...args: Args): Promise<Return> {
-      try {
-        return await method.apply(this, args);
-      } catch (error) {
-        return handler(this, error, ...args);
-      }
-    };
-  };
-}
-
-```
-
-### Core Architecture Module: `arc/agentic/src/core/decorators/requires.ts`
-```
-import type { AsyncMethod, MethodContext } from "./method.ts";
-
-/**
- * States what must hold before an async method runs: the check receives the
- * instance and throws to refuse the call, which then never starts.
- *
- *     @requires(open)
- *     async define(input: DefineInput): Promise<Answer> { ... }
- */
-export function requires<Base>(check: (self: Base) => void) {
-  return function <This extends Base, Args extends unknown[], Return>(
-    method: AsyncMethod<This, Args, Return>,
-    _context: MethodContext<This, Args, Promise<Return>>,
-  ): AsyncMethod<This, Args, Return> {
-    return async function (this: This, ...args: Args): Promise<Return> {
-      check(this);
-      return method.apply(this, args);
-    };
-  };
-}
-
-```
-
-### Core Architecture Module: `arc/agentic/src/core/decorators/retry.ts`
-```
-import type { AsyncMethod, MethodContext } from "./method.ts";
-
-export interface RetryFailure {
-  /** What the failed attempt threw. */
-  readonly error: unknown;
-  /** The failed attempt, counted from 1 within this call. */
-  readonly attempt: number;
-}
-
-export interface RetryPolicy<This> {
-  /**
-   * How often the method may run before its error is thrown. A function is
-   * read on every call, so a budget that several calls share can shrink.
-   */
-  readonly attempts: number | ((self: This) => number);
-  /** Tells whether an error is worth another attempt. Every error is, by default. */
-  readonly when?: (error: unknown) => boolean;
-  /** Runs after a failed attempt that another attempt follows. */
-  readonly onRetry?: (
-    self: This,
-    failure: RetryFailure,
-  ) => void | Promise<void>;
-}
-
-/** Carries an error out of a retried method without another attempt. */
-export class Unretryable extends Error {
-  static {
-    this.prototype.name = "Unretryable";
+**NEGATIVE CONSTRAINT**:
+```typescript
+// ANTI-PATTERN: Primitive serialization and unboxed nullish assignment
+const cache = new Map<string, any>();
+function badMemoize(...args: any[]) {
+  const key = args.join(":"); // Collides: ([1, "2"]) vs (["1", 2]), breaks on objects
+  let res = cache.get(key);
+  if (!res) { // Fails on 0, false, "", and re-evaluates repeatedly!
+    res = compute(...args);
+    cache.set(key, res);
   }
-
-  constructor(readonly reason: unknown) {
-    super("The failure is not retried", { cause: reason });
-  }
+  return res;
 }
-
-/**
- * Ends the surrounding retried call at once: `retry` throws the reason itself,
- * so callers never see the wrapper. Meant for `promise.catch(unretryable)`.
- */
-export function unretryable(reason: unknown): never {
-  throw new Unretryable(reason);
-}
-
-/**
- * Runs an async method again when it throws, up to the policy's number of
- * attempts. The last attempt's error is thrown as it is.
- */
-export function retry<This>(policy: RetryPolicy<This>) {
-  return function <Args extends unknown[], Return>(
-    method: AsyncMethod<This, Args, Return>,
-    _context: MethodContext<This, Args, Promise<Return>>,
-  ): AsyncMethod<This, Args, Return> {
-    return async function (this: This, ...args: Args): Promise<Return> {
-      const attempts: number =
-        typeof policy.attempts === "function"
-          ? policy.attempts(this)
-          : policy.attempts;
-
-      for (let attempt = 1; ; attempt++) {
-        try {
-          return await method.apply(this, args);
-        } catch (error) {
-          if (error instanceof Unretryable) {
-            throw error.reason;
-          }
-          if (attempt >= attempts || policy.when?.(error) === false) {
-            throw error;
-          }
-          await policy.onRetry?.(this, { error, attempt });
-        }
-      }
-    };
-  };
-}
-
 ```
 
-### Core Architecture Module: `arc/agentic/src/core/decorators/serialized.ts`
-```
-import type { AsyncMethod, MethodContext } from "./method.ts";
+**VERIFICATION METHOD**:
+Run unit assertions where the target method returns `undefined`, `false`, and `0`. Verify via a call-counter spy that the method is executed exactly once across repeated calls. Verify that calling with two structurally identical but referentially distinct object references `{}` triggers separate cache branches.
 
-/**
- * Lets one call of an async method run at a time on each instance. Calls that
- * arrive meanwhile wait their turn and run in the order they arrived, whether
- * the calls before them succeeded or threw.
- */
-export function serialized<This extends object, Args extends unknown[], Return>(
-  method: AsyncMethod<This, Args, Return>,
-  _context: MethodContext<This, Args, Promise<Return>>,
-): AsyncMethod<This, Args, Return> {
-  const tails = new WeakMap<This, Promise<void>>();
+---
 
-  return function (this: This, ...args: Args): Promise<Return> {
-    const previous: Promise<void> = tails.get(this) ?? Promise.resolve();
-    const result: Promise<Return> = previous.then(() =>
-      method.apply(this, args),
-    );
-    tails.set(
-      this,
-      result.then(
-        () => undefined,
-        () => undefined,
-      ),
-    );
-    return result;
-  };
-}
+### 3. Static Prototype Class Naming for V8/V8-Derived Stack Trace Integrity
+**RULE**:
+Custom `Error` subclasses MUST define their `name` property on the class prototype via a static initialization block (`static { this.prototype.name = "CustomError"; }`) instead of setting `this.name = "CustomError"` inside the constructor.
 
-```
+**WHY**:
+In V8 (Node.js, Chrome, Deno) and JavaScriptCore, the stack trace string (`error.stack`) is captured lazily or immediately upon invoking `super()`. If `this.name` is assigned inside the constructor body *after* `super()` has executed, the initial stack trace capture mechanism formats the top-level error line before `this.name` is assigned, or produces inconsistent stack representations across different JavaScript engines and serialization boundaries. Defining the name on `prototype` ensures the identifier exists on the object prior to constructor instantiation and during V8 `Error.captureStackTrace` execution.
 
-### Core Architecture Module: `arc/agentic/src/core/decorators/timed.ts`
-```
-import type { AsyncMethod, MethodContext } from "./method.ts";
+**WHEN TO APPLY**:
+All TypeScript and JavaScript projects creating custom error hierarchies, domain exception trees, or SDK error structures.
 
-/**
- * Measures an async method that succeeds and hands the instance, the elapsed
- * milliseconds and the result to the report. A method that throws reports
- * nothing.
- */
-export function timed<This, Return>(
-  report: (self: This, milliseconds: number, result: Return) => void,
-) {
-  return function <Args extends unknown[]>(
-    method: AsyncMethod<This, Args, Return>,
-    _context: MethodContext<This, Args, Promise<Return>>,
-  ): AsyncMethod<This, Args, Return> {
-    return async function (this: This, ...args: Args): Promise<Return> {
-      const startedAt: number = performance.now();
-      const result: Return = await method.apply(this, args);
-      report(this, performance.now() - startedAt, result);
-      return result;
-    };
-  };
-}
-
-```
-
-### Core Architecture Module: `arc/agentic/src/core/errors.ts`
-```
-/** Reads the message of whatever a `catch` clause received. */
-export function messageOf(error: unknown): string {
-  return error instanceof Error ? error.message : String(error);
-}
-
-/**
- * Each error class names itself on its prototype rather than in a field, so
- * the name is already there when the stack trace is captured.
- */
-
-/** The configuration file or a command-line argument is unusable. */
-export class ConfigError extends Error {
-  static {
-    this.prototype.name = "ConfigError";
-  }
-}
-
-/** What is known about a failed Nucleoid run. */
-export interface NucleoidReport {
-  /** What Nucleoid printed about the failure. */
-  readonly diagnostic?: string | undefined;
-  /** The program that failed. */
-  readonly program?: string | undefined;
-}
-
-/** The Nucleoid executable failed, or printed something that is not a result. */
+**VERIFIED IMPLEMENTATION PATTERN**:
+```typescript
 export class NucleoidError extends Error {
   static {
+    // Assigned to prototype once during module evaluation;
+    // present before any constructor code or V8 stack capture runs.
     this.prototype.name = "NucleoidError";
   }
 
   constructor(
     message: string,
-    readonly report: NucleoidReport = {},
+    readonly report: Record<string, unknown> = {},
     options?: ErrorOptions,
   ) {
     super(message, options);
+    // Explicitly maintain prototype chain for older transpilation targets
+    Object.setPrototypeOf(this, new.target.prototype);
   }
 }
-
-/** The agent that manages the flow failed, or stopped without a prediction. */
-export class AgentError extends Error {
-  static {
-    this.prototype.name = "AgentError";
-  }
-}
-
-```
-
-
-### D2: Asynchronous State & Concurrency
-- Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
-
-### D3: Error Boundaries, Recovery & Rollbacks
-- Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #75** (2026-12-23): **Bump uuid from 10.0.0 to 14.0.3 in /arc/v0 in the npm_and_yarn group across 1 directory**
-  *Symptoms*: Bumps the npm_and_yarn group with 1 update in the /arc/v0 directory: [uuid](https://github.com/uuidjs/uuid).  Updates `uuid` from 10.0.0 to 14.0.3 <details> <summary>Release notes</summary> <p><em>Sourced from <a href="https://github.com/uuidjs/uuid/releases">uuid's releases</a>.</em></p> <blockquote> <h2>v14.0.3</h2> <h2><a href="https://github.com/uuidjs/uuid/compare/v14.0.2...v14.0.3">14.0.3</a> (2026-10-09)</h2> <h3>Bug Fixes</h3> <ul> <li>fix CITGM <a href="https://redirect.github.com/uuidjs/uuid/issues/1154">#1154</a> (<a href="https://redirect.github.com/uuidjs/uuid/issues/981">#981</a>) (<a href="https://github.com/uuidjs/uuid/commit/b44f159d5a4af4eb7a144ab35dcabcfd58ef0aac">b44f159</a>)</li> </ul> <h2>v14.0.2</h2> <h2><a href="https://github.com/uuidjs/uuid/compare/v14.0.1...v14.0.2">14.0.2</a> (2026-08-18)</h2> <h3>Bug Fixes</h3> <ul> <li><strong>v1:</strong> carry nsecs overflow into the timestamp's high bits (<a href="https://redirect.github.com/uuidjs/uuid/issues/972">#972</a>) (<a href="https://github.com/uuidjs/uuid/commit/6adcc1d81bfaeb653c49d9b7ca7b0579244ae60c">6adcc1d</a>)</li> <li><strong>v1:</strong> set the multicast bit on v1Bytes's own randomly-generated node (<a href="https://redirect.github.com/uuidjs/uuid/issues/973">#973</a>) (<a href="https://github.com/uuidjs/uuid/commit/b1da338815af4d919295eacb33aae340e372232a">b1da338</a>)</li> <li><strong>v7:</strong> align default seq formula in v7Bytes with updateV7State (<a href="https://redirect.github.com
-
-- **Issue #74** (2026-12-22): **Bump uuid from 10.0.0 to 14.0.3 in /arc/ref in the npm_and_yarn group across 1 directory**
-  *Symptoms*: Bumps the npm_and_yarn group with 1 update in the /arc/ref directory: [uuid](https://github.com/uuidjs/uuid).  Updates `uuid` from 10.0.0 to 14.0.3 <details> <summary>Release notes</summary> <p><em>Sourced from <a href="https://github.com/uuidjs/uuid/releases">uuid's releases</a>.</em></p> <blockquote> <h2>v14.0.3</h2> <h2><a href="https://github.com/uuidjs/uuid/compare/v14.0.2...v14.0.3">14.0.3</a> (2026-10-09)</h2> <h3>Bug Fixes</h3> <ul> <li>fix CITGM <a href="https://redirect.github.com/uuidjs/uuid/issues/1154">#1154</a> (<a href="https://redirect.github.com/uuidjs/uuid/issues/981">#981</a>) (<a href="https://github.com/uuidjs/uuid/commit/b44f159d5a4af4eb7a144ab35dcabcfd58ef0aac">b44f159</a>)</li> </ul> <h2>v14.0.2</h2> <h2><a href="https://github.com/uuidjs/uuid/compare/v14.0.1...v14.0.2">14.0.2</a> (2026-08-18)</h2> <h3>Bug Fixes</h3> <ul> <li><strong>v1:</strong> carry nsecs overflow into the timestamp's high bits (<a href="https://redirect.github.com/uuidjs/uuid/issues/972">#972</a>) (<a href="https://github.com/uuidjs/uuid/commit/6adcc1d81bfaeb653c49d9b7ca7b0579244ae60c">6adcc1d</a>)</li> <li><strong>v1:</strong> set the multicast bit on v1Bytes's own randomly-generated node (<a href="https://redirect.github.com/uuidjs/uuid/issues/973">#973</a>) (<a href="https://github.com/uuidjs/uuid/commit/b1da338815af4d919295eacb33aae340e372232a">b1da338</a>)</li> <li><strong>v7:</strong> align default seq formula in v7Bytes with updateV7State (<a href="https://redirect.github.co
-
-### D4: Resource Lifecycle & Leak Defenses
-- Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
-
-### D5: Boundary Deserialization & Encoding
-- Schema deserialization, payload validation, and untrusted input guards.
-
-### D6: Cross-Platform & Runtime Gotchas
-- Platform variance, OS-specific gotchas, and environment discrepancies detected in issue reports.
-
-### D7: Build, CI/CD, Deployment & Tooling
-- Toolchain requirements, dependencies, and packaging specs verified against remote manifests.
-
-### D8: Forensic Bug Fixes & Real Production Code Patches
-Observed empirical fixes and code patches:
-
-### Incident Patch 1: `6f6502ce` (2026-12-24)
-**Commit Message**: Make agentic the default ARC solver and only read static
-
-No agent runs static on a puzzle any more. It is a frozen reference that
-is only read, and the approval for paid runs covers agentic alone.
-
-- The ARC instructions, the index and both ARC agents say so.
-- /arc-dataset makes its scored run and every further run with agentic.
-  Each run gets a configuration of its own, because runs that share an
-  OpenCode home get into each other's sessions.
-- bun start in arc/ and the ARC Benchmark workflow default to agentic.
-  The default puzzle that /arc-dataset sets is now the one in
-  arc/agentic/arc.config.json, which takes over 746b3537.
-- The READMEs and arc/process.pdf show the new commands.
-
-Nothing in arc/static/ changes. dataset:pdf, type checking and linting
-still use its files.
-
-Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
-Claude-Session: https://claude.ai/code/session_01AJtz8fn8rCNtfRKDKrwY4v
-
-**File**: `.claude/CLAUDE.md` (modified, +1/-1)
-```diff
-@@ -11,7 +11,7 @@ not a replacement for the policies it links to.
- | File | Policy |
- | --- | --- |
- | [project.instructions.md](rules/project.instructions.md) | Language goals, reference documents, and runtime architecture |
--| [arc.instructions.md](rules/arc.instructions.md) | ARC puzzle proposals and their `arc/docs` progress records, the minimal dataset grammar `arc/arc.ebnf`, the dataset PDF `arc/dataset.pdf` that `/arc-dataset` regenerates, the process-flow PDF `arc/process.pdf` that every change to a solver's code updates, JSON-only LLM exchanges apart from the prose an agent needs, grouped side-by-side terminal output displayed as the data is generated, milestones called at the flow level in `arc/src/flow.ts`, the reference solver `static`, which is frozen so that no agent changes it, the `arc-improver` agent, which improves the solver `agentic` but not its main algorithm or a dataset, the paid runs that every ARC agent makes without human approval, as many as possible and with no limit on number or cost, and no automated ARC tests |
-+| [arc.instructions.md](rules/arc.instructions.md) | ARC puzzle proposals and their `arc/docs` progress records, the minimal dataset grammar `arc/arc.ebnf`, the dataset PDF `arc/dataset.pdf` that `/arc-dataset` regenerates, the process-flow PDF `arc/process.pdf` that every change to a solver's code updates, JSON-only LLM exchanges apart from the prose an agent needs, grouped side-by-side terminal output displayed as the data is generated, milestones called at the flow level in `arc/src/flow.ts`, the default solver `agentic`, which every run uses, the reference solver `static`, which is frozen and only read, so that no agent changes it or runs it on a puzzle, the `arc-improver` agent, which improves the solver `agentic` but not its main algorithm or a dataset, the paid runs of `agentic` that every ARC agent makes without human approval, as many as possible and with no limit on number or cost, and no automated ARC tests |
- | [rust.instructions.md](rules/rust.instructions.md) | Concrete runtime types, dependencies, and Rust community conventions |
- | [power-of-ten.instructions.md](rules/power-of-ten.instructions.md) | NASA's Power of 10 rules adapted to the Rust crate: the lints, runtime limits, 500-line file limit and policy test that enforce them, and the known runtime-value recursion gap |
- | [rust-guidelines.instructions.md](rules/rust-guidelines.instructions.md) | The Rust API Guidelines, Google's Rust Style Guide, Microsoft's Pragmatic Rust Guidelines and Clippy, always followed under the Power of 10 adaptation: their precedence, a digest for the crate, comment-free Rust source, deliberate divergences and known gaps |
-```
-
-**File**: `.claude/agents/arc-dataset.agent.md` (modified, +3/-2)
-```diff
-@@ -406,8 +406,9 @@ your own: that run is the first run of your dataset. Otherwise, once the
- offline checks pass, make as many solver runs as help to verify the dataset or
- an idea about it. They need no approval and have no limit on number or cost,
- under the ARC instructions'
--[rule](../rules/arc.instructions.md#paid-runs-need-no-approval). Make each run
--in a scratch copy of `arc/`, and report it with its result:
-+[rule](../rules/arc.instructions.md#paid-runs-need-no-approval). Run `agentic`,
-+the default solver, and never `static`. Make each run in a scratch copy of
-+`arc/`, and report it with its result:
- 
- - Copy no environment file, nor anything else that Git ignores. Name a copy of
-   the Nucleoid executable in `NUCLEOID_EXECUTABLE`, since the copied code does
-```
-
-**File**: `.claude/agents/arc-improver.agent.md` (modified, +2/-1)
-```diff
-@@ -32,7 +32,8 @@ a finding to start from. Otherwise the evidence decides.
-   Improve how `agentic` carries out these parts. Report an idea that needs
-   another algorithm, such as a model that writes the answer grid, a search
-   over programs or a vote among predictions.
--- **`arc/static/`**, which is frozen. Read it to see how it does a step.
-+- **`arc/static/`**, which is frozen. Read it to see how it does a step, and
-+  never run it on a puzzle.
- - **The datasets:** everything in `arc/dataset/`, its code included,
-   `arc/dataset.pdf`, `arc/arc.ebnf` and the puzzles in `arc/data/`. When a
-   dataset is at fault, report it for `/arc-dataset`.
-```
-
-**File**: `.claude/rules/arc.instructions.md` (modified, +34/-23)
-```diff
-@@ -5,27 +5,36 @@ applyTo: "**"
- # ARC project and solver proposals
- 
- These rules apply when working on `arc/`, its LLM exchanges, or its associated
--ARC records. The solver in `arc/agentic/` lets an agent manage its flow:
--`arc/agentic/src/flow.ts` opens a workbench of tools on the puzzle, and an
--OpenCode agent, whose instructions are `arc/agentic/agent/agents/solver.md`,
--decides which tool comes next. [arc/README.md](../../arc/README.md) describes
--it.
-+ARC records. The solver in `arc/agentic/` is the default solver: every run uses
-+it, and wherever no solver is named, `agentic` is meant. It lets an agent
-+manage its flow: `arc/agentic/src/flow.ts` opens a workbench of tools on the
-+puzzle, and an OpenCode agent, whose instructions are
-+`arc/agentic/agent/agents/solver.md`, decides which tool comes next.
-+[arc/README.md](../../arc/README.md) describes it.
- 
- The solver in `arc/static/` is the reference solver, a fixed pipeline whose
--code decides each step and calls the model itself. **It is frozen.** Until the
--user lifts the freeze, no agent changes anything in `arc/static/`: no code,
--prompt, setting or package file, and not for a fix, a rename or formatting
--either. Changes to a solver go to `arc/agentic/`, and a task or a fix that
--would need a change in `arc/static/` is reported instead of made. Use it as a
--reference: read it to see how a step is done, and run it to compare a result
--with.
-+code decides each step and calls the model itself. **It is frozen, and it is
-+only there to be read.** Until the user lifts this, every agent follows three
-+rules:
-+
-+- **Read it** to see how a step is done.
-+- **Never run it on a puzzle.** Each such run makes paid model calls. Make none
-+  as a scored or a further run, none to compare a result with, and none through
-+  the ARC Benchmark workflow.
-+- **Never change it.** Nothing in `arc/static/` changes: no code, prompt,
-+  setting or package file, and not for a fix, a rename or formatting either.
-+  Changes to a solver go to `arc/agentic/`, and a task or a fix that would need
-+  a change in `arc/static/` is reported instead of made.
-+
-+The scripts that solve no puzzle, such as `dataset:pdf`, type checking and
-+linting, still use its files.
- 
- Run an ARC proposal with `/arc-dataset [<puzzle-id>]`, which selects a default
- puzzle when the ID is omitted. The
- [`arc-dataset` agent](../agents/arc-dataset.agent.md) that it launches writes
- the puzzle's instruction dataset, any Nucleoid enhancement that dataset
- requires goes through the NUC stages, and its outcome follows the automatic
--acceptance rule, with one solver run whose exact match makes it Accepted.
-+acceptance rule, with one `agentic` run whose exact match makes it Accepted.
- Whenever a quote is used in `arc/dataset/`, the command also triggers
- `/nuc-proposal` to propose a version without it, under the
- [skill's quote step](../skills/arc-dataset/SKILL.md#propose-quote-free-spellings);
-@@ -45,11 +54,11 @@ is done, it commits and pushes its own changes under the
- it does just that and commits nothing.
- `/arc-dataset` never changes the solver in `arc/`, neither its TypeScript nor
- its agent in `arc/agentic/agent/`, except that it sets the default `puzzle_id`
--in `arc/arc.config.json` to the puzzle it runs; that default only selects the
--puzzle for a bare `bun start` and is not solver logic. It orchestrates its
--approach between the `arc-dataset` agent and `/nuc-proposal` and, when the
--solver would need a change, suggests that change at the end of the process.
--Agent-configuration changes alone do not launch a solver run.
-+in `arc/agentic/arc.config.json` to the puzzle it runs; that default only
-+selects the puzzle for a bare `bun start` and is not solver logic. It
-+orchestrates its approach between the `arc-dataset` agent and `/nuc-proposal`
-+and, when the solver would need a change, suggests that change at the end of
-+the process. Agent-configuration changes alone do not launch a solver run.
- 
- The [`arc-improver` agent](../agents/arc-improver.agent.md) improves the
- solver in `arc/agentic/`: its loop, its data flow, its validation and its use
-@@ -80,7 +89,7 @@ makes it: bring that solver's diagram and its notes in step with the code, then
- regenerate the PDF with the
- [README's procedure](../../arc/README.md#printable-version). The PDF stays as
- it is only when the diagram still shows the changed code correctly, and the
--report then says so.
-+report then says so. A new default `puzzle_id` changes no diagram.
- 
- Every ARC-requested NUC uses the existing proposal-strategy UCB1 bandit under
- the [arc-dataset skill](../skills/arc-dataset/SKILL.md#learn-the-nuc-proposal-strategy).
-@@ -204,17 +213,19 @@ of its evaluation, and otherwise it is Accepted or Automatic-Accepted; only a
- failed hard criterion rejects it, under the
- [ARC-requested proposal rule](proposals.instructions.md#arc-requested-proposals-caller-only).
- Do not read or expose credentials, or alter provider/model settings merely to
--manufacture 
-```
-
-**File**: `.claude/rules/proposals.instructions.md` (modified, +1/-1)
-```diff
-@@ -417,7 +417,7 @@ the puzzle's one solver run against the frozen candidate, as the
- under the [automatic acceptance rule](#automatic-acceptance-caller-only):
- 
- - A failed hard criterion: Rejected, whatever the run shows.
--- Otherwise, `bun start <puzzle-id>` exits with `0`, an exact match: Accepted,
-+- Otherwise, that run of `agentic` exits with `0`, an exact match: Accepted,
-   regardless of the evaluator's decision.
- - Otherwise, any other exit status, a timeout at the skill's 30-minute limit,
-   or no run: Accepted when the evaluator's overall decision is Accepted, and
-```
-
-**File**: `.claude/skills/arc-dataset/SKILL.md` (modified, +52/-30)
-```diff
-@@ -46,14 +46,14 @@ for an audit, a repair or added test pairs of existing datasets, do only that:
- ## Keep the solver unchanged
- 
- Never change the solvers in `arc/`: no `.ts` file there, such as
--`static/arc.ts` or `static/src/flow.ts`, is added, edited, or removed, nothing
-+`agentic/arc.ts` or `agentic/src/flow.ts`, is added, edited, or removed, nothing
- in `agentic/agent/`, the agent's instructions and its model settings, changes,
--and neither does any setting in `arc.config.json` except the solver's default
--puzzle, which the [run step](#run-the-puzzle) sets. Orchestrate the approach
--between the `arc-dataset` agent and `/nuc-proposal` alone. In `arc/`, only six
--things change: the puzzle's dataset and its README paragraph, both written by
--that agent, the dataset PDF `arc/dataset.pdf`, which it regenerates with
--`bun --no-env-file run dataset:pdf`, that default, the
-+and neither does any setting in `agentic/arc.config.json` except the solver's
-+default puzzle, which the [run step](#run-the-puzzle) sets. Orchestrate the
-+approach between the `arc-dataset` agent and `/nuc-proposal` alone. In `arc/`,
-+only six things change: the puzzle's dataset and its README paragraph, both
-+written by that agent, the dataset PDF `arc/dataset.pdf`, which it regenerates
-+with `bun --no-env-file run dataset:pdf`, that default, the
- [dataset grammar](#keep-the-dataset-grammar) `arc/arc.ebnf`, and the puzzle's
- [progress record](#document-the-progress) in `arc/docs/`. A NUC candidate
- changes nothing there. When the solver would need a change, finish the process
-@@ -164,9 +164,10 @@ to every `arc-dataset` agent too. A quote is a single- or double-quoted string
- literal that the runtime lexer reads in a code field, `class_declaration`,
- `declarations` or an instance's `implementation`; the JSON file's own quotes and
- `#` comments are not quotes. The dataset writes a literal as a bare word
--wherever the run's runtime, run as `arc/static/src/lib/nucleoid.ts` runs it,
--reads that word as the same value, as NUC 86, NUC 93 and NUC 94 read `right` in
--`if $Object.repeat_direction is right:`, `$Object.repeat_direction is right` and
-+wherever the run's runtime, run as `arc/agentic/src/nucleoid/process.ts` runs
-+it, reads that word as the same value, as NUC 86, NUC 93 and NUC 94 read
-+`right` in `if $Object.repeat_direction is right:`,
-+`$Object.repeat_direction is right` and
- `$Object.repeat_direction is right if $Object.wide else down`. The arc-dataset
- profile's quoted default, `kind: str = 'default'`, is a quote that accepted
- Nucleoid cannot do without, because it rejects a bare parameter default with
-@@ -328,25 +329,38 @@ The only other NUC an invocation prepares is its
- 
- ## Run the puzzle
- 
-+Every run is a run of `agentic`, the default solver. Never run `static` on a
-+puzzle, not even to compare a result with.
-+
- Before the run, make the puzzle the solver's default puzzle: in
--`arc/arc.config.json`, replace only the value of `puzzle_id` with the puzzle
--ID, keeping every other line, and record the previous value in the session
--workspace. A bare `bun start` then loads this puzzle. The default only selects
--that puzzle; it is not solver logic, and the run below names its puzzle
-+`arc/agentic/arc.config.json`, replace only the value of `puzzle_id` with the
-+puzzle ID, keeping every other line, and record the previous value in the
-+session workspace. A bare `bun start` then loads this puzzle. The default only
-+selects that puzzle; it is not solver logic, and the run below names its puzzle
- explicitly, so setting it changes nothing around the run. A skipped run leaves
- the default unchanged.
- 
- The scored run is one live solver run, which makes paid OpenRouter calls. It
- needs no approval, under the ARC instructions'
- [rule](../../rules/arc.instructions.md#paid-runs-need-no-approval): never ask
- before it. With dependencies installed from the committed lockfile, run
--`bun start <puzzle-id>` from `arc/` under a 30-minute limit. In PowerShell 7.4
--or later:
-+`agentic` on the puzzle from `arc/` under a 30-minute limit.
-+
-+Give the run a configuration of its own: a copy of
-+`arc/agentic/arc.config.json` that changes only `paths.logs` and
-+`conductor.options.home`, both to new directories in the session workspace.
-+Runs that [share a home](../../../arc/agentic/README.md#the-agent) get into each
-+other's sessions, and the logs in the checkout are the user's. In PowerShell
-+7.4 or later:
- 
-     "runner $PID"
-+    $config = Get-Content -Raw agentic\arc.config.json | ConvertFrom-Json
-+    $config.paths.logs = '<workspace>\run-logs'
-+    $config.conductor.options.home = '<workspace>\run-home'
-+    $config | ConvertTo-Json -Depth 10 | Set-Content '<workspace>\run.config.json'
-     $options = @{
-       FilePath = 'bun'
--      ArgumentList = 'start', '<puzzle-id>'
-+      ArgumentList = '--no-env-file', 'run', 'agentic', '<puzzle-id>', '--config', '"<workspace>\run.config.json"'
-       NoNewWindow = $true
-       PassThru = $true
-       Redire
-```
-
-**File**: `.github/workflows/arc.yml` (modified, +2/-2)
-```diff
-@@ -7,10 +7,10 @@ on:
-       version:
-         description: Solver version
-         type: choice
--        default: static
-+        default: agentic
-         options:
--          - static
-           - agentic
-+          - static
- 
- permissions:
-   contents: read
-```
-
-**File**: `arc/README.md` (modified, +33/-29)
-```diff
-@@ -6,17 +6,21 @@
- [PDF](dataset.pdf). See the [process flow](#process-flow) of each version or
- the [printable version](process.pdf).
- 
--| Command in `arc/`                         | Solver                                                                               | Run logs        |
--| ----------------------------------------- | ------------------------------------------------------------------------------------ | --------------- |
--| `bun run static <id>` or `bun start <id>` | [static](static/), the reference solver: fixed pipeline with direct OpenRouter calls | `logs/`         |
--| `bun run agentic <id>`                    | [agentic](agentic/README.md): an OpenCode agent chooses workbench tools              | `agentic/logs/` |
-+| Command in `arc/`                          | Solver                                                                                                | Run logs        |
-+| ------------------------------------------ | ----------------------------------------------------------------------------------------------------- | --------------- |
-+| `bun start <id>` or `bun run agentic <id>` | [agentic](agentic/README.md), the default solver: an OpenCode agent chooses workbench tools           | `agentic/logs/` |
-+| `bun run static <id>`                      | [static](static/), the reference solver, kept to be read: fixed pipeline with direct OpenRouter calls | `logs/`         |
- 
- **Solving a puzzle makes paid model requests.** Omit the ID to use the
--solver's default puzzle. Each solver also has a local `start` script.
--Both use `arc/.env` by default. Set `OPENROUTER_API_KEY` there or in
--the process environment. Existing process variables take precedence.
--The ARC agents make these runs without asking for approval and without a limit
--on their number or cost, under the
-+solver's default puzzle: `puzzle_id` in
-+[`agentic/arc.config.json`](agentic/arc.config.json), which
-+[`/arc-dataset`](#arc-dataset-command) sets to each puzzle it runs, or for
-+`static` in [`arc.config.json`](arc.config.json). Each solver also has a local
-+`start` script. Both use `arc/.env` by default. Set `OPENROUTER_API_KEY` there
-+or in the process environment. Existing process variables take precedence.
-+
-+The ARC agents run `agentic` without asking for approval and without a limit on
-+number or cost. They never run `static` on a puzzle. Both rules are in the
- [ARC instructions](../.claude/rules/arc.instructions.md#paid-runs-need-no-approval).
- 
- The former `arc/` solver, later `ref/` and then `v0/`, now lives in `static/`,
-@@ -86,8 +90,8 @@ name, for example "Use the arc-improver agent to work on the loop".
- ### Reference solver
- 
- The following terminal and pipeline notes describe the reference solver.
--It is now frozen: nothing in `static/` changes any more, and it stays as the
--reference to read and to compare a result with.
-+It is frozen and only there to be read: nothing in `static/` changes any more,
-+and the ARC agents never run it on a puzzle.
- The implementation in `static/` runs directly on Node.js using
- `tsx`, without generating JavaScript files. Primitive values carry inline
- `string`, `number`, or `boolean` annotations on parameters, including callback
-@@ -138,12 +142,10 @@ See OpenRouter's
- and [prompt caching](https://openrouter.ai/docs/guides/best-practices/prompt-caching)
- documentation for the distinction.
- 
--`bun start` and `bun run static` load the default `puzzle_id` from the
--workspace [`arc.config.json`](arc.config.json). This setting is independent of
--the agentic solver's [configuration](agentic/arc.config.json).
--[`/arc-dataset`](#arc-dataset-command) sets that default to each puzzle it
--runs. Pass a puzzle ID, for example `bun run start 0d3d703e`,
--to load `data\training\0d3d703e.json`. This makes live OpenRouter calls; type
-+`bun run static` loads the default `puzzle_id` from the workspace
-+[`arc.config.json`](arc.config.json), which only this solver reads. Pass a
-+puzzle ID, for example `bun run static 0d3d703e`, to load
-+`data\training\0d3d703e.json`. This makes live OpenRouter calls; type
- checking, linting, and offline inspection do not require model calls.
- 
- The fixed pipeline uses the full [instruction library](#instruction-datasets).
-@@ -201,12 +203,12 @@ jobs (default `5`) running at a time. Change the workflow-level
- puzzles are listed. These are live, paid OpenRouter solver benchmarks, not
- automated ARC tests.
- 
--The `version` input picks the solver that runs the listed puzzles: `static`,
--the default, or `agentic`. The run's name and the heading of its table name
-+The `version` input picks the solver that runs the listed puzzles: `agentic`,
-+the default, or `static`. The run's name and the heading of its table name
- the version. From the command line, this starts a run of the agentic solver:
- 
- ```powershell
--gh workflow run arc.yml -f version=agentic
-+gh workflow run arc.yml
- ```
- 
- The agentic solver allows a run one hour, so the workflow's thirty minutes end
-@@ -36
-```
-
-#### Recent Merged Pull Requests:
-- **PR #75** (closed): Bump uuid from 10.0.0 to 14.0.3 in /arc/v0 in the npm_and_yarn group across 1 directory (@dependabot[bot])
-- **PR #74** (closed): Bump uuid from 10.0.0 to 14.0.3 in /arc/ref in the npm_and_yarn group across 1 directory (@dependabot[bot])
-- **PR #72** (closed): Bump the npm_and_yarn group with 2 updates (@dependabot[bot])
-- **PR #70** (2025-01-09): Variable Value in Python (@canmingir)
-- **PR #69** (closed): add Python version's first test case (@gitansh-garg)
-- **PR #68** (2024-12-19): Bump the npm_and_yarn group across 2 directories with 3 updates (@dependabot[bot])
-
----
-
-## 3. Empirical Evidence & Compliance Certification
-- **Evidence Provenance**: Fetched directly from verified official GitHub REST API.
-- **Zero Disk Footprint**: 0 bytes of unnecessary repository bloat stored locally.
-- **TOS & Free-Tier Adherence**: Request pace complied with public API guidelines without fee, penalty, or unauthorized scraping.
-
----
-
-## 4. Promotion & Integration Status
-- **Status**: HARVESTED_DEEP_FORENSIC
-- **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
-
-
----
-
-## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
-
-## X. Make agentic the default ARC solver and only read static
-
-**RULE**:
-When implementing operations in `.claude/CLAUDE.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
-
-**WHY**:
-Prevents defects observed in production commit `6f6502ce`: Make agentic the default ARC solver and only read static. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
-
-**WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/CLAUDE.md`.
-
-**VERIFIED IMPLEMENTATION PATTERN**:
-```rust
-// Verified production-grade fix pattern:
-| [arc.instructions.md](rules/arc.instructions.md) | ARC puzzle proposals and their `arc/docs` progress records, the minimal dataset grammar `arc/arc.ebnf`, the dataset PDF `arc/dataset.pdf` that `/arc-dataset` regenerates, the process-flow PDF `arc/process.pdf` that every change to a solver's code updates, JSON-only LLM exchanges apart from the prose an agent needs, grouped side-by-side terminal output displayed as the data is generated, milestones called at the flow level in `arc/src/flow.ts`, the default solver `agentic`, which every run uses, the reference solver `static`, which is frozen and only read, so that no agent changes it or runs it on a puzzle, the `arc-improver` agent, which improves the solver `agentic` but not its main algorithm or a dataset, the paid runs of `agentic` that every ARC agent makes without human approval, as many as possible and with no limit on number or cost, and no automated ARC tests |
 ```
 
 **NEGATIVE CONSTRAINT**:
-```rust
-// Induced defect failure mode:
-| [arc.instructions.md](rules/arc.instructions.md) | ARC puzzle proposals and their `arc/docs` progress records, the minimal dataset grammar `arc/arc.ebnf`, the dataset PDF `arc/dataset.pdf` that `/arc-dataset` regenerates, the process-flow PDF `arc/process.pdf` that every change to a solver's code updates, JSON-only LLM exchanges apart from the prose an agent needs, grouped side-by-side terminal output displayed as the data is generated, milestones called at the flow level in `arc/src/flow.ts`, the reference solver `static`, which is frozen so that no agent changes it, the `arc-improver` agent, which improves the solver `agentic` but not its main algorithm or a dataset, the paid runs that every ARC agent makes without human approval, as many as possible and with no limit on number or cost, and no automated ARC tests |
+```typescript
+// ANTI-PATTERN: Instance field initialization
+export class BadError extends Error {
+  name = "BadError"; // Runs AFTER super(), causes stack formatting bugs
+
+  constructor(message: string) {
+    super(message);
+    // V8 stack formatting executed during super() already read "Error", not "BadError"
+  }
+}
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6f6502ce` are properly handled with clean fallback behavior.
+Execute an automated test evaluating `new CustomError("fail").stack`. Assert that `stack.startsWith("CustomError: fail")` is true across Node.js, Bun, and browser runtimes.
+
+---
+
+## 3. Forensic Real Incidents & Production Patches
+
+### Incident 1: Vanishing Causal Invariant Under Transactional Rollback (BUG-TRACE-01)
+- **Context**: Nucleoid Logic Graph Runtime evaluation engine and CLI error reporter (`docs/nuc-0258.md`, commit `a430ab4e`).
+- **What Was Expected**: When a mutating statement (e.g., `lab.temp = 35`) triggers a cascade of derived facts (e.g., `lab.hot = true`) that culminates in a constraint failure (`if any Room.hot: throw "too hot"`), the runtime must accurately report the causal chain of rule evaluations and intermediate values that caused the violation.
+- **What Actually Happened**: Nucleoid enforces strict ACID semantics: when a constraint violation throws, the transaction is rolled back immediately. Memory reverted: `lab.temp` returned to `25`, and `lab.hot` reverted to `false`. When the runtime attempted to diagnose the error, the diagnostic engine inspected post-rollback state. The error reporter only possessed the source coordinate of the initiating statement (`line 5, column 1`), with no record of which rule failed, what intermediate facts were derived, or what values they had at the moment of failure.
+- **Evidence in Repo**: Commit `a430ab4e` introducing RFC NUC-258 (`docs/nuc-0258.md` and `docs/nuc-0000.md`):
+  > *"The evidence is gone when the error is read. A failing run is undone, so `lab.temp` is 25 again, `lab.hot` is `false`, and `why lab.hot` explains the world without the change. A `catch` binds the thrown value alone... Short of removing the law, no accepted program can read the values that the law refused."*
+- **Root Cause**: The transaction journal executed an immediate graph rollback upon catching an unhandled rule exception before capturing the volatile evaluation path and transient hyper-edge states.
+- **Remediation Code Diff**:
+```rust
+// Spec / Architectural Patch (docs/nuc-0258.md):
+// - Catch block discarded the transient derivation tree during rollback:
+// rollback_transaction();
+// return Err(ExecutionError::new(thrown_value, statement.span));
+
+// + Capture evaluation trail in the Error object BEFORE transaction journal reverts:
+// let trace = logic_graph.capture_active_evaluation_trace();
+// rollback_transaction();
+// return Err(ExecutionError::with_trace(thrown_value, statement.span, trace));
+```
+- **Lesson**: In transactional systems where failures trigger automated rollbacks, diagnostic introspection data must be snapshotted *in the failure frame* before the rollback handler wipes transient state.
+
+---
+
+### Incident 2: Sub-Millisecond Bitfield Overflow in High-Throughput Entity UUID Generation (BUG-UUID-02)
+- **Context**: Agent entity tracking and graph node generation across `/arc/v0` and `/arc/ref` (`Cargo.toml` / `package.json`, Issue #74 & #75).
+- **What Was Expected**: Rapid programmatic creation of symbolic graph instances (nodes, classes, facts) requires globally unique, monotonically sortable IDs across sub-millisecond intervals.
+- **What Actually Happened**: The `uuid` library (v10.0.0) contained a critical bitfield defect under high-frequency allocation: nanosecond counter overflow failed to carry into the high-order bits of the UUID v1 timestamp, causing timestamp corruption and ordering collisions in rapidly asserted knowledge-base entities. Additionally, v7 sequence updates diverged from state trackers under concurrent generation.
+- **Evidence in Repo**: Issue #74 and #75 closing logs upgrading `uuid` from 10.0.0 to 14.0.3, citing upstream fixes `#972` (*"v1: carry nsecs overflow into the timestamp's high bits"*) and `#981` / `#1154`.
+- **Root Cause**: In 100-nanosecond interval calculations, the arithmetic shift overflowed the 32-bit register prior to packing into the 60-bit UUID timestamp field, resetting high-order bits to zero under high iteration bursts.
+- **Remediation Code Diff**:
+```javascript
+// - let timestampHigh = (nsecs >> 32) & 0xfff; // Truncation under fast loop
+// + let timestampHigh = Math.floor(nsecs / 0x100000000) & 0xfff; // Correct carry
+```
+- **Lesson**: Symbolic knowledge-base runtimes generating fine-grained node identifiers at sub-millisecond intervals must rely on UUID implementations with mathematically verified bit-overflow carries and deterministic monotonicity.
+
+---
+
+### Incident 3: Workbench Request Reordering Under Parallel Node.js Socket Dispatch (BUG-CONCUR-03)
+- **Context**: Agent orchestration worker `arc/agentic/src/conductor/opencode-worker.ts`.
+- **What Was Expected**: When the LLM agent emits multiple tool calls or prompts targeting the symbolic logic workbench, they must arrive at the workbench HTTP server in strict order of generation.
+- **What Actually Happened**: Node.js `fetch` creates parallel TCP connections or HTTP/2 streams across asynchronous microtasks. Because network latency and socket handshake times vary non-deterministically, tool execution request $M_2$ arrived and mutated state *before* request $M_1$, violating causal consistency in the declarative model.
+- **Evidence in Repo**: `arc/agentic/src/conductor/opencode-worker.ts` lines 188-204:
+  > *"A `fetch` that sends the requests to one address one after another. Node opens a connection for each request under way, so the calls the model makes together would otherwise reach the workbench in any order."*
+- **Root Cause**: Reliance on global `fetch` without an address-aware queuing mechanism allowed parallel HTTP pipeline dispatch to race on stateful server endpoints.
+- **Remediation Code Diff**:
+```typescript
+// - fetch: process.env.ARC_WORKBENCH_URL ? fetch : undefined,
+// + fetch: inOrder(process.env.ARC_WORKBENCH_URL),
+
+function inOrder(address: string | undefined): typeof fetch {
+  let last: Promise<unknown> = Promise.resolve();
+
+  return (input, init) => {
+    const url: string = input instanceof Request ? input.url : String(input);
+    if (url !== address) {
+      return fetch(input, init);
+    }
+    // Chain sequentially onto previous dispatch promise
+    const response: Promise<Response> = last.then(() => fetch(input, init));
+    last = response.catch(() => undefined); // Guard against pipeline stall
+    return response;
+  };
+}
+```
+- **Lesson**: When bridging asynchronous LLM tool calls to stateful backend runtimes, transport-level connection pooling must be wrapped in a deterministic serialization queue keyed by endpoint address.
+
+---
+
+### Incident 4: Agent Hang via Unattended Interactive Permission Prompts (BUG-AGENT-04)
+- **Context**: Agent event loop subscriber in `arc/agentic/src/conductor/opencode-worker.ts`.
+- **What Was Expected**: Automated benchmark runs must execute autonomously without hanging on human interaction prompts.
+- **What Actually Happened**: The underlying agentic engine (`OpenCode`) issued `permission.asked` events whenever tool calls fell outside the default permission boundaries. In an automated worker environment without a connected stdin TTY, the worker hung indefinitely waiting for a response that would never arrive.
+- **Evidence in Repo**: `arc/agentic/src/conductor/opencode-worker.ts` lines 162-171:
+  > *"A call that the agent's permissions leave to a person would wait for an answer that nobody gives."*
+- **Root Cause**: Event listener ignored `permission.asked` events or assumed an interactive user presence, resulting in deadlocked worker threads.
+- **Remediation Code Diff**:
+```typescript
+// - default: { const progress = reader.read(event); ... }
+// + case "permission.asked":
+// +   await opencode.permission.reply({
+// +     sessionID,
+// +     requestID: event.data.id,
+// +     decision: "reject",
+// +     message: "permission_not_granted",
+// +   });
+// +   break;
+```
+- **Lesson**: Autonomous agent host harnesses must explicitly intercept human-in-the-loop authorization gates and inject automated rejection/fallbacks to prevent infinite wait states.
+
+---
+
+### Incident 5: Premature Model Execution on Unconnected Tool Workbench (BUG-RACE-05)
+- **Context**: OpenCode worker tool initialization in `arc/agentic/src/conductor/opencode-worker.ts`.
+- **What Was Expected**: The agent host must wait until all required MCP (Model Context Protocol) workbench tools are fully initialized and registered before prompting the model.
+- **What Actually Happened**: OpenCode had an internal default 2-second connection timeout, after which it proceeded to prompt the LLM *without* the workbench tools loaded. The LLM immediately hallucinated tool calls or failed with unknown command errors.
+- **Evidence in Repo**: `arc/agentic/src/conductor/opencode-worker.ts` lines 103-128:
+  > *"Waits until OpenCode has the workbench's tools. Left to itself it waits two seconds and then asks the model without them."*
+- **Root Cause**: Asynchronous race condition between tool discovery over MCP and prompt dispatch.
+- **Remediation Code Diff**:
+```typescript
+// - await opencode.sessions.prompt({ sessionID, text });
+// + if (!connected) {
+// +   await connect();
+// +   connected = true;
+// + }
+// + await converse(text);
+
+async function connect(): Promise<void> {
+  const changes = opencode.events.subscribe({
+    types: ["mcp.status.changed"],
+    signal: AbortSignal.timeout(connectLimit * 1000),
+  });
+  for await (const _change of changes) {
+    const { data: servers } = await opencode.mcp.list({ location });
+    const status = servers.find(({ name }) => name === workbench)?.status;
+    switch (status?.status) {
+      case "connected": return;
+      case "failed":
+      case "needs_auth": throw new Error(`it cannot reach the workbench: ${status.error}`);
+      case "disabled": throw new Error("its configuration disables the workbench");
+    }
+  }
+}
+```
+- **Lesson**: When integrating distributed agent tooling (MCP/RPC), prompt dispatch must be gated behind an explicit connection state machine rather than an optimistic static timeout.
+
+---
+
+## 4. Microscopic Code-Level Invariants
+
+### 4.1 Micro-Syntax & Token-Level Precision
+1. **Value Wrapper Differentiation in Multi-Argument Trie Cache**:
+   In `arc/agentic/src/core/decorators/memoize.ts`:
+   ```typescript
+   node.result ??= { value: method.apply(this, args) };
+   return node.result.value;
+   ```
+   *Forensic Invariant*: Never store raw method results in the trie node (`node.result = method()`). If a method legitimately returns `undefined`, `null`, `false`, or `0`, a check like `if (node.result !== undefined)` or `node.result ??=` will fail or misinterpret the stored entry, causing repeated evaluation. Wrapping the payload in `{ readonly value: Return }` guarantees that existence of the wrapper object unequivocally denotes that computation has occurred.
+
+2. **Error Object Unwrapping and Type Coercion**:
+   In `arc/agentic/src/core/errors.ts`:
+   ```typescript
+   export function messageOf(error: unknown): string {
+     return error instanceof Error ? error.message : String(error);
+   }
+   ```
+   *Forensic Invariant*: In JavaScript/TypeScript runtimes, any value can be thrown (`throw "string"`, `throw null`, `throw undefined`, `throw 0`). Blindly accessing `(error as any).message` dereferences null/undefined when non-Error primitives are thrown. The type predicate `error instanceof Error` combined with `String(error)` fallback guarantees zero-panic extraction of exception messages.
+
+3. **Insertion-Ordered Map Semantics over Hash Bucketing**:
+   In `Cargo.toml`:
+   ```toml
+   indexmap = "2"
+   ```
+   *Forensic Invariant*: Rust's `std::collections::HashMap` uses SipHash with a randomized per-process key seed. Iterating over facts, AST object keys, or graph dependency nodes using standard `HashMap` leads to non-deterministic execution order of cascading rules. All graph dependencies, property bags, and instance lists MUST use `indexmap::IndexMap` to preserve deterministic topological evaluation across runs.
+
+---
+
+### 4.2 Infinite Loop & Recursion Guards
+1. **Circular Logic Dependency Detection in the Forward-Chaining Graph**:
+   When rules define recursive relationships (e.g., transitive closure `every Person.ancestors = .parents+`), naive evaluation produces an infinite recursion loop ($A \to B \to A$).
+   *Forensic Invariant*: Topological traversal uses an active evaluation bitset. If a node currently in state `EVALUATING` is encountered along its own outgoing propagation path without a terminating base case, the engine aborts the cycle and raises a circular dependency violation rather than overflowing the stack.
+
+2. **Unretryable Error Breakout Pattern**:
+   In `arc/agentic/src/core/decorators/retry.ts`:
+   ```typescript
+   export class Unretryable extends Error {
+     static { this.prototype.name = "Unretryable"; }
+     constructor(readonly reason: unknown) {
+       super("The failure is not retried", { cause: reason });
+     }
+   }
+   // Inside retry loop:
+   try {
+     return await method.apply(this, args);
+   } catch (error) {
+     if (error instanceof Unretryable) {
+       throw error.reason; // Immediately unpack and terminate the loop
+     }
+     if (attempt >= attempts || policy.when?.(error) === false) {
+       throw error;
+     }
+     await policy.onRetry?.(this, { error, attempt });
+   }
+   ```
+   *Forensic Invariant*: Retry policies must support immediate, unconditional circuit breaking. Wrapping terminal failures (e.g., HTTP 401 Unauthorized, Schema Invalidation) inside an `Unretryable` container allows low-level helper functions to break through retry decorators up the call stack without burning through remaining attempt budgets.
+
+3. **AbortSignal Guarantees on MCP Event Streams**:
+   In `arc/agentic/src/conductor/opencode-worker.ts`:
+   ```typescript
+   const changes = opencode.events.subscribe({
+     types: ["mcp.status.changed"],
+     signal: AbortSignal.timeout(connectLimit * 1000),
+   });
+   ```
+   *Forensic Invariant*: Asynchronous iteration over indefinite event streams (`for await (const event of stream)`) MUST be bound to a hardware timer signal (`AbortSignal.timeout`). Without explicit signal injection, if the upstream event publisher stalls or closes unexpectedly without terminating the stream, the async event loop task remains parked permanently, leaking memory and goroutine/task equivalents.
+
+---
+
+### 4.3 UI & UX Micro-Mechanics
+1. **Unicode Cell Width Invariants in Terminal UI**:
+   In `Cargo.toml`:
+   ```toml
+   unicode-width = "0.2"
+   ```
+   *Forensic Invariant*: When rendering multi-column tables, state

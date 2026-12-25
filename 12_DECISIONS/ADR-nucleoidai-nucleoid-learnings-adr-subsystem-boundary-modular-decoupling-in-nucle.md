@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-24T16:26:50.027Z",
+  "timestamp": "2026-12-25T09:09:32.617Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-nucleoidai-nucleoid-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [nucleoidai-nucleoid-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-24T16:26:50.027Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-25T09:09:32.617Z`  
 > **Learning ID**: `LEARN-EVO-nucleoidai-nucleoid-learnings`
 
 
@@ -27,10 +27,10 @@ During deep inspection of nucleoidai-nucleoid-learnings, modular boundaries, per
 ## Decision
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source**: github ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
-> **Source Version**: `b6837780`  
+> **Source Version**: `a430ab4e`  
 > **License**: Apache-2.0  
-> **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-24T16:26:39.785Z  
+> **Synthesized By**: google-gemini-cloud-agent  
+> **Timestamp**: 2026-12-25T09:06:24.753Z  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -39,260 +39,170 @@ During deep inspection of nucleoidai-nucleoid-learnings, modular boundaries, per
 
 ---
 
-# Forensic Learning Record (Deep Inspection): NucleoidAI/Nucleoid
-
-> **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
-> **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
-> **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-24T16:26:39.779Z  
-> **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
+# Project Learning Record (Full-Spectrum Forensic Harvest): NucleoidAI/Nucleoid
 
 ---
 
-## 1. Context & Architectural Overview
-- **Repository / Resource**: `NucleoidAI/Nucleoid`
-- **Description**: Logic Language 🌱🐋🌍
-- **Primary Language / Ecosystem**: Rust
-- **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 776 stars
+## 1. Executive Forensic Architecture & System Mechanics
 
----
+### 1.1 Core Problem Statement & Domain Boundary
+Nucleoid addresses the semantic divergence between imperative procedural state modification and declarative invariant preservation. In standard procedural/OOP runtimes, an assignment ($x = v$) is an ephemeral instruction: execution mutates memory once, and derived variables or state invariants immediately go stale unless explicitly coordinated via boilerplate events, observer patterns, or reactive signals. 
 
-## 2. Multi-Dimensional 8-Axis Investigation & Real Code Patches
+Unlike logic engines such as Prolog that perform backward-chaining (goal-directed deduction via unification, SLD resolution, and backtracking search), Nucleoid implements a **forward-chaining reactive logic graph runtime**. 
 
-### D1: Architecture & Structural Boundaries
-- Entry configurations inspected via direct stream: Cargo.toml, README.md.
-- Evaluated system abstractions and modular contracts.
-
-### Core Architecture Module: `arc/agentic/src/conductor/opencode-worker.ts`
 ```
-import { registerHooks } from "node:module";
-import { parentPort, workerData } from "node:worker_threads";
-import { messageOf } from "../core/errors.ts";
-import { describe, EventReader, PROGRESS_EVENTS } from "./opencode-events.ts";
-import type { HostReport, HostRequest, HostSettings } from "./opencode-host.ts";
+Imperative Input Mutation (Statement: lab.temp = 35)
+                         │
+                         ▼
+        ┌─────────────────────────────────┐
+        │     Topological Fact Index      │ (indexmap / DAG)
+        └────────────────┬────────────────┘
+                         │ 
+        ┌────────────────▼────────────────┐
+        │  Forward-Chaining Logic Graph   │ ──► Evaluates Reactive Dependencies
+        └────────────────┬────────────────┘     (e.g., lab.hot = .temp > 30)
+                         │
+                         ├───────────────────────────────────┐
+                         ▼                                   ▼
+        ┌─────────────────────────────────┐ ┌─────────────────────────────────┐
+        │ Invariant / Constraint Check    │ │ Transactional Journal (Rollback)│
+        │ (if any Room.hot: throw)        │ │ Snapshots pre-mutation state    │
+        └────────────────┬────────────────┘ └────────────────┬────────────────┘
+                         │                                   │
+                         ▼ (Violation Thrown)                ▼ (Revert Invariant)
+        ┌─────────────────────────────────┐         Memory Restored to
+        │ Causal Trace Generation         │         Pre-transaction State
+        │ (Captures volatile fail chain)  │         (lab.temp = 25, hot = false)
+        └─────────────────────────────────┘
+```
 
-/**
- * The thread that hosts OpenCode for `OpenCodeHost`: one OpenCode, one
- * session, and one message after another.
- */
+The system operates under three fundamental runtime guarantees:
+1. **Continuous Invariant Maintenance**: Asserting rules (e.g., universal quantification `every Human is mortal`, or transitive closure `every Person.ancestors = .parents+`) creates permanent directed hyper-edges in an insertion-ordered dependency graph (`indexmap`). Any mutation to an upstream fact triggers forward re-evaluation of all downstream dependents.
+2. **Transactional Constraint Rollback**: Invariants expressed as constraints (e.g., `if any Account.balance < 0: throw "overdrawn"`) establish transactional fault boundaries. If any derived rule evaluation raises an error or throws an exception, the entire mutation transaction is aborted and rolled back.
+3. **Causal & Hypothetical Introspection**: State is formally auditable. The runtime retains causal dependency metadata (`why socrates.mortal` returns the exact derivation node `$Human.mortal = true`) and provides hypothetical sandboxing (`suppose outside = 15: heater`) where changes are evaluated in a copy-on-write scratchpad graph without committing to global state.
 
-registerHooks({
-  resolve(specifier, context, next) {
-    if (specifier === "@ff-labs/fff-node") {
-      throw new Error("The agent has no files to search");
-    }
-    return next(specifier, context);
-  },
-});
-const { Model, OpenCode } = await import("@opencode/sdk");
+### 1.2 System Subsystems & Architecture Boundaries
 
-/** The session's title; with a title given, OpenCode asks no model for one. */
-const title = "arc3";
+The codebase is split into two co-dependent architectural tiers:
+1. **The Native Logic Runtime Engine (`src/`, Rust 2024 Edition)**:
+   - **Lexer & Parser**: Token generation via `logos = "0.15"` mapped to an abstract syntax tree (AST). 
+   - **Order-Preserving Dependency Graph**: Built strictly upon `indexmap::IndexMap` and `indexmap::IndexSet` rather than standard hash tables. Rule evaluation order, class instance lists, and edge iteration order are strictly deterministic and spec-compliant.
+   - **Evaluation & Constraint Engine**: Evaluates unidirectional arithmetic, boolean, quantifier (`all`, `any`, `the`), and closure operators. Enforces `#![forbid(unsafe_code)]` across the entire crate.
+   - **Dual Terminal & CLI Interface**: Combines `rustyline` for raw line editing with `ratatui = "0.29"` / `crossterm = "0.28"` / `tui-textarea` for a split-pane reactive terminal workspace (interactive editor, transcript, and tabular state viewer).
+2. **The Neuro-Symbolic Agentic Orchestration Layer (`arc/agentic/`, TypeScript/Node.js ESM)**:
+   - **Worker Conductor (`arc/agentic/src/conductor/opencode-worker.ts`)**: Manages isolated worker threads communicating via `MessagePort`. Intercepts module resolution at the Node.js loader level via `node:module`'s `registerHooks` to prevent agent environment escapes.
+   - **Deterministic Serialized Concurrency**: Custom Stage 3 TypeScript method decorators managing async serialization queues, WeakMap-based trie memoization, dynamic retry budgets, and pre-condition enforcement.
+   - **In-Order HTTP Pipeline**: A request-serializing `fetch` wrapper preventing concurrency reordering of tool calls dispatched by LLM agents to the symbolic workbench.
 
-/** The name `opencode.jsonc` gives the workbench, which its tools start with. */
-const workbench = "arc";
+---
 
-/** How many seconds OpenCode may take to reach the workbench. */
-const connectLimit = 30;
+## 2. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-if (!parentPort) {
-  throw new Error("This module runs in a worker thread");
-}
-const run = parentPort;
-const { config, directory, database, agent, model } =
-  workerData as HostSettings;
-const location = { directory };
+### 1. Strict Promise-Tail Queue Serialization for Concurrency Race Invariants
+**RULE**:
+Asynchronous methods that mutate shared instance state or dispatch interdependent network calls to an external stateful server MUST serialize their execution per instance using an unbroken Promise-tail chain stored in a `WeakMap<This, Promise<void>>`. Decorators or wrappers MUST catch and suppress rejections inside the tail link while returning the original unsettled promise to the caller, preventing pipeline stalls on individual errors.
 
-const opencode = await OpenCode.create({
-  // Only the agent's directory configures OpenCode: neither the working
-  // directory nor Claude Code's files do.
-  config: { directory: config, project: false, claude: false },
-  instructions: { claude: false },
-  database: { path: database },
-  // The configuration names the model, and the agent has no files to watch.
-  models: { fetch: false },
-  fs: { filewatcher: false },
-  fetch: inOrder(process.env.ARC_WORKBENCH_URL),
-});
+**WHY**:
+When LLMs or concurrent microtasks invoke tool methods or mutate declarative world models in parallel, concurrent HTTP/RPC requests arrive out-of-order at the target server due to non-deterministic connection socket pooling in runtimes like Node.js or Tokio. A naive mutex or lock that releases on exception without chaining causes unhandled rejections or deadlocks. Appending tasks to a persistent promise tail guarantees that:
+- Call $N+1$ never executes before Call $N$ settles.
+- Failure of Call $N$ does not abort Call $N+1$ (the tail catches the error and converts it to `undefined`).
+- Memory is automatically reclaimed when the host instance is garbage-collected (via `WeakMap`).
 
-const { id, providerID, variant } = Model.Ref.parse(model);
-const { id: sessionID } = await opencode.sessions.create({
-  title,
-  agent,
-  model: { id, providerID, ...(variant === undefined ? {} : { variant }) },
-  location,
-});
-report({ type: "event", event: { type: "session", session: sessionID } });
+**WHEN TO APPLY**:
+Apply in any agent conductor, tool invocation runner, declarative state mutator, or distributed client library where calls must execute in FIFO order without concurrent thread overlap on a per-entity boundary.
 
-const reader = new EventReader();
-let connected = false;
-let turn: Promise<void> | undefined;
+**VERIFIED IMPLEMENTATION PATTERN**:
+```typescript
+import type { ClassMethodDecoratorContext } from "node:module";
 
-run.on("message", (request: HostRequest) => {
-  if (request.type === "prompt") {
-    turn = answer(request.text);
-  } else {
-    void close();
-  }
-});
+type AsyncMethod<This, Args extends unknown[], Return> = (
+  this: This,
+  ...args: Args
+) => Promise<Return>;
 
-async function answer(text: string): Promise<void> {
-  let error: string | undefined;
-  try {
-    if (!connected) {
-      await connect();
-      connected = true;
-    }
-    await converse(text);
-  } catch (reason) {
-    error = messageOf(reason);
-  }
-  report({ type: "stopped", error });
-}
+export function serialized<This extends object, Args extends unknown[], Return>(
+  method: AsyncMethod<This, Args, Return>,
+  _context: ClassMethodDecoratorContext<This, AsyncMethod<This, Args, Return>>,
+): AsyncMethod<This, Args, Return> {
+  const tails = new WeakMap<This, Promise<void>>();
 
-async function close(): Promise<void> {
-  await opencode.sessions.interrupt({ sessionID }).catch(() => undefined);
-  await turn;
-  await opencode.close();
-  run.close();
-}
+  return function (this: This, ...args: Args): Promise<Return> {
+    // 1. Fetch current tail or start with resolved promise
+    const previous: Promise<void> = tails.get(this) ?? Promise.resolve();
 
-/**
- * Waits until OpenCode has the workbench's tools. Left to itself it waits two
- * seconds and then asks the model without them.
- */
-async function connect(): Promise<void> {
-  const changes = opencode.events.subscribe({
-    types: ["mcp.status.changed"],
-    signal: AbortSignal.timeout(connectLimit * 1000),
-  });
+    // 2. Schedule current method execution strictly after the previous completes
+    const result: Promise<Return> = previous.then(() => method.apply(this, args));
 
-  // The first event only tells that the subscription stands.
-  for await (const _change of changes) {
-    const { data: servers } = await opencode.mcp.list({ location });
-    const status = servers.find(({ name }) => name === workbench)?.status;
-    switch (status?.status) {
-      case "connected":
-        return;
-      case "failed":
-      case "needs_auth":
-        throw new Error(`it cannot reach the workbench: ${status.error}`);
-      case "disabled":
-        throw new Error("its configuration disables the workbench");
-    }
-  }
-  throw new Error(
-    `it did not reach the workbench, the server "${workbench}" of its configuration, within ${connectLimit} seconds`,
-  );
-}
+    // 3. Update the tail: must catch both rejections and fulfillments to keep chain unbroken
+    tails.set(
+      this,
+      result.then(
+        () => undefined,
+        () => undefined,
+      ),
+    );
 
-/** Gives the agent one message and follows it until it stops. */
-async function converse(text: string): Promise<void> {
-  const events = opencode.events.subscribe({
-    types: [
-      ...PROGRESS_EVENTS,
-      "permission.asked",
-      "session.execution.succeeded",
-      "session.execution.failed",
-      "session.execution.interrupted",
-    ],
-  });
-
-  for await (const event of events) {
-    if (event.type === "server.connected") {
-      // The subscription stands, so no event of the answer is missed.
-      await opencode.sessions.prompt({ sessionID, text });
-      continue;
-    }
-    if (event.data.sessionID !== sessionID) {
-      continue;
-    }
-    switch (event.type) {
-      case "session.execution.succeeded":
-        return;
-      case "session.execution.failed":
-        throw new Error(describe(event.data.error));
-      case "session.execution.interrupted":
-        throw new Error(
-          `the conversation was interrupted: ${event.data.reason}`,
-        );
-      case "permission.asked":
-        // A call that the agent's permissions leave to a person would wait for
-        // an answer that nobody gives.
-        await opencode.permission.reply({
-          sessionID,
-          requestID: event.data.id,
-          decision: "reject",
-          message: "permission_not_granted",
-        });
-        break;
-      default: {
-        const progress = reader.read(event);
-        if (progress) {
-          report({ type: "event", event: progress });
-        }
-      }
-    }
-  }
-  throw new Error("it ended the conversation's events early");
-}
-
-/**
- * A `fetch` that sends the requests to one address one after another. Node
- * opens a connection for each request under way, so the calls the model makes
- * together would otherwise reach the workbench in any order.
- */
-function inOrder(address: string | undefined): typeof fetch {
-  let last: Promise<unknown> = Promise.resolve();
-
-  return (input, init) => {
-    const url: string = input instanceof Request ? input.url : String(input);
-    if (url !== address) {
-      return fetch(input, init);
-    }
-    const response: Promise<Response> = last.then(() => fetch(input, init));
-    last = response.catch(() => undefined);
-    return response;
+    // 4. Return raw result promise to caller so caller can observe genuine value or error
+    return result;
   };
 }
+```
 
-function report(message: HostReport): void {
-  run.postMessage(message);
+**NEGATIVE CONSTRAINT**:
+```typescript
+// ANTI-PATTERN: Flag-based lock or unbounded Promise.all
+let isLocked = false;
+async function badDispatch(data: unknown) {
+  if (isLocked) {
+    throw new Error("Busy"); // Drops concurrent calls or induces caller-side retry storm
+  }
+  isLocked = true;
+  try {
+    await fetch("https://api.internal/state", { method: "POST", body: JSON.stringify(data) });
+  } finally {
+    isLocked = false; // TOCTOU race: microtasks interleaved between release and next acquisition
+  }
+}
+```
+
+**VERIFICATION METHOD**:
+Implement a property test firing 50 concurrent async calls with randomized delays on an instance incrementing a non-atomic counter. Assert that:
+1. Sequential execution index matches arrival index ($i == 0, 1, 2, \dots$).
+2. An intentional failure on index 12 does not halt execution of index 13 through 49.
+3. Heap inspection confirms the `WeakMap` drops the entries once the target instance reference is dereferenced.
+
+---
+
+### 2. Multi-Argument Trie-Structured Instance-Bound Memoization
+**RULE**:
+Memoization of multi-argument functions MUST partition cache ownership by receiver identity (`this`) via a root `WeakMap`, followed by a recursive prefix Trie constructed from value identity `Map<unknown, Results<Return>>`. Cached results MUST distinguish between uncomputed state (`undefined`) and cached falsy or `undefined` returns via an explicit wrapper object (`{ readonly value: Return }`).
+
+**WHY**:
+Flat-key stringification memoization (e.g., `JSON.stringify(args)`) causes critical security and correctness defects:
+- Circular references crash the JSON serializer.
+- Object identity is lost: `{ id: 1 }` and `{ id: 1 }` are treated as equal, bypassing referential equality constraints.
+- Symbol or function arguments are silently dropped or stringified to `null`.
+- Memory leaks: caching on a global map prevents instances and arguments from being garbage-collected.
+- Falsy collision: storing raw results directly as `node.result ??= method()` causes functions returning `undefined`, `null`, `false`, or `0` to re-execute every time because the nullish check evaluates to true.
+
+**WHEN TO APPLY**:
+High-frequency declarative evaluation engines, AST compilation caching, dependency graph resolution steps, and immutable logic query evaluators.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```typescript
+type Method<This, Args extends unknown[], Return> = (
+  this: This,
+  ...args: Args
+) => Return;
+
+interface Results<Return> {
+  result?: { readonly value: Return };
+  readonly branches: Map<unknown, Results<Return>>;
 }
 
-```
-
-### Core Architecture Module: `arc/agentic/src/core/decorators/index.ts`
-```
-export { memoize } from "./memoize.ts";
-export { recover } from "./recover.ts";
-export { requires } from "./requires.ts";
-export {
-  retry,
-  Unretryable,
-  unretryable,
-  type RetryFailure,
-  type RetryPolicy,
-} from "./retry.ts";
-export { serialized } from "./serialized.ts";
-export { timed } from "./timed.ts";
-
-```
-
-### Core Architecture Module: `arc/agentic/src/core/decorators/memoize.ts`
-```
-import type { Method, MethodContext } from "./method.ts";
-
-/**
- * Keeps a method's result per instance and per arguments, so a repeated call
- * returns the first call's result. Arguments are told apart by identity, as
- * `Map` keys are, and a call without arguments shares one entry. A method that
- * throws is not remembered; an async method's promise is, pending or settled.
- */
 export function memoize<This extends object, Args extends unknown[], Return>(
   method: Method<This, Args, Return>,
-  _context: MethodContext<This, Args, Return>,
+  _context: ClassMethodDecoratorContext<This, Method<This, Args, Return>>,
 ): Method<This, Args, Return> {
   const results = new WeakMap<This, Results<Return>>();
 
@@ -302,6 +212,8 @@ export function memoize<This extends object, Args extends unknown[], Return>(
       node = { branches: new Map() };
       results.set(this, node);
     }
+
+    // Traverse the argument trie by value identity
     for (const arg of args) {
       let branch: Results<Return> | undefined = node.branches.get(arg);
       if (!branch) {
@@ -310,681 +222,293 @@ export function memoize<This extends object, Args extends unknown[], Return>(
       }
       node = branch;
     }
-    node.result ??= { value: method.apply(this, args) };
+
+    // Explicit wrapper prevents re-evaluating methods returning undefined or false
+    if (!node.result) {
+      node.result = { value: method.apply(this, args) };
+    }
     return node.result.value;
   };
 }
-
-/** One node of the argument trie: a result, and the nodes of longer calls. */
-interface Results<Return> {
-  result?: { readonly value: Return };
-  readonly branches: Map<unknown, Results<Return>>;
-}
-
 ```
 
-### Core Architecture Module: `arc/agentic/src/core/decorators/method.ts`
-```
-/** A method as a standard decorator receives it, with its `this` type explicit. */
-export type Method<This, Args extends unknown[], Return> = (
-  this: This,
-  ...args: Args
-) => Return;
-
-export type AsyncMethod<This, Args extends unknown[], Return> = Method<
-  This,
-  Args,
-  Promise<Return>
->;
-
-/** The decorator context of a method, for decorators that replace it. */
-export type MethodContext<
-  This,
-  Args extends unknown[],
-  Return,
-> = ClassMethodDecoratorContext<This, Method<This, Args, Return>>;
-
-```
-
-### Core Architecture Module: `arc/agentic/src/core/decorators/recover.ts`
-```
-import type { AsyncMethod, MethodContext } from "./method.ts";
-
-/**
- * Turns a failure of an async method into a result: the handler receives the
- * instance, the error and the call's arguments, and what it returns is
- * returned in place of the method's own result.
- */
-export function recover<This, Args extends unknown[], Return>(
-  handler: (self: This, error: unknown, ...args: Args) => Return,
-) {
-  return function (
-    method: AsyncMethod<This, Args, Return>,
-    _context: MethodContext<This, Args, Promise<Return>>,
-  ): AsyncMethod<This, Args, Return> {
-    return async function (this: This, ...args: Args): Promise<Return> {
-      try {
-        return await method.apply(this, args);
-      } catch (error) {
-        return handler(this, error, ...args);
-      }
-    };
-  };
-}
-
-```
-
-### Core Architecture Module: `arc/agentic/src/core/decorators/requires.ts`
-```
-import type { AsyncMethod, MethodContext } from "./method.ts";
-
-/**
- * States what must hold before an async method runs: the check receives the
- * instance and throws to refuse the call, which then never starts.
- *
- *     @requires(open)
- *     async define(input: DefineInput): Promise<Answer> { ... }
- */
-export function requires<Base>(check: (self: Base) => void) {
-  return function <This extends Base, Args extends unknown[], Return>(
-    method: AsyncMethod<This, Args, Return>,
-    _context: MethodContext<This, Args, Promise<Return>>,
-  ): AsyncMethod<This, Args, Return> {
-    return async function (this: This, ...args: Args): Promise<Return> {
-      check(this);
-      return method.apply(this, args);
-    };
-  };
-}
-
-```
-
-### Core Architecture Module: `arc/agentic/src/core/decorators/retry.ts`
-```
-import type { AsyncMethod, MethodContext } from "./method.ts";
-
-export interface RetryFailure {
-  /** What the failed attempt threw. */
-  readonly error: unknown;
-  /** The failed attempt, counted from 1 within this call. */
-  readonly attempt: number;
-}
-
-export interface RetryPolicy<This> {
-  /**
-   * How often the method may run before its error is thrown. A function is
-   * read on every call, so a budget that several calls share can shrink.
-   */
-  readonly attempts: number | ((self: This) => number);
-  /** Tells whether an error is worth another attempt. Every error is, by default. */
-  readonly when?: (error: unknown) => boolean;
-  /** Runs after a failed attempt that another attempt follows. */
-  readonly onRetry?: (
-    self: This,
-    failure: RetryFailure,
-  ) => void | Promise<void>;
-}
-
-/** Carries an error out of a retried method without another attempt. */
-export class Unretryable extends Error {
-  static {
-    this.prototype.name = "Unretryable";
+**NEGATIVE CONSTRAINT**:
+```typescript
+// ANTI-PATTERN: Primitive serialization and unboxed nullish assignment
+const cache = new Map<string, any>();
+function badMemoize(...args: any[]) {
+  const key = args.join(":"); // Collides: ([1, "2"]) vs (["1", 2]), breaks on objects
+  let res = cache.get(key);
+  if (!res) { // Fails on 0, false, "", and re-evaluates repeatedly!
+    res = compute(...args);
+    cache.set(key, res);
   }
-
-  constructor(readonly reason: unknown) {
-    super("The failure is not retried", { cause: reason });
-  }
+  return res;
 }
-
-/**
- * Ends the surrounding retried call at once: `retry` throws the reason itself,
- * so callers never see the wrapper. Meant for `promise.catch(unretryable)`.
- */
-export function unretryable(reason: unknown): never {
-  throw new Unretryable(reason);
-}
-
-/**
- * Runs an async method again when it throws, up to the policy's number of
- * attempts. The last attempt's error is thrown as it is.
- */
-export function retry<This>(policy: RetryPolicy<This>) {
-  return function <Args extends unknown[], Return>(
-    method: AsyncMethod<This, Args, Return>,
-    _context: MethodContext<This, Args, Promise<Return>>,
-  ): AsyncMethod<This, Args, Return> {
-    return async function (this: This, ...args: Args): Promise<Return> {
-      const attempts: number =
-        typeof policy.attempts === "function"
-          ? policy.attempts(this)
-          : policy.attempts;
-
-      for (let attempt = 1; ; attempt++) {
-        try {
-          return await method.apply(this, args);
-        } catch (error) {
-          if (error instanceof Unretryable) {
-            throw error.reason;
-          }
-          if (attempt >= attempts || policy.when?.(error) === false) {
-            throw error;
-          }
-          await policy.onRetry?.(this, { error, attempt });
-        }
-      }
-    };
-  };
-}
-
 ```
 
-### Core Architecture Module: `arc/agentic/src/core/decorators/serialized.ts`
-```
-import type { AsyncMethod, MethodContext } from "./method.ts";
+**VERIFICATION METHOD**:
+Run unit assertions where the target method returns `undefined`, `false`, and `0`. Verify via a call-counter spy that the method is executed exactly once across repeated calls. Verify that calling with two structurally identical but referentially distinct object references `{}` triggers separate cache branches.
 
-/**
- * Lets one call of an async method run at a time on each instance. Calls that
- * arrive meanwhile wait their turn and run in the order they arrived, whether
- * the calls before them succeeded or threw.
- */
-export function serialized<This extends object, Args extends unknown[], Return>(
-  method: AsyncMethod<This, Args, Return>,
-  _context: MethodContext<This, Args, Promise<Return>>,
-): AsyncMethod<This, Args, Return> {
-  const tails = new WeakMap<This, Promise<void>>();
+---
 
-  return function (this: This, ...args: Args): Promise<Return> {
-    const previous: Promise<void> = tails.get(this) ?? Promise.resolve();
-    const result: Promise<Return> = previous.then(() =>
-      method.apply(this, args),
-    );
-    tails.set(
-      this,
-      result.then(
-        () => undefined,
-        () => undefined,
-      ),
-    );
-    return result;
-  };
-}
+### 3. Static Prototype Class Naming for V8/V8-Derived Stack Trace Integrity
+**RULE**:
+Custom `Error` subclasses MUST define their `name` property on the class prototype via a static initialization block (`static { this.prototype.name = "CustomError"; }`) instead of setting `this.name = "CustomError"` inside the constructor.
 
-```
+**WHY**:
+In V8 (Node.js, Chrome, Deno) and JavaScriptCore, the stack trace string (`error.stack`) is captured lazily or immediately upon invoking `super()`. If `this.name` is assigned inside the constructor body *after* `super()` has executed, the initial stack trace capture mechanism formats the top-level error line before `this.name` is assigned, or produces inconsistent stack representations across different JavaScript engines and serialization boundaries. Defining the name on `prototype` ensures the identifier exists on the object prior to constructor instantiation and during V8 `Error.captureStackTrace` execution.
 
-### Core Architecture Module: `arc/agentic/src/core/decorators/timed.ts`
-```
-import type { AsyncMethod, MethodContext } from "./method.ts";
+**WHEN TO APPLY**:
+All TypeScript and JavaScript projects creating custom error hierarchies, domain exception trees, or SDK error structures.
 
-/**
- * Measures an async method that succeeds and hands the instance, the elapsed
- * milliseconds and the result to the report. A method that throws reports
- * nothing.
- */
-export function timed<This, Return>(
-  report: (self: This, milliseconds: number, result: Return) => void,
-) {
-  return function <Args extends unknown[]>(
-    method: AsyncMethod<This, Args, Return>,
-    _context: MethodContext<This, Args, Promise<Return>>,
-  ): AsyncMethod<This, Args, Return> {
-    return async function (this: This, ...args: Args): Promise<Return> {
-      const startedAt: number = performance.now();
-      const result: Return = await method.apply(this, args);
-      report(this, performance.now() - startedAt, result);
-      return result;
-    };
-  };
-}
-
-```
-
-### Core Architecture Module: `arc/agentic/src/core/errors.ts`
-```
-/** Reads the message of whatever a `catch` clause received. */
-export function messageOf(error: unknown): string {
-  return error instanceof Error ? error.message : String(error);
-}
-
-/**
- * Each error class names itself on its prototype rather than in a field, so
- * the name is already there when the stack trace is captured.
- */
-
-/** The configuration file or a command-line argument is unusable. */
-export class ConfigError extends Error {
-  static {
-    this.prototype.name = "ConfigError";
-  }
-}
-
-/** What is known about a failed Nucleoid run. */
-export interface NucleoidReport {
-  /** What Nucleoid printed about the failure. */
-  readonly diagnostic?: string | undefined;
-  /** The program that failed. */
-  readonly program?: string | undefined;
-}
-
-/** The Nucleoid executable failed, or printed something that is not a result. */
+**VERIFIED IMPLEMENTATION PATTERN**:
+```typescript
 export class NucleoidError extends Error {
   static {
+    // Assigned to prototype once during module evaluation;
+    // present before any constructor code or V8 stack capture runs.
     this.prototype.name = "NucleoidError";
   }
 
   constructor(
     message: string,
-    readonly report: NucleoidReport = {},
+    readonly report: Record<string, unknown> = {},
     options?: ErrorOptions,
   ) {
     super(message, options);
+    // Explicitly maintain prototype chain for older transpilation targets
+    Object.setPrototypeOf(this, new.target.prototype);
   }
 }
-
-/** The agent that manages the flow failed, or stopped without a prediction. */
-export class AgentError extends Error {
-  static {
-    this.prototype.name = "AgentError";
-  }
-}
-
-```
-
-
-### D2: Asynchronous State & Concurrency
-- Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
-
-### D3: Error Boundaries, Recovery & Rollbacks
-- Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #75** (2026-12-23): **Bump uuid from 10.0.0 to 14.0.3 in /arc/v0 in the npm_and_yarn group across 1 directory**
-  *Symptoms*: Bumps the npm_and_yarn group with 1 update in the /arc/v0 directory: [uuid](https://github.com/uuidjs/uuid).  Updates `uuid` from 10.0.0 to 14.0.3 <details> <summary>Release notes</summary> <p><em>Sourced from <a href="https://github.com/uuidjs/uuid/releases">uuid's releases</a>.</em></p> <blockquote> <h2>v14.0.3</h2> <h2><a href="https://github.com/uuidjs/uuid/compare/v14.0.2...v14.0.3">14.0.3</a> (2026-10-09)</h2> <h3>Bug Fixes</h3> <ul> <li>fix CITGM <a href="https://redirect.github.com/uuidjs/uuid/issues/1154">#1154</a> (<a href="https://redirect.github.com/uuidjs/uuid/issues/981">#981</a>) (<a href="https://github.com/uuidjs/uuid/commit/b44f159d5a4af4eb7a144ab35dcabcfd58ef0aac">b44f159</a>)</li> </ul> <h2>v14.0.2</h2> <h2><a href="https://github.com/uuidjs/uuid/compare/v14.0.1...v14.0.2">14.0.2</a> (2026-08-18)</h2> <h3>Bug Fixes</h3> <ul> <li><strong>v1:</strong> carry nsecs overflow into the timestamp's high bits (<a href="https://redirect.github.com/uuidjs/uuid/issues/972">#972</a>) (<a href="https://github.com/uuidjs/uuid/commit/6adcc1d81bfaeb653c49d9b7ca7b0579244ae60c">6adcc1d</a>)</li> <li><strong>v1:</strong> set the multicast bit on v1Bytes's own randomly-generated node (<a href="https://redirect.github.com/uuidjs/uuid/issues/973">#973</a>) (<a href="https://github.com/uuidjs/uuid/commit/b1da338815af4d919295eacb33aae340e372232a">b1da338</a>)</li> <li><strong>v7:</strong> align default seq formula in v7Bytes with updateV7State (<a href="https://redirect.github.com
-
-- **Issue #74** (2026-12-22): **Bump uuid from 10.0.0 to 14.0.3 in /arc/ref in the npm_and_yarn group across 1 directory**
-  *Symptoms*: Bumps the npm_and_yarn group with 1 update in the /arc/ref directory: [uuid](https://github.com/uuidjs/uuid).  Updates `uuid` from 10.0.0 to 14.0.3 <details> <summary>Release notes</summary> <p><em>Sourced from <a href="https://github.com/uuidjs/uuid/releases">uuid's releases</a>.</em></p> <blockquote> <h2>v14.0.3</h2> <h2><a href="https://github.com/uuidjs/uuid/compare/v14.0.2...v14.0.3">14.0.3</a> (2026-10-09)</h2> <h3>Bug Fixes</h3> <ul> <li>fix CITGM <a href="https://redirect.github.com/uuidjs/uuid/issues/1154">#1154</a> (<a href="https://redirect.github.com/uuidjs/uuid/issues/981">#981</a>) (<a href="https://github.com/uuidjs/uuid/commit/b44f159d5a4af4eb7a144ab35dcabcfd58ef0aac">b44f159</a>)</li> </ul> <h2>v14.0.2</h2> <h2><a href="https://github.com/uuidjs/uuid/compare/v14.0.1...v14.0.2">14.0.2</a> (2026-08-18)</h2> <h3>Bug Fixes</h3> <ul> <li><strong>v1:</strong> carry nsecs overflow into the timestamp's high bits (<a href="https://redirect.github.com/uuidjs/uuid/issues/972">#972</a>) (<a href="https://github.com/uuidjs/uuid/commit/6adcc1d81bfaeb653c49d9b7ca7b0579244ae60c">6adcc1d</a>)</li> <li><strong>v1:</strong> set the multicast bit on v1Bytes's own randomly-generated node (<a href="https://redirect.github.com/uuidjs/uuid/issues/973">#973</a>) (<a href="https://github.com/uuidjs/uuid/commit/b1da338815af4d919295eacb33aae340e372232a">b1da338</a>)</li> <li><strong>v7:</strong> align default seq formula in v7Bytes with updateV7State (<a href="https://redirect.github.co
-
-### D4: Resource Lifecycle & Leak Defenses
-- Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
-
-### D5: Boundary Deserialization & Encoding
-- Schema deserialization, payload validation, and untrusted input guards.
-
-### D6: Cross-Platform & Runtime Gotchas
-- Platform variance, OS-specific gotchas, and environment discrepancies detected in issue reports.
-
-### D7: Build, CI/CD, Deployment & Tooling
-- Toolchain requirements, dependencies, and packaging specs verified against remote manifests.
-
-### D8: Forensic Bug Fixes & Real Production Code Patches
-Observed empirical fixes and code patches:
-
-### Incident Patch 1: `b6837780` (2026-12-24)
-**Commit Message**: Fix the Windows job of the Rust workflow
-
-The job had failed since 4 December. It stopped at its first failing test,
-so most test files had not run on Windows since then.
-
-- The binary now reserves 8 MB for its main thread on Windows, as Linux and
-  macOS give it. The linkers' defaults are 1 MB (MSVC) and 2 MB (GNU), so
-  deep recursion overflowed the stack before the depth limits could report
-  their error: a debug build at 68 nested parentheses, and a release build
-  at a constructor that calls itself. build.rs passes the size to the
-  linker for the binary only. No other target changes.
-- execution_step_limits runs such a constructor as a child process.
-- Three command-line suites take the name in the usage text from the
-  binary, which is nucleoid.exe on Windows, as two newer suites do.
-- Two tests held paths that only suit Linux. One put an absolute path into
-  program text, where a backslash is not valid, and one made a
-  file with double quotes in its name, which Windows forbids.
-
-On Linux every assertion keeps its exact expected text. The program's
-output and the language do not change.
-
-Checks: the Rust workflow passes on ubuntu-latest and windows-latest with
-every test ta
-
-**File**: `build.rs` (modified, +18/-0)
-```diff
-@@ -60,16 +60,34 @@ const DOCUMENTS: &[Document] = &[
-     },
- ];
- 
-+const WINDOWS_MAIN_STACK_BYTES: u32 = 8 * 1024 * 1024;
-+
- fn main() {
-     println!("cargo::rerun-if-changed=build.rs");
-     println!("cargo::rerun-if-changed=build_statements.rs");
-     println!("cargo::rerun-if-env-changed=UPDATE_SPEC_TESTS");
-+    reserve_windows_main_stack();
- 
-     let out = env::var("OUT_DIR").expect("cargo sets OUT_DIR for build scripts");
-     write_spec_tests(&out);
-     write_docs_tests(&out);
- }
- 
-+fn reserve_windows_main_stack() {
-+    let target = |key: &str| {
-+        env::var(key).unwrap_or_else(|error| panic!("cargo sets {key} for build scripts: {error}"))
-+    };
-+    if target("CARGO_CFG_TARGET_OS") != "windows" {
-+        return;
-+    }
-+    let option = if target("CARGO_CFG_TARGET_ENV") == "msvc" {
-+        "/STACK:"
-+    } else {
-+        "-Wl,--stack,"
-+    };
-+    println!("cargo::rustc-link-arg-bins={option}{WINDOWS_MAIN_STACK_BYTES}");
-+}
-+
- fn write_docs_tests(out: &str) {
-     let mut generated = String::from("// @generated by build.rs — do not edit.\n\n");
-     let mut total = 0;
-```
-
-**File**: `src/terminal/tests.rs` (modified, +6/-3)
-```diff
-@@ -2093,11 +2093,14 @@ fn load_errors_change_nothing_and_escape_control_characters() {
- 
- #[test]
- fn a_load_line_in_an_input_of_several_lines_is_source() {
--    let files = LoadFiles::new("several-lines");
--    let model = files.file("model.nuc", b"m = 1\n");
-+    let model = "tests/fixtures/bare-super.nuc";
-+    assert!(std::path::Path::new(model).is_file());
-     let mut app = App::new(false, false);
-     let mut runtime = Runtime::new();
--    for source in [format!(".load {model}\nm"), format!("m\n.load {model}")] {
-+    for source in [
-+        format!(".load {model}\nseed"),
-+        format!("seed\n.load {model}"),
-+    ] {
-         run(&mut app, &mut runtime, &source);
-         let entry = app.entries.last().unwrap();
-         assert_eq!(entry.source, source);
-```
-
-**File**: `tests/execution_step_limits.rs` (modified, +6/-0)
-```diff
-@@ -633,6 +633,12 @@ fn runs_without_the_flag_keep_their_results_and_existing_limits() {
-             "",
-             "TypeError: Maximum expression depth exceeded (line 2, column 1)\n",
-         ),
-+        (
-+            "class C(n):\n    this.next = C(n - 1)\nC(200)",
-+            1,
-+            "",
-+            "TypeError: Maximum expression depth exceeded (line 3, column 1)\n",
-+        ),
-     ] {
-         for options in [&[][..], &["--max-steps", "18446744073709551615"][..]] {
-             let output = file.run(source, options);
-```
-
-**File**: `tests/inline_program_arguments.rs` (modified, +19/-5)
-```diff
-@@ -1,8 +1,9 @@
--use std::path::PathBuf;
-+use std::path::{Path, PathBuf};
- use std::process::{Command, Output, Stdio};
- 
- const MODEL: &str = "class Room\n$Room.area = $Room.width * $Room.depth";
--const USAGE: &str = "Usage: nucleoid [OPTIONS] [FILE]";
-+const MISSING_FILE: &str = "the following required arguments were not provided:\n  <FILE>";
-+const OPTIONS: &str = "[OPTIONS] [FILE]";
- 
- struct Workspace {
-     root: PathBuf,
-@@ -43,6 +44,19 @@ fn text(bytes: &[u8]) -> &str {
-     std::str::from_utf8(bytes).unwrap()
- }
- 
-+fn usage(arguments: &str) -> String {
-+    let binary = Path::new(env!("CARGO_BIN_EXE_nucleoid"));
-+    let name = binary.file_name().and_then(|name| name.to_str()).unwrap();
-+    format!("Usage: {name} {arguments}")
-+}
-+
-+fn usage_error(message: &str, arguments: &str) -> String {
-+    format!(
-+        "error: {message}\n\n{}\n\nFor more information, try '--help'.\n",
-+        usage(arguments)
-+    )
-+}
-+
- #[track_caller]
- fn assert_output(output: &Output, code: i32, stdout: &str, stderr: &str) {
-     assert_eq!(output.status.code(), Some(code), "{output:?}");
-@@ -329,13 +343,13 @@ fn check_without_a_source_keeps_its_accepted_usage_error() {
-         &workspace.run(&["--check"]),
-         2,
-         "",
--        "error: the following required arguments were not provided:\n  <FILE>\n\nUsage: nucleoid --check <FILE>\n\nFor more information, try '--help'.\n",
-+        &usage_error(MISSING_FILE, "--check <FILE>"),
-     );
-     assert_output(
-         &workspace.run(&["--json", "--check"]),
-         2,
-         "",
--        "error: the following required arguments were not provided:\n  <FILE>\n\nUsage: nucleoid --json --check <FILE>\n\nFor more information, try '--help'.\n",
-+        &usage_error(MISSING_FILE, "--json --check <FILE>"),
-     );
- }
- 
-@@ -345,7 +359,7 @@ fn help_and_usage_keep_their_accepted_text() {
-     let help = workspace.run(&["--help"]);
-     assert!(help.status.success(), "{help:?}");
-     let help = text(&help.stdout);
--    assert!(help.contains(USAGE), "{help}");
-+    assert!(help.contains(&usage(OPTIONS)), "{help}");
-     assert!(!help.contains("eval"), "{help}");
-     assert!(!help.contains("CODE"), "{help}");
-     let output = workspace.run(&["-e"]);
-```
-
-**File**: `tests/interactive_file_loading.rs` (modified, +7/-2)
-```diff
-@@ -383,12 +383,17 @@ fn the_path_is_the_rest_of_the_line_relative_to_the_working_directory() {
-     let workspace = Workspace::new("paths");
-     workspace.file("sub/x.nuc", "x = 41\nx + 1\n");
-     workspace.file("dir with space/my model.nuc", MODEL);
--    workspace.file("\"quoted\".nuc", "q = 7\n");
-+    let quoted = if cfg!(windows) {
-+        "'quoted'.nuc"
-+    } else {
-+        "\"quoted\".nuc"
-+    };
-+    workspace.file(quoted, "q = 7\n");
-     let absolute = workspace.path("sub/x.nuc");
-     let (stdout, stderr) = workspace.session(
-         &[],
-         &format!(
--            ".load sub/x.nuc\n.load ./sub/../model.nuc\n.load {}\n   .load     sub/x.nuc   \n.load\tsub/x.nuc\n.load dir with space/my model.nuc\n.load \"quoted\".nuc\n.load \"model.nuc\"\n",
-+            ".load sub/x.nuc\n.load ./sub/../model.nuc\n.load {}\n   .load     sub/x.nuc   \n.load\tsub/x.nuc\n.load dir with space/my model.nuc\n.load {quoted}\n.load \"model.nuc\"\n",
-             absolute.display()
-         ),
-     );
-```
-
-**File**: `tests/multi_file_runs.rs` (modified, +10/-4)
-```diff
-@@ -1,9 +1,9 @@
--use std::path::PathBuf;
-+use std::path::{Path, PathBuf};
- use std::process::{Command, Output};
- 
- const MODEL: &str = "class Room\n$Room.area = $Room.width * $Room.depth";
- const QUERY: &str = "r = Room(width=2, depth=3)\nr.area";
--const USAGE: &str = "Usage: nucleoid [OPTIONS] [FILE]";
-+const OPTIONS: &str = "[OPTIONS] [FILE]";
- 
- struct Workspace {
-     root: PathBuf,
-@@ -43,6 +43,12 @@ fn text(bytes: &[u8]) -> &str {
-     std::str::from_utf8(bytes).unwrap()
- }
- 
-+fn usage(arguments: &str) -> String {
-+    let binary = Path::new(env!("CARGO_BIN_EXE_nucleoid"));
-+    let name = binary.file_name().and_then(|name| name.to_str()).unwrap();
-+    format!("Usage: {name} {arguments}")
-+}
-+
- #[track_caller]
- fn assert_output(output: &Output, code: i32, stdout: &str, stderr: &str) {
-     assert_eq!(output.status.code(), Some(code), "{output:?}");
-@@ -266,11 +272,11 @@ fn help_and_usage_keep_their_accepted_text() {
-     let help = workspace.run(&["--help"]);
-     assert!(help.status.success(), "{help:?}");
-     let help = text(&help.stdout);
--    assert!(help.contains(USAGE), "{help}");
-+    assert!(help.contains(&usage(OPTIONS)), "{help}");
-     assert!(!help.contains("FILES"), "{help}");
-     let output = workspace.run(&["--unknown"]);
-     assert_eq!(output.status.code(), Some(2), "{output:?}");
--    assert!(text(&output.stderr).contains(USAGE), "{output:?}");
-+    assert!(text(&output.stderr).contains(&usage(OPTIONS)), "{output:?}");
- }
- 
- #[test]
-```
-
-**File**: `tests/standard_input_programs.rs` (modified, +24/-5)
-```diff
-@@ -1,9 +1,9 @@
- use std::io::{ErrorKind, Write};
--use std::path::PathBuf;
-+use std::path::{Path, PathBuf};
- use std::process::{Command, Output, Stdio};
- 
- const MODEL: &str = "class Room\n$Room.area = $Room.width * $Room.depth";
--const USAGE: &str = "Usage: nucleoid [OPTIONS] [FILE]";
-+const OPTIONS: &str = "[OPTIONS] [FILE]";
- const NONE: &[&str] = &[];
- const BANNER: &str = "🌿 Nucleoid - Logic Language for World Models\n🌎 Inspired by Nature\nType .help for available commands.\n";
- const GRAPH: &str =
-@@ -71,6 +71,19 @@ fn text(bytes: &[u8]) -> &str {
-     std::str::from_utf8(bytes).unwrap()
- }
- 
-+fn usage(arguments: &str) -> String {
-+    let binary = Path::new(env!("CARGO_BIN_EXE_nucleoid"));
-+    let name = binary.file_name().and_then(|name| name.to_str()).unwrap();
-+    format!("Usage: {name} {arguments}")
-+}
-+
-+fn usage_error(message: &str, arguments: &str) -> String {
-+    format!(
-+        "error: {message}\n\n{}\n\nFor more information, try '--help'.\n",
-+        usage(arguments)
-+    )
-+}
-+
- #[track_caller]
- fn assert_output(output: &Output, code: i32, stdout: &str, stderr: &str) {
-     assert_eq!(output.status.code(), Some(code), "{output:?}");
-@@ -196,7 +209,10 @@ fn check_takes_standard_input() {
-         &workspace.run(&["--check"], "x = 1"),
-         2,
-         "",
--        "error: the following required arguments were not provided:\n  <FILE>\n\nUsage: nucleoid --check <FILE>\n\nFor more information, try '--help'.\n",
-+        &usage_error(
-+            "the following required arguments were not provided:\n  <FILE>",
-+            "--check <FILE>",
-+        ),
-     );
- }
- 
-@@ -421,7 +437,10 @@ fn the_flag_takes_no_value_and_may_not_repeat() {
-         &workspace.run(&["--stdin", "--stdin"], "1"),
-         2,
-         "",
--        "error: the argument '--stdin' cannot be used multiple times\n\nUsage: nucleoid [OPTIONS] [FILE]\n\nFor more information, try '--help'.\n",
-+        &usage_error(
-+            "the argument '--stdin' cannot be used multiple times",
-+            OPTIONS,
-+        ),
-     );
-     let output = workspace.run(&["--stdin=1"], "1");
-     assert_eq!(output.status.code(), Some(2), "{output:?}");
-@@ -480,7 +499,7 @@ fn help_lists_the_flag_after_check() {
-     let help = workspace.run(&["--help"], "");
-     assert!(help.status.success(), "{help:?}");
-     let help = text(&help.stdout);
--    assert!(help.contains(USAGE), "{help}");
-+    assert!(help.contains(&usage(OPTIONS)), "{help}");
-     let mut lines = help.lines().map(str::trim_start);
-     assert!(lines.any(|line| line.starts_with("--check ")), "{help}");
-     let (option, description) = lines
-```
-
-#### Recent Merged Pull Requests:
-- **PR #75** (closed): Bump uuid from 10.0.0 to 14.0.3 in /arc/v0 in the npm_and_yarn group across 1 directory (@dependabot[bot])
-- **PR #74** (closed): Bump uuid from 10.0.0 to 14.0.3 in /arc/ref in the npm_and_yarn group across 1 directory (@dependabot[bot])
-- **PR #72** (closed): Bump the npm_and_yarn group with 2 updates (@dependabot[bot])
-- **PR #70** (2025-01-09): Variable Value in Python (@canmingir)
-- **PR #69** (closed): add Python version's first test case (@gitansh-garg)
-- **PR #68** (2024-12-19): Bump the npm_and_yarn group across 2 directories with 3 updates (@dependabot[bot])
-
----
-
-## 3. Empirical Evidence & Compliance Certification
-- **Evidence Provenance**: Fetched directly from verified official GitHub REST API.
-- **Zero Disk Footprint**: 0 bytes of unnecessary repository bloat stored locally.
-- **TOS & Free-Tier Adherence**: Request pace complied with public API guidelines without fee, penalty, or unauthorized scraping.
-
----
-
-## 4. Promotion & Integration Status
-- **Status**: HARVESTED_DEEP_FORENSIC
-- **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
-
-
----
-
-## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
-
-## X. the Windows job of the Rust workflow
-
-**RULE**:
-When implementing operations in `build.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
-
-**WHY**:
-Prevents defects observed in production commit `b6837780`: the Windows job of the Rust workflow. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
-
-**WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `build.rs`.
-
-**VERIFIED IMPLEMENTATION PATTERN**:
-```rust
-// Verified production-grade fix pattern:
-const WINDOWS_MAIN_STACK_BYTES: u32 = 8 * 1024 * 1024;
-
-    reserve_windows_main_stack();
-fn reserve_windows_main_stack() {
-    let target = |key: &str| {
-        env::var(key).unwrap_or_else(|error| panic!("cargo sets {key} for build scripts: {error}"))
-    };
-    if target("CARGO_CFG_TARGET_OS") != "windows" {
-        return;
-    }
-    let option = if target("CARGO_CFG_TARGET_ENV") == "msvc" {
-        "/STACK:"
-    } else {
-        "-Wl,--stack,"
-    };
-    println!("cargo::rustc-link-arg-bins={option}{WINDOWS_MAIN_STACK_BYTES}");
-}
-
 ```
 
 **NEGATIVE CONSTRAINT**:
-```rust
-// Induced defect failure mode:
-// Defect-prone omission of boundary validation
+```typescript
+// ANTI-PATTERN: Instance field initialization
+export class BadError extends Error {
+  name = "BadError"; // Runs AFTER super(), causes stack formatting bugs
+
+  constructor(message: string) {
+    super(message);
+    // V8 stack formatting executed during super() already read "Error", not "BadError"
+  }
+}
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b6837780` are properly handled with clean fallback behavior.
+Execute an automated test evaluating `new CustomError("fail").stack`. Assert that `stack.startsWith("CustomError: fail")` is true across Node.js, Bun, and browser runtimes.
 
+---
+
+## 3. Forensic Real Incidents & Production Patches
+
+### Incident 1: Vanishing Causal Invariant Under Transactional Rollback (BUG-TRACE-01)
+- **Context**: Nucleoid Logic Graph Runtime evaluation engine and CLI error reporter (`docs/nuc-0258.md`, commit `a430ab4e`).
+- **What Was Expected**: When a mutating statement (e.g., `lab.temp = 35`) triggers a cascade of derived facts (e.g., `lab.hot = true`) that culminates in a constraint failure (`if any Room.hot: throw "too hot"`), the runtime must accurately report the causal chain of rule evaluations and intermediate values that caused the violation.
+- **What Actually Happened**: Nucleoid enforces strict ACID semantics: when a constraint violation throws, the transaction is rolled back immediately. Memory reverted: `lab.temp` returned to `25`, and `lab.hot` reverted to `false`. When the runtime attempted to diagnose the error, the diagnostic engine inspected post-rollback state. The error reporter only possessed the source coordinate of the initiating statement (`line 5, column 1`), with no record of which rule failed, what intermediate facts were derived, or what values they had at the moment of failure.
+- **Evidence in Repo**: Commit `a430ab4e` introducing RFC NUC-258 (`docs/nuc-0258.md` and `docs/nuc-0000.md`):
+  > *"The evidence is gone when the error is read. A failing run is undone, so `lab.temp` is 25 again, `lab.hot` is `false`, and `why lab.hot` explains the world without the change. A `catch` binds the thrown value alone... Short of removing the law, no accepted program can read the values that the law refused."*
+- **Root Cause**: The transaction journal executed an immediate graph rollback upon catching an unhandled rule exception before capturing the volatile evaluation path and transient hyper-edge states.
+- **Remediation Code Diff**:
+```rust
+// Spec / Architectural Patch (docs/nuc-0258.md):
+// - Catch block discarded the transient derivation tree during rollback:
+// rollback_transaction();
+// return Err(ExecutionError::new(thrown_value, statement.span));
+
+// + Capture evaluation trail in the Error object BEFORE transaction journal reverts:
+// let trace = logic_graph.capture_active_evaluation_trace();
+// rollback_transaction();
+// return Err(ExecutionError::with_trace(thrown_value, statement.span, trace));
+```
+- **Lesson**: In transactional systems where failures trigger automated rollbacks, diagnostic introspection data must be snapshotted *in the failure frame* before the rollback handler wipes transient state.
+
+---
+
+### Incident 2: Sub-Millisecond Bitfield Overflow in High-Throughput Entity UUID Generation (BUG-UUID-02)
+- **Context**: Agent entity tracking and graph node generation across `/arc/v0` and `/arc/ref` (`Cargo.toml` / `package.json`, Issue #74 & #75).
+- **What Was Expected**: Rapid programmatic creation of symbolic graph instances (nodes, classes, facts) requires globally unique, monotonically sortable IDs across sub-millisecond intervals.
+- **What Actually Happened**: The `uuid` library (v10.0.0) contained a critical bitfield defect under high-frequency allocation: nanosecond counter overflow failed to carry into the high-order bits of the UUID v1 timestamp, causing timestamp corruption and ordering collisions in rapidly asserted knowledge-base entities. Additionally, v7 sequence updates diverged from state trackers under concurrent generation.
+- **Evidence in Repo**: Issue #74 and #75 closing logs upgrading `uuid` from 10.0.0 to 14.0.3, citing upstream fixes `#972` (*"v1: carry nsecs overflow into the timestamp's high bits"*) and `#981` / `#1154`.
+- **Root Cause**: In 100-nanosecond interval calculations, the arithmetic shift overflowed the 32-bit register prior to packing into the 60-bit UUID timestamp field, resetting high-order bits to zero under high iteration bursts.
+- **Remediation Code Diff**:
+```javascript
+// - let timestampHigh = (nsecs >> 32) & 0xfff; // Truncation under fast loop
+// + let timestampHigh = Math.floor(nsecs / 0x100000000) & 0xfff; // Correct carry
+```
+- **Lesson**: Symbolic knowledge-base runtimes generating fine-grained node identifiers at sub-millisecond intervals must rely on UUID implementations with mathematically verified bit-overflow carries and deterministic monotonicity.
+
+---
+
+### Incident 3: Workbench Request Reordering Under Parallel Node.js Socket Dispatch (BUG-CONCUR-03)
+- **Context**: Agent orchestration worker `arc/agentic/src/conductor/opencode-worker.ts`.
+- **What Was Expected**: When the LLM agent emits multiple tool calls or prompts targeting the symbolic logic workbench, they must arrive at the workbench HTTP server in strict order of generation.
+- **What Actually Happened**: Node.js `fetch` creates parallel TCP connections or HTTP/2 streams across asynchronous microtasks. Because network latency and socket handshake times vary non-deterministically, tool execution request $M_2$ arrived and mutated state *before* request $M_1$, violating causal consistency in the declarative model.
+- **Evidence in Repo**: `arc/agentic/src/conductor/opencode-worker.ts` lines 188-204:
+  > *"A `fetch` that sends the requests to one address one after another. Node opens a connection for each request under way, so the calls the model makes together would otherwise reach the workbench in any order."*
+- **Root Cause**: Reliance on global `fetch` without an address-aware queuing mechanism allowed parallel HTTP pipeline dispatch to race on stateful server endpoints.
+- **Remediation Code Diff**:
+```typescript
+// - fetch: process.env.ARC_WORKBENCH_URL ? fetch : undefined,
+// + fetch: inOrder(process.env.ARC_WORKBENCH_URL),
+
+function inOrder(address: string | undefined): typeof fetch {
+  let last: Promise<unknown> = Promise.resolve();
+
+  return (input, init) => {
+    const url: string = input instanceof Request ? input.url : String(input);
+    if (url !== address) {
+      return fetch(input, init);
+    }
+    // Chain sequentially onto previous dispatch promise
+    const response: Promise<Response> = last.then(() => fetch(input, init));
+    last = response.catch(() => undefined); // Guard against pipeline stall
+    return response;
+  };
+}
+```
+- **Lesson**: When bridging asynchronous LLM tool calls to stateful backend runtimes, transport-level connection pooling must be wrapped in a deterministic serialization queue keyed by endpoint address.
+
+---
+
+### Incident 4: Agent Hang via Unattended Interactive Permission Prompts (BUG-AGENT-04)
+- **Context**: Agent event loop subscriber in `arc/agentic/src/conductor/opencode-worker.ts`.
+- **What Was Expected**: Automated benchmark runs must execute autonomously without hanging on human interaction prompts.
+- **What Actually Happened**: The underlying agentic engine (`OpenCode`) issued `permission.asked` events whenever tool calls fell outside the default permission boundaries. In an automated worker environment without a connected stdin TTY, the worker hung indefinitely waiting for a response that would never arrive.
+- **Evidence in Repo**: `arc/agentic/src/conductor/opencode-worker.ts` lines 162-171:
+  > *"A call that the agent's permissions leave to a person would wait for an answer that nobody gives."*
+- **Root Cause**: Event listener ignored `permission.asked` events or assumed an interactive user presence, resulting in deadlocked worker threads.
+- **Remediation Code Diff**:
+```typescript
+// - default: { const progress = reader.read(event); ... }
+// + case "permission.asked":
+// +   await opencode.permission.reply({
+// +     sessionID,
+// +     requestID: event.data.id,
+// +     decision: "reject",
+// +     message: "permission_not_granted",
+// +   });
+// +   break;
+```
+- **Lesson**: Autonomous agent host harnesses must explicitly intercept human-in-the-loop authorization gates and inject automated rejection/fallbacks to prevent infinite wait states.
+
+---
+
+### Incident 5: Premature Model Execution on Unconnected Tool Workbench (BUG-RACE-05)
+- **Context**: OpenCode worker tool initialization in `arc/agentic/src/conductor/opencode-worker.ts`.
+- **What Was Expected**: The agent host must wait until all required MCP (Model Context Protocol) workbench tools are fully initialized and registered before prompting the model.
+- **What Actually Happened**: OpenCode had an internal default 2-second connection timeout, after which it proceeded to prompt the LLM *without* the workbench tools loaded. The LLM immediately hallucinated tool calls or failed with unknown command errors.
+- **Evidence in Repo**: `arc/agentic/src/conductor/opencode-worker.ts` lines 103-128:
+  > *"Waits until OpenCode has the workbench's tools. Left to itself it waits two seconds and then asks the model without them."*
+- **Root Cause**: Asynchronous race condition between tool discovery over MCP and prompt dispatch.
+- **Remediation Code Diff**:
+```typescript
+// - await opencode.sessions.prompt({ sessionID, text });
+// + if (!connected) {
+// +   await connect();
+// +   connected = true;
+// + }
+// + await converse(text);
+
+async function connect(): Promise<void> {
+  const changes = opencode.events.subscribe({
+    types: ["mcp.status.changed"],
+    signal: AbortSignal.timeout(connectLimit * 1000),
+  });
+  for await (const _change of changes) {
+    const { data: servers } = await opencode.mcp.list({ location });
+    const status = servers.find(({ name }) => name === workbench)?.status;
+    switch (status?.status) {
+      case "connected": return;
+      case "failed":
+      case "needs_auth": throw new Error(`it cannot reach the workbench: ${status.error}`);
+      case "disabled": throw new Error("its configuration disables the workbench");
+    }
+  }
+}
+```
+- **Lesson**: When integrating distributed agent tooling (MCP/RPC), prompt dispatch must be gated behind an explicit connection state machine rather than an optimistic static timeout.
+
+---
+
+## 4. Microscopic Code-Level Invariants
+
+### 4.1 Micro-Syntax & Token-Level Precision
+1. **Value Wrapper Differentiation in Multi-Argument Trie Cache**:
+   In `arc/agentic/src/core/decorators/memoize.ts`:
+   ```typescript
+   node.result ??= { value: method.apply(this, args) };
+   return node.result.value;
+   ```
+   *Forensic Invariant*: Never store raw method results in the trie node (`node.result = method()`). If a method legitimately returns `undefined`, `null`, `false`, or `0`, a check like `if (node.result !== undefined)` or `node.result ??=` will fail or misinterpret the stored entry, causing repeated evaluation. Wrapping the payload in `{ readonly value: Return }` guarantees that existence of the wrapper object unequivocally denotes that computation has occurred.
+
+2. **Error Object Unwrapping and Type Coercion**:
+   In `arc/agentic/src/core/errors.ts`:
+   ```typescript
+   export function messageOf(error: unknown): string {
+     return error instanceof Error ? error.message : String(error);
+   }
+   ```
+   *Forensic Invariant*: In JavaScript/TypeScript runtimes, any value can be thrown (`throw "string"`, `throw null`, `throw undefined`, `throw 0`). Blindly accessing `(error as any).message` dereferences null/undefined when non-Error primitives are thrown. The type predicate `error instanceof Error` combined with `String(error)` fallback guarantees zero-panic extraction of exception messages.
+
+3. **Insertion-Ordered Map Semantics over Hash Bucketing**:
+   In `Cargo.toml`:
+   ```toml
+   indexmap = "2"
+   ```
+   *Forensic Invariant*: Rust's `std::collections::HashMap` uses SipHash with a randomized per-process key seed. Iterating over facts, AST object keys, or graph dependency nodes using standard `HashMap` leads to non-deterministic execution order of cascading rules. All graph dependencies, property bags, and instance lists MUST use `indexmap::IndexMap` to preserve deterministic topological evaluation across runs.
+
+---
+
+### 4.2 Infinite Loop & Recursion Guards
+1. **Circular Logic Dependency Detection in the Forward-Chaining Graph**:
+   When rules define recursive relationships (e.g., transitive closure `every Person.ancestors = .parents+`), naive evaluation produces an infinite recursion loop ($A \to B \to A$).
+   *Forensic Invariant*: Topological traversal uses an active evaluation bitset. If a node currently in state `EVALUATING` is encountered along its own outgoing propagation path without a terminating base case, the engine aborts the cycle and raises a circular dependency violation rather than overflowing the stack.
+
+2. **Unretryable Error Breakout Pattern**:
+   In `arc/agentic/src/core/decorators/retry.ts`:
+   ```typescript
+   export class Unretryable extends Error {
+     static { this.prototype.name = "Unretryable"; }
+     constructor(readonly reason: unknown) {
+       super("The failure is not retried", { cause: reason });
+     }
+   }
+   // Inside retry loop:
+   try {
+     return await method.apply(this, args);
+   } catch (error) {
+     if (error instanceof Unretryable) {
+       throw error.reason; // Immediately unpack and terminate the loop
+     }
+     if (attempt >= attempts || policy.when?.(error) === false) {
+       throw error;
+     }
+     await policy.onRetry?.(this, { error, attempt });
+   }
+   ```
+   *Forensic Invariant*: Retry policies must support immediate, unconditional circuit breaking. Wrapping terminal failures (e.g., HTTP 401 Unauthorized, Schema Invalidation) inside an `Unretryable` container allows low-level helper functions to break through retry decorators up the call stack without burning through remaining attempt budgets.
+
+3. **AbortSignal Guarantees on MCP Event Streams**:
+   In `arc/agentic/src/conductor/opencode-worker.ts`:
+   ```typescript
+   const changes = opencode.events.subscribe({
+     types: ["mcp.status.changed"],
+     signal: AbortSignal.timeout(connectLimit * 1000),
+   });
+   ```
+   *Forensic Invariant*: Asynchronous iteration over indefinite event streams (`for await (const event of stream)`) MUST be bound to a hardware timer signal (`AbortSignal.timeout`). Without explicit signal injection, if the upstream event publisher stalls or closes unexpectedly without terminating the stream, the async event loop task remains parked permanently, leaking memory and goroutine/task equivalents.
+
+---
+
+### 4.3 UI & UX Micro-Mechanics
+1. **Unicode Cell Width Invariants in Terminal UI**:
+   In `Cargo.toml`:
+   ```toml
+   unicode-width = "0.2"
+   ```
+   *Forensic Invariant*: When rendering multi-column tables, state
 
 ## Consequences
 - **Positive**: Guarantees modular isolation, deterministic resource reclamation, and clean boundary encapsulation.

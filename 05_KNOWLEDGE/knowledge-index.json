@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-25T08:38:31.958Z",
+  "last_updated": "2026-12-25T09:09:44.219Z",
   "total_verified_learnings": 9408,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 40835,
+  "total_items": 40845,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112083,9 +112083,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "a18400cad6bc4ad347cb52be8c2a7f0a9968bd7b2de3fd94d2ec7be0b9f158a5",
+      "content_hash": "b8502b894eed4080de87dcecfaeff48910d4193e8fe4a9097fa065c921c001b7",
       "domain_letter": "D",
-      "persisted_at": "2026-12-25T07:46:54.968Z"
+      "persisted_at": "2026-12-25T09:09:43.796Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112095,9 +112095,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "71145d22140483b77e6a882561e3db811e6dc12ea5cc2376ed1e2a923758c9b4",
+      "content_hash": "4550b29f47cdb90640b6520ecfb0f2f83e0d229b5c85812f2ad0913a0485ca67",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T07:46:55.326Z"
+      "persisted_at": "2026-12-25T09:09:44.219Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -239442,8 +239442,8 @@
       "slug": "nucleoidai-nucleoid",
       "platform": "github",
       "source_url": "https://github.com/NucleoidAI/Nucleoid",
-      "source_version": "6f6502ce",
-      "content_hash": "745fc3305d1290106fc30df11bfbe69d0b6310cf2bac74d52ae4ef6b0866cbfa",
+      "source_version": "a430ab4e",
+      "content_hash": "83c0bf6205aa8629cec057b85adfb0c5a7b281419aaeb333abd361a37fc11e1c",
       "dossier_path": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "promoted_rules": [
@@ -240371,6 +240371,21 @@
           "number": 15821,
           "title": "Make agentic the default ARC solver and only read static",
           "status": "ALREADY_PRESENT_VERIFIED"
+        },
+        {
+          "number": 15891,
+          "title": "Strict Promise-Tail Queue Serialization for Concurrency Race Invariants",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15892,
+          "title": "Multi-Argument Trie-Structured Instance-Bound Memoization",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15893,
+          "title": "Static Prototype Class Naming for V8/V8-Derived Stack Trace Integrity",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -240378,7 +240393,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-24T23:43:06.900Z",
+      "verified_at": "2026-12-25T09:06:28.780Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -240432,10 +240447,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "6f6502ce",
-      "content_hash": "864081767334085ac163ecabe07234e6821dbd99cfdde2939deee812184052b9",
+      "source_version": "a430ab4e",
+      "content_hash": "d88fbefc4663325fa36553709a3137e695e00f88b6bcf513fc49fc08d26cd1c4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-24T23:43:08.666Z"
+      "persisted_at": "2026-12-25T09:06:32.457Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -242095,9 +242110,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nucleoidai-nucleoid-learnings",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "0e4e0ff3665aec517b309a532f8644533cb395e833b4fde348d70a45a2797aac",
+      "content_hash": "62d39ebcbc5d80292bcf3d5d8ebc19c0ea973f05480b5d5c07380040ce9fa18c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-24T21:43:51.103Z"
+      "persisted_at": "2026-12-25T09:09:40.367Z"
     },
     "learn-huggingface-qwen-qwen3-8b": {
       "learning_id": "learn-huggingface-qwen-qwen3-8b",
@@ -242676,10 +242691,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "6f6502ce",
-      "content_hash": "077c85f5625cc996e2782023481584c3cc47ff8d93fc386f2ca974b31af44d80",
+      "source_version": "a430ab4e",
+      "content_hash": "7945fbd7fbee64ffed50a84093b2cca9a928455394011821eb377581d93dfd5c",
       "domain_letter": "H",
-      "persisted_at": "2026-12-24T23:43:08.063Z"
+      "persisted_at": "2026-12-25T09:06:31.295Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian",
@@ -242701,9 +242716,9 @@
       "title": "Technical Construction Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "b94677adf6b981640b6e6c07bdf1342bf06aa145eac194b7579dd5e11399c3dc",
+      "content_hash": "488251c651af948d4966947dc888a99aeed4c95c53aab546d058cd4065ab6f35",
       "domain_letter": "H",
-      "persisted_at": "2026-12-24T21:43:50.674Z"
+      "persisted_at": "2026-12-25T09:09:38.959Z"
     },
     "learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2": {
       "learning_id": "learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2",
@@ -275289,9 +275304,9 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "c1130393738fffaacdd166880ac8c53c47f8e79bf690c55f9e2fa61da0a9e9fb",
+      "content_hash": "8c18e79c534fc053016930607d24f5fbeafa90983b66be6601cceea5b89f0173",
       "domain_letter": "D",
-      "persisted_at": "2026-12-25T07:46:54.545Z"
+      "persisted_at": "2026-12-25T09:09:43.322Z"
     },
     "learn-github-prof18-feed-flow": {
       "learning_id": "learn-github-prof18-feed-flow",
@@ -345071,10 +345086,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/nucleoidai-nucleoid-agent-contract-nucleoidai-nucleoid-autonomous-specialist-per.md",
       "title": "Agent Contract: NucleoidAI/Nucleoid Autonomous Specialist Persona",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "818fd077",
-      "content_hash": "477ebd052066132888f9807363c0a3524baf8543eee89ba82a93ee2f51d574da",
+      "source_version": "a430ab4e",
+      "content_hash": "ec99d1324f5191e9768f14dea676eb3ec0ad517e01c2999f5b4b480e59ed993f",
       "domain_letter": "H",
-      "persisted_at": "2026-12-24T04:45:58.653Z"
+      "persisted_at": "2026-12-25T09:06:32.095Z"
     },
     "agent_contract-agent-contract-nucleoidai-nucleoid-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-nucleoidai-nucleoid-learnings-autonomous-specialist-persona",
@@ -345084,9 +345099,9 @@
       "title": "Agent Contract: nucleoidai-nucleoid-learnings Autonomous Specialist Persona",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "0c225a1058769a3286ea35f2fd252e82da6ee99bdafc49b42634e7fb50f8a7c5",
+      "content_hash": "1bfaafeb8449e57a98d4ba7daba06cad2354ca3efb256501778fb8a0b8ae974a",
       "domain_letter": "H",
-      "persisted_at": "2026-12-24T04:46:06.605Z"
+      "persisted_at": "2026-12-25T09:09:39.931Z"
     },
     "rule-9878": {
       "learning_id": "rule-9878",
@@ -346429,8 +346444,8 @@
       "slug": "apache-maka",
       "platform": "github",
       "source_url": "https://github.com/apache/maka",
-      "source_version": "40e3fa24",
-      "content_hash": "9fb1f3b50990d2b35aa546e1b0a7d314c04da39686b6676303b08199ad210410",
+      "source_version": "3a362c9d",
+      "content_hash": "f40a99f96ce9884a06d9a07dd1b9c7be38a6f9cff38a8ccda2ae3d725c2c3450",
       "dossier_path": "07_PROJECT_LEARNING/apache-maka-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/apache-maka-learnings.md",
       "promoted_rules": [
@@ -346548,6 +346563,16 @@
           "number": 15523,
           "title": "add first-class <PluginSurface> isolated QuickJS sandbox and binary SpaceB",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15894,
+          "title": "Heap Allocation of Deep Async State Machines via Non-Inlined Constructor Wrappers",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15895,
+          "title": "Transactional Pre-Mutation Persistence of Sandbox Isolation Mounts",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -346555,7 +346580,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-22T23:09:07.363Z",
+      "verified_at": "2026-12-25T09:06:49.353Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -346597,10 +346622,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-apache-maka-technical-construction-intelligence-apache-maka-core-invariants.md",
       "title": "Technical Construction Intelligence: apache/maka Core Invariants",
       "repository": "apache/maka",
-      "source_version": "40e3fa24",
-      "content_hash": "1c1a02c98f09bf977609e9fc66a316912e814f09d291bacdd920b2aeef8368e2",
+      "source_version": "3a362c9d",
+      "content_hash": "29b895ec4978861be83aa30227a163b6e2ba3df2989a849347a8f1dbfb18d858",
       "domain_letter": "H",
-      "persisted_at": "2026-12-22T23:09:08.385Z"
+      "persisted_at": "2026-12-25T09:06:51.447Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-apache-maka": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-apache-maka",
@@ -346609,10 +346634,10 @@
       "relative_path": "08_VERIFICATION/apache-maka-verification-protocol-empirical-defect-shield-for-apache-maka.md",
       "title": "Verification Protocol: Empirical Defect Shield for apache/maka",
       "repository": "apache/maka",
-      "source_version": "40e3fa24",
-      "content_hash": "85854eabe0c6d8ecca0eb5f82c788a6d6fcffadfabc990a532d37f3b51691fb7",
+      "source_version": "3a362c9d",
+      "content_hash": "d576dd9e3e3db979ed1127fff0f410255d730dd6178a86c1c4787fdadff11e78",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T23:09:08.871Z"
+      "persisted_at": "2026-12-25T09:06:51.858Z"
     },
     "domain_intelligence-technical-construction-intelligence-apache-maka-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-apache-maka-learnings-core-invariants",
@@ -346622,9 +346647,9 @@
       "title": "Technical Construction Intelligence: apache-maka-learnings Core Invariants",
       "repository": "apache-maka-learnings",
       "source_version": "HEAD",
-      "content_hash": "228cf867170cba06f56fbc290531fe3ce66168a9c741e862b60f9268f4b7062c",
+      "content_hash": "edb783733e8b8a0380479dfab2d0ad6b092c1a5d76f6cfcab465e74855ffa51d",
       "domain_letter": "H",
-      "persisted_at": "2026-12-22T23:09:28.147Z"
+      "persisted_at": "2026-12-25T09:08:27.028Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-apache-maka-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-apache-maka-learnings",
@@ -346634,9 +346659,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for apache-maka-learnings",
       "repository": "apache-maka-learnings",
       "source_version": "HEAD",
-      "content_hash": "ed40748e655c6c78d412f17d8b91f05be6b0202eba277e35e8bdde22c930addf",
+      "content_hash": "0c3eab1f7c1986911af8c537d00ce2b7878a88ba0d2fff951bad317a5eca5069",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T23:09:28.486Z"
+      "persisted_at": "2026-12-25T09:08:27.487Z"
     },
     "rule-9904": {
       "learning_id": "rule-9904",
@@ -375393,10 +375418,10 @@
       "relative_path": "12_DECISIONS/ADR-nucleoidai-nucleoid-adr-subsystem-boundary-modular-decoupling-in-nucleoidai-nucl.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "6f6502ce",
-      "content_hash": "9bab078e6ffbac992edf554dbc713a346f5db20903af68485486ddfa5dcf95c8",
+      "source_version": "a430ab4e",
+      "content_hash": "eef1f8a812050bf16ec567570d89b86b7ac0d3ff5d4292178f16a5084e067d72",
       "domain_letter": "H",
-      "persisted_at": "2026-12-24T23:43:08.382Z"
+      "persisted_at": "2026-12-25T09:06:31.709Z"
     },
     "rule-10593": {
       "learning_id": "rule-10593",
@@ -545732,9 +545757,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in nucleoidai-nucleoid-learnings",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "df34e03e60d12c4ff1cb5e1b4f81af400956dc3cbd4c61b577d5dff0dd844299",
+      "content_hash": "5be849234a662da2ef60470bc9efadee44ccff01aeb0533acb2fbc175d3b6881",
       "domain_letter": "H",
-      "persisted_at": "2026-12-24T16:26:50.898Z"
+      "persisted_at": "2026-12-25T09:09:39.493Z"
     },
     "learn-github-zseven-w-op-studio": {
       "learning_id": "learn-github-zseven-w-op-studio",
@@ -572766,13 +572791,13 @@
       "item_id": "candidate_directive-index-skip-password-protected-pdfs-and-unsupported-security-handlers",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-T6GO-index-skip-password-protected-pdfs-and-unsupported-security-handlers.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-ROC8-index-skip-password-protected-pdfs-and-unsupported-security-handlers.md",
       "title": "index): skip password-protected PDFs and unsupported security handlers",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "7460547eca865707d6571c0c718f37298e6355a9aee9006f1c905a54b254b361",
+      "content_hash": "9c688ee729167918c38a49ef032cda1b423350db81a40566cefcefc37de630c8",
       "domain_letter": "D",
-      "persisted_at": "2026-12-25T07:46:54.073Z"
+      "persisted_at": "2026-12-25T09:09:42.777Z"
     },
     "candidate_directive-worker-stop-saving-a-cut-off-page-when-monolith-is-killed-before-it-finishes": {
       "item_id": "candidate_directive-worker-stop-saving-a-cut-off-page-when-monolith-is-killed-before-it-finishes",
@@ -574978,6 +575003,136 @@
       "content_hash": "1a3b71346dbbbd58bc7a4e2b84b2b119c35568b7dc12fe5472e8662272042e3d",
       "domain_letter": "I",
       "persisted_at": "2026-12-25T08:38:30.921Z"
+    },
+    "rule-15891": {
+      "learning_id": "rule-15891",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15891,
+      "title": "Strict Promise-Tail Queue Serialization for Concurrency Race Invariants",
+      "source_url": "https://github.com/NucleoidAI/Nucleoid",
+      "source_version": "a430ab4e",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-25T09:06:28.780Z"
+    },
+    "rule-15892": {
+      "learning_id": "rule-15892",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15892,
+      "title": "Multi-Argument Trie-Structured Instance-Bound Memoization",
+      "source_url": "https://github.com/NucleoidAI/Nucleoid",
+      "source_version": "a430ab4e",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-25T09:06:28.780Z"
+    },
+    "rule-15893": {
+      "learning_id": "rule-15893",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15893,
+      "title": "Static Prototype Class Naming for V8/V8-Derived Stack Trace Integrity",
+      "source_url": "https://github.com/NucleoidAI/Nucleoid",
+      "source_version": "a430ab4e",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-25T09:06:28.780Z"
+    },
+    "candidate_directive-strict-promise-tail-queue-serialization-for-concurrency-race-invariants": {
+      "item_id": "candidate_directive-strict-promise-tail-queue-serialization-for-concurrency-race-invariants",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-RGOJ-strict-promise-tail-queue-serialization-for-concurrency-race-invariants.md",
+      "title": "Strict Promise-Tail Queue Serialization for Concurrency Race Invariants",
+      "repository": "nucleoidai-nucleoid-learnings",
+      "source_version": "HEAD",
+      "content_hash": "50bfcb34a7e0c1d1daab13b18ae84df6e5bd4f7f19359da8d5f4e1e9e6f80f4b",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-25T09:09:32.853Z"
+    },
+    "candidate_directive-multi-argument-trie-structured-instance-bound-memoization": {
+      "item_id": "candidate_directive-multi-argument-trie-structured-instance-bound-memoization",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-RGOK-multi-argument-trie-structured-instance-bound-memoization.md",
+      "title": "Multi-Argument Trie-Structured Instance-Bound Memoization",
+      "repository": "nucleoidai-nucleoid-learnings",
+      "source_version": "HEAD",
+      "content_hash": "2bf875e46e79d2030a099c335f6a718741004c21fe455da826648b7e60779eef",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-25T09:09:33.413Z"
+    },
+    "candidate_directive-static-prototype-class-naming-for-v8-v8-derived-stack-trace-integrity": {
+      "item_id": "candidate_directive-static-prototype-class-naming-for-v8-v8-derived-stack-trace-integrity",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-RGOL-static-prototype-class-naming-for-v8-v8-derived-stack-trace-integrity.md",
+      "title": "Static Prototype Class Naming for V8/V8-Derived Stack Trace Integrity",
+      "repository": "nucleoidai-nucleoid-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a3e2487d8cd6073e39e86dc2d7d2830809c8496c1ad0fe210dbf70d489c675b1",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-25T09:09:36.759Z"
+    },
+    "rule-15894": {
+      "learning_id": "rule-15894",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15894,
+      "title": "Heap Allocation of Deep Async State Machines via Non-Inlined Constructor Wrappers",
+      "source_url": "https://github.com/apache/maka",
+      "source_version": "3a362c9d",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-25T09:06:49.353Z"
+    },
+    "rule-15895": {
+      "learning_id": "rule-15895",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15895,
+      "title": "Transactional Pre-Mutation Persistence of Sandbox Isolation Mounts",
+      "source_url": "https://github.com/apache/maka",
+      "source_version": "3a362c9d",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-25T09:06:49.353Z"
+    },
+    "candidate_directive-heap-allocation-of-deep-async-state-machines-via-non-inlined-constructor-wrapper": {
+      "item_id": "candidate_directive-heap-allocation-of-deep-async-state-machines-via-non-inlined-constructor-wrapper",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-Q12O-heap-allocation-of-deep-async-state-machines-via-non-inlined-constructor-wrapper.md",
+      "title": "Heap Allocation of Deep Async State Machines via Non-Inlined Constructor Wrappers",
+      "repository": "apache-maka-learnings",
+      "source_version": "HEAD",
+      "content_hash": "cee1da533729a3feec0dee1818397fad60109927ae705c8cc70d3a352b1e0410",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-25T09:08:25.970Z"
+    },
+    "candidate_directive-transactional-pre-mutation-persistence-of-sandbox-isolation-mounts": {
+      "item_id": "candidate_directive-transactional-pre-mutation-persistence-of-sandbox-isolation-mounts",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-Q12P-transactional-pre-mutation-persistence-of-sandbox-isolation-mounts.md",
+      "title": "Transactional Pre-Mutation Persistence of Sandbox Isolation Mounts",
+      "repository": "apache-maka-learnings",
+      "source_version": "HEAD",
+      "content_hash": "0c4586ea9231fa13be71238953f9595d74b0958ee100c6175c2634667c17cb1d",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-25T09:08:26.499Z"
     }
   },
   "ai-builder-brain": {

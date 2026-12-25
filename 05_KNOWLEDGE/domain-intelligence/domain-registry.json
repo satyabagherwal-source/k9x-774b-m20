@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-25T08:38:31.485Z",
-  "total_records": 4767,
+  "last_updated": "2026-12-25T09:09:43.322Z",
+  "total_records": 4770,
   "domains": {
     "A": {
       "total": 61,
@@ -2636,7 +2636,7 @@
       ]
     },
     "H": {
-      "total": 1300,
+      "total": 1301,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3937,7 +3937,8 @@
         "domain_intelligence-technical-construction-intelligence-linkwarden-linkwarden-learnings-core-invaria",
         "DOM-H-EC602C09",
         "domain_intelligence-technical-construction-intelligence-ista-daslab-deepseek-v4-1-flash-1214-gsq-rco",
-        "domain_intelligence-technical-construction-intelligence-hf-ista-daslab-deepseek-v4-1-flash-1214-gsq-"
+        "domain_intelligence-technical-construction-intelligence-hf-ista-daslab-deepseek-v4-1-flash-1214-gsq-",
+        "DOM-H-B4DE403F"
       ]
     },
     "I": {
@@ -4341,7 +4342,7 @@
       ]
     },
     "K": {
-      "total": 397,
+      "total": 399,
       "record_ids": [
         "DOM-K-353B93D6",
         "DOM-K-76C43650",
@@ -4739,7 +4740,9 @@
         "domain_intelligence-quality-verification-intelligence-sqldelight-sqldelight-core-invariants",
         "domain_intelligence-quality-verification-intelligence-sqldelight-sqldelight-learnings-core-invariant",
         "domain_intelligence-quality-verification-intelligence-biomejs-biome-core-invariants",
-        "domain_intelligence-quality-verification-intelligence-biomejs-biome-learnings-core-invariants"
+        "domain_intelligence-quality-verification-intelligence-biomejs-biome-learnings-core-invariants",
+        "DOM-K-621DB276",
+        "DOM-K-05066771"
       ]
     },
     "L": {
@@ -18530,8 +18533,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "077c85f5625cc996e2782023481584c3cc47ff8d93fc386f2ca974b31af44d80",
-      "created_at": "2026-12-24T23:43:08.063Z"
+      "content_hash": "7945fbd7fbee64ffed50a84093b2cca9a928455394011821eb377581d93dfd5c",
+      "created_at": "2026-12-25T09:06:31.295Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -18590,8 +18593,8 @@
       "title": "Technical Construction Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-learnings-technical-construction-intelligence-nucleoidai-nuc.md",
       "repository": "nucleoidai-nucleoid-learnings",
-      "content_hash": "b94677adf6b981640b6e6c07bdf1342bf06aa145eac194b7579dd5e11399c3dc",
-      "created_at": "2026-12-24T21:43:50.674Z"
+      "content_hash": "488251c651af948d4966947dc888a99aeed4c95c53aab546d058cd4065ab6f35",
+      "created_at": "2026-12-25T09:09:38.959Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp",
@@ -25938,8 +25941,8 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-zvec-ai-zvec-grep-learnings-research-knowledge-intelligence-zvec-ai-zvec-grep-le.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "c1130393738fffaacdd166880ac8c53c47f8e79bf690c55f9e2fa61da0a9e9fb",
-      "created_at": "2026-12-25T07:46:54.545Z"
+      "content_hash": "8c18e79c534fc053016930607d24f5fbeafa90983b66be6601cceea5b89f0173",
+      "created_at": "2026-12-25T09:09:43.322Z"
     },
     "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants",
@@ -41808,8 +41811,8 @@
       "title": "Technical Construction Intelligence: apache/maka Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-apache-maka-technical-construction-intelligence-apache-maka-core-invariants.md",
       "repository": "apache/maka",
-      "content_hash": "1c1a02c98f09bf977609e9fc66a316912e814f09d291bacdd920b2aeef8368e2",
-      "created_at": "2026-12-22T23:09:08.385Z"
+      "content_hash": "29b895ec4978861be83aa30227a163b6e2ba3df2989a849347a8f1dbfb18d858",
+      "created_at": "2026-12-25T09:06:51.447Z"
     },
     "domain_intelligence-technical-construction-intelligence-apache-maka-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-apache-maka-learnings-core-invariants",
@@ -41817,8 +41820,8 @@
       "title": "Technical Construction Intelligence: apache-maka-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-apache-maka-learnings-technical-construction-intelligence-apache-maka-learnings-.md",
       "repository": "apache-maka-learnings",
-      "content_hash": "228cf867170cba06f56fbc290531fe3ce66168a9c741e862b60f9268f4b7062c",
-      "created_at": "2026-12-22T23:09:28.147Z"
+      "content_hash": "edb783733e8b8a0380479dfab2d0ad6b092c1a5d76f6cfcab465e74855ffa51d",
+      "created_at": "2026-12-25T09:08:27.028Z"
     },
     "domain_intelligence-content-information-intelligence-meshery-meshery-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-meshery-meshery-core-invariants",
@@ -86565,6 +86568,108 @@
       "repository": "maatify-seo-learnings",
       "content_hash": "6fd3d91deb5cb4cbe36535a29090fa8c91d801f3d771f5c921274fa03eea27a6",
       "created_at": "2026-12-25T08:38:28.015Z"
+    },
+    "DOM-K-621DB276": {
+      "record_id": "DOM-K-621DB276",
+      "domain_letter": "K",
+      "domain_id": "quality_verification",
+      "domain_name": "Quality & Verification Intelligence",
+      "secondary_domains": [],
+      "title": "Native Windows Compilation Breakage via Unaligned Transitive `windows-core` Lockfile Edges (BUG-WIN-LOCK-01)",
+      "content": "All platform SDK core crates (`windows-core`, `objc2`, etc.) must be pinned to explicit unified versions across the workspace via workspace dependencies or CI dependency audit gates (`cargo deny`).",
+      "content_hash": "4218e74d9c8bebd2db5f75f9323dbafd9ba38e5f1bfc53ee2eb1205702110aeb",
+      "summary": "Cargo's dependency resolution can resolve different patch/minor versions of shared core SDK crates if intermediate dependency bounds permit  -> All platform SDK core crates (`windows-core`, `objc2`, etc.) must be pinned to explicit unified versions across the workspace via workspace ",
+      "provenance": {
+        "source_uri": "project://apache-maka/apache-maka-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-25T09:06:55.058Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (apache-maka)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Commit `2fb3a8e2`, Issue #8674, `Cargo.lock`."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-25T09:07:35.194Z"
+    },
+    "DOM-H-B4DE403F": {
+      "record_id": "DOM-H-B4DE403F",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [],
+      "title": "Host Stack Overflow on 2 MiB Thread Limits During Nested Async Future Construction (BUG-ASYNC-STACK-02)",
+      "content": "Deep async engines must isolate future frames using `#[inline(never)]` factory closures to force the stack-to-heap handoff to occur strictly outside the caller's stack frame.",
+      "content_hash": "6e75841c70640b086500533834b53f10fb229b09ada1fd2ea9f40c7023f3c9d3",
+      "summary": "`Box::pin(async { ... })` does not prevent inlining of the outer future generator when nested within other async methods. The compiler mater -> Deep async engines must isolate future frames using `#[inline(never)]` factory closures to force the stack-to-heap handoff to occur strictly",
+      "provenance": {
+        "source_uri": "project://apache-maka/apache-maka-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-25T09:06:55.058Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (apache-maka)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Commit `2fb3a8e2`, Issue #8674, `plugins/agent/engine/src/driver.rs`, `plugins/agent/native/src/owner.rs`."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-25T09:08:25.103Z"
+    },
+    "DOM-K-05066771": {
+      "record_id": "DOM-K-05066771",
+      "domain_letter": "K",
+      "domain_id": "quality_verification",
+      "domain_name": "Quality & Verification Intelligence",
+      "secondary_domains": [],
+      "title": "Vanishing Causal Invariant Under Transactional Rollback (BUG-TRACE-01)",
+      "content": "In transactional systems where failures trigger automated rollbacks, diagnostic introspection data must be snapshotted *in the failure frame* before the rollback handler wipes transient state.",
+      "content_hash": "a789e28653c5f63e46114fd4a4dd33064ac6d080994942cca94fb1a95a47c3ff",
+      "summary": "The transaction journal executed an immediate graph rollback upon catching an unhandled rule exception before capturing the volatile evaluat -> In transactional systems where failures trigger automated rollbacks, diagnostic introspection data must be snapshotted *in the failure frame",
+      "provenance": {
+        "source_uri": "project://nucleoidai-nucleoid/nucleoidai-nucleoid-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-25T09:08:27.907Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (nucleoidai-nucleoid)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Commit `a430ab4e` introducing RFC NUC-258 (`docs/nuc-0258.md` and `docs/nuc-0000.md`):"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-25T09:09:31.567Z"
     }
   }
 }

@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-25T08:38:22.557Z",
-    "lastVerified": "2026-12-25T08:38:22.557Z",
+    "lastChecked": "2026-12-25T09:06:54.789Z",
+    "lastVerified": "2026-12-25T09:06:54.789Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -268,22 +268,21 @@
     "lastVerified": "2026-12-25T00:39:10.630Z"
   },
   "nucleoidai-nucleoid": {
-    "name": "Nucleoid",
+    "name": "NucleoidAI/Nucleoid",
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-25T07:30:54.541Z",
-    "lastVerified": "2026-12-25T07:30:54.541Z",
+    "lastChecked": "2026-12-25T09:04:44.089Z",
+    "lastVerified": "2026-12-25T09:04:44.089Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "745fc3305d1290106fc30df11bfbe69d0b6310cf2bac74d52ae4ef6b0866cbfa",
-    "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "contentHash": "83c0bf6205aa8629cec057b85adfb0c5a7b281419aaeb333abd361a37fc11e1c",
+    "promotedRulesCount": 3,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "6f6502ce"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "lapce-lapce": {
     "name": "lapce",
@@ -855,8 +854,8 @@
     "officialUrl": "https://github.com/rustls/rustls",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-25T01:34:19.730Z",
-    "lastVerified": "2026-12-25T01:34:19.730Z",
+    "lastChecked": "2026-12-25T09:04:34.080Z",
+    "lastVerified": "2026-12-25T09:04:34.080Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-rustls-rustls",
@@ -2520,9 +2519,9 @@
   "pinecone-io-examples": {
     "name": "examples",
     "officialUrl": "https://github.com/pinecone-io/examples",
-    "lastChecked": "2026-12-24T00:40:54.323Z",
+    "lastChecked": "2026-12-25T09:04:36.599Z",
     "revisionIdentifier": "22ceec40",
-    "lastVerified": "2026-12-24T00:40:54.323Z"
+    "lastVerified": "2026-12-25T09:04:36.599Z"
   },
   "rigellute-spotify-tui": {
     "name": "spotify-tui",
@@ -3118,9 +3117,9 @@
   "dragonflyoss-dragonfly": {
     "name": "dragonfly",
     "officialUrl": "https://github.com/dragonflyoss/dragonfly",
-    "lastChecked": "2026-12-24T03:15:58.700Z",
+    "lastChecked": "2026-12-25T09:04:31.641Z",
     "revisionIdentifier": "c63e197e",
-    "lastVerified": "2026-12-24T03:15:58.700Z"
+    "lastVerified": "2026-12-25T09:04:31.641Z"
   },
   "featureform-featureform": {
     "name": "featureform",
@@ -8740,5 +8739,36 @@
     "closedIssuesCount": 0,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "apache-maka": {
+    "name": "apache/maka",
+    "officialUrl": "https://github.com/apache/maka",
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-25T09:04:27.810Z",
+    "lastVerified": "2026-12-25T09:04:27.810Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-apache-maka",
+    "contentHash": "f40a99f96ce9884a06d9a07dd1b9c7be38a6f9cff38a8ccda2ae3d725c2c3450",
+    "promotedRulesCount": 2,
+    "recentFixesCount": 15,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "davo20019-seo-analysis": {
+    "name": "seo-analysis",
+    "officialUrl": "https://github.com/davo20019/seo-analysis",
+    "lastChecked": "2026-12-25T09:04:26.596Z",
+    "revisionIdentifier": "298cf381",
+    "lastVerified": "2026-12-25T09:04:26.596Z"
+  },
+  "amosgyamfi-open-swiftui-animations": {
+    "name": "open-swiftui-animations",
+    "officialUrl": "https://github.com/amosgyamfi/open-swiftui-animations",
+    "lastChecked": "2026-12-25T09:04:29.133Z",
+    "revisionIdentifier": "abc1d4ce",
+    "lastVerified": "2026-12-25T09:04:29.133Z"
   }
 }

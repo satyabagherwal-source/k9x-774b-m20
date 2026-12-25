@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-25T08:38:18.047Z",
-  "total_cycles_completed": 20462,
-  "total_learnings_persisted": 20462,
-  "total_rules_promoted": 17187,
+  "last_updated": "2026-12-25T09:06:49.867Z",
+  "total_cycles_completed": 20464,
+  "total_learnings_persisted": 20464,
+  "total_rules_promoted": 17192,
   "history": [
-    {
-      "timestamp": "2026-12-24T15:00:12.675Z",
-      "repository": "callstack/agent-device",
-      "learningId": "learn-github-callstack-agent-device",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-24T15:00:14.504Z",
-      "repository": "DNSControl/dnscontrol",
-      "learningId": "learn-github-dnscontrol-dnscontrol",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-24T15:00:18.961Z",
       "repository": "citusdata/citus",
@@ -1403,6 +1389,20 @@
       "repository": "okteto/okteto",
       "learningId": "learn-github-okteto-okteto",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-25T09:06:29.289Z",
+      "repository": "NucleoidAI/Nucleoid",
+      "learningId": "learn-github-nucleoidai-nucleoid",
+      "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-25T09:06:49.867Z",
+      "repository": "apache/maka",
+      "learningId": "learn-github-apache-maka",
+      "promotedRulesCount": 2,
       "status": "PROMOTED"
     }
   ]

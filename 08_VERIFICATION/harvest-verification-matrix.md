@@ -21798,3 +21798,8 @@
 | `CYCLE-20261225-KUDQ` | `2026-12-25T08:36:24.398Z` | `Maatify/php-seo` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15886` | Yes (`72cae5e2...`) |
 | `CYCLE-20261225-MU9S` | `2026-12-25T08:37:57.568Z` | `bee-san/Ciphey` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15887, Rule 15888, Rule 15889` | Yes (`7c0430a6...`) |
 | `CYCLE-20261225-NA27` | `2026-12-25T08:38:18.031Z` | `okteto/okteto` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15890` | Yes (`35f2a4a2...`) |
+| `CYCLE-20261225-NJ17` | `2026-12-25T09:06:29.275Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15891, Rule 15892, Rule 15893` | Yes (`83c0bf62...`) |
+| `CYCLE-20261225-NYWS` | `2026-12-25T09:06:49.852Z` | `apache/maka` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15894, Rule 15895` | Yes (`f40a99f9...`) |
+| `CYCLE-2026-12-25-PROJ-EVOLVE` | `2026-12-25T09:07:35.285Z` | `apache-maka` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-621DB276` [Domain K] | Yes (`4218e74d...`) |
+| `CYCLE-2026-12-25-PROJ-EVOLVE` | `2026-12-25T09:08:25.190Z` | `apache-maka` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-B4DE403F` [Domain H] | Yes (`6e75841c...`) |
+| `CYCLE-2026-12-25-PROJ-EVOLVE` | `2026-12-25T09:09:31.658Z` | `nucleoidai-nucleoid` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-05066771` [Domain K] | Yes (`a789e286...`) |
