@@ -2,15 +2,15 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-25T21:08:04.471Z",
+  "updated_at": "2026-12-25T23:37:30.500Z",
   "statistics": {
-    "total_nodes": 1233,
-    "total_edges": 434,
+    "total_nodes": 1234,
+    "total_edges": 435,
     "domain_distribution": {
       "D": 585,
       "M": 1,
       "H": 334,
-      "J": 42,
+      "J": 43,
       "K": 111,
       "L": 35,
       "G": 1,
@@ -22,7 +22,7 @@
       "A": 1
     },
     "relation_distribution": {
-      "CONSTRAINED_BY_ARCHITECTURE": 419,
+      "CONSTRAINED_BY_ARCHITECTURE": 420,
       "VERIFIED_BY_TEST": 10,
       "STYLED_BY_DESIGN": 5
     }
@@ -27488,6 +27488,29 @@
       ],
       "created_at": "2026-12-25T21:08:04.471Z",
       "updated_at": "2026-12-25T21:08:04.471Z"
+    },
+    "DOM-J-B7C0E684": {
+      "id": "DOM-J-B7C0E684",
+      "domain": "J",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Read text sitemaps and prefixed tags (1.1.0)",
+      "summary": "Prevents defects observed in production commit `5afa580c`: Read text sitemaps and prefixed tags (1.1.0). Unvalidated execution paths cause r -> When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/conc",
+      "confidence": 0.9,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://crawlcove-crawlcove-sitemap-validator/crawlcove-crawlcove-sitemap-validator-learnings.md",
+        "source_version": "53ce629a",
+        "observed_at": "2026-12-25T23:34:26.382Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (crawlcove-crawlcove-sitemap-validator)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "J",
+        "Search & Distribution Intelligence",
+        "G"
+      ],
+      "created_at": "2026-12-25T23:37:30.499Z",
+      "updated_at": "2026-12-25T23:37:30.499Z"
     }
   },
   "edges": [
@@ -31830,6 +31853,16 @@
       "evidenceProvenance": null,
       "rationale": "Cross-domain classification links DOM-D-75EE8316 [D] with Domain M",
       "created_at": "2026-12-25T21:07:14.767Z"
+    },
+    {
+      "id": "EDGE-93B431795E77",
+      "sourceId": "DOM-J-B7C0E684",
+      "targetId": "NODE-G-domain-bridge-g",
+      "relationType": "CONSTRAINED_BY_ARCHITECTURE",
+      "weight": 0.9,
+      "evidenceProvenance": null,
+      "rationale": "Cross-domain classification links DOM-J-B7C0E684 [J] with Domain G",
+      "created_at": "2026-12-25T23:37:30.500Z"
     }
   ]
 }

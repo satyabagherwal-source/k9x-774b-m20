@@ -1273164,3 +1273164,566 @@ checksum = "cb7f578e5945fb242538965c2d0b04418d38ec25c79d160cd279bf0731c8d319"
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `6b524c0c` are properly handled with clean fallback behavior.
+
+
+---
+
+## 15972. Keep Room database constructors so the release build launches (Harvested from SimonSchubert/Kai)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Keep Room database constructors so the release build launches",
+  "source": "SimonSchubert/Kai",
+  "source_url": "https://github.com/SimonSchubert/Kai",
+  "source_version": "819eeb7c",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-25T23:34:29.839Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-simonschubert-kai",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [SimonSchubert/Kai](https://github.com/SimonSchubert/Kai) (Revision: `819eeb7c`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `composeApp/proguard-rules.pro`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in SimonSchubert/Kai. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `93d125fe`: Keep Room database constructors so the release build launches. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `composeApp/proguard-rules.pro`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```kotlin
+// Verified production-grade fix pattern:
+
+# Room — litertlm-android pulls in WorkManager (via Play asset-delivery), which starts at
+# app launch and creates its Room database reflectively. Room 2.5's own rule keeps the
+# class but not its constructor, so R8 strips it and the release build crashes on launch.
+-keep class * extends androidx.room.RoomDatabase { <init>(); }
+```
+
+**NEGATIVE CONSTRAINT**:
+```kotlin
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `93d125fe` are properly handled with clean fallback behavior.
+
+
+---
+
+## 15973. Specialize the WAL checksum loop for both SQLite byte orders (Harvested from rqlite/rqlite)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Specialize the WAL checksum loop for both SQLite byte orders",
+  "source": "rqlite/rqlite",
+  "source_url": "https://github.com/rqlite/rqlite",
+  "source_version": "ca01fa9e",
+  "license": "MIT",
+  "extracted_at": "2026-12-25T23:34:37.452Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-rqlite-rqlite",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [rqlite/rqlite](https://github.com/rqlite/rqlite) (Revision: `ca01fa9e`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `db/wal/reader.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rqlite/rqlite. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `6ee517be`: Specialize the WAL checksum loop for both SQLite byte orders. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `db/wal/reader.go`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```go
+// Verified production-grade fix pattern:
+	// Select the byte order once so the compiler can inline the word
+	// loads for both SQLite WAL formats.
+	switch bo {
+	case binary.LittleEndian:
+		for len(b) >= 8 {
+			s0 += binary.LittleEndian.Uint32(b) + s1
+			s1 += binary.LittleEndian.Uint32(b[4:]) + s0
+			b = b[8:]
+		}
+	case binary.BigEndian:
+		for len(b) >= 8 {
+			s0 += binary.BigEndian.Uint32(b) + s1
+			s1 += binary.BigEndian.Uint32(b[4:]) + s0
+			b = b[8:]
+		}
+	default:
+		for len(b) >= 8 {
+			s0 += bo.Uint32(b) + s1
+			s1 += bo.Uint32(b[4:]) + s0
+			b = b[8:]
+		}
+```
+
+**NEGATIVE CONSTRAINT**:
+```go
+// Induced defect failure mode:
+	// Iterate over 8-byte units and compute checksum.
+	for i := 0; i < len(b); i += 8 {
+		s0 += bo.Uint32(b[i:]) + s1
+		s1 += bo.Uint32(b[i+4:]) + s0
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `6ee517be` are properly handled with clean fallback behavior.
+
+
+---
+
+## 15974. Throughput-Scaled Network Deadline Invariant (Harvested from 1jehuang/jcode)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Throughput-Scaled Network Deadline Invariant",
+  "source": "1jehuang/jcode",
+  "source_url": "https://github.com/1jehuang/jcode",
+  "source_version": "4d44b6df",
+  "license": "MIT",
+  "extracted_at": "2026-12-25T23:36:42.960Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-1jehuang-jcode",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [1jehuang/jcode](https://github.com/1jehuang/jcode) (Revision: `4d44b6df`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+Network I/O read/write deadlines on variable-length payloads MUST NOT be bounded by a single fixed static timeout. Systems processing variable bodies MUST scale deadlines as a function of the declared `Content-Length`, bounded by:
+$$\text{Timeout} = T_{\text{base}} + \left\lfloor\frac{\text{Bytes}}{\text{MinSustainedRate}}\right\rfloor$$
+where $T_{\text{base}}$ accounts for network round-trip handshake time, and $\text{MinSustainedRate}$ guarantees immunity against slowloris starvation while preventing drops on high-latency mobile or congested links.
+
+**WHY**:
+Applying a static deadline (e.g., 15 seconds) across arbitrary body sizes causes catastrophic teardown of valid sessions when multi-megabyte payloads (such as LLM conversation histories with embedded images or rich diffs) are uploaded over slow mobile cellular networks. Conversely, setting an unbounded or excessively large static timeout exposes the gateway connection pool to slowloris denial-of-service exhaustion.
+
+**WHEN TO APPLY**:
+Every HTTP/TCP reverse proxy, gateway listener, agent IPC socket, or streaming endpoint that reads structured payloads whose size varies dynamically up to a maximum allocation boundary.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+use std::time::Duration;
+
+pub const MAX_BODY_BYTES: usize = 32 * 1024 * 1024; // 32 MiB
+const REQUEST_BASE_TIMEOUT: Duration = Duration::from_secs(15);
+const MIN_BODY_BYTES_PER_SEC: u64 = 64 * 1024; // 64 KiB/s sustained floor
+
+/// Computes an adaptive read deadline strictly proportional to payload size.
+#[inline]
+pub fn calculate_body_read_timeout(content_length: usize) -> Duration {
+    REQUEST_BASE_TIMEOUT + Duration::from_secs(content_length as u64 / MIN_BODY_BYTES_PER_SEC)
+}
+
+pub async fn read_bounded_body<R>(
+    reader: &mut R,
+    content_length: usize,
+) -> Result<Vec<u8>, std::io::Error>
+where
+    R: tokio::io::AsyncReadExt + Unpin,
+{
+    if content_length > MAX_BODY_BYTES {
+        return Err(std::io::Error::new(
+            std::io::ErrorKind::InvalidData,
+            "Declared Content-Length exceeds security envelope limit",
+        ));
+    }
+    let mut buffer = vec![0u8; content_length];
+    if content_length > 0 {
+        let deadline = calculate_body_read_timeout(content_length);
+        tokio::time::timeout(deadline, reader.read_exact(&mut buffer))
+            .await
+            .map_err(|_| std::io::Error::new(
+                std::io::ErrorKind::TimedOut,
+                format!("Body read breached scaled rate limit of {MIN_BODY_BYTES_PER_SEC} B/s"),
+            ))??;
+    }
+    Ok(buffer)
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// ANTI-PATTERN: Fixed deadline regardless of body size.
+// Multi-megabyte transcripts on mobile drops with ETIMEDOUT; small bodies hold slots for 60s.
+const STATIC_TIMEOUT: Duration = Duration::from_secs(15);
+
+let mut body = vec![0u8; content_length];
+tokio::time::timeout(STATIC_TIMEOUT, reader.read_exact(&mut body)).await??;
+```
+
+**VERIFICATION METHOD**:
+Enforce via unit tests validating edge cases ($0$ bytes, $4\text{ MiB}$, and $\text{MAX\_BODY\_BYTES}$) and property-based boundary testing:
+```rust
+#[test]
+fn verify_body_read_timeout_invariants() {
+    assert_eq!(calculate_body_read_timeout(0), Duration::from_secs(15));
+    assert!(calculate_body_read_timeout(4 * 1024 * 1024) >= Duration::from_secs(75));
+    assert!(calculate_body_read_timeout(MAX_BODY_BYTES) <= Duration::from_secs(600));
+}
+```
+
+---
+
+
+---
+
+## 15975. Upstream Availability Filtering Before Catalog Ranking Invariant (Harvested from 1jehuang/jcode)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Upstream Availability Filtering Before Catalog Ranking Invariant",
+  "source": "1jehuang/jcode",
+  "source_url": "https://github.com/1jehuang/jcode",
+  "source_version": "4d44b6df",
+  "license": "MIT",
+  "extracted_at": "2026-12-25T23:36:43.930Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-1jehuang-jcode",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [1jehuang/jcode](https://github.com/1jehuang/jcode) (Revision: `4d44b6df`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When ranking heterogeneous capability items (e.g., LLM model releases, routing gateways, fallback endpoints), dynamic availability, credential eligibility, and geographic boundaries MUST be filtered *before* executing ordering heuristics or quality ranking. Sibling ranking algorithms MUST NOT operate on the raw catalog if unavailable entities can shadow lower-ranked eligible items.
+
+**WHY**:
+If catalog ranking runs across an unfiltered set, a higher-version model that is offline, decommissioned, or geographically restricted (e.g., Bedrock cross-region inference profiles) will win the ranking evaluation. Subsequent validation will reject this top candidate, causing failovers to abort or fall back to an arbitrary default (often the oldest legacy entry), skipping newer valid available releases.
+
+**WHEN TO APPLY**:
+Model routing engines, multi-cloud API dispatchers, connection-pool failover electors, and dynamic feature flag resolutions.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+use std::collections::HashSet;
+
+#[derive(Clone, Debug)]
+pub struct ModelCatalogEntry {
+    pub id: String,
+    pub created_at: Option<u64>,
+    pub quality_tier: u32,
+}
+
+pub fn select_preferred_available_model<'a>(
+    catalog: &'a [ModelCatalogEntry],
+    available_candidate_ids: Option<&HashSet<&str>>,
+    anchor_prefix: &str,
+) -> Option<&'a ModelCatalogEntry> {
+    // INVARIANT: Intersect and retain ONLY eligible routes before ranking
+    let eligible = catalog.iter().filter(|entry| {
+        let id = entry.id.trim();
+        if id.is_empty() {
+            return false;
+        }
+        match available_candidate_ids {
+            Some(candidates) => candidates.contains(id),
+            None => true,
+        }
+    });
+
+    // Rank strictly over the eligible set: highest tier, newest release, stable tie-break
+    eligible.max_by(|a, b| {
+        a.quality_tier
+            .cmp(&b.quality_tier)
+            .then_with(|| a.created_at.cmp(&b.created_at))
+            .then_with(|| {
+                // Version-aware numeric sibling fallback if dates are tied/missing
+                extract_numeric_version(&a.id, anchor_prefix)
+                    .cmp(&extract_numeric_version(&b.id, anchor_prefix))
+            })
+    })
+}
+
+fn extract_numeric_version(id: &str, prefix: &str) -> Option<u64> {
+    id.strip_prefix(prefix)?.split('.').next()?.parse::<u64>().ok()
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// ANTI-PATTERN: Ranking before filtering.
+// If the newest model is unavailable on the user's endpoint, candidate selection fails
+// and the caller falls back to catalog[0] (which is typically legacy/deprecated).
+pub fn broken_selection<'a>(catalog: &'a [ModelCatalogEntry], candidates: &[&str]) -> Option<&'a ModelCatalogEntry> {
+    let top_ranked = catalog.iter().max_by_key(|m| (m.quality_tier, m.created_at))?;
+    if candidates.contains(&top_ranked.id.as_str()) {
+        Some(top_ranked)
+    } else {
+        None // Leads to invalid fallback cascades!
+    }
+}
+```
+
+**VERIFICATION METHOD**:
+Compile-time unit test asserting that an offline cutting-edge release does not eclipse an online active release:
+```rust
+#[test]
+fn test_unavailable_model_does_not_shadow_valid_sibling() {
+    let catalog = vec![
+        ModelCatalogEntry { id: "gpt-5-6".into(), created_at: Some(200), quality_tier: 1 },
+        ModelCatalogEntry { id: "gpt-5-5".into(), created_at: Some(100), quality_tier: 1 },
+    ];
+    let mut available = HashSet::new();
+    available.insert("gpt-5-5"); // 5-6 is offline
+
+    let chosen = select_preferred_available_model(&catalog, Some(&available), "gpt-").unwrap();
+    assert_eq!(chosen.id, "gpt-5-5");
+}
+```
+
+---
+
+
+---
+
+## 15976. Asynchronous Resource Cleanup on Transport Failure Invariant (Harvested from 1jehuang/jcode)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Asynchronous Resource Cleanup on Transport Failure Invariant",
+  "source": "1jehuang/jcode",
+  "source_url": "https://github.com/1jehuang/jcode",
+  "source_version": "4d44b6df",
+  "license": "MIT",
+  "extracted_at": "2026-12-25T23:36:44.860Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-1jehuang-jcode",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [1jehuang/jcode](https://github.com/1jehuang/jcode) (Revision: `4d44b6df`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+Any asynchronous workflow that registers event listeners, timers, or stream subscriptions pending an optimistic acknowledgement MUST encapsulate the pending handle in an automatic cancellation guard (RAII or `finally` block). If the initiating network action fails synchronously or asynchronously, all listeners and timers MUST be detached immediately.
+
+**WHY**:
+Failing to unregister listeners upon a failed dispatch leaks both the callback closures and any associated timeout timers. In long-lived clients (e.g., IDE plugins, daemon background runners), failed send attempts silently accumulate listeners on the client bus, creating unbound memory leaks and triggering stray timeout handlers that post false error events hours after the operation aborted.
+
+**WHEN TO APPLY**:
+TypeScript, JavaScript, Go, and Rust SDKs implementing RPC patterns where an event listener is registered *before* an outbound write to capture the server's reply.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```typescript
+export class ScopedTransportClient {
+  public async sendMessageWithTimeout(sessionId: string, payload: unknown, timeoutMs: number = 10000): Promise<void> {
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    let eventHandler: ((ev: any) => void) | undefined;
+    let closeHandler: (() => void) | undefined;
+
+    const cleanup = () => {
+      if (timer !== undefined) {
+        clearTimeout(timer);
+        timer = undefined;
+      }
+      if (eventHandler !== undefined) {
+        this.removeListener("event", eventHandler);
+        eventHandler = undefined;
+      }
+      if (closeHandler !== undefined) {
+        this.removeListener("close", closeHandler);
+        closeHandler = undefined;
+      }
+    };
+
+    const waitPromise = new Promise<void>((resolve, reject) => {
+      timer = setTimeout(() => {
+        cleanup();
+        reject(new Error(`Timeout waiting for message acceptance after ${timeoutMs}ms`));
+      }, timeoutMs);
+
+      eventHandler = (event: any) => {
+        if (event.type === "message_accepted" && event.sessionId === sessionId) {
+          cleanup();
+          resolve();
+        }
+      };
+
+      closeHandler = () => {
+        cleanup();
+        reject(new Error("Transport closed before message was accepted"));
+      };
+
+      this.on("event", eventHandler);
+      this.on("close", closeHandler);
+    });
+
+    try {
+      // Invariant: If notify/write throws synchronously or asynchronously, cleanup MUST trigger.
+      await this.transport.write({ sessionId, payload });
+      await waitPromise;
+    } catch (error) {
+      cleanup();
+      throw error;
+    }
+  }
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```typescript
+// ANTI-PATTERN: Listening before send, but catching errors only after the send finishes.
+// If transport.write() rejects (EPIPE/connection drop), the timer and listeners stay attached!
+async sendMessageBuggy(sessionId: string, payload: unknown) {
+  const waiter = this.waitForEvent("message_accepted"); // Adds event listener & 10s timer
+  await this.transport.write(payload); // Throws! Waiter is abandoned and leaks memory/timer.
+  await waiter;
+}
+```
+
+**VERIFICATION METHOD**:
+Automated stress test verifying emitter listener counts before and after simulated transport write failures:
+```typescript
+test("sendMessage does not leak event listeners or timers on transport failure", async () => {
+  const client = new ScopedTransportClient();
+  client.transport.write = jest.fn().mockRejectedValue(new Error("EPIPE"));
+
+  const initialCount = client.listenerCount("event");
+  for (let i = 0; i < 50; i++) {
+    await expect(client.sendMessageWithTimeout("session-1", {}, 5000)).rejects.toThrow("EPIPE");
+  }
+  expect(client.listenerCount("event")).toBe(initialCount);
+});
+```
+
+---

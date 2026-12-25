@@ -1,38 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-25T23:20:40.351Z",
-  "total_cycles_completed": 20546,
-  "total_learnings_persisted": 20546,
-  "total_rules_promoted": 17276,
+  "last_updated": "2026-12-25T23:36:46.014Z",
+  "total_cycles_completed": 20550,
+  "total_learnings_persisted": 20550,
+  "total_rules_promoted": 17281,
   "history": [
-    {
-      "timestamp": "2026-12-24T22:13:21.179Z",
-      "repository": "MobileNativeFoundation/Store",
-      "learningId": "learn-github-mobilenativefoundation-store",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-24T22:13:23.992Z",
-      "repository": "actions/actions-runner-controller",
-      "learningId": "learn-github-actions-actions-runner-controller",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-24T22:13:29.023Z",
-      "repository": "apache/pinot",
-      "learningId": "learn-github-apache-pinot",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-24T22:33:11.078Z",
-      "repository": "Cactus-Compute/whistle",
-      "learningId": "learn-huggingface-cactus-compute-whistle",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-24T22:33:25.170Z",
       "repository": "vcaesar/riot",
@@ -1403,6 +1375,34 @@
       "repository": "tailscale/tailscale",
       "learningId": "learn-github-tailscale-tailscale",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-25T23:34:27.685Z",
+      "repository": "CrawlCove/xml-sitemap-validator",
+      "learningId": "learn-github-crawlcove-xml-sitemap-validator",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-25T23:34:31.046Z",
+      "repository": "SimonSchubert/Kai",
+      "learningId": "learn-github-simonschubert-kai",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-25T23:34:38.538Z",
+      "repository": "rqlite/rqlite",
+      "learningId": "learn-github-rqlite-rqlite",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-25T23:36:46.014Z",
+      "repository": "1jehuang/jcode",
+      "learningId": "learn-github-1jehuang-jcode",
+      "promotedRulesCount": 3,
       "status": "PROMOTED"
     }
   ]

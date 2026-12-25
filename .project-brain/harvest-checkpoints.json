@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-25T23:20:40.354Z",
+  "last_updated": "2026-12-25T23:36:46.019Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2916,14 +2916,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-crawlcove-xml-sitemap-validator",
-      "content_hash": "b6dba40a6d5327b0b3506375d215caf54d2dbe25ae9421c46f71f5c4889fcb4d",
-      "verified_at": "2026-12-02T21:08:18.700Z",
+      "content_hash": "36e9963b9439c18461e7c9d892ae78ada8136907fc12f5d75923328562151f86",
+      "verified_at": "2026-12-25T23:34:27.689Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T21:08:18.700Z"
+      "last_updated": "2026-12-25T23:34:27.689Z"
     },
     "CrawlCove/robots-txt-tester": {
       "repository": "CrawlCove/robots-txt-tester",
@@ -5541,14 +5541,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-1jehuang-jcode",
-      "content_hash": "de3ea8aa8e01af78736297685c5c256924d1be0ae2facff1d9c64a0a828e18d0",
-      "verified_at": "2026-12-24T00:40:46.988Z",
+      "content_hash": "b939acb8afc55403ece2605b232f926d281974be91587ef0a61eddd243d4aea9",
+      "verified_at": "2026-12-25T23:36:46.018Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-24T00:40:46.988Z"
+      "last_updated": "2026-12-25T23:36:46.018Z"
     },
     "wix/Detox": {
       "repository": "wix/Detox",
@@ -7491,14 +7491,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-rqlite-rqlite",
-      "content_hash": "446b6cab96ade2b97bffad8d870f3b1f537fa1f804761c86d1a146d285407ea8",
-      "verified_at": "2026-12-24T13:23:44.965Z",
+      "content_hash": "362710f5c9d444d8d5cd52cfa0a9c1c52b3e86cd32c541ec90cbb31c0e2ce41b",
+      "verified_at": "2026-12-25T23:34:38.542Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-24T13:23:44.965Z"
+      "last_updated": "2026-12-25T23:34:38.542Z"
     },
     "arco-design/arco-design": {
       "repository": "arco-design/arco-design",
@@ -13011,14 +13011,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-simonschubert-kai",
-      "content_hash": "29f6f117869faca3f1f58f10a158162a0131d83a01886aea738f463fa4227837",
-      "verified_at": "2026-12-18T13:39:37.900Z",
+      "content_hash": "94ab7e64dd641ae3783ae11d938c6bb5471eaa170f09b5764a610c4deebb6f3a",
+      "verified_at": "2026-12-25T23:34:31.050Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T13:39:37.900Z"
+      "last_updated": "2026-12-25T23:34:31.050Z"
     },
     "a4csi/schema-org-validate": {
       "repository": "a4csi/schema-org-validate",

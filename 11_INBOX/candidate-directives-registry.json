@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-25T23:20:51.183Z",
+  "last_updated": "2026-12-25T23:37:37.918Z",
   "directives": [
     {
       "id": "CD-001",
@@ -191394,6 +191394,70 @@
       "source_repo": "tailscale-tailscale",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-7E35AF-go-mod-bump-5-modules.md",
+      "staged_date": "2026-12-25"
+    },
+    {
+      "id": "CD-RRQU",
+      "directive_title": "Read text sitemaps and prefixed tags (1.1.0)",
+      "source_repo": "crawlcove-crawlcove-sitemap-validator-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-RRQU-read-text-sitemaps-and-prefixed-tags-1-1-0.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-25",
+      "domain_letter": "J"
+    },
+    {
+      "id": "CD-RTRX",
+      "directive_title": "Keep Room database constructors so the release build launches",
+      "source_repo": "simonschubert-kai-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-RTRX-keep-room-database-constructors-so-the-release-build-launches.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-25",
+      "domain_letter": "F"
+    },
+    {
+      "id": "CD-NZPX",
+      "directive_title": "Specialize the WAL checksum loop for both SQLite byte orders",
+      "source_repo": "rqlite/rqlite",
+      "source_commit": "ca01fa9e",
+      "staged_file": "11_INBOX/candidate-directives/CD-NZPX-specialize-the-wal-checksum-loop-for-both-sqlite-byte-orders.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-25",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-QUSV",
+      "directive_title": "Upstream Availability Filtering Before Catalog Ranking Invariant",
+      "source_repo": "1jehuang-jcode-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-QUSV-upstream-availability-filtering-before-catalog-ranking-invariant.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-25",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-QUSW",
+      "directive_title": "Asynchronous Resource Cleanup on Transport Failure Invariant",
+      "source_repo": "1jehuang-jcode-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-QUSW-asynchronous-resource-cleanup-on-transport-failure-invariant.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-25",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-REV-253B23",
+      "directive_title": "Keep Room database constructors so the release build launches",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "simonschubert-kai",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-253B23-keep-room-database-constructors-so-the-r.md",
       "staged_date": "2026-12-25"
     }
   ]

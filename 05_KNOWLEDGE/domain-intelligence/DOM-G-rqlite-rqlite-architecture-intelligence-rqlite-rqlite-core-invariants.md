@@ -4,24 +4,24 @@
 {
   "source_repository": "rqlite/rqlite",
   "source_url": "https://github.com/rqlite/rqlite",
-  "source_version": "198e9459",
+  "source_version": "ca01fa9e",
   "license": "MIT",
-  "timestamp": "2026-12-24T13:23:45.502Z",
+  "timestamp": "2026-12-25T23:34:38.997Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-rqlite-rqlite",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [rqlite/rqlite](https://github.com/rqlite/rqlite) (Revision: `198e9459`).  
-> **License**: MIT | **Timestamp**: `2026-12-24T13:23:45.502Z`  
+> **Provenance**: Harvested from [rqlite/rqlite](https://github.com/rqlite/rqlite) (Revision: `ca01fa9e`).  
+> **License**: MIT | **Timestamp**: `2026-12-25T23:34:38.997Z`  
 > **Learning ID**: `learn-github-rqlite-rqlite`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 72%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 73%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from rqlite/rqlite:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/rqlite-rqlite-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/rqlite/rqlite](https://github.com/rqlite/rqlite))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-24T13:23:42.814Z  
+> **Harvest Timestamp**: 2026-12-25T23:34:36.485Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The lightweight, fault-tolerant database built on SQLite. Designed to keep your data highly available with minimal effort.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 18032 stars
+- **Stars / Engagement**: 18034 stars
 
 ---
 
@@ -1022,10 +1022,11 @@ func FileSizeExists(path string) (int64, error) {
 	return stat.Size(), nil
 }
 
-// DirSize returns the total size of all files in the given directory.
+// DirSize sums file sizes in bytes under path. It follows a symlink used
+// as the root directory, but does not follow symlinks within it.
 func DirSize(path string) (int64, error) {
 	var size int64
-	err := filepath.WalkDir(path, func(_ string, d fs.DirEntry, err error) error {
+	err := fs.WalkDir(os.DirFS(path), ".", func(_ string, d fs.DirEntry, err error) error {
 		if err != nil {
 			// If the file doesn't exist, we can ignore it. Snapshot files might
 			// disappear during walking.
@@ -2078,10 +2079,10 @@ func forbiddenUses(file *ast.File, path string) []violation {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #3193** (2026-12-23): **Validate TLS cert and key files at startup**
-  *Symptoms*: 
+- **Issue #3212** (2026-12-25): **Verify unique tracking IDs and fourth-node catch-up in the cluster load testing**
+  *Symptoms*: Check tracking IDs on the leader before restarting the cluster. Once the original nodes have recovered, join a fresh node and compare its local reads with the rows saved before the restart.  Assisted-by: OpenAI Codex  
 
-- **Issue #3192** (2026-12-23): **Check command line filepaths**
+- **Issue #3211** (2026-12-25): **Add end-to-end load test**
   *Symptoms*: 
 
 ### D4: Resource Lifecycle & Leak Defenses
@@ -2099,389 +2100,147 @@ func forbiddenUses(file *ast.File, path string) []violation {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `1ffc9375` (2026-12-23)
-**Commit Message**: Fix monitoring chart export, rate window and accessibility issues
+### Incident Patch 1: `6ee517be` (2026-12-25)
+**Commit Message**: Specialize the WAL checksum loop for both SQLite byte orders
 
-Preserve leading gaps and skip uncomputable single baselines on rate charts, widen chart left padding and keep SVG overflow visible so wide Y-axis labels are not clipped on export, format SVG legend readings with tspan spacing, expose live readings in legend buttons without rebuilding their children on each poll, add focus outlines and dialog backdrop dismissal, and expand unit test coverage.
+WALChecksum decodes two words per eight bytes. Calling Uint32 through
+binary.ByteOrder in the loop costs 1,024 interface calls per 4 KiB
+page, both when verifying a frame and when writing a compacted WAL.
 
-**File**: `http/console/static/css/monitoring.css` (modified, +10/-0)
+Select the byte order once per buffer so Go can inline the word loads.
+Keep the generic loop for other ByteOrder implementations and retain
+the existing alignment check and running uint32 arithmetic.
+
+Add fixed vectors with nonzero initial sums and wraparound, including
+a wrapped byte order to exercise the fallback. In five 300 ms runs of
+BenchmarkWALChecksum on linux/amd64, median time per 4 KiB page fell
+from 2,877 to 586 ns for little endian and from 2,972 to 645 ns for
+big endian. These timings isolate checksum calculation.
+
+Assisted-by: OpenAI Codex
+
+**File**: `db/wal/reader.go` (modified, +21/-4)
 ```diff
-@@ -214,6 +214,11 @@
-     color: var(--text);
+@@ -200,10 +200,27 @@ func WALChecksum(bo binary.ByteOrder, s0, s1 uint32, b []byte) (uint32, uint32,
+ 		return 0, 0, fmt.Errorf("misaligned checksum byte slice")
+ 	}
+ 
+-	// Iterate over 8-byte units and compute checksum.
+-	for i := 0; i < len(b); i += 8 {
+-		s0 += bo.Uint32(b[i:]) + s1
+-		s1 += bo.Uint32(b[i+4:]) + s0
++	// Select the byte order once so the compiler can inline the word
++	// loads for both SQLite WAL formats.
++	switch bo {
++	case binary.LittleEndian:
++		for len(b) >= 8 {
++			s0 += binary.LittleEndian.Uint32(b) + s1
++			s1 += binary.LittleEndian.Uint32(b[4:]) + s0
++			b = b[8:]
++		}
++	case binary.BigEndian:
++		for len(b) >= 8 {
++			s0 += binary.BigEndian.Uint32(b) + s1
++			s1 += binary.BigEndian.Uint32(b[4:]) + s0
++			b = b[8:]
++		}
++	default:
++		for len(b) >= 8 {
++			s0 += bo.Uint32(b) + s1
++			s1 += bo.Uint32(b[4:]) + s0
++			b = b[8:]
++		}
+ 	}
+ 	return s0, s1, nil
  }
- 
-+.mon-chart-action:focus-visible {
-+    outline: 2px solid var(--accent);
-+    outline-offset: 2px;
-+}
-+
- .mon-chart-menu {
-     position: fixed;
-     z-index: 100;
-@@ -248,6 +253,11 @@
-     color: var(--accent);
- }
- 
-+.mon-chart-menu button:focus-visible {
-+    outline: 2px solid var(--accent);
-+    outline-offset: -2px;
-+}
-+
- .mon-chart-action svg,
- .mon-chart-menu svg {
-     width: 1rem;
-```
-
-**File**: `http/console/static/js/monitoring-export.js` (modified, +10/-5)
-```diff
-@@ -52,11 +52,12 @@
-         var height = source.viewBox.baseVal.height;
-         var totalHeight = height + 60 + Math.ceil(card.plot.series.length / 2) * 17;
-         var output = document.createElementNS(source.namespaceURI, "svg");
--        function add(tag, attrs, text) {
-+        function add(tag, attrs, text, parent) {
-             var el = document.createElementNS(source.namespaceURI, tag);
-             Object.keys(attrs).forEach(function (key) { el.setAttribute(key, attrs[key]); });
-             if (text !== undefined) el.textContent = text;
--            output.appendChild(el);
-+            (parent || output).appendChild(el);
-+            return el;
-         }
-         output.setAttribute("viewBox", "0 0 " + width + " " + totalHeight);
-         output.setAttribute("width", width * 2);
-@@ -69,19 +70,23 @@
-         var samples = card.plot.samples;
-         var latest = samples[samples.length - 1];
-         var label = nodeId ? "Node " + nodeId : "rqlite";
--        if (latest) label += " · " + new Date(latest.t).toLocaleString() + " · " + Intl.DateTimeFormat().resolvedOptions().timeZone;
-+        var tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
-+        if (latest) label += " · " + new Date(latest.t).toLocaleString() + (tz ? " · " + tz : "");
-         add("text", { x: 15, y: 36, "font-size": 10 }, label);
-         chart.setAttribute("y", 45);
-         chart.setAttribute("width", width);
-         chart.setAttribute("height", height);
-+        chart.setAttribute("overflow", "visible");
-         output.appendChild(chart);
-         var swatches = card.legend.querySelectorAll('[aria-pressed="true"] .mon-swatch');
-         card.plot.series.forEach(function (s, i) {
-             var x = 15 + (i % 2) * width / 2;
-             var y = height + 62 + Math.floor(i / 2) * 17;
-             var value = latest ? format(s.points[s.points.length - 1].v) : "—";
-             add("rect", { x: x, y: y - 8, width: 8, height: 8, rx: 2, fill: getComputedStyle(swatches[i]).backgroundColor });
--            add("text", { x: x + 13, y: y, "font-size": 11 }, s.def.label + "   " + value);
-+            var entry = add("text", { x: x + 13, y: y, "font-size": 11 });
-+            add("tspan", {}, s.def.label, entry);
-+            add("tspan", { dx: 6, "font-weight": 600 }, value, entry);
-         });
-         return new Blob([new XMLSerializer().serializeToString(output)], { type: "image/svg+xml" });
-     }
-@@ -91,7 +96,7 @@
-         link.download = filename;
-         link.href = URL.createObjectURL(blob);
-         link.click();
--        setTimeout(function () { URL.revokeObjectURL(link.href); }, 1000);
-+        setTimeout(function () { URL.revokeObjectURL(link.href); }, 60000);
-     }
- 
-     async function png(blob) {
-```
-
-**File**: `http/console/static/js/monitoring.js` (modified, +42/-26)
-```diff
-@@ -835,7 +835,7 @@
-         var top = bounds.bottom + 4;
-         if (top + chartMenu.offsetHeight > window.innerHeight - 8) top = bounds.top - chartMenu.offsetHeight - 4;
-         chartMenu.style.top = Math.max(8, top) + "px";
--        chartMenu.style.left = Math.max(8, bounds.right - chartMenu.offsetWidth) + "px";
-+        chartMenu.style.left = Math.max(8, Math.min(bounds.right - chartMenu.offsetWidth, window.innerWidth - chartMenu.offsetWidth - 8)) + "px";
-         menuItems[0].focus();
-     }
- 
-@@ -869,6 +869,7 @@
-         document.getElementById(id).addEventListener("click", function () {
-             var card = menuCard;
-             closeChartMenu(true);
-+            if (!card) return;
-             if (id !== "mon-about" && !card.plot.series.length) {
-                 notify("Show a series in the legend before exporting.");
-                 return;
-@@ -959,6 +960,17 @@
-         render();
-     });
- 
-+    [chartDialog, infoDialog].forEach(function (dialog) {
-+        var backdropPressed = false;
-+        dialog.addEventListener("pointerdown", function (event) {
-+            backdropPressed = event.target === dialog;
-+        });
-+        dialog.addEventListener("click", function (event) {
-+            if (backdropPressed && event.target === dialog) dialog.close();
-+            backdropPressed = false;
-+        });
-+    });
-+
-     if (typeof ResizeObserver !== "undefined") {
-         new ResizeObserver(function () {
-             if (chartDialog.open) renderCharts();
-@@ -972,31 +984,39 @@
-             '<div class="mon-chart-desc">' + escapeHTML(def.desc) + '</div>';
- 
-         card.legend.replaceChildren();
--        def.series.forEach(function (series) {
-+        card.legendValues = def.series.map(function (series) {
-             var button = document.createElement("button");
-             button.type = "button";
-             button.className = "mon-legend-item";
--            button.setAttribute("aria-label", series.label);
-+            var swatch = document.createElement("i");
-+            swatch.className = "mon-swatch";
-+            swatch.style.background = series.color;
-+            swatch.setAttribute("aria-hidden", "true");
-+            var label = document.createElement("span");
-+            label.textContent = series.label;
-+            var value = document.createElement("span");
-+            value.className = "mon-legend-val";
-+            button.appendChild(swatch);
-+            button.appendChild(label);
-+            button.appendChild(value);
-             button.addEventListener("click", function () {
-                 if (hiddenSeries.has(series)) hiddenSeries.delete(series);
-                 else hiddenSeries.add(series);
-                 renderCharts();
-             });
-             card.legend.appendChild(button);
-+            return value;
-         });
-     }
- 
-     // Keep controls in place across samples so polling preserves focus.
-     function createChartCard(el, def) {
-         var card = { el: el };
--        ["header", "stage", "legend"].forEach(function (part) {
--            card[part] = document.createElement("div");
--            card[part].className = "mon-chart-" + part;
--            el.appendChild(card[part]);
--        });
-+        card.header = document.createElement("div");
-+        card.header.className = "mon-chart-header";
-+        el.appendChild(card.header);
-         if (def) {
-             el.className = "mon-chart-card";
--            setChartDefinition(card, def);
- 
-             var maximize = document.createElement("button");
-             maximize.type = "button";
-@@ -1021,6 +1041,12 @@
-             el.appendChild(trigger);
-             card.trigger = trigger;
-         }
-+        ["stage", "legend"].forEach(function (part) {
-+            card[part] = document.createElement("div");
-+            card[part].className = "mon-chart-" + part;
-+            el.appendChild(card[part]);
-+        });
-+        if (def) setChartDefinition(card, def);
-         return card;
-     }
- 
-@@ -1039,10 +1065,7 @@
-             button.setAttribute("aria-pressed", String(visible));
-             button.title = (visible ? "Hide " : "Show ") + s.label;
-             var val = points.length ? points[points.length - 1].v : null;
--            button.innerHTML =
--                '<i class="mon-swatch" style="background:' + s.color + '" aria-hidden="true"></i>' +
--                '<span>' + escapeHTML(s.label) + '</span>' +
--                '<span class="mon-legend-val">' + escapeHTML(val !== null ? fmt(val) : "—") + '</span>';
-+            card.legendValues[i].textContent = val !== null ? fmt(val) : "—";
-         });
-         samples = samples.slice(start);
- 
-@@ -1064,7 +1087,7 @@
-             W = stage.clientWidth / scale;
-             H = stage.clientHeight / scale;
-         }
--        var pad = { top: 10, right: 12, bottom: 22, left: 54 };
-+        var pad = { top: 10, right: 12, bottom: 22, left: 64 };
-         var plotW = W - pad.left - pad.right;
-         var plotH = H - pad.top - pad.bottom;
-
-```
-
-**File**: `http/console/tests/monitoring.test.js` (modified, +256/-50)
-```diff
-@@ -15,48 +15,83 @@ const response = (seconds, ...values) => ({
- });
- 
- // Drive the real controller and inspect the rendered cards without a browser.
--function element() {
--    return {
-+function element(tag, doc) {
-+    const el = {
-+        tagName: tag || "",
-         children: [], style: {}, events: {}, attributes: {},
--        clientWidth: 1040, clientHeight: 520,
--        focus() {},
--        getBoundingClientRect() { return { top: 10, bottom: 40, right: 400 }; },
-+        clientWidth: 1040, clientHeight: 520, offsetWidth: 160, offsetHeight: 140,
-+        focus() { if (doc) doc.activeElement = el; },
-+        getBoundingClientRect() { return { left: 0, width: 500, top: 10, bottom: 40, right: 400 }; },
-         showModal() { this.open = true; },
--        close() { this.open = false; this.events.close(); },
-+        close() { this.open = false; this.dispatch("close"); },
-         classList: { contains: () => true },
--        addEventListener(type, fn) { this.events[type] = fn; },
-+        addEventListener(type, fn) { (this.events[type] ||= []).push(fn); },
-+        dispatch(type, event) { (this.events[type] || []).forEach(fn => fn(event)); },
-         querySelectorAll() { return []; },
-         setAttribute(key, value) { this.attributes[key] = value; },
-+        removeAttribute(key) { delete this.attributes[key]; if (key === "src") this.src = ""; },
-         appendChild(child) { this.children.push(child); },
-         insertBefore(child) { this.children.unshift(child); },
--        replaceChildren(fragment) { this.children = fragment ? fragment.children : []; }
-+        replaceChildren(fragment) { this.children = fragment ? fragment.children : []; },
-+        contains(target) { return target === el || el.children.some(c => c.contains && c.contains(target)); }
-     };
-+    return el;
-+}
-+
-+function legendText(button) {
-+    return button.children.map(child => child.textContent || "").filter(Boolean).join(" ");
- }
- 
--async function dashboard(initial, group = "rqlite") {
-+async function dashboard(initial, group = "rqlite", opts = {}) {
-+    const doc = element("document");
-+    doc.getElementById = get;
-+    doc.createElement = tag => element(tag, doc);
-+    doc.createElementNS = (_, tag) => element(tag, doc);
-+    doc.createDocumentFragment = () => element("fragment", doc);
-     const elements = new Map();
-     function get(id) {
--        if (!elements.has(id)) elements.set(id, element());
-+        if (!elements.has(id)) elements.set(id, element(id, doc));
-         return elements.get(id);
-     }
-+    // Simulate <select> rejecting unknown option values as real browsers do.
-+    const validRanges = new Set(["1", "5", "15", "30"]);
-+    let rangeValue = "30";
-+    Object.defineProperty(get("monitoring-range"), "value", {
-+        get: () => rangeValue,
-+        set: v => { rangeValue = validRanges.has(String(v)) ? String(v) : ""; }
-+    });
-     get("mon-chart-menu").querySelectorAll = () => ["mon-csv", "mon-copy", "mon-svg", "mon-about"].map(get);
-+    let active = true;
-+    get("monitoring").classList = { contains: cls => cls === "active" && active };
-     const requests = [];
-     const downloads = [];
-     const timers = [];
-+    const saved = [];
-+    const revokedUrls = [];
-     const replies = [initial];
-     let now = 0;
-+    let urlSeq = 0;
-     const tick = () => new Promise(resolve => setImmediate(resolve));
-+    const win = { ...element("window", doc), innerWidth: 1280, innerHeight: 900 };
-+    const stored = opts.stored !== undefined ? opts.stored : JSON.stringify({ group });
-     vm.runInNewContext(fs.readFileSync(require.resolve("../static/js/monitoring.js"), "utf8"), {
--        window: element(), AbortController, Blob,
-+        window: win, AbortController, Blob,
-+        URL: {
-+            createObjectURL: () => "blob:test-" + (++urlSeq),
-+            revokeObjectURL: url => revokedUrls.push(url)
-+        },
-+        navigator: opts.navigator || {},
-+        ClipboardItem: opts.ClipboardItem || function (items) { this.items = items; },
-         MonitoringExport: {
-             ...monitoringExport,
--            download(blob, name) { downloads.push({ blob, name }); }
-+            download(blob, name) { downloads.push({ blob, name }); },
-+            ...(opts.exportOverrides || {})
-         },
--        document: {
--            ...element(), getElementById: get, createElement: element,
--            createElementNS: element, createDocumentFragment: element
-+        document: doc,
-+        localStorage: {
-+            getItem: () => stored,
-+            setItem: (key, val) => saved.push({ key, val })
-         },
--        localStorage: { getItem: () => JSON.stringify({ group }) },
-         performance: { now: () => now },
-         setTimeout(fn, ms) { timers.push(ms); }, clearTimeout() {},
-         async fetch(url) {
-@@ -67,29 +102,33 @@ async function dashboard(initial, group = "rqlite") {
-     });
-     await tick();
-     return {
--        get, requests, timers, downloads,
-+        get, doc, r
 ```
 
 ---
 
-### Incident Patch 2: `5123d630` (2026-12-23)
-**Commit Message**: Keep .web quiet when the browser starts
+### Incident Patch 2: `b54273e6` (2026-12-25)
+**Commit Message**: Merge pull request #3203 from rqlite/fix-data-directory-size-test
 
-Assisted-by: OpenAI Codex
+Stabilize Test_DataDirectorySize on Windows
 
-**File**: `cmd/rqlite/README.md` (modified, +1/-6)
+**File**: `store/metrics_test.go` (modified, +17/-14)
 ```diff
-@@ -83,12 +83,7 @@ $ rqlite -H localhost -p 8493
- localhost:8493>
- ```
+@@ -9,26 +9,26 @@ import (
+ 	"github.com/rqlite/rqlite/v10/db"
+ )
  
--Use `.web` to open the connected node's console in your default browser. If the shell can't launch a browser, you can copy the URL it prints. The browser may ask you to sign in separately.
--
--```
--localhost:8493> .web
--Opening http://localhost:8493/console/ in your browser
--```
-+Use `.web` to open the connected node's console in your default browser. The shell returns to the prompt silently on success. If it can't launch a browser, it prints the URL so you can open it manually. The browser may ask you to sign in separately.
- 
- ## Build
- 
-```
-
-**File**: `cmd/rqlite/web.go` (modified, +1/-2)
-```diff
-@@ -46,9 +46,8 @@ func web(out io.Writer, client *httpcl.Client, open func(string) error) error {
- 		return fmt.Errorf("web console at %s returned %s", u, resp.Status)
- 	}
- 
--	fmt.Fprintf(out, "Opening %s in your browser\n", u)
- 	if err := open(u); err != nil {
--		fmt.Fprintf(out, "Could not open a browser: %v\n", err)
-+		fmt.Fprintf(out, "Could not open a browser: %v\n%s\n", err, u)
- 	}
- 	return nil
- }
-```
-
-**File**: `cmd/rqlite/web_test.go` (modified, +5/-2)
-```diff
-@@ -66,8 +66,11 @@ func Test_WebAfterFailover(t *testing.T) {
+-// Test_DataDirectorySize checks that the total includes files in subdirectories
+-// even when the SQLite database, WAL, and Raft log have not changed.
++// Test_DataDirectorySize verifies that adding a nested file increases the
++// reported directory size by exactly the size of that file.
+ func Test_DataDirectorySize(t *testing.T) {
+-	s, ln := mustNewStore(t)
+-	defer ln.Close()
+-	if err := s.Open(); err != nil {
++	// Keep the store closed so only the test files contribute to both samples.
++	root := t.TempDir()
++	initial := []byte("initial data")
++	if err := os.WriteFile(filepath.Join(root, "file"), initial, 0644); err != nil {
  		t.Fatal(err)
  	}
- 	want := node.URL + "/db/console/"
--	if opened != want || out.String() != "Opening "+want+" in your browser\n" {
--		t.Fatalf("expected only the current node URL %q, opened %q, printed %q", want, opened, out.String())
-+	if opened != want {
-+		t.Fatalf("opened %q, want %q", opened, want)
-+	}
-+	if out.Len() != 0 {
-+		t.Fatalf("expected no output on success, got %q", out.String())
+-	defer s.Close(true)
+-
++	s := New(&Config{Dir: root}, nil)
+ 	src := s.FileMetrics()
+ 	before, err := src.Read()
+ 	if err != nil {
+ 		t.Fatal(err)
+ 	}
+-	size, ok := before["dir_size"].(int64)
+-	if !ok || size <= 0 {
+-		t.Fatalf("expected a positive data directory size, got %v", before["dir_size"])
++	if got, expected := before["dir_size"], int64(len(initial)); got != expected {
++		t.Fatalf("expected initial data directory size %d bytes, got %v", expected, got)
+ 	}
+-	dir := filepath.Join(s.raftDir, "nested")
++
++	dir := filepath.Join(root, "nested")
+ 	if err := os.Mkdir(dir, 0755); err != nil {
+ 		t.Fatal(err)
+ 	}
+@@ -40,7 +40,7 @@ func Test_DataDirectorySize(t *testing.T) {
+ 	if err != nil {
+ 		t.Fatal(err)
+ 	}
+-	if got, expected := after["dir_size"], size+int64(len(data)); got != expected {
++	if got, expected := after["dir_size"], int64(len(initial)+len(data)); got != expected {
+ 		t.Fatalf("expected data directory size %d bytes after adding a nested file, got %v", expected, got)
+ 	}
+ }
+@@ -66,8 +66,8 @@ func Test_FileMetricsBeforeOpen(t *testing.T) {
  	}
  }
  
+-// Test_FileMetrics checks that the database, WAL, and Raft log gauges match
+-// the files on disk and that a write increases the reported WAL size.
++// Test_FileMetrics checks that an open store reports a positive directory size,
++// accurate database, WAL, and Raft log sizes, and WAL growth after a write.
+ func Test_FileMetrics(t *testing.T) {
+ 	s, ln := mustNewStore(t)
+ 	defer ln.Close()
+@@ -87,6 +87,9 @@ func Test_FileMetrics(t *testing.T) {
+ 	if err != nil {
+ 		t.Fatal(err)
+ 	}
++	if size, ok := before["dir_size"].(int64); !ok || size <= 0 {
++		t.Fatalf("expected a positive data directory size, got %v", before["dir_size"])
++	}
+ 	mustExecute(t, s, []string{"CREATE TABLE foo (id INTEGER PRIMARY KEY)"})
+ 	after, err := src.Read()
+ 	if err != nil {
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #3193** (2026-12-23): Validate TLS cert and key files at startup (@otoolep)
-- **PR #3192** (2026-12-23): Check command line filepaths (@otoolep)
-- **PR #3191** (2026-12-23): Enable OTLP metrics export from the rqlited command line (@otoolep)
-- **PR #3190** (2026-12-23): Report OTLP metric export health in node status (@otoolep)
-- **PR #3189** (2026-12-23): Export registered metric sources through the OTLP bridge (@otoolep)
-- **PR #3188** (2026-12-23): Collect registered metrics and source readings through metrics.Collect (@otoolep)
+- **PR #3212** (2026-12-25): Verify unique tracking IDs and fourth-node catch-up in the cluster load testing (@otoolep)
+- **PR #3211** (2026-12-25): Add end-to-end load test (@otoolep)
+- **PR #3209** (2026-12-25): Add Autoreap timing to Monitoring tab (@otoolep)
+- **PR #3208** (2026-12-25): Unit test WAL reader at checksum level (@otoolep)
+- **PR #3206** (2026-12-25): Remove clean snapshot file before incremental snapshot (@otoolep)
+- **PR #3204** (2026-12-25): Optimize WAL compaction (@otoolep)
 
 ---
 
@@ -2501,40 +2260,54 @@ Assisted-by: OpenAI Codex
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. monitoring chart export, rate window and accessibility issues
+## X. Specialize the WAL checksum loop for both SQLite byte orders
 
 **RULE**:
-When implementing operations in `http/console/static/css/monitoring.css`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rqlite/rqlite. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `db/wal/reader.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rqlite/rqlite. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `1ffc9375`: monitoring chart export, rate window and accessibility issues. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6ee517be`: Specialize the WAL checksum loop for both SQLite byte orders. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `http/console/static/css/monitoring.css`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `db/wal/reader.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-.mon-chart-action:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 2px;
-}
-
-.mon-chart-menu button:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: -2px;
-}
-
+	// Select the byte order once so the compiler can inline the word
+	// loads for both SQLite WAL formats.
+	switch bo {
+	case binary.LittleEndian:
+		for len(b) >= 8 {
+			s0 += binary.LittleEndian.Uint32(b) + s1
+			s1 += binary.LittleEndian.Uint32(b[4:]) + s0
+			b = b[8:]
+		}
+	case binary.BigEndian:
+		for len(b) >= 8 {
+			s0 += binary.BigEndian.Uint32(b) + s1
+			s1 += binary.BigEndian.Uint32(b[4:]) + s0
+			b = b[8:]
+		}
+	default:
+		for len(b) >= 8 {
+			s0 += bo.Uint32(b) + s1
+			s1 += bo.Uint32(b[4:]) + s0
+			b = b[8:]
+		}
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+	// Iterate over 8-byte units and compute checksum.
+	for i := 0; i < len(b); i += 8 {
+		s0 += bo.Uint32(b[i:]) + s1
+		s1 += bo.Uint32(b[i+4:]) + s0
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `1ffc9375` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6ee517be` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

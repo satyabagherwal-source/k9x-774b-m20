@@ -1853,10 +1853,10 @@
     "repository": "CrawlCove/xml-sitemap-validator",
     "platform": "github",
     "sourceUrl": "https://github.com/CrawlCove/crawlcove-sitemap-validator",
-    "sourceVersion": "34a27c6f",
+    "sourceVersion": "53ce629a",
     "license": "MIT",
-    "contentHash": "b6dba40a6d5327b0b3506375d215caf54d2dbe25ae9421c46f71f5c4889fcb4d",
-    "lastHarvestedAt": "2026-12-02T21:08:18.690Z",
+    "contentHash": "36e9963b9439c18461e7c9d892ae78ada8136907fc12f5d75923328562151f86",
+    "lastHarvestedAt": "2026-12-25T23:34:27.558Z",
     "learningId": "learn-github-crawlcove-xml-sitemap-validator"
   },
   "crawlcove-crawlcove-robots-txt-tester": {
@@ -3613,10 +3613,10 @@
     "repository": "1jehuang/jcode",
     "platform": "github",
     "sourceUrl": "https://github.com/1jehuang/jcode",
-    "sourceVersion": "cb62a153",
+    "sourceVersion": "4d44b6df",
     "license": "MIT",
-    "contentHash": "de3ea8aa8e01af78736297685c5c256924d1be0ae2facff1d9c64a0a828e18d0",
-    "lastHarvestedAt": "2026-12-24T00:40:46.979Z",
+    "contentHash": "b939acb8afc55403ece2605b232f926d281974be91587ef0a61eddd243d4aea9",
+    "lastHarvestedAt": "2026-12-25T23:36:46.007Z",
     "learningId": "learn-github-1jehuang-jcode"
   },
   "wix-detox": {
@@ -4913,10 +4913,10 @@
     "repository": "rqlite/rqlite",
     "platform": "github",
     "sourceUrl": "https://github.com/rqlite/rqlite",
-    "sourceVersion": "198e9459",
+    "sourceVersion": "ca01fa9e",
     "license": "MIT",
-    "contentHash": "446b6cab96ade2b97bffad8d870f3b1f537fa1f804761c86d1a146d285407ea8",
-    "lastHarvestedAt": "2026-12-24T13:23:44.954Z",
+    "contentHash": "362710f5c9d444d8d5cd52cfa0a9c1c52b3e86cd32c541ec90cbb31c0e2ce41b",
+    "lastHarvestedAt": "2026-12-25T23:34:38.531Z",
     "learningId": "learn-github-rqlite-rqlite"
   },
   "arco-design-arco-design": {
@@ -8643,10 +8643,10 @@
     "repository": "SimonSchubert/Kai",
     "platform": "github",
     "sourceUrl": "https://github.com/SimonSchubert/Kai",
-    "sourceVersion": "cfb5f208",
+    "sourceVersion": "819eeb7c",
     "license": "Apache-2.0",
-    "contentHash": "29f6f117869faca3f1f58f10a158162a0131d83a01886aea738f463fa4227837",
-    "lastHarvestedAt": "2026-12-18T13:39:37.890Z",
+    "contentHash": "94ab7e64dd641ae3783ae11d938c6bb5471eaa170f09b5764a610c4deebb6f3a",
+    "lastHarvestedAt": "2026-12-25T23:34:30.980Z",
     "learningId": "learn-github-simonschubert-kai"
   },
   "a4csi-schema-org-validate": {

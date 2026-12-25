@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-25T23:20:51.518Z",
-  "total_records": 4808,
+  "last_updated": "2026-12-25T23:37:39.890Z",
+  "total_records": 4809,
   "domains": {
     "A": {
       "total": 61,
@@ -4262,7 +4262,7 @@
       ]
     },
     "J": {
-      "total": 107,
+      "total": 108,
       "record_ids": [
         "DOM-J-C14FC2D6",
         "DOM-J-B305372A",
@@ -4370,7 +4370,8 @@
         "domain_intelligence-search-distribution-intelligence-ryze-ai-adgent-marketing-engineering-skills-cor",
         "domain_intelligence-search-distribution-intelligence-ryze-ai-adgent-marketing-engineering-skills-lea",
         "domain_intelligence-search-distribution-intelligence-maatify-php-seo-core-invariants",
-        "domain_intelligence-search-distribution-intelligence-maatify-seo-learnings-core-invariants"
+        "domain_intelligence-search-distribution-intelligence-maatify-seo-learnings-core-invariants",
+        "DOM-J-B7C0E684"
       ]
     },
     "K": {
@@ -18685,8 +18686,8 @@
       "title": "Architecture Intelligence: rqlite/rqlite Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-rqlite-rqlite-architecture-intelligence-rqlite-rqlite-core-invariants.md",
       "repository": "rqlite/rqlite",
-      "content_hash": "fa50c12a750c316d330da22c2e4ae2051327026fe5476f38fd387e19992c31ee",
-      "created_at": "2026-12-24T13:23:45.914Z"
+      "content_hash": "fa97dbf9395063c155b99424988ff6a12fdab4ac10a69a73b3b1c12e32790370",
+      "created_at": "2026-12-25T23:34:39.448Z"
     },
     "domain_intelligence-research-knowledge-intelligence-higurashi-ai-haru-4b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-higurashi-ai-haru-4b-core-invariants",
@@ -27819,8 +27820,8 @@
       "title": "Technical Construction Intelligence: 1jehuang/jcode Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-1jehuang-jcode-technical-construction-intelligence-1jehuang-jcode-core-invariant.md",
       "repository": "1jehuang/jcode",
-      "content_hash": "b5ca615548528c7f63d029de0d56f6c07282cf313ecf0273d95c938ba3c7cd66",
-      "created_at": "2026-12-23T08:16:36.677Z"
+      "content_hash": "7b2d6fcffcd4f0ce385f27a7cc2e9f9a71bb055ab568126fddda9f1e92c4c1fd",
+      "created_at": "2026-12-25T23:36:47.897Z"
     },
     "domain_intelligence-quality-verification-intelligence-rdfjs-n3-js-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-rdfjs-n3-js-core-invariants",
@@ -27888,8 +27889,8 @@
       "title": "Technical Construction Intelligence: 1jehuang-jcode-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-1jehuang-jcode-learnings-technical-construction-intelligence-1jehuang-jcode-lear.md",
       "repository": "1jehuang-jcode-learnings",
-      "content_hash": "25519ec077fad05705c2fe66db1dc82cda793c057dafe56e5dfc57c321a9d061",
-      "created_at": "2026-12-23T08:17:12.409Z"
+      "content_hash": "3b1a5ef7351fa72129ef4712038b6016cd6e52f99b4db36debfddd60576cf940",
+      "created_at": "2026-12-25T23:36:54.127Z"
     },
     "domain_intelligence-quality-verification-intelligence-rdfjs-n3-js-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-rdfjs-n3-js-learnings-core-invariants",
@@ -37790,8 +37791,8 @@
       "title": "Search & Distribution Intelligence: CrawlCove/xml-sitemap-validator Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-crawlcove-crawlcove-sitemap-validator-search-distribution-intelligence-crawlcove.md",
       "repository": "CrawlCove/xml-sitemap-validator",
-      "content_hash": "a103ff41c9a8fd8de431c3f0f37136b88ccd75156b0c20992a799a1385747741",
-      "created_at": "2026-12-02T21:08:19.371Z"
+      "content_hash": "9fab30bfd77307a1d8b0b5f74c1c050049cee2566cee579fec58cdb541935c29",
+      "created_at": "2026-12-25T23:34:28.671Z"
     },
     "DOM-J-00DA3196": {
       "record_id": "DOM-J-00DA3196",
@@ -37833,8 +37834,8 @@
       "title": "Search & Distribution Intelligence: crawlcove-crawlcove-sitemap-validator-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-crawlcove-crawlcove-sitemap-validator-learnings-search-distribution-intelligence.md",
       "repository": "crawlcove-crawlcove-sitemap-validator-learnings",
-      "content_hash": "3a7892d38eb62d41e02064bbd43924d7f1b3a1458a02aa88b52a75cbb83c9b32",
-      "created_at": "2026-12-02T21:08:36.789Z"
+      "content_hash": "975aa860baf9ea0ad32014fe66025b008a7db9d55f86849049e770a78432574f",
+      "created_at": "2026-12-25T23:37:35.836Z"
     },
     "domain_intelligence-product-intelligence-kcl-lang-kcl-learnings-core-invariants": {
       "record_id": "domain_intelligence-product-intelligence-kcl-lang-kcl-learnings-core-invariants",
@@ -37902,8 +37903,8 @@
       "title": "Design Intelligence: SimonSchubert/Kai Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-simonschubert-kai-design-intelligence-simonschubert-kai-core-invariants.md",
       "repository": "SimonSchubert/Kai",
-      "content_hash": "0490061644c26f1972703ca0a8e2a3d7282820e614011d39dc7fcd8011704b91",
-      "created_at": "2026-12-18T13:39:38.609Z"
+      "content_hash": "8ee03a106a5619b96dff140069f1be89ad3d75215bdadc6046ab88bb7f0e2fa6",
+      "created_at": "2026-12-25T23:34:32.014Z"
     },
     "domain_intelligence-design-intelligence-simonschubert-kai-learnings-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-simonschubert-kai-learnings-core-invariants",
@@ -37911,8 +37912,8 @@
       "title": "Design Intelligence: simonschubert-kai-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-simonschubert-kai-learnings-design-intelligence-simonschubert-kai-learnings-core.md",
       "repository": "simonschubert-kai-learnings",
-      "content_hash": "21f1ee2d4fc92e0b89f4cb1cb9ec56a3854134448f63d1e2515783db7ad16566",
-      "created_at": "2026-12-18T13:39:47.450Z"
+      "content_hash": "2550fde1d17e958672a4d8a0cd0b225562078b19e22e2e68e401dc983e2c4ba1",
+      "created_at": "2026-12-25T23:37:39.890Z"
     },
     "domain_intelligence-quality-verification-intelligence-tmolavi-siteprobe-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-tmolavi-siteprobe-core-invariants",
@@ -87486,6 +87487,48 @@
       "confidence": 0.6,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-25T21:08:04.381Z"
+    },
+    "DOM-J-B7C0E684": {
+      "record_id": "DOM-J-B7C0E684",
+      "domain_letter": "J",
+      "domain_id": "search_distribution",
+      "domain_name": "Search & Distribution Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "G",
+          "id": "architecture",
+          "name": "Architecture Intelligence"
+        }
+      ],
+      "title": "Read text sitemaps and prefixed tags (1.1.0)",
+      "content": "When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in CrawlCove/xml-sitemap-validator. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "5f58294e342605efe696b89a3bf61161f6cbf57b52932f147f8a49d9b67eda35",
+      "summary": "Prevents defects observed in production commit `5afa580c`: Read text sitemaps and prefixed tags (1.1.0). Unvalidated execution paths cause r -> When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/conc",
+      "provenance": {
+        "source_uri": "project://crawlcove-crawlcove-sitemap-validator/crawlcove-crawlcove-sitemap-validator-learnings.md",
+        "source_version": "53ce629a",
+        "observed_at": "2026-12-25T23:34:26.382Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (crawlcove-crawlcove-sitemap-validator)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of crawlcove-crawlcove-sitemap-validator"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "G"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.9,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-25T23:37:30.413Z"
     }
   }
 }

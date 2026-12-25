@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261223-NAYY",
-    "timestamp": "2026-12-23T17:26:51.466Z",
-    "repository": "laurent22/joplin",
-    "learningId": "learn-github-laurent22-joplin",
-    "contentHash": "3e965043e2a0e58a59ba02f576d0f9cc5caea5ef00b157f244800ca5088308c1",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261223-NCP6",
-    "timestamp": "2026-12-23T17:26:53.706Z",
-    "repository": "open-policy-agent/gatekeeper",
-    "learningId": "learn-github-open-policy-agent-gatekeeper",
-    "contentHash": "6ba879bcea9ad7b9365954e82a95814748b77d66e95dca7f8891eb9dbde0777b",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261223-NI7V",
-    "timestamp": "2026-12-23T17:27:00.859Z",
-    "repository": "dathere/qsv",
-    "learningId": "learn-github-dathere-qsv",
-    "contentHash": "86ec462547db13b4a9a2b281a526622b0b23294260b87bfc11104de510518e15",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261223-BDMC",
-    "timestamp": "2026-12-23T17:45:34.644Z",
-    "repository": "Qwen/Qwen3.8-27B",
-    "learningId": "learn-huggingface-qwen-qwen3-8-27b",
-    "contentHash": "e821d478eb1eb27865ed276b7ee7928d012082b651963d1fcf6b25011e9926f1",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261223-BFQ1",
     "timestamp": "2026-12-23T17:45:37.369Z",
     "repository": "iii-hq/iii",
@@ -7492,6 +7432,66 @@
     "contentHash": "cc0699d86405543d713be9ade5cdf6b64e32b639033a212579889d1a1c9cfd1d",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261225-NQW1",
+    "timestamp": "2026-12-25T23:34:27.553Z",
+    "repository": "CrawlCove/xml-sitemap-validator",
+    "learningId": "learn-github-crawlcove-xml-sitemap-validator",
+    "contentHash": "36e9963b9439c18461e7c9d892ae78ada8136907fc12f5d75923328562151f86",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261225-NTIG",
+    "timestamp": "2026-12-25T23:34:30.952Z",
+    "repository": "SimonSchubert/Kai",
+    "learningId": "learn-github-simonschubert-kai",
+    "contentHash": "94ab7e64dd641ae3783ae11d938c6bb5471eaa170f09b5764a610c4deebb6f3a",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261225-NZCT",
+    "timestamp": "2026-12-25T23:34:38.525Z",
+    "repository": "rqlite/rqlite",
+    "learningId": "learn-github-rqlite-rqlite",
+    "contentHash": "362710f5c9d444d8d5cd52cfa0a9c1c52b3e86cd32c541ec90cbb31c0e2ce41b",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261225-QPPT",
+    "timestamp": "2026-12-25T23:36:46.001Z",
+    "repository": "1jehuang/jcode",
+    "learningId": "learn-github-1jehuang-jcode",
+    "contentHash": "b939acb8afc55403ece2605b232f926d281974be91587ef0a61eddd243d4aea9",
+    "status": "VERIFIED",
+    "promotedRulesCount": 3,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

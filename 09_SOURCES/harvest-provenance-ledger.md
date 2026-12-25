@@ -21932,3 +21932,8 @@ Every entry in this ledger must capture:
 | `learn-github-ratatui-ratatui` | `https://github.com/ratatui/ratatui` | `6b524c0c` | Multi-dimensional audit evidence | 2026-12-25T23:20:31.787Z |
 | `learn-github-crawlcove-robots-txt-tester` | `https://github.com/CrawlCove/crawlcove-robots-txt-tester` | `90885563` | Multi-dimensional audit evidence | 2026-12-25T23:20:33.190Z |
 | `learn-github-tailscale-tailscale` | `https://github.com/tailscale/tailscale` | `b3c6c817` | Multi-dimensional audit evidence | 2026-12-25T23:20:40.346Z |
+| `learn-github-crawlcove-xml-sitemap-validator` | `https://github.com/CrawlCove/crawlcove-sitemap-validator` | `53ce629a` | Multi-dimensional audit evidence | 2026-12-25T23:34:27.558Z |
+| `learn-github-simonschubert-kai` | `https://github.com/SimonSchubert/Kai` | `819eeb7c` | Multi-dimensional audit evidence | 2026-12-25T23:34:30.980Z |
+| `learn-github-rqlite-rqlite` | `https://github.com/rqlite/rqlite` | `ca01fa9e` | Multi-dimensional audit evidence | 2026-12-25T23:34:38.531Z |
+| `learn-github-1jehuang-jcode` | `https://github.com/1jehuang/jcode` | `4d44b6df` | Multi-dimensional audit evidence | 2026-12-25T23:36:46.007Z |
+| `learn-dom-j-b7c0e684` | `project://crawlcove-crawlcove-sitemap-validator` | `53ce629a` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/crawlcove-crawlcove-sitemap-validator-learnings.md` | 2026-12-25T23:37:30.506Z |

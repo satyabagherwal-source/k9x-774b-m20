@@ -21899,3 +21899,8 @@
 | `CYCLE-20261225-5U06` | `2026-12-25T23:20:31.782Z` | `ratatui/ratatui` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15971` | Yes (`16b33f44...`) |
 | `CYCLE-20261225-5V34` | `2026-12-25T23:20:33.184Z` | `CrawlCove/robots-txt-tester` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/crawlcove-crawlcove-robots-txt-tester-learnings.md` | Yes (`340cf9cd...`) |
 | `CYCLE-20261225-60LX` | `2026-12-25T23:20:40.341Z` | `tailscale/tailscale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8880` | Yes (`cc0699d8...`) |
+| `CYCLE-20261225-NQW1` | `2026-12-25T23:34:27.553Z` | `CrawlCove/xml-sitemap-validator` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/crawlcove-crawlcove-sitemap-validator-learnings.md` | Yes (`36e9963b...`) |
+| `CYCLE-20261225-NTIG` | `2026-12-25T23:34:30.952Z` | `SimonSchubert/Kai` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15972` | Yes (`94ab7e64...`) |
+| `CYCLE-20261225-NZCT` | `2026-12-25T23:34:38.525Z` | `rqlite/rqlite` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15973` | Yes (`362710f5...`) |
+| `CYCLE-20261225-QPPT` | `2026-12-25T23:36:46.001Z` | `1jehuang/jcode` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15974, Rule 15975, Rule 15976` | Yes (`b939acb8...`) |
+| `CYCLE-2026-12-25-PROJ-EVOLVE` | `2026-12-25T23:37:30.506Z` | `crawlcove-crawlcove-sitemap-validator` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-J-B7C0E684` [Domain J] | Yes (`5f58294e...`) |

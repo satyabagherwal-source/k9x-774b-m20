@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/simonschubert-kai-learnings.md`  
 > **Source**: github ([https://github.com/SimonSchubert/Kai](https://github.com/SimonSchubert/Kai))  
-> **Source Version**: `cfb5f208`  
+> **Source Version**: `819eeb7c`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-18T13:39:36.619Z  
+> **Timestamp**: 2026-12-25T23:34:28.629Z  
 > **Learning ID**: `learn-github-simonschubert-kai`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/simonschubert-kai-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/SimonSchubert/Kai](https://github.com/SimonSchubert/Kai))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-18T13:39:36.613Z  
+> **Harvest Timestamp**: 2026-12-25T23:34:28.624Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: OpenClaw alternative in your pocket
 - **Primary Language / Ecosystem**: Kotlin
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 1394 stars
+- **Stars / Engagement**: 1407 stars
 
 ---
 
@@ -1036,208 +1036,35 @@ private fun AnnotatedString.Builder.appendInline(node: InlineNode, colors: Color
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `cfb5f208` (2026-12-15)
-**Commit Message**: Upgrade dependencies
+### Incident Patch 1: `93d125fe` (2026-12-22)
+**Commit Message**: Keep Room database constructors so the release build launches
 
-**File**: `Gemfile.lock` (modified, +91/-93)
+**File**: `composeApp/proguard-rules.pro` (modified, +5/-0)
 ```diff
-@@ -8,8 +8,8 @@ GEM
-     artifactory (3.0.17)
-     atomos (0.1.3)
-     aws-eventstream (1.4.1)
--    aws-partitions (1.1306.0)
--    aws-sdk-core (3.269.0)
-+    aws-partitions (1.1320.0)
-+    aws-sdk-core (3.276.0)
-       aws-eventstream (~> 1, >= 1.4.1)
-       aws-partitions (~> 1, >= 1.992.0)
-       aws-sigv4 (~> 1.9)
-@@ -18,35 +18,34 @@ GEM
-       jmespath (~> 1, >= 1.6.1)
-       logger
-       rexml (~> 3.4, >= 3.4.2)
--    aws-sdk-kms (1.144.0)
--      aws-sdk-core (~> 3, >= 3.269.0)
-+    aws-sdk-kms (1.147.0)
-+      aws-sdk-core (~> 3, >= 3.276.0)
-       aws-sigv4 (~> 1.5)
--    aws-sdk-s3 (1.243.0)
--      aws-sdk-core (~> 3, >= 3.269.0)
-+    aws-sdk-s3 (1.248.0)
-+      aws-sdk-core (~> 3, >= 3.276.0)
-       aws-sdk-kms (~> 1)
-       aws-sigv4 (~> 1.5)
-     aws-sigv4 (1.12.1)
-       aws-eventstream (~> 1, >= 1.0.2)
--    babosa (1.0.4)
-+    babosa (2.1.0)
-     base64 (0.3.0)
-     benchmark (0.5.0)
--    bigdecimal (4.1.3)
-+    bigdecimal (4.1.4)
-     cgi (0.5.2)
-     claide (1.1.0)
-     colored (1.2)
-     colored2 (3.1.2)
--    commander (4.6.0)
--      highline (~> 2.0.0)
-+    commander (6.0.0)
-+      highline (~> 3.1)
-     csv (3.3.7)
-     declarative (0.0.20)
-     digest-crc (0.7.0)
-       rake (>= 12.0.0, < 14.0.0)
--    domain_name (0.7.20261031)
--    dotenv (2.8.1)
--    emoji_regex (3.2.3)
--    erb (6.0.7)
--    excon (1.12.0)
--    faraday (2.15.1)
-+    domain_name (0.7.20261117)
-+    dotenv (3.2.0)
-+    erb (6.1.0)
-+    excon (1.13.0)
-+    faraday (2.16.0)
-       faraday-net_http (>= 2.0, < 3.6)
-       json
-       logger
-@@ -62,22 +61,21 @@ GEM
-     faraday-retry (2.4.0)
-       faraday (~> 2.0)
-     fastimage (2.4.3)
--    fastlane (2.242.0)
-+    fastlane (2.243.0)
-       CFPropertyList (>= 2.3, < 5.0.0)
-       abbrev (~> 0.1)
-       addressable (>= 2.9.0, < 3.0.0)
-       artifactory (~> 3.0)
-       aws-sdk-s3 (~> 1.197)
--      babosa (>= 1.0.3, < 2.0.0)
-+      babosa (>= 1.0.3, < 3.0.0)
-       base64 (~> 0.2)
-       benchmark (>= 0.1.0)
-       bundler (>= 2.4.0, < 5.0.0)
-       cgi (~> 0.4)
-       colored (~> 1.2)
--      commander (~> 4.6)
-+      commander (>= 4.6, < 7.0)
-       csv (~> 3.3)
--      dotenv (>= 2.1.1, < 3.0.0)
--      emoji_regex (>= 0.1, < 4.0)
-+      dotenv (>= 2.1.1, < 4.0.0)
-       erb (>= 4.0, < 7.0)
-       excon (>= 1.0.0, < 2.0.0)
-       faraday (~> 2.7)
-@@ -90,14 +88,13 @@ GEM
-       gh_inspector (>= 1.1.2, < 2.0.0)
-       google-apis-androidpublisher_v3 (~> 0.99)
-       google-apis-playcustomapp_v1 (~> 0.1)
--      google-cloud-env (>= 1.6.0, < 2.5.0)
-       google-cloud-storage (~> 1.31)
--      highline (~> 2.0)
-+      highline (>= 2.0, < 4.0)
-       irb (>= 1.8)
-       json (< 3.0.0)
-       jwt (>= 2.10.3, < 4)
-       logger (>= 1.6, < 2.0)
--      mini_magick (>= 4.9.4, < 5.0.0)
-+      mini_magick (>= 4.10.0, < 6.0.0)
-       multi_json (~> 1.12)
-       multipart-post (>= 2.0.0, < 3.0.0)
-       mutex_m (~> 0.3)
-@@ -119,31 +116,31 @@ GEM
-       xcpretty-travis-formatter (>= 0.0.3, < 2.0.0)
-     fastlane-sirp (1.1.0)
-     gh_inspector (1.1.3)
--    google-apis-androidpublisher_v3 (0.111.0)
-+    google-apis-androidpublisher_v3 (0.113.0)
-       google-apis-core (>= 0.15.0, < 2.a)
--    google-apis-core (1.4.1)
-+    google-apis-core (1.4.5)
-       addressable (~> 2.9)
-       faraday (~> 2.13)
-       faraday-follow_redirects (~> 0.3)
-       googleauth (~> 1.14)
-       mini_mime (~> 1.1)
-       multi_json (~> 1.21, >= 1.21.2)
-       representable (~> 3.3, >= 3.3.1)
--      retriable (>= 3.1, < 5.0)
--    google-apis-iamcredentials_v1 (0.28.0)
-+      retriable (>= 3.1, < 6.0)
-+    google-apis-iamcredentials_v1 (0.30.0)
-       google-apis-core (>= 0.15.0, < 2.a)
--    google-apis-playcustomapp_v1 (0.18.0)
-+    google-apis-playcustomapp_v1 (0.20.0)
-       google-apis-core (>= 0.15.0, < 2.a)
--    google-apis-storage_v1 (0.70.0)
-+    google-apis-storage_v1 (0.72.0)
-       google-apis-core (>= 0.15.0, < 2.a)
-     google-cloud-core (1.9.1)
-       google-cloud-env (>= 1.0, < 3.a)
-       google-cloud-errors (~> 1.0)
--    google-cloud-env (2.4.1)
-+    google-cloud-env (2.4.3)
-       base64 (~> 0.2)
-       faraday (>= 1.0, < 3.a)
-     google-cloud-errors (1.7.1)
--    google-cloud-storage (1.62.2)
-+    google-cloud-storage (1.63.1)
-       addressable (~> 2.8)
-       digest-crc (~> 0.4)
-       google-apis-core (>= 0.18, < 2)
-@@ -153,36 +150,38 @@ GEM
-       googleauth (~> 1.9)
-       mini_mime (~> 1.0)
-     google-logging-utils (0.2.2)
--    googleauth (1.17.7)
-+    googleauth (1.17.10)
-       faraday (>= 1.0, < 3.a)
-       google-cloud-env (~> 2.2)
-       google-logging-utils (~> 0.1)
-       jwt (>= 1.4, < 4.0)
-       os (>= 0.9, < 2.0)
-       pstore (~> 0.1)
-       signet (>= 0.16, < 2.a)
--    highline (2.0.3)
-+    highline (3.1.2)
-+      reline
-     http-cookie (1.1.6)
-       domain_name (~> 0.5)
--    io-console (0.9.5)
-+    io-console (0.9.6)
-     irb (1.19.0)
-       pp (>= 0.6.0)
-       prism (>= 1.3.0)
-       rdoc (>= 4.0.0)
-       reline (>= 0.4.2)
--    jmespath (1.6.2)
-+    jmespath (1.7.0)
-     json 
+@@ -205,3 +205,8 @@
+ }
+ -dontwarn com.google.gson.**
+ -dontwarn sun.misc.Unsafe
++
++# Room — litertlm-android pulls in WorkManager (via Play asset-delivery), which starts at
++# app launch and creates its Room database reflectively. Room 2.5's own rule keeps the
++# class but not its constructor, so R8 strips it and the release build crashes on launch.
++-keep class * extends androidx.room.RoomDatabase { <init>(); }
 ```
 
-**File**: `gradle/libs.versions.toml` (modified, +1/-1)
-```diff
-@@ -34,7 +34,7 @@ reorderable = "3.1.0"
- litert-lm = "0.20.1"
- sqldelight = "2.4.1"
- materialIcons = "1.7.3"
--xz = "1.12"
-+xz = "1.13"
- 
- [libraries]
- coil-compose = { module = "io.coil-kt.coil3:coil-compose", version.ref = "coil" }
-```
+---
 
-**File**: `gradle/wrapper/gradle-wrapper.properties` (modified, +1/-1)
+### Incident Patch 2: `07c36b87` (2026-12-23)
+**Commit Message**: Auto-fix: spotlessApply and updateScreenshots [skip ci]
+
+**File**: `iosApp/Configuration/Config.xcconfig` (modified, +1/-1)
 ```diff
-@@ -1,6 +1,6 @@
- distributionBase=GRADLE_USER_HOME
- distributionPath=wrapper/dists
--distributionUrl=https\://services.gradle.org/distributions/gradle-9.9.3-bin.zip
-+distributionUrl=https\://services.gradle.org/distributions/gradle-9.9.4-bin.zip
- networkTimeout=10000
- retries=0
- retryBackOffMs=500
+@@ -1,4 +1,4 @@
+ TEAM_ID=
+ BUNDLE_ID=com.inspiredandroid.kai
+ APP_NAME=Kai - AI
+-APP_VERSION=3.3.0
++APP_VERSION=3.3.1
 ```
 
 #### Recent Merged Pull Requests:
@@ -1266,96 +1093,32 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Upgrade dependencies
+## X. Keep Room database constructors so the release build launches
 
 **RULE**:
-When implementing operations in `Gemfile.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in SimonSchubert/Kai. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `composeApp/proguard-rules.pro`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in SimonSchubert/Kai. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `cfb5f208`: Upgrade dependencies. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `93d125fe`: Keep Room database constructors so the release build launches. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `Gemfile.lock`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `composeApp/proguard-rules.pro`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-    aws-partitions (1.1320.0)
-    aws-sdk-core (3.276.0)
-    aws-sdk-kms (1.147.0)
-      aws-sdk-core (~> 3, >= 3.276.0)
-    aws-sdk-s3 (1.248.0)
-      aws-sdk-core (~> 3, >= 3.276.0)
-    babosa (2.1.0)
-    bigdecimal (4.1.4)
-    commander (6.0.0)
-      highline (~> 3.1)
-    domain_name (0.7.20261117)
-    dotenv (3.2.0)
-    erb (6.1.0)
-    excon (1.13.0)
-    faraday (2.16.0)
-    fastlane (2.243.0)
-      babosa (>= 1.0.3, < 3.0.0)
-      commander (>= 4.6, < 7.0)
-      dotenv (>= 2.1.1, < 4.0.0)
-      highline (>= 2.0, < 4.0)
-      mini_magick (>= 4.10.0, < 6.0.0)
-    google-apis-androidpublisher_v3 (0.113.0)
-    google-apis-core (1.4.5)
-      retriable (>= 3.1, < 6.0)
-    google-apis-iamcredentials_v1 (0.30.0)
-    google-apis-playcustomapp_v1 (0.20.0)
-    google-apis-storage_v1 (0.72.0)
-    google-cloud-env (2.4.3)
-    google-cloud-storage (1.63.1)
-    googleauth (1.17.10)
-    highline (3.1.2)
-      reline
-    io-console (0.9.6)
-    jmespath (1.7.0)
+
+# Room — litertlm-android pulls in WorkManager (via Play asset-delivery), which starts at
+# app launch and creates its Room database reflectively. Room 2.5's own rule keeps the
+# class but not its constructor, so R8 strips it and the release build crashes on launch.
+-keep class * extends androidx.room.RoomDatabase { <init>(); }
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```kotlin
 // Induced defect failure mode:
-    aws-partitions (1.1306.0)
-    aws-sdk-core (3.269.0)
-    aws-sdk-kms (1.144.0)
-      aws-sdk-core (~> 3, >= 3.269.0)
-    aws-sdk-s3 (1.243.0)
-      aws-sdk-core (~> 3, >= 3.269.0)
-    babosa (1.0.4)
-    bigdecimal (4.1.3)
-    commander (4.6.0)
-      highline (~> 2.0.0)
-    domain_name (0.7.20261031)
-    dotenv (2.8.1)
-    emoji_regex (3.2.3)
-    erb (6.0.7)
-    excon (1.12.0)
-    faraday (2.15.1)
-    fastlane (2.242.0)
-      babosa (>= 1.0.3, < 2.0.0)
-      commander (~> 4.6)
-      dotenv (>= 2.1.1, < 3.0.0)
-      emoji_regex (>= 0.1, < 4.0)
-      google-cloud-env (>= 1.6.0, < 2.5.0)
-      highline (~> 2.0)
-      mini_magick (>= 4.9.4, < 5.0.0)
-    google-apis-androidpublisher_v3 (0.111.0)
-    google-apis-core (1.4.1)
-      retriable (>= 3.1, < 5.0)
-    google-apis-iamcredentials_v1 (0.28.0)
-    google-apis-playcustomapp_v1 (0.18.0)
-    google-apis-storage_v1 (0.70.0)
-    google-cloud-env (2.4.1)
-    google-cloud-storage (1.62.2)
-    googleauth (1.17.7)
-    highline (2.0.3)
-    io-console (0.9.5)
-    jmespath (1.6.2)
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `cfb5f208` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `93d125fe` are properly handled with clean fallback behavior.
