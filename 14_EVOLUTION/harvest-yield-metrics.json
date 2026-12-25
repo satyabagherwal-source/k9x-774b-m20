@@ -1,45 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-25T02:33:56.897Z",
-  "total_cycles_completed": 20399,
-  "total_learnings_persisted": 20399,
-  "total_rules_promoted": 17142,
+  "last_updated": "2026-12-25T02:47:42.785Z",
+  "total_cycles_completed": 20404,
+  "total_learnings_persisted": 20404,
+  "total_rules_promoted": 17145,
   "history": [
-    {
-      "timestamp": "2026-12-24T07:31:02.425Z",
-      "repository": "deepseek-ai/DeepSeek-V4-Pro",
-      "learningId": "learn-huggingface-deepseek-ai-deepseek-v4-pro",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-24T07:31:10.314Z",
-      "repository": "software-mansion/react-native-gesture-handler",
-      "learningId": "learn-github-software-mansion-react-native-gesture-handler",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-24T07:31:12.598Z",
-      "repository": "clastix/kamaji",
-      "learningId": "learn-github-clastix-kamaji",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-24T07:44:05.305Z",
-      "repository": "Tongyi-MAI/Z-Image-Turbo",
-      "learningId": "learn-huggingface-tongyi-mai-z-image-turbo",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-24T07:44:07.297Z",
-      "repository": "mtkennerly/ludusavi",
-      "learningId": "learn-github-mtkennerly-ludusavi",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-24T08:01:00.598Z",
       "repository": "openai/gpt-oss-120b",
@@ -1403,6 +1368,41 @@
       "repository": "siderolabs/talos",
       "learningId": "learn-github-siderolabs-talos",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-25T02:47:30.173Z",
+      "repository": "autotrust/AutoTrust-Decider-Pro-35B-NVFP4",
+      "learningId": "learn-huggingface-autotrust-jev-35b-nvfp4",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-25T02:47:33.037Z",
+      "repository": "codewhale-hq/Codewhale",
+      "learningId": "learn-github-codewhale-hq-codewhale",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-25T02:47:38.511Z",
+      "repository": "MohamedRejeb/compose-rich-editor",
+      "learningId": "learn-github-mohamedrejeb-compose-rich-editor",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-25T02:47:41.528Z",
+      "repository": "moby/buildkit",
+      "learningId": "learn-github-moby-buildkit",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-25T02:47:42.785Z",
+      "repository": "RustCrypto/hashes",
+      "learningId": "learn-github-rustcrypto-hashes",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

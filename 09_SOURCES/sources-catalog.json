@@ -1425,8 +1425,8 @@
     "sourceUrl": "https://huggingface.co/autotrust/JEV-35B-NVFP4",
     "sourceVersion": "hf-autotrust-jev-35b-nvfp4",
     "license": "Open-Source",
-    "contentHash": "da1dc90e9ffd5d2a0425532a63f1bc12de5f7160d55643f70abe29c6888b9478",
-    "lastHarvestedAt": "2026-12-20T03:56:15.750Z",
+    "contentHash": "d2193a4d6bf1898830006dc266697ed1c24cb93bf3dfca3d66e71f1b736daa23",
+    "lastHarvestedAt": "2026-12-25T02:47:30.166Z",
     "learningId": "learn-huggingface-autotrust-jev-35b-nvfp4"
   },
   "leonxlnx-taste-skill": {
@@ -2113,10 +2113,10 @@
     "repository": "moby/buildkit",
     "platform": "github",
     "sourceUrl": "https://github.com/moby/buildkit",
-    "sourceVersion": "6cb726f2",
+    "sourceVersion": "7cbc3e44",
     "license": "Apache-2.0",
-    "contentHash": "9c09d1a534621f36fdc8177d27280013bb94bc08cd286bd7b811be321bbadb2c",
-    "lastHarvestedAt": "2026-12-22T15:14:55.165Z",
+    "contentHash": "997e1c1590705b259ae51661af01efffd77c38eb10a5df87064e39e55e13848c",
+    "lastHarvestedAt": "2026-12-25T02:47:41.521Z",
     "learningId": "learn-github-moby-buildkit"
   },
   "microsoft-agent-governance-toolkit": {
@@ -3053,10 +3053,10 @@
     "repository": "RustCrypto/hashes",
     "platform": "github",
     "sourceUrl": "https://github.com/RustCrypto/hashes",
-    "sourceVersion": "7e226b74",
+    "sourceVersion": "94cb454a",
     "license": "PERMISSIVE_OPEN_SOURCE",
-    "contentHash": "f355946ec4a810893d41bf1f1bca9a8b159bfb8e372c3ce430742471ed456dd9",
-    "lastHarvestedAt": "2026-12-24T19:56:56.121Z",
+    "contentHash": "fcbdd45eedd060b588618f79e47ef5cbad24db3d94cda51f1dc6bf5de5ac19fc",
+    "lastHarvestedAt": "2026-12-25T02:47:42.654Z",
     "learningId": "learn-github-rustcrypto-hashes"
   },
   "onlook-dev-onlook": {
@@ -7793,20 +7793,20 @@
     "repository": "MohamedRejeb/compose-rich-editor",
     "platform": "github",
     "sourceUrl": "https://github.com/MohamedRejeb/compose-rich-editor",
-    "sourceVersion": "506ec65e",
+    "sourceVersion": "6214d379",
     "license": "Apache-2.0",
-    "contentHash": "bb8ed46f818747de0facdcc27b96f4fc5b9d0617c0eb48d4405f78486784f5cf",
-    "lastHarvestedAt": "2026-12-10T12:20:21.428Z",
+    "contentHash": "f76b5f0cca268f3f536f753a9dae80a0ee2d0edbaecdc4152b0abe99930f839e",
+    "lastHarvestedAt": "2026-12-25T02:47:38.502Z",
     "learningId": "learn-github-mohamedrejeb-compose-rich-editor"
   },
   "codewhale-hq-codewhale": {
     "repository": "codewhale-hq/Codewhale",
     "platform": "github",
     "sourceUrl": "https://github.com/codewhale-hq/Codewhale",
-    "sourceVersion": "a09cc877",
+    "sourceVersion": "7fc038f0",
     "license": "MIT",
-    "contentHash": "e8d6f6d4945b293eeae532096104217a2fd86e1ad5dba5d6dfa54f6550b9ab21",
-    "lastHarvestedAt": "2026-12-22T17:10:55.814Z",
+    "contentHash": "285df0242d0fa9400a2d8afd00eba391bff3a7a4ad377df1f002233b4feadb98",
+    "lastHarvestedAt": "2026-12-25T02:47:33.030Z",
     "learningId": "learn-github-codewhale-hq-codewhale"
   },
   "meshtastic-meshtastic-android": {

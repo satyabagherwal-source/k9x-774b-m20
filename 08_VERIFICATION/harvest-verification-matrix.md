@@ -21733,3 +21733,8 @@
 | `CYCLE-20261225-MK3A` | `2026-12-25T02:33:49.366Z` | `Veirt/weathr` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15846` | Yes (`c17672cd...`) |
 | `CYCLE-20261225-MNLL` | `2026-12-25T02:33:53.913Z` | `SimonSchubert/LinuxCommandLibrary` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15847` | Yes (`bc21c6eb...`) |
 | `CYCLE-20261225-MPW3` | `2026-12-25T02:33:56.883Z` | `siderolabs/talos` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15848` | Yes (`91aad18b...`) |
+| `CYCLE-20261225-45F4` | `2026-12-25T02:47:30.160Z` | `autotrust/AutoTrust-Decider-Pro-35B-NVFP4` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-autotrust-jev-35b-nvfp4-learnings.md` | Yes (`d2193a4d...`) |
+| `CYCLE-20261225-47MO` | `2026-12-25T02:47:33.024Z` | `codewhale-hq/Codewhale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15849` | Yes (`285df024...`) |
+| `CYCLE-20261225-4BUP` | `2026-12-25T02:47:38.497Z` | `MohamedRejeb/compose-rich-editor` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15850` | Yes (`f76b5f0c...`) |
+| `CYCLE-20261225-4E6J` | `2026-12-25T02:47:41.515Z` | `moby/buildkit` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8879` | Yes (`997e1c15...`) |
+| `CYCLE-20261225-4F20` | `2026-12-25T02:47:42.648Z` | `RustCrypto/hashes` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/rustcrypto-hashes-learnings.md` | Yes (`fcbdd45e...`) |

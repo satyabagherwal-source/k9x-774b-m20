@@ -4,22 +4,22 @@
 {
   "source_repository": "MohamedRejeb/compose-rich-editor",
   "source_url": "https://github.com/MohamedRejeb/compose-rich-editor",
-  "source_version": "506ec65e",
+  "source_version": "6214d379",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-10T12:20:21.761Z",
+  "timestamp": "2026-12-25T02:47:38.984Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-mohamedrejeb-compose-rich-editor",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [MohamedRejeb/compose-rich-editor](https://github.com/MohamedRejeb/compose-rich-editor) (Revision: `506ec65e`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-10T12:20:21.761Z`  
+> **Provenance**: Harvested from [MohamedRejeb/compose-rich-editor](https://github.com/MohamedRejeb/compose-rich-editor) (Revision: `6214d379`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-25T02:47:38.984Z`  
 > **Learning ID**: `learn-github-mohamedrejeb-compose-rich-editor`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `MohamedRejeb/compose-rich-editor` (Commit: `506ec65e`)
+- **Target Repository**: `MohamedRejeb/compose-rich-editor` (Commit: `6214d379`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/mohamedrejeb-compose-rich-editor-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/MohamedRejeb/compose-rich-editor](https://github.com/MohamedRejeb/compose-rich-editor))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-10T12:20:19.789Z  
+> **Harvest Timestamp**: 2026-12-25T02:47:36.375Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: A Rich text editor library for both Jetpack Compose and Compose Multiplatform, fully customizable, supports HTML and Markdown.
 - **Primary Language / Ecosystem**: Kotlin
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 1873 stars
+- **Stars / Engagement**: 1878 stars
 
 ---
 
@@ -56,9 +56,9 @@ import com.mohamedrejeb.richeditor.annotation.ExperimentalRichTextApi
 import com.mohamedrejeb.richeditor.model.RichTextState
 
 /**
- * Serializes the editor content to versioned rich text JSON (schema v1). Custom span styles
+ * Serializes the editor content to versioned rich text JSON. Custom span styles
  * are carried when a matching descriptor on [RichTextState.spanStyleRegistry] opts into the
- * JSON format.
+ * JSON format. A size that is not finite, and a mark with such a number, is left out.
  */
 @ExperimentalRichTextApi
 public fun RichTextState.toJson(): String =
@@ -66,9 +66,11 @@ public fun RichTextState.toJson(): String =
 
 /**
  * Replaces the editor content from rich text JSON produced by [toJson]. Unknown mark kinds
- * survive document decoding but are not applied to the editor state.
+ * survive document decoding but are not applied to the editor state. An unknown block is shown as
+ * its text, and [toJson] writes it as it was read until it is edited, see [RichTextState.setRichTextDocument].
  *
- * @throws MalformedRichTextJsonException on structurally invalid input
+ * @throws MalformedRichTextJsonException on structurally invalid input, and on JSON nested more
+ * than 120 deep, or 100 in an unknown block or mark
  * @throws UnsupportedRichTextJsonVersionException when the document is from a newer schema
  */
 @ExperimentalRichTextApi
@@ -81,6 +83,8 @@ public fun RichTextState.setJson(json: String): RichTextState =
 ```
 package com.mohamedrejeb.richeditor.model
 
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.unit.TextUnit
 import androidx.compose.foundation.text.appendInlineContent
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.ParagraphStyle
@@ -88,15 +92,20 @@ import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.text.withStyle
+import com.mohamedrejeb.richeditor.ui.QuoteStyle
+import com.mohamedrejeb.richeditor.paragraph.quoteIndent
 import com.mohamedrejeb.richeditor.annotation.ExperimentalRichTextApi
 import com.mohamedrejeb.richeditor.highlight.CodeBlockColors
 import com.mohamedrejeb.richeditor.highlight.CodeHighlighter
 import com.mohamedrejeb.richeditor.highlight.CodeLanguage
 import com.mohamedrejeb.richeditor.highlight.CodeToken
 import com.mohamedrejeb.richeditor.highlight.CodeTokenizer
+import com.mohamedrejeb.richeditor.paragraph.BlockSource
 import com.mohamedrejeb.richeditor.paragraph.RichParagraph
 import com.mohamedrejeb.richeditor.paragraph.codeBlockGroups
+import com.mohamedrejeb.richeditor.paragraph.forWrappedCodeLine
 import com.mohamedrejeb.richeditor.paragraph.plainText
 import com.mohamedrejeb.richeditor.paragraph.type.CodeBlock
 
@@ -104,6 +113,8 @@ import com.mohamedrejeb.richeditor.paragraph.type.CodeBlock
  * A code block as it sits in the rendered text: where it is and the token styles drawn over it.
  * [lastLineOffset] is an offset on the last line of the block, which [range] cannot give: its
  * end is the start of whatever follows, and an empty last line has no character of its own.
+ * [indent] is the room the quotes around the block take before it. [edgeLines] are the first and the
+ * last line of the block, or its only line.
  */
 internal data class RenderedCodeBlock(
     val range: TextRange,
@@ -111,6 +122,9 @@ internal data class RenderedCodeBlock(
     val styles: List<AnnotatedString.Range<SpanStyle>>,
     val code: String,
     val language: String?,
+    val indent: TextUnit = 0.sp,
+    val source: BlockSource? = null,
+    val edgeLines: List<TextRange> = emptyList(),
 )
 
 /**
@@ -160,11 +174,25 @@ internal class CodeBlockTokenCache {
         used += key
         return tokens.getOrPut(key) {
             // A token from outside the library is not trusted to lie inside the code.
-            tokenizer?.tokenize(code, language)?.filter { it.start >= 0 && it.start < it.end && it.end <= code.length }
+            tokenizer?.tokenizeOrNull(code, language)?.filter { it.start >= 0 && it.start < it.end && it.end <= code.length }
                 ?: language?.let { CodeLanguage.fromName(it) }?.let { CodeHighlighter.tokenize(code, it) }
                 ?: emptyList()
         }
     }
+
+    /**
+     * This runs in the middle of a rebuild of the state, where an exception would leave the text,
+     * the selection and the undo history out of step. Colours are not worth that.
+     */
+    private fun CodeTokenizer.tokenizeOrNull(code: String, language: String?): List<CodeToken>? =
+        try {
+            tokenize(code, language)
+        } catch (e: Throwable) {
+            // What JavaScript throws is no Exception, so this rules out Error instead.
+            if (e is Error) throw e
+            e.printStackTrace()
+            null
+        }
 
     /** Forgets every block that was not asked for since the last call. */
     fun keepOnlyUsed() {
@@ -184,6 +212,8 @@ internal fun renderCodeBlocks(
     colors: CodeBlockColors,
     cache: CodeBlockTokenCache,
     tokenizer: CodeTokenizer? = null,
+    quoteStyle: QuoteStyle = QuoteStyle(),
+    listIndent: (RichParagraph) -> TextUnit = { 0.sp },
 ): List<RenderedCodeBlock> {
     val ranges = annotated.paragraphStyles
     val groups = if (ranges.size == paragraphs.size) paragraphs.codeBlockGroups() else emptyList()
@@ -196,7 +226,8 @@ internal fun renderCodeBlocks(
             val separator = ranges[index].end - 1 - start
             if (separator in chars.indices && chars[separator] == ' ') chars[separator] = '\n'
         }
-        val language = (paragraphs[group.first].type as? CodeBlock)?.language
+        val type = paragraphs[group.first].type as? CodeBlock
+        val language = type?.source?.language ?: type?.language
         val lastLine = ranges[group.last]
         RenderedCodeBlock(
             range = TextRange(start, end),
@@ -206,6 +237,9 @@ internal fun renderCodeBlocks(
             },
             code = group.joinToString("\n") { paragraphs[it].plainText() },
             language = language,
+            source = type?.source,
+            edgeLines = listOf(group.first, group.last).distinct().map { TextRange(ranges[it].start, ranges[it].end) },
+            indent = (paragraphs[group.first].quoteIndent(quoteStyle).value + listIndent(paragraphs[group.first]).value).sp,
         )
     }
     cache.keepOnlyUsed()
@@ -215,16 +249,41 @@ internal fun renderCodeBlocks(
 /** The id of the inline content that stands for the code block at [index]. */
 internal fun codeBlockInlineId(index: Int): String = "richeditor-code-block-$index"
 
-/** The code of this block with its token styles, as a text of its own. */
-internal fun RenderedCodeBlock.codeText(): AnnotatedString =
-    AnnotatedString(
-        text = code,
-        spanStyles = styles.mapNotNull { style ->
-            val start = style.start - range.min
-            val end = minOf(style.end - range.min, code.length)
-            if (start in 0 until end) AnnotatedString.Range(style.item, start, end) else null
-        },
-    )
+/**
+ * The code of each of these blocks as a text of its own, with the styles a wrapping block has: those
+ * of [annotated], the text the blocks are in, then the tokens, then [highlights]. [baseStyle] is
+ * left out: a text of its own starts from that style, and a relative size in it would count twice.
+ */
+@OptIn(ExperimentalRichTextApi::class)
+internal fun List<RenderedCodeBlock>.codeTexts(
+    annotated: AnnotatedString,
+    highlights: List<RichTextHighlight>,
+    baseStyle: SpanStyle,
+): List<AnnotatedString> {
+    val paragraphBaseStyle = RichSpanStyle.DefaultSpanStyle.merge(baseStyle)
+    // In a quote the paragraph starts from that style in the color of the quote.
+    fun SpanStyle.withoutBase(): SpanStyle? = when {
+        this == paragraphBaseStyle -> null
+        copy(color = paragraphBaseStyle.color) == paragraphBaseStyle -> SpanStyle(color = color)
+        else -> this
+    }
+    val spanStyles = List(size) { mutableListOf<AnnotatedString.Range<SpanStyle>>() }
+    val allStyles = annotated.spanStyles + flatMap { it.styles } +
+        highlights.toSpanStyleRanges(textLength = annotated.length)
+    allStyles.forEach { style ->
+        val item = style.item.withoutBase() ?: return@forEach
+        // The blocks are in text order, so the ones under a style are next to each other.
+        val firstBlock = binarySearch { if (it.range.max <= style.start) -1 else 1 }.inv()
+        for (index in firstBlock until size) {
+            val block = this[index]
+            if (block.range.min >= style.end) break
+            val start = maxOf(style.start - block.range.min, 0)
+            val end = minOf(style.end - block.range.min, block.code.length)
+            if (start < end) spanStyles[index] += AnnotatedString.Range(item, start, end)
+        }
+    }
+    return mapIndexed { index, block -> AnnotatedString(text = block.code, spanStyles = spanStyles[index]) }
+}
 
 /**
  * This text with each of [blocks] turned into one paragraph that an inline placeholder stands
@@ -234,37 +293,7 @@ internal fun AnnotatedString.withCodeBlockPlaceholders(blocks: List<RenderedCode
     if (blocks.all { it.range.collapsed }) return this
     val source = this
     return buildAnnotatedString {
-        var from = 0
-        blocks.forEachIndexed { index, block ->
-            if (block.range.collapsed) return@forEachIndexed
-            // An empty piece still carries the start of the paragraph after it, here the block's
-            // own first line, and a layout rejects a placeholder that touches a second paragraph.
-            if (from < block.range.min) append(source.subSequence(from, block.range.min))
-            withStyle(ParagraphStyle()) {
-                appendInlineContent(codeBlockInlineId(index), source.text.substring(block.range.min, block.range.max))
-            }
-            from = block.range.max
-        }
-        // An empty last line of a block that ends the text is part of its placeholder.
-        val endsInBlock = blocks.last().let { !it.range.collapsed && it.lastLineOffset == source.length }
-        if (!endsInBlock) append(source.subSequence(from, source.length))
-    }
-}
-
-/** This text with the token styles of [blocks] added after its own styles. */
-internal fun AnnotatedString.withCodeBlockStyles(blocks: List<RenderedCodeBlock>): AnnotatedString {
-    if (blocks.all { it.styles.isEmpty() }) return this
-    return AnnotatedString.Builder(this).apply {
-        blocks.forEach { block ->
-            block.styles.forEach { range ->
-                val start = range.start.coerceIn(0, length)
-                val end = range.end.coerceIn(0, length)
-                if (start < end) addStyle(range.item, start, end)
-            }
-        }
-    }.toAnnotatedString()
-}
-
+ 
 ```
 
 ### Core Architecture Module: `richeditor-compose/src/commonMain/kotlin/com/mohamedrejeb/richeditor/model/RichTextState.kt`
@@ -280,6 +309,7 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.Saver
 import androidx.compose.runtime.saveable.listSaver
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.snapshots.Snapshot
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.isSpecified
@@ -294,10 +324,36 @@ import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.text.*
 import androidx.compose.ui.text.input.TextFieldValue
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.sp
+import com.mohamedrejeb.richeditor.paragraph.itemInSameQuote
+import com.mohamedrejeb.richeditor.paragraph.itemTextIndent
+import com.mohamedrejeb.richeditor.paragraph.readSourcesWith
+import com.mohamedrejeb.richeditor.paragraph.updateListItemBlocks
+import com.mohamedrejeb.richeditor.paragraph.listIndent
+import com.mohamedrejeb.richeditor.paragraph.depthInItem
+import com.mohamedrejeb.richeditor.paragraph.isLineBreakLine
+import com.mohamedrejeb.richeditor.paragraph.nesting
+import com.mohamedrejeb.richeditor.paragraph.nestingAsItem
+import com.mohamedrejeb.richeditor.paragraph.openListDepth
+import com.mohamedrejeb.richeditor.paragraph.isQuoteEdge
+import com.mohamedrejeb.richeditor.paragraph.quoteSpanStyle
+import com.mohamedrejeb.richeditor.paragraph.joinQuote
+import com.mohamedrejeb.richeditor.paragraph.dividerParagraph
+import com.mohamedrejeb.richeditor.paragraph.isDivider
+import com.mohamedrejeb.richeditor.paragraph.movedBy
+import com.mohamedrejeb.richeditor.paragraph.next
+import com.mohamedrejeb.richeditor.paragraph.removeDividers
+import com.mohamedrejeb.richeditor.paragraph.separateDividers
+import com.mohamedrejeb.richeditor.paragraph.startsQuote
+import com.mohamedrejeb.richeditor.paragraph.quoteIndent
+import com.mohamedrejeb.richeditor.paragraph.indentedBy
+import com.mohamedrejeb.richeditor.paragraph.renderQuotes
+import com.mohamedrejeb.richeditor.paragraph.RenderedQuote
+import com.mohamedrejeb.richeditor.document.RichTextQuote
 import com.mohamedrejeb.richeditor.annotation.InternalRichTextApi
 import androidx.compose.ui.util.fastCoerceAtLeast
 import androidx.compose.ui.util.fastFirstOrNull
@@ -305,6 +361,7 @@ import androidx.compose.ui.util.fastForEach
 import androidx.compose.ui.util.fastForEachIndexed
 import androidx.compose.ui.util.fastForEachReversed
 import com.mohamedrejeb.richeditor.annotation.ExperimentalRichTextApi
+import com.mohamedrejeb.richeditor.document.QuoteCounters
 import com.mohamedrejeb.richeditor.document.RichTextDocument
 import com.mohamedrejeb.richeditor.document.RichTextDocumentDecoder
 import com.mohamedrejeb.richeditor.document.RichTextDocumentEncoder
@@ -320,6 +377,16 @@ import com.mohamedrejeb.richeditor.paragraph.RichParagraph
 import com.mohamedrejeb.richeditor.paragraph.asCodeLinesOf
 import com.mohamedrejeb.richeditor.paragraph.baseSpanStyle
 import com.mohamedrejeb.richeditor.paragraph.codeBlockEdgeStyle
+import com.mohamedrejeb.richeditor.paragraph.passUnknownBlockTo
+import com.mohamedrejeb.richeditor.paragraph.restoreUnknownBlocks
+import com.mohamedrejeb.richeditor.paragraph.saveUnknownBlocks
+import com.mohamedrejeb.richeditor.paragraph.takeUnknownBlockOf
+import com.mohamedrejeb.richeditor.paragraph.withReadSources
+import com.mohamedrejeb.richeditor.paragraph.isOutsideOf
+import com.mohamedrejeb.richeditor.paragraph.joinListItemsOf
+import com.mohamedrejeb.richeditor.paragraph.leaveList
+import com.mohamedrejeb.richeditor.paragraph.outerListDepth
+import com.mohamedrejeb.richeditor.paragraph.plainText
 import com.mohamedrejeb.richeditor.paragraph.type.*
 import com.mohamedrejeb.richeditor.platform.currentPlatform
 import com.mohamedrejeb.richeditor.paragraph.type.ParagraphType.Companion.startText
@@ -331,6 +398,9 @@ import kotlin.math.max
 import kotlin.reflect.KClass
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.seconds
+
+/** In sp. */
+private const val MarkerWidthTolerance = 0.01f
 
 private val RichTextStateHistoryClockStart = kotlin.time.TimeSource.Monotonic.markNow()
 
@@ -448,52 +518,167 @@ public class RichTextState internal constructor(
     /**
      * Computed view over [textFieldState] and [annotatedString], not a separate stored
      * value. [pendingTextDuringSync] / [pendingSelectionDuringSync] take precedence so a
-     * read taken mid-[setTextFieldStateFromValue] replay (while [skipTextFieldStateSync]
-     * defers the real write) still sees the intended result. The text fallback reads
-     * [annotatedString] rather than [textFieldState] directly: every text-changing
-     * [setTextFieldStateFromValue] call is preceded by a tree rebuild that keeps it
-     * unconditionally current, so it always stays in bounds for whatever selection
-     * [pendingSelectionDuringSync] may still be holding once [pendingTextDuringSync]
-     * itself has been cleared. Selection-only writes (no text change) don't rebuild the
-     * tree, but don't need to: [annotatedString] is already current for them too.
+     * read taken mid-[setText
+```
+
+### Core Architecture Module: `richeditor-compose/src/commonMain/kotlin/com/mohamedrejeb/richeditor/model/RichTextStreamState.kt`
+```
+package com.mohamedrejeb.richeditor.model
+
+import androidx.compose.runtime.Stable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import com.mohamedrejeb.richeditor.annotation.ExperimentalRichTextApi
+import com.mohamedrejeb.richeditor.document.RichTextDocument
+import com.mohamedrejeb.richeditor.parser.markdown.MarkdownStreamContent
+import com.mohamedrejeb.richeditor.parser.markdown.MarkdownStreamReader
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.withContext
+
+/**
+ * A Markdown text that arrives piece by piece, such as the answer of an AI model, and the document
+ * it makes so far. Show it with `RichTextViewer`. It needs no composable, so it can live in a view model:
+ *
+ * ```kotlin
+ * val answer = RichTextStreamState()
+ * private var job: Job? = null
+ *
+ * fun send(prompt: String) {
+ *     val previous = job
+ *     previous?.cancel()
+ *     job = viewModelScope.launch {
+ *         previous?.join()
+ *         answer.setMarkdown("")
+ *         answer.appendAll(api.stream(prompt))
+ *     }
+ * }
+ *
+ * fun stop() { job?.cancel() }
+ * ```
+ *
+ * The text is read in the background, and only its end is read again when more arrives. On web, which has one thread, it
+ * is read on that one.
+ *
+ * While [isStreaming] is true, the document shows unfinished text the way it will most likely look: `**bol` is
+ * bold, a link without the end of its address is its text, an image without it is left out, and so are the first line
+ * of a table that starts with `|` and characters that only start something, such as `##`. A code block without an end is a code block,
+ * and a formula on lines of its own is shown as its source. After [finish], the document is the same as the one of
+ * [com.mohamedrejeb.richeditor.document.fromMarkdown] for the whole text.
+ *
+ * Add text from one coroutine at a time, or the pieces can get out of order.
+ *
+ * @param initialMarkdown a text to start with, which is whole until more is added. It is read before the constructor
+ * returns, so give a long one to [setMarkdown] instead.
+ */
+@ExperimentalRichTextApi
+@Stable
+public class RichTextStreamState internal constructor(initialMarkdown: String, isStreaming: Boolean) {
+
+    public constructor(initialMarkdown: String = "") : this(initialMarkdown, isStreaming = false)
+
+    /** The text so far, exactly as it was received. It can be ahead of [document] while the text is read. */
+    public var markdown: String by mutableStateOf(initialMarkdown)
+        private set
+
+    /**
+     * Whether more text is expected: true from the call of [appendAll] or the first [append] until [finish] or
+     * [setMarkdown]. It turns false before [document] has the final text, so to save the document, read it after
+     * [appendAll] or [finish] returned.
      */
-    internal val textFieldValue: TextFieldValue
-        get() {
-            val text = pendingTextDuringSync ?: annotatedString.text
-            val selection = pendingSelectionDuringSync ?: textFieldState.selection
-            return TextFieldValue(
-                text = text,
-                selection = selection,
-                composition = textFieldState.composition,
-            )
+    public var isStreaming: Boolean by mutableStateOf(isStreaming)
+        private set
+
+    // Only used by one coroutine at a time, see [reading].
+    private val reader = MarkdownStreamReader()
+    private val reading = Mutex()
+
+    // What the document was read from.
+    private var readMarkdown = initialMarkdown
+    private var isReadFinished = !isStreaming
+
+    internal var content: MarkdownStreamContent by mutableStateOf(reader.read(initialMarkdown, isFinished = !isStreaming))
+        private set
+
+    /** What the text makes so far. It can be shown and loaded into an editor at any time. */
+    public val document: RichTextDocument get() = content.document
+
+    /** Adds [chunk] to the end of the text, and returns when [document] has it. Call [finish] after the last one. */
+    public suspend fun append(chunk: String) {
+        add(chunk)
+        read()
+    }
+
+    /**
+     * Adds every one of [chunks] to the end of the text, and calls [finish] when the flow ends, when it fails, and when
+     * the coroutine is cancelled. So to stop an answer, cancel the job. An exception of the flow is thrown to the caller.
+     *
+     * Chunks that arrive while the text is read are read together.
+     */
+    public suspend fun appendAll(chunks: Flow<String>) {
+        isStreaming = true
+        try {
+            coroutineScope {
+                val added = Channel<Unit>(Channel.CONFLATED)
+                launch { for (unit in added) read() }
+                chunks.collect { chunk ->
+                    add(chunk)
+                    added.trySend(Unit)
+                }
+                added.close()
+            }
+        } finally {
+            finish()
         }
-
-    internal val textFieldState: TextFieldState =
-        TextFieldState(initialText = "", initialSelection = TextRange.Zero)
+    }
 
     /**
-     * Scroll position of the editor's internal text area. Hoisted so span overlays and
-     * app code can observe and control the editor's own scrolling.
+     * Replaces the text with [markdown], which is whole, and returns when [document] has it. Use an empty text to try an
+     * answer again. Cancel a running [appendAll] first, or it goes on behind the new text.
      */
-    public val scrollState: ScrollState = ScrollState(initial = 0)
+    public suspend fun setMarkdown(markdown: String) {
+        // Also when the caller is cancelled, so that the document is never the one of the text before.
+        withContext(NonCancellable) { show(markdown, isStreaming = false) }
+    }
 
-    /**
-     * When true, [setTextFieldStateFromValue] skips the textFieldState.edit call. Set by the
-     * editor's InputTransformation while it replays a user edit: the BTF2 buffer is already
-     * canonical there and a nested edit would re-enter the transformation.
-     * While suppressed, [pendingTextDuringSync] and [pendingSelectionDuringSync] record the
-     * intended values so consecutive primitives inside one applyChange see each other's
-     * results and the InputTransformation tail can reconcile the buffer.
-     */
-    internal var skipTextFieldStateSync: Boolean = false
+    /** Says that the text is whole, and returns when [document] shows it without the rules for unfinished text. */
+    public suspend fun finish() {
+        isStreaming = false
+        // A stopped answer is often finished in the `finally` of a job that is cancelled.
+        withContext(NonCancellable) { read() }
+    }
 
-    internal var pendingTextDuringSync: String? = null
+    internal suspend fun show(markdown: String, isStreaming: Boolean) {
+        this.markdown = markdown
+        this.isStreaming = isStreaming
+        read()
+    }
 
-    internal var pendingSelectionDuringSync: TextRange? = null
+    private fun add(chunk: String) {
+        isStreaming = true
+        markdown += chunk
+    }
 
-    /**
-     * When true, the editor's InputTransformation returns early without calling
-     * applyChangeList. Set around every 
+    /** Reads the text as it is when it is its turn, so a call that waited can find nothing new. */
+    private suspend fun read() {
+        reading.withLock {
+            val markdown = markdown
+            val isFinished = !isStreaming
+            if (isFinished == isReadFinished && markdown == readMarkdown) return
+            content = withContext(Dispatchers.Default) { reader.read(markdown, isFinished) }
+            readMarkdown = markdown
+            isReadFinished = isFinished
+        }
+    }
+}
+
 ```
 
 ### Core Architecture Module: `richeditor-compose/src/commonMain/kotlin/com/mohamedrejeb/richeditor/parser/RichTextStateParser.kt`
@@ -515,10 +700,23 @@ internal interface RichTextStateParser<T> {
 ```
 package com.mohamedrejeb.richeditor.parser.html
 
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.isSpecified
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextRange
+import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.sp
-import com.mohamedrejeb.ksoup.entities.KsoupEntities
+import com.mohamedrejeb.richeditor.paragraph.updateListItemBlocks
+import com.mohamedrejeb.richeditor.paragraph.nesting
+import com.mohamedrejeb.richeditor.paragraph.quoteGroups
+import com.mohamedrejeb.richeditor.paragraph.QuoteGroup
+import com.mohamedrejeb.richeditor.paragraph.MaxWrittenQuoteDepth
+import com.mohamedrejeb.richeditor.paragraph.DividerText
+import com.mohamedrejeb.richeditor.paragraph.dividerParagraph
+import com.mohamedrejeb.richeditor.paragraph.isOnlyDivider
+import com.mohamedrejeb.richeditor.paragraph.isQuoteEdge
+import com.mohamedrejeb.richeditor.ui.QuoteStyle
+import com.mohamedrejeb.richeditor.document.RichTextAlert
 import com.mohamedrejeb.ksoup.html.parser.KsoupHtmlHandler
 import com.mohamedrejeb.ksoup.html.parser.KsoupHtmlParser
 import com.mohamedrejeb.richeditor.annotation.ExperimentalRichTextApi
@@ -533,14 +731,37 @@ import com.mohamedrejeb.richeditor.paragraph.type.ListStyleTypeKeywords
 import com.mohamedrejeb.richeditor.paragraph.type.OrderedList
 import com.mohamedrejeb.richeditor.paragraph.type.ParagraphType
 import com.mohamedrejeb.richeditor.paragraph.type.UnorderedList
+import com.mohamedrejeb.richeditor.paragraph.type.isTask
 import com.mohamedrejeb.richeditor.parser.RichTextStateParser
 import com.mohamedrejeb.richeditor.parser.utils.*
 import com.mohamedrejeb.richeditor.utils.InlineContentPlaceholder
 import com.mohamedrejeb.richeditor.utils.customMerge
 import androidx.compose.ui.util.fastForEach
 import androidx.compose.ui.util.fastForEachIndexed
+import com.mohamedrejeb.richeditor.paragraph.isLineBreakLine
+import com.mohamedrejeb.richeditor.document.RichTextBlock
+import com.mohamedrejeb.richeditor.document.RichTextBlockType
+import com.mohamedrejeb.richeditor.document.RichTextDocument
+import com.mohamedrejeb.richeditor.document.RichTextDocumentDecoder
+import com.mohamedrejeb.richeditor.document.RichTextDocumentEncoder
+import com.mohamedrejeb.richeditor.document.RichTextSpanMark
+import com.mohamedrejeb.richeditor.document.RichTextTable
+import com.mohamedrejeb.richeditor.document.RichTextTableCell
+import com.mohamedrejeb.richeditor.parser.markdown.MarkdownDocumentWriter
+import com.mohamedrejeb.richeditor.parser.markdown.MarkdownDocumentWriter.withoutCarriageReturns
+import com.mohamedrejeb.richeditor.parser.markdown.RepeatedAddresses
+import com.mohamedrejeb.richeditor.model.FormulaDelimiter
+import com.mohamedrejeb.richeditor.model.FormulaSource
+import com.mohamedrejeb.richeditor.model.latexOfSource
+import com.mohamedrejeb.richeditor.model.sourceText
+import com.mohamedrejeb.richeditor.paragraph.BlockSource
+import com.mohamedrejeb.richeditor.paragraph.withReadSources
 import com.mohamedrejeb.richeditor.paragraph.type.ConfigurableListLevel
 import com.mohamedrejeb.richeditor.utils.diff
+import kotlin.math.roundToInt
+
+/** The style writes the alpha with two decimals. A mark below this would be written as transparent, and load as yellow. */
+private const val MinMarkAlpha = 0.005f
 
 internal object RichTextStateHtmlParser : RichTextStateParser<String> {
 
@@ -551,10 +772,41 @@ internal object RichTextStateHtmlParser : RichTextStateParser<String> {
     /**
      * Parses [input] resolving custom spans (`data-richeditor-kind`) through [registry],
      * which should be the target state's [RichTextState.spanStyleRegistry].
+     *
+     * The title of an alert is left out when it only repeats the kind, unless [keepAlertTitles]. Without [readTables]
+     * the content of a table is read as if its tags were not there.
      */
     @OptIn(ExperimentalRichTextApi::class)
-    fun encode(input: String, registry: RichSpanStyleRegistry): RichTextState {
-        val openedTags = mutableListOf<Pair<String, Map<String, String>>>()
+    fun encode(
+        input: String,
+        registry: RichSpanStyleRegistry,
+        keepAlertTitles: Boolean = false,
+        readTables: Boolean = true,
+    ): RichTextState =
+        try {
+            RichTextState(
+                initialRichParagraphList = readParagraphs(registry, keepAlertTitles, readTables) { handler ->
+                    val parser = KsoupHtmlParser(handler = handler)
+                    parser.write(input.withoutCutClosingTag())
+                    parser.end()
+                },
+            )
+        } catch (exception: Exception) {
+            // Ksoup throws for a few broken texts, such as `<script></script></1 x`. Then the source is shown, which has no
+            // tags any more and so cannot come here again.
+            if ('<' !in input) throw exception
+            encode(escapeCodeText(input), registry, keepAlertTitles)
+        }
+
+    /** The paragraphs of what [send] sends to the handler. */
+    @OptIn(ExperimentalRichTextApi::class)
+    private fun readParagraphs(
+        registry: RichSpanStyleRegistry,
+        keepAlertTitles: Boolean,
+        readTables: Boolean,
+        send: (KsoupHtmlHandler) -> Unit,
+    ): List<RichParagraph> {
+        val openedTags = mutableListOf<OpenedTag>()
         val stringBuilder = StringBuilder()
         val richParagraphList = mutableListOf(RichParagraph())
         val lineBreakParagraphIndexSet = mutableSetOf<Int>()
@@ -567,6 +819,17 @@ internal object RichTextStateHtmlParser : RichTextStateParser<String> {
         // paragraphs on close. See #779.
         val explicitParagraphOpens = mutableListOf<Boolean>()
         var currentRichSpan: RichSpan? = null
+        // The open tags that add formatting: a <br> opens their spans again on the new line. Kept
+        // apart, so that a <br> does not walk every open tag.
+        val openedFormattingTags = mutableListOf<OpenedTag>()
+        // The open tags with a span of their own. Closing any other tag must not leave the span
+        // that is open: those past MaxSpanDepth, and after a <br> those that add no formatting.
+        val openedTagsWithSpan = mutableListOf<OpenedTag>()
+        // The open lists and list items, so that a checkbox does not walk every open tag.
+        val openedListTags = mutableListOf<OpenedTag>()
+        // The levels of the open items, and that of the innermost one when each paragraph began.
+        val openItems = mutableListOf<Int>()
+        val listDepths = mutableMapOf<RichParagraph, Int>()
         var currentListLevel = 0
         // Tracks the next item number per list nesting level for ordered lists.
         // Key = list level (1-based), Value = next number to assign.
@@ -580,497 +843,89 @@ internal object RichTextStateHtmlParser : RichTextStateParser<String> {
         // into code block paragraphs when the element closes.
         var preText: StringBuilder? = null
         var preLanguage: String? = null
+        // The innermost open quote, the tags that opened one, and the quote of each paragraph.
+        var currentQuote: HtmlQuote? = null
+        val openedQuoteTags = mutableListOf<OpenedTag>()
+        val quotes = mutableMapOf<RichParagraph, HtmlQuote>()
+        // The titles of alerts, with the alert each belongs to.
+        val alertTitles = mutableMapOf<RichParagraph, RichTextAlert>()
 
-        val handler = KsoupHtmlHandler
-            .Builder()
-            .onText {
-                preText?.let { buffer ->
-                    buffer.append(KsoupEntities.decodeHtml(it))
-                    return@onText
-                }
+        // How many tags are open in the formula being read, itself included. What is in it repeats its attribute.
+        var formulaDepth = 0
 
-                // In html text inside ul/ol tags is skipped
-                val lastOpenedTag = openedTags.lastOrNull()?.first
-                if (lastOpenedTag == "ul" || lastOpenedTag == "ol") return@onText
-
-                if (lastOpenedTag in skippedHtmlElements) return@onText
-
-                val addedText = KsoupEntities.decodeHtml(
-                    removeHtmlTextExtraSpaces(
-                        input = it,
-                        // Only trim leading ASCII whitespace if the buffer already ends in a
-                        // collapsible whitespace run. Non-breaking spaces (U+00A0) are preserved
-                        // and must not trigger a trim, otherwise an `&nbsp;` followed by a real
-                        // space would lose the space (issue #388).
-                        trimStart = stringBuilder.lastOrNull()?.let(::isCollapsibleHtmlWhitespace) ?: true,
-                    )
-                )
-
-                if (addedText.isEmpty()) return@onText
-
-                stringBuilder.append(addedText)
-
-                val currentRichParagraph = richParagraphList.last()
-                val safeCurrentRichSpan = currentRichSpan ?: RichSpan(paragraph = currentRichParagraph)
-
-                if (safeCurrentRichSpan.children.isEmpty()) {
-                    safeCurrentRichSpan.text += addedText
-                } else {
-                    val newRichSpan = RichSpan(paragraph = currentRichParagraph)
-                    newRichSpan.text = addedText
-                    newRichSpan.parent = safeCurrentRichSpan
-                    safeCurrentRichSpan.children.add(newRichSpan)
-                }
-
-                if (currentRichSpan == null) {
-                    currentRichSpan = safeCurrentRichSpan
-                    currentRichParagraph.children.add(safeCurrentRichSpan)
-                }
-
-                // Entity-encoded whitespace is real content even when the paragraph
-                // looks blank ("<p>&#32;</p>", "<p>&#x20;</p>").
-                if (SpaceEntityRegex.containsMatchIn(it)) {
-                    preservedBlankParagraphs.add(currentRichParagraph)
-                }
-            }
-            .onOpenTag { name, attributes, isImplied ->
-                val lastOpenedTag = openedTags.lastOrNull()?.first
-
-                openedTags.add(name to attributes)
-
-                // Pair paragraph-like opens with their closes so an explicitly empty
-                // element can be told apart from Ksoup's browser-style normalization
-                // of invalid nesting (implied opens/closes). See #779.
-                if (name == "p" || name in HeadingStyle.headingTags)
-                    explicitParagraphOpens.add(!isImplied)
-
-                val openPre = preText
-                if (openPre != null) {
-                    if (name == BrElement) openPre.append('\n')
-                    if (name == CodeSpanTagName && preLanguage == null) {
-                        preLanguage = attributes["class"]
-                            ?.split(' ')
-                            ?.firstOrNull { it.startsWith(CodeLanguageClassPrefix) }
-                            ?.removePrefix(CodeLanguageClassPrefix)
-                            ?.ifEmpty { null }
-                    }
-                    return@onOpenTag
-                }
-                if (name == PreTagName) {
-                    preText = StringBuilder()
-                    preLanguage = null
-                    return@onOpenTag
-                }
-
-                if (name in skippedHtmlElements) {
-                    return@onOpenTag
-                }
-
-                if (name == "ul" || name == "ol") {
-                    // An empty <li> hosting a nested list is visible content; don't let
-                    // the first nested item recycle it.
-                    richParagraphList.lastOrNull()?.let { paragraph ->
-                        if (paragraph.isBlank() && paragraph.type is ConfigurableListLevel) {
-                            preservedBlankParagraphs.add(paragraph)
-                        }
-                    }
-
-                    currentListLevel += 1
-                    if (name == "ol") {
-                        val startAttr = attributes["start"]?.toIntOrNull() ?: 1
-                        orderedListCounters[currentListLevel] = startAttr
-                        if (startAttr != 1) {
-                            orderedListStartValues[currentListLevel] = startAttr
-                        }
-                    }
-                    attributes["style"]
-                        ?.let { CssEncoder.parseCssStyle(it)[ListStyleTypeCssProperty] }
-                        ?.let { listStyleKeywords[currentListLevel] = it }
-                    return@onOpenTag
-                }
-
-                val cssStyleMap = attributes["style"]?.let { CssEncoder.parseCssStyle(it) } ?: emptyMap()
-                val cssSpanStyle = CssEncoder.parseCssStyleMapToSpanStyle(cssStyleMap)
-                val tagSpanStyle = htmlElementsSpanStyleEncodeMap[name]
-                val tagParagraphStyle = htmlElementsParagraphStyleEncodeMap[name]
-
-                val currentRichParagraph = richParagraphList.lastOrNull()
-                val isCurrentRichParagraphBlank = currentRichParagraph?.isBlank() == true &&
-                    currentRichParagraph !in preservedBlankParagraphs
-                val isCurrentTagBlockElement = name in htmlBlockElements
-                val isLastOpenedTagBlockElement = lastOpenedTag in htmlBlockElements
-
-                // Handle <li value="N"> attribute - overrides the counter for this item
-                if (name == "li" && lastOpenedTag == "ol") {
-                    val valueAttr = attributes["value"]?.toIntOrNull()
-                    if (valueAttr != null) {
-                        orderedListCounters[currentListLevel] = valueAttr
-                        orderedListStartValues[currentListLevel] = valueAttr
-                    }
-                }
-
-                // Browsers and Google Docs put the li
-```
-
-### Core Architecture Module: `richeditor-compose/src/commonMain/kotlin/com/mohamedrejeb/richeditor/parser/markdown/MarkdownUtils.kt`
-```
-package com.mohamedrejeb.richeditor.parser.markdown
-
-import androidx.compose.ui.util.fastForEach
-import org.intellij.markdown.MarkdownElementTypes
-import org.intellij.markdown.MarkdownTokenTypes
-import org.intellij.markdown.ast.ASTNode
-import org.intellij.markdown.ast.findChildOfType
-import org.intellij.markdown.ast.getTextInNode
-import org.intellij.markdown.flavours.gfm.GFMElementTypes
-import org.intellij.markdown.flavours.gfm.GFMFlavourDescriptor
-import org.intellij.markdown.flavours.gfm.GFMTokenTypes
-import org.intellij.markdown.parser.MarkdownParser
-
-internal fun encodeMarkdownToRichText(
-    markdown: String,
-    onOpenNode: (node: ASTNode) -> Unit,
-    onCloseNode: (node: ASTNode) -> Unit,
-    onText: (text: String) -> Unit,
-    onHtmlTag: (tag: String) -> Unit,
-    onHtmlBlock: (html: String) -> Unit,
-    onCodeBlock: (language: String?, lines: List<String>) -> Unit,
-) {
-
-    val parser = MarkdownParser(GFMFlavourDescriptor())
-    val tree = parser.buildMarkdownTreeFromString(markdown)
-    tree.children.fastForEach { node ->
-        encodeMarkdownNodeToRichText(
-            node = node,
-            markdown = markdown,
-            onOpenNode = onOpenNode,
-            onCloseNode = onCloseNode,
-            onText = onText,
-            onHtmlTag = onHtmlTag,
-            onHtmlBlock = onHtmlBlock,
-            onCodeBlock = onCodeBlock,
-        )
-    }
-}
-
-internal fun correctMarkdownText(text: String): String {
-    var newText = StringBuilder()
-
-    var pendingSpaces = 0
-
-    var pendingTag = ""
-    val lastOpenedTags = mutableListOf<String>()
-
-    fun isCloseTag(tag: String = pendingTag) =
-        tag == lastOpenedTags.lastOrNull()
-
-    fun addPendingSpaces() {
-        if (pendingSpaces > 0)
-            newText.append(" ".repeat(pendingSpaces))
-
-        pendingSpaces = 0
-    }
-
-    fun onTag(tag: String = pendingTag) {
-        if (tag.isEmpty())
-            return
-
-        if (isCloseTag(tag)) {
-            // On close tag
-
-            lastOpenedTags.removeLastOrNull()
-        } else {
-            // On open tag
-
-            addPendingSpaces()
-
-            lastOpenedTags.add(tag)
+        fun RichParagraph.setQuote(quote: HtmlQuote?) {
+            if (quote == null) quotes.remove(this) else quotes[this] = quote
+            listDepths[this] = openItems.lastOrNull() ?: 0
         }
 
-        newText.append(tag)
-
-        if (tag == pendingTag)
-            pendingTag = ""
-    }
-
-    fun onPendingTag() {
-        while (pendingTag.isNotEmpty()) {
-            val lastOpenedTag = lastOpenedTags.lastOrNull()
-
-            if (
-                lastOpenedTag == null ||
-                pendingTag.first() != lastOpenedTag.first() ||
-                pendingTag.length < lastOpenedTag.length
-            ) {
-                // Handle open tag
-
-                val tag =
-                    if (pendingTag.length >= 3)
-                        pendingTag.substring(0, 3)
-                    else
-                        pendingTag
-
-                val newPendingTag =
-                    if (pendingTag.length >= 3)
-                        pendingTag.substring(3)
-                    else
-                        ""
-
-                onTag(tag)
-
-                pendingTag = newPendingTag
-            } else {
-                // Handle close tag
-
-                val tag = lastOpenedTag
-
-                val newPendingTag =
-                    pendingTag.substring(tag.length)
-
-                onTag(tag)
-
-                pendingTag = newPendingTag
+        /** Adds the lines of a code block or a formula, with a spare line below them. */
+        fun addBlock(lines: List<RichParagraph>) {
+            val last = richParagraphList.lastOrNull()
+            if (last != null && last.isBlank() && last !in preservedBlankParagraphs && last.type is DefaultParagraph) {
+                toKeepEmptyParagraphIndexSet.remove(richParagraphList.lastIndex)
+                richParagraphList.removeAt(richParagraphList.lastIndex)
             }
-        }
-    }
-
-    fun onTextChar(char: Char) {
-        onTag()
-
-        if (pendingTag.isEmpty() || isCloseTag())
-            addPendingSpaces()
-
-        newText.append(char)
-    }
-
-    // A run of markers with whitespace on both sides is text, as in CommonMark, unless it closes
-    // the tag that is open.
-    fun isTextMarker(index: Int): Boolean {
-        if (pendingTag.isNotEmpty()) return false
-
-        val marker = text[index]
-        var start = index
-        while (start > 0 && text[start - 1] == marker) start--
-        var end = index
-        while (end < text.lastIndex && text[end + 1] == marker) end++
-
-        val isBetweenSpaces =
-            text.getOrNull(start - 1)?.isWhitespace() != false &&
-                text.getOrNull(end + 1)?.isWhitespace() != false
-        val openTag = lastOpenedTags.lastOrNull()
-        val closesOpenTag =
-            openTag != null && openTag.first() == marker && end - start + 1 >= openTag.length
-
-        return isBetweenSpaces && !closesOpenTag
-    }
-
-    var isLineStart = false
-    var isTwoSpaceIndent = false
-    var isReachedFirstIndent = false
-    var spaces = 0
-    // Tracks whether any non-whitespace content has been emitted on the current
-    // line. A `*` is a bullet-list marker (not an emphasis delimiter) when it
-    // appears before any other content on its line and is followed by a space,
-    // newline, or end-of-input. See #637.
-    var hasLineContent = false
-
-    text.forEachIndexed { i, char ->
-        // Change indent from 2 spaces to 4 spaces
-        if (char == '\n') {
-            isLineStart = true
-            hasLineContent = false
-        } else if (isLineStart) {
-            if (char == ' ') {
-                spaces++
-            } else if (!isReachedFirstIndent) {
-                isLineStart = false
-                if (spaces == 2) {
-                    newText.append("  ")
-                    isTwoSpaceIndent = true
-                } else {
-                    isTwoSpaceIndent = false
-                }
-
-                isReachedFirstIndent = spaces >= 2
-
-                spaces = 0
-            } else {
-                isLineStart = false
-                if (isTwoSpaceIndent && spaces >= 2) {
-                    newText.append(" ".repeat(spaces))
-                }
-
-                spaces = 0
-            }
+            // Code as the first content of an item leaves the text of the item empty.
+            if (last != null && last.isBlank() && last.type is ConfigurableListLevel) preservedBlankParagraphs += last
+            lines.fastForEach { it.setQuote(currentQuote) }
+            richParagraphList.addAll(lines)
+            // An empty code line is content: keep it through the blank paragraph sweep.
+            preservedBlankParagraphs.addAll(lines)
+            stringBuilder.append(' ')
+            richParagraphList.add(RichParagraph().also { it.setQuote(currentQuote) })
+            toKeepEmptyParagraphIndexSet.add(richParagraphList.lastIndex)
+            currentRichSpan = null
         }
 
-        // Extract edge spaces from tags
-        if (char == '*' || char == '~') {
-            val nextChar = text.getOrNull(i + 1)
-            val isBulletMarker =
-                char == '*' &&
-                    !hasLineContent &&
-                    pendingTag.isEmpty() &&
-                    (nextChar == null || nextChar == ' ' || nextChar == '\n')
-
-            if (isBulletMarker || isTextMarker(i)) {
-                // Emit the star verbatim as a list-item marker without folding the
-                // surrounding spaces into a paired emphasis delimiter.
-                addPendingSpaces()
-                newText.append(char)
-                hasLineContent = true
-            } else {
-                if (!pendingTag.all { it == char })
-                    onPendingTag()
-
-                pendingTag += char
-
-                if (pendingTag.length > 2)
-                    onPendingTag()
-
-                hasLineContent = true
-            }
-        } else if (char == ' ') {
-            if (isCloseTag())
-                onTag()
-
-            pendingSpaces++
-        } else {
-            onTextChar(char)
-            if (char != '\n') {
-                hasLineContent = true
-            }
-        }
-    }
-
-    onTag()
-    addPendingSpaces()
-
-    return newText.toString()
-}
-
-private fun encodeMarkdownNodeToRichText(
-    node: ASTNode,
-    markdown: String,
-    onOpenNode: (node: ASTNode) -> Unit,
-    onCloseNode: (node: ASTNode) -> Unit,
-    onText: (text: String) -> Unit,
-    onHtmlTag: (tag: String) -> Unit,
-    onHtmlBlock: (html: String) -> Unit,
-    onCodeBlock: (language: String?, lines: List<String>) -> Unit,
-) {
-    when (node.type) {
-        MarkdownTokenTypes.TEXT -> onText(node.getTextInNode(markdown).toString())
-        MarkdownTokenTypes.WHITE_SPACE -> onText(" ")
-        MarkdownTokenTypes.SINGLE_QUOTE -> onText("'")
-        MarkdownTokenTypes.DOUBLE_QUOTE -> onText("\"")
-        MarkdownTokenTypes.LPAREN -> onText("(")
-        MarkdownTokenTypes.RPAREN -> onText(")")
-        MarkdownTokenTypes.LBRACKET -> onText("[")
-        MarkdownTokenTypes.RBRACKET -> onText("]")
-        MarkdownTokenTypes.LT -> onText("<")
-        MarkdownTokenTypes.GT -> onText(">")
-        MarkdownTokenTypes.COLON -> onText(":")
-        MarkdownTokenTypes.EXCLAMATION_MARK -> onText("!")
-        MarkdownTokenTypes.EMPH -> onText("*")
-        GFMTokenTypes.TILDE -> onText("~")
-        GFMTokenTypes.EQUALS -> onText("=")
-        MarkdownElementTypes.STRONG, GFMElementTypes.STRIKETHROUGH -> {
-            onOpenNode(node)
-            val children = node.children.toMutableList()
-            children.removeFirstOrNull()
-            children.removeFirstOrNull()
-            children.removeLastOrNull()
-            children.removeLastOrNull()
-            children.fastForEach { child ->
-                encodeMarkdownNodeToRichText(
-                    node = child,
-                    markdown = markdown,
-                    onOpenNode = onOpenNode,
-                    onCloseNode = onCloseNode,
-                    onText = onText,
-                    onHtmlTag = onHtmlTag,
-                    onHtmlBlock = onHtmlBlock,
-                    onCodeBlock = onCodeBlock,
-                )
-            }
-            onCloseNode(node)
-        }
-
-        MarkdownElementTypes.EMPH -> {
-            onOpenNode(node)
-            val children = node.children.toMutableList()
-            children.removeFirstOrNull()
-            children.removeLastOrNull()
-            children.fastForEach { child ->
-                encodeMarkdownNodeToRichText(
-                    node = child,
-                    markdown = markdown,
-                    onOpenNode = onOpenNode,
-                    onCloseNode = onCloseNode,
-                    onText = onText,
-                    onHtmlTag = onHtmlTag,
-                    onHtmlBlock = onHtmlBlock,
-                    onCodeBlock = onCodeBlock,
-                )
-            }
-            onCloseNode(node)
-        }
-
-        MarkdownElementTypes.CODE_SPAN -> {
-            onOpenNode(node)
-            onText(node.getTextInNode(markdown).removeSurrounding("`").toString())
-            onCloseNode(node)
-        }
-
-        MarkdownElementTypes.INLINE_LINK -> {
-            onOpenNode(node)
-            val linkText = node.findChildOfType(MarkdownElementTypes.LINK_TEXT)
-            if (node.parent?.type == Markdown
+        fun addInlineFormula(latex: String, css: String?) {
+            val spanSt
 ```
 
 ### Core Architecture Module: `richeditor-compose/src/commonMain/kotlin/com/mohamedrejeb/richeditor/parser/markdown/RichTextStateMarkdownParser.kt`
 ```
 package com.mohamedrejeb.richeditor.parser.markdown
 
+import androidx.compose.ui.text.ParagraphStyle
 import androidx.compose.ui.text.SpanStyle
-import androidx.compose.ui.text.font.FontStyle
-import androidx.compose.ui.text.style.TextDecoration
-import androidx.compose.ui.unit.sp
+import androidx.compose.ui.util.fastAll
+import androidx.compose.ui.util.fastAny
 import androidx.compose.ui.util.fastForEach
 import androidx.compose.ui.util.fastForEachIndexed
+import androidx.compose.ui.util.fastMap
 import com.mohamedrejeb.richeditor.annotation.ExperimentalRichTextApi
+import com.mohamedrejeb.richeditor.document.RichTextDocument
+import com.mohamedrejeb.richeditor.document.RichTextDocumentDecoder
+import com.mohamedrejeb.richeditor.document.RichTextDocumentEncoder
 import com.mohamedrejeb.richeditor.model.HeadingStyle
 import com.mohamedrejeb.richeditor.model.RichSpan
 import com.mohamedrejeb.richeditor.model.RichSpanStyle
 import com.mohamedrejeb.richeditor.model.RichSpanStyleRegistry
+import com.mohamedrejeb.richeditor.model.RichTextConfig
+import com.mohamedrejeb.richeditor.model.RichTextFeature
 import com.mohamedrejeb.richeditor.model.RichTextState
+import com.mohamedrejeb.richeditor.paragraph.DividerText
+import com.mohamedrejeb.richeditor.paragraph.MaxWrittenQuoteDepth
+import com.mohamedrejeb.richeditor.paragraph.QuoteGroup
+import com.mohamedrejeb.richeditor.paragraph.isDivider
+import com.mohamedrejeb.richeditor.paragraph.isOnlyDivider
 import com.mohamedrejeb.richeditor.paragraph.RichParagraph
 import com.mohamedrejeb.richeditor.paragraph.codeBlockGroups
-import com.mohamedrejeb.richeditor.paragraph.codeBlockOf
+import com.mohamedrejeb.richeditor.paragraph.countListDepths
+import com.mohamedrejeb.richeditor.paragraph.isLineBreakLine
+import com.mohamedrejeb.richeditor.paragraph.nesting
+import com.mohamedrejeb.richeditor.paragraph.openListDepth
 import com.mohamedrejeb.richeditor.paragraph.plainText
+import com.mohamedrejeb.richeditor.paragraph.quoteGroups
 import com.mohamedrejeb.richeditor.paragraph.type.CodeBlock
 import com.mohamedrejeb.richeditor.paragraph.type.ConfigurableListLevel
 import com.mohamedrejeb.richeditor.paragraph.type.DefaultParagraph
 import com.mohamedrejeb.richeditor.paragraph.type.OrderedList
 import com.mohamedrejeb.richeditor.paragraph.type.ParagraphType
 import com.mohamedrejeb.richeditor.paragraph.type.UnorderedList
+import com.mohamedrejeb.richeditor.paragraph.updateListItemBlocks
 import com.mohamedrejeb.richeditor.parser.RichTextStateParser
-import com.mohamedrejeb.ksoup.entities.KsoupEntities
-import com.mohamedrejeb.richeditor.parser.html.BrElement
-import com.mohamedrejeb.richeditor.parser.html.CustomSpanAttrsAttr
-import com.mohamedrejeb.richeditor.parser.html.CustomSpanKindAttr
-import com.mohamedrejeb.richeditor.parser.html.RichTextStateHtmlParser
-import com.mohamedrejeb.richeditor.parser.html.htmlElementsSpanStyleEncodeMap
-import com.mohamedrejeb.richeditor.parser.utils.*
-import com.mohamedrejeb.richeditor.utils.InlineContentPlaceholder
-import org.intellij.markdown.MarkdownElementTypes
-import org.intellij.markdown.MarkdownTokenTypes
-import org.intellij.markdown.ast.ASTNode
-import org.intellij.markdown.ast.findChildOfType
-import org.intellij.markdown.ast.getTextInNode
-import org.intellij.markdown.flavours.gfm.GFMElementTypes
-import org.intellij.markdown.flavours.gfm.GFMTokenTypes
+import com.mohamedrejeb.richeditor.parser.html.htmlBlockElements
+import com.mohamedrejeb.richeditor.parser.html.skippedHtmlElements
 
 internal object RichTextStateMarkdownParser : RichTextStateParser<String> {
 
@@ -1080,166 +935,151 @@ internal object RichTextStateMarkdownParser : RichTextStateParser<String> {
 
     /**
      * Parses [input] resolving custom spans in inline HTML through [registry], which should
-     * be the target state's [RichTextState.spanStyleRegistry].
+     * be the target state's [RichTextState.spanStyleRegistry]. [features] are the ones of that state.
      */
     @OptIn(ExperimentalRichTextApi::class)
-    fun encode(input: String, registry: RichSpanStyleRegistry): RichTextState {
-        val openedNodes = mutableListOf<ASTNode>()
-        val openedHtmlTags = mutableListOf<String>()
-        val richParagraphList = mutableListOf(RichParagraph())
-        val paragraphsAfterCodeBlocks = mutableListOf<RichParagraph>()
-        var brParagraphIndices = mutableListOf<Int>()
-        var currentRichSpan: RichSpan? = null
-        var currentRichParagraphType: ParagraphType = DefaultParagraph()
-        var currentListLevel = 0
+    fun encode(
+        input: String,
+        registry: RichSpanStyleRegistry,
+        features: Set<RichTextFeature> = RichTextFeature.All,
+    ): RichTextState =
+        RichTextState(
+            initialRichParagraphList = RichTextDocumentDecoder.decode(
+                document = MarkdownDocumentReader.read(
+                    markdown = input,
+                    options = MarkdownReaderOptions.forEditor(features),
+                    registry = registry,
+                ),
+                nestSpans = true,
+            ),
+        )
 
-        fun onAddLineBreak() {
-            val lastParagraph = richParagraphList.lastOrNull()
-            val beforeLastParagraph = richParagraphList.getOrNull(richParagraphList.lastIndex - 1)
-            val lastBrIndex = brParagraphIndices.lastOrNull()
-            val beforeLastBrIndex = brParagraphIndices.getOrNull(brParagraphIndices.lastIndex - 1)
+    @OptIn(ExperimentalRichTextApi::class)
+    override fun decode(richTextState: RichTextState): String =
+        // By way of the document, which knows one form for spans that look the same but nest in another way.
+        write(
+            RichTextDocumentDecoder.decode(
+                document = RichTextDocument(
+                    RichTextDocumentEncoder.encode(
+                        paragraphs = richTextState.richParagraphList,
+                        keepLinksOfCustomStyles = true,
+                        keepUnknownBlocks = false,
+                    ).blocks
+                        .map { it.copy(spans = MarkdownInlineWriter.writableMarks(it.text, it.spans, isHeading = it.headingLevel > 0)) },
+                ),
+                nestSpans = true,
+            ),
+        )
 
-            // We need this for line break to work fine with EOL
-            if (
-                lastParagraph?.isEmpty() != true ||
-                beforeLastParagraph?.isEmpty() != true ||
-                lastBrIndex == richParagraphList.lastIndex ||
-                beforeLastBrIndex == richParagraphList.lastIndex - 1
+    /** What a quote or a formula is in the paragraphs around it: one block with the [lines] of all that is in it. */
+    private class BlockLines(val lines: List<String>) : ParagraphType {
+        override fun getStyle(config: RichTextConfig) = ParagraphStyle()
+        override val startRichSpan = RichSpan(paragraph = RichParagraph())
+        override fun getNextParagraphType(): ParagraphType = DefaultParagraph()
+        override fun copy(): ParagraphType = this
+    }
+
+    private fun write(paragraphs: List<RichParagraph>): String {
+        if (paragraphs.fastAll { it.quote == null }) return writeLines(paragraphs)
+        paragraphs.leaveQuotesPastLimit()
+        paragraphs.updateListItemBlocks()
+        val quotes = paragraphs.quoteGroups(MaxWrittenQuoteDepth)
+        quotes.countListDepths(paragraphs)
+        // In a quote the levels of its lists start again.
+        paragraphs.fastForEachIndexed { index, paragraph ->
+            val listDepth = quotes[index].lastOrNull()?.listDepth ?: 0
+            paragraph.listDepth = (paragraph.listDepth - listDepth).coerceAtLeast(0)
+            (paragraph.type as? ConfigurableListLevel)?.let { it.level = (it.level - listDepth).coerceAtLeast(1) }
+        }
+        return writeLines(paragraphs.withQuoteLines(quotes, depth = 0))
+    }
+
+    /**
+     * Each line starts with the marks of all quotes it is in. For many short lines that are deep in them, that would be a
+     * hundred times the text, so past a limit the rest is written without quotes.
+     */
+    private fun List<RichParagraph>.leaveQuotesPastLimit() {
+        var room = 1_000_000
+        var start = 0
+        while (start < size) {
+            // The lines of a formula stay together.
+            val source = (this[start].type as? CodeBlock)?.source
+            var end = start + 1
+            while (source != null && end < size && (this[end].type as? CodeBlock).let { it?.source === source && !it.isBlockStart }) end++
+            val lines = subList(start, end)
+            val depth = minOf(lines.first().quote?.depth ?: 0, MaxWrittenQuoteDepth)
+            // Once it is used up it stays so.
+            if (depth > 20 && room >= 0) room -= (depth * 2 - 40) * lines.sumOf { it.plainText().lines().size }
+            if (room < 0) lines.fastForEach { it.quote = null }
+            start = end
+        }
+    }
+
+    /** These paragraphs, which are in [depth] quotes, with one in place of each quote in them. */
+    private fun List<RichParagraph>.withQuoteLines(quotes: List<List<QuoteGroup>>, depth: Int): List<RichParagraph> {
+        val result = mutableListOf<RichParagraph>()
+        var index = 0
+        while (index < size) {
+            val quote = quotes[index].getOrNull(depth)
+            if (quote == null) {
+                result += this[index++]
+                continue
+            }
+            val start = index
+            while (index < size && quotes[index].getOrNull(depth) === quote) index++
+            val text = writeLines(subList(start, index).withQuoteLines(quotes.subList(start, index), depth + 1), isInQuote = true).lines()
+            val title = quote.alert?.markdownTitle()
+            val lines = if (title != null) listOf(title) + text else listOf(escapeAlertTitle(text.first())) + text.drop(1)
+            result += RichParagraph(
+                type = BlockLines(lines.fastMap { if (it.isEmpty()) ">" else "> $it" }),
+                listDepth = (quote.listDepth ?: 0) - (quotes[start].getOrNull(depth - 1)?.listDepth ?: 0),
             )
-                richParagraphList.add(RichParagraph())
-
-            brParagraphIndices.add(richParagraphList.lastIndex)
-
-            currentRichSpan = null
         }
+        return result
+    }
 
-        fun onText(text: String) {
-            val text = text.replace('\n', ' ')
-
-            if (text.isEmpty()) return
-
-            if (richParagraphList.isEmpty())
-                richParagraphList.add(RichParagraph())
-
-            val currentRichParagraph = richParagraphList.last()
-            val safeCurrentRichSpan = currentRichSpan ?: RichSpan(paragraph = currentRichParagraph)
-
-            if (safeCurrentRichSpan.children.isEmpty()) {
-                safeCurrentRichSpan.text += text
-            } else {
-                val newRichSpan = RichSpan(
-                    paragraph = currentRichParagraph,
-                    parent = safeCurrentRichSpan,
-                )
-                newRichSpan.text = text
-                safeCurrentRichSpan.children.add(newRichSpan)
-            }
-
-            if (currentRichSpan == null) {
-                currentRichSpan = safeCurrentRichSpan
-                currentRichParagraph.children.add(safeCurrentRichSpan)
-            }
-
-            val currentRichSpanRichSpanStyle = currentRichSpan?.richSpanStyle
-            val lastOpenedNode = openedNodes.lastOrNull()
-
-            if (lastOpenedNode?.type == MarkdownElementTypes.IMAGE && text == "!") {
-                currentRichSpan?.text = ""
-            }
-
-            if (currentRichSpanRichSpanStyle is RichSpanStyle.Image) {
-                currentRichSpan?.richSpanStyle =
-                    RichSpanStyle.Image(
-                        model = currentRichSpanRichSpanStyle.model,
-                        width = currentRichSpanRichSpanStyle.width,
-                        height = currentRichSpanRichSpanStyle.height,
-                        contentDescription = text
-                    )
-
-                // Image owns a single placeholder char in the raw text so span
-                // textRanges line up with the rendered annotated string. See #466.
-                currentRichSpan?.text = InlineContentPlaceholder
-            }
+    /** These paragraphs with one in place of each block that is shown as its source. */
+    private fun List<RichParagraph>.withSourceLines(): List<RichParagraph> {
+        if (fastAll { (it.type as? CodeBlock)?.source == null }) return this
+        val result = mutableListOf<RichParagraph>()
+        var index = 0
+        codeBlockGroups().fastForEach { group ->
+            val source = (this[group.first].type as CodeBlock).source ?: return@fastForEach
+            result += subList(index, group.first)
+            result += RichParagraph(type = BlockLines(source.markdownLines()), listDepth = this[group.first].listDepth)
+            index = group.last + 1
         }
+        result += subList(index, size)
+        return result
+    }
 
-        // Correct the markdown text first so we can use it in callbacks
-        // intellij-markdown only reads LF line ends reliably, so normalise CRLF before parsing.
-        val correctedMarkdown = correctMarkdownOutsideFences(input.replace("\r\n", "\n"))
+    private fun writeLines(allParagraphs: List<RichParagraph>, isInQuote: Boolean = false): String {
+        val paragraphs = allParagraphs.withSourceLines()
+        val builder = StringBuilder()
+        paragraphs.linesAboveBlocksToBlocks()
 
-        encodeMarkdownToRichText(
-            markdown = correctedMarkdown,
-            onText = { text ->
-                onText(text)
-            },
-            onCodeBlock = { language, lines ->
-                // The blank lines before a fence are syntax, not content: each EOL opened a paragraph.
-                // A paragraph made by <br> is content the author asked for, so stop there.
-                while (
-                    richParagraphList.lastIndex !in brParagraphIndices &&
-                    richParagraphList.lastOrNull()?.let { it.isBlank() && it.type is DefaultParagraph } == true
-                )
-                    richParagraphList.removeAt(richParagraphList.lastIndex)
-                richParagraphList.addAll(codeBlockOf(language, lines))
-                // Text after the block must start a paragraph of its own, never join the last code line.
-                val after = RichParagraph()
-                richParagraphList.add(after)
-                paragraphsAfterCodeBlocks.add(after)
-                currentRichSpan = null
-            },
-            onOpenNode = { node ->
-                val lastOpenedNode = openedNodes.lastOrNull()
+        var useLineBreak = false
+        // A line with only <br> starts an HTML block, which goes on up to an empty line.
+        var isInHtmlBlock = false
+        var htmlBlockTextStart = 0
+        // How far the line that started it is indented, and so the items it can be in.
+        var htmlBlockIndent = 0
 
-                openedNodes.add(node)
+        val codeGroups = paragraphs.codeBlockGroups().associateBy { it.first }
+        val tagEndsBelow = tagEndsBelow(paragraphs, isInQuote)
+        val mathParagraphs = mathParagraphs(paragraphs, tagEndsBelow)
+        val hasMath = hasFormulaBelow(paragraphs)
+        val hasCode = hasCodeAround(paragraphs)
+        val listIndents = listIndentation(paragraphs)
 
-                if (node.type == MarkdownElementTypes.LIST_ITEM) {
-                    currentListLevel++
-                }
-
-                val tagSpanStyle = markdownElementsSpanStyleEncodeMap[node.type]
-                val tagParagraphStyle = markdownElementsParagraphStyleEncodeMap[node.type]
-
-                if (node.type in markdownBlockElements) {
-                    val currentRichParagraph = richParagraphList.last()
-
-                    val isList =
-                        lastOpenedNode?.type == MarkdownElementTypes.ORDERED_LIST ||
-                                lastOpenedNode?.type == MarkdownElementTypes.UNORDERED_LIST
-
-                    // Get paragraph type from markdown element
-                    if (currentRichParagraphType is DefaultParagraph || isList) {
-                        val paragraphType = encodeRichParagraphTypeFromMarkdownElement(lastOpenedNode ?: node)
-                        currentRichParagraphType = paragraphType
-                    }
-
-                    // Set paragraph type if an element is a list item
-                    if (node.type == MarkdownElementTypes.LIST_ITEM) {
-                        currentRichParagraphType = currentRichParagraphType.getNextParagraphType()
-
-                        if (currentRichParagraphType is ConfigurableListLevel) {
-                            (currentRichParagraphType as ConfigurableListLevel).level = currentListLevel
-                        }
-
-                        // Interrupted lists parse as separate list nodes; seed the item
-                        // with the literal source number so the author's numbering
-                        // survives renumbering (#734).
-                        val literalNumber = node.children
-                            .firstOrNull { it.type == MarkdownTokenTypes.LIST_NUMBER }
-                            ?.getTextInNode(correctedMarkdown)
-                            ?.toString()
-                            ?.takeWhile { char -> char.isDigit() }
-                            ?.toIntOrNull()
-                        if (literalNumber != null) {
-                            currentRichParagraphType = OrderedList(
-                                number = literalNumber,
-                                initialLevel = currentListLevel,
-                                startFrom = literalNumber,
-                            )
-                        }
-
-                        currentRichParagraph.type = currentRichParagraphType
-                    }
-
-                    // Apply paragraph style (if a
+        paragraphs.fastForEachIndexed { index, richParagraph ->
+            val codeBlock = richParagraph.type as? CodeBlock
+            if (codeBlock != null) {
+                val group = codeGroups[index]
+                if (group != null) {
+                    if (isInHtmlBlock) builder.insert(htmlBlockTextStart, "\n")
+                    // A carriage return alone ends a line for Markdown too, and each line needs the indent and the marks of its quotes.
+                    val code = group.joinToString("\n") { paragraphs[it].plainText()
 ```
 
 ### Core Architecture Module: `richeditor-compose/src/commonMain/kotlin/com/mohamedrejeb/richeditor/parser/utils/ElementsParagraphStyle.kt`
@@ -1290,311 +1130,32 @@ internal val H6SpanStyle = HeadingStyle.H6.getSpanStyle()
 
 ```
 
-### Core Architecture Module: `richeditor-compose/src/commonMain/kotlin/com/mohamedrejeb/richeditor/utils/AnnotatedStringExt.kt`
+### Core Architecture Module: `richeditor-compose/src/commonMain/kotlin/com/mohamedrejeb/richeditor/parser/utils/SpanDepth.kt`
 ```
-package com.mohamedrejeb.richeditor.utils
+package com.mohamedrejeb.richeditor.parser.utils
 
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.AnnotatedString
-import androidx.compose.ui.text.SpanStyle
-import androidx.compose.ui.text.TextRange
-import androidx.compose.ui.text.style.TextDecoration
-import androidx.compose.ui.text.withStyle
-import androidx.compose.ui.util.fastForEach
-import androidx.compose.ui.util.fastForEachIndexed
 import com.mohamedrejeb.richeditor.annotation.ExperimentalRichTextApi
 import com.mohamedrejeb.richeditor.model.RichSpan
-import com.mohamedrejeb.richeditor.model.RichSpanStyle
-import com.mohamedrejeb.richeditor.model.RichTextState
-import com.mohamedrejeb.richeditor.model.headingTextStyleFor
-import kotlin.math.max
-import kotlin.math.min
 
 /**
- * Used in [RichTextState.updateAnnotatedString]
-*/
-internal fun AnnotatedString.Builder.append(
-    state: RichTextState,
-    richSpanList: MutableList<RichSpan>,
-    startIndex: Int,
-    text: String,
-    selection: TextRange,
-    onStyledRichSpan: (RichSpan) -> Unit,
-): Int {
-    return appendRichSpan(
-        state = state,
-        richSpanList = richSpanList,
-        startIndex = startIndex,
-        text = text,
-        selection = selection,
-        onStyledRichSpan = onStyledRichSpan,
-    )
-}
-
-/**
- * Used in [RichTextState.updateAnnotatedString]
+ * How many spans a parser nests in each other. The span tree is walked recursively, so content
+ * nested without a limit overflows the stack. Formatting past this depth is dropped, its text is
+ * kept.
  */
+internal const val MaxSpanDepth = 100
+
+/** The number of spans from the root down to this one, itself included. */
 @OptIn(ExperimentalRichTextApi::class)
-internal fun AnnotatedString.Builder.appendRichSpan(
-    state: RichTextState,
-    parent: RichSpan? = null,
-    richSpanList: MutableList<RichSpan>,
-    startIndex: Int,
-    text: String,
-    selection: TextRange,
-    onStyledRichSpan: (RichSpan) -> Unit,
-): Int {
-    var index = startIndex
-    var previousRichSpan = parent
-    val toRemoveRichSpanIndices = mutableListOf<Int>()
-
-    richSpanList.fastForEachIndexed { i, richSpan ->
-        index = append(
-            state = state,
-            richSpan = richSpan,
-            startIndex = index,
-            text = text,
-            selection = selection,
-            onStyledRichSpan = onStyledRichSpan,
-        )
-
-        if (
-            previousRichSpan != null &&
-            !richSpan.richSpanStyle.isAtomic &&
-            previousRichSpan.spanStyle == richSpan.spanStyle &&
-            previousRichSpan.richSpanStyle == richSpan.richSpanStyle &&
-            previousRichSpan.children.isEmpty() &&
-            richSpan.children.isEmpty()
-        ) {
-            previousRichSpan.text += richSpan.text
-            previousRichSpan.textRange = TextRange(previousRichSpan.textRange.min, richSpan.textRange.max)
-            toRemoveRichSpanIndices.add(i)
-        } else {
-            previousRichSpan = richSpan
-        }
+internal fun RichSpan.depth(): Int {
+    var depth = 0
+    var span: RichSpan? = this
+    while (span != null) {
+        depth++
+        span = span.parent
     }
-
-    toRemoveRichSpanIndices.reversed().forEach { i ->
-        richSpanList.removeAt(i)
-    }
-
-    if (
-        parent != null &&
-        parent.text.isEmpty() &&
-        richSpanList.size == 1 &&
-        (parent.richSpanStyle is RichSpanStyle.Default || richSpanList.first().richSpanStyle is RichSpanStyle.Default)
-    ) {
-        val firstChild = richSpanList.first()
-
-        val richSpanStyle =
-            if (firstChild.richSpanStyle !is RichSpanStyle.Default)
-                firstChild.richSpanStyle
-            else
-                parent.richSpanStyle
-
-        parent.spanStyle = parent.spanStyle.customMerge(firstChild.spanStyle)
-        parent.richSpanStyle = richSpanStyle
-        parent.text = firstChild.text
-        parent.textRange = firstChild.textRange
-        parent.children.clear()
-        parent.children.addAll(firstChild.children)
-        // The collapsed child is detached; its descendants now belong to parent.
-        // Paragraph splitting walks these back-pointers when moving siblings.
-        parent.children.fastForEach { it.parent = parent }
-    }
-
-    return index
+    return depth
 }
 
-
-/**
- * Used in [RichTextState.updateAnnotatedString]
- */
-@OptIn(ExperimentalRichTextApi::class)
-internal fun AnnotatedString.Builder.append(
-    state: RichTextState,
-    richSpan: RichSpan,
-    startIndex: Int,
-    text: String,
-    selection: TextRange,
-    onStyledRichSpan: (RichSpan) -> Unit,
-): Int {
-    var index = startIndex
-
-    withStyle(effectiveSpanStyle(state, richSpan)) {
-        if (richSpan.richSpanStyle is RichSpanStyle.Image) {
-            // Image owns a single placeholder char in the raw text;
-            // appendCustomContent (via appendInlineContent) emits that
-            // char plus the inline-content annotation. Skip the normal
-            // append path so the placeholder isn't duplicated. See #466.
-            richSpan.textRange = TextRange(index, index + richSpan.text.length)
-
-            with(richSpan.richSpanStyle) {
-                appendCustomContent(richTextState = state)
-            }
-
-            onStyledRichSpan(richSpan)
-
-            index += richSpan.text.length
-            return@withStyle
-        }
-
-        val newText = text.substring(index, index + richSpan.text.length)
-
-        richSpan.text = newText
-        richSpan.textRange = TextRange(index, index + richSpan.text.length)
-
-        // Ignore setting the background color for the selected text to avoid the selection being hidden
-        if (
-            !selection.collapsed &&
-            selection.min < index + richSpan.text.length &&
-            selection.max > index
-        ) {
-            val beforeSelection =
-                if (selection.min > index)
-                    richSpan.text.substring(0, selection.min - index)
-                else
-                    ""
-
-            val selectedText =
-                richSpan.text.substring(
-                    max(0, selection.min - index),
-                    min(selection.max - index, richSpan.text.length)
-                )
-
-            val afterSelection =
-                if (selection.max - index < richSpan.text.length)
-                    richSpan.text.substring(selection.max - index)
-                else
-                    ""
-
-            append(beforeSelection)
-            withStyle(SpanStyle(background = Color.Transparent)) {
-                append(selectedText)
-            }
-            append(afterSelection)
-        } else {
-            append(newText)
-        }
-
-        with(richSpan.richSpanStyle) {
-            appendCustomContent(
-                richTextState = state
-            )
-        }
-
-        if (richSpan.richSpanStyle !is RichSpanStyle.Default) {
-            onStyledRichSpan(richSpan)
-        }
-
-        index += richSpan.text.length
-
-        index = appendRichSpan(
-            state = state,
-            parent = richSpan,
-            richSpanList = richSpan.children,
-            startIndex = index,
-            text = text,
-            selection = selection,
-            onStyledRichSpan = onStyledRichSpan,
-        )
-    }
-    return index
-}
-
-/**
- * Used in [RichTextState.updateRichParagraphList]
- */
-internal fun AnnotatedString.Builder.append(
-    state: RichTextState,
-    richSpanList: List<RichSpan>,
-    startIndex: Int,
-    onStyledRichSpan: (RichSpan) -> Unit,
-): Int {
-    var index = startIndex
-    richSpanList.fastForEach { richSpan ->
-        index = append(
-            state = state,
-            richSpan = richSpan,
-            startIndex = index,
-            onStyledRichSpan = onStyledRichSpan,
-        )
-    }
-    return index
-}
-
-/**
- * Used in [RichTextState.updateRichParagraphList]
- */
-@OptIn(ExperimentalRichTextApi::class)
-internal fun AnnotatedString.Builder.append(
-    state: RichTextState,
-    richSpan: RichSpan,
-    startIndex: Int,
-    onStyledRichSpan: (RichSpan) -> Unit,
-): Int {
-    var index = startIndex
-
-    withStyle(effectiveSpanStyle(state, richSpan)) {
-        richSpan.textRange = TextRange(index, index + richSpan.text.length)
-
-        // Image owns a single placeholder char in the raw text;
-        // appendCustomContent (via appendInlineContent) emits that
-        // char plus the inline-content annotation. Skip append(text)
-        // for images so the placeholder isn't duplicated. See #466.
-        if (richSpan.richSpanStyle !is RichSpanStyle.Image) {
-            append(richSpan.text)
-        }
-
-        with(richSpan.richSpanStyle) {
-            appendCustomContent(
-                richTextState = state,
-            )
-        }
-
-        if (richSpan.richSpanStyle !is RichSpanStyle.Default) {
-            onStyledRichSpan(richSpan)
-        }
-
-        index += richSpan.text.length
-        richSpan.children.fastForEach { richSpan ->
-            index = append(
-                state = state,
-                richSpan = richSpan,
-                startIndex = index,
-                onStyledRichSpan = onStyledRichSpan,
-            )
-        }
-    }
-    return index
-}
-
-/**
- * Resolve a span's render-time [SpanStyle], preferring the registered [Trigger]'s style
- * for [RichSpanStyle.Token] spans when the trigger is known. Falls back to the style
- * encoded on the [RichSpanStyle] itself (which, for Token, is a neutral default).
- */
-
-/**
- * The style pushed for a span: its own style merged with its [RichSpanStyle]'s, with
- * the textDecoration combined with the inherited one. Builder nesting would let this
- * span's decoration replace the parent's, dropping underline or strikethrough when
- * the two are nested.
- */
-@OptIn(ExperimentalRichTextApi::class)
-private fun effectiveSpanStyle(state: RichTextState, richSpan: RichSpan): SpanStyle {
-    // A restyled heading renders its typography from the config around the whole paragraph,
-    // so the level's default kept on the span is dropped here, the same way the HTML
-    // encoder drops it to tell the heading's own typography from styles added on top.
-    val headingStyle = richSpan.paragraph.headingStyle
-    val ownSpanStyle =
-        if (state.config.headingTextStyleFor(headingStyle) == null)
-            richSpan.spanStyle
-        else
-            richSpan.spanStyle.diff(headingStyle.defaultSpanStyle)
-    val spanStyle = ownSpanStyle.merge(resolveRichSpanStyleStyle(state, richSpan.richSpanStyle))
-    val inheritedDecoration = richSpan.parent?.fullSpanStyle?.textDecoration ?: return spanStyle
-    val ownDecorati
 ```
 
 
@@ -1627,388 +1188,391 @@ private fun effectiveSpanStyle(state: RichTextState, richSpan: RichSpan): SpanSt
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2c9a6d18` (2026-12-09)
-**Commit Message**: Merge pull request #879 from MohamedRejeb/fix/scrolling-code-block-crash
+### Incident Patch 1: `6214d379` (2026-12-24)
+**Commit Message**: Merge pull request #980 from MohamedRejeb/fix/html-text-shadow
 
-fix: sideways scrolling code blocks no longer crash at the start of a text or next to each other
+fix: text keeps its shadow when saved HTML is loaded
 
-**File**: `richeditor-compose/src/commonMain/kotlin/com/mohamedrejeb/richeditor/model/CodeBlockRendering.kt` (modified, +6/-2)
+**File**: `docs/html_import_export.md` (modified, +1/-1)
 ```diff
-@@ -146,13 +146,17 @@ internal fun AnnotatedString.withCodeBlockPlaceholders(blocks: List<RenderedCode
-         var from = 0
-         blocks.forEachIndexed { index, block ->
-             if (block.range.collapsed) return@forEachIndexed
--            append(source.subSequence(from, block.range.min))
-+            // An empty piece still carries the start of the paragraph after it, here the block's
-+            // own first line, and a layout rejects a placeholder that touches a second paragraph.
-+            if (from < block.range.min) append(source.subSequence(from, block.range.min))
-             withStyle(ParagraphStyle()) {
-                 appendInlineContent(codeBlockInlineId(index), source.text.substring(block.range.min, block.range.max))
-             }
-             from = block.range.max
-         }
--        append(source.subSequence(from, source.length))
-+        // An empty last line of a block that ends the text is part of its placeholder.
-+        val endsInBlock = blocks.last().let { !it.range.collapsed && it.lastLineOffset == source.length }
-+        if (!endsInBlock) append(source.subSequence(from, source.length))
-     }
- }
+@@ -102,7 +102,7 @@ HTML saved by earlier versions of the library, which wrote empty paragraphs as b
+ - Nested lists are supported, up to 100 deep, and an `<li>` can hold [more than its first line](ordered_unordered_lists.md#more-than-one-block-in-an-item)
+ - Inline tags can be nested 100 deep. Past that, the text and images are kept, and further formatting, links, mentions and custom spans are dropped, so content from other people cannot overflow the stack
+ - Inline `style` attributes are read for these properties: `color`, `background` / `background-color`, `font-size`, `font-weight`, `font-style`, `letter-spacing`, `text-decoration`, `text-shadow`, `baseline-shift`, `text-align`, `direction`, `line-height`, `text-indent` and, on lists, `list-style-type`. `<style>` blocks and class selectors are not supported
+-- Colors are read as `rgb()` or `rgba()` with whole numbers, as hex with 3, 4, 6 or 8 digits, or as a name. Other forms, such as `hsl()`, give no color. A `text-shadow` is only read when its color has no spaces
++- Colors are read as `rgb()` or `rgba()` with whole numbers, as hex with 3, 4, 6 or 8 digits, or as a name. Other forms, such as `hsl()`, give no color. A `text-shadow` is read when it is a single one with a color
+ - A value that cannot be drawn is ignored, as if it was not there: a negative `line-height`, a relative one over 10, or an absolute one over 1000 sp, a negative `font-size` or one over 1000 sp (also when nested relative sizes multiply to it), a `letter-spacing` or `text-indent` over 1000 sp, a `text-shadow` over 1000 pixels, and a `baseline-shift` over 1000%. A very large image keeps its size in the document and is [drawn smaller](images.md#very-large-images). A character reference that is no Unicode character, such as `&#xFFFFFFF;`, becomes the replacement character `U+FFFD`
+ - Before 1.4, some of those values throw while loading, such as a negative `line-height` or a broken character reference, and a huge `font-size`, `line-height` or `baseline-shift` fails later in layout. There, catch exceptions around `setHtml`. The state keeps its old content when a load throws
+ - Each size is limited, but not the height of the whole document: thousands of letters at a large font size, or many tall images, still crash in layout. For HTML from other people, leave `Image`, `FontSize`, `BaselineShift` and `ParagraphStyle` out of `config.features` (experimental), and limit the length
+```
+
+**File**: `docs/upgrading_1_4.md` (modified, +5/-3)
+```diff
+@@ -311,10 +311,12 @@ text. In 1.3 it threw a `SerializationException`.
+   [Notes](html_import_export.md#notes).
+ - A `<mark>` with its own color now keeps it, and `toHtml` writes it as
+   `<mark data-color="#rrggbb" style="background-color: #rrggbb">`. In 1.3 it became yellow.
+-- In the CSS color of text and backgrounds, forms such as `rgb(187,247,208)`, `rgb(187 247 208 / 50%)` and
++- In CSS colors, forms such as `rgb(187,247,208)`, `rgb(187 247 208 / 50%)` and
+   `#bbf7d080` are read as written. In 1.3 the first two became another, dark color, and the last one lost its
+-  transparency. Forms that are not read, such as `hsl()`, give no color. In a `text-shadow` this holds for
+-  colors without spaces. One with a space in it is not read, as before.
++  transparency. Forms that are not read, such as `hsl()`, give no color.
++- A `text-shadow` with spaces in its color, such as `1px 1px 2px rgba(0, 0, 0, 0.5)`, is read. `toHtml` writes it like
++  that and 1.3 dropped it, so text now keeps its shadow when saved HTML is loaded. HTML copied from web pages can bring
++  shadows too.
+ 
+ ## Code blocks
  
 ```
 
-**File**: `richeditor-compose/src/commonTest/kotlin/com/mohamedrejeb/richeditor/model/CodeBlockRenderingTest.kt` (modified, +27/-0)
+**File**: `richeditor-compose/src/commonMain/kotlin/com/mohamedrejeb/richeditor/parser/html/CssEncoder.kt` (modified, +22/-4)
 ```diff
-@@ -7,6 +7,8 @@ import androidx.compose.ui.text.TextRange
- import androidx.compose.ui.text.font.FontFamily
- import com.mohamedrejeb.richeditor.annotation.ExperimentalRichTextApi
- import com.mohamedrejeb.richeditor.highlight.CodeBlockColors
-+import com.mohamedrejeb.richeditor.paragraph.RichParagraph
-+import com.mohamedrejeb.richeditor.paragraph.codeBlockOf
+@@ -242,7 +242,7 @@ internal object CssEncoder {
+      */
+     internal fun parseCssSize(cssSize: String): Float? {
+         if (cssSize == "0") return 0f
+-        val sizeRegex = Regex("""([-]?[0-9]+(\.[0-9]+)?)\s*(px|pt|em|rem|%)""")
++        val sizeRegex = Regex("""([-]?[0-9]+(?:\.[0-9]+)?([eE][-+]?[0-9]+)?)\s*(px|pt|em|rem|%)""")
+         val sizeMatchResult = sizeRegex.find(cssSize)
+ 
+         if (sizeMatchResult != null && sizeMatchResult.groupValues.size == 4) {
+@@ -273,7 +273,7 @@ internal object CssEncoder {
+      */
+     internal fun parseCssTextSize(cssTextSize: String): TextUnit {
+         if (cssTextSize == "0") return TextUnit.Unspecified
+-        val sizeRegex = Regex("""([-]?[0-9]+(\.[0-9]+)?)\s*(px|pt|em|rem|%)""")
++        val sizeRegex = Regex("""([-]?[0-9]+(?:\.[0-9]+)?([eE][-+]?[0-9]+)?)\s*(px|pt|em|rem|%)""")
+         val sizeMatchResult = sizeRegex.find(cssTextSize)
+ 
+         if (sizeMatchResult != null && sizeMatchResult.groupValues.size == 4) {
+@@ -368,8 +368,7 @@ internal object CssEncoder {
+      * @return the parsed [Shadow] or `null` if the text shadow string could not be parsed.
+      */
+     internal fun parseCssTextShadow(cssTextShadow: String): Shadow? {
+-        val values = cssTextShadow.split(' ').filter { it.isNotBlank() }
+-        if (values.isEmpty()) return null
++        val values = cssTextShadow.splitAtSpacesOutsideParentheses()
+ 
+         return when (values.size) {
+             4 -> {
+@@ -409,6 +408,25 @@ internal object CssEncoder {
+         }
+     }
+ 
++    /** The parts of a CSS value. A color such as `rgba(0, 0, 0, 0.5)` is one part. */
++    private fun String.splitAtSpacesOutsideParentheses(): List<String> {
++        val parts = mutableListOf<String>()
++        var start = 0
++        var depth = 0
++        for (index in 0..length) {
++            val char = getOrNull(index)
++            when {
++                char == '(' -> depth++
++                char == ')' -> depth--
++                char == null || (depth <= 0 && char.isWhitespace()) -> {
++                    if (index > start) parts += substring(start, index)
++                    start = index + 1
++                }
++            }
++        }
++        return parts
++    }
++
+     /**
+      * Parses a CSS text align string and returns a [TextAlign] or `null` if the text align string could not be parsed.
+      *
+```
+
+**File**: `richeditor-compose/src/commonTest/kotlin/com/mohamedrejeb/richeditor/parser/html/CssEncoderTest.kt` (modified, +45/-0)
+```diff
+@@ -3,12 +3,15 @@ package com.mohamedrejeb.richeditor.parser.html
+ import androidx.compose.ui.geometry.Offset
+ import androidx.compose.ui.graphics.Color
+ import androidx.compose.ui.graphics.Shadow
++import androidx.compose.ui.text.SpanStyle
++import androidx.compose.ui.text.TextRange
+ import androidx.compose.ui.text.font.FontStyle
+ import androidx.compose.ui.text.font.FontWeight
+ import androidx.compose.ui.text.style.*
+ import androidx.compose.ui.unit.TextUnit
+ import androidx.compose.ui.unit.em
+ import androidx.compose.ui.unit.sp
++import com.mohamedrejeb.richeditor.model.RichTextState
+ import kotlin.math.roundToInt
  import kotlin.test.Test
  import kotlin.test.assertEquals
- import kotlin.test.assertFalse
-@@ -112,6 +114,31 @@ class CodeBlockRenderingTest {
-         assertSame(state.annotatedString, state.annotatedString.withCodeBlockStyles(emptyList()))
-     }
- 
-+    @Test
-+    fun `withCodeBlockPlaceholders makes each block one paragraph that no other paragraph touches`() {
-+        val state = stateOf("```\none\n```\n\n```\ntwo\n\n```")
-+        val blocks = state.renderedCodeBlocks
-+        assertEquals(listOf(TextRange(0, 4), TextRange(4, 8)), blocks.map { it.range })
-+
-+        val text = state.annotatedString.withCodeBlockPlaceholders(blocks)
-+
-+        assertEquals(state.annotatedString.text, text.text)
-+        assertEquals(blocks.map { it.range }, text.paragraphStyles.map { TextRange(it.start, it.end) })
-+    }
-+
-+    @Test
-+    fun `withCodeBlockPlaceholders keeps an empty paragraph after the last block`() {
-+        val state = RichTextState(
-+            initialRichParagraphList = codeBlockOf(null, listOf("code")) + RichParagraph(),
-+        )
-+        val text = state.annotatedString.withCodeBlockPlaceholders(state.renderedCodeBlocks)
-+
-+        assertEquals(
-+            listOf(TextRange(0, 5), TextRange(5, 5)),
-+            text.paragraphStyles.map { TextRange(it.start, it.end) },
-+        )
-+    }
-+
-     @Test
-     fun `the cache tokenizes a block once while its text is unchanged`() {
-         val cache = CodeBlockTokenCache()
-```
-
-**File**: `richeditor-compose/src/desktopTest/kotlin/com/mohamedrejeb/richeditor/ui/CodeBlockOverflowTest.kt` (modified, +31/-0)
-```diff
-@@ -131,6 +131,37 @@ class CodeBlockOverflowTest {
-         onNodeWithTag(ACTION_TAG).assertExists()
-     }
- 
-+    @Test
-+    fun `two scrolling blocks in a row are laid out`() = runDesktopComposeUiTest {
-+        val state = RichTextState().apply { setMarkdown("Text\n\n```\none\n```\n\n```\ntwo\n```\n\nAfter") }
-+        val layout = layoutOf(state, CodeBlockOverflow.Scroll)
-+
-+        assertEquals(2, state.renderedCodeBlocks.size)
-+        assertEquals(4, layout.lineCount)
-+    }
-+
-+    @Test
-+    fun `a text that starts with a scrolling block is laid out`() = runDesktopComposeUiTest {
-+        val state = RichTextState().apply { setMarkdown("```\ncode\n```\n\nAfter") }
-+
-+        assertEquals(2, layoutOf(state, CodeBlockOverflow.Scroll).lineCount)
-+    }
-+
-+    @Test
-+    fun `a text that is only a scrolling block is laid out`() = runDesktopComposeUiTest {
-+        val state = RichTextState().apply { setMarkdown("```\ncode\n```") }
-+
-+        assertEquals(1, layoutOf(state, CodeBlockOverflow.Scroll).lineCount)
-+    }
-+
-+    @Test
-+    fun `an empty last line of a scrolling block at the end adds no line below the block`() = runDesktopComposeUiTest {
-+        val state = RichTextState().apply { setMarkdown("Text\n\n```\ncode\n\n```") }
-+
-+        assertEquals("code\n", state.renderedCodeBlocks.single().code)
-+        assertEquals(2, layoutOf(state, CodeBlockOverflow.Scroll).lineCount)
-+    }
-+
-     private companion object {
-         const val VIEW_WIDTH = 240
-         const val TEXT_TAG = "text"
-```
-
----
-
-### Incident Patch 2: `e7ba5599` (2026-12-09)
-**Commit Message**: fix: sideways scrolling code blocks no longer crash at the start of a text or next to each other
-
-**File**: `richeditor-compose/src/commonMain/kotlin/com/mohamedrejeb/richeditor/model/CodeBlockRendering.kt` (modified, +6/-2)
-```diff
-@@ -146,13 +146,17 @@ internal fun AnnotatedString.withCodeBlockPlaceholders(blocks: List<RenderedCode
-         var from = 0
-         blocks.forEachIndexed { index, block ->
-             if (block.range.collapsed) return@forEachIndexed
--            append(source.subSequence(from, block.range.min))
-+            // An empty piece still carries the start of the paragraph after it, here the block's
-+            // own first line, and a layout rejects a placeholder that touches a second paragraph.
-+            if (from < block.range.min) append(source.subSequence(from, block.range.min))
-             withStyle(ParagraphStyle()) {
-                 appendInlineContent(codeBlockInlineId(index), source.text.substring(block.range.min, block.range.max))
-             }
-             from = block.range.max
-         }
--        append(source.subSequence(from, source.length))
-+        // An empty last line of a block that ends the text is part of its placeholder.
-+        val endsInBlock = blocks.last().let { !it.range.collapsed && it.lastLineOffset == source.length }
-+        if (!endsInBlock) append(source.subSequence(from, source.length))
-     }
- }
- 
-```
-
-**File**: `richeditor-compose/src/commonTest/kotlin/com/mohamedrejeb/richeditor/model/CodeBlockRenderingTest.kt` (modified, +27/-0)
-```diff
-@@ -7,6 +7,8 @@ import androidx.compose.ui.text.TextRange
- import androidx.compose.ui.text.font.FontFamily
- import com.mohamedrejeb.richeditor.annotation.ExperimentalRichTextApi
- import com.mohamedrejeb.richeditor.highlight.CodeBlockColors
-+import com.mohamedrejeb.richeditor.paragraph.RichParagraph
-+import com.mohamedrejeb.richeditor.paragraph.codeBlockOf
- import kotlin.test.Test
- import kotlin.test.assertEquals
- import kotlin.test.assertFalse
-@@ -112,6 +114,31 @@ class CodeBlockRenderingTest {
-         assertSame(state.annotatedString, state.annotatedString.withCodeBlockStyles(emptyList()))
-     }
- 
-+    @Test
-+    fun `withCodeBlockPlaceholders makes each block one paragraph that no other paragraph touches`() {
-+        val state = stateOf("```\none\n```\n\n```\ntwo\n\n```")
-+        val blocks = state.renderedCodeBlocks
-+        assertEquals(listOf(TextRange(0, 4), TextRange(4, 8)), blocks.map { it.range })
-+
-+        val text = state.annotatedString.withCodeBlockPlaceholders(blocks)
-+
-+        assertEquals(state.annotatedString.text, text.text)
-+        assertEquals(blocks.map { it.range }, text.paragraphStyles.map { TextRange(it.start, it.end) })
-+    }
-+
-+    @Test
-+    fun `withCodeBlockPlaceholders keeps an empty paragraph after the last block`() {
-+        val state = RichTextState(
-+            initialRichParagraphList = codeBlockOf(null, listOf("code")) + RichParagraph(),
-+        )
-+        val text = state.annotatedString.withCodeBlockPlaceholders(state.renderedCodeBlocks)
-+
-+        assertEquals(
-+            listOf(TextRange(0, 5), TextRange(5, 5)),
-+            text.paragraphStyles.map { TextRange(it.start, it.end) },
-+        )
-+    }
-+
-     @Test
-     fun `the cache tokenizes a block once while its text is unchanged`() {
-         val cache = CodeBlockTokenCache()
-```
-
-**File**: `richeditor-compose/src/desktopTest/kotlin/com/mohamedrejeb/richeditor/ui/CodeBlockOverflowTest.kt` (modified, +31/-0)
-```diff
-@@ -131,6 +131,37 @@ class CodeBlockOverflowTest {
-         onNodeWithTag(ACTION_TAG).assertExists()
-     }
- 
-+    @Test
-+    fun `two scrolling blocks in a row are laid out`() = runDesktopComposeUiTest {
-+        val state = RichTextState().apply { setMarkdown("Text\n\n```\none\n```\n\n```\ntwo\n```\n\nAfter") }
-+        val layout = layoutOf(state, CodeBlockOverflow.Scroll)
-+
-+        assertEquals(2, state.renderedCodeBlocks.size)
-+        assertEquals(4, layout.lineCount)
-+    }
-+
-+    @Test
-+    fun `a text that starts with a scrolling block is laid out`() = runDesktopComposeUiTest {
-+        val state = RichTextState().apply { setMarkdown("```\ncode\n```\n\nAfter") }
-+
-+        assertEquals(2, layoutOf(state, CodeBlockOverflow.Scroll).lineCount)
-+    }
-+
-+    @Test
-+    fun `a text that is only a scrolling block is laid out`() = runDesktopComposeUiTest {
-+        val state = RichTextState().apply { setMarkdown("```\ncode\n```") }
-+
-+        assertEquals(1, layoutOf(state, CodeBlockOverflow.Scroll).lineCount)
-+    }
-+
-+    @Test
-+    fun `an empty last line of a scrolling block at the end adds no line below the block`() = runDesktopComposeUiTest {
-+        val state = RichTextState().apply { setMarkdown("Text\n\n```\ncode\n\n```") }
-+
-+        assertEquals("code\n", state.renderedCodeBlocks.single().code)
-+        assertEquals(2, layoutOf(state, CodeBlockOverflow.Scroll).lineCount)
-+    }
-+
-     private companion object {
-         const val VIEW_WIDTH = 240
-         const val TEXT_TAG = "text"
-```
-
----
-
-### Incident Patch 3: `a762f678` (2026-12-09)
-**Commit Message**: Merge pull request #878 from MohamedRejeb/fix/json-version-for-code-blocks
-
-fix: a JSON document with a code block is written as schema version 2
-
-**File**: `docs/json_import_export.md` (modified, +2/-2)
-```diff
-@@ -28,7 +28,7 @@ These two extensions are the whole public API of the module. To work with the st
- 
- ## Format
- 
--The envelope is `{"v": 1, "blocks": [...]}` where `v` is the schema version. The version this library reads and writes is exposed as `CURRENT_JSON_SCHEMA_VERSION`, so stored documents can be checked for compatibility before calling `setJson`. Example:
-+The envelope is `{"v": 1, "blocks": [...]}` where `v` is the schema version. The newest version this library reads is exposed as `CURRENT_JSON_SCHEMA_VERSION` (2), so stored documents can be checked for compatibility before calling `setJson`. A document is written with the lowest version that can hold it: `2` when it has a code block, `1` otherwise. Example:
- 
- ```json
- {
-@@ -68,7 +68,7 @@ Each mark is `{"k": kind, "r": [first, last], ...}` with an inclusive range. Kin
- 
- ## Stability guarantees
- 
--- **Versioned**: every document carries `"v"`. Documents from newer schema versions are rejected with `UnsupportedRichTextJsonVersionException` instead of being decoded lossily.
-+- **Versioned**: every document carries `"v"`. Documents from newer schema versions are rejected with `UnsupportedRichTextJsonVersionException` instead of being decoded lossily. Code blocks are version 2, so a reader from 1.1 or 1.2 rejects a document with a code block by its version, and still reads every document without one.
- - **Canonical**: the same content always encodes to the same string, so JSON strings can be compared for equality in tests and caches.
- - **Idempotent round-trip**: `toJson` after `setJson` returns the identical string for any document made of editor-representable content (everything in the tables above except `Unknown` marks).
- - **Unknown mark kinds are tolerated, not preserved**: a document from a newer or extended producer decodes without failing, but the editor cannot represent unknown marks, so `setJson` followed by `toJson` drops them. To keep forward-compatible data intact, store the original JSON and treat the editor as a consumer.
-```
-
-**File**: `richeditor-compose-json/src/commonMain/kotlin/com/mohamedrejeb/richeditor/json/RichTextDocumentCodec.kt` (modified, +3/-2)
-```diff
-@@ -2,6 +2,7 @@
- 
- package com.mohamedrejeb.richeditor.json
- 
-+import com.mohamedrejeb.richeditor.document.RichTextBlockType
- import com.mohamedrejeb.richeditor.document.RichTextDocument
- import com.mohamedrejeb.richeditor.json.internal.decodeBlock
- import com.mohamedrejeb.richeditor.json.internal.encodeBlock
-@@ -18,7 +19,7 @@ import kotlinx.serialization.json.intOrNull
- import kotlinx.serialization.json.put
- 
- /**
-- * Serializes [RichTextDocument]s to and from versioned rich text JSON (schema v1).
-+ * Serializes [RichTextDocument]s to and from versioned rich text JSON.
-  *
-  * The output is canonical: the same document always produces the same string, so it is
-  * safe to compare, cache, and store. Unknown mark kinds decode to
-@@ -33,7 +34,7 @@ internal object RichTextDocumentCodec {
-         document: RichTextDocument,
-         registry: RichSpanStyleRegistry,
-     ): JsonObject = buildJsonObject {
--        put("v", CURRENT_JSON_SCHEMA_VERSION)
-+        put("v", if (document.blocks.any { it.type is RichTextBlockType.CodeBlock }) 2 else 1)
-         put(
-             "blocks",
-             buildJsonArray {
-```
-
-**File**: `richeditor-compose-json/src/commonMain/kotlin/com/mohamedrejeb/richeditor/json/RichTextJsonSchema.kt` (modified, +7/-3)
-```diff
-@@ -3,11 +3,15 @@ package com.mohamedrejeb.richeditor.json
- import com.mohamedrejeb.richeditor.annotation.ExperimentalRichTextApi
- 
- /**
-- * Version written to the "v" field of every serialized document. Compare a stored
-- * document's "v" against this to check compatibility before calling [setJson].
-+ * The newest schema version this library reads. Compare a stored document's "v" against this
-+ * to check compatibility before calling [setJson].
-+ *
-+ * A document is written with the lowest version that can hold it: 2 when it has a code block,
-+ * 1 otherwise. A reader from before code blocks therefore still reads every document it can,
-+ * and rejects the others by their version.
-  */
- @ExperimentalRichTextApi
--public const val CURRENT_JSON_SCHEMA_VERSION: Int = 1
-+public const val CURRENT_JSON_SCHEMA_VERSION: Int = 2
- 
- /** Thrown by [setJson] when JSON is structurally invalid for the rich text schema. */
- @ExperimentalRichTextApi
-```
-
-**File**: `richeditor-compose-json/src/commonTest/kotlin/com/mohamedrejeb/richeditor/json/CodeBlockJsonTest.kt` (modified, +15/-1)
-```diff
-@@ -24,7 +24,7 @@ class CodeBlockJsonTest {
-     @Test
-     fun `language and blockStart are written and left out when unset`() {
-         assertEquals(
--            """{"v":1,"blocks":[""" +
-+            """{"v":2,"blocks":[""" +
-                 """{"id":"b0","type":"code-block","language":"kotlin","blockStart":true,"text":"val a","spans":[]},""" +
-                 """{"id":"b1","type":"code-block","language":"kotlin","text":"","spans":[]},""" +
-                 """{"id":"b2","type":"code-block","blockStart":true,"text":"c","spans":[]},""" +
-@@ -33,6 +33,20 @@ class CodeBlockJsonTest {
+@@ -298,6 +301,48 @@ class CssEncoderTest {
          )
      }
  
 +    @Test
-+    fun `a document without a code block is still written as version 1`() {
-+        val plain = RichTextDocument(blocks = listOf(RichTextBlock(text = "a")))
++    fun testParseCssTextShadowWithSpacesInItsColor() {
++        val shadow = Shadow(color = Color(10, 20, 30, 127), offset = Offset(1f, -2f), blurRadius = 3f)
 +
-+        assertEquals("""{"v":1,""", codecEncode(plain).take(7))
++        listOf(
++            "1px -2px 3px rgba(10, 20, 30, 0.5)",
++            "rgba(10, 20, 30, 0.5) 1px -2px 3px",
++            "rgba( 10 , 20 , 30 , 0.5 )  1px\n-2px 3px ",
++            "1px -2px 3px rgb(10 20 30 / 50%)",
++            "1px -2px 3px rgba(10,20,30,0.5)",
++        ).forEach { assertEquals(shadow, CssEncoder.parseCssTextShadow(it), it) }
++        assertEquals(shadow.copy(blurRadius = 0f), CssEncoder.parseCssTextShadow("1px -2px rgba(10, 20, 30, 0.5)"))
++        listOf("", " ", "1px 1px 2px rgba(10, 20", "rgba(10, 20, 30, 0.5)", "1px 1px 2px hsl(0, 100%, 50%)", ")) ((")
++            .forEach { assertEquals(null, CssEncoder.parseCssTextShadow(it), it) }
 +    }
 +
 +    @Test
-+    fun `a version 1 document with a code block is still read`() {
-+        val decoded = codecDecode("""{"v":1,"blocks":[{"id":"b0","type":"code-block","text":"a","spans":[]}]}""")
++    fun sizesWithAnExponentAreReadAsWritten() {
++        assertEquals(0.0001f, CssEncoder.parseCssSize("1.0E-4px"))
++        assertEquals(0.0001f.sp, CssEncoder.parseCssTextSize("1.0E-4px"))
++        assertEquals(0.0001f.em, CssEncoder.parseCssTextSize("1e-4em"))
++        assertEquals(12.em, CssEncoder.parseCssTextSize("12em"))
++    }
 +
-+        assertEquals(RichTextBlockType.CodeBlock(null, isBlockStart = false), decoded.blocks.single().type)
++    @Test
++    fun aTextShadowIsKeptInSavedHtml() {
++        listOf(
++            Shadow(Color.Black, Offset(1f, 1f), 2f),
++            Shadow(Color(255, 0, 0, 51), Offset(-1.5f, 0f), 0f),
++            Shadow(Color.Blue, Offset(0.0001f, 2f), 0.00001f),
++        ).forEach { shadow ->
++            val state = RichTextState().setHtml("<p>one two</p>")
++            state.addSpanStyle(SpanStyle(shadow = shadow), TextRange(0, 3))
++            val html = state.toHtml()
++            val loaded = RichTextState().setHtml(html)
++
++            assertEquals(html, loaded.toHtml())
++            assertEquals(shadow, loaded.getSpanStyle(TextRange(0, 3)).shadow)
++            assertEquals(null, loaded.getSpanStyle(TextRange(3, 7)).shadow)
++        }
 +    }
 +
      @Test
-     fun `code blocks survive a json round trip`() {
-         assertEquals(document.blocks, codecDecode(codecEncode(document)).blocks)
+     fun testParseCssTextAlign() {
+         val textAlign = "left"
 ```
 
-**File**: `richeditor-compose-json/src/commonTest/kotlin/com/mohamedrejeb/richeditor/json/RichTextDocumentCodecDecodeTest.kt` (modified, +1/-1)
+**File**: `skills/compose-rich-editor/references/upgrading.md` (modified, +1/-1)
 ```diff
-@@ -40,7 +40,7 @@ class RichTextDocumentCodecDecodeTest {
+@@ -51,7 +51,7 @@ When the project cannot move to the version that has an API, say so. Do not imit
+ - A library compiled against 1.3 that constructs or copies `RichTextBlock` or `RichTextBlockType.ListItem` must be compiled again.
+ - `toHtml` writes the size of a heading inside a list item as a style and its weight as `<b>`. The level is still not in the HTML, so store JSON when it has to stay a heading.
+ - A `<mark>` with its own color keeps it, and `toHtml` writes it as `<mark data-color="#rrggbb" style="background-color: #rrggbb">`. In 1.3 it became yellow, so a toolbar that compares the background with exactly `Color.Yellow` does not see such a mark.
+-- CSS colors such as `rgb(187,247,208)` and `rgb(187 247 208 / 50%)` load as written, not as another, dark color, and `#bbf7d080` keeps its transparency. `hsl()` and other forms that are not read give no color.
++- CSS colors such as `rgb(187,247,208)` and `rgb(187 247 208 / 50%)` load as written, not as another, dark color, and `#bbf7d080` keeps its transparency. `hsl()` and other forms that are not read give no color. A `text-shadow` with spaces in its color, as `toHtml` writes it, is read and no longer dropped.
+ - `removeCodeSpan`, `toggleCodeSpan` and `removeRichSpan` also remove inline code from bold or colored parts, and keep the link around it. `clearRichSpans` removes both.
+ - `insertHtml` and `insertMarkdown` add one undo step per call. Show a streamed answer with `RichTextViewer(markdown, isStreaming)`, or create the state that displays it with `historyLimit = 0`.
+ - `suggestions` of `TriggerSuggestions` can run several times per query. Start the loading outside it, and remove a `key(results)` around the call.
+```
+
+---
+
+### Incident Patch 2: `e76c74c4` (2026-12-24)
+**Commit Message**: fix: read font sizes, line heights and indents with an exponent as written
+
+**File**: `richeditor-compose/src/commonMain/kotlin/com/mohamedrejeb/richeditor/parser/html/CssEncoder.kt` (modified, +1/-1)
+```diff
+@@ -273,7 +273,7 @@ internal object CssEncoder {
+      */
+     internal fun parseCssTextSize(cssTextSize: String): TextUnit {
+         if (cssTextSize == "0") return TextUnit.Unspecified
+-        val sizeRegex = Regex("""([-]?[0-9]+(\.[0-9]+)?)\s*(px|pt|em|rem|%)""")
++        val sizeRegex = Regex("""([-]?[0-9]+(?:\.[0-9]+)?([eE][-+]?[0-9]+)?)\s*(px|pt|em|rem|%)""")
+         val sizeMatchResult = sizeRegex.find(cssTextSize)
+ 
+         if (sizeMatchResult != null && sizeMatchResult.groupValues.size == 4) {
+```
+
+**File**: `richeditor-compose/src/commonTest/kotlin/com/mohamedrejeb/richeditor/parser/html/CssEncoderTest.kt` (modified, +8/-0)
+```diff
+@@ -317,6 +317,14 @@ class CssEncoderTest {
+             .forEach { assertEquals(null, CssEncoder.parseCssTextShadow(it), it) }
+     }
+ 
++    @Test
++    fun sizesWithAnExponentAreReadAsWritten() {
++        assertEquals(0.0001f, CssEncoder.parseCssSize("1.0E-4px"))
++        assertEquals(0.0001f.sp, CssEncoder.parseCssTextSize("1.0E-4px"))
++        assertEquals(0.0001f.em, CssEncoder.parseCssTextSize("1e-4em"))
++        assertEquals(12.em, CssEncoder.parseCssTextSize("12em"))
++    }
++
      @Test
-     fun `newer version is rejected`() {
-         assertFailsWith<UnsupportedRichTextJsonVersionException> {
--            codecDecode("""{"v":2,"blocks":[]}""")
-+            codecDecode("""{"v":3,"blocks":[]}""")
+     fun aTextShadowIsKeptInSavedHtml() {
+         listOf(
+```
+
+---
+
+### Incident Patch 3: `97eb89b4` (2026-12-24)
+**Commit Message**: fix: text keeps its shadow when saved HTML is loaded
+
+A shadow color with spaces, as toHtml writes it, is read. Sizes with an exponent are read as written.
+
+**File**: `docs/html_import_export.md` (modified, +1/-1)
+```diff
+@@ -102,7 +102,7 @@ HTML saved by earlier versions of the library, which wrote empty paragraphs as b
+ - Nested lists are supported, up to 100 deep, and an `<li>` can hold [more than its first line](ordered_unordered_lists.md#more-than-one-block-in-an-item)
+ - Inline tags can be nested 100 deep. Past that, the text and images are kept, and further formatting, links, mentions and custom spans are dropped, so content from other people cannot overflow the stack
+ - Inline `style` attributes are read for these properties: `color`, `background` / `background-color`, `font-size`, `font-weight`, `font-style`, `letter-spacing`, `text-decoration`, `text-shadow`, `baseline-shift`, `text-align`, `direction`, `line-height`, `text-indent` and, on lists, `list-style-type`. `<style>` blocks and class selectors are not supported
+-- Colors are read as `rgb()` or `rgba()` with whole numbers, as hex with 3, 4, 6 or 8 digits, or as a name. Other forms, such as `hsl()`, give no color. A `text-shadow` is only read when its color has no spaces
++- Colors are read as `rgb()` or `rgba()` with whole numbers, as hex with 3, 4, 6 or 8 digits, or as a name. Other forms, such as `hsl()`, give no color. A `text-shadow` is read when it is a single one with a color
+ - A value that cannot be drawn is ignored, as if it was not there: a negative `line-height`, a relative one over 10, or an absolute one over 1000 sp, a negative `font-size` or one over 1000 sp (also when nested relative sizes multiply to it), a `letter-spacing` or `text-indent` over 1000 sp, a `text-shadow` over 1000 pixels, and a `baseline-shift` over 1000%. A very large image keeps its size in the document and is [drawn smaller](images.md#very-large-images). A character reference that is no Unicode character, such as `&#xFFFFFFF;`, becomes the replacement character `U+FFFD`
+ - Before 1.4, some of those values throw while loading, such as a negative `line-height` or a broken character reference, and a huge `font-size`, `line-height` or `baseline-shift` fails later in layout. There, catch exceptions around `setHtml`. The state keeps its old content when a load throws
+ - Each size is limited, but not the height of the whole document: thousands of letters at a large font size, or many tall images, still crash in layout. For HTML from other people, leave `Image`, `FontSize`, `BaselineShift` and `ParagraphStyle` out of `config.features` (experimental), and limit the length
+```
+
+**File**: `docs/upgrading_1_4.md` (modified, +5/-3)
+```diff
+@@ -311,10 +311,12 @@ text. In 1.3 it threw a `SerializationException`.
+   [Notes](html_import_export.md#notes).
+ - A `<mark>` with its own color now keeps it, and `toHtml` writes it as
+   `<mark data-color="#rrggbb" style="background-color: #rrggbb">`. In 1.3 it became yellow.
+-- In the CSS color of text and backgrounds, forms such as `rgb(187,247,208)`, `rgb(187 247 208 / 50%)` and
++- In CSS colors, forms such as `rgb(187,247,208)`, `rgb(187 247 208 / 50%)` and
+   `#bbf7d080` are read as written. In 1.3 the first two became another, dark color, and the last one lost its
+-  transparency. Forms that are not read, such as `hsl()`, give no color. In a `text-shadow` this holds for
+-  colors without spaces. One with a space in it is not read, as before.
++  transparency. Forms that are not read, such as `hsl()`, give no color.
++- A `text-shadow` with spaces in its color, such as `1px 1px 2px rgba(0, 0, 0, 0.5)`, is read. `toHtml` writes it like
++  that and 1.3 dropped it, so text now keeps its shadow when saved HTML is loaded. HTML copied from web pages can bring
++  shadows too.
+ 
+ ## Code blocks
+ 
+```
+
+**File**: `richeditor-compose/src/commonMain/kotlin/com/mohamedrejeb/richeditor/parser/html/CssEncoder.kt` (modified, +21/-3)
+```diff
+@@ -242,7 +242,7 @@ internal object CssEncoder {
+      */
+     internal fun parseCssSize(cssSize: String): Float? {
+         if (cssSize == "0") return 0f
+-        val sizeRegex = Regex("""([-]?[0-9]+(\.[0-9]+)?)\s*(px|pt|em|rem|%)""")
++        val sizeRegex = Regex("""([-]?[0-9]+(?:\.[0-9]+)?([eE][-+]?[0-9]+)?)\s*(px|pt|em|rem|%)""")
+         val sizeMatchResult = sizeRegex.find(cssSize)
+ 
+         if (sizeMatchResult != null && sizeMatchResult.groupValues.size == 4) {
+@@ -368,8 +368,7 @@ internal object CssEncoder {
+      * @return the parsed [Shadow] or `null` if the text shadow string could not be parsed.
+      */
+     internal fun parseCssTextShadow(cssTextShadow: String): Shadow? {
+-        val values = cssTextShadow.split(' ').filter { it.isNotBlank() }
+-        if (values.isEmpty()) return null
++        val values = cssTextShadow.splitAtSpacesOutsideParentheses()
+ 
+         return when (values.size) {
+             4 -> {
+@@ -409,6 +408,25 @@ internal object CssEncoder {
          }
      }
  
++    /** The parts of a CSS value. A color such as `rgba(0, 0, 0, 0.5)` is one part. */
++    private fun String.splitAtSpacesOutsideParentheses(): List<String> {
++        val parts = mutableListOf<String>()
++        var start = 0
++        var depth = 0
++        for (index in 0..length) {
++            val char = getOrNull(index)
++            when {
++                char == '(' -> depth++
++                char == ')' -> depth--
++                char == null || (depth <= 0 && char.isWhitespace()) -> {
++                    if (index > start) parts += substring(start, index)
++                    start = index + 1
++                }
++            }
++        }
++        return parts
++    }
++
+     /**
+      * Parses a CSS text align string and returns a [TextAlign] or `null` if the text align string could not be parsed.
+      *
 ```
 
-**File**: `richeditor-compose-json/src/commonTest/kotlin/com/mohamedrejeb/richeditor/json/RichTextJsonSchemaTest.kt` (modified, +2/-2)
+**File**: `richeditor-compose/src/commonTest/kotlin/com/mohamedrejeb/richeditor/parser/html/CssEncoderTest.kt` (modified, +37/-0)
 ```diff
-@@ -5,7 +5,7 @@ import kotlin.test.assertEquals
- 
- class RichTextJsonSchemaTest {
-     @Test
--    fun `current schema version is 1`() {
--        assertEquals(1, CURRENT_JSON_SCHEMA_VERSION)
-+    fun `current schema version is 2`() {
-+        assertEquals(2, CURRENT_JSON_SCHEMA_VERSION)
+@@ -3,12 +3,15 @@ package com.mohamedrejeb.richeditor.parser.html
+ import androidx.compose.ui.geometry.Offset
+ import androidx.compose.ui.graphics.Color
+ import androidx.compose.ui.graphics.Shadow
++import androidx.compose.ui.text.SpanStyle
++import androidx.compose.ui.text.TextRange
+ import androidx.compose.ui.text.font.FontStyle
+ import androidx.compose.ui.text.font.FontWeight
+ import androidx.compose.ui.text.style.*
+ import androidx.compose.ui.unit.TextUnit
+ import androidx.compose.ui.unit.em
+ import androidx.compose.ui.unit.sp
++import com.mohamedrejeb.richeditor.model.RichTextState
+ import kotlin.math.roundToInt
+ import kotlin.test.Test
+ import kotlin.test.assertEquals
+@@ -298,6 +301,40 @@ class CssEncoderTest {
+         )
      }
- }
+ 
++    @Test
++    fun testParseCssTextShadowWithSpacesInItsColor() {
++        val shadow = Shadow(color = Color(10, 20, 30, 127), offset = Offset(1f, -2f), blurRadius = 3f)
++
++        listOf(
++            "1px -2px 3px rgba(10, 20, 30, 0.5)",
++            "rgba(10, 20, 30, 0.5) 1px -2px 3px",
++            "rgba( 10 , 20 , 30 , 0.5 )  1px\n-2px 3px ",
++            "1px -2px 3px rgb(10 20 30 / 50%)",
++            "1px -2px 3px rgba(10,20,30,0.5)",
++        ).forEach { assertEquals(shadow, CssEncoder.parseCssTextShadow(it), it) }
++        assertEquals(shadow.copy(blurRadius = 0f), CssEncoder.parseCssTextShadow("1px -2px rgba(10, 20, 30, 0.5)"))
++        listOf("", " ", "1px 1px 2px rgba(10, 20", "rgba(10, 20, 30, 0.5)", "1px 1px 2px hsl(0, 100%, 50%)", ")) ((")
++            .forEach { assertEquals(null, CssEncoder.parseCssTextShadow(it), it) }
++    }
++
++    @Test
++    fun aTextShadowIsKeptInSavedHtml() {
++        listOf(
++            Shadow(Color.Black, Offset(1f, 1f), 2f),
++            Shadow(Color(255, 0, 0, 51), Offset(-1.5f, 0f), 0f),
++            Shadow(Color.Blue, Offset(0.0001f, 2f), 0.00001f),
++        ).forEach { shadow ->
++            val state = RichTextState().setHtml("<p>one two</p>")
++            state.addSpanStyle(SpanStyle(shadow = shadow), TextRange(0, 3))
++            val html = state.toHtml()
++            val loaded = RichTextState().setHtml(html)
++
++            assertEquals(html, loaded.toHtml())
++            assertEquals(shadow, loaded.getSpanStyle(TextRange(0, 3)).shadow)
++            assertEquals(null, loaded.getSpanStyle(TextRange(3, 7)).shadow)
++        }
++    }
++
+     @Test
+     fun testParseCssTextAlign() {
+         val textAlign = "left"
+```
+
+**File**: `skills/compose-rich-editor/references/upgrading.md` (modified, +1/-1)
+```diff
+@@ -51,7 +51,7 @@ When the project cannot move to the version that has an API, say so. Do not imit
+ - A library compiled against 1.3 that constructs or copies `RichTextBlock` or `RichTextBlockType.ListItem` must be compiled again.
+ - `toHtml` writes the size of a heading inside a list item as a style and its weight as `<b>`. The level is still not in the HTML, so store JSON when it has to stay a heading.
+ - A `<mark>` with its own color keeps it, and `toHtml` writes it as `<mark data-color="#rrggbb" style="background-color: #rrggbb">`. In 1.3 it became yellow, so a toolbar that compares the background with exactly `Color.Yellow` does not see such a mark.
+-- CSS colors such as `rgb(187,247,208)` and `rgb(187 247 208 / 50%)` load as written, not as another, dark color, and `#bbf7d080` keeps its transparency. `hsl()` and other forms that are not read give no color.
++- CSS colors such as `rgb(187,247,208)` and `rgb(187 247 208 / 50%)` load as written, not as another, dark color, and `#bbf7d080` keeps its transparency. `hsl()` and other forms that are not read give no color. A `text-shadow` with spaces in its color, as `toHtml` writes it, is read and no longer dropped.
+ - `removeCodeSpan`, `toggleCodeSpan` and `removeRichSpan` also remove inline code from bold or colored parts, and keep the link around it. `clearRichSpans` removes both.
+ - `insertHtml` and `insertMarkdown` add one undo step per call. Show a streamed answer with `RichTextViewer(markdown, isStreaming)`, or create the state that displays it with `historyLimit = 0`.
+ - `suggestions` of `TriggerSuggestions` can run several times per query. Start the loading outside it, and remove a `key(results)` around the call.
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #879** (2026-12-09): fix: sideways scrolling code blocks no longer crash at the start of a text or next to each other (@MohamedRejeb)
-- **PR #878** (2026-12-09): fix: a JSON document with a code block is written as schema version 2 (@MohamedRejeb)
-- **PR #877** (2026-12-09): feat: full control over how code blocks are drawn and coloured (@MohamedRejeb)
-- **PR #876** (2026-12-09): fix: an asterisk or tilde between spaces stays text in Markdown (@MohamedRejeb)
-- **PR #875** (2026-12-09): fix: code in indented or quoted fences is kept as written, and smaller code block fixes (@MohamedRejeb)
-- **PR #874** (2026-12-09): feat: code blocks can scroll sideways, and their API is settled before the release (@MohamedRejeb)
+- **PR #980** (2026-12-24): fix: text keeps its shadow when saved HTML is loaded (@MohamedRejeb)
+- **PR #979** (2026-12-24): fix: colors and inline code around a colored mark (@MohamedRejeb)
+- **PR #977** (2026-12-24): chore: post texts on GitHub only with Mohamed's own login (@MohamedRejeb)
+- **PR #976** (2026-12-24): chore: keep tool and session lines out of pull requests and comments (@MohamedRejeb)
+- **PR #975** (2026-12-24): build: remove the unused Dokka plugin from the version catalog (@MohamedRejeb)
+- **PR #974** (2026-12-24): Keep the rows of a wrapped code line together (@MohamedRejeb)
 
 ---
 
@@ -2028,37 +1592,31 @@ fix: a JSON document with a code block is written as schema version 2
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in CodeBlockRendering.kt
+## X. Empirical Invariant Guard in html_import_export.md
 
 **RULE**:
-When implementing operations in `richeditor-compose/src/commonMain/kotlin/com/mohamedrejeb/richeditor/model/CodeBlockRendering.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in MohamedRejeb/compose-rich-editor. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/html_import_export.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in MohamedRejeb/compose-rich-editor. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `2c9a6d18`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6214d379`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `richeditor-compose/src/commonMain/kotlin/com/mohamedrejeb/richeditor/model/CodeBlockRendering.kt`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/html_import_export.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-            // An empty piece still carries the start of the paragraph after it, here the block's
-            // own first line, and a layout rejects a placeholder that touches a second paragraph.
-            if (from < block.range.min) append(source.subSequence(from, block.range.min))
-        // An empty last line of a block that ends the text is part of its placeholder.
-        val endsInBlock = blocks.last().let { !it.range.collapsed && it.lastLineOffset == source.length }
-        if (!endsInBlock) append(source.subSequence(from, source.length))
+- Colors are read as `rgb()` or `rgba()` with whole numbers, as hex with 3, 4, 6 or 8 digits, or as a name. Other forms, such as `hsl()`, give no color. A `text-shadow` is read when it is a single one with a color
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```kotlin
 // Induced defect failure mode:
-            append(source.subSequence(from, block.range.min))
-        append(source.subSequence(from, source.length))
+- Colors are read as `rgb()` or `rgba()` with whole numbers, as hex with 3, 4, 6 or 8 digits, or as a name. Other forms, such as `hsl()`, give no color. A `text-shadow` is only read when its color has no spaces
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2c9a6d18` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6214d379` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

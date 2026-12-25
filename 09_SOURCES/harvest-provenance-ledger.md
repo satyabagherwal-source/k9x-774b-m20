@@ -21766,3 +21766,8 @@ Every entry in this ledger must capture:
 | `learn-github-veirt-weathr` | `https://github.com/Veirt/weathr` | `9c897b28` | Multi-dimensional audit evidence | 2026-12-25T02:33:49.372Z |
 | `learn-github-simonschubert-linuxcommandlibrary` | `https://github.com/SimonSchubert/LinuxCommandLibrary` | `e5978581` | Multi-dimensional audit evidence | 2026-12-25T02:33:53.920Z |
 | `learn-github-siderolabs-talos` | `https://github.com/siderolabs/talos` | `21e5bd2e` | Multi-dimensional audit evidence | 2026-12-25T02:33:56.890Z |
+| `learn-huggingface-autotrust-jev-35b-nvfp4` | `https://huggingface.co/autotrust/JEV-35B-NVFP4` | `hf-autotru` | Multi-dimensional audit evidence | 2026-12-25T02:47:30.166Z |
+| `learn-github-codewhale-hq-codewhale` | `https://github.com/codewhale-hq/Codewhale` | `7fc038f0` | Multi-dimensional audit evidence | 2026-12-25T02:47:33.030Z |
+| `learn-github-mohamedrejeb-compose-rich-editor` | `https://github.com/MohamedRejeb/compose-rich-editor` | `6214d379` | Multi-dimensional audit evidence | 2026-12-25T02:47:38.502Z |
+| `learn-github-moby-buildkit` | `https://github.com/moby/buildkit` | `7cbc3e44` | Multi-dimensional audit evidence | 2026-12-25T02:47:41.521Z |
+| `learn-github-rustcrypto-hashes` | `https://github.com/RustCrypto/hashes` | `94cb454a` | Multi-dimensional audit evidence | 2026-12-25T02:47:42.654Z |

@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-25T02:34:05.282Z",
-  "total_records": 4755,
+  "last_updated": "2026-12-25T02:47:52.393Z",
+  "total_records": 4757,
   "domains": {
     "A": {
       "total": 61,
@@ -1690,7 +1690,7 @@
       ]
     },
     "F": {
-      "total": 225,
+      "total": 227,
       "record_ids": [
         "DOM-F-C060CCE1",
         "DOM-F-83D565C2",
@@ -1916,7 +1916,9 @@
         "domain_intelligence-design-intelligence-meta-llama-llama-2-7b-chat-hf-core-invariants",
         "domain_intelligence-design-intelligence-hf-meta-llama-llama-2-7b-chat-hf-learnings-core-invariants",
         "domain_intelligence-design-intelligence-tencent-hy4-1-flash-core-invariants",
-        "domain_intelligence-design-intelligence-hf-tencent-hy4-1-flash-learnings-core-invariants"
+        "domain_intelligence-design-intelligence-hf-tencent-hy4-1-flash-learnings-core-invariants",
+        "domain_intelligence-design-intelligence-mohamedrejeb-compose-rich-editor-core-invariants",
+        "domain_intelligence-design-intelligence-mohamedrejeb-compose-rich-editor-learnings-core-invariants"
       ]
     },
     "G": {
@@ -15600,8 +15602,8 @@
       "title": "Architecture Intelligence: moby/buildkit Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-moby-buildkit-architecture-intelligence-moby-buildkit-core-invariants.md",
       "repository": "moby/buildkit",
-      "content_hash": "95406f2092228debddcfb63caafe42e414fa416283b1add802cd656b280c58b6",
-      "created_at": "2026-12-22T15:14:55.838Z"
+      "content_hash": "35f289c83f87110f0b1fb46bd20aab6b78dfbe3df5ea4e95efe941f4c04e7d04",
+      "created_at": "2026-12-25T02:47:42.491Z"
     },
     "DOM-D-F2B017DF": {
       "record_id": "DOM-D-F2B017DF",
@@ -18594,10 +18596,10 @@
       "record_id": "domain_intelligence-architecture-intelligence-codewhale-hq-codewhale-core-invariants",
       "domain_letter": "G",
       "title": "Architecture Intelligence: codewhale-hq/Codewhale Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hmbown-codewhale-architecture-intelligence-codewhale-hq-codewhale-core-invariant.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-codewhale-hq-codewhale-architecture-intelligence-codewhale-hq-codewhale-core-inv.md",
       "repository": "codewhale-hq/Codewhale",
-      "content_hash": "c6aba90dd412156205524890ccdb03501ee749ae0d9d95691363f52822f76ce5",
-      "created_at": "2026-12-23T19:42:50.157Z"
+      "content_hash": "c6f12282c0676d622c69fa8379959da91cb432e2c5399647c695d25c003ac4f9",
+      "created_at": "2026-12-25T02:47:34.039Z"
     },
     "domain_intelligence-architecture-intelligence-codewhale-hq-codewhale-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-codewhale-hq-codewhale-learnings-core-invariants",
@@ -18605,8 +18607,8 @@
       "title": "Architecture Intelligence: codewhale-hq-codewhale-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-codewhale-hq-codewhale-learnings-architecture-intelligence-codewhale-hq-codewhal.md",
       "repository": "codewhale-hq-codewhale-learnings",
-      "content_hash": "c434c2c9fa22a367aa77eed56023d58876e81455d1f2147ddef7315488a2cf62",
-      "created_at": "2026-12-22T17:11:14.375Z"
+      "content_hash": "a67f172f9b02229bb03cf19ccedba123e4587d84fbc24acf330dc8fa774132ca",
+      "created_at": "2026-12-25T02:47:48.978Z"
     },
     "domain_intelligence-research-knowledge-intelligence-bingsu-adetailer-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-bingsu-adetailer-core-invariants",
@@ -21492,8 +21494,8 @@
       "title": "Research & Knowledge Intelligence: autotrust/AutoTrust-Decider-Pro-35B-NVFP4 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-autotrust-jev-35b-nvfp4-research-knowledge-intelligence-autotrust-autotrust-d.md",
       "repository": "autotrust/AutoTrust-Decider-Pro-35B-NVFP4",
-      "content_hash": "6fc62372502326afab65ddc5a01e2dc7594dd93d3bbbce0a957683058986edbd",
-      "created_at": "2026-12-20T03:56:16.123Z"
+      "content_hash": "ef4e0524c1d97fe029a54d2f94eb7b73a6d684a0473d1131925690eecf8fdeec",
+      "created_at": "2026-12-25T02:47:30.656Z"
     },
     "domain_intelligence-architecture-intelligence-jetbrains-kotlinconf-app-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-jetbrains-kotlinconf-app-core-invariants",
@@ -21552,8 +21554,8 @@
       "title": "Research & Knowledge Intelligence: hf-autotrust-jev-35b-nvfp4-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-autotrust-jev-35b-nvfp4-learnings-research-knowledge-intelligence-hf-autotrus.md",
       "repository": "hf-autotrust-jev-35b-nvfp4-learnings",
-      "content_hash": "1d8488b0be10c7dcde9a5a21b2295a027271e9d609b0fe5dea00ff69e286901e",
-      "created_at": "2026-12-20T03:56:27.032Z"
+      "content_hash": "d7ba0be9e689d7c658e044ee9e6db59d72670e96eeca4c5f3f27462fbc06ead3",
+      "created_at": "2026-12-25T02:47:50.763Z"
     },
     "domain_intelligence-architecture-intelligence-jetbrains-kotlinconf-app-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-jetbrains-kotlinconf-app-learnings-core-invariants",
@@ -34319,8 +34321,8 @@
       "title": "Architecture Intelligence: RustCrypto/hashes Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-rustcrypto-hashes-architecture-intelligence-rustcrypto-hashes-core-invariants.md",
       "repository": "RustCrypto/hashes",
-      "content_hash": "4517f5b91d0efa00d80488118c8730f0c4480bfb20b941a09f965f3de0ef5f80",
-      "created_at": "2026-12-24T19:56:57.163Z"
+      "content_hash": "f3d116ae6390e00ecdb46eb78ba36a0a24119e1487a4705de1572f82dbf2f654",
+      "created_at": "2026-12-25T02:47:43.835Z"
     },
     "domain_intelligence-architecture-intelligence-rustcrypto-hashes-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-rustcrypto-hashes-learnings-core-invariants",
@@ -86379,6 +86381,24 @@
       "repository": "goharbor-harbor-learnings",
       "content_hash": "bd77ed0480e9f299285fe137f7f75618c36536638e1833080d00c852e4f9cd17",
       "created_at": "2026-12-25T01:20:43.662Z"
+    },
+    "domain_intelligence-design-intelligence-mohamedrejeb-compose-rich-editor-core-invariants": {
+      "record_id": "domain_intelligence-design-intelligence-mohamedrejeb-compose-rich-editor-core-invariants",
+      "domain_letter": "F",
+      "title": "Design Intelligence: MohamedRejeb/compose-rich-editor Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-mohamedrejeb-compose-rich-editor-design-intelligence-mohamedrejeb-compose-rich-e.md",
+      "repository": "MohamedRejeb/compose-rich-editor",
+      "content_hash": "8b0938866a416253e5a5c0fb15c154bc5c495fbcd919a8ea3db04f8a681cbbc3",
+      "created_at": "2026-12-25T02:47:39.468Z"
+    },
+    "domain_intelligence-design-intelligence-mohamedrejeb-compose-rich-editor-learnings-core-invariants": {
+      "record_id": "domain_intelligence-design-intelligence-mohamedrejeb-compose-rich-editor-learnings-core-invariants",
+      "domain_letter": "F",
+      "title": "Design Intelligence: mohamedrejeb-compose-rich-editor-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-mohamedrejeb-compose-rich-editor-learnings-design-intelligence-mohamedrejeb-comp.md",
+      "repository": "mohamedrejeb-compose-rich-editor-learnings",
+      "content_hash": "181919c7ebc89a33a2fd3473e8ed7caf4c3449da7f3c328b6d1576510d79c867",
+      "created_at": "2026-12-25T02:47:52.393Z"
     }
   }
 }

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-22T17:11:13.808Z",
+  "timestamp": "2026-12-25T02:47:48.299Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-codewhale-hq-codewhale-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [codewhale-hq-codewhale-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-22T17:11:13.808Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-25T02:47:48.299Z`  
 > **Learning ID**: `LEARN-EVO-codewhale-hq-codewhale-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), B (Product Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 75%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 56%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from codewhale-hq-codewhale-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/codewhale-hq-codewhale-learnings.md`  
 > **Source**: github ([https://github.com/codewhale-hq/Codewhale](https://github.com/codewhale-hq/Codewhale))  
-> **Source Version**: `a09cc877`  
+> **Source Version**: `7fc038f0`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-22T17:10:53.947Z  
+> **Timestamp**: 2026-12-25T02:47:30.894Z  
 > **Learning ID**: `learn-github-codewhale-hq-codewhale`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,17 +45,17 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/codewhale-hq-codewhale-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/codewhale-hq/Codewhale](https://github.com/codewhale-hq/Codewhale))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-22T17:10:53.942Z  
+> **Harvest Timestamp**: 2026-12-25T02:47:30.885Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
 
 ## 1. Context & Architectural Overview
 - **Repository / Resource**: `codewhale-hq/Codewhale`
-- **Description**: Open-source Rust coding agent for terminal, web, and desktop. Any model, multi-agent fleets, MCP & plugins, OS sandboxing, and session receipts.
+- **Description**: Open-source agent for terminal, web, and desktop. Contributions always welcome!
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 41310 stars
+- **Stars / Engagement**: 41319 stars
 
 ---
 
@@ -1902,11 +1902,11 @@ mod tests {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #7886** (2026-12-21): **Runtime API returns 500 on session save when source costs sum one ULP above the stored total**
-  *Symptoms*: ## What happened  After a turn completed, `PUT /v1/sessions` returned HTTP 500 with this message.  ```text Failed to reconcile thread source accounting: session cost has no exact legacy/source decomposition ```  The reply was present in the runtime thread, but the saved session still ended at the previous turn. I reproduced this directly against the local Runtime API with an isolated profile, without a desktop client or a model request.  ## Reproduction  1. Resume a saved session with multiple settled primary usage sources. The session total was accumulated as the turns completed. 2. Save the resumed thread with `PUT /v1/sessions` and its `thread_id`. 3. When summing the same contributions in fingerprint order produces a slightly higher CNY subtotal, the save can fail before publication. In my isolated replay, changing only the traversal order gave HTTP 200. Raising the test total by one representable step also gave HTTP 200.  This minimal Rust example reproduces the failing comparison using synthetic values.  ```rust let total = (0.1_f64 + 0.4) + 1.8; let old = (0.1_f64 + 1.8) + 0.4; assert_eq!(old, total.next_up()); assert!(total + f64::EPSILON < old); ```  The gap is 4.44e-16. At this magnitude, adding the fixed absolute epsilon to the smaller value still leaves it below the larger one.  ## Expected behavior  A rounding difference from reordering the same nonnegative costs should allow the save to complete. Real deficits, invalid amounts and inconsistent coverage counters 
+- **Issue #7930** (2026-12-23): **Agent View keeps the default blue selection after a theme is imported**
+  *Symptoms*: After importing a theme, most of the terminal switches to the new colors, but Agent View keeps some of the default navy ones. The selected row is the most visible: it stays blue on a warm theme.  **Version:** 0.10.6 (`a09cc877ef35`), official Linux x64 build, 256-color terminal with truecolor on.  **Steps** 1. Save a warm Base16 scheme, for example `base00: "#1f1a24"`, `base02: "#3a3244"`, `base0D: "#e39a6b"`. 2. Run `/theme import <file>`. Codewhale imports it and switches to it. 3. Press `F6`.  **What happened** - The selected row is painted `#1A2C63`. The imported theme file has `selection_bg: "#3a3244"` and `elevated_bg: "#332e36"`. - The divider between the list and the conversation is also still blue. - The panel background, title and key hints do use the imported theme.  **Cause** `render_row` in `crates/tui/src/tui/agent_view/render.rs` is passed the active `theme` but styles the selected row with the constants `palette::SURFACE_ELEVATED` and `palette::TEXT_PRIMARY`. The divider uses `palette::BORDER_COLOR`. Other rows and labels in the same file use `palette::TEXT_MUTED` and `palette::TEXT_PRIMARY`.  **Done when** - Every color in Agent View comes from the active theme. - A test renders Agent View with an imported theme and fails if a default palette color appears. - Other views that still read the `palette::` constants directly are checked the same way.  --- _Generated by [Claude Code](https://claude.ai/code)_
 
-- **Issue #7755** (2026-12-10): **bug(tui): resumed sessions drop saved tool cards except plan and data**
-  *Symptoms*: ## Summary  Resuming a tool-heavy session drops most saved tool cards. The replay projection rebuilds only `update_plan` and `show_data`, so read, shell, write/edit/patch, review, MCP, image and search work disappears from the resumed transcript.  ## Evidence  - `crates/tui/src/tui/history.rs:955-989` handles only those two tool families. - PR #7745 restores the other tool cards, marks unpaired calls stopped, preserves saved failures, and restores workspace-relative labels and locale. - The PR reports 139 focused history tests passing, but no live `/resume` PTY acceptance has run.  ## Acceptance  - Merge #7745 after review. - Resume a saved 0.10.5 session containing every supported tool family. - Verify completed, failed and interrupted/unpaired calls render honestly and keep their output readable. - Verify path labels and locale remain stable after resume. 
+- **Issue #7919** (2026-12-23): **Copies of the same helper disagree: wrong MiMo key message, unclear lock error on Windows, overlong Fleet status**
+  *Symptoms*: ## What happens now - Xiaomi MiMo users on pay-as-you-go who have set only a token-plan key get a provider rejection instead of "key missing". - On Windows, opening a Chat session that another process owns shows a raw system error. - Inspecting a finished Fleet worker on the command line can print up to 4,000 characters in one status line.  ## Where (line numbers are approximate, from the 0.10.6 candidate) `crates/runtime/src/config.rs`: `xiaomi_mimo_env_api_key_for_runtime` (6557, 9314), `active_provider_env_api_key_source` (11955). `runtime/src/config/credential_resolve.rs`: `resolve_credential_source` (186). `engine/src/provider_readiness.rs`: `explicit_provider_credential_present` (470). `app-server/src/runtime_chat_relay.rs`: `RelayScopeLock` (1850). `engine/src/fleet/control.rs`: `event_label` (94). `app-server/src/runtime_api.rs`: `fleet_event_label` (7545).  ## Suggested change One commit each: 1. Use one MiMo rule that knows the billing mode, for the lookup and for every "is a key set?" check. Keep the variable name in messages. 2. Use `codewhale_util::lock` and `is_contention` in the relay. 3. Shorten the summary to 160 characters in `event_label` and delete the API copies.  ## What must not change Other providers' key lookup. Old and new versions still exclude each other through the lock. Safe file-open flags stay. API label text stays the same. The full Fleet answer stays in the event.  ## Done when The runtime has a twin of `xiaomi_mimo_pay_as_you_go_mode_never_f
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1923,546 +1923,1342 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b6eba4a1` (2026-12-22)
-**Commit Message**: fix(security): tighten command review, path rules and session access
+### Incident Patch 1: `ab41f291` (2026-12-24)
+**Commit Message**: fix(tui): keep live thinking excerpts and cell revisions current
 
-Auto-Review runs a command without a reviewer only when it recognizes the
-whole argument list. Command and file rules follow the program and file a
-call reaches. Git reads start no programs named by the repository. Sessions
-with limited access cannot hand work to a conversation that has more. Logs,
-exports and crash reports hide credentials.
+Follow-up to #7947 by @NieZhuZhu. The live transcript overlay drops
+thinking checkpoints that do not fit the content it holds, and a
+streaming append bumps the revision of the entry it changed.
 
-Also fixes composer selection, mixed line endings in patches, the prompt
-cache after steps with many tool calls, and several smaller reports.
+Finishing a thinking block still redraws once: it adds the tail without
+a redraw of its own.
 
-Credits for each report are in CHANGELOG.md and docs/CONTRIBUTORS.md.
+Checks on the wave head: clippy clean; workspace nextest 22352 passed,
+34 skipped.
 
-Co-authored-by: 7jrxt42BxFZo4iAnN4CX <[REDACTED_EMAIL]>
-Co-authored-by: Android-Login-Analysis <[REDACTED_EMAIL]>
-Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
+Co-Authored-By: Claude Sonnet 5.6 <[REDACTED_EMAIL]>
 
-**File**: `Cargo.lock` (modified, +3/-0)
+**File**: `changes/tui-highlight-and-transcript-perf.md` (added, +7/-0)
 ```diff
-@@ -1376,11 +1376,13 @@ name = "codewhale-execpolicy"
- version = "0.10.6"
- dependencies = [
-  "anyhow",
-+ "codewhale-paths",
-  "codewhale-protocol",
-  "regex",
-  "serde",
-  "serde_json",
-  "shlex 2.0.1",
-+ "tempfile",
-  "toml 1.2.1+spec-1.1.0",
- ]
+@@ -0,0 +1,7 @@
++---
++section: Changed
++issues: #7908
++prs: #7947
++credit: @NieZhuZhu
++---
++Long terminal transcripts and live overlays now scroll and stream more smoothly by caching syntax-highlighted code blocks across width changes, invalidating only changed active cells, and rebuilding flattened transcript lines incrementally.
+```
+
+**File**: `crates/tui/src/tui/active_cell.rs` (modified, +4/-3)
+```diff
+@@ -34,9 +34,10 @@
+ //! ## Revision counter
+ //!
+ //! Cells inside the active group mutate without changing pointer identity, so
+-//! the transcript cache cannot rely on enum-equality for invalidation. We
+-//! expose `revision()` and `bump_revision()`; the renderer combines this with
+-//! `App.history_version` when computing per-cell revisions for the cache.
++//! the transcript cache cannot rely on enum-equality for invalidation. Each
++//! entry carries its own revision (`entry_revision()` / `bump_entry_revision()`)
++//! so mutating one entry leaves sibling entries cached, while `revision()` and
++//! `bump_revision()` track overall active-cell mutations.
  
-@@ -2041,6 +2043,7 @@ dependencies = [
-  "codewhale-models",
-  "codewhale-paths",
-  "codewhale-protocol",
-+ "codewhale-sanitize",
-  "codewhale-telemetry",
-  "futures-util",
-  "gix",
-```
-
-**File**: `changes/ask-rules-every-spelling.md` (added, +5/-0)
-```diff
-@@ -0,0 +1,5 @@
-+---
-+section: Security
-+credit: @Android-Login-Analysis
-+---
-+A command `ask` rule in `permissions.toml` now prompts for every spelling of that command, including a full path, quoting, a wrapper or a chained command, as `deny` rules already did.
-```
-
-**File**: `changes/auto-review-known-arguments.md` (added, +5/-0)
-```diff
-@@ -0,0 +1,5 @@
-+---
-+section: Security
-+credit: @manus-pi, @zachary-satterly
-+---
-+Auto-Review now runs a shell command without review only when it recognizes the whole argument list. Options that run other programs, package installers such as `npm install` and `pip install`, `cmake`, `ninja`, programs named by path, commands that change shell variables or settings, and options it does not know go to the reviewer. Ordinary reads, tests, builds and simple workspace writes still run on their own.
-```
-
-**File**: `changes/auto-review-target-directory.md` (added, +5/-0)
-```diff
-@@ -0,0 +1,5 @@
-+---
-+section: Security
-+credit: @yjhannis
-+---
-+Auto-Review reads the target directory of `cp`, `mv`, `ln` and `install` in every spelling the tools accept, so copies into protected folders or outside the workspace are held.
-```
-
-**File**: `changes/automation-due-trigger-retry-pause.md` (added, +4/-0)
-```diff
-@@ -0,0 +1,4 @@
-+---
-+section: Fixed
-+---
-+When a delayed task is due but cannot start yet, Codewhale now pauses for a second before trying again instead of retrying nonstop and using a full CPU core.
-```
-
-**File**: `changes/deny-rules-run-time-subcommand.md` (added, +4/-0)
-```diff
-@@ -0,0 +1,4 @@
-+---
-+section: Security
-+---
-+A `deny` or `ask` command rule such as `git push` now holds when the subcommand is a variable, substitution or glob that is only known when the command runs. Commands with run-time arguments elsewhere, such as `git log $FLAGS`, still run.
-```
-
-**File**: `changes/fix-composer-collapsed-selection.md` (added, +4/-0)
-```diff
-@@ -0,0 +1,4 @@
-+---
-+section: Fixed
-+---
-+Text you type or paste after pressing Shift with an arrow, Home or End key that selected nothing no longer disappears on the next keystroke.
-```
-
-**File**: `changes/fix-config-edit-editor-arguments.md` (added, +4/-0)
-```diff
-@@ -0,0 +1,4 @@
-+---
-+section: Fixed
-+---
-+`codewhale config edit` now accepts an editor with arguments on macOS and Linux, such as `EDITOR="code --wait"`. It ignores a blank `VISUAL` and says so when the setting names no editor to run.
-```
-
----
-
-### Incident Patch 2: `c626c661` (2026-12-22)
-**Commit Message**: fix(trust): apply folder trust to Fleet selection everywhere and say so
-
-The merged fix gated a folder's Fleet at three launch sites. Sub-agents,
-app-server and the manager resolved it through load_effective_roster without
-that check. The decision now lives in resolve_selected_fleet, so every caller
-gets the same answer, and --no-project-config is honoured there too. The
-personal selection still applies in every folder.
-
-A skipped .env or Fleet was silent. Startup, exec and serve now name what was
-ignored and how to trust the folder. Choosing a Fleet for an untrusted folder
-is refused with the reason instead of saving a choice that would not apply.
-
-The .env loader moves from lib.rs to workspace_dotenv.rs unchanged apart from
-reading and applying being separate steps, which keeps lib.rs under budget.
-Tests that select a folder Fleet now trust the folder first.
-
-Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
-
-**File**: `changes/fix-folder-trust-env-and-fleet.md` (added, +5/-0)
-```diff
-@@ -0,0 +1,5 @@
-+---
-+section: Security
-+credit: @Zechariah-0703
-+---
-+**Trust a folder before its keys and Fleet apply.** Codewhale now uses the API keys in a folder's `.env`, and the Fleet that folder selects, only when you trust the folder. This also covers sub-agents. If something was ignored, Codewhale says what and how to trust the folder: run `/trust on --save` there, then start Codewhale again. Your own keys and Fleet choice work everywhere, as before.
-```
-
-**File**: `crates/engine/src/fleet/identity.rs` (modified, +2/-0)
-```diff
-@@ -591,6 +591,7 @@ model = "qwen/qwen3.7-plus"
-         )
-         .unwrap();
-         save_fleet(&fleet, FleetScope::Workspace, workspace.path()).unwrap();
-+        crate::test_support::trust_workspace(workspace.path());
-         set_selected(&fleet.name, FleetScope::Workspace, workspace.path()).unwrap();
-         let roster = load_effective_roster(&Default::default(), workspace.path(), None);
-         assert!(
-@@ -886,6 +887,7 @@ model = "qwen/qwen3.7-plus"
-         let workspace = tempfile::TempDir::new().expect("workspace");
-         let fleets = workspace.path().join(".codewhale/fleets");
-         std::fs::create_dir_all(&fleets).unwrap();
-+        crate::test_support::trust_workspace(workspace.path());
-         std::fs::write(fleets.join("selected"), "Broken\n").unwrap();
-         std::fs::write(
-             fleets.join("broken.toml"),
-```
-
-**File**: `crates/engine/src/fleet/manager.rs` (modified, +5/-5)
-```diff
-@@ -3753,7 +3753,6 @@ mod tests {
-         provider: Option<&str>,
-     ) {
-         use crate::fleet::store::{FleetFile, FleetMember, FleetScope, save_fleet, set_selected};
--
-         let mut fleet = FleetFile::new("Manager Test Fleet".to_string(), None).unwrap();
-         fleet.members = members
-             .iter()
-@@ -3770,6 +3769,7 @@ mod tests {
-             })
-             .collect();
-         save_fleet(&fleet, FleetScope::Workspace, workspace).unwrap();
-+        crate::test_support::trust_workspace(workspace);
-         set_selected(&fleet.name, FleetScope::Workspace, workspace).unwrap();
-     }
+ use std::sync::atomic::{AtomicU64, Ordering};
  
-@@ -6937,6 +6937,7 @@ esac
-         let tmp = TempDir::new().unwrap();
-         let fleets = tmp.path().join(".codewhale/fleets");
-         std::fs::create_dir_all(&fleets).unwrap();
-+        crate::test_support::trust_workspace(tmp.path());
-         std::fs::write(fleets.join("selected"), "Broken\n").unwrap();
-         std::fs::write(
-             fleets.join("broken.toml"),
-@@ -6958,11 +6959,10 @@ esac
-             )
-             .expect_err("a broken explicit Fleet must block dispatch");
- 
-+        let message = format!("{error:#}");
-         assert!(
--            error
--                .to_string()
--                .contains("Selected folder Fleet `Broken` is invalid or unreadable"),
--            "{error:#}"
-+            message.contains("Selected folder Fleet `Broken` is invalid or unreadable"),
-+            "{message}"
-         );
-         assert!(manager.rebuild_state().unwrap().runs.is_empty());
-     }
 ```
 
-**File**: `crates/engine/src/fleet/members.rs` (modified, +3/-0)
+**File**: `crates/tui/src/tui/app.rs` (modified, +5/-4)
 ```diff
-@@ -700,6 +700,7 @@ mod tests {
-         let model = "shared-wire-model";
-         let fleet = fleet_with(Some(("TeamA", model)), &[]);
-         save_fleet(&fleet, FleetScope::Workspace, &workspace).unwrap();
-+        crate::test_support::trust_workspace(&workspace);
-         set_selected(&fleet.name, FleetScope::Workspace, &workspace).unwrap();
-         assert!(matches!(
-             add_fleet_model(&workspace, "teama", model, &[]).unwrap(),
-@@ -729,6 +730,7 @@ mod tests {
-         let (_temp, _home, workspace) = isolated_workspace();
-         let fleet = fleet_with(Some(("meta", "muse-spark-1.3")), &[]);
-         save_fleet(&fleet, FleetScope::Workspace, &workspace).unwrap();
-+        crate::test_support::trust_workspace(&workspace);
-         set_selected(&fleet.name, FleetScope::Workspace, &workspace).unwrap();
-         assert!(matches!(
-             add_fleet_model(&workspace, "MUSE", "muse-spark-1.3", &[]).unwrap(),
-@@ -885,6 +887,7 @@ mod tests {
-         let lower = "preview-fixture";
-         let fleet = fleet_with(Some(("openrouter", upper)), &[]);
-         save_fleet(&fleet, FleetScope::Workspace, &workspace).unwrap();
-+        crate::test_support::trust_workspace(&workspace);
-         set_selected(&fleet.name, FleetScope::Workspace, &workspace).unwrap();
-         assert!(matches!(
-             add_fleet_model(&workspace, "openrouter", lower, &[]).unwrap(),
+@@ -6464,10 +6464,11 @@ impl App {
+ 
+     /// Bump the active-cell revision counter and request a redraw.
+     ///
+-    /// Use this whenever an entry inside `active_cell` is mutated. The
+-    /// transcript cache combines this counter with `history_version` to
+-    /// produce a per-cell revision so the synthetic active-cell row can be
+-    /// re-rendered without invalidating committed history cells.
++    /// Use this whenever an entry inside `active_cell` is mutated or structural
++    /// active-cell state changes. Each active entry carries its own revision
++    /// counter for transcript-cache invalidation, while `active_cell_revision`
++    /// invalidates the tool-run collapse projection without disturbing
++    /// committed history rows.
+     pub fn bump_active_cell_revision(&mut self) {
+         self.active_cell_revision = self.active_cell_revision.wrapping_add(1);
+         if let Some(active) = self.active_cell.as_mut() {
 ```
 
-**File**: `crates/engine/src/fleet/store.rs` (modified, +53/-3)
+**File**: `crates/tui/src/tui/live_transcript.rs` (modified, +25/-2)
 ```diff
-@@ -279,6 +279,10 @@ pub enum FleetStoreError {
-     Parse { path: String, message: String },
-     #[error("a fleet named `{name}` already exists at {path}; rename it or choose another name")]
-     NameTaken { name: String, path: String },
-+    #[error(
-+        "this folder cannot choose a Fleet because it is not trusted, or --no-project-config is on; run /trust on --save first, or select the Fleet for yourself"
-+    )]
-+    FolderNotTrusted,
- }
+@@ -17,7 +17,7 @@
+ //! Cache strategy: the overlay holds its own `TranscriptCache` keyed by
+ //! `(CellId, width, revision)`. Revisions come from the same per-cell
+ //! counters the main transcript already maintains (`App.history_revisions`
+-//! and `App.active_cell_revision`). Resize invalidates the cells whose width
++//! and per-entry active-cell revisions). Resize invalidates the cells whose width
+ //! key just changed; revision bumps invalidate only the cells that mutated;
+ //! cells that didn't change reuse their existing wrap.
  
- impl FleetStoreError {
-@@ -305,6 +309,9 @@ impl FleetStoreError {
-             Self::NameTaken { name, path } => tr(locale, MessageId::FleetStoreErrorNameTaken)
-                 .replace("{name}", name)
-                 .replace("{path}", path),
-+            Self::FolderNotTrusted => {
-+                tr(locale, MessageId::FleetStoreErrorFolderNotTrusted).into_owned()
-+            }
+@@ -218,7 +218,30 @@ impl LiveTranscriptOverlay {
+             self.snapshots.truncate(slot);
+             changed = true;
          }
-     }
+-        let options = app.transcript_render_options();
++        let mut options = app.transcript_render_options();
++        let checkpoints_valid = |cp: crate::tui::thinking_checkpoint::Checkpoints| {
++            cp == Default::default()
++                || self.snapshots.iter().any(|snap| {
++                    matches!(
++                        &snap.cell,
++                        HistoryCell::Thinking {
++                            content,
++                            streaming: true,
++                            ..
++                        } if content.get(cp.tail..).is_some()
++                            && cp.excerpts.iter().all(|slot| {
++                                slot.is_none_or(|(start, end)| content.get(start..end).is_some())
++                            })
++                    )
++                })
++        };
++        if !checkpoints_valid(options.thinking_checkpoints) {
++            options.thinking_checkpoints = if checkpoints_valid(self.options.thinking_checkpoints) {
++                self.options.thinking_checkpoints
++            } else {
++                Default::default()
++            };
++        }
+         self.options.thinking_checkpoints = options.thinking_checkpoints;
+         if self.options != options {
+             self.options = options;
+```
+
+**File**: `crates/tui/src/tui/streaming_thinking.rs` (modified, +24/-15)
+```diff
+@@ -41,16 +41,13 @@ const THINKING_REVISION_THROTTLE: Duration = Duration::from_millis(100);
+ /// [`render_owed_revision`] on a later display beat, or into the forced
+ /// finalize bump, so no content is ever lost — only redundant intermediate
+ /// re-wraps are dropped.
+-fn bump_thinking_revision_throttled(app: &mut App, now: Instant) -> bool {
++fn bump_thinking_revision_throttled(app: &mut App, entry_idx: usize, now: Instant) -> bool {
+     let due = app
+         .thinking_revision_last_bump_at
+         .is_none_or(|last| now.saturating_duration_since(last) >= THINKING_REVISION_THROTTLE);
+     if due {
+         app.thinking_revision_last_bump_at = Some(now);
+-        if let (Some(entry_idx), Some(active)) = (
+-            app.streaming_thinking_active_entry,
+-            app.active_cell.as_mut(),
+-        ) {
++        if let Some(active) = app.active_cell.as_mut() {
+             active.bump_entry_revision(entry_idx);
+         }
+         app.bump_active_cell_revision();
+@@ -60,10 +57,11 @@ fn bump_thinking_revision_throttled(app: &mut App, now: Instant) -> bool {
  }
-@@ -995,16 +1002,34 @@ pub fn delete_fleet(
- /// The active selection: workspace selection wins, then the personal
- /// user-global default. Each file is scope-explicit; a workspace selection
- /// can never hide the personal Fleet — the personal default is only overridden
--/// for this folder, visibly.
-+/// for this folder, visibly. A folder that is not trusted, or a session started
-+/// with `--no-project-config`, uses only the personal selection.
- pub fn resolve_selected_fleet(workspace: &Path) -> Result<Option<SelectedFleet>, FleetStoreError> {
--    resolve_selected_fleet_with_workspace(workspace, true)
-+    resolve_selected_fleet_with_workspace(workspace, workspace_selection_allowed(workspace))
+ 
+ pub(super) fn render_owed_revision(app: &mut App, now: Instant) -> bool {
+-    if app.streaming_thinking_active_entry.is_none() {
++    let Some(entry_idx) = app.streaming_thinking_active_entry else {
+         app.thinking_revision_owed = false;
+-    }
+-    app.thinking_revision_owed && bump_thinking_revision_throttled(app, now)
++        return false;
++    };
++    app.thinking_revision_owed && bump_thinking_revision_throttled(app, entry_idx, now)
+ }
+ 
+ /// Ensure an in-flight Thinking entry exists in `active_cell` and return its
+@@ -150,12 +148,26 @@ pub(super) fn append(app: &mut App, entry_idx: usize, text: &str) {
+ /// `append` with an injectable clock so the debounce can be tested
+ /// deterministically.
+ pub(super) fn append_at(app: &mut App, entry_idx: usize, text: &str, now: Instant) {
+-    if text.is_empty() {
++    if !push_content(app, entry_idx, text, now) {
+         return;
+     }
++    if app.streaming_thinking_active_entry == Some(entry_idx) {
++        bump_thinking_revision_throttled(app, entry_idx, now);
++    } else {
++        if let Some(active) = app.active_cell.as_mut() {
++            active.bump_entry_revision(entry_idx);
++        }
++        app.bump_active_cell_revision();
++    }
 +}
 +
-+fn workspace_selection_allowed(workspace: &Path) -> bool {
-+    super::roster::project_agent_profiles_enabled()
-+        && codewhale_runtime::config::is_workspace_trusted(workspace)
-+}
++fn push_content(app: &mut App, entry_idx: usize, text: &str, now: Instant) -> bool {
++    if text.is_empty() {
++        return false;
++    }
+     let following = app.viewport.transcript_scroll.is_at_tail();
+     let animate = following && !app.effective_low_motion_for_status();
+-    let mutated = if let Some(active) = app.active_cell.as_mut()
++    if let Some(active) = app.active_cell.as_mut()
+         && let Some(HistoryCell::Thinking { content, .. }) = active.entry_mut_unbumped(entry_idx)
+     {
+         let start = content.len();
+@@ -187,9 +199,6 @@ pub(super) fn append_at(app: &mut App, entry_idx: usize, text: &str, now: Instan
+         true
+     } else {
+         false
+-    };
+-    if mutated {
+-        bump_thinking_revision_throttled(app, now);
+     }
+ }
+ 
+@@ -456,8 +465,8 @@ pub(super) fn finalize_active_entry(app: &mut App, duration: Option<f32>, remain
+     let Some(entry_idx) = app.streaming_thinking_active_entry.take() else {
+         return false;
+     };
+-    if !remaining.is_empty() && !app.translation_enabled {
+-        append(app, entry_idx, remaining);
++    if !app.translation_enabled {
++        push_content(app, entry_idx, remaining, Instant::now());
+     }
+     if let Some(active) = app.active_cell.as_mut()
+         && let Some(HistoryCell::Thinking {
+```
+
+**File**: `crates/tui/src/tui/widgets/mod.rs` (modified, +3/-4)
+```diff
+@@ -307,10 +307,9 @@ impl ChatWidget {
+         // The active in-flight cell (if any) is appended as the last cell so
+         // its mutations show up at the live tail. Each entry inside the
+         // active cell becomes a virtual cell at index `history.len() + i`,
+-        // matching `App::cell_at_virtual_index`. Active-cell entries share
+-        // the same `active_cell_revision` salt so any mutation in the active
+-        // cell forces only those rows to re-render — committed history rows
+-        // are unaffected.
++        // matching `App::cell_at_virtual_index`. Each active-cell entry keeps
++        // its own revision counter so mutating one entry re-renders only that
++        // row while sibling active entries and committed history stay cached.
+         app.resync_history_revisions();
+         app.viewport.transcript_cache.set_streaming_source_receipt(
+             app.streaming_source_receipt.map(|receipt| {
+```
+
+**File**: `crates/tui/src/tui/widgets/perf_cache_tests.rs` (modified, +57/-0)
+```diff
+@@ -140,3 +140,60 @@ fn live_motion_tick_only_bumps_active_entries_with_live_motion() {
+     assert_eq!(active.entry_revision(done_idx), Some(done_rev));
+     assert_ne!(active.entry_revision(live_idx), Some(live_rev));
+ }
 +
-+/// The Fleet this folder selects but an untrusted session does not use.
-+#[must_use]
-+pub fn ignored_workspace_selection(workspace: &Path) -> Option<String> {
-+    let dir = workspace_fleets_dir(workspace);
-+    if workspace_selection_allowed(workspace)
-+        || personal_fleets_dir().is_ok_and(|personal| personal == dir)
-+    {
-+        return None;
-+    }
-+    read_selection(&dir)
- }
- 
- /// Resolve the active Fleet selection, ignoring workspace-local
- /// `.codewhale/fleets/selected` when `allow_workspace_selection` is `false`
- /// (untrusted workspace or `--no-project-config`). Personal user-global
- /// selection still applies.
--pub fn resolve_selected_fleet_with_workspace(
-+fn resolve_selected_fleet_with_workspace(
-     workspace: &Path,
-     allow_workspace_selection: bool,
- ) -> Result<Option<SelectedFleet>, FleetStoreError> {
-@@ -1101,6 +1126,9 @@ pub fn set_selected(
-     scope: FleetScope,
-     workspace: &Path,
- ) -> Result<PathBuf, FleetStoreError> {
-+    if scope == FleetScope::Workspace && !workspace_selection_allowed(workspace) {
-+        return Err(FleetStoreError::FolderNotTrusted);
-+    }
-     let (root, dir) = ensure_fleets_dir(scope, workspace)?;
-     let name = name.trim();
-     let exists_in_scope = |target: FleetScope| {
-@@ -1352,6 +1380,7 @@ mod tests {
-         .unwrap();
-         let fleet = sample_fleet();
-         assert!(save_fleet(&fleet, FleetScope::Workspace, linked.path()).is_err());
-+        crate::test_support::trust_workspace(linked.path());
-         assert!(set_selected("DeepSeek Flash", FleetScope::Workspace, linked.path()).is_err());
-         assert!(delete_fleet("DeepSeek Flash", FleetScope::Workspace, linked.path()).is_err());
-         assert_eq!(std::fs::read_dir(outside.path()).unwrap().count(), 0);
-@@ -1909,6 +1938,26 @@ role = "scout"
- 
-         // Workspace selection overrides for this folder only.
-         save_fleet(&fleet, FleetScope::Workspace, ws.path()).unwrap();
-+        assert!(matches!(
-+            set_selected("DeepSeek Flash", FleetScope::Workspace, ws.path()),
-+            Err(FleetStoreError::FolderNotTrusted)
-+        ));
-+        std::fs::write(
-+            workspace_fleets_dir(ws.path()).join(SELECTED_FILE),
-+            "DeepSeek Flash\n",
-+        )
-+        .unwrap();
-+        assert_eq!(
-+            selected_fleet(ws.path()).map(|selected| selected.scope),
-+            Some(FleetScope::Personal),
-+            "an untrusted folder's selection is not used"
-+        );
-+        assert_eq!(
-+            ignored_workspace_selection(ws.path()).as_deref(),
-+            Some("DeepSeek Flash")
-+        );
-+        crate::test_support::trust_workspace(ws.path());
-+        assert_eq!(ignored_workspace_selection(ws.path()), None);
-         set_selected("DeepSeek Flash", FleetScope::Workspace, ws.path()).unwrap();
-         let sel = selected_fleet(ws.path()).expect("selected");
-         assert_eq!(sel.scope, FleetScope::Workspace);
-@@ -1927,6 +1976,7 @@ role = "scout"
-         let dir = workspace_fleets_dir(ws.path());
-         std::fs::create_dir_all(&dir).unwrap();
-         std::fs::write(dir.join(SELECTED_FILE), "Missing Fleet\n").unwrap();
-+        crate::test_support::trust_workspace(ws.path());
- 
-         let erro
-```
-
-**File**: `crates/engine/src/tools/subagent/tests/roster_routes.rs` (modified, +5/-0)
-```diff
-@@ -498,6 +498,7 @@ async fn selected_fleet_capability_and_broken_selection_refuse_actual_start() {
-         "id":"visual-review", "role":"reviewer", "provider":"deepseek", "model":"deepseek-v4-flash", "requires":["vision"]
-     })).unwrap());
-     let path = save_fleet(&fleet, FleetScope::Workspace, root.path()).unwrap();
-+    crate::test_support::trust_workspace(root.path());
-     set_selected(&fleet.name, FleetScope::Workspace, root.path()).unwrap();
-     let manager = new_shared_subagent_manager(root.path().to_path_buf(), 1);
-     let context =
-@@ -552,6 +553,7 @@ async fn selected_models_reach_exact_provider_and_off_list_refuses_before_admiss
-         "id":"review-choice", "role":"reviewer", "provider":"openrouter", "model":"qwen/qwen3.7-plus"
-     })).unwrap());
-     save_fleet(&fleet, FleetScope::Workspace, root.path()).unwrap();
-+    crate::test_support::trust_workspace(root.path());
-     set_selected(&fleet.name, FleetScope::Workspace, root.path()).unwrap();
-     let manager = new_shared_subagent_manager(root.path().to_path_buf(), 2);
-     let context = ToolContext::new(root.path()).with_state_namespace("shortlist-consumer");
-@@ -688,6 +690,7 @@ async fn shortlisted_model_on_multiple_providers_requires_exact_selector() {
-         );
-     }
-     save_fleet(&fleet, FleetScope::Workspace, root.path()).unwrap();
-+    crate::test_support::trust_workspace(root.path());
-     set_selected(&fleet.name, FleetScope::Workspace, root.path()).unwrap();
-     let manager = new_shared_subagent_manager(root.path().to_path_buf(), 1);
-     let context = ToolContext::new(root.path()).with_state_namespace("ambiguous-model-consumer");
-@@ -823,6 +826,7 @@ async fn fleet_editor_save_reload_reaches_type_only_admission_without_a_model_re
-         .unwrap(),
-     );
-     save_fleet(&fleet, FleetScope::Workspace, root.path()).unwrap();
-+    crate::test_support::trust_workspace(root.path());
-     set_selected(&fleet.name, FleetScope::Workspace, root.path()).unwrap();
- 
-     drop(fixture_client);
-@@ -945,6 +949,7 @@ model = "deepseek-v4-pro"
-         fleet.members.push(serde_json::from_value(member).unwrap());
-     }
-     save_fleet(&fleet, FleetScope::Workspace, root.path()).unwrap();
-+    crate::test_support::trust_workspace(root.path());
-     set_selected(&fleet.name, FleetScope::Workspace, root.path()).unwrap();
-     let config = codewhale_plugins::providers::load_config(Some(config_path), None).unwrap();
-     let overrides = config.subagent_model_overrides();
-```
-
-**File**: `crates/engine/src/tools/workflow/shortlist_tests.rs` (modified, +2/-0)
-```diff
-@@ -30,6 +30,7 @@ impl RouteFixture {
-         // refuses another thread's environment guard.
-         let fleet = FleetFile::new("Workflow fixture".into(), None).expect("empty saved Fleet");
-         save_fleet(&fleet, FleetScope::Workspace, workspace).expect("save fixture Fleet");
-+        crate::test_support::trust_workspace(workspace);
-         set_selected(&fleet.name, FleetScope::Workspace, workspace).expect("select fixture Fleet");
-         let (parent, parent_calls, _, _) = tests::fake_chat_client_capturing("parent route").await;
-         let (target, target_calls, target_bodies, _) =
-@@ -181,6 +182,7 @@ fn select_role(workspace: &Path, model: &str, provider: &str) {
-     ))
-     .expect("saved roster");
-     save_fleet(&fleet, FleetScope::Workspace, workspace).expect("save selected roster");
-+    crate::test_support::trust_workspace(workspace);
-     set_selected(&fleet.name, FleetScope::Workspace, workspace).expect("select roster");
- }
- 
-```
-
-**File**: `crates/localization/locales/ca.json` (modified, +1/-0)
-```diff
-@@ -1808,6 +1808,7 @@
-   "FleetStoreErrorIo": "no s'ha pogut llegir {path}: {message}",
-   "FleetStoreErrorParse": "no s'ha pogut analitzar {path}: {message}",
-   "FleetStoreErrorNameTaken": "ja existeix un equip anomenat `{name}` a {path}; canvia-li el nom o tria'n un altre",
-+  "FleetStoreErrorFolderNotTrusted": "Aquesta carpeta no pot triar un Fleet perquè no és de confiança o perquè --no-project-config està activat. Executeu primer /trust on --save o seleccioneu el Fleet per a vós.",
-   "FleetModelsEmpty": "El teu equip és només el model de la sessió. Afegeix-ne un: /fleet add <provider> <model> [role…] (o ⇧F en una fila de /model).",
-   "FleetResultFinished": "Finalitzada",
-   "FleetResultPassed": "Superada",
++#[test]
++fn streaming_thinking_append_at_bumps_target_non_active_entry_and_live_overlay_keeps_valid_checkpoints()
++ {
++    use crate::tui::live_transcript::LiveTranscriptOverlay;
++
++    let mut app = test_app();
++    let active = app.active_cell.get_or_insert_with(ActiveCell::new);
++    let first_idx = active.push_thinking(HistoryCell::Thinking {
++        content: "first".to_string(),
++        streaming: true,
++        duration_secs: None,
++    });
++    let second_idx = active.push_thinking(HistoryCell::Thinking {
++        content: "second".to_string(),
++        streaming: true,
++        duration_secs: None,
++    });
++    app.streaming_thinking_active_entry = Some(second_idx);
++    let first_rev_before = app.active_cell.as_ref().unwrap().entry_revision(first_idx);
++    let second_rev_before = app.active_cell.as_ref().unwrap().entry_revision(second_idx);
++    let now = Instant::now();
++    crate::tui::streaming_thinking::append_at(&mut app, first_idx, " updated", now);
++    assert_ne!(
++        app.active_cell.as_ref().unwrap().entry_revision(first_idx),
++        first_rev_before
++    );
++    assert_eq!(
++        app.active_cell.as_ref().unwrap().entry_revision(second_idx),
++        second_rev_before
++    );
++
++    let mut overlay = LiveTranscriptOverlay::new();
++    app.viewport.last_transcript_area = Some(Rect::new(0, 0, 60, 20));
++    app.show_thinking = true;
++    app.streaming_thinking_active_entry = Some(second_idx);
++    crate::tui::streaming_thinking::append_at(
++        &mut app,
++        second_idx,
++        " passage one\n\npassage two\n\ntail",
++        now,
++    );
++    overlay.refresh_from_app(&mut app);
++    let mut settled = Buffer::empty(Rect::new(0, 0, 60, 20));
++    crate::tui::views::ModalView::render(&overlay, Rect::new(0, 0, 60, 20), &mut settled);
++
++    crate::tui::streaming_thinking::append_at(
++        &mut app,
++        second_idx,
++        "\n\npassage three\n\npassage four\n\nmore debounced tail",
++        now + std::time::Duration::from_millis(10),
++    );
++    overlay.refresh_from_app(&mut app);
++    let mut buf = Buffer::empty(Rect::new(0, 0, 60, 20));
++    crate::tui::views::ModalView::render(&overlay, Rect::new(0, 0, 60, 20), &mut buf);
++    assert_eq!(buf, settled);
++}
 ```
 
 ---
 
-### Incident Patch 3: `a09cc877` (2026-12-22)
-**Commit Message**: Update QuickJS for RUSTSEC-2026-0709
+### Incident Patch 2: `7264b374` (2026-12-24)
+**Commit Message**: fix(engine): keep background MCP connects within current authority
 
-rquickjs-sys before 0.15.0 bundles a QuickJS snapshot with known
-memory-safety bugs. The advisory was published while the 0.10.6 release
-checks were running, and cargo-deny now fails on 0.14.0. Move rquickjs,
-rquickjs-core, rquickjs-macro and rquickjs-sys to 0.15.0.
+Follow-up to #7942 by @Walternater. A connect can now outlive the turn
+that started it, so it must not publish under authority that has since
+changed, or leave its server marked as connecting.
 
-Only tests use the engine now: the terminal whale has been drawn natively
-since the dots module became test-only. v0.10.5 locks the same 0.14.0 and
-does run its own bundled whale script in it.
+- Each connection records when its attempt started. Publication rejects
+  one older than that server's last sign-in change, or whose host the
+  current network policy does not allow. Neither change bumps the
+  pool-wide catalog generation, so other servers are unaffected.
+- Reload, shutdown and permission narrowing abort detached connects. A
+  child engine sharing the pool cannot abort its parent's.
+- Tool discovery does not detach connects.
+- A settled background connect declares the tool-catalog change under
+  the same lock that snapshots the tools.
 
-Checks on macOS: cargo deny advisories pass; clippy is clean for
-codewhale-tui and codewhale-app-server with all targets and features;
-7,292 library tests in those two packages pass, 6 skipped; the
-OpenHarmony dependency check passes.
+Behaviour: a slow selected MCP server finishes connecting in the background instead of being cancelled at the 5-second turn wait.
 
-Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
+Checks on the wave head: clippy clean for engine, tui-kit and tui;
+workspace nextest 22352 passed, 34 skipped.
 
-**File**: `CHANGELOG.md` (modified, +1/-0)
+Co-Authored-By: Claude Sonnet 5.6 <[REDACTED_EMAIL]>
+
+**File**: `changes/mcp-slow-explicit-background-connect.md` (added, +7/-0)
 ```diff
-@@ -292,6 +292,7 @@ Codewhale v0.10.6 adds Agent View (`F6` or `/view`), which lists every conversat
- 
- ### Security
- 
-+- The QuickJS dependency moves to a release with memory-safety fixes (RUSTSEC-2026-0709). 0.10.5 used the affected version to draw the terminal whale from its own bundled script. The whale no longer uses QuickJS, and this version runs no JavaScript through it.
- - Bundled web and extension dependencies move to patched `semver` releases, closing a denial-of-service advisory in version-range parsing (GHSA-rfgr-cjwv-66j6).
- - When a request to Feishu fails, the bridge's log no longer contains the app secret or an access token. If you have shared a Feishu bridge log, reset the app secret.
- - Credential files for Grok CLI, DeepSeek Harness and user-consented external provider logins stay unreachable from agent tools. MCP OAuth endpoints must be HTTPS or loopback HTTP, browser sign-in URLs are validated clean, unsafe MCP server and tool names are rejected, and reserved MCP metadata is stripped from tool responses.
+@@ -0,0 +1,7 @@
++---
++section: Fixed
++issues: #7909
++prs: #7942
++credit: @Walternater
++---
++Explicitly selected MCP servers that take longer than the 5-second turn startup wait now finish connecting in the background instead of being cancelled and restarted on every turn, while cancelling cleanly on config reloads, policy tightening, auth changes, or shutdown.
 ```
 
-**File**: `Cargo.lock` (modified, +8/-8)
+**File**: `crates/engine/src/core/engine.rs` (modified, +54/-321)
 ```diff
-@@ -6879,19 +6879,19 @@ dependencies = [
+@@ -31,7 +31,7 @@ use crate::compaction::{
+     CompactionConfig, PreparedCompactionEnvelope, compact_messages_with_todos,
+ };
+ use crate::core::model_client::SharedModelClient;
+-use crate::mcp::{McpPool, McpSupervisorUpdate, format_mcp_error_for_display};
++use crate::mcp::{McpPool, McpSupervisorUpdate};
+ use crate::prompts;
+ #[cfg(test)]
+ use crate::route_runtime::resolve_runtime_route;
+@@ -948,16 +948,6 @@ enum McpBootUpdate {
+     },
+ }
  
- [[package]]
- name = "rquickjs"
--version = "0.14.0"
-+version = "0.15.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "a0a22bf72f515cc4189dd7c63d016f6de92a11eee98ddf7dd64794198f6eb34e"
-+checksum = "7a4dcc7db1e888829a16605ecec1c3a9a77aced8f768f2edd8206aabfeeef5eb"
- dependencies = [
-  "rquickjs-core",
-  "rquickjs-macro",
- ]
+-type ExplicitConnectJoin =
+-    Result<(String, Result<crate::mcp::McpConnection, anyhow::Error>), tokio::task::JoinError>;
+-
+-/// In-flight connects a turn started because its explicit tool selection named them (#6033). `names` tracks the still-unresolved servers so an abort can clear their `connecting` marks in the pool; the catalog generation pins the authority the batch was spawned under.
+-struct ExplicitMcpConnects {
+-    connects: tokio::task::JoinSet<(String, Result<crate::mcp::McpConnection, anyhow::Error>)>,
+-    names: HashSet<String>,
+-    catalog_generation: u64,
+-}
+-
+ mod child_host;
+ #[cfg(any(test, feature = "test-support"))]
+ pub use child_host::{ChildProbeCall, ChildSurfaceProbe};
+@@ -1153,9 +1143,11 @@ pub struct Engine {
+     mcp_boot_in_flight: bool,
+     mcp_pending_event: Option<Event>,
+     mcp_boot_rx: Option<mpsc::Receiver<McpBootUpdate>>,
+-    /// Supervisor sweep updates. `Some` while the supervisor task is armed; the channel closing (task exited with the pool) disarms it and the next pool ensure respawns.
++    /// Supervisor sweep updates. `Some` while the supervisor task is armed;
++    /// the channel closing (task exited with the pool) disarms it and the
++    /// next pool ensure respawns.
+     mcp_supervisor_rx: Option<mpsc::Receiver<McpSupervisorUpdate>>,
+-    mcp_supervisor_tx: Option<mpsc::Sender<McpSupervisorUpdate>>,
++    mcp_pool_settled_revision: u64,
+     /// Abort the supervisor's reconnect handshakes when its pool is retired.
+     mcp_supervisor_task: Option<tokio::task::AbortHandle>,
+     mcp_boot_done: Option<tokio::sync::watch::Receiver<bool>>,
+@@ -3022,7 +3014,7 @@ impl Engine {
+             mcp_pending_event: None,
+             mcp_boot_rx: None,
+             mcp_supervisor_rx: None,
+-            mcp_supervisor_tx: None,
++            mcp_pool_settled_revision: 0,
+             mcp_supervisor_task: None,
+             mcp_boot_done: None,
+             mcp_pool_slot: Arc::default(),
+@@ -3754,6 +3746,12 @@ impl Engine {
  
- [[package]]
- name = "rquickjs-core"
--version = "0.14.0"
-+version = "0.15.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "6657979a24d543e5fc66f32cef2f47ca82ce8eb55cec5f7d59a12b7b570bbf24"
-+checksum = "4e1d41096cc0f517c0549e590c4aeca7ddde905b5e8db4a30b184210378f5bc5"
- dependencies = [
-  "async-lock",
-  "hashbrown 0.17.1",
-@@ -6901,9 +6901,9 @@ dependencies = [
+     async fn discard_kernels_if_policy_changed(&mut self, prior: &LiveRuntimeAuthority) {
+         let current = self.applied_runtime_authority();
++        if current.narrows(prior)
++            && self.child_host.is_none()
++            && let Some(pool) = self.mcp_pool.as_ref()
++        {
++            pool.lock().await.abort_background_connects();
++        }
+         if !current.narrows(prior)
+             && self.effective_sandbox_policy(prior) == self.effective_sandbox_policy(&current)
+         {
+@@ -9615,7 +9613,7 @@ impl Engine {
+                 .map_err(|error| ToolError::not_available(error.to_string()))?;
+             self.config.runtime_services.runtime_mcp_servers = held.runtime_server_scope();
+             drop(held);
+-            self.ensure_mcp_supervisor();
++            self.ensure_mcp_supervisor().await;
+             return Ok(pool);
+         }
+         // C02-18: misconfiguration fails loud. A missing file is an ordinary
+@@ -9679,69 +9677,23 @@ impl Engine {
+             self.config.mcp_oauth_callback_port,
+             self.config.mcp_oauth_callback_url.clone(),
+         );
+-        let mut slot = self
+-            .mcp_pool_slot
+-            .lock()
+-            .unwrap_or_else(std::sync::PoisonError::into_inner);
+-        if slot.handed_off {
+-            let _ = pool.retire_for_handoff();
+-        }
+-        let pool = Arc::new(AsyncMutex::new(pool));
+-        slot.pool = Arc::downgrade(&pool);
+-        drop(slot);
++        let pool = {
++            let mut slot = self
++                .mcp_pool_slot
++                .lock()
++                .unwrap_or_else(std::sync::PoisonError::into_inner);
++            if slot.handed_off {
++                let _ = pool.retire_for_handoff();
++            }
++            let pool = Arc::new(AsyncMutex::new(pool));
++            slot.pool = Arc::downgrade(&pool);
++            pool
++        };
+         self.mcp_pool = Some(Arc::clone(&pool));
+-        self.ensure_mcp_supervisor();
++        self.ensure_mcp_supervisor().await;
+         Ok(pool)
+     }
  
- [[package]]
- name = "rquickjs-macro"
--version = "0.14.0"
-+version = "0.15.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "0a2ea9adb03b669c933482ff740b683cd36be7cef23891657a8ccb850401d286"
-+checksum = "81590547a29773caee283d5c11185a51d3f3e7b99a311276ec57ffdd15c18e14"
- dependencies = [
-  "convert_case 0.12.0",
-  "indexmap 2.14.2",
-@@ -6916,9 +6916,9 @@ dependencies = [
- 
- [[package]]
- name = "rquickjs-sys"
--version = "0.14.0"
-+version = "0.15.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "cee271d0eeba64f0915b846cb7ae02e16faf3dfdffdca91731101d9d30fe3423"
-+checksum = "a0204d8d85764c3e52c58764a91cfcd962d4f3eeb7cba6f37f570e86d4c3a940"
- dependencies = [
-  "bindgen",
-  "cc",
+-    /// Start the connection supervisor once per pool. The task holds only a
+-    /// Weak between sweeps, but an in-flight handshake holds the pool. Keep
+-    /// its abort handle so a boundary stops that work and queued diagnoses.
+-    fn ensure_mcp_supervisor(&mut self) {
+-        if self.child_host.is_some() || self.mcp_supervisor_rx.is_some() {
+-            return;
+-        }
+-        let Some(pool) = self.mcp_pool.as_ref() else {
+-            return;
+-        };
+-        let (tx, rx) = mpsc::channel(16);
 ```
 
-**File**: `Cargo.toml` (modified, +1/-1)
+**File**: `crates/engine/src/core/engine/mcp_boot.rs` (added, +438/-0)
 ```diff
-@@ -89,7 +89,7 @@ monty = "1.7.0"
- monty-types = "1.7.0"
- ruff_python_parser = "=0.0.21"
- reqwest = { version = "0.13.1", default-features = false, features = ["json", "rustls-no-provider", "socks"] }
--rquickjs = { version = "0.14", features = ["futures"] }
-+rquickjs = { version = "0.15", features = ["futures"] }
- rustls = { version = "0.23.36", default-features = false, features = ["ring", "std", "tls12"] }
- rusqlite = { version = "0.43.0", features = ["bundled"] }
- serde = { version = "1.0.228", features = ["derive"] }
+@@ -0,0 +1,438 @@
++use std::collections::HashSet;
++use std::sync::Arc;
++use std::time::Duration;
++
++use tokio::sync::mpsc;
++use tokio_util::sync::CancellationToken;
++
++use super::{Engine, spawn_supervised};
++use crate::mcp::{BackgroundConnectSettlement, McpPool, McpSupervisorUpdate};
++
++type ExplicitConnectJoin =
++    Result<(String, Result<crate::mcp::McpConnection, anyhow::Error>), tokio::task::JoinError>;
++
++/// In-flight connects a turn started because its explicit tool selection
++/// named them (#6033). `names` tracks the still-unresolved servers so an
++/// abort can clear their `connecting` marks in the pool; the catalog
++/// generation pins the authority the batch was spawned under.
++struct ExplicitMcpConnects {
++    connects: tokio::task::JoinSet<(String, Result<crate::mcp::McpConnection, anyhow::Error>)>,
++    names: HashSet<String>,
++    catalog_generation: u64,
++}
++
++impl Engine {
++    /// Start the connection supervisor once per pool. The task holds only a
++    /// Weak between sweeps, but an in-flight handshake holds the pool. Keep
++    /// its abort handle so a boundary stops that work and queued diagnoses.
++    pub(super) async fn ensure_mcp_supervisor(&mut self) {
++        if self.child_host.is_some() || self.mcp_supervisor_rx.is_some() {
++            return;
++        }
++        let Some(pool) = self.mcp_pool.as_ref().cloned() else {
++            return;
++        };
++        let (tx, rx) = mpsc::channel(16);
++        self.mcp_supervisor_rx = Some(rx);
++        pool.lock().await.set_supervisor_tx(Some(tx.downgrade()));
++        let weak = Arc::downgrade(&pool);
++        let task = spawn_supervised(
++            "mcp-supervisor",
++            std::panic::Location::caller(),
++            McpPool::supervise_pool(weak, tx),
++        );
++        self.mcp_supervisor_task = Some(task.abort_handle());
++    }
++
++    /// Apply one supervisor sweep: deaths and failures refresh the engine's
++    /// error map, recoveries clear it, parking writes the suspended notice.
++    /// Emits a finished boot update exactly when something changed, so the
++    /// Extensions rows flip with liveness instead of parking on stale-ready.
++    pub(super) async fn apply_mcp_supervisor_update(&mut self, update: McpSupervisorUpdate) {
++        if update.is_empty() {
++            return;
++        }
++        let catalog_changed =
++            !update.recovered.is_empty() || !update.died.is_empty() || !update.refreshed.is_empty();
++        for (name, error) in update.died.into_iter().chain(update.failed) {
++            self.mcp_connection_errors.insert(name, error);
++        }
++        for name in &update.recovered {
++            self.mcp_connection_errors.remove(name);
++        }
++        for name in update.parked {
++            self.mcp_connection_errors.insert(
++                name.clone(),
++                format!(
++                    "Auto-reconnect suspended after repeated failures; `/mcp retry {name}` to try again."
++                ),
++            );
++        }
++        if catalog_changed {
++            self.session.pending_prefix_change_reason = Some("mcp-session-boot".to_string());
++        }
++        let generation = self.next_mcp_event_generation();
++        self.emit_mcp_session_boot(generation, !self.mcp_boot_in_flight)
++            .await;
++    }
++
++    /// Explicit MCP tool selections need their schemas on the first request.
++    /// Under lazy boot a selected server may never have been started, so this
++    /// begins those connects itself — off the mailbox — and then waits on the
++    /// boot pass and the explicit connects together under the one deadline.
++    pub(super) async fn wait_for_explicit_mcp_boot(
++        &mut self,
++        allowed_tools: Option<&[String]>,
++        skill_mcp_servers: &[String],
++    ) {
++        let requested = self.explicit_mcp_tool_names(allowed_tools);
++        let Some(pool) = self.mcp_pool.as_ref() else {
++            return;
++        };
++        let names = {
++            let pool = pool.lock().await;
++            let mut names = pool.explicitly_selected_server_names(&requested);
++            if allowed_tools.is_none() && !skill_mcp_servers.is_empty() {
++                let enabled = pool.enabled_server_names();
++                names.extend(
++                    skill_mcp_servers
++                        .iter()
++                        .filter(|name| enabled.contains(name))
++                        .cloned(),
++                );
++                names.sort();
++                names.dedup();
++            }
++            names
++        };
++        self.wait_for_named_mcp_boot_with_detach(&names, Self::MCP_BOOT_UI_WAIT, None, true)
++            .await;
++    }
++
++    /// One bounded connection wait for explicit selection and actual discovery.
++    /// The names are existing pool identities, never guessed tool suffixes.
++    pub(super) async fn wait_for_named_mcp_boot(
++        &mut self,
++        names: &[String],
++        wait: Duration,
++        withdraw: Option<&Cancellati
 ```
 
-**File**: `crates/tui/CHANGELOG.md` (modified, +1/-0)
+**File**: `crates/engine/src/core/engine/tests/test_cases_18.rs` (modified, +344/-218)
 ```diff
-@@ -292,6 +292,7 @@ Codewhale v0.10.6 adds Agent View (`F6` or `/view`), which lists every conversat
+@@ -1199,13 +1199,12 @@ async fn mcp_boot_reports_ready_server_before_stalled_server_finishes() {
+     assert_incremental_mcp_boot(false).await;
+ }
  
- ### Security
+-fn mcp_7909_fixture(
+-    mode: &str,
+-    delay_ms: u64,
++fn mcp_7909_fixture_servers(
++    servers: &[(&str, &str)],
+ ) -> Option<(
+     tempfile::TempDir,
+     PathBuf,
+-    String,
++    Arc<crate::extension_host::ExtensionHostManager>,
+     crate::extension_host::TestManagerGuard,
+ )> {
+     let node = test_node_binary()?;
+@@ -1216,49 +1215,72 @@ fn mcp_7909_fixture(
+             ..Default::default()
+         },
+     ));
+-    let guard = crate::extension_host::TestManagerGuard::install(fixture_manager);
++    let guard = crate::extension_host::TestManagerGuard::install(Arc::clone(&fixture_manager));
+     let server = tmp.path().join("server.mjs");
+     fs::write(
+         &server,
+         r#"import fs from 'node:fs';
+ import path from 'node:path';
+ import readline from 'node:readline';
+ const dir = process.argv[2];
+-const delay = Number(process.argv[3]);
++const name = process.argv[3];
+ const mode = process.argv[4];
+-fs.appendFileSync(path.join(dir, 'spawns.log'), process.pid + '\n');
++fs.appendFileSync(path.join(dir, 'spawns-' + name + '.log'), process.pid + '\n');
+ readline.createInterface({ input: process.stdin }).on('line', async line => {
+   const request = JSON.parse(line);
+   if (request.id === undefined) return;
+   if (request.method === 'initialize') {
+-    fs.writeFileSync(path.join(dir, 'init-' + process.pid), '1');
+-    if (mode === 'gate') {
+-      while (!fs.existsSync(path.join(dir, 'release'))) await new Promise(r => setTimeout(r, 20));
+-    } else {
+-      await new Promise(r => setTimeout(r, delay));
+-      if (mode === 'fail') { process.stderr.write('fixture boom\n'); process.exit(1); }
++    fs.writeFileSync(path.join(dir, 'init-' + name + '-' + process.pid), '1');
++    if (mode === 'gate' || mode === 'gate-fail') {
++      while (!fs.existsSync(path.join(dir, 'release-' + name))) {
++        await new Promise(r => setTimeout(r, 15));
++      }
++      if (mode === 'gate-fail') {
++        process.stderr.write('fixture boom\n');
++        process.exit(1);
++      }
+     }
+-    fs.writeFileSync(path.join(dir, 'answered-' + process.pid), '1');
+-    process.stdout.write(JSON.stringify({ jsonrpc: '2.0', id: request.id, result: { protocolVersion: '2024-11-05', capabilities: { tools: {} }, serverInfo: { name: 'slow', version: '1' } } }) + '\n');
++    fs.writeFileSync(path.join(dir, 'answered-' + name + '-' + process.pid), '1');
++    process.stdout.write(JSON.stringify({ jsonrpc: '2.0', id: request.id, result: { protocolVersion: '2024-11-05', capabilities: { tools: {} }, serverInfo: { name, version: '1' } } }) + '\n');
+     return;
+   }
+   process.stdout.write(JSON.stringify({ jsonrpc: '2.0', id: request.id, result: { tools: [{ name: 'ready', inputSchema: { type: 'object' } }] } }) + '\n');
+ });"#,
+     )
+     .unwrap();
++    let mut server_entries = serde_json::Map::new();
++    for (name, mode) in servers {
++        server_entries.insert(
++            (*name).to_string(),
++            json!({
++                "command": node,
++                "args": [server, tmp.path(), name, mode],
++                "lazy": true
++            }),
++        );
++    }
+     let config_path = tmp.path().join("mcp.json");
+     fs::write(
+         &config_path,
+         serde_json::to_vec(&json!({
+             "timeouts": { "connect_timeout": 30 },
+-            "servers": {
+-                "slow": { "command": node, "args": [server, tmp.path(), delay_ms.to_string(), mode], "lazy": true }
+-            }
++            "servers": server_entries
+         }))
+         .unwrap(),
+     )
+     .unwrap();
+-    Some((tmp, config_path, node, guard))
++    Some((tmp, config_path, fixture_manager, guard))
++}
++
++fn mcp_7909_fixture(
++    mode: &str,
++) -> Option<(
++    tempfile::TempDir,
++    PathBuf,
++    Arc<crate::extension_host::ExtensionHostManager>,
++    crate::extension_host::TestManagerGuard,
++)> {
++    mcp_7909_fixture_servers(&[("slow", mode)])
+ }
  
-+- The QuickJS dependency moves to a release with memory-safety fixes (RUSTSEC-2026-0709). 0.10.5 used the affected version to draw the terminal whale from its own bundled script. The whale no longer uses QuickJS, and this version runs no JavaScript through it.
- - Bundled web and extension dependencies move to patched `semver` releases, closing a denial-of-service advisory in version-range parsing (GHSA-rfgr-cjwv-66j6).
- - When a request to Feishu fails, the bridge's log no longer contains the app secret or an access token. If you have shared a Feishu bridge log, reset the app secret.
- - Credential files for Grok CLI, DeepSeek Harness and user-consented external provider logins stay unreachable from agent tools. MCP OAuth endpoints must be HTTPS or loopback HTTP, browser sign-in URLs are validated clean, unsafe MCP server and tool names are rejected, and reserved MCP metadata is stripped from tool responses.
+ async fn mcp_7909_pool_names(engine: &Engine) -> (Vec<String>, Vec<String>, Vec<String>) {
+@@ -1273,33 +1295,53 @@ async fn mcp_7909_pool_names(engine: &Engine) -> (Vec<String>, Vec<String>, Vec<
+     (connecting, connected, tools)
+ }
+ 
+-fn mcp_7909_spawn_and_answer_counts(dir: &std::path::Path) -> (usize, usize) {
+-    let spawns = fs::read_to_string(dir.join("spawns.log"))
++fn mcp_7909_spawn_and_answer_counts(dir: &std::path::Path, name: &str) -> (usize, usize) {
++    let spawns = fs::read_to_string(dir.join(format!("spawns-{name}.log")))
+         .map(|s| s.lines().count())
+         .unwrap_or(0);
++    let prefix = format!("answered-{name}-");
+     let answered = fs::read_dir(dir)
+         .expect("read fixture dir")
+         .flatten()
+-        .filter(|entry| entry.file_name().to_string_lossy().starts_with("answered-"))
++        .filter(|entry| entry.file_name().to_string_lossy().starts_with(&prefix))
+         .count();
+     (s
+```
+
+**File**: `crates/engine/src/mcp.rs` (modified, +95/-113)
+```diff
+@@ -38,6 +38,7 @@ pub mod oauth;
+ mod order;
+ pub mod plugin_bearer;
+ mod pool_refresh;
++pub(crate) use pool_refresh::BackgroundConnectSettlement;
+ pub use pool_refresh::McpReadScope;
+ pub mod process_broker;
+ pub mod project_authority;
+@@ -2221,6 +2222,7 @@ pub struct McpConnection {
+     /// Pool catalog generation that created/last authorized this connection.
+     /// Directly constructed test connections use zero until inserted.
+     catalog_generation: u64,
++    connect_sequence: u64,
+     /// Bumped whenever an in-place revalidation changes this catalog, so a
+     /// route resolved against the previous catalog cannot execute.
+     catalog_revision: u64,
+@@ -2234,6 +2236,56 @@ pub struct McpConnection {
+     call_lane: Option<Arc<McpCallLane>>,
+ }
+ 
++#[cfg(any(test, feature = "test-support"))]
++struct IdleTransport;
++
++#[cfg(any(test, feature = "test-support"))]
++#[async_trait::async_trait]
++impl McpTransport for IdleTransport {
++    async fn send(&mut self, _msg: Vec<u8>) -> Result<()> {
++        Ok(())
++    }
++    async fn recv(&mut self) -> Result<Vec<u8>> {
++        anyhow::bail!("idle test transport has no responses")
++    }
++}
++
++#[cfg(any(test, feature = "test-support"))]
++impl McpConnection {
++    fn ready_for_tests(name: &str, config: McpServerConfig) -> Self {
++        Self {
++            workspace_generation: None,
++            auth_context: process_mcp_auth_context(),
++            name: name.to_string(),
++            transport: Box::new(IdleTransport),
++            tools: Vec::new(),
++            resources: Vec::new(),
++            resource_templates: Vec::new(),
++            prompts: Vec::new(),
++            skills: Vec::new(),
++            skills_extension: false,
++            request_id: AtomicU64::new(1),
++            state: ConnectionState::Ready,
++            config,
++            runtime_registration: None,
++            server_capabilities: None,
++            instructions: None,
++            discovery_timeout: Duration::from_secs(codewhale_mcp::config::default_connect_timeout()),
++            read_timeout_secs: codewhale_mcp::config::default_read_timeout(),
++            cancel_token: tokio_util::sync::CancellationToken::new(),
++            authority_revocation_reason: Arc::new(std::sync::Mutex::new(None)),
++            authority_watch: None,
++            catalog_generation: 0,
++            connect_sequence: 0,
++            catalog_revision: 0,
++            catalog_fresh_until: None,
++            catalog_stale: false,
++            decision_key: None,
++            call_lane: None,
++        }
++    }
++}
++
+ struct PendingAuthorityWatch {
+     handle: Option<tokio::task::JoinHandle<()>>,
+     cancel: tokio_util::sync::CancellationToken,
+@@ -2446,6 +2498,7 @@ impl McpConnection {
+         if cancel_token.is_cancelled() {
+             anyhow::bail!("MCP connection '{name}' was cancelled");
+         }
++        let connect_sequence = pool_refresh::next_authority_sequence();
+         account_connector::validate_definition(&name, &config)?;
+         let authority_revocation_reason = Arc::new(std::sync::Mutex::new(None));
+         if let Some(source) = config.reviewed_plugin_source() {
+@@ -2585,6 +2638,7 @@ impl McpConnection {
+             authority_revocation_reason,
+             authority_watch,
+             catalog_generation: 0,
++            connect_sequence,
+             catalog_revision: 0,
+             catalog_fresh_until: None,
+             catalog_stale: false,
+@@ -4601,12 +4655,20 @@ pub struct McpPool {
+     /// [`SUPERVISOR_PARK_AFTER_CONSECUTIVE_FAILURES`] consecutive failures.
+     /// A stored-ready connection or an explicit `/mcp retry` clears the park.
+     supervised_parked: HashSet<String>,
+-    /// Servers with a spawned connect in flight right now. `connect_all`, the session boot pass, explicit tool-selection connects,
+-    /// engine `/mcp` retries, and supervisor redials all mark names here and clear them on resolution, so status surfaces never
+-    /// have to infer "connecting" from "enabled but not connected yet" (#6033): an unconnected on-demand server (`lazy = true`)
+-    /// is one nobody has asked for, not one mid-handshake.
++    /// Servers with a spawned connect in flight right now. `connect_all`, the
++    /// session boot pass, explicit tool-selection connects, engine `/mcp`
++    /// retries, and supervisor redials all mark names here and clear them on
++    /// resolution, so status surfaces never have to infer "connecting" from
++    /// "enabled but not connected yet" (#6033): an unconnected on-demand server
++    /// (`lazy = true`) is one nobody has asked for, not one mid-handshake.
+     connecting: HashSet<String>,
+     pub(crate) background_connects: tokio::task::JoinSet<()>,
++    background_cancel: tokio_util::sync::CancellationToken,
++    background_connecting: HashMap<String, u64>,
++    auth_changed: HashMap<String, u64>,
++    next_background_connect_id: u64,
++    background_settled_revision: u64,
++    supervisor_tx: Option<tokio::sync::mpsc::WeakSender<Mc
+```
+
+**File**: `crates/engine/src/mcp/call_lease.rs` (modified, +1/-0)
+```diff
+@@ -65,6 +65,7 @@ impl McpConnection {
+             authority_revocation_reason: Arc::clone(&self.authority_revocation_reason),
+             authority_watch: None,
+             catalog_generation: self.catalog_generation,
++            connect_sequence: self.connect_sequence,
+             catalog_revision: self.catalog_revision,
+             catalog_fresh_until: None,
+             catalog_stale: false,
+```
+
+**File**: `crates/engine/src/mcp/pool_refresh.rs` (modified, +279/-0)
+```diff
+@@ -84,12 +84,14 @@ impl McpPool {
+                 || entry.runtime_added
+                 || dynamic.contains_key(name)
+         });
++        drop(dynamic);
+         if before.servers.len() == config.servers.len() || !self.config_matches(&before) {
+             return false;
+         }
+         self.last_mtimes.clone_from(&fresh.last_mtimes);
+         self.config_hash = fresh.config_hash;
+         self.config = config.clone();
++        self.abort_background_connects();
+         let generation = self.catalog_generation.fetch_add(1, Ordering::SeqCst) + 1;
+         for connection in self.connections.values_mut() {
+             connection.catalog_generation = generation;
+@@ -230,6 +232,7 @@ impl McpPool {
+ 
+     pub fn retire_for_handoff(&mut self) -> McpHandoff {
+         self.retired = true;
++        self.abort_background_connects();
+         let connections = std::mem::take(&mut self.connections)
+             .into_iter()
+             .filter_map(|(name, connection)| {
+@@ -269,6 +272,219 @@ impl McpPool {
+         }
+         adopted
+     }
++
++    pub(crate) fn set_supervisor_tx(
++        &mut self,
++        tx: Option<tokio::sync::mpsc::WeakSender<McpSupervisorUpdate>>,
++    ) {
++        self.supervisor_tx = tx;
++    }
++
++    pub(crate) fn background_settled_revision(&self) -> u64 {
++        self.background_settled_revision
++    }
++
++    pub(crate) fn is_background_connecting(&self, name: &str) -> bool {
++        self.background_connecting.contains_key(name)
++    }
++
++    pub(crate) fn register_background_connects(
++        &mut self,
++        names: &HashSet<String>,
++    ) -> (
++        u64,
++        tokio_util::sync::CancellationToken,
++        Option<tokio::sync::mpsc::WeakSender<McpSupervisorUpdate>>,
++    ) {
++        self.next_background_connect_id = self.next_background_connect_id.wrapping_add(1).max(1);
++        let token = self.next_background_connect_id;
++        let batch_cancel = self.background_cancel.child_token();
++        for name in names {
++            self.background_connecting.insert(name.clone(), token);
++        }
++        (token, batch_cancel, self.supervisor_tx.clone())
++    }
++
++    pub(crate) fn settle_background_connect(
++        &mut self,
++        token: u64,
++        catalog_generation: u64,
++        name: String,
++        result: Result<McpConnection>,
++    ) -> BackgroundConnectSettlement {
++        if self.retired {
++            return BackgroundConnectSettlement::Stale;
++        }
++        if let Err(error) = self.refresh_config_if_changed() {
++            return BackgroundConnectSettlement::ConfigReloadError(format_mcp_error_for_display(
++                &error,
++            ));
++        }
++        if self.current_catalog_generation() != catalog_generation {
++            return BackgroundConnectSettlement::Stale;
++        }
++        if self.background_connecting.get(&name) != Some(&token) {
++            return BackgroundConnectSettlement::Superseded;
++        }
++        self.background_connecting.remove(&name);
++        if self
++            .connections
++            .get(&name)
++            .is_some_and(McpConnection::is_ready)
++        {
++            self.connecting.remove(&name);
++            return BackgroundConnectSettlement::Superseded;
++        }
++        let mut update = McpSupervisorUpdate::default();
++        let stored =
++            result.and_then(|connection| self.store_ready_connection(name.clone(), connection));
++        self.background_settled_revision = self.background_settled_revision.wrapping_add(1);
++        if let Err(error) = stored {
++            self.note_connect_failure(&name, &error);
++            update
++                .failed
++                .push((name, format_mcp_error_for_display(&error)));
++        } else {
++            update.recovered.push(name);
++        }
++        BackgroundConnectSettlement::Update(update)
++    }
++
++    pub(crate) fn finish_background_connects(&mut self, token: u64, remaining: &HashSet<String>) {
++        for name in remaining {
++            if self.background_connecting.get(name) == Some(&token) {
++                self.background_connecting.remove(name);
++                self.connecting.remove(name);
++            }
++        }
++    }
++
++    pub(crate) fn abort_background_connects(&mut self) {
++        self.background_cancel.cancel();
++        self.background_cancel = tokio_util::sync::CancellationToken::new();
++        self.background_connects.abort_all();
++        while self.background_connects.try_join_next().is_some() {}
++        for (name, _) in self.background_connecting.drain() {
++            self.connecting.remove(&name);
++        }
++    }
++
++    pub(crate) fn abort_background_connect_for(&mut self, server_name: &str) {
++        if self.background_connecting.remove(server_name).is_some() {
++            self.connecting.remove(server_name);
++            if self.background_connecting.is_empty() {
++                self.background_cancel.cancel();
++                self.background_cancel = tokio_util::sync::Cancell
+```
+
+**File**: `crates/engine/src/mcp/tests.rs` (modified, +3/-30)
+```diff
+@@ -6,7 +6,6 @@ use super::wire::{
+ };
+ use super::*;
+ use super::{http::HttpTransport, http_client::McpHttpAuth};
+-use codewhale_mcp::config::{default_connect_timeout, default_read_timeout};
+ use reqwest::header::{ACCEPT, CONTENT_TYPE};
+ use serde_json::{Value, json};
+ use std::collections::VecDeque;
+@@ -3303,35 +3302,9 @@ fn test_server_config() -> McpServerConfig {
+ }
+ 
+ fn test_connection(transport: Box<dyn McpTransport>) -> McpConnection {
+-    McpConnection {
+-        workspace_generation: None,
+-        auth_context: process_mcp_auth_context(),
+-        name: "mock".to_string(),
+-        transport,
+-        tools: Vec::new(),
+-        resources: Vec::new(),
+-        resource_templates: Vec::new(),
+-        prompts: Vec::new(),
+-        skills: Vec::new(),
+-        skills_extension: false,
+-        request_id: AtomicU64::new(1),
+-        state: ConnectionState::Ready,
+-        config: test_server_config(),
+-        runtime_registration: None,
+-        server_capabilities: None,
+-        instructions: None,
+-        discovery_timeout: Duration::from_secs(default_connect_timeout()),
+-        read_timeout_secs: default_read_timeout(),
+-        cancel_token: tokio_util::sync::CancellationToken::new(),
+-        authority_revocation_reason: Arc::new(std::sync::Mutex::new(None)),
+-        authority_watch: None,
+-        catalog_generation: 0,
+-        catalog_revision: 0,
+-        catalog_fresh_until: None,
+-        catalog_stale: false,
+-        decision_key: None,
+-        call_lane: None,
+-    }
++    let mut connection = McpConnection::ready_for_tests("mock", test_server_config());
++    connection.transport = transport;
++    connection
+ }
+ 
+ #[cfg(unix)]
+```
+
+---
+
+### Incident Patch 3: `361fcff3` (2026-12-23)
+**Commit Message**: fix(wecom-bridge): harden turn admission recovery, cursor tracking, and approval verification
+
+Behaviour: WeCom bridge now persists durable pre-POST turn claims and cursors across restarts and thread switches, verifies approval snapshots off the SSE read path with bounded timeouts and monotonic invalidation on observer exit, and handles ambiguous turn POSTs, capability outages, and redelivered approvals without duplicate turns or stale approval prompts.
+
+**File**: `integrations/bridge-core/src/lib.mjs` (modified, +12/-1)
+```diff
+@@ -979,7 +979,18 @@ export function createRuntimeClient({ runtimeUrl, runtimeToken, runtimeRequestTi
+       body: options.body ? JSON.stringify(options.body) : undefined,
+       signal: options.signal || (runtimeRequestTimeoutMs ? AbortSignal.timeout(runtimeRequestTimeoutMs) : undefined)
+     });
+-    const body = await readJsonSafe(response);
++    let body;
++    try {
++      body = await readJsonSafe(response);
++    } catch (readError) {
++      if (!response.ok) {
++        const error = new Error(compactRuntimeError(response.status, readError?.message || "failed to read response body"));
++        error.status = response.status;
++        error.cause = readError;
++        throw error;
++      }
++      throw readError;
++    }
+     if (!response.ok) {
+       const error = new Error(compactRuntimeError(response.status, body));
+       error.status = response.status;
+```
+
+**File**: `integrations/wecom-bridge/src/index.mjs` (modified, +1177/-127)
+```diff
+@@ -1,4 +1,5 @@
+ import { WSClient, generateReqId } from "@wecom/aibot-node-sdk";
++import { createHash } from "node:crypto";
+ import { mkdir, writeFile } from "node:fs/promises";
+ import path from "node:path";
+ 
+@@ -20,6 +21,7 @@ import {
+   parseApprovalDecisionArgs,
+   isApprovalResponse,
+   isDenyResponse,
++  patchTurnCursor,
+   preservedChatStateFields,
+   requiredEnv,
+   splitMessage,
+@@ -41,6 +43,12 @@ import {
+ 
+ /** Map of chatId -> latest pending approval info for natural-language approval. */
+ const pendingApprovals = new Map();
++const bindingGenerations = new Map();
++const chatAdmissionChains = new Map();
++const inFlightPromptMessages = new Set();
++const handledPromptMessages = new Set();
++const activeObserverTurns = new Map();
++const pendingImplicitThreadCreates = new Map();
+ 
+ const config = {
+   botId: requiredEnv("WECOM_BOT_ID"),
+@@ -60,9 +68,14 @@ const config = {
+   maxReplyChars: Number(process.env.WECOM_MAX_REPLY_CHARS || 3500),
+   maxReplyBytes: Number(process.env.WECOM_MAX_REPLY_BYTES || 3800),
+   turnTimeoutMs: Number(process.env.CODEWHALE_TURN_TIMEOUT_MS || 900000),
++  runtimeRequestTimeoutMs: Number(process.env.CODEWHALE_RUNTIME_REQUEST_TIMEOUT_MS || 15000),
+   approvalTimeoutMs: Number(process.env.CODEWHALE_APPROVAL_TIMEOUT_MS || 300000)
+ };
+ 
++const MAX_TIMEOUT_MS = 2_147_483_647;
++if (!Number.isInteger(config.runtimeRequestTimeoutMs) || config.runtimeRequestTimeoutMs < 1 || config.runtimeRequestTimeoutMs > MAX_TIMEOUT_MS) {
++  throw new Error(`CODEWHALE_RUNTIME_REQUEST_TIMEOUT_MS must be an integer between 1 and ${MAX_TIMEOUT_MS}`);
++}
+ if (!(config.approvalTimeoutMs > 0)) {
+   throw new Error("CODEWHALE_APPROVAL_TIMEOUT_MS must be a positive number of milliseconds");
+ }
+@@ -72,15 +85,63 @@ setInterval(() => {
+   for (const [chatId, approval] of pendingApprovals) {
+     if (now - approval.timestamp > config.approvalTimeoutMs) pendingApprovals.delete(chatId);
+   }
+-}, Math.min(120_000, config.approvalTimeoutMs));
++}, Math.min(120_000, config.approvalTimeoutMs)).unref?.();
+ 
+ const { runtimeJson, authHeaders } = createRuntimeClient(config);
+ 
+ const WECOM_SYSTEM_PROMPT =
+   "You are being controlled from a WeCom (企业微信) phone chat. Keep status updates concise. Ask for tool approvals when needed; do not assume mobile messages imply blanket approval.";
+ 
+-const threadStore = await ThreadStore.open(config.threadMapPath);
++const threadStore = await ThreadStore.open(config.threadMapPath, { messageLimit: 1000 });
+ await settleLegacyOwners(threadStore, runtimeJson, (thread) => createdByBridge(thread, { systemPrompt: WECOM_SYSTEM_PROMPT, workspace: config.workspace }));
++let runtimeCapabilities = null;
++async function loadRuntimeCapabilities(timeoutMs = Math.min(config.runtimeRequestTimeoutMs, 5_000)) {
++  if (runtimeCapabilities !== null) return runtimeCapabilities;
++  const probeTimeoutMs = Number.isInteger(timeoutMs) && timeoutMs >= 1 && timeoutMs <= MAX_TIMEOUT_MS
++    ? timeoutMs
++    : 5_000;
++  const controller = typeof AbortController === "function" ? new AbortController() : null;
++  const timer = controller ? setTimeout(() => controller.abort(), probeTimeoutMs) : null;
++  try {
++    const info = await runtimeJson("/v1/runtime/info", controller ? { signal: controller.signal } : undefined);
++    if (!info || typeof info !== "object" || Array.isArray(info) || "error" in info) return null;
++    if ("capabilities" in info) {
++      if (!info.capabilities || typeof info.capabilities !== "object" || Array.isArray(info.capabilities)) {
++        return null;
++      }
++      const caps = info.capabilities;
++      for (const flag of ["turn_operation_idempotency", "turn_operation_lookup"]) {
++        if (flag in caps && typeof caps[flag] !== "boolean") return null;
++      }
++      const hasValidCapabilities =
++        typeof caps.turn_operation_idempotency === "boolean" ||
++        typeof caps.turn_operation_lookup === "boolean" ||
++        Object.keys(caps).length === 0 ||
++        Object.values(caps).every((value) => typeof value === "boolean" || typeof value === "number");
++      if (!hasValidCapabilities) return null;
++      runtimeCapabilities = caps;
++    } else if (
++      info.service === "codewhale-runtime-api" ||
++      typeof info.runtime_api_version === "string" ||
++      typeof info.codewhale_version === "string" ||
++      typeof info.version === "string"
++    ) {
++      runtimeCapabilities = {};
++    } else {
++      return null;
++    }
++  } catch (error) {
++    if (error?.status === 404) {
++      runtimeCapabilities = {};
++    } else {
++      return null;
++    }
++  } finally {
++    if (timer) clearTimeout(timer);
++  }
++  return runtimeCapabilities;
++}
++await loadRuntimeCapabilities();
+ 
+ const client = new WSClient({
+   botId: config.botId,
+@@ -122,15 +183,18 @@ function splitReply(text) {
+   return splitMessage(text, config.maxReplyChars, config.maxReplyBytes);
+ }
+ 
+-function replyChunks(frame, chunks) {
++function replyChunks(frame, chunks, shouldContinue = null) {
+   return chun
+```
+
+**File**: `integrations/wecom-bridge/src/lib.mjs` (modified, +13/-2)
+```diff
+@@ -187,9 +187,20 @@ export function helpText() {
+   ].join("\n");
+ }
+ 
++export function patchTurnCursor(store, chatId, threadId, turnId, patch = {}) {
++  const current = store.data?.chats?.[chatId];
++  if (!turnId || current?.threadId !== threadId || current?.activeTurnId !== turnId) {
++    return Promise.resolve(null);
++  }
++  return store.patchChat(chatId, {
++    ...patch,
++    updatedAt: new Date().toISOString()
++  });
++}
++
+ export class ThreadStore extends CoreThreadStore {
+-  constructor(filePath) {
+-    super(filePath, { privateMode: true });
++  constructor(filePath, options = {}) {
++    super(filePath, { ...options, privateMode: true });
+   }
+ }
+ 
+```
+
+**File**: `integrations/wecom-bridge/test/lib.test.mjs` (modified, +26/-1)
+```diff
+@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
+ import path from "node:path";
+ import test from "node:test";
+ 
+-import { ThreadStore, validateBridgeConfig, isApprovalResponse, isDenyResponse, sanitizeFilename, formatPublicError, assertWecomAck, createStreamReply } from "../src/lib.mjs";
++import { ThreadStore, patchTurnCursor, validateBridgeConfig, isApprovalResponse, isDenyResponse, sanitizeFilename, formatPublicError, assertWecomAck, createStreamReply } from "../src/lib.mjs";
+ 
+ // ─── ThreadStore ─────────────────────────────────────────────────
+ 
+@@ -259,3 +259,28 @@ test("assertWecomAck and createStreamReply treat resolved non-zero errcode as fa
+   await streamer.update("hello", true);
+   assert.deepEqual(calls.map((c) => c.id), ["s1", "s2"]);
+ });
++
++test("patchTurnCursor updates only matching chatId, threadId, and activeTurnId", async (t) => {
++  const dir = await mkdtemp(path.join(tmpdir(), "codewhale-wecom-cursor-"));
++  t.after(() => rm(dir, { recursive: true, force: true }));
++  const store = await ThreadStore.open(path.join(dir, "thread-map.json"));
++  await store.setChat("chat-1", {
++    threadId: "thread-1",
++    activeTurnId: "turn-1",
++    lastSeq: 2,
++    updatedAt: "2000-01-01T00:00:00.000Z"
++  });
++
++  const updated = await patchTurnCursor(store, "chat-1", "thread-1", "turn-1", { lastSeq: 5 });
++  assert.equal(updated.lastSeq, 5);
++  assert.notEqual(updated.updatedAt, "2000-01-01T00:00:00.000Z");
++
++  assert.equal(await patchTurnCursor(store, "chat-1", "thread-2", "turn-1", { lastSeq: 9 }), null);
++  assert.equal(await patchTurnCursor(store, "chat-1", "thread-1", "turn-2", { lastSeq: 9 }), null);
++  assert.equal(await patchTurnCursor(store, "chat-1", "thread-1", "", { lastSeq: 9 }), null);
++  assert.equal((await store.getChat("chat-1")).lastSeq, 5);
++
++  await store.patchChat("chat-1", { activeTurnId: null });
++  assert.equal(await patchTurnCursor(store, "chat-1", "thread-1", "turn-1", { activeTurnId: "turn-1" }), null);
++  assert.equal((await store.getChat("chat-1")).activeTurnId, null);
++});
+```
+
+**File**: `integrations/wecom-bridge/test/runtime.test.mjs` (modified, +1917/-3)
+```diff
+@@ -1,7 +1,8 @@
+ import assert from "node:assert/strict";
+ import { execFile } from "node:child_process";
++import { createHash } from "node:crypto";
+ import { once } from "node:events";
+-import { mkdtemp, rm, writeFile } from "node:fs/promises";
++import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+ import { createServer } from "node:http";
+ import { tmpdir } from "node:os";
+ import path from "node:path";
+@@ -26,7 +27,11 @@ export class WSClient extends EventEmitter {
+       send: (msgid, content) => this.listeners("message")[0]({ body: {
+         msgid, chatid: "fixture-chat", from: { userid: "fixture-user" }, msgtype: "text", text: { content }
+       } }),
++      sendMedia: (msgid, msgtype, payload) => this.listeners("message")[0]({ body: {
++        msgid, chatid: "fixture-chat", from: { userid: "fixture-user" }, msgtype, [msgtype]: payload
++      } }),
+       onReply: (hook) => { this.replyHook = hook; },
++      onDownload: (hook) => { this.downloadHook = hook; },
+       control: async (route) => {
+         const response = await fetch(process.env.CODEWHALE_RUNTIME_URL + route, { method: "POST" });
+         if (!response.ok) throw new Error("Fixture request failed: " + route);
+@@ -39,6 +44,10 @@ export class WSClient extends EventEmitter {
+       process.exit(1);
+     });
+   }
++  async downloadFile(url, aeskey) {
++    if (this.downloadHook) return this.downloadHook(url, aeskey);
++    throw new Error("unexpected downloadFile");
++  }
+   async replyStream(frame, id, text, finish) {
+     const reply = { messageId: frame.body.msgid, id, text, finish };
+     calls.push(reply);
+@@ -57,11 +66,15 @@ export function resolve(specifier, context, nextResolve) {
+ `;
+ 
+ async function runBridge(t, handleRequest, {
+-  scenario = async ({ send }) => send("message-1", "Send an example"), input = null, timeoutMs = 900_000
++  scenario = async ({ send }) => send("message-1", "Send an example"), input = null, timeoutMs = 900_000, requestTimeoutMs = 15_000, initialThreadMap = null, threadMapPath = null
+ } = {}) {
+   const dir = await mkdtemp(path.join(tmpdir(), "codewhale-wecom #replies-"));
+   t.after(() => rm(dir, { recursive: true, force: true }));
+   await writeFile(path.join(dir, "transport.mjs"), transport(scenario, input));
++  const mapPath = threadMapPath || path.join(dir, "thread-map.json");
++  if (initialThreadMap) {
++    await writeFile(mapPath, JSON.stringify(initialThreadMap));
++  }
+   const loaderPath = path.join(dir, "loader.mjs");
+   await writeFile(loaderPath, loader);
+ 
+@@ -85,11 +98,12 @@ async function runBridge(t, handleRequest, {
+       WECOM_BOT_ID: "fixture-bot",
+       WECOM_BOT_SECRET: "fixture-secret",
+       WECOM_CHAT_ALLOWLIST: "fixture-user",
+-      WECOM_THREAD_MAP_PATH: path.join(dir, "thread-map.json"),
++      WECOM_THREAD_MAP_PATH: mapPath,
+       CODEWHALE_RUNTIME_TOKEN: "fixture-token",
+       CODEWHALE_RUNTIME_URL: `http://127.0.0.1:${server.address().port}`,
+       CODEWHALE_WORKSPACE: dir,
+       CODEWHALE_TURN_TIMEOUT_MS: String(timeoutMs),
++      CODEWHALE_RUNTIME_REQUEST_TIMEOUT_MS: String(requestTimeoutMs),
+     },
+   });
+   const receipt = stdout.split("\n").find((line) => line.startsWith("REPLIES "));
+@@ -319,3 +333,1903 @@ for (const [decision, status, reply] of [["allow", "completed", "Approved answer
+     assert.equal(result.finished.activeTurnId, null);
+   });
+ }
++
++test("/interrupt does not resurrect a turn that finished before the POST replies", async (t) => {
++  let stream;
++  let releaseInterrupt;
++  let interruptEnteredResolve;
++  const interruptEntered = new Promise((resolve) => { interruptEnteredResolve = resolve; });
++  const interruptGate = new Promise((resolve) => { releaseInterrupt = resolve; });
++  const { calls, result } = await runBridge(t, async (route, response) => {
++    switch (route) {
++      case "POST /v1/threads": return { id: "thread-1" };
++      case "GET /v1/threads/thread-1": return {
++        latest_seq: stream ? 1 : 0,
++        turns: stream ? [{ id: "turn-1", status: "in_progress" }] : []
++      };
++      case "POST /v1/threads/thread-1/turns": return { turn: { id: "turn-1" } };
++      case "GET /v1/threads/thread-1/events":
++        stream = response;
++        stream.writeHead(200, { "content-type": "text/event-stream" });
++        writeEvents(stream, 1, 1, [delta("working")]);
++        return;
++      case "POST /v1/threads/thread-1/turns/turn-1/interrupt":
++        interruptEnteredResolve();
++        await interruptGate;
++        return { id: "turn-1", status: "interrupted" };
++      case "POST /fixture/wait-interrupt":
++        await interruptEntered;
++        return {};
++      case "POST /fixture/finish-and-release":
++        writeEvents(stream, 1, 2, [terminal()]);
++        stream.end();
++        return {};
++      case "POST /fixture/release-interrupt":
++        releaseInterrupt();
++        return {};
++    }
++  }, {
++    scenario: async ({ send, onReply, control, readChat }) => {
++      let resolvePreview;
++      const preview =
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #7897** (closed): add PROJECT_OVERVIEW.md (@gaoxinghui2014-beep)
-- **PR #7896** (2026-12-22): fix(engine): treat omitted tool parameters as undeclared, not unsupported (@SparkofSpike)
-- **PR #7894** (2026-12-21): fix(telegram-bridge): avoid resurrecting cleared activeTurnId on interrupt (@NieZhuZhu)
-- **PR #7892** (2026-12-21): fix(memory): match opening fence marker and length in markdown import (@NieZhuZhu)
-- **PR #7891** (2026-12-21): fix(wecom-bridge): keep streaming turn events if the start notice fails (@NieZhuZhu)
-- **PR #7890** (2026-12-21): fix(runtime-sdk): bound HTTP error body reads before buffering (@NieZhuZhu)
+- **PR #7963** (2026-12-24): fix(engine): return the grep_files matches found before the time limit (@akzarma)
+- **PR #7960** (2026-12-24): fix: share one diagnostics wait across all files edited by a tool call (@1RB)
+- **PR #7957** (2026-12-24): perf(tui-kit): wrap printable ASCII code by slices, not by grapheme (@Ciastekbatak)
+- **PR #7955** (2026-12-24): fix(telegram-bridge): preserve terminal turn text, handle busy 409 safely, and guard /compact (@NieZhuZhu)
+- **PR #7951** (2026-12-24): fix(dingtalk-bridge): guard idle /answer and preserve terminal turn status (@NieZhuZhu)
+- **PR #7948** (2026-12-24): fix(engine): match grep_files globs with a wildcard before ** (@ksuvar)
 
 ---
 
@@ -2482,23 +3278,27 @@ Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. security): tighten command review, path rules and session access
+## X. tui): keep live thinking excerpts and cell revisions current
 
 **RULE**:
-When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in codewhale-hq/Codewhale. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `changes/tui-highlight-and-transcript-perf.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in codewhale-hq/Codewhale. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b6eba4a1`: security): tighten command review, path rules and session access. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ab41f291`: tui): keep live thinking excerpts and cell revisions current. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `changes/tui-highlight-and-transcript-perf.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
- "codewhale-paths",
- "tempfile",
- "codewhale-sanitize",
+---
+section: Changed
+issues: #7908
+prs: #7947
+credit: @NieZhuZhu
+---
+Long terminal transcripts and live overlays now scroll and stream more smoothly by caching syntax-highlighted code blocks across width changes, invalidating only changed active cells, and rebuilding flattened transcript lines incrementally.
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2508,7 +3308,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b6eba4a1` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ab41f291` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

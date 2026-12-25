@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-25T02:33:56.901Z",
+  "last_updated": "2026-12-25T02:47:42.789Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3306,14 +3306,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-moby-buildkit",
-      "content_hash": "9c09d1a534621f36fdc8177d27280013bb94bc08cd286bd7b811be321bbadb2c",
-      "verified_at": "2026-12-22T15:14:55.173Z",
+      "content_hash": "997e1c1590705b259ae51661af01efffd77c38eb10a5df87064e39e55e13848c",
+      "verified_at": "2026-12-25T02:47:41.532Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T15:14:55.173Z"
+      "last_updated": "2026-12-25T02:47:41.532Z"
     },
     "microsoft/agent-governance-toolkit": {
       "repository": "microsoft/agent-governance-toolkit",
@@ -4041,14 +4041,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-codewhale-hq-codewhale",
-      "content_hash": "953ac5fd6e72faf6b8df4f17f717a7d0e8ea2c0c9a6c46fe5a2cc880f01fa666",
-      "verified_at": "2026-12-23T19:42:49.161Z",
+      "content_hash": "285df0242d0fa9400a2d8afd00eba391bff3a7a4ad377df1f002233b4feadb98",
+      "verified_at": "2026-12-25T02:47:33.040Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-23T19:42:49.161Z"
+      "last_updated": "2026-12-25T02:47:33.040Z"
     },
     "zulip/zulip": {
       "repository": "zulip/zulip",
@@ -4701,14 +4701,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-rustcrypto-hashes",
-      "content_hash": "f355946ec4a810893d41bf1f1bca9a8b159bfb8e372c3ce430742471ed456dd9",
-      "verified_at": "2026-12-24T19:56:56.133Z",
+      "content_hash": "fcbdd45eedd060b588618f79e47ef5cbad24db3d94cda51f1dc6bf5de5ac19fc",
+      "verified_at": "2026-12-25T02:47:42.789Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-24T19:56:56.133Z"
+      "last_updated": "2026-12-25T02:47:42.789Z"
     },
     "onlook-dev/onlook": {
       "repository": "onlook-dev/onlook",
@@ -11736,14 +11736,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-mohamedrejeb-compose-rich-editor",
-      "content_hash": "bb8ed46f818747de0facdcc27b96f4fc5b9d0617c0eb48d4405f78486784f5cf",
-      "verified_at": "2026-12-10T12:20:21.437Z",
+      "content_hash": "f76b5f0cca268f3f536f753a9dae80a0ee2d0edbaecdc4152b0abe99930f839e",
+      "verified_at": "2026-12-25T02:47:38.514Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-10T12:20:21.437Z"
+      "last_updated": "2026-12-25T02:47:38.514Z"
     },
     "meshtastic/Meshtastic-Android": {
       "repository": "meshtastic/Meshtastic-Android",
@@ -18996,14 +18996,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-autotrust-jev-35b-nvfp4",
-      "content_hash": "da1dc90e9ffd5d2a0425532a63f1bc12de5f7160d55643f70abe29c6888b9478",
-      "verified_at": "2026-12-20T03:56:15.766Z",
+      "content_hash": "d2193a4d6bf1898830006dc266697ed1c24cb93bf3dfca3d66e71f1b736daa23",
+      "verified_at": "2026-12-25T02:47:30.176Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-20T03:56:15.766Z"
+      "last_updated": "2026-12-25T02:47:30.176Z"
     },
     "Abiray/MiniMax-H3-Image-GGUF": {
       "repository": "Abiray/MiniMax-H3-Image-GGUF",

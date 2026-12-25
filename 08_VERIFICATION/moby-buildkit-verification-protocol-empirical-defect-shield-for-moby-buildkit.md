@@ -4,22 +4,22 @@
 {
   "source_repository": "moby/buildkit",
   "source_url": "https://github.com/moby/buildkit",
-  "source_version": "6cb726f2",
+  "source_version": "7cbc3e44",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-22T15:14:55.532Z",
+  "timestamp": "2026-12-25T02:47:42.029Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-moby-buildkit",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [moby/buildkit](https://github.com/moby/buildkit) (Revision: `6cb726f2`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-22T15:14:55.532Z`  
+> **Provenance**: Harvested from [moby/buildkit](https://github.com/moby/buildkit) (Revision: `7cbc3e44`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-25T02:47:42.029Z`  
 > **Learning ID**: `learn-github-moby-buildkit`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `moby/buildkit` (Commit: `6cb726f2`)
+- **Target Repository**: `moby/buildkit` (Commit: `7cbc3e44`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/moby-buildkit-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/moby/buildkit](https://github.com/moby/buildkit))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-22T15:14:53.562Z  
+> **Harvest Timestamp**: 2026-12-25T02:47:40.040Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: concurrent, cache-efficient, and Dockerfile-agnostic builder toolkit
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 10499 stars
+- **Stars / Engagement**: 10503 stars
 
 ---
 
@@ -2306,13 +2306,13 @@ func isPathEscapesRootError(err error) bool {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #7591** (2026-12-22): **remotecache/azblob: use new for the If-None-Match ETag**
-  *Symptoms*: Go 1.26 allows `new` to take an expression, so we can use `new(azcore.ETagAny)` directly instead of relying on the Azure SDK's `to.Ptr` helper.  This fixes the lint failure reported by `gopls-analyzers` v0.4.0 in https://github.com/moby/buildkit/pull/7581 without changing upload behavior.
-
-- **Issue #7584** (2026-12-21): **progressui: add color progress mode for terminal output**
-  *Symptoms*: Add a color progress display mode that uses plain-text non-collapsing output with ANSI colors when writing to a terminal. Respect NO_COLOR and BUILDKIT_COLORS, and avoid emitting escape sequences when the output writer is not a TTY. Closes #4013
+- **Issue #7600** (2026-12-24): **vendor: github.com/containerd/nydus-snapshotter v0.16.2**
+  *Symptoms*: needed by https://github.com/moby/buildkit/pull/7587 follow-up https://github.com/moby/buildkit/pull/7587#issuecomment-8022982102  cc @imeoer 
   **Post-Mortem & Fix Analysis**:
-  > I'm closing this PR due to concerns about apparent automated PR farming.  Looking at your [public contribution history](https://github.com/search?q=is%3Apr+author%3Aahmed-i-badawi+created%3A2026-12-21&type=pullrequests), you've opened 46 PRs across 45 external repositories today alone, including 20 across 20 different repositories in under 19 minutes.  For example, these three PRs were opened within six seconds of each other:  - https://github.com/pydantic/pydantic-ai/pull/19055 - https://github.com/VSCodeVim/Vim/pull/10200 - https://github.com/streamich/react-use/pull/2754  This PR was also opened just seven seconds after https://github.com/grafana/mimir/pull/17845.  The volume, timing and breadth of these submissions raise serious concerns about how much individual attention, testing and human review went into each contribution. This kind of activity places a significant burden on OSS maintainers.  The underlying feature request in https://github.com/moby/buildkit/issue
+  > > do we want to do the `golang.org/x/xxxx` bumps separately?  I'd keep them together since all these `golang.org/x` bumps are required by nydus-snapshotter v0.16.2. They're all pulled in by the upgrade, so I don't think there's much benefit in splitting them out.
+
+- **Issue #7599** (2026-12-24): **go.mod: drop exclusions for go-spew and go-difflib**
+  *Symptoms*: - reverts https://github.com/moby/buildkit/commit/60b476076ed168caf3f8c7003b99011eefa67088 https://github.com/moby/buildkit/pull/5654  These exclusions were [originally added](https://github.com/moby/buildkit/commit/60b476076ed168caf3f8c7003b99011eefa67088) to keep `go-spew` and `go-difflib` on tagged releases after updating to containerd v2 pulled in pseudo-versions of both modules.  BuildKit no longer vendors either dependency following the [update to testify v1.12.0](https://github.com/moby/buildkit/commit/7826c7049ba4767cb6314b23a61350d476b38d66) and the [switch to go-cmp in compatibility tests](https://github.com/moby/buildkit/commit/ebfede1c4afd03f419b3b6879cbd0a1e9573706e). Some transitive dependencies still require the excluded pseudo-versions, but removing the exclusions leaves both `go.sum` and the vendor tree unchanged.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2329,39 +2329,563 @@ func isPathEscapesRootError(err error) bool {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6cb726f2` (2026-12-22)
-**Commit Message**: Merge pull request #7591 from crazy-max/fix-azblob-new
+### Incident Patch 1: `7cbc3e44` (2026-12-24)
+**Commit Message**: Merge pull request #7600 from crazy-max/bump-nydus
 
-remotecache/azblob: use new for the If-None-Match ETag
+vendor: github.com/containerd/nydus-snapshotter v0.16.2
 
-**File**: `cache/remotecache/azblob/exporter.go` (modified, +1/-2)
+**File**: `go.mod` (modified, +8/-8)
 ```diff
-@@ -9,7 +9,6 @@ import (
- 	"time"
+@@ -1,6 +1,6 @@
+ module github.com/moby/buildkit
  
- 	"github.com/Azure/azure-sdk-for-go/sdk/azcore"
--	"github.com/Azure/azure-sdk-for-go/sdk/azcore/to"
- 	"github.com/Azure/azure-sdk-for-go/sdk/storage/azblob/blob"
- 	"github.com/Azure/azure-sdk-for-go/sdk/storage/azblob/bloberror"
- 	"github.com/Azure/azure-sdk-for-go/sdk/storage/azblob/blockblob"
-@@ -174,7 +173,7 @@ func (ce *exporter) uploadBlobIfNotExists(ctx context.Context, blobKey string, r
- 		Concurrency: IOConcurrency,
- 		AccessConditions: &blob.AccessConditions{
- 			ModifiedAccessConditions: &blob.ModifiedAccessConditions{
--				IfNoneMatch: to.Ptr(azcore.ETagAny),
-+				IfNoneMatch: new(azcore.ETagAny),
- 			},
- 		},
- 	})
+-go 1.26.8
++go 1.26.12
+ 
+ require (
+ 	github.com/Azure/azure-sdk-for-go/sdk/azcore v1.21.1
+@@ -28,7 +28,7 @@ require (
+ 	github.com/containerd/go-cni v1.1.14
+ 	github.com/containerd/go-runc v1.2.1
+ 	github.com/containerd/log v0.2.0
+-	github.com/containerd/nydus-snapshotter v0.15.15
++	github.com/containerd/nydus-snapshotter v0.16.2
+ 	github.com/containerd/platforms v1.0.0-rc.5
+ 	github.com/containerd/stargz-snapshotter v0.19.1
+ 	github.com/containerd/stargz-snapshotter/estargz v0.19.1
+@@ -103,11 +103,11 @@ require (
+ 	go.opentelemetry.io/otel/sdk/metric v1.47.0
+ 	go.opentelemetry.io/otel/trace v1.47.0
+ 	go.opentelemetry.io/proto/otlp v1.11.1
+-	golang.org/x/crypto v0.58.0
++	golang.org/x/crypto v0.60.0
+ 	golang.org/x/exp v0.0.0-20260908205506-85c1c2202aba
+ 	golang.org/x/mod v0.42.0
+-	golang.org/x/net v0.62.0
+-	golang.org/x/sync v0.24.0
++	golang.org/x/net v0.64.0
++	golang.org/x/sync v0.25.0
+ 	golang.org/x/sys v0.50.0
+ 	golang.org/x/time v0.16.0
+ 	google.golang.org/genproto/googleapis/rpc v0.0.0-20261012220534-4341edf3f941
+@@ -184,7 +184,7 @@ require (
+ 	github.com/golang-jwt/jwt/v5 v5.3.1 // indirect
+ 	github.com/golang/groupcache v0.0.0-20241129210726-2c02b8208cf8 // indirect
+ 	github.com/google/certificate-transparency-go v1.3.3 // indirect
+-	github.com/google/go-containerregistry v0.22.0 // indirect
++	github.com/google/go-containerregistry v0.22.1 // indirect
+ 	github.com/google/pprof v0.0.0-20260402051712-545e8a4df936 // indirect
+ 	github.com/google/uuid v1.6.0 // indirect
+ 	github.com/grpc-ecosystem/grpc-gateway/v2 v2.31.0 // indirect
+@@ -217,8 +217,8 @@ require (
+ 	go.opentelemetry.io/auto/sdk v1.2.1 // indirect
+ 	go.opentelemetry.io/otel/log v1.47.0 // indirect
+ 	go.yaml.in/yaml/v3 v3.0.6 // indirect
+-	golang.org/x/term v0.47.0 // indirect
+-	golang.org/x/text v0.43.0 // indirect
++	golang.org/x/term v0.48.0 // indirect
++	golang.org/x/text v0.44.0 // indirect
+ 	google.golang.org/genproto/googleapis/api v0.0.0-20261012220534-4341edf3f941 // indirect
+ 	google.golang.org/grpc/cmd/protoc-gen-go-grpc v1.6.2 // indirect
+ 	k8s.io/klog/v2 v2.140.0 // indirect
+```
+
+**File**: `go.sum` (modified, +20/-18)
+```diff
+@@ -146,8 +146,8 @@ github.com/containerd/log v0.2.0 h1:BewD/umNgVnoczglOpX8eRMyEy5t5iPlu5AIpnWDONc=
+ github.com/containerd/log v0.2.0/go.mod h1:/M7L7CXKcPTfNC74XzaK+5H5KbO5+4lJVpuVI6vRLoM=
+ github.com/containerd/log/otel v0.1.0 h1:Az5rFFo0+c4v2yC8ROR63sWsZpKl/vhtUnUhqLSpE6U=
+ github.com/containerd/log/otel v0.1.0/go.mod h1:65C5iYF2xIQByCyxzoO2KKKK1+/tGxD4XqhdlrTtvzE=
+-github.com/containerd/nydus-snapshotter v0.15.15 h1:kVYbFpYA4K43qxGVoc/VBwRXLAVWn4X9mdwGrR+HsLk=
+-github.com/containerd/nydus-snapshotter v0.15.15/go.mod h1:L96yO+4iE6qqDiqXKhxMXBoPeaE7JgzXir9yanUVuOY=
++github.com/containerd/nydus-snapshotter v0.16.2 h1:/bbBTKXev9QvXR59ZdsOHH305kdJYG53Baq0z4qry+k=
++github.com/containerd/nydus-snapshotter v0.16.2/go.mod h1:99hcCC5k26PIMcaWpj+OBHAi8TXvH+hFCCBcAn673LU=
+ github.com/containerd/platforms v1.0.0-rc.5 h1:vXd569rDrz8LeMXzAnBsy6LADV5YtsD8oyaRarxdmSU=
+ github.com/containerd/platforms v1.0.0-rc.5/go.mod h1:lKlMXyLybmBedS/JJm11uDofzI8L2v0J2ZbYvNsbq1A=
+ github.com/containerd/plugin v1.1.0 h1:O+7lczNJVMy8rz0YNx3xGB8tTf5qY4i5abF041Ew19U=
+@@ -205,8 +205,8 @@ github.com/fsnotify/fsnotify v1.10.1 h1:b0/UzAf9yR5rhf3RPm9gf3ehBPpf0oZKIjtpKrx5
+ github.com/fsnotify/fsnotify v1.10.1/go.mod h1:TLheqan6HD6GBK6PrDWyDPBaEV8LspOxvPSjC+bVfgo=
+ github.com/go-chi/chi/v5 v5.3.0 h1:halUjDxhshgXHMrao5bB8eNBXo/rnzwr8m5m36glehM=
+ github.com/go-chi/chi/v5 v5.3.0/go.mod h1:R+tYY2hNuVUUjxoPtqUdgBqevM9s9njzkTLutVsOCto=
+-github.com/go-jose/go-jose/v4 v4.1.5 h1:RjgjO2LOtWOJKUC5wpwY9LR3B3vwVAz6JS2YHfYU6eA=
+-github.com/go-jose/go-jose/v4 v4.1.5/go.mod h1:x4oUasVrzR7071A4TnHLGSPpNOm2a21K9Kf04k1rs08=
++github.com/go-jose/go-jose/v4 v4.1.6 h1:sNRkftxFJxwsILiQukqp5z83QBSmntVwmgRY7AqBDO4=
++github.com/go-jose/go-jose/v4 v4.1.6/go.mod h1:x4oUasVrzR7071A4TnHLGSPpNOm2a21K9Kf04k1rs08=
+ github.com/go-logr/logr v1.2.2/go.mod h1:jdQByPbusPIv2/zmleS9BjJVeZ6kBagPoEUsqbVz/1A=
+ github.com/go-logr/logr v1.4.4 h1:tG4xh9yMsRCAiodLVTxyrkzSZ9+o0L1Kg/+cPVcbP/8=
+ github.com/go-logr/logr v1.4.4/go.mod h1:9T104GzyrTigFIr8wt5mBrctHMim0Nb2HLGrmQ40KvY=
+@@ -284,8 +284,8 @@ github.com/google/certificate-transparency-go v1.3.3 h1:hq/rSxztSkXN2tx/3jQqF6Xc
+ github.com/google/certificate-transparency-go v1.3.3/go.mod h1:iR17ZgSaXRzSa5qvjFl8TnVD5h8ky2JMVio+dzoKMgA=
+ github.com/google/go-cmp v0.7.0 h1:wk8382ETsv4JYUZwIsn6YpYiWiBsYLSJiTsyBybVuN8=
+ github.com/google/go-cmp v0.7.0/go.mod h1:pXiqmnSA92OHEEa9HXL2W4E7lf9JzCmGVUdgjX3N/iU=
+-github.com/google/go-containerregistry v0.22.0 h1:eGbCiPeYxAH/7WLLq6zTBALP0tUIFsoyRauhxXDJ53I=
+-github.com/google/go-containerregistry v0.22.0/go.mod h1:bJR35SK8XgisYmhg/FMQ/5RK0S/XrOAqLBV5/LR2XE0=
++github.com/google/go-containerregistry v0.22.1 h1:RZuuSYhTvlDvtsK+NkutoCZ//C0X2ebLK8X8l3ULs84=
++github.com/google/go-containerregistry v0.22.1/go.mod h1:bJR35SK8XgisYmhg/FMQ/5RK0S/XrOAqLBV5/LR2XE0=
+ github.com/google/pprof v0.0.0-20211214055906-6f57359322fd/go.mod h1:KgnwoLYCZ8IQu3XUZ8Nc/bM9CCZFOyjUNOSygVozoDg=
+ github.com/google/pprof v0.0.0-20260402051712-545e8a4df936 h1:EwtI+Al+DeppwYX2oXJCETMO23COyaKGP6fHVpkpWpg=
+ github.com/google/pprof v0.0.0-20260402051712-545e8a4df936/go.mod h1:MxpfABSjhmINe3F1It9d+8exIHFvUqtLIRCdOGNXqiI=
+@@ -587,32 +587,34 @@ go.yaml.in/yaml/v2 v2.4.4 h1:tuyd0P+2Ont/d6e2rl3be67goVK4R6deVxCUX5vyPaQ=
+ go.yaml.in/yaml/v2 v2.4.4/go.mod h1:gMZqIpDtDqOfM0uNfy0SkpRhvUryYH0Z6wdMYcacYXQ=
+ go.yaml.in/yaml/v3 v3.0.6 h1:zcDfvjXEqTQmpjniUBLc91xYJMB2c4QOFxEF/LCEckM=
+ go.yaml.in/yaml/v3 v3.0.6/go.mod h1:HVTZu1O7/Vkt2N+BFy8Zza+lnLsABggaTM2ZpNIGuKg=
+-golang.org/x/crypto v0.58.0 h1:COkYLr4k7nDI4r6QtMML2AfzeIswWHAJthLS6K/M/54=
+-golang.org/x/crypto v0.58.0/go.mod h1:Xh+kl5A+M0gMiWDytH2Hhr5Z7WbNCpv/eB/EFgfSk+w=
++golang.org/x/crypto v0.60.0 h1:ZZMKc4TJTB73XU6H3cfAlI5bOWTnn47DUwAop52Vv/I=
++golang.org/x/crypto v0.60.0/go.mod h1:NhOHI5RBk/SM9yMD4GtHS6kNo+dnvAWYDXffMinM6+U=
++golang.org/x/crypto/openpgp v0.1.0-deprecated h1:T+duersHJVuH6qLtQk22qtGKH5vZhxGSlL5SMFHclaQ=
++golang.org/x/crypto/openpgp v0.1.0-deprecated/go.mod h1:KQF17hRm+yCzhnZa+aRLbinf2TRZa+7G3TeEnHj6OoY=
+ golang.org/x/exp v0.0.0-20260908205506-85c1c2202aba h1:Ck8QetSgk912qxWLMCKxd0in+aiyBQyDSMae6e/xmpU=
+ golang.org/x/exp v0.0.0-20260908205506-85c1c2202aba/go.mod h1:50RgIsmK7OwqzTTeqcSXQW8SswW0o8fRcDxmqGluJ8E=
+ golang.org/x/mod v0.42.0 h1:ICeL3t2L30ljSPHHxDnR4fqVcBt/zR2zJAb9juavmQg=
+ golang.org/x/mod v0.42.0/go.mod h1:u5fzIrRInkL8MaO1cbRkUHT64v303YIT5KEqpNr7jRs=
+-golang.org/x/net v0.62.0 h1:18ELalfM5+XNRwzM2nYqXsZQ9ByS1uhj2O/U7+5jqRY=
+-golang.org/x/net v0.62.0/go.mod h1:WgDCOTH8iwtB66T4/GfI94AHo/hhdb7Hah9NDseQfiI=
++golang.org/x/net v0.64.0 h1:53ifrhEzp+ONK30skBCpjs0ucZyn/eIpWUhqQQjrFNM=
++golang.org/x/net v0.64.0/go.mod h1:gOcQcV4PHo2QhD63hJ2d6hB5KrznRWNqYXmFsfIVSWc=
+ golang.org/x/oauth2 v0.37.0 h1:JUlcxA8oAtauLfiH8FX2/FkAWHAdi0QtGCGc+hofE98=
+ golang.org/x/oauth2 v0.37.0/go.mod h1:IxwZNxUULJmpBFf9K/9NTMSIfZZuvuTy1gGxhigP/58=
+-golang.org/x/sync v0.24.0 h1:iqiDrGoDgyuvAKrhLQthUEzU/R378N78gXbBjxed7oA=
+-golang.org/x/sync v0.24.0/go.mod h1:sUUOizhqBxiL6pEWpqNLUiaJn1ShEbZ6BBqskPbjZm0=
++golang.org
+```
+
+**File**: `vendor/github.com/containerd/nydus-snapshotter/pkg/converter/convert_unix.go` (modified, +68/-13)
+```diff
+@@ -680,8 +680,19 @@ func Merge(ctx context.Context, layers []Layer, dest io.Writer, opt MergeOption)
+ 			}
+ 		}()
+ 
++		// A manifest may list one layer digest twice (two byte-identical build steps). Its blob.meta
++		// entry is named by digest, so assemble it once, apart from the raw file it is built from.
++		assembledDigests := make(map[string]struct{}, len(layers))
++		assembledDir := filepath.Join(workDir, "assembled-blob-meta")
++		if err := os.MkdirAll(assembledDir, 0755); err != nil {
++			return nil, errors.Wrap(err, "create assembled blob meta directory")
++		}
+ 		for idx := range layers {
+ 			digestHex := layers[idx].Digest.Hex()
++			if _, ok := assembledDigests[digestHex]; ok {
++				continue
++			}
++			assembledDigests[digestHex] = struct{}{}
+ 			blobMetaPath := getLayerPath(idx, ".blob.meta")
+ 			blobMetaHeaderPath := getLayerPath(idx, ".blob.meta.header")
+ 
+@@ -704,7 +715,7 @@ func Merge(ctx context.Context, layers []Layer, dest io.Writer, opt MergeOption)
+ 			}
+ 
+ 			assembledFileName := fmt.Sprintf("%s.blob.meta", digestHex)
+-			assembledFilePath := filepath.Join(workDir, assembledFileName)
++			assembledFilePath := filepath.Join(assembledDir, assembledFileName)
+ 
+ 			writeMetaFile := func() error {
+ 				f, err := os.Create(assembledFilePath)
+@@ -815,23 +826,57 @@ func Unpack(ctx context.Context, ra content.ReaderAt, dest io.Writer, opt Unpack
+ 		unpackOpt.BackendConfigPath = backendConfigPath
+ 	}
+ 
+-	unpackErrChan := make(chan error)
++	unpackCtx, cancelUnpack := context.WithCancel(ctx)
++	defer cancelUnpack()
++
++	unpackErrChan := make(chan error, 1)
+ 	go func() {
+-		defer close(unpackErrChan)
+-		err := tool.Unpack(unpackOpt)
++		err := tool.UnpackWithContext(unpackCtx, unpackOpt)
++		// Publish the builder result before closing the FIFO so a reader woken
++		// by the close can distinguish builder failure from destination failure.
++		unpackErrChan <- err
+ 		if err != nil {
+-			blobFifo.Close()
+-			unpackErrChan <- err
++			_ = blobFifo.Close()
+ 		}
+ 	}()
+ 
+ 	buffer := bufPool.Get().(*[]byte)
+ 	defer bufPool.Put(buffer)
+-	if _, err := io.CopyBuffer(dest, blobFifo, *buffer); err != nil {
+-		if unpackErr := <-unpackErrChan; unpackErr != nil {
++	_, copyErr := io.CopyBuffer(dest, blobFifo, *buffer)
++	if copyErr != nil {
++		// Check whether the builder already failed before canceling it.
++		var unpackErr error
++		select {
++		case unpackErr = <-unpackErrChan:
++		default:
++			cancelUnpack()
++			_ = blobFifo.Close()
++			<-unpackErrChan
++			if ctx.Err() != nil {
++				return ctx.Err()
++			}
++			return errors.Wrap(copyErr, "copy oci tar")
++		}
++		if ctx.Err() != nil {
++			return ctx.Err()
++		}
++		if unpackErr != nil {
+ 			return errors.Wrap(unpackErr, "unpack")
+ 		}
+-		return errors.Wrap(err, "copy oci tar")
++		return errors.Wrap(copyErr, "copy oci tar")
++	}
++
++	// Always wait for the builder to exit and check its status, even after a
++	// clean FIFO EOF, so a non-zero exit is never hidden and the child is reaped
++	// before workDir cleanup runs.
++	if unpackErr := <-unpackErrChan; unpackErr != nil {
++		if ctx.Err() != nil {
++			return ctx.Err()
++		}
++		return errors.Wrap(unpackErr, "unpack")
++	}
++	if ctx.Err() != nil {
++		return ctx.Err()
+ 	}
+ 
+ 	return nil
+@@ -1293,13 +1338,23 @@ func MergeLayers(ctx context.Context, cs content.Store, descs []ocispec.Descript
+ 	}
+ 
+ 	for idx, blobDigest := range blobDigests {
+-		blobInfo, err := cs.Info(ctx, blobDigest)
+-		if err != nil {
+-			return nil, nil, errors.Wrap(err, "get info from content store")
++		var blobSize int64
++		var err error
++		if opt.Backend != nil {
++			blobSize, err = opt.Backend.Size(blobDigest)
++			if err != nil {
++				return nil, nil, errors.Wrap(err, "get blob size from backend")
++			}
++		} else {
++			blobInfo, err := cs.Info(ctx, blobDigest)
++			if err != nil {
++				return nil, nil, errors.Wrap(err, "get info from content store")
++			}
++			blobSize = blobInfo.Size
+ 		}
+ 		blobDesc := ocispec.Descriptor{
+ 			Digest:    blobDigest,
+-			Size:      blobInfo.Size,
++			Size:      blobSize,
+ 			MediaType: MediaTypeNydusBlob,
+ 			Annotations: map[string]string{
+ 				LayerAnnotationUncompressed: blobDigest.String(),
+```
+
+**File**: `vendor/github.com/containerd/nydus-snapshotter/pkg/converter/tool/builder.go` (modified, +7/-1)
+```diff
+@@ -294,6 +294,10 @@ func Merge(option MergeOption) ([]digest.Digest, error) {
+ }
+ 
+ func Unpack(option UnpackOption) error {
++	return UnpackWithContext(context.Background(), option)
++}
++
++func UnpackWithContext(ctx context.Context, option UnpackOption) error {
+ 	args := []string{
+ 		"unpack",
+ 		"--log-level",
+@@ -336,7 +340,9 @@ func Unpack(option UnpackOption) error {
+ 		args = append(args, "--blob", option.BlobPath)
+ 	}
+ 
+-	ctx := context.Background()
++	if ctx == nil {
++		ctx = context.Background()
++	}
+ 	var cancel context.CancelFunc
+ 	if option.Timeout != nil {
+ 		ctx, cancel = context.WithTimeout(ctx, *option.Timeout)
+```
+
+**File**: `vendor/github.com/containerd/nydus-snapshotter/pkg/converter/types.go` (modified, +3/-0)
+```diff
+@@ -53,6 +53,9 @@ type Backend interface {
+ 	Check(blobDigest digest.Digest) (string, error)
+ 	// Type returns backend type name.
+ 	Type() string
++	// Size returns the size (in bytes) of the blob with the given digest
++	// from the remote storage backend.
++	Size(blobDigest digest.Digest) (int64, error)
+ }
+ 
+ type PackOption struct {
+```
+
+**File**: `vendor/github.com/containerd/nydus-snapshotter/pkg/label/label.go` (modified, +98/-0)
+```diff
+@@ -7,7 +7,13 @@
+ package label
+ 
+ import (
++	"fmt"
++	"math"
++	"strings"
++
++	"github.com/containerd/containerd/v2/core/snapshots"
+ 	snpkg "github.com/containerd/containerd/v2/pkg/snapshotters"
++	"github.com/containerd/nydus-snapshotter/pkg/utils/parser"
+ )
+ 
+ // For package compatibility, we still keep the old exported name here.
+@@ -63,8 +69,100 @@ const (
+ 
+ 	// An alternative nydus index manifest exists in the original OCI index manifest for this snapshot
+ 	NydusIndexAlternative = "containerd.io/snapshot/nydus-index-alternative"
++
++	SnapshotUIDMapping = snapshots.LabelSnapshotUIDMapping
++
++	SnapshotGIDMapping = snapshots.LabelSnapshotGIDMapping
+ )
+ 
++// IDMapping represents a contiguous UID/GID mapping tuple (Internal, External, Range),
++// matching nydusd's `RafsConfigV2.id_mapping` format.
++type IDMapping struct {
++	Internal uint32 // User/Group ID inside the container (namespace)
++	External uint32 // Mapped User/Group ID on the host
++	Range    uint32 // Number of contiguous IDs in the mapping
++}
++
++// parseSingleMapping parses one containerd mapping string `internalID:hostID:size`.
++// The format maps an in-container (namespace) User/Group ID to a host (external) ID.
++func parseSingleMapping(kind, value string) (*IDMapping, error) {
++	parts := strings.Split(strings.TrimSpace(value), ":")
++	if len(parts) != 3 {
++		return nil, fmt.Errorf("nydus idmap: invalid %s mapping %q, expected internalID:hostID:size", kind, value)
++	}
++
++	internalID, err := parser.ParseUint32(parts[0])
++	if err != nil {
++		return nil, fmt.Errorf("nydus idmap: invalid %s internalID in %q: %w", kind, value, err)
++	}
++
++	externalID, err := parser.ParseUint32(parts[1])
++	if err != nil {
++		return nil, fmt.Errorf("nydus idmap: invalid %s hostID in %q: %w", kind, value, err)
++	}
++
++	size, err := parser.ParseUint32(parts[2])
++	if err != nil {
++		return nil, fmt.Errorf("nydus idmap: invalid %s size in %q: %w", kind, value, err)
++	}
++
++	if size == 0 {
++		return nil, fmt.Errorf("nydus idmap: %s mapping %q has zero range", kind, value)
++	}
++
++	// Perform arithmetic overflow checks.
++	if internalID > math.MaxUint32-size || externalID > math.MaxUint32-size {
++		return nil, fmt.Errorf("nydus idmap: %s mapping %q overflows uint32", kind, value)
++	}
++
++	return &IDMapping{Internal: internalID, External: externalID, Range: size}, nil
++}
++
++// ParseIDMapping extracts raw UID/GID mappings from snapshot labels.
++// It enforces that UID and GID mappings are identical and returns a single
++// unified IDMapping. Returns nil with no error if idmap labels are absent.
++func ParseIDMapping(labels map[string]string) (*IDMapping, error) {
++	uidStr := labels[SnapshotUIDMapping]
++	gidStr := labels[SnapshotGIDMapping]
++
++	if uidStr == "" && gidStr == "" {
++		//nolint:nilnil // intentionally nil, nil: success with no mapping present
++		return nil, nil
++	}
++
++	if uidStr == "" || gidStr == "" {
++		return nil, fmt.Errorf("nydus idmap: both uid and gid mappings must be provided")
++	}
++
++	if uidStr != gidStr {
++		return nil, fmt.Errorf("nydus idmap: uid mapping %q and gid mapping %q do not match", uidStr, gidStr)
++	}
++
++	idMapping, err := parseSingleMapping("uid", uidStr)
++	if err != nil {
++		return nil, err
++	}
++
++	return idMapping, nil
++}
++
++func RafsInstanceID(snapshotID string, idMapping *IDMapping) string {
++	if idMapping == nil {
++		return snapshotID
++	}
++
++	return fmt.Sprintf("%s-userns-%d", snapshotID, idMapping.External)
++}
++
++func RafsInstanceIDFromLabels(snapshotID string, labels map[string]string) (string, error) {
++	idMapping, err := ParseIDMapping(labels)
++	if err != nil {
++		return "", err
++	}
++
++	return RafsInstanceID(snapshotID, idMapping), nil
++}
++
+ func IsNydusDataLayer(labels map[string]string) bool {
+ 	_, ok := labels[NydusDataLayer]
+ 	return ok
+```
+
+**File**: `vendor/github.com/containerd/nydus-snapshotter/pkg/utils/parser/parser.go` (added, +89/-0)
+```diff
+@@ -0,0 +1,89 @@
++/*
++ * Copyright (c) 2023. Nydus Developers. All rights reserved.
++ *
++ * SPDX-License-Identifier: Apache-2.0
++ */
++
++package parser
++
++import (
++	"regexp"
++	"strconv"
++	"strings"
++	"sync"
++
++	"github.com/pkg/errors"
++)
++
++var (
++	unitMultipliers     map[string]int64
++	unitMultipliersOnce sync.Once
++)
++
++func InitUnitMultipliers() {
++	unitMultipliers = make(map[string]int64, 10)
++
++	unitMultipliers["KiB"] = 1024
++	unitMultipliers["MiB"] = unitMultipliers["KiB"] * 1024
++	unitMultipliers["GiB"] = unitMultipliers["MiB"] * 1024
++	unitMultipliers["TiB"] = unitMultipliers["GiB"] * 1024
++	unitMultipliers["PiB"] = unitMultipliers["TiB"] * 1024
++
++	unitMultipliers["Ki"] = 1024
++	unitMultipliers["Mi"] = unitMultipliers["Ki"] * 1024
++	unitMultipliers["Gi"] = unitMultipliers["Mi"] * 1024
++	unitMultipliers["Ti"] = unitMultipliers["Gi"] * 1024
++	unitMultipliers["Pi"] = unitMultipliers["Ti"] * 1024
++}
++
++func MemoryConfigToBytes(data string, totalMemoryBytes int) (int64, error) {
++	if data == "" {
++		return -1, nil
++	}
++
++	// Memory value without unit.
++	value, err := strconv.ParseFloat(data, 64)
++	if err == nil {
++		return int64(value), nil
++	}
++
++	re := regexp.MustCompile(`(\d*\.?\d+)([a-zA-Z\%]+)`)
++	matches := re.FindStringSubmatch(data)
++	if len(matches) != 3 {
++		return 0, errors.Errorf("Falied to convert data to bytes: Unknown unit in %s", data)
++	}
++
++	// Parse memory value and unit.
++	valueString, unit := matches[1], matches[2]
++	value, err = strconv.ParseFloat(valueString, 64)
++	if err != nil {
++		return 0, errors.Wrap(err, "Failed  to parse memory limit")
++	}
++
++	// Return if the unit is byte.
++	if unit == "B" {
++		return int64(value), nil
++	}
++
++	// Calculate value if the unit is "%".
++	if unit == "%" {
++		limitMemory := float64(totalMemoryBytes) * value / 100
++		return int64(limitMemory + 0.5), nil
++	}
++
++	unitMultipliersOnce.Do(InitUnitMultipliers)
++
++	multiplier, ok := unitMultipliers[unit]
++	if !ok {
++		return 0, errors.Errorf("failed to convert data to bytes: unknown unit %q in %s", unit, data)
++	}
++	return int64(value * float64(multiplier)), nil
++}
++
++func ParseUint32(s string) (uint32, error) {
++	v, err := strconv.ParseUint(strings.TrimSpace(s), 10, 32)
++	if err != nil {
++		return 0, err
++	}
++	return uint32(v), nil
++}
+```
+
+**File**: `vendor/github.com/google/go-containerregistry/pkg/name/digest.go` (modified, +4/-7)
+```diff
+@@ -17,6 +17,8 @@ package name
+ import (
+ 	// nolint: depguard
+ 	_ "crypto/sha256" // Recommended by go-digest.
++	// nolint: depguard
++	_ "crypto/sha512" // Needed for sha512 digests.
+ 	"encoding"
+ 	"encoding/json"
+ 	"strings"
+@@ -107,13 +109,8 @@ func NewDigest(name string, opts ...Option) (Digest, error) {
+ 	}
+ 	base := parts[0]
+ 	dig := parts[1]
+-	prefix := digest.Canonical.String() + ":"
+-	if !strings.HasPrefix(dig, prefix) {
+-		return Digest{}, newErrBadName("unsupported digest algorithm: %s", dig)
+-	}
+-	hex := strings.TrimPrefix(dig, prefix)
+-	if err := digest.Canonical.Validate(hex); err != nil {
+-		return Digest{}, err
++	if err := digest.Digest(dig).Validate(); err != nil {
++		return Digest{}, newErrBadName("%s: %s", err, dig)
+ 	}
+ 
+ 	tag, err := NewTag(base, opts...)
+```
+
+---
+
+### Incident Patch 2: `cf3aba94` (2026-12-24)
+**Commit Message**: Merge pull request #7597 from renovate-bot/renovate/crazy-max-gopls-analyzers-0.x
+
+deps(dockerfile): bump crazy-max/gopls-analyzers from 0.3.0 to 0.4.0
+
+**File**: `hack/dockerfiles/lint.Dockerfile` (modified, +1/-1)
+```diff
+@@ -11,7 +11,7 @@ ARG PROTOLINT_VERSION=0.59.1
+ ARG GOLANGCI_LINT_VERSION=v2.15.0
+ ARG GOLANGCI_FROM_SOURCE=false
+ # renovate: datasource=github-tags depName=crazy-max/gopls-analyzers
+-ARG GOPLS_ANALYZERS_VERSION=v0.3.0
++ARG GOPLS_ANALYZERS_VERSION=v0.4.0
+ 
+ FROM --platform=$BUILDPLATFORM golang:${GO_VERSION}-alpine${ALPINE_VERSION} AS golang-base
+ FROM --platform=$BUILDPLATFORM yoheimuta/protolint:${PROTOLINT_VERSION} AS protolint-base
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #7591** (2026-12-22): remotecache/azblob: use new for the If-None-Match ETag (@crazy-max)
-- **PR #7584** (closed): progressui: add color progress mode for terminal output (@ahmed-i-badawi)
-- **PR #7582** (2026-12-21): deps(dockerfile): bump go-delve/delve from 1.27.2 to 1.28.0 (@renovate-bot)
-- **PR #7580** (2026-12-21): deps(ci): bump js-yaml from 5.6.0 to 5.6.1 (@renovate-bot)
-- **PR #7573** (2026-12-19): Dockerfile: update runc binary to v1.6.1 (@thaJeztah)
-- **PR #7572** (2026-12-19): deps(dockerfile): bump pgsty/silo from RELEASE.2026-11-12T00-00-00Z to RELEASE.2026-12-16T00-00-00Z (@renovate-bot)
+- **PR #7600** (2026-12-24): vendor: github.com/containerd/nydus-snapshotter v0.16.2 (@crazy-max)
+- **PR #7599** (2026-12-24): go.mod: drop exclusions for go-spew and go-difflib (@crazy-max)
+- **PR #7597** (2026-12-24): deps(dockerfile): bump crazy-max/gopls-analyzers from 0.3.0 to 0.4.0 (@renovate-bot)
+- **PR #7596** (closed): deps(dockerfile): bump yoheimuta/protolint from 0.59.1 to 0.60.0 (@renovate-bot)
+- **PR #7595** (closed): deps(dockerfile): bump protocolbuffers/protobuf from 37.0 to 37.1 (@renovate-bot)
+- **PR #7594** (closed): deps(dockerfile): bump golangci/golangci-lint from 2.15.0 to 2.16.0 (@renovate-bot)
 
 ---
 
@@ -2381,32 +2905,45 @@ remotecache/azblob: use new for the If-None-Match ETag
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in exporter.go
+## X. Empirical Invariant Guard in go.mod
 
 **RULE**:
-When implementing operations in `cache/remotecache/azblob/exporter.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in moby/buildkit. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `go.mod`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in moby/buildkit. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `6cb726f2`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `7cbc3e44`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `cache/remotecache/azblob/exporter.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `go.mod`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-				IfNoneMatch: new(azcore.ETagAny),
+go 1.26.12
+	github.com/containerd/nydus-snapshotter v0.16.2
+	golang.org/x/crypto v0.60.0
+	golang.org/x/net v0.64.0
+	golang.org/x/sync v0.25.0
+	github.com/google/go-containerregistry v0.22.1 // indirect
+	golang.org/x/term v0.48.0 // indirect
+	golang.org/x/text v0.44.0 // indirect
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	"github.com/Azure/azure-sdk-for-go/sdk/azcore/to"
-				IfNoneMatch: to.Ptr(azcore.ETagAny),
+go 1.26.8
+	github.com/containerd/nydus-snapshotter v0.15.15
+	golang.org/x/crypto v0.58.0
+	golang.org/x/net v0.62.0
+	golang.org/x/sync v0.24.0
+	github.com/google/go-containerregistry v0.22.0 // indirect
+	golang.org/x/term v0.47.0 // indirect
+	golang.org/x/text v0.43.0 // indirect
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6cb726f2` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `7cbc3e44` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

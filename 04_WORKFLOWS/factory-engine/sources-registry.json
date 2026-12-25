@@ -2,9 +2,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-25T01:52:54.976Z",
+    "lastChecked": "2026-12-25T02:47:41.230Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-25T01:52:54.976Z"
+    "lastVerified": "2026-12-25T02:47:41.230Z"
   },
   "lancedb-lancedb": {
     "name": "lancedb/lancedb",
@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-25T02:34:00.816Z",
-    "lastVerified": "2026-12-25T02:34:00.816Z",
+    "lastChecked": "2026-12-25T02:47:47.181Z",
+    "lastVerified": "2026-12-25T02:47:47.181Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -871,9 +871,9 @@
   "influxdata-influxdb": {
     "name": "influxdb",
     "officialUrl": "https://github.com/influxdata/influxdb",
-    "lastChecked": "2026-12-23T18:44:46.111Z",
+    "lastChecked": "2026-12-25T02:47:38.587Z",
     "revisionIdentifier": "185688a5",
-    "lastVerified": "2026-12-23T18:44:46.111Z"
+    "lastVerified": "2026-12-25T02:47:38.587Z"
   },
   "burntsushi-ripgrep": {
     "name": "BurntSushi/ripgrep",
@@ -1250,14 +1250,14 @@
     "officialUrl": "https://github.com/RustCrypto/hashes",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-24T19:56:53.657Z",
-    "lastVerified": "2026-12-24T19:56:53.657Z",
+    "lastChecked": "2026-12-25T02:47:41.436Z",
+    "lastVerified": "2026-12-25T02:47:41.436Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-rustcrypto-hashes",
-    "contentHash": "f355946ec4a810893d41bf1f1bca9a8b159bfb8e372c3ce430742471ed456dd9",
-    "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "contentHash": "fcbdd45eedd060b588618f79e47ef5cbad24db3d94cda51f1dc6bf5de5ac19fc",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -1612,11 +1612,21 @@
     "lastVerified": "2026-12-23T21:32:11.023Z"
   },
   "moby-buildkit": {
-    "name": "buildkit",
+    "name": "moby/buildkit",
     "officialUrl": "https://github.com/moby/buildkit",
-    "lastChecked": "2026-12-23T21:32:13.519Z",
-    "revisionIdentifier": "6cb726f2",
-    "lastVerified": "2026-12-23T21:32:13.519Z"
+    "sourceType": "github",
+    "technology": "Go",
+    "lastChecked": "2026-12-25T02:47:40.040Z",
+    "lastVerified": "2026-12-25T02:47:40.040Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-moby-buildkit",
+    "contentHash": "997e1c1590705b259ae51661af01efffd77c38eb10a5df87064e39e55e13848c",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "cilium-cilium": {
     "name": "cilium",
@@ -7748,6 +7758,57 @@
     "contentHash": "bc21c6eb345529dd78cc0fc590b8fec38125e8a42a1bd2146f20c4d700c7ca9d",
     "promotedRulesCount": 1,
     "recentFixesCount": 1,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "codewhale-hq-codewhale": {
+    "name": "codewhale-hq/Codewhale",
+    "officialUrl": "https://github.com/codewhale-hq/Codewhale",
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-25T02:47:30.885Z",
+    "lastVerified": "2026-12-25T02:47:30.885Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-codewhale-hq-codewhale",
+    "contentHash": "285df0242d0fa9400a2d8afd00eba391bff3a7a4ad377df1f002233b4feadb98",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 15,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-autotrust-jev-35b-nvfp4": {
+    "name": "autotrust/AutoTrust-Decider-Pro-35B-NVFP4",
+    "officialUrl": "https://huggingface.co/autotrust/JEV-35B-NVFP4",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-25T02:47:28.969Z",
+    "lastVerified": "2026-12-25T02:47:28.969Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-autotrust-jev-35b-nvfp4",
+    "contentHash": "d2193a4d6bf1898830006dc266697ed1c24cb93bf3dfca3d66e71f1b736daa23",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "mohamedrejeb-compose-rich-editor": {
+    "name": "MohamedRejeb/compose-rich-editor",
+    "officialUrl": "https://github.com/MohamedRejeb/compose-rich-editor",
+    "sourceType": "github",
+    "technology": "Kotlin",
+    "lastChecked": "2026-12-25T02:47:36.375Z",
+    "lastVerified": "2026-12-25T02:47:36.375Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-mohamedrejeb-compose-rich-editor",
+    "contentHash": "f76b5f0cca268f3f536f753a9dae80a0ee2d0edbaecdc4152b0abe99930f839e",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 24,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
