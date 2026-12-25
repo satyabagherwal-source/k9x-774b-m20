@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261223-QXNH",
-    "timestamp": "2026-12-23T16:33:41.597Z",
-    "repository": "abenzerps/Qwen-Image-2.1-Turbo-Quantized",
-    "learningId": "learn-huggingface-abenzerps-qwen-image-2-1-uncensored-gguf",
-    "contentHash": "a26325c0d4f93a3aa52ec61e43ee07d7dd70edafc4cc93323f035df0256b6be0",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261223-R3HS",
     "timestamp": "2026-12-23T16:33:49.168Z",
     "repository": "storybookjs/storybook",
@@ -7492,6 +7477,21 @@
     "contentHash": "f8975ae211f28bb30289aa26bcadf22a91ee2df693d631f7b55c47303edb74d9",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261225-X9O1",
+    "timestamp": "2026-12-25T22:17:52.945Z",
+    "repository": "CrawlCove/hreflang-checker",
+    "learningId": "learn-github-crawlcove-hreflang-checker",
+    "contentHash": "22dac964aca8cd4cd20f574a8a1adad529ba9f5033e6b7912cfc9c7a7f8a3544",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

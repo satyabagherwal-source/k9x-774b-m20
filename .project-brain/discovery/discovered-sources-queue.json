@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-25T21:52:52.544Z",
+  "updated_at": "2026-12-25T22:18:00.352Z",
   "stats": {
-    "total_discovered": 22843,
-    "approved_pending_harvest": 21723,
+    "total_discovered": 22847,
+    "approved_pending_harvest": 21727,
     "harvested_count": 0,
     "rejected_count": 1120,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 21669,
+      "COMMUNITY_AND_EXPERT": 21673,
       "OFFICIAL_DOCUMENTATION": 691,
       "STANDARDS_AND_SPECIFICATIONS": 262,
       "ENGINEERING_BLOGS": 16,
@@ -494738,6 +494738,94 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/fallow-rs-fallow-learnings.md",
         "fileName": "fallow-rs-fallow-learnings.md"
+      }
+    },
+    "SRC-B5A8872CD178": {
+      "id": "SRC-B5A8872CD178",
+      "url": "https://${s/",
+      "title": "https://${s/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-25T22:17:59.431Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/crawlcove-crawlcove-hreflang-checker-learnings.md",
+        "fileName": "crawlcove-crawlcove-hreflang-checker-learnings.md"
+      }
+    },
+    "SRC-2C1F3EDAA24E": {
+      "id": "SRC-2C1F3EDAA24E",
+      "url": "https://github.com/CrawlCove/hreflang-checker/archive/refs/tags/v1.1.1.tar.gz",
+      "title": "https://github.com/CrawlCove/hreflang-checker/archive/refs/tags/v1.1.1.tar.gz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-25T22:17:59.952Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/crawlcove-crawlcove-hreflang-checker-learnings.md",
+        "fileName": "crawlcove-crawlcove-hreflang-checker-learnings.md"
+      }
+    },
+    "SRC-AFB1E4C3DF50": {
+      "id": "SRC-AFB1E4C3DF50",
+      "url": "https://github.com/CrawlCove/hreflang-checker/archive/refs/tags/v1.1.2.tar.gz",
+      "title": "https://github.com/CrawlCove/hreflang-checker/archive/refs/tags/v1.1.2.tar.gz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-25T22:18:00.173Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/crawlcove-crawlcove-hreflang-checker-learnings.md",
+        "fileName": "crawlcove-crawlcove-hreflang-checker-learnings.md"
+      }
+    },
+    "SRC-BF75FBE1C15E": {
+      "id": "SRC-BF75FBE1C15E",
+      "url": "https://github.com/CrawlCove/hreflang-checker/archive/refs/tags/v1.0.0.tar.gz",
+      "title": "https://github.com/CrawlCove/hreflang-checker/archive/refs/tags/v1.0.0.tar.gz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-25T22:18:00.352Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/crawlcove-crawlcove-hreflang-checker-learnings.md",
+        "fileName": "crawlcove-crawlcove-hreflang-checker-learnings.md"
       }
     }
   }

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-25T22:06:28.236Z",
+  "last_updated": "2026-12-25T22:18:06.210Z",
   "total_verified_learnings": 9415,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 41057,
+  "total_items": 41058,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112083,9 +112083,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "6a3b1d1e6e410c7cd74176ede5eb5c3a51dd283222b4b999ea5986f5795f6092",
+      "content_hash": "092f6ec0557173fdfff995410e904204bbf771737a0ea4adcb178009a5320ea8",
       "domain_letter": "D",
-      "persisted_at": "2026-12-25T22:06:25.777Z"
+      "persisted_at": "2026-12-25T22:18:03.846Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112095,9 +112095,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "c49d9a841696cd5f4aa710a9b0b9d538d20e9f020ae2f369b47f8c78bfac35af",
+      "content_hash": "52d0a22d9d831539bf34993e23170f848492ab97244eaf166368deff5fea5328",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T22:06:26.057Z"
+      "persisted_at": "2026-12-25T22:18:04.186Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -238081,9 +238081,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "e5a767108524065e0cf8703360c6351cc13b31b40120ac36428aa6de250283b8",
+      "content_hash": "68958acd8b66e8d5493de895ab45935bfecf2765f086e788131501d93f898268",
       "domain_letter": "H",
-      "persisted_at": "2026-12-25T07:31:03.165Z"
+      "persisted_at": "2026-12-25T22:18:05.840Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas",
@@ -238093,9 +238093,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-bootsplash-learnings",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "aa66616da4015def59f5e40bbe405ecb23ad841cb46234e24ccc594cc7fdd428",
+      "content_hash": "5bc023f015eb0c2a504ab0061612d355e63e0d6be73623f15bc86d7308876277",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T07:31:03.485Z"
+      "persisted_at": "2026-12-25T22:18:06.210Z"
     },
     "learn-github-onehumanbeing-esp32-iphone-agent": {
       "learning_id": "learn-github-onehumanbeing-esp32-iphone-agent",
@@ -274950,8 +274950,8 @@
       "slug": "crawlcove-crawlcove-hreflang-checker",
       "platform": "github",
       "source_url": "https://github.com/CrawlCove/crawlcove-hreflang-checker",
-      "source_version": "a836b0c9",
-      "content_hash": "ec6f8fc2cd5e2fc0b275ba30e9bd8885ee585029f2899c97e22ec282b954adb9",
+      "source_version": "7bb01787",
+      "content_hash": "22dac964aca8cd4cd20f574a8a1adad529ba9f5033e6b7912cfc9c7a7f8a3544",
       "dossier_path": "07_PROJECT_LEARNING/crawlcove-crawlcove-hreflang-checker-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/crawlcove-crawlcove-hreflang-checker-learnings.md",
       "promoted_rules": [
@@ -274971,7 +274971,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T09:43:32.787Z",
+      "verified_at": "2026-12-25T22:17:52.447Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -275013,10 +275013,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-crawlcove-crawlcove-hreflang-checker-technical-construction-intelligence-crawlco.md",
       "title": "Technical Construction Intelligence: CrawlCove/hreflang-checker Core Invariants",
       "repository": "CrawlCove/hreflang-checker",
-      "source_version": "a05c6bc3",
-      "content_hash": "ed938524d9c7844187b296abdf8c303cf9b79acba84a4c580a976d5e3ebe048b",
+      "source_version": "7bb01787",
+      "content_hash": "fc65b8f5bbf6eb685be3e1bc350bba4a17e88196ad0b20ce401758248b2fae4e",
       "domain_letter": "H",
-      "persisted_at": "2026-11-16T02:06:33.498Z"
+      "persisted_at": "2026-12-25T22:17:53.865Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-crawlcove-hreflang-checker": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-crawlcove-hreflang-checker",
@@ -275025,10 +275025,10 @@
       "relative_path": "08_VERIFICATION/crawlcove-crawlcove-hreflang-checker-verification-protocol-empirical-defect-shie.md",
       "title": "Verification Protocol: Empirical Defect Shield for CrawlCove/hreflang-checker",
       "repository": "CrawlCove/hreflang-checker",
-      "source_version": "a836b0c9",
-      "content_hash": "131def621b9486b06a63cb3b449767818206c9c0d2fb73510ac54f75153420ec",
+      "source_version": "7bb01787",
+      "content_hash": "703624b5db934336d9e6b43d22cf111231c219d46ba9f8a8d04e3cb414c399df",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T09:43:34.115Z"
+      "persisted_at": "2026-12-25T22:17:54.292Z"
     },
     "candidate_directive-readme-crawl-cove-banner": {
       "item_id": "candidate_directive-readme-crawl-cove-banner",
@@ -275050,9 +275050,9 @@
       "title": "Technical Construction Intelligence: crawlcove-crawlcove-hreflang-checker-learnings Core Invariants",
       "repository": "crawlcove-crawlcove-hreflang-checker-learnings",
       "source_version": "HEAD",
-      "content_hash": "91f141930798129ec2d7942081124561d040cfa5875bd7d92c83cf57d1e7df20",
+      "content_hash": "ce95e84747f3072b2dd0823afaebb8af21939658c8c17fb593eed7bad85debf7",
       "domain_letter": "H",
-      "persisted_at": "2026-11-16T02:06:36.721Z"
+      "persisted_at": "2026-12-25T22:18:01.290Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-crawlcove-crawlcove-hreflang-c": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-crawlcove-crawlcove-hreflang-c",
@@ -275062,9 +275062,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for crawlcove-crawlcove-hreflang-checker-learnings",
       "repository": "crawlcove-crawlcove-hreflang-checker-learnings",
       "source_version": "HEAD",
-      "content_hash": "cf318e43e8f3c7454c4aa3db3ea1933aba1589b1151cfa3df01d35d36433d45f",
+      "content_hash": "4c5d60b74bb4843a12575cd05a451ff75328109f6c5af83a2a26419f26890346",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T09:43:46.024Z"
+      "persisted_at": "2026-12-25T22:18:01.684Z"
     },
     "learn-github-crate-ci-typos": {
       "learning_id": "learn-github-crate-ci-typos",
@@ -275504,9 +275504,9 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "9bc71d37f9bcd7810ef16e41a83f1b0125c393985a038703a0bdda0d8f98ae95",
+      "content_hash": "04c80fd59a62768b69f23a0fc3ced83e4ab2f1302bf7806d39100a2cca0c6035",
       "domain_letter": "D",
-      "persisted_at": "2026-12-25T22:06:25.457Z"
+      "persisted_at": "2026-12-25T22:18:03.480Z"
     },
     "learn-github-prof18-feed-flow": {
       "learning_id": "learn-github-prof18-feed-flow",
@@ -464141,13 +464141,13 @@
       "item_id": "candidate_directive-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-8SGN-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-XJBN-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
       "title": "android): register newarch/oldarch as Kotlin source directories for AGP 9 built-",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "cbb18807bda50d94a0253a624a3e05378b3400dce96b035db8e4afba33416ee4",
+      "content_hash": "bc906346fa5a795b5774b86486516991a5ee07b3740357b126eb13ec017ee8cc",
       "domain_letter": "D",
-      "persisted_at": "2026-12-25T07:31:02.807Z"
+      "persisted_at": "2026-12-25T22:18:05.459Z"
     },
     "rule-12899": {
       "learning_id": "rule-12899",
@@ -573087,13 +573087,13 @@
       "item_id": "candidate_directive-index-skip-password-protected-pdfs-and-unsupported-security-handlers",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-IIX2-index-skip-password-protected-pdfs-and-unsupported-security-handlers.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-XHI4-index-skip-password-protected-pdfs-and-unsupported-security-handlers.md",
       "title": "index): skip password-protected PDFs and unsupported security handlers",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "1fd665a6b172c38bed564016385d7f0b6b588cc4f97b33e44b537c679091f32f",
+      "content_hash": "93d678e758053fc96926f8b5c4753fe0f0da0303cef94ded6ef992261c4f890c",
       "domain_letter": "D",
-      "persisted_at": "2026-12-25T22:06:25.096Z"
+      "persisted_at": "2026-12-25T22:18:03.101Z"
     },
     "candidate_directive-worker-stop-saving-a-cut-off-page-when-monolith-is-killed-before-it-finishes": {
       "item_id": "candidate_directive-worker-stop-saving-a-cut-off-page-when-monolith-is-killed-before-it-finishes",
@@ -578260,6 +578260,18 @@
       "content_hash": "db644fa47bad91cf2cc70cd71ff6506c30233d015e14ecfb72f9475c8d93f619",
       "domain_letter": "H",
       "persisted_at": "2026-12-25T22:06:22.665Z"
+    },
+    "candidate_directive-1-1-2-try-localhost-over-http-and-read-addresses-with-quotes-or-slips": {
+      "item_id": "candidate_directive-1-1-2-try-localhost-over-http-and-read-addresses-with-quotes-or-slips",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-XFT9-1-1-2-try-localhost-over-http-and-read-addresses-with-quotes-or-slips.md",
+      "title": "1.1.2: try localhost over http, and read addresses with quotes or slips",
+      "repository": "crawlcove-crawlcove-hreflang-checker-learnings",
+      "source_version": "HEAD",
+      "content_hash": "3e02a041f129f3171668faace5eaf9f7af64f540a5416f744bd4bb1c49cf9339",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-25T22:18:00.910Z"
     }
   },
   "ai-builder-brain": {

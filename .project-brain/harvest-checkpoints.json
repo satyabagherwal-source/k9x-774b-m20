@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-25T22:06:16.543Z",
+  "last_updated": "2026-12-25T22:17:53.050Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2946,14 +2946,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-crawlcove-hreflang-checker",
-      "content_hash": "ec6f8fc2cd5e2fc0b275ba30e9bd8885ee585029f2899c97e22ec282b954adb9",
-      "verified_at": "2026-12-01T09:43:33.141Z",
+      "content_hash": "22dac964aca8cd4cd20f574a8a1adad529ba9f5033e6b7912cfc9c7a7f8a3544",
+      "verified_at": "2026-12-25T22:17:53.049Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T09:43:33.141Z"
+      "last_updated": "2026-12-25T22:17:53.049Z"
     },
     "alecxe/scrapy-fake-useragent": {
       "repository": "alecxe/scrapy-fake-useragent",

@@ -1873,10 +1873,10 @@
     "repository": "CrawlCove/hreflang-checker",
     "platform": "github",
     "sourceUrl": "https://github.com/CrawlCove/crawlcove-hreflang-checker",
-    "sourceVersion": "a836b0c9",
+    "sourceVersion": "7bb01787",
     "license": "MIT",
-    "contentHash": "ec6f8fc2cd5e2fc0b275ba30e9bd8885ee585029f2899c97e22ec282b954adb9",
-    "lastHarvestedAt": "2026-12-01T09:43:33.130Z",
+    "contentHash": "22dac964aca8cd4cd20f574a8a1adad529ba9f5033e6b7912cfc9c7a7f8a3544",
+    "lastHarvestedAt": "2026-12-25T22:17:52.950Z",
     "learningId": "learn-github-crawlcove-hreflang-checker"
   },
   "alecxe-scrapy-fake-useragent": {

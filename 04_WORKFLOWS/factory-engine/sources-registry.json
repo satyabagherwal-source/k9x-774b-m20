@@ -2,9 +2,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-25T21:22:10.639Z",
+    "lastChecked": "2026-12-25T22:17:58.918Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-25T21:22:10.639Z"
+    "lastVerified": "2026-12-25T22:17:58.918Z"
   },
   "lancedb-lancedb": {
     "name": "lancedb/lancedb",
@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-25T22:06:20.719Z",
-    "lastVerified": "2026-12-25T22:06:20.719Z",
+    "lastChecked": "2026-12-25T22:17:58.926Z",
+    "lastVerified": "2026-12-25T22:17:58.926Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -1559,9 +1559,9 @@
   "zama-ai-tfhe-rs": {
     "name": "tfhe-rs",
     "officialUrl": "https://github.com/zama-ai/tfhe-rs",
-    "lastChecked": "2026-12-25T13:02:12.935Z",
+    "lastChecked": "2026-12-25T22:17:54.293Z",
     "revisionIdentifier": "de9af10f",
-    "lastVerified": "2026-12-25T13:02:12.935Z"
+    "lastVerified": "2026-12-25T22:17:54.293Z"
   },
   "alibaba-zvec": {
     "name": "alibaba/zvec",
@@ -2109,12 +2109,12 @@
     "lastVerified": "2026-12-25T06:49:13.382Z"
   },
   "flox-flox": {
-    "name": "flox/flox",
+    "name": "flox",
     "officialUrl": "https://github.com/flox/flox",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-23T23:07:54.912Z",
-    "lastVerified": "2026-12-23T23:07:54.912Z",
+    "lastChecked": "2026-12-25T22:17:44.013Z",
+    "lastVerified": "2026-12-25T22:17:44.013Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-flox-flox",
@@ -2123,7 +2123,8 @@
     "recentFixesCount": 5,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "dbdd59a1"
   },
   "hf-comfy-org-qwen-image-2.1": {
     "name": "Comfy-Org/Qwen-Image-2.1",
@@ -4733,9 +4734,9 @@
   "skytable-skytable": {
     "name": "skytable",
     "officialUrl": "https://github.com/skytable/skytable",
-    "lastChecked": "2026-12-24T11:03:10.914Z",
+    "lastChecked": "2026-12-25T22:17:56.592Z",
     "revisionIdentifier": "b5e93bbc",
-    "lastVerified": "2026-12-24T11:03:10.914Z"
+    "lastVerified": "2026-12-25T22:17:56.592Z"
   },
   "hf-meta-llama-llama-2-7b": {
     "name": "meta-llama/Llama-2-7b",
@@ -5328,9 +5329,9 @@
   "decodingai-magazine-llm-twin-course": {
     "name": "llm-twin-course",
     "officialUrl": "https://github.com/decodingai-magazine/llm-twin-course",
-    "lastChecked": "2026-12-24T14:42:10.605Z",
+    "lastChecked": "2026-12-25T22:17:51.580Z",
     "revisionIdentifier": "04e12f37",
-    "lastVerified": "2026-12-24T14:42:10.605Z"
+    "lastVerified": "2026-12-25T22:17:51.580Z"
   },
   "apache-zookeeper": {
     "name": "zookeeper",
@@ -9716,5 +9717,29 @@
     "lastChecked": "2026-12-25T22:06:00.818Z",
     "revisionIdentifier": "fd9b358e",
     "lastVerified": "2026-12-25T22:06:00.818Z"
+  },
+  "crawlcove-crawlcove-hreflang-checker": {
+    "name": "CrawlCove/hreflang-checker",
+    "officialUrl": "https://github.com/CrawlCove/crawlcove-hreflang-checker",
+    "sourceType": "github",
+    "technology": "TypeScript",
+    "lastChecked": "2026-12-25T22:17:51.861Z",
+    "lastVerified": "2026-12-25T22:17:51.861Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-crawlcove-hreflang-checker",
+    "contentHash": "22dac964aca8cd4cd20f574a8a1adad529ba9f5033e6b7912cfc9c7a7f8a3544",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "kdchang-reactjs101": {
+    "name": "reactjs101",
+    "officialUrl": "https://github.com/kdchang/reactjs101",
+    "lastChecked": "2026-12-25T22:17:48.962Z",
+    "revisionIdentifier": "9a6f238b",
+    "lastVerified": "2026-12-25T22:17:48.962Z"
   }
 }
