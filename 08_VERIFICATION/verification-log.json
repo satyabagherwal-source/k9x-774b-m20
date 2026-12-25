@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261223-PMW8",
-    "timestamp": "2026-12-23T05:20:50.217Z",
-    "repository": "metalbear-co/mirrord",
-    "learningId": "learn-github-metalbear-co-mirrord",
-    "contentHash": "fbe5c9eacbab5e09866144aa9c83183fd97b93b85d0d0e971bbf128d197c4e1c",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261223-PR02",
-    "timestamp": "2026-12-23T05:20:55.538Z",
-    "repository": "Kianuni/Erosion-CN",
-    "learningId": "learn-github-kianuni-erosion-cn",
-    "contentHash": "37402299f7e11c01b72e622f95beeeb01381e471cabddde5c20466bc30eeb6ed",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261223-PTPO",
     "timestamp": "2026-12-23T05:20:59.052Z",
     "repository": "gocd/gocd",
@@ -7492,6 +7462,36 @@
     "contentHash": "7cab9c0ccff15c0ebd67bf437fd418c614f3f4761afbca080d71cd1aff77061b",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261225-R2N5",
+    "timestamp": "2026-12-25T04:29:18.497Z",
+    "repository": "pyannote/speaker-diarization-community-1",
+    "learningId": "learn-huggingface-pyannote-speaker-diarization-community-1",
+    "contentHash": "49dd55f26a04ba66401aca085748e0c1b3831f675df89eea519e8e99b14aceec",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261225-R2ZJ",
+    "timestamp": "2026-12-25T04:29:18.943Z",
+    "repository": "astral-sh/uv",
+    "learningId": "learn-github-astral-sh-uv",
+    "contentHash": "c6d8f4e3a71aa717f8b71c48951bf426ef875d4bad970b3ed26c7cc002d37317",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

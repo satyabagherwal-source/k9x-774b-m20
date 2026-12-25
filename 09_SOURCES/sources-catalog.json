@@ -1555,8 +1555,8 @@
     "sourceUrl": "https://huggingface.co/pyannote/speaker-diarization-community-1",
     "sourceVersion": "hf-pyannote-speaker-diarization-community-1",
     "license": "Open-Source",
-    "contentHash": "1d25e7f41f70124a43646318d97fbe1b9e0332ddd4eae84753464d0bbd091d83",
-    "lastHarvestedAt": "2026-12-20T05:56:34.085Z",
+    "contentHash": "49dd55f26a04ba66401aca085748e0c1b3831f675df89eea519e8e99b14aceec",
+    "lastHarvestedAt": "2026-12-25T04:29:18.503Z",
     "learningId": "learn-huggingface-pyannote-speaker-diarization-community-1"
   },
   "hf-meta-models-muse-spark-open-816b-a42b": {
@@ -7823,10 +7823,10 @@
     "repository": "astral-sh/uv",
     "platform": "github",
     "sourceUrl": "https://github.com/astral-sh/uv",
-    "sourceVersion": "43f00e4a",
+    "sourceVersion": "26bb5c78",
     "license": "Apache-2.0",
-    "contentHash": "a4341d65ada8da146888297aa746d7c55d36a02712549e61ce63939e260cec35",
-    "lastHarvestedAt": "2026-12-22T19:08:05.437Z",
+    "contentHash": "c6d8f4e3a71aa717f8b71c48951bf426ef875d4bad970b3ed26c7cc002d37317",
+    "lastHarvestedAt": "2026-12-25T04:29:18.948Z",
     "learningId": "learn-github-astral-sh-uv"
   },
   "thaw-app-thaw": {

@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-25T04:15:43.529Z",
-  "total_cycles_completed": 20423,
-  "total_learnings_persisted": 20423,
+  "last_updated": "2026-12-25T04:29:19.083Z",
+  "total_cycles_completed": 20425,
+  "total_learnings_persisted": 20425,
   "total_rules_promoted": 17158,
   "history": [
-    {
-      "timestamp": "2026-12-24T10:37:50.621Z",
-      "repository": "react/metro",
-      "learningId": "learn-github-react-metro",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-24T10:37:53.588Z",
-      "repository": "aws/aws-cdk",
-      "learningId": "learn-github-aws-aws-cdk",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-24T10:37:56.187Z",
       "repository": "freenet/freenet-core",
@@ -1403,6 +1389,20 @@
       "repository": "oven-sh/bun",
       "learningId": "learn-github-oven-sh-bun",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-25T04:29:18.511Z",
+      "repository": "pyannote/speaker-diarization-community-1",
+      "learningId": "learn-huggingface-pyannote-speaker-diarization-community-1",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-25T04:29:19.083Z",
+      "repository": "astral-sh/uv",
+      "learningId": "learn-github-astral-sh-uv",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

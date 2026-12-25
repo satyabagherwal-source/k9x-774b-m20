@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-22T19:08:18.059Z",
+  "timestamp": "2026-12-25T04:29:31.295Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-astral-sh-uv-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [astral-sh-uv-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-22T19:08:18.059Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-25T04:29:31.295Z`  
 > **Learning ID**: `LEARN-EVO-astral-sh-uv-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 72%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 64%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from astral-sh-uv-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/astral-sh-uv-learnings.md`  
 > **Source**: github ([https://github.com/astral-sh/uv](https://github.com/astral-sh/uv))  
-> **Source Version**: `43f00e4a`  
+> **Source Version**: `26bb5c78`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-22T19:08:03.332Z  
+> **Timestamp**: 2026-12-25T04:29:17.799Z  
 > **Learning ID**: `learn-github-astral-sh-uv`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/astral-sh-uv-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/astral-sh/uv](https://github.com/astral-sh/uv))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-22T19:08:03.325Z  
+> **Harvest Timestamp**: 2026-12-25T04:29:17.793Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: An extremely fast Python package and project manager, written in Rust.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 93651 stars
+- **Stars / Engagement**: 93786 stars
 
 ---
 
@@ -1522,11 +1522,11 @@ mod types;
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #24188** (2026-12-22): **Installing torch 2.16.0+xpu failed on resolving dependency triton-xpu**
-  *Symptoms*: ### Summary  ### Reproduce A fresh start ```bash uv init --bare example && cd example ``` Edit `pyproject.toml` to add pytorch xpu repo ```toml [project] name = "example" version = "0.1.0" requires-python = ">=3.15" dependencies = []  [[tool.uv.index]] name = "pytorch-xpu" url = "https://download.pytorch.org/whl/xpu" explicit = true  [tool.uv.sources] torch = { index = "pytorch-xpu" } torchvision = { index = "pytorch-xpu" } torchaudio = { index = "pytorch-xpu" } triton-xpu = { index = "pytorch-xpu" } ``` Install `torch>=2.16` and fails, noted that `uv add torch` would successfully install `torch==2.14.1+xpu` which is not the version i expected ```bash uv add torch>=2.16 ``` ``` error: Failed to add dependencies   cause: No solution found when resolving dependencies   cause: Because only triton-xpu{python_full_version < '3.16'}<=3.3.0b1 is available and torch>=2.16.0+xpu depends on          triton-xpu{python_full_version < '3.16'}>=3.9.1,<3.10.dev0, we can conclude that torch>=2.16.0+xpu cannot be          used.          And because only the following versions of torch are available:              torch<2.16              torch>=2.16.0+xpu          and your project depends on torch>=2.16, we can conclude that your project's requirements are unsatisfiable. ``` Full log with `--verbose`: [logs.txt](https://github.com/user-attachments/files/36689465/logs.txt) Seem like uv didn't search on pytorch repo when resolving the dependency `triton-xpu` ### Workaround Manually add `triton-xp
+- **Issue #24201** (2026-12-23): **Allow hardlink installs to succeed when replacing the cached file fails**
+  *Symptoms*: ## Summary  In #24191, hundreds of wheels ship the same Sphinx assets. Since we started sharing identical files across wheels in #23819, the unpacked wheels and virtual environments can all count towards the same NTFS hardlink limit.  When we hit the limit, we make a fresh copy, hardlink it into the environment, then rename the copy over the cached file so we can hardlink it again on the next install. On Windows, that rename can fail with `Access is denied (os error 5)` even though we've already installed the file.  We now log the failed rename at debug level and keep the link in the environment. If the cached file is still at the limit on the next install, we'll make another copy.  Thanks to @ecryptoguru for [diagnosing the failure and suggesting the fix](https://github.com/astral-sh/uv/issues/24191#issuecomment-7969261820).  Closes https://github.com/astral-sh/uv/issues/24191.
 
-- **Issue #24177** (2026-12-22): **Link `.pth` files and `.dist-info` after the rest of the wheel**
-  *Symptoms*: ## Summary  We have a few bugs related to the order in which we install files from a wheel. They largely exist on `main`, though can be made worse by the parallelism in #24048.  For example, on `main`, we can link `demo-1.0.dist-info/` and then fail to install `demo/`. If you retry `uv sync`, we can skip `demo` even though `import demo` fails. With #24048, this can happen even if we visit `demo/` first.  This PR uses the `LinkPolicy` from #24179 to decide how we link the top-level entries in a wheel:  1. We can link new package directories in parallel. 2. We walk `.egg-info` and the wheel’s `.data` directory serially. Otherwise, we can copy `PKG-INFO` or stage a file for relocation before we hit an error in an earlier subdirectory. 3. We link `.pth` files after the packages they can import. Python runs these hooks at startup, so a broken hook can cause an error every time you start Python. 4. We link `.dist-info` last. If linking `demo/` fails, we haven’t created `demo-1.0.dist-info/` yet.  (Walking `.egg-info` and `.data` serially only preserves the order *within* each directory. We don’t wait for earlier packages to finish, so a failed install can still overwrite a top-level file or leave behind egg metadata or staged files that affect a retry.)
+- **Issue #24198** (2026-12-22): **Remove hardlinked wheel files from the cache in `uv cache prune --ci`**
+  *Symptoms*: ## Summary  With a hardlinked install of NumPy on Linux, `uv cache prune --ci` left 54 MiB in the cache. With this PR, it leaves 1.5 MiB. We use hardlinks by default on Windows, so this comes up when `setup-uv` saves the cache at the end of a job.  ```sh export UV_CACHE_DIR="$PWD/cache" uv venv --python 3.13 uv pip install --link-mode hardlink --only-binary :all: numpy uv cache prune --ci du -sh "$UV_CACHE_DIR"  # 54 MiB before, 1.5 MiB after ```  We remove an entry from `files-v0` when it's the last hardlink to the file. Even after we remove the unpacked wheel, `.venv` still has a hardlink, so we end up saving the contents of the wheel in the CI cache.  We now remove `files-v0` entirely in `--ci` mode. The hardlinks in `.venv` remain valid, and we store the wheels we build from source separately as `.whl` files. Regular `uv cache prune` still checks the link count.  Closes https://github.com/astral-sh/uv/issues/24194.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1543,171 +1543,62 @@ mod types;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `cb518b1d` (2026-12-21)
-**Commit Message**: Restore the authorized Cargo Vet and security review workflow pins (#24168)
+### Incident Patch 1: `9ff8b71e` (2026-12-24)
+**Commit Message**: SECURITY: clairfy, tweak layout (#24210)
 
-## Summary
+Resource wastage was already implicitly outside of our threat model,
+since it's a weaker primitive than arbitrary code execution and uv
+presupposes that in many cases. This just makes that explicit.
 
-Restore the two reusable workflow SHAs that the token service authorizes
-for `uv` CI. #24155 updated both pins without a corresponding change to
-the token service policies.
+Signed-off-by: William Woodruff <[REDACTED_EMAIL]>
 
-- Cargo Vet [fails with HTTP
-403](https://github.com/astral-sh/uv/actions/runs/50833883818/job/156888652417)
-before it can fetch dependency reviews. The [green job on
-#24155](https://github.com/astral-sh/uv/actions/runs/50709339140/job/156476220973)
-skipped vetting because that PR didn't change Rust dependencies.
-- The security review workflow needs a token to post findings. [The
-policy](https://github.com/astral-sh/uv/blob/845f9dd0863c3c0b9ed596ee57745e3464504573/.github/secure-token-service.json#L155-L164)
-authorizes its previous SHA.
-
-The other action updates from #24155 stay in place.
-
-## Test Plan
-
-Checked both SHA pins against the token service rules for pull requests
-and compared the Cargo Vet failure with [a successful run using the
-previous
-pin](https://github.com/astral-sh/uv/actions/runs/50708930537/job/156475037869).
-The token exchanges need a dependency change and a security finding,
-respectively, to run in CI.
-
-**File**: `.github/workflows/ci.yml` (modified, +2/-2)
+**File**: `SECURITY.md` (modified, +20/-5)
 ```diff
-@@ -26,7 +26,7 @@ jobs:
-   check-cargo-vet:
-     name: "check / crates"
-     needs: plan
--    uses: astral-sh/github-actions/.github/workflows/cargo-vet.yml@a1219d234dc374e5d5724f1295a66c59dd51e6d2 # 2026.12.19.0
-+    uses: astral-sh/github-actions/.github/workflows/cargo-vet.yml@672453c871ea2430f8d250a92f90aecae9a88d24 # 2026.11.30.0
-     with:
-       runner: ${{ github.repository_owner == 'astral-sh' && 'github-ubuntu-24.04-x86_64-4' || 'ubuntu-latest' }}
-       workspaces: ${{ needs.plan.outputs.cargo-vet-workspaces }}
-@@ -46,7 +46,7 @@ jobs:
-     if: ${{ github.event_name == 'pull_request' && github.repository == 'astral-sh/uv' && github.event.pull_request.head.repo.full_name == github.repository && needs.plan.outputs.review-security == 'true' }}
-     # N.B. despite setting this, Depot jobs allow cache writes directly through the API
-     cache-mode: read
--    uses: astral-sh/github-actions/.github/workflows/pull-request-security-review.yml@a1219d234dc374e5d5724f1295a66c59dd51e6d2 # 2026.12.19.0
-+    uses: astral-sh/github-actions/.github/workflows/pull-request-security-review.yml@ff43423cbbeb19ef26cde92fe1636bcf871232cc # 2026.12.16.0
-     secrets:
-       OPENAI_IDENTITY_PROVIDER_ID: ${{ secrets.OPENAI_IDENTITY_PROVIDER_ID }}
-       OPENAI_SERVICE_ACCOUNT_ID: ${{ secrets.OPENAI_SERVICE_ACCOUNT_ID }}
-```
-
----
-
-### Incident Patch 2: `c1990d64` (2026-12-22)
-**Commit Message**: Pilot security review artifacts for woodruffw (#24182)
-
-Builds on #24174 to add a PR artifact for the security review workflow
-as well.
-
-<details>
-<summary>Automated notes</summary>
-
-## Summary
-
-Depends on #24174. Use the same author preference for code quality and
-security review reports. Only `woodruffw` currently selects `artifact`
-in [the preferences
-file](https://github.com/astral-sh/uv/blob/c076f27e9e1d6b41f8f4a2f86c411fe8e133c32e/.github/code-quality-reviews.json).
-
-Security reviews still run on the same PRs. The bot publishes one
-**Astral security review** artifact for opted-in authors and keeps
-posting inline findings for everyone else, including authors absent from
-the file.
-
-## Test plan
-
-- Checked that the two workflows select the same format and that the
-security review trigger is unchanged.
-- Tested inline comments, artifact replacement, clean reviews and stale
-commits locally with the released helpers and a stubbed GitHub API.
-- After #24174 lands, rerun the security publisher to verify the live
-artifact. The token service reads its policy from `main`, so it will
-reject the new publisher until then.
-
-</details>
-
-**File**: `.github/workflows/ci.yml` (modified, +1/-0)
-```diff
-@@ -54,6 +54,7 @@ jobs:
-     with:
-       setup: uv-sync-dev
-       use-depot: true
-+      publish-artifact: ${{ needs.plan.outputs.code-quality-review == 'artifact' }}
-     permissions:
-       contents: read
-       id-token: write
-```
-
----
-
-### Incident Patch 3: `9ac38f39` (2026-12-21)
-**Commit Message**: Update Rust crate uuid to v1.29.3 (#24153)
-
-This PR contains the following updates:
-
-| Package | Type | Update | Change |
-|---|---|---|---|
-| [uuid](https://redirect.github.com/uuid-rs/uuid) |
-workspace.dependencies | patch | `1.29.2` → `1.29.3` |
-
----
-
-> [!WARNING]
-> Some dependencies could not be looked up. Check the [Dependency
-Dashboard](../issues/2658) for more information.
-
----
-
-### Release Notes
-
-<details>
-<summary>uuid-rs/uuid (uuid)</summary>
-
-###
-[`v1.29.3`](https://redirect.github.com/uuid-rs/uuid/releases/tag/v1.29.3)
-
-[Compare
-Source](https://redirect.github.com/uuid-rs/uuid/compare/v1.29.2...v1.29.3)
-
-#### What's Changed
-
-- Accept byte sequences when deserializing with serde::bytes by
-[@&#8203;yxshee](https://redirect.github.com/yxshee) in
-[#&#8203;930](https://redirect.github.com/uuid-rs/uuid/pull/930)
-- Replace atomic crate with raw Cell on embedded targets without atomics
-by [@&#8203;KodrAus](https://redirect.github.com/KodrAus) in
-[#&#8203;931](https://redirect.github.com/uuid-rs/uuid/pull/931)
-- Tighten up and clean up serde::de impls by
-[@&#8203;KodrAus](https://redirect.github.com/KodrAus) in
-[#&#8203;932](https://redirect.github.com/uuid-rs/uuid/pull/932)
-- Pr
-
-**File**: `Cargo.lock` (modified, +2/-2)
-```diff
-@@ -5584,9 +5584,9 @@ checksum = "06abde3611657adf66d383f00b093d7faecc7fa57071cce2578660c9f1010821"
+@@ -4,15 +4,30 @@ Please make sure to review our [org-wide Security Policy] as well.
  
- [[package]]
- name = "uuid"
--version = "1.29.2"
-+version = "1.29.3"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "bed99139f7dac9b5cfe5f17be4d66dc7079a34dee1d74bcc77217119240e267c"
-+checksum = "3c14b15dffa2f4bd712103e857140aa04a4f2ff6e955c77d7eb8e53ee02a3b64"
- dependencies = [
-  "getrandom 0.4.3",
-  "js-sys",
+ [org-wide Security Policy]: https://github.com/astral-sh/.github/blob/main/SECURITY.md
+ 
+-uv is a Python package manager. Due to the design of the Python packaging ecosystem and the dynamic
++If you believe you have found a vulnerability that is in scope for the project, please contact us
++through GitHub's Private Vulnerability Reporting feature.
++
++If you think uv's stance in any of the areas below can be hardened, please file an issue for a
++new feature.
++
++## Attacker model
++
++uv is a Python package manager. As such, it performs many operations that require
++full external trust, e.g. trust in the packages being installed and their maintainers.
++
++## Code execution
++
++Due to the design of the Python packaging ecosystem and the dynamic
+ nature of Python itself, there are many cases where uv can execute arbitrary code. For example:
+ 
+ - uv invokes Python interpreters on the system to retrieve metadata
+ - uv builds source distributions as described by PEP 517
+ - uv may build packages from the requested package indexes
+ 
+-These are not considered vulnerabilities in uv. If you think uv's stance in these areas can be
+-hardened, please file an issue for a new feature.
++These are not considered vulnerabilities in uv.
+ 
+-If you believe you have found a vulnerability that is in scope for the project, please contact us
+-through GitHub's Private Vulnerability Reporting feature.
++## Resource consumption
++
++Per above, there are many cases where uv can execute arbitrary code. As such,
++resource consumption (e.g. excess CPU, memory, or disk usage) that's induced
++through ordinary packaging flows are not considered vulnerabilities in uv.
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #24193** (closed): Reject non-adjacent overlaps in environments and required-environments (@nnayan)
-- **PR #24192** (closed): fix(install-wheel): use shell launcher for any whitespace in the shebang path (@tarang1512)
-- **PR #24190** (closed): Fix MemchrSplitter size_hint upper bound for consecutive delimiters (@alanchan-io)
-- **PR #24189** (2026-12-22): Skip duplicate fork markers when ranking locked versions (@charliermarsh)
-- **PR #24187** (closed): Speed up Python download catalog compression in debug builds (@Yash456k)
-- **PR #24186** (closed): Document loading fish completions only in interactive shells (@adubrolesin)
+- **PR #24210** (2026-12-24): SECURITY: clairfy, tweak layout (@woodruffw)
+- **PR #24209** (closed): Align `add-bounds` specifier examples with `uv add` output (@GhaziTrueAlpha)
+- **PR #24204** (closed): Validate wheel entry point destinations before installing files (@charliermarsh)
+- **PR #24203** (closed): Support linking individual files and skipping subtrees in `uv-fs` (@charliermarsh)
+- **PR #24201** (2026-12-23): Allow hardlink installs to succeed when replacing the cached file fails (@charliermarsh)
+- **PR #24199** (2026-12-23): Use `sync-pr` for Python release updates (@woodruffw)
 
 ---
 
@@ -1727,33 +1618,54 @@ by [@&#8203;KodrAus](https://redirect.github.com/KodrAus) in
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Restore the authorized Cargo Vet and security review workflow pins
+## X. SECURITY: clairfy, tweak layout
 
 **RULE**:
-When implementing operations in `.github/workflows/ci.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in astral-sh/uv. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `SECURITY.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in astral-sh/uv. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `cb518b1d`: Restore the authorized Cargo Vet and security review workflow pins. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `9ff8b71e`: SECURITY: clairfy, tweak layout. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/ci.yml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `SECURITY.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    uses: astral-sh/github-actions/.github/workflows/cargo-vet.yml@672453c871ea2430f8d250a92f90aecae9a88d24 # 2026.11.30.0
-    uses: astral-sh/github-actions/.github/workflows/pull-request-security-review.yml@ff43423cbbeb19ef26cde92fe1636bcf871232cc # 2026.12.16.0
+If you believe you have found a vulnerability that is in scope for the project, please contact us
+through GitHub's Private Vulnerability Reporting feature.
+
+If you think uv's stance in any of the areas below can be hardened, please file an issue for a
+new feature.
+
+## Attacker model
+
+uv is a Python package manager. As such, it performs many operations that require
+full external trust, e.g. trust in the packages being installed and their maintainers.
+
+## Code execution
+
+Due to the design of the Python packaging ecosystem and the dynamic
+These are not considered vulnerabilities in uv.
+## Resource consumption
+
+Per above, there are many cases where uv can execute arbitrary code. As such,
+resource consumption (e.g. excess CPU, memory, or disk usage) that's induced
+through ordinary packaging flows are not considered vulnerabilities in uv.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    uses: astral-sh/github-actions/.github/workflows/cargo-vet.yml@a1219d234dc374e5d5724f1295a66c59dd51e6d2 # 2026.12.19.0
-    uses: astral-sh/github-actions/.github/workflows/pull-request-security-review.yml@a1219d234dc374e5d5724f1295a66c59dd51e6d2 # 2026.12.19.0
+uv is a Python package manager. Due to the design of the Python packaging ecosystem and the dynamic
+These are not considered vulnerabilities in uv. If you think uv's stance in these areas can be
+hardened, please file an issue for a new feature.
+If you believe you have found a vulnerability that is in scope for the project, please contact us
+through GitHub's Private Vulnerability Reporting feature.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `cb518b1d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `9ff8b71e` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

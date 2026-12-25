@@ -21758,3 +21758,5 @@
 | `CYCLE-2026-12-25-PROJ-EVOLVE` | `2026-12-25T04:01:40.341Z` | `tokio-rs-tokio` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-EC602C09` [Domain H] | Yes (`88395c3a...`) |
 | `CYCLE-20261225-9JCG` | `2026-12-25T04:15:40.336Z` | `black-forest-labs/flux-3-image-klein` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-black-forest-labs-flux-3-image-klein-learnings.md` | Yes (`c88110d1...`) |
 | `CYCLE-20261225-9LSR` | `2026-12-25T04:15:43.515Z` | `oven-sh/bun` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15862` | Yes (`7cab9c0c...`) |
+| `CYCLE-20261225-R2N5` | `2026-12-25T04:29:18.497Z` | `pyannote/speaker-diarization-community-1` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-pyannote-speaker-diarization-community-1-learnings.md` | Yes (`49dd55f2...`) |
+| `CYCLE-20261225-R2ZJ` | `2026-12-25T04:29:18.943Z` | `astral-sh/uv` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/astral-sh-uv-learnings.md` | Yes (`c6d8f4e3...`) |

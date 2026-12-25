@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-25T04:15:56.440Z",
+  "last_updated": "2026-12-25T04:29:35.070Z",
   "directives": [
     {
       "id": "CD-001",
@@ -185870,14 +185870,14 @@
       "staged_date": "2026-12-24"
     },
     {
-      "id": "CD-LCDZ",
+      "id": "CD-RFFI",
       "directive_title": "agent): avoid panicking design-system timer outside tokio time driver",
       "source_repo": "zseven-w-openpencil-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-LCDZ-agent-avoid-panicking-design-system-timer-outside-tokio-time-driver.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-RFFI-agent-avoid-panicking-design-system-timer-outside-tokio-time-driver.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-12-24",
+      "date_staged": "2026-12-25",
       "domain_letter": "K"
     },
     {
@@ -188673,6 +188673,37 @@
       "source_repo": "zulip-zulip",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-BABAB2-webhooks-github-add-option-to-omit-repos.md",
+      "staged_date": "2026-12-25"
+    },
+    {
+      "id": "CD-R3HK",
+      "directive_title": "clairfy, tweak layout",
+      "source_repo": "astral-sh/uv",
+      "source_commit": "26bb5c78",
+      "staged_file": "11_INBOX/candidate-directives/CD-R3HK-clairfy-tweak-layout.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-25",
+      "domain_letter": "F"
+    },
+    {
+      "id": "CD-RCO3",
+      "directive_title": "SECURITY: clairfy, tweak layout",
+      "source_repo": "astral-sh-uv-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-RCO3-security-clairfy-tweak-layout.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-25",
+      "domain_letter": "F"
+    },
+    {
+      "id": "CD-REV-316D59",
+      "directive_title": "agent): avoid panicking design-system timer outside tokio time driver",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zseven-w-openpencil",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-316D59-agent-avoid-panicking-design-system-time.md",
       "staged_date": "2026-12-25"
     }
   ]

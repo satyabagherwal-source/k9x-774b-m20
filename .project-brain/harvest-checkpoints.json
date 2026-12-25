@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-25T04:15:43.533Z",
+  "last_updated": "2026-12-25T04:29:19.087Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2406,14 +2406,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-pyannote-speaker-diarization-community-1",
-      "content_hash": "1d25e7f41f70124a43646318d97fbe1b9e0332ddd4eae84753464d0bbd091d83",
-      "verified_at": "2026-12-20T05:56:34.109Z",
+      "content_hash": "49dd55f26a04ba66401aca085748e0c1b3831f675df89eea519e8e99b14aceec",
+      "verified_at": "2026-12-25T04:29:18.514Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-20T05:56:34.109Z"
+      "last_updated": "2026-12-25T04:29:18.514Z"
     },
     "meta-models/Muse-Spark-Open-816B-A42B": {
       "repository": "meta-models/Muse-Spark-Open-816B-A42B",
@@ -11766,14 +11766,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-astral-sh-uv",
-      "content_hash": "a4341d65ada8da146888297aa746d7c55d36a02712549e61ce63939e260cec35",
-      "verified_at": "2026-12-22T19:08:05.448Z",
+      "content_hash": "c6d8f4e3a71aa717f8b71c48951bf426ef875d4bad970b3ed26c7cc002d37317",
+      "verified_at": "2026-12-25T04:29:19.086Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T19:08:05.448Z"
+      "last_updated": "2026-12-25T04:29:19.086Z"
     },
     "thaw-app/Thaw": {
       "repository": "thaw-app/Thaw",

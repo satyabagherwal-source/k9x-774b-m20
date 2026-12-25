@@ -21791,3 +21791,5 @@ Every entry in this ledger must capture:
 | `learn-dom-h-ec602c09` | `project://tokio-rs-tokio` | `1aa0232a` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tokio-rs-tokio-learnings.md` | 2026-12-25T04:01:40.341Z |
 | `learn-huggingface-black-forest-labs-flux-3-image-klein` | `https://huggingface.co/black-forest-labs/flux-3-image-klein` | `hf-black-f` | Multi-dimensional audit evidence | 2026-12-25T04:15:40.341Z |
 | `learn-github-oven-sh-bun` | `https://github.com/oven-sh/bun` | `f4d77ace` | Multi-dimensional audit evidence | 2026-12-25T04:15:43.521Z |
+| `learn-huggingface-pyannote-speaker-diarization-community-1` | `https://huggingface.co/pyannote/speaker-diarization-community-1` | `hf-pyannot` | Multi-dimensional audit evidence | 2026-12-25T04:29:18.503Z |
+| `learn-github-astral-sh-uv` | `https://github.com/astral-sh/uv` | `26bb5c78` | Multi-dimensional audit evidence | 2026-12-25T04:29:18.948Z |
