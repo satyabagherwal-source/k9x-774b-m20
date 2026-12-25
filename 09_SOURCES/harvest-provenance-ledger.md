@@ -21742,3 +21742,4 @@ Every entry in this ledger must capture:
 | `learn-github-mintplex-labs-anything-llm` | `https://github.com/Mintplex-Labs/anything-llm` | `14df84ad` | Multi-dimensional audit evidence | 2026-12-25T00:07:52.395Z |
 | `learn-huggingface-microsoft-frognano-4b-2609` | `https://huggingface.co/microsoft/FrogNano-4B-2609` | `hf-microso` | Multi-dimensional audit evidence | 2026-12-25T00:23:18.459Z |
 | `learn-github-crosspaste-crosspaste-desktop` | `https://github.com/CrossPaste/crosspaste-desktop` | `482a5e23` | Multi-dimensional audit evidence | 2026-12-25T00:23:26.179Z |
+| `learn-huggingface-francisring-prism` | `https://huggingface.co/FrancisRing/Prism` | `hf-francis` | Multi-dimensional audit evidence | 2026-12-25T00:39:02.214Z |

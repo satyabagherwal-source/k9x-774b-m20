@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-25T00:23:36.635Z",
+  "last_updated": "2026-12-25T00:39:19.945Z",
   "total_verified_learnings": 9407,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -112083,9 +112083,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "66be9f679d190a3e3baa1fb99593b989acd462251a64eaf466bdef3bc8c80534",
+      "content_hash": "4dbd8e331853cff0b340e3e451a262af6384ffd0226fb91bc88d2fbcceef1df4",
       "domain_letter": "D",
-      "persisted_at": "2026-12-24T23:43:13.683Z"
+      "persisted_at": "2026-12-25T00:39:19.577Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112095,9 +112095,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "fbe2611d6debd9b5340e38aa8ee56db7a4dfea122647bca36d8256b73e41e249",
+      "content_hash": "cf6a95770649282e6415c77265d72a06cbadfc1fb5fb751d64622dac6fb15f19",
       "domain_letter": "K",
-      "persisted_at": "2026-12-24T23:43:13.966Z"
+      "persisted_at": "2026-12-25T00:39:19.945Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -112203,9 +112203,9 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "f4cd93bc167447da2b1a5e14566835aa42e8807375cbfaaf5a52d614f301d8c9",
+      "content_hash": "d4ff061e1d1c8478789cdda93151ec778f09682fac9122e79e21df41bdede444",
       "domain_letter": "G",
-      "persisted_at": "2026-12-25T00:23:36.229Z"
+      "persisted_at": "2026-12-25T00:39:16.312Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings",
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "42bb031c1bb0a283fccf910da6e6a94c94cd2c085e52fd68a7a4263d76aae9c5",
+      "content_hash": "cbcfa14d2fc05c00927d80a01e23846abec4bc73458ce9ee87f4cd43d321ab1c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T00:23:36.635Z"
+      "persisted_at": "2026-12-25T00:39:16.724Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -254064,7 +254064,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/FrancisRing/Prism",
       "source_version": "hf-francisring-prism",
-      "content_hash": "bd6090cf6b36355164f0c3d4e1b8de8c4291508a171474effbc9c0692ee25457",
+      "content_hash": "af18338ffeddbae8c872949cd8c0bc4b9563b5877de862e3109183321eb822f5",
       "dossier_path": "07_PROJECT_LEARNING/hf-francisring-prism-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-francisring-prism-learnings.md",
       "promoted_rules": [
@@ -254099,7 +254099,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-20T01:51:01.746Z",
+      "verified_at": "2026-12-25T00:39:01.694Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -254116,9 +254116,9 @@
       "title": "Research & Knowledge Intelligence: FrancisRing/Prism Core Invariants",
       "repository": "FrancisRing/Prism",
       "source_version": "hf-francisring-prism",
-      "content_hash": "11437b5fe79d85ff060aeb2d99df1828cf0820278a76ecae088cff02281bfe3c",
+      "content_hash": "70f4507c4b60abc7ccdc953b5a6265f32dd92d26a31db22a7c5948a3793e4ca5",
       "domain_letter": "D",
-      "persisted_at": "2026-12-20T01:51:02.768Z"
+      "persisted_at": "2026-12-25T00:39:02.773Z"
     },
     "learn-github-gocd-gocd": {
       "learning_id": "learn-github-gocd-gocd",
@@ -254594,9 +254594,9 @@
       "title": "Research & Knowledge Intelligence: hf-francisring-prism-learnings Core Invariants",
       "repository": "hf-francisring-prism-learnings",
       "source_version": "HEAD",
-      "content_hash": "5d18fdb3233b427940fd4f313917b97d22e5d879e531280e7639b618df772dd8",
+      "content_hash": "983b56a8969d2e07d4fc1b28ab3affbf4eaf7141730e24a8af3187ddfb2f704d",
       "domain_letter": "D",
-      "persisted_at": "2026-12-20T01:51:15.293Z"
+      "persisted_at": "2026-12-25T00:39:14.099Z"
     },
     "candidate_directive-search-keep-a-document-indexed-when-hincrby-fails": {
       "item_id": "candidate_directive-search-keep-a-document-indexed-when-hincrby-fails",
@@ -275094,9 +275094,9 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "d705ef65ef45cb07cfa2bfa977feba2d6569db266b454fa95ead54281b921b8a",
+      "content_hash": "8ccaad35c1c8fd5c4b1896945c428ec8eb084727107a2020d35823291c95ab9a",
       "domain_letter": "D",
-      "persisted_at": "2026-12-24T23:43:13.359Z"
+      "persisted_at": "2026-12-25T00:39:19.166Z"
     },
     "learn-github-prof18-feed-flow": {
       "learning_id": "learn-github-prof18-feed-flow",
@@ -566595,13 +566595,13 @@
       "item_id": "candidate_directive-webhooks-github-add-option-to-omit-repository-name-from-topics",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-Z333-webhooks-github-add-option-to-omit-repository-name-from-topics.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-J8FL-webhooks-github-add-option-to-omit-repository-name-from-topics.md",
       "title": "webhooks/github: Add option to omit repository name from topics.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "174a227493cc1b19b45f60c6fa4314e9e2e0b9a2e190e268eeaa0eeb1d2027a6",
+      "content_hash": "c7a37e1c7b539b315bd5970e97ff4a3a050533368f58b4391c535453f34b32fe",
       "domain_letter": "G",
-      "persisted_at": "2026-12-25T00:23:35.776Z"
+      "persisted_at": "2026-12-25T00:39:15.826Z"
     },
     "rule-15667": {
       "learning_id": "rule-15667",
@@ -572486,13 +572486,13 @@
       "item_id": "candidate_directive-index-skip-password-protected-pdfs-and-unsupported-security-handlers",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-J5NN-index-skip-password-protected-pdfs-and-unsupported-security-handlers.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-JAN1-index-skip-password-protected-pdfs-and-unsupported-security-handlers.md",
       "title": "index): skip password-protected PDFs and unsupported security handlers",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "4d5c9803caecd8bdf18c06f0a0b50513e4eeafc06216148e50158db7e0c91515",
+      "content_hash": "c6e2b40f81453cca7e657d2fe069ec52e2ee3a377e4995db820d0446e9785a42",
       "domain_letter": "D",
-      "persisted_at": "2026-12-24T23:43:12.997Z"
+      "persisted_at": "2026-12-25T00:39:18.686Z"
     },
     "candidate_directive-worker-stop-saving-a-cut-off-page-when-monolith-is-killed-before-it-finishes": {
       "item_id": "candidate_directive-worker-stop-saving-a-cut-off-page-when-monolith-is-killed-before-it-finishes",

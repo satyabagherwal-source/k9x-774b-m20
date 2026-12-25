@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-25T00:23:36.229Z",
+  "last_updated": "2026-12-25T00:39:19.166Z",
   "total_records": 4754,
   "domains": {
     "A": {
@@ -10569,8 +10569,8 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-learnings-architecture-intelligence-zulip-zulip-learnings-core-invar.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "f4cd93bc167447da2b1a5e14566835aa42e8807375cbfaaf5a52d614f301d8c9",
-      "created_at": "2026-12-25T00:23:36.229Z"
+      "content_hash": "d4ff061e1d1c8478789cdda93151ec778f09682fac9122e79e21df41bdede444",
+      "created_at": "2026-12-25T00:39:16.312Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -20780,8 +20780,8 @@
       "title": "Research & Knowledge Intelligence: FrancisRing/Prism Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-francisring-prism-research-knowledge-intelligence-francisring-prism-core-inva.md",
       "repository": "FrancisRing/Prism",
-      "content_hash": "11437b5fe79d85ff060aeb2d99df1828cf0820278a76ecae088cff02281bfe3c",
-      "created_at": "2026-12-20T01:51:02.768Z"
+      "content_hash": "70f4507c4b60abc7ccdc953b5a6265f32dd92d26a31db22a7c5948a3793e4ca5",
+      "created_at": "2026-12-25T00:39:02.773Z"
     },
     "domain_intelligence-technical-construction-intelligence-dathere-qsv-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-dathere-qsv-core-invariants",
@@ -20840,8 +20840,8 @@
       "title": "Research & Knowledge Intelligence: hf-francisring-prism-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-francisring-prism-learnings-research-knowledge-intelligence-hf-francisring-pr.md",
       "repository": "hf-francisring-prism-learnings",
-      "content_hash": "5d18fdb3233b427940fd4f313917b97d22e5d879e531280e7639b618df772dd8",
-      "created_at": "2026-12-20T01:51:15.293Z"
+      "content_hash": "983b56a8969d2e07d4fc1b28ab3affbf4eaf7141730e24a8af3187ddfb2f704d",
+      "created_at": "2026-12-25T00:39:14.099Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nerkyor-qwen3-8-27b-coder390-efficientthink-opus": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nerkyor-qwen3-8-27b-coder390-efficientthink-opus",
@@ -25925,8 +25925,8 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-zvec-ai-zvec-grep-learnings-research-knowledge-intelligence-zvec-ai-zvec-grep-le.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "d705ef65ef45cb07cfa2bfa977feba2d6569db266b454fa95ead54281b921b8a",
-      "created_at": "2026-12-24T23:43:13.359Z"
+      "content_hash": "8ccaad35c1c8fd5c4b1896945c428ec8eb084727107a2020d35823291c95ab9a",
+      "created_at": "2026-12-25T00:39:19.166Z"
     },
     "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants",

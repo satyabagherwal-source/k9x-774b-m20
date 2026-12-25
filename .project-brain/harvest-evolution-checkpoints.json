@@ -1,14 +1,14 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-25T00:23:36.994Z",
+  "last_updated": "2026-12-25T00:39:20.358Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
-      "processed_at": "2026-12-25T00:23:34.540Z",
+      "processed_at": "2026-12-25T00:39:14.608Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
     "zvec-ai-zvec-grep-learnings.md": {
-      "processed_at": "2026-12-24T23:43:11.772Z",
+      "processed_at": "2026-12-25T00:39:17.220Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2763,7 +2763,7 @@
       "staged_for_review": 0
     },
     "hf-francisring-prism-learnings.md": {
-      "processed_at": "2026-12-20T01:51:14.724Z",
+      "processed_at": "2026-12-25T00:39:13.458Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -5313,7 +5313,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 13575,
+  "total_dossiers_evaluated": 13578,
   "total_canonical_promoted": 1198,
-  "total_staged_for_review": 10008
+  "total_staged_for_review": 10010
 }

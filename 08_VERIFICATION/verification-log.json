@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261223-8QRT",
-    "timestamp": "2026-12-23T02:19:44.393Z",
-    "repository": "tencent/Qwen3.8-27B-DSpine-b16",
-    "learningId": "learn-huggingface-tencent-qwen3-8-27b-dspine-b16",
-    "contentHash": "d57473393499edf885dab89f169fc3d113c6795109cf82e0c3a06784e301737a",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261223-8RQB",
     "timestamp": "2026-12-23T02:19:45.635Z",
     "repository": "Automattic/harper",
@@ -7492,6 +7477,21 @@
     "contentHash": "77133128f87f9facf1cbfc1895abe619fda3183a273aab6d42a9e6a787ecd90c",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261225-IXXC",
+    "timestamp": "2026-12-25T00:39:02.208Z",
+    "repository": "FrancisRing/Prism",
+    "learningId": "learn-huggingface-francisring-prism",
+    "contentHash": "af18338ffeddbae8c872949cd8c0bc4b9563b5877de862e3109183321eb822f5",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

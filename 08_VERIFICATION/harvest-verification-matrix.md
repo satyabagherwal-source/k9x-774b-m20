@@ -21709,3 +21709,4 @@
 | `CYCLE-20261225-EV5X` | `2026-12-25T00:07:52.389Z` | `Mintplex-Labs/anything-llm` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15832` | Yes (`0cf242b8...`) |
 | `CYCLE-20261225-YPPX` | `2026-12-25T00:23:18.453Z` | `microsoft/FrogNano-4B-2609` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-microsoft-frognano-4b-2609-learnings.md` | Yes (`d97cbffe...`) |
 | `CYCLE-20261225-YVOC` | `2026-12-25T00:23:26.172Z` | `CrossPaste/crosspaste-desktop` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15833` | Yes (`77133128...`) |
+| `CYCLE-20261225-IXXC` | `2026-12-25T00:39:02.208Z` | `FrancisRing/Prism` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-francisring-prism-learnings.md` | Yes (`af18338f...`) |

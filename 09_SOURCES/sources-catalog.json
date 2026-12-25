@@ -225,8 +225,8 @@
     "sourceUrl": "https://huggingface.co/FrancisRing/Prism",
     "sourceVersion": "hf-francisring-prism",
     "license": "Open-Source",
-    "contentHash": "bd6090cf6b36355164f0c3d4e1b8de8c4291508a171474effbc9c0692ee25457",
-    "lastHarvestedAt": "2026-12-20T01:51:02.221Z",
+    "contentHash": "af18338ffeddbae8c872949cd8c0bc4b9563b5877de862e3109183321eb822f5",
+    "lastHarvestedAt": "2026-12-25T00:39:02.214Z",
     "learningId": "learn-huggingface-francisring-prism"
   },
   "hf-orcarouter-qwen3.8-flash-next-uncensored-gguf": {

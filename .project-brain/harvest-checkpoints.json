@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-25T00:23:26.192Z",
+  "last_updated": "2026-12-25T00:39:02.228Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1865,14 +1865,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-francisring-prism",
-      "content_hash": "bd6090cf6b36355164f0c3d4e1b8de8c4291508a171474effbc9c0692ee25457",
-      "verified_at": "2026-12-20T01:51:02.243Z",
+      "content_hash": "af18338ffeddbae8c872949cd8c0bc4b9563b5877de862e3109183321eb822f5",
+      "verified_at": "2026-12-25T00:39:02.227Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-20T01:51:02.243Z"
+      "last_updated": "2026-12-25T00:39:02.227Z"
     },
     "nerkyor/Qwen3.8-27B-Coder390-EfficientThink-Opus5.5-GPT6Astra-Grok4.7-DSV4Pro-K3-SFT-RLOO-MTP-DFlash2": {
       "repository": "nerkyor/Qwen3.8-27B-Coder390-EfficientThink-Opus5.5-GPT6Astra-Grok4.7-DSV4Pro-K3-SFT-RLOO-MTP-DFlash2",

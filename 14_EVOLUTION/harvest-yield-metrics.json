@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-25T00:23:26.187Z",
-  "total_cycles_completed": 20375,
-  "total_learnings_persisted": 20375,
+  "last_updated": "2026-12-25T00:39:02.223Z",
+  "total_cycles_completed": 20376,
+  "total_learnings_persisted": 20376,
   "total_rules_promoted": 17127,
   "history": [
-    {
-      "timestamp": "2026-12-24T04:45:39.222Z",
-      "repository": "google-t5/t5-small",
-      "learningId": "learn-huggingface-google-t5-t5-small",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-24T04:45:51.344Z",
       "repository": "projectdiscovery/nuclei",
@@ -1403,6 +1396,13 @@
       "repository": "CrossPaste/crosspaste-desktop",
       "learningId": "learn-github-crosspaste-crosspaste-desktop",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-25T00:39:02.223Z",
+      "repository": "FrancisRing/Prism",
+      "learningId": "learn-huggingface-francisring-prism",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]
