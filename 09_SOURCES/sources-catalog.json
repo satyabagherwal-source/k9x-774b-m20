@@ -15538,5 +15538,15 @@
     "contentHash": "c9a287e2b5c7ffb18768c2719cf0c739ee7dde3014790a3068848eb916e661f9",
     "lastHarvestedAt": "2026-12-25T11:16:15.700Z",
     "learningId": "learn-huggingface-neuphonic-neutts-mini-1"
+  },
+  "komako-workshop-stringers": {
+    "repository": "komako-workshop/stringers",
+    "platform": "github",
+    "sourceUrl": "https://github.com/komako-workshop/stringers",
+    "sourceVersion": "b15986ec",
+    "license": "MIT",
+    "contentHash": "352c0649b52b311c5b0de0b0a40aed223330163cde1f2f7b6b5dd74244a7f34b",
+    "lastHarvestedAt": "2026-12-25T19:09:19.683Z",
+    "learningId": "learn-github-komako-workshop-stringers"
   }
 }

@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261223-7BGU",
-    "timestamp": "2026-12-23T14:26:27.918Z",
-    "repository": "dosco/deeporg",
-    "learningId": "learn-github-dosco-deeporg",
-    "contentHash": "ef7169fed9aeddad3ee70d3e34eb23de0b2aa3a5f4a3b9f8b14d0eba1b035d5c",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261223-7I7X",
     "timestamp": "2026-12-23T14:26:36.669Z",
     "repository": "dathere/qsv",
@@ -7490,6 +7475,21 @@
     "repository": "NucleoidAI/Nucleoid",
     "learningId": "learn-github-nucleoidai-nucleoid",
     "contentHash": "38363a6a95dbe77ad946eb0af9d745c366b39017fb6af6490bd0fcc964b70fef",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261225-6SAL",
+    "timestamp": "2026-12-25T19:09:19.677Z",
+    "repository": "komako-workshop/stringers",
+    "learningId": "learn-github-komako-workshop-stringers",
+    "contentHash": "352c0649b52b311c5b0de0b0a40aed223330163cde1f2f7b6b5dd74244a7f34b",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

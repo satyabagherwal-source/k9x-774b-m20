@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-25T18:50:02.811Z",
-  "total_records": 4793,
+  "last_updated": "2026-12-25T19:09:40.936Z",
+  "total_records": 4795,
   "domains": {
     "A": {
       "total": 61,
@@ -139,12 +139,14 @@
       ]
     },
     "C": {
-      "total": 4,
+      "total": 6,
       "record_ids": [
         "DOM-C-A3EC3CE8",
         "domain_intelligence-market-business-intelligence-mfontanini-presenterm-core-invariants",
         "domain_intelligence-market-business-intelligence-mfontanini-presenterm-learnings-core-invariants",
-        "DOM-C-AF8B1B7F"
+        "DOM-C-AF8B1B7F",
+        "domain_intelligence-market-business-intelligence-komako-workshop-stringers-core-invariants",
+        "domain_intelligence-market-business-intelligence-komako-workshop-stringers-learnings-core-invariants"
       ]
     },
     "D": {
@@ -25964,8 +25966,8 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-zvec-ai-zvec-grep-learnings-research-knowledge-intelligence-zvec-ai-zvec-grep-le.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "0f36bc27dbc87450f05e05e163df1caddc09bba240321bc409b17fd2bfc8e605",
-      "created_at": "2026-12-25T18:16:25.676Z"
+      "content_hash": "c5cf2ade33d4ebc0f0d19625439860eb43dabcb62c2bc2b74b3eacf86a9967e8",
+      "created_at": "2026-12-25T19:09:37.797Z"
     },
     "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants",
@@ -81200,8 +81202,8 @@
       "title": "Technical Construction Intelligence: zseven-w-op-studio-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-op-studio-learnings-technical-construction-intelligence-zseven-w-op-stu.md",
       "repository": "zseven-w-op-studio-learnings",
-      "content_hash": "0cead52aa0890a507b55626ebf3a37bb87d511fdf800230f29d907b0b3f216e4",
-      "created_at": "2026-12-25T11:44:59.685Z"
+      "content_hash": "1095ea8279ec9c354617bfd7c649f6608334a2c01d73c47e3bde2641faf7d9d9",
+      "created_at": "2026-12-25T19:09:40.936Z"
     },
     "DOM-L-5596FB09": {
       "record_id": "DOM-L-5596FB09",
@@ -87237,6 +87239,24 @@
       "confidence": 0.6,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-25T18:49:56.453Z"
+    },
+    "domain_intelligence-market-business-intelligence-komako-workshop-stringers-core-invariants": {
+      "record_id": "domain_intelligence-market-business-intelligence-komako-workshop-stringers-core-invariants",
+      "domain_letter": "C",
+      "title": "Market & Business Intelligence: komako-workshop/stringers Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-C-komako-workshop-stringers-market-business-intelligence-komako-workshop-stringers.md",
+      "repository": "komako-workshop/stringers",
+      "content_hash": "efe77876f20f691b37436ac1b4a5589481f202114a07bbc57e5d70983600f44d",
+      "created_at": "2026-12-25T19:09:20.683Z"
+    },
+    "domain_intelligence-market-business-intelligence-komako-workshop-stringers-learnings-core-invariants": {
+      "record_id": "domain_intelligence-market-business-intelligence-komako-workshop-stringers-learnings-core-invariants",
+      "domain_letter": "C",
+      "title": "Market & Business Intelligence: komako-workshop-stringers-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-C-komako-workshop-stringers-learnings-market-business-intelligence-komako-workshop.md",
+      "repository": "komako-workshop-stringers-learnings",
+      "content_hash": "741bf32e21a0b07295df43baeb25de007ef58e1aca03a9010c047b0bc60e24af",
+      "created_at": "2026-12-25T19:09:34.655Z"
     }
   }
 }

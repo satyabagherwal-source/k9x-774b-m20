@@ -25057,5 +25057,20 @@
     "downloads": 3506,
     "qualityScore": 4400,
     "discoveredAt": "2026-12-25T11:13:59.797Z"
+  },
+  {
+    "name": "stringers",
+    "fullName": "komako-workshop/stringers",
+    "url": "https://github.com/komako-workshop/stringers",
+    "type": "github",
+    "domain": "mobile-cross-platform",
+    "description": "The open-source indie mobile app stack for AI agents: 300+ iOS UI styles, 100 60fps SwiftUI/Expo motions, 160 paywalls, 1,000 ASO storefronts, 814 video ads, preflight CLI & 520k-app MCP.",
+    "stars": 2242,
+    "forks": 185,
+    "openIssues": 4,
+    "language": "Python",
+    "qualityScore": 1335,
+    "verifiedOrg": false,
+    "discoveredAt": "2026-12-25T19:07:12.339Z"
   }
 ]

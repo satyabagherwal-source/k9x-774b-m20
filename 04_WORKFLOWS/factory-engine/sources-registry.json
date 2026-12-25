@@ -2,9 +2,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-25T17:53:15.913Z",
+    "lastChecked": "2026-12-25T19:09:28.795Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-25T17:53:15.913Z"
+    "lastVerified": "2026-12-25T19:09:28.795Z"
   },
   "lancedb-lancedb": {
     "name": "lancedb/lancedb",
@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-25T18:49:23.954Z",
-    "lastVerified": "2026-12-25T18:49:23.954Z",
+    "lastChecked": "2026-12-25T19:09:28.805Z",
+    "lastVerified": "2026-12-25T19:09:28.805Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -655,9 +655,9 @@
   "defguard-defguard": {
     "name": "defguard",
     "officialUrl": "https://github.com/DefGuard/defguard",
-    "lastChecked": "2026-12-25T07:46:34.120Z",
+    "lastChecked": "2026-12-25T19:09:24.002Z",
     "revisionIdentifier": "c95311cb",
-    "lastVerified": "2026-12-25T07:46:34.120Z"
+    "lastVerified": "2026-12-25T19:09:24.002Z"
   },
   "topoteretes-cognee": {
     "name": "topoteretes/cognee",
@@ -3979,9 +3979,9 @@
   "trailbaseio-trailbase": {
     "name": "trailbase",
     "officialUrl": "https://github.com/trailbaseio/trailbase",
-    "lastChecked": "2026-12-24T06:42:33.226Z",
+    "lastChecked": "2026-12-25T19:09:26.308Z",
     "revisionIdentifier": "ae92e5f9",
-    "lastVerified": "2026-12-24T06:42:33.226Z"
+    "lastVerified": "2026-12-25T19:09:26.308Z"
   },
   "wasm-bindgen-wasm-pack": {
     "name": "wasm-pack",
@@ -4546,9 +4546,9 @@
   "saltstack-salt": {
     "name": "salt",
     "officialUrl": "https://github.com/saltstack/salt",
-    "lastChecked": "2026-12-24T10:10:55.596Z",
+    "lastChecked": "2026-12-25T19:09:21.937Z",
     "revisionIdentifier": "e25996f4",
-    "lastVerified": "2026-12-24T10:10:55.596Z"
+    "lastVerified": "2026-12-25T19:09:21.937Z"
   },
   "gluesql-gluesql": {
     "name": "gluesql",
@@ -9436,6 +9436,37 @@
     "contentHash": "e544b4e1e07f7187d3409dc836d074f49f5196604189880b71016da37b4d2721",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "stangirard-seo-audits-toolkit": {
+    "name": "seo-audits-toolkit",
+    "officialUrl": "https://github.com/StanGirard/seo-audits-toolkit",
+    "lastChecked": "2026-12-25T19:09:16.291Z",
+    "revisionIdentifier": "c3e95fc4bf",
+    "lastVerified": "2026-12-25T19:09:16.291Z"
+  },
+  "sergdort-moderncleanarchitectureswiftui": {
+    "name": "ModernCleanArchitectureSwiftUI",
+    "officialUrl": "https://github.com/sergdort/ModernCleanArchitectureSwiftUI",
+    "lastChecked": "2026-12-25T19:09:18.814Z",
+    "revisionIdentifier": "4fd07daa",
+    "lastVerified": "2026-12-25T19:09:18.814Z"
+  },
+  "komako-workshop-stringers": {
+    "name": "komako-workshop/stringers",
+    "officialUrl": "https://github.com/komako-workshop/stringers",
+    "sourceType": "github",
+    "technology": "Python",
+    "lastChecked": "2026-12-25T19:09:17.437Z",
+    "lastVerified": "2026-12-25T19:09:17.437Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-komako-workshop-stringers",
+    "contentHash": "352c0649b52b311c5b0de0b0a40aed223330163cde1f2f7b6b5dd74244a7f34b",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 5,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"

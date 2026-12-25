@@ -6226,3 +6226,7 @@ https://github.com/flyhero/antumi
 # --- Automatically Discovered by AI Scout Engine [2026-12-25T11:16:08.421Z] ---
 # [HUGGINGFACE-AI-MODELS] neuphonic/neutts-mini-1 (4400 score) - Verified Hugging Face Model: neuphonic/neutts-mini-1 (240 likes, 3506 downloads)
 https://huggingface.co/neuphonic/neutts-mini-1
+
+# --- Automatically Discovered by AI Scout Engine [2026-12-25T19:09:08.177Z] ---
+# [MOBILE-CROSS-PLATFORM] komako-workshop/stringers (1335 score) - The open-source indie mobile app stack for AI agents: 300+ iOS UI styles, 100 60
+https://github.com/komako-workshop/stringers

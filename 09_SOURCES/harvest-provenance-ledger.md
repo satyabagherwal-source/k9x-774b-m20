@@ -21899,3 +21899,4 @@ Every entry in this ledger must capture:
 | `learn-github-helixdb-helix-db` | `https://github.com/HelixDB/helix-db` | `cc1e11d6` | Multi-dimensional audit evidence | 2026-12-25T18:49:17.346Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `38859499` | Multi-dimensional audit evidence | 2026-12-25T18:49:19.581Z |
 | `learn-dom-d-eb17919d` | `project://jellyfin-swiftfin` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/jellyfin-swiftfin-learnings.md` | 2026-12-25T18:49:56.529Z |
+| `learn-github-komako-workshop-stringers` | `https://github.com/komako-workshop/stringers` | `b15986ec` | Multi-dimensional audit evidence | 2026-12-25T19:09:19.683Z |

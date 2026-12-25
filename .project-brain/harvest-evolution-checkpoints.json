@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-25T18:50:03.607Z",
+  "last_updated": "2026-12-25T19:09:41.784Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-25T17:53:18.381Z",
@@ -8,7 +8,7 @@
       "staged_for_review": 1
     },
     "zvec-ai-zvec-grep-learnings.md": {
-      "processed_at": "2026-12-25T18:16:23.548Z",
+      "processed_at": "2026-12-25T19:09:35.973Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -5113,7 +5113,7 @@
       "staged_for_review": 0
     },
     "zseven-w-op-studio-learnings.md": {
-      "processed_at": "2026-12-25T11:44:58.052Z",
+      "processed_at": "2026-12-25T19:09:39.102Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -5331,9 +5331,14 @@
       "processed_at": "2026-12-25T11:17:21.450Z",
       "promoted_canonical": 1,
       "staged_for_review": 0
+    },
+    "komako-workshop-stringers-learnings.md": {
+      "processed_at": "2026-12-25T19:09:29.132Z",
+      "promoted_canonical": 0,
+      "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 13746,
+  "total_dossiers_evaluated": 13749,
   "total_canonical_promoted": 1214,
-  "total_staged_for_review": 10142
+  "total_staged_for_review": 10145
 }

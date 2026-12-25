@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-25T18:49:57.817Z",
+  "updated_at": "2026-12-25T19:09:33.571Z",
   "stats": {
-    "total_discovered": 22736,
-    "approved_pending_harvest": 21621,
+    "total_discovered": 22755,
+    "approved_pending_harvest": 21640,
     "harvested_count": 0,
     "rejected_count": 1115,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 21564,
+      "COMMUNITY_AND_EXPERT": 21583,
       "OFFICIAL_DOCUMENTATION": 689,
       "STANDARDS_AND_SPECIFICATIONS": 262,
       "ENGINEERING_BLOGS": 16,
@@ -492419,6 +492419,424 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/jellyfin-swiftfin-learnings.md",
         "fileName": "jellyfin-swiftfin-learnings.md"
+      }
+    },
+    "SRC-36F45A690D53": {
+      "id": "SRC-36F45A690D53",
+      "url": "https://github.com/komako-workshop/stringers",
+      "title": "https://github.com/komako-workshop/stringers",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-25T19:09:29.264Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/komako-workshop-stringers-learnings.md",
+        "fileName": "komako-workshop-stringers-learnings.md"
+      }
+    },
+    "SRC-E4215EA3DCE2": {
+      "id": "SRC-E4215EA3DCE2",
+      "url": "https://stringers.io/playbooks/index.tsv",
+      "title": "https://stringers.io/playbooks/index.tsv",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-25T19:09:29.496Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/komako-workshop-stringers-learnings.md",
+        "fileName": "komako-workshop-stringers-learnings.md"
+      }
+    },
+    "SRC-9C5ACFD4E9E6": {
+      "id": "SRC-9C5ACFD4E9E6",
+      "url": "https://stringers.io/en/playbooks/index.tsv",
+      "title": "https://stringers.io/en/playbooks/index.tsv",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-25T19:09:29.729Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/komako-workshop-stringers-learnings.md",
+        "fileName": "komako-workshop-stringers-learnings.md"
+      }
+    },
+    "SRC-87E1E0E1BFEC": {
+      "id": "SRC-87E1E0E1BFEC",
+      "url": "https://stringers.io/research",
+      "title": "https://stringers.io/research",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-25T19:09:29.984Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/komako-workshop-stringers-learnings.md",
+        "fileName": "komako-workshop-stringers-learnings.md"
+      }
+    },
+    "SRC-65059552B6F3": {
+      "id": "SRC-65059552B6F3",
+      "url": "https://stringers.io/",
+      "title": "https://stringers.io/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-25T19:09:30.229Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/komako-workshop-stringers-learnings.md",
+        "fileName": "komako-workshop-stringers-learnings.md"
+      }
+    },
+    "SRC-857BFB526750": {
+      "id": "SRC-857BFB526750",
+      "url": "https://stringers.io/en/apps/play_dev.tcfusion.norae.html",
+      "title": "https://stringers.io/en/apps/play_dev.tcfusion.norae.html",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-25T19:09:30.461Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/komako-workshop-stringers-learnings.md",
+        "fileName": "komako-workshop-stringers-learnings.md"
+      }
+    },
+    "SRC-B0E634BF9F21": {
+      "id": "SRC-B0E634BF9F21",
+      "url": "https://apps.apple.com/us/app/bori-learn-korean-with-videos/id6845214819",
+      "title": "https://apps.apple.com/us/app/bori-learn-korean-with-videos/id6845214819",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-25T19:09:30.701Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/komako-workshop-stringers-learnings.md",
+        "fileName": "komako-workshop-stringers-learnings.md"
+      }
+    },
+    "SRC-94B8F412B4BC": {
+      "id": "SRC-94B8F412B4BC",
+      "url": "https://stringers.io/apps/play_dev.tcfusion.norae.html",
+      "title": "https://stringers.io/apps/play_dev.tcfusion.norae.html",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-25T19:09:30.925Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/komako-workshop-stringers-learnings.md",
+        "fileName": "komako-workshop-stringers-learnings.md"
+      }
+    },
+    "SRC-651B88628F9A": {
+      "id": "SRC-651B88628F9A",
+      "url": "https://databrokers.dev/",
+      "title": "https://databrokers.dev/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-25T19:09:31.156Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/komako-workshop-stringers-learnings.md",
+        "fileName": "komako-workshop-stringers-learnings.md"
+      }
+    },
+    "SRC-2E931C828A0F": {
+      "id": "SRC-2E931C828A0F",
+      "url": "https://stringers.io/en/github/gh_gary23w__f-ck_data_brokers.html",
+      "title": "https://stringers.io/en/github/gh_gary23w__f-ck_data_brokers.html",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-25T19:09:31.436Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/komako-workshop-stringers-learnings.md",
+        "fileName": "komako-workshop-stringers-learnings.md"
+      }
+    },
+    "SRC-A600B22C06F7": {
+      "id": "SRC-A600B22C06F7",
+      "url": "https://github.com/gary23w/f-ck_data_brokers",
+      "title": "https://github.com/gary23w/f-ck_data_brokers",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-25T19:09:31.663Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/komako-workshop-stringers-learnings.md",
+        "fileName": "komako-workshop-stringers-learnings.md"
+      }
+    },
+    "SRC-149BDF44BA63": {
+      "id": "SRC-149BDF44BA63",
+      "url": "https://stringers.io/github/gh_gary23w__f-ck_data_brokers.html",
+      "title": "https://stringers.io/github/gh_gary23w__f-ck_data_brokers.html",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-25T19:09:31.890Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/komako-workshop-stringers-learnings.md",
+        "fileName": "komako-workshop-stringers-learnings.md"
+      }
+    },
+    "SRC-1FBC52E062EB": {
+      "id": "SRC-1FBC52E062EB",
+      "url": "https://stringers.io/en/styles",
+      "title": "https://stringers.io/en/styles",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-25T19:09:32.136Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/komako-workshop-stringers-learnings.md",
+        "fileName": "komako-workshop-stringers-learnings.md"
+      }
+    },
+    "SRC-F08602CFAF65": {
+      "id": "SRC-F08602CFAF65",
+      "url": "https://stringers.io/en/start.html",
+      "title": "https://stringers.io/en/start.html",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-25T19:09:32.361Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/komako-workshop-stringers-learnings.md",
+        "fileName": "komako-workshop-stringers-learnings.md"
+      }
+    },
+    "SRC-25FBC4CD9127": {
+      "id": "SRC-25FBC4CD9127",
+      "url": "https://stringers.io/start.html",
+      "title": "https://stringers.io/start.html",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-25T19:09:32.586Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/komako-workshop-stringers-learnings.md",
+        "fileName": "komako-workshop-stringers-learnings.md"
+      }
+    },
+    "SRC-B605F85E960D": {
+      "id": "SRC-B605F85E960D",
+      "url": "https://stringers.io/mcp/trial/call",
+      "title": "https://stringers.io/mcp/trial/call",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-25T19:09:32.828Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/komako-workshop-stringers-learnings.md",
+        "fileName": "komako-workshop-stringers-learnings.md"
+      }
+    },
+    "SRC-5D168B2FAD86": {
+      "id": "SRC-5D168B2FAD86",
+      "url": "https://stringers.io/skills/data/skills-cards.tar.gz",
+      "title": "https://stringers.io/skills/data/skills-cards.tar.gz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-25T19:09:33.053Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/komako-workshop-stringers-learnings.md",
+        "fileName": "komako-workshop-stringers-learnings.md"
+      }
+    },
+    "SRC-AD7D6B01FA82": {
+      "id": "SRC-AD7D6B01FA82",
+      "url": "https://stringers.io/skills",
+      "title": "https://stringers.io/skills",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-25T19:09:33.279Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/komako-workshop-stringers-learnings.md",
+        "fileName": "komako-workshop-stringers-learnings.md"
+      }
+    },
+    "SRC-ED26CD72C8A7": {
+      "id": "SRC-ED26CD72C8A7",
+      "url": "https://stringers.io/en/skills",
+      "title": "https://stringers.io/en/skills",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-25T19:09:33.571Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/komako-workshop-stringers-learnings.md",
+        "fileName": "komako-workshop-stringers-learnings.md"
       }
     }
   }
