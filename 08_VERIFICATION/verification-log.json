@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261223-BOUN",
-    "timestamp": "2026-12-23T13:05:53.039Z",
-    "repository": "envoyproxy/envoy",
-    "learningId": "learn-github-envoyproxy-envoy",
-    "contentHash": "4326e0b8c3414206ff157ac67e824b93c0db4c9a226823321093e41a69c45cc2",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261223-BPSE",
     "timestamp": "2026-12-23T13:05:54.254Z",
     "repository": "trufflesecurity/trufflehog",
@@ -7490,6 +7475,21 @@
     "repository": "NucleoidAI/Nucleoid",
     "learningId": "learn-github-nucleoidai-nucleoid",
     "contentHash": "078d9954f972b1d72089cba5276552fadcaadbc6975fcf01b7b5646a3bf1d4eb",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261225-O7YA",
+    "timestamp": "2026-12-25T16:34:55.426Z",
+    "repository": "iii-hq/iii",
+    "learningId": "learn-github-iii-hq-iii",
+    "contentHash": "958dcbfa12c0b14429826b8f556b587d594497cb572d4a5cb1bf803b5962aaab",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

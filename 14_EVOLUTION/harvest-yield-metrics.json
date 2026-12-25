@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-25T15:58:51.593Z",
-  "total_cycles_completed": 20499,
-  "total_learnings_persisted": 20499,
-  "total_rules_promoted": 17237,
+  "last_updated": "2026-12-25T16:34:55.441Z",
+  "total_cycles_completed": 20500,
+  "total_learnings_persisted": 20500,
+  "total_rules_promoted": 17238,
   "history": [
-    {
-      "timestamp": "2026-12-24T18:16:18.457Z",
-      "repository": "rook/rook",
-      "learningId": "learn-github-rook-rook",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-24T18:16:20.612Z",
       "repository": "bee-san/Ciphey",
@@ -1402,6 +1395,13 @@
       "timestamp": "2026-12-25T15:58:51.593Z",
       "repository": "NucleoidAI/Nucleoid",
       "learningId": "learn-github-nucleoidai-nucleoid",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-25T16:34:55.441Z",
+      "repository": "iii-hq/iii",
+      "learningId": "learn-github-iii-hq-iii",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

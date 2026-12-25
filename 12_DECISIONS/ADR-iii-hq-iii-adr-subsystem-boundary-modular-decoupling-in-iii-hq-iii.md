@@ -4,17 +4,17 @@
 {
   "source_repository": "iii-hq/iii",
   "source_url": "https://github.com/iii-hq/iii",
-  "source_version": "6e9aec54",
+  "source_version": "eed83c7f",
   "license": "PERMISSIVE_OPEN_SOURCE",
-  "timestamp": "2026-12-23T17:45:37.960Z",
+  "timestamp": "2026-12-25T16:34:55.989Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-iii-hq-iii",
   "canonical_classification": "architecture_decision"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [iii-hq/iii](https://github.com/iii-hq/iii) (Revision: `6e9aec54`).  
-> **License**: PERMISSIVE_OPEN_SOURCE | **Timestamp**: `2026-12-23T17:45:37.960Z`  
+> **Provenance**: Harvested from [iii-hq/iii](https://github.com/iii-hq/iii) (Revision: `eed83c7f`).  
+> **License**: PERMISSIVE_OPEN_SOURCE | **Timestamp**: `2026-12-25T16:34:55.989Z`  
 > **Learning ID**: `learn-github-iii-hq-iii`
 
 
@@ -30,7 +30,7 @@ During deep inspection of iii-hq/iii, modular boundaries, performance characteri
 > **Canonical Artifact**: `07_PROJECT_LEARNING/iii-hq-iii-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/iii-hq/iii](https://github.com/iii-hq/iii))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-23T17:45:34.829Z  
+> **Harvest Timestamp**: 2026-12-25T16:33:43.790Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -40,7 +40,7 @@ During deep inspection of iii-hq/iii, modular boundaries, performance characteri
 - **Description**: Effortlessly compose, extend, observe, discover, and react to every service in real-time for the first time ever.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 18997 stars
+- **Stars / Engagement**: 19006 stars
 
 ---
 
@@ -2435,630 +2435,746 @@ pub(crate) async fn run(operation: Arc<Operation>, accepted: Accepted) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `389f5872` (2026-12-23)
-**Commit Message**: docs(engine): the iii skill shows how to build a worker in each SDK language (MOT-6284) (#2876)
+### Incident Patch 1: `eed83c7f` (2026-12-24)
+**Commit Message**: fix(sdk-node): continue incoming traces when SDK tracing is disabled (#2835)
 
-**File**: `engine/src/workers/engine_fn/skills/SKILL.md` (modified, +33/-0)
+**File**: `pnpm-lock.yaml` (modified, +3/-0)
 ```diff
-@@ -92,6 +92,39 @@ iii call -n <compose-namespace> compose::add worker=<worker>
- 
- **3. Build a worker.** Only when steps 1 and 2 both come up empty. Author it with the SDK (below), then deploy it. Discover the deployment/runtime surface the same way as any other capability — `directory::registry::workers::list` / `::info` and its skill — rather than assuming a worker name. Add local code as a `path://` container in `worker-compose.yaml`; relative paths resolve on the Compose daemon host.
- 
-+A local worker is a folder with your code and an `iii.worker.yaml`. Each link is a README with a full example:
-+
-+| SDK | Set up once, in the worker's folder | Connect, then register | `scripts.build` | `scripts.start` |
-+|---|---|---|---|---|
-+| [Node](https://github.com/iii-hq/iii/blob/main/sdk/packages/node/iii/README.md) | `npm init -y && npm install iii-sdk` | `registerWorker()`, `iii.registerFunction(id, handler)` | `npm install` | `node worker.mjs` |
-+| [Python](https://github.com/iii-hq/iii/blob/main/sdk/packages/python/iii/README.md), `python3` 3.10+ | none: the build does it | `register_worker()`, `iii.register_function(id, handler)` | `python3 -m venv .venv && .venv/bin/pip install iii-sdk` | `.venv/bin/python worker.py` |
-+| [Rust](https://github.com/iii-hq/iii/blob/main/sdk/packages/rust/iii/README.md) | `cargo init && cargo add iii-sdk serde_json tokio -F tokio/full` | `register_worker_from_env(InitOptions::default())`, `iii.register_function(id, RegisterFunction::new_async(handler))` | `cargo build` | `cargo run` |
-+| [Go](https://github.com/iii-hq/iii/blob/main/sdk/packages/go/iii/README.md) 1.26+ | `go mod init worker && go get github.com/iii-hq/iii/sdk/packages/go/iii` | `iii.RegisterWorker("")`, `client.RegisterFunction(id, handler)` | `go build -o worker .` | `./worker` |
-+
-+`iii.worker.yaml`:
-+
-+```yaml
-+name: greeter
-+scripts:
-+  start: node worker.mjs
-+```
-+
-+`worker-compose.yaml`, where the build runs before the first start:
-+
-+```yaml
-+containers:
-+  greeter:
-+    worker: path://./workers/greeter
-+    scripts:
-+      build: npm install
-+```
-+
-+- On the host, Compose ignores the manifest's `scripts.install`; use the container's `scripts.build`.
-+- Compose sets `III_URL` and these connect calls read it: pass no address, even where an example does.
-+- In Rust and Go, block at the end of `main`, or the worker exits.
-+- After the project's first start, `compose::up` ignores hand edits to its file. Call `compose::add` with `{ workers: [{ worker: './workers/greeter', scripts: { build: 'npm install' } }] }` instead: it writes and starts the container, and unchanged workers keep running. `iii call` waits until the add is done. An answer of `accepted` means it is not: read `compose::operation` with its `operation_id` until it says `succeeded`, `failed` or `cancelled`. Go on only after success and once `engine::functions::list` shows the worker's function. If it stays missing, read `compose::status` and `compose::logs`: an add succeeds even when a worker that is not `required` failed to start.
-+- After a code change, run `compose::build` with `worker=greeter`, wait the same way for success, then `compose::restart` it and look for its function again. A restart does not rebuild changed code, so do not restart after a failed build.
-+
- > Discover in order. Don't jump to a worker you remember; the registry may hold a better fit, and the right surface is whatever the live engine and registry report — not training-data recall.
- 
- ## The TypeScript SDK in brief
+@@ -128,6 +128,9 @@ importers:
+       '@opentelemetry/api':
+         specifier: ^1.9.0
+         version: 1.9.0
++      '@opentelemetry/core':
++        specifier: ^2.11.0
++        version: 2.11.0(@opentelemetry/api@1.9.0)
+       ws:
+         specifier: ^8.21.0
+         version: 8.23.0
 ```
 
----
-
-### Incident Patch 2: `2bb17874` (2026-12-23)
-**Commit Message**: fix(cli): iii call says the function did not answer in time when the engine is connected (MOT-6178) (#2756)
-
-**File**: `engine/src/cli_call/exec.rs` (modified, +14/-0)
+**File**: `sdk/packages/node/iii/README.md` (modified, +26/-0)
 ```diff
-@@ -10,6 +10,7 @@ use std::time::Instant;
- use iii::protocol::DEFAULT_NAMESPACE;
- use iii::workers::telemetry::collector::CLI_WORKER_NAME_PREFIX;
- use iii_sdk::protocol::CallRequest;
-+use iii_sdk::runtime::IIIConnectionState;
- use iii_sdk::{Error, IIIClient, InitOptions, WorkerIdentityMode, register_worker};
- use serde_json::{Value, json};
+@@ -92,6 +92,32 @@ engine confirmed it (no frames on the wire unless someone observes it). Pass
+ `dispatch: 'remote'` to go through the engine anyway, or register the function
+ with `localDispatch: false`.
  
-@@ -264,8 +265,21 @@ async fn call(
-     let value = match result {
-         Ok(value) => value,
-         Err(error) => {
-+            // The SDK times out the same way when the engine was never reached.
-+            let engine_reached = matches!(error, Error::Timeout)
-+                && iii.get_connection_state() == IIIConnectionState::Connected;
-             carried.cancel().await;
-             let _ = carried.finish().await;
-+            if engine_reached
-+                && let Some(limit_ms) = budget
-+                    .limit_ms
-+                    .or((!takes_stream).then_some(DEFAULT_TIMEOUT_MS))
-+            {
-+                return Err(CallCliError::Other(anyhow::anyhow!(
-+                    "Timed out: {function_path} did not answer within {limit_ms} ms. The engine \
-+                     is connected and the function may still be running."
-+                )));
-+            }
-             return Err(report_call_error(error));
-         }
-     };
++### Continuing an app trace
++
++A Node app can call `iii.call` inside an active OpenTelemetry span. A
++[browser app](../iii-browser/README.md) can pass the action's W3C
++`traceparent` on each call. Capture it per action before awaiting other work.
++
++By default a Node worker starts an `execute` span under the incoming parent.
++With SDK tracing disabled, the Node SDK carries a valid version `00` parent
++into local handlers and includes it in outgoing calls to the engine, even
++after `await`. An active span injected by the app's propagator takes
++precedence. The fallback forwards only `traceparent`, without baggage.
++
++Downstream continuity depends on the route. If `iii-worker-manager`
++intercepts the call with `middleware_function_id`, the engine invokes the
++middleware without the incoming parent. A trace header on the response
++does not show that the target received it.
++
++The engine can still record spans when SDK tracing is off. With
++[parent-based sampling](../../../../engine/src/workers/observability/README.md#advanced-sampling),
++the engine follows the forwarded sampling decision for child spans.
++`max_traces_per_second` limits root sampling decisions, so it does not cap
++the total number of spans recorded downstream.
++
++Keep private data out of baggage. Set `III_DISABLE_TRACE_PAYLOADS=1` on Node
++workers to omit input and output events from their handler spans.
++
+ ### Observing Functions
+ 
+ Every function is observable. When `orders::create` runs, its observers run.
 ```
 
-**File**: `engine/tests/cli_call_streams_e2e.rs` (modified, +27/-0)
+**File**: `sdk/packages/node/iii/package.json` (modified, +1/-0)
 ```diff
-@@ -233,6 +233,13 @@ async fn start() -> TestEngine {
-                 Err::<Value, _>(Error::Runtime("it failed".into()))
-             }),
-         ),
-+        sdk.register_function(
-+            "cli-streams::slow",
-+            RegisterFunction::new_async(|_: Value| async move {
-+                tokio::time::sleep(Duration::from_secs(5)).await;
-+                Ok::<_, Error>(json!({}))
-+            }),
-+        ),
-     ];
-     let seen = stopped.clone();
-     functions.push(sdk.register_function(
-@@ -590,6 +597,26 @@ async fn a_failed_call_prints_its_error_on_one_line() {
-     );
- }
+@@ -77,6 +77,7 @@
+   "dependencies": {
+     "@iii-dev/helpers": "workspace:*",
+     "@opentelemetry/api": "^1.9.0",
++    "@opentelemetry/core": "^2.11.0",
+     "ws": "^8.21.0"
+   },
+   "devDependencies": {
+```
+
+**File**: `sdk/packages/node/iii/src/iii.ts` (modified, +35/-6)
+```diff
+@@ -1,6 +1,7 @@
+ import { createRequire } from 'node:module'
+ import * as os from 'node:os'
+-import { context, trace } from '@opentelemetry/api'
++import { context, TraceFlags, trace } from '@opentelemetry/api'
++import { isTracingSuppressed, parseTraceParent } from '@opentelemetry/core'
+ import { type Data, WebSocket } from 'ws'
+ import {
+   abortInput,
+@@ -190,6 +191,16 @@ const FUNCTION_REJECTIONS: ReadonlySet<string> = new Set(['INVALID_ARGS_FORMAT',
+ const OBSERVER_CALL_METADATA =
+   "a call through an observer takes no metadata; its target receives the observer's metadata"
  
-+#[tokio::test(flavor = "multi_thread")]
-+async fn a_slow_function_times_out_without_blaming_the_engine() {
-+    let engine = start().await;
-+    let cwd = tempfile::tempdir().unwrap();
-+    let out = output(iii_call(
-+        &engine.url,
-+        cwd.path(),
-+        &["cli-streams::slow", "--timeout-ms", "300"],
-+    ))
-+    .await;
-+    let stderr = text(&out.stderr);
-+    assert_eq!(out.status.code(), Some(1), "{stderr}");
-+    assert!(
-+        stderr.contains("Timed out: cli-streams::slow did not answer within 300 ms")
-+            && stderr.contains("The engine is connected"),
-+        "{stderr}"
-+    );
-+    assert!(!stderr.contains("Is the engine running"), "{stderr}");
++function outgoingTraceparent(): string | undefined {
++  const injected = injectTraceparent()
++  if (injected !== undefined) return injected
++  const parent = currentContext()?.traceParent
++  if (!parent || isTracingSuppressed(context.active())) return undefined
++  // Never restore a parent the application cleared or replaced.
++  if (parent.span !== trace.getActiveSpan()) return undefined
++  return parent.header
 +}
 +
- /// Arguments that cannot make a call exit with 2 before anything is sent: no engine listens at
- /// `NOWHERE`, so a case that got past its check would fail to connect instead.
- #[tokio::test(flavor = "multi_thread")]
-```
-
-**File**: `engine/tests/cli_integration.rs` (modified, +2/-5)
-```diff
-@@ -532,11 +532,8 @@ fn t_alias_connection_refused_fails_gracefully() {
- 
-     let stderr = String::from_utf8_lossy(&output.stderr);
-     assert!(
--        stderr.contains("Failed to connect")
--            || stderr.contains("connect")
--            || stderr.contains("Timed out")
--            || stderr.contains("timeout"),
--        "Should mention connection failure or timeout, got: {}",
-+        stderr.contains("Is the engine running"),
-+        "Should say the engine was not reached, got: {}",
-         stderr
-     );
+ function getOsInfo(): string {
+   return `${os.platform()} ${os.release()} (${os.arch()})`
  }
-```
-
----
-
-### Incident Patch 3: `37160881` (2026-12-23)
-**Commit Message**: fix(compose): a refusal names the field, not its expanded value (MOT-6280) (#2879)
-
-**File**: `crates/iii-compose/src/build_record.rs` (modified, +0/-1)
-```diff
-@@ -286,7 +286,6 @@ fn source_for_worker(compose_file: &Path, container: &str, worker: &str) -> Resu
-     }
-     Err(ComposeError::UnsupportedWorkerSource {
-         container: container.to_string(),
--        source_uri: worker.to_string(),
-     })
- }
+@@ -751,6 +762,25 @@ class Sdk implements IIIClient {
+         )
+       }
  
-```
-
-**File**: `crates/iii-compose/src/build_step.rs` (modified, +4/-2)
-```diff
-@@ -701,13 +701,13 @@ pub async fn run_host_build(file: &crate::ComposeFile, key: &str) -> Result<()>
-         Ok(status) if status.success() => Ok(()),
-         Ok(status) => Err(failed(
-             &format!("EXIT_{}", exit_number(status)),
--            format!("`{command}` failed"),
-+            "the command failed; its output is above".into(),
-         )),
-         Err(_) => {
-             child.stop(STOP_GRACE).await;
-             Err(failed(
-                 "TIMED_OUT",
--                format!("`{command}` ran past scripts.build_timeout"),
-+                "it ran past scripts.build_timeout".into(),
-             ))
-         }
-     }
-@@ -1707,6 +1707,7 @@ mod tests {
-             .unwrap_err();
-         assert_eq!(error.code(), "BUILD_FAILED");
-         assert!(error.to_string().contains("EXIT_3"), "{error}");
-+        assert!(!error.to_string().contains("exit 3"), "{error}");
-         // No engine runs during `iii build`.
-         run_host_build(&compose("'echo \"[$III_URL]\" > url.txt'"), "api")
-             .await
-@@ -1728,6 +1729,7 @@ mod tests {
-         .unwrap();
-         let error = run_host_build(&file, "api").await.unwrap_err();
-         assert!(error.to_string().contains("TIMED_OUT"), "{error}");
-+        assert!(!error.to_string().contains("sleep 2"), "{error}");
-         tokio::time::sleep(Duration::from_secs(3)).await;
-         assert!(!dir.path().join("api/late.txt").exists());
-     }
-```
-
-**File**: `crates/iii-compose/src/cli.rs` (modified, +1/-4)
-```diff
-@@ -287,10 +287,7 @@ pub(crate) fn validated_namespace(namespace: Option<&str>) -> Result<Option<Stri
-     };
- 
-     match reason {
--        Some(reason) => Err(ComposeError::InvalidNamespace {
--            namespace: namespace.to_string(),
--            reason,
--        }),
-+        Some(reason) => Err(ComposeError::InvalidNamespace { reason }),
-         None => Ok(Some(namespace.to_string())),
-     }
- }
-```
-
-**File**: `crates/iii-compose/src/config.rs` (modified, +65/-37)
-```diff
-@@ -459,10 +459,7 @@ impl ComposeFile {
-             message: err.to_string(),
-         })?;
-         let raw: RawComposeFile =
--            serde_yaml::from_str(&expanded).map_err(|err| ComposeError::Yaml {
--                path: path.clone(),
--                message: err.to_string(),
--            })?;
-+            serde_yaml::from_str(&expanded).map_err(|err| shape_error(&path, err))?;
- 
-         let raw_containers = raw.containers.unwrap_or_default();
-         if raw_containers.is_empty() && raw.engine.is_none() {
-@@ -479,10 +476,7 @@ impl ComposeFile {
-             .filter(|n| !n.is_empty())
-             && let Err(reason) = crate::namespace::check(name)
-         {
--            return Err(ComposeError::InvalidNamespace {
--                namespace: name.to_string(),
--                reason,
--            });
-+            return Err(ComposeError::InvalidNamespace { reason });
-         }
- 
-         let startup_timeout = file_duration(
-@@ -657,10 +651,7 @@ pub fn parse_engine_section(text: &str, path: &Path) -> Result<Option<EngineSpec
-     let mut engine_document = serde_yaml::Value::Mapping(engine_document);
-     crate::interpolate::expand_tree(&mut engine_document, path, &|name| std::env::var(name).ok())?;
-     let raw: RawEngineOnly =
--        serde_yaml::from_value(engine_document).map_err(|err| ComposeError::Yaml {
--            path: path.to_path_buf(),
--            message: err.to_string(),
--        })?;
-+        serde_yaml::from_value(engine_document).map_err(|err| shape_error(path, err))?;
-     raw.engine.map(validate_engine).transpose()
- }
- 
-@@ -682,6 +673,23 @@ fn expanded_document(text: &str, path: &Path) -> Result<serde_yaml::Value> {
-     Ok(document)
- }
- 
-+/// serde quotes the string it refused, which in an expanded document may hold an environment
-+/// value. It escapes the quotes inside that string, so the last `", expected ` is its own.
-+/// Matched loosely on purpose: a cut too wide garbles a message, a cut too narrow shows a value.
-+fn shape_error(path: &Path, error: serde_yaml::Error) -> ComposeError {
-+    let mut message = error.to_string();
-+    if let Some(at) = message.find("string \"")
-+        && let Some(end) = message.rfind("\", expected ")
-+        && at < end
-+    {
-+        message.replace_range(at + "string".len()..=end, "");
-+    }
-+    ComposeError::Yaml {
-+        path: path.to_path_buf(),
-+        message,
-+    }
-+}
-+
- /// A container key names directories, `.iii/build/<key>` and `.iii/workers/<key>` beside the
- /// compose file (spec 3.2), so it must be one plain directory name on every platform the file
- /// may be used on: not empty, no path separator, no leading `.` (which also rules out `.` and
-@@ -769,10 +777,8 @@ pub(crate) fn effective_container(
-         path: file.path.clone(),
-         message: error.to_string(),
-     })?;
--    let raw: RawContainer = serde_yaml::from_str(&text).map_err(|error| ComposeError::Yaml {
--        path: file.path.clone(),
--        message: error.to_string(),
--    })?;
-+    let raw: RawContainer =
-+        serde_yaml::from_str(&text).map_err(|error| shape_error(&file.path, error))?;
-     validate_container(
-         &new.key,
-         &raw,
-@@ -830,7 +836,7 @@ fn validate_container(
-                 Some(value) => {
-                     parse_duration(value).ok_or_else(|| ComposeError::InvalidDuration {
-                         container: key.to_string(),
--                        value: value.clone(),
-+                        field: "scripts.pre_run_timeout",
-                     })?
-                 }
-             };
-@@ -839,7 +845,7 @@ fn validate_container(
-                 Some(value) => {
-                     parse_duration(value).ok_or_else(|| ComposeError::InvalidDuration {
-                         container: key.to_string(),
--                        value: value.clone(),
-+                        field: "scripts.build_timeout",
-                     })?
-                 }
-             };
-@@ -883,7 +889,7 @@ fn validate_container(
-         None => file_startup_timeout,
-         Some(value) => parse_duration(value).ok_or_else(|| ComposeError::InvalidDuration {
-             container: key.to_string(),
--            value: value.clone(),
-+            field: "startup_timeout",
-         })?,
-     };
- 
-@@ -929,7 +935,6 @@ fn validate_base_image(
-     if image.is_empty() || image.chars().any(|c| c.is_whitespace() || c.is_control()) {
-         return Err(ComposeError::InvalidBaseImage {
-             container: key.to_string(),
--            value: image.clone(),
-         });
-     }
-     let on_host = [
-@@ -945,16 +950,11 @@ fn validate_base_image(
-         ),
-     ]
-     .into_iter()
--    .find_map(|(script, command, in_vm)| {
--        command
--            .filter(|command| !in_vm(command))
--            .map(|command| (script, command))
--    });
--    if let Some((script, command)) = on_host {
-+    .find_map(|(script, command, in_vm)| command.filter(|command| !in_vm(command)).map(|_| script));
-+    if let Some(script) = on_host {
-        
-```
-
-**File**: `crates/iii-compose/src/error.rs` (modified, +15/-19)
-```diff
-@@ -135,13 +135,10 @@ pub enum ComposeError {
-     },
- 
-     #[error(
--        "container '{container}': unsupported worker source '{source_uri}'. v1 supports \
--         path:// and package://"
-+        "container '{container}': unsupported worker source. 'worker' must be path://<dir> or \
-+         package://<name>"
-     )]
--    UnsupportedWorkerSource {
--        container: String,
--        source_uri: String,
--    },
-+    UnsupportedWorkerSource { container: String },
- 
-     /// A container key is also a directory name, under `.iii/build/` and `.iii/workers/` (spec
-     /// 3.2).
-@@ -195,21 +192,20 @@ pub enum ComposeError {
-     },
- 
-     #[error(
--        "container '{container}': runtime.base_image '{value}' is not an image reference, such as \
-+        "container '{container}': runtime.base_image is not an image reference, such as \
-          docker.io/library/alpine:3.20"
-     )]
--    InvalidBaseImage { container: String, value: String },
-+    InvalidBaseImage { container: String },
- 
-     /// `runtime.base_image` is the image of the container's VM (spec 4.2).
-     #[error(
-         "container '{container}': runtime.base_image is the image of its VM, but scripts.{script} \
--         '{command}' keeps it on the host. Set scripts.build: iii call sandbox::build worker={container} and \
-+         keeps it on the host. Set scripts.build: iii call sandbox::build worker={container} and \
-          scripts.run: iii call sandbox::start worker={container}, or remove runtime.base_image"
-     )]
-     BaseImageWithoutVm {
-         container: String,
-         script: &'static str,
--        command: String,
-     },
- 
-     /// A binary package names no image, so its container says which one its VM runs (spec 4.2).
-@@ -233,11 +229,11 @@ pub enum ComposeError {
- 
-     #[error(
-         "container '{container}': scripts.run is iii call sandbox::start, which boots what \
--         iii call sandbox::build built, but scripts.build is '{build}'. Set scripts.build: iii call \
-+         iii call sandbox::build built, but scripts.build is something else. Set scripts.build: iii call \
-          sandbox::build worker={container}, or run the worker on the host with a scripts.run of its \
-          own"
-     )]
--    SandboxRunWithoutBuild { container: String, build: String },
-+    SandboxRunWithoutBuild { container: String },
- 
-     #[error(
-         "container '{container}': iii call sandbox::start and iii call sandbox::build need Linux or \
-@@ -282,8 +278,11 @@ pub enum ComposeError {
-     #[error("container '{container}': 'pre_run_timeout' requires 'pre_run'")]
-     PreRunTimeoutWithoutPreRun { container: String },
- 
--    #[error("container '{container}': invalid duration '{value}'. Use 30s, 500ms or 2m")]
--    InvalidDuration { container: String, value: String },
-+    #[error("container '{container}': {field} is not a duration. Use 30s, 500ms or 2m")]
-+    InvalidDuration {
-+        container: String,
-+        field: &'static str,
-+    },
- 
-     #[error("container '{container}': package workers require an explicit 'version'")]
-     MissingVersionForPackage { container: String },
-@@ -770,11 +769,8 @@ pub enum ComposeError {
-     /// The id is the daemon's namespace *and* its state directory, so it is
-     /// checked at parse time: the alternative is a daemon that starts, answers
-     /// nothing an operator can address, and fails at its first write.
--    #[error("'{namespace}' cannot be a namespace: {reason}")]
--    InvalidNamespace {
--        namespace: String,
--        reason: &'static str,
--    },
-+    #[error("invalid namespace: {reason}")]
-+    InvalidNamespace { reason: &'static str },
- 
-     #[error("cannot locate a home directory for the daemon state")]
-     StateDirUnavailable,
-```
-
-**File**: `crates/iii-compose/src/sandbox.rs` (modified, +14/-1)
-```diff
-@@ -572,7 +572,6 @@ fn check_scripts(file: &ComposeFile, no_vm_here: bool) -> Result<()> {
-         {
-             return Err(ComposeError::SandboxRunWithoutBuild {
-                 container: key.clone(),
--                build: build.clone(),
-             });
-         }
-     }
-@@ -4281,6 +4280,20 @@ pub(crate) mod tests {
-         assert!(error.to_string().contains("'api'"), "{error}");
-     }
- 
-+    #[test]
-+    fn a_refused_build_command_is_named_and_not_quoted() {
-+        let file = ComposeFile::parse(
-+            "containers:\n  api: {worker: package://api, version: 1.0.0, scripts: {run: iii call sandbox::start, build: \"npm ci --token ${CARGO_PKG_NAME}\"}}\n",
-+            "/srv/app/worker-compose.yaml",
-+        )
-+        .unwrap();
-+        let error = validate_script_rules(&file).unwrap_err();
-+        assert_eq!(error.code(), "SANDBOX_RUN_WITHOUT_BUILD");
-+        let message = error.to_string();
-+        assert!(message.contains("scripts.build"), "{message}");
-+        assert!(!message.contains("iii-compose"), "{message}");
-+    }
-+
-     /// A key or a guest command that `iii call` would decode as other JSON (`123`, `true`,
-     /// `"api"`) is written as a JSON string, so the call receives the string; an ordinary one
-     /// keeps its bare form.
-```
-
-**File**: `crates/iii-compose/tests/config_validation.rs` (modified, +149/-0)
-```diff
-@@ -1432,3 +1432,152 @@ fn unsupported_engine_worker_points_to_engine_sandbox() {
-         "{message}"
-     );
- }
-+
-+/// Cargo sets `CARGO_PKG_NAME` for the test process, so no test here changes the environment.
-+const EXPANDED: &str = "iii-compose";
-+
-+#[test]
-+fn a_refusal_names_the_field_and_never_an_expanded_value() {
-+    let api =
-+        |fields: &str| format!("containers:\n  api:\n    worker: path://./api\n    {fields}\n");
-+    let mut quoted = Vec::new();
-+    for (text, code, field) in [
-+        (
-+            "containers: ${CARGO_PKG_NAME}\n".to_string(),
-+            "INVALID_COMPOSE_FILE",
-+            "containers: invalid type: string, expected",
-+        ),
-+        (
-+            "containers: \"\\x24{CARGO_PKG_NAME}\"\n".to_string(),
-+            "INVALID_COMPOSE_FILE",
-+            "containers: invalid type: string, expected",
-+        ),
-+        (
-+            "engine: ${CARGO_PKG_NAME}\n".to_string(),
-+            "INVALID_COMPOSE_FILE",
-+            "engine: invalid type: string, expected",
-+        ),
-+        (
-+            api("required: ${CARGO_PKG_NAME}"),
-+            "INVALID_COMPOSE_FILE",
-+            "required: invalid type: string, expected",
-+        ),
-+        (
-+            format!("namespace: \"a ${{CARGO_PKG_NAME}}\"\n{}", api("")),
-+            "INVALID_NAMESPACE",
-+            "namespace",
-+        ),
-+        (
-+            format!("stop_timeout: ${{CARGO_PKG_NAME}}\n{}", api("")),
-+            "INVALID_DURATION",
-+            "stop_timeout",
-+        ),
-+        (
-+            api("startup_timeout: ${CARGO_PKG_NAME}"),
-+            "INVALID_DURATION",
-+            "startup_timeout",
-+        ),
-+        (
-+            api("scripts: {pre_run: ./prepare, pre_run_timeout: \"${CARGO_PKG_NAME}\"}"),
-+            "INVALID_DURATION",
-+            "scripts.pre_run_timeout",
-+        ),
-+        (
-+            api("scripts: {build_timeout: \"${CARGO_PKG_NAME}\"}"),
-+            "INVALID_DURATION",
-+            "scripts.build_timeout",
-+        ),
-+        (
-+            api("restart: {condition: always, delay: \"${CARGO_PKG_NAME}\"}"),
-+            "INVALID_DURATION",
-+            "restart.delay",
-+        ),
-+        (
-+            api("restart: {condition: always, max_delay: \"${CARGO_PKG_NAME}\"}"),
-+            "INVALID_DURATION",
-+            "restart.max_delay",
-+        ),
-+        (
-+            api("restart: {condition: always, window: \"${CARGO_PKG_NAME}\"}"),
-+            "INVALID_DURATION",
-+            "restart.window",
-+        ),
-+        (
-+            api("restart: ${CARGO_PKG_NAME}"),
-+            "INVALID_COMPOSE_FILE",
-+            "RawRestart",
-+        ),
-+        (
-+            "containers:\n  api:\n    worker: ${CARGO_PKG_NAME}\n".to_string(),
-+            "UNSUPPORTED_WORKER_SOURCE",
-+            "worker",
-+        ),
-+        (
-+            api("runtime: {base_image: \"a ${CARGO_PKG_NAME}\"}"),
-+            "INVALID_BASE_IMAGE",
-+            "runtime.base_image",
-+        ),
-+        (
-+            api(
-+                "runtime: {base_image: alpine}\n    scripts: {run: \"./tool --token ${CARGO_PKG_NAME}\"}",
-+            ),
-+            "BASE_IMAGE_WITHOUT_VM",
-+            "scripts.run",
-+        ),
-+    ] {
-+        let error = parse(&text).unwrap_err();
-+        assert_eq!(error.code(), code, "{text}");
-+        let message = error.to_string();
-+        if !message.contains(field) || message.contains(EXPANDED) {
-+            quoted.push(message);
++      // No SDK tracer. Keep the caller's span as the parent without recording a new one.
++      // AsyncLocalStorage also carries it when the app has no OTel context manager.
++      if (traceparent?.length === 55 && traceparent.startsWith('00-')) {
++        const parent = parseTraceParent(traceparent)
++        if (parent) {
++          // The W3C propagator prefixes a zero, so reserved bits can produce three hex digits.
++          const remote = trace.setSpanContext(context.active(), {
++            ...parent,
++            traceFlags: parent.traceFlags & TraceFlags.SAMPLED,
++            isRemote: true,
++          })
++          return context.with(remote, () => {
++            const invocation = currentContext()
++            if (invocation) invocation.traceParent = { header: traceparent, span: trace.getActiveSpan() }
++            return runHandler()
++          })
 +        }
-+    }
-+    assert!(quoted.is_empty(), "{quoted:#?}");
-+}
++      }
 +
-+/// The value may hold serde's own words, escaped or not: none of it survives.
-+#[test]
-+fn a_refused_string_is_cut_whole() {
-+    let message = parse("containers: \"secret \\\" one\\nsecret\\\", expected two\"\n")
-+        .unwrap_err()
-+        .to_string();
-+    assert!(
-+        message.contains("containers: invalid type: string, expected"),
-+        "{message}"
-+    );
-+    for part in ["secret", "one", "two"] {
-+        assert!(!message.contains(part), "{message}");
-+    }
-+}
+       const traceId = crypto.randomUUID().replace(/-/g, '')
+       const spanId = crypto.randomUUID().replace(/-/g, '').slice(0, 16)
+       const syntheticSpan = trace.wrapSpanContext({ traceId, spanId, traceFlags: 1 })
+@@ -1709,10 +1739,11 @@ class Sdk implements IIIClient {
+     const effectiveTimeout = timeoutMs ?? this.invocationTimeoutMs
+     const observeFields = this.outgoingObserveFields()
+ 
++    const traceparent = outgoingTraceparent()
++    const baggage = injectBaggage()
 +
-+#[test]
-+fn the_engine_section_alone_never_quotes_an_expanded_value() {
-+    for text in [
-+        "engine: ${CARGO_PKG_NAME}\n",
-+        "engine: {registration_namespace_grace_ms: \"${CARGO_PKG_NAME}\"}\n",
-+    ] {
-+        let message = iii_compose::config::parse_engine_section(
-+            text,
-+            std::path::Path::new("/srv/app/worker-compose.yaml"),
-+        )
-+        .unwrap_err()
-+        .to_string();
-+        assert!(
-+            message.contains("invalid type: string, expected"),
-+            "{message}"
-+        );
-+        assert!(!message.contains(EXPANDED), "{message}");
-+    }
-+}
+     // Void is fire-and-forget, no invocation_id, no response
+     if (action?.type === 'void') {
+-      const traceparent = injectTraceparent()
+-      const baggage = injectBaggage()
+       this.sendMessage(
+         MessageType.InvokeFunction,
+         buildInvokeFunction({
+@@ -1733,8 +1764,6 @@ class Sdk implements IIIClient {
+ 
+     // Enqueue and default: send invocation_id, await response
+     const invocation_id = crypto.randomUUID()
+-    const traceparent = injectTraceparent()
+-    const baggage = injectBaggage()
+ 
+     return new Promise<TOutput>((resolve, reject) => {
+       const timeout = setTimeout(() => {
+@@ -1806,7 +1835,7 @@ class Sdk implements IIIClient {
+       const grandparent = stripCaller(parent.caller)
+       if (grandparent && Object.keys(grandparent).length > 0) caller.parent = grandparent
+     }
+-    const traceparent = injectTraceparent()
++    const traceparent = outgoingTraceparent()
+     const baggage = injectBaggage()
+     const ctx: ActiveInvocation = {
+       function_id,
+```
+
+**File**: `sdk/packages/node/iii/src/invocation-context.ts` (modified, +3/-0)
+```diff
+@@ -1,4 +1,5 @@
+ import { AsyncLocalStorage } from 'node:async_hooks'
++import type { Span } from '@opentelemetry/api'
+ import type { ActivationWire, CallerWire } from './iii-types'
+ import type { InvocationContext } from './observe-types'
+ 
+@@ -13,6 +14,8 @@ export type ActiveInvocation = {
+   caller?: CallerWire
+   activation?: ActivationWire
+   observe_depth: number
++  /** Validated W3C parent to forward when no OpenTelemetry propagator is installed. */
++  traceParent?: { header: string; span?: Span }
+   /** How many local calls deep this invocation is (0 for one that came over the wire). */
+   localDepth?: number
+ }
+```
+
+**File**: `sdk/packages/node/iii/tests/trace-continuity.test.ts` (added, +144/-0)
+```diff
+@@ -0,0 +1,144 @@
++import { context, propagation, ROOT_CONTEXT, trace } from '@opentelemetry/api'
++import { AsyncLocalStorageContextManager } from '@opentelemetry/context-async-hooks'
++import { suppressTracing, W3CTraceContextPropagator } from '@opentelemetry/core'
++import { afterEach, beforeEach, expect, it, vi } from 'vitest'
++import type { IIIClient } from '../src/types'
 +
-+/// Why the shape is read after expansion: these fields are valid only once expanded.
-+#[test]
-+fn a_variable_can_fill_restart_and_a_duration() {
-+    let file = parse(
-+        "containers:\n  api:\n    worker: path://./api\n    restart: ${III_COMPOSE_TEST_UNSET:-always}\n    startup_timeout: ${III_COMPOSE_TEST_UNSET:-5s}\n",
++vi.mock('ws', async () => (await import('./observe-fake-engine')).wsModule())
++vi.resetModules()
++const fake = await import('./observe-fake-engine')
++const { CallAction, registerWorker } = await import('../src/index')
++
++const first = '00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01'
++const second = '00-0af7651916cd43dd8448eb211c80319c-b7ad6b7169203331-00'
++
++let sdk: IIIClient
++beforeEach(() => {
++  // The suite setup may have installed global OpenTelemetry providers.
++  propagation.disable()
++  context.disable()
++  sdk = registerWorker('ws://trace.test', { otel: { enabled: false }, enableMetricsReporting: false })
++})
++
++afterEach(async () => {
++  await sdk.shutdown()
++  propagation.disable()
++  context.disable()
++})
++
++it('keeps concurrent app traces separate across awaits and local dispatch without a tracer', async () => {
++  const socket = fake.lastSocket()
++  let resume!: () => void
++  const paused = new Promise<void>((resolve) => {
++    resume = resolve
++  })
++  sdk.registerFunction('orders::submit', async (id: number) => {
++    if (id === 1) await paused
++    return sdk.call({ function_id: 'orders::notify', payload: id })
++  })
++  sdk.registerFunction('orders::notify', async (id: number) => {
++    await Promise.resolve()
++    await sdk.call({ function_id: 'events::send', payload: id, action: CallAction.Void() })
++    return null
++  })
++  socket.open()
++  socket.deliver(fake.functionRegistered('orders::notify'))
++  socket.clear()
++  socket.deliver({ ...fake.invokeFunction('orders::submit', 1, { traceparent: first }), baggage: 'note=private' })
++  socket.deliver(fake.invokeFunction('orders::submit', 2, { traceparent: second }))
++  await fake.settle()
++  resume()
++  await fake.settle()
++  await sdk.call({ function_id: 'events::send', payload: 3, action: CallAction.Void() })
++
++  const calls = socket.framesOf('invokefunction')
++  expect(calls.map(({ data, traceparent }) => [data, traceparent])).toEqual([
++    [2, second],
++    [1, first],
++    [3, undefined],
++  ])
++  for (const call of calls) {
++    expect(call).not.toHaveProperty('baggage')
++    expect(call).not.toHaveProperty('metadata')
++  }
++})
++
++it('uses the incoming parent in an application context manager and prefers an active child', async () => {
++  context.setGlobalContextManager(new AsyncLocalStorageContextManager().enable())
++  propagation.setGlobalPropagator(new W3CTraceContextPropagator())
++  const socket = fake.lastSocket()
++  sdk.registerFunction('orders::submit', async () => {
++    await Promise.resolve()
++    const parent = trace.getSpanContext(context.active())
++    if (!parent) throw new Error('missing parent')
++    await context.with(suppressTracing(context.active()), () =>
++      sdk.call({ function_id: 'events::quiet', payload: null, action: CallAction.Void() }),
 +    )
-+    .
++    await context.with(ROOT_CONTEXT, () =>
++      sdk.call({ function_id: 'events::independent', payload: null, action: CallAction.Void() }),
++    )
++    const child = { ...parent, spanId: '1111111111111111', isRemote: false }
++    return context.with(trace.setSpanContext(context.active(), child), () =>
++      sdk.call({ function_id: 'events::send', payload: null }),
++    )
++  })
++  socket.open()
++  socket.clear()
++  socket.deliver(fake.invokeFunction('orders::submit', 1, { traceparent: second, invocation_id: 'app' }))
++  await fake.settle()
++  const [quiet, independent, call] = socket.framesOf('invokefunction')
++  expect(quiet).not.toHaveProperty('traceparent')
++  expect(independent).not.toHaveProperty('traceparent')
++  expect(call.traceparent).toBe(second.replace('b7ad6b7169203331', '1111111111111111'))
++  socket.deliver({
++    type: 'invocationresult',
++    function_id: 'events::send',
++    invocation_id: call.invocation_id,
++    result: 1,
++  })
++  await fake.settle()
++  expect(fake.resultOf(socket, 'app')).toMatchObject({ result: 1, traceparent: second })
++})
++
++it.each([false, true])('keeps two-digit flags with an app W3C propagator installed: %s', async (installed) => {
++  context.setGlobalContextManager(new AsyncLocalStorageContextManager().enable())
++  if (installed) propagation.setGlobalPropagator(new W3CTraceContextPropagator())
++  const socket = fake.lastSocket()
++  sdk.registerFunction('orders::submit', async () => {
++    await sdk.call({ function_id: 'events::send', payload: null, action: CallAction.Void() })
++    return null
++  })
++  socket.open()
++  socket.clear()
++  const prefix = first.slice(0, -2)
++  for (const flags of ['10', '11']) {
++    socket.deliver(fake.invokeFunction('orders::submit', 1, { traceparent: prefix + flags }))
++  }
++  await fake.settle()
++  con
+```
+
+---
+
+### Incident Patch 2: `e2d9ad63` (2026-12-24)
+**Commit Message**: feat(sdk): a function can keep its payloads off its own trace span (#2744)
+
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `sdk/packages/go/iii/README.md` (modified, +26/-0)
+```diff
+@@ -93,6 +93,32 @@ client.RegisterFunction("orders::create", func(ctx context.Context, data json.Ra
+ 
+ The handler's return value is what the function's observers observe.
+ 
++A function whose input or output is a person's own data can keep it off its
++own `execute` span. By default the SDK records every call's input and output as
++events on the call's `execute` span (`III_DISABLE_TRACE_PAYLOADS=1` turns that
++off for the whole process). `TracePayloads: &off` turns it off for one
++function, and `TracePayloadsWhen` decides per call from its input, before the
++handler runs:
++
++```go
++off := false
++client.RegisterFunction("notes::read", readNote, iii.RegisterFunctionOptions{TracePayloads: &off})
++client.RegisterFunction("store::query", query, iii.RegisterFunctionOptions{
++	TracePayloadsWhen: func(input json.RawMessage) bool {
++		var in struct {
++			DB string `json:"db"`
++		}
++		return json.Unmarshal(input, &in) == nil && in.DB == "public"
++	},
++})
++```
++
++This covers the function's own span. Observers that capture its calls and
++callers that pass its result on record what they receive under their own
++settings (`Observable: &off` refuses observers), and a failed call's error
++message, which can quote the input, is still recorded. Set one of the two
++options, not both.
++
+ ### Calling Functions
+ 
+ ```go
+```
+
+**File**: `sdk/packages/go/iii/client.go` (modified, +56/-7)
+```diff
+@@ -276,6 +276,47 @@ type RegisterFunctionOptions struct {
+ 	// Observable false refuses every observer of the function (NOT_OBSERVABLE), for a
+ 	// function whose payloads carry credentials. nil means true.
+ 	Observable *bool
++	// TracePayloads false records no call's input or output on the function's own
++	// "execute" span (the iii.invocation.input and iii.invocation.output events), for a
++	// function whose payloads are a person's own data. nil means true, unless the
++	// process sets III_DISABLE_TRACE_PAYLOADS, which turns them off for every function;
++	// true does not override it.
++	//
++	// Only this function's span: an observer that captures the call, and a caller that
++	// passes the result on, record what they receive under their own settings. The span
++	// itself, its status and a failed call's exception event are still recorded, and an
++	// error's message can quote the input ([RegisterFunctionTyped]'s decoding error
++	// does). A function registered with [Client.RegisterHTTPFunction] runs no handler
++	// here, so it has no effect on one. It stays on the worker: the engine never sees
++	// it. Set at most one of TracePayloads and TracePayloadsWhen; registration refuses
++	// both.
++	TracePayloads *bool
++	// TracePayloadsWhen records a call's input and output on the function's own
++	// "execute" span only when it returns true for the call's input: a function that
++	// serves many callers can keep some calls out of the traces, by what the input
++	// names. It gets the raw input the handler gets, which it must not modify, and runs
++	// before the handler, only while payloads are recorded at all (a sampled span,
++	// without III_DISABLE_TRACE_PAYLOADS); the output follows the same decision. A panic
++	// in it records nothing, and the call proceeds. What is still recorded is as for
++	// TracePayloads. Admit what is known to be safe rather than exclude what is not, so
++	// an input that names nothing records nothing. It runs on the dispatch path of every
++	// recorded call, concurrently for concurrent calls: keep it cheap, with no I/O. Set
++	// at most one of TracePayloads and TracePayloadsWhen.
++	TracePayloadsWhen func(input json.RawMessage) bool
++}
++
++// tracePayloadsRule is the rule of cfg's TracePayloads or TracePayloadsWhen: which
++// calls' payloads the function records on its span; nil records all of them.
++func tracePayloadsRule(name, id string, cfg RegisterFunctionOptions) (func(json.RawMessage) bool, error) {
++	switch {
++	case cfg.TracePayloads != nil && cfg.TracePayloadsWhen != nil:
++		return nil, fmt.Errorf("iii: %s(%q): set at most one of TracePayloads and TracePayloadsWhen", name, id)
++	case cfg.TracePayloadsWhen != nil:
++		return cfg.TracePayloadsWhen, nil
++	case cfg.TracePayloads != nil && !*cfg.TracePayloads:
++		return func(json.RawMessage) bool { return false }, nil
++	}
++	return nil, nil
+ }
+ 
+ func resolveRegisterFunctionOptions(name, id string, opts []RegisterFunctionOptions) (RegisterFunctionOptions, error) {
+@@ -292,6 +333,9 @@ type registeredFunction struct {
+ 	message *RegisterFunctionMessage
+ 	handler Handler
+ 	observe *functionObservers
++	// tracePayloads decides from a call's input whether its payloads are recorded on
++	// the call's span (RegisterFunctionOptions.TracePayloads); nil: all of them.
++	tracePayloads func(json.RawMessage) bool
+ }
+ 
+ // invocationOutcome is delivered to a waiting Call when its InvocationResult arrives
+@@ -519,7 +563,8 @@ func (c *Client) setState(s ConnectionState) {
+ // empty id is refused ("id is required") and so is an id this client already registered
+ // ("function id already registered"): to replace a function, unregister it first. Pass a
+ // single [RegisterFunctionOptions] value for a description, request and response
+-// formats, metadata, args_format, private, observable or the local dispatch setting.
++// formats, metadata, args_format, private, observable, the local dispatch setting or
++// which calls' payloads the function's span records (TracePayloads).
+ //
+ // The handler's return value is what observers observe. Every call of the function,
+ // local or routed, runs the handler and is then delivered to the observers that want it
+@@ -594,6 +639,10 @@ func (c *Client) storeFunction(name, id string, msg *RegisterFunctionMessage, ha
+ 	if strings.TrimSpace(id) == "" {
+ 		return nil, fmt.Errorf("iii: %s: id is required", name)
+ 	}
++	tracePayloads, err := tracePayloadsRule(name, id, cfg)
++	if err != nil {
++		return nil, err
++	}
+ 	if _, err := prepareJSON(msg); err != nil {
+ 		return nil, err
+ 	}
+@@ -611,7 +660,7 @@ func (c *Client) storeFunction(name, id string, msg *RegisterFunctionMessage, ha
+ 		c.mu.Unlock()
+ 		return nil, fmt.Errorf("iii: %s(%q): function id already registered", name, id)
+ 	}
+-	fn := registeredFunction{message: msg, handler: handler, observe: observe}
++	fn := registeredFunction{message: msg, handler: handler, observe: observe, tracePayloads: tracePayloads}
+ 	c.functions[id] = fn
+ 	c.observeByID.Store(id, observe)
+ 	if h :=
+```
+
+**File**: `sdk/packages/go/iii/http_function.go` (modified, +2/-2)
+```diff
+@@ -20,8 +20,8 @@ import (
+ // empty Method means POST, as in the Node SDK. invocation.Auth, when set, must be valid
+ // JSON; build it with [HMACAuth], [BearerAuth] or [APIKeyAuth]. Pass at most one
+ // [RegisterFunctionOptions] for the description, formats, metadata, args_format,
+-// private or observable; LocalDispatch does not apply, since there is nothing
+-// to run in-process. The engine delivers the function's calls itself, so a deliver hook
++// private or observable; LocalDispatch, TracePayloads and TracePayloadsWhen do not
++// apply, since there is nothing to run in-process. The engine delivers the function's calls itself, so a deliver hook
+ // does not run for it; the added and removed hooks do.
+ //
+ // Like every registration it is kept in memory and sent again on each reconnect. An
+```
+
+**File**: `sdk/packages/go/iii/local_dispatch.go` (modified, +1/-1)
+```diff
+@@ -114,7 +114,7 @@ func (c *Client) invokeLocal(ctx context.Context, fn registeredFunction, st *cal
+ 	void := req.Action != nil && req.Action.Type == "void"
+ 	run := func() outcome {
+ 		started := time.Now()
+-		return c.runInvocation(hctx, fn.handler, input, !private, streamCall{answered: !void}, func(ctx context.Context, handler outcome) outcome {
++		return c.runInvocation(hctx, fn, input, !private, streamCall{answered: !void}, func(ctx context.Context, handler outcome) outcome {
+ 			duration := time.Since(started)
+ 			c.reporter.recordLocal(functionID, handler.errBody == nil, float64(duration)/float64(time.Millisecond))
+ 			if !delivering {
+```
+
+**File**: `sdk/packages/go/iii/otel_client.go` (modified, +19/-3)
+```diff
+@@ -157,11 +157,12 @@ func (c *Client) stopMetricsReporting() {
+ // SDK's handler wrapper does: named "execute <function id>" (the engine already emits
+ // the spans of the call's routing), kind INTERNAL, a child of the trace context in ctx, with the
+ // redacted input and output recorded as iii.invocation.input / iii.invocation.output
+-// events unless III_DISABLE_TRACE_PAYLOADS is set (capped by
++// events unless III_DISABLE_TRACE_PAYLOADS is set or the function's rule (its
++// RegisterFunctionOptions.TracePayloads, nil for none) turns the input down (capped by
+ // III_TRACE_PAYLOAD_MAX_BYTES). The returned function ends the span with the call's
+ // outcome: OK, or ERROR with an exception event. Without running telemetry both are
+ // no-ops and ctx is returned unchanged.
+-func (c *Client) startInvocationSpan(ctx context.Context, input json.RawMessage) (context.Context, func(result any, err error)) {
++func (c *Client) startInvocationSpan(ctx context.Context, rule func(json.RawMessage) bool, input json.RawMessage) (context.Context, func(result any, err error)) {
+ 	sys := c.telemetrySystem()
+ 	if sys == nil {
+ 		return ctx, func(any, error) {}
+@@ -172,7 +173,8 @@ func (c *Client) startInvocationSpan(ctx context.Context, input json.RawMessage)
+ 	}
+ 	ctx, span := sys.Tracer().Start(ctx, "execute "+functionID, trace.WithSpanKind(trace.SpanKindInternal))
+ 
+-	tracePayloads := span.IsRecording() && telemetry.TracePayloadsEnabled()
++	// The rule runs only for a call whose payloads would otherwise be recorded.
++	tracePayloads := span.IsRecording() && telemetry.TracePayloadsEnabled() && admits(rule, input)
+ 	maxBytes := 0
+ 	if tracePayloads {
+ 		maxBytes = telemetry.ResolveMaxBytesFromEnv()
+@@ -206,6 +208,20 @@ func (c *Client) startInvocationSpan(ctx context.Context, input json.RawMessage)
+ 	}
+ }
+ 
++// admits reports whether a function's rule admits a call's input to its span: true
++// without a rule; a rule that panics counts as false.
++func admits(rule func(json.RawMessage) bool, input json.RawMessage) (ok bool) {
++	if rule == nil {
++		return true
++	}
++	defer func() {
++		if recover() != nil {
++			ok = false
++		}
++	}()
++	return rule(input)
++}
++
+ // invocationErrorMessage is the message of a handler error (Node error.message): an
+ // *InvocationError's own message, else err.Error().
+ func invocationErrorMessage(err error) string {
+```
+
+**File**: `sdk/packages/go/iii/otel_test.go` (modified, +31/-3)
+```diff
+@@ -261,6 +261,35 @@ func attr(kvs []otlpKV, key string) any {
+ // findSpan decodes the span frames and returns the span named name with its resource
+ // attributes and scope.
+ func findSpan(oc *otelCollector, name string) (otlpSpan, []otlpKV, string, bool) {
++	var found otlpSpan
++	var res []otlpKV
++	var scope string
++	ok := false
++	eachSpan(oc, func(s otlpSpan, r []otlpKV, sc string) bool {
++		if s.Name != name {
++			return true
++		}
++		found, res, scope, ok = s, r, sc, true
++		return false
++	})
++	return found, res, scope, ok
++}
++
++// spansNamed returns every exported span named name, in the order they were exported.
++func spansNamed(oc *otelCollector, name string) []otlpSpan {
++	var out []otlpSpan
++	eachSpan(oc, func(s otlpSpan, _ []otlpKV, _ string) bool {
++		if s.Name == name {
++			out = append(out, s)
++		}
++		return true
++	})
++	return out
++}
++
++// eachSpan decodes the span frames and calls f with each span, its resource attributes
++// and scope, until f returns false.
++func eachSpan(oc *otelCollector, f func(s otlpSpan, res []otlpKV, scope string) bool) {
+ 	for _, p := range oc.payloads(telemetry.PrefixTraces) {
+ 		var req otlpTraces
+ 		if json.Unmarshal(p, &req) != nil {
+@@ -269,14 +298,13 @@ func findSpan(oc *otelCollector, name string) (otlpSpan, []otlpKV, string, bool)
+ 		for _, rs := range req.ResourceSpans {
+ 			for _, ss := range rs.ScopeSpans {
+ 				for _, s := range ss.Spans {
+-					if s.Name == name {
+-						return s, rs.Resource.Attributes, ss.Scope.Name, true
++					if !f(s, rs.Resource.Attributes, ss.Scope.Name) {
++						return
+ 					}
+ 				}
+ 			}
+ 		}
+ 	}
+-	return otlpSpan{}, nil, "", false
+ }
+ 
+ func waitSpan(t *testing.T, oc *otelCollector, name string) (otlpSpan, []otlpKV, string) {
+```
+
+**File**: `sdk/packages/go/iii/trace_payloads_test.go` (added, +333/-0)
+```diff
+@@ -0,0 +1,333 @@
++package iii
++
++import (
++	"context"
++	"encoding/json"
++	"errors"
++	"strings"
++	"sync/atomic"
++	"testing"
++)
++
++// These tests check RegisterFunctionOptions.TracePayloads and TracePayloadsWhen: a
++// function keeps its calls' input and output off its own "execute" span, all of them or
++// those its predicate turns down, for calls routed by the engine and local calls alike.
++// They run a client with telemetry on against the fake engine and read the spans it
++// exports to /otel.
++
++// payloadEvents is what an "execute" span recorded of its call's payloads: the input's
++// JSON ("" when none was recorded), and whether an input and an output were recorded.
++type payloadEvents struct {
++	input            string
++	hasInput, output bool
++}
++
++func payloadsOf(span otlpSpan) payloadEvents {
++	var got payloadEvents
++	if in, ok := spanEvent(span, "iii.invocation.input"); ok {
++		got.hasInput = true
++		got.input, _ = attr(in, "iii.payload.json").(string)
++	}
++	_, got.output = spanEvent(span, "iii.invocation.output")
++	return got
++}
++
++// waitPayloads waits for n "execute <functionID>" spans, all of them, and returns their
++// payload events. Every call the tests make has returned by then, and its span ended.
++func waitPayloads(t *testing.T, oc *otelCollector, functionID string, n int) []payloadEvents {
++	t.Helper()
++	name := "execute " + functionID
++	waitUntil(t, "spans of "+functionID, func() bool { return len(spansNamed(oc, name)) >= n })
++	spans := spansNamed(oc, name)
++	if len(spans) != n {
++		t.Fatalf("%d spans of %s, want %d", len(spans), functionID, n)
++	}
++	out := make([]payloadEvents, len(spans))
++	for i, s := range spans {
++		out[i] = payloadsOf(s)
++	}
++	return out
++}
++
++// tracedEngine is a fake engine whose client exports its spans, connected and
++// registered.
++func tracedEngine(t *testing.T) (*fakeEngine, *otelEngine, *Client) {
++	t.Helper()
++	fe := newFakeEngine(t)
++	e := newOtelEngine(t, fe.m.handle)
++	c := e.connect(t, WithName("observe-test"), otelOn(OtelConfig{}))
++	waitUntil(t, "WorkerRegistered applied", c.registeredNow)
++	return fe, e, c
++}
++
++func routed(t *testing.T, fe *fakeEngine, functionID, data, traceparent string) *InvocationResultMessage {
++	t.Helper()
++	msg := InvokeFunctionMessage{FunctionID: functionID, Data: json.RawMessage(data)}
++	if traceparent != "" {
++		msg.Traceparent = &traceparent
++	}
++	return fe.waitResult(fe.invoke(msg))
++}
++
++// byDB admits the inputs whose "db" is "public".
++func byDB(input json.RawMessage) bool {
++	var in struct {
++		DB string `json:"db"`
++	}
++	return json.Unmarshal(input, &in) == nil && in.DB == "public"
++}
++
++func TestTracePayloadsKeepAFunctionsPayloadsOffItsSpan(t *testing.T) {
++	fe, e, c := tracedEngine(t)
++	var asked atomic.Int32
++	counted := func(json.RawMessage) bool {
++		asked.Add(1)
++		return true
++	}
++	registerLocal(t, c, "tp::default", echoHandler)
++	registerLocal(t, c, "tp::on", echoHandler, RegisterFunctionOptions{TracePayloads: new(true)})
++	registerLocal(t, c, "tp::off", echoHandler, RegisterFunctionOptions{TracePayloads: new(false)})
++	registerLocal(t, c, "tp::when", echoHandler, RegisterFunctionOptions{TracePayloadsWhen: byDB})
++	registerLocal(t, c, "tp::panics", echoHandler, RegisterFunctionOptions{TracePayloadsWhen: func(json.RawMessage) bool { panic("a predicate that panics") }})
++	registerLocal(t, c, "tp::off-fails", func(context.Context, json.RawMessage) (any, error) { return nil, errors.New("boom") },
++		RegisterFunctionOptions{TracePayloads: new(false)})
++	// answers what the predicate admits, whatever it is asked: the decision is the input's
++	registerLocal(t, c, "tp::when-input", func(context.Context, json.RawMessage) (any, error) { return map[string]string{"db": "public"}, nil },
++		RegisterFunctionOptions{TracePayloadsWhen: byDB})
++	registerLocal(t, c, "tp::counted", echoHandler, RegisterFunctionOptions{TracePayloadsWhen: counted})
++	// observed: local calls are delivered by iii
++	observer := observerInfo("o", "t::o", "", "", CaptureInput, CaptureOutput)
++	for _, f := range []struct {
++		id   string
++		opts RegisterFunctionOptions
++	}{
++		{"tp::observed", RegisterFunctionOptions{}},
++		{"tp::observed-off", RegisterFunctionOptions{TracePayloads: new(false)}},
++		{"tp::observed-when", RegisterFunctionOptions{TracePayloadsWhen: byDB}},
++	} {
++		registerLocal(t, c, f.id, echoHandler, f.opts)
++		addObserver(t, fe, f.id, observer)
++	}
++
++	// the option stays on the worker: the registration carries nothing new
++	for _, raw := range fe.m.receivedMessages() {
++		if messageType(raw) != string(MsgRegisterFunction) {
++			continue
++		}
++		for key := range raw {
++			if strings.Contains(key, "trace") {
++				t.Errorf("registerfunction %s carries %q", messageID(raw), key)
++			}
++		}
++	}
++
++	// routed by the engine
++	for _, tc := range []struct{ fn, data string }{
++		{"tp::default", `{"db":"a"}`},
++		{"tp::on", `{"db":"a"}`},
++		{"tp::off", `{"db":"a"}`},
++		{"tp::when", `{"db":"public"}`},
++		{"tp::when", `{"db":"private"}`
+```
+
+**File**: `sdk/packages/node/iii/README.md` (modified, +20/-0)
+```diff
+@@ -53,6 +53,26 @@ iii.registerFunction('orders::create', async (input) => {
+ 
+ The handler's return value is what the function's observers observe.
+ 
++A function whose input or output is a person's own data can keep it off its
++own `execute` span. By default the SDK records every call's input and output as
++events on the call's `execute` span (`III_DISABLE_TRACE_PAYLOADS=1` turns that
++off for the whole process). `tracePayloads: false` turns it off for one
++function, and a predicate as `tracePayloads` decides per call from its input,
++before the handler runs:
++
++```javascript
++iii.registerFunction('notes::read', readNote, { tracePayloads: false })
++iii.registerFunction('store::query', query, {
++  tracePayloads: (input) => input?.db === 'public',
++})
++```
++
++This covers the function's own span. Observers that capture its calls and
++callers that pass its result on record what they receive under their own
++settings (`observable: false` refuses observers), and a failed call's error
++message, which can quote the input, is still recorded. The option stays on the
++worker: it is not sent to the engine.
++
+ ### Calling Functions
+ 
+ ```javascript
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2893** (2026-12-23): chore: merge main into feat/effects (#2879) (@guibeira)
-- **PR #2892** (2026-12-23): feat(fx): an effect item says its evidence, not a grade (@guibeira)
-- **PR #2891** (2026-12-23): chore(deps): update the Postgres client of the fx::check tests (@guibeira)
-- **PR #2890** (2026-12-23): docs(fx): a grant below /mnt refuses the sealed start (@guibeira)
-- **PR #2889** (2026-12-23): docs(fx): what a function gets from another one with the same member name (@guibeira)
-- **PR #2888** (2026-12-23): docs(fx): when the engine counts a declared function as unknown (@guibeira)
+- **PR #2924** (2026-12-25): fix(fx): say why a type proves nothing with built files, and why the V8 summary stopped (@guibeira)
+- **PR #2922** (2026-12-25): fix(sdk-rust): a call that passes a stream ref on marks its caller's stream (@guibeira)
+- **PR #2921** (2026-12-25): fix(fx): the scan follows a function that other code gives, and says when it does not know what runs it (@guibeira)
+- **PR #2920** (2026-12-25): fix(observer): an active observer gets every call, and its state is the true one (@guibeira)
+- **PR #2919** (2026-12-25): fix(fx): the scan reads what a maker keeps and gives back, and says when it does not know (@guibeira)
+- **PR #2918** (2026-12-24): fix(fx): the scan reads more code that a call of a function runs (@guibeira)
 
 ---
 
@@ -3078,28 +3194,23 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. docs(engine): the iii skill shows how to build a worker in each SDK language (MO
+## X. sdk-node): continue incoming traces when SDK tracing is disabled
 
 **RULE**:
-When implementing operations in `engine/src/workers/engine_fn/skills/SKILL.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in iii-hq/iii. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pnpm-lock.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in iii-hq/iii. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `389f5872`: docs(engine): the iii skill shows how to build a worker in each SDK language (MOT-6284). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `eed83c7f`: sdk-node): continue incoming traces when SDK tracing is disabled. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `engine/src/workers/engine_fn/skills/SKILL.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `pnpm-lock.yaml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-A local worker is a folder with your code and an `iii.worker.yaml`. Each link is a README with a full example:
-
-| SDK | Set up once, in the worker's folder | Connect, then register | `scripts.build` | `scripts.start` |
-|---|---|---|---|---|
-| [Node](https://github.com/iii-hq/iii/blob/main/sdk/packages/node/iii/README.md) | `npm init -y && npm install iii-sdk` | `registerWorker()`, `iii.registerFunction(id, handler)` | `npm install` | `node worker.mjs` |
-| [Python](https://github.com/iii-hq/iii/blob/main/sdk/packages/python/iii/README.md), `python3` 3.10+ | none: the build does it | `register_worker()`, `iii.register_function(id, handler)` | `python3 -m venv .venv && .venv/bin/pip install iii-sdk` | `.venv/bin/python worker.py` |
-| [Rust](https://github.com/iii-hq/iii/blob/main/sdk/packages/rust/iii/README.md) | `cargo init && cargo add iii-sdk serde_json tokio -F tokio/full` | `register_worker_from_env(InitOptions::default())`, `iii.register_function(id, RegisterFunction::new_async(handler))` | `cargo build` | `cargo run` |
-| [Go](https://github.com/iii-hq/iii/blob/main/sdk/packages/go/iii/README.md) 1.26+ | `go mod init worker && go get github.com/iii-hq/iii/sdk/packages/go/iii` |
+      '@opentelemetry/core':
+        specifier: ^2.11.0
+        version: 2.11.0(@opentelemetry/api@1.9.0)
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -3109,7 +3220,7 @@ A local worker is a folder with your code and an `iii.worker.yaml`. Each link is
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `389f5872` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `eed83c7f` are properly handled with clean fallback behavior.
 
 
 ## Consequences

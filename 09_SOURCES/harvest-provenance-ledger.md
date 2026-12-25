@@ -21880,3 +21880,4 @@ Every entry in this ledger must capture:
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `d5c873ef` | Multi-dimensional audit evidence | 2026-12-25T15:29:06.252Z |
 | `learn-github-llphant-llphant` | `https://github.com/LLPhant/LLPhant` | `a9f21806` | Multi-dimensional audit evidence | 2026-12-25T15:57:54.788Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `64fa56a9` | Multi-dimensional audit evidence | 2026-12-25T15:58:51.586Z |
+| `learn-github-iii-hq-iii` | `https://github.com/iii-hq/iii` | `eed83c7f` | Multi-dimensional audit evidence | 2026-12-25T16:34:55.433Z |

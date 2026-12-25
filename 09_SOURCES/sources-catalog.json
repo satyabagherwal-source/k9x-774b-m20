@@ -2173,10 +2173,10 @@
     "repository": "iii-hq/iii",
     "platform": "github",
     "sourceUrl": "https://github.com/iii-hq/iii",
-    "sourceVersion": "6e9aec54",
+    "sourceVersion": "eed83c7f",
     "license": "PERMISSIVE_OPEN_SOURCE",
-    "contentHash": "cf4a6a52757bdb04a5ebd2ee920a99d00d111396ecde385327698d03d1271305",
-    "lastHarvestedAt": "2026-12-23T17:45:37.376Z",
+    "contentHash": "958dcbfa12c0b14429826b8f556b587d594497cb572d4a5cb1bf803b5962aaab",
+    "lastHarvestedAt": "2026-12-25T16:34:55.433Z",
     "learningId": "learn-github-iii-hq-iii"
   },
   "crawlseo-crawlseo": {

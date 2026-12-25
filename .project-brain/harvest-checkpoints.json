@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-25T15:58:51.597Z",
+  "last_updated": "2026-12-25T16:34:55.446Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3396,14 +3396,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-iii-hq-iii",
-      "content_hash": "cf4a6a52757bdb04a5ebd2ee920a99d00d111396ecde385327698d03d1271305",
-      "verified_at": "2026-12-23T17:45:37.388Z",
+      "content_hash": "958dcbfa12c0b14429826b8f556b587d594497cb572d4a5cb1bf803b5962aaab",
+      "verified_at": "2026-12-25T16:34:55.445Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-23T17:45:37.388Z"
+      "last_updated": "2026-12-25T16:34:55.445Z"
     },
     "crawlseo/crawlseo": {
       "repository": "crawlseo/crawlseo",

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-25T15:59:04.236Z",
+  "last_updated": "2026-12-25T16:35:08.544Z",
   "total_verified_learnings": 9411,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 40958,
+  "total_items": 40961,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112083,9 +112083,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "3711cf128d0dc5c45159ab5f9fc74af690a0aa456d0f3211c5f9a2a206819b76",
+      "content_hash": "5c441ead3194f21e722eb43b22be38266f0bde840b9e4297b854e8dc9b5a15ba",
       "domain_letter": "D",
-      "persisted_at": "2026-12-25T15:59:03.843Z"
+      "persisted_at": "2026-12-25T16:35:08.187Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112095,9 +112095,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "87c3b7710c96e568eef7f1f9041a6615f848c04db496f0d41bc839abb65ccc5b",
+      "content_hash": "6d5d03cabeaf165ffaa030d239bd254ca1329e3f4ddeb9951abc18933ed3fb53",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T15:59:04.236Z"
+      "persisted_at": "2026-12-25T16:35:08.544Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -112203,9 +112203,9 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "a1e9fc3ad89dcccab2460267ab5b7a6fce64cfc3334d2c55eb552471056c8394",
+      "content_hash": "e5b8925ba920b58c2a12f530b44e21b0607fa03d224e8a9af879df163bc79d1b",
       "domain_letter": "G",
-      "persisted_at": "2026-12-25T15:05:17.734Z"
+      "persisted_at": "2026-12-25T16:35:04.935Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings",
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "ba8bc9429b718f74ef4474eba256962259709466dda14de92b323218d75028da",
+      "content_hash": "d271028bee099636c7293a1bbc61beb06c907d52dad20dd736069fcd361cbe7c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T15:05:18.166Z"
+      "persisted_at": "2026-12-25T16:35:05.348Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -252685,8 +252685,8 @@
       "slug": "iii-hq-iii",
       "platform": "github",
       "source_url": "https://github.com/iii-hq/iii",
-      "source_version": "6e9aec54",
-      "content_hash": "cf4a6a52757bdb04a5ebd2ee920a99d00d111396ecde385327698d03d1271305",
+      "source_version": "eed83c7f",
+      "content_hash": "958dcbfa12c0b14429826b8f556b587d594497cb572d4a5cb1bf803b5962aaab",
       "dossier_path": "07_PROJECT_LEARNING/iii-hq-iii-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/iii-hq-iii-learnings.md",
       "promoted_rules": [
@@ -252794,6 +252794,11 @@
           "number": 15650,
           "title": "docs(engine): the iii skill shows how to build a worker in each SDK language (MO",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15937,
+          "title": "continue incoming traces when SDK tracing is disabled",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -252801,7 +252806,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-23T17:45:36.835Z",
+      "verified_at": "2026-12-25T16:34:54.856Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -252843,10 +252848,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-iii-hq-iii-architecture-intelligence-iii-hq-iii-core-invariants.md",
       "title": "Architecture Intelligence: iii-hq/iii Core Invariants",
       "repository": "iii-hq/iii",
-      "source_version": "6e9aec54",
-      "content_hash": "ac1dc4c51a25cea913e34e0039d6cd5e9092e25a9bc7f0a50bcfe53574c6d75a",
+      "source_version": "eed83c7f",
+      "content_hash": "fe6271f188f0d1a4d7b37dbb57011260fd2275f1011a538e2d0231f4fab87686",
       "domain_letter": "G",
-      "persisted_at": "2026-12-23T17:45:38.530Z"
+      "persisted_at": "2026-12-25T16:34:56.452Z"
     },
     "agent_contract-agent-contract-iii-hq-iii-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-iii-hq-iii-autonomous-specialist-persona",
@@ -252867,10 +252872,10 @@
       "relative_path": "08_VERIFICATION/iii-hq-iii-verification-protocol-empirical-defect-shield-for-iii-hq-iii.md",
       "title": "Verification Protocol: Empirical Defect Shield for iii-hq/iii",
       "repository": "iii-hq/iii",
-      "source_version": "6e9aec54",
-      "content_hash": "6ecdd4a901d18d1775970ce08057deab069e843059a2beffbf770e07e0674f77",
+      "source_version": "eed83c7f",
+      "content_hash": "52787b41a3387e787abbafe5c59837f13eb629aa0fff0e7c1c7b524a378aef36",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T17:45:39.520Z"
+      "persisted_at": "2026-12-25T16:34:57.234Z"
     },
     "learn-github-meshery-meshery": {
       "learning_id": "learn-github-meshery-meshery",
@@ -253170,9 +253175,9 @@
       "title": "Architecture Intelligence: iii-hq-iii-learnings Core Invariants",
       "repository": "iii-hq-iii-learnings",
       "source_version": "HEAD",
-      "content_hash": "1f6df0c7df3b71693cb023e05b813e1a438175415156132e8dd80618883d922b",
+      "content_hash": "59b25d6bbf6a835139258b29c3af5433dbf682f288763b083ac6227ff1285581",
       "domain_letter": "G",
-      "persisted_at": "2026-12-23T17:45:59.278Z"
+      "persisted_at": "2026-12-25T16:35:01.963Z"
     },
     "agent_contract-agent-contract-iii-hq-iii-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-iii-hq-iii-learnings-autonomous-specialist-persona",
@@ -253194,9 +253199,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for iii-hq-iii-learnings",
       "repository": "iii-hq-iii-learnings",
       "source_version": "HEAD",
-      "content_hash": "66c316de787027510afa9f96209a0df211bba9da43666fba9820fb9e19e0ce12",
+      "content_hash": "e27b524aefacfcc975a73d1cf0914d5abf21390a5393699be8ff18fcf376e539",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T17:46:00.045Z"
+      "persisted_at": "2026-12-25T16:35:02.741Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-autotrust-qwen3-8-flash-next-e384-fp4-v2-lear": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-autotrust-qwen3-8-flash-next-e384-fp4-v2-lear",
@@ -275394,9 +275399,9 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "891d6dab8fcea1ce2791c91e63e9d0bfc0b003e8acd2a1caefbb9073d7e3ef20",
+      "content_hash": "85f69702c489725a2a7139e8d6956922fb4e03836328444c7e3b3a505dda2211",
       "domain_letter": "D",
-      "persisted_at": "2026-12-25T15:59:03.403Z"
+      "persisted_at": "2026-12-25T16:35:07.771Z"
     },
     "learn-github-prof18-feed-flow": {
       "learning_id": "learn-github-prof18-feed-flow",
@@ -481077,10 +481082,10 @@
       "relative_path": "12_DECISIONS/ADR-iii-hq-iii-adr-subsystem-boundary-modular-decoupling-in-iii-hq-iii.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in iii-hq/iii",
       "repository": "iii-hq/iii",
-      "source_version": "6e9aec54",
-      "content_hash": "eb05d5ba5719134e135da8a22485bdcdba401291ea0ff0c157104c667a80dfe0",
+      "source_version": "eed83c7f",
+      "content_hash": "a1453d38fa03f149f47bd59ed2cb3664b8888ba613c5d47bde6d16bb82383a4a",
       "domain_letter": "G",
-      "persisted_at": "2026-12-23T17:45:39.150Z"
+      "persisted_at": "2026-12-25T16:34:56.869Z"
     },
     "rule-13362": {
       "learning_id": "rule-13362",
@@ -481180,9 +481185,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in iii-hq-iii-learnings",
       "repository": "iii-hq-iii-learnings",
       "source_version": "HEAD",
-      "content_hash": "3d4bf8ab0df8c704788aab2f52c113574f81f5e4a711dc115463c05c3e4cab33",
+      "content_hash": "f6ae674f560999eb08ec3735fe7c3a267401a6d6f51c54964b9b646504a6abe8",
       "domain_letter": "G",
-      "persisted_at": "2026-12-23T17:45:59.687Z"
+      "persisted_at": "2026-12-25T16:35:02.376Z"
     },
     "rule-13365": {
       "learning_id": "rule-13365",
@@ -567071,13 +567076,13 @@
       "item_id": "candidate_directive-webhooks-github-add-option-to-omit-repository-name-from-topics",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-GY3K-webhooks-github-add-option-to-omit-repository-name-from-topics.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-OEX2-webhooks-github-add-option-to-omit-repository-name-from-topics.md",
       "title": "webhooks/github: Add option to omit repository name from topics.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "1f8f183f575edce82037c034ae5fd0578e4e91f91488b7a1412da112e3b6411d",
+      "content_hash": "0976cd198c890c98a483990d69ca4e1146f88192c81fd3a2bed93a1a22028eb4",
       "domain_letter": "G",
-      "persisted_at": "2026-12-25T15:05:17.219Z"
+      "persisted_at": "2026-12-25T16:35:04.455Z"
     },
     "rule-15667": {
       "learning_id": "rule-15667",
@@ -572962,13 +572967,13 @@
       "item_id": "candidate_directive-index-skip-password-protected-pdfs-and-unsupported-security-handlers",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-E31Z-index-skip-password-protected-pdfs-and-unsupported-security-handlers.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-OH44-index-skip-password-protected-pdfs-and-unsupported-security-handlers.md",
       "title": "index): skip password-protected PDFs and unsupported security handlers",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "9e444f46617e2e2531970b3ee5d5d8abd01286d6d0317508025af67793dd01e4",
+      "content_hash": "98e34fa3e6be1111e0ae941d4d4050988e21be7891f5a7735bf8a1e26e5988e7",
       "domain_letter": "D",
-      "persisted_at": "2026-12-25T15:59:02.904Z"
+      "persisted_at": "2026-12-25T16:35:07.302Z"
     },
     "candidate_directive-worker-stop-saving-a-cut-off-page-when-monolith-is-killed-before-it-finishes": {
       "item_id": "candidate_directive-worker-stop-saving-a-cut-off-page-when-monolith-is-killed-before-it-finishes",
@@ -576813,6 +576818,44 @@
       "content_hash": "237ed30e41e656444d3c15d369ca6173531fff039a7f59be6ba76866af14308f",
       "domain_letter": "H",
       "persisted_at": "2026-12-25T15:59:00.194Z"
+    },
+    "rule-15937": {
+      "learning_id": "rule-15937",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15937,
+      "title": "continue incoming traces when SDK tracing is disabled",
+      "source_url": "https://github.com/iii-hq/iii",
+      "source_version": "eed83c7f",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-25T16:34:54.856Z"
+    },
+    "candidate_directive-continue-incoming-traces-when-sdk-tracing-is-disabled": {
+      "item_id": "candidate_directive-continue-incoming-traces-when-sdk-tracing-is-disabled",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-O8DW-continue-incoming-traces-when-sdk-tracing-is-disabled.md",
+      "title": "continue incoming traces when SDK tracing is disabled",
+      "repository": "iii-hq/iii",
+      "source_version": "eed83c7f",
+      "content_hash": "c2f5a329180525dbb235c7c48a6042de54a0e2809f34d34d703844de2b435d36",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-25T16:34:55.990Z"
+    },
+    "candidate_directive-sdk-node-continue-incoming-traces-when-sdk-tracing-is-disabled": {
+      "item_id": "candidate_directive-sdk-node-continue-incoming-traces-when-sdk-tracing-is-disabled",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-OCMO-sdk-node-continue-incoming-traces-when-sdk-tracing-is-disabled.md",
+      "title": "sdk-node): continue incoming traces when SDK tracing is disabled",
+      "repository": "iii-hq-iii-learnings",
+      "source_version": "HEAD",
+      "content_hash": "0c58843d4e520351674c07b572f999365b4faad687a642c2ad115534f516bd43",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-25T16:35:01.490Z"
     }
   },
   "ai-builder-brain": {

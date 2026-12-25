@@ -2,9 +2,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-25T14:42:18.986Z",
+    "lastChecked": "2026-12-25T16:33:55.189Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-25T14:42:18.986Z"
+    "lastVerified": "2026-12-25T16:33:55.189Z"
   },
   "lancedb-lancedb": {
     "name": "lancedb/lancedb",
@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-25T15:58:55.914Z",
-    "lastVerified": "2026-12-25T15:58:55.914Z",
+    "lastChecked": "2026-12-25T16:35:00.175Z",
+    "lastVerified": "2026-12-25T16:35:00.175Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -537,14 +537,14 @@
     "officialUrl": "https://github.com/iii-hq/iii",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-23T17:45:34.829Z",
-    "lastVerified": "2026-12-23T17:45:34.829Z",
+    "lastChecked": "2026-12-25T16:33:43.790Z",
+    "lastVerified": "2026-12-25T16:33:43.790Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-iii-hq-iii",
-    "contentHash": "cf4a6a52757bdb04a5ebd2ee920a99d00d111396ecde385327698d03d1271305",
+    "contentHash": "958dcbfa12c0b14429826b8f556b587d594497cb572d4a5cb1bf803b5962aaab",
     "promotedRulesCount": 1,
-    "recentFixesCount": 3,
+    "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -2146,9 +2146,9 @@
   "rosenpass-rosenpass": {
     "name": "rosenpass",
     "officialUrl": "https://github.com/rosenpass/rosenpass",
-    "lastChecked": "2026-12-25T05:47:46.452Z",
+    "lastChecked": "2026-12-25T16:33:50.174Z",
     "revisionIdentifier": "e8356f65",
-    "lastVerified": "2026-12-25T05:47:46.452Z"
+    "lastVerified": "2026-12-25T16:33:50.174Z"
   },
   "infiniflow-infinity": {
     "name": "infiniflow/infinity",
@@ -3535,9 +3535,9 @@
   "dingodb-dingo": {
     "name": "dingo",
     "officialUrl": "https://github.com/dingodb/dingo",
-    "lastChecked": "2026-12-24T04:45:48.169Z",
+    "lastChecked": "2026-12-25T16:33:52.690Z",
     "revisionIdentifier": "bb96a741",
-    "lastVerified": "2026-12-24T04:45:48.169Z"
+    "lastVerified": "2026-12-25T16:33:52.690Z"
   },
   "vi-websocat": {
     "name": "websocat",
@@ -4060,9 +4060,9 @@
   "gocrane-crane": {
     "name": "crane",
     "officialUrl": "https://github.com/gocrane/crane",
-    "lastChecked": "2026-12-24T07:15:07.768Z",
+    "lastChecked": "2026-12-25T16:33:47.676Z",
     "revisionIdentifier": "2b0ddae8",
-    "lastVerified": "2026-12-24T07:15:07.768Z"
+    "lastVerified": "2026-12-25T16:33:47.676Z"
   },
   "typedb-typedb": {
     "name": "typedb",
@@ -9304,5 +9304,19 @@
     "lastChecked": "2026-12-25T15:57:33.299Z",
     "revisionIdentifier": "d279a714",
     "lastVerified": "2026-12-25T15:57:33.299Z"
+  },
+  "seobserver-crawlobserver": {
+    "name": "crawlobserver",
+    "officialUrl": "https://github.com/SEObserver/crawlobserver",
+    "lastChecked": "2026-12-25T16:33:42.686Z",
+    "revisionIdentifier": "64b6a78344",
+    "lastVerified": "2026-12-25T16:33:42.686Z"
+  },
+  "productdevbook-port-killer": {
+    "name": "port-killer",
+    "officialUrl": "https://github.com/productdevbook/port-killer",
+    "lastChecked": "2026-12-25T16:33:45.159Z",
+    "revisionIdentifier": "2209b0fd",
+    "lastVerified": "2026-12-25T16:33:45.159Z"
   }
 }
