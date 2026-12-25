@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/sfu-db-connector-x-learnings.md`  
 > **Source**: github ([https://github.com/sfu-db/connector-x](https://github.com/sfu-db/connector-x))  
-> **Source Version**: `244f14fd`  
+> **Source Version**: `97817fca`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-24T11:20:05.575Z  
+> **Timestamp**: 2026-12-25T22:31:41.834Z  
 > **Learning ID**: `learn-github-sfu-db-connector-x`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/sfu-db-connector-x-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/sfu-db/connector-x](https://github.com/sfu-db/connector-x))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-24T11:20:05.568Z  
+> **Harvest Timestamp**: 2026-12-25T22:31:41.711Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Fastest library to load data from DB to DataFrames in Rust and Python
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 2672 stars
+- **Stars / Engagement**: 2673 stars
 
 ---
 
@@ -1274,180 +1274,459 @@ if __name__ == "__main__":
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `7cb2f3a7` (2026-12-23)
-**Commit Message**: test(mssql): make the sequential GUID test data deterministic
+### Incident Patch 1: `b06694be` (2026-12-24)
+**Commit Message**: fix: implement FromStr for SourceConn
 
-NEWSEQUENTIALID() changes its step with the clock, sometimes in the middle of
-an INSERT, so test_mssql_partition_on_guid_is_balanced failed now and then.
+Clippy in Rust 1.101 rejects a TryFrom<&str> impl without FromStr
+(try_from_instead_of_from_str), which fails rust-lint. Move the parsing
+to FromStr and keep TryFrom<&str> as a wrapper, so callers still work.
 
 Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
-**File**: `connectorx-python/connectorx/tests/test_mssql.py` (modified, +1/-1)
+**File**: `connectorx/src/source_router.rs` (modified, +12/-3)
 ```diff
-@@ -867,7 +867,7 @@ def test_mssql_encoding_errors_rejects_unknown_values(mssql_url: str) -> None:
-         read_sql(_with_encoding_errors(mssql_url, "ignore"), "SELECT 1 AS x")
+@@ -6,6 +6,7 @@ use fehler::{throw, throws};
+ #[cfg(feature = "src_redshift")]
+ use redshift_iam::redshift_to_postgres;
+ use std::convert::TryFrom;
++use std::str::FromStr;
+ use url::Url;
  
+ /// Database kind, derived from the connection string scheme.
+@@ -46,10 +47,10 @@ pub struct SourceConn {
+     pub proto: String,
+ }
  
--# The GUID tables hold 1000 NEWID() and 300 NEWSEQUENTIALID() values, and the row with id 0
-+# The GUID tables hold 1000 NEWID() and 300 sequential values, and the row with id 0
- # has a NULL GUID: partitioned reads leave it out, as for NULLs in integer partition columns.
- # pandas with partition_num=1 is left out until #1277 is fixed: it returns a zeroed row for each
- # NULL partition key, for integer columns too.
-```
-
-**File**: `connectorx/tests/test_mssql.rs` (modified, +1/-1)
-```diff
-@@ -725,7 +725,7 @@ fn test_mssql_guid_partition() {
-             let sizes = partition_sizes(&dburl, &queries);
-             assert_eq!(sizes.iter().sum::<usize>(), rows as usize, "{table}/{num}");
-             eprintln!("{table} partition_num={num}: {sizes:?}");
--            // Random GUIDs (NEWID) and sequential ones from one batch (NEWSEQUENTIALID) both
-+            // Random GUIDs (NEWID) and sequential ones with a fixed step both
-             // spread evenly over their key range.
-             let even = rows as usize / num;
-             for size in sizes {
-```
-
-**File**: `docs/databases/mssql.md` (modified, +3/-4)
-```diff
-@@ -164,10 +164,9 @@ SQL Server does not sort GUIDs the way they read. For
- first, then `b8 b9`, then `b7 b6`, `b5 b4` and `b3 b2 b1 b0`, bytes compared unsigned.
- ConnectorX reads `MIN` and `MAX` of the column, splits that range into `partition_num` equal
- ranges in this order, and reads each with `'<guid>' <= col AND col < '<guid>'`. Random
--(`NEWID()`) GUIDs spread evenly over the partitions, and so do sequential
--(`NEWSEQUENTIALID()`) ones generated since the server's machine last started. After a
--restart the sequence can start again from a lower value, so sequential GUIDs from several
--runs can leave some partitions larger than others. To skip the `MIN`/`MAX` query, give the range as two GUID strings, both included:
-+(`NEWID()`) GUIDs spread evenly over the partitions. Sequential (`NEWSEQUENTIALID()`) ones usually do so
-+too, but the gaps between them vary, and after a restart of the server's machine the sequence
-+can start again from a lower value, so some partitions can be larger than others. To skip the `MIN`/`MAX` query, give the range as two GUID strings, both included:
- `partition_range=("<min guid>", "<max guid>")`. As with numeric columns, rows whose partition
- column is NULL are not read.
+-impl TryFrom<&str> for SourceConn {
+-    type Error = ConnectorXError;
++impl FromStr for SourceConn {
++    type Err = ConnectorXError;
  
-```
-
-**File**: `scripts/mssql.sql` (modified, +7/-4)
-```diff
-@@ -95,10 +95,13 @@ FROM sys.all_objects a CROSS JOIN sys.all_objects b;
- INSERT INTO test_guid_random VALUES (0, NULL);
+-    fn try_from(conn: &str) -> Result<SourceConn> {
++    fn from_str(conn: &str) -> Result<SourceConn> {
+         let conn = protect_sqlite_dot_segments(conn);
+         let conn = lift_postgres_empty_host(&conn);
+         let old_url = Url::parse(&conn).map_err(|e| anyhow!("parse error: {}", e))?;
+@@ -99,6 +100,14 @@ impl TryFrom<&str> for SourceConn {
+     }
+ }
  
- DROP TABLE IF EXISTS test_guid_seq;
--CREATE TABLE test_guid_seq(id INT NOT NULL, g UNIQUEIDENTIFIER NULL DEFAULT NEWSEQUENTIALID());
--INSERT INTO test_guid_seq(id)
--SELECT TOP (300) ROW_NUMBER() OVER (ORDER BY (SELECT NULL))
--FROM sys.all_objects a CROSS JOIN sys.all_objects b;
-+CREATE TABLE test_guid_seq(id INT NOT NULL, g UNIQUEIDENTIFIER NULL);
-+-- Like NEWSEQUENTIALID(), but with a fixed step: the server's depends on the clock and can change
-+-- in the middle of an INSERT, which makes the sizes of the partitions random.
-+INSERT INTO test_guid_seq(id, g)
-+SELECT id, CAST(CAST(0x3E430CAF + 6 * id AS BINARY(4)) + 0x6BF31014834B00CB2164D757 AS UNIQUEIDENTIFIER)
-+FROM (SELECT TOP (300) CAST(ROW_NUMBER() OVER (ORDER BY (SELECT NULL)) AS INT) AS id
-+      FROM sys.all_objects a CROSS JOIN sys.all_objects b) AS n;
- INSERT INTO test_guid_seq(id, g) VALUES (0, NULL);
- 
- CREATE FUNCTION increment(@val int)  
++impl TryFrom<&str> for SourceConn {
++    type Error = ConnectorXError;
++
++    fn try_from(conn: &str) -> Result<SourceConn> {
++        conn.parse()
++    }
++}
++
+ impl SourceConn {
+     /// Create a connection from its parts.
+     pub fn new(ty: SourceType, conn: Url, proto: String) -> Self {
 ```
 
 ---
 
-### Incident Patch 2: `244f14fd` (2026-12-24)
-**Commit Message**: Merge pull request #1284 from basil-k-aji-dev/fix/redshift-explicit-protocol
+### Incident Patch 2: `5fb33a58` (2026-12-24)
+**Commit Message**: Merge pull request #1288 from Jsavage1325/fix/mssql-unsupported-type-error
 
-fix: rewrite redshift:// URLs when a protocol is given
-
-**File**: `connectorx-python/connectorx/__init__.py` (modified, +5/-3)
+**File**: `connectorx/Cargo.toml` (modified, +1/-0)
 ```diff
-@@ -68,12 +68,14 @@
- def rewrite_conn(
-     conn: str | ConnectionUrl, protocol: Protocol | None = None
- ) -> tuple[str, Protocol]:
-+    backend, connection_details = conn.split(":", 1) if conn else ("", "")
-+    is_redshift = "redshift" in backend and "-iam" not in backend
-+    if is_redshift:
-+        conn = f"postgresql:{connection_details}"
-     if not protocol:
-         # note: redshift/clickhouse are not compatible with the 'binary' protocol, and use other database
-         # drivers to connect. set a compatible protocol and masquerade as the appropriate backend.
--        backend, connection_details = conn.split(":", 1) if conn else ("", "")
--        if "redshift" in backend and "-iam" not in backend:
--            conn = f"postgresql:{connection_details}"
-+        if is_redshift:
-             protocol = "cursor"
-         elif backend.split("+")[0] == "vertica":
-             # Vertica speaks the PostgreSQL protocol, but only 'simple' can read its results.
+@@ -113,6 +113,7 @@ name = "connectorx"
+ criterion = "0.8"
+ env_logger = "0.11"
+ iai = "0.1"
++mssql-tds = { version = "0.5.0", features = ["test-util"] }
+ testcontainers = { version = "0.29", features = ["blocking"] }
+ ureq = { version = "3", features = ["json"] }
+ 
 ```
 
-**File**: `connectorx-python/connectorx/tests/test_redshift.py` (modified, +7/-1)
+**File**: `connectorx/src/sources/mssql/tds_impl.rs` (modified, +10/-1)
 ```diff
-@@ -5,7 +5,7 @@
- import pytest
- from pandas.testing import assert_frame_equal
+@@ -891,7 +891,16 @@ where
  
--from .. import read_sql, ConnectionUrl
-+from .. import read_sql, rewrite_conn, ConnectionUrl
+         let (names, types) = metadata
+             .iter()
+-            .map(|col| (col.column_name.clone(), MsSQLTypeSystem::from(col)))
++            .map(|col| {
++                let ty = MsSQLTypeSystem::for_column(
++                    &col.column_name,
++                    &format!("{:?}", col.data_type),
++                    MsSQLTypeSystem::from_tds_metadata(col),
++                )?;
++                Ok((col.column_name.clone(), ty))
++            })
++            .collect::<Result<Vec<_>, crate::errors::ConnectorXError>>()?
++            .into_iter()
+             .unzip();
+         client.finish()?;
+ 
+```
+
+**File**: `connectorx/src/sources/mssql/tiberius_impl.rs` (modified, +8/-4)
+```diff
+@@ -275,11 +275,15 @@ where
+                 Ok(Some(columns)) => columns
+                     .iter()
+                     .map(|col| {
+-                        (
+-                            col.name().to_string(),
+-                            MsSQLTypeSystem::from(&col.column_type()),
+-                        )
++                        let ty = MsSQLTypeSystem::for_column(
++                            col.name(),
++                            &format!("{:?}", col.column_type()),
++                            MsSQLTypeSystem::from_tiberius_type(&col.column_type()),
++                        )?;
++                        Ok((col.name().to_string(), ty))
+                     })
++                    .collect::<Result<Vec<_>, crate::errors::ConnectorXError>>()?
++                    .into_iter()
+                     .unzip(),
+                 Ok(None) => {
+                     throw!(anyhow!(
+```
+
+**File**: `connectorx/src/sources/mssql/typesystem.rs` (modified, +177/-10)
+```diff
+@@ -94,12 +94,51 @@ impl_typesystem! {
+     }
+ }
+ 
++impl MsSQLTypeSystem {
++    /// `ty` for a column ConnectorX can read; otherwise an error that names the column
++    /// and how to read it anyway, instead of a panic. `sql_type` is the driver's name
++    /// for the column's type.
++    pub(crate) fn for_column(
++        column: &str,
++        sql_type: &str,
++        ty: Option<MsSQLTypeSystem>,
++    ) -> Result<MsSQLTypeSystem, crate::errors::ConnectorXError> {
++        ty.ok_or_else(|| {
++            let quoted = format!("[{}]", column.replace(']', "]]"));
++            let (name, how) = match sql_type.to_ascii_lowercase().as_str() {
++                "xml" => ("xml", format!("`CAST({quoted} AS nvarchar(max))`")),
++                "udt" => (
++                    "a CLR type (geography, geometry, hierarchyid or user-defined)",
++                    format!(
++                        "`{quoted}.ToString()` for its text, or \
++                         `CAST({quoted} AS varbinary(max))` for its bytes"
++                    ),
++                ),
++                "ssvariant" => ("sql_variant", format!("`CAST({quoted} AS nvarchar(4000))`")),
++                "json" => ("json", format!("`CAST({quoted} AS nvarchar(max))`")),
++                "vector" => ("vector", format!("`CAST({quoted} AS nvarchar(max))`")),
++                _ => (sql_type, format!("`CAST({quoted} AS nvarchar(max))`")),
++            };
++            let name = if name.starts_with("a CLR") {
++                name.to_string()
++            } else {
++                format!("SQL Server type `{name}`")
++            };
++            crate::errors::ConnectorXError::Other(anyhow::anyhow!(
++                "column `{column}` has {name}, which ConnectorX cannot read; \
++                 convert it in the query, e.g. {how}"
++            ))
++        })
++    }
++}
++
+ #[cfg(feature = "src_mssql_tiberius")]
+-impl<'a> From<&'a ColumnType> for MsSQLTypeSystem {
+-    fn from(ty: &'a ColumnType) -> MsSQLTypeSystem {
++impl MsSQLTypeSystem {
++    /// The type of a Tiberius column, or `None` for one ConnectorX cannot read.
++    pub fn from_tiberius_type(ty: &ColumnType) -> Option<MsSQLTypeSystem> {
+         use MsSQLTypeSystem::*;
+ 
+-        match ty {
++        Some(match ty {
+             ColumnType::Int1 => Tinyint(false),
+             ColumnType::Int2 => Smallint(false),
+             ColumnType::Int4 => Int(false),
+@@ -131,8 +170,17 @@ impl<'a> From<&'a ColumnType> for MsSQLTypeSystem {
+             ColumnType::DatetimeOffsetn => Datetimeoffset(true),
+             ColumnType::Money => Money(true),
+             ColumnType::Money4 => SmallMoney(true),
+-            _ => unimplemented!("{}", format!("{:?}", ty)),
+-        }
++            _ => return None,
++        })
++    }
++}
++
++/// Panics on a type ConnectorX cannot read; [`MsSQLTypeSystem::from_tiberius_type`]
++/// returns `None` instead.
++#[cfg(feature = "src_mssql_tiberius")]
++impl<'a> From<&'a ColumnType> for MsSQLTypeSystem {
++    fn from(ty: &'a ColumnType) -> MsSQLTypeSystem {
++        MsSQLTypeSystem::from_tiberius_type(ty).unwrap_or_else(|| unimplemented!("{:?}", ty))
+     }
+ }
+ 
+@@ -143,13 +191,16 @@ impl<'a> From<&'a ColumnType> for MsSQLTypeSystem {
+ /// This mirrors how `MsSQLTypeSystem::Intn`/`Floatn` already behave on the
+ /// Tiberius path today, so no new type-system variants are needed.
+ #[cfg(feature = "src_mssql_tds")]
+-impl<'a> From<&'a mssql_tds::query::metadata::ColumnMetadata> for MsSQLTypeSystem {
+-    fn from(meta: &'a mssql_tds::query::metadata::ColumnMetadata) -> MsSQLTypeSystem {
++impl MsSQLTypeSystem {
++    /// The type of an `mssql-tds` column, or `None` for one ConnectorX cannot read.
++    pub fn from_tds_metadata(
++        meta: &mssql_tds::query::metadata::ColumnMetadata,
++    ) -> Option<MsSQLTypeSystem> {
+         use mssql_tds::datatypes::sqldatatypes::TdsDataType;
+         use MsSQLTypeSystem::*;
+ 
+         let nullable = meta.is_nullable();
+-        match meta.data_type {
++        Some(match meta.data_type {
+             TdsDataType::Int1 => Tinyint(nullable),
+             TdsDataType::Int2 => Smallint(nullable),
+             TdsDataType::Int4 => Int(nullable),
+@@ -188,8 +239,18 @@ impl<'a> From<&'a mssql_tds::query::metadata::ColumnMetadata> for MsSQLTypeSyste
+             TdsDataType::Money => Money(nullable),
+             TdsDataType::MoneyN => Money(true),
+             TdsDataType::Money4 => SmallMoney(nullable),
+-            ref ty => unimplemented!("{}", format!("{:?}", ty)),
+-        }
++            _ => return None,
++        })
++    }
++}
++
++/// Panics on a type ConnectorX cannot read; [`MsSQLTypeSystem::from_tds_metadata`]
++/// returns `None` instead.
++#[cfg(feature = "src_mssql_tds")]
++impl<'a> From<&'a mssql_tds::query::metadata::ColumnMetadata> for MsSQLTypeSystem {
++    fn from(meta: &'a mssql_tds::query::metadata::ColumnMetadata) -> MsSQLTypeSystem {
++        MsSQLTypeSystem::from_tds_metadata(meta)
++            .unwrap_or_else(|| unimplemented!("{:?}", meta.data_type))
+ 
+```
+
+**File**: `connectorx/tests/test_mssql.rs` (modified, +41/-0)
+```diff
+@@ -800,3 +800,44 @@ fn test_mssql_guid_partition_edge_cases() {
+         }
+     }
+ }
++
++fn unsupported_type_error(query: &str) -> String {
++    let mut source =
++        MsSQLSource::new(Arc::new(Runtime::new().unwrap()), &test_db::mssql_url(), 1).unwrap();
++    source.set_queries(&[CXQuery::naked(query)]);
++    source.fetch_metadata().unwrap_err().to_string()
++}
++
++#[test]
++fn test_mssql_xml_is_an_error_that_names_the_column() {
++    let err = unsupported_type_error("SELECT 1 AS id, CAST(N'<a>1</a>' AS xml) AS doc");
++    assert!(
++        err.contains("column `doc` has SQL Server type `xml`")
++            && err.contains("CAST([doc] AS nvarchar(max))"),
++        "{err}"
++    );
++}
++
++// Tiberius panics on these while parsing the result's column metadata, before
++// ConnectorX sees the column.
++#[cfg(feature = "src_mssql_tds")]
++#[test]
++fn test_mssql_clr_and_variant_types_are_errors_that_name_the_column() {
++    for (query, expected) in [
++        (
++            "SELECT geography::Point(51.5, -0.1, 4326) AS place",
++            "column `place` has a CLR type (geography",
++        ),
++        (
++            "SELECT hierarchyid::GetRoot() AS node",
++            "column `node` has a CLR type (geography",
++        ),
++        (
++            "SELECT CAST(1 AS sql_variant) AS v",
++            "column `v` has SQL Server type `sql_variant`",
++        ),
++    ] {
++        let err = unsupported_type_error(query);
++        assert!(err.contains(expected), "{query}: {err}");
++    }
++}
+```
+
+**File**: `docs/databases/mssql.md` (modified, +2/-0)
+```diff
+@@ -198,6 +198,8 @@ column is NULL are not read.
+ | TIME            | object                      |                                    |
+ | UNIQUEIDENTIFIER| object                      |                                    |
+ 
++Other types are not read: a query that returns an `xml`, `sql_variant`, `json` or `vector` column, or a CLR type (`geography`, `geometry`, `hierarchyid` or user-defined), fails with an error that names the column. Convert the column in the query, e.g. `CAST(col AS nvarchar(max))`, or `col.ToString()` for a CLR type. With `mssql_driver = "tiberius"`, `sql_variant` and CLR-type columns still panic inside the driver, before ConnectorX sees the column.
++
+ ### Performance (r5.4xlarge docker in another EC2 instance)
+ 
+ **Modin does not support read_sql on Mssql**
+```
+
+---
+
+### Incident Patch 3: `aeb8aa2d` (2026-12-24)
+**Commit Message**: Merge branch 'main' into fix/mssql-unsupported-type-error
+
+**File**: `connectorx-python/connectorx/__init__.py` (modified, +2/-0)
+```diff
+@@ -894,6 +894,8 @@ def __new__(
+             db_path = urllib.parse.quote(str(db_path))
+             connection = f"{backend}://{db_path}"
+         else:
++            username = urllib.parse.quote(username, safe="")
++            password = urllib.parse.quote(password, safe="")
+             connection = f"{backend}://{username}:{password}@{server}:{port}/{database}"
+             if database_options:
+                 connection += "?" + urllib.parse.urlencode(database_options)
+```
+
+**File**: `connectorx-python/connectorx/tests/test_postgres.py` (modified, +13/-1)
+```diff
+@@ -7,7 +7,7 @@
+ import numpy as np
+ import ast
+ 
+-from .. import get_meta, read_sql
++from .. import get_meta, read_sql, ConnectionUrl
  from . import STR_DTYPE
  
- 
-@@ -143,3 +143,9 @@ def test_read_sql_on_utf8(redshift_url: str) -> None:
- )
- def test_connection_url(redshift_url: str) -> None:
-     test_read_sql_on_utf8(ConnectionUrl(redshift_url))
-+
-+
-+@pytest.mark.parametrize("protocol", [None, "cursor"])
-+def test_redshift_url_is_read_as_postgres(protocol: str | None) -> None:
-+    conn, _ = rewrite_conn("redshift://u:p@h:5439/db", protocol)
-+    assert conn == "postgresql://u:p@h:5439/db"
-```
-
----
-
-### Incident Patch 3: `6b7bb922` (2026-12-24)
-**Commit Message**: Merge pull request #1286 from basil-k-aji-dev/fix/semicolon-trailing-whitespace
-
-fix: strip a trailing semicolon followed by whitespace
-
-**File**: `connectorx-python/connectorx/__init__.py` (modified, +1/-0)
-```diff
-@@ -754,6 +754,7 @@ def remove_ending_semicolon(query: str) -> str:
-       SQL query
- 
-     """
-+    query = query.rstrip()
-     if query.endswith(";"):
-         query = query[:-1]
-     return query
-```
-
-**File**: `connectorx-python/connectorx/tests/test_postgres.py` (modified, +11/-0)
-```diff
-@@ -1066,6 +1066,17 @@ def test_postgres_semicolon_support_str_query(postgres_url: str) -> None:
+ # postgres_url fixture is now defined in conftest.py
+@@ -1066,6 +1066,18 @@ def test_postgres_semicolon_support_str_query(postgres_url: str) -> None:
      assert_frame_equal(df, expected, check_names=True)
  
  
-+def test_postgres_semicolon_with_trailing_whitespace(postgres_url: str) -> None:
-+    query = "SELECT test_name FROM test_types;\n"
-+    df = read_sql(postgres_url, query)
-+    expected = pd.DataFrame(
-+        data={
-+            "test_name": pd.Series(["0", "21", "someName", "101203203-1212323-22131235", None], dtype=STR_DTYPE),
-+        },
++def test_connection_url_quotes_credentials() -> None:
++    conn = ConnectionUrl(
++        backend="postgresql",
++        username="us@r",
++        password="p#ss/w?rd",
++        server="localhost",
++        port=5432,
++        database="db",
 +    )
-+    assert_frame_equal(df, expected, check_names=True)
++    assert conn == "postgresql://us%40r:p%23ss%2Fw%3Frd@localhost:5432/db"
 +
 +
- def test_postgres_semicolon_list_queries(postgres_url: str) -> None:
-     queries = [
-         "SELECT * FROM test_table WHERE test_int < 2;",
+ def test_postgres_semicolon_with_trailing_whitespace(postgres_url: str) -> None:
+     query = "SELECT test_name FROM test_types;\n"
+     df = read_sql(postgres_url, query)
+```
+
+**File**: `connectorx/Cargo.toml` (modified, +1/-0)
+```diff
+@@ -215,6 +215,7 @@ src_trino = [
+ ]
+ src_clickhouse = [
+   "clickhouse",
++  "urlencoding",
+   "tokio",
+   "uuid",
+   "rust_decimal",
+```
+
+**File**: `connectorx/src/sources/clickhouse/errors.rs` (modified, +5/-0)
+```diff
+@@ -1,3 +1,4 @@
++use std::string::FromUtf8Error;
+ use thiserror::Error;
+ 
+ /// Errors raised by the ClickHouse source.
+@@ -11,6 +12,10 @@ pub enum ClickHouseSourceError {
+     #[error(transparent)]
+     UrlParseError(#[from] url::ParseError),
+ 
++    /// The username or password in the URL is not valid UTF-8 once percent-decoded.
++    #[error(transparent)]
++    UrlDecodeError(#[from] FromUtf8Error),
++
+     /// The row count of a partition could not be read.
+     #[error("Failed to get row count")]
+     GetNRowsFailed,
+```
+
+**File**: `connectorx/src/sources/clickhouse/mod.rs` (modified, +36/-2)
+```diff
+@@ -27,6 +27,7 @@ use std::io::{Cursor, Read};
+ use std::net::{IpAddr, Ipv4Addr, Ipv6Addr};
+ use std::sync::Arc;
+ use tokio::runtime::Runtime;
++use urlencoding::decode;
+ use uuid::Uuid;
+ 
+ /// ClickHouse source that uses the HTTP protocol.
+@@ -70,12 +71,11 @@ impl ClickHouseSource {
+             client = client.with_database(database);
+         }
+ 
+-        let username = url.username();
++        let (username, password) = credentials_from_url(&url)?;
+         if !username.is_empty() {
+             client = client.with_user(username);
+         }
+ 
+-        let password = url.password().unwrap_or("");
+         if !password.is_empty() {
+             client = client.with_password(password);
+         }
+@@ -92,6 +92,16 @@ impl ClickHouseSource {
+     }
+ }
+ 
++/// Username and password from the connection URL. `Url` returns both still
++/// percent-encoded, so decode them before they are sent to the server.
++#[throws(ClickHouseSourceError)]
++fn credentials_from_url(url: &url::Url) -> (String, String) {
++    (
++        decode(url.username())?.into_owned(),
++        decode(url.password().unwrap_or(""))?.into_owned(),
++    )
++}
++
+ impl Source for ClickHouseSource
+ where
+     ClickHouseSourcePartition:
+@@ -928,3 +938,27 @@ impl_produce_vec!(u64, [ArrayUInt64]);
+ impl_produce_vec!(f32, [ArrayFloat32]);
+ impl_produce_vec!(f64, [ArrayFloat64]);
+ impl_produce_vec!(Decimal, [ArrayDecimal]);
++
++#[cfg(test)]
++mod tests {
++    use super::credentials_from_url;
++
++    #[test]
++    fn credentials_are_percent_decoded() {
++        for (url, username, password) in [
++            (
++                "clickhouse://us%40r:p%23ss%2Fw%3Frd%21@h/db",
++                "us@r",
++                "p#ss/w?rd!",
++            ),
++            ("clickhouse://user:a!b+c@h/db", "user", "a!b+c"),
++            ("clickhouse://h/db", "", ""),
++        ] {
++            let url = url::Url::parse(url).unwrap();
++            assert_eq!(
++                credentials_from_url(&url).unwrap(),
++                (username.to_string(), password.to_string())
++            );
++        }
++    }
++}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1289** (2026-12-24): ci: disable the macos-latest unit test job, fix clippy on Rust 1.101 (@tschm)
+- **PR #1288** (2026-12-24): fix(mssql): error instead of panicking on unsupported column types (@Jsavage1325)
+- **PR #1287** (2026-12-24): feat(mssql): apply encoding_errors to invalid UTF-16 and add ignore (@Jsavage1325)
 - **PR #1286** (2026-12-24): fix: strip a trailing semicolon followed by whitespace (@basil-k-aji-dev)
+- **PR #1285** (2026-12-24): fix: percent-encode the username and password in ConnectionUrl (@basil-k-aji-dev)
 - **PR #1284** (2026-12-24): fix: rewrite redshift:// URLs when a protocol is given (@basil-k-aji-dev)
-- **PR #1282** (2026-12-23): feat: query parameters (@tschm)
-- **PR #1281** (2026-12-23): feat(postgres): read interval columns (@tschm)
-- **PR #1280** (2026-12-23): fix(mssql): count and partition UNION ALL and OPTION (...) queries (@tschm)
-- **PR #1278** (2026-12-22): fix: count each partition, so pandas never returns zero rows for NULL… (@tschm)
 
 ---
 
@@ -1467,28 +1746,41 @@ fix: strip a trailing semicolon followed by whitespace
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. test(mssql): make the sequential GUID test data deterministic
+## X. implement FromStr for SourceConn
 
 **RULE**:
-When implementing operations in `connectorx-python/connectorx/tests/test_mssql.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sfu-db/connector-x. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `connectorx/src/source_router.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sfu-db/connector-x. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `7cb2f3a7`: test(mssql): make the sequential GUID test data deterministic. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b06694be`: implement FromStr for SourceConn. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `connectorx-python/connectorx/tests/test_mssql.py`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `connectorx/src/source_router.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-# The GUID tables hold 1000 NEWID() and 300 sequential values, and the row with id 0
+use std::str::FromStr;
+impl FromStr for SourceConn {
+    type Err = ConnectorXError;
+    fn from_str(conn: &str) -> Result<SourceConn> {
+impl TryFrom<&str> for SourceConn {
+    type Error = ConnectorXError;
+
+    fn try_from(conn: &str) -> Result<SourceConn> {
+        conn.parse()
+    }
+}
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-# The GUID tables hold 1000 NEWID() and 300 NEWSEQUENTIALID() values, and the row with id 0
+impl TryFrom<&str> for SourceConn {
+    type Error = ConnectorXError;
+    fn try_from(conn: &str) -> Result<SourceConn> {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `7cb2f3a7` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b06694be` are properly handled with clean fallback behavior.

@@ -4673,10 +4673,10 @@
     "repository": "sfu-db/connector-x",
     "platform": "github",
     "sourceUrl": "https://github.com/sfu-db/connector-x",
-    "sourceVersion": "244f14fd",
+    "sourceVersion": "97817fca",
     "license": "MIT",
-    "contentHash": "99eef3d3e7910ef2301d218c5d3cf4d4aea355de0b4dd95fe480ab35a5da682b",
-    "lastHarvestedAt": "2026-12-24T11:20:07.496Z",
+    "contentHash": "bd46ce8b64a0c8cbbf03ce0ebd0bdad74fa9bf9b311c965158eb907f6f4a7871",
+    "lastHarvestedAt": "2026-12-25T22:31:43.747Z",
     "learningId": "learn-github-sfu-db-connector-x"
   },
   "stenciljs-core": {

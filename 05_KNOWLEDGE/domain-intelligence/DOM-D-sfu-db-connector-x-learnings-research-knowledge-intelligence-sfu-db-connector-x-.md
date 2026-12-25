@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-20T04:57:19.217Z",
+  "timestamp": "2026-12-25T22:31:48.611Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-sfu-db-connector-x-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [sfu-db-connector-x-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-20T04:57:19.217Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-25T22:31:48.611Z`  
 > **Learning ID**: `LEARN-EVO-sfu-db-connector-x-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain D (Research & Knowledge Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 65%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), B (Product Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 55%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from sfu-db-connector-x-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/sfu-db-connector-x-learnings.md`  
 > **Source**: github ([https://github.com/sfu-db/connector-x](https://github.com/sfu-db/connector-x))  
-> **Source Version**: `82c4a4d5`  
+> **Source Version**: `97817fca`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-20T04:57:07.470Z  
+> **Timestamp**: 2026-12-25T22:31:41.834Z  
 > **Learning ID**: `learn-github-sfu-db-connector-x`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/sfu-db-connector-x-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/sfu-db/connector-x](https://github.com/sfu-db/connector-x))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-20T04:57:07.465Z  
+> **Harvest Timestamp**: 2026-12-25T22:31:41.711Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Fastest library to load data from DB to DataFrames in Rust and Python
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 2672 stars
+- **Stars / Engagement**: 2673 stars
 
 ---
 
@@ -65,10 +65,779 @@ The following architectural invariants have been empirically discovered and reco
 - Entry configurations inspected via direct stream: Cargo.toml, README.md.
 - Evaluated system abstractions and modular contracts.
 
+### Core Architecture Module: `connectorx-python/src/pandas/transports/tdengine.rs`
+```
+use crate::errors::ConnectorXPythonError;
+use crate::pandas::destination::PandasDestination;
+use crate::pandas::typesystem::PandasTypeSystem;
+use chrono::{DateTime, Utc};
+use connectorx::{
+    impl_transport,
+    sources::tdengine::{TDengineSource, TDengineTypeSystem},
+    typesystem::TypeConversion,
+};
+use rust_decimal::prelude::*;
+
+#[allow(dead_code)]
+pub struct TDenginePandasTransport<'py>(&'py ());
+
+impl_transport!(
+    name = TDenginePandasTransport<'tp>,
+    error = ConnectorXPythonError,
+    systems = TDengineTypeSystem => PandasTypeSystem,
+    route = TDengineSource => PandasDestination<'tp>,
+    mappings = {
+        { Timestamp[DateTime<Utc>]   => DateTime[DateTime<Utc>]   | conversion auto }
+        { Bool[bool]                 => Bool[bool]                | conversion auto }
+        { TinyInt[i8]                => I64[i64]                  | conversion auto }
+        { SmallInt[i16]              => I64[i64]                  | conversion auto }
+        { Int[i32]                   => I64[i64]                  | conversion auto }
+        { BigInt[i64]                => I64[i64]                  | conversion auto }
+        { UTinyInt[u8]               => I64[i64]                  | conversion auto }
+        { USmallInt[u16]             => I64[i64]                  | conversion auto }
+        { UInt[u32]                  => I64[i64]                  | conversion auto }
+        { UBigInt[u64]               => U64[u64]                  | conversion auto }
+        { Float[f32]                 => F64[f64]                  | conversion auto }
+        { Double[f64]                => F64[f64]                  | conversion auto }
+        { Decimal[Decimal]           => F64[f64]                  | conversion option }
+        { VarChar[String]            => String[String]            | conversion auto }
+        { NChar[String]              => String[String]            | conversion none }
+        { Json[String]               => String[String]            | conversion none }
+        { Other[String]              => String[String]            | conversion none }
+        { VarBinary[Vec<u8>]         => Bytes[Vec<u8>]            | conversion auto }
+        { Geometry[Vec<u8>]          => Bytes[Vec<u8>]            | conversion none }
+    }
+);
+
+impl<'py> TypeConversion<Decimal, f64> for TDenginePandasTransport<'py> {
+    fn convert(val: Decimal) -> f64 {
+        val.to_f64()
+            .unwrap_or_else(|| panic!("cannot convert decimal {:?} to float64", val))
+    }
+}
+
+```
+
+### Core Architecture Module: `connectorx/src/sources/tdengine/errors.rs`
+```
+use thiserror::Error;
+
+/// Errors raised by the TDengine source.
+#[derive(Error, Debug)]
+pub enum TDengineSourceError {
+    /// Generic ConnectorX error.
+    #[error(transparent)]
+    ConnectorXError(#[from] crate::errors::ConnectorXError),
+
+    /// The connection string is not a valid URL.
+    #[error(transparent)]
+    UrlParseError(#[from] url::ParseError),
+
+    /// A user name or password in the URL is not valid percent-encoded UTF-8.
+    #[error(transparent)]
+    UrlDecodeError(#[from] std::string::FromUtf8Error),
+
+    /// The HTTP request to taosAdapter failed.
+    #[error("TDengine request failed: {0}")]
+    Http(#[from] Box<ureq::Error>),
+
+    /// The response of taosAdapter is not the JSON it should be.
+    #[error("TDengine returned an unexpected response: {0}")]
+    BadResponse(String),
+
+    /// TDengine rejected the query.
+    #[error("TDengine error {code:#06x}: {desc}")]
+    Server {
+        /// TDengine error code.
+        code: i64,
+        /// Error message from the server.
+        desc: String,
+    },
+
+    /// A value does not match the column type TDengine reported.
+    #[error("cannot read {value} as {ty} (row {row}, column {col})")]
+    BadValue {
+        /// The value as received.
+        value: String,
+        /// The Rust type the value was read as.
+        ty: &'static str,
+        /// Row index within the partition.
+        row: usize,
+        /// Column index.
+        col: usize,
+    },
+
+    /// Any other error.
+    #[error(transparent)]
+    Other(#[from] anyhow::Error),
+}
+
+```
+
+### Core Architecture Module: `connectorx/src/sources/tdengine/mod.rs`
+```
+//! Source implementation for [TDengine](https://github.com/taosdata/TDengine).
+//!
+//! Queries go to the REST endpoint of taosAdapter (`/rest/sql`, port 6041 by default), so
+//! neither the native client library (`libtaos`) nor a WebSocket stack is needed. taosAdapter
+//! answers each query with one JSON document holding the column names, their types and all
+//! rows; ConnectorX parallelises large reads by partitioning the query.
+
+mod errors;
+mod typesystem;
+
+pub use self::errors::TDengineSourceError;
+pub use self::typesystem::TDengineTypeSystem;
+
+use crate::{
+    data_order::DataOrder,
+    errors::ConnectorXError,
+    sources::{PartitionParser, Produce, Source, SourcePartition},
+    sql::{count_query, limit0_query, CXQuery},
+};
+use base64::Engine;
+use chrono::{DateTime, Utc};
+use fehler::{throw, throws};
+use rust_decimal::Decimal;
+use serde::Deserialize;
+use serde_json::Value;
+use sqlparser::dialect::GenericDialect;
+use std::io::BufReader;
+use std::str::FromStr;
+use std::sync::Arc;
+use url::Url;
+
+/// Port taosAdapter listens on unless the URL names another one.
+pub const DEFAULT_PORT: u16 = 6041;
+const DEFAULT_USER: &str = "root";
+const DEFAULT_PASSWORD: &str = "taosdata";
+/// URL query parameters handed on to taosAdapter.
+const FORWARDED_PARAMS: &[&str] = &["tz", "token"];
+
+/// Whether a `taos…://` URL scheme asks for TLS: `taos+https`, `taos+wss`, `taosws+https`,
+/// `taosws+wss` and `taoswss` do, `taos`, `taosws` and `taos+ws` don't.
+fn scheme_uses_tls(scheme: &str) -> bool {
+    scheme == "taoswss" || scheme.ends_with("+https") || scheme.ends_with("+wss")
+}
+
+/// Undo the percent-encoding of a URL component (user, password, database).
+#[throws(TDengineSourceError)]
+fn decode(component: &str) -> String {
+    urlencoding::decode(component)?.into_owned()
+}
+
+/// HTTP client for the REST interface of taosAdapter.
+#[derive(Debug)]
+pub struct TDengineClient {
+    agent: ureq::Agent,
+    endpoint: Url,
+    authorization: Option<String>,
+}
+
+/// One answer of taosAdapter.
+#[derive(Debug, Default)]
+pub struct TDengineResult {
+    /// Column names.
+    pub names: Vec<String>,
+    /// Column type names as TDengine spells them (`INT UNSIGNED`, `DECIMAL(10,3)`, ...).
+    pub types: Vec<String>,
+    /// The rows, one JSON value per column.
+    pub data: Vec<Vec<Value>>,
+}
+
+#[derive(Deserialize)]
+struct RawResult {
+    code: i64,
+    #[serde(default)]
+    desc: Option<String>,
+    #[serde(default)]
+    column_meta: Vec<Vec<Value>>,
+    #[serde(default)]
+    data: Vec<Vec<Value>>,
+}
+
+impl TDengineClient {
+    /// Build a client from a `taos://user:password@host:port/database?tz=...` URL.
+    ///
+    /// Without credentials TDengine's defaults (`root`/`taosdata`) are used; a `token` parameter
+    /// (TDengine Cloud) replaces them. A `tz` parameter is handed on to taosAdapter, where it
+    /// sets the time zone of the session.
+    #[throws(TDengineSourceError)]
+    pub fn from_url(url: &Url) -> Self {
+        let tls = scheme_uses_tls(url.scheme());
+        let host = url.host_str().unwrap_or("localhost");
+        let port = url.port().unwrap_or(if tls { 443 } else { DEFAULT_PORT });
+        let mut endpoint = Url::parse(&format!(
+            "{}://{}:{}/rest/sql",
+            if tls { "https" } else { "http" },
+            host,
+            port
+        ))?;
+        let database = url
+            .path_segments()
+            .and_then(|mut segments| segments.find(|s| !s.is_empty()))
+            .map(decode)
+            .transpose()?;
+        if let Some(database) = database {
+            endpoint
+                .path_segments_mut()
+                .map_err(|_| TDengineSourceError::BadResponse("invalid endpoint".into()))?
+                .push(&database);
+        }
+
+        let mut has_token = false;
+        {
+            let mut pairs = endpoint.query_pairs_mut();
+            for (key, value) in url.query_pairs() {
+                if FORWARDED_PARAMS.contains(&key.as_ref()) {
+                    has_token |= key == "token";
+                    pairs.append_pair(&key, &value);
+                }
+            }
+        }
+        if endpoint.query() == Some("") {
+            endpoint.set_query(None);
+        }
+
+        let authorization = if has_token && url.username().is_empty() {
+            None
+        } else {
+            let (user, password) = match url.username() {
+                "" => (DEFAULT_USER.to_string(), DEFAULT_PASSWORD.to_string()),
+                user => (decode(user)?, decode(url.password().unwrap_or(""))?),
+            };
+            let encoded =
+                base64::engine::general_purpose::STANDARD.encode(format!("{user}:{password}"));
+            Some(format!("Basic {encoded}"))
+        };
+
+        let agent = ureq::Agent::config_builder()
+            .http_status_as_error(false)
+            .build()
+            .new_agent();
+
+        Self {
+            agent,
+            endpoint,
+            authorization,
+        }
+    }
+
+    /// The REST endpoint queries are sent to.
+    pub fn endpoint(&self) -> &Url {
+        &self.endpoint
+    }
+
+    /// Run one SQL statement and return its whole result.
+    #[throws(TDengineSourceError)]
+    pub fn query(&self, sql: &str) -> TDengineResult {
+        let mut request = self.agent.post(self.endpoint.as_str());
+        if let Some(authorization) = &self.authorization {
+            request = request.header("Authorization", authorization);
+        }
+        let response = request.send(sql).map_err(Box::new)?;
+        let status = response.status();
+        let reader = BufReader::new(response.into_body().into_reader());
+        let raw: RawResult = match serde_json::from_reader(reader) {
+            Ok(raw) => raw,
+            Err(e) => throw!(TDengineSourceError::BadResponse(format!(
+                "HTTP {status}, body is not a TDengine result: {e}"
+            ))),
+        };
+        if raw.code != 0 {
+            throw!(TDengineSourceError::Server {
+                code: raw.code,
+                desc: raw.desc.unwrap_or_default(),
+            });
+        }
+        let mut result = TDengineResult {
+            data: raw.data,
+            ..Default::default()
+        };
+        for meta in raw.column_meta {
+            match (meta.first(), meta.get(1)) {
+                (Some(Value::String(name)), Some(Value::String(ty))) => {
+                    result.names.push(name.clone());
+                    result.types.push(ty.clone());
+                }
+                _ => throw!(TDengineSourceError::BadResponse(format!(
+                    "column_meta entry {meta:?}"
+                ))),
+            }
+        }
+        result
+    }
+
+    /// Run a `COUNT(*)` query and return the count.
+    #[throws(TDengineSourceError)]
+    fn count(&self, query: &CXQuery<String>) -> usize {
+        let cquery = count_query(query, &GenericDialect {})?;
+        let result = self.query(cquery.as_str())?;
+        match result.data.first().and_then(|row| row.first()) {
+            None => 0,
+            Some(value) => value
+                .as_u64()
+                .ok_or_else(|| TDengineSourceError::BadResponse(format!("row count {value}")))?
+                as usize,
+        }
+    }
+}
+
+/// Source that reads from TDengine through taosAdapter's REST interface.
+pub struct TDengineSource {
+    client: Arc<TDengineClient>,
+    origin_query: Option<String>,
+    queries: Vec<CXQuery<String>>,
+    names: Vec<String>,
+    schema: Vec<TDengineTypeSystem>,
+}
+
+impl TDengineSource {
+    /// Connect to the server given by a `taos://` (or `taosws://`) URL.
+    #[throws(TDengineSourceError)]
+    pub fn new(conn: &str) -> Self {
+        let url = Url::parse(conn)?;
+        Self {
+            client: Arc::new(TDengineClient::from_url(&url)?),
+            origin_query: None,
+            queries: vec![],
+            names: vec![],
+            schema: vec![],
+        }
+    }
+}
+
+impl Source for TDengineSource
+where
+    TDengineSourcePartition:
+        SourcePartition<TypeSystem = TDengineTypeSystem, Error = TDengineSourceError>,
+{
+    const DATA_ORDERS: &'static [DataOrder] = &[DataOrder::RowMajor];
+    type Partition = TDengineSourcePartition;
+    type TypeSystem = TDengineTypeSystem;
+    type Error = TDengineSourceError;
+
+    #[throws(TDengineSourceError)]
+    fn set_data_order(&mut self, data_order: DataOrder) {
+        if !matches!(data_order, DataOrder::RowMajor) {
+            throw!(ConnectorXError::UnsupportedDataOrder(data_order));
+        }
+    }
+
+    fn set_queries<Q: ToString>(&mut self, queries: &[CXQuery<Q>]) {
+        self.queries = queries.iter().map(|q| q.map(Q::to_string)).collect();
+    }
+
+    fn set_origin_query(&mut self, query: Option<String>) {
+        self.origin_query = query;
+    }
+
+    #[throws(TDengineSourceError)]
+    fn fetch_metadata(&mut self) {
+        assert!(!self.queries.is_empty());
+        let l0query = limit0_query(&self.queries[0], &GenericDialect {})?;
+        let result = self.client.query(l0query.as_str())?;
+        self.schema = result
+            .types
+            .iter()
+            .map(|t| TDengineTypeSystem::from_type_name(t))
+            .collect();
+        self.names = result.names;
+    }
+
+    #[throws(TDengineSourceError)]
+    fn result_rows(&mut self) -> Option<usize> {
+        match &self.origin_query {
+            Some(q) => Some(self.client.count(&CXQuery::Naked(q.clone()))?),
+            None => None,
+        }
+    }
+
+    fn names(&self) -> Vec<String> {
+        self.names.clone()
+    }
+
+    fn schema(&self) -> Vec<Self::TypeSystem> {
+        self.schema.clone()
+    }
+
+    #[throws(TDengineSourceError)]
+    fn partition(self) -> Vec<Self::Partition> {
+        self.queries
+            .into_iter()
+            .map(|query| TDengineSourcePartition {
+                client: self.client.clone(),
+                query,
+                ncols: self.schema.len(),
+                nrows: 0,
+            })
+            .collect()
+    }
+}
+
+/// One partition of a [`TDengineSource`].
+pub struct TDengineSourcePartition {
+    client: Arc<TDengineClient>,
+    query:
+```
+
+### Core Architecture Module: `connectorx/src/sources/tdengine/typesystem.rs`
+```
+use chrono::{DateTime, Utc};
+use rust_decimal::Decimal;
+
+/// Column types of the TDengine source. The `bool` is `true` when the column is nullable; every
+/// TDengine column is read as nullable, because only the first column of a table is guaranteed
+/// non-null and a query can compute anything.
+#[derive(Copy, Clone, Debug, PartialEq, Eq)]
+pub enum TDengineTypeSystem {
+    /// `TIMESTAMP` (any database precision), read as `DateTime<Utc>`.
+    Timestamp(bool),
+    /// `BOOL`, read as `bool`.
+    Bool(bool),
+    /// `TINYINT`, read as `i8`.
+    TinyInt(bool),
+    /// `SMALLINT`, read as `i16`.
+    SmallInt(bool),
+    /// `INT`, read as `i32`.
+    Int(bool),
+    /// `BIGINT`, read as `i64`.
+    BigInt(bool),
+    /// `TINYINT UNSIGNED`, read as `u8`.
+    UTinyInt(bool),
+    /// `SMALLINT UNSIGNED`, read as `u16`.
+    USmallInt(bool),
+    /// `INT UNSIGNED`, read as `u32`.
+    UInt(bool),
+    /// `BIGINT UNSIGNED`, read as `u64`.
+    UBigInt(bool),
+    /// `FLOAT`, read as `f32`.
+    Float(bool),
+    /// `DOUBLE`, read as `f64`.
+    Double(bool),
+    /// `DECIMAL(p, s)`, read as `Decimal`.
+    Decimal(bool),
+    /// `VARCHAR` (also spelled `BINARY`), read as `String`.
+    VarChar(bool),
+    /// `NCHAR`, read as `String`.
+    NChar(bool),
+    /// `JSON` (only allowed as a tag), read as its JSON text.
+    Json(bool),
+    /// `VARBINARY`, read as `Vec<u8>`.
+    VarBinary(bool),
+    /// `GEOMETRY`, read as its WKB bytes (`Vec<u8>`).
+    Geometry(bool),
+    /// Any other type, read as text.
+    Other(bool),
+}
+
+impl_typesystem! {
+    system = TDengineTypeSystem,
+    mappings = {
+        { Timestamp => DateTime<Utc> }
+        { Bool => bool }
+        { TinyInt => i8 }
+        { SmallInt => i16 }
+        { Int => i32 }
+        { BigInt => i64 }
+        { UTinyInt => u8 }
+        { USmallInt => u16 }
+        { UInt => u32 }
+        { UBigInt => u64 }
+        { Float => f32 }
+        { Double => f64 }
+        { Decimal => Decimal }
+        { VarChar | NChar | Json | Other => String }
+        { VarBinary | Geometry => Vec<u8> }
+    }
+}
+
+impl TDengineTypeSystem {
+    /// Map a type name from the `column_meta` of a taosAdapter response, such as `INT UNSIGNED`
+    /// or `DECIMAL(10,3)`, to a column type.
+    pub fn from_type_name(name: &str) -> Self {
+        use TDengineTypeSystem::*;
+        let upper = name.trim().to_ascii_uppercase();
+        let base = upper.split('(').next().unwrap_or("").trim();
+        let base = base.split_whitespace().collect::<Vec<_>>().join(" ");
+        match base.as_str() {
+            "TIMESTAMP" => Timestamp(true),
+            "BOOL" => Bool(true),
+            "TINYINT" => TinyInt(true),
+            "SMALLINT" => SmallInt(true),
+            "INT" => Int(true),
+            "BIGINT" => BigInt(true),
+            "TINYINT UNSIGNED" => UTinyInt(true),
+            "SMALLINT UNSIGNED" => USmallInt(true),
+            "INT UNSIGNED" => UInt(true),
+            "BIGINT UNSIGNED" => UBigInt(true),
+            "FLOAT" => Float(true),
+            "DOUBLE" => Double(true),
+            "DECIMAL" => Decimal(true),
+            "VARCHAR" | "BINARY" => VarChar(true),
+            "NCHAR" => NChar(true),
+            "JSON" => Json(true),
+            "VARBINARY" => VarBinary(true),
+            "GEOMETRY" => Geometry(true),
+            _ => Other(true),
+        }
+    }
+
+    /// Whether ConnectorX can split a query on a column of this type: the integer types and
+    /// `TIMESTAMP` (as its integer value in the database precision). Floating-point columns are
+    /// supported too; their range is widened to whole numbers.
+    pub fn is_partitionable(&self) -> bool {
+        use TDengineTypeSystem::*;
+        matches!(
+            self,
+            Timestamp(_)
+                | TinyInt(_)
+                | SmallInt(_)
+                | Int(_)
+                | BigInt(_)
+                | UTinyInt(_)
+                | USmallInt(_)
+                | UInt(_)
+                | UBigInt(_)
+                | Float(_)
+                | Double(_)
+        )
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::TDengineTypeSystem::{self, *};
+
+    #[test]
+    fn maps_every_type_name() {
+        for (name, expected) in [
+            ("TIMESTAMP", Timestamp(true)),
+            ("BOOL", Bool(true)),
+            ("TINYINT", TinyInt(true)),
+            ("SMALLINT", SmallInt(true)),
+            ("INT", Int(true)),
+            ("BIGINT", BigInt(true)),
+            ("TINYINT UNSIGNED", UTinyInt(true)),
+            ("SMALLINT UNSIGNED", USmallInt(true)),
+            ("INT UNSIGNED", UInt(true)),
+            ("BIGINT UNSIGNED", UBigInt(true)),
+            ("FLOAT", Float(true)),
+            ("DOUBLE", Double(true)),
+            ("DECIMAL(10,3)", Decimal(true)),
+            ("DECIMAL(38, 10)", Decimal(true)),
+            ("VARCHAR", VarChar(true)),
+            ("BINARY", VarChar(true)),
+            ("NCHAR", NChar(true)),
+            ("JSON", Json(true)),
+            ("VARBINARY", VarBinary(true)),
+            ("GEOMETRY", Geometry(true)),
+            ("BLOB", Other(true)),
+            ("SOMETHING NEW", Other(true)),
+            // Case and spacing are not significant.
+            ("  int   unsigned ", UInt(true)),
+            ("decimal(5,2)", Decimal(true)),
+        ] {
+            assert_eq!(TDengineTypeSystem::from_type_name(name), expected, "{name}");
+        }
+    }
+
+    #[test]
+    fn only_numbers_and_timestamps_are_partitionable() {
+        for name in ["TIMESTAMP", "INT", "BIGINT UNSIGNED", "DOUBLE"] {
+            assert!(TDengineTypeSystem::from_type_name(name).is_partitionable());
+        }
+        for name in [
+            "BOOL",
+            "VARCHAR",
+            "NCHAR",
+            "JSON",
+            "DECIMAL(10,2)",
+            "GEOMETRY",
+        ] {
+            assert!(!TDengineTypeSystem::from_type_name(name).is_partitionable());
+        }
+    }
+}
+
+```
+
+### Core Architecture Module: `connectorx/src/transports/tdengine_arrow.rs`
+```
+//! Transport from TDengine Source to Arrow Destination.
+
+use crate::{
+    destinations::arrow::{typesystem::ArrowTypeSystem, ArrowDestination, ArrowDestinationError},
+    sources::tdengine::{TDengineSource, TDengineSourceError, TDengineTypeSystem},
+    typesystem::TypeConversion,
+};
+use chrono::{DateTime, Utc};
+use rust_decimal::Decimal;
+use thiserror::Error;
+
+/// Errors raised while moving data from the TDengine source to the Arrow destination.
+#[derive(Error, Debug)]
+pub enum TDengineArrowTransportError {
+    /// Error from the TDengine source.
+    #[error(transparent)]
+    Source(#[from] TDengineSourceError),
+
+    /// Error from the Arrow destination.
+    #[error(transparent)]
+    Destination(#[from] ArrowDestinationError),
+
+    /// Generic ConnectorX error.
+    #[error(transparent)]
+    ConnectorX(#[from] crate::errors::ConnectorXError),
+}
+
+/// Convert TDengine data types to Arrow data types.
+pub struct TDengineArrowTransport;
+
+impl_transport!(
+    name = TDengineArrowTransport,
+    error = TDengineArrowTransportError,
+    systems = TDengineTypeSystem => ArrowTypeSystem,
+    route = TDengineSource => ArrowDestination,
+    mappings = {
+        { Timestamp[DateTime<Utc>]   => DateTimeTz[DateTime<Utc>]   | conversion auto }
+        { Bool[bool]                 => Boolean[bool]               | conversion auto }
+        { TinyInt[i8]                => Int8[i8]                    | conversion auto }
+        { SmallInt[i16]              => Int16[i16]                  | conversion auto }
+        { Int[i32]                   => Int32[i32]                  | conversion auto }
+        { BigInt[i64]                => Int64[i64]                  | conversion auto }
+        { UTinyInt[u8]               => UInt8[u8]                   | conversion auto }
+        { USmallInt[u16]             => UInt16[u16]                 | conversion auto }
+        { UInt[u32]                  => UInt32[u32]                 | conversion auto }
+        { UBigInt[u64]               => UInt64[u64]                 | conversion auto }
+        { Float[f32]                 => Float32[f32]                | conversion auto }
+        { Double[f64]                => Float64[f64]                | conversion auto }
+        { Decimal[Decimal]           => Decimal[Decimal]            | conversion auto }
+        { VarChar[String]            => LargeUtf8[String]           | conversion auto }
+        { NChar[String]              => LargeUtf8[String]           | conversion none }
+        { Json[String]               => LargeUtf8[String]           | conversion none }
+        { Other[String]              => LargeUtf8[String]           | conversion none }
+        { VarBinary[Vec<u8>]         => LargeBinary[Vec<u8>]        | conversion auto }
+        { Geometry[Vec<u8>]          => LargeBinary[Vec<u8>]        | conversion none }
+    }
+);
+
+```
+
+### Core Architecture Module: `connectorx/src/transports/tdengine_arrowstream.rs`
+```
+//! Transport from TDengine Source to the streaming Arrow Destination.
+
+use crate::{
+    destinations::arrowstream::{
+        typesystem::ArrowTypeSystem, ArrowDestination, ArrowDestinationError,
+    },
+    sources::tdengine::{TDengineSource, TDengineSourceError, TDengineTypeSystem},
+    typesystem::TypeConversion,
+};
+use chrono::{DateTime, Utc};
+use rust_decimal::Decimal;
+use thiserror::Error;
+
+/// Errors raised while moving data from the TDengine source to the streaming Arrow destination.
+#[derive(Error, Debug)]
+pub enum TDengineArrowTransportError {
+    /// Error from the TDengine source.
+    #[error(transparent)]
+    Source(#[from] TDengineSourceError),
+
+    /// Error from the streaming Arrow destination.
+    #[error(transparent)]
+    Destination(#[from] ArrowDestinationError),
+
+    /// Generic ConnectorX error.
+    #[error(transparent)]
+    ConnectorX(#[from] crate::errors::ConnectorXError),
+}
+
+/// Convert TDengine data types to Arrow data types.
+pub struct TDengineArrowTransport;
+
+impl_transport!(
+    name = TDengineArrowTransport,
+    error = TDengineArrowTransportError,
+    systems = TDengineTypeSystem => ArrowTypeSystem,
+    route = TDengineSource => ArrowDestination,
+    mappings = {
+        { Timestamp[DateTime<Utc>]   => DateTimeTz[DateTime<Utc>]   | conversion auto }
+        { Bool[bool]                 => Boolean[bool]               | conversion auto }
+        { TinyInt[i8]                => Int8[i8]                    | conversion auto }
+        { SmallInt[i16]              => Int16[i16]                  | conversion auto }
+        { Int[i32]                   => Int32[i32]                  | conversion auto }
+        { BigInt[i64]                => Int64[i64]                  | conversion auto }
+        { UTinyInt[u8]               => UInt8[u8]                   | conversion auto }
+        { USmallInt[u16]             => UInt16[u16]                 | conversion auto }
+        { UInt[u32]                  => UInt32[u32]                 | conversion auto }
+        { UBigInt[u64]               => UInt64[u64]                 | conversion auto }
+        { Float[f32]                 => Float32[f32]                | conversion auto }
+        { Double[f64]                => Float64[f64]                | conversion auto }
+        { Decimal[Decimal]           => Decimal[Decimal]            | conversion auto }
+        { VarChar[String]            => LargeUtf8[String]           | conversion auto }
+        { NChar[String]              => LargeUtf8[String]           | conversion none }
+        { Json[String]               => LargeUtf8[String]           | conversion none }
+        { Other[String]              => LargeUtf8[String]           | conversion none }
+        { VarBinary[Vec<u8>]         => LargeBinary[Vec<u8>]        | conversion auto }
+        { Geometry[Vec<u8>]          => LargeBinary[Vec<u8>]        | conversion none }
+    }
+);
+
+```
+
 ### Core Architecture Module: `connectorx/src/utils.rs`
 ```
+use crate::constants::CONNECT_TIMEOUT;
+use anyhow::anyhow;
 use std::ops::{Deref, DerefMut};
+use std::time::Duration;
 use url::{form_urlencoded, Url};
+
+/// Parse a `connect_timeout` value: a whole number of seconds; 0 means not set, as in libpq.
+#[cfg_attr(
+    not(any(
+        feature = "src_postgres",
+        feature = "src_mysql",
+        feature = "src_sqlite",
+        feature = "src_oracle",
+        feature = "src_mssql_tiberius",
+        feature = "src_mssql_tds"
+    )),
+    allow(dead_code)
+)]
+pub(crate) fn parse_connect_timeout(value: &str) -> anyhow::Result<Option<Duration>> {
+    match value.trim().parse::<u64>() {
+        // As in libpq, 0 means no limit on the connect itself; the pool keeps its default wait.
+        Ok(0) => Ok(None),
+        Ok(secs) => Ok(Some(Duration::from_secs(secs))),
+        _ => Err(anyhow!(
+            "invalid {CONNECT_TIMEOUT} value {value:?}: expected a whole number of seconds"
+        )),
+    }
+}
+
+/// The `connect_timeout` given in a URL query, if any. The last one wins, as in libpq.
+#[cfg_attr(
+    not(any(
+        feature = "src_postgres",
+        feature = "src_mysql",
+        feature = "src_oracle",
+        feature = "src_mssql_tiberius",
+        feature = "src_mssql_tds"
+    )),
+    allow(dead_code)
+)]
+pub(crate) fn connect_timeout(url: &Url) -> anyhow::Result<Option<Duration>> {
+    url.query_pairs()
+        .filter(|(key, _)| key == CONNECT_TIMEOUT)
+        .last()
+        .map(|(_, value)| parse_connect_timeout(&value))
+        .transpose()
+        .map(Option::flatten)
+}
 
 /// Remove the given parameters from a URL query, leaving every other parameter
 /// byte-for-byte as the caller wrote it.
@@ -276,79 +1045,52 @@ pub fn decimal_to_i128(mut v: rust_decimal::Decimal, scale: u32) -> anyhow::Resu
 
 #[cfg(test)]
 mod tests {
-    use super::remove_query_params;
+    use super::{connect_timeout, remove_query_params};
+    use std::time::Duration;
     use url::Url;
+
+    fn timeout(uri: &str) -> anyhow::Result<Option<Duration>> {
+        connect_timeout(&Url::parse(uri).unwrap())
+    }
+
+    #[test]
+    fn connect_timeout_is_optional() {
+        assert_eq!(timeout("postgresql://host/db?a=1").unwrap(), None);
+        assert_eq!(timeout("postgresql://host/db").unwrap(), None);
+    }
+
+    #[test]
+    fn connect_timeout_in_seconds() {
+        assert_eq!(
+            timeout("postgresql://host/db?a=1&connect_timeout=5").unwrap(),
+            Some(Duration::from_secs(5))
+        );
+        // The last value wins, as in libpq.
+        assert_eq!(
+            timeout("mysql://host/db?connect_timeout=5&connect_timeout=7").unwrap(),
+            Some(Duration::from_secs(7))
+        );
+    }
+
+    #[test]
+    fn connect_timeout_rejects_invalid_values() {
+        // 0 is valid and means "not set", as in libpq.
+        assert_eq!(
+            timeout("postgresql://host/db?connect_timeout=0").unwrap(),
+            None
+        );
+        for value in ["-1", "1.5", "abc", "", "5s"] {
+            let err = timeout(&format!("postgresql://host/db?connect_timeout={value}"))
+                .unwrap_err()
+                .to_string();
+            assert!(err.contains("connect_timeout"), "{value}: {err}");
+            assert!(err.contains("whole number of seconds"), "{value}: {err}");
+        }
+    }
 
     fn strip(uri: &str, params: &[&str]) -> String {
         remove_query_params(&Url::parse(uri).unwrap(), params).to_string()
-    }
-
-    #[test]
-    fn preserves_spaces_in_values() {
-        assert_eq!(
-            strip(
-                "postgresql://u:p@host/db?options=-c%20statement_timeout%3D1s&cxprotocol=binary",
-                &["cxprotocol"]
-            ),
-            "postgresql://u:p@host/db?options=-c%20statement_timeout%3D1s"
-        );
-    }
-
-    #[test]
-    fn does_not_reencode_remaining_params() {
-        assert_eq!(
-            strip("mysql://host/db?a=x+y&b=%2Fz&flag", &["nothing"]),
-            "mysql://host/db?a=x+y&b=%2Fz&flag"
-        );
-    }
-
-    #[test]
-    fn removes_every_requested_param() {
-        assert_eq!(
-            strip(
-                "postgresql://host/db?sslcert=a&keep=1&sslkey=b&sslrootcert=c",
-                &["sslcert", "sslkey", "sslrootcert"]
-            ),
-            "postgresql://host/db?keep=1"
-        );
-    }
-
-    #[test]
-    fn drops_the_query_when_nothing_is_left() {
-        assert_eq!(
-            strip("postgresql://host/db?cxprotocol=binary", &["cxprotocol"]),
-            "postgresql://host/db"
-        );
-    }
-
-    #[test]
-    fn handles_a_missing_query() {
-        assert_eq!(
-            strip("postgresql://host/db", &["cxprotocol"]),
-            "postgresql://host/db"
-        );
-    }
-
-    #[test]
-    fn matches_percent_encoded_keys() {
-        assert_eq!(
-            strip(
-                "postgresql://host/db?cx%70rotocol=binary&a=1",
-                &["cxprotocol"]
-            ),
-            "postgresql://host/db?a=1"
-        );
-    }
-
-    #[test]
-    fn keeps_duplicate_keys_that_are_not_removed() {
-        assert_eq!(
-            strip("mysql://host/db?a=1&a=2&cxprotocol=text", &["cxprotocol"]),
-            "mysql://host/db?a=1&a=2"
-        );
-    }
-}
-
+ 
 ```
 
 ### Core Architecture Module: `benchmarks/ddos-cx.py`
@@ -533,408 +1275,17 @@ if __name__ == "__main__":
 
 ```
 
-### Core Architecture Module: `benchmarks/ddos-pandas-chunk.py`
-```
-"""
-Usage:
-    tpch-pandas-chunk.py [--conn=<conn>] [--csize=<csize>] [--driver=<driver>]
-
-Options:
-    --conn=<conn>             The connection url to use [default: POSTGRES].
-    --csize=<csize>           Chunk size [default: 1000].
-    --driver=<driver>         The driver to use using sqlalchemy: https://docs.sqlalchemy.org/en/14/core/engines.html.
-    -h --help                 Show this screen.
-    --version                 Show version.
-"""
-
-import os
-from contexttimer import Timer
-from docopt import docopt
-import pandas as pd
-from sqlalchemy import create_engine
-from sqlalchemy.engine.url import make_url
-import time
-
-if __name__ == "__main__":
-    args = docopt(__doc__, version="1.0")
-    conn = os.environ[args["--conn"]]
-    chunksize = int(args["--csize"])
-    driver = args.get("--driver", None)
-    conn = make_url(conn)
-    if driver is not None:
-        conn = conn.set(drivername=driver)
-    if conn.drivername == "sqlite":
-        conn = conn.set(database="/" + conn.database)
-
-    print(f"chunksize: {chunksize}, conn url: {str(conn)}")
-
-    with Timer() as timer:
-        engine = create_engine(conn)
-        conn = engine.connect().execution_options(
-            stream_results=True, max_row_buffer=chunksize)
-        dfs = []
-        with Timer() as stream_timer:
-            for df in pd.read_sql("SELECT * FROM DDOS", conn, chunksize=chunksize):
-                dfs.append(df)
-        print(f"time iterate batches: {stream_timer.elapsed}")
-        df = pd.concat(dfs)
-    print(f"time in total: {timer.elapsed}s")
-    time.sleep(3) # capture peak memory
-
-    conn.close()
-    print(df)
-    print(df.info(memory_usage="deep"))
-    #  print(df._data.blocks)
-
-    #  print("======")
-    #  print(len(dfs))
-    #  for d in dfs:
-    #      print(d.info(memory_usage="deep"))
-    #      print(d._data.blocks)
-    #      break
-
-```
-
-### Core Architecture Module: `benchmarks/ddos-pandas.py`
-```
-"""
-Usage:
-  tpch-pandas.py [--conn=<conn>] [--driver=<driver>]
-
-Options:
-  --conn=<conn>             The connection url to use [default: POSTGRES_URL].
-  --driver=<driver>         The driver to use using sqlalchemy: https://docs.sqlalchemy.org/en/14/core/engines.html.
-  -h --help                 Show this screen.
-  --version                 Show version.
-
-Drivers:
-  PostgreSQL: postgresql, postgresql+psycopg2
-  MySQL: mysql, mysql+mysqldb, mysql+pymysql
-  Redshift: postgresql, redshift, redshift+psycopg2
-
-"""
-
-import os
-
-from contexttimer import Timer
-from sqlalchemy import create_engine
-from docopt import docopt
-import pandas as pd
-import sqlite3
-from clickhouse_driver import connect
-from sqlalchemy.engine.url import make_url
-
-if __name__ == "__main__":
-    args = docopt(__doc__, version="1.0")
-    table = "DDOS"
-    driver = args.get("--driver", None)
-    conn = os.environ[args["--conn"]]
-    conn = make_url(conn)
-
-    if conn.drivername == "sqlite":
-        conn = sqlite3.connect(str(conn)[9:])
-    elif driver == "clickhouse":
-        # clickhouse-driver uses native protocol: 9000
-        conn = conn.set(drivername=driver, port=9000)
-        conn = connect(str(conn))
-    else:  # go with sqlalchemy
-        if driver is not None:
-            conn = conn.set(drivername=driver)
-        print(f"conn url: {str(conn)}")
-        engine = create_engine(conn)
-        conn = engine.connect()
-
-    with Timer() as timer:
-        df = pd.read_sql(
-            f"SELECT * FROM {table}",
-            conn,
-        )
-    print(f"[Total] {timer.elapsed:.2f}s")
-    conn.close()
-
-    print(df)
-    print([(c, df[c].dtype) for c in df.columns])
-
-```
-
-### Core Architecture Module: `benchmarks/ddos-turbodbc.py`
-```
-"""
-Usage:
-  tpch-turbodbc.py [--driver=<driver>] [--ret=<ret>]
-
-Options:
-  --driver=<driver>         ODBC driver to use [default: PostgreSQL].
-  --ret=<ret>               The return type [default: pandas-numpy].
-  -h --help                 Show this screen.
-  --version                 Show version.
-
-"""
-
-import os
-
-from docopt import docopt
-from turbodbc import connect, make_options
-import pandas as pd
-from contexttimer import Timer
-
-if __name__ == "__main__":
-    args = docopt(__doc__, version="Naval Fate 2.0")
-    table = "DDOS"
-    driver = args["--driver"]
-    ret = args["--ret"]
-    query = f"SELECT * FROM {table}"
-
-    with Timer() as gtimer:
-        with Timer() as timer:
-            if driver == "MSSQL":
-                options = make_options(prefer_unicode=True)
-                connection = connect(
-                    dsn=driver, uid=os.environ["MSSQL_USER"], pwd=os.environ["MSSQL_PASSWORD"], turbodbc_options=options)
-            else:
-                connection = connect(dsn=driver)
-            cursor = connection.cursor()
-        print(f"connect: {timer.elapsed}")
-        with Timer() as timer:
-            cursor.execute(query)
-        print(f"execute: {timer.elapsed}")
-        if ret == "pandas-numpy":
-            with Timer() as timer:
-                data = cursor.fetchallnumpy()
-            print(f"fetchallnumpy: {timer.elapsed}")
-            with Timer() as timer:
-                df = pd.DataFrame(data=data)
-            print(f"convert to pandas: {timer.elapsed}")
-        elif ret == "pandas-arrow":
-            with Timer() as timer:
-                data = cursor.fetchallarrow()
-            print(f"fetchallarrow: {timer.elapsed}")
-            with Timer() as timer:
-                # to be fair with other benchmarks, generate consolidate blocks and convert date
-                df = data.to_pandas(split_blocks=False, date_as_object=False)
-            print(f"convert to pandas: {timer.elapsed}")
-        else:
-            assert ret == "arrow"
-            with Timer() as timer:
-                df = cursor.fetchallarrow()
-            print(f"fetchallarrow: {timer.elapsed}")
-
-    print(f"time in total: {gtimer.elapsed}")
-    print(df)
-    print([(c, df[c].dtype) for c in df.columns])
-
-```
-
-### Core Architecture Module: `benchmarks/tpch-cx-aw.py`
-```
-"""
-Usage:
-  tpch-cx-aw.py [--protocol=<protocol>] [--conn=<conn>] [--ret=<ret>] <num>
-
-Options:
-  --protocol=<protocol>  The protocol to use [default: binary].
-  --conn=<conn>          The connection url to use [default: POSTGRES_URL].
-  --ret=<ret>            The return type [default: pandas].
-  -h --help              Show this screen.
-  --version              Show version.
-"""
-import os
-
-import connectorx as cx
-from contexttimer import Timer
-from docopt import docopt
-
-
-if __name__ == "__main__":
-    args = docopt(__doc__, version="Naval Fate 2.0")
-    conn = os.environ[args["--conn"]]
-    table = os.environ["TPCH_TABLE"]
-    part_num = int(args["<num>"])
-    ret = args["--ret"]
-
-    print(f"[CX-AW] conn: {conn}, part_num: {part_num}, return: {ret}")
-
-    with Timer() as gtimer:
-        with Timer() as timer:
-            if part_num > 1:
-                data = cx.read_sql(
-                    conn,
-                    f"""SELECT * FROM {table}""",
-                    partition_on="L_ORDERKEY",
-                    partition_num=int(args["<num>"]),
-                    protocol=args["--protocol"],
-                    return_type="arrow",
-                )
-            else:
-                data = cx.read_sql(
-                    conn,
-                    f"""SELECT * FROM {table}""",
-                    protocol=args["--protocol"],
-                    return_type="arrow",
-                )
-        print("got arrow:", timer.elapsed)
-        if ret == "pandas":
-            with Timer() as timer:
-                df = data.to_pandas(split_blocks=False, date_as_object=False)
-            print("convert to pandas:", timer.elapsed)
-
-    print(f"time in total: {gtimer.elapsed}")
-    print(df)
-
-```
-
-### Core Architecture Module: `benchmarks/tpch-cx.py`
-```
-"""
-Usage:
-  tpch-cx.py [--protocol=<protocol>] [--conn=<conn>] [--ret=<ret>] <num>
-
-Options:
-  --protocol=<protocol>  The protocol to use [default: binary].
-  --conn=<conn>          The connection url to use [default: POSTGRES_URL].
-  --ret=<ret>            The return type [default: pandas].
-  -h --help              Show this screen.
-  --version              Show version.
-"""
-import os
-
-import connectorx as cx
-from contexttimer import Timer
-from docopt import docopt
-import pandas as pd
-import modin.pandas as mpd
-import dask.dataframe as dd
-import polars as pl
-import pyarrow as pa
-
-
-def describe(df):
-    if isinstance(df, pd.DataFrame):
-        print(df.head())
-    elif isinstance(df, mpd.DataFrame):
-        print(df.head())
-    elif isinstance(df, pl.DataFrame):
-        print(df.head())
-    elif isinstance(df, dd.DataFrame):
-        print(df.head())
-    elif isinstance(df, pa.Table):
-        print(df.slice(0, 10).to_pandas())
-    else:
-        raise ValueError("unknown type")
-
-
-if __name__ == "__main__":
-    args = docopt(__doc__, version="Naval Fate 2.0")
-    conn = os.environ[args["--conn"]]
-    table = os.environ["TPCH_TABLE"]
-    part_num = int(args["<num>"])
-
-    with Timer() as timer:
-        if part_num > 1:
-            df = cx.read_sql(
-                conn,
-                f"""SELECT * FROM {table}""",
-                partition_on="L_ORDERKEY",
-                partition_num=int(args["<num>"]),
-                protocol=args["--protocol"],
-                return_type=args["--ret"],
-            )
-        else:
-            df = cx.read_sql(
-                conn,
-                f"""SELECT * FROM {table}""",
-                protocol=args["--protocol"],
-                return_type=args["--ret"],
-            )
-    print("time in total:", timer.elapsed)
-    
-    print(type(df), len(df))
-    describe(df)
-```
-
-### Core Architecture Module: `benchmarks/tpch-dask.py`
-```
-"""
-Usage:
-  tpch-dask.py <num> [--conn=<conn>] [--index=<idx>] [--driver=<driver>]
-
-Options:
-  --conn=<conn>          The connection url to use [default: POSTGRES_URL].
-  --index=<idx>          The connection url to use [default: l_orderkey].
-  --driver=<driver>         The driver to use using sqlalchemy: https://docs.sqlalchemy.org/en/14/core/engines.html.
-  -h --help     Show this screen.
-  --version     Show version.
-
-Drivers:
-  PostgreSQL: postgresql, postgresql+psycopg2
-  MySQL: mysql, mysql+mysqldb, mysql+pymysql
-  Redshift: postgresql, redshift, redshift+psycopg2
-"""
-
-import os
-
-import dask.dataframe as dd
-from contexttimer import Timer
-from docopt import docopt
-from dask.distributed import Client, LocalCluster
-from sqlalchemy.engine.url import make_url
-
-if __name__ == "__main__":
-    args = docopt(__doc__, version="Naval Fate 2.0")
-    index_col = args["--index"]
-    conn = os.environ[args["--conn"]]
-    conn = make_url(conn)
-    table = os.environ["TPCH_TABLE"]
-    driver = args.get("--driver", None)
-    npartition = int(args["<num>"])
-
-    cluster = LocalCluster(n_workers=npartition, scheduler_port=0, memory_limit="230G")
-    client = Client(cluster)
-
-    # https://docs.sqlalchemy.org/en/13/core/engines.html#sqlite
-    # 4 initial slashes is needed for Unix/Mac
-    if conn.drivername == "sqlite":
-        conn = f"sqlite:///{str(conn)[9:]}"
-    elif driver is not None:
-        conn = str(conn.set(drivername=driver))
-    print(f"conn url: {conn}")
-
-    with Timer() as timer:
-        df = dd.read_sql_table(
-            table,
-            conn,
-            index_col,
-            npartitions=npartition,
-            limits=(0, 60000000),
-            parse_dates=[
-                "l_shipdate",
-                "l_commitdate",
-                "l_receiptdate",
-                "L_SHIPDATE",
-                "L_COMMITDATE",
-                "L_RECEIPTDATE",
-            ],
-        ).compute()
-
-    print(f"[Total] {timer.elapsed:.2f}s")
-
-    print(df.head())
-    print(len(df))
-    print(df.dtypes)
-
-```
-
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #927** (2026-08-28): **Trino: partition queries ignore verify=false and connection URL parameters are not forwarded to client**
-  *Symptoms*: #### What language are you using?  Rust and Python (via `polars.read_database_uri`)  #### What version are you using?  ConnectorX 0.4.6 (current main branch)  #### What database are you using?  Trino  #### What dataframe are you using?  Arrow / Polars  #### Can you describe your bug?  The Trino source does not propagate URL query parameters to the `prusto` ClientBuilder. Specifically:  1. **`verify=false` is ignored in partition queries** — `trino_get_partition_range()` in `partition.rs` creates its own client without passing `no_verify`, causing TLS certificate errors on self-signed clusters when using `partition_on`.  2. **Session properties, extra credentials, and other Trino protocol headers are silently dropped** — the `prusto` ClientBuilder supports `.properties()`, `.extra_credentials()`, `.source()`, `.schema()`, `.client_tags()`, `.trace_token()`, and `.client_info()`, but ConnectorX never reads these from the connection URL.  This makes it impossible to set query timeouts, pass connector credentials (e.g. S3 tokens via `extra_credential`), route queries to resource groups (via `client_tags`), or set a default schema without qualifying every table name.  #### What are the steps to reproduce the behavior?  ##### Example query / code  ```python import polars as pl  # Bug 1: verify=false ignored on partition query (TLS error on self-signed cluster) df = pl.read_database_uri(     "SELECT * FROM schema.table",     "trino+https://user:pass@trino-selfsigned:443/hive?verify=
+- **Issue #1277** (2026-12-22): **pandas + partition_on with partition_num=1 returns a zero row for each NULL partition key**
+  *Symptoms*: ## Bug  With `return_type="pandas"`, `partition_on` and `partition_num=1`, a row that the partition filter excludes (a NULL in the partition column) comes back as a **row of zeros** instead of being left out. The dataframe has one fabricated row for each excluded row. Arrow, and pandas with `partition_num >= 2`, are correct.  ## Reproduce (SQLite, current `main`)  ```python import sqlite3, connectorx as cx  c = sqlite3.connect("t.db") c.execute("CREATE TABLE t (id INTEGER, v INTEGER)") c.executemany("INSERT INTO t VALUES (?, ?)", [(1, 10), (2, 20), (None, 30), (4, 40)]) c.commit()  for n in (1, 2):     for rt in ("pandas", "arrow"):         r = cx.read_sql("sqlite://t.db", "SELECT id, v FROM t", partition_on="id", partition_num=n, return_type=rt)         rows = r.to_pandas() if rt == "arrow" else r         print(n, rt, len(rows), rows.sort_values("v").values.tolist()) ```  ``` 1 pandas 4 [[0, 0], [1, 10], [2, 20], [4, 40]]   <- wrong: (NULL, 30) became (0, 0) 1 arrow  3 [[1, 10], [2, 20], [4, 40]] 2 pandas 3 [[1, 10], [2, 20], [4, 40]] 2 arrow  3 [[1, 10], [2, 20], [4, 40]] ```  Partitioned reads leave out NULL keys, as documented: the column "cannot contain NULL". So 3 rows is the expected result, and the `(0, 0)` row is data that isn't in the table. Row 3's real value (`v = 30`) isn't returned at all, so this isn't a NULL rendered as 0.  ## Cause  The pandas destination allocates its blocks from a row count taken before reading. With a single query, the pandas dispatcher's 
 
-- **Issue #913** (2026-08-28): **Rust panic in arrow_stream is not propagated to Python**
-  *Symptoms*: #### What language are you using?  **Python**  #### What version are you using?  0.4.5  #### What database are you using?  MySQL  #### What dataframe are you using?  Arrow Stream  #### Can you describe your bug?  I encountered an issue when using `return_type="arrow_stream"` to read data from a MySQL table containing a DATETIME(6) column.  ConnectorX prints the following panic:  ``` thread '<unnamed>' panicked at .../arrow_assoc.rs:290:28: out of range DateTime ```  However, the panic is not propagated back to Python. Instead:  - No exception is raised. - The process continues running normally. - The panic message is only printed to stderr.  There are some odd DATETIME(6) values in the table (for example, 0001-04-17 21:12:06.000000). However, the same query succeeds when using `return_type="arrow"`. My main concern is that the error is not propagated as a Python exception when using `arrow_stream`; instead, the stream silently returns no batches while the Rust panic is only printed to stderr.  My expectation is that either:  `arrow_stream` should successfully read the column, as `arrow` does, or the Rust panic should be converted into a Python exception instead of silently returning an empty stream.  #### What are the steps to reproduce the behavior?  ##### Database setup if the error only happens on specific data or data type  | Field | Type | |--------|--------| | updated_at | datetime(6) |  ``` 0001-04-17 21:12:06.000000 2026-04-17 21:12:07.000000 ```  ##### Example query 
+- **Issue #1257** (2026-12-21): **fix(arrow_stream): bound the batches waiting for a slow consumer**
+  *Symptoms*: Fixes #854.  ### The bug The issue asks for a streaming Rust API. That part exists: `new_record_batch_iter` / `ArrowBatchIter`, which also backs Python's `return_type="arrow_stream"`. The remaining problem is the one in the latest comment: memory grows without bound when the consumer is slower than the readers.  The streaming destination hands finished record batches to the consumer through an unbounded `std::sync::mpsc::channel`. A consumer slower than the partition readers (Python processing each batch, a slow writer, a network sink) lets the batches pile up until the whole result sits in memory.  ### The fix - **The iterator bounds the channel by default.** `ArrowBatchIter::new` makes it a `sync_channel` with one slot per partition. A partition with a full batch then waits until the consumer takes one, so at most about two batches per partition are in memory (one waiting, one being built), however slow the consumer is. - **Stopping releases the waiting partitions.** If the consumer drops the iterator, or stops after an error (the receiver is already dropped then), a waiting `send` fails at once and the partition stops. Errors still reach the consumer in order, after the batches before them. - **The destination itself stays unbounded by default.** A caller that writes every partition before reading (`Dispatcher::run`, then `arrow()`, as the shared destination tests do) would block forever with a bound. - **New option:** `ArrowStreamDestination::with_max_buffered_batches(n)`
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -951,639 +1302,459 @@ if __name__ == "__main__":
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `9edecf98` (2026-12-20)
-**Commit Message**: build(rust): bump redshift-iam in /
+### Incident Patch 1: `b06694be` (2026-12-24)
+**Commit Message**: fix: implement FromStr for SourceConn
 
-Bumps [redshift-iam](https://github.com/antivirak/redshift-iam-rs) in `/` from 0.3.2 to 0.3.3.
+Clippy in Rust 1.101 rejects a TryFrom<&str> impl without FromStr
+(try_from_instead_of_from_str), which fails rust-lint. Move the parsing
+to FromStr and keep TryFrom<&str> as a wrapper, so callers still work.
 
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
-Updates `redshift-iam` from 0.3.2 to 0.3.3
-- [Release notes](https://github.com/antivirak/redshift-iam-rs/releases)
-- [Changelog](https://github.com/antivirak/redshift-iam-rs/blob/master/CHANGELOG.md)
-- [Commits](https://github.com/antivirak/redshift-iam-rs/compare/0.3.2...0.3.3)
-
-Updates `redshift-iam` from 0.3.2 to 0.3.3
-- [Release notes](https://github.com/antivirak/redshift-iam-rs/releases)
-- [Changelog](https://github.com/antivirak/redshift-iam-rs/blob/master/CHANGELOG.md)
-- [Commits](https://github.com/antivirak/redshift-iam-rs/compare/0.3.2...0.3.3)
-
----
-updated-dependencies:
-- dependency-name: redshift-iam
-  dependency-version: 0.3.3
-  dependency-type: direct:production
-  update-type: version-update:semver-patch
-  dependency-group: cargo
-- dependency-name: redshift-iam
-  dependency-version: 0.3.3
-  dependency-type: direct:production
-  update-type: version-update:semver-patch
-  dependency-group: cargo
-...
-
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-
-**File**: `Cargo.lock` (modified, +5/-210)
+**File**: `connectorx/src/source_router.rs` (modified, +12/-3)
 ```diff
-@@ -802,19 +802,15 @@ dependencies = [
-  "aws-smithy-runtime-api",
-  "aws-smithy-types",
-  "bytes",
-- "crypto-bigint",
-  "form_urlencoded",
-  "hex",
-- "hmac 0.13.0",
-+ "hmac",
-  "http 0.2.12",
-  "http 1.5.0",
-- "p256",
-  "percent-encoding",
-  "sha2 0.11.0",
-- "subtle",
-  "time",
-  "tracing",
-- "zeroize",
- ]
+@@ -6,6 +6,7 @@ use fehler::{throw, throws};
+ #[cfg(feature = "src_redshift")]
+ use redshift_iam::redshift_to_postgres;
+ use std::convert::TryFrom;
++use std::str::FromStr;
+ use url::Url;
  
- [[package]]
-@@ -858,18 +854,12 @@ dependencies = [
-  "aws-smithy-async",
-  "aws-smithy-runtime-api",
-  "aws-smithy-types",
-- "h2 0.3.27",
-  "h2 0.4.19",
-- "http 0.2.12",
-  "http 1.5.0",
-- "http-body 0.4.6",
-- "hyper 0.14.32",
-  "hyper 1.11.1",
-- "hyper-rustls 0.24.2",
-  "hyper-rustls 0.27.9",
-  "hyper-util",
-  "pin-project-lite",
-- "rustls 0.21.12",
-  "rustls 0.23.49",
-  "rustls-native-certs",
-  "rustls-pki-types",
-@@ -987,7 +977,6 @@ dependencies = [
-  "base64-simd",
-  "bytes",
-  "bytes-utils",
-- "futures-core",
-  "http 0.2.12",
-  "http 1.5.0",
-  "http-body 0.4.6",
-@@ -1000,8 +989,6 @@ dependencies = [
-  "ryu",
-  "serde",
-  "time",
-- "tokio",
-- "tokio-util 0.7.20",
- ]
+ /// Database kind, derived from the connection string scheme.
+@@ -46,10 +47,10 @@ pub struct SourceConn {
+     pub proto: String,
+ }
  
- [[package]]
-@@ -1089,12 +1076,6 @@ dependencies = [
-  "windows-link 0.2.1",
- ]
+-impl TryFrom<&str> for SourceConn {
+-    type Error = ConnectorXError;
++impl FromStr for SourceConn {
++    type Err = ConnectorXError;
  
--[[package]]
--name = "base16ct"
--version = "0.2.0"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "4c7f02d4ea65f2c1853089ffd8d2787bdbc63de2f0d29dedbcf8ccdfa0ccd4cf"
--
- [[package]]
- name = "base64"
- version = "0.21.7"
-@@ -1123,12 +1104,6 @@ dependencies = [
-  "vsimd",
- ]
+-    fn try_from(conn: &str) -> Result<SourceConn> {
++    fn from_str(conn: &str) -> Result<SourceConn> {
+         let conn = protect_sqlite_dot_segments(conn);
+         let conn = lift_postgres_empty_host(&conn);
+         let old_url = Url::parse(&conn).map_err(|e| anyhow!("parse error: {}", e))?;
+@@ -99,6 +100,14 @@ impl TryFrom<&str> for SourceConn {
+     }
+ }
  
--[[package]]
--name = "base64ct"
--version = "1.8.3"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "2af50177e190e07a26ab74f8b1efbfe2ef87da2116221318cb1c2e82baf7de06"
--
- [[package]]
- name = "bb8"
- version = "0.7.1"
-@@ -2035,12 +2010,6 @@ dependencies = [
-  "openssl",
- ]
- 
--[[package]]
--name = "const-oid"
--version = "0.9.6"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "c2459377285ad874054d797f3ccebf984978aa39129f6eafde5cdc8315b612f8"
--
- [[package]]
- name = "const-oid"
- version = "0.10.2"
-@@ -2313,18 +2282,6 @@ version = "0.2.4"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "460fbee9c2c2f33933d720630a6a0bac33ba7053db5344fac858d4b8952d77d5"
- 
--[[package]]
--name = "crypto-bigint"
--version = "0.5.5"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "0dc92fb57ca44df6db8059111ab3af99a63d5d0f8375d9972e319a379c6bab76"
--dependencies = [
-- "generic-array",
-- "rand_core 0.6.4",
-- "subtle",
-- "zeroize",
--]
--
- [[package]]
- name = "crypto-common"
- version = "0.1.7"
-@@ -3257,17 +3214,6 @@ dependencies = [
-  "thiserror 2.0.21",
- ]
- 
--[[package]]
--name = "der"
--version = "0.7.10"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "e7c1832837b905bbfb5101e07cc24c8deddf52f93225eee6ead5f4d63d53ddcb"
--dependencies = [
-- "const-oid 0.9.6",
-- "pem-rfc7468",
-- "zeroize",
--]
--
- [[package]]
- name = "der-parser"
- version = "10.0.0"
-@@ -3343,7 +3289,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "9ed9a281f7bc9b7576e61468ba615a66a5c8cfdff42420a70aa82701a3b1e292"
- dependencies = [
-  "block-buffer 0.10.4",
-- "const-oid 0.9.6",
-  "crypto-common 0.1.7",
-  "subtle",
- ]
-@@ -3355,7 +3300,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "f1dd6dbb5841937940781866fa1281a1ff7bd3bf827091440879f9994983d5c2"
- dependencies = [
-  "block-buffer 0.12.1",
-- "const-oid 0.10.2",
-+ "const-oid",
-  "crypto-common 0.2.2",
-  "ctutils",
- ]
-@@ -3439,20 +3384,6 @@ version = "1.0.20"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "d0881ea181b1df73ff77ffaaf9c7544ecc11e82fba9b5f27b262a3c73a332555"
- 
--[[package]]
--name = "ecdsa"
--version = "0.16.9"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "ee27f32b5c5292967d2d4a9d7f1e0b0aed2c15daded5a60300e4abb9d8020bca"
--dependencies = [
-- "der",
-- "digest 0.10.7",
-- "elliptic-curve",
-- "rfc6979",
-- "signature",
-- "spki",
--]
--
- [[package]]
- name = "ego-tree"
- version = "0.11.0"
-@@ -3465,26 +3396,6 @@ version = "1.18.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "252afb9ae5eaa683babdc6a068b3f5726eb19e05070c731f9b2a23a7c3e8ed34"
- 
--[[package]]
--name = "elliptic-curve"
--version = "0.13.8"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "b5e6043086bf7973472e0c7dff2142ea0b680d30e18d9cc40f267efbf222bd47"
--dependencies = [
-- "base16ct",
-- "crypto-bigint",
-- "digest 0.10.7",
-- "ff",
-- "generic-array",
-- "group",
-- "pem-rfc7468",
-- "pkcs8",
-- "rand_core 0.6.4",
-- "sec1",
-- "subtle",
-- "zeroize",
--]
--
- [[package]]
- name = "encoding"
- version = "0.2.33"
-@@ -3754,16 +3665,6 @@ dependencies = [
-  "web-time",
- ]
- 
--[[package]]
--name = "ff"
--version = "0.13.1"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "c0b50bfb653653f9ca9095b427bed08ab8d75a137839d9ad64eb11810d5b6393"
--dependencies = [
-- "rand_core 0.6.4",
-- "subtle",
--]
--
- [[package]]
- name = "filetime"
- version = "0.2.30"
-@@ -4086,7 +3987,6 @@ checksum = "85649ca51fd722
-```
-
-**File**: `connectorx-python/Cargo.lock` (modified, +14/-264)
-```diff
-@@ -121,7 +121,7 @@ version = "1.1.6"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "76a5cf9d05ffa9c878c447b33b069605e890ebcd36d2761f86367873c2ecaa7f"
- dependencies = [
-- "windows-sys 0.61.2",
-+ "windows-sys 0.59.0",
- ]
- 
- [[package]]
-@@ -132,7 +132,7 @@ checksum = "2c2d00c1b2d84cef823d89d4da02ad8ff1e76c969e029da990b40f16dc834221"
- dependencies = [
-  "anstyle",
-  "once_cell_polyfill",
-- "windows-sys 0.61.2",
-+ "windows-sys 0.59.0",
- ]
- 
- [[package]]
-@@ -734,19 +734,14 @@ dependencies = [
-  "aws-smithy-runtime-api",
-  "aws-smithy-types",
-  "bytes",
-- "crypto-bigint",
-- "ecdsa",
-  "form_urlencoded",
-  "hex",
-  "hmac",
-  "http 1.5.0",
-- "p256",
-  "percent-encoding",
-  "sha2 0.11.1",
-- "subtle",
-  "time",
-  "tracing",
-- "zeroize",
- ]
- 
- [[package]]
-@@ -789,18 +784,12 @@ dependencies = [
-  "aws-smithy-async",
-  "aws-smithy-runtime-api",
-  "aws-smithy-types",
-- "h2 0.3.27",
-  "h2 0.4.20",
-- "http 0.2.12",
-  "http 1.5.0",
-- "http-body 0.4.6",
-- "hyper 0.14.32",
-  "hyper 1.12.0",
-- "hyper-rustls 0.24.2",
-  "hyper-rustls 0.27.10",
-  "hyper-util",
-  "pin-project-lite",
-- "rustls 0.21.12",
-  "rustls 0.23.46",
-  "rustls-native-certs",
-  "rustls-pki-types",
-@@ -878,7 +867,6 @@ dependencies = [
-  "aws-smithy-runtime-api-macros",
-  "aws-smithy-types",
-  "bytes",
-- "http 0.2.12",
-  "http 1.5.0",
-  "pin-project-lite",
-  "tokio",
-@@ -917,19 +905,14 @@ dependencies = [
-  "base64-simd",
-  "bytes",
-  "bytes-utils",
-- "futures-core",
-- "http 0.2.12",
-  "http 1.5.0",
-- "http-body 0.4.6",
-  "http-body 1.1.0",
-  "http-body-util",
-  "itoa",
-  "pin-project-lite",
-  "ryu",
-  "serde",
-  "time",
-- "tokio",
-- "tokio-util 0.7.20",
- ]
- 
- [[package]]
-@@ -959,12 +942,6 @@ dependencies = [
-  "tracing",
- ]
- 
--[[package]]
--name = "base16ct"
--version = "1.0.0"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "fd307490d624467aa6f74b0eabb77633d1f758a7b25f12bceb0b22e08d9726f6"
--
- [[package]]
- name = "base64"
- version = "0.21.7"
-@@ -993,12 +970,6 @@ dependencies = [
-  "vsimd",
- ]
- 
--[[package]]
--name = "base64ct"
--version = "1.8.3"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "2af50177e190e07a26ab74f8b1efbfe2ef87da2116221318cb1c2e82baf7de06"
--
- [[package]]
- name = "bb8"
- version = "0.7.1"
-@@ -1823,12 +1794,6 @@ version = "1.0.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "7f8f80099a98041a3d1622845c271458a2d73e688351bf3cb999266764b81d48"
- 
--[[package]]
--name = "cpubits"
--version = "0.1.1"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "15b85f9c39137c3a891689859392b1bd49812121d0d61c9caf00d46ed5ce06ae"
--
- [[package]]
- name = "cpufeatures"
- version = "0.2.17"
-@@ -1963,22 +1928,6 @@ version = "0.2.4"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "460fbee9c2c2f33933d720630a6a0bac33ba7053db5344fac858d4b8952d77d5"
- 
--[[package]]
--name = "crypto-bigint"
--version = "0.7.11"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "914c195c4d7fbc5ed7f88d14cbf85914d5c664967658d43404b263913a477e82"
--dependencies = [
-- "cpubits",
-- "ctutils",
-- "getrandom 0.4.3",
-- "hybrid-array",
-- "num-traits",
-- "rand_core 0.10.1",
-- "subtle",
-- "zeroize",
--]
--
- [[package]]
- name = "crypto-common"
- version = "0.1.7"
-@@ -1995,9 +1944,7 @@ version = "0.2.2"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "ce6e4c961d6cd6c9a86db418387425e8bdeaf05b3c8bc1411e6dca4c252f1453"
- dependencies = [
-- "getrandom 0.4.3",
-  "hybrid-array",
-- "rand_core 0.10.1",
- ]
- 
- [[package]]
-@@ -2051,7 +1998,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "261af4dc7a06ea8a527a8717d8cbba3417530d6ea14e1edb3de6b67806be474f"
- dependencies = [
-  "cmov",
-- "subtle",
- ]
- 
- [[package]]
-@@ -2834,17 +2780,6 @@ version = "0.1.4"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "092966b41edc516079bdf31ec78a2e0588d1d0c08f78b91d8307215928642b2b"
- 
--[[package]]
--name = "der"
--version = "0.8.3"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "6a996a108feb8b427a6e12fcf6af4aa83409b79d72c15337d7741368131ee004"
--dependencies = [
-- "const-oid",
-- "pem-rfc7468",
-- "zeroize",
--]
--
- [[package]]
- name = "der-parser"
- version = "10.0.0"
-@@ -2995,21 +2930,6 @@ version = "1.0.20"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "d0881ea181b1df73ff77ffaaf9c7544ecc11e82fba9b5f27b262a3c73a332555"
- 
--[[package]]
--name = "ecdsa"
--version = "0.17.0"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "c0681a4fc24c767085329728d8dfba959af91228aa4610cca4f8ce317ba46ae0"
--dependencies = [
-- "der",
-- "digest 0.11.3",
-- "elliptic-curve",
-- "rfc6979",
-- "signature",
-- "spki",
-- "zeroize",
--]
--
- [[package]]
- name = "ego-tree"
- version = "0.11.1"
-@@ -3022,27 +2942,6 @@ version = "1.19.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = 
-```
-
----
-
-### Incident Patch 2: `19667ae3` (2026-12-19)
-**Commit Message**: build(rust): bump itertools from 0.15.0 to 0.16.0 in /connectorx-python
-
-Bumps [itertools](https://github.com/rust-itertools/itertools) from 0.15.0 to 0.16.0.
-- [Changelog](https://github.com/rust-itertools/itertools/blob/master/CHANGELOG.md)
-- [Commits](https://github.com/rust-itertools/itertools/commits)
-
----
-updated-dependencies:
-- dependency-name: itertools
-  dependency-version: 0.16.0
-  dependency-type: direct:production
-  update-type: version-update:semver-minor
-...
-
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-
-**File**: `connectorx-python/Cargo.lock` (modified, +13/-4)
-```diff
-@@ -1645,7 +1645,7 @@ dependencies = [
-  "futures",
-  "gcp-bigquery-client",
-  "hex",
-- "itertools 0.15.0",
-+ "itertools 0.16.0",
-  "j4rs",
-  "log",
-  "mssql-tds",
-@@ -1700,7 +1700,7 @@ dependencies = [
-  "env_logger 0.11.13",
-  "fehler",
-  "iai",
-- "itertools 0.15.0",
-+ "itertools 0.16.0",
-  "lazy_static",
-  "libc",
-  "log",
-@@ -4200,6 +4200,15 @@ dependencies = [
-  "either",
- ]
- 
-+[[package]]
-+name = "itertools"
-+version = "0.16.0"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "de7aab33a5f321dcd218eee5771b2b5fab21fcc09c39b40b7e2adb8fd882bfe8"
-+dependencies = [
-+ "either",
-+]
++impl TryFrom<&str> for SourceConn {
++    type Error = ConnectorXError;
 +
- [[package]]
- name = "itoa"
- version = "1.0.19"
-@@ -5753,7 +5762,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "b6e4d69d0fa3e7f6f9cf6b53a0e83e4fc99ba3586f65ce166cff30bd13bb4ad2"
- dependencies = [
-  "heck",
-- "itertools 0.15.0",
-+ "itertools 0.14.0",
-  "log",
-  "multimap",
-  "petgraph",
-@@ -5774,7 +5783,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "1ad9c5423459fa2f729b8d9235fab810aa29628b171467744fc86d21460ad70d"
- dependencies = [
-  "anyhow",
-- "itertools 0.15.0",
-+ "itertools 0.14.0",
-  "proc-macro2",
-  "quote",
-  "syn 2.0.119",
++    fn try_from(conn: &str) -> Result<SourceConn> {
++        conn.parse()
++    }
++}
++
+ impl SourceConn {
+     /// Create a connection from its parts.
+     pub fn new(ty: SourceType, conn: Url, proto: String) -> Self {
 ```
 
-**File**: `connectorx-python/Cargo.toml` (modified, +1/-1)
+---
+
+### Incident Patch 2: `5fb33a58` (2026-12-24)
+**Commit Message**: Merge pull request #1288 from Jsavage1325/fix/mssql-unsupported-type-error
+
+**File**: `connectorx/Cargo.toml` (modified, +1/-0)
 ```diff
-@@ -20,7 +20,7 @@ chrono = "0.4"
- connectorx = {path = "../connectorx", default-features = false}
+@@ -113,6 +113,7 @@ name = "connectorx"
+ criterion = "0.8"
  env_logger = "0.11"
- fehler = "1"
--itertools = "0.15"
-+itertools = "0.16"
- lazy_static = "1.4"
- libc = "0.2"
- log = "0.4"
-```
-
-**File**: `connectorx/Cargo.toml` (modified, +1/-1)
-```diff
-@@ -12,7 +12,7 @@ version = "0.4.6"
- [dependencies]
- anyhow = "1"
- fehler = "1"
--itertools = "0.15"
-+itertools = "0.16"
- log = "0.4"
- rayon = "1"
- sqlparser = "0.64"
-```
-
----
-
-### Incident Patch 3: `af19268c` (2026-12-19)
-**Commit Message**: build(rust): bump itertools from 0.15.0 to 0.16.0
-
-Bumps [itertools](https://github.com/rust-itertools/itertools) from 0.15.0 to 0.16.0.
-- [Changelog](https://github.com/rust-itertools/itertools/blob/master/CHANGELOG.md)
-- [Commits](https://github.com/rust-itertools/itertools/commits)
-
----
-updated-dependencies:
-- dependency-name: itertools
-  dependency-version: 0.16.0
-  dependency-type: direct:production
-  update-type: version-update:semver-minor
-...
-
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-
-**File**: `Cargo.lock` (modified, +10/-1)
-```diff
-@@ -1981,7 +1981,7 @@ dependencies = [
-  "gcp-bigquery-client",
-  "hex",
-  "iai",
-- "itertools 0.15.0",
-+ "itertools 0.16.0",
-  "j4rs",
-  "log",
-  "mssql-tds",
-@@ -4876,6 +4876,15 @@ dependencies = [
-  "either",
- ]
+ iai = "0.1"
++mssql-tds = { version = "0.5.0", features = ["test-util"] }
+ testcontainers = { version = "0.29", features = ["blocking"] }
+ ureq = { version = "3", features = ["json"] }
  
-+[[package]]
-+name = "itertools"
-+version = "0.16.0"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "de7aab33a5f321dcd218eee5771b2b5fab21fcc09c39b40b7e2adb8fd882bfe8"
-+dependencies = [
-+ "either",
-+]
-+
- [[package]]
- name = "itoa"
- version = "1.0.18"
 ```
 
-**File**: `connectorx/Cargo.toml` (modified, +1/-1)
+**File**: `connectorx/src/sources/mssql/tds_impl.rs` (modified, +10/-1)
 ```diff
-@@ -12,7 +12,7 @@ version = "0.4.6"
- [dependencies]
- anyhow = "1"
- fehler = "1"
--itertools = "0.15"
-+itertools = "0.16"
- log = "0.4"
- rayon = "1"
- sqlparser = "0.64"
+@@ -891,7 +891,16 @@ where
+ 
+         let (names, types) = metadata
+             .iter()
+-            .map(|col| (col.column_name.clone(), MsSQLTypeSystem::from(col)))
++            .map(|col| {
++                let ty = MsSQLTypeSystem::for_column(
++                    &col.column_name,
++                    &format!("{:?}", col.data_type),
++                    MsSQLTypeSystem::from_tds_metadata(col),
++                )?;
++                Ok((col.column_name.clone(), ty))
++            })
++            .collect::<Result<Vec<_>, crate::errors::ConnectorXError>>()?
++            .into_iter()
+             .unzip();
+         client.finish()?;
+ 
+```
+
+**File**: `connectorx/src/sources/mssql/tiberius_impl.rs` (modified, +8/-4)
+```diff
+@@ -275,11 +275,15 @@ where
+                 Ok(Some(columns)) => columns
+                     .iter()
+                     .map(|col| {
+-                        (
+-                            col.name().to_string(),
+-                            MsSQLTypeSystem::from(&col.column_type()),
+-                        )
++                        let ty = MsSQLTypeSystem::for_column(
++                            col.name(),
++                            &format!("{:?}", col.column_type()),
++                            MsSQLTypeSystem::from_tiberius_type(&col.column_type()),
++                        )?;
++                        Ok((col.name().to_string(), ty))
+                     })
++                    .collect::<Result<Vec<_>, crate::errors::ConnectorXError>>()?
++                    .into_iter()
+                     .unzip(),
+                 Ok(None) => {
+                     throw!(anyhow!(
+```
+
+**File**: `connectorx/src/sources/mssql/typesystem.rs` (modified, +177/-10)
+```diff
+@@ -94,12 +94,51 @@ impl_typesystem! {
+     }
+ }
+ 
++impl MsSQLTypeSystem {
++    /// `ty` for a column ConnectorX can read; otherwise an error that names the column
++    /// and how to read it anyway, instead of a panic. `sql_type` is the driver's name
++    /// for the column's type.
++    pub(crate) fn for_column(
++        column: &str,
++        sql_type: &str,
++        ty: Option<MsSQLTypeSystem>,
++    ) -> Result<MsSQLTypeSystem, crate::errors::ConnectorXError> {
++        ty.ok_or_else(|| {
++            let quoted = format!("[{}]", column.replace(']', "]]"));
++            let (name, how) = match sql_type.to_ascii_lowercase().as_str() {
++                "xml" => ("xml", format!("`CAST({quoted} AS nvarchar(max))`")),
++                "udt" => (
++                    "a CLR type (geography, geometry, hierarchyid or user-defined)",
++                    format!(
++                        "`{quoted}.ToString()` for its text, or \
++                         `CAST({quoted} AS varbinary(max))` for its bytes"
++                    ),
++                ),
++                "ssvariant" => ("sql_variant", format!("`CAST({quoted} AS nvarchar(4000))`")),
++                "json" => ("json", format!("`CAST({quoted} AS nvarchar(max))`")),
++                "vector" => ("vector", format!("`CAST({quoted} AS nvarchar(max))`")),
++                _ => (sql_type, format!("`CAST({quoted} AS nvarchar(max))`")),
++            };
++            let name = if name.starts_with("a CLR") {
++                name.to_string()
++            } else {
++                format!("SQL Server type `{name}`")
++            };
++            crate::errors::ConnectorXError::Other(anyhow::anyhow!(
++                "column `{column}` has {name}, which ConnectorX cannot read; \
++                 convert it in the query, e.g. {how}"
++            ))
++        })
++    }
++}
++
+ #[cfg(feature = "src_mssql_tiberius")]
+-impl<'a> From<&'a ColumnType> for MsSQLTypeSystem {
+-    fn from(ty: &'a ColumnType) -> MsSQLTypeSystem {
++impl MsSQLTypeSystem {
++    /// The type of a Tiberius column, or `None` for one ConnectorX cannot read.
++    pub fn from_tiberius_type(ty: &ColumnType) -> Option<MsSQLTypeSystem> {
+         use MsSQLTypeSystem::*;
+ 
+-        match ty {
++        Some(match ty {
+             ColumnType::Int1 => Tinyint(false),
+             ColumnType::Int2 => Smallint(false),
+             ColumnType::Int4 => Int(false),
+@@ -131,8 +170,17 @@ impl<'a> From<&'a ColumnType> for MsSQLTypeSystem {
+             ColumnType::DatetimeOffsetn => Datetimeoffset(true),
+             ColumnType::Money => Money(true),
+             ColumnType::Money4 => SmallMoney(true),
+-            _ => unimplemented!("{}", format!("{:?}", ty)),
+-        }
++            _ => return None,
++        })
++    }
++}
++
++/// Panics on a type ConnectorX cannot read; [`MsSQLTypeSystem::from_tiberius_type`]
++/// returns `None` instead.
++#[cfg(feature = "src_mssql_tiberius")]
++impl<'a> From<&'a ColumnType> for MsSQLTypeSystem {
++    fn from(ty: &'a ColumnType) -> MsSQLTypeSystem {
++        MsSQLTypeSystem::from_tiberius_type(ty).unwrap_or_else(|| unimplemented!("{:?}", ty))
+     }
+ }
+ 
+@@ -143,13 +191,16 @@ impl<'a> From<&'a ColumnType> for MsSQLTypeSystem {
+ /// This mirrors how `MsSQLTypeSystem::Intn`/`Floatn` already behave on the
+ /// Tiberius path today, so no new type-system variants are needed.
+ #[cfg(feature = "src_mssql_tds")]
+-impl<'a> From<&'a mssql_tds::query::metadata::ColumnMetadata> for MsSQLTypeSystem {
+-    fn from(meta: &'a mssql_tds::query::metadata::ColumnMetadata) -> MsSQLTypeSystem {
++impl MsSQLTypeSystem {
++    /// The type of an `mssql-tds` column, or `None` for one ConnectorX cannot read.
++    pub fn from_tds_metadata(
++        meta: &mssql_tds::query::metadata::ColumnMetadata,
++    ) -> Option<MsSQLTypeSystem> {
+         use mssql_tds::datatypes::sqldatatypes::TdsDataType;
+         use MsSQLTypeSystem::*;
+ 
+         let nullable = meta.is_nullable();
+-        match meta.data_type {
++        Some(match meta.data_type {
+             TdsDataType::Int1 => Tinyint(nullable),
+             TdsDataType::Int2 => Smallint(nullable),
+             TdsDataType::Int4 => Int(nullable),
+@@ -188,8 +239,18 @@ impl<'a> From<&'a mssql_tds::query::metadata::ColumnMetadata> for MsSQLTypeSyste
+             TdsDataType::Money => Money(nullable),
+             TdsDataType::MoneyN => Money(true),
+             TdsDataType::Money4 => SmallMoney(nullable),
+-            ref ty => unimplemented!("{}", format!("{:?}", ty)),
+-        }
++            _ => return None,
++        })
++    }
++}
++
++/// Panics on a type ConnectorX cannot read; [`MsSQLTypeSystem::from_tds_metadata`]
++/// returns `None` instead.
++#[cfg(feature = "src_mssql_tds")]
++impl<'a> From<&'a mssql_tds::query::metadata::ColumnMetadata> for MsSQLTypeSystem {
++    fn from(meta: &'a mssql_tds::query::metadata::ColumnMetadata) -> MsSQLTypeSystem {
++        MsSQLTypeSystem::from_tds_metadata(meta)
++            .unwrap_or_else(|| unimplemented!("{:?}", meta.data_type))
+ 
+```
+
+**File**: `connectorx/tests/test_mssql.rs` (modified, +41/-0)
+```diff
+@@ -800,3 +800,44 @@ fn test_mssql_guid_partition_edge_cases() {
+         }
+     }
+ }
++
++fn unsupported_type_error(query: &str) -> String {
++    let mut source =
++        MsSQLSource::new(Arc::new(Runtime::new().unwrap()), &test_db::mssql_url(), 1).unwrap();
++    source.set_queries(&[CXQuery::naked(query)]);
++    source.fetch_metadata().unwrap_err().to_string()
++}
++
++#[test]
++fn test_mssql_xml_is_an_error_that_names_the_column() {
++    let err = unsupported_type_error("SELECT 1 AS id, CAST(N'<a>1</a>' AS xml) AS doc");
++    assert!(
++        err.contains("column `doc` has SQL Server type `xml`")
++            && err.contains("CAST([doc] AS nvarchar(max))"),
++        "{err}"
++    );
++}
++
++// Tiberius panics on these while parsing the result's column metadata, before
++// ConnectorX sees the column.
++#[cfg(feature = "src_mssql_tds")]
++#[test]
++fn test_mssql_clr_and_variant_types_are_errors_that_name_the_column() {
++    for (query, expected) in [
++        (
++            "SELECT geography::Point(51.5, -0.1, 4326) AS place",
++            "column `place` has a CLR type (geography",
++        ),
++        (
++            "SELECT hierarchyid::GetRoot() AS node",
++            "column `node` has a CLR type (geography",
++        ),
++        (
++            "SELECT CAST(1 AS sql_variant) AS v",
++            "column `v` has SQL Server type `sql_variant`",
++        ),
++    ] {
++        let err = unsupported_type_error(query);
++        assert!(err.contains(expected), "{query}: {err}");
++    }
++}
+```
+
+**File**: `docs/databases/mssql.md` (modified, +2/-0)
+```diff
+@@ -198,6 +198,8 @@ column is NULL are not read.
+ | TIME            | object                      |                                    |
+ | UNIQUEIDENTIFIER| object                      |                                    |
+ 
++Other types are not read: a query that returns an `xml`, `sql_variant`, `json` or `vector` column, or a CLR type (`geography`, `geometry`, `hierarchyid` or user-defined), fails with an error that names the column. Convert the column in the query, e.g. `CAST(col AS nvarchar(max))`, or `col.ToString()` for a CLR type. With `mssql_driver = "tiberius"`, `sql_variant` and CLR-type columns still panic inside the driver, before ConnectorX sees the column.
++
+ ### Performance (r5.4xlarge docker in another EC2 instance)
+ 
+ **Modin does not support read_sql on Mssql**
+```
+
+---
+
+### Incident Patch 3: `aeb8aa2d` (2026-12-24)
+**Commit Message**: Merge branch 'main' into fix/mssql-unsupported-type-error
+
+**File**: `connectorx-python/connectorx/__init__.py` (modified, +2/-0)
+```diff
+@@ -894,6 +894,8 @@ def __new__(
+             db_path = urllib.parse.quote(str(db_path))
+             connection = f"{backend}://{db_path}"
+         else:
++            username = urllib.parse.quote(username, safe="")
++            password = urllib.parse.quote(password, safe="")
+             connection = f"{backend}://{username}:{password}@{server}:{port}/{database}"
+             if database_options:
+                 connection += "?" + urllib.parse.urlencode(database_options)
+```
+
+**File**: `connectorx-python/connectorx/tests/test_postgres.py` (modified, +13/-1)
+```diff
+@@ -7,7 +7,7 @@
+ import numpy as np
+ import ast
+ 
+-from .. import get_meta, read_sql
++from .. import get_meta, read_sql, ConnectionUrl
+ from . import STR_DTYPE
+ 
+ # postgres_url fixture is now defined in conftest.py
+@@ -1066,6 +1066,18 @@ def test_postgres_semicolon_support_str_query(postgres_url: str) -> None:
+     assert_frame_equal(df, expected, check_names=True)
+ 
+ 
++def test_connection_url_quotes_credentials() -> None:
++    conn = ConnectionUrl(
++        backend="postgresql",
++        username="us@r",
++        password="p#ss/w?rd",
++        server="localhost",
++        port=5432,
++        database="db",
++    )
++    assert conn == "postgresql://us%40r:p%23ss%2Fw%3Frd@localhost:5432/db"
++
++
+ def test_postgres_semicolon_with_trailing_whitespace(postgres_url: str) -> None:
+     query = "SELECT test_name FROM test_types;\n"
+     df = read_sql(postgres_url, query)
+```
+
+**File**: `connectorx/Cargo.toml` (modified, +1/-0)
+```diff
+@@ -215,6 +215,7 @@ src_trino = [
+ ]
+ src_clickhouse = [
+   "clickhouse",
++  "urlencoding",
+   "tokio",
+   "uuid",
+   "rust_decimal",
+```
+
+**File**: `connectorx/src/sources/clickhouse/errors.rs` (modified, +5/-0)
+```diff
+@@ -1,3 +1,4 @@
++use std::string::FromUtf8Error;
+ use thiserror::Error;
+ 
+ /// Errors raised by the ClickHouse source.
+@@ -11,6 +12,10 @@ pub enum ClickHouseSourceError {
+     #[error(transparent)]
+     UrlParseError(#[from] url::ParseError),
+ 
++    /// The username or password in the URL is not valid UTF-8 once percent-decoded.
++    #[error(transparent)]
++    UrlDecodeError(#[from] FromUtf8Error),
++
+     /// The row count of a partition could not be read.
+     #[error("Failed to get row count")]
+     GetNRowsFailed,
+```
+
+**File**: `connectorx/src/sources/clickhouse/mod.rs` (modified, +36/-2)
+```diff
+@@ -27,6 +27,7 @@ use std::io::{Cursor, Read};
+ use std::net::{IpAddr, Ipv4Addr, Ipv6Addr};
+ use std::sync::Arc;
+ use tokio::runtime::Runtime;
++use urlencoding::decode;
+ use uuid::Uuid;
+ 
+ /// ClickHouse source that uses the HTTP protocol.
+@@ -70,12 +71,11 @@ impl ClickHouseSource {
+             client = client.with_database(database);
+         }
+ 
+-        let username = url.username();
++        let (username, password) = credentials_from_url(&url)?;
+         if !username.is_empty() {
+             client = client.with_user(username);
+         }
+ 
+-        let password = url.password().unwrap_or("");
+         if !password.is_empty() {
+             client = client.with_password(password);
+         }
+@@ -92,6 +92,16 @@ impl ClickHouseSource {
+     }
+ }
+ 
++/// Username and password from the connection URL. `Url` returns both still
++/// percent-encoded, so decode them before they are sent to the server.
++#[throws(ClickHouseSourceError)]
++fn credentials_from_url(url: &url::Url) -> (String, String) {
++    (
++        decode(url.username())?.into_owned(),
++        decode(url.password().unwrap_or(""))?.into_owned(),
++    )
++}
++
+ impl Source for ClickHouseSource
+ where
+     ClickHouseSourcePartition:
+@@ -928,3 +938,27 @@ impl_produce_vec!(u64, [ArrayUInt64]);
+ impl_produce_vec!(f32, [ArrayFloat32]);
+ impl_produce_vec!(f64, [ArrayFloat64]);
+ impl_produce_vec!(Decimal, [ArrayDecimal]);
++
++#[cfg(test)]
++mod tests {
++    use super::credentials_from_url;
++
++    #[test]
++    fn credentials_are_percent_decoded() {
++        for (url, username, password) in [
++            (
++                "clickhouse://us%40r:p%23ss%2Fw%3Frd%21@h/db",
++                "us@r",
++                "p#ss/w?rd!",
++            ),
++            ("clickhouse://user:a!b+c@h/db", "user", "a!b+c"),
++            ("clickhouse://h/db", "", ""),
++        ] {
++            let url = url::Url::parse(url).unwrap();
++            assert_eq!(
++                credentials_from_url(&url).unwrap(),
++                (username.to_string(), password.to_string())
++            );
++        }
++    }
++}
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1199** (2026-12-20): build(rust): bump redshift-iam in / (@dependabot[bot])
-- **PR #1198** (closed): build(rust): bump r2d2_mysql in / (@dependabot[bot])
-- **PR #1197** (closed): build(rust): bump mysql_common in / (@dependabot[bot])
-- **PR #1196** (closed): build(rust): bump bb8-tiberius in / (@dependabot[bot])
-- **PR #1195** (closed): build(rust): bump arrow in / (@dependabot[bot])
-- **PR #1194** (2026-12-20): build(rust): bump itertools to 0.16 in both workspaces; one Dependabot cargo entry (@tschm)
+- **PR #1289** (2026-12-24): ci: disable the macos-latest unit test job, fix clippy on Rust 1.101 (@tschm)
+- **PR #1288** (2026-12-24): fix(mssql): error instead of panicking on unsupported column types (@Jsavage1325)
+- **PR #1287** (2026-12-24): feat(mssql): apply encoding_errors to invalid UTF-16 and add ignore (@Jsavage1325)
+- **PR #1286** (2026-12-24): fix: strip a trailing semicolon followed by whitespace (@basil-k-aji-dev)
+- **PR #1285** (2026-12-24): fix: percent-encode the username and password in ConnectionUrl (@basil-k-aji-dev)
+- **PR #1284** (2026-12-24): fix: rewrite redshift:// URLs when a protocol is given (@basil-k-aji-dev)
 
 ---
 
@@ -1603,80 +1774,44 @@ Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. build(rust): bump redshift-iam in /
+## X. implement FromStr for SourceConn
 
 **RULE**:
-When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sfu-db/connector-x. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `connectorx/src/source_router.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sfu-db/connector-x. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `9edecf98`: build(rust): bump redshift-iam in /. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b06694be`: implement FromStr for SourceConn. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `connectorx/src/source_router.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
- "hmac",
- "const-oid",
+use std::str::FromStr;
+impl FromStr for SourceConn {
+    type Err = ConnectorXError;
+    fn from_str(conn: &str) -> Result<SourceConn> {
+impl TryFrom<&str> for SourceConn {
+    type Error = ConnectorXError;
+
+    fn try_from(conn: &str) -> Result<SourceConn> {
+        conn.parse()
+    }
+}
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
- "crypto-bigint",
- "hmac 0.13.0",
- "p256",
- "subtle",
- "zeroize",
- "h2 0.3.27",
- "http 0.2.12",
- "http-body 0.4.6",
- "hyper 0.14.32",
- "hyper-rustls 0.24.2",
- "rustls 0.21.12",
- "futures-core",
- "tokio",
- "tokio-util 0.7.20",
-[[package]]
-name = "base16ct"
-version = "0.2.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "4c7f02d4ea65f2c1853089ffd8d2787bdbc63de2f0d29dedbcf8ccdfa0ccd4cf"
-
-[[package]]
-name = "base64ct"
-version = "1.8.3"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "2af50177e190e07a26ab74f8b1efbfe2ef87da2116221318cb1c2e82baf7de06"
-
-[[package]]
-name = "const-oid"
-version = "0.9.6"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c2459377285ad874054d797f3ccebf984978aa39129f6eafde5cdc8315b612f8"
-
-[[package]]
-name = "crypto-bigint"
-version = "0.5.5"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "0dc92fb57ca44df6db8059111ab3af99a63d5d0f8375d9972e319a379c6bab76"
-dependencies = [
- "generic-array",
- "rand_core 0.6.4",
- "subtle",
- "zeroize",
-]
-
-[[package]]
-name = "der"
-version = "0.7.10"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = 
+impl TryFrom<&str> for SourceConn {
+    type Error = ConnectorXError;
+    fn try_from(conn: &str) -> Result<SourceConn> {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `9edecf98` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b06694be` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

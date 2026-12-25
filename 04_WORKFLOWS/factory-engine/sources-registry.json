@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-25T22:17:58.926Z",
-    "lastVerified": "2026-12-25T22:17:58.926Z",
+    "lastChecked": "2026-12-25T22:31:47.648Z",
+    "lastVerified": "2026-12-25T22:31:47.648Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -131,9 +131,9 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-25T21:39:01.678Z",
+    "lastChecked": "2026-12-25T22:31:39.475Z",
     "revisionIdentifier": "a397b067",
-    "lastVerified": "2026-12-25T21:39:01.678Z"
+    "lastVerified": "2026-12-25T22:31:39.475Z"
   },
   "sxyazi-yazi": {
     "name": "sxyazi/yazi",
@@ -1641,9 +1641,9 @@
   "sigstore-cosign": {
     "name": "cosign",
     "officialUrl": "https://github.com/sigstore/cosign",
-    "lastChecked": "2026-12-25T13:23:55.401Z",
+    "lastChecked": "2026-12-25T22:31:34.545Z",
     "revisionIdentifier": "f3f035b9",
-    "lastVerified": "2026-12-25T13:23:55.401Z"
+    "lastVerified": "2026-12-25T22:31:34.545Z"
   },
   "langchain4j-langchain4j": {
     "name": "langchain4j/langchain4j",
@@ -2205,9 +2205,9 @@
   "tach-org-tach": {
     "name": "tach",
     "officialUrl": "https://github.com/tach-org/tach",
-    "lastChecked": "2026-12-23T23:24:24.178Z",
+    "lastChecked": "2026-12-25T22:31:24.483Z",
     "revisionIdentifier": "7c27c816",
-    "lastVerified": "2026-12-23T23:24:24.178Z"
+    "lastVerified": "2026-12-25T22:31:24.483Z"
   },
   "hf-akhilaaa3-jev-omni": {
     "name": "akhilaaa3/Jev-Omni",
@@ -4785,12 +4785,12 @@
     "officialUrl": "https://github.com/sfu-db/connector-x",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-24T11:20:05.568Z",
-    "lastVerified": "2026-12-24T11:20:05.568Z",
+    "lastChecked": "2026-12-25T22:31:41.711Z",
+    "lastVerified": "2026-12-25T22:31:41.711Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-sfu-db-connector-x",
-    "contentHash": "99eef3d3e7910ef2301d218c5d3cf4d4aea355de0b4dd95fe480ab35a5da682b",
+    "contentHash": "bd46ce8b64a0c8cbbf03ce0ebd0bdad74fa9bf9b311c965158eb907f6f4a7871",
     "promotedRulesCount": 1,
     "recentFixesCount": 8,
     "closedIssuesCount": 2,
@@ -5382,12 +5382,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "dnscontrol-dnscontrol": {
-    "name": "DNSControl/dnscontrol",
+    "name": "dnscontrol",
     "officialUrl": "https://github.com/DNSControl/dnscontrol",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-24T15:00:13.259Z",
-    "lastVerified": "2026-12-24T15:00:13.259Z",
+    "lastChecked": "2026-12-25T22:31:32.015Z",
+    "lastVerified": "2026-12-25T22:31:32.015Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dnscontrol-dnscontrol",
@@ -5396,7 +5396,8 @@
     "recentFixesCount": 7,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "4ae6a72a"
   },
   "citusdata-citus": {
     "name": "citusdata/citus",
@@ -9741,5 +9742,19 @@
     "lastChecked": "2026-12-25T22:17:48.962Z",
     "revisionIdentifier": "9a6f238b",
     "lastVerified": "2026-12-25T22:17:48.962Z"
+  },
+  "mitrovicsinisaa-schemaorg-rs": {
+    "name": "schemaorg-rs",
+    "officialUrl": "https://github.com/mitrovicsinisaa/schemaorg-rs",
+    "lastChecked": "2026-12-25T22:31:26.962Z",
+    "revisionIdentifier": "34463033",
+    "lastVerified": "2026-12-25T22:31:26.962Z"
+  },
+  "zoontek-react-native-bootsplash": {
+    "name": "react-native-bootsplash",
+    "officialUrl": "https://github.com/zoontek/react-native-bootsplash",
+    "lastChecked": "2026-12-25T22:31:29.507Z",
+    "revisionIdentifier": "b1edfdf3",
+    "lastVerified": "2026-12-25T22:31:29.507Z"
   }
 }

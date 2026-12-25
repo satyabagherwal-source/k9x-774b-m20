@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-25T22:18:06.210Z",
+  "last_updated": "2026-12-25T22:31:53.870Z",
   "total_verified_learnings": 9415,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 41058,
+  "total_items": 41060,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112083,9 +112083,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "092f6ec0557173fdfff995410e904204bbf771737a0ea4adcb178009a5320ea8",
+      "content_hash": "d3481a9d59aa4da2eb214cc3c7060cb1f671826c4375ddc45bcfff7608b18c69",
       "domain_letter": "D",
-      "persisted_at": "2026-12-25T22:18:03.846Z"
+      "persisted_at": "2026-12-25T22:31:51.626Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112095,9 +112095,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "52d0a22d9d831539bf34993e23170f848492ab97244eaf166368deff5fea5328",
+      "content_hash": "9217160314c68b28033958b10d07dab5fe0d6f324541ab63fa1bef05dd01771a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T22:18:04.186Z"
+      "persisted_at": "2026-12-25T22:31:51.901Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -238081,9 +238081,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "68958acd8b66e8d5493de895ab45935bfecf2765f086e788131501d93f898268",
+      "content_hash": "7d745a457d62c428f202dc33dde3f72156ce063ab3858fe0e32ce9822954634c",
       "domain_letter": "H",
-      "persisted_at": "2026-12-25T22:18:05.840Z"
+      "persisted_at": "2026-12-25T22:31:53.561Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas",
@@ -238093,9 +238093,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-bootsplash-learnings",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "5bc023f015eb0c2a504ab0061612d355e63e0d6be73623f15bc86d7308876277",
+      "content_hash": "0298a280c5bb4b0c5e15540e7940888df48a73f89117f85591ce5c3f7f38238f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T22:18:06.210Z"
+      "persisted_at": "2026-12-25T22:31:53.870Z"
     },
     "learn-github-onehumanbeing-esp32-iphone-agent": {
       "learning_id": "learn-github-onehumanbeing-esp32-iphone-agent",
@@ -272324,8 +272324,8 @@
       "slug": "sfu-db-connector-x",
       "platform": "github",
       "source_url": "https://github.com/sfu-db/connector-x",
-      "source_version": "244f14fd",
-      "content_hash": "99eef3d3e7910ef2301d218c5d3cf4d4aea355de0b4dd95fe480ab35a5da682b",
+      "source_version": "97817fca",
+      "content_hash": "bd46ce8b64a0c8cbbf03ce0ebd0bdad74fa9bf9b311c965158eb907f6f4a7871",
       "dossier_path": "07_PROJECT_LEARNING/sfu-db-connector-x-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/sfu-db-connector-x-learnings.md",
       "promoted_rules": [
@@ -272413,6 +272413,11 @@
           "number": 15749,
           "title": "test(mssql): make the sequential GUID test data deterministic",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15967,
+          "title": "implement FromStr for SourceConn",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -272420,7 +272425,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-24T11:20:07.031Z",
+      "verified_at": "2026-12-25T22:31:43.282Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -272524,10 +272529,10 @@
       "relative_path": "08_VERIFICATION/sfu-db-connector-x-verification-protocol-empirical-defect-shield-for-sfu-db-conn.md",
       "title": "Verification Protocol: Empirical Defect Shield for sfu-db/connector-x",
       "repository": "sfu-db/connector-x",
-      "source_version": "244f14fd",
-      "content_hash": "f22ab6bbbc0d84652263b364a99ee87f495570c6be29646775d76fc1bebd7bbb",
+      "source_version": "97817fca",
+      "content_hash": "fa12a05e41226fa30197bad84c6b6acc876a55b1885bcb7d2e003b6e03eaa9f4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-24T11:20:08.534Z"
+      "persisted_at": "2026-12-25T22:31:44.828Z"
     },
     "domain_intelligence-technical-construction-intelligence-sfu-db-connector-x-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-sfu-db-connector-x-learnings-core-invariants",
@@ -272573,9 +272578,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for sfu-db-connector-x-learnings",
       "repository": "sfu-db-connector-x-learnings",
       "source_version": "HEAD",
-      "content_hash": "26964bda2082dcda6189fdf7a5d383bf6399be5c7c79b7f4febcf3f7907a8cbc",
+      "content_hash": "9c01767df95effdce67d6f233cebd3e5a041ea0e7eb6278a22f29e3b47dfde4a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T04:57:19.975Z"
+      "persisted_at": "2026-12-25T22:31:49.505Z"
     },
     "learn-huggingface-webai-official-twil-8b": {
       "learning_id": "learn-huggingface-webai-official-twil-8b",
@@ -275504,9 +275509,9 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "04c80fd59a62768b69f23a0fc3ced83e4ab2f1302bf7806d39100a2cca0c6035",
+      "content_hash": "c2d7b8ddf8d006a4a43e3c44e88686755edc1759b567007d1942ed8f2022dc41",
       "domain_letter": "D",
-      "persisted_at": "2026-12-25T22:18:03.480Z"
+      "persisted_at": "2026-12-25T22:31:51.323Z"
     },
     "learn-github-prof18-feed-flow": {
       "learning_id": "learn-github-prof18-feed-flow",
@@ -340019,10 +340024,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-sfu-db-connector-x-research-knowledge-intelligence-sfu-db-connector-x-core-invar.md",
       "title": "Research & Knowledge Intelligence: sfu-db/connector-x Core Invariants",
       "repository": "sfu-db/connector-x",
-      "source_version": "82c4a4d5",
-      "content_hash": "524b89b40ece91dc735ec4a03c3c13e75bb548c098c67bcf9e6e212c8fff6ae5",
+      "source_version": "97817fca",
+      "content_hash": "25a93bc8e02bd4535f3797e547d061a5ac561b192c9c56360aeb78d532f971cf",
       "domain_letter": "D",
-      "persisted_at": "2026-12-20T04:57:09.758Z"
+      "persisted_at": "2026-12-25T22:31:44.504Z"
     },
     "rule-9748": {
       "learning_id": "rule-9748",
@@ -347870,9 +347875,9 @@
       "title": "Research & Knowledge Intelligence: sfu-db-connector-x-learnings Core Invariants",
       "repository": "sfu-db-connector-x-learnings",
       "source_version": "HEAD",
-      "content_hash": "9382b5883f3ed3071dcc735907e5cbad94c53c9d5d7eb8e040a416e2fd92d67c",
+      "content_hash": "c5a320ad752bfad286cbc9f99e1cb2396fb9c8edba71f241e5779d736a4832b5",
       "domain_letter": "D",
-      "persisted_at": "2026-12-20T04:57:19.716Z"
+      "persisted_at": "2026-12-25T22:31:49.186Z"
     },
     "rule-9926": {
       "learning_id": "rule-9926",
@@ -464141,13 +464146,13 @@
       "item_id": "candidate_directive-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-XJBN-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-FA0K-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
       "title": "android): register newarch/oldarch as Kotlin source directories for AGP 9 built-",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "bc906346fa5a795b5774b86486516991a5ee07b3740357b126eb13ec017ee8cc",
+      "content_hash": "d891180deb9e1d926943d09102244da68ea84938fbb28bb8188fd11d63418438",
       "domain_letter": "D",
-      "persisted_at": "2026-12-25T22:18:05.459Z"
+      "persisted_at": "2026-12-25T22:31:53.204Z"
     },
     "rule-12899": {
       "learning_id": "rule-12899",
@@ -573087,13 +573092,13 @@
       "item_id": "candidate_directive-index-skip-password-protected-pdfs-and-unsupported-security-handlers",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-XHI4-index-skip-password-protected-pdfs-and-unsupported-security-handlers.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-F8A8-index-skip-password-protected-pdfs-and-unsupported-security-handlers.md",
       "title": "index): skip password-protected PDFs and unsupported security handlers",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "93d678e758053fc96926f8b5c4753fe0f0da0303cef94ded6ef992261c4f890c",
+      "content_hash": "36ffc5b761a044ddedb5897a892d05cfdab7cc7a7c0db6193fca4cb5198ce36f",
       "domain_letter": "D",
-      "persisted_at": "2026-12-25T22:18:03.101Z"
+      "persisted_at": "2026-12-25T22:31:50.961Z"
     },
     "candidate_directive-worker-stop-saving-a-cut-off-page-when-monolith-is-killed-before-it-finishes": {
       "item_id": "candidate_directive-worker-stop-saving-a-cut-off-page-when-monolith-is-killed-before-it-finishes",
@@ -578272,6 +578277,32 @@
       "content_hash": "3e02a041f129f3171668faace5eaf9f7af64f540a5416f744bd4bb1c49cf9339",
       "domain_letter": "H",
       "persisted_at": "2026-12-25T22:18:00.910Z"
+    },
+    "rule-15967": {
+      "learning_id": "rule-15967",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15967,
+      "title": "implement FromStr for SourceConn",
+      "source_url": "https://github.com/sfu-db/connector-x",
+      "source_version": "97817fca",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-25T22:31:43.282Z"
+    },
+    "candidate_directive-implement-fromstr-for-sourceconn": {
+      "item_id": "candidate_directive-implement-fromstr-for-sourceconn",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-F6MN-implement-fromstr-for-sourceconn.md",
+      "title": "implement FromStr for SourceConn",
+      "repository": "sfu-db-connector-x-learnings",
+      "source_version": "HEAD",
+      "content_hash": "f37c6c506c9984877f51b8c57c60b8cd8371260200a1ac5390029243f90bae3a",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-25T22:31:48.816Z"
     }
   },
   "ai-builder-brain": {
