@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-25T07:46:43.407Z",
+  "last_updated": "2026-12-25T07:59:58.419Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5211,14 +5211,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-skyhook-io-radar",
-      "content_hash": "bd8abbae6f88dccba34c5818c527954c98089d240a760d88d6b5d842d7198ac9",
-      "verified_at": "2026-12-24T02:53:07.962Z",
+      "content_hash": "e08c913b2fa8300b6870a5995a9b9aa3cb1f0a3ee8149276046f48cdf88404ce",
+      "verified_at": "2026-12-25T07:59:58.419Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-24T02:53:07.963Z"
+      "last_updated": "2026-12-25T07:59:58.419Z"
     },
     "mitmproxy/mitmproxy": {
       "repository": "mitmproxy/mitmproxy",
@@ -12126,14 +12126,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-jacklandrin-onlyswitch",
-      "content_hash": "181c86f1320236934465ab02f0ffdf8f6cf1f565c0dcebe8a7698cd8fc733f22",
-      "verified_at": "2026-12-21T13:41:51.045Z",
+      "content_hash": "a3af599f92d4955b634f8eeeb312ec7f3b23be2b90313b4b6b53d84961234968",
+      "verified_at": "2026-12-25T07:59:56.429Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-21T13:41:51.045Z"
+      "last_updated": "2026-12-25T07:59:56.429Z"
     },
     "alin23/Lunar": {
       "repository": "alin23/Lunar",
@@ -19551,14 +19551,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-xevrion-hatchzip",
-      "content_hash": "98b61ac22d2e34630459d8f6ce0cbc1e517a993164a899ebc1c0a3eece75042c",
-      "verified_at": "2026-12-22T22:44:05.283Z",
+      "content_hash": "08afd676d4dfbd06ebe532a839949edb8b818ed3e0177165a923bf81b8af6f22",
+      "verified_at": "2026-12-25T07:59:50.422Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T22:44:05.283Z"
+      "last_updated": "2026-12-25T07:59:50.422Z"
     },
     "thejagstudio/tessera-small": {
       "repository": "thejagstudio/tessera-small",

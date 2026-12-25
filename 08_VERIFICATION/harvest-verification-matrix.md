@@ -21791,3 +21791,6 @@
 | `CYCLE-20261225-8LCM` | `2026-12-25T07:30:53.590Z` | `TableProApp/TablePro` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15877` | Yes (`32e19a9e...`) |
 | `CYCLE-20261225-SO8H` | `2026-12-25T07:46:30.449Z` | `erkamyaman/rust-anything` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15878` | Yes (`fa1ded4c...`) |
 | `CYCLE-20261225-SY7V` | `2026-12-25T07:46:43.387Z` | `Ontos-AI/knowhere` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15879` | Yes (`9603bcd4...`) |
+| `CYCLE-20261225-9THH` | `2026-12-25T07:59:50.405Z` | `xevrion/hatchzip` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15880` | Yes (`08afd676...`) |
+| `CYCLE-20261225-9Y4D` | `2026-12-25T07:59:56.413Z` | `jacklandrin/OnlySwitch` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15881` | Yes (`a3af599f...`) |
+| `CYCLE-20261225-9ZNM` | `2026-12-25T07:59:58.402Z` | `skyhook-io/radar` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15882` | Yes (`e08c913b...`) |

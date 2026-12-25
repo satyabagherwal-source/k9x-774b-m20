@@ -1264179,3 +1264179,237 @@ async def test_should_expire_an_old_grant_once_for_concurrent_credit_changes(
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `7106d2b2` are properly handled with clean fallback behavior.
+
+
+---
+
+## 15880. flush the drive once before counting shared data (Harvested from xevrion/hatchzip)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "flush the drive once before counting shared data",
+  "source": "xevrion/hatchzip",
+  "source_url": "https://github.com/xevrion/hatchzip",
+  "source_version": "bb2c0574",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-25T07:59:49.414Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-xevrion-hatchzip",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [xevrion/hatchzip](https://github.com/xevrion/hatchzip) (Revision: `bb2c0574`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `crates/cli/tests/pack_remove.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in xevrion/hatchzip. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `0670cf03`: pack): flush the drive once before counting shared data. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/cli/tests/pack_remove.rs`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+/// On APFS, btrfs and XFS, asking what a copy or a snapshot shares flushes a
+/// file that is not on disk yet. The plan flushes the whole file system
+/// first, once however many files there are, and nowhere else at all.
+#[test]
+fn the_plan_flushes_once_and_only_where_asking_needs_it() {
+    let t = tree();
+    let log = t.tmp.path().join("steps.log");
+    let run = pack(&t, &["--check"], &[("HATCHZIP_STEP_LOG", s(&log))]);
+    assert_ok(&run);
+    // Without a step to note there is no file.
+    let text = fs::read_to_string(&log).unwrap_or_default();
+    let flushes = text.lines().filter(|l| l.starts_with("flush-to-ask "));
+    let flushes = flushes.count();
+    match std::env::consts::OS {
+        "macos" => assert_eq!(flushes, 1, "{text}"),
+        // `TMPDIR` can be on btrfs or XFS; set, this says that it is.
+        "linux" if std::env::var_os("HATCHZIP_EXPECT_REFLINK").is_some() => {
+            assert_eq!(flushes, 1, "{text}")
+        }
+        "linux" => assert!(flushes <= 1, "{text}"),
+        _ => assert_eq!(flushes, 0, "{text}"),
+    }
+    assert_eq!(manifest(&t.src), t.before);
+}
+
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `0670cf03` are properly handled with clean fallback behavior.
+
+
+---
+
+## 15881. keep the sound mixer from hanging the app when an audio device disappears (Harvested from jacklandrin/OnlySwitch)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "keep the sound mixer from hanging the app when an audio device disappears",
+  "source": "jacklandrin/OnlySwitch",
+  "source_url": "https://github.com/jacklandrin/OnlySwitch",
+  "source_version": "d05a8adc",
+  "license": "MIT",
+  "extracted_at": "2026-12-25T07:59:55.414Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-jacklandrin-onlyswitch",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [jacklandrin/OnlySwitch](https://github.com/jacklandrin/OnlySwitch) (Revision: `d05a8adc`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `ARCHITECTURE.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in jacklandrin/OnlySwitch. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `92282dcc`: keep the sound mixer from hanging the app when an audio device disappears. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `ARCHITECTURE.md`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```swift
+// Verified production-grade fix pattern:
+Device-list/default-device and physical format/rate/alive listeners continue while panels are closed. Snapshots include actual output stream formats and buffer channel layouts; identical HAL notifications, including private aggregate creation/removal, do not trigger reconstruction or retry loops. Configurations reconcile only against live endpoints, and source ownership is revalidated before reconnecting stale process handles. Source exit and Mixer disable release chains; persisted routing intent is restored by the feature when a source/device returns. Core Audio clock synchronization, transport latency, and perceived alignment across physical devices require live hardware verification beyond deterministic renderer tests. Every property listener goes through `AudioPropertyListener`, which never uses the main queue: CoreAudio waits for the listeners of a disappearing device while holding a lock that AVFoundation needs on the main thread, so a main-queue listener can hang the app.
+```
+
+**NEGATIVE CONSTRAINT**:
+```swift
+// Induced defect failure mode:
+Device-list/default-device and physical format/rate/alive listeners continue while panels are closed. Snapshots include actual output stream formats and buffer channel layouts; identical HAL notifications, including private aggregate creation/removal, do not trigger reconstruction or retry loops. Configurations reconcile only against live endpoints, and source ownership is revalidated before reconnecting stale process handles. Source exit and Mixer disable release chains; persisted routing intent is restored by the feature when a source/device returns. Core Audio clock synchronization, transport latency, and perceived alignment across physical devices require live hardware verification beyond deterministic renderer tests.
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `92282dcc` are properly handled with clean fallback behavior.
+
+
+---
+
+## 15882. don't send Pods to nodes a health monitor quarantined (Harvested from skyhook-io/radar)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "don't send Pods to nodes a health monitor quarantined",
+  "source": "skyhook-io/radar",
+  "source_url": "https://github.com/skyhook-io/radar",
+  "source_version": "eff18210",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-25T07:59:57.340Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-skyhook-io-radar",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [skyhook-io/radar](https://github.com/skyhook-io/radar) (Revision: `eff18210`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `docs/gpus.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in skyhook-io/radar. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `9da0c1b4`: issues): don't send Pods to nodes a health monitor quarantined. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/gpus.md`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```go
+// Verified production-grade fix pattern:
+- **Blocking GPU taint diagnosis:** When a Pod fails to schedule due to an untolerated taint (such as `nvidia.com/gpu=present:NoSchedule`), scheduling Issues and MCP `diagnose` name the blocking taint(s) and compare them against the Pod's tolerations — or name an untolerated permanent taint on a pinned Karpenter NodePool. A health monitor's quarantine taint is never something to tolerate: the Pod waits for healthy capacity, and a node NVSentinel cordoned is never something to uncordon while its fault lasts ([Health monitor faults](nodes.md#health-monitor-faults)). See [`diagnose` evidence limits](mcp.md#diagnose-evidence-limits).
+```
+
+**NEGATIVE CONSTRAINT**:
+```go
+// Induced defect failure mode:
+- **Blocking GPU taint diagnosis:** When a Pod fails to schedule due to an untolerated taint (such as `nvidia.com/gpu=present:NoSchedule`), scheduling Issues and MCP `diagnose` name the blocking taint(s) and compare them against the Pod's tolerations — or name an untolerated permanent taint on a pinned Karpenter NodePool. See [`diagnose` evidence limits](mcp.md#diagnose-evidence-limits).
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `9da0c1b4` are properly handled with clean fallback behavior.

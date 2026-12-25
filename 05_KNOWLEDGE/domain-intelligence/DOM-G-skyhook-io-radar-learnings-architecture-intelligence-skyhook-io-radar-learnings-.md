@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-24T02:53:17.979Z",
+  "timestamp": "2026-12-25T08:00:06.671Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-skyhook-io-radar-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [skyhook-io-radar-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-24T02:53:17.979Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-25T08:00:06.671Z`  
 > **Learning ID**: `LEARN-EVO-skyhook-io-radar-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: L (Deployment & Operations Intelligence), D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), F (Design Intelligence), A (Human & Need Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), E (Creative Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 52%
+- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), F (Design Intelligence), H (Technical Construction Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), E (Creative Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 57%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from skyhook-io-radar-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/skyhook-io-radar-learnings.md`  
 > **Source**: github ([https://github.com/skyhook-io/radar](https://github.com/skyhook-io/radar))  
-> **Source Version**: `8b64fdf2`  
+> **Source Version**: `eff18210`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-24T02:53:05.944Z  
+> **Timestamp**: 2026-12-25T07:59:56.339Z  
 > **Learning ID**: `learn-github-skyhook-io-radar`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/skyhook-io-radar-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/skyhook-io/radar](https://github.com/skyhook-io/radar))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-24T02:53:05.938Z  
+> **Harvest Timestamp**: 2026-12-25T07:59:56.331Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The missing open-source Kubernetes UI with a built-in MCP server for AI agents. See what's broken, why, and what changed. Issues, Topology, event timeline, Helm, GitOps, live service traffic, and cluster audits - all in one Go binary.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: package.json, go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 4540 stars
+- **Stars / Engagement**: 4551 stars
 
 ---
 
@@ -2283,11 +2283,11 @@ func Page(members []Member, after string, limit int) (page []Member, more bool) 
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #3235** (2026-12-24): **Port forwards stay "running" after their Pod is gone, then fail and never reconnect**
+  *Symptoms*: ## Describe the bug  Colleagues keep port forwards open to MariaDB and OpenBao on one of our clusters, and they report frequent drops. That cluster is reached through the GitLab agent for Kubernetes (KAS). We have not found what drops the connection there. This issue is about what Radar does after a drop. A forward to OpenBao in my own Radar, started the day before, was in `error` with the same message as below (for port 8200).  Reproduced on kind by replacing the Pod behind a forward: - Radar keeps showing the forward as `running`, bound to the deleted Pod. - The next connection through it fails. Only then does the forward turn to `error`, with a message that blames the port. - It never reconnects, although the Service has a ready Pod again. You have to delete it and start a new one.  ## To reproduce  1. Start a forward to Service `podinfo`, port 9898. `curl localhost:<port>/healthz` returns 200. 2. Delete the Pod behind it. The Deployment starts a new one. 3. 20 s after the new Pod is Ready, `GET /api/portforwards` still shows the forward as `running`, with the old Pod's name. 4. `curl localhost:<port>/healthz` fails: `curl: (52) Empty reply from server`. 5. Now the forward is `error`: `Lost connection to pod - port 9898 may not be available`. It stays that way.  ## Expected behavior  - The status changes when the Pod is gone or the connection drops, not at the next request. Radar already watches Pods. - A forward to a Service picks a ready Pod again and reconnects, with ba
+
 - **Issue #3234** (2026-12-13): **GitOps list: the row menu (⋮) is off-screen in windows up to 1440 px wide**
   *Symptoms*: ## Describe the bug  Each row of the GitOps list has a ⋮ menu (for Flux: Reconcile, Reconcile with source, Suspend / Resume). In windows up to 1440 px wide it is off-screen. The table is at least 1040 px wide. With the sidebar and the Filters panel open, a 1280 px window leaves 816 px for it, and a 1440 px window 976 px. The ⋮ column shows only after you scroll the table sideways. On macOS, where scrollbars stay hidden until you scroll, nothing on screen shows it is there.  We thought the list had no actions, so we opened each object's page to suspend it. That page then runs into #3233.  ## To reproduce  1. Make the window 1440 px wide. 2. Open GitOps in list view, with the sidebar and the Filters panel open. 3. The rows have no ⋮. Scroll the table sideways and it appears.  ## Expected behavior  The row menu can be reached without scrolling sideways, e.g. as a sticky last column, or next to the name.  ## Additional context  <img width="2880" height="1800" alt="1-namespace-picked-list-1440" src="https://github.com/user-attachments/assets/c0fb9453-c6b0-4a7c-ad34-8fbdd4727021" />  <img width="2880" height="1800" alt="2-row-menu-after-side-scroll-1440" src="https://github.com/user-attachments/assets/54c348b4-1f06-435e-bd26-48eb9dfa83de" />  <img width="3024" height="1800" alt="2-row-menu-visible-1512" src="https://github.com/user-attachments/assets/fcb43ae0-3fc6-4505-b13f-9a5118fa0d03" />  - Radar version: v1.23.1 and main 6acffa5, same result - Measured in Chrome: the ⋮ is hidde
-
-- **Issue #3233** (2026-12-13): **GitOps: opening an object resets the namespace picker to "All namespaces"**
-  *Symptoms*: ## Describe the bug  With one namespace picked in the header, opening a Flux object from the GitOps list switches Radar to "All namespaces". The empty pick is also sent to the server (`POST /api/cluster/namespace` with `{"namespaces":[]}`). The "GitOps" breadcrumb then leads back to a list of all namespaces. Browser Back restores the pick, because the previous URL still has `?namespaces=`.  Two more links that open a GitOps object do the same: - Applications → an app → "View Flux HelmRelease" - Helm → a release → `Managed by Flux · <namespace>/<name>`  In #2778 the team said most users stay in one namespace while they move between views, so the pick stays applied. These links drop it. This is how we run into it: pick our namespace, open GitOps, open a HelmRelease to suspend it, go back - the namespace is gone.  ## To reproduce  1. Pick one namespace, e.g. `podinfo`. The URL is `/gitops?namespaces=podinfo`. 2. On the GitOps list, click a HelmRelease row. 3. The detail page opens at `/gitops/detail/helmreleases/podinfo/podinfo?apiGroup=helm.toolkit.fluxcd.io`. The picker shows "All namespaces". 4. Click the "GitOps" breadcrumb: `/gitops`, still "All namespaces".  ## Expected behavior  The pick stays when an object is opened and when you go back. Some cross-view links already keep it, e.g. Applications → a Helm source.  ## Additional context  <img width="2880" height="1800" alt="1-namespace-picked-list-1440" src="https://github.com/user-attachments/assets/19557fd6-6745-4907-9090
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2304,1148 +2304,1401 @@ func Page(members []Member, after string, limit int) (page []Member, more bool) 
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `141ddc36` (2026-12-23)
-**Commit Message**: Pod debug: choose a permission profile, and stop a debug container (#3413)
+### Incident Patch 1: `9da0c1b4` (2026-12-24)
+**Commit Message**: fix(issues): don't send Pods to nodes a health monitor quarantined (#3449)
 
-Radar's **Debug** could not trace processes or read files of an app that
-runs as a non-root user: `ls /proc/1/root` said "Permission denied" and
-`strace -p 1` said "Operation not permitted". A debug container also
-kept running after its terminal closed, with no way to end it from
-Radar. Now the dialog lets people choose what the container may do, and
-the Pod's page can stop it.
+Part 3 of 3. Base: #3445, which is based on #3441.
 
-**What changes**
+## Description
 
-- The dialog has a **Permission profile** select:
-- **Automatic** (preselected) sends the same request as before, and
-still steps down to restricted settings where Pod Security requires
-them.
-- **General** runs as root with `SYS_PTRACE`, so it can trace processes
-and read the target container's files. On a Pod with `hostPID` the
-dialog warns that this reaches the node.
-- **Restricted** runs as a non-root user with no extra permissions,
-using the target's own user when the Pod sets one. It can read and trace
-the target only when their user and group match.
-- A chosen profile is sent once and never replaced by a weaker one. If a
-cluster policy refuses it, the dialog stays open, says that nothing was
-added to the Pod 
+When a machine is faulty, health monitors such as NVSentinel keep Pods
+off it, either with a taint or by cordoning it. Radar didn't know the
+difference, so for a blocked Pod it could suggest tolerating that taint
+or uncordoning the node. Following that advice puts the Pod on a broken
+machine.
 
-**File**: `deploy/helm/radar/README.md` (modified, +1/-1)
+Radar now recognises both:
+
+| Situation | Before | After |
+|---|---|---|
+| Quarantine taint | Add a toleration for the taint, or remove it | Says
+what the taint marks and not to tolerate or remove it |
+| Node cordoned by NVSentinel | Uncordon or recover a node, or general
+advice | "Don't uncordon node X until its fault is fixed: NVSentinel
+cordoned it and may cordon it again while the fault lasts." |
+| Every candidate node is quarantined | Same advice as above | Says the
+Pod waits for healthy capacity |
+| The scheduler doesn't name the taint and the person can't list Nodes |
+Add a toleration for the blocking taint(s) | Says Radar can't tell which
+taint it is, and to ask someone who can see the nodes first |
+
+- If the node's fault has its own Issue, th
+
+**File**: `docs/gpus.md` (modified, +1/-1)
 ```diff
-@@ -1207,7 +1207,7 @@ Disabled by default for security:
- |---------|-------|-------------|
- | Secrets | `rbac.secrets: true` | View secrets in resource list without auth or Radar Cloud. Also granted by `rbac.helm` (Helm stores releases in Secrets). With auth or Radar Cloud this setting does nothing: under `rbac.secretAccess: auto` the ServiceAccount gets cluster-wide `get/list/watch` on all Secrets anyway, and every Secret read is re-checked against the requesting user's own RBAC. `rbac.secretAccess: none` or `manual` removes it. |
- | Terminal | `rbac.podExec: true` | Shell access to pods without auth. With auth or Radar Cloud on, shells run as each signed-in person and need their own `pods/exec`, not this |
--| Pod Debug | A namespaced grant to `update` core `pods/ephemeralcontainers`, in addition to terminal access and `get pods` | Add an ephemeral toolbox container and open its terminal |
-+| Pod Debug | A namespaced grant to `update` core `pods/ephemeralcontainers`, in addition to terminal access and `get pods` | Add an ephemeral toolbox container and open its terminal, as root with process tracing if Radar has sign-in, the person chooses it and no policy refuses |
- | Port Forward | `rbac.portForward: true` | Radar's own tunnels to services it reads. Radar running in a pod tunnels only to Hubble and Calico Goldmane, when a NetworkPolicy or routing blocks their Service; a Radar reading this cluster through a kubeconfig (`rbacOnly`) also tunnels to Prometheus, Caretta, Argo CD, Kubecost and Agent Substrate. People can't port-forward through Radar running in a pod |
- | Logs | `rbac.podLogs: true` | View pod logs (**enabled by default**) |
- | Helm Write | `rbac.helm: true` | Install/upgrade/rollback/uninstall Helm releases. Installs with auth and Cloud off: grants Radar's ServiceAccount create/update/patch/delete on all resource types, since Helm runs as it. Under auth or cloud-mode Helm runs as the signed-in user, so the ServiceAccount gets no write grant; instead two ClusterRoles are emitted for people, which Radar Cloud binds through `cloud.defaultRbac` (cluster-wide, or per namespace with `rbac.namespaces`): `radar-helm`, bound to owner and member, with create/update/patch/delete on CRDs, Namespaces, StorageClasses, CSIDrivers, VolumeAttachments, PriorityClasses, RuntimeClasses and PodDisruptionBudgets (deleting a CRD deletes every object of that kind); and `radar-helm-admin`, bound to owner only, with the same verbs on RBAC objects, webhook configurations, ValidatingAdmissionPolicies and their bindings, and APIServices. It has no `bind` or `escalate`, so RBAC writes can't grant what the owner lacks, but a mutating webhook can rewrite Pods as they are created, kube-system too unless the provider protects it, and validating webhook and policy writes can remove those admission controls, so treat owners as cluster administrators. Separately, without `rbac.namespaces` the default `edit` binding lets members (and owners) act as Radar's own ServiceAccount, which can impersonate any user or group |
+@@ -71,7 +71,7 @@ Beyond `/gpus` itself, Radar surfaces GPU context on the Node, Pod, Issues, and
+ 
+ - **GPU debug shell commands (Node terminal):** Opening a Node debug shell on an NVIDIA GPU node (matched either by advertised NVIDIA GPU resources — whole, shared, MIG, or vGPU — or by NVIDIA node labels such as GPU present, product, positive GPU count, or GKE NVIDIA accelerator labels, so broken-driver and DRA nodes still qualify) shows a collapsed panel of copyable commands: `nvidia-smi` and `nvidia-smi pmon -c 5` for host-installed (`chroot /host`), NVIDIA GPU Operator (`/run/nvidia/driver`), and GKE (`/home/kubernetes/bin/nvidia/bin/nvidia-smi`) driver paths, plus `dmesg | grep -i xid` for Xid errors. When `--disable-exec` is set, the panel reports that debug is unavailable; CPU and non-NVIDIA nodes show no panel.
+ - **GPU health monitor faults & per-device kubelet health:** Node conditions from NVSentinel, the EKS node monitoring agent (`AcceleratedHardwareReady=False`), AKS GPU health monitoring (`GPUMissing`, `XIDErrors`, `NVLinkStatusInactive`), and `node-problem-detector` raise `node_fault` Issues with Node page details, banners on Pods running on the faulted node, and reviewed Cordon/Drain pointers; kubelet `ResourceHealthStatus` (`allocatedResourcesStatus`) raises `device_unhealthy` Issues per Pod for both device-plugin and DRA devices. See [Health monitor faults](nodes.md#health-monitor-faults).
+-- **Blocking GPU taint diagnosis:** When a Pod fails to schedule due to an untolerated taint (such as `nvidia.com/gpu=present:NoSchedule`), scheduling Issues and MCP `diagnose` name the blocking taint(s) and compare them against the Pod's tolerations — or name an untolerated permanent taint on a pinned Karpenter NodePool. See [`diagnose` evidence limits](mcp.md#diagnose-evidence-limits).
++- **Blocking GPU taint diagnosis:** When a Pod fails to schedule due to an untolerated taint (such as `nvidia.com/gpu=present:NoSchedule`), scheduling Issues and MCP `diagnose` name the blocking taint(s) and compare them against the Pod's tolerations — or name an untolerated permanent taint on a pinned Karpenter NodePool. A health monitor's quarantine taint is never something to tolerate: the Pod waits for healthy capacity, and a node NVSentinel cordoned is never something to uncordon while its fault lasts ([Health monitor faults](nodes.md#health-monitor-faults)). See [`diagnose` evidence limits](mcp.md#diagnose-evidence-limits).
+ - **Applications Overview GPU requests:** `GET /api/applications` and `GET /api/applications/{key}` include unit-honest accelerator request summaries (`accelerators`, `acceleratorRequests`, `acceleratorPodsIncomplete`) reusing Radar's canonical `pkg/accelerators` units so GPUs, MIG slices, TPUs, and AWS Neuron devices are never blended. **Applications** detail Overview renders an accelerator summary row (hidden on CPU-only apps) with links directly to each workload's **Metrics** tab, and flags partial Pod visibility instead of fabricating zeros.
+ 
+ ## API Contract (`FeatureCapabilities.gpuWorkspace`)
 ```
 
-**File**: `deploy/helm/radar/files/impersonation-ceiling.yaml` (modified, +1/-1)
+**File**: `docs/mcp.md` (modified, +1/-1)
 ```diff
-@@ -413,7 +413,7 @@ capabilities:
-   # Terminals, MCP exec_pod and the file browser go through pods/exec:
-   # WebSocket first (get), SPDY fallback (create) (pkg/k8score/exec.go:49,
-   # pkg/remotecommand/remotecommand.go:17,21, internal/server/copy.go:81).
--  # Pod debug containers (pkg/k8score/ephemeral.go:95). CNPG sessions and
-+  # Pod debug containers (pkg/k8score/ephemeral.go:116). CNPG sessions and
-   # backend signals (internal/cnpg/sessions.go:49). Radar sends no attach
-   # requests, and port-forward stays off.
-   shell:
+@@ -859,7 +859,7 @@ Warning events in workload `diagnose` exclude events whose `involvedObject.uid`
+ 
+ When a pending Pod's selector or node affinity matches a Ready Karpenter NodePool, `diagnose` aligns `startupBlockers` and `relatedIssues` to the pool's provisioning status and adds `capacityProvisioning` (`targetPools`, per-pool `pools` failure counts and reasons containing only target pools with observed failures in the trailing 30-minute activity window — omitted when zero failures are observed or history is unavailable — with `reasons[]` carrying `{reason, count}` failure-observation counts per pool, up to 8 bounded `recentEvents` with `recentEventsTruncated` when more exist, string enum `historyUnavailable` set to `"timeline_unavailable"` or `"timeline_query_failed"` when timeline history cannot be read, and boolean `historyTruncated` when timeline history is bounded). When a pending Pod explicitly pins an existing Karpenter NodePool that is `NotReady` or requires permanent taint tolerations the Pod lacks, `diagnose` surfaces that causal diagnosis in `startupBlockers` and `relatedIssues` without attaching launch-failure history in `capacityProvisioning`. The scheduler doesn't retry a Pod right away when a node it can't use joins or when a node leaves, so when its verdict includes tainted or cordoned nodes, the pinned-pool diagnosis judges the pool against the nodes the cluster has now, not the count in the verdict: it applies only while no node carries the pool's label and no node is still registering with Karpenter without a pool label. The "0/N nodes available" in the message is the scheduler's count at its last attempt. Pinned-pool diagnoses require permission to list Karpenter `NodePools` (plus `Nodes` when live node inventory is checked to rule out cordoned or tainted target nodes); launch-history evidence additionally requires listing `NodeClaims` and cluster `Events` as applicable. Callers lacking the required reads see degraded blockers without leaking unread pool or launch-failure data.
+ 
+-When the scheduler names an untolerated taint, the blocker's `cause` compares it with the Pod's tolerations, for example "Blocking taint nvidia.com/gpu=present:NoSchedule. This Pod has no toleration for it." Older schedulers name the taint's key and value; newer ones say only "untolerated taint(s)", so the taints come from the cached nodes the Pod targets through its nodeSelector and required node affinity, leaving out node lifecycle taints. The effect comes from those nodes (`NoSchedule` or `NoExecute`; `PreferNoSchedule` never blocks) and is left out when they disagree or none is cached; a taint the scheduler names that only nodes the Pod doesn't target carry is not named. At most three taints are named. Issues carries the same text as its `cause`. When a Karpenter NodePool diagnosis applies instead (the provisioning status above, or a single NodePool the Pod pins that is NotReady or declares a taint the Pod doesn't tolerate), its cause replaces this one. A caller who can't list NodePools then gets the taints the scheduler named for the provisioning status, and no cause for a pinned NodePool. A caller who can't list Nodes gets only the taints the scheduler named, without their effect.
++When the scheduler names an untolerated taint, the blocker's `cause` compares it with the Pod's tolerations, for example "Blocking taint nvidia.com/gpu=present:NoSchedule. This Pod has no toleration for it." Older schedulers name the taint's key and value; newer ones say only "untolerated taint(s)", so the taints come from the cached nodes the Pod targets through its nodeSelector and required node affinity, leaving out node lifecycle taints. The effect comes from those nodes (`NoSchedule` or `NoExecute`; `PreferNoSchedule` never blocks) and is left out when they disagree or none is cached; a taint the scheduler names that only nodes the Pod doesn't target carry is not named. A taint a health monitor put on the node to quarantine it says so instead, and the action then never suggests tolerating or removing it (see [Health monitor faults](nodes.md#health-monitor-faults)). A target node NVSentinel cordoned is named in the `cause` too, and the action advises against uncordoning it until its fault is fixed; a caller who can't list Nodes gets neither. At most three taints are named. Issues carries the same text as its `cause`. When a Karpenter NodePool diagnosis applies instead (the provisioning status above, or a single NodePool the Pod pins that is NotReady or declares a taint the Pod doesn't tolerate), its cause replaces this one. A caller who can't list NodePools then gets the taints the scheduler named for the provisioning status, and no cause for a pinned NodePool. A caller who can't list Nodes gets only the taints the scheduler named, without their effect; when it names none, there is no `cause`, and the action says Radar can't tell which taint blocks the Pod and to ask someone who can see the nodes before adding a tolerat
 ```
 
-**File**: `docs/authentication.md` (modified, +10/-0)
+**File**: `docs/nodes.md` (modified, +19/-0)
 ```diff
-@@ -226,6 +226,16 @@ Two things still hold on a shared listener without authentication:
-    - connecting the cluster to Radar Cloud, which outlasts the request, needs an
-      explicit acknowledgement.
+@@ -35,6 +35,25 @@ Critical faults point at the reviewed `core/Node/cordon` action (omitted once th
  
-+**Pod Debug** needs `create pods/exec` and `update pods/ephemeralcontainers`.
-+The chart's default values don't give them to Radar's ServiceAccount; binding
-+them, or `rbac.helm: true`, does, and a kubeconfig identity may already have
-+them. Everyone who reaches Radar can then start a debug container, with the
-+Automatic or Restricted profile only: Radar refuses General here, since in a Pod
-+with `hostPID` it can read the node's files and trace its processes. Everyone
-+who can open a terminal in a running debug container can also stop it, whoever
-+started it. Radar refuses to start node debug here too. `--disable-exec` turns
-+all of this off. Removing a node debug Pod works in every case.
+ The GPUs Devices list offers the same reviewed Cordon, Uncordon and Drain on every GPU node row, with the safety rules above enforced both in the UI and server-side by the reviewed actions: Drain is disabled and refused while NVSentinel owns evacuation (`drain-failed` and `drain-stopped` allow manual drain), and every entry is disabled and refused on a node being removed (a pending HyperPod replacement keeps them), but Drain is not limited to NVSentinel and EKS faults or to faulted nodes. See [GPUs](gpus.md).
+ 
++A Pending Pod blocked by a quarantine taint is never advised to tolerate or remove it: the scheduling diagnosis says what the taint marks, names a node whose fault has its own Issue, and says the Pod waits for healthy capacity when every candidate node is quarantined (control-plane nodes are candidates only for a Pod that targets nothing else). Every other taint keeps the usual advice.
 +
- **Before turning sign-in off**, or disconnecting a release from Radar Cloud,
- check two Helm values. With sign-in and Radar Cloud off, everyone who reaches
- Radar acts as its ServiceAccount, and `rbac.helm: true` then gives that account
++The same goes for a node NVSentinel cordoned, which most of its default rulesets do instead of tainting, for callers who can list Nodes: the diagnosis names the node, says NVSentinel cordoned it for a fault, and advises against uncordoning it until the fault is fixed. It uses the Node page's rule for "Cordoned by NVSentinel" and also leaves out a dry run, which never cordons. A node somebody else cordoned keeps the usual advice. Beside a node either kind of quarantine holds, a cordoned or not-ready node is named, so the advice to uncordon or recover covers only that node. A caller who can't list Nodes gets the usual advice, since the scheduler says only "node(s) were unschedulable".
++
++Radar recognises a quarantine taint in two ways:
++
++- **NVSentinel's own record on the node**, for callers who can list Nodes: a taint listed in `quarantineHealthEventAppliedTaints` that the node still carries, whatever its key. The record speaks for its own node only: the same taint on another node is ordinary there, though a Pod that targets both still gets no advice to tolerate it. A dry run, a quarantine that ended and a taint that was there before the quarantine don't count.
++- **Known taints** (`NodeQuarantineTaints` in `pkg/health/node_faults.go`), for everyone when the scheduler's message names the taint. Newer schedulers say only "untolerated taint(s)", so a caller who can't list Nodes is told Radar can't tell which taint blocks the Pod, and to ask someone who can see the nodes before adding a toleration.
++
++| Applied by | Taint | Marks a node |
++| --- | --- | --- |
++| NVSentinel rulesets, with the keys its docs suggest (most default rulesets only cordon) | `nvidia.com/gpu-error`, `nvidia.com/gpu-xid-error`, `nvidia.com/gpu-nvlink-error`, `nvidia.com/syslog-xid-error` | quarantined for a GPU fault |
++| NVSentinel, by default | `nvsentinel.dgxc.nvidia.com/nvcre-cert-failed` | that failed NVIDIA's cluster readiness certification (certification workloads tolerate it on purpose) |
++| NVSentinel janitor | `nvsentinel.dgxc.nvidia.com/external-remediation` | handed over for repair |
++| SageMaker HyperPod | `sagemaker.amazonaws.com/node-health-status=Unschedulable` | held back for a detected fault or a deep health check |
++| Karpenter node repair | `karpenter.sh/rebooting` | being rebooted to repair it |
++
++The EKS node monitoring agent, AKS and node-problem-detector document no fault taint of their own. `karpenter.sh/disrupted` and AKS's `remediator.kubernetes.azure.com/unschedulable` are not listed: consolidation and scheduled VM events add them too. A Karpenter NodePool that declares one of these taints itself keeps the toleration advice while it has no node.
++
+ Wherever Radar colors conditions (the Node page, Diagnose evidence), a listed condition in its fault status reads as a fault (critical in red and counted as failing, warning in amber) and in its other boolean status as healthy (`Unknown` reads as unknown, not recovered); `packages/k8s-ui/src/utils/node-faults.ts` mirrors the table and is checked against the same file. Faults do not change the node's status chip. Capacity above allocatable is shown on the Node page as a neutral fact ("2 of 8 not allocatable").
+ 
+ Every Pod on a faulted node shows the fault in a banner on its page, read from the Node's own Issues (`/api/issues/resource/nodes/_/{node}`), so only a caller who can read the Node sees it; for anyone else that read is refused and the page shows nothing. The Pod's own Issues and every Issues list stay as they are.
 ```
 
-**File**: `docs/in-cluster.md` (modified, +12/-0)
+**File**: `internal/k8s/detect_scheduling.go` (modified, +90/-24)
 ```diff
-@@ -510,6 +510,8 @@ For a selected Pod, Radar checks named exec and ephemeral-container update permi
+@@ -29,6 +29,7 @@ import (
+ 	capacitymodel "github.com/skyhook-io/radar/internal/capacity"
+ 	pkgauth "github.com/skyhook-io/radar/pkg/auth"
+ 	"github.com/skyhook-io/radar/pkg/gkedisk"
++	"github.com/skyhook-io/radar/pkg/health"
+ 	"github.com/skyhook-io/radar/pkg/issuesapi"
+ 	"github.com/skyhook-io/radar/pkg/k8score"
+ 	"github.com/skyhook-io/radar/pkg/karpenter"
+@@ -116,6 +117,12 @@ type NodeFacts struct {
+ 	Name   string
+ 	Labels map[string]string
+ 	Taints []corev1.Taint
++	// NVSentinelTaints are the Taints NVSentinel applied to quarantine the node.
++	NVSentinelTaints []corev1.Taint
++	// Cordoned: the node is unschedulable. NVSentinelCordoned: NVSentinel did it.
++	Cordoned, NVSentinelCordoned bool
++	// Faulted: a known health monitor reports a fault, which has its own Issue.
++	Faulted bool
+ }
  
- To open a fresh shell in an existing container, open the Pod and choose **Open terminal** under **Running debug containers**. This requires Pod read and exec access. Closing the tab and opening it again uses the same container.
+ // MatchExpr is a node-affinity match expression (key, operator, values).
+@@ -416,6 +423,7 @@ func detectSchedulingProblemsInScope(ctx context.Context, cache *ResourceCache,
+ 			ownerGroup, ownerKind, ownerName := podOwnerKindName(cache, pod)
+ 			total, reasons := parseSchedulerMessage(cond.Message)
+ 			vol := volumePlacementFor(cache, pod, pods, ownerKind, ownerName, reasons)
++			nodeReasons := withNVSentinelCordonReason(pod, cond.Message, reasons, nodes)
+ 			pools := karpenterPools()
+ 			var karpenterProv *KarpenterPoolProvisioning
+ 			var karpenterPinned *KarpenterPinnedPoolDiagnosis
+@@ -426,14 +434,24 @@ func detectSchedulingProblemsInScope(ctx context.Context, cache *ResourceCache,
+ 					karpenterPinned, karpenterPinnedCheckedNodes = matchKarpenterPinnedPoolBlocker(pod, total, reasons, allNodes, pools)
+ 				}
+ 			}
+-			taintCause := taintToleranceCause(pod, reasons, nodes)
++			taintCause := taintToleranceCause(pod, nodeReasons, nodes)
+ 			podTaintCause := taintToleranceCause(pod, reasons, nil)
++			if cordonCause, pointer := nvsentinelCordonCause(pod, nodeReasons, nodes); cordonCause != "" {
++				if strings.Contains(taintCause, pointer) {
++					pointer = ""
++				}
++				taintCause = strings.TrimSpace(taintCause + " " + cordonCause + pointer)
++			}
+ 			// The scheduler diagnosis as each caller can be told it. Node labels
+ 			// and taints, and where a PersistentVolume attaches, come from
+ 			// cluster-scoped objects the Pod's own verdict doesn't name.
+ 			schedulerDiagnosis := func(nodeCause, podCause string) *issuesapi.DegradedFinding {
+ 				form := func(nodes []NodeFacts, vol *volumePlacement, cause string) *issuesapi.DegradedFinding {
+-					message, action := diagnoseParsedUnschedulable(pod, cond.Message, total, reasons, nodes, vol)
++					visibleReasons := reasons
++					if nodes != nil {
++						visibleReasons = nodeReasons
++					}
++					message, action := diagnoseParsedUnschedulable(pod, cond.Message, total, visibleReasons, nodes, nodes != nil && nodesLoaded, vol)
+ 					return &issuesapi.DegradedFinding{Message: message, Cause: cause, Action: action, KeepSubjectOnset: true}
+ 				}
+ 				unplaced := vol.withoutPersistentVolume()
+@@ -624,21 +642,28 @@ func schedulingSeverity(d time.Duration) string {
+ // confidently actionable (Other / unparseable verdict).
+ const genericUnschedulableAction = "Use the scheduler message to decide: free or add capacity, or fix the pod's nodeSelector / affinity / tolerations so it matches an available node."
  
-+The container keeps running until you choose **Stop** there, its main program exits, or the Pod is deleted. Kubernetes has no call to stop one, so Radar runs a short command inside it, with the same access as a terminal, and signals only processes it can prove belong to that container. It sends no signal to the app. A debugger that ends without detaching can crash the app, so quit it before you stop its container. Radar refuses to stop a container when it sees a debugger or tracer in it attached to the app, but it can miss one, for example in a privileged container that manages its own cgroups. When Radar can't stop a container, it says why. Usually the image has no shell, or the container was added without a target and its main program ignores the signals, as busybox `sh` does. Radar also refuses when a `privileged` or `SYS_ADMIN` container could have joined the app's namespaces and cgroup, and Radar can't tell the two apart.
++// unknownTaintAction is the advice when the scheduler names no taint and no
++// node says which one it is: it may be a health monitor's quarantine.
++const unknownTaintAction = "Radar can't tell which taint blocks this Pod. Ask someone who can see the nodes what it's for before adding a toleration: some taints mark a faulty node."
 +
- The **Debug** action launches a throwaway container (ephemeral container on a pod, or a privileged pod on a node) using `busybox:latest` by default. If the built-in restricted Pod Security Standard rejects the default pod debug container, Radar retries with a restricted-compatible Linux security context using the target/pod non-root UID, or UID `65532` by default, so custom images used in restricted namespaces must work as a non-root user. In air-gapped or private-registry clusters where the default image can't be pulled, point it at a reachable mirror:
+ // diagnoseUnschedulable parses the scheduler verdict ONCE and returns both the
+ // operator-facing message and a targeted next-step action, so the two can't be
+ // derived from different parses. Pure over its inputs.
+ func diagnoseUnschedulable(pod *corev1.Pod, schedMsg string, nodes []NodeFacts) (message, action string) {
+ 	total, reasons := parseSchedulerMessage(schedMsg)
+-	return diagnoseParsedUnschedulable(pod, schedMsg, total, reasons, nodes, nil)
++	return diagnoseParsedUnschedulable(pod, schedMsg, total, reasons, nodes, true, nil)
+ }
  
- ```yaml
-@@ -520,6 +522,16 @@ debug:
- 
- Radar doesn't attach image-pull secrets to debug containers or pods — ephemeral containers inherit the target pod's, and node debug pods rely on the `default` namespace's ServiceAccount / node registry config — so the image must be pullable without Radar supplying credentials.
- 
-+When you debug a Pod, **Permission profile** sets what the debug container may do:
-+
-+| Profile | What it sets | Use it to |
-+|---|---|---|
-+| Automatic (default) | Nothing extra. If the restricted Pod Security Standard rejects that, the Restricted settings | Open a shell next to the container and check its network |
-+| General | The root user and the `SYS_PTRACE` capability | Trace processes and read files of a container that doesn't run as root. Its files are under `/proc/<pid>/root`, where `<pid>` is one of its processes: `1`, unless the Pod sets `shareProcessNamespace` or `hostPID` |
-+| Restricted | The target's non-root user if the Pod sets one, otherwise user `65532`. No capabilities and no privilege escalation. The Pod's seccomp profile, or the runtime's default if the Pod sets none or `Unconfined` | Debug where a policy refuses the others, or in a Pod that sets `runAsNonRoot`. When its user and group match the target's, as they usually do if the Pod sets both, it can read the target's files, and trace it if the node allows `ptrace` |
-+
-+Namespaces that enforce the baseline or restricted Pod Security Standard refuse General. Radar then shows the refusal and adds nothing to the Pod: it never falls back from a profile you chose. Unlike `kubectl debug --profile=general`, General always runs as root, because an added capability has no effect for a non-root user. In a Pod with `hostPID` it reaches every process on the node and, through them, the node's files. A debug container keeps running after you close its terminal, until you stop it, and anyone who may exec into the Pod can use it. To see the target's processes, the container runtime must support targeting a container. A Radar that others can reach without sign-in refuses General, and node debug too. A profile doesn't add tools such as `strace`: choose an image that has them. Radar's log has a line for each request it acts on, with the debug container's name, profile and outcome.
-+
- ### CRD Permissions
- 
- Radar reads CRDs from many popular tools. Common CRD groups can be toggled individually:
+ // diagnoseParsedUnschedulable renders an already-parsed verdict. vol, when
+ // set, names the PersistentVolume pinning the pod ahead of the scheduler
+ // summary, and a rollout deadlock replaces the per-class action.
+-func diagnoseParsedUnschedulable(pod *corev1.Pod, schedMsg string, total int, reasons []SchedulingReason, nodes []NodeFacts, vol *volumePlacement) (message, action string) {
+-	sc := schedulingContext{defaultOrder: usesDefaultScheduler(pod)}
++func diagnoseParsedUnschedulable(pod *corev1.Pod, schedMsg string, total int, reasons []SchedulingReason, nodes []NodeFacts, nodesLoaded bool, vol *volumePlacement) (message, action string) {
++	sc := schedulingContext{defaultOrder: usesDefaultScheduler(pod), noNodes: len(nodes) == 0}
+ 	message, sc.selectorUnsatisfiable = renderUnschedulableMessage(pod, sch
 ```
 
-**File**: `internal/auth/middleware.go` (modified, +10/-0)
+**File**: `internal/k8s/detect_scheduling_cordon_test.go` (added, +200/-0)
 ```diff
-@@ -262,6 +262,10 @@ type AuditActionDetails struct {
- 	RequestedName string
- 	SelectedUID   string
- 	Node          string
-+	// DebugContainer names the ephemeral container a request asked to add or
-+	// stop, and Profile is the permission profile it asked for when adding.
-+	DebugContainer string
-+	Profile        string
- 	// File is a file a write targets; Directory and Bytes describe it.
- 	// Never the file's contents.
- 	Directory string
-@@ -296,6 +300,12 @@ func AuditLogAction(r *http.Request, details AuditActionDetails) {
- 	if details.Node != "" {
- 		line += fmt.Sprintf(" node=%q", details.Node)
- 	}
-+	if details.DebugContainer != "" {
-+		line += fmt.Sprintf(" debugContainer=%q", details.DebugContainer)
+@@ -0,0 +1,200 @@
++package k8s
++
++import (
++	"testing"
++
++	corev1 "k8s.io/api/core/v1"
++	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
++	"k8s.io/apimachinery/pkg/types"
++	"k8s.io/client-go/kubernetes/fake"
++
++	"github.com/skyhook-io/radar/pkg/karpenter"
++)
++
++func leaveCordon(node string) string {
++	return "Don't uncordon node " + node + " until its fault is fixed: NVSentinel cordoned it and may cordon it again while the fault lasts."
++}
++
++func TestDetectSchedulingProblems_NVSentinelCordons(t *testing.T) {
++	defer ResetTestState()
++	seedKarpenterNodePoolsForTest(t, testReadyGPUNodePool("gpu-ready"), testReadyEC2NodeClass("playground-al2023"))
++
++	event := map[string]string{"quarantineHealthEvent": `[{"checkName":"GpuMemWatch"}]`, "quarantineHealthEventIsCordoned": "True"}
++	with := func(k, v string) map[string]string {
++		return map[string]string{"quarantineHealthEvent": event["quarantineHealthEvent"], "quarantineHealthEventIsCordoned": "True", k: v}
 +	}
-+	if details.Profile != "" {
-+		line += fmt.Sprintf(" profile=%q", details.Profile)
++	taint := func(key, value string) corev1.Taint {
++		return corev1.Taint{Key: key, Value: value, Effect: corev1.TaintEffectNoSchedule}
 +	}
- 	if details.File != "" {
- 		line += fmt.Sprintf(" dir=%q file=%q bytes=%d", details.Directory, details.File, details.Bytes)
++	node := func(group, name string, annotations map[string]string, cordoned bool, taints ...corev1.Taint) *corev1.Node {
++		if cordoned {
++			taints = append(taints, taint(corev1.TaintNodeUnschedulable, ""))
++		}
++		return &corev1.Node{
++			ObjectMeta: metav1.ObjectMeta{Name: name, Labels: map[string]string{"group": group}, Annotations: annotations},
++			Spec:       corev1.NodeSpec{Unschedulable: cordoned, Taints: taints},
++		}
++	}
++	faulty := func(n *corev1.Node) *corev1.Node {
++		n.Status.Conditions = []corev1.NodeCondition{{Type: "GpuMemWatch", Status: corev1.ConditionTrue}}
++		return n
++	}
++	quarantine, team, notReady := taint("nvidia.com/gpu-error", "true"), taint("team", "a"), taint(corev1.TaintNodeNotReady, "")
++	pool := node("pool", "pool-1", event, true)
++	pool.Labels[karpenter.NodePoolLabelKey] = "gpu-ready"
++	cs := fake.NewClientset()
++	for _, n := range []*corev1.Node{
++		faulty(node("nvs", "nvs-1", event, true)),
++		node("nvs2", "nvs2-1", event, true), node("nvs2", "nvs2-2", event, true),
++		node("person", "person-1", nil, true),
++		node("before", "before-1", with("quarantineHealthEventCordonPreExisting", "True"), true),
++		node("dry", "dry-1", with("quarantineHealthEventDryRun", "True"), true),
++		node("mixed", "mixed-1", event, true), faulty(node("mixed", "mixed-2", nil, true)),
++		faulty(node("both", "both-1", event, true, quarantine)),
++		faulty(node("tainted", "tainted-1", event, true)), faulty(node("tainted", "tainted-2", nil, false, quarantine)),
++		faulty(node("same", "same-1", event, true, quarantine)), node("same", "same-2", nil, false, quarantine),
++		node("notready", "notready-1", event, true), node("notready", "notready-2", nil, false, notReady),
++		node("ordinary", "ordinary-1", event, true), node("ordinary", "ordinary-2", nil, false, team),
++		node("full", "full-1", event, true), node("full", "full-2", nil, false),
++		pool,
++	} {
++		if _, err := cs.CoreV1().Nodes().Create(t.Context(), n, metav1.CreateOptions{}); err != nil {
++			t.Fatal(err)
++		}
++	}
++
++	const (
++		unavailable = "Candidate nodes are unavailable (cordoned, not-ready, or reserved by a taint) — uncordon/recover a node, or tolerate the reservation taint."
++		more        = " More than one constraint blocks scheduling — the message lists them all."
++		early       = "Some nodes were rejected before the nodeSelector/affinity check. If they're the pod's target nodes, they're cordoned, not ready, or reserved by a taint — uncordon or recover one, or tolerate the reservation taint. Otherwise, no node matches the pod's nodeSelector/affinity — relax it, or label (or add) a matching node."
++		cordonOne   = "0/1 nodes are available: 1 node(s) were unschedulable."
++		noClaims    = " no new claims to deallocate, preemption: 0/3 nodes are available: 3 Preemption is not helpful for scheduling."
++		cordonTwo   = "0/2 nodes are available: 2 node(s) were unschedulable."
++		cpu         = "Candidate nodes don't have enough cpu — lower the pod's cpu request, free capacity, or add nodes."
++		gpuFault    = "Blocking taint nvidia.com/gpu-error=true:NoSchedule marks a node quarantined for a GPU fault. It isn't a valid target for a regular workload."
++		noTeam      = "Blocking taint team=a:NoSchedule. This Pod has no toleration for it."
++		tolerate    = `Add a toleration for taint "team", or remove it from the target nodes.`
++	)
++	cordoned := func(node string) string { return "Node " + node + " is cordoned by NVSentinel for a fault." }
++	pointer := func(node string) string { return " Node " + node + " has a fault Issue with the details." }
++
++	tests := []struct {
++		name, group, verdict string
++		cause, action        string
++		podCause, podAction  string
++	}{
++		{"nvsentinel", "nvs", cordonOne,
++			cordoned("nvs-1") + pointer("nvs-1"), leaveCordon("nvs-1") + " " + waitsForCapacity, "", unavailable},
++		{"nvsentinel-beside-other-nodes", "nvs", "0/9 nodes are
+```
+
+**File**: `internal/k8s/detect_scheduling_node_access_test.go` (modified, +6/-2)
+```diff
+@@ -183,8 +183,12 @@ func TestDetectSchedulingProblems_VolumePlacementRequiresListPersistentVolumes(t
+ 			{[]string{"nodes", "persistentvolumes"}, where + tt.summary, tt.nodeCause},
+ 		} {
+ 			got := told(p, caller.reads...)
+-			if got == nil || got.Message != caller.message || got.Cause != caller.cause || got.Action != p.Action {
+-				t.Errorf("%s with %v: got %+v, want message %q cause %q", tt.pod, caller.reads, got, caller.message, caller.cause)
++			wantAction := p.Action
++			if tt.pod == "tainted" && !slices.Contains(caller.reads, "nodes") {
++				wantAction = unknownTaintAction + " More than one constraint blocks scheduling — the message lists them all."
++			}
++			if got == nil || got.Message != caller.message || got.Cause != caller.cause || got.Action != wantAction {
++				t.Errorf("%s with %v: got %+v, want message %q cause %q action %q", tt.pod, caller.reads, got, caller.message, caller.cause, wantAction)
+ 			}
+ 		}
  	}
 ```
 
-**File**: `internal/auth/middleware_test.go` (modified, +14/-11)
+**File**: `internal/k8s/detect_scheduling_quarantine_test.go` (added, +361/-0)
 ```diff
-@@ -966,27 +966,30 @@ func TestAuditLogActionOptionalFieldsAreGeneric(t *testing.T) {
- 	base := `[audit] user="local-kubeconfig" groups=[] action="example" path="/api/example" kind="ConfigMap" api_group="" ns="shop" name="web" container="app" variable="TOKEN" source="test" outcome="done"`
- 	code := 0
- 	for _, tc := range []struct {
--		name          string
--		executable    string
--		argumentCount int
--		commandHash   string
--		code          *int
--		duration      time.Duration
--		dir           string
--		file          string
--		bytes         int64
--		suffix        string
-+		name           string
-+		executable     string
-+		argumentCount  int
-+		commandHash    string
-+		code           *int
-+		duration       time.Duration
-+		dir            string
-+		file           string
-+		bytes          int64
-+		profile        string
-+		debugContainer string
-+		suffix         string
- 	}{
- 		{name: "unset"},
- 		{name: "command metadata", executable: "printf", argumentCount: 1, commandHash: "digest", suffix: ` executable="printf" argumentCount=1 commandHash="digest"`},
- 		{name: "zero exit", code: &code, suffix: ` exitCode=0`},
- 		{name: "duration", duration: time.Second, suffix: ` duration=1s`},
- 		{name: "file", dir: "/data", file: "a.txt", bytes: 3, suffix: ` dir="/data" file="a.txt" bytes=3`},
-+		{name: "profile", profile: "general", debugContainer: "debug-1", suffix: ` debugContainer="debug-1" profile="general"`},
- 		{name: "all", executable: "true", commandHash: "digest", code: &code, duration: time.Second, suffix: ` executable="true" argumentCount=0 commandHash="digest" exitCode=0 duration=1s`},
- 	} {
- 		t.Run(tc.name, func(t *testing.T) {
- 			output.Reset()
--			AuditLogAction(request, AuditActionDetails{Kind: "ConfigMap", Action: "example", Namespace: "shop", Name: "web", Container: "app", Variable: "TOKEN", Source: "test", Outcome: "done", Executable: tc.executable, ArgumentCount: tc.argumentCount, CommandHash: tc.commandHash, ExitCode: tc.code, Duration: tc.duration, Directory: tc.dir, File: tc.file, Bytes: tc.bytes})
-+			AuditLogAction(request, AuditActionDetails{Kind: "ConfigMap", Action: "example", Namespace: "shop", Name: "web", Container: "app", Variable: "TOKEN", Source: "test", Outcome: "done", Executable: tc.executable, ArgumentCount: tc.argumentCount, CommandHash: tc.commandHash, ExitCode: tc.code, Duration: tc.duration, Directory: tc.dir, File: tc.file, Bytes: tc.bytes, Profile: tc.profile, DebugContainer: tc.debugContainer})
- 			_, line, found := strings.Cut(output.String(), "[audit]")
- 			if !found || "[audit]"+strings.TrimSuffix(line, "\n") != base+tc.suffix {
- 				t.Fatalf("line=%q want=%q", output.String(), base+tc.suffix)
+@@ -0,0 +1,361 @@
++package k8s
++
++import (
++	"strings"
++	"testing"
++
++	corev1 "k8s.io/api/core/v1"
++	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
++	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
++	"k8s.io/apimachinery/pkg/types"
++	"k8s.io/client-go/kubernetes/fake"
++
++	"github.com/skyhook-io/radar/pkg/karpenter"
++)
++
++const (
++	waitsForCapacity = "Every candidate node is quarantined, so the Pod waits for healthy capacity: a repaired node or a new one."
++	unknownTaint     = "Radar can't tell which taint blocks this Pod. Ask someone who can see the nodes what it's for before adding a toleration: some taints mark a faulty node."
++	unnamedTaints    = "Add a toleration for the blocking taint(s), or remove them from the target nodes."
++)
++
++func leaveTaint(key string) string {
++	return `Don't tolerate or remove quarantine taint "` + key + `" for a regular workload: it keeps Pods off a node that isn't fit to run them.`
++}
++
++func TestDetectSchedulingProblems_QuarantineTaints(t *testing.T) {
++	defer ResetTestState()
++	declared := &unstructured.Unstructured{Object: map[string]any{
++		"apiVersion": karpenter.APIVersionV1, "kind": karpenter.NodePoolKind,
++		"metadata": map[string]any{"name": "reserved", "generation": int64(1)},
++		"spec": map[string]any{"template": map[string]any{"spec": map[string]any{
++			"nodeClassRef": map[string]any{"group": "karpenter.k8s.aws", "kind": "EC2NodeClass", "name": "playground-al2023"},
++			"taints":       []any{map[string]any{"key": "nvidia.com/gpu-error", "value": "true", "effect": "NoSchedule"}},
++		}}},
++		"status": map[string]any{"conditions": []any{map[string]any{"type": "Ready", "status": "True", "observedGeneration": int64(1)}}},
++	}}
++	seedKarpenterNodePoolsForTest(t, declared, testReadyGPUNodePool("gpu-ready"), testReadyEC2NodeClass("playground-al2023"))
++
++	taint := func(key, value string) corev1.Taint {
++		return corev1.Taint{Key: key, Value: value, Effect: corev1.TaintEffectNoSchedule}
++	}
++	applied := func(taints string) map[string]string {
++		return map[string]string{"quarantineHealthEvent": `[{"checkName":"GpuMemWatch"}]`, "quarantineHealthEventAppliedTaints": taints}
++	}
++	node := func(name, group string, annotations map[string]string, taints ...corev1.Taint) *corev1.Node {
++		return &corev1.Node{
++			ObjectMeta: metav1.ObjectMeta{Name: name, Labels: map[string]string{"group": group}, Annotations: annotations},
++			Spec:       corev1.NodeSpec{Taints: taints},
++		}
++	}
++	known, gpu, custom := taint("nvidia.com/gpu-error", "true"), taint("nvidia.com/gpu", "present"), taint("acme.io/bad-node", "true")
++	const customApplied = `[{"key":"acme.io/bad-node","value":"true","effect":"NoSchedule","preExisting":false}]`
++	faulty := node("known-1", "known", nil, known)
++	faulty.Status.Conditions = []corev1.NodeCondition{{Type: "GpuMemWatch", Status: corev1.ConditionTrue}}
++	otherFault := node("shared-2", "shared", nil, custom)
++	otherFault.Status.Conditions = faulty.Status.Conditions
++	dryRun := applied(`[{"key":"acme.io/dry-run","value":"true","effect":"NoSchedule","preExisting":false}]`)
++	dryRun["quarantineHealthEventDryRun"] = "True"
++	nodes := []*corev1.Node{
++		faulty,
++		node("custom-1", "custom", applied(customApplied), custom),
++		node("site-1", "site", nil, custom),
++		node("shared-1", "shared", applied(customApplied), custom),
++		otherFault,
++		node("both-1", "both", nil, known, gpu),
++		node("two-1", "two", nil, known, taint("team", "a"), gpu),
++		node("some-1", "some", nil, known),
++		node("some-2", "some", nil, gpu),
++		node("open-1", "open", nil, known),
++		node("open-2", "open", nil),
++		node("cpu-1", "cpu", nil),
++		node("left-1", "left", applied(`[{"key":"acme.io/gone","value":"true","effect":"NoSchedule","preExisting":false}]`), gpu),
++		node("ended-1", "ended", map[string]string{"quarantineHealthEventAppliedTaints": `[{"key":"acme.io/ended","value":"true","effect":"NoSchedule"}]`}, taint("acme.io/ended", "true")),
++		node("dry-1", "dry", dryRun, taint("acme.io/dry-run", "true")),
++		node("own-1", "own", applied(`[{"key":"acme.io/own","value":"true","effect":"NoSchedule","preExisting":true}]`), taint("acme.io/own", "true")),
++		node("ordinary-1", "ordinary", nil, gpu),
++		node("pool-1", "pool", nil, known),
++	}
++	nodes[len(nodes)-1].Labels[karpenter.NodePoolLabelKey] = "gpu-ready"
++
++	const (
++		unnamed   = "0/1 nodes are available: 1 node(s) had untolerated taint(s)."
++		fault     = "Blocking taint nvidia.com/gpu-error=true:NoSchedule marks a node quarantined for a GPU fault. It isn't a valid target for a regular workload."
++		faultPod  = "Blocking taint nvidia.com/gpu-error=true marks a node quarantined for a GPU fault. It isn't a valid target for a regular workload."
++		tolerate  = `Add a toleration for taint "nvidia.com/gpu", or remove it from the target nodes.`
++		noTol     = "Blocking taint nvidia.com/gpu=present:NoSchedule. This Pod has no toleration for it."
++		selector  = "No node matches the pod's nodeSelector/affinity — relax it, or label (or ad
 ```
 
-**File**: `internal/k8s/capabilities.go` (modified, +7/-2)
+**File**: `internal/k8s/detect_scheduling_taint_karpenter_test.go` (modified, +6/-4)
 ```diff
-@@ -158,8 +158,9 @@ type Capabilities struct {
- 	// doesn't impersonate (sign-in off, or user-token mode).
- 	Impersonation *ImpersonationCapability `json:"impersonation,omitempty"`
- 	// NodeDebug is whether the node terminal can run: Radar creates its debug
--	// pod in default and execs into it. Constrained impersonation only; absent
--	// otherwise, where the node terminal follows exec.
-+	// pod in default and execs into it. Set under constrained impersonation, and
-+	// false on a shared Radar without sign-in; absent otherwise, where the node
-+	// terminal follows exec.
- 	NodeDebug *bool `json:"nodeDebug,omitempty"`
- 	// Reasons says why each false capability above is false, keyed by its
- 	// JSON name ("exec", "workloadWrites.deployments"). Constrained
-@@ -255,6 +256,10 @@ type FeatureCapabilities struct {
- 	// names.
- 	IssueCorrelation bool `json:"issueCorrelation"`
- 	PodDebugAccess   bool `json:"podDebugAccess"`
-+	// POST /api/pods/{namespace}/{name}/debug accepts {profile}; an older Radar
-+	// ignores it and starts an Automatic container.
-+	PodDebugProfiles bool `json:"podDebugProfiles"`
-+	PodDebugStop     bool `json:"podDebugStop"`    // POST /api/pods/{namespace}/{name}/debug/stop
- 	PodEnvironment   bool `json:"podEnvironment"`  // GET /api/pods/{namespace}/{name}/environment
- 	PolicyResource   bool `json:"policyResource"`  // GET /api/policy/resource/{kind}/{namespace}/{name}
- 	WorkloadHistory  bool `json:"workloadHistory"` // GET /api/workloads/{kind}/{namespace}/{name}/history
-```
-
-**File**: `internal/resourceactions/catalog.go` (modified, +3/-1)
-```diff
-@@ -95,6 +95,7 @@ const (
- 	// Pod interactive, debug, file, env, and port-forward sessions.
- 	ActionPodExec              ActionID = "core/Pod/exec"
- 	ActionPodDebug             ActionID = "core/Pod/debug"
-+	ActionPodDebugStop         ActionID = "core/Pod/debug-stop"
- 	ActionPodUploadFile        ActionID = "core/Pod/upload-file"
- 	ActionPodEditFile          ActionID = "core/Pod/edit-file"
- 	ActionPodSaveFile          ActionID = "core/Pod/save-file"
-@@ -276,9 +277,10 @@ func registerExistingCatalog(r *Registry) error {
- 		catalogEntry(FamilyNode, nodeTarget, "debug"),
- 		catalogEntry(FamilyNode, nodeTarget, "debug-cleanup"),
+@@ -142,12 +142,14 @@ func TestDetectSchedulingProblems_BlockingTaintBesidePinnedNodePool(t *testing.T
+ 			wantNodesRead: true,
+ 		},
+ 		{
+-			name: "another filter also rejects nodes and the count differs",
+-			pod:  mkPod("other-blocker", tooSmall, corev1.PodSpec{NodeSelector: map[string]string{karpenter.NodePoolLabelKey: "gpu-tainted"}}),
++			name:          "another filter also rejects nodes and the count differs",
++			pod:           mkPod("other-blocker", tooSmall, corev1.PodSpec{NodeSelector: map[string]string{karpenter.NodePoolLabelKey: "gpu-tainted"}}),
++			wantNodesRead: true,
+ 		},
+ 		{
+-			name: "NodePool is healthy and tolerated and the count differs",
+-			pod:  mkPod("healthy-pool", offPool, corev1.PodSpec{NodeSelector: map[string]string{karpenter.NodePoolLabelKey: "gpu-tainted"}, Tolerations: gpuToleration}),
++			name:          "NodePool is healthy and tolerated and the count differs",
++			pod:           mkPod("healthy-pool", offPool, corev1.PodSpec{NodeSelector: map[string]string{karpenter.NodePoolLabelKey: "gpu-tainted"}, Tolerations: gpuToleration}),
++			wantNodesRead: true,
+ 		},
+ 	}
  
--		// Pod interactive, debug, file, env, and port-forward sessions (8) + Pod eviction (1).
-+		// Pod interactive, debug, file, env, and port-forward sessions (9) + Pod eviction (1).
- 		catalogEntry(FamilyPodSession, podTarget, "exec"),
- 		catalogEntry(FamilyPodSession, podTarget, "debug"),
-+		catalogEntry(FamilyPodSession, podTarget, "debug-stop"),
- 		catalogEntry(FamilyPodSession, podTarget, "upload-file"),
- 		catalogEntry(FamilyPodSession, podTarget, "edit-file"),
- 		catalogEntry(FamilyPodSession, podTarget, "save-file"),
 ```
 
 ---
 
-### Incident Patch 2: `15af2721` (2026-12-23)
-**Commit Message**: fix(keda): show pause states the way KEDA applies them (#3420)
+### Incident Patch 2: `d08039e5` (2026-12-24)
+**Commit Message**: fix(issues,mcp): keep volume placement and node platform from callers who can't list them (#3448)
 
-Radar's pause state for KEDA ScaledObjects and ScaledJobs was often
-wrong, and its pages disagreed, because each matched only some of KEDA's
-pause annotations and values.
+Part 2 of 2. Base: #3441.
 
-On a test cluster with KEDA 2.21.1, main showed:
+## Description
 
-- a paused ScaledJob (`paused: "True"`) as a green **Active**, and as a
-healthy **Succeeded** in Applications
-- a workload held at a fixed replica count as `Ready` / `healthy` in AI
-summaries, with a link to an HPA that KEDA had deleted
-- a scale-in-only pause as plain **Paused**
-- after a resume KEDA hadn't processed: **Paused**, with advice to
-remove an annotation that was already gone
-- a red "1 failing" condition on healthy scalers, because `Paused=False`
-counted as a failure
+Two places still showed cluster details to people who aren't allowed to
+see them.
 
-## What changes
+**Where a volume can attach.** When a Pod couldn't be scheduled because
+of its storage, anyone who could see the Pod was told which
+PersistentVolume it uses and which zone or nodes that volume attaches
+to. This now needs permission to list PersistentVolumes, separately from
+listing Nodes. Without it, the scheduler's own message is shown:
 
-The list, detail pages, topology and AI summaries now share one rule
-that follows KEDA's own code. Applications uses it for ScaledJobs.
+| Before | After, without PersistentVolume access |
+|---|---|
+| PVC "data": PersistentVolume pv-data only attaches on nodes with
+zone=…; 1 node(s) volume node-affinity conflict, … | 1 node(s) volume
+node-affinity conflict, … |
 
-- **States:** Paused, Scale-in paused, Scale-out paused, Scale-in/out
-paused, plus **Pause requested** and **Resume requested** while KEDA
-hasn't confirmed the change.
-- **Notice on the detail page:** says what is paused, at how many
-replicas, and which annotations to remov
+The rollout-deadlock diagnosis and its advice stay for everyone; only
+the sentence about where the volume attaches is removed.
 
-**File**: `docs/integrations.md` (modified, +27/-1)
+**Node OS and architecture.** The MCP tool `get_runtime_versions` used
+each Node's real platform for callers who can't list Nodes. For them the
+platform is now assumed and marked as such, with no fixed-or-not
+verdict, the same as when a Node can't be read.
+
+People with both per
+
+**File**: `internal/issues/scheduling_volume_evidence_test.go` (added, +80/-0)
 ```diff
-@@ -472,7 +472,7 @@ Radar has first-class renderers for **AWS (CAPA)**, **GCP (CAPG)**, and **Azure
- - Polling interval and cooldown period
- - Trigger list with type and metadata
- - Generated HPA name
--- Pause state detection (supports all 3 annotation variants)
-+- Pause state, and whether KEDA has confirmed it (see [Pause states](#keda-pause-states))
- 
- <p align="center">
-   <img src="screenshots/integrations/keda-scaledobject-detail.png" alt="ScaledObject Detail" width="800">
-@@ -481,6 +481,7 @@ Radar has first-class renderers for **AWS (CAPA)**, **GCP (CAPG)**, and **Azure
- 
- **ScaledJob Detail View:**
- - Status conditions
-+- Pause state, and whether KEDA has confirmed it
- - Job target reference
- - Scaling strategy (default, custom, accurate, eager)
- - Success/failure limits
-@@ -499,6 +500,31 @@ Radar has first-class renderers for **AWS (CAPA)**, **GCP (CAPG)**, and **Azure
-   <br><em>ScaledObject Resource Browser — Status, target workload, trigger count, and replica range</em>
- </p>
- 
-+### KEDA pause states
+@@ -0,0 +1,80 @@
++package issues
 +
-+Radar reads KEDA's pause annotations the way KEDA does. The resource list, detail pages, topology and AI summaries all use the same rule. Applications uses it for ScaledJobs: a confirmed pause shows as Paused unless the latest Job is running, failed or can't be scheduled.
++import (
++	"strings"
++	"testing"
++	"time"
 +
-+| Annotation (`autoscaling.keda.sh/…`) | Effect |
-+|---|---|
-+| `paused` | Stops scaling and keeps the current replicas. A ScaledJob starts no new Jobs. |
-+| `paused-replicas: "N"` | Stops scaling and holds the workload at N. It pauses whatever its value, even next to `paused: "false"`. ScaledObject only. |
-+| `paused-scale-in`, `paused-scale-out` | Stop one direction only (KEDA 2.18 and later). During a scale-out pause triggers can't start Pods from 0. KEDA can still raise the workload to its minimum, but not from 0 while a trigger is active or when `idleReplicaCount` is set. ScaledObject only. |
++	appsv1 "k8s.io/api/apps/v1"
++	corev1 "k8s.io/api/core/v1"
++	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
++	"k8s.io/apimachinery/pkg/runtime"
++	"k8s.io/apimachinery/pkg/types"
++	"k8s.io/client-go/kubernetes/fake"
 +
-+A value that isn't a boolean, such as `yes` or an empty string, counts as true for `paused` and the two one-way annotations. KEDA 2.12 pauses on `paused` whatever its value, even `"false"`; Radar follows the newer rule.
++	"github.com/skyhook-io/radar/internal/k8s"
++)
 +
-+| Status | Meaning |
-+|---|---|
-+| Paused | KEDA confirmed the pause. AI summaries add a held count: `Paused at 3 replicas`, or `Paused, 3 replicas requested` while KEDA's status doesn't record that count. Some KEDA versions, including 2.18 and 2.19, can leave out a count the workload already runs. |
-+| Scale-in paused, Scale-out paused, Scale-in/out paused | KEDA confirmed a one-way pause. |
-+| Pause requested | The annotation is set, but KEDA's status doesn't confirm it yet. AI summaries add a requested count. |
-+| Resume requested | No annotation pauses scaling any more, but KEDA still reports `Paused=True`. |
-+
-+`Ready=False` shows the failure instead of the pause, and an active fallback shows as Fallback. Once KEDA reports a full pause, Radar ignores the Fallback condition, because a fallback no longer changes the replica count. The detail page explains the pause in every case.
-+
-+KEDA sets the same `Paused=True` for a full and a one-way pause, so switching between them reads as confirmed before KEDA has acted. On KEDA 2.18 and 2.19, going from a one-way pause to `paused: "true"` never takes effect, whether you add it or replace the one-way annotation: KEDA keeps scaling and its HPA stays. Remove both annotations, wait until the status is no longer paused, then set `paused: "true"` again.
-+
-+KEDA sometimes keeps `Paused=True` after a resume although it is acting on its triggers again ([kedacore/keda#6982](https://github.com/kedacore/keda/issues/6982), reported up to 2.20.1). Radar shows Resume requested there. If the ScaledObject's Last Active keeps updating, KEDA is checking its triggers; its HPA shows the current scaling.
-+
- ### Supported CRDs
- 
- | CRD | Group | Topology | Detail View | AI Summary |
++// A workload row needs every replica's reads but tells only its
++// representative's text, so a caller missing another replica's read must still
++// get all of the representative's text it can read.
++func TestGroupedSchedulingKeepsWhatTheCallerCanRead(t *testing.T) {
++	const (
++		selectorVerdict = "0/1 nodes are available: 1 node(s) didn't match Pod's node affinity/selector."
++		volumeVerdict   = "0/1 nodes are available: 1 node(s) didn't match PersistentVolume's node affinity."
++	)
++	for _, tt := range []struct {
++		name          string
++		first, second string
++		has, denied   string
++	}{
++		{"node text represents, without PersistentVolumes", selectorVerdict, volumeVerdict, "node-label", "persistentvolumes"},
++		{"volume text represents, without Nodes", volumeVerdict, selectorVerdict, "volume-zone", "nodes"},
++	} {
++		t.Run(tt.name, func(t *testing.T) {
++			defer k8s.ResetTestState()
++			objs := []runtime.Object{
++				&appsv1.StatefulSet{ObjectMeta: metav1.ObjectMeta{Name: "db", Namespace: "data", UID: "sts"}},
++				&corev1.Node{ObjectMeta: metav1.ObjectMeta{Name: "n1", Labels: map[string]string{"pool": "node-label"}}},
++				&corev1.PersistentVolume{ObjectMeta: metav1.ObjectMeta{Name: "pv-1"},
++					Spec: corev1.PersistentVolumeSpec{NodeAffinity: &corev1.VolumeNodeAffinity{Required: &corev1.NodeSelector{
++						NodeSelectorTerms: []corev1.NodeSelectorTerm{{MatchExpressions: []corev1.NodeSelectorRequirement{{Key: "zone", Operator: corev1.NodeSelectorOpIn, Values: []string{"volume-zone"}}}}},
++					}}}},
++				&corev1.PersistentVolumeClaim{ObjectMeta: metav1.ObjectMeta{Name: "data", Namespace: "data"},
++					Spec: corev1.PersistentVolumeClaimSpec{VolumeName: "pv-1"}, Status: corev1.PersistentVolumeClaimStatus{Phase: corev1.ClaimBound}},
++			}
++			now := time.Now()
++			for name, verdict := range map[string]string{"db-0": tt.first, "db-1": tt.second} {
++				objs = append(objs, &corev1.Pod{
++					ObjectMeta: metav1.ObjectMeta{Name: name, Namespace: "data", UID: types.UID(name), CreationTimestamp: metav1.NewTime(now.Add(-time.Hour)),
++						OwnerReferences: []metav1.OwnerReference{{APIVersion: "apps/v1", Kind: "StatefulSet", Name: "db", UID: "sts", Controller: new(true)}}},
++					Spec: corev1.PodSpec{NodeSelector: map[string]string{"pool": "absent"},
++						Volumes: []corev1.Volume{{Name: "data", VolumeSource: corev1.VolumeSource{PersistentVolumeClaim: &corev1.PersistentVolumeClaimVolumeSource{ClaimName: "data"}}}}},
++					Status: corev1.PodStatus{Phase: corev1.PodPending, Conditions: []corev1.PodCondition{{
++						Type: corev1.PodScheduled, Status: corev1.ConditionFalse, Reason: corev1.PodReasonUnschedulable, Message: verdict,
++						LastTransitionTime: metav1.NewTime(now.Add(-time.Hour)),
++					}}},
++				})
++			}
++			if err := k8s.InitTestResourceCache(fake.NewClientset(objs...)); err != nil {
++				t.Fatal(err)
++			}
++			var flat []Issue
++			for _, d := range k8s.DetectSchedulingProblems(k8s.GetResourceCache(), "data") {
++				flat = append(flat, fromProblem(d, now, SourceScheduling))
++			}
++			grouped := GroupIssues(flat)
++			if len(flat) != 2 || len(grouped) != 1 || !strings.Contains(grouped[0].Message, tt.has) {
++				t.Fatalf("grouped = %+v, want one row naming %q", grouped, tt.has)
++			}
++			shown, ok := ForEvidence(grouped[0], func(r EvidenceRead) bool { return r.Resource != tt.denied }, false)
++			if !ok || shown.Message != grouped[0].Message {
++				t.Errorf("without %s: message = %q (shown %v), want %q", tt.denied, shown.Message, ok, grouped[0].Message)
++			}
++			shown, ok = ForEvidence(grouped[0], func(EvidenceRead) bool { return false }, false)
++			if !ok || strings.Contains(shown.Message, tt.has) || !strings.Contains(shown.Message, "0/1 nodes available") {
++				t.Errorf("without either: message = %q (shown %v), want only the scheduler's verdict", shown.Message, ok)
++			}
++		})
++	}
++}
 ```
 
-**File**: `docs/mcp.md` (modified, +2/-0)
+**File**: `internal/k8s/detect_scheduling.go` (modified, +47/-28)
 ```diff
-@@ -1683,6 +1683,8 @@ that provisioning, binding or mounting succeeded.
- 
- A KEDA ScaledObject summary's `target` includes its API group, for example `Deployment (apps)/web`. Missing or empty target kind and API version default to `Deployment` and `apps/v1`; a `Rollout` target without an API version is reported as `Rollout (apps)/worker`.
- 
-+A paused ScaledObject or ScaledJob reports the pause in `status`: `Paused`, `Paused at 3 replicas`, `Scale-in paused`, `Scale-out paused` or `Scale-in/out paused`. `Paused, 3 replicas requested` means scaling is paused but KEDA hasn't recorded that count. `Pause requested`, `Pause requested at 5 replicas` and `Resume requested` mean KEDA hasn't confirmed the change. Its `summaryContext.health` is `neutral`. A failed check (`Ready=False`) is reported instead of any pause. An active fallback is reported as `Fallback` with `unhealthy` health, unless KEDA reports a full pause.
-+
- HPA `hpaSummary.metrics` matches current values to targets by source and selector. Targets without a current value have `status: missing`; unmatched observations have `status: status_only`. Core Namespace metric names use the HPA's namespace.
- 
- Resource context exposes routing direction through `exposedBy` (upstream
+@@ -416,8 +416,6 @@ func detectSchedulingProblemsInScope(ctx context.Context, cache *ResourceCache,
+ 			ownerGroup, ownerKind, ownerName := podOwnerKindName(cache, pod)
+ 			total, reasons := parseSchedulerMessage(cond.Message)
+ 			vol := volumePlacementFor(cache, pod, pods, ownerKind, ownerName, reasons)
+-			schedMessage, schedAction := diagnoseParsedUnschedulable(pod, cond.Message, total, reasons, nodes, vol)
+-			podMessage, podAction := diagnoseParsedUnschedulable(pod, cond.Message, total, reasons, nil, vol)
+ 			pools := karpenterPools()
+ 			var karpenterProv *KarpenterPoolProvisioning
+ 			var karpenterPinned *KarpenterPinnedPoolDiagnosis
+@@ -430,15 +428,45 @@ func detectSchedulingProblemsInScope(ctx context.Context, cache *ResourceCache,
+ 			}
+ 			taintCause := taintToleranceCause(pod, reasons, nodes)
+ 			podTaintCause := taintToleranceCause(pod, reasons, nil)
++			// The scheduler diagnosis as each caller can be told it. Node labels
++			// and taints, and where a PersistentVolume attaches, come from
++			// cluster-scoped objects the Pod's own verdict doesn't name.
++			schedulerDiagnosis := func(nodeCause, podCause string) *issuesapi.DegradedFinding {
++				form := func(nodes []NodeFacts, vol *volumePlacement, cause string) *issuesapi.DegradedFinding {
++					message, action := diagnoseParsedUnschedulable(pod, cond.Message, total, reasons, nodes, vol)
++					return &issuesapi.DegradedFinding{Message: message, Cause: cause, Action: action, KeepSubjectOnset: true}
++				}
++				unplaced := vol.withoutPersistentVolume()
++				podOnly, withNodes := form(nil, unplaced, podCause), form(nodes, unplaced, nodeCause)
++				nodeDerived := withNodes.Message != podOnly.Message || withNodes.Action != podOnly.Action || nodeCause != podCause
++				volumeDerived := vol != nil && len(vol.terms) > 0
++				told := podOnly
++				if volumeDerived {
++					withVolume := form(nil, vol, podCause)
++					withVolume.RequiredReads, withVolume.Degraded = listPersistentVolumesRead, told
++					told = withVolume
++				}
++				if nodeDerived {
++					withNodes.RequiredReads, withNodes.Degraded = listNodesRead, told
++					told = withNodes
++				}
++				if nodeDerived && volumeDerived {
++					withBoth := form(nodes, vol, nodeCause)
++					withBoth.RequiredReads, withBoth.Degraded = slices.Concat(listNodesRead, listPersistentVolumesRead), told
++					told = withBoth
++				}
++				return told
++			}
++			told := schedulerDiagnosis(taintCause, podTaintCause)
+ 			detection := Detection{
+ 				Kind:                       "Pod",
+ 				Namespace:                  pod.Namespace,
+ 				Name:                       pod.Name,
+ 				Severity:                   schedulingSeverity(dur),
+ 				Reason:                     "Unschedulable",
+-				Action:                     schedAction,
+-				Message:                    schedMessage,
+-				Cause:                      taintCause,
++				Action:                     told.Action,
++				Message:                    told.Message,
++				Cause:                      told.Cause,
+ 				Age:                        timeutil.FormatAgeShort(ageDur),
+ 				AgeSeconds:                 int64(ageDur.Seconds()),
+ 				ResourceCreatedAt:          pod.CreationTimestamp.Time,
+@@ -448,31 +476,19 @@ func detectSchedulingProblemsInScope(ctx context.Context, cache *ResourceCache,
+ 				CapacityRelevant:           podRequiresKarpenterNodePool(pod),
+ 				CapacityRelevantCorrelated: podEvaluatedAgainstKarpenterPools(pod, pools),
+ 			}
+-			// Node labels and taints are cluster-scoped: a caller who can't list
+-			// Nodes gets only what the Pod's own scheduler verdict names. Degraded
+-			// is set even without the read, so a workload row folding pods
+-			// with and without node-derived text can still be degraded.
+-			detection.Degraded = &issuesapi.DegradedFinding{
+-				Message:          podMessage,
+-				Cause:            podTaintCause,
+-				Action:           podAction,
+-				KeepSubjectOnset: true,
+-			}
+-			nodeDerivedText := schedMessage != podMessage || schedAction != podAction
+-			if nodeDerivedText || taintCause != podTaintCause {
+-				detection.RequiredReads = listNodesRead
+-			}
++			// Degraded starts at this row's own form, and is set even without
++			// reads: a workload row takes every member's reads but only its
++			// representative's forms, so a caller missing just another member's
++			// read must find all of this one there.
++			detection.RequiredReads, detection.Degraded = told.RequiredReads, told
+ 			// withoutKarpenter is the scheduler diagnosis for a caller who can't
+-			// make a Karpenter diagnosis's reads. It has Node reads of its own.
++			// make a Karpenter diagnosis's reads.
+ 			withoutKarpenter := func(cause string) *issuesapi.DegradedFinding {
+-				d := &issuesapi.DegradedFinding{Message: podMessage, Cause: cause, Action: podAction, KeepSubjectOnset: true, ClearRawMessage: true}
+-				if !nodeDerivedText {
+-					return d
+-				}
+-				return &issuesapi.DegradedFinding{
+-					Message: schedMessage, Cause: cause, Action: schedAction, KeepSubjectOnset: true,
 ```
 
-**File**: `internal/server/applications.go` (modified, +6/-6)
+**File**: `internal/k8s/detect_scheduling_integration_test.go` (modified, +5/-0)
 ```diff
-@@ -1404,6 +1404,8 @@ func addScaledJobWorkloads(ctx context.Context, cache *k8s.ResourceCache, namesp
- 		if batch == nil {
- 			batch = &appBatchSummary{}
+@@ -948,6 +948,11 @@ func TestDetectSchedulingProblems_PersistentVolumeRolloutDeadlock(t *testing.T)
+ 		if strings.Contains(p.Message, "selector") || strings.Contains(p.Action, "nodeSelector") {
+ 			t.Errorf("volume pin read as a node selector mismatch: %+v", p)
  		}
-+		pause := health.KEDAPauseOf(sj)
-+		batch.Suspended = pause.Full && pause.Reported
- 		add(sj, "ScaledJob", sj.GetNamespace(), sj.GetName(), sj.GetLabels(), sj.GetAnnotations(),
- 			scaledJobPrimaryImage(sj), batchHealth(batch, scaledJobHealth(sj)), 0, 0, nil, nil, batch)
++		const withoutVolume = `Rollout deadlock: pod db-old-x1 from the previous ReplicaSet db-old still holds ReadWriteOnce PVC "data"; ` +
++			"2 node(s) volume node-affinity conflict, 1 node(s) pod anti-affinity conflict (0/3 nodes available)"
++		if got := told(p, "nodes"); got == nil || got.Message != withoutVolume || got.Action != p.Action {
++			t.Errorf("without PersistentVolumes: %+v, want the deadlock without where the volume attaches", got)
++		}
+ 	})
+ 
+ 	// Recreate never runs old and new pods together, so the same verdict is a
+```
+
+**File**: `internal/k8s/detect_scheduling_node_access_test.go` (modified, +77/-6)
+```diff
+@@ -1,6 +1,7 @@
+ package k8s
+ 
+ import (
++	"slices"
+ 	"strings"
+ 	"testing"
+ 	"time"
+@@ -102,12 +103,9 @@ func TestDetectSchedulingProblems_NodeFactsRequireListNodes(t *testing.T) {
+ 			if got := p.KarpenterPoolProvisioning != nil || p.KarpenterPinnedPool != nil; got != tt.karpenter {
+ 				t.Fatalf("Karpenter diagnosis = %v, want %v", got, tt.karpenter)
+ 			}
+-			message, reads, denied := p.Message, p.RequiredReads, p.Degraded
+-			if tt.karpenter {
+-				message, reads, denied = p.Degraded.Message, p.Degraded.RequiredReads, p.Degraded.Degraded
+-			}
+-			if !strings.Contains(message, tt.withNodes) || !requiresNodes(reads) {
+-				t.Errorf("with Nodes: message = %q reads = %+v, want %q behind list nodes", message, reads, tt.withNodes)
++			withNodes, denied := told(p, "nodes"), told(p)
++			if withNodes == nil || !strings.Contains(withNodes.Message, tt.withNodes) || !requiresNodes(withNodes.RequiredReads) {
++				t.Errorf("with Nodes: %+v, want message %q behind list nodes", withNodes, tt.withNodes)
+ 			}
+ 			if denied == nil {
+ 				t.Fatal("no form for a caller who can't list Nodes")
+@@ -119,6 +117,79 @@ func TestDetectSchedulingProblems_NodeFactsRequireListNodes(t *testing.T) {
  	}
-@@ -1714,8 +1716,11 @@ func scaledJobPrimaryImage(sj *unstructured.Unstructured) string {
  }
  
- func scaledJobHealth(sj *unstructured.Unstructured) packages.Health {
-+	if v, ok := health.KEDAScalerVerdict(sj); ok {
-+		return levelToPackagesHealth(v.Level)
++// told is the form of d a caller who can list only the given cluster-scoped
++// resources gets.
++func told(d Detection, resources ...string) *issuesapi.DegradedFinding {
++	form := &issuesapi.DegradedFinding{Message: d.Message, Cause: d.Cause, Action: d.Action, RequiredReads: d.RequiredReads, Degraded: d.Degraded}
++	for form != nil && slices.ContainsFunc(form.RequiredReads, func(r issuesapi.EvidenceRead) bool { return !slices.Contains(resources, r.Resource) }) {
++		form = form.Degraded
 +	}
- 	conditions, _, _ := unstructured.NestedSlice(sj.Object, "status", "conditions")
--	var activeCond, readyCond, pausedCond map[string]any
-+	var activeCond, readyCond map[string]any
- 	for _, raw := range conditions {
- 		condition, ok := raw.(map[string]any)
- 		if !ok {
-@@ -1724,15 +1729,10 @@ func scaledJobHealth(sj *unstructured.Unstructured) packages.Health {
- 		switch condition["type"] {
- 		case "Active":
- 			activeCond = condition
--		case "Paused":
--			pausedCond = condition
- 		case "Ready":
- 			readyCond = condition
- 		}
- 	}
--	if pausedCond != nil && pausedCond["status"] == "True" {
--		return packages.HealthNeutral
--	}
- 	if readyCond != nil {
- 		switch readyCond["status"] {
- 		case "False":
++	return form
++}
++
++func TestDetectSchedulingProblems_VolumePlacementRequiresListPersistentVolumes(t *testing.T) {
++	defer ResetTestState()
++	pv := &corev1.PersistentVolume{
++		ObjectMeta: metav1.ObjectMeta{Name: "pv-1"},
++		Spec: corev1.PersistentVolumeSpec{NodeAffinity: &corev1.VolumeNodeAffinity{Required: &corev1.NodeSelector{
++			NodeSelectorTerms: []corev1.NodeSelectorTerm{{MatchExpressions: []corev1.NodeSelectorRequirement{{Key: "zone", Operator: corev1.NodeSelectorOpIn, Values: []string{"a"}}}}},
++		}}},
++	}
++	pvc := &corev1.PersistentVolumeClaim{
++		ObjectMeta: metav1.ObjectMeta{Name: "data", Namespace: "db"},
++		Spec:       corev1.PersistentVolumeClaimSpec{VolumeName: "pv-1"},
++		Status:     corev1.PersistentVolumeClaimStatus{Phase: corev1.ClaimBound},
++	}
++	node := &corev1.Node{ObjectMeta: metav1.ObjectMeta{Name: "n1"}, Spec: corev1.NodeSpec{Taints: []corev1.Taint{{Key: "dedicated", Value: "gpu", Effect: corev1.TaintEffectNoSchedule}}}}
++	pod := func(name, verdict string) *corev1.Pod {
++		return &corev1.Pod{
++			ObjectMeta: metav1.ObjectMeta{Name: name, Namespace: "db", UID: types.UID(name)},
++			Spec: corev1.PodSpec{Volumes: []corev1.Volume{{Name: "data", VolumeSource: corev1.VolumeSource{
++				PersistentVolumeClaim: &corev1.PersistentVolumeClaimVolumeSource{ClaimName: "data"}}}}},
++			Status: corev1.PodStatus{Phase: corev1.PodPending, Conditions: []corev1.PodCondition{{
++				Type: corev1.PodScheduled, Status: corev1.ConditionFalse, Reason: corev1.PodReasonUnschedulable, Message: verdict,
++			}}},
++		}
++	}
++	if err := InitTestResourceCache(fake.NewClientset(node, pv, pvc,
++		pod("volume", "0/2 nodes are available: 2 node(s) didn't match PersistentVolume's node affinity."),
++		pod("tainted", "0/2 nodes are available: 1 node(s) had untolerated taint(s), 1 node(s) didn't match PersistentVolume's node affinity."),
++	)); err != nil {
++		t.Fatal(err)
++	}
++	problems := DetectSchedulingProblems(GetResourceCache(), "db")
++
++	const (
++		where      = `PVC "data": PersistentVolume pv-1 only attaches on nodes with zone=a; `
++		taintCause = "Blocking taint dedicated=gpu:NoSchedule. This Pod has no toleration for it."
++	)
++	for _, tt := range []struct {
++		pod, summary, nodeCause string
++	}{
++		{"volume", "2 node(s) volume node-affinity conflict (0/2 nodes available)", ""},
++		{"tainted", "1 node(s) untolerated taint, 1 node(s) volume node-affinity conflict (0/2 nodes available)", taintCause},
++	} {
++		p, ok := detectionFor(problems, tt.pod)
++		if !ok {
++			t.Fatalf("no detection for %s", tt.pod)
++		}
++		for _, caller := range []struct {
++			reads          []string
++			message, cause string
++		}{
++			{nil, tt.summary, ""},
++			{[]string{"nodes"}, tt.summary, tt.nodeCause},
++			{[]string{"persistentvolumes"}, where + tt.summary, ""},
++			{[]string{"nodes", "persistentvolumes"}, where + tt.summary, tt.nodeCause},
++		} {
++			got := told(p, caller.reads...)
++			if got == nil || got.Message != caller.message || got.Cause != caller.cause || got.Action != p.Action {
++				t.Errorf("%s with %v: got %+v, want message %q cause %q", tt.pod, caller.reads, got, caller.message, caller.cause)
++			}
++		}
++	}
++}
++
+ func TestDetectPostBindProblems_NodeMachineTypeRequiresListNodes(t *testing.T) {
+ 	defer ResetTestState()
+ 	now := time.Now()
 ```
 
-**File**: `internal/server/applications_scaledjob_test.go` (added, +65/-0)
+**File**: `internal/k8s/detect_scheduling_taint_karpenter_test.go` (modified, +2/-2)
 ```diff
-@@ -0,0 +1,65 @@
+@@ -180,8 +180,8 @@ func TestDetectSchedulingProblems_BlockingTaintBesidePinnedNodePool(t *testing.T
+ 			if tt.wantAction != "" && p.Action != tt.wantAction {
+ 				t.Errorf("Action\n got  %q\n want %q", p.Action, tt.wantAction)
+ 			}
+-			if p.Degraded == nil || p.Degraded.Cause != tt.wantDegCause {
+-				t.Errorf("Degraded = %+v, want cause %q", p.Degraded, tt.wantDegCause)
++			if denied := told(p); p.Degraded == nil || denied == nil || denied.Cause != tt.wantDegCause {
++				t.Errorf("denied form = %+v, want cause %q", denied, tt.wantDegCause)
+ 			}
+ 			nodesRead := false
+ 			for _, r := range p.RequiredReads {
+```
+
+**File**: `internal/k8s/detect_scheduling_taint_test.go` (modified, +1/-1)
+```diff
+@@ -206,7 +206,7 @@ func TestDetectSchedulingProblems_BlockingTaintCause(t *testing.T) {
+ 			if p.Cause != want {
+ 				t.Errorf("Cause = %q, want %q", p.Cause, want)
+ 			}
+-			if len(p.RequiredReads) != 1 || p.RequiredReads[0].Resource != "nodes" || p.Degraded == nil || p.Degraded.Cause != "" {
++			if len(p.RequiredReads) != 1 || p.RequiredReads[0].Resource != "nodes" || told(p) == nil || told(p).Cause != "" {
+ 				t.Errorf("RequiredReads = %+v, Degraded = %+v: a caller without node access must not see the Node's taint", p.RequiredReads, p.Degraded)
+ 			}
+ 			return
+```
+
+**File**: `internal/k8s/detect_scheduling_volume.go` (modified, +12/-0)
+```diff
+@@ -238,6 +238,18 @@ func (vp *volumePlacement) lead() string {
+ 	return msg
+ }
+ 
++// withoutPersistentVolume keeps what the claim and the namespace's workloads
++// show: the rollout deadlock, without where the volume attaches. Nil when the
++// PersistentVolume was the only evidence.
++func (vp *volumePlacement) withoutPersistentVolume() *volumePlacement {
++	if vp == nil || vp.holderPod == "" {
++		return nil
++	}
++	claimOnly := *vp
++	claimOnly.pv, claimOnly.terms = "", nil
++	return &claimOnly
++}
++
+ func (vp *volumePlacement) deadlockAction() string {
+ 	return fmt.Sprintf("Deployment %s uses RollingUpdate, so the old pod keeps the volume until this pod is Ready, and this pod can't be placed where the volume attaches. "+
+ 		"Set strategy: Recreate (the usual fix for a single-replica %s workload), or scale ReplicaSet %s to 0. "+
+```
+
+**File**: `internal/mcp/scheduling_volume_access_test.go` (added, +70/-0)
+```diff
+@@ -0,0 +1,70 @@
++package mcp
++
++import (
++	"encoding/json"
++	"fmt"
++	"strings"
++	"testing"
++
++	"github.com/modelcontextprotocol/go-sdk/mcp"
++	corev1 "k8s.io/api/core/v1"
++	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
++	"k8s.io/client-go/kubernetes/fake"
++
++	"github.com/skyhook-io/radar/internal/k8s"
++	pkgauth "github.com/skyhook-io/radar/pkg/auth"
++)
++
++func TestDiagnoseNamesVolumePlacementOnlyToPersistentVolumeReaders(t *testing.T) {
++	const verdict = "0/2 nodes are available: 1 node(s) didn't match Pod's node affinity/selector, 1 node(s) didn't match PersistentVolume's node affinity."
++	if err := k8s.InitTestResourceCache(fake.NewClientset(
++		&corev1.Namespace{ObjectMeta: metav1.ObjectMeta{Name: "db"}},
++		&corev1.Node{ObjectMeta: metav1.ObjectMeta{Name: "n1", Labels: map[string]string{"pool": "node-label"}}},
++		&corev1.PersistentVolume{ObjectMeta: metav1.ObjectMeta{Name: "pv-1"},
++			Spec: corev1.PersistentVolumeSpec{NodeAffinity: &corev1.VolumeNodeAffinity{Required: &corev1.NodeSelector{
++				NodeSelectorTerms: []corev1.NodeSelectorTerm{{MatchExpressions: []corev1.NodeSelectorRequirement{{Key: "zone", Operator: corev1.NodeSelectorOpIn, Values: []string{"volume-zone"}}}}},
++			}}}},
++		&corev1.PersistentVolumeClaim{ObjectMeta: metav1.ObjectMeta{Name: "data", Namespace: "db"},
++			Spec: corev1.PersistentVolumeClaimSpec{VolumeName: "pv-1"}, Status: corev1.PersistentVolumeClaimStatus{Phase: corev1.ClaimBound}},
++		&corev1.Pod{ObjectMeta: metav1.ObjectMeta{Name: "pinned", Namespace: "db", UID: "pinned"},
++			Spec: corev1.PodSpec{SchedulerName: "volcano", NodeSelector: map[string]string{"pool": "absent"},
++				Volumes: []corev1.Volume{{Name: "data", VolumeSource: corev1.VolumeSource{PersistentVolumeClaim: &corev1.PersistentVolumeClaimVolumeSource{ClaimName: "data"}}}}},
++			Status: corev1.PodStatus{Phase: corev1.PodPending, Conditions: []corev1.PodCondition{{
++				Type: corev1.PodScheduled, Status: corev1.ConditionFalse, Reason: corev1.PodReasonUnschedulable, Message: verdict,
++			}}}},
++	)); err != nil {
++		t.Fatal(err)
++	}
++	k8s.PublishTestConnectionStatus(k8s.ConnectionStatus{State: k8s.StateConnected, Context: "fake-test"})
++	t.Cleanup(k8s.ResetTestState)
++	t.Cleanup(invalidateTestPermCache)
++
++	for _, nodes := range []bool{false, true} {
++		for _, volumes := range []bool{false, true} {
++			username := fmt.Sprintf("nodes-%v-volumes-%v", nodes, volumes)
++			t.Run(username, func(t *testing.T) {
++				perms := &pkgauth.UserPermissions{AllowedNamespaces: []string{"db"}}
++				perms.SetCanI("list", "", "nodes", "", nodes)
++				perms.SetCanI("list", "", "persistentvolumes", "", volumes)
++				seedTestPermCache(username, nil, perms)
++				ctx := pkgauth.ContextWithUser(t.Context(), &pkgauth.User{Username: username})
++				res, _, err := handleDiagnose(ctx, &mcp.CallToolRequest{}, testDiagnoseInput("pod", "db", "pinned"))
++				if err != nil {
++					t.Fatal(err)
++				}
++				var out diagnoseResponse
++				if err := json.Unmarshal([]byte(res.Content[0].(*mcp.TextContent).Text), &out); err != nil {
++					t.Fatal(err)
++				}
++				if len(out.StartupBlockers) != 1 || len(out.RelatedIssues) != 1 {
++					t.Fatalf("blockers=%+v related=%+v, want one of each", out.StartupBlockers, out.RelatedIssues)
++				}
++				for surface, message := range map[string]string{"startupBlockers": out.StartupBlockers[0].Message, "relatedIssues": out.RelatedIssues[0].Message} {
++					if !strings.Contains(message, "0/2 nodes available") || strings.Contains(message, "node-label") != nodes || strings.Contains(message, "volume-zone") != volumes {
++						t.Errorf("%s: %q", surface, message)
++					}
++				}
++			})
++		}
++	}
++}
+```
+
+---
+
+### Incident Patch 3: `531df632` (2026-12-24)
+**Commit Message**: fix(portforward): detect gone pods, reconnect service forwards, and report cause (#3246)
+
+## Description
+
+Port-forward sessions in `internal/server/portforward.go` previously ran
+a single `client-go` `ForwardPorts()` attempt with `errOut` discarded to
+`io.Discard`. When the backing Pod was deleted or replaced,
+`ForwardPorts()` stayed idle until the next client connection failed,
+leaving the session reported as `running`, then rewrote `lost
+connection` into `"Lost connection to pod - port <N> may not be
+available"` and never reconnected.
+
+This change fixes all three issues:
+
+- **Immediate Pod lifecycle detection:** Each tunnel attempt subscribes
+to Radar's typed informer observer
+(`k8s.ResourceCache.SubscribeObservedChanges`) for its bound
+`(namespace, podName)`. When the Pod is deleted, enters termination
+(`DeletionTimestamp != nil`), or exits (`Failed`/`Succeeded`), the
+current attempt is torn down immediately instead of waiting for the next
+client request. Pod-direct forwards transition straight to `error` with
+the Pod cause; Service-backed forwards transition to `reconnecting`.
+- **Automatic Service reconnection with exponential backoff:** Once a
+Service-backed forward (`Service
+
+**File**: `go.mod` (modified, +1/-1)
+```diff
+@@ -20,6 +20,7 @@ require (
+ 	github.com/evanphx/json-patch v5.9.11+incompatible
+ 	github.com/go-chi/chi/v5 v5.5.0
+ 	github.com/go-chi/cors v1.2.2
++	github.com/go-logr/logr v1.4.4
+ 	github.com/godbus/dbus/v5 v5.2.4
+ 	github.com/gofrs/flock v0.13.2
+ 	github.com/google/cel-go v0.31.0
+@@ -117,7 +118,6 @@ require (
+ 	github.com/go-errors/errors v1.5.1 // indirect
+ 	github.com/go-gorp/gorp/v3 v3.1.0 // indirect
+ 	github.com/go-jose/go-jose/v4 v4.1.6 // indirect
+-	github.com/go-logr/logr v1.4.4 // indirect
+ 	github.com/go-ole/go-ole v1.3.0 // indirect
+ 	github.com/go-openapi/jsonpointer v1.0.2 // indirect
+ 	github.com/go-openapi/jsonreference v1.0.2 // indirect
+```
+
+**File**: `internal/server/portforward.go` (modified, +627/-84)
+```diff
+@@ -16,12 +16,17 @@ import (
+ 	"time"
+ 
+ 	"github.com/go-chi/chi/v5"
++	"github.com/go-logr/logr"
+ 	corev1 "k8s.io/api/core/v1"
++	apierrors "k8s.io/apimachinery/pkg/api/errors"
+ 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
+ 	"k8s.io/apimachinery/pkg/labels"
++	"k8s.io/apimachinery/pkg/types"
+ 	"k8s.io/apimachinery/pkg/util/intstr"
++	"k8s.io/apimachinery/pkg/util/wait"
+ 	"k8s.io/client-go/kubernetes/scheme"
+ 	"k8s.io/client-go/tools/portforward"
++	"k8s.io/klog/v2"
+ 
+ 	"k8s.io/client-go/kubernetes"
+ 	"k8s.io/client-go/rest"
+@@ -44,21 +49,56 @@ type PortForwardSession struct {
+ 	ServicePort   int       `json:"servicePort,omitempty"` // Original service port the user picked, when service-resolved (PodPort holds the resolved container port)
+ 	Scheme        string    `json:"scheme,omitempty"`      // "https", "http", "tcp" (known not HTTP), or "" if unknown
+ 	StartedAt     time.Time `json:"startedAt"`
+-	Status        string    `json:"status"` // "running", "stopped", "error"
++	Status        string    `json:"status"` // "starting", "running", "reconnecting", "stopped", "error"
+ 	Error         string    `json:"error,omitempty"`
+ 
+ 	admissionID string
+ 	cancel      context.CancelFunc
+ 	stopCh      chan struct{}
+ 	restConfig  *rest.Config         // impersonated or shared config
+ 	k8sClient   kubernetes.Interface // impersonated or shared client
++	conn        *k8s.Connection      // the admitted connection, whose cache reports Pod changes
++	podUID      types.UID            // the forwarded Pod's incarnation; a same-name replacement is another Pod
+ }
+ 
++const (
++	defaultPortForwardBackoffInitial = 1 * time.Second
++	defaultPortForwardBackoffMax     = 30 * time.Second
++	portForwardErrBufLimit           = 4096
++	// An API server that is starting up answers forbidden until its
++	// authorizer is ready, so a denial ends a reconnecting forward only once
++	// it repeats.
++	portForwardMaxDenials = 3
++	// A refused connection ends a Service forward once the Pod is ready and its
++	// containers have run this long. Before that the app may still be starting,
++	// and a container without a readiness probe is ready from its first moment.
++	portForwardAppStartGrace = 60 * time.Second
++	// A container that just crashed still reads ready and long-running until the
++	// kubelet reports it, so a refusal is judged only after this wait.
++	defaultPortForwardRefusalWait = 5 * time.Second
++	// The cluster client has no request timeout, so a reconnect lookup through
++	// a proxy that never answers would otherwise stall the forward for good.
++	portForwardLookupTimeout = 15 * time.Second
++	// Neither port-forward upgrade path bounds the wait for the upgrade
++	// response, so an attempt that isn't ready by then is abandoned.
++	defaultPortForwardReadyTimeout = 30 * time.Second
++)
++
++var errPortForwardReadyTimeout = errors.New("timed out waiting for the port-forward connection")
++
++type portForwardRunner func(ctx context.Context, session PortForwardSession, stopCh <-chan struct{}, readyCh chan struct{}, errOut io.Writer) error
++
+ // PortForwardManager manages active port forward sessions
+ type PortForwardManager struct {
+-	sessions map[string]*PortForwardSession
+-	mu       sync.RWMutex
+-	nextID   int
++	sessions            map[string]*PortForwardSession
++	mu                  sync.RWMutex
++	nextID              int
++	runForward          portForwardRunner
++	subscribePodChanges func(k8s.ResourceObserver) func()
++	backoffInitial      time.Duration
++	backoffMax          time.Duration
++	refusalWait         time.Duration
++	readyTimeout        time.Duration
+ }
+ 
+ func newPortForwardManager() *PortForwardManager {
+@@ -79,7 +119,7 @@ func (m *PortForwardManager) countForAdmission(admissionID string) int {
+ 	defer m.mu.RUnlock()
+ 	count := 0
+ 	for _, session := range m.sessions {
+-		if session.admissionID == admissionID && (session.Status == "starting" || session.Status == "running") {
++		if session.admissionID == admissionID && (session.Status == "starting" || session.Status == "running" || session.Status == "reconnecting") {
+ 			count++
+ 		}
+ 	}
+@@ -103,15 +143,15 @@ func (m *PortForwardManager) listForAdmission(admissionID string) []*PortForward
+ }
+ 
+ // holdsLocalPort reports whether a live forward owns the local port,
+-// including one still starting that has not bound it yet.
++// including one that is starting or reconnecting and has not bound it yet.
+ func (m *PortForwardManager) holdsLocalPort(port int) bool {
+ 	if m == nil {
+ 		return false
+ 	}
+ 	m.mu.RLock()
+ 	defer m.mu.RUnlock()
+ 	for _, session := range m.sessions {
+-		if session.LocalPort == port && (session.Status == "starting" || session.Status == "running") {
++		if session.LocalPort == port && (session.Status == "starting" || session.Status == "running" || session.Status == "reconnecting") {
+ 			return true
+ 		}
+ 	}
+@@ -229,7 +269,10 @@ func (m *PortForwardManager) finishStart(sessionID string) (*PortForwardSession,
+ 		return nil, errors.New(session.Error)
+ 	}
+ 
+-	session.Status = "running"
++	
+```
+
+**File**: `internal/server/portforward_local_port_test.go` (modified, +11/-5)
+```diff
+@@ -84,26 +84,32 @@ func TestFindLocalPortFallsBackWhenAnotherLocalAddressHoldsThePort(t *testing.T)
+ 	}
+ }
+ 
+-func TestAutoLocalPortSkipsAPortAStartingForwardHolds(t *testing.T) {
++func TestAutoLocalPortSkipsAPortAnUnboundForwardHolds(t *testing.T) {
++	// Neither has the port bound: one still sets up its Kubernetes connection,
++	// the other has closed its listener and binds the same port again.
++	for _, status := range []string{"starting", "reconnecting"} {
++		t.Run(status, func(t *testing.T) { testAutoLocalPortSkipsAHeldPort(t, status) })
++	}
++}
++
++func testAutoLocalPortSkipsAHeldPort(t *testing.T, status string) {
+ 	reserved, err := net.Listen("tcp", "127.0.0.1:0")
+ 	if err != nil {
+ 		t.Fatalf("reserve a free port: %v", err)
+ 	}
+ 	port := reserved.Addr().(*net.TCPAddr).Port
+ 	_ = reserved.Close()
+ 
+-	// The first forward has chosen port but not bound it yet: its Kubernetes
+-	// connection is still being set up.
+ 	m := &PortForwardManager{sessions: map[string]*PortForwardSession{
+-		"pf-1": {ID: "pf-1", LocalPort: port, Status: "starting"},
++		"pf-1": {ID: "pf-1", LocalPort: port, Status: status},
+ 	}}
+ 
+ 	got, err := m.autoLocalPort(port, "127.0.0.1")
+ 	if err != nil {
+ 		t.Fatalf("autoLocalPort(%d): %v", port, err)
+ 	}
+ 	if got == port {
+-		t.Fatalf("autoLocalPort(%d) returned the port a starting forward holds", port)
++		t.Fatalf("autoLocalPort(%d) returned the port a %s forward holds", port, status)
+ 	}
+ 
+ 	m.sessions["pf-1"].Status = "stopped"
+```
+
+**File**: `internal/server/portforward_reconnect_test.go` (added, +1467/-0)
+```diff
+@@ -0,0 +1,1467 @@
 +package server
 +
 +import (
 +	"context"
-+	"testing"
-+	"time"
-+
-+	"github.com/skyhook-io/radar/internal/k8s"
-+	"github.com/skyhook-io/radar/pkg/health"
-+	"github.com/skyhook-io/radar/pkg/packages"
-+	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
-+	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
-+	"k8s.io/apimachinery/pkg/runtime"
-+	"k8s.io/apimachinery/pkg/runtime/schema"
-+	dynamicfake "k8s.io/client-go/dynamic/fake"
-+	"k8s.io/client-go/kubernetes/fake"
-+)
-+
-+func TestApplicationsPausedScaledJob(t *testing.T) {
-+	scaledJob := func(name, ready, paused string) *unstructured.Unstructured {
-+		return &unstructured.Unstructured{Object: map[string]any{
-+			"apiVersion": "keda.sh/v1alpha1", "kind": "ScaledJob",
-+			"metadata": map[string]any{"namespace": "shop", "name": name, "annotations": map[string]any{health.KEDAPausedAnnotation: "True"}},
-+			"status": map[string]any{"conditions": []any{
-+				map[string]any{"type": "Ready", "status": ready},
-+				map[string]any{"type": "Active", "status": "True"},
-+				map[string]any{"type": "Paused", "status": paused},
-+			}},
-+		}}
-+	}
-+	useTestResourceCache(t, fake.NewClientset())
-+	gvr := schema.GroupVersionResource{Group: "keda.sh", Version: "v1alpha1", Resource: "scaledjobs"}
-+	dyn := dynamicfake.NewSimpleDynamicClientWithCustomListKinds(runtime.NewScheme(), map[schema.GroupVersionResource]string{gvr: "ScaledJobList"},
-+		scaledJob("paused", "True", "True"), scaledJob("requested", "True", "False"), scaledJob("failed", "False", "True"))
-+	if err := k8s.InitTestDynamicResourceCache(dyn, []k8s.APIResource{{Group: gvr.Group, Version: gvr.Version, Name: gvr.Resource, Kind: "ScaledJob", Namespaced: true, IsCRD: true, Verbs: []string{"get", "list", "watch"}}}); err != nil {
-+		t.Fatal(err)
-+	}
-+	t.Cleanup(k8s.ResetTestDynamicState)
-+	dc := k8s.GetDynamicResourceCache()
-+	if err := dc.EnsureWatching(gvr); err != nil || !dc.WaitForSync(gvr, 2*time.Second) {
-+		t.Fatalf("cache not ready: %v", err)
-+	}
-+
-+	type state struct {
-+		health    packages.Health
-+		suspended bool
-+	}
-+	got := map[string]state{}
-+	add := func(_ any, _, _, name string, _, _ map[string]string, _ string, h packages.Health, _, _ int, _ *metav1.LabelSelector, _ *health.WorkloadRolloutActivity, batch *appBatchSummary) {
-+		got[name] = state{h, batch.Suspended}
-+	}
-+	lastRunSucceeded := map[string]*appBatchSummary{"shop/paused": {LatestRunPhase: "Succeeded"}}
-+	addScaledJobWorkloads(context.Background(), k8s.GetResourceCache(), []string{"shop"}, add, lastRunSucceeded)
-+
-+	want := map[string]state{
-+		"paused":    {packages.HealthNeutral, true},
-+		"requested": {packages.HealthNeutral, false},
-+		"failed":    {packages.HealthUnhealthy, false},
-+	}
-+	for name, w := range want {
-+		if got[name] != w {
-+			t.Errorf("%s = %+v, want %+v", name, got[name], w)
-+		}
-+	}
-+}
-```
-
-**File**: `packages/k8s-ui/src/components/applications/ApplicationDetail.test.tsx` (modified, +19/-0)
-```diff
-@@ -821,6 +821,25 @@ describe("ApplicationDetail shell", () => {
-     expect(html).not.toContain("canary/checkout-api");
-   });
- 
-+  it("ranks a paused batch workload above its last success but below a blocked or failed run", () => {
-+    const row = (kind: string, name: string, latestRunPhase: string) => ({
-+      kind, name, namespace: "prod", workload_class: "job" as const, health: "neutral", ready: 0, desired: 0, restarts: 0,
-+      batch: { suspended: true, retainedRuns: 1, latestRunPhase },
-+    });
-+    const html = renderDetail({ app: { key: "batch", name: "batch", health: "neutral", workload_class: "job", workloads: [
-+      row("ScaledJob", "paused-worker", "Succeeded"),
-+      row("CronJob", "suspended-cron", "Succeeded"),
-+      row("ScaledJob", "blocked-worker", "Scheduling blocked"),
-+      row("CronJob", "failed-cron", "Failed"),
-+    ] } });
-+    const matrix = html.split("<tbody>")[1].split("<tr").slice(1);
-+    const status = (name: string) => matrix.find((tr) => tr.includes(name))?.match(/Paused|Suspended|Scheduling blocked|Failed|Succeeded/)?.[0];
-+    expect(status("paused-worker")).toBe("Paused");
-+    expect(status("suspended-cron")).toBe("Suspended");
-+    expect(status("blocked-worker")).toBe("Scheduling blocked");
-+    expect(status("failed-cron")).toBe("Failed");
-+  });
-+
-   it("shows batch activity and injected operational issues on the application overview", () => {
-     const batchApp: AppRow = {
-       key: "app:prod:batch",
-```
-
-**File**: `packages/k8s-ui/src/components/applications/ApplicationDetail.tsx` (modified, +4/-1)
-```diff
-@@ -2543,9 +2543,12 @@ function workloadRuntimeStatus(workload: AppWorkload): {
-     return { label: "Running", health: "neutral" };
-   if (batch.latestRunPhase === "Failed" || batch.latestRunPhase === "Error")
-     return { label: "Failed", health: "unhealthy" };
-+  if (batch.latestRunPhase === "Scheduling blocked")
-+    return { label: "Scheduling blocked", health: "degraded" };
-+  if (batch.suspended)
-+    return { label: workload.kind === "ScaledJob" ? "Paused" : "Suspended", health: "neutral" };
-   if (batch.latestRunPhase === "Succeeded")
-     return { label: "Succeeded", health: "healthy" };
--  if (batch.suspended) return { label: "Suspended", health: "neutral" };
-   return { label: "Idle", health: "neutral" };
- }
- 
-```
-
-**File**: `packages/k8s-ui/src/components/applications/ApplicationsView.tsx` (modified, +1/-20)
-```diff
-@@ -796,24 +796,5 @@ export function ApplicationsView({ entries: allEntries, variant, onSelect, title
- }
- 
- function firstBatchSignal(rows: AppRow[]) {
--  let best = null as ReturnType<typeof batchSignalForApp>
--  const rank = (tone: string | undefined) => {
--    switch (tone) {
--      case 'rose':
--        return 5
--      case 'amber':
--        return 4
--      case 'sky':
--        return 3
--      case 'emerald':
--        return 2
--      default:
--        return 0
--    }
--  }
--  for (const row of rows) {
--    const signal = batchSignalForApp(row)
--    if (signal && rank(signal.tone) > rank(best?.tone)) best = signal
--  }
--  return best
-+  return batchSignalForApp({ workloads: rows.flatMap((row) => row.workloads ?? []) })
- }
-```
-
-**File**: `packages/k8s-ui/src/components/resources/ResourcesView.tsx` (modified, +2/-2)
-```diff
-@@ -1122,7 +1122,7 @@ const KNOWN_COLUMNS: Record<string, Column[]> = {
-   scaledobjects: [
-     { key: 'name', label: 'Name' },
-     { key: 'namespace', label: 'Namespace', width: 'w-36' },
--    { key: 'status', label: 'Status', width: 'w-24' },
-+    { key: 'status', label: 'Status', width: 'w-36' },
-     { key: 'target', label: 'Target', width: 'w-48', tooltip: 'Scale target workload' },
-     { key: 'replicas', label: 'Replicas', width: 'w-28', tooltip: 'Min-Max replica range' },
-     { key: 'triggerTypes', label: 'Trigger Types', width: 'w-40' },
-@@ -1559,7 +1559,7 @@ const KNOWN_COLUMNS: Record<string, Column[]> = {
-   scaledjobs: [
-     { key: 'name', label: 'Name' },
-     { key: 'namespace', label: 'Namespace', width: 'w-36' },
--    { key: 'status', label: 'Status', width: 'w-24' },
-+    { key: 'status', label: 'Status', width: 'w-36' },
-     { key: 'target', label: 'Job Target', width: 'w-48' },
-     { key: 'strategy', label: 'Strategy', width: 'w-28', tooltip: 'Controls how queue length and running or pending Jobs determine how many new Jobs KEDA creates' },
-     { key: 'triggerTypes', label: 'Trigger Types', width: 'w-40' },
-```
-
----
-
-### Incident Patch 3: `1bc035e0` (2026-12-23)
-**Commit Message**: fix(desktop): offer only updates that have files for this install (#3416)
-
-## What was wrong
-
-Radar Desktop compared version numbers only. v1.24.2 is GitHub's latest
-release but has no desktop files, so every desktop user on an older
-version is offered it, clicks **Update Now** and gets an error. v1.20.3
-did the same for macOS only. It also happens for a while after every
-release, because the desktop files are published after the command-line
-ones.
-
-## What changes
-
-A desktop install is offered a release only when that release has the
-files this install needs:
-
-| Install | Needs |
-|---|---|
-| macOS, Windows, Linux tarball | its archive and
-`checksums-desktop.txt`, which is uploaded last |
-| the same, in a folder Radar can't write to | its archive |
-| AppImage | the `.AppImage` |
-| `.deb` / `.rpm` | both packages, because Radar can't tell which one it
-came from |
-
-When the newest release lacks them, Radar offers the newest earlier
-release that has them, if that is newer than what is running. Otherwise
-it offers nothing, and **Help > Check for Updates** says "No desktop
-update yet". Files still being uploaded don't count.
-
-| Radar | Before | After |
-|---|---|---|
-| 1.24.0 | <img
-src=
-
-**File**: `docs/configuration.md` (modified, +6/-4)
-```diff
-@@ -1697,13 +1697,16 @@ output) for plain text. URLs, tokens, and suggested commands remain unstyled.
- ### What Radar sends
- 
- Until you connect a cluster to Cloud, Radar makes these outbound requests,
--all to Skyhook, none containing your resources, logs or events:
-+none containing your resources, logs or events. They go to Skyhook unless noted:
- 
- - **Update check** — to `releases.skyhook.io`, with the Radar version, OS/arch,
-   install method, whether it is running locally or in-cluster, and the
-   installation timestamp when Radar can determine it. Radar caches the release
-   result for one hour. Development builds skip the browser relay and use
-   release-only lookups when fetching release metadata.
-+  When that host can't be reached, or the newest release has no file for your
-+  Radar Desktop install, Radar reads the releases from `api.github.com`.
-+  **Update Now** in Radar Desktop downloads from GitHub.
- - **[Anonymous usage stats](usage-stats.md)**: once a day, strictly opt-in.
- - **Cloud dialog copy** — only when you *open* the Cloud dialog, to fetch the
-   current terms shown in it. It names which kind of setup footer the dialog
-@@ -1739,9 +1742,8 @@ Disable automatic version checks with `--no-version-check`,
- including Desktop launched from Finder or the Dock. These controls stop both
- automatic release lookups and the in-cluster browser relay. Desktop's Help >
- Check for Updates remains available and makes one fresh lookup when clicked,
--including when automatic checks are disabled. It reports an available update,
--an up-to-date installation or a lookup failure, and leaves the automatic-check
--setting unchanged. `DO_NOT_TRACK` does not
-+including when automatic checks are disabled. It reports what it found and
-+leaves the automatic-check setting unchanged. `DO_NOT_TRACK` does not
- change version checks; [usage stats](usage-stats.md) are controlled separately.
- 
- For Helm deployments, use the chart's existing environment-variable support:
-```
-
-**File**: `internal/updater/updater.go` (modified, +5/-16)
-```diff
-@@ -5,7 +5,6 @@ import (
- 	"fmt"
- 	"log"
- 	"path/filepath"
--	"runtime"
- 	"strings"
- 	"sync"
- 
-@@ -76,6 +75,7 @@ func (u *Updater) StartDownload(parentCtx context.Context) error {
- 
- 	u.state = StateDownloading
- 	u.progress = 0
-+	u.version = ""
- 	u.err = nil
- 	u.assetPath = ""
- 
-@@ -97,26 +97,15 @@ func (u *Updater) doDownload(ctx context.Context) {
- 		u.mu.Unlock()
- 	}()
- 
--	// Fetch latest release
--	log.Printf("[updater] Fetching latest release...")
--	release, err := version.FetchRelease(ctx)
-+	log.Printf("[updater] Looking for the newest desktop release...")
-+	release, asset, err := version.FetchDesktopUpdate(ctx)
- 	if err != nil {
--		u.setError(fmt.Errorf("fetch release: %w", err))
-+		u.setError(err)
- 		return
- 	}
--
--	targetVersion := strings.TrimPrefix(release.TagName, "v")
- 	u.mu.Lock()
--	u.version = targetVersion
-+	u.version = strings.TrimPrefix(release.TagName, "v")
- 	u.mu.Unlock()
--
--	// Find matching desktop asset
--	asset := version.FindDesktopAsset(release, runtime.GOOS, runtime.GOARCH)
--	if asset == nil {
--		u.setError(fmt.Errorf("no desktop build found for %s/%s in release %s",
--			runtime.GOOS, runtime.GOARCH, release.TagName))
--		return
--	}
- 	log.Printf("[updater] Found asset: %s (%d bytes)", asset.Name, asset.Size)
- 
- 	// Download to updates dir
-```
-
-**File**: `internal/version/desktop_release_test.go` (added, +217/-0)
-```diff
-@@ -0,0 +1,217 @@
-+package version
-+
-+import (
-+	"context"
-+	"encoding/json"
++	"errors"
++	"fmt"
++	"io"
++	"net"
 +	"net/http"
 +	"net/http/httptest"
 +	"strings"
++	"sync"
++	"sync/atomic"
 +	"testing"
 +	"time"
++
++	corev1 "k8s.io/api/core/v1"
++	apierrors "k8s.io/apimachinery/pkg/api/errors"
++	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
++	"k8s.io/apimachinery/pkg/runtime"
++	"k8s.io/apimachinery/pkg/runtime/schema"
++	"k8s.io/apimachinery/pkg/util/httpstream"
++	"k8s.io/apimachinery/pkg/util/httpstream/spdy"
++	"k8s.io/apimachinery/pkg/util/intstr"
++	"k8s.io/client-go/kubernetes"
++	"k8s.io/client-go/kubernetes/fake"
++	"k8s.io/client-go/rest"
++	k8stesting "k8s.io/client-go/testing"
++
++	"github.com/skyhook-io/radar/internal/k8s"
++	"github.com/skyhook-io/radar/internal/portforward/forwardtest"
 +)
 +
-+var desktopFiles = []string{
-+	"radar-desktop_TAG_darwin_universal.zip",
-+	"radar-desktop_TAG_linux_amd64.AppImage",
-+	"radar-desktop_TAG_linux_amd64.deb",
-+	"radar-desktop_TAG_linux_amd64.rpm",
-+	"radar-desktop_TAG_linux_amd64.tar.gz",
-+	"radar-desktop_TAG_windows_amd64.zip",
++type testPodHub struct {
++	mu          sync.Mutex
++	subscribers map[int]k8s.ResourceObserver
++	nextID      int
 +}
 +
-+func cliRelease(tag string) *githubRelease {
-+	r := releaseWithAssets(tag, "checksums.txt", "radar_"+tag+"_darwin_arm64.tar.gz", "radar_"+tag+"_linux_amd64.tar.gz", "radar_"+tag+"_windows_amd64.zip")
-+	r.HTMLURL = "https://example.test/" + tag
-+	return r
++func newTestPodHub() *testPodHub {
++	return &testPodHub{subscribers: make(map[int]k8s.ResourceObserver)}
 +}
 +
-+// fullRelease has every desktop file except those whose name contains one of
-+// the without strings.
-+func fullRelease(tag string, without ...string) *githubRelease {
-+	r := cliRelease(tag)
-+next:
-+	for _, f := range append([]string{desktopChecksums}, desktopFiles...) {
-+		for _, w := range without {
-+			if strings.Contains(f, w) {
-+				continue next
-+			}
-+		}
-+		r.Assets = append(r.Assets, githubAsset{Name: strings.ReplaceAll(f, "TAG", tag), State: "uploaded"})
++func (h *testPodHub) subscribe(fn k8s.ResourceObserver) func() {
++	h.mu.Lock()
++	id := h.nextID
++	h.nextID++
++	h.subscribers[id] = fn
++	h.mu.Unlock()
++	return func() {
++		h.mu.Lock()
++		delete(h.subscribers, id)
++		h.mu.Unlock()
 +	}
-+	return r
 +}
 +
-+type fakeGitHub struct {
-+	latest     *githubRelease
-+	list       []*githubRelease
-+	listStatus int
-+	listCalls  int
++func (h *testPodHub) emit(change k8s.ResourceChange, obj any) {
++	h.emitUpdate(change, obj, nil)
 +}
 +
-+func (f *fakeGitHub) start(t *testing.T, current, goos, goarch, manual string) {
++func (h *testPodHub) emitUpdate(change k8s.ResourceChange, obj, oldObj any) {
++	h.mu.Lock()
++	subs := make([]k8s.ResourceObserver, 0, len(h.subscribers))
++	for _, fn := range h.subscribers {
++		subs = append(subs, fn)
++	}
++	h.mu.Unlock()
++	for _, fn := range subs {
++		fn(nil, change, obj, oldObj)
++	}
++}
++
++func (h *testPodHub) subscriberCount() int {
++	h.mu.Lock()
++	defer h.mu.Unlock()
++	return len(h.subscribers)
++}
++
++func pfReadyPod(ns, name string, labels map[string]string) *corev1.Pod {
++	return &corev1.Pod{
++		ObjectMeta: metav1.ObjectMeta{Namespace: ns, Name: name, Labels: labels},
++		Status: corev1.PodStatus{
++			Phase: corev1.PodRunning,
++			Conditions: []corev1.PodCondition{
++				{Type: corev1.PodReady, Status: corev1.ConditionTrue},
++			},
++		},
++	}
++}
++
++func podinfoService(ns, name string, port int32) *corev1.Service {
++	return &corev1.Service{
++		ObjectMeta: metav1.ObjectMeta{Namespace: ns, Name: name},
++		Spec: corev1.ServiceSpec{
++			Selector: map[string]string{"app": name},
++			Ports: []corev1.ServicePort{
++				{Name: "http", Port: port, TargetPort: intstr.FromInt32(port)},
++			},
++		},
++	}
++}
++
++func waitForSessionState(t *testing.T, m *PortForwardManager, id string, pred func(*PortForwardSession) bool) *PortForwardSession {
 +	t.Helper()
-+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-+		if r.URL.Path != "/list" {
-+			_ = json.NewEncoder(w).Encode(f.latest)
-+			return
++	deadline := time.Now().Add(3 * time.Second)
++	for {
++		m.mu.RLock()
++		s, ok := m.sessions[id]
++		var snap PortForwardSession
++		if ok {
++			snap = *s
 +		}
-+		f.listCalls++
-+		if f.listStatus != 0 {
-+			w.Header().Set("X-RateLimit-Remaining", "0")
-+			w.WriteHeader(f.listStatus)
-+			return
++		m.mu.RUnlock()
++		if ok && pred(&snap) {
++			return &snap
 +		}
-+		_ = json.NewEncoder(w).Encode(f.list)
-+	}))
-+	t.Setenv("RADAR_DISABLE_VERSION_CHECK", "")
-+	prevReleases, prevGitHub, prevList, prevCurrent, prevPlatform, prevDesktop := releasesURL, githubURL, githubListURL, Current, desktopPlatform, isDesktop
-+	releasesURL, githubURL, githubListURL = srv.URL+"/latest", srv.URL+"/latest", srv.URL+"/list"
-+	desktopPlatform.os, desktopPlatform.arch = goos, goarch
-+	SetCurrent(current)
-+	SetDesktop(true)
-+	SetManualUpdate(manual)
-+	resetUpdateCache()
-+	t.Cleanup(func() {
-+		srv.Close()
-+		releasesURL, githubURL, githubListURL, desktopPlatform = prevReleases, prevGitHub, prevList, prevPlatform
-+		SetCurrent(prevCurrent)
-+		SetDesktop(prevDesktop)
-+		SetManualUpdate("")
-+		resetUpdateCache()
-+	})
++		if time.Now().After(deadline) {
++			t.Fatalf("timed out waiting for session %s; last state: status=%q pod=%q error=%q", id, snap.Status, snap.PodName, snap.Error)
++		}
++		time.Sleep(5 * time.Millisecond)
++	}
 +}
 +
-+func TestDesktopIsOfferedOnlyAReleaseItCanInstall(t *testing.T) {
-+	uploading := fullRelease("v1.24.2")
-+	for i := range uploading.Assets {
-+		if strings.HasSuffix(uploading.Assets[i].Name, "_darwin_universal.zip") {
-+			uploading.Assets[i].State = "starter"
-+		}
++func TestPortForwardPodDeletedMarksPodForwardErrorImmediately(t *testing.T) {
++	t.Cleanup(k8s.SnapshotTestConnection())
++	admission := admitTestConnection(t, "cluster-a")
++	hub := newTestPodHub()
++	tunnelStopped := make(chan struct{})
++
++	m := newPortForwardManager()
++	m.subscribePodChanges = hub.subscribe
++	m.runForward = func(_ context.Context, _ PortForwardSession, stopCh <-chan struct{}, readyCh chan struct{}, _ io.Writer) error {
++		close(readyCh)
++		<-stopCh
++		close(tunnelStopped)
++		return nil
 +	}
-+	prerelease := fullRelease("v1.24.2-rc.1")
-+	prerelease.Prerelease = true
-+	draft := fullRelease("v1.24.2")
-+	draft.Draft = true
-+	older := []*githubRelease{fullRelease("v1.24.0"), fullRelease("v1.24.1"), fullRelease("v1.23.1")}
 +
-+	for _, tc := range []struct {
-+		name         string
-+		current      string
-+		goos, goarch string
-+		manual       string
-+		latest       *githubRelease
-+		list         []*githubRelease
-+		want         string
-+		offered      bool
-+		listCalls    int
-+	}{
-+		{name: "complete release needs no second request", current: "1.24.1", goos: "darwin", goarch: "arm64", latest: fullRelease("v1.24.2"), want: "1.24.2", offered: true},
-+		{name: "already on the newest", current: "1.24.2", goos: "darwin", goarch: "arm64", latest: cliRelease("v1.24.2"), want: "1.24.2"},
-+		{name: "CLI files only, an earlier release is newer", current: "1.24.0", goos: "darwin", goarch: "arm64", latest: cliRelease("v1.24.2"), list: older, want: "1.24.1", offered: true, listCalls: 1},
-+		{name: "CLI files only, nothing newer to install", current: "1.24.1", goos: "windows", goarch: "amd64", latest: cliRelease("v1.24.2"), list: older, want: "1.24.1", listCalls: 1},
-+		{name: "one platform missing: that platform waits", current: "1.24.1", goos: "darwin", goarch: "arm64", latest: fullRelease("v1.24.2", "darwin"), list: older, want: "1.24.1", listCalls: 1},
-+		{name: "one platform missing: the others update", current: "1.24.1", goos: "linux", goarch: "amd64", latest: fullRelease("v1.24.2", "darwin"), want: "1.24.2", offered: true},
-+		{name: "checksums not uploaded yet", current: "1.24.1", goos: "linux", goarch: "amd64", latest: fullRelease("v1.24.2", desktopChecksums), list: older, want: "1.24.1", listCalls: 1},
-+		{name: "file still uploading", current: "1.24.1", goos: "darwin", goarch: "arm64", latest: uploading, list: older, want: "1.24.1", listCalls: 1},
-+		{name: "AppImage missing", current: "1.24.0", goos: "linux", goarch: "amd64", manual: "appimage", latest: fullRelease("v1.24.2", "AppImage"), list: older, want: "1.24.1", offered: true, listCalls: 1},
-+		{name: "AppImage needs only its own file", current: "1.24.1", goos: "linux", goarch: "amd64", manual: "appimage", latest: fullRelease("v1.24.2", "tar.gz", desktopChecksums), 
-```
-
-**File**: `internal/version/download.go` (modified, +147/-74)
-```diff
-@@ -6,6 +6,7 @@ import (
- 	"crypto/sha256"
- 	"encoding/hex"
- 	"encoding/json"
-+	"errors"
- 	"fmt"
- 	"io"
- 	"log"
-@@ -15,83 +16,178 @@ import (
- 	"runtime"
- 	"strings"
- 	"time"
-+
-+	"github.com/Masterminds/semver/v3"
- )
- 
- // githubAsset represents a single file attached to a GitHub release.
- type githubAsset struct {
- 	Name               string `json:"name"`
- 	BrowserDownloadURL string `json:"browser_download_url"`
- 	Size               int64  `json:"size"`
-+	State              string `json:"state"`
- }
- 
--// githubReleaseWithAssets extends the release with asset information.
--type githubReleaseWithAssets struct {
--	TagName string        `json:"tag_name"`
--	HTMLURL string        `json:"html_url"`
--	Body    string        `json:"body"`
--	Assets  []githubAsset `json:"assets"`
--}
-+// uploaded is false for a file still being uploaded or left by a failed upload.
-+func (a *githubAsset) uploaded() bool { return a.State == "uploaded" }
- 
--// FetchRelease fetches the latest release from GitHub including assets.
--func FetchRelease(ctx context.Context) (*githubReleaseWithAssets, error) {
--	client := &http.Client{Timeout: 15 * time.Second}
--	req, err := http.NewRequestWithContext(ctx, "GET",
--		"https://api.github.com/repos/skyhook-io/radar/releases/latest", nil)
--	if err != nil {
--		return nil, fmt.Errorf("create request: %w", err)
-+// desktopChecksums is the checksums file of the desktop release assets.
-+const desktopChecksums = "checksums-desktop.txt"
-+
-+// desktopPlatform is the platform whose desktop files are looked for.
-+var desktopPlatform = struct{ os, arch string }{runtime.GOOS, runtime.GOARCH}
-+
-+// FetchDesktopUpdate finds the release the in-app updater should install, by
-+// the same rule the update check uses to offer one, and its file for this
-+// platform.
-+func FetchDesktopUpdate(ctx context.Context) (*githubRelease, *githubAsset, error) {
-+	if IsDevelopmentBuild() {
-+		return nil, nil, fmt.Errorf("a development build (%s) does not update itself", Current)
- 	}
--	req.Header.Set("User-Agent", fmt.Sprintf("radar/%s", Current))
-+	ctx, cancel := context.WithTimeout(ctx, 15*time.Second)
++	ctx, cancel := context.WithCancel(context.Background())
 +	defer cancel()
- 
--	resp, err := client.Do(req)
-+	var latest githubRelease
-+	if err := getGitHubJSON(ctx, githubURL, &latest); err != nil {
-+		return nil, nil, err
++	session := &PortForwardSession{
++		Namespace:     "default",
++		PodName:       "web-1",
++		PodPort:       8080,
++		LocalPort:     58080,
++		ListenAddress: "127.0.0.1",
++		Status:        "starting",
++		cancel:        cancel,
++		stopCh:        make(chan struct{}),
++		k8sClient:     fake.NewSimpleClientset(),
 +	}
-+	release, err := newestDesktopRelease(ctx, &latest)
- 	if err != nil {
--		return nil, fmt.Errorf("fetch release: %w", err)
-+		return nil, nil, err
- 	}
--	defer resp.Body.Close()
-+	if release != nil {
-+		newer, err := isNewerVersion(release.TagName, Current)
-+		if err != nil {
-+			return nil, nil, err
-+		}
-+		if asset := FindDesktopAsset(release, desktopPlatform.os, desktopPlatform.arch); newer && asset != nil {
-+			return release, asset, nil
-+		}
-+	}
-+	return nil, nil, errors.New("no newer Radar is available for this computer yet")
-+}
- 
--	if resp.StatusCode != http.StatusOK {
--		return nil, fmt.Errorf("GitHub API returned %d", resp.StatusCode)
-+// newestDesktopRelease returns latest when this desktop install can update to
-+// it, or when it isn't newer than the running version anyway. Otherwise it
-+// returns the newest earlier stable release this install can use, or nil when
-+// there is none.
-+//
-+// A release is published with its CLI files first and its desktop files minutes
-+// later, or never when a desktop build fails. Nothing above latest is
-+// considered. To withdraw a release for good, delete it or mark it a
-+// prerelease: one only passed over by moving GitHub's "Latest" mark back can be
-+// picked again here once a later release is Latest.
-+func newestDesktopRelease(ctx context.Context, latest *githubRelease) (*githubRelease, error) {
-+	newer, err := isNewerVersion(latest.TagName, Current)
-+	if err != nil {
-+		return nil, fmt.Errorf("version comparison failed: %w", err)
-+	}
-+	if !newer || hasDesktopBuild(latest) {
-+		return latest, nil
-+	}
-+	limit, err := semver.NewVersion(latest.TagName)
-+	if err != nil {
-+		return nil, fmt.Errorf("parse latest version %q: %w", latest.TagName, err)
- 	}
- 
--	var release githubReleaseWithAssets
--	if err := json.NewDecoder(resp.Body).Decode(&release); err != nil {
--		return nil, fmt.Errorf("decode release: %w", err)
-+	var releases []githubRelease
-+	if err := getGitHubJSON(ctx, githubListURL, &releases); err != nil {
-+		return nil, err
-+	}
-+	var best *githubRelease
-+	var bestVersion *semver.Version
-+	for i := range releases {
-+		r := &releases[i]
-+		if r.Draft || r.Prerelease || !IsReleaseVersion(r.TagName) || !hasDesktopBuild(r) {
-+			continue
-+		}
-+		v, err := semver.NewVersion(r.TagName)
-+		if err != nil || v.GreaterThan(limit) || (best != nil && !v.GreaterThan(bestVersion)) {
-+			continue
-+		}
-+		best, bestVersion = r, v
- 	}
--	return &release, nil
-+	found := "no recent release has one"
-+	if best != nil {
-+		found = "using " + best.TagName
-+	}
-+	log.Printf("[version] %s has no desktop build for %s/%s; %s", latest.TagName, desktopPlatform.os, desktopPlatform.arch, found)
-+	return best, nil
- }
- 
--// FindDesktopAsset finds 
-```
-
-**File**: `internal/version/download_test.go` (modified, +3/-3)
-```diff
-@@ -31,10 +31,10 @@ func TestChecksumForMissingAsset(t *testing.T) {
- }
- 
- // releaseWithAssets lists assets the way GitHub returns them: alphabetically.
--func releaseWithAssets(tag string, names ...string) *githubReleaseWithAssets {
--	r := &githubReleaseWithAssets{TagName: tag}
-+func releaseWithAssets(tag string, names ...string) *githubRelease {
-+	r := &githubRelease{TagName: tag}
- 	for _, n := range names {
--		r.Assets = append(r.Assets, githubAsset{Name: n})
-+		r.Assets = append(r.Assets, githubAsset{Name: n, State: "uploaded"})
- 	}
- 	return r
- }
-```
-
-**File**: `internal/version/version.go` (modified, +32/-7)
-```diff
-@@ -24,6 +24,8 @@ import (
- var (
- 	releasesURL = "https://releases.skyhook.io/radar/latest"
- 	githubURL   = "https://api.github.com/repos/skyhook-io/radar/releases/latest"
-+	// Ten is far more than the releases in a row that could lack a desktop build.
-+	githubListURL = "https://api.github.com/repos/skyhook-io/radar/releases?per_page=10"
- 
- 	// Current is the current version of Radar, set at build time
- 	Current = "dev"
-@@ -75,16 +77,23 @@ type UpdateInfo struct {
- 	// manager) or "download" (Radar can't write to its folder). Empty: the
- 	// in-app updater works.
- 	ManualUpdate string `json:"manualUpdate,omitempty"`
--	Error        string `json:"error,omitempty"`
-+	// PendingVersion is a newer release that has no file for this desktop
-+	// install yet. LatestVersion is then the newest one it can use, or empty
-+	// when there is none or Error says it couldn't be looked up.
-+	PendingVersion string `json:"pendingVersion,omitempty"`
-+	Error          string `json:"error,omitempty"`
- 	// Added by WithProductHuntLaunch, not by the lookup.
- 	ProductHuntLaunch *launchday.Launch `json:"productHuntLaunch,omitempty"`
- }
- 
- // githubRelease represents a GitHub release response
- type githubRelease struct {
--	TagName string `json:"tag_name"`
--	HTMLURL string `json:"html_url"`
--	Body    string `json:"body"`
-+	TagName    string        `json:"tag_name"`
-+	HTMLURL    string        `json:"html_url"`
-+	Body       string        `json:"body"`
-+	Draft      bool          `json:"draft"`
-+	Prerelease bool          `json:"prerelease"`
-+	Assets     []githubAsset `json:"assets"`
- 	// Added by releases.skyhook.io; absent from GitHub's own response.
- 	ProductHuntLaunch *launchday.Launch `json:"productHuntLaunch,omitempty"`
- }
-@@ -403,9 +412,25 @@ func fetchLatestRelease(ctx context.Context, options checkOptions) *UpdateInfo {
- 		}
- 	}
- 
--	result.LatestVersion = strings.TrimPrefix(release.TagName, "v")
--	result.ReleaseURL = release.HTMLURL
--	result.ReleaseNotes = truncateNotes(release.Body, 500)
-+	latest := &release
-+	if method == InstallDesktop && !IsDevelopmentBuild() {
-+		latest, err = newestDesktopRelease(ctx, &release)
-+		if newer, _ := isNewerVersion(release.TagName, Current); newer && (latest == nil || latest.TagName != release.TagName) {
-+			result.PendingVersion = strings.TrimPrefix(release.TagName, "v")
-+		}
-+		if err != nil {
-+			result.Error = err.Error()
-+			log.Printf("[version] %s", result.Error)
-+			return result
-+		}
-+		if latest == nil {
-+			return result
-+		}
++	id, ok := m.register(session, admission)
++	if !ok {
++		t.Fatal("register failed")
 +	}
 +
-+	result.LatestVersion = strings.TrimPrefix(latest.TagName, "v")
-+	result.ReleaseURL = latest.HTMLURL
-+	result.ReleaseNotes = truncateNotes(latest.Body, 500)
- 	// An unreleased build (git describe of a commit past a tag, a dirty tree)
- 	// parses as a prerelease of its tag, so the tag would always read as newer.
- 	if IsDevelopmentBuild() {
++	done := make(chan struct{})
++	go func() {
++		defer close(done)
++		m.runSession(ctx, session)
++	}()
++
++	waitForSessionState(t, m, id, func(s *PortForwardSession) bool { return s.Status == "running" })
++
++	hub.emit(k8s.ResourceChange{Kind: "Pod", Namespace: "default", Name: "web-1", Operation: "delete"}, nil)
++
++	select {
++	case <-tunnelStopped:
++	case <-time.After(2 * time.Second):
++		t.Fatal("tunnel stopCh was not closed when pod was deleted")
++	}
++	select {
++	case <-done:
++	case <-time.After(2 * time.Second):
++		t.Fatal("pod-direct session goroutine did not exit after pod deletion")
++	}
++
++	got := waitForSessionState(t, m, id, func(s *PortForwardSession) bool { return s.Status == "error" })
++	if !strings.Contains(got.Error, "web-1") || !strings.Contains(strings.ToLower(got.Error), "deleted") {
++		t.Fatalf("error = %q, want message naming deleted pod web-1", got.Error)
++	}
++	if strings.Contains(got.Error, "may not be available
 ```
 
-**File**: `web/src/api/client.ts` (modified, +18/-1)
+**File**: `internal/server/portforward_scheme_test.go` (modified, +1/-1)
 ```diff
-@@ -2266,7 +2266,11 @@ export interface VersionInfo {
-    * because Radar can't write to its folder. Absent: Update Now works.
-    */
-   manualUpdate?: 'appimage' | 'package' | 'download';
-+  /** A newer release with no file for this desktop install yet. */
-+  pendingVersion?: string;
-   error?: string;
-+  /** Set here, not by the server, on a failed check: whether the last successful one offered an update. */
-+  lastOffered?: boolean;
-   productHuntLaunch?: { enabled: boolean; url: string; start: string; end: string };
+@@ -65,7 +65,7 @@ func TestFindPodForServiceScheme(t *testing.T) {
+ func TestValidatePodPortScheme(t *testing.T) {
+ 	pod := backendPod("db", true, false)
+ 	pod.Spec.Containers[0].Ports = []corev1.ContainerPort{{Name: "postgresql", ContainerPort: 5432}}
+-	got, err := validatePodPort(context.Background(), fake.NewClientset(pod), "shop", "db", 5432)
++	got, _, err := validatePodPort(context.Background(), fake.NewClientset(pod), "shop", "db", 5432)
+ 	if err != nil || got != "tcp" {
+ 		t.Fatalf("got %q, %v, want tcp", got, err)
+ 	}
+```
+
+**File**: `internal/server/portforward_service_test.go` (modified, +2/-2)
+```diff
+@@ -65,8 +65,8 @@ func TestFindPodForServiceSkipsAPodBeingDeleted(t *testing.T) {
+ 			if err != nil {
+ 				t.Fatal(err)
+ 			}
+-			if pod != "c-ready" || port != tc.wantPort {
+-				t.Fatalf("got %s:%d, want c-ready:%d", pod, port, tc.wantPort)
++			if pod.Name != "c-ready" || port != tc.wantPort {
++				t.Fatalf("got %s:%d, want c-ready:%d", pod.Name, port, tc.wantPort)
+ 			}
+ 		})
+ 	}
+```
+
+**File**: `internal/server/velero_store.go` (modified, +1/-1)
+```diff
+@@ -209,7 +209,7 @@ func (s *Server) forwardToVeleroStore(ctx context.Context, conn *k8s.Connection,
+ 		}
+ 		return nil, failed(err)
+ 	}
+-	forward, err := conn.PortForwards().StartPod(ctx, portforward.OwnerVelero, target.namespace, target.name, pod, port)
++	forward, err := conn.PortForwards().StartPod(ctx, portforward.OwnerVelero, target.namespace, target.name, pod.Name, port)
+ 	if err != nil {
+ 		return nil, failed(err)
+ 	}
+```
+
+**File**: `web/src/components/portforward/PortForwardManager.tsx` (modified, +24/-6)
+```diff
+@@ -26,7 +26,7 @@ import { clsx } from 'clsx'
+ // CSS_EASE (the shared spring curve) is intentionally NOT used for this panel —
+ // its overshoot makes scale animations on small popovers look bouncy.
+ // We use a custom ease-out inline instead.
+-import { SEVERITY_BADGE } from '../../utils/badge-colors'
++import { SEVERITY_BADGE, SEVERITY_DOT, SEVERITY_TEXT } from '../../utils/badge-colors'
+ import { Tooltip } from '../ui/Tooltip'
+ import { useToast } from '../ui/Toast'
+ import { openExternal } from '../../utils/navigation'
+@@ -50,10 +50,14 @@ interface PortForwardSession {
+   /** 'tcp' means known not to be HTTP; absent means the server can't tell. */
+   scheme?: 'http' | 'https' | 'tcp'
+   startedAt: string
+-  status: 'running' | 'stopped' | 'error'
++  status: 'starting' | 'running' | 'reconnecting' | 'stopped' | 'error'
+   error?: string
  }
  
-@@ -2313,11 +2317,24 @@ export async function triggerDailyUpdateCheck(
++// A Service forward whose Pod went away reconnects on its own; poll quickly
++// while one is in flight so the panel shows it recover.
++const TRANSITIONAL_POLL_MS = 2000
++
+ function sessionUrl(session: PortForwardSession): string {
+   return `${session.scheme || 'http'}://localhost:${session.localPort}`
+ }
+@@ -114,7 +118,8 @@ function usePortForwardQuery(enabled: boolean) {
+     // 30s fallback poll — user mutations invalidate immediately, but out-of-band
+     // session death (pod restart, OOM kill, server-side cleanup) only surfaces on
+     // the next tick.
+-    refetchInterval: 30000,
++    refetchInterval: (query) =>
++      query.state.data?.some((s) => s.status === 'starting' || s.status === 'reconnecting') ? TRANSITIONAL_POLL_MS : 30000,
    })
  }
  
--function versionCheckQueryOptions(apiBase: string) {
-+function keepLastOffer(previous: unknown, next: unknown): VersionInfo {
-+  const [before, info] = [previous as VersionInfo | undefined, next as VersionInfo]
-+  if (!before || !info.error) return info
-+  return { ...info, lastOffered: before.error ? before.lastOffered : before.updateAvailable }
-+}
-+
-+export function versionCheckQueryOptions(apiBase: string) {
-   return {
-     queryKey: ["version-check", apiBase],
-     queryFn: () => fetchJSON<VersionInfo>('/version-check'),
-+    structuralSharing: keepLastOffer,
-     staleTime: 60 * 60 * 1000, // 1 hour
-+    // A visible desktop window finds a pending release's files without a
-+    // restart. A failed check can't say whether one is still pending.
-+    refetchInterval: (query: { state: { data?: VersionInfo } }) => {
-+      const info = query.state.data
-+      return info?.installMethod === 'desktop' && (info.pendingVersion || info.error) ? 60 * 60 * 1000 : false as const
-+    },
-     retry: false, // Don't retry on failure
-   };
- }
-```
-
-**File**: `web/src/api/version-check.test.ts` (modified, +65/-1)
-```diff
-@@ -1,5 +1,7 @@
-+// @vitest-environment jsdom
- import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
--import { markDailyUpdateCheckAttempt, triggerDailyUpdateCheck, utcDay } from './client'
-+import { QueryClient, QueryObserver } from '@tanstack/react-query'
-+import { markDailyUpdateCheckAttempt, triggerDailyUpdateCheck, utcDay, versionCheckQueryOptions, type VersionInfo } from './client'
+@@ -357,9 +362,12 @@ export function PortForwardIndicator() {
+   if (count === 0) return null
  
- function memoryStorage() {
-   const values = new Map<string, string>()
-@@ -9,6 +11,68 @@ function memoryStorage() {
-   }
- }
+   const hasErrors = errorSessions.length > 0
++  const reconnectingCount = activeSessions.filter((s) => s.status === 'reconnecting').length
+   const tooltipText = hasErrors
+     ? `${pluralize(count, 'port forward')} — ${errorSessions.length} failed`
+-    : `${pluralize(count, 'active port forward')}`
++    : reconnectingCount > 0
++      ? `${pluralize(count, 'port forward')} — ${reconnectingCount} reconnecting`
++      : `${pluralize(count, 'active port forward')}`
  
-+describe('version check polling', () => {
-+  const interval = (data?: Partial<VersionInfo>) =>
-+    versionCheckQueryOptions('/api').refetchInterval({ state: { data: data as VersionInfo | undefined } })
-+
-+  it('checks again hourly on desktop while a release has no file yet or the check failed', () => {
-+    const hour = 60 * 60 * 1000
-+    expect(interval()).toBe(false)
-+    expect(interval({ installMethod: 'desktop', latestVersion: '1.2.3', pendingVersion: '1.3.0' })).toBe(hour)
-+    expect(interval({ installMethod: 'desktop', error: 'GitHub API returned 500' })).toBe(hour)
-+    expect(interval({ installMethod: 'desktop', latestVersion: '1.3.0', updateAvailable: true })).toBe(false)
-+    expect(interval({ installMethod: 'homebrew', error: 'GitHub API returned 500' })).toBe(false)
-+  })
-+
-+  it('finds the files of a pending release after a failed check in between', async () => {
-+    vi.useFakeTimers()
-+    const answers: Partial<VersionInfo>[] = [
-+      { installMethod: 'desktop', latestVersion: '1.2.3', pendingVersion: '1.3.0' },
-+      { installMethod: 'desktop', error: 'GitHub API returned 500' },
-+      { installMethod: 'desktop', latestVersion: '1.3.0', updateAvailable: true },
-+    ]
-+    const queryFn = vi.fn(async () => answers[Math.min(queryFn.mock.calls.length, answers.length) - 1] as VersionInfo)
-+    const client = new QueryClient()
-+    const observer = new QueryObserver(client, { ...versionCheckQueryOptions('/api'), queryFn })
-+    const stop = observer.subscribe(() => {})
-+    try {
-+      await vi.advanceTimersByTimeAsync(2 * 60 * 60 * 1000 + 1000)
-+      expect(observer.getCurrentResult().data?.updateAvailable).toBe(true)
-+      await vi.advanceTimersByTimeAsync(3 * 60 * 60 * 1000)
-+      expect(queryFn).toHaveBeenCalledTimes(3)
-+    } finally {
-+      stop()
-+      client.clear()
-+      vi.useRealTimers()
-+    }
-+  })
-+})
-+
-+describe('the last offer across failed checks', () => {
-+  it('is dropped by a check that offers nothing, until a new offer', () => {
-+    const client = new QueryClient()
-+    const key = ['version-check', '/api']
-+    const stop = new QueryObserver(client, { ...versionCheckQueryOptions('/api'), enabled: false }).subscribe(() => {})
-+    // The manual check writes its result the same way.
-+    const after = (info: Partial<VersionInfo>) => {
-+      client.setQueryData(key, info)
-+      return client.getQueryData<VersionInfo>(key)?.lastOffered
-+    }
-+    const failed = { updateAvailable: false, error: 'GitHub API returned 500' }
-+    expect(after(failed)).toBeUndefined()
-+    after({ updateAvailable: true, latestVersion: '1.3.0' })
-+    expect(after(failed)).toBe(true)
-+    expect(after(failed)).toBe(true)
-+    after({ updateAvailable: false, latestVersion: '1.2.3' })
-+    expect(after(failed)).toBe(false)
-+    expect(after(failed)).toBe(false)
-+    after({ updateAvailable: true, latestVersion: '1.3.1' })
-+    expect(after(failed)).toBe(true)
-+    stop()
-+    client.clear()
-+  })
-+})
-+
- describe('daily update checks', () => {
-   it('uses UTC days', () => {
-     expect(utcDay(new Date('2026-08-29T23:59:59-07:00'))).toBe('2026-08-30')
+   return (
+     <Tooltip content={tooltipText} delay={150} position="bottom" disabled={isPanelOpen}>
+@@ -379,7 +387,7 @@ export function PortForwardIndicator() {
+         {/* Slightly larger than standard pill icons for visual weight as a status indicator. */}
+         <Plug className={clsx(
+           'w-5 h-5',
+-          hasErrors ? 'text-red-400' : 'text-green-400'
++          hasErrors ? 'text-red-400' : reconnectingCount > 0 ? SEVERITY_TEXT.warning : 'text-green-400'
+         )} />
+         <span className="font-mono tabular-nums">{count}</span>
+         {!isPanelOpen && hasErrors && (
+@@ -749,7 +757,9 @@ export function PortForwardPanel() {
+                     <span
+                       className={clsx(
+                         'w-2 h-2 rounded-full shrink-0 mt-[7px]',
+-                        session.status === 'running' ? 'bg-green-500' : 'bg-red-500'
++                        session.status === 'running' ? 'bg-green-500'
++                          : session.status === 'starting' || session.status === 'reconnecting' ? SEVERITY_DOT.warning
++                          : 'bg-red-500'
+                       )}
+                     />
+                     <Tooltip content={resourceName} delay={300} position="bottom" disabled={!isPanelOpen} wrapperClassName="min-w-0 flex-1">
+@@ -760,6 +770,9 @@ export function PortForwardPanel() {
+                     {session.status === 'error' && (
+                       <span className={clsx('badge-sm shrink-0', SEVERITY_BADGE.error)}>Failed</span>
+                     )}
++                    {session.status === 'reconnecting' && (
++                      <span className={clsx('badge-sm shrink-0', SEVERITY_BADGE.warning)}>Reconnecting</span>
++                    )}
+                   </div>
+                   <div className="flex items-center gap-0.5 shrink-0">
+                     {session.status === 'running' && (
+@@ -828,6 +841,11 @@ export function PortForwardPanel() {
+                     {session.error}
+                   </div>
+                 )}
++                {session.status === 'reconnecting' && session.error && (
++                  <div className={clsx('text-xs bg-amber-500/10 px-2 py-1 rounded', SEVERITY_TEXT.warning)}>
++                    {session.error}
++                  </div>
++                )}
+ 
+                 {/* Row 3: URL (+ optional toggle) | copy + open */}
+                 {session.status === 'running' && (
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #3440** (2026-12-23): feat(keda): pause, resume and set replicas from the ScaledObject and ScaledJob pages (@nadaverell)
-- **PR #3439** (2026-12-23): ci(desktop): keep the desktop build files for 3 days (@nadaverell)
-- **PR #3438** (2026-12-23): feat(storage): VolumeAttachments show whether a volume attached, and why not (@nadaverell)
-- **PR #3436** (2026-12-23): feat(external-secrets): add a page and table columns for PushSecret (@nadaverell)
-- **PR #3435** (2026-12-23): deps: batch soaked dependency updates (2026-12-23) (@nadaverell)
-- **PR #3433** (2026-12-23): fix(portforward): keep the local port of automatic forwards from being taken by another program (@nadaverell)
+- **PR #3463** (2026-12-24): feat(sveltos): resource pages that show delivery status and why it failed (@nadaverell)
+- **PR #3461** (2026-12-24): feat(sveltos): read access to Sveltos resources, plus a demo environment (@nadaverell)
+- **PR #3459** (2026-12-24): fix(logs): live logs load the range the picker shows (@nadaverell)
+- **PR #3458** (2026-12-24): Open the right owner from timeline links (@nadaverell)
+- **PR #3456** (2026-12-25): Protect the installation namespace for in-cluster Radar Cloud agents (@hisco)
+- **PR #3455** (2026-12-24): refactor(auth): key per-person caches by the full identity (@hisco)
 
 ---
 
@@ -3465,31 +3718,31 @@ src=
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Pod debug: choose a permission profile, and stop a debug container
+## X. issues): don't send Pods to nodes a health monitor quarantined
 
 **RULE**:
-When implementing operations in `deploy/helm/radar/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in skyhook-io/radar. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/gpus.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in skyhook-io/radar. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `141ddc36`: Pod debug: choose a permission profile, and stop a debug container. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `9da0c1b4`: issues): don't send Pods to nodes a health monitor quarantined. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `deploy/helm/radar/README.md`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/gpus.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-| Pod Debug | A namespaced grant to `update` core `pods/ephemeralcontainers`, in addition to terminal access and `get pods` | Add an ephemeral toolbox container and open its terminal, as root with process tracing if Radar has sign-in, the person chooses it and no policy refuses |
+- **Blocking GPU taint diagnosis:** When a Pod fails to schedule due to an untolerated taint (such as `nvidia.com/gpu=present:NoSchedule`), scheduling Issues and MCP `diagnose` name the blocking taint(s) and compare them against the Pod's tolerations — or name an untolerated permanent taint on a pinned Karpenter NodePool. A health monitor's quarantine taint is never something to tolerate: the Pod waits for healthy capacity, and a node NVSentinel cordoned is never something to uncordon while its fault lasts ([Health monitor faults](nodes.md#health-monitor-faults)). See [`diagnose` evidence limits](mcp.md#diagnose-evidence-limits).
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-| Pod Debug | A namespaced grant to `update` core `pods/ephemeralcontainers`, in addition to terminal access and `get pods` | Add an ephemeral toolbox container and open its terminal |
+- **Blocking GPU taint diagnosis:** When a Pod fails to schedule due to an untolerated taint (such as `nvidia.com/gpu=present:NoSchedule`), scheduling Issues and MCP `diagnose` name the blocking taint(s) and compare them against the Pod's tolerations — or name an untolerated permanent taint on a pinned Karpenter NodePool. See [`diagnose` evidence limits](mcp.md#diagnose-evidence-limits).
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `141ddc36` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `9da0c1b4` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

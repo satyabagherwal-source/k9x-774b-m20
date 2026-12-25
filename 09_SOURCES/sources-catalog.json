@@ -3393,10 +3393,10 @@
     "repository": "skyhook-io/radar",
     "platform": "github",
     "sourceUrl": "https://github.com/skyhook-io/radar",
-    "sourceVersion": "8b64fdf2",
+    "sourceVersion": "eff18210",
     "license": "Apache-2.0",
-    "contentHash": "bd8abbae6f88dccba34c5818c527954c98089d240a760d88d6b5d842d7198ac9",
-    "lastHarvestedAt": "2026-12-24T02:53:07.952Z",
+    "contentHash": "e08c913b2fa8300b6870a5995a9b9aa3cb1f0a3ee8149276046f48cdf88404ce",
+    "lastHarvestedAt": "2026-12-25T07:59:58.409Z",
     "learningId": "learn-github-skyhook-io-radar"
   },
   "mitmproxy-mitmproxy": {
@@ -8063,10 +8063,10 @@
     "repository": "jacklandrin/OnlySwitch",
     "platform": "github",
     "sourceUrl": "https://github.com/jacklandrin/OnlySwitch",
-    "sourceVersion": "ea87aa0c",
+    "sourceVersion": "d05a8adc",
     "license": "MIT",
-    "contentHash": "181c86f1320236934465ab02f0ffdf8f6cf1f565c0dcebe8a7698cd8fc733f22",
-    "lastHarvestedAt": "2026-12-21T13:41:51.033Z",
+    "contentHash": "a3af599f92d4955b634f8eeeb312ec7f3b23be2b90313b4b6b53d84961234968",
+    "lastHarvestedAt": "2026-12-25T07:59:56.419Z",
     "learningId": "learn-github-jacklandrin-onlyswitch"
   },
   "alin23-lunar": {
@@ -12973,10 +12973,10 @@
     "repository": "xevrion/hatchzip",
     "platform": "github",
     "sourceUrl": "https://github.com/xevrion/hatchzip",
-    "sourceVersion": "833af3eb",
+    "sourceVersion": "bb2c0574",
     "license": "Apache-2.0",
-    "contentHash": "98b61ac22d2e34630459d8f6ce0cbc1e517a993164a899ebc1c0a3eece75042c",
-    "lastHarvestedAt": "2026-12-22T22:44:05.269Z",
+    "contentHash": "08afd676d4dfbd06ebe532a839949edb8b818ed3e0177165a923bf81b8af6f22",
+    "lastHarvestedAt": "2026-12-25T07:59:50.411Z",
     "learningId": "learn-github-xevrion-hatchzip"
   },
   "hf-thejagstudio-tessera-small": {

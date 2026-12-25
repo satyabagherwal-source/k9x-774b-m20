@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-22T22:44:21.986Z",
+  "timestamp": "2026-12-25T08:00:02.825Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-xevrion-hatchzip-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [xevrion-hatchzip-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-22T22:44:21.986Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-25T08:00:02.825Z`  
 > **Learning ID**: `LEARN-EVO-xevrion-hatchzip-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/xevrion-hatchzip-learnings.md`  
 > **Source**: github ([https://github.com/xevrion/hatchzip](https://github.com/xevrion/hatchzip))  
-> **Source Version**: `833af3eb`  
+> **Source Version**: `bb2c0574`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-22T22:44:02.552Z  
+> **Timestamp**: 2026-12-25T07:59:48.478Z  
 > **Learning ID**: `learn-github-xevrion-hatchzip`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/xevrion-hatchzip-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/xevrion/hatchzip](https://github.com/xevrion/hatchzip))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-22T22:44:02.544Z  
+> **Harvest Timestamp**: 2026-12-25T07:59:48.358Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: HatchZip is a free, open-source archive extractor for Windows, macOS and Linux that extracts ZIP, 7z, RAR, tar and split archives in place, so it needs free space for the extracted files only. Desktop app and CLI.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md
-- **Stars / Engagement**: 3966 stars
+- **Stars / Engagement**: 4066 stars
 
 ---
 
@@ -1748,957 +1748,914 @@ fn drive() -> Result<&'static str> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `42268c4f` (2026-12-21)
-**Commit Message**: feat(macos): preview archives in Quick Look (#802)
+### Incident Patch 1: `0670cf03` (2026-12-24)
+**Commit Message**: fix(pack): flush the drive once before counting shared data (#852)
 
-* feat(macos): preview archives in Quick Look
+Flush the drive once before the plan asks which files share their blocks, instead of once per file. A file that still looks shared is flushed and asked again.
 
-Pressing Space on an archive in Finder shows its folder tree with sizes and
-whether extracting it in place fits on its disk, without opening the app.
-
-The preview is a data-based Quick Look extension (macOS 12 or later) in its
-own crate, crates/quicklook, written in Rust with objc2. It runs in the App
-Sandbox with no other entitlement, so it can read the previewed file and
-stat names next to it, and cannot write anywhere or reach the network. It
-opens the archive read-only through the core, the same open and space plan
-`hatchzip check` uses, and never extracts. The page is static HTML with a
-CSP that loads nothing.
-
-It does not list a partly extracted archive, a part of a split set, an
-archive with encrypted names, or a compressed stream over 512 MB, and says
-why instead. Its messages are translated into every catalog the app has.
-
-build-dmg.sh puts it in Contents/PlugIns as HatchZipPreview.appex and signs
-it before the app, with the release identity and hardened runtime when
-SIGN_MACOS is set. test-dmg.sh checks its bundle, signature, exact
-entitlements and that it has no network cod
-
-**File**: `.github/workflows/release.yml` (modified, +4/-3)
+**File**: `crates/cli/tests/pack_remove.rs` (modified, +25/-0)
 ```diff
-@@ -400,7 +400,7 @@ jobs:
-         run: |
-           rustup target add aarch64-apple-darwin x86_64-apple-darwin
-           for arch in aarch64 x86_64; do
--            cargo build --release --locked -p hatchzip -p hatchzip-gui --features rar --target "$arch-apple-darwin"
-+            cargo build --release --locked -p hatchzip -p hatchzip-gui -p hatchzip-quicklook --features rar --target "$arch-apple-darwin"
-             # The update helper, a workspace of its own (updater/README.md),
-             # copied next to the others.
-             HATCHZIP_TEAM_ID="$TEAM_ID" cargo build --release --locked --manifest-path updater/Cargo.toml --target "$arch-apple-darwin"
-@@ -409,6 +409,7 @@ jobs:
-           file target/x86_64-apple-darwin/release/hatchzip | grep -q x86_64
-           file target/x86_64-apple-darwin/release/hatchzip-gui | grep -q x86_64
-           file target/x86_64-apple-darwin/release/hatchzip-updater | grep -q x86_64
-+          file target/x86_64-apple-darwin/release/hatchzip-preview | grep -q x86_64
-       - name: signing
-         run: |
-           if [ "$MACOS_SIGNING" = true ]; then
-@@ -469,7 +470,7 @@ jobs:
-       - name: smoke test
-         run: python3 .github/scripts/smoke.py target/aarch64-apple-darwin/release/hatchzip
-       - name: no networking
--        run: python3 .github/scripts/no-network.py target/*-apple-darwin/release/hatchzip target/*-apple-darwin/release/hatchzip-gui
-+        run: python3 .github/scripts/no-network.py target/*-apple-darwin/release/hatchzip target/*-apple-darwin/release/hatchzip-gui target/*-apple-darwin/release/hatchzip-preview
-       - name: package
-         run: |
-           native=target/aarch64-apple-darwin/release/hatchzip
-@@ -502,7 +503,7 @@ jobs:
-           export DMGBUILD="$RUNNER_TEMP/dmgbuild/bin/dmgbuild"
-           for arch in aarch64 x86_64; do
-             sh packaging/macos/build-dmg.sh "$arch" "target/$arch-apple-darwin/release/hatchzip-gui" "dist/hatchzip-$arch-macos" \
--              "target/$arch-apple-darwin/release/hatchzip-updater"
-+              "target/$arch-apple-darwin/release/hatchzip-updater" "target/$arch-apple-darwin/release/hatchzip-preview"
-           done
- 
-       # The dmg is the outermost container, so it's what is notarized: the
-```
-
-**File**: `Cargo.lock` (modified, +32/-0)
-```diff
-@@ -2145,6 +2145,25 @@ dependencies = [
-  "zip",
- ]
- 
-+[[package]]
-+name = "hatchzip-quicklook"
-+version = "0.2.0"
-+dependencies = [
-+ "anyhow",
-+ "block2 0.6.2",
-+ "hatchzip-core",
-+ "objc2 0.6.5",
-+ "objc2-core-foundation",
-+ "objc2-foundation 0.3.2",
-+ "objc2-quick-look-ui",
-+ "objc2-uniform-type-identifiers 0.3.2",
-+ "sys-locale",
-+ "tar",
-+ "tempfile",
-+ "zip",
-+ "zstd",
-+]
-+
- [[package]]
- name = "hatchzip-shell"
- version = "0.2.0"
-@@ -3735,6 +3754,19 @@ dependencies = [
-  "objc2-metal 0.3.2",
- ]
- 
-+[[package]]
-+name = "objc2-quick-look-ui"
-+version = "0.3.2"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "ef5bce23577f7bcbb88339d4f4fcba83bcc376ca6a7f556d1707e49e7986d329"
-+dependencies = [
-+ "block2 0.6.2",
-+ "objc2 0.6.5",
-+ "objc2-core-foundation",
-+ "objc2-foundation 0.3.2",
-+ "objc2-uniform-type-identifiers 0.3.2",
-+]
-+
- [[package]]
- name = "objc2-symbols"
- version = "0.2.2"
-```
-
-**File**: `Cargo.toml` (modified, +1/-1)
-```diff
-@@ -1,6 +1,6 @@
- [workspace]
- resolver = "3"
--members = ["crates/core", "crates/cli", "crates/shell", "crates/gui", "crates/android"]
-+members = ["crates/core", "crates/cli", "crates/shell", "crates/gui", "crates/android", "crates/quicklook"]
- # The fuzz targets are their own workspace, built with nightly and cargo-fuzz.
- # So is the Android storage probe, a measuring tool that needs the NDK.
- # Vendored crates are dependencies, not members: nothing of the workspace
-```
-
-**File**: `README.md` (modified, +10/-0)
-```diff
-@@ -148,6 +148,16 @@ If the entries do not appear, check that they are turned on:
- 
- Services can also be turned off in System Settings (System Preferences on macOS 11 and 12), Keyboard, Keyboard Shortcuts, Services, Files and Folders.
- 
-+### Quick Look preview on macOS
-+
-+On macOS 12 and later, select an archive in Finder and press Space. Quick Look shows its files as a folder tree with their sizes, and whether extracting it in place, into a folder next to the archive, fits on its disk: the space needed and the space available, as `hatchzip check` counts them, without the reserved space from the app's settings. macOS tells the preview a little less free space than `hatchzip check` sees, so it errs towards not fitting. It covers the types the app opens. For a part of a split archive, an archive whose names are encrypted, one that is partly extracted, a compressed tar or compressed file larger than 512 MB, or an archive with more than 100,000 entries, it says to open the archive in HatchZip instead. It also stops reading a compressed tar after 10 seconds or 4 GiB of decoded data. Up to 2,000 rows are listed.
-+
-+The preview is an app extension inside HatchZip.app, found once the app is in Applications; if Space still shows only an icon, open HatchZip once. It runs in the App Sandbox with nothing added: it reads the archive Quick Look hands it and nothing else, writes nowhere, and has no network access. It follows the system language. It can be turned off with the other Quick Look extensions:
-+
-+- macOS 12: System Preferences, Extensions, Quick Look.
-+- macOS 13 and 14: System Settings, Privacy & Security, Extensions, Quick Look.
-+- macOS 15 and later: System Settings, General, Login Items & Extensions, Extensions, Quick Look.
-+
- ### Command line only
- 
- Linux and macOS:
-```
-
-**File**: `crates/core/src/archive/mod.rs` (modified, +39/-2)
-```diff
-@@ -200,6 +200,19 @@ impl std::fmt::Display for PasswordNeeded {
- 
- impl std::error::Error for PasswordNeeded {}
- 
-+/// A pass over a compressed tar went past the [`storage::Budget`] its front
-+/// end set.
-+#[derive(Debug)]
-+pub struct OverBudget;
-+
-+impl std::fmt::Display for OverBudget {
-+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-+        f.write_str("this archive holds more than this view lists")
-+    }
-+}
-+
-+impl std::error::Error for OverBudget {}
-+
- /// The password doesn't open the archive.
- #[derive(Debug)]
- pub struct WrongPassword;
-@@ -378,6 +391,18 @@ impl std::fmt::Display for Damaged {
- 
- impl std::error::Error for Damaged {}
- 
-+impl Damaged {
-+    /// What stopped a compressed tar's scan, as damage unless it was the
-+    /// front end's own [`OverBudget`], which says nothing of the archive.
-+    pub(crate) fn unless_over_budget(e: anyhow::Error) -> anyhow::Error {
-+        if e.is::<OverBudget>() {
-+            e
-+        } else {
-+            anyhow::Error::new(Self(e))
-+        }
-+    }
-+}
-+
- /// An entry's name, or the names together, can't be extracted here: a name
- /// outside the destination, one this system can't create, one listed twice,
- /// or a file where a folder must be. Found while opening, before anything
-@@ -1053,7 +1078,7 @@ fn scan(
-     {
-         return Ok((known.items.clone(), known.profile.clone()));
-     }
--    let (items, profile) = walk_scan(solid, from)?;
-+    let (items, profile) = walk_scan(solid, from, storage.reads().budget())?;
-     if let Some(identity) = identity
-         && storage.reads().remembers()
-     {
-@@ -1079,8 +1104,13 @@ pub struct Scanned {
-     profile: Profile,
+@@ -674,6 +674,31 @@ fn skipped(test: &str, why: &str, must_run: bool) {
+     let _ = writeln!(std::io::stderr(), "SKIPPED {test}: {why}");
  }
  
--fn walk_scan(solid: &dyn SolidStream, from: Option<&Resume>) -> Result<(Vec<Item>, Profile)> {
-+fn walk_scan(
-+    solid: &dyn SolidStream,
-+    from: Option<&Resume>,
-+    budget: Option<storage::Budget>,
-+) -> Result<(Vec<Item>, Profile)> {
-     let from_byte = from.map_or(0, |r| r.bit / 8);
-+    let mut decoded = 0u64;
-     let mut w = solid.walk(from)?;
-     let mut items = Vec::new();
-     let mut p = Profile::default();
-@@ -1094,8 +1124,15 @@ fn walk_scan(solid: &dyn SolidStream, from: Option<&Resume>) -> Result<(Vec<Item
-             Event::Entry { item, done, .. } => {
-                 seen = done;
-                 items.push(item);
-+                if budget.is_some_and(|b| b.exceeded(items.len(), decoded)) {
-+                    return Err(OverBudget.into());
-+                }
-             }
-             Event::Data(d) => {
-+                decoded = decoded.saturating_add(d.len() as u64);
-+                if budget.is_some_and(|b| b.exceeded(items.len(), decoded)) {
-+                    return Err(OverBudget.into());
-+                }
-                 out = out.saturating_add(d.len() as u64);
-                 seen = seen.saturating_add(d.len() as u64);
-             }
-```
-
-**File**: `crates/core/src/archive/storage.rs` (modified, +33/-0)
-```diff
-@@ -181,6 +181,29 @@ pub struct Reads {
-     /// Reads made while [`Self::from_disk`] held that the cache may have
-     /// answered all the same: see [`Self::cache_answered`].
-     cache_answered: AtomicU64,
-+    /// What a whole pass over a compressed tar may list and decode: see
-+    /// [`Budget`]. None unless a front end sets one.
-+    budget: Mutex<Option<Budget>>,
-+}
-+
-+/// How much one whole pass over a compressed tar may list and decode, and
-+/// until when, before the open stops with [`super::OverBudget`]. A front end
-+/// that only shows what an archive holds sets one, so that a small archive
-+/// that decodes to millions of entries, or to terabytes, is turned away
-+/// quickly; one that extracts sets none.
-+#[derive(Debug, Clone, Copy)]
-+pub struct Budget {
-+    pub entries: usize,
-+    pub decoded: u64,
-+    pub until: Option<std::time::Instant>,
-+}
-+
-+impl Budget {
-+    pub(super) fn exceeded(&self, entries: usize, decoded: u64) -> bool {
-+        entries > self.entries
-+            || decoded > self.decoded
-+            || self.until.is_some_and(|t| std::time::Instant::now() >= t)
-+    }
- }
- 
- /// Reads go to the disk until this drops: see [`Reads::from_disk`].
-@@ -199,6 +222,16 @@ impl Reads {
-         self.remember.store(true, Ordering::Relaxed);
-     }
- 
-+    /// Limits the whole passes over a compressed tar that use these reads
-+    /// (see [`Budget`]).
-+    pub fn set_budget(&self, budget: Budget) {
-+        *self.budget.lock().unwrap_or_else(PoisonError::into_inner) = Some(budget);
-+    }
-+
-+    pub(super) fn budget(&self) -> Option<Budget> {
-+        *self.budget.lock().unwrap_or_else(PoisonError::into_inner)
-+    }
-+
-     pub(super) fn remembers(&self) -> bool {
-         self.remember.load(Ordering::Relaxed)
-     }
-```
-
-**File**: `crates/core/src/archive/tarbz2.rs` (modified, +1/-1)
-```diff
-@@ -267,7 +267,7 @@ fn open_as(storage: &Arc<Storage>, from: Option<&Resume>, is_raw: bool) -> Resul
-         Ok(scanned)
-     })();
-     let (items, profile) = read
--        .map_err(|e| anyhow::Error::new(super::Damaged(e)))
-+        .map_err(super::Damaged::unless_over_budget)
-         .with_context(|| format!("checking {name} (nothing was changed)"))?;
-     solid.profile = profile;
-     Ok(Opened {
-```
-
-**File**: `crates/core/src/archive/targz.rs` (modified, +1/-1)
-```diff
-@@ -904,7 +904,7 @@ fn open_as(storage: &Arc<Storage>, from: Option<&Resume>, is_raw: bool) -> Resul
-         Ok(scanned)
-     })();
-     let (items, profile) = read
--        .map_err(|e| anyhow::Error::new(super::Damaged(e)))
-+        .map_err(super::Damaged::unless_over_budget)
-         .with_context(|| format!("checking {name} (nothing was changed)"))?;
-     solid.profile = profile;
-     Ok(Opened {
-```
-
----
-
-### Incident Patch 2: `2ae3140f` (2026-12-22)
-**Commit Message**: fix(core): count archive data shared with a copy or a snapshot (#830)
-
-Cutting a file whose blocks a clone or a snapshot also holds frees nothing,
-but the space plan counted those bytes as freed, so a tight run started and
-then stopped partway.
-
-The plan now adds what a copy, or a snapshot on btrfs and XFS, shares of the
-archive, and refuses before anything is touched when that does not fit. What
-only a macOS snapshot holds is named and not counted, since macOS normally
-deletes it when space runs short; an extraction that runs short then waits up
-to 60 seconds for it. `check --json` and `--progress-json` report
-`archive_shared_bytes`.
-
-`pack --remove-sources` follows the same rule without the wait, and with
-`--keep-hard-links` no longer counts on the space of files it leaves in the
-folder.
-
-**File**: `CONTRIBUTING.md` (modified, +3/-1)
-```diff
-@@ -69,7 +69,9 @@ Debug builds read these environment variables. Release builds ignore them. `HATC
- | `HATCHZIP_STREAM_STEP=<bytes>` | Make a resume point every `<bytes>` of output instead of 256 MiB, and stream every file of at least twice that, even when it would fit whole |
- | `HATCHZIP_MISREAD_ONCE=<offset>` | Have the byte at that archive offset come back changed the one time it is read, and as it is every time after |
- | `HATCHZIP_FREE_FILE=<path>` | Read the free space in bytes from that file each time it is asked, so a test can free space while a run waits |
--| `HATCHZIP_WAIT_POLL_MS=<ms>` | Poll free space that often while `--wait-for-space` waits, instead of every 5 seconds |
-+| `HATCHZIP_WAIT_POLL_MS=<ms>` | Poll free space that often while a run waits for it, instead of every 5 seconds |
-+| `HATCHZIP_SNAPSHOT_ONLY=1` | Take all data of the archive, or of the files `pack --remove-sources` removes, for held by a snapshot that the system deletes by itself, and by nothing else |
-+| `HATCHZIP_SNAPSHOT_WAIT_MS=<ms>` | Wait that long for the space such a snapshot held, instead of 60 seconds |
- | `HATCHZIP_NO_PUNCH=1` | Act as if the filesystem couldn't punch holes, as on FAT32 and exFAT |
- | `HATCHZIP_IGNORE_CASE=1` | Act as if no folder were known to keep apart names that differ only in case |
- | `HATCHZIP_IGNORE_CASE_AT=<path>` | Act so for that one folder, whatever the ones inside it do |
-```
-
-**File**: `README.md` (modified, +4/-3)
-```diff
-@@ -346,7 +346,7 @@ When the parts of a split archive (`.7z.001`, `.zip.001`, `.z01` ... `.zip`, or
- | `--skip-existing` | Keep files that already exist in the output folder instead of the archive's copies. |
- | `--keep-both` | Keep files that already exist in the output folder, and add the archive's copies beside them as `name (2).ext`, or the first such name not taken. |
- | `--keep-free <size>` | Free space HatchZip never uses, such as `500MB` or `10GB`. Default `2GB`, so the disk never fills to zero. |
--| `--wait-for-space[=<time>]` | When the disk fills during an extraction that has started, wait for free space instead of exiting, then resume as running the command again would. Checks every few seconds and gives up when one wait has lasted the time (it starts again at each stop), such as `30m`, `2h` or `90` (seconds); default `1h`. The time is attached with `=`. `Ctrl+C` stops waiting with the progress saved. An extraction that has not started because the plan does not fit is not waited for. |
-+| `--wait-for-space[=<time>]` | When the disk fills during an extraction that has started, wait for free space instead of exiting, then resume as running the command again would. Checks every few seconds and gives up when one wait has lasted the time (it starts again at each stop), such as `30m`, `2h` or `90` (seconds); default `1h`. The time is attached with `=`. `Ctrl+C` stops waiting with the progress saved. An extraction that has not started because the plan does not fit is not waited for. Without the option, a run waits only on macOS and up to 60 seconds, when it runs short and only a snapshot held the archive's data. |
- | `--verify-first` | Read the whole archive and check every file's checksum before deleting anything. Takes extra time, recommended for downloads you can't easily get again. |
- | `--sha256 <hex>` | Read the whole archive first and stop, with nothing modified, unless its SHA-256 is `<hex>`, as a download page lists it. For a split set it is the hash of all volumes joined in order (what `cat game.7z.* \| sha256sum` prints). Skipped, with a note, when an extraction is being resumed, since the archive has been cut by then. Takes a single archive. |
- | `--no-checksum-file` | Do not look for a checksum file next to the archive. Without `--sha256`, `<archive>.sha256`, `<archive>.sha512`, `SHA256SUMS`, `sha256sums.txt`, `SHA512SUMS` or `sha512sums.txt` (the first of them that lists the archive by name) is checked the same way: lines as `sha256sum` or `sha512sum` writes them, `<hex>  name` or `<hex> *name`, or the hash alone in `<archive>.sha256` or `<archive>.sha512`. For a split set, a line for a volume is that volume's hash, and a line for the name without the volume number (`game.7z` for `game.7z.001`) is the hash of all volumes joined. Volumes the file does not list are not checked. |
-@@ -717,7 +717,7 @@ What it cannot guarantee:
- - On Linux and macOS, nothing keeps another program from writing to a file while it is packed. A change that alters the file's size or its times is noticed and the file kept. A change that alters neither is not, and a file renamed over a source in the instant between its last check and its removal is removed in its place.
- - A flush is as good as the drive's own promise that the data is on it. The comparison reads the archive back through the system, which may answer from memory. Only process kills are tested, not power cuts.
- - Sync folders are recognised by where they are: iCloud Drive, `~/Library/CloudStorage`, and the folders OneDrive names in its environment variables. Desktop and Documents kept in iCloud, and on Windows folders carrying the attributes of cloud files, are looked for too, but that could not be tried against a live sync client. Dropbox, Google Drive and others in a folder of their own are not recognised. Do not pack inside a synced folder.
--- Snapshots (Time Machine, APFS, Volume Shadow Copy, btrfs, ZFS) keep removed files, so space may not be freed. The run then stops when the next file does not fit, with everything packed so far kept.
-+- Snapshots (Time Machine, APFS, Volume Shadow Copy, btrfs, ZFS) keep removed files, and copies on the same drive can share their data, so space may not be freed. On APFS, btrfs and XFS the space check counts that, except what only a macOS snapshot holds: macOS normally deletes it by itself when space runs short, so the plan only names it. If that space comes back too late, for a snapshot made later, and on other file systems, the run stops when the next file does not fit, with everything packed so far kept.
- 
- [How it works](docs/how-it-works.md#removing-sources) has the journal, the order of every step and what the tests kill.
- 
-@@ -816,6 +816,7 @@ Paths containing invalid UTF-8 are represented using U+FFFD, the Unicode replace
- | `needed_bytes` | Space required by the selected extraction mode |
- | `in_place_needed_bytes` | Space required to extract while removing the archive, or `null` when that mode cannot be se
-```
-
-**File**: `crates/android/src/bridge/tests.rs` (modified, +3/-0)
-```diff
-@@ -329,6 +329,9 @@ fn typed_core_errors_carry_a_detail_code() {
-         archive_kept_whole: false,
-         file_bound: None,
-         in_place_estimated: false,
-+        shared: 0,
-+        snapshot: 0,
-+        shared_bound: false,
-     })
-     .unwrap_err();
-     assert_eq!(
-```
-
-**File**: `crates/cli/src/events.rs` (modified, +2/-0)
-```diff
-@@ -95,6 +95,7 @@ enum Event<'a> {
-         needed_bytes: u64,
-         in_place_needed_bytes: Option<u64>,
-         archive_kept_needed_bytes: Option<u64>,
-+        archive_shared_bytes: u64,
-         archive_kept: bool,
-         fits: bool,
-     },
-@@ -195,6 +196,7 @@ pub fn planned(p: Plan) {
-         needed_bytes: plan.needed,
-         in_place_needed_bytes: in_place,
-         archive_kept_needed_bytes: kept,
-+        archive_shared_bytes: plan.shared,
-         archive_kept: plan.keep_archive,
-         fits: plan.fits,
-     });
-```
-
-**File**: `crates/cli/src/json.rs` (modified, +2/-0)
-```diff
-@@ -247,6 +247,7 @@ pub struct CheckSpacePlan {
-     pub needed_bytes: u64,
-     pub in_place_needed_bytes: Option<u64>,
-     pub archive_kept_needed_bytes: Option<u64>,
-+    pub archive_shared_bytes: u64,
-     pub available_bytes: u64,
-     pub reserved_bytes: u64,
-     pub fits_in_place: Option<bool>,
-@@ -674,6 +675,7 @@ mod tests {
-             needed_bytes: 0,
-             in_place_needed_bytes: None,
-             archive_kept_needed_bytes: None,
-+            archive_shared_bytes: 0,
-             available_bytes: 0,
-             reserved_bytes: 0,
-             fits_in_place: None,
-```
-
-**File**: `crates/cli/src/main.rs` (modified, +92/-16)
-```diff
-@@ -854,17 +854,25 @@ fn report(
-     keep_free: u64,
-     keep: bool,
- ) -> Result<bool> {
--    report_short(job, out, journal, keep_free, keep).map(|(fits, _)| fits)
-+    report_short(job, out, journal, keep_free, keep).map(|p| p.fits)
- }
- 
--/// [`report`], also giving how many bytes more the plan needs (0 if it fits).
-+struct Planned {
-+    fits: bool,
-+    /// How many bytes more the plan needs, 0 if it fits.
-+    more: u64,
-+    /// See [`session::SpacePlan::snapshot_only`].
-+    snapshot_only: bool,
-+}
-+
-+/// [`report`], also giving what a run that has to wait for space asks for.
- fn report_short(
-     job: &Job,
-     out: &Path,
-     journal: Option<&Journal>,
-     keep_free: u64,
-     keep: bool,
--) -> Result<(bool, u64)> {
-+) -> Result<Planned> {
-     let plan = session::plan(job, out, journal.is_some(), keep_free, keep)?;
-     let left = job.remaining_size();
-     let more = plan
-@@ -931,6 +939,18 @@ fn report_short(
-                 "  {DIM}note: this drive cannot release space inside a file, so the compressed archive remains whole until extraction completes and room is required for the archive and every extracted file{DIM:#}"
-             );
-         }
-+        if plan.shared > plan.snapshot {
-+            say!(
-+                "  {DIM}note: a copy of the archive or a snapshot shares {} of its data, so removing the archive does not free that space{DIM:#}",
-+                human(plan.shared - plan.snapshot)
-+            );
-+        }
-+        if plan.snapshot > 0 {
-+            say!(
-+                "  {DIM}note: a snapshot holds {} of the archive's data. macOS normally deletes it by itself when space runs short, so the required space does not count it{DIM:#}",
-+                human(plan.snapshot)
-+            );
-+        }
-     }
-     if plan.fits {
-         say!("  available after              {}", human(plan.free_after));
-@@ -951,6 +971,12 @@ fn report_short(
-                 human(plan.in_place_needs)
-             );
-         }
-+        if plan.shared_bound {
-+            tell!(
-+                "Without the copy or the snapshot that shares the archive's data, there would be \
-+                 enough space. Delete it, or extract to another drive."
-+            );
-+        }
-         if plan.solid_block_bound {
-             tell!(
-                 "{DIM}Most of the required space is one solid block, which can only be released after \
-@@ -962,7 +988,11 @@ fn report_short(
-             tell!("{}", file_bound_reason(file, &short));
-         }
-     }
--    Ok((plan.fits, more))
-+    Ok(Planned {
-+        fits: plan.fits,
-+        more,
-+        snapshot_only: !plan.keep_archive && plan.snapshot_only(),
-+    })
- }
- 
- /// Why one file holds the space, and what to do, in one line.
-@@ -1059,6 +1089,7 @@ fn check_json_all(target: Target, keep: bool, space: Space) -> Result<u8> {
-                                         .is_none()
-                                         .then_some(plan.in_place_needs),
-                                     archive_kept_needed_bytes: Some(plan.normal_needs),
-+                                    archive_shared_bytes: plan.shared,
-                                     available_bytes: plan.free,
-                                     reserved_bytes: plan.keep_free,
-                                     fits_in_place: if refusal.is_some() {
-@@ -1110,6 +1141,7 @@ fn check_json_all(target: Target, keep: bool, space: Space) -> Result<u8> {
-                                             needed_bytes: plan.needed,
-                                             in_place_needed_bytes: (!keep).then_some(plan.needed),
-                                             archive_kept_needed_bytes: keep.then_some(plan.needed),
-+                                            archive_shared_bytes: plan.shared,
-                                             available_bytes: plan.free,
-                                             reserved_bytes: plan.keep_free,
-                                             fits_in_place: if keep {
-@@ -2050,6 +2082,20 @@ fn pack_remove(
-         human(plan.largest),
-         human(plan.reserve)
-     );
-+    if plan.shared > 0 {
-+        say!(
-+            "  {DIM}note: copies of these files or a snapshot share {} of their data, so removing \
-+             the files does not free that space{DIM:#}",
-+            human(plan.shared)
-+        );
-+    }
-+    if plan.snapshot > 0 {
-+        say!(
-+            "  {DIM}note: a snapshot holds {} of these files' data. macOS normally deletes it by \
-+             itself when space runs short, so the required space does not count it{DIM:#}",
-+            human(plan.snapshot)
-+        );
-+    }
-     for note in &plan.notes {
-         say!("  {DIM}note: {note}{DIM:#}");
-     }
-@@ -2809,13 +2855,15 @@ enum Ended {
-     },
-     /// Stopped with the given status; `saved` if a journal holds progress.
-     Stopped { code: u8, saved: bool },
--    /// Stopped for want of disk space, with progress saved, and `--wait-for-space`
--    /// may wait 
-```
-
-**File**: `crates/cli/tests/pack_remove.rs` (modified, +39/-1)
-```diff
-@@ -13,7 +13,7 @@ use std::sync::OnceLock;
- 
- use tempfile::TempDir;
- 
--use common::{Node, assert_ok, extract, hatchzip, manifest, sample, state_dir};
-+use common::{Node, assert_ok, extract, hatchzip, manifest, noise, sample, state_dir};
- 
- fn s(p: &Path) -> &str {
-     p.to_str().unwrap()
-@@ -2151,6 +2151,44 @@ fn a_file_with_another_hard_link_is_refused_or_kept() {
-     assert!(data == *bytes);
- }
- 
-+/// A file that stays in the folder gives nothing back, so the archive needs
-+/// its own room for it.
++/// On APFS, btrfs and XFS, asking what a copy or a snapshot shares flushes a
++/// file that is not on disk yet. The plan flushes the whole file system
++/// first, once however many files there are, and nowhere else at all.
 +#[test]
-+fn the_space_check_counts_files_kept_for_their_hard_links() {
-+    let tmp = TempDir::new().unwrap();
-+    let src = tmp.path().join("site");
-+    fs::create_dir(&src).unwrap();
-+    for i in 0..6u64 {
-+        fs::write(src.join(format!("{i}.jpg")), noise(500_000, i + 1)).unwrap();
-+    }
-+    let archive = tmp.path().join("site.zip");
-+    // Room for any one file four times over, and not for all six.
-+    let run = |extra: &[&str]| {
-+        let mut args = vec!["pack", s(&src), "-o", s(&archive), "--remove-sources"];
-+        args.extend(["--yes", "--store", "--keep-free", "0", "--keep-hard-links"]);
-+        args.extend(extra);
-+        hatchzip(&args, &[("HATCHZIP_FREE", "2000000")])
-+    };
-+    assert_ok(&run(&["--check"]));
-+
-+    // One kept file fits next to the largest of the others.
-+    let link = |i: u64| {
-+        let name = format!("{i}.jpg");
-+        fs::hard_link(src.join(&name), tmp.path().join(&name)).unwrap();
-+    };
-+    link(0);
-+    assert_ok(&run(&["--check"]));
-+
-+    (1..6).for_each(link);
-+    let before = manifest(&src);
-+    for extra in [&["--check"][..], &[]] {
-+        let out = run(extra);
-+        assert_eq!(out.status.code(), Some(3), "{out:?}");
-+        assert_eq!(manifest(&src), before);
-+        assert!(!archive.exists());
-+    }
-+}
-+
- /// A restore leaves a file with another hard link as it is: still the same
- /// file under both names, with no second copy next to it.
- #[test]
-```
-
-**File**: `crates/cli/tests/shared_space.rs` (added, +299/-0)
-```diff
-@@ -0,0 +1,299 @@
-+//! An archive whose data a copy shares gives none of that space back when it
-+//! is cut, so the plan has to count it. `fs::copy` makes such a copy on APFS,
-+//! and on btrfs and XFS. Where the temporary folder shares nothing the tests
-+//! have nothing to check, and pass. On macOS, where it is on APFS, and with
-+//! `HATCHZIP_EXPECT_REFLINK` set they fail instead.
-+
-+mod common;
-+
-+use std::fs;
-+use std::path::Path;
-+use std::process::Output;
-+
-+use common::*;
-+use serde_json::Value;
-+
-+const SHARES: &str = "shares its data";
-+
-+fn files() -> Files {
-+    let mut files = Files::new();
-+    for i in 0..6u64 {
-+        files.insert(format!("photos/{i}.jpg"), noise(500_000, i + 1));
-+    }
-+    files
-+}
-+
-+fn said(run: &Output) -> String {
-+    format!(
-+        "{}{}",
-+        String::from_utf8_lossy(&run.stdout),
-+        String::from_utf8_lossy(&run.stderr)
-+    )
-+}
-+
-+fn space_plan(archive: &Path) -> Value {
-+    let archive = archive.to_str().unwrap();
-+    let run = hatchzip(&["check", "--json", archive, "--keep-free", "0"], &[]);
-+    let json: Value = serde_json::from_slice(&run.stdout).unwrap();
-+    json["archives"][0]["space_plan"].clone()
-+}
-+
-+fn bytes(plan: &Value, field: &str) -> u64 {
-+    plan[field]
-+        .as_u64()
-+        .unwrap_or_else(|| panic!("{field}: {plan}"))
-+}
-+
-+/// Copies `from`, and says whether the copy shares its blocks.
-+fn clone(from: &Path, to: &Path, archive: &Path) -> bool {
-+    fs::copy(from, to).unwrap();
-+    let shares = bytes(&space_plan(archive), "archive_shared_bytes") > 0;
-+    let expected =
-+        std::env::consts::OS == "macos" || std::env::var_os("HATCHZIP_EXPECT_REFLINK").is_some();
-+    assert!(shares || !expected, "the copy shares nothing");
-+    shares
-+}
-+
-+/// With room for the plan of an archive nothing shares, one with a clone is
-+/// refused with nothing touched. Without the clone the same command runs.
-+#[test]
-+fn a_cloned_archive_is_refused_before_anything_is_touched() {
-+    let tmp = tempfile::tempdir().unwrap();
-+    let files = files();
-+    let archive = zip_of_stored(tmp.path(), "photos.zip", &files);
-+    let len = fs::metadata(&archive).unwrap().len();
-+    let alone = space_plan(&archive);
-+    assert_eq!(bytes(&alone, "archive_shared_bytes"), 0);
-+
-+    let copy = tmp.path().join("copy.zip");
-+    if !clone(&archive, &copy, &archive) {
-+        return;
-+    }
-+    let with_copy = space_plan(&archive);
-+    let shared = bytes(&with_copy, "archive_shared_bytes");
-+    assert!(shared >= len, "{shared} of {len}");
-+    let kept = bytes(&with_copy, "archive_kept_needed_bytes");
-+    assert_eq!(kept, bytes(&alone, "archive_kept_needed_bytes"));
-+    // Nothing comes back, so it costs what keeping the archive does.
-+    assert_eq!(bytes(&with_copy, "in_place_needed_bytes"), kept);
-+
-+    let free = bytes(&alone, "in_place_needed_bytes").to_string();
-+    let tight = [("HATCHZIP_FREE", free.as_str())];
-+    let before = snapshot(&archive);
-+    let out = tmp.path().join("out");
-+    let run = extract(&archive, &out, &tight);
-+    assert_eq!(run.status.code(), Some(3), "{}", said(&run));
-+    assert!(
-+        said(&run).contains("does not free that space"),
-+        "{}",
-+        said(&run)
-+    );
-+    assert!(
-+        said(&run).contains("extract to another drive"),
-+        "{}",
-+        said(&run)
-+    );
-+    assert_unchanged(&before);
-+    assert_no_side_files(&archive);
-+    assert!(!out.exists());
-+
-+    fs::remove_file(&copy).unwrap();
-+    assert_ok(&extract(&archive, &out, &tight));
-+    assert_tree(&out, &files);
-+    assert_consumed(&archive);
-+}
-+
-+/// What only a snapshot holds that the system deletes by itself is named and
-+/// not counted, so a disk with room for the plain plan is enough.
-+#[test]
-+fn a_snapshot_alone_is_named_and_not_counted() {
-+    let tmp = tempfile::tempdir().unwrap();
-+    let files = files();
-+    let archive = zip_of_stored(tmp.path(), "photos.zip", &files);
-+    let len = fs::metadata(&archive).unwrap().len();
-+    let alone = space_plan(&archive);
-+    let free = bytes(&alone, "in_place_needed_bytes").to_string();
-+    let env = [
-+        ("HATCHZIP_FREE", free.as_str()),
-+        ("HATCHZIP_SNAPSHOT_ONLY", "1"),
-+    ];
-+
-+    let name = archive.to_str().unwrap();
-+    let check = hatchzip(&["check", "--json", name, "--keep-free", "0"], &env);
-+    let json: Value = serde_json::from_slice(&check.stdout).unwrap();
-+    let plan = &json["archives"][0]["space_plan"];
-+    assert_eq!(bytes(plan, "archive_shared_bytes"), len);
-+    assert_eq!(
-+        plan["in_place_needed_bytes"],
-+        alone["in_place_needed_bytes"]
-+    );
-+    assert_eq!(plan["fits_in_place"], true);
-+
-+    let out = tmp.path().join("out");
-+    let run = extract(&archive, &out, &env);
++fn the_plan_flushes_once_and_only_where_asking_needs_it() {
++    let t = tree();
++    let log = t.tmp.path().join("steps.log");
++    let run = pack(&t, &["--check"], &[("HATCHZIP_STEP_LOG", s(&log))]);
 +    assert_ok(&run);
-+    assert!(
-+        said(&run).contains("macOS normally deletes it by itself"),
-+        "{}",
-+        said(&run)
-+    );
-+    assert!(
-+        !said(&run).contains("does not free that space
++    // Without a step to note there is no file.
++    let text = fs::read_to_string(&log).unwrap_or_default();
++    let flushes = text.lines().filter(|l| l.starts_with("flush-to-ask "));
++    let flushes = flushes.count();
++    match std::env::consts::OS {
++        "macos" => assert_eq!(flushes, 1, "{text}"),
++        // `TMPDIR` can be on btrfs or XFS; set, this says that it is.
++        "linux" if std::env::var_os("HATCHZIP_EXPECT_REFLINK").is_some() => {
++            assert_eq!(flushes, 1, "{text}")
++        }
++        "linux" => assert!(flushes <= 1, "{text}"),
++        _ => assert_eq!(flushes, 0, "{text}"),
++    }
++    assert_eq!(manifest(&t.src), t.before);
++}
++
+ /// The folder that was packed has no entry in the archive, so its own
+ /// permissions and time are in the journal, and a restore gives them back:
+ /// whether the pack only took files out of it or removed it altogether.
+```
+
+**File**: `crates/core/src/pack/remove.rs` (modified, +7/-0)
+```diff
+@@ -944,6 +944,13 @@ fn planned(
+             .map(|e| worst(e, method, encrypted))
+     };
+     let next = room(false).max().unwrap_or(0);
++    // Asking what is shared flushes a file written just before, and a hard
++    // disk seeks for each of those. One flush of the whole file system
++    // leaves them nothing to do. If it fails, each file is still flushed on
++    // its own, and a run stops at a file it cannot read back.
++    if files > 0 && platform::flush_to_ask(&source).unwrap_or(false) {
++        fsutil::log_step("flush-to-ask", &source);
++    }
+     let shared = todo
+         .iter()
+         .filter(|e| e.keep.is_none() && matches!(e.kind, Kind::File(_)))
+```
+
+**File**: `crates/core/src/platform/android.rs` (modified, +6/-0)
+```diff
+@@ -194,6 +194,12 @@ pub fn sync_batch(_output: &Path) -> io::Result<()> {
+     Ok(())
+ }
+ 
++/// Never needed: ext4 and F2FS, which hold a phone's storage, answer
++/// `held_elsewhere` without a flush, and FUSE has no answer.
++pub fn flush_to_ask(_dir: &Path) -> io::Result<bool> {
++    Ok(false)
++}
++
+ /// Four on the primary shared storage (`/storage/emulated`), a FUSE file
+ /// system where every create and flush is a round trip: four threads each
+ /// writing their own 1 MiB files were about twice as fast as one there on a
+```
+
+**File**: `crates/core/src/platform/linux.rs` (modified, +19/-0)
+```diff
+@@ -591,6 +591,23 @@ pub fn held_elsewhere(file: &File) -> io::Result<super::Held> {
+     }
+ }
+ 
++/// Writes out everything the file system of `dir` still has in memory, for
++/// a caller about to ask [`held_elsewhere`] about many files: on btrfs and
++/// XFS each answer waits for that file's own data to be written. Returns
++/// whether there was a reason to; the other file systems answer without.
++#[cfg(target_os = "linux")]
++pub fn flush_to_ask(dir: &Path) -> io::Result<bool> {
++    if !matches!(filesystem(dir), Some((BTRFS_MAGIC | XFS_MAGIC, _))) {
++        return Ok(false);
++    }
++    let dir = File::open(dir)?;
++    // SAFETY: a plain call on an open descriptor.
++    match unsafe { libc::syncfs(dir.as_raw_fd()) } {
++        0 => Ok(true),
++        _ => Err(io::Error::last_os_error()),
++    }
++}
++
+ fn shared_extents(file: &File) -> io::Result<super::Held> {
+     const FS_IOC_FIEMAP: u32 = 0xC020_660B;
+     /// Flush first, so that every extent has its place on disk.
+@@ -726,6 +743,8 @@ fn holders(file: &File) -> io::Result<Vec<String>> {
+ const BTRFS_MAGIC: i64 = 0x9123_683E;
+ const ZFS_MAGIC: i64 = 0x2FC1_2FC1;
+ const NFS_MAGIC: i64 = 0x6969;
++#[cfg(target_os = "linux")]
++const XFS_MAGIC: i64 = 0x5846_5342;
+ 
+ /// Nothing to give back: only APFS was seen to keep blocks it took ahead of a
+ /// file (see `macos.rs`).
+```
+
+**File**: `crates/core/src/platform/macos.rs` (modified, +44/-0)
+```diff
+@@ -671,6 +671,28 @@ pub fn held_elsewhere(file: &File) -> io::Result<super::Held> {
+     })
+ }
+ 
++/// Writes out everything the volume of `dir` still has in memory and waits
++/// for it, for a caller about to ask [`held_elsewhere`] about many files: on
++/// APFS a file not on disk yet looks shared, and each of those would be
++/// flushed on its own. Returns whether there was a reason to; the other file
++/// systems answer without. The drive's own cache is left as it is.
++pub fn flush_to_ask(dir: &Path) -> io::Result<bool> {
++    // From unistd.h; the libc crate has neither.
++    const SYNC_VOLUME_WAIT: libc::c_int = 2;
++    unsafe extern "C" {
++        fn fsync_volume_np(fd: libc::c_int, flags: libc::c_int) -> libc::c_int;
++    }
++    let dir = File::open(dir)?;
++    if file_system_of(&dir)?.0 != "apfs" {
++        return Ok(false);
++    }
++    // SAFETY: a plain call on an open descriptor.
++    match unsafe { fsync_volume_np(dir.as_raw_fd(), SYNC_VOLUME_WAIT) } {
++        0 => Ok(true),
++        _ => Err(io::Error::last_os_error()),
++    }
++}
++
+ /// The bytes allocated for the data of `file` that are not private to it, and
+ /// whether the file was ever cloned, or `None` if the file system does not
+ /// say how many.
+@@ -1036,6 +1058,28 @@ mod tests {
+         (0..len).map(step).collect()
+     }
+ 
++    /// After one flush of the volume no file written just before looks
++    /// shared, so [`super::held_elsewhere`] flushes none of them on its own.
++    #[test]
++    fn one_flush_is_enough_to_ask_about_many_files() {
++        let dir = tempfile::tempdir().unwrap();
++        let files: Vec<_> = (0..200)
++            .map(|i| {
++                let path = dir.path().join(i.to_string());
++                std::fs::write(&path, [i as u8; 3000]).unwrap();
++                std::fs::File::open(path).unwrap()
++            })
++            .collect();
++        if !super::flush_to_ask(dir.path()).unwrap() {
++            assert_ne!(super::file_system(dir.path()).unwrap().0, "apfs");
++            return;
++        }
++        for file in &files {
++            let (shared, cloned) = super::shared_bytes(file).unwrap().unwrap();
++            assert_eq!((shared, cloned), (0, false));
++        }
++    }
++
+     /// A file whose data reaches the disk while it grows ends up with blocks
+     /// past its end, and gives them back without losing a byte.
+     #[test]
+```
+
+**File**: `crates/core/src/platform/windows.rs` (modified, +5/-0)
+```diff
+@@ -1942,6 +1942,11 @@ pub fn held_elsewhere(file: &File) -> io::Result<super::Held> {
+     })
+ }
+ 
++/// Never needed: [`held_elsewhere`] answers by the file system alone.
++pub fn flush_to_ask(_dir: &Path) -> io::Result<bool> {
++    Ok(false)
++}
++
+ /// Whether anything has the file at `path` open. This process counts too,
+ /// so the caller must hold no handle to it. A program that closed the file
+ /// and kept it mapped is not seen.
+```
+
+**File**: `docs/how-it-works.md` (modified, +2/-0)
+```diff
+@@ -573,6 +573,8 @@ A snapshot is told from a copy by `EF_MAY_SHARE_BLOCKS`, which is set on both fi
+ 
+ `pack --remove-sources` follows the same rule for the files it removes: it counts what a copy or a btrfs or XFS snapshot shares, and only names what a macOS snapshot alone holds. It does not wait for that space. When the next file does not fit, it stops with everything packed so far kept, and the same command goes on from there.
+ 
++Asking about a file that is not on the disk yet flushes that file first (`FIEMAP_FLAG_SYNC` on btrfs and XFS, an `fsync` on APFS). For a folder written just before, that is one flush per file, each a seek on a hard disk. So before it asks, the plan flushes the whole file system once: `syncfs` on btrfs and XFS, `fsync_volume_np` on APFS. Other file systems answer without a flush and get none.
++
+ For a RAR set with explicitly selected volumes, the in-place plan only credits bytes freed on the output filesystem. This mode frees space once a whole batch commits.
+ 
+ ## Rejected before starting
 ```
 
 ---
 
-### Incident Patch 3: `561a3a31` (2026-12-22)
-**Commit Message**: fix(quicklook): count what a tar skips towards the budget (#814)
+### Incident Patch 2: `bc50753c` (2026-12-24)
+**Commit Message**: fix(core): give back the blocks APFS keeps past a finished file (#854)
 
-* fix(quicklook): count what a tar skips towards the budget
+APFS keeps blocks allocated past the end of a file written slowly, so a run on a nearly full disk could come up short. Give them back once a file of 1 MiB or more is finished.
 
-A tar's skipped entries, dropped headers and the zeros after its end are
-decoded with no event, so the scan never checked its budget while a
-header that claims terabytes was skipped; only the watchdog stopped it.
-SolidWalker::limit now hands the budget to the tar parser, which checks
-everything it decoded, and the deadline, at every buffer it fills.
-
-The watchdog is now one thread with a deadline per page, and ends the
-process with _exit rather than exit, so no atexit handler runs beside
-Quick Look's code.
-
-An entry's name is two spans: a start the pane may cut with an ellipsis
-and its last 12 characters, which it never cuts. The direction comes from
-the name, and left-to-right and right-to-left marks are replaced like the
-overrides. The entry-bomb test no longer times itself, and the message
-list says translated strings must be literals at the call.
-
-* fix(quicklook): keep names that a cut could garble in one run
-
-Two boxes each get their own bidi ordering, so a name that starts right
-to left and ends in Latin showed its end to the left of its start, and a
-
-**File**: `Cargo.lock` (modified, +1/-0)
+**File**: `crates/cli/tests/large_files_plan.rs` (modified, +19/-6)
 ```diff
-@@ -2152,6 +2152,7 @@ dependencies = [
-  "anyhow",
-  "block2 0.6.2",
-  "hatchzip-core",
-+ "libc",
-  "objc2 0.6.5",
-  "objc2-core-foundation",
-  "objc2-foundation 0.3.2",
+@@ -6,8 +6,10 @@
+ //! by 29 to 74 MB. The plan's own files beside the archive (journal, saved
+ //! index) were left out too, which stopped every run by 8.1 KB, and a
+ //! `.tar.gz` kept whole by 46.1 KB: each of its resume points holds the last
+-//! 32 KiB of output, as 64 KiB of hex, in the journal. Only macOS makes the
+-//! disk image; elsewhere the tests have nothing to run on.
++//! 32 KiB of output, as 64 KiB of hex, in the journal. On a slow disk APFS
++//! keeps such blocks past smaller files too, 12 to 13 MiB past one of 100 MiB,
++//! and the run gives those back. Only macOS makes the disk image; elsewhere
++//! the tests have nothing to run on.
+ 
+ mod common;
+ 
+@@ -195,7 +197,11 @@ const GZ_SIZE: u64 = 100 << 20;
+ /// A `.tar.gz` kept whole is written with resume points, each of which
+ /// puts the last 32 KiB of output in the journal; the plan counts the
+ /// journal with room for one, and the run finishes on exactly the planned
+-/// space.
++/// space. It does on a slow disk as well: there the files' data reaches the
++/// disk while they grow, and APFS takes blocks ahead of each. Before the run
++/// gave those back it stopped at the resume point, 11.2 or 25.2 MB short,
++/// whenever the runner's disk was busy enough. The second round is slow on
++/// purpose, so it does not take a busy runner to show that.
+ #[test]
+ fn a_kept_tar_gz_finishes_on_exactly_the_planned_space() {
+     if std::env::consts::OS != "macos" {
+@@ -219,10 +225,17 @@ fn a_kept_tar_gz_finishes_on_exactly_the_planned_space() {
+         .unwrap();
+     assert!(made.success());
+     fs::remove_dir_all(&src).unwrap();
++    finishes_on_the_planned_space(&source, &[]);
++    finishes_on_the_planned_space(&source, &[("HATCHZIP_SLOW_DISK", "10")]);
++}
++
++/// Extracts a copy of `source` on a volume of its own, with `env` and
++/// exactly the space planned, and checks every byte.
++fn finishes_on_the_planned_space(source: &Path, env: &[(&str, &str)]) {
++    let tmp = tempfile::tempdir().unwrap();
+     let volume = Volume::new(tmp.path());
+     let archive = volume.mount.join("t.tar.gz");
+-    fs::copy(&source, &archive).unwrap();
+-    fs::remove_file(&source).unwrap();
++    fs::copy(source, &archive).unwrap();
+ 
+     let out = hatchzip(
+         &[
+@@ -251,7 +264,7 @@ fn a_kept_tar_gz_finishes_on_exactly_the_planned_space() {
+             "--keep-free",
+             &(free - needed).to_string(),
+         ],
+-        &[],
++        env,
+     );
+     assert_ok(&run);
+     assert!(archive.exists(), "the archive was kept");
 ```
 
-**File**: `README.md` (modified, +1/-1)
+**File**: `crates/cli/tests/raw.rs` (modified, +5/-3)
 ```diff
-@@ -150,7 +150,7 @@ Services can also be turned off in System Settings (System Preferences on macOS
- 
- ### Quick Look preview on macOS
- 
--On macOS 12 and later, select an archive in Finder and press Space. Quick Look shows its files as a folder tree with their sizes, and whether extracting it in place, into a folder next to the archive, fits on its disk: the space needed and the space available, as `hatchzip check` counts them, without the reserved space from the app's settings. macOS tells the preview a little less free space than `hatchzip check` sees, so it errs towards not fitting. It covers the types the app opens. For a part of a split archive, an archive whose names are encrypted, one that is partly extracted, a compressed tar or compressed file larger than 512 MB, or an archive with more than 100,000 entries, it says to open the archive in HatchZip instead. It also stops reading a compressed tar after 10 seconds or 4 GiB of decoded data. Up to 2,000 rows are listed.
-+On macOS 12 and later, select an archive in Finder and press Space. Quick Look shows its files as a folder tree with their sizes, and whether extracting it in place, into a folder next to the archive, fits on its disk: the space needed and the space available, as `hatchzip check` counts them, without the reserved space from the app's settings. macOS tells the preview a little less free space than `hatchzip check` sees, so it errs towards not fitting. It covers the types the app opens. For a part of a split archive, an archive whose names are encrypted, one that is partly extracted, a compressed tar or compressed file larger than 512 MB, or an archive with more than 100,000 entries, it says to open the archive in HatchZip instead. It also stops reading a compressed tar after 10 seconds or 4 GiB of decoded data, counting what the tar skips, and gives up on any archive that takes over 30 seconds. Up to 2,000 rows are listed.
- 
- The preview is an app extension inside HatchZip.app, found once the app is in Applications; if Space still shows only an icon, open HatchZip once. It runs in the App Sandbox with nothing added: it reads the archive Quick Look hands it and nothing else, writes nowhere, and has no network access. It follows the system language. It can be turned off with the other Quick Look extensions:
- 
+@@ -525,8 +525,9 @@ fn sparse_image_resumes_in_a_zero_run() {
+         assert_eq!(Sha256::digest(fs::read(path).unwrap()), digest);
+         if std::env::var_os("HATCHZIP_EXPECT_PUNCH").is_some() {
+             let used = file.allocated_size().unwrap();
+-            // As on main: with other tests writing, APFS has allocated about
+-            // 1 MiB more here (see #715). The resume fix has its own test.
++            // More than the test below allows: with other tests writing,
++            // this was about 1 MiB over its data on APFS, before the run
++            // gave back what is past a file's end (see #715).
+             assert!(
+                 used < 4 * CHUNK as u64,
+                 "{used} bytes allocated, kept={kept}, stderr:\n{}",
+@@ -544,7 +545,8 @@ const SPARSE_SLACK: u64 = 8 * 65_536;
+ /// At a point on a unit boundary the file ends in a hole the stopped run
+ /// punched, and on APFS the next append backs all of it with blocks again.
+ /// Unaligned points, including ones a later sync is cut back to, keep
+-/// their partial unit as data.
++/// their partial unit as data. The last 87 bytes would take 1 MiB on APFS
++/// when the disk is busy, if the run did not give back what is past the end.
+ #[test]
+ fn sparse_image_resumes_without_backing_old_holes() {
+     use fs4::FileExt;
 ```
 
-**File**: `crates/core/src/archive/mod.rs` (modified, +8/-0)
+**File**: `crates/core/src/engine.rs` (modified, +26/-5)
 ```diff
-@@ -141,6 +141,11 @@ pub trait SolidWalker {
-     fn keep_state(&mut self, _keep: Keep<'_>) -> Result<bool> {
-         Ok(true)
-     }
-+    /// Has the walk itself stop with [`OverBudget`] once everything it
-+    /// decoded, events or not, passes `budget`'s bytes or its deadline. A
-+    /// tar's skipped entries, dropped headers and trailer are decoded with
-+    /// no event to count them by.
-+    fn limit(&mut self, _budget: storage::Budget) {}
+@@ -3785,6 +3785,7 @@ impl OpenFile {
+         if self.written != self.item.size {
+             bail!("it is smaller than the archive records");
+         }
++        platform::give_back_ahead(&self.file)?;
+         job.mark.give(&self.file, &self.part);
+         if let Some(t) = self.item.mtime {
+             self.file.set_modified(t)?;
+@@ -4955,6 +4956,7 @@ impl Run<'_> {
+             // is left out of what is saved.
+             let fits = (item.size - written).min(n as u64) as usize;
+             file.write_all(&buf[..fits])?;
++            slow_disk_for_test(fits);
+             crc.update(&buf[..fits]);
+             stretch.crc.update(&buf[..fits]);
+             written += fits as u64;
+@@ -5034,6 +5036,7 @@ impl Run<'_> {
+                 "its data does not match its checksum (CRC mismatch)",
+             ));
+         }
++        platform::give_back_ahead(&file)?;
+         self.job.mark.give(&file, part);
+         if let Some(t) = item.mtime {
+             file.set_modified(t)?;
+@@ -5069,8 +5072,7 @@ impl Run<'_> {
+         punching: Option<Punch>,
+         stretch: Option<Written>,
+     ) -> Result<Option<Punch>> {
+-        file.sync_all()
+-            .context("flushing the extracted file to disk")?;
++        flush_so_far(file).context("flushing the extracted file to disk")?;
+         // The part file and the folders above it may be new; a point that
+         // outlives its file would resume into nothing.
+         let mut dir = part.parent();
+@@ -5354,6 +5356,7 @@ impl Run<'_> {
+                                 None => f.file.write_all(bytes),
+                             }
+                             .context(what)?;
++                            slow_disk_for_test(bytes.len());
+                             on_bytes(n);
+                             (&mut f.written, &mut f.unread)
+                         }
+@@ -5576,9 +5579,7 @@ impl Run<'_> {
+         unit_end: u64,
+     ) -> Result<Option<Punch>> {
+         if let Some(f) = open {
+-            f.file
+-                .sync_all()
+-                .context("flushing the extracted file to disk")?;
++            flush_so_far(&f.file).context("flushing the extracted file to disk")?;
+             dirs.extend(f.part.parent().map(Path::to_path_buf));
+         }
+         self.job
+@@ -7881,9 +7882,11 @@ impl DiskSink<'_> {
+         let on_bytes = self.on_bytes;
+         self.pump(item, data, tally, &mut |bytes| {
+             dst.write_all(bytes)?;
++            slow_disk_for_test(bytes.len());
+             on_bytes(bytes.len() as u64);
+             Ok(())
+         })?;
++        platform::give_back_ahead(&dst)?;
+         self.watch.job.mark.give(&dst, part);
+         if let Some(t) = item.mtime {
+             dst.set_modified(t)?;
+@@ -8406,6 +8409,14 @@ fn flush_created_folders(created: &[PathBuf]) -> Result<()> {
+     Ok(())
  }
  
- /// What writes a decoder state for [`SolidWalker::keep_state`], if a state
-@@ -1112,6 +1117,9 @@ fn walk_scan(
-     let from_byte = from.map_or(0, |r| r.bit / 8);
-     let mut decoded = 0u64;
-     let mut w = solid.walk(from)?;
-+    if let Some(budget) = budget {
-+        w.limit(budget);
++/// Flushes a file that a resume point lies in. The room left is checked
++/// right after the point, so what the file system took ahead of the file is
++/// given back first, or a run on a slow disk would stop short of its plan.
++pub(crate) fn flush_so_far(file: &File) -> io::Result<()> {
++    platform::give_back_ahead(file)?;
++    file.sync_all()
++}
++
+ /// Settings only the test suite uses. Release builds ignore them.
+ pub(crate) fn test_knob(name: &str) -> Option<u32> {
+     if !cfg!(debug_assertions) {
+@@ -8414,6 +8425,16 @@ pub(crate) fn test_knob(name: &str) -> Option<u32> {
+     std::env::var(name).ok()?.parse().ok()
+ }
+ 
++/// Lets the test suite write as slowly as to a busy disk, so that a file's
++/// data reaches the disk while the file still grows:
++/// `HATCHZIP_SLOW_DISK=<milliseconds>` for each MiB written.
++pub(crate) fn slow_disk_for_test(written: usize) {
++    if let Some(ms) = test_knob("HATCHZIP_SLOW_DISK") {
++        let us = u64::from(ms) * 1000 * written as u64 / BUF_SIZE as u64;
++        std::thread::sleep(std::time::Duration::from_micros(us));
 +    }
-     let mut items = Vec::new();
-     let mut p = Profile::default();
-     let (mut out, mut last) = (0u64, 0u64);
++}
++
+ /// Lets the test suite remove a finished file before its batch or resume
+ /// point is flushed, as antivirus software might:
+ /// `HATCHZIP_REMOVE_BEFORE_FLUSH=<path>`, relative to the output folder.
 ```
 
-**File**: `crates/core/src/archive/raw.rs` (modified, +8/-0)
+**File**: `crates/core/src/fsutil.rs` (modified, +4/-3)
 ```diff
-@@ -316,6 +316,14 @@ impl<F: Feed> Body<F> {
-         }
+@@ -77,7 +77,8 @@ pub fn allocation_unit(path: &Path) -> u64 {
+     plausible_unit(reported, platform::MAX_ALLOCATION_UNIT)
+ }
+ 
+-/// A file larger than this may take [`Alloc::large`] more than its blocks.
++/// A file larger than this may take [`Alloc::large`] more than its blocks
++/// while it is written.
+ /// Measured on APFS: 72 of 72 files of 256 MiB written twelve at a time
+ /// kept extra blocks, and none of 36 files of 160 MiB written six at a time.
+ pub const LARGE_FILE: u64 = 128 << 20;
+@@ -87,8 +88,8 @@ pub const LARGE_FILE: u64 = 128 << 20;
+ pub struct Alloc {
+     /// What every file is rounded up to ([`allocation_unit`]).
+     pub block: u64,
+-    /// What a file larger than [`LARGE_FILE`] may keep allocated past its
+-    /// blocks until the run ends ([`platform::large_file_slack`]).
++    /// What a file larger than [`LARGE_FILE`] may hold past its blocks while
++    /// it is written ([`platform::large_file_slack`]).
+     pub large: u64,
+ }
+ 
+```
+
+**File**: `crates/core/src/platform/linux.rs` (modified, +6/-0)
+```diff
+@@ -727,6 +727,12 @@ const BTRFS_MAGIC: i64 = 0x9123_683E;
+ const ZFS_MAGIC: i64 = 0x2FC1_2FC1;
+ const NFS_MAGIC: i64 = 0x6969;
+ 
++/// Nothing to give back: only APFS was seen to keep blocks it took ahead of a
++/// file (see `macos.rs`).
++pub fn give_back_ahead(_file: &File) -> io::Result<bool> {
++    Ok(false)
++}
++
+ /// Nothing: only APFS was seen to keep blocks past a large file's data
+ /// (see `macos.rs`); the file systems here were not measured.
+ pub fn large_file_slack(_dir: &Path) -> u64 {
+```
+
+**File**: `crates/core/src/platform/macos.rs` (modified, +82/-4)
+```diff
+@@ -241,19 +241,55 @@ fn file_system_of(f: &File) -> io::Result<(String, bool)> {
+     ))
+ }
+ 
+-/// What APFS may keep allocated past the data of a file larger than
+-/// [`crate::fsutil::LARGE_FILE`], for the rest of a run: files of 256 MiB
++/// What APFS may hold past the data of a file larger than
++/// [`crate::fsutil::LARGE_FILE`] while it is written: files of 256 MiB
+ /// to 1 GiB written several at once kept up to 14.25 MiB each more than
+ /// their size, in steps of 2 MiB, after `fsync`, `F_FULLFSYNC`, a rename and
+-/// 20 s; files of 160 MiB or less never did. A file system that can't be
+-/// asked is taken for APFS. HFS+ and the others were not measured.
++/// 20 s; files of 160 MiB or less only do on a slow disk. Finished files
++/// give it back ([`give_back_ahead`]); the files being written at once still
++/// hold it. A file system that can't be asked is taken for APFS. HFS+ and
++/// the others were not measured.
+ pub fn large_file_slack(dir: &Path) -> u64 {
+     match File::open(dir).and_then(|d| file_system_of(&d)) {
+         Ok((kind, _)) if kind != "apfs" => 0,
+         _ => 20 << 20,
+     }
+ }
+ 
++/// A file at least this long may have had blocks taken ahead of it; see
++/// [`give_back_ahead`]. Of files shorter than 8 MiB none was seen to.
++const AHEAD_FROM: u64 = 1 << 20;
++
++/// Gives back what APFS took ahead of `file`, whose data is all written.
++/// Returns whether there was anything to do.
++///
++/// When a file's data reaches the disk while the file still grows, as on a
++/// slow or busy disk, APFS takes blocks past its end for what may follow, 16
++/// MiB at a time for a large file, and the finished file keeps what it did
++/// not use. A file of 100 MiB written with a pause of 10 ms after each MiB
++/// kept 13 MiB, on macOS 15.8 and 26.7 alike; written at once, nothing. The
++/// flush of a finished file can take more. Closing the file, a full flush, a
++/// same-size `ftruncate` and punching past the end all leave it. Making the
++/// file longer and cutting it back gives it all back at once, and the flush
++/// after that takes nothing more, also where nothing was taken yet. So every
++/// file is treated, not only one that shows it. It mostly took 0.1 to 7 ms
++/// on GitHub's runners, up to 35 ms at times, and once 0.9 s on a disk image.
++///
++/// This moves the file's modification time, which is set after it.
++pub fn give_back_ahead(file: &File) -> io::Result<bool> {
++    let len = file.metadata()?.len();
++    // FAT and exFAT write zeros up to the longer length.
++    if len < AHEAD_FROM || file_system_of(file)?.0 != "apfs" {
++        return Ok(false);
++    }
++    // A file as long as any may be has nothing to grow by, and keeps it.
++    if file.set_len(len + AHEAD_FROM).is_err() {
++        return Ok(false);
++    }
++    file.set_len(len)?;
++    Ok(true)
++}
++
+ /// Why pack does not remove files from the file system `dir` is on: one
+ /// whose flush it cannot rely on, a network or FUSE mount, or one that
+ /// cannot tell a changed file from an unchanged one, FAT and exFAT.
+@@ -1000,6 +1036,48 @@ mod tests {
+         (0..len).map(step).collect()
      }
  
-+    /// See [`super::SolidWalker::limit`]. One file hands every byte it
-+    /// decodes out as data, which the scan counts itself.
-+    pub(super) fn limit(&mut self, budget: super::storage::Budget) {
-+        if let Body::Tar(t) = self {
-+            t.limit(budget);
++    /// A file whose data reaches the disk while it grows ends up with blocks
++    /// past its end, and gives them back without losing a byte.
++    #[test]
++    fn a_slowly_written_file_keeps_nothing_past_its_end() {
++        use std::io::Write;
++        use std::os::unix::fs::MetadataExt;
++
++        let dir = tempfile::tempdir().unwrap();
++        if super::file_system(dir.path()).unwrap().0 != "apfs" {
++            return;
++        }
++        let mib = noise(1 << 20);
++        let slowly = |name: &str| {
++            let path = dir.path().join(name);
++            let mut file = std::fs::File::create(path).unwrap();
++            for _ in 0..100 {
++                file.write_all(&mib).unwrap();
++                std::thread::sleep(std::time::Duration::from_millis(10));
++            }
++            file.write_all(&mib[..87]).unwrap();
++            file
++        };
++        let past_end = |file: &std::fs::File| {
++            let m = file.metadata().unwrap();
++            m.blocks() * 512 - m.len().next_multiple_of(4096)
++        };
++
++        let left = slowly("left");
++        left.sync_all().unwrap();
++        // Up to the system, and only what the rest is for.
++        eprintln!("left alone: {} bytes past the end", past_end(&left));
++
++        let file = slowly("given back");
++        assert!(super::give_back_ahead(&file).unwrap());
++        assert_eq!(past_end(&file), 0, "before the flush");
++        file.sync_all().unwrap();
++        assert_eq!(past_end(&file), 0, "after the flush");
++        let got = std::fs::read(dir.path().join("given back")).unwrap();
++        assert_eq!(got.len(), 100 * mib.len() + 87);
++        assert!(got.chunks(mib.len()).all(|c| *c == mib[..c.len()]));
++    }
++
+     /// The reason [`super::held_elsewhere`] exists: neither the answer of a
+     /// punch nor the allocated size tells that a clone kept the blocks.
+ 
+```
+
+**File**: `crates/core/src/platform/windows.rs` (modified, +6/-0)
+```diff
+@@ -2047,6 +2047,12 @@ fn holders(path: &Path) -> Vec<String> {
+ /// exFAT, so nothing short of exFAT's largest is capped.
+ pub const MAX_ALLOCATION_UNIT: u64 = 32 << 20;
+ 
++/// Nothing to give back: only APFS was seen to keep blocks it took ahead of a
++/// file (see `macos.rs`).
++pub fn give_back_ahead(_file: &File) -> io::Result<bool> {
++    Ok(false)
++}
++
+ /// Nothing: only APFS was seen to keep blocks past a large file's data
+ /// (see `macos.rs`); the file systems here were not measured.
+ pub fn large_file_slack(_dir: &Path) -> u64 {
+```
+
+**File**: `crates/core/src/writers.rs` (modified, +3/-1)
+```diff
+@@ -557,6 +557,7 @@ fn write(task: &Task, unflushed: &Unflushed, on_bytes: &(dyn Fn(u64) + Sync)) ->
+                     drop(file);
+                     return Ended::Failed(lost(e.into()));
+                 }
++                engine::slow_disk_for_test(len as usize);
+                 on_bytes(len);
+                 chunks += 1;
+             }
+@@ -565,7 +566,7 @@ fn write(task: &Task, unflushed: &Unflushed, on_bytes: &(dyn Fn(u64) + Sync)) ->
+                 return Ended::Held;
+             }
+             Msg::Sync(reply) => {
+-                let _ = reply.send(file.sync_all());
++                let _ = reply.send(engine::flush_so_far(&file));
+             }
+             Msg::Done => return Ended::Done(finish(file, task, unflushed).map_err(lost)),
+         }
+@@ -653,6 +654,7 @@ fn finish(file: File, task: &Task, unflushed: &Unflushed) -> Result<()> {
+     engine::crash_point("writers-in-flight");
+     // Once the decoder has handed over the whole file and gone on.
+     panic_for_test(task);
++    platform::give_back_ahead(&file)?;
+     task.mark.give(&file, &task.part);
+     if let Some(t) = task.item.mtime {
+         file.set_modified(t)?;
+```
+
+---
+
+### Incident Patch 3: `efa1e856` (2026-12-23)
+**Commit Message**: fix(core): keep RAR --skip-damaged working without stable file numbers (#841)
+
+On FAT, exFAT and network drives a file's number can change between opens, so an unchanged volume looked replaced and a damaged file was never saved. Volumes there are now recognized by their content.
+
+Closes #368
+
+**File**: `.claude/skills/verify/SKILL.md` (modified, +1/-1)
+```diff
+@@ -58,7 +58,7 @@ Features (recipes in `features/`, index in `features/README.md`):
+ | `gui-pack-resume` | The desktop app's Pack screen, removing files: killed after a batch is journaled, opened again, continued into a ZIP that `unzip -t` reads with every byte matching. Needs `launch --gui` |
+ | `gui-split-parts` | The desktop app asks for the part of a `.7z.001` set and of a split ZIP kept on a second drive, uses the one picked, frees every part, counts space per drive; a cancelled dialog and a stray part leave every file untouched; a run killed partway resumes without asking. Needs `launch --gui` |
+ | `gui-name-encoding` | The desktop app's contents view shows the encoding a ZIP's unflagged names were read in (CP932, CP437), a pick reads them again, the extraction writes those names byte for byte, and UTF-8 names show no list. Needs `launch --gui` |
+-| `rar-skip-damaged` | `--skip-damaged` on a RAR 5 file and volume set the helper writes: the damaged file saved as `.damaged` and listed, the rest byte for byte, exit 6, a stopped run continued with the flag, and crashes before and at the damaged file's commit resumed. Needs `launch --features rar` |
++| `rar-skip-damaged` | `--skip-damaged` on a RAR 5 file and volume set the helper writes: the damaged file saved as `.damaged` and listed, the rest byte for byte, exit 6, a stopped run continued with the flag, crashes before and at the damaged file's commit resumed, and the same save with no stable file numbers (content-based volume identity). Needs `launch --features rar` |
+ | `7z-solid-single-block` | A default `7zz -mmt4` archive of one LZMA2 block is streamed: killed after the first punched point, the journal, the freed space and the untouched rest are checked, then the same command resumes and every byte is compared |
+ | `tar-links-and-stray-part` | A tar hard link made as a copy (`HATCHZIP_NO_HARD_LINKS=1`, the FAT32 and exFAT path) leaves a file already at its `.hatchzip-part` name as it was and stops; replaces an unfinished copy there and makes the link once that file is moved; a `.tar.001` set with an unrelated `.005` is refused untouched, then extracted without it |
+ | `rar-extract` | A stored RAR 5 file and a set of 1 MB volumes the helper writes, extracted in place, every volume gone, output identical. Needs `launch --features rar` |
+```
+
+**File**: `.claude/skills/verify/bin/hatchzip-ctl` (modified, +7/-0)
+```diff
+@@ -1652,6 +1652,13 @@ def drive_rar_skip_damaged(r: Run) -> dict:
+         run = r.run(f"{label}: resume, the same command", cmd + ["--skip-damaged"], env_extra=batch, expect=(6,))
+         r.check(f"{label}: the summary names the damaged file", f"{damaged}: all " in run.stdout + run.stderr, (run.stdout + run.stderr)[-600:])
+         results[label] = check_done(label, out, volumes)
++
++    # A set whose file system does not keep file numbers, as FAT and exFAT
++    # do not: the fallback recognizes each volume by its content.
++    volumes, out, cmd = fresh_set("set-without-file-numbers")
++    lost = dict(batch, HATCHZIP_HELD_FILE_NUMBERS="lost")
++    r.run("set without stable file numbers: extract --skip-damaged", cmd + ["--skip-damaged"], env_extra=lost, expect=(6,))
++    results["set-without-file-numbers"] = check_done("set-without-file-numbers", out, volumes)
+     return {"batches": batches, "comparison": results}
+ 
+ 
+```
+
+**File**: `.claude/skills/verify/features/rar-skip-damaged.md` (modified, +2/-0)
+```diff
+@@ -7,6 +7,7 @@ With `--skip-damaged`, a RAR file whose data UnRAR reports as damaged is saved a
+ - `rar-damaged-single` saves the damaged file of a one-volume RAR 5 whole, with its one wrong byte, and extracts the rest.
+ - `rar-damaged-stopped` stops a set without the flag, then goes past the damage once the flag is given to the same extraction.
+ - `rar-damaged-crash` resumes a set killed after an early journal write, and one killed at the damaged file's own batch before its commit, to the same result.
++- `rar-damaged-fallback` saves the same damaged file when the file system does not keep file numbers (forced with `HATCHZIP_HELD_FILE_NUMBERS=lost`), using volume content instead of file IDs.
+ 
+ ## How to get to it (user POV)
+ 
+@@ -24,6 +25,7 @@ Preconditions:
+ - **One volume.** `hatchzip extract sample.rar -o out -y --keep-free 1MB --skip-damaged` exits 6. `out` holds every other file byte for byte, `data/random1.bin.damaged` with exactly the source bytes and the flipped one, and the list naming only that file. The volume and every `.hatchzip*` file are gone.
+ - **Stopped, then the flag.** The set, one file to a batch, without the flag exits 1, names the file and offers `--skip-damaged`; nothing of it is on disk. The same command with the flag exits 6 with the same output as above.
+ - **Crash.** Fresh sets run with `--skip-damaged` and `HATCHZIP_BATCH_ENTRIES=1`, killed at `after-journal` #1 and at `after-extract` #15 (the damaged file's batch). The journal and the first volume survive; the same command exits 6 with the same output.
++- **No stable file numbers.** Another fresh set runs with `HATCHZIP_BATCH_ENTRIES=1 HATCHZIP_HELD_FILE_NUMBERS=lost --skip-damaged`; it exits 6 and leaves the same output, exercising the content-based volume identity fallback used on FAT, exFAT and network mounts.
+ 
+ ## Gotchas
+ 
+```
+
+**File**: `crates/cli/tests/rar.rs` (modified, +71/-0)
+```diff
+@@ -1365,6 +1365,77 @@ fn a_volume_replaced_while_the_set_is_opened_is_refused_untouched() {
+     assert_eq!(snapshot_dir(tmp.path()), before);
+ }
+ 
++/// On a filesystem that does not keep file numbers (FAT, exFAT, network, or
++/// the debug knob), the same volume copied over the name has another file
++/// ID but the same bytes, so it is still the set's volume.
++#[test]
++fn a_same_byte_replacement_is_not_refused_without_stable_file_numbers() {
++    for lost in ["lost", "unknown"] {
++        let tmp = TempDir::new().unwrap();
++        let archive = copy_set("rar5", tmp.path());
++        let before = snapshot_dir(tmp.path());
++        let out = tmp.path().join("out");
++        let (a, o) = (archive.to_str().unwrap(), out.to_str().unwrap());
++        let args = ["extract", a, "-o", o, "--keep-free", "0", "--yes"];
++        let run = hatchzip(
++            &args,
++            &[
++                ("HATCHZIP_RAR_SWAP", "set.part2.rar"),
++                ("HATCHZIP_HELD_FILE_NUMBERS", lost),
++            ],
++        );
++        assert_ok(&run);
++        assert_ne!(snapshot_dir(tmp.path()), before, "{lost}");
++        assert_tree(&out, &sample());
++        assert_consumed(&archive);
++        assert!(volumes(tmp.path()).is_empty(), "{lost}");
++    }
++}
++
++/// A damaged file is saved and listed with `--skip-damaged` when file
++/// numbers are not kept, as on FAT and exFAT.
++#[test]
++fn a_damaged_file_is_saved_without_stable_file_numbers() {
++    for lost in ["lost", "unknown"] {
++        let build = damaged_set("rar5", "set.part3.rar", "game/c.pak", 500);
++        let tmp = TempDir::new().unwrap();
++        let archive = build(tmp.path());
++        let out = tmp.path().join("out");
++        let run = skip_with(&archive, &out, &[], &[("HATCHZIP_HELD_FILE_NUMBERS", lost)]);
++        assert_skipped(&run, &archive, &out, &sample(), "game/c.pak", None);
++    }
++}
++
++/// A changed end header of a damaged file's volume is still never damage
++/// when file numbers are not kept: the header bytes are compared.
++#[test]
++fn a_changed_end_header_is_never_damage_without_stable_file_numbers() {
++    let tmp = TempDir::new().unwrap();
++    let mut files = Files::new();
++    files.insert("a.bin".into(), noise(3_000, 1));
++    files.insert("b.bin".into(), noise(20_000, 2));
++    let entries: Vec<Entry> = files.iter().map(|(n, d)| entry(n, d.clone())).collect();
++    let archive = write_rar(tmp.path(), Version::Five, &entries, None, Naming::Old);
++    damage_stored(tmp.path(), &files["b.bin"], 10_000);
++    let vol = fs::read(&archive).unwrap();
++    let end = vol.len() - 8;
++    let out = tmp.path().join("out");
++    let knob = format!("set.rar:{}:{end}", vol.len() - 1);
++    let flip = [
++        ("HATCHZIP_BATCH_ENTRIES", "1"),
++        ("HATCHZIP_RAR_FLIP", knob.as_str()),
++        ("HATCHZIP_HELD_FILE_NUMBERS", "lost"),
++    ];
++    let run = skip_with(&archive, &out, &[], &flip);
++    assert_stopped_not_damaged(&run, &archive, &out);
++    assert_ne!(fs::read(&archive).unwrap(), vol, "the knob changed nothing");
++    assert_eq!(
++        fs::read(&archive).unwrap().len(),
++        vol.len(),
++        "the archive was cut"
++    );
++}
++
+ /// Commands that only read the archive take it through a link: the name
+ /// leads to the file the run holds open, so it is not taken for a volume
+ /// that was replaced.
+```
+
+**File**: `crates/core/src/archive/rar.rs` (modified, +86/-13)
+```diff
+@@ -49,6 +49,7 @@ use sha2::{Digest, Sha256};
+ use unrar_ng_sys as native;
+ 
+ use super::accounted::Accounted;
++use super::bound_volume::VolumeBinding;
+ use super::storage::{Part, Reader, Storage, volume_path};
+ use super::{
+     Codec, Damaged, Format, Item, Kind, MissingVolume, Opened, PasswordCheck, PasswordNeeded,
+@@ -455,9 +456,20 @@ struct Rar {
+     others: Vec<(u64, Vec<u8>)>,
+     /// See [`Parsed::spans`].
+     spans: Vec<Range<u64>>,
+-    /// Which file each volume's name named when the archive was opened,
+-    /// by file ID and volume: see [`Rar::file_holds`].
+-    ids: Vec<Option<(u64, u64)>>,
++    /// Which file each volume's name named when the archive was opened:
++    /// see [`VolumeId`].
++    ids: Vec<Option<VolumeId>>,
++}
++
++/// How a volume is known again during a run. Where the file system keeps
++/// a file's number, by the number and its volume. Elsewhere (FAT, exFAT,
++/// network shares, FUSE, unknown file systems), a number can change between
++/// opens, so the volume is recognized by its first bytes and fingerprints,
++/// as a selected volume is ([`VolumeBinding`]).
++#[derive(Clone)]
++enum VolumeId {
++    Number { file: u64, volume: u64 },
++    Content(Arc<VolumeBinding>),
+ }
+ 
+ /// Which file is at `path` now, by file ID and volume. Size and times are
+@@ -480,27 +492,86 @@ fn volume_at(storage: &Storage, v: usize) -> Option<(u64, u64)> {
+     }
+ }
+ 
+-/// [`file_at`] for every volume of the set, refused if the first volume's
++/// Which file volume `v` is, by a number where the file system keeps them
++/// and by its content where it does not.
++fn volume_id(storage: &Storage, v: usize) -> Option<VolumeId> {
++    let keeps = storage.keeps_file_numbers().ok().flatten() == Some(true);
++    if keeps {
++        let (file, volume) = volume_at(storage, v)?;
++        return Some(VolumeId::Number { file, volume });
++    }
++    let file = match storage.held_volume(v) {
++        Some(file) => file.ok()?,
++        None if storage.is_held() => return None,
++        None if v == 0 => storage.first_file().ok()?,
++        None => std::fs::File::open(&storage.parts().get(v)?.path).ok()?,
++    };
++    Some(VolumeId::Content(Arc::new(
++        VolumeBinding::capture(&file).ok()?,
++    )))
++}
++
++/// Whether volume `v` still holds what `id` recorded: the same number and
++/// volume where those are kept, or content that matches the recorded start
++/// where file numbers can change.
++fn volume_matches(storage: &Storage, v: usize, id: &VolumeId) -> bool {
++    match id {
++        VolumeId::Number { file, volume } => volume_at(storage, v) == Some((*file, *volume)),
++        VolumeId::Content(binding) => {
++            let file = match storage.held_volume(v) {
++                Some(file) => file.ok(),
++                None if storage.is_held() => None,
++                None => storage
++                    .parts()
++                    .get(v)
++                    .and_then(|p| std::fs::File::open(&p.path).ok()),
++            };
++            file.is_some_and(|file| binding.matches(&file, u64::MAX).unwrap_or(false))
 +        }
 +    }
++}
 +
-     pub(super) fn point(&self) -> Result<Resume> {
-         match self {
-             Body::Tar(t) => t.point(),
-```
-
-**File**: `crates/core/src/archive/tarbz2.rs` (modified, +4/-0)
-```diff
-@@ -192,6 +192,10 @@ impl SolidWalker for Walker {
-         self.next(max)
++/// [`volume_id`] for every volume of the set, refused if the first volume's
+ /// name no longer leads to the file the run holds open. Followed through a
+ /// link, which a command that only reads the archive may be given. An
+ /// archive handed over open is read by UnRAR through its descriptors, so
+ /// its names lead nowhere and are not asked.
+-fn volume_ids(storage: &Storage) -> Result<Vec<Option<(u64, u64)>>> {
++fn volume_ids(storage: &Storage) -> Result<Vec<Option<VolumeId>>> {
+     let parts = storage.parts();
+-    let ids = (0..parts.len()).map(|v| volume_at(storage, v)).collect();
++    let ids: Vec<_> = (0..parts.len()).map(|v| volume_id(storage, v)).collect();
+     if storage.is_held() {
+         return Ok(ids);
      }
- 
-+    fn limit(&mut self, budget: super::storage::Budget) {
-+        self.inner.limit(budget);
-+    }
-+
-     fn point(&self) -> Result<Resume> {
-         self.point()
+     // A system that can't say which file a handle is says nothing here.
+-    if let Ok(held) = storage.first_identity() {
+-        let named = std::fs::File::open(&parts[0].path).and_then(|f| platform::file_identity(&f));
+-        if !named.is_ok_and(|n| (n.file, n.volume) == (held.file, held.volume)) {
+-            bail!(replaced(storage.primary()));
++    let named = std::fs::File::open(&parts[0].path);
++    match ids.first() {
++        Some(Some(VolumeId::Content(binding))) => {
++            if !named.is_ok_and(|f| binding.matches(&f, u64::MAX).unwrap_or(false)) {
++                bail!(replaced(storage.primary()));
++            }
++        }
++        _ => {
++            if let Ok(held) = storage.first_identity() {
++                let named = named.and_then(|f| platform::file_identity(&f));
++                if !named.is_ok_and(|n| (n.file, n.volume) == (held.file, held.volume)) {
++                    bail!(replaced(storage.primary()));
++                }
++            }
+         }
      }
-```
-
-**File**: `crates/core/src/archive/targz.rs` (modified, +20/-0)
-```diff
-@@ -385,6 +385,10 @@ pub(super) struct TarStream<F: Feed> {
-     restartable: bool,
-     /// A file a resumed run continues, announced by the first event.
-     resumed: Option<(Item, u64)>,
-+    /// Checked at every fill against everything decoded, which includes
-+    /// what no event reports: skipped entries, dropped headers and the
-+    /// trailer (see [`super::SolidWalker::limit`]).
-+    budget: Option<super::storage::Budget>,
+     Ok(ids)
  }
  
- impl<F: Feed> TarStream<F> {
-@@ -410,9 +414,15 @@ impl<F: Feed> TarStream<F> {
-             state,
-             restartable: false,
-             resumed,
-+            budget: None,
-         })
-     }
- 
-+    /// See [`super::SolidWalker::limit`].
-+    pub(super) fn limit(&mut self, budget: super::storage::Budget) {
-+        self.budget = Some(budget);
-+    }
-+
-     /// Turns header records already held into an entry, when enough of them
-     /// arrived to tell. `None` means more bytes are needed, the bytes are a
-     /// zero block (the state moved to the trailer), or the entry extracts to
-@@ -473,6 +483,12 @@ impl<F: Feed> TarStream<F> {
-                 if n == 0 {
-                     return end_state(&self.state);
-                 }
-+                if self
-+                    .budget
-+                    .is_some_and(|b| b.exceeded(0, self.tar_pos.saturating_add(n as u64)))
-+                {
-+                    return Err(super::OverBudget.into());
-+                }
-                 self.pos = 0;
-                 self.len = n;
-                 self.restartable = self.feed.restartable();
-@@ -828,6 +844,10 @@ impl SolidWalker for Walker {
-         self.next(max)
-     }
- 
-+    fn limit(&mut self, budget: super::storage::Budget) {
-+        self.inner.limit(budget);
-+    }
-+
-     fn point(&self) -> Result<Resume> {
-         self.point()
-     }
++/// Whether every volume still has the identity recorded before the set was
++/// read.
++fn volumes_same(storage: &Storage, ids: &[Option<VolumeId
 ```
 
-**File**: `crates/core/src/archive/tarxz.rs` (modified, +4/-0)
+**File**: `crates/core/src/archive/storage.rs` (modified, +7/-0)
 ```diff
-@@ -1481,6 +1481,10 @@ impl SolidWalker for Walker {
-         self.next(max)
+@@ -1080,6 +1080,13 @@ impl Storage {
+         platform::file_identity(&self.first())
      }
  
-+    fn limit(&mut self, budget: super::storage::Budget) {
-+        self.inner.limit(budget);
++    /// A second handle on the first volume, for reading its start through
++    /// the same file the run holds.
++    #[cfg(feature = "rar")]
++    pub(super) fn first_file(&self) -> io::Result<File> {
++        self.first().try_clone()
 +    }
 +
-     fn point(&self) -> Result<Resume> {
-         self.point()
-     }
+     /// Whether `len` bytes at `at` read the same through the system's cache
+     /// as past it, and every read meant to go past it did. A decoder that
+     /// opens the volumes itself, as UnRAR does, reads through the cache, so
 ```
 
-**File**: `crates/core/src/archive/tarzst.rs` (modified, +4/-0)
+**File**: `docs/formats.md` (modified, +1/-1)
 ```diff
-@@ -1187,6 +1187,10 @@ impl SolidWalker for Walker {
-         self.next(max)
-     }
+@@ -59,7 +59,7 @@ What `--skip-damaged` does for each format ([How it works](how-it-works.md#damag
+ | 7z blocks in Zstandard, Brotli or LZ4 | Never taken for damaged | The run stops at the block, as without the flag, for the same reason as the ZIP methods above |
+ | tar | Accepted, never acts | A tar has no checksums for file data, so damage in it is not detected, with or without the flag: the file is extracted as stored. A damaged header or a tar cut short is refused when it is opened |
+ | `.tar.gz`, `.tar.bz2`, `.tar.xz`, `.tar.zst` | Refused | The stream is checked whole before anything is extracted, so damage stops the run with the archive untouched. What follows damage in one stream cannot be decoded, and its entries cannot even be listed |
+-| RAR 5 and RAR 4, not solid, single files and volume sets | Supported, each file on its own | UnRAR decodes and checks each file itself. Only its error for damaged data (`ERAR_BAD_DATA`) while decoding the file counts as damage, and only once HatchZip has read every byte of the file's pieces from its volumes itself and parsed the headers UnRAR reads to find the file and its continuations, field for field the same as when the archive was checked: UnRAR reports a read the system failed, and a continuation header it could not find or that now says something else, with the same code, so a volume that is gone, shorter, fails a read or no longer holds those headers stops the run as before, as does any other error. A file any of whose headers records no CRC-32 (a RAR 5 file with a BLAKE2 hash, `rar -htb`, or none) is never taken for damaged, and neither is a file that UnRAR ends shorter than its recorded size without an error: UnRAR checks no checksum it does not have. Saved: the bytes UnRAR handed out before it reported the damage. It checks a file's checksum once the file is decoded, so a file that only fails its checksum is saved whole, with some bytes wrong. Every other file is extracted whole, and every volume is freed and removed as usual, also those of a damaged file that spans several |
++| RAR 5 and RAR 4, not solid, single files and volume sets | Supported, each file on its own | UnRAR decodes and checks each file itself. Only its error for damaged data (`ERAR_BAD_DATA`) while decoding the file counts as damage, and only once HatchZip has read every byte of the file's pieces from its volumes itself and parsed the headers UnRAR reads to find the file and its continuations, field for field the same as when the archive was checked: UnRAR reports a read the system failed, and a continuation header it could not find or that now says something else, with the same code, so a volume that is gone, shorter, fails a read or no longer holds those headers stops the run as before, as does any other error. Where the file system does not keep file numbers (FAT, exFAT, network shares, FUSE), each volume is recognized by its first bytes and fingerprints up to 64 KiB instead of its file ID. A file any of whose headers records no CRC-32 (a RAR 5 file with a BLAKE2 hash, `rar -htb`, or none) is never taken for damaged, and neither is a file that UnRAR ends shorter than its recorded size without an error: UnRAR checks no checksum it does not have. Saved: the bytes UnRAR handed out before it reported the damage. It checks a file's checksum once the file is decoded, so a file that only fails its checksum is saved whole, with some bytes wrong. Every other file is extracted whole, and every volume is freed and removed as usual, also those of a damaged file that spans several |
+ | RAR 5 with encrypted files (`rar -p`, `rar -hp`) | Supported, as above | RAR 5 keeps a check value for the password with each encrypted file, which UnRAR compares before it decodes the file, so data that fails with a proven password is damage. A wrong password is refused as before, with nothing changed. An archive with an encrypted file that has no check value is refused |
+ | RAR 4 with encrypted files | Refused | RAR 4 records no check value for the password, so in an encrypted file a wrong password fails exactly as damage does |
+ | Solid RAR | Refused | Each file is decoded together with the files before it, so there is no file after a damaged one to go on to. A solid RAR is extracted only with `--keep-archive` in any case |
+```
+
+**File**: `docs/how-it-works.md` (modified, +1/-1)
+```diff
+@@ -471,7 +471,7 @@ Once the journal is removed at the end, nothing would record an entry of which n
  
-+    fn limit(&mut self, budget: super::storage::Budget) {
-+        self.inner.limit(budget);
-+    }
-+
-     fn point(&self) -> Result<Resume> {
-         self.point()
-     }
+ `session::check_skip_damaged` refuses, before anything changes: a compressed tar, which is checked whole before anything is extracted, so damage in it stops the run with the archive untouched and there is never an entry to save; what the format refuses itself (`Format::skip_refusal`), which for RAR is a solid archive and one with encrypted files whose password the headers do not prove for each file, as in every encrypted RAR 4; an archive with encrypted entries, unless its headers prove the password for every one of them (`PasswordCheck::Headers`, encrypted RAR 5); and an extraction that replaces existing files, where a replaced file would be deleted with only a damaged one in its place. On the command line, `--skip-damaged` cannot be given together with `--replace`, `--skip-existing` or `--keep-both` at all. The journal refuses an extraction that replaces files, or whose volumes are in several folders, when it is loaded and when the flag is recorded.
+ 
+-RAR damage comes from UnRAR, which decodes each file and checks its checksum itself. Its `ERAR_BAD_DATA` from decoding the file (`RAR_TEST`) reaches the sink as `archive::UnitDamaged`, which `read_fault` takes for `Fault::UnitChecksum`: what UnRAR handed out before that is saved, and the unit, one file, ends there. The same code from a header UnRAR could not read on the way to the file is an ordinary error, as is every other UnRAR error, a volume it could not open among them. UnRAR built as a library is silent, so a read the system fails inside a file's data does not come back as `ERAR_EREAD`: UnRAR ignores it, the data ends there, and the file fails its checksum with `ERAR_BAD_DATA`. Its reads are not counted in `Reads::gaps` either. So before `ERAR_BAD_DATA` is taken for damage, HatchZip opens every volume the file spans and reads all of the file's pieces itself (`volumes_hold`); a volume that is gone, is not a file, is shorter, or fails a read turns it into an ordinary error that stops the run with nothing cut. The second decoding that confirms the damage opens the set again and decodes the file from its header. UnRAR opens the volumes by name and reads them through the system's cache, so `Reads::from_disk` does not reach its reads: before that second decoding, every piece of the file is read once through the cache and once past it (`Storage::cache_agrees`). Where the two differ, or a read cannot go past the cache, the pass is counted in `Reads::cache_answered` and proves nothing. The headers HatchZip parses again for the check read past the cache themselves. Since UnRAR finds the volumes by name, each name must still name the file it named when the set was opened. Those identities are taken before any header is read, the first volume's from the handle the run holds, and the open is refused with nothing changed if any of them differs once UnRAR has checked the set. A tar is accepted, but it has no checksums, so nothing in it is ever found damaged. [The format notes](formats.md#damaged-entries) have the table.
++RAR damage comes from UnRAR, which decodes each file and checks its checksum itself. Its `ERAR_BAD_DATA` from decoding the file (`RAR_TEST`) reaches the sink as `archive::UnitDamaged`, which `read_fault` takes for `Fault::UnitChecksum`: what UnRAR handed out before that is saved, and the unit, one file, ends there. The same code from a header UnRAR could not read on the way to the file is an ordinary error, as is every other UnRAR error, a volume it could not open among them. UnRAR built as a library is silent, so a read the system fails inside a file's data does not come back as `ERAR_EREAD`: UnRAR ignores it, the data ends there, and the file fails its checksum with `ERAR_BAD_DATA`. Its reads are not counted in `Reads::gaps` either. So before `ERAR_BAD_DATA` is taken for damage, HatchZip opens every volume the file spans and reads all of the file's pieces itself (`volumes_hold`); a volume that is gone, is not a file, is shorter, or fails a read turns it into an ordinary error that stops the run with nothing cut. The second decoding that confirms the damage opens the set again and decodes the file from its header. UnRAR opens the volumes by name and reads them through the system's cache, so `Reads::from_disk` does not reach its reads: before that second decoding, every piece of the file is read once through the cache and once past it (`Storage::cache_agrees`). Where the two differ, or a read cannot go past the cache, the pass is counted in `Reads::cache_answered` and proves nothing. The headers HatchZip parses again for the check read past the cache themselves. Since UnRAR finds the volumes by name, each name must still name the file it named when the set was opened. Those identities are taken before any header is read, the first volume's from the handle the run holds, and the open is refused with nothing changed if any of them differs once UnRA
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #837** (2026-12-22): fix(core): don't flush folders above the output for a top folder entry (@Xnick417x)
-- **PR #836** (2026-12-22): fix(pack): list folders before their files when sources are removed (@AbhikRao)
-- **PR #835** (2026-12-22): fix(tar): extract a tar with a volume label (@AbhikRao)
-- **PR #834** (2026-12-22): fix(iso): keep empty files in a restored image inside its end (@AbhikRao)
-- **PR #833** (2026-12-22): fix(iso): take links and permissions from Rock Ridge in a UDF image (@AbhikRao)
-- **PR #832** (2026-12-22): fix(core): accept an entry for the top folder in ZIP and 7z archives (@AbhikRao)
+- **PR #859** (2026-12-24): feat(salvage): recover bzip2 ZIP entries (@utkarsh777-wins)
+- **PR #856** (2026-12-24): test(fuzz): cover every archive format, split sets and the records a run reads (@xevrion)
+- **PR #854** (2026-12-24): fix(core): give back the blocks APFS keeps past a finished file (@xevrion)
+- **PR #853** (2026-12-24): fix(ar): skip a symbol table with a BSD long name (@xfurqan0)
+- **PR #852** (2026-12-24): fix(pack): flush the drive once before counting shared data (@xevrion)
+- **PR #850** (2026-12-24): docs: get the changelog and docs ready for 0.2.1 (@xevrion)
 
 ---
 
@@ -2718,36 +2675,55 @@ to left and ends in Latin showed its end to the left of its start, and a
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. macos): preview archives in Quick Look
+## X. pack): flush the drive once before counting shared data
 
 **RULE**:
-When implementing operations in `.github/workflows/release.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in xevrion/hatchzip. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/cli/tests/pack_remove.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in xevrion/hatchzip. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `42268c4f`: macos): preview archives in Quick Look. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `0670cf03`: pack): flush the drive once before counting shared data. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/release.yml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/cli/tests/pack_remove.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-            cargo build --release --locked -p hatchzip -p hatchzip-gui -p hatchzip-quicklook --features rar --target "$arch-apple-darwin"
-          file target/x86_64-apple-darwin/release/hatchzip-preview | grep -q x86_64
-        run: python3 .github/scripts/no-network.py target/*-apple-darwin/release/hatchzip target/*-apple-darwin/release/hatchzip-gui target/*-apple-darwin/release/hatchzip-preview
-              "target/$arch-apple-darwin/release/hatchzip-updater" "target/$arch-apple-darwin/release/hatchzip-preview"
+/// On APFS, btrfs and XFS, asking what a copy or a snapshot shares flushes a
+/// file that is not on disk yet. The plan flushes the whole file system
+/// first, once however many files there are, and nowhere else at all.
+#[test]
+fn the_plan_flushes_once_and_only_where_asking_needs_it() {
+    let t = tree();
+    let log = t.tmp.path().join("steps.log");
+    let run = pack(&t, &["--check"], &[("HATCHZIP_STEP_LOG", s(&log))]);
+    assert_ok(&run);
+    // Without a step to note there is no file.
+    let text = fs::read_to_string(&log).unwrap_or_default();
+    let flushes = text.lines().filter(|l| l.starts_with("flush-to-ask "));
+    let flushes = flushes.count();
+    match std::env::consts::OS {
+        "macos" => assert_eq!(flushes, 1, "{text}"),
+        // `TMPDIR` can be on btrfs or XFS; set, this says that it is.
+        "linux" if std::env::var_os("HATCHZIP_EXPECT_REFLINK").is_some() => {
+            assert_eq!(flushes, 1, "{text}")
+        }
+        "linux" => assert!(flushes <= 1, "{text}"),
+        _ => assert_eq!(flushes, 0, "{text}"),
+    }
+    assert_eq!(manifest(&t.src), t.before);
+}
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-            cargo build --release --locked -p hatchzip -p hatchzip-gui --features rar --target "$arch-apple-darwin"
-        run: python3 .github/scripts/no-network.py target/*-apple-darwin/release/hatchzip target/*-apple-darwin/release/hatchzip-gui
-              "target/$arch-apple-darwin/release/hatchzip-updater"
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `42268c4f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `0670cf03` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

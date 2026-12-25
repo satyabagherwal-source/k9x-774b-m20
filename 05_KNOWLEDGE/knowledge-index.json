@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-25T07:46:55.326Z",
+  "last_updated": "2026-12-25T08:00:07.559Z",
   "total_verified_learnings": 9407,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 40803,
+  "total_items": 40812,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -238766,10 +238766,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-skyhook-io-radar-architecture-intelligence-skyhook-io-radar-core-invariants.md",
       "title": "Architecture Intelligence: skyhook-io/radar Core Invariants",
       "repository": "skyhook-io/radar",
-      "source_version": "8b64fdf2",
-      "content_hash": "d5bd3e71ed827f81f4c7e1b810463c88c38210e8d2b493b0841622e53881d4d3",
+      "source_version": "eff18210",
+      "content_hash": "777b601bc9da4ed985a2aac5458b43b58b441685baab6ccbcb995c3bf995e6b6",
       "domain_letter": "G",
-      "persisted_at": "2026-12-24T02:53:08.914Z"
+      "persisted_at": "2026-12-25T07:59:59.170Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-skyhook-io-radar": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-skyhook-io-radar",
@@ -238778,10 +238778,10 @@
       "relative_path": "08_VERIFICATION/skyhook-io-radar-verification-protocol-empirical-defect-shield-for-skyhook-io-ra.md",
       "title": "Verification Protocol: Empirical Defect Shield for skyhook-io/radar",
       "repository": "skyhook-io/radar",
-      "source_version": "8b64fdf2",
-      "content_hash": "80c3661de3b7f5d29476b4b53882414e67dc86bea6f6e6411fe0554c9efd814f",
+      "source_version": "eff18210",
+      "content_hash": "8739d1bda1c51e584fa81c1a093c8ccd6050ee6c5ce33187937c88816bfc89b5",
       "domain_letter": "K",
-      "persisted_at": "2026-12-24T02:53:09.376Z"
+      "persisted_at": "2026-12-25T07:59:59.480Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-deepseek-ai-deepseek-v3-2-learnings-core-inva": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-deepseek-ai-deepseek-v3-2-learnings-core-inva",
@@ -238815,9 +238815,9 @@
       "title": "Architecture Intelligence: skyhook-io-radar-learnings Core Invariants",
       "repository": "skyhook-io-radar-learnings",
       "source_version": "HEAD",
-      "content_hash": "dbfeb91ade3489ebf4f7cf4bab468cca3596a958714341784a1b1f0cf3d38eb6",
+      "content_hash": "dcd746ec70c5facc2a61a20cfa2229463fb985d5206bd0a1bc3d0f8bf2aae626",
       "domain_letter": "G",
-      "persisted_at": "2026-12-24T02:53:18.634Z"
+      "persisted_at": "2026-12-25T08:00:07.243Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-skyhook-io-radar-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-skyhook-io-radar-learnings",
@@ -238827,9 +238827,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for skyhook-io-radar-learnings",
       "repository": "skyhook-io-radar-learnings",
       "source_version": "HEAD",
-      "content_hash": "b572c674ccc39725ca91c1dc8758311f668e06a7e22263a295ead7cb7838d90d",
+      "content_hash": "c6d40f42ba35ec25dccf7bb1b04d1a49fb1170c2a6ed2af1d156b9f114e46088",
       "domain_letter": "K",
-      "persisted_at": "2026-12-24T02:53:19.067Z"
+      "persisted_at": "2026-12-25T08:00:07.559Z"
     },
     "learn-huggingface-qwen-qwen3-vl-8b-instruct": {
       "learning_id": "learn-huggingface-qwen-qwen3-vl-8b-instruct",
@@ -268190,8 +268190,8 @@
       "slug": "jacklandrin-onlyswitch",
       "platform": "github",
       "source_url": "https://github.com/jacklandrin/OnlySwitch",
-      "source_version": "ea87aa0c",
-      "content_hash": "181c86f1320236934465ab02f0ffdf8f6cf1f565c0dcebe8a7698cd8fc733f22",
+      "source_version": "d05a8adc",
+      "content_hash": "a3af599f92d4955b634f8eeeb312ec7f3b23be2b90313b4b6b53d84961234968",
       "dossier_path": "07_PROJECT_LEARNING/jacklandrin-onlyswitch-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/jacklandrin-onlyswitch-learnings.md",
       "promoted_rules": [
@@ -268234,6 +268234,11 @@
           "number": 15271,
           "title": "persist per-key switch selections using the inspector UUID",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15881,
+          "title": "keep the sound mixer from hanging the app when an audio device disappears",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -268241,7 +268246,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-21T13:41:50.535Z",
+      "verified_at": "2026-12-25T07:59:55.943Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -268295,10 +268300,10 @@
       "relative_path": "08_VERIFICATION/jacklandrin-onlyswitch-verification-protocol-empirical-defect-shield-for-jacklan.md",
       "title": "Verification Protocol: Empirical Defect Shield for jacklandrin/OnlySwitch",
       "repository": "jacklandrin/OnlySwitch",
-      "source_version": "ea87aa0c",
-      "content_hash": "9736e024e454dcb192ee85c74ba8ef9df37407f7cb8b5cc8a583d197562017cc",
+      "source_version": "d05a8adc",
+      "content_hash": "d14fcca86bb5ce3f488d8d45a2a3c407fa5783dd97db55839ddb7aed0cd111e6",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T13:41:52.612Z"
+      "persisted_at": "2026-12-25T07:59:57.970Z"
     },
     "rule-8631": {
       "learning_id": "rule-8631",
@@ -268382,9 +268387,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for jacklandrin-onlyswitch-learnings",
       "repository": "jacklandrin-onlyswitch-learnings",
       "source_version": "HEAD",
-      "content_hash": "5939761e54ed2be441093a8305a1300139070a004fb69f09ce541306f9566446",
+      "content_hash": "d7e3f6167f14beaa3cd066f17e121daf78e856c6d69073bfef1bf4a449c996ed",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T13:42:04.352Z"
+      "persisted_at": "2026-12-25T08:00:05.657Z"
     },
     "learn-github-actix-actix-web": {
       "learning_id": "learn-github-actix-actix-web",
@@ -322644,8 +322649,8 @@
       "slug": "xevrion-hatchzip",
       "platform": "github",
       "source_url": "https://github.com/xevrion/hatchzip",
-      "source_version": "833af3eb",
-      "content_hash": "98b61ac22d2e34630459d8f6ce0cbc1e517a993164a899ebc1c0a3eece75042c",
+      "source_version": "bb2c0574",
+      "content_hash": "08afd676d4dfbd06ebe532a839949edb8b818ed3e0177165a923bf81b8af6f22",
       "dossier_path": "07_PROJECT_LEARNING/xevrion-hatchzip-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/xevrion-hatchzip-learnings.md",
       "promoted_rules": [
@@ -322763,6 +322768,11 @@
           "number": 15519,
           "title": "preview archives in Quick Look",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15880,
+          "title": "flush the drive once before counting shared data",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -322770,7 +322780,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-22T22:44:04.572Z",
+      "verified_at": "2026-12-25T07:59:49.941Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -322824,10 +322834,10 @@
       "relative_path": "08_VERIFICATION/xevrion-hatchzip-verification-protocol-empirical-defect-shield-for-xevrion-hatch.md",
       "title": "Verification Protocol: Empirical Defect Shield for xevrion/hatchzip",
       "repository": "xevrion/hatchzip",
-      "source_version": "833af3eb",
-      "content_hash": "ac52b6a77e90a10216523d6e9f3f5adb8c24e14475767ef2555620d592b73b3a",
+      "source_version": "bb2c0574",
+      "content_hash": "c9c6938bc6a700b32e35831e2443f713a33162a88f8d5dddfda60bd7da1bf56b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T22:44:07.065Z"
+      "persisted_at": "2026-12-25T07:59:51.470Z"
     },
     "rule-9378": {
       "learning_id": "rule-9378",
@@ -322887,9 +322897,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for xevrion-hatchzip-learnings",
       "repository": "xevrion-hatchzip-learnings",
       "source_version": "HEAD",
-      "content_hash": "4f898a6e34e4652d59f09449a2ed52881e3d8700efa9ffb7a2d074bf921e5960",
+      "content_hash": "51ea6058e1fc89f55ec8dc9623c5808093aa70170c303784f884c86b01a6714b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T22:44:23.150Z"
+      "persisted_at": "2026-12-25T08:00:03.695Z"
     },
     "rule-9379": {
       "learning_id": "rule-9379",
@@ -347303,10 +347313,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-xevrion-hatchzip-architecture-intelligence-xevrion-hatchzip-core-invariants.md",
       "title": "Architecture Intelligence: xevrion/hatchzip Core Invariants",
       "repository": "xevrion/hatchzip",
-      "source_version": "833af3eb",
-      "content_hash": "a99dc82b3b339e0d58b05fc371ce53c704e3c942def1b3ba2cdec0b583d64d73",
+      "source_version": "bb2c0574",
+      "content_hash": "1ed09026f68bbddc1e9d50afd4cd06b8947630c3a439f77feec4fd9c343ccbd5",
       "domain_letter": "G",
-      "persisted_at": "2026-12-22T22:44:06.512Z"
+      "persisted_at": "2026-12-25T07:59:51.159Z"
     },
     "rule-9921": {
       "learning_id": "rule-9921",
@@ -347354,9 +347364,9 @@
       "title": "Architecture Intelligence: xevrion-hatchzip-learnings Core Invariants",
       "repository": "xevrion-hatchzip-learnings",
       "source_version": "HEAD",
-      "content_hash": "9ab5197fca066a498cf45287fb5bd11899c12dd8fb847d85d90f7af1770a107e",
+      "content_hash": "1296c1f36b9d56f7ba4781613bf9b93021b0694bd4f475f0ffac285a43cad362",
       "domain_letter": "G",
-      "persisted_at": "2026-12-22T22:44:22.744Z"
+      "persisted_at": "2026-12-25T08:00:03.386Z"
     },
     "rule-9922": {
       "learning_id": "rule-9922",
@@ -481986,10 +481996,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-jacklandrin-onlyswitch-architecture-intelligence-jacklandrin-onlyswitch-core-inv.md",
       "title": "Architecture Intelligence: jacklandrin/OnlySwitch Core Invariants",
       "repository": "jacklandrin/OnlySwitch",
-      "source_version": "35ca0f0f",
-      "content_hash": "ac8c848c9b320aa00e8a11cf1add0cdb604df06c279341b5e54f953f61ca71f3",
+      "source_version": "d05a8adc",
+      "content_hash": "af54accfad4fbdf237b1f5f08c1713f1cde26eaa686afe15f2c33f87b3bf0c8e",
       "domain_letter": "G",
-      "persisted_at": "2026-12-14T18:34:07.017Z"
+      "persisted_at": "2026-12-25T07:59:57.219Z"
     },
     "rule-13394": {
       "learning_id": "rule-13394",
@@ -482025,9 +482035,9 @@
       "title": "Architecture Intelligence: jacklandrin-onlyswitch-learnings Core Invariants",
       "repository": "jacklandrin-onlyswitch-learnings",
       "source_version": "HEAD",
-      "content_hash": "756bb7f468ad763b22844f32bc37954b6cb98c556e8568385c401a86078a4ad6",
+      "content_hash": "3bf02c00e44b6892ed2b102c1e59f78d647f777092080c558c78bff8722be56e",
       "domain_letter": "G",
-      "persisted_at": "2026-12-14T18:34:17.766Z"
+      "persisted_at": "2026-12-25T08:00:05.072Z"
     },
     "rule-13395": {
       "learning_id": "rule-13395",
@@ -574508,6 +574518,118 @@
       "content_hash": "551909d88703614891e04295cf21eed8cf8e130053951fb4c7f3f0b114e3a4cf",
       "domain_letter": "L",
       "persisted_at": "2026-12-25T07:46:51.680Z"
+    },
+    "rule-15880": {
+      "learning_id": "rule-15880",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15880,
+      "title": "flush the drive once before counting shared data",
+      "source_url": "https://github.com/xevrion/hatchzip",
+      "source_version": "bb2c0574",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-25T07:59:49.941Z"
+    },
+    "candidate_directive-flush-the-drive-once-before-counting-shared-data": {
+      "item_id": "candidate_directive-flush-the-drive-once-before-counting-shared-data",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-9TSL-flush-the-drive-once-before-counting-shared-data.md",
+      "title": "flush the drive once before counting shared data",
+      "repository": "xevrion/hatchzip",
+      "source_version": "bb2c0574",
+      "content_hash": "13f538495e8d269dede9c673e57e22e4507ab4a3f76860ae023354ff8ef050ec",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-25T07:59:50.807Z"
+    },
+    "rule-15881": {
+      "learning_id": "rule-15881",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15881,
+      "title": "keep the sound mixer from hanging the app when an audio device disappears",
+      "source_url": "https://github.com/jacklandrin/OnlySwitch",
+      "source_version": "d05a8adc",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-25T07:59:55.943Z"
+    },
+    "candidate_directive-keep-the-sound-mixer-from-hanging-the-app-when-an-audio-device-disappears": {
+      "item_id": "candidate_directive-keep-the-sound-mixer-from-hanging-the-app-when-an-audio-device-disappears",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-A4IH-keep-the-sound-mixer-from-hanging-the-app-when-an-audio-device-disappears.md",
+      "title": "keep the sound mixer from hanging the app when an audio device disappears",
+      "repository": "jacklandrin-onlyswitch-learnings",
+      "source_version": "HEAD",
+      "content_hash": "316e3e91a51d093a04bb54ff0201ae77991d35cb4b54040a21c4c41f75eb0c54",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-25T08:00:04.698Z"
+    },
+    "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-jacklandrin-onlyswitch": {
+      "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-jacklandrin-onlyswitch",
+      "artifact_type": "architecture_decision",
+      "target_folder": "12_DECISIONS",
+      "relative_path": "12_DECISIONS/ADR-jacklandrin-onlyswitch-adr-subsystem-boundary-modular-decoupling-in-jacklandrin-.md",
+      "title": "ADR: Subsystem Boundary & Modular Decoupling in jacklandrin/OnlySwitch",
+      "repository": "jacklandrin/OnlySwitch",
+      "source_version": "d05a8adc",
+      "content_hash": "ca52afd53db3ba6b92fbb94ae9a4a932c2bf8e56b06f915c77f8a66b493d32cc",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-25T07:59:57.659Z"
+    },
+    "candidate_directive-don-t-send-pods-to-nodes-a-health-monitor-quarantined": {
+      "item_id": "candidate_directive-don-t-send-pods-to-nodes-a-health-monitor-quarantined",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-9ZZ7-don-t-send-pods-to-nodes-a-health-monitor-quarantined.md",
+      "title": "don't send Pods to nodes a health monitor quarantined",
+      "repository": "skyhook-io/radar",
+      "source_version": "eff18210",
+      "content_hash": "5c0896b5703d465a535927c5cc46e9a06249e714cfe2e7d53f64be48bc245a27",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-25T07:59:58.821Z"
+    },
+    "candidate_directive-pack-flush-the-drive-once-before-counting-shared-data": {
+      "item_id": "candidate_directive-pack-flush-the-drive-once-before-counting-shared-data",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-A38B-pack-flush-the-drive-once-before-counting-shared-data.md",
+      "title": "pack): flush the drive once before counting shared data",
+      "repository": "xevrion-hatchzip-learnings",
+      "source_version": "HEAD",
+      "content_hash": "d7530c5cd285765d6f7acf4d15675529756ceaa4716f2e4d09a58c5ec82f2992",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-25T08:00:03.037Z"
+    },
+    "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-jacklandrin-onlyswitch-learnings": {
+      "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-jacklandrin-onlyswitch-learnings",
+      "artifact_type": "architecture_decision",
+      "target_folder": "12_DECISIONS",
+      "relative_path": "12_DECISIONS/ADR-jacklandrin-onlyswitch-learnings-adr-subsystem-boundary-modular-decoupling-in-ja.md",
+      "title": "ADR: Subsystem Boundary & Modular Decoupling in jacklandrin-onlyswitch-learnings",
+      "repository": "jacklandrin-onlyswitch-learnings",
+      "source_version": "HEAD",
+      "content_hash": "e4fea88727dd8d9c28ae4cc54b1abb8ee25ee45d6335802736a350bc5b5a249e",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-25T08:00:05.380Z"
+    },
+    "candidate_directive-issues-don-t-send-pods-to-nodes-a-health-monitor-quarantined": {
+      "item_id": "candidate_directive-issues-don-t-send-pods-to-nodes-a-health-monitor-quarantined",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-A678-issues-don-t-send-pods-to-nodes-a-health-monitor-quarantined.md",
+      "title": "issues): don't send Pods to nodes a health monitor quarantined",
+      "repository": "skyhook-io-radar-learnings",
+      "source_version": "HEAD",
+      "content_hash": "4f7fd995e42688f592f35f2ace126573ef647125f625b167849bcf24bf0f3240",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-25T08:00:06.885Z"
     }
   },
   "ai-builder-brain": {

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-25T07:46:54.073Z",
+  "last_updated": "2026-12-25T08:00:06.885Z",
   "directives": [
     {
       "id": "CD-001",
@@ -189189,6 +189189,70 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-B9CF06-index-skip-password-protected-pdfs-and-u.md",
       "staged_date": "2026-12-25"
+    },
+    {
+      "id": "CD-9TSL",
+      "directive_title": "flush the drive once before counting shared data",
+      "source_repo": "xevrion/hatchzip",
+      "source_commit": "bb2c0574",
+      "staged_file": "11_INBOX/candidate-directives/CD-9TSL-flush-the-drive-once-before-counting-shared-data.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-25",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-A4IH",
+      "directive_title": "keep the sound mixer from hanging the app when an audio device disappears",
+      "source_repo": "jacklandrin-onlyswitch-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-A4IH-keep-the-sound-mixer-from-hanging-the-app-when-an-audio-device-disappears.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-25",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-9ZZ7",
+      "directive_title": "don't send Pods to nodes a health monitor quarantined",
+      "source_repo": "skyhook-io/radar",
+      "source_commit": "eff18210",
+      "staged_file": "11_INBOX/candidate-directives/CD-9ZZ7-don-t-send-pods-to-nodes-a-health-monitor-quarantined.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-25",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-A38B",
+      "directive_title": "pack): flush the drive once before counting shared data",
+      "source_repo": "xevrion-hatchzip-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-A38B-pack-flush-the-drive-once-before-counting-shared-data.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-25",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-AD2CDC",
+      "directive_title": "keep the sound mixer from hanging the app when an audio device disappears",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "jacklandrin-onlyswitch",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-AD2CDC-keep-the-sound-mixer-from-hanging-the-ap.md",
+      "staged_date": "2026-12-25"
+    },
+    {
+      "id": "CD-A678",
+      "directive_title": "issues): don't send Pods to nodes a health monitor quarantined",
+      "source_repo": "skyhook-io-radar-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-A678-issues-don-t-send-pods-to-nodes-a-health-monitor-quarantined.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-25",
+      "domain_letter": "G"
     }
   ]
 }

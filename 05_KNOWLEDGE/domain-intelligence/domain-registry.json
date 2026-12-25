@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-25T07:46:54.545Z",
+  "last_updated": "2026-12-25T08:00:07.243Z",
   "total_records": 4763,
   "domains": {
     "A": {
@@ -17686,8 +17686,8 @@
       "title": "Architecture Intelligence: skyhook-io/radar Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-skyhook-io-radar-architecture-intelligence-skyhook-io-radar-core-invariants.md",
       "repository": "skyhook-io/radar",
-      "content_hash": "d5bd3e71ed827f81f4c7e1b810463c88c38210e8d2b493b0841622e53881d4d3",
-      "created_at": "2026-12-24T02:53:08.914Z"
+      "content_hash": "777b601bc9da4ed985a2aac5458b43b58b441685baab6ccbcb995c3bf995e6b6",
+      "created_at": "2026-12-25T07:59:59.170Z"
     },
     "DOM-D-694FEEFE": {
       "record_id": "DOM-D-694FEEFE",
@@ -17797,8 +17797,8 @@
       "title": "Architecture Intelligence: skyhook-io-radar-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-skyhook-io-radar-learnings-architecture-intelligence-skyhook-io-radar-learnings-.md",
       "repository": "skyhook-io-radar-learnings",
-      "content_hash": "dbfeb91ade3489ebf4f7cf4bab468cca3596a958714341784a1b1f0cf3d38eb6",
-      "created_at": "2026-12-24T02:53:18.634Z"
+      "content_hash": "dcd746ec70c5facc2a61a20cfa2229463fb985d5206bd0a1bc3d0f8bf2aae626",
+      "created_at": "2026-12-25T08:00:07.243Z"
     },
     "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-vl-8b-instruct-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-vl-8b-instruct-core-invariants",
@@ -41954,8 +41954,8 @@
       "title": "Architecture Intelligence: xevrion/hatchzip Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-xevrion-hatchzip-architecture-intelligence-xevrion-hatchzip-core-invariants.md",
       "repository": "xevrion/hatchzip",
-      "content_hash": "a99dc82b3b339e0d58b05fc371ce53c704e3c942def1b3ba2cdec0b583d64d73",
-      "created_at": "2026-12-22T22:44:06.512Z"
+      "content_hash": "1ed09026f68bbddc1e9d50afd4cd06b8947630c3a439f77feec4fd9c343ccbd5",
+      "created_at": "2026-12-25T07:59:51.159Z"
     },
     "domain_intelligence-architecture-intelligence-xevrion-hatchzip-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-xevrion-hatchzip-learnings-core-invariants",
@@ -41963,8 +41963,8 @@
       "title": "Architecture Intelligence: xevrion-hatchzip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-xevrion-hatchzip-learnings-architecture-intelligence-xevrion-hatchzip-learnings-.md",
       "repository": "xevrion-hatchzip-learnings",
-      "content_hash": "9ab5197fca066a498cf45287fb5bd11899c12dd8fb847d85d90f7af1770a107e",
-      "created_at": "2026-12-22T22:44:22.744Z"
+      "content_hash": "1296c1f36b9d56f7ba4781613bf9b93021b0694bd4f475f0ffac285a43cad362",
+      "created_at": "2026-12-25T08:00:03.386Z"
     },
     "domain_intelligence-design-intelligence-abue-ammar-tinycast-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-abue-ammar-tinycast-core-invariants",
@@ -67448,8 +67448,8 @@
       "title": "Architecture Intelligence: jacklandrin/OnlySwitch Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-jacklandrin-onlyswitch-architecture-intelligence-jacklandrin-onlyswitch-core-inv.md",
       "repository": "jacklandrin/OnlySwitch",
-      "content_hash": "ac8c848c9b320aa00e8a11cf1add0cdb604df06c279341b5e54f953f61ca71f3",
-      "created_at": "2026-12-14T18:34:07.017Z"
+      "content_hash": "af54accfad4fbdf237b1f5f08c1713f1cde26eaa686afe15f2c33f87b3bf0c8e",
+      "created_at": "2026-12-25T07:59:57.219Z"
     },
     "domain_intelligence-architecture-intelligence-jacklandrin-onlyswitch-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-jacklandrin-onlyswitch-learnings-core-invariants",
@@ -67457,8 +67457,8 @@
       "title": "Architecture Intelligence: jacklandrin-onlyswitch-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-jacklandrin-onlyswitch-learnings-architecture-intelligence-jacklandrin-onlyswitc.md",
       "repository": "jacklandrin-onlyswitch-learnings",
-      "content_hash": "756bb7f468ad763b22844f32bc37954b6cb98c556e8568385c401a86078a4ad6",
-      "created_at": "2026-12-14T18:34:17.766Z"
+      "content_hash": "3bf02c00e44b6892ed2b102c1e59f78d647f777092080c558c78bff8722be56e",
+      "created_at": "2026-12-25T08:00:05.072Z"
     },
     "domain_intelligence-deployment-operations-intelligence-kong-kubernetes-ingress-controller-core-invar": {
       "record_id": "domain_intelligence-deployment-operations-intelligence-kong-kubernetes-ingress-controller-core-invar",

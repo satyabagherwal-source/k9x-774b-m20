@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261223-A8IY",
-    "timestamp": "2026-12-23T07:56:49.450Z",
-    "repository": "anymorph-ai/morph-code",
-    "learningId": "learn-github-anymorph-ai-morph-code",
-    "contentHash": "007c2139ae3c8c6ea65009f4306f0df83e82c0e8580d07931a2cd482f1f6ae64",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261223-A9X9",
-    "timestamp": "2026-12-23T07:56:51.261Z",
-    "repository": "pytest-dev/pytest-testinfra",
-    "learningId": "learn-github-pytest-dev-pytest-testinfra",
-    "contentHash": "26074e63b394b08276de633c35a1523fe61c6be43f171128c86f60ccd8710d8c",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261223-ABQU",
-    "timestamp": "2026-12-23T07:56:53.622Z",
-    "repository": "bee-san/Ciphey",
-    "learningId": "learn-github-bee-san-ciphey",
-    "contentHash": "66b6ff62e25d39563a1f98121c29d1ba499b306b7800d8b674b5ee738f5b9cc5",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261223-AELK",
     "timestamp": "2026-12-23T07:56:57.320Z",
     "repository": "StarRocks/starrocks",
@@ -7490,6 +7445,51 @@
     "repository": "Ontos-AI/knowhere",
     "learningId": "learn-github-ontos-ai-knowhere",
     "contentHash": "9603bcd422ab2854b25576c082b6732d02cad2b0f15f8700caf527728559ffda",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261225-9THH",
+    "timestamp": "2026-12-25T07:59:50.405Z",
+    "repository": "xevrion/hatchzip",
+    "learningId": "learn-github-xevrion-hatchzip",
+    "contentHash": "08afd676d4dfbd06ebe532a839949edb8b818ed3e0177165a923bf81b8af6f22",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261225-9Y4D",
+    "timestamp": "2026-12-25T07:59:56.413Z",
+    "repository": "jacklandrin/OnlySwitch",
+    "learningId": "learn-github-jacklandrin-onlyswitch",
+    "contentHash": "a3af599f92d4955b634f8eeeb312ec7f3b23be2b90313b4b6b53d84961234968",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261225-9ZNM",
+    "timestamp": "2026-12-25T07:59:58.402Z",
+    "repository": "skyhook-io/radar",
+    "learningId": "learn-github-skyhook-io-radar",
+    "contentHash": "e08c913b2fa8300b6870a5995a9b9aa3cb1f0a3ee8149276046f48cdf88404ce",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

@@ -21824,3 +21824,6 @@ Every entry in this ledger must capture:
 | `learn-github-tableproapp-tablepro` | `https://github.com/TableProApp/TablePro` | `7fe45f34` | Multi-dimensional audit evidence | 2026-12-25T07:30:53.597Z |
 | `learn-github-erkamyaman-rust-anything` | `https://github.com/erkamyaman/rust-anything` | `17cbe624` | Multi-dimensional audit evidence | 2026-12-25T07:46:30.455Z |
 | `learn-github-ontos-ai-knowhere` | `https://github.com/Ontos-AI/knowhere` | `8c9889aa` | Multi-dimensional audit evidence | 2026-12-25T07:46:43.394Z |
+| `learn-github-xevrion-hatchzip` | `https://github.com/xevrion/hatchzip` | `bb2c0574` | Multi-dimensional audit evidence | 2026-12-25T07:59:50.411Z |
+| `learn-github-jacklandrin-onlyswitch` | `https://github.com/jacklandrin/OnlySwitch` | `d05a8adc` | Multi-dimensional audit evidence | 2026-12-25T07:59:56.419Z |
+| `learn-github-skyhook-io-radar` | `https://github.com/skyhook-io/radar` | `eff18210` | Multi-dimensional audit evidence | 2026-12-25T07:59:58.409Z |

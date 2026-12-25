@@ -4,24 +4,24 @@
 {
   "source_repository": "jacklandrin/OnlySwitch",
   "source_url": "https://github.com/jacklandrin/OnlySwitch",
-  "source_version": "35ca0f0f",
+  "source_version": "d05a8adc",
   "license": "MIT",
-  "timestamp": "2026-12-14T18:34:06.621Z",
+  "timestamp": "2026-12-25T07:59:56.830Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-jacklandrin-onlyswitch",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [jacklandrin/OnlySwitch](https://github.com/jacklandrin/OnlySwitch) (Revision: `35ca0f0f`).  
-> **License**: MIT | **Timestamp**: `2026-12-14T18:34:06.621Z`  
+> **Provenance**: Harvested from [jacklandrin/OnlySwitch](https://github.com/jacklandrin/OnlySwitch) (Revision: `d05a8adc`).  
+> **License**: MIT | **Timestamp**: `2026-12-25T07:59:56.830Z`  
 > **Learning ID**: `learn-github-jacklandrin-onlyswitch`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 85%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), A (Human & Need Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), E (Creative Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 76%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from jacklandrin/OnlySwitch:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/jacklandrin-onlyswitch-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/jacklandrin/OnlySwitch](https://github.com/jacklandrin/OnlySwitch))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-14T18:34:03.694Z  
+> **Harvest Timestamp**: 2026-12-25T07:59:54.461Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: 👑 The all-in-one macOS menu bar companion: customizable controls, system monitor, AI Agent, Shortcuts, widgets, remote control, and more.
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 6113 stars
+- **Stars / Engagement**: 6125 stars
 
 ---
 
@@ -431,6 +431,365 @@ struct RemoteHostLifecycle: Sendable {
     }
 }
 
+```
+
+### Core Architecture Module: `Modules/Sources/AppFeature/Features/ScreenGuide/ScreenGuideActEngine+Pointer.swift`
+```
+import ApplicationServices
+import Extensions
+import os
+import ScreenGuide
+
+/// What a pointer step needs beside Accessibility.
+struct ScreenGuidePointerTools: Sendable {
+    var pointing: any ScreenGuidePointing
+    /// The process with the topmost window at each place, or nil where there is none.
+    var owners: @Sendable ([CGPoint]) async -> [pid_t?]
+    var displays: @Sendable () -> [CGRect]
+}
+
+/// Clicking and drawing. The pointer itself moves outside this actor, so the actor stays free for a new observation or
+/// `stop` meanwhile; `gesture` keeps anything from acting beside it.
+extension ScreenGuideActEngine {
+    private enum Hit { case facts(ScreenGuideElementFacts?), silent }
+
+    /// The app's panel needs a moment to let the mouse through.
+    private static var panelChecks: Int { 10 }
+    private static var panelInterval: Duration { .milliseconds(20) }
+
+    // MARK: What is there
+
+    /// Only reads, so it may be asked while an earlier drawing of the same reply is under way.
+    func pointerFacts(run: UUID, step: ScreenGuideStep, pid: pid_t) async throws -> [ScreenGuideElementFacts?] {
+        let surroundings = await environment(pid)
+        if isOver(run) { throw ScreenGuideActEnd.stopped }
+        if let block = ScreenGuideActPolicy.block(in: surroundings) { throw ScreenGuideActEnd.blocked(block) }
+        let starts = step.operation.pointerStarts
+        // Out of date. Performing the step will say so.
+        guard let observed, observed.run == run, observed.generation == step.generation, observed.pid == pid,
+              let bounds = bounds(for: step, in: observed) else { return starts.map { _ in nil } }
+        let facts = starts.map { start -> ScreenGuideElementFacts? in
+            // Silence is no answer. It does not match what is found before acting, or is silence again, and nothing is done.
+            guard !isOver(run), case let .facts(facts) = hit(place(start, in: observed, within: bounds), in: observed, for: step.operation)
+            else { return nil }
+            return facts
+        }
+        if isOver(run) { throw ScreenGuideActEnd.stopped }
+        return facts
+    }
+
+    private func hit(_ place: CGPoint, in observed: Observed, for operation: ScreenGuideOperation) -> Hit {
+        let node: Backend.Node
+        switch backend.element(at: place, of: backend.application(observed.pid)) {
+        case let .found(found): node = found
+        case .nothing: return .facts(nil)
+        case .unanswered: return .silent
+        }
+        guard let control = control(around: node) else { return .silent }
+        let walker = Walker(backend: backend, pid: observed.pid)
+        let dialog = observed.known.values.first { !$0.dialog.isEmpty }?.dialog ?? []
+        guard case var .found(facts, _) = walker.facts(
+            of: observed.known[control] ?? Walker.Entry(node: control, dialog: dialog), in: observed.root
+        ) else { return .silent }
+        if control != node, facts.name.isEmpty {
+            guard case let .found(inner, _) = walker.facts(of: Walker.Entry(node: node), in: observed.root) else { return .silent }
+            facts.labels = inner.labels
+        }
+        if case .draw = operation {
+            guard let isInCollection = isInCollection(node) else { return .silent }
+            facts.isInCollection = isInCollection
+        }
+        return .facts(facts)
+    }
+
+    /// Whether a drag from there would move a file, a message or the like. Nil when the app does not answer.
+    private func isInCollection(_ node: Backend.Node) -> Bool? {
+        var current = node
+        for _ in 0..<16 {
+            guard case let .values(values) = backend.read([kAXRoleAttribute, kAXParentAttribute], of: current),
+                  case let .text(role) = values[kAXRoleAttribute] else { return nil }
+            if Self.collections.contains(role) { return true }
+            guard ![kAXWindowRole, kAXSheetRole, kAXApplicationRole].contains(role),
+                  case let .node(parent) = values[kAXParentAttribute] else { return false }
+            current = parent
+        }
+        return false
+    }
+
+    private static var collections: Set<String> {
+        [kAXRowRole, kAXCellRole, kAXColumnRole, kAXTableRole, kAXOutlineRole, kAXListRole, kAXBrowserRole, kAXGridRole, "AXCollection"]
+    }
+
+    /// The text or picture inside a button is not what a click there means. Nil when the app does not answer.
+    private func control(around node: Backend.Node) -> Backend.Node? {
+        var current = node
+        for _ in 0..<6 {
+            switch backend.read([kAXRoleAttribute, kAXParentAttribute], of: current) {
+            case .gone where current == node, .unanswered: return nil
+            case .gone, .refused: return node
+            case let .values(values):
+                guard case let .text(role) = values[kAXRoleAttribute] else { return node }
+                if Self.controls.contains(role) { return current }
+                guard !Self.surroundings.contains(role), case let .node(parent) = values[kAXParentAttribute] else { return node }
+                current = parent
+            }
+        }
+        return node
+    }
+
+    private static var controls: Set<String> {
+        [
+            kAXButtonRole, "AXLink", kAXMenuButtonRole, kAXPopUpButtonRole, kAXMenuItemRole, kAXMenuBarItemRole, kAXCheckBoxRole,
+            kAXRadioButtonRole, kAXDisclosureTriangleRole, kAXTextFieldRole, kAXTextAreaRole, kAXComboBoxRole, kAXSliderRole,
+            kAXIncrementorRole, kAXScrollBarRole,
+        ]
+    }
+    private static var surroundings: Set<String> { [kAXWindowRole, kAXSheetRole, kAXApplicationRole, "AXWebArea", kAXScrollAreaRole] }
+
+    // MARK: Places
+
+    /// The part of the window the pointer may use, or nil when a point of the step is not on any display.
+    private func bounds(for step: ScreenGuideStep, in observed: Observed) -> CGRect? {
+        let frame = observed.root.screenWindow.frame.insetBy(dx: 1, dy: 1)
+        let points: [ScreenGuidePoint] = switch step.operation {
+        case let .click(point, _): [point]
+        case let .draw(strokes): strokes.flatMap(\.self)
+        default: []
+        }
+        guard let pointer, !frame.isNull, !frame.isEmpty, !points.isEmpty,
+              points.allSatisfy({ (0...1000).contains($0.x) && (0...1000).contains($0.y) }) else { return nil }
+        let places = points.map { place($0, in: observed, within: frame) }
+        let displays = pointer.displays().map { $0.insetBy(dx: 1, dy: 1) }
+        // A curve between its points must not run off the display either.
+        for display in displays where places.allSatisfy(display.contains) { return frame.intersection(display) }
+        return places.allSatisfy { place in displays.contains { $0.contains(place) } } ? frame : nil
+    }
+
+    private func place(_ point: ScreenGuidePoint, in observed: Observed, within bounds: CGRect) -> CGPoint {
+        ScreenGuidePointerPath.clamp(point.location(in: observed.root.screenWindow.frame), to: bounds)
+    }
+
+    // MARK: Performing
+
+    /// One gesture at most, for each step of one observation at most once.
+    func performPointer(run: UUID, step: ScreenGuideStep, pid: pid_t) async -> ScreenGuideStepResult {
+        let deed: Observed.Deed = if case .draw = step.operation { .drawing } else { .click }
+        guard gesture == nil, let observed, observed.run == run, observed.generation == step.generation, observed.pid == pid,
+              observed.deed == .none || observed.deed == .drawing && deed == .drawing, !observed.pointerSteps.contains(step.index)
+        else { return isOver(run) ? .skipped : .stale }
+        // Taken before anything is waited for.
+        self.observed?.deed = deed
+        self.observed?.pointerSteps.insert(step.index)
+        gesture = run
+        var timings = ScreenGuideTimings()
+        let performTime = screenGuideStopwatch(clock)
+        let result = await use(run: run, step: step, observed: observed)
+        timings.add(.perform, performTime())
+        endGesture()
+        let goesOn = if case let .performed(outcome) = result {
+            ScreenGuideActBatch.continues(after: step.operation, outcome: outcome, wasAnswered: true)
+        } else { false }
+        if !goesOn, self.observed?.run == run, self.observed?.generation == step.generation { self.observed = nil }
+        Logger.screenGuide.notice("Act step timings: \(timings.summary, privacy: .public)")
+        Logger.screenGuide.notice("Act step: \(step.operation.logName, privacy: .public), \(result.logName, privacy: .public)")
+        return result
+    }
+
+    private func use(run: UUID, step: ScreenGuideStep, observed: Observed) async -> ScreenGuideStepResult {
+        guard let pointer else { return .performed(.failed) }
+        guard step.pointed.count == step.operation.pointerStarts.count else { return .stale }
+        guard let bounds = bounds(for: step, in: observed) else { return .performed(.failed) }
+        let starts = step.operation.pointerStarts.map { place($0, in: observed, within: bounds) }
+        let ends = step.operation.pointerEnds.map { place($0, in: observed, within: bounds) }
+        let mouse = ScreenGuidePointer(pointing: pointer.pointing, clock: clock)
+        let mayGoOn: @Sendable () -> Bool = { [weak self] in self.map { !$0.isOver(run) } ?? false }
+        guard await mouse.rests(mayGoOn: mayGoOn) else { return isOver(run) ? .skipped : .userTookOver }
+        for _ in 0..<Self.panelChecks where !isOver(run) {
+            guard await pointer.owners(starts).contains(getpid()) else { break }
+            try? await clock.sleep(for: Self.panelInterval)
+        }
+        // Every place first, so that a drawing is not begun that cannot be finished.
+        // An earlier drawing of this reply has changed the canvas, so then the places are judged but not compared.
+        let isFirst = observed.deed == .none
+        if let refusal = await refusal(run, step, at: starts, endingAt: ends, shown: isFirst ? step.pointed : nil, observed) {
+            return re
+```
+
+### Core Architecture Module: `Modules/Sources/AppFeature/Features/ScreenGuide/ScreenGuideActEngine.swift`
+```
+import ApplicationServices
+import Dispatch
+import Extensions
+import os
+import ScreenGuide
+
+/// Holds the references to another app's controls and is the only place that acts on them.
+actor ScreenGuideActEngine<Backend: ScreenGuideAXBackend> {
+    typealias Walker = ScreenGuideAXWalker<Backend>
+
+    struct Observed {
+        /// What was done since the window was read. Only the same kind may follow, and nothing follows a click.
+        enum Deed { case none, control, drawing, click }
+
+        var run: UUID
+        var generation: Int
+        var pid: pid_t
+        var root: Walker.Root
+        /// Those that were not used yet.
+        var entries: [Int: Walker.Entry]
+        /// All of them, to know what surrounds a control under the pointer.
+        var known: [Backend.Node: Walker.Entry]
+        var deed = Deed.none
+        /// Pointer steps have no control that could be used up.
+        var pointerSteps: Set<Int> = []
+    }
+
+    /// Accessibility calls block, which the shared threads of Swift concurrency must not.
+    private let queue = DispatchSerialQueue(label: "jacklandrin.OnlySwitch.ScreenGuideActEngine")
+    nonisolated var unownedExecutor: UnownedSerialExecutor { queue.asUnownedSerialExecutor() }
+
+    let backend: Backend
+    let windows: @Sendable (pid_t) async -> [ScreenGuideWindows.Window]
+    let environment: @Sendable (pid_t) async -> ScreenGuideActEnvironment
+    let clock: any Clock<Duration>
+    /// Nil where there is no pointer to use.
+    let pointer: ScreenGuidePointerTools?
+    /// Outside the actor, so stopping does not wait for a call that is under way.
+    private let stopped = OSAllocatedUnfairLock<Set<UUID>>(initialState: [])
+    var observed: Observed?
+    /// The run whose pointer step is under way. Awaiting lets other calls in, and none of them may act or start over then.
+    var gesture: UUID?
+    var gestureWaiters: [CheckedContinuation<Void, Never>] = []
+
+    private static var windowBudget: Duration { .milliseconds(2500) }
+    private static var menuBudget: Duration { .milliseconds(1000) }
+    private static var checkInterval: Duration { .milliseconds(250) }
+    private static var checks: [Duration] { Array(repeating: checkInterval, count: 7) }
+    /// After a press that was answered. They add up to one interval, the least a sheet is given to appear.
+    private static var quickChecks: [Duration] { [.milliseconds(50), .milliseconds(100), .milliseconds(100)] }
+
+    /// What one reading after a step saw.
+    private struct Reading: Equatable {
+        var windowChanged: Bool
+        var after: ScreenGuideElementFacts?
+    }
+
+    init(
+        backend: Backend, windows: @escaping @Sendable (pid_t) async -> [ScreenGuideWindows.Window],
+        environment: @escaping @Sendable (pid_t) async -> ScreenGuideActEnvironment, clock: any Clock<Duration> = ContinuousClock(),
+        pointer: ScreenGuidePointerTools? = nil
+    ) {
+        self.backend = backend; self.windows = windows; self.environment = environment; self.clock = clock; self.pointer = pointer
+    }
+
+    nonisolated func stop(_ run: UUID) {
+        stopped.withLock { _ = $0.insert(run) }
+        Task { await forget(run) }
+    }
+
+    private func forget(_ run: UUID) { if observed?.run == run { observed = nil } }
+
+    nonisolated func isStopped(_ run: UUID) -> Bool { stopped.withLock { $0.contains(run) } }
+    nonisolated func isOver(_ run: UUID) -> Bool { Task.isCancelled || isStopped(run) }
+
+    /// Without a picture. Replaces every reference of the previous observation.
+    func observe(run: UUID, generation: Int, pid: pid_t) async throws -> ScreenGuideObservation {
+        try await waitForGesture()
+        observed = nil
+        let surroundings = await environment(pid)
+        if let block = ScreenGuideActPolicy.block(in: surroundings) { throw ScreenGuideActEnd.blocked(block) }
+        // Decided before anything is read: a browser's menus are never asked for.
+        let listsMenus = ScreenGuideActPolicy.listsMenus(bundleID: surroundings.bundleID)
+        let walker = Walker(backend: backend, pid: pid)
+        var timings = ScreenGuideTimings()
+        let windowTime = screenGuideStopwatch(clock)
+        let onScreen = await windows(pid)
+        guard let root = try? walker.root(in: onScreen) else { throw ScreenGuideActEnd.windowUnavailable }
+        let window = walker.windowEntries(root, includesMenus: listsMenus, until: .now + Self.windowBudget)
+        timings.add(.window, windowTime())
+        let menuTime = screenGuideStopwatch(clock)
+        let menus = listsMenus ? walker.menuEntries(until: .now + Self.menuBudget) : []
+        if listsMenus { timings.add(.menus, menuTime()) }
+        Logger.screenGuide.notice("Act look timings: \(timings.summary, privacy: .public)")
+        if isOver(run) { throw ScreenGuideActEnd.stopped }
+        let all = (window.entries + menus).enumerated().map { (id: $0.offset + 1, entry: $0.element.0, facts: $0.element.1) }
+        observed = Observed(
+            run: run, generation: generation, pid: pid, root: root,
+            entries: Dictionary(uniqueKeysWithValues: all.map { ($0.id, $0.entry) }),
+            known: Dictionary(all.map { ($0.entry.node, $0.entry) }, uniquingKeysWith: { first, _ in first })
+        )
+        return ScreenGuideObservation(
+            windowID: root.screenWindow.id, windowFrame: root.screenWindow.frame, windowTitle: walker.title(of: root.window),
+            elements: all.map { ScreenGuideActElement(id: $0.id, facts: $0.facts) }, isPartial: window.isPartial,
+            bundleID: surroundings.bundleID, hasWebArea: window.hasWebArea
+        )
+    }
+
+    /// At most one change, attempted at most once.
+    func perform(run: UUID, step: ScreenGuideStep, pid: pid_t) async -> ScreenGuideStepResult {
+        if step.operation.isPointer { return await performPointer(run: run, step: step, pid: pid) }
+        guard gesture == nil, let observed, observed.run == run, observed.generation == step.generation,
+              [.none, .control].contains(observed.deed) else { return isOver(run) ? .skipped : .stale }
+        self.observed?.deed = .control
+        // The display of a calculator changes with each key. What a dialog says now is judged below, as before every step.
+        let isLaterPress = observed.deed == .control && step.operation == .press
+        // One attempt per control and observation, whatever comes of it. Taken before anything is waited for.
+        let used = self.observed?.entries.removeValue(forKey: step.elementID)
+        // The others stay only after a result that lets the next step follow.
+        var goesOn = false
+        defer {
+            if !goesOn, self.observed?.run == run, self.observed?.generation == step.generation { self.observed = nil }
+        }
+        guard let entry = used else { return isOver(run) ? .skipped : .stale }
+        let walker = Walker(backend: backend, pid: pid)
+        let onScreen = await windows(pid)
+        let surroundings = await environment(pid)
+        // Nothing from here to the call can wait. If another app comes to the front meanwhile, the run is stopped.
+        guard (try? walker.root(in: onScreen)) == observed.root,
+              case let .found(facts, _) = walker.facts(of: entry, in: observed.root),
+              ScreenGuideActStepCheck.isUnchanged(step.facts, facts, for: step.operation, ignoresDialog: isLaterPress) else { return isOver(run) ? .skipped : .stale }
+        if let block = ScreenGuideActPolicy.block(in: surroundings) { return .refused(block) }
+        switch ScreenGuideActPolicy.verdict(for: step.operation, on: facts, targetPID: pid) {
+        case .allow: break
+        case let .handOver(reason): return .handOver(reason)
+        case let .block(block): return .refused(block)
+        }
+        guard !isOver(run) else { return .skipped }
+        var timings = ScreenGuideTimings()
+        defer { Logger.screenGuide.notice("Act step timings: \(timings.summary, privacy: .public)") }
+        let performTime = screenGuideStopwatch(clock)
+        let error = act(step.operation, on: entry.node, facts)
+        timings.add(.perform, performTime())
+        Logger.screenGuide.notice("Act step: \(step.operation.logName, privacy: .public), AX \(error.rawValue, privacy: .public)")
+        guard Self.mayHaveHappened(error) else { return .performed(.failed) }
+        let checkTime = screenGuideStopwatch(clock)
+        let outcome = await check(
+            step.operation, answered: error == .success, entry: entry, before: facts, root: observed.root, walker: walker, run: run
+        )
+        timings.add(.check, checkTime())
+        goesOn = ScreenGuideActBatch.continues(after: step.operation, outcome: outcome, wasAnswered: error == .success)
+        return error == .success ? .performed(outcome) : .unanswered(outcome)
+    }
+
+    private func act(_ operation: ScreenGuideOperation, on node: Backend.Node, _ facts: ScreenGuideElementFacts) -> AXError {
+        switch operation {
+        case .press: backend.perform(kAXPressAction, on: node)
+        case .choose: backend.perform(facts.canPress ? kAXPressAction : kAXPickAction, on: node)
+        case .focus: backend.focus(node)
+        case let .replaceText(text): backend.set(kAXValueAttribute, to: text, of: node)
+        case let .insertText(text): backend.set(kAXSelectedTextAttribute, to: text, of: node)
+        // Named by the control itself; the SDK has no constants for these.
+        case .reveal: backend.perform("AXScrollToVisible", on: node)
+        case let .page(up): backend.perform(up ? "AXScrollUpByPage" : "AXScrollDownByPage", on: node)
+        // The pointer has its own way, and apps never come here.
+        case .openApp, .quitApp, .click, .draw: .actionUnsupported
+        }
+    }
+
+    /// An app that is slow to answer may still have done it, so only clear refusals count as failures.
+    private static func mayHaveHappened(_ error: AXError) -> Bool {
+        switch error {
+        case .actionUnsupported, .attributeUnsupported, .illegalArgument, 
 ```
 
 ### Core Architecture Module: `Modules/Sources/AppFeature/Features/Settings/Evolution/EvolutionEditor/EvolutionEditorReducer+State.swift`
@@ -1176,255 +1535,6 @@ extension PlaybackHelperEngine {
 
 ```
 
-### Core Architecture Module: `Modules/Sources/AppFeature/Player/OwnPlayback/PlaybackHelperEngine.swift`
-```
-import AVFoundation
-import Extensions
-import Foundation
-import os
-
-/// Only the helper constructs audible AVFoundation players. The host retains UI, Now Playing,
-/// track navigation and user preferences, while metadata and spectrum frames return over stdout.
-/// stdout is the protocol pipe: log only through `Logger`, never `print`.
-@MainActor
-final class PlaybackHelperEngine: NSObject, @preconcurrency AVPlayerItemMetadataOutputPushDelegate {
-    /// One `AVPlayer` serves every stream; each stream gets a fresh `AVPlayerItem`.
-    let player = AVPlayer()
-    var noise: AVAudioPlayer?
-    var spectrumTap: PlaybackSpectrumTap?
-    var streamTask: Task<Void, Never>?
-    var streamObservations: [NSKeyValueObservation] = []
-    var streamNotifications: [NSObjectProtocol] = []
-    /// Incremented by every play/stop so work that resumes after an `await` can detect supersession.
-    var streamGeneration = 0
-    var lastTrackInfo: String?
-    var desiredPlaybackActive = false
-    var analysisDemand = false
-    var playbackID: UUID?
-    var volume: Float = 1
-    private let output: FileHandle
-    private let encoder = PlaybackHelperJSON.makeEncoder()
-
-    init(output: FileHandle) { self.output = output; super.init() }
-
-    func announceReady() {
-        emit(.init(protocolVersion: PlaybackHelperEvent.currentProtocolVersion, isReady: true))
-    }
-
-    func perform(_ command: PlaybackHelperCommand) {
-        switch command.action {
-        case .play:
-            guard let raw = command.url, raw.utf8.count <= 8_192,
-                  let url = URL(string: raw), ["http", "https", "file"].contains(url.scheme?.lowercased() ?? "") else { return }
-            stop(emitStatus: false)
-            playbackID = command.playbackID
-            desiredPlaybackActive = true
-            setVolume(command.volume ?? volume)
-            if command.isNoise == true { startNoise(url: url) } else { startStream(url: url) }
-        case .pause:
-            desiredPlaybackActive = false
-            player.pause(); noise?.pause()
-            emit(.init(isBuffering: false))
-        case .stop:
-            stop()
-        case .volume:
-            setVolume(command.volume ?? volume)
-        case .visible:
-            analysisDemand = command.isVisible == true
-            spectrumTap?.setEnabled(analysisDemand)
-        case .shutdown:
-            shutdown()
-        }
-    }
-
-    func shutdown() -> Never { stop(emitStatus: false); exit(EXIT_SUCCESS) }
-
-    func emit(_ event: PlaybackHelperEvent) {
-        var event = event
-        event.playbackID = playbackID
-        guard var data = try? encoder.encode(event), data.count <= PlaybackHelperLineFramer.maximumFrameSize else { return }
-        data.append(10)
-        do { try output.write(contentsOf: data) } catch { shutdown() }
-    }
-
-    private func setVolume(_ value: Float) {
-        volume = value.isFinite ? min(1, max(0, value)) : 0
-        player.volume = volume
-        noise?.volume = volume
-    }
-
-    private func startNoise(url: URL) {
-        guard let sound = try? AVAudioPlayer(contentsOf: url) else {
-            Logger.audio.error("helper could not open noise file")
-            emit(.init(phase: .failed, isBuffering: false, hasFailed: true)); return
-        }
-        noise = sound
-        sound.numberOfLoops = -1
-        sound.volume = volume
-        let started = sound.play()
-        emit(.init(phase: started ? .playing : .failed, isBuffering: false, hasFailed: !started))
-    }
-
-    func stop(emitStatus: Bool = true) {
-        desiredPlaybackActive = false
-        streamGeneration += 1
-        streamTask?.cancel()
-        streamTask = nil
-        teardownStream()
-        noise?.stop()
-        noise = nil
-        if emitStatus { emit(.init(isBuffering: false)) }
-    }
-}
-
-```
-
-### Core Architecture Module: `Modules/Sources/AppFeature/Utilities/BluetoothDevicesManager.swift`
-```
-//
-//  BluetoothDevicesManager.swift
-//  OnlySwitch
-//
-//  Created by Jacklandrin on 2021/12/6.
-//
-
-import Foundation
-import IOBluetooth
-import CoreBluetooth
-import Switches
-import OnlySwitchObjC
-import OSLog
-import Extensions
-
-enum AirPodsBattery:String {
-    case left = "BatteryPercentLeft"
-    case right = "BatteryPercentRight"
-    case `case` = "BatteryPercentCase"
-}
-
-class BluetoothDevicesManager:NSObject, @unchecked Sendable {
-    static let shared = BluetoothDevicesManager()
-    private let classOfAirpods:UInt32 = 2360344
-    private var disconnectComplete:(_ success:Bool, _ errorInfo:String) -> Void = {_,_ in}
-    private var connectComplete:(_ success:Bool, _ errorInfo:String) -> Void = {_,_ in}
-    private let concurrentQueue = DispatchQueue(label: "concurrentQueue", attributes: .concurrent)
-    var centralManager:CBCentralManager!
-    override init() {
-        super.init()
-        self.centralManager = CBCentralManager(delegate: self, queue: nil)
-    }
-    
-    var allPairedDevices:[IOBluetoothDevice] {
-        IOBluetoothDevice.pairedDevices().filter{ $0 is IOBluetoothDevice }.map{ $0 as! IOBluetoothDevice }
-    }
-    
-    var allPairedAirpods:[IOBluetoothDevice] {
-        allPairedDevices.filter{ $0.classOfDevice == classOfAirpods }
-    }
-    
-    func setBluetooth(isOn:Bool) {
-        IOBluetoothPreferenceSetControllerPowerState(isOn ? 1 : 0)
-    }
-    
-    func getAirPodsBattery(deviceAddress: String) async -> String {
-        let command = "sh \(scriptDiskFilePath(scriptName: getAirpodsBatteryShell))"
-        do {
-            let value = try await command.runAppleScript(isShellCMD: true)
-            let valueGroupedBySpaces = value.split(separator: "\n")
-            guard valueGroupedBySpaces.count > 0 else {
-                return ""
-            }
-            var currentAirPodsBattery = ""
-            for item in valueGroupedBySpaces {
-                let datas = String(item).components(separatedBy: "@@")
-                guard datas.count > 1,
-                      let address = datas.first,
-                      let batteryInfo = datas.last else {
-                          continue
-                      }
-                if address.trimmingCharacters(in: .whitespaces) == deviceAddress.convertMacAdrress() {
-                    currentAirPodsBattery = batteryInfo
-                    break
-                }
-            }
-            return currentAirPodsBattery
-        } catch {
-            return ""
-        }
-
-    }
-    
-    
-    func connect(addressStr:String) -> (Bool, String) {
-        if let device = IOBluetoothDevice(addressString: addressStr) {
-            return connect(device: device)
-        } else {
-            return (false, "wrong address")
-        }
-    }
-    
-    func connect(device:IOBluetoothDevice) -> (Bool, String) {
-        guard device.isPaired() else {
-            return (false, "unpaired device")
-        }
-        
-        guard !device.isConnected() else {
-            return (false, "device is connected")
-            
-        }
-        
-        let result = device.openConnection(nil, withPageTimeout: 20, authenticationRequired: false)
-        if result == kIOReturnSuccess {
-            return (true, "")
-        } else {
-            return (false, "connect failed:\(result)")
-        }
-    }
-    
-    func disconnect(addressStr:String) -> (Bool, String){
-        if let device = IOBluetoothDevice(addressString: addressStr) {
-            return disconnect(device: device)
-        } else {
-            return (false, "wrong address")
-        }
-    }
-    
-    func disconnect(device:IOBluetoothDevice) -> (Bool, String) {
-        guard device.isPaired() else {
-            return (false, "unpaired device")
-        }
-        
-        guard device.isConnected() else {
-            return (false, "device is disconnected")
-        }
-        
-        let result = device.closeConnection()
-        if result == kIOReturnSuccess {
-            return (true, "")
-        } else {
-            return (false, "disconnect failed:\(result)")
-        }
-    }
-    
-}
-
-extension BluetoothDevicesManager:CBCentralManagerDelegate {
-    func centralManagerDidUpdateState(_ central: CBCentralManager) {
-        switch central.state {
-        case .poweredOn:
-            Logger.bluetooth.debug("Power on")
-        case .poweredOff:
-            Logger.bluetooth.debug("Power off")
-        case .unsupported:
-            Logger.bluetooth.debug("Unsupported")
-        default:
-            break
-        }
-    }
-}
-
-```
-
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
@@ -1458,375 +1568,745 @@ extension BluetoothDevicesManager:CBCentralManagerDelegate {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c09dd74f` (2026-12-12)
-**Commit Message**: fix: keep dragged Customize control visible after drop
+### Incident Patch 1: `92282dcc` (2026-12-24)
+**Commit Message**: fix: keep the sound mixer from hanging the app when an audio device disappears
 
-A release over the hidden dragged cell or a grid gap hit no drop target, so
-the drag was cancelled and the cell stayed hidden until edit mode ended. The
-container drop target now covers its whole frame, a page-wide catcher ends
-drags released in padding or over the Add Controls bar, and a new drag resets
-the moved flag.
+CoreAudio waits for the listeners of a disappearing device while holding a lock that AVFoundation, once a microphone was used, needs on the main thread. The mixer's listeners ran on the main queue. They now run on CoreAudio's own thread and are really removed when no longer needed.
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
-**File**: `Modules/Sources/OnlyRemoteFeature/Features/Customize/Views/RemoteCustomizeModuleGrid.swift` (modified, +6/-4)
+**File**: `ARCHITECTURE.md` (modified, +1/-1)
 ```diff
-@@ -5,11 +5,13 @@ import SwiftUI
- struct RemoteCustomizeModuleGrid<Content: View>: View {
-     let modules: [RemoteCustomizeModule]
-     let isEditing: Bool
-+    /// Owned by the page so a drop released outside the grid can still clear it.
-+    @Binding var active: RemoteCustomizeModule?
-+    let onBlankTap: () -> Void
-     let minimumCellSide: CGFloat
-     let send: (RemoteCustomizeFeature.Action) -> Void
-     @ViewBuilder let content: (RemoteCustomizeModule) -> Content
+@@ -341,7 +341,7 @@ OnlySwitch's radio and background-noise source uses the stable `onlyswitch.own-p
  
--    @State private var active: RemoteCustomizeModule?
-     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+ `CSoundMixerEQ.OSEQCreateRouted` validates and copies immutable, nonoverlapping endpoint ranges (sixteen outputs, up to sixty-four channels each, total at most 1024). Rendering advances the stereo EQ/gain once per source frame, then fans the result to every selected range. Mono destinations receive the stereo average, wider destinations receive L/R on their first two channels, and unused channels/trailing data are zeroed. The callback performs no allocation or device queries.
  
-     var body: some View {
-@@ -29,9 +31,9 @@ struct RemoteCustomizeModuleGrid<Content: View>: View {
-             }
+-Device-list/default-device and physical format/rate/alive listeners continue while panels are closed. Snapshots include actual output stream formats and buffer channel layouts; identical HAL notifications, including private aggregate creation/removal, do not trigger reconstruction or retry loops. Configurations reconcile only against live endpoints, and source ownership is revalidated before reconnecting stale process handles. Source exit and Mixer disable release chains; persisted routing intent is restored by the feature when a source/device returns. Core Audio clock synchronization, transport latency, and perceived alignment across physical devices require live hardware verification beyond deterministic renderer tests.
++Device-list/default-device and physical format/rate/alive listeners continue while panels are closed. Snapshots include actual output stream formats and buffer channel layouts; identical HAL notifications, including private aggregate creation/removal, do not trigger reconstruction or retry loops. Configurations reconcile only against live endpoints, and source ownership is revalidated before reconnecting stale process handles. Source exit and Mixer disable release chains; persisted routing intent is restored by the feature when a source/device returns. Core Audio clock synchronization, transport latency, and perceived alignment across physical devices require live hardware verification beyond deterministic renderer tests. Every property listener goes through `AudioPropertyListener`, which never uses the main queue: CoreAudio waits for the listeners of a disappearing device while holding a lock that AVFoundation needs on the main thread, so a main-queue listener can hang the app.
+ 
+ ## Display Volume over DDC
+ 
+```
+
+**File**: `Modules/Sources/AppFeature/Features/SoundMixer/AudioPropertyListener.swift` (added, +50/-0)
+```diff
+@@ -0,0 +1,50 @@
++import CoreAudio
++import os
++
++/// Observes properties of one audio object until it is released.
++///
++/// Never on the main queue: when a device disappears, CoreAudio waits for its listeners while it holds a lock.
++/// AVFoundation, once it has used a microphone, takes the same lock on the main thread at that moment, and the app would
++/// hang forever. So `onChange` runs on CoreAudio's own thread and must return at once.
++///
++/// Not `AudioObjectAddPropertyListenerBlock`: Swift makes a new block for each call, so removing one never finds it.
++final class AudioPropertyListener: Sendable {
++    private struct Registry {
++        var last = 0
++        var handlers: [Int: @Sendable () -> Void] = [:]
++    }
++
++    /// CoreAudio gets a number instead of a reference, so a call that is still under way after the removal finds nothing.
++    private static let registry = OSAllocatedUnfairLock(initialState: Registry())
++    private static let callback: AudioObjectPropertyListenerProc = { _, _, _, number in
++        let number = Int(bitPattern: number)
++        let onChange = registry.withLock { $0.handlers[number] }
++        onChange?()
++        return noErr
++    }
++
++    private let object: AudioObjectID
++    private let addresses: [AudioObjectPropertyAddress]
++    private let number: Int
++
++    init(_ object: AudioObjectID, _ addresses: [AudioObjectPropertyAddress], onChange: @escaping @Sendable () -> Void) {
++        self.object = object
++        self.addresses = addresses
++        number = Self.registry.withLock { registry in
++            registry.last += 1
++            registry.handlers[registry.last] = onChange
++            return registry.last
++        }
++        for var address in addresses {
++            AudioObjectAddPropertyListener(object, &address, Self.callback, UnsafeMutableRawPointer(bitPattern: number))
++        }
++    }
++
++    deinit {
++        let number = number
++        Self.registry.withLock { _ = $0.handlers.removeValue(forKey: number) }
++        for var address in addresses {
++            AudioObjectRemovePropertyListener(object, &address, Self.callback, UnsafeMutableRawPointer(bitPattern: number))
++        }
++    }
++}
+```
+
+**File**: `Modules/Sources/AppFeature/Features/SoundMixer/SystemAudioMixer.swift` (modified, +11/-36)
+```diff
+@@ -87,54 +87,36 @@ final class SystemAudioMixer {
+     // AudioDeviceStop; its atomic retirement gate must remain readable even then.
+     nonisolated(unsafe) static var retiredStates: [OpaquePointer] = []
+     nonisolated static let retiredStatesLock = NSLock()
+-    nonisolated(unsafe) private var outputListener: AudioObjectPropertyListenerBlock?
+-    nonisolated(unsafe) private var deviceListeners: [AudioObjectID: AudioObjectPropertyListenerBlock] = [:]
++    private var outputListener: AudioPropertyListener?
++    private var deviceListeners: [AudioObjectID: AudioPropertyListener] = [:]
+     private var endpointSnapshot: [SoundMixerService.OutputEndpoint] = []
+     var onOutputDevicesChanged: (@MainActor () -> Void)?
+ 
+     init() {
+         endpointSnapshot = SoundMixerService().outputEndpoints()
+-        let listener: AudioObjectPropertyListenerBlock = { [weak self] _, _ in
+-            Task { @MainActor [weak self] in self?.handleDeviceChange() }
++        let addresses = [kAudioHardwarePropertyDefaultOutputDevice, kAudioHardwarePropertyDevices].map {
++            AudioObjectPropertyAddress(mSelector: $0, mScope: kAudioObjectPropertyScopeGlobal,
++                                       mElement: kAudioObjectPropertyElementMain)
          }
-         .reorderableForEachContainer(active: $active) { send(.moveEnded) }
--        .onChange(of: isEditing) { _, editing in
--            if !editing { active = nil }
+-        outputListener = listener
+-        for selector in [kAudioHardwarePropertyDefaultOutputDevice, kAudioHardwarePropertyDevices] {
+-            var address = AudioObjectPropertyAddress(mSelector: selector, mScope: kAudioObjectPropertyScopeGlobal,
+-                                                     mElement: kAudioObjectPropertyElementMain)
+-            AudioObjectAddPropertyListenerBlock(AudioObjectID(kAudioObjectSystemObject), &address, .main, listener)
++        outputListener = AudioPropertyListener(AudioObjectID(kAudioObjectSystemObject), addresses) { [weak self] in
++            Task { @MainActor [weak self] in self?.handleDeviceChange() }
+         }
+         updateDeviceListeners()
+     }
+ 
+     deinit {
+-        if let outputListener {
+-            for selector in [kAudioHardwarePropertyDefaultOutputDevice, kAudioHardwarePropertyDevices] {
+-                var address = AudioObjectPropertyAddress(mSelector: selector, mScope: kAudioObjectPropertyScopeGlobal,
+-                                                         mElement: kAudioObjectPropertyElementMain)
+-                AudioObjectRemovePropertyListenerBlock(AudioObjectID(kAudioObjectSystemObject), &address, .main, outputListener)
+-            }
 -        }
-+        // The drop catcher makes gaps hit-testable, so they would swallow taps meant for the blank space.
-+        // Cells absorb their own taps in edit mode. Outside edit mode the gesture is off entirely.
-+        .gesture(TapGesture().onEnded { onBlankTap() }, including: isEditing ? .all : .subviews)
-         .animation(reduceMotion ? .easeInOut(duration: 0.2) : .snappy, value: modules)
+-        for (device, listener) in deviceListeners {
+-            Self.removeDeviceListener(listener, from: device)
+-        }
+         for tap in muteTaps.values { Self.teardown(tap) }
      }
  
-```
-
-**File**: `Modules/Sources/OnlyRemoteFeature/Features/Customize/Views/RemoteCustomizeView.swift` (modified, +9/-0)
-```diff
-@@ -1,4 +1,5 @@
- import ComposableArchitecture
-+import Reorderable
- import SwiftUI
- 
- /// The Customize page. Edits go to `RemoteCustomizeFeature`; operations are forwarded by the root.
-@@ -17,6 +18,7 @@ struct RemoteCustomizeView: View {
-     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
-     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-     @State private var viewportHeight: CGFloat = 0
-+    @State private var activeModule: RemoteCustomizeModule?
- 
-     var body: some View {
-         ScrollView {
-@@ -44,6 +46,11 @@ struct RemoteCustomizeView: View {
-                 RemoteCustomizeAddControlsButton(store: store)
+     private func updateDeviceListeners() {
+         let ids = SoundMixerService().outputObservationDeviceIDs()
+-        for id in Array(deviceListeners.keys) where !ids.contains(id) {
+-            if let listener = deviceListeners.removeValue(forKey: id) { Self.removeDeviceListener(listener, from: id) }
+-        }
++        for id in Array(deviceListeners.keys) where !ids.contains(id) { deviceListeners[id] = nil }
+         for id in ids where deviceListeners[id] == nil {
+-            let listener: AudioObjectPropertyListenerBlock = { [weak self] _, _ in
++            let addresses = [kAudioDevicePropertyNominalSampleRate, kAudioDevicePropertyDeviceIsAlive,
++                             kAudioDevicePropertyStreamFormat, kAudioDevicePropertyStreamConfiguration].map(Self.deviceListenerAddress)
++            deviceListeners[id] = AudioPropertyListener(id, addresses) { [weak self] in
+                 Task { @MainActor [weak self] in self?.handleDeviceChange() }
              }
+-            deviceListeners[id] = listener
+-            for selector in [kAudioDevicePropertyNominalSampleRate, kAudioDevicePropertyDeviceIsAlive,
+-                             kAudioDevicePropertyStreamFormat, kAudioDevicePropertyStreamConfiguration] {
+-                var address = Self.deviceListenerAddress(selector)
+-                AudioObjectAddPropertyListenerBlock(id, &address, .main, listener)
+-            }
          }
-+        // A drag released in the page padding, over a hidden cell or over the Add Controls bar would otherwise never end.
-+        .reorderableForEachContainer(active: $activeModule) { store.send(.moveEnded) }
-+        .onChange(of: store.isEditing) { _, editing in
-+            if !editing { activeModule = nil }
-+        }
-         .accessibilityActions {
-             if store.canEdit {
-                 if store.isEditing {
-@@ -98,6 +105,8 @@ struct RemoteCustomizeView: View {
-                 RemoteCustomizeModuleGrid(
-                         modules: store.modules,
-                         isEditing: store.isEditing,
-+                        active: $activeModule,
-+                        onBlankTap: { store.send(.backgroundTapped, animation: animation) },
-                         minimumCellSide: dynamicTypeSize.isAccessibilitySize ? 150 : 76,
-                         send: { store.send($0) }
-                     ) { module in
-```
-
-**File**: `Modules/Sources/Reorderable/Reorderable.swift` (modified, +1/-0)
-```diff
-@@ -93,6 +93,7 @@ public struct ReorderableForeach<Item, Content, Preview>: View where Item: Reord
- 
-     private func dragData(for item: Item) -> NSItemProvider {
-         active = item
-+        hasChangedLocation = false
-         return NSItemProvider(object: "\(item.id)" as NSItemProviderWriting)
      }
- }
-```
-
-**File**: `Modules/Sources/Reorderable/ReorderableDropOutsideDelegate.swift` (modified, +3/-1)
-```diff
-@@ -28,6 +28,8 @@ public extension View {
-         active: Binding<Item?>,
-         onEnded: @escaping () -> Void
-     ) -> some View {
--        onDrop(of: [.item], delegate: ReorderableDropOutsideDelegate(active: active, onEnded: onEnded))
-+        // The container's whole frame must catch drops, including gaps and cells hidden mid-drag.
-+        contentShape(.rect)
-+            .onDrop(of: [.item], delegate: ReorderableDropOutsideDelegate(active: active, onEnded: onEnded))
+     private nonisolated static func deviceListenerAddress(_ selector: AudioObjectPropertySelector) -> AudioObjectPropertyAddress {
+@@ -143,13 +125,6 @@ final class SystemAudioMixer {
+                 ? kAudioDevicePropertyScopeOutput : kAudioObjectPropertyScopeGlobal,
+             mElement: kAudioObjectPropertyElementMain)
      }
- }
+-    private nonisolated static func removeDeviceListener(_ listener: @escaping AudioObjectPropertyListenerBlock, from device: AudioObjectID) {
+-        for selector in [kAudioDevicePropertyNominalSampleRate, kAudioDevicePropertyDeviceIsAlive,
+-                         kAudioDevicePropertyStreamFormat, kAudioDevicePropertyStreamConfiguration] {
+-            var address = deviceListenerAddress(selector)
+-            AudioObjectRemovePropertyListenerBlock(device, &address, .main, listener)
+-        }
+-    }
+     private func handleDeviceCha
 ```
 
----
-
-### Incident Patch 2: `41d32ffc` (2026-12-12)
-**Commit Message**: test: silence never-mutated warning in debug bypass forwarding test
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `Modules/Tests/OnlyRemoteFeatureTests/RemotePaywallFeatureTests.swift` (modified, +1/-1)
+**File**: `Modules/Tests/AppFeatureTests/AudioPropertyListenerTests.swift` (added, +47/-0)
 ```diff
-@@ -511,7 +511,7 @@ struct RemotePlusAccessFeatureTests {
-         let (store, debug) = withDependencies {
-             $0.defaultAppStorage = defaults
-         } operation: {
--            var state = RemotePlusAccessFeature.State()
-+            let state = RemotePlusAccessFeature.State()
-             state.$bypassPlusPaywall.withLock { $0 = initiallyBypassed }
-             let store = TestStore(initialState: state) { RemotePlusAccessFeature() } withDependencies: {
-                 $0.defaultAppStorage = defaults
-```
-
----
-
-### Incident Patch 3: `7235ff49` (2026-12-12)
-**Commit Message**: feat: react live to debug Plus paywall bypass toggle
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `Modules/Sources/OnlyRemoteFeature/App/RemoteAppFeature.swift` (modified, +1/-1)
-```diff
-@@ -328,7 +328,7 @@ struct RemoteAppFeature {
-                 return .send(.plusAccess(.entitlementUpdated(entitlement)))
- 
-             case .plusAccess(.entitlementResponse), .plusAccess(.entitlementUpdated),
--                 .plusAccess(.entitlementExpired):
-+                 .plusAccess(.entitlementExpired), .plusAccess(.debugBypassChanged):
-                 return reducePlusAccessEntitlementChanged(&state)
- 
-             case .membershipTapped:
-```
-
-**File**: `Modules/Sources/OnlyRemoteFeature/Features/Subscription/RemotePlusAccessFeature.swift` (modified, +22/-10)
-```diff
-@@ -29,28 +29,40 @@ struct RemotePlusAccessFeature {
-         case entitlementResponse(UInt64, RemoteSubscriptionEntitlement)
-         case entitlementUpdated(RemoteSubscriptionEntitlement)
-         case entitlementExpired(Date)
-+        case debugBypassChanged(Bool)
-         case paywall(RemotePaywallFeature.Action)
-     }
- 
-     @Dependency(\.remoteSubscription) var subscription
-     @Dependency(\.date.now) var now
-     @Dependency(\.continuousClock) var clock
--    private enum CancelID { case refresh, updates, expiration }
-+    private enum CancelID { case refresh, updates, expiration, debugBypass }
- 
-     var body: some ReducerOf<Self> {
-         Scope(state: \.paywall, action: \.paywall) { RemotePaywallFeature() }
-         Reduce { state, action in
-             switch action {
-             case .task:
--                return .merge(
--                    .send(.refresh),
--                    .run { [subscription] send in
--                        for await entitlement in subscription.entitlementUpdates() {
--                            guard Task.isCancelled == false else { return }
--                            await send(.entitlementUpdated(entitlement))
--                        }
--                    }.cancellable(id: CancelID.updates, cancelInFlight: true)
--                )
-+                let updates: Effect<Action> = .run { [subscription] send in
-+                    for await entitlement in subscription.entitlementUpdates() {
-+                        guard Task.isCancelled == false else { return }
-+                        await send(.entitlementUpdated(entitlement))
-+                    }
-+                }.cancellable(id: CancelID.updates, cancelInFlight: true)
-+                #if DEBUG
-+                let bypass = state.$bypassPlusPaywall
-+                let bypassEffect: Effect<Action> = .run { send in
-+                    for await enabled in bypass.publisher.dropFirst().values {
-+                        await send(.debugBypassChanged(enabled))
-+                    }
-+                }.cancellable(id: CancelID.debugBypass, cancelInFlight: true)
-+                return .merge(.send(.refresh), updates, bypassEffect)
-+                #else
-+                return .merge(.send(.refresh), updates)
-+                #endif
-+
-+            case .debugBypassChanged:
-+                return .none
- 
-             case .refresh:
-                 state.refreshGeneration &+= 1
-```
-
-**File**: `Modules/Tests/OnlyRemoteFeatureTests/RemoteAppFeatureDebugBypassTests.swift` (added, +186/-0)
-```diff
-@@ -0,0 +1,186 @@
-+#if DEBUG
-+import ComposableArchitecture
+@@ -0,0 +1,47 @@
++import CoreAudio
++import Dispatch
 +import Foundation
-+import RemoteCore
 +import Testing
-+@testable import OnlyRemoteFeature
++@testable import AppFeature
 +
-+/// The DEBUG "bypass Plus paywall" toggle must re-run the root's entitlement fan-out immediately,
-+/// so Customize sliders and the Plus tabs never keep operating the Mac on a stale unlock.
-+@MainActor
-+struct RemoteAppFeatureDebugBypassTests {
-+    private let studio = PairedMac(id: UUID(uuidString: "00000000-0000-0000-0000-000000000E01")!, displayName: "Studio", lastEndpointDescription: nil, lastConnectedAt: nil, requiresPairing: false)
++struct AudioPropertyListenerTests {
++    private static let isAlive = AudioObjectPropertyAddress(
++        mSelector: kAudioDevicePropertyDeviceIsAlive, mScope: kAudioObjectPropertyScopeGlobal, mElement: kAudioObjectPropertyElementMain
++    )
 +
-+    private let mixerSnapshot = RemoteSoundMixerSnapshot(revision: 1, isEnabled: true, systemVolume: 30, output: nil, apps: [
-+        .init(id: "com.apple.Music", name: "Music", volume: 50, isMuted: false),
-+    ])
-+    private let brightnessSnapshot = RemoteBrightnessSnapshot(revision: 1, displays: [
-+        .init(id: 1, name: "Built-in Retina Display", control: .native, level: 0.7, hasError: false),
-+    ])
-+
-+    /// Customize is shown with live volume and brightness sliders; membership is inactive and every
-+    /// Plus child mirrors `bypassed` exactly as the last entitlement fan-out left it.
-+    private func sliderState(bypassed: Bool, defaults: UserDefaults) -> RemoteAppFeature.State {
-+        withDependencies {
-+            $0.defaultAppStorage = defaults
-+        } operation: {
-+            var state = RemoteAppFeature.State(hasCompletedInitialSetup: true, tabConfiguration: .init())
-+            state.pairedMacs = [studio]
-+            state.selectedMacID = studio.id
-+            state.connectedMacIDs = [studio.id]
-+            state.selectedPage = .customize
-+            state.customize.isActive = true
-+            state.customize.macID = studio.id
-+            state.customize.loadGeneration = 1
-+            state.customize.layout = MacCustomizeLayout(macID: studio.id, entries: [
-+                .init(id: "mixer.system", size: .wide),
-+                .init(id: "brightness.1", size: .wide),
-+            ])
-+            state.customize.storage = .loaded
-+            state.plusAccess.hasResolvedEntitlement = true
-+            state.plusAccess.entitlement = .inactive
-+            state.plusAccess.$bypassPlusPaywall.withLock { $0 = bypassed }
-+            state.customize.isEntitled = bypassed
-+            state.trackpad.isEntitled = bypassed
-+            state.aphrodite.isEntitled = bypassed
-+            state.screenshots.isEntitled = bypassed
-+            state.soundMixer.isEntitled = bypassed
-+            state.soundMixer.selectedMacID = studio.id
-+            state.soundMixer.connectionState = .authenticated
-+            state.soundMixer.isVisible = true
-+            state.soundMixer.isStreamRequested = true
-+            state.soundMixer.isStreaming = true
-+            state.soundMixer.snapshot = mixerSnapshot
-+            state.brightness.isEntitled = bypassed
-+            state.brightness.selectedMacID = studio.id
-+            state.brightness.connectionState = .authenticated
-+            state.brightness.isVisible = true
-+            state.brightness.isStreamRequested = true
-+            state.brightness.isStreaming = true
-+            state.brightness.snapshot = brightnessSnapshot
-+            return state
-+        }
++    /// Private and empty; only this test sees it.
++    private static func makeDevice() throws -> AudioObjectID {
++        var device = AudioObjectID(kAudioObjectUnknown)
++        let description: [String: Any] = [
++            kAudioAggregateDeviceNameKey: "OnlySwitch Test", kAudioAggregateDeviceUIDKey: "onlyswitch.test.\(UUID().uuidString)",
++            kAudioAggregateDeviceIsPrivateKey: 1,
++        ]
++        try #require(AudioHardwareCreateAggregateDevice(description as CFDictionary, &device) == noErr)
++        return device
 +    }
 +
-+    private func isolatedDefaults() -> UserDefaults {
-+        UserDefaults(suiteName: "debug-bypass-\(UUID().uuidString)")!
++    /// CoreAudio waits for the listeners of a device that disappears. Needing the main thread there hangs the app.
++    @MainActor @Test func aDisappearingDeviceIsReportedWhileTheMainThreadIsBusy() throws {
++        let device = try Self.makeDevice()
++        let reported = DispatchSemaphore(value: 0)
++        let listener = AudioPropertyListener(device, [Self.isAlive]) { reported.signal() }
++        DispatchQueue.global().async { AudioHardwareDestroyAggregateDevice(device) }
++        // Blocks the main thread on purpose.
++        #expect(reported.wait(timeout: .now() + 5) == .success)
++        withExtendedLifetime(listener) {}
 +    }
 +
-+    @Test func turningTheBypassOffLocksEveryPlusFeatureAndCustomizeSlidersStopReachingTheMac() async {
-+        let defaults = isolatedDefaults()
-+        let mixerCommands = LockIsolated<[RemoteSoundMixerCommand]>([])
-+        let brightnessCommands = LockIsolated<[RemoteBrightnessCommand]>([])
-+        let store = TestStore(initialState: sliderState(bypassed: true, defaults: defaults)) { RemoteAppFeature() } withDependencies: {
-+            $0.defaultAppStorage = defaults
-+            $0.continuousClock = TestClock()
-+            $0.remoteConnection.sendSoundMixer = { command in mixerCommands.withValue { $0.append(command) } }
-+            $0.remoteConnection.sendBrightness = { command in brightnessCommands.withValue { $0.append(command) } }
-+        }
-+        store.exhaustivity = .off
-+        #expect(store.state.plusAccess.canAccess)
-+
-+        // What the debug menu does: flip the shared flag, then the access feature reports the change.
-+        store.state.plusAccess.$bypassPlusPaywall.withLock { $0 = false }
-+        await store.send(.plusAccess(.debugBypassChanged(false)))
-+        await store.settleBypass()
-+
-+        #expect(store.state.plusAccess.canAccess == false)
-+        #expect(store.state.soundMixer.isEntitled == false)
-+        #expect(store.state.brightness.isEntitled == false)
-+        #expect(store.state.screenshots.isEntitled == false)
-+        #expect(store.state.trackpad.isEntitled == false)
-+        #expect(store.state.aphrodite.isEntitled == false)
-+        #expect(store.state.customize.isEntitled == false)
-+
-+        a
++    @Test func aReleasedListenerHearsNothing() throws {
++        let device = try Self.makeDevice()
++        let released = DispatchSemaphore(value: 0)
++        let kept = DispatchSemaphore(value: 0)
++        var listener: AudioPropertyListener? = AudioPropertyListener(device, [Self.isAlive]) { released.signal() }
++        let other = AudioPropertyListener(device, [Self.isAlive]) { kept.signal() }
++        withExtendedLifetime(listener) {}
++        listener = nil
++        DispatchQueue.global().async { AudioHardwareDestroyAggregateDevice(device) }
++        #expect(kept.wait(timeout: .now() + 5) == .success)
++        #expect(released.wait(timeout: .now() + 0.5) == .timedOut)
++        withExtendedLifetime(other) {}
++    }
++}
 ```
 
-**File**: `Modules/Tests/OnlyRemoteFeatureTests/RemotePaywallFeatureTests.swift` (modified, +43/-1)
+---
+
+### Incident Patch 2: `bf749d42` (2026-12-24)
+**Commit Message**: feat: let ordinary Screen Guide steps run without a confirmation
+
+An opt-in setting under Operate Apps by Asking. Such a step is shown for
+1.5 seconds first. Browsers, links, steps with a warning and VoiceOver
+still ask; hand-overs, blocks and limits are unchanged.
+
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
+
+**File**: `ARCHITECTURE.md` (modified, +5/-3)
 ```diff
-@@ -381,7 +381,8 @@ struct RemotePlusAccessFeatureTests {
-             $0.remoteSubscription.currentEntitlement = { .inactive }
-             $0.remoteSubscription.entitlementUpdates = { stream }
+@@ -97,7 +97,7 @@ Descriptions and skin markup never leave the device except to the model provider
+ 
+ `Modules/Sources/ScreenGuide` owns questions about the screen: the TCA `ScreenGuideFeature` with its children `ScreenGuideActFeature` and `ScreenGuideTeachFeature`, the settings feature, reply parsing, geometry, element matching, client interfaces and the bubble view. It does not depend on `OnlyAgent`; `AppFeature` supplies the live model, ScreenCaptureKit and Accessibility clients, the panels and the shortcut. The feature is hidden below macOS 26, where the model layer is unavailable.
+ 
+-It never runs scripts or creates input events. Unless the user turns on Act and confirms each step, it does not click or type. Model output is used only as plain text, one location, proposed switch changes and, in a run or a lesson, one step from a closed list; it never becomes a link or a script. The front window is recorded before any panel appears and is captured alone by default. The whole display is an option and excludes OnlySwitch. A screenshot is sent only after the user consents to the provider and host by name, only for a question or a step of a lesson or run the user started, is never written to disk, and is never logged. Codex requests use a one-request runtime with an in-memory store, because CodexKit's database store writes images to disk. A failed request is never retried without its image.
++It never runs scripts or creates input events. Unless the user turns on Act and starts a run, it does not click or type. Model output is used only as plain text, one location, proposed switch changes and, in a run or a lesson, one step from a closed list; it never becomes a link or a script. The front window is recorded before any panel appears and is captured alone by default. The whole display is an option and excludes OnlySwitch. A screenshot is sent only after the user consents to the provider and host by name, only for a question or a step of a lesson or run the user started, is never written to disk, and is never logged. Codex requests use a one-request runtime with an in-memory store, because CodexKit's database store writes images to disk. A failed request is never retried without its image.
+ 
+ A location comes from a unique Accessibility label match within a bounded walk of the captured window, otherwise from a box the model marks as high confidence. The window frame is read again before highlighting, and the highlight disappears when the window changes, another app or Space comes to the front, or after 20 seconds.
+ 
+@@ -111,9 +111,11 @@ A question can be spoken while the talk shortcut is held. Speech is recognized o
+ 
+ The model may propose changes to a closed allowlist, `ScreenGuideSwitchCatalog`. It receives identifiers and English names, never states. `ScreenGuideActionValidator` drops everything not offered, and the panel shows the app's own localized titles. Nothing changes until the user confirms, no setting skips that, and Return does not confirm. The adapter checks the allowlist again, calls the existing `SwitchProvider`, and reads the state back before reporting success. Adding a switch to the allowlist is a security decision: it must be reversible, lose no data and have a state that can be read. The stored consent carries a version, which must be raised whenever more data is sent.
+ 
+-Act, off by default, lets a question lead to a run in the front app. `ScreenGuideActFeature` repeats: observe, one model request, validate, confirm, check again, act, read back. The goal is the user's question word for word; the model only says that a question asks for an action. A malformed step ends the run. Every step that changes something needs its own confirmation of that exact step, and no setting skips it; only scrolling runs without one, after the user has started the run. The confirmation shows live Accessibility data and the full text to be typed, and the model's reason is labelled as the model's.
++Act, off by default, lets a question lead to a run in the front app. `ScreenGuideActFeature` repeats: observe, one model request, validate, confirm or show, check again, act, read back. The goal is the user's question word for word; the model only says that a question asks for an action. A malformed step ends the run. Every step that changes something needs its own confirmation of that exact step, unless the user has turned on running ordinary steps without asking, described below; scrolling never needs one, after the user has started the run. The confirmation shows live Accessibility data and the full text to be typed, and the model's reason is labelled as the model's.
+ 
+-`ScreenGuideActEngine` is the only code that operates another app. It uses Accessibility actions and attributes only: no synthesized events, clipboard, scripts or coordinates. References to controls stay inside this actor, belong to one observation and allow one attempt. Immediately before acting it reads the control again and compares it with what
+```
+
+**File**: `Localization/Localizable.xcstrings` (modified, +790/-40)
+```diff
+@@ -136972,6 +136972,756 @@
          }
--        await store.send(.task)
-+        // DEBUG builds also keep observing the paywall-bypass flag, so the task is cancelled explicitly.
-+        let task = await store.send(.task)
-         await store.receive(.refresh) { $0.refreshGeneration = 1 }
-         await store.receive(.entitlementResponse(1, .inactive)) { $0.hasResolvedEntitlement = true }
-         continuation.yield(.active(expirationDate: nil))
-@@ -400,6 +401,7 @@ struct RemotePlusAccessFeatureTests {
-         await store.send(.entitlementResponse(1, .active(expirationDate: nil)))
-         #expect(store.state.canAccess == false)
-         continuation.finish()
-+        await task.cancel()
-         await store.finish()
+       }
+     },
++    "Screen Guide Act Preview" : {
++      "extractionState" : "manual",
++      "localizations" : {
++        "cs" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "Za chvíli se provede samo."
++          }
++        },
++        "de" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "Läuft gleich von selbst ab."
++          }
++        },
++        "en" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "Runs by itself in a moment."
++          }
++        },
++        "es" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "Se ejecutará solo en un momento."
++          }
++        },
++        "fil" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "Kusang gagawin ito sa ilang sandali."
++          }
++        },
++        "fr" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "S’exécute automatiquement dans un instant."
++          }
++        },
++        "hr" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "Izvršit će se samo za trenutak."
++          }
++        },
++        "it" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "Verrà eseguito da solo tra un momento."
++          }
++        },
++        "ja" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "まもなく自動で実行されます。"
++          }
++        },
++        "ko" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "잠시 후 자동으로 실행됩니다."
++          }
++        },
++        "nl" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "Wordt zo vanzelf uitgevoerd."
++          }
++        },
++        "pl" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "Za chwilę wykona się samo."
++          }
++        },
++        "pt-BR" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "Será executado sozinho em instantes."
++          }
++        },
++        "ru" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "Сейчас выполнится само."
++          }
++        },
++        "sk" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "O chvíľu sa vykoná samo."
++          }
++        },
++        "so" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "Iskeed ayay u dhici doontaa daqiiqad gudaheed."
++          }
++        },
++        "tr" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "Birazdan kendiliğinden çalışacak."
++          }
++        },
++        "uk" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "За мить виконається саме."
++          }
++        },
++        "zh-Hans" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "片刻后将自动执行。"
++          }
++        },
++        "zh-Hant" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "片刻後會自動執行。"
++          }
++        }
++      }
++    },
++    "Screen Guide Act Unattended" : {
++      "extractionState" : "manual",
++      "localizations" : {
++        "cs" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "Provádět běžné kroky bez ptaní"
++          }
++        },
++        "de" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "Gewöhnliche Schritte ohne Rückfrage ausführen"
++          }
++        },
++        "en" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "Run Ordinary Steps Without Asking"
++          }
++        },
++        "es" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "Ejecutar los pasos corrientes sin preguntar"
++          }
++        },
++        "fil" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "Gawin ang mga Karaniwang Hakbang nang Walang Tanong"
++          }
++        },
++        "fr" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "Exécuter les étapes ordinaires sans demander"
++          }
++        },
++        "hr" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "Izvodi obične korake bez pitanja"
++          }
++        },
++        "it" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "Esegui i passi ordinari senza chiedere"
++          }
++        },
++        "ja" : {
++          "stringUnit" : {
++            "state" : "translated",
++          
+```
+
+**File**: `Modules/Sources/AppFeature/Features/ScreenGuide/ScreenGuideActEngine.swift` (modified, +2/-1)
+```diff
+@@ -68,7 +68,8 @@ actor ScreenGuideActEngine<Backend: ScreenGuideAXBackend> {
+         )
+         return ScreenGuideObservation(
+             windowID: root.screenWindow.id, windowFrame: root.screenWindow.frame, windowTitle: walker.title(of: root.window),
+-            elements: all.map { ScreenGuideActElement(id: $0.id, facts: $0.facts) }, isPartial: window.isPartial
++            elements: all.map { ScreenGuideActElement(id: $0.id, facts: $0.facts) }, isPartial: window.isPartial,
++            bundleID: surroundings.bundleID
+         )
      }
  
-@@ -501,5 +503,45 @@ struct RemotePlusAccessFeatureTests {
-         #expect(store.state.canAccess == false)
-         #expect(store.state.entitlement == .inactive)
+```
+
+**File**: `Modules/Sources/AppFeature/Features/ScreenGuide/ScreenGuideCoordinator.swift` (modified, +3/-3)
+```diff
+@@ -197,9 +197,9 @@ final class ScreenGuideCoordinator {
+             switch store.phase {
+             case .thinking: post(ScreenGuideStrings.text("Screen Guide Thinking"))
+             case let .answered(answer):
+-                let suffix = store.act != nil ? "Screen Guide Act Offer Note"
+-                    : store.teach != nil ? "Screen Guide Teach Offer" : store.plan != nil ? "Screen Guide Plan Title"
+-                    : store.highlight != nil ? "Screen Guide Highlight Announcement" : nil
++                let suffix = store.act.map(ScreenGuideActReport.offerNoteKey)
++                    ?? (store.teach != nil ? "Screen Guide Teach Offer" : store.plan != nil ? "Screen Guide Plan Title"
++                    : store.highlight != nil ? "Screen Guide Highlight Announcement" : nil)
+                 post([answer, suffix.map(ScreenGuideStrings.text)].compactMap(\.self).joined(separator: " "))
+             case let .incomplete(answer, failure):
+                 let reasons = [failure?.messageKey, "Screen Guide Answer Incomplete"].compactMap(\.self).map(ScreenGuideStrings.text)
+```
+
+**File**: `Modules/Sources/AppFeature/Features/ScreenGuide/ScreenGuidePreferencesClient+App.swift` (modified, +4/-1)
+```diff
+@@ -15,6 +15,7 @@ extension ScreenGuidePreferencesClient {
+         let switches = UserDefaults.Key.screenGuideSwitchControl
+         let locale = UserDefaults.Key.screenGuideSpeechLocale
+         let act = UserDefaults.Key.screenGuideAct
++        let unattended = UserDefaults.Key.screenGuideActWithoutConfirming
+         // Version 4 of the text also names the conversation and the pictures of a lesson. Agreements to earlier versions
+         // do not count.
+         let versioned = { @Sendable (id: String) in "v4|\(id)" }
+@@ -35,7 +36,9 @@ extension ScreenGuidePreferencesClient {
+             speechLocale: { defaults.value.string(forKey: locale) },
+             setSpeechLocale: { defaults.value.set($0, forKey: locale) },
+             allowsAct: { defaults.value.bool(forKey: act) },
+-            setAllowsAct: { defaults.value.set($0, forKey: act) }
++            setAllowsAct: { defaults.value.set($0, forKey: act) },
++            actsWithoutConfirming: { defaults.value.bool(forKey: unattended) },
++            setActsWithoutConfirming: { defaults.value.set($0, forKey: unattended) }
+         )
      }
+ }
+```
+
+**File**: `Modules/Sources/AppFeature/Features/ScreenGuide/ScreenGuideWindows.swift` (modified, +1/-1)
+```diff
+@@ -21,7 +21,7 @@ enum ScreenGuideWindows {
+         }
+         return ScreenGuideContext(
+             pid: isOwnApp ? 0 : pid, appName: isOwnApp ? "" : app?.localizedName ?? "",
+-            windowID: window?.id, displayID: display
++            windowID: window?.id, displayID: display, bundleID: isOwnApp ? nil : app?.bundleIdentifier
+         )
+     }
+ 
+```
+
+**File**: `Modules/Sources/AppFeature/Features/Settings/ScreenGuide/ScreenGuideSettingsView.swift` (modified, +11/-0)
+```diff
+@@ -50,6 +50,17 @@ struct ScreenGuideSettingsView: View {
+                 }
+             } footer: { footer("Screen Guide Act Footer") }
+ 
++            Section {
++                Toggle(text("Screen Guide Act Unattended"), isOn: Binding(
++                    get: { store.actsWithoutConfirming }, set: { store.send(.unattendedToggled($0)) }
++                ))
++                .disabled(!store.allowsAct)
++                .alert(text("Screen Guide Act Unattended Explain Title"), isPresented: $store.isExplainingUnattended) {
++                    Button(text("Cancel"), role: .cancel) {}
++                    Button(text("Screen Guide Act Turn On")) { store.send(.unattendedConfirmed) }
++                } message: { Text(text("Screen Guide Act Unattended Explain Message")) }
++            } footer: { footer("Screen Guide Act Unattended Footer") }
 +
-+    @Test(arguments: [false, true])
-+    func debugBypassTogglesAreForwardedOnceTaskRunsWithoutReplayingTheStoredValue(initiallyBypassed: Bool) async {
-+        let defaults = UserDefaults(suiteName: "plus-bypass-\(UUID().uuidString)")!
-+        let (updates, continuation) = AsyncStream<RemoteSubscriptionEntitlement>.makeStream()
-+        let (store, debug) = withDependencies {
-+            $0.defaultAppStorage = defaults
-+        } operation: {
-+            var state = RemotePlusAccessFeature.State()
-+            state.$bypassPlusPaywall.withLock { $0 = initiallyBypassed }
-+            let store = TestStore(initialState: state) { RemotePlusAccessFeature() } withDependencies: {
-+                $0.defaultAppStorage = defaults
-+                $0.remoteSubscription.currentEntitlement = { .inactive }
-+                $0.remoteSubscription.entitlementUpdates = { updates }
-+            }
-+            let debug = TestStore(initialState: RemoteDebugMenuFeature.State()) { RemoteDebugMenuFeature() } withDependencies: {
-+                $0.defaultAppStorage = defaults
-+            }
-+            return (store, debug)
+             Section {
+                 LabeledContent {
+                     modelMenu
+```
+
+**File**: `Modules/Sources/Extensions/UserDefaultsKeys.swift` (modified, +2/-0)
+```diff
+@@ -29,6 +29,8 @@ public extension UserDefaults {
+         public static let screenGuideSpeechLocale = "screenGuideSpeechLocaleKey"
+         /// Operating apps; deliberately not exported, because turning it on shows an explanation first.
+         public static let screenGuideAct = "screenGuideActKey"
++        /// Ordinary steps without a confirmation; not exported for the same reason.
++        public static let screenGuideActWithoutConfirming = "screenGuideActWithoutConfirmingKey"
+         /// Destinations the user agreed to send screenshots to; deliberately not exported.
+         public static let screenGuideConsent = "screenGuideConsentKey"
+         //Evolution
+```
+
+---
+
+### Incident Patch 3: `07d07989` (2026-12-23)
+**Commit Message**: fix: end Screen Guide speech, history and lessons when they must
+
+The talk key and the lock screen silence the report of a run or lesson, an offer comes back unarmed, an answer that arrives after locking is not remembered, and a lesson ends when the provider changes.
+
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
+
+**File**: `Modules/Sources/ScreenGuide/ScreenGuideActFeature.swift` (modified, +2/-0)
+```diff
+@@ -108,6 +108,8 @@ public struct ScreenGuideActFeature {
+             switch action {
+             case .appeared:
+                 guard state.stage == .offered else { return .none }
++                // Also when the offer comes back after a slip of the talk key, during which the time may have passed.
++                state.isArmed = false
+                 return arm(state.generation)
+ 
+             case let .armed(generation):
+```
+
+**File**: `Modules/Sources/ScreenGuide/ScreenGuideFeature+Voice.swift` (modified, +2/-1)
+```diff
+@@ -95,9 +95,10 @@ extension ScreenGuideFeature {
+                 state.isTalkKeyDown = false
+                 // Someone else may be there when the Mac is unlocked. What is on screen stays until the panel is closed.
+                 state.turns = []
++                state.forgetsReply = state.phase.isWaitingForReply
+                 // An answer that is still arriving is shown, but its speech has ended for good.
+                 return .merge(
+-                    .cancel(id: CancelID.speech), .cancel(id: CancelID.voiceTimer),
++                    stopSpeech(), .cancel(id: CancelID.voiceTimer),
+                     state.act?.isRunning == true ? .send(.act(.stopTapped)) : .none,
+                     state.teach?.isRunning == true ? .send(.teach(.stopTapped)) : .none
+                 )
+```
+
+**File**: `Modules/Sources/ScreenGuide/ScreenGuideFeature.swift` (modified, +17/-4)
+```diff
+@@ -81,6 +81,8 @@ public struct ScreenGuideFeature {
+         var isHeldLongEnough = false
+         /// Counts questions, also after the panel was closed, so that a late reply to an earlier one is ignored.
+         var request = 0
++        /// The Mac was locked while an answer was arriving. It is shown, but the next question does not carry it.
++        var forgetsReply = false
+ 
+         public init() {}
+ 
+@@ -187,9 +189,11 @@ public struct ScreenGuideFeature {
+                 guard request == state.request, state.phase.isWaitingForReply else { return .none }
+                 state.phase = .answered(resolution.answer)
+                 state.context = asked.context
+-                state.turns = ScreenGuideConversation.adding(
+-                    ScreenGuideTurn(question: asked.question, answer: resolution.answer, destinationID: asked.destinationID), to: state.turns
+-                )
++                if !state.forgetsReply {
++                    state.turns = ScreenGuideConversation.adding(
++                        ScreenGuideTurn(question: asked.question, answer: resolution.answer, destinationID: asked.destinationID), to: state.turns
++                    )
++                }
+                 state.highlight = resolution.highlight
+                 state.plan = resolution.actions.isEmpty ? nil : ScreenGuideActionPlan(resolution.actions)
+                 if resolution.offersAct {
+@@ -308,6 +312,7 @@ public struct ScreenGuideFeature {
+         removeOffers(&state)
+         state.phase = .thinking
+         state.request += 1
++        state.forgetsReply = false
+         return ask(
+             question, request: state.request, context: context, scope: context.windowID == nil ? .display : state.captureScope,
+             turns: state.turns
+@@ -321,6 +326,14 @@ public struct ScreenGuideFeature {
+     }
+ 
+     func stopEverything() -> Effect<Action> {
+-        .merge([CancelID.ask, .highlight, .voice, .voiceTimer, .speech, .plan].map { .cancel(id: $0) })
++        .merge([CancelID.ask, .highlight, .voice, .voiceTimer, .plan].map { .cancel(id: $0) } + [stopSpeech()])
++    }
++
++    /// Also the report of a run or a lesson that has ended, which stays on screen and may still be read aloud.
++    func stopSpeech() -> Effect<Action> {
++        .merge(
++            .cancel(id: CancelID.speech), .cancel(id: ScreenGuideActFeature.CancelID.speech),
++            .cancel(id: ScreenGuideTeachFeature.CancelID.speech)
++        )
+     }
+ }
+```
+
+**File**: `Modules/Sources/ScreenGuide/ScreenGuideTeachFeature+Run.swift` (modified, +2/-2)
+```diff
+@@ -10,8 +10,8 @@ extension ScreenGuideTeachFeature {
+         return .merge(
+             cancel([.watch, .wait, .speech]),
+             .merge(
+-                .run { [generation = state.generation, goal = state.goal, steps = state.steps] send in
+-                    await send(.looked(generation, await looker.look(goal: goal, steps: steps)))
++                .run { [generation = state.generation, goal = state.goal, steps = state.steps, id = state.destinationID] send in
++                    await send(.looked(generation, await looker.look(goal: goal, steps: steps, destinationID: id)))
+                 },
+                 // Its own effect, so work that ignores cancellation cannot delay it.
+                 .run { [clock, generation = state.generation] send in
+```
+
+**File**: `Modules/Sources/ScreenGuide/ScreenGuideTeachFeature.swift` (modified, +5/-0)
+```diff
+@@ -41,6 +41,8 @@ public struct ScreenGuideTeachFeature {
+         public var highlight: CGRect?
+         /// Counts looks and identifies the current one and its step.
+         public var generation = 0
++        /// The provider and host that the lesson began with.
++        var destinationID: String?
+ 
+         public init(goal: String) { self.goal = goal }
+ 
+@@ -92,6 +94,8 @@ public struct ScreenGuideTeachFeature {
+             switch action {
+             case .appeared:
+                 guard state.stage == .offered else { return .none }
++                // Also when the offer comes back after a slip of the talk key, during which the time may have passed.
++                state.isArmed = false
+                 return after(ScreenGuideFeature.armDelay, .armed, id: .arm)
+ 
+             case .armed:
+@@ -104,6 +108,7 @@ public struct ScreenGuideTeachFeature {
+ 
+             case .startTapped:
+                 guard state.stage == .offered, state.isArmed else { return .none }
++                state.destinationID = model.destination()?.id
+                 return .merge(look(&state), after(Self.totalLimit, .timeIsUp, id: .total))
+ 
+             case let .looked(generation, look):
+```
+
+**File**: `Modules/Sources/ScreenGuide/ScreenGuideTeachLooker.swift` (modified, +4/-2)
+```diff
+@@ -13,7 +13,8 @@ struct ScreenGuideTeachLooker: Sendable {
+     let model: ScreenGuideModelClient
+     let preferences: ScreenGuidePreferencesClient
+ 
+-    func look(goal: String, steps: [String]) async -> ScreenGuideTeachLook {
++    /// `destinationID` is where the lesson began. The steps are that provider's words, so no other one gets them.
++    func look(goal: String, steps: [String], destinationID: String?) async -> ScreenGuideTeachLook {
+         do {
+             let before = await teach.surroundings()
+             if let pause = ScreenGuideTeachPolicy.pause(in: before) { return .pause(pause) }
+@@ -23,7 +24,8 @@ struct ScreenGuideTeachLooker: Sendable {
+             let capture = try await screen.capture(context, .window)
+             // A password field may have got the keyboard meanwhile. Then the picture is thrown away.
+             if let pause = ScreenGuideTeachPolicy.pause(in: await teach.surroundings()) { return .pause(pause) }
+-            guard let destination = model.destination(), preferences.hasConsent(destination.id) else { return .end(.notAllowed) }
++            guard let destination = model.destination(), destination.id == destinationID, preferences.hasConsent(destination.id)
++            else { return .end(.notAllowed) }
+             let reply = try await model.ask(ScreenGuideModelRequest(
+                 systemInstructions: ScreenGuideTeachPrompt.systemInstructions,
+                 prompt: ScreenGuideTeachPrompt.prompt(goal: goal, appName: context.appName, steps: steps, scene: scene),
+```
+
+**File**: `Modules/Tests/ScreenGuideTests/ScreenGuideConversationTests.swift` (modified, +15/-0)
+```diff
+@@ -144,6 +144,21 @@ struct ScreenGuideConversationTests {
+         #expect(store.state.phase == .answered("A note"))
+     }
+ 
++    @Test func anAnswerThatArrivesAfterLockingIsShownButNotRemembered() async {
++        let events = AsyncThrowingStream.makeStream(of: ScreenGuideModelEvent.self)
++        let store = makeStore { $0.screenGuideModel.stream = { _ in events.stream } }
++        await ask("And here?", store)
++        await store.send(.voice(.interrupted))
++        events.continuation.yield(.completed(#"{"answer":"Yes"}"#))
++        events.continuation.finish()
++        await store.receive(\.resolved)
++        #expect(store.state.phase == .answered("Yes") && store.state.turns.isEmpty)
++        store.dependencies.screenGuideModel.stream = answering { _ in #"{"answer":"No"}"# }
++        await ask("And now?", store)
++        await store.receive(\.resolved)
++        #expect(store.state.turns.map(\.question) == ["And now?"])
++    }
++
+     @Test func aSlipOfTheTalkKeyKeepsTheAnswerAndTheOffer() async {
+         let clock = TestClock()
+         let store = makeStore(clock: clock) { $0.screenGuideSwitches.perform = { _ in .changed } }
+```
+
+**File**: `Modules/Tests/ScreenGuideTests/ScreenGuideTeachFeatureTests.swift` (modified, +14/-0)
+```diff
+@@ -242,6 +242,20 @@ struct ScreenGuideTeachFeatureTests {
+         #expect(store.state.stage == .finished(.notAllowed) && world.prompts.value.isEmpty)
+     }
+ 
++    @Test func theStepsAreNeverSentToAnotherProvider() async {
++        let world = World([Self.step("Click New"), Self.step("Click Save")])
++        let provider = LockIsolated("claude")
++        let store = makeStore(world) {
++            $0.screenGuideModel.destination = { ScreenGuideDestination(id: provider.value, displayName: "") }
 +        }
-+
-+        // The stored value is already reflected by `canAccess`; only later changes are forwarded.
-+        let task = await store.send(.task)
-+        await store.receive(.refresh) { $0.refreshGeneration = 1 }
-+        await store.receive(.entitlementResponse(1, .inactive)) { $0.hasResolvedEntitlement = true }
-+
-+        let toggled = initiallyBypassed == false
-+        await debug.send(.bypassPaywallChanged(toggled)) { $0.$bypassPlusPaywall.withLock { $0 = toggled } }
-+        await store.receive(.debugBypassChanged(toggled))
-+        #expect(store.state.canAccess == toggled)
-+
-+        await debug.send(.bypassPaywallChanged(initiallyBypassed)) { $0.$bypassPlusPaywall.withLock { $0 = initiallyBypassed } }
-+        await store.receive(.debugBypassChanged(initiallyBypassed))
-+        #expect(store.state.canAccess == initiallyBypassed)
-+        #expect(store.state.entitlement == .inactive)
-+
-+        continuation.finish()
-+        await task.cancel()
++        await start(store)
++        provider.setValue("gemini")
++        await store.send(.nextTapped(1))
++        await store.receive(\.looked)
++        #expect(store.state.stage == .finished(.notAllowed) && world.prompts.value.count == 1)
 +        await store.finish()
 +    }
-     #endif
- }
++
+     @Test func instructionsAreReadAloudAndAStopIsSilent() async {
+         let world = World([Self.step("Click New")])
+         let store = makeStore(world) {
 ```
 
 #### Recent Merged Pull Requests:
@@ -1855,39 +2335,31 @@ Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. keep dragged Customize control visible after drop
+## X. keep the sound mixer from hanging the app when an audio device disappears
 
 **RULE**:
-When implementing operations in `Modules/Sources/OnlyRemoteFeature/Features/Customize/Views/RemoteCustomizeModuleGrid.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in jacklandrin/OnlySwitch. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `ARCHITECTURE.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in jacklandrin/OnlySwitch. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c09dd74f`: keep dragged Customize control visible after drop. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `92282dcc`: keep the sound mixer from hanging the app when an audio device disappears. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `Modules/Sources/OnlyRemoteFeature/Features/Customize/Views/RemoteCustomizeModuleGrid.swift`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `ARCHITECTURE.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-    /// Owned by the page so a drop released outside the grid can still clear it.
-    @Binding var active: RemoteCustomizeModule?
-    let onBlankTap: () -> Void
-        // The drop catcher makes gaps hit-testable, so they would swallow taps meant for the blank space.
-        // Cells absorb their own taps in edit mode. Outside edit mode the gesture is off entirely.
-        .gesture(TapGesture().onEnded { onBlankTap() }, including: isEditing ? .all : .subviews)
+Device-list/default-device and physical format/rate/alive listeners continue while panels are closed. Snapshots include actual output stream formats and buffer channel layouts; identical HAL notifications, including private aggregate creation/removal, do not trigger reconstruction or retry loops. Configurations reconcile only against live endpoints, and source ownership is revalidated before reconnecting stale process handles. Source exit and Mixer disable release chains; persisted routing intent is restored by the feature when a source/device returns. Core Audio clock synchronization, transport latency, and perceived alignment across physical devices require live hardware verification beyond deterministic renderer tests. Every property listener goes through `AudioPropertyListener`, which never uses the main queue: CoreAudio waits for the listeners of a disappearing device while holding a lock that AVFoundation needs on the main thread, so a main-queue listener can hang the app.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-    @State private var active: RemoteCustomizeModule?
-        .onChange(of: isEditing) { _, editing in
-            if !editing { active = nil }
-        }
+Device-list/default-device and physical format/rate/alive listeners continue while panels are closed. Snapshots include actual output stream formats and buffer channel layouts; identical HAL notifications, including private aggregate creation/removal, do not trigger reconstruction or retry loops. Configurations reconcile only against live endpoints, and source ownership is revalidated before reconnecting stale process handles. Source exit and Mixer disable release chains; persisted routing intent is restored by the feature when a source/device returns. Core Audio clock synchronization, transport latency, and perceived alignment across physical devices require live hardware verification beyond deterministic renderer tests.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c09dd74f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `92282dcc` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
