@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-25T03:30:21.715Z",
-  "total_cycles_completed": 20415,
-  "total_learnings_persisted": 20415,
-  "total_rules_promoted": 17153,
+  "last_updated": "2026-12-25T03:47:05.808Z",
+  "total_cycles_completed": 20417,
+  "total_learnings_persisted": 20417,
+  "total_rules_promoted": 17154,
   "history": [
-    {
-      "timestamp": "2026-12-24T09:09:35.488Z",
-      "repository": "openai/gpt-oss-20b",
-      "learningId": "learn-huggingface-openai-gpt-oss-20b",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-24T09:36:36.151Z",
-      "repository": "grpc/grpc-rust",
-      "learningId": "learn-github-grpc-grpc-rust",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-24T09:36:43.910Z",
       "repository": "pulumi/pulumi",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-25T03:30:21.715Z",
       "repository": "tursodatabase/turso",
       "learningId": "learn-github-tursodatabase-turso",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-25T03:47:02.997Z",
+      "repository": "vllm-sr/d3",
+      "learningId": "learn-huggingface-vllm-sr-d3",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-25T03:47:05.808Z",
+      "repository": "astral-sh/ruff",
+      "learningId": "learn-github-astral-sh-ruff",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

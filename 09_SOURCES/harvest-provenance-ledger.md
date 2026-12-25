@@ -21782,3 +21782,5 @@ Every entry in this ledger must capture:
 | `learn-github-zed-industries-zed` | `https://github.com/zed-industries/zed` | `51241d45` | Multi-dimensional audit evidence | 2026-12-25T03:30:09.771Z |
 | `learn-github-chaos-mesh-chaos-mesh` | `https://github.com/chaos-mesh/chaos-mesh` | `82db8785` | Multi-dimensional audit evidence | 2026-12-25T03:30:16.610Z |
 | `learn-github-tursodatabase-turso` | `https://github.com/tursodatabase/turso` | `13d878c7` | Multi-dimensional audit evidence | 2026-12-25T03:30:21.704Z |
+| `learn-huggingface-vllm-sr-d3` | `https://huggingface.co/vllm-sr/d3` | `hf-vllm-sr` | Multi-dimensional audit evidence | 2026-12-25T03:47:02.990Z |
+| `learn-github-astral-sh-ruff` | `https://github.com/astral-sh/ruff` | `c43b2afd` | Multi-dimensional audit evidence | 2026-12-25T03:47:05.800Z |

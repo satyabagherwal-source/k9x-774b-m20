@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-25T03:30:39.667Z",
+  "last_updated": "2026-12-25T03:47:20.923Z",
   "directives": [
     {
       "id": "CD-001",
@@ -73527,15 +73527,15 @@
       "domain_letter": "G"
     },
     {
-      "id": "CD-MB8V",
+      "id": "CD-915P",
       "directive_title": "Update Rust crate uuid to v1.29.3",
-      "source_repo": "juullabs-kable-learnings",
+      "source_repo": "astral-sh-ruff-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-MB8V-update-rust-crate-uuid-to-v1-29-3.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-915P-update-rust-crate-uuid-to-v1-29-3.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-11-28",
-      "domain_letter": "G"
+      "date_staged": "2026-12-25",
+      "domain_letter": "H"
     },
     {
       "id": "CD-MZG6",
@@ -187870,11 +187870,11 @@
       "domain_letter": "H"
     },
     {
-      "id": "CD-6QAG",
+      "id": "CD-942H",
       "directive_title": "index): skip password-protected PDFs and unsupported security handlers",
       "source_repo": "zvec-ai-zvec-grep-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-6QAG-index-skip-password-protected-pdfs-and-unsupported-security-handlers.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-942H-index-skip-password-protected-pdfs-and-unsupported-security-handlers.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-25",
@@ -188572,6 +188572,24 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-25",
       "domain_letter": "I"
+    },
+    {
+      "id": "CD-REV-C597B2",
+      "directive_title": "Update Rust crate uuid to v1.29.3",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "astral-sh-ruff",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-C597B2-update-rust-crate-uuid-to-v1-29-3.md",
+      "staged_date": "2026-12-25"
+    },
+    {
+      "id": "CD-REV-53CD7D",
+      "directive_title": "index): skip password-protected PDFs and unsupported security handlers",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zvec-ai-zvec-grep",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-53CD7D-index-skip-password-protected-pdfs-and-u.md",
+      "staged_date": "2026-12-25"
     }
   ]
 }

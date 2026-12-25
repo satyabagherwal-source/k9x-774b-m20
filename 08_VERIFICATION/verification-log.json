@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261223-O97U",
-    "timestamp": "2026-12-23T04:51:46.218Z",
-    "repository": "huihui-ai/Huihui-Qwen3.8-27B-abliterated-GGUF",
-    "learningId": "learn-huggingface-huihui-ai-huihui-qwen3-8-27b-abliterated-gguf",
-    "contentHash": "d434069ef8c65fad674605f864f0f2560e03316ac703a69c43eb2b1a8ed04ee7",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261223-OB9H",
-    "timestamp": "2026-12-23T04:51:48.869Z",
-    "repository": "FalkorDB/FalkorDB",
-    "learningId": "learn-github-falkordb-falkordb",
-    "contentHash": "fe18272f597b7bba2d74457b82fd73c805996e0ca8e4ba2039bbaddf011a8991",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261223-OEUM",
     "timestamp": "2026-12-23T04:51:53.518Z",
     "repository": "MetrolistGroup/Metrolist",
@@ -7490,6 +7460,36 @@
     "repository": "tursodatabase/turso",
     "learningId": "learn-github-tursodatabase-turso",
     "contentHash": "2ca527ebad35893fb5d9b87d9868f7b460e9ec358f88d388c47a59e49c82c5e5",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261225-8Q88",
+    "timestamp": "2026-12-25T03:47:02.984Z",
+    "repository": "vllm-sr/d3",
+    "learningId": "learn-huggingface-vllm-sr-d3",
+    "contentHash": "10ff9cb06b8bbce0efa2db860aa6a55a1dae3196c949252b01ea68c42e9ca424",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261225-8SEB",
+    "timestamp": "2026-12-25T03:47:05.795Z",
+    "repository": "astral-sh/ruff",
+    "learningId": "learn-github-astral-sh-ruff",
+    "contentHash": "db84cf15833bb02b09321133179ad4ff5304f72b8e101477a88d713861758df5",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-25T03:30:40.717Z",
+  "last_updated": "2026-12-25T03:47:22.286Z",
   "total_verified_learnings": 9407,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -112083,9 +112083,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "ef200111d375cae214efe33317081651c66cbd96b4dc7f91d0d3378a022eec32",
+      "content_hash": "184dd8a09cc5e5508914264a565f01f05f0c79cedbda4bd0bc08ca34d57475f9",
       "domain_letter": "D",
-      "persisted_at": "2026-12-25T01:53:32.174Z"
+      "persisted_at": "2026-12-25T03:47:21.862Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112095,9 +112095,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "f72c337a962da0e51af64f7ce687b2569b3bb8f1cdb0c1fa0c2c1486dafe6202",
+      "content_hash": "67069ed12303066d514c693ef913f753697e798e64f4425d719cd04a66762f30",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T01:53:32.521Z"
+      "persisted_at": "2026-12-25T03:47:22.286Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -245819,8 +245819,8 @@
       "slug": "astral-sh-ruff",
       "platform": "github",
       "source_url": "https://github.com/astral-sh/ruff",
-      "source_version": "b2a45e6b",
-      "content_hash": "9c7a8585e1a87163f3b553b8908a17be48c4d84930e03c1425fbe1f41497468d",
+      "source_version": "c43b2afd",
+      "content_hash": "db84cf15833bb02b09321133179ad4ff5304f72b8e101477a88d713861758df5",
       "dossier_path": "07_PROJECT_LEARNING/astral-sh-ruff-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/astral-sh-ruff-learnings.md",
       "promoted_rules": [
@@ -245868,6 +245868,11 @@
           "number": 10875,
           "title": "[ty] Avoid a panic when interrupting watch mode after a save",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11001,
+          "title": "Update Rust crate uuid to v1.29.3",
+          "status": "ALREADY_PRESENT_VERIFIED"
         },
         {
           "number": 11259,
@@ -245950,7 +245955,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-22T18:18:46.621Z",
+      "verified_at": "2026-12-25T03:47:05.341Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -246004,10 +246009,10 @@
       "relative_path": "08_VERIFICATION/astral-sh-ruff-verification-protocol-empirical-defect-shield-for-astral-sh-ruff.md",
       "title": "Verification Protocol: Empirical Defect Shield for astral-sh/ruff",
       "repository": "astral-sh/ruff",
-      "source_version": "b2a45e6b",
-      "content_hash": "9538b07eb334c22de1886ebc4b0251a68c1427b6e76bad303d167c57d28c8680",
+      "source_version": "c43b2afd",
+      "content_hash": "75c01261d7e9c7f5fdd1b2dfcb1fe2277a1b12cee2f589965e7904af50c97f92",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T18:18:48.555Z"
+      "persisted_at": "2026-12-25T03:47:07.235Z"
     },
     "learn-github-react-native-webrtc-react-native-webrtc": {
       "learning_id": "learn-github-react-native-webrtc-react-native-webrtc",
@@ -246122,9 +246127,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for astral-sh-ruff-learnings",
       "repository": "astral-sh-ruff-learnings",
       "source_version": "HEAD",
-      "content_hash": "06f9d5e8fc8b5253074830f38d5e79c3bde4dfaf65da02939bc536e2568da51f",
+      "content_hash": "59bd90dca2df56db02ec22f3c2e60ba61ac52a181f68fa4d713d7353eb889391",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T18:19:05.189Z"
+      "persisted_at": "2026-12-25T03:47:18.028Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-jialinyyzz-humanizer-learnings-core-invariant": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-jialinyyzz-humanizer-learnings-core-invariant",
@@ -258964,7 +258969,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/vllm-sr/d3",
       "source_version": "hf-vllm-sr-d3",
-      "content_hash": "e39d78146c37487f228a9070de7bdbf8768cb9b4ef2105bc2350814de09493a6",
+      "content_hash": "10ff9cb06b8bbce0efa2db860aa6a55a1dae3196c949252b01ea68c42e9ca424",
       "dossier_path": "07_PROJECT_LEARNING/hf-vllm-sr-d3-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-vllm-sr-d3-learnings.md",
       "promoted_rules": [],
@@ -258973,7 +258978,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-20T05:10:55.115Z",
+      "verified_at": "2026-12-25T03:47:02.484Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -258990,9 +258995,9 @@
       "title": "Research & Knowledge Intelligence: vllm-sr/d3 Core Invariants",
       "repository": "vllm-sr/d3",
       "source_version": "hf-vllm-sr-d3",
-      "content_hash": "139dbca353c08fd2d99f1f27d43cc9f73d15a5e71401a2c4b95176b4f8f0c02a",
+      "content_hash": "26f5f0142bc1e817988d2cb47f3259867343d4a5a37759e9ca953683db238179",
       "domain_letter": "D",
-      "persisted_at": "2026-12-20T05:10:56.056Z"
+      "persisted_at": "2026-12-25T03:47:03.473Z"
     },
     "learn-github-milvus-io-milvus": {
       "learning_id": "learn-github-milvus-io-milvus",
@@ -259251,9 +259256,9 @@
       "title": "Research & Knowledge Intelligence: hf-vllm-sr-d3-learnings Core Invariants",
       "repository": "hf-vllm-sr-d3-learnings",
       "source_version": "HEAD",
-      "content_hash": "91741d82592c74bb57632c4904a681468fc2be06e4bce010c45c0b5bd8bc523b",
+      "content_hash": "7b466c2f1ee5e05ab404e236e4d3e8e388900881ab2c92f22a772597b49a2cbf",
       "domain_letter": "D",
-      "persisted_at": "2026-12-20T05:11:13.450Z"
+      "persisted_at": "2026-12-25T03:47:19.056Z"
     },
     "learn-github-fallow-rs-fallow": {
       "learning_id": "learn-github-fallow-rs-fallow",
@@ -275179,9 +275184,9 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "5645f762af49a4dc4d1b8bf446e6381210d8f9c4f7b63500a7cbeada4d7bc3f4",
+      "content_hash": "fea4a757f633035d8050ae3992ab1f2dfdab597bb39d72f8f2c0e0b13f9c9e75",
       "domain_letter": "D",
-      "persisted_at": "2026-12-25T01:53:31.767Z"
+      "persisted_at": "2026-12-25T03:47:21.417Z"
     },
     "learn-github-prof18-feed-flow": {
       "learning_id": "learn-github-prof18-feed-flow",
@@ -278188,10 +278193,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-astral-sh-ruff-technical-construction-intelligence-astral-sh-ruff-core-invariant.md",
       "title": "Technical Construction Intelligence: astral-sh/ruff Core Invariants",
       "repository": "astral-sh/ruff",
-      "source_version": "b2a45e6b",
-      "content_hash": "fa576b3e3194e2637aeeb2755da3faef83b3a4145412c158a6bb9222c6593a76",
+      "source_version": "c43b2afd",
+      "content_hash": "1be1c69cdaf86627a6761b647964790efaf1490862fe9c1f9f661992f4bc5304",
       "domain_letter": "H",
-      "persisted_at": "2026-12-22T18:18:48.119Z"
+      "persisted_at": "2026-12-25T03:47:06.823Z"
     },
     "domain_intelligence-technical-construction-intelligence-astral-sh-ruff-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-astral-sh-ruff-learnings-core-invariants",
@@ -278201,9 +278206,9 @@
       "title": "Technical Construction Intelligence: astral-sh-ruff-learnings Core Invariants",
       "repository": "astral-sh-ruff-learnings",
       "source_version": "HEAD",
-      "content_hash": "667473416b2f0571ae0c092fb72b8717cf88b686ee0b10b027dd5787701a9ece",
+      "content_hash": "fbf2f669261ca77500b79c743e8199aafb0327557bd50be455cb0ee043796067",
       "domain_letter": "H",
-      "persisted_at": "2026-12-22T18:19:04.731Z"
+      "persisted_at": "2026-12-25T03:47:17.589Z"
     },
     "rule-8730": {
       "learning_id": "rule-8730",
@@ -391434,26 +391439,26 @@
       "category": "ENGINEERING_PATTERN",
       "rule_number": 11001,
       "title": "Update Rust crate uuid to v1.29.3",
-      "source_url": "https://github.com/JuulLabs/kable",
-      "source_version": "7db7f3ed",
+      "source_url": "https://github.com/astral-sh/ruff",
+      "source_version": "c43b2afd",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-11-28T00:38:19.072Z"
+      "verified_at": "2026-12-25T03:47:05.341Z"
     },
     "candidate_directive-update-rust-crate-uuid-to-v1-29-3": {
       "item_id": "candidate_directive-update-rust-crate-uuid-to-v1-29-3",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-MB8V-update-rust-crate-uuid-to-v1-29-3.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-915P-update-rust-crate-uuid-to-v1-29-3.md",
       "title": "Update Rust crate uuid to v1.29.3",
-      "repository": "juullabs-kable-learnings",
+      "repository": "astral-sh-ruff-learnings",
       "source_version": "HEAD",
-      "content_hash": "8447fbabcd7ee5166def92f59f0913c0ac7af446ff57f4b7899c206b795b0438",
-      "domain_letter": "G",
-      "persisted_at": "2026-11-28T00:38:32.816Z"
+      "content_hash": "f7d8cd06e6a693bc3fdddf56f463b5573a269c3f938fe46b553edaa5e6e0bceb",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-25T03:47:17.153Z"
     },
     "candidate_directive-docs-rfc-propose-an-in-memory-frontend-write-retry-queue": {
       "item_id": "candidate_directive-docs-rfc-propose-an-in-memory-frontend-write-retry-queue",
@@ -572616,13 +572621,13 @@
       "item_id": "candidate_directive-index-skip-password-protected-pdfs-and-unsupported-security-handlers",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-6QAG-index-skip-password-protected-pdfs-and-unsupported-security-handlers.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-942H-index-skip-password-protected-pdfs-and-unsupported-security-handlers.md",
       "title": "index): skip password-protected PDFs and unsupported security handlers",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "6d55a189d4087d7ca57f7f1d7274e3308874999f11c4daaae240a8b3d8ab936e",
+      "content_hash": "a9aa82ce94a6c5e84bbf19570d4ecbc878fb324fa6889b0bd38faa6da6f608ec",
       "domain_letter": "D",
-      "persisted_at": "2026-12-25T01:53:31.289Z"
+      "persisted_at": "2026-12-25T03:47:20.923Z"
     },
     "candidate_directive-worker-stop-saving-a-cut-off-page-when-monolith-is-killed-before-it-finishes": {
       "item_id": "candidate_directive-worker-stop-saving-a-cut-off-page-when-monolith-is-killed-before-it-finishes",

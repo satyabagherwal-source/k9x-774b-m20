@@ -1485,8 +1485,8 @@
     "sourceUrl": "https://huggingface.co/vllm-sr/d3",
     "sourceVersion": "hf-vllm-sr-d3",
     "license": "Open-Source",
-    "contentHash": "e39d78146c37487f228a9070de7bdbf8768cb9b4ef2105bc2350814de09493a6",
-    "lastHarvestedAt": "2026-12-20T05:10:55.581Z",
+    "contentHash": "10ff9cb06b8bbce0efa2db860aa6a55a1dae3196c949252b01ea68c42e9ca424",
+    "lastHarvestedAt": "2026-12-25T03:47:02.990Z",
     "learningId": "learn-huggingface-vllm-sr-d3"
   },
   "nguyenphutrong-quotio": {
@@ -7623,10 +7623,10 @@
     "repository": "astral-sh/ruff",
     "platform": "github",
     "sourceUrl": "https://github.com/astral-sh/ruff",
-    "sourceVersion": "b2a45e6b",
+    "sourceVersion": "c43b2afd",
     "license": "MIT",
-    "contentHash": "9c7a8585e1a87163f3b553b8908a17be48c4d84930e03c1425fbe1f41497468d",
-    "lastHarvestedAt": "2026-12-22T18:18:47.185Z",
+    "contentHash": "db84cf15833bb02b09321133179ad4ff5304f72b8e101477a88d713861758df5",
+    "lastHarvestedAt": "2026-12-25T03:47:05.800Z",
     "learningId": "learn-github-astral-sh-ruff"
   },
   "touchlab-kampkit": {

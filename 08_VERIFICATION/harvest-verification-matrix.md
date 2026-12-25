@@ -21749,3 +21749,5 @@
 | `CYCLE-20261225-N0F6` | `2026-12-25T03:30:09.762Z` | `zed-industries/zed` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15856` | Yes (`98738d3c...`) |
 | `CYCLE-20261225-N5P5` | `2026-12-25T03:30:16.601Z` | `chaos-mesh/chaos-mesh` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15857` | Yes (`6a525ea7...`) |
 | `CYCLE-20261225-N9MH` | `2026-12-25T03:30:21.689Z` | `tursodatabase/turso` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15858` | Yes (`2ca527eb...`) |
+| `CYCLE-20261225-8Q88` | `2026-12-25T03:47:02.984Z` | `vllm-sr/d3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-vllm-sr-d3-learnings.md` | Yes (`10ff9cb0...`) |
+| `CYCLE-20261225-8SEB` | `2026-12-25T03:47:05.795Z` | `astral-sh/ruff` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11001` | Yes (`db84cf15...`) |

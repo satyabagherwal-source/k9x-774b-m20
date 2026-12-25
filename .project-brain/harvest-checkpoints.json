@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-25T03:30:21.719Z",
+  "last_updated": "2026-12-25T03:47:05.812Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2301,14 +2301,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-vllm-sr-d3",
-      "content_hash": "e39d78146c37487f228a9070de7bdbf8768cb9b4ef2105bc2350814de09493a6",
-      "verified_at": "2026-12-20T05:10:55.601Z",
+      "content_hash": "10ff9cb06b8bbce0efa2db860aa6a55a1dae3196c949252b01ea68c42e9ca424",
+      "verified_at": "2026-12-25T03:47:03.001Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-20T05:10:55.601Z"
+      "last_updated": "2026-12-25T03:47:03.001Z"
     },
     "nguyenphutrong/quotio": {
       "repository": "nguyenphutrong/quotio",
@@ -11481,14 +11481,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-astral-sh-ruff",
-      "content_hash": "9c7a8585e1a87163f3b553b8908a17be48c4d84930e03c1425fbe1f41497468d",
-      "verified_at": "2026-12-22T18:18:47.195Z",
+      "content_hash": "db84cf15833bb02b09321133179ad4ff5304f72b8e101477a88d713861758df5",
+      "verified_at": "2026-12-25T03:47:05.811Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T18:18:47.195Z"
+      "last_updated": "2026-12-25T03:47:05.811Z"
     },
     "touchlab/KaMPKit": {
       "repository": "touchlab/KaMPKit",

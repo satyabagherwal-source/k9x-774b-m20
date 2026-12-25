@@ -2,9 +2,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-25T02:47:41.230Z",
+    "lastChecked": "2026-12-25T03:47:13.869Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-25T02:47:41.230Z"
+    "lastVerified": "2026-12-25T03:47:13.869Z"
   },
   "lancedb-lancedb": {
     "name": "lancedb/lancedb",
@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-25T03:30:26.192Z",
-    "lastVerified": "2026-12-25T03:30:26.192Z",
+    "lastChecked": "2026-12-25T03:47:13.878Z",
+    "lastVerified": "2026-12-25T03:47:13.878Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -1183,9 +1183,9 @@
   "neondatabase-neon": {
     "name": "neon",
     "officialUrl": "https://github.com/neondatabase/neon",
-    "lastChecked": "2026-12-23T19:42:54.495Z",
+    "lastChecked": "2026-12-25T03:47:11.411Z",
     "revisionIdentifier": "fa504217",
-    "lastVerified": "2026-12-23T19:42:54.495Z"
+    "lastVerified": "2026-12-25T03:47:11.411Z"
   },
   "ajeetdsouza-zoxide": {
     "name": "zoxide",
@@ -1497,9 +1497,9 @@
   "zama-ai-tfhe-rs": {
     "name": "tfhe-rs",
     "officialUrl": "https://github.com/zama-ai/tfhe-rs",
-    "lastChecked": "2026-12-24T20:55:07.751Z",
+    "lastChecked": "2026-12-25T03:47:09.064Z",
     "revisionIdentifier": "de9af10f",
-    "lastVerified": "2026-12-24T20:55:07.751Z"
+    "lastVerified": "2026-12-25T03:47:09.064Z"
   },
   "alibaba-zvec": {
     "name": "zvec",
@@ -1935,9 +1935,9 @@
   "kubeedge-kubeedge": {
     "name": "kubeedge",
     "officialUrl": "https://github.com/kubeedge/kubeedge",
-    "lastChecked": "2026-12-23T22:37:50.110Z",
+    "lastChecked": "2026-12-25T03:47:06.634Z",
     "revisionIdentifier": "116fd32b",
-    "lastVerified": "2026-12-23T22:37:50.110Z"
+    "lastVerified": "2026-12-25T03:47:06.634Z"
   },
   "mitmproxy-mitmproxy": {
     "name": "mitmproxy",
@@ -7955,5 +7955,46 @@
     "lastChecked": "2026-12-25T03:30:06.967Z",
     "revisionIdentifier": "b5c3bd0a",
     "lastVerified": "2026-12-25T03:30:06.967Z"
+  },
+  "astral-sh-ruff": {
+    "name": "astral-sh/ruff",
+    "officialUrl": "https://github.com/astral-sh/ruff",
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-25T03:47:04.413Z",
+    "lastVerified": "2026-12-25T03:47:04.413Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-astral-sh-ruff",
+    "contentHash": "db84cf15833bb02b09321133179ad4ff5304f72b8e101477a88d713861758df5",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 3,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-vllm-sr-d3": {
+    "name": "vllm-sr/d3",
+    "officialUrl": "https://huggingface.co/vllm-sr/d3",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-25T03:47:01.845Z",
+    "lastVerified": "2026-12-25T03:47:01.845Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-vllm-sr-d3",
+    "contentHash": "10ff9cb06b8bbce0efa2db860aa6a55a1dae3196c949252b01ea68c42e9ca424",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "ronitsingh10-finetune": {
+    "name": "FineTune",
+    "officialUrl": "https://github.com/ronitsingh10/FineTune",
+    "lastChecked": "2026-12-25T03:47:04.123Z",
+    "revisionIdentifier": "2285279d",
+    "lastVerified": "2026-12-25T03:47:04.123Z"
   }
 }

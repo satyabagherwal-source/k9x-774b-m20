@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-25T03:30:40.253Z",
+  "last_updated": "2026-12-25T03:47:21.417Z",
   "total_records": 4759,
   "domains": {
     "A": {
@@ -21835,8 +21835,8 @@
       "title": "Research & Knowledge Intelligence: vllm-sr/d3 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-vllm-sr-d3-research-knowledge-intelligence-vllm-sr-d3-core-invariants.md",
       "repository": "vllm-sr/d3",
-      "content_hash": "139dbca353c08fd2d99f1f27d43cc9f73d15a5e71401a2c4b95176b4f8f0c02a",
-      "created_at": "2026-12-20T05:10:56.056Z"
+      "content_hash": "26f5f0142bc1e817988d2cb47f3259867343d4a5a37759e9ca953683db238179",
+      "created_at": "2026-12-25T03:47:03.473Z"
     },
     "DOM-D-608927A6": {
       "record_id": "DOM-D-608927A6",
@@ -21886,8 +21886,8 @@
       "title": "Research & Knowledge Intelligence: hf-vllm-sr-d3-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-vllm-sr-d3-learnings-research-knowledge-intelligence-hf-vllm-sr-d3-learnings-.md",
       "repository": "hf-vllm-sr-d3-learnings",
-      "content_hash": "91741d82592c74bb57632c4904a681468fc2be06e4bce010c45c0b5bd8bc523b",
-      "created_at": "2026-12-20T05:11:13.450Z"
+      "content_hash": "7b466c2f1ee5e05ab404e236e4d3e8e388900881ab2c92f22a772597b49a2cbf",
+      "created_at": "2026-12-25T03:47:19.056Z"
     },
     "domain_intelligence-technical-construction-intelligence-fallow-rs-fallow-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-fallow-rs-fallow-core-invariants",
@@ -25930,8 +25930,8 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-zvec-ai-zvec-grep-learnings-research-knowledge-intelligence-zvec-ai-zvec-grep-le.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "5645f762af49a4dc4d1b8bf446e6381210d8f9c4f7b63500a7cbeada4d7bc3f4",
-      "created_at": "2026-12-25T01:53:31.767Z"
+      "content_hash": "fea4a757f633035d8050ae3992ab1f2dfdab597bb39d72f8f2c0e0b13f9c9e75",
+      "created_at": "2026-12-25T03:47:21.417Z"
     },
     "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants",
@@ -26458,8 +26458,8 @@
       "title": "Technical Construction Intelligence: astral-sh/ruff Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-astral-sh-ruff-technical-construction-intelligence-astral-sh-ruff-core-invariant.md",
       "repository": "astral-sh/ruff",
-      "content_hash": "fa576b3e3194e2637aeeb2755da3faef83b3a4145412c158a6bb9222c6593a76",
-      "created_at": "2026-12-22T18:18:48.119Z"
+      "content_hash": "1be1c69cdaf86627a6761b647964790efaf1490862fe9c1f9f661992f4bc5304",
+      "created_at": "2026-12-25T03:47:06.823Z"
     },
     "domain_intelligence-technical-construction-intelligence-astral-sh-ruff-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-astral-sh-ruff-learnings-core-invariants",
@@ -26467,8 +26467,8 @@
       "title": "Technical Construction Intelligence: astral-sh-ruff-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-astral-sh-ruff-learnings-technical-construction-intelligence-astral-sh-ruff-lear.md",
       "repository": "astral-sh-ruff-learnings",
-      "content_hash": "667473416b2f0571ae0c092fb72b8717cf88b686ee0b10b027dd5787701a9ece",
-      "created_at": "2026-12-22T18:19:04.731Z"
+      "content_hash": "fbf2f669261ca77500b79c743e8199aafb0327557bd50be455cb0ee043796067",
+      "created_at": "2026-12-25T03:47:17.589Z"
     },
     "domain_intelligence-research-knowledge-intelligence-unsloth-deepseek-v4-1-flash-1017-gguf-core-invar": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-unsloth-deepseek-v4-1-flash-1017-gguf-core-invar",
