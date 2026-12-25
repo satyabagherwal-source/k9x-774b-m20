@@ -21785,3 +21785,6 @@
 | `CYCLE-20261225-QTCT` | `2026-12-25T06:49:04.541Z` | `tencent/Hy-Memory-30B-A3B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-tencent-hy-memory-30b-a3b-learnings.md` | Yes (`bd8f5181...`) |
 | `CYCLE-20261225-QWL6` | `2026-12-25T06:49:08.730Z` | `matthart1983/netwatch` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15873` | Yes (`315121f1...`) |
 | `CYCLE-20261225-87A9` | `2026-12-25T07:02:35.745Z` | `infiniflow/infinity` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15874` | Yes (`40de8483...`) |
+| `CYCLE-20261225-N15Y` | `2026-12-25T07:14:07.654Z` | `tuist/tuist` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15875` | Yes (`4caaa09c...`) |
+| `CYCLE-20261225-N1HQ` | `2026-12-25T07:14:08.078Z` | `MelnixDev/seo-crawl-audit` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/melnixdev-seo-crawl-audit-learnings.md` | Yes (`ab0d938c...`) |
+| `CYCLE-20261225-N8RS` | `2026-12-25T07:14:17.512Z` | `CaviraOSS/LongMemory` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15876` | Yes (`1fc3f36f...`) |

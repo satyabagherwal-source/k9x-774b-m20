@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-25T07:02:44.706Z",
+  "last_updated": "2026-12-25T07:14:26.235Z",
   "directives": [
     {
       "id": "CD-001",
@@ -189036,6 +189036,70 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-51E431-webhooks-github-add-option-to-omit-repos.md",
       "staged_date": "2026-12-25"
+    },
+    {
+      "id": "CD-NEAJ",
+      "directive_title": "Clarify English and Ukrainian report copy and fix issue counts",
+      "source_repo": "melnixdev-seo-crawl-audit-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-NEAJ-clarify-english-and-ukrainian-report-copy-and-fix-issue-counts.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-25",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-N1GN",
+      "directive_title": "wait for the monitor in the control bridge owner test",
+      "source_repo": "tuist/tuist",
+      "source_commit": "742fd81c",
+      "staged_file": "11_INBOX/candidate-directives/CD-N1GN-wait-for-the-monitor-in-the-control-bridge-owner-test.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-25",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-N91W",
+      "directive_title": "close two Qedix findings — path traversal in dashboard proxy and :: w",
+      "source_repo": "CaviraOSS/LongMemory",
+      "source_commit": "5b9f21de",
+      "staged_file": "11_INBOX/candidate-directives/CD-N91W-close-two-qedix-findings-path-traversal-in-dashboard-proxy-and-w.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-25",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-NCT0",
+      "directive_title": "condukt): wait for the monitor in the control bridge owner test",
+      "source_repo": "tuist-tuist-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-NCT0-condukt-wait-for-the-monitor-in-the-control-bridge-owner-test.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-25",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-REV-422F7E",
+      "directive_title": "Clarify English and Ukrainian report copy and fix issue counts",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "melnixdev-seo-crawl-audit",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-422F7E-clarify-english-and-ukrainian-report-cop.md",
+      "staged_date": "2026-12-25"
+    },
+    {
+      "id": "CD-NFI3",
+      "directive_title": "security): close two Qedix findings — path traversal in dashboard proxy and :: w",
+      "source_repo": "caviraoss-longmemory-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-NFI3-security-close-two-qedix-findings-path-traversal-in-dashboard-proxy-and-w.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-25",
+      "domain_letter": "H"
     }
   ]
 }

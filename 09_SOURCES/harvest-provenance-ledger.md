@@ -21818,3 +21818,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-tencent-hy-memory-30b-a3b` | `https://huggingface.co/tencent/Hy-Memory-30B-A3B` | `hf-tencent` | Multi-dimensional audit evidence | 2026-12-25T06:49:04.545Z |
 | `learn-github-matthart1983-netwatch` | `https://github.com/matthart1983/netwatch` | `28898702` | Multi-dimensional audit evidence | 2026-12-25T06:49:08.734Z |
 | `learn-github-infiniflow-infinity` | `https://github.com/infiniflow/infinity` | `4eab5f9b` | Multi-dimensional audit evidence | 2026-12-25T07:02:35.751Z |
+| `learn-github-tuist-tuist` | `https://github.com/tuist/tuist` | `742fd81c` | Multi-dimensional audit evidence | 2026-12-25T07:14:07.659Z |
+| `learn-github-melnixdev-seo-crawl-audit` | `https://github.com/MelnixDev/seo-crawl-audit` | `16f6cc85` | Multi-dimensional audit evidence | 2026-12-25T07:14:08.082Z |
+| `learn-github-caviraoss-longmemory` | `https://github.com/CaviraOSS/LongMemory` | `5b9f21de` | Multi-dimensional audit evidence | 2026-12-25T07:14:17.517Z |

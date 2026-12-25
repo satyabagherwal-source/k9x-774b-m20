@@ -1763,10 +1763,10 @@
     "repository": "MelnixDev/seo-crawl-audit",
     "platform": "github",
     "sourceUrl": "https://github.com/MelnixDev/seo-crawl-audit",
-    "sourceVersion": "2b08f4c7",
+    "sourceVersion": "16f6cc85",
     "license": "MIT",
-    "contentHash": "98a54c713591763f08dd3351c1dca62ace839362f76d26bc2eeb6b423bf173e0",
-    "lastHarvestedAt": "2026-12-12T19:54:14.288Z",
+    "contentHash": "ab0d938c774bc1ca0a47ec45b74b795a0ca4388d6b433654a7762605443ccd70",
+    "lastHarvestedAt": "2026-12-25T07:14:08.082Z",
     "learningId": "learn-github-melnixdev-seo-crawl-audit"
   },
   "istifano-seo-auditor": {
@@ -12353,10 +12353,10 @@
     "repository": "CaviraOSS/LongMemory",
     "platform": "github",
     "sourceUrl": "https://github.com/CaviraOSS/LongMemory",
-    "sourceVersion": "7355fc10",
+    "sourceVersion": "5b9f21de",
     "license": "Apache-2.0",
-    "contentHash": "0bb37c769b747d951068241f7f9ea3dd73576edc5fbec75e6cabb15d80561f1a",
-    "lastHarvestedAt": "2026-12-23T23:24:43.844Z",
+    "contentHash": "1fc3f36ff7f0c95f212961bfebbad708ae21554f8dd0a318685a8425a43cd57a",
+    "lastHarvestedAt": "2026-12-25T07:14:17.517Z",
     "learningId": "learn-github-caviraoss-longmemory"
   },
   "hf-comfy-org-relayvsr": {
@@ -12453,10 +12453,10 @@
     "repository": "tuist/tuist",
     "platform": "github",
     "sourceUrl": "https://github.com/tuist/tuist",
-    "sourceVersion": "4c85f238",
+    "sourceVersion": "742fd81c",
     "license": "NOASSERTION",
-    "contentHash": "cbfa22795a01525d28d3ca5dcbdaff305a161c68d910d87103538c3e736d9373",
-    "lastHarvestedAt": "2026-12-22T21:55:27.411Z",
+    "contentHash": "4caaa09caf83749cf8f8c5dee6e060e7c7991607102792a86edfb4f1304089fe",
+    "lastHarvestedAt": "2026-12-25T07:14:07.659Z",
     "learningId": "learn-github-tuist-tuist"
   },
   "mixelpixx-kicad-mcp-server": {

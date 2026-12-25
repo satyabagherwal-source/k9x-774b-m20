@@ -1263758,3 +1263758,157 @@ Subsystems managing C++ data structures, boundary deserialization, API parsing, 
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `2d53264e` are properly handled with clean fallback behavior.
+
+
+---
+
+## 15875. wait for the monitor in the control bridge owner test (Harvested from tuist/tuist)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "wait for the monitor in the control bridge owner test",
+  "source": "tuist/tuist",
+  "source_url": "https://github.com/tuist/tuist",
+  "source_version": "742fd81c",
+  "license": "NOASSERTION",
+  "extracted_at": "2026-12-25T07:14:06.668Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-tuist-tuist",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [tuist/tuist](https://github.com/tuist/tuist) (Revision: `742fd81c`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `condukt/test/condukt/sandbox/network_policy/k8s/control_bridge_test.exs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tuist/tuist. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `281e4d12`: condukt): wait for the monitor in the control bridge owner test. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Elixir data structures, boundary deserialization, API parsing, or resource lifecycles matching `condukt/test/condukt/sandbox/network_policy/k8s/control_bridge_test.exs`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```elixir
+// Verified production-grade fix pattern:
+      # Signals from different senders are unordered: without this round trip
+      # the bridge can see its owner's death and exit before our monitor
+      # reaches it, which reports `:noproc` instead of the exit reason.
+      _ = :sys.get_state(pid)
+```
+
+**NEGATIVE CONSTRAINT**:
+```elixir
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `281e4d12` are properly handled with clean fallback behavior.
+
+
+---
+
+## 15876. close two Qedix findings — path traversal in dashboard proxy and :: w (Harvested from CaviraOSS/LongMemory)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "close two Qedix findings — path traversal in dashboard proxy and :: w",
+  "source": "CaviraOSS/LongMemory",
+  "source_url": "https://github.com/CaviraOSS/LongMemory",
+  "source_version": "5b9f21de",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-25T07:14:16.662Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-caviraoss-longmemory",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [CaviraOSS/LongMemory](https://github.com/CaviraOSS/LongMemory) (Revision: `5b9f21de`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `dashboard/app/api/longmemory/[...path]/route.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in CaviraOSS/LongMemory. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `81adcd0e`: security): close two Qedix findings — path traversal in dashboard proxy and :: wildcard bind. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `dashboard/app/api/longmemory/[...path]/route.ts`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```typescript
+// Verified production-grade fix pattern:
+// Reject URL-normalized paths that contain dot-segment traversal or suspicious chars.
+// Forward-slash nesting (e.g. /v1/recall) is fine — blocked by proxy_target_allowed.
+function normalized_path_safe(pathname: string): boolean {
+    const stripped = pathname.replace(/^\/+/, '')
+    if (!stripped) return true
+    if (/[\u005c\u0000-\u001f]/.test(stripped)) return false
+    if (stripped.split('/').some((segment) => segment === '.' || segment === '..')) return false
+    return true
+}
+
+        // Defense in depth: reject after WHATWG URL normalization strips `. / ..` segments.
+        if (!normalized_path_safe(candidate.pathname)) return forbidden(path)
+```
+
+**NEGATIVE CONSTRAINT**:
+```typescript
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `81adcd0e` are properly handled with clean fallback behavior.

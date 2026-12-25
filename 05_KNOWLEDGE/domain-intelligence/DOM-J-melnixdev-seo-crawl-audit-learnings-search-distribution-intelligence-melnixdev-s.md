@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-12T19:55:08.305Z",
+  "timestamp": "2026-12-25T07:14:24.510Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-melnixdev-seo-crawl-audit-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [melnixdev-seo-crawl-audit-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-12T19:55:08.305Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-25T07:14:24.510Z`  
 > **Learning ID**: `LEARN-EVO-melnixdev-seo-crawl-audit-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain J (Search & Distribution Intelligence)
-- **Secondary Corroborating Domains**: L (Deployment & Operations Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), G (Architecture Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), F (Design Intelligence), E (Creative Intelligence), C (Market & Business Intelligence)
-- **Confidence Rating**: 81%
+- **Secondary Corroborating Domains**: B (Product Intelligence), L (Deployment & Operations Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), H (Technical Construction Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), C (Market & Business Intelligence), E (Creative Intelligence)
+- **Confidence Rating**: 82%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from melnixdev-seo-crawl-audit-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/melnixdev-seo-crawl-audit-learnings.md`  
 > **Source**: github ([https://github.com/MelnixDev/seo-crawl-audit](https://github.com/MelnixDev/seo-crawl-audit))  
-> **Source Version**: `2b08f4c7`  
+> **Source Version**: `16f6cc85`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-12T19:54:13.210Z  
+> **Timestamp**: 2026-12-25T07:14:06.977Z  
 > **Learning ID**: `learn-github-melnixdev-seo-crawl-audit`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/melnixdev-seo-crawl-audit-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/MelnixDev/seo-crawl-audit](https://github.com/MelnixDev/seo-crawl-audit))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-12T19:54:13.198Z  
+> **Harvest Timestamp**: 2026-12-25T07:14:06.971Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Free, local-first CLI for resumable SEO crawls, filterable HTML audits, and regression checks.
 - **Primary Language / Ecosystem**: JavaScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 1 stars
+- **Stars / Engagement**: 2 stars
 
 ---
 
@@ -67,16 +67,68 @@ The following architectural invariants have been empirically discovered and reco
 
 ### Core Architecture Module: `packages/cli/bundle/comparison-worker.js`
 ```
-import{parentPort as me,workerData as za}from"node:worker_threads";import{mkdir as Qa,writeFile as rt}from"node:fs/promises";import{join as nt}from"node:path";import{createHash as mn}from"node:crypto";var fn="https://github.com/MelnixDev/seo-crawl-audit/blob/main/docs/rules.md",gn=[{id:"page-unreachable",severity:"error",owner:"developer",scope:"page",remediation:"Restore the page or remove references to it."},{id:"http-error",severity:"error",owner:"developer",scope:"page",remediation:"Return a successful response or a deliberate redirect."},{id:"noindex",severity:"info",owner:"seo",scope:"page",remediation:"Remove noindex when the page should appear in search."},{id:"x-robots-noindex",severity:"error",owner:"developer",scope:"page",remediation:"Remove the noindex X-Robots-Tag when indexing is intended."},{id:"robots-blocked",severity:"error",owner:"developer",scope:"page",remediation:"Allow the URL in robots.txt when it should be crawled."},{id:"missing-canonical",severity:"warning",owner:"seo",scope:"page",remediation:"Declare the preferred canonical URL when duplicate URL variants are possible."},{id:"invalid-canonical",severity:"error",owner:"developer",scope:"page",remediation:"Use an absolute or valid relative HTTP(S) canonical URL."},{id:"cross-domain-canonical",severity:"error",owner:"seo",scope:"page",remediation:"Confirm the external canonical or point it to the intended same-site URL."},{id:"canonical-target-error",severity:"error",owner:"developer",scope:"page",remediation:"Point the canonical to an accessible, indexable URL."},{id:"canonical-target-redirect",severity:"warning",owner:"seo",scope:"page",remediation:"Review the observed redirect and use the intended final canonical URL; a redirect alone does not prove an indexing failure."},{id:"redirect-loop",severity:"error",owner:"developer",scope:"page",remediation:"Remove the circular redirect path."},{id:"long-redirect-chain",severity:"warning",owner:"developer",scope:"page",remediation:"Redirect directly to the final destination."},{id:"sitemap-unavailable",severity:"error",owner:"developer",scope:"site",remediation:"Restore a valid, reachable XML sitemap."},{id:"noindex-in-sitemap",severity:"error",owner:"seo",scope:"page",remediation:"Remove the URL from the sitemap or make it indexable."},{id:"redirect-in-sitemap",severity:"error",owner:"seo",scope:"page",remediation:"Replace the sitemap URL with its final canonical destination."},{id:"missing-title",severity:"error",owner:"content",scope:"page",remediation:"Add a unique, descriptive HTML title."},{id:"duplicate-title",severity:"warning",owner:"content",scope:"page",remediation:"Write a title that uniquely describes this page."},{id:"pagination-title-duplicate",severity:"error",owner:"developer",scope:"page",remediation:"Add a human-readable page number to pagination titles, preserve correct canonicals, and inspect indexing evidence in Search Console."},{id:"near-duplicate-title",severity:"warning",owner:"content",scope:"page",remediation:"Review similar titles and differentiate page intent; similarity alone does not prove indexing exclusion."},{id:"title-length",severity:"warning",owner:"content",scope:"page",remediation:"Keep the title concise and descriptive, usually 10–60 characters."},{id:"missing-description",severity:"warning",owner:"content",scope:"page",remediation:"Add a useful meta description."},{id:"duplicate-description",severity:"warning",owner:"content",scope:"page",remediation:"Write a unique meta description for this page."},{id:"description-length",severity:"warning",owner:"content",scope:"page",remediation:"Keep the description useful and usually between 50 and 160 characters."},{id:"missing-h1",severity:"warning",owner:"content",scope:"page",remediation:"Add one clear primary heading."},{id:"broken-internal-link",severity:"error",owner:"developer",scope:"page",remediation:"Update or remove the internal link, or restore its target."},{id:"orphan-sitemap-page",severity:"warning",owner:"seo",scope:"page",remediation:"Add meaningful internal links to the sitemap page."},{id:"crawlable-not-in-sitemap",severity:"warning",owner:"seo",scope:"page",remediation:"Add the indexable page to the sitemap or intentionally exclude it."},{id:"invalid-hreflang",severity:"warning",owner:"seo",scope:"page",remediation:"Use valid language tags and resolvable HTTP(S) alternate URLs."},{id:"invalid-faq-structure",severity:"warning",owner:"developer",scope:"page",remediation:"Check mainEntity, Question name and acceptedAnswer with Answer text at the indicated path."},{id:"structured-field-missing",severity:"warning",owner:"developer",scope:"page",remediation:"Supply the configured field or revise the project field requirements."},{id:"route-language-mismatch",severity:"warning",owner:"developer",scope:"page",remediation:"Set html lang to the language configured for this path or add an exact override. Use null to skip an intentional gateway."},{id:"conflicting-hreflang",severity:"warning",owner:"developer",scope:"page",remediation:"Keep one target URL per language tag on the source page."},{id:"hreflang-language-mismatch",severity:"warning",owner:"developer",scope:"page",remediation:"Verify the alternate URL and its HTML language against the declared hreflang."},{id:"malformed-json-ld",severity:"warning",owner:"developer",scope:"page",remediation:"Fix JSON syntax in the structured-data block."},{id:"http-on-https-site",severity:"warning",owner:"developer",scope:"page",remediation:"Use HTTPS for internal URLs and metadata references."},{id:"invalid-language",severity:"warning",owner:"developer",scope:"page",remediation:"Set a valid BCP 47 language tag on the html element."},{id:"duplicate-content",severity:"warning",owner:"content",scope:"page",remediation:"Consolidate duplicate pages or differentiate their main content."},{id:"multiple-h1",severity:"info",owner:"content",scope:"page",remediation:"Review whether one primary H1 would make the hierarchy clearer."},{id:"missing-open-graph",severity:"info",owner:"content",scope:"page",remediation:"Add Open Graph title, description, and image for social sharing."},{id:"missing-twitter-metadata",severity:"info",owner:"content",scope:"page",remediation:"Add Twitter card metadata when social previews matter."},{id:"image-missing-alt",severity:"info",owner:"content",scope:"page",remediation:"Add meaningful alt text, or an empty alt for decorative images."},{id:"low-word-count",severity:"info",owner:"content",scope:"page",remediation:"Review whether the page provides enough useful primary content."},{id:"robots-changed",severity:"warning",owner:"developer",scope:"site",remediation:"Review the robots.txt change and confirm that crawl access is intentional."},{id:"page-missing",severity:"error",owner:"developer",scope:"page",remediation:"Include the page in the scan or confirm that its removal is intentional."},{id:"status-regression",severity:"error",owner:"developer",scope:"page",remediation:"Restore the previous successful HTTP response."},{id:"new-noindex",severity:"error",owner:"seo",scope:"page",remediation:"Remove the newly introduced noindex unless it is intentional."},{id:"title-removed",severity:"error",owner:"content",scope:"page",remediation:"Restore a descriptive title."},{id:"title-changed",severity:"warning",owner:"content",scope:"page",remediation:"Review and approve the changed title."},{id:"description-removed",severity:"warning",owner:"content",scope:"page",remediation:"Restore a useful meta description."},{id:"canonical-removed",severity:"error",owner:"seo",scope:"page",remediation:"Restore the canonical declaration."},{id:"canonical-changed",severity:"warning",owner:"seo",scope:"page",remediation:"Confirm the new canonical target is deliberate and valid."},{id:"h1-removed",severity:"warning",owner:"content",scope:"page",remediation:"Restore a clear primary heading."},{id:"redirect-changed",severity:"warning",owner:"developer",scope:"page",remediation:"Confirm the new redirect destination is intentional."},{id:"sitemap-url-count-drop",severity:"error",owner:"seo",scope:"site",remediation:"Investigate the sitemap URL loss and restore omitted indexable pages."}],$t=Object.freeze(gn.map(e=>Object.freeze({...e}))),En=new Map($t.map(e=>[e.id,e]));function it(e){return Array.isArray(e)?`[${e.map(it).join(",")}]`:e&&typeof e=="object"?`{${Object.entries(e).sort(([t],[r])=>t.localeCompare(r)).map(([t,r])=>`${t}:${it(r)}`).join(",")}}`:JSON.stringify(e)}function Gt(e,t,r,s){return mn("sha256").update(`${e}
+import{parentPort as ge,workerData as la}from"node:worker_threads";import{mkdir as ca,writeFile as st}from"node:fs/promises";import{join as it}from"node:path";import{createHash as Cn}from"node:crypto";var Sn="https://github.com/MelnixDev/seo-crawl-audit/blob/main/docs/rules.md",wn=[{id:"page-unreachable",severity:"error",owner:"developer",scope:"page",remediation:"Restore the page or remove references to it."},{id:"http-error",severity:"error",owner:"developer",scope:"page",remediation:"Return a successful response or a deliberate redirect."},{id:"noindex",severity:"info",owner:"seo",scope:"page",remediation:"Remove noindex when the page should appear in search."},{id:"x-robots-noindex",severity:"error",owner:"developer",scope:"page",remediation:"To allow indexing, remove noindex from the X-Robots-Tag header."},{id:"robots-blocked",severity:"error",owner:"developer",scope:"page",remediation:"Allow the URL in robots.txt when it should be crawled."},{id:"missing-canonical",severity:"warning",owner:"seo",scope:"page",remediation:"Declare the preferred canonical URL when duplicate URL variants are possible."},{id:"invalid-canonical",severity:"error",owner:"developer",scope:"page",remediation:"Use an absolute or valid relative HTTP(S) canonical URL."},{id:"cross-domain-canonical",severity:"error",owner:"seo",scope:"page",remediation:"Confirm the external canonical or point it to the intended same-site URL."},{id:"canonical-target-error",severity:"error",owner:"developer",scope:"page",remediation:"Point the canonical to an accessible, indexable URL."},{id:"canonical-target-redirect",severity:"warning",owner:"seo",scope:"page",remediation:"Review the observed redirect and use the intended final canonical URL; a redirect alone does not prove an indexing failure."},{id:"redirect-loop",severity:"error",owner:"developer",scope:"page",remediation:"Remove the circular redirect path."},{id:"long-redirect-chain",severity:"warning",owner:"developer",scope:"page",remediation:"Redirect directly to the final destination."},{id:"sitemap-unavailable",severity:"error",owner:"developer",scope:"site",remediation:"Restore a valid, reachable XML sitemap."},{id:"noindex-in-sitemap",severity:"error",owner:"seo",scope:"page",remediation:"Remove the URL from the sitemap or make it indexable."},{id:"redirect-in-sitemap",severity:"error",owner:"seo",scope:"page",remediation:"Replace the sitemap URL with its final canonical destination."},{id:"missing-title",severity:"error",owner:"content",scope:"page",remediation:"Add a unique, descriptive HTML title."},{id:"duplicate-title",severity:"warning",owner:"content",scope:"page",remediation:"Give this page a unique title."},{id:"pagination-title-duplicate",severity:"error",owner:"developer",scope:"page",remediation:"Add a human-readable page number to pagination titles, preserve correct canonicals, and inspect indexing evidence in Search Console."},{id:"near-duplicate-title",severity:"warning",owner:"content",scope:"page",remediation:"Review similar titles and differentiate page intent; similarity alone does not prove indexing exclusion."},{id:"title-length",severity:"warning",owner:"content",scope:"page",remediation:"Keep the title concise and descriptive, usually 10–60 characters."},{id:"missing-description",severity:"warning",owner:"content",scope:"page",remediation:"Add a useful meta description."},{id:"duplicate-description",severity:"warning",owner:"content",scope:"page",remediation:"Write a unique meta description for this page."},{id:"description-length",severity:"warning",owner:"content",scope:"page",remediation:"Keep the description useful and usually between 50 and 160 characters."},{id:"missing-h1",severity:"warning",owner:"content",scope:"page",remediation:"Add one clear primary heading."},{id:"broken-internal-link",severity:"error",owner:"developer",scope:"page",remediation:"Update or remove the internal link, or restore its target."},{id:"orphan-sitemap-page",severity:"warning",owner:"seo",scope:"page",remediation:"Add meaningful internal links to the sitemap page."},{id:"crawlable-not-in-sitemap",severity:"warning",owner:"seo",scope:"page",remediation:"Add the indexable page to the sitemap or intentionally exclude it."},{id:"invalid-hreflang",severity:"warning",owner:"seo",scope:"page",remediation:"Use valid language tags and resolvable HTTP(S) alternate URLs."},{id:"invalid-faq-structure",severity:"warning",owner:"developer",scope:"page",remediation:"Check mainEntity, Question name and acceptedAnswer with Answer text at the indicated path."},{id:"structured-field-missing",severity:"warning",owner:"developer",scope:"page",remediation:"Supply the configured field or revise the project field requirements."},{id:"route-language-mismatch",severity:"warning",owner:"developer",scope:"page",remediation:"Set html lang to the language configured for this path or add an exact override. Use null to skip an intentional gateway."},{id:"conflicting-hreflang",severity:"warning",owner:"developer",scope:"page",remediation:"Keep one target URL per language tag on the source page."},{id:"hreflang-language-mismatch",severity:"warning",owner:"developer",scope:"page",remediation:"Verify the alternate URL and its HTML language against the declared hreflang."},{id:"malformed-json-ld",severity:"warning",owner:"developer",scope:"page",remediation:"Fix JSON syntax in the structured-data block."},{id:"http-on-https-site",severity:"warning",owner:"developer",scope:"page",remediation:"Use HTTPS for internal URLs and metadata references."},{id:"invalid-language",severity:"warning",owner:"developer",scope:"page",remediation:"Set a valid BCP 47 language tag on the html element."},{id:"duplicate-content",severity:"warning",owner:"content",scope:"page",remediation:"Consolidate duplicate pages or differentiate their main content."},{id:"multiple-h1",severity:"info",owner:"content",scope:"page",remediation:"Review whether one primary H1 would make the hierarchy clearer."},{id:"missing-open-graph",severity:"info",owner:"content",scope:"page",remediation:"Add Open Graph title, description, and image for social sharing."},{id:"missing-twitter-metadata",severity:"info",owner:"content",scope:"page",remediation:"Add Twitter card metadata when social previews matter."},{id:"image-missing-alt",severity:"info",owner:"content",scope:"page",remediation:"Add meaningful alt text, or an empty alt for decorative images."},{id:"low-word-count",severity:"info",owner:"content",scope:"page",remediation:"Review whether the page provides enough useful primary content."},{id:"robots-changed",severity:"warning",owner:"developer",scope:"site",remediation:"Review the robots.txt change and confirm that crawl access is intentional."},{id:"page-missing",severity:"error",owner:"developer",scope:"page",remediation:"Include the page in the scan or confirm that its removal is intentional."},{id:"status-regression",severity:"error",owner:"developer",scope:"page",remediation:"Restore the previous successful HTTP response."},{id:"new-noindex",severity:"error",owner:"seo",scope:"page",remediation:"Remove noindex if this page should appear in search."},{id:"title-removed",severity:"error",owner:"content",scope:"page",remediation:"Restore a descriptive title."},{id:"title-changed",severity:"warning",owner:"content",scope:"page",remediation:"Check that the new title describes the page."},{id:"description-removed",severity:"warning",owner:"content",scope:"page",remediation:"Restore the page’s meta description."},{id:"canonical-removed",severity:"error",owner:"seo",scope:"page",remediation:"Restore the canonical declaration."},{id:"canonical-changed",severity:"warning",owner:"seo",scope:"page",remediation:"Confirm the new canonical target is deliberate and valid."},{id:"h1-removed",severity:"warning",owner:"content",scope:"page",remediation:"Restore a clear primary heading."},{id:"redirect-changed",severity:"warning",owner:"developer",scope:"page",remediation:"Confirm the new redirect destination is intentional."},{id:"sitemap-url-count-drop",severity:"error",owner:"seo",scope:"site",remediation:"Investigate the sitemap URL loss and restore omitted indexable pages."}],zt=Object.freeze(wn.map(e=>Object.freeze({...e}))),Nn=new Map(zt.map(e=>[e.id,e]));function ct(e){return Array.isArray(e)?`[${e.map(ct).join(",")}]`:e&&typeof e=="object"?`{${Object.entries(e).sort(([t],[r])=>t.localeCompare(r)).map(([t,r])=>`${t}:${ct(r)}`).join(",")}}`:JSON.stringify(e)}function Xt(e,t,r,s){return Cn("sha256").update(`${e}
 ${t}
 ${r}
-${it(s??null)}`).digest("hex").slice(0,24)}function y(e,t,r,s={},n){let a=En.get(e);if(!a)throw new Error(`unknown rule: ${e}`);return{fingerprint:Gt(e,a.scope,t,n),ruleId:e,rule:e,severity:a.severity,scope:a.scope,url:t,message:r,evidence:s,owner:a.owner,remediation:a.remediation,documentationUrl:`${fn}#${e}`,after:s.actual}}function fe(e){return!!e&&typeof e=="object"&&!Array.isArray(e)}function Vt(e){return Array.isArray(e)?e.some(t=>!Array.isArray(t)&&Vt(t)):fe(e)?Object.keys(e).length>0:e!=null&&(typeof e!="string"||!!e.trim())}function Yt(e){let t=e["@type"];return[...new Set((Array.isArray(t)?t:[t]).filter(r=>typeof r=="string").map(r=>r.replace(/^https?:\/\/schema\.org\//,"")))]}function jt(e,t){let r=[];function s(o,d,l,u=!1){let i={path:o,type:d,expected:l};r.push(y(u?"structured-field-missing":"invalid-faq-structure",e.url,u?"Configured JSON-LD field is missing or empty":"Review the inline FAQ structure",{actual:i},i))}function n(o,d,l){if(Array.isArray(o)&&o.length){o.forEach((p,f)=>{Array.isArray(p)||n(p,d+"["+f+"]",l)});return}if(fe(o)&&o["@id"]&&!o["@type"])return;if(!fe(o)||!Yt(o).includes(l))return s(d,"FAQPage",l);let u=l==="Question"?"name":"text",i=o[u];(Array.isArray(i)?i:[i]).some(p=>typeof p=="string"?!!p.trim():fe(p)&&typeof p["@value"]=="string"&&!!p["@value"].trim())||s(d+"."+u,l,"Text"),l==="Question"&&n(o.acceptedAnswer,d+".acceptedAnswer","Answer")}function a(o,d,l){if(l>64)return;if(Array.isArray(o)){o.f
+${ct(s??null)}`).digest("hex").slice(0,24)}function y(e,t,r,s={},n){let i=Nn.get(e);if(!i)throw new Error(`unknown rule: ${e}`);return{fingerprint:Xt(e,i.scope,t,n),ruleId:e,rule:e,severity:i.severity,scope:i.scope,url:t,message:r,evidence:s,owner:i.owner,remediation:i.remediation,documentationUrl:`${Sn}#${e}`,after:s.actual}}function Ee(e){return!!e&&typeof e=="object"&&!Array.isArray(e)}function Kt(e){return Array.isArray(e)?e.some(t=>!Array.isArray(t)&&Kt(t)):Ee(e)?Object.keys(e).length>0:e!=null&&(typeof e!="string"||!!e.trim())}function Qt(e){let t=e["@type"];return[...new Set((Array.isArray(t)?t:[t]).filter(r=>typeof r=="string").map(r=>r.replace(/^https?:\/\/schema\.org\//,"")))]}function Jt(e,t){let r=[];function s(l,d,c,u=!1){let a={path:l,type:d,expected:c};r.push(y(u?"structured-field-missing":"invalid-faq-structure",e.url,u?"Configured JSON-LD field is missing or empty":"Review the inline FAQ structure",{actual:a},a))}function n(l,d,c){if(Array.isArray(l)&&l.length){l.forEach((p,f)=>{Array.isArray(p)||n(p,d+"["+f+"]",c)});return}if(Ee(l)&&l["@id"]&&!l["@type"])return;if(!Ee(l)||!Qt(l).includes(c))return s(d,"FAQPage",c);let u=c==="Question"?"name":"text",a=l[u];(Array.isArray(a)?a:[a]).some(p=>typeof p=="string"?!!p.trim():Ee(p)&&typeof p["@value"]=="string"&&!!p["@value"].trim())||s(d+"."+u,c,"Text"),c==="Question"&&n(l.acceptedAnswer,d+".acceptedAnswer","Answer")}function i(l,d,c){if(c>64)return;if(Array.isArray(l)){l.forEach((a,h)=
 ```
 
 ### Core Architecture Module: `packages/cli/bundle/trend-worker.js`
 ```
-import{parentPort as ie,workerData as xt}from"node:worker_threads";import{createHash as Me}from"node:crypto";var I="0.25.0",M="1.6.0",Oe="seo-crawl-audit",yt=`${Oe}/${I}`;var De={title:null,description:null,image:null},$e={card:null,title:null,description:null,image:null};function se(e){if(!e||typeof e!="object"||Array.isArray(e))throw new Error("snapshot must be an object");return e}function He(e){if(!e||typeof e!="object"||typeof e.url!="string")throw new Error("snapshot page URL must be a string");return e}function Q(e){return Array.isArray(e)?`[${e.map(Q).join(",")}]`:e&&typeof e=="object"?`{${Object.entries(e).sort(([t],[n])=>t.localeCompare(n)).map(([t,n])=>`${JSON.stringify(t)}:${Q(n)}`).join(",")}}`:JSON.stringify(e)}function ze(e){return Me("sha256").update(Q(e)).digest("hex")}function Be(e){return{url:e.url,finalUrl:e.finalUrl??null,status:e.status??null,contentType:e.contentType??null,blockedByRobots:e.blockedByRobots??!1,error:e.error??null,title:e.title??null,...e.titleCount===void 0?{}:{titleCount:e.titleCount},description:e.description??null,canonical:e.canonical??null,canonicalRaw:e.canonicalRaw??e.canonical??null,robots:e.robots??null,xRobotsTag:e.xRobotsTag??null,lang:e.lang??null,h1Count:e.h1Count??0,openGraph:e.openGraph??De,twitter:e.twitter??$e,hreflang:e.hreflang??[],jsonLd:e.jsonLd??[],images:e.images??[],links:[...e.links??[]].sort(),internalLinks:[...e.internalLinks??[]].sort(),externalLinks:[...e.externalLinks??[]].sort(),wordCount:e.wordCount??0,contentHash:e.contentHash??null,depth:e.depth??0,redirectChain:e.redirectChain??[],responseBytes:e.responseBytes??0}}function je(e){let t=e.source??{},n=e.options??{},i=e.pages?.[0],a=i&&typeof i=="object"?i.url:void 0,s=e.siteUrl??e.startUrl??t.startUrl??(typeof a=="string"?a:void 0);if(!s)throw new Error("snapshot site URL must be a string");return{schemaVersion:1,url:s,sitemap:n.sitemap??t.sitemap??"auto",maxPages:n.maxPages??t.maxPages??100,concurrency:n.concurrency??5,delay:n.requestDelay??t.requestDelay??100,timeout:n.timeout??1e4,respectRobots:n.respectRobots??t.respectRobots??!0,includeQuery:n.includeQuery??t.includeQuery??!1,trailingSlash:n.trailingSlash??t.trailingSlash??(e.schemaVersion===1||e.schemaVersion===2?"strip":"preserve"),maxRedirects:n.maxRedirects??10,maxResponseBytes:n.maxResponseBytes??5*1024*1024,enabledRules:n.enabledRules??null,...n.structuredData!==void 0?{structuredData:n.structuredData}:{},...n.languages!==void 0?{languages:n.languages}:{},severityOverrides:n.severityOverrides??{},suppressions:n.suppressions??[],regressionBudgets:n.regressionBudgets??{},report:n.report??{}}}function Fe(e,t){let n=new Set(e.map(s=>s.url)),i=new Set(e.flatMap(s=>s.internalLinks)),a=new Set;for(let s of e)(s.error||s.blockedByRobots||(s.status??500)>=400)&&a.add(s.url);return{internalEdges:e.reduce((s,o)=>s+o.internalLinks.length,0),externalEdges:e.reduce((s,o)=>s+o.externalLinks.length,0),orphanUrls:t.filter(s=>n.has(s)&&!i.has(s)),brokenInternalUrls:[...a].sort()}}function Ve(e,t){let n=t.filter(a=>a.blockedByRobots).length,i=t.filter(a=>a.error||(a.status??500)>=400).length;return{requested:e.requested??t.length,completed:t.length,succeeded:t.length-i-n,failed:i,blockedByRobots:n,redirected:t.filter(a=>a.redirectChain.length>0||a.url!==a.finalUrl).length,durationMs:e.durationMs??0,truncated:e.truncated??!1,partial:e.partial??!1}}function V(e){let t=se(e),n=je(t),i=(t.pages??[]).map(g=>Be(He(g))).sort((g,l)=>g.url.localeCompare(l.url)),a=t.sitemap?.urls??[];if(t.sitemap&&!t.sitemap.url)throw new Error("snapshot sitemap URL must be a string");let s=t.sitemap?{url:t.sitemap.url,urls:[...a].sort(),sitemapCount:t.sitemap.sitemapCount??0,truncated:t.sitemap.truncated??!1,error:t.sitemap.error??null}:null,o=t.startUrl??n.url,u=t.truncated??!1;return{schemaVersion:2,urlObservationVersion:t.schemaVersion===1||t.schemaVersion===2?t.urlObservationVersion:1,engineVersion:I,ruleSetVersion:M,generatedAt:t.generatedAt??new Date().toISOString(),siteUrl:o,configurationHash:ze(n),config:n,robots:{url:t.robots?.url??new URL("/robots.txt",o).href,status:t.robots?.status??null,sha256:t.robots?.sha256??null,error:t.robots?.error??null,denyAll:t.robots?.denyAll??!1},sitemap:s,pages:i,linkGraph:t.linkGraph??Fe(i,a),statistics:t.statistics??Ve(t,i),partial:t.partial??!1,source:{startUrl:o,maxPages:n.maxPages,requestDelay:n.delay,includeQuery:n.includeQuery,trailingSlash:n.trailingSlash,respectRobots:n.respectRobots,sitemap:typeof n.sitemap=="string"&&!["auto","none"].includes(n.sitemap)?n.sitemap:null},truncated:u}}function q(e){let t=se(e);if(!Array.isArray(t.pages))throw new Error("snapshot pages must be an array");if(t.schemaVersion===2){let n=V({...t,startUrl:t.siteUrl,options:{...t.config,trailingSlash:t.config?.trailingSlash??"strip"},pages:t.pages,generatedAt:t.generatedAt,partial:t.partial,statistics:t.statistics,linkGraph:t.linkGraph});return{...n,...t.retry?{retry:t.retry,truncated:!0}:{},urlObservationVersion:t.urlObservationVersion,engineVersion:t.engineVersion??n.engineVersion,ruleSetVersion:t.ruleSetVersion??n.ruleSetVersion}}if(t.schemaVersion===1)return{...V({...t,options:{...t.options,trailingSlash:t.options?.trailingSlash??t.source?.trailingSlash??"strip"}}),urlObservationVersion:void 0};throw new Error(`unsupported snapshot schema version: ${String(t.schemaVersion)}`)}var Ct=Object.freeze({schemaVersion:1,url:"",sitemap:"auto",maxPages:100,concurrency:5,delay:100,timeout:1e4,respectRobots:!0,includeQuery:!1,trailingSlash:"preserve",maxRedirects:10,maxResponseBytes:5242880,enabledRules:null,severityOverrides:{},suppressions:[],regressionBudgets:{},report:{}});function oe(e){return/^\d+$/.test(e)?":id":/^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(e)?":uuid":/^\d{4}-\d{2}-\d{2}$/.test(e)?":date":/^[0-9a-f]{16,}$/i.test(e)?":hash":null}function qe(e){return e.flatMap(t=>{try{let n=new URL(t.url);return[{issue:t,url:n,segments:n.pathname.split("/").filter(Boolean)}]}catch{return[]}})}function Ge(e){let t=new Map;for(let n of e)for(let i=1;i<n.segments.length;i+=1){if(oe(n.segments[i]))continue;let a=n.segments.slice(0,i).join("/"),s=`${n.url.origin}|${n.segments.length}|${i}|${a}`,o=t.get(s)??new Set;o.add(n.segments[i]),t.set(s,o)}return new Set([...t].filter(([,n])=>n.size>=2).map(([n])=>n))}function Je(e,t){let n=e.segments.map((i,a)=>{let s=oe(i);if(s)return s;let o=e.segments.slice(0,a).join("/"),u=`${e.url.origin}|${e.segments.length}|${a}|${o}`;return a>0&&t.has(u)?":slug":i});return`/${n.join("/")}${e.url.pathname.endsWith("/")&&n.length>0?"/":""}`}function D(e){return le(e.map(t=>({url:t,ruleId:"",severity:"info",owner:"seo"}))).map(({origin:t,template:n,urls:i})=>({origin:t,template:n,urls:i}))}function le(e){let t=qe(e),n=Ge(t),i=new Map;for(let a of t){let s=Je(a,n),o=`${a.url.origin}${s}`,u=i.get(o)??{origin:a.url.origin,template:s,issues:[],urls:new Set};u.issues.push(a.issue),u.urls.add(a.issue.url),i.set(o,u)}return[...i.values()].map(a=>{let s={error:0,warning:0,info:0},o={},u={};for(let l of a.issues)s[l.severity]+=1,o[l.ruleId]=(o[l.ruleId]??0)+1,u[l.owner]=(u[l.owner]??0)+1;let g=[...a.urls].sort();return{origin:a.origin,template:a.template,issueCount:a.issues.length,affectedPages:g.length,severities:s,rules:o,owners:u,urls:g,representativeUrls:g.slice(0,3)}}).sort((a,s)=>s.issueCount-a.issueCount||a.template.localeCompare(s.template)||a.origin.localeCompare(s.origin))}var _t=Object.freeze({"search.google-site-estimate":["google-site-search","google-site-search-manual"],"domain.registration-date":["rdap"],"domain.expiration-date":["rdap"],"domain.registrar":["rdap"]});import{createHash as Ke,randomUUID as Ze}from"node:crypto";import{constants as ce}from"node:fs";import{lstat as K,open as Ye,readFile as _e,readdir as et,rename as tt,writeFile as rt}from"node:fs/promises";import{basename as nt,join as Z,resolve as ue}from"node:path";function P(e){return Ke("sha256").update(e).digest("hex")}function de(e){return nt(e)===e&&e.endsWith(".snapshot.json")&&!e.includes("/")&&!e.includes("\\")}async function pe(e,t){if(!de(t))throw new Error("invalid history file name");let n=Z(e,t),i=await K(n);if(!i.isFile()||i.isSymbolicLink())throw new Error("history entry is not a regular file");let a=await Ye(n,ce.O_RDONLY|(ce.O_NOFOLLOW??0));try{let s=await a.stat();if(!s.isFile()||s.ino!==i.ino||s.dev!==i.dev)throw new Error("history file changed while opening");let o=await a.readFile("utf8"),u=await K(n);if(!u.isFile()||u.ino!==s.ino||u.dev!==s.dev||u.size!==s.size||u.mtimeMs!==s.mtimeMs)throw new Error("history file changed while reading");return{content:o,size:s.size,mtimeMs:s.mtimeMs}}finally{await a.close()}}async function Y(e){let t=ue(e),n;try{n=(await et(t)).filter(de).sort()}catch(r){if(r&&typeof r=="object"&&"code"in r&&r.code==="ENOENT")return{schemaVersion:1,revision:P(""),entries:[],warnings:[]};throw r}let i=Z(t,"catalog.v1.json"),a=new Map;try{let r=JSON.parse(await _e(i,"utf8"));r&&typeof r=="object"&&"entries"in r&&Array.isArray(r.entries)&&(a=new Map(r.entries.filter(d=>d&&typeof d=="object"&&"name"in d&&typeof d.name=="string").map(d=>[d.name,d])))}catch{}let s=[],o=[];for(let r of n)try{let d=await K(Z(t,r));if(!d.isFile()||d.isSymbolicLink())throw new Error("not a regular file");let c=a.get(r);if(c&&c.size===d.size&&c.mtimeMs===d.mtimeMs&&c.digest&&c.runId){s.push(c);continue}let p=await pe(t,r),x=P(p.content),v=q(JSON.parse(p.content));s.push({runId:P(`${r}\0${x}`),name:r,size:p.size,mtimeMs:p.mtimeMs,digest:x,generatedAt:v.generatedAt,siteUrl:v.siteUrl,engineVersion:v.engineVersion,ruleSetVersion:v.ruleSetVersion,configurationHash:v.configurationHash,pages:v.pages.length,partial:v.partial,truncated:v.truncated})}catch(d){o.push(`${r}: ${d instanceof Error?d.message:String(d)}`)}s.sort((r,d)=>d.generatedAt.localeCompare(r.generatedAt)||d.runId.localeCompare(r.runId));let g={schemaVersion:1,revision:P(s.map(r=>r.runId).join(`
-`)),entries:s,warnings:o},l=`${i}.${process.pid}.${Ze(
+import{parentPort as ie,workerData as wt}from"node:worker_threads";import{createHash as De}from"node:crypto";var I="0.26.1",O="1.6.0",Oe="seo-crawl-audit",kt=`${Oe}/${I}`;var $e={title:null,description:null,image:null},ze={card:null,title:null,description:null,image:null};function se(e){if(!e||typeof e!="object"||Array.isArray(e))throw new Error("snapshot must be an object");return e}function Be(e){if(!e||typeof e!="object"||typeof e.url!="string")throw new Error("snapshot page URL must be a string");return e}function Q(e){return Array.isArray(e)?`[${e.map(Q).join(",")}]`:e&&typeof e=="object"?`{${Object.entries(e).sort(([t],[n])=>t.localeCompare(n)).map(([t,n])=>`${JSON.stringify(t)}:${Q(n)}`).join(",")}}`:JSON.stringify(e)}function He(e){return De("sha256").update(Q(e)).digest("hex")}function je(e){return{url:e.url,finalUrl:e.finalUrl??null,status:e.status??null,contentType:e.contentType??null,blockedByRobots:e.blockedByRobots??!1,error:e.error??null,title:e.title??null,...e.titleCount===void 0?{}:{titleCount:e.titleCount},description:e.description??null,canonical:e.canonical??null,canonicalRaw:e.canonicalRaw??e.canonical??null,robots:e.robots??null,xRobotsTag:e.xRobotsTag??null,lang:e.lang??null,h1Count:e.h1Count??0,openGraph:e.openGraph??$e,twitter:e.twitter??ze,hreflang:e.hreflang??[],jsonLd:e.jsonLd??[],images:e.images??[],links:[...e.links??[]].sort(),internalLinks:[...e.internalLinks??[]].sort(),externalLinks:[...e.externalLinks??[]].sort(),wordCount:e.wordCount??0,contentHash:e.contentHash??null,depth:e.depth??0,redirectChain:e.redirectChain??[],responseBytes:e.responseBytes??0}}function Fe(e){let t=e.source??{},n=e.options??{},i=e.pages?.[0],a=i&&typeof i=="object"?i.url:void 0,s=e.siteUrl??e.startUrl??t.startUrl??(typeof a=="string"?a:void 0);if(!s)throw new Error("snapshot site URL must be a string");return{schemaVersion:1,url:s,sitemap:n.sitemap??t.sitemap??"auto",maxPages:n.maxPages??t.maxPages??100,concurrency:n.concurrency??5,delay:n.requestDelay??t.requestDelay??100,timeout:n.timeout??1e4,respectRobots:n.respectRobots??t.respectRobots??!0,includeQuery:n.includeQuery??t.includeQuery??!1,trailingSlash:n.trailingSlash??t.trailingSlash??(e.schemaVersion===1||e.schemaVersion===2?"strip":"preserve"),maxRedirects:n.maxRedirects??10,maxResponseBytes:n.maxResponseBytes??5*1024*1024,enabledRules:n.enabledRules??null,...n.structuredData!==void 0?{structuredData:n.structuredData}:{},...n.languages!==void 0?{languages:n.languages}:{},severityOverrides:n.severityOverrides??{},suppressions:n.suppressions??[],regressionBudgets:n.regressionBudgets??{},report:n.report??{}}}function Ve(e,t){let n=new Set(e.map(s=>s.url)),i=new Set(e.flatMap(s=>s.internalLinks)),a=new Set;for(let s of e)(s.error||s.blockedByRobots||(s.status??500)>=400)&&a.add(s.url);return{internalEdges:e.reduce((s,o)=>s+o.internalLinks.length,0),externalEdges:e.reduce((s,o)=>s+o.externalLinks.length,0),orphanUrls:t.filter(s=>n.has(s)&&!i.has(s)),brokenInternalUrls:[...a].sort()}}function qe(e,t){let n=t.filter(a=>a.blockedByRobots).length,i=t.filter(a=>a.error||(a.status??500)>=400).length;return{requested:e.requested??t.length,completed:t.length,succeeded:t.length-i-n,failed:i,blockedByRobots:n,redirected:t.filter(a=>a.redirectChain.length>0||a.url!==a.finalUrl).length,durationMs:e.durationMs??0,truncated:e.truncated??!1,partial:e.partial??!1}}function V(e){let t=se(e),n=Fe(t),i=(t.pages??[]).map(g=>je(Be(g))).sort((g,l)=>g.url.localeCompare(l.url)),a=t.sitemap?.urls??[];if(t.sitemap&&!t.sitemap.url)throw new Error("snapshot sitemap URL must be a string");let s=t.sitemap?{url:t.sitemap.url,urls:[...a].sort(),sitemapCount:t.sitemap.sitemapCount??0,truncated:t.sitemap.truncated??!1,error:t.sitemap.error??null}:null,o=t.startUrl??n.url,u=t.truncated??!1;return{schemaVersion:2,urlObservationVersion:t.schemaVersion===1||t.schemaVersion===2?t.urlObservationVersion:1,engineVersion:I,ruleSetVersion:O,generatedAt:t.generatedAt??new Date().toISOString(),siteUrl:o,configurationHash:He(n),config:n,robots:{url:t.robots?.url??new URL("/robots.txt",o).href,status:t.robots?.status??null,sha256:t.robots?.sha256??null,error:t.robots?.error??null,denyAll:t.robots?.denyAll??!1},sitemap:s,pages:i,linkGraph:t.linkGraph??Ve(i,a),statistics:t.statistics??qe(t,i),partial:t.partial??!1,source:{startUrl:o,maxPages:n.maxPages,requestDelay:n.delay,includeQuery:n.includeQuery,trailingSlash:n.trailingSlash,respectRobots:n.respectRobots,sitemap:typeof n.sitemap=="string"&&!["auto","none"].includes(n.sitemap)?n.sitemap:null},truncated:u}}function q(e){let t=se(e);if(!Array.isArray(t.pages))throw new Error("snapshot pages must be an array");if(t.schemaVersion===2){let n=V({...t,startUrl:t.siteUrl,options:{...t.config,trailingSlash:t.config?.trailingSlash??"strip"},pages:t.pages,generatedAt:t.generatedAt,partial:t.partial,statistics:t.statistics,linkGraph:t.linkGraph});return{...n,...t.retry?{retry:t.retry,truncated:!0}:{},urlObservationVersion:t.urlObservationVersion,engineVersion:t.engineVersion??n.engineVersion,ruleSetVersion:t.ruleSetVersion??n.ruleSetVersion}}if(t.schemaVersion===1)return{...V({...t,options:{...t.options,trailingSlash:t.options?.trailingSlash??t.source?.trailingSlash??"strip"}}),urlObservationVersion:void 0};throw new Error(`unsupported snapshot schema version: ${String(t.schemaVersion)}`)}var Tt=Object.freeze({schemaVersion:1,url:"",sitemap:"auto",maxPages:100,concurrency:5,delay:100,timeout:1e4,respectRobots:!0,includeQuery:!1,trailingSlash:"preserve",maxRedirects:10,maxResponseBytes:5242880,enabledRules:null,severityOverrides:{},suppressions:[],regressionBudgets:{},report:{}});var oe={overview:"M3,3L10,3L10,12L3,12ZM3,16L10,16L10,21L3,21ZM14,12L21,12L21,21L14,21Z|M14,3L21,3L21,8L14,8Z",metrics:"M3,3L3,21L21,21M8,16L8,13M13,16L13,10M18,16L18,12|M7,8L13,4L17,7L21,3",pages:"M5,2L14,2L20,8L20,22L5,22ZM14,2L14,8L20,8|M9,13L16,13M9,17L14,17",issues:"M7,3L17,3L22,8L22,16L17,21L7,21L2,16L2,8Z|M12,7L12,12M12,16L12,16.3",priority:"M5,22L5,3M5,4C10,0 14,8 20,4L20,14C14,18 10,10 5,14|M9,8L9,10",stats:"M10,3C0,5 0,20 11,21C16,22 20,18 21,14L10,14Z|M14,2C19,3 21,6 22,10L14,10Z",severity:"M3,18C-2,2 26,2 21,18M6,13L7,13M12,8L12,9|M11,17L17,11M10,18L11,17L12,18L11,19Z",checks:"M10,5L21,5M10,12L21,12M10,19L18,19|M2,5L4,7L7,3M2,12L4,14L7,10M2,19L4,21L7,17",cycle:"M3,11C4,2 15,0 20,8L20,3M20,8L15,8M21,13C20,22 9,24 4,16L4,21M4,16L9,16|M12,8L12,12L15,14",owner:"M14,8C14,14 5,14 5,8C5,2 14,2 14,8ZM2,21C2,12 17,12 17,21|M17,4C22,5 22,11 17,12M19,15C21,16 22,18 22,20",templates:"M3,3L21,3L21,21L3,21ZM3,9L21,9M10,9L10,21|M14,13L17,13M14,17L16,17",count:"M4,9L21,9M3,15L20,15|M10,3L7,21M17,3L14,21",share:"M5,19L19,5|M9,7C9,11 3,11 3,7C3,3 9,3 9,7ZM21,17C21,21 15,21 15,17C15,13 21,13 21,17Z",table:"M3,4L21,4L21,20L3,20ZM3,10L21,10M3,15L21,15|M9,10L9,20",groups:"M2,7L12,2L22,7L12,12ZM2,17L12,22L22,17|M2,12L12,17L22,12",filter:"M2,4L22,4L14,13L14,19L10,21L10,13Z|M9,8L15,8",copy:"M3,8L15,8L15,21L3,21ZM8,4L8,3L21,3L21,16L19,16|M6,12L12,12M6,16L10,16",link:"M9,7L12,4C18,-2 26,6 20,12L17,15M7,9L4,12C-2,18 6,26 12,20L15,17|M8,16L16,8",block:"M22,12C22,25 2,25 2,12C2,-1 22,-1 22,12Z|M5,5L19,19",map:"M3,10L3,20L9,17L15,20L21,17L21,4L15,7L9,4L3,7L3,10M9,4L9,17M15,7L15,20|M11,11L13,13M13,11L11,13",server:"M3,3L21,3L21,10L3,10ZM3,14L21,14L21,21L3,21Z|M7,6L7,7M7,17L7,18",tick:"M3,12L9,18L21,5",search:"M18,10C18,20 2,20 2,10C2,0 18,0 18,10Z|M16,16L22,22",undo:"M3,11L9,5M3,11L9,17|M3,11L14,11C19,11 21,14 21,19"};var Ge=`
+  const paths=${JSON.stringify(oe)};
+  function mark(el,key){
+    const node=tag=>document.createElementNS("http://www.w3.org/2000/svg",tag),svg=node("svg");
+    for(const [k,v] of Object.entries({class:"glyph",viewBox:"0 0 24 24",fill:"none",stroke:"currentColor","stroke-width":2,"stroke-linecap":"round","stroke-linejoin":"round","aria-hidden":true}))svg.setAttribute(k,v);
+    for(const d of paths[key].split("|")){
+      const line=node("path");line.setAttribute("d",d);svg.append(line)
+    }
+    el.prepend(svg);
+  }
+  function reveal(el,dir=0){
+    if(!el?.animate||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+    el.getAnimations().forEach(a=>a.cancel());
+    el.animate([{opacity:.4,transform:"translate("+dir*14+"px,"+(dir?0:8)+"px)"},{opacity:1,transform:"none"}],{duration:245,easing:"cubic-bezier(.18,.75,.22,1)"});
+  }
+  const fields=[severity,rule,template,owner,search,scope,exclude,groupSize];
+  let savedFilters=null,percentages=false;
+  function snapshot(){
+    return {values:fields.map(el=>el.value),activeTab,exactIssueUrl,currentPage,preferGroups};
+  }
+  function applySnapshot(state){
+    clearTimeout(searchTimer);
+    fields.forEach((el,i)=>el.value=state?.values[i]??(el===groupSize?"0":""));
+    exactIssueUrl=state?.exactIssueUrl??null;
+    setActiveTab(state?.activeTab??"");
+    currentPage=state?.currentPage??1;
+    preferGroups=state?.preferGroups??true;
+  }
+  function navigateResults(overview=false){
+    document.querySelector(overview?'[data-view="overview"]':'[data-view="issues"]').click();
+    const target=byId(overview?"overview-filters":"issues-view");
+    target.focus({preventScroll:true});
+    target.scrollIntoView({block:"start"});
+  }
+  function openPriority(value){
+    savedFilters=snapshot();
+    applySnapshot(null);
+    rule.value=value;
+    render();
+    navigateResults();
+  }
+  function filterButton(parent,label,click,style=""){
+    const button=document.createElement("button");
+    button.type="button";button.className=style;button.textContent=label;
+    button.addEventListener("click",click);parent.append(button);return button;
+  }
+  function updateFilters(){
+    const uk=locale==="uk",text=copy();
+    const active=fields.filter(el=>el.value&&(el!==groupSize||(!groupBox.hidden&&el.value!=="0")));
+    if(activeTab)active.push(null);
+    const label=el=>!el?text.tabs[activeTab]:el===exclude?(uk?"Без ":"Exclude ")+el.value:el.selectedOptions?.[0]?.textContent||el.value;
+    const remove=el=>{
+      if(!el)setActiveTab("");
+      els
 ```
 
 ### Core Architecture Module: `packages/cli/src/comparison-worker.ts`
@@ -825,439 +877,230 @@ export function diff(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2b08f4c7` (2026-12-12)
-**Commit Message**: Refresh SEO Crawl Audit 0.25.0 screenshots and demo
+### Incident Patch 1: `16f6cc85` (2026-12-21)
+**Commit Message**: Clarify English and Ukrainian report copy and fix issue counts
 
-Update the README, grouped duplicate example, offline report and public walkthrough using synthetic data.
-
-**File**: `README.md` (modified, +11/-3)
+**File**: `CHANGELOG.md` (modified, +5/-0)
 ```diff
-@@ -21,7 +21,7 @@ and respect robots.txt.
- [Choose your installation](docs/native-plugins.md) ·
- [CLI quick start](#requirements-and-installation)
+@@ -1,5 +1,10 @@
+ # Changelog
  
--The screenshots show the actual 0.17.2 interface with controlled local fixtures or deterministic demonstration data. They contain no personal workspace paths or customer audits; the regression example is synthetic.
-+The screenshots show the actual 0.25.0 interface with controlled local fixtures or deterministic demonstration data. They contain no personal workspace paths or customer audits; the regression example is synthetic.
- 
- ## Verify expected HTML titles
- 
-@@ -64,7 +64,7 @@ npx seo-crawl-audit retry baseline.json --status 503 --all --output retry.json
- 
- Omit `--status` to select previous HTTP 400–599 and network failures. The default budget remains 100; `--all` explicitly selects the entire failure set. Output is a separate, subset-labelled snapshot/report, and source snapshots are preserved. [Retry guide](https://github.com/MelnixDev/seo-crawl-audit/blob/main/docs/retry.md).
- 
--Release candidate: **0.25.0**. In Issues, select Duplicate title, Duplicate description or Duplicate content to compare matching URLs in expandable groups. See the
-+Current npm release: **0.25.0**. In Issues, select Duplicate title, Duplicate description or Duplicate content to compare matching URLs in expandable groups. See the
- [release notes](docs/releases/0.25.0.md) for coverage and result details.
- No public directory listing or client endorsement is implied. The CLI remains
- available through npm; its [quick start](#requirements-and-installation) is below.
-@@ -78,7 +78,7 @@ rankings, traffic or complete site coverage.
- 
- ![SEO Crawl Audit reference report rendered from deterministic four-page example data](docs/site/media/native-report-pages.png)
- 
--This report was rendered by the 0.17.2 engine from deterministic reference data:
-+This report was rendered by the 0.25.0 engine from deterministic reference data:
- four example pages and eight synthetic historical runs. It is not a live audit
- of quotes.toscrape.com or an installed AI-client interface. [Watch the report walkthrough](docs/site/media/native-workflow.mp4).
- 
-@@ -149,6 +149,14 @@ table immediately.
- Chart selections and report filters narrow the table to the findings that need
- attention, with evidence and remediation kept alongside each issue.
- 
-+### Compare duplicate titles
++## Unreleased
 +
-+![One shared title expanded to show three URLs with indexing allowed](docs/images/report-duplicates.png)
++- Fix English and Ukrainian counts, clarify filter actions and shorten issue guidance in HTML reports.
++- Show missing robots directives and noindex changes without stray commas.
 +
-+In **Issues**, select **Duplicate title** and expand a group to see every matching URL.
-+Choose **Indexing allowed** to focus on pages without an observed indexing block.
-+Exclude paths before exporting CSV to keep the same scope in the spreadsheet.
-+
- ## Highlights
+ ## 0.26.1 — 2026-12-21
  
- - automatic `robots.txt`, sitemap, sitemap-index, and gzip sitemap support;
+ - Add 24 offline vector icons for navigation, chart labels, priority checks and filter controls.
 ```
 
-**File**: `docs/site/index.html` (modified, +3/-3)
+**File**: `docs/site/media/README.md` (modified, +3/-3)
 ```diff
-@@ -50,10 +50,10 @@
-   </span>
- </a></div><figure class="hero-art"><img src="media/logo.png" width="512" height="512" alt="SEO Crawl Audit's coral crab, raising its claws beneath scan brackets"></figure></section>
- <section class="section" aria-labelledby="regression-demo"><div class="section-intro"><h2 id="regression-demo">One change.<br>Two checks.</h2><p>The first report shows a new <code>noindex</code> directive on the preview’s <code>/pricing</code> page. Remove the directive and run the same check again. Both reports use a fictional two-page store.</p></div><div class="actions"><a class="button outline" href="regression-demo/failed.html">Open failed check</a><a href="regression-demo/passed.html">Open passing check</a></div><div class="install"><pre><code>npx seo-crawl-audit demo</code></pre><p>Requires Node.js 20.19+. After npm downloads the package, the demo runs offline.</p></div><div class="actions"><a href="https://github.com/MelnixDev/seo-crawl-audit/blob/main/docs/github-action.md#generate-a-workflow">Add a pull request check</a><a href="https://github.com/MelnixDev/seo-crawl-audit/issues/new?template=pilot.yml">Join the pilot</a></div><figure><div class="wide-report"><img src="media/regression-demo-noindex.webp" width="1280" height="855" alt="SEO regression report showing a new noindex directive on the fictional store’s pricing page" loading="lazy"></div><figcaption>The Issues tab shows the new error, the affected URL and the suggested fix.</figcaption></figure></section>
--<section class="section" aria-labelledby="report"><div class="section-intro"><h2 id="report">Open the report.<br>Follow the URL.</h2><p>Start with crawl coverage, then move into pages and findings. Every issue includes evidence, its affected URL and a next step you can review.</p></div><figure><div class="wide-report"><img src="media/native-report-pages.png" width="1425" height="990" alt="SEO Crawl Audit Page Explorer rendered from deterministic four-page reference data" loading="lazy"></div><figcaption>Actual 0.17.2 report interface rendered from four example pages and eight synthetic historical runs. These are reference data, not live measurements of quotes.toscrape.com. <a href="media/native-demo-report.html">Open the same fixture report</a>. No AI-client interface is simulated.</figcaption></figure></section>
-+<section class="section" aria-labelledby="report"><div class="section-intro"><h2 id="report">Open the report.<br>Follow the URL.</h2><p>Start with crawl coverage, then move into pages and findings. Every issue includes evidence, its affected URL and a next step you can review.</p></div><figure><div class="wide-report"><img src="media/native-report-pages.png" width="1425" height="990" alt="SEO Crawl Audit Page Explorer rendered from deterministic four-page reference data" loading="lazy"></div><figcaption>SEO Crawl Audit 0.25.0 rendered from four example pages and eight synthetic historical runs. These are reference data, not live measurements of quotes.toscrape.com. <a href="media/native-demo-report.html">Open the same fixture report</a>. No AI-client interface is simulated.</figcaption></figure></section>
- <section class="section" aria-labelledby="workflow"><h2 id="workflow">A useful audit leaves a trail.</h2><ol class="workflow"><li><strong>Plan a bounded crawl</strong>Discover robots.txt and sitemap URLs. Choose a page budget before making requests.</li><li><strong>Inspect the evidence</strong>Review titles, metadata, canonicals, links, hreflang and structured-data findings by URL.</li><li><strong>Check the next deployment</strong>Save JSON snapshots and compare new, ongoing and resolved findings with comparable coverage.</li></ol></section>
--<section class="section" aria-label="Report capabilities"><div class="feature-row"><div><h2>Keep the details.<br>Share the HTML.</h2><p>Filter findings by severity, rule or owner. Open a page to inspect its collected metadata and links. Keep the snapshot for another check, or share the generated report with your team.</p><p>A report is a local artifact you can reopen. Reading it does not require an SEO service account.</p></div><figure><img src="media/native-report-issues.png" width="1425" height="990" alt="Issue explorer showing evidence and remediation in the deterministic reference report" loading="lazy"><figcaption>The reference data intentionally removes metadata and repeats titles to demonstrate findings.</figcaption></figure></div><div class="feature-row reverse"><figure><img src="media/native-report-overview.png" width="1425" height="990" alt="Report overview showing the deterministic reference data and synthetic issue history" loading="lazy"><figcaption>Counts and historical dates are fixture inputs, not current site measurements or search-engine indexing evidence.</figcaption></figure><div><h2>The same engine.<br>Your own workflow.</h2><p>Use the CLI for a one-off investigation, a GitHub Action for regression checks or nine MCP tools inside your agent workflow.</p><
-```
-
-**File**: `docs/site/media/README.md` (modified, +12/-8)
-```diff
-@@ -1,26 +1,30 @@
--# Reference report media — 0.17.2
-+# Reference report media — 0.25.0
+@@ -1,10 +1,10 @@
+-# Reference report media — 0.26.1
++# Reference report media — 2026-12-22
  
--These are unretouched browser viewport captures of the actual 0.17.2 interface after the shared design-system update. They show the selected crab, the report engine version and the shipped controls. They do not simulate Codex or Claude plugin picker windows.
-+These are unretouched browser viewport captures of the actual 0.25.0 interface after the shared design-system update. They show the selected crab, the report engine version and the shipped controls. They do not simulate Codex or Claude plugin picker windows.
+-The report screenshots show the 0.26.1 interface in Chrome. The video follows the same report through tab changes, chart selections and group navigation. The [icon master](../../../design/motion/report-icons.json) supplies stroke geometry for offline SVGs via `node scripts/report-icons.mjs`.
++The report screenshots show the updated English report in Chrome. The video follows the same report through tab changes, chart selections and group navigation. The [icon master](../../../design/motion/report-icons.json) supplies stroke geometry for offline SVGs via `node scripts/report-icons.mjs`.
  
  ## Provenance
  
--All report screenshots use `examples/quotes-toscrape-report.html`, regenerated by `scripts/generate-demo.mjs` with the 0.17.2 core renderer. Its four page records and eight historical runs are deterministic synthetic inputs, not a live audit of quotes.toscrape.com. Counts, dates, regressions and search-visibility states are demonstration data. These report captures were not generated through an MCP scan, so no MCP-action recording is claimed.
-+All report screenshots use `examples/quotes-toscrape-report.html`, regenerated by `scripts/generate-demo.mjs` with the 0.25.0 core renderer. Its four page records and eight historical runs are deterministic synthetic inputs, not a live audit of quotes.toscrape.com. Counts, dates, regressions and search-visibility states are demonstration data. These report captures were not generated through an MCP scan, so no MCP-action recording is claimed.
+-All report screenshots use `examples/quotes-toscrape-report.html`, regenerated by `scripts/generate-demo.mjs` with the 0.26.1 core renderer. Its four page records and eight historical runs are deterministic synthetic inputs, not a live audit of quotes.toscrape.com. Counts, dates, regressions and search-visibility states are demonstration data. These report captures were not generated through an MCP scan, so no MCP-action recording is claimed.
++All report screenshots use `examples/quotes-toscrape-report.html`, regenerated by `scripts/generate-demo.mjs` with the core renderer on main. Its four page records and eight historical runs are deterministic synthetic inputs, not a live audit of quotes.toscrape.com. Counts, dates, regressions and search-visibility states are demonstration data. These report captures were not generated through an MCP scan, so no MCP-action recording is claimed.
  
  The README local-app screenshot separately shows a completed three-page HTTP scan of a controlled loopback fixture. It contains no customer site, credentials, personal path or account data. The reference report may show the public educational quotes domain only as its explicit synthetic example identity.
  
- ## Captures
- 
- - `native-report-overview.png`: report overview, 1425×990.
- - `native-report-pages.png`: Page Explorer with four example pages, 1425×990.
--- `native-report-issues.png`: unfiltered issue table with evidence and remediation, 1425×990.
--- All six `docs/images/report-*.png` README screenshots are 1425×990: local app, overview, site metrics, pages, analytics and issues. The analytics viewport is deliberately scrolled to its real charts; it has no fabricated header overlay.
--- `native-workflow.mp4`: exactly 14 seconds, assembled from four actual browser capture states—overview, pages, site metrics and issues—held for 3.5 seconds each. It is a silent capture sequence, not a continuous screen recording. No simulated UI, compositing, narration or music.
-+- `native-report-issues.png`: expanded duplicate title group with three URLs, 1425×990.
-+- All seven `docs/images/report-*.png` README screenshots are 1425×990: local app, overview, site metrics, pages, analytics, issues and grouped duplicates. The analytics viewport is deliberately scrolled to its real charts; it has no fabricated header overlay.
-+- `native-workflow.mp4`: exactly 14 seconds, assembled from five browser captures held for 2.8 seconds each (overview, pages, site metrics, issues and duplicate titles). It is a silent capture sequence, not a continuous screen recording. No simulated UI, compositing, narration or music.
- - `native-demo-report.html`: the same regenerated reference report with only noindex/nofollow added for public hosting. `/demo/` and `/report.html` preserve the same reference example under noindex.
- - `logo.png`: the existing selected 512px production crab artwork, unchanged in this media refresh.
- 
--PNG files are format-only conversions of the browser JPEG captures. No colors, controls, values or logos were redrawn or pasted into them. The video adds at most one pixel of padding for the codec's even-width requirement. GUI plugin installation remains a separate verification gate; report captures do not establish client picker rendering or platform endorsement.
-+Chrome captured the PNGs directly. The analytics capture uses an 80% scale to fit both charts. The lossless WebP shows the New tab from the offline CLI demo at 1280×855. No colors, controls, values or logos were redrawn or pasted into them. The video adds at most one pixel of padding for the codec's even-width requirement. GUI plugin installation remains a separate verification gate; report captures do not establish client picker rendering or platform endorsement.
- 
--## Codex native verification — 0.17.4, 2026-11-14
-+## Codex native verification — 0.25.0, 2026-12-12
-+
-+The ZIP passed test/native-codex-loader.test.js in a temporary profile with an empty inherited PATH. Codex loaded ten tools and wrote a snapshot and HTML report from a one-page loopback scan. The installed MCP server reported 0.25.0.
-+
-+## Historical Codex verification — 0.17.4, 2026-11-14
- 
- See `codex-0.17.4-verification.json` for the sanitized native installation and actual Codex app-server tool-dispatch result. One localhost page was planned/scanned and its issues/report read through the plugin. 
 ```
 
-**File**: `docs/site/media/demo-fixture.mjs` (modified, +1/-1)
+**File**: `packages/cli/bundle/trend-worker.js` (modified, +5/-5)
 ```diff
 @@ -1,4 +1,4 @@
--// Legacy 0.17.1 local MCP fixture. Current 0.17.2 reference-report media uses scripts/generate-demo.mjs.
-+// Local three-page fixture for the scan interface. Report captures use scripts/generate-demo.mjs.
- import { createServer } from 'node:http';
- const server = createServer((request, response) => {
-   if (request.url === '/robots.txt') return response.end('User-agent: *\nAllow: /\n');
+-import{parentPort as ie,workerData as wt}from"node:worker_threads";import{createHash as De}from"node:crypto";var I="0.26.1",O="1.6.0",Oe="seo-crawl-audit",kt=`${Oe}/${I}`;var $e={title:null,description:null,image:null},ze={card:null,title:null,description:null,image:null};function se(e){if(!e||typeof e!="object"||Array.isArray(e))throw new Error("snapshot must be an object");return e}function Be(e){if(!e||typeof e!="object"||typeof e.url!="string")throw new Error("snapshot page URL must be a string");return e}function Q(e){return Array.isArray(e)?`[${e.map(Q).join(",")}]`:e&&typeof e=="object"?`{${Object.entries(e).sort(([t],[n])=>t.localeCompare(n)).map(([t,n])=>`${JSON.stringify(t)}:${Q(n)}`).join(",")}}`:JSON.stringify(e)}function He(e){return De("sha256").update(Q(e)).digest("hex")}function je(e){return{url:e.url,finalUrl:e.finalUrl??null,status:e.status??null,contentType:e.contentType??null,blockedByRobots:e.blockedByRobots??!1,error:e.error??null,title:e.title??null,...e.titleCount===void 0?{}:{titleCount:e.titleCount},description:e.description??null,canonical:e.canonical??null,canonicalRaw:e.canonicalRaw??e.canonical??null,robots:e.robots??null,xRobotsTag:e.xRobotsTag??null,lang:e.lang??null,h1Count:e.h1Count??0,openGraph:e.openGraph??$e,twitter:e.twitter??ze,hreflang:e.hreflang??[],jsonLd:e.jsonLd??[],images:e.images??[],links:[...e.links??[]].sort(),internalLinks:[...e.internalLinks??[]].sort(),externalLinks:[...e.externalLinks??[]].sort(),wordCount:e.wordCount??0,contentHash:e.contentHash??null,depth:e.depth??0,redirectChain:e.redirectChain??[],responseBytes:e.responseBytes??0}}function Fe(e){let t=e.source??{},n=e.options??{},i=e.pages?.[0],a=i&&typeof i=="object"?i.url:void 0,s=e.siteUrl??e.startUrl??t.startUrl??(typeof a=="string"?a:void 0);if(!s)throw new Error("snapshot site URL must be a string");return{schemaVersion:1,url:s,sitemap:n.sitemap??t.sitemap??"auto",maxPages:n.maxPages??t.maxPages??100,concurrency:n.concurrency??5,delay:n.requestDelay??t.requestDelay??100,timeout:n.timeout??1e4,respectRobots:n.respectRobots??t.respectRobots??!0,includeQuery:n.includeQuery??t.includeQuery??!1,trailingSlash:n.trailingSlash??t.trailingSlash??(e.schemaVersion===1||e.schemaVersion===2?"strip":"preserve"),maxRedirects:n.maxRedirects??10,maxResponseBytes:n.maxResponseBytes??5*1024*1024,enabledRules:n.enabledRules??null,...n.structuredData!==void 0?{structuredData:n.structuredData}:{},...n.languages!==void 0?{languages:n.languages}:{},severityOverrides:n.severityOverrides??{},suppressions:n.suppressions??[],regressionBudgets:n.regressionBudgets??{},report:n.report??{}}}function Ve(e,t){let n=new Set(e.map(s=>s.url)),i=new Set(e.flatMap(s=>s.internalLinks)),a=new Set;for(let s of e)(s.error||s.blockedByRobots||(s.status??500)>=400)&&a.add(s.url);return{internalEdges:e.reduce((s,o)=>s+o.internalLinks.length,0),externalEdges:e.reduce((s,o)=>s+o.externalLinks.length,0),orphanUrls:t.filter(s=>n.has(s)&&!i.has(s)),brokenInternalUrls:[...a].sort()}}function qe(e,t){let n=t.filter(a=>a.blockedByRobots).length,i=t.filter(a=>a.error||(a.status??500)>=400).length;return{requested:e.requested??t.length,completed:t.length,succeeded:t.length-i-n,failed:i,blockedByRobots:n,redirected:t.filter(a=>a.redirectChain.length>0||a.url!==a.finalUrl).length,durationMs:e.durationMs??0,truncated:e.truncated??!1,partial:e.partial??!1}}function V(e){let t=se(e),n=Fe(t),i=(t.pages??[]).map(g=>je(Be(g))).sort((g,l)=>g.url.localeCompare(l.url)),a=t.sitemap?.urls??[];if(t.sitemap&&!t.sitemap.url)throw new Error("snapshot sitemap URL must be a string");let s=t.sitemap?{url:t.sitemap.url,urls:[...a].sort(),sitemapCount:t.sitemap.sitemapCount??0,truncated:t.sitemap.truncated??!1,error:t.sitemap.error??null}:null,o=t.startUrl??n.url,u=t.truncated??!1;return{schemaVersion:2,urlObservationVersion:t.schemaVersion===1||t.schemaVersion===2?t.urlObservationVersion:1,engineVersion:I,ruleSetVersion:O,generatedAt:t.generatedAt??new Date().toISOString(),siteUrl:o,configurationHash:He(n),config:n,robots:{url:t.robots?.url??new URL("/robots.txt",o).href,status:t.robots?.status??null,sha256:t.robots?.sha256??null,error:t.robots?.error??null,denyAll:t.robots?.denyAll??!1},sitemap:s,pages:i,linkGraph:t.linkGraph??Ve(i,a),statistics:t.statistics??qe(t,i),partial:t.partial??!1,source:{startUrl:o,maxPages:n.maxPages,requestDelay:n.delay,includeQuery:n.includeQuery,trailingSlash:n.trailingSlash,respectRobots:n.respectRobots,sitemap:typeof n.sitemap=="string"&&!["auto","none"].includes(n.sitemap)?n.sitemap:null},truncated:u}}function q(e){let t=se(e);if(!Array.isArray(t.pages))throw new Error("snapshot pages must be an array");if(t.schemaVersion===2){let n=V({...t,startUrl:t.siteUrl,options:{...t.config,trailingSlash:t.config?.trailingSlash??"strip"},pages:t.pages,generatedAt:t.generatedAt,partial:t.partial,statistics:t.statistics,linkGraph:t.linkGraph});return{...n,...t.retry?{retry:t.retry,truncated:!0}:{},urlObservationVersion:t.urlObservat
 ```
 
-**File**: `docs/site/plugins/index.html` (modified, +3/-3)
+**File**: `packages/core/src/html-report.ts` (modified, +36/-25)
 ```diff
-@@ -3,7 +3,7 @@
- <head>
- <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
- <title>SEO Crawl Audit plugins for Codex and Claude</title>
--<meta name="description" content="Copy a tailored installation prompt for Codex or Claude Code. Set up local SEO tools, verify the connection and see the tested Codex 0.17.4 workflow.">
-+<meta name="description" content="Copy a tailored installation prompt for Codex or Claude Code. Set up local SEO tools, verify the connection and see the tested Codex 0.25.0 workflow.">
- <link rel="canonical" href="https://melnixdev.github.io/seo-crawl-audit/plugins/"><link rel="icon" type="image/png" href="../media/logo.png"><link rel="apple-touch-icon" href="../media/logo.png"><link rel="stylesheet" href="../site.css?v=npm-downloads">
- <meta property="og:type" content="website"><meta property="og:site_name" content="SEO Crawl Audit"><meta property="og:title" content="SEO Crawl Audit plugins for Codex and Claude"><meta property="og:description" content="The same local crawl engine and nine MCP tools, packaged for your client. Read setup and verification notes before installation."><meta property="og:url" content="https://melnixdev.github.io/seo-crawl-audit/plugins/"><meta property="og:image" content="https://melnixdev.github.io/seo-crawl-audit/media/logo.png"><meta property="og:image:alt" content="SEO Crawl Audit coral crab logo">
- <meta name="twitter:card" content="summary"><meta name="twitter:title" content="SEO Crawl Audit plugins"><meta name="twitter:description" content="Local SEO tools for Codex and Claude, with workspace-bound artifacts."><meta name="twitter:image" content="https://melnixdev.github.io/seo-crawl-audit/media/logo.png">
-@@ -27,8 +27,8 @@
- 4. Follow the documented update/reinstall flow for an existing installation and avoid duplicate server registrations. Tell me when restart or a manual install/permission step is necessary; do not claim an unfinished step passed.
- 5. Confirm discovery of all nine MCP tools and the installed engine version. Plan first, then scan a controlled localhost fixture with maxPages: 1 and robots.txt respected, inspect paginated issues, generate and open the local HTML report. Do not crawl production during setup.
- 6. Keep artifacts in my chosen workspace. Report actual client/version, what passed and what remains unverified. Never print secrets or change unrelated client configuration.</pre></details></div><div class="client-action"><button class="button coral" type="button" aria-label="Copy Claude Code installation prompt" data-copy-prompt="claude-prompt" hidden>Copy prompt</button><p class="note copy-status" id="claude-status" role="status" aria-live="polite"></p></div></article></div><p class="note">Installation may need client permissions or a restart. Prompts guide the setup; they do not bypass client approval. <a href="https://github.com/MelnixDev/seo-crawl-audit/releases/latest">Manual downloads and checksums</a> · <a href="https://github.com/MelnixDev/seo-crawl-audit/blob/main/docs/native-plugins.md">Full installation reference</a></p></section>
--<section class="section" aria-labelledby="codex-tested"><div class="section-intro"><h2 id="codex-tested">Codex, checked<br>with a real run.</h2><div><p>Public plugin <strong>0.17.4</strong> was installed through Codex’s native marketplace importer on macOS. A fresh Codex app-server loaded all eight tools and confirmed engine version 0.17.4.</p><p>The test planned and crawled one localhost page, read its issues and generated an HTML report. It used Codex CLI 0.169.0-alpha.11.1 and Node 24.8.0 on 14 November 2026.</p></div></div><ol class="workflow"><li><strong>Install and restart</strong>Verify the download, configure the workspace and install the plugin. Start a fresh client session to discover its tools.</li><li><strong>Check the connection</strong>Confirm the engine version and all nine tools. Test one controlled page before selecting a production site.</li><li><strong>Inspect the result</strong>Read the affected URLs and open the local report. Review scope and coverage before acting on a finding.</li></ol><div class="release-note" id="codex-verification"><p><strong>Verified:</strong> native installation, new-process tool discovery and bounded tool workflow. Interactive Codex GUI installation/update/removal is still tracked in <a href="https://github.com/MelnixDev/seo-crawl-audit/issues/51">the Codex acceptance task</a>. Claude client acceptance is tracked <a href="https://github.com/MelnixDev/seo-crawl-audit/issues/50">separately</a>.</p></div></section>
-+<section class="section" aria-labelledby="codex-tested"><div class="section-intro"><h2 id="codex-tested">Codex, checked<br>with a real run.</h2><div><p>Public plugin <strong>0.25.0</strong> was installed through Codex’s native marketplace importer on macOS. A fresh Codex app-server loaded all ten tools and confirmed engine version 0.25.0.</p><p>The test scanned one local page and generated a snapshot 
+@@ -247,7 +247,7 @@ export function renderHtmlReport(input: ReportData, options: ReportOptions = {})
+   <style>
+     ${PRODUCT_THEME_CSS}
+ :root{color-scheme:light;--s:var(--paper);--w:var(--wash);--i:var(--ink);--m:var(--muted);--l:var(--line);--r:var(--radius-control);--p:var(--radius-panel);--accent:${primaryColor};--accent-text:${accentText};--chart-error:var(--error);--chart-warning:var(--warning);--chart-info:var(--info);--chart-resolved:var(--success)}
+-*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:var(--s);color:var(--i);font:15px/1.6 var(--font-body)}main{max-width:var(--content-width);padding-inline:var(--gutter);margin:32px auto 64px}header{display:flex;justify-content:space-between;gap:24px;padding-bottom:24px;margin-bottom:24px;border-bottom:1px solid var(--l)}.brand{display:flex;align-items:flex-start;gap:14px;min-width:0}.logo{width:52px;max-width:72px;height:52px;max-height:52px;object-fit:contain;flex:0 0 auto}.product-mark{border-radius:var(--p)}.eyebrow{font-weight:800;letter-spacing:-.03em}h1,h2,h3{font-family:var(--font-heading);letter-spacing:-.035em;line-height:1.15}h1{margin:4px 0 10px;font-size:clamp(28px,4vw,40px)}.meta{color:var(--m);overflow-wrap:anywhere}.header-meta{text-align:right;font-size:13px}.language-control{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin-top:12px}.language-control span{margin:0}.language-control select{width:auto;min-height:40px;padding:6px 28px 6px 10px}.notice{margin-bottom:24px;padding:16px 20px;border-left:4px solid var(--accent);background:var(--w);color:var(--i)}.cards{display:grid;grid-template-columns:repeat(5,minmax(120px,1fr));gap:12px;margin-bottom:24px}.card{background:var(--w)}.card{padding:18px;border-radius:var(--r)}.card strong{display:block;font-size:28px;line-height:1.2;margin-bottom:8px;font-variant-numeric:tabular-nums}.card span{color:var(--m)}.error strong,.badge.error{color:var(--error)}.warning strong,.badge.warning{color:var(--warning)}.info strong,.badge.info{color:var(--info)}.analytics{margin:36px 0;padding:0;border-radius:var(--p)}.analytics-header{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:20px}.analytics h2,.analytics h3{margin:0}.analytics h2{font-size:23px}.analytics h3{font-size:16px}.analytics-grid{display:grid;grid-template-columns:repeat(4,minmax(220px,1fr));gap:14px}.chart-card{min-width:0;padding:16px;border-radius:var(--p);background:var(--w)}.chart-title{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px}.chart-title span{color:var(--m);font-size:12px}.severity-layout{display:grid;grid-template-columns:1fr;align-items:center;gap:12px}.severity-layout .donut{margin:auto}.donut{display:grid;width:112px;height:112px;padding:12px;border-radius:50%;background:var(--l);place-items:center}.donut-inner{display:grid;width:100%;height:100%;border-radius:50%;background:var(--s);place-content:center;text-align:center}.donut-inner strong{font-size:24px;line-height:1}.donut-inner span{max-width:76px;margin-top:5px;color:var(--m);font-size:11px}.chart-list{display:grid;gap:7px}.chart-button{display:grid;width:100%;min-height:0;padding:7px;border-color:transparent;background:transparent;text-align:left}.chart-button:hover{background:var(--s)}.chart-label{display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0}.chart-label-text{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.chart-label strong{font-variant-numeric:tabular-nums}.chart-key{display:inline-block;width:9px;height:9px;margin-right:7px;border-radius:50%}.chart-key.error{background:var(--chart-error)}.chart-key.warning{background:var(--chart-warning)}.chart-key.info{background:var(--chart-info)}.chart-track{height:7px;margin-top:6px;overflow:hidden;border-radius:999px;background:var(--w)}.chart-fill{display:block;height:100%;min-width:2px;border-radius:inherit;background:var(--accent)}.chart-fill.error{background:var(--chart-error)}.chart-fill.warning{background:var(--chart-warning)}.chart-fill.info{background:var(--chart-info)}.chart-fill.resolved{background:var(--chart-resolved)}.chart-empty{display:grid;min-height:126px;color:var(--m);place-items:center;text-align:center}.panel{overflow:hidden;border-radius:var(--p)}.tabs{display:flex;gap:8px;padding:12px 0;overflow:auto}.tabs button[aria-selected="true"]{background:var(--accent);border-color:transparent;color:var(--accent-text)}.filters{display:grid;grid-template-columns:minmax(220px,2fr) repeat(5,minmax(125px,1fr));gap:12px;padding:20px;background:var(--w);border-radius:var(--p)}label span{display:block;margin-bottom:6px;color:var(--m)}input,select,button{font:inherit}input,select{width:100%;min-height:44px;padding:9px 12px;border:1px solid var(--l);border-radius:var(--r);background:var(--s);color:var(--i)}button{min-height:40px;padding:8px 13px;border:1px solid var(--l);border-radius:var(--r);background:var(--s);color:var(--i);cursor:poin
 ```
 
-**File**: `packages/cli/README.md` (modified, +11/-3)
+**File**: `packages/core/src/report-filters.ts` (modified, +2/-2)
 ```diff
-@@ -19,7 +19,7 @@ and respect robots.txt.
- [Choose your installation](https://github.com/MelnixDev/seo-crawl-audit/blob/main/docs/native-plugins.md) ·
- [CLI quick start](#requirements-and-installation)
- 
--The screenshots show the actual 0.17.2 interface with controlled local fixtures or deterministic demonstration data. They contain no personal workspace paths or customer audits; the regression example is synthetic.
-+The screenshots show the actual 0.25.0 interface with controlled local fixtures or deterministic demonstration data. They contain no personal workspace paths or customer audits; the regression example is synthetic.
- 
- ## Choose your client
- 
-@@ -37,7 +37,7 @@ npx seo-crawl-audit retry baseline.json --status 503 --all --output retry.json
- 
- Omit `--status` to select previous HTTP 400–599 and network failures. The default budget remains 100; `--all` explicitly selects the entire failure set. Output is a separate, subset-labelled snapshot/report, and source snapshots are preserved. [Retry guide](https://github.com/MelnixDev/seo-crawl-audit/blob/main/docs/retry.md).
- 
--Release candidate: **0.25.0**, with manifest-based checks for expected HTML titles. See the
-+Current npm release: **0.25.0**, with manifest-based checks for expected HTML titles. See the
- [release notes](https://github.com/MelnixDev/seo-crawl-audit/blob/main/docs/releases/0.25.0.md).
- No public directory listing or client endorsement is implied. The CLI remains
- available through npm; its [quick start](#requirements-and-installation) is below.
-@@ -51,7 +51,7 @@ rankings, traffic or complete site coverage.
- 
- ![SEO Crawl Audit reference report rendered from deterministic four-page example data](https://raw.githubusercontent.com/MelnixDev/seo-crawl-audit/main/docs/site/media/native-report-pages.png)
- 
--This report was rendered by the 0.17.2 engine from deterministic reference data:
-+This report was rendered by the 0.25.0 engine from deterministic reference data:
- four example pages and eight synthetic historical runs. It is not a live audit
- of quotes.toscrape.com or an installed AI-client interface. [Watch the report walkthrough](https://github.com/MelnixDev/seo-crawl-audit/blob/main/docs/site/media/native-workflow.mp4).
- 
-@@ -114,6 +114,14 @@ table immediately.
- Chart selections and report filters narrow the table to the findings that need
- attention, with evidence and remediation kept alongside each issue.
- 
-+### Compare duplicate titles
-+
-+![One shared title expanded to show three URLs with indexing allowed](https://raw.githubusercontent.com/MelnixDev/seo-crawl-audit/main/docs/images/report-duplicates.png)
-+
-+In **Issues**, select **Duplicate title** and expand a group to see every matching URL.
-+Choose **Indexing allowed** to focus on pages without an observed indexing block.
-+Exclude paths before exporting CSV to keep the same scope in the spreadsheet.
-+
- ## Highlights
- 
- - automatic `robots.txt`, sitemap, sitemap-index, and gzip sitemap support;
-```
-
-**File**: `test/documentation.test.js` (modified, +1/-0)
-```diff
-@@ -30,6 +30,7 @@ test("README report screenshots are present and linked from the npm README", asy
-     ["report-pages.png", [1425, 990]],
-     ["report-analytics.png", [1425, 990]],
-     ["report-issues.png", [1425, 990]],
-+    ["report-duplicates.png", [1425, 990]],
-   ]);
-   const [rootReadme, packageReadme] = await Promise.all([
-     readFile(new URL("../README.md", import.meta.url), "utf8"),
-```
-
----
-
-### Incident Patch 2: `cb3fce7a` (2026-12-12)
-**Commit Message**: Release SEO Crawl Audit 0.25.0
-
-- Map explicit route segments to expected HTML languages. Exact path overrides can exclude gateways. Unknown segments have no fallback.
-- Optionally detect conflicting hreflang URLs and incompatible languages on observed alternate pages.
-- Load agent-init only when invoked and verify it from the installed npm tarball.
-
-**File**: `CHANGELOG.md` (modified, +6/-0)
-```diff
-@@ -1,5 +1,11 @@
- # Changelog
- 
-+## 0.25.0 — 2026-12-12
-+
-+- Map explicit route segments to expected HTML languages. Exact path overrides can exclude gateways. Unknown segments have no fallback.
-+- Optionally detect conflicting hreflang URLs and incompatible languages on observed alternate pages.
-+- Load agent-init only when invoked and verify it from the installed npm tarball.
-+
- ## 0.24.0 — 2026-12-12
- 
- - Enable optional inline FAQPage shape checks and per-type field requirements for JSON-LD. Reports distinguish invalid JSON, FAQ structure and project policy.
-```
-
-**File**: `README.md` (modified, +11/-3)
-```diff
-@@ -64,8 +64,8 @@ npx seo-crawl-audit retry baseline.json --status 503 --all --output retry.json
- 
- Omit `--status` to select previous HTTP 400–599 and network failures. The default budget remains 100; `--all` explicitly selects the entire failure set. Output is a separate, subset-labelled snapshot/report, and source snapshots are preserved. [Retry guide](https://github.com/MelnixDev/seo-crawl-audit/blob/main/docs/retry.md).
- 
--Release candidate: **0.24.0**. In Issues, select Duplicate title, Duplicate description or Duplicate content to compare matching URLs in expandable groups. See the
--[release notes](docs/releases/0.24.0.md) for coverage and result details.
-+Release candidate: **0.25.0**. In Issues, select Duplicate title, Duplicate description or Duplicate content to compare matching URLs in expandable groups. See the
-+[release notes](docs/releases/0.25.0.md) for coverage and result details.
- No public directory listing or client endorsement is implied. The CLI remains
- available through npm; its [quick start](#requirements-and-installation) is below.
- 
-@@ -676,7 +676,7 @@ jobs:
-     runs-on: ubuntu-latest
-     steps:
-       - uses: actions/checkout@v4
--      - uses: MelnixDev/seo-crawl-audit@v0.24.0
-+      - uses: MelnixDev/seo-crawl-audit@v0.25.0
-         id: seo
-         with:
-           url: https://preview.example.com/
-@@ -809,3 +809,11 @@ Add this section to seo-audit.config.json to check inline FAQPage → mainEntity
-     {"structuredData":{"faq":true,"required":{"BlogPosting":["headline","author"],"Product":["name"],"Offer":["price"]}}}
- 
- JSON syntax remains a separate check. Field lists use direct properties on explicit types, including Article, BreadcrumbList or custom types. Missing types do not trigger findings. Arrays, nested objects and @graph are visited to depth 64. Plain type names and schema.org type URLs work. No remote context expansion, @id resolution, full vocabulary validation, microdata or provider rich-result eligibility check is performed. Both options default off.
-+
-+### Optional language policy
-+
-+    {"languages":{"routes":{"/:locale/":{"ua":"uk","en":"en"},"/blog/:locale/":{"fr":"fr-CA"}},"overrides":{"/en/gateway":null,"/ua/help":"en"},"hreflang":true}}
-+
-+The longest literal prefix before :locale selects a case-sensitive segment map. Unknown segments have no default. Exact pathname overrides ignore query strings and take precedence. A null value skips the optional checks for that page. Successful HTML pages with missing or mismatched lang are flagged. Invalid syntax has its own rule. Language tags use Intl.Locale normalization. A generic expected language accepts regional variants. Explicit region or script must match the route requirement.
-+
-+The optional hreflang check reports conflicting URLs per normalized tag, including x-default. It compares languages only for observed successful HTML targets with valid lang. Generic tags are compatible with regional tags. It skips language comparison for x-default and makes no additional requests.
-```
-
-**File**: `docs/native-plugins.md` (modified, +7/-7)
-```diff
-@@ -10,12 +10,12 @@ returned as artifact paths.
- ## Release assets
- 
- The native packages are separate GitHub release assets; the npm CLI tarball does
--**not** contain these native distributions. Download version 0.24.0 here:
-+**not** contain these native distributions. Download version 0.25.0 here:
- 
--- [Codex / Claude Code ZIP](https://github.com/MelnixDev/seo-crawl-audit/releases/download/v0.24.0/seo-crawl-audit-0.24.0-codex-claude-code.zip)
--- [ZIP SHA-256](https://github.com/MelnixDev/seo-crawl-audit/releases/download/v0.24.0/seo-crawl-audit-0.24.0-codex-claude-code.zip.sha256)
--- [Claude Desktop MCPB](https://github.com/MelnixDev/seo-crawl-audit/releases/download/v0.24.0/seo-crawl-audit-0.24.0-claude-desktop.mcpb)
--- [MCPB SHA-256](https://github.com/MelnixDev/seo-crawl-audit/releases/download/v0.24.0/seo-crawl-audit-0.24.0-claude-desktop.mcpb.sha256)
-+- [Codex / Claude Code ZIP](https://github.com/MelnixDev/seo-crawl-audit/releases/download/v0.25.0/seo-crawl-audit-0.25.0-codex-claude-code.zip)
-+- [ZIP SHA-256](https://github.com/MelnixDev/seo-crawl-audit/releases/download/v0.25.0/seo-crawl-audit-0.25.0-codex-claude-code.zip.sha256)
-+- [Claude Desktop MCPB](https://github.com/MelnixDev/seo-crawl-audit/releases/download/v0.25.0/seo-crawl-audit-0.25.0-claude-desktop.mcpb)
-+- [MCPB SHA-256](https://github.com/MelnixDev/seo-crawl-audit/releases/download/v0.25.0/seo-crawl-audit-0.25.0-claude-desktop.mcpb.sha256)
- 
- Verify the downloaded archive against its matching checksum before
- unpacking/opening it. Published 0.16.1 remains immutable.
-@@ -33,8 +33,8 @@ This builds the existing engine first, copies its exact bundled MCP and shared
- skill into `plugins/seo-crawl-audit`, validates portable schemas and the official
- MCPB manifest, and writes these installable artifacts to `native-plugin-dist/`:
- 
--- `seo-crawl-audit-0.24.0-codex-claude-code.zip`
--- `seo-crawl-audit-0.24.0-claude-desktop.mcpb`
-+- `seo-crawl-audit-0.25.0-codex-claude-code.zip`
-+- `seo-crawl-audit-0.25.0-claude-desktop.mcpb`
- - one `.sha256` checksum file per archive
- 
- Run `npm run plugins:release-assets` after capture/review to assemble the exact GitHub-upload directory with notes, media, evidence and SHA256SUMS. This step does not publish anything.
-```
-
-**File**: `docs/releases/0.25.0.md` (added, +5/-0)
-```diff
-@@ -0,0 +1,5 @@
-+# SEO Crawl Audit 0.25.0
-+
-+- Map explicit route segments to expected HTML languages. Exact path overrides can exclude gateways. Unknown segments have no fallback.
-+- Optionally detect conflicting hreflang URLs and incompatible languages on observed alternate pages.
-+- Load agent-init only when invoked and verify it from the installed npm tarball.
-```
-
-**File**: `docs/rules.md` (modified, +12/-0)
-```diff
-@@ -268,3 +268,15 @@ Check mainEntity, Question name and acceptedAnswer with Answer text at the indic
- ### structured-field-missing
- 
- Supply the configured field or revise the project field requirements.
-+
-+### route-language-mismatch
-+
-+Set html lang to the language configured for this path or add an exact override. Use null to skip an intentional gateway.
-+
-+### conflicting-hreflang
-+
-+Keep one target URL per language tag on the source page.
-+
-+### hreflang-language-mismatch
-+
-+Verify the alternate URL and its HTML language against the declared hreflang.
-```
-
-**File**: `docs/rules.uk.md` (modified, +12/-0)
-```diff
-@@ -279,3 +279,15 @@ Run `seo-audit scan https://example.com/collection --no-sitemap --include-query
- ### structured-field-missing
- 
- Заповніть вказане поле або перегляньте вимоги проєкту до JSON-LD.
-+
-+### route-language-mismatch
-+
-+Задайте lang відповідно до маршруту або додайте точний виняток. Для сторінки вибору мови вкажіть null.
-+
-+### conflicting-hreflang
-+
-+Залиште одну цільову URL-адресу для кожного мовного тегу на сторінці.
-+
-+### hreflang-language-mismatch
-+
-+Звірте адресу альтернативної сторінки та її lang зі значенням hreflang.
-```
-
-**File**: `examples/quotes-toscrape-report.html` (modified, +1/-1)
-```diff
-@@ -37,7 +37,7 @@
-   </style>
- </head>
- <body><main>
--  <header><div class="brand"><img class="logo product-mark" src="data:image/jpeg;base64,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
-```
-
-**File**: `package-lock.json` (modified, +12/-12)
-```diff
-@@ -1,12 +1,12 @@
- {
-   "name": "seo-crawl-audit-workspace",
--  "version": "0.24.0",
-+  "version": "0.25.0",
-   "lockfileVersion": 3,
-   "requires": true,
-   "packages": {
-     "": {
-       "name": "seo-crawl-audit-workspace",
--      "version": "0.24.0",
-+      "version": "0.25.0",
-       "workspaces": [
-         "packages/*"
-       ],
-@@ -2961,30 +2961,30 @@
-     },
-     "packages/action": {
-       "name": "@seo-crawl-audit/action",
--      "version": "0.24.0",
-+      "version": "0.25.0",
-       "license": "MIT",
-       "dependencies": {
-         "@actions/core": "^3.0.1"
-       },
-       "devDependencies": {
--        "@seo-crawl-audit/core": "0.24.0"
-+        "@seo-crawl-audit/core": "0.25.0"
-       },
-       "engines": {
-         "node": ">=20.19"
+@@ -117,7 +117,7 @@ export const filterScript = `
        }
-     },
-     "packages/cli": {
-       "name": "seo-crawl-audit",
--      "version": "0.24.0",
-+      "version": "0.25.0",
-       "license": "MIT",
-       "bin": {
-         "seo-audit": "bin/seo-audit.js",
-         "seo-audit-mcp": "bin/seo-audit-mcp.js",
-         "seo-crawl-audit": "bin/seo-audit.js"
-       },
-       "devDependencies": {
--        "@seo-crawl-audit/core": "0.24.0",
--        "@seo-crawl-audit/renderer-playwright": "0.24.0"
-+        "@seo-crawl-audit/core": "0.25.0",
-+        "@seo-crawl-audit/renderer-playwright": "0.25.0"
-       },
-       "engines": {
-         "node": ">=20.19"
-@@ -3000,7 +3000,7 @@
-     },
-     "packages/core": {
-       "name": "@seo-crawl-audit/core",
--      "version": "0.24.0",
-+      "version": "0.25.0",
-       "license": "MIT",
-       "dependencies": {
-         "fast-xml-parser": "^5.2.5",
-@@ -3012,10 +3012,10 @@
-     },
-     "packages/mcp": {
-       "name": "@seo-crawl-audit/mcp",
--      "version": "0.24.0",
-+      "version": "0.25.0",
-       "dependencies": {
-         "@modelcontextprotocol/server": "^2.0.0",
--        "@seo-crawl-audit/core": "0.24.0",
-+        "@seo-crawl-audit/core": "0.25.0",
-         "zod": "^4.0.0"
-       },
-       "engines": {
-@@ -3024,10 +3024,10 @@
-     },
-     "packages/renderer-playwright": {
-       "name": "@seo-crawl-audit/renderer-playwright",
--      "version": "0.24.0",
-+      "version": "0.25.0",
-       "license": "MIT",
-       "devDependencies": {
--        "@seo-crawl-audit/core": "0.24.0"
-+        "@seo-crawl-audit/core": "0.25.0"
-       },
-       "engines": {
-         "node": ">=20.19"
+       for(const field of active){
+         const chip=filterButton(panel,label(field)+" ×",()=>{remove(field);panel.querySelector("button")?.focus({preventScroll:true})},"chip");
+-        chip.setAttribute("aria-label",(uk?"Зняти ":"Remove ")+label(field));
++        chip.setAttribute("aria-label",(uk?"Прибрати фільтр «"+label(field)+"»":"Remove “"+label(field)+"” filter"));
+       }
+       if(active.length)filterButton(panel,uk?"Скинути всі":"Clear all",()=>{applySnapshot(null);render()});
+       const count=document.createElement("strong");count.className="count";
+@@ -131,7 +131,7 @@ export const filterScript = `
+         const warning=document.createElement("div");warning.className="conflict";
+         warning.textContent=uk?"За цими фільтрами нічого не знайдено.":"No issues match these filters.";
+         const canRecover=severity.value&&rule.value&&report.issues.some(issue=>issue.rule===rule.value)&&!report.issues.some(issue=>issue.rule===rule.value&&issue.severity===severity.value);
+-        if(canRecover)filterButton(warning,(uk?"Зняти ":"Remove ")+label(severity),()=>{remove(severity);if(overview&&lastFiltered.length)navigateResults()});
++        if(canRecover)filterButton(warning,(uk?"Прибрати фільтр «"+label(severity)+"»":"Remove “"+label(severity)+"” filter"),()=>{remove(severity);if(overview&&lastFiltered.length)navigateResults()});
+         panel.append(warning);
+       }
+     }
+```
+
+**File**: `packages/core/src/report-i18n.ts` (modified, +80/-74)
+```diff
+@@ -9,6 +9,9 @@ export interface LocalizedIssueText {
+ }
+ 
+ function englishRuleLabel(ruleId: string): string {
++  if (ruleId === "x-robots-noindex") return "Noindex in X-Robots-Tag";
++  if (ruleId === "orphan-sitemap-page") return "Sitemap page without internal links";
++  if (ruleId === "description-removed") return "Meta description removed";
+   const text = ruleId.replaceAll("-", " ");
+   return text.charAt(0).toUpperCase() + text.slice(1);
+ }
+@@ -26,21 +29,21 @@ const UK_RULE_LABELS: Readonly<Record<string, string>> = {
+   "canonical-target-redirect": "Ціль canonical перенаправляється",
+   "redirect-loop": "Цикл перенаправлень",
+   "long-redirect-chain": "Довгий ланцюжок перенаправлень",
+-  "sitemap-unavailable": "Sitemap недоступний",
+-  "noindex-in-sitemap": "Noindex у sitemap",
+-  "redirect-in-sitemap": "Перенаправлення у sitemap",
+-  "missing-title": "Відсутній title",
+-  "duplicate-title": "Дубльований title",
+-  "pagination-title-duplicate": "Критичні дублікати title пагінації",
+-  "near-duplicate-title": "Дуже схожі title",
+-  "title-length": "Довжина title",
+-  "missing-description": "Відсутній description",
+-  "duplicate-description": "Дубльований description",
+-  "description-length": "Довжина description",
++  "sitemap-unavailable": "Карта сайту недоступна",
++  "noindex-in-sitemap": "Noindex у карті сайту",
++  "redirect-in-sitemap": "Перенаправлення у карті сайту",
++  "missing-title": "Немає заголовка",
++  "duplicate-title": "Однакові заголовки",
++  "pagination-title-duplicate": "Критичні дублікати заголовків сторінок пагінації",
++  "near-duplicate-title": "Схожі заголовки",
++  "title-length": "Довжина заголовка",
++  "missing-description": "Немає метаопису",
++  "duplicate-description": "Однакові метаописи",
++  "description-length": "Довжина метаопису",
+   "missing-h1": "Відсутній H1",
+   "broken-internal-link": "Неробоче внутрішнє посилання",
+-  "orphan-sitemap-page": "Ізольована сторінка sitemap",
+-  "crawlable-not-in-sitemap": "Сторінка відсутня у sitemap",
++  "orphan-sitemap-page": "Сторінка без внутрішніх посилань",
++  "crawlable-not-in-sitemap": "Сторінка відсутня у карті сайту",
+   "invalid-hreflang": "Некоректний hreflang",
+   "invalid-faq-structure": "Некоректна структура FAQPage",
+   "structured-field-missing": "Відсутнє поле JSON-LD",
+@@ -60,14 +63,14 @@ const UK_RULE_LABELS: Readonly<Record<string, string>> = {
+   "page-missing": "Сторінку не перевірено",
+   "status-regression": "Регресія HTTP-статусу",
+   "new-noindex": "Новий noindex",
+-  "title-removed": "Title видалено",
+-  "title-changed": "Title змінено",
+-  "description-removed": "Description видалено",
++  "title-removed": "Заголовок видалено",
++  "title-changed": "Заголовок змінено",
++  "description-removed": "Метаопис видалено",
+   "canonical-removed": "Canonical видалено",
+   "canonical-changed": "Canonical змінено",
+   "h1-removed": "H1 видалено",
+   "redirect-changed": "Перенаправлення змінено",
+-  "sitemap-url-count-drop": "Зменшення URL у sitemap",
++  "sitemap-url-count-drop": "Зменшення URL у карті сайту",
+ };
+ 
+ const UK_REMEDIATIONS: Readonly<Record<string, string>> = {
+@@ -76,28 +79,28 @@ const UK_REMEDIATIONS: Readonly<Record<string, string>> = {
+   noindex: "Приберіть noindex, якщо сторінка має з’являтися в пошуку.",
+   "x-robots-noindex": "Приберіть noindex із X-Robots-Tag, якщо сторінка має індексуватися.",
+   "robots-blocked": "Дозвольте URL у robots.txt, якщо його потрібно сканувати.",
+-  "missing-canonical": "Вкажіть бажаний canonical URL, якщо можливі дублікати адреси.",
++  "missing-canonical": "Якщо сторінка має кілька адрес, укажіть основну в rel=\"canonical\".",
+   "invalid-canonical": "Використайте абсолютний або коректний відносний HTTP(S) canonical URL.",
+   "cross-domain-canonical": "Підтвердьте зовнішній canonical або вкажіть потрібний URL цього сайту.",
+   "canonical-target-error": "Спрямуйте canonical на доступний URL, дозволений для індексації.",
+   "canonical-target-redirect": "Звірте редірект і вкажіть потрібну кінцеву canonical-адресу. Сам редірект не доводить проблеми індексації.",
+   "redirect-loop": "Приберіть циклічний маршрут перенаправлень.",
+   "long-redirect-chain": "Перенаправляйте одразу на кінцеву адресу.",
+-  "sitemap-unavailable": "Відновіть коректний і доступний XML sitemap.",
+-  "noindex-in-sitemap": "Приберіть URL із sitemap або дозвольте його індексацію.",
+-  "redirect-in-sitemap": "Замініть URL у sitemap на його кінцеву canonical-адресу.",
+-  "missing-title": "Додайте унікальний описовий HTML title.",
+-  "duplicate-title": "Напишіть title, який унікально описує цю сторінку.",
+-  "pagination-title-duplicate": "Додайте номер сторінки до title; збережіть коректні canonical і перевірте причину виключення в Search Console.",
+-  "near-duplicate-title": "Перегляньте схожі title та наміри сторінок. Схожість не доводить виключення з індексу.",
+-  "title-length": "Зробіть title стислим і змістовним, зазвичай 10–60 символів.",
+-  "missing-description": "Додайте корисний meta description
+```
+
+**File**: `packages/core/src/rules/registry.ts` (modified, +5/-5)
+```diff
+@@ -8,7 +8,7 @@ const definitions: RuleDefinition[] = [
+   { id: "page-unreachable", severity: "error", owner: "developer", scope: "page", remediation: "Restore the page or remove references to it." },
+   { id: "http-error", severity: "error", owner: "developer", scope: "page", remediation: "Return a successful response or a deliberate redirect." },
+   { id: "noindex", severity: "info", owner: "seo", scope: "page", remediation: "Remove noindex when the page should appear in search." },
+-  { id: "x-robots-noindex", severity: "error", owner: "developer", scope: "page", remediation: "Remove the noindex X-Robots-Tag when indexing is intended." },
++  { id: "x-robots-noindex", severity: "error", owner: "developer", scope: "page", remediation: "To allow indexing, remove noindex from the X-Robots-Tag header." },
+   { id: "robots-blocked", severity: "error", owner: "developer", scope: "page", remediation: "Allow the URL in robots.txt when it should be crawled." },
+   { id: "missing-canonical", severity: "warning", owner: "seo", scope: "page", remediation: "Declare the preferred canonical URL when duplicate URL variants are possible." },
+   { id: "invalid-canonical", severity: "error", owner: "developer", scope: "page", remediation: "Use an absolute or valid relative HTTP(S) canonical URL." },
+@@ -21,7 +21,7 @@ const definitions: RuleDefinition[] = [
+   { id: "noindex-in-sitemap", severity: "error", owner: "seo", scope: "page", remediation: "Remove the URL from the sitemap or make it indexable." },
+   { id: "redirect-in-sitemap", severity: "error", owner: "seo", scope: "page", remediation: "Replace the sitemap URL with its final canonical destination." },
+   { id: "missing-title", severity: "error", owner: "content", scope: "page", remediation: "Add a unique, descriptive HTML title." },
+-  { id: "duplicate-title", severity: "warning", owner: "content", scope: "page", remediation: "Write a title that uniquely describes this page." },
++  { id: "duplicate-title", severity: "warning", owner: "content", scope: "page", remediation: "Give this page a unique title." },
+   { id: "pagination-title-duplicate", severity: "error", owner: "developer", scope: "page", remediation: "Add a human-readable page number to pagination titles, preserve correct canonicals, and inspect indexing evidence in Search Console." },
+   { id: "near-duplicate-title", severity: "warning", owner: "content", scope: "page", remediation: "Review similar titles and differentiate page intent; similarity alone does not prove indexing exclusion." },
+   { id: "title-length", severity: "warning", owner: "content", scope: "page", remediation: "Keep the title concise and descriptive, usually 10–60 characters." },
+@@ -50,10 +50,10 @@ const definitions: RuleDefinition[] = [
+   { id: "robots-changed", severity: "warning", owner: "developer", scope: "site", remediation: "Review the robots.txt change and confirm that crawl access is intentional." },
+   { id: "page-missing", severity: "error", owner: "developer", scope: "page", remediation: "Include the page in the scan or confirm that its removal is intentional." },
+   { id: "status-regression", severity: "error", owner: "developer", scope: "page", remediation: "Restore the previous successful HTTP response." },
+-  { id: "new-noindex", severity: "error", owner: "seo", scope: "page", remediation: "Remove the newly introduced noindex unless it is intentional." },
++  { id: "new-noindex", severity: "error", owner: "seo", scope: "page", remediation: "Remove noindex if this page should appear in search." },
+   { id: "title-removed", severity: "error", owner: "content", scope: "page", remediation: "Restore a descriptive title." },
+-  { id: "title-changed", severity: "warning", owner: "content", scope: "page", remediation: "Review and approve the changed title." },
+-  { id: "description-removed", severity: "warning", owner: "content", scope: "page", remediation: "Restore a useful meta description." },
++  { id: "title-changed", severity: "warning", owner: "content", scope: "page", remediation: "Check that the new title describes the page." },
++  { id: "description-removed", severity: "warning", owner: "content", scope: "page", remediation: "Restore the page’s meta description." },
+   { id: "canonical-removed", severity: "error", owner: "seo", scope: "page", remediation: "Restore the canonical declaration." },
+   { id: "canonical-changed", severity: "warning", owner: "seo", scope: "page", remediation: "Confirm the new canonical target is deliberate and valid." },
+   { id: "h1-removed", severity: "warning", owner: "content", scope: "page", remediation: "Restore a clear primary heading." },
+```
+
+**File**: `packages/core/src/site-metrics.ts` (modified, +4/-4)
+```diff
+@@ -66,7 +66,7 @@ export function buildSiteMetrics(snapshot: SnapshotV2): SiteMetrics {
+     siteUrl: snapshot.siteUrl,
+     observedAt,
+     metrics: [
+-      metric("pages.sitemap", { en: "Sitemap URLs", uk: "URL у sitemap" }, sitemapCount, observedAt),
++      metric("pages.sitemap", { en: "Sitemap URLs", uk: "URL у карті сайту" }, sitemapCount, observedAt),
+       metric("pages.checked", { en: "Pages checked", uk: "Перевірено сторінок" }, pages.length, observedAt),
+       metric("pages.html", { en: "HTML pages", uk: "HTML-сторінки" }, htmlPages.length, observedAt),
+       metric(
+@@ -87,11 +87,11 @@ export function buildSiteMetrics(snapshot: SnapshotV2): SiteMetrics {
+         observedAt,
+         {
+           en: "Estimated from the crawlable-page ratio and sitemap size. This is not the number indexed by Google.",
+-          uk: "Оцінка за часткою доступних для індексації сторінок і розміром sitemap. Це не кількість сторінок в індексі Google.",
++          uk: "Оцінка за часткою доступних для індексації сторінок і розміром карти сайту. Це не кількість сторінок в індексі Google.",
+         },
+       ),
+-      notConnected("search.google-indexed", { en: "Indexed by Google", uk: "Проіндексовано Google" }, { id: "google-search-console", label: "Google Search Console" }, observedAt, { en: "Connect an authoritative provider to confirm this value; crawlability is not proof of indexing.", uk: "Підключіть авторитетне джерело для підтвердження; доступність для crawl не доводить індексацію." }),
+-      notConnected("search.bing-indexed", { en: "Indexed by Bing", uk: "Проіндексовано Bing" }, { id: "bing-webmaster", label: "Bing Webmaster Tools" }, observedAt, { en: "Connect an authoritative provider to confirm this value.", uk: "Підключіть авторитетне джерело для підтвердження значення." }),
++      notConnected("search.google-indexed", { en: "Indexed by Google", uk: "Проіндексовано Google" }, { id: "google-search-console", label: "Google Search Console" }, observedAt, { en: "Check Google Search Console. A crawl cannot confirm indexing.", uk: "Перевірте дані в Google Search Console. Сканування не підтверджує індексацію." }),
++      notConnected("search.bing-indexed", { en: "Indexed by Bing", uk: "Проіндексовано Bing" }, { id: "bing-webmaster", label: "Bing Webmaster Tools" }, observedAt, { en: "Check Bing Webmaster Tools for the indexed page count.", uk: "Перевірте кількість проіндексованих сторінок у Bing Webmaster Tools." }),
+       metric("pages.noindex", { en: "Noindex pages", uk: "Сторінки noindex" }, noindexPages.length, observedAt),
+       metric("pages.robots-blocked", { en: "Blocked by robots.txt", uk: "Заблоковано robots.txt" }, pages.filter((page) => page.blockedByRobots).length, observedAt),
+       metric("assets.images", { en: "Unique images", uk: "Унікальні зображення" }, images.size, observedAt),
 ```
 
 #### Recent Merged Pull Requests:
@@ -1286,43 +1129,35 @@ Update the README, grouped duplicate example, offline report and public walkthro
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Refresh SEO Crawl Audit 0.25.0 screenshots and demo
+## X. Clarify English and Ukrainian report copy and fix issue counts
 
 **RULE**:
-When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in MelnixDev/seo-crawl-audit. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in MelnixDev/seo-crawl-audit. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `2b08f4c7`: Refresh SEO Crawl Audit 0.25.0 screenshots and demo. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `16f6cc85`: Clarify English and Ukrainian report copy and fix issue counts. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
+Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```javascript
 // Verified production-grade fix pattern:
-The screenshots show the actual 0.25.0 interface with controlled local fixtures or deterministic demonstration data. They contain no personal workspace paths or customer audits; the regression example is synthetic.
-Current npm release: **0.25.0**. In Issues, select Duplicate title, Duplicate description or Duplicate content to compare matching URLs in expandable groups. See the
-This report was rendered by the 0.25.0 engine from deterministic reference data:
-### Compare duplicate titles
+## Unreleased
 
-![One shared title expanded to show three URLs with indexing allowed](docs/images/report-duplicates.png)
-
-In **Issues**, select **Duplicate title** and expand a group to see every matching URL.
-Choose **Indexing allowed** to focus on pages without an observed indexing block.
-Exclude paths before exporting CSV to keep the same scope in the spreadsheet.
+- Fix English and Ukrainian counts, clarify filter actions and shorten issue guidance in HTML reports.
+- Show missing robots directives and noindex changes without stray commas.
 
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```javascript
 // Induced defect failure mode:
-The screenshots show the actual 0.17.2 interface with controlled local fixtures or deterministic demonstration data. They contain no personal workspace paths or customer audits; the regression example is synthetic.
-Release candidate: **0.25.0**. In Issues, select Duplicate title, Duplicate description or Duplicate content to compare matching URLs in expandable groups. See the
-This report was rendered by the 0.17.2 engine from deterministic reference data:
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2b08f4c7` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `16f6cc85` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

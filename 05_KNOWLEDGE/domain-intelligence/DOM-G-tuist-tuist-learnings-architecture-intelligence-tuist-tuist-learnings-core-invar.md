@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-22T21:55:36.164Z",
+  "timestamp": "2026-12-25T07:14:22.594Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-tuist-tuist-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [tuist-tuist-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-22T21:55:36.164Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-25T07:14:22.594Z`  
 > **Learning ID**: `LEARN-EVO-tuist-tuist-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), F (Design Intelligence)
-- **Confidence Rating**: 74%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 59%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from tuist-tuist-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/tuist-tuist-learnings.md`  
 > **Source**: github ([https://github.com/tuist/tuist](https://github.com/tuist/tuist))  
-> **Source Version**: `4c85f238`  
+> **Source Version**: `742fd81c`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-22T21:55:24.993Z  
+> **Timestamp**: 2026-12-25T07:14:05.932Z  
 > **Learning ID**: `learn-github-tuist-tuist`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tuist-tuist-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tuist/tuist](https://github.com/tuist/tuist))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-22T21:55:24.986Z  
+> **Harvest Timestamp**: 2026-12-25T07:14:05.776Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Tuist builds infrastructure for faster, more reliable build and test workflows across developers, CI, and coding agents. Shared cache, tests, and insights that sit alongside your existing CI.
 - **Primary Language / Ecosystem**: Elixir
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 5886 stars
+- **Stars / Engagement**: 5890 stars
 
 ---
 
@@ -635,11 +635,11 @@ struct AppPreviewsEmptyStateView: View {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #15907** (2026-12-22): **fix(cli): deepen a pull request merge commit no remote ref reaches (4.221.x backport)**
-  *Symptoms*: Backport of 1570c18d5c63728e001b21846838dd2fe97bcdc1 from `main` to the 4.221.x line. The cherry-pick applied cleanly.  ## What and why  On a shallow checkout, finding the merge base, connecting the run's commits, and deepening for coverage-based test selection all use `git fetch --deepen` through the base branch. `--deepen` only deepens the shallow boundaries the remote's refs reach. A pull request's merge commit stops being reachable as soon as the provider recomputes the merge ref: after another push to the branch, to the base, or to a stacked pull request below it. The checked-out commit then stayed at the boundary, deepening ran until the budget, and the run reported `shallow clone: the merge base with main was not found within 60s`. That falls back from selection. It's common with stacked pull requests, where every update to a lower pull request recomputes the merge refs above it.  ## Fix  After a `--deepen` step, any head still listed in `.git/shallow` is fetched by SHA with an absolute `--depth` (`fetchStuckHeads`). This applies after the merge base's deepen, `connectedGitHistory`'s deepen, and `deepenShallowClone`'s deepen. An absolute depth cuts every history that passes the boundary it sets, including other refs' history (verified locally), so it starts past `rev-list --count --all`.  - Runs whose head the remote's refs still reach run exactly the same commands as before. - A remote that refuses the commit (protocol v0 without `uploadpack.allowAnySHA1InWant`) fails
+- **Issue #15919** (2026-12-24): **tuist cargo: unchanged crates are rebuilt on every run after restoring a fresh target directory**
+  *Symptoms*: ### What happened?  After `tuist cargo` fills a new `target` directory from its cache, Cargo treats some crates as stale on every later run, although nothing changed. Each "rebuild" is a cache hit, so it repeats.  **Expected:** later builds report everything as `Fresh`, as plain `cargo` does with the same project.  **Likely cause:** `CargoCompilationCache.install` copies the cached blob into `target` and keeps the blob's old modification time, while restored build-script outputs and dependency units get newer ones. Cargo then sees a dependency that is newer than the crate using it, and the next cache hit restores the same old time. The loop ends once the blob is over an hour old, because `CargoBlobStore.markUsed` then renews its time. Setting the current time on the restored outputs would probably fix it.  The relevant macOS code is the same in 4.220.3 and on `main` (checked on 25 December 2026).  **Impact:** test binaries are relinked right before `tuist cargo test` runs them. In our project, macOS then often killed some of the tests with signal 9 (`load code signature error 4` in the kernel log). That happened in 12 of 15 runs where the test binary was relinked, and in 0 of 12 where it was not. The script below shows only the rebuilds, not the killed tests.  ### How do we reproduce it?  This script creates a small sample project in a temporary directory, with its own empty cache. The last two builds should compile nothing, but both rebuild `serde_core`, `serde_json`, `liba`
 
-- **Issue #15905** (2026-12-22): **feat(cli): record per-test coverage evidence on tvOS, watchOS and visionOS simulators (4.221.x backport)**
-  *Symptoms*: Backports 8257a73bbb57df93e4dfb90c35a4e81cfd6de134 to the 4.221 line. It cherry-picked without conflicts and the diff is the same as on `main`.  ## What changes  The CLI now records which files each test executed on the tvOS, watchOS and visionOS simulators, so coverage-based test selection can skip unaffected tests there. macOS and the iOS simulator behave as before. Physical devices still record nothing, because their test processes can't write to the Mac.  ## Why  The CLI only told test processes where to write coverage evidence on macOS and the iOS simulator. On the other simulators a full run recorded none, so every later run executed every test. They were left out because nothing had verified them, not because of a known limit: simulator processes run on the Mac and write to its file system.  TestCoverageAttribution 0.6.0 works on these simulators unchanged, so no library release is needed. The alternative was to wait for the 4.222 line, which would delay this for projects on 4.221.  ## Impact  Projects that upload coverage and link TestCoverageAttribution start recording evidence on these simulators after they update the CLI. The first full run after that becomes the baseline later runs select from. No server change is needed.  ## Lint fix  The second commit makes the Lint job pass on this line. CI lints pull requests only, so violations pushed straight to `main` went unnoticed and reached this branch. No runtime code changes:  - Seven SwiftLint errors get the inline e
+- **Issue #15915** (2026-12-23): **fix(cli): keep secrets out of session archives and run reports (4.221.x backport)**
+  *Symptoms*: Backport to `releases/4.221.x` of four commits from main, cherry-picked with `-x`. All applied cleanly and keep their patch IDs:  - a78bba2fe2: hide secrets on the command line a run reports - 7d3c405425: hide secrets that tools print before a run's error is reported - 092ac80599: keep secret values out of the session archive - 8429ed8afb: hide the input of a failed server request before other secrets  A fifth commit, d69649d, exists only on this branch. `TuistKitTests` now imports `TuistThreadSafe`, and the implicit dependency check fails unless the target declares it. Main already declares it since e486ee1811.  ## Why Tracked commands on macOS upload their `logs.txt` and `network.har`, and people who can only read the project's runs could download them. The files held tokens from `project tokens create` and `account tokens create`, runner secrets, the environment and output of sandbox commands, presigned URL signatures and Xcode build settings. A failed `tuist runner secret set` also put its secret in the run's error (TUIST-X7-01 and TUIST-X7-05). Without this backport, 4.221.0 would become the stable release with those leaks.  ## What users notice - Secret values are replaced with `[REDACTED]`. Log lines stay, except that single lines over 50,000 characters in error logs are cut. - Both `tokens create` commands print the bare token to stdout. `--json` is unchanged. - With `--verbose`, build setting values are hidden in the terminal too. A script that reads them there would
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -656,464 +656,322 @@ struct AppPreviewsEmptyStateView: View {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4cbf8abd` (2026-12-22)
-**Commit Message**: fix(server): let the release index SyncWorker read observations from job meta
+### Incident Patch 1: `281e4d12` (2026-12-24)
+**Commit Message**: fix(condukt): wait for the monitor in the control bridge owner test
 
-The Swift registry enqueues one release index job per package it visits,
-carrying every version and commit SHA of the package in args. oban_jobs
-has a GIN index on args that keeps an entry for every value it has ever
-held.
+The test monitored the bridge and then killed its owner. The bridge learns of
+the death from the owner, not from the test, and Erlang does not order signals
+from different senders. The bridge could exit before the test's monitor reached
+it, and the test then got :noproc instead of :normal. This failed Condukt run
+51601870586 on main.
 
-The worker now reads the observation from meta, which has no index, and
-falls back to args for jobs already queued. The registry still enqueues
-it in args: the registry sync pods enqueue these jobs and the web pods
-run them, so during a rolling deploy an older worker could receive a job
-it can't read, fail all three attempts and drop the observation. The
-enqueuing side moves to meta in a later change, once every web pod runs
-this one.
+The unmodified sequence got :noproc in 7 of 20,000 runs on an overloaded
+machine, with the bridge alive each time it was monitored. A :sys.get_state
+round trip before killing the owner makes the bridge process the monitor first,
+and the same loop then never failed. ControlBridge itself is unchanged.
 
-Amp-Thread-ID: https://ampcode.com/threads/T-01a29efa-f25e-73a1-8887-b0bfd3ddb08a
-Co-authored-by: Eduardo Nunes <[REDACTED_EMAIL]>
+Amp-Thread-ID: https://ampcode.com/threads/T-01a2a296-d6c8-738e-98de-a874e63516ed
+Co-authored-by: Pedro Piñera Buendía <[REDACTED_EMAIL]>
 
-**File**: `server/lib/tuist/release_index/sync_worker.ex` (modified, +8/-2)
+**File**: `condukt/test/condukt/sandbox/network_policy/k8s/control_bridge_test.exs` (modified, +4/-0)
 ```diff
-@@ -10,8 +10,14 @@ defmodule Tuist.ReleaseIndex.SyncWorker do
-   alias Tuist.ReleaseIndex.HTTP
+@@ -373,6 +373,10 @@ defmodule Condukt.Sandbox.NetworkPolicy.K8s.ControlBridgeTest do
+         )
  
-   @impl Oban.Worker
--  def perform(%Oban.Job{args: %{"provider" => "swiftpm", "name" => name, "versions" => versions, "at" => at} = args}) do
--    ReleaseIndex.observe_swift(name, versions, at, Map.get(args, "pins", []))
-+  def perform(%Oban.Job{args: %{"provider" => "swiftpm", "name" => name} = args, meta: meta}) do
-+    # The observation travels in the job's `meta`, which has no index, rather
-+    # than its `args`, whose GIN index keeps an entry for every value it has
-+    # ever held. Jobs enqueued before that carry it in `args`.
-+    observation = if is_map_key(meta, "versions"), do: meta, else: args
-+    %{"versions" => versions, "at" => at} = observation
+       ref = Process.monitor(pid)
++      # Signals from different senders are unordered: without this round trip
++      # the bridge can see its owner's death and exit before our monitor
++      # reaches it, which reports `:noproc` instead of the exit reason.
++      _ = :sys.get_state(pid)
+       Process.exit(owner, :kill)
+ 
+       assert_receive {:DOWN, ^ref, :process, ^pid, :normal}, 1_000
+```
+
+---
+
+### Incident Patch 2: `a1731643` (2026-12-24)
+**Commit Message**: fix(atlas): keep contact names and titles that are already filled in
+
+The email and meeting agents replaced a contact's name and job title on every update, so a retried old email could put back a former role or shorten a full name. It happened briefly to one name and one title in the first retry batch.
+
+An agent now sets a name or title only on a new contact or where the field is blank. When an email or meeting shows a different role, the agent is asked to write it in the notes with the date. People and the update_contact tool still edit both fields freely.
+
+The catch is that agents no longer correct a wrong name or pick up a job change, so a person has to update those.
+
+Approved by Pedro (TUIST-X9-03).
+
+Co-authored-by: Pedro Piñera Buendía <[REDACTED_EMAIL]>
+Amp-Thread-ID: https://ampcode.com/threads/T-01a2a424-ceb4-74d6-8b75-e0ab2ce8ee44
+
+**File**: `atlas/lib/atlas/accounts/agents/email_event_agent.ex` (modified, +5/-1)
+```diff
+@@ -151,7 +151,11 @@ defmodule Atlas.Accounts.Agents.EmailEventAgent do
+           account_id: %{type: "string", description: "account.id from find_account"},
+           email: %{type: "string"},
+           full_name: %{type: "string", description: "Person's name; use the email local part if no name is available"},
+-          title: %{type: "string", description: "Job title or role if apparent from the email"},
++          title: %{
++            type: "string",
++            description:
++              "Job title or role if apparent from the email. A contact that has a title keeps it; if the email shows a different role, write it in notes with the email's date, without calling it new."
++          },
+           notes: %{
+             type: "string",
+             description: """
+```
+
+**File**: `atlas/lib/atlas/accounts/agents/granola_meeting_agent.ex` (modified, +5/-1)
+```diff
+@@ -288,7 +288,11 @@ defmodule Atlas.Accounts.Agents.GranolaMeetingAgent do
+           account_id: %{type: "string", description: "account.id from find_account"},
+           email: %{type: "string"},
+           full_name: %{type: "string", description: "Person's name; use the email local part if no name is available"},
+-          title: %{type: "string", description: "Job title or role if apparent from the meeting"},
++          title: %{
++            type: "string",
++            description:
++              "Job title or role if apparent from the meeting. A contact that has a title keeps it; if the meeting shows a different role, write it in notes with the meeting's date, without calling it new."
++          },
+           notes: %{
+             type: "string",
+             description: """
+```
+
+**File**: `atlas/lib/atlas/accounts/event_routing.ex` (modified, +10/-3)
+```diff
+@@ -100,9 +100,10 @@ defmodule Atlas.Accounts.EventRouting do
+   `"title"` (optional), `"notes"` (optional). Returns `{:ok, contact}`,
+   `{:ok, :skipped}`, or `{:error, changeset}`.
+ 
+-  `"notes"` is text to add. An existing contact keeps its notes word for word and
+-  gets the new text after them, so the agents that call this can never rewrite,
+-  shorten or remove notes. Edits go through `Accounts.update_contact/2`.
++  An existing contact keeps its name and title, and gets one only where it has
++  none: an old email or meeting can name a former role. `"notes"` is text to add
++  after its current notes, which stay word for word. So the agents that call this
++  can never replace what is there. Edits go through `Accounts.update_contact/2`.
+   """
+   def upsert_contact(account_id, params) do
+     email = normalize_email(params["email"])
+@@ -142,13 +143,19 @@ defmodule Atlas.Accounts.EventRouting do
+     Repo.transaction(fn ->
+       contact = Repo.one!(from c in Contact, where: c.id == ^contact.id, lock: "FOR UPDATE")
+ 
++      attrs = attrs |> drop_filled("full_name", contact.full_name) |> drop_filled("title", contact.title)
 +
-+    ReleaseIndex.observe_swift(name, versions, at, Map.get(observation, "pins", []))
+       case Accounts.update_contact(contact, append_notes(attrs, contact.notes)) do
+         {:ok, contact} -> contact
+         {:error, changeset} -> Repo.rollback(changeset)
+       end
+     end)
    end
  
-   def perform(%Oban.Job{args: %{"provider" => provider}}) do
++  defp drop_filled(attrs, key, current) do
++    if String.trim(current || "") == "", do: attrs, else: Map.delete(attrs, key)
++  end
++
+   defp append_notes(%{"notes" => notes} = attrs, current) when is_binary(notes) do
+     # Models sometimes hand the existing notes back with their addition.
+     case paragraphs(notes) -- paragraphs(current || "") do
 ```
 
-**File**: `server/test/tuist/release_index_test.exs` (modified, +13/-5)
+**File**: `atlas/lib/atlas/inbox.ex` (modified, +2/-1)
 ```diff
-@@ -220,13 +220,21 @@ defmodule Tuist.ReleaseIndexTest do
-     reject(&Req.get/2)
-     now = System.system_time(:second)
+@@ -986,7 +986,8 @@ defmodule Atlas.Inbox do
  
--    for {at, versions} <- [{now - 60, ["1.0.0"]}, {now, ["1.0.0", "2.0.0"]}, {now - 30, []}] do
--      assert :ok =
--               SyncWorker.perform(%Oban.Job{
--                 args: %{"provider" => "swiftpm", "name" => "Apple/Example", "versions" => versions, "at" => at}
--               })
-+    # Jobs enqueued before the observation moved to `meta` carry it in `args`.
-+    for {field, at, versions} <- [
-+          {:args, now - 60, ["1.0.0"]},
-+          {:meta, now, ["1.0.0", "2.0.0"]},
-+          {:args, now - 30, []}
-+        ] do
-+      job = %Oban.Job{args: %{"provider" => "swiftpm", "name" => "Apple/Example"}}
-+      observation = %{"versions" => versions, "pins" => Enum.map(versions, &[&1, "sha-#{&1}"]), "at" => at}
-+
-+      assert :ok = SyncWorker.perform(Map.update!(job, field, &Map.merge(&1, observation)))
+   Skips internal addresses (atlas.tuist.dev and the configured allowed domain).
+   `params` keys: `"email"`, `"full_name"`, `"title"` (optional), `"notes"` (optional).
+-  Notes are only ever added to; see `Atlas.Accounts.EventRouting.upsert_contact/2`.
++  Never replaces what an existing contact has; see
++  `Atlas.Accounts.EventRouting.upsert_contact/2`.
+   """
+   def upsert_contact(account_id, params) do
+     EventRouting.upsert_contact(account_id, params)
+```
+
+**File**: `atlas/test/atlas/accounts/agents/email_event_agent_test.exs` (modified, +30/-0)
+```diff
+@@ -2,6 +2,7 @@ defmodule Atlas.Accounts.Agents.EmailEventAgentTest do
+   use Atlas.DataCase, async: true
+   use Mimic
+ 
++  alias Atlas.Accounts
+   alias Atlas.Accounts.Account
+   alias Atlas.Accounts.Agents.EmailEventAgent
+   alias Atlas.Agents.Sessions
+@@ -154,6 +155,35 @@ defmodule Atlas.Accounts.Agents.EmailEventAgentTest do
+       assert notes == signed <> "\n\n" <> long <> "\n\nIn Berlin."
      end
  
-+    pin = ReleaseIndex.swift_pin("example", "2.0.0", "sha-2.0.0")
-+    assert {:ok, %{"2.0.0" => ^now}} = ReleaseIndex.lookup("swiftpm", pin, DateTime.from_unix!(now))
++    test "upsert_contact keeps a name and title that are filled in, and people can still change them", %{
++      account: account,
++      tools: tools
++    } do
++      {:ok, contact} =
++        Accounts.create_contact(account, %{
++          "email" => "maya@acme.example",
++          "full_name" => "Maya Chen",
++          "title" => "CTO"
++        })
 +
-     source = :crypto.hash(:sha256, "swift.source.v1\nremoteSourceControl:https://github.com/Apple/Example.git")
-     swift = %Dependency{namespace: "swift", name: "example", version: "1.0.0", source_id: source}
-     assert {:ok, {nil, "unknown"}} = lookup(%{swift | source_id: <<0::256>>}, DateTime.utc_now())
++      # An old email shows a former role and no full name.
++      old = %{
++        "account_id" => account.id,
++        "email" => "maya@acme.example",
++        "full_name" => "maya",
++        "title" => "Engineer",
++        "notes" => "Sep 7: asked for a quote."
++      }
++
++      assert {:ok, _} = tools["upsert_contact"].call.(old, %{assigns: %{found_account_id: account.id}})
++
++      assert %{full_name: "Maya Chen", title: "CTO", notes: "Sep 7: asked for a quote."} =
++               contact = Repo.reload!(contact)
++
++      assert {:ok, %{full_name: "Maya Lee", title: "Advisor"}} =
++               Accounts.update_contact(contact, %{"full_name" => "Maya Lee", "title" => "Advisor"})
++    end
++
+     test "store_email_event refuses an account find_account did not match", %{account: account, tools: tools} do
+       params = %{"account_id" => account.id, "title" => "Forged", "summary" => "Forged."}
+ 
+```
+
+**File**: `atlas/test/atlas/inbox_test.exs` (modified, +4/-4)
+```diff
+@@ -363,9 +363,9 @@ defmodule Atlas.InboxTest do
+       assert contact.account_id == account.id
+     end
+ 
+-    test "updates an existing contact" do
++    test "fills in a blank title and notes of an existing contact" do
+       account = insert_account!(%{primary_domain: "acme.example"})
+-      insert_contact!(account, %{email: "maya@acme.example", full_name: "Maya"})
++      insert_contact!(account, %{email: "maya@acme.example", full_name: "Maya Chen"})
+ 
+       assert {:ok, updated} =
+                Inbox.upsert_contact(account.id, %{
+@@ -1279,7 +1279,7 @@ defmodule Atlas.InboxTest do
+         assert event.account_id == account.id
+         assert contact_emails(account) == Enum.sort([ctx.outsider, "buyer@#{domain}"])
+         # The agent keeps updating people the account already has.
+-        assert Enum.all?(Inbox.list_account_contacts(account.id), &(&1.full_name == "Someone"))
++        assert Enum.all?(Inbox.list_account_contacts(account.id), &(&1.notes == "Seen."))
+       end
+     end
+ 
+@@ -1504,7 +1504,7 @@ defmodule Atlas.InboxTest do
+ 
+         {:ok, %{account: %{id: id}}, assigns} ->
+           for email <- emails do
+-            params = %{"account_id" => id, "email" => email, "full_name" => "Someone"}
++            params = %{"account_id" => id, "email" => email, "full_name" => "Someone", "notes" => "Seen."}
+             assert elem(tools["upsert_contact"].(params, %{assigns: assigns}), 0) == :ok
+           end
+ 
 ```
 
 ---
 
-### Incident Patch 2: `e6e86be3` (2026-12-22)
-**Commit Message**: fix(cas-plugin): open each store with the building Xcode's cache library
+### Incident Patch 3: `1270882f` (2026-12-24)
+**Commit Message**: fix(cli): refresh restored Cargo outputs so unchanged crates stay fresh
 
-The cache proxy loaded the CAS library of the Xcode that was selected when
-`tuist setup cache` ran and used it for every store. Compilers load the
-library of the Xcode that builds. Xcode 26 and Xcode 27 keep a store in
-different files, so when setup ran under one and the build under the other,
-the proxy could not read what the compiler wrote and the compiler could not
-see what the proxy fetched. Every upload failed with "local load" and every
-remote lookup missed.
+Cargo compares output timestamps with dependency timestamps. Refresh staged copies instead of inheriting the cache retention time, and check two unchanged builds after a warm restore.
 
-The plugin now records the library it opened a store with in a
-`tuist-upstream` symlink inside the store. The proxy opens the store with
-that library, reopens it when a build records another one, and falls back to
-its own Xcode's library when nothing is recorded or the recorded one is gone.
-Both libraries can be loaded in one process, so the proxy does not restart.
-An older plugin records nothing and keeps the previous behavior.
+Refs #15919
 
-A symlink was chosen over a new protocol field because it needs no protocol
-change and survives proxy restarts and spool sweeps.
+Amp-Thread-ID: https://ampcode.com/threads/T-01a2a93f-4345-7500-aa8d-3c6d2953d56c
 
-Building with Xcode 27.0 against a proxy on Xcode 26.6's library, the second
-clean build wen
-
-**File**: `cas-plugin/AGENTS.md` (modified, +1/-1)
+**File**: `cli/Sources/TuistCargoCommand/CargoCompilationCache.swift` (modified, +10/-0)
 ```diff
-@@ -124,7 +124,7 @@ The upload policy, trunk and CI branch the proxy applies come from `<registry>.s
+@@ -1,5 +1,12 @@
+ import Foundation
+ import TuistREAPI
++#if canImport(Darwin)
++    import Darwin
++#elseif canImport(Glibc)
++    import Glibc
++#elseif canImport(Musl)
++    import Musl
++#endif
  
- The path registry (`cas_path\tinstance` lines) and `<registry>.used` (each path's last use, in Unix seconds) have one writer, the proxy, which rewrites both from memory by renaming a staged copy over them; setup only ever writes `.sources`. Any request that routes to an instance (resolve, publish, demand fetch, including the Clang lane's undeclared ones) records its path's use in memory, and the file is written only once that use is `PATH_USE_RECORD_INTERVAL` (1h) past the recorded one, so a build never waits on it. `forget_unused_paths` runs at startup, before `prefetch_known_snapshots` opens and warms each instance's most recently used store, and on each maintenance tick. A forgotten store the proxy holds open has its handle released. It forgets a path whose directory is `NotFound`, or that no build has used for `REGISTRY_FORGET_AFTER` (3 days, which a weekend without builds stays inside) and whose spool is empty, because the sweep and an undeclared drain reach spooled records only through the path's routing; a path with no recorded use starts its clock instead. Paths are observed, stat'ed off the locks, then removed only if their use `revision` has not moved, which a timestamp cannot show for a store deleted and used again within one second. A path is always forgotten with all of its instances, so a store in use keeps the limit of every project that shares it. A forgotten path is one the proxy has never seen: the next build that declares its instance registers it again, and an undeclared request before that is an unprimed miss. Never prune `.sources` alongside it. A build can re-register a path but cannot restore a project's policy, and an absent entry reads as uploading, unscoped and unbounded, so a developer machine that ran setup once would start uploading after a few days away from the project.
- 
--- `TUIST_CAS_UPSTREAM_PLUGIN` - path to the wrapped plugin (default: `$DEVELOPER_DIR/usr/lib/libToolchainCASPlugin.dylib`).
-+- `TUIST_CAS_UPSTREAM_PLUGIN` - path to the wrapped plugin (default: `$DEVELOPER_DIR/usr/lib/libToolchainCASPlugin.dylib`). For the proxy this is only the default: it opens each store with the library the last build in it recorded in the `tuist-upstream` symlink (`upstream::record_library`), because `tuist setup cache` can run before the build's Xcode is selected, and Xcode 26's and 27's libraries cannot read each other's files in a store. A changed link is a changed `CasGeneration`, so it reopens the store like a wipe. Handles and object ids belong to the library that made them: take both from one `OpenStore`. Two Xcodes building in one store at the same time make the proxy reopen it back and forth, and records one leaves spooled cannot be read while the other's library is in use.
- - `TUIST_CAS_PROXY_SOCKET` - unix socket of the per-machine proxy; unset falls back to the well-known socket under `$HOME`, or the passwd home when `HOME` is unset or empty. With neither there is no socket: the plugin stays local-only and a bare proxy exits 2. Never fall back to a shared directory such as `/tmp`, where another local user could bind the name first (`without_home_the_proxy_socket_stays_in_the_users_own_home`).
- - `TUIST_CAS_ACCOUNT`, `TUIST_CAS_PROJECT` - the `account/project` this build's cache belongs to, used to declare the instance to the proxy. The CLI sets them, and `TUIST_CAS_UPLOAD=false` for a read-only project, on every xcodebuild it launches, unless the caller already set them. Lower precedence than the `tuist-instance` plugin option (see below); when neither is present the plugin inherits another handle's instance for the same store, then the proxy falls back to its `cas_path -> instance` registry.
- - `TUIST_CAS_REMOTE_GRPC_URL`, `TUIST_CAS_TOKEN` - REAPI endpoint + bearer. Read by the proxy (explicit endpoint/bearer defaults; CLI-backed tokens are scoped per project); the plugin ignores them. The endpoint may be empty while the account has none serving yet.
-```
-
-**File**: `cas-plugin/src/lib.rs` (modified, +3/-0)
-```diff
-@@ -781,6 +781,9 @@ pub unsafe extern "C" fn llcas_cas_create(
-         .as_ref()
-         .and_then(|p| p.to_str().ok())
-         .map(std::path::PathBuf::from);
-+    if let Some(dir) = &cas_dir {
-+        upstream::record_library(dir, &up.path);
-+    }
-     let store_key = cas_dir
-         .as_deref()
-         .map(|dir| std::fs::canonicalize(dir).unwrap_or_else(|_| dir.to_path_buf()));
-```
-
-**File**: `cas-plugin/src/proxy.rs` (modified, +181/-57)
-```diff
-@@ -1186,6 +1186,10 @@ struct CasGeneration {
-     // Birth time in nanos since the Unix epoch; 0 when the platform can't report
-     // it. Guards the (very unlikely) inode reuse when a directory is recreated.
-     birth_nanos: u128,
-+    // Hash of the library the last build recorded for the store (see
-+    // `upstream::record_library`). Another Xcode's keeps its own files in the
-+    // same directory, so to the proxy a new library is a new store.
-+    library: u64,
- }
- 
- /// The CAS directory's current generation, or `None` if it does not exist
-@@ -1198,17 +1202,20 @@ fn cas_generation(cas_path: &str) -> Option<CasGeneration> {
-         .and_then(|t| t.duration_since(UNIX_EPOCH).ok())
-         .map(|d| d.as_nanos())
-         .unwrap_or(0);
-+    let mut library = std::hash::DefaultHasher::new();
-+    std::hash::Hash::hash(&crate::upstream::recorded_library(Path::new(cas_path)), &mut library);
-     Some(CasGeneration {
-         ino: meta.ino(),
-         birth_nanos,
-+        library: std::hash::Hasher::finish(&library),
-     })
- }
- 
- /// Whether the CAS directory changed identity between two observations, i.e. it
--/// was recreated (a wipe). A `None` current generation (the directory is gone)
--/// is not a change: a resolve can't run against a missing store anyway, and
--/// `reclaim_idle` drops such a path's marks; a `None` stored generation is the
--/// first observation. Pure so the wipe policy is unit-testable.
-+/// was recreated (a wipe) or another Xcode started building in it. A `None`
-+/// current generation (the directory is gone) is not a change: a resolve can't
-+/// run against a missing store anyway, and `reclaim_idle` drops such a path's
-+/// marks; a `None` stored generation is the first observation. Pure so the wipe policy is unit-testable.
- fn generation_changed(stored: Option<CasGeneration>, current: Option<CasGeneration>) -> bool {
-     matches!((stored, current), (Some(prev), Some(now)) if prev != now)
- }
-@@ -1285,10 +1292,39 @@ fn store_verdict(
- /// Opens a handle on the store at a path. `open_cas` outside tests.
- type OpenCas = Box<dyn Fn(&'static Upstream, &str) -> Result<llcas_cas_t, String> + Send + Sync>;
- 
-+/// A handle and the library that opened it. Handles and ids mean nothing to
-+/// another Xcode's library, so the two are only ever taken together.
-+#[derive(Clone, Copy)]
-+struct OpenStore {
-+    up: &'static Upstream,
-+    cas: llcas_cas_t,
-+}
-+
-+impl OpenStore {
-+    unsafe fn dispose(self) {
-+        (self.up.llcas_cas_dispose)(self.cas)
-+    }
-+}
-+
-+/// The library to open the store at `cas_path` with: the one the last build in
-+/// it recorded, else `default`, the one of the Xcode the proxy started with.
-+/// They differ when `tuist setup cache` ran before the build's Xcode was
-+/// selected. A library that is gone (an uninstalled Xcode) falls back too.
-+fn store_library(cas_path: &str, default: &str) -> Result<&'static Upstream, String> {
-+    if let Some(recorded) = crate::upstream::recorded_library(Path::new(cas_path)) {
-+        match Upstream::shared(&recorded.to_string_lossy()) {
-+            Ok(up) => return Ok(up),
-+            Err(message) => crate::log_line(&format!("{message}; opening {cas_path} with {default}")),
-+        }
-+    }
-+    Upstream::shared(default)
-+}
-+
- /// Per-local-CAS-path state. Leaked for 'static lifetime: the proxy runs
- /// until killed.
- pub struct PathState {
--    up: &'static Upstream,
-+    // Opens the store when no build recorded a library (see `store_library`).
-+    default_library: String,
-     open: OpenCas,
-     // The handle addressing the store at `cas_path`. Behind a lock because it
-     // is REBOUND when the directory is wiped and recreated: an llcas handle
-@@ -1306,7 +1342,7 @@ pub struct PathState {
-     // `None` as "this store can answer nothing" -- a miss on the read paths, an
-     // error on the write ones -- which is exactly what a store we can no longer
-     // open is.
--    cas: RwLock<Option<llcas_cas_t>>,
-+    cas: RwLock<Option<OpenStore>>,
-     // The on-disk CAS directory this state wraps, kept so a resolve can restat
-     // it for wipe detection (see `binding`).
-     cas_path: String,
-@@ -1690,9 +1726,9 @@ impl PathState {
-     /// handle the store reads as `Reopen::Released`, and its next use opens it
-     /// through `open`, which also serves every reopen.
-     fn new(
--        up: &'static Upstream,
-+        default_library: String,
-         open: OpenCas,
--        cas: Option<llcas_cas_t>,
-+        cas: Option<OpenStore>,
-         cas_path: &str,
-         last_used: u64,
-         stalls: &'static StoreStalls,
-@@ -1702,7 +1738,7 @@ impl PathState {
-             None => (None, Reopen::Released),
-         };
-         PathState {
--            up,
-+            default_library,
-             open,
-             cas: RwLock::new(cas),
-             cas_path: cas_path.to_string(),
-@@ -1750,9 +1786,9 @@ impl PathState {
- 
-     fn printed_node_id(&self, digest: &[u8]) -> Option<String> {
-         let cas_guard = self.
-```
-
-**File**: `cas-plugin/src/proxy_cold_replay_benchmark.rs` (modified, +10/-10)
-```diff
-@@ -337,11 +337,11 @@ mod cold_replay_benchmark {
-                     .unwrap());
+ protocol CargoCacheAction {
+     var cacheVersion: String { get }
+@@ -473,6 +480,9 @@ struct CargoCompilationCache { // swiftlint:disable:this type_body_length
+             if file.path.hasSuffix(".d") {
+                 guard let restored = invocation.restoredOutput(try Data(contentsOf: temporary)) else { return false }
+                 try restored.write(to: temporary)
++            } else {
++                // Cargo compares outputs with their dependencies. A copy preserves the blob's older retention time.
++                guard utimes(temporary.path, nil) == 0 else { return false }
              }
-             let guard = state.cas.read().unwrap();
--            let cas = guard.unwrap();
-+            let OpenStore { up, cas } = guard.unwrap();
-             unsafe {
-                 let mut id = llcas_objectid_t { opaque: 0 };
-                 let mut error = std::ptr::null_mut();
--                assert!(!(state.up.llcas_cas_get_objectid)(
-+                assert!(!(up.llcas_cas_get_objectid)(
-                     cas,
-                     llcas_digest_t {
-                         data: digest.as_ptr(),
-@@ -352,15 +352,15 @@ mod cold_replay_benchmark {
-                 ));
-                 let mut loaded = llcas_loaded_object_t { opaque: 0 };
-                 assert_eq!(
--                    (state.up.llcas_cas_load_object)(cas, id, &mut loaded, &mut error),
-+                    (up.llcas_cas_load_object)(cas, id, &mut loaded, &mut error),
-                     LLCAS_LOOKUP_RESULT_SUCCESS
-                 );
-                 assert!(error.is_null());
--                std::hint::black_box((state.up.llcas_loaded_object_get_data)(cas, loaded));
--                let refs = (state.up.llcas_loaded_object_get_refs)(cas, loaded);
--                for i in 0..(state.up.llcas_object_refs_get_count)(cas, refs) {
--                    let child = (state.up.llcas_object_refs_get_id)(cas, refs, i);
--                    let child = (state.up.llcas_objectid_get_digest)(cas, child);
-+                std::hint::black_box((up.llcas_loaded_object_get_data)(cas, loaded));
-+                let refs = (up.llcas_loaded_object_get_refs)(cas, loaded);
-+                for i in 0..(up.llcas_object_refs_get_count)(cas, refs) {
-+                    let child = (up.llcas_object_refs_get_id)(cas, refs, i);
-+                    let child = (up.llcas_objectid_get_digest)(cas, child);
-                     todo.push(std::slice::from_raw_parts(child.data, child.size).to_vec());
-                 }
-             }
-@@ -419,7 +419,7 @@ mod cold_replay_benchmark {
-         );
-         proxy.materializer.drain_stop_timeout(Duration::from_secs(5));
-         unsafe {
--            (state.up.llcas_cas_dispose)(state.cas.write().unwrap().take().unwrap());
-+            state.cas.write().unwrap().take().unwrap().dispose();
-         }
-         stop.send(()).unwrap();
-         serving.join().unwrap();
-@@ -534,7 +534,7 @@ mod cold_replay_benchmark {
-                 // Close handles and release per-sample caches before the next
-                 // fresh store; Proxy intentionally has process lifetime.
-                 unsafe {
--                    (state.up.llcas_cas_dispose)(state.cas.write().unwrap().take().unwrap());
-+                    state.cas.write().unwrap().take().unwrap().dispose();
-                 }
-                 state.pending_objects.lock().unwrap().clear();
-                 state.resolved.lock().unwrap().clear();
+             if file
+                 .isExecutable { try FileManager.default.setAttributes([.posixPermissions: 0o755], ofItemAtPath: temporary.path) }
 ```
 
-**File**: `cas-plugin/src/upstream.rs` (modified, +53/-1)
+**File**: `cli/Tests/Fixtures/CargoCache/recorded_e2e.sh` (modified, +10/-0)
 ```diff
-@@ -1,7 +1,11 @@
- //! Dynamically loaded function table for the wrapped upstream CAS plugin
- //! (Xcode's libToolchainCASPlugin).
+@@ -83,6 +83,16 @@ expect warm hit "$APP"
+ expect warm hit "$SCRIPT"
+ expect "warm: the build-script run must be restored, not rerun" "$cold" "$STAMP"
  
-+use std::collections::HashMap;
- use std::ffi::{c_char, c_void};
-+use std::path::{Path, PathBuf};
-+use std::sync::atomic::{AtomicU64, Ordering};
-+use std::sync::Mutex;
- 
- use crate::types::*;
- 
-@@ -15,6 +19,7 @@ macro_rules! upstream_table {
-         #[allow(dead_code)]
-         pub struct Upstream {
-             _lib: libloading::Library,
-+            pub path: String,
-             $( pub $name: unsafe extern "C" fn($($arg),*) -> $ret, )+
-             $( pub $opt_name: Option<unsafe extern "C" fn($($opt_arg),*) -> $opt_ret>, )+
-         }
-@@ -34,7 +39,7 @@ macro_rules! upstream_table {
-                         .map(|s| *s)
-                         .ok();
-                 )+
--                Ok(Self { _lib: lib, $( $name, )+ $( $opt_name, )+ })
-+                Ok(Self { _lib: lib, path: path.to_string(), $( $name, )+ $( $opt_name, )+ })
-             }
-         }
-     };
-@@ -80,7 +85,54 @@ upstream_table! {
++# Keep the restored target. If base inherits its blob's timestamp, Cargo sees a newer build-script run and
++# rebuilds base and app on every invocation, even though both compilations hit the cache (#15919).
++for scenario in unchanged-1 unchanged-2; do
++    (cd "$a" && "$BINARY" cargo build --offline --verbose) 2> "$ROOT/$scenario.log" || fail "$scenario: build failed"
++    expect "$scenario: no recompilations" "" "$(compiled "$scenario")"
++    for crate in macros base app; do
++        logged "$scenario" "Fresh $crate v" || fail "$scenario: Cargo did not report $crate as fresh"
++    done
++done
++
+ printf '9\n' > "$a/value.txt"
+ build_recorded "$a" macro-file
+ expect macro-file "109 miss $cold" "$VALUE $BASE $STAMP"
+```
+
+**File**: `cli/Tests/TuistCargoCommandTests/CargoCompilationCacheTests.swift` (modified, +23/-0)
+```diff
+@@ -201,6 +201,29 @@ struct CargoCompilationCacheTests {
+         #expect(used > old)
      }
- }
  
-+/// Symlink in a store's directory to the library the last build opened it with.
-+const LIBRARY_LINK: &str = "tuist-upstream";
-+
-+/// The library the last build in `store` recorded. A single `readlink`, because
-+/// the proxy asks on its request threads, where an `open` could block.
-+pub(crate) fn recorded_library(store: &Path) -> Option<PathBuf> {
-+    std::fs::read_link(store.join(LIBRARY_LINK)).ok()
-+}
-+
-+/// Records the library this process opened `store` with, for the proxy to open
-+/// it with too. Xcode versions keep their stores in files of their own (26's
-+/// library reads `v8.data`, 27's `data.v1`), so a proxy on another version's
-+/// library finds none of a build's outputs and the build none of the proxy's.
-+/// Best effort: without the link the proxy uses its own Xcode's library.
-+pub(crate) fn record_library(store: &Path, library: &str) {
-+    // `/Applications/Xcode.app` is often a link moved from version to version.
-+    let library = std::fs::canonicalize(library).unwrap_or_else(|_| library.into());
-+    if recorded_library(store).as_ref() == Some(&library) {
-+        return;
-+    }
-+    static STAGED: AtomicU64 = AtomicU64::new(0);
-+    let staged = store.join(format!(
-+        "{LIBRARY_LINK}.{}-{}",
-+        std::process::id(),
-+        STAGED.fetch_add(1, Ordering::Relaxed)
-+    ));
-+    let recorded = std::os::unix::fs::symlink(&library, &staged)
-+        .and_then(|()| std::fs::rename(&staged, store.join(LIBRARY_LINK)));
-+    if let Err(error) = recorded {
-+        let _ = std::fs::remove_file(&staged);
-+        crate::log_line(&format!("could not record the library of {}: {error}", store.display()));
-+    }
-+}
-+
- impl Upstream {
-+    /// The library at `path`, loaded once per process and never unloaded.
-+    pub(crate) fn shared(path: &str) -> Result<&'static Upstream, String> {
-+        static LOADED: Mutex<Option<HashMap<String, &'static Upstream>>> = Mutex::new(None);
-+        let mut loaded = LOADED.lock().unwrap_or_else(|poison| poison.into_inner());
-+        let loaded = loaded.get_or_insert_with(HashMap::new);
-+        if let Some(up) = loaded.get(path) {
-+            return Ok(up);
++    @Test(.inTemporaryDirectory) func restoredOutputsAreAtLeastAsNewAsTheirDependencies() async throws {
++        let fixture = try await fixture()
++        let cache = try fixture.cache()
++        try await cache.store(stdout: Data(), stderr: Data())
++        // A recent blob keeps its retention timestamp even when Cargo just rebuilt a dependency.
++        let recent = Date().addingTimeInterval(-600)
++        for file in fixture.invocation.files where !file.hasSuffix(".d") {
++            let digest = try REAPI.digest(Data(contentsOf: fixture.output.appendingPathComponent(file)))
++            let blob = fixture.root.appendingPathComponent("cache/blobs/" + digest.hash)
++            try FileManager.default.setAttributes([.modificationDate: recent], ofItemAtPath: blob.path)
 +        }
-+        let up: &'static Upstream = Box::leak(Box::new(unsafe { Upstream::load(path)? }));
-+        loaded.insert(path.to_string(), up);
-+        Ok(up)
++        try fixture.removeOutputs()
++        let dependency = fixture.root.appendingPathComponent("dependency.rlib")
++        try Data().write(to: dependency)
++        let built = try #require(dependency.resourceValues(forKeys: [.contentModificationDateKey]).contentModificationDate)
++        #expect(try await cache.restoreLocally())
++        for file in fixture.invocation.files {
++            let output = fixture.output.appendingPathComponent(file)
++            let restored = try #require(output.resourceValues(forKeys: [.contentModificationDateKey]).contentModificationDate)
++            #expect(restored >= built)
++        }
 +    }
 +
-     /// The caller must keep the upstream CAS handle and digest memory valid.
-     pub(crate) unsafe fn print_digest(&self, cas: llcas_cas_t, digest: llcas_digest_t) -> Option<String> {
-         let mut printed = std::ptr::null_mut();
-```
-
-**File**: `server/priv/docs/en/guides/features/cache/xcode-cache.md` (modified, +2/-0)
-```diff
-@@ -276,6 +276,8 @@ This reduces how much is downloaded and uploaded, not how much is recompiled. A
- 
- To enable caching in your CI environment, you need to run the same command as in local environments: `tuist setup cache`.
- 
-+If the job selects an Xcode version, with `xcode-select` or `DEVELOPER_DIR`, do it before `tuist setup cache`. Xcode 26 and Xcode 27 store compilation outputs in different formats, and without this order some Tuist versions get no remote cache hits or uploads.
-+
- For authentication, you can use either <.localized_link href="/guides/server/authentication#oidc-tokens">OIDC authentication</.localized_link> (recommended for supported CI providers) or an <.localized_link href="/guides/server/authentication#account-tokens">account token</.localized_link> via the `TUIST_TOKEN` environment variable.
- 
- An example workflow for GitHub Actions using OIDC authentication:
-```
-
----
-
-### Incident Patch 3: `e8481b9c` (2026-12-22)
-**Commit Message**: fix(server): raise the staging server memory limit above its resting use
-
-Staging server pods use about 1.45Gi at rest: about 1Gi for the BEAM and
-about 0.45Gi for the two warm Chromium browsers behind Open Graph images.
-The 1536Mi limit left under 100Mi for load, so ordinary bursts such as the
-top-of-minute Oban cron jobs OOM-killed each pod six times on 2026-12-22,
-often both pods within a minute. Neither a leak nor the RPC sessions caused
-it: pods reach 1.44Gi within 20 minutes of a restart, and an RPC node adds
-about 80Mi. Production pods use 1.6 to 2Gi under a 4Gi limit.
-
-Request 1536Mi and limit at 3Gi. The md-0 workers have 15.5Gi with about
-40% requested.
-
-Amp-Thread-ID: https://ampcode.com/threads/T-01a29e27-0790-71cd-bf64-643b5d7dc553
-Co-authored-by: Marek Fort <[REDACTED_EMAIL]>
-
-**File**: `infra/helm/tuist/values-managed-staging.yaml` (modified, +12/-6)
-```diff
-@@ -505,17 +505,23 @@ server:
-       maxSurge: 0
-       maxUnavailable: 1
- 
--  # The BEAM uses about 1.3Gi at rest. A 384Mi request let the scheduler pack
--  # both replicas onto one ~7.5Gi md-0 worker during a rollout, which
--  # ran out of memory on 2026-12-05 and took staging down for 4 minutes.
--  # Request what the server uses, and prefer one replica per node.
-+  # A server pod uses about 1.45Gi at rest: about 1Gi for the BEAM (690Mi of
-+  # Erlang data, 206Mi of it loaded code) and about 0.45Gi for the two warm
-+  # Chromium browsers that render Open Graph images. Production pods sit at
-+  # 1.6 to 2Gi. A 1536Mi limit left under 100Mi for load, so the top-of-minute
-+  # Oban burst OOM-killed a pod every few hours, often with its peer a minute
-+  # later (six kills per pod on 2026-12-22). A `tuist rpc` or remote
-+  # shell adds about 80Mi while it runs. A 384Mi request let the scheduler
-+  # pack both replicas onto one md-0 worker during a rollout, which ran out
-+  # of memory on 2026-12-05 and took staging down for 4 minutes. Request
-+  # what the server uses, and prefer one replica per node.
-   resources:
-     requests:
-       cpu: "250m"
--      memory: "1Gi"
-+      memory: "1536Mi"
-     limits:
-       cpu: "1000m"
--      memory: "1536Mi"
-+      memory: "3Gi"
-   affinity:
-     podAntiAffinity:
-       preferredDuringSchedulingIgnoredDuringExecution:
+     @Test(.inTemporaryDirectory) func cancelledRestorationDoesNotMaterializeOutputs() async throws {
+         let fixture = try await fixture()
+         let cache = try fixture.cache()
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #15915** (2026-12-23): fix(cli): keep secrets out of session archives and run reports (4.221.x backport) (@pepicrft)
+- **PR #15913** (2026-12-23): fix(cli): accept module cache symlinks into later directories under /private roots (4.221.x backport) (@fortmarek)
+- **PR #15912** (2026-12-23): fix(cli): accept module cache symlinks into later directories under /private roots (4.220.x backport) (@fortmarek)
+- **PR #15909** (2026-12-23): fix(cli): compile project description helpers as a whole module (4.220.x backport) (@fortmarek)
+- **PR #15908** (2026-12-23): fix(cli): compile project description helpers as a whole module (4.221.x backport) (@fortmarek)
 - **PR #15907** (2026-12-22): fix(cli): deepen a pull request merge commit no remote ref reaches (4.221.x backport) (@esnunes)
-- **PR #15905** (2026-12-22): feat(cli): record per-test coverage evidence on tvOS, watchOS and visionOS simulators (4.221.x backport) (@esnunes)
-- **PR #15900** (2026-12-22): fix(cli): correct the per-host counts and idle time in tuist simulator help (4.221.x) (@fortmarek)
-- **PR #15899** (2026-12-22): feat(cli): add --runtime to tuist simulator create (4.221.x backport) (@fortmarek)
-- **PR #15898** (2026-12-22): fix(cli): drop hand-written test plans without targets when tree-shaking (4.221.x backport) (@fortmarek)
-- **PR #15896** (closed): fix(cli): drop hand-written test plans without targets when tree-shaking (@yhkaplan)
 
 ---
 
@@ -1133,39 +991,34 @@ Co-authored-by: Marek Fort <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. server): let the release index SyncWorker read observations from job meta
+## X. condukt): wait for the monitor in the control bridge owner test
 
 **RULE**:
-When implementing operations in `server/lib/tuist/release_index/sync_worker.ex`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tuist/tuist. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `condukt/test/condukt/sandbox/network_policy/k8s/control_bridge_test.exs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tuist/tuist. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4cbf8abd`: server): let the release index SyncWorker read observations from job meta. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `281e4d12`: condukt): wait for the monitor in the control bridge owner test. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Elixir data structures, boundary deserialization, API parsing, or resource lifecycles matching `server/lib/tuist/release_index/sync_worker.ex`.
+Subsystems managing Elixir data structures, boundary deserialization, API parsing, or resource lifecycles matching `condukt/test/condukt/sandbox/network_policy/k8s/control_bridge_test.exs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```elixir
 // Verified production-grade fix pattern:
-  def perform(%Oban.Job{args: %{"provider" => "swiftpm", "name" => name} = args, meta: meta}) do
-    # The observation travels in the job's `meta`, which has no index, rather
-    # than its `args`, whose GIN index keeps an entry for every value it has
-    # ever held. Jobs enqueued before that carry it in `args`.
-    observation = if is_map_key(meta, "versions"), do: meta, else: args
-    %{"versions" => versions, "at" => at} = observation
-
-    ReleaseIndex.observe_swift(name, versions, at, Map.get(observation, "pins", []))
+      # Signals from different senders are unordered: without this round trip
+      # the bridge can see its owner's death and exit before our monitor
+      # reaches it, which reports `:noproc` instead of the exit reason.
+      _ = :sys.get_state(pid)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```elixir
 // Induced defect failure mode:
-  def perform(%Oban.Job{args: %{"provider" => "swiftpm", "name" => name, "versions" => versions, "at" => at} = args}) do
-    ReleaseIndex.observe_swift(name, versions, at, Map.get(args, "pins", []))
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4cbf8abd` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `281e4d12` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

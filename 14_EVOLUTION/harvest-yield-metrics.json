@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-25T07:02:35.758Z",
-  "total_cycles_completed": 20449,
-  "total_learnings_persisted": 20449,
-  "total_rules_promoted": 17171,
+  "last_updated": "2026-12-25T07:14:17.522Z",
+  "total_cycles_completed": 20452,
+  "total_learnings_persisted": 20452,
+  "total_rules_promoted": 17173,
   "history": [
-    {
-      "timestamp": "2026-12-24T13:49:00.122Z",
-      "repository": "apple/foundationdb",
-      "learningId": "learn-github-apple-foundationdb",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-24T13:49:01.582Z",
-      "repository": "dathere/qsv",
-      "learningId": "learn-github-dathere-qsv",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-24T14:13:56.498Z",
-      "repository": "Venastine-Research/Xing4.0-29B-A4B-GGUF",
-      "learningId": "learn-huggingface-venastine-research-xing4-0-29b-a4b-gguf",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-24T14:14:21.116Z",
       "repository": "projectdiscovery/nuclei",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-25T07:02:35.758Z",
       "repository": "infiniflow/infinity",
       "learningId": "learn-github-infiniflow-infinity",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-25T07:14:07.665Z",
+      "repository": "tuist/tuist",
+      "learningId": "learn-github-tuist-tuist",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-25T07:14:08.191Z",
+      "repository": "MelnixDev/seo-crawl-audit",
+      "learningId": "learn-github-melnixdev-seo-crawl-audit",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-25T07:14:17.522Z",
+      "repository": "CaviraOSS/LongMemory",
+      "learningId": "learn-github-caviraoss-longmemory",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

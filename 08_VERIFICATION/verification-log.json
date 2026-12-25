@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261223-DOQJ",
-    "timestamp": "2026-12-23T07:31:30.811Z",
-    "repository": "rerun-io/rerun",
-    "learningId": "learn-github-rerun-io-rerun",
-    "contentHash": "1ff23887c3d6517bf8078165beee535fc2e8691c7350aa5936896a71ee917bf5",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261223-RMPN",
-    "timestamp": "2026-12-23T07:42:21.371Z",
-    "repository": "ConceptCountry/qwen-concept-27b",
-    "learningId": "learn-huggingface-conceptcountry-qwen-concept-27b",
-    "contentHash": "027e30f7c3e3f1c25cbad9bafb101d187df13c6b690e38067489fc18feecf3dc",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261223-RSU4",
-    "timestamp": "2026-12-23T07:42:29.308Z",
-    "repository": "uzairansaruzi/hermex",
-    "learningId": "learn-github-uzairansaruzi-hermex",
-    "contentHash": "9668efb5751d75946fb58a7f135d9dfbe79db9b7617e4cb990a89d57db5e67e5",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261223-RYHO",
     "timestamp": "2026-12-23T07:42:36.636Z",
     "repository": "ShayanAbbas1/dbdelve",
@@ -7490,6 +7445,51 @@
     "repository": "infiniflow/infinity",
     "learningId": "learn-github-infiniflow-infinity",
     "contentHash": "40de8483102051120fddcaf6f78df14217ca9946ea46e5040addcbbdc26a672f",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261225-N15Y",
+    "timestamp": "2026-12-25T07:14:07.654Z",
+    "repository": "tuist/tuist",
+    "learningId": "learn-github-tuist-tuist",
+    "contentHash": "4caaa09caf83749cf8f8c5dee6e060e7c7991607102792a86edfb4f1304089fe",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261225-N1HQ",
+    "timestamp": "2026-12-25T07:14:08.078Z",
+    "repository": "MelnixDev/seo-crawl-audit",
+    "learningId": "learn-github-melnixdev-seo-crawl-audit",
+    "contentHash": "ab0d938c774bc1ca0a47ec45b74b795a0ca4388d6b433654a7762605443ccd70",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261225-N8RS",
+    "timestamp": "2026-12-25T07:14:17.512Z",
+    "repository": "CaviraOSS/LongMemory",
+    "learningId": "learn-github-caviraoss-longmemory",
+    "contentHash": "1fc3f36ff7f0c95f212961bfebbad708ae21554f8dd0a318685a8425a43cd57a",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

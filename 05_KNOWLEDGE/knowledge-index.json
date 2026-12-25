@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-25T07:02:45.392Z",
+  "last_updated": "2026-12-25T07:14:26.914Z",
   "total_verified_learnings": 9407,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 40787,
+  "total_items": 40794,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -263785,8 +263785,8 @@
       "slug": "tuist-tuist",
       "platform": "github",
       "source_url": "https://github.com/tuist/tuist",
-      "source_version": "4c85f238",
-      "content_hash": "cbfa22795a01525d28d3ca5dcbdaff305a161c68d910d87103538c3e736d9373",
+      "source_version": "742fd81c",
+      "content_hash": "4caaa09caf83749cf8f8c5dee6e060e7c7991607102792a86edfb4f1304089fe",
       "dossier_path": "07_PROJECT_LEARNING/tuist-tuist-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/tuist-tuist-learnings.md",
       "promoted_rules": [
@@ -263944,6 +263944,11 @@
           "number": 15514,
           "title": "let the release index SyncWorker read observations from job meta",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15875,
+          "title": "wait for the monitor in the control bridge owner test",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -263951,7 +263956,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-22T21:55:26.784Z",
+      "verified_at": "2026-12-25T07:14:07.089Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -264336,9 +264341,9 @@
       "title": "Architecture Intelligence: tuist-tuist-learnings Core Invariants",
       "repository": "tuist-tuist-learnings",
       "source_version": "HEAD",
-      "content_hash": "24768cc6cf14f5ef7519db7963f75170852cf78bcf86277a1fc0ee6f3d450136",
+      "content_hash": "385c6157feb18ace693948240c3f22430672d12fadaddb051f73fc87c4cbaae5",
       "domain_letter": "G",
-      "persisted_at": "2026-12-22T21:55:36.841Z"
+      "persisted_at": "2026-12-25T07:14:23.138Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tuist-tuist-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tuist-tuist-learnings",
@@ -264348,9 +264353,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for tuist-tuist-learnings",
       "repository": "tuist-tuist-learnings",
       "source_version": "HEAD",
-      "content_hash": "3bad09696694e5bd9d5e72594c5bd0142b12573a9b39dd6c075ad68cf946ccf9",
+      "content_hash": "769a04b1dff9b51098bc303b92aa3689a8dd8986c037f538079f01c265e74173",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T21:55:37.239Z"
+      "persisted_at": "2026-12-25T07:14:23.462Z"
     },
     "candidate_directive-orthogonal-weight-projection-invariant-for-activation-ablation": {
       "item_id": "candidate_directive-orthogonal-weight-projection-invariant-for-activation-ablation",
@@ -264692,8 +264697,8 @@
       "slug": "melnixdev-seo-crawl-audit",
       "platform": "github",
       "source_url": "https://github.com/MelnixDev/seo-crawl-audit",
-      "source_version": "7817233f",
-      "content_hash": "d50d02b72ddb6f1d436a2481ab11e6dcf22fbf2d90a088cf7d5ef5c98464ee30",
+      "source_version": "16f6cc85",
+      "content_hash": "ab0d938c774bc1ca0a47ec45b74b795a0ca4388d6b433654a7762605443ccd70",
       "dossier_path": "07_PROJECT_LEARNING/melnixdev-seo-crawl-audit-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/melnixdev-seo-crawl-audit-learnings.md",
       "promoted_rules": [
@@ -264733,7 +264738,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-06T13:26:17.304Z",
+      "verified_at": "2026-12-25T07:14:07.580Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -264839,10 +264844,10 @@
       "relative_path": "08_VERIFICATION/melnixdev-seo-crawl-audit-verification-protocol-empirical-defect-shield-for-meln.md",
       "title": "Verification Protocol: Empirical Defect Shield for MelnixDev/seo-crawl-audit",
       "repository": "MelnixDev/seo-crawl-audit",
-      "source_version": "2b08f4c7",
-      "content_hash": "299a88a61abe9cfdc388e3495c4d62d1e4d0180a3925d4d1ba7319fab99798f4",
+      "source_version": "16f6cc85",
+      "content_hash": "657e1943ebe43a0ca637ee090dc67fdbbdaec6d6001050fa94ac7856b90297d0",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T19:54:15.661Z"
+      "persisted_at": "2026-12-25T07:14:09.430Z"
     },
     "candidate_directive-gix-config-reject-extra-tokens-after-implicit-values": {
       "item_id": "candidate_directive-gix-config-reject-extra-tokens-after-implicit-values",
@@ -264900,9 +264905,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for melnixdev-seo-crawl-audit-learnings",
       "repository": "melnixdev-seo-crawl-audit-learnings",
       "source_version": "HEAD",
-      "content_hash": "9b1d07384c95228a366322a1187ac07241845e51294eeb777964e83e670ec16d",
+      "content_hash": "21def0ed89952d1109837e90f8a8bcf8f08af8f92a67c3ee02ff332a20bb12b9",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T19:55:09.303Z"
+      "persisted_at": "2026-12-25T07:14:25.352Z"
     },
     "rule-8600": {
       "learning_id": "rule-8600",
@@ -325019,9 +325024,9 @@
       "title": "Search & Distribution Intelligence: melnixdev-seo-crawl-audit-learnings Core Invariants",
       "repository": "melnixdev-seo-crawl-audit-learnings",
       "source_version": "HEAD",
-      "content_hash": "acb879591336b42d60891ddeb846249bec2d8646b4eb7b0a4ce9be48f7a068e2",
+      "content_hash": "7cb252e47301932710e5cea56c60e6285cd252e54287ca618e0bcde1446df6df",
       "domain_letter": "J",
-      "persisted_at": "2026-12-12T19:55:08.916Z"
+      "persisted_at": "2026-12-25T07:14:24.989Z"
     },
     "candidate_directive-test-add-introspection-benchmarks": {
       "item_id": "candidate_directive-test-add-introspection-benchmarks",
@@ -382340,8 +382345,8 @@
       "slug": "caviraoss-longmemory",
       "platform": "github",
       "source_url": "https://github.com/CaviraOSS/LongMemory",
-      "source_version": "7355fc10",
-      "content_hash": "0bb37c769b747d951068241f7f9ea3dd73576edc5fbec75e6cabb15d80561f1a",
+      "source_version": "5b9f21de",
+      "content_hash": "1fc3f36ff7f0c95f212961bfebbad708ae21554f8dd0a318685a8425a43cd57a",
       "dossier_path": "07_PROJECT_LEARNING/caviraoss-longmemory-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/caviraoss-longmemory-learnings.md",
       "promoted_rules": [
@@ -382374,6 +382379,11 @@
           "number": 15685,
           "title": "close seven reported advisories",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15876,
+          "title": "close two Qedix findings — path traversal in dashboard proxy and :: w",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -382381,7 +382391,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-23T23:24:43.287Z",
+      "verified_at": "2026-12-25T07:14:17.067Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -382423,10 +382433,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-caviraoss-longmemory-technical-construction-intelligence-caviraoss-longmemory-co.md",
       "title": "Technical Construction Intelligence: CaviraOSS/LongMemory Core Invariants",
       "repository": "CaviraOSS/LongMemory",
-      "source_version": "7355fc10",
-      "content_hash": "148176c8b4ef3bb15bb5eb26fb25ca410ea4e0b7a483e00a86881edc49b459d8",
+      "source_version": "5b9f21de",
+      "content_hash": "48248685041df2227c121682d53ef76a050ec13421a1333d42658bc8d4e298ff",
       "domain_letter": "H",
-      "persisted_at": "2026-12-23T23:24:44.864Z"
+      "persisted_at": "2026-12-25T07:14:18.221Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-caviraoss-longmemory": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-caviraoss-longmemory",
@@ -382435,10 +382445,10 @@
       "relative_path": "08_VERIFICATION/caviraoss-longmemory-verification-protocol-empirical-defect-shield-for-caviraoss.md",
       "title": "Verification Protocol: Empirical Defect Shield for CaviraOSS/LongMemory",
       "repository": "CaviraOSS/LongMemory",
-      "source_version": "7355fc10",
-      "content_hash": "1253d693e56b5321451082a7060e698a6259b3dd3007408016fe52edf8653ec3",
+      "source_version": "5b9f21de",
+      "content_hash": "4121cb2f2236124c727b8a7f892501bfe07358921fc286ece8d30b3463d907a8",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T23:24:45.334Z"
+      "persisted_at": "2026-12-25T07:14:18.492Z"
     },
     "domain_intelligence-technical-construction-intelligence-caviraoss-longmemory-learnings-core-invarian": {
       "item_id": "domain_intelligence-technical-construction-intelligence-caviraoss-longmemory-learnings-core-invarian",
@@ -382448,9 +382458,9 @@
       "title": "Technical Construction Intelligence: caviraoss-longmemory-learnings Core Invariants",
       "repository": "caviraoss-longmemory-learnings",
       "source_version": "HEAD",
-      "content_hash": "bcaec7ea696d4da0ec402ee153850b615fcbc7683f46ace28ea2b2ef7bb05225",
+      "content_hash": "71a6813ff12792b1e5f3d442b399fbecff41f14bf06dd2796a467ecdb71294c3",
       "domain_letter": "H",
-      "persisted_at": "2026-12-23T23:25:53.529Z"
+      "persisted_at": "2026-12-25T07:14:26.548Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-caviraoss-longmemory-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-caviraoss-longmemory-learnings",
@@ -382460,9 +382470,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for caviraoss-longmemory-learnings",
       "repository": "caviraoss-longmemory-learnings",
       "source_version": "HEAD",
-      "content_hash": "29de9ee5258bb0d933c189a971729bb116fe315e9a03acbdcd833805c631b48d",
+      "content_hash": "76cef06a52b487d177c00fcdad722dfadf15960dd2d96bf8f6cb2ce0b982af80",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T23:25:53.994Z"
+      "persisted_at": "2026-12-25T07:14:26.914Z"
     },
     "rule-10770": {
       "learning_id": "rule-10770",
@@ -387067,10 +387077,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-melnixdev-seo-crawl-audit-search-distribution-intelligence-melnixdev-seo-crawl-a.md",
       "title": "Search & Distribution Intelligence: MelnixDev/seo-crawl-audit Core Invariants",
       "repository": "MelnixDev/seo-crawl-audit",
-      "source_version": "2b08f4c7",
-      "content_hash": "66e65104ba01516a9a70b4761ffebdca4e360cb7b84c91bc46169151ee491477",
+      "source_version": "16f6cc85",
+      "content_hash": "bbc9b0499b46e0892dfe6cf3c0f4fdfa5681bf3a78989b98353fc844d0b1de50",
       "domain_letter": "J",
-      "persisted_at": "2026-12-12T19:54:15.269Z"
+      "persisted_at": "2026-12-25T07:14:09.004Z"
     },
     "candidate_directive-arrow_up-bump-com-helger-ph-css-from-8-4-0-to-8-4-1": {
       "item_id": "candidate_directive-arrow_up-bump-com-helger-ph-css-from-8-4-0-to-8-4-1",
@@ -574281,6 +574291,94 @@
       "content_hash": "97f14bc5fe5e21ccb233663c07e9c9a91c11b2b072e492dbf58d839818512667",
       "domain_letter": "H",
       "persisted_at": "2026-12-25T07:02:40.623Z"
+    },
+    "rule-15875": {
+      "learning_id": "rule-15875",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15875,
+      "title": "wait for the monitor in the control bridge owner test",
+      "source_url": "https://github.com/tuist/tuist",
+      "source_version": "742fd81c",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-25T07:14:07.089Z"
+    },
+    "candidate_directive-wait-for-the-monitor-in-the-control-bridge-owner-test": {
+      "item_id": "candidate_directive-wait-for-the-monitor-in-the-control-bridge-owner-test",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-N1GN-wait-for-the-monitor-in-the-control-bridge-owner-test.md",
+      "title": "wait for the monitor in the control bridge owner test",
+      "repository": "tuist/tuist",
+      "source_version": "742fd81c",
+      "content_hash": "98cb6d0af5f206048c94cb03b999e5499badb47d7ca0dadca9621e355fd3f481",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-25T07:14:08.040Z"
+    },
+    "candidate_directive-clarify-english-and-ukrainian-report-copy-and-fix-issue-counts": {
+      "item_id": "candidate_directive-clarify-english-and-ukrainian-report-copy-and-fix-issue-counts",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-NEAJ-clarify-english-and-ukrainian-report-copy-and-fix-issue-counts.md",
+      "title": "Clarify English and Ukrainian report copy and fix issue counts",
+      "repository": "melnixdev-seo-crawl-audit-learnings",
+      "source_version": "HEAD",
+      "content_hash": "5b1a9f1258db095ad8cd7a3c2111badd2275b1d116cabee14d633594cab5beea",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-25T07:14:24.668Z"
+    },
+    "rule-15876": {
+      "learning_id": "rule-15876",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15876,
+      "title": "close two Qedix findings — path traversal in dashboard proxy and :: w",
+      "source_url": "https://github.com/CaviraOSS/LongMemory",
+      "source_version": "5b9f21de",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-25T07:14:17.067Z"
+    },
+    "candidate_directive-close-two-qedix-findings-path-traversal-in-dashboard-proxy-and-w": {
+      "item_id": "candidate_directive-close-two-qedix-findings-path-traversal-in-dashboard-proxy-and-w",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-N91W-close-two-qedix-findings-path-traversal-in-dashboard-proxy-and-w.md",
+      "title": "close two Qedix findings — path traversal in dashboard proxy and :: w",
+      "repository": "CaviraOSS/LongMemory",
+      "source_version": "5b9f21de",
+      "content_hash": "a7fa43e43d017220c610bb35ca19ea4bd332b9a02113134243ea66337a5fd773",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-25T07:14:17.877Z"
+    },
+    "candidate_directive-condukt-wait-for-the-monitor-in-the-control-bridge-owner-test": {
+      "item_id": "candidate_directive-condukt-wait-for-the-monitor-in-the-control-bridge-owner-test",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-NCT0-condukt-wait-for-the-monitor-in-the-control-bridge-owner-test.md",
+      "title": "condukt): wait for the monitor in the control bridge owner test",
+      "repository": "tuist-tuist-learnings",
+      "source_version": "HEAD",
+      "content_hash": "e6e77b9b210969a87f3dcc92ffd908d78af478dc2f3d5487fdba4753c638ac05",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-25T07:14:22.741Z"
+    },
+    "candidate_directive-security-close-two-qedix-findings-path-traversal-in-dashboard-proxy-and-w": {
+      "item_id": "candidate_directive-security-close-two-qedix-findings-path-traversal-in-dashboard-proxy-and-w",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-NFI3-security-close-two-qedix-findings-path-traversal-in-dashboard-proxy-and-w.md",
+      "title": "security): close two Qedix findings — path traversal in dashboard proxy and :: w",
+      "repository": "caviraoss-longmemory-learnings",
+      "source_version": "HEAD",
+      "content_hash": "94090bc35da65f8a10632d55f284f413d37e00271c666b49160d2fee26a4fa97",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-25T07:14:26.235Z"
     }
   },
   "ai-builder-brain": {

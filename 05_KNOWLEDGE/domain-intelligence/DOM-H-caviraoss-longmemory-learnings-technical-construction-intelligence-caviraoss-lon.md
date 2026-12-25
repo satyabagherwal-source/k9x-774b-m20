@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-23T23:25:52.775Z",
+  "timestamp": "2026-12-25T07:14:26.066Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-caviraoss-longmemory-learnings",
@@ -14,13 +14,13 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [caviraoss-longmemory-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-23T23:25:52.775Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-25T07:14:26.066Z`  
 > **Learning ID**: `LEARN-EVO-caviraoss-longmemory-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), B (Product Intelligence), E (Creative Intelligence), L (Deployment & Operations Intelligence)
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), B (Product Intelligence), E (Creative Intelligence), L (Deployment & Operations Intelligence)
 - **Confidence Rating**: 74%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -28,10 +28,10 @@ The following architectural invariants have been empirically discovered and reco
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/caviraoss-longmemory-learnings.md`  
 > **Source**: github ([https://github.com/CaviraOSS/LongMemory](https://github.com/CaviraOSS/LongMemory))  
-> **Source Version**: `7355fc10`  
+> **Source Version**: `5b9f21de`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-23T23:24:41.495Z  
+> **Timestamp**: 2026-12-25T07:14:15.904Z  
 > **Learning ID**: `learn-github-caviraoss-longmemory`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/caviraoss-longmemory-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/CaviraOSS/LongMemory](https://github.com/CaviraOSS/LongMemory))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-23T23:24:41.488Z  
+> **Harvest Timestamp**: 2026-12-25T07:14:15.900Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1065,470 +1065,102 @@ export function permission_contract(permission: connector_permission): Partial<C
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e18c6700` (2026-12-22)
-**Commit Message**: fix(security): close seven reported advisories
+### Incident Patch 1: `81adcd0e` (2026-12-24)
+**Commit Message**: fix(security): close two Qedix findings — path traversal in dashboard proxy and :: wildcard bind
 
-- GHSA-jg67-4fc9-jcv3: the dashboard proxy validates decoded, normalized
-  segments and the final upstream URL, so `..` cannot escape `/v1` while the
-  server API key is attached.
-- GHSA-m9qh-pg53-28xw: entity context is stored as digests and entity reads
-  return neither context tokens nor drift context, covering legacy rows.
-- GHSA-26p3-5v7v-c768: recall and explain enforce each asset's visibility and
-  ACL through a node-level gate the server always supplies.
-- GHSA-8whw-xm89-mxh8: `serve` re-runs the API-key exposure guard after
-  `--host` and `--mcp-http` overrides.
-- GHSA-5cgj-33x7-4738: `::` and `0.0.0.0` are wildcard binds, not loopback, so
-  they require an API key.
-- GHSA-6j9m-5rw6-8q3w: consolidation inherits the strictest source permission
-  instead of emitting unrestricted nodes; a consolidation spanning scopes is
-  readable by nobody.
-- GHSA-w2xq-8p5x-38wq: the HTTP server rejects unexpected Host headers on
-  loopback binds and unconfigured cross-site Origins.
-
-**File**: `CHANGELOG.md` (modified, +17/-0)
+**File**: `dashboard/app/api/longmemory/[...path]/route.ts` (modified, +12/-0)
 ```diff
-@@ -35,6 +35,23 @@ the end of this file for historical context.
-   `brace-expansion`, `axios`, `follow-redirects`, `form-data`, `handlebars`,
-   `js-yaml`, `markdown-it`, `stream-json`, `undici`, `parse5`, `css-what`,
-   `@azure/msal-node`, and `esbuild`.
-+- Fixed seven code-level advisories:
-+  - The dashboard proxy validates normalized path segments and the final
-+    upstream URL, so `..` segments cannot escape `/v1` while the server API key
-+    is attached.
-+  - Entity records store a digest of context tokens instead of memory text, and
-+    entity reads return neither context tokens nor drift context.
-+  - Recall and explain enforce each asset's visibility and ACL, so teammates
-+    cannot read private or denied assets from a shared project.
-+  - Consolidation inherits the strictest source permission instead of emitting
-+    unrestricted nodes, and consolidations that span privacy scopes are
-+    readable by nobody.
-+  - `longmemory serve` re-runs the API-key exposure guard after `--host` and
-+    `--mcp-http` overrides.
-+  - `::` and other wildcard binds are no longer classified as loopback, so they
-+    require an API key.
-+  - The HTTP server rejects unexpected `Host` headers on loopback binds and
-+    cross-site `Origin` headers unless the origin is configured.
- 
- ### Python SDK and package registry migration
- 
-```
-
-**File**: `dashboard/app/api/longmemory/[...path]/route.ts` (modified, +7/-6)
-```diff
-@@ -14,6 +14,7 @@
- 
- 
- import { NextRequest, NextResponse } from 'next/server'
-+import { proxy_target_allowed, safe_proxy_segments } from '../../../../lib/proxy_path.mjs'
- 
- export const runtime = 'nodejs'
- export const dynamic = 'force-dynamic'
-@@ -213,10 +214,8 @@ async function compatibility(req: NextRequest, path: string): Promise<Response |
- // `/mcp` is never proxied here: it is a privileged, stateful transport and this
- // route has no caller auth of its own, so reaching it would hand the injected
- // server API key to anyone who can load the dashboard.
--function isProxyAllowed(path: string): boolean {
--    if (path === 'health') return true
--    if (path === 'v1' || path.startsWith('v1/')) return true
--    return false
-+function forbidden(path: string) {
-+    return NextResponse.json({ error: 'forbidden', message: `Path "${path}" is not exposed through the dashboard proxy` }, { status: 403 })
+@@ -219,6 +219,16 @@ function forbidden(path: string) {
+     return NextResponse.json({ error: 'forbidden', message: `Path "${path}" is not exposed through the dashboard proxy` }, { status: 403 })
  }
  
++// Reject URL-normalized paths that contain dot-segment traversal or suspicious chars.
++// Forward-slash nesting (e.g. /v1/recall) is fine — blocked by proxy_target_allowed.
++function normalized_path_safe(pathname: string): boolean {
++    const stripped = pathname.replace(/^\/+/, '')
++    if (!stripped) return true
++    if (/[\u005c\u0000-\u001f]/.test(stripped)) return false
++    if (stripped.split('/').some((segment) => segment === '.' || segment === '..')) return false
++    return true
++}
++
  async function proxy(req: NextRequest, ctx: { params: Promise<{ path?: string[] }> }) {
-@@ -225,8 +224,10 @@ async function proxy(req: NextRequest, ctx: { params: Promise<{ path?: string[]
+     const { path: parts = [] } = await ctx.params
+     const authorization = authorization_bearer(req.headers.get('authorization'))
+@@ -236,6 +246,8 @@ async function proxy(req: NextRequest, ctx: { params: Promise<{ path?: string[]
+     if (segments) {
+         const candidate = new URL(`${backend}/${segments.map(encodeURIComponent).join('/')}`)
+         if (!proxy_target_allowed(candidate)) return forbidden(path)
++        // Defense in depth: reject after WHATWG URL normalization strips `. / ..` segments.
++        if (!normalized_path_safe(candidate.pathname)) return forbidden(path)
+         target = candidate
+     }
      try {
-         const adapted = await compatibility(req, path)
-         if (adapted) return adapted
--        if (!isProxyAllowed(path)) return NextResponse.json({ error: 'forbidden', message: `Path "${path}" is not exposed through the dashboard proxy` }, { status: 403 })
--        const target = new URL(`${backend}/${parts.map(encodeURIComponent).join('/')}`)
-+        const segments = safe_proxy_segments(parts)
-+        if (!segments) return forbidden(path)
-+        const target = new URL(`${backend}/${segments.map(encodeURIComponent).join('/')}`)
-+        if (!proxy_target_allowed(target)) return forbidden(path)
-         req.nextUrl.searchParams.forEach((value, key) => target.searchParams.append(key, value))
-         const init: RequestInit = { method: req.method, headers: headers(!['GET', 'HEAD'].includes(req.method)), cache: 'no-store' }
-         if (!['GET', 'HEAD'].includes(req.method)) init.body = await req.arrayBuffer()
 ```
 
-**File**: `dashboard/lib/proxy_path.d.mts` (added, +2/-0)
+**File**: `dashboard/lib/proxy_path.test.mjs` (modified, +24/-0)
 ```diff
-@@ -0,0 +1,2 @@
-+export function safe_proxy_segments(parts: string[]): string[] | null
-+export function proxy_target_allowed(url: URL): boolean
-```
-
-**File**: `dashboard/lib/proxy_path.mjs` (added, +40/-0)
-```diff
-@@ -0,0 +1,40 @@
-+// The dashboard proxy forwards with the server API key attached, so its path allowlist has to run
-+// on the same normalized segments the URL parser will use. WHATWG URL removes `.` and `..`
-+// segments, which would otherwise let a request pass a `v1/` prefix check and land somewhere else.
-+
-+const decode_segment = (part) => {
-+    if (typeof part !== 'string' || part === '') return null
-+    let value = part
-+    for (let round = 0; round < 3; round++) {
-+        if (value === '' || value === '.' || value === '..') return null
-+        if (/[/\\\u0000-\u001f]/.test(value)) return null
-+        let decoded
-+        try {
-+            decoded = decodeURIComponent(value)
-+        } catch {
-+            return null
-+        }
-+        if (decoded === value) return value
-+        value = decoded
-+    }
-+    return null
-+}
-+
-+export function safe_proxy_segments(parts) {
-+    if (!Array.isArray(parts) || parts.length === 0) return null
-+    const segments = []
-+    for (const part of parts) {
-+        const decoded = decode_segment(part)
-+        if (decoded === null) return null
-+        segments.push(decoded)
-+    }
-+    const path = segments.join('/')
-+    if (!(path === 'health' || path === 'v1' || path.startsWith('v1/'))) return null
-+    return segments
-+}
-+
-+export function proxy_target_allowed(url) {
-+    const path = url.pathname
-+    if (!(path === '/health' || path === '/v1' || path.startsWith('/v1/'))) return false
-+    return !path.split('/').some((segment) => segment === '.' || segment === '..')
-+}
-```
-
-**File**: `dashboard/lib/proxy_path.test.mjs` (added, +37/-0)
-```diff
-@@ -0,0 +1,37 @@
-+import test from 'node:test'
-+import assert from 'node:assert/strict'
-+import { safe_proxy_segments, proxy_target_allowed } from './proxy_path.mjs'
-+
-+test('the dashboard proxy accepts only /v1 and /health paths', () => {
-+    assert.deepEqual(safe_proxy_segments(['v1', 'recall']), ['v1', 'recall'])
-+    assert.deepEqual(safe_proxy_segments(['health']), ['health'])
-+    assert.equal(safe_proxy_segments([]), null)
-+    assert.equal(safe_proxy_segments(['mcp']), null)
-+    assert.deepEqual(safe_proxy_segments(['v1', 'recall', 'extra']), ['v1', 'recall', 'extra'])
-+    assert.deepEqual(safe_proxy_segments(['v1']), ['v1'])
-+})
-+
-+test('dot segments cannot be smuggled past the allowlist', () => {
-+    for (const parts of [
-+        ['v1', '..', 'admin'],
-+        ['v1', '.', 'admin'],
-+        ['v1', '%2e%2e', 'admin'],
-+        ['v1', '%2E%2E', 'admin'],
-+        ['v1', '%252e%252e', 'admin'],
-+        ['v1', '..%2fadmin'],
-+        ['v1', 'recall%2f..%2fadmin'],
-+        ['v1', '', 'admin'],
-+        ['v1', '..\\admin'],
-+    ]) {
-+        assert.equal(safe_proxy_segments(parts), null, `${JSON.stringify(parts)} must be refused`)
-+    }
-+})
-+
-+test('a normalized target path must still be under /v1 or /health', () => {
-+    assert.equal(proxy_target_allowed(new URL('http://127.0.0.1:7331/v1/recall')), true)
-+    assert.equal(proxy_target_allowed(new URL('http://127.0.0.1:7331/health')), true)
-+    assert.equal(proxy_target_allowed(new URL('http://127.0.0.1:7331/v1')), true)
-+    assert.equal(proxy_target_allowed(new URL('http://127.0.0.1:7331/admin')), false)
-+    assert.equal(proxy_target_allowed(new URL('http://127.0.0.1:7331/v1/../admin')), false)
-+    assert.equal(proxy_target_allowed(new URL('http://127.0.0.1:7331/mcp')), false)
-+})
-```
-
-**File**: `dashboard/package.json` (modified, +2/-1)
-```diff
-@@ -6,7 +6,8 @@
-     "dev": "next dev",
-     "build": "next build",
-     "start": "next start",
--    "lint": "eslint ."
-+    "lint": "eslint .",
-+    "test": "node --test lib/*.test.mjs"
-   },
-   "license": "Apache-2.0",
-   "dependencies": {
-```
-
-**File**: `src/cli/commands/serve.ts` (modified, +18/-5)
-```diff
-@@ -16,25 +16,38 @@
- import type { AddressInfo } from 'node:net';
- import { createMemory as create_memory } from '../../core/create_memory.js';
- import { create_long_memory_server } from '../../server/app.js';
--import { load_server_config } from '../../server/config.js';
-+import { load_server_config, require_api_key_for_exposed_binds, type server_config } from '../../server/config.js';
- import type { cli_command } from '../context/cli_context.js';
- import { command_flags, flag, has, memory_config, number_flag } from '../context/cli_context.js';
- import { cli_error, exit_codes } from '../output/errors.js';
- import { emit } from '../output/pretty.js';
- import { panel } from '../output/panel.js';
+@@ -5,6 +5,15 @@ import {
+     authorization_bearer, safe_dashboard_metadata, dashboard_ingest_body,
+ } from './proxy_path.mjs'
  
-+// CLI flags change the bind address after the environment config was validated, so the exposure
-+// guard has to run again on the merged result.
-+export function merge_serve_config(base: server_config, overrides: { host?: string; port?: number; mcp_http?: boolean; memory?: server_config['memory'] }): server_config {
-+    const config: server_config = {
-+        ...base,
-+        host: overrides.host ?? base.host,
-+        port: overrides.port ?? base.port,
-+        mcp_http: overrides.mcp_http ?? base.mcp_http,
-+        memory: overrides.memory ?? base.memory,
-+    };
-+    require_api_key_for_exposed_binds(config);
-+    return config;
++// Inline normalized_path_safe mirroring route.ts for testing.
++const normalized_path_safe = (pathname) => {
++    const stripped = pathname.replace(/^\/+/, '')
++    if (!stripped) return true
++    if (/[\u005c\u0000-\u001f]/.test(stripped)) return false
++    if (stripped.split('/').some((segment) => segment === '.' || segment === '..')) return false
++    return true
 +}
 +
- export const serve_command: cli_command = async (context) => {
-     command_flags(context, ['host', 'port', 'mcp-http']);
-     const base = load_server_config(context.env);
-     const port = number_flag(context, 'port', base.port)!;
-     if (!Number.isInteger(port) || port < 0 || port > 65_535) throw new cli_error('validation_error', '--port must be an integer between 0 and 65535', exit_codes.validation);
--    const config = {
--        ...base,
--        host: flag(context, 'host') ?? base.host,
-+    const config = merge_serve_config(base, {
-+        host: flag(context, 'host'),
-         port,
-         mcp_http: has(context, 'mcp-http') || base.mcp_http,
-         memory: { ...base.memory, ...memory_config(context), store: 'sqlite' as const },
--    };
-+    });
-     if (context.dry_run) {
-         const result = { ok: true, command: 'serve', dry_run: true, url: `http://${config.host}:${config.port}`, db_path: context.db_path, project: context.project_id, auth: Boolean(config.api_key), mcp_http: config.mcp_http };
-         emit(context, result, () => panel('Server configuration is valid; no listener was started.', context.colors, { title: 'Server preview', kind: 'warning', width: context.terminal_width, rows: [['Address', result.url], ['Database', result.db_path], ['Project', result.project], ['Auth', result.auth ? 'enabled' : 'disabled'], ['MCP HTTP', result.mcp_http ? 'enabled' : 'disabled']] }));
+ test('the dashboard proxy accepts only /v1 and /health paths', () => {
+     assert.deepEqual(safe_proxy_segments(['v1', 'recall']), ['v1', 'recall'])
+     assert.deepEqual(safe_proxy_segments(['health']), ['health'])
+@@ -39,6 +48,21 @@ test('a normalized target path must still be under /v1 or /health', () => {
+     assert.equal(proxy_target_allowed(new URL('http://127.0.0.1:7331/mcp')), false)
+ })
+ 
++test('normalized_path_safe rejects traversal after WHATWG URL normalization', () => {
++    // Paths that proxy_target_allowed permits — these are checked *first*,
++    // then normalized_path_safe acts as defense-in-depth against
++    // WHATWG URL normalization stripping . / .. segments.
++    assert.equal(normalized_path_safe('/v1/recall'), true)
++    assert.equal(normalized_path_safe('/health'), true)
++    assert.equal(normalized_path_safe('/'), true)
++    // Post-normalization traversal — e.g. backend resolves '../' segments away.
++    assert.equal(normalized_path_safe('/v1/../admin'), false)
++    assert.equal(normalized_path_safe('/health/..'), false)
++    assert.equal(normalized_path_safe('/../etc/passwd'), false)
++    // Null-byte injection in normalized pathname
++    assert.equal(normalized_path_safe('/v1/recall\0inject'), false)
++})
++
+ test('compatibility paths still reject traversal segments before any rewrite', () => {
+     assert.deepEqual(safe_request_segments(['dashboard', 'stats']), ['dashboard', 'stats'])
+     for (const parts of [
 ```
 
-**File**: `src/core/create_memory.ts` (modified, +3/-2)
+**File**: `src/server/config.ts` (modified, +2/-1)
 ```diff
-@@ -25,7 +25,7 @@ import { associative_recall, associative_policy_from_env, type AssociativeRecall
- import { grounded_recall, type GroundedRecallResult } from './recall/grounded_recall.js';
- import { historical_recall, type HistoricalRecallResult } from './recall/historical_recall.js';
- import { strict_recall, type StrictRecallResult } from './recall/strict_recall.js';
--import type { Entity, EntityMention } from './types/entity.js';
-+import { redact_entity_context, type Entity, type EntityMention } from './types/entity.js';
- import type { HydroEdge } from './types/hydro_edge.js';
- import type { HydroNode } from './types/hydro_node.js';
- import type { GateContext } from './types/recall_mode.js';
-@@ -513,7 +513,8 @@ export function create_memory(config: memory_config = {}): long_memory {
-         },
-         async getEntity(id) {
-             ensure_open();
--            return engine.resolver.get_entity(id) ?? null;
-+            const entity = engine.resolver.get_entity(id);
-+            return entity ? redact_entity_context(entity) : null;
-         },
-         async resolveEntity(input) {
-             ensure_open();
-```
-
----
-
-### Incident Patch 2: `dafed995` (2026-12-22)
-**Commit Message**: Merge pull request #253 from sarankumar1325/fix/rest-connector-zero-total-size
-
-# Conflicts:
-#	CHANGELOG.md
-
-**File**: `CHANGELOG.md` (modified, +3/-0)
-```diff
-@@ -96,6 +96,9 @@ the end of this file for historical context.
- - RSS, Atom and sitemap connectors decode numeric character references
-   (`&#039;`, `&#x2014;`) and `&apos;` in titles, links and summaries, which were
-   shown as written.
-+- A REST connector that reads a total (`total_path`) or item size (`fields.size`)
-+  of 0 reports 0 instead of null, so an empty collection or a zero-byte item is
-+  no longer shown as unknown.
- - A path parameter of the HTTP API whose percent escape does not decode, such as
-   `/v1/explain/%E0%A4%A`, is answered with a 400 `validation_error` instead of
-   a 500 `internal_error`.
-```
-
-**File**: `src/connectors/transports/rest.ts` (modified, +12/-2)
-```diff
-@@ -56,6 +56,16 @@ const at = (value: unknown, path: string | undefined): any => {
-     return path.split('.').filter(Boolean).reduce<any>((current, key) => current?.[key], value);
+@@ -62,7 +62,8 @@ const bool_alias = (env: NodeJS.ProcessEnv, keys: string[], fallback: boolean) =
+     throw new Error(`${keys[0]} must be true or false`);
  };
  
-+/** A number at path, or null when the path is unset or the value is missing or not a number; 0 stays 0. */
-+const number_at = (value: unknown, path: string | undefined): number | null => {
-+    if (!path) return null;
-+    const found = at(value, path);
-+    // Only a JSON number or a numeric string counts: Number(false) and Number([]) are 0 too.
-+    if (typeof found !== 'number' && (typeof found !== 'string' || !found.trim())) return null;
-+    const number = Number(found);
-+    return Number.isFinite(number) ? number : null;
-+};
-+
- const string_at = (value: unknown, path: string | undefined, fallback = '') => {
-     if (!path) return fallback;
-     const found = at(value, path);
-@@ -96,7 +106,7 @@ export class rest_transport extends connector_transport {
-         return {
-             items,
-             next_cursor: string_at(payload, this.options.next_cursor_path) || null,
--            total: Number(at(payload, this.options.total_path)) || null,
-+            total: number_at(payload, this.options.total_path),
-             metadata: { response_headers: Object.fromEntries(response.headers.entries()) },
-         };
-     }
-@@ -134,7 +144,7 @@ export class rest_transport extends connector_transport {
-             uri,
-             path: string_at(value, fields.path) || null,
-             mime_type: string_at(value, fields.mime_type) || null,
--            size: Number(at(value, fields.size)) || null,
-+            size: number_at(value, fields.size),
-             created_at: string_at(value, fields.created_at) || null,
-             updated_at: string_at(value, fields.updated_at) || null,
-             etag: string_at(value, fields.etag) || null,
-```
-
-**File**: `src/connectors/transports/rest_numbers.test.ts` (added, +38/-0)
-```diff
-@@ -0,0 +1,38 @@
-+import test from 'node:test';
-+import assert from 'node:assert/strict';
-+import { rest_transport } from './rest.js';
-+
-+const transport = (payload: unknown) => new rest_transport({
-+    id: 'notes',
-+    display_name: 'Notes',
-+    list_url: 'https://api.example.test/notes',
-+    response_path: 'data',
-+    total_path: 'meta.total',
-+    fields: { size: 'bytes' },
-+    requests_per_second: 1_000,
-+    fetch: async () => Response.json(payload),
-+});
-+
-+test('a total of 0 and a size of 0 are kept, not reported as unknown', async () => {
-+    const page = await transport({ data: [{ id: 'empty', bytes: 0 }], meta: { total: 0 } }).list({});
-+    assert.equal(page.total, 0);
-+    assert.equal(page.items[0].size, 0);
-+});
-+
-+test('a missing or unreadable total and size are still unknown', async () => {
-+    const page = await transport({ data: [{ id: 'a' }, { id: 'b', bytes: 'n/a' }, { id: 'c', bytes: null }], meta: {} }).list({});
-+    assert.equal(page.total, null);
-+    assert.deepEqual(page.items.map((item) => item.size), [null, null, null]);
-+});
-+
-+test('a boolean, array or object total and size are unknown, not 0', async () => {
-+    const page = await transport({ data: [{ id: 'a', bytes: false }, { id: 'b', bytes: [] }, { id: 'c', bytes: {} }], meta: { total: false } }).list({});
-+    assert.equal(page.total, null);
-+    assert.deepEqual(page.items.map((item) => item.size), [null, null, null]);
-+});
-+
-+test('positive totals and sizes are read as numbers', async () => {
-+    const page = await transport({ data: [{ id: 'a', bytes: '2048' }], meta: { total: 42 } }).list({});
-+    assert.equal(page.total, 42);
-+    assert.equal(page.items[0].size, 2048);
-+});
-```
-
----
-
-### Incident Patch 3: `5a6e7a72` (2026-12-22)
-**Commit Message**: Merge pull request #254 from sarankumar1325/fix/web-feed-numeric-entities
-
-# Conflicts:
-#	CHANGELOG.md
-
-**File**: `CHANGELOG.md` (modified, +3/-0)
-```diff
-@@ -93,6 +93,9 @@ the end of this file for historical context.
-   linked files are listed and fetched, linked directories are walked, and a
-   link back to an enclosing directory is skipped. Before, every link was
-   skipped even with the option on.
-+- RSS, Atom and sitemap connectors decode numeric character references
-+  (`&#039;`, `&#x2014;`) and `&apos;` in titles, links and summaries, which were
-+  shown as written.
- - A path parameter of the HTTP API whose percent escape does not decode, such as
-   `/v1/explain/%E0%A4%A`, is answered with a 400 `validation_error` instead of
-   a 500 `internal_error`.
-```
-
-**File**: `src/connectors/transports/web.ts` (modified, +9/-1)
-```diff
-@@ -17,7 +17,15 @@ import { connector_transport, type connector_transport_options } from './base.js
- import { extract_text } from './extractors/file_analysis.js';
- import type { source_capability, source_context, source_document, source_item, source_page, source_query } from './types.js';
- 
--const decode = (value: string) => value.replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1').replace(/&(amp|lt|gt|quot);/g, (entity) => ({ '&amp;': '&', '&lt;': '<', '&gt;': '>', '&quot;': '"' })[entity] ?? entity).trim();
-+const named_entities: Record<string, string> = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'" };
-+/** One XML character or entity reference, or the reference unchanged when it is unknown or out of range. */
-+const decode_entity = (entity: string, name: string) => {
-+    if (name[0] !== '#') return named_entities[name] ?? entity;
-+    const code = name[1] === 'x' || name[1] === 'X' ? Number.parseInt(name.slice(2), 16) : Number.parseInt(name.slice(1), 10);
-+    return Number.isInteger(code) && code > 0 && code <= 0x10ffff ? String.fromCodePoint(code) : entity;
-+};
-+// One left-to-right pass, so an escaped reference such as &amp;lt; decodes once, to &lt;.
-+const decode = (value: string) => value.replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1').replace(/&(#[0-9]+|#[xX][0-9a-fA-F]+|[a-zA-Z]+);/g, decode_entity).trim();
- const tag = (xml: string, name: string) => decode(xml.match(new RegExp(`<${name}(?:\\s[^>]*)?>([\\s\\S]*?)<\\/${name}>`, 'i'))?.[1] ?? '');
- 
- export type web_transport_options = connector_transport_options & { urls: string[]; id?: string; display_name?: string; headers?: Record<string, string> };
-```
-
-**File**: `src/connectors/transports/web_entities.test.ts` (added, +40/-0)
-```diff
-@@ -0,0 +1,40 @@
-+import test from 'node:test';
-+import assert from 'node:assert/strict';
-+import { rss_transport, sitemap_transport } from './web.js';
-+
-+const feed = (xml: string) => new rss_transport({
-+    feed_url: 'https://blog.example.test/feed.xml',
-+    requests_per_second: 1_000,
-+    fetch: async () => new Response(xml, { headers: { 'content-type': 'application/rss+xml' } }),
-+});
-+
-+test('feed titles decode numeric references and &apos;', async () => {
-+    const page = await feed(`<rss><channel><title>Blog</title>
-+        <item><title>It&#039;s here &#8212; &apos;v2&apos; &#x2764;</title><link>https://blog.example.test/a</link></item>
-+    </channel></rss>`).list({});
-+    assert.equal(page.items[0].name, "It's here \u2014 'v2' \u2764");
-+});
-+
-+test('zero-padded references decode, and an overlong one is kept', async () => {
-+    const page = await feed(`<rss><channel>
-+        <item><title>It&#000000039;s &#x00000027;ok&#x0000000000027; &#99999999999999999999;</title><link>https://blog.example.test/c</link></item>
-+    </channel></rss>`).list({});
-+    assert.equal(page.items[0].name, "It's 'ok' &#99999999999999999999;");
-+});
-+
-+test('an escaped reference is decoded once, and malformed or unknown ones are kept', async () => {
-+    const page = await feed(`<rss><channel>
-+        <item><title>&amp;lt;b&amp;gt; &amp;#039; &#; &#xZZ; &#0; &#1114112; &nbsp;</title><link>https://blog.example.test/b</link></item>
-+    </channel></rss>`).list({});
-+    assert.equal(page.items[0].name, '&lt;b&gt; &#039; &#; &#xZZ; &#0; &#1114112; &nbsp;');
-+});
-+
-+test('sitemap locations still decode &amp; in query strings', async () => {
-+    const sitemap = new sitemap_transport({
-+        sitemap_url: 'https://docs.example.test/sitemap.xml',
-+        requests_per_second: 1_000,
-+        fetch: async () => new Response('<urlset><url><loc>https://docs.example.test/p?a=1&amp;b=2</loc></url></urlset>'),
-+    });
-+    const page = await sitemap.list({});
-+    assert.equal(page.items[0].uri, 'https://docs.example.test/p?a=1&b=2');
-+});
+-// `::` and `0.0.0.0` are wildcard binds, not loopback: they accept traffic from every interface.
++// Only real loopback addresses: `127.x.x.x`, `localhost`, `::1`, and their IPv4-mapped forms.
++// `::`, `0.0.0.0` and other wildcard/routable binds must require an API key.
+ export function is_loopback_host(host: string): boolean {
+     const value = host.trim().toLowerCase().replace(/^\[|\]$/g, '');
+     if (!value) return false;
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #264** (2026-12-24): chore: bump version to 2.1.6 (@nullure)
+- **PR #263** (2026-12-24): chore: bump version to 2.1.5.1 (@nullure)
+- **PR #262** (2026-12-24): Release/2.1.5 (@nullure)
 - **PR #261** (2026-12-22): chore: release 2.1.5 with audit remediation (@nullure)
 - **PR #259** (2026-12-22): fix(dashboard, ci): clarify local replies and restore container checks (@loka0001)
 - **PR #256** (2026-12-17): Add a --type (memory_type) filter to LongMemory's memory list CLI command (@chiragroy2007)
-- **PR #255** (2026-12-22): fix(connectors): follow symbolic links when follow_symlinks is on (@sarankumar1325)
-- **PR #254** (2026-12-22): fix(connectors): decode numeric references and &apos; in feeds and sitemaps (@sarankumar1325)
-- **PR #253** (2026-12-22): fix(connectors): keep a zero total and item size in the REST connector (@sarankumar1325)
 
 ---
 
@@ -1548,37 +1180,32 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. security): close seven reported advisories
+## X. security): close two Qedix findings — path traversal in dashboard proxy and :: w
 
 **RULE**:
-When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in CaviraOSS/LongMemory. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `dashboard/app/api/longmemory/[...path]/route.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in CaviraOSS/LongMemory. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e18c6700`: security): close seven reported advisories. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `81adcd0e`: security): close two Qedix findings — path traversal in dashboard proxy and :: wildcard bind. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `dashboard/app/api/longmemory/[...path]/route.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-- Fixed seven code-level advisories:
-  - The dashboard proxy validates normalized path segments and the final
-    upstream URL, so `..` segments cannot escape `/v1` while the server API key
-    is attached.
-  - Entity records store a digest of context tokens instead of memory text, and
-    entity reads return neither context tokens nor drift context.
-  - Recall and explain enforce each asset's visibility and ACL, so teammates
-    cannot read private or denied assets from a shared project.
-  - Consolidation inherits the strictest source permission instead of emitting
-    unrestricted nodes, and consolidations that span privacy scopes are
-    readable by nobody.
-  - `longmemory serve` re-runs the API-key exposure guard after `--host` and
-    `--mcp-http` overrides.
-  - `::` and other wildcard binds are no longer classified as loopback, so they
-    require an API key.
-  - The HTTP server rejects unexpected `Host` headers on loopback binds and
-    cross-site `Origin` headers unless the origin is configured.
+// Reject URL-normalized paths that contain dot-segment traversal or suspicious chars.
+// Forward-slash nesting (e.g. /v1/recall) is fine — blocked by proxy_target_allowed.
+function normalized_path_safe(pathname: string): boolean {
+    const stripped = pathname.replace(/^\/+/, '')
+    if (!stripped) return true
+    if (/[\u005c\u0000-\u001f]/.test(stripped)) return false
+    if (stripped.split('/').some((segment) => segment === '.' || segment === '..')) return false
+    return true
+}
+
+        // Defense in depth: reject after WHATWG URL normalization strips `. / ..` segments.
+        if (!normalized_path_safe(candidate.pathname)) return forbidden(path)
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1588,7 +1215,7 @@ Subsystems managing TypeScript data structures, boundary deserialization, API pa
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e18c6700` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `81adcd0e` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
