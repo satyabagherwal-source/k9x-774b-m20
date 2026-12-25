@@ -21816,3 +21816,5 @@
 | `CYCLE-20261225-LPTZ` | `2026-12-25T10:29:03.623Z` | `flyhero/antumi` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15910, Rule 15912, Rule 15914` | Yes (`f2e74d3c...`) |
 | `CYCLE-2026-12-25-PROJ-EVOLVE` | `2026-12-25T10:29:44.750Z` | `xingrui7878-crypto-lokospace-ai-desktop` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-FE5E306A` [Domain H] | Yes (`12bbe365...`) |
 | `CYCLE-2026-12-25-PROJ-EVOLVE` | `2026-12-25T10:30:36.793Z` | `freenet-freenet-core` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-8BD82FC5` [Domain D] | Yes (`18b703f0...`) |
+| `CYCLE-20261225-IP9H` | `2026-12-25T10:54:42.533Z` | `NeuralNomadsAI/CodeNomad` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15915` | Yes (`2e554f51...`) |
+| `CYCLE-20261225-J0K1` | `2026-12-25T10:54:57.169Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15916` | Yes (`c98b6426...`) |

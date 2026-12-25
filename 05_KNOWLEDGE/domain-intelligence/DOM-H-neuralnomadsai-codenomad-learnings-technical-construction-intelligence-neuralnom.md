@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-14T17:14:02.188Z",
+  "timestamp": "2026-12-25T10:55:02.994Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-neuralnomadsai-codenomad-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [neuralnomadsai-codenomad-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-14T17:14:02.188Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-25T10:55:02.994Z`  
 > **Learning ID**: `LEARN-EVO-neuralnomadsai-codenomad-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 63%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 61%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from neuralnomadsai-codenomad-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/neuralnomadsai-codenomad-learnings.md`  
 > **Source**: github ([https://github.com/NeuralNomadsAI/CodeNomad](https://github.com/NeuralNomadsAI/CodeNomad))  
-> **Source Version**: `44ec7422`  
+> **Source Version**: `9220800c`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-14T17:13:43.431Z  
+> **Timestamp**: 2026-12-25T10:54:40.239Z  
 > **Learning ID**: `learn-github-neuralnomadsai-codenomad`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,17 +45,17 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/neuralnomadsai-codenomad-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NeuralNomadsAI/CodeNomad](https://github.com/NeuralNomadsAI/CodeNomad))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-14T17:13:43.425Z  
+> **Harvest Timestamp**: 2026-12-25T10:54:39.998Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
 
 ## 1. Context & Architectural Overview
 - **Repository / Resource**: `NeuralNomadsAI/CodeNomad`
-- **Description**: CodeNomad: The command center that puts AI coding on steroids.
+- **Description**: The Native Rust OpenCode Client for Developers
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 2684 stars
+- **Stars / Engagement**: 2732 stars
 
 ---
 
@@ -229,13 +229,7 @@ impl super::MapHeader {
             project: self.root.project.clone(),
             canonical: self.root.project_canonical.clone(),
             coordinator: self.root.coordinator_session_id.clone(),
-            coordinator_location: self.coordinator.as_ref().and_then(|actor| {
-                let location = &actor["location"];
-                Some((
-                    location["directory"].as_str()?.into(),
-                    location["workspaceID"].as_str().map(str::to_owned),
-                ))
-            }),
+            coordinator_location: self.directory.clone().map(|directory| (directory, None)),
         }
     }
 }
@@ -305,7 +299,7 @@ fn control_post(
     backend: &Backend,
     url: reqwest::Url,
     request: &LifecycleRequest,
-) -> reqwest::RequestBuilder {
+) -> crate::http::RequestBuilder {
     backend
         .client
         .post(url)
@@ -361,7 +355,1014 @@ mod tests {
             project: "proj_1".into(),
             canonical: "/repo".into(),
             coordinator: "ses_root".into(),
-            coordinator_location: Some(
+            coordinator_location: Some(("/repo".into(), None)),
+        };
+        for (expected, revision) in [(3, 8), (5, 11)] {
+            let request = LifecycleRequest::new(LifecycleAction::Start, expected, false).unwrap();
+            let body = json!({"mi
+```
+
+### Core Architecture Module: `crates/codenomad-client/src/stream/catalogue/queue.rs`
+```
+use crate::transport::WorkspaceEvent;
+use std::collections::VecDeque;
+
+const MAX_WORKSPACE_EVENTS: usize = 256;
+const MAX_WORKSPACE_EVENT_BYTES: usize = 512 * 1024;
+
+#[derive(Default)]
+pub(super) struct WorkspaceEventQueue {
+    events: VecDeque<(WorkspaceEvent, usize)>,
+    pub(super) bytes: usize,
+}
+
+impl WorkspaceEventQueue {
+    pub(super) fn clear(&mut self) {
+        self.events.clear();
+        self.bytes = 0;
+    }
+
+    pub(super) fn push(&mut self, event: WorkspaceEvent) -> bool {
+        let size = workspace_event_bytes(&event);
+        if size > MAX_WORKSPACE_EVENT_BYTES {
+            return true;
+        }
+        let mut overflow = false;
+        while self.events.len() >= MAX_WORKSPACE_EVENTS
+            || self.bytes.saturating_add(size) > MAX_WORKSPACE_EVENT_BYTES
+        {
+            let Some((_, dropped)) = self.events.pop_front() else {
+                break;
+            };
+            self.bytes = self.bytes.saturating_sub(dropped);
+            overflow = true;
+        }
+        self.bytes = self.bytes.saturating_add(size);
+        self.events.push_back((event, size));
+        overflow
+    }
+
+    pub(super) fn drain(&mut self) -> impl Iterator<Item = WorkspaceEvent> + '_ {
+        self.bytes = 0;
+        self.events.drain(..).map(|(event, _)| event)
+    }
+}
+
+fn workspace_event_bytes(event: &WorkspaceEvent) -> usize {
+    match event {
+        WorkspaceEvent::FilesChanged {
+            workspace_id,
+            changes,
+        } => changes.iter().fold(workspace_id.len() + 64, |acc, change| {
+            acc.saturating_add(change.directory.len())
+                .saturating_add(change.path.len())
+                .saturating_add(64)
+        }),
+        WorkspaceEvent::NativeFilesystemChanged { workspace_id }
+        | WorkspaceEvent::WorktreesChanged { workspace_id }
+        | WorkspaceEvent::ShellExited { workspace_id }
+        | WorkspaceEvent::Stopped { workspace_id, .. } => workspace_id.len() + 64,
+        WorkspaceEvent::SessionJobsChanged {
+            workspace_id,
+            session_id,
+        } => workspace_id
+            .len()
+            .saturating_add(session_id.len())
+            .saturating_add(64),
+        WorkspaceEvent::IntegrationsChanged {
+            workspace_id,
+            directory,
+            ..
+        } => workspace_id.len() + directory.as_ref().map_or(0, String::len) + 64,
+        WorkspaceEvent::TemporaryChanged { folders } => folders
+            .iter()
+            .fold(64usize, |acc, folder| acc.saturating_add(folder.len() + 32)),
+        WorkspaceEvent::SessionGoalChanged {
+            workspace_id,
+            session_id,
+            snapshot,
+        } => {
+            let goal_bytes = match snapshot {
+                crate::session_goal::Snapshot::Goal(Some(goal)) => {
+                    goal.id.len()
+                        + goal.objective.len()
+                        + goal.reason.as_ref().map_or(0, String::len)
+                }
+                _ => 0,
+            };
+            workspace_id
+                .len()
+                .saturating_add(session_id.len())
+                .saturating_add(goal_bytes)
+                .saturating_add(64)
+        }
+        _ => 64,
+    }
+}
+
+```
+
+### Core Architecture Module: `crates/codenomad-desktop-webview/page/engine-cases.ts`
+```
+/** Parity cases of the page engine for its Rust port in the Tauri host (`engine.cases.json`, written by
+ * `scripts/build-page-function-registry.ts`, checked by driver.test.ts): outlines, key chords and the exact
+ * operation sequence each action sends to a scripted page, checkpoints included. */
+import { readFileSync } from "node:fs"
+import { bindRefs, performAction } from "./actions"
+import { operationDriver } from "./driver"
+import { keyChord } from "./keys"
+import type { RefAction } from "./parse"
+import type { PageOperation, SemanticNode } from "./protocol"
+import { semanticTree, snapshotTree } from "./semantic-tree"
+import { renderSnapshot, type AxNode, type SnapshotOptions } from "./snapshot"
+
+type Spec = [role: string, name?: string, extra?: Record<string, unknown>, children?: Spec[]]
+function tree(spec: Spec): AxNode[] {
+  const nodes: AxNode[] = []
+  let next = 0
+  const add = ([role, name, extra = {}, children = []]: Spec, parentId?: string): string => {
+    const nodeId = `n${++next}`
+    const { props, ...rest } = extra as { props?: Record<string, unknown> }
+    const node: AxNode = { nodeId, ...(parentId ? { parentId } : {}), backendDOMNodeId: next, role: { value: role },
+      ...(name !== undefined ? { name: { value: name } } : {}),
+      ...(props ? { properties: Object.entries(props).map(([key, value]) => ({ name: key, value: { value } })) } : {}), ...rest }
+    nodes.push(node)
+    node.childIds = children.map(child => add(child, nodeId))
+    return nodeId
+  }
+  add(spec)
+  return nodes
+}
+
+function pages(): Record<string, AxNode[]> {
+  let seed = 11
+  const random = () => (seed = (seed * 1_103_515_245 + 12_345) % 2_147_483_648) / 2_147_483_648
+  const grow = (depth: number): Spec => [["group", "button", "region", "list", "listitem"][Math.floor(random() * 5)],
+    `Node ${Math.floor(random() * 1e6)} `.repeat(1 + Math.floor(random() * 3)), random() < 0.2 ? { props: { focusable: true, expanded: random() < 0.5 } } : {},
+    depth > 4 ? [] : Array.from({ length: Math.floor(random() * 6) }, () => grow(depth + 1))]
+  return {
+    fixture: JSON.parse(readFileSync(new URL("./driver.fixture.json", import.meta.url), "utf8")),
+    form: tree(["RootWebArea", "", { props: { focusable: true } }, [["none", "", { ignored: true }, [["main", "", {}, [
+      ["LabelText", "", {}, [["StaticText", "Title ", {}, [["InlineTextBox", "Title "]]],
+        ["textbox", "Title ", { value: { value: "Prefilled" }, props: { focusable: true, editable: "plaintext" } }, [["generic", "", { props: { editable: "plaintext" } }, [["StaticText", "Prefilled"]]]]]]],
+      ["combobox", "Scenario ", { value: { value: "Wayfinder" }, props: { focusable: true, expanded: false } }, [["MenuListPopup", "", {}, [
+        ["option", "Flexible mission", { props: { selected: false } }], ["option", "Wayfinder", { props: { selected: true } }], ["option", "Debugging", { props: { disabled: true } }]]]]],
+      ["generic", "Notes", { value: { value: "Old notes" }, props: { focusable: true, editable: "richtext" } }, [["StaticText", "Old notes"]]],
+      ["list", "", {}, [["listitem", "", { props: { level: 1 } }, [["ListMarker", " "], ["StaticText", "Session A"], ["button", "X", { description: { value: "Delete session" } }, [["StaticText", "X"]]]]]]],
+      ["checkbox", "Remember", { props: { checked: "true", required: true, invalid: "true" } }], ["switch", "Dark", { props: { checked: false, pressed: "mixed" } }],
+      ["slider", "Volume", { value: { value: 55.5 } }], ["heading", "Plans", { props: { level: 2 } }], ["link", "Docs   page", { props: { url: "https://example.test/" + "x".repeat(130) } }],
+      ["region", "Mission editor", {}, [["paragraph", "", {}, [["StaticText", "Mission"]]]]],
+      ["button", "Agent : Aucun", {}, [["StaticText", "Agent :"], ["StaticText", "Aucun"]]], ["image", ""], ["img", "Logo"],
+      ["textbox", "É" + "é".repeat(130), { value: { value: "😀 emoji" } }], ["button", "Save", { description: { value: "save" }, props: { disabled: true, busy: "true" } }],
+    ]]]]]]),
+    transcript: tree(["RootWebArea", "", {}, [["toolbar", "Conversation", {}, [["button", "Search"], ["button", "Stop"]]],
+      ["log", "Transcript", {}, Array.from({ length: 300 }, (_, index) => ["article", `Message ${index}`, {}, [["paragraph", "", {}, [["StaticText", `Body of message ${index} `.repeat(4)]]]]] as Spec)],
+      ["form", "Composer", {}, [["textbox", "Message", { value: { value: "Draft" } }], ["button", "Send"]]]]]),
+    random: tree(["RootWebArea", "", {}, Array.from({ length: 6 }, () => grow(0))]),
+    empty: tree(["RootWebArea", "", {}, [["generic", ""]]]),
+  }
+}
+
+const SNAPSHOTS: Array<[string, SnapshotOptions]> = [["fixture", {}], ["fixture", { query: "plan" }], ["fixture", { rootBackendNodeId: 14 }], ["fixture", { budget: 200 }],
+  ["form", {}], ["form", { query: "SESSION" }], ["form", { query: "listitem" }], ["form", { query: "55.5" }], ["form", { query: "missing" }], ["form", { budget: 300 }],
+  ["form", { rootBackendNodeId: 22 }], ["transcript", { budget: 4_000 }], ["transcript", { budget: 200 }], ["transcript", {}], ["random", { budget: 200 }],
+  ["random", { budget: 1_000 }], ["random", { budget: 5_000 }], ["random", {}], ["empty", {}], ["random", { budget: 600, query: "node" }]]
+
+const CHORDS = ["a", "A", "Enter", "Space", "space", "Escape", "esc", "arrowdown", "F5", "f12", "/", "?", "Control+Shift+K", "Shift+Tab", "Shift+a",
+  "Mod+k", "ctrl+cmd+alt+x", "+", "Alt+0", "Shift+1", "Hyper+Q", "Enterr", "Control+", "é", "Shift++", "x".repeat(65), " Control + k "]
+
+/** A scripted page over the fixture's nodes: boxes per node, an overlay over node 13, select failures. */
+function scripted(nodes: SemanticNode[], log: unknown[]) {
+  const box = (node: number) => node === 14 ? undefined : { x: 20 + (node % 7) * 100, y: 40 + node * 20, w: 80, h: 16 }
+  return async (operation: PageOperation): Promise<Record<string, unknown>> => {
+    log.push(operation)
+    switch (operation.op) {
+      case "tree": return { nodes }
+      case "resolve": if (operation.node === 999) throw new Error("No node with given id"); return { handle: `h${operation.node}` }
+      case "geometry": { const b = box(operation.node); return { quads: b ? [[b.x, b.y, b.x + b.w, b.y, b.x + b.w, b.y + b.h, b.x, b.y + b.h]] : [] } }
+      case "viewport": return { width: 800, height: 600 }
+      case "hit-test": { const node = [10, 11, 12, 13, 15, 16].find(id => { const b = box(id)!; return operation.x >= b.x && operation.x < b.x + b.w && operation.y >= b.y && operation.y < b.y + b.h })
+        return node === 13 ? { node: 11 } : node === undefined ? {} : { node } }
+      case "call": {
+        const handle = operation.handle
+        switch (operation.function) {
+          case "option-click": return handle === "h15" ? { value: ["Pro"] } : handle === "h14" ? { exception: "Error: codenomad:is-select\n    at <anonymous>" } : { value: null }
+          case "field": return { handle: `f${handle}` }
+          case "prepare": return handle === "fh16" ? { value: "append" } : handle === "fh10" ? { exception: "Error: codenomad:not-text" } : { value: "insert" }
+          case "read-value": return { value: "typed" }
+          case "select": return handle === "h13" ? { exception: "Error: codenomad:no-option:Gold" } : { value: ["Pro"] }
+          case "receives": return { value: 'div "Overlay"' }
+          case "describe": return { value: 'textbox "Name"' }
+          case "active-element": return { handle: "active" }
+          case "document-root": return { handle: "document" }
+          case "contains": return { value: (operation.args[0] as string) === "Save" }
+          case "input-acceptance": return { value: { inputDelayMs: 0 } }
+          case "mark-input": return { value: 1_700_000_000.5 }
+          case "unmark-input": return { value: true }
+          case "focus": return handle === "h10" ? { exception: "Error: codenomad:unfocusable" } : { value: null }
+          default: return { value: null }
+        }
+      }
+      default: return {}
+    }
+  }
+}
+
+const ACTIONS: RefAction[] = [
+  { action: "click", ref: "e11" }, { action: "click", ref: "e11", button: "right" }, { action: "click", ref: "e14" }, { action: "click", ref: "e15" },
+  { action: "click", ref: "e13" }, { action: "click", ref: "e999" }, { action: "type", ref: "e12", text: "abc", clear: true },
+  { action: "type", ref: "e12", text: "", clear: true }, { action: "type", ref: "e16", text: "7", clear: false }, { action: "type", ref: "e10", text: "x", clear: true },
+  { action: "select", ref: "e14", values: ["Pro"] }, { action: "select", ref: "e13", values: ["Gold"] }, { action: "hover", ref: "e12" }, { action: "hover", ref: "e14" },
+  { action: "drag", ref: "e11", to: "e12" }, { action: "scroll", direction: "down", amount: 300 }, { action: "scroll", ref: "e12", direction: "left", amount: 40 },
+  { action: "press", key: "Control+K" }, { action: "press", key: "Enter", ref: "e12" }, { action: "press", key: "a", ref: "e10" },
+  { action: "wait", text: "Save", gone: false, timeout: 0 }, { action: "wait", text: "Save", gone: true, timeout: 0 }, { action: "wait", text: "Other", gone: false, timeout: 0 },
+]
+
+export async function engineCases() {
+  const all = pages()
+  const snapshots = SNAPSHOTS.map(([page, options]) => {
+    const nodes = semanticTree(all[page])
+    try {
+      const { text, collapsed } = renderSnapshot(snapshotTree(nodes), id => `e${id}`, options)
+      return { page, options, text, collapsed }
+    } catch (error) { return { page, options, error: (error as Error).message } }
+  })
+  const keys = CHORDS.flatMap(chord => (["win32", "darwin"] as const).map(platform => {
+    try { return { chord, platform, events: keyChord(chord, platform) } } catch (error) { return { chord, platform, error: (error as Error).message } }
+  }))
+  const nodes = semanticTree(all.fixture)
+  const actions = []
+  for (const mark of [true, false]) for (const action of ACTIONS) {
+    const log: unknown[] = []
+    const send = scripted(nodes, log)
+
+```
+
+### Core Architecture Module: `crates/codenomad-desktop-webview/src/linux_impl/lifecycle.rs`
+```
+//! Linux X11/GTK host window and `WebKitGTK` lifecycle, geometry, profile, visibility, and teardown.
+use super::{
+    Inner, PlatformWebView, X11Host, popup, pump_glib_nonblocking, signals::connect_signals,
+};
+use crate::{
+    Bounds, CreateConfig, ParentWindow, ViewKind, Wake, WebViewError, WebViewEvent, extract_origin,
+};
+use gdkx11::{X11Display, X11Window};
+use gtk::{gdk, gio, prelude::*};
+use std::{
+    cell::{Cell, RefCell},
+    collections::VecDeque,
+    ffi::c_void,
+    fs,
+    os::raw::c_ulong,
+    rc::Rc,
+};
+use webkit2gtk::{
+    CookieManagerExt, CookiePersistentStorage, SettingsExt, UserContentInjectedFrames,
+    UserContentManagerExt, UserScript, UserScriptInjectionTime, WebContext, WebView, WebViewExt,
+    WebsiteDataManager, WebsiteDataManagerExt,
+};
+use x11_dl::xlib::Xlib;
+
+fn ensure_gtk_x11() -> Result<X11Display, WebViewError> {
+    if !gtk::is_initialized() {
+        // Force GDK to connect to X11 so foreign X11 windows from winit work even under XWayland.
+        gdk::set_allowed_backends("x11");
+        gtk::init().map_err(|_| WebViewError::RuntimeInitFailed)?;
+    }
+    let display = gdk::Display::default().ok_or(WebViewError::RuntimeInitFailed)?;
+    display
+        .downcast::<X11Display>()
+        .map_err(|_| WebViewError::UnsupportedPlatform)
+}
+
+impl PlatformWebView {
+    pub(crate) fn create(config: CreateConfig, wake: Wake) -> Result<Self, WebViewError> {
+        let parent_xid = match config.parent {
+            ParentWindow::Wayland => return Err(WebViewError::UnsupportedPlatform),
+            ParentWindow::X11(xid) if xid != 0 => xid as c_ulong,
+            _ => return Err(WebViewError::InvalidWindowHandle),
+        };
+
+        let x11_gdk_display = ensure_gtk_x11()?;
+        let xlib = Xlib::open().map_err(|_| WebViewError::RuntimeInitFailed)?;
+        let raw_gdk_display = x11_gdk_display.as_ptr();
+        // SAFETY: `raw_gdk_display` is a live `GdkX11Display` owned by GTK's default display.
+        let x11_display = unsafe { gdkx11::ffi::gdk_x11_display_get_xdisplay(raw_gdk_display) };
+        if x11_display.is_null() {
+            return Err(WebViewError::RuntimeInitFailed);
+        }
+
+        if fs::create_dir_all(&config.storage_directory).is_err() {
+            return Err(WebViewError::StorageInitFailed);
+        }
+
+        // Realize a borderless GTK window with its own GdkX11Window (keeping GTK's frame clock
+        // and widget-window registration intact) and reparent it directly into Rune's X11 window
+        // before mapping, so no WM frame or flicker ever appears.
+        let gtk_window = gtk::Window::new(gtk::WindowType::Toplevel);
+        gtk_window.set_decorated(false);
+        gtk_window.set_skip_taskbar_hint(true);
+        gtk_window.set_skip_pager_hint(true);
+        gtk_window.set_default_size(1, 1);
+        let vbox = gtk::Box::new(gtk::Orientation::Vertical, 0);
+        gtk_window.add(&vbox);
+        gtk_window.realize();
+
+        let Some(gdk_window) = gtk_window.window() else {
+            unsafe { gtk_window.destroy() };
+            return Err(WebViewError::RuntimeInitFailed);
+        };
+        let Ok(x11_gdk_window) = gdk_window.downcast::<X11Window>() else {
+            unsafe { gtk_window.destroy() };
+            return Err(WebViewError::UnsupportedPlatform);
+        };
+        let child_window = x11_gdk_window.xid() as c_ulong;
+        if child_window == 0 {
+            unsafe { gtk_window.destroy() };
+            return Err(WebViewError::RuntimeInitFailed);
+        }
+        // SAFETY: `x11_display`, `child_window`, and `parent_xid` are live X11 handles on the
+        // same display; reparenting while unmapped embeds the GTK window inside Rune's surface.
+        unsafe {
+            (xlib.XReparentWindow)(x11_display as *mut _, child_window, parent_xid, 0, 0);
+            (xlib.XSync)(x11_display as *mut _, 0);
+        }
+
+        // Configure `WebKitWebsiteDataManager` matching Tauri/wry (`browser/shared-v1` + `cookies`).
+        let data_dir_str = config.storage_directory.to_string_lossy();
+        let data_manager = WebsiteDataManager::builder()
+            .base_cache_directory(&*data_dir_str)
+            .base_data_directory(&*data_dir_str)
+            .build();
+        if let Some(cookie_manager) = data_manager.cookie_manager() {
+            let cookie_path = config.storage_directory.join("cookies");
+            cookie_manager.set_persistent_storage(
+                &cookie_path.to_string_lossy(),
+                CookiePersistentStorage::Text,
+            );
+        }
+        let web_context = WebContext::builder()
+            .website_data_manager(&data_manager)
+            .build();
+
+        let webview = WebView::with_context(&web_context);
+        if config.kind == ViewKind::WebPreview {
+            let manager = webview
+                .user_content_manager()
+                .ok_or(WebViewError::RuntimeInitFailed)?;
+            manager.add_script(&UserScript::for_world(
+                crate::webkit_history::SCRIPT,
+                UserContentInjectedFrames::AllFrames,
+                UserScriptInjectionTime::Start,
+                "codenomad-browser",
+                &[],
+                &[],
+            ));
+            if !config.restricted && config.allowed_path_prefix.is_none() {
+                popup::install_feature_fallback(&webview, &manager);
+            }
+        }
+        // Remote previews behave like local ones; only offline documents stay locked down.
+        let locked = config.restricted && config.kind == ViewKind::OfflineHtml;
+        if let Some(settings) = WebViewExt::settings(&webview) {
+            settings.set_enable_developer_extras(config.kind == ViewKind::WebPreview);
+            settings.set_javascript_can_open_windows_automatically(
+                !config.restricted && config.kind == ViewKind::SideCar,
+            );
+            if config.initial_mobile.is_some() {
+                settings.set_user_agent(Some(crate::WEBKIT_MOBILE_USER_AGENT));
+            }
+        }
+        if locked {
+            webview.set_has_tooltip(false);
+        }
+        if let Some([width, height]) = config.initial_mobile {
+            webview.set_size_request(width as i32, height as i32);
+            gtk_window.resize(width as i32, height as i32);
+        }
+        vbox.pack_start(&webview, true, true, 0);
+
+        // Realize child widgets while keeping the host window unmapped until explicit bounds and
+        // unoccluded visibility arrive.
+        vbox.show_all();
+        gtk_window.hide();
+
+        let initial_origin = extract_origin(&config.initial_url);
+        let allowed_sidecar_scope = config
+            .allowed_path_prefix
+            .and_then(|prefix| initial_origin.clone().map(|origin| (origin, prefix)));
+        let direct = config.kind == ViewKind::WebPreview
+            && !config.restricted
+            && allowed_sidecar_scope.is_none();
+
+        let inner = Rc::new(RefCell::new(Inner {
+            kind: config.kind,
+            restricted: locked,
+            direct,
+            disposed: false,
+            allow_next_offline_load: false,
+            load_failed: false,
+            history_flags: (false, false),
+            popup_pump: Rc::default(),
+            allowed_sidecar_scope,
+            current_origin: initial_origin,
+            pending_initial_url: Some(config.initial_url.clone()),
+            cookies_pending: config.initial_cookies.len(),
+            last_bounds: None,
+            last_visible: Some(false),
+            events: VecDeque::new(),
+            popups: Vec::new(),
+            wake,
+        }));
+
+        connect_signals(&inner, &web_context, &webview, !config.restricted);
+
+        if config.initial_cookies.is_empty() {
+            if let Ok(mut guard) = inner.try_borrow_mut() {
+                guard.pending_initial_url = None;
+            }
+            webview.load_uri(&config.initial_url);
+        } else if let Some(cookie_manager) = data_manager.cookie_manager() {
+            let remaining = Rc::new(Cell::new(config.initial_cookies.len()));
+            for seed in &config.initial_cookies {
+                let mut cookie =
+                    soup::Cookie::new(&seed.name, &seed.value, &seed.domain, &seed.path, -1);
+                cookie.set_http_only(seed.http_only);
+                cookie.set_secure(seed.secure);
+                let rem = Rc::clone(&remaining);
+                let weak_inner = Rc::downgrade(&inner);
+                let weak_view = webview.downgrade();
+                cookie_manager.add_cookie(&mut cookie, None::<&gio::Cancellable>, move |_| {
+                    let left = rem.get().saturating_sub(1);
+                    rem.set(left);
+                    if left == 0
+                        && let Some(inner_rc) = weak_inner.upgrade()
+                        && let Some(view) = weak_view.upgrade()
+                    {
+                        let url_to_load = inner_rc.try_borrow_mut().ok().and_then(|mut guard| {
+                            guard.cookies_pending = 0;
+                            if guard.disposed {
+                                None
+                            } else {
+                                guard.pending_initial_url.take()
+                            }
+                        });
+                        if let Some(url) = url_to_load {
+                            view.load_uri(&url);
+                        }
+                    }
+                });
+            }
+        } else {
+            if let Ok(mut guard) = inner.try_borrow_mut() {
+                guard.cookies_pending = 0;
+                guard.pending_initial_url = None;
+            }
+            webview.load_uri(&config.initial_url);
+        }
+
+        if let Ok(mut guard) = inner.try_borrow_mut() {
+            guard.push_event(WebViewEvent::Ready);
+        }
+
+        pump_glib_nonblocking(16);
+
+        Ok(Self {
+            mobile: config.initial_mobile,
+            inner,
+            webview: Some(webview),
+            x11: Some(X11Host {
+                xlib,
+               
+```
+
+### Core Architecture Module: `crates/codenomad-desktop-webview/src/macos_impl/lifecycle.rs`
+```
+//! macOS `WKWebView` creation, reparenting, geometry, profile, visibility, and teardown.
+use super::{
+    Inner, PlatformWebView,
+    delegate::RuneWebViewDelegate,
+    support::{
+        ObservedLocation, appkit_frame_for_bounds, build_ns_cookie, load_url_on_webview,
+        select_data_store,
+    },
+};
+use crate::{
+    Bounds, CreateConfig, ParentWindow, ViewKind, Wake, WebViewError, WebViewEvent, extract_origin,
+};
+use block2::RcBlock;
+use objc2::{rc::Retained, runtime::ProtocolObject};
+use objc2_app_kit::NSView;
+use objc2_core_foundation::{CGPoint, CGRect, CGSize};
+use objc2_foundation::{MainThreadMarker, NSHTTPCookie, NSString, ns_string};
+use objc2_web_kit::{
+    WKContentWorld, WKNavigationDelegate, WKUIDelegate, WKUserScript, WKUserScriptInjectionTime,
+    WKWebView, WKWebViewConfiguration, WKWebsiteDataStore,
+};
+use std::{
+    cell::{Cell, RefCell},
+    collections::VecDeque,
+    ptr::NonNull,
+    rc::Rc,
+};
+
+impl PlatformWebView {
+    pub(crate) fn create(config: CreateConfig, wake: Wake) -> Result<Self, WebViewError> {
+        let mtm = MainThreadMarker::new().ok_or(WebViewError::RuntimeInitFailed)?;
+        let ParentWindow::AppKit(ns_view_ptr) = config.parent else {
+            return Err(WebViewError::InvalidWindowHandle);
+        };
+        let parent_ptr =
+            NonNull::new(ns_view_ptr as *mut NSView).ok_or(WebViewError::InvalidWindowHandle)?;
+
+        let initial_origin = extract_origin(&config.initial_url);
+        let allowed_sidecar_scope = config
+            .allowed_path_prefix
+            .and_then(|prefix| initial_origin.clone().map(|origin| (origin, prefix)));
+
+        let cookies: Vec<Retained<NSHTTPCookie>> = config
+            .initial_cookies
+            .iter()
+            .filter_map(build_ns_cookie)
+            .collect();
+
+        let inner = Rc::new(RefCell::new(Inner {
+            kind: config.kind,
+            direct: config.kind == ViewKind::WebPreview
+                && !config.restricted
+                && allowed_sidecar_scope.is_none(),
+            disposed: false,
+            allow_next_offline_load: false,
+            allowed_sidecar_scope,
+            current_origin: initial_origin,
+            navigation: None,
+            pending_initial_url: Some(config.initial_url.clone()),
+            cookies_pending: cookies.len(),
+            last_frame: None,
+            last_visible: Some(false),
+            events: VecDeque::new(),
+            popups: Vec::new(),
+            wake,
+        }));
+
+        // Remote previews behave like local ones; only offline documents stay locked down.
+        let locked = config.restricted && config.kind == ViewKind::OfflineHtml;
+        let store = select_data_store(config.kind, config.data_store_identifier, mtm);
+        let wk_config = unsafe { WKWebViewConfiguration::new(mtm) };
+        unsafe {
+            wk_config.setWebsiteDataStore(&store);
+            if config.kind == ViewKind::WebPreview {
+                // The controller retains the script and its isolated world for this view.
+                let world = WKContentWorld::worldWithName(ns_string!("codenomad-browser"), mtm);
+                let script =
+                    WKUserScript::initWithSource_injectionTime_forMainFrameOnly_inContentWorld(
+                        mtm.alloc::<WKUserScript>(),
+                        &NSString::from_str(crate::webkit_history::SCRIPT),
+                        WKUserScriptInjectionTime::AtDocumentStart,
+                        false,
+                        &world,
+                    );
+                let controller = wk_config.userContentController();
+                controller.addUserScript(&script);
+                if inner.borrow().direct {
+                    let script = WKUserScript::initWithSource_injectionTime_forMainFrameOnly(
+                        mtm.alloc(),
+                        &NSString::from_str(include_str!("../webkit-popup.js")),
+                        WKUserScriptInjectionTime::AtDocumentStart,
+                        false,
+                    );
+                    controller.addUserScript(&script);
+                }
+            }
+            let prefs = wk_config.preferences();
+            #[allow(deprecated)]
+            prefs.setJavaScriptCanOpenWindowsAutomatically(
+                !config.restricted && config.kind == ViewKind::SideCar,
+            );
+        }
+
+        let [width, height] = config.initial_mobile.unwrap_or([1, 1]).map(f64::from);
+        let initial_frame = CGRect::new(CGPoint::new(0.0, 0.0), CGSize::new(width, height));
+        let webview = unsafe {
+            WKWebView::initWithFrame_configuration(
+                mtm.alloc::<WKWebView>(),
+                initial_frame,
+                &wk_config,
+            )
+        };
+
+        let delegate = RuneWebViewDelegate::new(Rc::downgrade(&inner), mtm);
+        unsafe {
+            webview.setHidden(true);
+            if config.initial_mobile.is_some() {
+                webview
+                    .setCustomUserAgent(Some(&NSString::from_str(crate::WEBKIT_MOBILE_USER_AGENT)));
+            }
+            webview.setAllowsBackForwardNavigationGestures(false);
+            if locked {
+                webview.setAllowsLinkPreview(false);
+            }
+            let nav_proto: &ProtocolObject<dyn WKNavigationDelegate> =
+                ProtocolObject::from_ref(&*delegate);
+            let ui_proto: &ProtocolObject<dyn WKUIDelegate> = ProtocolObject::from_ref(&*delegate);
+            webview.setNavigationDelegate(Some(nav_proto));
+            webview.setUIDelegate(Some(ui_proto));
+            // SAFETY: `parent_ptr` comes from Rune's live `AppKitWindowHandle::ns_view` on main thread.
+            parent_ptr.as_ref().addSubview(&webview);
+        }
+
+        if cookies.is_empty() {
+            if let Ok(mut guard) = inner.try_borrow_mut() {
+                guard.pending_initial_url = None;
+            }
+            load_url_on_webview(&webview, &config.initial_url)?;
+        } else {
+            let cookie_store = unsafe { store.httpCookieStore() };
+            let remaining = Rc::new(Cell::new(cookies.len()));
+            for cookie in cookies {
+                let rem = Rc::clone(&remaining);
+                let weak_inner = Rc::downgrade(&inner);
+                let webview_ref = webview.clone();
+                let block = RcBlock::new(move || {
+                    let left = rem.get().saturating_sub(1);
+                    rem.set(left);
+                    if left == 0
+                        && let Some(inner_rc) = weak_inner.upgrade()
+                    {
+                        let url_to_load = inner_rc.try_borrow_mut().ok().and_then(|mut guard| {
+                            guard.cookies_pending = 0;
+                            if guard.disposed {
+                                None
+                            } else {
+                                guard.pending_initial_url.take()
+                            }
+                        });
+                        if let Some(url) = url_to_load {
+                            let _ = load_url_on_webview(&webview_ref, &url);
+                        }
+                    }
+                });
+                // SAFETY: `cookie_store` and `cookie` are valid main-thread ObjC objects.
+                unsafe {
+                    cookie_store.setCookie_completionHandler(&cookie, Some(&block));
+                }
+            }
+        }
+
+        if let Ok(mut guard) = inner.try_borrow_mut() {
+            guard.push_event(WebViewEvent::Ready);
+        }
+
+        Ok(Self {
+            mobile: config.initial_mobile,
+            observed_location: ObservedLocation::default(),
+            history: RefCell::default(),
+            inner,
+            webview: Some(webview),
+            _delegate: Some(delegate),
+            popup_window: None,
+        })
+    }
+
+    pub(crate) fn reparent(&mut self, parent: ParentWindow) -> Result<(), WebViewError> {
+        let _main = MainThreadMarker::new().ok_or(WebViewError::RuntimeInitFailed)?;
+        let ParentWindow::AppKit(address) = parent else {
+            return Err(WebViewError::InvalidWindowHandle);
+        };
+        let parent =
+            NonNull::new(address as *mut NSView).ok_or(WebViewError::InvalidWindowHandle)?;
+        let view = self
+            .webview
+            .as_ref()
+            .ok_or(WebViewError::RuntimeInitFailed)?;
+        // SAFETY: Rune supplies a live content view on the AppKit thread. Keep
+        // both the WKWebView and its old superview retained across the move.
+        unsafe {
+            let old = view.superview().ok_or(WebViewError::InvalidWindowHandle)?;
+            let destination = parent.as_ref();
+            destination.addSubview(view);
+            if !view
+                .superview()
+                .is_some_and(|v| std::ptr::eq(&*v, destination))
+            {
+                old.addSubview(view);
+                return Err(WebViewError::InvalidWindowHandle);
+            }
+        }
+        self.inner.borrow_mut().last_frame = None;
+        Ok(())
+    }
+
+    pub(crate) fn set_bounds(&mut self, bounds: Bounds, scale: f64) -> Result<(), WebViewError> {
+        let Some(webview) = self.webview.clone() else {
+            return Ok(());
+        };
+        let disposed = self.inner.try_borrow().map(|g| g.disposed).unwrap_or(true);
+        if disposed {
+            return Ok(());
+        }
+        // SAFETY: `webview` is a live main-thread `WKWebView`.
+        let Some(superview) = (unsafe { webview.superview() }) else {
+            return Ok(());
+        };
+        let (parent_height, is_flipped) = (superview.frame().size.height, superview.isFlipped());
+        let frame = appkit_frame_for_bounds(bounds, scale, parent_height, is_flipped);
+
+        let unchanged = self
+            .inner
+            .try_borrow()
+            .map(|g| g.last_frame == Some(frame))
+            .unwrap_or(false);
+        if unchanged {
+            return Ok(());
+        }
+        webview.setFrame(frame);
+        if let Ok(mut guard) =
+```
+
+### Core Architecture Module: `crates/codenomad-desktop-webview/src/windows_impl/lifecycle.rs`
+```
+//! Async WebView2 environment/controller lifecycle, attachment, teardown, and pending-op replay.
+use super::{
+    Inner, MAX_OFFLINE_HTML_BYTES, PlatformWebView, RECT, diagnostics, env, handlers, mobile,
+};
+use crate::{Bounds, CookieSeed, ViewKind, WebViewError, WebViewEvent, extract_origin};
+use std::{
+    cell::{Cell, RefCell},
+    ffi::c_void,
+    path::Path,
+    rc::Rc,
+};
+use webview2_com::{
+    CoTaskMemPWSTR, CreateCoreWebView2ControllerCompletedHandler,
+    CreateCoreWebView2EnvironmentCompletedHandler,
+    Microsoft::Web::WebView2::Win32::{
+        CreateCoreWebView2EnvironmentWithOptions, ICoreWebView2, ICoreWebView2Controller,
+        ICoreWebView2Environment10, ICoreWebView2EnvironmentOptions,
+    },
+};
+use windows::Win32::Foundation::HWND;
+use windows_core::{Interface, PCWSTR};
+
+pub(super) fn close_controller(controller: ICoreWebView2Controller) {
+    // SAFETY: `controller` is uniquely owned on the STA thread and no RefCell borrow is held.
+    let _ = unsafe { controller.SetIsVisible(false) };
+    let _ = unsafe { controller.Close() };
+}
+
+pub(super) fn take_controller_init_config<C>(
+    inner: &RefCell<Inner>,
+    controller: C,
+    close: impl FnOnce(C),
+) -> Option<(C, ViewKind, bool, Vec<CookieSeed>, diagnostics::Buffer)> {
+    let config = match inner.try_borrow_mut() {
+        Ok(mut guard) if !guard.is_disposed() => Some((
+            guard.kind,
+            guard.restricted,
+            std::mem::take(&mut guard.initial_cookies),
+            guard.diagnostics.clone(),
+        )),
+        _ => None,
+    };
+    if let Some((kind, restricted, cookies, diag_buffer)) = config {
+        Some((controller, kind, restricted, cookies, diag_buffer))
+    } else {
+        close(controller);
+        None
+    }
+}
+
+pub(super) fn attach_controller<C>(
+    inner: &RefCell<Inner>,
+    controller: C,
+    store: impl FnOnce(&mut Inner, C) -> Option<C>,
+    close: impl FnOnce(C),
+) -> bool {
+    let mut controller = Some(controller);
+    let result = match inner.try_borrow_mut() {
+        Ok(mut guard) if !guard.is_disposed() => {
+            let previous = store(&mut guard, controller.take().unwrap());
+            guard.last_visible = Some(false);
+            Ok(previous)
+        }
+        _ => Err(()),
+    };
+    match result {
+        Ok(previous) => {
+            if let Some(previous) = previous {
+                close(previous);
+            }
+            true
+        }
+        Err(()) => {
+            if let Some(controller) = controller.take() {
+                close(controller);
+            }
+            false
+        }
+    }
+}
+
+pub(super) fn apply_bounds(inner: &Rc<RefCell<Inner>>, bounds: Bounds, scale: f64) {
+    let controller = {
+        let Ok(mut guard) = inner.try_borrow_mut() else {
+            return;
+        };
+        if guard.is_disposed() || guard.last_bounds == Some(bounds) {
+            return;
+        }
+        match guard.controller.clone().filter(|_| guard.webview.is_some()) {
+            Some(controller) => controller,
+            None => {
+                guard.pending.set_bounds(bounds, scale);
+                return;
+            }
+        }
+    };
+    let rect = RECT {
+        left: bounds.x,
+        top: bounds.y,
+        right: bounds.x.saturating_add(bounds.width as i32),
+        bottom: bounds.y.saturating_add(bounds.height as i32),
+    };
+    // SAFETY: `controller` is a valid STA COM pointer; no RefCell borrow is held across the COM call.
+    if unsafe { controller.SetBounds(rect) }.is_ok()
+        && let Ok(mut guard) = inner.try_borrow_mut()
+    {
+        guard.last_bounds = Some(bounds);
+    }
+}
+
+pub(super) fn apply_visible(inner: &Rc<RefCell<Inner>>, visible: bool) {
+    let controller = {
+        let Ok(mut guard) = inner.try_borrow_mut() else {
+            return;
+        };
+        if guard.is_disposed() {
+            return;
+        }
+        if guard.last_visible == Some(visible) && guard.webview.is_some() {
+            return;
+        }
+        match guard.controller.clone().filter(|_| guard.webview.is_some()) {
+            Some(controller) => controller,
+            None => {
+                guard.pending.set_visible(visible);
+                return;
+            }
+        }
+    };
+    // SAFETY: `controller` is a valid STA COM pointer; no RefCell borrow is held across the COM call.
+    if unsafe { controller.SetIsVisible(visible) }.is_ok()
+        && let Ok(mut guard) = inner.try_borrow_mut()
+    {
+        guard.last_visible = Some(visible);
+    }
+}
+
+pub(super) fn apply_load_html(inner: &Rc<RefCell<Inner>>, html: &str) -> Result<(), WebViewError> {
+    if html.len() > MAX_OFFLINE_HTML_BYTES {
+        return Err(WebViewError::NavigationFailed);
+    }
+    let webview = {
+        let Ok(mut guard) = inner.try_borrow_mut() else {
+            return Err(WebViewError::NavigationFailed);
+        };
+        if guard.is_disposed() {
+            return Ok(());
+        }
+        if guard.kind != ViewKind::OfflineHtml {
+            return Err(WebViewError::InvalidUrl);
+        }
+        match guard.webview.clone() {
+            Some(webview) => {
+                guard.allow_next_offline_load = true;
+                webview
+            }
+            None => {
+                guard.pending.queue_html(html.to_owned());
+                return Ok(());
+            }
+        }
+    };
+    let wide = CoTaskMemPWSTR::from(html);
+    // SAFETY: `webview` is a valid STA COM pointer and `wide` outlives `NavigateToString`.
+    let res = unsafe { webview.NavigateToString(*wide.as_ref().as_pcwstr()) };
+    if res.is_err() {
+        if let Ok(mut guard) = inner.try_borrow_mut() {
+            guard.allow_next_offline_load = false;
+        }
+        return Err(WebViewError::NavigationFailed);
+    }
+    Ok(())
+}
+
+pub(super) fn apply_navigate(inner: &Rc<RefCell<Inner>>, url: &str) -> Result<(), WebViewError> {
+    let webview = {
+        let Ok(mut guard) = inner.try_borrow_mut() else {
+            return Err(WebViewError::NavigationFailed);
+        };
+        if guard.is_disposed() {
+            return Ok(());
+        }
+        if !guard.url_allowed_for_view(url) {
+            return Err(WebViewError::InvalidUrl);
+        }
+        guard.current_origin = extract_origin(url);
+        match guard.webview.clone() {
+            Some(webview) => webview,
+            None => {
+                guard.pending.queue_navigate(url.to_owned());
+                return Ok(());
+            }
+        }
+    };
+    let target = CoTaskMemPWSTR::from(url);
+    // SAFETY: `webview` is a valid STA COM pointer and `target` outlives the call; no RefCell borrow is held.
+    unsafe { webview.Navigate(*target.as_ref().as_pcwstr()) }
+        .map_err(|_| WebViewError::NavigationFailed)
+}
+
+pub(super) fn start_environment(
+    parent_hwnd: isize,
+    storage_directory: &Path,
+    inner: Rc<RefCell<Inner>>,
+    disposed: Rc<Cell<bool>>,
+    initial_mobile: Option<[u32; 2]>,
+) -> Result<PlatformWebView, WebViewError> {
+    let parent = HWND(parent_hwnd as *mut c_void);
+    let user_data = storage_directory.to_string_lossy().into_owned();
+    let user_data_wide = CoTaskMemPWSTR::from(user_data.as_str());
+    let env_options: ICoreWebView2EnvironmentOptions = env::build_environment_options().into();
+    let in_private = inner
+        .try_borrow()
+        .is_ok_and(|g| g.kind == ViewKind::OfflineHtml);
+
+    let env_inner = Rc::clone(&inner);
+    let env_disposed = Rc::clone(&disposed);
+    let mobile: Rc<RefCell<mobile::Mobile>> = Rc::default();
+    let env_mobile = mobile.clone();
+    let env_handler =
+        CreateCoreWebView2EnvironmentCompletedHandler::create(Box::new(move |hr, env| {
+            if env_disposed.get() {
+                return Ok(());
+            }
+            if hr.is_err() {
+                if let Ok(mut guard) = env_inner.try_borrow_mut() {
+                    guard.push_event(WebViewEvent::InitFailed(WebViewError::RuntimeInitFailed));
+                }
+                return Ok(());
+            }
+            let Some(env) = env else {
+                if let Ok(mut guard) = env_inner.try_borrow_mut() {
+                    guard.push_event(WebViewEvent::InitFailed(WebViewError::RuntimeInitFailed));
+                }
+                return Ok(());
+            };
+            if let Ok(mut guard) = env_inner.try_borrow_mut()
+                && !guard.is_disposed()
+            {
+                guard.environment = Some(env.clone());
+            }
+
+            let ctrl_inner = Rc::clone(&env_inner);
+            let ctrl_mobile = env_mobile.clone();
+            let ctrl_handler = CreateCoreWebView2ControllerCompletedHandler::create(Box::new(
+                move |hr, controller| {
+                    on_controller_created(
+                        &ctrl_inner,
+                        hr,
+                        controller,
+                        &ctrl_mobile,
+                        initial_mobile,
+                    );
+                    Ok(())
+                },
+            ));
+
+            // SAFETY: `env` is a live WebView2 environment and `parent` is the owning Rune HWND;
+            // no RefCell borrow is held across the COM call.
+            let created = if in_private
+                && let Ok(env10) = env.cast::<ICoreWebView2Environment10>()
+                && let Ok(options) = unsafe { env10.CreateCoreWebView2ControllerOptions() }
+            {
+                let _ = unsafe { options.SetIsInPrivateModeEnabled(true) };
+                unsafe {
+                    env10.CreateCoreWebView2ControllerWithOptions(parent, &options, &ctrl_handler)
+                }
+            } else {
+                unsafe { env.CreateCoreWebView2Controller(parent, &ctrl_handler) }
+            };
+            if created.is_err()
+                && let Ok(mut guard) = env_inner.try_borrow_mut()
+            {
+                guard.push_event(WebViewEvent::InitFailed(WebViewError::RuntimeInitFailed));
+            }
+            Ok(())
+        }));
+
+    // SAFETY: `user_data_wide` and `env_options` stay alive for the duratio
 ```
 
 ### Core Architecture Module: `crates/rune-theme-codenomad/src/empty_state.rs`
@@ -382,7 +1383,6 @@ const BRAND_TITLE_LINE: f32 = 36.0;
 const BRAND_TITLE_SIZE_NARROW: f32 = 24.0;
 const BRAND_TITLE_LINE_NARROW: f32 = 32.0;
 const CONTENT_MAX_WIDTH: f32 = 384.0;
-const CODE_FONT_SIZE: f32 = 13.0;
 
 // Translated from packages/ui/src/images/CodeNomad-Logo-OnDark.svg (-100 -115.47 200 230.94).
 static LOGO_ON_DARK: Icon = Icon {
@@ -408,7 +1408,7 @@ pub struct EmptyStateCopy<'a> {
     pub tip_attach_files_prefix: &'a str,
 }
 
-pub fn brand_logo_icon(size: f32) -> El {
+pub(crate) fn brand_logo_icon(size: f32) -> El {
     let glyph = if dark() {
         &LOGO_ON_DARK
     } else {
@@ -417,7 +1417,7 @@ pub fn brand_logo_icon(size: f32) -> El {
     icon(glyph, size).a11y_hidden()
 }
 
-pub fn brand_logo(logo_alt: &str, size: f32) -> El {
+pub(crate) fn brand_logo(logo_alt: &str, size: f32) -> El {
     let glyph = if dark() {
         &LOGO_ON_DARK
     } else {
@@ -435,9 +1435,8 @@ pub fn branded(copy: EmptyStateCopy<'_>, narrow: bool, viewport_height: Option<f
     let regular = t.number("font-weight-regular").px();
     let primary = t.color("text-primary");
     let muted = t.color("text-muted");
-    let base_size = t.number("font-size-base").px();
-    let base_line = (base_size * t.number("line-height-normal").px()).ceil();
-    let base_style = TextStyle::new(base_size, regular).lh(base_line);
+    let body = t.text(TextRole::Body);
+    let base_style = body.lh(body.line_px().ceil());
     let title_size = t.number("font-size-xl").px();
     let title_line = (title_size * t.number("line-height-tight").px()).ceil();
     let title_style = TextStyle::new(title_size, regular).lh(title_line);
@@ -453,8 +1452,7 @@ pub fn branded(copy: EmptyStateCopy<'_>, narrow: bool, viewport_height: Option<f
         (LOGO_SIZE, BRAND_TITLE_SIZE, BRAND_TITLE_LINE)
     };
     let brand_style = TextStyle::new(brand_size, semibold).lh(brand_line);
-    let code_line = (CODE_FONT_SIZE * t.number("line-height-tight").px()).ceil();
-    let code_style = TextStyle::new(CODE_FONT_SIZE, regular).lh(code_line).mono();
+    let code_style = t.text_tight(TextRole::Mono);
 
     let header_pb = if compact_height { Space::Md } else { Space::Xl };
     let title_pb = if compact_height { Space::Sm } else { Space::Md };
@@ -499,8 +1497,7 @@ pub fn branded(copy: EmptyStateCopy<'_>, narrow: bool, viewport_height: Option<f
                 .key("branded-empty-tip-at")
                 .fill(t.color("surface-code"))
                 .px(6.0)
-                .py(2.0)
-                .radius(0.0)
+                .py(t.space(Space::Xxs).px())
                 .child(text("@").font(code_style).color(muted)),
         );
 
@@ -641,7 +1638,7 @@ impl EmptyState {
         self
     }
 
-    pub fn icon(mut self, glyph: &'static Icon, size: f32, color: Color) -> Self {
+    pub(crate) fn icon(mut self, glyph: &'static Icon, size: f32, color: Color) -> Self {
         self.icon = Some((glyph, size, color));
         self
     }
@@ -663,7 +1660,17 @@ impl EmptyState {
         self
     }
 
-    
+    pub(crate) fn min_height(mut self, min_h: f32) -> Self {
+        self.min_height = Some(min_h);
+        self
+    }
+
+    pub fn text_role(mut self, role: TextRole) -> Self {
+        self.text_role = Some(role);
+        self
+    }
+
+    pub(crate) 
 ```
 
 ### Core Architecture Module: `packages/desktop-speech/hex-worker.mjs`
@@ -710,375 +1717,6 @@ try {
   await send({ error: error instanceof HexFailure ? error.code : "failed" }).catch(() => {})
 } finally {
   process.stdin.destroy()
-}
-
-```
-
-### Core Architecture Module: `packages/opencode-plugins/src/automation/page/engine-cases.ts`
-```
-/** Parity cases of the page engine for its Rust port in the Tauri host (`engine.cases.json`, written by
- * `scripts/build-page-function-registry.ts`, checked by driver.test.ts): outlines, key chords and the exact
- * operation sequence each action sends to a scripted page, checkpoints included. */
-import { readFileSync } from "node:fs"
-import { bindRefs, performAction } from "./actions"
-import { operationDriver } from "./driver"
-import { keyChord } from "./keys"
-import type { RefAction } from "./parse"
-import type { PageOperation, SemanticNode } from "./protocol"
-import { semanticTree, snapshotTree } from "./semantic-tree"
-import { renderSnapshot, type AxNode, type SnapshotOptions } from "./snapshot"
-
-type Spec = [role: string, name?: string, extra?: Record<string, unknown>, children?: Spec[]]
-function tree(spec: Spec): AxNode[] {
-  const nodes: AxNode[] = []
-  let next = 0
-  const add = ([role, name, extra = {}, children = []]: Spec, parentId?: string): string => {
-    const nodeId = `n${++next}`
-    const { props, ...rest } = extra as { props?: Record<string, unknown> }
-    const node: AxNode = { nodeId, ...(parentId ? { parentId } : {}), backendDOMNodeId: next, role: { value: role },
-      ...(name !== undefined ? { name: { value: name } } : {}),
-      ...(props ? { properties: Object.entries(props).map(([key, value]) => ({ name: key, value: { value } })) } : {}), ...rest }
-    nodes.push(node)
-    node.childIds = children.map(child => add(child, nodeId))
-    return nodeId
-  }
-  add(spec)
-  return nodes
-}
-
-function pages(): Record<string, AxNode[]> {
-  let seed = 11
-  const random = () => (seed = (seed * 1_103_515_245 + 12_345) % 2_147_483_648) / 2_147_483_648
-  const grow = (depth: number): Spec => [["group", "button", "region", "list", "listitem"][Math.floor(random() * 5)],
-    `Node ${Math.floor(random() * 1e6)} `.repeat(1 + Math.floor(random() * 3)), random() < 0.2 ? { props: { focusable: true, expanded: random() < 0.5 } } : {},
-    depth > 4 ? [] : Array.from({ length: Math.floor(random() * 6) }, () => grow(depth + 1))]
-  return {
-    fixture: JSON.parse(readFileSync(new URL("./driver.fixture.json", import.meta.url), "utf8")),
-    form: tree(["RootWebArea", "", { props: { focusable: true } }, [["none", "", { ignored: true }, [["main", "", {}, [
-      ["LabelText", "", {}, [["StaticText", "Title ", {}, [["InlineTextBox", "Title "]]],
-        ["textbox", "Title ", { value: { value: "Prefilled" }, props: { focusable: true, editable: "plaintext" } }, [["generic", "", { props: { editable: "plaintext" } }, [["StaticText", "Prefilled"]]]]]]],
-      ["combobox", "Scenario ", { value: { value: "Wayfinder" }, props: { focusable: true, expanded: false } }, [["MenuListPopup", "", {}, [
-        ["option", "Flexible mission", { props: { selected: false } }], ["option", "Wayfinder", { props: { selected: true } }], ["option", "Debugging", { props: { disabled: true } }]]]]],
-      ["generic", "Notes", { value: { value: "Old notes" }, props: { focusable: true, editable: "richtext" } }, [["StaticText", "Old notes"]]],
-      ["list", "", {}, [["listitem", "", { props: { level: 1 } }, [["ListMarker", " "], ["StaticText", "Session A"], ["button", "X", { description: { value: "Delete session" } }, [["StaticText", "X"]]]]]]],
-      ["checkbox", "Remember", { props: { checked: "true", required: true, invalid: "true" } }], ["switch", "Dark", { props: { checked: false, pressed: "mixed" } }],
-      ["slider", "Volume", { value: { value: 55.5 } }], ["heading", "Plans", { props: { level: 2 } }], ["link", "Docs   page", { props: { url: "https://example.test/" + "x".repeat(130) } }],
-      ["region", "Mission editor", {}, [["paragraph", "", {}, [["StaticText", "Mission"]]]]],
-      ["button", "Agent : Aucun", {}, [["StaticText", "Agent :"], ["StaticText", "Aucun"]]], ["image", ""], ["img", "Logo"],
-      ["textbox", "É" + "é".repeat(130), { value: { value: "😀 emoji" } }], ["button", "Save", { description: { value: "save" }, props: { disabled: true, busy: "true" } }],
-    ]]]]]]),
-    transcript: tree(["RootWebArea", "", {}, [["toolbar", "Conversation", {}, [["button", "Search"], ["button", "Stop"]]],
-      ["log", "Transcript", {}, Array.from({ length: 300 }, (_, index) => ["article", `Message ${index}`, {}, [["paragraph", "", {}, [["StaticText", `Body of message ${index} `.repeat(4)]]]]] as Spec)],
-      ["form", "Composer", {}, [["textbox", "Message", { value: { value: "Draft" } }], ["button", "Send"]]]]]),
-    random: tree(["RootWebArea", "", {}, Array.from({ length: 6 }, () => grow(0))]),
-    empty: tree(["RootWebArea", "", {}, [["generic", ""]]]),
-  }
-}
-
-const SNAPSHOTS: Array<[string, SnapshotOptions]> = [["fixture", {}], ["fixture", { query: "plan" }], ["fixture", { rootBackendNodeId: 14 }], ["fixture", { budget: 200 }],
-  ["form", {}], ["form", { query: "SESSION" }], ["form", { query: "listitem" }], ["form", { query: "55.5" }], ["form", { query: "missing" }], ["form", { budget: 300 }],
-  ["form", { rootBackendNodeId: 22 }], ["transcript", { budget: 4_000 }], ["transcript", { budget: 200 }], ["transcript", {}], ["random", { budget: 200 }],
-  ["random", { budget: 1_000 }], ["random", { budget: 5_000 }], ["random", {}], ["empty", {}], ["random", { budget: 600, query: "node" }]]
-
-const CHORDS = ["a", "A", "Enter", "Space", "space", "Escape", "esc", "arrowdown", "F5", "f12", "/", "?", "Control+Shift+K", "Shift+Tab", "Shift+a",
-  "Mod+k", "ctrl+cmd+alt+x", "+", "Alt+0", "Shift+1", "Hyper+Q", "Enterr", "Control+", "é", "Shift++", "x".repeat(65), " Control + k "]
-
-/** A scripted page over the fixture's nodes: boxes per node, an overlay over node 13, select failures. */
-function scripted(nodes: SemanticNode[], log: unknown[]) {
-  const box = (node: number) => node === 14 ? undefined : { x: 20 + (node % 7) * 100, y: 40 + node * 20, w: 80, h: 16 }
-  return async (operation: PageOperation): Promise<Record<string, unknown>> => {
-    log.push(operation)
-    switch (operation.op) {
-      case "tree": return { nodes }
-      case "resolve": if (operation.node === 999) throw new Error("No node with given id"); return { handle: `h${operation.node}` }
-      case "geometry": { const b = box(operation.node); return { quads: b ? [[b.x, b.y, b.x + b.w, b.y, b.x + b.w, b.y + b.h, b.x, b.y + b.h]] : [] } }
-      case "viewport": return { width: 800, height: 600 }
-      case "hit-test": { const node = [10, 11, 12, 13, 15, 16].find(id => { const b = box(id)!; return operation.x >= b.x && operation.x < b.x + b.w && operation.y >= b.y && operation.y < b.y + b.h })
-        return node === 13 ? { node: 11 } : node === undefined ? {} : { node } }
-      case "call": {
-        const handle = operation.handle
-        switch (operation.function) {
-          case "option-click": return handle === "h15" ? { value: ["Pro"] } : handle === "h14" ? { exception: "Error: codenomad:is-select\n    at <anonymous>" } : { value: null }
-          case "field": return { handle: `f${handle}` }
-          case "prepare": return handle === "fh16" ? { value: "append" } : handle === "fh10" ? { exception: "Error: codenomad:not-text" } : { value: "insert" }
-          case "read-value": return { value: "typed" }
-          case "select": return handle === "h13" ? { exception: "Error: codenomad:no-option:Gold" } : { value: ["Pro"] }
-          case "receives": return { value: 'div "Overlay"' }
-          case "describe": return { value: 'textbox "Name"' }
-          case "active-element": return { handle: "active" }
-          case "document-root": return { handle: "document" }
-          case "contains": return { value: (operation.args[0] as string) === "Save" }
-          case "input-acceptance": return { value: { inputDelayMs: 0 } }
-          case "mark-input": return { value: 1_700_000_000.5 }
-          case "unmark-input": return { value: true }
-          case "focus": return handle === "h10" ? { exception: "Error: codenomad:unfocusable" } : { value: null }
-          default: return { value: null }
-        }
-      }
-      default: return {}
-    }
-  }
-}
-
-const ACTIONS: RefAction[] = [
-  { action: "click", ref: "e11" }, { action: "click", ref: "e11", button: "right" }, { action: "click", ref: "e14" }, { action: "click", ref: "e15" },
-  { action: "click", ref: "e13" }, { action: "click", ref: "e999" }, { action: "type", ref: "e12", text: "abc", clear: true },
-  { action: "type", ref: "e12", text: "", clear: true }, { action: "type", ref: "e16", text: "7", clear: false }, { action: "type", ref: "e10", text: "x", clear: true },
-  { action: "select", ref: "e14", values: ["Pro"] }, { action: "select", ref: "e13", values: ["Gold"] }, { action: "hover", ref: "e12" }, { action: "hover", ref: "e14" },
-  { action: "drag", ref: "e11", to: "e12" }, { action: "scroll", direction: "down", amount: 300 }, { action: "scroll", ref: "e12", direction: "left", amount: 40 },
-  { action: "press", key: "Control+K" }, { action: "press", key: "Enter", ref: "e12" }, { action: "press", key: "a", ref: "e10" },
-  { action: "wait", text: "Save", gone: false, timeout: 0 }, { action: "wait", text: "Save", gone: true, timeout: 0 }, { action: "wait", text: "Other", gone: false, timeout: 0 },
-]
-
-export async function engineCases() {
-  const all = pages()
-  const snapshots = SNAPSHOTS.map(([page, options]) => {
-    const nodes = semanticTree(all[page])
-    try {
-      const { text, collapsed } = renderSnapshot(snapshotTree(nodes), id => `e${id}`, options)
-      return { page, options, text, collapsed }
-    } catch (error) { return { page, options, error: (error as Error).message } }
-  })
-  const keys = CHORDS.flatMap(chord => (["win32", "darwin"] as const).map(platform => {
-    try { return { chord, platform, events: keyChord(chord, platform) } } catch (error) { return { chord, platform, error: (error as Error).message } }
-  }))
-  const nodes = semanticTree(all.fixture)
-  const actions = []
-  for (const mark of [true, false]) for (const action of ACTIONS) {
-    const log: unknown[] = []
-    const send = scripted(nodes, log)
-
-```
-
-### Core Architecture Module: `packages/opencode-plugins/src/opencode/desktop-plugin-lifecycle.ts`
-```
-import { readFile } from "node:fs/promises"
-import { installDesktopPluginPresence, type DesktopPluginFeature, type DesktopPluginPaths } from "./desktop-plugin-installation"
-import type { ServiceConnection } from "../workspaces/opencode-service"
-import { isReadinessDirectory, READINESS_WAIT_MS } from "./desktop-plugin-readiness"
-import { awaitNativePlugin } from "./plugin-activation"
-
-export interface DesktopPluginReadinessTarget {
-  connection: ServiceConnection
-  location: { readonly directory: string }
-  signal: AbortSignal
-  deadlineAt?: number
-  /** Caller has already authorized this exact Location. Recheck captured
-   * workspace/placement identity and authority before every new admission. */
-  assertCurrent(): void
-}
-
-function abortable<T>(pending: Promise<T>, signal: AbortSignal): Promise<T> {
-  return new Promise((resolve, reject) => {
-    const abort = () => reject(signal.reason)
-    signal.addEventListener("abort", abort, { once: true })
-    pending.then(resolve, reject).finally(() => signal.removeEventListener("abort", abort))
-    if (signal.aborted) { signal.removeEventListener("abort", abort); abort() }
-  })
-}
-
-const readPayload = (feature: DesktopPluginFeature, file: string) => {
-  const dir = file === "plugin.mjs" && (feature === "codenomad" || feature === "missions") ? "codenomad" : feature
-  return readFile(new URL(`../plugins/${dir}/${file}`, import.meta.url))
-    .catch((error: NodeJS.ErrnoException) => {
-      if (error.code !== "ENOENT") throw error
-      return readFile(new URL(`../../dist/plugins/${dir}/${file}`, import.meta.url))
-    })
-}
-
-type PreparedPlugin = { commit(): void; release(): Promise<void> }
-type Presence = Awaited<ReturnType<typeof installDesktopPluginPresence>>
-type Installation = {
-  claims: Map<symbol, () => void>
-  committed: boolean
-  pending: Promise<Presence>
-  closing?: Promise<void>
-}
-
-// One backend lease per namespace. Temporary claims keep overlapping connection
-// attempts independent; only successful preparation retains the backend lease.
-export class DesktopPluginLifecycle {
-  private readonly installations = new Map<string, Installation>()
-  private latest?: Installation
-  private readonly connections = new WeakMap<ServiceConnection, Installation>()
-  private stopped = false
-  private leaseContent = ""
-
-  constructor(
-    private readonly feature: DesktopPluginFeature,
-    private readonly readBundle = () => readPayload(feature, "plugin.mjs"),
-  ) {}
-
-  async start(paths: DesktopPluginPaths): Promise<void> {
-    const prepared = await this.prepare(paths, () => {})
-    try { prepared.commit() }
-    finally { await prepared.release() }
-  }
-
-  async prepare(paths: DesktopPluginPaths, assertCurrent: () => void, connection?: ServiceConnection): Promise<PreparedPlugin> {
-    const check = () => {
-      if (this.stopped) throw new Error("Desktop plugin lifecycle has stopped")
-      assertCurrent()
-    }
-    check()
-    const key = paths.config
-    const claim = Symbol()
-    let entry = this.installations.get(key)
-    if (!entry) {
-      const claims = new Map<symbol, () => void>()
-      const current = (): void => {
-        if (this.stopped) throw new Error("Desktop plugin lifecycle has stopped")
-        for (const validate of claims.values()) {
-          try { validate(); return } catch { /* Another attempt may still own this installation. */ }
-        }
-        throw new Error("Desktop plugin preparation is no longer current")
-      }
-      entry = {
-        claims, committed: false,
-        pending: Promise.resolve().then(async () => {
-          current()
-          const bundle = await this.readBundle()
-          current()
-          return installDesktopPluginPresence(this.feature, bundle, paths, current, () => this.leaseContent)
-        }),
-      }
-      this.installations.set(key, entry)
-      const installation = entry
-      void entry.pending.catch(() => {
-        if (this.installations.get(key) === installation) this.installations.delete(key)
-      })
-    }
-    const installation = entry
-    installation.claims.set(claim, check)
-    const release = async () => {
-      installation.claims.delete(claim)
-      if (installation.committed || installation.claims.size) return
-      if (this.installations.get(key) === installation) this.installations.delete(key)
-      await this.close(installation)
-    }
-    try {
-      await installation.pending
-      check()
-      return {
-        commit: () => {
-          check(); installation.committed = true; this.latest = installation
-          if (connection) this.connections.set(connection, installation)
-        },
-        release,
-      }
-    } catch (error) {
-      await release()
-      throw error
-    }
-  }
-
-  /**
-   * No argument: bounded startup marker wait. Targeted: fresh observed pruning
-   * registration for an already-authorized Location, failing closed on timeout.
-   */
-  async ready(target?: DesktopPluginReadinessTarget): Promise<void> {
-    if (!target) {
-      await this.latest?.pending.then(presence => presence.ready, () => undefined)
-      return
-    }
-    const { connection, assertCurrent } = target
-    const location = { directory: target.location.directory }
-    if (Object.keys(target.location).join(",") !== "directory" || !isReadinessDirectory(location.directory)) throw new Error("Invalid readiness Location")
-    const controller = new AbortController()
-    const signal = AbortSignal.any([target.signal, controller.signal])
-    const deadlineAt = Math.min(Date.now() + READINESS_WAIT_MS, target.deadlineAt ?? Infinity)
-    const check = () => {
-      signal.throwIfAborted()
-      if (Date.now() >= deadlineAt) throw new Error("Pruning Location readiness timed out or unsupported")
-      if (this.stopped) throw new Error("Desktop plugin lifecycle has stopped")
-      connection.assertCurrent()
-      assertCurrent()
-    }
-    check()
-    const timer = setTimeout(() => controller.abort(new Error("Pruning Location readiness timed out or unsupported")),
-      Math.max(0, deadlineAt - Date.now()))
-    try {
-      const installation = this.connections.get(connection)
-      if (!installation || installation.closing || (this.feature !== "codenomad" && this.feature !== "session-pruning")) {
-        throw new Error("Pruning presence unavailable for captured connection")
-      }
-      const presence = await abortable(installation.pending, signal)
-      check()
-      const pluginId = this.feature === "codenomad" ? "codenomad" : "codenomad-session-pruning"
-      await awaitNativePlugin(connection.client, pluginId, location, signal, check)
-      check()
-      await presence.prepare(location.directory, signal, check, deadlineAt)
-      check()
-    } finally { controller.abort(); clearTimeout(timer) }
-  }
-
-  /**
-   * Backend state carried by every lease this lifecycle retains, one per
-   * namespace. Pending and later installations are created with it; settles once
-   * each existing lease has attempted its rewrite (a failure retries at its next heartbeat).
-   */
-  async setLeaseContent(content: string): Promise<void> {
-    this.leaseContent = content
-    await Promise.all([...this.installations.values()].map(installation =>
-      installation.pending.then(presence => presence.sync(), () => {})))
-  }
-
-  private close(installation: Installation): Promise<void> {
-    return installation.closing ??= installation.pending.then(dispose => dispose(), () => {})
-  }
-
-  async stop(): Promise<void> {
-    this.stopped = true
-    const pending = [...this.installations.values()].map(installation => this.close(installation))
-    this.installations.clear()
-    await Promise.all(pending)
-  }
-}
-
-// Commit feature claims together. A failed/stale attempt relinquishes only
-// its new claims, never another attempt's committed lease or another backend's.
-export async function prepareDesktopPluginPresence(
-  paths: DesktopPluginPaths,
-  assertCurrent: () => void,
-  lifecycles: { pruning: DesktopPluginLifecycle; automation?: DesktopPluginLifecycle; missions?: DesktopPluginLifecycle; memory?: DesktopPluginLifecycle },
-  connection?: ServiceConnection,
-): Promise<void> {
-  const prepared: PreparedPlugin[] = []
-  try {
-    assertCurrent()
-    prepared.push(await lifecycles.pruning.prepare(paths, assertCurrent, connection))
-    assertCurrent()
-    if (lifecycles.automation) prepared.push(await lifecycles.automation.prepare(paths, assertCurrent))
-    assertCurrent()
-    if (lifecycles.missions) prepared.push(await lifecycles.missions.prepare(paths, assertCurrent))
-    assertCurrent()
-    if (lifecycles.memory) prepared.push(await lifecycles.memory.prepare(paths, assertCurrent))
-    assertCurrent()
-    for (const entry of prepared) entry.commit()
-  } finally {
-    await Promise.all(prepared.map(entry => entry.release()))
-  }
-}
-
-```
-
-### Core Architecture Module: `packages/opencode-plugins/src/workspaces/service-state.ts`
-```
-import { isIP } from "node:net"
-
-export function assertLoopbackServiceUrl(value: string): URL {
-  const url = new URL(value)
-  if (url.protocol !== "http:" && url.protocol !== "https:") {
-    throw new Error(`Unsupported OpenCode service protocol: ${url.protocol}`)
-  }
-  if (url.hostname === "0.0.0.0") url.hostname = "127.0.0.1"
-  const hostname = url.hostname.replace(/^\[|\]$/g, "").toLowerCase()
-  const ipVersion = isIP(hostname)
-  const loopback = hostname === "localhost"
-    || (ipVersion === 4 && hostname.startsWith("127."))
-    || (ipVersion === 6 && (hostname === "::1" || hostname.startsWith("::ffff:127.")))
-  if (!loopback) throw new Error(`OpenCode service endpoint must be loopback: ${url.hostname}`)
-  return url
 }
 
 ```
@@ -1248,7 +1886,7 @@ async fn form_read(
 
 async fn after_form_failure(backend: &Backend, action: &Action, generation: u64) -> Result {
     match action {
-        Action::Answer(_, _, _, owner) | Action::Cancel(_, owner) => {
+        Action::Answer(_, _, _, owner, _) | Action::Cancel(_, owner) => {
             form_read(backend, owner, generation, true).await
         }
         _ => Result::ActFormSnapshot(None, generation),
@@ -1291,16 +1929,29 @@ pub(super) fn start_with_catalog(
     crate::platform::spawn(async move {
         while let Ok(job) = prx.recv().await {
             match job {
-                PendingJob::PermissionDetail(target_session, id, generation) => {
+                PendingJob::PermissionDetail {
+                    target_session,
+                    id,
+                    generation,
+                    request_id,
+                    cancelled,
+                } => {
+                    if cancelled.is_closed() {
+                        w();
+                        continue;
+                    }
                     let (b, o, w) = (b.clone(), o.clone(), w.clone());
                     crate::platform::spawn(async move {
-                        let detail = b
-                            .permission_detail_for(target_session.as_deref(), &id)
-                            .await
-                            .ok();
-                        let _ = o
-                            .send(Result::PermissionDetail(id, generation, detail))
-                            .await;
+                        let _ = crate::platform::reads::cancellable(&cancelled, async {
+                            let detail = b
+                                .permission_detail_for(target_session.as_deref(), &id)
+                                .await
+                                .ok();
+                            let _ = o
+                                .send(Result::PermissionDetail(id, generation, request_id, detail))
+                                .await;
+                        })
+                        .await;
                         w();
                     });
                 }
@@ -1390,659 +2041,7 @@ pub(super) fn start_with_catalog(
     let b = backend.clone();
     let w = wake.clone();
     let o = out.clone();
-    crate::platform::spawn(async move {
-        while let Ok(job) = frx.recv().await {
-            match job {
-                PendingJob::PermissionDetail(..) | PendingJob::ReadSession(..) => continue,
-                PendingJob::Read(generation) => {
-                    if o.send(Result::GlobalForms(
-                        b.global_forms_only_snapshot().await,
-                        generation,
-                    ))
-                    .await
-                
-```
-
-### Core Architecture Module: `packages/rune-app/src/chat/queue.rs`
-```
-//! Queued follow-up prompt state, header controls and scoped inbox mutations.
-use super::{document, message_actions, transcript::format_message_timestamp};
-use crate::{
-    Phase, State,
-    backend::Backend,
-    content::Part,
-    platform, screen,
-    strings::{locale, t},
-    transport::Command,
-};
-use codenomad_client::{
-    Receiver, Sender, bounded,
-    inbox::{FenceState, InboxDelta, InboxFence, InboxUnavailable, QueuedPrompt},
-    prompt::Delivery,
-};
-use rune::{El, Tx, col};
-use rune_theme_codenomad::{
-    Space, attachment, form_controls,
-    layout::{self, Layout},
-    markdown::{self, ProseAccent},
-    transcript,
-};
-
-#[cfg(all(test, not(target_arch = "wasm32")))]
-mod tests;
-
-const COPY_FEEDBACK_SECONDS: f64 = 2.0;
-
-#[derive(Default)]
-pub(crate) struct Queue {
-    backend: Option<Backend>,
-    items: Vec<QueuedPrompt>,
-    stale: bool,
-    busy: Option<Job>,
-    saved_edit: Option<String>,
-    copied: Option<(String, f64)>,
-    error: Option<&'static str>,
-    error_item: Option<String>,
-    announce_error: Option<&'static str>,
-    mutation_epoch: u64,
-    pending_sync: Option<u64>,
-    deferred_snapshot: Option<(Vec<QueuedPrompt>, InboxFence)>,
-}
-
-struct Job {
-    owner: Backend,
-    cancel: Sender<()>,
-    returned: Receiver<codenomad_client::history::Result<Outcome>>,
-    suspended: bool,
-    draft_at_start: super::message_actions::DraftSnapshot,
-}
-
-enum Intent {
-    UpdateDelivery { id: String, delivery: Delivery },
-    Edit { id: String, text: String },
-    Remove { id: String },
-}
-
-enum Outcome {
-    UpdatedDelivery { id: String, delivery: Delivery },
-    Edited { id: String, text: String },
-    Removed { id: String },
-}
-
-fn same_conversation(a: &Backend, b: &Backend) -> bool {
-    a.workspace == b.workspace
-        && a.session == b.session
-        && a.client.same_connection(&b.client)
-        && a.session_directory == b.session_directory
-}
-
-impl Queue {
-    pub(super) fn bind(&mut self, backend: Backend) {
-        if !self
-            .backend
-            .as_ref()
-            .is_some_and(|old| same_conversation(old, &backend))
-        {
-            if let Some(job) = self.busy.take() {
-                job.cancel.close();
-            }
-            *self = Self {
-                backend: Some(backend),
-                ..Self::default()
-            };
-        } else {
-            self.backend = Some(backend);
-            self.stale = true;
-            self.mutation_epoch = 0;
-            self.pending_sync = None;
-            self.deferred_snapshot = None;
-        }
-    }
-
-    pub(super) fn suspend(&mut self) {
-        self.stale = true;
-        self.deferred_snapshot = None;
-        if let Some(job) = self.busy.as_mut() {
-            job.suspended = true;
-        }
-    }
-
-    pub(super) fn offline(&mut self) {
-        self.stale = true;
-        self.deferred_snapshot = None;
-        if let Some(job) = self.busy.as_mut() {
-            job.suspended = true;
-        }
-    }
-
-    pub(super) fn clear(&mut self) {
-        if let Some(job) = self.busy.take() {
-            job.cancel.close();
-        }
-        self.items.clear();
-        self.stale = false;
-        self.saved_edit = None;
-        self.copied = None;
-        self.error = None;
-        self.error_item = None;
-        self.announce_error = None;
-        self.mutation_epoch = 0;
-        self.pending_sync = None;
-        self.deferred_snapshot = None;
-    }
-
-    pub(super) fn set_items(&mut self, items: Vec<QueuedPrompt>) -> bool {
-        let was_stale = std::mem::replace(&mut self.stale, false);
-        let cleared_read_error = self.error == Some("promptQueue.error.message");
-        if cleared_read_error {
-            self.error = None;
-            self.error_item = None;
-        }
-        if self.items == items && !was_stale && !cleared_read_error {
-            return false;
-        }
-        self.items = items;
-        true
-    }
-
-    pub(super) fn preview_delta(&self, delta: &InboxDelta) -> Option<Vec<QueuedPrompt>> {
-        let mut next = self.items.clone();
-        match delta {
-            InboxDelta::Upsert(item) => {
-                if let Some(existing) = next.iter_mut().find(|row| row.id == item.id) {
-                    if existing == item {
-                        return None;
-                    }
-                    *existing = item.clone();
-                } else if next.len() < codenomad_client::inbox::MAX_ITEMS {
-                    next.push(item.clone());
-                } else {
-                    return None;
-                }
-            }
-            InboxDelta::Delivery { id, delivery } => {
-                let existing = next.iter_mut().find(|row| row.id == *id)?;
-                if existing.delivery == *delivery {
-                    return None;
-                }
-                existing.delivery = *delivery;
-            }
-            InboxDelta::Removed(id) => {
-                let before = next.len();
-                next.retain(|row| row.id != *id);
-                if next.len() == before {
-                    return None;
-                }
-            }
-        }
-        Some(next)
-    }
-
-    pub(super) fn apply_preview(&mut self, items: Vec<QueuedPrompt>) {
-        self.items = items;
-    }
-
-    pub(super) fn failed(&mut self) {
-        self.stale = true;
-        self.deferred_snapshot = None;
-        self.error = Some("promptQueue.error.message");
-        self.error_item = None;
-        self.announce_error = Some("promptQueue.error.message");
-    }
-
-    fn advance_mutation_epoch(&mut self) -> u64 {
-        self.mutation_epoch = self.mutation_epoch.saturating_add(1);
-        self.pending_sync = Some(self.mutation_epoch);
-        if self
-            .deferred_snapshot
-            .as_ref()
-            .is_some_and(|(_, fence)| fence.sync_epoch() < self.mutation_epoch)
-        {
-            self.deferred_snapshot = None;
-        }
-        self.mutation_epoch
-    }
-
-    pub(crate) fn items(&self) -> &[QueuedPrompt] {
-        &self.items
-    }
-
-    #[cfg(test)]
-    pub(super) fn has_error(&self) -> bool {
-        self.error.is_some()
-    }
-
-    pub(super) fn has_saved_edit(&self) -> bool {
-        self.saved_edit.is_some()
-    }
-
-    pub(crate) fn pending(&self) -> bool {
-        self.busy.is_some()
-    }
-
-    #[cfg(test)]
-    pub(crate) fn is_stale(&self) -> bool {
-        self.stale
-    }
-
-    #[cfg(test)]
-    pub(crate) fn saved_edit(&self) -> Option<&str> {
-        self.saved_edit.as_deref()
-    }
-
-    #[cfg(test)]
-    pub(crate) fn fixture_set(&mut self, backend: Option<Backend>, items: Vec<QueuedPrompt>) {
-        self.backend = backend;
-        self.items = items;
-        self.stale = false;
-        self.saved_edit = None;
-        self.copied = None;
-        self.error = None;
-        self.error_item = None;
-        self.announce_error = None;
-        self.mutation_epoch = 0;
-        self.pending_sync = None;
-        self.deferred_snapshot = None;
-    }
-
-    #[cfg(test)]
-    pub(super) fn fixture_settle_remove(&mut self, id: String) {
-        let backend = self.backend.clone().unwrap_or_else(|| {
-            platform::block_on(Backend::connect("http://127.0.0.1:1/", "")).unwrap()
-        });
-        self.backend = Some(backend.clone());
-        let (cancel, _) = bounded(1);
-        let (tx, returned) = bounded(1);
-        let _ = tx.try_send(Ok(Outcome::Removed { id }));
-        self.busy = Some(Job {
-            owner: backend,
-            cancel,
-            returned,
-            suspended: false,
-            draft_at_start: Default::default(),
-        });
-    }
-}
-
-pub(super) fn available(s: &State) -> bool {
-    matches!(s.phase, Phase::Ready | Phase::Streaming)
-        && !s.screen.is_launcher()
-        && !s.history_detached
-        && !crate::git::placement_unconfirmed(s)
-        && crate::workspace::input_ready(s)
-        && s.reader.as_ref().is_none_or(|reader| !reader.blocks_send())
-        && !s.transcript_display.queue.stale
-        && !s.transcript_display.queue.pending()
-        && s.transcript_display.queue.backend.is_some()
-}
-
-pub(super) fn can_edit(s: &State) -> bool {
-    !s.composer.device.busy() && !s.transcript_display.queue.has_saved_edit()
-}
-
-pub(super) fn pending_row<'a>(s: &'a State, id: &str) -> Option<&'a QueuedPrompt> {
-    if s.history_detached
-        || s.transcript_display
-            .messages
-            .visible(&s.messages)
-            .iter()
-            .any(|row| row.id == id)
-    {
-        return None;
-    }
-    s.transcript_display
-        .queue
-        .items()
-        .iter()
-        .find(|item| item.id == id)
-}
-
-pub(super) fn can_copy(item: &QueuedPrompt) -> bool {
-    !item.text.trim().is_empty()
-}
-
-pub(super) fn is_copied(s: &State, id: &str) -> bool {
-    s.transcript_display
-        .queue
-        .copied
-        .as_ref()
-        .is_some_and(|(copied_id, _)| copied_id == id)
-}
-
-#[derive(Clone, Copy)]
-pub(super) enum Action {
-    Copy,
-    Delivery(Delivery),
-    Edit,
-    Remove,
-}
-
-pub(super) fn invoke(s: &mut State, id: &str, action: Action, tx: &mut Tx) {
-    let Some(item) = pending_row(s, id) else {
-        return;
-    };
-    let intent = match action {
-        Action::Copy => {
-            if can_copy(item) {
-                let source = item.text.clone();
-                s.transcript_display.children.cancel_copy();
-                tx.copy(source);
-                let until = tx.clock() + COPY_FEEDBACK_SECONDS;
-                s.transcript_display.queue.copied = Some((id.to_owned(), until));
-                tx.wake_at(until);
-                s.revision += 1;
-            }
-            return;
-        }
-        Action::Delivery(delivery) if delivery != item.delivery => Intent::UpdateDelivery {
-            id: id.to_owned(),
-            delivery,
-        },
-        Action::Delivery(_) => return,
-        Action::Edit => Intent::Edit {
-            id: id.to_owned(),
-            text: item.text.clone(),
-        },
-        Action::Remove => Intent::Remove { id: id.to_owned() },
-    };
-    start(s, intent);
-}
-
-fn start(s: &mut State, intent: Inte
-```
-
-### Core Architecture Module: `packages/rune-app/src/chat/reader/lifecycle.rs`
-```
-//! Suspend, resume, reconnect, latest, retry and activity transitions.
-
-use super::{ManualProbeWait, Reader, cancel_page, pages, settle_discarded_inbox};
-use crate::{
-    State,
-    chat::reading::{Bookmark, Reading},
-};
-use codenomad_client::recovery::demand::Target;
-use rune::Tx;
-
-impl Reader {
-    pub(in crate::chat) fn resume_from(
-        &mut self,
-        previous: &Self,
-        reading: &Reading,
-        current_width: f32,
-        history_bounds: [f32; 4],
-    ) {
-        let (bookmark, manual_seq) = if previous.defers_scroll() {
-            self.bookmark_width = previous.bookmark_width;
-            self.width_grew_while_deferred = previous.width_grew_while_deferred
-                || (previous.bookmark_width > 0.0
-                    && current_width.is_finite()
-                    && current_width > previous.bookmark_width + 0.5);
-            (previous.bookmark.clone(), previous.resume_manual_seq)
-        } else {
-            self.bookmark_width = current_width;
-            self.width_grew_while_deferred = false;
-            (
-                previous.bookmark_at(reading, history_bounds),
-                Some(reading.manual_scroll_seq()),
-            )
-        };
-        if previous.resuming_oldest() {
-            self.resume_at(bookmark, Target::Oldest);
-        } else {
-            self.resume(bookmark);
-        }
-        self.resume_manual_seq = manual_seq;
-    }
-
-    pub(in crate::chat) fn resume(&mut self, current: Bookmark) {
-        let target = Self::target(&current);
-        self.resume_at(current, target);
-    }
-
-    fn target(current: &Bookmark) -> Target {
-        match current {
-            Bookmark::Latest => Target::Latest,
-            Bookmark::Message { id, .. } => Target::Around(id.clone()),
-        }
-    }
-
-    pub(super) fn resume_at(&mut self, current: Bookmark, target: Target) {
-        self.hidden = false;
-        self.parked = false;
-        self.resume_pending = true;
-        self.filter_target = None;
-        self.resume_oldest = matches!(target, Target::Oldest);
-        self.resume_latest = matches!(target, Target::JumpLatest);
-        self.awaiting_anchor = matches!(target, Target::AwaitAnchor);
-        self.pending_scroll = false;
-        self.last_taken = None;
-        self.discard_deferred_sync();
-        self.sync_undo = None;
-        self.awaiting_manual_probe = ManualProbeWait::Idle;
-        self.resume_manual_seq = None;
-        self.reconciled_manual_scroll = false;
-        self.bookmark = current;
-        self.drain();
-        self.generation = self.request.publish(Some(target));
-    }
-
-    pub(crate) fn resuming_latest(&self) -> bool {
-        self.resume_pending && self.resume_latest
-    }
-
-    pub(in crate::chat) fn resuming_oldest(&self) -> bool {
-        self.resume_pending && self.resume_oldest
-    }
-
-    pub(super) fn resume_oldest(&mut self, reading: &Reading) {
-        let manual_seq = reading.manual_scroll_seq();
-        self.resume_at(Bookmark::Latest, Target::Oldest);
-        self.resume_manual_seq = Some(manual_seq);
-    }
-
-    pub(super) fn jump_latest(&mut self, reading: &Reading) {
-        let manual_seq = reading.manual_scroll_seq();
-        self.resume_at(Bookmark::Latest, Target::JumpLatest);
-        self.resume_manual_seq = Some(manual_seq);
-    }
-
-    pub(in crate::chat) fn start_configured_history(&mut self) {
-        self.resume_at(Bookmark::Latest, Target::JumpLatest);
-    }
-
-    pub(in crate::chat) fn restart_resume(&mut self) {
-        let manual_seq = self.resume_manual_seq;
-        if self.resuming_oldest() {
-            self.resume_at(self.bookmark.clone(), Target::Oldest);
-        } else if self.resuming_latest() {
-            self.resume_at(self.bookmark.clone(), Target::JumpLatest);
-        } else {
-            self.resume(self.bookmark.clone());
-        }
-        self.resume_manual_seq = manual_seq;
-    }
-
-    pub(crate) fn release_pending_anchor(&mut self) {
-        if self.resume_pending && self.awaiting_anchor {
-            self.restart_resume();
-        }
-    }
-
-    pub(in crate::chat) fn resume_watching(&mut self, current: Bookmark, reading: &Reading) {
-        let manual_seq = reading.manual_scroll_seq();
-        self.resume(current);
-        self.resume_manual_seq = Some(manual_seq);
-    }
-
-    pub(crate) fn reuse_search_resume(s: &mut State, message: &str) -> bool {
-        let Some(reader) = s.reader.as_ref().filter(|r| r.is_resuming()) else {
-            return false;
-        };
-        if reader.parked
-            || reader.awaiting_anchor
-            || reader.resuming_oldest()
-            || reader.resuming_latest()
-            || (reader.filter_target.is_none()
-                && !matches!(&reader.bookmark, Bookmark::Message { id, .. } if id == message))
-            || reader.requested_filter != crate::settings::window_filter_header(s)
-        {
-            return false;
-        }
-        // A filtered window may cover the new hit. Decide from its rows at admission.
-        if let Some(reader) = &mut s.reader {
-            reader.bookmark = Bookmark::Message {
-                id: message.into(),
-                offset: 0.0,
-            };
-            reader.resume_manual_seq = Some(s.transcript_display.reading().manual_scroll_seq());
-        }
-        true
-    }
-
-    pub(crate) fn keep_search_position(s: &mut State) {
-        if !s
-            .transcript_display
-            .search_highlight
-            .as_ref()
-            .is_some_and(|hit| s.transcript_display.timeline.resuming_search(hit.id))
-        {
-            return;
-        }
-        let reading = s.transcript_display.reading();
-        let top = s.tool_diff_preferences.history_bounds.get()[1];
-        if let Some(reader) = &mut s.reader
-            && reader.is_resuming()
-            && !reader.user_scrolled_while_resuming(reading)
-            && let Bookmark::Message { id, offset } = &mut reader.bookmark
-            && let Some(y) = reading.live_row_offset(id, top)
-        {
-            *offset = y;
-        }
-    }
-
-    pub(super) fn user_scrolled_while_resuming(&self, reading: &Reading) -> bool {
-        self.resume_manual_seq
-            .is_some_and(|seq| reading.manual_scroll_seq() != seq)
-    }
-
-    pub(crate) fn install(&mut self, gap: bool) {
-        self.cached_context_avail = None;
-        self.prefetched = None;
-        self.fast_tail = None;
-        self.fast_tail_preview = false;
-        self.provisional = None;
-        self.provisional_window = None;
-        self.provisional_empty = false;
-        self.cached_preview = false;
-        self.unhydrated_preview = false;
-        self.tail_fallback = None;
-        self.installed = true;
-        self.pending_placement = false;
-        self.cold_initial = false;
-        self.gap = gap;
-        self.parked = false;
-        self.pending_scroll |= self.resume_pending;
-        self.resume_pending = false;
-        self.filter_target = None;
-        self.offline_send = false;
-        self.reconnect_sync_pending = false;
-    }
-
-    pub(crate) fn stream_reconnected(&mut self) {
-        self.offline_send = false;
-    }
-
-    pub(super) fn clear_scroll_restore_state(&mut self) {
-        self.bookmark_width = 0.0;
-        self.width_grew_while_deferred = false;
-        self.resume_manual_seq = None;
-        self.reconciled_manual_scroll = false;
-        self.awaiting_manual_probe = ManualProbeWait::Idle;
-    }
-
-    pub(crate) fn anchor_in_place(&mut self, bookmark: Bookmark) {
-        self.bookmark = bookmark;
-        self.clear_scroll_restore_state();
-        self.pending_scroll = true;
-    }
-
-    pub(crate) fn failed(&mut self) {
-        self.parked = true;
-        self.settling = false;
-        self.offline_send = false;
-        if self.provisional_empty {
-            self.revoke_prefetch();
-        }
-    }
-
-    pub(crate) fn observed_running(&mut self, running: bool, version: u64, was_streaming: bool) {
-        self.settling = !running
-            && !self.independent_status()
-            && (was_streaming || self.settling || self.running() == Some(true));
-        self.activity = Some((running, version));
-    }
-
-    pub(crate) fn running(&self) -> Option<bool> {
-        self.activity.map(|(running, _)| running)
-    }
-
-    pub(crate) fn is_settling(&self) -> bool {
-        self.settling
-    }
-
-    pub(crate) fn activity_after(&self, version: u64) -> bool {
-        self.activity
-            .is_some_and(|(_, observed)| observed > version)
-    }
-
-    pub(crate) fn sync_activity(&mut self, stale: bool, page_running: bool) {
-        self.settling = stale
-            && !self.independent_status()
-            && self.running() == Some(false)
-            && (self.settling || page_running);
-    }
-
-    fn reconnecting(
-        &mut self,
-        reading: &Reading,
-        paging: bool,
-        history_bounds: [f32; 4],
-        stream_lost: bool,
-    ) {
-        self.activity = None;
-        // A settled historical window keeps its page and does not request a live sync.
-        self.reconnect_sync_pending = !self.gap || self.resume_pending;
-        self.settling = false;
-        self.last_taken = None;
-        self.discard_deferred_sync();
-        self.sync_undo = None;
-        if !self.hidden && (self.resume_pending || paging) {
-            if self.resume_pending {
-                self.restart_resume();
-            } else {
-                self.resume_watching(self.bookmark_at(reading, history_bounds), reading);
-            }
-        }
-        if stream_lost {
-            self.offline_send = true;
-        }
-    }
-}
-
-pub(crate) fn reconnecting(s: &mut State, stream_lost: bool) {
-    let history_bounds = s.tool_diff_preferences.history_bounds.get();
-    let preserve_historical_page =
-        s.history_detached && s.transcript_display.timeline.paging.is_some();
-    if let Some(reader) = &mut s.reader {
-        reader.reconnecting(
-            s.transcript_display.reading_mut(),
-            s.paging && !preserve_historical_page,
-            history_bounds,
-            stream_lost,
-        );
-    }
-
-    pages::fail_pe
+   
 ```
 
 
@@ -2051,11 +2050,11 @@ pub(crate) fn reconnecting(s: &mut State, stream_lost: bool) {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #2241** (2026-12-09): **[Bug]: v1.3.0 on Windows fails to start: AssertionError [ERR_ASSERTION]: Method 'QUERY' is not an http method**
-  *Symptoms*: ### App Variant  Tauri  ### CodeNomad Version  1.3.0  ### OpenCode Version  2.4.6  ### Operating System & Version  Windows 11 x64  ### Issue Summary  CodeNomad v1.3.0 on Windows fails to start ("CLI exited early: exit code: 1") because the bundled Fastify server crashes on Node's QUERY HTTP method  ### Steps to Reproduce  1. Install CodeNomad 1.3.0 using the Windows .exe installer. 2. Launch CodeNomad. 3. The app fails with CLI exited early: exit code: 1  ### Expected Behavior  CodeNomad starts normally without crashing on Node's QUERY HTTP method, and all /api/* routes initialize properly.  ### Logs & Screenshots  2026-12-09T10:06:34.372Z [INFO] [app] Starting CodeNomad CLI server options={"host":"127.0.0.1","https":true,"http":true,"httpsPort":9898,"httpPort":9899,"rootDir":"C:\\Users\\User","configPath":"~/.config/codenomad/config.json","unrestrictedRoot":true,"uiStaticDir":"C:\\Users\\User\\AppData\\Local\\CodeNomad\\resources\\server\\public","uiAutoUpdate":true,"uiNoUpdate":false,"launch":false,"authUsername":"codenomad","authCookieName":"codenomad_session_11184_1796810768802","generateToken":true,"dangerouslySkipAuth":false,"hostLocked":false,"remoteControlDisabled":false} 2026-12-09T10:06:36.139Z [ERROR] [app] CLI server crashed err=AssertionError: Method 'QUERY' is not an http method. stack="AssertionError [ERR_ASSERTION]: Method 'QUERY' is not an http method.     at Router.on (C:\Users\User\AppData\Local\CodeNomad\resources\server\node_modules\fastify\node_modules\f
+- **Issue #3818** (2026-12-25): **[Bug]: Can't cleanly switch from a worktree to the main workspace session**
+  *Symptoms*: ### App Variant  Rune  ### CodeNomad Version  2.1.0  ### OpenCode Version  2.6.7  ### Operating System & Version  ubuntu 24.04  ### Issue Summary  Switching from worktree to the main workspacce requires clicking Retry button  ### Steps to Reproduce  Setup: remote CodeNomad server (this doesn't seem to be a problem on local only sessions)  1. Be in a session that is assigned to a worktree 2. Change the selector to Workspace (.) 3. Observe that you must click the "Retry" button before you can do anything  ### Expected Behavior  Switching from workspace to another worktree doesn't require clicking Retry. I don't think switching from a worktree to the main workspace should require the Retry button either.  ### Logs & Screenshots  _No response_  ### Additional Context  This is a minor issue with an easy workaround, but an issue nonetheless. I run this against a remote CodeNomad server; this doesn't seem to be a problem with a local opencode session in my testing.
 
-- **Issue #2107** (2026-12-13): **Device revocation not seen by other codenomad-rs processes on the same configuration folder**
-  *Symptoms*: Several `codenomad-rs` processes may run on one configuration folder (desktop data profiles, Rune next to a standalone `serve`) and share the paired-device registry (`remote-control-devices.json`), but each keeps its own in-memory copy. A device revoked from one process (Settings, or `codenomad-rs pair --revoke-invite --with-devices`) is still admitted by another process until that process next reads the registry; its open streams and preview capabilities are not cancelled there, and its device list, status and approval checks stay stale.  Expected: a revocation, expiry or preview setting change made by any process on the folder takes effect in every other process within a few seconds, including closing that device's live connections and previews.  Found in the review of #2106 (round 1, B1). 
+- **Issue #3801** (2026-12-25): **[Bug]: Delete session not reliable**
+  *Symptoms*: ### App Variant  Rune  ### CodeNomad Version  2.1.0  ### OpenCode Version  2.6.7  ### Operating System & Version  Ubuntu 24.04  ### Issue Summary  Deleting a session via the CodeNomad UI doesn't always delete the session  ### Steps to Reproduce  This is something new in version 2.1.0. My setup is a remote CodeNomad server on my same network.  1. Create a session 2. Click the delete icon next to the session 3. Click the confirm button 4. Observe that sometimes the session does not actually get deleted (not in CodeNomad UI, not in opencode)  ### Expected Behavior  Delete button reliably deletes sessions  ### Logs & Screenshots  n/a didn't see anything interesting in log  ### Additional Context  Agent says the following (unverified by me)  > Description: Actual: after the user confirms, CodeNomad 2.1.0 hides the row, then drops the deletion before sending any request if the client's server attestation is currently revoked. The row returns and no error is shown, so the session remains in both the UI and OpenCode. > > Expected: a confirmed deletion is sent and then settles as deleted, or as refused with an error. dev-docs/UI_SHELL.md says unclear outcomes are re-read "until the project is closed"; it documents no silent discard for an open project. > > Trigger: confirming while attestation is revoked. That happens whenever the last counted event stream (conversation or preferences) closes, through a network drop, server restart or stream handoff such as switching sessions, and las
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2072,580 +2071,738 @@ pub(crate) fn reconnecting(s: &mut State, stream_lost: bool) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `83886c68` (2026-12-14)
-**Commit Message**: fix(ci): align Windows example stack size with app and stop composer mock exiting early (#2462)
+### Incident Patch 1: `61c6b7ba` (2026-12-25)
+**Commit Message**: fix(rune): keep the reading place while rows are measured (#3814)
 
-Fixes the two remaining non-Missions Windows CI failures observed in
-`dev` run `49291577970` (job `151661809373`, in addition to `#2457`):
+Coming back to a conversation could land one message too high or a few
+pixels off when rows got their final height after the place was
+restored. Rows measured below the kept message were read as the reader
+scrolling, and a receipt banner could save the half laid-out screen as
+the place.
 
-- **Windows example stack overflow
-(`crates/rune-theme-codenomad/build.rs`)**: Step 21
-(`scripts/rune/parity/workspace-tree-row-native.mjs:33`) crashed with
-`thread 'main' has overflowed its stack` (`exit 253`). While `#2415`
-raised `packages/rune-app/build.rs` to 8 MiB (`8388608`),
-`crates/rune-theme-codenomad/build.rs` still linked Windows examples
-with 2 MiB (`2097152`). Aligns both `msvc` (`/STACK:8388608`) and `gnu`
-(`-Wl,--stack,8388608`) example link args to 8 MiB to match the Windows
-app.
-- **Brittle `max_requests` race in composer mock server
-(`packages/rune-app/src/composer/mock_http.rs`, `mod.rs`,
-`aside_and_focus_tests.rs`)**: Step 14
-(`composer::aside_and_focus_tests::undo_uses_session_order_when_the_window_already_excludes_the_boundary`)
-panicked at `aside_and_focus_tests.rs:282` (`stage POST: Disconnected`).
-`crate::poll` starts background `speech` (`read_speech_capabilities`)
-and `live_voice` (`read_desktop_voice_conversation_engine`
+The Windows failure was the test: it gave the record 800 ms of wall
+clock. It now waits for the record itself.
 
-**File**: `crates/rune-theme-codenomad/build.rs` (modified, +2/-2)
+Verified: full `codenomad-rune` suite, Windows 3693 passed, Linux 3695
+passed. The Linux reading tests fail without the change.
+
+`dev` currently fails the style policy in
+`composer/speech_tests/live.rs` (from #3812), not touched here.
+
+**File**: `packages/rune-app/src/chat/reader/reconcile.rs` (modified, +8/-0)
 ```diff
-@@ -6,8 +6,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
-     // Debug galleries can exceed the default 1 MiB main stack. Match the Windows app.
-     if std::env::var("CARGO_CFG_TARGET_OS").as_deref() == Ok("windows") {
-         match std::env::var("CARGO_CFG_TARGET_ENV").as_deref() {
--            Ok("msvc") => println!("cargo::rustc-link-arg-examples=/STACK:2097152"),
--            Ok("gnu") => println!("cargo::rustc-link-arg-examples=-Wl,--stack,2097152"),
-+            Ok("msvc") => println!("cargo::rustc-link-arg-examples=/STACK:8388608"),
-+            Ok("gnu") => println!("cargo::rustc-link-arg-examples=-Wl,--stack,8388608"),
-             _ => {}
+@@ -453,6 +453,14 @@ pub(crate) fn preserve_anchor_in_place(s: &mut State) {
+     {
+         return;
+     }
++    // While a restored place is being laid out, the screen is not where the reader is: the
++    // same place is applied again.
++    if s.transcript_display.reading().restore_settling() {
++        if let Some(reader) = &mut s.reader {
++            reader.anchor_in_place(reader.bookmark.clone());
++        }
++        return;
++    }
+     let history_bounds = s.tool_diff_preferences.history_bounds.get();
+     let cached_gap = s.history_detached || s.reader.as_ref().is_some_and(|reader| reader.gap);
+     let Bookmark::Message { id, offset } = s
+```
+
+**File**: `packages/rune-app/src/chat/reading/frame_restore.rs` (modified, +3/-4)
+```diff
+@@ -354,12 +354,11 @@ pub(super) fn live_history_metrics(cx: &rune::Cx<State>) -> Option<LiveHistoryMe
+     })
+ }
+ 
+-// Prepending or measuring virtual rows shifts the offset by the height change of `rows`, which
+-// equals total scrollport growth unless a sibling above `rows` (such as a session banner) also
+-// changed height during the same commit pass.
++// Prepending or measuring virtual rows shifts the offset by the height change of those above the
++// view: all of the scrollport's growth, or only part of that of `rows` when others change below.
+ pub(super) fn layout_compensated(delta: f32, growth: f32, rows_growth: Option<f32>) -> bool {
+     (growth.abs() > 0.5 && (delta - growth).abs() <= 0.5)
+-        || rows_growth.is_some_and(|rg| rg.abs() > 0.5 && (delta - rg).abs() <= 0.5)
++        || rows_growth.is_some_and(|rg| delta * rg > 0.0 && delta.abs() <= rg.abs() + 0.5)
+ }
+ 
+ pub(crate) fn probe_resuming_scroll(s: &State, cx: &rune::Cx<State>) {
+```
+
+**File**: `packages/rune-app/src/chat/reading/mod.rs` (modified, +7/-0)
+```diff
+@@ -350,6 +350,13 @@ impl Reading {
+             .is_some_and(|anchor| anchor.manual_seq == self.scroll_state.get().manual_seq)
+     }
+ 
++    /// A restored place is still being laid out: the screen does not show it yet.
++    pub(crate) fn restore_settling(&self) -> bool {
++        self.resize_anchor
++            .as_ref()
++            .is_some_and(|anchor| anchor.settling)
++    }
++
+     pub(super) fn set_jump(&mut self, id: String) {
+         self.discard_passage();
+         self.jump = Some(id);
+```
+
+**File**: `packages/rune-app/src/chat/reading/viewport.rs` (modified, +9/-1)
+```diff
+@@ -176,7 +176,15 @@ pub(crate) fn viewport(s: &State, history: El, scroll_stack: bool) -> El {
+                 ignore_remount_bottom: false,
+                 pending_scroll_commit: false,
+             };
+-            if next.user_moved_from(prev)
++            // A `Programmatic` shift within the height change is the view kept in place while
++            // rows are measured around it.
++            let (shift, growth) = (next.offset - prev.offset, next.max - prev.max);
++            let compensated = matches!(
++                at.source,
++                rune_theme_codenomad::timeline::ScrollSource::Programmatic
++            ) && shift * growth > 0.0
++                && shift.abs() <= growth.abs();
++            if (!compensated && next.user_moved_from(prev))
+                 || (at.source == rune_theme_codenomad::timeline::ScrollSource::Direct
+                     && (next.offset - prev.offset).abs() > 0.5)
+             {
+```
+
+**File**: `packages/rune-app/src/chat/session_cache.rs` (modified, +14/-0)
+```diff
+@@ -216,6 +216,20 @@ pub(crate) fn record_place(s: &mut State, now: f64, tx: &mut rune::Tx) {
          }
+     }
+ }
++/// Whether the position on screen has had its turn to be recorded.
++#[cfg(test)]
++pub(crate) fn place_recorded(s: &State) -> bool {
++    let (Some(reader), Some((_, _, session)), Some((at, seen, None))) = (
++        &s.reader,
++        s.transcript_display.scope(),
++        &s.session_snapshots.seen,
++    ) else {
++        return false;
++    };
++    let bounds = s.tool_diff_preferences.history_bounds.get();
++    at == session && seen.near(&reader.bookmark_at(s.transcript_display.reading(), bounds))
++}
++
+ /// The filter of the rows on screen.
+ fn shown_filter(s: &State) -> Option<String> {
+     s.reader
+```
+
+**File**: `packages/rune-app/src/launcher/session_switch_ux_tests/reading_position.rs` (modified, +8/-4)
+```diff
+@@ -31,8 +31,7 @@ pub(super) async fn pump_until(
+     }
+ }
+ 
+-/// The conversation is read from the server and at its place; then long enough for the place to
+-/// be recorded.
++/// The conversation is read from the server, at its place, and that place is recorded.
+ async fn settle(rt: &mut Runtime<State>, start: Instant, id: &str) {
+     pump_until(rt, start, "did not settle", |s| {
+         crate::workspace::active_session(s) == Some(id)
+@@ -44,8 +43,13 @@ async fn settle(rt: &mut Runtime<State>, start: Instant, id: &str) {
+             })
+     })
+     .await;
+-    let until = Instant::now() + Duration::from_millis(800);
+-    pump_until(rt, start, "did not record", |_| Instant::now() >= until).await;
++    pump_until(
++        rt,
++        start,
++        "did not record",
++        crate::chat::session_cache::place_recorded,
++    )
++    .await;
+ }
+ 
+ pub(super) async fn choose(rt: &mut Runtime<State>, start: Instant, id: &str) {
+```
+
+---
+
+### Incident Patch 2: `a7c2f7df` (2026-12-25)
+**Commit Message**: fix(rune): keep the reading position across conversations and restarts (#3793)
+
+## What and why
+In Rune, a reader far up in a conversation, or on a search result, came
+back at the end after switching conversations or restarting: older pages
+were never recorded, the disk copy wrote no position, and a conversation
+opened from search had no cache scope. The bookmark of the saved copy
+now carries the position, written once the view is still and somewhere
+new, and reopening reads the history around it.
+
+## Behaviour to know
+- The position does not depend on the identity of the history. Rows
+which can no longer be vouched for (new turn, undo here or in another
+window, redo, committed revert, cleanup, reconnection) leave a position
+alone in the file, never nothing. An undo of a conversation off screen
+removes its rows from the file at the next frame. A later open reads the
+history from the server around the position, or shows the end if that
+message is gone.
+- After a restart, positions last for the 12 most recent conversations,
+like the saved text, and only while restoring the previous state is on.
+- Coming back to an older page paints it at once from the copy in
+memory, within the same 
+
+**File**: `crates/codenomad-client/src/recovery/demand.rs` (modified, +10/-0)
+```diff
+@@ -15,6 +15,8 @@ pub enum Target {
+ pub struct Reading {
+     pub generation: u64,
+     pub target: Option<Target>,
++    /// The screen keeps rows which stop before the latest message while this is read.
++    pub older_page: bool,
+ }
+ 
+ pub struct Demand {
+@@ -32,6 +34,7 @@ pub fn open() -> (Demand, Observer) {
+     let reading = Arc::new(Mutex::new(Reading {
+         generation: 0,
+         target: Some(Target::Latest),
++        older_page: false,
+     }));
+     (
+         Demand {
+@@ -47,10 +50,17 @@ pub fn open() -> (Demand, Observer) {
+ 
+ impl Demand {
+     pub fn publish(&self, target: Option<Target>) -> u64 {
++        self.publish_over(target, false)
++    }
++
++    /// [`Self::publish`], saying whether the screen keeps an older page meanwhile: live rows then
++    /// wait for the read, as on any older page.
++    pub fn publish_over(&self, target: Option<Target>, older_page: bool) -> u64 {
+         let generation = {
+             let mut reading = self.reading.lock().unwrap();
+             reading.generation = reading.generation.wrapping_add(1);
+             reading.target = target;
++            reading.older_page = older_page;
+             reading.generation
+         };
+         let _ = self.wake.try_send(());
+```
+
+**File**: `crates/codenomad-client/src/recovery/reader/fence.rs` (modified, +4/-4)
+```diff
+@@ -194,10 +194,10 @@ pub(super) fn decide_sync_admission(input: SyncAdmissionInput) -> SyncAdmission
+     if quiescent {
+         return SyncAdmission::Quiescent;
+     }
+-    let streaming_admitted = !input.historical_target
+-        && input.wire_history_current
+-        && input.cold_boundary_current
+-        && !input.page_has_newer;
++    // A window which reaches the end is live, whatever it was read around: waiting for a quiet one
++    // would freeze the answer being written.
++    let streaming_admitted =
++        input.wire_history_current && input.cold_boundary_current && !input.page_has_newer;
+     if streaming_admitted {
+         SyncAdmission::Streaming
+     } else {
+```
+
+**File**: `crates/codenomad-client/src/recovery/reader/mod.rs` (modified, +13/-2)
+```diff
+@@ -157,9 +157,19 @@ impl Reader {
+         self.resident = rows;
+     }
+ 
++    /// The screen keeps an older page which no read has replaced yet. Its read stays owed, live
++    /// rows wait for it, and only asking for the end gives the page up.
++    pub(super) fn owes_older_page(&self) -> bool {
++        self.historical && self.anchored.is_some()
++    }
++
+     /// No window will follow: live events must not wait for one, and no read trims or repairs
+     /// what they add.
+     pub(super) fn live_without_window(&mut self) {
++        if self.owes_older_page() && !self.latest_snapshot_pending() {
++            return;
++        }
++        self.historical = false;
+         self.anchored = None;
+         self.unreadable = true;
+         self.owed.clear();
+@@ -300,7 +310,7 @@ impl Reader {
+                 self.generation = want.generation;
+                 self.active_reader = !closed && want.target.is_some();
+                 self.anchored = if closed { None } else { want.target };
+-                self.historical = false;
++                self.historical = want.older_page && self.active_reader;
+                 self.clear_resident();
+                 self.known = HashSet::new();
+                 self.owed = HashSet::new();
+@@ -394,7 +404,8 @@ impl Reader {
+             upstream: wire.upstream.load(SeqCst),
+             stream_closed: wire.is_stream_closed(),
+             placement_changed: wire.is_placement_changed(),
+-            historical: self.historical,
++            // An older page shown before its read still has to be read.
++            historical: self.historical && self.anchored.is_none(),
+         })
+         .then_some(self.quiet)
      }
 ```
 
-**File**: `packages/rune-app/src/composer/aside_and_focus_tests.rs` (modified, +6/-72)
+**File**: `crates/codenomad-client/src/recovery/tail_catchup_tests/unread_window.rs` (modified, +69/-25)
 ```diff
-@@ -1,12 +1,10 @@
--use super::{btw, send};
-+use super::{btw, mock_http::spawn_mock, send};
- use crate::{Message, Phase, State, strings::t, transport::Command};
- use codenomad_client::{agent_api, prompt_catalogue::Named};
- use rune::{Env, Key, KeyEvent, Mods, Runtime, edit::TextEdit};
- use rune_theme_codenomad::catalogue;
- use serde_json::{Value, json};
- use std::{
--    io::{Read, Write},
--    net::TcpListener,
-     thread,
-     time::{Duration, Instant},
- };
-@@ -77,70 +75,6 @@ fn wait_until(rt: &mut Runtime<State>, mut pred: impl FnMut(&State) -> bool) {
-     panic!("timed out waiting for state transition");
+@@ -13,9 +13,10 @@ struct Read {
+     tails: Arc<AtomicUsize>,
  }
  
--struct MockServer {
--    base: String,
--    _handle: thread::JoinHandle<()>,
--}
--
--fn spawn_mock(
--    max_requests: usize,
--    handler: impl Fn(&str, &str) -> (u16, String) + Send + 'static,
--) -> MockServer {
--    let listener = TcpListener::bind("127.0.0.1:0").unwrap();
--    let addr = listener.local_addr().unwrap();
--    let handle = thread::spawn(move || {
--        for _ in 0..max_requests {
--            let Ok((mut stream, _)) = listener.accept() else {
--                break;
--            };
--            let _ = stream.set_read_timeout(Some(Duration::from_secs(3)));
--            let mut buf = Vec::new();
--            let mut tmp = [0u8; 4096];
--            let head_end = loop {
--                match stream.read(&mut tmp) {
--                    Ok(0) | Err(_) => break buf.len(),
--                    Ok(n) => {
--                        buf.extend_from_slice(&tmp[..n]);
--                        if let Some(p) = buf.windows(4).position(|w| w == b"\r\n\r\n") {
--                            break p + 4;
--                        }
--                    }
--                }
--            };
--            let head = String::from_utf8_lossy(&buf[..head_end]).into_owned();
--            let req_line = head.lines().next().unwrap_or("").to_owned();
--            let len = head
--                .lines()
--                .find_map(|l| {
--                    let (k, v) = l.split_once(':')?;
--                    k.eq_ignore_ascii_case("content-length")
--                        .then(|| v.trim().parse::<usize>().ok())
--                        .flatten()
--                })
--                .unwrap_or(0);
--            while buf.len() < head_end + len {
--                match stream.read(&mut tmp) {
--                    Ok(0) | Err(_) => break,
--                    Ok(n) => buf.extend_from_slice(&tmp[..n]),
--                }
+-/// Opens a conversation at `target` whose window answers `answer(attempt)`.
++/// Opens a conversation at `target`, `older_page` while its screen keeps one, whose window answers
++/// `answer(attempt)`.
+ async fn open(
+-    target: demand::Target,
++    (target, older_page): (demand::Target, bool),
+     answer: fn(usize) -> (u16, String),
+     test: impl AsyncFnOnce(&mut Read),
+ ) {
+@@ -60,7 +61,7 @@ async fn open(
+     let (out, _out) = bounded(256);
+     let (cmd_tx, cmd_rx) = bounded(8);
+     let (demand_tx, demand_rx) = demand::open();
+-    let _generation = demand_tx.publish(Some(target));
++    let _generation = demand_tx.publish_over(Some(target), older_page);
+     let (reader_tx, reader_rx) = bounded(32);
+     let reading = ReadingLane {
+         demand: demand_rx,
+@@ -105,7 +106,7 @@ fn a_short_failure_keeps_the_reading_position() {
+         ),
+     };
+     run(open(
+-        demand::Target::Around("u1".into()),
++        (demand::Target::Around("u1".into()), false),
+         answer,
+         async |read| {
+             loop {
+@@ -129,7 +130,7 @@ fn a_short_failure_keeps_the_reading_position() {
+ #[test]
+ fn a_history_that_cannot_be_read_is_asked_for_once() {
+     run(open(
+-        demand::Target::Latest,
++        (demand::Target::Latest, false),
+         |_| (200, BLOCKED.to_owned()),
+         async |read| {
+             while !matches!(read.events.recv().await.unwrap().2, Event::Failed(_)) {}
+@@ -156,30 +157,73 @@ fn a_history_that_cannot_be_read_is_asked_for_once() {
+ }
+ 
+ #[test]
+-fn an_unreadable_history_still_delivers_what_is_live() {
++fn an_older_page_stays_owed_its_read_while_history_cannot_be_read() {
++    let answer = |attempt: usize| match attempt {
++        1 => (200, BLOCKED.to_owned()),
++        _ => (
++            200,
++            window_body(
++                json!([{"id": "u1", "type": "user", "text": "question"}]),
++                false,
++            ),
++        ),
++    };
+     run(open(
+-        demand::Target::JumpLatest,
+-        |_| (200, BLOCKED.to_owned()),
++        (demand::Target::Around("u1".into()), true),
++        answer,
+         async |read| {
+             while !matches!(read.events.recv().await.unwrap().2, Event::Failed(_)) {}
+-            // A reply already under way has no row here, so its text is lost; the next is not.
+-            for (kind, id) in [
+-                ("session.text.delta", "a1"),
+-                ("session.step.started", "a2"),
+-                ("session.text.started", "a2"),
+-            ] {
+-                let data = json!({"sessionID": "session", "assistantMessageID": id, "ordinal": 0, "delta": "x"});
+-                read.sse.write_all(&sse_frame(kind, data)).await.unwrap();
 -            }
--            let body =
--                String::from_utf8_lossy(&buf[head_end..buf.len().min(head_end + len)]).into_owned();
--            let (status, resp_body) = handler(&req_line, &body);
--            let reason = if status < 300 { "OK" } else { "Error" };
--            let resp = format!(
--                "HTTP/1.1 {status} {reason}\r\nContent-Type: application/json\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{resp_body}",
--                resp_body.len()
--            );
--            let _ = stream.write_all(resp.as_bytes());
--        }
--    });
--    MockServer {
--        base: format!("http://{addr}/"),
--        _handle: handle,
--    }
--}
--
- fn chat_runtime_with_backend(
-     base: &str,
-     size: (f32, f32),
-@@ -215,7 +149,7 @@ fn user_prompt(id: &str, body: &str) -> crate::history::Row {
- 
- #[test]
- fn pending_undo_blocks_a_new_prompt_until_settlement() {
--    let mock = spawn_mock(2, |request, _| {
-+    let mock = spawn_mock(|request, _| {
-         if request.starts_with("GET /workspaces/ws_1/instance/api/session/ses_1 ") {
-             return (409, "{}".into());
-         }
-@@ -255,7 +189,7 @@ fn undo_waits_for_invalidated_history_to_reload() {
- #[test]
- fn undo_uses_session_order_when_the_window_already_excludes_the_boundary() {
-     let (staged, target) = std::sync::mpsc::channel();
--    let mock = spawn_mock(3, move |request, body| {
-+    let mock = spawn_mock(move |request, body| {
-         if request.starts_with("GET /workspaces/ws_1/instance/api/session/ses_1 ") {
-             let record = json!({"id":"ses_1","revert":{"messageID":"msg_b"}});
-             return (200, json!({"data":record}).to_string());
-@@ -287,7 +221,7 @@ fn undo_uses_session_order_when_the_window_already_excludes_the_boundary() {
- #[test]
- fn compact_redirect_is_not_a_success_receipt() {
-     let (redirect, seen) = std::sync::mpsc::channel();
--    let mock = spawn_mock(2, move |request, body| {
-+    let mock = spawn_mock(move |request, body| {
-         if request.starts_with("POST /workspaces/ws_1/instance/api/session/ses_1/compact ") {
-             redirect.send(body.to_owned()).unwrap();
-             return (302, String::new());
-@@ -307,7 +241,7 @@ fn compact_redirect_is_not_a_success_receipt() {
- 
- #[test]
- fn btw_floats_as_non_modal_overlay_with_links_code_blocks_description_and_error_states() {
--    let mock = spawn_mock(5, |_, body| {
-+    let mock = spawn_mock(|_, body| {
-         if body.contains("rate-limit-case") {
-             return (
-                 429,
-@@ -1080,7 +1014,7 
-```
-
-**File**: `packages/rune-app/src/composer/mock_http.rs` (added, +91/-0)
-```diff
-@@ -0,0 +1,91 @@
-+use std::{
-+    io::{Read, Write},
-+    net::{SocketAddr, TcpListener, TcpStream},
-+    sync::{
-+        Arc,
-+        atomic::{AtomicBool, Ordering},
-+    },
-+    thread,
-+    time::Duration,
-+};
-+
-+pub(super) struct MockServer {
-+    pub(super) base: String,
-+    addr: SocketAddr,
-+    stop: Arc<AtomicBool>,
-+    handle: Option<thread::JoinHandle<()>>,
-+}
-+
-+impl Drop for MockServer {
-+    fn drop(&mut self) {
-+        self.stop.store(true, Ordering::Release);
-+        let _ = TcpStream::connect(self.addr);
-+        if let Some(handle) = self.handle.take() {
-+            let _ = handle.join();
-+        }
-+    }
-+}
-+
-+pub(super) fn spawn_mock(
-+    handler: impl Fn(&str, &str) -> (u16, String) + Send + 'static,
-+) -> MockServer {
-+    let listener = TcpListener::bind("127.0.0.1:0").unwrap();
-+    let addr = listener.local_addr().unwrap();
-+    let stop = Arc::new(AtomicBool::new(false));
-+    let done = Arc::clone(&stop);
-+    let handle = thread::spawn(move || {
-+        while !done.load(Ordering::Acquire) {
-+            let Ok((mut stream, _)) = listener.accept() else {
-+                break;
-+            };
-+            if done.load(Ordering::Acquire) {
-+                break;
-+            }
-+            let _ = stream.set_read_timeout(Some(Duration::from_secs(3)));
-+            let (mut buf, mut tmp) = (Vec::new(), [0u8; 4096]);
-+            let head_end = loop {
-+                match stream.read(&mut tmp) {
-+                    Ok(0) | Err(_) => break buf.len(),
-+                    Ok(n) => {
-+                        buf.extend_from_slice(&tmp[..n]);
-+                        if let Some(p) = buf.windows(4).position(|w| w == b"\r\n\r\n") {
-+                            break p + 4;
-+                        }
-+                    }
-+                }
-+            };
-+            let head = String::from_utf8_lossy(&buf[..head_end]).into_owned();
-+            let req_line = head.lines().next().unwrap_or("").to_owned();
-+            if head_end == 0 || req_line.is_empty() {
-+                continue;
-+            }
-+            let len = head
-+                .lines()
-+                .filter_map(|l| l.split_once(':'))
-+                .find(|(k, _)| k.eq_ignore_ascii_case("content-length"))
-+                .and_then(|(_, v)| v.trim().parse::<usize>().ok())
-+                .unwrap_or(0);
-+            while buf.len() < head_end + len {
-+                match stream.read(&mut tmp) {
-+                    Ok(0) | Err(_) => break,
-+                    Ok(n) => buf.extend_from_slice(&tmp[..n]),
-+                }
-+            }
-+            let body =
-+                String::from_utf8_lossy(&buf[head_end..buf.len().min(head_end + len)]).into_owned();
-+            let (status, resp_body) = handler(&req_line, &body);
-+            let reason = if status < 300 { "OK" } else { "Error" };
-+            let resp = format!(
-+                "HTTP/1.1 {status} {reason}\r\nContent-Type: application/json\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{resp_body}",
-+                resp_body.len()
-+            );
-+            let _ = stream.write_all(resp.as_bytes());
-+        }
-+    });
-+    MockServer {
-+        base: format!("http://{addr}/"),
-+        addr,
-+        stop,
-+        handle: Some(handle),
-+    }
-+}
-```
-
-**File**: `packages/rune-app/src/composer/mod.rs` (modified, +2/-0)
-```diff
-@@ -20,6 +20,8 @@ pub(crate) mod live_voice;
- mod live_voice_tests;
- mod long_paste;
- pub(crate) mod menu;
-+#[cfg(all(test, not(target_arch = "wasm32")))]
-+mod mock_http;
- mod model_picker;
- #[cfg(all(test, not(target_arch = "wasm32")))]
- mod p95_composer_tests;
-```
-
----
-
-### Incident Patch 2: `e7f9d8b4` (2026-12-14)
-**Commit Message**: fix(missions): record direct scheduled root clear without closing on pre-existing idle (#2459)
-
-I fixed the nine regressions in
-`missions-80a28f8c4a-clear-idle-reconcile.log` after #2455.
-
-1. Direct scheduled root clears in
-`packages/opencode-plugins/src/missions-v3/runtime-locks.ts` and
-`packages/opencode-plugins/src/missions-v3/runtime-reconcile.ts`:
-propagate `directClear` on the shared `CoordinatorObservation` binding
-and, when a direct `handleGoalChanged(null)` on an independent scheduled
-root (`!doc.parentID`) completes without a merged `idle` hook (`!idle &&
-!live`), record the cleared goal snapshot via `applyGoalChangeLocked`
-and mark `binding.cleared = true` without calling `settleIdlePass` or
-probing `session.time.idle`. Any concurrent `experimental.idle` arriving
-during `readClearGoal` or `recordClear` still merges into the same
-observation (`idle: true` with shared `binding`) and settles the pass;
-scheduled children with a `parentID`, deferred clears during tree
-control, report priority, personal-goal replacement checks, and
-`resume-events.test.ts` remain intact.
-2. One-shot fixture status in
-`packages/opencode-plugins/src/missions-v3/clear-idle-reconcile.test.ts`:
-alig
-
-**File**: `packages/opencode-plugins/src/missions-v3/clear-idle-reconcile.test.ts` (modified, +88/-3)
-```diff
-@@ -71,7 +71,10 @@ describe("scheduled root clear and deferred idle reconciliation", () => {
-         const saved = (await store.get(mission.id))!
-         assert.equal(injected, true)
-         assert.equal(saved.parentID, null)
--        assert.equal(saved.status, kind === "recurring" ? "idle" : "completed")
-+        // An enabled one-shot rule stays enabled after its pass (runtime-schedule.ts:200),
-+        // so the Mission returns to idle while the run itself is completed.
-+        assert.equal(saved.status, "idle")
-+        assert.equal(saved.schedules[0]!.enabled, true)
-         assert.equal(saved.runs[0]!.id, runID)
-         assert.equal(saved.runs[0]!.status, "completed")
-         assert.equal(saved.goal?.goalID, undefined)
-@@ -96,14 +99,24 @@ describe("scheduled root clear and deferred idle reconciliation", () => {
-           }, sid)
- 
-           if (phase === "readClearGoal" || phase === "confirmClear") {
--            const targetRead = phase === "readClearGoal" ? 1 : 2
-+            const targetRead = phase === "readClearGoal" ? 1 : 3
-             onGoalRead = async sessionID => {
--              if (injected || sessionID !== sid || ++reads !== targetRead) return
-+              if (sessionID !== sid) return
-+              const count = ++reads
-+              if (phase === "confirmClear" && count === 1) {
-+                await runtime.handleSessionIdle(sid, 0)
-+                return
-+              }
-+              if (injected || count !== targetRead) return
-               injected = true
-               await submit()
-               if (phase === "readClearGoal") await runtime.handleSessionIdle(sid, 0)
+-            let mut live = Vec::new();
+-            while live.len() < 2 {
+-                match read.events.recv().await.unwrap().2 {
+-                    Event::Message(row) => live.push(row.id),
+-                    Event::Text(id, _) => live.push(id),
+-                    _ => {}
+-                }
++            for status in ["disconnected", "connected"] {
++                read.sse.write_all(&status_frame(status)).await.unwrap();
              }
-           } else {
-+            onGoalRead = async sessionID => {
-+              if (sessionID !== sid || ++reads !== 1) return
-+              await runtime.handleSessionIdle(sid, 0)
-+            }
-             const withRetry = store.withReadRetry.bind(store)
-             store.withReadRetry = (retries?: 1 | 2) => {
-               const retried = withRetry(retries)
-@@ -151,6 +164,7 @@ describe("scheduled root clear and deferred idle reconciliation", () => {
-       try {
-         const personal = manualGoal(now())
-         let injected = false
-+        let idleQueued = false
-         if (stage === "readClearGoal") {
-           onGoalRead = async sessionID => {
-             if (injected || sessionID !== sid) return
-@@ -159,6 +173,11 @@ describe("scheduled root clear and deferred idle reconciliation", () => {
-             await runtime.handleSessionIdle(sid, 0)
-           }
-         } else {
-+          onGoalRead = async sessionID => {
-+            if (idleQueued || sessionID !== sid) return
-+            idleQueued = true
-+            await runtime.handleSessionIdle(sid, 0)
-+          }
-           const get = h.ctx.session.get
-           Object.assign(h.ctx.session, {
-             get: (input: Parameters<typeof get>[0]) => get(input).pipe(Effect.tap(() => Effect.sync(() => {
-@@ -185,6 +204,72 @@ describe("scheduled root clear and deferred idle reconciliation", () => {
-     })
-   }
- 
-+  for (const reentry of ["none", "duplicate clear", "idle during recordClear"] as const) {
-+    it(`does not close a scheduled root on pre-existing time.idle during direct clear (${reentry})`, async () => {
-+      let onGoalRead: ((sessionID: string) => Promise<void>) | undefined
-+      const { h, sid, store, runtime, mission, now } = await setupRoot("recurring", {
-+        beforeGoalRead: async sessionID => { await onGoalRead?.(sessionID) },
-+      })
-+      try {
-+        let reads = 0
-+        let injected = false
-+        const get = h.ctx.session.get
-+        Object.assign(h.ctx.session, {
-+          get: (input: Parameters<typeof get>[0]) => {
-+            if (input.sessionID === sid) reads++
-+            return get(input)
-+          },
-+        })
-+        if (reentry === "duplicate clear") {
-+          onGoalRead = async sessionID => {
-+            if (injected || sessionID !== sid) return
-+            injected = true
-+            await runtime.handleGoalChanged(sid, null)
-+          }
-+        } else if (reentry === "idle during recordClear") {
-+          const withRetry = store.withReadRetry.bind(store)
-+          store.withReadRetry = (retries?: 1 | 2) => {
-+            const retried = withRetry(retries)
-+            const update = retried.update.bind(retried)
-+            retried.update = async (missionID, expected, mutate, mode, worker) => {
-+              const updated = await update(missionID, expected, mutate, mode, worker)
-+              if (!injected && missionID === mission.id && updated.status === "running" && updated.goal && !updated.goal.goalID) {
-+                injected = true
-+                await runtime.handleSessionIdle(sid, 0)
-+              }
-+              return updated
-+            }
-+            return retried
-+          }
-+        }
-+
-+        h.goals.set(sid, null)
-+        h.sessions.get(sid)!.time = { idle: DateTime.makeUnsafe(now()) }
-+        await runtime.handleGoa
-```
-
-**File**: `packages/opencode-plugins/src/missions-v3/runtime-locks.ts` (modified, +1/-1)
-```diff
-@@ -64,7 +64,7 @@ export type OpeningRead = {
- type CoordinatorObservation = {
-   // Shared only by observations of the same activation. An overlapping idle
-   // can outlive the write that removes the native ID from the document.
--  binding: { goalID?: string; activation?: Goal.State; event?: Goal.State; cleared?: boolean }
-+  binding: { goalID?: string; activation?: Goal.State; event?: Goal.State; cleared?: boolean; directClear?: boolean }
-   change?: string
-   idle: boolean
+-            assert_eq!(live, ["a2", "a2"]);
++            let read_again = async {
++                while !matches!(
++                    read.events.recv().await.unwrap().2,
++                    Event::ReaderSync { .. }
++                        | Event::GuardedReaderSync { .. }
++                        | Event::ReaderNavigation { .. }
++                ) {}
++            };
++            tokio::time::timeout(Duration::from_secs(10), read_again)
++                .await
++                .expect("not read again");
+         },
+     ));
  }
++
++#[test]
++fn an_unreadable_history_still_delivers_what_is_live() {
++    // From the end, then from an older page, which goes with the history.
++    for older_page in [false, true] {
++        run(open(
++            (demand::Target::JumpLatest, older_page),
++            |_| (200, BLOCKED.to_owned()),
++            async |read| {
++                while !matches!(read.events.recv().await.unwrap().2, Event::Failed(_)) {}
++                // A reply already under way has no row here, so its text is lost; the next is not.
++                for (kind, id) in [
++                    ("session.text.delta", "a1"),
++                    ("session.step.started", "a2"),
++                    ("session.text.started", "a2"),
++                ] {
++                    let data = json!({"sessionID": "session", "assistantMessageID": id, "ordinal": 0, "delta": "x"});
++                    read.sse.write_all(&sse_frame(kind, data)).await.unwrap();
++                }
++                let mut live = Vec::new();
++                let delivered = async {
++                    while live.len() < 2 {
++                        match read.events.recv().await.unwrap().2 {
++                            Event::Message(row) => live.push(row.id),
++        
 ```
 
-**File**: `packages/opencode-plugins/src/missions-v3/runtime-reconcile.ts` (modified, +9/-0)
+**File**: `crates/codenomad-client/src/recovery/transport/native_events.rs` (modified, +5/-2)
 ```diff
-@@ -160,6 +160,7 @@ export class MissionReconciler {
-     deferCoordinatorSignal(this.host.store.projectToken, observed, goal,
-       async ({ idle, binding, change }, command, current, dispatch) => {
-         if (this.host.isAborted()) return
-+        if (directClear) binding.directClear = true
-         // Bind the first authentic activation before an unavailable or newer
-         // live observation can consume the signal. Cleanup verifies live state.
-         if (binding.event && pendingActivation(observed)) {
-@@ -214,6 +215,14 @@ export class MissionReconciler {
-           if (change) await this.applyGoalChangeLocked(doc, live, { activation: binding.event })
-           return
+@@ -352,6 +352,9 @@ impl TransportLoop<'_> {
+             _ => {}
          }
-+        // A direct clear on an independent scheduled root records the cleared
-+        // snapshot without probing session.time.idle unless an idle hook merged.
-+        if (binding.directClear && !doc.parentID && !idle && !live) {
-+          if (!cleared && current("clear") && await this.applyGoalChangeLocked(doc, null, { activation: binding.event }) !== "unavailable") {
-+            binding.cleared = true
-+          }
-+          return
-+        }
-         await this.publishGoalSignal(doc, live, {
-           idle, current, binding,
-           // A replacement during the session read must neither supply the
+         let waiting_for_tail = self.reading.is_some() && self.reader.latest_snapshot_pending();
++        // A read the screen waits for, of the end or over an older page, is tried again when the
++        // turn ends.
++        let read_owed = waiting_for_tail || self.reading.is_some() && self.reader.owes_older_page();
+         if !self.reader.active_reader
+             || self.reading.is_some() && self.reader.historical
+             || waiting_for_tail
+@@ -380,7 +383,7 @@ impl TransportLoop<'_> {
+                         native["created"].as_u64().filter(|&at| at > 0);
+                     self.reader.last_repair_at = None;
+                     self.reader.busy = false;
+-                    if waiting_for_tail {
++                    if read_owed {
+                         self.reader.unpark();
+                         self.reader.dirty = true;
+                         self.reader.quiet = Instant::now();
+@@ -421,7 +424,7 @@ impl TransportLoop<'_> {
+                 "session.compaction.ended"
+                 | "session.compaction.failed"
+                 | "session.step.failed"
+-                    if waiting_for_tail =>
++                    if read_owed =>
+                 {
+                     self.reader.unpark();
+                     self.reader.dirty = true;
+```
+
+**File**: `crates/codenomad-client/src/recovery/wake_tests/live_sse_reconciliation.rs` (modified, +11/-28)
+```diff
+@@ -303,8 +303,8 @@ fn resuming_historical_around_admits_once_across_concurrent_permission_and_fence
+                 }
+             }
+ 
+-            // 3. An Around target landing on the live tail (newer: null) must still reject a
+-            // snapshot invalidated by a concurrent live delta and re-read cleanly.
++            // 3. An Around target landing on the live tail (newer: null) is admitted like an opening
++            // at the end, a live delta during the read included, and that delta follows it.
+             while snapshots.try_recv().is_ok() {}
+             demand_tx.publish(None);
+             demand_tx.publish(Some(demand::Target::Around("message-00599".into())));
+@@ -328,35 +328,18 @@ fn resuming_historical_around_admits_once_across_concurrent_permission_and_fence
+                 "unexpected status request: {req}"
+             );
+             write_json(&mut status, r#"{"id":"session","time":{}}"#).await;
+-            // Must NOT admit stale tail snapshot; retries around after the 200 ms quiet delay.
+-            let (mut retry_tail, req, body) = accept_window(&listener).await;
+-            assert!(
+-                req.starts_with("POST /api/workspaces/workspace/session-history/window")
+-                    && body.contains("\"kind\":\"around\"")
+-                    && body.contains("\"message-00599\""),
+-                "expected retry around request for invalidated live tail, got {req} {body}"
+-            );
+-            while let Ok((_, _, ev)) = snapshots.try_recv() {
+-                assert!(
+-                    !matches!(ev, Event::ReaderSync { .. }),
+-                    "stale live-tail snapshot must not have been admitted: {ev:?}"
+-                );
+-            }
+-            let fresh_tail = r#"{"status":"window","latest":true,"older":{"kind":"before","messageID":"message-00599"},"newer":null,"messages":[{"id":"message-00599","type":"user","text":"tail row"},{"id":"message-00600","type":"assistant","content":[{"type":"text","text":"live reply"}]}]}"#;
+-            write_json(&mut retry_tail, fresh_tail).await;
+-            let (mut status, req, _) = accept_window(&listener).await;
+-            assert!(
+-                req.starts_with("GET /workspaces/workspace/instance/api/session/session"),
+-                "unexpected status request: {req}"
+-            );
+-            write_json(&mut status, r#"{"id":"session","time":{}}"#).await;
++            let mut admitted = false;
+             loop {
+-                if let Event::ReaderSync { page, .. } = snapshots.recv().await.unwrap().2 {
+-                    assert_eq!(page.rows.len(), 2);
+-                    assert_eq!(page.rows[1].id, "message-00600");
+-                    break;
++                match snapshots.recv().await.unwrap().2 {
++                    Event::ReaderSync { page, .. } => {
++                        assert_eq!(page.rows.len(), 1);
++                        admitted = true;
++                    }
++                    Event::Message(row) if row.id == "message-00600" => break,
++                    _ => {}
+                 }
+             }
++            assert!(admitted, "the live row came without the window");
+ 
+             // 4. A real history boundary (session.revert.committed) arriving during an in-flight
+             // Target::Around read must still abort the read immediately and switch to Latest.
+```
+
+**File**: `dev-docs/CACHE_REFRESH_CONVENTIONS.md` (modified, +7/-1)
+```diff
+@@ -235,7 +235,13 @@ leave a conversation mid-history and return. Compare three moments:
+    an unhydrated disk stub or an uncached selection also runs the fast tail and
+    promotes arrived prefetch rows into the pending preview while placement is in
+    flight. The [first frame](../packages/rune-app/src/chat/view.rs) shows the incoming
+-   bookmark and usage. Keep the preview inert: static file chips, suspended
++   bookmark and usage. The copy holds the rows around the bookmark, so an older
++   page is painted again, the answer the reader stopped on included while still
++   being written. Until its read answers, live rows are held back as on any older
++   page (`Demand::publish_over`). A bookmark on a message replaces the latest window: it is not
++   prefetched, the history around it is read once bound. A copy which cannot open
++   at the bookmark (its row is not held, or the copy is prose only) is not
++   painted: other messages would show first, then jump. Keep the preview inert: static file chips, suspended
+    observers, timeline and image reads, and no departing permissions.
+    A lost connection (CodeNomad or OpenCode) does not remove a visited
+    conversation: while `content_current()` holds, so no undo, pruning, move or
+```
+
+**File**: `dev-docs/SESSION_HISTORY_NAVIGATION.md` (modified, +16/-2)
+```diff
+@@ -274,6 +274,18 @@ and agent (`packages/rune-app/src/chat/reader/pages.rs`).
+ First/Latest and [edge paging](#earlier-messages-are-missing-at-the-top) use
+ bounded reads. A jump can stay local when the current window contains the endpoint.
+ For a missed tap after reconnection, check [when the floating Latest button moves](RUNE_WEB.md#a-tap-on-latest-misses-after-scrolling-to-the-first-message).
++The reading position is kept with the
++[saved copy](CACHE_REFRESH_CONVENTIONS.md#returning-to-a-visited-conversation).
++In memory the copy holds the older page itself; the disk keeps the last messages
++and the position. The position is recorded once the view settles: closing the
++application sends nothing. Reopening reads the window around it; one which
++reaches the latest message is admitted while the answer is still streaming. An
++older page shown before its read keeps that read owed, through failures and
++reconnections, until a read replaces it or the end is asked for; live messages
++wait for it. A message asked for, such as a search result, wins over the saved
++position. An undo, redo, revert commit or cleanup drops the saved rows; until
++the conversation is opened again only the position is recorded, without any row
++or history identity, so it survives any later change and can show no message.
+ When a saved reading anchor is missing, automatic recovery tries the latest
+ window. Explicit jumps retain the requested destination for retry
+ (`crates/codenomad-client/src/backend.rs`, `packages/rune-app/src/timeline/navigation.rs`).
+@@ -316,7 +328,8 @@ admits prefetch, two reads can overlap the placement check:
+ - The fast tail requests the last 12 messages (`limit=12&order=desc`).
+ - The [latest window](../crates/codenomad-client/src/backend/window.rs)
+   supplies the larger history page. A hydrated [warm selection](CACHE_REFRESH_CONVENTIONS.md#returning-to-a-visited-conversation)
+-  can still prefetch this window while skipping the fast tail.
++  can still prefetch this window while skipping the fast tail. Neither read is
++  made when the saved position is on a message.
+ 
+ While placement is still in flight,
+ [`poll_pending_prefetch`](../packages/rune-app/src/launcher/selection.rs)
+@@ -368,7 +381,8 @@ When the window gives up and the screen has no row for the conversation, the
+ tail once, then for the undo boundary from the session
+ (`prefetch_last_messages`). It stays a provisional preview: the window replaces
+ it and finds the bookmark untouched. A bookmark on an older message gets no
+-preview; rows a filter hides stay hidden. Once the window says nothing will ever
++preview, unless the conversation is opened on it with no row on screen and that
++read fails; rows a filter hides stay hidden. Once the window says nothing will ever
+ read the history, the client stops retrying. It is asked again only when its
+ rows are dropped or the user retries, and, for a reply it caught under way, when
+ a failed read reports again: the live reader does not hold that row. That reading
 ```
 
 ---
 
-### Incident Patch 3: `9df5ce81` (2026-12-14)
-**Commit Message**: fix(missions): fence provisional opening background writes and align crossing probes (#2458)
+### Incident Patch 3: `6ad275cf` (2026-12-25)
+**Commit Message**: fix(worktrees): finish a conversation move without asking to retry (#3822)
 
-I fixed the five regressions in
-`missions-56ba69f5cc-opening-control.log` after #2447.
+Moving a conversation to another worktree through a saved remote server
+left it stuck on "Retry", with the worktree selector and Send disabled.
+The move closes the conversation's event stream, which the app took for
+a lost connection. It now checks the server's identity again by itself.
 
-1. Product fix in
-`packages/opencode-plugins/src/missions-v3/opening-tracker.ts`
-(`verifiedOpeningStart`): guard both entry into the provisional
-`dispatch.background` path and the post-`assertCoordinator` write with
-`!fencedByOpeningDispatch(...)`, removing the `target === dispatch`
-bypass. Monotonically fenced pre-dispatch idles no longer contend on
-`store.lock` before falling back to `openingMessage` (resolving
-`autonomy.test.ts:3368` without changing that test) and cannot write
-unproved provisional background state.
-2. Probe and barrier alignment in
-`packages/opencode-plugins/src/missions-v3/opening-control.test.ts`
-(`delivery: idle crossing opening confirmation`): preserving
-`initialDispatch.created` across `assertCoordinator` removes a redundant
-`session.context()` read for `owned: false` and goes directly to
-`verifiedOpeningStart` (`session.get()`). I kept all variants, business
-assertions and timeouts unchanged, updated `confirmed` on
-`session.get()` for both `owned` modes, and moved the crossing
+"Retry" still appears if the server cannot be reached, another server
+answers, or the conversation cannot be read at its new place.
 
-**File**: `packages/opencode-plugins/src/missions-v3/opening-control.test.ts` (modified, +11/-11)
+Verified: stuck in 25 of 25 moves on the released 2.1.0 through a saved
+server, 0 of 53 connected directly. The new test fails without the
+change and passes with it (333 launcher and worktree tests pass on
+Windows). The fix has not been tried in the running app.
+
+For #3818
+
+**File**: `dev-docs/WORKTREE_SESSION_PLACEMENT.md` (modified, +5/-2)
 ```diff
-@@ -2964,7 +2964,7 @@ function delayOwnerScan(h: MockHarness) {
- 
- for (const owned of [true, false]) for (const overlap of owned ? [true, false] : [true, false, "graceful", "renewal", "stale renewal"]) {
-   it(`delivery: idle crossing opening confirmation (owned: ${owned}, overlap: ${overlap})`, async () => {
--    let time = Date.now(), onGoal: (() => Promise<void>) | undefined
-+    let time = Date.now(), onGoal: (() => Promise<void>) | undefined, finish: (() => void) | undefined
-     const now = () => ++time
-     const h = await createMockPluginHarness({ autonomous: true, skipStartupReconcile: true, now,
-       beforeGoalRead: async () => { await onGoal?.() } })
-@@ -2974,21 +2974,21 @@ for (const owned of [true, false]) for (const overlap of owned ? [true, false] :
-       if (overlap === "graceful") await h.callRpc("control", { missionID: current().id, action: "pause", graceful: true })
-       const session = h.sessions.get(sid)!
-       session.time = { busy: session.time?.busy ?? DateTime.makeUnsafe(now()), idle: DateTime.makeUnsafe(now()) }
--      let hook: Promise<void> | undefined, hookActive = false, confirmed = false
-+      let hook: Promise<void> | undefined, hookActive = false, confirmed = false, held = false
-       const crossing = overlap === "renewal" || overlap === "stale renewal"
--      let release!: () => void, checking = false, finish!: () => void
-+      let release!: () => void, checking = false
-       const gate = new Promise<void>(resolve => { release = resolve })
-       const hold = new Promise<void>(resolve => { finish = resolve })
-       const baseGet = h.ctx.session.get
-       Object.assign(h.ctx.session, {
-         get: (input: Parameters<typeof baseGet>[0]) => {
--          if (owned && hookActive) confirmed = !current().pendingInstruction
-+          if (hookActive) confirmed ||= !current().pendingInstruction
-+          if (crossing && hookActive && confirmed && !held) { held = true; return Effect.promise(() => hold).pipe(Effect.andThen(baseGet(input))) }
-           return baseGet(input)
-         },
-         context: () => {
--          if (hookActive) confirmed = !current().pendingInstruction
--          const messages = Effect.succeed([{ type: "user", id: saved.messageID, time: { created: DateTime.makeUnsafe(created) } }])
--          return crossing && hookActive ? Effect.promise(() => hold).pipe(Effect.andThen(messages)) : messages
-+          if (hookActive) confirmed ||= !current().pendingInstruction
-+          return Effect.succeed([{ type: "user", id: saved.messageID, time: { created: DateTime.makeUnsafe(created) } }])
-         },
-       })
-       onGoal = async () => {
-@@ -2999,7 +2999,7 @@ for (const owned of [true, false]) for (const overlap of owned ? [true, false] :
-         if (!overlap) await hook
-       }
-       await resume()
--      await waitUntil(() => !current().pendingInstruction, 600)
-+      await waitUntil(() => !current().pendingInstruction && (!crossing || held), 600)
-       if (crossing) {
-         const { get } = h.ctx.session
-         Object.assign(h.ctx.session, { get: (input: Parameters<typeof get>[0]) => {
-@@ -3011,11 +3011,11 @@ for (const owned of [true, false]) for (const overlap of owned ? [true, false] :
-         const renewal = Effect.runPromise(h.idleHooks[0]!({ sessionID: sid, background: [{ sessionID: sid }] }))
-         try {
-           await waitUntil(() => checking)
--          finish()
-+          finish?.()
-           await hook
-           await nextTurn()
-           assert.deepEqual([current().autonomy.turns, h.prompts.length], [0, 1])
--        } finally { finish(); release() }
-+        } finally { finish?.(); release() }
-         await renewal
-       }
-       await hook
-@@ -3029,7 +3029,7 @@ for (const owned of [true, false]) for (const overlap of owned ? [true, false] :
-         [waiting, Number(!waiting), waiting ? 1 : 2])
-       if (waiting) await peer.handleSessionIdle(sid, 0)
-       assert.deepEqual([current().autonomy.turns, h.prompts.length], [1, 2])
--    } finally { await h.dispose() }
-+    } finally { finish?.(); await h.dispose() }
-   })
- }
+@@ -409,8 +409,11 @@ Rune retains the draft and reading anchor when rebinding a verified move.
+ After an acknowledged move response, releasing the UI hold requires a
+ complete native-project inventory, an exact placement read for the selected
+ session, and activity reads covering the directories of both the surviving
+-affected members and the current family. A lost acknowledgement leaves the
+-family held in that window; never replay the move to infer its outcome
++affected members and the current family. When the move left no event stream
++vouching for the server, the client attests it again, then repeats those
++reads; only a failed attestation or read asks the user to retry. A lost
++acknowledgement leaves the family held in that window; never replay the move
++to infer its outcome
+ (`packages/rune-app/src/launcher/placement.rs`,
+ `packages/rune-app/src/git/binding.rs`).
  
 ```
 
-**File**: `packages/opencode-plugins/src/missions-v3/opening-tracker.ts` (modified, +2/-1)
+**File**: `packages/rune-app/src/launcher/placement.rs` (modified, +20/-12)
 ```diff
-@@ -605,13 +605,14 @@ export class MissionOpeningTracker {
-     if (saved && activity !== undefined && activity < boundary) {
-       const dispatch = openingDispatches.get(saved.messageID)
-       if (read?.idle && dispatch && busyAt !== undefined &&
-+        !fencedByOpeningDispatch(read.idle.observed, dispatch, provedAt) &&
-         (read.idle.owned || doc.autonomy?.backgroundAt !== undefined || dispatch.background)) {
-         const owner = await this.store.assertCoordinator(doc).catch(() => undefined)
-         if (!owner || this.signal?.aborted || !this.sameOpeningTurn(doc, owner.current)) return false
-         if (read.idle !== verifying) return false
-         const target = openingDispatches.get(saved.messageID)
-         const targetProof = target?.created ?? current?.proof?.created ?? this.openingAck(doc)?.created ?? provedAt
--        if (target && (target === dispatch || !fencedByOpeningDispatch(read.idle.observed, target, targetProof))) {
-+        if (target && !fencedByOpeningDispatch(read.idle.observed, target, targetProof)) {
-           target.background = { busyAt, at: read.idle.owned ? read.idle.at : undefined }
-         }
-       }
+@@ -147,18 +147,26 @@ pub(crate) async fn move_family(
+             .downcast_ref::<codenomad_client::git::Refusal>()
+             .is_some_and(codenomad_client::git::Refusal::placement_answered)
+     });
+-    if answered
+-        && let Ok((bound, title, actual)) =
+-            reconcile(backend, project, id, &native, &mut affected, protect).await
+-        && can_reconcile(&bound)
+-    {
+-        return Ok(Placement::Verified {
+-            bound,
+-            title,
+-            confirmed: moved.is_ok() && actual == target,
+-            actual,
+-            attempted: true,
+-        });
++    // The move ends the conversation's event stream. If no other one vouched for the server meanwhile,
++    // the server says again who it is, then the reads are done again.
++    for _ in 0..if answered { 2 } else { 0 } {
++        if !can_reconcile(backend) && backend.attest_server().await.is_err() {
++            continue;
++        }
++        let Ok((bound, title, actual)) =
++            reconcile(backend, project, id, &native, &mut affected, &protect).await
++        else {
++            break;
++        };
++        if can_reconcile(&bound) {
++            return Ok(Placement::Verified {
++                bound,
++                title,
++                confirmed: moved.is_ok() && actual == target,
++                actual,
++                attempted: true,
++            });
++        }
+     }
+     Ok(Placement::Held(
+         origin,
+```
+
+**File**: `packages/rune-app/src/shell/worktree_dialogs/tests/placement.rs` (modified, +75/-0)
+```diff
+@@ -455,6 +455,81 @@ fn check_extended_move(child: &str, alias: bool, revoke_before_hold: bool) {
+     }
+ }
+ 
++/// Moves `ses-1` once its event stream has ended; `/api/meta` then answers `server`. Until it is
++/// asked, the conversation reads as still at its old place.
++fn move_after_the_stream_ended(server: &'static str) -> launcher::placement::Placement {
++    let moved = std::cell::Cell::new(false);
++    let ended = Arc::new(AtomicBool::new(false));
++    let answers_as_server = ended.clone();
++    let identified = std::cell::Cell::new(false);
++    let (base, _, _guard) = mock_router(
++        move |line| {
++            if line.contains("/api/meta") {
++                let id = if answers_as_server.load(Ordering::SeqCst) {
++                    identified.set(true);
++                    server
++                } else {
++                    "server-a"
++                };
++                let meta = serde_json::json!({"serverId":id,"apiContract":1});
++                return ("200 OK", meta.to_string());
++            }
++            if line.contains("/api/events") {
++                return ("200 OK", ": connected\n\n".into());
++            }
++            let stale = !identified.get() && line.starts_with("GET ");
++            let place = if stale {
++                &std::cell::Cell::new(false)
++            } else {
++                &moved
++            };
++            ("200 OK", creation_reply(line, place).to_string())
++        },
++        16,
++    );
++    let s = ready_state_with_server(&base, sample_trees());
++    let (backend, project, _) = active_scope(&s).unwrap();
++    platform::block_on(async {
++        backend.attest_server().await.unwrap();
++        let (out, events) = bounded(8);
++        codenomad_client::stream::start(backend.clone(), 1, out, Default::default());
++        crate::files::test_http::wait(async {
++            while !matches!(
++                events.recv().await.unwrap(),
++                codenomad_client::recovery::Input::Closed(1)
++            ) {}
++        })
++        .await;
++        assert!(backend.client.has_unattested_stream_drop());
++        ended.store(true, Ordering::SeqCst);
++        let origin = launcher::placement::server(&backend);
++        launcher::placement::move_family(
++            origin,
++            &backend,
++            &project,
++            "ses-1",
++            "root",
++            "wt-new",
++            |_| {},
++        )
++        .await
++        .unwrap()
++    })
++}
++
++#[test]
++fn a_move_that_ended_its_event_stream_is_confirmed_by_the_same_server_alone() {
++    use launcher::placement::Placement;
++    assert!(matches!(
++        move_after_the_stream_ended("server-a"),
++        Placement::Verified { confirmed: true, actual, .. } if actual == "wt-new"
++    ));
++    assert!(matches!(
++        move_after_the_stream_ended("server-b"),
++        Placement::Held(_, hold) if hold.answered
++    ));
++}
++
+ #[test]
+ fn projects_create_uncertain_move_holds_session() {
+     check_uncertain_move(false);
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2469** (2026-12-14): test(theme): remove dynamic color checks from surface frames (@pascalandr)
-- **PR #2467** (2026-12-14): fix(missions): preserve pausedWait identity on ack retention and fix #2461 post-merge failures (@pascalandr)
-- **PR #2466** (2026-12-14): test(theme): assert theme glyph text colors on session badges (@pascalandr)
-- **PR #2465** (2026-12-14): test(missions): measure incremental parent startup reads and isolate per-phase resume counts (@pascalandr)
-- **PR #2463** (2026-12-14): fix(launcher): use one full-width highlight in the + menu (@pascalandr)
-- **PR #2462** (2026-12-14): fix(ci): align Windows example stack size with app and stop composer mock exiting early (@pascalandr)
+- **PR #3827** (2026-12-25): docs(help): link the standalone server from the top of Install (@pascalandr)
+- **PR #3826** (2026-12-25): docs(help): link the standalone server from the top of Install (@pascalandr)
+- **PR #3825** (2026-12-25): docs(help): publish the rewritten guide for 2.1.0 (@pascalandr)
+- **PR #3824** (2026-12-25): fix(rune): keep a label the size of its text in a column (@pascalandr)
+- **PR #3822** (2026-12-25): fix(worktrees): finish a conversation move without asking to retry (@pascalandr)
+- **PR #3821** (2026-12-25): feat(direct): write the messenger bridges' texts in the app's language (@pascalandr)
 
 ---
 
@@ -2665,33 +2822,38 @@ assertions and timeouts unchanged, updated `confirmed` on
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ci): align Windows example stack size with app and stop composer mock exiting ea
+## X. rune): keep the reading place while rows are measured
 
 **RULE**:
-When implementing operations in `crates/rune-theme-codenomad/build.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NeuralNomadsAI/CodeNomad. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `packages/rune-app/src/chat/reader/reconcile.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NeuralNomadsAI/CodeNomad. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `83886c68`: ci): align Windows example stack size with app and stop composer mock exiting early. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `61c6b7ba`: rune): keep the reading place while rows are measured. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/rune-theme-codenomad/build.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/rune-app/src/chat/reader/reconcile.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-            Ok("msvc") => println!("cargo::rustc-link-arg-examples=/STACK:8388608"),
-            Ok("gnu") => println!("cargo::rustc-link-arg-examples=-Wl,--stack,8388608"),
+    // While a restored place is being laid out, the screen is not where the reader is: the
+    // same place is applied again.
+    if s.transcript_display.reading().restore_settling() {
+        if let Some(reader) = &mut s.reader {
+            reader.anchor_in_place(reader.bookmark.clone());
+        }
+        return;
+    }
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-            Ok("msvc") => println!("cargo::rustc-link-arg-examples=/STACK:2097152"),
-            Ok("gnu") => println!("cargo::rustc-link-arg-examples=-Wl,--stack,2097152"),
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `83886c68` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `61c6b7ba` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

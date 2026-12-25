@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-25T10:29:03.636Z",
-  "total_cycles_completed": 20472,
-  "total_learnings_persisted": 20472,
-  "total_rules_promoted": 17212,
+  "last_updated": "2026-12-25T10:54:57.184Z",
+  "total_cycles_completed": 20474,
+  "total_learnings_persisted": 20474,
+  "total_rules_promoted": 17214,
   "history": [
-    {
-      "timestamp": "2026-12-24T15:57:07.884Z",
-      "repository": "FacebookAI/xlm-roberta-base",
-      "learningId": "learn-huggingface-facebookai-xlm-roberta-base",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-24T15:57:25.341Z",
-      "repository": "yugabyte/yugabyte-db",
-      "learningId": "learn-github-yugabyte-yugabyte-db",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-24T16:10:49.302Z",
       "repository": "openai-community/gpt2",
@@ -1403,6 +1389,20 @@
       "repository": "flyhero/antumi",
       "learningId": "learn-github-flyhero-antumi",
       "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-25T10:54:42.549Z",
+      "repository": "NeuralNomadsAI/CodeNomad",
+      "learningId": "learn-github-neuralnomadsai-codenomad",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-25T10:54:57.184Z",
+      "repository": "NucleoidAI/Nucleoid",
+      "learningId": "learn-github-nucleoidai-nucleoid",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

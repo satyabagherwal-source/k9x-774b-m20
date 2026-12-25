@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-25T10:29:03.641Z",
+  "last_updated": "2026-12-25T10:54:57.189Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "83c0bf6205aa8629cec057b85adfb0c5a7b281419aaeb333abd361a37fc11e1c",
-      "verified_at": "2026-12-25T09:06:29.293Z",
+      "content_hash": "c98b6426f12c1869f05d0beac6ae012e16039e80527c63c4bb07b83eb388bece",
+      "verified_at": "2026-12-25T10:54:57.188Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-25T09:06:29.293Z"
+      "last_updated": "2026-12-25T10:54:57.188Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -21486,14 +21486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-neuralnomadsai-codenomad",
-      "content_hash": "c703176cac20056ea1238f4a35edb398174bad00a3d4c243425a1e58cb1837d7",
-      "verified_at": "2026-12-22T23:57:00.604Z",
+      "content_hash": "2e554f51eabaf5d825f60ac628b022ec603dd0976e57b967cb4946f1776b5ae5",
+      "verified_at": "2026-12-25T10:54:42.553Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T23:57:00.604Z"
+      "last_updated": "2026-12-25T10:54:42.553Z"
     },
     "black-forest-labs/flung-8b": {
       "repository": "black-forest-labs/flung-8b",

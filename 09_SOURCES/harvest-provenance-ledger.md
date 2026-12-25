@@ -21849,3 +21849,5 @@ Every entry in this ledger must capture:
 | `learn-github-flyhero-antumi` | `https://github.com/flyhero/antumi` | `0ab9981c` | Multi-dimensional audit evidence | 2026-12-25T10:29:03.628Z |
 | `learn-dom-h-fe5e306a` | `project://xingrui7878-crypto-lokospace-ai-desktop` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/xingrui7878-crypto-lokospace-ai-desktop-learnings.md` | 2026-12-25T10:29:44.750Z |
 | `learn-dom-d-8bd82fc5` | `project://freenet-freenet-core` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/freenet-freenet-core-learnings.md` | 2026-12-25T10:30:36.793Z |
+| `learn-github-neuralnomadsai-codenomad` | `https://github.com/NeuralNomadsAI/CodeNomad` | `9220800c` | Multi-dimensional audit evidence | 2026-12-25T10:54:42.540Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `509666eb` | Multi-dimensional audit evidence | 2026-12-25T10:54:57.176Z |

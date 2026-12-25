@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-25T10:30:40.146Z",
+  "last_updated": "2026-12-25T10:55:10.054Z",
   "directives": [
     {
       "id": "CD-001",
@@ -185870,11 +185870,11 @@
       "staged_date": "2026-12-24"
     },
     {
-      "id": "CD-8CNR",
+      "id": "CD-JAHX",
       "directive_title": "agent): avoid panicking design-system timer outside tokio time driver",
       "source_repo": "zseven-w-openpencil-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-8CNR-agent-avoid-panicking-design-system-timer-outside-tokio-time-driver.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-JAHX-agent-avoid-panicking-design-system-timer-outside-tokio-time-driver.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-25",
@@ -189669,6 +189669,57 @@
       "source_repo": "flyhero-antumi",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-5A2F9C-orphaned-ghost-conversations-from-unauth.md",
+      "staged_date": "2026-12-25"
+    },
+    {
+      "id": "CD-IPPD",
+      "directive_title": "keep the reading place while rows are measured",
+      "source_repo": "NeuralNomadsAI/CodeNomad",
+      "source_commit": "9220800c",
+      "staged_file": "11_INBOX/candidate-directives/CD-IPPD-keep-the-reading-place-while-rows-are-measured.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-25",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-J82D",
+      "directive_title": "Draft NUC 259 Do-While and Repeat-While Loops",
+      "source_repo": "nucleoidai-nucleoid-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-J82D-draft-nuc-259-do-while-and-repeat-while-loops.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-25",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-J58J",
+      "directive_title": "rune): keep the reading place while rows are measured",
+      "source_repo": "neuralnomadsai-codenomad-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-J58J-rune-keep-the-reading-place-while-rows-are-measured.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-25",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-DA93C6",
+      "directive_title": "Draft NUC 259 Do-While and Repeat-While Loops",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "nucleoidai-nucleoid",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-DA93C6-draft-nuc-259-do-while-and-repeat-while-.md",
+      "staged_date": "2026-12-25"
+    },
+    {
+      "id": "CD-REV-5C4548",
+      "directive_title": "agent): avoid panicking design-system timer outside tokio time driver",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zseven-w-openpencil",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-5C4548-agent-avoid-panicking-design-system-time.md",
       "staged_date": "2026-12-25"
     }
   ]

@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "a430ab4e",
+    "sourceVersion": "509666eb",
     "license": "Apache-2.0",
-    "contentHash": "83c0bf6205aa8629cec057b85adfb0c5a7b281419aaeb333abd361a37fc11e1c",
-    "lastHarvestedAt": "2026-12-25T09:06:29.281Z",
+    "contentHash": "c98b6426f12c1869f05d0beac6ae012e16039e80527c63c4bb07b83eb388bece",
+    "lastHarvestedAt": "2026-12-25T10:54:57.176Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -14203,10 +14203,10 @@
     "repository": "NeuralNomadsAI/CodeNomad",
     "platform": "github",
     "sourceUrl": "https://github.com/NeuralNomadsAI/CodeNomad",
-    "sourceVersion": "f3c13072",
+    "sourceVersion": "9220800c",
     "license": "MIT",
-    "contentHash": "c703176cac20056ea1238f4a35edb398174bad00a3d4c243425a1e58cb1837d7",
-    "lastHarvestedAt": "2026-12-22T23:57:00.365Z",
+    "contentHash": "2e554f51eabaf5d825f60ac628b022ec603dd0976e57b967cb4946f1776b5ae5",
+    "lastHarvestedAt": "2026-12-25T10:54:42.540Z",
     "learningId": "learn-github-neuralnomadsai-codenomad"
   },
   "hf-black-forest-labs-flung-8b": {

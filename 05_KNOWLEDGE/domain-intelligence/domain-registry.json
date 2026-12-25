@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-25T10:30:40.679Z",
+  "last_updated": "2026-12-25T10:55:10.543Z",
   "total_records": 4779,
   "domains": {
     "A": {
@@ -18542,8 +18542,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "7945fbd7fbee64ffed50a84093b2cca9a928455394011821eb377581d93dfd5c",
-      "created_at": "2026-12-25T09:06:31.295Z"
+      "content_hash": "d256ea93ce3d57a283c77c1468c6c4a25e4e689c6587e0f4638f067328c42e63",
+      "created_at": "2026-12-25T10:54:58.197Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -18602,8 +18602,8 @@
       "title": "Technical Construction Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-learnings-technical-construction-intelligence-nucleoidai-nuc.md",
       "repository": "nucleoidai-nucleoid-learnings",
-      "content_hash": "488251c651af948d4966947dc888a99aeed4c95c53aab546d058cd4065ab6f35",
-      "created_at": "2026-12-25T09:09:38.959Z"
+      "content_hash": "8b8c9e8f7825cb3393378155149283ada544f1f4ec15980316747d8a4f1ff1fc",
+      "created_at": "2026-12-25T10:55:07.387Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp",
@@ -59805,8 +59805,8 @@
       "title": "Technical Construction Intelligence: NeuralNomadsAI/CodeNomad Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-neuralnomadsai-codenomad-technical-construction-intelligence-neuralnomadsai-code.md",
       "repository": "NeuralNomadsAI/CodeNomad",
-      "content_hash": "cc33ee37da2cb494492fa410528a244b0a1711bcfe37d06e8209a0bc5c8a7ee7",
-      "created_at": "2026-12-14T17:13:45.750Z"
+      "content_hash": "a8fae0fbb9ac6ecd56c6199d02c081ab171822c9bbb8f88f320e516adb1f1850",
+      "created_at": "2026-12-25T10:54:43.579Z"
     },
     "domain_intelligence-technical-construction-intelligence-neuralnomadsai-codenomad-learnings-core-inva": {
       "record_id": "domain_intelligence-technical-construction-intelligence-neuralnomadsai-codenomad-learnings-core-inva",
@@ -59814,8 +59814,8 @@
       "title": "Technical Construction Intelligence: neuralnomadsai-codenomad-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-neuralnomadsai-codenomad-learnings-technical-construction-intelligence-neuralnom.md",
       "repository": "neuralnomadsai-codenomad-learnings",
-      "content_hash": "eef40986dc0d6ef70ca512d3414b41268256853340e51d0a8f0c778266f371f0",
-      "created_at": "2026-12-14T17:14:02.645Z"
+      "content_hash": "422ec359c16ce54d74650d7562318400fd86303faa4747578873c03831a0bf01",
+      "created_at": "2026-12-25T10:55:03.717Z"
     },
     "domain_intelligence-research-knowledge-intelligence-black-forest-labs-flung-8b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-black-forest-labs-flung-8b-core-invariants",
@@ -85875,8 +85875,8 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-zseven-w-openpencil-learnings-quality-verification-intelligence-zseven-w-openpen.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "12dd8b47c1c0576ab074201dc44b0ac73edfabbd63bd032a207556bde35678a6",
-      "created_at": "2026-12-25T07:02:43.077Z"
+      "content_hash": "2eebeab6bb74addc18faecad45e6a3037264df993ef2e3e850fda9cd397e9520",
+      "created_at": "2026-12-25T10:55:10.543Z"
     },
     "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar": {
       "record_id": "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar",
