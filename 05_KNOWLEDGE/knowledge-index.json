@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-25T05:30:14.918Z",
+  "last_updated": "2026-12-25T05:48:37.965Z",
   "total_verified_learnings": 9407,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "c821d184efdce25ef40b24fa168251c4d278bb54bc0323677f1f46a79950fae3",
+      "content_hash": "72ee0415530035745d8aff9fc22af3662431ff7500fe87e7df9fe5aee96b69dc",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T04:29:35.941Z"
+      "persisted_at": "2026-12-25T05:48:37.965Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -261745,7 +261745,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/OpenMOSS-Team/MOSS-Image-Base",
       "source_version": "hf-openmoss-team-moss-image-base",
-      "content_hash": "cbcfb76f663a82ed6b8d47a104cf4618d555b6f3344138c5f7b114f082761de5",
+      "content_hash": "24a537a1c4b7c5c6ef3a0d37a4f3cd03617dae251cc2b15a95a935d4beea2d3c",
       "dossier_path": "07_PROJECT_LEARNING/hf-openmoss-team-moss-image-base-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-openmoss-team-moss-image-base-learnings.md",
       "promoted_rules": [],
@@ -261754,7 +261754,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-20T07:03:39.691Z",
+      "verified_at": "2026-12-25T05:47:39.939Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -261771,9 +261771,9 @@
       "title": "Research & Knowledge Intelligence: OpenMOSS-Team/MOSS-Image-Base Core Invariants",
       "repository": "OpenMOSS-Team/MOSS-Image-Base",
       "source_version": "hf-openmoss-team-moss-image-base",
-      "content_hash": "603548390dff88beca85f1a4276acd83f73a86aeb4aeaa920da59a025c480891",
+      "content_hash": "7c481c326426ce9ee56c6c98b18f21336c241642a5c1852e1bc58f5ebf190fce",
       "domain_letter": "D",
-      "persisted_at": "2026-12-20T07:03:40.695Z"
+      "persisted_at": "2026-12-25T05:47:41.004Z"
     },
     "learn-github-crosspaste-crosspaste-desktop": {
       "learning_id": "learn-github-crosspaste-crosspaste-desktop",
@@ -261963,9 +261963,9 @@
       "title": "Research & Knowledge Intelligence: hf-openmoss-team-moss-image-base-learnings Core Invariants",
       "repository": "hf-openmoss-team-moss-image-base-learnings",
       "source_version": "HEAD",
-      "content_hash": "c5905baffb9d4252333124f8fecf3efd58765cb3dc58d79d7745fb1579b4f9f7",
+      "content_hash": "6364f2aec1654eb457f08943e593f1f1709e6728521019e3591b6bdfff877e14",
       "domain_letter": "D",
-      "persisted_at": "2026-12-20T07:03:52.766Z"
+      "persisted_at": "2026-12-25T05:48:34.904Z"
     },
     "domain_intelligence-design-intelligence-crosspaste-crosspaste-desktop-learnings-core-invariants": {
       "item_id": "domain_intelligence-design-intelligence-crosspaste-crosspaste-desktop-learnings-core-invariants",
@@ -279876,8 +279876,8 @@
       "slug": "nguyenphutrong-quotio",
       "platform": "github",
       "source_url": "https://github.com/nguyenphutrong/quotio",
-      "source_version": "2afa673a",
-      "content_hash": "d889434135f234f14292bc4eb8eaaf66789e423c9f524651aca3b50ce9654758",
+      "source_version": "a45d8e9f",
+      "content_hash": "711c374081ac773fe04366081eda9ff4a95cbe1ff89dc715130108edc055951d",
       "dossier_path": "07_PROJECT_LEARNING/nguyenphutrong-quotio-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nguyenphutrong-quotio-learnings.md",
       "promoted_rules": [
@@ -279897,7 +279897,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-12T17:20:16.373Z",
+      "verified_at": "2026-12-25T05:47:41.885Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -279939,10 +279939,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nguyenphutrong-quotio-technical-construction-intelligence-nguyenphutrong-quotio-.md",
       "title": "Technical Construction Intelligence: nguyenphutrong/quotio Core Invariants",
       "repository": "nguyenphutrong/quotio",
-      "source_version": "2afa673a",
-      "content_hash": "83ebfb12cee5e727a0d2f8af57d7655de31f137a4c13c852c3e01f03be84df32",
+      "source_version": "a45d8e9f",
+      "content_hash": "25a1188b52452b76713c22f65d0a77afb469e5e8a4aab201422a5091292b0e5b",
       "domain_letter": "H",
-      "persisted_at": "2026-12-12T17:20:17.356Z"
+      "persisted_at": "2026-12-25T05:47:42.996Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nguyenphutrong-quotio": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nguyenphutrong-quotio",
@@ -280002,9 +280002,9 @@
       "title": "Technical Construction Intelligence: nguyenphutrong-quotio-learnings Core Invariants",
       "repository": "nguyenphutrong-quotio-learnings",
       "source_version": "HEAD",
-      "content_hash": "039c6588bbeb7de1e532bd16f417fd57b9bac0f1d16fe59846c3af3943d8772b",
+      "content_hash": "4200fa0494af956b95ff52921a64acaae59e585221507cb6feb7d8c5bf12d2c5",
       "domain_letter": "H",
-      "persisted_at": "2026-12-12T17:20:36.774Z"
+      "persisted_at": "2026-12-25T05:48:33.707Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nguyenphutrong-quotio-learning": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nguyenphutrong-quotio-learning",
@@ -569251,13 +569251,13 @@
       "item_id": "candidate_directive-agent-avoid-panicking-design-system-timer-outside-tokio-time-driver",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-RFFI-agent-avoid-panicking-design-system-timer-outside-tokio-time-driver.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-L2CP-agent-avoid-panicking-design-system-timer-outside-tokio-time-driver.md",
       "title": "agent): avoid panicking design-system timer outside tokio time driver",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "bee98fbf0688187a168e9e81feb60b6e746b203158583f9b68da078a4aecbefc",
+      "content_hash": "76294e59267ba7b4a2e83a870c9ffdfad3cca503264e0e937a0ab7881b3423f0",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T04:29:35.070Z"
+      "persisted_at": "2026-12-25T05:48:37.034Z"
     },
     "domain_intelligence-quality-verification-intelligence-zseven-w-openpencil-learnings-core-invariants": {
       "item_id": "domain_intelligence-quality-verification-intelligence-zseven-w-openpencil-learnings-core-invariants",
@@ -569267,9 +569267,9 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "6e58a188924468f7c3701b5aef4e9fc6794ed54a5da444c7930a23a32268305d",
+      "content_hash": "301a4c74bf39ddffa61a7381064212df3354f68f519edbda6ef247d52ab7143f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T04:29:35.581Z"
+      "persisted_at": "2026-12-25T05:48:37.531Z"
     },
     "candidate_directive-dev-__rt-throttle": {
       "item_id": "candidate_directive-dev-__rt-throttle",

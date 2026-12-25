@@ -21804,3 +21804,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-nvidia-qwen3-8-flash-next-fp4-local` | `https://huggingface.co/nvidia/Qwen3.8-Flash-Next-FP4-Local` | `hf-nvidia-` | Multi-dimensional audit evidence | 2026-12-25T05:29:59.120Z |
 | `learn-github-google-tcmalloc` | `https://github.com/google/tcmalloc` | `cdbb11ce` | Multi-dimensional audit evidence | 2026-12-25T05:30:00.966Z |
 | `learn-github-parthjadhav-app-store-screenshots` | `https://github.com/ParthJadhav/app-store-screenshots` | `4214aa67` | Multi-dimensional audit evidence | 2026-12-25T05:30:05.362Z |
+| `learn-huggingface-openmoss-team-moss-image-base` | `https://huggingface.co/OpenMOSS-Team/MOSS-Image-Base` | `hf-openmos` | Multi-dimensional audit evidence | 2026-12-25T05:47:40.459Z |
+| `learn-github-nguyenphutrong-quotio` | `https://github.com/nguyenphutrong/quotio` | `a45d8e9f` | Multi-dimensional audit evidence | 2026-12-25T05:47:42.468Z |
+| `learn-dom-d-0fc863a1` | `project://nguyenphutrong-quotio` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nguyenphutrong-quotio-learnings.md` | 2026-12-25T05:48:32.416Z |

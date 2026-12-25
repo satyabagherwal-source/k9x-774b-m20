@@ -2,12 +2,12 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-25T04:01:40.335Z",
+  "updated_at": "2026-12-25T05:48:32.409Z",
   "statistics": {
-    "total_nodes": 1215,
+    "total_nodes": 1216,
     "total_edges": 426,
     "domain_distribution": {
-      "D": 576,
+      "D": 577,
       "M": 1,
       "H": 330,
       "J": 42,
@@ -27084,6 +27084,28 @@
       ],
       "created_at": "2026-12-25T04:01:40.335Z",
       "updated_at": "2026-12-25T04:01:40.335Z"
+    },
+    "DOM-D-0FC863A1": {
+      "id": "DOM-D-0FC863A1",
+      "domain": "D",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Forensic Learning Record (Deep Inspection): nguyenphutrong/quotio",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nguyenphutrong-quotio-learnings.md`  \n> **Source**: github ([https://github.com/nguy -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nguyenphutrong-quotio-learnings.md`  \n> **Source**: github ([https://github.com/nguy",
+      "confidence": 0.6,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://nguyenphutrong-quotio/nguyenphutrong-quotio-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-25T05:47:51.651Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (nguyenphutrong-quotio)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "D",
+        "Research & Knowledge Intelligence"
+      ],
+      "created_at": "2026-12-25T05:48:32.409Z",
+      "updated_at": "2026-12-25T05:48:32.409Z"
     }
   },
   "edges": [

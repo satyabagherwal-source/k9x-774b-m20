@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-25T05:30:05.369Z",
-  "total_cycles_completed": 20436,
-  "total_learnings_persisted": 20436,
+  "last_updated": "2026-12-25T05:47:42.476Z",
+  "total_cycles_completed": 20438,
+  "total_learnings_persisted": 20438,
   "total_rules_promoted": 17164,
   "history": [
-    {
-      "timestamp": "2026-12-24T11:44:39.727Z",
-      "repository": "lingodotdev/lingo.dev",
-      "learningId": "learn-github-lingodotdev-lingo-dev",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-24T11:44:41.533Z",
-      "repository": "crossplane/crossplane",
-      "learningId": "learn-github-crossplane-crossplane",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-24T12:09:00.309Z",
       "repository": "baidu/Unlimited-OCR",
@@ -1403,6 +1389,20 @@
       "repository": "ParthJadhav/app-store-screenshots",
       "learningId": "learn-github-parthjadhav-app-store-screenshots",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-25T05:47:40.467Z",
+      "repository": "OpenMOSS-Team/MOSS-Image-Base",
+      "learningId": "learn-huggingface-openmoss-team-moss-image-base",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-25T05:47:42.476Z",
+      "repository": "nguyenphutrong/quotio",
+      "learningId": "learn-github-nguyenphutrong-quotio",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

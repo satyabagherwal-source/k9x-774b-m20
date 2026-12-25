@@ -1493,10 +1493,10 @@
     "repository": "nguyenphutrong/quotio",
     "platform": "github",
     "sourceUrl": "https://github.com/nguyenphutrong/quotio",
-    "sourceVersion": "2afa673a",
+    "sourceVersion": "a45d8e9f",
     "license": "MIT",
-    "contentHash": "d889434135f234f14292bc4eb8eaaf66789e423c9f524651aca3b50ce9654758",
-    "lastHarvestedAt": "2026-12-12T17:20:16.725Z",
+    "contentHash": "711c374081ac773fe04366081eda9ff4a95cbe1ff89dc715130108edc055951d",
+    "lastHarvestedAt": "2026-12-25T05:47:42.468Z",
     "learningId": "learn-github-nguyenphutrong-quotio"
   },
   "pathwaycom-serviette": {
@@ -1675,8 +1675,8 @@
     "sourceUrl": "https://huggingface.co/OpenMOSS-Team/MOSS-Image-Base",
     "sourceVersion": "hf-openmoss-team-moss-image-base",
     "license": "Open-Source",
-    "contentHash": "cbcfb76f663a82ed6b8d47a104cf4618d555b6f3344138c5f7b114f082761de5",
-    "lastHarvestedAt": "2026-12-20T07:03:40.170Z",
+    "contentHash": "24a537a1c4b7c5c6ef3a0d37a4f3cd03617dae251cc2b15a95a935d4beea2d3c",
+    "lastHarvestedAt": "2026-12-25T05:47:40.459Z",
     "learningId": "learn-huggingface-openmoss-team-moss-image-base"
   },
   "hf-openmoss-team-moss-image-sft": {

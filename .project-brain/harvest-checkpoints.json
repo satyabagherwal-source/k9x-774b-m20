@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-25T05:30:05.372Z",
+  "last_updated": "2026-12-25T05:47:42.481Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2316,14 +2316,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nguyenphutrong-quotio",
-      "content_hash": "d889434135f234f14292bc4eb8eaaf66789e423c9f524651aca3b50ce9654758",
-      "verified_at": "2026-12-12T17:20:16.734Z",
+      "content_hash": "711c374081ac773fe04366081eda9ff4a95cbe1ff89dc715130108edc055951d",
+      "verified_at": "2026-12-25T05:47:42.480Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-12T17:20:16.734Z"
+      "last_updated": "2026-12-25T05:47:42.480Z"
     },
     "pathwaycom/serviette": {
       "repository": "pathwaycom/serviette",
@@ -2646,14 +2646,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-openmoss-team-moss-image-base",
-      "content_hash": "cbcfb76f663a82ed6b8d47a104cf4618d555b6f3344138c5f7b114f082761de5",
-      "verified_at": "2026-12-20T07:03:40.192Z",
+      "content_hash": "24a537a1c4b7c5c6ef3a0d37a4f3cd03617dae251cc2b15a95a935d4beea2d3c",
+      "verified_at": "2026-12-25T05:47:40.471Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-20T07:03:40.192Z"
+      "last_updated": "2026-12-25T05:47:40.471Z"
     },
     "OpenMOSS-Team/MOSS-Image-SFT": {
       "repository": "OpenMOSS-Team/MOSS-Image-SFT",

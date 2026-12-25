@@ -21771,3 +21771,6 @@
 | `CYCLE-20261225-X3RE` | `2026-12-25T05:29:59.114Z` | `nvidia/Qwen3.8-Flash-Next-FP4-Local` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nvidia-qwen3.8-flash-next-fp4-local-learnings.md` | Yes (`9347cd1f...`) |
 | `CYCLE-20261225-X56O` | `2026-12-25T05:30:00.960Z` | `google/tcmalloc` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15867` | Yes (`b07ef3b9...`) |
 | `CYCLE-20261225-X8KR` | `2026-12-25T05:30:05.355Z` | `ParthJadhav/app-store-screenshots` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15868` | Yes (`78eb6221...`) |
+| `CYCLE-20261225-JUP1` | `2026-12-25T05:47:40.453Z` | `OpenMOSS-Team/MOSS-Image-Base` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-openmoss-team-moss-image-base-learnings.md` | Yes (`24a537a1...`) |
+| `CYCLE-20261225-JW8U` | `2026-12-25T05:47:42.462Z` | `nguyenphutrong/quotio` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/nguyenphutrong-quotio-learnings.md` | Yes (`711c3740...`) |
+| `CYCLE-2026-12-25-PROJ-EVOLVE` | `2026-12-25T05:48:32.416Z` | `nguyenphutrong-quotio` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-0FC863A1` [Domain D] | Yes (`89dccc8c...`) |

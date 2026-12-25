@@ -2,9 +2,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-25T04:42:59.813Z",
+    "lastChecked": "2026-12-25T05:47:51.363Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-25T04:42:59.813Z"
+    "lastVerified": "2026-12-25T05:47:51.363Z"
   },
   "lancedb-lancedb": {
     "name": "lancedb/lancedb",
@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-25T05:30:10.589Z",
-    "lastVerified": "2026-12-25T05:30:10.589Z",
+    "lastChecked": "2026-12-25T05:47:51.372Z",
+    "lastVerified": "2026-12-25T05:47:51.372Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -1752,9 +1752,9 @@
   "oramasearch-orama": {
     "name": "orama",
     "officialUrl": "https://github.com/oramasearch/orama",
-    "lastChecked": "2026-12-23T21:49:21.184Z",
+    "lastChecked": "2026-12-25T05:47:48.963Z",
     "revisionIdentifier": "b030e1bd",
-    "lastVerified": "2026-12-23T21:49:21.184Z"
+    "lastVerified": "2026-12-25T05:47:48.963Z"
   },
   "hf-sabicap-sabi-noema-1.5": {
     "name": "sabicap/sabi-noema-1.5",
@@ -2118,9 +2118,9 @@
   "rosenpass-rosenpass": {
     "name": "rosenpass",
     "officialUrl": "https://github.com/rosenpass/rosenpass",
-    "lastChecked": "2026-12-24T23:03:30.403Z",
+    "lastChecked": "2026-12-25T05:47:46.452Z",
     "revisionIdentifier": "e8356f65",
-    "lastVerified": "2026-12-24T23:03:30.403Z"
+    "lastVerified": "2026-12-25T05:47:46.452Z"
   },
   "infiniflow-infinity": {
     "name": "infiniflow/infinity",
@@ -2499,12 +2499,12 @@
     "lastVerified": "2026-12-24T00:40:46.800Z"
   },
   "kgateway-dev-kgateway": {
-    "name": "kgateway-dev/kgateway",
+    "name": "kgateway",
     "officialUrl": "https://github.com/kgateway-dev/kgateway",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-24T00:40:53.125Z",
-    "lastVerified": "2026-12-24T00:40:53.125Z",
+    "lastChecked": "2026-12-25T05:47:44.605Z",
+    "lastVerified": "2026-12-25T05:47:44.605Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-kgateway-dev-kgateway",
@@ -2513,7 +2513,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "087ccb4f"
   },
   "pinecone-io-examples": {
     "name": "examples",
@@ -8327,5 +8328,46 @@
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "nguyenphutrong-quotio": {
+    "name": "nguyenphutrong/quotio",
+    "officialUrl": "https://github.com/nguyenphutrong/quotio",
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-25T05:47:41.065Z",
+    "lastVerified": "2026-12-25T05:47:41.065Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-nguyenphutrong-quotio",
+    "contentHash": "711c374081ac773fe04366081eda9ff4a95cbe1ff89dc715130108edc055951d",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-openmoss-team-moss-image-base": {
+    "name": "OpenMOSS-Team/MOSS-Image-Base",
+    "officialUrl": "https://huggingface.co/OpenMOSS-Team/MOSS-Image-Base",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-25T05:47:39.149Z",
+    "lastVerified": "2026-12-25T05:47:39.149Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-openmoss-team-moss-image-base",
+    "contentHash": "24a537a1c4b7c5c6ef3a0d37a4f3cd03617dae251cc2b15a95a935d4beea2d3c",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "juanpe-about-swiftui": {
+    "name": "About-SwiftUI",
+    "officialUrl": "https://github.com/Juanpe/About-SwiftUI",
+    "lastChecked": "2026-12-25T05:47:41.776Z",
+    "revisionIdentifier": "59a740fc",
+    "lastVerified": "2026-12-25T05:47:41.776Z"
   }
 }
