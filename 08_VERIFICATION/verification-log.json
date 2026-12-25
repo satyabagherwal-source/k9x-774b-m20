@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261223-XB2N",
-    "timestamp": "2026-12-23T11:58:42.767Z",
-    "repository": "weaviate/weaviate",
-    "learningId": "learn-github-weaviate-weaviate",
-    "contentHash": "30e2afa3098a09b3d9ea3d5224fe3d6ce2b1d0ef20c2bf24f392621bfa6cc53d",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261223-Y8MD",
-    "timestamp": "2026-12-23T11:59:26.245Z",
-    "repository": "xtools-at/DeepSeek-V4-Pro-Qwen3.5-4B-UNCENSORED-heretic",
-    "learningId": "learn-huggingface-xtools-at-deepseek-v4-pro-qwen3-5-4b-uncensored-heretic",
-    "contentHash": "321778d383e6f7b4d6331f33f541d09e819ef82ce5bacb510f38b2c1644dd5c9",
-    "status": "VERIFIED",
-    "promotedRulesCount": 3,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261223-YF9R",
     "timestamp": "2026-12-23T11:59:34.863Z",
     "repository": "linkerd/linkerd2",
@@ -7490,6 +7460,36 @@
     "repository": "patrickdevivo/askgit",
     "learningId": "learn-github-patrickdevivo-askgit",
     "contentHash": "7e886e37f9545cca502c8d4afd236ae7f629cbae2af4674f3700c25cc515d643",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261225-UIAV",
+    "timestamp": "2026-12-25T13:23:51.463Z",
+    "repository": "stencil-hq/tern",
+    "learningId": "learn-github-stencil-hq-tern",
+    "contentHash": "8a611d40a76338f47e3fb705235dfda12acb2459daa5a3987dbbb2a856f35cbf",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261225-USCU",
+    "timestamp": "2026-12-25T13:24:04.494Z",
+    "repository": "matrixorigin/matrixone",
+    "learningId": "learn-github-matrixorigin-matrixone",
+    "contentHash": "4fd49d2aa3fd2c057bd942e4ba393a2a0382718ad1c37eb56b0b22ec4d1b0bb9",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

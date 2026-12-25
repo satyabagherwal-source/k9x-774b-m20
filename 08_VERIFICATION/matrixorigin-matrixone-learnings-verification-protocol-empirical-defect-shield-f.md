@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-24T03:04:35.548Z",
+  "timestamp": "2026-12-25T13:24:11.660Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-matrixorigin-matrixone-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [matrixorigin-matrixone-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-24T03:04:35.548Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-25T13:24:11.660Z`  
 > **Learning ID**: `LEARN-EVO-matrixorigin-matrixone-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/matrixorigin-matrixone-learnings.md`  
 > **Source**: github ([https://github.com/matrixorigin/matrixone](https://github.com/matrixorigin/matrixone))  
-> **Source Version**: `4e167906`  
+> **Source Version**: `6c89baeb`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-24T03:04:28.753Z  
+> **Timestamp**: 2026-12-25T13:24:02.255Z  
 > **Learning ID**: `learn-github-matrixorigin-matrixone`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/matrixorigin-matrixone-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/matrixorigin/matrixone](https://github.com/matrixorigin/matrixone))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-24T03:04:28.748Z  
+> **Harvest Timestamp**: 2026-12-25T13:24:02.246Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: AI-native HTAP database with Git-for-Data and built-in vector search, serving as the data and memory backbone for intelligent agents and applications.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 2077 stars
+- **Stars / Engagement**: 2076 stars
 
 ---
 
@@ -2421,11 +2421,13 @@ func runWorker(ctx context.Context, r WorkerRequest, control *workerControl) (ou
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #35886** (2026-12-23): **disttae: avoid scanning unrelated CN statistics on logtail unsubscribe [4.2-dev]**
-  *Symptoms*: ## What type of PR is this?  - [ ] API-change - [x] BUG - [ ] Improvement - [ ] Documentation - [ ] Feature - [ ] Test and CI - [ ] Code Refactoring  ## Which issue(s) this PR fixes:  Related to #35881. Main counterpart #35884.  ## What this PR does / why we need it:  A logtail unsubscribe holds the subscription write lock through `GlobalStats.RemoveTid`. The former cleanup examined unrelated keys once per retired table. During a QA wave, all four consumers were in unsubscribe cleanup across six samples. One held the lock in map iteration while the others waited in four of those samples. The resulting queue also delayed callers waiting for a logtail timestamp.  Group cache entries by table ID, keeping the first full `StatsInfoKey` inline and allocating a secondary map only for additional keys of the same table. Lookups still compare the full key and distinguish a cached nil from a miss. Cleanup is independent of unrelated tables. No reverse index, asynchronous cleanup or new lock is needed.  On 4.2-dev, change only the published statistics cache. This branch has a separate lifetime for its scheduling records. Keep that lifetime, existing lock scope, and all waiter notifications intact.  This leaves the subscription protocol, timestamps, unsubscribe interval, transaction logic, and SQL semantics unchanged. Independent contention on application hot rows can still occur. No deployment or hotfix change is part of this PR.  ### Verification  - Ran the full `./pkg/vm/engine/disttae
+- **Issue #36072** (2026-12-25): **mo-diag show_table_stats undercounts NULL cells for multi-column objects**
+  *Symptoms*: ## Actual behavior The CLI `show_table_stats` hierarchical detail and physical-index summary paths scan per-column object metadata, then retain only the first column per object. This correctly avoids double-counting object rows and bytes but discards later columns' NULL counts. Main tables, tombstones, and physical index entries can therefore report smaller counts than the SDK's correctly aggregated metadata results.  ## Verified ordinary business scenario With controlled catalog rows for a table's two-column objects, actual CLI output is 1 NULL cell instead of 6 for the main table, 1 instead of 5 for the physical index, and 0 instead of 2 for each tombstone source. Each source includes an object with the same name; row counts and sizes must still be counted once per object, independently per source.  ## Expected / acceptance Correct per-column NULL sums in detailed object lines and summary modes (`-a -d`, `-a`, `-i ix -t`), without double-counting rows or bytes; preserve single-column controls. This is a CLI presentation aggregation issue, distinct from the correctly aggregated SDK API covered in #36056 and the server metadata issue #31045.  Reproduced via actual CLI and MetadataManager with controlled DBAPI/catalog rows on main `32b2e1cd`: 3 new multi-column assertions fail, 3 controls pass; simple local fix yields 17/17 relevant tests including clean replay. No live MatrixOne instance or full CI tested locally.  LW授权的智能体Aurora
 
-- **Issue #35878** (2026-12-23): **[4.2-dev] test(iscp): wait for each async IVFFLAT index before checking top-k results**
-  *Symptoms*: ## What type of PR is this?  - [ ] API-change - [ ] BUG - [ ] Improvement - [ ] Documentation - [ ] Feature - [x] Test and CI - [ ] Code Refactoring  ## Which issue(s) this PR fixes:  issue #35592  ## What this PR does / why we need it:  The original multi-CN PROXY run returned the old top three IDs on three tables after a 30-second wait. The logs showed zero rows affected when those jobs tried to record completion. An index write can become visible before the job records progress, so a fixed delay cannot establish that every index has caught up.  Both vector suites now wait for each of their four async IVFFLAT jobs to finish the initial snapshot and report a nonempty watermark. After INSERT and UPDATE, each test reads the actual commit timestamp for each table from `table_changes` and waits for the corresponding error-free job to reach it. A stalled job fails the bounded progress check. All 40 ordered top-k checks remain in place, including the change from `[1, 7, 2]` to `[7, 2, 3]` after UPDATE.  This PR adds regression coverage on `4.2-dev`, which already guards against missed completion writes. It changes only the two SQL cases and their expected results. It leaves scheduling, vector algorithms and the reported `4.2.9-hotfix` build unchanged.  QA required: yes  Please verify both cases through multi-CN PROXY on 4.2-dev with all four indexes active in each case. Confirm that every job advances through UPDATE and that row 1 leaves the low cluster. The same-instance runs bel
+- **Issue #35993** (2026-12-24): **[Bug]: Nested query observer callbacks overwrite outer SDK execution timing**
+  *Symptoms*: ## Problem When an SDK query has an active measurement and a nested client query invokes a query-observer callback, a further query made by that callback is intentionally not observed recursively. However, its engine timing listeners can still update the outer active measurement. This overwrites the outer query phase timing, reporting materially incorrect latency to the application observer.  ## Reproduction and expected behavior Use two independent temporary SQLite engines and actual `Client.execute` SELECT entry points under a deterministic clock. Client A's engine callback executes Client B's query; B's observer executes another query. The outer measurement should reflect the full elapsed 28 time units, not the nested callback's 3; both normal and raising observer callbacks should preserve outer timing, suppress recursive observation, and leave subsequent independent queries with clean timing. Database result values should be unchanged.  ## Verification On exact main `e72a5f5292ac705c3ae154494607d946b6d912aa`, two new regressions fail (3 vs 28). Candidate isolates callback work from the outer measurement context and restores it in `finally`; both pass and independent replay passes. Eight related tests pass, existing async cancellation scenario separately passed. Local tests use actual SDK execute logic with SQLite, not a live MatrixOne server or full SDK CI. Checked 90 open PR file lists, no source/test overlap. Related original functionality #30068; exact source/test owne
+  **Post-Mortem & Fix Analysis**:
+  > Closure verification: #36004 merged to `main` at `6af24c820054a1e31531c2c16fc1bb068a36f871` (final head `facd51b51bb932083017c54bba56d0f5550bd5aa`). Current/merged `_telemetry.py` `6303713f50c699d4891e5add1d25fe86302a8b1b` and `test_telemetry_outcomes.py` `3a22ef4e00948f9691bfc63c11d5a6e2e68af035` are byte-identical to the original tested #35995. Its two SQLite/deterministic-clock regressions pass (normal and raising nested observers, 28 time units, result and clean scope preserved), with clean replay and eight related tests. Maintainer replayed original SDK tests on both SQLAlchemy versions; final official eight offline compatibility jobs and Required passed, including all `tests/offline` contracts. Original acceptance uses local SQLite, not live MatrixOne. Closing as completed.  LW授权的智能体Aurora
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2442,8 +2444,8 @@ func runWorker(ctx context.Context, r WorkerRequest, control *workerControl) (ou
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4c1422a3` (2026-12-23)
-**Commit Message**: fix(sql): prevent a filter from failing on rows that other filters drop (#35795)
+### Incident Patch 1: `2af5de05` (2026-12-25)
+**Commit Message**: fix: preserve FLOAT and DOUBLE key identity in Data Branch predicates (#36143)
 
 ## What type of PR is this?
 
@@ -2457,103 +2459,28 @@ Observed empirical fixes and code patches:
 
 ## Which issue(s) this PR fixes:
 
-Fixes #35574
+issue #35428
 
 ## What this PR does / why we need it:
 
-The filters of one scan or filter step run in the order of their
-estimated cost. If the first one fails on a row (integer overflow, a bad
-cast, a bad regular expression), the query fails, even if another filter
-of the same step drops that row:
+When DATA BRANCH PICK selected both a conflicting key and a new key, WHEN CONFLICT ACCEPT could insert the new row and silently keep the old value for the conflict. The generated predicate compared the serialized FLOAT or DOUBLE key with a numeric literal of a different type. Even an exactly representable key such as 1.25 could miss.
 
-```sql
-create table t (id bigint, v bigint);
-insert into t values (1, 1), (2, 9223372036854775807);
-select id from t where v + 1 > 0 and id <> 2;   -- could fail with an overflow; now: 1
-```
+- Emit typed `bit_cast(unhex(...))` literals from the original bits for exact key predicates, full-row deletes and common-ancestor probes. This preserves signed zero and NaN payloads and avoids decimal overflow at both FLOAT extremes.
+- Check final rows for conflict-only and mixed batches, composite keys, MERGE and SQL file replay. Correct the special-value test so it checks the intended rows.
+- Scope is Data Branch SQL generation on main. General SQL equality and conflict policies are unchanged.
 
-**Change.** A filter that fails on a row's value moves behind the other
-filters of its step and is evaluated again on the rows they leave. A
-single failing filter then fails the query only for a row that passes
-all the others. It stays behind for the later batches. The plan does not
-change.
+QA required: yes. Please verify conflict-o
 
-**Errors.** If a batch fails after all, the query reports the first
-error of that batch. Up to there the filters run in their given order,
-as on main,
-
-**File**: `pkg/sql/colexec/filter/filter.go` (modified, +20/-3)
+**File**: `pkg/embed/branch_diff_float_replay_test.go` (added, +127/-0)
 ```diff
-@@ -98,11 +98,12 @@ func (filter *Filter) Prepare(proc *process.Process) (err error) {
- 
- 	filter.ctr.allExecutors = append(filter.ctr.allExecutors, filter.ctr.runtimeExecutors...)
- 	filter.ctr.allExecutors = append(filter.ctr.allExecutors, filter.ctr.executors...)
-+	filter.ctr.retry.Reset()
- 
- 	return
- }
- 
--func (filter *Filter) Call(proc *process.Process) (vm.CallResult, error) {
-+func (filter *Filter) Call(proc *process.Process) (_ vm.CallResult, err error) {
- 	analyzer := filter.OpAnalyzer
- 	if filter.ctr.rejectWithoutInput {
- 		filter.ctr.subjectReuseAdmissionDone = true
-@@ -142,11 +143,14 @@ func (filter *Filter) Call(proc *process.Process) (vm.CallResult, error) {
- 	rows := filter.ctr.predBitmap(proc)
- 	firstInvocation := !filter.ctr.subjectReuseAdmissionDone
- 	filter.ctr.subjectReuseAdmissionDone = true
--	for i := range filter.ctr.allExecutors {
-+	order := filter.ctr.retry.Begin(len(filter.ctr.allExecutors))
-+	defer filter.ctr.retry.FirstError(&err)
-+	for pos := 0; pos < len(order); pos++ {
-+		i := order[pos]
- 		if filterBat.IsEmpty() {
- 			break
- 		}
--		if firstInvocation && !filter.OwnsConstantCastWarnings && i >= len(filter.ctr.runtimeExecutors) {
-+		if firstInvocation && !filter.OwnsConstantCastWarnings && i >= len(filter.ctr.runtimeExecutors) && !filter.ctr.retry.Retried(i) {
- 			staticIndex := i - len(filter.ctr.runtimeExecutors)
- 			executor := colexec.ReuseFilterExpressionExecutor(filter.FilterExprs[staticIndex], filter.ctr.executors[staticIndex], filterBat.RowCount())
- 			filter.ctr.executors[staticIndex] = executor
-@@ -156,6 +160,10 @@ func (filter *Filter) Call(proc *process.Process) (vm.CallResult, error) {
- 		var vec *vector.Vector
- 		vec, err = filter.ctr.allExecutors[i].Eval(proc, []*batch.Batch{filterBat}, nil)
- 		if err != nil {
-+			if filter.postpone(proc, pos, i, err, filterBat, nil) {
-+				pos--
-+				continue
-+			}
- 			return vm.CancelResult, err
- 		}
- 
-@@ -213,6 +221,15 @@ func (filter *Filter) Call(proc *process.Process) (vm.CallResult, error) {
- 	return result, nil
- }
- 
-+// postpone moves filter i, which failed at position pos, behind the others if
-+// they may drop the row it failed on. An assertion reports its violation as an
-+// error and is never postponed.
-+func (filter *Filter) postpone(proc *process.Process, pos, i int, err error, bat *batch.Batch, mask *bitmap.Bitmap) bool {
-+	static := i - len(filter.ctr.runtimeExecutors)
-+	return static >= 0 && !filter.IsAssert &&
-+		filter.ctr.retry.Postpone(proc, pos, err, filter.FilterExprs, len(filter.ctr.runtimeExecutors), filter.ctr.allExecutors[i], bat, mask)
-+}
-+
- // predBitmap returns the filter's scratch bitmap for one predicate's TRUE
- // rows, owned by the filter's pool; a pool change (a new execution) releases
- // the old words.
-```
-
-**File**: `pkg/sql/colexec/filter/filter_retry_test.go` (added, +221/-0)
-```diff
-@@ -0,0 +1,221 @@
+@@ -0,0 +1,127 @@
 +// Copyright 2026 Matrix Origin
 +//
 +// Licensed under the Apache License, Version 2.0 (the "License");
 +// you may not use this file except in compliance with the License.
 +// You may obtain a copy of the License at
 +//
-+//      http://www.apache.org/licenses/LICENSE-2.0
++//     http://www.apache.org/licenses/LICENSE-2.0
 +//
 +// Unless required by applicable law or agreed to in writing, software
 +// distributed under the License is distributed on an "AS IS" BASIS,
@@ -2561,972 +2488,617 @@ as on main,
 +// See the License for the specific language governing permissions and
 +// limitations under the License.
 +
-+package filter
++package embed
 +
 +import (
-+	"math"
-+	"math/rand"
-+	"strconv"
++	"context"
++	"database/sql"
++	"fmt"
++	"os"
++	"path/filepath"
 +	"testing"
++	"time"
 +
-+	"github.com/matrixorigin/matrixone/pkg/common/bitmap"
-+	"github.com/matrixorigin/matrixone/pkg/common/mpool"
-+	"github.com/matrixorigin/matrixone/pkg/container/batch"
-+	"github.com/matrixorigin/matrixone/pkg/container/types"
-+	"github.com/matrixorigin/matrixone/pkg/container/vector"
-+	"github.com/matrixorigin/matrixone/pkg/pb/plan"
-+	"github.com/matrixorigin/matrixone/pkg/sql/colexec"
-+	"github.com/matrixorigin/matrixone/pkg/testutil"
-+	"github.com/matrixorigin/matrixone/pkg/vm"
-+	"github.com/matrixorigin/matrixone/pkg/vm/process"
++	"github.com/matrixorigin/matrixone/pkg/common/sqlquote"
++	"github.com/matrixorigin/matrixone/pkg/sql/parsers"
 +	"github.com/stretchr/testify/require"
 +)
 +
-+// big is the largest BIGINT, on which v + 1 overflows.
-+const big = math.MaxInt64
++func TestDataBranchDiffReplayFloatRows(t *testing.T) {
++	RunSingleCNBaseClusterTests(t, func(c Cluster) {
++		db := openIcebergTestDB(t, c)
++		defer db.Close()
 +
-+func retryTestExprs(t *testing.T, proc *process.Process) (overflowV, overflowW, idNot2, idNot3, idOver9, constant, fixed *plan.Expr) {
-+	bigint := types.T_int64.ToType().PlanType()
-+	col := func(pos int32) *plan.Expr {
-+		return &plan.Expr{Typ: bigint, Expr: &plan.Expr_Col{Col: &plan.ColRef{ColPos: pos}}}
-+	}
-+	lit := func(v int64) *plan.Expr {
-+		return &plan.Expr{Typ: bigint, Expr: &plan.Expr_Lit{Lit: &plan.Literal{Value: &plan.Literal_I64Val{I64Val: v}}}}
-+	}
-+	overflow := func(arg *plan.Expr) *plan.Expr {
-+		return orLikeOperatorBind(t, proc, ">", orLikeOperatorBind(t, proc, "+", arg, lit(1)), lit(0))
-+	}
-+	return overflow(col(1)), overflow(col(2)), orLikeOperatorBind(t, proc, "<>", col(0), lit(2)),
-+		orLikeOperatorBind(t, proc, "<>", col(0), lit(3)), orLikeOperatorBind(t, proc, ">", col(0), lit(9)), overflow(lit(big)),
-+		orLikeOperatorBind(t, proc, "<", col(0), orLikeOperatorBind(t, proc, "+", lit(big), lit(1)))
-+}
++		const schema = "branch_diff_float_replay"
++		mustExec(t, db, "create database "+schema)
++		defer func() { mustExec(t, db, "drop database "+schema) }()
 +
-+func retryTestBatch(t *testing.T, mp *mpool.MPool, rows [][3]int64) *batch.Batch {
-+	bat := batch.NewWithSize(3)
-+	for i := range bat.Vecs {
-+		bat.Vecs[i] = vector.NewVec(types.T_int64.ToType(), mp)
-+		for _, row := range rows {
-+			require.NoError(t, vector.AppendFixed(bat.Vecs[i], row[i], false, mp))
-+		}
-+	}
-+	bat.SetRowCount(len(rows))
-+	return bat
-+}
++		for _, tc := range []struct {
++			name    string
++			primary string
++			seed    string
++			change  string
++			verb    string
++			want    [][3]string
++		}{
++			{
++				name:    "float_pk",
++				primary: ", primary key(f32, f64)",
++				seed:    "(1.25, 1, 'finite'), (bit_cast(unhex('ffff7f7f') as float), bit_cast(unhex('0100000000000000') as double), 'extreme')",
++				change:  "update %s set note = concat(note, ';updated')",
++				verb:    "update",
++				want: [][3]string{
++					{"20BFA00000", "21BFF0000000000000", "finite;updated"},
++					{"20FF7FFFFF", "218000000000000001", "extreme;updated"},
++				},
++			},
++			{
++				name:   "fake_pk",
++				seed:   "(1.25, 1, 'duplicate'), (1.25, 1, 'duplicate'), (1.25, 2, 'duplicate')",
++				change: "delete from %s where f64 = 1 limit 1",
++				verb:   "delete",
++				want: [][3]string{
++					{"20BFA00000", "21BFF0000000000000", "duplicate"},
++					{"20BFA00000", "21C000000000000000", "duplicate"},
++				},
++			},
++		} {
++			t.Run(tc.name, func(t *testing.T) {
++				ctx, cancel := context.WithTimeout(context.Background(), 60*time.Second)
++				defer cancel()
++				dest, src := schema+"."+tc.name+"_dst", schema+"."+tc.name+"_src"
++				mustExec(t, db, "create table "+dest+" (f32 float, f64 double, note varchar(32)"+tc.primary+")")
++				mustExec(t, db, "insert into "+dest+" values "+tc.seed)
++				mustExec(t, db, "data branch create table "+src+" from "+dest)
++				mustExec(t, db, fmt.Sprintf(tc.change, src))
 +
-+type retryTestCase struct {
-+	name    string
-+	filters []*plan.Expr
-+	blocks  [][][3]int64
-+	want    [][]int64 // the ids kept per block; nil: the query fails
-+}
++				want := readBranchFloatRows(t, ctx, db, src)
++				require.Equal(t, tc.want, want)
++				require.NotEqual(t, want, readBranchFloatRows(t, ctx, db, dest))
 +
-+func retryTestCases(t *testing.T, proc *process.Process) []retryTestCase {
-+	v, w, not2, not3, over9, constant, fixed := retryTestExprs(t, proc)
-+	bad2 := [][3]int64{{1, 1, 1}, {2, big, 1}, {3, 1, 1}, {4, 1, 1}}
-+	bad23 := [][3]int64{{1, 1, 1}, {2, big, 1}, {3, 1, big}, {4, 1, 1}}
-+	good := [][3]int64{{2, 5, 5}, {5, 5, 5}}
-+	return []retryTestCase{
-+		{"no row fails", []*plan.Expr{v, not2}, [][][3]int64{good}, [][]int64{{5}}},
-+		{"a later filter drops the row", []*plan.Expr{v, not2}, [][][3]int64{bad2, good, bad2}, [][]int64{{1, 3, 4}, {5}, {1, 3, 4}}},
-+		{"the last of three drops the row", []*plan.Expr{v, not3, not2}, [][][3]int64{bad2}, [][]int64{{1, 4}}},
-+		{"in the middle", []*plan.Expr{not3, v, not2}, [][][3]int64{bad2}, [][]int64{{1, 4}}},
-+		{"two filters fail", []*plan.Expr{v, w, not2, not3}, [][][3]int64{bad23, good}, [][]int64{{1, 4}, {5}}},
-+		{"no row is left", []*plan.Expr{v, over9}, [][][3]int64{bad2, bad2}, [][]int64{{}, {}}},
-+		{"the row passes the others", []*plan.Expr{v, not3}, [][][3]int64{bad2}, nil},
-+		{"the others drop nothing", []*plan.Expr{v, over9}, [][][3]int64{{{10, big, 1}}}, nil},
-+		{"one of two rows stays", []*plan.Expr{v, w, not2}, [][][3]int64{bad23}, nil},
-+		{"alone", []*plan.Expr{v}, [][][3]int64{bad2}, nil},
-+		{"a fixed part fails", []*plan.Expr{fixed, not2}, [][][3]int64{{{2, 1, 1}}}, nil},
-+		{"no column", []*plan.Expr{constant, not2}, [][][3]int64{bad2}, nil},
-+	}
-+}
-+
-+// A filter fails the query only for a row that passes all other filters.
-+func TestFilterRetriesFailedFilter(t *testing.T) {
-+	for _, selected := range []bool{false, true} {
-+		proc := testutil.NewProc(t)
-+		for _, tc := range retryTestCases(t, proc) {
-+			name := tc.name + map[bool]string{false: ", compacted", true: ", selected"}[selected]
-+			t.Run(name, func(t *testing.T) {
-+				inputs := make([]*batch.Batch, len(tc.blocks))
-+				for i, rows := range tc.blocks {
-+					inputs[i] = retryTestBatch(t, proc.Mp(), rows)
-+				}
-+				arg := &Filter{FilterExprs: tc.filters}
-+				// Twice: a second execution starts with the given order again.
-+				for range 2 {
-+					arg.Children = nil
-+					arg.AppendChild(colexec.NewM
-```
-
-**File**: `pkg/sql/colexec/filter/selection.go` (modified, +10/-3)
-```diff
-@@ -50,7 +50,7 @@ func (filter *Filter) SetSelectionOutput(allowed bool) { filter.ctr.selection.ou
- // is ANDed into the selection bitmap. The result is the input itself, an
- // empty batch, a selected view (when the parent accepts it) or a compacted
- // copy.
--func (filter *Filter) selectionCall(proc *process.Process, input *batch.Batch) (*batch.Batch, error) {
-+func (filter *Filter) selectionCall(proc *process.Process, input *batch.Batch) (_ *batch.Batch, err error) {
- 	analyzer := filter.OpAnalyzer
- 	s := &filter.ctr.selection
- 	input.PhysicalView(&s.physical)
-@@ -78,8 +78,11 @@ func (filter *Filter) selectionCall(proc *process.Process, input *batch.Batch) (
- 	filter.ctr.picks.NewBatch()
- 	firstInvocation := !filter.ctr.subjectReuseAdmissionDone
- 	filter.ctr.subjectReuseAdmissionDone = true
--	for i := range filter.ctr.allExecutors {
--		if firstInvocation && !filter.OwnsConstantCastWarnings && i >= len(filter.ctr.runtimeExecutors) {
-+	order := filter.ctr.retry.Begin(len(filter.ctr.allExecutors))
-+	defer filter.ctr.retry.FirstError(&err)
-+	for pos := 0; pos < len(order); pos++ {
-+		i := order[pos]
-+		if firstInvocation && !filter.OwnsConstantCastWarnings && i >= len(filter.ctr.runtimeExecutors) && !filter.ctr.retry.Retried(i) {
- 			staticIndex := i - len(filter.ctr.runtimeExecutors)
- 			executor := colexec.ReuseFilterExpressionExecutor(filter.FilterExprs[staticIndex], filter.ctr.executors[staticIndex], physicalRows)
- 			filter.ctr.executors[staticIndex] = executor
-@@ -93,6 +96,10 @@ func (filter *Filter) selectionCall(proc *process.Process, input *batch.Batch) (
- 		}
- 		vec, err := filter.ctr.allExecutors[i].Eval(proc, []*batch.Batch{physical}, mask)
- 		if err != nil {
-+			if filter.postpone(proc, pos, i, err, physical, mask) {
-+				pos--
-+				continue
-+			}
- 			return nil, err
- 		}
- 		if proc.OperatorOutofMemory(int64(vec.Size())) {
-```
-
-**File**: `pkg/sql/colexec/filter/types.go` (modified, +1/-0)
-```diff
-@@ -75,6 +75,7 @@ type container struct {
- 	buf                       *batch.Batch
- 	executors                 []colexec.ExpressionExecutor
- 	picks                     *colexec.ValuePicks // the value picks executors share
-+	retry                     colexec.FilterRetry
- 	runtimeExecutors          []colexec.ExpressionExecutor
- 	allExecutors              []colexec.ExpressionExecutor // = executors + runtimeExecutor, do not free this executors
- 	subjectReuseAdmissionDone bool
-```
-
-**File**: `pkg/sql/colexec/filter_retry.go` (added, +203/-0)
-```diff
-@@ -0,0 +1,203 @@
-+// Copyright 2026 Matrix Origin
-+//
-+// Licensed under the Apache License, Version 2.0 (the "License");
-+// you may not use this file except in compliance with the License.
-+// You may obtain a copy of the License at
-+//
-+//      http://www.apache.org/licenses/LICENSE-2.0
-+//
-+// Unless required by applicable law or agreed to in writing, software
-+// distributed under the License is distributed on an "AS IS" BASIS,
-+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// See the License for the specific language governing permissions and
-+// limitations under the License.
-+
-+package colexec
-+
-+import (
-+	"errors"
-+	"regexp/syntax"
-+	"slices"
-+
-+	"github.com/matrixorigin/matrixone/pkg/common/bitmap"
-+	"github.com/matrixorigin/matrixone/pkg/common/moerr"
-+	"github.com/matrixorigin/matrixone/pkg/container/batch"
-+	"github.com/matrixorigin/matrixone/pkg/pb/plan"
-+	"github.com/matrixorigin/matrixone/pkg/sql/plan/function"
-+	"github.com/matrixorigin/matrixone/pkg/vm/process"
-+)
-+
-+// FilterRetry is the evaluation order of an operator's filters. The order is
-+// the given one until a filter fails on a row's value. That filter then moves
-+// behind the others and is evaluated again on the rows they leave. So a single
-+// failing filter fails the query only for a row that passes all others. If
-+// several fail, each on a row that only another failing one would drop, the
-+// query fails, as it does in any order. A failed filter stays behind for the
-+// later batches, which likely hold such rows too.
-+//
-+// If the batch fails after all, its error is the first one (FirstError). Up to
-+// there every filter ran in the given order, so the retry changes no error of the
-+// first batch that has one.
-+//
-+// The operator must narrow the batch only after a successful evaluation.
-+type FilterRetry struct {
-+	order []int
-+	// failedAt[i] is the number of rows filter i last failed on in this
-+	// batch, or -1.
-+	failedAt []int
-+	// first is the first error of this batch, set once a filter has failed.
-+	first error
-+}
-+
-+// Reset restores the given order, for the operator's next execution.
-+func (r *FilterRetry) Reset() { r.order = r.order[:0] }
-+
-+// Begin starts a batch and returns the order of the n filters. Postpone
-+// changes the returned slice.
-+func (r *FilterRetry) Begin(n int) []int {
-+	if len(r.order) != n {
-+		r.order, r.failedAt = slices.Grow(r.order[:0], n)[:n], slices.Grow(r.failedAt[:0], n)[:n]
-+		for i := range n {
-+			r.order[i], r.failedAt[i] = i, -1
-+		}
-+	} else if r.first != nil {
-+		for i := range r.failedAt {
-+			r.failedAt[i] = -1
-+		}
-+	}
-+	r.first = nil
-+	return r.order
-+}
-+
-+// FirstError replaces *err, with which the operator ends a batch, by the first
-+// error of the batch if a filter was postponed. Begin must have started the batch.
-+func (r *FilterRetry) FirstError(err *error) {
-+	if *err != nil && r.first != nil {
-+		*err = r.first
-+	}
-+}
-+
-+// Retried reports whether filter i has failed in this batch.
-+func (r *FilterRetry) Retried(i int) bool { return r.failedAt[i] >= 0 }
-+
-+// Postpone moves the filter at pos, which failed with err on bat's rows (those
-+// mask selects), behind the others. It reports whether it did: position pos
-+// then holds the next filter to evaluate. If not, the batch fails.
-+// exprs are the expressions of the filters from first on.
-+func (r *FilterRetry) Postpone(
-+	proc *process.Process, pos int, err error, exprs []*plan.Expr, first int,
-+	executor ExpressionExecutor, bat *batch.Batch, mask *bitmap.Bitmap,
-+) bool {
-+	i := r.order[pos]
-+	rows := bat.RowCount()
-+	if mask != nil {
-+		rows = mask.Count()
-+	}
-+	// Another filter can only help if it has not failed on these rows itself.
-+	if r.failedAt[i] == rows || !isRowValueError(err) ||
-+		!slices.ContainsFunc(r.order[pos+1:], func(j int) bool { return r.failedAt[j] != rows }) {
-+		return false
-+	}
-+	if reads, again := canEvaluateAgain(exprs[i-first]); !reads || !again {
-+		return false
-+	}
-+	// The filters behind it now run although this one failed. One with an effect
-+	// must not: the query may still fail, and the effect would remain.
-+	for _, j := range r.order[pos+1:] {
-+		if _, again := canEvaluateAgain(exprs[j-first]); !again {
-+			return false
-+		}
-+	}
-+	// The failed evaluation may have left warnings with the statement, and the
-+	// next one would add them again: see whether it has any.
-+	probe := &process.WarningProbe{}
-+	child := proc.NewNoContextChildProc(0)
-+	child.Ctx = proc.Ctx
-+	child.WarningSink = probe
-+	if _, again := executor.Eval(child, []*batch.Batch{bat}, mask); !isRowValueError(again) || probe.Warned() ||
-+		fixedPartFails(child, exprs[i-first]) {
-+		return false
-+	}
-+	if r.first == nil {
-+		r.first = err
-+	}
-+	r.failedAt[i] = rows
-+	copy(r.order[pos:], r.order[pos+1:])
-+	r.order[len(r.order)-1] = i
-+	return true
-+}
-+
-+// fixedPartFails reports whether a part of expr that reads no column fails, such
-+// as an overflow between literals. Such an error is 
-```
-
-**File**: `pkg/sql/colexec/filter_retry_test.go` (added, +206/-0)
-```diff
-@@ -0,0 +1,206 @@
-+// Copyright 2026 Matrix Origin
-+//
-+// Licensed under the Apache License, Version 2.0 (the "License");
-+// you may not use this file except in compliance with the License.
-+// You may obtain a copy of the License at
-+//
-+//      http://www.apache.org/licenses/LICENSE-2.0
-+//
-+// Unless required by applicable law or agreed to in writing, software
-+// distributed under the License is distributed on an "AS IS" BASIS,
-+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// See the License for the specific language governing permissions and
-+// limitations under the License.
-+
-+package colexec
-+
-+import (
-+	"cmp"
-+	"math"
-+	"regexp"
-+	"testing"
-+
-+	"github.com/matrixorigin/matrixone/pkg/common/bitmap"
-+	"github.com/matrixorigin/matrixone/pkg/common/moerr"
-+	"github.com/matrixorigin/matrixone/pkg/container/batch"
-+	"github.com/matrixorigin/matrixone/pkg/container/types"
-+	"github.com/matrixorigin/matrixone/pkg/container/vector"
-+	"github.com/matrixorigin/matrixone/pkg/pb/plan"
-+	"github.com/matrixorigin/matrixone/pkg/sql/plan/function"
-+	"github.com/matrixorigin/matrixone/pkg/testutil"
-+	"github.com/matrixorigin/matrixone/pkg/vm/process"
-+	"github.com/stretchr/testify/require"
-+)
-+
-+// failingExecutor is a filter that fails with err and may warn.
-+type failingExecutor struct {
-+	ExpressionExecutor
-+	err   error
-+	warns bool
-+	calls int
-+}
-+
-+func (e *failingExecutor) Eval(proc *process.Process, _ []*batch.Batch, _ *bitmap.Bitmap) (*vector.Vector, error) {
-+	e.calls++
-+	if e.warns {
-+		proc.GetWarningSink().(interface{ AppendWarningCount(uint64) }).AppendWarningCount(1)
-+	}
-+	return nil, e.err
-+}
-+
-+func retryTestCall(t *testing.T, proc *process.Process, name string, args ...*plan.Expr) *plan.Expr {
-+	argTypes := make([]types.Type, len(args))
-+	for i, arg := range args {
-+		argTypes[i] = types.MustTypeFromPlan(arg.Typ)
-+	}
-+	f, err := function.GetFunctionByName(proc.Ctx, name, argTypes)
-+	require.NoError(t, err)
-+	ret := f.GetReturnType()
-+	return &plan.Expr{Typ: ret.PlanType(), Expr: &plan.Expr_F{F: &plan.Function{
-+		Func: &plan.ObjectRef{Obj: f.GetEncodedOverloadID(), ObjName: name}, Args: args}}}
-+}
-+
-+func TestFilterRetry(t *testing.T) {
-+	proc := testutil.NewProc(t)
-+	outer := &process.WarningProbe{}
-+	proc.WarningSink = outer
-+	column := &plan.Expr{Typ: types.T_int64.ToType().PlanType(), Expr: &plan.Expr_Col{Col: &plan.ColRef{}}}
-+	rowError := moerr.NewOutOfRangeNoCtx("int", "")
-+	rows := func(n int) *batch.Batch {
-+		bat := batch.NewWithSize(0)
-+		bat.SetRowCount(n)
-+		return bat
-+	}
-+	columns := []*plan.Expr{column, column, column}
-+	executor := &failingExecutor{err: rowError}
-+	postpone := func(r *FilterRetry, pos, n int) bool {
-+		return r.Postpone(proc, pos, rowError, columns, 0, executor, rows(n), nil)
-+	}
-+
-+	t.Run("one filter fails", func(t *testing.T) {
-+		var r FilterRetry
-+		order := r.Begin(3)
-+		require.Equal(t, []int{0, 1, 2}, order)
-+		require.True(t, postpone(&r, 0, 10))
-+		require.Equal(t, []int{1, 2, 0}, order)
-+		require.True(t, r.Retried(0))
-+		require.False(t, r.Retried(1))
-+		require.False(t, postpone(&r, 2, 5), "no filter is left to drop the row")
-+		require.Equal(t, []int{1, 2, 0}, r.Begin(3), "it stays behind for the next batch")
-+		require.False(t, r.Retried(0))
-+		r.Reset()
-+		require.Equal(t, []int{0, 1, 2}, r.Begin(3))
-+		require.Equal(t, []int{0, 1}, r.Begin(2))
-+	})
-+	t.Run("two filters fail", func(t *testing.T) {
-+		var r FilterRetry
-+		order := r.Begin(3)
-+		require.True(t, postpone(&r, 0, 10))
-+		require.True(t, postpone(&r, 0, 10))
-+		require.Equal(t, []int{2, 0, 1}, order)
-+		// Filter 2 dropped rows: 0 fails again, and 1 may drop its row.
-+		require.True(t, postpone(&r, 1, 6))
-+		require.Equal(t, []int{2, 1, 0}, order)
-+		require.False(t, postpone(&r, 1, 6), "all others failed on the same rows")
-+	})
-+	t.Run("the rest dropped no row", func(t *testing.T) {
-+		var r FilterRetry
-+		r.Begin(2)
-+		require.True(t, postpone(&r, 0, 10))
-+		require.False(t, postpone(&r, 1, 10))
-+	})
-+	t.Run("the first error of a batch", func(t *testing.T) {
-+		result := func(r *FilterRetry, err error) error {
-+			r.FirstError(&err)
-+			return err
-+		}
-+		later := moerr.NewQueryInterrupted(proc.Ctx)
-+		var r FilterRetry
-+		r.Begin(2)
-+		require.Equal(t, later, result(&r, later), "no filter was postponed")
-+		require.True(t, postpone(&r, 0, 10))
-+		require.NoError(t, result(&r, nil))
-+		require.Equal(t, rowError, result(&r, later))
-+		r.Begin(2)
-+		require.Equal(t, later, result(&r, later), "another batch")
-+		require.True(t, postpone(&r, 0, 10))
-+		r.Reset()
-+		r.Begin(2)
-+		require.Equal(t, later, result(&r, later), "another execution")
-+	})
-+	t.Run("a mask selects the rows", func(t *testing.T) {
-+		mask := &bitmap.Bitmap{}
-+		mask.InitWithSize(10, proc.Mp())
-+		defer mask.Free()
-+		mask.AddRange(0, 4)
-+		var r FilterRetry
-+		r.Begin(2)
-+		require.True(t, r.Postpone(proc, 0, rowError, columns, 0, executor, rows(10), mask))
-+		require.Equal(t, 4, r.fail
-```
-
-**File**: `pkg/sql/colexec/table_scan/filter_retry_test.go` (added, +220/-0)
-```diff
-@@ -0,0 +1,220 @@
-+// Copyright 2026 Matrix Origin
-+//
-+// Licensed under the Apache License, Version 2.0 (the "License");
-+// you may not use this file except in compliance with the License.
-+// You may obtain a copy of the License at
-+//
-+//      http://www.apache.org/licenses/LICENSE-2.0
-+//
-+// Unless required by applicable law or agreed to in writing, software
-+// distributed under the License is distributed on an "AS IS" BASIS,
-+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// See the License for the specific language governing permissions and
-+// limitations under the License.
-+
-+package table_scan
-+
-+import (
-+	"math"
-+	"math/rand"
-+	"strconv"
-+	"testing"
-+
-+	"github.com/matrixorigin/matrixone/pkg/common/mpool"
-+	"github.com/matrixorigin/matrixone/pkg/container/batch"
-+	"github.com/matrixorigin/matrixone/pkg/container/types"
-+	"github.com/matrixorigin/matrixone/pkg/container/vector"
-+	"github.com/matrixorigin/matrixone/pkg/pb/plan"
-+	"github.com/matrixorigin/matrixone/pkg/testutil"
-+	"github.com/matrixorigin/matrixone/pkg/vm/engine"
-+	"github.com/matrixorigin/matrixone/pkg/vm/process"
-+	"github.com/stretchr/testify/require"
-+)
-+
-+// big is the largest BIGINT, on which v + 1 overflows.
-+const big = math.MaxInt64
-+
-+func retryTestExprs(t *testing.T, proc *process.Process) (overflowV, overflowW, idNot2, idNot3, idOver9, constant, fixed *plan.Expr) {
-+	bigint := types.T_int64.ToType().PlanType()
-+	col := func(pos int32) *plan.Expr {
-+		return &plan.Expr{Typ: bigint, Expr: &plan.Expr_Col{Col: &plan.ColRef{ColPos: pos}}}
-+	}
-+	lit := func(v int64) *plan.Expr {
-+		return &plan.Expr{Typ: bigint, Expr: &plan.Expr_Lit{Lit: &plan.Literal{Value: &plan.Literal_I64Val{I64Val: v}}}}
-+	}
-+	overflow := func(arg *plan.Expr) *plan.Expr {
-+		return orLikeOperatorBind(t, proc, ">", orLikeOperatorBind(t, proc, "+", arg, lit(1)), lit(0))
-+	}
-+	return overflow(col(1)), overflow(col(2)), orLikeOperatorBind(t, proc, "<>", col(0), lit(2)),
-+		orLikeOperatorBind(t, proc, "<>", col(0), lit(3)), orLikeOperatorBind(t, proc, ">", col(0), lit(9)), overflow(lit(big)),
-+		orLikeOperatorBind(t, proc, "<", col(0), orLikeOperatorBind(t, proc, "+", lit(big), lit(1)))
-+}
-+
-+func retryTestBatch(t *testing.T, mp *mpool.MPool, rows [][3]int64) *batch.Batch {
-+	bat := batch.NewWithSize(3)
-+	for i := range bat.Vecs {
-+		bat.Vecs[i] = vector.NewVec(types.T_int64.ToType(), mp)
-+		for _, row := range rows {
-+			require.NoError(t, vector.AppendFixed(bat.Vecs[i], row[i], false, mp))
-+		}
-+	}
-+	bat.SetRowCount(len(rows))
-+	return bat
-+}
-+
-+type retryTestCase struct {
-+	name    string
-+	filters []*plan.Expr
-+	blocks  [][][3]int64
-+	want    [][]int64 // the ids kept per block; nil: the query fails
-+}
-+
-+func retryTestCases(t *testing.T, proc *process.Process) []retryTestCase {
-+	v, w, not2, not3, over9, constant, fixed := retryTestExprs(t, proc)
-+	bad2 := [][3]int64{{1, 1, 1}, {2, big, 1}, {3, 1, 1}, {4, 1, 1}}
-+	bad23 := [][3]int64{{1, 1, 1}, {2, big, 1}, {3, 1, big}, {4, 1, 1}}
-+	good := [][3]int64{{2, 5, 5}, {5, 5, 5}}
-+	return []retryTestCase{
-+		{"no row fails", []*plan.Expr{v, not2}, [][][3]int64{good}, [][]int64{{5}}},
-+		{"a later filter drops the row", []*plan.Expr{v, not2}, [][][3]int64{bad2, good, bad2}, [][]int64{{1, 3, 4}, {5}, {1, 3, 4}}},
-+		{"the last of three drops the row", []*plan.Expr{v, not3, not2}, [][][3]int64{bad2}, [][]int64{{1, 4}}},
-+		{"in the middle", []*plan.Expr{not3, v, not2}, [][][3]int64{bad2}, [][]int64{{1, 4}}},
-+		{"two filters fail", []*plan.Expr{v, w, not2, not3}, [][][3]int64{bad23, good}, [][]int64{{1, 4}, {5}}},
-+		{"no row is left", []*plan.Expr{v, over9}, [][][3]int64{bad2, bad2}, [][]int64{{}, {}}},
-+		{"the row passes the others", []*plan.Expr{v, not3}, [][][3]int64{bad2}, nil},
-+		{"the others drop nothing", []*plan.Expr{v, over9}, [][][3]int64{{{10, big, 1}}}, nil},
-+		{"one of two rows stays", []*plan.Expr{v, w, not2}, [][][3]int64{bad23}, nil},
-+		{"alone", []*plan.Expr{v}, [][][3]int64{bad2}, nil},
-+		{"a fixed part fails", []*plan.Expr{fixed, not2}, [][][3]int64{{{2, 1, 1}}}, nil},
-+		{"no column", []*plan.Expr{constant, not2}, [][][3]int64{bad2}, nil},
-+	}
-+}
-+
-+// A filter fails the query only for a row that passes all other filters, in
-+// each way a scan evaluates its filters.
-+func TestTableScanRetriesFailedFilter(t *testing.T) {
-+	bigint := types.T_int64.ToType().PlanType()
-+	for _, mode := range []string{"eager", "late", "select"} {
-+		proc := testutil.NewProc(t)
-+		for _, tc := range retryTestCases(t, proc) {
-+			t.Run(tc.name+", "+mode, func(t *testing.T) {
-+				scan := &TableScan{Attrs: []string{"id", "v", "w"}, Types: []plan.Type{bigint, bigint, bigint}, FilterExprs: tc.filters}
-+				for range 2 {
-+					require.NoError(t, scan.Prepare(proc))
-+					for i, rows := range tc.blocks {
-+						bat := retryTestBatch(t, scan.mp(proc), rows)
-+						var res engine.ReaderFilterResult
-+						var err error
-+						switch mode {
-+						case "eager":
-+							_, err = scan.eva
-```
-
-**File**: `pkg/sql/colexec/table_scan/reader_selection.go` (modified, +11/-4)
-```diff
-@@ -38,7 +38,7 @@ func (tableScan *TableScan) selectReaderFilter(proc *process.Process, bat *batch
- // first partial selection is evaluated only over the surviving rows, gathered
- // into a private flat batch, and its result is composed back onto the
- // block's rows with InitDeposit. No row list is built.
--func (tableScan *TableScan) selectPredicateMask(proc *process.Process, input *batch.Batch, loaded []int) (engine.ReaderFilterResult, error) {
-+func (tableScan *TableScan) selectPredicateMask(proc *process.Process, input *batch.Batch, loaded []int) (_ engine.ReaderFilterResult, err error) {
- 	executors := tableScan.ctr.allFilterExecutors
- 	first := !tableScan.ctr.subjectReuseAdmissionDone
- 	tableScan.ctr.subjectReuseAdmissionDone = true
-@@ -74,15 +74,22 @@ func (tableScan *TableScan) selectPredicateMask(proc *process.Process, input *ba
- 
- 	current := input
- 	selected := false
--	for i := range executors {
--		if first && i >= len(tableScan.ctr.runtimeFilterExecutors) {
-+	order := tableScan.ctr.filterRetry.Begin(len(executors))
-+	defer tableScan.ctr.filterRetry.FirstError(&err)
-+	for at := 0; at < len(order); at++ {
-+		i := order[at]
-+		if first && i >= len(tableScan.ctr.runtimeFilterExecutors) && !tableScan.ctr.filterRetry.Retried(i) {
- 			index := i - len(tableScan.ctr.runtimeFilterExecutors)
- 			executor := colexec.ReuseFilterExpressionExecutor(tableScan.FilterExprs[index], tableScan.ctr.filterExecutors[index], current.RowCount())
- 			tableScan.ctr.filterExecutors[index] = executor
- 			tableScan.ctr.allFilterExecutors[i] = executor
- 		}
- 		value, err := executors[i].Eval(proc, []*batch.Batch{current}, nil)
- 		if err != nil {
-+			if tableScan.postponeFilter(proc, at, i, err, current) {
-+				at--
-+				continue
-+			}
- 			return engine.ReaderFilterResult{}, err
- 		}
- 		if !value.GetType().IsBoolean() {
-@@ -135,7 +142,7 @@ func (tableScan *TableScan) selectPredicateMask(proc *process.Process, input *ba
- 		if keep.IsEmpty() {
- 			return engine.ReaderFilterResult{Mask: keep}, nil
- 		}
--		if i+1 < len(executors) {
-+		if at+1 < len(order) {
- 			// The survivors are gathered from input by keep, so they may be
- 			// refilled while current still names them: value, the only
- 			// thing read from current, has been consumed into keep.
-```
-
----
-
-### Incident Patch 2: `8f00e3d5` (2026-12-23)
-**Commit Message**: fix(sql): reject DECIMAL foreign-key matches across packed lengths (#34473)
-
-## What type of PR is this?
-
-- [ ] API-change
-- [x] BUG
-- [ ] Improvement
-- [ ] Documentation
-- [ ] Feature
-- [ ] Test and CI
-- [ ] Code Refactoring
-
-## Which issue(s) this PR fixes:
-
-issue #33574
-
-## What this PR does / why we need it:
-
-A non-NULL child `DECIMAL(10,3)` value could reference a `DECIMAL(10,2)`
-parent with the same numeric value. MySQL 8.0.46 rejects that write when
-the declarations have different packed index lengths.
-
-Extend the planner's existing TIME foreign-key check to DECIMAL for
-cross-table child writes, existing-row validation during ALTER, and
-parent UPDATE and DELETE actions. Keep schema creation, scalar DECIMAL
-equality, and the composite-key NULL exemption. Equal packed lengths,
-self-references, and declarations outside MySQL's DECIMAL limits retain
-their existing MatrixOne semantics.
-
-Legacy catalog entries that encode a self-reference with the table ID
-now retain numeric DECIMAL matching for row-level checks. The
-zero-sentinel form continues to use statement-level FK validation.
-
-For `INSERT IGNORE ... ON DUPLICATE KEY UPDATE`, exempt rows with any
-NULL foreign-key component f
-
-**File**: `pkg/sql/colexec/fklookup/membership.go` (modified, +4/-0)
-```diff
-@@ -38,6 +38,7 @@ type Constraint struct {
- 	OfferedCols           []int32
- 	ParentKeys, ChildKeys []*plan.Expr
- 	PointLookup           bool
-+	EmptyParent           bool // planner proved that no parent key can match
- 	// A nil key visits all projected parent rows. A point visit returns at
- 	// most one nonempty batch after verifying the predicate on visible rows.
- 	Visit func(*process.Process, *mpool.MPool, *mpool.AllocationAccount, *vector.Vector, func(*batch.Batch) error) error
-@@ -104,6 +105,9 @@ func (p *Membership) Lookup(proc *process.Process, bat *batch.Batch, row int, co
- 			return true, nil // MATCH SIMPLE
- 		}
- 	}
-+	if p.EmptyParent {
-+		return false, nil // avoid opening the parent or evaluating comparison casts
-+	}
- 	if p.index == nil && p.PointLookup {
- 		key := bat.Vecs[cols[0]]
- 		if p.pointKeys == nil {
-```
-
-**File**: `pkg/sql/compile/odku_parent.go` (modified, +8/-6)
-```diff
-@@ -44,21 +44,23 @@ func (c *Compile) compileODKUParents(checks []plan.ODKUForeignKeyCheck) []fklook
- 		if check.ParentScan == nil {
- 			continue
- 		}
--		emptyParent := slices.ContainsFunc(check.ParentScan.FilterList, plan2.IsFalseExpr)
--		sourceFactory := c.compileTableSource(check.ParentScan)
- 		input := make([]int32, len(check.OfferedCols))
- 		for j, ref := range check.OfferedCols {
- 			input[j] = ref.ColPos
- 		}
-+		if slices.ContainsFunc(check.ParentScan.FilterList, plan2.IsFalseExpr) {
-+			parents = append(parents, fklookup.Constraint{
-+				Index: i, Cols: check.ColIdxList, OfferedCols: input, EmptyParent: true,
-+			})
-+			continue
-+		}
-+		sourceFactory := c.compileTableSource(check.ParentScan)
- 		parents = append(parents, fklookup.Constraint{
- 			Index: i, Cols: check.ColIdxList,
- 			OfferedCols: input,
- 			ParentKeys:  check.ParentKeys, ChildKeys: check.ChildKeys,
--			PointLookup: !emptyParent && canProbeODKUParentKey(check),
-+			PointLookup: canProbeODKUParentKey(check),
- 			Visit: func(proc *process.Process, mp *mpool.MPool, account *mpool.AllocationAccount, key *vector.Vector, visit func(*batch.Batch) error) (err error) {
--				if emptyParent {
--					return nil
--				}
- 				var filter *plan.Expr
- 				if key != nil {
- 					filter, err = readutil.ConstructInExpr(proc.Ctx, check.ParentScan.TableDef.Cols[0].Name, key)
-```
-
-**File**: `pkg/sql/plan/bind_insert.go` (modified, +3/-3)
-```diff
-@@ -2379,7 +2379,7 @@ func (builder *QueryBuilder) appendModernChildFkMarkOks(
- 					return 0, nil, moerr.NewInternalErrorf(builder.GetContext(),
- 						"foreign-key parent column %s not found", referencedNames[i])
- 				}
--				if !foreignKeyTimeTypesCanMatch(declaredChildType, parentCol.Typ) {
-+				if !foreignKeyTypesCanMatch(declaredChildType, parentCol.Typ, fk.ForeignTbl == tableDef.TblId) {
- 					// No parent key can match. Keep row validation without
- 					// casting or locking a key that cannot reference a parent.
- 					continue lockFK
-@@ -2548,7 +2548,7 @@ func (builder *QueryBuilder) appendModernChildFkMarkOks(
- 			}
- 			parentPos := parentColId2Pos[fk.ForeignCols[k]]
- 			parentTyp := parentTableDef.Cols[parentPos].Typ
--			canMatch = canMatch && foreignKeyTimeTypesCanMatch(childDef.Typ, parentTyp)
-+			canMatch = canMatch && foreignKeyTypesCanMatch(childDef.Typ, parentTyp, fk.ForeignTbl == tableDef.TblId)
- 
- 			childExpr := &plan.Expr{Typ: childTyp, Expr: &plan.Expr_Col{Col: &plan.ColRef{RelPos: selectTag, ColPos: int32(childPos)}}}
- 			// Under statement IGNORE a NULL in this column never reaches the write:
-@@ -2762,7 +2762,7 @@ func (builder *QueryBuilder) bindODKUForeignKey(bindCtx *BindContext, child *pla
- 		col := parent.Cols[idx]
- 		projection.Cols = append(projection.Cols, col)
- 		childPos := check.ColIdxList[i]
--		if !foreignKeyTimeTypesCanMatch(child.Cols[childPos].Typ, col.Typ) {
-+		if !foreignKeyTypesCanMatch(child.Cols[childPos].Typ, col.Typ, fk.ForeignTbl == child.TblId) {
- 			check.ParentScan.FilterList = []*plan.Expr{MakeFalseExpr()}
- 		}
- 		equal, err := BindFuncExprImplByPlanExpr(builder.GetContext(), "=", []*plan.Expr{
-```
-
-**File**: `pkg/sql/plan/build_delete_fk.go` (modified, +2/-2)
-```diff
-@@ -1024,7 +1024,7 @@ func buildGeneratedFkSharedLockTarget(
- 			return nil, nil, nil, plan.Type{}, false, false, moerr.NewInternalErrorf(
- 				builder.GetContext(), "missing foreign-key column for %s", fk.Name)
- 		}
--		if !isSelfRef && !foreignKeyTimeTypesCanMatch(cCol.Typ, pCol.Typ) {
-+		if !foreignKeyTypesCanMatch(cCol.Typ, pCol.Typ, isSelfRef) {
- 			return nil, nil, nil, plan.Type{}, false, false, nil
- 		}
- 		referencedNames[i] = pCol.Name
-@@ -1465,7 +1465,7 @@ func appendRecomputedGeneratedParentFkCheck(
- 				lExpr := GetColExpr(cCol.Typ, leftRelPos, posByID[childColID])
- 				rExpr := GetColExpr(pCol.Typ, rightKeyRelPos, int32(i))
- 				lExpr.GetCol().Name, rExpr.GetCol().Name = cCol.Name, pCol.Name
--				if !isSelfRef && !foreignKeyTimeTypesCanMatch(cCol.Typ, pCol.Typ) {
-+				if !foreignKeyTypesCanMatch(cCol.Typ, pCol.Typ, isSelfRef) {
- 					joinConds[i] = MakeFalseExpr()
- 					continue
- 				}
-```
-
-**File**: `pkg/sql/plan/build_dml_util.go` (modified, +1/-1)
-```diff
-@@ -3516,7 +3516,7 @@ func appendJoinNodeForParentFkCheck(builder *QueryBuilder, bindCtx *BindContext,
- 
- 				parentColumnName := col.Name
- 				childColumnName := id2name[fk.Cols[fkIdx]]
--				if !foreignKeyTimeTypesCanMatch(typMap[childColumnName], col.Typ) {
-+				if !foreignKeyTypesCanMatch(typMap[childColumnName], col.Typ, fk.ForeignTbl == tableDef.TblId) {
- 					parentFilters = []*plan.Expr{MakeFalseExpr()}
- 				}
- 
-```
-
-**File**: `pkg/sql/plan/build_test.go` (modified, +39/-0)
-```diff
-@@ -8767,6 +8767,45 @@ func TestChildInsertLockKeyUsesParentDecimalType(t *testing.T) {
- 	t.Fatal("decimal parent shared lock not found")
- }
- 
-+func TestInsertDecimalSelfForeignKeyCatalogEncodings(t *testing.T) {
-+	for _, encoding := range []string{"zero_sentinel", "physical_table_id", "external_table_id"} {
-+		t.Run(encoding, func(t *testing.T) {
-+			mock := NewMockOptimizer(true, newPlanTestProcess(t))
-+			table := mock.ctxt.tables["replace_fk_c"]
-+			table.Cols[0].Typ = plan.Type{Id: int32(types.T_decimal64), Width: 10, Scale: 2}
-+			table.Cols[1].Typ = plan.Type{Id: int32(types.T_decimal64), Width: 10, Scale: 3}
-+			fk := DeepCopyFkey(table.Fkeys[0])
-+			switch encoding {
-+			case "zero_sentinel":
-+				fk.ForeignTbl = 0
-+			case "physical_table_id":
-+				fk.ForeignTbl = table.TblId
-+			case "external_table_id":
-+				mock.ctxt.tables["replace_fk_p"].Cols[0].Typ = table.Cols[0].Typ
-+			}
-+			table.Fkeys = []*plan.ForeignKeyDef{fk}
-+
-+			pl, err := runOneStmt(mock, t, "INSERT INTO replace_fk_c VALUES (2.00, 1.000)")
-+			require.NoError(t, err)
-+			query := pl.GetQuery()
-+			parentLookup := slices.ContainsFunc(query.Nodes, func(node *plan.Node) bool {
-+				return node.NodeType == plan.Node_JOIN && node.JoinType == plan.Node_MARK
-+			})
-+			assert.Equal(t, encoding == "physical_table_id", parentLookup, "row-level FK parent lookup")
-+			if encoding == "zero_sentinel" {
-+				require.NotEmpty(t, query.DetectSqls)
-+				require.Contains(t, query.DetectSqls[0], "except select distinct")
-+			} else {
-+				require.Empty(t, query.DetectSqls)
-+				builder := NewQueryBuilder(plan.Query_INSERT, mock.CurrentContext(), false, true)
-+				check, err := builder.bindODKUForeignKey(NewBindContext(builder, nil), table, fk, 0, nil, true)
++				dir := t.TempDir()
++				var output, hint string
++				err := db.QueryRowContext(ctx, "data branch diff "+src+" against "+dest+
++					" output file "+sqlquote.String(dir+"/")).Scan(&output, &hint)
 +				require.NoError(t, err)
-+				require.Equal(t, encoding == "external_table_id", slices.ContainsFunc(check.ParentScan.FilterList, IsFalseExpr))
++				require.Equal(t, dir, filepath.Dir(output))
++
++				script, err := os.ReadFile(output)
++				require.NoError(t, err)
++				require.Contains(t, string(script), "\n"+tc.verb+" ")
++				statements, err := parsers.SplitSqlByStatement(ctx, string(script))
++				require.NoError(t, err)
++
++				// BEGIN, the generated DML and COMMIT must use one session.
++				conn, err := db.Conn(ctx)
++				require.NoError(t, err)
++				defer conn.Close()
++				for _, statement := range statements {
++					_, err := conn.ExecContext(ctx, statement)
++					if err != nil {
++						_, _ = conn.ExecContext(ctx, "rollback")
++					}
++					require.NoError(t, err, statement)
++				}
++				require.Equal(t, want, readBranchFloatRows(t, ctx, db, dest))
++			})
++		}
++	})
++}
++
++func readBranchFloatRows(t *testing.T, ctx context.Context, db *sql.DB, table string) [][3]string {
++	t.Helper()
++	rows, err := db.QueryContext(ctx, "select hex(serial(f32)), hex(serial(f64)), note from "+table+" order by 1, 2, 3")
++	require.NoError(t, err)
++	defer rows.Close()
++
++	var result [][3]string
++	for rows.Next() {
++		var row [3]string
++		require.NoError(t, rows.Scan(&row[0], &row[1], &row[2]))
++		result = append(result, row)
++	}
++	require.NoError(t, rows.Err())
++	return result
++}
+```
+
+**File**: `pkg/frontend/data_branch_hashdiff_test.go` (modified, +42/-40)
+```diff
+@@ -18,7 +18,6 @@ import (
+ 	"bytes"
+ 	"context"
+ 	"fmt"
+-	"math"
+ 	"strings"
+ 	"sync"
+ 	"sync/atomic"
+@@ -2509,48 +2508,51 @@ func TestHandleDelsOnLCA_SQLPaths(t *testing.T) {
+ 		require.ErrorIs(t, err, wantErr)
+ 	})
+ 
+-	t.Run("float primary key join matches NaN explicitly", func(t *testing.T) {
+-		ctrl := gomock.NewController(t)
+-		defer ctrl.Finish()
+-
+-		tblStuff := newTestBranchTableStuff(ctrl)
+-		tblStuff.lcaRel = mock_frontend.NewMockRelation(ctrl)
+-		tblStuff.def.colTypes[0] = types.T_float64.ToType()
+-		targetDef := tblStuff.tarRel.GetTableDef(context.Background())
+-		targetDef.Cols[0].Typ = plan.Type{Id: int32(types.T_float64)}
+-		baseDef := tblStuff.baseRel.GetTableDef(context.Background())
+-		baseDef.Cols[0].Typ = plan.Type{Id: int32(types.T_float64)}
+-		lcaDef := newTestBranchTableDef("lca_tbl", "name")
+-		lcaDef.Cols[0].Typ = plan.Type{Id: int32(types.T_float64)}
+-		tblStuff.lcaRel.(*mock_frontend.MockRelation).EXPECT().GetTableDef(gomock.Any()).Return(lcaDef).AnyTimes()
+-		tblStuff.lcaRel.(*mock_frontend.MockRelation).EXPECT().GetTableID(gomock.Any()).Return(uint64(76)).AnyTimes()
+-		stubLCAHistoricalLookup(t, ctrl, ses, 76, lcaDef)
++	for _, group := range dataBranchFloatLiterals {
++		t.Run(group.sqlType+" primary key probe preserves bits", func(t *testing.T) {
++			ctrl := gomock.NewController(t)
++			tblStuff := newTestBranchTableStuff(ctrl)
++			lcaRel := mock_frontend.NewMockRelation(ctrl)
++			tblStuff.lcaRel = lcaRel
++			tblStuff.def.colTypes[0] = group.typ.ToType()
++			targetDef := tblStuff.tarRel.GetTableDef(context.Background())
++			targetDef.Cols[0].Typ = plan.Type{Id: int32(group.typ)}
++			baseDef := tblStuff.baseRel.GetTableDef(context.Background())
++			baseDef.Cols[0].Typ = plan.Type{Id: int32(group.typ)}
++			lcaDef := newTestBranchTableDef("lca_tbl", "name")
++			lcaDef.Cols[0].Typ = plan.Type{Id: int32(group.typ)}
++			lcaRel.EXPECT().GetTableDef(gomock.Any()).Return(lcaDef).AnyTimes()
++			lcaRel.EXPECT().GetTableID(gomock.Any()).Return(uint64(76)).AnyTimes()
++			stubLCAHistoricalLookup(t, ctrl, ses, 76, lcaDef)
+ 
+-		wantErr := moerr.NewInternalErrorNoCtx("stop after sql capture")
+-		bh := mock_frontend.NewMockBackgroundExec(ctrl)
+-		bh.EXPECT().Exec(gomock.Any(), gomock.Any()).
+-			DoAndReturn(func(_ context.Context, sql string) error {
+-				require.Contains(t, sql,
+-					"values row(0,bit_cast(unhex('010000000000f87f') as double)),row(1,cast(1.25 as double))")
+-				right := "cast(pks.`__mo_data_branch_pk_0` as DOUBLE)"
+-				require.Contains(t, sql, dataBranchSQLKeyEqual("lca.`id`", right, types.T_float64.ToType()))
+-				return wantErr
+-			}).
+-			Times(1)
++			tBat := batch.NewWithSize(1)
++			tBat.Vecs[0] = vector.NewVec(group.typ.ToType(), ses.proc.Mp())
++			defer tBat.Clean(ses.proc.Mp())
++			var wantRows []string
++			for i, value := range group.values {
++				require.NoError(t, vector.AppendAny(tBat.Vecs[0], value.value, false, ses.proc.Mp()))
++				wantRows = append(wantRows, fmt.Sprintf("row(%d,%s)", i, value.bitLiteral(group.sqlType)))
 +			}
++			tBat.SetRowCount(len(group.values))
+ 
+-		tBat := batch.NewWithSize(1)
+-		tBat.Vecs[0] = vector.NewVec(types.T_float64.ToType(), ses.proc.Mp())
+-		require.NoError(t, vector.AppendFixed(tBat.Vecs[0], math.NaN(), false, ses.proc.Mp()))
+-		require.NoError(t, vector.AppendFixed(tBat.Vecs[0], 1.25, false, ses.proc.Mp()))
+-		tBat.SetRowCount(2)
+-		defer tBat.Clean(ses.proc.Mp())
++			wantErr := moerr.NewInternalErrorNoCtx("stop after sql capture")
++			bh := mock_frontend.NewMockBackgroundExec(ctrl)
++			bh.EXPECT().Exec(gomock.Any(), gomock.Any()).
++				DoAndReturn(func(_ context.Context, sql string) error {
++					require.Contains(t, sql, "values "+strings.Join(wantRows, ","))
++					right := "cast(pks.`__mo_data_branch_pk_0` as " + strings.ToUpper(group.sqlType) + ")"
++					require.Contains(t, sql, "serial(lca.`id`) = serial("+right+")")
++					return wantErr
++				}).
++				Times(1)
+ 
+-		_, err := handleDelsOnLCA(
+-			context.Background(), ses, bh, tBat, tblStuff,
+-			types.BuildTS(10, 0).ToTimestamp(),
+-		)
+-		require.ErrorIs(t, err, wantErr)
+-	})
++			_, err := handleDelsOnLCA(
++				context.Background(), ses, bh, tBat, tblStuff,
++				types.BuildTS(10, 0).ToTimestamp(),
++			)
++			require.ErrorIs(t, err, wantErr)
 +		})
 +	}
-+}
-+
- func TestChildInsertChainsMultipleForeignKeyLocks(t *testing.T) {
- 	mock := NewMockOptimizer(true, newPlanTestProcess(t))
- 	child := mock.ctxt.tables["replace_fk_c"]
+ 
+ 	t.Run("temporal primary key probe preserves fractional precision", func(t *testing.T) {
+ 		ses.timeZone = time.UTC
 ```
 
-**File**: `pkg/sql/plan/build_util.go` (modified, +45/-20)
+**File**: `pkg/frontend/data_branch_helpers.go` (modified, +6/-13)
 ```diff
-@@ -3661,17 +3661,41 @@ func makeForeignKeyLockExpr(ctx context.Context, child *Expr, parent plan.Type,
- 	return expr, false, err
+@@ -535,10 +535,10 @@ func formatValIntoString(ses *Session, val any, t types.Type, buf *bytes.Buffer)
+ 	return formatValIntoStringWithFloatCast(ses, val, t, buf, false)
  }
  
--// InnoDB matches TIME foreign keys using the packed index value, which has
--// zero, one, two or three fractional bytes for precisions 0, 1–2, 3–4 and 5–6.
--// Different lengths cannot match. Within a length, the encoding represents
--// the same value on both sides and the ordinary TIME comparison suffices.
--func foreignKeyTimeTypesCanMatch(child, parent plan.Type) bool {
--	return child.Id != int32(types.T_time) || parent.Id != int32(types.T_time) ||
--		(child.Scale+1)/2 == (parent.Scale+1)/2
-+// InnoDB compares packed index values in foreign key lookups. TIME and
-+// cross-table DECIMAL keys with different packed lengths cannot match.
-+func foreignKeyTypesCanMatch(child, parent plan.Type, selfReference bool) bool {
-+	if child.Id != parent.Id {
-+		return true
-+	}
-+	if selfReference {
-+		return true
-+	}
-+	oid := types.T(child.Id)
-+	if oid == types.T_time {
-+		// Precisions 0, 1–2, 3–4 and 5–6 use 0, 1, 2 and 3 fractional bytes.
-+		return (child.Scale+1)/2 == (parent.Scale+1)/2
-+	}
-+	// Legacy self FKs can reach row-level validation with the physical table ID.
-+	// Keep the existing numeric DECIMAL comparison for those checks.
-+	if !oid.IsDecimal() || child.Width == parent.Width && child.Scale == parent.Scale {
-+		return true
-+	}
-+	childBytes, parentBytes := mysqlDecimalPackedBytes(child), mysqlDecimalPackedBytes(parent)
-+	return childBytes == 0 || parentBytes == 0 || childBytes == parentBytes
-+}
-+
-+// mysqlDecimalPackedBytes returns zero for declarations outside MySQL's range.
-+// The integer and fractional parts are each packed in nine-digit groups.
-+func mysqlDecimalPackedBytes(typ plan.Type) int32 {
-+	if typ.Width < 1 || typ.Width > 65 || typ.Scale < 0 || typ.Scale > 30 || typ.Scale > typ.Width {
-+		return 0
-+	}
-+	integerDigits := typ.Width - typ.Scale
-+	return 4*(integerDigits/9+typ.Scale/9) + (integerDigits%9+1)/2 + (typ.Scale%9+1)/2
- }
- 
--// A cross-table FK with different packed TIME widths cannot identify any
--// child rows for a parent action. Self references retain their existing rules.
-+// An external FK whose packed lengths differ cannot identify any child rows
-+// for a parent action. Self references retain their existing rules.
- func foreignKeyReferencesMatchableParent(fk *plan.ForeignKeyDef, child, parent *plan.TableDef) bool {
- 	if child.TblId == parent.TblId {
- 		return fk.ForeignTbl == 0 || fk.ForeignTbl == parent.TblId
-@@ -3680,16 +3704,17 @@ func foreignKeyReferencesMatchableParent(fk *plan.ForeignKeyDef, child, parent *
- 		return false
+-// formatValIntoStringWithFloatCast can force finite FLOAT/DOUBLE values to
+-// carry an explicit SQL type. This is needed by VALUES probes: without a cast
+-// on every row, VALUES type inference can convert a NaN cell to its integer bit
+-// pattern before the caller casts the resulting column back to FLOAT/DOUBLE.
++// formatValIntoStringWithFloatCast can render all FLOAT/DOUBLE values as typed
++// bit literals. Exact predicates and VALUES probes need the original type and
++// bits before SQL type inference. Special values and ±MaxFloat32 always use bit
++// literals because their decimal spellings cannot be safely cast back.
+ func formatValIntoStringWithFloatCast(
+ 	ses *Session,
+ 	val any,
+@@ -569,7 +569,8 @@ func formatValIntoStringWithFloatCast(
  	}
- 	for i, id := range fk.Cols {
--		for _, col := range child.Cols {
--			if col.ColId != id || col.Typ.Id != int32(types.T_time) {
--				continue
--			}
--			for _, refCol := range parent.Cols {
--				if refCol.ColId == fk.ForeignCols[i] && !foreignKeyTimeTypesCanMatch(col.Typ, refCol.Typ) {
--					return false
--				}
--			}
--			break
-+		col := FindColumnByColId(child.Cols, id)
-+		if col == nil {
-+			continue
-+		}
-+		oid := types.T(col.Typ.Id)
-+		if oid != types.T_time && !oid.IsDecimal() {
-+			continue
-+		}
-+		refCol := FindColumnByColId(parent.Cols, fk.ForeignCols[i])
-+		if refCol != nil && !foreignKeyTypesCanMatch(col.Typ, refCol.Typ, false) {
-+			return false
+ 
+ 	writeFloat := func(v float64, bits uint64, bitSize int, sqlType string) {
+-		if math.IsNaN(v) || math.IsInf(v, 0) || (v == 0 && math.Signbit(v)) {
++		if castFiniteFloat || math.IsNaN(v) || math.IsInf(v, 0) || (v == 0 && math.Signbit(v)) ||
++			(bitSize == 32 && math.Abs(v) == math.MaxFloat32) {
+ 			var raw [8]byte
+ 			if bitSize == 32 {
+ 				binary.LittleEndian.PutUint32(raw[:4], uint32(bits))
+@@ -584,15 +585,7 @@ func formatValIntoStringWithFloatCast(
+ 			buf.WriteByte(')')
+ 			return
  		}
+-		if castFiniteFloat {
+-			buf.WriteString("cast(")
+-		}
+ 		buf.Write(strconv.AppendFloat(scratch[:0], v, 'g', -1, bitSize))
+-		if castFiniteFloat {
+-			buf.WriteString(" as ")
+-			buf.WriteString(sqlType)
+-			buf.WriteByte(')')
+-		}
  	}
- 	return true
-@@ -3743,7 +3768,7 @@ func genSqlForCheckFKConstraints(ctx context.Context,
- 		for i, childID := range fkey.Cols {
- 			child := FindColumnByColId(colsOfChild, childID)
- 			parent := FindColumnByColId(colsOfParent, fkey.ForeignCols[i])
--			if !foreignKeyTimeTypesCanMatch(child.Typ, parent.Typ) {
-+			if !foreignKeyTypesCanMatch(child.Typ, parent.Typ, false) {
- 				// A composite foreign key with any NULL is exempt under MATCH SIMPLE.
- 				return fmt.Sprintf("select count(*) = 0 from %s %s", childTableClause, where), nil
- 			}
+ 
+ 	writeBool := func(v bool) {
 ```
 
-**File**: `pkg/sql/plan/build_util_test.go` (modified, +61/-0)
+**File**: `pkg/frontend/data_branch_output.go` (modified, +2/-2)
 ```diff
-@@ -2115,3 +2115,64 @@ func TestExternalRoutineTypeRejectsUnrepresentableDecimalAttributes(t *testing.T
- 		})
- 	}
+@@ -1929,7 +1929,7 @@ func writeDeleteRowSQLFull(
+ 			buf.WriteString(" is null")
+ 		} else {
+ 			literal.Reset()
+-			if err := formatValIntoString(ses, row[idx], tblStuff.def.colTypes[idx], &literal); err != nil {
++			if err := formatValIntoStringWithFloatCast(ses, row[idx], tblStuff.def.colTypes[idx], &literal, true); err != nil {
+ 				return err
+ 			}
+ 			buf.WriteString(dataBranchSQLKeyEqual(
+@@ -2374,7 +2374,7 @@ func writeExactDataBranchKeyPredicate(
+ 			buf.WriteString(" and ")
+ 		}
+ 		literal.Reset()
+-		if err := formatValIntoString(ses, row[idx], tblStuff.def.colTypes[idx], &literal); err != nil {
++		if err := formatValIntoStringWithFloatCast(ses, row[idx], tblStuff.def.colTypes[idx], &literal, true); err != nil {
+ 			return err
+ 		}
+ 		buf.WriteString(dataBranchSQLKeyEqual(
+```
+
+**File**: `pkg/frontend/data_branch_output_test.go` (modified, +36/-0)
+```diff
+@@ -1936,6 +1936,42 @@ func TestDataBranchOutputWriteDeleteRowSQLFull(t *testing.T) {
+ 	)
  }
+ 
++func TestDataBranchOutputFloatPredicates(t *testing.T) {
++	ctrl := gomock.NewController(t)
++	baseRel := mock_frontend.NewMockRelation(ctrl)
++	baseRel.EXPECT().GetTableDef(gomock.Any()).Return(&plan.TableDef{
++		DbName: "db1",
++		Name:   "t1",
++	}).AnyTimes()
 +
-+func TestMySQLDecimalPackedBytes(t *testing.T) {
-+	tests := []struct {
-+		name         string
-+		width, scale int32
-+		bytes        int32
-+	}{
-+		{"eight_integer_digits", 8, 0, 4},
-+		{"nine_integer_digits", 9, 0, 4},
-+		{"ten_integer_digits", 10, 0, 5},
-+		{"eight_fractional_digits", 8, 8, 4},
-+		{"nine_fractional_digits", 9, 9, 4},
-+		{"ten_fractional_digits", 10, 10, 5},
-+		{"separate_integer_and_fractional_groups", 18, 8, 9},
-+		{"maximum_precision", 65, 0, 29},
-+		{"maximum_precision_and_scale", 65, 30, 30},
-+		{"precision_above_limit", 66, 0, 0},
-+		{"scale_above_limit", 65, 31, 0},
-+		{"scale_above_precision", 8, 9, 0},
-+		{"zero_precision", 0, 0, 0},
-+		{"negative_scale", 9, -1, 0},
-+	}
-+	for _, tt := range tests {
-+		t.Run(tt.name, func(t *testing.T) {
-+			typ := plan.Type{Id: int32(types.T_decimal256), Width: tt.width, Scale: tt.scale}
-+			require.Equal(t, tt.bytes, mysqlDecimalPackedBytes(typ))
-+		})
++	for _, group := range dataBranchFloatLiterals {
++		tblStuff := tableStuff{baseRel: baseRel}
++		tblStuff.def.baseColNames = []string{"k", "note"}
++		tblStuff.def.colTypes = []types.Type{group.typ.ToType(), types.T_varchar.ToType()}
++		tblStuff.def.visibleIdxes = []int{0, 1}
++		tblStuff.def.pkColIdxes = []int{0}
++		tblStuff.def.writableIdxes = []int{0, 1}
++		for _, value := range group.values {
++			t.Run(group.sqlType+"/"+value.name, func(t *testing.T) {
++				ctx := context.Background()
++				row := []any{value.value, "updated"}
++				wantPredicate := "serial(`k`) = serial(" + value.bitLiteral(group.sqlType) + ")"
++
++				var buf bytes.Buffer
++				statements, err := dataBranchDirectUpdateSQL(ctx, nil, tblStuff, row, &buf, false)
++				require.NoError(t, err)
++				require.Equal(t, []string{
++					"update `db1`.`t1` set `note` = 'updated' where " + wantPredicate + " limit 1",
++				}, statements)
++
++				buf.Reset()
++				require.NoError(t, writeDeleteRowSQLFull(ctx, nil, tblStuff, row, &buf))
++				require.Equal(t, "delete from `db1`.`t1` where "+wantPredicate+" and `note` = 'updated' limit 1;\n", buf.String())
++			})
++		}
 +	}
 +}
 +
-+func TestForeignKeyDecimalTypesCanMatch(t *testing.T) {
-+	decimal := func(width, scale int32) plan.Type {
-+		return plan.Type{Id: int32(types.T_decimal256), Width: width, Scale: scale}
-+	}
-+	tests := []struct {
-+		name          string
-+		child, parent plan.Type
-+		canMatch      bool
-+	}{
-+		{"same_declaration", decimal(65, 30), decimal(65, 30), true},
-+		{"same_length", decimal(62, 0), decimal(63, 0), true},
-+		{"different_length", decimal(65, 0), decimal(65, 30), false},
-+		{"different_precision", decimal(63, 30), decimal(65, 30), false},
-+		{"precision_fallback", decimal(66, 0), decimal(65, 30), true},
-+		{"scale_fallback", decimal(65, 31), decimal(65, 30), true},
-+	}
-+	for _, tt := range tests {
-+		t.Run(tt.name, func(t *testing.T) {
-+			require.Equal(t, tt.canMatch, foreignKeyTypesCanMatch(tt.child, tt.parent, false))
-+			require.Equal(t, tt.canMatch, foreignKeyTypesCanMatch(tt.parent, tt.child, false))
-+		})
-+	}
+ func TestDataBranchOutputExecSQLStatementsWithWriteFile(t *testing.T) {
+ 	var out bytes.Buffer
+ 	writeFile := func(b []byte) error {
+```
+
+**File**: `pkg/frontend/data_branch_test.go` (modified, +56/-50)
+```diff
+@@ -411,60 +411,66 @@ func TestFormatValIntoString_Nil(t *testing.T) {
+ 	require.Equal(t, "NULL", buf.String())
+ }
+ 
+-func TestFormatValIntoString_FloatLiterals(t *testing.T) {
+-	tests := []struct {
+-		name string
+-		val  any
+-		typ  types.Type
+-		want string
+-	}{
+-		{"float32 finite", float32(1.25), types.T_float32.ToType(), "1.25"},
+-		{"float32 negative zero", math.Float32frombits(0x80000000), types.T_float32.ToType(), "bit_cast(unhex('00000080') as float)"},
+-		{"float32 NaN payload 0", math.Float32frombits(0x7fc00000), types.T_float32.ToType(), "bit_cast(unhex('0000c07f') as float)"},
+-		{"float32 NaN payload 1", math.Float32frombits(0x7fc00001), types.T_float32.ToType(), "bit_cast(unhex('0100c07f') as float)"},
+-		{"float32 positive infinity", float32(math.Inf(1)), types.T_float32.ToType(), "bit_cast(unhex('0000807f') as float)"},
+-		{"float32 negative infinity", float32(math.Inf(-1)), types.T_float32.ToType(), "bit_cast(unhex('000080ff') as float)"},
+-		{"float64 finite", 1.25, types.T_float64.ToType(), "1.25"},
+-		{"float64 negative zero", math.Float64frombits(0x8000000000000000), types.T_float64.ToType(), "bit_cast(unhex('0000000000000080') as double)"},
+-		{"float64 NaN payload 0", math.Float64frombits(0x7ff8000000000000), types.T_float64.ToType(), "bit_cast(unhex('000000000000f87f') as double)"},
+-		{"float64 NaN payload 1", math.Float64frombits(0x7ff8000000000001), types.T_float64.ToType(), "bit_cast(unhex('010000000000f87f') as double)"},
+-		{"float64 positive infinity", math.Inf(1), types.T_float64.ToType(), "bit_cast(unhex('000000000000f07f') as double)"},
+-		{"float64 negative infinity", math.Inf(-1), types.T_float64.ToType(), "bit_cast(unhex('000000000000f0ff') as double)"},
+-	}
+-
+-	for _, tt := range tests {
+-		t.Run(tt.name, func(t *testing.T) {
+-			var buf bytes.Buffer
+-			require.NoError(t, formatValIntoString(&Session{}, tt.val, tt.typ, &buf))
+-			require.Equal(t, tt.want, buf.String())
+-		})
+-	}
++type dataBranchFloatLiteral struct {
++	name    string
++	value   any
++	rawHex  string
++	decimal string // Empty when even the untyped path must write a bit literal.
 +}
 +
-+func TestForeignKeySelfReferenceCanMatchDifferentPackedWidths(t *testing.T) {
-+	child := plan.Type{Id: int32(types.T_time), Scale: 3}
-+	parent := plan.Type{Id: int32(types.T_time), Scale: 0}
-+
-+	require.True(t, foreignKeyTypesCanMatch(child, parent, true))
-+	require.False(t, foreignKeyTypesCanMatch(child, parent, false))
++var dataBranchFloatLiterals = []struct {
++	sqlType string
++	typ     types.T
++	values  []dataBranchFloatLiteral
++}{
++	{"float", types.T_float32, []dataBranchFloatLiteral{
++		{"finite", float32(1.25), "0000a03f", "1.25"},
++		{"positive max", float32(math.MaxFloat32), "ffff7f7f", ""},
++		{"negative max", -float32(math.MaxFloat32), "ffff7fff", ""},
++		{"smallest subnormal", float32(math.SmallestNonzeroFloat32), "01000000", "1e-45"},
++		{"positive zero", float32(0), "00000000", "0"},
++		{"negative zero", math.Float32frombits(0x80000000), "00000080", ""},
++		{"NaN payload 0", math.Float32frombits(0x7fc00000), "0000c07f", ""},
++		{"NaN payload 1", math.Float32frombits(0x7fc00001), "0100c07f", ""},
++		{"signaling NaN", math.Float32frombits(0x7f800001), "0100807f", ""},
++		{"positive infinity", float32(math.Inf(1)), "0000807f", ""},
++		{"negative infinity", float32(math.Inf(-1)), "000080ff", ""},
++	}},
++	{"double", types.T_float64, []dataBranchFloatLiteral{
++		{"finite", 1.25, "000000000000f43f", "1.25"},
++		{"max", math.MaxFloat64, "ffffffffffffef7f", "1.7976931348623157e+308"},
++		{"smallest subnormal", math.SmallestNonzeroFloat64, "0100000000000000", "5e-324"},
++		{"positive zero", float64(0), "0000000000000000", "0"},
++		{"negative zero", math.Float64frombits(0x8000000000000000), "0000000000000080", ""},
++		{"NaN payload 0", math.Float64frombits(0x7ff8000000000000), "000000000000f87f", ""},
++		{"NaN payload 1", math.Float64frombits(0x7ff8000000000001), "010000000000f87f", ""},
++		{"positive infinity", math.Inf(1), "000000000000f07f", ""},
++		{"negative infinity", math.Inf(-1), "000000000000f0ff", ""},
++	}},
 +}
++
++func (v dataBranchFloatLiteral) bitLiteral(sqlType string) string {
++	return "bit_cast(unhex('" + v.rawHex + "') as " + sqlType + ")"
+ }
+ 
+ func TestFormatValIntoStringWithFloatCast(t *testing.T) {
+-	tests := []struct {
+-		name string
+-		val  any
+-		typ  types.Type
+-		want string
+-	}{
+-		{"float32 finite", float32(1.25), types.T_float32.ToType(), "cast(1.25 as float)"},
+-		{"float32 NaN", math.Float32frombits(0x7fc00001), types.T_float32.ToType(), "bit_cast(unhex('0100c07f') as float)"},
+-		{"float32 negative zero", math.Float32frombits(0x80000000), types.T_float32.ToType(), "bit_cast(unhex('00000080') as float)"},
+-		{"float64 finite", 1.25, types.T_float64.ToType(), "cast(1.25 as double)"},
+-		{"float64 infinity", math.Inf(1), types.T_float64.ToType(), "bit_cast(unhex('000000000000f07f') as double)"},
+-		{"float64 negative zero", math.Float64frombits(0x8000000000000000), types.T_float64.ToType(), "bit_cast(unhex('0000000000000080') as double)"},
+-		{"non-float unchanged", int64(7), types.T_int64.ToType(), "7"},
+-	}
++	for _, group := range dataBranchFloatLiterals {
++		for _, value := range group.values {
++			t.Run(group.sqlType+"/"+value.name, func(t *testing.T) {
++				var buf bytes.Buffer
++				bitLiteral := value.bitLit
+```
+
+**File**: `test/distributed/cases/git4data/branch/edge/branch_float_key_apply.result` (added, +167/-0)
+```diff
+@@ -0,0 +1,167 @@
++drop snapshot if exists branch_float_keys_lo;
++drop snapshot if exists branch_float_keys_hi;
++drop database if exists br_float_key_apply;
++create database br_float_key_apply;
++use br_float_key_apply;
++create table f32_base(k float primary key, note varchar(32));
++insert into f32_base values (1.25, 'base_conflict'), (2.5, 'base_independent');
++data branch create table f32_src from f32_base;
++data branch create table f32_pick_literal from f32_base;
++data branch create table f32_pick_mixed from f32_base;
++data branch create table f32_pick_snapshot from f32_base;
++data branch create table f32_merge from f32_base;
++update f32_pick_literal set note = 'destination' where k = 1.25;
++update f32_pick_mixed set note = 'destination' where k = 1.25;
++update f32_pick_snapshot set note = 'destination' where k = 1.25;
++update f32_merge set note = 'destination' where k = 1.25;
++create table f64_base(k double primary key, note varchar(32));
++insert into f64_base values (1, 'base_conflict'), (2.5, 'base_independent');
++data branch create table f64_src from f64_base;
++data branch create table f64_pick_literal from f64_base;
++data branch create table f64_pick_mixed from f64_base;
++data branch create table f64_pick_snapshot from f64_base;
++data branch create table f64_merge from f64_base;
++update f64_pick_literal set note = 'destination' where k = 1;
++update f64_pick_mixed set note = 'destination' where k = 1;
++update f64_pick_snapshot set note = 'destination' where k = 1;
++update f64_merge set note = 'destination' where k = 1;
++create snapshot branch_float_keys_lo for account sys;
++update f32_src set note = 'source_conflict' where k = 1.25;
++update f32_src set note = 'source_independent' where k = 2.5;
++insert into f32_src values (3.75, 'source_insert');
++update f64_src set note = 'source_conflict' where k = 1;
++update f64_src set note = 'source_independent' where k = 2.5;
++insert into f64_src values (3.75, 'source_insert');
++create snapshot branch_float_keys_hi for account sys;
++data branch pick f32_src into f32_pick_literal keys(1.25) when conflict accept;
++select k, note, hex(serial(k)) from f32_pick_literal order by k;
++➤ k[7,23,31]  ¦  note[12,32,0]  ¦  hex(serial(k))[-1,16383,0]  𝄀
++1.25  ¦  source_conflict  ¦  20BFA00000  𝄀
++2.5  ¦  base_independent  ¦  20C0200000
++data branch pick f32_src into f32_pick_mixed keys(select k from f32_src where note in ('source_conflict', 'source_insert')) when conflict fail;
++conflict: f32_src INSERT and f32_pick_mixed INSERT on pk(1.25) with different values
++select k, note, hex(serial(k)) from f32_pick_mixed order by k;
++➤ k[7,23,31]  ¦  note[12,32,0]  ¦  hex(serial(k))[-1,16383,0]  𝄀
++1.25  ¦  destination  ¦  20BFA00000  𝄀
++2.5  ¦  base_independent  ¦  20C0200000
++data branch pick f32_src into f32_pick_mixed keys(select k from f32_src where note in ('source_conflict', 'source_insert')) when conflict skip;
++select k, note, hex(serial(k)) from f32_pick_mixed order by k;
++➤ k[7,23,31]  ¦  note[12,32,0]  ¦  hex(serial(k))[-1,16383,0]  𝄀
++1.25  ¦  destination  ¦  20BFA00000  𝄀
++2.5  ¦  base_independent  ¦  20C0200000  𝄀
++3.75  ¦  source_insert  ¦  20C0700000
++update f32_pick_literal set note = 'destination_again' where k = 1.25;
++data branch pick f32_src into f32_pick_literal keys(select k from f32_src where note in ('source_conflict', 'source_insert')) when conflict accept;
++select k, note, hex(serial(k)) from f32_pick_literal order by k;
++➤ k[7,23,31]  ¦  note[12,32,0]  ¦  hex(serial(k))[-1,16383,0]  𝄀
++1.25  ¦  source_conflict  ¦  20BFA00000  𝄀
++2.5  ¦  base_independent  ¦  20C0200000  𝄀
++3.75  ¦  source_insert  ¦  20C0700000
++data branch merge f32_src into f32_merge when conflict fail;
++conflict: f32_src UPDATE and f32_merge UPDATE on pk(1.25)
++select k, note, hex(serial(k)) from f32_merge order by k;
++➤ k[7,23,31]  ¦  note[12,32,0]  ¦  hex(serial(k))[-1,16383,0]  𝄀
++1.25  ¦  destination  ¦  20BFA00000  𝄀
++2.5  ¦  base_independent  ¦  20C0200000
++data branch merge f32_src into f32_merge when conflict skip;
++select k, note, hex(serial(k)) from f32_merge order by k;
++➤ k[7,23,31]  ¦  note[12,32,0]  ¦  hex(serial(k))[-1,16383,0]  𝄀
++1.25  ¦  destination  ¦  20BFA00000  𝄀
++2.5  ¦  source_independent  ¦  20C0200000  𝄀
++3.75  ¦  source_insert  ¦  20C0700000
++data branch merge f32_src into f32_merge when conflict accept;
++select k, note, hex(serial(k)) from f32_merge order by k;
++➤ k[7,23,31]  ¦  note[12,32,0]  ¦  hex(serial(k))[-1,16383,0]  𝄀
++1.25  ¦  source_conflict  ¦  20BFA00000  𝄀
++2.5  ¦  source_independent  ¦  20C0200000  𝄀
++3.75  ¦  source_insert  ¦  20C0700000
++update f32_src set note = 'after_snapshot' where k = 1.25;
++data branch pick f32_src into f32_pick_snapshot between snapshot branch_float_keys_lo and branch_float_keys_hi when conflict accept;
++select k, note, hex(serial(k)) from f32_pick_snapshot order by k;
++➤ k[7,23,31]  ¦  note[12,32,0]  ¦  hex(serial(k))[-1,16383,0]  𝄀
++1.25  ¦  source_conflict  ¦  20BFA00000  𝄀
++2.5  ¦  source_indepe
+```
+
+**File**: `test/distributed/cases/git4data/branch/edge/branch_float_key_apply.sql` (added, +124/-0)
+```diff
+@@ -0,0 +1,124 @@
++-- Issue #35428: finite FLOAT and DOUBLE keys must match during branch apply.
++drop snapshot if exists branch_float_keys_lo;
++drop snapshot if exists branch_float_keys_hi;
++drop database if exists br_float_key_apply;
++create database br_float_key_apply;
++use br_float_key_apply;
++
++create table f32_base(k float primary key, note varchar(32));
++insert into f32_base values (1.25, 'base_conflict'), (2.5, 'base_independent');
++data branch create table f32_src from f32_base;
++data branch create table f32_pick_literal from f32_base;
++data branch create table f32_pick_mixed from f32_base;
++data branch create table f32_pick_snapshot from f32_base;
++data branch create table f32_merge from f32_base;
++update f32_pick_literal set note = 'destination' where k = 1.25;
++update f32_pick_mixed set note = 'destination' where k = 1.25;
++update f32_pick_snapshot set note = 'destination' where k = 1.25;
++update f32_merge set note = 'destination' where k = 1.25;
++
++create table f64_base(k double primary key, note varchar(32));
++insert into f64_base values (1, 'base_conflict'), (2.5, 'base_independent');
++data branch create table f64_src from f64_base;
++data branch create table f64_pick_literal from f64_base;
++data branch create table f64_pick_mixed from f64_base;
++data branch create table f64_pick_snapshot from f64_base;
++data branch create table f64_merge from f64_base;
++update f64_pick_literal set note = 'destination' where k = 1;
++update f64_pick_mixed set note = 'destination' where k = 1;
++update f64_pick_snapshot set note = 'destination' where k = 1;
++update f64_merge set note = 'destination' where k = 1;
++
++create snapshot branch_float_keys_lo for account sys;
++update f32_src set note = 'source_conflict' where k = 1.25;
++update f32_src set note = 'source_independent' where k = 2.5;
++insert into f32_src values (3.75, 'source_insert');
++update f64_src set note = 'source_conflict' where k = 1;
++update f64_src set note = 'source_independent' where k = 2.5;
++insert into f64_src values (3.75, 'source_insert');
++create snapshot branch_float_keys_hi for account sys;
++
++-- FLOAT: literal PICK selects only the conflict.
++data branch pick f32_src into f32_pick_literal keys(1.25) when conflict accept;
++select k, note, hex(serial(k)) from f32_pick_literal order by k;
++
++-- FAIL must apply neither row. SKIP must apply the insert only.
++data branch pick f32_src into f32_pick_mixed keys(select k from f32_src where note in ('source_conflict', 'source_insert')) when conflict fail;
++select k, note, hex(serial(k)) from f32_pick_mixed order by k;
++data branch pick f32_src into f32_pick_mixed keys(select k from f32_src where note in ('source_conflict', 'source_insert')) when conflict skip;
++select k, note, hex(serial(k)) from f32_pick_mixed order by k;
++
++-- Accept a conflict and an insert in the same subquery-selected batch.
++update f32_pick_literal set note = 'destination_again' where k = 1.25;
++data branch pick f32_src into f32_pick_literal keys(select k from f32_src where note in ('source_conflict', 'source_insert')) when conflict accept;
++select k, note, hex(serial(k)) from f32_pick_literal order by k;
++
++-- MERGE also has an update that only the source made.
++data branch merge f32_src into f32_merge when conflict fail;
++select k, note, hex(serial(k)) from f32_merge order by k;
++data branch merge f32_src into f32_merge when conflict skip;
++select k, note, hex(serial(k)) from f32_merge order by k;
++data branch merge f32_src into f32_merge when conflict accept;
++select k, note, hex(serial(k)) from f32_merge order by k;
++
++-- The snapshot upper bound takes precedence over a later source update.
++update f32_src set note = 'after_snapshot' where k = 1.25;
++data branch pick f32_src into f32_pick_snapshot between snapshot branch_float_keys_lo and branch_float_keys_hi when conflict accept;
++select k, note, hex(serial(k)) from f32_pick_snapshot order by k;
++
++-- DOUBLE: literal PICK selects only the conflict.
++data branch pick f64_src into f64_pick_literal keys(1) when conflict accept;
++select k, note, hex(serial(k)) from f64_pick_literal order by k;
++
++-- FAIL must apply neither row. SKIP must apply the insert only.
++data branch pick f64_src into f64_pick_mixed keys(select k from f64_src where note in ('source_conflict', 'source_insert')) when conflict fail;
++select k, note, hex(serial(k)) from f64_pick_mixed order by k;
++data branch pick f64_src into f64_pick_mixed keys(select k from f64_src where note in ('source_conflict', 'source_insert')) when conflict skip;
++select k, note, hex(serial(k)) from f64_pick_mixed order by k;
++
++-- Accept a conflict and an insert in the same subquery-selected batch.
++update f64_pick_literal set note = 'destination_again' where k = 1;
++data branch pick f64_src into f64_pick_literal keys(select k from f64_src where note in ('source_conflict', 'source_insert')) when conflict accept;
++select k, note, hex(serial(k)) from f64_pick_literal order by k;
++
++-- MERGE also has an update that only the source 
 ```
 
 ---
 
-### Incident Patch 3: `e038b8dd` (2026-12-23)
-**Commit Message**: fix(plan): resolve mixed JSON results in IFNULL, IF and CASE (#35864)
+### Incident Patch 2: `e360c0a9` (2026-12-25)
+**Commit Message**: fix(sql): evaluate NEXTVAL once in LIMIT expressions (#35829)
 
 ## What type of PR is this?
 
@@ -3540,243 +3112,1242 @@ NULL foreign-key component f
 
 ## Which issue(s) this PR fixes:
 
-issue #31544
+Fixes #35477
 
 ## What this PR does / why we need it:
 
-In MySQL mode, `IFNULL(JSON_EXTRACT(doc, '$.a'), 'x')` failed during type resolution even when the path existed. The binder lowers `IFNULL` to `CASE`, so the planner must resolve the JSON value and the fallback before it can select a branch.
+`LIMIT NEXTVAL('s')` failed because the binder converted the sequence
+name to an unsigned integer. Convert only the result of the pagination
+clause so nested functions keep their argument types.
 
-Share the existing `COALESCE` result-type rules with `IF` and `CASE`. JSON mixed with character or numeric values uses unbounded `TEXT`. JSON with only JSON or untyped NULL peers stays JSON. Binary peers still produce an error. Condition evaluation and native-mode rules are unchanged.
+Copying a volatile limit into a LEFT JOIN input or an index candidate
+can advance the sequence twice. Keep the limit on the final result and
+evaluate it once after merging parallel streams. Ordered queries with a
+volatile limit use a full sort followed by a single limit. Constant and
+parameter limits retain their fast paths.
 
-QA required: yes
-
-Please verify the user-visible SQL results in MySQL mode after merge. A JSON null should render as `null`, a present number as `7`, and a missing path should select `x`. The reported JSON-null condition already returned `n` on the target base and remains covered as a control.
+For recursive CTEs, the emission bound and result consumer now share the
+value or error of each volatile pagination expression for one execution.
+LIMIT and OFFSET have distinct identities. The feedback path and
+overflow guard stay intact. A later execution starts fresh, and cleanup
+removes released executors.
 
 ### Validation
 
-- On base `1ecfdd9d822e`, all three reported `IFN
+- The review query with LIMIT 2 and a sequence-
 
-**File**: `pkg/sql/plan/function/func_binary.go` (modified, +17/-10)
+**File**: `pkg/sql/colexec/evalExpression.go` (modified, +31/-8)
 ```diff
-@@ -1303,9 +1303,10 @@ func coalesceBinaryStringReturnType(resultOID types.T, parameters []types.Type)
- 	return resultOID.ToType()
+@@ -125,6 +125,10 @@ type memoExpressionState struct {
+ 	cached      *vector.Vector
+ 	textRows    textRows
+ 	hasTextRows bool
++	// Pagination owners also share an evaluation error for the current execution.
++	// Ordinary memo roots retain their existing error behavior.
++	evaluationError error
++	cacheErrors     bool
+ 	// narrow caches the executor's EvalNarrow result once narrowDone.
+ 	narrow     []int64
+ 	narrowDone bool
+@@ -135,6 +139,7 @@ type memoExpressionState struct {
+ // clear forgets the cached results, before the owner's next evaluation.
+ func (s *memoExpressionState) clear() {
+ 	s.cached = nil
++	s.evaluationError = nil
+ 	s.textRows = textRows{}
+ 	s.narrow = nil
+ 	s.narrowDone = false
+@@ -152,6 +157,9 @@ func (expr *memoExpressionExecutor) Eval(
+ 	if state.cached != nil {
+ 		return state.cached, nil
+ 	}
++	if state.cacheErrors && state.evaluationError != nil {
++		return nil, state.evaluationError
++	}
+ 	if state.narrowOK {
+ 		// Another reader took the result as int64; reuse that evaluation.
+ 		if w, ok := state.executor.(narrowDecimalWidener); ok {
+@@ -168,6 +176,8 @@ func (expr *memoExpressionExecutor) Eval(
+ 		if state.hasTextRows {
+ 			state.textRows, _ = executorTextRows(state.executor)
+ 		}
++	} else if state.cacheErrors {
++		state.evaluationError = err
+ 	}
+ 	return result, err
+ }
+@@ -216,6 +226,9 @@ type memoRootExpressionExecutor struct {
+ 	states   []*memoExpressionState
+ 	// values are the root's shared value-pick evaluations.
+ 	values []*valueCallState
++	// Scalar pagination roots share memo state across operator owners. Their
++	// cache is reset by ResetForNextQuery, not by the second owner's Eval.
++	preserveMemoAcrossEval bool
  }
  
--// coalesceJSONResult must run before the generic string-numeric rule. It scans
--// every branch so a numeric argument cannot hide a bounded or binary JSON cast.
--func coalesceJSONResult(overloads []overload, inputs []types.Type) (checkResult, bool) {
-+// conditionalJSONType checks all value branches before the generic string/numeric
-+// rule can select a bounded VARCHAR or hide a binary peer. JSON with only JSON
-+// or untyped NULL peers stays on the ordinary JSON resolution path.
-+func conditionalJSONType(inputs []types.Type) (target types.Type, handled, valid bool) {
- 	hasJSON := false
- 	hasCharacter := false
- 	hasNumeric := false
-@@ -1328,19 +1329,25 @@ func coalesceJSONResult(overloads []overload, inputs []types.Type) (checkResult,
- 		}
- 	}
- 	if !hasJSON {
--		return checkResult{}, false
-+		return types.Type{}, false, true
- 	}
- 	if hasBinary {
--		return newCheckResultWithFailure(failedFunctionParametersWrong), true
-+		return types.Type{}, true, false
- 	}
--	if hasOther && !hasNumeric {
--		return checkResult{}, false
-+	if !hasNumeric && (hasOther || !hasCharacter) {
-+		return types.Type{}, false, true
- 	}
--	if !hasCharacter && !hasNumeric {
-+	return commonConditionalStringType(types.T_text.ToType(), inputs), true, true
-+}
-+
-+func coalesceJSONResult(overloads []overload, inputs []types.Type) (checkResult, bool) {
-+	target, handled, valid := conditionalJSONType(inputs)
-+	if !handled {
- 		return checkResult{}, false
- 	}
--
--	target := commonConditionalStringType(types.T_text.ToType(), inputs)
-+	if !valid {
-+		return newCheckResultWithFailure(failedFunctionParametersWrong), true
+ func (expr *memoRootExpressionExecutor) resetCachedValues() {
+@@ -230,14 +243,18 @@ func (expr *memoRootExpressionExecutor) resetCachedValues() {
+ func (expr *memoRootExpressionExecutor) Eval(
+ 	proc *process.Process, batches []*batch.Batch, selectList *bitmap.Bitmap,
+ ) (*vector.Vector, error) {
+-	expr.resetCachedValues()
++	if !expr.preserveMemoAcrossEval {
++		expr.resetCachedValues()
 +	}
- 	for i, over := range overloads {
- 		if len(over.args) != 1 || over.args[0] != target.Oid {
- 			continue
-```
-
-**File**: `pkg/sql/plan/function/operatorSet.go` (modified, +20/-0)
-```diff
-@@ -923,6 +923,20 @@ func caseCheckTypes(_ []overload, inputs []types.Type) checkResult {
- 			return newCheckResultWithCast(0, finalTypes)
- 		}
- 
-+		if retType, handled, valid := conditionalJSONType(source); handled {
-+			if !valid {
-+				return newCheckResultWithFailure(failedFunctionParametersWrong)
-+			}
-+			finalTypes := make([]types.Type, l)
-+			for i := range finalTypes {
-+				if isValue(i) {
-+					finalTypes[i] = retType
-+				} else {
-+					finalTypes[i] = caseConditionFinalType(inputs, i)
-+				}
-+			}
-+			return newCheckResultWithCast(0, finalTypes)
-+		}
- 		if retType, ok := binaryStringCommonType(source); ok {
- 			finalTypes := make([]types.Type, len(inputs))
- 			for i := range finalTypes {
-@@ -1399,6 +1413,12 @@ func iffCheckTypes(_ []overload, inputs []types.Type) checkResult {
- 				return newCheckResultWithCast(0, finalTypes)
- 			}
- 		}
-+		if retType, handled, valid := conditionalJSONType(source); handled {
-+			if !valid {
-+				return newCheckResultWithFailure(failedFunctionParametersWrong)
-+			}
-+			return newCheckResultWithCast(0, []types.Type{conditionType, retType, retType})
-+		}
- 		if retType, ok := binaryStringCommonType(source); ok {
- 			return newCheckResultWithCast(0, []types.Type{conditionType, retType, retType})
- 		}
-```
-
-**File**: `pkg/sql/plan/function/operatorSet_test.go` (modified, +55/-0)
-```diff
-@@ -2600,6 +2600,61 @@ func TestCoalesceBoundedStringBranchesKeepTheirDomain(t *testing.T) {
- 	}
+ 	return expr.executor.Eval(proc, batches, selectList)
  }
  
-+func TestConditionalJSONResultBranches(t *testing.T) {
-+	ctx := context.Background()
-+	j, b, n := types.T_json.ToType(), types.T_bool.ToType(), types.T_int64.ToType()
-+	v, null := types.New(types.T_varchar, 1, 0), types.T_any.ToType()
+ func (expr *memoRootExpressionExecutor) EvalWithoutResultReusing(
+ 	proc *process.Process, batches []*batch.Batch, selectList *bitmap.Bitmap,
+ ) (*vector.Vector, error) {
+-	expr.resetCachedValues()
++	if !expr.preserveMemoAcrossEval {
++		expr.resetCachedValues()
++	}
+ 	return expr.executor.EvalWithoutResultReusing(proc, batches, selectList)
+ }
+ 
+@@ -254,10 +271,11 @@ func (expr *memoRootExpressionExecutor) IsColumnExpr() bool { return expr.execut
+ func (expr *memoRootExpressionExecutor) TypeName() string   { return expr.executor.TypeName() }
+ 
+ type expressionExecutorBuildContext struct {
+-	memos          map[int32]*memoExpressionState
+-	states         []*memoExpressionState
+-	joinActivation *[]ExpressionExecutor
+-	jsonBindings   map[*plan.Function]*jsonProjectionBinding
++	memos           map[int32]*memoExpressionState
++	cacheMemoErrors bool
++	states          []*memoExpressionState
++	joinActivation  *[]ExpressionExecutor
++	jsonBindings    map[*plan.Function]*jsonProjectionBinding
+ 	// valueCalls groups the value picks that share an evaluation
+ 	// (bindValueCalls); values are the root's groups (not a list's).
+ 	valueCalls map[*plan.Function]*valueCallGroup
+@@ -270,7 +288,9 @@ func (buildCtx *expressionExecutorBuildContext) root(executor ExpressionExecutor
+ 	if len(buildCtx.states) == 0 && len(buildCtx.values) == 0 {
+ 		return executor
+ 	}
+-	return &memoRootExpressionExecutor{executor: executor, states: buildCtx.states, values: buildCtx.values}
++	return &memoRootExpressionExecutor{
++		executor: executor, states: buildCtx.states, values: buildCtx.values,
++	}
+ }
+ 
+ type temporalDiagnosticMode uint8
+@@ -510,7 +530,10 @@ func newExpressionExecutorWithAllocation(
+ 			return nil, err
+ 		}
+ 		_, hasTextRows := executorTextRows(executor)
+-		state := &memoExpressionState{executor: executor, refs: 1, hasTextRows: hasTextRows}
++		state := &memoExpressionState{
++			executor: executor, refs: 1, hasTextRows: hasTextRows,
++			cacheErrors: buildCtx.cacheMemoErrors,
++		}
+ 		buildCtx.memos[planExpr.AuxId] = state
+ 		buildCtx.states = append(buildCtx.states, state)
+ 		return &memoExpressionExecutor{state: state}, nil
+```
+
+**File**: `pkg/sql/colexec/limit/limit.go` (modified, +5/-1)
+```diff
+@@ -45,7 +45,11 @@ func (limit *Limit) Prepare(proc *process.Process) error {
+ 	}
+ 
+ 	if limit.ctr.limitExecutor == nil {
+-		limit.ctr.limitExecutor, err = colexec.NewExpressionExecutor(proc, limit.LimitExpr)
++		if limit.PaginationShare != nil {
++			limit.ctr.limitExecutor, err = limit.PaginationShare.NewExpressionExecutor(proc, limit.LimitExpr)
++		} else {
++			limit.ctr.limitExecutor, err = colexec.NewExpressionExecutor(proc, limit.LimitExpr)
++		}
+ 		if err != nil {
+ 			return err
+ 		}
+```
+
+**File**: `pkg/sql/colexec/limit/types.go` (modified, +6/-0)
+```diff
+@@ -35,6 +35,7 @@ type container struct {
+ type Limit struct {
+ 	ctr                    container
+ 	LimitExpr              *plan.Expr
++	PaginationShare        *colexec.PaginationExpressionShare
+ 	calcFoundRows          bool
+ 	drainInputForFoundRows bool
+ 
+@@ -71,6 +72,11 @@ func (limit *Limit) WithLimit(limitExpr *plan.Expr) *Limit {
+ 	return limit
+ }
+ 
++func (limit *Limit) WithPaginationShare(share *colexec.PaginationExpressionShare) *Limit {
++	limit.PaginationShare = share
++	return limit
++}
 +
-+	for _, tt := range []struct {
-+		name   string
-+		fn     string
-+		inputs []types.Type
-+		want   []types.T
-+	}{
-+		{"ifnull lowering", "case", []types.Type{b, v, j}, []types.T{types.T_bool, types.T_text, types.T_text}},
-+		{"if JSON condition", "if", []types.Type{j, j, v}, []types.T{types.T_json, types.T_text, types.T_text}},
-+		{"if null condition", "if", []types.Type{null, types.T_char.ToType(), j}, []types.T{types.T_bool, types.T_text, types.T_text}},
-+		{"if numeric peer", "if", []types.Type{n, j, n}, []types.T{types.T_int64, types.T_text, types.T_text}},
-+		{"case without else", "case", []types.Type{n, j, j, types.T_text.ToType()}, []types.T{types.T_bool, types.T_text, types.T_json, types.T_text}},
-+		{"late JSON after numeric", "case", []types.Type{b, v, b, n, b, null, j}, []types.T{types.T_bool, types.T_text, types.T_bool, types.T_text, types.T_bool, types.T_text, types.T_text}},
-+	} {
-+		t.Run(tt.name, func(t *testing.T) {
-+			res, err := GetFunctionByName(ctx, tt.fn, tt.inputs)
-+			require.NoError(t, err)
-+			require.Equal(t, types.T_text, res.GetReturnType().Oid)
-+			require.Zero(t, res.GetReturnType().Width)
-+			casts, ok := res.ShouldDoImplicitTypeCast()
-+			require.True(t, ok)
-+			require.Len(t, casts, len(tt.want))
-+			for i, oid := range tt.want {
-+				require.Equal(t, oid, casts[i].Oid)
-+				if oid == types.T_text {
-+					require.Zero(t, casts[i].Width)
-+				}
+ func (limit *Limit) WithFoundRows(enabled bool) *Limit {
+ 	limit.calcFoundRows = enabled
+ 	limit.drainInputForFoundRows = enabled
+```
+
+**File**: `pkg/sql/colexec/offset/offset.go` (modified, +5/-1)
+```diff
+@@ -46,7 +46,11 @@ func (offset *Offset) Prepare(proc *process.Process) error {
+ 	}
+ 
+ 	if offset.ctr.offsetExecutor == nil {
+-		offset.ctr.offsetExecutor, err = colexec.NewExpressionExecutor(proc, offset.OffsetExpr)
++		if offset.PaginationShare != nil {
++			offset.ctr.offsetExecutor, err = offset.PaginationShare.NewExpressionExecutor(proc, offset.OffsetExpr)
++		} else {
++			offset.ctr.offsetExecutor, err = colexec.NewExpressionExecutor(proc, offset.OffsetExpr)
++		}
+ 		if err != nil {
+ 			return err
+ 		}
+```
+
+**File**: `pkg/sql/colexec/offset/types.go` (modified, +9/-3)
+```diff
+@@ -33,9 +33,10 @@ type container struct {
+ 	inputRows      uint64
+ }
+ type Offset struct {
+-	ctr           container
+-	OffsetExpr    *plan.Expr
+-	calcFoundRows bool
++	ctr             container
++	OffsetExpr      *plan.Expr
++	PaginationShare *colexec.PaginationExpressionShare
++	calcFoundRows   bool
+ 
+ 	vm.OperatorBase
+ }
+@@ -70,6 +71,11 @@ func (offset *Offset) WithOffset(offsetExpr *plan.Expr) *Offset {
+ 	return offset
+ }
+ 
++func (offset *Offset) WithPaginationShare(share *colexec.PaginationExpressionShare) *Offset {
++	offset.PaginationShare = share
++	return offset
++}
++
+ func (offset *Offset) WithFoundRows(enabled bool) *Offset {
+ 	offset.calcFoundRows = enabled
+ 	return offset
+```
+
+**File**: `pkg/sql/colexec/pagination_expression.go` (added, +133/-0)
+```diff
+@@ -0,0 +1,133 @@
++// Copyright 2026 Matrix Origin
++//
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++//      http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++
++package colexec
++
++import (
++	"sync"
++
++	"github.com/matrixorigin/matrixone/pkg/common/bitmap"
++	"github.com/matrixorigin/matrixone/pkg/container/batch"
++	"github.com/matrixorigin/matrixone/pkg/container/vector"
++	"github.com/matrixorigin/matrixone/pkg/pb/plan"
++	"github.com/matrixorigin/matrixone/pkg/vm/process"
++)
++
++// PaginationExpressionShare owns scalar memo state for one compiled execution.
++// Negative AuxIds are immutable plan identities; all mutable values live here.
++// The mutex also makes concurrent operator Prepare calls evaluate once.
++type PaginationExpressionShare struct {
++	mu    sync.Mutex
++	memos map[int32]*memoExpressionState
++}
++
++func NewPaginationExpressionShare() *PaginationExpressionShare {
++	return &PaginationExpressionShare{memos: make(map[int32]*memoExpressionState)}
++}
++
++// NewExpressionExecutor builds a scalar executor whose planner memo identities
++// are shared with the other pagination owners. Ordinary expression roots keep
++// their per-Eval reset; these roots reset only for the next query execution.
++func (s *PaginationExpressionShare) NewExpressionExecutor(
++	proc *process.Process, expr *plan.Expr,
++) (ExpressionExecutor, error) {
++	if s == nil {
++		return NewExpressionExecutor(proc, expr)
++	}
++	if err := plan.RequireLegacyCollations(expr); err != nil {
++		return nil, err
++	}
++	s.mu.Lock()
++	defer s.mu.Unlock()
++	if s.memos == nil {
++		s.memos = make(map[int32]*memoExpressionState)
++	}
++	buildCtx := &expressionExecutorBuildContext{
++		memos:           s.memos,
++		cacheMemoErrors: true,
++		valueCalls:      bindValueCalls(nil, expr),
++	}
++	executor, err := newExpressionExecutorWithAllocation(
++		proc, expr, nil, buildCtx, expressionDiagnosticScope{})
++	if err != nil {
++		// Builders normally free their partial children. If a failure path leaves
++		// a newly created state live, it is still owned only by this failed call.
++		for _, state := range buildCtx.states {
++			if state.executor != nil {
++				state.executor.Free()
++				state.executor = nil
++				state.clear()
 +			}
-+		})
++		}
++		s.pruneFreedMemos()
++		return nil, err
 +	}
++	root := buildCtx.root(executor)
++	if memoRoot, ok := root.(*memoRootExpressionExecutor); ok {
++		memoRoot.preserveMemoAcrossEval = true
++	}
++	return &paginationExpressionExecutor{executor: root, share: s}, nil
++}
 +
-+	for _, fn := range []string{"case", "if"} {
-+		for _, peer := range []types.Type{j, null} {
-+			res, err := GetFunctionByName(ctx, fn, []types.Type{b, j, peer})
-+			require.NoError(t, err)
-+			require.Equal(t, types.T_json, res.GetReturnType().Oid)
++// pruneFreedMemos retires identities whose last owner was released. The caller
++// holds s.mu, so no new owner can Retain a state while it is being pruned.
++func (s *PaginationExpressionShare) pruneFreedMemos() {
++	for id, state := range s.memos {
++		if state.executor == nil {
++			delete(s.memos, id)
 +		}
-+		for _, binary := range []types.T{types.T_binary, types.T_varbinary, types.T_blob} {
-+			_, err := GetFunctionByName(ctx, fn, []types.Type{b, j, binary.ToType()})
-+			require.Error(t, err)
-+		}
-+		native := WithMySQLConditionalBooleanContracts(ctx, false)
-+		_, err := GetFunctionByName(native, fn, []types.Type{b, v, j})
-+		require.Error(t, err)
-+	}
-+	for _, binary := range []types.T{types.T_binary, types.T_varbinary, types.T_blob} {
-+		_, err := GetFunctionByName(ctx, "case", []types.Type{b, n, b, binary.ToType(), j})
-+		require.Error(t, err)
 +	}
 +}
 +
- func Test_CoalesceCheck_JSONCharacterResolution(t *testing.T) {
- 	proc := testutil.NewProcess(t)
- 
-```
-
-**File**: `test/distributed/cases/function/conditional_json_branch.result` (added, +33/-0)
-```diff
-@@ -0,0 +1,33 @@
-+select ifnull(json_extract('{"a":null}', '$.a'), 'x') as json_null, ifnull(json_extract('{"a":7}', '$.a'), 'x') as present_value, ifnull(json_extract('{"a":1}', '$.zz'), 'x') as missing_value, if(json_extract('{"a":null}', '$.a'), 'y', 'n') as truth_value;
-+json_null    present_value    missing_value    truth_value
-+null    7    x    n
-+select coalesce(json_extract('{"a":null}', '$.a'), 'x') as coalesced, nullif(json_extract('{"a":null}', '$.a'), 'x') as compared, ifnull(null, 'x') as sql_null, ifnull('n', 'x') as plain_text;
-+coalesced    compared    sql_null    plain_text
-+null    null    x    n
-+drop database if exists issue31544_json_branches;
-+create database issue31544_json_branches;
-+use issue31544_json_branches;
-+create table docs (id int primary key, doc json);
-+insert into docs values (1, '{"a":null}'), (2, '{"a":7}'), (3, '{}'), (4, null), (5, '{"a":"abc"}');
-+select id, ifnull(json_extract(doc, '$.a'), 'x') as val, ifnull(json_extract(doc, '$.a'), 'x') is null as is_sql_null from docs order by id;
-+id    val    is_sql_null
-+1    null    0
-+2    7    0
-+3    x    0
-+4    x    0
-+5    abc    0
-+select id, if(id = 2, json_extract(doc, '$.a'), 'x') as picked, case when id = 1 then 'x' when id = 2 then 0 else json_extract(doc, '$.a') end as mixed from docs order by id;
-+id    picked    mixed
-+1    x    x
-+2    7    0
-+3    x    null
-+4    x    null
-+5    x    abc
-+select length(ifnull(cast(json_quote(repeat('a', 66560)) as json), 'x')) as json_bytes;
-+json_bytes
-+66560
-+select if(true, cast('7' as json), cast('x' as binary(1)));
-+invalid argument function if, bad value [BOOL JSON BINARY]
-+select case when true then cast('7' as json) when false then 0 else cast('x' as binary(1)) end;
-+invalid argument operator case, bad value [BOOL JSON BOOL BIGINT BINARY]
-+drop database issue31544_json_branches;
-```
-
-**File**: `test/distributed/cases/function/conditional_json_branch.sql` (added, +16/-0)
-```diff
-@@ -0,0 +1,16 @@
-+-- Issue #31544. JSON null is a value, while a missing path is SQL NULL.
-+select ifnull(json_extract('{"a":null}', '$.a'), 'x') as json_null, ifnull(json_extract('{"a":7}', '$.a'), 'x') as present_value, ifnull(json_extract('{"a":1}', '$.zz'), 'x') as missing_value, if(json_extract('{"a":null}', '$.a'), 'y', 'n') as truth_value;
-+select coalesce(json_extract('{"a":null}', '$.a'), 'x') as coalesced, nullif(json_extract('{"a":null}', '$.a'), 'x') as compared, ifnull(null, 'x') as sql_null, ifnull('n', 'x') as plain_text;
++type paginationExpressionExecutor struct {
++	executor ExpressionExecutor
++	share    *PaginationExpressionShare
++}
 +
-+drop database if exists issue31544_json_branches;
-+create database issue31544_json_branches;
-+use issue31544_json_branches;
-+create table docs (id int primary key, doc json);
-+insert into docs values (1, '{"a":null}'), (2, '{"a":7}'), (3, '{}'), (4, null), (5, '{"a":"abc"}');
-+select id, ifnull(json_extract(doc, '$.a'), 'x') as val, ifnull(json_extract(doc, '$.a'), 'x') is null as is_sql_null from docs order by id;
-+select id, if(id = 2, json_extract(doc, '$.a'), 'x') as picked, case when id = 1 then 'x' when id = 2 then 0 else json_extract(doc, '$.a') end as mixed from docs order by id;
-+-- Implicit JSON-to-text casts return the unquoted payload, even above 64 KiB.
-+select length(ifnull(cast(json_quote(repeat('a', 66560)) as json), 'x')) as json_bytes;
-+select if(true, cast('7' as json), cast('x' as binary(1)));
-+select case when true then cast('7' as json) when false then 0 else cast('x' as binary(1)) end;
-+drop database issue31544_json_branches;
++func (e *paginationExpressionExecutor) Eval(
++	proc *process.Process, batches []*batch.Batch, selectList *bitmap.Bitmap,
++) (*vector.Vector, error) {
++	e.share.mu.Lock()
++	defer e.share.mu.Unlock()
++	return e.executor.Eval(proc, batches, selectList)
++}
++
++func (e *paginationExpressionExecutor) EvalWithoutResultReusing(
++	proc *process.Process, batches []*batch.Batch, selectList *bitmap.Bitmap,
++) (*vector.Vector, error) {
++	e.share.mu.Lock()
++	defer e.share.mu.Unlock()
++	return e.executor.EvalWithoutResultReusing(proc, batches, selectList)
++}
++
++func (e *paginationExpressionExecutor) ResetForNextQuery() {
++	e.share.mu.Lock()
++	defer e.share.mu.Unlock()
++	e.executor.ResetForNextQuery()
++}
++
++func (e *paginationExpressionExecutor) Free() {
++	e.share.mu.Lock()
++	defer e.share.mu.Unlock()
++	e.executor.Free()
++	e.share.pruneFreedMemos()
++}
++
++func (e *paginationExpressionExecutor) IsColumnExpr() bool {
++	return e.executor.IsColumnExpr()
++}
++
++func (e *paginationExpressionExecutor) TypeName() string {
++	return e.executor.TypeName()
++}
+```
+
+**File**: `pkg/sql/colexec/pagination_expression_test.go` (added, +284/-0)
+```diff
+@@ -0,0 +1,284 @@
++// Copyright 2026 Matrix Origin
++//
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++//      http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++
++package colexec
++
++import (
++	"fmt"
++	"sync"
++	"testing"
++
++	"github.com/matrixorigin/matrixone/pkg/common/bitmap"
++	"github.com/matrixorigin/matrixone/pkg/common/mpool"
++	"github.com/matrixorigin/matrixone/pkg/container/batch"
++	"github.com/matrixorigin/matrixone/pkg/container/types"
++	"github.com/matrixorigin/matrixone/pkg/container/vector"
++	"github.com/matrixorigin/matrixone/pkg/pb/plan"
++	"github.com/matrixorigin/matrixone/pkg/testutil"
++	"github.com/matrixorigin/matrixone/pkg/vm/process"
++	"github.com/stretchr/testify/require"
++)
++
++type paginationCountingExecutor struct {
++	calls int
++	freed int
++	mp    *mpool.MPool
++	vec   *vector.Vector
++	err   error
++}
++
++func (e *paginationCountingExecutor) Eval(
++	proc *process.Process, _ []*batch.Batch, _ *bitmap.Bitmap,
++) (*vector.Vector, error) {
++	if e.vec != nil {
++		e.vec.Free(e.mp)
++		e.vec = nil
++	}
++	e.calls++
++	e.mp = proc.Mp()
++	if e.err != nil {
++		return nil, e.err
++	}
++	var err error
++	e.vec, err = vector.NewConstFixed(types.T_uint64.ToType(), uint64(e.calls), 1, e.mp)
++	if err != nil {
++		return nil, err
++	}
++	return e.vec, nil
++}
++
++func (e *paginationCountingExecutor) EvalWithoutResultReusing(
++	proc *process.Process, batches []*batch.Batch, selectList *bitmap.Bitmap,
++) (*vector.Vector, error) {
++	return e.Eval(proc, batches, selectList)
++}
++
++func (e *paginationCountingExecutor) ResetForNextQuery() {}
++func (e *paginationCountingExecutor) IsColumnExpr() bool { return false }
++func (e *paginationCountingExecutor) TypeName() string   { return "pagination counter" }
++func (e *paginationCountingExecutor) Free() {
++	e.freed++
++	if e.vec != nil {
++		e.vec.Free(e.mp)
++		e.vec = nil
++	}
++}
++
++func paginationCounterOwners(share *PaginationExpressionShare, counter *paginationCountingExecutor) (ExpressionExecutor, ExpressionExecutor) {
++	state := &memoExpressionState{executor: counter, refs: 1, cacheErrors: true}
++	share.memos[-1] = state
++	first := &paginationExpressionExecutor{
++		executor: &memoRootExpressionExecutor{
++			executor:               &memoExpressionExecutor{state: state},
++			states:                 []*memoExpressionState{state},
++			preserveMemoAcrossEval: true,
++		},
++		share: share,
++	}
++	state.refs.Retain()
++	second := &paginationExpressionExecutor{executor: &memoExpressionExecutor{state: state}, share: share}
++	return first, second
++}
++
++func paginationValue(t *testing.T, proc *process.Process, executor ExpressionExecutor) uint64 {
++	t.Helper()
++	vec, err := executor.Eval(proc, []*batch.Batch{batch.EmptyForConstFoldBatch}, nil)
++	require.NoError(t, err)
++	return vector.GetFixedAtWithTypeCheck[uint64](vec, 0)
++}
++
++func TestPaginationExpressionShareOnceResetAndFree(t *testing.T) {
++	proc := testutil.NewProcess(t)
++	t.Cleanup(proc.Free)
++	counter := new(paginationCountingExecutor)
++	first, second := paginationCounterOwners(NewPaginationExpressionShare(), counter)
++	require.Equal(t, uint64(1), paginationValue(t, proc, first))
++	require.Equal(t, uint64(1), paginationValue(t, proc, second))
++	require.Equal(t, 1, counter.calls, "both owners must consume one evaluation")
++
++	first.ResetForNextQuery()
++	require.Equal(t, uint64(2), paginationValue(t, proc, second))
++	require.Equal(t, 2, counter.calls, "query reset must admit the next value")
++	first.Free()
++	second.Free()
++	require.Equal(t, 1, counter.freed, "shared state must be freed once")
++	require.Zero(t, proc.Mp().CurrNB())
++}
++
++func TestPaginationExpressionShareConcurrentPrepare(t *testing.T) {
++	proc := testutil.NewProcess(t)
++	t.Cleanup(proc.Free)
++	counter := new(paginationCountingExecutor)
++	first, second := paginationCounterOwners(NewPaginationExpressionShare(), counter)
++	var wg sync.WaitGroup
++	errs := make(chan error, 8)
++	for i := 0; i < 8; i++ {
++		executor := first
++		if i%2 != 0 {
++			executor = second
++		}
++		wg.Add(1)
++		go func() {
++			defer wg.Done()
++			vec, err := executor.Eval(proc, []*batch.Batch{batch.EmptyForConstFoldBatch}, nil)
++			if err != nil {
++				errs <- err
++				return
++			}
++			if got := vector.GetFixedAtWithTypeCheck[uint64](vec, 0); got != 1 {
++				errs <- fmt.Errorf("got value %d, want 1", got)
++			}
++		}()
++	}
++	wg.Wait()
++	close(errs)
++	for err := range errs {
++		require.NoError(t, err)
++	}
++	require.Equal(t, 1, counter.calls)
++	first.Free()
++	second.Free()
++	require.Equal(t, 1, counter.freed)
++	require.Zero(t, proc.Mp().CurrNB())
++}
++
+```
+
+**File**: `pkg/sql/compile/compile.go` (modified, +43/-12)
+```diff
+@@ -1480,6 +1480,9 @@ func (c *Compile) shouldPrePipelineLockTable(target *plan.LockTarget) bool {
+ // }
+ 
+ func (c *Compile) compileQuery(qry *plan.Query) ([]*Scope, error) {
++	// Each physical generation gets fresh memo state. Cached plans retain only
++	// immutable AuxIds; prepared EXECUTE and retry generations never share values.
++	c.recursivePaginationShare = nil
+ 	if qry.Correlation != nil {
+ 		return c.compileDependentQuery(qry)
+ 	}
+@@ -8302,6 +8305,11 @@ func (c *Compile) compileSort(node *plan.Node, ss []*Scope) []*Scope {
+ 	}
+ 	switch {
+ 	case node.Limit != nil && node.Offset == nil && len(node.OrderBy) > 0: // top
++		if plan2.ContainsVolatileFunction(node.Limit) {
++			// Local and global Top operators each evaluate their limit. Keep a
++			// side-effecting expression on one merged Limit owner instead.
++			return c.compileLimit(node, c.compileOrder(node, ss))
++		}
+ 		return c.compileTop(node, node.Limit, ss)
+ 
+ 	case node.Limit == nil && node.Offset == nil && len(node.OrderBy) > 0: // top
+@@ -8668,13 +8676,35 @@ func (c *Compile) compileFill(node *plan.Node, ss []*Scope) []*Scope {
+ 	return []*Scope{rs}
+ }
+ 
++func (c *Compile) paginationShareFor(node *plan.Node) *colexec.PaginationExpressionShare {
++	if node == nil {
++		return nil
++	}
++	var expr *plan.Expr
++	switch node.NodeType {
++	case plan.Node_RECURSIVE_CTE:
++		expr = node.Limit
++	case plan.Node_SINK_SCAN:
++		expr = node.Offset
++	default:
++		return nil
++	}
++	if expr == nil || !plan2.ContainsVolatileFunction(expr) {
++		return nil
++	}
++	if c.recursivePaginationShare == nil {
++		c.recursivePaginationShare = colexec.NewPaginationExpressionShare()
++	}
++	return c.recursivePaginationShare
++}
++
+ func (c *Compile) compileOffset(node *plan.Node, ss []*Scope) []*Scope {
+ 	if c.ownsFoundRows(node) {
+ 		// OFFSET owns the pre-offset count for SQL_CALC_FOUND_ROWS, so it must
+ 		// run on the coordinator as well. This keeps remote workers stateless and
+ 		// lets the following coordinator Limit preserve this complete count.
+ 		rs := c.newMergeScope(ss)
+-		arg := constructOffset(node)
++		arg := constructOffset(node).WithPaginationShare(c.paginationShareFor(node))
+ 		arg.WithFoundRows(true)
+ 		arg.SetAnalyzeControl(c.anal.curNodeIdx, c.anal.isFirst)
+ 		rs.setRootOperator(arg)
+@@ -8684,7 +8714,7 @@ func (c *Compile) compileOffset(node *plan.Node, ss []*Scope) []*Scope {
+ 
+ 	if c.IsSingleScope(ss) {
+ 		currentFirstFlag := c.anal.isFirst
+-		op := constructOffset(node)
++		op := constructOffset(node).WithPaginationShare(c.paginationShareFor(node))
+ 		op.SetAnalyzeControl(c.anal.curNodeIdx, currentFirstFlag)
+ 		ss[0].setRootOperator(op)
+ 		c.anal.isFirst = false
+@@ -8694,7 +8724,7 @@ func (c *Compile) compileOffset(node *plan.Node, ss []*Scope) []*Scope {
+ 	rs := c.newMergeScope(ss)
+ 
+ 	currentFirstFlag := c.anal.isFirst
+-	arg := constructOffset(node)
++	arg := constructOffset(node).WithPaginationShare(c.paginationShareFor(node))
+ 	arg.SetAnalyzeControl(c.anal.curNodeIdx, currentFirstFlag)
+ 	rs.setRootOperator(arg)
+ 	c.anal.isFirst = false
+@@ -8707,18 +8737,19 @@ func (c *Compile) compileLimit(node *plan.Node, ss []*Scope) []*Scope {
+ }
+ 
+ func (c *Compile) compileLimitWithFoundRowsDrain(node *plan.Node, ss []*Scope, drainOnly bool) []*Scope {
+-	if c.ownsFoundRows(node) || drainOnly {
++	singleVolatileOwner := plan2.ContainsVolatileFunction(node.Limit) && !c.IsSingleScope(ss)
++	if c.ownsFoundRows(node) || drainOnly || singleVolatileOwner {
+ 		// Keep FOUND_ROWS-aware Limits on the coordinator. Installing them on
+ 		// producer scopes would either publish partial counts from local workers
+-		// or stop a producer before the downstream owner observes EOF. Merging the
+-		// complete producer streams first gives draining and publication one
+-		// deterministic coordinator path.
++		// or stop a producer before the downstream owner observes EOF. A volatile
++		// limit also needs one owner: every producer-local operator would otherwise
++		// evaluate the expression again. Merge first for one deterministic path.
+ 		ss = c.mergeShuffleScopesIfNeeded(ss, false)
+ 		rs := c.newMergeScope(ss)
+-		arg := constructLimit(node)
++		arg := constructLimit(node).WithPaginationShare(c.paginationShareFor(node))
+ 		if c.ownsFoundRows(node) {
+ 			arg.WithFoundRows(true)
+-		} else {
++		} else if drainOnly {
+ 			arg.WithFoundRowsDrain(true)
+ 		}
+ 		arg.SetAnalyzeControl(c.anal.curNodeIdx, c.anal.isFirst)
+@@ -8729,7 +8760,7 @@ func (c *Compile) compileLimitWithFoundRowsDrain(node *plan.Node, ss []*Scope, d
+ 
+ 	if c.IsSingleScope(ss) {
+ 		currentFirstFlag := c.anal.isFirst
+-		op := constructLimit(node)
++		op := constructLimit(node).WithPaginationShare(c.paginationShareFor(node))
+ 		op.SetAnalyzeControl(c.anal.curNodeIdx, currentFirstFlag)
+ 		ss[0].setRootOperator(op)
+ 		c.anal.isFirst = false
+@@ -8739,7 +8770,7 @@ func (c *Compile) compileLimitWithFoundRowsDrain(node *plan.Node, ss []*Scope, d
+ 	currentFirstFlag := c.anal.isFirst
+ 	for i := range ss {
+ 		//c.anal.isFirst = currentFirstFlag
+-		op :
+```
+
+---
+
+### Incident Patch 3: `a883bc4c` (2026-12-25)
+**Commit Message**: fix(frontend): propagate sequence values from procedures and EXPLAIN ANALYZE (#35638)
+
+## What type of PR is this?
+
+- [ ] API-change
+- [x] BUG
+- [ ] Improvement
+- [ ] Documentation
+- [ ] Feature
+- [ ] Test and CI
+- [ ] Code Refactoring
+
+## Which issue(s) this PR fixes:
+
+issue #35479
+issue #35480
+
+## What this PR does / why we need it:
+
+A stored procedure could advance a sequence and panic when writing to an
+uninitialized map. It could also read stale sequence values in a
+subsequent SET or in the next statement of the same MySQL request.
+
+Initialize each procedure statement from the owning session and publish
+changes only on success. Refresh the interpreter process before
+evaluating SET and DECLARE expressions so that LASTVAL() and CURRVAL()
+reflect the preceding statement. Keep changes from nested calls, and
+refresh the caller after a successful top-level CALL. EXPLAIN ANALYZE
+publishes consumed values while plain EXPLAIN leaves the sequence
+unchanged.
+
+### Validation
+
+- Built with native CGO after `make thirdparties`. `mo-cgo-test -json
+-count=1 ./pkg/frontend` recorded 10,236 passes, one skip
+(`TestRuleCacheDoubleCheckLocking`) and no failures. All 10 focused
+tests and subtests p
+
+**File**: `pkg/frontend/back_exec.go` (modified, +46/-1)
+```diff
+@@ -472,7 +472,7 @@ func doComQueryInBack(
+ 	// from a frontend *Session. See mysql_cmd_executor.go for the
+ 	// matching note on the mysql client SQL path.
+ 	proc.Base.IsFrontend = true
+-	//!!!does not init sequence in the background exec
++	initProcedureSequenceState(execCtx.reqCtx, backSes, proc)
+ 	if backSes.tenant != nil {
+ 		proc.Base.SessionInfo.Account = backSes.tenant.GetTenant()
+ 		proc.Base.SessionInfo.Role = backSes.tenant.GetDefaultRole()
+@@ -632,6 +632,7 @@ func doComQueryInBack(
+ 		if input.procedureStatement {
+ 			publishProcedureInsertID(backSes, execCtx)
+ 		}
++		publishProcedureSequenceState(execCtx.reqCtx, backSes, stmt, proc)
+ 		if _, ok := stmt.(*tree.CallStmt); ok {
+ 			if err = appendNestedCallResults(execCtx.reqCtx, backSes, execCtx.results); err != nil {
+ 				return err
+@@ -643,6 +644,50 @@ func doComQueryInBack(
+ 	return nil
+ }
+ 
++func procedureBodyContext(ctx context.Context) bool {
++	if ctx == nil {
++		return false
++	}
++	inProcedure, _ := ctx.Value(defines.InSp{}).(bool)
++	return inProcedure
++}
++
++func initProcedureSequenceState(ctx context.Context, backSes *backSession, proc *process.Process) {
++	if !procedureBodyContext(ctx) {
++		return
++	}
++	proc.InitSeq()
++	if owner := upstreamUserSession(backSes); owner != nil {
++		owner.CopySeqToProc(proc)
++	}
++}
++
++func publishProcedureSequenceState(ctx context.Context, backSes *backSession, stmt tree.Statement, proc *process.Process) {
++	if !procedureBodyContext(ctx) {
++		return
++	}
++	// A nested CALL publishes its body statements through their own processes.
++	// The outer process still holds the pre-CALL value and must not overwrite it.
++	if _, ok := stmt.(*tree.CallStmt); ok {
++		return
++	}
++	publishSequenceStateToSession(upstreamUserSession(backSes), proc)
++}
++
++func publishSequenceStateToSession(owner *Session, proc *process.Process) {
++	if owner == nil || proc == nil {
++		return
++	}
++	info := proc.GetSessionInfo()
++	if len(info.SeqDeleteKeys) != 0 {
++		owner.DeleteSeqValues(proc)
++	}
++	if len(info.SeqAddValues) != 0 {
++		owner.AddSeqValues(proc)
++	}
++	owner.SetSeqLastValue(proc)
++}
++
+ func refreshBackgroundStatementScopedSessionInfo(backSes *backSession, input *UserInput, proc *process.Process) {
+ 	nativeMode := backSes.currentMatrixOneNativeMode()
+ 	if input != nil && input.useParserSQLMode {
+```
+
+**File**: `pkg/frontend/back_exec_sequence_test.go` (added, +205/-0)
+```diff
+@@ -0,0 +1,205 @@
++// Copyright 2026 Matrix Origin
++//
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++// http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++
++package frontend
++
++import (
++	"context"
++	"errors"
++	"testing"
++
++	"github.com/stretchr/testify/require"
++
++	"github.com/matrixorigin/matrixone/pkg/defines"
++	"github.com/matrixorigin/matrixone/pkg/sql/parsers/tree"
++	"github.com/matrixorigin/matrixone/pkg/vm/process"
++)
++
++func newProcedureSequenceTestOwner(last string, values map[uint64]string) *Session {
++	return &Session{
++		seqCurValues:   values,
++		seqLastValue:   &last,
++		seqObligations: process.NewSequenceObligationSet(),
++	}
++}
++
++func TestProcedureSequenceState(t *testing.T) {
++	procedureCtx := context.WithValue(context.Background(), defines.InSp{}, true)
++
++	t.Run("initializes buffers and inherits previous values", func(t *testing.T) {
++		owner := newProcedureSequenceTestOwner("8", map[uint64]string{7: "7", 8: "8"})
++		backSes := &backSession{feSessionImpl: feSessionImpl{upstream: owner}}
++		proc := &process.Process{Base: &process.BaseProcess{}}
++
++		initProcedureSequenceState(procedureCtx, backSes, proc)
++
++		info := proc.GetSessionInfo()
++		require.NotNil(t, info.SeqCurValues)
++		require.NotNil(t, info.SeqAddValues)
++		require.NotNil(t, info.SeqDeleteKeys)
++		require.Equal(t, map[uint64]string{7: "7", 8: "8"}, info.SeqCurValues)
++		require.Empty(t, info.SeqAddValues)
++		require.Equal(t, []string{"8"}, info.SeqLastValue)
++		require.Same(t, owner.seqObligations, info.SeqObligations)
++	})
++
++	t.Run("publishes successful statement values and deletions", func(t *testing.T) {
++		owner := newProcedureSequenceTestOwner("8", map[uint64]string{7: "7", 8: "8"})
++		backSes := &backSession{feSessionImpl: feSessionImpl{upstream: owner}}
++		proc := &process.Process{Base: &process.BaseProcess{}}
++		initProcedureSequenceState(procedureCtx, backSes, proc)
++		info := proc.GetSessionInfo()
++		info.SeqAddValues[9] = "9"
++		info.SeqDeleteKeys = append(info.SeqDeleteKeys, 7)
++		info.SeqLastValue[0] = "9"
++
++		publishProcedureSequenceState(procedureCtx, backSes, &tree.Select{}, proc)
++
++		require.Equal(t, map[uint64]string{8: "8", 9: "9"}, owner.seqCurValues)
++		require.Equal(t, "9", owner.GetSeqLastValue())
++	})
++
++	t.Run("nested call does not republish stale outer state", func(t *testing.T) {
++		owner := newProcedureSequenceTestOwner("4", map[uint64]string{7: "4"})
++		backSes := &backSession{feSessionImpl: feSessionImpl{upstream: owner}}
++		proc := &process.Process{Base: &process.BaseProcess{}}
++		initProcedureSequenceState(procedureCtx, backSes, proc)
++
++		// The nested body publishes through its own process before the outer
++		// CALL statement returns.
++		owner.seqCurValues[9] = "5"
++		*owner.seqLastValue = "5"
++		publishProcedureSequenceState(procedureCtx, backSes, &tree.CallStmt{}, proc)
++
++		require.Equal(t, map[uint64]string{7: "4", 9: "5"}, owner.seqCurValues)
++		require.Equal(t, "5", owner.GetSeqLastValue())
++	})
++
++	t.Run("unrelated background SQL remains untouched", func(t *testing.T) {
++		owner := newProcedureSequenceTestOwner("4", map[uint64]string{7: "4"})
++		backSes := &backSession{feSessionImpl: feSessionImpl{upstream: owner}}
++		proc := &process.Process{Base: &process.BaseProcess{}}
++
++		initProcedureSequenceState(context.Background(), backSes, proc)
++		require.Nil(t, proc.GetSessionInfo().SeqCurValues)
++		require.Nil(t, proc.GetSessionInfo().SeqAddValues)
++		require.Nil(t, proc.GetSessionInfo().SeqLastValue)
++
++		proc.InitSeq()
++		proc.GetSessionInfo().SeqAddValues[9] = "9"
++		proc.GetSessionInfo().SeqLastValue[0] = "9"
++		publishProcedureSequenceState(context.Background(), backSes, &tree.Select{}, proc)
++		require.Equal(t, map[uint64]string{7: "4"}, owner.seqCurValues)
++		require.Equal(t, "4", owner.GetSeqLastValue())
++	})
++
++	t.Run("owners remain isolated", func(t *testing.T) {
++		first := newProcedureSequenceTestOwner("1", map[uint64]string{7: "1"})
++		second := newProcedureSequenceTestOwner("20", map[uint64]string{7: "20"})
++		firstProc := &process.Process{Base: &process.BaseProcess{}}
++		secondProc := &process.Process{Base: &process.BaseProcess{}}
++		initProcedureSequenceState(procedureCtx, &backSession{feSessionImpl: feSessionImpl{upstream: first}}, firstProc)
++		initProcedureSequenceState(procedureCtx, &backSession{feSessionImpl: feSessionImpl{upstream: second}}, secondProc)
++
++		firstProc.GetSessionInfo().SeqAddValues[7] = "2"
++		firstProc.GetSessionInfo().SeqLastValue[0] = "2"
++		publishProcedureSequenceState(procedureCtx, &back
+```
+
+**File**: `pkg/frontend/explain_analyze_outfile_test.go` (modified, +4/-0)
+```diff
+@@ -85,6 +85,10 @@ func newExplainOutfileContext(
+ ) (*Session, *ExecCtx, *ExportConfig, *explainOutfileTestWriter) {
+ 	t.Helper()
+ 	ses := newValidateSession(t)
++	ses.seqCurValues = make(map[uint64]string)
++	ses.seqLastValue = new(string)
++	ses.seqObligations = process.NewSequenceObligationSet()
++	ses.proc.InitSeq()
+ 	ses.pool = ses.proc.Mp()
+ 	ses.proc.Base.TxnOperator = newTestTxnOp()
+ 	ses.txnHandler = &TxnHandler{}
+```
+
+**File**: `pkg/frontend/mysql_cmd_executor.go` (modified, +15/-0)
+```diff
+@@ -3884,6 +3884,14 @@ func handleCallProcedure(ses FeSession, execCtx *ExecCtx, call *tree.CallStmt, b
+ 	return nil
+ }
+ 
++// refreshCallerSequenceStateAfterCall replaces the reused caller process's
++// sequence snapshot after a successful top-level CALL. InitSeq clears pending
++// additions and deletion keys before the session-owned state is copied.
++func refreshCallerSequenceStateAfterCall(ses *Session, proc *process.Process) {
++	proc.InitSeq()
++	ses.CopySeqToProc(proc)
++}
++
+ func procedureCallerAffectedRows(execCtx *ExecCtx) int64 {
+ 	if execCtx.proc == nil {
+ 		return 0
+@@ -7594,6 +7602,13 @@ func doComQuery(ses *Session, execCtx *ExecCtx, input *UserInput) (retErr error)
+ 		if err != nil {
+ 			return err
+ 		}
++		if _, ok := stmt.(*tree.CallStmt); ok &&
++			isTopLevelClientStatement(ses, execCtx, currentInput) &&
++			!ses.GetIsInternal() {
++			// The procedure published through its own process. Refresh this reused
++			// caller process before a later statement can read stale sequence state.
++			refreshCallerSequenceStateAfterCall(ses, proc)
++		}
+ 
+ 		if stagedSQLMode && hasMoreStatements {
+ 			if epoch != nil {
+```
+
+**File**: `pkg/frontend/plsql_interpreter.go` (modified, +21/-1)
+```diff
+@@ -29,6 +29,7 @@ import (
+ 	"github.com/matrixorigin/matrixone/pkg/sql/parsers/tree"
+ 	plan2 "github.com/matrixorigin/matrixone/pkg/sql/plan"
+ 	"github.com/matrixorigin/matrixone/pkg/sql/plan/function"
++	"github.com/matrixorigin/matrixone/pkg/vm/process"
+ )
+ 
+ type SpStatus int
+@@ -120,7 +121,26 @@ func (interpreter *Interpreter) evaluateStoredProcedureExpr(e tree.Expr, targetT
+ 	interpreter.ctx = interpreter.storedProcedureContext()
+ 	savedBodyCtx := function.WithPersistedRadixBinding(interpreter.ctx, !interpreter.radixMagnitude)
+ 	// Only the saved body owns this policy, not the initial CALL arguments.
+-	return interpreter.evaluateExprInContext(savedBodyCtx, e, targetType)
++	proc := interpreter.ses.GetTxnCompileCtx().GetProcess()
++	return withProcedureExpressionSequenceState(interpreter.ses, proc, func() (interface{}, error) {
++		return interpreter.evaluateExprInContext(savedBodyCtx, e, targetType)
++	})
++}
++
++// withProcedureExpressionSequenceState keeps direct interpreter expressions on
++// the same session snapshot as background SQL. Evaluation errors return without
++// publication; the next evaluation refreshes from the owning session again.
++func withProcedureExpressionSequenceState(ses FeSession, proc *process.Process, evaluate func() (interface{}, error)) (interface{}, error) {
++	owner := upstreamUserSession(ses)
++	if owner != nil && proc != nil {
++		refreshCallerSequenceStateAfterCall(owner, proc)
++	}
++	value, err := evaluate()
++	if err != nil {
++		return value, err
++	}
++	publishSequenceStateToSession(owner, proc)
++	return value, nil
+ }
+ 
+ func (interpreter *Interpreter) evaluateExprInContext(ctx context.Context, e tree.Expr, targetType *plan.Type) (interface{}, error) {
+```
+
+**File**: `pkg/frontend/result_row_stmt.go` (modified, +4/-0)
+```diff
+@@ -814,6 +814,10 @@ func (resper *MysqlResp) respStreamResultRow(ses *Session,
+ 		}
+ 
+ 	case *tree.ExplainAnalyze:
++		if len(execCtx.proc.GetSessionInfo().SeqAddValues) != 0 {
++			ses.AddSeqValues(execCtx.proc)
++		}
++		ses.SetSeqLastValue(execCtx.proc)
+ 		queryPlan := execCtx.cw.Plan()
+ 		txnHaveDDL := false
+ 		ws := ses.proc.GetTxnOperator().GetWorkspace()
+```
+
+**File**: `pkg/tests/sqlintegration/procedure_sequence_multi_statement_test.go` (added, +196/-0)
+```diff
+@@ -0,0 +1,196 @@
++// Copyright 2026 Matrix Origin
++//
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++// http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++
++package sqlintegration
++
++import (
++	"context"
++	"database/sql"
++	"fmt"
++	"testing"
++	"time"
++
++	"github.com/matrixorigin/matrixone/pkg/embed"
++	"github.com/stretchr/testify/require"
++)
++
++func TestProcedureSequenceMultiStatementRequest(t *testing.T) {
++	runSQLIntegration(t, func(c embed.Cluster) {
++		cn, err := c.GetCNService(0)
++		require.NoError(t, err)
++		ctx, cancel := context.WithTimeout(context.Background(), 3*time.Minute)
++		defer cancel()
++
++		db, err := sql.Open("mysql", fmt.Sprintf("dump:111@tcp(127.0.0.1:%d)/?multiStatements=true", cn.GetServiceConfig().CN.Frontend.Port))
++		require.NoError(t, err)
++		defer func() { _ = db.Close() }()
++		conn, err := db.Conn(ctx)
++		require.NoError(t, err)
++		defer func() {
++			if err := conn.Close(); err != nil {
++				t.Errorf("close pinned connection: %v", err)
++			}
++			if err := db.Close(); err != nil {
++				t.Errorf("close connection pool: %v", err)
++			}
++			cleanupSQLIntegration(t, cn, "drop database if exists issue35638_multistmt")
++		}()
++
++		exec := func(statement string) {
++			t.Helper()
++			_, err := conn.ExecContext(ctx, statement)
++			require.NoError(t, err, statement)
++		}
++		exec("create database issue35638_multistmt")
++		exec("use issue35638_multistmt")
++		exec("create sequence s as bigint start with 1 no cycle")
++		exec("create procedure p_next() 'begin select NEXTVAL(''s''); end'")
++		exec("create procedure p_select_then_set() 'begin declare last_seen bigint; declare current_seen bigint; select NEXTVAL(''s''); set last_seen = LASTVAL(); set current_seen = CURRVAL(''s''); set @captured = last_seen; set @curr_captured = current_seen; end'")
++		exec("create procedure p_set_then_select() 'begin declare before_seen bigint; declare after_seen bigint; set before_seen = LASTVAL(); select NEXTVAL(''s''); set after_seen = LASTVAL(); set @before_select = before_seen; set @after_select = after_seen; select CURRVAL(''s''); end'")
++		exec("create sequence error_s as bigint minvalue 0 start with 1 maxvalue 2 no cycle")
++		exec("create procedure p_error_direct() 'begin set @direct_error = 0 + NEXTVAL(''error_s'') + NEXTVAL(''error_s''); end'")
++		exec("create sequence nested_set_s as bigint start with 1 no cycle")
++		exec("create procedure p_inner_set() 'begin declare captured bigint; select NEXTVAL(''nested_set_s''); set captured = LASTVAL(); set @inner_captured = captured; end'")
++		exec("create procedure p_outer_set() 'begin call p_inner_set(); set @outer_last = LASTVAL(); end'")
++
++		type resultSet struct {
++			columnCount int
++			rows        [][]string
++		}
++		queryAll := func(statement string) []resultSet {
++			t.Helper()
++			rows, err := conn.QueryContext(ctx, statement)
++			require.NoError(t, err, statement)
++			defer func() { _ = rows.Close() }()
++
++			var sets []resultSet
++			for {
++				columns, err := rows.Columns()
++				require.NoError(t, err, statement)
++				set := resultSet{columnCount: len(columns)}
++				for rows.Next() {
++					values := make([]sql.NullString, len(columns))
++					destinations := make([]any, len(columns))
++					for i := range values {
++						destinations[i] = &values[i]
++					}
++					require.NoError(t, rows.Scan(destinations...), statement)
++					row := make([]string, len(columns))
++					for i, value := range values {
++						require.True(t, value.Valid, statement)
++						row[i] = value.String
++					}
++					set.rows = append(set.rows, row)
++				}
++				require.NoError(t, rows.Err(), statement)
++				sets = append(sets, set)
++				if !rows.NextResultSet() {
++					require.NoError(t, rows.Err(), statement)
++					break
++				}
++			}
++			require.NoError(t, rows.Close(), statement)
++			return sets
++		}
++		requireRow := func(sets []resultSet, index int, want ...string) {
++			t.Helper()
++			require.Greater(t, len(sets), index)
++			require.Len(t, sets[index].rows, 1)
++			require.Equal(t, want, sets[index].rows[0])
++		}
++		state := func(want ...string) {
++			t.Helper()
++			sets := queryAll("select CURRVAL('s'), LASTVAL(), last_seq_num, is_called from s")
++			require.Len(t, sets, 1)
++			requireRow(sets, 0, want...)
++		}
++
++		// Seed the caller's sequence snapshot in an earlier request.
++		sets := queryAll("select NEXTVAL('s')")
++		require.Len(t, sets, 1)
++		requireRow(sets, 0, "1")
++
++		// database/sql exposes the procedure row and final SELECT as row-producing
++		// result sets; CALL's trailing OK packet is not exposed as a Rows result
+```
+
+**File**: `test/distributed/cases/sequence/issue_35479.result` (added, +143/-0)
+```diff
+@@ -0,0 +1,143 @@
++drop database if exists issue35479;
++create database issue35479;
++use issue35479;
++create sequence s as bigint start with 1 no cycle;
++create sequence other_s as bigint start with 1 no cycle;
++create sequence previous_s as bigint start with 1 no cycle;
++create sequence direct_s as bigint start with 1 no cycle;
++create procedure p_next() 'begin select nextval(''s''); end';
++create procedure p_previous() 'begin select currval(''previous_s''); select lastval(); end';
++create procedure p_multi() 'begin select nextval(''s''); select nextval(''s''); select nextval(''other_s''); select currval(''s''); select currval(''other_s''); select lastval(); end';
++select nextval('previous_s') as n;
++➤ n[12,65535,0]  𝄀
++1
++select nextval('direct_s') as n;
++➤ n[12,65535,0]  𝄀
++1
++select currval('direct_s') as n;
++➤ n[12,65535,0]  𝄀
++1
++call p_previous();
++➤ currval(previous_s)[12,65535,0]  𝄀
++1
++select currval('previous_s') as curr_previous, lastval() as last_val;
++➤ curr_previous[12,65535,0]  ¦  last_val[12,65535,0]  𝄀
++1  ¦  1
++call p_next();
++➤ nextval(s)[12,65535,0]  𝄀
++1
++select currval('s') as curr_s, lastval() as last_val;
++➤ curr_s[12,65535,0]  ¦  last_val[12,65535,0]  𝄀
++1  ¦  1
++select last_seq_num,is_called from s;
++➤ last_seq_num[-5,64,0]  ¦  is_called[-7,1,0]  𝄀
++1  ¦  1
++call p_next();
++➤ nextval(s)[12,65535,0]  𝄀
++2
++select currval('s') as curr_s, lastval() as last_val;
++➤ curr_s[12,65535,0]  ¦  last_val[12,65535,0]  𝄀
++2  ¦  2
++select last_seq_num,is_called from s;
++➤ last_seq_num[-5,64,0]  ¦  is_called[-7,1,0]  𝄀
++2  ¦  1
++call p_multi();
++➤ nextval(s)[12,65535,0]  𝄀
++3
++select currval('s') as curr_s, currval('other_s') as curr_other, lastval() as last_val;
++➤ curr_s[12,65535,0]  ¦  curr_other[12,65535,0]  ¦  last_val[12,65535,0]  𝄀
++4  ¦  1  ¦  1
++select last_seq_num,is_called from s;
++➤ last_seq_num[-5,64,0]  ¦  is_called[-7,1,0]  𝄀
++4  ¦  1
++select last_seq_num,is_called from other_s;
++➤ last_seq_num[-5,64,0]  ¦  is_called[-7,1,0]  𝄀
++1  ¦  1
++select nextval('s') as n;
++➤ n[12,65535,0]  𝄀
++5
++select currval('s') as curr_s, lastval() as last_val;
++➤ curr_s[12,65535,0]  ¦  last_val[12,65535,0]  𝄀
++5  ¦  5
++use issue35479;
++select currval('s');
++internal error: Currvalue of s in current session is not initialized
++select lastval();
++internal error: Last value of current session is not initialized.
++select nextval('s') as n;
++➤ n[12,65535,0]  𝄀
++6
++select currval('s') as curr_s, lastval() as last_val;
++➤ curr_s[12,65535,0]  ¦  last_val[12,65535,0]  𝄀
++6  ¦  6
++select currval('s') as curr_s, lastval() as last_val;
++➤ curr_s[12,65535,0]  ¦  last_val[12,65535,0]  𝄀
++5  ¦  5
++select nextval('s') as n;
++➤ n[12,65535,0]  𝄀
++7
++select currval('s') as curr_s, lastval() as last_val;
++➤ curr_s[12,65535,0]  ¦  last_val[12,65535,0]  𝄀
++7  ¦  7
++create sequence bounded_s as bigint minvalue 0 start with 1 maxvalue 1 no cycle;
++create procedure p_bounded() 'begin select nextval(''bounded_s''); end';
++call p_bounded();
++➤ nextval(bounded_s)[12,65535,0]  𝄀
++1
++select currval('bounded_s') as curr_s, lastval() as last_val;
++➤ curr_s[12,65535,0]  ¦  last_val[12,65535,0]  𝄀
++1  ¦  1
++call p_bounded();
++internal error: Reached maximum value of sequence bounded_s
++select currval('bounded_s') as curr_s, lastval() as last_val;
++➤ curr_s[12,65535,0]  ¦  last_val[12,65535,0]  𝄀
++1  ¦  1
++select last_seq_num,is_called from bounded_s;
++➤ last_seq_num[-5,64,0]  ¦  is_called[-7,1,0]  𝄀
++1  ¦  1
++create sequence set_s as bigint start with 1 no cycle;
++create procedure p_select_then_set() 'begin declare last_seen bigint; declare current_seen bigint; select nextval(''set_s''); set last_seen = lastval(); set current_seen = currval(''set_s''); set @captured = last_seen; set @curr_captured = current_seen; end';
++create procedure p_set_then_select() 'begin declare before_seen bigint; declare after_seen bigint; set before_seen = lastval(); select nextval(''set_s''); set after_seen = lastval(); set @before_select = before_seen; set @after_select = after_seen; set @after_curr = currval(''set_s''); end';
++create sequence error_set_s as bigint minvalue 0 start with 1 maxvalue 2 no cycle;
++create procedure p_error_direct() 'begin set @direct_error = 0 + nextval(''error_set_s'') + nextval(''error_set_s''); end';
++create sequence nested_set_s as bigint start with 1 no cycle;
++create procedure p_inner_set() 'begin declare captured bigint; select nextval(''nested_set_s''); set captured = lastval(); set @inner_captured = captured; end';
++create procedure p_outer_set() 'begin call p_inner_set(); set @outer_last = lastval(); end';
++select nextval('set_s') as n;
++➤ n[12,65535,0]  𝄀
++1
++call p_select_then_set();
++➤ nextval(set_s)[12,65535,0]  𝄀
++2
++select @captured as captured, @curr_captured as curr_captured, currval('set_s') as curr_s, lastval() as last_val, last_seq_num, is_called from set_s;
++➤ captured[12,65535,0]  ¦  curr_captured[12,65535,0]  ¦  curr_s[12,65535,0]  ¦  last_val[12,65535,0]  ¦  last_seq_num[-5,
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #35886** (2026-12-23): disttae: avoid scanning unrelated CN statistics on logtail unsubscribe [4.2-dev] (@LeftHandCold)
-- **PR #35878** (2026-12-23): [4.2-dev] test(iscp): wait for each async IVFFLAT index before checking top-k results (@VioletQwQ-0)
-- **PR #35876** (2026-12-24): sql: support JSON_MEMBER_OF, JSON_GROUP_ARRAY and JSON_GROUP_OBJECT aliases (@VioletQwQ-0)
-- **PR #35867** (2026-12-23): fix(fulltext): prevent stale matches after early updates to async clones (@VioletQwQ-0)
-- **PR #35864** (2026-12-23): fix(plan): resolve mixed JSON results in IFNULL, IF and CASE (@VioletQwQ-0)
-- **PR #35862** (2026-12-23): docs: explain FULLTEXT and FULLTEXT2 relevance scoring and session settings (@VioletQwQ-0)
+- **PR #36153** (2026-12-25): test(embed): verify PITR recovery windows across session time zones (@XuPeng-SH)
+- **PR #36143** (2026-12-25): fix: preserve FLOAT and DOUBLE key identity in Data Branch predicates (@VioletQwQ-0)
+- **PR #36139** (2026-12-25): perf(sql): skip proven constant ORDER BY prefixes in Top comparisons (@aptend)
+- **PR #36136** (2026-12-25): Keep parallel INFILE reads on the ingress CN for node-local files (@iamlinjunhong)
+- **PR #36134** (2026-12-25): test(cdc): verify account PITR coverage and task membership after drop (@XuPeng-SH)
+- **PR #36126** (2026-12-25): [4.2-dev] fix(hakeeper): replace log members whose store never registered (#36096) (@jiangxinmeng1)
 
 ---
 
@@ -3796,52 +4367,71 @@ Please verify the user-visible SQL results in MySQL mode after merge. A JSON nul
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. sql): prevent a filter from failing on rows that other filters drop
+## X. preserve FLOAT and DOUBLE key identity in Data Branch predicates
 
 **RULE**:
-When implementing operations in `pkg/sql/colexec/filter/filter.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in matrixorigin/matrixone. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/embed/branch_diff_float_replay_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in matrixorigin/matrixone. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4c1422a3`: sql): prevent a filter from failing on rows that other filters drop. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2af5de05`: preserve FLOAT and DOUBLE key identity in Data Branch predicates. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/sql/colexec/filter/filter.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/embed/branch_diff_float_replay_test.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	filter.ctr.retry.Reset()
-func (filter *Filter) Call(proc *process.Process) (_ vm.CallResult, err error) {
-	order := filter.ctr.retry.Begin(len(filter.ctr.allExecutors))
-	defer filter.ctr.retry.FirstError(&err)
-	for pos := 0; pos < len(order); pos++ {
-		i := order[pos]
-		if firstInvocation && !filter.OwnsConstantCastWarnings && i >= len(filter.ctr.runtimeExecutors) && !filter.ctr.retry.Retried(i) {
-			if filter.postpone(proc, pos, i, err, filterBat, nil) {
-				pos--
-				continue
-			}
-// postpone moves filter i, which failed at position pos, behind the others if
-// they may drop the row it failed on. An assertion reports its violation as an
-// error and is never postponed.
-func (filter *Filter) postpone(proc *process.Process, pos, i int, err error, bat *batch.Batch, mask *bitmap.Bitmap) bool {
-	static := i - len(filter.ctr.runtimeExecutors)
-	return static >= 0 && !filter.IsAssert &&
-		filter.ctr.retry.Postpone(proc, pos, err, filter.FilterExprs, len(filter.ctr.runtimeExecutors), filter.ctr.allExecutors[i], bat, mask)
-}
+// Copyright 2026 Matrix Origin
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
 
+package embed
+
+import (
+	"context"
+	"database/sql"
+	"fmt"
+	"os"
+	"path/filepath"
+	"testing"
+	"time"
+
+	"github.com/matrixorigin/matrixone/pkg/common/sqlquote"
+	"github.com/matrixorigin/matrixone/pkg/sql/parsers"
+	"github.com/stretchr/testify/require"
+)
+
+func TestDataBranchDiffReplayFloatRows(t *testing.T) {
+	RunSingleCNBaseClusterTests(t, func(c Cluster) {
+		db := openIcebergTestDB(t, c)
+		defer db.Close()
+
+		const schema = "branch_diff_float_replay"
+		mustExec(t, db, "create database "+schema)
+		defer func() { mustExec(t, db, "drop database "+schema) }()
+
+		for _, tc := range []struct {
+			name    stri
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-func (filter *Filter) Call(proc *process.Process) (vm.CallResult, error) {
-	for i := range filter.ctr.allExecutors {
-		if firstInvocation && !filter.OwnsConstantCastWarnings && i >= len(filter.ctr.runtimeExecutors) {
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4c1422a3` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2af5de05` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

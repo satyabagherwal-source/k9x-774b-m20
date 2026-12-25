@@ -21864,3 +21864,5 @@ Every entry in this ledger must capture:
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `26eedeb4` | Multi-dimensional audit evidence | 2026-12-25T12:32:55.376Z |
 | `learn-github-beautifulrem-tdl-next` | `https://github.com/beautifulrem/tdl-next` | `3fa997f1` | Multi-dimensional audit evidence | 2026-12-25T12:37:41.203Z |
 | `learn-github-patrickdevivo-askgit` | `https://github.com/patrickdevivo/askgit` | `43086dff` | Multi-dimensional audit evidence | 2026-12-25T13:02:12.371Z |
+| `learn-github-stencil-hq-tern` | `https://github.com/stencil-hq/tern` | `fa1ef9ea` | Multi-dimensional audit evidence | 2026-12-25T13:23:51.469Z |
+| `learn-github-matrixorigin-matrixone` | `https://github.com/matrixorigin/matrixone` | `6c89baeb` | Multi-dimensional audit evidence | 2026-12-25T13:24:04.501Z |

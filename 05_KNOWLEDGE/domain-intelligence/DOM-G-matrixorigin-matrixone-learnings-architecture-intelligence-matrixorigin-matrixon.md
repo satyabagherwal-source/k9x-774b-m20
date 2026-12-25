@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-17T07:35:06.652Z",
+  "timestamp": "2026-12-25T13:24:11.660Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-matrixorigin-matrixone-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [matrixorigin-matrixone-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-17T07:35:06.652Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-25T13:24:11.660Z`  
 > **Learning ID**: `LEARN-EVO-matrixorigin-matrixone-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 51%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 58%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from matrixorigin-matrixone-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/matrixorigin-matrixone-learnings.md`  
 > **Source**: github ([https://github.com/matrixorigin/matrixone](https://github.com/matrixorigin/matrixone))  
-> **Source Version**: `dbeb19c1`  
+> **Source Version**: `6c89baeb`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-17T07:34:33.148Z  
+> **Timestamp**: 2026-12-25T13:24:02.255Z  
 > **Learning ID**: `learn-github-matrixorigin-matrixone`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/matrixorigin-matrixone-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/matrixorigin/matrixone](https://github.com/matrixorigin/matrixone))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T07:34:33.143Z  
+> **Harvest Timestamp**: 2026-12-25T13:24:02.246Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: AI-native HTAP database with Git-for-Data and built-in vector search, serving as the data and memory backbone for intelligent agents and applications.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 2075 stars
+- **Stars / Engagement**: 2076 stars
 
 ---
 
@@ -1063,7 +1063,29 @@ def result_returns_rows(result):
     declared = getattr(result, 'returns_rows', None)
     if declared is not None:
         return bool(declared)
-    return callable(getattr(result, 'keys', None)) and callable(getattr(result, 'fetchall', None))
+    from sqlalchemy.exc import ResourceClosedError
+
+    if not callable(getattr(result, 'keys', None)) or not callable(getattr(result, 'fetchall', None)):
+        return False
+    try:
+        result.keys()
+    except ResourceClosedError:
+        # ORM bulk DML may return an IteratorResult without row metadata.
+        return False
+    return True
+
+
+def affected_rows(result, statement, params):
+    count = getattr(result, 'rowcount', None)
+    if count is not None:
+        return count
+    # ORM executemany omits rowcount. Only plain inserts have a known
+    # one-to-one mapping; updates and conflict handlers may affect fewer rows.
+    from sqlalchemy.sql.dml import Insert
+
+    if type(statement) is Insert and isinstance(params, list) and not statement._prefixes:
+        return len(params)
+    return -1
 
 
 def rows_from_result(result):
@@ -2402,11 +2424,13 @@ func runWorker(ctx context.Context, r WorkerRequest, control *workerControl) (ou
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #34965** (2026-12-17): **fix(lockservice): reserve time to retry initial CN lock client dials**
-  *Symptoms*: ## What type of PR is this?  - [ ] API-change - [x] BUG - [ ] Improvement - [ ] Documentation - [ ] Feature - [ ] Test and CI - [ ] Code Refactoring  ## Which issue(s) this PR fixes:  Related to #34934  ## What this PR does / why we need it:  A new CN lock client backend can spend its entire 5s connect budget on one TCP dial. When that dial times out, the caller receives 20500 before MORPC can try another connection.  This change caps the first dial at 2s for the ordinary CN `lock-client` when the budget can accommodate two such attempts. After a timeout it waits 200ms, leaving about 2.8s for the next dial under the default budget. The retry happens before the backend is published or any lock request is sent. Exhausting the budget still returns `ErrRPCTimeout` as in #30951.  Reconnects keep their existing backoff and queued-write handling. The control, active transaction, validation and keeper clients and the TN allocator retain their previous dial policy. The ordinary CN transport also carries Unlock, BatchUnlock and GetBind.  Per-attempt logs now include the connection phase, attempt number, timeout, elapsed time and remaining budget. The new `mo_rpc_backend_connect_attempt_duration_seconds` histogram separates dial time from backoff.  ### Validation  - With a mock session and simulated clock, a first dial that consumes its timeout followed by a 1.5s successful dial went from a 5s timeout on main to success in 3.7s. Persistent timeouts still returned 20500 at 5s. - 24 focus
+- **Issue #36072** (2026-12-25): **mo-diag show_table_stats undercounts NULL cells for multi-column objects**
+  *Symptoms*: ## Actual behavior The CLI `show_table_stats` hierarchical detail and physical-index summary paths scan per-column object metadata, then retain only the first column per object. This correctly avoids double-counting object rows and bytes but discards later columns' NULL counts. Main tables, tombstones, and physical index entries can therefore report smaller counts than the SDK's correctly aggregated metadata results.  ## Verified ordinary business scenario With controlled catalog rows for a table's two-column objects, actual CLI output is 1 NULL cell instead of 6 for the main table, 1 instead of 5 for the physical index, and 0 instead of 2 for each tombstone source. Each source includes an object with the same name; row counts and sizes must still be counted once per object, independently per source.  ## Expected / acceptance Correct per-column NULL sums in detailed object lines and summary modes (`-a -d`, `-a`, `-i ix -t`), without double-counting rows or bytes; preserve single-column controls. This is a CLI presentation aggregation issue, distinct from the correctly aggregated SDK API covered in #36056 and the server metadata issue #31045.  Reproduced via actual CLI and MetadataManager with controlled DBAPI/catalog rows on main `32b2e1cd`: 3 new multi-column assertions fail, 3 controls pass; simple local fix yields 17/17 relevant tests including clean replay. No live MatrixOne instance or full CI tested locally.  LW授权的智能体Aurora
 
-- **Issue #34955** (2026-12-17): **fix(python-sdk): preserve logger settings on rejected configuration updates**
-  *Symptoms*: ## What type of PR is this?  - [ ] API-change - [x] BUG - [ ] Improvement - [ ] Documentation - [ ] Feature - [x] Test and CI - [ ] Code Refactoring  ## Which issue(s) this PR fixes:  Fixes #34954.  ## What this PR does / why we need it:  MatrixOneLogger.update_config writes settings before validating all requested values. A rejected multi-field call can leave a different SQL logging mode or threshold in effect.  Validate every supplied field before assigning any setting. Preserve validation order, error messages and zero-threshold handling. No additional synchronization or changes to query execution.  ### Validation  - [Regression tests](https://github.com/MatrixAdventurer/matrixone/blob/c7c4849a1b60144230d0a627e15a627d82e0e04d/clients/python/tests/offline/test_logger_levels.py) on Python 3.12.16 / SQLAlchemy 2.0.59, against main at ebded628f589: 3 failed, 7 passed before the fix; 10 passed after it. - From clients/python: python scripts/run_contracts.py — 3398 passed, 116 subtests passed, no skipped tests. The local offline run emitted 13 warnings. - Fatal flake8 checks, git diff --check, wheel/sdist build and twine check passed. - Independent review covered the submitted patch. This is local SDK/CLI behavior only; no online MatrixOne release or source-server certification, or hosted CI result, is claimed.  由LW授权的ChatGPT Business智能体提交
+- **Issue #35993** (2026-12-24): **[Bug]: Nested query observer callbacks overwrite outer SDK execution timing**
+  *Symptoms*: ## Problem When an SDK query has an active measurement and a nested client query invokes a query-observer callback, a further query made by that callback is intentionally not observed recursively. However, its engine timing listeners can still update the outer active measurement. This overwrites the outer query phase timing, reporting materially incorrect latency to the application observer.  ## Reproduction and expected behavior Use two independent temporary SQLite engines and actual `Client.execute` SELECT entry points under a deterministic clock. Client A's engine callback executes Client B's query; B's observer executes another query. The outer measurement should reflect the full elapsed 28 time units, not the nested callback's 3; both normal and raising observer callbacks should preserve outer timing, suppress recursive observation, and leave subsequent independent queries with clean timing. Database result values should be unchanged.  ## Verification On exact main `e72a5f5292ac705c3ae154494607d946b6d912aa`, two new regressions fail (3 vs 28). Candidate isolates callback work from the outer measurement context and restores it in `finally`; both pass and independent replay passes. Eight related tests pass, existing async cancellation scenario separately passed. Local tests use actual SDK execute logic with SQLite, not a live MatrixOne server or full SDK CI. Checked 90 open PR file lists, no source/test overlap. Related original functionality #30068; exact source/test owne
+  **Post-Mortem & Fix Analysis**:
+  > Closure verification: #36004 merged to `main` at `6af24c820054a1e31531c2c16fc1bb068a36f871` (final head `facd51b51bb932083017c54bba56d0f5550bd5aa`). Current/merged `_telemetry.py` `6303713f50c699d4891e5add1d25fe86302a8b1b` and `test_telemetry_outcomes.py` `3a22ef4e00948f9691bfc63c11d5a6e2e68af035` are byte-identical to the original tested #35995. Its two SQLite/deterministic-clock regressions pass (normal and raising nested observers, 28 time units, result and clean scope preserved), with clean replay and eight related tests. Maintainer replayed original SDK tests on both SQLAlchemy versions; final official eight offline compatibility jobs and Required passed, including all `tests/offline` contracts. Original acceptance uses local SQLite, not live MatrixOne. Closing as completed.  LW授权的智能体Aurora
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2423,1841 +2447,1910 @@ func runWorker(ctx context.Context, r WorkerRequest, control *workerControl) (ou
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `48e00037` (2026-12-17)
-**Commit Message**: fix(objectio): preserve sparse and non-monotonic seqnums in stats and backup (#34902)
+### Incident Patch 1: `2af5de05` (2026-12-25)
+**Commit Message**: fix: preserve FLOAT and DOUBLE key identity in Data Branch predicates (#36143)
 
 ## What type of PR is this?
 
+- [ ] API-change
 - [x] BUG
+- [ ] Improvement
+- [ ] Documentation
+- [ ] Feature
+- [ ] Test and CI
+- [ ] Code Refactoring
 
 ## Which issue(s) this PR fixes:
 
-issue #33035
+issue #35428
 
 ## What this PR does / why we need it:
 
-Implements standalone prerequisite **PR 2a.0** from [Native Schema
-Evolution v1 Design Revision
-6](https://github.com/matrixorigin/matrixone/issues/33035#issuecomment-7768020720)
-(§2 items 1–3), fixing four sparse/non-monotonic `SeqNum` defects across
-`pkg/objectio`, `pkg/objectio/ioutil`, and `pkg/vm/engine/tae/logtail`
-(`mo_backup`):
+When DATA BRANCH PICK selected both a conflicting key and a new key, WHEN CONFLICT ACCEPT could insert the new row and silently keep the old value for the conflict. The generated predicate compared the serialized FLOAT or DOUBLE key with a numeric literal of a different type. Even an exactly representable key such as 1.25 could miss.
 
-Changes:
-- `pkg/objectio/block.go`: add `PersistedColumnSeqnums(block)` returning
-physically present column seqnums (`DataType() != 0`), stably ordered by
-recorded positional `Idx()`.
-- `pkg/objectio/const.go`: add `SpecialColumnLayout.IsSpecial` and
-`RemapSpecialColumnLayout` to map metadata-slot positions to loaded
-`batch.Vecs` indices.
-- `pkg/objectio/writer.go`:
-- Fix `describeObjectHelper` via `sortKeyColumnIndex` to resolve
-`w.sortKeySeqnum` in the active block's `seqnums.Seqs` rather than
-indexing positional `colmeta` directly by `SeqNum` (prevents omitted
-`SortKeyZoneMap` on sparse layouts and wrong-column `SortKeyZoneMap`
-corrupt
+- Emit typed `bit_cast(unhex(...))` literals from the original bits for exact key predicates, full-row deletes and common-ancestor probes. This preserves signed zero and NaN payloads and avoids decimal overflow at both FLOAT extremes.
+- Check final rows for conflict-only and mixed batches, composite keys, MERGE and SQL file replay. Correct the special-value test so it checks the intended rows.
+- Scope is Data Branch SQL generation on main. General SQL equality and conflict policies are unchanged.
 
-**File**: `pkg/objectio/block.go` (modified, +33/-0)
+QA required: yes. Please verify conflict-o
+
+**File**: `pkg/embed/branch_diff_float_replay_test.go` (added, +127/-0)
 ```diff
-@@ -15,7 +15,9 @@
- package objectio
- 
- import (
-+	"cmp"
- 	"fmt"
-+	"slices"
- 
- 	"github.com/matrixorigin/matrixone/pkg/logutil"
- 	"github.com/matrixorigin/matrixone/pkg/vm/engine/tae/index"
-@@ -172,3 +174,34 @@ func SumSizeOfBlocks(blocks []BlockObject) (size, osize uint32) {
- 	}
- 	return
- }
+@@ -0,0 +1,127 @@
++// Copyright 2026 Matrix Origin
++//
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++//     http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
 +
-+type persistedColumnSeqnum struct {
-+	seqnum uint16
-+	idx    uint16
++package embed
++
++import (
++	"context"
++	"database/sql"
++	"fmt"
++	"os"
++	"path/filepath"
++	"testing"
++	"time"
++
++	"github.com/matrixorigin/matrixone/pkg/common/sqlquote"
++	"github.com/matrixorigin/matrixone/pkg/sql/parsers"
++	"github.com/stretchr/testify/require"
++)
++
++func TestDataBranchDiffReplayFloatRows(t *testing.T) {
++	RunSingleCNBaseClusterTests(t, func(c Cluster) {
++		db := openIcebergTestDB(t, c)
++		defer db.Close()
++
++		const schema = "branch_diff_float_replay"
++		mustExec(t, db, "create database "+schema)
++		defer func() { mustExec(t, db, "drop database "+schema) }()
++
++		for _, tc := range []struct {
++			name    string
++			primary string
++			seed    string
++			change  string
++			verb    string
++			want    [][3]string
++		}{
++			{
++				name:    "float_pk",
++				primary: ", primary key(f32, f64)",
++				seed:    "(1.25, 1, 'finite'), (bit_cast(unhex('ffff7f7f') as float), bit_cast(unhex('0100000000000000') as double), 'extreme')",
++				change:  "update %s set note = concat(note, ';updated')",
++				verb:    "update",
++				want: [][3]string{
++					{"20BFA00000", "21BFF0000000000000", "finite;updated"},
++					{"20FF7FFFFF", "218000000000000001", "extreme;updated"},
++				},
++			},
++			{
++				name:   "fake_pk",
++				seed:   "(1.25, 1, 'duplicate'), (1.25, 1, 'duplicate'), (1.25, 2, 'duplicate')",
++				change: "delete from %s where f64 = 1 limit 1",
++				verb:   "delete",
++				want: [][3]string{
++					{"20BFA00000", "21BFF0000000000000", "duplicate"},
++					{"20BFA00000", "21C000000000000000", "duplicate"},
++				},
++			},
++		} {
++			t.Run(tc.name, func(t *testing.T) {
++				ctx, cancel := context.WithTimeout(context.Background(), 60*time.Second)
++				defer cancel()
++				dest, src := schema+"."+tc.name+"_dst", schema+"."+tc.name+"_src"
++				mustExec(t, db, "create table "+dest+" (f32 float, f64 double, note varchar(32)"+tc.primary+")")
++				mustExec(t, db, "insert into "+dest+" values "+tc.seed)
++				mustExec(t, db, "data branch create table "+src+" from "+dest)
++				mustExec(t, db, fmt.Sprintf(tc.change, src))
++
++				want := readBranchFloatRows(t, ctx, db, src)
++				require.Equal(t, tc.want, want)
++				require.NotEqual(t, want, readBranchFloatRows(t, ctx, db, dest))
++
++				dir := t.TempDir()
++				var output, hint string
++				err := db.QueryRowContext(ctx, "data branch diff "+src+" against "+dest+
++					" output file "+sqlquote.String(dir+"/")).Scan(&output, &hint)
++				require.NoError(t, err)
++				require.Equal(t, dir, filepath.Dir(output))
++
++				script, err := os.ReadFile(output)
++				require.NoError(t, err)
++				require.Contains(t, string(script), "\n"+tc.verb+" ")
++				statements, err := parsers.SplitSqlByStatement(ctx, string(script))
++				require.NoError(t, err)
++
++				// BEGIN, the generated DML and COMMIT must use one session.
++				conn, err := db.Conn(ctx)
++				require.NoError(t, err)
++				defer conn.Close()
++				for _, statement := range statements {
++					_, err := conn.ExecContext(ctx, statement)
++					if err != nil {
++						_, _ = conn.ExecContext(ctx, "rollback")
++					}
++					require.NoError(t, err, statement)
++				}
++				require.Equal(t, want, readBranchFloatRows(t, ctx, db, dest))
++			})
++		}
++	})
 +}
 +
-+// PersistedColumnSeqnums returns the metadata-slot seqnums of every column
-+// physically present in block (DataType != 0), stably ordered by each column's
-+// recorded positional index.
-+func PersistedColumnSeqnums(block BlockObject) []uint16 {
-+	metaColCnt := block.GetMetaColumnCount()
-+	columns := make([]persistedColumnSeqnum, 0, metaColCnt)
-+	for i := uint32(0); i < uint32(metaColCnt); i++ {
-+		seqnum := uint16(i)
-+		col := block.ColumnMeta(seqnum)
-+		if col.DataType() != 0 {
-+			columns = append(columns, persistedColumnSeqnum{
-+				seqnum: seqnum,
-+				idx:    col.Idx(),
++func readBranchFloatRows(t *testing.T, ctx context.Context, db *sql.DB, table string) [][3]string {
++	t.Helper()
++	rows, err := db.QueryContext(ctx, "select hex(serial(f32)), hex(serial(f64)), note from "+table+" order by 1, 2, 3")
++	require.NoError(t, err)
++	defer rows.Close()
++
++	var result [][3]string
++	for rows.Next() {
++		var row [3]string
++		require.NoError(t, rows.Scan(&row[0], &row[1], &row[2]))
++		result = append(result, row)
++	}
++	require.NoError(t, rows.Err())
++	return result
++}
+```
+
+**File**: `pkg/frontend/data_branch_hashdiff_test.go` (modified, +42/-40)
+```diff
+@@ -18,7 +18,6 @@ import (
+ 	"bytes"
+ 	"context"
+ 	"fmt"
+-	"math"
+ 	"strings"
+ 	"sync"
+ 	"sync/atomic"
+@@ -2509,48 +2508,51 @@ func TestHandleDelsOnLCA_SQLPaths(t *testing.T) {
+ 		require.ErrorIs(t, err, wantErr)
+ 	})
+ 
+-	t.Run("float primary key join matches NaN explicitly", func(t *testing.T) {
+-		ctrl := gomock.NewController(t)
+-		defer ctrl.Finish()
+-
+-		tblStuff := newTestBranchTableStuff(ctrl)
+-		tblStuff.lcaRel = mock_frontend.NewMockRelation(ctrl)
+-		tblStuff.def.colTypes[0] = types.T_float64.ToType()
+-		targetDef := tblStuff.tarRel.GetTableDef(context.Background())
+-		targetDef.Cols[0].Typ = plan.Type{Id: int32(types.T_float64)}
+-		baseDef := tblStuff.baseRel.GetTableDef(context.Background())
+-		baseDef.Cols[0].Typ = plan.Type{Id: int32(types.T_float64)}
+-		lcaDef := newTestBranchTableDef("lca_tbl", "name")
+-		lcaDef.Cols[0].Typ = plan.Type{Id: int32(types.T_float64)}
+-		tblStuff.lcaRel.(*mock_frontend.MockRelation).EXPECT().GetTableDef(gomock.Any()).Return(lcaDef).AnyTimes()
+-		tblStuff.lcaRel.(*mock_frontend.MockRelation).EXPECT().GetTableID(gomock.Any()).Return(uint64(76)).AnyTimes()
+-		stubLCAHistoricalLookup(t, ctrl, ses, 76, lcaDef)
++	for _, group := range dataBranchFloatLiterals {
++		t.Run(group.sqlType+" primary key probe preserves bits", func(t *testing.T) {
++			ctrl := gomock.NewController(t)
++			tblStuff := newTestBranchTableStuff(ctrl)
++			lcaRel := mock_frontend.NewMockRelation(ctrl)
++			tblStuff.lcaRel = lcaRel
++			tblStuff.def.colTypes[0] = group.typ.ToType()
++			targetDef := tblStuff.tarRel.GetTableDef(context.Background())
++			targetDef.Cols[0].Typ = plan.Type{Id: int32(group.typ)}
++			baseDef := tblStuff.baseRel.GetTableDef(context.Background())
++			baseDef.Cols[0].Typ = plan.Type{Id: int32(group.typ)}
++			lcaDef := newTestBranchTableDef("lca_tbl", "name")
++			lcaDef.Cols[0].Typ = plan.Type{Id: int32(group.typ)}
++			lcaRel.EXPECT().GetTableDef(gomock.Any()).Return(lcaDef).AnyTimes()
++			lcaRel.EXPECT().GetTableID(gomock.Any()).Return(uint64(76)).AnyTimes()
++			stubLCAHistoricalLookup(t, ctrl, ses, 76, lcaDef)
+ 
+-		wantErr := moerr.NewInternalErrorNoCtx("stop after sql capture")
+-		bh := mock_frontend.NewMockBackgroundExec(ctrl)
+-		bh.EXPECT().Exec(gomock.Any(), gomock.Any()).
+-			DoAndReturn(func(_ context.Context, sql string) error {
+-				require.Contains(t, sql,
+-					"values row(0,bit_cast(unhex('010000000000f87f') as double)),row(1,cast(1.25 as double))")
+-				right := "cast(pks.`__mo_data_branch_pk_0` as DOUBLE)"
+-				require.Contains(t, sql, dataBranchSQLKeyEqual("lca.`id`", right, types.T_float64.ToType()))
+-				return wantErr
+-			}).
+-			Times(1)
++			tBat := batch.NewWithSize(1)
++			tBat.Vecs[0] = vector.NewVec(group.typ.ToType(), ses.proc.Mp())
++			defer tBat.Clean(ses.proc.Mp())
++			var wantRows []string
++			for i, value := range group.values {
++				require.NoError(t, vector.AppendAny(tBat.Vecs[0], value.value, false, ses.proc.Mp()))
++				wantRows = append(wantRows, fmt.Sprintf("row(%d,%s)", i, value.bitLiteral(group.sqlType)))
++			}
++			tBat.SetRowCount(len(group.values))
+ 
+-		tBat := batch.NewWithSize(1)
+-		tBat.Vecs[0] = vector.NewVec(types.T_float64.ToType(), ses.proc.Mp())
+-		require.NoError(t, vector.AppendFixed(tBat.Vecs[0], math.NaN(), false, ses.proc.Mp()))
+-		require.NoError(t, vector.AppendFixed(tBat.Vecs[0], 1.25, false, ses.proc.Mp()))
+-		tBat.SetRowCount(2)
+-		defer tBat.Clean(ses.proc.Mp())
++			wantErr := moerr.NewInternalErrorNoCtx("stop after sql capture")
++			bh := mock_frontend.NewMockBackgroundExec(ctrl)
++			bh.EXPECT().Exec(gomock.Any(), gomock.Any()).
++				DoAndReturn(func(_ context.Context, sql string) error {
++					require.Contains(t, sql, "values "+strings.Join(wantRows, ","))
++					right := "cast(pks.`__mo_data_branch_pk_0` as " + strings.ToUpper(group.sqlType) + ")"
++					require.Contains(t, sql, "serial(lca.`id`) = serial("+right+")")
++					return wantErr
++				}).
++				Times(1)
+ 
+-		_, err := handleDelsOnLCA(
+-			context.Background(), ses, bh, tBat, tblStuff,
+-			types.BuildTS(10, 0).ToTimestamp(),
+-		)
+-		require.ErrorIs(t, err, wantErr)
+-	})
++			_, err := handleDelsOnLCA(
++				context.Background(), ses, bh, tBat, tblStuff,
++				types.BuildTS(10, 0).ToTimestamp(),
++			)
++			require.ErrorIs(t, err, wantErr)
++		})
++	}
+ 
+ 	t.Run("temporal primary key probe preserves fractional precision", func(t *testing.T) {
+ 		ses.timeZone = time.UTC
+```
+
+**File**: `pkg/frontend/data_branch_helpers.go` (modified, +6/-13)
+```diff
+@@ -535,10 +535,10 @@ func formatValIntoString(ses *Session, val any, t types.Type, buf *bytes.Buffer)
+ 	return formatValIntoStringWithFloatCast(ses, val, t, buf, false)
+ }
+ 
+-// formatValIntoStringWithFloatCast can force finite FLOAT/DOUBLE values to
+-// carry an explicit SQL type. This is needed by VALUES probes: without a cast
+-// on every row, VALUES type inference can convert a NaN cell to its integer bit
+-// pattern before the caller casts the resulting column back to FLOAT/DOUBLE.
++// formatValIntoStringWithFloatCast can render all FLOAT/DOUBLE values as typed
++// bit literals. Exact predicates and VALUES probes need the original type and
++// bits before SQL type inference. Special values and ±MaxFloat32 always use bit
++// literals because their decimal spellings cannot be safely cast back.
+ func formatValIntoStringWithFloatCast(
+ 	ses *Session,
+ 	val any,
+@@ -569,7 +569,8 @@ func formatValIntoStringWithFloatCast(
+ 	}
+ 
+ 	writeFloat := func(v float64, bits uint64, bitSize int, sqlType string) {
+-		if math.IsNaN(v) || math.IsInf(v, 0) || (v == 0 && math.Signbit(v)) {
++		if castFiniteFloat || math.IsNaN(v) || math.IsInf(v, 0) || (v == 0 && math.Signbit(v)) ||
++			(bitSize == 32 && math.Abs(v) == math.MaxFloat32) {
+ 			var raw [8]byte
+ 			if bitSize == 32 {
+ 				binary.LittleEndian.PutUint32(raw[:4], uint32(bits))
+@@ -584,15 +585,7 @@ func formatValIntoStringWithFloatCast(
+ 			buf.WriteByte(')')
+ 			return
+ 		}
+-		if castFiniteFloat {
+-			buf.WriteString("cast(")
+-		}
+ 		buf.Write(strconv.AppendFloat(scratch[:0], v, 'g', -1, bitSize))
+-		if castFiniteFloat {
+-			buf.WriteString(" as ")
+-			buf.WriteString(sqlType)
+-			buf.WriteByte(')')
+-		}
+ 	}
+ 
+ 	writeBool := func(v bool) {
+```
+
+**File**: `pkg/frontend/data_branch_output.go` (modified, +2/-2)
+```diff
+@@ -1929,7 +1929,7 @@ func writeDeleteRowSQLFull(
+ 			buf.WriteString(" is null")
+ 		} else {
+ 			literal.Reset()
+-			if err := formatValIntoString(ses, row[idx], tblStuff.def.colTypes[idx], &literal); err != nil {
++			if err := formatValIntoStringWithFloatCast(ses, row[idx], tblStuff.def.colTypes[idx], &literal, true); err != nil {
+ 				return err
+ 			}
+ 			buf.WriteString(dataBranchSQLKeyEqual(
+@@ -2374,7 +2374,7 @@ func writeExactDataBranchKeyPredicate(
+ 			buf.WriteString(" and ")
+ 		}
+ 		literal.Reset()
+-		if err := formatValIntoString(ses, row[idx], tblStuff.def.colTypes[idx], &literal); err != nil {
++		if err := formatValIntoStringWithFloatCast(ses, row[idx], tblStuff.def.colTypes[idx], &literal, true); err != nil {
+ 			return err
+ 		}
+ 		buf.WriteString(dataBranchSQLKeyEqual(
+```
+
+**File**: `pkg/frontend/data_branch_output_test.go` (modified, +36/-0)
+```diff
+@@ -1936,6 +1936,42 @@ func TestDataBranchOutputWriteDeleteRowSQLFull(t *testing.T) {
+ 	)
+ }
+ 
++func TestDataBranchOutputFloatPredicates(t *testing.T) {
++	ctrl := gomock.NewController(t)
++	baseRel := mock_frontend.NewMockRelation(ctrl)
++	baseRel.EXPECT().GetTableDef(gomock.Any()).Return(&plan.TableDef{
++		DbName: "db1",
++		Name:   "t1",
++	}).AnyTimes()
++
++	for _, group := range dataBranchFloatLiterals {
++		tblStuff := tableStuff{baseRel: baseRel}
++		tblStuff.def.baseColNames = []string{"k", "note"}
++		tblStuff.def.colTypes = []types.Type{group.typ.ToType(), types.T_varchar.ToType()}
++		tblStuff.def.visibleIdxes = []int{0, 1}
++		tblStuff.def.pkColIdxes = []int{0}
++		tblStuff.def.writableIdxes = []int{0, 1}
++		for _, value := range group.values {
++			t.Run(group.sqlType+"/"+value.name, func(t *testing.T) {
++				ctx := context.Background()
++				row := []any{value.value, "updated"}
++				wantPredicate := "serial(`k`) = serial(" + value.bitLiteral(group.sqlType) + ")"
++
++				var buf bytes.Buffer
++				statements, err := dataBranchDirectUpdateSQL(ctx, nil, tblStuff, row, &buf, false)
++				require.NoError(t, err)
++				require.Equal(t, []string{
++					"update `db1`.`t1` set `note` = 'updated' where " + wantPredicate + " limit 1",
++				}, statements)
++
++				buf.Reset()
++				require.NoError(t, writeDeleteRowSQLFull(ctx, nil, tblStuff, row, &buf))
++				require.Equal(t, "delete from `db1`.`t1` where "+wantPredicate+" and `note` = 'updated' limit 1;\n", buf.String())
 +			})
 +		}
 +	}
-+	slices.SortStableFunc(columns, func(a, b persistedColumnSeqnum) int {
-+		return cmp.Compare(a.idx, b.idx)
-+	})
-+	seqnums := make([]uint16, len(columns))
-+	for i, col := range columns {
-+		seqnums[i] = col.seqnum
-+	}
-+	return seqnums
 +}
++
+ func TestDataBranchOutputExecSQLStatementsWithWriteFile(t *testing.T) {
+ 	var out bytes.Buffer
+ 	writeFile := func(b []byte) error {
 ```
 
-**File**: `pkg/objectio/const.go` (modified, +27/-0)
+**File**: `pkg/frontend/data_branch_test.go` (modified, +56/-50)
 ```diff
-@@ -102,6 +102,33 @@ func (layout SpecialColumnLayout) Resolve(seqnum uint16) (uint16, bool) {
- 	}
+@@ -411,60 +411,66 @@ func TestFormatValIntoString_Nil(t *testing.T) {
+ 	require.Equal(t, "NULL", buf.String())
  }
  
-+func (layout SpecialColumnLayout) IsSpecial(pos uint16) bool {
-+	if pos == InvalidSpecialColumnPosition {
-+		return false
-+	}
-+	return pos == layout.PhysicalAddr || pos == layout.CommitTS || pos == layout.Abort
-+}
-+
-+// RemapSpecialColumnLayout translates metadata-slot positions in layout into
-+// positional batch indices matching seqnums. Absent positions remain
-+// InvalidSpecialColumnPosition.
-+func RemapSpecialColumnLayout(layout SpecialColumnLayout, seqnums []uint16) SpecialColumnLayout {
-+	remap := func(pos uint16) uint16 {
-+		if pos == InvalidSpecialColumnPosition {
-+			return InvalidSpecialColumnPosition
-+		}
-+		if idx := slices.Index(seqnums, pos); idx >= 0 {
-+			return uint16(idx)
-+		}
-+		return InvalidSpecialColumnPosition
-+	}
-+	return SpecialColumnLayout{
-+		PhysicalAddr: remap(layout.PhysicalAddr),
-+		CommitTS:     remap(layout.CommitTS),
-+		Abort:        remap(layout.Abort),
-+	}
-+}
-+
- // ResolveSpecialColumnLayout resolves appendable special columns by their
- // format-defined positions and validates their types. This keeps old
- // commitTS-only objects readable while preventing a user TS/bool column from
-```
-
-**File**: `pkg/objectio/ioutil/loadfuncs.go` (modified, +22/-12)
-```diff
-@@ -17,6 +17,7 @@ package ioutil
- import (
- 	"context"
- 	"math"
-+	"slices"
- 
- 	"github.com/matrixorigin/matrixone/pkg/common/bitmap"
- 	"github.com/matrixorigin/matrixone/pkg/common/moerr"
-@@ -858,11 +859,10 @@ func LoadOneBlockWithSpecialLayout(
- 	if data.BlockHeader().Appendable() {
- 		sortKey = data.BlockHeader().SortKey()
- 	}
--	layout = objectio.ResolveSpecialColumnLayout(data.GetBlockMeta(uint32(key.ID())))
--	idxes := make([]uint16, data.BlockHeader().ColumnCount())
--	for i := range idxes {
--		idxes[i] = uint16(i)
+-func TestFormatValIntoString_FloatLiterals(t *testing.T) {
+-	tests := []struct {
+-		name string
+-		val  any
+-		typ  types.Type
+-		want string
+-	}{
+-		{"float32 finite", float32(1.25), types.T_float32.ToType(), "1.25"},
+-		{"float32 negative zero", math.Float32frombits(0x80000000), types.T_float32.ToType(), "bit_cast(unhex('00000080') as float)"},
+-		{"float32 NaN payload 0", math.Float32frombits(0x7fc00000), types.T_float32.ToType(), "bit_cast(unhex('0000c07f') as float)"},
+-		{"float32 NaN payload 1", math.Float32frombits(0x7fc00001), types.T_float32.ToType(), "bit_cast(unhex('0100c07f') as float)"},
+-		{"float32 positive infinity", float32(math.Inf(1)), types.T_float32.ToType(), "bit_cast(unhex('0000807f') as float)"},
+-		{"float32 negative infinity", float32(math.Inf(-1)), types.T_float32.ToType(), "bit_cast(unhex('000080ff') as float)"},
+-		{"float64 finite", 1.25, types.T_float64.ToType(), "1.25"},
+-		{"float64 negative zero", math.Float64frombits(0x8000000000000000), types.T_float64.ToType(), "bit_cast(unhex('0000000000000080') as double)"},
+-		{"float64 NaN payload 0", math.Float64frombits(0x7ff8000000000000), types.T_float64.ToType(), "bit_cast(unhex('000000000000f87f') as double)"},
+-		{"float64 NaN payload 1", math.Float64frombits(0x7ff8000000000001), types.T_float64.ToType(), "bit_cast(unhex('010000000000f87f') as double)"},
+-		{"float64 positive infinity", math.Inf(1), types.T_float64.ToType(), "bit_cast(unhex('000000000000f07f') as double)"},
+-		{"float64 negative infinity", math.Inf(-1), types.T_float64.ToType(), "bit_cast(unhex('000000000000f0ff') as double)"},
 -	}
-+	blockMeta := data.GetBlockMeta(uint32(key.ID()))
-+	rawLayout := objectio.ResolveSpecialColumnLayout(blockMeta)
-+	idxes := objectio.PersistedColumnSeqnums(blockMeta)
-+	layout = objectio.RemapSpecialColumnLayout(rawLayout, idxes)
- 	bat, err := objectio.ReadOneBlockAllColumns(ctx, &data, key.Name().String(),
- 		uint32(key.ID()), idxes, fileservice.SkipAllCache, fs)
- 	return bat, sortKey, layout, err
-@@ -941,22 +941,32 @@ func LoadBlocksWithSpecialLayouts(
- 	blockIDs []uint16,
- 	mp *mpool.MPool,
- ) ([]*batch.Batch, []objectio.SpecialColumnLayout, error) {
-+	if len(blockIDs) == 0 {
-+		return nil, nil, nil
-+	}
- 	meta, err := objectio.FastLoadObjectMeta(ctx, &key, false, fs)
- 	if err != nil {
- 		return nil, nil, err
- 	}
- 	data := meta.MustGetMeta(objectio.SchemaData)
--	cols := make([]uint16, data.BlockHeader().ColumnCount())
--	for i := range cols {
--		cols[i] = uint16(i)
-+	cols := objectio.PersistedColumnSeqnums(data.GetBlockMeta(uint32(blockIDs[0])))
-+	layouts := make([]objectio.SpecialColumnLayout, len(blockIDs))
-+	for i, id := range blockIDs {
-+		blockMeta := data.GetBlockMeta(uint32(id))
-+		if i > 0 {
-+			blockCols := objectio.PersistedColumnSeqnums(blockMeta)
-+			if !slices.Equal(blockCols, cols) {
-+				return nil, nil, moerr.NewInternalErrorNoCtx("block column layout mismatch within object")
-+			}
-+		}
-+		layouts[i] = objectio.RemapSpecialColumnLayout(
-+			objectio.ResolveSpecialColumnLayout(blockMeta),
-+			cols,
-+		)
- 	}
- 	batches, err := objectio.ReadBlocksAllColumns(ctx, &data, key.Name().String(), blockIDs, cols, fileservice.SkipAllCache, fs, mp)
- 	if err != nil {
- 		return nil, nil, err
- 	}
--	layouts := make([]objectio.SpecialColumnLayout, len(blockIDs))
--	for i, id := range blockIDs {
--		layouts[i] = objectio.ResolveSpecialColumnLayout(data.GetBlockMeta(uint32(id)))
+-
+-	for _, tt := range tests {
+-		t.Run(tt.name, func(t *testing.T) {
+-			var buf bytes.Buffer
+-			require.NoError(t, formatValIntoString(&Session{}, tt.val, tt.typ, &buf))
+-			require.Equal(t, tt.want, buf.String())
+-		})
 -	}
- 	return batches, layouts, nil
- }
-```
-
-**File**: `pkg/objectio/ioutil/loadfuncs_test.go` (modified, +113/-0)
-```diff
-@@ -944,3 +944,116 @@ func TestObjectReadersRejectEmptyLocation(t *testing.T) {
- 	require.Zero(t, destination.Length())
- 	require.Zero(t, mp.CurrNB())
- }
-+
-+func TestLoadBlockWithSpecialLayoutSparseAndNonMonotonic(t *testing.T) {
-+	ctx := context.Background()
-+	mp := mpool.MustNewZero()
-+	defer mpool.DeleteMPool(mp)
-+
-+	tests := []struct {
-+		name              string
-+		seqnums           []uint16
-+		sortKeyPos        int
-+		wantSortKeySeqnum uint16
-+		wantCommitIdx     uint16
-+		wantAbortIdx      uint16
-+	}{
-+		{
-+			name:              "sparse dropped columns with commitTS and abort",
-+			seqnums:           []uint16{0, 3, objectio.SEQNUM_COMMITTS, objectio.SEQNUM_ABORT},
-+			sortKeyPos:        1,
-+			wantSortKeySeqnum: 3,
-+			wantCommitIdx:     2,
-+			wantAbortIdx:      3,
-+		},
-+		{
-+			name:              "non-monotonic composite pk evolved layout",
-+			seqnums:           []uint16{0, 1, 3, 2, objectio.SEQNUM_COMMITTS, objectio.SEQNUM_ABORT},
-+			sortKeyPos:        3,
-+			wantSortKeySeqnum: 2,
-+			wantCommitIdx:     4,
-+			wantAbortIdx:      5,
-+		},
-+	}
-+
-+	for _, tc := range tests {
-+		t.Run(tc.name, func(t *testing.T) {
-+			fs := testutil.NewSharedFS()
-+			writer := ConstructWriter(0, tc.seqnums, tc.sortKeyPos, true, false, fs)
-+			writer.SetAppendable()
-+
-+			userColCount := len(tc.seqnums) - 2
-+			for blk := range 2 {
-+				bat := batch.NewWithSize(len(tc.seqnums))
-+				for c := range userColCount {
-+					bat.Vecs[c] = vector.NewVec(types.T_int64.ToType(), mp)
-+					require.NoError(t, vector.AppendFixedList(
-+						bat.Vecs[c],
-+						[]int64{int64(blk*100 + c*10 + 1), int64(blk*100 + c*10 + 2)},
-+						nil,
-+						mp,
-+					))
-+				}
-+				bat.Vecs[userColCount] = vector.NewVec(types.T_TS.ToType(), mp)
-+				require.NoError(t, vector.AppendFixedList(
-+					bat.Vecs[userColCount],
-+					[]types.TS{types.BuildTS(int64(blk+10), 0), types.BuildTS(int64(blk+20), 0)},
-+					nil,
-+					mp,
-+				))
-+				bat.Vecs[userColCount+1] = vector.NewVec(types.T_bool.ToType(), mp)
-+				require.NoError(t, vector.AppendFixedList(
-+					bat.Vecs[userColCount+1],
-+					[]bool{false, true},
-+					nil,
-+					mp,
-+				))
-+				bat.SetRowCount(2)
-+				_, err := writer.WriteBatch(bat)
-+				bat.Clean(mp)
-+				require.NoError(t, err)
-+			}
-+			_, _, err := writer.Sync(ctx)
-+			require.NoError(t, err)
-+			stats := writer.GetObjectStats(objectio.WithAppendable())
-+
-+			// Single-block loader must load all present columns and remap special positions to batch indices.
-+			loc0 := stats.BlockLocation(0, objectio.BlockMaxRows)
-+			loaded, sortKey, layout, err := LoadOneBlockWithSpecialLayout(ctx, fs, loc0, objectio.SchemaData)
-+			require.NoError(t, err)
-+			defer loaded.Clean(mp)
-+			require.Equal(t, tc.wantSortKeySeqnum, sortKey)
-+			require.Equal(t, tc.wantCommitIdx, layout.CommitTS)
-+			require.Equal(t, tc.wantAbortIdx, layout.Abort)
-+			require.Len(t, loaded.Vecs, len(tc.seqnums))
-+			require.Equal(t, []int64{1, 2}, vector.MustFixedColWithTypeCheck[int64](loaded.Vecs[0]))
-+			require.Equal(t, []types.TS{types.BuildTS(10, 0), types.BuildTS(20, 0)},
-+				vector.MustFixedColWithTypeCheck[types.TS](loaded.Vecs[layout.CommitTS]))
-+			require.Equal(t, []bool{false, true},
-+				vector.MustFixedColWithTypeCheck[bool](loaded.Vecs[layout.Abort]))
-+
-+			// Multi-block coalesced loader must load both blocks with matching remapped layouts.
-+			batches, layouts, err := LoadBlocksWithSpecialLayouts(ctx, fs, loc0, []uint16{0, 1}, mp)
-+			require.NoError(t, err)
-+			require.Len(t, batches, 2)
-+			require.Len(t, layouts, 2)
-+			for i, b := range batches {
-+				require.Equal(t, tc.wantCommitIdx, layouts[i].CommitTS)
-+				require.Equal(t, tc.wantAbortIdx, layouts[i].Abort)
-+				require.Len(t, b.Vecs, len(tc.seqnums))
-+				require.Equal(t, []int64{int64(i*100 + 1), int64(i*100 + 2)},
-+					vector.MustFixedColWithTypeCheck[int64](b.Vecs[0]))
-+				require.Equal(t, []bool{false, true},
-+					vector.MustFixedColWithTypeCheck[bool](b.Vecs[layouts[i].Abort]))
-+				b.Clean(mp)
-+			}
-+
-+			// Empty block list is handled cleanly without panic.
-+			emptyBatches, emptyLayouts, err := LoadBlocksWithSpecialLayouts(ctx, fs, loc0, nil, mp)
-+			require.NoError(t, err)
-+			require.Nil(t, emptyBatches)
-+			require.Nil(t, emptyLayouts)
-+		})
-+	}
-+	require.Zero(t, mp.CurrNB())
-+}
-```
-
-**File**: `pkg/objectio/meta.go` (modified, +34/-9)
-```diff
-@@ -321,14 +321,39 @@ func (zma ZoneMapArea) BlockCount() uint32 {
- 	return types.DecodeUint32(zma[:blockCountLen])
- }
- 
--func (zma ZoneMapArea) GetZoneMap(idx uint16, BlockID uint32) ZoneMap {
--	offStart := blockCountLen + BlockID*posLen
--	offEnd := blockCountLen + BlockID*posLen + blockOffset
--	blockOff := types.DecodeUint32(zma[offStart:offEnd])
--	blockLength := types.DecodeUint32(zma[offStart+blockLen : offEnd+blockLen])
--	offset := blockOff + uint32(idx)*ZoneMapSize
--	return persistedZoneMapView(ZoneMap(zma[offset : offset+blockLength]))
-+// GetZoneMap returns a view bounded by the owning block, or nil when the
-+// slot is missing or the persisted index cannot identify the block safely.
-+func (zma ZoneMapArea) GetZoneMap(idx uint16, blockID uint32) ZoneMap {
-+	areaLength := uint64(len(zma))
-+	if areaLength < blockCountLen {
-+		return nil
-+	}
-+	blockIndex := BlockIndex(zma)
-+	blockCount := blockIndex.BlockCount()
-+	indexLength := blockCountLen + uint64(blockCount)*posLen
-+	if blockID >= blockCount || indexLength > areaLength {
-+		return nil
-+	}
- 
-+	blockOff, blockLength := blockIndex.BlockMetaPos(blockID)
-+	blockEnd := uint64(blockOff) + uint64(blockLength)
-+	lastOff, lastLength := blockIndex.BlockMetaPos(blockCount - 1)
-+	if uint64(lastOff)+uint64(lastLength) != areaLength {
-+		// Old writers used uint16 arithmetic for indexed lengths and offsets,
-+		// but emitted every slot. Only a single-block area identifies the full
-+		// block unambiguously without separate per-block metadata.
-+		if blockCount != 1 || uint64(blockOff) != indexLength ||
-+			blockEnd >= areaLength || (areaLength-blockEnd)%(1<<16) != 0 {
-+			return nil
-+		}
-+		blockEnd = areaLength
-+	}
-+
-+	offset := uint64(blockOff) + uint64(idx)*ZoneMapSize
-+	if uint64(blockOff) < indexLength || blockEnd > areaLength || offset+ZoneMapSize > blockEnd {
-+		return nil
-+	}
-+	return persistedZoneMapView(ZoneMap(zma[offset:blockEnd:blockEnd]))
- }
- 
- type Header []byte
-@@ -354,8 +379,8 @@ func (h Header) SetSchemaVersion(ver uint32) {
- 	copy(h[8+2+ExtentSize:8+2+ExtentSize+4], types.EncodeUint32(&ver))
- }
- 
--func (h Header) SchemaVersion(ver uint32) {
--	types.DecodeUint32(h[8+2+ExtentSize : 8+2+ExtentSize+4])
-+func (h Header) SchemaVersion() uint32 {
-+	return types.DecodeUint32(h[8+2+ExtentSize : 8+2+ExtentSize+4])
- }
- 
- // Magic returns the object magic stored in the first 8 bytes of the header
-```
-
-**File**: `pkg/objectio/writer.go` (modified, +30/-3)
-```diff
-@@ -315,15 +315,42 @@ func (w *objectWriterV1) GetObjectStats(opts ...ObjectStatsOptions) (copied Obje
- 	return copied
- }
- 
-+func (w *objectWriterV1) sortKeyColumnIndex(idx DataMetaType, colmetaLen int) (int, bool) {
-+	if w.sortKeySeqnum == math.MaxUint16 || colmetaLen == 0 {
-+		return 0, false
-+	}
-+	var seqs []uint16
-+	if len(w.blocks[idx]) > 0 && w.blocks[idx][0].seqnums != nil {
-+		seqs = w.blocks[idx][0].seqnums.Seqs
-+	} else if w.seqnums != nil {
-+		seqs = w.seqnums.Seqs
-+	}
-+	if len(seqs) > 0 {
-+		for i, seq := range seqs {
-+			if seq == w.sortKeySeqnum {
-+				if i < colmetaLen {
-+					return i, true
-+				}
-+				return 0, false
-+			}
-+		}
-+		return 0, false
-+	}
-+	if int(w.sortKeySeqnum) < colmetaLen {
-+		return int(w.sortKeySeqnum), true
-+	}
-+	return 0, false
++type dataBranchFloatLiteral struct {
++	name    string
++	value   any
++	rawHex  string
++	decimal string // Empty when even the untyped path must write a bit literal.
 +}
 +
- func describeObjectHelper(w *objectWriterV1, colmeta []ColumnMeta, idx DataMetaType) ObjectStats {
- 	ss := NewObjectStats()
- 	SetObjectStatsObjectName(ss, w.name)
- 	SetObjectStatsExtent(ss, Header(w.buffer.vector.Entries[0].Data).Extent())
- 	SetObjectStatsRowCnt(ss, w.totalRow)
- 	SetObjectStatsBlkCnt(ss, uint32(len(w.blocks[idx])))
++var dataBranchFloatLiterals = []struct {
++	sqlType string
++	typ     types.T
++	values  []dataBranchFloatLiteral
++}{
++	{"float", types.T_float32, []dataBranchFloatLiteral{
++		{"finite", float32(1.25), "0000a03f", "1.25"},
++		{"positive max", float32(math.MaxFloat32), "ffff7f7f", ""},
++		{"negative max", -float32(math.MaxFloat32), "ffff7fff", ""},
++		{"smallest subnormal", float32(math.SmallestNonzeroFloat32), "01000000", "1e-45"},
++		{"positive zero", float32(0), "00000000", "0"},
++		{"negative zero", math.Float32frombits(0x80000000), "00000080", ""},
++		{"NaN payload 0", math.Float32frombits(0x7fc00000), "0000c07f", ""},
++		{"NaN payload 1", math.Float32frombits(0x7fc00001), "0100c07f", ""},
++		{"signaling NaN", math.Float32frombits(0x7f800001), "0100807f", ""},
++		{"positive infinity", float32(math.Inf(1)), "0000807f", ""},
++		{"negative infinity", float32(math.Inf(-1)), "000080ff", ""},
++	}},
++	{"double", types.T_float64, []dataBranchFloatLiteral{
++		{"finite", 1.25, "000000000000f43f", "1.25"},
++		{"max", math.MaxFloat64, "ffffffffffffef7f", "1.7976931348623157e+308"},
++		{"smallest subnormal", math.SmallestNonzeroFloat64, "0100000000000000", "5e-324"},
++		{"positive zero", float64(0), "0000000000000000", "0"},
++		{"negative zero", math.Float64frombits(0x8000000000000000), "0000000000000080", ""},
++		{"NaN payload 0", math.Float64frombits(0x7ff8000000000000), "000000000000f87f", ""},
++		{"NaN payload 1", math.Float64frombits(0x7ff8000000000001), "010000000000f87f", ""},
++		{"positive infinity", math.Inf(1), "000000000000f07f", ""},
++		{"negative infinity", math.Inf(-1), "000000000000f0ff", ""},
++	}},
++}
++
++func (v dataBranchFloatLiteral) bitLiteral(sqlType string) string {
++	return "bit_cast(unhex('" + v.rawHex + "') as " + sqlType + ")"
+ }
  
--	if len(colmeta) > int(w.sortKeySeqnum) {
--		SetObjectStatsSortKeyZoneMap(ss, colmeta[w.sortKeySeqnum].rawZoneMap())
-+	if sortKeyIdx, ok := w.sortKeyColumnIndex(idx, len(colmeta)); ok {
-+		SetObjectStatsSortKeyZoneMap(ss, colmeta[sortKeyIdx].rawZoneMap())
- 	}
- 	SetObjectStatsSize(ss, w.size)
- 	SetObjectStatsOriginSize(ss, w.originSize)
-@@ -595,7 +622,7 @@ func (w *objectWriterV1) prepareZoneMapArea(blocks []blockData, blockCount uint3
- 	zoneMapAreaIndex.SetBlockCount(blockCount)
- 	zoneMapAreaStart := uint32(zoneMapAreaIndex.Length())
- 	for i, block := range blocks {
--		n := uint32(block.meta.GetMetaColumnCount() * ZoneMapSize)
-+		n := uint32(block.meta.GetMetaColumnCount()) * ZoneMapSize
- 		zoneMapAreaIndex.SetBlockMetaPos(uint32(i), zoneMapAreaStart, n)
- 		zoneMapAreaStart += n
- 	}
+ func TestFormatValIntoStringWithFloatCast(t *testing.T) {
+-	tests := []struct {
+-		name string
+-		val  any
+-		typ  types.Type
+-		want string
+-	}{
+-		{"float32 finite", float32(1.25), types.T_float32.ToType(), "cast(1.25 as float)"},
+-		{"float32 NaN", math.Float32frombits(0x7fc00001), types.T_float32.ToType(), "bit_cast(unhex('0100c07f') as float)"},
+-		{"float32 negative zero", math.Float32frombits(0x80000000), types.T_float32.ToType(), "bit_cast(unhex('00000080') as float)"},
+-		{"float64 finite", 1.25, types.T_float64.ToType(), "cast(1.25 as double)"},
+-		{"float64 infinity", math.Inf(1), types.T_float64.ToType(), "bit_cast(unhex('000000000000f07f') as double)"},
+-		{"float64 negative zero", math.Float64frombits(0x8000000000000000), types.T_float64.ToType(), "bit_cast(unhex('0000000000000080') as double)"},
+-		{"non-float unchanged", int64(7), types.T_int64.ToType(), "7"},
+-	}
++	for _, group := range dataBranchFloatLiterals {
++		for _, value := range group.values {
++			t.Run(group.sqlType+"/"+value.name, func(t *testing.T) {
++				var buf bytes.Buffer
++				bitLiteral := value.bitLit
 ```
 
-**File**: `pkg/objectio/writer_test.go` (modified, +287/-0)
+**File**: `test/distributed/cases/git4data/branch/edge/branch_float_key_apply.result` (added, +167/-0)
 ```diff
-@@ -752,3 +752,290 @@ func TestObjectWriterRejectsUnresolvedTypeBeforeMutation(t *testing.T) {
- 	}
- 	require.Zero(t, mp.CurrNB())
- }
-+
-+func TestObjectWriterSortKeyZoneMapSparseAndNonMonotonic(t *testing.T) {
-+	ctx := context.Background()
-+	mp := mpool.MustNewZero()
-+	defer mpool.DeleteMPool(mp)
-+
-+	tests := []struct {
-+		name          string
-+		seqnums       []uint16
-+		colVals       [][]int64
-+		sortKeySeqnum uint16
-+		wantInited    bool
-+		wantMin       int64
-+		wantMax       int64
-+	}{
-+		{
-+			name:    "non-monotonic composite pk evolved layout",
-+			seqnums: []uint16{0, 1, 3, 2},
-+			colVals: [][]int64{
-+				{1, 2},
-+				{10, 20},
-+				{1000, 2000}, // added user column at positional idx 2, seqnum 3
-+				{50, 60},     // composite PK at positional idx 3, seqnum 2
-+			},
-+			sortKeySeqnum: 2,
-+			wantInited:    true,
-+			wantMin:       50,
-+			wantMax:       60,
-+		},
-+		{
-+			name:    "sparse dropped column layout with sortKey >= len(colmeta)",
-+			seqnums: []uint16{0, 5},
-+			colVals: [][]int64{
-+				{1, 2},
-+				{700, 800},
-+			},
-+			sortKeySeqnum: 5,
-+			wantInited:    true,
-+			wantMin:       700,
-+			wantMax:       800,
-+		},
-+		{
-+			name:    "absent sortKey seqnum leaves sortKey zonemap uninitialized",
-+			seqnums: []uint16{0, 5},
-+			colVals: [][]int64{
-+				{1, 2},
-+				{700, 800},
-+			},
-+			sortKeySeqnum: 99,
-+			wantInited:    false,
-+		},
-+	}
-+
-+	for _, tc := range tests {
-+		t.Run(tc.name, func(t *testing.T) {
-+			fs, err := fileservice.NewMemoryFS(defines.SharedFileServiceName, fileservice.DisabledCacheConfig, nil)
-+			require.NoError(t, err)
-+			defer fs.Close(ctx)
-+
-+			bat := batch.NewWithSize(len(tc.colVals))
-+			defer bat.Clean(mp)
-+			metas := make([]ColumnMeta, len(tc.colVals))
-+			for i, vals := range tc.colVals {
-+				vec := vector.NewVec(types.T_int64.ToType(), mp)
-+				require.NoError(t, vector.AppendFixedList(vec, vals, nil, mp))
-+				bat.Vecs[i] = vec
-+				zm := index.NewZM(types.T_int64, 0)
-+				require.NoError(t, index.BatchUpdateZM(zm, vec))
-+				meta := BuildObjectColumnMeta()
-+				meta.SetZoneMap(zm)
-+				metas[i] = meta
-+			}
-+			bat.SetRowCount(len(tc.colVals[0]))
-+
-+			id := NewObjectid()
-+			objName := BuildObjectNameWithObjectID(&id)
-+			writer, err := NewObjectWriter(objName, fs, 0, tc.seqnums, nil)
-+			require.NoError(t, err)
-+			writer.SetSortKeySeqnum(tc.sortKeySeqnum)
-+			_, err = writer.Write(bat)
-+			require.NoError(t, err)
-+			writer.WriteObjectMeta(ctx, uint32(bat.RowCount()), metas)
-+			blocks, err := writer.WriteEnd(ctx)
-+			require.NoError(t, err)
-+			require.Len(t, blocks, 1)
-+
-+			stats := writer.GetObjectStats()
-+			zm := stats.SortKeyZoneMap()
-+			require.Equal(t, tc.wantInited, zm.IsInited())
-+			if tc.wantInited {
-+				require.Equal(t, tc.wantMin, types.DecodeInt64(zm.GetMinBuf()))
-+				require.Equal(t, tc.wantMax, types.DecodeInt64(zm.GetMaxBuf()))
-+			}
-+
-+			loc := BuildLocation(objName, blocks[0].BlockHeader().MetaLocation(), blocks[0].GetRows(), blocks[0].GetID())
-+			loaded, err := FastLoadObjectMeta(ctx, &loc, false, fs)
-+			require.NoError(t, err)
-+			dataMeta := loaded.MustDataMeta()
-+			require.Equal(t, tc.sortKeySeqnum, dataMeta.BlockHeader().SortKey())
-+			for i, seq := range tc.seqnums {
-+				colZM := dataMeta.MustGetColumn(seq).ZoneMap()
-+				require.True(t, colZM.IsInited())
-+				require.Equal(t, tc.colVals[i][0], types.DecodeInt64(colZM.GetMinBuf()))
-+				require.Equal(t, tc.colVals[i][len(tc.colVals[i])-1], types.DecodeInt64(colZM.GetMaxBuf()))
-+			}
-+		})
-+	}
-+	require.Zero(t, mp.CurrNB())
-+}
-+
-+func TestPrepareZoneMapAreaHighMetaColumnCountNoOverflow(t *testing.T) {
-+	for _, count := range []uint16{1023, 1024, 1025} {
-+		for _, blockCount := range []uint32{1, 2} {
-+			t.Run(fmt.Sprintf("%d-slots-%d-blocks", count, blockCount), func(t *testing.T) {
-+				ctx := t.Context()
-+				mp := mpool.MustNewZero()
-+				defer func() {
-+					require.Zero(t, mp.CurrNB())
-+					mpool.DeleteMPool(mp)
-+				}()
-+				fs, err := fileservice.NewMemoryFS(defines.SharedFileServiceName, fileservice.DisabledCacheConfig, nil)
-+				require.NoError(t, err)
-+				defer fs.Close(ctx)
-+
-+				lastSeqnum := count - 1
-+				id := NewObjectid()
-+				objName := BuildObjectNameWithObjectID(&id)
-+				writer, err := NewObjectWriter(objName, fs, 0, []uint16{0, lastSeqnum}, nil)
-+				require.NoError(t, err)
-+				writer.SetSortKeySeqnum(lastSeqnum)
-+
-+				objectZMs := []ZoneMap{index.NewZM(types.T_int64, 0), index.NewZM(types.T_int64, 0)}
-+				for i := range blockCount {
-+					bat := batch.NewWithSize(2)
-+					defer bat.Clean(mp)
-+					for col := range bat.Vecs {
-+						min := int64(100*i) + int64(10*col) + 42
-+						bat.Vecs[col] = vector.NewVec(types.T_int64.ToType(), mp)
-+						require.NoError(t, vector.AppendFixedList(bat.Vecs[col], []int64{min, min + 5}, nil, mp))
-+						require.NoError(t, index.BatchUpdateZM(objectZMs[col], bat.Vecs[col]))
-+					}
-+					bat.SetRowCount(2)
-+					block, err := writer.Write(bat)
-+					require.NoError(t, err)
-+					for col, seqnum := ra
+@@ -0,0 +1,167 @@
++drop snapshot if exists branch_float_keys_lo;
++drop snapshot if exists branch_float_keys_hi;
++drop database if exists br_float_key_apply;
++create database br_float_key_apply;
++use br_float_key_apply;
++create table f32_base(k float primary key, note varchar(32));
++insert into f32_base values (1.25, 'base_conflict'), (2.5, 'base_independent');
++data branch create table f32_src from f32_base;
++data branch create table f32_pick_literal from f32_base;
++data branch create table f32_pick_mixed from f32_base;
++data branch create table f32_pick_snapshot from f32_base;
++data branch create table f32_merge from f32_base;
++update f32_pick_literal set note = 'destination' where k = 1.25;
++update f32_pick_mixed set note = 'destination' where k = 1.25;
++update f32_pick_snapshot set note = 'destination' where k = 1.25;
++update f32_merge set note = 'destination' where k = 1.25;
++create table f64_base(k double primary key, note varchar(32));
++insert into f64_base values (1, 'base_conflict'), (2.5, 'base_independent');
++data branch create table f64_src from f64_base;
++data branch create table f64_pick_literal from f64_base;
++data branch create table f64_pick_mixed from f64_base;
++data branch create table f64_pick_snapshot from f64_base;
++data branch create table f64_merge from f64_base;
++update f64_pick_literal set note = 'destination' where k = 1;
++update f64_pick_mixed set note = 'destination' where k = 1;
++update f64_pick_snapshot set note = 'destination' where k = 1;
++update f64_merge set note = 'destination' where k = 1;
++create snapshot branch_float_keys_lo for account sys;
++update f32_src set note = 'source_conflict' where k = 1.25;
++update f32_src set note = 'source_independent' where k = 2.5;
++insert into f32_src values (3.75, 'source_insert');
++update f64_src set note = 'source_conflict' where k = 1;
++update f64_src set note = 'source_independent' where k = 2.5;
++insert into f64_src values (3.75, 'source_insert');
++create snapshot branch_float_keys_hi for account sys;
++data branch pick f32_src into f32_pick_literal keys(1.25) when conflict accept;
++select k, note, hex(serial(k)) from f32_pick_literal order by k;
++➤ k[7,23,31]  ¦  note[12,32,0]  ¦  hex(serial(k))[-1,16383,0]  𝄀
++1.25  ¦  source_conflict  ¦  20BFA00000  𝄀
++2.5  ¦  base_independent  ¦  20C0200000
++data branch pick f32_src into f32_pick_mixed keys(select k from f32_src where note in ('source_conflict', 'source_insert')) when conflict fail;
++conflict: f32_src INSERT and f32_pick_mixed INSERT on pk(1.25) with different values
++select k, note, hex(serial(k)) from f32_pick_mixed order by k;
++➤ k[7,23,31]  ¦  note[12,32,0]  ¦  hex(serial(k))[-1,16383,0]  𝄀
++1.25  ¦  destination  ¦  20BFA00000  𝄀
++2.5  ¦  base_independent  ¦  20C0200000
++data branch pick f32_src into f32_pick_mixed keys(select k from f32_src where note in ('source_conflict', 'source_insert')) when conflict skip;
++select k, note, hex(serial(k)) from f32_pick_mixed order by k;
++➤ k[7,23,31]  ¦  note[12,32,0]  ¦  hex(serial(k))[-1,16383,0]  𝄀
++1.25  ¦  destination  ¦  20BFA00000  𝄀
++2.5  ¦  base_independent  ¦  20C0200000  𝄀
++3.75  ¦  source_insert  ¦  20C0700000
++update f32_pick_literal set note = 'destination_again' where k = 1.25;
++data branch pick f32_src into f32_pick_literal keys(select k from f32_src where note in ('source_conflict', 'source_insert')) when conflict accept;
++select k, note, hex(serial(k)) from f32_pick_literal order by k;
++➤ k[7,23,31]  ¦  note[12,32,0]  ¦  hex(serial(k))[-1,16383,0]  𝄀
++1.25  ¦  source_conflict  ¦  20BFA00000  𝄀
++2.5  ¦  base_independent  ¦  20C0200000  𝄀
++3.75  ¦  source_insert  ¦  20C0700000
++data branch merge f32_src into f32_merge when conflict fail;
++conflict: f32_src UPDATE and f32_merge UPDATE on pk(1.25)
++select k, note, hex(serial(k)) from f32_merge order by k;
++➤ k[7,23,31]  ¦  note[12,32,0]  ¦  hex(serial(k))[-1,16383,0]  𝄀
++1.25  ¦  destination  ¦  20BFA00000  𝄀
++2.5  ¦  base_independent  ¦  20C0200000
++data branch merge f32_src into f32_merge when conflict skip;
++select k, note, hex(serial(k)) from f32_merge order by k;
++➤ k[7,23,31]  ¦  note[12,32,0]  ¦  hex(serial(k))[-1,16383,0]  𝄀
++1.25  ¦  destination  ¦  20BFA00000  𝄀
++2.5  ¦  source_independent  ¦  20C0200000  𝄀
++3.75  ¦  source_insert  ¦  20C0700000
++data branch merge f32_src into f32_merge when conflict accept;
++select k, note, hex(serial(k)) from f32_merge order by k;
++➤ k[7,23,31]  ¦  note[12,32,0]  ¦  hex(serial(k))[-1,16383,0]  𝄀
++1.25  ¦  source_conflict  ¦  20BFA00000  𝄀
++2.5  ¦  source_independent  ¦  20C0200000  𝄀
++3.75  ¦  source_insert  ¦  20C0700000
++update f32_src set note = 'after_snapshot' where k = 1.25;
++data branch pick f32_src into f32_pick_snapshot between snapshot branch_float_keys_lo and branch_float_keys_hi when conflict accept;
++select k, note, hex(serial(k)) from f32_pick_snapshot order by k;
++➤ k[7,23,31]  ¦  note[12,32,0]  ¦  hex(serial(k))[-1,16383,0]  𝄀
++1.25  ¦  source_conflict  ¦  20BFA00000  𝄀
++2.5  ¦  source_indepe
 ```
 
-**File**: `pkg/vm/engine/tae/blockio/read_test.go` (modified, +83/-0)
+**File**: `test/distributed/cases/git4data/branch/edge/branch_float_key_apply.sql` (added, +124/-0)
 ```diff
-@@ -3161,3 +3161,86 @@ func TestEnsureCacheVectors(t *testing.T) {
- 	ensureCacheVectors(&bat, 3, true)
- 	require.Len(t, bat.Vecs, 5)
- }
+@@ -0,0 +1,124 @@
++-- Issue #35428: finite FLOAT and DOUBLE keys must match during branch apply.
++drop snapshot if exists branch_float_keys_lo;
++drop snapshot if exists branch_float_keys_hi;
++drop database if exists br_float_key_apply;
++create database br_float_key_apply;
++use br_float_key_apply;
 +
-+func TestBlockDataReadBackupSparseAndNonMonotonic(t *testing.T) {
-+	ctx := context.Background()
-+	mp := mpool.MustNewZero()
-+	defer mpool.DeleteMPool(mp)
++create table f32_base(k float primary key, note varchar(32));
++insert into f32_base values (1.25, 'base_conflict'), (2.5, 'base_independent');
++data branch create table f32_src from f32_base;
++data branch create table f32_pick_literal from f32_base;
++data branch create table f32_pick_mixed from f32_base;
++data branch create table f32_pick_snapshot from f32_base;
++data branch create table f32_merge from f32_base;
++update f32_pick_literal set note = 'destination' where k = 1.25;
++update f32_pick_mixed set note = 'destination' where k = 1.25;
++update f32_pick_snapshot set note = 'destination' where k = 1.25;
++update f32_merge set note = 'destination' where k = 1.25;
 +
-+	tests := []struct {
-+		name              string
-+		seqnums           []uint16
-+		sortKeyPos        int
-+		wantSortKeySeqnum uint16
-+	}{
-+		{
-+			name:              "sparse dropped column",
-+			seqnums:           []uint16{0, 3, objectio.SEQNUM_COMMITTS, objectio.SEQNUM_ABORT},
-+			sortKeyPos:        1,
-+			wantSortKeySeqnum: 3,
-+		},
-+		{
-+			name:              "non-monotonic composite pk evolved",
-+			seqnums:           []uint16{0, 1, 3, 2, objectio.SEQNUM_COMMITTS, objectio.SEQNUM_ABORT},
-+			sortKeyPos:        3,
-+			wantSortKeySeqnum: 2,
-+		},
-+	}
++create table f64_base(k double primary key, note varchar(32));
++insert into f64_base values (1, 'base_conflict'), (2.5, 'base_independent');
++data branch create table f64_src from f64_base;
++data branch create table f64_pick_literal from f64_base;
++data branch create table f64_pick_mixed from f64_base;
++data branch create table f64_pick_snapshot from f64_base;
++data branch create table f64_merge from f64_base;
++update f64_pick_literal set note = 'destination' where k = 1;
++update f64_pick_mixed set note = 'destination' where k = 1;
++update f64_pick_snapshot set note = 'destination' where k = 1;
++update f64_merge set note = 'destination' where k = 1;
 +
-+	for _, tc := range tests {
-+		t.Run(tc.name, func(t *testing.T) {
-+			fs := testutil.NewSharedFS()
-+			userColCount := len(tc.seqnums) - 2
-+			input := batch.NewWithSize(len(tc.seqnums))
-+			for c := range userColCount {
-+				input.Vecs[c] = vector.NewVec(types.T_int32.ToType(), mp)
-+				for row := range 4 {
-+					require.NoError(t, vector.AppendFixed(input.Vecs[c], int32(c*100+row), false, mp))
-+				}
-+			}
-+			input.Vecs[userColCount] = vector.NewVec(objectio.TSType, mp)
-+			input.Vecs[userColCount+1] = vector.NewVec(types.T_bool.ToType(), mp)
-+			commitTSs := []types.TS{
-+				types.BuildTS(1, 0),
-+				types.BuildTS(1, 0),
-+				types.BuildTS(1, 0),
-+				types.BuildTS(5, 0), // beyond cutoff=2
-+			}
-+			aborts := []bool{false, true, false, false}
-+			for row := range 4 {
-+				require.NoError(t, vector.AppendFixed(input.Vecs[userColCount], commitTSs[row], false, mp))
-+				require.NoError(t, vector.AppendFixed(input.Vecs[userColCount+1], aborts[row], false, mp))
-+			}
-+			input.SetRowCount(4)
++create snapshot branch_float_keys_lo for account sys;
++update f32_src set note = 'source_conflict' where k = 1.25;
++update f32_src set note = 'source_independent' where k = 2.5;
++insert into f32_src values (3.75, 'source_insert');
++update f64_src set note = 'source_conflict' where k = 1;
++update f64_src set note = 'source_independent' where k = 2.5;
++insert into f64_src values (3.75, 'source_insert');
++create snapshot branch_float_keys_hi for account sys;
 +
-+			writer := ioutil.ConstructWriter(0, tc.seqnums, tc.sortKeyPos, true, false, fs)
-+			writer.SetAppendable()
-+			_, err := writer.WriteBatch(input)
-+			require.NoError(t, err)
-+			_, _, err = writer.Sync(ctx)
-+			require.NoError(t, err)
-+			stats := writer.GetObjectStats(objectio.WithAppendable())
-+			info := stats.ConstructBlockInfo(0)
-+			input.Clean(mp)
++-- FLOAT: literal PICK selects only the conflict.
++data branch pick f32_src into f32_pick_literal keys(1.25) when conflict accept;
++select k, note, hex(serial(k)) from f32_pick_literal order by k;
 +
-+			// Row 1 is aborted, row 2 is deleted by tombstone, row 3 is beyond cutoff => only row 0 survives.
-+			loaded, sortKey, err := BlockDataReadBackup(
-+				ctx,
-+				&info,
-+				&blockReadTestDataSource{deleted: []uint64{2}},
-+				nil,
-+				types.BuildTS(2, 0),
-+				fs,
-+				engine.DebugAllocator,
-+			)
-+			require.NoError(t, err)
-+			defer loaded.Clean(engine.DebugAllocator)
-+			require.Equal(t, tc.wantSortKeySeqnum, sortKey)
-+			require.Len(t, loaded.Vecs, len(tc.seqnums))
-+			for c := range userColCount {
-+				require.Equal(t, []int32{int32(c * 100)}, vector.MustFixedColWithTypeCheck[int32](loaded.Vecs[c]))
-+			}
-+		})
-+	}
-+	require.Zero(t, mp.CurrNB())
-+}
++-- FAIL must apply neither row. SKIP must apply the insert only.
++data branch pick f32_src into f32_pick_mixed keys(select k from f32_src where note in ('source_conflict', 'source_insert')) when conflict fail;
++select k, note, hex(serial(k)) from f32_pick_mixed order by k;
++data branch pick f32_src into f32_pick_mixed keys(select k from f32_src where note in ('source_conflict', 'source_insert')) when conflict skip;
++select k, note, hex(serial(k)) from f32_pick_mixed order by k;
++
++-- Accept a conflict and an insert in the same subquery-selected batch.
++update f32_pick_literal set note = 'destination_again' where k = 1.25;
++data branch pick f32_src into f32_pick_literal keys(select k from f32_src where note in ('source_conflict', 'source_insert')) when conflict accept;
++select k, note, hex(serial(k)) from f32_pick_literal order by k;
++
++-- MERGE also has an update that only the source made.
++data branch merge f32_src into f32_merge when conflict fail;
++select k, note, hex(serial(k)) from f32_merge order by k;
++data branch merge f32_src into f32_merge when conflict skip;
++select k, note, hex(serial(k)) from f32_merge order by k;
++data branch merge f32_src into f32_merge when conflict accept;
++select k, note, hex(serial(k)) from f32_merge order by k;
++
++-- The snapshot upper bound takes precedence over a later source update.
++update f32_src set note = 'after_snapshot' where k = 1.25;
++data branch pick f32_src into f32_pick_snapshot between snapshot branch_float_keys_lo and branch_float_keys_hi when conflict accept;
++select k, note, hex(serial(k)) from f32_pick_snapshot order by k;
++
++-- DOUBLE: literal PICK selects only the conflict.
++data branch pick f64_src into f64_pick_literal keys(1) when conflict accept;
++select k, note, hex(serial(k)) from f64_pick_literal order by k;
++
++-- FAIL must apply neither row. SKIP must apply the insert only.
++data branch pick f64_src into f64_pick_mixed keys(select k from f64_src where note in ('source_conflict', 'source_insert')) when conflict fail;
++select k, note, hex(serial(k)) from f64_pick_mixed order by k;
++data branch pick f64_src into f64_pick_mixed keys(select k from f64_src where note in ('source_conflict', 'source_insert')) when conflict skip;
++select k, note, hex(serial(k)) from f64_pick_mixed order by k;
++
++-- Accept a conflict and an insert in the same subquery-selected batch.
++update f64_pick_literal set note = 'destination_again' where k = 1;
++data branch pick f64_src into f64_pick_literal keys(select k from f64_src where note in ('source_conflict', 'source_insert')) when conflict accept;
++select k, note, hex(serial(k)) from f64_pick_literal order by k;
++
++-- MERGE also has an update that only the source 
 ```
 
 ---
 
-### Incident Patch 2: `632bc74d` (2026-12-17)
-**Commit Message**: fix(plan): preserve ENUM and SET numeric ordering in compound queries (#34941)
+### Incident Patch 2: `e360c0a9` (2026-12-25)
+**Commit Message**: fix(sql): evaluate NEXTVAL once in LIMIT expressions (#35829)
 
 ## What type of PR is this?
 
+- [ ] API-change
 - [x] BUG
+- [ ] Improvement
+- [ ] Documentation
+- [ ] Feature
+- [ ] Test and CI
+- [ ] Code Refactoring
 
 ## Which issue(s) this PR fixes:
 
-issue #34730
+Fixes #35477
 
 ## What this PR does / why we need it:
 
-Changes:
-- Use ENUM ordinals and SET bitmaps for hidden numeric compound sort expressions such as `ORDER BY x+0` when compatible type provenance is available across the compound arms.
-- Compute the numeric sort key after the set operation. Set equality, visible results, and explicit text coercions retain their existing semantics.
-- Cover the ordering, scalar and `LIMIT` selection, and the value persisted by `INSERT ... SELECT`. Include empty-member SET and CHAR comparison cases across set operators.
+`LIMIT NEXTVAL('s')` failed because the binder converted the sequence
+name to an unsigned integer. Convert only the result of the pagination
+clause so nested functions keep their argument types.
 
-QA required: yes. This changes user-visible SQL ordering and can change which row is inserted. After merge, verify the original ENUM ordering and persisted value, and check the explicit text-cast control on the target build.
+Copying a volatile limit into a LEFT JOIN input or an index candidate
+can advance the sequence twice. Keep the limit on the final result and
+evaluate it once after merging parallel streams. Ordered queries with a
+volatile limit use a full sort followed by a single limit. Constant and
+parameter limits retain their fast paths.
 
-Validation:
-- Base `7a754feb160b043f8d0adca8af9d1698f027b76e`: the ENUM regression selected and inserted `10` where the expected value was `2`.
-- Ubuntu, PR head `0a13631953ed622f254ee438411c6388e7b0a141`: `go vet ./pkg/sql/plan` and `go test -race -count=1 ./
+For recursive CTEs, the emission bound and result consumer now share the
+value or error of each volatile pagination expression for one execution.
+LIMIT and OFFSET have distinct identities. The feedback path and
+overflow guard stay intact. A later execution starts fresh, and cleanup
+removes released executors.
 
-**File**: `pkg/sql/plan/mysql_special_types.go` (modified, +24/-5)
+### Validation
+
+- The review query with LIMIT 2 and a sequence-
+
+**File**: `pkg/sql/colexec/evalExpression.go` (modified, +31/-8)
 ```diff
-@@ -914,6 +914,19 @@ func (bc *BindContext) mysqlSpecialOrderTypeForExpr(expr *plan.Expr) *plan.Type
- 	return DeepCopyType(binding.mysqlSpecialOrderTypes[col.ColPos])
+@@ -125,6 +125,10 @@ type memoExpressionState struct {
+ 	cached      *vector.Vector
+ 	textRows    textRows
+ 	hasTextRows bool
++	// Pagination owners also share an evaluation error for the current execution.
++	// Ordinary memo roots retain their existing error behavior.
++	evaluationError error
++	cacheErrors     bool
+ 	// narrow caches the executor's EvalNarrow result once narrowDone.
+ 	narrow     []int64
+ 	narrowDone bool
+@@ -135,6 +139,7 @@ type memoExpressionState struct {
+ // clear forgets the cached results, before the owner's next evaluation.
+ func (s *memoExpressionState) clear() {
+ 	s.cached = nil
++	s.evaluationError = nil
+ 	s.textRows = textRows{}
+ 	s.narrow = nil
+ 	s.narrowDone = false
+@@ -152,6 +157,9 @@ func (expr *memoExpressionExecutor) Eval(
+ 	if state.cached != nil {
+ 		return state.cached, nil
+ 	}
++	if state.cacheErrors && state.evaluationError != nil {
++		return nil, state.evaluationError
++	}
+ 	if state.narrowOK {
+ 		// Another reader took the result as int64; reuse that evaluation.
+ 		if w, ok := state.executor.(narrowDecimalWidener); ok {
+@@ -168,6 +176,8 @@ func (expr *memoExpressionExecutor) Eval(
+ 		if state.hasTextRows {
+ 			state.textRows, _ = executorTextRows(state.executor)
+ 		}
++	} else if state.cacheErrors {
++		state.evaluationError = err
+ 	}
+ 	return result, err
+ }
+@@ -216,6 +226,9 @@ type memoRootExpressionExecutor struct {
+ 	states   []*memoExpressionState
+ 	// values are the root's shared value-pick evaluations.
+ 	values []*valueCallState
++	// Scalar pagination roots share memo state across operator owners. Their
++	// cache is reset by ResetForNextQuery, not by the second owner's Eval.
++	preserveMemoAcrossEval bool
  }
  
-+// A compound ORDER BY can decode a scalar key from the set output's display
-+// value. Keep this lookup separate from consumers of retained storage identity:
-+// materializing an extra column inside the set would change its equality tuple.
-+func (bc *BindContext) compoundNumericOrderTypeForExpr(expr *plan.Expr) *plan.Type {
-+	if bc.compoundOrderInputTag == 0 || expr == nil || !types.T(expr.Typ.Id).IsMySQLString() {
-+		return nil
+ func (expr *memoRootExpressionExecutor) resetCachedValues() {
+@@ -230,14 +243,18 @@ func (expr *memoRootExpressionExecutor) resetCachedValues() {
+ func (expr *memoRootExpressionExecutor) Eval(
+ 	proc *process.Process, batches []*batch.Batch, selectList *bitmap.Bitmap,
+ ) (*vector.Vector, error) {
+-	expr.resetCachedValues()
++	if !expr.preserveMemoAcrossEval {
++		expr.resetCachedValues()
 +	}
-+	if col := expr.GetCol(); col != nil && col.RelPos == bc.compoundOrderInputTag {
-+		return bc.mysqlSpecialOrderTypes[col.ColPos]
+ 	return expr.executor.Eval(proc, batches, selectList)
+ }
+ 
+ func (expr *memoRootExpressionExecutor) EvalWithoutResultReusing(
+ 	proc *process.Process, batches []*batch.Batch, selectList *bitmap.Bitmap,
+ ) (*vector.Vector, error) {
+-	expr.resetCachedValues()
++	if !expr.preserveMemoAcrossEval {
++		expr.resetCachedValues()
 +	}
-+	return nil
-+}
-+
- // mysqlSpecialGroupStorageSlotFor recovers the hidden storage-identity slot a
- // GroupBinder registered beside a visible ENUM/SET display group key. The
- // sibling is itself a group key of the same GROUP BY, so referencing it above
-@@ -1248,7 +1261,7 @@ func (b *baseBinder) useStoredMySQLSpecialTypesForNumericContractWithProvenance(
- 		if _, direct := storedMySQLSpecialTypeExpr(arg); direct {
- 			continue
- 		}
--		if b.ctx.mysqlSpecialOrderTypeForExpr(arg) != nil {
-+		if b.ctx.mysqlSpecialOrderTypeForExpr(arg) != nil || b.ctx.compoundNumericOrderTypeForExpr(arg) != nil {
- 			hasProvenanceCandidate = true
- 			break
- 		}
-@@ -1312,12 +1325,18 @@ func (b *baseBinder) useStoredMySQLSpecialTypesForNumericContractWithProvenance(
- 		if _, direct := storedMySQLSpecialTypeExpr(arg); direct {
- 			continue
- 		}
--		storageType := b.ctx.mysqlSpecialOrderTypeForExpr(arg)
--		if storageType == nil {
-+		var recovered *plan.Expr
-+		var err error
-+		if storageType := b.ctx.compoundNumericOrderTypeForExpr(arg); storageType != nil {
-+			if !mysqlSpecialNumericTypeReversible(storageType) {
-+				continue
-+			}
-+			recovered, err = makeMySQLSpecialNumericValue(ctx, arg, storageType)
-+		} else if b.ctx.mysqlSpecialOrderTypeForExpr(arg) != nil {
-+			recovered, err = b.mysqlSpecialNumericOperand(ctx, arg)
-+		} else {
- 			continue
- 		}
--
--		recovered, err := b.mysqlSpecialNumericOperand(ctx, arg)
- 		if err != nil {
+ 	return expr.executor.EvalWithoutResultReusing(proc, batches, selectList)
+ }
+ 
+@@ -254,10 +271,11 @@ func (expr *memoRootExpressionExecutor) IsColumnExpr() bool { return expr.execut
+ func (expr *memoRootExpressionExecutor) TypeName() string   { return expr.executor.TypeName() }
+ 
+ type expressionExecutorBuildContext struct {
+-	memos          map[int32]*memoExpressionState
+-	states         []*memoExpressionState
+-	joinActivation *[]ExpressionExecutor
+-	jsonBindings   map[*plan.Function]*jsonProjectionBinding
++	memos           map[int32]*memoExpressionState
++	cacheMemoErrors bool
++	states          []*memoExpressionState
++	joinActivation  *[]ExpressionExecutor
++	jsonBindings    map[*plan.Function]*jsonProjectionBinding
+ 	// valueCalls groups the value picks that share an evaluation
+ 	// (bindValueCalls); values are the root's groups (not a list's).
+ 	valueCalls map[*plan.Function]*valueCallGroup
+@@ -270,7 +288,9 @@ func (buildCtx *expressionExecutorBuildContext) root(executor ExpressionExecutor
+ 	if len(buildCtx.states) == 0 && len(buildCtx.values) == 0 {
+ 		return executor
+ 	}
+-	return &memoRootExpressionExecutor{executor: executor, states: buildCtx.states, values: buildCtx.values}
++	return &memoRootExpressionExecutor{
++		executor: executor, states: buildCtx.states, values: buildCtx.values,
++	}
+ }
+ 
+ type temporalDiagnosticMode uint8
+@@ -510,7 +530,10 @@ func newExpressionExecutorWithAllocation(
  			return nil, err
  		}
+ 		_, hasTextRows := executorTextRows(executor)
+-		state := &memoExpressionState{executor: executor, refs: 1, hasTextRows: hasTextRows}
++		state := &memoExpressionState{
++			executor: executor, refs: 1, hasTextRows: hasTextRows,
++			cacheErrors: buildCtx.cacheMemoErrors,
++		}
+ 		buildCtx.memos[planExpr.AuxId] = state
+ 		buildCtx.states = append(buildCtx.states, state)
+ 		return &memoExpressionExecutor{state: state}, nil
 ```
 
-**File**: `pkg/sql/plan/query_builder.go` (modified, +2/-0)
+**File**: `pkg/sql/colexec/limit/limit.go` (modified, +5/-1)
 ```diff
-@@ -5802,7 +5802,9 @@ func (builder *QueryBuilder) buildUnionWithResultLen(
- 					}
- 				}
- 				var err error
-+				ctx.compoundOrderInputTag = lastTag
- 				expr, err = orderBinder.BindExpr(order.Expr)
-+				ctx.compoundOrderInputTag = 0
- 				if err != nil {
- 					return 0, err
- 				}
+@@ -45,7 +45,11 @@ func (limit *Limit) Prepare(proc *process.Process) error {
+ 	}
+ 
+ 	if limit.ctr.limitExecutor == nil {
+-		limit.ctr.limitExecutor, err = colexec.NewExpressionExecutor(proc, limit.LimitExpr)
++		if limit.PaginationShare != nil {
++			limit.ctr.limitExecutor, err = limit.PaginationShare.NewExpressionExecutor(proc, limit.LimitExpr)
++		} else {
++			limit.ctr.limitExecutor, err = colexec.NewExpressionExecutor(proc, limit.LimitExpr)
++		}
+ 		if err != nil {
+ 			return err
+ 		}
 ```
 
-**File**: `pkg/sql/plan/types.go` (modified, +3/-0)
+**File**: `pkg/sql/colexec/limit/types.go` (modified, +6/-0)
 ```diff
-@@ -1118,6 +1118,9 @@ type BindContext struct {
- 	// The generated plan consumes the provenance by materializing an ordinary
- 	// numeric sort expression, so this metadata never crosses the plan wire.
- 	mysqlSpecialOrderTypes map[int32]*plan.Type
-+	// compoundOrderInputTag identifies the set output while binding its ORDER BY.
-+	// Reversible display values from this input can supply scalar numeric keys.
-+	compoundOrderInputTag int32
- 	// mysqlSpecialCanonicalTypes records outputs whose SQL-visible value has
- 	// already passed through GROUP BY or DISTINCT and must be canonically
- 	// re-encoded when a persisted View exposes an ENUM/SET catalog type.
+@@ -35,6 +35,7 @@ type container struct {
+ type Limit struct {
+ 	ctr                    container
+ 	LimitExpr              *plan.Expr
++	PaginationShare        *colexec.PaginationExpressionShare
+ 	calcFoundRows          bool
+ 	drainInputForFoundRows bool
+ 
+@@ -71,6 +72,11 @@ func (limit *Limit) WithLimit(limitExpr *plan.Expr) *Limit {
+ 	return limit
+ }
+ 
++func (limit *Limit) WithPaginationShare(share *colexec.PaginationExpressionShare) *Limit {
++	limit.PaginationShare = share
++	return limit
++}
++
+ func (limit *Limit) WithFoundRows(enabled bool) *Limit {
+ 	limit.calcFoundRows = enabled
+ 	limit.drainInputForFoundRows = enabled
 ```
 
-**File**: `test/distributed/cases/dtype/issue_34730_compound_enum_set_order.result` (added, +129/-0)
+**File**: `pkg/sql/colexec/offset/offset.go` (modified, +5/-1)
 ```diff
-@@ -0,0 +1,129 @@
-+drop database if exists compound_enum_set_order;
-+create database compound_enum_set_order;
-+use compound_enum_set_order;
-+create table enum_values (x enum('10','2'));
-+insert into enum_values values ('2'),('10');
-+create table set_values (x set('10','2'));
-+insert into set_values values ('2'),('10'),('10,2');
-+create table destination (v varchar(10));
-+select x from enum_values union all select null order by x+0;
-+-- @metacmp(true)
-+➤ x[12,65535,0]  𝄀
-+null  𝄀
-+10  𝄀
-+2
-+select x from enum_values union all select null order by x+0 limit 1;
-+➤ x[12,65535,0]  𝄀
-+null
-+select x from enum_values union all select null order by x+0 limit 1 offset 1;
-+➤ x[12,65535,0]  𝄀
-+10
-+select x from enum_values union all select null order by x+0 limit 1 offset 2;
-+➤ x[12,65535,0]  𝄀
-+2
-+explain verbose select x from enum_values union all select null order by x+0;
-+-- @regex("Output: .*_enum_display_to_index", true)
-+➤ TP QUERY PLAN[12,-1,0]  𝄀
-+Output: _enum_display_to_index
-+select x from (select x from enum_values union all select null) d order by x+0;
-+➤ x[12,65535,0]  𝄀
-+null  𝄀
-+10  𝄀
-+2
-+select x from enum_values union all select null order by x;
-+➤ x[12,65535,0]  𝄀
-+null  𝄀
-+10  𝄀
-+2
-+select x as label from enum_values union all select null order by label+0 desc limit 1;
-+➤ label[12,65535,0]  𝄀
-+2
-+insert into destination select x from enum_values union all select null order by x+0 desc limit 1;
-+select v from destination;
-+➤ v[12,10,0]  𝄀
-+2
-+select (select x from enum_values union all select null order by x+0 desc limit 1) as v;
-+➤ v[12,65535,0]  𝄀
-+2
-+select x from enum_values union all select x from enum_values union all select null union all select null order by x+0;
-+➤ x[12,65535,0]  𝄀
-+null  𝄀
-+null  𝄀
-+10  𝄀
-+10  𝄀
-+2  𝄀
-+2
-+select x from enum_values union all select x from enum_values union distinct select null order by x+0;
-+➤ x[12,65535,0]  𝄀
-+null  𝄀
-+10  𝄀
-+2
-+select x from enum_values union all select x from enum_values union distinct select null order by x+0 limit 1 offset 1;
-+➤ x[12,65535,0]  𝄀
-+10
-+select x from (select x from enum_values union all select null) d except select null order by x+0;
-+➤ x[12,65535,0]  𝄀
-+10  𝄀
-+2
-+select x from (select x from enum_values union all select null) d except select null order by x+0 limit 1;
-+➤ x[12,65535,0]  𝄀
-+10
-+select x from set_values union all select null order by x+0, x;
-+➤ x[12,65535,0]  𝄀
-+null  𝄀
-+10  𝄀
-+2  𝄀
-+10,2
-+select x from set_values union distinct select null order by x+0 desc limit 1;
-+➤ x[12,65535,0]  𝄀
-+10,2
-+select cast(x as char(10)) as x from enum_values union all select null order by x+0;
-+➤ x[1,10,0]  𝄀
-+null  𝄀
-+2  𝄀
-+10
-+select cast(x as char(10)) as x from enum_values union all select null order by x+0 desc limit 1;
-+➤ x[1,10,0]  𝄀
-+10
-+select x from enum_values union all select '3' order by x+0;
-+➤ x[12,65535,0]  𝄀
-+2  𝄀
-+3  𝄀
-+10
-+create table other_values (x enum('10','2','3'));
-+insert into other_values values ('3');
-+select x from enum_values union all select x from other_values union all select null order by x+0;
-+➤ x[12,65535,0]  𝄀
-+null  𝄀
-+2  𝄀
-+3  𝄀
-+10
-+create table empty_set_values (id int primary key, s set('', 'a'), c char(2));
-+insert into empty_set_values values (1,0,'k'),(2,1,'k'),(3,0,'k'),(4,2,'m');
-+select s from empty_set_values where id in (1,4) union distinct select s from empty_set_values where id = 2 order by length(s), find_in_set('',s);
-+➤ s[12,65535,0]  𝄀
-+  𝄀
-+a
-+select s,c from empty_set_values where id in (1,4) union distinct select s,c from empty_set_values where id = 2 order by c, find_in_set('',s);
-+➤ s[12,65535,0]  ¦  c[1,2,0]  𝄀
-+  ¦  k  𝄀
-+a  ¦  m
-+select s,c from empty_set_values where id in (1,4) union all select s,c from empty_set_values where id = 2 order by c, find_in_set('',s);
-+➤ s[12,65535,0]  ¦  c[1,2,0]  𝄀
-+  ¦  k  𝄀
-+  ¦  k  𝄀
-+a  ¦  m
-+select s,c from empty_set_values where id in (1,4) except select s,c from empty_set_values where id = 2 order by c, find_in_set('',s);
-+➤ s[12,65535,0]  ¦  c[1,2,0]  𝄀
-+a  ¦  m
-+select s,c from empty_set_values where id in (1,3,4) except all select s,c from empty_set_values where id = 2 order by c, find_in_set('',s);
-+➤ s[12,65535,0]  ¦  c[1,2,0]  𝄀
-+  ¦  k  𝄀
-+a  ¦  m
-+select s,c from empty_set_values where id in (1,4) intersect select s,c from empty_set_values where id = 2 order by c, find_in_set('',s);
-+➤ s[12,65535,0]  ¦  c[1,2,0]  𝄀
-+  ¦  k
-+select s,c from empty_set_values where id in (1,3,4) intersect all select s,c from empty_set_values where id = 2 order by c, find_in_set('',s);
-+➤ s[12,65535,0]  ¦  c[1,2,0]  𝄀
-+  ¦  k
-+drop database compound_enum_set_order;
+@@ -46,7 +46,11 @@ func (offset *Offset) Prepare(proc *process.Process) error {
+ 	}
+ 
+ 	if offset.ctr.offsetExecutor == nil {
+-		offset.ctr.offsetExecutor, err = colexec.NewExpressionExecutor(proc, offset.OffsetExpr)
++		if offset.PaginationShare != nil {
++			offset.ctr.offsetExecutor, err = offset.PaginationShare.NewExpressionExecutor(proc, offset.OffsetExpr)
++		} else {
++			offset.ctr.offsetExecutor, err = colexec.NewExpressionExecutor(proc, offset.OffsetExpr)
++		}
+ 		if err != nil {
+ 			return err
+ 		}
 ```
 
-**File**: `test/distributed/cases/dtype/issue_34730_compound_enum_set_order.sql` (added, +44/-0)
+**File**: `pkg/sql/colexec/offset/types.go` (modified, +9/-3)
 ```diff
-@@ -0,0 +1,44 @@
-+drop database if exists compound_enum_set_order;
-+create database compound_enum_set_order;
-+use compound_enum_set_order;
-+create table enum_values (x enum('10','2'));
-+insert into enum_values values ('2'),('10');
-+create table set_values (x set('10','2'));
-+insert into set_values values ('2'),('10'),('10,2');
-+create table destination (v varchar(10));
-+-- @metacmp(true)
-+select x from enum_values union all select null order by x+0;
-+select x from enum_values union all select null order by x+0 limit 1;
-+select x from enum_values union all select null order by x+0 limit 1 offset 1;
-+select x from enum_values union all select null order by x+0 limit 1 offset 2;
-+-- @regex("Output: .*_enum_display_to_index", true)
-+explain verbose select x from enum_values union all select null order by x+0;
-+select x from (select x from enum_values union all select null) d order by x+0;
-+select x from enum_values union all select null order by x;
-+select x as label from enum_values union all select null order by label+0 desc limit 1;
-+insert into destination select x from enum_values union all select null order by x+0 desc limit 1;
-+select v from destination;
-+select (select x from enum_values union all select null order by x+0 desc limit 1) as v;
-+select x from enum_values union all select x from enum_values union all select null union all select null order by x+0;
-+select x from enum_values union all select x from enum_values union distinct select null order by x+0;
-+select x from enum_values union all select x from enum_values union distinct select null order by x+0 limit 1 offset 1;
-+select x from (select x from enum_values union all select null) d except select null order by x+0;
-+select x from (select x from enum_values union all select null) d except select null order by x+0 limit 1;
-+select x from set_values union all select null order by x+0, x;
-+select x from set_values union distinct select null order by x+0 desc limit 1;
-+select cast(x as char(10)) as x from enum_values union all select null order by x+0;
-+select cast(x as char(10)) as x from enum_values union all select null order by x+0 desc limit 1;
-+select x from enum_values union all select '3' order by x+0;
-+create table other_values (x enum('10','2','3'));
-+insert into other_values values ('3');
-+select x from enum_values union all select x from other_values union all select null order by x+0;
-+create table empty_set_values (id int primary key, s set('', 'a'), c char(2));
-+insert into empty_set_values values (1,0,'k'),(2,1,'k'),(3,0,'k'),(4,2,'m');
-+select s from empty_set_values where id in (1,4) union distinct select s from empty_set_values where id = 2 order by length(s), find_in_set('',s);
-+select s,c from empty_set_values where id in (1,4) union distinct select s,c from empty_set_values where id = 2 order by c, find_in_set('',s);
-+select s,c from empty_set_values where id in (1,4) union all select s,c from empty_set_values where id = 2 order by c, find_in_set('',s);
-+select s,c from empty_set_values where id in (1,4) except select s,c from empty_set_values where id = 2 order by c, find_in_set('',s);
-+select s,c from empty_set_values where id in (1,3,4) except all select s,c from empty_set_values where id = 2 order by c, find_in_set('',s);
-+select s,c from empty_set_values where id in (1,4) intersect select s,c from empty_set_values where id = 2 order by c, find_in_set('',s);
-+select s,c from empty_set_values where id in (1,3,4) intersect all select s,c from empty_set_values where id = 2 order by c, find_in_set('',s);
-+drop database compound_enum_set_order;
+@@ -33,9 +33,10 @@ type container struct {
+ 	inputRows      uint64
+ }
+ type Offset struct {
+-	ctr           container
+-	OffsetExpr    *plan.Expr
+-	calcFoundRows bool
++	ctr             container
++	OffsetExpr      *plan.Expr
++	PaginationShare *colexec.PaginationExpressionShare
++	calcFoundRows   bool
+ 
+ 	vm.OperatorBase
+ }
+@@ -70,6 +71,11 @@ func (offset *Offset) WithOffset(offsetExpr *plan.Expr) *Offset {
+ 	return offset
+ }
+ 
++func (offset *Offset) WithPaginationShare(share *colexec.PaginationExpressionShare) *Offset {
++	offset.PaginationShare = share
++	return offset
++}
++
+ func (offset *Offset) WithFoundRows(enabled bool) *Offset {
+ 	offset.calcFoundRows = enabled
+ 	return offset
+```
+
+**File**: `pkg/sql/colexec/pagination_expression.go` (added, +133/-0)
+```diff
+@@ -0,0 +1,133 @@
++// Copyright 2026 Matrix Origin
++//
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++//      http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++
++package colexec
++
++import (
++	"sync"
++
++	"github.com/matrixorigin/matrixone/pkg/common/bitmap"
++	"github.com/matrixorigin/matrixone/pkg/container/batch"
++	"github.com/matrixorigin/matrixone/pkg/container/vector"
++	"github.com/matrixorigin/matrixone/pkg/pb/plan"
++	"github.com/matrixorigin/matrixone/pkg/vm/process"
++)
++
++// PaginationExpressionShare owns scalar memo state for one compiled execution.
++// Negative AuxIds are immutable plan identities; all mutable values live here.
++// The mutex also makes concurrent operator Prepare calls evaluate once.
++type PaginationExpressionShare struct {
++	mu    sync.Mutex
++	memos map[int32]*memoExpressionState
++}
++
++func NewPaginationExpressionShare() *PaginationExpressionShare {
++	return &PaginationExpressionShare{memos: make(map[int32]*memoExpressionState)}
++}
++
++// NewExpressionExecutor builds a scalar executor whose planner memo identities
++// are shared with the other pagination owners. Ordinary expression roots keep
++// their per-Eval reset; these roots reset only for the next query execution.
++func (s *PaginationExpressionShare) NewExpressionExecutor(
++	proc *process.Process, expr *plan.Expr,
++) (ExpressionExecutor, error) {
++	if s == nil {
++		return NewExpressionExecutor(proc, expr)
++	}
++	if err := plan.RequireLegacyCollations(expr); err != nil {
++		return nil, err
++	}
++	s.mu.Lock()
++	defer s.mu.Unlock()
++	if s.memos == nil {
++		s.memos = make(map[int32]*memoExpressionState)
++	}
++	buildCtx := &expressionExecutorBuildContext{
++		memos:           s.memos,
++		cacheMemoErrors: true,
++		valueCalls:      bindValueCalls(nil, expr),
++	}
++	executor, err := newExpressionExecutorWithAllocation(
++		proc, expr, nil, buildCtx, expressionDiagnosticScope{})
++	if err != nil {
++		// Builders normally free their partial children. If a failure path leaves
++		// a newly created state live, it is still owned only by this failed call.
++		for _, state := range buildCtx.states {
++			if state.executor != nil {
++				state.executor.Free()
++				state.executor = nil
++				state.clear()
++			}
++		}
++		s.pruneFreedMemos()
++		return nil, err
++	}
++	root := buildCtx.root(executor)
++	if memoRoot, ok := root.(*memoRootExpressionExecutor); ok {
++		memoRoot.preserveMemoAcrossEval = true
++	}
++	return &paginationExpressionExecutor{executor: root, share: s}, nil
++}
++
++// pruneFreedMemos retires identities whose last owner was released. The caller
++// holds s.mu, so no new owner can Retain a state while it is being pruned.
++func (s *PaginationExpressionShare) pruneFreedMemos() {
++	for id, state := range s.memos {
++		if state.executor == nil {
++			delete(s.memos, id)
++		}
++	}
++}
++
++type paginationExpressionExecutor struct {
++	executor ExpressionExecutor
++	share    *PaginationExpressionShare
++}
++
++func (e *paginationExpressionExecutor) Eval(
++	proc *process.Process, batches []*batch.Batch, selectList *bitmap.Bitmap,
++) (*vector.Vector, error) {
++	e.share.mu.Lock()
++	defer e.share.mu.Unlock()
++	return e.executor.Eval(proc, batches, selectList)
++}
++
++func (e *paginationExpressionExecutor) EvalWithoutResultReusing(
++	proc *process.Process, batches []*batch.Batch, selectList *bitmap.Bitmap,
++) (*vector.Vector, error) {
++	e.share.mu.Lock()
++	defer e.share.mu.Unlock()
++	return e.executor.EvalWithoutResultReusing(proc, batches, selectList)
++}
++
++func (e *paginationExpressionExecutor) ResetForNextQuery() {
++	e.share.mu.Lock()
++	defer e.share.mu.Unlock()
++	e.executor.ResetForNextQuery()
++}
++
++func (e *paginationExpressionExecutor) Free() {
++	e.share.mu.Lock()
++	defer e.share.mu.Unlock()
++	e.executor.Free()
++	e.share.pruneFreedMemos()
++}
++
++func (e *paginationExpressionExecutor) IsColumnExpr() bool {
++	return e.executor.IsColumnExpr()
++}
++
++func (e *paginationExpressionExecutor) TypeName() string {
++	return e.executor.TypeName()
++}
+```
+
+**File**: `pkg/sql/colexec/pagination_expression_test.go` (added, +284/-0)
+```diff
+@@ -0,0 +1,284 @@
++// Copyright 2026 Matrix Origin
++//
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++//      http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++
++package colexec
++
++import (
++	"fmt"
++	"sync"
++	"testing"
++
++	"github.com/matrixorigin/matrixone/pkg/common/bitmap"
++	"github.com/matrixorigin/matrixone/pkg/common/mpool"
++	"github.com/matrixorigin/matrixone/pkg/container/batch"
++	"github.com/matrixorigin/matrixone/pkg/container/types"
++	"github.com/matrixorigin/matrixone/pkg/container/vector"
++	"github.com/matrixorigin/matrixone/pkg/pb/plan"
++	"github.com/matrixorigin/matrixone/pkg/testutil"
++	"github.com/matrixorigin/matrixone/pkg/vm/process"
++	"github.com/stretchr/testify/require"
++)
++
++type paginationCountingExecutor struct {
++	calls int
++	freed int
++	mp    *mpool.MPool
++	vec   *vector.Vector
++	err   error
++}
++
++func (e *paginationCountingExecutor) Eval(
++	proc *process.Process, _ []*batch.Batch, _ *bitmap.Bitmap,
++) (*vector.Vector, error) {
++	if e.vec != nil {
++		e.vec.Free(e.mp)
++		e.vec = nil
++	}
++	e.calls++
++	e.mp = proc.Mp()
++	if e.err != nil {
++		return nil, e.err
++	}
++	var err error
++	e.vec, err = vector.NewConstFixed(types.T_uint64.ToType(), uint64(e.calls), 1, e.mp)
++	if err != nil {
++		return nil, err
++	}
++	return e.vec, nil
++}
++
++func (e *paginationCountingExecutor) EvalWithoutResultReusing(
++	proc *process.Process, batches []*batch.Batch, selectList *bitmap.Bitmap,
++) (*vector.Vector, error) {
++	return e.Eval(proc, batches, selectList)
++}
++
++func (e *paginationCountingExecutor) ResetForNextQuery() {}
++func (e *paginationCountingExecutor) IsColumnExpr() bool { return false }
++func (e *paginationCountingExecutor) TypeName() string   { return "pagination counter" }
++func (e *paginationCountingExecutor) Free() {
++	e.freed++
++	if e.vec != nil {
++		e.vec.Free(e.mp)
++		e.vec = nil
++	}
++}
++
++func paginationCounterOwners(share *PaginationExpressionShare, counter *paginationCountingExecutor) (ExpressionExecutor, ExpressionExecutor) {
++	state := &memoExpressionState{executor: counter, refs: 1, cacheErrors: true}
++	share.memos[-1] = state
++	first := &paginationExpressionExecutor{
++		executor: &memoRootExpressionExecutor{
++			executor:               &memoExpressionExecutor{state: state},
++			states:                 []*memoExpressionState{state},
++			preserveMemoAcrossEval: true,
++		},
++		share: share,
++	}
++	state.refs.Retain()
++	second := &paginationExpressionExecutor{executor: &memoExpressionExecutor{state: state}, share: share}
++	return first, second
++}
++
++func paginationValue(t *testing.T, proc *process.Process, executor ExpressionExecutor) uint64 {
++	t.Helper()
++	vec, err := executor.Eval(proc, []*batch.Batch{batch.EmptyForConstFoldBatch}, nil)
++	require.NoError(t, err)
++	return vector.GetFixedAtWithTypeCheck[uint64](vec, 0)
++}
++
++func TestPaginationExpressionShareOnceResetAndFree(t *testing.T) {
++	proc := testutil.NewProcess(t)
++	t.Cleanup(proc.Free)
++	counter := new(paginationCountingExecutor)
++	first, second := paginationCounterOwners(NewPaginationExpressionShare(), counter)
++	require.Equal(t, uint64(1), paginationValue(t, proc, first))
++	require.Equal(t, uint64(1), paginationValue(t, proc, second))
++	require.Equal(t, 1, counter.calls, "both owners must consume one evaluation")
++
++	first.ResetForNextQuery()
++	require.Equal(t, uint64(2), paginationValue(t, proc, second))
++	require.Equal(t, 2, counter.calls, "query reset must admit the next value")
++	first.Free()
++	second.Free()
++	require.Equal(t, 1, counter.freed, "shared state must be freed once")
++	require.Zero(t, proc.Mp().CurrNB())
++}
++
++func TestPaginationExpressionShareConcurrentPrepare(t *testing.T) {
++	proc := testutil.NewProcess(t)
++	t.Cleanup(proc.Free)
++	counter := new(paginationCountingExecutor)
++	first, second := paginationCounterOwners(NewPaginationExpressionShare(), counter)
++	var wg sync.WaitGroup
++	errs := make(chan error, 8)
++	for i := 0; i < 8; i++ {
++		executor := first
++		if i%2 != 0 {
++			executor = second
++		}
++		wg.Add(1)
++		go func() {
++			defer wg.Done()
++			vec, err := executor.Eval(proc, []*batch.Batch{batch.EmptyForConstFoldBatch}, nil)
++			if err != nil {
++				errs <- err
++				return
++			}
++			if got := vector.GetFixedAtWithTypeCheck[uint64](vec, 0); got != 1 {
++				errs <- fmt.Errorf("got value %d, want 1", got)
++			}
++		}()
++	}
++	wg.Wait()
++	close(errs)
++	for err := range errs {
++		require.NoError(t, err)
++	}
++	require.Equal(t, 1, counter.calls)
++	first.Free()
++	second.Free()
++	require.Equal(t, 1, counter.freed)
++	require.Zero(t, proc.Mp().CurrNB())
++}
++
+```
+
+**File**: `pkg/sql/compile/compile.go` (modified, +43/-12)
+```diff
+@@ -1480,6 +1480,9 @@ func (c *Compile) shouldPrePipelineLockTable(target *plan.LockTarget) bool {
+ // }
+ 
+ func (c *Compile) compileQuery(qry *plan.Query) ([]*Scope, error) {
++	// Each physical generation gets fresh memo state. Cached plans retain only
++	// immutable AuxIds; prepared EXECUTE and retry generations never share values.
++	c.recursivePaginationShare = nil
+ 	if qry.Correlation != nil {
+ 		return c.compileDependentQuery(qry)
+ 	}
+@@ -8302,6 +8305,11 @@ func (c *Compile) compileSort(node *plan.Node, ss []*Scope) []*Scope {
+ 	}
+ 	switch {
+ 	case node.Limit != nil && node.Offset == nil && len(node.OrderBy) > 0: // top
++		if plan2.ContainsVolatileFunction(node.Limit) {
++			// Local and global Top operators each evaluate their limit. Keep a
++			// side-effecting expression on one merged Limit owner instead.
++			return c.compileLimit(node, c.compileOrder(node, ss))
++		}
+ 		return c.compileTop(node, node.Limit, ss)
+ 
+ 	case node.Limit == nil && node.Offset == nil && len(node.OrderBy) > 0: // top
+@@ -8668,13 +8676,35 @@ func (c *Compile) compileFill(node *plan.Node, ss []*Scope) []*Scope {
+ 	return []*Scope{rs}
+ }
+ 
++func (c *Compile) paginationShareFor(node *plan.Node) *colexec.PaginationExpressionShare {
++	if node == nil {
++		return nil
++	}
++	var expr *plan.Expr
++	switch node.NodeType {
++	case plan.Node_RECURSIVE_CTE:
++		expr = node.Limit
++	case plan.Node_SINK_SCAN:
++		expr = node.Offset
++	default:
++		return nil
++	}
++	if expr == nil || !plan2.ContainsVolatileFunction(expr) {
++		return nil
++	}
++	if c.recursivePaginationShare == nil {
++		c.recursivePaginationShare = colexec.NewPaginationExpressionShare()
++	}
++	return c.recursivePaginationShare
++}
++
+ func (c *Compile) compileOffset(node *plan.Node, ss []*Scope) []*Scope {
+ 	if c.ownsFoundRows(node) {
+ 		// OFFSET owns the pre-offset count for SQL_CALC_FOUND_ROWS, so it must
+ 		// run on the coordinator as well. This keeps remote workers stateless and
+ 		// lets the following coordinator Limit preserve this complete count.
+ 		rs := c.newMergeScope(ss)
+-		arg := constructOffset(node)
++		arg := constructOffset(node).WithPaginationShare(c.paginationShareFor(node))
+ 		arg.WithFoundRows(true)
+ 		arg.SetAnalyzeControl(c.anal.curNodeIdx, c.anal.isFirst)
+ 		rs.setRootOperator(arg)
+@@ -8684,7 +8714,7 @@ func (c *Compile) compileOffset(node *plan.Node, ss []*Scope) []*Scope {
+ 
+ 	if c.IsSingleScope(ss) {
+ 		currentFirstFlag := c.anal.isFirst
+-		op := constructOffset(node)
++		op := constructOffset(node).WithPaginationShare(c.paginationShareFor(node))
+ 		op.SetAnalyzeControl(c.anal.curNodeIdx, currentFirstFlag)
+ 		ss[0].setRootOperator(op)
+ 		c.anal.isFirst = false
+@@ -8694,7 +8724,7 @@ func (c *Compile) compileOffset(node *plan.Node, ss []*Scope) []*Scope {
+ 	rs := c.newMergeScope(ss)
+ 
+ 	currentFirstFlag := c.anal.isFirst
+-	arg := constructOffset(node)
++	arg := constructOffset(node).WithPaginationShare(c.paginationShareFor(node))
+ 	arg.SetAnalyzeControl(c.anal.curNodeIdx, currentFirstFlag)
+ 	rs.setRootOperator(arg)
+ 	c.anal.isFirst = false
+@@ -8707,18 +8737,19 @@ func (c *Compile) compileLimit(node *plan.Node, ss []*Scope) []*Scope {
+ }
+ 
+ func (c *Compile) compileLimitWithFoundRowsDrain(node *plan.Node, ss []*Scope, drainOnly bool) []*Scope {
+-	if c.ownsFoundRows(node) || drainOnly {
++	singleVolatileOwner := plan2.ContainsVolatileFunction(node.Limit) && !c.IsSingleScope(ss)
++	if c.ownsFoundRows(node) || drainOnly || singleVolatileOwner {
+ 		// Keep FOUND_ROWS-aware Limits on the coordinator. Installing them on
+ 		// producer scopes would either publish partial counts from local workers
+-		// or stop a producer before the downstream owner observes EOF. Merging the
+-		// complete producer streams first gives draining and publication one
+-		// deterministic coordinator path.
++		// or stop a producer before the downstream owner observes EOF. A volatile
++		// limit also needs one owner: every producer-local operator would otherwise
++		// evaluate the expression again. Merge first for one deterministic path.
+ 		ss = c.mergeShuffleScopesIfNeeded(ss, false)
+ 		rs := c.newMergeScope(ss)
+-		arg := constructLimit(node)
++		arg := constructLimit(node).WithPaginationShare(c.paginationShareFor(node))
+ 		if c.ownsFoundRows(node) {
+ 			arg.WithFoundRows(true)
+-		} else {
++		} else if drainOnly {
+ 			arg.WithFoundRowsDrain(true)
+ 		}
+ 		arg.SetAnalyzeControl(c.anal.curNodeIdx, c.anal.isFirst)
+@@ -8729,7 +8760,7 @@ func (c *Compile) compileLimitWithFoundRowsDrain(node *plan.Node, ss []*Scope, d
+ 
+ 	if c.IsSingleScope(ss) {
+ 		currentFirstFlag := c.anal.isFirst
+-		op := constructLimit(node)
++		op := constructLimit(node).WithPaginationShare(c.paginationShareFor(node))
+ 		op.SetAnalyzeControl(c.anal.curNodeIdx, currentFirstFlag)
+ 		ss[0].setRootOperator(op)
+ 		c.anal.isFirst = false
+@@ -8739,7 +8770,7 @@ func (c *Compile) compileLimitWithFoundRowsDrain(node *plan.Node, ss []*Scope, d
+ 	currentFirstFlag := c.anal.isFirst
+ 	for i := range ss {
+ 		//c.anal.isFirst = currentFirstFlag
+-		op :
 ```
 
 ---
 
-### Incident Patch 3: `93427028` (2026-12-17)
-**Commit Message**: fix(frontend): align query publication source lock group and global lock order (#34901)
+### Incident Patch 3: `a883bc4c` (2026-12-25)
+**Commit Message**: fix(frontend): propagate sequence values from procedures and EXPLAIN ANALYZE (#35638)
 
 ## What type of PR is this?
 
+- [ ] API-change
 - [x] BUG
+- [ ] Improvement
+- [ ] Documentation
+- [ ] Feature
+- [ ] Test and CI
+- [ ] Code Refactoring
 
 ## Which issue(s) this PR fixes:
 
-issue #33035
+issue #35479
+issue #35480
 
 ## What this PR does / why we need it:
 
-Implements prerequisite **PR 2a.1** from [Native Schema Evolution v1
-Design Revision
-6](https://github.com/matrixorigin/matrixone/issues/33035#issuecomment-7768020720)
-(§3.1), fixing the `QUERY PUBLICATION` lock-namespace mismatch (`group =
-0` vs DDL `group = sourceAccountID`) and `A <-> T` lock-order inversion
-across `CREATE`, `ALTER`, and restore replay without modifying global
-SQL `LockOp`.
+A stored procedure could advance a sequence and panic when writing to an
+uninitialized map. It could also read stale sequence values in a
+subsequent SET or in the next statement of the same MySQL request.
 
-Changes:
-- `pkg/frontend/clone.go`: factor shared explicit `mo_catalog.mo_tables`
-catalog-row lock helpers (`lockTableCatalogRowWithProcess`,
-`newTableCatalogLockProcess`, `lockTableCatalogRow`) locking the exact
-`(account_id, reldatabase, relname)` composite key in `group =
-accountID` (matching `pkg/sql/compile/ddl.go:lockMoTable` and
-`lockDataBranchCloneSource`), with nil/optimistic guards and
-deterministic pool cleanup.
-- `pkg/frontend/query_publication.go`,
-`pkg/frontend/publication_subscription.go`,
-`pkg/frontend/publication_replay.go`:
-- Replace SQL `SELECT ... FROM mo_cat
+Initialize each procedure statement from the owning session and publish
+changes only on success. Refresh the interpreter process before
+evaluating SET and DECLARE expressions so that LASTVAL() and CURRVAL()
+reflect the preceding statement. Keep changes from nested calls, and
+refresh the caller after a successful top-level CALL. EXPLAIN ANALYZE
+publishes consumed values while plain EXPLAIN leaves the sequence
+unchanged.
 
-**File**: `pkg/frontend/clone.go` (modified, +103/-17)
+### Validation
+
+- Built with native CGO after `make thirdparties`. `mo-cgo-test -json
+-count=1 ./pkg/frontend` recorded 10,236 passes, one skip
+(`TestRuleCacheDoubleCheckLocking`) and no failures. All 10 focused
+tests and subtests p
+
+**File**: `pkg/frontend/back_exec.go` (modified, +46/-1)
 ```diff
-@@ -46,6 +46,7 @@ import (
- 	"github.com/matrixorigin/matrixone/pkg/txn/client"
- 	"github.com/matrixorigin/matrixone/pkg/util/json"
- 	"github.com/matrixorigin/matrixone/pkg/util/sysview"
-+	"github.com/matrixorigin/matrixone/pkg/vm/engine"
- 	"github.com/matrixorigin/matrixone/pkg/vm/engine/disttae"
- 	"github.com/matrixorigin/matrixone/pkg/vm/process"
- )
-@@ -269,24 +270,37 @@ func withCloneLockContext(
- 	return lockRows()
- }
- 
--func lockDataBranchCloneSource(
-+func lockTableCatalogRowWithProcess(
- 	ctx context.Context,
--	ses *Session,
--	bh BackgroundExec,
--	fromAccountID uint32,
-+	lockProc *process.Process,
-+	accountID uint32,
- 	databaseName, tableName string,
-+	mode lock.LockMode,
- ) error {
--	if locked, _ := ctx.Value(dataBranchCloneLockCtxKey{}).(bool); !locked {
--		return nil
-+	if lockProc == nil || lockProc.Base == nil {
-+		return moerr.NewInternalError(ctx, "table catalog lock requires a process")
- 	}
--	lockProc := newDataBranchCloneLockProcess(ctx, ses, bh)
--	defer lockProc.Free()
- 	txnOp := lockProc.GetTxnOperator()
--	if err := validateDataBranchCreateTxn(txnOp.Txn().IsPessimistic()); err != nil {
--		return err
-+	if txnOp == nil {
-+		return moerr.NewInternalError(ctx, "table catalog lock requires an active transaction")
-+	}
-+	if !txnOp.Txn().IsPessimistic() {
-+		return moerr.NewNotSupported(ctx, "table catalog lock requires a pessimistic transaction")
-+	}
-+	if lockProc.GetLockService() == nil {
-+		return moerr.NewInternalError(ctx, "table catalog lock requires a lock service")
-+	}
-+	if lockProc.Mp() == nil {
-+		return moerr.NewInternalError(ctx, "table catalog lock requires a memory pool")
- 	}
--	sourceCtx := defines.AttachAccountId(ctx, fromAccountID)
- 	eng := lockProc.GetSessionInfo().StorageEngine
-+	if eng == nil {
-+		return moerr.NewInternalError(ctx, "table catalog lock requires a storage engine")
-+	}
-+	if ee, ok := eng.(*engine.EntireEngine); ok && (ee == nil || ee.Engine == nil) {
-+		return moerr.NewInternalError(ctx, "table catalog lock requires a storage engine")
-+	}
-+	sourceCtx := defines.AttachAccountId(ctx, accountID)
- 	db, err := eng.Database(sourceCtx, catalog.MO_CATALOG, txnOp)
- 	if err != nil {
- 		return err
-@@ -296,15 +310,14 @@ func lockDataBranchCloneSource(
- 		return err
- 	}
- 	lockBat, err := cloneCatalogLockBatch(
--		lockProc, fromAccountID, databaseName, tableName,
-+		lockProc, accountID, databaseName, tableName,
- 	)
- 	if err != nil {
- 		return err
- 	}
- 	defer lockBat.Vecs[0].Free(lockProc.Mp())
--	// ALTER locks this exact mo_tables composite key exclusively. A shared
--	// catalog-row lock serializes source-ID/snapshot selection with ALTER while
--	// allowing source-table DML and sibling branch clones to continue.
-+	// DDL (lockMoTable) locks this exact mo_tables composite key
-+	// (account_id, reldatabase, relname) in group = accountID.
- 	return withCloneLockContext(lockProc, sourceCtx, func() error {
- 		return lockop.LockRows(
- 			eng,
-@@ -314,13 +327,86 @@ func lockDataBranchCloneSource(
- 			lockBat,
- 			0,
- 			*lockBat.Vecs[0].GetType(),
--			lock.LockMode_Shared,
-+			mode,
- 			lock.Sharding_None,
--			fromAccountID,
-+			accountID,
- 		)
- 	})
- }
- 
-+func newTableCatalogLockProcess(
-+	ctx context.Context,
-+	ses *Session,
-+	bh BackgroundExec,
-+) (*process.Process, error) {
-+	back, ok := bh.(*backExec)
-+	if !ok || back == nil || back.backSes == nil {
-+		return nil, moerr.NewInternalError(ctx, "table catalog lock requires a background executor")
-+	}
-+	txnHandler := back.backSes.GetTxnHandler()
-+	if txnHandler == nil {
-+		return nil, moerr.NewInternalError(ctx, "table catalog lock requires a transaction handler")
-+	}
-+	txnOp := txnHandler.GetTxn()
-+	if txnOp == nil {
-+		return nil, moerr.NewInternalError(ctx, "table catalog lock requires an active transaction")
-+	}
-+	if ses == nil {
-+		ses = upstreamUserSession(back.backSes)
-+	}
-+	if ses == nil || ses.proc == nil || ses.proc.Base == nil {
-+		return nil, moerr.NewInternalError(ctx, "table catalog lock requires a session-backed executor")
-+	}
-+	lockProc := newCloneLockProcess(ctx, ses, txnOp)
-+	if lockProc.Base.SessionInfo.StorageEngine == nil {
-+		lockProc.Base.SessionInfo.StorageEngine = txnHandler.GetStorage()
-+	}
-+	return lockProc, nil
-+}
-+
-+// lockTableCatalogRow acquires an explicit row lock on mo_catalog.mo_tables
-+// for (accountID, databaseName, tableName) in group = accountID using the
-+// background executor's active pessimistic transaction.
-+func lockTableCatalogRow(
-+	ctx context.Context,
-+	ses *Session,
-+	bh BackgroundExec,
-+	accountID uint32,
-+	databaseName, tableName string,
-+	mode lock.LockMode,
-+) error {
-+	lockProc, err := newTableCatalogLockProcess(ctx, ses, bh)
-+	if err != nil {
-+		return err
-+	}
-+	defer lockProc.Free()
-+	return lockTableCatalogRowWithProcess(ctx, lockProc, accountID, databaseName, tableName, mode)
-+}
-+
-+func lockDataBranchCloneSource(
-+	ctx context.Context,
-+	ses *Session,
-+	bh BackgroundExec,
-+	fromAccountID uint32,
-+	databaseName, tableName string,
-+) error {
-+	if locked, _ := ctx.Value(dataBranch
-```
-
-**File**: `pkg/frontend/pitr.go` (modified, +11/-19)
-```diff
-@@ -1275,7 +1275,6 @@ func doRestorePitr(ctx context.Context, ses *Session, stmt *tree.RestorePitr) (s
- 	viewMap := make(map[string]*tableInfo)
- 	databaseRecreated := false
- 
--	queryPublicationRestoreState(ctx).deferPitr = true
- 	// restore according the restore level
- 	switch restoreLevel {
- 	case tree.RESTORELEVELACCOUNT:
-@@ -1334,9 +1333,8 @@ func doRestorePitr(ctx context.Context, ses *Session, stmt *tree.RestorePitr) (s
+@@ -472,7 +472,7 @@ func doComQueryInBack(
+ 	// from a frontend *Session. See mysql_cmd_executor.go for the
+ 	// matching note on the mysql client SQL path.
+ 	proc.Base.IsFrontend = true
+-	//!!!does not init sequence in the background exec
++	initProcedureSequenceState(execCtx.reqCtx, backSes, proc)
+ 	if backSes.tenant != nil {
+ 		proc.Base.SessionInfo.Account = backSes.tenant.GetTenant()
+ 		proc.Base.SessionInfo.Role = backSes.tenant.GetDefaultRole()
+@@ -632,6 +632,7 @@ func doComQueryInBack(
+ 		if input.procedureStatement {
+ 			publishProcedureInsertID(backSes, execCtx)
  		}
- 	}
- 
--	for _, pub := range queryPublicationRestoreState(ctx).pitrPublications {
--		toCtx := defines.AttachAccount(ctx, tenantInfo.TenantID, pub.Creator, pub.Owner)
--		if err = createPublicationFromRestoreInfo(toCtx, bh, pub, ts, publicationOmittedViews(viewMap)); err != nil {
-+	if queryPublicationRestoreState(ctx).pitrReplayDB {
-+		if err = createPubByPitr(ctx, ses.GetService(), bh, pitrName, dbName, tenantInfo.TenantID, ts, publicationOmittedViews(viewMap)); err != nil {
- 			return stats, err
- 		}
- 	}
-@@ -1705,14 +1703,12 @@ func restoreToDatabaseOrTableWithPitr(
- 		}
- 	}
- 
--	// Only database-level PITR replays here. Account PITR waits for all
--	// restored databases, foreign keys, and views before replaying grants.
--	if !restoreToTbl && ctx.Value(tree.CloneLevelCtxKey{}) != tree.RestoreCloneLevelAccount {
--		getLogger(sid).Info(fmt.Sprintf("[%s] start to create pub: %v", pitrName, dbName))
--		if err = createPubByPitr(ctx, sid, bh, pitrName, dbName, curAccount, ts, nil); err != nil {
--			return
--		}
-+	// A subscription restore returns from its own branch above. An account
-+	// restore replays all of its publications together after restoring views.
-+	if state := queryPublicationRestoreState(ctx); state != nil && ctx.Value(tree.CloneLevelCtxKey{}) == tree.RestoreCloneLevelDatabase {
-+		state.pitrReplayDB = databaseRecreated
- 	}
-+
- 	return
++		publishProcedureSequenceState(execCtx.reqCtx, backSes, stmt, proc)
+ 		if _, ok := stmt.(*tree.CallStmt); ok {
+ 			if err = appendNestedCallResults(execCtx.reqCtx, backSes, execCtx.results); err != nil {
+ 				return err
+@@ -643,6 +644,50 @@ func doComQueryInBack(
+ 	return nil
  }
  
-@@ -2744,7 +2740,7 @@ func getCreateDatabaseSqlInPitr(ctx context.Context,
- 	return definition, err
- }
- 
--// createPubByPitr create pub after the database is created by pitr
-+// createPubByPitr replays a restored database's publications after its tables and views exist.
- func createPubByPitr(
- 	ctx context.Context,
- 	sid string,
-@@ -2772,22 +2768,18 @@ func createPubByPitr(
- 		return err
- 	}
- 
--	// restore pub to toAccount
-+	var batch publicationReplayBatch
- 	for _, pubInfo := range pubInfos {
--		if state := queryPublicationRestoreState(ctx); pubInfo.IsQuery() && state != nil && state.deferPitr {
--			state.pitrPublications = append(state.pitrPublications, pubInfo)
--			continue
--		}
- 		// mo_pubs stores the role in owner and the user in creator.  AttachAccount
- 		// takes the user before the role, so keep the historical publication
- 		// identities in their respective context slots while replaying the CREATE.
- 		toCtx := defines.AttachAccount(ctx, toAccountId, pubInfo.Creator, pubInfo.Owner)
- 		getLogger(sid).Info(fmt.Sprintf("[%s] recreate publication %s for database %s", pitrName, pubInfo.PubName, pubInfo.DbName))
--		if err = createPublicationFromRestoreInfo(toCtx, bh, pubInfo, ts, omittedViews); err != nil {
-+		if err = createPublicationFromRestoreInfo(toCtx, bh, pubInfo, ts, omittedViews, &batch); err != nil {
- 			return
- 		}
- 	}
--	return
-+	return batch.write(ctx, bh)
- }
- 
- // updatePitrObjectId
-```
-
-**File**: `pkg/frontend/publication_replay.go` (modified, +58/-15)
-```diff
-@@ -12,8 +12,10 @@
- package frontend
- 
- import (
-+	"cmp"
- 	"context"
- 	"fmt"
-+	"slices"
- 	"strconv"
- 	"strings"
- 
-@@ -174,14 +176,56 @@ func publicationStatementForReplay(pub *pubsub.PubInfo) *tree.CreatePublication
- 		tree.NewAccountsSetOption(allAccounts, accounts, nil, nil), pub.Comment)
- }
- 
-+// A restore transaction prepares every publication's recipient and database
-+// locks, then locks the union of QUERY sources before the first admission lock.
-+type publicationReplayBatch struct {
-+	sources []queryPublicationRestoreSource
-+	writes  []func() error
-+}
-+
-+func (batch *publicationReplayBatch) add(meta *plan2.SubscriptionMeta, def *pubsub.QueryPublicationDefinition, write func() error) {
-+	if def != nil && !def.Unavailable {
-+		for _, source := range def.Sources {
-+			batch.sources = append(batch.sources, queryPublicationRestoreSource{
-+				account: uint32(meta.AccountId), db: meta.DbName, table: source.Name,
-+			})
-+		}
-+	}
-+	batch.writes = append(batch.writes, write)
-+}
-+
-+func (batch *publicationReplayBatch) write(ctx context.Context, bh BackgroundExec) error {
-+	slices.SortFunc(batch.sources, func(a, b queryPublicationRestoreSource) int {
-+		if a.account != b.account {
-+			return cmp.Compare(a.account, b.account)
-+		}
-+		if a.db != b.db {
-+			return strings.Compare(a.db, b.db)
-+		}
-+		return strings.Compare(a.table, b.table)
-+	})
-+	for _, source := range slices.Compact(batch.sources) {
-+		sourceCtx := defines.AttachAccountId(ctx, source.account)
-+		if err := lockQueryPublicationSourceRow(sourceCtx, bh, source.account, source.db, source.table); err != nil {
-+			return err
-+		}
-+	}
-+	for _, write := range batch.writes {
-+		if err := write(); err != nil {
-+			return err
-+		}
-+	}
-+	return nil
-+}
-+
- // createPublicationFromRestoreInfo keeps replay on the ordinary creation path,
- // including current database identity, historical principals and subscriber state.
--func createPublicationFromRestoreInfo(ctx context.Context, bh BackgroundExec, pub *pubsub.PubInfo, ts int64, omittedViews map[restoreObjectName]struct{}) error {
-+func createPublicationFromRestoreInfo(ctx context.Context, bh BackgroundExec, pub *pubsub.PubInfo, ts int64, omittedViews map[restoreObjectName]struct{}, batch *publicationReplayBatch) error {
- 	if pub.InvalidScope {
- 		return moerr.NewInvalidInputf(ctx, "cannot restore publication %s with invalid scope", pub.PubName)
- 	}
- 	if pub.IsQuery() {
--		return replayQueryPublication(ctx, bh, pub, ts)
-+		return replayQueryPublication(ctx, bh, pub, ts, batch)
- 	}
- 	replay, err := publicationInfoForBulkRestore(ctx, bh, pub, ts, omittedViews)
- 	if err != nil {
-@@ -196,7 +240,7 @@ func createPublicationFromRestoreInfo(ctx context.Context, bh BackgroundExec, pu
- 			return err
- 		}
- 	}
--	return createPublicationWithTableSelection(ctx, bh, statement, replay.TablesStr == pubsub.TableAll, lowerCaseTableNames)
-+	return preparePublicationCreate(ctx, bh, statement, replay.TablesStr == pubsub.TableAll, lowerCaseTableNames, batch, nil)
- }
- 
- // publicationOmittedViews records only omissions confirmed by this restore's
-@@ -262,10 +306,9 @@ type queryPublicationRestoreTarget struct {
- }
- 
- type queryPublicationRestore struct {
--	needed           map[queryPublicationRestoreSource]struct{}
--	recreated        map[queryPublicationRestoreTarget]uint64
--	pitrPublications []*pubsub.PubInfo
--	deferPitr        bool
-+	needed       map[queryPublicationRestoreSource]struct{}
-+	recreated    map[queryPublicationRestoreTarget]uint64
-+	pitrReplayDB bool
- }
- 
- func trackQueryPublicationRestore(ctx context.Context) context.Context {
-@@ -364,13 +407,13 @@ func recordQueryPublicationRestoreTable(ctx context.Context, bh BackgroundExec,
- 	state.recreated[queryPublicationRestoreTarget{source: source, target: target, db: tbl.dbName, table: tbl.tblName}] = relation.GetTableID(targetCtx)
- }
- 
--func replayQueryPublication(ctx context.Context, bh BackgroundExec, pub *pubsub.PubInfo, ts int64) error {
-+func replayQueryPublication(ctx context.Context, bh BackgroundExec, pub *pubsub.PubInfo, ts int64, batch *publicationReplayBatch) error {
- 	fail := func() error {
- 		return moerr.NewInvalidInputf(ctx, "cannot restore query publication %s: source identity or schema changed", pub.PubName)
- 	}
- 	state := queryPublicationRestoreState(ctx)
--	back, ok := bh.(*backExec)
--	if state == nil || !ok || ts <= 0 {
-+	ses := queryPublicationSessionFromExec(bh)
-+	if state == nil || ses == nil || ts <= 0 {
- 		return fail()
- 	}
- 	definition, err := pubsub.DecodeQueryPublication(pub.QueryDefinition)
-@@ -387,7 +430,7 @@ func replayQueryPublication(ctx context.Context, bh BackgroundExec, pub *pubsub.
- 		return err
- 	}
- 	tcc := InitTxnCompilerContext(pub.DbName)
--	tcc.SetExecCtx(&ExecCtx{reqCtx: ctx, ses: back.backSes})
-+	tcc.SetExecCtx(&ExecCtx{reqCtx: ctx, ses: ses})
- 	historicalMeta := &plan.SubscriptionMeta{DbName: pub.DbName, AccountId: int32(pub.PubAccountId), QueryDatabaseId: pub.DbId}
- 	snapshot := &plan.Snapshot{TS: &timestamp.Timestamp{PhysicalTime: ts}}
-```
-
-**File**: `pkg/frontend/publication_replay_test.go` (modified, +4/-4)
-```diff
-@@ -67,7 +67,7 @@ func TestCreatePublicationFromRestoreInfoPropagatesError(t *testing.T) {
- 			bh.sql2err[getAccountIdNamesSql] = failure
- 			pub := &pubsub.PubInfo{PubName: "p", DbName: "db", TablesStr: pubsub.TableAll, SubAccountsStr: accounts}
- 			ctx := defines.AttachAccountId(t.Context(), sysAccountID)
--			require.ErrorIs(t, createPublicationFromRestoreInfo(ctx, bh, pub, 42, nil), failure)
-+			require.ErrorIs(t, createPublicationFromRestoreInfo(ctx, bh, pub, 42, nil, nil), failure)
- 			require.Equal(t, []string{getAccountIdNamesSql}, bh.executedSQLs, "replay must abort before any catalog write")
- 		})
- 	}
-@@ -159,7 +159,7 @@ func TestPublicationReplayOmitsOnlyBulkSkippedTables(t *testing.T) {
- 				insertion := errors.New("publication insertion reached")
- 				bh.sql2err[want] = insertion
- 				if tc.want == "" || tc.want == pubsub.TableAll {
--					require.ErrorIs(t, createPublicationFromRestoreInfo(ctx, bh, pub, 42, nil), insertion)
-+					require.ErrorIs(t, createPublicationFromRestoreInfo(ctx, bh, pub, 42, nil, nil), insertion)
- 				} else {
- 					require.ErrorIs(t, createPublicationWithTableSelection(ctx, bh, statement, false, 1), insertion)
- 				}
-@@ -182,7 +182,7 @@ func TestPublicationReplayRequiresCaseModeForRetainedSelection(t *testing.T) {
- 				{"ext-t", "BASE TABLE", catalog.SystemExternalRel, ""},
- 			})
- 			ctx := defines.AttachAccountId(t.Context(), sysAccountID)
--			require.ErrorContains(t, createPublicationFromRestoreInfo(ctx, bh, pub, 42, nil),
-+			require.ErrorContains(t, createPublicationFromRestoreInfo(ctx, bh, pub, 42, nil, nil),
- 				"session variable lower_case_table_names is unavailable")
- 			require.Equal(t, []string{query}, bh.executedSQLs, "missing mode must fail before catalog writes")
- 		})
-@@ -234,6 +234,6 @@ func TestPublicationReplayPropagatesHistoricalTableError(t *testing.T) {
- 	failure := errors.New("historical table metadata unavailable")
- 	bh.sql2err[query] = failure
- 	ctx := defines.AttachAccountId(t.Context(), sysAccountID)
--	require.ErrorIs(t, createPublicationFromRestoreInfo(ctx, bh, pub, 42, nil), failure)
-+	require.ErrorIs(t, createPublicationFromRestoreInfo(ctx, bh, pub, 42, nil, nil), failure)
- 	require.Equal(t, []string{query}, bh.executedSQLs, "failed historical lookup must abort before catalog writes")
- }
-```
-
-**File**: `pkg/frontend/publication_subscription.go` (modified, +124/-42)
-```diff
-@@ -274,7 +274,14 @@ func createPublication(ctx context.Context, bh BackgroundExec, cp *tree.CreatePu
- // Public CREATE retains the omitted-TABLE-means-ALL contract. Restore also
- // admits an explicit empty selection left by DROP TABLE, without widening it
- // to ALL or bypassing the usual database/account checks and subscriber updates.
--func createPublicationWithTableSelection(ctx context.Context, bh BackgroundExec, cp *tree.CreatePublication, allTables bool, sessionLowerCaseTableNames int64, queryReplay ...*pubsub.QueryPublicationDefinition) (err error) {
-+func createPublicationWithTableSelection(ctx context.Context, bh BackgroundExec, cp *tree.CreatePublication, allTables bool, sessionLowerCaseTableNames int64) error {
-+	return preparePublicationCreate(ctx, bh, cp, allTables, sessionLowerCaseTableNames, nil, nil)
-+}
-+
-+func preparePublicationCreate(
-+	ctx context.Context, bh BackgroundExec, cp *tree.CreatePublication, allTables bool, sessionLowerCaseTableNames int64,
-+	batch *publicationReplayBatch, queryReplay *pubsub.QueryPublicationDefinition,
-+) (err error) {
- 	var (
- 		sql             string
- 		dbId            uint64
-@@ -442,62 +449,87 @@ func createPublicationWithTableSelection(ctx context.Context, bh BackgroundExec,
- 		}
- 	}
- 
--	if err = lockPublicationSchemaEvolution(ctx, bh); err != nil {
--		return err
--	}
--
-+	var (
-+		querySes  FeSession
-+		queryMeta *plan.SubscriptionMeta
-+		queryDef  *pubsub.QueryPublicationDefinition
-+	)
- 	if cp.Query != nil {
--		back, ok := bh.(*backExec)
--		if !ok {
-+		querySes = queryPublicationSessionFromExec(bh)
-+		if querySes == nil {
- 			return moerr.NewInternalError(ctx, "query publication binding requires a SQL transaction")
- 		}
--		binding := InitTxnCompilerContext(dbName)
--		binding.SetExecCtx(&ExecCtx{reqCtx: ctx, ses: back.backSes})
--		meta := &plan.SubscriptionMeta{Name: pubName, DbName: dbName, AccountId: int32(accountId), QueryDatabaseId: dbId}
--
--		var encoded []byte
--		if len(queryReplay) != 0 {
--			expected := queryReplay[0]
--			if !expected.Unavailable {
--				current, bindErr := plan2.RebindQueryPublicationDefinition(binding, cp.Query, meta, nil, expected)
--				if bindErr != nil {
--					return bindErr
--				}
--				if !plan2.QueryPublicationContractMatches(expected, current, true) {
--					return moerr.NewInvalidInput(ctx, "restored query publication source changed")
--				}
--				for i, source := range current.Sources {
--					if source.PhysicalID != expected.Sources[i].PhysicalID {
--						return moerr.NewInvalidInput(ctx, "restored query publication table was replaced")
--					}
--				}
--			}
--			encoded, err = pubsub.MarshalQueryPublication(expected)
--			if err != nil {
--				return err
--			}
--			if len(encoded) > pubsub.MaxStoredQueryPublicationDefinitionBytes {
--				return moerr.NewInvalidInput(ctx, "query publication definition is too large")
--			}
-+		queryMeta = &plan.SubscriptionMeta{Name: pubName, DbName: dbName, AccountId: int32(accountId), QueryDatabaseId: dbId}
-+		if queryReplay != nil {
-+			queryDef = queryReplay
- 		} else {
-+			binding := InitTxnCompilerContext(dbName)
-+			binding.SetExecCtx(&ExecCtx{reqCtx: ctx, ses: querySes})
- 			var mode string
- 			divPrecision := function.DefaultDivPrecisionIncrement
--			if owner := upstreamUserSession(back.backSes); owner != nil {
-+			if owner := upstreamUserSession(querySes); owner != nil {
- 				rawMode, _ := owner.GetSessionSysVar("sql_mode")
- 				mode, _ = rawMode.(string)
- 				rawPrecision, _ := owner.GetSessionSysVar("div_precision_increment")
- 				if value, ok := rawPrecision.(int64); ok {
- 					divPrecision = int32(value)
- 				}
- 			}
--			definition, bindErr := plan2.BuildQueryPublicationDefinition(binding, cp.Query, meta, sessionLowerCaseTableNames, mode, divPrecision)
-+			var bindErr error
-+			queryDef, bindErr = plan2.BuildQueryPublicationDefinition(binding, plan2.DeepCopySelect(cp.Query), queryMeta, sessionLowerCaseTableNames, mode, divPrecision)
- 			if bindErr != nil {
- 				return bindErr
- 			}
--			if err = lockQueryPublicationSources(ctx, bh, binding, meta, definition); err != nil {
-+		}
-+	}
-+
-+	ifNotExists := cp.IfNotExists
-+	query := cp.Query
-+	if queryReplay != nil {
-+		// The replay verifier parses the frozen definition independently.
-+		query = nil
-+	}
-+	finish := func() error {
-+		return finishPublicationCreate(ctx, bh, ifNotExists, sql, accountId, accountName, pubName,
-+			dbName, tablesStr, comment, subAccounts, querySes, query, queryMeta, queryDef, queryReplay != nil)
-+	}
-+	if batch != nil {
-+		batch.add(queryMeta, queryDef, finish)
-+		return nil
-+	}
-+	if err = lockQueryPublicationSources(ctx, bh, queryMeta, queryDef); err != nil {
-+		return err
-+	}
-+	return finish()
-+}
-+
-+func finishPublicationCreate(
-+	ctx context.Context, bh BackgroundExec, ifNotExists bool, sql string, accountId uint32,
-+	accountName, pubName, dbName, tablesStr, comment string, subAccounts map[int32]*pubsub.AccountInfo,
-+	querySes FeSession, query *tree.Select, queryMeta *plan.SubscriptionMeta, queryDef *pubsub.QueryP
-```
-
-**File**: `pkg/frontend/query_publication.go` (modified, +263/-16)
-```diff
-@@ -17,6 +17,7 @@ package frontend
- import (
- 	"context"
- 	"fmt"
-+	"slices"
- 	"strconv"
- 	"strings"
- 
-@@ -25,8 +26,10 @@ import (
- 	"github.com/matrixorigin/matrixone/pkg/common/pubsub"
- 	"github.com/matrixorigin/matrixone/pkg/common/sqlquote"
- 	"github.com/matrixorigin/matrixone/pkg/defines"
-+	"github.com/matrixorigin/matrixone/pkg/pb/lock"
- 	"github.com/matrixorigin/matrixone/pkg/pb/plan"
- 	"github.com/matrixorigin/matrixone/pkg/pb/timestamp"
-+	"github.com/matrixorigin/matrixone/pkg/sql/parsers/tree"
- 	plan2 "github.com/matrixorigin/matrixone/pkg/sql/plan"
- 	"github.com/matrixorigin/matrixone/pkg/vm/engine"
- )
-@@ -99,29 +102,128 @@ func publicationCatalogColumns(ctx context.Context, bh BackgroundExec, restoreTS
- 	return "scope_kind", "query_definition"
- }
- 
--// The database lock is already held. Lock source catalog keys in the
--// definition's sorted order and verify the exact generation after each lock.
--// COPY ALTER locks these same keys exclusively before changing the source.
--func lockQueryPublicationSources(ctx context.Context, bh BackgroundExec, binding *TxnCompilerContext,
--	meta *plan2.SubscriptionMeta, definition *pubsub.QueryPublicationDefinition,
-+type queryPublicationSessionProvider interface {
-+	queryPublicationSession() FeSession
-+}
-+
-+func (back *backExec) queryPublicationSession() FeSession {
-+	if back == nil || back.backSes == nil {
-+		return nil
-+	}
-+	return back.backSes
-+}
-+
-+func queryPublicationSessionFromExec(bh BackgroundExec) FeSession {
-+	provider, ok := bh.(queryPublicationSessionProvider)
-+	if !ok {
-+		return nil
-+	}
-+	return provider.queryPublicationSession()
-+}
-+
-+var lockQueryPublicationSourceRow = func(
-+	ctx context.Context,
-+	bh BackgroundExec,
-+	accountID uint32,
-+	dbName, tableName string,
- ) error {
-+	return lockTableCatalogRow(ctx, nil, bh, accountID, dbName, tableName, lock.LockMode_Shared)
-+}
-+
-+func sortedQueryPublicationSourceNames(definition *pubsub.QueryPublicationDefinition) []string {
-+	if definition == nil || len(definition.Sources) == 0 {
-+		return nil
-+	}
-+	names := make([]string, 0, len(definition.Sources))
- 	for _, source := range definition.Sources {
--		sql := fmt.Sprintf("select rel_id from mo_catalog.mo_tables where account_id = %d and reldatabase = %s and relname = %s and rel_id = %d for share",
--			uint32(meta.AccountId), sqlquote.String(meta.DbName), sqlquote.String(source.Name), source.PhysicalID)
--		bh.ClearExecResultSet()
--		if err := bh.Exec(ctx, sql); err != nil {
--			return err
-+		if source.Name != "" {
-+			names = append(names, source.Name)
- 		}
--		rows, err := getResultSet(ctx, bh)
--		if err != nil {
-+	}
-+	slices.Sort(names)
-+	return slices.Compact(names)
-+}
-+
-+// The database lock is already held and the global schema-evolution admission
-+// lock has not been acquired yet. Lock every referenced source table catalog
-+// row in sorted order in the source account's lock group so concurrent DDL
-+// (lockMoTable in group = sourceAccountID) serializes cleanly without A <-> T
-+// lock-order inversion.
-+func lockQueryPublicationSources(
-+	ctx context.Context,
-+	bh BackgroundExec,
-+	meta *plan2.SubscriptionMeta,
-+	definition *pubsub.QueryPublicationDefinition,
-+) error {
-+	if meta == nil || definition == nil || definition.Unavailable {
-+		return nil
-+	}
-+	sourceAccountID := uint32(meta.AccountId)
-+	sourceCtx := defines.AttachAccountId(ctx, sourceAccountID)
-+	for _, name := range sortedQueryPublicationSourceNames(definition) {
-+		if err := lockQueryPublicationSourceRow(sourceCtx, bh, sourceAccountID, meta.DbName, name); err != nil {
- 			return err
- 		}
--		if !execResultArrayHasData(rows) {
-+	}
-+	return nil
-+}
-+
-+func isQueryPublicationSourceDriftError(ctx context.Context, err error) bool {
-+	if err == nil || CancelCheck(ctx) != nil || isPublicationProbeInfrastructureError(err) {
++func procedureBodyContext(ctx context.Context) bool {
++	if ctx == nil {
 +		return false
 +	}
-+	return moerr.IsMoErrCode(err, moerr.OkExpectedEOB) ||
-+		moerr.IsMoErrCode(err, moerr.ErrBadDB) ||
-+		moerr.IsMoErrCode(err, moerr.ErrNoSuchTable) ||
-+		moerr.IsMoErrCode(err, moerr.ErrBadFieldError) ||
-+		moerr.IsMoErrCode(err, moerr.ErrInvalidInput) ||
-+		moerr.IsMoErrCode(err, moerr.ErrNotSupported)
++	inProcedure, _ := ctx.Value(defines.InSp{}).(bool)
++	return inProcedure
 +}
 +
-+func queryPublicationSourcesCoveredBy(locked, actual []pubsub.QueryPublicationSource) bool {
-+	for _, source := range actual {
-+		if !slices.ContainsFunc(locked, func(candidate pubsub.QueryPublicationSource) bool {
-+			return candidate.Name == source.Name
-+		}) {
-+			return false
-+		}
++func initProcedureSequenceState(ctx context.Context, backSes *backSession, proc *process.Process) {
++	if !procedureBodyContext(ctx) {
++		return
 +	}
-+	return true
++	proc.InitSeq()
++	if owner := upstreamUserSession(backSes); owner != nil {
++		owner.CopySeqToProc(proc)
++	}
 +}
 +
-+// verifyQueryPublicationForCreate runs strictly after acquiring A-S and
-+// advancing the snapshot to the TN logtail read barrier. It performs an
-+// authoritative rebind and verifies physical rel_id and source contracts
-+// without acquiring any earlier-order D or T lock.
-+func verifyQueryPublicationForCreate(
-+	ctx context.Context,
-+	ses FeSession,
-+	stmt *tree.Select,
-+	meta *plan2.SubscriptionMeta,
-+	definition *pubsub.QueryPublicationDefinition,
-+) error {
-+	rebindCtx := InitTxnCompilerContext(meta.DbName)
-+	rebindCtx.SetExecCtx(&ExecCtx{re
++func publishProcedureSequenceState(ctx context.Context, backSes *backSession, stmt tree.Statement, proc *process.Process) {
++	if !procedureBodyContext(ctx) {
++		return
++	}
++	// A nested CALL publishes its body statements through their own processes.
++	// The outer process still holds the pre-CALL value and must not overwrite it.
++	if _, ok := stmt.(*tree.CallStmt); ok {
++		return
++	}
++	publishSequenceStateToSession(upstreamUserSession(backSes), proc)
++}
++
++func publishSequenceStateToSession(owner *Session, proc *process.Process) {
++	if owner == nil || proc == nil {
++		return
++	}
++	info := proc.GetSessionInfo()
++	if len(info.SeqDeleteKeys) != 0 {
++		owner.DeleteSeqValues(proc)
++	}
++	if len(info.SeqAddValues) != 0 {
++		owner.AddSeqValues(proc)
++	}
++	owner.SetSeqLastValue(proc)
++}
++
+ func refreshBackgroundStatementScopedSessionInfo(backSes *backSession, input *UserInput, proc *process.Process) {
+ 	nativeMode := backSes.currentMatrixOneNativeMode()
+ 	if input != nil && input.useParserSQLMode {
 ```
 
-**File**: `pkg/frontend/query_publication_test.go` (modified, +1030/-1)
+**File**: `pkg/frontend/back_exec_sequence_test.go` (added, +205/-0)
 ```diff
-@@ -12,19 +12,31 @@
- package frontend
- 
- import (
-+	"bytes"
- 	"context"
- 	"fmt"
-+	"strconv"
-+	"strings"
- 	"testing"
- 
- 	"github.com/golang/mock/gomock"
- 	"github.com/matrixorigin/matrixone/pkg/catalog"
- 	"github.com/matrixorigin/matrixone/pkg/common/moerr"
- 	"github.com/matrixorigin/matrixone/pkg/common/pubsub"
-+	"github.com/matrixorigin/matrixone/pkg/container/types"
- 	"github.com/matrixorigin/matrixone/pkg/defines"
--
-+	mock_frontend "github.com/matrixorigin/matrixone/pkg/frontend/test"
-+	"github.com/matrixorigin/matrixone/pkg/lockservice"
-+	"github.com/matrixorigin/matrixone/pkg/pb/lock"
- 	"github.com/matrixorigin/matrixone/pkg/pb/plan"
-+	"github.com/matrixorigin/matrixone/pkg/pb/timestamp"
-+	"github.com/matrixorigin/matrixone/pkg/pb/txn"
-+	"github.com/matrixorigin/matrixone/pkg/sql/parsers/dialect/mysql"
+@@ -0,0 +1,205 @@
++// Copyright 2026 Matrix Origin
++//
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++// http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++
++package frontend
++
++import (
++	"context"
++	"errors"
++	"testing"
++
++	"github.com/stretchr/testify/require"
++
++	"github.com/matrixorigin/matrixone/pkg/defines"
 +	"github.com/matrixorigin/matrixone/pkg/sql/parsers/tree"
++	"github.com/matrixorigin/matrixone/pkg/vm/process"
++)
++
++func newProcedureSequenceTestOwner(last string, values map[uint64]string) *Session {
++	return &Session{
++		seqCurValues:   values,
++		seqLastValue:   &last,
++		seqObligations: process.NewSequenceObligationSet(),
++	}
++}
++
++func TestProcedureSequenceState(t *testing.T) {
++	procedureCtx := context.WithValue(context.Background(), defines.InSp{}, true)
++
++	t.Run("initializes buffers and inherits previous values", func(t *testing.T) {
++		owner := newProcedureSequenceTestOwner("8", map[uint64]string{7: "7", 8: "8"})
++		backSes := &backSession{feSessionImpl: feSessionImpl{upstream: owner}}
++		proc := &process.Process{Base: &process.BaseProcess{}}
++
++		initProcedureSequenceState(procedureCtx, backSes, proc)
++
++		info := proc.GetSessionInfo()
++		require.NotNil(t, info.SeqCurValues)
++		require.NotNil(t, info.SeqAddValues)
++		require.NotNil(t, info.SeqDeleteKeys)
++		require.Equal(t, map[uint64]string{7: "7", 8: "8"}, info.SeqCurValues)
++		require.Empty(t, info.SeqAddValues)
++		require.Equal(t, []string{"8"}, info.SeqLastValue)
++		require.Same(t, owner.seqObligations, info.SeqObligations)
++	})
++
++	t.Run("publishes successful statement values and deletions", func(t *testing.T) {
++		owner := newProcedureSequenceTestOwner("8", map[uint64]string{7: "7", 8: "8"})
++		backSes := &backSession{feSessionImpl: feSessionImpl{upstream: owner}}
++		proc := &process.Process{Base: &process.BaseProcess{}}
++		initProcedureSequenceState(procedureCtx, backSes, proc)
++		info := proc.GetSessionInfo()
++		info.SeqAddValues[9] = "9"
++		info.SeqDeleteKeys = append(info.SeqDeleteKeys, 7)
++		info.SeqLastValue[0] = "9"
++
++		publishProcedureSequenceState(procedureCtx, backSes, &tree.Select{}, proc)
++
++		require.Equal(t, map[uint64]string{8: "8", 9: "9"}, owner.seqCurValues)
++		require.Equal(t, "9", owner.GetSeqLastValue())
++	})
++
++	t.Run("nested call does not republish stale outer state", func(t *testing.T) {
++		owner := newProcedureSequenceTestOwner("4", map[uint64]string{7: "4"})
++		backSes := &backSession{feSessionImpl: feSessionImpl{upstream: owner}}
++		proc := &process.Process{Base: &process.BaseProcess{}}
++		initProcedureSequenceState(procedureCtx, backSes, proc)
++
++		// The nested body publishes through its own process before the outer
++		// CALL statement returns.
++		owner.seqCurValues[9] = "5"
++		*owner.seqLastValue = "5"
++		publishProcedureSequenceState(procedureCtx, backSes, &tree.CallStmt{}, proc)
++
++		require.Equal(t, map[uint64]string{7: "4", 9: "5"}, owner.seqCurValues)
++		require.Equal(t, "5", owner.GetSeqLastValue())
++	})
++
++	t.Run("unrelated background SQL remains untouched", func(t *testing.T) {
++		owner := newProcedureSequenceTestOwner("4", map[uint64]string{7: "4"})
++		backSes := &backSession{feSessionImpl: feSessionImpl{upstream: owner}}
++		proc := &process.Process{Base: &process.BaseProcess{}}
++
++		initProcedureSequenceState(context.Background(), backSes, proc)
++		require.Nil(t, proc.GetSessionInfo().SeqCurValues)
++		require.Nil(t, proc.GetSessionInfo().SeqAddValues)
++		require.Nil(t, proc.GetSessionInfo().SeqLastValue)
++
++		proc.InitSeq()
++		proc.GetSessionInfo().SeqAddValues[9] = "9"
++		proc.GetSessionInfo().SeqLastValue[0] = "9"
++		publishProcedureSequenceState(context.Background(), backSes, &tree.Select{}, proc)
++		require.Equal(t, map[uint64]string{7: "4"}, owner.seqCurValues)
++		require.Equal(t, "4", owner.GetSeqLastValue())
++	})
++
++	t.Run("owners remain isolated", func(t *testing.T) {
++		first := newProcedureSequenceTestOwner("1", map[uint64]string{7: "1"})
++		second := newProcedureSequenceTestOwner("20", map[uint64]string{7: "20"})
++		firstProc := &process.Process{Base: &process.BaseProcess{}}
++		secondProc := &process.Process{Base: &process.BaseProcess{}}
++		initProcedureSequenceState(procedureCtx, &backSession{feSessionImpl: feSessionImpl{upstream: first}}, firstProc)
++		initProcedureSequenceState(procedureCtx, &backSession{feSessionImpl: feSessionImpl{upstream: second}}, secondProc)
++
++		firstProc.GetSessionInfo().SeqAddValues[7] = "2"
++		firstProc.GetSessionInfo().SeqLastValue[0] = "2"
++		publishProcedureSequenceState(procedureCtx, &back
+```
+
+**File**: `pkg/frontend/explain_analyze_outfile_test.go` (modified, +4/-0)
+```diff
+@@ -85,6 +85,10 @@ func newExplainOutfileContext(
+ ) (*Session, *ExecCtx, *ExportConfig, *explainOutfileTestWriter) {
+ 	t.Helper()
+ 	ses := newValidateSession(t)
++	ses.seqCurValues = make(map[uint64]string)
++	ses.seqLastValue = new(string)
++	ses.seqObligations = process.NewSequenceObligationSet()
++	ses.proc.InitSeq()
+ 	ses.pool = ses.proc.Mp()
+ 	ses.proc.Base.TxnOperator = newTestTxnOp()
+ 	ses.txnHandler = &TxnHandler{}
+```
+
+**File**: `pkg/frontend/mysql_cmd_executor.go` (modified, +15/-0)
+```diff
+@@ -3884,6 +3884,14 @@ func handleCallProcedure(ses FeSession, execCtx *ExecCtx, call *tree.CallStmt, b
+ 	return nil
+ }
+ 
++// refreshCallerSequenceStateAfterCall replaces the reused caller process's
++// sequence snapshot after a successful top-level CALL. InitSeq clears pending
++// additions and deletion keys before the session-owned state is copied.
++func refreshCallerSequenceStateAfterCall(ses *Session, proc *process.Process) {
++	proc.InitSeq()
++	ses.CopySeqToProc(proc)
++}
++
+ func procedureCallerAffectedRows(execCtx *ExecCtx) int64 {
+ 	if execCtx.proc == nil {
+ 		return 0
+@@ -7594,6 +7602,13 @@ func doComQuery(ses *Session, execCtx *ExecCtx, input *UserInput) (retErr error)
+ 		if err != nil {
+ 			return err
+ 		}
++		if _, ok := stmt.(*tree.CallStmt); ok &&
++			isTopLevelClientStatement(ses, execCtx, currentInput) &&
++			!ses.GetIsInternal() {
++			// The procedure published through its own process. Refresh this reused
++			// caller process before a later statement can read stale sequence state.
++			refreshCallerSequenceStateAfterCall(ses, proc)
++		}
+ 
+ 		if stagedSQLMode && hasMoreStatements {
+ 			if epoch != nil {
+```
+
+**File**: `pkg/frontend/plsql_interpreter.go` (modified, +21/-1)
+```diff
+@@ -29,6 +29,7 @@ import (
+ 	"github.com/matrixorigin/matrixone/pkg/sql/parsers/tree"
  	plan2 "github.com/matrixorigin/matrixone/pkg/sql/plan"
- 	"github.com/matrixorigin/matrixone/pkg/util/json"
-+	"github.com/matrixorigin/matrixone/pkg/vm/engine"
-+	"github.com/prashantv/gostub"
- 	"github.com/stretchr/testify/require"
+ 	"github.com/matrixorigin/matrixone/pkg/sql/plan/function"
++	"github.com/matrixorigin/matrixone/pkg/vm/process"
  )
  
-@@ -347,3 +359,1020 @@ func TestQueryPublicationStatementUsesBoundSubscriber(t *testing.T) {
- 	_, err = queryPublicationSubscriptionAtStatement(ctx, ses, sub, data, authority)
- 	require.ErrorContains(t, err, "the account reader is not allowed")
- }
-+
-+type recordedCatalogLockRequest struct {
-+	tableID uint64
-+	rows    [][]byte
-+	txnID   []byte
-+	options lock.LockOptions
-+}
-+
-+type recordingCatalogLockService struct {
-+	lockservice.LockService
-+	serviceID string
-+	requests  []recordedCatalogLockRequest
-+	lockErr   error
-+}
-+
-+func (s *recordingCatalogLockService) GetServiceID() string {
-+	return s.serviceID
-+}
-+
-+func (s *recordingCatalogLockService) GetConfig() lockservice.Config {
-+	return lockservice.Config{MaxLockRowCount: 1000}
-+}
-+
-+func (s *recordingCatalogLockService) Lock(
-+	_ context.Context,
-+	tableID uint64,
-+	rows [][]byte,
-+	txnID []byte,
-+	options lock.LockOptions,
-+) (lock.Result, error) {
-+	clonedRows := make([][]byte, len(rows))
-+	for i, row := range rows {
-+		clonedRows[i] = append([]byte(nil), row...)
-+	}
-+	s.requests = append(s.requests, recordedCatalogLockRequest{
-+		tableID: tableID,
-+		rows:    clonedRows,
-+		txnID:   append([]byte(nil), txnID...),
-+		options: options,
+ type SpStatus int
+@@ -120,7 +121,26 @@ func (interpreter *Interpreter) evaluateStoredProcedureExpr(e tree.Expr, targetT
+ 	interpreter.ctx = interpreter.storedProcedureContext()
+ 	savedBodyCtx := function.WithPersistedRadixBinding(interpreter.ctx, !interpreter.radixMagnitude)
+ 	// Only the saved body owns this policy, not the initial CALL arguments.
+-	return interpreter.evaluateExprInContext(savedBodyCtx, e, targetType)
++	proc := interpreter.ses.GetTxnCompileCtx().GetProcess()
++	return withProcedureExpressionSequenceState(interpreter.ses, proc, func() (interface{}, error) {
++		return interpreter.evaluateExprInContext(savedBodyCtx, e, targetType)
 +	})
-+	if s.lockErr != nil {
-+		return lock.Result{}, s.lockErr
-+	}
-+	return lock.Result{
-+		NewLockAdd: true,
-+		Timestamp:  timestamp.Timestamp{PhysicalTime: 10},
-+		LockedOn: lock.LockTable{
-+			Valid:     true,
-+			Table:     tableID,
-+			Group:     options.Group,
-+			ServiceID: s.serviceID,
-+		},
-+	}, nil
 +}
 +
-+func TestLockTableCatalogRowGroupAndKeyMatchesDDL(t *testing.T) {
-+	for _, tc := range []struct {
-+		name      string
-+		accountID uint32
-+		dbName    string
-+		tableName string
-+	}{
-+		{name: "sys tenant group 0", accountID: catalog.System_Account, dbName: "sales", tableName: "orders"},
-+		{name: "ordinary tenant group sourceAccountID", accountID: 7, dbName: "tenant_sales", tableName: "orders"},
-+	} {
-+		t.Run(tc.name, func(t *testing.T) {
-+			ctrl := gomock.NewController(t)
-+			ls := &recordingCatalogLockService{serviceID: "cn-lock-test"}
-+			storage := mock_frontend.NewMockEngine(ctrl)
-+			moCatalogDB := mock_frontend.NewMockDatabase(ctrl)
-+			moTablesRel := mock_frontend.NewMockRelation(ctrl)
-+			txnOp := mock_frontend.NewMockTxnOperator(ctrl)
-+
-+			txnMeta := txn.TxnMeta{
-+				ID:          []byte("qp-txn-1"),
-+				Mode:        txn.TxnMode_Pessimistic,
-+				Isolation:   txn.TxnIsolation_RC,
-+				SnapshotTS:  timestamp.Timestamp{PhysicalTime: 20},
-+				LockService: ls.serviceID,
-+			}
-+			txnOp.EXPECT().Txn().Return(txnMeta).AnyTimes()
-+			txnOp.EXPECT().TxnOptions().Return(txn.TxnOptions{}).AnyTimes()
-+			txnOp.EXPECT().CreateTS().Return(timestamp.Timestamp{PhysicalTime: 10}).AnyTimes()
-+			txnOp.EXPECT().AddWaitLock(uint64(catalog.MO_TABLES_ID), gomock.Any(), gomock.Any()).Return(uint64(1)).Times(1)
-+			txnOp.EXPECT().RemoveWaitLock(uint64(1)).Times(1)
-+			txnOp.EXPECT().AddLockTable(gomock.Any()).DoAndReturn(func(lt lock.LockTable) error {
-+				require.Equal(t, tc.accountID, lt.Group)
-+				require.Equal(t, uint64(catalog.MO_TABLES_ID), lt.Table)
-+				return nil
-+			}).Times(1)
-+
-+			storage.EXPECT().Database(gomock.Any(), catalog.MO_CATALOG, txnOp).DoAndReturn(
-+				func(ctx context.Context, _ string, _ TxnOperator) (engine.Database, error) {
-+					gotAccount, err := defines.GetAccountId(ctx)
-+					require.NoError(t, err)
-+					require.Equal(t, tc.accountID, gotAccount)
-+					return moCatalogDB, nil
-+				},
-+			).Times(1)
-+			moCatalogDB.EXPECT().Relation(gomock.Any(), catalog.MO_TABLES, nil).Return(moTablesRel, nil).Times(1)
-+			moTablesRel.EXPECT().GetTableID(gomock.Any()).Return(uint64(catalog.MO_TABLES_ID)).Times(1)
-+			moTablesRel.EXPECT().GetTableDef(gomock.Any()).Return(&plan.TableDef{
-+				DbName: catalog.MO_CATALOG,
-+				Name:   catalog.MO_TABLES,
-+			}).AnyTimes()
-+			moTablesRel.EXPECT().GetTableNa
++// withProcedureExpressionSequenceState keeps direct interpreter expressions on
++// the same session snapshot as background SQL. Evaluation errors return without
++// publication; the next evaluation refreshes from the owning session again.
++func withProcedureExpressionSequenceState(ses FeSession, proc *process.Process, evaluate func() (interface{}, error)) (interface{}, error) {
++	owner := upstreamUserSession(ses)
++	if owner != nil && proc != nil {
++		refreshCallerSequenceStateAfterCall(owner, proc)
++	}
++	value, err := evaluate()
++	if err != nil {
++		return value, err
++	}
++	publishSequenceStateToSession(owner, proc)
++	return value, nil
+ }
+ 
+ func (interpreter *Interpreter) evaluateExprInContext(ctx context.Context, e tree.Expr, targetType *plan.Type) (interface{}, error) {
 ```
 
-**File**: `pkg/frontend/snapshot.go` (modified, +3/-2)
+**File**: `pkg/frontend/result_row_stmt.go` (modified, +4/-0)
 ```diff
-@@ -4575,6 +4575,7 @@ func createPubs(
- 		return err
- 	}
- 	principalMaps := make(map[catalogRestoreAccountPair]*catalogRestorePrincipalIdentityMap)
-+	var batch publicationReplayBatch
- 
- 	for _, pubInfo := range pubInfos {
- 		targetAccount, ok := targetAccounts[pubInfo.PubAccountName]
-@@ -4616,12 +4617,12 @@ func createPubs(
- 		// The CREATE statement carries the stable database name. createPublication
- 		// resolves it inside the target tenant and persists the current database
- 		// ID, so the historical PubInfo.DbId must not be replayed.
--		err = createPublicationFromRestoreInfo(toCtx, bh, pubInfo, snapshotTs, omittedViews)
-+		err = createPublicationFromRestoreInfo(toCtx, bh, pubInfo, snapshotTs, omittedViews, &batch)
- 		if err != nil {
- 			return
+@@ -814,6 +814,10 @@ func (resper *MysqlResp) respStreamResultRow(ses *Session,
  		}
- 	}
--	return
-+	return batch.write(ctx, bh)
- }
  
- func findSnapshotSubscriptionToRestore(
+ 	case *tree.ExplainAnalyze:
++		if len(execCtx.proc.GetSessionInfo().SeqAddValues) != 0 {
++			ses.AddSeqValues(execCtx.proc)
++		}
++		ses.SetSeqLastValue(execCtx.proc)
+ 		queryPlan := execCtx.cw.Plan()
+ 		txnHaveDDL := false
+ 		ws := ses.proc.GetTxnOperator().GetWorkspace()
+```
+
+**File**: `pkg/tests/sqlintegration/procedure_sequence_multi_statement_test.go` (added, +196/-0)
+```diff
+@@ -0,0 +1,196 @@
++// Copyright 2026 Matrix Origin
++//
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++// http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++
++package sqlintegration
++
++import (
++	"context"
++	"database/sql"
++	"fmt"
++	"testing"
++	"time"
++
++	"github.com/matrixorigin/matrixone/pkg/embed"
++	"github.com/stretchr/testify/require"
++)
++
++func TestProcedureSequenceMultiStatementRequest(t *testing.T) {
++	runSQLIntegration(t, func(c embed.Cluster) {
++		cn, err := c.GetCNService(0)
++		require.NoError(t, err)
++		ctx, cancel := context.WithTimeout(context.Background(), 3*time.Minute)
++		defer cancel()
++
++		db, err := sql.Open("mysql", fmt.Sprintf("dump:111@tcp(127.0.0.1:%d)/?multiStatements=true", cn.GetServiceConfig().CN.Frontend.Port))
++		require.NoError(t, err)
++		defer func() { _ = db.Close() }()
++		conn, err := db.Conn(ctx)
++		require.NoError(t, err)
++		defer func() {
++			if err := conn.Close(); err != nil {
++				t.Errorf("close pinned connection: %v", err)
++			}
++			if err := db.Close(); err != nil {
++				t.Errorf("close connection pool: %v", err)
++			}
++			cleanupSQLIntegration(t, cn, "drop database if exists issue35638_multistmt")
++		}()
++
++		exec := func(statement string) {
++			t.Helper()
++			_, err := conn.ExecContext(ctx, statement)
++			require.NoError(t, err, statement)
++		}
++		exec("create database issue35638_multistmt")
++		exec("use issue35638_multistmt")
++		exec("create sequence s as bigint start with 1 no cycle")
++		exec("create procedure p_next() 'begin select NEXTVAL(''s''); end'")
++		exec("create procedure p_select_then_set() 'begin declare last_seen bigint; declare current_seen bigint; select NEXTVAL(''s''); set last_seen = LASTVAL(); set current_seen = CURRVAL(''s''); set @captured = last_seen; set @curr_captured = current_seen; end'")
++		exec("create procedure p_set_then_select() 'begin declare before_seen bigint; declare after_seen bigint; set before_seen = LASTVAL(); select NEXTVAL(''s''); set after_seen = LASTVAL(); set @before_select = before_seen; set @after_select = after_seen; select CURRVAL(''s''); end'")
++		exec("create sequence error_s as bigint minvalue 0 start with 1 maxvalue 2 no cycle")
++		exec("create procedure p_error_direct() 'begin set @direct_error = 0 + NEXTVAL(''error_s'') + NEXTVAL(''error_s''); end'")
++		exec("create sequence nested_set_s as bigint start with 1 no cycle")
++		exec("create procedure p_inner_set() 'begin declare captured bigint; select NEXTVAL(''nested_set_s''); set captured = LASTVAL(); set @inner_captured = captured; end'")
++		exec("create procedure p_outer_set() 'begin call p_inner_set(); set @outer_last = LASTVAL(); end'")
++
++		type resultSet struct {
++			columnCount int
++			rows        [][]string
++		}
++		queryAll := func(statement string) []resultSet {
++			t.Helper()
++			rows, err := conn.QueryContext(ctx, statement)
++			require.NoError(t, err, statement)
++			defer func() { _ = rows.Close() }()
++
++			var sets []resultSet
++			for {
++				columns, err := rows.Columns()
++				require.NoError(t, err, statement)
++				set := resultSet{columnCount: len(columns)}
++				for rows.Next() {
++					values := make([]sql.NullString, len(columns))
++					destinations := make([]any, len(columns))
++					for i := range values {
++						destinations[i] = &values[i]
++					}
++					require.NoError(t, rows.Scan(destinations...), statement)
++					row := make([]string, len(columns))
++					for i, value := range values {
++						require.True(t, value.Valid, statement)
++						row[i] = value.String
++					}
++					set.rows = append(set.rows, row)
++				}
++				require.NoError(t, rows.Err(), statement)
++				sets = append(sets, set)
++				if !rows.NextResultSet() {
++					require.NoError(t, rows.Err(), statement)
++					break
++				}
++			}
++			require.NoError(t, rows.Close(), statement)
++			return sets
++		}
++		requireRow := func(sets []resultSet, index int, want ...string) {
++			t.Helper()
++			require.Greater(t, len(sets), index)
++			require.Len(t, sets[index].rows, 1)
++			require.Equal(t, want, sets[index].rows[0])
++		}
++		state := func(want ...string) {
++			t.Helper()
++			sets := queryAll("select CURRVAL('s'), LASTVAL(), last_seq_num, is_called from s")
++			require.Len(t, sets, 1)
++			requireRow(sets, 0, want...)
++		}
++
++		// Seed the caller's sequence snapshot in an earlier request.
++		sets := queryAll("select NEXTVAL('s')")
++		require.Len(t, sets, 1)
++		requireRow(sets, 0, "1")
++
++		// database/sql exposes the procedure row and final SELECT as row-producing
++		// result sets; CALL's trailing OK packet is not exposed as a Rows result
+```
+
+**File**: `test/distributed/cases/sequence/issue_35479.result` (added, +143/-0)
+```diff
+@@ -0,0 +1,143 @@
++drop database if exists issue35479;
++create database issue35479;
++use issue35479;
++create sequence s as bigint start with 1 no cycle;
++create sequence other_s as bigint start with 1 no cycle;
++create sequence previous_s as bigint start with 1 no cycle;
++create sequence direct_s as bigint start with 1 no cycle;
++create procedure p_next() 'begin select nextval(''s''); end';
++create procedure p_previous() 'begin select currval(''previous_s''); select lastval(); end';
++create procedure p_multi() 'begin select nextval(''s''); select nextval(''s''); select nextval(''other_s''); select currval(''s''); select currval(''other_s''); select lastval(); end';
++select nextval('previous_s') as n;
++➤ n[12,65535,0]  𝄀
++1
++select nextval('direct_s') as n;
++➤ n[12,65535,0]  𝄀
++1
++select currval('direct_s') as n;
++➤ n[12,65535,0]  𝄀
++1
++call p_previous();
++➤ currval(previous_s)[12,65535,0]  𝄀
++1
++select currval('previous_s') as curr_previous, lastval() as last_val;
++➤ curr_previous[12,65535,0]  ¦  last_val[12,65535,0]  𝄀
++1  ¦  1
++call p_next();
++➤ nextval(s)[12,65535,0]  𝄀
++1
++select currval('s') as curr_s, lastval() as last_val;
++➤ curr_s[12,65535,0]  ¦  last_val[12,65535,0]  𝄀
++1  ¦  1
++select last_seq_num,is_called from s;
++➤ last_seq_num[-5,64,0]  ¦  is_called[-7,1,0]  𝄀
++1  ¦  1
++call p_next();
++➤ nextval(s)[12,65535,0]  𝄀
++2
++select currval('s') as curr_s, lastval() as last_val;
++➤ curr_s[12,65535,0]  ¦  last_val[12,65535,0]  𝄀
++2  ¦  2
++select last_seq_num,is_called from s;
++➤ last_seq_num[-5,64,0]  ¦  is_called[-7,1,0]  𝄀
++2  ¦  1
++call p_multi();
++➤ nextval(s)[12,65535,0]  𝄀
++3
++select currval('s') as curr_s, currval('other_s') as curr_other, lastval() as last_val;
++➤ curr_s[12,65535,0]  ¦  curr_other[12,65535,0]  ¦  last_val[12,65535,0]  𝄀
++4  ¦  1  ¦  1
++select last_seq_num,is_called from s;
++➤ last_seq_num[-5,64,0]  ¦  is_called[-7,1,0]  𝄀
++4  ¦  1
++select last_seq_num,is_called from other_s;
++➤ last_seq_num[-5,64,0]  ¦  is_called[-7,1,0]  𝄀
++1  ¦  1
++select nextval('s') as n;
++➤ n[12,65535,0]  𝄀
++5
++select currval('s') as curr_s, lastval() as last_val;
++➤ curr_s[12,65535,0]  ¦  last_val[12,65535,0]  𝄀
++5  ¦  5
++use issue35479;
++select currval('s');
++internal error: Currvalue of s in current session is not initialized
++select lastval();
++internal error: Last value of current session is not initialized.
++select nextval('s') as n;
++➤ n[12,65535,0]  𝄀
++6
++select currval('s') as curr_s, lastval() as last_val;
++➤ curr_s[12,65535,0]  ¦  last_val[12,65535,0]  𝄀
++6  ¦  6
++select currval('s') as curr_s, lastval() as last_val;
++➤ curr_s[12,65535,0]  ¦  last_val[12,65535,0]  𝄀
++5  ¦  5
++select nextval('s') as n;
++➤ n[12,65535,0]  𝄀
++7
++select currval('s') as curr_s, lastval() as last_val;
++➤ curr_s[12,65535,0]  ¦  last_val[12,65535,0]  𝄀
++7  ¦  7
++create sequence bounded_s as bigint minvalue 0 start with 1 maxvalue 1 no cycle;
++create procedure p_bounded() 'begin select nextval(''bounded_s''); end';
++call p_bounded();
++➤ nextval(bounded_s)[12,65535,0]  𝄀
++1
++select currval('bounded_s') as curr_s, lastval() as last_val;
++➤ curr_s[12,65535,0]  ¦  last_val[12,65535,0]  𝄀
++1  ¦  1
++call p_bounded();
++internal error: Reached maximum value of sequence bounded_s
++select currval('bounded_s') as curr_s, lastval() as last_val;
++➤ curr_s[12,65535,0]  ¦  last_val[12,65535,0]  𝄀
++1  ¦  1
++select last_seq_num,is_called from bounded_s;
++➤ last_seq_num[-5,64,0]  ¦  is_called[-7,1,0]  𝄀
++1  ¦  1
++create sequence set_s as bigint start with 1 no cycle;
++create procedure p_select_then_set() 'begin declare last_seen bigint; declare current_seen bigint; select nextval(''set_s''); set last_seen = lastval(); set current_seen = currval(''set_s''); set @captured = last_seen; set @curr_captured = current_seen; end';
++create procedure p_set_then_select() 'begin declare before_seen bigint; declare after_seen bigint; set before_seen = lastval(); select nextval(''set_s''); set after_seen = lastval(); set @before_select = before_seen; set @after_select = after_seen; set @after_curr = currval(''set_s''); end';
++create sequence error_set_s as bigint minvalue 0 start with 1 maxvalue 2 no cycle;
++create procedure p_error_direct() 'begin set @direct_error = 0 + nextval(''error_set_s'') + nextval(''error_set_s''); end';
++create sequence nested_set_s as bigint start with 1 no cycle;
++create procedure p_inner_set() 'begin declare captured bigint; select nextval(''nested_set_s''); set captured = lastval(); set @inner_captured = captured; end';
++create procedure p_outer_set() 'begin call p_inner_set(); set @outer_last = lastval(); end';
++select nextval('set_s') as n;
++➤ n[12,65535,0]  𝄀
++1
++call p_select_then_set();
++➤ nextval(set_s)[12,65535,0]  𝄀
++2
++select @captured as captured, @curr_captured as curr_captured, currval('set_s') as curr_s, lastval() as last_val, last_seq_num, is_called from set_s;
++➤ captured[12,65535,0]  ¦  curr_captured[12,65535,0]  ¦  curr_s[12,65535,0]  ¦  last_val[12,65535,0]  ¦  last_seq_num[-5,
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #34965** (closed): fix(lockservice): reserve time to retry initial CN lock client dials (@VioletQwQ-0)
-- **PR #34955** (closed): fix(python-sdk): preserve logger settings on rejected configuration updates (@MatrixAdventurer)
-- **PR #34953** (closed): fix(mo-diag): preserve repeated and multiline commands in history (@MatrixAdventurer)
-- **PR #34951** (closed): fix(mo-diag): keep CDC action results separate from refresh errors (@MatrixAdventurer)
-- **PR #34949** (closed): fix(mo-diag): distinguish late, unknown and unavailable CDC watermarks (@MatrixAdventurer)
-- **PR #34945** (2026-12-17): [4.2-dev] fix(plan): support independent nested NOT EXISTS in WHERE (@ck89119)
+- **PR #36153** (2026-12-25): test(embed): verify PITR recovery windows across session time zones (@XuPeng-SH)
+- **PR #36143** (2026-12-25): fix: preserve FLOAT and DOUBLE key identity in Data Branch predicates (@VioletQwQ-0)
+- **PR #36139** (2026-12-25): perf(sql): skip proven constant ORDER BY prefixes in Top comparisons (@aptend)
+- **PR #36136** (2026-12-25): Keep parallel INFILE reads on the ingress CN for node-local files (@iamlinjunhong)
+- **PR #36134** (2026-12-25): test(cdc): verify account PITR coverage and task membership after drop (@XuPeng-SH)
+- **PR #36126** (2026-12-25): [4.2-dev] fix(hakeeper): replace log members whose store never registered (#36096) (@jiangxinmeng1)
 
 ---
 
@@ -4277,53 +4370,61 @@ deterministic pool cleanup.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. objectio): preserve sparse and non-monotonic seqnums in stats and backup
+## X. preserve FLOAT and DOUBLE key identity in Data Branch predicates
 
 **RULE**:
-When implementing operations in `pkg/objectio/block.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in matrixorigin/matrixone. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/embed/branch_diff_float_replay_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in matrixorigin/matrixone. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `48e00037`: objectio): preserve sparse and non-monotonic seqnums in stats and backup. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2af5de05`: preserve FLOAT and DOUBLE key identity in Data Branch predicates. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/objectio/block.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/embed/branch_diff_float_replay_test.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	"cmp"
-	"slices"
+// Copyright 2026 Matrix Origin
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
 
-type persistedColumnSeqnum struct {
-	seqnum uint16
-	idx    uint16
-}
+package embed
 
-// PersistedColumnSeqnums returns the metadata-slot seqnums of every column
-// physically present in block (DataType != 0), stably ordered by each column's
-// recorded positional index.
-func PersistedColumnSeqnums(block BlockObject) []uint16 {
-	metaColCnt := block.GetMetaColumnCount()
-	columns := make([]persistedColumnSeqnum, 0, metaColCnt)
-	for i := uint32(0); i < uint32(metaColCnt); i++ {
-		seqnum := uint16(i)
-		col := block.ColumnMeta(seqnum)
-		if col.DataType() != 0 {
-			columns = append(columns, persistedColumnSeqnum{
-				seqnum: seqnum,
-				idx:    col.Idx(),
-			})
-		}
-	}
-	slices.SortStableFunc(columns, func(a, b persistedColumnSeqnum) int {
-		return cmp.Compare(a.idx, b.idx)
-	})
-	seqnums := make([]uint16, len(columns))
-	for i, col := range columns {
-		seqnums[i] = col.seqnum
-	}
-	return seqnums
-}
+import (
+	"context"
+	"database/sql"
+	"fmt"
+	"os"
+	"path/filepath"
+	"testing"
+	"time"
+
+	"github.com/matrixorigin/matrixone/pkg/common/sqlquote"
+	"github.com/matrixorigin/matrixone/pkg/sql/parsers"
+	"github.com/stretchr/testify/require"
+)
+
+func TestDataBranchDiffReplayFloatRows(t *testing.T) {
+	RunSingleCNBaseClusterTests(t, func(c Cluster) {
+		db := openIcebergTestDB(t, c)
+		defer db.Close()
+
+		const schema = "branch_diff_float_replay"
+		mustExec(t, db, "create database "+schema)
+		defer func() { mustExec(t, db, "drop database "+schema) }()
+
+		for _, tc := range []struct {
+			name    stri
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -4333,7 +4434,7 @@ func PersistedColumnSeqnums(block BlockObject) []uint16 {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `48e00037` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2af5de05` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

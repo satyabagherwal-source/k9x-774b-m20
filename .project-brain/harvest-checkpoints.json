@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-25T13:02:12.384Z",
+  "last_updated": "2026-12-25T13:24:04.514Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -4881,14 +4881,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-matrixorigin-matrixone",
-      "content_hash": "36cd3713629e0e02ddc55c01527cd5fea7a112e2149f09fd3591c2fd410051cb",
-      "verified_at": "2026-12-24T03:04:30.245Z",
+      "content_hash": "4fd49d2aa3fd2c057bd942e4ba393a2a0382718ad1c37eb56b0b22ec4d1b0bb9",
+      "verified_at": "2026-12-25T13:24:04.513Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-24T03:04:30.245Z"
+      "last_updated": "2026-12-25T13:24:04.513Z"
     },
     "fallow-rs/fallow": {
       "repository": "fallow-rs/fallow",
@@ -23106,14 +23106,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-stencil-hq-tern",
-      "content_hash": "7e70c4d46ae023c79f90a30e0160d2d06d5a25ea465f37db2d061f93f96107d3",
-      "verified_at": "2026-12-21T22:49:41.430Z",
+      "content_hash": "8a611d40a76338f47e3fb705235dfda12acb2459daa5a3987dbbb2a856f35cbf",
+      "verified_at": "2026-12-25T13:23:51.482Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-21T22:49:41.430Z"
+      "last_updated": "2026-12-25T13:23:51.482Z"
     },
     "HuggingFaceSwarms/SmolSwarm-9B": {
       "repository": "HuggingFaceSwarms/SmolSwarm-9B",

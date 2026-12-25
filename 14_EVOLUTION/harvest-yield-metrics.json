@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-25T13:02:12.378Z",
-  "total_cycles_completed": 20485,
-  "total_learnings_persisted": 20485,
-  "total_rules_promoted": 17223,
+  "last_updated": "2026-12-25T13:24:04.509Z",
+  "total_cycles_completed": 20487,
+  "total_learnings_persisted": 20487,
+  "total_rules_promoted": 17225,
   "history": [
-    {
-      "timestamp": "2026-12-24T17:16:09.261Z",
-      "repository": "kubearmor/KubeArmor",
-      "learningId": "learn-github-kubearmor-kubearmor",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-24T17:33:34.340Z",
-      "repository": "argmaxinc/whisperkit-coreml",
-      "learningId": "learn-huggingface-argmaxinc-whisperkit-coreml",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-24T17:33:37.338Z",
       "repository": "Dicklesworthstone/destructive_command_guard",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-25T13:02:12.378Z",
       "repository": "patrickdevivo/askgit",
       "learningId": "learn-github-patrickdevivo-askgit",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-25T13:23:51.478Z",
+      "repository": "stencil-hq/tern",
+      "learningId": "learn-github-stencil-hq-tern",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-25T13:24:04.509Z",
+      "repository": "matrixorigin/matrixone",
+      "learningId": "learn-github-matrixorigin-matrixone",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

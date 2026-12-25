@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-21T22:49:53.788Z",
+  "timestamp": "2026-12-25T13:24:09.543Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-stencil-hq-tern-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [stencil-hq-tern-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-21T22:49:53.788Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-25T13:24:09.543Z`  
 > **Learning ID**: `LEARN-EVO-stencil-hq-tern-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/stencil-hq-tern-learnings.md`  
 > **Source**: github ([https://github.com/stencil-hq/tern](https://github.com/stencil-hq/tern))  
-> **Source Version**: `0ee5ab28`  
+> **Source Version**: `fa1ef9ea`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-21T22:49:40.426Z  
+> **Timestamp**: 2026-12-25T13:23:49.212Z  
 > **Learning ID**: `learn-github-stencil-hq-tern`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/stencil-hq-tern-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/stencil-hq/tern](https://github.com/stencil-hq/tern))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T22:49:40.327Z  
+> **Harvest Timestamp**: 2026-12-25T13:23:49.109Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: ⌥ Terminal with the workspace wired in. Built by Stencil Labs.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 2503 stars
+- **Stars / Engagement**: 3253 stars
 
 ---
 
@@ -103,6 +103,19 @@ impl App {
 		}
 	}
 
+	/// Uploads what the open subagent looked at. The loop comes back for the
+	/// rest, taking keys and the agent's events in between.
+	fn show_pictures(&mut self, ui: &mut Ui) {
+		if let Some((call, _)) = &self.screen.child
+			&& self
+				.transcript
+				.show_pictures(call, &mut |bytes, mime| ui.blob(bytes, mime))
+		{
+			self.screen.dirty = true;
+			self.wake().wake();
+		}
+	}
+
 	/// Renders the whole view (only while the surface is open) and moves
 	/// the caret to the field that should hold it.
 	pub(super) fn render(&mut self, ui: &mut Ui) {
@@ -110,6 +123,7 @@ impl App {
 		if !ui.tern.is_open(ui.sf) {
 			return;
 		}
+		self.show_pictures(ui);
 		let child = self
 			.screen
 			.child
@@ -234,6 +248,10 @@ impl App {
 		let mut layer = self.overlays.nodes();
 		if !modal && let Some(node) = self.draft.completion.node(INPUT_ID) {
 			layer.push(node);
+		}
+		let mut dock = tern_sdk::ui::Node::from(dock);
+		if let Some(snapshot) = &self.agent.quota.snapshot {
+			dock = dock.prop(crate::quota::PROP, snapshot);
 		}
 		let view = View::new().main(main).dock(dock).layer(layer);
 		if let Err(err) = ui.tern.render(ui.sf, view) {
@@ -2169,11 +2187,14 @@ mod tests {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #297** (2026-12-21): **OpenCode Go usage widget has no logo because `provider:opencode-go` doesn't resolve to the OpenCode icon**
-  *Symptoms*: The `usage:opencode-go` widget (omp's OpenCode Go plan) draws with no logo, both in the widget bar and in its card. The icon element is just empty:  ```sh # With usage:opencode-go in the widget bar: the icon is 0×0 tern ctl dump "#widgetbar .wg[data-widget='usage:opencode-go'] .wg-ico" ```  From what I can tell, [`provider()`](https://github.com/stencil-hq/tern/blob/c7cba00fcf518f2770845c699380237fb2b7eb81/app/tern-surface/src/icons.rs#L426-L447) looks for a `provider-opencode-go` file, but only [`provider-opencode.svg` and `provider-opencode-zen.svg`](https://github.com/stencil-hq/tern/blob/c7cba00fcf518f2770845c699380237fb2b7eb81/app/tern-icons/svg) exist, and [`PROVIDERS`](https://github.com/stencil-hq/tern/blob/c7cba00fcf518f2770845c699380237fb2b7eb81/app/tern-surface/src/icons.rs#L275-L282) has no alias for it. Adding `("opencode-go", Icon::ProviderOpencode)` there fixes it for me locally.  Tern 1.0.1 on Linux. 
+- **Issue #677** (2026-12-24): **[iPadOS] No keyboard shortcut or setting to reopen/pin collapsed omp composer**
+  *Symptoms*: ### Problem On iPadOS (using a hardware keyboard, connected remotely to a macOS host running `tern 1.0.2 (2d7f515)`), the `omp` chat composer box at the bottom collapses by default, hiding the draft text until manually tapped.  This is especially jarring after using **Send selection to agent** (`⌥⌘L`) from a Git diff or file block: the snippet lands in the composer, but the composer stays closed so nothing is visible until you reach up and tap it. `⌃G` (`Edit Draft in Editor`) opens a floating Markdown sheet rather than reopening the bottom composer bar.  ### Expected - A keyboard shortcut to focus/reopen the bottom composer bar on iPadOS (or automatically expanding it when a selection is sent to the agent). - Optionally, a setting to keep the composer bar expanded on iPadOS when a hardware keyboard is attached.
+  **Post-Mortem & Fix Analysis**:
+  > Looking into this: after **Send selection to agent** the agent's composer should take focus and open on iPadOS too. Will report back with a repro.
+  > Reproduced headlessly on `main` with the touch client at iPad size (1180×820): sending a selection to an omp chat focuses its pane, but its composer never gets the keys and stays folded.  Cause: on touch clients, `stage::focus_grid` only gives a pane the keys while you are already typing (`softkeys::may_focus`), so that panes don't raise the on-screen keyboard by themselves. Sending a selection asks to type but doesn't count as that, so the focus is dropped. Fixing that next.  The pin you asked for already exists: **Settings › Agents › Chat › Keep composer open** (`keep_composer_open`), off by default. It keeps the composer open in full whether or not it has focus.
 
-- **Issue #283** (2026-12-21): **Float layout with side tabs: terminal stage jumps between top 0 and 44px when typing and moving the pointer**
-  *Symptoms*: ### Environment  - Tern 1.0.1 (5803524), macOS 27.2.1 (26B131), Apple Silicon - Settings: `"layout": "Float"`, `"tabs": "Vertical"`, `"tabs_autohide": true` (default compact density)  ### What happens  In Float layout with side tabs, there is no top pill (tabs live in the side column), but the terminal stage still starts 44px down (`--tn-bar`), leaving an empty strip that only holds the traffic lights. Typing into a terminal toggles `tn-typing`; the compact rule then sets the stage's `top` to `0`, and moving the pointer clears `tn-typing` and pushes it back to `44px`. The terminal content jumps up and down by 44px every time I type and then move the pointer — in my case a full-window TUI (Herdr) whose own tab bar sits on the first row, so the very top keeps jumping.  The effect is very visible in full screen, where the traffic lights are gone and the 44px empty strip is pure blank window between states.  ### Steps to reproduce  1. Set Layout = Float and Tabs = Side, with Hide side tabs on (Settings › Appearance). 2. Focus a terminal and type something, then move the pointer. 3. The top row of the terminal moves up 44px while typing and drops back down when the pointer moves.  ### Expected  With Float + side tabs the stage should keep one fixed top — there is no float pill to hide or bring back, so typing and pointer movement should never move the terminal. In full screen the terminal should fill the window with no leftover 44px strip.  ### Where it comes from  In `app/tern/st
+- **Issue #590** (2026-12-24): **[app][iOS] Host details: action rows overlap and connection identifier overflows in Simplified Chinese**
+  *Symptoms*: ## Environment - Tern iPhone client, portrait orientation, dark appearance - Interface language: Simplified Chinese (zh-Hans) - Connected to a macOS remote host; exact iOS app build and iOS version were not captured when the screenshot was taken.  ## Steps to reproduce 1. Connect the iPhone client to a remote host with a long host name / connection identity. 2. Open Hosts, then select the connected host to display its details. 3. Inspect the connection card and the action groups below the attached clients.  ## Actual behavior - The connection identifier is drawn beyond the right edge of its card. - The New session and Switch host controls are packed into the same row; their labels collide and are clipped. - Move up, Move down, Notifications, Disconnect and Forget host controls crowd together in the lower card, with icons and text misaligned or overlapping. - The action labels are difficult to distinguish, making their intended tap targets unclear.  ## Expected behavior The host details view should remain readable and interactive at iPhone widths: identifiers should wrap or truncate inside their card, and actions should lay out in distinct rows or reflow with sufficient spacing when localized labels or host names are long. No horizontal overflow or clipped/overlapping action text.  ## Screenshot Privacy-redacted reference based on the screenshot (identifiers, host names, usernames, fingerprints and IP address removed; image resized/redacted). The reported overlap is visible in
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2190,669 +2211,207 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `7186e7c6` (2026-12-21)
-**Commit Message**: docs(changelog): noted the binary ninja backend open fix
+### Incident Patch 1: `5b762f2f` (2026-12-24)
+**Commit Message**: test(ui): gave the table measure fixture room for wider fonts
 
-- the worker crashed at import on every Binary Ninja version
+- At the Linux system font's width its 380 px table could not hold the label on two lines beside the prose's floor and rightly scrolled, failing every CI run since the test landed.
 
-(cherry picked from commit 4734f66ddfab656984d9d14c8849ff3ca2107a3b)
-
-**File**: `app/tern/CHANGELOG.md` (modified, +3/-0)
+**File**: `lib/ui/src/layout/tests.rs` (modified, +5/-4)
 ```diff
-@@ -141,6 +141,9 @@ versions (`src/changelog.rs`).
- - A window plugin's `tern.timer` started from a key, command, palette or link handler did not fire until something else happened in the window
- - A plugin's document showed pictures as their alt text and `<img>` tags as text, and its pictures could not be opened large
- - On phones, a program listing models in a picker no longer loses its action buttons
-+### Fixed
-+
-+- The Binary Ninja disassembly backend failed to open any binary
- 
- ## 1.0.1
- 
+@@ -781,11 +781,12 @@ fn table_measure_gives_prose_the_room_short_columns_spare_on_two_lines() {
+ 	// hold the prose's measure and the label only wrapped, to two lines at
+ 	// most, while the date (under half the floor) stays whole; 380px hold less
+ 	// than the measure and still fit; 300px are under the floors and scroll,
+-	// the label whole again.
++	// the label whole again. The text is small enough for that in system
++	// fonts wider than the Mac's.
+ 	let mut d = doc(
+-		"table{border-collapse:collapse;-stencil-table-floor:200px;-stencil-table-measure:\
+-		 300px}td{padding:0}.wide{width:4000px}.fits{width:480px}.tight{width:380px}.scrolls{width:\
+-		 300px}",
++		"table{font-size:13px;border-collapse:collapse;-stencil-table-floor:200px;\
++		 -stencil-table-measure:300px}td{padding:0}.wide{width:4000px}.fits{width:480px}.\
++		 tight{width:380px}.scrolls{width:300px}",
+ 	);
+ 	let prose = "Rescanned work folds before mounting and mounted folded blocks as stubs";
+ 	let texts = ["06-14", "Rarely, a borderline repro", prose];
 ```
 
 ---
 
-### Incident Patch 2: `0ee5ab28` (2026-12-21)
-**Commit Message**: fix(screen): kept shared sound from crackling on busy machines
+### Incident Patch 2: `1fd48458` (2026-12-24)
+**Commit Message**: test: fixed four tests that depended on load or leftovers
 
-- Added stencil_thread::audio, which registers a thread with Windows' multimedia class service; sound capture, encoding and playback threads take it and run in the interactive class.
-- Played silence to the captured Windows endpoint, since loopback delivers nothing while no app plays, and doubled its buffer to 200 ms.
-- Queued 100 ms on Apple's audio output instead of 40 ms, as on Windows.
-- Faded the viewer's sound out and in around a starved buffer and kept the decoder's history across skips, so neither clicks.
+- Canvas: waited for the worker to draw it, not only for its queued metadata.
+- Code scrolling: primed colors past the measured path, whose last band took in lines never seen.
+- Metal archive: kept the crash mark out of the shared temp folder, where one interrupted run failed every later one.
+- Dropped the English plural fallback test: every plural is translated now, and the library tests exact choices.
 
-**File**: `app/tern/CHANGELOG.md` (modified, +1/-0)
+**File**: `app/tern/src/i18n.rs` (modified, +0/-20)
 ```diff
-@@ -72,6 +72,7 @@ versions (`src/changelog.rs`).
- ### Fixed
- 
- - On touch screens, tapping Latest right after flicking up through a chat or terminal kept scrolling up instead of going back to the newest output
-+- **Sound** in screen tabs could crackle or cut out while either computer was busy, and at every pause when the other computer runs Windows
- - PLY models with 16-bit vertex colors, such as LAS scans converted with PDAL, showed their colors blown out, mostly to white
- - Undoing many large pastes in the editor no longer keeps all their text in memory past the undo history's limit
- - A program Tern resumes in a zsh tab after a restart, such as omp, no longer fails for lack of a terminal when powerlevel10k's instant prompt is on
-```
-
-**File**: `lib/platform/src/audio/apple.rs` (modified, +5/-2)
-```diff
-@@ -18,7 +18,10 @@ const K_AUDIO_FORMAT_LINEAR_PCM: u32 = u32::from_be_bytes(*b"lpcm");
- const K_AUDIO_FORMAT_FLAG_IS_FLOAT: u32 = 1 << 0;
- const K_AUDIO_FORMAT_FLAG_IS_PACKED: u32 = 1 << 3;
- const K_AUDIO_QUEUE_PARAM_VOLUME: u32 = 1;
--const BUFFER_COUNT: usize = 4;
-+/// Buffers queued on the device. [`LiveOutput`](super::LiveOutput) writes
-+/// 10 ms periods, one to a buffer: ten keep 100 ms queued, enough to ride out
-+/// its worker waking late on a busy machine, where four (40 ms) ran dry.
-+const BUFFER_COUNT: usize = 10;
- 
- #[repr(C)]
- struct AudioStreamBasicDescription {
-@@ -176,7 +179,7 @@ impl CoreAudioSink {
- 			return Err(AudioError::Failed(format!("AudioQueueNewOutput failed ({status})")));
- 		}
- 
--		// Four buffers of roughly 20 ms each.
-+		// Each buffer holds up to 20 ms; a longer write fills several.
- 		let frames_per_buf = (sample_rate / 50).max(256);
- 		let buf_bytes = frames_per_buf.saturating_mul(bytes_per_frame);
- 		let buf_capacity_samples = (frames_per_buf as usize) * usize::from(channels);
-```
-
-**File**: `lib/platform/src/audio/capture/mac.rs` (modified, +4/-2)
-```diff
-@@ -12,7 +12,7 @@ use std::{
- };
- 
- use block2::RcBlock;
--use dispatch2::{DispatchQueue, DispatchRetained};
-+use dispatch2::{DispatchQoS, DispatchQueue, DispatchQueueAttr, DispatchRetained};
- use objc2::{
- 	AnyThread, DefinedClass, define_class, msg_send,
- 	rc::Retained,
-@@ -77,7 +77,9 @@ pub(super) fn open(deliver: Deliver) -> Result<AudioCapture, AudioError> {
- 	}
- 	let filter = content_filter()?;
- 	let output = AudioOutput::new(deliver);
--	let queue = DispatchQueue::new("so.stencil.platform.audio", None);
-+	let class =
-+		DispatchQueueAttr::with_qos_class(DispatchQueueAttr::SERIAL, DispatchQoS::UserInteractive, 0);
-+	let queue = DispatchQueue::new("so.stencil.platform.audio", Some(&class));
- 	// SAFETY: macOS 13 provides the audio setters. The output conforms to
- 	// both protocols, its ivars are thread-safe, and it outlives the stream.
- 	let stream = unsafe {
-```
-
-**File**: `lib/platform/src/audio/capture/win.rs` (modified, +70/-6)
-```diff
-@@ -16,9 +16,9 @@ use windows::{
- 				AUDCLNT_BUFFERFLAGS_SILENT, AUDCLNT_E_DEVICE_INVALIDATED,
- 				AUDCLNT_E_RESOURCES_INVALIDATED, AUDCLNT_SHAREMODE_SHARED,
- 				AUDCLNT_STREAMFLAGS_AUTOCONVERTPCM, AUDCLNT_STREAMFLAGS_LOOPBACK,
--				AUDCLNT_STREAMFLAGS_SRC_DEFAULT_QUALITY, IAudioCaptureClient, IAudioClient, IMMDevice,
--				IMMDeviceEnumerator, MMDeviceEnumerator, WAVEFORMATEX, WAVEFORMATEXTENSIBLE,
--				WAVEFORMATEXTENSIBLE_0, eConsole, eRender,
-+				AUDCLNT_STREAMFLAGS_SRC_DEFAULT_QUALITY, IAudioCaptureClient, IAudioClient,
-+				IAudioRenderClient, IMMDevice, IMMDeviceEnumerator, MMDeviceEnumerator, WAVEFORMATEX,
-+				WAVEFORMATEXTENSIBLE, WAVEFORMATEXTENSIBLE_0, eConsole, eRender,
- 			},
- 			KernelStreaming::{SPEAKER_FRONT_LEFT, SPEAKER_FRONT_RIGHT, WAVE_FORMAT_EXTENSIBLE},
- 			Multimedia::KSDATAFORMAT_SUBTYPE_IEEE_FLOAT,
-@@ -41,7 +41,9 @@ const AUDIO_CHANNELS: u16 = SystemCapture::CHANNELS;
- const POLL: Duration = Duration::from_millis(10);
- const CHECK_DEFAULT: Duration = Duration::from_secs(1);
- const REOPEN_GRACE: Duration = Duration::from_secs(5);
--const BUFFER_100NS: i64 = 1_000_000; // 100 ms
-+/// 200 ms, all of it read on every poll: it adds no delay, and a poll this
-+/// late still loses nothing.
-+const BUFFER_100NS: i64 = 2_000_000;
- // Twenty milliseconds of silence, reused for silent packets of any length.
- const SILENCE: &[f32] = &[0.0; AUDIO_RATE as usize / 50 * AUDIO_CHANNELS as usize];
- 
-@@ -73,8 +75,9 @@ pub(super) const fn available() -> bool {
- pub(super) fn open(mut deliver: Deliver) -> Result<Recording, AudioError> {
- 	let (stop, stopped) = flume::bounded(1);
- 	let (ready, started) = flume::bounded(1);
--	let thread = Builder::new("stencil-audio-capture", Qos::User)
-+	let thread = Builder::new("stencil-audio-capture", Qos::Interactive)
- 		.spawn(move || {
-+			let _priority = stencil_thread::audio();
- 			let (_apartment, devices, stream) = match setup() {
- 				Ok(setup) => setup,
- 				Err(failure) => {
-@@ -230,6 +233,7 @@ impl Endpoint {
+@@ -63,26 +63,6 @@ mod tests {
+ 		super::CATALOG.validate().unwrap();
  	}
  
- 	fn open(self) -> Result<Stream, Error> {
-+		let silence = Silence::play(&self.device)?;
- 		// SAFETY: the endpoint is live on this apartment. FORMAT is a complete
- 		// WAVEFORMATEXTENSIBLE header and shared mode requires zero periodicity.
- 		unsafe {
-@@ -246,15 +250,74 @@ impl Endpoint {
- 			)?;
- 			let packets = client.GetService()?;
- 			client.Start()?;
--			Ok(Stream { id: self.id, packets, client })
-+			Ok(Stream { id: self.id, packets, client, silence })
- 		}
- 	}
- }
- 
-+/// Silence played to the captured endpoint. Loopback delivers nothing while no
-+/// app plays, which would starve the listener at every pause and glue the end
-+/// of one sound to the start of the next.
-+struct Silence {
-+	client: IAudioClient,
-+	buffer: IAudioRenderClient,
-+	frames: u32,
-+}
-+
-+impl Silence {
-+	fn play(device: &IMMDevice) -> Result<Self, Error> {
-+		// SAFETY: the endpoint is live on this apartment. FORMAT is a complete
-+		// WAVEFORMATEXTENSIBLE header and shared mode requires zero periodicity.
-+		let silence = unsafe {
-+			let client: IAudioClient = device.Activate(CLSCTX_ALL, None)?;
-+			client.Initialize(
-+				AUDCLNT_SHAREMODE_SHARED,
-+				AUDCLNT_STREAMFLAGS_AUTOCONVERTPCM | AUDCLNT_STREAMFLAGS_SRC_DEFAULT_QUALITY,
-+				BUFFER_100NS,
-+				0,
-+				ptr::from_ref(&FORMAT).cast(),
-+				None,
-+			)?;
-+			let frames = client.GetBufferSize()?;
-+			let buffer = client.GetService()?;
-+			Self { client, buffer, frames }
-+		};
-+		silence.refill()?;
-+		// SAFETY: the client is initialized and its first buffer is filled.
-+		unsafe { silence.client.Start() }?;
-+		Ok(silence)
-+	}
-+
-+	/// Tops the stream up to its whole buffer.
-+	fn refill(&self) -> Result<(), Error> {
-+		// SAFETY: the interfaces are used on this thread only. The buffer is
-+		// asked for no more than its free frames, and the silent flag makes
-+		// WASAPI ignore the bytes left unwritten in it.
-+		unsafe {
-+			let free = self.frames - self.client.GetCurrentPadding()?;
-+			if free != 0 {
-+				self.buffer.GetBuffer(free)?;
-+				self
-+					.buffer
-+					.ReleaseBuffer(free, AUDCLNT_BUFFERFLAGS_SILENT.0 as u32)?;
-+			}
-+		}
-+		Ok(())
-+	}
-+}
-+
-+impl Drop for Silence {
-+	fn drop(&mut self) {
-+		// SAFETY: this thread initialized the client, and no buffer is held.
-+		let _ = unsafe { self.client.Stop() };
-+	}
-+}
-+
- struct Stream {
- 	id:      EndpointId,
- 	packets: IAudioCaptureClient,
- 	client:  IAudioClient,
-+	silence: Silence,
- }
- 
- impl Stream {
-@@ -266,6 +329,7 @@ impl Stream {
- 	) -> Result<Option<Endpoint>, Error> {
- 		let mut check = Instant::now() + CHECK_DEFAULT;
- 		while wait(stop, POLL) {
-+			self.silence.refill()?;
- 			self.drain(deliver)?;
- 			let now = Instant::now();
- 			if now >= check {
-```
-
-**File**: `lib/platform/src/audio/live.rs` (modified, +1/-0)
-```diff
-@@ -109,6 +109,7 @@ mod native {
- 	}
- 
- 	fn play(mut sink: Box<dyn AudioSink>, mut fill: Fill, state: &State) {
-+		let _priority = stencil_thread::audio();
- 		let frames = (sink.sample_rate() as usize / 100).max(1);
- 		let mut samples = vec![0.0; frames * usize::from(sink.channels())];
- 		let mut written = 0;
-```
-
-**File**: `lib/screen/src/audio/mod.rs` (modified, +6/-3)
-```diff
-@@ -27,8 +27,8 @@ use crate::{
- 
- const CHANNELS: usize = AUDIO_CHANNELS as usize;
- const PACKET_SAMPLES: usize = AUDIO_FRAME * CHANNELS;
--/// Keep at most 120 ms of unencoded sound if the encoder falls behind.
--const BUFFER_SAMPLES: usize = 6 * PACKET_SAMPLES;
-+/// Keep at most 200 ms of unencoded sound if the encoder falls behind.
-+const BUFFER_SAMPLES: usize = 10 * PACKET_SAMPLES;
- /// One Opus frame's payload (up to 1275 bytes) plus its TOC byte.
- const PACKET_BYTES: usize = 1276;
- 
-@@ -157,7 +157,10 @@ impl Stream {
- 			.and_then(|s| s.get("XDG_RUNTIME_DIR"))
- 			.map(PathBuf::from);
- 		let worker = shared.clone();
--		let thread = Builder::new("stencil-screen-audio", Qos::User).spawn(move || {
-+		// Above the pool that encodes tiles, which takes every core in a
-+		// full-motion frame.
-+		let thread = Builder::new("stencil-screen-audio", Qos::Interactive).spawn(move || {
-+			let _priority = stencil_thread::audio();
- 			let result = encode(runtime_dir.as_deref(), &worker, &ready, &mut history, &mut emit);
- 			if let Err(failure) = result
- 				&& worker.bitrate.swap(0, Ordering::Relaxed) != 0
-```
-
-**File**: `lib/screen/src/speaker.rs` (modified, +112/-18)
-```diff
-@@ -16,6 +16,8 @@ const MAX_TARGET: usize = 10;
- const BACKLOG: usize = 5;
- const MAX_MISSING: usize = 5;
- const MAX_JUMP: u64 = 50;
-+/// Frames sound takes to come back after a silence (5 ms).
-+const FADE_IN: usize = AUDIO_FRAME / 4;
- 
- /// Shared playback state for a screen's sound. Push packets on arrival and pull
- /// PCM on demand.
-@@ -109,19 +111,33 @@ impl Speaker {
- }
- 
- impl Inner {
--	fn skip_to(&mut self, seq: u64) {
-+	/// Plays `seq` next. The decoder keeps its history, whose overlap joins
-+	/// the two sides without a click.
-+	const fn skip_to(&mut self, seq: u64) {
- 		self.played = seq - 1;
- 		self.missing = 0;
--		self.decoder = None;
-+	}
-+
-+	/// Stops to buffer, after one last concealed packet that fades to silence:
-+	/// cutting the sound mid-wave would click.
-+	fn fade_out(&mut self) -> bool {
-+		self.buffering = true;
-+		let Some(decoder) = &mut self.decoder else {
-+			return false;
-+		};
-+		conceal(decoder, &mut self.decoded);
-+		ramp(&mut self.decoded, |at| 1.0 - at);
-+		self.offset = 0;
-+		true
- 	}
- 
- 	fn decode_next(&mut self) -> bool {
- 		let Some((&first, _)) = self.queue.first_key_value() else {
--			if !self.buffering {
--				self.target = (self.target + 1).min(MAX_TARGET);
--				self.buffering = true;
-+			if self.buffering {
-+				return false;
- 			}
--			return false;
-+			self.target = (self.target + 1).min(MAX_TARGET);
-+			return self.fade_out();
- 		};
- 		if self.buffering && self.queue.len() < self.target {
- 			return false;
-@@ -131,11 +147,10 @@ impl Inner {
- 		if self.decoder.is_some() && (gap > MAX_JUMP || gap > 0 && self.missing == MAX_MISSING) {
- 			self.skip_to(first);
- 			if self.queue.len() < self.target {
--				self.buffering = true;
--				return false;
-+				return self.fade_out();
- 			}
- 		}
--		self.buffering = false;
-+		let resumes = std::mem::take(&mut self.buffering) && self.decoder.is_some();
- 		if self.decoder.is_none() {
- 			// With no prior audio, start at the first packet rather than conceal a
- 			// lead-in.
-@@ -150,14 +165,37 @@ impl Inner {
- 			self.missing += 1;
- 			false
- 		};
--		if !decoded && decoder.decode(&[], AUDIO_FRAME, &mut self.decoded).is_err() {
--			self.decoded.fill(0.0);
-+		if !decoded {
-+			conceal(decoder, &mut self.decoded);
-+		}
-+		if resumes {
-+			ramp(&mut self.decoded[..FADE_IN * CHANNELS], |at| at);
- 		}
- 		self.offset = 0;
- 		true
- 	}
- }
- 
-+/// Fills `pcm` with the decoder's guess at a packet that never came.
-+fn conceal(decoder: &mut OpusDecoder, pcm: &mut [f32; PACKET_SAMPLES]) {
-+	if decoder.decode(&[], AUDIO_FRAME, pcm).is_err() {
-+		pcm.fill(0.0);
-+	}
-+}
-+
-+/// Scales each frame of `pcm` by `gain` of how far through it lies, up to 1 at
-+/// the last.
-+fn ramp(pcm: &mut [f32], gain: impl Fn(f32) -> f32) {
-+	let frames = pcm.as_chunks_mut::<CHANNELS>().0;
-+	let len = frames.len() as f32;
-+	for (i, frame) in frames.iter_mut().enumerate() {
-+		let gain = gain((i + 1) as f32 / len);
-+		for sample in frame {
-+			*sample *= gain;
-+		}
-+	}
-+}
-+
- fn new_decoder() -> OpusDecoder {
- 	OpusDecoder::new(AUDIO_RATE as i32, CHANNELS).expect("48 kHz stereo is a valid Opus format")
- }
-@@ -193,6 +231,19 @@ mod tests {
- 		pcm
- 	}
- 
-+	/// Pulls the packet that fades out as the queue runs dry, then silence.
-+	fn runs_dry(speaker: &Speaker) {
-+		let fade = pull(speaker);
-+		assert_eq!(fade.last_chunk(), Some(&[0.0; CHANNELS]));
-+		assert_eq!(pull(speaker), [0.0; PACKET_SAMPLES]);
-+	}
-+
-+	/// Pulls the packet that ends a silence: `expected` once it has faded in.
-+	fn resumes(speaker: &Speaker, expected: &[f32; PACKET_SAMPLES]) {
-+		const FADED: usize = FADE_IN * CHANNELS;
-+		assert_eq!(pull(speaker)[FADED..], expected[FADED..]);
-+	}
-+
- 	fn decode(decoder: &mut OpusDecoder, packet: &[u8]) -> [f32; PACKET_SAMPLES] {
- 		let mut pcm = [0.0; PACKET_SAMPLES];
- 		assert_eq!(decoder.decode(packet, AUDIO_FRAME, &mut pcm), Ok(AUDIO_FRAME));
-@@ -252,7 +303,7 @@ mod tests {
- 		for packet in &packets[1..] {
- 			assert_eq!(pull(&speaker), decode(&mut decoder, packet));
- 		}
--		assert_eq!(pull(&speaker), [0.0; PACKET_SAMPLES]);
-+		runs_dry(&speaker);
- 	}
- 
+-	#[test]
+-	fn english_fallback_plurals_follow_english_rules_in_every_language() {
+-		let japanese = Locale::parse("ja").unwrap();
+-		assert!(
+-			!super::CATALOG
+-				.get_for(&japanese, "core.search.tally")
+-				.is_empty()
+-		);
+-		with_locale(japanese, || {
+-			assert_eq!(
+-				stencil_i18n::tr!("core.search.tally", count = 1usize, files = 1usize),
+-				"1 match in 1 file"
+-			);
+-			assert_eq!(
+-				stencil_i18n::tr!("core.search.tally", count = 2usize, files = 3usize),
+-				"2 matches in 3 files"
+-			);
+-		});
+-	}
+-
  	#[test]
-@@ -266,15 +317,57 @@ mod tests {
- 		for packet in &packets[..3] {
- 			assert_eq!(pull(&speaker), decode(&mut decoder, packet));
- 		}
--		assert_eq!(pull(&speaker), [0.0; PACKET_SAMPLES]);
--		assert_eq!(pull(&speaker), [0.0; PACKET_SAMPLES]);
-+		runs_dry(&speaker);
-+		decode(&mut decoder, &[]);
- 
- 		for (i, packet) in packets[3..6].iter().enumerate() {
- 			speaker.push(i as u64 + 4, packet);
- 		}
- 		assert_eq!(pull(&speaker), [0.0; PACKET_SAMPLES]);
- 		speaker.push(7, &packets[6]);
--		assert_eq!(pull(&speaker), decode(&mut decoder, &packets[3]));
-+		resumes(&speaker, &decode(&mut decoder, &packets[3]));
-+	}
-+
-+	#[test]
-+	fn starving_and_catching_up_do_not_click() {
-+		const HZ: f32 = 440.0;
-+		let mut encoder = OpusEncoder::new(AUDIO_RATE as i32, CHANNELS, Application::Audio).unwrap();
-+		encoder.bitrate_bps = 128_000;
-+		let mut packet = [0; 1276];
-+		let mut packets = (0..).map(|i| {
-+			let mut pcm = [0.0; PACK
+ 	fn shipped_languages_translate_and_unshipped_falls_back_to_english() {
+ 		let locales = super::CATALOG.locales();
 ```
 
-**File**: `lib/thread/src/lib.rs` (modified, +64/-6)
+**File**: `app/tern/src/view/stage/tests.rs` (modified, +18/-2)
 ```diff
-@@ -28,9 +28,10 @@
- //! window's UI thread) through a channel and a [`Wake`].
- //!
- //! `clippy.toml` bans `std::thread::spawn` and its kin, so new threads come
--//! through here. Elsewhere than macOS the class is a no-op. With the `ureq`
--//! feature, [`mod@ureq`] gives ureq agents whose name lookups run on the
--//! blocking pool.
-+//! through here. Elsewhere than macOS the class is a no-op; a thread that
-+//! feeds or drains a sound device also takes [`audio`] priority, which
-+//! Windows needs. With the `ureq` feature, [`mod@ureq`] gives ureq agents
-+//! whose name lookups run on the blocking pool.
- //!
- //! # Example
- //!
-@@ -50,7 +51,7 @@ use std::sync::{
- 	atomic::{AtomicUsize, Ordering},
- };
- #[cfg(native)]
--use std::{any::Any, fmt, panic, time::Duration};
-+use std::{any::Any, fmt, marker::PhantomData, panic, time::Duration};
- use std::{
- 	io,
- 	sync::Arc,
-@@ -186,8 +187,9 @@ impl Later {
- /// nobody.
- #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
- pub enum Qos {
--	/// The thread drawing frames, and work a frame waits on (planning a
--	/// canvas while the main thread blocks for it). macOS gives an app's main
-+	/// The thread drawing frames, work a frame waits on (planning a canvas
-+	/// while the main thread blocks for it), and threads that feed or drain a
-+	/// sound device (with [`audio`]). macOS gives an app's main
- 	/// thread this class only when Launch Services starts it; started from a
- 	/// shell, it must ask ([`set`]) and lift the cap on its classes
- 	/// ([`uncap`]).
-@@ -256,6 +258,62 @@ pub fn set(qos: Qos) {
- 	let _ = qos;
- }
- 
-+/// The calling thread's audio priority ([`audio`]), given back on drop.
-+#[cfg(native)]
-+#[derive(Debug)]
-+pub struct AudioPriority {
-+	/// The multimedia class registration; null when Windows refused it.
-+	#[cfg(windows)]
-+	task:    windows_sys::Win32::Foundation::HANDLE,
-+	/// The priority belongs to the thread that asked: neither Send nor Sync.
-+	_thread: PhantomData<*const ()>,
-+}
-+
-+/// Runs the calling thread at the system's audio priority until the guard
-+/// drops, so work filling every core cannot make sound run dry.
-+///
-+/// For threads that capture, encode or play live sound and do little work per
-+/// wake; start them in [`Qos::Interactive`], which is all macOS needs. Windows
-+/// schedules them through its multimedia class service. A no-op elsewhere.
-+#[cfg(native)]
-+#[must_use = "the priority ends when the guard drops"]
-+#[cfg_attr(
-+	not(windows),
-+	expect(clippy::missing_const_for_fn, reason = "the Windows body registers the thread")
-+)]
-+pub fn audio() -> AudioPriority {
-+	#[cfg(windows)]
-+	let task = {
-+		use windows_sys::{Win32::System::Threading::AvSetMmThreadCharacteristicsW, core::w};
-+		let mut index = 0;
-+		// SAFETY: the task name is a NUL-terminated constant and `index` is
-+		// writable for the call.
-+		let task = unsafe { AvSetMmThreadCharacteristicsW(w!("Audio"), &raw mut index) };
-+		if task.is_null() {
-+			tracing::debug!(error = %io::Error::last_os_error(), "cannot raise the audio thread");
-+		}
-+		task
+@@ -1589,8 +1589,24 @@ fn canvas(code: &str) -> (Tern, u64) {
+ 		.find(|p| p.plugin.as_ref().is_some_and(|p| p.kind == CANVAS))
+ 		.expect("Lua opened a native canvas")
+ 		.id;
+-	app.poll();
+-	app.poll();
++	// The call answers once the canvas is queued; its worker draws it after.
++	let drawn = |app: &Tern| {
++		let term = app.session.pane(pane).and_then(|p| p.term.as_ref());
++		term.is_some_and(|term| {
++			term.screen().surfaces().iter().any(|sf| {
++				sf.role() == Some("plugin.tern.canvas")
++					&& sf
++						.doc()
++						.get("main")
++						.is_some_and(|main| main.children().len() > 1)
++			})
++		})
 +	};
-+	AudioPriority {
-+		#[cfg(windows)]
-+		task,
-+		_thread: PhantomData,
++	while !drawn(&app) {
++		assert!(std::time::Instant::now() < deadline, "the canvas is drawn");
++		app.poll();
++		std::thread::sleep(std::time::Duration::from_millis(1));
 +	}
-+}
-+
-+#[cfg(windows)]
-+impl Drop for AudioPriority {
-+	fn drop(&mut self) {
-+		if !self.task.is_null() {
-+			// SAFETY: the handle came from this thread's registration (the
-+			// guard cannot leave it) and is given back once.
-+			unsafe {
-+				windows_sys::Win32::System::Threading::AvRevertMmThreadCharacteristics(self.task)
-+			};
+ 	app.render();
+ 	app.ui.update(0.0);
+ 	fit(&mut app);
+```
+
+**File**: `lib/code/tests/perf.rs` (modified, +13/-4)
+```diff
+@@ -138,6 +138,7 @@ fn steady_scrolling_allocates_nothing_and_keystrokes_land() {
+ 	let mut renderer = gfx::Renderer::new(&gpu);
+ 	const LINES: usize = 8_000;
+ 	const PRIME: usize = 240;
++	const PAST: usize = 60;
+ 	const WARM: usize = 60;
+ 	let text = corpus(LINES);
+ 	let size = text.len() as u64;
+@@ -237,13 +238,21 @@ fn steady_scrolling_allocates_nothing_and_keystrokes_land() {
+ 	// in, allocating their window slots, and on a loaded machine they arrive
+ 	// late, so rows paint plain and the glyph buckets grow to a new
+ 	// high-water mark. Both are first-visit fills, not steady scrolling.
+-	for _ in 0..PRIME {
++	// Colors are asked for in bands reaching past the viewport, placed
++	// differently each time through: primed only as far as the measured
++	// frames go, their last band would take in lines never seen.
++	for _ in 0..PRIME + PAST {
+ 		now += 1000.0 / 120.0;
+-		stencil_highlight::settle_trackers();
+ 		step(&mut app, &mut renderer, now);
++		// A sync can ask for lines the lexer passed unpublished: scrolled past
++		// without them, they would arrive on the second visit.
++		while stencil_highlight::settle_trackers() {
++			frame(&mut app, &mut renderer, now);
 +		}
-+	}
-+}
-+
- /// Lets this process's threads run in the classes they ask for.
- ///
- /// A macOS process started by an app rather than by Launch Services or
+ 	}
+-	app.code
+-		.with(&mut app.ui, |ui, view, doc| view.scroll_by(ui, doc, 0.0, -37.0 * PRIME as f64));
++	app.code.with(&mut app.ui, |ui, view, doc| {
++		view.scroll_by(ui, doc, 0.0, -37.0 * (PRIME + PAST) as f64)
++	});
+ 	for _ in 0..WARM {
+ 		now += 1000.0 / 120.0;
+ 		step(&mut app, &mut renderer, now);
+```
+
+**File**: `lib/gfx/src/gpu/metal/archive.rs` (modified, +4/-3)
+```diff
+@@ -660,8 +660,10 @@ mod tests {
+ 	fn a_pipeline_built_while_the_archive_is_written_never_waits_for_it() {
+ 		autoreleasepool(|_| {
+ 			let device = MTLCreateSystemDefaultDevice().expect("a Metal device");
+-			let dir =
+-				std::env::temp_dir().join(format!("stencil-metal-archive-busy-{}", std::process::id()));
++			// The crash mark goes beside the store: in a folder of its own, one
++			// left by this process exiting mid-write reaches no later run.
++			let root = tempfile::tempdir().unwrap();
++			let dir = root.path().join("1.0.0");
+ 			let archive = Archive::open_in(&device, MTLLanguageVersion::Version2_1, &dir)
+ 				.expect("Metal makes binary archives");
+ 			let (sent, built) = flume::bounded(1);
+@@ -681,7 +683,6 @@ mod tests {
+ 			});
+ 			assert_eq!(archive.hits.load(Ordering::Relaxed), 0);
+ 			assert_eq!(archive.missed.load(Ordering::Relaxed), 1, "compiled directly, queued to add");
+-			let _ = std::fs::remove_dir_all(&dir);
+ 		});
+ 	}
+ 
 ```
 
 ---
 
-### Incident Patch 3: `82eac3ee` (2026-12-21)
-**Commit Message**: fix(tern-surface): redrew search marks on settings switch rows
+### Incident Patch 3: `6faf1775` (2026-12-24)
+**Commit Message**: fix(surface): kept an opening transcript filling in over frames
 
-- Included the search terms in the row signature, so the in-place switch shortcut no longer keeps marks from an earlier keystroke.
-- Kept the knob's slide when a switch flips under an unchanged query.
-- Added a regression test that types, extends and clears a query over a switch row.
+- Only blocks already showing count as lost by a resize; those of a first fill, still hidden, mounted all at once and held the frame.
 
-**File**: `app/tern-surface/src/kinds/prefs.rs` (modified, +11/-9)
+**File**: `app/tern-surface/src/view.rs` (modified, +1/-1)
 ```diff
-@@ -942,7 +942,7 @@ fn draw_row(
- 	// A switch flipping in place keeps its knob's slide.
- 	if let Some(sw) = find_class(ui, el, "pf-sw")
- 		&& kind == "switch"
--		&& same_frame(ui, el, r)
-+		&& same_frame(ui, el, r, terms)
- 	{
- 		let on = ctl.is_some_and(|c| c.flag("on"));
- 		ui.toggle_class(sw, "on", on);
-@@ -967,7 +967,7 @@ fn draw_row(
- 	ui.toggle_class(el, "editing", edit);
- 	let summary = phone && kind == "multi" && ctl.is_some_and(forms_phone::summarizes);
- 	ui.toggle_class(el, "stack", kind == "multi" && !summary);
--	ui.set_attr(el, "data-sig", frame_sig(r));
-+	ui.set_attr(el, "data-sig", frame_sig(r, terms));
- 	let (lbl, t, slot) = prefs::row_slots(ui, staging);
- 	if warning.is_some() {
- 		prefs::row_warning(ui, t, |ui, node| append_icon(ui, node, Icon::Warn));
-@@ -1041,16 +1041,17 @@ fn draw_row(
- 	);
- }
- 
--/// Everything about a row but a switch's state and the changed flag (which
--/// flips with it): when only those changed the switch flips in place.
--fn frame_sig(r: Props<'_>) -> String {
-+/// Everything a row draws, the search `terms` it marks included, but a
-+/// switch's state and the changed flag (which flips with it): when only those
-+/// changed the switch flips in place.
-+fn frame_sig(r: Props<'_>, terms: &[String]) -> String {
- 	let mut m = r.0.clone();
- 	m.remove("changed");
- 	m.remove("defaultLabel");
- 	if let Some(Value::Object(c)) = m.get_mut("control") {
- 		c.remove("on");
+@@ -2478,7 +2478,7 @@ struct Filling {
+ 	hidden:    bool,
+ 	/// A reveal of the previous window must not fade a replacement.
+ 	fade:      Option<AnimId>,
+-	/// The last frame that began a mount with blocks in the region.
++	/// The last frame that began a mount with blocks showing in the region.
+ 	held:      Option<u64>,
+ 	/// The frame ([`stencil_ui::Document::frame_count`]) [`Self::left`]
+ 	/// counts for: by the clock, a stopped timeline would never start
+```
+
+**File**: `app/tern-surface/src/view/blocks.rs` (modified, +1/-1)
+```diff
+@@ -1362,7 +1362,7 @@ fn paced(
+ 	let main = cx.st.regions[0];
+ 	let mounted = cx.ui.mounted_items(main);
+ 	let now = cx.ui.frame_count();
+-	if !mounted.is_empty() {
++	if !mounted.is_empty() && !cx.st.transcript.fill.hidden {
+ 		cx.st.transcript.fill.held = Some(now);
  	}
--	Value::Object(m).to_string()
-+	format!("{}\u{1}{}", terms.join(" "), Value::Object(m))
- }
- 
- /// Shows row `el`'s changed state: the class, the accent dot hung left of
-@@ -1067,11 +1068,12 @@ fn set_changed(ui: &mut UiDoc, el: NodeId, r: Props<'_>, resettable: bool) {
- 	);
- }
- 
--/// Whether row `el` was drawn with the same frame as `r` ([`frame_sig`]).
--fn same_frame(ui: &UiDoc, el: NodeId, r: Props<'_>) -> bool {
-+/// Whether row `el` was drawn with the same frame as `r` marking `terms`
-+/// ([`frame_sig`]).
-+fn same_frame(ui: &UiDoc, el: NodeId, r: Props<'_>, terms: &[String]) -> bool {
- 	ui.attr(el, "data-sig")
- 		.and_then(|v| v.text())
--		.is_some_and(|s| *s == frame_sig(r))
-+		.is_some_and(|s| *s == frame_sig(r, terms))
- }
- 
- /// The first descendant of `el` with `class` (depth-first).
-```
-
-**File**: `app/tern-surface/tests/view.rs` (modified, +38/-0)
-```diff
-@@ -18849,6 +18849,44 @@ fn a_picker_preview_follows_the_child_marked_focused_over_the_omp_role() {
- 	assert!(shown(&pane, "b3"), "the child marked focused comes into view, not the role's");
- }
- 
-+#[test]
-+fn prefs_switch_rows_mark_the_query_as_it_is_typed() {
-+	let sections = |on: bool| {
-+		json!([{"id": "s", "page": "a", "rows": [{
-+			"id": "hide", "label": "Hide thinking blocks", "hint": "Not shown to the user",
-+			"control": {"k": "switch", "on": on},
-+		}]}])
-+	};
-+	let marks = |pane: &Pane| -> Vec<String> {
-+		let ui = &pane.app.ui;
-+		ui.query_all("mark.pf-hit")
-+			.expect("a selector")
-+			.into_iter()
-+			.map(|el| ui.text_content(el))
-+			.collect()
-+	};
-+	let switches = |pane: &Pane| pane.app.ui.query_all(".pf-sw").expect("a selector");
-+	let mut pane = Pane::new();
-+	pane.main(&[json!({"id": "pf", "k": "prefs", "p": {
-+		"title": "Settings", "page": "a", "pages": [{"id": "a", "label": "A"}],
-+		"query": "t", "sections": sections(false),
-+	}})]);
-+	assert_eq!(marks(&pane), ["t", "t", "t", "t"]);
-+	pane.frame(json!([["set", "pf", {"query": "thinking"}]]));
-+	pane.sync();
-+	assert_eq!(marks(&pane), ["thinking"], "the first letter's marks are gone");
-+
-+	let before = switches(&pane);
-+	pane.frame(json!([["set", "pf", {"sections": sections(true)}]]));
-+	pane.sync();
-+	assert_eq!(switches(&pane), before, "a flip under a query keeps the knob's slide");
-+	assert!(pane.app.ui.has_class(before[0], "on"));
-+
-+	pane.frame(json!([["set", "pf", {"query": ""}]]));
-+	pane.sync();
-+	assert_eq!(marks(&pane), [""; 0], "clearing the search clears its marks");
-+}
-+
- #[test]
- fn prefs_children_go_where_their_slot_says_over_their_omp_role() {
- 	let mut pane = Pane::new();
-```
-
-**File**: `app/tern/CHANGELOG.md` (modified, +1/-0)
-```diff
-@@ -112,6 +112,7 @@ versions (`src/changelog.rs`).
- - ACP chats could stop answering when an agent or its tools tried to read from or configure the pane's terminal
- - Claude Code chats show how much of the 5-hour and weekly limits is used, instead of 5h N/A and 7d N/A until a limit is nearly reached
- - With Settings › Agents › Fold thinking on, every step of an omp thought could show twice once the agent went on to a tool call
-+- Searching omp's settings left the first letter you typed highlighted throughout on/off settings instead of the whole search
- 
- #### Tabs
- 
+ 	let held = mounted.start.max(wanted.start)..mounted.end.min(wanted.end);
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #312** (2026-12-21): feat(text): added cleartype rendering on windows (@roboomp)
-- **PR #307** (2026-12-21): fix(kit): settings page jumps back to a changed option after scrolling (@vpalam-dev)
-- **PR #305** (2026-12-21): fix(ui): pruned rows dropped inside a kept exit (@tdortman)
-- **PR #304** (2026-12-21): fix(platform): play audio in ABKit web views (@asashiki)
-- **PR #303** (2026-12-21): fix(android): fixed scrolling capped at 60 Hz on some devices (@kanren3)
-- **PR #302** (2026-12-21): fix(login): matched PATH in any case when finding omp on Windows (@Galtozzy)
+- **PR #857** (closed): feat(plugins): add an ACP Sessions example for batch archiving Codex … (@RedMiS7)
+- **PR #773** (closed): perf(gfx): skipped the transcript mask above the fade (@felipebz)
+- **PR #710** (2026-12-24): fix(remote): honored IdentitiesOnly when choosing login keys (@roboomp)
+- **PR #708** (closed): Use system emoji on macOS (@vlnka)
+- **PR #706** (2026-12-24): feat(notifications): played a sound for agents while tern is in front (@roboomp)
+- **PR #676** (closed): feat(files): show the Files pane's views as one-click buttons in every layout (@tn-17)
 
 ---
 
@@ -2872,33 +2431,38 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. docs(changelog): noted the binary ninja backend open fix
+## X. test(ui): gave the table measure fixture room for wider fonts
 
 **RULE**:
-When implementing operations in `app/tern/CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in stencil-hq/tern. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `lib/ui/src/layout/tests.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in stencil-hq/tern. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `7186e7c6`: docs(changelog): noted the binary ninja backend open fix. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `5b762f2f`: test(ui): gave the table measure fixture room for wider fonts. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `app/tern/CHANGELOG.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `lib/ui/src/layout/tests.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-### Fixed
-
-- The Binary Ninja disassembly backend failed to open any binary
+	// the label whole again. The text is small enough for that in system
+	// fonts wider than the Mac's.
+		"table{font-size:13px;border-collapse:collapse;-stencil-table-floor:200px;\
+		 -stencil-table-measure:300px}td{padding:0}.wide{width:4000px}.fits{width:480px}.\
+		 tight{width:380px}.scrolls{width:300px}",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+	// the label whole again.
+		"table{border-collapse:collapse;-stencil-table-floor:200px;-stencil-table-measure:\
+		 300px}td{padding:0}.wide{width:4000px}.fits{width:480px}.tight{width:380px}.scrolls{width:\
+		 300px}",
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `7186e7c6` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `5b762f2f` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

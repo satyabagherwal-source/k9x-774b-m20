@@ -1,9 +1,9 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-25T13:02:24.467Z",
+  "last_updated": "2026-12-25T13:24:15.763Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
-      "processed_at": "2026-12-25T13:02:22.423Z",
+      "processed_at": "2026-12-25T13:24:13.270Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -363,7 +363,7 @@
       "staged_for_review": 1
     },
     "matrixorigin-matrixone-learnings.md": {
-      "processed_at": "2026-12-24T03:04:35.232Z",
+      "processed_at": "2026-12-25T13:24:11.145Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -5173,9 +5173,9 @@
       "staged_for_review": 1
     },
     "stencil-hq-tern-learnings.md": {
-      "processed_at": "2026-12-21T22:49:53.134Z",
+      "processed_at": "2026-12-25T13:24:09.096Z",
       "promoted_canonical": 0,
-      "staged_for_review": 1
+      "staged_for_review": 0
     },
     "hf-huggingfaceswarms-smolswarm-9b-learnings.md": {
       "processed_at": "2026-12-21T23:31:30.390Z",
@@ -5333,7 +5333,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 13701,
+  "total_dossiers_evaluated": 13704,
   "total_canonical_promoted": 1210,
-  "total_staged_for_review": 10101
+  "total_staged_for_review": 10103
 }
