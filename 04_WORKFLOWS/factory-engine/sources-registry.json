@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-25T01:20:40.146Z",
-    "lastVerified": "2026-12-25T01:20:40.146Z",
+    "lastChecked": "2026-12-25T01:34:24.368Z",
+    "lastVerified": "2026-12-25T01:34:24.368Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -272,8 +272,8 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-25T00:39:13.153Z",
-    "lastVerified": "2026-12-25T00:39:13.153Z",
+    "lastChecked": "2026-12-25T01:34:24.360Z",
+    "lastVerified": "2026-12-25T01:34:24.360Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -500,9 +500,9 @@
   "vectifyai-pageindex": {
     "name": "PageIndex",
     "officialUrl": "https://github.com/VectifyAI/PageIndex",
-    "lastChecked": "2026-12-23T17:26:54.011Z",
+    "lastChecked": "2026-12-25T01:34:21.871Z",
     "revisionIdentifier": "75804be8",
-    "lastVerified": "2026-12-23T17:26:54.011Z"
+    "lastVerified": "2026-12-25T01:34:21.871Z"
   },
   "iii-hq-iii": {
     "name": "iii-hq/iii",
@@ -845,8 +845,8 @@
     "officialUrl": "https://github.com/rustls/rustls",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-24T18:32:24.005Z",
-    "lastVerified": "2026-12-24T18:32:24.005Z",
+    "lastChecked": "2026-12-25T01:34:19.730Z",
+    "lastVerified": "2026-12-25T01:34:19.730Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-rustls-rustls",
@@ -1303,9 +1303,9 @@
   "go-kratos-kratos": {
     "name": "kratos",
     "officialUrl": "https://github.com/go-kratos/kratos",
-    "lastChecked": "2026-12-23T20:17:59.408Z",
+    "lastChecked": "2026-12-25T01:34:17.113Z",
     "revisionIdentifier": "56cfd65d",
-    "lastVerified": "2026-12-23T20:17:59.408Z"
+    "lastVerified": "2026-12-25T01:34:17.113Z"
   },
   "build-trust-ockam": {
     "name": "ockam",
@@ -7525,5 +7525,46 @@
     "lastChecked": "2026-12-25T01:20:24.695Z",
     "revisionIdentifier": "b0bed628",
     "lastVerified": "2026-12-25T01:20:24.695Z"
+  },
+  "agent-of-empires-agent-of-empires": {
+    "name": "agent-of-empires/agent-of-empires",
+    "officialUrl": "https://github.com/agent-of-empires/agent-of-empires",
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-25T01:34:14.262Z",
+    "lastVerified": "2026-12-25T01:34:14.262Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-agent-of-empires-agent-of-empires",
+    "contentHash": "7347d45b3fcdf605debcb71a0ce88593b26f0affa7767e4c48900650edbe8bd1",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 20,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-speridlabs-iris-3b": {
+    "name": "speridlabs/iris-3b",
+    "officialUrl": "https://huggingface.co/speridlabs/iris-3b",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-25T01:34:12.199Z",
+    "lastVerified": "2026-12-25T01:34:12.199Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-speridlabs-iris-3b",
+    "contentHash": "48aabcdede4d341219e1313cc35dcd3638dc2b02922d6dfb43b8c857cf4b94b8",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "russhwolf-multiplatform-settings": {
+    "name": "multiplatform-settings",
+    "officialUrl": "https://github.com/russhwolf/multiplatform-settings",
+    "lastChecked": "2026-12-25T01:34:14.615Z",
+    "revisionIdentifier": "f95cdff4",
+    "lastVerified": "2026-12-25T01:34:14.615Z"
   }
 }

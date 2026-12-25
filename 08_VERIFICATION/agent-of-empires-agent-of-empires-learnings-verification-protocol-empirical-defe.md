@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-22T15:26:08.899Z",
+  "timestamp": "2026-12-25T01:34:24.921Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-agent-of-empires-agent-of-empires-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [agent-of-empires-agent-of-empires-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-22T15:26:08.899Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-25T01:34:24.921Z`  
 > **Learning ID**: `LEARN-EVO-agent-of-empires-agent-of-empires-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/agent-of-empires-agent-of-empires-learnings.md`  
 > **Source**: github ([https://github.com/agent-of-empires/agent-of-empires](https://github.com/agent-of-empires/agent-of-empires))  
-> **Source Version**: `5b146744`  
+> **Source Version**: `92550d28`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-22T15:25:53.103Z  
+> **Timestamp**: 2026-12-25T01:34:14.270Z  
 > **Learning ID**: `learn-github-agent-of-empires-agent-of-empires`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/agent-of-empires-agent-of-empires-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/agent-of-empires/agent-of-empires](https://github.com/agent-of-empires/agent-of-empires))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-22T15:25:53.098Z  
+> **Harvest Timestamp**: 2026-12-25T01:34:14.262Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Manage multiple Claude Code, OpenCode agents from either TUI or Web for easy access on mobile. Also supports Mistral Vibe, Codex CLI, Gemini CLI, Pi.dev, Copilot CLI, Factory Droid Coding.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 5513 stars
+- **Stars / Engagement**: 5515 stars
 
 ---
 
@@ -883,6 +883,7 @@ struct Construction {
     /// Prompts a restart hands to this launch's session.
     carried_prompts: Mutex<Option<crate::acp::acp_client::CarriedPrompts>>,
     retirement: crate::acp::supervisor::RetirementResources,
+    exact_stop: Mutex<Option<ExactStop>>,
     previous_runner: Mutex<Option<RunnerIdentity>>,
     retire_previous: std::sync::atomic::AtomicBool,
     spawn_attestor:
@@ -914,6 +915,7 @@ impl Default for Construction {
             stop_completion: Mutex::default(),
             carried_prompts: Mutex::default(),
             retirement: crate::acp::supervisor::RetirementResources::default(),
+            exact_stop: Mutex::default(),
             previous_runner: Mutex::default(),
             retire_previous: std::sync::atomic::AtomicBool::new(false),
             spawn_attestor: Mutex::default(),
@@ -923,6 +925,36 @@ impl Default for Construction {
             admissions: std::sync::atomic::AtomicU64::new(0),
             unsettled_admissions: std::sync::atomic::AtomicU64::new(0),
             defers_rate_limit_rejection: std::sync::atomic::AtomicBool::new(false),
+        }
+    }
+}
+
+struct ExactStop {
+    runner: RunnerIdentity,
+    grace: Duration,
+    term_sent_at: Option<tokio::time::Instant>,
+    driver_active: bool,
+}
+
+impl Construction {
+    fn exact_stop(&self) -> std::sync::MutexGuard<'_, Option<ExactStop>> {
+        self.exact_stop.lock().unwrap_or_else(|e| e.into_inner())
+    }
+
+    fn stop_driver_active(&self) -> bool {
+        self.exact_stop()
+            .as_ref()
+            .is_some_and(|stop| stop.driver_active)
+    }
+}
+
+/// Losing a driver leaves the runner's TERM timing available to the reaper.
+pub(crate) struct StopDriver(Arc<Construction>);
+
+impl Drop for StopDriver {
+    fn drop(&mut self) {
+        if let Some(stop) = self.0.exact_stop().as_mut() {
+            stop.driver_active = false;
         }
     }
 }
@@ -955,32 +987,6 @@ pub(crate) struct AdapterRetirementRoute {
 pub struct AdmissionGuard(Arc<Construction>);
 
 impl Drop for AdmissionGuard {
-    fn drop(&mut self) {
-        self.0
-            .unsettled_admissions
-            .fetch_sub(1, std::sync::atomic::Ordering::AcqRel);
-    }
-}
-
-impl Lease {
-    /// When this epoch was admitted or last became running, in ms since the Unix epoch.
-    pub fn idle_baseline_ms(&self) -> i64 {
-        self.construction
-            .idle_baseline_ms
-            .load(std::sync::atomic::Ordering::Relaxed)
-    }
-
-    pub fn admissions(&self) -> u64 {
-        self.construction
-            .admissions
-            .load(std::sync::atomic::Ordering::Acquire)
-    }
-
-    /// Whether an admitted prompt is still being published. Read after
-    /// [`Self::admissions`]: an admission that count missed fails a stop
-    /// observed with it, and one it saw is either settled or reported here.
-    pub fn has_unsettled_admission(&self) -> bool {
-      
 ```
 
 ### Core Architecture Module: `src/acp/state.rs`
@@ -2255,14 +2261,11 @@ pub(super) fn codex_group_aoe_flags(group: &dyn TableLike) -> Vec<bool> {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #7804** (2026-12-22): **ci: Supply Chain fails on RUSTSEC-2026-0706 (git2 0.21.0), blocking the merge queue**
-  *Symptoms*: The merge queue ejects every PR with "failed checks". The `Supply Chain` job (cargo-deny) fails on `git2 0.21.0` with the new advisory RUSTSEC-2026-0706 ("Potential undefined behavior when calling DiffBinaryFile::data()", severity `unsound`, https://rustsec.org/advisories/RUSTSEC-2026-0706).  Seen on merge_group runs for #7794 (run 51034274438), #7791 (51034698666) and #7792 (51035054588), and on #7779 at head 7aabc96. This is not a flake: it fails on every PR until `deny.toml` handles the advisory or `git2` moves to a fixed version.  Next step: check whether a fixed `git2` exists and whether `DiffBinaryFile::data()` is called anywhere in this repo. If it is not called, add a reasoned ignore for RUSTSEC-2026-0706 in `deny.toml`; otherwise bump `git2`.  Also in the log: `pin-project-lite 0.2.17` is flagged as yanked (a warning only), and the action prints `override toolchain '1.100.1-x86_64-unknown-linux-musl' is not installed` before it continues.  Filed by the review desk orchestrator (Claude) for Seluj78. 
+- **Issue #7942** (2026-12-24): **Structured view: "Load earlier messages" does nothing for several clicks when the only loaded user turn is the last one**
+  *Symptoms*: ### What happened?  In the structured view, "Load earlier messages" can do nothing visible for several clicks. The rows are already loaded, but the window start does not move until enough clicks have piled up to cover every loaded row.  **Steps** 1. In a structured session, have a long turn that streams a lot of thinking (each thought chunk is its own row), so the newest replay page holds several hundred rows. 2. Send a short prompt after it. `/compact` is an easy way to hit this. 3. Reopen the session. It opens on just the short last turn, with "Load earlier messages" above it. 4. Click "Load earlier messages".  **Actual:** nothing changes, and the button stays. With about 900 loaded rows and the default window of 150, the first five clicks do nothing and the sixth shows everything at once.  **Expected:** each click shows some earlier rows.  **Cause** (line numbers from `main` at db4068fc) - `loadEarlier` adds `HISTORY_WINDOW_STEP` (150) to `visibleRows` (`web/src/hooks/useHistoryWindow.ts:55`). - `historyWindowStart` (`web/src/lib/acpHistoryWindow.ts:50`) moves the cap back by that much, then scans forward to the next user turn. If the only user turn after the cap is the one the window already starts on, the start lands on the same row again. This repeats until the cap reaches 0. - Scroll-up auto-load does not help when the last turn is short, because it only fires when the transcript overflows the viewport (`web/src/lib/historyScroll.ts:27`).  **Repro without a session:** 
 
-- **Issue #7751** (2026-12-21): **fix(server): bind the Ensure outcome and target to the same launch generation**
-  *Symptoms*: `/ensure` can pair a failed-resume outcome from one launch with a target response built from a later launch of the same session.  `agent_target_response` (src/server/api/sessions/ensure.rs) reloads the row by id and checks the reloaded row's generation, not the generation that produced the outcome. If another lifecycle operation replaces the row after the launch completes, the response carries the earlier outcome (prior session id) next to the successor's target. This predates #7660; that PR only makes the recovery command come from the launched instance, not the reloaded row.  Expected: bind the outcome and the target to the same adopted generation, or return the superseded result.  Raised by CodeRabbit on #7660. Part of #5308. 
-  **Post-Mortem & Fix Analysis**:
-  > <!-- coderabbit-ai-generated:v1 -->  <!-- This is an auto-generated issue plan by CodeRabbit --> <details> <summary>🔗 Related PRs</summary> <dl> <dd> <br>  agent-of-empires/agent-of-empires#4942 - fix(session): refuse unattested managed resumes [merged] </dd> </dl> </details>  --- <details> <summary>📝 Issue Planner</summary> <dl> <dd> <br>  <sub>Check the box below or use the `@coderabbitai plan` command to generate an implementation plan and prompts that you can use with your favorite coding assistant.</sub>  - [ ] <!-- {"checkboxId":"8d4f2b9c-3e1a-4f7c-a9b2-d5e8f1c4a7b9"} --> Create Plan </dd> </dl> </details>   --- <details> <summary> 🧪 Issue enrichment is currently in open beta.</summary> <dl> <dd> <br>   You can configure auto-planning by selecting labels in the issue_enrichment configuration.  To disable automatic issue enrichment, add the following to your `.coderabbit.yaml`: ```yaml issue_enrichment:   auto_enrich:     enabled: false ``` </dd> </dl> </details>  💬 Have feedb
-  > Fixed by #7660 (b0ef81ce on main): `/ensure` now passes the generation its launch adopted and refuses a response whose target has moved to a later one.  _Note: this comment was drafted by Claude Opus 5.5 via back-and-forth with @njbrake. The reasoning and decisions are his; the prose is Claude's._
+- **Issue #7935** (2026-12-24): **Session start fails with HTTP 500 ('opening owned process handle') on Linux < 5.3 (ENOSYS from pidfd_open)**
+  *Symptoms*: ### Summary Starting or going live with a session fails with HTTP 500 on Linux kernels older than 5.3 (e.g. RHEL 8 / Rocky 8 running kernel 4.18) because `pidfd_open(2)` returns `ENOSYS` (`Function not implemented`).  ### Environment - `aoe`: `1.31.0` - OS / Kernel: `Linux 4.18.0-553.183.1.el8_10.x86_64` (RHEL 8 / Rocky 8)  ### Observed behavior 1. Creating or going live with a session logs:    ```    WARN http.api.sessions: session start failed session=6cf036e4f0f04199 error=opening owned process handle    ERROR http.request: completed method=POST path=/api/sessions/{id}/ensure status=500    ``` 2. The TUI locks the session row with:    > `the previous runtime change for <id> has an unknown outcome: daemon returned http 500 internal server error: verify the current canonical state, then unlock this row for a new action.` 3. The underlying tmux session is actually spawned and running, but `/ensure` fails when opening the owned process handle.  ### Root cause `pidfd_open(2)` (syscall 434 on x86_64) was introduced in Linux 5.3. On kernel 4.18, calling `pidfd_open` returns `-1` with `errno = 38 (ENOSYS)`.  ### Expected behavior When `pidfd_open` fails with `ENOSYS`, fall back cleanly to PID-based process handling (matching non-pidfd Unix platforms) so sessions can start and be managed on RHEL 8 / kernel < 5.3.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2279,465 +2282,762 @@ pub(super) fn codex_group_aoe_flags(group: &dyn TableLike) -> Vec<bool> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `aaaef1af` (2026-12-22)
-**Commit Message**: fix(web): recover suspended sessions without page events (#7749)
+### Incident Patch 1: `84909532` (2026-12-24)
+**Commit Message**: fix(git): remove a worktree at background priority only from the trash (#7910)
 
-* fix(web): recover suspended sessions without page events
+* fix(git): remove a worktree at background priority only from the trash
 
-Add a wall-clock liveness watchdog to the sessions poll loop and status stream so an iOS PWA resume recovers even when visibilitychange, pageshow, or online never fires. Also stop the client logger from dropping in-flight entries, bound flush hangs, and flush on visible.
+A busy Mac can hold a background process up for minutes. `aoe worktree cleanup`
+removes worktrees while it holds every session store's lock, and a failed create
+or add-project makes the user wait, so those removals now run normally.
 
-* fix(web): gate watchdog redial on visibility, drop Promise.withResolvers in logger
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
-Only redial from the liveness watchdog when the page is visible so a
-throttled hidden tab does not churn a healthy socket each tick and so a
-foreground resume can still replace an unproven CONNECTING dial.
+* fix(git): remove no worktree at background priority under the store locks
 
-Replace Promise.withResolvers in the client-log flush deadline with a
-plain Promise so older iOS PWA targets that lack the method do not lose
-the batch after it leaves the queue.
+A trashed workspace session, and a checkout that could not be moved aside, were
+still removed at low priority while every session store was locked. Now only the
+removal that runs after the locks are released has it, and only for a session
+from the trash: a failed create has someone waiting.
 
-* fix(web): keep the sessions watchdog idle while the page is hidden
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
-A throttled background tab fires the liveness watchdog about once a minute
-with a wall-clock gap over SUSPEND_GAP_MS, and the forced retry aborted the
-read in flight and restarted the poll each time. Gate the watchdog on
-visibility and drop the force flag; t
+* docs(git): name the store locks a background removal stays clear of
 
-**File**: `web/src/hooks/__tests__/useSessionsPolling.test.tsx` (modified, +74/-0)
+A purge still holds the session identity lock while it removes the checkout.
+
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
+
+* test(git): record the priority git is started with, not the one asked for
+
+Always starting the removal at low priority again would have
+
+**File**: `src/git/cleanup.rs` (modified, +13/-1)
 ```diff
-@@ -420,6 +420,80 @@ describe("useSessions polling", () => {
-     expect(ids(result)).toEqual(["fresh"]);
-     expect(isServerDown()).toBe(false);
-   });
+@@ -14,6 +14,8 @@ pub(crate) struct WorktreeCleanupOptions {
+     pub force: bool,
+     pub allow_container_removal: bool,
+     pub allow_root_cleanup: bool,
++    /// Many large checkouts deleted in a row can stall a Mac.
++    pub in_background: bool,
+ }
+ 
+ /// Cap on the number of dirty file entries we list inline in error messages so
+@@ -498,6 +500,7 @@ pub(crate) fn remove_managed_worktree(
+         force,
+         allow_container_removal,
+         allow_root_cleanup,
++        in_background,
+     } = options;
+     let mut errors = Vec::new();
+     let has_dot_git = worktree_path.join(".git").exists();
+@@ -553,7 +556,12 @@ pub(crate) fn remove_managed_worktree(
+             errors.push(format!("Worktree: {}", e));
+         }
+     } else {
+-        match git_wt.remove_worktree(worktree_path, force) {
++        let removed = if in_background {
++            git_wt.remove_worktree_in_background(worktree_path, force)
++        } else {
++            git_wt.remove_worktree(worktree_path, force)
++        };
++        match removed {
+             Ok(()) => {
+                 worktree_removed = true;
+             }
+@@ -784,6 +792,7 @@ mod tests {
+                     force: false,
+                     allow_container_removal: true,
+                     allow_root_cleanup,
++                    in_background: false,
+                 },
+                 &[&CleanupProtection::default()],
+             );
+@@ -849,6 +858,7 @@ mod tests {
+                 force: false,
+                 allow_container_removal: false,
+                 allow_root_cleanup: true,
++                in_background: false,
+             },
+             &[&CleanupProtection::default()],
+         );
+@@ -974,6 +984,7 @@ mod tests {
+                 force: true,
+                 allow_container_removal: false,
+                 allow_root_cleanup: true,
++                in_background: false,
+             },
+             &[&CleanupProtection::default()],
+         );
+@@ -998,6 +1009,7 @@ mod tests {
+                 force: true,
+                 allow_container_removal: false,
+                 allow_root_cleanup: true,
++                in_background: false,
+             },
+             &[&CleanupProtection::default()],
+         );
+```
+
+**File**: `src/git/command.rs` (modified, +11/-0)
+```diff
+@@ -137,6 +137,13 @@ where
+     run(cwd, args, false, true)
+ }
+ 
++#[cfg(test)]
++thread_local! {
++    /// The priority each `git worktree remove` so far was started with.
++    pub(crate) static REMOVED_IN_BACKGROUND: std::cell::RefCell<Vec<bool>> =
++        const { std::cell::RefCell::new(Vec::new()) };
++}
 +
-+  it("watchdog retries after a wall-clock jump with no visibilitychange", async () => {
-+    vi.mocked(fetchSessions).mockResolvedValue(envelope(["initial"], 1n));
-+    renderHook(() => useSessions());
-+    await settle();
-+    expect(fetchSessions).toHaveBeenCalledTimes(1);
-+
-+    vi.setSystemTime(Date.now() + 6000);
-+    await settle(1000);
-+    expect(fetchSessions).toHaveBeenCalledTimes(2);
-+  });
-+
-+  it("watchdog leaves a hidden page's in-flight read alone, and its return redials", async () => {
-+    const intervalSpy = vi.spyOn(globalThis, "setInterval");
-+    vi.mocked(fetchSessions)
-+      .mockResolvedValueOnce(envelope(["initial"], 1n))
-+      .mockImplementationOnce(() => new Promise(() => {}))
-+      .mockResolvedValue(envelope(["fresh"], 3n));
-+    const { result } = renderHook(() => useSessions());
-+    await settle();
-+    await settle(GAP);
-+    expect(fetchSessions).toHaveBeenCalledTimes(2);
-+    const watchdog = intervalSpy.mock.calls.find((call) => call[1] === 1000)?.[0] as (() => void) | undefined;
-+    expect(watchdog).toBeTypeOf("function");
-+
-+    // A throttled background tab's ticks arrive a minute apart; neither may drop the read in flight.
-+    act(() => {
-+      Object.defineProperty(document, "visibilityState", { configurable: true, value: "hidden" });
-+      document.dispatchEvent(new Event("visibilitychange"));
-+      vi.setSystemTime(Date.now() + 60_000);
-+      watchdog?.();
-+      watchdog?.();
-+    });
-+    expect(fetchSessions).toHaveBeenCalledTimes(2);
-+    expect(vi.mocked(fetchSessions).mock.calls[1]![0]!.aborted).toBe(false);
-+    expect(isServerDown()).toBe(false);
-+
-+    act(() => {
-+      Object.defineProperty(document, "visibilityState", { configurable: true, value: "visible" });
-+      document.dispatchEvent(new Event("visibilitychange"));
-+    });
-+    expect(fetchSessions).toHaveBeenCalledTimes(3);
-+    expect(vi.mocked(fetchSessions).mock.calls[1]![0]!.aborted).toBe(true);
-+    await settle();
-+    expect(ids(result)).toEqual(["fresh"]);
-+    intervalSpy.mockRestore();
-+  });
-+
-+  it("watchdog retries when the poll loop goes silent for >10s while visible", async () => {
-+    const intervalSpy = vi.spyOn(globalThis, "setInterval");
-+    vi.mocked(fetchSessions).mockResolvedValue(envelope(["initial"], 1n));
-+    renderHook(() => useSessions());
-+    await settle();
-+    const watchdog = intervalSpy.mock.calls.find((call) => call[1] === 1000)?.[0] as (() => void) | undefined;
-+    expect(watchdog).toBeTypeOf("function");
-+    vi.clearAllTimers();
-+    const start = Date.now();
-+    for (let second = 1; second <= 11; second++) {
-+      vi.setSystemTime(start + second * 1000);
-+      act(() => watchdog?.());
+ fn run<I, S>(cwd: &Path, args: I, quiet: bool, throttled: bool) -> std::io::Result<Output>
+ where
+     I: IntoIterator<Item = S>,
+@@ -158,6 +165,10 @@ where
+     if throttled {
+         crate::process::throttle_child(&mut command);
+     }
++    #[cfg(test)]
++    if argv.len() > 1 && argv[0] == "worktree" && argv[1] == "remove" {
++        REMOVED_IN_BACKGROUND.with_borrow_mut(|seen| seen.push(throttled));
 +    }
-+    await settle();
-+    expect(fetchSessions).toHaveBeenCalledTimes(2);
-+    intervalSpy.mockRestore();
-+  });
-+
-+  it("watchdog does not double-poll during normal 3s polling", async () => {
-+    vi.mocked(fetchSessions).mockResolvedValue(envelope(["initial"], 1n));
-+    renderHook(() => useSessions());
-+    await settle();
-+    expect(fetchSessions).toHaveBeenCalledTimes(1);
-+    await settle(9000);
-+    expect(fetchSessions).toHaveBeenCalledTimes(4);
-+  });
- });
- 
- describe("canonical session receipts", () => {
+     let output = command.output()?;
+     let dur = start.elapsed().as_millis() as u64;
+     if output.status.success() {
 ```
 
-**File**: `web/src/hooks/domEvents.ts` (modified, +3/-0)
+**File**: `src/git/worktree/mod.rs` (modified, +15/-1)
 ```diff
-@@ -2,6 +2,9 @@
- export const RESUME_DIAL_GRACE_MS = 2000;
- // A shorter hide leaves a socket intact, so replacing it would cost a resync and its pane claim.
- export const RESUME_HIDDEN_MIN_MS = 5000;
-+// A timer that fires after this wall-clock gap means the page was suspended.
-+export const SUSPEND_GAP_MS = 5000;
-+export const LIVENESS_INTERVAL_MS = 1000;
+@@ -470,6 +470,16 @@ impl GitWorktree {
+     }
  
- /** Whether a page hidden at `hiddenAt` (0 while visible) stayed hidden long enough to be suspended. */
- export function hiddenLongEnough(hiddenAt: number): boolean {
+     pub fn remove_worktree(&self, path: &Path, force: bool) -> Result<()> {
++        self.remove_checkout(path, force, false)
++    }
++
++    /// Low priority on macOS, where a busy machine can hold it up for minutes, so never under the
++    /// store locks. `aoe rm --purge` of a trashed session still waits for it.
++    pub(crate) fn remove_worktree_in_background(&self, path: &Path, force: bool) -> Result<()> {
++        self.remove_checkout(path, force, true)
++    }
++
++    fn remove_checkout(&self, path: &Path, force: bool, background: bool) -> Result<()> {
+         if !path.exists() {
+             return Err(GitError::WorktreeNotFound(path.to_path_buf()));
+         }
+@@ -480,7 +490,11 @@ impl GitWorktree {
+             args.push("--force");
+         }
+         args.push(path_str(path)?);
+-        let output = super::command::run_git_throttled(&self.repo_path, &args)?;
++        let output = if background {
++            super::command::run_git_throttled(&self.repo_path, &args)?
++        } else {
++            super::command::run_git(&self.repo_path, &args)?
++        };
+         if !output.status.success() {
+             return Err(command_failed(&output));
+         }
 ```
 
-**File**: `web/src/hooks/useSessionStatusStream.test.ts` (modified, +36/-0)
+**File**: `src/session/deletion.rs` (modified, +68/-11)
 ```diff
-@@ -183,4 +183,40 @@ describe("useSessionStatusStream", () => {
-     expect(first.close).toHaveBeenCalled();
-     expect(FakeSocket.all).toHaveLength(2);
-   });
-+
-+  it("redials on a wall-clock gap without a visibilitychange event", () => {
-+    const { handlers } = mount();
-+    const first = FakeSocket.all[0]!;
-+    act(() => first.onopen?.());
-+
-+    vi.setSystemTime(Date.now() + 6_000);
-+    act(() => void vi.advanceTimersByTime(1_000));
-+
-+    expect(first.close).toHaveBeenCalled();
-+    expect(FakeSocket.all).toHaveLength(2);
-+    expect(handlers.onResync).not.toHaveBeenCalled();
-+
-+    act(() => void vi.advanceTimersByTime(1_000));
-+    expect(FakeSocket.all).toHaveLength(2);
-+  });
-+
-+  it("does not redial a healthy socket while the page is hidden", () => {
-+    const { handlers } = mount();
-+    const first = FakeSocket.all[0]!;
-+    act(() => first.onopen?.());
-+
-+    Object.defineProperty(document, "visibilityState", { configurable: true, value: "hidden" });
-+    act(() => document.dispatchEvent(new Event("visibilitychange")));
-+    vi.setSystemTime(Date.now() + 6_000);
-+    act(() => void vi.advanceTimersByTime(1_000));
-+
-+    expect(first.close).not.toHaveBeenCalled();
-+    expect(FakeSocket.all).toHaveLength(1);
-+
-+    Object.defineProperty(document, "visibilityState", { configurable: true, value: "visible" });
-+    act(() => document.dispatchEvent(new Event("visibilitychange")));
-+    expect(first.close).toHaveBeenCalled();
-+    expect(FakeSocket.all).toHaveLength(2);
-+    expect(handlers.onResync).not.toHaveBeenCalled();
-+  });
- });
-```
-
-**File**: `web/src/hooks/useSessionStatusStream.ts` (modified, +14/-1)
-```diff
-@@ -5,7 +5,7 @@ import type { StatusSoundEvent } from "../lib/statusSounds";
- import { useServerDown } from "../lib/connectionState";
- import { retryDelayMs } from "../lib/wsBackoff";
- import { acpSocketProtocols } from "./acpSession/useAcpConnection";
--import { hiddenLongEnough, listen } from "./domEvents";
-+import { hiddenLongEnough, listen, LIVENESS_INTERVAL_MS, SUSPEND_GAP_MS } from "./domEvents";
- import { useLatestRef } from "./useLatestRef";
- import { useSnapshotStore } from "./useSnapshotStore";
- 
-@@ -50,6 +50,7 @@ export function useSessionStatusStream(handlers: SessionStatusStreamHandlers): S
-     let timer: ReturnType<typeof setTimeout> | undefined;
-     let attempt = 0;
-     let stopped = false;
-+    let lastTick = Date.now();
- 
-     const connect = () => {
-       timer = undefined;
-@@ -121,6 +122,7 @@ export function useSessionStatusStream(handlers: SessionStatusStreamHandlers): S
-       markClosed();
-       clearTimeout(timer);
-       attempt = 0;
-+      lastTick = Date.now();
-       connect();
-     };
-     redialRef.current = redial;
-@@ -158,13 +160,24 @@ export function useSessionStatusStream(handlers: SessionStatusStreamHandlers): S
-     // A page back from the bfcache can show a pageshow or an online without a visibilitychange, so both
-     // reach the same resume decision.
-     const stopNetwork = listen(resume, [window, "pageshow"], [window, "online"]);
-+    // A resumed page may skip every page event, so a skipped interval also means the page was suspended.
-+    const watchdog = setInterval(() => {
-+      const now = Date.now();
-+      const gap = now - lastTick;
-+      lastTick = now;
-+      if (gap <= SUSPEND_GAP_MS) return;
-+      if (document.visibilityState !== "visible") return;
-+      hiddenAt = 0;
-+      redial();
-+    }, LIVENESS_INTERVAL_MS);
- 
-     connect();
-     return () => {
-       stopped = true;
-       stopVisibility();
-       stopPagehide();
-       stopNetwork();
-+      clearInterval(watchdog);
-       clearTimeout(timer);
-       ws?.close();
-     };
-```
-
-**File**: `web/src/hooks/useSessions.ts` (modified, +23/-4)
-```diff
-@@ -24,7 +24,7 @@ import {
-   wasAuthRejected,
- } from "../lib/connectionState";
- import { reportError } from "../lib/logger";
--import { listen, RESUME_DIAL_GRACE_MS } from "./domEvents";
-+import { LIVENESS_INTERVAL_MS, listen, RESUME_DIAL_GRACE_MS, SUSPEND_GAP_MS } from "./domEvents";
- import {
-   applyViewPatch,
-   DEFAULT_SIDEBAR_VIEW,
-@@ -39,6 +39,7 @@ import {
- 
- const POLL_INTERVAL = 3000;
- const POLL_DEADLINE_MS = 15000;
-+const POLL_STALL_MS = 10000;
- 
- const keepIfSame = (next: string[]) => (prev: string[]) => (sameList(prev, next) ? prev : next);
- const keepIfSameOrder = (next: GroupOrder) => (prev: GroupOrder) => {
-@@ -464,12 +465,14 @@ export function useSessions() {
-     let controller: AbortController | undefined;
-     let refreshQueued = false;
-     let lastReadStartedAt = 0;
-+    let nextPollAt = 0;
-     const scheduleNext = () => {
-       controller = undefined;
-       if (refreshQueued) {
-         refreshQueued = false;
-         void readList(false);
-       } else {
-+        nextPollAt = Date.now() + POLL_INTERVAL;
-         timer = setTimeout(() => void readList(true), POLL_INTERVAL);
-       }
-     };
-@@ -518,7 +521,7 @@ export function useSessions() {
-     // A suspended page's timers may not fire on return, so any return always redials and restarts the poll loop.
-     // A burst of resume events is deduped by when the last read actually started.
-     const onResume = (event: string) => {
--      logLifecycle(event);
-+      logLifecycle(`${event} ${document.visibilityState}`);
-       if (document.visibilityState !== "visible") return;
-       // A read in flight across a network change may be hanging, so online always redials.
-       if (event !== "online" && Date.now() - lastReadStartedAt < RESUME_DIAL_GRACE_MS) {
-@@ -530,21 +533,37 @@ export function useSessions() {
-     };
-     const onVisibility = () => {
-       if (document.visibilityState === "hidden") {
--        logLifecycle("visibility hidden");
-+        logLifecycle(`visibility ${document.visibilityState}`);
-         return;
-       }
--      onResume("visibility visible");
-+      onResume("visibility");
-     };
-     const onPageshow = () => onResume("pageshow");
-     const onOnline = () => onResume("online");
-     const stopVisibility = listen(onVisibility, [document, "visibilitychange"]);
-     const stopPageshow = listen(onPageshow, [window, "pageshow"]);
-     const stopOnline = listen(onOnline, [window, "online"]);
-+    // Recovery must not depend on page events while visible: a skipped interval means the page was suspended, and a
-+    // visible page with no read started for POLL_STALL_MS has a dead poll loop. A hidden page redials on its return.
-+    let lastTick = Date.now();
-+    const watchdog = setInterval(() => {
-+      const now = Date.now();
-+      const gap = now - lastTick;
-+      lastTick = now;
-+      if (document.visibilityState !== "visible") return;
-+      if (
-+        gap > SUSPEND_GAP_MS ||
-+        (controller === undefined && now > nextPollAt && now - lastReadStartedAt > POLL_STALL_MS)
-+      ) {
-+        onResume("watchdog");
-+      }
-+    }, LIVENESS_INTERVAL_MS);
-     void readList(true);
-     return () => {
-       stopOnline();
-       stopVisibility();
-       stopPageshow();
-+      clearInterval(watchdog);
-       refreshList.current = null;
-       retryList.current = null;
-       clearTimeout(timer);
-```
-
-**File**: `web/src/lib/logger.test.ts` (modified, +43/-0)
-```diff
-@@ -79,4 +79,47 @@ describe("logger", () => {
-       }),
-     ]);
-   });
-+
-+  it("keeps entries enqueued while a flush is in flight and sends them on the next flush", async () => {
-+    const { reportError } = await freshLogger();
-+    const first = Promise.withResolvers<Response>();
-+    fetchMock.mockImplementationOnce(() => first.promise).mockResolvedValue(new Response("ok"));
-+    reportError(new Error("first"));
-+    await flush();
-+    expect(fetchMock).toHaveBeenCalledTimes(1);
-+
-+    reportError(new Error("second"));
-+    await flush();
-+    expect(fetchMock).toHaveBeenCalledTimes(1);
-+
-+    first.resolve(new Response("ok"));
-+    await vi.advanceTimersByTimeAsync(0);
-+    await flush();
-+    expect(fetchMock).toHaveBeenCalledTimes(2);
-+    expect(entries(1).map((entry) => entry.message)).toEqual(["second"]);
-+  });
-+
-+  it("aborts a hung flush so later entries deliver", async () => {
-+    const { reportError } = await freshLogger();
-+    let signal: AbortSignal | undefined;
-+    fetchMock.mockImplementationOnce((_url: string, init: RequestInit) => {
-+      const requestSignal = init.signal!;
-+      signal = requestSignal;
-+      return new Promise((_resolve, reject) => {
-+        requestSignal.addEventListener("abort", () => reject(new Error("aborted")));
-+      });
-+    });
-+    reportError(new Error("hung"));
-+    await flush();
-+    expect(fetchMock).toHaveBeenCalledTimes(1);
-+    expect(signal?.aborted).toBe(false);
-+
-+    await vi.advanceTimersByTimeAsync(5000);
-+    expect(signal?.aborted).toBe(true);
-+
-+    reportError(new Error("after"));
-+    await flush();
-+    expect(fetchMock).toHaveBeenCalledTimes(2);
-+    expect(entries(1).map((entry) => entry.message)).toEqual(["after"]);
-+  });
- });
-```
-
-**File**: `web/src/lib/logger.ts` (modified, +25/-8)
-```diff
-@@ -1,4 +1,4 @@
--// Browser error capture relayed in batches to /api/client-log, token-bucket throttled, flushed on a timer, size, hide, and pagehide (via sendBeacon). URLs are sanitized because they may carry `?token=`.
-+// Browser error capture relayed in batches to /api/client-log, token-bucket throttled, flushed on a timer, size, visible, hide, and pagehide (via sendBeacon). URLs are sanitized because they may carry `?token=`.
- 
- export type ClientLogLevel = "error" | "warn" | "info" | "debug";
- 
-@@ -19,6 +19,7 @@ const ENDPOINT = "/api/client-log";
- const RATE_CAP = 10;
- const RATE_REFILL_PER_SEC = 10;
- const FLUSH_INTERVAL_MS = 2000;
-+const FLUSH_TIMEOUT_MS = 5000;
- const MAX_BATCH = 20;
- const MAX_BATCH_BYTES = 48 * 1024;
- 
-@@ -69,7 +70,6 @@ function normalizeError(err: unknown): { message: string; stack?: string } {
+@@ -1811,7 +1811,7 @@ fn stage_teardown_worktrees(
+             request,
+             repos,
+             &preserved_worktree_paths,
+-            root_cleanup_allowed,
++            cleanup_options(request, root_cleanup_allowed),
+             protection,
+             errors,
+             messages,
+@@ -1848,7 +1848,7 @@ fn stage_teardown_worktrees(
+             request,
+             repos,
+             &preserved_worktree_paths,
+-            root_cleanup_allowed,
++            cleanup_options(request, root_cleanup_allowed),
+             protection,
+             errors,
+             messages,
+@@ -1968,7 +1968,12 @@ fn remove_moved_worktree(
+         moved,
+         &[],
+         &std::collections::HashSet::new(),
+-        true,
++        WorktreeCleanupOptions {
++            // The store locks are free here. A failed create, which is not in the trash, has someone
++            // waiting.
++            in_background: moved.instance.is_trashed(),
++            ..cleanup_options(moved, true)
++        },
+         protection,
+         errors,
+         messages,
+@@ -2226,22 +2231,26 @@ fn stage_collect_preserved_worktrees(
+     preserved_worktree_paths
  }
  
- function enqueue(entry: ClientLogEntry): void {
--  if (isReporting) return;
-   if (!tryConsumeToken()) {
-     dropped += 1;
-     return;
-@@ -84,6 +84,7 @@ async function flush(viaBeacon: boolean): Promise<void> {
-   if (queue.length === 0 && dropped === 0) return;
-   if (isReporting) return;
-   isReporting = true;
-+  let timeout: ReturnType<typeof setTimeout> | undefined;
-   try {
-     const batch = queue;
-     queue = [];
-@@ -108,16 +109,30 @@ async function flush(viaBeacon: boolean): Promise<void> {
-       navigator.sendBeacon(ENDPOINT, blob);
-       return;
-     }
--    await fetch(ENDPOINT, {
--      method: "POST",
--      headers: { "content-type": "application/json" },
--      body: json,
--      keepalive: true,
--      credentials: "include",
-+    const controller = new AbortController();
-+    let rejectDeadline: (reason: Error) => void = () => {};
-+    const deadline = new Promise<never>((_, reject) => {
-+      rejectDeadline = reject;
-     });
-+    timeout = setTimeout(() => {
-+      controller.abort();
-+      rejectDeadline(new Error("log flush timeout"));
-+    }, FLUSH_TIMEOUT_MS);
-+    await Promise.race([
-+      fetch(ENDPOINT, {
-+        method: "POST",
-+        headers: { "content-type": "application/json" },
-+        body: json,
-+        keepalive: true,
-+        credentials: "include",
-+        signal: controller.signal,
-+      }),
-+      deadline,
-+    ]);
-   } catch {
-     // Drop the batch on failure; don't recurse into the logger.
-   } finally {
-+    clearTimeout(timeout);
-     isReporting = false;
-   }
- }
-@@ -169,6 +184,8 @@ export function installClientLogger(): void {
-   document.addEventListener("visibilitychange", () => {
-     if (document.visibilityState === "hidden") {
-       void flush(true);
-+    } else if (document.visibilityState === "visible") {
-+      void flush(false);
-     }
-   });
++fn cleanup_options(request: &DeletionRequest, allow_root_cleanup: bool) -> WorktreeCleanupOptions {
++    WorktreeCleanupOptions {
++        force: request.force_delete,
++        allow_container_removal: request.delete_sandbox,
++        allow_root_cleanup,
++        in_background: false,
++    }
++}
++
+ fn stage_remove_worktrees_and_branches(
+     request: &DeletionRequest,
+     repos: &[super::WorkspaceRepo],
+     preserved_worktree_paths: &std::collections::HashSet<PathBuf>,
+-    root_cleanup_allowed: bool,
++    cleanup: WorktreeCleanupOptions,
+     protection: &[&CleanupProtection],
+     errors: &mut Vec<String>,
+     messages: &mut Vec<String>,
+ ) {
+     // Worktree removal must precede deleting its checked-out branch.
+     tracing::debug!(target: "session.delete", session_id = %request.session_id, stage = "worktree_remove", "perform_deletion: stage");
+-    let cleanup = WorktreeCleanupOptions {
+-        force: request.force_delete,
+-        allow_container_removal: request.delete_sandbox,
+-        allow_root_cleanup: root_cleanup_allowed,
+-    };
+     let branch_to_delete = if request.delete_branch {
+         request
+             .instance
+@@ -2339,7 +2348,7 @@ fn stage_remove_worktrees_and_branches(
+         }
  
+         if let Some(ws_info) = &request.instance.workspace_info {
+-            if ws_info.cleanup_on_delete && root_cleanup_allowed {
++            if ws_info.cleanup_on_delete && cleanup.allow_root_cleanup {
+                 let ws_path = PathBuf::from(&ws_info.workspace_dir);
+                 // A record whose shape is not aoe-owned should never occur: it means workspace_dir
+                 // was mis-written (e.g. set to the user's own checkout).
+@@ -2390,7 +2399,7 @@ fn stage_remove_worktrees_and_branches(
+                 }
+                 Ok(true) => {
+                     if ws_info.cleanup_on_delete
+-                        && !root_cleanup_allowed
++                        && !cleanup.allow_root_cleanup
+                         && !preserved_worktree_paths.is_empty()
+                     {
+                         messages.push(kept_workspace_message(
+@@ -5305,6 +5314,54 @@ mod tests {
+             }
+         }
+ 
++        /// Low priority can take minutes on a busy Mac, so only the removal from the trash that runs
++        /// after the store locks are released has it.
++        #[test]
++        #[serial_test::serial]
++        fn only_a_trashed_checkout_moved_aside_is_removed_in_the_background() {
++            use crate::git::command::REMOVED_IN_BACKGROUND;
++            let _home = crate::session::test_support::isolate_app_dir();
++            crate::tmux::tool_retirement::initialize(&crate::session::get_app_dir().unwrap())
++                .unwrap();
++            crate::session::purge_owners::initialize(&crate::session::get_app_dir().unwrap())
++                .unwrap();
++            for (case, want) in [
++                ("trashed", vec![true]),
++                ("not trashed", vec![false]),
++                ("trashed, not moved", vec![false]),
++                ("trashed workspace", vec![false, false]),
++            ] {
++                let (tmp, _main, _worktree, mut owner) = test_worktree_fixture("feature/slow");
++                if case == "trashed workspace" {
++                    let (workspace, repos) = workspace_with_worktrees(tmp.path(), &["one", "two"]);
++                    owner = Instance::new("owner", workspace.to_str().unwrap());
++                    owner.workspace_info = Some(crate::session::WorkspaceInfo {
++                        branch: "work".into(),
++                        workspace_dir: workspace.to_string_lossy().into_owned(),
++                        repos,
++                        created_at: Timestamp::now(),
++                        cleanup_on_delete: true,
++                    });
++                }
++                own
 ```
 
 ---
 
-### Incident Patch 2: `98c15708` (2026-12-22)
-**Commit Message**: fix(tmux): keep an approval reply from reaching another session (#7809)
+### Incident Patch 2: `e9685f56` (2026-12-24)
+**Commit Message**: fix(acp): isolate exact worker retirement by profile (#7895)
 
-* fix(tmux): keep an approval reply from reaching another session
+* fix(acp): isolate exact worker retirement by profile
 
-The reply went to a bare pane id. A new tmux server starts its pane ids
-over, so if the server was replaced between finding the pane and sending
-the keys, they were typed into another session. Send it like every other
-input: one tmux command checks the server, session and pane, then types.
+- Keep catalogue waiters off the global namespace until their profile
+  can move, then revalidate the bound directory before mutation.
+- Distinguish committed retirement debt from a refusal and exercise
+  the TERM deadline and local no-fallback guarantees.
+
+Refs #7844, #4467
+
+* test(acp): cover exact-stop refusal and retirement debt
+
+- Exercise the daemon after a bound profile is replaced and after
+  a committed stop cannot prove native retirement.
+
+Refs #7895, #4467
+
+* fix(daemon): refuse contended session edits without stalling sends
+
+- Preserve the namespace, submission, and instance lock order without waiting on the per-session guards.
+- Cover the typed refusal and a concurrent send while the exact Worker retires.
+- Log retirement profile binding failures and derive the pending response from the retirement claim.
+
+* fix(acp): retain exact stop authority while retirement is pending
+
+- Let canonical settlement release the original Worker claim and profile lane without retaining the namespace or Session locks while waiting.
+- Prefer the exact pending response when 
+
+**File**: `aoe-daemon-client/src/error.rs` (modified, +6/-0)
+```diff
+@@ -43,6 +43,8 @@ pub enum ApiErrorCode {
+     LifecycleSuperseded,
+     /// A conditional mutation no longer identifies its selected target.
+     StaleTarget,
++    /// An exact ACP stop committed but the Worker retirement is not yet proven.
++    AcpWorkerRetirementPending,
+     /// The caller selected its target under a profile the Daemon does not serve.
+     ProfileMismatch,
+     PendingTargetGone,
+@@ -212,6 +214,7 @@ impl ApiErrorCode {
+             Self::TrashIncomplete => "trash_incomplete",
+             Self::LifecycleSuperseded => "lifecycle_superseded",
+             Self::StaleTarget => "stale_target",
++            Self::AcpWorkerRetirementPending => "acp_worker_retirement_pending",
+             Self::ProfileMismatch => "profile_mismatch",
+             Self::PendingTargetGone => "pending_target_gone",
+             Self::StartFailed => "start_failed",
+@@ -343,6 +346,7 @@ impl ApiErrorCode {
+             | Self::TrashIncomplete
+             | Self::LifecycleSuperseded
+             | Self::StaleTarget
++            | Self::AcpWorkerRetirementPending
+             | Self::ProfileMismatch
+             | Self::RuntimeEpochMismatch
+             | Self::PinNamespaceBusy
+@@ -522,6 +526,7 @@ impl ApiErrorCode {
+             b"trash_incomplete" => Self::TrashIncomplete,
+             b"lifecycle_superseded" => Self::LifecycleSuperseded,
+             b"stale_target" => Self::StaleTarget,
++            b"acp_worker_retirement_pending" => Self::AcpWorkerRetirementPending,
+             b"profile_mismatch" => Self::ProfileMismatch,
+             b"pending_target_gone" if resolving_pending_target => Self::PendingTargetGone,
+             b"tls_required" => Self::TlsRequired,
+@@ -1080,6 +1085,7 @@ mod tests {
+             PinSelectionRefused,
+             PinNamespaceBusy,
+             OutcomeUnconfirmed,
++            AcpWorkerRetirementPending,
+             CleanupInventoryUnavailable,
+             CleanupPlanCapacity,
+             RenameNotApplied,
+```
+
+**File**: `docs/api.md` (modified, +26/-0)
+```diff
+@@ -1878,6 +1878,11 @@ End the link between two sessions, from either side. It only narrows reach, so i
+ 
+ Edit a Session's `title`, `group` (empty string to ungroup), or `profile`. Omitted fields are left unchanged. For a tied worktree, `rename_branch: true` also renames the branch to match the title. See [Worktree naming](guides/worktrees.md#naming).
+ 
++If a prompt submission or another operation holds the Session, the Daemon
++allows up to 250 ms to retry admission without holding the Profile namespace
++between attempts. If the Session stays busy, it returns `409` with
++`AoE-Error-Code: lifecycle_locked`; the edit changes nothing.
++
+ When `GET /api/runtime` advertises `cli_rename`, a CLI may send `cli: {"expected_profile":"work","branch":"team/task"}` with the runtime epoch header. `expected_profile` fences the edit to that Profile. Optional `branch` names the exact branch and suppresses a title-derived checkout move. `cli` cannot be combined with `profile`, nor `cli.branch` with `rename_branch`.
+ 
+ A successful response includes the published Session, its runtime cursor headers, and `outcome.warnings`. For a CLI request `outcome.cli` records `old_title` and `title`. It includes `new_branch` if the request renamed the branch and `new_path` only if the request moved the directory. Use the published Session's `project_path` for the recorded path, including when the Daemon recovers a checkout moved outside AoE. Do not retry after an unconfirmed response without inspecting the Session and checkout.
+@@ -1938,6 +1943,27 @@ A prompt that needed no start, because the worker was running when the Daemon ch
+ 
+ If a write commits but canonical publication fails, the stop remains durable and the response reports an unconfirmed outcome. Unproven retirement remains pending rather than reporting success. Daemon detach, idle shutdown and internal provider teardown do not independently create user-stop intent. Reversible stop preserves native transcript history.
+ 
++`POST /api/sessions/{id}/acp/stop-worker` selects the exact Worker. The request
++requires JSON with `timeout_secs`, a nonnegative integer. It sets the grace
++period after SIGTERM before escalation to SIGKILL, not the HTTP timeout. Set
++it to `0` to skip the grace period.
++
++Success returns `200` with one of these JSON receipts:
++
++- `{"outcome":"absent","session_id":"…"}`: the Daemon proved no Worker was present and changed nothing.
++- `{"outcome":"stopped","session_id":"…","pid":1234}`: the Daemon proved the selected Worker retired.
++
++`409 acp_worker_retirement_pending` confirms a durable stop but not retirement,
++even if publishing the new Session state also failed. While the Daemon settles
++that Worker, renaming or deleting its Profile waits on that Profile's retirement
++guard, not the global namespace. Check the original Worker's state before retrying.
++
++If a Profile rename or delete already holds or is waiting for that guard, a
++new exact stop returns `409 lifecycle_locked` before changing anything. When a
++retiring Worker uses a linked Session or group data file, renaming or deleting
++another Profile can also return `409 lifecycle_locked` until retirement is
++proven. These refusals do not block sends to other Profiles.
++
+ ## Held and scheduled structured prompts
+ 
+ `GET /api/sessions/{id}/acp/scheduled-prompts` lists a session's saved text prompts.
+```
+
+**File**: `docs/cli/reference.md` (modified, +1/-1)
+```diff
+@@ -2233,7 +2233,7 @@ Stop an agent worker and settle its owned native processes. Unlike `aoe serve --
+ 
+ ###### **Arguments:**
+ 
+-* `<SESSION>` — Exact Session id. Stops through the Daemon, with no local fallback. Refuses if the Daemon cannot verify and take ownership of the exact worker. The stop continues if the CLI disconnects, but forced Daemon exit can interrupt it. Profile creation, rename, deletion, and default changes wait while the stop settles. A profile request can time out after 15 seconds and still run later on the Daemon. Check its outcome before retrying. Mutually exclusive with `--all`
++* `<SESSION>` — Exact Session id. Stops through the Daemon, with no local fallback. Refuses if the Daemon cannot verify and take ownership of the exact worker. The stop continues if the CLI disconnects, but forced Daemon exit can interrupt it. Renaming or deleting the worker's profile waits while the stop settles. A profile request can time out after 15 seconds and still run later on the Daemon. Check its outcome before retrying. Mutually exclusive with `--all`
+ 
+ ###### **Options:**
+ 
+```
+
+**File**: `src/acp/client/http.rs` (modified, +7/-0)
+```diff
+@@ -137,6 +137,8 @@ pub enum HttpError {
+         "the selected Daemon does not support stopping an exact ACP worker; upgrade and restart it on its host"
+     )]
+     AcpWorkerStopUnsupported,
++    #[error("ACP stop committed; Worker retirement is pending")]
++    AcpWorkerRetirementPending,
+     #[error("structured view session {0} not found on the daemon, or the daemon predates cancelling a named turn; check the id or restart it with `aoe serve --restart`")]
+     NamedCancelNotFound(String),
+     #[error("approval already resolved")]
+@@ -943,6 +945,11 @@ impl HttpClient {
+             }
+             StatusCode::OK => {}
+             status if !status.is_success() => {
++                if crate::daemon::ApiErrorCode::from_headers(status, res.headers(), false)
++                    == Some(crate::daemon::ApiErrorCode::AcpWorkerRetirementPending)
++                {
++                    return Err(HttpError::AcpWorkerRetirementPending);
++                }
+                 let error = status_error(&res, None, false);
+                 return Err(match error {
+                     HttpError::Server { status, body } => {
+```
+
+**File**: `src/acp/runner_lifecycle.rs` (modified, +28/-8)
+```diff
+@@ -1929,7 +1929,7 @@ pub mod test_support {
+         /// Pids that ignore SIGTERM and SIGKILL.
+         immortal: Mutex<HashSet<u32>>,
+         failed_term: Mutex<HashSet<u32>>,
+-        signals: Mutex<Vec<(u32, &'static str)>>,
++        signals: Mutex<Vec<(u32, &'static str, tokio::time::Instant)>>,
+         terminated: tokio::sync::Notify,
+         /// Each scope release, with the session's phase at that moment.
+         releases: Mutex<Vec<(String, Option<WorkerPhase>)>>,
+@@ -1962,7 +1962,22 @@ pub mod test_support {
+         }
+ 
+         pub fn signals(&self) -> Vec<(u32, &'static str)> {
+-            self.signals.lock().unwrap().clone()
++            self.signals
++                .lock()
++                .unwrap()
++                .iter()
++                .map(|&(pid, signal, _)| (pid, signal))
++                .collect()
++        }
++
++        #[cfg(test)]
++        pub(crate) fn signal_times(&self) -> Vec<tokio::time::Instant> {
++            self.signals
++                .lock()
++                .unwrap()
++                .iter()
++                .map(|&(_, _, time)| time)
++                .collect()
+         }
+ 
+         /// Resolves once a group was sent SIGTERM since the last call.
+@@ -1992,12 +2007,11 @@ pub mod test_support {
+             self.releases.lock().unwrap().clone()
+         }
+ 
+-        #[cfg(test)]
+-        pub(crate) fn fail_scope(&self, unit: &str) {
++        pub fn fail_scope(&self, unit: &str) {
+             self.failed_scopes.lock().unwrap().insert(unit.to_owned());
+         }
+-        #[cfg(test)]
+-        pub(crate) fn exit_scope(&self, unit: &str) {
++
++        pub fn exit_scope(&self, unit: &str) {
+             self.failed_scopes.lock().unwrap().remove(unit);
+         }
+         #[cfg(test)]
+@@ -2013,7 +2027,10 @@ pub mod test_support {
+ 
+         fn terminate_group(&self, identity: RunnerIdentity) -> bool {
+             let pid = identity.pid;
+-            self.signals.lock().unwrap().push((pid, "TERM"));
++            self.signals
++                .lock()
++                .unwrap()
++                .push((pid, "TERM", tokio::time::Instant::now()));
+             let sent = !self.failed_term.lock().unwrap().remove(&pid);
+             if sent && !self.immortal.lock().unwrap().contains(&pid) {
+                 self.alive.lock().unwrap().remove(&pid);
+@@ -2024,7 +2041,10 @@ pub mod test_support {
+ 
+         fn kill_group(&self, identity: RunnerIdentity) {
+             let pid = identity.pid;
+-            self.signals.lock().unwrap().push((pid, "KILL"));
++            self.signals
++                .lock()
++                .unwrap()
++                .push((pid, "KILL", tokio::time::Instant::now()));
+             if !self.immortal.lock().unwrap().contains(&pid) {
+                 self.alive.lock().unwrap().remove(&pid);
+             }
+```
+
+**File**: `src/acp/supervisor/teardown.rs` (modified, +54/-9)
+```diff
+@@ -3,6 +3,7 @@
+ use std::sync::Arc;
+ use std::time::{Duration, Instant};
+ 
++use tokio_util::sync::CancellationToken;
+ use tracing::{debug, info, warn};
+ 
+ use super::drain::{container_gone_error, probe_sandbox_container, ContainerState};
+@@ -69,6 +70,7 @@ pub struct RetirementResources {
+     clients: std::sync::Mutex<[Option<Arc<RetiringClient>>; 2]>,
+     drain: std::sync::Mutex<Option<RetiringDrain>>,
+     emit_events: std::sync::atomic::AtomicBool,
++    settlement: std::sync::Mutex<Option<Vec<CancellationToken>>>,
+ }
+ 
+ impl Default for RetirementResources {
+@@ -83,6 +85,7 @@ impl Default for RetirementResources {
+             clients: std::sync::Mutex::new([None, None]),
+             drain: std::sync::Mutex::new(None),
+             emit_events: std::sync::atomic::AtomicBool::new(true),
++            settlement: std::sync::Mutex::new(Some(Vec::new())),
+         }
+     }
+ }
+@@ -160,9 +163,22 @@ impl RetirementResources {
+             })
+     }
+ 
++    fn observe_settlement(&self, proof: &CancellationToken) {
++        if let Some(waiters) = lock_recover(&self.settlement).as_mut() {
++            waiters.push(proof.clone());
++        } else {
++            proof.cancel();
++        }
++    }
++
+     pub(crate) fn clear(&self) {
+         *lock_recover(&self.clients) = [None, None];
+         lock_recover(&self.drain).take();
++        if let Some(waiters) = lock_recover(&self.settlement).take() {
++            for proof in waiters {
++                proof.cancel();
++            }
++        }
+     }
+ }
+ 
+@@ -387,9 +403,19 @@ pub struct RetirementTarget {
+     pub prime: PrimeOwnership,
+     pub(crate) journalled: bool,
+     pub(crate) term_grace: Option<Duration>,
++    pub(crate) exact_settlement: Option<CancellationToken>,
+ }
+ 
+ impl RetirementTarget {
++    /// Observe the exact retirement without starting another teardown.
++    pub async fn wait_for_exact_settlement(&self) {
++        self.exact_settlement
++            .as_ref()
++            .expect("exact retirement target")
++            .cancelled()
++            .await;
++    }
++
+     pub fn is_unowned(&self) -> bool {
+         self.lease.is_none()
+             && self.identity.is_none()
+@@ -627,13 +653,15 @@ impl<S: BroadcastSink> Supervisor<S> {
+                 return Err(SupervisorError::Superseded(session_id.into()));
+             }
+         }
++        let exact_settlement = exact.map(|_| CancellationToken::new());
+         Ok(RetirementTarget {
+             lease,
+             identity,
+             scopes,
+             prime,
+             journalled: false,
+             term_grace: exact.map(|(_, _, grace)| grace),
++            exact_settlement,
+         })
+     }
+ 
+@@ -663,6 +691,9 @@ impl<S: BroadcastSink> Supervisor<S> {
+         deadline: Duration,
+         initiator: Option<String>,
+     ) -> Result<(), SupervisorError> {
++        if let (Some(lease), Some(proof)) = (&target.lease, &target.exact_settlement) {
++            lease.retirement().observe_settlement(proof);
++        }
+         self.cancel_restart_request(session_id).await;
+         self.shutdown_and_wait_with_policy(session_id, deadline, false, Some(target), initiator)
+             .await
+@@ -1097,11 +1128,19 @@ impl<S: BroadcastSink> Supervisor<S> {
+             if let Some(target) = expected {
+                 if term_grace.is_some() {
+                     let current = lifecycle.current_lease(session_id);
+-                    if current.is_some()
+-                        && (current != target.lease
++                    if let Some(current) = current.filter(|current| {
++                        Some(current) != target.lease.as_ref()
+                             || lifecycle.running(session_id).and_then(|(_, runner)| runner)
+-                                != target.identity)
+-                    {
++                                != target.identity
++                    }) {
++                        // A concurrent owner may settle this same runner, not a replacement.
++                        if Some(&current) != target.lease.as_ref()
++                            && current.spawned_runner() == target.identity
++                        {
++                            if let Some(proof) = &target.exact_settlement {
++                                current.retirement().observe_settlement(proof);
++                            }
++                        }
+                         return Err(SupervisorError::TeardownPending(session_id.into()));
+                     }
+                 }
+@@ -1208,6 +1247,9 @@ impl<S: BroadcastSink> Supervisor<S> {
+                     if let Some(lease) = &lease {
+                         lease.record_runner(identity);
+                         if let Some(target) = expected {
++                            if let Some(proof) = &target.exact_settlement {
++                                lease.retirement().observe_settlement(proof);
++                            }
+                             lease.record_prime(target.prime.clone());
+                             for scope in 
+```
+
+**File**: `src/cli/acp.rs` (modified, +6/-1)
+```diff
+@@ -65,7 +65,7 @@ pub enum AcpCommands {
+         /// Exact Session id. Stops through the Daemon, with no local fallback.
+         /// Refuses if the Daemon cannot verify and take ownership of the exact worker.
+         /// The stop continues if the CLI disconnects, but forced Daemon exit can interrupt it.
+-        /// Profile creation, rename, deletion, and default changes wait while the stop settles.
++        /// Renaming or deleting the worker's profile waits while the stop settles.
+         /// A profile request can time out after 15 seconds and still run later on the Daemon.
+         /// Check its outcome before retrying.
+         /// Mutually exclusive with `--all`.
+@@ -926,6 +926,11 @@ async fn stop_one(id: &str, timeout_secs: u64) -> Result<()> {
+     match client.stop_acp_worker(id, timeout_secs).await {
+         Ok(Some(pid)) => println!("Stopped agent worker for {id} (PID {pid})."),
+         Ok(None) => println!("No matching agent workers."),
++        Err(err @ HttpError::AcpWorkerRetirementPending) => {
++            return Err(err).with_context(|| {
++                format!("ACP stop committed for {id}; Worker retirement is pending. Check the worker on the selected Daemon before retrying")
++            });
++        }
+         Err(err @ HttpError::AcpWorkerStopUnsupported | err @ HttpError::ReadOnly | err @ HttpError::Unauthorized) => return Err(err.into()),
+         Err(err @ HttpError::Server { status, .. }) if status.is_client_error() => return Err(err.into()),
+         Err(err) => return Err(err).with_context(|| {
+```
+
+**File**: `src/server/api/acp/worker.rs` (modified, +27/-0)
+```diff
+@@ -1119,6 +1119,24 @@ async fn stop_acp_worker_inner(
+         return worker_stop_refused("Worker identity could not be verified; nothing changed");
+     }
+ 
++    let bound = match state.bind_profile_for_retirement(profile.clone()).await {
++        Ok(bound) => bound,
++        Err(error) => {
++            tracing::warn!(target: "http.api.sessions", session = %id, %error, "worker profile could not be bound");
++            return worker_stop_refused("Worker profile could not be verified; nothing changed");
++        }
++    };
++    drop(_namespace);
++    if state.shutdown.is_cancelled() {
++        return StatusCode::SERVICE_UNAVAILABLE.into_response();
++    }
++    let Some(profile_retention) = bound.retain_for_worker(&state) else {
++        return crate::server::api::api_error_with_code_header(
++            crate::daemon::ApiErrorCode::LifecycleLocked,
++            "The Profile catalogue is busy; nothing changed",
++        );
++    };
++
+     let Some(_submission) = state
+         .session_service
+         .prompt_submission_for_session(&id)
+@@ -1145,6 +1163,8 @@ async fn stop_acp_worker_inner(
+     let selected = StructuredStopTarget::Worker {
+         runner,
+         term_grace: Duration::from_secs(body.timeout_secs),
++        storage: bound.storage,
++        profile_retention,
+     };
+     match stop_structured_with_commit(&state, profile, &id, selected, None).await {
+         Ok(()) => Json(StopAcpWorkerReceipt::Stopped {
+@@ -1905,9 +1925,16 @@ mod tests {
+         let mut replacement = live_stop_runner(&row).await;
+         let record_path = worker_registry::record_path(&row.id).unwrap();
+         let bytes = std::fs::read(&record_path).unwrap();
++        let bound = state
++            .bind_profile_for_retirement(row.source_profile.clone())
++            .await
++            .unwrap();
++        let profile_retention = bound.retain_for_worker(&state).unwrap();
+         let selected = StructuredStopTarget::Worker {
+             runner: RunnerIdentity::from_record(&original),
+             term_grace: std::time::Duration::ZERO,
++            storage: bound.storage,
++            profile_retention,
+         };
+         let refused = stop_structured_with_commit(
+             &state,
+```
+
+---
+
+### Incident Patch 3: `db4068fc` (2026-12-24)
+**Commit Message**: fix(tui): open no dialog for a lost "last used" stamp (#7911)
+
+* fix(tui): open no dialog for a lost "last used" stamp
+
+Leaving a session stamps it as used. When the Daemon stopped before the TUI had
+the confirming snapshot, the row was blocked and "Resolve Unknown Outcome"
+opened, although the user had asked for nothing. The e2e test that ran into it
+now waits until the TUI has settled before it stops the Daemon.
+
+Refs #7864
 
 Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
-* fix(tmux): accept a delivered key when a tmux hook prints
+* docs(tui): say that a lost last-used or read stamp is dropped
 
-An `after-send-keys` hook's output comes back before aoe's
-acknowledgement, so a delivered approval key counted as failed and the
-later keys were not sent. Also stop both test servers when the test
-panics.
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
+
+* docs(tui): say that a lost stamp the daemon saved still counts
+
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
+
+* docs(tui): say that an attachment behind a lost stamp is refused
+
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
+
+* docs(guides): name the lost-stamp exception for Remote Access too
 
 Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
@@ -2745,390 +3045,147 @@ Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
 Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
-**File**: `src/tmux/session.rs` (modified, +101/-34)
+**File**: `docs/api.md` (modified, +3/-1)
 ```diff
-@@ -2003,9 +2003,7 @@ impl Session {
-     /// input path: raw bytes from the browser (printables, CSI sequences,
-     /// control bytes) all ride the same encoding.
-     pub fn send_raw_bytes(&self, bytes: &[u8]) -> Result<()> {
--        let target =
--            self.live_pane_target_with_deadline(&crate::tmux::TmuxCommandDeadline::new())?;
--        InputPane::Resolved(&target).send_raw_bytes(bytes)
-+        InputPane::Observed(&self.observe_live_pane()?).send_raw_bytes(bytes)
-     }
+@@ -1729,7 +1729,9 @@ the mutation or rerunning creation hooks.
+ Cancelling an attachment or input continuation does not revoke daemon authority.
+ A confirmed mutation still settles behind its receipt, but no cancelled input or
+ attachment is delivered. Genuine authority loss or an unknown outcome remains
+-blocked until reconciled.
++blocked until reconciled. For a lost last-used or read stamp the TUI only stops
++waiting and blocks nothing; a stamp the daemon already committed stays. An
++attachment that waited behind the stamp is refused, not sent later.
  
-     /// Paste `text` into the session's first pane through tmux's own paste
-@@ -2017,9 +2015,7 @@ impl Session {
-     ///
-     /// tmux translates LF to CR by default.
-     pub fn paste_text(&self, text: &str) -> Result<()> {
--        let target =
--            self.live_pane_target_with_deadline(&crate::tmux::TmuxCommandDeadline::new())?;
--        InputPane::Resolved(&target).paste(text)
-+        InputPane::Observed(&self.observe_live_pane()?).paste(text)
-     }
+ A failed launch can still commit a lifecycle generation. The finite
+ `aoe-error-code` values `start_failed`, `resume_failed`, `launch_indeterminate`, and
+```
+
+**File**: `docs/guides/tool-sessions.md` (modified, +1/-1)
+```diff
+@@ -73,7 +73,7 @@ acknowledgement and applies its matching runtime snapshot; let it settle before
+ another change to the same session. A pane disappearing does not establish
+ completion.
  
-     pub fn get_pane_pid(&self) -> Option<u32> {
-@@ -2039,7 +2035,7 @@ impl Session {
-     }
+-If a TUI runtime change loses its acknowledgement, its session stays blocked because the outcome is unknown. Check the current daemon state before choosing **Unlock**; resolution does not replay the lost change. **Keep Blocked** leaves the quarantine intact. Reopen the prompt with `Ctrl+K`, then **Resolve unknown runtime change**, even if the session has disappeared from the list. A failed resolution remains blocked until a healthy, current daemon snapshot has been applied.
++If a TUI runtime change loses its acknowledgement, its session stays blocked because the outcome is unknown. A lost last-used or read stamp blocks nothing: the TUI stops waiting for it, and it still counts if the daemon had already saved it. If you had opened a pane meanwhile, open it again. For any other change, check the current daemon state before choosing **Unlock**; resolution does not replay the lost change. **Keep Blocked** leaves the quarantine intact. Reopen the prompt with `Ctrl+K`, then **Resolve unknown runtime change**, even if the session has disappeared from the list. A failed resolution remains blocked until a healthy, current daemon snapshot has been applied.
  
-     /// Send literal text to the session's first window pane, followed by Enter.
--    /// Short single-line text is delivered via `send-keys -l`; multi-line or
-+    /// Short single-line text is delivered via `send-keys`; multi-line or
-     /// long payloads route through `paste-buffer -p` (bracketed paste) so the
-     /// receiving agent ingests the whole block as a paste rather than
-     /// submitting per line.
-@@ -2057,9 +2053,7 @@ impl Session {
-             bail!("Session does not exist: {}", self.name);
+ New tool panes record the full session ID and raw configured tool key. Older unmarked panes require explicit ownership consent before attach, live-send, send or Stop; name alone never proves ownership. The TUI shows the selected tool, row title, full row ID, profile, lifecycle generation, and exact tmux session and pane IDs, with the original pane leader PID when available. The request also carries the configured socket and original server PID and process birth. Confirm only if that exact target belongs to that row and tool. Stop adopts it before stopping only that tool.
+ 
+```
+
+**File**: `docs/guides/web-dashboard.md` (modified, +1/-1)
+```diff
+@@ -79,7 +79,7 @@ TUI restarts preserve the running dashboard's effective passphrase, including wh
+ 
+ The retained launch and credential stay private (`0600`). Restart or rollback consumes them only after readiness; failed replay retains them. Promotion to Web serving does not consume the private-API recovery pair. Stop foreground or service-supervised processes through their owning shell or manager before rollback replaces them.
+ 
+-When the TUI starts, restarts or reconnects to a dashboard, Remote Access stays responsive during process-identity checks and its elapsed clock keeps advancing. The TUI accepts one verified successor connection and binds the launch result's URLs and credentials to that incarnation. Existing form and paste drafts stay in memory; native attach and live-send continuations stop. Pending changes with an unknown outcome stay blocked and never replay automatically. Closing Remote Access preserves these drafts and does not cancel an owned launch. A failed start remains visible; repair the cause and reconnect explicitly. Stop during startup waits for launch settlement, then stops only its verified incarnation without reconnecting or queueing another start. A Client reconnect failure retains any verified receipt. Reopening during an App-owned Stop follows the same operation to completion.
++When the TUI starts, restarts or reconnects to a dashboard, Remote Access stays responsive during process-identity checks and its elapsed clock keeps advancing. The TUI accepts one verified successor connection and binds the launch result's URLs and credentials to that incarnation. Existing form and paste drafts stay in memory; native attach and live-send continuations stop. Pending changes with an unknown outcome stay blocked and never replay automatically; a lost last-used or read stamp blocks nothing. Closing Remote Access preserves these drafts and does not cancel an owned launch. A failed start remains visible; repair the cause and reconnect explicitly. Stop during startup waits for launch settlement, then stops only its verified incarnation without reconnecting or queueing another start. A Client reconnect failure retains any verified receipt. Reopening during an App-owned Stop follows the same operation to completion.
+ 
+ `S` requires verified control identity: the current view's observation or its owned launch receipt. A replaced or unverified target produces a stop error, not a fresh namespace lookup. Without a verified target or an App-owned launch, refusal leaves the existing runtime connection intact.
+ 
+```
+
+**File**: `src/tui/session_feed.rs` (modified, +16/-6)
+```diff
+@@ -622,6 +622,12 @@ impl PendingCommand {
          }
- 
--        let target =
--            self.live_pane_target_with_deadline(&crate::tmux::TmuxCommandDeadline::new())?;
--        Self::send_keys_to(InputPane::Resolved(&target), text, enter_delay_ms, || {})
-+        Self::send_keys_to_observed_pane(&self.observe_live_pane()?, text, enter_delay_ms, || {})
      }
  
-     /// Send text and Enter to the selected physical pane, not a later replacement.
-@@ -2088,6 +2082,14 @@ impl Session {
-         super::utils::observe_input_pane(&self.name, pane, &crate::tmux::TmuxCommandDeadline::new())
-     }
- 
-+    /// The live pane with its session, process and server: another server can reuse a bare
-+    /// pane id for another session, so input must not address one.
-+    fn observe_live_pane(&self) -> Result<crate::session::LegacyToolObservation> {
-+        let deadline = crate::tmux::TmuxCommandDeadline::new();
-+        let pane = self.live_pane_target_with_deadline(&deadline)?;
-+        super::utils::observe_input_pane(&self.name, &pane, &deadline)
++    /// Whether `failure` leaves a change someone asked for in doubt. A lost "last used" or read stamp
++    /// does not: the next snapshot shows the row as it is.
++    fn in_doubt(&self, failure: &CommandFailure) -> bool {
++        matches!(failure, CommandFailure::Unknown(_)) && !self.is_engagement
 +    }
 +
-     pub fn send_keys_to_observed_pane(
-         receipt: &crate::session::LegacyToolObservation,
-         text: &str,
-@@ -2317,26 +2319,25 @@ impl Session {
-             "if-shell", "-t", &target, "-F", &condition, &effect, refused,
-         ]);
-         let output = deadline.run(&mut command)?;
--        if foreground.is_some() {
--            anyhow::ensure!(
--                output.status.success()
--                    && String::from_utf8_lossy(&output.stdout)
--                        .lines()
--                        .any(|line| line.trim() == "aoe-input-accepted"),
--                "The confirmed agent process changed before input could be delivered"
--            );
-+        let stdout = String::from_utf8_lossy(&output.stdout);
-+        // The user's tmux hooks can print to the same output.
-+        let answered = |answer: &str| {
-+            output.status.success() && stdout.lines().any(|line| line.trim() == answer)
-+        };
-+        if answered("aoe-input-accepted") {
-             return Ok(());
+     /// The pane request waiting behind a superseded one, if `failure` is a known refusal: that is
+     /// about the pane left behind, not the next one.
+     fn successor(&mut self, failure: &CommandFailure) -> Option<Box<DeferredNativePreparation>> {
+@@ -650,6 +656,9 @@ impl PendingCommand {
+             // carrying a terminal must queue it too, or the row stays blocked
+             // with nothing to unblock it.
          }
--        if output.status.success() && output.stdout == b"aoe-input-refused\n" {
-+        anyhow::ensure!(
-+            foreground.is_none(),
-+            "The confirmed agent process changed before input could be delivered"
-+        );
-+        if answered("aoe-input-refused") {
-             return Err(InputTargetChanged.into());
-         }
--        anyhow::ensure!(
--            output.status.success() && output.stdout == b"aoe-input-accepted\n",
--            "terminal input was not acknowledged: {}{}",
--            String::from_utf8_lossy(&output.stdout),
-+        bail!(
-+            "terminal input was not acknowledged: {stdout}{}",
-             String::from_utf8_lossy(&output.stderr)
--        );
--        Ok(())
-+        )
-     }
- 
-     /// Send exactly these tokens, with no implicit Enter, to answer an agent's own
-@@ -2346,16 +2347,14 @@ impl Session {
-             bail!("Session does not exist: {}", self.name);
-         }
- 
--        let target =
--            self.live_pane_target_with_deadline(&crate::tmux::TmuxCommandDeadline::new())?;
-+        let receipt = self.observe_live_pane()?;
-+        #[cfg(test)]
-+        crate::tmux::test_helpers::after_input_check(&receipt.identity.pane_id);
-+        let input = InputPane::Observed(&receipt);
-         for token in tokens {
-             match token {
--                crate::agents::KeyToken::Literal(tex
-```
-
-**File**: `web/scripts/check-env-isolation.mjs` (modified, +1/-0)
-```diff
-@@ -94,6 +94,7 @@ const TEST_BINARY_READS = new Set([
-   "AOE_TEST_PANE_QUERY_LOCALE_CHILD",
-   "AOE_TEST_PIPE_SOCKET_CHILD",
-   "AOE_TEST_READY_UNKNOWN_CHILD",
-+  "AOE_TEST_REPLY_AFTER_SERVER_SWAP_CHILD",
-   "AOE_TEST_TMUX_EMPTY_CHILD",
-   "AOE_TEST_TMUX_ABSENCE_CHILD",
-   "AOE_TEST_TMUX_KILL_CHILD",
-```
-
----
-
-### Incident Patch 3: `4576f62d` (2026-12-22)
-**Commit Message**: fix(deps): upgrade git2 to 0.22 (#7807)
-
-Clears RUSTSEC-2026-0706. libgit2 2.0 refreshes stale index entries during
-status and workdir diffs; both scans opt out, so they still never take
-index.lock. Branch names that are not UTF-8 are errors now and stay skipped.
-
-Fixes #7804
-
-Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
-
-**File**: `Cargo.lock` (modified, +4/-5)
-```diff
-@@ -1937,14 +1937,13 @@ dependencies = [
- 
- [[package]]
- name = "git2"
--version = "0.21.0"
-+version = "0.22.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "ddddbf932745a6be37109b6112d3ee09696106f848449069d3a57bba937ab82e"
-+checksum = "c497be5cd0f0d090cea6eb2dfc4a241900a884379509ab78d7cca2a30f5b8150"
- dependencies = [
-  "bitflags 2.13.2",
-  "libc",
-  "libgit2-sys",
-- "log",
-  "openssl-sys",
- ]
- 
-@@ -2749,9 +2748,9 @@ checksum = "65cd87c9a6d60536580b316ad985726104730a5151c99845f2490428ef91240a"
- 
- [[package]]
- name = "libgit2-sys"
--version = "0.18.8+1.9.7"
-+version = "0.19.0+2.0.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "7f7c568b25d7489bc3fb2988ed69ab111d2944d2f5fec3d5c987fe545ea97b50"
-+checksum = "0124c60fca92c1c21f68e342143c8f40e8731af94856c6bfde41ef0ee2de0750"
- dependencies = [
-  "cc",
-  "libc",
-```
-
-**File**: `Cargo.toml` (modified, +1/-1)
-```diff
-@@ -105,7 +105,7 @@ rattles = "0.3"
- regex = "1.10"
- 
- # Git operations
--git2 = "0.21"
-+git2 = "0.22"
- 
- # Diff computation
- similar = "3.1"
-```
-
-**File**: `aoe-core/Cargo.toml` (modified, +1/-1)
-```diff
-@@ -118,7 +118,7 @@ regex-automata = { version = "0.4", default-features = false, features = ["nfa",
- tokio-stream = { version = "0.1", default-features = false, features = ["sync"] }
- 
- # Git operations
--git2 = "0.21"
-+git2 = "0.22"
- 
- # Diff computation
- similar = "3.1"
-```
-
-**File**: `docs/installation.md` (modified, +1/-1)
-```diff
-@@ -70,7 +70,7 @@ cd agent-of-empires && cargo build --release
- 
- Add `--features web` for the dashboard, which requires Node and npm. The default-enabled `vendored` feature selects OpenSSL and SQLite vendoring.
- 
--For system libraries, install `pkg-config` and compatible libgit2, OpenSSL and SQLite development packages. SQLite must provide JSON functions. Then build with vendoring disabled and system libgit2 required:
-+For system libraries, install `pkg-config`, libgit2 2.0.x, and OpenSSL and SQLite development packages. SQLite must provide JSON functions. Then build with vendoring disabled and system libgit2 required:
- 
- ```bash
- LIBGIT2_NO_VENDOR=1 cargo build --release --no-default-features --features default-plugins
-```
-
-**File**: `src/git/cleanup.rs` (modified, +3/-1)
-```diff
-@@ -211,7 +211,9 @@ fn dirty_files(worktree_path: &Path) -> Result<Vec<String>, git2::Error> {
-     let mut opts = git2::StatusOptions::new();
-     opts.include_untracked(true)
-         .recurse_untracked_dirs(true)
--        .include_ignored(false);
-+        .include_ignored(false)
-+        // A check must not take `index.lock` from an agent's git.
-+        .update_index(false);
- 
-     let statuses = repo.statuses(Some(&mut opts))?;
- 
-```
-
-**File**: `src/git/diff.rs` (modified, +53/-3)
-```diff
-@@ -143,6 +143,8 @@ fn scan_changed_files(
-     let mut opts = git2::DiffOptions::new();
-     opts.include_untracked(true);
-     opts.recurse_untracked_dirs(true);
-+    // Clients poll this next to a working agent, whose git needs `index.lock`.
-+    opts.update_index(false);
- 
-     // Base tree to working directory through the index, as `git diff <base>` does.
-     let diff = repo.diff_tree_to_workdir_with_index(Some(&base_tree), Some(&mut opts))?;
-@@ -742,7 +744,7 @@ pub fn list_branches(repo_path: &Path) -> Result<Vec<String>> {
-     // Local branches
-     for branch in repo.branches(Some(git2::BranchType::Local))? {
-         let (branch, _) = branch?;
--        if let Some(name) = branch.name()? {
-+        if let Ok(name) = branch.name() {
-             branches.push(name.to_string());
-         }
-     }
-@@ -781,7 +783,7 @@ pub fn list_branches_with_remotes(repo_path: &Path) -> Result<Vec<BranchEntry>>
- 
-     for branch in repo.branches(Some(git2::BranchType::Local))? {
-         let (branch, _) = branch?;
--        if let Some(name) = branch.name()? {
-+        if let Ok(name) = branch.name() {
-             locals.insert(name.to_string());
-             entries.push(BranchEntry {
-                 name: name.to_string(),
-@@ -792,7 +794,7 @@ pub fn list_branches_with_remotes(repo_path: &Path) -> Result<Vec<BranchEntry>>
- 
-     for branch in repo.branches(Some(git2::BranchType::Remote))? {
-         let (branch, _) = branch?;
--        if let Some(name) = branch.name()? {
-+        if let Ok(name) = branch.name() {
-             // Strip the leading "<remote>/" segment. `HEAD` symbolic
-             // refs ("origin/HEAD") are skipped; they're not a real
-             // branch the user can base off.
-@@ -1101,6 +1103,54 @@ mod tests {
-         );
-     }
- 
-+    #[test]
-+    fn change_scans_leave_a_stale_index_untouched() {
-+        let (dir, repo) = setup_test_repo();
-+        let old = std::time::SystemTime::now() - std::time::Duration::from_secs(100);
-+        let file = fs::File::options()
-+            .write(true)
-+            .open(dir.path().join("test.txt"))
-+            .unwrap();
-+        file.set_modified(old).unwrap();
-+        let index = || fs::read(repo.path().join("index")).unwrap();
-+        let before = index();
-+
-+        assert!(compute_changed_files_against(dir.path(), DiffBase::Head)
-+            .unwrap()
-+            .is_empty());
-+        assert!(!crate::git::cleanup::may_have_uncommitted_changes(
-+            dir.path()
-+        ));
-+        assert!(index() == before);
-+
-+        // The entry was stale: a scan that may write refreshes it.
-+        let mut opts = git2::StatusOptions::new();
-+        repo.statuses(Some(opts.update_index(true))).unwrap();
-+        assert!(index() != before);
-+    }
-+
-+    #[test]
-+    fn branch_listings_skip_a_name_that_is_not_utf8() {
-+        let (dir, repo) = setup_test_repo();
-+        let head = repo.head().unwrap().peel_to_commit().unwrap();
-+        repo.branch("good", &head, false).unwrap();
-+        // Packed, since some filesystems refuse such a file name.
-+        let mut packed = Vec::new();
-+        for prefix in ["refs/heads/", "refs/remotes/origin/"] {
-+            packed.extend_from_slice(format!("{} {prefix}", head.id()).as_bytes());
-+            packed.extend_from_slice(b"bad-\xff\n");
++        if unknown && self.is_engagement {
++            return;
 +        }
-+        fs::write(repo.path().join("packed-refs"), packed).unwrap();
-+        assert!(repo
-+            .branches(None)
-+            .unwrap()
-+            .any(|b| b.unwrap().0.name().is_err()));
-+
-+        assert!(list_branches(dir.path()).unwrap().contains(&"good".into()));
-+        let entries = list_branches_with_remotes(dir.path()).unwrap();
-+        assert!(entries.iter().any(|b| b.name == "good"));
-+    }
-+
-     #[test]
-     fn uncommitted_changes_on_an_unborn_branch_are_the_whole_tree() {
-         let dir = TempDir::new().unwrap();
+         errors.push(SessionCommandError {
+             id: id.into(),
+             message,
+@@ -2420,7 +2429,7 @@ impl SessionFeed {
+                 match pending.result.try_recv() {
+                     Ok(Ok(reply)) => pending.reply = Some(reply),
+                     Ok(Err(error)) => {
+-                        if matches!(&error, CommandFailure::Unknown(_)) {
++                        if pending.in_doubt(&error) {
+                             unknown_ids.push(id.clone());
+                         }
+                         deferred.extend(pending.successor(&error).map(|child| (id.clone(), child)));
+@@ -2429,7 +2438,7 @@ impl SessionFeed {
+                     }
+                     Err(tokio::sync::oneshot::error::TryRecvError::Closed) => {
+                         let failure = pending.interrupted("runtime request interrupted");
+-                        if matches!(&failure, CommandFailure::Unknown(_)) {
++                        if pending.in_doubt(&failure) {
+                             unknown_ids.push(id.clone());
+                         }
+                         pending.fail(id, failure, &mut errors);
+@@ -2440,7 +2449,7 @@ impl SessionFeed {
+             }
+             if pending.grant.load(Ordering::SeqCst) != pending.lease {
+                 let failure = pending.interrupted("runtime permission changed before confirmation");
+-                if matches!(&failure, CommandFailure::Unknown(_)) {
++                if pending.in_doubt(&failure) {
+                     unknown_ids.push(id.clone());
+                 }
+                 pending.fail(id, failure, &mut errors);
+@@ -2455,7 +2464,7 @@ impl SessionFeed {
+                         let Some(CommandReply::CommittedFailure { failure, .. }) = pending.reply.take() else {
+                             unreachable!();
+                         };
+-                        if matches!(&failure, CommandFailure::Unknown(_)) {
++                        if pending.in_doubt(&failure) {
+                             unknown_ids.push(id.clone());
+                         }
+                         deferred.extend(pending.successor(&failure).map(|child| (id.clone(), child)));
+@@ -3714,14 +3723,15 @@ mod tests {
+             }
+             feed.publish_for_test(SessionFeedResult::Snapshot(next.clone()));
+             feed.mark_snapshot_applied(next);
+-            feed.drain_command_errors();
++            let errors = feed.drain_command_errors();
+             assert!(matches!(prepared.result.try_recv(), Ok(Err(_))), "{change}");
+             assert!(
+                 requests.try_recv().is_err(),
+                 "{change}: no native request may be sent"
+             );
+             if matches!(change, "unknown" | "closed" | "epoch") {
+-                assert!(feed.quarantined.contains("session"));
++                assert!(errors.is_empty(), "{change}: nobody asked for the stamp");
++                assert!(!feed.quarantined.contains("session"), "{change}");
+             }
+             feed.namespace_quarantined = false;
+             let restored = native_identity_snapshot(3);
 ```
 
-**File**: `src/git/worktree/branch.rs` (modified, +4/-4)
+**File**: `tests/e2e/read_only_native_admission.rs` (modified, +1/-0)
 ```diff
-@@ -42,7 +42,7 @@ struct Candidate {
- fn collect_default_branch_candidates(repo: &git2::Repository) -> Vec<Candidate> {
-     let remote_names: Vec<String> = repo
-         .remotes()
--        .map(|rs| rs.iter().flatten().flatten().map(String::from).collect())
-+        .map(|rs| rs.iter().flatten().map(String::from).collect())
-         .unwrap_or_default();
+@@ -139,6 +139,7 @@ done
+     assert!(clients(&h).is_empty());
+     assert_eq!(panes(&h), before);
  
-     let mut wanted: Vec<(String, Option<String>, bool)> = Vec::new();
-@@ -103,7 +103,7 @@ impl GitWorktree {
-         let repo = open_repo_at(&self.repo_path).ok()?;
-         let remotes = repo.remotes().ok()?;
-         let mut best: Option<(String, i64)> = None;
--        for remote in remotes.iter().flatten().flatten() {
-+        for remote in remotes.iter().flatten() {
-             let Some(t) = repo
-                 .find_branch(&format!("{remote}/{branch_name}"), git2::BranchType::Remote)
-                 .ok()
-@@ -144,7 +144,7 @@ impl GitWorktree {
-         if repo.is_bare() {
-             names.extend(symbolic_branch("HEAD", "refs/heads/"));
-         }
--        for remote in repo.remotes()?.iter().flatten().flatten() {
-+        for remote in repo.remotes()?.iter().flatten() {
-             names.extend(symbolic_branch(
-                 &format!("refs/remotes/{remote}/HEAD"),
-                 &format!("refs/remotes/{remote}/"),
-@@ -177,7 +177,7 @@ impl GitWorktree {
- 
-         if candidates.is_empty() {
-             if let Some(Ok((branch, _))) = repo.branches(Some(git2::BranchType::Local))?.next() {
--                if let Ok(Some(name)) = branch.name() {
-+                if let Ok(name) = branch.name() {
-                     return Ok(DefaultBranchInfo {
-                         name: name.to_string(),
-                         remote: None,
-```
-
-**File**: `src/git/worktree/create.rs` (modified, +1/-3)
-```diff
-@@ -526,9 +526,7 @@ impl GitWorktree {
-             .is_some_and(|branches| {
-                 branches.filter_map(|b| b.ok()).any(|(b, _)| {
-                     b.name()
--                        .ok()
--                        .flatten()
--                        .is_some_and(|name| name.ends_with(&suffix) || name == branch)
-+                        .is_ok_and(|name| name.ends_with(&suffix) || name == branch)
-                 })
-             });
-         if has_remote {
++    h.wait_for_processed_mutations();
+     h.run_cli_ok(&["serve", "--stop"]);
+     h.wait_for("[ r Reconnect ]");
+     h.assert_screen_not_contains(title);
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #7820** (2026-12-22): chore(plugins): pin featured plugin releases for agent-of-empires.desks (@njbrake)
-- **PR #7817** (2026-12-22): ci(release): build the ARM Linux binary with thin LTO (@njbrake)
-- **PR #7809** (2026-12-22): fix(tmux): keep an approval reply from reaching another session (@njbrake)
-- **PR #7808** (closed): feat(work-sources): add core work-source feed for plugins (@athal7)
-- **PR #7807** (2026-12-22): fix(deps): upgrade git2 to 0.22 (@njbrake)
-- **PR #7793** (2026-12-22): chore(plugins): pin featured plugin releases for agent-of-empires.omp (@njbrake)
+- **PR #7958** (2026-12-24): docs(acp): clarify plan_proposal read scope and precedence (@Seluj78)
+- **PR #7957** (2026-12-24): fix(acp): require a version lease to lock the file at its path (@cwrau)
+- **PR #7954** (2026-12-24): fix(web): move the history window on every "Load earlier" click (@Raj-Vaghela)
+- **PR #7943** (2026-12-24): chore(plugins): pin featured plugin releases for agent-of-empires.desks (@njbrake)
+- **PR #7940** (2026-12-24): fix(web): keep the sign-in box above the phone keyboard (@njbrake)
+- **PR #7937** (closed): chore(plugins): pin Desks 0.19.1 (@njbrake)
 
 ---
 
@@ -3148,58 +3205,43 @@ Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. web): recover suspended sessions without page events
+## X. git): remove a worktree at background priority only from the trash
 
 **RULE**:
-When implementing operations in `web/src/hooks/__tests__/useSessionsPolling.test.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in agent-of-empires/agent-of-empires. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/git/cleanup.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in agent-of-empires/agent-of-empires. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `aaaef1af`: web): recover suspended sessions without page events. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `84909532`: git): remove a worktree at background priority only from the trash. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `web/src/hooks/__tests__/useSessionsPolling.test.tsx`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/git/cleanup.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-
-  it("watchdog retries after a wall-clock jump with no visibilitychange", async () => {
-    vi.mocked(fetchSessions).mockResolvedValue(envelope(["initial"], 1n));
-    renderHook(() => useSessions());
-    await settle();
-    expect(fetchSessions).toHaveBeenCalledTimes(1);
-
-    vi.setSystemTime(Date.now() + 6000);
-    await settle(1000);
-    expect(fetchSessions).toHaveBeenCalledTimes(2);
-  });
-
-  it("watchdog leaves a hidden page's in-flight read alone, and its return redials", async () => {
-    const intervalSpy = vi.spyOn(globalThis, "setInterval");
-    vi.mocked(fetchSessions)
-      .mockResolvedValueOnce(envelope(["initial"], 1n))
-      .mockImplementationOnce(() => new Promise(() => {}))
-      .mockResolvedValue(envelope(["fresh"], 3n));
-    const { result } = renderHook(() => useSessions());
-    await settle();
-    await settle(GAP);
-    expect(fetchSessions).toHaveBeenCalledTimes(2);
-    const watchdog = intervalSpy.mock.calls.find((call) => call[1] === 1000)?.[0] as (() => void) | undefined;
-    expect(watchdog).toBeTypeOf("function");
-
-    // A throttled background tab's ticks arrive a minute apart; neither may drop the read in flight.
-    act(() => {
-      Object.definePr
+    /// Many large checkouts deleted in a row can stall a Mac.
+    pub in_background: bool,
+        in_background,
+        let removed = if in_background {
+            git_wt.remove_worktree_in_background(worktree_path, force)
+        } else {
+            git_wt.remove_worktree(worktree_path, force)
+        };
+        match removed {
+                    in_background: false,
+                in_background: false,
+                in_background: false,
+                in_background: false,
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+        match git_wt.remove_worktree(worktree_path, force) {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `aaaef1af` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `84909532` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

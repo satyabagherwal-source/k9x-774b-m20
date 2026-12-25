@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-25T01:20:45.430Z",
+  "last_updated": "2026-12-25T01:34:28.437Z",
   "total_records": 4755,
   "domains": {
     "A": {
@@ -18086,8 +18086,8 @@
       "title": "Architecture Intelligence: agent-of-empires/agent-of-empires Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-agent-of-empires-agent-of-empires-architecture-intelligence-agent-of-empires-age.md",
       "repository": "agent-of-empires/agent-of-empires",
-      "content_hash": "40ae0214741d4530339887f160a181ea325668d763ad02dec526fd862f4f4b2d",
-      "created_at": "2026-12-22T15:25:55.415Z"
+      "content_hash": "5296d8ce988fc7d26ad2b5754b19553978c620f0014f4e68d0e7b9d055a26b86",
+      "created_at": "2026-12-25T01:34:16.895Z"
     },
     "domain_intelligence-architecture-intelligence-koderover-zadig-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-koderover-zadig-core-invariants",
@@ -18113,8 +18113,8 @@
       "title": "Architecture Intelligence: agent-of-empires-agent-of-empires-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-agent-of-empires-agent-of-empires-learnings-architecture-intelligence-agent-of-e.md",
       "repository": "agent-of-empires-agent-of-empires-learnings",
-      "content_hash": "a40a78aa473534807ec32c6009c6312adbf68c50a18b05655ad4339b93a27552",
-      "created_at": "2026-12-22T15:26:09.449Z"
+      "content_hash": "e707f653f4cdc142bc977ea4d26bc3f6e39b38fac3de858318b5402561371aaf",
+      "created_at": "2026-12-25T01:34:25.492Z"
     },
     "DOM-D-C580DAE3": {
       "record_id": "DOM-D-C580DAE3",
@@ -21069,8 +21069,8 @@
       "title": "Research & Knowledge Intelligence: speridlabs/iris-3b Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-speridlabs-iris-3b-research-knowledge-intelligence-speridlabs-iris-3b-core-in.md",
       "repository": "speridlabs/iris-3b",
-      "content_hash": "96a320002acce92eb789980ad22be73e5f31b06bcf7986f99a18d66a575807ef",
-      "created_at": "2026-12-20T02:44:51.621Z"
+      "content_hash": "4f0ab179d6d0d864a36e7abb379e2149b4d5c209390d01b417bba4d892f77057",
+      "created_at": "2026-12-25T01:34:13.606Z"
     },
     "domain_intelligence-technical-construction-intelligence-apollographql-apollo-kotlin-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-apollographql-apollo-kotlin-core-invariants",
@@ -21138,8 +21138,8 @@
       "title": "Research & Knowledge Intelligence: hf-speridlabs-iris-3b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-speridlabs-iris-3b-learnings-research-knowledge-intelligence-hf-speridlabs-ir.md",
       "repository": "hf-speridlabs-iris-3b-learnings",
-      "content_hash": "664a6963b93c6d6c671a2eed95bb340df2f453db643464507017a0957144ac9c",
-      "created_at": "2026-12-20T02:45:13.674Z"
+      "content_hash": "41585399aa2afc40c443efd78df75b0386108e999e84632b4a04bcd557a22f1d",
+      "created_at": "2026-12-25T01:34:26.591Z"
     },
     "domain_intelligence-technical-construction-intelligence-apollographql-apollo-kotlin-learnings-core-i": {
       "record_id": "domain_intelligence-technical-construction-intelligence-apollographql-apollo-kotlin-learnings-core-i",
@@ -81162,8 +81162,8 @@
       "title": "Technical Construction Intelligence: zseven-w-op-studio-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-op-studio-learnings-technical-construction-intelligence-zseven-w-op-stu.md",
       "repository": "zseven-w-op-studio-learnings",
-      "content_hash": "87b3e4d300f5e55514895b6c94a4bbd5eaa662d93d49ac491ecf0972db5ea4cd",
-      "created_at": "2026-12-24T23:16:53.684Z"
+      "content_hash": "d9b9713be6e70d3962394092f5f8b02a07a3f4479d29027b72424af76142181a",
+      "created_at": "2026-12-25T01:34:28.437Z"
     },
     "DOM-L-5596FB09": {
       "record_id": "DOM-L-5596FB09",

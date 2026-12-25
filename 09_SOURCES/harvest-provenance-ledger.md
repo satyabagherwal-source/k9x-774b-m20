@@ -21752,3 +21752,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-atomicchat-qwen-image-2-1-turbo-uncensored-gguf` | `https://huggingface.co/AtomicChat/Qwen-Image-2.1-Turbo-Uncensored-GGUF` | `hf-atomicc` | Multi-dimensional audit evidence | 2026-12-25T01:20:23.389Z |
 | `learn-github-goharbor-harbor` | `https://github.com/goharbor/harbor` | `d6fb13fa` | Multi-dimensional audit evidence | 2026-12-25T01:20:33.983Z |
 | `learn-github-bee-san-ciphey` | `https://github.com/bee-san/Ciphey` | `9d15615d` | Multi-dimensional audit evidence | 2026-12-25T01:20:36.258Z |
+| `learn-huggingface-speridlabs-iris-3b` | `https://huggingface.co/speridlabs/iris-3b` | `hf-speridl` | Multi-dimensional audit evidence | 2026-12-25T01:34:13.212Z |
+| `learn-github-agent-of-empires-agent-of-empires` | `https://github.com/agent-of-empires/agent-of-empires` | `92550d28` | Multi-dimensional audit evidence | 2026-12-25T01:34:16.113Z |

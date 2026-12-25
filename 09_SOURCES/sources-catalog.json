@@ -1025,8 +1025,8 @@
     "sourceUrl": "https://huggingface.co/speridlabs/iris-3b",
     "sourceVersion": "hf-speridlabs-iris-3b",
     "license": "Open-Source",
-    "contentHash": "c7b8fc19af00bcbf0ae4732b46983411f24e3fdc5f0d399a32ccea7c1f0e1f71",
-    "lastHarvestedAt": "2026-12-20T02:44:51.245Z",
+    "contentHash": "48aabcdede4d341219e1313cc35dcd3638dc2b02922d6dfb43b8c857cf4b94b8",
+    "lastHarvestedAt": "2026-12-25T01:34:13.212Z",
     "learningId": "learn-huggingface-speridlabs-iris-3b"
   },
   "hf-qwen-qwen3-4b": {
@@ -7443,10 +7443,10 @@
     "repository": "agent-of-empires/agent-of-empires",
     "platform": "github",
     "sourceUrl": "https://github.com/agent-of-empires/agent-of-empires",
-    "sourceVersion": "5b146744",
+    "sourceVersion": "92550d28",
     "license": "MIT",
-    "contentHash": "e3a55ed615c170b67767644e08e845c0cf15b42903808b6286eac29cdb12542f",
-    "lastHarvestedAt": "2026-12-22T15:25:54.710Z",
+    "contentHash": "7347d45b3fcdf605debcb71a0ce88593b26f0affa7767e4c48900650edbe8bd1",
+    "lastHarvestedAt": "2026-12-25T01:34:16.113Z",
     "learningId": "learn-github-agent-of-empires-agent-of-empires"
   },
   "nativescript-nativescript": {

@@ -21719,3 +21719,5 @@
 | `CYCLE-20261225-04EU` | `2026-12-25T01:20:23.382Z` | `AtomicChat/Qwen-Image-2.1-Turbo-Uncensored-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-atomicchat-qwen-image-2.1-turbo-uncensored-gguf-learnings.md` | Yes (`344baded...`) |
 | `CYCLE-20261225-0CL4` | `2026-12-25T01:20:33.976Z` | `goharbor/harbor` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15838` | Yes (`1660e936...`) |
 | `CYCLE-20261225-0ECB` | `2026-12-25T01:20:36.251Z` | `bee-san/Ciphey` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15839` | Yes (`1d5a3a76...`) |
+| `CYCLE-20261225-HWPH` | `2026-12-25T01:34:13.205Z` | `speridlabs/iris-3b` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-speridlabs-iris-3b-learnings.md` | Yes (`48aabcde...`) |
+| `CYCLE-20261225-HYY2` | `2026-12-25T01:34:16.106Z` | `agent-of-empires/agent-of-empires` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15840` | Yes (`7347d45b...`) |
