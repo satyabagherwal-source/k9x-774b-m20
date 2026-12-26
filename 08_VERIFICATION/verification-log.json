@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261223-I5H4",
-    "timestamp": "2026-12-23T19:42:49.144Z",
-    "repository": "codewhale-hq/Codewhale",
-    "learningId": "learn-github-codewhale-hq-codewhale",
-    "contentHash": "953ac5fd6e72faf6b8df4f17f717a7d0e8ea2c0c9a6c46fe5a2cc880f01fa666",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261223-IB28",
-    "timestamp": "2026-12-23T19:42:56.384Z",
-    "repository": "zeromicro/go-zero",
-    "learningId": "learn-github-zeromicro-go-zero",
-    "contentHash": "2e5a5bc815b708a3444edfc50e125a421c6764cecbaaf5c5b18cef3faf61df49",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261223-6LJT",
     "timestamp": "2026-12-23T20:01:49.721Z",
     "repository": "nvidia/Nemotron-3-Diarization",
@@ -7492,6 +7462,36 @@
     "contentHash": "986e390abfc4fb02e2f0a7b146546552806411f4a8b0623eaed4d6f4fe2c4dc2",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261226-E9JS",
+    "timestamp": "2026-12-26T04:07:01.336Z",
+    "repository": "prometheus/prometheus",
+    "learningId": "learn-github-prometheus-prometheus",
+    "contentHash": "5181b42d5db14acb1542fee2b1c7de370c9484953d5440433a34f5b06a86fda9",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261226-EBZK",
+    "timestamp": "2026-12-26T04:07:04.496Z",
+    "repository": "StarTrail-org/LEANN",
+    "learningId": "learn-github-startrail-org-leann",
+    "contentHash": "e147e9842961e65e5fb467b3943ccf552ddf87056ed22dda0f4e367d4e285cd2",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

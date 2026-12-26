@@ -4,22 +4,22 @@
 {
   "source_repository": "StarTrail-org/LEANN",
   "source_url": "https://github.com/StarTrail-org/LEANN",
-  "source_version": "2008f9b2",
+  "source_version": "82a5d83b",
   "license": "MIT",
-  "timestamp": "2026-12-24T18:03:06.694Z",
+  "timestamp": "2026-12-26T04:07:04.999Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-startrail-org-leann",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [StarTrail-org/LEANN](https://github.com/StarTrail-org/LEANN) (Revision: `2008f9b2`).  
-> **License**: MIT | **Timestamp**: `2026-12-24T18:03:06.694Z`  
+> **Provenance**: Harvested from [StarTrail-org/LEANN](https://github.com/StarTrail-org/LEANN) (Revision: `82a5d83b`).  
+> **License**: MIT | **Timestamp**: `2026-12-26T04:07:04.999Z`  
 > **Learning ID**: `learn-github-startrail-org-leann`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `StarTrail-org/LEANN` (Commit: `2008f9b2`)
+- **Target Repository**: `StarTrail-org/LEANN` (Commit: `82a5d83b`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/startrail-org-leann-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/StarTrail-org/LEANN](https://github.com/StarTrail-org/LEANN))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-24T18:03:05.272Z  
+> **Harvest Timestamp**: 2026-12-26T04:07:03.583Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: [MLsys2026 Best Paper]: https://arxiv.org/abs/2506.08276. RAG on Everything with LEANN. Enjoy 97% storage savings while running a fast, accurate, and 100% private RAG application on your personal device.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 13881 stars
+- **Stars / Engagement**: 13878 stars
 
 ---
 
@@ -2227,328 +2227,91 @@ class EmbeddingServerManager:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `8e8308e4` (2026-12-23)
-**Commit Message**: fix: add timeouts to web search and Ollama startup requests (#581)
+### Incident Patch 1: `82a5d83b` (2026-12-25)
+**Commit Message**: fix(tests): put the repo root on sys.path for pytest (#605)
 
-Co-authored-by: ZeroTrustZein <[REDACTED_EMAIL]>
+* fix(tests): put the repo root on sys.path for pytest
 
-**File**: `docs/changelog.d/2026-12-22-http-call-timeouts.md` (added, +12/-0)
+tests/test_emlx_reader.py imports apps.email_data.LEANN_email_reader at
+module level, which only resolves when the repository root is on
+sys.path. CI runs the `pytest` console script, which -- unlike
+`python -m pytest` -- does not add the working directory, so collection
+aborted with "ModuleNotFoundError: No module named 'apps'" and the suite
+exited before running a single test. Every ubuntu-22.04 and
+ubuntu-22.04-arm job failed on every branch, turning unrelated pull
+requests red.
+
+macOS and Windows passed only through an editable-install side effect
+that puts the root on sys.path, which is why the break looked
+platform-specific rather than general.
+
+Set pythonpath = ["."], mirroring the extra-paths that
+[tool.ty.environment] already declares for the type checker. Collection
+goes from 519 tests / 48 errors to 523 tests / 47 errors: the four .emlx
+tests, and no new errors. No top-level directory shadows an installed
+dependency's import name.
+
+Co-Authored-By: Claude Opus 5 <[REDACTED_EMAIL]>
+
+* fix(tests): derive the iMessage timestamp expectation instead of hard-codi
+
+**File**: `docs/changelog.d/2026-12-23-pytest-pythonpath.md` (added, +6/-0)
 ```diff
-@@ -0,0 +1,12 @@
-+## 2026-12-22: HTTP calls for web search and Ollama startup time out instead of hanging
+@@ -0,0 +1,6 @@
++## 2026-12-23: Fix pytest collection failing on every CI runner
 +
-+- `WebSearcher.search()` (Serper) and `WebSearcher.get_page_content()` (Jina Reader)
-+  called `requests` with no timeout, so a stalled search or page fetch blocked the
-+  calling process forever. `search()` now passes an 8-second timeout, matching the
-+  remote HTTP calls in `chat.py`; `get_page_content()` passes `(5, 30)` — 5 seconds
-+  to connect and 30 seconds between bytes — so slow-loading pages still finish. Both
-+  report timeouts through their existing error results.
-+- `OllamaChat.__init__()` checked the Ollama server with `requests.get(self.host)` and
-+  no timeout, so starting a chat against an unresponsive host hung forever. The check
-+  now passes a 5-second timeout, matching `check_ollama_models()`, and a timeout raises
-+  `ConnectionError("Timed out connecting to Ollama at ...")` instead of going uncaught.
++- `tests/test_emlx_reader.py` imports `apps.email_data.LEANN_email_reader` at module level, which only resolves when the repository root is on `sys.path`. CI runs the `pytest` console script, which — unlike `python -m pytest` — does not put the working directory there, so collection aborted with `ModuleNotFoundError: No module named 'apps'` and the suite exited before running a single test. Every job on every platform (`ubuntu-22.04`, `ubuntu-22.04-arm`, `macos-15`, `windows-2022`) failed this way on every branch, turning unrelated pull requests red.
++- Set `pythonpath = ["."]` in `[tool.pytest.ini_options]`, mirroring the `extra-paths` that `[tool.ty.environment]` already declares for the type checker. Collection goes from 519 tests / 48 errors to 523 tests / 47 errors — the four `.emlx` tests, and no new errors.
++- With collection repaired, `windows-2022` ran the suite for the first time since the break and surfaced a real failure in `tests/test_apple_readers.py::test_apps_imessage_cocoa_timestamp_uses_utc_epoch`: `assert '2020-07-02 00:00:00' == '2020-07-01 20:00:00'`. The test sets `TZ=America/New_York` only when `time.tzset` exists, but it then compared against a hard-coded `"2020-07-01 20:00:00"`. `time.tzset` is Unix-only, so on Windows the timezone never took effect and the reader rendered the runner's own UTC. It now derives the expected string with `datetime.fromtimestamp(...)` at runtime, as the sibling `test_imessage_cocoa_timestamp_uses_utc_epoch` above it already did. Where `TZ` does apply the assertion is unchanged, and still fails if the reader goes back to a naive `datetime(2001, 1, 1)` epoch.
++- Main's own CI never reported any of this: its runs are cancelled by the concurrency group as commits land, so the break was only ever visible on pull requests.
 ```
 
-**File**: `packages/leann-core/src/leann/chat.py` (modified, +10/-1)
+**File**: `pyproject.toml` (modified, +7/-0)
 ```diff
-@@ -505,7 +505,7 @@ def __init__(self, model: str = "llama3:8b", host: Optional[str] = None):
+@@ -188,6 +188,13 @@ unresolved-import = "ignore"  # Many optional dependencies
  
-             # Check if the Ollama server is responsive
-             if self.host:
--                requests.get(self.host)
-+                requests.get(self.host, timeout=5)
- 
-             # Pre-check model availability with helpful suggestions
-             model_error = validate_model_and_suggest(model, "ollama", self.host)
-@@ -516,6 +516,15 @@ def __init__(self, model: str = "llama3:8b", host: Optional[str] = None):
-             raise ImportError(
-                 "The 'requests' library is required for Ollama. Please install it with 'pip install requests'."
-             )
-+        except requests.exceptions.Timeout:
-+            logger.error(
-+                f"Timed out connecting to Ollama at {self.host}. "
-+                "Please ensure Ollama is running and responsive."
-+            )
-+            raise ConnectionError(
-+                f"Timed out connecting to Ollama at {self.host}. "
-+                "Please ensure Ollama is running and responsive."
-+            )
-         except requests.exceptions.ConnectionError:
-             logger.error(
-                 f"Could not connect to Ollama at {self.host}. Please ensure Ollama is running."
+ [tool.pytest.ini_options]
+ testpaths = ["tests"]
++# Tests import from apps/ (e.g. apps.email_data.LEANN_email_reader), which only
++# resolves when the repo root is on sys.path. The `pytest` console script does
++# not put it there -- only `python -m pytest` does -- so without this, collection
++# of tests/test_emlx_reader.py fails with "No module named 'apps'". It happened
++# to work on macOS and Windows runners through an editable-install side effect
++# and broke on every Linux runner. Mirrors [tool.ty.environment] extra-paths.
++pythonpath = ["."]
+ python_files = ["test_*.py"]
+ python_classes = ["Test*"]
+ python_functions = ["test_*"]
 ```
 
-**File**: `packages/leann-core/src/leann/web_search.py` (modified, +2/-2)
+**File**: `tests/test_apple_readers.py` (modified, +9/-1)
 ```diff
-@@ -26,7 +26,7 @@ def search(self, query: str, top_k: int = 5) -> list[dict[str, Any]]:
-         headers = {"X-API-KEY": self.api_key, "Content-Type": "application/json"}
- 
-         try:
--            response = requests.request("POST", url, headers=headers, data=payload)
-+            response = requests.request("POST", url, headers=headers, data=payload, timeout=8)
-             response.raise_for_status()
-             data = response.json()
- 
-@@ -57,7 +57,7 @@ def get_page_content(self, url: str) -> str:
- 
-         try:
-             logger.info(f"Fetching content from: {url}")
--            response = requests.get(jina_url, headers=headers)
-+            response = requests.get(jina_url, headers=headers, timeout=(5, 30))
-             response.raise_for_status()
-             return response.text
-         except Exception as e:
-```
-
-**File**: `tests/test_http_timeouts.py` (added, +109/-0)
-```diff
-@@ -0,0 +1,109 @@
-+"""HTTP calls in web search and Ollama startup must carry timeouts.
-+
-+Without a timeout, a stalled server leaves ``requests`` waiting forever. These
-+tests run without LEANN's compiled backends and without network access.
-+"""
-+
-+import os
-+import sys
-+from unittest.mock import MagicMock, patch
-+
-+import pytest
-+
-+_LEANN_SRC = os.path.join(os.path.dirname(__file__), "..", "packages", "leann-core", "src")
-+if _LEANN_SRC not in sys.path:
-+    sys.path.insert(0, os.path.abspath(_LEANN_SRC))
-+
-+if "leann" not in sys.modules:
-+    import types
-+
-+    _stub = types.ModuleType("leann")
-+    _stub.__path__ = [os.path.join(os.path.abspath(_LEANN_SRC), "leann")]
-+    sys.modules["leann"] = _stub
-+
-+pytest.importorskip("requests")
-+import requests  # noqa: E402
-+from leann.chat import OllamaChat  # noqa: E402
-+from leann.web_search import WebSearcher  # noqa: E402
-+
-+
-+def _ok_response():
-+    response = MagicMock()
-+    response.raise_for_status.return_value = None
-+    response.json.return_value = {"organic": []}
-+    response.text = "page content"
-+    return response
-+
-+
-+def test_serper_search_sets_timeout():
-+    searcher = WebSearcher(api_key="test-key")
-+
-+    with patch("requests.request", return_value=_ok_response()) as mock_request:
-+        assert searcher.search("query") == []
-+
-+    mock_request.assert_called_once()
-+    assert mock_request.call_args.kwargs["timeout"] == 8
-+
-+
-+def test_serper_search_timeout_returns_error_message():
-+    searcher = WebSearcher(api_key="test-key")
-+
-+    with patch(
-+        "requests.request",
-+        side_effect=requests.exceptions.ReadTimeout("Read timed out"),
-+    ):
-+        results = searcher.search("query")
-+
-+    assert results[0]["title"] == "Error"
-+    assert "Read timed out" in results[0]["snippet"]
-+
-+
-+def test_jina_page_fetch_sets_timeout():
-+    searcher = WebSearcher(api_key="test-key")
-+
-+    with patch("requests.get", return_value=_ok_response()) as mock_get:
-+        assert searcher.get_page_content("https://example.com") == "page content"
-+
-+    mock_get.assert_called_once()
-+    assert mock_get.call_args.kwargs["timeout"] == (5, 30)
-+
-+
-+def test_jina_page_fetch_timeout_returns_error_message():
-+    searcher = WebSearcher(api_key="test-key")
-+
-+    with patch(
-+        "requests.get",
-+        side_effect=requests.exceptions.ReadTimeout("Read timed out"),
-+    ):
-+        result = searcher.get_page_content("https://example.com")
-+
-+    assert result.startswith("Error fetching content:")
-+    assert "Read timed out" in result
-+
-+
-+def test_ollama_host_check_sets_timeout():
-+    host = "http://ollama.invalid"
-+
-+    with (
-+        patch("requests.get", return_value=_ok_response()) as mock_get,
-+        patch("leann.chat.validate_model_and_suggest", return_value=None),
-+    ):
-+        OllamaChat(model="llama3:8b", host=host)
-+
-+    mock_get.assert_called_once_with(host, timeout=5)
-+
-+
-+@pytest.mark.parametrize(
-+    "error",
-+    [
-+        requests.exceptions.ReadTimeout("Read timed out"),
-+        requests.exceptions.ConnectTimeout("Connection timed out"),
-+    ],
-+)
-+def test_ollama_host_check_timeout_raises_connection_error(error):
-+    with (
-+        patch("requests.get", side_effect=error),
-+        patch("leann.chat.validate_model_and_suggest", return_value=None),
-+        pytest.raises(ConnectionError, match="Timed out connecting to Ollama"),
-+    ):
-+        OllamaChat(model="llama3:8b", host="http://ollama.invalid")
-```
-
----
-
-### Incident Patch 2: `2008f9b2` (2026-12-23)
-**Commit Message**: fix(chat): warn when Ollama or Gemini truncates a reply (#582)
-
-Co-authored-by: ZeroTrustZein <[REDACTED_EMAIL]>
-
-**File**: `docs/changelog.d/2026-12-22-chat-truncated-replies.md` (added, +8/-0)
-```diff
-@@ -0,0 +1,8 @@
-+## 2026-12-22: Warn when Ollama or Gemini truncates a reply
-+
-+- `OllamaChat.ask()` ignored the `done_reason` field and `GeminiChat.ask()`
-+  ignored `finish_reason`, so a reply cut off at the token limit was returned
-+  as if it were complete.
-+- Both now print the same "The query is exceeding the maximum allowed number
-+  of tokens" warning as the other chat providers before returning the partial
-+  text.
-```
-
-**File**: `packages/leann-core/src/leann/chat.py` (modified, +6/-0)
-```diff
-@@ -590,6 +590,8 @@ def ask(self, prompt: str, **kwargs) -> str:
-                     json_part = json.loads(part)
-                     full_response += json_part.get("response", "")
-                     if json_part.get("done"):
-+                        if json_part.get("done_reason") == "length":
-+                            print("The query is exceeding the maximum allowed number of tokens")
-                         break
-             return full_response
-         except requests.exceptions.RequestException as e:
-@@ -824,6 +826,10 @@ def ask(self, prompt: str, **kwargs) -> str:
-                 contents=prompt,
-                 config=generation_config,
-             )
-+            candidates = getattr(response, "candidates", None)
-+            finish_reason = getattr(candidates[0], "finish_reason", None) if candidates else None
-+            if finish_reason == "MAX_TOKENS":
-+                print("The query is exceeding the maximum allowed number of tokens")
-             # Handle potential None response text
-             response_text = response.text
-             if response_text is None:
-```
-
-**File**: `tests/test_chat_truncation.py` (added, +79/-0)
-```diff
-@@ -0,0 +1,79 @@
-+"""Ollama and Gemini warn when the provider cuts a reply off at the token limit.
-+
-+The other providers in ``leann.chat`` print "The query is exceeding the maximum
-+allowed number of tokens" before returning the partial text. Ollama's
-+``done_reason`` and Gemini's ``finish_reason`` were ignored, so a truncated
-+reply was returned as if it were complete.
-+"""
-+
-+import json
-+from types import SimpleNamespace
-+from unittest.mock import Mock, patch
-+
-+import pytest
-+from leann.chat import GeminiChat, OllamaChat
-+
-+_WARNING = "The query is exceeding the maximum allowed number of tokens"
-+
-+
-+def _ollama_chat():
-+    chat = object.__new__(OllamaChat)
-+    chat.model = "test-model"
-+    chat.host = "http://ollama.invalid"
-+    return chat
-+
-+
-+def _gemini_chat(response):
-+    chat = object.__new__(GeminiChat)
-+    chat.model = "test-model"
-+    chat.client = Mock()
-+    chat.client.models.generate_content.return_value = response
-+    return chat
-+
-+
-+def test_ollama_truncated_reply_warns_and_returns_text(capsys):
-+    response = SimpleNamespace(
-+        text=json.dumps({"response": " partial answer", "done": True, "done_reason": "length"}),
-+        raise_for_status=Mock(),
-+    )
-+
-+    with patch("requests.post", return_value=response):
-+        assert _ollama_chat().ask("What is the answer?") == " partial answer"
-+
-+    assert _WARNING in capsys.readouterr().out
-+
-+
-+def test_ollama_complete_reply_does_not_warn(capsys):
-+    response = SimpleNamespace(
-+        text=json.dumps({"response": " complete answer", "done": True, "done_reason": "stop"}),
-+        raise_for_status=Mock(),
-+    )
-+
-+    with patch("requests.post", return_value=response):
-+        assert _ollama_chat().ask("What is the answer?") == " complete answer"
-+
-+    assert _WARNING not in capsys.readouterr().out
-+
-+
-+def test_gemini_truncated_reply_warns_and_returns_text(capsys):
-+    types = pytest.importorskip("google.genai.types")
-+    response = SimpleNamespace(
-+        text=" partial answer ",
-+        candidates=[SimpleNamespace(finish_reason=types.FinishReason.MAX_TOKENS)],
-+    )
-+
-+    assert _gemini_chat(response).ask("What is the answer?") == "partial answer"
-+
-+    assert _WARNING in capsys.readouterr().out
-+
-+
-+def test_gemini_complete_reply_does_not_warn(capsys):
-+    types = pytest.importorskip("google.genai.types")
-+    response = SimpleNamespace(
-+        text=" complete answer ",
-+        candidates=[SimpleNamespace(finish_reason=types.FinishReason.STOP)],
-+    )
-+
-+    assert _gemini_chat(response).ask("What is the answer?") == "complete answer"
-+
-+    assert _WARNING not in capsys.readouterr().out
+@@ -81,7 +81,15 @@ def test_apps_imessage_cocoa_timestamp_uses_utc_epoch(monkeypatch):
+         monkeypatch.setenv("TZ", "America/New_York")
+         time.tzset()
+     try:
+-        assert reader._convert_cocoa_timestamp(cocoa_ns) == "2020-07-01 20:00:00"
++        # Derive the expectation instead of hard-coding the America/New_York
++        # rendering: time.tzset() does not exist on Windows, so TZ never takes
++        # effect there and the reader renders in the runner's own UTC. The
++        # hard-coded "2020-07-01 20:00:00" therefore failed on every Windows job
++        # as soon as the suite could be collected at all.
++        expected = datetime.fromtimestamp(
++            datetime(2020, 7, 2, tzinfo=timezone.utc).timestamp()
++        ).strftime("%Y-%m-%d %H:%M:%S")
++        assert reader._convert_cocoa_timestamp(cocoa_ns) == expected
+     finally:
+         if hasattr(time, "tzset"):
+             monkeypatch.undo()
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #605** (2026-12-25): fix(tests): put the repo root on sys.path for pytest (@ASuresh0524)
 - **PR #601** (2026-12-23): fix(cli): index files named on --docs whatever their extension (@arturict)
 - **PR #596** (2026-12-23): fix(core): keep decomposed accents inside FTS5 query terms (@leo-chen-ai)
 - **PR #592** (2026-12-23): fix(chat): keep the question when HFChat truncates a long prompt (@pcbeingused33)
 - **PR #591** (2026-12-23): fix(email): decode non-ASCII Apple Mail messages (@pcbeingused33)
 - **PR #590** (2026-12-23): fix(apps): use a UTC Cocoa epoch and keep NULL-date messages in the iMessage reader (@pcbeingused33)
-- **PR #589** (2026-12-23): fix(api): write the BM25 index in build_index_from_arrays (@tushar-mahalya)
 
 ---
 
@@ -2568,32 +2331,25 @@ Co-authored-by: ZeroTrustZein <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. add timeouts to web search and Ollama startup requests
+## X. tests): put the repo root on sys.path for pytest
 
 **RULE**:
-When implementing operations in `docs/changelog.d/2026-12-22-http-call-timeouts.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in StarTrail-org/LEANN. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/changelog.d/2026-12-23-pytest-pythonpath.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in StarTrail-org/LEANN. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `8e8308e4`: add timeouts to web search and Ollama startup requests. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `82a5d83b`: tests): put the repo root on sys.path for pytest. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/changelog.d/2026-12-22-http-call-timeouts.md`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/changelog.d/2026-12-23-pytest-pythonpath.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-## 2026-12-22: HTTP calls for web search and Ollama startup time out instead of hanging
+## 2026-12-23: Fix pytest collection failing on every CI runner
 
-- `WebSearcher.search()` (Serper) and `WebSearcher.get_page_content()` (Jina Reader)
-  called `requests` with no timeout, so a stalled search or page fetch blocked the
-  calling process forever. `search()` now passes an 8-second timeout, matching the
-  remote HTTP calls in `chat.py`; `get_page_content()` passes `(5, 30)` — 5 seconds
-  to connect and 30 seconds between bytes — so slow-loading pages still finish. Both
-  report timeouts through their existing error results.
-- `OllamaChat.__init__()` checked the Ollama server with `requests.get(self.host)` and
-  no timeout, so starting a chat against an unresponsive host hung forever. The check
-  now passes a 5-second timeout, matching `check_ollama_models()`, and a timeout raises
-  `ConnectionError("Timed out connecting to Ollama at ...")` instead of going uncaught.
+- `tests/test_emlx_reader.py` imports `apps.email_data.LEANN_email_reader` at module level, which only resolves when the repository root is on `sys.path`. CI runs the `pytest` console script, which — unlike `python -m pytest` — does not put the working directory there, so collection aborted with `ModuleNotFoundError: No module named 'apps'` and the suite exited before running a single test. Every job on every platform (`ubuntu-22.04`, `ubuntu-22.04-arm`, `macos-15`, `windows-2022`) failed this way on every branch, turning unrelated pull requests red.
+- Set `pythonpath = ["."]` in `[tool.pytest.ini_options]`, mirroring the `extra-paths` that `[tool.ty.environment]` already declares for the type checker. Collection goes from 519 tests / 48 errors to 523 tests / 47 errors — the four `.emlx` tests, and no new errors.
+- With collection repaired, `windows-2022` ran the suite for the first time since the break and surfaced a real failure in `tests/test_apple_readers.py::test_apps_imessage_cocoa_timestamp_uses_utc_epoch`: `assert '2020-07-02 00:00:00' == '2020-07-01 20:00:00'`. The test sets `TZ=America/New_York` only when `t
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2603,7 +2359,7 @@ Subsystems managing Python data structures, boundary deserialization, API parsin
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `8e8308e4` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `82a5d83b` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

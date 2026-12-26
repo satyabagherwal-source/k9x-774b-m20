@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-26T03:55:16.394Z",
-    "lastVerified": "2026-12-26T03:55:16.394Z",
+    "lastChecked": "2026-12-26T04:07:08.694Z",
+    "lastVerified": "2026-12-26T04:07:08.694Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -198,12 +198,12 @@
     "lastVerified": "2026-12-25T00:23:27.669Z"
   },
   "dathere-qsv": {
-    "name": "dathere/qsv",
+    "name": "qsv",
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-26T02:29:20.276Z",
-    "lastVerified": "2026-12-26T02:29:20.276Z",
+    "lastChecked": "2026-12-26T04:07:02.524Z",
+    "lastVerified": "2026-12-26T04:07:02.524Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -212,7 +212,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "b921759f"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -1123,12 +1124,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "freenet-freenet-core": {
-    "name": "freenet/freenet-core",
+    "name": "freenet-core",
     "officialUrl": "https://github.com/freenet/freenet-core",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-25T20:49:24.914Z",
-    "lastVerified": "2026-12-25T20:49:24.914Z",
+    "lastChecked": "2026-12-26T04:06:57.266Z",
+    "lastVerified": "2026-12-26T04:06:57.266Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-freenet-freenet-core",
@@ -1137,7 +1138,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "46f022e2"
   },
   "tursodatabase-turso": {
     "name": "tursodatabase/turso",
@@ -3564,9 +3566,9 @@
   "mfontanini-presenterm": {
     "name": "presenterm",
     "officialUrl": "https://github.com/mfontanini/presenterm",
-    "lastChecked": "2026-12-24T04:45:35.451Z",
+    "lastChecked": "2026-12-26T04:06:47.228Z",
     "revisionIdentifier": "aa667f91",
-    "lastVerified": "2026-12-24T04:45:35.451Z"
+    "lastVerified": "2026-12-26T04:06:47.228Z"
   },
   "hf-google-t5-t5-small": {
     "name": "google-t5/t5-small",
@@ -6124,14 +6126,14 @@
     "officialUrl": "https://github.com/StarTrail-org/LEANN",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-24T18:03:05.272Z",
-    "lastVerified": "2026-12-24T18:03:05.272Z",
+    "lastChecked": "2026-12-26T04:07:03.583Z",
+    "lastVerified": "2026-12-26T04:07:03.583Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-startrail-org-leann",
-    "contentHash": "6386abf81c92658b4546adb98cf93c3e487a45f0685567ba14f5a6be1a964fdb",
+    "contentHash": "e147e9842961e65e5fb467b3943ccf552ddf87056ed22dda0f4e367d4e285cd2",
     "promotedRulesCount": 0,
-    "recentFixesCount": 2,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -6763,14 +6765,14 @@
     "officialUrl": "https://github.com/prometheus/prometheus",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-24T20:39:33.783Z",
-    "lastVerified": "2026-12-24T20:39:33.783Z",
+    "lastChecked": "2026-12-26T04:06:59.339Z",
+    "lastVerified": "2026-12-26T04:06:59.339Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-prometheus-prometheus",
-    "contentHash": "0aca2af636061737eaaf931a810092f8925070017364226ce5d5e475c759dfd0",
+    "contentHash": "5181b42d5db14acb1542fee2b1c7de370c9484953d5440433a34f5b06a86fda9",
     "promotedRulesCount": 1,
-    "recentFixesCount": 2,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -10201,5 +10203,19 @@
     "lastChecked": "2026-12-26T03:55:06.349Z",
     "revisionIdentifier": "68e76907",
     "lastVerified": "2026-12-26T03:55:06.349Z"
+  },
+  "agamm-pseo-next": {
+    "name": "pseo-next",
+    "officialUrl": "https://github.com/agamm/pseo-next",
+    "lastChecked": "2026-12-26T04:06:49.986Z",
+    "revisionIdentifier": "2f816d2c",
+    "lastVerified": "2026-12-26T04:06:49.986Z"
+  },
+  "aakira-napier": {
+    "name": "Napier",
+    "officialUrl": "https://github.com/AAkira/Napier",
+    "lastChecked": "2026-12-26T04:06:52.189Z",
+    "revisionIdentifier": "50835e2e",
+    "lastVerified": "2026-12-26T04:06:52.189Z"
   }
 }

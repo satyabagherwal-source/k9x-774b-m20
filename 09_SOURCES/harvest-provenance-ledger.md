@@ -21965,3 +21965,5 @@ Every entry in this ledger must capture:
 | `learn-github-joreilly-confetti` | `https://github.com/joreilly/Confetti` | `87600348` | Multi-dimensional audit evidence | 2026-12-26T02:46:09.465Z |
 | `learn-github-envoyproxy-envoy` | `https://github.com/envoyproxy/envoy` | `3354616d` | Multi-dimensional audit evidence | 2026-12-26T03:39:16.701Z |
 | `learn-github-ytsaurus-ytsaurus` | `https://github.com/ytsaurus/ytsaurus` | `08f662e7` | Multi-dimensional audit evidence | 2026-12-26T03:39:24.056Z |
+| `learn-github-prometheus-prometheus` | `https://github.com/prometheus/prometheus` | `e3582518` | Multi-dimensional audit evidence | 2026-12-26T04:07:01.341Z |
+| `learn-github-startrail-org-leann` | `https://github.com/StarTrail-org/LEANN` | `82a5d83b` | Multi-dimensional audit evidence | 2026-12-26T04:07:04.501Z |

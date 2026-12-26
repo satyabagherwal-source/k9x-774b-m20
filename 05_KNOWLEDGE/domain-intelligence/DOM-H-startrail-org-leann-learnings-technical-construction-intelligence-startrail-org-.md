@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-23T02:20:48.635Z",
+  "timestamp": "2026-12-26T04:07:11.441Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-startrail-org-leann-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [startrail-org-leann-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-23T02:20:48.635Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-26T04:07:11.441Z`  
 > **Learning ID**: `LEARN-EVO-startrail-org-leann-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: F (Design Intelligence), J (Search & Distribution Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), C (Market & Business Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 58%
+- **Secondary Corroborating Domains**: F (Design Intelligence), J (Search & Distribution Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), C (Market & Business Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 60%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from startrail-org-leann-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/startrail-org-leann-learnings.md`  
 > **Source**: github ([https://github.com/StarTrail-org/LEANN](https://github.com/StarTrail-org/LEANN))  
-> **Source Version**: `b013ea11`  
+> **Source Version**: `82a5d83b`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-23T02:19:56.543Z  
+> **Timestamp**: 2026-12-26T04:07:03.588Z  
 > **Learning ID**: `learn-github-startrail-org-leann`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/startrail-org-leann-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/StarTrail-org/LEANN](https://github.com/StarTrail-org/LEANN))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-23T02:19:56.535Z  
+> **Harvest Timestamp**: 2026-12-26T04:07:03.583Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -2244,381 +2244,91 @@ class EmbeddingServerManager:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `98f590e0` (2026-12-21)
-**Commit Message**: ci(security): scan pinned uv.lock with OSV-Scanner (#578)
+### Incident Patch 1: `82a5d83b` (2026-12-25)
+**Commit Message**: fix(tests): put the repo root on sys.path for pytest (#605)
 
-**File**: `.github/workflows/osv-scanner.yml` (added, +30/-0)
-```diff
-@@ -0,0 +1,30 @@
-+name: OSV Scanner
-+
-+on:
-+  push:
-+    branches: [ main, master ]
-+    paths:
-+      - uv.lock
-+      - .github/workflows/osv-scanner.yml
-+  pull_request:
-+    paths:
-+      - uv.lock
-+      - .github/workflows/osv-scanner.yml
-+  schedule:
-+    - cron: "0 4 * * 1"
-+  workflow_dispatch:
-+
-+permissions:
-+  contents: read
-+
-+jobs:
-+  scan-uv-lock:
-+    uses: google/osv-scanner-action/.github/workflows/osv-scanner-reusable.yml@v2.8.0
-+    permissions:
-+      actions: read
-+      contents: read
-+      security-events: write
-+    with:
-+      scan-args: "--lockfile=uv.lock"
-+      upload-sarif: false
-+      fail-on-vuln: false
-```
+* fix(tests): put the repo root on sys.path for pytest
 
-**File**: `SECURITY.md` (modified, +12/-0)
-```diff
-@@ -46,6 +46,18 @@ internet), and vulnerabilities in third-party dependencies that are already
- public — please report those upstream, though we do want to know if LEANN
- pins an affected version.
- 
-+## Pinned dependencies (`uv.lock`)
-+
-+`pyproject.toml` declares compatible version ranges for library consumers. The
-+canonical pinned dependency set (with exact versions and hashes) is
-+[`uv.lock`](uv.lock).
-+
-+- Install the exact locked environment: `uv sync --frozen`
-+- Export a pinned requirements file for external scanners or tooling:
-+  `uv export --frozen --no-emit-project -o requirements.lock.txt`
-+- Automated OSV vulnerability scans run against `uv.lock` via
-+  [`.github/workflows/osv-scanner.yml`](.github/workflows/osv-scanner.yml).
-+
- ## Supported versions
- 
- Fixes land on `main` and ship in the next release. If you are on an older
-```
+tests/test_emlx_reader.py imports apps.email_data.LEANN_email_reader at
+module level, which only resolves when the repository root is on
+sys.path. CI runs the `pytest` console script, which -- unlike
+`python -m pytest` -- does not add the working directory, so collection
+aborted with "ModuleNotFoundError: No module named 'apps'" and the suite
+exited before running a single test. Every ubuntu-22.04 and
+ubuntu-22.04-arm job failed on every branch, turning unrelated pull
+requests red.
 
----
+macOS and Windows passed only through an editable-install side effect
+that puts the root on sys.path, which is why the break looked
+platform-specific rather than general.
 
-### Incident Patch 2: `2ef709c4` (2026-12-21)
-**Commit Message**: fix(core): chunk the text without reserving room for metadata (#523)
+Set pythonpath = ["."], mirroring the extra-paths that
+[tool.ty.environment] already declares for the type checker. Collection
+goes from 519 tests / 48 errors to 523 tests / 47 errors: the four .emlx
+tests, and no new errors. No top-level directory shadows an installed
+dependency's import name.
 
-* fix(core): chunk the text without reserving room for metadata
+Co-Authored-By: Claude Opus 5 <[REDACTED_EMAIL]>
 
-`leann build` and `create_text_chunks()` split documents with
-`SentenceSplitter.get_nodes_from_documents`, which subtracts the token
-length of each document's metadata string from the chunk size so that
-text and metadata fit in one embedding. LEANN embeds only the chunk text
-and keeps the metadata beside it, so the file path (twice in `leann
-build`, as `file_path` and `source`) took room that never held text, and
-more of it the deeper the folder: the same 12 files gave 268 chunks
-under a short folder and 397 six folders deeper, and `--doc-chunk-size
-64` failed there with "Metadata length (86) is longer than chunk size
-(64)".
+* fix(tests): derive the iMessage timestamp expectation instead of hard-codi
 
-Split the document text with `split_text` in both places, so every chunk
-can reach the configured size wherever the files are.
-
-* test(core): build the folder-path test from short paragraphs
-
-The test's one long paragraph made the splitter load NLTK's sentence
-tokenizer, whose stopwords file nltk 3.10 refuses to read when it is
-hard-linked (nltk/nltk#4034). uv installs packages by hard link on Linux
-and Windows, so the test sto
-
-**File**: `docs/changelog.d/2026-12-05-chunk-size-independent-of-path.md` (added, +6/-0)
+**File**: `docs/changelog.d/2026-12-23-pytest-pythonpath.md` (added, +6/-0)
 ```diff
 @@ -0,0 +1,6 @@
-+## 2026-12-05: Chunk sizes no longer depend on where the files are
++## 2026-12-23: Fix pytest collection failing on every CI runner
 +
-+- `leann build` and `create_text_chunks()` split documents with LlamaIndex's `get_nodes_from_documents`, which subtracts the token length of each document's metadata from the chunk size so that text and metadata can be embedded together. LEANN embeds only the chunk text and keeps the metadata beside it, so the file path (twice in `leann build`, as `file_path` and `source`) took room that never held text, and more of it the deeper the folder. With `all-MiniLM-L6-v2` (chunks capped at 179 tokens), the same 12 files gave 268 chunks of at most 136 tokens under a short folder and 397 chunks of at most 101 tokens six folders deeper; with `--doc-chunk-size 64`, the deeper build failed with "Metadata length (86) is longer than chunk size (64)".
-+- Both now split the document text alone (`split_text`), so a chunk holds up to the configured size wherever the files are: 180 chunks for those 12 files under any folder. With the defaults and MiniLM a chunk now holds up to 179 tokens of text, where a shallow folder used to leave about 130, so new indexes have fewer, longer chunks. On `leann-core`'s own sources a build gives 1,257 chunks instead of 1,850. On BEIR SciFact (MiniLM, 300 queries, exact search over the stored embeddings) it gives 16,300 chunks instead of 27,633, nDCG@10 0.675 instead of 0.694 and recall@100 0.919 instead of 0.910. `--doc-chunk-size 131 --doc-chunk-overlap 89 --code-chunk-size 179` gives back the earlier chunks for that folder; `--doc-chunk-size 131` alone does not, because the capped code chunk size also halves the overlap.
-+- Longer chunks mean a chunk can now exceed the embedding model's limit, since the splitter counts tiktoken tokens and #434's 70% cap leaves room for most but not all of the difference; the excess is truncated when the chunk is embedded. On `leann-core`'s own sources 2 of the 1,257 chunks exceed MiniLM's 256 tokens (0.01% of the text); on SciFact none does.
-+- Existing indexes are unchanged; rebuild with `--force` to re-chunk.
++- `tests/test_emlx_reader.py` imports `apps.email_data.LEANN_email_reader` at module level, which only resolves when the repository root is on `sys.path`. CI runs the `pytest` console script, which — unlike `python -m pytest` — does not put the working directory there, so collection aborted with `ModuleNotFoundError: No module named 'apps'` and the suite exited before running a single test. Every job on every platform (`ubuntu-22.04`, `ubuntu-22.04-arm`, `macos-15`, `windows-2022`) failed this way on every branch, turning unrelated pull requests red.
++- Set `pythonpath = ["."]` in `[tool.pytest.ini_options]`, mirroring the `extra-paths` that `[tool.ty.environment]` already declares for the type checker. Collection goes from 519 tests / 48 errors to 523 tests / 47 errors — the four `.emlx` tests, and no new errors.
++- With collection repaired, `windows-2022` ran the suite for the first time since the break and surfaced a real failure in `tests/test_apple_readers.py::test_apps_imessage_cocoa_timestamp_uses_utc_epoch`: `assert '2020-07-02 00:00:00' == '2020-07-01 20:00:00'`. The test sets `TZ=America/New_York` only when `time.tzset` exists, but it then compared against a hard-coded `"2020-07-01 20:00:00"`. `time.tzset` is Unix-only, so on Windows the timezone never took effect and the reader rendered the runner's own UTC. It now derives the expected string with `datetime.fromtimestamp(...)` at runtime, as the sibling `test_imessage_cocoa_timestamp_uses_utc_epoch` above it already did. Where `TZ` does apply the assertion is unchanged, and still fails if the reader goes back to a naive `datetime(2001, 1, 1)` epoch.
++- Main's own CI never reported any of this: its runs are cancelled by the concurrency group as commits land, so the break was only ever visible on pull requests.
 ```
 
-**File**: `packages/leann-core/src/leann/chunking_utils.py` (modified, +4/-4)
+**File**: `pyproject.toml` (modified, +7/-0)
 ```diff
-@@ -426,10 +426,10 @@ def create_traditional_chunks(
-         doc_metadata.setdefault("source", "")
+@@ -188,6 +188,13 @@ unresolved-import = "ignore"  # Many optional dependencies
  
-         try:
--            nodes = node_parser.get_nodes_from_documents([doc])
--            if nodes:
--                for node in nodes:
--                    result.append({"text": node.get_content(), "metadata": doc_metadata})
-+            # Only the text is embedded, so it gets the whole chunk size
-+            # (get_nodes_from_documents would reserve room for the metadata).
-+            for text in node_parser.split_text(doc.get_content()):
-+                result.append({"text": text, "metadata": doc_metadata})
-         except Exception as e:
-             logger.error(f"Traditional chunking failed for document: {e}")
-             content = doc.get_content()
+ [tool.pytest.ini_options]
+ testpaths = ["tests"]
++# Tests import from apps/ (e.g. apps.email_data.LEANN_email_reader), which only
++# resolves when the repo root is on sys.path. The `pytest` console script does
++# not put it there -- only `python -m pytest` does -- so without this, collection
++# of tests/test_emlx_reader.py fails with "No module named 'apps'". It happened
++# to work on macOS and Windows runners through an editable-install side effect
++# and broke on every Linux runner. Mirrors [tool.ty.environment] extra-paths.
++pythonpath = ["."]
+ python_files = ["test_*.py"]
+ python_classes = ["Test*"]
+ python_functions = ["test_*"]
 ```
 
-**File**: `packages/leann-core/src/leann/cli.py` (modified, +3/-3)
+**File**: `tests/test_apple_readers.py` (modified, +9/-1)
 ```diff
-@@ -2105,10 +2105,10 @@ def file_filter(
- 
-                 # Use appropriate parser based on file type
-                 parser = self.code_parser if is_code_file else self.node_parser
--                nodes = parser.get_nodes_from_documents([doc])
- 
--                for node in nodes:
--                    text = node.get_content()
-+                # Only the text is embedded, so it gets the whole chunk size
-+                # (get_nodes_from_documents would reserve room for the metadata).
-+                for text in parser.split_text(doc.get_content()):
-                     # For code chunks, trim a partial first line left by overlap
-                     # (a valid line starts with digits followed by '|')
-                     if is_code_file and text:
-```
-
-**File**: `tests/test_chunk_size_cap.py` (modified, +29/-2)
-```diff
-@@ -5,7 +5,8 @@
- import pytest
- from leann import chunking_utils, embedding_compute
- from leann.chunking_utils import cap_chunk_size, create_text_chunks
--from llama_index.core import Document
-+from leann.cli import LeannCLI
-+from llama_index.core import Document, SimpleDirectoryReader
- 
- 
- @pytest.fixture(autouse=True)
-@@ -39,7 +40,7 @@ class RecordingSplitter:
-         def __init__(self, chunk_size, chunk_overlap, **kwargs):
-             used.append((chunk_size, chunk_overlap))
- 
--        def get_nodes_from_documents(self, docs):
-+        def split_text(self, text):
-             return []
- 
-     monkeypatch.setattr(chunking_utils, "SentenceSplitter", RecordingSplitter)
-@@ -50,6 +51,32 @@ def get_nodes_from_documents(self, docs):
-     assert used == [expected]
- 
- 
-+def _chunks_from_leann_build(docs_dir):
-+    return [chunk["text"] for chunk in LeannCLI().load_documents([str(docs_dir)])]
-+
-+
-+def _chunks_from_create_text_chunks(docs_dir):
-+    docs = SimpleDirectoryReader(str(docs_dir)).load_data()
-+    return [chunk["text"] for chunk in create_text_chunks(docs)]
-+
-+
-+@pytest.mark.parametrize("chunk", [_chunks_from_leann_build, _chunks_from_create_text_chunks])
-+def test_chunks_do_not_depend_on_the_folder_path(tmp_path, chunk):
-+    # The file's path is metadata: it is stored beside each chunk but never embedded,
-+    # so it must not take room from the chunk text.
-+    # Short paragraphs keep the splitter off NLTK's sentence tokenizer, whose data nltk 3.10
-+    # refuses to read when the installer hard-links it, as uv does (nltk/nltk#4034). They are
-+    # written with "\n" on every platform, since `leann build` reads the bytes as they are.
-+    text = "\n\n".join(f"Sentence {i} is about vector search." for i in range(300))
-+    short_dir = tmp_path / "a"
-+    deep_dir = tmp_path.joinpath(*["nested_folder"] * 12)
-+    for docs_dir in (short_dir, deep_dir):
-+        docs_dir.mkdir(parents=True)
-+        (docs_dir / "notes.txt").write_text(text, encoding="utf-8", newline="\n")
-+
-+    assert chunk(deep_dir) == chunk(short_dir)
-+
-+
- def test_huggingface_seq_limit_discovery(monkeypatch, tmp_path):
-     config = tmp_path / "sentence_bert_config.json"
-     config.write_text(json.dumps({"max_seq_length": 256}))
-```
-
----
-
-### Incident Patch 3: `f372d6e9` (2026-12-23)
-**Commit Message**: fix(metadata): make float/int equality agree with ordering (#577)
-
-* fix(metadata): make float/int equality agree with ordering
-
-_as_decimal read floats through Decimal(str(value)), which rounds
-1e30 to 10**30, so == matched while > also held. Read floats as
-their exact binary value, keep both-strings non-finite readings
-exact (ordering compares those lexicographically), and let pairs
-ordering routes through float() use that reading for equality.
-
-Branch built on the fork tip (fork sync via API is blocked by the
-workflow-scope limit); the _values_equal/_as_decimal hunks conflict
-with main's #564 versions of the same helpers - keep this branch's
-version of both hunks when resolving.
-
-Signed-off-by: Raphael Malikian <[REDACTED_EMAIL]>
-
-* fix(metadata): resolve conflict with #564 on current main
-
-Bring metadata_filter.py up to date with main after #564 merged:
-keep main's mixed-integer ordering and filter-spec guard, and apply
-this PR's exact-binary float reading, non-finite string exactness,
-and float/Decimal equality fallback on top. The test file now
-carries both #564's and this PR's regression tests (13 total).
-
-Signed-off-by: Raphael Malikian <[REDACTED_EMAIL]>
-
----------
-
-Signed
-
-**File**: `packages/leann-core/src/leann/metadata_filter.py` (modified, +41/-13)
-```diff
-@@ -298,25 +298,49 @@ def _values_equal(self, field_value: Any, expected_value: Any) -> bool:
-         expected_decimal = self._as_decimal(expected_value)
-         if field_decimal is None or expected_decimal is None:
-             return False
-+
-+        if isinstance(field_value, str) and isinstance(expected_value, str):
-+            # Ordering falls back to lexicographic comparison when a
-+            # string's Decimal reading is not finite ("inf" vs
-+            # "Infinity"), so equality stays exact for those readings;
-+            # identical strings already matched above.
-+            return (
-+                field_decimal.is_finite()
-+                and expected_decimal.is_finite()
-+                and field_decimal == expected_decimal
-+            )
-+
-+        if not (field_decimal.is_finite() and expected_decimal.is_finite()):
-+            return field_decimal == expected_decimal
-+
-         if field_decimal == expected_decimal:
-             return True
- 
--        # A float filter against a numeric string: also accept exact binary
--        # float equality (e.g. the decimal expansion of 0.1), which the
--        # Decimal(str(float)) reading above would miss. Finite values only,
--        # so "1e999" does not collapse into infinity.
--        if (isinstance(field_value, float) and isinstance(expected_value, str)) or (
--            isinstance(field_value, str) and isinstance(expected_value, float)
-+        # Pairs the ordering operators route through float() (anything
-+        # involving a float or a Decimal) also accept equality under
-+        # that same reading, e.g. "0.1" against the float 0.1, whose
-+        # exact binary value is not the Decimal 0.1. The conversion
-+        # mirrors _numeric_compare (int/float values pass through, so
-+        # int/float comparison stays exact). Finite values only, so
-+        # "1e999" does not collapse into infinity.
-+        if isinstance(field_value, (float, Decimal)) or isinstance(
-+            expected_value, (float, Decimal)
-         ):
-             try:
--                field_float = float(field_value)
--                expected_float = float(expected_value)
--            except (OverflowError, ValueError):
-+                field_num = (
-+                    field_value if isinstance(field_value, (int, float)) else float(field_value)
-+                )
-+                expected_num = (
-+                    expected_value
-+                    if isinstance(expected_value, (int, float))
-+                    else float(expected_value)
-+                )
-+            except (OverflowError, ValueError, TypeError):
-                 return False
-             return (
--                math.isfinite(field_float)
--                and math.isfinite(expected_float)
--                and field_float == expected_float
-+                math.isfinite(field_num)
-+                and math.isfinite(expected_num)
-+                and field_num == expected_num
-             )
-         return False
- 
-@@ -330,7 +354,11 @@ def _as_decimal(value: Any) -> Optional[Decimal]:
-         if isinstance(value, int):
-             return Decimal(value)
-         if isinstance(value, float):
--            return Decimal(str(value))
-+            # Exact binary value, not Decimal(str(value)): the str
-+            # reading rounds 1e30 to 10**30, which would call
-+            # 1e30 == 10**30 while the ordering operators (exact
-+            # int/float comparison) say 1e30 > 10**30.
-+            return Decimal(value)
-         if isinstance(value, str):
-             try:
-                 return Decimal(value)
-```
-
-**File**: `tests/test_metadata_filter_numeric_strings.py` (modified, +49/-0)
-```diff
-@@ -1,8 +1,57 @@
- """Regression tests for comparisons of metadata stored as strings."""
- 
-+from decimal import Decimal
-+
- from leann.metadata_filter import MetadataFilterEngine
- 
- 
-+def _matches(metadata, spec):
-+    results = [{"id": "doc", "metadata": metadata}]
-+    return bool(MetadataFilterEngine().apply_filters(results, spec))
-+
-+
-+def test_float_equality_agrees_with_ordering_against_ints():
-+    # 1e30 is exactly 1000000000000000019884624838656 as a float, so it
-+    # is greater than 10**30: == must be false while > is true.
-+    assert _matches({"score": 1e30}, {"score": {">": 10**30}})
-+    assert not _matches({"score": 1e30}, {"score": {"==": 10**30}})
-+    assert _matches({"score": 1e30}, {"score": {"!=": 10**30}})
-+
-+    # 1e23 is exactly 99999999999999991611392 as a float, below 10**23.
-+    assert _matches({"score": 1e23}, {"score": {"<": 10**23}})
-+    assert not _matches({"score": 1e23}, {"score": {"==": 10**23}})
-+
-+    # Symmetric: integer metadata against a float filter.
-+    assert _matches({"count": 10**30}, {"count": {"<": 1e30}})
-+    assert not _matches({"count": 10**30}, {"count": {"==": 1e30}})
-+
-+
-+def test_float_equality_against_ints_in_membership():
-+    assert not _matches({"score": 1e30}, {"score": {"in": [10**30]}})
-+    assert _matches({"score": 1e30}, {"score": {"not_in": [10**30]}})
-+    assert _matches({"score": 2.0}, {"score": {"in": [2]}})
-+
-+
-+def test_non_finite_string_readings_keep_exact_equality():
-+    # Ordering compares "inf" and "Infinity" lexicographically, so
-+    # equality must not call them equal.
-+    assert _matches({"label": "Infinity"}, {"label": {"<": "inf"}})
-+    assert not _matches({"label": "Infinity"}, {"label": {"==": "inf"}})
-+    assert _matches({"label": "inf"}, {"label": {"==": "inf"}})
-+
-+
-+def test_decimal_metadata_agrees_with_ordering():
-+    assert _matches({"score": Decimal("0.1")}, {"score": {"==": 0.1}})
-+    assert _matches(
-+        {"timestamp": Decimal("9007199254740993")},
-+        {"timestamp": {"==": 9007199254740992}},
-+    )
-+    assert not _matches(
-+        {"timestamp": Decimal("9007199254740992")},
-+        {"timestamp": {"==": 9007199254740993}},
-+    )
-+
-+
- def test_numeric_strings_compare_by_value():
-     results = [
-         {"id": "ten", "metadata": {"chapter": "10"}},
+@@ -81,7 +81,15 @@ def test_apps_imessage_cocoa_timestamp_uses_utc_epoch(monkeypatch):
+         monkeypatch.setenv("TZ", "America/New_York")
+         time.tzset()
+     try:
+-        assert reader._convert_cocoa_timestamp(cocoa_ns) == "2020-07-01 20:00:00"
++        # Derive the expectation instead of hard-coding the America/New_York
++        # rendering: time.tzset() does not exist on Windows, so TZ never takes
++        # effect there and the reader renders in the runner's own UTC. The
++        # hard-coded "2020-07-01 20:00:00" therefore failed on every Windows job
++        # as soon as the suite could be collected at all.
++        expected = datetime.fromtimestamp(
++            datetime(2020, 7, 2, tzinfo=timezone.utc).timestamp()
++        ).strftime("%Y-%m-%d %H:%M:%S")
++        assert reader._convert_cocoa_timestamp(cocoa_ns) == expected
+     finally:
+         if hasattr(time, "tzset"):
+             monkeypatch.undo()
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #605** (2026-12-25): fix(tests): put the repo root on sys.path for pytest (@ASuresh0524)
 - **PR #601** (2026-12-23): fix(cli): index files named on --docs whatever their extension (@arturict)
 - **PR #596** (2026-12-23): fix(core): keep decomposed accents inside FTS5 query terms (@leo-chen-ai)
 - **PR #592** (2026-12-23): fix(chat): keep the question when HFChat truncates a long prompt (@pcbeingused33)
 - **PR #591** (2026-12-23): fix(email): decode non-ASCII Apple Mail messages (@pcbeingused33)
 - **PR #590** (2026-12-23): fix(apps): use a UTC Cocoa epoch and keep NULL-date messages in the iMessage reader (@pcbeingused33)
-- **PR #589** (2026-12-23): fix(api): write the BM25 index in build_index_from_arrays (@tushar-mahalya)
 
 ---
 
@@ -2638,50 +2348,25 @@ Signed
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ci(security): scan pinned uv.lock with OSV-Scanner
+## X. tests): put the repo root on sys.path for pytest
 
 **RULE**:
-When implementing operations in `.github/workflows/osv-scanner.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in StarTrail-org/LEANN. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/changelog.d/2026-12-23-pytest-pythonpath.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in StarTrail-org/LEANN. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `98f590e0`: ci(security): scan pinned uv.lock with OSV-Scanner. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `82a5d83b`: tests): put the repo root on sys.path for pytest. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/osv-scanner.yml`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/changelog.d/2026-12-23-pytest-pythonpath.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-name: OSV Scanner
+## 2026-12-23: Fix pytest collection failing on every CI runner
 
-on:
-  push:
-    branches: [ main, master ]
-    paths:
-      - uv.lock
-      - .github/workflows/osv-scanner.yml
-  pull_request:
-    paths:
-      - uv.lock
-      - .github/workflows/osv-scanner.yml
-  schedule:
-    - cron: "0 4 * * 1"
-  workflow_dispatch:
-
-permissions:
-  contents: read
-
-jobs:
-  scan-uv-lock:
-    uses: google/osv-scanner-action/.github/workflows/osv-scanner-reusable.yml@v2.8.0
-    permissions:
-      actions: read
-      contents: read
-      security-events: write
-    with:
-      scan-args: "--lockfile=uv.lock"
-      upload-sarif: false
-      fail-on-vuln: false
+- `tests/test_emlx_reader.py` imports `apps.email_data.LEANN_email_reader` at module level, which only resolves when the repository root is on `sys.path`. CI runs the `pytest` console script, which — unlike `python -m pytest` — does not put the working directory there, so collection aborted with `ModuleNotFoundError: No module named 'apps'` and the suite exited before running a single test. Every job on every platform (`ubuntu-22.04`, `ubuntu-22.04-arm`, `macos-15`, `windows-2022`) failed this way on every branch, turning unrelated pull requests red.
+- Set `pythonpath = ["."]` in `[tool.pytest.ini_options]`, mirroring the `extra-paths` that `[tool.ty.environment]` already declares for the type checker. Collection goes from 519 tests / 48 errors to 523 tests / 47 errors — the four `.emlx` tests, and no new errors.
+- With collection repaired, `windows-2022` ran the suite for the first time since the break and surfaced a real failure in `tests/test_apple_readers.py::test_apps_imessage_cocoa_timestamp_uses_utc_epoch`: `assert '2020-07-02 00:00:00' == '2020-07-01 20:00:00'`. The test sets `TZ=America/New_York` only when `t
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2691,7 +2376,7 @@ jobs:
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `98f590e0` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `82a5d83b` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

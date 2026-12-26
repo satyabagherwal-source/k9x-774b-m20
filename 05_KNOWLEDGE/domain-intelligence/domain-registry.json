@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-26T03:55:24.632Z",
+  "last_updated": "2026-12-26T04:07:14.111Z",
   "total_records": 4819,
   "domains": {
     "A": {
@@ -10634,8 +10634,8 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-learnings-architecture-intelligence-zulip-zulip-learnings-core-invar.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "1498b2da22d6d5867c2ccc925cc7c49ea072cb3241a5d74926f4cca33aba41d3",
-      "created_at": "2026-12-26T03:55:24.632Z"
+      "content_hash": "1955acc4e378f193ebc034c92e92c3c2a0b2d434488019a8f4a414a35b369640",
+      "created_at": "2026-12-26T04:07:14.111Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -13565,8 +13565,8 @@
       "title": "Content & Information Intelligence: prometheus/prometheus Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-prometheus-prometheus-content-information-intelligence-prometheus-prometheus-cor.md",
       "repository": "prometheus/prometheus",
-      "content_hash": "e4c22ee068d675d895384b9f9e25a31af763ed9e10aefbdc4ddca2412fda0756",
-      "created_at": "2026-12-24T20:39:37.033Z"
+      "content_hash": "2bfa0719288fab3f5e525e80cb1a2cc88ab64d78aca9c81b80e08a5df7a87372",
+      "created_at": "2026-12-26T04:07:02.215Z"
     },
     "domain_intelligence-content-information-intelligence-lancedb-lancedb-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-lancedb-lancedb-core-invariants",
@@ -26882,8 +26882,8 @@
       "title": "Content & Information Intelligence: prometheus-prometheus-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-prometheus-prometheus-learnings-content-information-intelligence-prometheus-prom.md",
       "repository": "prometheus-prometheus-learnings",
-      "content_hash": "64ba838c88060a4542884bf8e204a438cf3a6b03311d151eb560489ae8e4e0ee",
-      "created_at": "2026-12-24T20:39:43.058Z"
+      "content_hash": "673f167959af5a366d0dc1923f5d9afe7be2de6f3d19a3489417228a1d55d2bb",
+      "created_at": "2026-12-26T04:07:10.041Z"
     },
     "domain_intelligence-technical-construction-intelligence-stakater-reloader-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-stakater-reloader-core-invariants",
@@ -30238,8 +30238,8 @@
       "title": "Technical Construction Intelligence: StarTrail-org/LEANN Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-startrail-org-leann-technical-construction-intelligence-startrail-org-leann-core.md",
       "repository": "StarTrail-org/LEANN",
-      "content_hash": "e099e759a35fbc1df27e6d2d59a1e65525b042c92f0e2bbb337a71e31a490537",
-      "created_at": "2026-12-23T02:19:59.748Z"
+      "content_hash": "dba6fe27070ce9ab2b0d9fdc292dbf18d9c42e1e75eee551ae728a6febcf273c",
+      "created_at": "2026-12-26T04:07:05.384Z"
     },
     "domain_intelligence-technical-construction-intelligence-startrail-org-leann-learnings-core-invariant": {
       "record_id": "domain_intelligence-technical-construction-intelligence-startrail-org-leann-learnings-core-invariant",
@@ -30247,8 +30247,8 @@
       "title": "Technical Construction Intelligence: startrail-org-leann-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-startrail-org-leann-learnings-technical-construction-intelligence-startrail-org-.md",
       "repository": "startrail-org-leann-learnings",
-      "content_hash": "dc9cc6b3a77627602430712cf9415329ddc67c4aae73f820e0063fbb30b96c7b",
-      "created_at": "2026-12-23T02:20:49.362Z"
+      "content_hash": "1a46deac25154dc72cc03458caccacf9937b0e7e89d6f6b61b0554161bb14e41",
+      "created_at": "2026-12-26T04:07:12.026Z"
     },
     "domain_intelligence-technical-construction-intelligence-nitrojs-nitro-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-nitrojs-nitro-core-invariants",

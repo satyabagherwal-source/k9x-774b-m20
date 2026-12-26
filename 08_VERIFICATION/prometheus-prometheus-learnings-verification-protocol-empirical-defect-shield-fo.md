@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-24T20:39:42.350Z",
+  "timestamp": "2026-12-26T04:07:09.408Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-prometheus-prometheus-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [prometheus-prometheus-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-24T20:39:42.350Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-26T04:07:09.408Z`  
 > **Learning ID**: `LEARN-EVO-prometheus-prometheus-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/prometheus-prometheus-learnings.md`  
 > **Source**: github ([https://github.com/prometheus/prometheus](https://github.com/prometheus/prometheus))  
-> **Source Version**: `a9f5f406`  
+> **Source Version**: `e3582518`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-24T20:39:33.788Z  
+> **Timestamp**: 2026-12-26T04:06:59.527Z  
 > **Learning ID**: `learn-github-prometheus-prometheus`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/prometheus-prometheus-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/prometheus/prometheus](https://github.com/prometheus/prometheus))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-24T20:39:33.783Z  
+> **Harvest Timestamp**: 2026-12-26T04:06:59.339Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: The Prometheus monitoring system and time series database.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 68425 stars
+- **Stars / Engagement**: 68444 stars
 
 ---
 
@@ -1826,386 +1826,120 @@ func OpenDir(path string) (*os.File, error) { return os.Open(path) }
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a9f5f406` (2026-12-24)
-**Commit Message**: Merge pull request #21016 from roidelapluie/roidelapluie/histogram-nan-zero-threshold
+### Incident Patch 1: `18f12be4` (2026-12-25)
+**Commit Message**: promql: return NaN from date functions for NaN and infinite samples (#19831)
 
-model/histogram: reject NaN zero thresholds
+* promql: add tests for date functions with NaN and infinite samples
 
-**File**: `model/histogram/float_histogram.go` (modified, +11/-2)
+The date functions (year, month, day_of_month, day_of_year, day_of_week,
+days_in_month, hour, minute) read each float sample as a Unix timestamp.
+No test covers a NaN or infinite sample.
+
+These cases fail on main. For a NaN sample, the functions return a
+number that looks valid, for example year() returns 1970. The number
+also depends on the CPU architecture:
+
+| expression               | arm64 | amd64        |
+|--------------------------|-------|--------------|
+| hour(vector(NaN))        | 0     | 15           |
+| year(vector(NaN))        | 1970  | 292277026596 |
+| day_of_week(vector(NaN)) | 4     | 0            |
+
+The tests expect NaN, which is what other float functions return for a
+NaN input (see sin(NaN) in trig_functions.test).
+
+Signed-off-by: Ludwig J. Marx <[REDACTED_EMAIL]>
+
+* promql: return NaN from date functions for NaN and infinite samples
+
+dateWrapper converts each sample with int64(el.F). The Go specification
+says that the result of this conversion is implementation-dependent if
+the value does not fit into int64. This is 
+
+**File**: `promql/functions.go` (modified, +8/-2)
 ```diff
-@@ -361,7 +361,8 @@ func (h *FloatHistogram) Div(scalar float64) *FloatHistogram {
- // If the schemas differ, the histogram with the higher schema has its
- // resolution reduced first. An error is returned if that histogram has an
- // invalid bucket layout, which can happen with invalid stored data. In that
--// case, neither histogram is modified.
-+// case, neither histogram is modified. The same applies if one of the zero
-+// thresholds is NaN.
- //
- // This method returns a pointer to the receiving histogram for convenience.
- func (h *FloatHistogram) Add(other *FloatHistogram) (res *FloatHistogram, counterResetCollision, nhcbBoundsReconciled bool, err error) {
-@@ -989,6 +990,9 @@ func (h *FloatHistogram) Validate() error {
- 		if h.ZeroCount < 0 {
- 			return fmt.Errorf("zero bucket has observation count of %v: %w", h.ZeroCount, ErrHistogramNegativeBucketCount)
+@@ -3126,13 +3126,19 @@ func dateWrapper(vectorVals []Vector, enh *EvalNodeHelper, f func(time.Time) flo
+ 			// Ignore histogram sample.
+ 			continue
  		}
-+		if math.IsNaN(h.ZeroThreshold) {
-+			return ErrHistogramZeroThresholdNaN
+-		t := time.Unix(int64(math.Floor(el.F)), 0).UTC()
++		// NaN and infinite samples do not denote a point in time. Converting
++		// them with int64() is implementation-specific in Go, so the result
++		// would differ between CPU architectures.
++		v := math.NaN()
++		if !math.IsNaN(el.F) && !math.IsInf(el.F, 0) {
++			v = f(time.Unix(int64(math.Floor(el.F)), 0).UTC())
 +		}
- 		if h.CustomValues != nil {
- 			return ErrHistogramExpSchemaCustomBounds
+ 		if !enh.enableDelayedNameRemoval {
+ 			el.Metric = el.Metric.DropReserved(schema.IsMetadataLabel)
  		}
-@@ -2080,11 +2084,16 @@ func (h *FloatHistogram) newCompensationHistogram() *FloatHistogram {
- }
- 
- // checkSchemaAndBounds checks if two histograms are compatible because they
--// both use a standard exponential schema or because they both are NHCBs.
-+// both use a standard exponential schema or because they both are NHCBs. It
-+// also rejects NaN zero thresholds, which older versions accepted in stored
-+// data: they cannot be reconciled, as NaN is not equal to any threshold.
- func (h *FloatHistogram) checkSchemaAndBounds(other *FloatHistogram) error {
- 	if h.UsesCustomBuckets() != other.UsesCustomBuckets() {
- 		return ErrHistogramsIncompatibleSchema
+ 		enh.Out = append(enh.Out, Sample{
+ 			Metric:   el.Metric,
+-			F:        f(t),
++			F:        v,
+ 			DropName: true,
+ 		})
  	}
-+	if math.IsNaN(h.ZeroThreshold) || math.IsNaN(other.ZeroThreshold) {
-+		return ErrHistogramZeroThresholdNaN
-+	}
- 	return nil
- }
+```
+
+**File**: `promql/promqltest/testdata/functions.test` (modified, +49/-0)
+```diff
+@@ -1962,6 +1962,55 @@ eval instant at 0m year(histogram_sample)
  
-```
-
-**File**: `model/histogram/float_histogram_test.go` (modified, +52/-0)
-```diff
-@@ -14,6 +14,7 @@
- package histogram
+ clear
  
- import (
-+	"fmt"
- 	"math"
- 	"math/rand"
- 	"slices"
-@@ -3266,6 +3267,57 @@ func TestFloatHistogramCopyToSchema(t *testing.T) {
- 	}
- }
- 
-+// TestFloatHistogramNaNZeroThreshold checks that Add, Sub, and KahanAdd return
-+// an error instead of looping forever when a zero threshold is NaN, as can
-+// happen with stored data, and that they leave both histograms unmodified.
-+func TestFloatHistogramNaNZeroThreshold(t *testing.T) {
-+	newHistogram := func(zeroThreshold float64) *FloatHistogram {
-+		return &FloatHistogram{
-+			CounterResetHint: CounterReset,
-+			ZeroThreshold:    zeroThreshold,
-+			ZeroCount:        1,
-+			Count:            3,
-+			Sum:              10,
-+			PositiveSpans:    []Span{{0, 1}},
-+			PositiveBuckets:  []float64{2},
-+		}
-+	}
-+	operations := map[string]func(h, other *FloatHistogram) error{
-+		"Add": func(h, other *FloatHistogram) error {
-+			_, _, _, err := h.Add(other)
-+			return err
-+		},
-+		"Sub": func(h, other *FloatHistogram) error {
-+			_, _, _, err := h.Sub(other)
-+			return err
-+		},
-+		"KahanAdd": func(h, other *FloatHistogram) error {
-+			_, _, _, err := h.KahanAdd(other, nil)
-+			return err
-+		},
-+	}
++# Test NaN and infinite timestamps. They do not denote a point in time,
++# so the result is NaN on every platform.
++load 5m
++    not_a_time{val="NaN"} NaN
++    not_a_time{val="+Inf"} +Inf
++    not_a_time{val="-Inf"} -Inf
 +
-+	for name, operation := range operations {
-+		for _, thresholds := range [][2]float64{
-+			{math.NaN(), 0.001},
-+			{0.001, math.NaN()},
-+			{math.NaN(), math.NaN()},
-+		} {
-+			t.Run(fmt.Sprintf("%s/%v", name, thresholds), func(t *testing.T) {
-+				h, other := newHistogram(thresholds[0]), newHistogram(thresholds[1])
-+				other.CounterResetHint = NotCounterReset
-+				hBefore, otherBefore := h.Copy(), other.Copy()
++eval instant at 0m day_of_month(not_a_time)
++  {val="NaN"} NaN
++  {val="+Inf"} NaN
++  {val="-Inf"} NaN
 +
-+				require.ErrorIs(t, operation(h, other), ErrHistogramZeroThresholdNaN)
++eval instant at 0m day_of_week(not_a_time)
++  {val="NaN"} NaN
++  {val="+Inf"} NaN
++  {val="-Inf"} NaN
 +
-+				// NaN is not equal to itself, so compare the formatted histograms.
-+				require.Equal(t, fmt.Sprintf("%#v", hBefore), fmt.Sprintf("%#v", h))
-+				require.Equal(t, fmt.Sprintf("%#v", otherBefore), fmt.Sprintf("%#v", other))
-+			})
-+		}
-+	}
-+}
++eval instant at 0m day_of_year(not_a_time)
++  {val="NaN"} NaN
++  {val="+Inf"} NaN
++  {val="-Inf"} NaN
 +
- // TestFloatHistogramInvalidBucketLayoutInResolutionReduction checks that Add, Sub,
- // and CopyToSchema return an error instead of panicking when the histogram whose
- // resolution they reduce has an invalid bucket layout, as can happen with
-```
-
-**File**: `model/histogram/generic.go` (modified, +1/-0)
-```diff
-@@ -53,6 +53,7 @@ var (
- 	ErrHistogramCustomBucketsZeroThresh = Error{error: errors.New("custom buckets: must have zero threshold of 0")}
- 	ErrHistogramCustomBucketsNegSpans   = Error{error: errors.New("custom buckets: must not have negative spans")}
- 	ErrHistogramCustomBucketsNegBuckets = Error{error: errors.New("custom buckets: must not have negative buckets")}
-+	ErrHistogramZeroThresholdNaN        = Error{error: errors.New("histogram zero threshold must not be NaN")}
- 	ErrHistogramExpSchemaCustomBounds   = Error{error: errors.New("histogram with exponential schema must not have custom bounds")}
- 	ErrHistogramsInvalidSchema          = Error{error: fmt.Errorf("histogram has an invalid schema, which must be between %d and %d for exponential buckets, or %d for custom buckets", ExponentialSchemaMin, ExponentialSchemaMax, CustomBucketsSchema)}
- 	ErrHistogramsUnknownSchema          = Error{error: fmt.Errorf("histogram has an unknown schema, which must be between %d and %d for exponential buckets, or %d for custom buckets", ExponentialSchemaMinReserved, ExponentialSchemaMaxReserved, CustomBucketsSchema)}
-```
-
-**File**: `model/histogram/histogram.go` (modified, +3/-0)
-```diff
-@@ -453,6 +453,9 @@ func (h *Histogram) Validate() error {
- 		if err != nil {
- 			return fmt.Errorf("negative side: %w", err)
- 		}
-+		if math.IsNaN(h.ZeroThreshold) {
-+			return ErrHistogramZeroThresholdNaN
-+		}
- 		if h.CustomValues != nil {
- 			return ErrHistogramExpSchemaCustomBounds
- 		}
-```
-
-**File**: `model/histogram/histogram_test.go` (modified, +6/-0)
-```diff
-@@ -1778,6 +1778,12 @@ func TestHistogramValidation(t *testing.T) {
- 			},
- 			errMsg: "custom buckets: histogram custom bounds must not be NaN",
- 		},
-+		"reject exponential histogram with NaN zero threshold": {
-+			h: &Histogram{
-+				ZeroThreshold: math.NaN(),
-+			},
-+			errMsg: "histogram zero threshold must not be NaN",
-+		},
- 		"schema too high": {
- 			h: &Histogram{
- 				Schema: 10,
-```
-
-**File**: `promql/engine_test.go` (modified, +45/-0)
-```diff
-@@ -6553,6 +6553,51 @@ func TestInvalidHistogramBucketLayoutFailsQuery(t *testing.T) {
- 	}
- }
- 
-+// TestNaNZeroThresholdFailsQuery checks that a query over stored histograms with
-+// a NaN zero threshold fails with an error, rather than never returning. The
-+// histograms are served by a mock querier, because the TSDB rejects them when
-+// they are appended.
-+func TestNaNZeroThresholdFailsQuery(t *testing.T) {
-+	h := &histogram.FloatHistogram{
-+		ZeroThreshold:   math.NaN(),
-+		ZeroCount:       1,
-+		Count:           3,
-+		Sum:             10,
-+		PositiveSpans:   []histogram.Span{{Offset: 0, Length: 1}},
-+		PositiveBuckets: []float64{2},
-+	}
-+	querier := storage.MockQuerier{
-+		SelectMockFunction: func(bool, *storage.SelectHints, ...*labels.Matcher) storage.SeriesSet {
-+			return &singleSeriesSet{series: storage.NewListSeries(
-+				labels.FromStrings("__name__", "h"),
-+				[]chunks.Sample{fhSample{t: 0, fh: h}, fhSample{t: 30000, fh: h}, fhSample{t: 60000, fh: h}},
-+			)}
-+		},
-+	}
-+	queryable := storage.MockQueryable{MockQuerier: &querier}
-+	engine := promqltest.NewTestEngine(t, false, 0, promqltest.DefaultMaxSamplesPerQuery)
++eval instant at 0m days_in_month(not_a_time)
++  {val="NaN"} NaN
++  {val="+Inf"} NaN
++  {val="-Inf"} NaN
 +
-+	for _, expr := range []string{
-+		"h + h",
-+		"h - h",
-+		"rate(h[2m])",
-+		"idelta(h[2m])",
-+		"sum_over_time(h[2m])",
-+		"avg_over_time(h[2m])",
-+		`sum(h or label_replace(h, "a", "b", "", ""))`,
-+		`avg(h or label_replace(h, "a", "b", "", ""))`,
-+	} {
-+		t.Run(expr, func(t *testing.T) {
-+			q, err := engine.NewInstantQuery(context.Background(), &queryable, nil, expr, timestamp.Time(60000))
-+			require.NoError(t, err)
-+			defer q.Close()
++eval instant at 0m hour(not_a_time)
++  {val="NaN"} NaN
++  {val="+Inf"} NaN
++  {val="-Inf"} NaN
 +
-+			res := q.Exec(context.Background())
-+			require.ErrorIs(t, res.Err, histogram.ErrHistogramZeroThresholdNaN)
-+		})
-+	}
-+}
++eval instant at 0m minute(not_a_time)
++  {val="NaN"} NaN
++  {val="+Inf"} NaN
++  {val="-Inf"} NaN
 +
- // fhSample is a float histogram sample for storage.NewListSeries.
- type fhSample struct {
- 	t  int64
-```
-
----
-
-### Incident Patch 2: `848601ec` (2026-12-24)
-**Commit Message**: ui(mantine-ui): guard Backspace removal in StateMultiSelect and add unit tests (#20811)
-
-Signed-off-by: Sautrik <[REDACTED_EMAIL]>
-
-**File**: `web/ui/mantine-ui/src/components/StateMultiSelect.test.tsx` (added, +167/-0)
-```diff
-@@ -0,0 +1,167 @@
-+// Copyright The Prometheus Authors
++eval instant at 0m month(not_a_time)
++  {val="NaN"} NaN
++  {val="+Inf"} NaN
++  {val="-Inf"} NaN
 +
-+import { MantineProvider } from "@mantine/core";
-+import { fireEvent, render, screen } from "@testing-library/react";
-+import { beforeEach, describe, expect, it, vi } from "vitest";
-+import { StateMultiSelect, StatePill } from "./StateMultiSelect";
++eval instant at 0m year(not_a_time)
++  {val="NaN"} NaN
++  {val="+Inf"} NaN
++  {val="-Inf"} NaN
 +
-+const renderWithMantine = (ui: React.ReactElement) =>
-+  render(<MantineProvider>{ui}</MantineProvider>);
++clear
 +
-+beforeEach(() => {
-+  Object.defineProperty(window, "matchMedia", {
-+    writable: true,
-+    value: vi.fn().mockImplementation((query: string) => ({
-+      matches: false,
-+      media: query,
-+      onchange: null,
-+      addListener: vi.fn(),
-+      removeListener: vi.fn(),
-+      addEventListener: vi.fn(),
-+      removeEventListener: vi.fn(),
-+      dispatchEvent: vi.fn(),
-+    })),
-+  });
-+  Element.prototype.scrollIntoView = vi.fn();
-+});
-+
-+describe("StatePill", () => {
-+  it("renders uppercase text and shows a remove button only when onRemove is provided", () => {
-+    const onRemove = vi.fn();
-+    const { rerender } = renderWithMantine(<StatePill value="up" />);
-+
-+    const pillText = screen.getByText("up");
-+    expect(
-+      pillText.closest('[style*="text-transform: uppercase"]'),
-+    ).toBeTruthy();
-+    expect(
-+      screen.queryByRole("button", { hidden: true }),
-+    ).not.toBeInTheDocument();
-+
-+    rerender(
-+      <MantineProvider>
-+        <StatePill value="up" onRemove={onRemove} />
-+      </MantineProvider>,
-+    );
-+
-+    const removeButton = screen.getByRole("button", { hidden: true });
-+    fireEvent.click(removeButton);
-+    expect(onRemove).toHaveBeenCalledTimes(1);
-+  });
-+});
-+
-+describe("StateMultiSelect", () => {
-+  const baseProps = {
-+    options: ["up", "down", "unknown"],
-+    optionClass: (opt: string) => `state-${opt}`,
-+    placeholder: "Select states",
-+  };
-+
-+  it("shows placeholder when empty and formatted pills with counts when selected", () => {
-+    const { rerender } = renderWithMantine(
-+      <StateMultiSelect {...baseProps} values={[]} onChange={vi.fn()} />,
-+    );
-+
-+    expect(screen.getByPlaceholderText("Select states")).toBeInTheDocument();
-+
-+    rerender(
-+      <MantineProvider>
-+        <StateMultiSelect
-+          {...baseProps}
-+          values={["up", "down"]}
-+          optionCount={(opt) => (opt === "up" ? 4 : 1)}
-+          onChange={vi.fn()}
-+        />
-+      </MantineProvider>,
-+    );
-+
-+    expect(
-+      screen.queryByPlaceholderText("Select states"),
-+    ).not.toBeInTheDocument();
-+    expect(screen.getAllByText("up (4)").length).toBeGreaterThanOrEqual(1);
-+    expect(screen.getAllByText("down (1)").length).toBeGreaterThanOrEqual(1);
-+  });
-+
-+  it("toggles options on click, removes individual pills, and clears all selections", () => {
-+    const onChange = vi.fn();
-+    const { container } = renderWithMantine(
-+      <StateMultiSelect {...baseProps} values={["up"]} onChange={onChange} />,
-+    );
-+
-+    // Open dropdown by clicking the pills input
-+    fireEvent.click(screen.getAllByText("up")[0]);
-+
-+    // Checkmark renders only on the active option
-+    const activeOption = screen.getByRole("option", { name: "up" });
-+    const inactiveOption = screen.getByRole("option", { name: "down" });
-+    expect(activeOption).toHaveAttribute("data-combobox-active", "true");
-+    expect(activeOption.querySelector("svg")).toBeInTheDocument();
-+    expect(inactiveOption).not.toHaveAttribute("data-combobox-active", "true");
-+    expect(inactiveOption.querySelector("svg")).not.toBeInTheDocument();
-+
-+    // Select an unselected option -> adds to values
-+    fireEvent.click(inactiveOption);
-+    expect(onChange).toHaveBeenLastCalledWith(["up", "down"]);
-+
-+    // Click an already-selected option -> removes from values
-+    fireEvent.click(activeOption);
-+    expect(onChange).toHaveBeenLastCalledWith([]);
-+
-+    // Remove button inside selected pill removes just that item
-+    const pillRemoveButtons = container.querySelectorAll(
-+      ".mantine-Pill-remove",
-+    );
-+    expect(pillRemoveButtons).toHaveLength(1);
-+    fireEvent.click(pillRemoveButtons[0]);
-+    expect(onChange).toHaveBeenLastCalledWith([]);
-+
-+    // Clear button resets all selections
-+    const clearButton = container.querySelector(
-+      ".mantine-ComboboxClearButton-root, .mantine-InputClearButton-root",
-+    );
-+    expect(clearButton).toBeTruthy();
-+    fireEvent.click(clearButton!);
-+    expect(onChange).toHaveBeenLastCalledWith([]);
-+  });
-+
-+  it("removes the last selected value on Backspace and does nothing when values is empty", () => {
-+    const onChange = vi.fn();
-+    const { container, rerender } = renderWithMantine(
-+      <StateMultiSelect
-+        {...baseProps}
-+        values={["up", "down"]}
-+        onChange={onChange}
-+      />,
-+    );
-+
-+    const inputs = container.querySelectorAll("input");
-+    const targetInput = inputs[inputs.length - 1];
-+    const populatedBackspace = new KeyboardEvent("keydown", {
-+      key: "Backspace",
-+      bu
-```
-
-**File**: `web/ui/mantine-ui/src/components/StateMultiSelect.tsx` (modified, +1/-1)
-```diff
-@@ -102,7 +102,7 @@ export const StateMultiSelect: FC<StateMultiSelectProps> = ({
-                 type="hidden"
-                 onBlur={() => combobox.closeDropdown()}
-                 onKeyDown={(event) => {
--                  if (event.key === "Backspace") {
-+                  if (event.key === "Backspace" && values.length > 0) {
-                     event.preventDefault();
-                     handleValueRemove(values[values.length - 1]);
-                   }
+ # Test duplicate labelset in promql output.
+ load 5m
+   testmetric1{src="a",dst="b"} 0
 ```
 
 #### Recent Merged Pull Requests:
@@ -2234,42 +1968,39 @@ Signed-off-by: Sautrik <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in float_histogram.go
+## X. promql: return NaN from date functions for NaN and infinite samples
 
 **RULE**:
-When implementing operations in `model/histogram/float_histogram.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in prometheus/prometheus. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `promql/functions.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in prometheus/prometheus. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a9f5f406`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `18f12be4`: promql: return NaN from date functions for NaN and infinite samples. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `model/histogram/float_histogram.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `promql/functions.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-// case, neither histogram is modified. The same applies if one of the zero
-// thresholds is NaN.
-		if math.IsNaN(h.ZeroThreshold) {
-			return ErrHistogramZeroThresholdNaN
+		// NaN and infinite samples do not denote a point in time. Converting
+		// them with int64() is implementation-specific in Go, so the result
+		// would differ between CPU architectures.
+		v := math.NaN()
+		if !math.IsNaN(el.F) && !math.IsInf(el.F, 0) {
+			v = f(time.Unix(int64(math.Floor(el.F)), 0).UTC())
 		}
-// both use a standard exponential schema or because they both are NHCBs. It
-// also rejects NaN zero thresholds, which older versions accepted in stored
-// data: they cannot be reconciled, as NaN is not equal to any threshold.
-	if math.IsNaN(h.ZeroThreshold) || math.IsNaN(other.ZeroThreshold) {
-		return ErrHistogramZeroThresholdNaN
-	}
+			F:        v,
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// case, neither histogram is modified.
-// both use a standard exponential schema or because they both are NHCBs.
+		t := time.Unix(int64(math.Floor(el.F)), 0).UTC()
+			F:        f(t),
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a9f5f406` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `18f12be4` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

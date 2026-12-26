@@ -5673,10 +5673,10 @@
     "repository": "StarTrail-org/LEANN",
     "platform": "github",
     "sourceUrl": "https://github.com/StarTrail-org/LEANN",
-    "sourceVersion": "2008f9b2",
+    "sourceVersion": "82a5d83b",
     "license": "MIT",
-    "contentHash": "6386abf81c92658b4546adb98cf93c3e487a45f0685567ba14f5a6be1a964fdb",
-    "lastHarvestedAt": "2026-12-24T18:03:06.208Z",
+    "contentHash": "e147e9842961e65e5fb467b3943ccf552ddf87056ed22dda0f4e367d4e285cd2",
+    "lastHarvestedAt": "2026-12-26T04:07:04.501Z",
     "learningId": "learn-github-startrail-org-leann"
   },
   "adonisjs-core": {
@@ -6413,10 +6413,10 @@
     "repository": "prometheus/prometheus",
     "platform": "github",
     "sourceUrl": "https://github.com/prometheus/prometheus",
-    "sourceVersion": "a9f5f406",
+    "sourceVersion": "e3582518",
     "license": "Apache-2.0",
-    "contentHash": "0aca2af636061737eaaf931a810092f8925070017364226ce5d5e475c759dfd0",
-    "lastHarvestedAt": "2026-12-24T20:39:35.983Z",
+    "contentHash": "5181b42d5db14acb1542fee2b1c7de370c9484953d5440433a34f5b06a86fda9",
+    "lastHarvestedAt": "2026-12-26T04:07:01.341Z",
     "learningId": "learn-github-prometheus-prometheus"
   },
   "meilisearch-meilisearch": {

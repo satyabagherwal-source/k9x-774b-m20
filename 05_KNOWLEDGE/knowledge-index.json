@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-26T03:55:25.067Z",
+  "last_updated": "2026-12-26T04:07:14.485Z",
   "total_verified_learnings": 9418,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 41147,
+  "total_items": 41152,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112203,9 +112203,9 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "1498b2da22d6d5867c2ccc925cc7c49ea072cb3241a5d74926f4cca33aba41d3",
+      "content_hash": "1955acc4e378f193ebc034c92e92c3c2a0b2d434488019a8f4a414a35b369640",
       "domain_letter": "G",
-      "persisted_at": "2026-12-26T03:55:24.632Z"
+      "persisted_at": "2026-12-26T04:07:14.111Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings",
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "4b46b580360e6f8c71dc24d917d6f38c1207d32e466ac43990d026d2e9c37885",
+      "content_hash": "95d252fff7a79d0272745497d2ce8a566d1503d27b76ae8a86370dc0d0271e18",
       "domain_letter": "K",
-      "persisted_at": "2026-12-26T03:55:25.067Z"
+      "persisted_at": "2026-12-26T04:07:14.485Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -219820,8 +219820,8 @@
       "slug": "prometheus-prometheus",
       "platform": "github",
       "source_url": "https://github.com/prometheus/prometheus",
-      "source_version": "a9f5f406",
-      "content_hash": "0aca2af636061737eaaf931a810092f8925070017364226ce5d5e475c759dfd0",
+      "source_version": "e3582518",
+      "content_hash": "5181b42d5db14acb1542fee2b1c7de370c9484953d5440433a34f5b06a86fda9",
       "dossier_path": "07_PROJECT_LEARNING/prometheus-prometheus-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/prometheus-prometheus-learnings.md",
       "promoted_rules": [
@@ -219969,6 +219969,11 @@
           "number": 15806,
           "title": "Empirical Invariant Guard in float_histogram.go",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15998,
+          "title": "return NaN from date functions for NaN and infinite samples",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -219976,7 +219981,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-24T20:39:35.412Z",
+      "verified_at": "2026-12-26T04:07:00.808Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -220018,10 +220023,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-prometheus-prometheus-content-information-intelligence-prometheus-prometheus-cor.md",
       "title": "Content & Information Intelligence: prometheus/prometheus Core Invariants",
       "repository": "prometheus/prometheus",
-      "source_version": "a9f5f406",
-      "content_hash": "e4c22ee068d675d895384b9f9e25a31af763ed9e10aefbdc4ddca2412fda0756",
+      "source_version": "e3582518",
+      "content_hash": "2bfa0719288fab3f5e525e80cb1a2cc88ab64d78aca9c81b80e08a5df7a87372",
       "domain_letter": "I",
-      "persisted_at": "2026-12-24T20:39:37.033Z"
+      "persisted_at": "2026-12-26T04:07:02.215Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-prometheus-prometheus": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-prometheus-prometheus",
@@ -220030,10 +220035,10 @@
       "relative_path": "08_VERIFICATION/prometheus-prometheus-verification-protocol-empirical-defect-shield-for-promethe.md",
       "title": "Verification Protocol: Empirical Defect Shield for prometheus/prometheus",
       "repository": "prometheus/prometheus",
-      "source_version": "a9f5f406",
-      "content_hash": "1ac09a7db7abf81f8d4dba2feb5e2e726bc9900724d8f9691042165aad34e66d",
+      "source_version": "e3582518",
+      "content_hash": "57de1891f22e0638658b81723008bfd6798d1f4506f1003ef312466a2a4f90b9",
       "domain_letter": "K",
-      "persisted_at": "2026-12-24T20:39:37.535Z"
+      "persisted_at": "2026-12-26T04:07:02.617Z"
     },
     "learn-github-lancedb-lancedb": {
       "learning_id": "learn-github-lancedb-lancedb",
@@ -281201,9 +281206,9 @@
       "title": "Content & Information Intelligence: prometheus-prometheus-learnings Core Invariants",
       "repository": "prometheus-prometheus-learnings",
       "source_version": "HEAD",
-      "content_hash": "64ba838c88060a4542884bf8e204a438cf3a6b03311d151eb560489ae8e4e0ee",
+      "content_hash": "673f167959af5a366d0dc1923f5d9afe7be2de6f3d19a3489417228a1d55d2bb",
       "domain_letter": "I",
-      "persisted_at": "2026-12-24T20:39:43.058Z"
+      "persisted_at": "2026-12-26T04:07:10.041Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-prometheus-prometheus-learning": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-prometheus-prometheus-learning",
@@ -281213,9 +281218,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for prometheus-prometheus-learnings",
       "repository": "prometheus-prometheus-learnings",
       "source_version": "HEAD",
-      "content_hash": "d7938497c64c73777e5beb8d90e2b05956a3662a872ec13c6acb535f66423922",
+      "content_hash": "81b11606019e96603dfe33483a381df43214343df6f1b24347ed8251e6ee6c98",
       "domain_letter": "K",
-      "persisted_at": "2026-12-24T20:39:43.497Z"
+      "persisted_at": "2026-12-26T04:07:10.421Z"
     },
     "learn-github-stakater-reloader": {
       "learning_id": "learn-github-stakater-reloader",
@@ -298999,8 +299004,8 @@
       "slug": "startrail-org-leann",
       "platform": "github",
       "source_url": "https://github.com/StarTrail-org/LEANN",
-      "source_version": "2008f9b2",
-      "content_hash": "6386abf81c92658b4546adb98cf93c3e487a45f0685567ba14f5a6be1a964fdb",
+      "source_version": "82a5d83b",
+      "content_hash": "e147e9842961e65e5fb467b3943ccf552ddf87056ed22dda0f4e367d4e285cd2",
       "dossier_path": "07_PROJECT_LEARNING/startrail-org-leann-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/startrail-org-leann-learnings.md",
       "promoted_rules": [
@@ -299055,7 +299060,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-24T18:03:05.762Z",
+      "verified_at": "2026-12-26T04:07:04.038Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -299083,10 +299088,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-startrail-org-leann-technical-construction-intelligence-startrail-org-leann-core.md",
       "title": "Technical Construction Intelligence: StarTrail-org/LEANN Core Invariants",
       "repository": "StarTrail-org/LEANN",
-      "source_version": "b013ea11",
-      "content_hash": "e099e759a35fbc1df27e6d2d59a1e65525b042c92f0e2bbb337a71e31a490537",
+      "source_version": "82a5d83b",
+      "content_hash": "dba6fe27070ce9ab2b0d9fdc292dbf18d9c42e1e75eee551ae728a6febcf273c",
       "domain_letter": "H",
-      "persisted_at": "2026-12-23T02:19:59.748Z"
+      "persisted_at": "2026-12-26T04:07:05.384Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-startrail-org-leann": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-startrail-org-leann",
@@ -299095,10 +299100,10 @@
       "relative_path": "08_VERIFICATION/startrail-org-leann-verification-protocol-empirical-defect-shield-for-startrail-.md",
       "title": "Verification Protocol: Empirical Defect Shield for StarTrail-org/LEANN",
       "repository": "StarTrail-org/LEANN",
-      "source_version": "2008f9b2",
-      "content_hash": "fe314e923a857c7abced5bca34f8040e7ece62ed341492c9000fb7b8b748aedf",
+      "source_version": "82a5d83b",
+      "content_hash": "a7b422b3a609e04c68ddc8ce18e78c606a8f7d8bc4509de4e8ef02f72eee0771",
       "domain_letter": "K",
-      "persisted_at": "2026-12-24T18:03:07.451Z"
+      "persisted_at": "2026-12-26T04:07:05.811Z"
     },
     "candidate_directive-mobile-fix-locked-note-history-does-not-save-note-title": {
       "item_id": "candidate_directive-mobile-fix-locked-note-history-does-not-save-note-title",
@@ -299120,9 +299125,9 @@
       "title": "Technical Construction Intelligence: startrail-org-leann-learnings Core Invariants",
       "repository": "startrail-org-leann-learnings",
       "source_version": "HEAD",
-      "content_hash": "dc9cc6b3a77627602430712cf9415329ddc67c4aae73f820e0063fbb30b96c7b",
+      "content_hash": "1a46deac25154dc72cc03458caccacf9937b0e7e89d6f6b61b0554161bb14e41",
       "domain_letter": "H",
-      "persisted_at": "2026-12-23T02:20:49.362Z"
+      "persisted_at": "2026-12-26T04:07:12.026Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-startrail-org-leann-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-startrail-org-leann-learnings",
@@ -299132,9 +299137,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for startrail-org-leann-learnings",
       "repository": "startrail-org-leann-learnings",
       "source_version": "HEAD",
-      "content_hash": "ea5359808b090737aa73f15e2e130ff2c57aeb09c070a8d820470e94516a2e7c",
+      "content_hash": "22bcc63807343cb458de1abcbdfe35ed4e1e65c528ec2e7027621843d3494909",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T02:20:49.804Z"
+      "persisted_at": "2026-12-26T04:07:12.374Z"
     },
     "learn-github-nitrojs-nitro": {
       "learning_id": "learn-github-nitrojs-nitro",
@@ -567336,13 +567341,13 @@
       "item_id": "candidate_directive-webhooks-github-add-option-to-omit-repository-name-from-topics",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-ZBLN-webhooks-github-add-option-to-omit-repository-name-from-topics.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-EJ37-webhooks-github-add-option-to-omit-repository-name-from-topics.md",
       "title": "webhooks/github: Add option to omit repository name from topics.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "1039a176c562692c519207b9cb5b0b8b89461f9803b92fb4a0288fa7422e9bd2",
+      "content_hash": "f4886b627f80eb80d91c612ccc1e807b4e344cc795a7a0f303579904e967f91e",
       "domain_letter": "G",
-      "persisted_at": "2026-12-26T03:55:24.155Z"
+      "persisted_at": "2026-12-26T04:07:13.699Z"
     },
     "rule-15667": {
       "learning_id": "rule-15667",
@@ -579597,6 +579602,68 @@
       "content_hash": "890333c83759c9d8a3d6d4bb51d4fd7d75dc2ed9f7136cf8fc4b41f629e85db0",
       "domain_letter": "H",
       "persisted_at": "2026-12-26T03:39:33.461Z"
+    },
+    "rule-15998": {
+      "learning_id": "rule-15998",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15998,
+      "title": "return NaN from date functions for NaN and infinite samples",
+      "source_url": "https://github.com/prometheus/prometheus",
+      "source_version": "e3582518",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-26T04:07:00.808Z"
+    },
+    "candidate_directive-return-nan-from-date-functions-for-nan-and-infinite-samples": {
+      "item_id": "candidate_directive-return-nan-from-date-functions-for-nan-and-infinite-samples",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-E9UX-return-nan-from-date-functions-for-nan-and-infinite-samples.md",
+      "title": "return NaN from date functions for NaN and infinite samples",
+      "repository": "prometheus/prometheus",
+      "source_version": "e3582518",
+      "content_hash": "3e0aa77c48e4a5acee4c1e1b2f5a248ed25ba15525622fc56d9beb7255b3b2c9",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-26T04:07:01.738Z"
+    },
+    "candidate_directive-put-the-repo-root-on-sys-path-for-pytest": {
+      "item_id": "candidate_directive-put-the-repo-root-on-sys-path-for-pytest",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ECDI-put-the-repo-root-on-sys-path-for-pytest.md",
+      "title": "put the repo root on sys.path for pytest",
+      "repository": "StarTrail-org/LEANN",
+      "source_version": "82a5d83b",
+      "content_hash": "2b1b44c0ffc44289ee225805d6b0b8110ae43bb51d7823700fe4be2a28acb7de",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-26T04:07:05.000Z"
+    },
+    "candidate_directive-promql-return-nan-from-date-functions-for-nan-and-infinite-samples": {
+      "item_id": "candidate_directive-promql-return-nan-from-date-functions-for-nan-and-infinite-samples",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-EFWS-promql-return-nan-from-date-functions-for-nan-and-infinite-samples.md",
+      "title": "promql: return NaN from date functions for NaN and infinite samples",
+      "repository": "prometheus-prometheus-learnings",
+      "source_version": "HEAD",
+      "content_hash": "df4bf9df804c4c918a022c993901e4635b4c1b7396e21511b3113aaefea263ef",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-26T04:07:09.581Z"
+    },
+    "candidate_directive-tests-put-the-repo-root-on-sys-path-for-pytest": {
+      "item_id": "candidate_directive-tests-put-the-repo-root-on-sys-path-for-pytest",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-EHHA-tests-put-the-repo-root-on-sys-path-for-pytest.md",
+      "title": "tests): put the repo root on sys.path for pytest",
+      "repository": "startrail-org-leann-learnings",
+      "source_version": "HEAD",
+      "content_hash": "69e93b960174be2b9c719a956837d65c9fc61a5e12e3aaccda28a0fc3a097dda",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-26T04:07:11.615Z"
     }
   },
   "ai-builder-brain": {
