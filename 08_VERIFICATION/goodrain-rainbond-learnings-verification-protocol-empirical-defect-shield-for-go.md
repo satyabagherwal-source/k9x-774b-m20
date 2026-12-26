@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-15T17:56:46.905Z",
+  "timestamp": "2026-12-26T19:18:09.253Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-goodrain-rainbond-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [goodrain-rainbond-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-15T17:56:46.905Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-26T19:18:09.253Z`  
 > **Learning ID**: `LEARN-EVO-goodrain-rainbond-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/goodrain-rainbond-learnings.md`  
 > **Source**: github ([https://github.com/goodrain/rainbond](https://github.com/goodrain/rainbond))  
-> **Source Version**: `ff3302e3`  
+> **Source Version**: `ff0a6971`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-15T17:56:07.112Z  
+> **Timestamp**: 2026-12-26T19:17:54.083Z  
 > **Learning ID**: `learn-github-goodrain-rainbond`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/goodrain-rainbond-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/goodrain/rainbond](https://github.com/goodrain/rainbond))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T17:56:06.919Z  
+> **Harvest Timestamp**: 2026-12-26T19:17:54.078Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Rainbond is an open-source container platform that requires no Kubernetes expertise. Its core capabilities are 100% open source.  It abstracts away infrastructure complexity and provides a unified way to deploy and manage business applications, AI-generated projects, open-source AI software, and large language model services. AI helps teams deploy 
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 6322 stars
+- **Stars / Engagement**: 6326 stars
 
 ---
 
@@ -1315,363 +1315,1144 @@ var (
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b743ae73` (2026-12-15)
-**Commit Message**: fix(parser): split composite languages in CNB runtime detection (#2874)
+### Incident Patch 1: `ff0a6971` (2026-12-26)
+**Commit Message**: fix: use the cluster image hub for delivery artifact publishing (#2877)
 
-Signed-off-by: 张启航 <[REDACTED_EMAIL]>
-Co-authored-by: 张启航 <[REDACTED_EMAIL]>
+fix: use the cluster image hub for delivery artifact publishing
 
-**File**: `builder/build/cnb/version_policy.go` (modified, +3/-5)
+**File**: `api/controller/delivery_artifact.go` (modified, +10/-2)
 ```diff
-@@ -121,12 +121,10 @@ func applyVersionPolicy(re *build.Request) error {
- 	return nil
- }
+@@ -1,11 +1,14 @@
+ package controller
  
--// The CNB dispatcher already treats combined Node.js/static types as Node.js.
-+// The CNB dispatcher treats composite language types (e.g. "dockerfile,Python", "Node.js,static")
-+// by resolving the primary non-Dockerfile language.
- func effectiveVersionPolicyLanguage(lang code.Lang) code.Lang {
--	if strings.Contains(string(lang), string(code.Nodejs)) {
--		return code.Nodejs
--	}
--	return lang
-+	return code.PrimaryRuntimeLang(lang)
- }
+ import (
++	"errors"
++	"net/http"
++
+ 	"github.com/go-chi/chi"
+ 	"github.com/goodrain/rainbond/api/handler"
++	"github.com/goodrain/rainbond/api/handler/share"
+ 	"github.com/goodrain/rainbond/api/model"
+ 	httputil "github.com/goodrain/rainbond/util/http"
+-	"net/http"
+ )
  
- type runtimeVersionResolution struct {
-```
-
-**File**: `builder/parser/code/cnb_api_inventory_test.go` (modified, +168/-0)
-```diff
-@@ -45,3 +45,171 @@ func TestCNBDetectionRejectsProjectVersionsMissingFromLabels(t *testing.T) {
- 		t.Fatal("language absent from Labels accepted")
+ // ShareDeliveryArtifact accepts only backend-authenticated region API requests.
+@@ -14,14 +17,19 @@ func (a *AppStruct) ShareDeliveryArtifact(w http.ResponseWriter, r *http.Request
+ 	if !httputil.ValidatorRequestStructAndErrorResponse(r, w, &request, nil) {
+ 		return
  	}
- }
-+
-+// capability_id: rainbond.cnb.api-detection-inventory
-+func TestRuntimeLanguageKey_CompositeLanguages(t *testing.T) {
-+	tests := []struct {
-+		lang Lang
-+		want string
-+	}{
-+		{Lang("dockerfile,Python"), "python"},
-+		{Lang("Python,dockerfile"), "python"},
-+		{Lang("dockerfile, Python"), "python"},
-+		{Lang("dockerfile,Go"), "golang"},
-+		{Lang("dockerfile,PHP"), "php"},
-+		{Lang("dockerfile,.NetCore"), "dotnet"},
-+		{Lang("dockerfile,Gradle"), "java"},
-+		{Lang("dockerfile,Java-maven"), "java"},
-+		{Lang("dockerfile,Node.js"), "nodejs"},
-+		{Lang("Node.js,static"), "nodejs"},
-+		{Lang("dockerfile,static"), "nodejs"},
-+		{Dockerfile, "dockerfile"},
-+		{Static, "nodejs"},
+-	result, err := handler.GetShareHandle().ShareArtifact(request)
++	result, err := handler.GetShareHandle().ShareArtifact(r.Context(), request)
++	if errors.Is(err, share.ErrDeliveryRegistryUnavailable) {
++		httputil.ReturnError(r, w, http.StatusServiceUnavailable, "Delivery image registry is unavailable")
++		return
 +	}
-+	for _, tc := range tests {
-+		if got := RuntimeLanguageKey(tc.lang); got != tc.want {
-+			t.Errorf("RuntimeLanguageKey(%q) = %q, want %q", tc.lang, got, tc.want)
-+		}
-+	}
-+}
-+
-+// capability_id: rainbond.cnb.api-detection-inventory
-+func TestCheckRuntimeByInventory_CompositeLanguagesWithDockerfile(t *testing.T) {
-+	catalog := map[string][]constants.CNBVersion{
-+		"python": {{Version: "3.11", Default: true}, {Version: "3.12"}},
-+		"golang": {{Version: "1.24", Default: true}},
-+		"php":    {{Version: "8.3", Default: true}},
-+		"dotnet": {{Version: "8.0", Default: true}},
-+		"java":   {{Version: "17", Default: true}},
-+		"nodejs": {{Version: "22.14.0", Default: true}},
-+	}
-+
-+	t.Run("dockerfile,Python", func(t *testing.T) {
-+		dir := t.TempDir()
-+		if err := os.WriteFile(filepath.Join(dir, "Dockerfile"), []byte("FROM python:3.11\n"), 0600); err != nil {
-+			t.Fatal(err)
-+		}
-+		if err := os.WriteFile(filepath.Join(dir, "requirements.txt"), []byte("flask==3.0.0\n"), 0600); err != nil {
-+			t.Fatal(err)
-+		}
-+		got, err := CheckRuntimeByInventory(dir, Lang("dockerfile,Python"), "cnb", catalog)
-+		if err != nil {
-+			t.Fatalf("CheckRuntimeByInventory(dockerfile,Python) error = %v", err)
-+		}
-+		if got["RUNTIMES"] != "3.11" {
-+			t.Fatalf("RUNTIMES = %q, want 3.11", got["RUNTIMES"])
-+		}
-+		if got["PACKAGE_TOOL"] != "pip" {
-+			t.Fatalf("PACKAGE_TOOL = %q, want pip", got["PACKAGE_TOOL"])
-+		}
-+	})
-+
-+	t.Run("dockerfile,Go", func(t *testing.T) {
-+		dir := t.TempDir()
-+		if err := os.WriteFile(filepath.Join(dir, "go.mod"), []byte("module demo\ngo 1.24.2\n"), 0600); err != nil {
-+			t.Fatal(err)
-+		}
-+		got, err := CheckRuntimeByInventory(dir, Lang("dockerfile,Go"), "cnb", catalog)
-+		if err != nil {
-+			t.Fatalf("CheckRuntimeByInventory(dockerfile,Go) error = %v", err)
-+		}
-+		if got["GOVERSION"] != "1.24" || got["RUNTIMES_SOURCE"] != "project" {
-+			t.Fatalf("unexpected Go runtime info: %+v", got)
-+		}
-+	})
-+
-+	t.Run("dockerfile,PHP", func(t *testing.T) {
-+		dir := t.TempDir()
-+		if err := os.WriteFile(filepath.Join(dir, "composer.json"), []byte(`{"require":{"php":"^8.3"}}`), 0600); err != nil {
-+			t.Fatal(err)
-+		}
-+		got, err := CheckRuntimeByInventory(dir, Lang("dockerfile,PHP"), "cnb", catalog)
-+		if err != nil {
-+			t.Fatalf("CheckRuntimeByInventory(dockerfile,PHP) error = %v", err)
-+		}
-+		if got["RUNTIMES"] != "8.3" {
-+			t.Fatalf("RUNTIMES = %q, want 8.3", got["RUNTIMES"])
-+		}
-+	})
-+
-+	t.Run("dockerfile,.NetCore", func(t *testing.T) {
-+		dir := t.TempDir()
-+		if err := os.WriteFile(filepath.Join(dir, "app.csproj"), []byte("<Project><TargetFramework>net8.0</TargetFramework></Project>"), 0600); err != nil {
-+			t.Fatal(err)
-+		}
-+		got, err := CheckRuntimeByInventory(dir, Lang("dockerfile,.NetCore"), "cnb", catalog)
-+		if err != nil {
-+			t.Fatalf("CheckRuntimeByInventory(dockerfile,.NetCore) error = %v", err)
-+		}
-+		if got["RUNTIMES"] != "8.0" {
-+			t.Fatalf("RUNTIMES = %q, want 8.0", got["RUNTIMES"])
-+		}
-+	})
-+
-+	t.Run("dockerfile,Gradle", func(t *testing.T) {
-+		dir := t.TempDir()
-+		if err := os.WriteFile(filepath.Join(dir, "system.properties"), []byte("java.runtime.version=17\n"), 0600); err != nil {
-+			t.Fatal(err)
-+		}
-+		got, err := CheckRuntimeByInventory(dir, Lang("dockerfile,Gradle"), "cnb", catalog)
-+		if err != nil {
-+			t.Fatalf("CheckRuntimeByInventory(dockerfile,Gradle) error = %v", err)
-+		}
-+		if got["RUNTIMES"] != "17" {
-+			t.Fatalf("RUNTIMES = %q, want 17", got["RUNTIMES"])
-+		}
-+	})
-+
-+	t.Run("dockerfile,static", func(t *testing.T) {
-+		got, err := CheckRuntimeByInventory(t.TempDir(), Lang("dockerfile,static"), "cnb", catalog)
-+		if err != nil {
-+			t.Fatalf("CheckRuntimeByInventory(dockerfile,static) error = %v", err)
-+		}
-+		if len(got) != 0 {
-+			t.Fatalf("expected empty runtime info for dockerfile,static, got %+v", got)
-+		}
-+	})
-+
-+	t.Run("dockerfile with non-CNB language falls back cleanly", func(t *testing.T) {
-+		got, err := CheckRuntimeByInventory(t.TempDir(), Lang("dockerfile,Ruby"), "cnb", catalog)
-+		if err != nil {
-+			t.Fatalf("CheckRuntimeByInventory(dockerfile,Ruby) error = %v", err)
-+		}
-+		if got != nil {
-+			t.Fatalf("expected nil runt
-```
-
-**File**: `builder/parser/code/cnb_versions.go` (modified, +2/-2)
-```diff
-@@ -127,11 +127,11 @@ func normalizeCNBVersionSpec(lang, spec string) (string, bool) {
- 	if strings.ContainsAny(spec, "<>=^~|, *xX") {
- 		return "", false
- 	}
--	switch strings.ToLower(strings.TrimSpace(lang)) {
-+	switch RuntimeLanguageKey(Lang(lang)) {
- 	case "python":
- 		normalized, err := normalizePythonRuntimeVersion(trimVersionSpecPrefixes(spec))
- 		return normalized, err == nil
--	case "go", "golang":
-+	case "golang":
- 		normalized, err := normalizeGolangRuntimeVersion(trimVersionSpecPrefixes(spec))
- 		return normalized, err == nil
- 	default:
-```
-
-**File**: `builder/parser/code/runtime.go` (modified, +127/-25)
-```diff
-@@ -47,20 +47,82 @@ func CheckRuntimeByStrategy(buildPath string, lang Lang, buildStrategy string) (
- 	return checkRuntime(buildPath, lang, buildStrategy)
- }
- 
--func checkRuntime(buildPath string, lang Lang, buildStrategy string, catalogs ...map[string][]constants.CNBVersion) (map[string]string, error) {
--	// Handle combined language types (e.g., "Node.js,static")
--	langStr := string(lang)
-+func splitLangParts(lang Lang) []Lang {
-+	parts := strings.Split(string(lang), ",")
-+	res := make([]Lang, 0, len(parts))
-+	for _, part := range parts {
-+		trimmed := strings.TrimSpace(part)
-+		if trimmed != "" {
-+			res = append(res, Lang(trimmed))
-+		}
-+	}
-+	return res
-+}
-+
-+func hasLangPart(lang Lang, target Lang) bool {
-+	targetLower := strings.ToLower(string(target))
-+	for _, part := range splitLangParts(lang) {
-+		if strings.ToLower(string(part)) == targetLower {
-+			return true
-+		}
-+	}
-+	return false
-+}
- 
--	// Check for Node.js related languages first
--	// Note: NodeJSStatic is deprecated, all Node.js projects use Nodejs type now
--	if strings.Contains(langStr, string(Nodejs)) {
-+// PrimaryRuntimeLang extracts the primary non-Dockerfile language from a possibly
-+// composite language string (e.g., "dockerfile,Python" -> "Python", "Node.js,static" -> "Node.js").
-+func PrimaryRuntimeLang(lang Lang) Lang {
-+	parts := splitLangParts(lang)
-+	if len(parts) == 0 {
-+		return lang
-+	}
-+	var staticFallback Lang
-+	for _, part := range parts {
-+		lower := strings.ToLower(string(part))
-+		if lower == strings.ToLower(string(Dockerfile)) {
-+			continue
-+		}
-+		if lower == strings.ToLower(string(Static)) {
-+			staticFallback = Static
-+			continue
-+		}
-+		switch lower {
-+		case "nodejs", "node", "node.js":
-+			return Nodejs
-+		case "php":
-+			return PHP
-+		case "python":
-+			return Python
-+		case "java-maven":
-+			return JavaMaven
-+		case "java-war":
-+			return JaveWar
-+		case "java-jar":
-+			return JavaJar
-+		case "gradle":
-+			return Gradle
-+		case "go", "golang":
-+			return Golang
-+		case ".netcore", "netcore", "dotnet":
-+			return NetCore
-+		default:
-+			return part
-+		}
-+	}
-+	if staticFallback != "" {
-+		return staticFallback
-+	}
-+	return parts[0]
-+}
-+
-+func checkRuntime(buildPath string, lang Lang, buildStrategy string, catalogs ...map[string][]constants.CNBVersion) (map[string]string, error) {
-+	// Handle combined language types (e.g., "dockerfile,Python", "Node.js,static")
-+	switch PrimaryRuntimeLang(lang) {
-+	case Nodejs:
- 		if buildStrategy == "cnb" {
- 			return readNodeRuntimeInfoForCNB(buildPath, catalogs...)
- 		}
- 		return readNodeRuntimeInfo(buildPath)
--	}
--
--	switch lang {
- 	case PHP:
- 		if buildStrategy == "cnb" {
- 			return readPHPRuntimeInfoForCNB(buildPath, catalogs...)
-@@ -86,8 +148,6 @@ func checkRuntime(buildPath string, lang Lang, buildStrategy string, catalogs ..
- 			return readDotnetRuntimeInfoForCNB(buildPath)
- 		}
- 		return nil, nil
--	case Nodejs:
--		return readNodeRuntimeInfo(buildPath)
- 	case Static:
- 		return map[string]string{}, nil
- 	default:
-@@ -571,19 +631,30 @@ func CheckRuntimeByInventory(buildPath string, lang Lang, buildStrategy string,
- 	if strategy != "cnb" {
- 		return checkRuntime(buildPath, lang, strategy)
- 	}
-+	primaryLang := PrimaryRuntimeLang(lang)
-+	hasDockerfile := hasLangPart(lang, Dockerfile)
-+	if primaryLang == Static || primaryLang == Dockerfile {
-+		return checkRuntime(buildPath, lang, strategy, catalog)
-+	}
- 	if len(catalog) == 0 {
-+		if hasDockerfile {
-+			return nil, nil
-+		}
- 		return nil, ErrRuntimeNotSupport
- 	}
- 	info, err := checkRuntime(buildPath, lang, strategy, catalog)
  	if err != nil {
-+		if hasDockerfile && err == ErrRuntimeNotSupport {
-+			return nil, nil
+ 		httputil.ReturnError(r, w, 400, "Failed to synchronize delivery artifact")
+ 		return
+ 	}
+ 	httputil.ReturnSuccess(r, w, result)
+ }
+ 
++// DeliveryArtifactStatus returns the builder result for a delivery share.
+ func (a *AppStruct) DeliveryArtifactStatus(w http.ResponseWriter, r *http.Request) {
+ 	result, err := handler.GetShareHandle().ShareResult(chi.URLParam(r, "share_id"))
+ 	if err != nil {
+```
+
+**File**: `api/handler/share/artifact_share.go` (modified, +50/-6)
+```diff
+@@ -1,23 +1,64 @@
+ package share
+ 
+ import (
++	"context"
++	"errors"
+ 	"fmt"
++	"os"
+ 	"path"
+ 	"regexp"
+ 	"strings"
++	"time"
+ 
++	operator "github.com/goodrain/rainbond-operator/api/v1alpha1"
+ 	apimodel "github.com/goodrain/rainbond/api/model"
+-	"github.com/goodrain/rainbond/builder"
++	"github.com/goodrain/rainbond/config/configs"
+ 	dbmodel "github.com/goodrain/rainbond/db/model"
++	"github.com/goodrain/rainbond/grctl/clients"
+ 	"github.com/goodrain/rainbond/mq/client"
++	"github.com/goodrain/rainbond/pkg/component/hubregistry"
+ 	"github.com/google/uuid"
++	"k8s.io/apimachinery/pkg/types"
+ )
+ 
+ var artifactKey = regexp.MustCompile(`^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,127}$`)
+ 
++// ErrDeliveryRegistryUnavailable means no safe image destination could be resolved.
++var ErrDeliveryRegistryUnavailable = errors.New("delivery image registry is unavailable")
++
++// The API may not receive the registry environment variable injected into the
++// builders. Read the cluster's image prefix, never the source mirror or the
++// internal HTTP endpoint used by the registry client.
++func deliveryRegistry(ctx context.Context) (string, error) {
++	domain := os.Getenv("BUILD_IMAGE_REPOSTORY_DOMAIN")
++	var namespace string
++	if domain == "" {
++		if clients.RainbondKubeClient == nil {
++			return "", ErrDeliveryRegistryUnavailable
 +		}
++		ctx, cancel := context.WithTimeout(ctx, 5*time.Second)
++		defer cancel()
++		var cluster operator.RainbondCluster
++		key := types.NamespacedName{Namespace: configs.RbdNamespace(), Name: "rainbondcluster"}
++		if err := clients.RainbondKubeClient.Get(ctx, key, &cluster); err != nil {
++			return "", fmt.Errorf("%w: read RainbondCluster: %w", ErrDeliveryRegistryUnavailable, err)
++		}
++		hub := cluster.Spec.ImageHub
++		if hub == nil || hub.Domain == "" {
++			return "", ErrDeliveryRegistryUnavailable
++		}
++		domain, namespace = hub.Domain, hub.Namespace
++	}
++	prefix, _, err := hubregistry.ImagePrefix(domain, namespace)
++	if err != nil {
++		return "", fmt.Errorf("%w: %w", ErrDeliveryRegistryUnavailable, err)
++	}
++	return prefix, nil
++}
++
+ // ShareArtifact reuses the existing asynchronous artifact executors.
+-func (s *ServiceShareHandle) ShareArtifact(req apimodel.ArtifactShareRequest) (*APIResult, error) {
+-	task, result, err := prepareArtifactShare(req)
++func (s *ServiceShareHandle) ShareArtifact(ctx context.Context, req apimodel.ArtifactShareRequest) (*APIResult, error) {
++	task, result, err := prepareArtifactShare(ctx, req)
+ 	if err != nil {
  		return nil, err
  	}
--	if lang == Static || lang == Dockerfile {
--		return info, nil
--	}
- 	language := RuntimeLanguageKey(lang)
- 	inventory := catalog[language]
- 	if len(inventory) == 0 {
-+		if hasDockerfile {
-+			return nil, nil
-+		}
- 		return nil, ErrRuntimeNotSupport
- 	}
- 	if info == nil {
-@@ -596,6 +667,9 @@ func CheckRuntimeByInventory(buildPath string, lang Lang, buildStrategy string,
- 	requested := info[field]
- 	actual := MatchCNBVersionFromInventory(language, requested, inventory)
- 	if actual == "" {
-+		if hasDockerfile {
-+			return nil, nil
-+		}
- 		return nil, ErrRuntimeNotSupport
- 	}
- 	info[field] = actual
-@@ -609,21 +683,49 @@ func CheckRuntimeByInventory(buildPath string, lang Lang, buildStrategy string,
+@@ -27,7 +68,7 @@ func (s *ServiceShareHandle) ShareArtifact(req apimodel.ArtifactShareRequest) (*
+ 	return result, nil
  }
  
- // RuntimeLanguageKey normalizes parser languages to the capability Label keys.
-+// Supports composite languages like "dockerfile,Python" by resolving each comma-separated part.
- func RuntimeLanguageKey(lang Lang) string {
--	value := strings.ToLower(lang.String())
--	if strings.Contains(value, "node.js") || value == "static" {
--		return "nodejs"
+-func prepareArtifactShare(req apimodel.ArtifactShareRequest) (client.TaskStruct, *APIResult, error) {
++func prepareArtifactShare(ctx context.Context, req apimodel.ArtifactShareRequest) (client.TaskStruct, *APIResult, error) {
+ 	var task client.TaskStruct
+ 	if !artifactKey.MatchString(req.ServiceKey) || !artifactKey.MatchString(req.Version) ||
+ 		(req.SourceImage == "") == (req.SourceSlug == "") {
+@@ -47,8 +88,11 @@ func prepareArtifactShare(req apimodel.ArtifactShareRequest) (client.TaskStruct,
+ 		if req.ImageInfo.HubURL != "" {
+ 			image.Host = req.ImageInfo.HubURL
+ 		} else {
+-			// A source registry may be a read-only mirror; publish to the managed registry by default.
+-			image.Host, image.Namespace, _ = strings.Cut(strings.TrimRight(builder.REGISTRYDOMAIN, "/"), "/")
++			prefix, err := deliveryRegistry(ctx)
++			if err != nil {
++				return task, nil, err
++			}
++			image.Host, image.Namespace, _ = strings.Cut(prefix, "/")
+ 		}
+ 		if req.ImageInfo.Namespace != "" {
+ 			image.Namespace = req.ImageInfo.Namespace
+```
+
+**File**: `api/handler/share/artifact_share_test.go` (modified, +64/-8)
+```diff
+@@ -3,16 +3,21 @@ package share
+ import (
+ 	"testing"
+ 
++	operator "github.com/goodrain/rainbond-operator/api/v1alpha1"
+ 	apimodel "github.com/goodrain/rainbond/api/model"
+-	"github.com/goodrain/rainbond/builder"
++	"github.com/goodrain/rainbond/config/configs"
++	"github.com/goodrain/rainbond/grctl/clients"
+ 	"github.com/stretchr/testify/require"
++	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
++	"k8s.io/apimachinery/pkg/runtime"
++	"sigs.k8s.io/controller-runtime/pkg/client/fake"
+ )
+ 
+ func TestArtifactShareUsesPublishedOutputWithoutSourceComponent(t *testing.T) {
+ 	request := apimodel.ArtifactShareRequest{ServiceKey: "template-web", Version: "1.0.0", SourceImage: "source.local/team/web:fixed"}
+ 	request.ImageInfo.HubURL = "market.local"
+ 	request.ImageInfo.Namespace = "catalog"
+-	task, result, err := prepareArtifactShare(request)
++	task, result, err := prepareArtifactShare(t.Context(), request)
+ 	require.NoError(t, err)
+ 	require.Equal(t, "share-image", task.TaskType)
+ 	require.Equal(t, "market.local/catalog/template-web:1.0.0", result.ImageName)
+@@ -23,15 +28,13 @@ func TestArtifactShareRejectsAmbiguousOrMissingArtifact(t *testing.T) {
+ 	for _, request := range []apimodel.ArtifactShareRequest{
+ 		{}, {ServiceKey: "web", Version: "1", SourceImage: "registry/web:fixed", SourceSlug: "/grdata/build/tenant/file.tgz"},
+ 	} {
+-		_, _, err := prepareArtifactShare(request)
++		_, _, err := prepareArtifactShare(t.Context(), request)
+ 		require.Error(t, err)
+ 	}
+ }
+ 
+ // capability_id: rainbond.delivery.default-publish-registry
+ func TestArtifactShareUsesConfiguredRegistryInsteadOfSourceHost(t *testing.T) {
+-	previous := builder.REGISTRYDOMAIN
+-	t.Cleanup(func() { builder.REGISTRYDOMAIN = previous })
+ 	for _, tc := range []struct {
+ 		name            string
+ 		source          string
+@@ -48,11 +51,11 @@ func TestArtifactShareUsesConfiguredRegistryInsteadOfSourceHost(t *testing.T) {
+ 		{name: "explicit market takes precedence", source: "mirror.local/old/web:fixed", defaultRegistry: "registry.local/managed", hub: "market.local", namespace: "catalog", want: "market.local/catalog/template-web:1.0.0"},
+ 	} {
+ 		t.Run(tc.name, func(t *testing.T) {
+-			builder.REGISTRYDOMAIN = tc.defaultRegistry
++			t.Setenv("BUILD_IMAGE_REPOSTORY_DOMAIN", tc.defaultRegistry)
+ 			request := apimodel.ArtifactShareRequest{ServiceKey: "template-web", Version: "1.0.0", SourceImage: tc.source}
+ 			request.ImageInfo.HubURL = tc.hub
+ 			request.ImageInfo.Namespace = tc.namespace
+-			task, result, err := prepareArtifactShare(request)
++			task, result, err := prepareArtifactShare(t.Context(), request)
+ 			require.NoError(t, err)
+ 			require.Equal(t, tc.want, result.ImageName)
+ 			body := task.TaskBody.(map[string]interface{})
+@@ -76,7 +79,7 @@ func TestArtifactShareDefaultRegistryDoesNotChangeSlugDestinations(t *testing.T)
+ 	} {
+ 		request := apimodel.ArtifactShareRequest{ServiceKey: "template-web", Version: "1.0.0", SourceSlug: tc.source}
+ 		request.SlugInfo.FTPHost, request.SlugInfo.Namespace = tc.host, "catalog"
+-		task, result, err := prepareArtifactShare(request)
++		task, result, err := prepareArtifactShare(t.Context(), request)
+ 		if tc.invalid {
+ 			require.Error(t, err)
+ 			continue
+@@ -86,3 +89,56 @@ func TestArtifactShareDefaultRegistryDoesNotChangeSlugDestinations(t *testing.T)
+ 		require.Equal(t, tc.want, result.SlugPath)
+ 	}
+ }
++
++// capability_id: rainbond.delivery.cluster-publish-registry
++func TestShareArtifactUsesClusterRegistry(t *testing.T) {
++	scheme := runtime.NewScheme()
++	require.NoError(t, operator.AddToScheme(scheme))
++	previous := clients.RainbondKubeClient
++	t.Cleanup(func() { clients.RainbondKubeClient = previous })
++	for _, tc := range []struct {
++		name           string
++		missingCluster bool
++		hub            *operator.ImageHub
++		override       string
++		namespace      string
++		want           string
++	}{
++		{name: "custom registry", hub: &operator.ImageHub{Domain: "harbor.example:9443", Namespace: "platform/team"}, want: "harbor.example:9443/platform/team/web:1.0.0"},
++		{name: "built in registry", hub: &operator.ImageHub{Domain: "goodrain.me"}, want: "goodrain.me/web:1.0.0"},
++		{name: "explicit API configuration", override: "custom.example/project", want: "custom.example/project/web:1.0.0"},
++		{name: "override project", hub: &operator.ImageHub{Domain: "harbor.example", Namespace: "platform"}, namespace: "catalog", want: "harbor.example/catalog/web:1.0.0"},
++		{name: "invalid registry", hub: &operator.ImageHub{Domain: "file:///registry"}},
++		{name: "missing cluster", missingCluster: true},
++		{name: "missing image hub"},
++		{name: "missing domain", hub: &operator.ImageHub{Namespace: "project"}},
++	} {
++		t.Run(tc.name, func(t *testing.T) {
++			t.Setenv("BUILD_IMAGE_REPOSTORY_DOMAIN", tc.override)
++			kube := fake.NewClientBuilder().WithScheme(scheme)
++			if !tc.missingCluster {
++				kube.WithObjects(&operator.RainbondCluster{
++					ObjectMeta: metav1.ObjectMeta{Name: "rainbondcluster", Namespace: configs.RbdNamespace
+```
+
+**File**: `pkg/component/cnb_registry_test.go` (modified, +3/-2)
+```diff
+@@ -10,6 +10,7 @@ import (
+ 	"testing"
+ 	"time"
+ 
++	"github.com/goodrain/rainbond/pkg/component/hubregistry"
+ 	"github.com/google/go-containerregistry/pkg/authn"
+ 	"github.com/google/go-containerregistry/pkg/name"
+ 	"github.com/google/go-containerregistry/pkg/registry"
+@@ -30,13 +31,13 @@ func TestCNBRegistryPrefixRetainsExistingConfiguration(t *testing.T) {
+ 		{"http://registry.example:5000/base/", "customer", "registry.example:5000/base/customer", true},
+ 		{"https://registry.example:9443", "", "registry.example:9443", false},
+ 	} {
+-		prefix, insecure, err := cnbRegistryPrefix(tc.domain, tc.namespace)
++		prefix, insecure, err := hubregistry.ImagePrefix(tc.domain, tc.namespace)
+ 		if err != nil || prefix != tc.want || insecure != tc.insecure {
+ 			t.Fatalf("registry prefix %q %q: %q %v %v", tc.domain, tc.namespace, prefix, insecure, err)
+ 		}
+ 	}
+ 	for _, domain := range []string{"", "https://user:fixture@registry.example", "https://registry.example?query=yes", "https://registry.example#fragment", "file:///registry", "registry.example\n"} {
+-		if _, _, err := cnbRegistryPrefix(domain, ""); err == nil {
++		if _, _, err := hubregistry.ImagePrefix(domain, ""); err == nil {
+ 			t.Fatalf("invalid registry accepted: %q", domain)
+ 		}
+ 	}
+```
+
+**File**: `pkg/component/cnb_selection.go` (modified, +2/-26)
+```diff
+@@ -4,7 +4,6 @@ import (
+ 	"context"
+ 	"fmt"
+ 	"net/http"
+-	"net/url"
+ 	"os"
+ 	"strings"
+ 	"time"
+@@ -14,6 +13,7 @@ import (
+ 	"github.com/goodrain/rainbond/db"
+ 	"github.com/goodrain/rainbond/db/mysql"
+ 	"github.com/goodrain/rainbond/grctl/clients"
++	"github.com/goodrain/rainbond/pkg/component/hubregistry"
+ 	"github.com/goodrain/rainbond/pkg/component/k8s"
+ 	"github.com/goodrain/rainbond/pkg/rainbond"
+ 	"github.com/goodrain/rainbond/util/cnbprepare"
+@@ -104,7 +104,7 @@ func prepareAPIEnvironment(ctx context.Context) error {
+ 		return fmt.Errorf("platform image registry configuration is unavailable")
+ 	}
+ 	hub := cluster.Spec.ImageHub
+-	prefix, insecure, err := cnbRegistryPrefix(hub.Domain, hub.Namespace)
++	prefix, insecure, err := hubregistry.ImagePrefix(hub.Domain, hub.Namespace)
+ 	if err != nil {
+ 		return err
+ 	}
+@@ -154,30 +154,6 @@ func prepareAPIEnvironment(ctx context.Context) error {
+ 	return cnbruntime.PublishSelection(selection)
+ }
+ 
+-// cnbRegistryPrefix keeps the existing ImageHub namespace and explicit port.
+-func cnbRegistryPrefix(domain, namespace string) (string, bool, error) {
+-	insecure := false
+-	if strings.Contains(domain, "://") {
+-		u, err := url.Parse(domain)
+-		if err != nil || u.User != nil || u.RawQuery != "" || u.Fragment != "" || (u.Scheme != "http" && u.Scheme != "https") {
+-			return "", false, fmt.Errorf("invalid platform image registry")
+-		}
+-		domain = u.Host + strings.TrimSuffix(u.Path, "/")
+-		insecure = u.Scheme == "http"
 -	}
--	if strings.Contains(value, "java") || value == "gradle" {
--		return "java"
-+	var fallback string
-+	hasStatic := false
-+	for _, part := range splitLangParts(lang) {
-+		value := strings.ToLower(string(part))
-+		if value == strings.ToLower(string(
+-	prefix := strings.TrimSuffix(domain, "/")
+-	if namespace != "" {
+-		prefix += "/" + strings.Trim(namespace, "/")
+-	}
+-	if prefix == "" || strings.ContainsAny(prefix, "\r\n\x00@") {
+-		return "", false, fmt.Errorf("invalid platform image registry")
+-	}
+-	if _, err := name.NewRepository(prefix+"/ubuntu-noble-builder", name.StrictValidation); err != nil {
+-		return "", false, fmt.Errorf("invalid platform image registry prefix")
+-	}
+-	return prefix, insecure, nil
+-}
+-
+ func cnbInClusterHubAddress() string {
+ 	if cfg := configs.Default(); cfg != nil && cfg.ServerConfig != nil {
+ 		if addr := strings.TrimSpace(cfg.ServerConfig.RbdHub); addr != "" {
+```
+
+**File**: `pkg/component/hubregistry/prefix.go` (added, +33/-0)
+```diff
+@@ -0,0 +1,33 @@
++package hubregistry
++
++import (
++	"fmt"
++	"net/url"
++	"strings"
++
++	"github.com/google/go-containerregistry/pkg/name"
++)
++
++// ImagePrefix returns the registry and project used in image names, and whether HTTP was requested.
++func ImagePrefix(domain, namespace string) (string, bool, error) {
++	insecure := false
++	if strings.Contains(domain, "://") {
++		u, err := url.Parse(domain)
++		if err != nil || u.User != nil || u.RawQuery != "" || u.Fragment != "" || (u.Scheme != "http" && u.Scheme != "https") {
++			return "", false, fmt.Errorf("invalid platform image registry")
++		}
++		domain = u.Host + strings.TrimSuffix(u.Path, "/")
++		insecure = u.Scheme == "http"
++	}
++	prefix := strings.TrimSuffix(domain, "/")
++	if namespace != "" {
++		prefix += "/" + strings.Trim(namespace, "/")
++	}
++	if prefix == "" || strings.ContainsAny(prefix, "\r\n\x00@") {
++		return "", false, fmt.Errorf("invalid platform image registry")
++	}
++	if _, err := name.NewRepository(prefix+"/image", name.StrictValidation); err != nil {
++		return "", false, fmt.Errorf("invalid platform image registry prefix")
++	}
++	return prefix, insecure, nil
++}
+```
+
+**File**: `test-manifest.json` (modified, +20/-0)
+```diff
+@@ -6209,6 +6209,26 @@
+       "test_type": "regression",
+       "status": "active"
+     },
++    {
++      "id": "rainbond.delivery.cluster-publish-registry",
++      "title": "Resolve the delivery destination from the cluster image hub before enqueueing",
++      "title_zh": "交付上架在派发任务前解析集群镜像仓库",
++      "interface_type": "handler_method",
++      "interface": "api/handler/share.ServiceShareHandle.ShareArtifact",
++      "code_paths": [
++        "api/handler/share/artifact_share.go",
++        "api/controller/delivery_artifact.go",
++        "pkg/component/hubregistry/prefix.go"
++      ],
++      "tests": [
++        {
++          "path": "api/handler/share/artifact_share_test.go",
++          "selector": "TestShareArtifactUsesClusterRegistry"
++        }
++      ],
++      "test_type": "regression",
++      "status": "active"
++    },
+     {
+       "id": "rainbond.delivery.default-publish-registry",
+       "title": "Publish delivery artifacts to the configured registry instead of read-only sources",
+```
+
+**File**: `test-manifest.md` (modified, +11/-0)
+```diff
+@@ -314,6 +314,7 @@
+ | rainbond.config-files.resolve-relevant-file | 为包管理器选择相关配置文件 | active | regression | builder/parser/code.ConfigFiles.GetRelevantConfigFile | builder/parser/code/config_files_test.go::TestConfigFiles_GetRelevantConfigFile |
+ | rainbond.database.language-seed-isolation | Keep GORM seed identities isolated across database initialization | active | regression | mysql.Manager.initLanguageVersion/updateLanguageVersions | db/mysql/mysql_long_version_test.go::TestLanguageSeedsInitializeIndependentDatabasesWithoutReusingIDs |
+ | rainbond.database.required-language-migration | Required language schema migration fails closed and supports retry | active | regression | mysql.Manager.CheckTable | db/mysql/required_schema_test.go |
++| rainbond.delivery.cluster-publish-registry | 交付上架在派发任务前解析集群镜像仓库 | active | regression | api/handler/share.ServiceShareHandle.ShareArtifact | api/handler/share/artifact_share_test.go::TestShareArtifactUsesClusterRegistry |
+ | rainbond.delivery.default-publish-registry | 交付产物默认发布到平台仓库而非只读镜像源 | active | regression | api/handler/share.prepareArtifactShare | api/handler/share/artifact_share_test.go::TestArtifactShareUsesConfiguredRegistryInsteadOfSourceHost<br>api/handler/share/artifact_share_test.go::TestArtifactShareDefaultRegistryDoesNotChangeSlugDestinations |
+ | rainbond.dockerfile-build.proxy-env-inheritance | Dockerfile BuildKit proxy environment inheritance | active | regression | builder/build.buildKitProxyEnvVars | builder/build/dockerfile_build_test.go::TestBuildKitProxyEnvVars |
+ | rainbond.dockerfile-build.registry-mirror-toml | Render BuildKit TOML with optional registry mirrors | active | regression | builder/sources.buildKitTomlContent | builder/sources/buildkit_toml_test.go::TestBuildKitTomlContent<br>builder/sources/buildkit_toml_test.go::TestBuildKitTomlContentLegacyEquivalence |
+@@ -4140,6 +4141,16 @@
+ - 代码路径: `db/mysql/mysql.go`
+ - 测试路径: `db/mysql/required_schema_test.go`
+ 
++### 交付上架在派发任务前解析集群镜像仓库
++
++- Capability ID: `rainbond.delivery.cluster-publish-registry`
++- 状态: `active`
++- 测试类型: `regression`
++- 接口类型: `handler_method`
++- 业务入口: `api/handler/share.ServiceShareHandle.ShareArtifact`
++- 代码路径: `api/handler/share/artifact_share.go`, `api/controller/delivery_artifact.go`, `pkg/component/hubregistry/prefix.go`
++- 测试路径: `api/handler/share/artifact_share_test.go::TestShareArtifactUsesClusterRegistry`
++
+ ### 交付产物默认发布到平台仓库而非只读镜像源
+ 
+ - Capability ID: `rainbond.delivery.default-publish-registry`
+```
+
+---
+
+### Incident Patch 2: `005a69f2` (2026-12-26)
+**Commit Message**: fix: use the cluster image hub for delivery artifact publishing
+
+Signed-off-by: 张启航 <[REDACTED_EMAIL]>
+
+**File**: `api/controller/delivery_artifact.go` (modified, +10/-2)
+```diff
+@@ -1,11 +1,14 @@
+ package controller
+ 
+ import (
++	"errors"
++	"net/http"
++
+ 	"github.com/go-chi/chi"
+ 	"github.com/goodrain/rainbond/api/handler"
++	"github.com/goodrain/rainbond/api/handler/share"
+ 	"github.com/goodrain/rainbond/api/model"
+ 	httputil "github.com/goodrain/rainbond/util/http"
+-	"net/http"
+ )
+ 
+ // ShareDeliveryArtifact accepts only backend-authenticated region API requests.
+@@ -14,14 +17,19 @@ func (a *AppStruct) ShareDeliveryArtifact(w http.ResponseWriter, r *http.Request
+ 	if !httputil.ValidatorRequestStructAndErrorResponse(r, w, &request, nil) {
+ 		return
+ 	}
+-	result, err := handler.GetShareHandle().ShareArtifact(request)
++	result, err := handler.GetShareHandle().ShareArtifact(r.Context(), request)
++	if errors.Is(err, share.ErrDeliveryRegistryUnavailable) {
++		httputil.ReturnError(r, w, http.StatusServiceUnavailable, "Delivery image registry is unavailable")
++		return
++	}
+ 	if err != nil {
+ 		httputil.ReturnError(r, w, 400, "Failed to synchronize delivery artifact")
+ 		return
+ 	}
+ 	httputil.ReturnSuccess(r, w, result)
+ }
+ 
++// DeliveryArtifactStatus returns the builder result for a delivery share.
+ func (a *AppStruct) DeliveryArtifactStatus(w http.ResponseWriter, r *http.Request) {
+ 	result, err := handler.GetShareHandle().ShareResult(chi.URLParam(r, "share_id"))
+ 	if err != nil {
+```
+
+**File**: `api/handler/share/artifact_share.go` (modified, +50/-6)
+```diff
+@@ -1,23 +1,64 @@
+ package share
+ 
+ import (
++	"context"
++	"errors"
+ 	"fmt"
++	"os"
+ 	"path"
+ 	"regexp"
+ 	"strings"
++	"time"
+ 
++	operator "github.com/goodrain/rainbond-operator/api/v1alpha1"
+ 	apimodel "github.com/goodrain/rainbond/api/model"
+-	"github.com/goodrain/rainbond/builder"
++	"github.com/goodrain/rainbond/config/configs"
+ 	dbmodel "github.com/goodrain/rainbond/db/model"
++	"github.com/goodrain/rainbond/grctl/clients"
+ 	"github.com/goodrain/rainbond/mq/client"
++	"github.com/goodrain/rainbond/pkg/component/hubregistry"
+ 	"github.com/google/uuid"
++	"k8s.io/apimachinery/pkg/types"
+ )
+ 
+ var artifactKey = regexp.MustCompile(`^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,127}$`)
+ 
++// ErrDeliveryRegistryUnavailable means no safe image destination could be resolved.
++var ErrDeliveryRegistryUnavailable = errors.New("delivery image registry is unavailable")
++
++// The API may not receive the registry environment variable injected into the
++// builders. Read the cluster's image prefix, never the source mirror or the
++// internal HTTP endpoint used by the registry client.
++func deliveryRegistry(ctx context.Context) (string, error) {
++	domain := os.Getenv("BUILD_IMAGE_REPOSTORY_DOMAIN")
++	var namespace string
++	if domain == "" {
++		if clients.RainbondKubeClient == nil {
++			return "", ErrDeliveryRegistryUnavailable
++		}
++		ctx, cancel := context.WithTimeout(ctx, 5*time.Second)
++		defer cancel()
++		var cluster operator.RainbondCluster
++		key := types.NamespacedName{Namespace: configs.RbdNamespace(), Name: "rainbondcluster"}
++		if err := clients.RainbondKubeClient.Get(ctx, key, &cluster); err != nil {
++			return "", fmt.Errorf("%w: read RainbondCluster: %w", ErrDeliveryRegistryUnavailable, err)
++		}
++		hub := cluster.Spec.ImageHub
++		if hub == nil || hub.Domain == "" {
++			return "", ErrDeliveryRegistryUnavailable
++		}
++		domain, namespace = hub.Domain, hub.Namespace
++	}
++	prefix, _, err := hubregistry.ImagePrefix(domain, namespace)
++	if err != nil {
++		return "", fmt.Errorf("%w: %w", ErrDeliveryRegistryUnavailable, err)
++	}
++	return prefix, nil
++}
++
+ // ShareArtifact reuses the existing asynchronous artifact executors.
+-func (s *ServiceShareHandle) ShareArtifact(req apimodel.ArtifactShareRequest) (*APIResult, error) {
+-	task, result, err := prepareArtifactShare(req)
++func (s *ServiceShareHandle) ShareArtifact(ctx context.Context, req apimodel.ArtifactShareRequest) (*APIResult, error) {
++	task, result, err := prepareArtifactShare(ctx, req)
+ 	if err != nil {
+ 		return nil, err
+ 	}
+@@ -27,7 +68,7 @@ func (s *ServiceShareHandle) ShareArtifact(req apimodel.ArtifactShareRequest) (*
+ 	return result, nil
+ }
+ 
+-func prepareArtifactShare(req apimodel.ArtifactShareRequest) (client.TaskStruct, *APIResult, error) {
++func prepareArtifactShare(ctx context.Context, req apimodel.ArtifactShareRequest) (client.TaskStruct, *APIResult, error) {
+ 	var task client.TaskStruct
+ 	if !artifactKey.MatchString(req.ServiceKey) || !artifactKey.MatchString(req.Version) ||
+ 		(req.SourceImage == "") == (req.SourceSlug == "") {
+@@ -47,8 +88,11 @@ func prepareArtifactShare(req apimodel.ArtifactShareRequest) (client.TaskStruct,
+ 		if req.ImageInfo.HubURL != "" {
+ 			image.Host = req.ImageInfo.HubURL
+ 		} else {
+-			// A source registry may be a read-only mirror; publish to the managed registry by default.
+-			image.Host, image.Namespace, _ = strings.Cut(strings.TrimRight(builder.REGISTRYDOMAIN, "/"), "/")
++			prefix, err := deliveryRegistry(ctx)
++			if err != nil {
++				return task, nil, err
++			}
++			image.Host, image.Namespace, _ = strings.Cut(prefix, "/")
+ 		}
+ 		if req.ImageInfo.Namespace != "" {
+ 			image.Namespace = req.ImageInfo.Namespace
+```
+
+**File**: `api/handler/share/artifact_share_test.go` (modified, +64/-8)
+```diff
+@@ -3,16 +3,21 @@ package share
+ import (
+ 	"testing"
+ 
++	operator "github.com/goodrain/rainbond-operator/api/v1alpha1"
+ 	apimodel "github.com/goodrain/rainbond/api/model"
+-	"github.com/goodrain/rainbond/builder"
++	"github.com/goodrain/rainbond/config/configs"
++	"github.com/goodrain/rainbond/grctl/clients"
+ 	"github.com/stretchr/testify/require"
++	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
++	"k8s.io/apimachinery/pkg/runtime"
++	"sigs.k8s.io/controller-runtime/pkg/client/fake"
+ )
+ 
+ func TestArtifactShareUsesPublishedOutputWithoutSourceComponent(t *testing.T) {
+ 	request := apimodel.ArtifactShareRequest{ServiceKey: "template-web", Version: "1.0.0", SourceImage: "source.local/team/web:fixed"}
+ 	request.ImageInfo.HubURL = "market.local"
+ 	request.ImageInfo.Namespace = "catalog"
+-	task, result, err := prepareArtifactShare(request)
++	task, result, err := prepareArtifactShare(t.Context(), request)
+ 	require.NoError(t, err)
+ 	require.Equal(t, "share-image", task.TaskType)
+ 	require.Equal(t, "market.local/catalog/template-web:1.0.0", result.ImageName)
+@@ -23,15 +28,13 @@ func TestArtifactShareRejectsAmbiguousOrMissingArtifact(t *testing.T) {
+ 	for _, request := range []apimodel.ArtifactShareRequest{
+ 		{}, {ServiceKey: "web", Version: "1", SourceImage: "registry/web:fixed", SourceSlug: "/grdata/build/tenant/file.tgz"},
+ 	} {
+-		_, _, err := prepareArtifactShare(request)
++		_, _, err := prepareArtifactShare(t.Context(), request)
+ 		require.Error(t, err)
+ 	}
+ }
+ 
+ // capability_id: rainbond.delivery.default-publish-registry
+ func TestArtifactShareUsesConfiguredRegistryInsteadOfSourceHost(t *testing.T) {
+-	previous := builder.REGISTRYDOMAIN
+-	t.Cleanup(func() { builder.REGISTRYDOMAIN = previous })
+ 	for _, tc := range []struct {
+ 		name            string
+ 		source          string
+@@ -48,11 +51,11 @@ func TestArtifactShareUsesConfiguredRegistryInsteadOfSourceHost(t *testing.T) {
+ 		{name: "explicit market takes precedence", source: "mirror.local/old/web:fixed", defaultRegistry: "registry.local/managed", hub: "market.local", namespace: "catalog", want: "market.local/catalog/template-web:1.0.0"},
+ 	} {
+ 		t.Run(tc.name, func(t *testing.T) {
+-			builder.REGISTRYDOMAIN = tc.defaultRegistry
++			t.Setenv("BUILD_IMAGE_REPOSTORY_DOMAIN", tc.defaultRegistry)
+ 			request := apimodel.ArtifactShareRequest{ServiceKey: "template-web", Version: "1.0.0", SourceImage: tc.source}
+ 			request.ImageInfo.HubURL = tc.hub
+ 			request.ImageInfo.Namespace = tc.namespace
+-			task, result, err := prepareArtifactShare(request)
++			task, result, err := prepareArtifactShare(t.Context(), request)
+ 			require.NoError(t, err)
+ 			require.Equal(t, tc.want, result.ImageName)
+ 			body := task.TaskBody.(map[string]interface{})
+@@ -76,7 +79,7 @@ func TestArtifactShareDefaultRegistryDoesNotChangeSlugDestinations(t *testing.T)
+ 	} {
+ 		request := apimodel.ArtifactShareRequest{ServiceKey: "template-web", Version: "1.0.0", SourceSlug: tc.source}
+ 		request.SlugInfo.FTPHost, request.SlugInfo.Namespace = tc.host, "catalog"
+-		task, result, err := prepareArtifactShare(request)
++		task, result, err := prepareArtifactShare(t.Context(), request)
+ 		if tc.invalid {
+ 			require.Error(t, err)
+ 			continue
+@@ -86,3 +89,56 @@ func TestArtifactShareDefaultRegistryDoesNotChangeSlugDestinations(t *testing.T)
+ 		require.Equal(t, tc.want, result.SlugPath)
+ 	}
+ }
++
++// capability_id: rainbond.delivery.cluster-publish-registry
++func TestShareArtifactUsesClusterRegistry(t *testing.T) {
++	scheme := runtime.NewScheme()
++	require.NoError(t, operator.AddToScheme(scheme))
++	previous := clients.RainbondKubeClient
++	t.Cleanup(func() { clients.RainbondKubeClient = previous })
++	for _, tc := range []struct {
++		name           string
++		missingCluster bool
++		hub            *operator.ImageHub
++		override       string
++		namespace      string
++		want           string
++	}{
++		{name: "custom registry", hub: &operator.ImageHub{Domain: "harbor.example:9443", Namespace: "platform/team"}, want: "harbor.example:9443/platform/team/web:1.0.0"},
++		{name: "built in registry", hub: &operator.ImageHub{Domain: "goodrain.me"}, want: "goodrain.me/web:1.0.0"},
++		{name: "explicit API configuration", override: "custom.example/project", want: "custom.example/project/web:1.0.0"},
++		{name: "override project", hub: &operator.ImageHub{Domain: "harbor.example", Namespace: "platform"}, namespace: "catalog", want: "harbor.example/catalog/web:1.0.0"},
++		{name: "invalid registry", hub: &operator.ImageHub{Domain: "file:///registry"}},
++		{name: "missing cluster", missingCluster: true},
++		{name: "missing image hub"},
++		{name: "missing domain", hub: &operator.ImageHub{Namespace: "project"}},
++	} {
++		t.Run(tc.name, func(t *testing.T) {
++			t.Setenv("BUILD_IMAGE_REPOSTORY_DOMAIN", tc.override)
++			kube := fake.NewClientBuilder().WithScheme(scheme)
++			if !tc.missingCluster {
++				kube.WithObjects(&operator.RainbondCluster{
++					ObjectMeta: metav1.ObjectMeta{Name: "rainbondcluster", Namespace: configs.RbdNamespace
+```
+
+**File**: `pkg/component/cnb_registry_test.go` (modified, +3/-2)
+```diff
+@@ -10,6 +10,7 @@ import (
+ 	"testing"
+ 	"time"
+ 
++	"github.com/goodrain/rainbond/pkg/component/hubregistry"
+ 	"github.com/google/go-containerregistry/pkg/authn"
+ 	"github.com/google/go-containerregistry/pkg/name"
+ 	"github.com/google/go-containerregistry/pkg/registry"
+@@ -30,13 +31,13 @@ func TestCNBRegistryPrefixRetainsExistingConfiguration(t *testing.T) {
+ 		{"http://registry.example:5000/base/", "customer", "registry.example:5000/base/customer", true},
+ 		{"https://registry.example:9443", "", "registry.example:9443", false},
+ 	} {
+-		prefix, insecure, err := cnbRegistryPrefix(tc.domain, tc.namespace)
++		prefix, insecure, err := hubregistry.ImagePrefix(tc.domain, tc.namespace)
+ 		if err != nil || prefix != tc.want || insecure != tc.insecure {
+ 			t.Fatalf("registry prefix %q %q: %q %v %v", tc.domain, tc.namespace, prefix, insecure, err)
+ 		}
+ 	}
+ 	for _, domain := range []string{"", "https://user:fixture@registry.example", "https://registry.example?query=yes", "https://registry.example#fragment", "file:///registry", "registry.example\n"} {
+-		if _, _, err := cnbRegistryPrefix(domain, ""); err == nil {
++		if _, _, err := hubregistry.ImagePrefix(domain, ""); err == nil {
+ 			t.Fatalf("invalid registry accepted: %q", domain)
+ 		}
+ 	}
+```
+
+**File**: `pkg/component/cnb_selection.go` (modified, +2/-26)
+```diff
+@@ -4,7 +4,6 @@ import (
+ 	"context"
+ 	"fmt"
+ 	"net/http"
+-	"net/url"
+ 	"os"
+ 	"strings"
+ 	"time"
+@@ -14,6 +13,7 @@ import (
+ 	"github.com/goodrain/rainbond/db"
+ 	"github.com/goodrain/rainbond/db/mysql"
+ 	"github.com/goodrain/rainbond/grctl/clients"
++	"github.com/goodrain/rainbond/pkg/component/hubregistry"
+ 	"github.com/goodrain/rainbond/pkg/component/k8s"
+ 	"github.com/goodrain/rainbond/pkg/rainbond"
+ 	"github.com/goodrain/rainbond/util/cnbprepare"
+@@ -104,7 +104,7 @@ func prepareAPIEnvironment(ctx context.Context) error {
+ 		return fmt.Errorf("platform image registry configuration is unavailable")
+ 	}
+ 	hub := cluster.Spec.ImageHub
+-	prefix, insecure, err := cnbRegistryPrefix(hub.Domain, hub.Namespace)
++	prefix, insecure, err := hubregistry.ImagePrefix(hub.Domain, hub.Namespace)
+ 	if err != nil {
+ 		return err
+ 	}
+@@ -154,30 +154,6 @@ func prepareAPIEnvironment(ctx context.Context) error {
+ 	return cnbruntime.PublishSelection(selection)
+ }
+ 
+-// cnbRegistryPrefix keeps the existing ImageHub namespace and explicit port.
+-func cnbRegistryPrefix(domain, namespace string) (string, bool, error) {
+-	insecure := false
+-	if strings.Contains(domain, "://") {
+-		u, err := url.Parse(domain)
+-		if err != nil || u.User != nil || u.RawQuery != "" || u.Fragment != "" || (u.Scheme != "http" && u.Scheme != "https") {
+-			return "", false, fmt.Errorf("invalid platform image registry")
+-		}
+-		domain = u.Host + strings.TrimSuffix(u.Path, "/")
+-		insecure = u.Scheme == "http"
+-	}
+-	prefix := strings.TrimSuffix(domain, "/")
+-	if namespace != "" {
+-		prefix += "/" + strings.Trim(namespace, "/")
+-	}
+-	if prefix == "" || strings.ContainsAny(prefix, "\r\n\x00@") {
+-		return "", false, fmt.Errorf("invalid platform image registry")
+-	}
+-	if _, err := name.NewRepository(prefix+"/ubuntu-noble-builder", name.StrictValidation); err != nil {
+-		return "", false, fmt.Errorf("invalid platform image registry prefix")
+-	}
+-	return prefix, insecure, nil
+-}
+-
+ func cnbInClusterHubAddress() string {
+ 	if cfg := configs.Default(); cfg != nil && cfg.ServerConfig != nil {
+ 		if addr := strings.TrimSpace(cfg.ServerConfig.RbdHub); addr != "" {
+```
+
+**File**: `pkg/component/hubregistry/prefix.go` (added, +33/-0)
+```diff
+@@ -0,0 +1,33 @@
++package hubregistry
++
++import (
++	"fmt"
++	"net/url"
++	"strings"
++
++	"github.com/google/go-containerregistry/pkg/name"
++)
++
++// ImagePrefix returns the registry and project used in image names, and whether HTTP was requested.
++func ImagePrefix(domain, namespace string) (string, bool, error) {
++	insecure := false
++	if strings.Contains(domain, "://") {
++		u, err := url.Parse(domain)
++		if err != nil || u.User != nil || u.RawQuery != "" || u.Fragment != "" || (u.Scheme != "http" && u.Scheme != "https") {
++			return "", false, fmt.Errorf("invalid platform image registry")
++		}
++		domain = u.Host + strings.TrimSuffix(u.Path, "/")
++		insecure = u.Scheme == "http"
++	}
++	prefix := strings.TrimSuffix(domain, "/")
++	if namespace != "" {
++		prefix += "/" + strings.Trim(namespace, "/")
++	}
++	if prefix == "" || strings.ContainsAny(prefix, "\r\n\x00@") {
++		return "", false, fmt.Errorf("invalid platform image registry")
++	}
++	if _, err := name.NewRepository(prefix+"/image", name.StrictValidation); err != nil {
++		return "", false, fmt.Errorf("invalid platform image registry prefix")
++	}
++	return prefix, insecure, nil
++}
+```
+
+**File**: `test-manifest.json` (modified, +20/-0)
+```diff
+@@ -6209,6 +6209,26 @@
+       "test_type": "regression",
+       "status": "active"
+     },
++    {
++      "id": "rainbond.delivery.cluster-publish-registry",
++      "title": "Resolve the delivery destination from the cluster image hub before enqueueing",
++      "title_zh": "交付上架在派发任务前解析集群镜像仓库",
++      "interface_type": "handler_method",
++      "interface": "api/handler/share.ServiceShareHandle.ShareArtifact",
++      "code_paths": [
++        "api/handler/share/artifact_share.go",
++        "api/controller/delivery_artifact.go",
++        "pkg/component/hubregistry/prefix.go"
++      ],
++      "tests": [
++        {
++          "path": "api/handler/share/artifact_share_test.go",
++          "selector": "TestShareArtifactUsesClusterRegistry"
++        }
++      ],
++      "test_type": "regression",
++      "status": "active"
++    },
+     {
+       "id": "rainbond.delivery.default-publish-registry",
+       "title": "Publish delivery artifacts to the configured registry instead of read-only sources",
+```
+
+**File**: `test-manifest.md` (modified, +11/-0)
+```diff
+@@ -314,6 +314,7 @@
+ | rainbond.config-files.resolve-relevant-file | 为包管理器选择相关配置文件 | active | regression | builder/parser/code.ConfigFiles.GetRelevantConfigFile | builder/parser/code/config_files_test.go::TestConfigFiles_GetRelevantConfigFile |
+ | rainbond.database.language-seed-isolation | Keep GORM seed identities isolated across database initialization | active | regression | mysql.Manager.initLanguageVersion/updateLanguageVersions | db/mysql/mysql_long_version_test.go::TestLanguageSeedsInitializeIndependentDatabasesWithoutReusingIDs |
+ | rainbond.database.required-language-migration | Required language schema migration fails closed and supports retry | active | regression | mysql.Manager.CheckTable | db/mysql/required_schema_test.go |
++| rainbond.delivery.cluster-publish-registry | 交付上架在派发任务前解析集群镜像仓库 | active | regression | api/handler/share.ServiceShareHandle.ShareArtifact | api/handler/share/artifact_share_test.go::TestShareArtifactUsesClusterRegistry |
+ | rainbond.delivery.default-publish-registry | 交付产物默认发布到平台仓库而非只读镜像源 | active | regression | api/handler/share.prepareArtifactShare | api/handler/share/artifact_share_test.go::TestArtifactShareUsesConfiguredRegistryInsteadOfSourceHost<br>api/handler/share/artifact_share_test.go::TestArtifactShareDefaultRegistryDoesNotChangeSlugDestinations |
+ | rainbond.dockerfile-build.proxy-env-inheritance | Dockerfile BuildKit proxy environment inheritance | active | regression | builder/build.buildKitProxyEnvVars | builder/build/dockerfile_build_test.go::TestBuildKitProxyEnvVars |
+ | rainbond.dockerfile-build.registry-mirror-toml | Render BuildKit TOML with optional registry mirrors | active | regression | builder/sources.buildKitTomlContent | builder/sources/buildkit_toml_test.go::TestBuildKitTomlContent<br>builder/sources/buildkit_toml_test.go::TestBuildKitTomlContentLegacyEquivalence |
+@@ -4140,6 +4141,16 @@
+ - 代码路径: `db/mysql/mysql.go`
+ - 测试路径: `db/mysql/required_schema_test.go`
+ 
++### 交付上架在派发任务前解析集群镜像仓库
++
++- Capability ID: `rainbond.delivery.cluster-publish-registry`
++- 状态: `active`
++- 测试类型: `regression`
++- 接口类型: `handler_method`
++- 业务入口: `api/handler/share.ServiceShareHandle.ShareArtifact`
++- 代码路径: `api/handler/share/artifact_share.go`, `api/controller/delivery_artifact.go`, `pkg/component/hubregistry/prefix.go`
++- 测试路径: `api/handler/share/artifact_share_test.go::TestShareArtifactUsesClusterRegistry`
++
+ ### 交付产物默认发布到平台仓库而非只读镜像源
+ 
+ - Capability ID: `rainbond.delivery.default-publish-registry`
+```
+
+---
+
+### Incident Patch 3: `60fbcd84` (2026-12-25)
+**Commit Message**: fix: fall back to Dockerfile when the detected runtime is unsupported (#2876)
+
+Signed-off-by: 张启航 <[REDACTED_EMAIL]>
+
+**File**: `builder/parser/source_code.go` (modified, +38/-24)
+```diff
+@@ -177,7 +177,6 @@ func (d *SourceCodeParse) Parse() ParseErrorList {
+ 	if csi.Branch == "" {
+ 		csi.Branch = "master"
+ 	}
+-	d.buildStrategy = csi.BuildStrategy
+ 	if csi.RepositoryURL == "" {
+ 		d.logger.Error("Git项目仓库地址不能为空", map[string]string{"step": "parse"})
+ 		d.errappend(ErrorAndSolve(FatalError, "Git项目仓库地址格式错误", SolveAdvice("modify_url", "请确认并修改仓库地址")))
+@@ -448,18 +447,21 @@ func (d *SourceCodeParse) Parse() ParseErrorList {
+ 		}
+ 	}
+ 
+-	//read rainbondfile
+-	rbdfileConfig, err := code.ReadRainbondFile(buildInfo.GetCodeBuildAbsPath())
++	return d.parseSourceDir(buildInfo.GetCodeBuildAbsPath(), csi)
++}
++
++func (d *SourceCodeParse) parseSourceDir(buildPath string, csi sources.CodeSourceInfo) ParseErrorList {
++	d.buildStrategy = csi.BuildStrategy
++	rbdfileConfig, err := code.ReadRainbondFile(buildPath)
+ 	if err != nil {
+ 		if err != code.ErrRainbondFileNotFound {
+ 			d.errappend(ErrorAndSolve(NegligibleError, "rainbondfile定义格式有误", "可以参考文档说明配置此文件定义应用属性"))
+ 		}
+ 	}
+-	//判断对象目录
+-	var buildPath = buildInfo.GetCodeBuildAbsPath()
+ 	//解析代码类型
+ 	var lang code.Lang
+-	if rbdfileConfig != nil && rbdfileConfig.Language != "" {
++	explicitLanguage := rbdfileConfig != nil && rbdfileConfig.Language != ""
++	if explicitLanguage {
+ 		lang = code.Lang(rbdfileConfig.Language)
+ 	} else {
+ 		lang, err = code.GetLangType(buildPath)
+@@ -494,9 +496,27 @@ func (d *SourceCodeParse) Parse() ParseErrorList {
+ 	if !spec.Conform {
+ 		return d.errors
+ 	}
+-	//如果是dockerfile 解析dockerfile文件
++	// Use the same Dockerfile candidates for the fallback and the paths offered to the console.
++	d.dockerfiles = code.FindDockerfiles(buildPath, 5, 20)
++	isCNB := strings.EqualFold(strings.TrimSpace(csi.BuildStrategy), "cnb")
++	runtimeInfo, err := code.CheckRuntimeByInventory(buildPath, lang, csi.BuildStrategy, csi.CNBInventory)
++	// Composite CNB detection returns nil, nil when only Dockerfile is viable.
++	// A Dockerfile beyond the shallow language scan can still yield ErrRuntimeNotSupport.
++	unavailable := err == code.ErrRuntimeNotSupport || (isCNB && err == nil && runtimeInfo == nil)
++	if unavailable && !explicitLanguage && len(d.dockerfiles) > 0 {
++		lang = code.Dockerfile
++		d.Lang = lang
++		runtimeInfo = nil
++	} else if err == code.ErrRuntimeNotSupport {
++		d.errappend(ErrorAndSolve(FatalError, "代码选择的运行时版本不支持", "请参考文档查看平台各语言支持的Runtime版本"))
++		return d.errors
++	}
+ 	if lang == code.Dockerfile {
+-		if ok := d.parseDockerfileInfo(path.Join(buildPath, "Dockerfile")); !ok {
++		dockerfile := "Dockerfile"
++		if len(d.dockerfiles) > 0 {
++			dockerfile = d.dockerfiles[0]
++		}
++		if !d.parseDockerfileInfo(buildPath, dockerfile) {
+ 			return d.errors
+ 		}
+ 	}
+@@ -506,12 +526,7 @@ func (d *SourceCodeParse) Parse() ParseErrorList {
+ 			Value: "https://goproxy.cn",
+ 		}
+ 	}
+-	runtimeInfo, err := code.CheckRuntimeByInventory(buildPath, lang, csi.BuildStrategy, csi.CNBInventory)
+-	if err != nil && err == code.ErrRuntimeNotSupport {
+-		d.errappend(ErrorAndSolve(FatalError, "代码选择的运行时版本不支持", "请参考文档查看平台各语言支持的Runtime版本"))
+-		return d.errors
+-	}
+-	if strings.EqualFold(csi.BuildStrategy, "cnb") && len(csi.CNBInventory) > 0 && runtimeInfo != nil {
++	if isCNB && len(csi.CNBInventory) > 0 && runtimeInfo != nil {
+ 		if runtimeInfo["NODE_VERSION_SOURCE"] == "" && runtimeInfo["RUNTIMES_SOURCE"] == "" {
+ 			runtimeInfo["RUNTIMES_SOURCE"] = "default"
+ 			if runtimeInfo["RUNTIMES"] != "" || runtimeInfo["GOVERSION"] != "" {
+@@ -537,7 +552,7 @@ func (d *SourceCodeParse) Parse() ParseErrorList {
+ 	m := multi.NewMultiServiceI(lang.String())
+ 	if m != nil {
+ 		logrus.Infof("Lang: %s; start listing multi modules", lang.String())
+-		services, err := m.ListModules(buildInfo.GetCodeBuildAbsPath())
++		services, err := m.ListModules(buildPath)
+ 		if err != nil {
+ 			d.logger.Error("解析多模块项目失败", map[string]string{"step": "parse"})
+ 			d.errappend(ErrorAndSolve(FatalError, fmt.Sprintf("error listing modules: %v", err), "check source code for multi-modules"))
+@@ -625,13 +640,6 @@ func (d *SourceCodeParse) Parse() ParseErrorList {
+ 	// 多语言场景（如 "dockerfile,Node.js"）也需要设置 CNB 默认端口
+ 	d.applyCNBDefaultPorts(runtimeInfo)
+ 
+-	// 扫描所有 Dockerfile 文件
+-	// 参数：最大深度 5 层，最多返回 20 个文件
+-	d.dockerfiles = code.FindDockerfiles(buildPath, 5, 20)
+-	if len(d.dockerfiles) > 0 {
+-		logrus.Infof("Found %d Dockerfile(s) in source code", len(d.dockerfiles))
+-	}
+-
+ 	return d.errors
+ }
+ 
+@@ -833,8 +841,14 @@ func removeQuotes(value string) string {
+ 	return value
+ }
+ 
+-func (d *SourceCodeParse) parseDockerfileInfo(dockerfile string) bool {
+-	commands, err := sources.ParseFile(dockerfile)
++func (d *SourceCodeParse) parseDockerfileInfo(buildPath, dockerfile string) bool {
++	file, err := os.OpenInRoot(buildPath, dockerfile)
++	if err != nil {
++		d.errappend(ErrorAndSolve(FatalError, err.Error(), "请确认Dockerfile路径是否正确"))
++		return false
++	}
++	defer file.Close()
++	commands, err := sources.ParseReader(file)
+ 	if err != nil {
+ 		d.errappend(ErrorAndSolve(FatalError, err.Error(), "请确认Dockerfile格式是否符合规范"))
+ 		return false
+```
+
+**File**: `builder/parser/source_dockerfile_fallback_test.go` (added, +77/-0)
+```diff
+@@ -0,0 +1,77 @@
++package parser
++
++import (
++	"os"
++	"path/filepath"
++	"testing"
++
++	"github.com/goodrain/rainbond/builder/parser/code"
++	"github.com/goodrain/rainbond/builder/sources"
++	"github.com/goodrain/rainbond/event"
++)
++
++// capability_id: rainbond.source-detect.dockerfile-runtime-fallback
++func TestSourceRuntimeDockerfileFallback(t *testing.T) {
++	catalog := map[string][]code.CNBVersion{"nodejs": {{Version: "22.14.0", Default: true}}}
++	for _, tc := range []struct {
++		name, dockerfile, node  string
++		explicitNode, noCatalog bool
++		wantLang                code.Lang
++		wantError               bool
++	}{
++		{name: "unsupported version", dockerfile: "Dockerfile", node: "14.x", wantLang: code.Dockerfile},
++		{name: "missing inventory", dockerfile: "Dockerfile", node: "22.x", noCatalog: true, wantLang: code.Dockerfile},
++		{name: "nested Dockerfile", dockerfile: "services/api/Dockerfile", node: "14.x", wantLang: code.Dockerfile},
++		{name: "Dockerfile outside shallow language scan", dockerfile: "deploy/containers/api/Dockerfile", node: "14.x", wantLang: code.Dockerfile},
++		{name: "supported version keeps both options", dockerfile: "Dockerfile", node: "22.x", wantLang: "dockerfile,Node.js"},
++		{name: "no Dockerfile", node: "14.x", wantError: true},
++		{name: "explicit language", dockerfile: "Dockerfile", node: "14.x", explicitNode: true, wantError: true},
++	} {
++		t.Run(tc.name, func(t *testing.T) {
++			dir := t.TempDir()
++			write := func(name, body string) {
++				t.Helper()
++				file := filepath.Join(dir, name)
++				if err := os.MkdirAll(filepath.Dir(file), 0755); err != nil {
++					t.Fatal(err)
++				}
++				if err := os.WriteFile(file, []byte(body), 0600); err != nil {
++					t.Fatal(err)
++				}
++			}
++			write("package.json", `{"name":"demo","engines":{"node":"`+tc.node+`"}}`)
++			if tc.dockerfile != "" {
++				write(tc.dockerfile, "FROM scratch\nEXPOSE 9090\n")
++			}
++			if tc.explicitNode {
++				write("rainbondfile", "language: Node.js\n")
++			}
++			csi := sources.CodeSourceInfo{ServerType: "git", BuildStrategy: "cnb", CNBInventory: catalog}
++			if tc.noCatalog {
++				csi.CNBInventory = nil
++			}
++			d := CreateSourceCodeParse("", event.GetTestLogger()).(*SourceCodeParse)
++			errs := d.parseSourceDir(dir, csi)
++			if tc.wantError {
++				if !errs.IsFatalError() || errs[0].ErrorInfo != "代码选择的运行时版本不支持" {
++					t.Fatalf("expected unsupported runtime error, got %v", errs)
++				}
++				return
++			}
++			if len(errs) != 0 {
++				t.Fatal(errs)
++			}
++			info := d.GetServiceInfo()[0]
++			if info.Lang != tc.wantLang || len(info.Dockerfiles) != 1 || info.Dockerfiles[0] != tc.dockerfile {
++				t.Fatalf("got language %q, files %v; want %q with %q", info.Lang, info.Dockerfiles, tc.wantLang, tc.dockerfile)
++			}
++			if tc.wantLang == code.Dockerfile {
++				if info.RuntimeInfo != nil || len(info.Ports) != 1 || info.Ports[0].ContainerPort != 9090 {
++					t.Fatalf("expected Dockerfile port only, got ports %v, runtime %v", info.Ports, info.RuntimeInfo)
++				}
++			} else if info.RuntimeInfo == nil || info.RuntimeInfo.LanguageVersion != "22.14.0" {
++				t.Fatalf("supported runtime lost: %+v", info.RuntimeInfo)
++			}
++		})
++	}
++}
+```
+
+**File**: `test-manifest.json` (modified, +19/-0)
+```diff
+@@ -11900,6 +11900,25 @@
+       "test_type": "regression",
+       "status": "active"
+     },
++    {
++      "id": "rainbond.source-detect.dockerfile-runtime-fallback",
++      "title": "Select Dockerfile when the detected CNB runtime is unavailable",
++      "title_zh": "自动检测的运行时不可用时回退到 Dockerfile 构建",
++      "interface_type": "workflow",
++      "interface": "builder/parser.SourceCodeParse.Parse",
++      "code_paths": [
++        "builder/parser/source_code.go",
++        "builder/parser/code/runtime.go"
++      ],
++      "tests": [
++        {
++          "path": "builder/parser/source_dockerfile_fallback_test.go",
++          "selector": "TestSourceRuntimeDockerfileFallback"
++        }
++      ],
++      "test_type": "regression",
++      "status": "active"
++    },
+     {
+       "id": "rainbond.source-detect.dockerfile-subdir",
+       "title": "Detect Dockerfile in nested source directory",
+```
+
+**File**: `test-manifest.md` (modified, +11/-0)
+```diff
+@@ -604,6 +604,7 @@
+ | rainbond.share.slug-from-snapshot-deploy-version | Slug 分享使用请求中的快照部署版本 | active | regression | api/handler/share.ServiceShareHandle.Share | api/handler/share/service_share_test.go::TestServiceShareUsesRequestedDeployVersionForSlugShare |
+ | rainbond.source-args.default-cnb-ports | 为多语言项目应用默认 CNB 端口 | active | regression | builder/parser.applyCNBDefaultPorts | builder/parser/source_code_args_test.go::TestCNBDefaultPorts_MultiLanguage |
+ | rainbond.source-args.multi-language | 为多语言项目解析源码构建参数 | active | regression | builder/parser.SourceCodeParse.GetArgs | builder/parser/source_code_args_test.go::TestGetArgs_MultiLanguage |
++| rainbond.source-detect.dockerfile-runtime-fallback | 自动检测的运行时不可用时回退到 Dockerfile 构建 | active | regression | builder/parser.SourceCodeParse.Parse | builder/parser/source_dockerfile_fallback_test.go::TestSourceRuntimeDockerfileFallback |
+ | rainbond.source-detect.dockerfile-subdir | 识别子目录中的 Dockerfile | active | regression | builder/parser/code.GetLangType | builder/parser/code/language_matrix_test.go::TestGetLangType_DetectsDockerfileInSubDirectory |
+ | rainbond.source-detect.hidden-dockerfiles | 识别隐藏目录中的 Dockerfile | active | regression | builder/parser/code.FindDockerfiles | builder/parser/code/lang_test.go::TestFindDockerfilesInHiddenDirs |
+ | rainbond.source-detect.ignore-excluded-dirs | 扫描 Dockerfile 时忽略排除目录 | active | regression | builder/parser/code.FindDockerfiles | builder/parser/code/lang_test.go::TestFindDockerfilesIgnoreSpecificDirs |
+@@ -7039,6 +7040,16 @@
+ - 代码路径: `builder/parser/source_code.go`
+ - 测试路径: `builder/parser/source_code_args_test.go::TestGetArgs_MultiLanguage`
+ 
++### 自动检测的运行时不可用时回退到 Dockerfile 构建
++
++- Capability ID: `rainbond.source-detect.dockerfile-runtime-fallback`
++- 状态: `active`
++- 测试类型: `regression`
++- 接口类型: `workflow`
++- 业务入口: `builder/parser.SourceCodeParse.Parse`
++- 代码路径: `builder/parser/source_code.go`, `builder/parser/code/runtime.go`
++- 测试路径: `builder/parser/source_dockerfile_fallback_test.go::TestSourceRuntimeDockerfileFallback`
++
+ ### 识别子目录中的 Dockerfile
+ 
+ - Capability ID: `rainbond.source-detect.dockerfile-subdir`
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2877** (2026-12-26): fix: use the cluster image hub for delivery artifact publishing (@ZhangSetSail)
+- **PR #2876** (2026-12-25): fix: fall back to Dockerfile when the detected runtime is unsupported (@ZhangSetSail)
 - **PR #2874** (2026-12-15): fix(parser): split composite languages in CNB runtime detection (@ZhangSetSail)
 - **PR #2873** (2026-12-14): ci(release): allow explicit chart overwrite on release reissue (@ZhangSetSail)
 - **PR #2872** (2026-12-14): fix(vm): adapt KubeVirt VM domain spec for ARM64 nodes (@ZhangSetSail)
 - **PR #2871** (2026-12-14): chore: remove offline upgrade and build environment upload system (@ZhangSetSail)
-- **PR #2870** (2026-12-13): test(release): isolate REVIEWED_ROI_SOURCE_SHA in source assets tests (@ZhangSetSail)
-- **PR #2869** (2026-12-13): feat: persist TCP client IP preservation settings (@ZhangSetSail)
 
 ---
 
@@ -1691,37 +2472,41 @@ Co-authored-by: 张启航 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. parser): split composite languages in CNB runtime detection
+## X. use the cluster image hub for delivery artifact publishing
 
 **RULE**:
-When implementing operations in `builder/build/cnb/version_policy.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in goodrain/rainbond. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `api/controller/delivery_artifact.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in goodrain/rainbond. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b743ae73`: parser): split composite languages in CNB runtime detection. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ff0a6971`: use the cluster image hub for delivery artifact publishing. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `builder/build/cnb/version_policy.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `api/controller/delivery_artifact.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-// The CNB dispatcher treats composite language types (e.g. "dockerfile,Python", "Node.js,static")
-// by resolving the primary non-Dockerfile language.
-	return code.PrimaryRuntimeLang(lang)
+	"errors"
+	"net/http"
+
+	"github.com/goodrain/rainbond/api/handler/share"
+	result, err := handler.GetShareHandle().ShareArtifact(r.Context(), request)
+	if errors.Is(err, share.ErrDeliveryRegistryUnavailable) {
+		httputil.ReturnError(r, w, http.StatusServiceUnavailable, "Delivery image registry is unavailable")
+		return
+	}
+// DeliveryArtifactStatus returns the builder result for a delivery share.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// The CNB dispatcher already treats combined Node.js/static types as Node.js.
-	if strings.Contains(string(lang), string(code.Nodejs)) {
-		return code.Nodejs
-	}
-	return lang
+	"net/http"
+	result, err := handler.GetShareHandle().ShareArtifact(request)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b743ae73` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ff0a6971` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

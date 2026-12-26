@@ -485,8 +485,8 @@
     "sourceUrl": "https://huggingface.co/akhilaaa3/Jev-Omni",
     "sourceVersion": "hf-akhilaaa3-jev-omni",
     "license": "Open-Source",
-    "contentHash": "6368a79b74f63062b8614dd392aa778d84d7089c7a23336f1ac41f55661a47bf",
-    "lastHarvestedAt": "2026-12-23T23:25:38.678Z",
+    "contentHash": "a30363f3465d80ef8bf9845f1ec72ccd994ea77ece11b1d851320780e125ce05",
+    "lastHarvestedAt": "2026-12-26T19:17:48.799Z",
     "learningId": "learn-huggingface-akhilaaa3-jev-omni"
   },
   "hf-xiaomimimo-mimo-v2.6-distill-qwen-9b": {
@@ -2363,10 +2363,10 @@
     "repository": "dathere/qsv",
     "platform": "github",
     "sourceUrl": "https://github.com/dathere/qsv",
-    "sourceVersion": "524b9386",
+    "sourceVersion": "d9cd21ba",
     "license": "NOASSERTION",
-    "contentHash": "5574a172b8340e620d2e67cd9b78e922fa1c6e66773105e1ba176f6077b62c6f",
-    "lastHarvestedAt": "2026-12-26T12:54:16.182Z",
+    "contentHash": "0bb259f7a56e47dbbd2e785a649ca144b4eb76f9fb77844524dbeb33631b9d92",
+    "lastHarvestedAt": "2026-12-26T19:18:02.364Z",
     "learningId": "learn-github-dathere-qsv"
   },
   "assistant-ui-assistant-ui": {
@@ -2623,10 +2623,10 @@
     "repository": "goodrain/rainbond",
     "platform": "github",
     "sourceUrl": "https://github.com/goodrain/rainbond",
-    "sourceVersion": "ff3302e3",
+    "sourceVersion": "ff0a6971",
     "license": "NOASSERTION",
-    "contentHash": "aa0180c4de9e68947562eb74de1271992eddcce69af5c93ab3273b7f5cec4ae1",
-    "lastHarvestedAt": "2026-12-15T17:56:08.742Z",
+    "contentHash": "594ef1e75cfacd56f3383f45e4064b86f6eb5d4730d02b800ac2659c52ecc4ea",
+    "lastHarvestedAt": "2026-12-26T19:17:56.019Z",
     "learningId": "learn-github-goodrain-rainbond"
   },
   "bee-san-ciphey": {
@@ -12353,10 +12353,10 @@
     "repository": "CaviraOSS/LongMemory",
     "platform": "github",
     "sourceUrl": "https://github.com/CaviraOSS/LongMemory",
-    "sourceVersion": "5b9f21de",
+    "sourceVersion": "5191fdb7",
     "license": "Apache-2.0",
-    "contentHash": "1fc3f36ff7f0c95f212961bfebbad708ae21554f8dd0a318685a8425a43cd57a",
-    "lastHarvestedAt": "2026-12-25T07:14:17.517Z",
+    "contentHash": "a6d61835685c9a1b72d86908855047782bfd2a238e2d0d86ad2aaf2ff71fb977",
+    "lastHarvestedAt": "2026-12-26T19:17:59.362Z",
     "learningId": "learn-github-caviraoss-longmemory"
   },
   "hf-comfy-org-relayvsr": {

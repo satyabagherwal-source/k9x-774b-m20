@@ -22073,3 +22073,7 @@ Every entry in this ledger must capture:
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `438985a8` | Multi-dimensional audit evidence | 2026-12-26T18:37:44.058Z |
 | `learn-huggingface-comfy-org-qwen-image-2-1` | `https://huggingface.co/Comfy-Org/Qwen-Image-2.1` | `hf-comfy-o` | Multi-dimensional audit evidence | 2026-12-26T18:55:25.452Z |
 | `learn-github-authelia-authelia` | `https://github.com/authelia/authelia` | `2e6726c6` | Multi-dimensional audit evidence | 2026-12-26T18:55:38.500Z |
+| `learn-huggingface-akhilaaa3-jev-omni` | `https://huggingface.co/akhilaaa3/Jev-Omni` | `hf-akhilaa` | Multi-dimensional audit evidence | 2026-12-26T19:17:48.799Z |
+| `learn-github-goodrain-rainbond` | `https://github.com/goodrain/rainbond` | `ff0a6971` | Multi-dimensional audit evidence | 2026-12-26T19:17:56.019Z |
+| `learn-github-caviraoss-longmemory` | `https://github.com/CaviraOSS/LongMemory` | `5191fdb7` | Multi-dimensional audit evidence | 2026-12-26T19:17:59.362Z |
+| `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `d9cd21ba` | Multi-dimensional audit evidence | 2026-12-26T19:18:02.364Z |

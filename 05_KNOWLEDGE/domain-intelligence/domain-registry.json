@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-26T18:55:54.758Z",
+  "last_updated": "2026-12-26T19:18:11.508Z",
   "total_records": 4859,
   "domains": {
     "A": {
@@ -11514,8 +11514,8 @@
       "title": "Research & Knowledge Intelligence: akhilaaa3/Jev-Omni Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-akhilaaa3-jev-omni-research-knowledge-intelligence-akhilaaa3-jev-omni-core-in.md",
       "repository": "akhilaaa3/Jev-Omni",
-      "content_hash": "a723ed641bf0b2a61c0ac1052bb5aa4afa8a162b33471378eda8a1300798eded",
-      "created_at": "2026-12-19T01:52:41.879Z"
+      "content_hash": "d194636837afe31e2845837b153c8f4ee994a79fabbadaacfa8360868bf1b650",
+      "created_at": "2026-12-26T19:17:49.180Z"
     },
     "domain_intelligence-technical-construction-intelligence-mintplex-labs-anything-llm-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-mintplex-labs-anything-llm-core-invariants",
@@ -11574,8 +11574,8 @@
       "title": "Research & Knowledge Intelligence: hf-akhilaaa3-jev-omni-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-akhilaaa3-jev-omni-learnings-research-knowledge-intelligence-hf-akhilaaa3-jev.md",
       "repository": "hf-akhilaaa3-jev-omni-learnings",
-      "content_hash": "e1affc2db0239c063459ce4fc456cfb988cdf7d65acea3186ebec533f1a85373",
-      "created_at": "2026-12-19T01:53:02.426Z"
+      "content_hash": "946112395db292490a757bf667337c776324cef77aaec4b2b2cdf93aae9fdf76",
+      "created_at": "2026-12-26T19:18:06.953Z"
     },
     "domain_intelligence-technical-construction-intelligence-mintplex-labs-anything-llm-learnings-core-in": {
       "record_id": "domain_intelligence-technical-construction-intelligence-mintplex-labs-anything-llm-learnings-core-in",
@@ -14916,8 +14916,8 @@
       "title": "Architecture Intelligence: dathere/qsv Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-architecture-intelligence-dathere-qsv-core-invariants.md",
       "repository": "dathere/qsv",
-      "content_hash": "398fac8b2a106e171c4891c82558a06b10bf7db7d71903ff437256e6da79677a",
-      "created_at": "2026-12-26T12:54:16.948Z"
+      "content_hash": "bcad2663fd20790ed77584a46efd03774495a8aa535d5e131d1caa0b141daa73",
+      "created_at": "2026-12-26T19:18:03.119Z"
     },
     "DOM-D-F5645095": {
       "record_id": "DOM-D-F5645095",
@@ -24543,8 +24543,8 @@
       "title": "Technical Construction Intelligence: goodrain/rainbond Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-goodrain-rainbond-technical-construction-intelligence-goodrain-rainbond-core-inv.md",
       "repository": "goodrain/rainbond",
-      "content_hash": "63cd1e142b747206a91dd2fae16e360ad5eba5ce394b3512146bafd2bcec4c3c",
-      "created_at": "2026-12-15T17:56:09.374Z"
+      "content_hash": "0d5d749349b02b014682908faa9d8e9a0df26b7113c384709892a32e4ebbad23",
+      "created_at": "2026-12-26T19:17:56.774Z"
     },
     "domain_intelligence-search-distribution-intelligence-seekstorm-seekstorm-core-invariants": {
       "record_id": "domain_intelligence-search-distribution-intelligence-seekstorm-seekstorm-core-invariants",
@@ -24612,8 +24612,8 @@
       "title": "Technical Construction Intelligence: goodrain-rainbond-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-goodrain-rainbond-learnings-technical-construction-intelligence-goodrain-rainbon.md",
       "repository": "goodrain-rainbond-learnings",
-      "content_hash": "a602718953ea83fec0a5b5c93121bd057bf44c1e60ceb622f5250626a8b82a8b",
-      "created_at": "2026-12-15T17:56:48.476Z"
+      "content_hash": "aa668f12dc1278170fb4282ad9a947ba6da4f98029ae69e1470fe8cf647e8ea4",
+      "created_at": "2026-12-26T19:18:09.811Z"
     },
     "domain_intelligence-search-distribution-intelligence-seekstorm-seekstorm-learnings-core-invariants": {
       "record_id": "domain_intelligence-search-distribution-intelligence-seekstorm-seekstorm-learnings-core-invariants",
@@ -48893,8 +48893,8 @@
       "title": "Technical Construction Intelligence: CaviraOSS/LongMemory Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-caviraoss-longmemory-technical-construction-intelligence-caviraoss-longmemory-co.md",
       "repository": "CaviraOSS/LongMemory",
-      "content_hash": "48248685041df2227c121682d53ef76a050ec13421a1333d42658bc8d4e298ff",
-      "created_at": "2026-12-25T07:14:18.221Z"
+      "content_hash": "eb65d79727c4d30692d351842fbc2e17a9b3042c2e49d38064ec909be9f4fe91",
+      "created_at": "2026-12-26T19:18:00.125Z"
     },
     "domain_intelligence-technical-construction-intelligence-caviraoss-longmemory-learnings-core-invarian": {
       "record_id": "domain_intelligence-technical-construction-intelligence-caviraoss-longmemory-learnings-core-invarian",
@@ -48902,8 +48902,8 @@
       "title": "Technical Construction Intelligence: caviraoss-longmemory-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-caviraoss-longmemory-learnings-technical-construction-intelligence-caviraoss-lon.md",
       "repository": "caviraoss-longmemory-learnings",
-      "content_hash": "71a6813ff12792b1e5f3d442b399fbecff41f14bf06dd2796a467ecdb71294c3",
-      "created_at": "2026-12-25T07:14:26.548Z"
+      "content_hash": "88ced0f1b3d99cc7fb9b29002846dd042939ebf6eb58044fcb308e3236736e61",
+      "created_at": "2026-12-26T19:18:11.508Z"
     },
     "DOM-H-82FF7827": {
       "record_id": "DOM-H-82FF7827",

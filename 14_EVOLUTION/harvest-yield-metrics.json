@@ -1,38 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-26T18:55:38.509Z",
-  "total_cycles_completed": 20671,
-  "total_learnings_persisted": 20671,
-  "total_rules_promoted": 17389,
+  "last_updated": "2026-12-26T19:18:02.371Z",
+  "total_cycles_completed": 20675,
+  "total_learnings_persisted": 20675,
+  "total_rules_promoted": 17392,
   "history": [
-    {
-      "timestamp": "2026-12-25T10:29:03.636Z",
-      "repository": "flyhero/antumi",
-      "learningId": "learn-github-flyhero-antumi",
-      "promotedRulesCount": 3,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-25T10:54:42.549Z",
-      "repository": "NeuralNomadsAI/CodeNomad",
-      "learningId": "learn-github-neuralnomadsai-codenomad",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-25T10:54:57.184Z",
-      "repository": "NucleoidAI/Nucleoid",
-      "learningId": "learn-github-nucleoidai-nucleoid",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-25T11:16:15.709Z",
-      "repository": "neuphonic/neutts-mini-1",
-      "learningId": "learn-huggingface-neuphonic-neutts-mini-1",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-25T11:16:24.467Z",
       "repository": "seo-skills/seo-audit-skill",
@@ -1402,6 +1374,34 @@
       "timestamp": "2026-12-26T18:55:38.509Z",
       "repository": "authelia/authelia",
       "learningId": "learn-github-authelia-authelia",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-26T19:17:48.806Z",
+      "repository": "akhilaaa3/Jev-Omni",
+      "learningId": "learn-huggingface-akhilaaa3-jev-omni",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-26T19:17:56.025Z",
+      "repository": "goodrain/rainbond",
+      "learningId": "learn-github-goodrain-rainbond",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-26T19:17:59.370Z",
+      "repository": "CaviraOSS/LongMemory",
+      "learningId": "learn-github-caviraoss-longmemory",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-26T19:18:02.371Z",
+      "repository": "dathere/qsv",
+      "learningId": "learn-github-dathere-qsv",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

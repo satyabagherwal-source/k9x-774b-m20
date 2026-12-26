@@ -43,9 +43,9 @@
   "gravitl-netmaker": {
     "name": "netmaker",
     "officialUrl": "https://github.com/gravitl/netmaker",
-    "lastChecked": "2026-12-26T07:20:24.952Z",
+    "lastChecked": "2026-12-26T19:17:52.333Z",
     "revisionIdentifier": "33388992",
-    "lastVerified": "2026-12-26T07:20:24.952Z"
+    "lastVerified": "2026-12-26T19:17:52.333Z"
   },
   "mintplex-labs-anything-llm": {
     "name": "anything-llm",
@@ -66,8 +66,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-26T18:55:42.942Z",
-    "lastVerified": "2026-12-26T18:55:42.942Z",
+    "lastChecked": "2026-12-26T19:18:06.261Z",
+    "lastVerified": "2026-12-26T19:18:06.261Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -126,22 +126,21 @@
     "lastVerified": "2026-12-26T07:36:32.283Z"
   },
   "dathere-qsv": {
-    "name": "qsv",
+    "name": "dathere/qsv",
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-26T17:24:30.593Z",
-    "lastVerified": "2026-12-26T17:24:30.593Z",
+    "lastChecked": "2026-12-26T19:18:01.059Z",
+    "lastVerified": "2026-12-26T19:18:01.059Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
-    "contentHash": "5574a172b8340e620d2e67cd9b78e922fa1c6e66773105e1ba176f6077b62c6f",
+    "contentHash": "0bb259f7a56e47dbbd2e785a649ca144b4eb76f9fb77844524dbeb33631b9d92",
     "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "524b9386"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "sxyazi-yazi": {
     "name": "yazi",
@@ -1970,5 +1969,70 @@
     "lastChecked": "2026-12-26T18:55:34.151Z",
     "revisionIdentifier": "4eab5f9b",
     "lastVerified": "2026-12-26T18:55:34.151Z"
+  },
+  "tach-org-tach": {
+    "name": "tach",
+    "officialUrl": "https://github.com/tach-org/tach",
+    "lastChecked": "2026-12-26T19:17:42.312Z",
+    "revisionIdentifier": "7c27c816",
+    "lastVerified": "2026-12-26T19:17:42.312Z"
+  },
+  "hf-akhilaaa3-jev-omni": {
+    "name": "akhilaaa3/Jev-Omni",
+    "officialUrl": "https://huggingface.co/akhilaaa3/Jev-Omni",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-26T19:17:44.826Z",
+    "lastVerified": "2026-12-26T19:17:44.826Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-akhilaaa3-jev-omni",
+    "contentHash": "a30363f3465d80ef8bf9845f1ec72ccd994ea77ece11b1d851320780e125ce05",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "welldone-software-why-did-you-render": {
+    "name": "why-did-you-render",
+    "officialUrl": "https://github.com/welldone-software/why-did-you-render",
+    "lastChecked": "2026-12-26T19:17:47.300Z",
+    "revisionIdentifier": "3ec3512d",
+    "lastVerified": "2026-12-26T19:17:47.300Z"
+  },
+  "goodrain-rainbond": {
+    "name": "goodrain/rainbond",
+    "officialUrl": "https://github.com/goodrain/rainbond",
+    "sourceType": "github",
+    "technology": "Go",
+    "lastChecked": "2026-12-26T19:17:54.078Z",
+    "lastVerified": "2026-12-26T19:17:54.078Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-goodrain-rainbond",
+    "contentHash": "594ef1e75cfacd56f3383f45e4064b86f6eb5d4730d02b800ac2659c52ecc4ea",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 3,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "caviraoss-longmemory": {
+    "name": "CaviraOSS/LongMemory",
+    "officialUrl": "https://github.com/CaviraOSS/LongMemory",
+    "sourceType": "github",
+    "technology": "TypeScript",
+    "lastChecked": "2026-12-26T19:17:58.021Z",
+    "lastVerified": "2026-12-26T19:17:58.021Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-caviraoss-longmemory",
+    "contentHash": "a6d61835685c9a1b72d86908855047782bfd2a238e2d0d86ad2aaf2ff71fb977",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 10,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   }
 }

@@ -4,22 +4,22 @@
 {
   "source_repository": "CaviraOSS/LongMemory",
   "source_url": "https://github.com/CaviraOSS/LongMemory",
-  "source_version": "5b9f21de",
+  "source_version": "5191fdb7",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-25T07:14:17.877Z",
+  "timestamp": "2026-12-26T19:17:59.766Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-caviraoss-longmemory",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [CaviraOSS/LongMemory](https://github.com/CaviraOSS/LongMemory) (Revision: `5b9f21de`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-25T07:14:17.877Z`  
+> **Provenance**: Harvested from [CaviraOSS/LongMemory](https://github.com/CaviraOSS/LongMemory) (Revision: `5191fdb7`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-26T19:17:59.766Z`  
 > **Learning ID**: `learn-github-caviraoss-longmemory`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `CaviraOSS/LongMemory` (Commit: `5b9f21de`)
+- **Target Repository**: `CaviraOSS/LongMemory` (Commit: `5191fdb7`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/caviraoss-longmemory-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/CaviraOSS/LongMemory](https://github.com/CaviraOSS/LongMemory))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-25T07:14:15.900Z  
+> **Harvest Timestamp**: 2026-12-26T19:17:58.021Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1048,7 +1048,7 @@ export function permission_contract(permission: connector_permission): Partial<C
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `81adcd0e` (2026-12-24)
+### Incident Patch 1: `7bba80c3` (2026-12-24)
 **Commit Message**: fix(security): close two Qedix findings — path traversal in dashboard proxy and :: wildcard bind
 
 **File**: `dashboard/app/api/longmemory/[...path]/route.ts` (modified, +12/-0)
@@ -1137,13 +1137,358 @@ Observed empirical fixes and code patches:
      if (!value) return false;
 ```
 
+---
+
+### Incident Patch 2: `1e8cfecc` (2026-12-26)
+**Commit Message**: fix(core): ground a memory only to a fact that states its claims
+
+Without a grounding_ref, ingest attached the top WorldDB search hit. Search
+returns every fact that shares a word with the memory, so "the" was enough to
+ground an unrelated claim and let it pass strict and world-grounded recall.
+
+Attach the first hit that states every claim of the memory, comparing the
+extracted topic, speaker and object. Keep the ref-to-node index on the current
+revision of an updated fact, because the speaker is read from that node and the
+grounds edge points to it. An explicit grounding_ref and WorldDBAdapter.search
+are unchanged.
+
+**File**: `CHANGELOG.md` (modified, +9/-0)
+```diff
+@@ -18,6 +18,15 @@ All notable changes to LongMemory are documented here. The current project
+ follows Semantic Versioning. The archived pre-rewrite releases are retained at
+ the end of this file for historical context.
+ 
++## [Unreleased]
++
++### Fixed
++
++- Ingest no longer grounds a memory to an external fact that only shares words
++  with it. Without a `grounding_ref`, a fact is attached only when it states
++  every claim of the memory. Before, one common word such as "the" was enough
++  for an unrelated claim to pass strict and world-grounded recall.
++
+ ## [2.1.6] - 2026-12-24
+ 
+ ### Security
+```
+
+**File**: `docs/grounding.md` (modified, +3/-1)
+```diff
+@@ -49,7 +49,9 @@ Exocortex facts are reached through a `WorldDBAdapter` (`get`, `search`,
+ ## Grounding
+ 
+ A subjective memory may be _grounded_ to an external fact through a grounds
+-link. Grounding is scored and explainable:
++link. Ingest creates the link when the memory names a `grounding_ref`, or when a
++fact states every claim the memory makes (see [ingest](ingest.md)). Grounding is
++scored and explainable:
+ 
+ ```
+ grounding_score = sigmoid(
+```
+
+**File**: `docs/ingest.md` (modified, +5/-1)
+```diff
+@@ -65,7 +65,11 @@ take precedence over text inference.
+ - Subjective statements become **endocortex** nodes.
+ - A subjective statement can name `grounding_ref`; otherwise the engine searches
+   current WorldDB facts and creates an executable `grounds` edge when a matching
+-  exocortex node exists.
++  exocortex node exists. A fact matches when every claim extracted from
++  the memory is also extracted from the fact, with the same topic, speaker, and
++  object. Sharing words, or giving the same subject another value, is not a
++  match. To ground a paraphrase, or to tie a memory to a fact it disagrees with,
++  pass `grounding_ref` through the library or the REST API.
+ 
+ Every factual claim receives `valid_from`, `valid_to`, `observed_at`, and
+ `recorded_at`. Endocortex facts require grounding by default; preferences remain
+```
+
+**File**: `src/core/engine/audit_batch1.test.ts` (modified, +107/-0)
+```diff
+@@ -503,3 +503,110 @@ test('LM-29 legacy stores without world_placements reopen and ingest without cra
+         remove();
+     }
+ });
++
++const grounding_fixture = async (fact: string) => {
++    const memory = createMemory({ store: 'memory', now: () => at });
++    const external = (await memory.ingest({
++        user_id: 'u1', text: fact, at, external: true, source: { id: 'ops-api', kind: 'api', reliability: 0.95 },
++    })).node;
++    return { memory, fact_ref: external.grounding.worlddb_ref as string };
++};
++
++for (const [reason, fact, text] of [
++    ['shares only function words', 'The weather in Oslo is rainy.', 'The staging database password rotation is on Friday.'],
++    ['shares one content word', 'The server is in Finland.', 'The server password is rotated weekly.'],
++    ['gives the same subject another value', 'The server is in Finland.', 'The server is in Germany.'],
++    ['negates the statement', 'The server is not in Finland.', 'The server is in Finland.'],
++    ['covers only one of two claims', 'The server is in Finland.', 'The server is in Finland. The database is in Germany.'],
++]) {
++    test(`ingest does not ground a memory to a fact that ${reason}`, async () => {
++        const { memory } = await grounding_fixture(fact);
++        const result = await memory.ingest({ user_id: 'u1', text, at });
++        assert.deepEqual(result.node.grounding, { worlddb_ref: null, source_ids: [], grounding_score: 0 });
++        assert.equal(result.edges.some((edge) => edge.type === 'grounds'), false);
++
++        const strict = await memory.recall({ text, mode: 'strict', now: at }) as StrictRecallResult;
++        assert.equal(strict.items.some((item) => item.node.id === result.node.id), false);
++        const grounded = await memory.recall({ text, mode: 'world_grounded', now: at }) as GroundedRecallResult;
++        assert.equal(grounded.items.length, 0);
++        await memory.close();
++    });
++}
++
++for (const [claim, fact, text] of [
++    ['a located_in claim', 'The server is currently in Finland.', 'the server is in Finland'],
++    ['a copula claim', 'The release artifact is signed before tagging.', 'The release artifact is signed before tagging'],
++    ['a claim wrapped over two lines', 'The server is in the Helsinki\ndata center.', 'The server is in the Helsinki data center.'],
++    ['the claim with other spacing', 'The  server is in the  data center.', 'The server is in the data center.'],
++    ['the claim among others', 'The database is in Germany. The server is in Finland.', 'The server is in Finland.'],
++]) {
++    test(`ingest grounds a memory to an external fact that states ${claim}`, async () => {
++        const { memory, fact_ref } = await grounding_fixture(fact);
++        const result = await memory.ingest({ user_id: 'u1', text, at });
++        assert.equal(result.node.grounding.worlddb_ref, fact_ref);
++        assert.equal(result.edges.filter((edge) => edge.type === 'grounds').length, 1);
++
++        const strict = await memory.recall({ text, mode: 'strict', now: at }) as StrictRecallResult;
++        assert.ok(strict.items.some((item) => item.node.id === result.node.id));
++        const grounded = await memory.recall({ text, mode: 'world_grounded', now: at }) as GroundedRecallResult;
++        assert.deepEqual(grounded.items.map((item) => [item.node.id, item.fact_ref]), [[result.node.id, fact_ref]]);
++        await memory.close();
++    });
++}
++
++test('ingest skips a higher-ranked search hit that does not state the claim', async () => {
++    const memory = createMemory({ store: 'memory', now: () => at });
++    const source = { id: 'ops-api', kind: 'api' as const, reliability: 0.95 };
++    // Both facts share every word of the memory, so search breaks the tie by ref.
++    await memory.ingest({
++        user_id: 'u1', text: 'The old server is in Finland and the new one is in Germany.', at, external: true, source, grounding_ref: 'fact:a',
++    });
++    await memory.ingest({ user_id: 'u1', text: 'The new server is in Finland.', at, external: true, source, grounding_ref: 'fact:b' });
++    const result = await memory.ingest({ user_id: 'u1', text: 'The new server is in Finland.', at: at + 1 });
++    assert.equal(result.node.grounding.worlddb_ref, 'fact:b');
++    await memory.close();
++});
++
++for (const text of ["I'm in Paris.", 'Contact me via alice@example.com.']) {
++    test(`ingest compares speakers when it grounds "${text}"`, async () => {
++        const memory = createMemory({ store: 'memory', now: () => at });
++        const external = (await memory.ingest({
++            user_id: 'u1', text, at, speaker: 'Alice', external: true, source: { id: 'ops-api', kind: 'api', reliability: 0.95 },
++        })).node;
++        const same = await memory.ingest({ user_id: 'u1', text, at, speaker: 'Alice' });
++        assert.equal(same.node.grounding.worlddb_ref, external.grounding.worlddb_ref);
++        const other = await memory.ingest({ user_id: 'u1', text, at, speaker: 'Bob' });
++        assert.equal(other.node.
+```
+
+**File**: `src/core/engine/claim_extractor.ts` (modified, +5/-0)
+```diff
+@@ -156,6 +156,11 @@ export function claims_conflict(left: ExtractedClaim, right: ExtractedClaim): bo
+     return left.topic === right.topic && left.object !== right.object;
+ }
+ 
++export function claims_match(left: ExtractedClaim, right: ExtractedClaim): boolean {
++    const same = (a: string, b: string): boolean => a.replace(/\s+/g, ' ') === b.replace(/\s+/g, ' ');
++    return same(left.topic, right.topic) && same(left.object, right.object);
++}
++
+ export function render_claim(claim: ExtractedClaim): string {
+     return claim.predicate.startsWith('table:')
+         ? `${claim.subject}: ${claim.predicate.slice(6)} = ${claim.object}`
+```
+
+**File**: `src/core/engine/ingest_engine.ts` (modified, +32/-9)
+```diff
+@@ -33,7 +33,7 @@ import { default_node_state } from '../types/node_state.js';
+ import { manual_provenance } from '../types/provenance.js';
+ import type { World } from '../types/world.js';
+ import { WorldGraph } from '../worlds/recursive_world.js';
+-import { claims_conflict, extract_claims, summarize_claims, type ExtractedClaim } from './claim_extractor.js';
++import { claims_conflict, claims_match, extract_claims, summarize_claims, type ExtractedClaim } from './claim_extractor.js';
+ import { extract_facets } from './facet_extractor.js';
+ import { IngestTransaction } from './ingest_transaction.js';
+ import { parse_perception, type MemoryEvent, type ParsedPerception } from './perception_parser.js';
+@@ -183,6 +183,16 @@ function node_claims(node: HydroNode): readonly ExtractedClaim[] {
+     return node.content.claims ?? extract_claims(node.content.raw);
+ }
+ 
++const is_current = (node: HydroNode): boolean => node.state.status === 'active' && node.temporal.superseded_at === null;
++
++// an index keeps one node per key: a current node before a superseded one, then the latest.
++function replaces(node: HydroNode, prior: HydroNode | undefined): boolean {
++    if (!prior) return true;
++    if (is_current(node) !== is_current(prior)) return is_current(node);
++    return prior.temporal.valid_from < node.temporal.valid_from
++        || (prior.temporal.valid_from === node.temporal.valid_from && prior.temporal.observed_at <= node.temporal.observed_at);
++}
++
+ // unlike claims[0], resolves the specific claim a topic key was registered from,
+ // so a turn with several clauses reconciles each one against its own history.
+ function claim_by_topic(node: HydroNode, topic: string): ExtractedClaim | undefined {
+@@ -423,7 +433,23 @@ export class IngestEngine {
+     private find_grounding(parsed: ParsedPerception, fact: GroundedFact | null): GroundedFact | null {
+         if (fact) return fact;
+         if (parsed.event.grounding_ref) return this.worlddb.get(parsed.event.grounding_ref);
+-        return this.worlddb.search(parsed.text)[0] ?? null;
++        if (parsed.claims.length === 0) return null;
++        // Search ranks by shared words, so a hit is evidence only when it states every claim of the memory.
++        // Checking the claims' words first avoids extracting claims from every hit.
++        const words = parsed.claims.flatMap((claim) => claim.object.split(/\s+/));
++        this.ensure_relationship_indexes();
++        return this.worlddb.search(parsed.text).find((hit) => {
++            const text = hit.statement.toLowerCase();
++            if (!words.every((word) => text.includes(word))) return false;
++            const stated = this.fact_claims(hit);
++            return parsed.claims.every((claim) => stated.some((other) => claims_match(claim, other)));
++        }) ?? null;
++    }
++
++    // The fact's node knows who spoke, which the statement alone does not. Adapter facts can lack a node or outdate it.
++    private fact_claims(fact: GroundedFact): readonly ExtractedClaim[] {
++        const node = this.graph.get_node(this.grounding_nodes.get(fact.ref) ?? '');
++        return node?.content.raw.trim() === fact.statement ? node_claims(node) : extract_claims(fact.statement);
+     }
+ 
+     private contract_for(parsed: ParsedPerception, world: World, grounded: boolean): Contract {
+@@ -554,19 +580,16 @@ export class IngestEngine {
+     private register_relationship_node(node: HydroNode): void {
+         // register every claim the node carries as the "current" pointer for its topic,
+         // not just the first one, so later clauses remain reachable for future reconciliation.
+-        if (node.metadata.project_event_kind !== 'session_turn' && node.state.status === 'active' && node.temporal.superseded_at === null) {
++        if (node.metadata.project_event_kind !== 'session_turn' && is_current(node)) {
+             for (const claim of node_claims(node)) {
+                 const key = relationship_key(node.world.world_id, node.metadata.user_id ?? node.provenance.created_by, claim.topic);
+                 const prior_id = this.current_claim_nodes.get(key);
+                 const prior = prior_id ? this.graph.get_node(prior_id) : undefined;
+-                if (!prior || prior.state.status !== 'active' || prior.temporal.superseded_at !== null
+-                    || prior.temporal.valid_from < node.temporal.valid_from
+-                    || (prior.temporal.valid_from === node.temporal.valid_from && prior.temporal.observed_at <= node.temporal.observed_at)) {
+-                    this.current_claim_nodes.set(key, node.id);
+-                }
++                if (replaces(node, prior)) this.current_claim_nodes.set(key, node.id);
+             }
+         }
+-        if (node.world.zone === 'exocortex' && node.grounding.worlddb_ref) this.grounding_nodes.set(node.grounding.worlddb_ref, node.id);
++        const fact_ref = node.world.zone === 'exocortex' ? node.grounding.worlddb_ref : null;
++        if (fact_ref && replaces(node, this.graph.ge
+```
+
+---
+
+### Incident Patch 3: `905eec2c` (2026-12-22)
+**Commit Message**: Merge pull request #253 from sarankumar1325/fix/rest-connector-zero-total-size
+
+# Conflicts:
+#	CHANGELOG.md
+
+**File**: `CHANGELOG.md` (modified, +3/-0)
+```diff
+@@ -96,6 +96,9 @@ the end of this file for historical context.
+ - RSS, Atom and sitemap connectors decode numeric character references
+   (`&#039;`, `&#x2014;`) and `&apos;` in titles, links and summaries, which were
+   shown as written.
++- A REST connector that reads a total (`total_path`) or item size (`fields.size`)
++  of 0 reports 0 instead of null, so an empty collection or a zero-byte item is
++  no longer shown as unknown.
+ - A path parameter of the HTTP API whose percent escape does not decode, such as
+   `/v1/explain/%E0%A4%A`, is answered with a 400 `validation_error` instead of
+   a 500 `internal_error`.
+```
+
+**File**: `src/connectors/transports/rest.ts` (modified, +12/-2)
+```diff
+@@ -56,6 +56,16 @@ const at = (value: unknown, path: string | undefined): any => {
+     return path.split('.').filter(Boolean).reduce<any>((current, key) => current?.[key], value);
+ };
+ 
++/** A number at path, or null when the path is unset or the value is missing or not a number; 0 stays 0. */
++const number_at = (value: unknown, path: string | undefined): number | null => {
++    if (!path) return null;
++    const found = at(value, path);
++    // Only a JSON number or a numeric string counts: Number(false) and Number([]) are 0 too.
++    if (typeof found !== 'number' && (typeof found !== 'string' || !found.trim())) return null;
++    const number = Number(found);
++    return Number.isFinite(number) ? number : null;
++};
++
+ const string_at = (value: unknown, path: string | undefined, fallback = '') => {
+     if (!path) return fallback;
+     const found = at(value, path);
+@@ -96,7 +106,7 @@ export class rest_transport extends connector_transport {
+         return {
+             items,
+             next_cursor: string_at(payload, this.options.next_cursor_path) || null,
+-            total: Number(at(payload, this.options.total_path)) || null,
++            total: number_at(payload, this.options.total_path),
+             metadata: { response_headers: Object.fromEntries(response.headers.entries()) },
+         };
+     }
+@@ -134,7 +144,7 @@ export class rest_transport extends connector_transport {
+             uri,
+             path: string_at(value, fields.path) || null,
+             mime_type: string_at(value, fields.mime_type) || null,
+-            size: Number(at(value, fields.size)) || null,
++            size: number_at(value, fields.size),
+             created_at: string_at(value, fields.created_at) || null,
+             updated_at: string_at(value, fields.updated_at) || null,
+             etag: string_at(value, fields.etag) || null,
+```
+
+**File**: `src/connectors/transports/rest_numbers.test.ts` (added, +38/-0)
+```diff
+@@ -0,0 +1,38 @@
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import { rest_transport } from './rest.js';
++
++const transport = (payload: unknown) => new rest_transport({
++    id: 'notes',
++    display_name: 'Notes',
++    list_url: 'https://api.example.test/notes',
++    response_path: 'data',
++    total_path: 'meta.total',
++    fields: { size: 'bytes' },
++    requests_per_second: 1_000,
++    fetch: async () => Response.json(payload),
++});
++
++test('a total of 0 and a size of 0 are kept, not reported as unknown', async () => {
++    const page = await transport({ data: [{ id: 'empty', bytes: 0 }], meta: { total: 0 } }).list({});
++    assert.equal(page.total, 0);
++    assert.equal(page.items[0].size, 0);
++});
++
++test('a missing or unreadable total and size are still unknown', async () => {
++    const page = await transport({ data: [{ id: 'a' }, { id: 'b', bytes: 'n/a' }, { id: 'c', bytes: null }], meta: {} }).list({});
++    assert.equal(page.total, null);
++    assert.deepEqual(page.items.map((item) => item.size), [null, null, null]);
++});
++
++test('a boolean, array or object total and size are unknown, not 0', async () => {
++    const page = await transport({ data: [{ id: 'a', bytes: false }, { id: 'b', bytes: [] }, { id: 'c', bytes: {} }], meta: { total: false } }).list({});
++    assert.equal(page.total, null);
++    assert.deepEqual(page.items.map((item) => item.size), [null, null, null]);
++});
++
++test('positive totals and sizes are read as numbers', async () => {
++    const page = await transport({ data: [{ id: 'a', bytes: '2048' }], meta: { total: 42 } }).list({});
++    assert.equal(page.total, 42);
++    assert.equal(page.items[0].size, 2048);
++});
+```
+
 #### Recent Merged Pull Requests:
+- **PR #271** (2026-12-26): fix(cli): list project history from timeline without a target (@hunar2006)
+- **PR #269** (2026-12-26): fix(core): ground a memory only to a fact that states its claims (@gvdnikhil)
 - **PR #264** (2026-12-24): chore: bump version to 2.1.6 (@nullure)
 - **PR #263** (2026-12-24): chore: bump version to 2.1.5.1 (@nullure)
 - **PR #262** (2026-12-24): Release/2.1.5 (@nullure)
 - **PR #261** (2026-12-22): chore: release 2.1.5 with audit remediation (@nullure)
-- **PR #259** (2026-12-22): fix(dashboard, ci): clarify local replies and restore container checks (@loka0001)
-- **PR #256** (2026-12-17): Add a --type (memory_type) filter to LongMemory's memory list CLI command (@chiragroy2007)
 
 ---
 
@@ -1169,7 +1514,7 @@ Observed empirical fixes and code patches:
 When implementing operations in `dashboard/app/api/longmemory/[...path]/route.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in CaviraOSS/LongMemory. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `81adcd0e`: security): close two Qedix findings — path traversal in dashboard proxy and :: wildcard bind. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `7bba80c3`: security): close two Qedix findings — path traversal in dashboard proxy and :: wildcard bind. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `dashboard/app/api/longmemory/[...path]/route.ts`.
@@ -1198,7 +1543,7 @@ function normalized_path_safe(pathname: string): boolean {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `81adcd0e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `7bba80c3` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

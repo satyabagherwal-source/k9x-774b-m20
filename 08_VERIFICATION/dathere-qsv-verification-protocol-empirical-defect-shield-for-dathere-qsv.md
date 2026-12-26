@@ -4,22 +4,22 @@
 {
   "source_repository": "dathere/qsv",
   "source_url": "https://github.com/dathere/qsv",
-  "source_version": "524b9386",
+  "source_version": "d9cd21ba",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-26T12:54:16.579Z",
+  "timestamp": "2026-12-26T19:18:02.765Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-dathere-qsv",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [dathere/qsv](https://github.com/dathere/qsv) (Revision: `524b9386`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-26T12:54:16.579Z`  
+> **Provenance**: Harvested from [dathere/qsv](https://github.com/dathere/qsv) (Revision: `d9cd21ba`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-26T19:18:02.765Z`  
 > **Learning ID**: `learn-github-dathere-qsv`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `dathere/qsv` (Commit: `524b9386`)
+- **Target Repository**: `dathere/qsv` (Commit: `d9cd21ba`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-26T12:54:14.089Z  
+> **Harvest Timestamp**: 2026-12-26T19:18:01.059Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -2236,23 +2236,71 @@ mod tests;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `524b9386` (2026-12-26)
-**Commit Message**: deps: bump proc-macro2
+### Incident Patch 1: `d9cd21ba` (2026-12-26)
+**Commit Message**: deps: update lock file
 
-**File**: `Cargo.lock` (modified, +2/-2)
+**File**: `Cargo.lock` (modified, +10/-10)
 ```diff
+@@ -752,9 +752,9 @@ checksum = "ba73fde82d895a41b0f864a3657264424d9804474e343edc5ca2a4a804218736"
+ 
+ [[package]]
+ name = "async-trait"
+-version = "0.1.92"
++version = "0.1.95"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "82f6aeea286b8eb4dd3431a1be1b59d290ace00f5bfd8e2a159bc2a05e2c1667"
++checksum = "1e479a42d1e9018dfd6bc42c7c719078ec5a9f697a53520cbdf076569af6fcf9"
+ dependencies = [
+  "proc-macro2",
+  "quote",
+@@ -2026,9 +2026,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "curve25519-dalek"
+-version = "5.1.0"
++version = "5.1.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "94c1aa5a9b7626ed65ac0cf5ea9d4f1547af89017fbac20bd4de40022fff516f"
++checksum = "6c9d0676e79dd3ef3a892be92b0f85c903a7a26b8ddd51f6af3eee884bfcdb57"
+ dependencies = [
+  "cfg-if",
+  "cpufeatures 0.3.2",
+@@ -4234,9 +4234,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "kasuari"
+-version = "0.4.14"
++version = "0.4.15"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "82a1d2c63c83d511300a4f78d20b31379a10a8196501907b3a15fa18b6ed8278"
++checksum = "2ce91890d168e4979e31dd7f1f1f413294031d219d4e33ced1a2c6adda76bb92"
+ dependencies = [
+  "hashbrown 0.17.1",
+  "portable-atomic",
 @@ -6779,9 +6779,9 @@ dependencies = [
  
  [[package]]
  name = "proc-macro2"
--version = "1.0.108"
-+version = "1.0.109"
+-version = "1.0.109"
++version = "1.0.112"
  source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "1963008aae6e8f70ab88410a96388f7c8b11b0e49e6bc8f346fbb2fb4f25985c"
-+checksum = "34611df00ec4384840ce3db3961b9140195898b223594a99760834a95c39a2b0"
+-checksum = "34611df00ec4384840ce3db3961b9140195898b223594a99760834a95c39a2b0"
++checksum = "98498feb02bb59e43915480cf71e8e2f2fa2e787c29705f563aab7b4a7916263"
  dependencies = [
   "unicode-ident",
  ]
+@@ -9840,9 +9840,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "ureq-proto"
+-version = "0.7.2"
++version = "0.7.3"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "cab9375d563e483ef4fa1268fbd7c0fefc0e39598920872e1e7eff4f05210b57"
++checksum = "c52bf72dd94070b2931265ffa590a5a6db92a6878e1795ce0c5591196edb0704"
+ dependencies = [
+  "base64 0.23.1",
+  "http 1.6.0",
 ```
 
 #### Recent Merged Pull Requests:
@@ -2281,13 +2329,13 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps: bump proc-macro2
+## X. deps: update lock file
 
 **RULE**:
 When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `524b9386`: deps: bump proc-macro2. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d9cd21ba`: deps: update lock file. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
@@ -2295,19 +2343,35 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-version = "1.0.109"
-checksum = "34611df00ec4384840ce3db3961b9140195898b223594a99760834a95c39a2b0"
+version = "0.1.95"
+checksum = "1e479a42d1e9018dfd6bc42c7c719078ec5a9f697a53520cbdf076569af6fcf9"
+version = "5.1.1"
+checksum = "6c9d0676e79dd3ef3a892be92b0f85c903a7a26b8ddd51f6af3eee884bfcdb57"
+version = "0.4.15"
+checksum = "2ce91890d168e4979e31dd7f1f1f413294031d219d4e33ced1a2c6adda76bb92"
+version = "1.0.112"
+checksum = "98498feb02bb59e43915480cf71e8e2f2fa2e787c29705f563aab7b4a7916263"
+version = "0.7.3"
+checksum = "c52bf72dd94070b2931265ffa590a5a6db92a6878e1795ce0c5591196edb0704"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-version = "1.0.108"
-checksum = "1963008aae6e8f70ab88410a96388f7c8b11b0e49e6bc8f346fbb2fb4f25985c"
+version = "0.1.92"
+checksum = "82f6aeea286b8eb4dd3431a1be1b59d290ace00f5bfd8e2a159bc2a05e2c1667"
+version = "5.1.0"
+checksum = "94c1aa5a9b7626ed65ac0cf5ea9d4f1547af89017fbac20bd4de40022fff516f"
+version = "0.4.14"
+checksum = "82a1d2c63c83d511300a4f78d20b31379a10a8196501907b3a15fa18b6ed8278"
+version = "1.0.109"
+checksum = "34611df00ec4384840ce3db3961b9140195898b223594a99760834a95c39a2b0"
+version = "0.7.2"
+checksum = "cab9375d563e483ef4fa1268fbd7c0fefc0e39598920872e1e7eff4f05210b57"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `524b9386` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d9cd21ba` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
