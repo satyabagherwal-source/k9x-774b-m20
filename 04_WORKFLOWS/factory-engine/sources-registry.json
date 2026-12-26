@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-26T00:36:56.398Z",
-    "lastVerified": "2026-12-26T00:36:56.398Z",
+    "lastChecked": "2026-12-26T00:50:46.952Z",
+    "lastVerified": "2026-12-26T00:50:46.952Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -276,9 +276,9 @@
   "microsoft-agent-governance-toolkit": {
     "name": "agent-governance-toolkit",
     "officialUrl": "https://github.com/microsoft/agent-governance-toolkit",
-    "lastChecked": "2026-12-25T17:36:22.024Z",
+    "lastChecked": "2026-12-26T00:50:29.921Z",
     "revisionIdentifier": "fff735d1",
-    "lastVerified": "2026-12-25T17:36:22.024Z"
+    "lastVerified": "2026-12-26T00:50:29.921Z"
   },
   "pathwaycom-llm-app": {
     "name": "llm-app",
@@ -292,14 +292,14 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-25T23:53:09.389Z",
-    "lastVerified": "2026-12-25T23:53:09.389Z",
+    "lastChecked": "2026-12-26T00:50:39.361Z",
+    "lastVerified": "2026-12-26T00:50:39.361Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "315899246b73ebd0b6d507e5a8e9ab2ad65faf1e4d468266ba0f89bfb173939b",
+    "contentHash": "9b6fa7d2e7d6ba9ad04ba28bc82f347a77236d4d0715abe43aba823955639012",
     "promotedRulesCount": 1,
-    "recentFixesCount": 2,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -2877,14 +2877,14 @@
     "officialUrl": "https://github.com/ClementTsang/bottom",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-24T02:07:23.064Z",
-    "lastVerified": "2026-12-24T02:07:23.064Z",
+    "lastChecked": "2026-12-26T00:50:24.527Z",
+    "lastVerified": "2026-12-26T00:50:24.527Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-clementtsang-bottom",
-    "contentHash": "a0af392d3267bea2d7c78acf16a754f77994bc2e7f2cf79e1505d727646632e8",
+    "contentHash": "cd17f953c6d376d082d80a6954bc846178bb2d1978e4e08d1aa560294577724a",
     "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "recentFixesCount": 8,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -5421,12 +5421,12 @@
     "revisionIdentifier": "4ae6a72a"
   },
   "citusdata-citus": {
-    "name": "citusdata/citus",
+    "name": "citus",
     "officialUrl": "https://github.com/citusdata/citus",
     "sourceType": "github",
     "technology": "C",
-    "lastChecked": "2026-12-24T15:00:16.860Z",
-    "lastVerified": "2026-12-24T15:00:16.860Z",
+    "lastChecked": "2026-12-26T00:50:32.154Z",
+    "lastVerified": "2026-12-26T00:50:32.154Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-citusdata-citus",
@@ -5435,7 +5435,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "bcb8b96c"
   },
   "hf-baai-bge-reranker-v2-m3": {
     "name": "BAAI/bge-reranker-v2-m3",
@@ -6014,12 +6015,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "argoproj-argo-workflows": {
-    "name": "argoproj/argo-workflows",
+    "name": "argo-workflows",
     "officialUrl": "https://github.com/argoproj/argo-workflows",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-24T17:47:47.429Z",
-    "lastVerified": "2026-12-24T17:47:47.429Z",
+    "lastChecked": "2026-12-26T00:50:26.962Z",
+    "lastVerified": "2026-12-26T00:50:26.962Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-argoproj-argo-workflows",
@@ -6028,7 +6029,8 @@
     "recentFixesCount": 3,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "c77d93ca"
   },
   "apache-incubator-pegasus": {
     "name": "incubator-pegasus",
@@ -9973,5 +9975,19 @@
     "lastChecked": "2026-12-26T00:36:46.445Z",
     "revisionIdentifier": "9d6cb630",
     "lastVerified": "2026-12-26T00:36:46.445Z"
+  },
+  "giuucmp-seoaudit": {
+    "name": "seoaudit",
+    "officialUrl": "https://github.com/giuucmp/seoaudit",
+    "lastChecked": "2026-12-26T00:50:21.919Z",
+    "revisionIdentifier": "9d5b0d4f",
+    "lastVerified": "2026-12-26T00:50:21.919Z"
+  },
+  "seabdulbasit-musicapp-kmp": {
+    "name": "MusicApp-KMP",
+    "officialUrl": "https://github.com/SEAbdulbasit/MusicApp-KMP",
+    "lastChecked": "2026-12-26T00:50:24.420Z",
+    "revisionIdentifier": "3048f024",
+    "lastVerified": "2026-12-26T00:50:24.420Z"
   }
 }

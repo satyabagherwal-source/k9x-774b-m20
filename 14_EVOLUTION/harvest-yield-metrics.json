@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-26T00:25:09.343Z",
-  "total_cycles_completed": 20558,
-  "total_learnings_persisted": 20558,
-  "total_rules_promoted": 17288,
+  "last_updated": "2026-12-26T00:50:42.152Z",
+  "total_cycles_completed": 20560,
+  "total_learnings_persisted": 20560,
+  "total_rules_promoted": 17290,
   "history": [
-    {
-      "timestamp": "2026-12-24T23:29:44.085Z",
-      "repository": "Qwen/Qwen3-4B",
-      "learningId": "learn-huggingface-qwen-qwen3-4b",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-24T23:29:51.874Z",
-      "repository": "NativeScript/NativeScript",
-      "learningId": "learn-github-nativescript-nativescript",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-24T23:30:00.656Z",
       "repository": "rerun-io/rerun",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-26T00:25:09.343Z",
       "repository": "trinodb/trino",
       "learningId": "learn-github-trinodb-trino",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-26T00:50:27.752Z",
+      "repository": "ClementTsang/bottom",
+      "learningId": "learn-github-clementtsang-bottom",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-26T00:50:42.152Z",
+      "repository": "NucleoidAI/Nucleoid",
+      "learningId": "learn-github-nucleoidai-nucleoid",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

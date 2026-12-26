@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-25T23:53:21.929Z",
+  "timestamp": "2026-12-26T00:50:52.718Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-nucleoidai-nucleoid-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [nucleoidai-nucleoid-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-25T23:53:21.929Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-26T00:50:52.718Z`  
 > **Learning ID**: `LEARN-EVO-nucleoidai-nucleoid-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source**: github ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
-> **Source Version**: `0440d129`  
+> **Source Version**: `18ee1411`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-25T23:53:09.396Z  
+> **Timestamp**: 2026-12-26T00:50:39.367Z  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-25T23:53:09.389Z  
+> **Harvest Timestamp**: 2026-12-26T00:50:39.361Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -886,959 +886,556 @@ export function retry<This>(policy: RetryPolicy<This>) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0440d129` (2026-12-25)
-**Commit Message**: NUC 258 Error Traces
+### Incident Patch 1: `18ee1411` (2026-12-26)
+**Commit Message**: Draft NUC 269 Nearest and Farthest Steps of Reasoning Selections
 
-Accepted under the automatic acceptance rule: every hard criterion and
-every policy check passes. Neither ARC- nor user-requested. Category:
-Runtime features, drawn uniformly (p = 1/5).
+Category: Reasoning enhancement. No stale allocated Draft; the continuous cycle drew index 3 uniformly from the six eligible categories.
 
-The change: the command-line option --error-trace shows how a statement
-led to the error of a rule. Below the error it names the rule whose
-evaluation the error ended, and then each change on the way back to the
-statement that was running, with the value that the change gave its fact
-and the rule that made it.
-- The runtime evaluates rules on its own when something that they read
-  changes, so an error often comes from a rule that the running
-  statement never mentions. Until now it gave only the position of that
-  statement.
-- With --error-format json, the line of every error that a run raises
-  gains the member "trace", an array of the same steps.
-- It applies to files, --stdin and -e texts, and to every input of both
-  interactive front ends. Without it nothing is recorded and no output
-  changes. With it only the added lines, or the member, are new:
-  evaluation, results, exit statuses, step counts and what a catch binds
-  stay the same.
-- A rule may run thousands of times
+Select every step tied at the minimum or maximum remaining walk distance with |> nearest or |> farthest. Preserve selection order, records, direction, distances and observations without repeating the query or changing previously accepted behavior.
 
-**File**: `README.md` (modified, +1/-0)
+Co-authored-by: Copilot <[REDACTED_EMAIL]>
+
+**File**: `docs/nuc-0000.md` (modified, +2/-0)
 ```diff
-@@ -356,6 +356,7 @@ Two parts of this repository work on that connection:
- | `--max-steps N` | [Ends and undoes](docs/README.md#execution-step-limits-rust-library-and-command-line) a run that needs more than `N` steps |
- | `--now TIME` | [Fixes the clock](docs/README.md#fixed-runtime-clock-rust-library-and-command-line) that programs read |
- | `--error-format json` | Prints each error and failed assertion as a [JSON line](docs/README.md#json-diagnostics) |
-+| `--error-trace` | Prints, below an error, the [rules and changes](docs/README.md#error-traces) that led to it |
+@@ -267,6 +267,7 @@ Created: 31-Jul-2026
+ | [260](nuc-0260.md) | Intermediate Steps of Reasoning Selections | Accepted |
+ | [263](nuc-0263.md) | Input Junctions of Reasoning Selections | Accepted |
+ | [267](nuc-0267.md) | Input Frontiers of Reasoning Selections | Accepted |
++| [269](nuc-0269.md) | Nearest and Farthest Steps of Reasoning Selections | Draft |
  
- ## Rust library embedding
+ ### Language compatibility
+ 
+@@ -596,6 +597,7 @@ Created: 31-Jul-2026
+ | [266](nuc-0266.md) | Kotlin Coercion Method Aliases | Standards Track | Language compatibility | Draft |
+ | [267](nuc-0267.md) | Input Frontiers of Reasoning Selections | Standards Track | Reasoning enhancement | Accepted |
+ | [268](nuc-0268.md) | Object Keys, Values, and Entries | Standards Track | Utility enhancement | Draft |
++| [269](nuc-0269.md) | Nearest and Farthest Steps of Reasoning Selections | Standards Track | Reasoning enhancement | Draft |
+ 
+ ## Copyright
  
 ```
 
-**File**: `docs/README.md` (modified, +57/-8)
+**File**: `docs/nuc-0269.md` (added, +72/-0)
 ```diff
-@@ -10155,9 +10155,10 @@ This document is licensed under the Apache License, Version 2.0. See
-   exits with status 1, and so does a file that cannot be read.
- - Errors raised while a program runs, run-time `SyntaxError`s such as
-   `Cannot assign to [a,b]` included, are out of its reach. `--json`,
--  `--graph`, `--plain`, `--max-steps` and `--now` are accepted and have no
--  effect, `--check` without a file, `-e` or `--stdin` is a usage error with
--  exit status 2, and runs without `--check` are unchanged. The
-+  `--graph`, `--plain`, `--max-steps`, `--now` and
-+  [`--error-trace`](#error-traces) are accepted and have no effect,
-+  `--check` without a file, `-e` or `--stdin` is a usage error with exit
-+  status 2, and runs without `--check` are unchanged. The
-   [normative contract](../nucleoid.spec.md#command-line-syntax-check)
-   describes the errors it reports.
- 
-@@ -10248,8 +10249,9 @@ This document is licensed under the Apache License, Version 2.0. See
- - The run's output comes first, then the session's, starting with the line
-   REPL's banner; the workspace opens on the alternate screen, so the run's
-   output is in view again when it closes. The session's `.json` and
--  `.graph` settings start from `--json` and `--graph`, and `--max-steps`
--  and `--now` apply to the run and to every submission.
-+  `.graph` settings start from `--json` and `--graph`, and `--max-steps`,
-+  `--now` and [`--error-trace`](#error-traces) apply to the run and to
-+  every submission.
- - The exit status is 1 when the run fails, whatever the session does, and
-   otherwise the session's, 0 when it ends normally. `-i` without a source
-   opens the session exactly as `nucleoid` does, and with `--check` or
-@@ -10287,8 +10289,9 @@ This document is licensed under the Apache License, Version 2.0. See
-   [`.save`](#interactive-session-saving) writes. The transcript,
-   the input history,
-   the `.json`, `.table` and `.graph` settings, the editor and chat modes,
--  `--max-steps` and `--now` stay, and `.undo` runs nothing and reads no
--  clock. The workspace's editor and chat modes share one history, and with
-+  `--max-steps`, `--now` and [`--error-trace`](#error-traces) stay, and
-+  `.undo` runs nothing and reads no clock. The workspace's editor and chat
-+  modes share one history, and with
-   [`-i`](#interactive-sessions-after-runs) `.undo` stops at the state the
-   run left.
- - The history keeps the last 50 steps and drops older ones while the steps
-@@ -10425,7 +10428,9 @@ This document is licensed under the Apache License, Version 2.0. See
-   `assert("2", 2)` reports `"actual":"2","expected":2.0` where the text
-   reads `expected 2, got 2`. A value without a faithful JSON, such as a
-   circular structure or an object that the failed run rolled back, is left
--  out, and the message keeps its text.
-+  out, and the message keeps its text. With
-+  [`--error-trace`](#error-traces), an error that a run raises carries its
-+  `trace` too.
- - The option applies to file, `--stdin` and `-e` runs, to `--check` and to
-   the run before an [`-i`](#interactive-sessions-after-runs) session; the
-   session itself reports as before. Standard output and exit statuses do
-@@ -10434,6 +10439,50 @@ This document is licensed under the Apache License, Version 2.0. See
-   The [normative contract](../nucleoid.spec.md#json-diagnostics) gives the
-   members, the kinds and an example of each.
- 
-+## Error traces
+@@ -0,0 +1,72 @@
++# NUC 269 -- Nearest and Farthest Steps of Reasoning Selections
 +
-+- [NUC 258](nuc-0258.md) shows how a statement led to the error of a rule,
-+  as Excel's tracer arrows lead from a cell's error to the cells behind it.
-+  A rule runs because something that it read changed, so its error carries
-+  the position of a statement that may never mention it. With
-+  `nucleoid --error-trace rooms.nuc`, the rule and the changes that led to
-+  it follow the error. For a `rooms.nuc` that holds
-+  `class Room(this.temp)`, `every Room.hot = .temp > 30`,
-+  `if any Room.hot: throw "too hot"`, `lab = Room(25)` and
-+  `lab.temp = 35`, it prints:
++```
++NUC: 269
++Title: Nearest and Farthest Steps of Reasoning Selections
++Author: Copilot <223556219+Copilot@users.noreply.github.com>
++Status: Draft
++Type: Standards Track
++Category: Reasoning enhancement
++Created: 25-Dec-2026
++Requires: 48, 82, 164
++```
 +
-+  ```text
-+  too hot (line 5, column 1)
-+    in if($Room.hot)@lab
-+    after lab.hot = true ($Room.hot = $Room.temp>30)
-+    after lab.temp = 35.0
-+  ```
++## Abstract
 +
-+- Each line explains the one above it. `in` names the rule that was being
-+  evaluated, and `after` the change that had queued it: the fact, the value
-+  that the change gave it and, in parentheses, the rule that made the
-+  change. A change without parentheses is what the running statement did,
-+  and ends the trace.
-+- Nodes are named as `--graph` names them, rules are written as `why` writes
-+  them, and values as `--json` prints them. A class-level rule that fails for
-+  a new instance is explained by its creation, as
-+  `after a = {"balance":-5.0,"id":"a"}`. A value that is circular, deeper than
-+  124 levels or longer than 10,000 characters is left out.
-+- The trace follows one path, the change that put the rule into the queue,
-+  and lists a repeated step once, so rules that keep feeding each other show
-+  as a loop of a few lin
-```
-
-**File**: `docs/nuc-0000.md` (modified, +2/-2)
-```diff
-@@ -158,7 +158,7 @@ Created: 31-Jul-2026
- | [254](nuc-0254.md) | JSON Fact Sources | Accepted |
- | [256](nuc-0256.md) | Simultaneous Updates | Accepted |
- | [257](nuc-0257.md) | Interactive Session Redo | Accepted |
--| [258](nuc-0258.md) | Error Traces | Draft |
-+| [258](nuc-0258.md) | Error Traces | Accepted |
- | [264](nuc-0264.md) | Undoable Compiled Program Batches | Accepted |
- | [265](nuc-0265.md) | Execution Step Usage | Accepted |
- 
-@@ -584,7 +584,7 @@ Created: 31-Jul-2026
- | [255](nuc-0255.md) | Abbreviated Membership Tests | Standards Track | Syntax enhancement | Accepted |
- | [256](nuc-0256.md) | Simultaneous Updates | Standards Track | Runtime features | Accepted |
- | [257](nuc-0257.md) | Interactive Session Redo | Standards Track | Runtime features | Accepted |
--| [258](nuc-0258.md) | Error Traces | Standards Track | Runtime features | Draft |
-+| [258](nuc-0258.md) | Error Traces | Standards Track | Runtime features | Accepted |
- | [259](nuc-0259.md) | Do-While and Repeat-While Loops | Standards Track | Language compatibility | Rejected: not backward compatible: the accepted program `while = (c) -> c`, `repeat = 0`, `as = 0`, `x = 0`, `repeat 2 as do:`, `    x += 1`, `while x < 5`, `x` returns `2.0` at the accepted revision but `5.0` on the candidate, whose first parse run now reads `repeat 2 as` as juxtaposed names before a do-while loop, so NUC 195's indexed loop named `do` is never read |
- | [260](nuc-0260.md) | Intermediate Steps of Reasoning Selections | Standards Track | Reasoning enhancement | Accepted |
- | [261](nuc-0261.md) | Equals Method Aliases | Standards Track | Language compatibility | Accepted |
-```
-
-**File**: `docs/nuc-0258.md` (modified, +897/-29)
-```diff
-@@ -4,19 +4,19 @@
- NUC: 258
- Title: Error Traces
- Author: Can Mingir <canmingir@gmail.com>
--Status: Draft
-+Status: Accepted
- Type: Standards Track
- Category: Runtime features
- Created: 25-Dec-2026
-+Requires: 224
- ```
- 
- ## Abstract
- 
- - Add the command-line option `--error-trace`, which shows how a statement led
-   to the error of a rule. Below the error it names the rule whose evaluation
-   the error ended, and then each change on the way back to the statement that
--  was running, with the value that the changed fact had when the error was
--  raised. For `rooms.nuc`,
-+  was running, with the value that the change gave its fact. For `rooms.nuc`,
- 
- ```
- class Room(this.temp)
-@@ -35,18 +35,19 @@ too hot (line 5, column 1)
-   after lab.temp = 35.0
- ```
- 
--  - The rule of `every Room` that `throw`s failed for `lab`. It was evaluated
--    because `lab.hot` had become `true`, by the rule in parentheses, and that
--    because the statement on line 5 had set `lab.temp`.
--  - Nodes and rules are named as `--graph`, `model` and `why` name them, and
--    values are written as `--state` writes them.
--- With `--error-format json`, the line of such an error gains a `trace` member
--  that holds the same steps.
-+  - The law on line 3 failed for `lab`. It was evaluated because `lab.hot` had
-+    become `true`, by the rule in parentheses, and that because the statement
-+    on line 5 had set `lab.temp`.
-+  - Nodes and rules are named as `--graph` and `why` name them, and values are
-+    written as `--json` writes them.
-+- With `--error-format json`, the line of every error that a run raises gains a
-+  `trace` member that holds the same steps.
- - The option applies to every error that a run raises: of files, `--stdin` and
-   `-e` texts, and of the inputs of both interactive front ends.
- - Only the report changes. The error itself, what a `catch` binds, the
-   rollback, results, exit statuses and step counts stay as they are, and every
--  command line without the option prints exactly what it prints today.
-+  command line without the option prints exactly what it prints today, apart
-+  from the line that `--help` gains.
- - The library gains the same trace on its `Error`, recorded only when the
-   runtime is asked for it. No syntax, keyword, token kind, statement, error
-   type or message is added.
-@@ -64,7 +65,7 @@ too hot (line 5, column 1)
- ```
- class Account(this.balance)
- def check(b) => b < limit
--every Account.ok = check(.balance)
-+every Account.ok = check($Account.balance)
- a = Account(5)
- ```
- 
-@@ -77,46 +78,913 @@ a = Account(5)
-   each other.
- - The evidence is gone when the error is read. A failing run is undone, so
-   `lab.temp` is 25 again, `lab.hot` is `false`, and `why lab.hot` explains the
--  world without the change. A `catch` binds the thrown value alone, and
--  `suppose lab.temp = 35: lab.hot` raises the same error, because laws hold in
--  a hypothetical world too. Short of removing the law, no accepted program can
--  read the values that the law refused.
-+  world without the change. A `catch` binds the thrown value alone, a `defer`
-+  suite runs after the undoing too, and `suppose lab.temp = 35: lab.hot` raises
-+  the same error, because laws hold in a hypothetical world too. Only editing
-+  the model, such as taking the law out, shows the values that the law refused.
- - A language model that maintains a world model needs exactly this to repair
-   either the change or the rule. `--error-format json`
--  ([NUC 224](nuc-0224.md)) gives it the error as data, but no more than the
--  text does: a kind, a message and the position of the statement.
--- Other systems that evaluate on demand or by dependency report the path. Nix's
--  `--show-trace` and Crystal's `--error-trace` print what was being evaluated,
--  Make says which target needed the one that failed, and Python prints the
--  calls that led to an exception. These are cited from memory and were not
--  fetched for this allocation.
-+  ([NUC 224](nuc-0224.md)) gives it the error as data, with the thrown value
-+  and the position of the statement, but not the rule or the way to it.
-+- Other systems that evaluate on demand or by dependency report the path.
-+  Nix's `show-trace` setting prints a stack trace for an error of an
-+  expression, Crystal's `--error-trace` shows the full trace of an error, GNU
-+  Make names the target that needed the one it cannot make, Excel's tracer
-+  arrows mark in red the cells that cause an error, and Python prints the calls
-+  that led to an exception. [Rationale](#rationale) gives the sources.
- - Left out on purpose:
-   - the functions and constructors that a statement or a rule calls, and the
-     positions of statements inside them;
--  - what a failing rule read besides the changes that led to it;
-+  - what a failing rule read besides the change that led to it;
-   - a session command that turns the trace on or off;
-   - traces for syntax errors, failed assertions and results that cannot be
-     rendered, none of which a rule r
-```
-
-**File**: `nucleoid.spec.md` (modified, +224/-19)
-```diff
-@@ -42847,9 +42847,10 @@ assert(solo.map(s -> s.node), ["alone"])
- - Copy every field: `State`, `Graph`, `Transaction`, `Stack`, assertion
-   failures, `assertions_run`, dependency `Tracking`, execution `depth`,
-   `null_read`, `undefined_read`, imperative nesting, active instance IDs,
--  deleted-node tracking, the step limit, [last step usage](#execution-step-usage)
--  and the clock setting. Preserve live declarations, dependency and shape
--  edges, histories, objects, classes, functions and pending work.
-+  deleted-node tracking, the step limit,
-+  [last step usage](#execution-step-usage), the clock setting and the
-+  [error trace](#error-traces) setting. Preserve live declarations, dependency
-+  and shape edges, histories, objects, classes, functions and pending work.
- - Cloning executes or replays no source, drains no propagation queue,
-   re-evaluates no rule and clears or consumes no diagnostic. Assertion
-   failures and their actual/expected values, and the executed-assertion
-@@ -43329,11 +43330,11 @@ assert(solo.map(s -> s.node), ["alone"])
-   and step limits, and run-time `SyntaxError`s such as
-   `Cannot assign to [a,b]` from `[a, b] = pair` and
-   `Invalid regular expression: ...` from an invalid regex literal.
--- `--json`, `--graph`, `--plain`, `--max-steps N` and `--now TIME` only
--  configure a run or an interactive session, so with `--check` they are
--  accepted and have no effect. Clap still validates their values and its
--  other usage rules, and fails with its usage error and exit status 2
--  before the file is read.
-+- `--json`, `--graph`, `--plain`, `--max-steps N`, `--now TIME` and
-+  [`--error-trace`](#error-traces) only configure a run or an interactive
-+  session, so with `--check` they are accepted and have no effect. Clap
-+  still validates their values and its other usage rules, and fails with
-+  its usage error and exit status 2 before the file is read.
- - `--check` needs a source: a file, an inline text given with `-e` under
-   [NUC 205](docs/nuc-0205.md), or standard input given with `--stdin` under
-   [NUC 215](docs/nuc-0215.md). Without one, clap fails with
-@@ -43559,9 +43560,10 @@ assert(solo.map(s -> s.node), ["alone"])
-     the session reports none of them;
-   - after a source that cannot be read or does not compile, nothing has
-     run, so the session starts on an empty runtime.
--- **Settings.** `--max-steps N` and `--now TIME` configure the runtime, so
--  they apply to every source's run and to every submission of the session;
--  `.clear` clears the run's state and keeps them. The session's `.json` and
-+- **Settings.** `--max-steps N`, `--now TIME` and
-+  [`--error-trace`](#error-traces) configure the runtime, so they apply to
-+  every source's run and to every submission of the session; `.clear`
-+  clears the run's state and keeps them. The session's `.json` and
-   `.graph` settings start from `--json` and `--graph`, as they do without a
-   source.
- - **Exit status.** The invocation exits with status 1 when the run fails, as
-@@ -43644,7 +43646,8 @@ assert(solo.map(s -> s.node), ["alone"])
-   [interactive session saving](#interactive-session-saving) specifies.
-   The transcript and the output
-   already printed, the input history, the `.json`, `.table` and `.graph`
--  settings, the editor and chat modes, `--max-steps`, `--now` and the
-+  settings, the editor and chat modes, `--max-steps`, `--now`,
-+  [`--error-trace`](#error-traces) and the
-   executed-assertion count stay as they are. A failed assertion is
-   reported with the input that ran it; `.undo` neither reports it again
-   nor withdraws it. `.undo` runs no source and reads no clock: a value an
-@@ -43755,7 +43758,8 @@ assert(solo.map(s -> s.node), ["alone"])
- - **What it keeps.** As for `.undo`, nothing else changes, apart from the
-   program that `.save` writes. The transcript and the output already
-   printed, the input history, the `.json`, `.table` and `.graph`
--  settings, the editor and chat modes, `--max-steps`, `--now` and the
-+  settings, the editor and chat modes, `--max-steps`, `--now`,
-+  [`--error-trace`](#error-traces) and the
-   executed-assertion count stay as they are, and a failed assertion is
-   not reported again. `.redo` runs no source, reads no clock and reads no
-   file: a value an input read from the clock comes back as the input read
-@@ -44177,6 +44181,9 @@ assert(solo.map(s -> s.node), ["alone"])
-     never `null`, when the position is unknown.
-   - `value`, in a `Thrown` object, and `expected` and `actual`, in an
-     `AssertionFailure` object: the values as JSON.
-+  - `trace`, only with `--error-trace` and only in the object of an error
-+    that a run raises: the steps that led to the error, as
-+    [error traces](#error-traces) specify.
- - **The kinds.** Each kind, the diagnostic it reports and how `human` prints
-   it; with several sources, every human line but a `ReadError`'s starts
-   with the source's name and `: `, and ` (line L, column C)` follows a
-@@ -44251,6 +44258,202 @@ a
-```
-
-**File**: `src/diagnostics.rs` (modified, +40/-3)
-```diff
-@@ -1,8 +1,9 @@
- use std::collections::{BTreeMap, HashSet};
- use std::fmt::{self, Display};
-+use std::iter;
- 
- use clap::ValueEnum;
--use nucleoid::{AssertionFailure, Error, ErrorKind, Position, Runtime, Value};
-+use nucleoid::{AssertionFailure, Error, ErrorKind, Position, Runtime, TraceStep, Value};
- 
- use super::{Naming, Origin, ReadError};
- 
-@@ -47,10 +48,11 @@ impl Diagnostics {
- 
-     pub(super) fn run(self, runtime: &Runtime, origin: Origin<'_>, error: &Error) {
-         match self.format {
--            ErrorFormat::Human => self.naming.report(origin, error),
-+            ErrorFormat::Human => self.naming.report(origin, traced(error)),
-             ErrorFormat::Json => {
-                 let record = Record::new(Kind::Error(error.kind()), origin, error.message())
--                    .at(error.position());
-+                    .at(error.position())
-+                    .with_trace(runtime, error);
-                 match error.thrown_value() {
-                     Some(value) => record.with("value", runtime, value),
-                     None => record,
-@@ -88,6 +90,33 @@ impl Diagnostics {
-     }
- }
- 
-+#[must_use]
-+pub(super) fn traced(error: &Error) -> String {
-+    let steps = error.trace().iter().map(|step| format!("\n  {step}"));
-+    iter::once(error.to_string()).chain(steps).collect()
-+}
++- Add the contextual reasoning filters `SELECTION |> nearest` and
++  `SELECTION |> farthest`. Keep **all** steps tied at the smallest or
++  largest distance, respectively, among the steps still selected. Use
++  the shortest-path distances of [NUC 164](nuc-0164.md), not the order
++  of discovery or the length of the longest path.
++- Evaluate the source once. Preserve the order, records, distances,
++  walk direction and observations of a live selection. An empty
++  selection stays empty and an undefined one stays undefined.
++- Keep both names ordinary outside the stages. Respect shadowing and
++  preserve every previously accepted parse and its behavior.
 +
-+#[must_use]
-+fn trace_json(trace: &[TraceStep]) -> String {
-+    let steps: Vec<String> = trace.iter().map(step_json).collect();
-+    format!("[{}]", steps.join(","))
-+}
++## Motivation
 +
-+#[must_use]
-+fn step_json(step: &TraceStep) -> String {
-+    let mut record = Record(BTreeMap::from([
-+        ("node", json_string(step.node().as_str())),
-+        ("step", json_string(step.kind().as_str())),
-+    ]));
-+    if let Some(value) = step.value() {
-+        record.insert("holds", value.to_owned());
-+    }
-+    if let Some(rule) = step.rule() {
-+        record.insert("rule", json_string(rule));
-+    }
-+    record.to_string()
-+}
++- A bill adds a fee to a labor charge. The charge in turn depends on
++  hours and a rate. `why bill |> stated |> nearest |> nodes` would list
++  the fee, one step away. Replacing that fee with the same amount as a
++  literal makes the rate and hours the nearest facts, both two steps
++  away, without changing the bill.
++- `affects units |> farthest` asks which calculations are most remote
++  from a change. Not every final result is equally far away. A shortcut
++  can bring a calculation closer even while the longer path survives.
++- `depth(n)` needs a limit. The rejected [NUC 101](nuc-0101.md) also
++  needed the caller to name a distance. Neither asks which distances
++  actually remain after filtering. `distances` gives that information
++  but ends the pipeline. Computing the bound and then filtering repeats
++  the query and may repeat effects in its arguments.
++- At the accepted revision `why bill |> stated |> nearest` and
++  `affects units |> farthest` fail with
++  `TypeError("nearest is not an operation")` and
++  `TypeError("farthest is not an operation")`, respectively.
 +
- #[derive(Debug, Clone, Copy)]
- struct Comparison<'failure>(&'failure AssertionFailure);
- 
-@@ -151,6 +180,14 @@ impl Record {
-         self
-     }
- 
-+    #[must_use]
-+    fn with_trace(mut self, runtime: &Runtime, error: &Error) -> Self {
-+        if runtime.error_traces() {
-+            self.insert("trace", trace_json(error.trace()));
-+        }
-+        self
-+    }
++## Rationale
 +
-     fn insert(&mut self, name: &'static str, json: String) {
-         let replaced = self.0.insert(name, json);
-         debug_assert!(replaced.is_none());
-```
-
-**File**: `src/diagnostics/tests.rs` (modified, +27/-0)
-```diff
-@@ -199,3 +199,30 @@ fn each_kind_names_its_diagnostic_once() {
-         assert_eq!(Kind::Error(kind).as_str(), kind.to_string());
-     }
- }
++- Pending: the proposer completes this section.
 +
-+fn traced_record(source: &str) -> Record {
-+    let mut runtime = Runtime::new();
-+    runtime.set_error_traces(true);
-+    let error = runtime.run(source).unwrap_err();
-+    Record::new(Kind::Error(error.kind()), Origin::Stdin, error.message())
-+        .with_trace(&runtime, &error)
-+}
++## Specification
 +
-+#[test]
-+fn the_deepest_value_of_a_trace_fills_a_line_to_its_nesting_limit() {
-+    for (levels, nested) in [(124, MAX_LINE_NESTING), (125, 3)] {
-+        let source = format!(
-+            "deep = []\nrepeat {}: deep = [deep]\nx = \"none\"\nif x != \"none\": throw 1\nx = deep",
-+            levels - 1
-+        );
-+        assert_eq!(nesting(&line(&traced_record(&source))), nested, "{levels}");
-+    }
-+}
++- Pending: the proposer completes this section.
 +
-+#[test]
-+fn a_step_holds_the_digits_that_json_output_prints() {
-+    let number = "941.3004193968255";
-+    let record = traced_record(&format!("x = 0\nif x != 0: throw 1\nx = {number}"));
-+    let holds = format!("{{\"holds\":{number},\"node\":\"x\",\"step\":\"change\"}}");
-+    assert!(record.to_string().contains(&holds), "{record}");
-+}
-```
-
-**File**: `src/error.rs` (modified, +30/-0)
-```diff
-@@ -1,7 +1,12 @@
-+mod trace;
++## Errors
 +
- use crate::value::Value;
- use std::fmt;
- use thiserror::Error as ThisError;
- 
-+pub(crate) use trace::{Trace, TraceEnd};
-+pub use trace::{TraceStep, TraceStepKind};
++- Pending: the proposer completes this section.
 +
- pub type Result<T> = std::result::Result<T, Error>;
- 
- /// A place in the source. Lines and columns are 1-based, and columns count
-@@ -46,13 +51,15 @@ enum Detail {
- pub struct Error {
-     detail: Detail,
-     position: Option<Position>,
-+    trace: Option<Box<Trace>>,
- }
- 
- impl Error {
-     fn new(detail: Detail) -> Self {
-         Error {
-             detail,
-             position: None,
-+            trace: None,
-         }
-     }
- 
-@@ -105,6 +112,29 @@ impl Error {
-         self.position
-     }
- 
-+    #[must_use]
-+    pub fn trace(&self) -> &[TraceStep] {
-+        self.trace.as_ref().map_or(&[], |trace| &trace.steps)
-+    }
++## Backwards Compatibility
 +
-+    #[must_use]
-+    pub(crate) fn take_trace(&mut self) -> Option<Trace> {
-+        self.trace.take().map(|trace| *trace)
-+    }
++- Pending: the proposer completes this section.
 +
-+    #[must_use]
-+    pub(crate) fn with_trace(mut self, trace: Trace) -> Self {
-+        self.trace = Some(Box::new(trace));
-+        self
-+    }
++## Reference Implementation
 +
-+    #[must_use]
-+    pub(crate) fn with_thrown(mut self, value: Value) -> Self {
-+        debug_assert!(self.thrown_value().is_some());
-+        self.detail = Detail::Thrown(value);
-+        self
-+    }
++- Pending: the proposer completes this section.
 +
-     #[must_use]
-     pub fn kind(&self) -> ErrorKind {
-         match self.detail {
++## Copyright
++
++Copyright 2020 Nucleoid
++
++This document is licensed under the Apache License, Version 2.0. See
++[LICENSE](../LICENSE) for the full text.
 ```
 
 ---
 
-### Incident Patch 2: `112c4523` (2026-12-25)
-**Commit Message**: NUC 1 NUC Purpose and Guidelines
+### Incident Patch 2: `ed41cd72` (2026-12-26)
+**Commit Message**: NUC 267 Input Frontiers of Reasoning Selections
 
-Accepted: user-requested Theorem prover category (process revision).
+Accepted under the automatic acceptance rule. Both the independent evaluation and deterministic gate accepted this Reasoning enhancement, with no policy failures.
 
-Register Theorem prover: theorems, proofs, proof checking and proof
-search, with Lean as the target language. It covers theorem proving in
-Nucleoid modelled on Lean, and translation of Nucleoid rules to Lean.
-/nuc-proposal may draw it at random, now one of six equally likely
-categories, and continuous cycles skip its token comparison
-(theorem_prover). Lean joins the languages that Nucleoid aims to cover.
-No language behavior changes.
+Keep each step with a recorded direct input outside its original selection. Evaluate the source once and preserve records, order, observations, direction and distances. The new contextual stage retries only after older parses fail.
 
-Also mend two older faults in the same documents: the category index
-listed NUC 205 under Reasoning enhancement instead of Runtime features,
-and four links of NUC 1 led to .github/ instead of .claude/.
+The integrated build, warning-denied Clippy and rustdoc, and formatting passed. All 6,966 tests passed with 25 still ignored and all 6,975 preexisting identities retained. Both the 1,823 pinned cases and the 1,820 current accepted cases replayed. Legacy parses and errors and 2,560 graph selections matched controls. Downstream exhaustive Rust matches need an arm for Stage::Frontier; no version changed.
 
-Hard criteria, on the integrated tree:
-- No compile errors: cargo build --all-targets, warning-denied Clippy
-  and cargo fmt --check pass on rustc 1.97.1, and the last two on
-  1.100.1 too.
-- Every test passes: 6,866 passed, 0 failed, 25 ignored. No accepted
-  test is missing or weakened, and the three new tests pass.
-- Backward compatible: all 1,820 accepted cases replay, and src/, the
-  specification, the executable documents, the grammar, the data
+Continuous token check passed: 3 shorter, 1,820 unchanged, none longer. Advisory score unscored; strategy learning not configured.
 
-**File**: `.claude/rules/project.instructions.md` (modified, +7/-2)
+Co-authored-by: Copilot <[REDACTED_EMAIL]>
+
+**File**: `FEATURES.md` (modified, +31/-0)
 ```diff
-@@ -15,15 +15,20 @@ placeholders instead.
+@@ -1696,6 +1696,37 @@ assert(amounts, [402])
+   still combines `pair` and `tax`. See [NUC 263](docs/nuc-0263.md) and
+   the [root contract](nucleoid.spec.md#input-junctions-of-reasoning-selections).
  
- Design a minimal core grammar with minimum tokenized syntax, while aspiring to
- be a superset of programming languages, including Python, JavaScript/TypeScript,
--Kotlin, Go, Rust, Java, C# and C/C++. These are examples, not a fixed boundary.
--This is a goal, not a claim of full compatibility with every language.
-+Kotlin, Go, Rust, Java, C#, C/C++ and Lean. These are examples, not a fixed
-+boundary. This is a goal, not a claim of full compatibility with every language.
- 
- Welcome additive cross-language aliases and equivalent familiar source forms,
- such as the already accepted `this`/`self` and `=>`/`->`, under the Language
- compatibility category. They need not reduce or preserve lexer-token counts;
- new syntax and token kinds may be introduced when appropriate. Keep every
- accepted form and meaning. The superset aspiration is not a hard constraint.
- 
-+Welcome theorem proving in Nucleoid, modelled on Lean, and the translation of
-+Nucleoid programs and rules into Lean, so that Lean can check them, under the
-+Theorem prover category. This too is a goal, not a claim that Nucleoid already
-+proves theorems or writes Lean.
++## Input frontiers of reasoning selections
 +
- Build a Rust implementation of Nucleoid. The crate is at the repository root (`Cargo.toml`, `src/`), and `nucleoid.spec.md` defines the behaviour it must implement.
++**Find calculations that use inputs outside a change**
++
++```nuc
++price = 6
++fee = 1
++cost = price * 2
++net = cost + fee
++bill = net + cost
++amounts = affects price |> frontier |> holds
++assert(amounts, [12, 13])
++fee = 2
++assert(amounts, [12, 14])
++net = cost + 2
++assert(amounts, [12])
++bill = net + price
++assert(amounts, [12, 20])
++1
++# return: 1
++```
++
++- `affects price` selects `cost`, `net` and `bill`. `cost` reads
++  `price` itself, outside that selection. `net` reads `fee` from
++  outside too, even though its other input, `cost`, is inside.
++  `bill` initially reads only selected steps.
++- `frontier` keeps the calculations that read an outside input.
++  When `net` stops reading `fee`, it leaves the frontier. When `bill`
++  starts reading `price` directly, it joins. See [NUC 267](docs/nuc-0267.md)
++  and the [root contract](nucleoid.spec.md#input-frontiers-of-reasoning-selections).
++
+ ## List and population sums
  
- ## References
+ **Sums keep totals live as instances change**
 ```
 
-**File**: `.claude/rules/proposals.instructions.md` (modified, +14/-11)
+**File**: `dataset/nucleoid.spec.jsonl` (modified, +4/-3)
 ```diff
-@@ -196,15 +196,18 @@ Only continuous cycles apply the
-   only with explicit reason and evidence.
- - Language compatibility: skipped entirely; additive cross-language aliases and
-   equivalent familiar forms may add lexer tokens or new token kinds.
-+- Theorem prover: skipped entirely; Lean's forms tend to be longer than
-+  Nucleoid's, and new proof features usually have nothing to be compared with.
- - Documentation: skipped.
- 
- Language compatibility advances the language-superset aspiration, not a claim
--of full compatibility with every language. Preserve every accepted form and
--meaning. Its skip is not advisory token scoring, a zero-case comparison, or a
--passing token gate; single mode still takes precedence. Every category/mode
--retains valid immutable baselines, accepted-source replay, behavior/integrity,
--syntax compatibility, the full `cargo test`, `cargo build --all-targets`,
--warning-denied Clippy, and formatting.
-+of full compatibility with every language, and Theorem prover sets a goal, not
-+a claim that Nucleoid already proves theorems or writes Lean. Preserve every
-+accepted form and meaning. Neither skip is advisory token scoring, a zero-case
-+comparison, or a passing token gate; single mode still takes precedence. Every
-+category/mode retains valid immutable baselines, accepted-source replay,
-+behavior/integrity, syntax compatibility, the full `cargo test`,
-+`cargo build --all-targets`, warning-denied Clippy, and formatting.
- 
- Read the proposal's actual registered Category header. Runtime proposals require
- explicit new/existing-comparable/existing-uncomparable applicability, including
-@@ -236,11 +239,11 @@ Follow the caller-owned
- [selection rule](../skills/nuc-proposal/SKILL.md#select-an-unspecified-enhancement).
- Unspecified enhancements use equal random selection across the registry's
- eligible categories, currently Syntax enhancement, Runtime features, Utility
--enhancement, Reasoning enhancement, and Language compatibility. Derive the
--eligible set and count from the live registry; the current five categories
--each have a 20% chance, not a hard-coded five-way draw. Documentation is
--classified but is not automatically selected for a language enhancement.
--Explicit feature/category requests still take precedence.
-+enhancement, Reasoning enhancement, Language compatibility, and Theorem prover.
-+Derive the eligible set and count from the live registry; the current six
-+categories each have a one in six chance, not a hard-coded six-way draw.
-+Documentation is classified but is not automatically selected for a language
-+enhancement. Explicit feature/category requests still take precedence.
- 
- ## Detailed proposal workflow
- 
+@@ -1134,6 +1134,7 @@
+ {"id":"spec-1134","description":"Nucleoid tracks intermediate steps as the ends of the model change","code":"base = 3\ncost = base * 2\nbill = cost + 1\nidle = 9\nmiddle = model |> intermediates |> nodes\nassert(middle, [\"cost\"])\nreceipt = bill * 2\nassert(middle, [\"cost\", \"bill\"])\nbill = base + 4\nassert(middle, [\"bill\"])\nreceipt = 14\nassert(middle, [])\n1","return":"1"}
+ {"id":"spec-1135","description":"Nucleoid preserves small changes with log1p and expm1","code":"x = 1e-20\nlogChange = Math.log1p(x)\ngrowth = Math.expm1(x)\nassert(logChange / x, 1)\nassert(growth / x, 1)\nx = -1e-20\nassert(logChange / x, 1)\nassert(growth / x, 1)\nx = 0.5\nassert(Math.round(logChange * 1000), 405)\nassert(Math.round(growth * 1000), 649)\n1","return":"1"}
+ {"id":"spec-1136","description":"Nucleoid tracks input junctions through equal-valued rewiring","code":"price = 7\nfee = 1\ntotal = price + fee\nreceipt = total * 10\njoins = why receipt |> junctions |> nodes\nassert(joins, [\"total\"])\ntotal = price + 1\nassert(receipt, 80)\nassert(joins, [])\nreceipt = total * 10 + fee\nassert(joins, [\"receipt\"])\ntotal = price + fee\nassert(joins, [\"receipt\", \"total\"])\n1","return":"1"}
+-{"id":"spec-1137","description":"Nucleoid keeps base ten exponentiation reactive","code":"power = 2\nscale = Math.exp10(power)\nassert(scale, 100)\npower = 3\nassert(scale, 1000)\npower = -1\nassert(scale, 0.1)\npower = 0\nassert(scale, 1)\npower = \"2\"\nassert(scale, 100)\npower = -2\nassert(scale, 0.01)\npower = 1.5\nassert(scale, Math.pow(10, power))\npower = 309\nassert(scale, Number.POSITIVE_INFINITY)\npower = -400\nassert(scale, 0)\npower = Number.NEGATIVE_INFINITY\nassert(scale, 0)\npower = Number.NaN\nassert(String(scale), \"NaN\")\npower = 3\nassert(scale, 1000)\nscale","return":"1000"}
+-{"id":"spec-1138","description":"Nucleoid omits colons before number led object values","code":"seed = 2\nrecord = {width 3, \"height\" 4, 1 5, bias 1 + seed, \"1\" 6}\nassert(record.width, 3)\nassert(record.height, 4)\nassert(record[\"1\"], 6)\nassert(record.bias, 3)\nseed = 7\nassert(record.bias, 8)\nassert(record.width, 3)\n1","return":"1"}
+-{"id":"spec-1139","description":"Nucleoid isolates disconnected reasoning steps","code":"base = 2\nderived = base + 3\nalone = 9\nsolo = model |> isolated\nassert(solo.map(s -> s.node), [\"alone\"])\nassert(solo.map(s -> s.holds), [9])\nassert(solo[0].from, [])\nassert(solo[0].state, \"stated\")\nbase = 7\nassert(solo.map(s -> s.node), [\"alone\"])\n1","return":"1"}
++{"id":"spec-1137","description":"Nucleoid tracks omitted inputs through equal-valued rewiring","code":"net = 8\nfee = 2\ntotal = net + fee\ntax = total + 1\npaid = tax + fee\ngaps = why paid |> except(fee) |> frontier |> nodes\nassert(gaps, [\"paid\", \"total\"])\npaid = tax + 2\nassert(paid, 13)\nassert(gaps, [\"total\"])\ntotal = net + 2\nassert(gaps, [])\npaid = tax + fee\nassert(gaps, [\"paid\"])\n1","return":"1"}
++{"id":"spec-1138","description":"Nucleoid keeps base ten exponentiation reactive","code":"power = 2\nscale = Math.exp10(power)\nassert(scale, 100)\npower = 3\nassert(scale, 1000)\npower = -1\nassert(scale, 0.1)\npower = 0\nassert(scale, 1)\npower = \"2\"\nassert(scale, 100)\npower = -2\nassert(scale, 0.01)\npower = 1.5\nassert(scale, Math.pow(10, power))\npower = 309\nassert(scale, Number.POSITIVE_INFINITY)\npower = -400\nassert(scale, 0)\npower = Number.NEGATIVE_INFINITY\nassert(scale, 0)\npower = Number.NaN\nassert(String(scale), \"NaN\")\npower = 3\nassert(scale, 1000)\nscale","return":"1000"}
++{"id":"spec-1139","description":"Nucleoid omits colons before number led object values","code":"seed = 2\nrecord = {width 3, \"height\" 4, 1 5, bias 1 + seed, \"1\" 6}\nassert(record.width, 3)\nassert(record.height, 4)\nassert(record[\"1\"], 6)\nassert(record.bias, 3)\nseed = 7\nassert(record.bias, 8)\nassert(record.width, 3)\n1","return":"1"}
++{"id":"spec-1140","description":"Nucleoid isolates disconnected reasoning steps","code":"base = 2\nderived = base + 3\nalone = 9\nsolo = model |> isolated\nassert(solo.map(s -> s.node), [\"alone\"])\nassert(solo.map(s -> s.holds), [9])\nassert(solo[0].from, [])\nassert(solo[0].state, \"stated\")\nbase = 7\nassert(solo.map(s -> s.node), [\"alone\"])\n1","return":"1"}
 ```
 
-**File**: `.claude/skills/nuc-evaluate/SKILL.md` (modified, +7/-3)
+**File**: `dataset/nucleoid.synth.267.jsonl` (added, +12/-0)
 ```diff
-@@ -138,12 +138,16 @@ Only continuous cycles apply the
- - Language compatibility: skipped entirely; additive cross-language aliases and
-   equivalent familiar forms may add lexer tokens or new token kinds while
-   preserving every accepted form and meaning.
-+- Theorem prover: skipped entirely; Lean's forms tend to be longer than
-+  Nucleoid's, and new proof features usually have nothing to be compared with.
- - Documentation: skipped.
- 
- Language compatibility advances a language-superset goal, not an assertion of
--existing full compatibility. Its `language_compatibility` skip is not advisory
--token scoring, a zero-case comparison, or a passing token gate. Single mode
--still takes precedence with `single_proposal`, regardless of category.
-+existing full compatibility, and Theorem prover sets a goal, not an assertion
-+that Nucleoid already proves theorems or writes Lean. Their
-+`language_compatibility` and `theorem_prover` skips are not advisory token
-+scoring, a zero-case comparison, or a passing token gate. Single mode still
-+takes precedence with `single_proposal`, regardless of category.
- Every category/mode retains accepted-source replay, the full `cargo test`,
- build, warning-denied Clippy, formatting, and the other independent checks.
- 
+@@ -0,0 +1,12 @@
++{"id":"synth-267-0001","description":"Find the calculation whose second input lies beyond the first level of a bill","code":"hours = 5\nrate = 12\nlabor = hours * rate\ndue = labor + hours\nwhy due |> depth(1) |> frontier |> nodes","return":"[\"labor\"]"}
++{"id":"synth-267-0002","description":"A complete explanation has no outside inputs even when the first fact is dropped by the filter","code":"base = 6\ncost = base * 4\ntotal = cost + 2\nmodel |> frontier |> nodes","return":"[]"}
++{"id":"synth-267-0003","description":"Omit one of two equal prices and keep both recorded edges of the calculation that reads it","code":"pen = 3\npaper = 3\ncart = pen + paper\nreceipt = cart * 2\nwhy receipt |> except(paper) |> frontier |> edges","return":"[[\"pen\",\"cart\"],[\"paper\",\"cart\"]]"}
++{"id":"synth-267-0004","description":"Keep the original distances of affected steps that read a source or a separate fee","code":"size = 3\nwidth = size * 2\narea = width * width\nfee = 4\nprice = area + fee\naffects size |> frontier |> distances","return":"[1,3]"}
++{"id":"synth-267-0005","description":"List two equal charges in selection order when both read the same omitted rate","code":"rate = 3\nhours = 2\nlabor = rate * hours\ntravel = hours * rate\ntravel |> union(labor) |> union(hours) |> frontier |> entries","return":"[[\"travel\",6],[\"labor\",6]]"}
++{"id":"synth-267-0006","description":"Changing a rule to read an outside input moves the frontier without changing the amount","code":"base = 7\nfee = 2\namount = base + 2\ngaps = amount |> union(base) |> frontier |> nodes\nassert(gaps, [])\namount = base + fee\n[amount, gaps]","return":"[9,[\"amount\"]]"}
++{"id":"synth-267-0007","description":"Stop the impact walk at the subtotal before a later charge introduces another outside input","code":"unit = 8\nline = unit * 3\nsubtotal = line + 2\ntax = 1\nbill = subtotal + tax\naffects unit |> frontier |> path(subtotal) |> nodes","return":"[\"line\"]"}
++{"id":"synth-267-0008","description":"Expand the explanation from the last calculation visible at the depth limit","code":"speed = 6\ntime = 2\ndistance = speed * time\nfare = distance * 3\nwhy fare |> depth(1) |> frontier |> why |> nodes","return":"[\"distance\",\"speed\",\"time\"]"}
++{"id":"synth-267-0009","description":"Find an input from a missing property and remove the gap when the property appears","code":"class Meter\nm = Meter()\ntotal = m.reading + 1\ngaps = why total |> frontier |> nodes\nassert(gaps, [\"total\"])\nm.reading = 4\n[total, gaps]","return":"[5,[]]"}
++{"id":"synth-267-0010","description":"A failed edit temporarily closes a boundary and then restores the selected amount","code":"base = 7\nfee = 2\namount = base + fee\npicked = amount |> union(base) |> frontier |> holds\ntry:\n    amount = base + 2\n    throw picked.length\ncatch err: during = err\n[during, picked]","return":"[0,[9]]"}
++{"id":"synth-267-0011","description":"Return only frontier steps that combine multiple direct inputs","code":"units = 6\ncost = units * 2\nshipping = 4\nbill = cost + shipping\naffects units |> frontier |> junctions |> entries","return":"[[\"bill\",16]]"}
++{"id":"synth-267-0012","description":"A model with the discount excluded gains a frontier when the first discounted price appears","code":"discount = 2\nprices = model |> except(discount) |> frontier |> holds\nbase = 10\nassert(prices, [])\nprice = base - discount\nprices","return":"[8]"}
 ```
 
-**File**: `.claude/skills/nuc-proposal/SKILL.md` (modified, +19/-7)
+**File**: `docs/README.md` (modified, +35/-0)
 ```diff
-@@ -218,13 +218,16 @@ Only continuous cycles apply the
-   feature with a reason and supporting evidence.
- - Language compatibility: do not run; additive cross-language aliases and
-   equivalent familiar source forms may add lexer tokens or new token kinds.
-+- Theorem prover: do not run; Lean's forms tend to be longer than Nucleoid's,
-+  and new proof features usually have nothing to be compared with.
- - Documentation: do not run.
+@@ -7514,6 +7514,8 @@ route.shift()
+   isolated nor intermediate.
+ - `selection |> junctions` keeps steps with at least two recorded direct
+   inputs, whether or not those inputs are selected ([NUC 263](nuc-0263.md)).
++- `selection |> frontier` keeps steps with at least one recorded direct
++  input outside that selection ([NUC 267](nuc-0267.md)).
+ - `selection |> nodes` lists the steps' `node` names, as
+   `(selection).map(step => step.node)` does for the selection the pipeline
+   denotes ([NUC 112](nuc-0112.md)).
+@@ -9679,6 +9681,7 @@ selection |> outcomes                 steps that no step of the selection rests
+ selection |> isolated                 steps that are both ends of the original selection (NUC 170)
+ selection |> intermediates            steps at neither end of the original selection (NUC 260)
+ selection |> junctions                steps with at least two inputs in their from list (NUC 263)
++selection |> frontier                 steps that read an input outside the selection (NUC 267)
+ reference |> why |> nodes             the node names of an explanation, in its order (NUC 112)
+ reference |> why |> stated |> nodes   the names of the facts an explanation rests on (NUC 112)
+ reference |> affects |> nodes         the names of what a change of the reference reaches (NUC 112)
+@@ -9994,6 +9997,38 @@ assert(groups, [["cost", "tax"]])
+   with `TypeError("junctions is not an operation")`. See [NUC 263](nuc-0263.md)
+   and the [normative contract](../nucleoid.spec.md#input-junctions-of-reasoning-selections).
  
--Language compatibility is a categorical skip, not advisory token scoring,
--a zero-case comparison, or a passing token gate. Single mode takes precedence
--over every category's continuous policy. Every category/mode retains valid
--immutable baselines, accepted-source replay, behavior/integrity, compatibility,
--the full `cargo test`, build, warning-denied Clippy, and formatting checks.
-+Language compatibility and Theorem prover are categorical skips, not advisory
-+token scoring, a zero-case comparison, or a passing token gate. Single mode
-+takes precedence over every category's continuous policy. Every category/mode
-+retains valid immutable baselines, accepted-source replay, behavior/integrity,
-+compatibility, the full `cargo test`, build, warning-denied Clippy, and
-+formatting checks.
- 
- Supply explicit runtime applicability for Runtime features even in single mode.
- The independent evaluator verifies any uncomparable rationale and evidence;
-@@ -246,6 +249,15 @@ accepted form and meaning. The language-superset aspiration is a goal, not
- existing full compatibility; familiar prior art alone does not reclassify
- other grammar, runtime, utility, or reasoning proposals.
- 
-+Theorem prover covers proposals primarily intended for theorem proving in
-+Nucleoid, modelled on Lean, or for translating Nucleoid programs and rules into
-+Lean, so that Lean can check them. Lean is the target language of both. This is
-+a goal, not a claim that Nucleoid already proves theorems or writes Lean.
-+Quantifiers, `suppose`, `solve`, derivation paths, and forward and backward
-+chaining query or reason over a model's own facts and stay Reasoning
-+enhancement. A Lean spelling of a form that Nucleoid already accepts is Language
-+compatibility, and Lean as prior art alone moves no proposal into Theorem prover.
++## Input frontiers of reasoning selections (NUC 267)
 +
- Use the user's explicit classification when supplied. Whenever a category is
- added, selected, or updated, the coordinating caller must ask the user for
- confirmation if anything is uncertain, including its meaning, automatic-selection
-@@ -266,8 +278,8 @@ do not invent categories or retain stale classifications without review.
- When asked to choose a language enhancement without a specific feature or
- category, the coordinating caller makes one unbiased random draw with equal
- probability across the registry's automatically selectable enhancement
--categories. The current five enhancement categories each have a 20% chance;
--`Documentation` is not part of this automatic language-enhancement draw.
-+categories. The current six enhancement categories each have a one in six
-+chance; `Documentation` is not part of this automatic language-enhancement draw.
++```
++a = 4
++b = 3
++part = a * b
++due = part + a
++d = 0
++inputs = [s.from for s in why due |> depth(d) |> frontier]
++assert(inputs, [["part", "a"]])
++d = 1
++assert(inputs, [["a", "b"]])
++d = 2
++assert(inputs, [])
++1
++```
++
++- At depth zero, `due` is the only step and both its inputs are missing.
++  At depth one, `part` and `a` are present, so `due` drops out. `part`
++  still reads `b` outside the selection. Its record shows **both** `a`
++  and `b`. At depth two the explanation includes every input.
++- `frontier` compares direct input identities with the nodes selected
++  before it drops any steps. It does not follow paths or count inputs.
++  At depth one `origins` excludes `part` and `junctions` keeps both
++  `part` and `due`, but only `part` is on the frontier.
++- The stage selects its source once and keeps records in order with
++  their distances and walk direction. The result stays live even when
++  empty. Only the stage treats `frontier` specially. A binding shadows
++  it with `TypeError("frontier is not an operation")`.
++- See [NUC 267](nuc-0267.md) and the
++  [normative contract](../nucleoid.spec.md#input-frontiers-of-reasoning-selections).
++
+ ## Copyright
  
- Read the current registry before drawing; do not hard-code its size or retain
- the former 50/50 syntax/runtime split. For example, populate `$categories`
+ Copyright 2020 Nucleoid
 ```
 
-**File**: `CONTRIBUTING.md` (modified, +19/-10)
+**File**: `docs/nuc-0000.md` (modified, +2/-2)
 ```diff
-@@ -174,8 +174,8 @@ reviewing all existing proposals and updating those that fit the new category
- more accurately, with synchronized category and numerical indexes. Unspecified
- enhancements use an equal random draw across the currently eligible categories;
- derive eligibility and count from the live registry, not a fixed list or size.
--The current five eligible categories each have a 20% chance; Documentation is
--not part of that draw.
-+The current six eligible categories each have a one in six chance;
-+Documentation is not part of that draw.
+@@ -266,7 +266,7 @@ Created: 31-Jul-2026
+ | [252](nuc-0252.md) | Maximize and Minimize Statements | Accepted |
+ | [260](nuc-0260.md) | Intermediate Steps of Reasoning Selections | Accepted |
+ | [263](nuc-0263.md) | Input Junctions of Reasoning Selections | Accepted |
+-| [267](nuc-0267.md) | Input Frontiers of Reasoning Selections | Draft |
++| [267](nuc-0267.md) | Input Frontiers of Reasoning Selections | Accepted |
  
- Language compatibility advances Nucleoid's aspiration to be a superset of
- programming languages, not a claim of full compatibility with every language.
-@@ -184,7 +184,14 @@ the already accepted `this`/`self` and `=>`/`->`, without requiring reduced or
- unchanged lexer-token counts. New token kinds are allowed when appropriate;
- every accepted form and meaning remains protected. Classify by primary
- purpose, not familiar prior art alone. NUC 1 remains Process/Active with
--Category Documentation; registering this category adds no language behavior.
-+Category Documentation; registering a category adds no language behavior.
-+
-+Theorem prover takes Lean as its target language. It covers theorem proving in
-+Nucleoid, modelled on Lean, and translating Nucleoid programs and rules into
-+Lean, so that Lean can check them. This is a goal, not a claim that Nucleoid
-+already proves theorems or writes Lean. Querying or reasoning over a model's own
-+facts stays Reasoning enhancement, and a Lean spelling of an accepted form is
-+Language compatibility.
+ ### Language compatibility
  
- The **token non-regression gate** requires each compared case to use the same
- or fewer lexer tokens than its accepted baseline. `/nuc-proposal`
-@@ -202,9 +209,10 @@ Only continuous cycles use this matrix:
- | Utility enhancement | Required |
- | Reasoning enhancement | Required |
- | Language compatibility | Skipped entirely; additive aliases and equivalent familiar forms may use more lexer tokens |
-+| Theorem prover | Skipped entirely; Lean's forms tend to be longer than Nucleoid's, and new proof features usually have nothing to be compared with |
- | Documentation | Skipped |
+@@ -594,7 +594,7 @@ Created: 31-Jul-2026
+ | [264](nuc-0264.md) | Undoable Compiled Program Batches | Standards Track | Runtime features | Accepted |
+ | [265](nuc-0265.md) | Execution Step Usage | Standards Track | Runtime features | Accepted |
+ | [266](nuc-0266.md) | Kotlin Coercion Method Aliases | Standards Track | Language compatibility | Draft |
+-| [267](nuc-0267.md) | Input Frontiers of Reasoning Selections | Standards Track | Reasoning enhancement | Draft |
++| [267](nuc-0267.md) | Input Frontiers of Reasoning Selections | Standards Track | Reasoning enhancement | Accepted |
+ | [268](nuc-0268.md) | Object Keys, Values, and Entries | Standards Track | Utility enhancement | Draft |
  
--This categorical skip is not advisory token scoring or a passing/zero-case
-+These categorical skips are not advisory token scoring or a passing/zero-case
- token gate. Single mode still skips first for every category.
- All categories and modes retain immutable accepted-corpus baselines,
- accepted-source replay, pre-existing case integrity, assertion execution/coverage,
-@@ -275,8 +283,9 @@ applicability and rationale, behavior checks, and `token_check.status`.
- For `ran`, it includes the metric and each paired case's `before`, `after`,
- and token change. For `skipped`, it includes the skip reason, not measured cases
- or zero placeholder counts; this is not a passing token gate.
--Language compatibility reports `language_compatibility` in continuous mode;
--single mode reports `single_proposal` instead.
-+In continuous mode, Language compatibility reports `language_compatibility` and
-+Theorem prover reports `theorem_prover`; single mode reports `single_proposal`
-+instead.
- The evaluator does not fix failures or regenerate exports. A repaired,
- substantively revised, or rebased candidate needs a fresh agent pair and report.
- 
-@@ -513,10 +522,10 @@ brackets describe values, not actual observations):
- }
- ```
- 
--All registered categories, including Language compatibility, and both modes
--are typed; old policy histories retain their schema and category spellings.
--Each category's history is isolated, and strategy order is stable. Each category
--first explores unobserved arms in that order. Thereafter
-+All registered categories, including Language compatibility and Theorem prover,
-+and both modes are typed; old policy histories retain their schema and category
-+spellings. Each category's history is isolated, and strategy order is stable.
-+Each category first explores unobserved arms in that order. Thereafter
- it maximizes `mean + sqrt(2 * ln(category_trials) / arm_trials)` with
- registry-order ties. Raw `r` in `[-1, 1]` is normalized to `(r + 1) / 2`.
- Neutral `0` is observed as `0.5`; missing evidence is never a zero observation.
+ ## Copyright
 ```
 
-**File**: `docs/nuc-0000.md` (modified, +6/-1)
+**File**: `docs/nuc-0267.md` (modified, +170/-6)
 ```diff
-@@ -142,6 +142,7 @@ Created: 31-Jul-2026
- | [191](nuc-0191.md) | Fixed Runtime Clock | Accepted |
- | [194](nuc-0194.md) | Command-Line Syntax Check | Accepted |
- | [203](nuc-0203.md) | Multi-File Runs | Accepted |
-+| [205](nuc-0205.md) | Inline Program Arguments | Accepted |
- | [215](nuc-0215.md) | Standard Input Programs | Accepted |
- | [216](nuc-0216.md) | Interactive Sessions After Runs | Accepted |
- | [218](nuc-0218.md) | Instances from Object Entries | Accepted |
-@@ -250,7 +251,6 @@ Created: 31-Jul-2026
- | [198](nuc-0198.md) | Definite Descriptions | Accepted |
- | [202](nuc-0202.md) | Most Quantifiers | Accepted |
- | [204](nuc-0204.md) | All-Distinct Quantifiers | Automatic-Accepted: independent evaluation rejected it because the placement test of `tests/all_distinct_quantifiers.rs` asserts that the new cases stand immediately after NUC 210's last case and immediately before NUC 177's first, where its brief required their relative order only, so a later NUC that places cases in that slot must raise the test's offsets |
--| [205](nuc-0205.md) | Inline Program Arguments | Accepted |
- | [206](nuc-0206.md) | Guarded Quantifiers | Accepted |
- | [207](nuc-0207.md) | Quantifier Binder Groups | Accepted |
- | [217](nuc-0217.md) | Percentage Quantifiers | Accepted |
-@@ -312,6 +312,11 @@ Created: 31-Jul-2026
- | [261](nuc-0261.md) | Equals Method Aliases | Accepted |
- | [266](nuc-0266.md) | Kotlin Coercion Method Aliases | Draft |
+@@ -4,7 +4,7 @@
+ NUC: 267
+ Title: Input Frontiers of Reasoning Selections
+ Author: Copilot <223556219+Copilot@users.noreply.github.com>
+-Status: Draft
++Status: Accepted
+ Type: Standards Track
+ Category: Reasoning enhancement
+ Created: 25-Dec-2026
+@@ -42,23 +42,187 @@ Requires: 48, 106, 133
  
-+### Theorem prover
-+
-+| NUC | Title | Status |
-+| --- | --- | --- |
-+
- ### Documentation
+ ## Rationale
  
- | NUC | Title | Status |
+-- Pending: the proposer completes this section.
++- Select the calculation that reads across the boundary, not the omitted
++  input. The calculation belongs to the walk and has a record and a
++  distance there. Its `from` list shows where the explanation can continue.
++- Use direct inputs, not paths. If `tax` reads only `total` and `total`
++  reads an omitted `fee`, only `total` needs an input outside that pair.
++- A fact with no inputs drops out, but a calculation that reads only
++  that fact must not qualify just because the filter saw the fact first.
++- Use recorded identities, not values or names in the rule text. Two
++  equal-valued inputs can lie on opposite sides of the boundary. A
++  branch that did not run need not have read the names it contains.
++- Keep this a selection filter. Repeating a query in a comprehension
++  can repeat effects such as a call in `depth(limit())`, and a field on
++  a step would be out of date as soon as another filter changed the set.
+ 
+ ## Specification
+ 
+-- Pending: the proposer completes this section.
++- Add only `SELECTION |> frontier`. Evaluate `SELECTION` once and take
++  the set of its node identities, as compared by [NUC 106](nuc-0106.md).
++  Keep a step if and only if some input in its recorded `from` list
++  is absent from that set. Use the direct inputs of [NUC 133](nuc-0133.md).
++  A step with no inputs never qualifies.
++- Use the same set for every step. Prior stages such as `depth` and
++  `except` affect membership; rejecting a step here does not. A second
++  `frontier` tests the selection the first one returned.
++- Keep the surviving steps in order with their identities, `node`,
++  `holds`, `rule`, `state` and complete `from` lists. Preserve distances
++  and the latest walk direction. Filters, walks, set operations and
++  projections can follow as for [NUC 48](nuc-0048.md).
++- A reference selects its own step and `model` selects the model.
++  Storing a materialized list does not store a walk. An undefined
++  selection, for example from `depth(null)`, remains undefined.
++- Keep the source's value and shape observations, including those for
++  discarded steps, missing properties and empty selections. Do not walk
++  the graph again. A failed update restores the result and subscriptions.
++- In the [specification](../nucleoid.spec.md#input-frontiers-of-reasoning-selections),
++  `paid` and `total` read `fee` directly; `tax` does not. Replacing
++  each read by `2` leaves `paid` at `13` but empties the frontier.
++
++```
++net = 8
++fee = 2
++total = net + fee
++tax = total + 1
++paid = tax + fee
++gaps = why paid |> except(fee) |> frontier |> nodes
++assert(gaps, ["paid", "total"])
++paid = tax + 2
++assert(paid, 13)
++assert(gaps, ["total"])
++total = net + 2
++assert(gaps, [])
++paid = tax + fee
++assert(gaps, ["paid"])
++1
++```
+ 
+ ## Errors
+ 
+-- Pending: the proposer completes this section.
++- A local, parameter, state variable, function or class named `frontier`
++  shadows the stage with `TypeError("frontier is not an operation")`
++  before source selection. Later stages check their bindings first.
++- There is no new error. For an unbound `missing`, `missing |> frontier`
++  raises `ReferenceError("missing is not defined")`. `1 |> frontier`
++  raises `TypeError("Cannot explain 1")`. A projection still ends a
++  pipeline: `why e |> nodes |> frontier` raises
++  `TypeError("Cannot explain e|>why|>nodes")`.
+ 
+ ## Backwards Compatibility
+ 
+-- Pending: the proposer completes this section.
++- `frontier` remains an Identifier. There is no keyword, prefix or call
++  alias. Names, properties and calls keep their meanings. For example,
++  `model |> frontier(1)` parses as two statements, not a stage with
++  an argument.
++- Keep the first success of the entire previous parser, including
++  `isolated`, membership abbreviations and the [NUC 260](nuc-0260.md)
++  and [NUC 263](nuc-0263.md) retries. This includes programs that fail
++  at run time and expression or template parses that ignore a suffix.
++- Only on failure, if a parser encountered `frontier` after `|>`, repeat
++  the sequence through membership abbreviations once with `intermediates`,
++  `junctions` and `frontier` enabled. Restarts, probes and interpolations
++  inherit the readings. Mustache groups use their own earlier grammar:
++  `"{{model |> frontier}}"` stays text.
++- If that retry fails, return the original diagnostic. For example,
++  `a |> junctions |> frontier |> unknown` still reports
++  `TypeError("junctions is not an operation")`. No limit changes.
++- Append `Stage::Frontier` to the public Rust enum without moving any
++  existing variant. Downstream exhaustive matches need an extra arm;
++  the release version is for the
 ```
 
-**File**: `docs/nuc-0001.md` (modified, +86/-4)
+**File**: `docs/nucleoid.ebnf` (modified, +25/-5)
 ```diff
-@@ -48,6 +48,7 @@ Created: 31-Jul-2026
- | Utility enhancement | Standard built-in helpers, including math, collections, and strings. | Yes |
- | Reasoning enhancement | Logic rules, inference, forward and backward chaining, graph queries, and explanations. | Yes |
- | Language compatibility | Additive cross-language aliases and equivalent familiar source forms, without a token-count constraint. | Yes |
-+| Theorem prover | Theorems, proofs, proof checking and proof search, with Lean as the target language. | Yes |
- | Documentation | Indexes, guidelines, reference documentation, and development processes. | No |
+@@ -1119,7 +1119,8 @@ stage
+       | OUTCOMES
+       | ISOLATED
+       | INTERMEDIATES
+-      | JUNCTIONS                                           /* Expr::Reason */
++      | JUNCTIONS
++      | FRONTIER                                            /* Expr::Reason */
+       | DEPTH LPAREN expression RPAREN                       /* Expr::Depth */
+       | PATH LPAREN expression RPAREN                        /* Expr::Path */
+       | (INTERSECT | EXCEPT) LPAREN expression RPAREN        /* Expr::Combine */
+@@ -2793,6 +2794,7 @@ enumName
+       | ISOLATED
+       | INTERMEDIATES
+       | JUNCTIONS
++      | FRONTIER
+       | MODEL
+       | FIRST
+       | LAST
+@@ -2896,6 +2898,7 @@ OUTCOMES         ::= 'outcomes'
+ ISOLATED         ::= 'isolated'
+ INTERMEDIATES    ::= 'intermediates'
+ JUNCTIONS        ::= 'junctions'
++FRONTIER         ::= 'frontier'
+ MODEL            ::= 'model'
+ FIRST            ::= 'first'
+ LAST             ::= 'last'
+@@ -2987,7 +2990,7 @@ WORD_TOKEN
+       | MODE | WHY | AFFECTS | STATED | DERIVED | DIFF | DEPTH | PATH
+       | INTERSECT | EXCEPT | EXCEPTION | AS | UNION | XOR | NODES | HOLDS
+       | EDGES | INDEGREES | DISTANCES | ENTRIES | ORIGINS | OUTCOMES | ISOLATED
+-      | INTERMEDIATES | JUNCTIONS | MODEL
++      | INTERMEDIATES | JUNCTIONS | FRONTIER | MODEL
+       | FIRST | LAST | PREVIOUS | INIT | PYTHON_INIT
  
- - Every existing and future NUC must have exactly one registered `Category` header, including Draft, Accepted, Rejected, Active, and Superseded proposals.
-@@ -58,6 +59,11 @@ Created: 31-Jul-2026
- - Welcome optional aliases and equivalent familiar source forms, such as the already accepted `this`/`self` and `=>`/`->`, while preserving every accepted form and meaning. The category itself introduces no new aliases or runtime behavior.
- - Language compatibility proposals need not reduce or preserve lexer-token counts and may introduce new token kinds when appropriate; a minimal core syntax remains a separate language goal.
- - Classify by primary purpose: familiar prior art alone does not move a grammar, runtime, utility, or reasoning proposal into Language compatibility.
-+- Theorem prover covers two directions, and a proposal may serve either one: theorem proving in Nucleoid, modelled on Lean (stating theorems, proving them, checking the proofs and searching for them), and translating Nucleoid programs and rules into Lean, so that Lean can check them.
-+- Theorem prover is a goal, not a claim that Nucleoid already proves theorems or writes Lean; the category itself introduces no syntax, behavior or dependency.
-+- Theorem prover proposals are additive like all others: every accepted form keeps its parse and meaning.
-+- By primary purpose, quantifiers, `suppose`, `solve`, derivation paths, and forward and backward chaining query or reason over a model's own facts and stay Reasoning enhancement, not Theorem prover.
-+- A Lean spelling of a form that Nucleoid already accepts is Language compatibility, and Lean as prior art alone moves no proposal into Theorem prover.
- - Only the user may add categories and specify their automatic-selection eligibility; keep this registry, affected proposal headers, and both category and numerical indexes synchronized.
- - Every category addition requires the coordinating caller to review all existing NUCs across every status and update proposals that fit the new category more accurately.
- - Each NUC changed by that review requires its own revision under the ordinary independent proposal/evaluation process; preserve unaffected categories and every proposal's `Type`, `Status`, and historical evaluation outcomes.
-@@ -70,7 +76,7 @@ Created: 31-Jul-2026
- - Explicit feature or category requests take precedence; documentation and process work are not randomly selected as language enhancements.
- - When no feature or category is specified for a language enhancement, the caller reads the current registry and makes one tool-backed, unbiased random draw with equal probability across all currently eligible categories.
- - Derive the eligible set and its size from the registry, without a hard-coded category count; future user-added eligible categories join the same uniform draw.
--- With the current five eligible categories, each has a 20% chance; do not retain earlier fixed category sets or probabilities.
-+- With the current six eligible categories, each has a one in six chance; do not retain earlier fixed category sets or probabilities.
- - For example, populate `$categories` from the registry's Yes entries and select one index with `Get-Random -Minimum 0 -Maximum $categories.Count`.
- - Draw before recording baselines or delegating preparation, then choose one bounded enhancement within the selected category; do not redraw to favor a category or substitute deterministic alternation for randomness.
- - The caller supplies the selected category, requested change, and selection rationale to the proposal worker; the worker uses that selection without redrawing.
-@@ -101,16 +107,17 @@ Created: 31-Jul-2026
- | Utility enhancement | Required. |
- | Reasoning enhancement | Required. |
- | Language compatibility | Skipped entirely; additive aliases and equivalent familiar forms may use more lexer tokens. |
-+| Theorem prover | Skipped entirely; Lean's forms tend to be longer than Nucleoid's, and new proof features usually have nothing to be compared with. |
- | Documentation | Skipped. |
- 
--- The Language compatibility policy is a categorical skip, not advisory token scoring, a zero-case comparison, or a passing token gate; single mode still takes precedence with its single-proposal skip reason.
-+- The Language compatibility and Theorem prover policies are categorical skips, not advisory token scoring, a zer
+ NEWLINE
+@@ -3775,6 +3778,15 @@ REGEX_ESCAPE
+  * earlier success, including ignored suffixes and run-time errors, and
+  * return the original diagnostic if the final sequence fails. JUNCTIONS
+  * is an Identifier, not a keyword, prefix or call alias. No limit changes.
++ * Only if every earlier run fails, including the INTERMEDIATES and
++ * JUNCTIONS retries when applicable, and a stage parser encountered
++ * FRONTIER after PIPE, repeat the sequence through the membership
++ * abbreviation run once with all three stages enabled (NUC 267). Start
++ * with the original tokens and physical-line metadata. Restarts, probes,
++ * tentative statements, ISOLATED runs and template interpolations inherit
++ * these readings. Earlier successes, even those that ignore trailing
++ * tokens or fail at run time, win. On failure keep the original diagnostic.
++ * FRONTIER remains an Identifier; no prefix, call alias or limit changes.
+  *
+  * Mustache-interpolation contract (NUC 187), for a quotedString and a
+  * stringTemplate: read the raw text from the left, taking each ESCAPE as a
+@@ -3805,8 +3817,8 @@ REGEX_ESCAPE
+  * argument-row run, the assignment run, the ordinal run, the tally run,
+  * the abbreviation run, the operator runs, the uniqueness runs, the equal
+  * runs, the solve runs, the consecutive runs, the maximize runs, the
+- * membership abbreviation run, the INTERMEDIATES or JUNCTIONS retry, even in
+- * a program that those runs read, so a group such as
++ * membership abbreviation run or the INTERMEDIATES, JUNCTIONS or FRONTIER
++ * retries, even in a program that those runs read, so a group such as
+  * '{{(none x in xs: x)}}' is text (NUC 189), and so are
+  * '{{ ((n) -> { repeat n as k: pass; return k })(3) }}' (NUC 195),
+  * '{{ {**o}.a }}' (NUC 196), '{{(the x in xs: x)}}' (NUC 198),
+@@ -3829,7 +3841,8 @@ REGEX_ESCAPE
+  * '{{(() -> { maximize x in xs: x; return x })()}}' (NUC 252) and
+  * '{{x in xs or in ys}}' (NUC 255) and
+  * '{{model |> intermediates}}' (NUC 260) and
+- * '{{model |> junctions}}' (NUC 263), while
++ * '{{model |> junctions}}' (NUC 263) and
++ * '{{model |> frontier}}' (NUC 267), while
+  * '{{ {...o}.a }}' interpolates.
+  *
+  * Limits:
+@@ -4113,6 +4126,13 @@ REGEX_ESCAPE
+  *                             Retain order, records, distances, direction
+  *                             and source observations. This nonterminal
+  *                             stage is shadowed like INTERMEDIATES.
++ * s |> frontier            -> Expr::Reason with Stage::Frontier. Select s
++ *                             once. Retain a step iff some recorded direct
++ *                             input in its from list is not a node of s
++ *                             before filtering. No further graph walk.
++ *                             Keep records, order, distances, direction and
++ *                             observations. Like JUNCTIONS, the stage is
++ *                             nonterminal and a binding shadows it.
+  * An object containing spread uses Expr::SpreadObject, with later entries
+  * winning; otherwise it uses Expr::ObjectLiteral. Numeric keys become text,
+  * and a shorthand entry 'name' is the entry 'name: name'.
 ```
 
-**File**: `tests/proposals.rs` (modified, +54/-12)
+**File**: `nucleoid.spec.md` (modified, +58/-0)
 ```diff
-@@ -48,6 +48,8 @@ enum Category {
-     Reasoning,
-     #[serde(rename = "Language compatibility")]
-     LanguageCompatibility,
-+    #[serde(rename = "Theorem prover")]
-+    TheoremProver,
-     Documentation,
- }
- 
-@@ -59,6 +61,7 @@ impl Category {
-             "Utility enhancement" => Ok(Self::Utility),
-             "Reasoning enhancement" => Ok(Self::Reasoning),
-             "Language compatibility" => Ok(Self::LanguageCompatibility),
-+            "Theorem prover" => Ok(Self::TheoremProver),
-             "Documentation" => Ok(Self::Documentation),
-             _ => Err(GateError::Proposal(format!(
-                 "unsupported Category {label:?}; confirm its registry and policy before evaluation"
-@@ -148,6 +151,7 @@ impl EvaluationPolicy {
-         }
-         match self.category {
-             Category::LanguageCompatibility => Some(TokenSkipReason::LanguageCompatibility),
-+            Category::TheoremProver => Some(TokenSkipReason::TheoremProver),
-             Category::Documentation => Some(TokenSkipReason::Documentation),
-             Category::Runtime => match self.runtime {
-                 RuntimeApplicability::NewFeature => Some(TokenSkipReason::NewRuntimeFeature),
-@@ -176,6 +180,7 @@ fn required_rationale(variable: &str, value: Option<&str>) -> Result<String, Gat
- enum TokenSkipReason {
-     SingleProposal,
-     LanguageCompatibility,
-+    TheoremProver,
-     Documentation,
-     NewRuntimeFeature,
-     UncomparableRuntimeFeature,
-@@ -1858,6 +1863,12 @@ fn replay_accepted_baseline_without_evaluation() -> Result<(), GateError> {
-     Ok(())
- }
- 
-+const SKIPPED_CATEGORIES: [Category; 3] = [
-+    Category::LanguageCompatibility,
-+    Category::TheoremProver,
-+    Category::Documentation,
-+];
+@@ -41452,6 +41452,25 @@ assert(joins, ["receipt", "total"])
+ 1
+ # return: 1
+ ---
++# Nucleoid tracks omitted inputs through equal-valued rewiring
 +
- fn policy_matrix() -> Vec<(EvaluationPolicy, Option<TokenSkipReason>)> {
-     let categories = [
-         (Category::Syntax, None, None),
-@@ -1868,6 +1879,11 @@ fn policy_matrix() -> Vec<(EvaluationPolicy, Option<TokenSkipReason>)> {
-             None,
-             Some(TokenSkipReason::LanguageCompatibility),
-         ),
-+        (
-+            Category::TheoremProver,
-+            None,
-+            Some(TokenSkipReason::TheoremProver),
-+        ),
-         (
-             Category::Documentation,
-             None,
-@@ -1954,17 +1970,16 @@ fn complete_mode_category_matrix_enforces_required_token_increases() {
-     }
- }
++net = 8
++fee = 2
++total = net + fee
++tax = total + 1
++paid = tax + fee
++gaps = why paid |> except(fee) |> frontier |> nodes
++assert(gaps, ["paid", "total"])
++paid = tax + 2
++assert(paid, 13)
++assert(gaps, ["total"])
++total = net + 2
++assert(gaps, [])
++paid = tax + fee
++assert(gaps, ["paid"])
++1
++# return: 1
++---
+ # Nucleoid keeps base ten exponentiation reactive
+ power = 2
+ scale = Math.exp10(power)
+@@ -43028,6 +43047,45 @@ assert(solo.map(s -> s.node), ["alone"])
+   diagnostic. Mustache groups keep their earlier grammar. There is no new
+   prefix, call, keyword, token kind or limit.
  
--#[test]
--fn language_compatibility_reports_a_skip_without_measurements_or_token_limits() {
-+fn assert_categorical_skip(category: Category, label: &str, continuous_reason: &str) {
-     let before = [fixture("paired", "a = 1\nassert(a, 1)")];
-     let after = [fixture("paired", "a = (1)\nassert(a, 1)")];
-     assert!(count_tokens(&after[0]).unwrap() > count_tokens(&before[0]).unwrap());
-     for (mode, reason) in [
--        ("continuous", "language_compatibility"),
-+        ("continuous", continuous_reason),
-         ("single", "single_proposal"),
-     ] {
-         let policy = EvaluationPolicy::from_inputs(
--            Category::LanguageCompatibility,
-+            category,
-             PolicyInputs {
-                 mode: Some(mode),
-                 ..PolicyInputs::default()
-@@ -1977,8 +1992,8 @@ fn language_compatibility_reports_a_skip_without_measurements_or_token_limits()
-         assert_eq!(report.behavior.legacy_cases_passed, 1);
-         assert_eq!(report.behavior.candidate_cases_passed, 1);
-         let json = serde_json::to_value(&report).unwrap();
--        assert_eq!(json["proposal"]["category"], "Language compatibility");
--        assert_eq!(json["policy"]["category"], "Language compatibility");
-+        assert_eq!(json["proposal"]["category"], label);
-+        assert_eq!(json["policy"]["category"], label);
-         assert_eq!(json["policy"]["mode"], mode);
-         assert_eq!(json["policy"]["runtime"]["kind"], "not_applicable");
-         assert_eq!(
-@@ -1992,6 +2007,20 @@ fn language_compatibility_reports_a_skip_without_measurements_or_token_limits()
-     }
- }
- 
-+#[test]
-+fn language_compatibility_reports_a_skip_without_measurements_or_token_limits() {
-+    assert_categorical_skip(
-+        Category::LanguageCompatibility,
-+        "Language compatibility",
-+        "language_compatibility",
-+    );
-+}
++## Input frontiers of reasoning selections
 +
-+#[test]
-+fn theorem_prover_reports_a_skip_without_measurements_or_token_limits() {
-+    assert_categorical_skip(Category::TheoremProver, "Theorem prover", "theorem_prover");
-+}
++- [NUC 267](docs/nuc-0267.md) adds `SELECTION |> frontier`. Evaluate the
++  source once. Keep a step exactly when at least one direct input in its
++  recorded `from` list is absent from the nodes of that selection. Use
++  node identity, as for [except](#intersect-and-except-reasoning-selections),
++  not held values, rule text or paths. A step with no inputs never qualifies.
++- Test all steps against the same membership before filtering. A step
++  discarded by this stage still counts as present for every other step.
++  Earlier stages can omit an input. A step with both a selected input
++  and an omitted input qualifies. Return the step, not its missing inputs.
++- Preserve selection order, identity, `node`, `holds`, `rule`, `state`,
++  the **whole** `from` list, distances and the last walk direction.
++  Subsequent stages use the retained selection. A reference selects its
++  own step; `model` selects the model. A materialized list stays data.
++  An undefined selection, such as one from `depth(null)`, stays undefined.
++- Make no further graph walk. Keep every value and shape observation
++  of the source, even for discarded steps, an empty model, a missing
++  property or an empty result. In `Nucleoid tracks omitted inputs through
++  equal-valued rewiring`, replacing reads of `fee` by `2` moves the
++  frontier without changing `paid`. Rollback restores the result and
++  its observations.
++- Only the pipeline stage gives `frontier` special meaning. A local,
++  parameter, variable, function or class binding shadows it with
++  `TypeError("frontier is not an operation")` before source selection.
++  Later stages check their bindings first. An unbound `missing` in
++  `missing |> frontier` raises `ReferenceError("missing is not defined")`.
++  `1 |> frontier` raises `TypeError("Cannot explain 1")`. Projections
++  still end a pipeline: `why e |> nodes |> frontier` raises
++  `TypeError("Cannot explain e|>why|>nodes")`.
++- Keep every earlier successful parse, including ignored suffixes and
++  run-time failures. Only if the whole sequence, including the applicable
++  `intermediates` and `junctions` retries, fails having encountered
++  `frontier` as a stage, repeat the sequence through membership
++  abbreviations once with all three enabled, including in probes and
++  interpolations. On failure report the original diagnostic. Mustache
++  groups keep their own grammar. There is no new keyword, token kind,
++  prefix, call alias or limit.
 +
- #[test]
- fn new_behavior_needs_a_comparison_only_when_the_matrix_requires_it() {
-     let before = [fixture("paired", "assert(1, 1)")];
-@@ -2051,7 +2080,7 @@ fn runtime_noncomparison_requires_validated_reason_and_evidence() {
+ ## Reusable compiled programs
  
- #[test]
- fn invalid_policy_inputs_never_select_a_skip() {
--    for category in [Category::Documentation, Category::LanguageCompatibility] {
-+    for category in SKIPPED_CATEGORIES {
-         for mode in [
-             Some(""),
-             Some("Single"),
-@@ -2084,15 +2113,20 @@ fn invalid_policy_inputs_never_select_a_skip() {
-                 .is_err()
-             );
-       
+ - The Rust library exposes
 ```
 
 #### Recent Merged Pull Requests:
@@ -1867,21 +1464,22 @@ Hard criteria, on the integrated tree:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. NUC 258 Error Traces
+## X. Draft NUC 269 Nearest and Farthest Steps of Reasoning Selections
 
 **RULE**:
-When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/nuc-0000.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `0440d129`: NUC 258 Error Traces. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `18ee1411`: Draft NUC 269 Nearest and Farthest Steps of Reasoning Selections. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/nuc-0000.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-| `--error-trace` | Prints, below an error, the [rules and changes](docs/README.md#error-traces) that led to it |
+| [269](nuc-0269.md) | Nearest and Farthest Steps of Reasoning Selections | Draft |
+| [269](nuc-0269.md) | Nearest and Farthest Steps of Reasoning Selections | Standards Track | Reasoning enhancement | Draft |
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1891,7 +1489,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0440d129` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `18ee1411` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

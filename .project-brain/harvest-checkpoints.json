@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-26T00:25:09.348Z",
+  "last_updated": "2026-12-26T00:50:42.156Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "315899246b73ebd0b6d507e5a8e9ab2ad65faf1e4d468266ba0f89bfb173939b",
-      "verified_at": "2026-12-25T23:53:11.376Z",
+      "content_hash": "9b6fa7d2e7d6ba9ad04ba28bc82f347a77236d4d0715abe43aba823955639012",
+      "verified_at": "2026-12-26T00:50:42.155Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-25T23:53:11.376Z"
+      "last_updated": "2026-12-26T00:50:42.155Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -5961,14 +5961,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-clementtsang-bottom",
-      "content_hash": "a0af392d3267bea2d7c78acf16a754f77994bc2e7f2cf79e1505d727646632e8",
-      "verified_at": "2026-12-24T02:07:24.930Z",
+      "content_hash": "cd17f953c6d376d082d80a6954bc846178bb2d1978e4e08d1aa560294577724a",
+      "verified_at": "2026-12-26T00:50:27.756Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-24T02:07:24.930Z"
+      "last_updated": "2026-12-26T00:50:27.756Z"
     },
     "jhen0409/react-native-debugger": {
       "repository": "jhen0409/react-native-debugger",

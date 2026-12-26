@@ -21912,3 +21912,5 @@
 | `CYCLE-20261226-GO52` | `2026-12-26T00:24:56.630Z` | `tmolavi/siteprobe` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/tmolavi-siteprobe-learnings.md` | Yes (`a3109ee1...`) |
 | `CYCLE-20261226-GP6R` | `2026-12-26T00:24:57.987Z` | `yshrsmz/BuildKonfig` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13407` | Yes (`9e42e103...`) |
 | `CYCLE-20261226-GXXQ` | `2026-12-26T00:25:09.326Z` | `trinodb/trino` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15981` | Yes (`2b78ba3c...`) |
+| `CYCLE-20261226-DHJV` | `2026-12-26T00:50:27.739Z` | `ClementTsang/bottom` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15982` | Yes (`cd17f953...`) |
+| `CYCLE-20261226-DSNU` | `2026-12-26T00:50:42.138Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15983` | Yes (`9b6fa7d2...`) |

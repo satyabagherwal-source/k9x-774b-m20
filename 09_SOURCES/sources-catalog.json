@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "0440d129",
+    "sourceVersion": "18ee1411",
     "license": "Apache-2.0",
-    "contentHash": "315899246b73ebd0b6d507e5a8e9ab2ad65faf1e4d468266ba0f89bfb173939b",
-    "lastHarvestedAt": "2026-12-25T23:53:11.366Z",
+    "contentHash": "9b6fa7d2e7d6ba9ad04ba28bc82f347a77236d4d0715abe43aba823955639012",
+    "lastHarvestedAt": "2026-12-26T00:50:42.144Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -3893,10 +3893,10 @@
     "repository": "ClementTsang/bottom",
     "platform": "github",
     "sourceUrl": "https://github.com/ClementTsang/bottom",
-    "sourceVersion": "1181776d",
+    "sourceVersion": "3b04192e",
     "license": "MIT",
-    "contentHash": "a0af392d3267bea2d7c78acf16a754f77994bc2e7f2cf79e1505d727646632e8",
-    "lastHarvestedAt": "2026-12-24T02:07:24.921Z",
+    "contentHash": "cd17f953c6d376d082d80a6954bc846178bb2d1978e4e08d1aa560294577724a",
+    "lastHarvestedAt": "2026-12-26T00:50:27.745Z",
     "learningId": "learn-github-clementtsang-bottom"
   },
   "jhen0409-react-native-debugger": {

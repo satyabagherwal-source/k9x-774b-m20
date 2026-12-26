@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-26T00:37:01.913Z",
+  "last_updated": "2026-12-26T00:50:56.014Z",
   "directives": [
     {
       "id": "CD-001",
@@ -185870,11 +185870,11 @@
       "staged_date": "2026-12-24"
     },
     {
-      "id": "CD-VF1L",
+      "id": "CD-E3D9",
       "directive_title": "agent): avoid panicking design-system timer outside tokio time driver",
       "source_repo": "zseven-w-openpencil-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-VF1L-agent-avoid-panicking-design-system-timer-outside-tokio-time-driver.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-E3D9-agent-avoid-panicking-design-system-timer-outside-tokio-time-driver.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-26",
@@ -191647,6 +191647,57 @@
       "source_repo": "zseven-w-op-studio",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-E64929-agent-give-the-darwin-x64-plugin-smoke-a.md",
+      "staged_date": "2026-12-26"
+    },
+    {
+      "id": "CD-DHX7",
+      "directive_title": "skip thread rows when collapsing trees in linux",
+      "source_repo": "ClementTsang/bottom",
+      "source_commit": "3b04192e",
+      "staged_file": "11_INBOX/candidate-directives/CD-DHX7-skip-thread-rows-when-collapsing-trees-in-linux.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-26",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-E0Z8",
+      "directive_title": "Draft NUC 269 Nearest and Farthest Steps of Reasoning Selections",
+      "source_repo": "nucleoidai-nucleoid-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-E0Z8-draft-nuc-269-nearest-and-farthest-steps-of-reasoning-selections.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-26",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-DYBK",
+      "directive_title": "other: skip thread rows when collapsing trees in linux",
+      "source_repo": "clementtsang-bottom-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-DYBK-other-skip-thread-rows-when-collapsing-trees-in-linux.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-26",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-96CF08",
+      "directive_title": "Draft NUC 269 Nearest and Farthest Steps of Reasoning Selections",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "nucleoidai-nucleoid",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-96CF08-draft-nuc-269-nearest-and-farthest-steps.md",
+      "staged_date": "2026-12-26"
+    },
+    {
+      "id": "CD-REV-755BFC",
+      "directive_title": "agent): avoid panicking design-system timer outside tokio time driver",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zseven-w-openpencil",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-755BFC-agent-avoid-panicking-design-system-time.md",
       "staged_date": "2026-12-26"
     }
   ]

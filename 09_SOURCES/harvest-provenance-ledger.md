@@ -21945,3 +21945,5 @@ Every entry in this ledger must capture:
 | `learn-github-tmolavi-siteprobe` | `https://github.com/tmolavi/siteprobe` | `2359009a` | Multi-dimensional audit evidence | 2026-12-26T00:24:56.639Z |
 | `learn-github-yshrsmz-buildkonfig` | `https://github.com/yshrsmz/BuildKonfig` | `cf62f8a4` | Multi-dimensional audit evidence | 2026-12-26T00:24:57.995Z |
 | `learn-github-trinodb-trino` | `https://github.com/trinodb/trino` | `9e06724a` | Multi-dimensional audit evidence | 2026-12-26T00:25:09.333Z |
+| `learn-github-clementtsang-bottom` | `https://github.com/ClementTsang/bottom` | `3b04192e` | Multi-dimensional audit evidence | 2026-12-26T00:50:27.745Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `18ee1411` | Multi-dimensional audit evidence | 2026-12-26T00:50:42.144Z |
