@@ -4,22 +4,22 @@
 {
   "source_repository": "go-kratos/kratos",
   "source_url": "https://github.com/go-kratos/kratos",
-  "source_version": "56cfd65d",
+  "source_version": "1184bb6a",
   "license": "MIT",
-  "timestamp": "2026-11-23T20:38:55.808Z",
+  "timestamp": "2026-12-26T14:18:56.415Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-go-kratos-kratos",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [go-kratos/kratos](https://github.com/go-kratos/kratos) (Revision: `56cfd65d`).  
-> **License**: MIT | **Timestamp**: `2026-11-23T20:38:55.808Z`  
+> **Provenance**: Harvested from [go-kratos/kratos](https://github.com/go-kratos/kratos) (Revision: `1184bb6a`).  
+> **License**: MIT | **Timestamp**: `2026-12-26T14:18:56.415Z`  
 > **Learning ID**: `learn-github-go-kratos-kratos`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `go-kratos/kratos` (Commit: `56cfd65d`)
+- **Target Repository**: `go-kratos/kratos` (Commit: `1184bb6a`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/go-kratos-kratos-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/go-kratos/kratos](https://github.com/go-kratos/kratos))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-23T20:38:54.512Z  
+> **Harvest Timestamp**: 2026-12-26T14:18:53.458Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Your ultimate Go microservices framework for the cloud-native era.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 26043 stars
+- **Stars / Engagement**: 26069 stars
 
 ---
 
@@ -1028,8 +1028,8 @@ func fatal(err error) {
 - **Issue #3902** (2026-10-21): **fix(transport): escape path values and fix form encoding**
   *Symptoms*: #### Description (what this PR does / why we need it):  `transport/http.BuildPath` substituted request field values into the path template verbatim, and `encoding/form` had two encoder bugs that surface through the generated HTTP client.  **transport/http: escape path variable values** - Values are escaped per RFC 3986 path segment rules: characters allowed in a segment (`A-Za-z0-9 -._~ !$&'()*+,;= :@`) are kept, everything else (`/ ? # %`, spaces, non-ASCII, ...) becomes `%XX`. Values that were already valid build exactly the same path as before (`TestBuildPathCompatibility` is unchanged from `main`). - A plain variable `{x}` / `{x=*}` is one segment and escapes `/`; resource-name templates such as `{name=publishers/*}` or `{name=**}` keep `/` as the separator. `.` / `..` segments are encoded as `%2E`. - Path variables and `WithOmitFields` now accept both proto field names and JSON names. The generator passes the annotation path (proto names) to `BuildPath`, so on `main` a variable like `{opt_string}` resolved to an empty value; JSON names keep working as before.  **encoding/form** - `Timestamp` is encoded in UTC. Previously the local time was formatted and suffixed with `Z`, so clients on non-UTC hosts sent a value shifted by the zone offset. Decoding is unchanged. - `FieldMask` encoding no longer rewrites `Paths` in place, so building the URL no longer mutates the request that is later sent as the body.  **Behavior change** Path values must not be pre-escaped: an already e
 
-- **Issue #3881** (2026-10-20): **Boolean config fields cannot be overridden from the environment**
-  *Symptoms*: #### What happened:  The kratos `config/env` Source emits every value as a string, and on `Scan` a string is rejected for a `bool` field. A single boolean override therefore aborts the config load:  ``` json: cannot unmarshal string into Go struct field Bootstrap.debug of type bool ```  With a protobuf `Bootstrap` it is narrower and more surprising, because `protojson` accepts a quoted string for every other scalar kind.  Only `bool` fails:  | Override | Result | |---|---| | `log.level=debug` (string) | ok | | `...busy_timeout=5s` (Duration) | ok | | `...mode=MODE_FILE` (enum) | ok | | `...debug=true` (bool) | `proto: invalid value for bool field debug: "true"` |   #### What you expected to happen:  `APP_debug=true` should set the field, the same way `APP_level=debug` already does.    `Scan(v)` already knows the destination, so the types are available without guessing them from the text. The natural fix is for the reader to coerce string leaves to the destination's type at scan time via the protobuf descriptor for a `proto.Message`, or the struct field type otherwise.    If that is too broad, an exported hook would be enough: a supported way for a `Source` or decoder to emit typed values, so this can be handled in a few lines outside the framework rather than by reimplementing the env source.  Please **do not fix it** by inferring types from the text alone (`"true"` → bool, `"1234"` → number).   That mistypes string fields whose values happen to look numeric, which is common 
+- **Issue #3886** (2026-11-29): **middleware/logging: duplicate error string recorded in `error` & `stack`, and all non-nil errors hardcoded to LevelError**
+  *Symptoms*: #### What happened: In `github.com/go-kratos/kratos/v3/middleware/logging`, there are two significant issues regarding error handling and structured logging:  1. **Duplicate error string recorded in both `error` and `stack` attributes**:    In `logging.go`, `extractError(err)` attempts to extract stack traces via `fmt.Sprintf("%+v", err)`:    ```go    func extractError(err error) (slog.Level, string) {        if err != nil {            return slog.LevelError, fmt.Sprintf("%+v", err)        }        return slog.LevelInfo, ""    }    ```    However, Kratos's own `*errors.Error` (as well as Go standard library errors created via `errors.New` or `fmt.Errorf`) **does not implement `fmt.Formatter` with stack frame capture**. As a result, `fmt.Sprintf("%+v", err)` evaluates to the exact same string as `err.Error()`.    Consequently, the middleware logs the exact same error message twice:    ```go    attrs = append(attrs, slog.Any("error", err))    if stack != "" {        attrs = append(attrs, slog.String("stack", stack)) // Identical to err.Error()!    }    ```  2. **All non-nil errors are hardcoded to `slog.LevelError`**:    Any non-nil error—including client/business expected errors (e.g. `400 Bad Request`, `404 Not Found`, `401 Unauthorized`) and transient rate-limiting signals (e.g. `503 Service Unavailable`, `429 Too Many Requests`)—is unconditionally logged at `slog.LevelError`.    In production SRE environments, this causes severe **Alert Fatigue (alert storms)** on monitorin
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1046,153 +1046,258 @@ func fatal(err error) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `56cfd65d` (2026-11-23)
-**Commit Message**: ci: read PR files through the API in comment-check instead of checking out fork code (#3900)
+### Incident Patch 1: `1184bb6a` (2026-12-26)
+**Commit Message**: fix(selector/ewma): do not penalize nodes on context.Canceled (fixes #3834) (#3836)
 
-* ci: read PR files through the API in comment-check instead of checking out fork code
+* fix(selector/ewma): do not penalise nodes on context.Canceled
 
-Since actions/checkout v6.1.0, checkout refuses to check out fork pull
-request code in a pull_request_target workflow, so the check failed on
-every fork PR before looking at any file.
+The EWMA node health callback marked a node success=0 (fully degraded)
+whenever di.Err was context.Canceled, treating it identically to
+context.DeadlineExceeded. These two errors have different origins:
 
-List the changed files with the pulls files API and read each one
-through the git blobs API at the PR head. Fork code is never checked
-out or run; the content is only passed to grep. The pattern, exclude
-rules and output format are unchanged.
+  context.DeadlineExceeded — backend was too slow to respond within the
+    client timeout. May indicate backend overload or latency issues.
+    Penalising the node is reasonable.
 
-Only run the comment steps when the report step found non-English
-comments, so an API or setup error no longer posts an empty
-"found" comment.
+  context.Canceled — the *caller* cancelled the in-flight RPC (user
+    navigated away, upstream HTTP request was aborted, load test
+    interrupted mid-flight, parent context cancelled). The backend is
+    completely unaware of this cancellation and may be perfectly healthy.
+    Penalising the backend node is incorrect.
 
-* ci: fail comment-check when the PR files list is incomplete
+Impact of the bug:
+  Any workload with frequent client-side cancellations — mobile apps,
+  frontend SPAs with AbortController, aggressive per-request timeouts on
+  the ingress side — causes the EWMA balancer to continuously lower the
+  health score of otherwise healthy backends. Under sustained cancellation
+  load all nodes can reach succe
 
-The pulls files API returns at most 3000 files, even with pagination.
-For a larger PR the check would scan only the files it was given and
-could pass on an incomplete scan.
-
-Compare the number of files listed against the PR's changed_files
-before any filtering, and fail the step if fewer were listed. Removed
-files are now skipped inside the loop so the count covers every file.
-
-*
-
-**File**: `.github/workflows/comment-check.yml` (modified, +38/-18)
+**File**: `selector/node/ewma/node.go` (modified, +10/-2)
 ```diff
-@@ -21,11 +21,9 @@ jobs:
-       EXCLUDE_FILES: ".md .txt .html .css .min.js .mdx"
+@@ -152,9 +152,17 @@ func (n *Node) Pick() selector.DoneFunc {
+ 			if n.errHandler != nil && n.errHandler(di.Err) {
+ 				success = 0
+ 			}
++			// context.Canceled means the caller canceled the request (user
++			// navigation, an aborted upstream request, etc.) and says nothing about
++			// whether the backend is healthy. The HTTP transport wraps it: net/http
++			// returns a *url.Error, which is itself a net.Error, so cancellation is
++			// excluded from the net.Error check. Backend errors such as 503/504 are
++			// still penalized even if the request was canceled while reading them.
++			// A custom errHandler can still penalize cancellation.
+ 			var netErr net.Error
+-			if errors.Is(context.DeadlineExceeded, di.Err) || errors.Is(context.Canceled, di.Err) ||
+-				errors.IsServiceUnavailable(di.Err) || errors.IsGatewayTimeout(di.Err) || errors.As(di.Err, &netErr) {
++			if errors.Is(di.Err, context.DeadlineExceeded) ||
++				errors.IsServiceUnavailable(di.Err) || errors.IsGatewayTimeout(di.Err) ||
++				(!errors.Is(di.Err, context.Canceled) && errors.As(di.Err, &netErr)) {
+ 				success = 0
+ 			}
+ 		}
+```
+
+**File**: `selector/node/ewma/node_test.go` (modified, +47/-0)
+```diff
+@@ -2,11 +2,14 @@ package ewma
  
-     steps:
--      - uses: actions/checkout@v7
--        with:
--          ref: ${{ github.event.pull_request.head.ref }}
--          repository: ${{ github.event.pull_request.head.repo.full_name }}
--          fetch-depth: 0
-+      # The PR code is not checked out. This workflow runs on pull_request_target
-+      # with the base repository's token, and actions/checkout refuses to check out
-+      # fork code in that context. Changed files are read through the API as data.
+ import (
+ 	"context"
++	"fmt"
+ 	"net"
++	"net/url"
+ 	"reflect"
+ 	"testing"
+ 	"time"
  
-       # - name: Search for Non-English comments in the entire repository
-       #   run: |
-@@ -70,20 +68,38 @@ jobs:
-       #     done
++	"github.com/go-kratos/kratos/v3/errors"
+ 	"github.com/go-kratos/kratos/v3/registry"
+ 	"github.com/go-kratos/kratos/v3/selector"
+ )
+@@ -85,6 +88,50 @@ func TestDirectError(t *testing.T) {
+ 	}
+ }
  
-       - name: Search for Non-English comments in PR diff files
-+        env:
-+          GH_TOKEN: ${{ github.token }}
-+          REPO: ${{ github.repository }}
-+          PR_NUMBER: ${{ github.event.pull_request.number }}
-         run: |
--          set -e
-+          set -eo pipefail
-           # Define the regex pattern to match Chinese characters
-           pattern='[\p{Han}]'
-             
--          # Get the list of files changed in this PR compared to the base branch
--          changed_files=$(git diff --name-only ${{ github.event.pull_request.base.sha }} ${{ github.event.pull_request.head.sha }})
-+          # Get the status, blob SHA and path of each file changed in this PR
-+          gh api --paginate "repos/${REPO}/pulls/${PR_NUMBER}/files?per_page=100" \
-+            --jq '.[] | [.status, .sha, .filename] | @tsv' > changed_files.tsv
++// TestCanceledDoesNotDegradeNode checks the health signal for each error
++// kind. Cancellation, direct or wrapped by a transport, must not lower node
++// health; backend failures still must. Each case uses a fresh node and a
++// single completion: with no previous lag sample the EWMA decay factor is
++// zero, so success is exactly 1000 or 0 and the test needs no sleeps.
++func TestCanceledDoesNotDegradeNode(t *testing.T) {
++	tests := []struct {
++		name       string
++		err        error
++		errHandler func(error) bool
++		want       uint64
++	}{
++		{name: "nil", err: nil, want: 1000},
++		{name: "canceled", err: context.Canceled, want: 1000},
++		{name: "wrapped canceled", err: fmt.Errorf("call: %w", context.Canceled), want: 1000},
++		{name: "http canceled", err: &url.Error{Op: "Get", URL: "http://127.0.0.1:9090", Err: context.Canceled}, want: 1000},
++		{name: "dial canceled", err: &net.OpError{Op: "dial", Net: "tcp", Err: context.Canceled}, want: 1000},
++		{name: "deadline exceeded", err: context.DeadlineExceeded, want: 0},
++		{name: "wrapped deadline exceeded", err: fmt.Errorf("call: %w", context.DeadlineExceeded), want: 0},
++		{name: "http deadline exceeded", err: &url.Error{Op: "Get", URL: "http://127.0.0.1:9090", Err: context.DeadlineExceeded}, want: 0},
++		{name: "net error", err: &net.OpError{Op: "dial", Net: "tcp", Err: fmt.Errorf("connection refused")}, want: 0},
++		{name: "service unavailable", err: errors.ServiceUnavailable("", ""), want: 0},
++		{name: "gateway timeout", err: errors.GatewayTimeout("", ""), want: 0},
++		{name: "service unavailable canceled while reading", err: errors.ServiceUnavailable("", "").WithCause(context.Canceled), want: 0},
++		{name: "gateway timeout canceled while reading", err: errors.GatewayTimeout("", "").WithCause(context.Canceled), want: 0},
++		{name: "other error", err: fmt.Errorf("bad request"), want: 1000},
++		{
++			name:       "error handler can still penalize canceled",
++			err:        context.Canceled,
++			errHandler: func(err error) bool { return errors.Is(err, context.Canceled) },
++			want:       0,
++		},
++	}
++	for _, tt := range tests {
++		t.Run(tt.name, func(t *testing.T) {
++			n := (&Builder{ErrHandler: tt.errHandler}).Build(nil).(*Node)
++			n.Pick()(context.Background(), selector.DoneInfo{Err: tt.err})
++			if got := n.success.Load(); got != tt.want {
++				t.Errorf("success = %d, want %d", got, tt.want)
++			}
++		})
++	}
++}
 +
-+          # The files API returns at most 3000 files. Fail rather than pass on an incomplete scan.
-+          expected_files=$(gh api "repos/${REPO}/pulls/${PR_NUMBER}" --jq '.changed_files')
-+          listed_files=$(( $(wc -l < changed_files.tsv) ))
-+          if [ "$listed_files" -lt "$expected_files" ]; then
-+            echo "::error::Only ${listed_files} of ${expected_files} changed files could be listed through the API, so the PR could not be fully checked."
-+            exit 1
-+          fi
-             
-           # Loop over each changed file
--          for file in $changed_files; do
-+          while IFS=$'\t' read -r status blob_sha file; do
-+            # Removed files have no content to check
-+            if [ "$status" = "removed" ]; then
-+              continue
-+            fi
+ func TestDirectErrorHandler(t *testing.T) {
+ 	b := &Builder{
+ 		ErrHandler: func(err error) bool {
+```
+
+---
+
+### Incident Patch 2: `db6fc308` (2026-12-26)
+**Commit Message**: fix(transport/grpc): avoid nil selector panic from init ordering (#3851)
+
+balancer.go's init() captures selector.GlobalSelector() before client.go's
+init() sets the default, so the registered builder is nil and Build() panics.
+Resolve the selector in Build() with a fallback instead. Fixes #3842.
+
+Signed-off-by: Charlie Tonneslan <[REDACTED_EMAIL]>
+
+**File**: `transport/grpc/balancer.go` (modified, +7/-1)
+```diff
+@@ -48,8 +48,14 @@ func (b *balancerBuilder) Build(info base.PickerBuildInfo) balancer.Picker {
+ 			subConn: conn,
+ 		})
+ 	}
++	// b.builder may be nil: init() captures selector.GlobalSelector() before
++	// client.go's init() sets the default, so resolve it here instead (#3842).
++	builder := b.builder
++	if builder == nil {
++		builder = selector.GlobalSelector()
++	}
+ 	p := &balancerPicker{
+-		selector: b.builder.Build(),
++		selector: builder.Build(),
+ 	}
+ 	p.selector.Apply(nodes)
+ 	return p
+```
+
+**File**: `transport/grpc/balancer_nilbuilder_test.go` (added, +28/-0)
+```diff
+@@ -0,0 +1,28 @@
++package grpc
 +
-             # Skip files in excluded directories
-             skip_file=false
-             for dir in ${EXCLUDE_DIRS}; do
--              if [[ "$file" == ./$dir/* ]]; then
-+              if [[ "$file" == $dir/* ]]; then
-                 skip_file=true
-                 break
-               fi
-@@ -102,14 +118,17 @@ jobs:
-               continue
-             fi
-        
-+            # Fetch the file content at the PR head (fork blobs are reachable from the base repository)
-+            gh api -H "Accept: application/vnd.github.raw" "repos/${REPO}/git/blobs/${blob_sha}" < /dev/null > file_content
++import (
++	"testing"
 +
-             # Use grep to find all comments containing Non-English characters in filtered files
--            grep_output=$(grep -PnH "$pattern" "$file" || true)
-+            grep_output=$(grep -Pn "$pattern" file_content || true)
-             if [ -n "$grep_output" ]; then
--              # Insert a tab after the line number, keeping the colon between the file path and line number
--              formatted_output=$(echo "$grep_output" | sed 's/^\(.*:[0-9]\+\):/\1\t/')
-+              # Prefix the file path and insert a tab after the line number
-+              formatted_output=$(printf '%s\n' "$grep_output" | while IFS= read -r line; do printf '%s:%s\n' "$file" "$line"; done | sed 's/^\(.*:[0-9]\+\):/\1\t/')
-               echo "$formatted_output" >> non_english_comments.txt  # Save to file
-             fi
--          done
-+          done < changed_files.tsv
- 
-       - name: Store non-English comments in ENV
-         run: |
-@@ -122,6 +141,7 @@ jobs:
-           fi
- 
-       - name: Output non-English comments if found
-+        id: report
-         run: |
-           if [ -s non_english_comments.txt ]; then
-             echo "Non-English comments found in the following locations:"
-@@ -132,19 +152,19 @@ jobs:
-           fi
-       
-       - name: Find Comment
--        if: failure() && github.event_name != 'workflow_dispatch'
-+        if: failure() && steps.report.outcome == 'failure' && github.event_name != 'workflow_dispatch'
-         uses: peter-evans/find-comment@v4.0.0
-         id: fc
-         with:
-           issue-number: ${{ github.event.pull_request.number }}
--          comment-author: "kratos-ci-bot"
-+          comment-author: "github-actions[bot]"
-           body-includes: Non-English comments were found in the following locations
- 
-       - name: Comment on PR if errors found
--        if: failure() && github.event_name != 'workflow_dispatch' # This step runs only if the previous step fails
-+        if: failure() && steps.report.outcome == 'failure' && github.event_name != 'workflow_dispatch' # This st
++	"google.golang.org/grpc/balancer"
++	"google.golang.org/grpc/balancer/base"
++	"google.golang.org/grpc/resolver"
++)
++
++// nopSubConn embeds the interface only to satisfy it; Build never calls its
++// methods, it just uses the SubConn as a map key and reads the address.
++type nopSubConn struct{ balancer.SubConn }
++
++// Regression for #3842: init() captures selector.GlobalSelector() before
++// client.go's init() sets the default, so the registered builder can be nil.
++// Build must fall back to the global selector instead of panicking.
++func TestBalancerBuildNilBuilder(t *testing.T) {
++	b := &balancerBuilder{builder: nil}
++	info := base.PickerBuildInfo{
++		ReadySCs: map[balancer.SubConn]base.SubConnInfo{
++			nopSubConn{}: {Address: resolver.Address{Addr: "127.0.0.1:9000"}},
++		},
++	}
++	if p := b.Build(info); p == nil {
++		t.Fatal("expected a non-nil picker")
++	}
++}
+```
+
+---
+
+### Incident Patch 3: `dfe74e17` (2026-12-26)
+**Commit Message**: fix(encoding): avoid nil panic when encoding unknown enum number (#3904)
+
+EncodeField looked up the enum value descriptor by number and used its
+name without checking whether the lookup succeeded. proto3 enums are
+open, so a field can legally hold a number that has no declared value,
+for example one produced by a newer peer. In that case ByNumber returns
+nil and string(desc.Name()) dereferences a nil pointer, crashing the
+whole process when a response or request carrying such a value is
+encoded into form/query values.
+
+Fall back to the numeric value when the descriptor is not found, which
+matches how protojson renders unknown enum numbers and what the form
+decoder already accepts.
+
+Co-authored-by: amalsaidov <[REDACTED_EMAIL]>
+Co-authored-by: Claude Opus 4.8 <[REDACTED_EMAIL]>
+Co-authored-by: Cluas <[REDACTED_EMAIL]>
+
+**File**: `encoding/form/form_test.go` (modified, +16/-0)
+```diff
+@@ -294,3 +294,19 @@ func TestWithUnsupportedType(t *testing.T) {
+ 		t.Fatalf("got %s", query.Encode())
+ 	}
+ }
++
++func TestEncodeUnknownEnum(t *testing.T) {
++	// proto3 enums are open, so a field may hold a number with no declared
++	// name. Encoding it should fall back to the number instead of panicking.
++	in := &complex.Complex{
++		Id:  2233,
++		Sex: complex.Sex(99),
++	}
++	query, err := EncodeValues(in)
++	if err != nil {
++		t.Fatal(err)
++	}
++	if got := query.Get("sex"); got != "99" {
++		t.Fatalf("sex: got %q, want %q", got, "99")
++	}
++}
+```
+
+**File**: `encoding/form/proto_encode.go` (modified, +5/-0)
+```diff
+@@ -129,6 +129,11 @@ func EncodeField(fieldDescriptor protoreflect.FieldDescriptor, value protoreflec
+ 			return nullStr, nil
+ 		}
+ 		desc := fieldDescriptor.Enum().Values().ByNumber(value.Enum())
++		if desc == nil {
++			// Unknown enum number (proto3 open enums allow it). Fall back to the
++			// numeric value like protojson does, instead of dereferencing nil.
++			return strconv.FormatInt(int64(value.Enum()), 10), nil
++		}
+ 		return string(desc.Name()), nil
+ 	case protoreflect.BytesKind:
+ 		return base64.URLEncoding.EncodeToString(value.Bytes()), nil
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #3913** (closed): fix(encoding): preserve dots in bracketed protobuf map keys (@Fleezesd)
+- **PR #3904** (2026-12-26): fix(encoding): avoid nil panic when encoding unknown enum number (@amalsaidov)
+- **PR #3903** (2026-12-26): build(deps): bump github/codeql-action from 4.37.3 to 4.39.1 (@dependabot[bot])
 - **PR #3902** (2026-10-21): fix(transport): escape path values and fix form encoding (@tonybase)
 - **PR #3901** (2026-10-20): feat(contrib): add oauth2 middleware (@tonybase)
 - **PR #3900** (2026-11-23): ci: read PR files through the API in comment-check instead of checking out fork code (@akpradheeph)
-- **PR #3891** (2026-10-20): fix(config): resolve bool placeholders to bool (@tonybase)
-- **PR #3876** (closed): fix(ci): only write non-english comments file when findings exist (@ardi1s)
-- **PR #3865** (closed): fix(transport/grpc): support array values in gRPC header forwarding (#3857) (@waterWang)
 
 ---
 
@@ -1212,66 +1317,41 @@ files are now skipped inside the loop so the count covers every file.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ci: read PR files through the API in comment-check instead of checking out fork 
+## X. selector/ewma): do not penalize nodes on context.Canceled (fixes #3834)
 
 **RULE**:
-When implementing operations in `.github/workflows/comment-check.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in go-kratos/kratos. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `selector/node/ewma/node.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in go-kratos/kratos. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `56cfd65d`: ci: read PR files through the API in comment-check instead of checking out fork code. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `1184bb6a`: selector/ewma): do not penalize nodes on context.Canceled (fixes #3834). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/comment-check.yml`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `selector/node/ewma/node.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-      # The PR code is not checked out. This workflow runs on pull_request_target
-      # with the base repository's token, and actions/checkout refuses to check out
-      # fork code in that context. Changed files are read through the API as data.
-        env:
-          GH_TOKEN: ${{ github.token }}
-          REPO: ${{ github.repository }}
-          PR_NUMBER: ${{ github.event.pull_request.number }}
-          set -eo pipefail
-          # Get the status, blob SHA and path of each file changed in this PR
-          gh api --paginate "repos/${REPO}/pulls/${PR_NUMBER}/files?per_page=100" \
-            --jq '.[] | [.status, .sha, .filename] | @tsv' > changed_files.tsv
-
-          # The files API returns at most 3000 files. Fail rather than pass on an incomplete scan.
-          expected_files=$(gh api "repos/${REPO}/pulls/${PR_NUMBER}" --jq '.changed_files')
-          listed_files=$(( $(wc -l < changed_files.tsv) ))
-          if [ "$listed_files" -lt "$expected_files" ]; then
-            echo "::error::Only ${listed_files} of ${expected_files} changed files could be listed through the API, so the PR could not be fully checked."
-            exit 1
-          fi
-          while IFS=$'\t' rea
+			// context.Canceled means the caller canceled the request (user
+			// navigation, an aborted upstream request, etc.) and says nothing about
+			// whether the backend is healthy. The HTTP transport wraps it: net/http
+			// returns a *url.Error, which is itself a net.Error, so cancellation is
+			// excluded from the net.Error check. Backend errors such as 503/504 are
+			// still penalized even if the request was canceled while reading them.
+			// A custom errHandler can still penalize cancellation.
+			if errors.Is(di.Err, context.DeadlineExceeded) ||
+				errors.IsServiceUnavailable(di.Err) || errors.IsGatewayTimeout(di.Err) ||
+				(!errors.Is(di.Err, context.Canceled) && errors.As(di.Err, &netErr)) {
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-      - uses: actions/checkout@v7
-        with:
-          ref: ${{ github.event.pull_request.head.ref }}
-          repository: ${{ github.event.pull_request.head.repo.full_name }}
-          fetch-depth: 0
-          set -e
-          # Get the list of files changed in this PR compared to the base branch
-          changed_files=$(git diff --name-only ${{ github.event.pull_request.base.sha }} ${{ github.event.pull_request.head.sha }})
-          for file in $changed_files; do
-              if [[ "$file" == ./$dir/* ]]; then
-            grep_output=$(grep -PnH "$pattern" "$file" || true)
-              # Insert a tab after the line number, keeping the colon between the file path and line number
-              formatted_output=$(echo "$grep_output" | sed 's/^\(.*:[0-9]\+\):/\1\t/')
-          done
-        if: failure() && github.event_name != 'workflow_dispatch'
-          comment-author: "kratos-ci-bot"
-        if: failure() && github.event_name != 'workflow_dispatch' # This step runs only if the previous step fails
+			if errors.Is(context.DeadlineExceeded, di.Err) || errors.Is(context.Canceled, di.Err) ||
+				errors.IsServiceUnavailable(di.Err) || errors.IsGatewayTimeout(di.Err) || errors.As(di.Err, &netErr) {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `56cfd65d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `1184bb6a` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

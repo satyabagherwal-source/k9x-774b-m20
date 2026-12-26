@@ -22005,3 +22005,5 @@
 | `CYCLE-20261226-VW6P` | `2026-12-26T13:40:36.145Z` | `zulip/zulip` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16059` | Yes (`1da92157...`) |
 | `CYCLE-20261226-W153` | `2026-12-26T13:40:42.567Z` | `t8y2/dbx` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16060` | Yes (`4534f3c9...`) |
 | `CYCLE-20261226-W2KP` | `2026-12-26T13:40:44.425Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16061` | Yes (`bf256d36...`) |
+| `CYCLE-20261226-8Z6B` | `2026-12-26T14:18:46.163Z` | `nvidia/Nemotron-3-Diarization` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nvidia-nemotron-3-diarization-learnings.md` | Yes (`6a276bcd...`) |
+| `CYCLE-20261226-96NF` | `2026-12-26T14:18:55.851Z` | `go-kratos/kratos` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16062` | Yes (`d2de10ec...`) |

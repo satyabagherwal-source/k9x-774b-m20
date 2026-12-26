@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-26T13:40:44.442Z",
+  "last_updated": "2026-12-26T14:18:55.872Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -395,14 +395,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-nvidia-nemotron-3-diarization",
-      "content_hash": "1a16313e2fd9b7cadb5dc5a3c6e7b7eed850b234688e968d6f57c8e42eeaa79c",
-      "verified_at": "2026-12-23T20:01:49.741Z",
+      "content_hash": "6a276bcd6c94255682123a64db2ae54c66589fdf5236fbc3b23d3752a31d05f0",
+      "verified_at": "2026-12-26T14:18:46.183Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-23T20:01:49.741Z"
+      "last_updated": "2026-12-26T14:18:46.183Z"
     },
     "Lightricks/LTX-2.5": {
       "repository": "Lightricks/LTX-2.5",
@@ -10881,14 +10881,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-go-kratos-kratos",
-      "content_hash": "eecf0022168ed4598ef2ce5909821152b8386def82ccfff6792f915c44c80603",
-      "verified_at": "2026-11-23T20:38:55.592Z",
+      "content_hash": "d2de10ec6d097ca318db709b83273e19cbff151977a187f781fd57906523588c",
+      "verified_at": "2026-12-26T14:18:55.871Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-23T20:38:55.592Z"
+      "last_updated": "2026-12-26T14:18:55.871Z"
     },
     "Tencent-TDS/KuiklyUI": {
       "repository": "Tencent-TDS/KuiklyUI",

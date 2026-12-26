@@ -335,8 +335,8 @@
     "sourceUrl": "https://huggingface.co/nvidia/Nemotron-3-Diarization",
     "sourceVersion": "hf-nvidia-nemotron-3-diarization",
     "license": "Open-Source",
-    "contentHash": "1a16313e2fd9b7cadb5dc5a3c6e7b7eed850b234688e968d6f57c8e42eeaa79c",
-    "lastHarvestedAt": "2026-12-23T20:01:49.729Z",
+    "contentHash": "6a276bcd6c94255682123a64db2ae54c66589fdf5236fbc3b23d3752a31d05f0",
+    "lastHarvestedAt": "2026-12-26T14:18:46.169Z",
     "learningId": "learn-huggingface-nvidia-nemotron-3-diarization"
   },
   "hf-lightricks-ltx-2.5": {
@@ -7223,10 +7223,10 @@
     "repository": "go-kratos/kratos",
     "platform": "github",
     "sourceUrl": "https://github.com/go-kratos/kratos",
-    "sourceVersion": "56cfd65d",
+    "sourceVersion": "1184bb6a",
     "license": "MIT",
-    "contentHash": "eecf0022168ed4598ef2ce5909821152b8386def82ccfff6792f915c44c80603",
-    "lastHarvestedAt": "2026-11-23T20:38:55.583Z",
+    "contentHash": "d2de10ec6d097ca318db709b83273e19cbff151977a187f781fd57906523588c",
+    "lastHarvestedAt": "2026-12-26T14:18:55.858Z",
     "learningId": "learn-github-go-kratos-kratos"
   },
   "tencent-tds-kuiklyui": {

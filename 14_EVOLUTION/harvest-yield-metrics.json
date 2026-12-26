@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-26T13:40:44.438Z",
-  "total_cycles_completed": 20638,
-  "total_learnings_persisted": 20638,
-  "total_rules_promoted": 17371,
+  "last_updated": "2026-12-26T14:18:55.867Z",
+  "total_cycles_completed": 20640,
+  "total_learnings_persisted": 20640,
+  "total_rules_promoted": 17372,
   "history": [
-    {
-      "timestamp": "2026-12-25T06:04:49.744Z",
-      "repository": "OpenMOSS-Team/MOSS-Image-SFT",
-      "learningId": "learn-huggingface-openmoss-team-moss-image-sft",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-25T06:04:52.919Z",
-      "repository": "tw93/Pake",
-      "learningId": "learn-github-tw93-pake",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-25T06:19:04.964Z",
       "repository": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-26T13:40:44.438Z",
       "repository": "NucleoidAI/Nucleoid",
       "learningId": "learn-github-nucleoidai-nucleoid",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-26T14:18:46.178Z",
+      "repository": "nvidia/Nemotron-3-Diarization",
+      "learningId": "learn-huggingface-nvidia-nemotron-3-diarization",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-26T14:18:55.867Z",
+      "repository": "go-kratos/kratos",
+      "learningId": "learn-github-go-kratos-kratos",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

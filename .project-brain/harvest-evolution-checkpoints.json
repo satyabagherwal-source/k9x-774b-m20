@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-26T13:40:53.786Z",
+  "last_updated": "2026-12-26T14:19:07.921Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-26T13:40:51.944Z",
@@ -1843,7 +1843,7 @@
       "staged_for_review": 1
     },
     "hf-nvidia-nemotron-3-diarization-learnings.md": {
-      "processed_at": "2026-12-23T20:02:10.182Z",
+      "processed_at": "2026-12-26T14:19:00.610Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -3778,7 +3778,7 @@
       "staged_for_review": 1
     },
     "go-kratos-kratos-learnings.md": {
-      "processed_at": "2026-11-23T20:39:05.398Z",
+      "processed_at": "2026-12-26T14:19:01.800Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -5113,7 +5113,7 @@
       "staged_for_review": 0
     },
     "zseven-w-op-studio-learnings.md": {
-      "processed_at": "2026-12-26T06:10:04.640Z",
+      "processed_at": "2026-12-26T14:19:05.077Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -5378,7 +5378,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 13932,
+  "total_dossiers_evaluated": 13935,
   "total_canonical_promoted": 1231,
-  "total_staged_for_review": 10301
+  "total_staged_for_review": 10303
 }

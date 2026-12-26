@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-26T13:40:53.186Z",
+  "last_updated": "2026-12-26T14:19:07.114Z",
   "total_records": 4851,
   "domains": {
     "A": {
@@ -32257,8 +32257,8 @@
       "title": "Research & Knowledge Intelligence: nvidia/Nemotron-3-Diarization Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nvidia-nemotron-3-diarization-research-knowledge-intelligence-nvidia-nemotron.md",
       "repository": "nvidia/Nemotron-3-Diarization",
-      "content_hash": "97634207ea217709d40f9516451f19c6eba2d244bb09cf3d3f64ee3d8cabd3c2",
-      "created_at": "2026-12-23T20:01:50.249Z"
+      "content_hash": "3c6aad19fb6ee2ace6aa18b3168db881eea0885c54930d127de947c581c2a350",
+      "created_at": "2026-12-26T14:18:46.739Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-nvidia-nemotron-3-diarization-learnings-core-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-nvidia-nemotron-3-diarization-learnings-core-",
@@ -32266,8 +32266,8 @@
       "title": "Research & Knowledge Intelligence: hf-nvidia-nemotron-3-diarization-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nvidia-nemotron-3-diarization-learnings-research-knowledge-intelligence-hf-nv.md",
       "repository": "hf-nvidia-nemotron-3-diarization-learnings",
-      "content_hash": "ed6a57178cd8744e399917d953700dcb3e057d1186776a6806b2d0b8c3ac3f39",
-      "created_at": "2026-12-23T20:02:10.812Z"
+      "content_hash": "cdd19a16b8d3bfb40bc8e5093f321ae150a1d1c3efc06a95692d1d667b3d33e2",
+      "created_at": "2026-12-26T14:19:01.278Z"
     },
     "domain_intelligence-research-knowledge-intelligence-lightricks-ltx-2-5-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-lightricks-ltx-2-5-core-invariants",
@@ -43439,8 +43439,8 @@
       "title": "Architecture Intelligence: go-kratos/kratos Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-go-kratos-kratos-architecture-intelligence-go-kratos-kratos-core-invariants.md",
       "repository": "go-kratos/kratos",
-      "content_hash": "e8923e0c127a1392311c04da8877964630685393d9e892c002a0a4026089ad3a",
-      "created_at": "2026-11-23T20:38:55.980Z"
+      "content_hash": "68bf05afe93296e213a3e8ef633350f10a1a726ff5d6deef9be95b06016ef30b",
+      "created_at": "2026-12-26T14:18:56.904Z"
     },
     "domain_intelligence-architecture-intelligence-iziz-libphonenumber-ios-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-iziz-libphonenumber-ios-learnings-core-invariants",
@@ -43457,8 +43457,8 @@
       "title": "Architecture Intelligence: go-kratos-kratos-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-go-kratos-kratos-learnings-architecture-intelligence-go-kratos-kratos-learnings-.md",
       "repository": "go-kratos-kratos-learnings",
-      "content_hash": "7db541826a080a7ff87a10ddd602ff005bc9d890e097b53e5777500321fdfacd",
-      "created_at": "2026-11-23T20:39:06.217Z"
+      "content_hash": "2c99f7f582e8a855450a2893f90142cd356b28fe53a71ca19642213a4bb9197f",
+      "created_at": "2026-12-26T14:19:04.177Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sozercan-kaset-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sozercan-kaset-core-invariants",
@@ -81258,8 +81258,8 @@
       "title": "Technical Construction Intelligence: zseven-w-op-studio-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-op-studio-learnings-technical-construction-intelligence-zseven-w-op-stu.md",
       "repository": "zseven-w-op-studio-learnings",
-      "content_hash": "6511787ceae78de0757066f5d6e2efa522e0bf1a9607fb0e09a2c9b97e9ed357",
-      "created_at": "2026-12-26T06:10:06.825Z"
+      "content_hash": "e41ea3d119122c3088ba5d7abdf97364600aea34f76c2bb94ccf050f7c97f3b5",
+      "created_at": "2026-12-26T14:19:07.114Z"
     },
     "DOM-L-5596FB09": {
       "record_id": "DOM-L-5596FB09",
