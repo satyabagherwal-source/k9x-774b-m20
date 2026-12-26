@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261224-0EUV",
-    "timestamp": "2026-12-24T05:16:53.431Z",
-    "repository": "pixeltable/pixeltable",
-    "learningId": "learn-github-pixeltable-pixeltable",
-    "contentHash": "27533a0e1dae0793f446249e647e2517087235e0119f38d2eb70ee95e26e5603",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261224-FYEW",
     "timestamp": "2026-12-24T05:28:58.616Z",
     "repository": "timm/mobilenetv3_small_100.lamb_in1k",
@@ -7492,6 +7477,21 @@
     "contentHash": "b51a96f623b168332f4359a9b26d82d953d777944def8bdee9c2a4aea85072e1",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261226-CVBY",
+    "timestamp": "2026-12-26T20:25:42.814Z",
+    "repository": "akatz-ai/MiniMax-H3-Character-Swap-LoRA",
+    "learningId": "learn-huggingface-akatz-ai-minimax-h3-character-swap-lora",
+    "contentHash": "8ecda951fb51c82df0ff7f298a68a89a253673ca641c1a1d29bcc40729ff51c2",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

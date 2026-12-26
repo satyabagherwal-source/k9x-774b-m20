@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-26T20:08:54.604Z",
+  "last_updated": "2026-12-26T20:25:42.834Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -650,14 +650,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-akatz-ai-minimax-h3-character-swap-lora",
-      "content_hash": "6d500f56bfc821c392edce65f5eb430e983b71ac4218bbd9dae817ad4bb3d162",
-      "verified_at": "2026-12-24T00:24:51.068Z",
+      "content_hash": "8ecda951fb51c82df0ff7f298a68a89a253673ca641c1a1d29bcc40729ff51c2",
+      "verified_at": "2026-12-26T20:25:42.833Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-24T00:24:51.068Z"
+      "last_updated": "2026-12-26T20:25:42.833Z"
     },
     "unsloth/Qwen-Image-2.1-GGUF": {
       "repository": "unsloth/Qwen-Image-2.1-GGUF",

@@ -525,8 +525,8 @@
     "sourceUrl": "https://huggingface.co/akatz-ai/MiniMax-H3-Character-Swap-LoRA",
     "sourceVersion": "hf-akatz-ai-minimax-h3-character-swap-lora",
     "license": "Open-Source",
-    "contentHash": "6d500f56bfc821c392edce65f5eb430e983b71ac4218bbd9dae817ad4bb3d162",
-    "lastHarvestedAt": "2026-12-24T00:24:51.058Z",
+    "contentHash": "8ecda951fb51c82df0ff7f298a68a89a253673ca641c1a1d29bcc40729ff51c2",
+    "lastHarvestedAt": "2026-12-26T20:25:42.821Z",
     "learningId": "learn-huggingface-akatz-ai-minimax-h3-character-swap-lora"
   },
   "hf-unsloth-qwen-image-2.1-gguf": {

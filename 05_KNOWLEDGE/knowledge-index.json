@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-26T20:09:05.937Z",
+  "last_updated": "2026-12-26T20:26:01.134Z",
   "total_verified_learnings": 9425,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -112083,9 +112083,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "6d39f1666624388d2e549e8e93af3ead588bf618ef2c08e6468aafd343872767",
+      "content_hash": "434ac1c4e35cf6fb77e19727dc28cfce4ff0d93cd44aeee3b7ad103bb0eaf8a5",
       "domain_letter": "D",
-      "persisted_at": "2026-12-26T16:25:39.176Z"
+      "persisted_at": "2026-12-26T20:25:57.868Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112095,9 +112095,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "ef0e23b8a45f2fd26464710d350ab7c884daa236434c2cc849ae6b69096f49b6",
+      "content_hash": "c2281bebb6bb0eb2947b15a1dd7f93714ea884910c7506d0ec2702fce8e7b166",
       "domain_letter": "K",
-      "persisted_at": "2026-12-26T16:25:39.471Z"
+      "persisted_at": "2026-12-26T20:25:58.230Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -114243,9 +114243,9 @@
       "title": "Research & Knowledge Intelligence: akatz-ai/MiniMax-H3-Character-Swap-LoRA Core Invariants",
       "repository": "akatz-ai/MiniMax-H3-Character-Swap-LoRA",
       "source_version": "hf-akatz-ai-minimax-h3-character-swap-lora",
-      "content_hash": "0b1442d1db735788e377d871b6dd9f8cd3da7abad8711b3f057cc09a27f0eff2",
+      "content_hash": "6d87800af7c17481428ad294291e22832eb445452d108651cb3326e955efb52a",
       "domain_letter": "D",
-      "persisted_at": "2026-12-24T00:24:51.465Z"
+      "persisted_at": "2026-12-26T20:25:43.395Z"
     },
     "candidate_directive-ecosystem-qa-redact-the-run-result-in-a-step-of-its-own-also-after-a-crash": {
       "item_id": "candidate_directive-ecosystem-qa-redact-the-run-result-in-a-step-of-its-own-also-after-a-crash",
@@ -114303,9 +114303,9 @@
       "title": "Research & Knowledge Intelligence: hf-akatz-ai-minimax-h3-character-swap-lora-learnings Core Invariants",
       "repository": "hf-akatz-ai-minimax-h3-character-swap-lora-learnings",
       "source_version": "HEAD",
-      "content_hash": "0d1b4e743c294477a0225e494d310a5c5742d228c42e0e606a9f4cc8e7b25779",
+      "content_hash": "3f1a95d7474a73bf4a7bd49c267515a4fa23f347b80780d5c1f944741cf38379",
       "domain_letter": "D",
-      "persisted_at": "2026-12-24T00:25:12.754Z"
+      "persisted_at": "2026-12-26T20:25:54.971Z"
     },
     "domain_intelligence-technical-construction-intelligence-storybookjs-storybook-learnings-core-invaria": {
       "item_id": "domain_intelligence-technical-construction-intelligence-storybookjs-storybook-learnings-core-invaria",
@@ -275799,9 +275799,9 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "ba53c22bd0a7f4f6dbe4d13c1480c69dfc2d134fdbc6eabd13c1d2311584dc45",
+      "content_hash": "debf36ab97552842a686f92e84192121fb30eee9d8fe95154d9f177886b6bec7",
       "domain_letter": "D",
-      "persisted_at": "2026-12-26T16:25:38.837Z"
+      "persisted_at": "2026-12-26T20:25:57.445Z"
     },
     "learn-github-prof18-feed-flow": {
       "learning_id": "learn-github-prof18-feed-flow",
@@ -311073,7 +311073,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/akatz-ai/MiniMax-H3-Character-Swap-LoRA",
       "source_version": "hf-akatz-ai-minimax-h3-character-swap-lora",
-      "content_hash": "6d500f56bfc821c392edce65f5eb430e983b71ac4218bbd9dae817ad4bb3d162",
+      "content_hash": "8ecda951fb51c82df0ff7f298a68a89a253673ca641c1a1d29bcc40729ff51c2",
       "dossier_path": "07_PROJECT_LEARNING/hf-akatz-ai-minimax-h3-character-swap-lora-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-akatz-ai-minimax-h3-character-swap-lora-learnings.md",
       "promoted_rules": [],
@@ -311082,7 +311082,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-24T00:24:50.632Z",
+      "verified_at": "2026-12-26T20:25:42.306Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -546674,13 +546674,13 @@
       "item_id": "candidate_directive-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-VM26-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-D8RQ-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
       "title": "agent): give the darwin-x64 plugin smoke a rosetta-sized handshake budget",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "f5907ca92836b610a27f95dc5ae57d12b2ecda4ab6934e55c039325a82011053",
+      "content_hash": "cdd12c4b615d65d96c4222a905d0f4d79eac1bc7150c3556a0153863002810a7",
       "domain_letter": "H",
-      "persisted_at": "2026-12-26T14:36:22.255Z"
+      "persisted_at": "2026-12-26T20:26:00.231Z"
     },
     "domain_intelligence-technical-construction-intelligence-zseven-w-op-studio-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zseven-w-op-studio-learnings-core-invariants",
@@ -546690,9 +546690,9 @@
       "title": "Technical Construction Intelligence: zseven-w-op-studio-learnings Core Invariants",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "f31a9a6abcd37e6b1eab00b15e2a2955cab3dc45f0756e4226c89af8120d200d",
+      "content_hash": "e2d39cb94a298efa39e6c000ff09d7e62bdc5f04d01c839d139978370b170295",
       "domain_letter": "H",
-      "persisted_at": "2026-12-26T14:36:22.631Z"
+      "persisted_at": "2026-12-26T20:26:00.711Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-op-studio-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-op-studio-learnings",
@@ -546702,9 +546702,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-op-studio-learnings",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "a735be130bc87553825b00e94a574b24ee4e0ae66013e76b67370c006236cf4d",
+      "content_hash": "651768c662123f5ec79261b031b6dd6af2d02a3db91c2d0cebfc37d7e0b0bca0",
       "domain_letter": "K",
-      "persisted_at": "2026-12-26T14:36:23.020Z"
+      "persisted_at": "2026-12-26T20:26:01.134Z"
     },
     "candidate_directive-transport-commons-do-not-match-object-prototype-members-in-router-lookups": {
       "item_id": "candidate_directive-transport-commons-do-not-match-object-prototype-members-in-router-lookups",
@@ -573617,13 +573617,13 @@
       "item_id": "candidate_directive-index-skip-password-protected-pdfs-and-unsupported-security-handlers",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-S4UK-index-skip-password-protected-pdfs-and-unsupported-security-handlers.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-D68V-index-skip-password-protected-pdfs-and-unsupported-security-handlers.md",
       "title": "index): skip password-protected PDFs and unsupported security handlers",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "cfea3df6597c0f0dd430f2d9bd14925b5997b5dfeb12e576d71f6cad53193d8e",
+      "content_hash": "cde10d7fd64aa6f29e52fb7ea933b05189013c69eb98a72d04a2d92498372992",
       "domain_letter": "D",
-      "persisted_at": "2026-12-26T16:25:38.445Z"
+      "persisted_at": "2026-12-26T20:25:56.960Z"
     },
     "candidate_directive-worker-stop-saving-a-cut-off-page-when-monolith-is-killed-before-it-finishes": {
       "item_id": "candidate_directive-worker-stop-saving-a-cut-off-page-when-monolith-is-killed-before-it-finishes",

@@ -22086,3 +22086,4 @@ Every entry in this ledger must capture:
 | `learn-dom-d-b5ab2259` | `project://easegress-io-easegress` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/easegress-io-easegress-learnings.md` | 2026-12-26T19:52:23.700Z |
 | `learn-huggingface-deepseek-ai-deepseek-v4-1-flash` | `https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash` | `hf-deepsee` | Multi-dimensional audit evidence | 2026-12-26T20:08:44.136Z |
 | `learn-github-karmada-io-karmada` | `https://github.com/karmada-io/karmada` | `d09920d3` | Multi-dimensional audit evidence | 2026-12-26T20:08:54.591Z |
+| `learn-huggingface-akatz-ai-minimax-h3-character-swap-lora` | `https://huggingface.co/akatz-ai/MiniMax-H3-Character-Swap-LoRA` | `hf-akatz-a` | Multi-dimensional audit evidence | 2026-12-26T20:25:42.821Z |

@@ -22053,3 +22053,4 @@
 | `CYCLE-2026-12-26-PROJ-EVOLVE` | `2026-12-26T19:52:23.700Z` | `easegress-io-easegress` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-B5AB2259` [Domain D] | Yes (`6d1f7e25...`) |
 | `CYCLE-20261226-R1B5` | `2026-12-26T20:08:44.129Z` | `deepseek-ai/DeepSeek-V4.1-Flash` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-deepseek-ai-deepseek-v4.1-flash-learnings.md` | Yes (`d5463a87...`) |
 | `CYCLE-20261226-R9DK` | `2026-12-26T20:08:54.584Z` | `karmada-io/karmada` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15694` | Yes (`b51a96f6...`) |
+| `CYCLE-20261226-CVBY` | `2026-12-26T20:25:42.814Z` | `akatz-ai/MiniMax-H3-Character-Swap-LoRA` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-akatz-ai-minimax-h3-character-swap-lora-learnings.md` | Yes (`8ecda951...`) |
