@@ -22060,3 +22060,5 @@
 | `CYCLE-20261226-ODEY` | `2026-12-26T21:02:39.082Z` | `1jehuang/jcode` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16082` | Yes (`4ab3dee8...`) |
 | `CYCLE-20261226-BHP5` | `2026-12-26T21:20:37.721Z` | `orcarouter/OrcaSAQ-2-Cyber-27B-Uncensored-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-learnings.md` | Yes (`9dfcb680...`) |
 | `CYCLE-20261226-BP72` | `2026-12-26T21:20:47.438Z` | `beclab/Olares` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16083` | Yes (`99fdf6e4...`) |
+| `CYCLE-20261226-T4OW` | `2026-12-26T21:34:20.672Z` | `Alissonerdx/BFS-Best-Face-Swap` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-alissonerdx-bfs-best-face-swap-learnings.md` | Yes (`d42e0df0...`) |
+| `CYCLE-20261226-T7CF` | `2026-12-26T21:34:24.111Z` | `Orange-OpenSource/hurl` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16084` | Yes (`2049a5e1...`) |

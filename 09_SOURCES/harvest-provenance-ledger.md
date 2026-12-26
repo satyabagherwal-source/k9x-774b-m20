@@ -22093,3 +22093,5 @@ Every entry in this ledger must capture:
 | `learn-github-1jehuang-jcode` | `https://github.com/1jehuang/jcode` | `604d431a` | Multi-dimensional audit evidence | 2026-12-26T21:02:39.088Z |
 | `learn-huggingface-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf` | `https://huggingface.co/orcarouter/OrcaSAQ-2-Cyber-27B-Uncensored-GGUF` | `hf-orcarou` | Multi-dimensional audit evidence | 2026-12-26T21:20:37.727Z |
 | `learn-github-beclab-olares` | `https://github.com/beclab/Olares` | `e33d3eec` | Multi-dimensional audit evidence | 2026-12-26T21:20:47.444Z |
+| `learn-huggingface-alissonerdx-bfs-best-face-swap` | `https://huggingface.co/Alissonerdx/BFS-Best-Face-Swap` | `hf-alisson` | Multi-dimensional audit evidence | 2026-12-26T21:34:20.679Z |
+| `learn-github-orange-opensource-hurl` | `https://github.com/Orange-OpenSource/hurl` | `60520321` | Multi-dimensional audit evidence | 2026-12-26T21:34:24.118Z |

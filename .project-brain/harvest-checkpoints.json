@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-26T21:20:47.458Z",
+  "last_updated": "2026-12-26T21:34:24.129Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -710,14 +710,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-alissonerdx-bfs-best-face-swap",
-      "content_hash": "da4f77c7a7563aba953fb3deee6764194ad159f5fe7281a2db3846647e1a4c73",
-      "verified_at": "2026-12-24T01:24:28.036Z",
+      "content_hash": "d42e0df0b06c81dc4f143acc14fc28937739cd4f8f1e2bace0d8e44dc64ac8fc",
+      "verified_at": "2026-12-26T21:34:20.688Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-24T01:24:28.036Z"
+      "last_updated": "2026-12-26T21:34:20.688Z"
     },
     "ukisai/Swift-1.5-Qwen3.8-27B-GSQ-RCO-GGUF": {
       "repository": "ukisai/Swift-1.5-Qwen3.8-27B-GSQ-RCO-GGUF",
@@ -5721,14 +5721,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-orange-opensource-hurl",
-      "content_hash": "f2f28dd5b818de423baa9d6853b60c156bbccbecfa309c920a83358af39d974f",
-      "verified_at": "2026-12-26T00:08:08.505Z",
+      "content_hash": "2049a5e11e2b840b3104a9ae28d1f85a462525ecfc4c7c7642a964b6c39cad29",
+      "verified_at": "2026-12-26T21:34:24.128Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-26T00:08:08.505Z"
+      "last_updated": "2026-12-26T21:34:24.128Z"
     },
     "gregberge/svgr": {
       "repository": "gregberge/svgr",

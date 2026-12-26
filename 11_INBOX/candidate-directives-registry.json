@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-26T21:20:57.019Z",
+  "last_updated": "2026-12-26T21:34:36.896Z",
   "directives": [
     {
       "id": "CD-001",
@@ -185861,11 +185861,11 @@
       "staged_date": "2026-12-24"
     },
     {
-      "id": "CD-ML9W",
+      "id": "CD-TH7J",
       "directive_title": "agent): avoid panicking design-system timer outside tokio time driver",
       "source_repo": "zseven-w-openpencil-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-ML9W-agent-avoid-panicking-design-system-timer-outside-tokio-time-driver.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-TH7J-agent-avoid-panicking-design-system-timer-outside-tokio-time-driver.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-26",
@@ -194009,6 +194009,35 @@
       "source_repo": "zoontek-react-native-permissions",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-A9351C-docs-fix-typos-in-readme.md",
+      "staged_date": "2026-12-26"
+    },
+    {
+      "id": "CD-TEYX",
+      "directive_title": "Rename parameter arg_matches to matches.",
+      "source_repo": "orange-opensource-hurl-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-TEYX-rename-parameter-arg_matches-to-matches.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-26",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-767E2A",
+      "directive_title": "Rename parameter arg_matches to matches.",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "orange-opensource-hurl",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-767E2A-rename-parameter-arg-matches-to-matches-.md",
+      "staged_date": "2026-12-26"
+    },
+    {
+      "id": "CD-REV-61562A",
+      "directive_title": "agent): avoid panicking design-system timer outside tokio time driver",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zseven-w-openpencil",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-61562A-agent-avoid-panicking-design-system-time.md",
       "staged_date": "2026-12-26"
     }
   ]

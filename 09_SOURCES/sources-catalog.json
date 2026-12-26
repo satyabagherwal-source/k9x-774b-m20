@@ -565,8 +565,8 @@
     "sourceUrl": "https://huggingface.co/Alissonerdx/BFS-Best-Face-Swap",
     "sourceVersion": "hf-alissonerdx-bfs-best-face-swap",
     "license": "Open-Source",
-    "contentHash": "da4f77c7a7563aba953fb3deee6764194ad159f5fe7281a2db3846647e1a4c73",
-    "lastHarvestedAt": "2026-12-24T01:24:28.027Z",
+    "contentHash": "d42e0df0b06c81dc4f143acc14fc28937739cd4f8f1e2bace0d8e44dc64ac8fc",
+    "lastHarvestedAt": "2026-12-26T21:34:20.679Z",
     "learningId": "learn-huggingface-alissonerdx-bfs-best-face-swap"
   },
   "hf-ukisai-swift-1.5-qwen3.8-27b-gsq-rco-gguf": {
@@ -3733,10 +3733,10 @@
     "repository": "Orange-OpenSource/hurl",
     "platform": "github",
     "sourceUrl": "https://github.com/Orange-OpenSource/hurl",
-    "sourceVersion": "9adf0f92",
+    "sourceVersion": "60520321",
     "license": "Apache-2.0",
-    "contentHash": "f2f28dd5b818de423baa9d6853b60c156bbccbecfa309c920a83358af39d974f",
-    "lastHarvestedAt": "2026-12-26T00:08:08.496Z",
+    "contentHash": "2049a5e11e2b840b3104a9ae28d1f85a462525ecfc4c7c7642a964b6c39cad29",
+    "lastHarvestedAt": "2026-12-26T21:34:24.118Z",
     "learningId": "learn-github-orange-opensource-hurl"
   },
   "gregberge-svgr": {

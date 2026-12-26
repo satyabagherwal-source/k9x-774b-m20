@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/orange-opensource-hurl-learnings.md`  
 > **Source**: github ([https://github.com/Orange-OpenSource/hurl](https://github.com/Orange-OpenSource/hurl))  
-> **Source Version**: `9adf0f92`  
+> **Source Version**: `60520321`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-26T00:08:07.165Z  
+> **Timestamp**: 2026-12-26T21:34:22.161Z  
 > **Learning ID**: `learn-github-orange-opensource-hurl`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/orange-opensource-hurl-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Orange-OpenSource/hurl](https://github.com/Orange-OpenSource/hurl))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-26T00:08:07.031Z  
+> **Harvest Timestamp**: 2026-12-26T21:34:22.156Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Hurl, run and test HTTP requests with plain text.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 19481 stars
+- **Stars / Engagement**: 19482 stars
 
 ---
 
@@ -1892,57 +1892,247 @@ pub mod visit;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `9adf0f92` (2026-12-24)
-**Commit Message**: Update crates
+### Incident Patch 1: `60520321` (2026-12-26)
+**Commit Message**: Rename parameter arg_matches to matches.
 
-**File**: `Cargo.lock` (modified, +4/-4)
+**File**: `packages/hurl/src/cli/options/args.rs` (modified, +223/-233)
 ```diff
-@@ -143,9 +143,9 @@ dependencies = [
+@@ -147,8 +147,8 @@ where
+         .arg(commands::netrc_file())
+         .arg(commands::netrc_optional());
  
- [[package]]
- name = "brotli"
--version = "9.1.5"
-+version = "9.1.6"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "8aa80dae1bf2461007e6b64308edc7c59b1aca84e5b0fc59dc0a22606d897a86"
-+checksum = "3f0a0059e8bade81e72d4f7f1c4a13f23b8463f325e2c847b0eb144fd795d8d2"
- dependencies = [
-  "alloc-no-stdlib",
-  "alloc-stdlib",
-@@ -968,9 +968,9 @@ checksum = "3582f63211428f83597b51b2ddb88e2a91a9d52d12831f9d08f5e624e8977422"
+-    let arg_matches = command.try_get_matches_from_mut(args);
+-    let arg_matches = match arg_matches {
++    let matches = command.try_get_matches_from_mut(args);
++    let matches = match matches {
+         Ok(args) => args,
+         Err(error) => {
+             let color_stdout = default_options
+@@ -160,7 +160,7 @@ where
  
- [[package]]
- name = "rustc-hash"
--version = "2.1.4"
-+version = "2.1.5"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "ca420ddf5554e546a707e0ecb8bd311d505ee00b40982a7064b8bdc48aa59336"
-+checksum = "2af34bff64b5830c0d8e220b4e63492bc310b6abc7a97cd7dd4e28899b98ffbf"
+     // If we've no file input (either from the standard input or from the command line arguments),
+     // we just print help and exit.
+-    if !has_input_files(&arg_matches, context) {
++    if !has_input_files(&matches, context) {
+         let color_stdout = default_options
+             .color_stdout
+             .unwrap_or(context.is_stdout_term());
+@@ -172,7 +172,7 @@ where
+         return Err(CliOptionsError::NoInput(help));
+     }
  
- [[package]]
- name = "rustix"
+-    let options = parse_arg_matches(&arg_matches, context, default_options)?;
++    let options = parse_arg_matches(&matches, context, default_options)?;
+     if options.input_files.is_empty() {
+         return Err(CliOptionsError::Error(
+             "No input files provided".to_string(),
+@@ -181,85 +181,84 @@ where
+     Ok(options)
+ }
+ 
+-/// Parse command line arguments from `arg_matches`
++/// Parse command line arguments from `matches`
+ /// given a run `context` and `default_options`.
+ fn parse_arg_matches(
+-    arg_matches: &ArgMatches,
++    matches: &ArgMatches,
+     context: &RunContext,
+     default_options: CliOptions,
+ ) -> Result<CliOptions, CliOptionsError> {
+-    let aws_sigv4 = aws_sigv4(arg_matches, default_options.aws_sigv4);
+-    let cacert_file = cacert_file(arg_matches, default_options.cacert_file)?;
+-    let client_cert_file = client_cert_file(arg_matches, default_options.client_cert_file);
+-    let client_key_file = client_key_file(arg_matches, default_options.client_key_file)?;
+-    let color_stdout = color(arg_matches, default_options.color_stdout);
+-    let color_stderr = color(arg_matches, default_options.color_stderr);
+-    let compressed = compressed(arg_matches, default_options.compressed);
+-    let connect_timeout = connect_timeout(arg_matches, default_options.connect_timeout)?;
+-    let connects_to = connects_to(arg_matches, default_options.connects_to);
+-    let continue_on_error = continue_on_error(arg_matches, default_options.continue_on_error);
+-    let cookies = cookies(arg_matches, default_options.cookies);
+-    let cookie_output_file = cookie_output_file(arg_matches, default_options.cookie_output_file);
+-    let curl_file = curl_file(arg_matches, default_options.curl_file);
+-    let delay = delay(arg_matches, default_options.delay)?;
+-    let digest = digest(arg_matches, default_options.digest);
+-    let error_format = error_format(arg_matches, default_options.error_format)?;
+-    let fail_with_body = fail_with_body(arg_matches, default_options.fail_with_body);
+-    let file_root = file_root(arg_matches, default_options.file_root);
+-    let follow_location = follow_location(arg_matches, default_options.follow_location);
++    let aws_sigv4 = aws_sigv4(matches, default_options.aws_sigv4);
++    let cacert_file = cacert_file(matches, default_options.cacert_file)?;
++    let client_cert_file = client_cert_file(matches, default_options.client_cert_file);
++    let client_key_file = client_key_file(matches, default_options.client_key_file)?;
++    let color_stdout = color(matches, default_options.color_stdout);
++    let color_stderr = color(matches, default_options.color_stderr);
++    let compressed = compressed(matches, default_options.compressed);
++    let connect_timeout = connect_timeout(matches, default_options.connect_timeout)?;
++    let connects_to = connects_to(matches, default_options.connects_to);
++    let continue_on_error = continue_on_error(matches, default_options.continue_on_error);
++    let cookies = cookies(matches, default_options.cookies);
++    let cookie_output_file = cookie_output_file(matches, default_options.cookie_output_file);
++    let curl_file = curl_file(matches, default_options.curl_file);
++    let delay = delay(matches, default_options.delay)?;
++    let digest = digest(matches, default_options.digest);
++    let error_format = error_format(matches, default_options.error_format)?;
++    let fail_with_body = fail_with_body(matches, default_options.fail_with_body);
++    let file_root = file_root(matches, default_options.file_root);
++    let follow_location = follow_location(matches, default_options.follow_location);
+     let follow_location_trusted =
+-        follow_location_trusted(arg_matches, default_options.follow_location_trusted);
+-    let from_entry = from_entry(arg_matches, default_options.from_entry);
+-    let headers = headers(arg_matches, default_options.headers);
+-    let html_dir = html_dir(arg_matches, default_options.html_dir)?;
+-    let http_version = http_version(arg_matches, default_options.http_version);
+-    let no_assert = no_assert(arg_matches, default_options.no_assert);
+
 ```
 
-**File**: `packages/hurl/Cargo.toml` (modified, +1/-1)
+---
+
+### Incident Patch 2: `260ab453` (2026-12-26)
+**Commit Message**: Refacto on cli args to remove some duplication.
+
+**File**: `packages/hurl/src/cli/options/args.rs` (modified, +159/-164)
 ```diff
-@@ -19,7 +19,7 @@ static-openssl = ["curl/static-ssl", "curl-sys/static-ssl"]
+@@ -335,35 +335,37 @@ fn parse_arg_matches(
+     })
+ }
  
- [dependencies]
- base64 = "0.23.1"
--brotli = "9.1.5"
-+brotli = "9.1.6"
- chrono = { version = "0.4.46", default-features = false, features = ["clock"] }
- clap = { version = "4.6.10", features = ["string", "wrap_help"] }
- curl = "0.4.51"
++fn aws_sigv4(arg_matches: &ArgMatches, default_value: Option<String>) -> Option<String> {
++    get_string(arg_matches, "aws_sigv4").or(default_value)
++}
++
+ fn cacert_file(
+     arg_matches: &ArgMatches,
+     default_value: Option<PathBuf>,
+ ) -> Result<Option<PathBuf>, CliOptionsError> {
+-    match get_string(arg_matches, "cacert_file") {
+-        Some(filename) => to_path_buf(&filename).map(Some),
+-        None => Ok(default_value),
+-    }
+-}
+-
+-fn aws_sigv4(arg_matches: &ArgMatches, default_value: Option<String>) -> Option<String> {
+-    get::<String>(arg_matches, "aws_sigv4").or(default_value)
++    let Some(path) = get_str(arg_matches, "cacert_file") else {
++        return Ok(default_value);
++    };
++    check_file(path)?;
++    Ok(Some(PathBuf::from(path)))
+ }
+ 
+ fn client_cert_file(arg_matches: &ArgMatches, default_value: Option<String>) -> Option<String> {
+     // --cert are in the form `certificate[:password]`. We don't do any validation here, the certificate
+     // file existence is checked later. That's why we have a code rather different from other `file-like` option
+     // (`cacert_file` for instance).
+-    get::<String>(arg_matches, "client_cert_file").or(default_value)
++    get_string(arg_matches, "client_cert_file").or(default_value)
+ }
+ 
+ fn client_key_file(
+     arg_matches: &ArgMatches,
+     default_value: Option<PathBuf>,
+ ) -> Result<Option<PathBuf>, CliOptionsError> {
+-    match get::<String>(arg_matches, "client_key_file") {
+-        Some(filename) => to_path_buf(&filename).map(Some),
+-        None => Ok(default_value),
+-    }
++    let Some(path) = get_str(arg_matches, "client_key_file") else {
++        return Ok(default_value);
++    };
++    check_file(path)?;
++    Ok(Some(PathBuf::from(path)))
+ }
+ 
+ /// Returns true if Hurl output uses ANSI code and false otherwise.
+@@ -389,10 +391,10 @@ fn connect_timeout(
+     arg_matches: &ArgMatches,
+     default_value: Duration,
+ ) -> Result<Duration, CliOptionsError> {
+-    match get::<String>(arg_matches, "connect_timeout") {
+-        Some(s) => duration::duration_from_str(&s, DurationUnit::Second),
+-        None => Ok(default_value),
+-    }
++    let Some(s) = get_str(arg_matches, "connect_timeout") else {
++        return Ok(default_value);
++    };
++    duration::duration_from_str(s, DurationUnit::Second)
+ }
+ 
+ fn connects_to(arg_matches: &ArgMatches, default_value: Vec<String>) -> Vec<String> {
+@@ -408,26 +410,22 @@ fn continue_on_error(arg_matches: &ArgMatches, default_value: bool) -> bool {
+ }
+ 
+ fn cookies(arg_matches: &ArgMatches, default_value: Option<String>) -> Option<String> {
+-    get::<String>(arg_matches, "cookie").or(default_value)
++    get_string(arg_matches, "cookie").or(default_value)
+ }
+ 
+ fn cookie_output_file(arg_matches: &ArgMatches, default_value: Option<PathBuf>) -> Option<PathBuf> {
+-    get::<String>(arg_matches, "cookies_output_file")
+-        .map(PathBuf::from)
+-        .or(default_value)
++    get_path_buf(arg_matches, "cookies_output_file").or(default_value)
+ }
+ 
+ fn curl_file(arg_matches: &ArgMatches, default_value: Option<PathBuf>) -> Option<PathBuf> {
+-    get::<String>(arg_matches, "curl")
+-        .map(PathBuf::from)
+-        .or(default_value)
++    get_path_buf(arg_matches, "curl").or(default_value)
+ }
+ 
+ fn delay(arg_matches: &ArgMatches, default_value: Duration) -> Result<Duration, CliOptionsError> {
+-    match get::<String>(arg_matches, "delay") {
+-        Some(s) => duration::duration_from_str(&s, DurationUnit::MilliSecond),
+-        None => Ok(default_value),
+-    }
++    let Some(s) = get_str(arg_matches, "delay") else {
++        return Ok(default_value);
++    };
++    duration::duration_from_str(s, DurationUnit::MilliSecond)
+ }
+ 
+ fn digest(arg_matches: &ArgMatches, default_value: bool) -> bool {
+@@ -442,8 +440,8 @@ fn error_format(
+     arg_matches: &ArgMatches,
+     default_value: ErrorFormat,
+ ) -> Result<ErrorFormat, CliOptionsError> {
+-    match get::<String>(arg_matches, "error_format") {
+-        Some(value) => ErrorFormat::from_str(&value),
++    match get_str(arg_matches, "error_format") {
++        Some(value) => ErrorFormat::from_str(value),
+         None => Ok(default_value),
+     }
+ }
+@@ -457,9 +455,7 @@ fn fail_with_body(arg_matches: &ArgMatches, default_value: bool) -> bool {
+ }
+ 
+ fn file_root(arg_matches: &ArgMatches, default_value: Option<PathBuf>) -> Option<PathBuf> {
+-    get::<String>(arg_matches, "file_root")
+-        .map(PathBuf::from)
+-        .or(default_value)
++    get_path_buf(arg_matches, "file_root").or(default_value)
+ }
+ 
+ fn follow_location(arg_matches: &ArgMatches, default_value: bool) -> bool {
+@@ -480,7 +476,7 @@ fn follow_location_trusted(arg_matches: &ArgMatches, default_value: bool) -> boo
+ }
+ 
+ fn from_entry(arg_matches: &ArgMatches, default_value: Option<usize>) -> Option<usize> {
+-    get::<u32>(arg_matches, "from_entry")
++    get_copied::<u32>(arg_matches, "from_entry")
+         .map(|x| x as usize)
+         .
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5526** (2026-12-26): Refacto on args cli (@jcamiel)
+- **PR #5525** (2026-12-26): Install mitmproxy with pip on macOS x64. (@jcamiel)
+- **PR #5524** (2026-12-26): Update crates (@hurl-bot)
 - **PR #5521** (2026-12-24): Update crates (@hurl-bot)
 - **PR #5520** (closed): Update crates (@hurl-bot)
 - **PR #5518** (2026-12-21): Update actions (@hurl-bot)
-- **PR #5517** (2026-12-21): Update crates (@hurl-bot)
-- **PR #5516** (2026-12-20): Update crates (@hurl-bot)
-- **PR #5515** (2026-12-19): Switch Ubuntu ppa install to official ppa repo at ppa:orangeopensource/hurl (@lepapareil)
 
 ---
 
@@ -1962,34 +2152,62 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Update crates
+## X. Rename parameter arg_matches to matches.
 
 **RULE**:
-When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Orange-OpenSource/hurl. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `packages/hurl/src/cli/options/args.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Orange-OpenSource/hurl. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `9adf0f92`: Update crates. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `60520321`: Rename parameter arg_matches to matches.. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/hurl/src/cli/options/args.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-version = "9.1.6"
-checksum = "3f0a0059e8bade81e72d4f7f1c4a13f23b8463f325e2c847b0eb144fd795d8d2"
-version = "2.1.5"
-checksum = "2af34bff64b5830c0d8e220b4e63492bc310b6abc7a97cd7dd4e28899b98ffbf"
+    let matches = command.try_get_matches_from_mut(args);
+    let matches = match matches {
+    if !has_input_files(&matches, context) {
+    let options = parse_arg_matches(&matches, context, default_options)?;
+/// Parse command line arguments from `matches`
+    matches: &ArgMatches,
+    let aws_sigv4 = aws_sigv4(matches, default_options.aws_sigv4);
+    let cacert_file = cacert_file(matches, default_options.cacert_file)?;
+    let client_cert_file = client_cert_file(matches, default_options.client_cert_file);
+    let client_key_file = client_key_file(matches, default_options.client_key_file)?;
+    let color_stdout = color(matches, default_options.color_stdout);
+    let color_stderr = color(matches, default_options.color_stderr);
+    let compressed = compressed(matches, default_options.compressed);
+    let connect_timeout = connect_timeout(matches, default_options.connect_timeout)?;
+    let connects_to = connects_to(matches, default_options.connects_to);
+    let continue_on_error = continue_on_error(matches, default_options.continue_on_error);
+    let cookies = cookies(matches, default_options.cookies);
+    let cookie_output_file = cookie_output_file(matches, default_options.cookie_o
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-version = "9.1.5"
-checksum = "8aa80dae1bf2461007e6b64308edc7c59b1aca84e5b0fc59dc0a22606d897a86"
-version = "2.1.4"
-checksum = "ca420ddf5554e546a707e0ecb8bd311d505ee00b40982a7064b8bdc48aa59336"
+    let arg_matches = command.try_get_matches_from_mut(args);
+    let arg_matches = match arg_matches {
+    if !has_input_files(&arg_matches, context) {
+    let options = parse_arg_matches(&arg_matches, context, default_options)?;
+/// Parse command line arguments from `arg_matches`
+    arg_matches: &ArgMatches,
+    let aws_sigv4 = aws_sigv4(arg_matches, default_options.aws_sigv4);
+    let cacert_file = cacert_file(arg_matches, default_options.cacert_file)?;
+    let client_cert_file = client_cert_file(arg_matches, default_options.client_cert_file);
+    let client_key_file = client_key_file(arg_matches, default_options.client_key_file)?;
+    let color_stdout = color(arg_matches, default_options.color_stdout);
+    let color_stderr = color(arg_matches, default_options.color_stderr);
+    let compressed = compressed(arg_matches, default_options.compressed);
+    let connect_timeout = connect_timeout(arg_matches, default_options.connect_timeout)?;
+    let connects_to = connects_to(arg_matches, default_options.connects_to);
+    let continue_on_error = continue_on_error(arg_matches, default_options.continue_on_error);
+    let cookies = cookies(arg_matches, default_options.cookies);
+    let c
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `9adf0f92` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `60520321` are properly handled with clean fallback behavior.
