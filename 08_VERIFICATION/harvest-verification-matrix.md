@@ -22054,3 +22054,5 @@
 | `CYCLE-20261226-R1B5` | `2026-12-26T20:08:44.129Z` | `deepseek-ai/DeepSeek-V4.1-Flash` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-deepseek-ai-deepseek-v4.1-flash-learnings.md` | Yes (`d5463a87...`) |
 | `CYCLE-20261226-R9DK` | `2026-12-26T20:08:54.584Z` | `karmada-io/karmada` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15694` | Yes (`b51a96f6...`) |
 | `CYCLE-20261226-CVBY` | `2026-12-26T20:25:42.814Z` | `akatz-ai/MiniMax-H3-Character-Swap-LoRA` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-akatz-ai-minimax-h3-character-swap-lora-learnings.md` | Yes (`8ecda951...`) |
+| `CYCLE-20261226-V8AI` | `2026-12-26T20:39:59.418Z` | `unsloth/Qwen-Image-2.1-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-unsloth-qwen-image-2.1-gguf-learnings.md` | Yes (`5b5d131e...`) |
+| `CYCLE-20261226-VB9F` | `2026-12-26T20:40:03.267Z` | `ratatui/ratatui` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16081` | Yes (`f57094a7...`) |

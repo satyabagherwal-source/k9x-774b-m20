@@ -535,8 +535,8 @@
     "sourceUrl": "https://huggingface.co/unsloth/Qwen-Image-2.1-GGUF",
     "sourceVersion": "hf-unsloth-qwen-image-2.1-gguf",
     "license": "Open-Source",
-    "contentHash": "53f09cebf743ad97ed802991874e2988aa7682fb37fd5773f91722bcee313245",
-    "lastHarvestedAt": "2026-12-24T00:40:45.085Z",
+    "contentHash": "5b5d131e577592c0f472e327deab5d90154f739686ecb19bdae866bc8b86a2db",
+    "lastHarvestedAt": "2026-12-26T20:39:59.426Z",
     "learningId": "learn-huggingface-unsloth-qwen-image-2-1-gguf"
   },
   "hf-xiaomimimo-mimo-v2.6-pro-rl": {
@@ -3553,10 +3553,10 @@
     "repository": "ratatui/ratatui",
     "platform": "github",
     "sourceUrl": "https://github.com/ratatui/ratatui",
-    "sourceVersion": "6b524c0c",
+    "sourceVersion": "6db589aa",
     "license": "MIT",
-    "contentHash": "16b33f44e5612e5859bd79158178eac9b0c50a8e3eb059302ef6b0adee9c0679",
-    "lastHarvestedAt": "2026-12-25T23:20:31.787Z",
+    "contentHash": "f57094a7160c8737fe3784172160909bf5488194cf2da3be087c5dd44ea1f3fe",
+    "lastHarvestedAt": "2026-12-26T20:40:03.275Z",
     "learningId": "learn-github-ratatui-ratatui"
   },
   "invertase-react-native-firebase": {

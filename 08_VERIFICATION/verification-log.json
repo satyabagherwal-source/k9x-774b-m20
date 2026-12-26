@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261224-FYEW",
-    "timestamp": "2026-12-24T05:28:58.616Z",
-    "repository": "timm/mobilenetv3_small_100.lamb_in1k",
-    "learningId": "learn-huggingface-timm-mobilenetv3_small_100-lamb_in1k",
-    "contentHash": "aacc146252f0896090ebfd29ee0fe3428126343ce01569533bb15b214cd43201",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261224-G5DU",
-    "timestamp": "2026-12-24T05:29:07.650Z",
-    "repository": "krakend/krakend-ce",
-    "learningId": "learn-github-krakend-krakend-ce",
-    "contentHash": "8f0678f37fac9263cfdad0bc12b82f82501f906775cbc0070a27ba517547c180",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261224-GAE1",
     "timestamp": "2026-12-24T05:29:14.137Z",
     "repository": "risingwavelabs/risingwave",
@@ -7492,6 +7462,36 @@
     "contentHash": "8ecda951fb51c82df0ff7f298a68a89a253673ca641c1a1d29bcc40729ff51c2",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261226-V8AI",
+    "timestamp": "2026-12-26T20:39:59.418Z",
+    "repository": "unsloth/Qwen-Image-2.1-GGUF",
+    "learningId": "learn-huggingface-unsloth-qwen-image-2-1-gguf",
+    "contentHash": "5b5d131e577592c0f472e327deab5d90154f739686ecb19bdae866bc8b86a2db",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261226-VB9F",
+    "timestamp": "2026-12-26T20:40:03.267Z",
+    "repository": "ratatui/ratatui",
+    "learningId": "learn-github-ratatui-ratatui",
+    "contentHash": "f57094a7160c8737fe3784172160909bf5488194cf2da3be087c5dd44ea1f3fe",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

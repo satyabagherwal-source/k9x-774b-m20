@@ -22087,3 +22087,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-deepseek-ai-deepseek-v4-1-flash` | `https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash` | `hf-deepsee` | Multi-dimensional audit evidence | 2026-12-26T20:08:44.136Z |
 | `learn-github-karmada-io-karmada` | `https://github.com/karmada-io/karmada` | `d09920d3` | Multi-dimensional audit evidence | 2026-12-26T20:08:54.591Z |
 | `learn-huggingface-akatz-ai-minimax-h3-character-swap-lora` | `https://huggingface.co/akatz-ai/MiniMax-H3-Character-Swap-LoRA` | `hf-akatz-a` | Multi-dimensional audit evidence | 2026-12-26T20:25:42.821Z |
+| `learn-huggingface-unsloth-qwen-image-2-1-gguf` | `https://huggingface.co/unsloth/Qwen-Image-2.1-GGUF` | `hf-unsloth` | Multi-dimensional audit evidence | 2026-12-26T20:39:59.426Z |
+| `learn-github-ratatui-ratatui` | `https://github.com/ratatui/ratatui` | `6db589aa` | Multi-dimensional audit evidence | 2026-12-26T20:40:03.275Z |

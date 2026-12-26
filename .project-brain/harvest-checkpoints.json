@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-26T20:25:42.834Z",
+  "last_updated": "2026-12-26T20:40:03.289Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -665,14 +665,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-unsloth-qwen-image-2-1-gguf",
-      "content_hash": "53f09cebf743ad97ed802991874e2988aa7682fb37fd5773f91722bcee313245",
-      "verified_at": "2026-12-24T00:40:45.095Z",
+      "content_hash": "5b5d131e577592c0f472e327deab5d90154f739686ecb19bdae866bc8b86a2db",
+      "verified_at": "2026-12-26T20:39:59.441Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-24T00:40:45.095Z"
+      "last_updated": "2026-12-26T20:39:59.441Z"
     },
     "XiaomiMiMo/MiMo-V2.6-Pro-RL": {
       "repository": "XiaomiMiMo/MiMo-V2.6-Pro-RL",
@@ -5451,14 +5451,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-ratatui-ratatui",
-      "content_hash": "16b33f44e5612e5859bd79158178eac9b0c50a8e3eb059302ef6b0adee9c0679",
-      "verified_at": "2026-12-25T23:20:31.795Z",
+      "content_hash": "f57094a7160c8737fe3784172160909bf5488194cf2da3be087c5dd44ea1f3fe",
+      "verified_at": "2026-12-26T20:40:03.288Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-25T23:20:31.795Z"
+      "last_updated": "2026-12-26T20:40:03.288Z"
     },
     "invertase/react-native-firebase": {
       "repository": "invertase/react-native-firebase",

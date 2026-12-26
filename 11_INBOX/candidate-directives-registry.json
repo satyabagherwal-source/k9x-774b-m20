@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-26T20:26:00.231Z",
+  "last_updated": "2026-12-26T20:40:16.891Z",
   "directives": [
     {
       "id": "CD-001",
@@ -187861,11 +187861,11 @@
       "domain_letter": "H"
     },
     {
-      "id": "CD-D68V",
+      "id": "CD-VLRU",
       "directive_title": "index): skip password-protected PDFs and unsupported security handlers",
       "source_repo": "zvec-ai-zvec-grep-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-D68V-index-skip-password-protected-pdfs-and-unsupported-security-handlers.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-VLRU-index-skip-password-protected-pdfs-and-unsupported-security-handlers.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-26",
@@ -193911,6 +193911,35 @@
       "source_repo": "zseven-w-op-studio",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-8CAF27-agent-give-the-darwin-x64-plugin-smoke-a.md",
+      "staged_date": "2026-12-26"
+    },
+    {
+      "id": "CD-VIVJ",
+      "directive_title": "build(deps): require kasuari 0.4.14",
+      "source_repo": "ratatui-ratatui-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-VIVJ-build-deps-require-kasuari-0-4-14.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-26",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-16B5E7",
+      "directive_title": "build(deps): require kasuari 0.4.14",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "ratatui-ratatui",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-16B5E7-build-deps-require-kasuari-0-4-14.md",
+      "staged_date": "2026-12-26"
+    },
+    {
+      "id": "CD-REV-219205",
+      "directive_title": "index): skip password-protected PDFs and unsupported security handlers",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zvec-ai-zvec-grep",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-219205-index-skip-password-protected-pdfs-and-u.md",
       "staged_date": "2026-12-26"
     }
   ]

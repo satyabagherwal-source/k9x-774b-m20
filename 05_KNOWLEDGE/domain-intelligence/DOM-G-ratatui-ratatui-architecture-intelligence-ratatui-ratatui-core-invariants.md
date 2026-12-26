@@ -4,24 +4,24 @@
 {
   "source_repository": "ratatui/ratatui",
   "source_url": "https://github.com/ratatui/ratatui",
-  "source_version": "6b524c0c",
+  "source_version": "6db589aa",
   "license": "MIT",
-  "timestamp": "2026-12-25T23:20:32.173Z",
+  "timestamp": "2026-12-26T20:40:03.714Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-ratatui-ratatui",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [ratatui/ratatui](https://github.com/ratatui/ratatui) (Revision: `6b524c0c`).  
-> **License**: MIT | **Timestamp**: `2026-12-25T23:20:32.173Z`  
+> **Provenance**: Harvested from [ratatui/ratatui](https://github.com/ratatui/ratatui) (Revision: `6db589aa`).  
+> **License**: MIT | **Timestamp**: `2026-12-26T20:40:03.714Z`  
 > **Learning ID**: `learn-github-ratatui-ratatui`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), F (Design Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 81%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), F (Design Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), C (Market & Business Intelligence)
+- **Confidence Rating**: 67%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from ratatui/ratatui:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/ratatui-ratatui-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ratatui/ratatui](https://github.com/ratatui/ratatui))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-25T23:20:29.859Z  
+> **Harvest Timestamp**: 2026-12-26T20:40:00.928Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A Rust crate for cooking up terminal user interfaces (TUIs) 👨‍🍳🐀 https://ratatui.rs
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 23689 stars
+- **Stars / Engagement**: 23692 stars
 
 ---
 
@@ -954,11 +954,15 @@ impl StatefulWidget for CounterWidget {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #3081** (2026-12-25): **build(deps): bump indoc and tracing-subscriber**
-  *Symptoms*: Updates `indoc` from 2.0.8 to 2.0.9 and `tracing-subscriber` from 0.3.23 to 0.3.24. Replaces #3075, which also removed `ratatui-proptest` and its dependencies from `Cargo.lock`, so `cargo metadata --locked` failed once it was merged with main.  Dependabot only expands workspace globs that follow a `/`. For `ratatui-*` it [looks for a directory named `ratatui-`](https://github.com/dependabot/dependabot-core/blob/1dfbdccd9dbf092e94835bb81438f9904127c252/cargo/lib/dependabot/cargo/file_fetcher.rb) and finds nothing. It still picks up the other crates because they are path dependencies, but nothing depends on `ratatui-proptest`.  Listing `ratatui-proptest` explicitly in `members` works around this. Cargo already matched it through the glob, so the workspace doesn't change.  I ran the file fetcher and lockfile updater from Dependabot's own container for these two updates. On main they drop the crate, as in #3075. With this change they produce exactly the `Cargo.lock` in this PR.  Assisted-by: Claude Code 2.1.357 (Claude Opus 5.6) 
+- **Issue #3091** (2026-12-26): **perf(crossterm): encode RGB colors without core::fmt**
+  *Symptoms*: Crossterm formats each channel of an RGB color with `core::fmt`. Gradients, images and games can change both colors of every cell, and then this is a large part of a frame. This writes the digits directly. A test compares the output with Crossterm's for every channel value, including mixes with other colors.  | 200x50 | main | this PR | |---|--:|--:| | `crossterm/draw/both_change` | 20.37M | -46% | | `crossterm/draw/fg_change` | 11.45M | -38% | | `crossterm/draw/split_diff` | 2.81M | -13% | | `frame/animation` | 41.21M | -24% | | `frame/editor` | 5.85M | -1% |  These are instructions. Apps that use few RGB colors don't change.  Assisted-by: Claude Code 2.1.357 (Claude Opus 5.6) 
+  **Post-Mortem & Fix Analysis**:
+  > ## [Codecov](https://app.codecov.io/gh/ratatui/ratatui/pull/3091?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=ratatui) Report :white_check_mark: All modified and coverable lines are covered by tests. :white_check_mark: Project coverage is 94.5%. Comparing base ([`caa83e2`](https://app.codecov.io/gh/ratatui/ratatui/commit/caa83e2169242df58daf7954819210ded0d4f703?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=ratatui)) to head ([`937fbb3`](https://app.codecov.io/gh/ratatui/ratatui/commit/937fbb3621dffe098ccd16ccf287f2b64fe56bab?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=ratatui)).  <details><summary>Additional details and impacted files</summary>    ```diff @@          Coverage Diff          @@ ##            main   #3091   +/-   ## ====================================
 
-- **Issue #3078** (2026-12-24): **build(deps): only compile lru when layout-cache is enabled**
-  *Symptoms*: `ratatui-core` only uses `lru` for the layout cache, but always depended on it, so builds without the `layout-cache` feature compiled it for nothing. This includes depending on `ratatui-core` or `ratatui-widgets` directly.  Rust 1.101 makes this visible, as Cargo now warns about unused dependencies by default:  ```text warning: unused dependency `lru` ```  `layout-cache` now enables `lru`. It's still on by default in `ratatui`, so most applications see no change.  The same lint also flags `ratatui-widgets` in `ratatui-macros`. #3057 fixes that one.  Assisted-by: Claude Code 2.1.357 (Claude Opus 5.6) 
+- **Issue #3090** (2026-12-26): **perf(crossterm): buffer the output of each frame**
+  *Symptoms*: `CrosstermBackend::draw` sends every command and symbol to the writer separately. `Stdout` searches each of these for a newline, which adds up to a quarter of a frame when every cell changes. This puts a `BufWriter` in between for the length of the draw.  Commands for a legacy Windows console are calls instead of bytes. Crossterm flushes the writer before each one, so they stay in order.  | 200x50 | main | this PR | |---|--:|--:| | `frame/animation` | 41.24M | -26% | | `frame/log` | 6.06M | -7% | | `frame/editor` | 5.82M | -6% | | `frame/monitor` | 8.79M | -3% | | `crossterm/draw/both_change` | 20.36M | -2% |  These are instructions. `animation` takes 35% less time. The output goes to a sink, so any system calls this saves aren't included.  Assisted-by: Claude Code 2.1.357 (Claude Opus 5.6) 
+  **Post-Mortem & Fix Analysis**:
+  > ## [Codecov](https://app.codecov.io/gh/ratatui/ratatui/pull/3090?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=ratatui) Report :white_check_mark: All modified and coverable lines are covered by tests. :white_check_mark: Project coverage is 94.5%. Comparing base ([`19e1280`](https://app.codecov.io/gh/ratatui/ratatui/commit/19e12806bf6be8ec7b736b5688c890f5ab8c9f15?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=ratatui)) to head ([`9c557a9`](https://app.codecov.io/gh/ratatui/ratatui/commit/9c557a9d57420bc5a723e06816fe19557b5a988a?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=ratatui)). :warning: Report is 2 commits behind head on main.  <details><summary>Additional details and impacted files</summary>    ```diff @@          Coverage Diff          @@ ##            main   #3
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -975,203 +979,652 @@ impl StatefulWidget for CounterWidget {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6b524c0c` (2026-12-25)
-**Commit Message**: build(deps): bump indoc and tracing-subscriber (#3081)
+### Incident Patch 1: `66fa25f8` (2026-12-26)
+**Commit Message**: build(deps): require kasuari 0.4.14 (#3086)
 
-Updates `indoc` from 2.0.8 to 2.0.9 and `tracing-subscriber` from 0.3.23
-to 0.3.24. Replaces #3075, which also removed `ratatui-proptest` and its
-dependencies from `Cargo.lock`, so `cargo metadata --locked` failed once
-it was merged with main.
+kasuari 0.4.14 fixes solver failures and hangs that some valid layouts
+can trigger. It needs portable-atomic-util 0.2.7, so raise that minimum
+too.
 
-Dependabot only expands workspace globs that follow a `/`. For
-`ratatui-*` it [looks for a directory named
-`ratatui-`](https://github.com/dependabot/dependabot-core/blob/1dfbdccd9dbf092e94835bb81438f9904127c252/cargo/lib/dependabot/cargo/file_fetcher.rb)
-and finds nothing. It still picks up the other crates because they are
-path dependencies, but nothing depends on `ratatui-proptest`.
-
-Listing `ratatui-proptest` explicitly in `members` works around this.
-Cargo already matched it through the glob, so the workspace doesn't
-change.
-
-I ran the file fetcher and lockfile updater from Dependabot's own
-container for these two updates. On main they drop the crate, as in
-#3075. With this change they produce exactly the `Cargo.lock` in this
-PR.
-
-Assisted-by: Claude Code 2.1.357 (Claude Opus 5.6)
-
-**File**: `Cargo.lock` (modified, +6/-6)
+**File**: `Cargo.lock` (modified, +2/-2)
 ```diff
-@@ -1619,9 +1619,9 @@ dependencies = [
+@@ -1856,9 +1856,9 @@ dependencies = [
  
  [[package]]
- name = "indoc"
--version = "2.0.8"
-+version = "2.0.9"
+ name = "kasuari"
+-version = "0.4.13"
++version = "0.4.14"
  source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "a37b2691796cffeb8a8cd305ac66e65841559f147f4e63231d0eafa4db5384d1"
-+checksum = "76e7217d10630ccd0e2f599fb4093264334839c620648a103ac60b863438b05d"
+-checksum = "72f14c90e40a6133f4805b83542a7ed7364f56070b447f56e7f4e90297122209"
++checksum = "82a1d2c63c83d511300a4f78d20b31379a10a8196501907b3a15fa18b6ed8278"
  dependencies = [
-  "rustversion",
- ]
-@@ -3159,7 +3159,7 @@ dependencies = [
-  "errno",
-  "libc",
-  "linux-raw-sys 0.4.15",
-- "windows-sys 0.52.0",
-+ "windows-sys 0.59.0",
- ]
- 
- [[package]]
-@@ -4173,9 +4173,9 @@ dependencies = [
- 
- [[package]]
- name = "tracing-subscriber"
--version = "0.3.23"
-+version = "0.3.24"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "cb7f578e5945fb242538965c2d0b04418d38ec25c79d160cd279bf0731c8d319"
-+checksum = "9e98ad6ef3fc67ef03a0d0907ced80cb96de58862a9bcca4cb7b97405178c213"
- dependencies = [
-  "matchers",
-  "nu-ansi-term",
-@@ -4674,7 +4674,7 @@ version = "0.1.9"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "cf221c93e13a30d793f7645a0e7762c55d169dbb0a49671918a2319d289b10bb"
- dependencies = [
-- "windows-sys 0.52.0",
-+ "windows-sys 0.59.0",
- ]
- 
- [[package]]
+  "hashbrown 0.17.2",
+  "portable-atomic",
 ```
 
-**File**: `Cargo.toml` (modified, +11/-1)
+**File**: `Cargo.toml` (modified, +2/-2)
 ```diff
-@@ -1,6 +1,16 @@
- [workspace]
- resolver = "2"
--members = ["examples/apps/*", "examples/concepts/*", "ratatui", "ratatui-*", "xtask"]
-+members = [
-+  "examples/apps/*",
-+  "examples/concepts/*",
-+  "ratatui",
-+  "ratatui-*",
-+  # Already matched by `ratatui-*`, but Dependabot only expands globs that follow a `/`. It finds the
-+  # other crates through their path dependencies. Without this line it drops ratatui-proptest from
-+  # Cargo.lock.
-+  "ratatui-proptest",
-+  "xtask",
-+]
- default-members = [
-   "examples/apps/*",
-   "examples/concepts/*",
+@@ -55,12 +55,12 @@ indoc = "2.0.5"
+ instability = "0.3.7"
+ jiff = { version = "1.0.0", default-features = false }
+ itertools = { version = "0.16", default-features = false, features = ["use_alloc"] }
+-kasuari = { version = "0.4.9", default-features = false }
++kasuari = { version = "0.4.14", default-features = false }
+ line-clipping = "0.3.8"
+ lru = "0.19.0"
+ octocrab = "0.55"
+ palette = { version = "0.7.7", default-features = false, features = ["libm"] }
+-portable-atomic-util = { version = "0.2.4", default-features = false }
++portable-atomic-util = { version = "0.2.7", default-features = false }
+ pretty_assertions = "1"
+ proptest = { version = "1.12", default-features = false, features = ["std"] }
+ rand = "0.10"
 ```
 
 ---
 
-### Incident Patch 2: `0ecb455d` (2026-12-24)
-**Commit Message**: fix(core): don't clear past an empty inline viewport (#3071)
+### Incident Patch 2: `caa83e21` (2026-12-26)
+**Commit Message**: test(bench): benchmark realistic frames and rendering hot paths (#3085)
 
-Inserting lines before an empty inline viewport can leave it just past
-the last row of the screen. Clearing it moved the cursor there, which
-panicked in `TestBackend`. Real terminals keep the cursor on the screen,
-so they would erase the last inserted line instead.
+The existing benchmarks measure one widget at a time, some with random text, so
+they can't show what a change does to a whole frame or be compared between
+commits.
 
-An empty viewport has nothing to clear, so skip it.
+- `frame` draws successive updates of small apps, from a form to a table of
+  10,000 rows, through `Terminal` and `CrosstermBackend`.
+- `buffer/diff_apps` compares consecutive screens of those apps.
+- `buffer/set_style` covers the styles that widgets apply to their area.
+- `paragraph/styled_lines` renders code and logs without wrapping.
 
-**File**: `ratatui-core/src/terminal/buffers.rs` (modified, +20/-0)
+**File**: `ratatui/benches/main.rs` (modified, +3/-0)
 ```diff
-@@ -178,6 +178,8 @@ impl<B: Backend> Terminal<B> {
-     pub(super) fn clear_viewport(&mut self) -> Result<(), B::Error> {
-         match self.viewport {
-             Viewport::Fullscreen => self.backend.clear_region(ClearType::All)?,
-+            // An empty viewport has nothing to clear, and its origin may be past the last row.
-+            Viewport::Inline(_) if self.viewport_area.is_empty() => {}
-             Viewport::Inline(_) => {
-                 self.backend
-                     .set_cursor_position(self.viewport_area.as_position())?;
-@@ -296,6 +298,24 @@ mod tests {
-         );
-     }
- 
-+    /// Inserting enough lines pushes an empty viewport just past the last row. Terminals keep the
-+    /// cursor on the screen, so clearing from there would erase the last line.
-+    #[test]
-+    fn clear_empty_inline_viewport_keeps_inserted_lines() {
-+        let backend = TestBackend::new(3, 2);
-+        let viewport = Viewport::Inline(0);
-+        let mut terminal = Terminal::with_options(backend, TerminalOptions { viewport }).unwrap();
-+        terminal
-+            .insert_before(2, |buffer| {
-+                *buffer = Buffer::filled(buffer.area, Cell::new("x"));
-+            })
-+            .unwrap();
+@@ -1,11 +1,13 @@
+ pub mod main {
++    pub mod apps;
+     pub mod barchart;
+     pub mod block;
+     pub mod buffer;
+     pub mod canvas;
+     pub mod chart;
+     pub mod constraints;
+     pub mod crossterm;
++    pub mod frame;
+     pub mod from_string;
+     pub mod gauge;
+     pub mod line;
+@@ -24,6 +26,7 @@ criterion::criterion_main!(
+     barchart::benches,
+     block::benches,
+     canvas::benches,
++    frame::benches,
+     from_string::benches,
+     buffer::benches,
+     chart::benches,
+```
+
+**File**: `ratatui/benches/main/apps.rs` (added, +54/-0)
+```diff
+@@ -0,0 +1,54 @@
++//! Small apps for benchmarks to draw, each standing for a kind of real app.
++//!
++//! Apps differ in what they spend their time on, so a change can help one and slow down another.
++//! Each file says what its app is there to show. Add one only if it shows something that the others
++//! don't.
++//!
++//! The pictures show small screens, most of them cut down to a few rows.
++//!
++//! The heavier ones give a widget much more than fits on the screen, as real apps often do. That
++//! hides what each cell costs, so the lighter ones are as important.
++//!
++//! An app is a function that renders its screen as it looks after a number of steps. Nothing is
++//! random, so the same step always gives the same screen and results can be compared between
++//! commits.
++use ratatui::buffer::Buffer;
++use ratatui::layout::{Rect, Size};
 +
-+        terminal.clear().unwrap();
++mod animation;
++mod calendar;
++mod chat;
++mod data_table;
++pub mod editor;
++mod file_picker;
++mod form;
++pub mod log;
++mod monitor;
 +
-+        terminal.backend().assert_buffer_lines(["xxx", "xxx"]);
++/// An app, as a function that renders its screen after a number of updates.
++pub type App = fn(usize, Rect, &mut Buffer);
++
++/// The apps by name, roughly from the simplest to the most expensive.
++///
++/// `idle` is a monitor that never changes. It shows what a frame costs when there is nothing to
++/// send, which is what apps that redraw on a timer do most of the time.
++pub const APPS: [(&str, App); 11] = [
++    ("form", form::render),
++    ("log", log::render),
++    ("log_unicode", log::render_unicode),
++    ("editor", editor::render),
++    ("idle", |_, area, buf| monitor::render(0, area, buf)),
++    ("monitor", monitor::render),
++    ("file_picker", file_picker::render),
++    ("animation", animation::render),
++    ("calendar", calendar::render),
++    ("data_table", data_table::render),
++    ("chat", chat::render),
++];
++
++/// The screen of `app` after `step` updates.
++pub fn screen(app: App, step: usize, size: Size) -> Buffer {
++    let mut buffer = Buffer::empty(size.into());
++    app(step, buffer.area, &mut buffer);
++    buffer
++}
+```
+
+**File**: `ratatui/benches/main/apps/animation.rs` (added, +24/-0)
+```diff
+@@ -0,0 +1,24 @@
++//! Every cell gets a new color, as in gradients, images and games.
++//!
++//! ```text
++//! ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
++//! ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
++//! ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
++//! ```
++//!
++//! This is the most that an update can change, with hardly any work in widgets. It shows the cost
++//! of encoding cells and their RGB colors.
++use ratatui::buffer::Buffer;
++use ratatui::layout::Rect;
++use ratatui::style::Color;
++
++pub fn render(step: usize, area: Rect, buf: &mut Buffer) {
++    for position in area.positions() {
++        let (x, y) = (usize::from(position.x), usize::from(position.y));
++        let color = |offset: usize| ((x * 3 + y * 5 + step * 7 + offset) % 256) as u8;
++        buf[position]
++            .set_char('▀')
++            .set_fg(Color::Rgb(color(0), color(85), color(170)))
++            .set_bg(Color::Rgb(color(40), color(125), color(210)));
 +    }
++}
+```
+
+**File**: `ratatui/benches/main/apps/calendar.rs` (added, +75/-0)
+```diff
+@@ -0,0 +1,75 @@
++//! A week of appointments while the window is being resized.
++//!
++//! ```text
++//!           Mon       Tue        Wed       Thu        Fri       Sat        Sun
++//! 08:00                      Standup
++//! 09:00 Planning
++//!
++//! 10:00                                           Demo
++//! 11:00            Workshop
++//!
++//! 12:00                                 Interview
++//! 13:00
++//!
++//! ```
++//!
++//! Layouts are cached, so the other apps only solve theirs once. Here the size is different in each
++//! frame, and the hours and days share the space evenly, which takes the solver a lot of work.
++//! It shows the cost of layouts that aren't in the cache.
++use ratatui::buffer::Buffer;
++use ratatui::layout::{Constraint, Layout, Rect};
++use ratatui::style::{Color, Stylize};
++use ratatui::text::Line;
++use ratatui::widgets::{Paragraph, Widget};
 +
-     #[test]
-     fn clear_fullscreen_clears_backend_and_resets_back_buffer() {
-         let backend = TestBackend::new(3, 2);
++const DAYS: [&str; 7] = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
++const COLORS: [Color; 3] = [Color::Blue, Color::Green, Color::Magenta];
++/// The day, first hour and length of each appointment.
++const EVENTS: [(usize, usize, usize, &str); 7] = [
++    (0, 1, 2, "Planning"),
++    (0, 6, 1, "Review"),
++    (1, 3, 3, "Workshop"),
++    (2, 0, 1, "Standup"),
++    (3, 4, 2, "Interview"),
++    (4, 2, 1, "Demo"),
++    (4, 7, 3, "Release"),
++];
++
++pub fn render(step: usize, area: Rect, buf: &mut Buffer) {
++    // 180 sizes with three layouts each, which is more than the layout cache holds.
++    let area = Rect {
++        width: area.width - (step % 20) as u16,
++        height: area.height - (step % 9) as u16,
++        ..area
++    };
++    let [header, body] = area.layout(&Layout::vertical([
++        Constraint::Length(1),
++        Constraint::Fill(1),
++    ]));
++    let mut columns = [Constraint::Fill(1); 8];
++    columns[0] = Constraint::Length(6);
++    let [times, days @ ..]: [Rect; 8] = body.layout(&Layout::horizontal(columns));
++    let hours: [Rect; 12] = body.layout(&Layout::vertical([Constraint::Fill(1); 12]));
++
++    for (day, name) in days.iter().zip(DAYS) {
++        Line::from(name).bold().centered().render(
++            Rect {
++                x: day.x,
++                width: day.width,
++                ..header
++            },
++            buf,
++        );
++    }
++    for (i, hour) in hours.iter().enumerate() {
++        Line::from(format!("{:02}:00", i + 8))
++            .dark_gray()
++            .render(hour.intersection(times), buf);
++    }
++    for (i, (day, start, length, title)) in EVENTS.into_iter().enumerate() {
++        let time = hours[start].union(hours[start + length - 1]);
++        Paragraph::new(title)
++            .bg(COLORS[i % COLORS.len()])
++            .render(days[day].intersection(time), buf);
++    }
++}
+```
+
+**File**: `ratatui/benches/main/apps/chat.rs` (added, +77/-0)
+```diff
+@@ -0,0 +1,77 @@
++//! A conversation of 400 messages in which the user scrolls back.
++//!
++//! ```text
++//!  Assistant                                                                     ║
++//!  はい。日本語は単語の間に空白を入れないので、行に収まらない文は文字と文字の間で║
++//!  折り返されます。全角文字は二桁分の幅を使うため、一文字ずつ幅を調べる必要があり║
++//!  、英語の文章より処理が重くなります。                                          ║
++//!                                                                                ║
++//!  You                                                                           ║
++//!  And emoji? 👩‍💻👍🏽                                                               ║
++//!                                                                                ║
++//!  Assistant                                                                     ║
++//!  Yes ✅ Most take up two columns 🚀, and some are made of several characters,  ║
++//!  such as 👩‍💻 or 👍🏽, so they have to be measured as a whole 📏. Terminals don't  █
++//!  always agree on how wide they are ⚠️, which can shift the rest of the line.   ║
++//!                                                                                ▼
++//! ┌──────────────────────────────────────────────────────────────────────────────┐
++//! │>                                                                             │
++//! └──────────────────────────────────────────────────────────────────────────────┘
++//! ```
++//!
++//! Finding the visible lines means wrapping every message above them, for each frame. It shows the
++//! cost of wrapping, and of text that is off screen. Some messages are in Japanese or have emoji,
++//! because ASCII text often has a faster path.
++use ratatui::buffer::Buffer;
++use ratatui::layout::{Constraint, Layout, Margin, Rect};
++use ratatui::style::{Style, Stylize};
++use ratatui::text::{Line, Span};
++use ratatui::widgets::{
++    Block, Paragraph, Scrollbar, ScrollbarOrientation, ScrollbarState, StatefulWidget, Widget, Wrap,
++};
++
++const MESSAGE_COUNT: usize = 400;
++/// The messages, one per line, from the user and the assistant in turn.
++const MESSAGES: &str = include_str!("chat.txt");
++
++pub fn render(step: usize, area: Rect, buf: &mut Buffer) {
++    let [conversation, input] = area.layout(&Layout::vertical([
++        Constraint::Fill(1),
++        Constraint::Length(3),
++    ]));
++    // Near the end at 200 columns, where the conversation is about 1,330 lines long.
++    let scroll = 1280 - step % 100;
++
++    let messages = MESSAGES.lines().cycle().take(MESSAGE_COUNT);
++    let lines = messages.enumerate().flat_map(|(i, message)| {
++        let name = if i % 2 == 0 {
++            "You".cyan().bold()
++        } else {
++            "Assistant".magenta().bold()
++        };
++        [name.into(), highlight_code(message), Line::default()]
++    });
++    Paragraph::new(lines.collect::<Vec<_>>())
++        .wrap(Wrap { trim: false })
++        .scroll((scroll, 0))
++        .render(conversation.inner(Margin::new(1, 0)), buf);
++
++    let mut scrollbar_state = ScrollbarState::new(1330).position(scroll);
++    Scrollbar::new(ScrollbarOrientation::VerticalRight).render(
++        conversation,
++        buf,
++        &mut scrollbar_state,
++    );
++    Paragraph::new("> ")
++        .block(Block::bordered())
++        .render(input, buf);
++}
++
++/// Colors the parts of a message that are between backticks.
++fn highlight_code(message: &str) -> Line<'_> {
++    let styles = [Style::new(), Style::new().yellow()].into_iter().cycle();
++    let parts = message.split('`').zip(styles);
++    parts
++        .map(|(part, style)| Span::styled(part, style))
++        .collect()
++}
+```
+
+**File**: `ratatui/benches/main/apps/chat.txt` (added, +12/-0)
+```diff
+@@ -0,0 +1,12 @@
++Where does the time go when nothing much changes on the screen?
++Mostly into rendering. The widgets draw the whole screen again for every frame, and `Buffer::diff` then finds the few cells that are different. Only those are sent to the terminal, so the output is small even though the work isn't.
++Can I skip the widgets that didn't change?
++Not on their own: the buffer starts out empty for each frame, so anything that isn't rendered disappears. You can skip the whole frame when no event arrived, which is what most apps do. If one widget is much slower than the rest, keep what it computes, such as wrapped lines, in its state and only do that work again when the text or the width changes.
++How do I find out which one is slow?
++Run the app under a profiler with a release build. Look for the `render` functions first, then for `Paragraph` with `Wrap`, long lists and tables, as these do work for text that is off screen too. If most of the time is in `Terminal::flush`, the app changes many cells per frame, and fewer color changes will help more than faster widgets.
++That worked, thanks! It was the message history.
++Good to hear. It's a common one, because the history only gets longer. Rendering just the messages that are visible keeps the time per frame the same, however long the conversation is.
++日本語の文章も折り返せますか？
++はい。日本語は単語の間に空白を入れないので、行に収まらない文は文字と文字の間で折り返されます。全角文字は二桁分の幅を使うため、一文字ずつ幅を調べる必要があり、英語の文章より処理が重くなります。
++And emoji? 👩‍💻👍🏽
++Yes ✅ Most take up two columns 🚀, and some are made of several characters, such as 👩‍💻 or 👍🏽, so they have to be measured as a whole 📏. Terminals don't always agree on how wide they are ⚠️, which can shift the rest of the line.
+```
+
+**File**: `ratatui/benches/main/apps/data_table.rs` (added, +81/-0)
+```diff
+@@ -0,0 +1,81 @@
++//! A table of 10,000 rows whose selection moves down, as in a database or CSV viewer.
++//!
++//! ```text
++//! id       customer                     city           status     items  total   ▲
++//! 105035   Grace Hopper                 Zürich         refunded   5      895.45  ║
++//! 105036   Alan Turing                  São Paulo      paid       6      32.52   ║
++//! 105037   Ada Lovelace                 Wellington     shipped    7      69.59   ║
++//! 105038   Grace Hopper                 東京           pending    8      106.66  ║
++//! 105039   Alan Turing                  Toronto        refunded   9      143.73  ║
++//! 105040   Ada Lovelace                 Zürich         paid       1      180.80  ║
++//! 105041   Grace Hopper                 São Paulo      shipped    2      217.87  ║
++//! ```
++//!
++//! Like the file picker it has mostly rows that are off screen, but each has several cells to build
++//! and columns to lay out. It shows what a large [`Table`] costs.
++use std::sync::LazyLock;
++
++use ratatui::buffer::Buffer;
++use ratatui::layout::{Constraint, Layout, Rect};
++use ratatui::style::{Color, Style, Stylize};
++use ratatui::widgets::{
++    Row, Scrollbar, ScrollbarOrientation, ScrollbarState, StatefulWidget, Table, TableState,
++};
++
++const COLUMNS: [&str; 6] = ["id", "customer", "city", "status", "items", "total"];
++
++static ORDERS: LazyLock<Vec<[String; COLUMNS.len()]>> = LazyLock::new(|| {
++    let customers = ["Ada Lovelace", "Grace Hopper", "Alan Turing"];
++    let cities = ["Zürich", "São Paulo", "Wellington", "東京", "Toronto"];
++    let statuses = ["paid", "shipped", "pending", "refunded"];
++    let order = |i: usize| {
++        [
++            format!("{}", 100_000 + i),
++            customers[i % customers.len()].into(),
++            cities[i % cities.len()].into(),
++            statuses[i % statuses.len()].into(),
++            format!("{}", 1 + i % 9),
++            format!("{}.{:02}", i * 37 % 900, i * 7 % 100),
++        ]
++    };
++    (0..10_000).map(order).collect()
++});
++
++pub fn render(step: usize, area: Rect, buf: &mut Buffer) {
++    let [table_area, scrollbar_area] = area.layout(&Layout::horizontal([
++        Constraint::Fill(1),
++        Constraint::Length(1),
++    ]));
++    let selected = 5000 + step % 1000;
++
++    let rows = ORDERS.iter().enumerate().map(|(i, order)| {
++        let background = if i % 2 == 0 {
++            Color::Reset
++        } else {
++            Color::Indexed(235)
++        };
++        Row::new(order.iter().map(String::as_str)).bg(background)
++    });
++    let widths = [
++        Constraint::Length(8),
++        Constraint::Fill(2),
++        Constraint::Fill(1),
++        Constraint::Length(10),
++        Constraint::Length(6),
++        Constraint::Length(8),
++    ];
++    let table = Table::new(rows, widths)
++        .header(Row::new(COLUMNS).bold().underlined())
++        .row_highlight_style(Style::new().black().on_cyan());
++    let mut state = TableState::default()
++        .with_offset(selected - 5)
++        .with_selected(Some(selected));
++    StatefulWidget::render(table, table_area, buf, &mut state);
++
++    let mut scrollbar_state = ScrollbarState::new(ORDERS.len()).position(selected);
++    Scrollbar::new(ScrollbarOrientation::VerticalRight).render(
++        scrollbar_area,
++        buf,
++        &mut scrollbar_state,
++    );
++}
+```
+
+**File**: `ratatui/benches/main/apps/editor.rs` (added, +82/-0)
+```diff
+@@ -0,0 +1,82 @@
++//! Highlighted code that scrolls by one line, with line numbers, a scrollbar and a status bar.
++//!
++//! ```text
++//!    47         // If the selected index is out of bounds, set it to the last ite║
++//!    48         if state.selected.is_some_and(|s| s >= self.items.len()) {       ║
++//!    49             state.select(Some(self.items.len().saturating_sub(1)));      ║
++//!    50         }                                                                ║
++//!    51                                                                          ║
++//!    52         let list_height = list_area.height as usize;                     ║
++//!    53         let (first_visible_index, last_visible_index) =                  ║
++//!    54             self.get_items_bounds(state.selected, state.offset, list_heig║
++//!    55                                                                          ║
++//!    56         // Important: this changes the state's offset to be the beginning▼
++//!  NORMAL  src/list.rs  40:1
++//! ```
++//!
++//! Highlighting splits each line into many short spans with their own RGB colors, as in editors and
++//! diff viewers. It shows the cost per span, and of changing colors often in the output.
++use ratatui::buffer::Buffer;
++use ratatui::layout::{Constraint, Layout, Rect};
++use ratatui::style::{Color, Style, Stylize};
++use ratatui::text::{Line, Span};
++use ratatui::widgets::{
++    Paragraph, Scrollbar, ScrollbarOrientation, ScrollbarState, StatefulWidget, Widget,
++};
++
++const CODE: &str = include_str!("editor.txt");
++
++pub fn render(step: usize, area: Rect, buf: &mut Buffer) {
++    let [code, status] = area.layout(&Layout::vertical([
++        Constraint::Fill(1),
++        Constraint::Length(1),
++    ]));
++    Paragraph::new(code_lines(step, code.height))
++        .bg(Color::Rgb(30, 30, 46))
++        .render(code, buf);
++    // Mark the lines that were added and removed since the last commit, and the current line.
++    for (number, row) in (step..).zip(code.rows()) {
++        match number % 30 {
++            8..12 => buf.set_style(row, Style::new().bg(Color::Rgb(38, 60, 48))),
++            20..22 => buf.set_style(row, Style::new().bg(Color::Rgb(74, 40, 52))),
++            _ if row.y == code.height / 2 => {
++                buf.set_style(row, Style::new().bg(Color::Rgb(49, 50, 68)));
++            }
++            _ => {}
++        }
++    }
++    let mut scrollbar_state = ScrollbarState::new(1000).position(step % 1000);
++    Scrollbar::new(ScrollbarOrientation::VerticalRight).render(code, buf, &mut scrollbar_state);
++    Line::from(format!(" NORMAL  src/list.rs  {step}:1"))
++        .style(Style::new().fg(Color::Black).bg(Color::Blue))
++        .render(status, buf);
++}
++
++/// Highlighted code, starting `step` lines into the file.
++pub fn code_lines(step: usize, height: u16) -> Vec<Line<'static>> {
++    let lines = CODE.lines().cycle().skip(step % CODE.lines().count());
++    (step..)
++        .zip(lines)
++        .take(height.into())
++        .map(|(number, line)| highlight(number, line))
++        .collect()
++}
++
++/// Colors each word of a line, which gives about as many spans as a real highlighter.
++fn highlight(number: usize, line: &str) -> Line<'_> {
++    let number = Span::styled(format!("{number:>5} "), Color::Rgb(92, 99, 112));
++    let words = line.split_inclusive([' ', '(', ')', '.', ',']);
++    let words = words.map(|word| Span::styled(word, word_color(word)));
++    std::iter::once(number).chain(words).collect()
++}
++
++fn word_color(word: &str) -> Color {
++    match word.trim_end() {
++        "fn" | "let" | "if" | "for" | "in" | "return;" | "mut" | "impl" => {
++            Color::Rgb(203, 166, 247)
++        }
++        word if word.ends_with('(') => Color::Rgb(137, 180, 250),
++        word if word.starts_with(char::is_uppercase) => Color::Rgb(249, 226, 175),
++        _ => Color::Rgb(205, 214, 244),
++    }
++}
 ```
 
 ---
 
-### Incident Patch 3: `1d58d488` (2026-12-24)
-**Commit Message**: build(deps): only compile lru when layout-cache is enabled (#3078)
+### Incident Patch 3: `6db589aa` (2026-12-26)
+**Commit Message**: fix(canvas): clip lines with very large coordinates correctly (#3082)
 
-`ratatui-core` only uses `lru` for the layout cache, but always depended
-on it, so builds without the `layout-cache` feature compiled it for
-nothing. This includes depending on `ratatui-core` or `ratatui-widgets`
-directly.
+Update line-clipping to 0.3.9, so canvas lines with very large
+coordinates are clipped correctly instead of disappearing.
 
-Rust 1.101 makes this visible, as Cargo now warns about unused
-dependencies by default:
+Add property tests that a layout segment ends before the next one
+starts, and that a wrapped paragraph with enough rows draws all of its
+text.
 
-```text
-warning: unused dependency `lru`
+Fixes #1855, an endless loop in layout solving that the kasuari 0.4.14
+update in #3086 resolved.
+
+**File**: `Cargo.lock` (modified, +2/-2)
+```diff
+@@ -1898,9 +1898,9 @@ checksum = "f9fbbcab51052fe104eb5e5d351cf728d30a5be1fe14d9be8a3b097481fb97de"
+ 
+ [[package]]
+ name = "line-clipping"
+-version = "0.3.8"
++version = "0.3.9"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "e752191d037c44ad111a8caa762921926658402f01cc1253f7bef2020ece4f5e"
++checksum = "fc96128f24bfc91dd8b688b86038d5d1807b8105cce0a7291ca16e0d755885a5"
+ dependencies = [
+  "bitflags 2.13.2",
+ ]
 ```
 
-`layout-cache` now enables `lru`. It's still on by default in `ratatui`,
-so most applications see no change.
-
-The same lint also flags `ratatui-widgets` in `ratatui-macros`. #3057
-fixes that one.
-
-Assisted-by: Claude Code 2.1.357 (Claude Opus 5.6)
-
-**File**: `ratatui-core/Cargo.toml` (modified, +2/-2)
+**File**: `Cargo.toml` (modified, +1/-1)
 ```diff
-@@ -43,7 +43,7 @@ std = [
- ## enables layout cache; uses thread_local when std is available,
- ## critical-section::Mutex otherwise (for no_std/embedded targets, which must link a
- ## critical-section implementation).
--layout-cache = ["dep:critical-section"]
-+layout-cache = ["dep:critical-section", "dep:lru"]
+@@ -56,7 +56,7 @@ instability = "0.3.7"
+ jiff = { version = "1.0.0", default-features = false }
+ itertools = { version = "0.16", default-features = false, features = ["use_alloc"] }
+ kasuari = { version = "0.4.14", default-features = false }
+-line-clipping = "0.3.8"
++line-clipping = "0.3.9"
+ lru = "0.19.0"
+ octocrab = "0.55"
+ palette = { version = "0.7.7", default-features = false, features = ["libm"] }
+```
+
+**File**: `ratatui-proptest/src/core/layout.rs` (modified, +9/-0)
+```diff
+@@ -40,4 +40,13 @@ proptest! {
+             prop_assert!(segment.is_empty() || area.intersection(*segment) == *segment);
+         }
+     }
++
++    #[test]
++    fn segments_are_in_order(layout in layout(), gap in size(), area in area()) {
++        let segments = layout.spacing(gap).split(area);
++        for pair in segments.windows(2) {
++            let is_before = pair[0].right() <= pair[1].left() || pair[0].bottom() <= pair[1].top();
++            prop_assert!(is_before, "{} overlaps {}", pair[0], pair[1]);
++        }
++    }
+ }
+```
+
+**File**: `ratatui-proptest/src/widgets/paragraph.rs` (modified, +32/-0)
+```diff
+@@ -1,5 +1,10 @@
++use proptest::collection::vec;
+ use proptest::option;
+ use proptest::prelude::*;
++use proptest::sample::select;
++use ratatui_core::buffer::{Buffer, Cell};
++use ratatui_core::layout::Rect;
++use ratatui_core::text::{Line, Span, Text};
+ use ratatui_core::widgets::Widget;
+ use ratatui_widgets::paragraph::{Paragraph, Wrap};
  
- ## enables conversions to / from colors, modifiers, and styles in the ['anstyle'] crate
- anstyle = ["dep:anstyle"]
-@@ -71,7 +71,7 @@ document-features = { workspace = true, optional = true }
- hashbrown.workspace = true
- itertools.workspace = true
- kasuari = { workspace = true, default-features = false }
--lru.workspace = true
-+lru = { workspace = true, optional = true }
- palette = { workspace = true, optional = true }
- serde = { workspace = true, optional = true }
- strum.workspace = true
+@@ -24,11 +29,38 @@ fn paragraph() -> impl Strategy<Value = Paragraph<'static>> {
+     )
+ }
+ 
++/// Text to wrap, with spans that can start and end in the middle of a word.
++///
++/// Leaves out characters that a paragraph doesn't draw, such as control characters.
++fn words() -> impl Strategy<Value = Text<'static>> {
++    let symbols = vec!["a", "b", "c", " ", " ", "\u{a0}", "é", "界"];
++    let span = vec(select(symbols), 0..=8).prop_map(|symbols| Span::raw(symbols.concat()));
++    let line = vec(span, 0..=4).prop_map(Line::from);
++    vec(line, 0..=3).prop_map(Text::from)
++}
++
++fn without_spaces(text: &str) -> String {
++    text.split_whitespace().collect()
++}
++
+ proptest! {
+     #![proptest_config(config())]
+ 
+     #[test]
+     fn draws_correctly(paragraph in paragraph(), placement in placement()) {
+         assert_draws_correctly(placement, |area, buffer| (&paragraph).render(area, buffer));
+     }
++
++    /// Starts at two columns wide, because a wide character can't be drawn in one.
++    #[test]
++    fn wrapping_keeps_every_word(text in words(), trim in any::<bool>(), width in 2..=12_u16) {
++        let expected = without_spaces(&text.to_string());
++
++        // Enough rows for one character on each.
++        let mut buffer = Buffer::empty(Rect::new(0, 0, width, 100));
++        Paragraph::new(text).wrap(Wrap { trim }).render(buffer.area, &mut buffer);
++
++        let drawn: String = buffer.content.iter().map(Cell::symbol).collect();
++        prop_assert_eq!(without_spaces(&drawn), expected);
++    }
+ }
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #3081** (2026-12-25): build(deps): bump indoc and tracing-subscriber (@joshka)
-- **PR #3078** (2026-12-24): build(deps): only compile lru when layout-cache is enabled (@joshka)
-- **PR #3075** (closed): build(deps): bump the cargo-dependencies group across 1 directory with 2 updates (@dependabot[bot])
-- **PR #3074** (2026-12-23): build(deps): remove invalid Dependabot versioning strategy (@joshka)
-- **PR #3072** (2026-12-24): test: cover diffs, terminals and selection with property tests (@joshka)
-- **PR #3071** (2026-12-24): fix(core): don't clear past an empty inline viewport (@joshka)
+- **PR #3091** (2026-12-26): perf(crossterm): encode RGB colors without core::fmt (@joshka)
+- **PR #3090** (2026-12-26): perf(crossterm): buffer the output of each frame (@joshka)
+- **PR #3089** (2026-12-26): perf(text): render ASCII text without segmenting it (@joshka)
+- **PR #3088** (2026-12-26): perf(buffer): know the width of borders and blocks without a lookup (@joshka)
+- **PR #3087** (2026-12-26): perf(style): only normalize underlines when a style has one (@joshka)
+- **PR #3086** (2026-12-26): build(deps): require kasuari 0.4.14 (@joshka)
 
 ---
 
@@ -1191,13 +1644,13 @@ Assisted-by: Claude Code 2.1.357 (Claude Opus 5.6)
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. build(deps): bump indoc and tracing-subscriber
+## X. build(deps): require kasuari 0.4.14
 
 **RULE**:
 When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ratatui/ratatui. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `6b524c0c`: build(deps): bump indoc and tracing-subscriber. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `66fa25f8`: build(deps): require kasuari 0.4.14. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
@@ -1205,27 +1658,19 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-version = "2.0.9"
-checksum = "76e7217d10630ccd0e2f599fb4093264334839c620648a103ac60b863438b05d"
- "windows-sys 0.59.0",
-version = "0.3.24"
-checksum = "9e98ad6ef3fc67ef03a0d0907ced80cb96de58862a9bcca4cb7b97405178c213"
- "windows-sys 0.59.0",
+version = "0.4.14"
+checksum = "82a1d2c63c83d511300a4f78d20b31379a10a8196501907b3a15fa18b6ed8278"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-version = "2.0.8"
-checksum = "a37b2691796cffeb8a8cd305ac66e65841559f147f4e63231d0eafa4db5384d1"
- "windows-sys 0.52.0",
-version = "0.3.23"
-checksum = "cb7f578e5945fb242538965c2d0b04418d38ec25c79d160cd279bf0731c8d319"
- "windows-sys 0.52.0",
+version = "0.4.13"
+checksum = "72f14c90e40a6133f4805b83542a7ed7364f56070b447f56e7f4e90297122209"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6b524c0c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `66fa25f8` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

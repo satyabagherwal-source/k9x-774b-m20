@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-26T20:25:42.829Z",
-  "total_cycles_completed": 20683,
-  "total_learnings_persisted": 20683,
-  "total_rules_promoted": 17394,
+  "last_updated": "2026-12-26T20:40:03.285Z",
+  "total_cycles_completed": 20685,
+  "total_learnings_persisted": 20685,
+  "total_rules_promoted": 17395,
   "history": [
-    {
-      "timestamp": "2026-12-25T12:37:41.209Z",
-      "repository": "beautifulrem/tdl-next",
-      "learningId": "learn-github-beautifulrem-tdl-next",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-25T13:02:12.378Z",
-      "repository": "patrickdevivo/askgit",
-      "learningId": "learn-github-patrickdevivo-askgit",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-25T13:23:51.478Z",
       "repository": "stencil-hq/tern",
@@ -1403,6 +1389,20 @@
       "repository": "akatz-ai/MiniMax-H3-Character-Swap-LoRA",
       "learningId": "learn-huggingface-akatz-ai-minimax-h3-character-swap-lora",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-26T20:39:59.435Z",
+      "repository": "unsloth/Qwen-Image-2.1-GGUF",
+      "learningId": "learn-huggingface-unsloth-qwen-image-2-1-gguf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-26T20:40:03.285Z",
+      "repository": "ratatui/ratatui",
+      "learningId": "learn-github-ratatui-ratatui",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

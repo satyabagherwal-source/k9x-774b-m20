@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-26T20:26:00.711Z",
+  "last_updated": "2026-12-26T20:40:17.405Z",
   "total_records": 4863,
   "domains": {
     "A": {
@@ -12046,8 +12046,8 @@
       "title": "Research & Knowledge Intelligence: unsloth/Qwen-Image-2.1-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-unsloth-qwen-image-2-1-gguf-research-knowledge-intelligence-unsloth-qwen-imag.md",
       "repository": "unsloth/Qwen-Image-2.1-GGUF",
-      "content_hash": "ae63a00b016b01af15efbc30c9c5f2fac334dda37b9d942a12916d835ff18be9",
-      "created_at": "2026-12-24T00:40:45.497Z"
+      "content_hash": "8ca6ec07f7b50581ad734c4439e44826021436b5c03ecf2f5f3e175600bb023e",
+      "created_at": "2026-12-26T20:39:59.879Z"
     },
     "domain_intelligence-human-need-intelligence-foreactlabs-openexecutive-learnings-core-invariants": {
       "record_id": "domain_intelligence-human-need-intelligence-foreactlabs-openexecutive-learnings-core-invariants",
@@ -12106,8 +12106,8 @@
       "title": "Research & Knowledge Intelligence: hf-unsloth-qwen-image-2.1-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-unsloth-qwen-image-2-1-gguf-learnings-research-knowledge-intelligence-hf-unsl.md",
       "repository": "hf-unsloth-qwen-image-2.1-gguf-learnings",
-      "content_hash": "bd8a7e6d1120963823a44a535e293034b69f79305b48f1886d25c5e6da4fd557",
-      "created_at": "2026-12-24T00:40:59.942Z"
+      "content_hash": "db2735bc03e3ac9a46e8491c2b5a8b160bf861178b20878fa74bd97ab58530b4",
+      "created_at": "2026-12-26T20:40:15.082Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-pro-rl-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-pro-rl-core-invariants",
@@ -26034,8 +26034,8 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-zvec-ai-zvec-grep-learnings-research-knowledge-intelligence-zvec-ai-zvec-grep-le.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "debf36ab97552842a686f92e84192121fb30eee9d8fe95154d9f177886b6bec7",
-      "created_at": "2026-12-26T20:25:57.445Z"
+      "content_hash": "e2a6063a90a48ee4d0377dde0d13713bf23cc12b2c1a033301a4f19aff1b9afc",
+      "created_at": "2026-12-26T20:40:17.405Z"
     },
     "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants",
@@ -27847,8 +27847,8 @@
       "title": "Architecture Intelligence: ratatui/ratatui Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-ratatui-ratatui-architecture-intelligence-ratatui-ratatui-core-invariants.md",
       "repository": "ratatui/ratatui",
-      "content_hash": "98179ac252b32a2cfe74fec5e4344eef9dbee27e74b4bffa2e6ea24c4fad4f4e",
-      "created_at": "2026-12-25T23:20:32.635Z"
+      "content_hash": "49411c3a3132ed22c46b651bb42bc6d1e0518cae710a6b827bb2b3b7b3c67763",
+      "created_at": "2026-12-26T20:40:04.219Z"
     },
     "domain_intelligence-architecture-intelligence-ratatui-ratatui-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-ratatui-ratatui-learnings-core-invariants",
@@ -27856,8 +27856,8 @@
       "title": "Architecture Intelligence: ratatui-ratatui-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-ratatui-ratatui-learnings-architecture-intelligence-ratatui-ratatui-learnings-co.md",
       "repository": "ratatui-ratatui-learnings",
-      "content_hash": "ba1073ffcff4e2c9a131d96f5ce553de2dedcfb744462338ac927fd75ef6a040",
-      "created_at": "2026-12-25T23:20:45.988Z"
+      "content_hash": "46dd18baac89448dd4c774b269037729ff9bd380e6f1e6866f857db6d89bdad1",
+      "created_at": "2026-12-26T20:40:13.630Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-prunaai-p-h3-image-learnings-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-prunaai-p-h3-image-learnings-core-invariants",
