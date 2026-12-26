@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-26T12:30:51.523Z",
+  "last_updated": "2026-12-26T12:54:23.970Z",
   "directives": [
     {
       "id": "CD-001",
@@ -3678,11 +3678,11 @@
       "learning_id": "learn-github-prometheus-prometheus"
     },
     {
-      "id": "CD-TZXX",
+      "id": "CD-8F35",
       "directive_title": "Empirical Invariant Guard in CHANGELOG.md",
-      "source_repo": "fabio-rovai-open-ontologies-learnings",
+      "source_repo": "sharkdp-bat-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-TZXX-empirical-invariant-guard-in-changelog-md.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-8F35-empirical-invariant-guard-in-changelog-md.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-26",
@@ -192558,11 +192558,11 @@
       "domain_letter": "F"
     },
     {
-      "id": "CD-KEDH",
+      "id": "CD-89B5",
       "directive_title": "Merge 'postgres: support row_to_json of a subquery' from Jussi Saurio",
       "source_repo": "tursodatabase/turso",
       "source_commit": "c1021adc",
-      "staged_file": "11_INBOX/candidate-directives/CD-KEDH-merge-postgres-support-row_to_json-of-a-subquery-from-jussi-saurio.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-89B5-merge-postgres-support-row_to_json-of-a-subquery-from-jussi-saurio.md",
       "status": "STAGED_FOR_REVIEW",
       "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
       "date_staged": "2026-12-26",
@@ -193229,6 +193229,70 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-941A57-index-skip-password-protected-pdfs-and-u.md",
       "staged_date": "2026-12-26"
+    },
+    {
+      "id": "CD-83V9",
+      "directive_title": "Handle chunked message.content arrays from Mistral.",
+      "source_repo": "karakeep-app/karakeep",
+      "source_commit": "2cc28986",
+      "staged_file": "11_INBOX/candidate-directives/CD-83V9-handle-chunked-message-content-arrays-from-mistral.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-26",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-86AB",
+      "directive_title": "keep TiKV paths for locking reads on clustered primary key prefixes",
+      "source_repo": "pingcap/tidb",
+      "source_commit": "accfa465",
+      "staged_file": "11_INBOX/candidate-directives/CD-86AB-keep-tikv-paths-for-locking-reads-on-clustered-primary-key-prefixes.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-26",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-88JC",
+      "directive_title": "keep contracts until relayed subscribers register",
+      "source_repo": "freenet/freenet-core",
+      "source_commit": "20b0f978",
+      "staged_file": "11_INBOX/candidate-directives/CD-88JC-keep-contracts-until-relayed-subscribers-register.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-26",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-8BGI",
+      "directive_title": "bump proc-macro2",
+      "source_repo": "dathere/qsv",
+      "source_commit": "524b9386",
+      "staged_file": "11_INBOX/candidate-directives/CD-8BGI-bump-proc-macro2.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-26",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-95C955",
+      "directive_title": "Empirical Invariant Guard in CHANGELOG.md",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "sharkdp-bat",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-95C955-empirical-invariant-guard-in-changelog-m.md",
+      "staged_date": "2026-12-26"
+    },
+    {
+      "id": "CD-8H5T",
+      "directive_title": "inference) Handle chunked message.content arrays from Mistral.",
+      "source_repo": "karakeep-app-karakeep-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-8H5T-inference-handle-chunked-message-content-arrays-from-mistral.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-26",
+      "domain_letter": "I"
     }
   ]
 }

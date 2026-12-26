@@ -4,24 +4,24 @@
 {
   "source_repository": "pingcap/tidb",
   "source_url": "https://github.com/pingcap/tidb",
-  "source_version": "e25fbf9a",
+  "source_version": "accfa465",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-25T00:50:58.555Z",
+  "timestamp": "2026-12-26T12:54:09.875Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-pingcap-tidb",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [pingcap/tidb](https://github.com/pingcap/tidb) (Revision: `e25fbf9a`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-25T00:50:58.555Z`  
+> **Provenance**: Harvested from [pingcap/tidb](https://github.com/pingcap/tidb) (Revision: `accfa465`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-26T12:54:09.875Z`  
 > **Learning ID**: `learn-github-pingcap-tidb`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain I (Content & Information Intelligence)
 - **Secondary Corroborating Domains**: G (Architecture Intelligence), J (Search & Distribution Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence)
-- **Confidence Rating**: 60%
+- **Confidence Rating**: 59%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from pingcap/tidb:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/pingcap-tidb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/pingcap/tidb](https://github.com/pingcap/tidb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-25T00:50:56.414Z  
+> **Harvest Timestamp**: 2026-12-26T12:54:07.430Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: TiDB is built for agentic workloads that grow unpredictably, with ACID guarantees and native support for transactions, analytics, and vector search. No data silos. No noisy neighbors. No infrastructure ceiling.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 40888 stars
+- **Stars / Engagement**: 40890 stars
 
 ---
 
@@ -1940,11 +1940,11 @@ func SearchPlacementRule(tableID int64, placementRules []pdtypes.Rule, role pdty
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #75370** (2026-12-24): **executor: disallow GCS sources for LOAD DATA and IMPORT INTO**
-  *Symptoms*: <!--  Thank you for contributing to TiDB!  PR Title Format: 1. pkg [, pkg2, pkg3]: what's changed 2. *: what's changed  -->  ### What problem does this PR solve? <!--  Please create an issue first to describe the problem.  There MUST be one line starting with "Issue Number:  " and linking the relevant issues via the "close" or "ref".  For more info, check https://pingcap.github.io/tidb-dev-guide/contribute-to-tidb/contribute-code.html#referring-to-an-issue.  -->  Issue Number: close #75353  Problem Summary: GCS URIs are accepted as IMPORT INTO and LOAD DATA sources and as IMPORT INTO cloud storage settings in 8.5.8.  ### What changed and how does it work?  Reject `gs://` and `gcs://` sources for IMPORT INTO and LOAD DATA, and reject GCS values for the IMPORT INTO `cloud_storage_uri` option and global `tidb_cloud_storage_uri`. Accept mixed-case schemes for detection. Retain GCS support in `intest` builds so existing GCS integration tests continue to run.  Handling a GCS value for `tidb_cloud_storage_uri` persisted before or during a rolling upgrade is out of scope for this PR. When an upgraded node reloads that value, `IMPORT INTO` without an explicit `cloud_storage_uri` may use local disk or a previously configured S3 bucket.  ### Check List  Tests <!-- At least one of them must be included. -->  - [x] Unit test - [x] Integration test - [x] Manual test (add detailed scripts or steps below)  make server, and started a v8.5.8 playground 
+- **Issue #75495** (2026-12-26): **IMPORT INTO: global sort can exhaust SQL memory headroom and trigger foreground error 8180**
+  *Symptoms*: ## Bug Report  ### What did you do?  Run two concurrent IMPORT INTO jobs with global sort while serving a foreground TPC-C workload (1,000 warehouses, 32 threads). Use separate destination tables and external sorting storage. Keep enough input to sustain the encoding phase. Names and workload details are anonymized.  * Four SQL servers, each limited to 8 CPUs and 64 GiB, with tidb_server_memory_limit set to 32 GiB. Four separate TiKV servers in the separate-process control. Three PD members. * Set THREAD to 16 on both jobs and check actual per-server slot use. Exercise PD leader termination during the 30-minute HA scenario. Inspect foreground SQL errors independently of the import result. * Compare with THREAD=4 and THREAD=2 per job on the integrated build. Observe concurrent subtasks, used slots, heap profiles and server memory protection logs. A per-job limit of 4 still allowed two jobs to use 8 slots together.  ### What did you expect to see?  Global sort should budget for the configured SQL memory limit and leave headroom for foreground statements, or throttle background work before unrelated statements have to be killed.  ### What did you see instead?  Both imports completed in all four runs, but at 8 used slots per server foreground statements hit executor:8180 during CompilePlan. The workload driver tolerated SQL errors, so completion alone missed the impact.  |Build|THREAD per job|Peak slots per server|Sampled Go heap peak (GiB)|Peak sampled lightning/membuf.stdAlloca
 
-- **Issue #75363** (2026-12-25): **[release-8.5] server: add connection type, TLS version and cipher suite to connection event logs**
-  *Symptoms*: This is an automated cherry-pick of #75326  /assign bb7133  <!--  Thank you for contributing to TiDB!  PR Title Format: 1. pkg [, pkg2, pkg3]: what's changed 2. *: what's changed  -->  ### What problem does this PR solve? <!--  Please create an issue first to describe the problem.  There MUST be one line starting with "Issue Number:  " and linking the relevant issues via the "close" or "ref".  For more info, check https://pingcap.github.io/tidb-dev-guide/contribute-to-tidb/contribute-code.html#referring-to-an-issue.  -->  Issue Number: close #75325  Problem Summary:  The `connection event` logs (`tidb_enable_connection_event_log`) do not show whether a connection uses TLS, which TLS version, or which cipher suite.  ### What changed and how does it work?  The `connection event` log (`login_success` and `logout`) gets three new fields:  - `connectionType`: `TCP`, `UnixSocket`, or `SSL/TLS`, the same values audit plugins get in `ConnectionInfo.ConnectionType`. - `tlsVersion`: for example `TLSv1.3`, the same names as the `Ssl_version` status variable. Empty for non-TLS connections. - `cipherSuite`: for example `TLS_AES_128_GCM_SHA256`, the same names as the `Ssl_cipher` status variable. Empty for non-TLS connections.  `connectInfo()` and the log now share one helper that decides the connection type, so both always agree. On release-8.5 the TLS state comes from the connection's own TLS handshake. This branch has no gateway-forwarded TLS state, so that case from #75326 does not app
+- **Issue #75472** (2026-12-26): **[release-8.5] test: stabilize flaky TestPlanCacheViewPrivilege**
+  *Symptoms*: This is an automated cherry-pick of #75254  /assign GMHDBJD  ### What problem does this PR solve?  Issue Number: close #75257  Problem Summary:  Stabilize `TestPlanCacheViewPrivilege`.  ### What changed and how does it work?  Update the related test coverage and implementation.  ### Check List  Tests <!-- At least one of them must be included. -->  - [x] Unit test - [ ] Integration test - [ ] Manual test (add detailed scripts or steps below) - [ ] No need to test   > - [ ] I checked and no code files have been changed.  Side effects  - [ ] Performance regression: Consumes more CPU - [ ] Performance regression: Consumes more Memory - [ ] Breaking backward compatibility  Documentation  - [ ] Affects user behaviors - [ ] Contains syntax changes - [ ] Contains variable changes - [ ] Changes MySQL compatibility  ### Release note  ```release-note None ```   <!-- This is an auto-generated comment: release notes by coderabbit.ai --> <!-- coderabbit-ai-generated:v1 -->  ## Summary by CodeRabbit  * **Bug Fixes**   * Plan cache views now limit users without the `PROCESS` privilege to entries associated with their account, matching both username and host. Users with `PROCESS` retain access to all results.   * Account matching uses authenticated username and host information when available, with session identity as a fallback. This keeps visibility consistent across standard and cluster-wide plan cache views.   * Requests without a login user contin
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1961,543 +1961,588 @@ func SearchPlacementRule(tableID int64, placementRules []pdtypes.Rule, role pdty
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `3bd81a56` (2026-12-24)
-**Commit Message**: executor: restore COMPARE MATERIALIZED VIEW snapshots in memory (#75279)
+### Incident Patch 1: `30d3c408` (2026-12-25)
+**Commit Message**: planner: keep TiKV paths for locking reads on clustered primary key prefixes (#75301)
 
-close pingcap/tidb#75252
+close pingcap/tidb#75298
 
-**File**: `pkg/executor/mview_compare.go` (modified, +20/-41)
+**File**: `pkg/planner/core/find_best_task.go` (modified, +1/-1)
 ```diff
-@@ -84,7 +84,7 @@ type compareMaterializedViewRecordSetExec struct {
- 	exec.BaseExecutor
+@@ -1794,7 +1794,7 @@ func matchPropForIndexMergeAlternatives(ds *logicalop.DataSource, path *util.Acc
+ 			// if matchIdxes greater than 1, we should sort this match alternative path by its CountAfterAccess.
+ 			alternatives := oneORBranch
+ 			slices.SortStableFunc(matchIdxes, func(a, b int) int {
+-				res := cmpAlternatives(ds.SCtx().GetSessionVars())(alternatives[a], alternatives[b])
++				res := cmpAlternatives(ds)(alternatives[a], alternatives[b])
+ 				if res != 0 {
+ 					return res
+ 				}
+```
+
+**File**: `pkg/planner/core/indexmerge_unfinished_path.go` (modified, +4/-5)
+```diff
+@@ -25,7 +25,6 @@ import (
+ 	"github.com/pingcap/tidb/pkg/planner/core/cost"
+ 	"github.com/pingcap/tidb/pkg/planner/core/operator/logicalop"
+ 	"github.com/pingcap/tidb/pkg/planner/util"
+-	"github.com/pingcap/tidb/pkg/sessionctx/variable"
+ 	"github.com/pingcap/tidb/pkg/util/logutil"
+ 	"go.uber.org/zap"
+ )
+@@ -486,27 +485,27 @@ func buildIntoAccessPath(
+ 	// comparing the row count just for estimation here.
+ 	pathsForEstimate := make([]*util.AccessPath, 0, len(allAlternativePaths))
+ 	for _, oneORBranch := range allAlternativePaths {
+-		pathsWithMinRowCount := slices.MinFunc(oneORBranch, cmpAlternatives(ds.SCtx().GetSessionVars()))
++		pathsWithMinRowCount := slices.MinFunc(oneORBranch, cmpAlternatives(ds))
+ 		pathsForEstimate = append(pathsForEstimate, pathsWithMinRowCount...)
+ 	}
+ 	possiblePath.CountAfterAccess = estimateCountAfterAccessForIndexMergeOR(ds, pathsForEstimate)
  
- 	recordSet sqlexec.RecordSet
--	release   func() error
-+	release   func()
- 	closeOnce sync.Once
- 	closeErr  error
- }
-@@ -333,7 +333,7 @@ func (e *CompareMaterializedViewExec) readCompareMaterializedViewLastSuccessRead
- 	if err != nil {
- 		return 0, err
- 	}
--	defer func() { _ = cleanup() }()
-+	defer cleanup()
- 
- 	refreshInfo, err := readRefreshInfoSnapshot(ctx, sctx.GetSQLExecutor(), mviewID)
- 	if err != nil {
-@@ -358,36 +358,35 @@ func (e *CompareMaterializedViewExec) openCompareMaterializedViewQueryExec(
- 	mviewInfo *model.MaterializedViewInfo,
- 	sql string,
- ) (exec.Executor, error) {
--	sctx, cleanup, err := e.openCompareMaterializedViewSnapshotSession(ctx, snapshotTS)
-+	sctx, cleanupSnapshot, err := e.openCompareMaterializedViewSnapshotSession(ctx, snapshotTS)
- 	if err != nil {
- 		return nil, err
- 	}
- 	sessVars := sctx.GetSessionVars()
- 	restoreDefinitionSession, err := ddl.InitMViewSession(sessVars, mviewInfo,
- 		sessVars.CurrentDB, sessVars.ResourceGroupName)
- 	if err != nil {
--		_ = cleanup()
-+		cleanupSnapshot()
- 		return nil, err
- 	}
--	snapshotCleanup := cleanup
--	cleanup = func() error {
-+	cleanup := func() {
- 		restoreDefinitionSession()
--		return snapshotCleanup()
-+		cleanupSnapshot()
- 	}
- 
- 	rs, err := sctx.GetSQLExecutor().ExecuteInternal(ctx, sql)
- 	if err != nil {
--		_ = cleanup()
-+		cleanup()
- 		return nil, err
- 	}
- 	if rs == nil {
--		_ = cleanup()
-+		cleanup()
- 		return nil, errors.New("compare materialized view: query returned nil record set")
- 	}
- 	schema, err := buildCompareMaterializedViewRecordSetSchema(rs)
- 	if err != nil {
- 		_ = rs.Close()
--		_ = cleanup()
-+		cleanup()
- 		return nil, err
- 	}
- 	return &compareMaterializedViewRecordSetExec{
-@@ -400,21 +399,21 @@ func (e *CompareMaterializedViewExec) openCompareMaterializedViewQueryExec(
- func (e *CompareMaterializedViewExec) openCompareMaterializedViewSnapshotSession(
- 	ctx context.Context,
- 	snapshotTS uint64,
--) (sessionctx.Context, func() error, error) {
-+) (sessionctx.Context, func(), error) {
- 	sctx, err := e.GetSysSession()
- 	if err != nil {
- 		return nil, nil, err
- 	}
--	restore, err := prepareCompareMaterializedViewSnapshotSession(sctx, snapshotTS)
--	if err != nil {
-+	restore := sctx.GetSessionVars().SaveSnapshotState()
-+	cleanup := func() {
-+		restore()
- 		e.ReleaseSysSession(ctx, sctx)
-+	}
-+	if err := setCompareMaterializedViewSnapshot(sctx, snapshotTS); err != nil {
-+		cleanup()
- 		return nil, nil, err
- 	}
--	return sctx, func() error {
--		restoreErr := restore()
--		e.ReleaseSysSession(ctx, sctx)
--		return restoreErr
--	}, nil
-+	return sctx, cleanup, nil
+ 	return possiblePath
  }
  
- func (e *CompareMaterializedViewExec) openCompareMaterializedViewOutputWriter(
-@@ -591,22 +590,6 @@ func buildCompareMaterializedViewOutputCreateTableSQL(
- 	return "CREATE TABLE " + qualifiedName + strings.TrimPrefix(tableDefSQL, tablePrefix), nil
- }
- 
--func prepareCompareMaterializedViewSnapshotSession(
--	sctx sessionctx.Context,
--	snapshotTS uint64,
--) (func() error, error) {
--	sessVars := sctx.GetSessionVars()
--	origSnapshotTS := sessVars.SnapshotTS
--
--	if err := setCompareMaterializedViewSnapshot(sctx, snapshotTS); err != nil {
--		return nil, err
--	}
--
--	return func() error {
--		return setCompareMaterializedViewSnapshot(sctx, origSnapshotTS)
--	}, nil
--}
--
- func setCompareMaterializedViewSnapshot(sctx sessionctx.Context, snapshotTS uint64) error {
- 	snapshot := ""
- 	if snapshotTS != 0 {
-@@ -899,13 +882,9 @@ func (e *compareMaterializedViewRecordSetExec) Close() error {
- 				e.closeErr = baseErr
+-func cmpAlternatives(sessionVars *variable.SessionVars) func(lhs, rhs []*util.AccessPath) int {
++func cmpAlternatives(ds *logicalop.DataSource) func(lhs, rhs []*util.AccessPath) int {
+ 	allPointOrEmptyRange := func(paths []*util.AccessPath) bool {
+ 		// Prefer the path with empty range or all point ranges.
+ 		for _, path := range paths {
+ 			// 1. It's not empty range.
+ 			if len(path.Ranges) > 0 &&
+ 				// 2-1. It's not point range on table path.
+ 				((path.IsTablePath() &&
+-					!path.OnlyPointRange(sessionVars.StmtCtx.TypeCtx())) ||
++					!path.OnlyPointRange(ds.SCtx().GetSessionVars().StmtCtx.TypeCtx(), ds.TableInfo)) ||
+ 					// 2-2. It's not point range on unique index.
+ 					(!path.IsTablePath() &&
+ 						len(path.Ranges) > 0 &&
+-						!(path.OnlyPointRange(sessionVars.StmtCtx.TypeCtx()) && path.Index.Unique))) {
++						!(path.OnlyPointRange(ds.SCtx().GetSessionVars().StmtCtx.TypeCtx(), ds.TableInfo) && path.Index.Unique))) {
+ 				return false
  			}
- 		}()
--		defer func() {
--			if e.release != nil {
--				if releaseErr := e.release(); e.closeErr == nil {
--					e.closeErr = releaseErr
--				}
--			}
--		}()
-+		if e.release != nil {
-+			defer e.release()
-+		}
- 		if e.recordSet != nil {
- 			e.closeErr = e.recordSet.Close()
  		}
 ```
 
-**File**: `pkg/executor/test/executor/executor_test.go` (modified, +22/-0)
+**File**: `pkg/planner/core/integration_test.go` (modified, +56/-0)
 ```diff
-@@ -1734,6 +1734,27 @@ func TestHistoryReadInTxn(t *testing.T) {
- 	tk.MustExec("update his_t0 set v=v+1")
- 	tk.MustExec("insert into his_t1 values(10, 100)")
- 
-+	ctx := kv.WithInternalSourceType(context.Background(), kv.InternalTxnOthers)
-+	exec := tk.Session().GetRestrictedSQLExecutor()
-+	const query = "select v from his_t0 where id=1"
-+	// A separate snapshot must leave the caller's one-shot stale read pending.
-+	tk.MustExec("set @@tx_read_ts = @a")
-+	rows, _, err := exec.ExecRestrictedSQL(ctx,
-+		[]sqlexec.OptionFuncAlias{sqlexec.ExecOptionWithSnapshot(ts2), sqlexec.ExecOptionUseCurSession}, query)
-+	require.NoError(t, err)
-+	require.Len(t, rows, 1)
-+	require.Equal(t, int64(11), rows[0].GetInt64(0))
-+	tk.MustQuery(query).Check(testkit.Rows("10"))
-+	tk.MustQuery(query).Check(testkit.Rows("12"))
-+
-+	// Without a snapshot override the restricted read itself consumes tx_read_ts.
-+	tk.MustExec("set @@tx_read_ts = @a")
-+	rows, _, err = exec.ExecRestrictedSQL(ctx, []sqlexec.OptionFuncAlias{sqlexec.ExecOptionUseCurSession}, query)
-+	require.NoError(t, err)
-+	require.Len(t, rows, 1)
-+	require.Equal(t, int64(10), rows[0].GetInt64(0))
-+	tk.MustQuery(query).Check(testkit.Rows("12"))
-+
- 	init := func(isolation string, setSnapshotBeforeTxn bool) {
- 		if isolation == "none" {
- 			tk.MustExec("set @@tidb_snapshot=@a")
-@@ -1801,6 +1822,7 @@ func TestHistoryReadInTxn(t *testing.T) {
- 				require.Equal(t, 1, len(rows))
- 				require.Equal(t, int64(1), rows[0].GetInt64(0))
- 				require.Equal(t, int64(11), rows[0].GetInt64(1))
-+				tk.MustQuery("select @@tidb_snapshot = @a").Check(testkit.Rows("1"))
- 				tk.MustQuery("select * from his_t0 where id=1").Check(testkit.Rows("1 10"))
- 				tk.MustQuery("show tables like 'his_%'").Check(testkit.Rows("his_t0"))
- 
-```
-
-**File**: `pkg/executor/test/materializedview/materialized_view_compare_test.go` (modified, +40/-5)
-```diff
-@@ -28,6 +28,7 @@ import (
- 	"github.com/pingcap/tidb/pkg/parser/auth"
- 	"github.com/pingcap/tidb/pkg/privilege"
- 	"github.com/pingcap/tidb/pkg/sessionctx"
-+	"github.com/pingcap/tidb/pkg/sessionctx/vardef"
+@@ -41,6 +41,7 @@ import (
+ 	"github.com/pingcap/tidb/pkg/table"
  	"github.com/pingcap/tidb/pkg/testkit"
  	"github.com/pingcap/tidb/pkg/testkit/testfailpoint"
++	"github.com/pingcap/tidb/pkg/types"
  	"github.com/stretchr/testify/require"
-@@ -77,6 +78,7 @@ func TestCompareMaterializedView(t *testing.T) {
- 	t.Run("PrivilegeSkeleton", testCompareMaterializedViewPrivilegeSkeleton)
- 	t.Run("PrivilegeCheckBeforeSnapshotResolution", testCompareMaterializedViewPrivilegeCheckBeforeSnapshotResolution)
- 	t.Run("SummaryAndOutput", testCompareMaterializedViewSummaryAndOutput)
-+	t.Run("SnapshotRestored", testCompareMaterializedViewSnapshotRestored)
- 	t.Run("StaleReadOnlyTransaction", testCompareMaterializedViewStaleReadOnlyTransaction)
- 	t.Run("UsesSnapshotMetadataAfterOutOfPlaceCutover", testCompareMaterializedViewUsesSnapshotMetadataAfterOutOfPlaceCutover)
- 	t.Run("OutputWriterBatchesByTxnSize", testCompareMaterializedViewOutputWriterBatchesByTxnSize)
-@@ -92,11 +94,13 @@ func nextCompareTimestamp(t *testing.T, tk *testkit.TestKit) string {
- 	t.Helper()
+ )
  
- 	mustSetMockGCSafePoint(t, tk, time.Date(2006, 1, 2, 15, 4, 5, 0, time.UTC))
--	// AS OF timestamps have no TSO logical component; move past the last commit millisecond.
--	time.Sleep(10 * time.Millisecond)
--	ts := fmt.Sprint(tk.MustQuery("select now(6)").Rows()[0][0])
--	time.Sleep(10 * time.Millisecond)
--	return ts
-+	// AS OF has no TSO logical component. Pick the next millisecond after the
-+	// store's current version, even when the local clock trails the store.
-+	version, err := tk.Session().GetStore().CurrentVersion(kv.GlobalTxnScope)
-+	require.NoError(t, err)
-+	ts := oracle.GetTimeFromTS(version.Ver).Add(time.Millisecond)
-+	require.Eventually(t, func() bool { return time.Now().After(ts) }, 5*time.Second, 10*time.Millisecond)
-+	return ts.In(tk.Session().GetSessionVars().Location()).Format("2006-01-02 15:04:05.000000")
- }
- 
- func testCompareMaterializedViewPrivilegeSkeleton(t *testing.T) {
-@@ -227,6 +231,37 @@ func testCompareMaterializedViewSummaryAndOutput(t *testing.T) {
- 		))
- }
- 
-+func testCompareMaterializedViewSnapshotRestored(t *testing.T) {
-+	store, dom := testkit.CreateMockStoreAndDomain(t)
-+	tk := newMViewTestKit(t, store)
-+	tk.MustExec("use test")
-+	tk.MustExec("create table t_compare_restore (a int not null)")
-+	tk.MustExec("insert into t_compare_restore values (1)")
-+	tk.MustExec("create materialized view log on t_compare_restore (a)")
-+	tk.MustExec("create materialized view mv_compare_restore (a, cnt) as select a, count(*) from t_compare_restore group by a")
-+	ts := nextCompareTimestamp(t, tk)
+@@ -1955,6 +1956,61 @@ func TestPointGetWithSelectLock(t *testing.T) {
+ 	for _, sql := range sqls {
+ 		tk.MustQuery(sql)
+ 	}
 +
-+	compareSQL := fmt.Sprintf("compare materialized view mv_compare_restore as of timestamp '%s'", ts)
-+	tk.MustQuery(compareSQL).Rows()
++	// A columnar index must not turn a common-handle prefix into a point lookup.
++	for _, indexType := range []string{"fulltext", "vector"} {
++		t.Run(indexType, func(t *testing.T) {
++			if indexType == "fulltext" && kerneltype.IsNextGen() {
++				setStarterDeployModeForFTSTest(t)
++			}
++			store, dom := testkit.CreateMockStoreAndDomain(t)
++			tk := testkit.NewTestKit(t, store)
++			tk.MustExec("use test")
++			tk.MustExec("set sql_mode = 'STRICT_TRANS_TABLES'")
++			tk.MustExec("set tidb_isolation_read_engines = 'tikv,tiflash,tidb'")
++			tk.MustExec("create table docs (tenant int, id int, body text, embedding vector(2), primary key (tenant, id) clustered)")
++			tk.MustExec("insert into docs values (1, 10, 'hello', '[1,2]'), (1, 20, 'world', '[2,3]'), (2, 30, 'hello', '[3,4]')")
++			tk.MustExec("create table refs (doc_id int)")
++			tk.MustExec("insert into refs values (10)")
 +
-+	// SET updates the cached snapshot before checking the GC safe point.
-+	mustSetMockGCSafePoint(t, tk, time.Now().Add(time.Hour))
-+	require.ErrorContains(t, tk.QueryToErr(compareSQL), "snapshot is older than GC safe point")
++			// Mock the columnar index and its replica so the same locking reads run on both kernels.
++			tbl, err := dom.InfoSchema().TableByName(context.Background(), ast.NewCIStr("test"), ast.NewCIStr("docs"))
++			require.NoError(t, err)
++			meta := tbl.Meta()
++			meta.TiFlashReplica = &model.TiFlashReplicaInfo{Count: 1, Available: true}
++			idx := &model.IndexInfo{ID: meta.MaxIndexID + 1, Name: ast.NewCIStr("columnar_idx"), State: model.StatePublic}
++			if indexType == "fulltext" {
++				idx.Columns = []*model.IndexColumn{{Name: ast.NewCIStr("body"), Offset: 2, Length: types.UnspecifiedLength}}
++				idx.FullTextInfo = &model.FullTextIndexInfo{ParserType: model.FullTextParserTypeStandardV1}
++			} else {
++				idx.Columns = []*model.IndexColumn{{Name: ast.NewCIStr("embedding"), Offset: 3, Length: types.UnspecifiedLength}}
++				idx.VectorInfo = &model.VectorIndexInfo{Kind: model.VectorIndexKindHNSW, Dimension: 2, DistanceMetric: model.DistanceMetricCosine}
++			}
++			meta.Indices = append(meta.Indices, idx)
 +
-+	// Hold each session until the end so we check distinct borrowers.
-+	pool := dom.SysSessionPool()
-+	for range 16 {
-+		resource, err := pool.Get()
-+		require.NoError(t, err)
-+		t.Cleanup(func() { pool.Put(resource) })
-+		vars := resource.(sessionctx.Context).GetSessionVars()
-+		snapshot, _ := vars.GetSystemVar(vardef.TiDBSnapshot)
-+		require.Empty(t, snapshot)
-+		require.Zero(t, vars.SnapshotTS)
-+		require.Nil(t, vars.SnapshotInfoschema)
++			tk.MustExec("begin")
++			tk.MustQuery("select id from docs where tenant = 1 for update").Sort().Check(testkit.Rows("10", "20"))
++			tk.MustQuery("select id from docs where tenant = 1 and id = 10 for update").Check(testkit.Rows("10"))
++			// ORDER BY bypasses the point-get fast path so the optimizer sees the columnar path first.
++			sql := "select id from docs use index (columnar_idx, primary) where tenant = 1 and id = 10 order by id for update"
++			tk.MustQuery(sql).Check(testkit.Rows("10"))
++			tk.MustQuery("explain format='brief' " + sql).CheckContain("Point_Get")
++			tk.MustQuery("select d.body from refs r left join docs d on d.tenant = 1 and d.id = r.doc_id for update").Check(testkit.Rows("hello"))
++			tk.MustExec("rollback")
++
++			if indexType == "fulltext" && kerneltype.IsNextGen() {
++				// A real text predicate still needs TiFlash, even with a complete primary key.
++				tk.MustExec("set sql_mode = ''")
++				tk.MustExec("begin")
++				for _, cond := range []string{"tenant = 1", "tenant = 1 and id = 10"} {
++					plan := tk.MustQuery("explain format='brief' select id from docs where " + cond + " and fts_match_word('hello', body) for update")
++					plan.CheckContain("mpp[tiflash]")
++					plan.CheckContain("ftsIndex:")
++				}
++				tk.MustExec("rollback")
++			}
++		})
 +	}
-+}
-+
- func testCompareMaterializedViewStaleReadOnlyTransaction(t *testing.T) {
- 	store, _ := testkit.CreateMockStoreAndDomain(t)
- 	tk := newMViewTestKit(t, store)
+ }
+ 
+ func TestPlanCacheForIndexRangeFallback(t *testing.T) {
 ```
 
-**File**: `pkg/session/session.go` (modified, +7/-10)
+**File**: `pkg/planner/core/operator/logicalop/logical_datasource.go` (modified, +1/-1)
 ```diff
-@@ -2305,14 +2305,15 @@ func ExecRestrictedStmt4Test(ctx context.Context, s sessionapi.Session,
- 
- // only set and clean session with execOption
- func (s *session) useCurrentSession(execOption sqlexec.ExecOption) (*session, func(), error) {
--	var err error
--	orgSnapshotInfoSchema, orgSnapshotTS := s.sessionVars.SnapshotInfoschema, s.sessionVars.SnapshotTS
-+	restoreSnapshot := func() {}
- 	if execOption.SnapshotTS != 0 {
--		if err = s.sessionVars.SetSystemVar(vardef.TiDBSnapshot, strconv.FormatUint(execOption.SnapshotTS, 10)); err != nil {
--			return nil, nil, err
-+		restoreSnapshot = s.sessionVars.SaveSnapshotState()
-+		err := s.sessionVars.SetSystemVar(vardef.TiDBSnapshot, strconv.FormatUint(execOption.SnapshotTS, 10))
-+		if err == nil {
-+			s.sessionVars.SnapshotInfoschema, err = getSnapshotInfoSchema(s, execOption.SnapshotTS)
+@@ -1069,7 +1069,7 @@ func (ds *DataSource) NotNullIndexSchema(path *util.AccessPath) *expression.Sche
+ 		return nil
+ 	}
+ 	// Keep the existing unique point/batch-point access path for complete key lookups.
+-	if path.Index.Unique && path.OnlyPointRange(ds.SCtx().GetSessionVars().StmtCtx.TypeCtx()) {
++	if path.Index.Unique && path.OnlyPointRange(ds.SCtx().GetSessionVars().StmtCtx.TypeCtx(), ds.TableInfo) {
+ 		return nil
+ 	}
+ 	col := notNullIndexColumn(predicate)
+```
+
+**File**: `pkg/planner/core/stats.go` (modified, +6/-2)
+```diff
+@@ -821,12 +821,16 @@ func derivePathStatsAndTryHeuristics(ds *logicalop.DataSource) error {
  		}
--		s.sessionVars.SnapshotInfoschema, err = getSnapshotInfoSchema(s, execOption.SnapshotTS)
- 		if err != nil {
-+			restoreSnapshot()
- 			return nil, nil, err
+ 		// step: 3
+ 		// Try some heuristic rules to select access path.
+-		// tiFlash path also have table-range-scan (range point like here) to be heuristic treated.
++		// Explicit locking reads defer engine filtering until physical planning.
++		// A TiFlash path must not prune the TiKV point lookup before then.
++		if path.StoreType == kv.TiFlash && ds.IsForUpdateRead && ds.SCtx().GetSessionVars().TxnCtx.IsExplicit {
++			continue
++		}
+ 		if len(path.Ranges) == 0 {
+ 			selected = path
+ 			break
+ 		}
+-		if path.OnlyPointRange(ds.SCtx().GetSessionVars().StmtCtx.TypeCtx()) {
++		if path.OnlyPointRange(ds.SCtx().GetSessionVars().StmtCtx.TypeCtx(), ds.TableInfo) {
+ 			if path.IsTablePath() || path.Index.Unique {
+ 				if path.IsSingleScan {
+ 					selected = path
+```
+
+**File**: `pkg/planner/util/path.go` (modified, +10/-4)
+```diff
+@@ -477,8 +477,9 @@ func isColEqExpr(expr expression.Expression, col *expression.Column, checkFn fun
+ 	return false
+ }
+ 
+-// OnlyPointRange checks whether each range is a point(no interval range exists).
+-func (path *AccessPath) OnlyPointRange(tc types.Context) bool {
++// OnlyPointRange checks whether every range is a point on the complete key.
++// Only common-handle paths require tblInfo.
++func (path *AccessPath) OnlyPointRange(tc types.Context, tblInfo *model.TableInfo) bool {
+ 	if path.IsIntHandlePath {
+ 		for _, ran := range path.Ranges {
+ 			if !ran.IsPointNullable(tc) {
+@@ -487,9 +488,14 @@ func (path *AccessPath) OnlyPointRange(tc types.Context) bool {
+ 		}
+ 		return true
+ 	}
++	index := path.Index
++	if path.IsCommonHandlePath {
++		// path.Index may be the primary index or a columnar index (e.g., FTS or vector).
++		// In either case, the ranges are built from the primary index.
++		index = tblInfo.GetPrimaryKey()
++	}
+ 	for _, ran := range path.Ranges {
+-		// Not point or the not full matched.
+-		if !ran.IsPointNonNullable(tc) || len(ran.HighVal) != len(path.Index.Columns) {
++		if !ran.IsPointNonNullable(tc) || len(ran.HighVal) != len(index.Columns) {
+ 			return false
  		}
  	}
-@@ -2339,11 +2340,7 @@ func (s *session) useCurrentSession(execOption sqlexec.ExecOption) (*session, fu
- 	return s, func() {
- 		s.sessionVars.AnalyzeVersion = prevStatsVer
- 		s.sessionVars.EnableAnalyzeSnapshot = prevAnalyzeSnapshot
--		if err := s.sessionVars.SetSystemVar(vardef.TiDBSnapshot, ""); err != nil {
--			logutil.BgLogger().Error("set tidbSnapshot error", zap.Error(err))
--		}
--		s.sessionVars.SnapshotInfoschema = orgSnapshotInfoSchema
--		s.sessionVars.SnapshotTS = orgSnapshotTS
-+		restoreSnapshot()
- 		s.sessionVars.PartitionPruneMode.Store(prePruneMode)
- 		s.sessionVars.StmtCtx.OriginalSQL = prevSQL
- 		s.sessionVars.StmtCtx.StmtType = prevStmtType
 ```
 
-**File**: `pkg/sessionctx/variable/session.go` (modified, +18/-0)
+**File**: `pkg/planner/util/path_test.go` (modified, +25/-6)
 ```diff
-@@ -3136,6 +3136,24 @@ func (s *SessionVars) GetSessionStatesSystemVar(name string) (string, bool, erro
- 	return "", false, nil
- }
+@@ -105,19 +105,38 @@ func TestOnlyPointRange(t *testing.T) {
+ 	tc := sctx.GetSessionVars().StmtCtx.TypeCtx()
+ 	intHandlePath := &util.AccessPath{IsIntHandlePath: true}
+ 	intHandlePath.Ranges = []*ranger.Range{&nullPointRange, &onePointRange}
+-	require.True(t, intHandlePath.OnlyPointRange(tc))
++	require.True(t, intHandlePath.OnlyPointRange(tc, nil))
+ 	intHandlePath.Ranges = []*ranger.Range{&onePointRange, &one2TwoRange}
+-	require.False(t, intHandlePath.OnlyPointRange(tc))
++	require.False(t, intHandlePath.OnlyPointRange(tc, nil))
  
-+// SaveSnapshotState returns a function that restores tidb_snapshot and any
-+// pending tx_read_ts after a temporary snapshot override.
-+func (s *SessionVars) SaveSnapshotState() func() {
-+	snapshot, ok := s.systems[vardef.TiDBSnapshot]
-+	ts, is := s.SnapshotTS, s.SnapshotInfoschema
-+	// Setting a non-empty tidb_snapshot replaces TxnReadTS, leaving the original used flag intact.
-+	txnReadTS := s.TxnReadTS
-+	return func() {
-+		if ok {
-+			s.systems[vardef.TiDBSnapshot] = snapshot
-+		} else {
-+			delete(s.systems, vardef.TiDBSnapshot)
-+		}
-+		s.SnapshotTS, s.SnapshotInfoschema = ts, is
-+		s.TxnReadTS = txnReadTS
+ 	indexPath := &util.AccessPath{Index: &model.IndexInfo{Columns: make([]*model.IndexColumn, 1)}}
+ 	indexPath.Ranges = []*ranger.Range{&onePointRange}
+-	require.True(t, indexPath.OnlyPointRange(tc))
++	require.True(t, indexPath.OnlyPointRange(tc, nil))
+ 	indexPath.Ranges = []*ranger.Range{&nullPointRange, &onePointRange}
+-	require.False(t, indexPath.OnlyPointRange(tc))
++	require.False(t, indexPath.OnlyPointRange(tc, nil))
+ 	indexPath.Ranges = []*ranger.Range{&onePointRange, &one2TwoRange}
+-	require.False(t, indexPath.OnlyPointRange(tc))
++	require.False(t, indexPath.OnlyPointRange(tc, nil))
+ 
+ 	indexPath.Index.Columns = make([]*model.IndexColumn, 2)
+ 	indexPath.Ranges = []*ranger.Range{&onePointRange}
+-	require.False(t, indexPath.OnlyPointRange(tc))
++	require.False(t, indexPath.OnlyPointRange(tc, nil))
++
++	// The attached columnar index has one column, but the table range is
++	// encoded by a two-column clustered primary key.
++	primary := &model.IndexInfo{Primary: true, Unique: true, Columns: make([]*model.IndexColumn, 2)}
++	tblInfo := &model.TableInfo{IsCommonHandle: true, Indices: []*model.IndexInfo{primary}}
++	path := &util.AccessPath{
++		IsCommonHandlePath: true,
++		Index:              &model.IndexInfo{Columns: make([]*model.IndexColumn, 1), FullTextInfo: &model.FullTextIndexInfo{}},
++		Ranges:             []*ranger.Range{&onePointRange},
 +	}
-+}
-+
- // getSnapshotTSState preserves the effective timestamp, which can differ from
- // the cached string after changing time_zone or setting tx_read_ts.
- func getSnapshotTSState(s *SessionVars) (string, bool, error) {
-```
-
-**File**: `pkg/sessionctx/variable/varsutil_test.go` (modified, +6/-0)
-```diff
-@@ -774,12 +774,18 @@ func TestSessionStatesSystemVar(t *testing.T) {
- 	t.Run("snapshot readback", func(t *testing.T) {
- 		vars := NewSessionVars(nil)
- 		require.NoError(t, vars.SetSystemVar(vardef.TimeZone, "+08:00"))
-+		restore := vars.SaveSnapshotState()
- 		const snapshot = "2020-01-02 03:04:05.123456"
- 		require.NoError(t, vars.SetSystemVar(vardef.TiDBSnapshot, snapshot))
- 		value, keep, err := vars.GetSessionStatesSystemVar(vardef.TiDBSnapshot)
- 		require.NoError(t, err)
- 		require.True(t, keep)
- 		require.Equal(t, snapshot, value)
-+
-+		restore()
-+		_, ok := vars.GetSystemVar(vardef.TiDBSnapshot)
-+		require.False(t, ok)
-+		require.Zero(t, vars.SnapshotTS)
- 	})
- 	t.Run("ambiguous read timestamp", func(t *testing.T) {
- 		vars := NewSessionVars(nil)
++	require.False(t, path.OnlyPointRange(tc, tblInfo))
++	point := &ranger.Range{
++		LowVal: types.MakeDatums(1, 10), HighVal: types.MakeDatums(1, 10),
++		Collators: collate.GetBinaryCollatorSlice(2),
++	}
++	path.Ranges = []*ranger.Range{point}
++	require.True(t, path.OnlyPointRange(tc, tblInfo))
++	path.Ranges = append(path.Ranges, &onePointRange)
++	require.False(t, path.OnlyPointRange(tc, tblInfo))
+ }
 ```
 
 ---
 
-### Incident Patch 2: `fba6dd2a` (2026-12-24)
-**Commit Message**: server: add connection type, TLS version and cipher suite to connection event logs (#75326)
+### Incident Patch 2: `b0a5f435` (2026-12-25)
+**Commit Message**: ddl, table, executor: fix duplicate checks during ADD UNIQUE INDEX (#74429)
 
-close pingcap/tidb#75325
+close pingcap/tidb#74427
 
-**File**: `pkg/server/BUILD.bazel` (modified, +2/-0)
+**File**: `pkg/ddl/BUILD.bazel` (modified, +1/-0)
 ```diff
-@@ -231,6 +231,7 @@ go_test(
-         "//pkg/util/dbterror/exeerrors",
-         "//pkg/util/execdetails",
-         "//pkg/util/intest",
-+        "//pkg/util/logutil",
-         "//pkg/util/metricsutil",
-         "//pkg/util/plancodec",
-         "//pkg/util/replayer",
-@@ -265,5 +266,6 @@ go_test(
-         "@org_uber_go_goleak//:goleak",
-         "@org_uber_go_zap//:zap",
-         "@org_uber_go_zap//zapcore",
-+        "@org_uber_go_zap//zaptest/observer",
-     ],
- )
+@@ -311,6 +311,7 @@ go_test(
+         "index_cop_test.go",
+         "index_full_text_ddl_test.go",
+         "index_full_text_test.go",
++        "index_merge_tmp_test.go",
+         "index_modify_test.go",
+         "index_nokit_test.go",
+         "integration_test.go",
 ```
 
-**File**: `pkg/server/conn_test.go` (modified, +80/-0)
+**File**: `pkg/ddl/backfilling_operators.go` (modified, +7/-8)
 ```diff
-@@ -70,6 +70,7 @@ import (
- 	"github.com/pingcap/tidb/pkg/util/breakpoint"
- 	"github.com/pingcap/tidb/pkg/util/chunk"
- 	"github.com/pingcap/tidb/pkg/util/dbterror/exeerrors"
-+	"github.com/pingcap/tidb/pkg/util/logutil"
- 	"github.com/pingcap/tidb/pkg/util/metricsutil"
- 	"github.com/pingcap/tidb/pkg/util/plancodec"
- 	"github.com/pingcap/tidb/pkg/util/sqlkiller"
-@@ -82,6 +83,8 @@ import (
- 	"github.com/tikv/client-go/v2/testutils"
- 	"github.com/tikv/client-go/v2/tikvrpc"
- 	tikvutil "github.com/tikv/client-go/v2/util"
-+	"go.uber.org/zap"
-+	"go.uber.org/zap/zaptest/observer"
- )
+@@ -1300,9 +1300,13 @@ func (w *mergeTempIndexWorker) handleOneRange(
+ 			}
  
- func TestMatchIdentityWithVariantsStarter(t *testing.T) {
-@@ -1034,6 +1037,83 @@ func testDispatch(t *testing.T, inputs []dispatchInput, capability uint32) {
- 	}
- }
- 
-+func TestConnectionEventLogFields(t *testing.T) {
-+	store := testkit.CreateMockStore(t)
-+	se, err := session.CreateSession4Test(store)
-+	require.NoError(t, err)
-+	// Enable the log after bootstrap, which loads the global variable's default value.
-+	originalEnableConnectionEventLog := vardef.EnableConnectionEventLog.Swap(true)
-+	t.Cleanup(func() {
-+		vardef.EnableConnectionEventLog.Store(originalEnableConnectionEventLog)
-+	})
-+	se.GetSessionVars().User = &auth.UserIdentity{Username: "root", Hostname: "localhost"}
-+	tc := &TiDBContext{
-+		Session: se,
-+		stmts:   make(map[int]*TiDBStatement),
-+	}
-+	conn, peerConn := net.Pipe()
-+	t.Cleanup(func() {
-+		require.NoError(t, conn.Close())
-+		require.NoError(t, peerConn.Close())
-+	})
+ 			for i, idxRecord := range w.buffers.tmpIdxRecords {
+-				// The index is already exists, we skip it, no needs to backfill it.
+-				// The following update, delete, insert on these rows, TiDB can handle it correctly.
+-				// If all batch are skipped, update first index key to make txn commit to release lock.
++				// Retire processed temp history even when the normal index needs no update.
++				// A surviving delete marker could hide a later normal entry for the same handle.
++				err = txn.GetMemBuffer().Delete(w.buffers.tmpIdxKeys[i])
++				if err != nil {
++					return err
++				}
 +
-+	for _, tt := range []struct {
-+		name         string
-+		isUnixSocket bool
-+		tlsState     *tls.ConnectionState
-+		connType     string
-+		tlsVersion   string
-+		cipherSuite  string
-+	}{
-+		{name: "tcp", connType: variable.ConnTypeSocket},
-+		{name: "unix socket", isUnixSocket: true, connType: variable.ConnTypeUnixSocket},
-+		{
-+			// In Starter mode the gateway forwards its TLS state over a Unix socket.
-+			name:         "unix socket with forwarded tls",
-+			isUnixSocket: true,
-+			tlsState:     &tls.ConnectionState{Version: tls.VersionTLS13, CipherSuite: tls.TLS_AES_256_GCM_SHA384},
-+			connType:     variable.ConnTypeUnixSocket,
-+			tlsVersion:   "TLSv1.3",
-+			cipherSuite:  "TLS_AES_256_GCM_SHA384",
-+		},
-+		{
-+			name:        "tls 1.3",
-+			tlsState:    &tls.ConnectionState{Version: tls.VersionTLS13, CipherSuite: tls.TLS_AES_128_GCM_SHA256},
-+			connType:    variable.ConnTypeTLS,
-+			tlsVersion:  "TLSv1.3",
-+			cipherSuite: "TLS_AES_128_GCM_SHA256",
-+		},
-+		{
-+			name:        "tls 1.2",
-+			tlsState:    &tls.ConnectionState{Version: tls.VersionTLS12, CipherSuite: tls.TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384},
-+			connType:    variable.ConnTypeTLS,
-+			tlsVersion:  "TLSv1.2",
-+			cipherSuite: "ECDHE-RSA-AES256-GCM-SHA384",
-+		},
-+	} {
-+		t.Run(tt.name, func(t *testing.T) {
-+			cc := &clientConn{
-+				connectionID: 1,
-+				bufReadConn:  serverutil.NewBufferedReadConn(conn),
-+				isUnixSocket: tt.isUnixSocket,
-+				tlsConnState: tt.tlsState,
+ 				if idxRecord.skip {
+ 					continue
+ 				}
+@@ -1317,11 +1321,6 @@ func (w *mergeTempIndexWorker) handleOneRange(
+ 					return err
+ 				}
+ 
+-				err = txn.GetMemBuffer().Delete(w.buffers.tmpIdxKeys[i])
+-				if err != nil {
+-					return err
+-				}
+-
+ 				failpoint.InjectCall("mockDMLExecutionMergingInTxn")
+ 
+ 				result.addCount++
+```
+
+**File**: `pkg/ddl/db_test.go` (modified, +10/-1)
+```diff
+@@ -184,7 +184,15 @@ func TestAddExpressionIndexRollback(t *testing.T) {
+ 	ctx := mock.NewContext()
+ 	ctx.Store = store
+ 	times := 0
++	rollbackDeleteOnlySynced := false
+ 	testfailpoint.EnableCall(t, "github.com/pingcap/tidb/pkg/ddl/afterWaitSchemaSynced", func(job *model.Job) {
++		if job.IsRollingback() {
++			if job.SchemaState == model.StateDeleteOnly && !rollbackDeleteOnlySynced && checkErr == nil {
++				rollbackDeleteOnlySynced = true
++				_, checkErr = tk1.Exec("insert into t1 values (8, 8, 8)")
 +			}
-+			cc.SetCtx(tc)
-+			core, recorded := observer.New(zap.InfoLevel)
-+			cc.logConnectionEvent(logutil.WithLogger(context.Background(), zap.New(core)), "login_success")
-+
-+			entries := recorded.FilterMessage("connection event").All()
-+			require.Len(t, entries, 1)
-+			fields := entries[0].ContextMap()
-+			require.Equal(t, "login_success", fields["event"])
-+			require.Equal(t, "root@localhost", fields["user"])
-+			require.Equal(t, tt.connType, fields["connectionType"])
-+			require.Equal(t, tt.tlsVersion, fields["tlsVersion"])
-+			require.Equal(t, tt.cipherSuite, fields["cipherSuite"])
-+		})
-+	}
-+}
-+
- func TestGetSessionVarsWaitTimeout(t *testing.T) {
- 	store := testkit.CreateMockStore(t)
++			return
++		}
+ 		if checkErr != nil {
+ 			return
+ 		}
+@@ -220,7 +228,8 @@ func TestAddExpressionIndexRollback(t *testing.T) {
  
+ 	tk.MustGetErrMsg("alter table t1 add index expr_idx ((pow(c1, c2)));", "[types:1690]DOUBLE value is out of range in 'pow(160, 160)'")
+ 	require.NoError(t, checkErr)
+-	tk.MustQuery("select * from t1 order by c1;").Check(testkit.Rows("2 2 2", "4 4 4", "5 80 80", "10 3 3", "20 20 20", "160 160 160"))
++	require.True(t, rollbackDeleteOnlySynced)
++	tk.MustQuery("select * from t1 order by c1;").Check(testkit.Rows("2 2 2", "4 4 4", "5 80 80", "6 3 3", "8 8 8", "20 20 20", "160 160 160"))
+ 
+ 	// Check whether the reorg information is cleaned up.
+ 	err := sessiontxn.NewTxn(context.Background(), ctx)
 ```
 
-**File**: `pkg/server/server.go` (modified, +27/-6)
+**File**: `pkg/ddl/index_merge_tmp.go` (modified, +7/-8)
 ```diff
-@@ -982,19 +982,40 @@ func (cc *clientConn) logConnectionEvent(ctx context.Context, event string) {
- 	if !vardef.EnableConnectionEventLog.Load() {
- 		return
- 	}
-+	connType, _ := cc.connTypeAndTLSState()
-+	var tlsVersion, cipherSuite string
-+	// Read the TLS state even for a Unix socket connection: in Starter mode the
-+	// gateway forwards its TLS state over the socket, and Ssl_version and
-+	// Ssl_cipher report it as well.
-+	if tlsState := cc.getTLSState(); tlsState != nil {
-+		tlsVersion = tlsutil.VersionName(tlsState.Version)
-+		cipherSuite = tlsutil.CipherSuiteName(tlsState.CipherSuite)
-+	}
- 	logutil.Logger(ctx).Info("connection event",
- 		zap.String("event", event),
- 		zap.Stringer("user", cc.getCtx().GetSessionVars().User),
--		zap.String("remoteAddr", cc.bufReadConn.RemoteAddr().String()))
-+		zap.String("remoteAddr", cc.bufReadConn.RemoteAddr().String()),
-+		zap.String("connectionType", connType),
-+		zap.String("tlsVersion", tlsVersion),
-+		zap.String("cipherSuite", cipherSuite))
-+}
-+
-+// connTypeAndTLSState returns the connection type, and the TLS state when the
-+// connection uses TLS (nil otherwise).
-+func (cc *clientConn) connTypeAndTLSState() (string, *tls.ConnectionState) {
-+	if cc.isUnixSocket {
-+		return variable.ConnTypeUnixSocket, nil
-+	}
-+	if tlsState := cc.getTLSState(); tlsState != nil {
-+		return variable.ConnTypeTLS, tlsState
-+	}
-+	return variable.ConnTypeSocket, nil
- }
+@@ -211,9 +211,13 @@ func (w *mergeIndexWorker) BackfillData(ctx context.Context, taskRange reorgBack
+ 			}
  
- func (cc *clientConn) connectInfo() *variable.ConnectionInfo {
--	connType := variable.ConnTypeSocket
-+	connType, tlsState := cc.connTypeAndTLSState()
- 	sslVersion := ""
--	if cc.isUnixSocket {
--		connType = variable.ConnTypeUnixSocket
--	} else if tlsState := cc.getTLSState(); tlsState != nil {
--		connType = variable.ConnTypeTLS
-+	if tlsState != nil {
- 		sslVersionNum := tlsState.Version
- 		switch sslVersionNum {
- 		case tls.VersionTLS12:
+ 			for i, idxRecord := range w.buffers.tmpIdxRecords {
+-				// The index is already exists, we skip it, no needs to backfill it.
+-				// The following update, delete, insert on these rows, TiDB can handle it correctly.
+-				// If all batch are skipped, update first index key to make txn commit to release lock.
++				// Retire processed temp history even when the normal index needs no update.
++				// A surviving delete marker could hide a later normal entry for the same handle.
++				err = txn.GetMemBuffer().Delete(w.buffers.tmpIdxKeys[i])
++				if err != nil {
++					return err
++				}
++
+ 				if idxRecord.skip {
+ 					continue
+ 				}
+@@ -228,11 +232,6 @@ func (w *mergeIndexWorker) BackfillData(ctx context.Context, taskRange reorgBack
+ 					return err
+ 				}
+ 
+-				err = txn.GetMemBuffer().Delete(w.buffers.tmpIdxKeys[i])
+-				if err != nil {
+-					return err
+-				}
+-
+ 				failpoint.InjectCall("mockDMLExecutionMergingInTxn")
+ 
+ 				taskCtx.addedCount++
+```
+
+**File**: `pkg/ddl/index_merge_tmp_test.go` (added, +190/-0)
+```diff
+@@ -0,0 +1,190 @@
++// Copyright 2026 PingCAP, Inc.
++//
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++//     http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++
++package ddl
++
++import (
++	"context"
++	"sync/atomic"
++	"testing"
++	"time"
++
++	"github.com/pingcap/tidb/pkg/kv"
++	"github.com/pingcap/tidb/pkg/meta/model"
++	"github.com/pingcap/tidb/pkg/parser/ast"
++	"github.com/pingcap/tidb/pkg/parser/mysql"
++	"github.com/pingcap/tidb/pkg/resourcemanager/pool/workerpool"
++	"github.com/pingcap/tidb/pkg/store/mockstore"
++	"github.com/pingcap/tidb/pkg/table"
++	"github.com/pingcap/tidb/pkg/table/tables"
++	"github.com/pingcap/tidb/pkg/tablecodec"
++	"github.com/pingcap/tidb/pkg/types"
++	"github.com/pingcap/tidb/pkg/util/codec"
++	"github.com/stretchr/testify/require"
++)
++
++func TestMergeTempIndexWorkerRetiresSkippedHistory(t *testing.T) {
++	tempInsert := func(h int64) *tablecodec.TempIndexValueElem {
++		return &tablecodec.TempIndexValueElem{
++			Distinct: true,
++			Value:    tablecodec.EncodeHandleInUniqueIndexValue(kv.IntHandle(h), false),
++			KeyVer:   tablecodec.TempIndexKeyTypeBackfill,
++		}
++	}
++	tempDelete := func(h int64) *tablecodec.TempIndexValueElem {
++		return &tablecodec.TempIndexValueElem{
++			Distinct: true,
++			Delete:   true,
++			Handle:   kv.IntHandle(h),
++			KeyVer:   tablecodec.TempIndexKeyTypeBackfill,
++		}
++	}
++	testCases := []struct {
++		name         string
++		normalHandle int64
++		history      tablecodec.TempIndexValue
++		wantAdded    int
++	}{
++		{
++			name:         "skipped_delete",
++			normalHandle: 2,
++			history:      tablecodec.TempIndexValue{tempDelete(1)},
++		},
++		{
++			name:         "skipped_insert",
++			normalHandle: 2,
++			history:      tablecodec.TempIndexValue{tempInsert(2)},
++		},
++		{
++			name:         "skipped_multi_handle_history",
++			normalHandle: 2,
++			history:      tablecodec.TempIndexValue{tempInsert(1), tempDelete(1), tempInsert(2)},
++		},
++		{
++			name:         "replayed_multi_handle_history",
++			normalHandle: 1,
++			history:      tablecodec.TempIndexValue{tempInsert(1), tempDelete(1), tempInsert(2)},
++			wantAdded:    2,
++		},
++	}
++
++	for _, workerName := range []string{"local", "dxf"} {
++		for _, tc := range testCases {
++			t.Run(workerName+"/"+tc.name, func(t *testing.T) {
++				ctx := context.Background()
++				store, err := mockstore.NewMockStore()
++				require.NoError(t, err)
++				t.Cleanup(func() { require.NoError(t, store.Close()) })
++
++				col := &model.ColumnInfo{
++					ID: 1, Name: ast.NewCIStr("v"), State: model.StatePublic,
++					FieldType: *types.NewFieldType(mysql.TypeLonglong),
++				}
++				idx := &model.IndexInfo{
++					ID: 1, Name: ast.NewCIStr("idx"), Unique: true,
++					State:         model.StateWriteReorganization,
++					BackfillState: model.BackfillStateMerging,
++					Columns:       []*model.IndexColumn{{Name: col.Name, Offset: 0}},
++				}
++				tbl := tables.MockTableFromMeta(&model.TableInfo{
++					ID: 1, Name: ast.NewCIStr("t"), State: model.StatePublic,
++					Columns: []*model.ColumnInfo{col}, Indices: []*model.IndexInfo{idx},
++				})
++				require.NotNil(t, tbl)
++				physicalTable, ok := tbl.(table.PhysicalTable)
++				require.True(t, ok)
++
++				encodedValue, err := codec.EncodeKey(time.UTC, nil, types.NewIntDatum(10))
++				require.NoError(t, err)
++				normalKey := tablecodec.EncodeIndexSeekKey(tbl.Meta().ID, idx.ID, encodedValue)
++				tempKey := normalKey.Clone()
++				tablecodec.IndexKey2TempIndexKey(tempKey)
++				endKey := tablecodec.EncodeIndexSeekKey(tbl.Meta().ID, tablecodec.TempIndexPrefix|idx.ID, nil).PrefixNext()
++				var tempValue []byte
++				for _, elem := range tc.history {
++					tempValue = elem.Encode(tempValue)
++				}
++				// Handle 2 owns the live row. A delete for handle 1 must preserve its
++				// normal index entry, but must still retire the temporary history.
++				rowKey := tablecodec.EncodeRowKeyWithHandle(tbl.Meta().ID, kv.IntHandle(2))
++				rowValue, err := tablecodec.EncodeOldRow(time.UTC, types.MakeDatums(10), []int64{col.ID}, nil, nil)
++				require.NoError(t, err)
++				err = kv.RunInNewTxn(ctx, store, false, func(_ context.Context, txn kv.Transaction) error {
++					require.NoError(t, txn.Set(rowKey, rowValue))
++					require.NoError(t, txn.Set(normalKey, tablecodec.EncodeHandleInUniqueIndexValue(kv.IntHandle(tc.normalHandle), false)))
++					require.NoError(t, txn.Set(tempKey, tempValue))
++					return nil
++				})
++				require.NoError(t, err)
++				// Mockstore converts old row encodings on commit; compare the persisted bytes.
++				storedRow, err := store.GetSnapshot(kv.MaxVersion
+```
+
+**File**: `pkg/ddl/rollingback.go` (modified, +5/-4)
+```diff
+@@ -60,6 +60,11 @@ func convertAddIdxJob2RollbackJob(
+ 		job.State = model.JobStateRollingback
+ 		return 0, err
+ 	}
++	// The ingest error path can request conversion twice in one step. Preserve
++	// the first rollback transition and its schema version.
++	if job.IsRollingback() && jobCtx.stepOutcome != nil {
++		return jobCtx.stepOutcome.schemaVer, errors.Trace(err)
++	}
+ 
+ 	dropArgs := &model.ModifyIndexArgs{
+ 		PartitionIDs: getPartitionIDs(tblInfo),
+@@ -75,10 +80,6 @@ func convertAddIdxJob2RollbackJob(
+ 				col.DelFlag(mysql.PreventNullInsertFlag)
+ 			}
+ 		}
+-		// If add index job rollbacks in write reorganization state, its need to delete all keys which has been added.
+-		// Its work is the same as drop index job do.
+-		// The write reorganization state in add index job that likes write only state in drop index job.
+-		// So the next state is delete only state.
+ 		indexInfo.State = model.StateDeleteOnly
+ 		dropArgs.IndexArgs = append(dropArgs.IndexArgs, &model.IndexArg{
+ 			IndexName: indexInfo.Name,
+```
+
+**File**: `pkg/ddl/step_savepoint_test.go` (modified, +19/-0)
+```diff
+@@ -656,6 +656,25 @@ func TestResolveStepOutcomeContracts(t *testing.T) {
+ 		require.NoError(t, outcome.err)
+ 	})
+ 
++	t.Run("second add-index rollback conversion preserves the first transition", func(t *testing.T) {
++		job := &model.Job{
++			Type:        model.ActionAddIndex,
++			State:       model.JobStateRollingback,
++			SchemaState: model.StateDeleteOnly,
++		}
++		before := job.Clone()
++		jobCtx := &jobContext{}
++		keepRollbackTransition(jobCtx, 27)
++		firstOutcome := jobCtx.stepOutcome
++		triggerErr := errors.New("ingest failure")
++
++		ver, err := convertAddIdxJob2RollbackJob(jobCtx, job, nil, nil, triggerErr)
++		require.ErrorIs(t, err, triggerErr)
++		require.Equal(t, int64(27), ver)
++		require.Same(t, firstOutcome, jobCtx.stepOutcome)
++		require.Equal(t, before, job)
++	})
++
+ 	t.Run("explicit stepOutcome upgrades cancelled discard to finalize", func(t *testing.T) {
+ 		job := &model.Job{Type: model.ActionMultiSchemaChange, State: model.JobStateCancelled}
+ 		outcome := resolveStepOutcome(job, runStepResult{
+```
+
+**File**: `pkg/ddl/tests/indexmerge/BUILD.bazel` (modified, +1/-1)
+```diff
+@@ -9,7 +9,7 @@ go_test(
+     ],
+     flaky = True,
+     race = "on",
+-    shard_count = 25,
++    shard_count = 28,
+     deps = [
+         "//pkg/config",
+         "//pkg/config/kerneltype",
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #75370** (2026-12-24): executor: disallow GCS sources for LOAD DATA and IMPORT INTO (@D3Hunter)
-- **PR #75363** (2026-12-25): [release-8.5] server: add connection type, TLS version and cipher suite to connection event logs (@ti-chi-bot[bot])
-- **PR #75362** (closed): [release-8.5] store/copr, distsql: never return a partial result on tidb_max_keys_read stop (@ti-chi-bot[bot])
-- **PR #75358** (2026-12-24): OWNERS: Auto Sync OWNERS files from community membership (@ti-chi-bot)
-- **PR #75330** (2026-12-24): executor: hide the instance of analyze jobs under SEM (@0xPoe)
-- **PR #75326** (2026-12-24): server: add connection type, TLS version and cipher suite to connection event logs (@bb7133)
+- **PR #75472** (closed): [release-8.5] test: stabilize flaky TestPlanCacheViewPrivilege (@ti-chi-bot[bot])
+- **PR #75468** (2026-12-25): planner, util: check EXPLAIN EXPLORE REPLAYER privileges before loading archives (@qw4990)
+- **PR #75443** (closed): *: [DO NOT MERGE] benchmark A/B disabling PD ruTimeline (#11304) (@YuhaoZhang00)
+- **PR #75442** (closed): planner: check global privileges before PLAN REPLAYER DUMP (@AilinKid)
+- **PR #75439** (2026-12-25): [release-nextgen-202609] server, autoid: coordinate initialization with shutdown (@ti-chi-bot[bot])
+- **PR #75438** (closed): planner, executor: enforce plan replayer load privileges and restrict server archives (@AilinKid)
 
 ---
 
@@ -2517,90 +2562,31 @@ close pingcap/tidb#75325
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. executor: restore COMPARE MATERIALIZED VIEW snapshots in memory
+## X. planner: keep TiKV paths for locking reads on clustered primary key prefixes
 
 **RULE**:
-When implementing operations in `pkg/executor/mview_compare.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pingcap/tidb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/planner/core/find_best_task.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pingcap/tidb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `3bd81a56`: executor: restore COMPARE MATERIALIZED VIEW snapshots in memory. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `30d3c408`: planner: keep TiKV paths for locking reads on clustered primary key prefixes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/executor/mview_compare.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/planner/core/find_best_task.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	release   func()
-	defer cleanup()
-	sctx, cleanupSnapshot, err := e.openCompareMaterializedViewSnapshotSession(ctx, snapshotTS)
-		cleanupSnapshot()
-	cleanup := func() {
-		cleanupSnapshot()
-		cleanup()
-		cleanup()
-		cleanup()
-) (sessionctx.Context, func(), error) {
-	restore := sctx.GetSessionVars().SaveSnapshotState()
-	cleanup := func() {
-		restore()
-	}
-	if err := setCompareMaterializedViewSnapshot(sctx, snapshotTS); err != nil {
-		cleanup()
-	return sctx, cleanup, nil
-		if e.release != nil {
-			defer e.release()
-		}
+				res := cmpAlternatives(ds)(alternatives[a], alternatives[b])
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	release   func() error
-	defer func() { _ = cleanup() }()
-	sctx, cleanup, err := e.openCompareMaterializedViewSnapshotSession(ctx, snapshotTS)
-		_ = cleanup()
-	snapshotCleanup := cleanup
-	cleanup = func() error {
-		return snapshotCleanup()
-		_ = cleanup()
-		_ = cleanup()
-		_ = cleanup()
-) (sessionctx.Context, func() error, error) {
-	restore, err := prepareCompareMaterializedViewSnapshotSession(sctx, snapshotTS)
-	if err != nil {
-	return sctx, func() error {
-		restoreErr := restore()
-		e.ReleaseSysSession(ctx, sctx)
-		return restoreErr
-	}, nil
-func prepareCompareMaterializedViewSnapshotSession(
-	sctx sessionctx.Context,
-	snapshotTS uint64,
-) (func() error, error) {
-	sessVars := sctx.GetSessionVars()
-	origSnapshotTS := sessVars.SnapshotTS
-
-	if err := setCompareMaterializedViewSnapshot(sctx, snapshotTS); err != nil {
-		return nil, err
-	}
-
-	return func() error {
-		return setCompareMaterializedViewSnapshot(sctx, origSnapshotTS)
-	}, nil
-}
-
-		defer func() {
-			if e.release != nil {
-				if releaseErr := e.release(); e.closeErr == nil {
-					e.closeErr = releaseErr
-				}
-			}
-		}()
+				res := cmpAlternatives(ds.SCtx().GetSessionVars())(alternatives[a], alternatives[b])
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `3bd81a56` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `30d3c408` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

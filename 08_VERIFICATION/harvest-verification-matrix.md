@@ -21990,3 +21990,10 @@
 | `CYCLE-20261226-LI5T` | `2026-12-26T12:08:32.561Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16048` | Yes (`b9008496...`) |
 | `CYCLE-20261226-D8FD` | `2026-12-26T12:30:06.313Z` | `meta-llama/Llama-3.1-8B-Instruct` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16049, Rule 16050, Rule 16051` | Yes (`51c1b9f9...`) |
 | `CYCLE-2026-12-26-PROJ-EVOLVE` | `2026-12-26T12:30:43.937Z` | `hf-meta-llama-llama-3.1-8b-instruct` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-F-1DE03D6C` [Domain F] | Yes (`d90dd5d2...`) |
+| `CYCLE-20261226-7XC8` | `2026-12-26T12:53:58.280Z` | `XingChen-AGI/TeleOCR` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-xingchen-agi-teleocr-learnings.md` | Yes (`4e7f29df...`) |
+| `CYCLE-20261226-7Z5Y` | `2026-12-26T12:54:00.646Z` | `sharkdp/bat` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8545` | Yes (`9cbc7ea4...`) |
+| `CYCLE-20261226-83JH` | `2026-12-26T12:54:06.317Z` | `karakeep-app/karakeep` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16052` | Yes (`d64a09ae...`) |
+| `CYCLE-20261226-85YQ` | `2026-12-26T12:54:09.458Z` | `pingcap/tidb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16053` | Yes (`0fe2cfaf...`) |
+| `CYCLE-20261226-887E` | `2026-12-26T12:54:12.362Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16054` | Yes (`983f2fc0...`) |
+| `CYCLE-20261226-88ZD` | `2026-12-26T12:54:13.369Z` | `tursodatabase/turso` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16009` | Yes (`8bed8646...`) |
+| `CYCLE-20261226-8B5C` | `2026-12-26T12:54:16.176Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16055` | Yes (`5574a172...`) |

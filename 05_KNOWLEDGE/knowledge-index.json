@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-26T12:30:52.553Z",
+  "last_updated": "2026-12-26T12:54:24.673Z",
   "total_verified_learnings": 9422,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 41308,
+  "total_items": 41319,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112142,10 +112142,10 @@
       "relative_path": "08_VERIFICATION/dathere-qsv-verification-protocol-empirical-defect-shield-for-dathere-qsv.md",
       "title": "Verification Protocol: Empirical Defect Shield for dathere/qsv",
       "repository": "dathere/qsv",
-      "source_version": "b921759f",
-      "content_hash": "6766b87a182ca70a0914956582374b2ce32ffbf17bcc49b999f6b4b81cb79d53",
+      "source_version": "524b9386",
+      "content_hash": "7ab78ff0d3f880c117c3a60f1e07197de648e9235809386a460d0b2dea106b80",
       "domain_letter": "K",
-      "persisted_at": "2026-12-26T02:29:24.362Z"
+      "persisted_at": "2026-12-26T12:54:17.272Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i",
@@ -113015,25 +113015,25 @@
       "item_id": "domain_intelligence-technical-construction-intelligence-tursodatabase-turso-core-invariants",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-limbo-technical-construction-intelligence-tursodatabase-turso-core.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-turso-technical-construction-intelligence-tursodatabase-turso-core.md",
       "title": "Technical Construction Intelligence: tursodatabase/turso Core Invariants",
       "repository": "tursodatabase/turso",
       "source_version": "c1021adc",
-      "content_hash": "cc67571335fb734b97c5377d30edb29be06fdb33cbb055a028ba11c697a6af9b",
+      "content_hash": "57748bd86f122be0995c46b4b5b8b5f6ac0c8d64152868221125793556858353",
       "domain_letter": "H",
-      "persisted_at": "2026-12-26T06:59:45.619Z"
+      "persisted_at": "2026-12-26T12:54:14.171Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tursodatabase-turso": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tursodatabase-turso",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/tursodatabase-limbo-verification-protocol-empirical-defect-shield-for-tursodatab.md",
+      "relative_path": "08_VERIFICATION/tursodatabase-turso-verification-protocol-empirical-defect-shield-for-tursodatab.md",
       "title": "Verification Protocol: Empirical Defect Shield for tursodatabase/turso",
       "repository": "tursodatabase/turso",
       "source_version": "c1021adc",
-      "content_hash": "44edc812a61a03215c785bbae32f305cdbc4ec496c43f771fe301a0e444d4758",
+      "content_hash": "3c80bebe2e77f8ba88860e6924e4fe275d8876c67c3c7a8e1ffb516fb1c815c7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-26T06:59:45.982Z"
+      "persisted_at": "2026-12-26T12:54:14.515Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-altworld-hemmingway-1-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-altworld-hemmingway-1-learnings-core-invarian",
@@ -114662,10 +114662,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-technical-construction-intelligence-freenet-freenet-core-co.md",
       "title": "Technical Construction Intelligence: freenet/freenet-core Core Invariants",
       "repository": "freenet/freenet-core",
-      "source_version": "46f022e2",
-      "content_hash": "563a1f02d997eb8ad19e60593d30da7224151d3e0afce9db78245a14154f8b63",
+      "source_version": "20b0f978",
+      "content_hash": "be4b318b93c6d0633281263865d0adf10c40b214d808fb0de82d6b57451c70fa",
       "domain_letter": "H",
-      "persisted_at": "2026-12-25T20:49:28.144Z"
+      "persisted_at": "2026-12-26T12:54:13.188Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core",
@@ -114674,10 +114674,10 @@
       "relative_path": "08_VERIFICATION/freenet-freenet-core-verification-protocol-empirical-defect-shield-for-freenet-f.md",
       "title": "Verification Protocol: Empirical Defect Shield for freenet/freenet-core",
       "repository": "freenet/freenet-core",
-      "source_version": "46f022e2",
-      "content_hash": "e02b1d016a036a60155b189daef0cae8c643f10d9c13be4133b13fbac8a06b27",
+      "source_version": "20b0f978",
+      "content_hash": "ad3441bc231f9223144a98f16b2f19485fbca4cf1e70dcf8c4738f5b95164e0f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T20:49:28.586Z"
+      "persisted_at": "2026-12-26T12:54:13.841Z"
     },
     "candidate_directive-update-remove-stored-files-no-document-points-at-sdk-1541-6674": {
       "item_id": "candidate_directive-update-remove-stored-files-no-document-points-at-sdk-1541-6674",
@@ -216433,8 +216433,8 @@
       "slug": "karakeep-app-karakeep",
       "platform": "github",
       "source_url": "https://github.com/karakeep-app/karakeep",
-      "source_version": "27bf814d",
-      "content_hash": "f04d323e5534bbffbacdcfd5c6957b3c2efc26f6a90bc102ba31fc24b9e2168e",
+      "source_version": "2cc28986",
+      "content_hash": "d64a09aef1e858bd944051a499a9e03608dba5f1b6ff45a732480cb50091b382",
       "dossier_path": "07_PROJECT_LEARNING/karakeep-app-karakeep-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/karakeep-app-karakeep-learnings.md",
       "promoted_rules": [
@@ -216492,6 +216492,11 @@
           "number": 14437,
           "title": "move to Node.js 26",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16052,
+          "title": "Handle chunked message.content arrays from Mistral.",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -216499,7 +216504,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T15:36:14.583Z",
+      "verified_at": "2026-12-26T12:54:05.829Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -216553,10 +216558,10 @@
       "relative_path": "08_VERIFICATION/karakeep-app-karakeep-verification-protocol-empirical-defect-shield-for-karakeep.md",
       "title": "Verification Protocol: Empirical Defect Shield for karakeep-app/karakeep",
       "repository": "karakeep-app/karakeep",
-      "source_version": "8be59b31",
-      "content_hash": "65c8fb9b86209c1c5b4694e0351a14bff4ad271f52548bdb964d6851e352b641",
+      "source_version": "2cc28986",
+      "content_hash": "4a0db2f861a74e2747d92f9d7b0ff5d578f30ec18961bb8936cf17ca08db4bfe",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T14:26:29.517Z"
+      "persisted_at": "2026-12-26T12:54:07.457Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-davidau-qwen3-8-27b-turbo-fable-cold-fusion-7": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-davidau-qwen3-8-27b-turbo-fable-cold-fusion-7",
@@ -216602,9 +216607,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for karakeep-app-karakeep-learnings",
       "repository": "karakeep-app-karakeep-learnings",
       "source_version": "HEAD",
-      "content_hash": "810edb758c81084e9755ba8453e3493b990cd22254829b30e3fbf979e148ba08",
+      "content_hash": "735c752cb99621222fa4dad483e2c59a86caf09c6e27b11527ab970522e7e2ed",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T14:26:45.654Z"
+      "persisted_at": "2026-12-26T12:54:24.673Z"
     },
     "learn-huggingface-cloudflare-clef": {
       "learning_id": "learn-huggingface-cloudflare-clef",
@@ -224733,8 +224738,8 @@
       "slug": "dathere-qsv",
       "platform": "github",
       "source_url": "https://github.com/dathere/qsv",
-      "source_version": "b921759f",
-      "content_hash": "a6979822a34b9b147be2b1dfc7a7b55d6725ea695a2a5cbedaa8194e60c38864",
+      "source_version": "524b9386",
+      "content_hash": "5574a172b8340e620d2e67cd9b78e922fa1c6e66773105e1ba176f6077b62c6f",
       "dossier_path": "07_PROJECT_LEARNING/dathere-qsv-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/dathere-qsv-learnings.md",
       "promoted_rules": [
@@ -225377,6 +225382,11 @@
           "number": 15994,
           "title": "bump arrow; proc-macro2",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16055,
+          "title": "bump proc-macro2",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -225384,7 +225394,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-26T02:29:22.115Z",
+      "verified_at": "2026-12-26T12:54:15.711Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -225590,13 +225600,13 @@
       "item_id": "candidate_directive-empirical-invariant-guard-in-changelog-md",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-TZXX-empirical-invariant-guard-in-changelog-md.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-8F35-empirical-invariant-guard-in-changelog-md.md",
       "title": "Empirical Invariant Guard in CHANGELOG.md",
-      "repository": "fabio-rovai-open-ontologies-learnings",
+      "repository": "sharkdp-bat-learnings",
       "source_version": "HEAD",
-      "content_hash": "3c34add6eae67b6a9140970975e6cce0b1353f3947c425b60a6cec181487e1e3",
+      "content_hash": "b36433fa18015c431c8085745ebe8cae5623004c63701f4259be69dc9a4d2d9a",
       "domain_letter": "D",
-      "persisted_at": "2026-12-26T04:19:15.382Z"
+      "persisted_at": "2026-12-26T12:54:21.282Z"
     },
     "domain_intelligence-architecture-intelligence-yvgude-lean-ctx-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-yvgude-lean-ctx-core-invariants",
@@ -225775,8 +225785,8 @@
       "slug": "freenet-freenet-core",
       "platform": "github",
       "source_url": "https://github.com/freenet/freenet-core",
-      "source_version": "46f022e2",
-      "content_hash": "62162a78da29c090b3f924e4c591400ae431b389e0eda723c1f8ce6a188ac8b1",
+      "source_version": "20b0f978",
+      "content_hash": "983f2fc00733bef00383de20da0a7eb70e178d5db44dd64bca42cd89df9428c2",
       "dossier_path": "07_PROJECT_LEARNING/freenet-freenet-core-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/freenet-freenet-core-learnings.md",
       "promoted_rules": [
@@ -226409,6 +226419,11 @@
           "number": 15961,
           "title": "sync main to 1.0.0 after release",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16054,
+          "title": "keep contracts until relayed subscribers register",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -226416,7 +226431,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-25T20:49:26.658Z",
+      "verified_at": "2026-12-26T12:54:11.860Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -226899,8 +226914,8 @@
       "slug": "pingcap-tidb",
       "platform": "github",
       "source_url": "https://github.com/pingcap/tidb",
-      "source_version": "e25fbf9a",
-      "content_hash": "3a48ea26221637682d7f74c3050dcb2b49ec49b5525464ef557bbd69b30a48bc",
+      "source_version": "accfa465",
+      "content_hash": "0fe2cfaf047d7c3cd0a5d99bffafef43f57aa6dc03020590b6952d4f2222cfff",
       "dossier_path": "07_PROJECT_LEARNING/pingcap-tidb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/pingcap-tidb-learnings.md",
       "promoted_rules": [
@@ -227083,6 +227098,11 @@
           "number": 15834,
           "title": "restore COMPARE MATERIALIZED VIEW snapshots in memory",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16053,
+          "title": "keep TiKV paths for locking reads on clustered primary key prefixes",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -227090,7 +227110,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-25T00:50:57.673Z",
+      "verified_at": "2026-12-26T12:54:08.978Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -227132,10 +227152,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-pingcap-tidb-content-information-intelligence-pingcap-tidb-core-invariants.md",
       "title": "Content & Information Intelligence: pingcap/tidb Core Invariants",
       "repository": "pingcap/tidb",
-      "source_version": "e25fbf9a",
-      "content_hash": "4090fbf5c2c79f430f5b0f697117341374f938362a81690e891d5b8fbf0207a0",
+      "source_version": "accfa465",
+      "content_hash": "4152bb6d32c4e06ae20532c3c414a4dfcafafd1dc48428d211904e834f5c8ce4",
       "domain_letter": "I",
-      "persisted_at": "2026-12-25T00:50:58.980Z"
+      "persisted_at": "2026-12-26T12:54:10.249Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-pingcap-tidb": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-pingcap-tidb",
@@ -227144,10 +227164,10 @@
       "relative_path": "08_VERIFICATION/pingcap-tidb-verification-protocol-empirical-defect-shield-for-pingcap-tidb.md",
       "title": "Verification Protocol: Empirical Defect Shield for pingcap/tidb",
       "repository": "pingcap/tidb",
-      "source_version": "e25fbf9a",
-      "content_hash": "323c6950b6f9c82e59af4b3d6c51a65a959eba370893b70c0b19535e32651ad7",
+      "source_version": "accfa465",
+      "content_hash": "2a09e6a39219b2dac8ed51d5877675313034468ff6b7f757f8d2f24a7d511825",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T00:50:59.364Z"
+      "persisted_at": "2026-12-26T12:54:10.591Z"
     },
     "rule-8415": {
       "learning_id": "rule-8415",
@@ -227182,10 +227202,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-architecture-intelligence-dathere-qsv-core-invariants.md",
       "title": "Architecture Intelligence: dathere/qsv Core Invariants",
       "repository": "dathere/qsv",
-      "source_version": "b921759f",
-      "content_hash": "33b439ea3725997664081cf871b3f5a7b06e95b13272217a861643f2de8914e2",
+      "source_version": "524b9386",
+      "content_hash": "398fac8b2a106e171c4891c82558a06b10bf7db7d71903ff437256e6da79677a",
       "domain_letter": "G",
-      "persisted_at": "2026-12-26T02:29:23.757Z"
+      "persisted_at": "2026-12-26T12:54:16.948Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-h3-learnings-core-invariant": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-h3-learnings-core-invariant",
@@ -255930,14 +255950,14 @@
       "category": "ENGINEERING_PATTERN",
       "rule_number": 8545,
       "title": "Empirical Invariant Guard in CHANGELOG.md",
-      "source_url": "https://github.com/fabio-rovai/open-ontologies",
-      "source_version": "3f4d4f88",
+      "source_url": "https://github.com/sharkdp/bat",
+      "source_version": "902b7eb3",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-26T04:19:00.388Z"
+      "verified_at": "2026-12-26T12:54:00.209Z"
     },
     "domain_intelligence-search-distribution-intelligence-sharkdp-fd-core-invariants": {
       "item_id": "domain_intelligence-search-distribution-intelligence-sharkdp-fd-core-invariants",
@@ -284279,8 +284299,8 @@
       "slug": "sharkdp-bat",
       "platform": "github",
       "source_url": "https://github.com/sharkdp/bat",
-      "source_version": "fe0ba833",
-      "content_hash": "3fd90b7181bb39988fe280666d924d9a8cf1300d1c71b063848ed5f2e13234b4",
+      "source_version": "902b7eb3",
+      "content_hash": "9cbc7ea4fbd12073eefadd8d0160cc984eed450673ce88db811c8e4f4964687a",
       "dossier_path": "07_PROJECT_LEARNING/sharkdp-bat-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/sharkdp-bat-learnings.md",
       "promoted_rules": [
@@ -284345,7 +284365,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-25T18:16:10.820Z",
+      "verified_at": "2026-12-26T12:54:00.209Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -284399,10 +284419,10 @@
       "relative_path": "08_VERIFICATION/sharkdp-bat-verification-protocol-empirical-defect-shield-for-sharkdp-bat.md",
       "title": "Verification Protocol: Empirical Defect Shield for sharkdp/bat",
       "repository": "sharkdp/bat",
-      "source_version": "fe0ba833",
-      "content_hash": "46b9d9412707dcf08ee9a4978dcf9744f38f9796b832d6b0009de2ef580dedff",
+      "source_version": "902b7eb3",
+      "content_hash": "278713306711791acc2ecb0afe10d92bd470096387ea0e9eaca439076a65d2d3",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T18:16:12.857Z"
+      "persisted_at": "2026-12-26T12:54:01.842Z"
     },
     "candidate_directive-release-0-17-0": {
       "item_id": "candidate_directive-release-0-17-0",
@@ -284584,9 +284604,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for sharkdp-bat-learnings",
       "repository": "sharkdp-bat-learnings",
       "source_version": "HEAD",
-      "content_hash": "8d99bdd9c7f7ee77bfcfa9896f4a374e8a3a2b619f82f66f6e36bf8b5b5ce7b2",
+      "content_hash": "55cdb19654d0f686696c00ab0a2173110c29c3e56f067dea84e60d0fa2cb5606",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T18:16:23.024Z"
+      "persisted_at": "2026-12-26T12:54:21.973Z"
     },
     "domain_intelligence-human-need-intelligence-defguard-defguard-learnings-core-invariants": {
       "item_id": "domain_intelligence-human-need-intelligence-defguard-defguard-learnings-core-invariants",
@@ -307680,7 +307700,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/XingChen-AGI/TeleOCR",
       "source_version": "hf-xingchen-agi-teleocr",
-      "content_hash": "66d3227e8daae07b82551706029003f57a920a3894e345159930579bee6a4079",
+      "content_hash": "4e7f29df51bc7604d525b3fced1da0eee0ec8cdcc2ab033c3fb4f57c935e88ab",
       "dossier_path": "07_PROJECT_LEARNING/hf-xingchen-agi-teleocr-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-xingchen-agi-teleocr-learnings.md",
       "promoted_rules": [
@@ -307705,7 +307725,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-23T19:15:35.248Z",
+      "verified_at": "2026-12-26T12:53:57.850Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -307722,9 +307742,9 @@
       "title": "Research & Knowledge Intelligence: XingChen-AGI/TeleOCR Core Invariants",
       "repository": "XingChen-AGI/TeleOCR",
       "source_version": "hf-xingchen-agi-teleocr",
-      "content_hash": "14b289044a41d6e5d64f5792ce294d0918656afcbd5888f7631be8229a6a3aaf",
+      "content_hash": "a0e2d9bb062d5661dc88bee34b0b54f5db50b89f76c3bb564ad1c3a7a8a0911f",
       "domain_letter": "D",
-      "persisted_at": "2026-12-23T19:15:36.054Z"
+      "persisted_at": "2026-12-26T12:53:58.704Z"
     },
     "rule-9085": {
       "learning_id": "rule-9085",
@@ -307812,9 +307832,9 @@
       "title": "Research & Knowledge Intelligence: hf-xingchen-agi-teleocr-learnings Core Invariants",
       "repository": "hf-xingchen-agi-teleocr-learnings",
       "source_version": "HEAD",
-      "content_hash": "237dc42501941e24c3e11d5ddd6fc7f2dccb5f34e4d0a56c3357f4055c836b6a",
+      "content_hash": "d005ce7e57679f065fad3312df49f4af44aead3c0f3f9e7d0419dc5f0401d31f",
       "domain_letter": "D",
-      "persisted_at": "2026-12-23T19:15:50.177Z"
+      "persisted_at": "2026-12-26T12:54:22.758Z"
     },
     "candidate_directive-cli-clean-up-full-uninstall-and-verify-installer-release-identity": {
       "item_id": "candidate_directive-cli-clean-up-full-uninstall-and-verify-installer-release-identity",
@@ -357043,10 +357063,10 @@
       "relative_path": "12_DECISIONS/ADR-freenet-freenet-core-adr-subsystem-boundary-modular-decoupling-in-freenet-freene.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in freenet/freenet-core",
       "repository": "freenet/freenet-core",
-      "source_version": "996e7d63",
-      "content_hash": "5ef3528cefcd0fab3e50efc5625dac33045680a4a8eaf3e094fea7bef38df7a1",
+      "source_version": "20b0f978",
+      "content_hash": "bfdad7a6bcd8f221a89550a7167187eada8e33f194544f4c9021c95c1b6e57bd",
       "domain_letter": "H",
-      "persisted_at": "2026-12-23T09:33:41.286Z"
+      "persisted_at": "2026-12-26T12:54:13.549Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-inclusionai-ling-3-2-air-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-inclusionai-ling-3-2-air-learnings-core-invar",
@@ -519200,10 +519220,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-sharkdp-bat-technical-construction-intelligence-sharkdp-bat-core-invariants.md",
       "title": "Technical Construction Intelligence: sharkdp/bat Core Invariants",
       "repository": "sharkdp/bat",
-      "source_version": "b6818f5a",
-      "content_hash": "c9e1fe27d2169a3d802e5097b9f4218a9272ca013e728dc46686e64576422771",
+      "source_version": "902b7eb3",
+      "content_hash": "95cf1e2e6e94cab98e629d594244a0237acb4df17782ab2f440eeb0d24313fce",
       "domain_letter": "H",
-      "persisted_at": "2026-12-16T08:16:35.886Z"
+      "persisted_at": "2026-12-26T12:54:01.431Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-sharkdp-bat": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-sharkdp-bat",
@@ -519225,9 +519245,9 @@
       "title": "Technical Construction Intelligence: sharkdp-bat-learnings Core Invariants",
       "repository": "sharkdp-bat-learnings",
       "source_version": "HEAD",
-      "content_hash": "b9363b1369c3e65ef66d66298220bb5dc2bb9f36e854ab095d0010683f1820d1",
+      "content_hash": "b2a7669e5b39d1d110ffdbee6c83938c0b799d5efb992435c434c7455c569d55",
       "domain_letter": "H",
-      "persisted_at": "2026-12-16T08:16:41.017Z"
+      "persisted_at": "2026-12-26T12:54:21.665Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-sharkdp-bat-learnings": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-sharkdp-bat-learnings",
@@ -581963,6 +581983,146 @@
       "content_hash": "1cf12aee7b461514aa22b4a05b2f920cad418bfea0f4d118141c4ba15687a860",
       "domain_letter": "H",
       "persisted_at": "2026-12-26T12:30:46.186Z"
+    },
+    "rule-16052": {
+      "learning_id": "rule-16052",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16052,
+      "title": "Handle chunked message.content arrays from Mistral.",
+      "source_url": "https://github.com/karakeep-app/karakeep",
+      "source_version": "2cc28986",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-26T12:54:05.829Z"
+    },
+    "candidate_directive-handle-chunked-message-content-arrays-from-mistral": {
+      "item_id": "candidate_directive-handle-chunked-message-content-arrays-from-mistral",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-83V9-handle-chunked-message-content-arrays-from-mistral.md",
+      "title": "Handle chunked message.content arrays from Mistral.",
+      "repository": "karakeep-app/karakeep",
+      "source_version": "2cc28986",
+      "content_hash": "b064c7fcc8e645061ac6b6867b2b2bf2c62a09a4450c309ae01c98459c159011",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-26T12:54:06.742Z"
+    },
+    "domain_intelligence-content-information-intelligence-karakeep-app-karakeep-core-invariants": {
+      "item_id": "domain_intelligence-content-information-intelligence-karakeep-app-karakeep-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-karakeep-app-karakeep-content-information-intelligence-karakeep-app-karakeep-cor.md",
+      "title": "Content & Information Intelligence: karakeep-app/karakeep Core Invariants",
+      "repository": "karakeep-app/karakeep",
+      "source_version": "2cc28986",
+      "content_hash": "28546d7a34f53538295b63c42618148b51b8a596eade1bfc086cf963652eb740",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-26T12:54:07.115Z"
+    },
+    "rule-16053": {
+      "learning_id": "rule-16053",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16053,
+      "title": "keep TiKV paths for locking reads on clustered primary key prefixes",
+      "source_url": "https://github.com/pingcap/tidb",
+      "source_version": "accfa465",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-26T12:54:08.978Z"
+    },
+    "candidate_directive-keep-tikv-paths-for-locking-reads-on-clustered-primary-key-prefixes": {
+      "item_id": "candidate_directive-keep-tikv-paths-for-locking-reads-on-clustered-primary-key-prefixes",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-86AB-keep-tikv-paths-for-locking-reads-on-clustered-primary-key-prefixes.md",
+      "title": "keep TiKV paths for locking reads on clustered primary key prefixes",
+      "repository": "pingcap/tidb",
+      "source_version": "accfa465",
+      "content_hash": "aa5e2b21b45508cb8a7400421968de035dbafd0e41b9304a547c80df29ec680c",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-26T12:54:09.876Z"
+    },
+    "rule-16054": {
+      "learning_id": "rule-16054",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16054,
+      "title": "keep contracts until relayed subscribers register",
+      "source_url": "https://github.com/freenet/freenet-core",
+      "source_version": "20b0f978",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-26T12:54:11.860Z"
+    },
+    "candidate_directive-keep-contracts-until-relayed-subscribers-register": {
+      "item_id": "candidate_directive-keep-contracts-until-relayed-subscribers-register",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-88JC-keep-contracts-until-relayed-subscribers-register.md",
+      "title": "keep contracts until relayed subscribers register",
+      "repository": "freenet/freenet-core",
+      "source_version": "20b0f978",
+      "content_hash": "fbf3e9ab530a5d2c2c501a21b6dfc22e1e155afbd0dbd1b74479ecf4bf088ca3",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-26T12:54:12.794Z"
+    },
+    "rule-16055": {
+      "learning_id": "rule-16055",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16055,
+      "title": "bump proc-macro2",
+      "source_url": "https://github.com/dathere/qsv",
+      "source_version": "524b9386",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-26T12:54:15.711Z"
+    },
+    "candidate_directive-bump-proc-macro2": {
+      "item_id": "candidate_directive-bump-proc-macro2",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-8BGI-bump-proc-macro2.md",
+      "title": "bump proc-macro2",
+      "repository": "dathere/qsv",
+      "source_version": "524b9386",
+      "content_hash": "65c93bbc04e8eba6d693fc1aeac9e623f6ac5d956c8eaefc07dcb6e6885d268c",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-26T12:54:16.580Z"
+    },
+    "candidate_directive-inference-handle-chunked-message-content-arrays-from-mistral": {
+      "item_id": "candidate_directive-inference-handle-chunked-message-content-arrays-from-mistral",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-8H5T-inference-handle-chunked-message-content-arrays-from-mistral.md",
+      "title": "inference) Handle chunked message.content arrays from Mistral.",
+      "repository": "karakeep-app-karakeep-learnings",
+      "source_version": "HEAD",
+      "content_hash": "5ac625943082417e13908f83729e4a75d91048126a546337235ed26f780d5fa4",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-26T12:54:23.970Z"
+    },
+    "domain_intelligence-content-information-intelligence-karakeep-app-karakeep-learnings-core-invariants": {
+      "item_id": "domain_intelligence-content-information-intelligence-karakeep-app-karakeep-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-karakeep-app-karakeep-learnings-content-information-intelligence-karakeep-app-ka.md",
+      "title": "Content & Information Intelligence: karakeep-app-karakeep-learnings Core Invariants",
+      "repository": "karakeep-app-karakeep-learnings",
+      "source_version": "HEAD",
+      "content_hash": "5d9606433f6a48f4a4a735634cc58835505ddc96416ef6d2a49edbe1627a022b",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-26T12:54:24.362Z"
     }
   },
   "ai-builder-brain": {

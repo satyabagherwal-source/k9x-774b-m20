@@ -4,24 +4,24 @@
 {
   "source_repository": "freenet/freenet-core",
   "source_url": "https://github.com/freenet/freenet-core",
-  "source_version": "46f022e2",
+  "source_version": "20b0f978",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-25T20:49:27.689Z",
+  "timestamp": "2026-12-26T12:54:12.793Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-freenet-freenet-core",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [freenet/freenet-core](https://github.com/freenet/freenet-core) (Revision: `46f022e2`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-25T20:49:27.689Z`  
+> **Provenance**: Harvested from [freenet/freenet-core](https://github.com/freenet/freenet-core) (Revision: `20b0f978`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-26T12:54:12.793Z`  
 > **Learning ID**: `learn-github-freenet-freenet-core`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), G (Architecture Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 84%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence)
+- **Confidence Rating**: 67%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from freenet/freenet-core:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/freenet-freenet-core-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/freenet/freenet-core](https://github.com/freenet/freenet-core))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-25T20:49:24.914Z  
+> **Harvest Timestamp**: 2026-12-26T12:54:10.317Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Declare your digital independence
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3157 stars
+- **Stars / Engagement**: 3211 stars
 
 ---
 
@@ -1752,13 +1752,11 @@ pub mod streaming_buffer;
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #6946** (2026-12-25): **build: sync main to 1.0.0 after release**
-  *Symptoms*: Syncs main's version files to the published release **v1.0.0** (freenet 1.0.0, fdev 0.3.344).  release.yml ships the soaked commit plus a version bump on `release/v1.0.0`, which never reaches main by itself. This PR is that bump regenerated on main by `.github/workflows/release-sync.yml`. It touches only version files and lockfiles. See docs/RELEASING.md, 'Merge-back'.
-  **Post-Mortem & Fix Analysis**:
-  > <!-- claude-rule-review --> ### Rule Review: No issues found  **Rules checked:** git-workflow.md, testing.md **Files reviewed:** 4  This is a post-release version sync. It changes `freenet` from 0.2.181 to 1.0.0 and `fdev` from 0.3.343 to 0.3.344. It also updates the matching `pkg-url` and path-dependency versions and both `Cargo.lock` files. The diff contains no code, test, or behavior changes.  - **Commit and PR title:** `build: sync main to 1.0.0 after release` uses a valid conventional-commit prefix and is under 72 characters. - **Testing rules:** This is not a `fix:` PR, and there are no new behaviors, tests, or `#[ignore]` additions, so the regression and edge-case rules don't apply. - **Stale docs:** The remaining `0.2.181` mentions in the base tree are a test fixture in `crates/core/src/transport/join_versions.rs`, a Playwright fixture, and historical version-specific notes in `docs/`. None of them are invalidated by this bump.  <!-- warning-count: 0 -->  --- *Rule review again
+- **Issue #6953** (2026-12-26): **fix(hosting): keep contracts until relayed subscribers register**
+  *Symptoms*: ## Problem A gateway that has reached its limit of 8,192 contracts without a subscriber evicts one for each new one it takes in. Two kinds of user lose out:  - **Subscribers.** A gateway answers "subscribed" first, then fetches the contract, then records the subscriber. Until that last step the contract looks unwanted, so it is often evicted. The requester believes it is subscribed but gets no updates through that gateway until it renews. On one gateway, 7,659 of 46,918 relayed subscribes lost their contract within 10 seconds over 57 hours. - **Web visitors.** The gateway stores a fetched contract, then reads it back to answer. If it was evicted in between, the visitor gets an error page.  ## Solution Both failures have one cause: a contract can be evicted between being stored and being used.  - **Hold for subscribers.** The contract is protected from before the fetch until the subscriber is recorded. A hold lasts at most 5 seconds, counted from the first SUBSCRIBE so overlapping ones cannot renew it, and at most 512 contracts are held at once. Disk or memory pressure can still evict a held contract, but before any contract with a real subscriber. - **Answer from the fetched copy.** A client GET uses the copy just fetched only when the store says the contract is gone. Its code and parameters are checked against the key first, and it never knowingly returns state older than this node held.  The 8,192 limit is unchanged. Raising it would only delay the same race. The maintainer
 
-- **Issue #6945** (2026-12-25): **fix(server): let several origins hand over a hosted visitor's key**
-  *Symptoms*: ## Problem On a hosted node, each hostname keeps its own access key in the browser. A listed hostname could copy an existing key from one source only. web.freenet.org now receives new visitors, but river.freenet.org asks only try.freenet.org, so someone who starts on web and later opens river gets a new, empty identity.  ## Approach - `--identity-handoff-source` takes several origins, separated by commas, in order of preference. A single origin works as before. - An origin can be both a source and a receiver, and never asks itself. - The receiver asks all sources at the same time, so a second source does not add a second wait. If they hold different keys, the first listed wins. - Unchanged: an existing key is never overwritten, only origins the operator lists can receive one, and replies go to the exact origin.  ## Testing - `identity-handoff.spec.ts` passes in Chromium, Firefox and WebKit (36 runs). The specs for the new behaviour failed in all three before the fix. - New unit tests cover a key on either source, different keys on both, no key, a source that does not answer, and an origin that is not allowed. - Full lib suite on a heavily loaded machine: 11,973 passed and 8 failed, in code this does not touch. All 8 passed when rerun.  ## Fixes No tracking issue; follows the try.freenet.org redirect to web.freenet.org.  [AI-assisted - Claude] 
+- **Issue #6951** (2026-12-26): **fix(fdev): accept updates before the subscribe confirmation**
+  *Symptoms*: ## Problem `fdev execute subscribe` quits with "Unexpected response" when an update arrives before the subscribe confirmation. The node registers the client for updates before the network subscribe finishes, so on a slow subscribe an update can overtake the confirmation. This hit 3 of 45 contracts in a cross-version test of 1.0.0, and it makes delivery tests look worse than they are.  ## Solution Deliver early updates like any other and keep waiting for the confirmation. The node registers the listener first on purpose, so the client is the right place for the fix.  - `--timeout` still limits the whole wait, so a busy contract cannot postpone it. A timeout still exits with code 3. - Early updates count towards the update number and the final total. - Refusals, "not found" and unrelated responses still end the command with the same messages. - If the subscribe then fails, early updates may already be on stdout or in the output file. Scripts should rely on the exit code.  ## Testing - Four new tests run the real command against a mock node. Three fail without the fix, the main one with the reported "Unexpected response" error. The fourth guards behavior that did not change. - The timeout test also fails if the timeout is applied to each message instead of the whole wait. - `cargo test -p fdev`, clippy for `fdev` with warnings as errors, and the format check pass. The full workspace suite was left to CI. - Why CI missed it: no test ran `subscribe` against a node that sends an up
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1775,101 +1773,1119 @@ pub mod streaming_buffer;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `46f022e2` (2026-12-25)
-**Commit Message**: build: sync main to 1.0.0 after release (#6946)
+### Incident Patch 1: `20b0f978` (2026-12-26)
+**Commit Message**: fix(hosting): keep contracts until relayed subscribers register (#6953)
 
-Co-authored-by: github-actions[bot] <github-actions[bot]@users.noreply.github.com>
-
-**File**: `Cargo.lock` (modified, +2/-2)
+**File**: `.claude/rules/operations.md` (modified, +5/-3)
 ```diff
-@@ -1937,7 +1937,7 @@ dependencies = [
+@@ -523,9 +523,11 @@ A `Subscribed` reply must mean the requester is registered, and registration
+ requires the contract to be hosted, so admission and registration cannot
+ follow the reply. Everything else (the interest broadcast and the hosting
+ announcement, via `PendingFormation::complete`) still runs after the reply.
+-The forwarded and recovery SUBSCRIBE paths fetch, admit and register before
+-their reply for the same reason. Do not add other contract-handling work to
+-the pre-reply part of this arm.
++The recovery path (`host_recovered_contract`) fetches, admits and registers
++before its reply for the same reason. The forwarded path does not: it relays
++the downstream's `Subscribed` first and registers after, so a failure there
++heals only on the requester's next renewal. Do not add other contract-handling
++work to the pre-reply part of this arm.
  
- [[package]]
- name = "fdev"
--version = "0.3.343"
-+version = "0.3.344"
- dependencies = [
-  "anyhow",
-  "axum",
-@@ -2116,7 +2116,7 @@ dependencies = [
- 
- [[package]]
- name = "freenet"
--version = "0.2.181"
-+version = "1.0.0"
- dependencies = [
-  "aes-gcm",
-  "ahash",
+ The originator (`drive_client_get_inner`, `drive_client_put_inner`,
+ etc.) and sub-op drivers must STILL cache before completing to the
 ```
 
-**File**: `apps/freenet-ping/Cargo.lock` (modified, +1/-1)
+**File**: `.claude/rules/ring.md` (modified, +21/-4)
 ```diff
-@@ -1704,7 +1704,7 @@ dependencies = [
- 
- [[package]]
- name = "freenet"
--version = "0.2.181"
-+version = "1.0.0"
- dependencies = [
-  "aes-gcm",
-  "ahash",
+@@ -608,14 +608,31 @@ shared handle_peer_interests_hashes helper):
+     then registers; the registration itself re-checks hosting under the
+     hosting-cache lock that eviction takes (add_downstream_subscriber_if_hosted),
+     so a contract evicted since admission gains no subscriber. A refused
+-    admission registers nothing and the requester gets the fetch-failure
+-    answer, so its next renewal retries. A local-hit SUBSCRIBE requires state
+-    AND code (has_contract_for_relay treats state without code as Missing and
+-    the request routes onward). The relay GET paths register a subscribe=true
++    admission registers nothing. A requester not answered yet gets the
++    fetch-failure answer; one behind a forwarded SUBSCRIBE already has
++    Subscribed. Either way its next renewal retries. A local-hit SUBSCRIBE
++    requires state AND code (has_contract_for_relay treats state without code
++    as Missing and the request routes onward). The relay GET paths register a subscribe=true
+     requester through the same hosted-only call, after the hosting step; that
+     check is on hosting, not code. Never add a downstream subscriber through
+     ring.add_downstream_subscriber (test-only); pins in subscribe/tests.rs and
+     the GET and subscribe drivers forbid it.
++  → hold-until-registered: finalize_host_subscribe (the forwarded and recovery
++    SUBSCRIBE paths) takes ring.hold_for_subscriber before it fetches and drops
++    it once the registration has run. Until then eviction ranks the contract as
++    downstream-subscribed (eviction_tier in hosting/cache.rs), so a node at its
++    Tier-0 limit does not evict it in the gap, when the requester of a forwarded
++    SUBSCRIBE has already been told Subscribed. At most 512 contracts are
++    protected at once, each for at most 5 s from the first of the overlapping
++    SUBSCRIBEs for it (later ones do not extend it); past the cap there is no
++    hold and the contract can be evicted. A hold is not demand: it changes no
++    subscriber count and never makes a contract contract_in_use. Inside the
++    hosting cache, rank a contract with eviction_tier, never with
++    SubscriptionTier::from_counts, except to decide whether a victim had
++    subscriptions to tear down (evict_victims). Not covered: a local-hit
++    SUBSCRIBE, which registers before it replies and otherwise routes onward,
++    and a relayed GET with subscribe=true, which has the same gap (clients'
++    GETs no longer set the flag on the wire).
+   → in_use_unhosted_contracts (router snapshot and OTLP) gauges contracts with a
+     downstream subscriber that are not in the hosting cache, and
+     subscribe_unadmitted_{lane_overload,cannot_host,evicted}_total count
 ```
 
-**File**: `crates/core/Cargo.toml` (modified, +1/-1)
+**File**: `crates/core/src/operations/get/op_ctx_task.rs` (modified, +565/-10)
 ```diff
-@@ -1,6 +1,6 @@
- [package]
- name = "freenet"
--version = "0.2.181"
-+version = "1.0.0"
- edition = "2024"
- rust-version = "1.95"
- publish = true
+@@ -661,6 +661,7 @@ async fn drive_client_get_inner(
+             // samples attributed to `driver.current_target`.
+             let mut payload_size: usize = 0;
+             let mut transfer_duration: std::time::Duration = std::time::Duration::ZERO;
++            let mut fetched = streaming_assembly.fetched.clone();
+ 
+             let reply_key = match &terminal {
+                 Terminal::InlineFound {
+@@ -694,6 +695,7 @@ async fn drive_client_get_inner(
+                     )
+                     .await;
+                     driver.note_stored_state(key, state_stored.accepted_remote);
++                    fetched = state_stored.client_copy;
+                     *key
+                 }
+                 Terminal::Streaming {
+@@ -745,6 +747,7 @@ async fn drive_client_get_inner(
+                 &instance_id,
+                 return_contract_code,
+                 streaming_assembly.error.as_deref(),
++                fetched,
+             )
+             .await;
+ 
+@@ -782,8 +785,8 @@ async fn drive_client_get_inner(
+             // `RouteOutcome::Success`. The success flag tracks the
+             // actual client-visible outcome (`host_result.is_ok()`), not
+             // the wire-level reply — if the store re-query returned
+-            // nothing the client sees `OperationError` and telemetry
+-            // must agree.
++            // nothing and there was no fetched copy to answer from, the
++            // client sees `OperationError` and telemetry must agree.
+             let contract_location = Location::from(&reply_key);
+             let timed_outcome = if matches!(terminal, Terminal::LocalCompletion) {
+                 None
+@@ -2317,17 +2320,21 @@ struct AssemblyOutcome {
+     total_fragments: Option<u32>,
+     /// Classified cause of a streaming assembly failure; `None` on success.
+     abort_cause: Option<StreamAbortCause>,
++    /// The assembled contract, for a client GET only.
++    fetched: Option<FetchedCopy>,
+ }
+ 
+ /// Fragment progress from a streaming GET assembly attempt (#4345 telemetry),
+ /// threaded into the terminal event on the SUCCESS path.
+-#[derive(Default, Clone, Copy, Debug)]
++#[derive(Default, Clone, Debug)]
+ struct StreamProgress {
+     fragments_received: Option<u32>,
+     total_fragments: Option<u32>,
+     /// This node stored the assembled state (`cache_contract_locally`'s
+     /// result).
+     state_stored: bool,
++    /// The assembled contract, for a client GET only.
++    fetched: Option<FetchedCopy>,
+ }
+ 
+ /// Structured streaming-assembly failure (#4345 telemetry). `message` is the
+@@ -2586,6 +2593,7 @@ async fn resolve_originator_code_hash(
+                 assembly.fragments_received = progress.fragments_received;
+                 assembly.total_fragments = progress.total_fragments;
+                 assembly.abort_cause = None;
++                assembly.fetched = cached.client_copy;
+                 Ok(RetryLoopOutcome::Done(Terminal::Streaming {
+                     key,
+                     stream_id,
+@@ -2919,6 +2927,7 @@ async fn drive_get_with_assembly_retry(
+                 assembly.fragments_received = progress.fragments_received;
+                 assembly.total_fragments = progress.total_fragments;
+                 assembly.abort_cause = None;
++                assembly.fetched = progress.fetched;
+                 break RetryLoopOutcome::Done(Terminal::Streaming {
+                     key,
+                     stream_id,
+@@ -3094,9 +3103,9 @@ pub mod assembly_fault_injection {
+ /// Query the local contract store for `(state, contract)` and package
+ /// a client-facing `HostResponse::ContractResponse::GetResponse`.
+ ///
+-/// If the local store doesn't have the state (which should not happen
+-/// on the happy path — `process_message` stores before the terminal
+-/// reply fires), synthesize an operation error matching the shape
++/// If the store no longer has the contract, answer from `fetched`, the copy
++/// this GET stored a moment ago. Without a copy, or when the lookup fails for
++/// another reason, synthesize an operation error matching the shape
+ /// `to_host_result` produces on NotFound.
+ ///
+ /// `assembly_error` carries the last stream-assembly failure cause when
+@@ -3109,6 +3118,7 @@ async fn build_host_response(
+     instance_id: &ContractInstanceId,
+     return_contract_code: bool,
+     assembly_error: Option<&str>,
++    fetched: Option<FetchedCopy>,
+ ) -> HostResult {
+     let lookup = op_manager
+         .notify_contract_handler(ContractHandlerEvent::GetQuery {
+@@ -3138,6 +3148,27 @@ async fn build_host_response(
+                 },
+             ))
+         }
++        // The store accepted the contract and no longer has it: a node at its
++        // limit of unsubscribed contracts can evict one within a second of
++        // fetching it. Any other failure is still an error, since the store may
++        // hold newer state than the copy.
++        Ok(ContractHandlerEvent::GetResponse {
++            response: Ok(StoreResponse { state: None, .. }),
++    
 ```
 
-**File**: `crates/fdev/Cargo.toml` (modified, +4/-4)
+**File**: `crates/core/src/operations/route_attempt.rs` (modified, +19/-1)
 ```diff
-@@ -1,6 +1,6 @@
- [package]
- name = "fdev"
--version = "0.3.343"
-+version = "0.3.344"
- edition = "2024"
- rust-version = "1.95"
- publish = true
-@@ -14,12 +14,12 @@ readme = "README.md"
- # (v0.2.x), so we embed the matching freenet version literally — `v{ version }`
- # would expand to the fdev crate version and 404. release.yml rewrites the
- # `vX.Y.Z` segment whenever the freenet version is bumped (issue #3995).
--pkg-url = "{ repo }/releases/download/v0.2.181/fdev-{ target }.tar.gz"
-+pkg-url = "{ repo }/releases/download/v1.0.0/fdev-{ target }.tar.gz"
- pkg-fmt = "tgz"
- bin-dir = "fdev"
+@@ -779,6 +779,17 @@ pub(crate) mod driver_test_support {
+         store_rejections().insert(id.to_string());
+     }
  
- [package.metadata.binstall.overrides.x86_64-pc-windows-msvc]
--pkg-url = "{ repo }/releases/download/v0.2.181/fdev-{ target }.zip"
-+pkg-url = "{ repo }/releases/download/v1.0.0/fdev-{ target }.zip"
- pkg-fmt = "zip"
- bin-dir = "fdev.exe"
++    fn store_losses() -> &'static dashmap::DashSet<String> {
++        static LOSSES: std::sync::OnceLock<dashmap::DashSet<String>> = std::sync::OnceLock::new();
++        LOSSES.get_or_init(dashmap::DashSet::new)
++    }
++
++    /// Make the stub contract handler of the test node built with `id` accept
++    /// every store and keep none, as if each contract were evicted at once.
++    pub(crate) fn lose_stores(id: &str) {
++        store_losses().insert(id.to_string());
++    }
++
+     fn rejects_stores(id: &str) -> bool {
+         store_rejections().contains(id)
+     }
+@@ -974,6 +985,11 @@ pub(crate) mod driver_test_support {
+         lane_overloads().insert((id.to_string(), crate::contract::Priority::ClientLocal));
+     }
  
-@@ -56,7 +56,7 @@ ed25519-dalek = { version = "2", features = ["rand_core", "serde"] }
- hex = { workspace = true }
++    /// As [`overload_relay_lane`], for queries sent without naming a priority.
++    pub(crate) fn overload_default_lane(id: &str) {
++        lane_overloads().insert((id.to_string(), crate::contract::Priority::DEFAULT));
++    }
++
+     fn summary_answerers() -> &'static dashmap::DashSet<String> {
+         static ANSWERERS: std::sync::OnceLock<dashmap::DashSet<String>> =
+             std::sync::OnceLock::new();
+@@ -1278,7 +1294,9 @@ pub(crate) mod driver_test_support {
+                                 "store refused by the test"
+                             )))
+                         } else {
+-                            *handler_store.lock() = Some((key, state.clone()));
++                            if !store_losses().contains(&node_id) {
++                                *handler_store.lock() = Some((key, state.clone()));
++                            }
+                             Ok(state)
+                         };
+                         let state_changed = if refused {
+```
+
+**File**: `crates/core/src/operations/subscribe.rs` (modified, +78/-3)
+```diff
+@@ -1210,6 +1210,12 @@ pub(super) async fn finalize_host_subscribe(
+         .as_ref()
+         .map(|pkl| crate::ring::interest::PeerKey::from(pkl.pub_key.clone()));
  
- # internal
--freenet = { path = "../core", version = "0.2.181", features = ["testing"] }
-+freenet = { path = "../core", version = "1.0.0", features = ["testing"] }
- freenet-stdlib = { workspace = true }
++    // The contract has no subscriber until `register_host` records one. Hold it
++    // until then, or a node at its limit of unsubscribed contracts can evict it
++    // in between. On the forwarded path the requester already has `Subscribed`,
++    // so it would not learn of the loss until its next renewal.
++    let hold = op_manager.ring.hold_for_subscriber(key.id());
++
+     // Fetch BEFORE register (D-ORDER). `directed_holder` routes the fetch through
+     // the responding peer when known, else greedy toward the key.
+     let have_body = match fetch_contract_if_missing(
+@@ -1248,7 +1254,7 @@ pub(super) async fn finalize_host_subscribe(
+         return HostFormation::FetchFailed;
+     }
  
- [dev-dependencies]
+-    match register_host(
++    let registered = register_host(
+         op_manager,
+         key,
+         requester_addr,
+@@ -1258,8 +1264,9 @@ pub(super) async fn finalize_host_subscribe(
+         tx,
+         warn_suffix,
+     )
+-    .await
+-    {
++    .await;
++    drop(hold);
++    match registered {
+         Ok(pending) => pending.complete(op_manager, key).await,
+         Err(cause) => return HostFormation::Unadmitted(cause),
+     }
+@@ -2052,6 +2059,73 @@ mod pr6636_subscribe_admission_tests {
+         assert_eq!(op_manager.ring.in_use_unhosted_count(), 0);
+     }
+ 
++    /// A contract that a relayed SUBSCRIBE is still working on is not evicted
++    /// before its subscriber is recorded, even when the node is at its limit of
++    /// unsubscribed contracts and admits others meanwhile. Afterwards nothing
++    /// holds it but the subscriber.
++    #[tokio::test(flavor = "current_thread", start_paused = true)]
++    async fn forwarded_subscribe_keeps_the_contract_until_the_subscriber_is_recorded() {
++        use crate::operations::route_attempt::driver_test_support::slow_gets;
++        let node_id = "sub-hold-forwarded";
++        let (op_manager, _rx, peers, _guards, store) =
++            op_manager_with_peers_and_store(node_id, 1).await;
++        op_manager.ring.configure_tier0_count_cap_for_test(1, false);
++        let contract = crate::operations::test_utils::make_test_contract(b"sub-hold");
++        let key = contract.key();
++        *store.lock() = Some((key, WrappedState::new(vec![1u8; 64])));
++        crate::operations::route_attempt::driver_test_support::set_stored_contract(
++            node_id,
++            Some(contract),
++        );
++        // The body fetch's store: hosted, no subscriber yet.
++        op_manager.ring.host_contract(
++            key,
++            64,
++            crate::ring::AccessType::Get,
++            crate::ring::HostingCause::SubOpGet,
++        );
++        // Before it records the subscriber, the body fetch looks the contract up
++        // in the store.
++        slow_gets(node_id, Duration::from_secs(1));
++        let requester = peers[0].socket_addr().expect("peer addr");
++        let node = op_manager.clone();
++        let finalize = tokio::spawn(async move {
++            let tx = Transaction::new::<SubscribeMsg>();
++            let formed = finalize_host_subscribe(
++                &node,
++                key,
++                requester,
++                Some(requester),
++                None,
++                false,
++                &tx,
++                "",
++            )
++            .await;
++            assert_eq!(formed, HostFormation::Registered);
++        });
++        tokio::time::sleep(Duration::from_millis(10)).await;
++        assert!(
++            !op_manager.ring.has_downstream_subscribers(&key),
++            "scenario: the subscriber is not recorded yet"
++        );
++        for seed in 1..=3 {
++            op_manager.ring.host_contract(
++                crate::operations::test_utils::make_contract_key(seed),
++                8,
++                crate::ring::AccessType::Get,
++                crate::ring::HostingCause::ClientGet,
++            );
++        }
++        assert!(
++            op_manager.ring.is_hosting_contract(&key),
++            "evicted before its subscriber was recorded"
++        );
++        finalize.await.expect("finalize");
++        assert!(op_manager.ring.has_downstream_subscribers(&key));
++        assert_eq!(op_manager.ring.subscriber_hold_count(), 0);
++    }
++
+     /// State on disk but the CODE missing: the node cannot host the contract,
+     /// so it registers NO downstream subscriber.
+     #[tokio::test(flavor = "current_thread", start_paused = true)]
+@@ -2073,6 +2147,7 @@ mod pr6636_subscribe_admission_tests {
+             "a contract that was not admitted must not gain a downstream subscriber"
+         );
+         assert_eq!(op_manager.ring.in_use_unhosted_count(), 0);
++        assert_eq!(op_manager.ring.subscriber_hold_count(), 0);
+     }
+ 
+     /// The relay-lane refusal case: the admission query is refused, so the
+```
+
+**File**: `crates/core/src/operations/subscribe/tests.rs` (modified, +11/-0)
+```diff
+@@ -579,6 +579,17 @@ fn finalize_host_subscribe_fetches_before_register() {
+         fetch_pos < register_host_call && register_host_call < announce_pos,
+         "finalize_host_subscribe must fetch, then register_host, then announce"
+     );
++    // Held from before the fetch until the subscriber is recorded.
++    let hold_pos = fin
++        .find("let hold = op_manager.ring.hold_for_subscriber(")
++        .expect("finalize_host_subscribe must hold the contract");
++    let release_pos = fin
++        .find("drop(hold);")
++        .expect("finalize_host_subscribe must release the hold");
++    assert!(
++        hold_pos < fetch_pos && register_host_call < release_pos,
++        "the hold must cover the fetch and register_host"
++    );
+ 
+     // Admit-before-register: a node registers a downstream subscriber only for
+     // a contract it hosts, so the admission result gates the registration.
+```
+
+**File**: `crates/core/src/ring.rs` (modified, +14/-0)
+```diff
+@@ -4472,6 +4472,20 @@ impl Ring {
+         self.hosting_manager.record_subscribe_unadmitted(cause);
+     }
+ 
++    /// Keep a contract from being evicted as unsubscribed until the hold is
++    /// dropped; see `HostingManager::hold_for_subscriber`.
++    pub(crate) fn hold_for_subscriber(
++        &self,
++        contract: &ContractInstanceId,
++    ) -> Option<hosting::SubscriberHold> {
++        self.hosting_manager.hold_for_subscriber(contract)
++    }
++
++    #[cfg(test)]
++    pub(crate) fn subscriber_hold_count(&self) -> usize {
++        self.hosting_manager.subscriber_hold_count()
++    }
++
+     /// Monotonic counts of such SUBSCRIBEs by cause.
+     pub(crate) fn subscribe_unadmitted_totals(&self) -> [u64; 3] {
+         self.hosting_manager.subscribe_unadmitted_totals()
+```
+
+**File**: `crates/core/src/ring/hosting.rs` (modified, +189/-5)
+```diff
+@@ -37,6 +37,7 @@ pub(crate) mod observation;
+ // `pub(crate)` so `ring.rs` can re-export the reconcile controller to the node
+ // layer for the shadow-mode wiring (keystone step-2, #4642).
+ pub(crate) mod reconcile;
++mod subscriber_hold;
+ 
+ use crate::util::backoff::{ExponentialBackoff, TrackedBackoff};
+ use crate::util::time_source::{DynTimeSource, InstantTimeSrc, TimeSource};
+@@ -77,6 +78,7 @@ pub use decision::{RESOURCE_AXIS_COUNT, ResourceAxis, SUBSCRIPTION_TIER_COUNT, S
+ pub(crate) use observation::{
+     ForwardedGetObservation, ForwardedGetOutcome, HostingObservationSnapshot, HostingObservations,
+ };
++pub(crate) use subscriber_hold::SubscriberHold;
+ // Re-exported (not just used internally) so the wasmtime disk-cache sizing
+ // tests (#5328 review) can verify headroom against the SAME aggregate
+ // hosting-disk budget function this module uses, rather than duplicating its
+@@ -3653,6 +3655,23 @@ impl HostingManager {
+         (local, downstream)
+     }
+ 
++    /// Keep `contract` from being evicted as unsubscribed until the returned
++    /// hold is dropped (at most [`subscriber_hold::SUBSCRIBER_HOLD_MAX`]), while
++    /// a relayed SUBSCRIBE fetches it and records its subscriber. `None` when
++    /// too many contracts are held already.
++    pub(crate) fn hold_for_subscriber(
++        &self,
++        contract: &ContractInstanceId,
++    ) -> Option<SubscriberHold> {
++        let holds = self.hosting_cache.read().subscriber_holds().clone();
++        holds.acquire(*contract, self.time_source.now())
++    }
++
++    #[cfg(test)]
++    pub(crate) fn subscriber_hold_count(&self) -> usize {
++        self.hosting_cache.read().subscriber_holds().len()
++    }
++
+     /// Complete a subscriber-primary eviction that shed a still-in-use contract
+     /// (#4642, invariant 3): drop every subscription record that keeps
+     /// `contract_in_use(key)` true, so the disk-reclamation funnel
+@@ -4880,11 +4899,7 @@ impl HostingManager {
+     pub fn touch_hosting(&self, key: &ContractKey) {
+         let persist_due = {
+             let mut cache = self.hosting_cache.write();
+-            cache.touch_with_tier(key, || {
+-                let (c_subs, d_subs) = self.local_and_downstream_counts(key);
+-                decision::SubscriptionTier::from_counts(c_subs, d_subs)
+-                    != decision::SubscriptionTier::Unsubscribed
+-            });
++            cache.touch_with_tier(key, || self.local_and_downstream_counts(key));
+             cache.take_access_persist_due(key, METADATA_ACCESS_PERSIST_INTERVAL)
+         };
+         // Debounced redb persistence of genuine local-cache GET timestamps so
+@@ -9786,6 +9801,175 @@ mod tests {
+         (manager, clock, contract)
+     }
+ 
++    /// Host `key` as a relayed SUBSCRIBE's body fetch does.
++    fn admit_fetched(manager: &HostingManager, key: ContractKey) -> Vec<ContractKey> {
++        manager
++            .record_contract_access_with_policy(
++                key,
++                100,
++                AccessType::Get,
++                HostingCause::SubOpGet,
++                super::DemandOrigin::RepairSubOp,
++                super::AdmissionPolicy::Unconditional,
++                None,
++            )
++            .evicted
++            .into_iter()
++            .map(|(evicted, _)| evicted)
++            .collect()
++    }
++
++    /// A node at its limit of unsubscribed contracts relays a burst of
++    /// SUBSCRIBEs. Each contract is fetched well before its subscriber is
++    /// recorded, and none may be evicted in between by the others' fetches.
++    /// The control run without holds shows that the scenario evicts some.
++    #[test]
++    fn held_contracts_outlive_a_subscribe_burst_until_their_subscribers_are_recorded() {
++        for hold in [false, true] {
++            let clock = crate::util::time_source::SharedMockTimeSource::new();
++            let manager = HostingManager::with_time_source(
++                DEFAULT_HOSTING_BUDGET_BYTES,
++                std::sync::Arc::new(clock.clone()),
++            );
++            manager.configure_tier0_count_cap_for_test(20, false);
++            for seed in 0..20 {
++                // Read once more, so each is worth more than an unread fetch.
++                let old = make_contract_key(seed);
++                manager.record_contract_access(old, 100, AccessType::Get, HostingCause::ClientGet);
++                manager.touch_hosting(&old);
++            }
++
++            let burst: Vec<ContractKey> = (100..150).map(make_contract_key).collect();
++            let mut holds = Vec::new();
++            for key in &burst {
++                if hold {
++                    holds.push(manager.hold_for_subscriber(key.id()).expect("room"));
++                }
++                admit_fetched(&manager, *key);
++                clock.advance_time(Duration::from_millis(20));
++            }
++            let recorded = burst
++                .iter()
++                .filter(|key| {
++                    manager
++                        .add_downstream_subscr
+```
+
+---
+
+### Incident Patch 2: `51b57dad` (2026-12-26)
+**Commit Message**: fix(fdev): accept updates before the subscribe confirmation (#6951)
+
+**File**: `crates/fdev/src/commands.rs` (modified, +262/-49)
+```diff
+@@ -570,48 +570,34 @@ pub async fn subscribe(config: SubscribeConfig, other: BaseConfig) -> anyhow::Re
+     let mut client = start_api_client(other).await?;
+     execute_command(request, &mut client).await?;
+ 
+-    // Wait for initial subscribe confirmation
++    // Wait for initial subscribe confirmation. The timeout covers the whole wait,
++    // so early updates do not extend it.
+     let timeout = resolve_response_timeout(config.timeout);
+-    match tokio::time::timeout(timeout, client.recv()).await {
+-        Ok(Ok(HostResponse::ContractResponse(ContractResponse::SubscribeResponse {
+-            key: response_key,
+-            subscribed: true,
+-        }))) => {
+-            eprintln!("Subscribed to {response_key}, waiting for updates (Ctrl+C to stop)...");
+-        }
+-        Ok(Ok(HostResponse::ContractResponse(ContractResponse::SubscribeResponse {
+-            key: response_key,
+-            subscribed: false,
+-        }))) => {
+-            close_api_client(&mut client).await;
+-            return Err(anyhow::anyhow!(
+-                "Subscription rejected for contract {response_key}"
+-            ));
+-        }
+-        Ok(Ok(HostResponse::ContractResponse(ContractResponse::NotFound { instance_id }))) => {
+-            close_api_client(&mut client).await;
+-            return Err(anyhow::anyhow!("Contract not found: {instance_id}"));
+-        }
+-        Ok(Ok(other)) => {
+-            close_api_client(&mut client).await;
+-            return Err(anyhow::anyhow!("Unexpected response: {other}"));
++    let output = config.output.as_deref();
++    let mut update_count: u64 = 0;
++    let confirmation = tokio::time::timeout(
++        timeout,
++        wait_for_subscribe_confirmation(&mut client, output, &mut update_count),
++    )
++    .await
++    .unwrap_or_else(|_| {
++        Err(ResponseTimeout {
++            target: format!("contract {key} (subscribe)"),
++            timeout,
+         }
+-        Ok(Err(e)) => {
+-            close_api_client(&mut client).await;
+-            return Err(anyhow::anyhow!("Failed to receive response: {e}"));
++        .into())
++    });
++    match confirmation {
++        Ok(response_key) => {
++            eprintln!("Subscribed to {response_key}, waiting for updates (Ctrl+C to stop)...");
+         }
+-        Err(_) => {
++        Err(e) => {
+             close_api_client(&mut client).await;
+-            return Err(ResponseTimeout {
+-                target: format!("contract {key} (subscribe)"),
+-                timeout,
+-            }
+-            .into());
++            return Err(e);
+         }
+     }
+ 
+     // Stream update notifications until interrupted
+-    let mut update_count: u64 = 0;
+     loop {
+         tokio::select! {
+             response = client.recv() => {
+@@ -620,21 +606,7 @@ pub async fn subscribe(config: SubscribeConfig, other: BaseConfig) -> anyhow::Re
+                         key: update_key,
+                         update,
+                     })) => {
+-                        update_count += 1;
+-                        let update_bytes = extract_update_bytes(&update);
+-                        eprintln!(
+-                            "Update #{update_count} for {update_key}: {} bytes ({})",
+-                            update_bytes.len(),
+-                            describe_update_variant(&update),
+-                        );
+-                        if let Some(output_path) = &config.output {
+-                            atomic_write(output_path, update_bytes)?;
+-                            eprintln!("Update written to {}", output_path.display());
+-                        } else {
+-                            use std::io::Write;
+-                            std::io::stdout().write_all(update_bytes)?;
+-                            std::io::stdout().flush()?;
+-                        }
++                        deliver_update(&update_key, &update, output, &mut update_count)?;
+                     }
+                     Ok(other) => {
+                         tracing::debug!("Received non-update response: {other}");
+@@ -654,6 +626,65 @@ pub async fn subscribe(config: SubscribeConfig, other: BaseConfig) -> anyhow::Re
+     }
+ }
+ 
++/// Wait for the node to confirm a subscribe request, delivering any updates that
++/// arrive first.
++///
++/// The node registers the client for updates before the network subscribe has
++/// finished, so an update can overtake the confirmation.
++async fn wait_for_subscribe_confirmation(
++    client: &mut WebApi,
++    output: Option<&std::path::Path>,
++    update_count: &mut u64,
++) -> anyhow::Result<ContractKey> {
++    loop {
++        match client.recv().await {
++            Ok(HostResponse::ContractResponse(ContractResponse::SubscribeResponse {
++                key,
++                subscribed: true,
++            })) => return Ok(key),
++            Ok(HostResponse::ContractResponse(ContractResponse::SubscribeResponse {
++                key,
++                subscribed: false,
++            })) => anyhow::bail!("Subscription rejected fo
+```
+
+---
+
+### Incident Patch 3: `0b08fc8c` (2026-12-26)
+**Commit Message**: fix(hosted): serve more than 64 tabs and 128 app clients (#6950)
+
+**File**: `.claude/rules/contracts.md` (modified, +4/-1)
+```diff
+@@ -263,7 +263,10 @@ returns after the registry sweep if one arrives. Routing a run's output to
+ its own user (route_to_apps_for + Recipients::User, nobody when it has no
+ user, and only to registrations whose attested app the run serves, see
+ served_apps) is a backstop on a hosted node, not a live path: no hosted run delivers
+-to apps today. The executor refuses an ApplicationMessages run
++to apps today. So a hosted client refused a registration (over
++MAX_HOSTED_APPS_PER_DELEGATE, or MAX_APPS_PER_DELEGATE for one user) misses
++nothing today; that changes if hosted nodes ever start delegate runs. The
++executor refuses an ApplicationMessages run
+ with no user on a hosted node (is_hosted_run_without_user, logged at warn
+ once per process, then debug: no client can send one, so it means a node path
+ forgot the user). NEVER give
+```
+
+**File**: `crates/core/src/client_events.rs` (modified, +4/-1)
+```diff
+@@ -2420,7 +2420,10 @@ async fn process_open_request(
+                                 request.origin_contract,
+                                 sender.clone(),
+                             ) {
+-                                tracing::warn!(
++                                // The registry has already warned, at a limited
++                                // rate; a refused client comes back here on
++                                // every request.
++                                tracing::debug!(
+                                     %client_id,
+                                     delegate = %delegate_key,
+                                     "App not registered for delegate notifications (registry at capacity)"
+```
+
+**File**: `crates/core/src/contract/delegate_app_registry.rs` (modified, +296/-35)
+```diff
+@@ -81,13 +81,16 @@
+ //! request, and both caps refuse newcomers. Behind a colocated reverse proxy
+ //! every client is `Local` (see `ConnectionScope::from_source_ip`), so
+ //! [`LOCAL_RESERVED_SLOTS`] does not help there, and the 129th concurrent
+-//! connection to one delegate is refused until one of the 128 disconnects. The
+-//! refusal is silent to the app: its direct replies still arrive, but it gets
+-//! no pushes. Registration also happens before the executor checks that the
+-//! delegate exists, so a request to a key that is not installed holds a
+-//! per-client slot for the connection's life too. Under the TTL a newcomer got
+-//! a slot only once an idle incumbent had been silently cut off, which is the
+-//! bug this replaced.
++//! connection to one delegate is refused until one of the 128 disconnects. A
++//! hosted node, where that proxy is the normal deployment, gets a higher cap
++//! shared by its users ([`MAX_HOSTED_APPS_PER_DELEGATE`]). The refusal is
++//! silent to the app: its direct replies still arrive, but it gets no pushes.
++//! (On a hosted node it loses nothing today: the node starts no delegate run
++//! of its own there, so there are no pushes to miss.) Registration also
++//! happens before the executor checks that the delegate exists, so a request
++//! to a key that is not installed holds a per-client slot for the connection's
++//! life too. Under the TTL a newcomer got a slot only once an idle incumbent
++//! had been silently cut off, which is the bug this replaced.
+ //!
+ //! This is a deliberate exception to the rule in `.claude/rules/code-style.md`
+ //! and `bug-prevention-patterns.md` that a cap over entries that do not age out
+@@ -103,12 +106,31 @@ use freenet_stdlib::prelude::{ContractInstanceId, DelegateKey};
+ use tokio::sync::mpsc;
+ 
+ use crate::client_events::{ClientId, HostResult};
++use crate::util::log_limiter::LogLimiter;
+ use crate::wasm_runtime::UserId;
+ 
+ /// Maximum number of distinct client connections that may register with a
+ /// single delegate. Caps notification fan-out cost per delegate.
++///
++/// On a hosted node this is what ONE user may hold; the delegate as a whole is
++/// bounded by [`MAX_HOSTED_APPS_PER_DELEGATE`].
+ pub(crate) const MAX_APPS_PER_DELEGATE: usize = 128;
+ 
++/// Maximum number of client connections, over all users, that may register
++/// with a single delegate on a hosted node.
++///
++/// Every visitor of a hosted node uses the same few delegates (each River
++/// visitor registers with River's), so the ordinary cap is a cap on visitors
++/// there. try.freenet.org reached it on 2026-12-25, with its own cap set at
++/// 200 active users; this leaves room for about twenty times that. (A contract
++/// has its own limit on subscribed clients, `MAX_SUBSCRIBERS_PER_CONTRACT`.)
++///
++/// The cost it bounds: a registration is a small struct that keeps one
++/// notification channel and its listener entry alive, and output goes to one
++/// user's registrations only ([`Recipients::User`]), so a run costs one pass
++/// over the list and at most [`MAX_APPS_PER_DELEGATE`] sends.
++pub(crate) const MAX_HOSTED_APPS_PER_DELEGATE: usize = 4096;
++
+ /// Slots within [`MAX_APPS_PER_DELEGATE`] that only LOCAL registrations may
+ /// occupy.
+ ///
+@@ -164,6 +186,16 @@ impl AppIdentity {
+     }
+ }
+ 
++/// Limit the refusal lines in [`register_app_for_user`]. A refused client is
++/// refused again on every request it sends: 128 full slots wrote about 100
++/// lines a minute on try.freenet.org. One limiter per reason, so a common
++/// refusal does not hide a rare one. They are shared by all delegates, so the
++/// `suppressed` count may include refusals from others than the one named.
++static AT_CAP_LOG: LogLimiter = LogLimiter::once_a_minute();
++static AT_USER_CAP_LOG: LogLimiter = LogLimiter::once_a_minute();
++static AT_OFF_HOST_CAP_LOG: LogLimiter = LogLimiter::once_a_minute();
++static AT_CLIENT_CAP_LOG: LogLimiter = LogLimiter::once_a_minute();
++
+ /// One app's registration with a delegate: where to push messages and who
+ /// registered it.
+ struct AppRegistration {
+@@ -234,7 +266,8 @@ impl AppRegistration {
+ ///
+ /// A `Vec` (not a map keyed by `ClientId`) because the expected cardinality is
+ /// small (one app, occasionally a few) and we iterate the whole list on every
+-/// notification fan-out anyway. Bounded by [`MAX_APPS_PER_DELEGATE`].
++/// notification fan-out anyway. Bounded by [`MAX_APPS_PER_DELEGATE`], or by
++/// [`MAX_HOSTED_APPS_PER_DELEGATE`] on a hosted node.
+ static DELEGATE_APPS: LazyLock<DashMap<DelegateKey, Vec<AppRegistration>>> =
+     LazyLock::new(crate::util::compact_dashmap);
+ 
+@@ -246,8 +279,9 @@ static CLIENT_REGISTRATION_COUNTS: LazyLock<DashMap<ClientId, usize>> =
+ /// Register `client_id`'s notification channel with `delegate_key`, or replace
+ /// its channel if already registered.
+ ///
+-/// Returns `false` (and does not register) when the per-key, off-host or
+-/// per-client cap would be exceeded, so the caller can log the rejection. Re-registe
+```
+
+**File**: `crates/core/src/contract/user_input.rs` (modified, +12/-4)
+```diff
+@@ -193,7 +193,9 @@ pub(crate) struct PromptSnapshot {
+ /// driven by this stream.
+ #[derive(Clone, Debug)]
+ pub(crate) enum PromptEvent {
+-    Added(PromptSnapshot),
++    /// Shared, because the broadcast clones the event for every subscriber, and
++    /// a hosted node can have thousands.
++    Added(Arc<PromptSnapshot>),
+     /// `owner` lets an event route forward the removal only to the user the
+     /// prompt belonged to.
+     Removed {
+@@ -202,6 +204,12 @@ pub(crate) enum PromptEvent {
+     },
+ }
+ 
++impl PromptEvent {
++    pub(crate) fn added(snapshot: PromptSnapshot) -> Self {
++        Self::Added(Arc::new(snapshot))
++    }
++}
++
+ /// Broadcast capacity. Each lifecycle is two events (Added + Removed), and
+ /// MAX_PENDING_PROMPTS caps concurrent in-flight prompts at 32, so 128 leaves
+ /// healthy headroom even if a transient subscriber lags briefly. On
+@@ -643,7 +651,7 @@ impl DashboardPrompter {
+         // Fire the broadcast Added event AFTER the DashMap insert so any
+         // subscriber that wakes up on the event can immediately find the entry
+         // if it falls back to a registry lookup.
+-        emit_prompt_event(PromptEvent::Added(PromptSnapshot {
++        emit_prompt_event(PromptEvent::added(PromptSnapshot {
+             nonce: nonce.clone(),
+             author,
+             message,
+@@ -1759,7 +1767,7 @@ mod tests {
+         for _ in 0..50 {
+             match tokio::time::timeout(Duration::from_millis(200), rx.recv()).await {
+                 Ok(Ok(PromptEvent::Added(snap))) if snap.delegate_key == "dkey-lc" => {
+-                    added_nonce = Some(snap.nonce);
++                    added_nonce = Some(snap.nonce.clone());
+                     break;
+                 }
+                 Ok(_) => continue, // unrelated event from another test, keep draining
+@@ -1826,7 +1834,7 @@ mod tests {
+             tokio::task::yield_now().await;
+             match rx.try_recv() {
+                 Ok(PromptEvent::Added(snap)) if snap.delegate_key == "dkey-timeout" => {
+-                    our_nonce = Some(snap.nonce);
++                    our_nonce = Some(snap.nonce.clone());
+                     break;
+                 }
+                 Ok(_) => continue,
+```
+
+**File**: `crates/core/src/operations/get/first_hops_log.rs` (modified, +1/-61)
+```diff
+@@ -15,14 +15,14 @@
+ //! reports that count as `suppressed_since_last`.
+ 
+ use std::net::SocketAddr;
+-use std::sync::Mutex;
+ use std::time::Duration;
+ 
+ use freenet_stdlib::prelude::ContractInstanceId;
+ use tokio::time::Instant;
+ 
+ use crate::message::Transaction;
+ use crate::ring::{Location, PeerKeyLocation};
++use crate::util::log_limiter::LogLimiter;
+ 
+ /// Most hops remembered per GET. The retry budget allows 4 first hops
+ /// (`MAX_RETRIES` + 1) and the fallback re-asks add a few more; the cap only
+@@ -128,66 +128,6 @@ impl FirstHopsLog {
+     }
+ }
+ 
+-struct LimiterState {
+-    tokens: u32,
+-    last_refill: Option<Instant>,
+-    suppressed: u64,
+-}
+-
+-/// Token bucket with a suppressed-line counter. Time is passed in so tests can
+-/// drive it without sleeping.
+-pub(super) struct LogLimiter {
+-    burst: u32,
+-    refill: Duration,
+-    state: Mutex<LimiterState>,
+-}
+-
+-impl LogLimiter {
+-    pub(super) const fn new(burst: u32, refill: Duration) -> Self {
+-        Self {
+-            burst,
+-            refill,
+-            state: Mutex::new(LimiterState {
+-                tokens: burst,
+-                last_refill: None,
+-                suppressed: 0,
+-            }),
+-        }
+-    }
+-
+-    /// `Some(n)` admits one line, `n` being the lines refused since the last
+-    /// admitted one; `None` refuses it and counts it.
+-    pub(super) fn admit(&self, now: Instant) -> Option<u64> {
+-        let mut st = self.state.lock().unwrap_or_else(|e| e.into_inner());
+-        match st.last_refill {
+-            // A full bucket has no refill in progress: the timer starts when
+-            // the first token is taken, not at some earlier quiet moment.
+-            Some(last) if st.tokens < self.burst => {
+-                let elapsed = now.saturating_duration_since(last);
+-                let intervals = elapsed.as_nanos() / self.refill.as_nanos().max(1);
+-                if intervals > 0 {
+-                    let add = u32::try_from(intervals).unwrap_or(u32::MAX);
+-                    st.tokens = st.tokens.saturating_add(add).min(self.burst);
+-                    st.last_refill = Some(if st.tokens == self.burst {
+-                        now
+-                    } else {
+-                        // Keep the remainder so slow refill is not lost to
+-                        // rounding. `add` < burst here, so no overflow.
+-                        last + self.refill * add
+-                    });
+-                }
+-            }
+-            _ => st.last_refill = Some(now),
+-        }
+-        if st.tokens == 0 {
+-            st.suppressed += 1;
+-            return None;
+-        }
+-        st.tokens -= 1;
+-        Some(std::mem::take(&mut st.suppressed))
+-    }
+-}
+-
+ /// Everything the line reports besides the hops.
+ pub(super) struct FirstHopsContext<'a> {
+     pub tx: Transaction,
+```
+
+**File**: `crates/core/src/server/client_api/permission_prompts.rs` (modified, +310/-44)
+```diff
+@@ -100,6 +100,7 @@
+ 
+ use std::convert::Infallible;
+ use std::net::SocketAddr;
++use std::sync::LazyLock;
+ use std::sync::atomic::{AtomicUsize, Ordering};
+ use std::time::Duration;
+ 
+@@ -110,6 +111,7 @@ use axum::response::sse::{Event, KeepAlive, Sse};
+ use axum::response::{Html, IntoResponse};
+ use axum::routing::{get, post};
+ use axum::{Extension, Json, Router};
++use dashmap::{DashMap, Entry};
+ use futures::stream::{self, Stream, StreamExt};
+ use serde::Deserialize;
+ use tokio_stream::wrappers::BroadcastStream;
+@@ -125,6 +127,7 @@ use crate::contract::user_input::{
+ };
+ use crate::server::client_api::hosted_export::ExportOpManagerHandle;
+ use crate::server::{AllowedHosts, AllowedSourceCidrs, HostedMode};
++use crate::util::log_limiter::LogLimiter;
+ use crate::wasm_runtime::UserId;
+ use freenet_stdlib::prelude::{Capability, ContractInstanceId};
+ use zeroize::Zeroizing;
+@@ -413,7 +416,8 @@ pub(super) fn peer_is_loopback(connect_info: Option<&ConnectInfo<SocketAddr>>) -
+ /// `/permission/pending` poll rather than losing prompts, and 64 concurrent
+ /// pump tasks plus broadcast receivers is a reasonable ceiling for a local
+ /// node. Raise it only with a reason to believe the degraded path is being
+-/// hit in practice.
++/// hit in practice. On a hosted node it was, so sockets there have their own
++/// ceiling ([`MAX_HOSTED_PERMISSION_SUBSCRIBERS`]).
+ ///
+ /// The cap is deliberately shared rather than per-transport: it bounds the
+ /// number of live broadcast receivers and pump tasks, and that cost is the
+@@ -423,6 +427,36 @@ pub(super) fn peer_is_loopback(connect_info: Option<&ConnectInfo<SocketAddr>>) -
+ /// would silently allow twice the intended ceiling.
+ const MAX_PERMISSION_SUBSCRIBERS: usize = 64;
+ 
++/// Cap on simultaneous permission-event sockets on a hosted node, over all its
++/// users.
++///
++/// There the tabs are many people's, not one person's: with the ordinary cap
++/// try.freenet.org was full from 13:00 to the evening of 2026-12-25 (US
++/// Central), and every tab past it polled every
++/// 3 s and retried the socket every 30 s, which costs the node far more than an
++/// idle socket does.
++///
++/// What it bounds, per socket: one pump task, one broadcast receiver and the
++/// connection's buffers (the read buffer is cut to 1 KiB). Per prompt event:
++/// one wake-up of each pump, which gets a shared pointer to the prompt and drops
++/// it before serializing anything unless the prompt is that user's
++/// ([`PromptViewer::may_see`]); the node holds at most 32 prompts at a time, two
++/// events each.
++///
++/// One user may hold [`MAX_PERMISSION_SUBSCRIBERS`] of these, as on their own
++/// node. User tokens are free to mint, so that stops one user's many tabs, not
++/// a determined client; what such a client can do is push others to the poll.
++const MAX_HOSTED_PERMISSION_SUBSCRIBERS: usize = 4096;
++
++/// Limit the lines a refused subscriber writes: a refused tab tries again for
++/// as long as it is open (17,000 lines an hour on try.freenet.org). One limiter
++/// per reason, so a common refusal does not hide a rare one.
++static SSE_CAP_LOG: LogLimiter = LogLimiter::once_a_minute();
++static WS_CAP_LOG: LogLimiter = LogLimiter::once_a_minute();
++static WS_USER_CAP_LOG: LogLimiter = LogLimiter::once_a_minute();
++/// Limits the line a lagging socket writes: a stall lags every socket at once.
++static WS_LAGGED_LOG: LogLimiter = LogLimiter::once_a_minute();
++
+ /// Ceiling for the LEGACY SSE transport specifically, below
+ /// [`MAX_PERMISSION_SUBSCRIBERS`], so SSE can never consume the last slots and
+ /// starve the WebSocket path.
+@@ -447,40 +481,69 @@ const MAX_PERMISSION_SUBSCRIBERS: usize = 64;
+ /// mechanism disappears with the route in #5272.
+ const MAX_SSE_SUBSCRIBERS: usize = 16;
+ 
+-/// Which transport is claiming a subscriber slot. Only affects the ceiling
++/// Which transport is claiming a subscriber slot. Only affects the ceilings
+ /// applied; the slot itself, and the counter, are shared.
+ #[derive(Clone, Copy, PartialEq, Eq, Debug)]
+ enum SubscriberTransport {
+     WebSocket,
++    /// A hosted user's WebSocket. The legacy SSE route is not served on a
++    /// hosted node, so there is no hosted variant of it.
++    HostedWebSocket(UserId),
+     LegacySse,
+ }
+ 
+ impl SubscriberTransport {
+     fn ceiling(self) -> usize {
+         match self {
+             SubscriberTransport::WebSocket => MAX_PERMISSION_SUBSCRIBERS,
++            SubscriberTransport::HostedWebSocket(_) => MAX_HOSTED_PERMISSION_SUBSCRIBERS,
+             SubscriberTransport::LegacySse => MAX_SSE_SUBSCRIBERS,
+         }
+     }
+ }
+ 
+ /// Live permission-event subscriber count (WebSocket + SSE). Used to enforce
+-/// `MAX_PERMISSION_SUBSCRIBERS`.
++/// [`SubscriberTransport::ceiling`].
+ static PERMISSION_SUBSCRIBERS: AtomicUsize = AtomicUsize::new(0);
+ 
+-/// Decrements `PERMISSION_SUBSCRIBERS` on drop. The count must always be
+-/// released even if the stream/socket is dropped mid-handshake or panics in a
+-/// downstream layer.
+-struct 
+```
+
+**File**: `crates/core/src/server/path_handlers/assets/shell_bridge.js` (modified, +23/-2)
+```diff
+@@ -3497,7 +3497,8 @@ function freenetBridge(authToken, userToken, hostedMode, options) {
+   // and every (re)connect re-bootstraps from /permission/pending so nothing
+   // is missed across the gap.
+   // Reconnect state. Backoff starts at 1s and doubles to a 30s ceiling,
+-  // reset to 1s once the socket has proved stable.
++  // reset to 1s once the socket has proved stable. A hosted shell that has
++  // failed many times in a row backs off further; see permReconnectCeiling.
+   // perm-ws-machine:BEGIN — the stateful half of the permission-event socket:
+   // connection state, reconnect scheduling, and the open/close transitions.
+   // shell_bridge_permission_ws.test.mjs extracts this whole region and runs it
+@@ -3534,6 +3535,11 @@ function freenetBridge(authToken, userToken, hostedMode, options) {
+   var PERM_STABLE_AFTER = 10000;
+   var permConsecutiveFailures = 0;
+   var PERM_WARN_AFTER_FAILURES = 5;
++  // The tenth failure comes about two and a half minutes after the first, and
++  // the first wait longer than 30s starts 30s after that: longer than a node
++  // restart takes.
++  var PERM_REFUSED_AFTER_FAILURES = 10;
++  var PERM_RECONNECT_REFUSED_MAX = 300000;
+ 
+   // perm-ws-decisions:BEGIN — pure helpers for the permission WebSocket,
+   // extracted so shell_bridge_permission_ws.test.mjs can exercise them
+@@ -3583,6 +3589,21 @@ function freenetBridge(authToken, userToken, hostedMode, options) {
+     return Math.min(current * 2, max);
+   }
+ 
++  // The backoff ceiling. A hosted node at its subscriber limit refuses every
++  // extra tab for as long as it is open, and there can be thousands, so a
++  // hosted shell that keeps failing slows to one try in five minutes. It still
++  // polls every 3s, so a prompt is never later than that. The browser does not
++  // say why a socket failed, so an outage of several minutes slows it too, and
++  // the tab then polls for up to six minutes after the node is back. A shell on the
++  // user's own node keeps 30s: that node opens a browser window for a prompt
++  // when it sees no tab connected, so its tabs must come back soon after a
++  // restart.
++  function permReconnectCeiling(hosted, failures) {
++    return hosted && failures >= PERM_REFUSED_AFTER_FAILURES
++      ? PERM_RECONNECT_REFUSED_MAX
++      : PERM_RECONNECT_MAX;
++  }
++
+   // +/-20% jitter so every tab recovering from one node restart doesn't
+   // reconnect in lockstep and hammer the subscriber cap. `rand` is
+   // `Math.random()`'s output, passed in so the spread is testable.
+@@ -3657,7 +3678,7 @@ function freenetBridge(authToken, userToken, hostedMode, options) {
+     }, jittered);
+     permReconnectDelay = nextPermReconnectDelay(
+       permReconnectDelay,
+-      PERM_RECONNECT_MAX,
++      permReconnectCeiling(permUserToken !== null, permConsecutiveFailures),
+     );
+   }
+ 
+```
+
+**File**: `crates/core/src/server/shell_bridge_permission_ws.test.mjs` (modified, +34/-0)
+```diff
+@@ -669,6 +669,40 @@ function check(name, cond) {
+     check('the reconnect delay is capped at 30s', machine.state().delay === 30000);
+   }
+ 
++  // 6m'. A hosted shell that keeps being refused slows down to one try in five
++  //      minutes: past the node's subscriber limit every tab retries for as
++  //      long as it stays open. It must keep the 30s ceiling for the first ten
++  //      tries (about three minutes), so a node restart is not mistaken for a
++  //      refusal, and it must go back to 1s once a socket holds. The poll keeps
++  //      its 3s throughout, so prompts are never later than that.
++  {
++    const { machine, calls, advance, liveIntervals } = buildMachine({
++      location: { protocol: 'https:', host: 'node.example' },
++      permUserToken: 'tok-ws',
++    });
++    const fail = () => {
++      calls.sockets[calls.sockets.length - 1].close();
++      advance(600000);
++    };
++    machine.openPermSocket();
++    for (let i = 0; i < 9; i++) fail();
++    check('a hosted shell keeps the 30s ceiling at first', machine.state().delay === 30000);
++    fail();
++    check('the tenth failure in a row raises it', machine.state().delay === 60000);
++    for (let i = 0; i < 11; i++) fail();
++    check(
++      'a hosted shell that is still refused retries every 5 minutes',
++      machine.state().delay === 300000,
++    );
++    const iv = [...liveIntervals.values()][0];
++    check('it still polls every 3s meanwhile', iv && iv.ms === 3000);
++    calls.sockets[calls.sockets.length - 1].open();
++    advance(15000);
++    check('a socket that holds resets a hosted shell to 1s', machine.state().delay === 1000);
++    for (let i = 0; i < 7; i++) fail();
++    check('and it starts again at the 30s ceiling', machine.state().delay === 30000);
++  }
++
+   // 6n. PERM_STABLE_AFTER's MAGNITUDE. 6d/6e close synchronously after open
+   //     with zero elapsed time, so any window > 0 passed — the constant could
+   //     be 1ms and the anti-flap protection would be gone while 6d still
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #6953** (2026-12-26): fix(hosting): keep contracts until relayed subscribers register (@sanity)
+- **PR #6951** (2026-12-26): fix(fdev): accept updates before the subscribe confirmation (@sanity)
+- **PR #6950** (2026-12-26): fix(hosted): serve more than 64 tabs and 128 app clients (@sanity)
 - **PR #6946** (2026-12-25): build: sync main to 1.0.0 after release (@sanity)
 - **PR #6945** (2026-12-25): fix(server): let several origins hand over a hosted visitor's key (@sanity)
 - **PR #6944** (2026-12-25): docs: show how to redirect the old hosted hostname (@sanity)
-- **PR #6943** (2026-12-25): test: simulate an update made just before two peers link (@sanity)
-- **PR #6942** (2026-12-25): test: record how the website contract merges competing publishes (@sanity)
-- **PR #6941** (2026-12-25): fix(dashboard): readable buttons in dark prompts, two-row stale header (@sanity)
 
 ---
 
@@ -1889,33 +2905,37 @@ Co-authored-by: github-actions[bot] <github-actions[bot]@users.noreply.github.co
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. build: sync main to 1.0.0 after release
+## X. hosting): keep contracts until relayed subscribers register
 
 **RULE**:
-When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.claude/rules/operations.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `46f022e2`: build: sync main to 1.0.0 after release. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `20b0f978`: hosting): keep contracts until relayed subscribers register. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/rules/operations.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-version = "0.3.344"
-version = "1.0.0"
+The recovery path (`host_recovered_contract`) fetches, admits and registers
+before its reply for the same reason. The forwarded path does not: it relays
+the downstream's `Subscribed` first and registers after, so a failure there
+heals only on the requester's next renewal. Do not add other contract-handling
+work to the pre-reply part of this arm.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-version = "0.3.343"
-version = "0.2.181"
+The forwarded and recovery SUBSCRIBE paths fetch, admit and register before
+their reply for the same reason. Do not add other contract-handling work to
+the pre-reply part of this arm.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `46f022e2` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `20b0f978` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

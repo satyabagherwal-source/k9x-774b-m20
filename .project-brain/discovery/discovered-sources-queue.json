@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-26T12:08:41.476Z",
+  "updated_at": "2026-12-26T12:54:23.399Z",
   "stats": {
-    "total_discovered": 22988,
-    "approved_pending_harvest": 21866,
+    "total_discovered": 22990,
+    "approved_pending_harvest": 21868,
     "harvested_count": 0,
     "rejected_count": 1122,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 21812,
+      "COMMUNITY_AND_EXPERT": 21814,
       "OFFICIAL_DOCUMENTATION": 692,
       "STANDARDS_AND_SPECIFICATIONS": 262,
       "ENGINEERING_BLOGS": 16,
@@ -497914,6 +497914,50 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
         "fileName": "nucleoidai-nucleoid-learnings.md"
+      }
+    },
+    "SRC-02BF2810F43F": {
+      "id": "SRC-02BF2810F43F",
+      "url": "https://example.com\u001b[0m\u001b[38;2;255;255;255m",
+      "title": "https://example.com\u001b[0m\u001b[38;2;255;255;255m",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-26T12:54:20.676Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/sharkdp-bat-learnings.md",
+        "fileName": "sharkdp-bat-learnings.md"
+      }
+    },
+    "SRC-434B81F941E9": {
+      "id": "SRC-434B81F941E9",
+      "url": "https://github.com/karakeep-app/karakeep/pull/3647",
+      "title": "https://github.com/karakeep-app/karakeep/pull/3647",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-26T12:54:23.399Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/karakeep-app-karakeep-learnings.md",
+        "fileName": "karakeep-app-karakeep-learnings.md"
       }
     }
   }

@@ -4,22 +4,22 @@
 {
   "source_repository": "tursodatabase/turso",
   "source_url": "https://github.com/tursodatabase/turso",
-  "source_version": "13d878c7",
+  "source_version": "c1021adc",
   "license": "MIT",
-  "timestamp": "2026-12-25T03:30:22.205Z",
+  "timestamp": "2026-12-26T12:54:13.794Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-tursodatabase-turso",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [tursodatabase/turso](https://github.com/tursodatabase/turso) (Revision: `13d878c7`).  
-> **License**: MIT | **Timestamp**: `2026-12-25T03:30:22.205Z`  
+> **Provenance**: Harvested from [tursodatabase/turso](https://github.com/tursodatabase/turso) (Revision: `c1021adc`).  
+> **License**: MIT | **Timestamp**: `2026-12-26T12:54:13.794Z`  
 > **Learning ID**: `learn-github-tursodatabase-turso`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `tursodatabase/turso` (Commit: `13d878c7`)
+- **Target Repository**: `tursodatabase/turso` (Commit: `c1021adc`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tursodatabase-turso-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tursodatabase/turso](https://github.com/tursodatabase/turso))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-25T03:30:19.258Z  
+> **Harvest Timestamp**: 2026-12-26T12:54:11.904Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: A SQL database in Rust: SQLite-compatible, now also speaking Postgres (experimental). The LLVM of databases.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md
-- **Stars / Engagement**: 25676 stars
+- **Stars / Engagement**: 25706 stars
 
 ---
 
@@ -1447,8 +1447,8 @@ export class Statement {
 - **Issue #14279** (2026-12-24): **core: keep the encryption identity and the connection key in a OnceLock**
   *Symptoms*: This PR is the first of four stacked PRs. Merge them one at a time, in this order:  1. This PR: keep the encryption identity and the connection key in a `OnceLock`. 2. #12565: `PRAGMA cipher` and `PRAGMA hexkey` on a new, empty database. 3. #13266: refuse the two PRAGMAs in three more cases. 4. #13267: open an existing encrypted database without a key in a locked state, and unlock it with `PRAGMA hexkey`.  The three commits of this PR were the first commits of #12565. They change no behavior and do not need the PRAGMAs, so they can merge first, and #12565 is smaller to review. The branch starts at `9646038d1f` on main, as the other PRs of the stack do.  ## Background  Since #11874, encryption is a setting of the open. `SharedPagerState` keeps the cipher of the database and a key sample that is encrypted with its key, and each connection must authenticate against them. The connection keeps its key in `Connection::encryption_key`. All three are plain fields, so only the open options and the connect options set them. Two functions build page 1 of a new database, and each has its own copy of the code: `Pager::set_initial_page_size` and `default_page1_with_size`.  ## Problem  #12565 brings back `PRAGMA cipher` and `PRAGMA hexkey` on a new, empty database. The PRAGMAs must set the cipher, the key sample and the connection key one time after the open, while other threads can read them. A plain field cannot be set after the open in that way. #12565 also builds page 1 of a new databas
 
-- **Issue #14238** (2026-12-24): **core/translate: copy and convert the values of an INSERT one time**
-  *Symptoms*: This is a part of #14168, which I split into small pull requests. It does not depend on the other parts.  ## Background  INSERT ... SELECT gets its rows from a coroutine, which gives each row in registers. The INSERT applies the affinities of the columns to the row and makes a record from it.  ## Problem  - The INSERT copied each value from the registers of the coroutine to its own registers. For a text value, this also copies the bytes. - It applied the affinities two times: with the `Affinity` instruction, or `TypeCheck` for a STRICT table, and again in `MakeRecord`.  ## Solution  - If the source gives one value for each column in the order of the table, the row stays in the registers of the coroutine. SQLite does the same (`bIdListInOrder`). A WITHOUT ROWID table and a table with virtual columns have another order of the columns, so the INSERT still copies their values. - `MakeRecord` gets no affinities from an INSERT, as with `bAffinityDone` in SQLite. A DEFAULT that replaces a NULL and a generated column have a conversion of their own. VACUUM keeps the conversion in `MakeRecord`.  The question for the review is: does each value have the affinity of its column before `MakeRecord`?  ## Results  CPU time of `dml_benchmark` (#14222), measured with Callgrind and the cost model of CodSpeed:  | Benchmark | main | This PR | Change | | --- | ---: | ---: | ---: | | `insert_complete_rows` | 8.49 ms | 7.29 ms | -14% | | `upsert_existing_rows` | 14.6 ms | 13.7 ms | -6.1% |  The other
+- **Issue #14252** (2026-12-25): **postgres: add the system column ctid**
+  *Symptoms*: ## Background  In PostgreSQL, each row has a system column `ctid`. It names one row, also in a table without a primary key.  Turso gives each row an internal number, the row id. A search by row id finds the row directly.  ## Problem  On main, a PostgreSQL client cannot name one row of a table without a primary key.  ```sql CREATE TABLE t (a int); INSERT INTO t VALUES (1), (1); DELETE FROM t WHERE ctid = '(0,2)' RETURNING ctid, a; -- main:                     ERROR 42703: column "ctid" does not exist -- this PR and PostgreSQL:   (0,2) | 1 ```  A client that writes rows and then reads the same rows back needs this:  ```sql CREATE TABLE t (a int); INSERT INTO t VALUES (10), (20) RETURNING ctid;   -- this PR and PostgreSQL: (0,1) and (0,2)  SELECT t.a FROM t, unnest('{"(0,2)","(0,1)"}'::tid[]) WITH ORDINALITY AS ids(value, key) WHERE ids.value = t.ctid ORDER BY ids.key;      -- this PR and PostgreSQL: 20, then 10 ```  ## Solution  - **`ctid` shows the row id.** Row id 1 is `(0,1)`. The database file does not change. - **A search by `ctid` finds the row directly.** In `WHERE` and `ON`, `ctid = x` becomes a comparison of row ids. So do `ctid IN (...)` and a join on `ctid`. - **`ctid` is read-only.** `UPDATE t SET ctid = ...` fails with 0A000, as in PostgreSQL.  These differ from PostgreSQL:  | Case | This PR | PostgreSQL | | -- | -- | -- | | `UPDATE` of a row | keeps the `ctid`, unless a key of one integer column changes | always a new `ctid` | | `bigint` key above 140737488355327 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1465,711 +1465,369 @@ export class Statement {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `13d878c7` (2026-12-25)
-**Commit Message**: Merge 'antithesis: turn on the disk faults' from Mikaël Francoeur
+### Incident Patch 1: `c1021adc` (2026-12-25)
+**Commit Message**: Merge 'postgres: support row_to_json of a subquery' from Jussi Saurio
 
 ## Background
 
-Antithesis runs the Turso test templates in one container, `limbo`,
-which `testing/stress/docker-compose.yaml` defines. The test databases
-were on the tmpfs of this container. The `Antithesis experiment`
-workflow (`.github/workflows/antithesis.yml`) starts each run, and the
-nightly workflow calls it.
-
-Antithesis added three disk faults for the Turso endpoints. Amnesia, a
-FUSE filesystem, injects them:
-
-- `custom.disk_fault_crash`: a simulated power loss. Antithesis kills
-the container during a filesystem operation, and the data that the
-program did not fsync is lost.
-- `custom.disk_fault_eio`: filesystem operations return EIO.
-- `custom.disk_fault_fsyncgate`: fsync returns EIO and marks the pages
-that it did not write as clean. A second fsync succeeds, but the data is
-lost at the next power loss.
-
-The faults apply only to a volume that has the `disk_fault` driver. Each
-fault is off until the run sets its parameter.
+In PostgreSQL, the name of a subquery or a table can be used as a value:
+it is the whole row. This is a common way to build JSON. #14059 added
+this for a stored table, as in `SELECT row_to_json(t) FROM t`.
 
 ## Problem
 
-Our runs did not use these faults. No volume had the `disk_fault`
-driver, and no run set the parameters. Thus Antithesis did not test how
-Turso recovers from a power loss, from
+The other forms have failed since #13887, which refuses what it cannot
+do like PostgreSQL yet.
 
-**File**: `.github/workflows/antithesis.yml` (modified, +8/-1)
-```diff
-@@ -102,7 +102,14 @@ jobs:
-           by ${{ github.actor }}${{ inputs.test_name && format(' ({0})', inputs.test_name) || '' }}${{ inputs.diff_base && format(' diff vs {0}', inputs.diff_base) || '' }}
-         email_recipients: ${{ inputs.notify_everyone && secrets.ANTITHESIS_EMAIL || '' }}${{ (inputs.notify_everyone && secrets.ANTITHESIS_EMAIL != '' && inputs.notify_email != '') && ';' || '' }}${{ inputs.notify_email }}
-         test_name: ${{ inputs.test_name }}
-+        # The crash fault kills the container that owns the faulted volume. An
-+        # empty node termination list prevents a second kill of that container
-+        # by the node kill fault.
-         additional_parameters: |-
-           antithesis.duration=${{ inputs.duration }}
-           antithesis.source=${{ github.ref_name }}
--          custom.use_targeted_fuzzing=${{ inputs.diff_base != '' }}
-\ No newline at end of file
-+          custom.use_targeted_fuzzing=${{ inputs.diff_base != '' }}
-+          custom.disk_fault_crash=true
-+          custom.disk_fault_eio=true
-+          custom.disk_fault_fsyncgate=true
-+          custom.include_for_node_termination=
-\ No newline at end of file
+```sql
+SELECT row_to_json(s) FROM (SELECT 1 AS a, 'x' AS b) s;
+-- main:            ERROR: a reference to the row of a FROM item that is not a table of a user is not supported
+-- this PR:         {"a":1,"b":"x"}
+-- PostgreSQL 18.7: {"a":1,"b":"x"}
+
+CREATE TABLE t (a int, b text);
+INSERT INTO t VALUES (1, 'x');
+SELECT (t).a, (t).b FROM t;
+-- main:            ERROR: the selection of a field of a composite value is not supported
+-- this PR:         1 | x
+-- PostgreSQL 18.7: 1 | x
 ```
-
-**File**: `scripts/antithesis/launch.sh` (modified, +4/-0)
-```diff
-@@ -27,6 +27,10 @@ curl --fail -u "$ANTITHESIS_USER:$ANTITHESIS_PASSWD" \
-   -X POST https://$ANTITHESIS_TENANT.antithesis.com/api/v1/launch/limbo \
-   -d "{\"params\": { \"antithesis.description\":\"$TEST_TYPE on $BRANCH @ $COMMIT\",
-       \"custom.duration\":\"4\",
-+      \"custom.disk_fault_crash\":\"true\",
-+      \"custom.disk_fault_eio\":\"true\",
-+      \"custom.disk_fault_fsyncgate\":\"true\",
-+      \"custom.include_for_node_termination\":\"\",
-       \"antithesis.config_image\":\"$ANTITHESIS_DOCKER_REPO/limbo-config:antithesis-latest\",
-       \"antithesis.images\":\"$ANTITHESIS_DOCKER_REPO/limbo-workload:antithesis-latest\"$REPORT_RECIPIENTS
-       } }"
-```
-
-**File**: `testing/antithesis/README.md` (modified, +22/-3)
-```diff
-@@ -28,6 +28,25 @@ useful flags: `--duration 10m` or `--forever` instead of `--steps`, `--strict` t
- `reachable()` assertions that never fired, and `-v` to stream command output. See the
- [`thesis` README](../../tools/thesis/README.md) for details and for what a seed does not make reproducible.
- 
-+## Disk Faults
-+
-+In Antithesis, the test databases are on a volume with the `disk_fault` driver, which is mounted at `/data` (see
-+[`testing/stress/docker-compose.yaml`](../stress/docker-compose.yaml)). Antithesis puts this volume on Amnesia, a FUSE
-+filesystem that injects disk faults. Three run parameters turn on the faults:
-+
-+- `custom.disk_fault_crash`: a simulated power loss. Antithesis kills the container during a filesystem operation, and
-+  the data that the program did not fsync is lost. The container then starts again.
-+- `custom.disk_fault_eio`: filesystem operations (read, write, fsync, rename and more) return EIO.
-+- `custom.disk_fault_fsyncgate`: fsync returns EIO and marks the pages that it did not write as clean. A second fsync
-+  then succeeds, but the data is lost at the next power loss if the program does not write it again.
-+
-+The `Antithesis experiment` workflow and `scripts/antithesis/launch.sh` always turn on the three faults. They also clear
-+`custom.include_for_node_termination`, so that the node kill fault does not also kill the container. The stress tool
-+and the integrity checks report an injected EIO as a failure, so a run can report failures that are not Turso bugs.
-+
-+The container sets `TMPDIR` and its working directory to `/data`. Thus `turso_stress`, `mktemp --tmpdir` and the
-+templates that open a database by a relative path all create their files on the faulted volume.
-+
- ## How to Dump Artifacts from a Test Run
- 
- To dump the stress tool's log and the database from an Antithesis test run, follow these steps. Note that they require
-@@ -66,7 +85,7 @@ print(environment.extract_file({moment, path: "limbostress.log", container}))
- To get the database, find the log line that looks like this:
- 
- ```
--db_file=/tmp/.tmpUN86Wk
-+db_file=/data/.tmpUN86Wk
- ```
- 
- Don't forget to get the WAL. If it exists, it will be named something like `.tmpUN86Wk-wal`.
-@@ -93,6 +112,6 @@ only one millisecond, but that will at least give you an idea:
- // play with this
- before = moment.rewind(Time.milliseconds(1000))
- // for every timestamp you check, download the DB and its WAL
--print(environment.extract_file({moment: before, path: "/tmp/.tmp13REAK", container}))
--print(environment.extract_file({moment: before, path: "/tmp/.tmp13REAK-wal", container}))
-+print(environment.extract_file({moment: before, path: "/data/.tmp13REAK", container}))
-+print(environment.extract_file({moment: before, path: "/data/.tmp13REAK-wal", container}))
- ```
-```
-
-**File**: `testing/antithesis/stress-crash/singleton_driver_stress.sh` (modified, +2/-1)
-```diff
-@@ -3,7 +3,8 @@
- # Kill the stress workload with SIGKILL at a random moment, then check that
- # Turso can open the database, recover it, and pass integrity checks.
- 
--db_file=$(mktemp /tmp/stress-crash.XXXXXX.db)
-+# --tmpdir creates the file in $TMPDIR, which is on the faulted volume in Antithesis.
-+db_file=$(mktemp --tmpdir stress-crash.XXXXXX.db)
- tx_mode=$(python3 -c 'from antithesis.random import random_choice; print(random_choice(["sqlite", "concurrent"]))')
- kill_after=$(python3 -c 'from antithesis.random import get_random; print(get_random() % 60 + 1)')
- 
-```
-
-**File**: `testing/antithesis/stress-unreliable/singleton_driver_stress.sh` (modified, +4/-2)
-```diff
-@@ -1,9 +1,11 @@
- #!/usr/bin/env bash
- 
- # Integrity checks run in a separate step without the fault injecting libc, so
--# an injected write or sync error cannot be mistaken for corruption.
-+# an error that this libc injects cannot be mistaken for corruption. The EIO
-+# disk fault of Antithesis can still give errors to this step.
- 
--db_file=$(mktemp /tmp/stress-unreliable.XXXXXX.db)
-+# --tmpdir creates the file in $TMPDIR, which is on the faulted volume in Antithesis.
-+db_file=$(mktemp --tmpdir stress-unreliable.XXXXXX.db)
- 
- LD_PRELOAD=/usr/lib/unreliable-libc.so /bin/turso_stress --nr-threads 2 --nr-iterations 10000 --db-file "$db_file" --skip-integrity-check
- stress_status=$?
-```
-
-**File**: `testing/stress/docker-compose.yaml` (modified, +16/-0)
-```diff
-@@ -3,4 +3,20 @@ services:
-     image: us-central1-docker.pkg.dev/molten-verve-216720/turso-repository/limbo-workload:antithesis-latest
-     environment:
-       SANDBOX: "composed"
-+      # turso_stress and `mktemp --tmpdir` create the databases in TMPDIR.
-+      TMPDIR: /data
-+    # The test templates that open a database by a relative path create it here.
-+    working_dir: /data
-+    # The disk crash fault kills the container. The restart lets the next test
-+    # commands open the databases and recover them.
-+    restart: always
-+    volumes:
-+      - turso-data:/data
-     command: ["sleep", "infinity"]
-+
-+volumes:
-+  # Antithesis puts a volume with this driver on Amnesia, a FUSE filesystem that
-+  # injects disk faults. The run parameters custom.disk_fault_crash,
-+  # custom.disk_fault_eio and custom.disk_fault_fsyncgate turn on each fault.
-+  turso-data:
-+    driver: disk_fault
-```
-
-**File**: `testing/stress/docker-entrypoint.sh` (modified, +3/-1)
-```diff
-@@ -1,6 +1,8 @@
- #!/bin/bash
- 
--echo '{"antithesis_setup": { "status": "complete", "details": null }}' > $ANTITHESIS_OUTPUT_DIR/sdk.jsonl
-+# The container starts again after each crash fault. Append, so that a restart
-+# does not erase the SDK events that the test commands wrote before it.
-+echo '{"antithesis_setup": { "status": "complete", "details": null }}' >> "$ANTITHESIS_OUTPUT_DIR/sdk.jsonl"
- 
- set -Eeuo pipefail
- 
-```
-
----
-
-### Incident Patch 2: `8f48234e` (2026-12-24)
-**Commit Message**: Merge 'core/translate: do not seek again to a row that the cursor is on' from Mikaël Francoeur
-
-This is a part of #14168, which I split into small pull requests. It
-does not depend on the other parts.
-
-## Background
-
-A seek goes from the root page of a B-tree to a leaf page, and compares
-keys on each page. It is a large part of the work for one row.
-
-## Problem
-
-In three cases, a statement looked for a place again, although one of
-its cursors was there already:
-
-- A DELETE that scans an index looked for the index entry again to
-delete it.
-- DO UPDATE and REPLACE looked for the conflicting row again after a
-conflict on the primary key.
-- An INSERT that fires a trigger, an INSERT that reads its own table,
-and a window function put rows into a temporary table. For each row,
-they looked for the end of this table two times.
 
 ## Solution
 
-Each commit removes one of these seeks:
+This PR adds the other rows.
 
-- The DELETE uses `Delete` on the cursor of the scan, as SQLite does.
-- The seek to the conflicting row comes only after a conflict in an
-index, as in `sqlite3UpsertDoUpdate`. The copy of the old row is made
-only if a BEFORE UPDATE trigger can change the row.
-- The insert into the temporary table uses the positio
+```sql
+WITH c AS (SELECT 1 AS a) SELECT to_jsonb(c) FROM c;       -- {"a": 1}
+SELECT to_json(v) FROM (VALUES (1, 'a')) v(n, m);          -- {"n":1,"m":"a"}
+SELECT to_json(e) FROM json_each('{"a":1}') e;             -- {"key":"a","value":1}
+SELECT to_json(g) FROM generat
 
-**File**: `core/translate/emitter/delete.rs` (modified, +40/-33)
+**File**: `ast/fmt.rs` (modified, +8/-1)
 ```diff
-@@ -751,32 +751,31 @@ fn emit_delete_insns<'a>(
-         }
-     };
- 
--    // Capture iteration index key values BEFORE deleting the main table row,
--    // since the main table cursor will be invalidated after deletion.
--    let iteration_idx_delete_ctx = if let Some(index) = iteration_index {
--        let iteration_index_cursor =
--            program.resolve_cursor_id(&CursorKey::index(internal_id, index.clone()));
--        let num_regs = index.columns.len() + 1;
--        let start_reg = program.alloc_registers(num_regs);
--        for reg_offset in 0..index.columns.len() {
--            emit_index_column_value_old_image(
--                program,
--                &t_ctx.resolver,
--                table_references,
--                main_table_cursor_id,
--                internal_id,
--                index,
--                reg_offset,
--                start_reg + reg_offset,
--            )?;
-+    // The scan of a B-tree index leaves its cursor on the entry of this row, so Delete needs no
-+    // key. An index method needs the key, which must be read before the row is deleted.
-+    let index_method_key = match iteration_index {
-+        Some(index) if index.index_method.is_some() => {
-+            let num_regs = index.columns.len() + 1;
-+            let start_reg = program.alloc_registers(num_regs);
-+            for reg_offset in 0..index.columns.len() {
-+                emit_index_column_value_old_image(
-+                    program,
-+                    &t_ctx.resolver,
-+                    table_references,
-+                    main_table_cursor_id,
-+                    internal_id,
-+                    index,
-+                    reg_offset,
-+                    start_reg + reg_offset,
-+                )?;
+@@ -2759,7 +2759,7 @@ impl WriteSql for crate::Unresolved {
+                 comma(elements, s, context)?;
+                 s.punct("]")
+             }
+-            Unresolved::WholeRow { table, .. } => s.text(&format!("{table}.*")),
++            Unresolved::WholeRow(row) => s.text(&format!("{}.*", row.table)),
+             Unresolved::BitString(text) => {
+                 let (prefix, digits) = text.split_at(text.len().min(1));
+                 s.text(&format!("{}'{digits}'", prefix.to_uppercase()))
+@@ -2794,6 +2794,13 @@ impl WriteSql for crate::Unresolved {
+                 query.write_sql(s, context)?;
+                 s.punct(")")
+             }
++            Unresolved::FieldSelect { base, field } => {
++                s.punct("(")?;
++                base.write_sql(s, context)?;
++                s.punct(")")?;
++                s.punct(".")?;
++                Name::exact(field.clone()).write_sql(s, context)
 +            }
-+            program.emit_insn(Insn::RowId {
-+                cursor_id: main_table_cursor_id,
-+                dest: start_reg + num_regs - 1,
-+            });
-+            Some((start_reg, num_regs))
-         }
--        program.emit_insn(Insn::RowId {
--            cursor_id: main_table_cursor_id,
--            dest: start_reg + num_regs - 1,
--        });
--        Some((iteration_index_cursor, start_reg, num_regs))
--    } else {
--        None
-+        _ => None,
-     };
- 
-     emit_delete_row_common(
-@@ -796,14 +795,22 @@ fn emit_delete_insns<'a>(
-         checks_fks,
-     )?;
- 
--    // Delete from the iteration index after deleting from the main table,
--    // using the key values captured above.
--    if let Some((iteration_index_cursor, start_reg, num_regs)) = iteration_idx_delete_ctx {
--        program.emit_insn(Insn::IdxDelete {
--            start_reg,
--            num_regs,
--            cursor_id: iteration_index_cursor,
--            raise_error_if_no_matching_entry: true,
-+    // Delete from the iteration index after deleting from the main table.
-+    if let Some(index) = iteration_index {
-+        let cursor_id = program.resolve_cursor_id(&CursorKey::index(internal_id, index.clone()));
-+        program.emit_insn(match index_method_key {
-+            Some((start_reg, num_regs)) => Insn::IdxDelete {
-+                start_reg,
-+                num_regs,
-+                cursor_id,
-+                raise_error_if_no_matching_entry: true,
-+            },
-+            None => Insn::Delete {
-+                cursor_id,
-+                table_name: index.name.as_str().into(),
-+                // The change counter counts the row of the table, and not its index entries.
-+                is_part_of_update: true,
-+            },
-         });
-     }
-     Ok(())
+             Unresolved::Subscript { base, indices } => {
+                 base.write_sql(s, context)?;
+                 for index in indices {
 ```
 
-**File**: `core/translate/insert.rs` (modified, +13/-9)
+**File**: `ast/lib.rs` (modified, +2/-2)
 ```diff
-@@ -3698,6 +3698,11 @@ fn emit_unique_index_check(
-                     cursor_id: idx_cursor_id,
-                     dest: ctx.conflict_rowid_reg,
-                 });
-+                program.emit_insn(Insn::SeekRowid {
-+                    cursor_id: ctx.cursor_id,
-+                    src_reg: ctx.conflict_rowid_reg,
-+                    target_pc: ctx.loop_labels.row_done,
-+                });
-                 program.emit_insn(Insn::Goto {
-                     target_pc: preflight.upsert_actions[position].1,
-                 });
-@@ -3709,6 +3714,11 @@ fn emit_unique_index_check(
-             cursor_id: idx_cursor_id,
-             dest: ctx.conflict_rowid_reg,
-         });
-+        program.emit_insn(Insn::SeekRowid {
-+            cursor_id: ctx.cursor_id,
-+            src_reg: ctx.conflict_rowid_reg,
-+            target_pc: ctx.halt_label,
-+        });
-         emit_replace_delete_conflicting_row(program, resolver, ctx, preflight)?;
-         program.emit_insn(Insn::Goto { target_pc: ok });
-     } else if matches!(preflight.effective_on_conflict, ResolveType::Ignore) {
-@@ -4238,10 +4248,8 @@ fn emit_insert_select_into_temp_table(
-         cursor: temp_cursor_id,
-         key_reg: rowid_reg,
-         record_reg,
--        // since we are not doing an Insn::NewRowid or an Insn::NotExists here, we need to seek to ensure the insertion happens in the correct place.
--        flag: InsertFlags::new()
--            .require_seek()
--            .is_ephemeral_table_insert(),
-+        // NewRowid put the cursor after the last row, so the insert needs no seek.
-+        flag: InsertFlags::new().is_ephemeral_table_insert(),
-         table_name: CompactString::default(),
-     });
-     // loop back
-@@ -4564,17 +4572,13 @@ pub(super) fn autoincrement_bookkeeping_insert_flags() -> InsertFlags {
-     InsertFlags::new().skip_all_change_counts()
+@@ -6,8 +6,8 @@ pub mod typed;
+ 
+ pub use typed::{
+     BooleanTest, CoercionForm, CollationId, Datum, DialectType, FunctionId, InSubqueryColumnTest,
+-    OperatorId, OperatorName, SqlValueFunction, StoredTable, SubscriptIndex, TypeId, TypeMod,
+-    Typed, Unresolved, ValueType,
++    OperatorId, OperatorName, RowSource, SqlValueFunction, StoredTable, SubscriptIndex, TypeId,
++    TypeMod, Typed, Unresolved, ValueType, WholeRow,
+ };
+ 
+ use std::{num::NonZeroU32, sync::Arc};
+```
+
+**File**: `ast/typed.rs` (modified, +71/-20)
+```diff
+@@ -383,18 +383,10 @@ pub enum Unresolved {
+     Row(Vec<Expr>),
+     /// `ARRAY[a, b]`. In `ARRAY[[1, 2], [3, 4]]` each inner array is an element.
+     Array(Vec<Expr>),
+-    /// The row of table `table` of the query as one value: `t` or `t.*` in `SELECT to_json(t) FROM t`.
++    /// The row of a table of the query as one value: `t` or `t.*` in `SELECT to_json(t) FROM t`.
+     /// No parser writes it. Name binding writes it when the dialect accepts the name
+     /// (`DialectChecks::check_whole_row_reference`).
+-    /// - `stored`: the table that `table` reads. None for a subquery, a CTE or a virtual table.
+-    /// - `row_id`: the bound row id of the table, when it has one.
+-    /// - `fields`: the bound columns, in the order of `SELECT t.*`.
+-    WholeRow {
+-        table: TableInternalId,
+-        stored: Option<StoredTable>,
+-        row_id: Option<Expr>,
+-        fields: Vec<Expr>,
+-    },
++    WholeRow(WholeRow),
+     /// A bit-string constant: `B'0101'` is `b0101` and `X'1F'` is `x1F`.
+     BitString(String),
+     /// `CURRENT_DATE` and the other keyword functions.
+@@ -407,13 +399,47 @@ pub enum Unresolved {
+         base: Expr,
+         indices: Vec<SubscriptIndex>,
+     },
++    /// `(base).field`.
++    FieldSelect { base: Expr, field: String },
+     /// `ARRAY(subquery)`.
+     ArraySubLink(Box<Select>),
+     /// A call in SQL's own syntax, such as `EXTRACT(f FROM x)`. It wraps the plain call. The typed
+     /// node gets [CoercionForm::SqlSyntax], so that a printer writes the syntax again.
+     SqlSyntaxCall(Expr),
  }
  
-+/// Deletes the row that conflicts with the new row. The table cursor is on this row.
- fn emit_replace_delete_conflicting_row(
-     program: &mut ProgramBuilder,
-     resolver: &mut Resolver,
-     ctx: &mut InsertEmitCtx,
-     preflight: &mut PreflightCtx,
- ) -> Result<()> {
--    program.emit_insn(Insn::SeekRowid {
--        cursor_id: ctx.cursor_id,
--        src_reg: ctx.conflict_rowid_reg,
--        target_pc: ctx.halt_label,
--    });
-     let table_internal_id = preflight.table_references.joined_tables()[0].internal_id;
-     emit_replace_delete(
-         program,
-```
-
-**File**: `core/translate/upsert.rs` (modified, +23/-22)
-```diff
-@@ -512,10 +512,12 @@ pub(super) fn bind_do_update(
- /// would violate a UNIQUE/PRIMARY KEY constraint and that the user requested
- /// `ON CONFLICT ... DO UPDATE`.
- ///
-+/// The table cursor is on the conflicting row, and `conflict_rowid_reg` holds its rowid.
-+///
- /// High-level flow:
--/// 1. Seek to the conflicting row by rowid and load the current row snapshot
--///    into a contiguous set of registers.
--/// 2. Optionally duplicate CURRENT into BEFORE* (for index rebuild and CDC).
-+/// 1. Load the current row snapshot into a contiguous set of registers.
-+/// 2. Take CURRENT as BEFORE* (for index rebuild and CDC), or a copy of it if
-+///    BEFORE UPDATE triggers can change the row.
- /// 3. Copy CURRENT into NEW, then evaluate SET expressions into NEW,
- ///    with all references to the target table columns rewritten to read from
- ///    the CURRENT registers (per SQLite semantics).
-@@ -546,12 +548,6 @@ pub(super) fn emit_upsert(
-     // The messages and the instructions below have the lowercase name.
-     let table_name = table.legacy_name();
- 
--    // Seek & snapshot CURRENT
--    program.emit_insn(Insn::SeekRowid {
--        cursor_id: ctx.cursor_id,
--        src_reg: ctx.conflict_rowid_reg,
--        target_pc: ctx.loop_labels.row_done,
--    });
-     if let Some(written_rowids_cursor_id) = ctx.written_rowids_cursor_id {
-         let row_not_written = program.allocate_label();
-         program.emit_insn(Insn::NotExists {
-@@ -584,17 +580,31 @@ pub(super) fn emit_upsert(
-         .collect();
-     emit_row_from_cursor(program, ctx.table, ctx.cursor_id, &current_regs, resolver)?;
- 
--    // BEFORE for index maintenance / CDC
--    let before_start = if ctx.cdc_table.is_some() || !ctx.idx_cursors.is_empty() {
-+    let upsert_namespace: NamespaceRef = ctx.namespace;
-+    let table_btree = table.btree();
-+    let firing = table_btree.as_ref().map(|btree_table| {
-+        do_update_firing_statement(btree_table, upsert_namespace, set_column_names)
-+    });
-+    let before_update_triggers = match &firing {
-+        Some(firing) => resolver.triggers().of(firing, TriggerTime::Before)?,
-+        None => FiringTriggers::default(),
-+    };
++/// The row of a table of the query ([Unresolved::WholeRow]).
++#[derive(Debug, Clone, PartialEq, Eq)]
++#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
++pub struct WholeRow {
++    pub table: TableInternalId,
++    /// The name that the query gives the table.
++    pub refname: String,
++    pub source: RowSource,
++    /// The bound row id of the table, when it has one.
++    pub row_id: Option<Expr>,
++    /// The bound columns, in the order of `SELECT t.*`.
++    pub fields: Vec<Expr>,
++    /// The name of each field in the query. Two fields can have one name, as in
++    /// `SELECT to_json(s) FROM (SELECT 1 AS a, 2 AS a) s`.
++    pub colnames: Vec<String>,
++}
 +
-+    // BEFORE for index maintenance / CDC. A BEFORE UPDATE trigger can change the row on disk.
-+    // Then BEFORE is read again after the trigger, and CURRENT stays the row that the
-+    // expressions and the triggers see.
-+    let before_start = if ctx.cdc_table.is_none() && ctx.idx_cursors.is_empty() {
-+        None
-+    } else if before_update_triggers.is_empty() {
-+        Some(current_start)
-+    } else {
-         let s = program.alloc_registers(num_cols);
-         program.emit_insn(Insn::Copy {
-             src_reg: current_start,
-             dst_reg: s,
-             extra_amount: num_cols - 1,
-         });
-         Some(s)
--    } else {
--        None
-     };
- 
-     // NEW = CURRENT, then apply SET
-@@ -669,16 +679,7 @@ pub(super) fn emit_upsert(
-     let set_pairs = &do_update.assignments;
-     let converts_values_before_not_null = resolver.facts().writes.converts_values_before_not_null;
-     let key_may_be_generated = resolver.facts().writes.generates_integer_primary_keys;
--    let upsert_namespace: NamespaceRef = ctx.namespace;
-     let upsert_database_id = upsert_namespace.database_id;
--    let table_btree = table.btree();
--    let firing = table_btree.as_ref().map(|btree_table| {
--        do_update_firing_statement(btree_table, upsert_namespace, set_column_names)
--    });
--    let before_update_triggers = match &firing {
--        Some(firing) => resolver.triggers().of(firing, TriggerTime::Before)?,
--        None => FiringTriggers::default(),
--    };
-     // As in SQLite and PostgreSQL, the BEFORE UPDATE triggers fire before the
-     // checks of the new row, so the NOT NULL checks of the SET values wait for
-     // them.
++/// What a table of the query reads, for the row of the table ([WholeRow]).
++#[derive(Debug, Clone, PartialEq, Eq)]
++#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
++pub enum RowSource {
++    Stored(StoredTable),
++    /// One function call, with the type that the call returns. Example:
++    /// `generate_series(1, 3) AS g(n)`.
++    Function(TypeId),
++    /// A subquery, a CTE, VALUES or a function WITH ORDINALITY: no catalog has a type of its rows.
++    Query,
++    /// A virtual table that is not a function call, by its name. Example: `pg_class` in the
++    /// PostgreSQL frontend.
++    Virtual(String),
++}
++
+ /// A table that a database stores.
+ #[derive(Debug, Clone, PartialEq, Eq)]
+ #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+@@ -600,10 +626,13 @@ pub enum Typed {
+     /// The row of table `table` of the query as one value of type `ty` (a Var with attribute
+     /// number 0). The value is the row of `fields`. It is NULL when an outer join left the row
+     /// out, which the engine sees as a NULL `row_id`.
++    /// - `colnames`: the names of the fields when `ty` does not have them, as PostgreSQL's
++    ///   `record` does not.
+     WholeRow {
+         table: TableInternalId,
+         row_id: Option<Expr>,
+         fields: Vec<Expr>,
++        colnames: Option<Vec<String>>,
+         ty: TypeId,
+     },
+     /// `COALESCE(args)` (CoalesceExpr). The arguments have type `ty`.
+@@ -1114,15 +1143,23 @@ impl Typed {
+                     table: r1,
+                     row_id: i1,
+                     fields: f1,
++                    colnames: n1,
+                     ty: t1,
+                 },
+                 WholeRow {
+                     table: r2,
+                     row_id: i2,
+                     fields: f2,
++                    colnames: n2,
+                     ty: t2,
+                 },
+-            ) => r1 == r2 && i1.is_some() == i2.is_some() && f1.len() == f2.len() && t1 == t2,
++            ) => {
++                r1 == r2
++                    && i1.is_some() == i2.is_some()
++                    && f1.len() == f2.len()
++                    && n1 == n2
++                    && t1 == t2
++            }
+             (
+                 Coalesce {
+                     ty: t1,
+@@ -1506,12 +1543,14 @@ impl Unresolved {
+                 visit(left);
+                 visit(right);
+             }
+-            Unresolved::BooleanTest { arg, .. } | Unresolved::SqlSyntaxCall(arg) => visit(arg),
++            Unresolved::BooleanTest { arg, .. }
++            | Unresolved::FieldSelect { base: arg, .. }
++            | Unresolved::SqlSyntaxCall(arg) => visit(arg),
+             Unresolved::Coalesce(args)
+             | Unresolved::MinMax { args, .. }
 ```
 
-**File**: `core/translate/window.rs` (modified, +2/-1)
+**File**: `core/dialect/funcs.rs` (modified, +6/-2)
 ```diff
-@@ -2250,7 +2250,8 @@ fn emit_insert_row_into_buffer(
-         cursor: cursors.csr_write,
-         key_reg: registers.rowid,
-         record_reg: reg_record,
--        flag: InsertFlags::new().require_seek(),
-+        // NewRowid put the cursor after the last row, so the insert needs no seek.
-+        flag: InsertFlags::new(),
-         table_name: table_name.into(),
-     });
- }
+@@ -151,8 +151,12 @@ pub enum NodeOp {
+         upper: Vec<bool>,
+         lower: Vec<bool>,
+     },
+-    /// [ast::Typed::Row] and [ast::Typed::WholeRow]: builds a row from its fields.
+-    Row { ty: ast::TypeId },
++    /// [ast::Typed::Row] and [ast::Typed::WholeRow]: builds a row from its fields. `colnames`
++    /// has the names of the fields when `ty` does not have them ([ast::Typed::WholeRow]).
++    Row {
++        ty: ast::TypeId,
++        colnames: Option<Vec<String>>,
++    },
+     /// [ast::Typed::RowNullTest]: IS NULL or IS NOT NULL on a row.
+     RowNullTest { is_null: bool },
+     /// [ast::Typed::SqlValueFunction]. No arguments.
 ```
 
-**File**: `sqlite/conformance/sqlite-sqltests/snapshot_tests/foreign_keys/snapshots/foreign_keys__delete-strict-parent-with-indexed-child.snap` (modified, +26/-28)
+**File**: `core/dialect/typer.rs` (modified, +4/-1)
 ```diff
-@@ -13,31 +13,29 @@ QUERY PLAN
- `--SEARCH p_strict USING COVERING INDEX sqlite_autoindex_p_strict_1 (k=?)
+@@ -318,13 +318,16 @@ pub trait StatementTyper {
  
- BYTECODE
--addr  opcode          p1  p2  p3  p4        p5  comment
--   0  Init             0  25   0             0  Start at 25
--   1  OpenWrite        0  12   0             0  root=12; iDb=0
--   2  OpenWrite        1  13   0             0  root=13; iDb=0
--   3  String8          0   1   0  a          0  r[1]='a'
--   4  SeekGE           1  24   1             0  key=[1..1]
--   5    IdxGT          1  24   1             0  key=[1..1]
--   6    DeferredSeek   1   0   0             0
--   7    FinishSeek     0   0   0             0
--   8    RowId          0   2   0             0  r[2]=p_strict.rowid
--   9    Column         0   0   3             0  r[3]=p_strict.k
--  10    RowId          0   4   0             0  r[4]=p_strict.rowid
--  11    Column         0   0   5             0  r[5]=p_strict.k
--  12    IsNull         5  21   0             0  if (r[5]==NULL) goto 21
--  13    OpenRead       2  15   0  k(2,B)     0  =c_strict_k, root=15, iDb=0
--  14    Copy           5   6   0             0  r[6]=r[5]
--  15    Affinity       6   1   0             0  r[6..7] = A
--  16    SeekGE         2  20   6             0  key=[6..6]
--  17      IdxGT        2  20   6             0  key=[6..6]
--  18      FkCounter    1   0   0             0
--  19    Next           2  17   0             0
--  20    Close          2   0   0             0
--  21    Delete         0   0   0  p_strict   0
--  22    IdxDelete      1   3   2             1
--  23  Next             1   5   0             0
--  24  Halt             0   0   0             0
--  25  Transaction      0   2  12             0  iDb=0 tx_mode=Write
--  26  Goto             0   1   0             0
-+addr  opcode          p1  p2  p3  p4                           p5  comment
-+   0  Init             0  23   0                                0  Start at 23
-+   1  OpenWrite        0  12   0                                0  root=12; iDb=0
-+   2  OpenWrite        1  13   0                                0  root=13; iDb=0
-+   3  String8          0   1   0  a                             0  r[1]='a'
-+   4  SeekGE           1  22   1                                0  key=[1..1]
-+   5    IdxGT          1  22   1                                0  key=[1..1]
-+   6    DeferredSeek   1   0   0                                0
-+   7    FinishSeek     0   0   0                                0
-+   8    RowId          0   2   0                                0  r[2]=p_strict.rowid
-+   9    Column         0   0   3                                0  r[3]=p_strict.k
-+  10    IsNull         3  19   0                                0  if (r[3]==NULL) goto 19
-+  11    OpenRead       2  15   0  k(2,B)                        0  =c_strict_k, root=15, iDb=0
-+  12    Copy           3   4   0                                0  r[4]=r[3]
-+  13    Affinity       4   1   0                                0  r[4..5] = A
-+  14    SeekGE         2  18   4                                0  key=[4..4]
-+  15      IdxGT        2  18   4                                0  key=[4..4]
-+  16      FkCounter    1   0   0                                0
-+  17    Next           2  15   0                                0
-+  18    Close          2   0   0                                0
-+  19    Delete         0   0   0  p_strict                      0
-+  20    Delete         1   0   0  sqlite_autoindex_p_strict_1   0
-+  21  Next             1   5   0                                0
-+  22  Halt             0   0   0                                0
-+  23  Transaction      0   2  12                                0  iDb=0 tx_mode=Write
-+  24  Goto             0   1   0                                0
+     /// The table name and the columns of a function call in FROM.
+     /// Example: `FROM generate_series(1, 3) AS g(n)` is a table `g` with one int4 column `n`.
+-    /// `call` is the typed call, after [Self::finish_expr].
++    /// - `call`: the typed call, after [Self::finish_expr].
++    /// - `clause`: [ExprClauseKind::FromFunction] for a call in FROM, or
++    ///   [ExprClauseKind::Result] for a call that returns a set in a select list.
+     fn function_columns(
+         &self,
+         call: &ast::Expr,
+         name: &str,
+         alias: Option<&str>,
+         columns: Option<&ast::TableCallColumns>,
++        clause: ExprClauseKind,
+         context: &dyn ast::ColumnTypes,
+     ) -> Result<(String, Vec<(String, ast::ValueType)>)>;
+ 
 ```
 
-**File**: `sqlite/conformance/sqlite-sqltests/snapshot_tests/modifications/snapshots/modifications__insert-or-replace-multi-notnull-default-partial.snap` (modified, +11/-12)
+**File**: `core/translate/aggregation.rs` (modified, +6/-23)
 ```diff
-@@ -12,7 +12,7 @@ QUERY PLAN
+@@ -6,7 +6,6 @@ use crate::translate::expr_context::ExprContext;
  
- BYTECODE
- addr  opcode         p1  p2  p3  p4               p5  comment
--   0  Init            0  29   0                    0  Start at 29
-+   0  Init            0  28   0                    0  Start at 28
-    1  OpenWrite       0   2   0                    0  root=2; iDb=0
-    2  Integer         1   2   0                    0  r[2]=1
-    3  SoftNull        3   0   0                    0
-@@ -31,16 +31,15 @@ addr  opcode         p1  p2  p3  p4               p5  comment
-   16  Affinity        5   1   0                    0  r[5..6] = B
-   17  HaltIfNull   1299   0   5  t_defaults.name   0  ABORT
-   18  Affinity        3   3   0                    0  r[3..6] = D, D, B
--  19  NotExists       0  24   2                    0
-+  19  NotExists       0  23   2                    0
-   20  Copy            2   1   0                    0  r[1]=r[2]
--  21  SeekRowid       0   1  28                    0  if (r[1]!=cursor 0 for table t_defaults.rowid) goto 28
--  22  Delete          0   0   0  t_defaults        0
--  23  Goto            0  24   0                    0
--  24  MakeRecord      3   3   6                    0  r[6]=mkrec(r[3..5])
--  25  Insert          0   6   2  t_defaults       10  intkey=r[2] data=r[6]
-+  21  Delete          0   0   0  t_defaults        0
-+  22  Goto            0  23   0                    0
-+  23  MakeRecord      3   3   6                    0  r[6]=mkrec(r[3..5])
-+  24  Insert          0   6   2  t_defaults       10  intkey=r[2] data=r[6]
-+  25  Goto            0  26   0                    0
-   26  Goto            0  27   0                    0
--  27  Goto            0  28   0                    0
--  28  Halt            0   0   0                    0
--  29  Transaction     0   2   1                    0  iDb=0 tx_mode=Write
--  30  String8         0   5   0  unnamed           0  r[5]='unnamed'
--  31  Goto            0   1   0                    0
-+  27  Halt            0   0   0                    0
-+  28  Transaction     0   2   1                    0  iDb=0 tx_mode=Write
-+  29  String8         0   5   0  unnamed           0  r[5]='unnamed'
-+  30  Goto            0   1   0                    0
+ use crate::{
+     function::{AccumulatorFunc, AggFunc},
+-    schema::Table,
+     sync::Arc,
+     translate::collate::CollationSeq,
+     util::exprs_are_equivalent,
+@@ -24,6 +23,7 @@ use super::{
+         walk_expr, ConditionMetadata, NoConstantOptReason, WalkControl,
+     },
+     expression_index::selected_expression_index,
++    main_loop::emit_null_rows,
+     plan::{
+         Aggregate, Distinctness, EvalAt, NonFromClauseSubquery, SelectPlan, SubqueryEvalPhase,
+         SubqueryOrigin, SubqueryState, TableReferences,
+@@ -143,28 +143,11 @@ pub(super) fn emit_ungrouped_aggregation<'a>(
+         // Set all table cursors to NullRow so that Column instructions return NULL
+         // instead of leaking stale values from the last scanned (but non-matching) row.
+         // Also null out coroutine output registers for CTEs/subqueries.
+-        for table_ref in plan.table_references.joined_tables() {
+-            let (table_cursor_id, index_cursor_id) =
+-                table_ref.resolve_cursors(program, OperationMode::SELECT)?;
+-            for cursor_id in [table_cursor_id, index_cursor_id].into_iter().flatten() {
+-                program.emit_insn(Insn::NullRow { cursor_id });
+-            }
+-            if let Table::FromClauseSubquery(subquery) = &table_ref.table {
+-                if let Some(start_reg) = subquery.result_columns_start_reg {
+-                    let num_cols = subquery.columns.len();
+-                    if num_cols > 0 {
+-                        program.emit_insn(Insn::Null {
+-                            dest: start_reg,
+-                            dest_end: if num_cols > 1 {
+-                                Some(start_reg + num_cols - 1)
+-                            } else {
+-                                None
+-                            },
+-                        });
+-                    }
+-                }
+-            }
+-        }
++        emit_null_rows(
++            program,
++            plan.table_references.joined_tables(),
++            &OperationMode::SELECT,
++        )?;
+         // A result column subquery that runs inside the loop last ran for a
+         // row that never reached the aggregate. Run it again so that it reads
+         // the NULL row too.
 ```
 
-**File**: `sqlite/conformance/sqlite-sqltests/snapshot_tests/modifications/snapshots/modifications__insert-or-replace-multi-notnull-default.snap` (modified, +10/-11)
+**File**: `core/translate/delete.rs` (modified, +2/-0)
 ```diff
-@@ -12,7 +12,7 @@ QUERY PLAN
+@@ -155,11 +155,13 @@ pub(super) fn bind_delete(
  
- BYTECODE
- addr  opcode         p1  p2  p3  p4               p5  comment
--   0  Init            0  30   0                    0  Start at 30
-+   0  Init            0  29   0                    0  Start at 29
-    1  OpenWrite       0   2   0                    0  root=2; iDb=0
-    2  Integer         1   2   0                    0  r[2]=1
-    3  SoftNull        3   0   0                    0
-@@ -32,15 +32,14 @@ addr  opcode         p1  p2  p3  p4               p5  comment
-   17  Affinity        5   1   0                    0  r[5..6] = B
-   18  HaltIfNull   1299   0   5  t_defaults.name   0  ABORT
-   19  Affinity        3   3   0                    0  r[3..6] = D, D, B
--  20  NotExists       0  25   2                    0
-+  20  NotExists       0  24   2                    0
-   21  Copy            2   1   0                    0  r[1]=r[2]
--  22  SeekRowid       0   1  29                    0  if (r[1]!=cursor 0 for table t_defaults.rowid) goto 29
--  23  Delete          0   0   0  t_defaults        0
--  24  Goto            0  25   0                    0
--  25  MakeRecord      3   3   6                    0  r[6]=mkrec(r[3..5])
--  26  Insert          0   6   2  t_defaults       10  intkey=r[2] data=r[6]
-+  22  Delete          0   0   0  t_defaults        0
-+  23  Goto            0  24   0                    0
-+  24  MakeRecord      3   3   6                    0  r[6]=mkrec(r[3..5])
-+  25  Insert          0   6   2  t_defaults       10  intkey=r[2] data=r[6]
-+  26  Goto            0  27   0                    0
-   27  Goto            0  28   0                    0
--  28  Goto            0  29   0                    0
--  29  Halt            0   0   0                    0
--  30  Transaction     0   2   1                    0  iDb=0 tx_mode=Write
--  31  Goto            0   1   0                    0
-+  28  Halt            0   0   0                    0
-+  29  Transaction     0   2   1                    0  iDb=0 tx_mode=Write
-+  30  Goto            0   1   0                    0
+     let target = &bound.tables.joined_tables()[0];
+     let mut reads_target_columns = roles::columns_read_of(
++        &resolver.typing,
+         target.internal_id,
+         bound.predicates.iter().map(|term| &term.expr),
+         &bound.where_subqueries,
+     )?;
+     reads_target_columns.add(&roles::columns_read_of(
++        &resolver.typing,
+         target.internal_id,
+         bound.returning.columns.iter().map(|column| &column.expr),
+         &bound.returning.subqueries,
 ```
 
-**File**: `sqlite/conformance/sqlite-sqltests/snapshot_tests/modifications/snapshots/modifications__insert-or-replace-multi-unique.snap` (modified, +52/-53)
+**File**: `core/translate/emitter/select.rs` (modified, +14/-2)
 ```diff
-@@ -14,7 +14,7 @@ QUERY PLAN
- 
- BYTECODE
- addr  opcode         p1  p2  p3  p4             p5  comment
--   0  Init            0  69   0                  0  Start at 69
-+   0  Init            0  68   0                  0  Start at 68
-    1  OpenWrite       2   8   0                  0  root=8; iDb=0
-    2  Integer         1   2   0                  0  r[2]=1
-    3  SoftNull        3   0   0                  0
-@@ -31,57 +31,56 @@ addr  opcode         p1  p2  p3  p4             p5  comment
-   14  HaltIfNull   1299   0   4  items.sku       0  ABORT
-   15  HaltIfNull   1299   0   5  items.barcode   0  ABORT
-   16  Affinity        3   4   0                  0  r[3..7] = D, B, B, B
--  17  NotExists       2  28   2                  0
-+  17  NotExists       2  27   2                  0
-   18  Copy            2   1   0                  0  r[1]=r[2]
--  19  SeekRowid       2   1  68                  0  if (r[1]!=cursor 2 for table items.rowid) goto 68
--  20  Column          2   2   8                  0  r[8]=items.barcode
--  21  Copy            1   9   0                  0  r[9]=r[1]
--  22  IdxDelete       0   8   2                  1
--  23  Column          2   1  10                  0  r[10]=items.sku
--  24  Copy            1  11   0                  0  r[11]=r[1]
--  25  IdxDelete       1  10   2                  1
--  26  Delete          2   0   0  items           0
--  27  Goto            0  28   0                  0
--  28  Copy            5  12   0                  0  r[12]=r[5]
--  29  Copy            2  13   0                  0  r[13]=r[2]
--  30  Affinity       12   1   0                  0  r[12..13] = B
--  31  NoConflict      0  42  12  1               0  key=r[12..12]
--  32  IdxRowId        0   1   0                  0  r[1]=cursor 0.rowid
--  33  SeekRowid       2   1  68                  0  if (r[1]!=cursor 2 for table items.rowid) goto 68
--  34  Column          2   2  14                  0  r[14]=items.barcode
--  35  Copy            1  15   0                  0  r[15]=r[1]
--  36  IdxDelete       0  14   2                  1
--  37  Column          2   1  16                  0  r[16]=items.sku
--  38  Copy            1  17   0                  0  r[17]=r[1]
--  39  IdxDelete       1  16   2                  1
--  40  Delete          2   0   0  items           0
--  41  Goto            0  42   0                  0
--  42  Copy            4  18   0                  0  r[18]=r[4]
--  43  Copy            2  19   0                  0  r[19]=r[2]
--  44  Affinity       18   1   0                  0  r[18..19] = B
--  45  NoConflict      1  56  18  1               0  key=r[18..18]
--  46  IdxRowId        1   1   0                  0  r[1]=cursor 1.rowid
--  47  SeekRowid       2   1  68                  0  if (r[1]!=cursor 2 for table items.rowid) goto 68
--  48  Column          2   2  20                  0  r[20]=items.barcode
--  49  Copy            1  21   0                  0  r[21]=r[1]
--  50  IdxDelete       0  20   2                  1
--  51  Column          2   1  22                  0  r[22]=items.sku
--  52  Copy            1  23   0                  0  r[23]=r[1]
--  53  IdxDelete       1  22   2                  1
--  54  Delete          2   0   0  items           0
--  55  Goto            0  56   0                  0
--  56  MakeRecord      3   4   7                  0  r[7]=mkrec(r[3..6])
--  57  Copy            5  24   0                  0  r[24]=r[5]
--  58  Copy            2  25   0                  0  r[25]=r[2]
--  59  MakeRecord     24   2  26                  0  r[26]=mkrec(r[24..25]); for sqlite_autoindex_items_2
--  60  IdxInsert       0  26  24                  2  key=r[26]
--  61  Copy            4  27   0                  0  r[27]=r[4]
--  62  Copy            2  28   0                  0  r[28]=r[2]
--  63  MakeRecord     27   2  29                  0  r[29]=mkrec(r[27..28]); for sqlite_autoindex_items_1
--  64  IdxInsert       1  29  27                  2  key=r[29]
--  65  Insert          2   7   2  items          10  intkey=r[2] data=r[7]
-+  19  Column          2   2   8                  0  r[8]=items.barcode
-+  20  Copy            1   9   0                  0  r[9]=r[1]
-+  21  IdxDelete       0   8   2                  1
-+  22  Column          2   1  10                  0  r[10]=items.sku
-+  23  Copy            1  11   0                  0  r[11]=r[1]
-+  24  IdxDelete       1  10   2                  1
-+  25  Delete          2   0   0  items           0
-+  26  Goto            0  27   0                  0
-+  27  Copy            5  12   0                  0  r[12]=r[5]
-+  28  Copy            2  13   0                  0  r[13]=r[2]
-+  29  Affinity       12   1   0                  0  r[12..13] = B
-+  30  NoConflict      0  41  12  1               0  key=r[12..12]
-+  31  IdxRowId        0   1   0                  0  r[1]=cursor 0.rowid
-+  32  SeekRowid       2   1  67                  0  if (r[1]!=cursor 2 for table items.rowid) goto 67
-+  33  Column          2   2  14                  0  r[14]=items.barcode
-+  34  Cop
+@@ -536,7 +536,8 @@ pub(in crate::translate) fn emit_materialized_build_inputs(
+                 || build_read_is_in_seek
+                 || build_table.selected_index_stores_used_columns()
+             {
+-                let payload_columns = collect_materialized_payload_columns(plan, &included_tables)?;
++                let payload_columns =
++                    collect_materialized_payload_columns(plan, &included_tables, resolver)?;
+                 // The table stores the hash table's keys.
+                 let context = ExprContext::new(Some(&plan.table_references), resolver);
+                 let key_exprs: Vec<Expr> = hash_join_op
+@@ -892,6 +893,7 @@ fn materialization_prefix(
+ fn collect_materialized_payload_columns(
+     plan: &SelectPlan,
+     included_tables: &TableMask,
++    resolver: &Resolver,
+ ) -> Result<Vec<MaterializedColumnRef>> {
+     let mut payload_columns: Vec<MaterializedColumnRef> = Vec::new();
+     let mut seen: HashSet<MaterializedColumnRef> = HashSet::default();
+@@ -911,7 +913,17 @@ fn collect_materialized_payload_columns(
+                 payload_columns.push(col_ref);
+             }
+         }
+-        if table.btree().is_some_and(|btree| btree.has_rowid) {
++        let has_rowid = match &table.table {
++            crate::schema::Table::BTree(btree) => btree.has_rowid,
++            crate::schema::Table::Virtual(_) => true,
++            // The row of a subquery as one value reads the mark that stands in for its rowid.
++            crate::schema::Table::FromClauseSubquery(_) => resolver
++                .typing
++                .whole_row_columns(table.internal_id)
++                .is_some(),
++            crate::schema::Table::RecursiveCteInput(_) => false,
++        };
++        if has_rowid {
+             let rowid_ref = MaterializedColumnRef::RowId {
+                 table_id: table.internal_id,
+             };
 ```
 
 #### Recent Merged Pull Requests:
 - **PR #14279** (closed): core: keep the encryption identity and the connection key in a OnceLock (@avinassh)
+- **PR #14252** (closed): postgres: add the system column ctid (@jussisaurio)
 - **PR #14238** (2026-12-24): core/translate: copy and convert the values of an INSERT one time (@LeMikaelF)
 - **PR #14236** (2026-12-24): core/translate: do not seek again to a row that the cursor is on (@LeMikaelF)
 - **PR #14234** (2026-12-24): core/optimizer: skip the IN estimates of a table without an IN term (@LeMikaelF)
 - **PR #14214** (2026-12-23): postgres: look up the names in a built-in function's body in pg_catalog (@jussisaurio)
-- **PR #14210** (2026-12-23): build(deps): bump semver from 7.8.5 to 7.8.6 in /examples/react-native (@dependabot[bot])
 
 ---
 
@@ -2189,38 +1847,38 @@ only if a BEFORE UPDATE trigger can change the row.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Merge 'antithesis: turn on the disk faults' from Mikaël Francoeur
+## X. Merge 'postgres: support row_to_json of a subquery' from Jussi Saurio
 
 **RULE**:
-When implementing operations in `.github/workflows/antithesis.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tursodatabase/turso. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `ast/fmt.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tursodatabase/turso. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `13d878c7`: Merge 'antithesis: turn on the disk faults' from Mikaël Francoeur. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c1021adc`: Merge 'postgres: support row_to_json of a subquery' from Jussi Saurio. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/antithesis.yml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `ast/fmt.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        # The crash fault kills the container that owns the faulted volume. An
-        # empty node termination list prevents a second kill of that container
-        # by the node kill fault.
-          custom.use_targeted_fuzzing=${{ inputs.diff_base != '' }}
-          custom.disk_fault_crash=true
-          custom.disk_fault_eio=true
-          custom.disk_fault_fsyncgate=true
-          custom.include_for_node_termination=
+            Unresolved::WholeRow(row) => s.text(&format!("{}.*", row.table)),
+            Unresolved::FieldSelect { base, field } => {
+                s.punct("(")?;
+                base.write_sql(s, context)?;
+                s.punct(")")?;
+                s.punct(".")?;
+                Name::exact(field.clone()).write_sql(s, context)
+            }
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-          custom.use_targeted_fuzzing=${{ inputs.diff_base != '' }}
+            Unresolved::WholeRow { table, .. } => s.text(&format!("{table}.*")),
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `13d878c7` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c1021adc` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

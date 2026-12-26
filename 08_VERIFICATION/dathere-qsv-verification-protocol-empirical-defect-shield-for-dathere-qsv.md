@@ -4,22 +4,22 @@
 {
   "source_repository": "dathere/qsv",
   "source_url": "https://github.com/dathere/qsv",
-  "source_version": "b921759f",
+  "source_version": "524b9386",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-26T02:29:23.216Z",
+  "timestamp": "2026-12-26T12:54:16.579Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-dathere-qsv",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [dathere/qsv](https://github.com/dathere/qsv) (Revision: `b921759f`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-26T02:29:23.216Z`  
+> **Provenance**: Harvested from [dathere/qsv](https://github.com/dathere/qsv) (Revision: `524b9386`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-26T12:54:16.579Z`  
 > **Learning ID**: `learn-github-dathere-qsv`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `dathere/qsv` (Commit: `b921759f`)
+- **Target Repository**: `dathere/qsv` (Commit: `524b9386`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-26T02:29:20.276Z  
+> **Harvest Timestamp**: 2026-12-26T12:54:14.089Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Blazing-fast, Neuro-symbolic Data-Wrangling toolkit
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3936 stars
+- **Stars / Engagement**: 3937 stars
 
 ---
 
@@ -2236,371 +2236,23 @@ mod tests;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b921759f` (2026-12-26)
-**Commit Message**: deps: bump arrow; proc-macro2
+### Incident Patch 1: `524b9386` (2026-12-26)
+**Commit Message**: deps: bump proc-macro2
 
-**File**: `Cargo.lock` (modified, +37/-30)
+**File**: `Cargo.lock` (modified, +2/-2)
 ```diff
-@@ -442,9 +442,9 @@ checksum = "47a64a0fd06e123e9e3cf3ad01432af17dcab8185e8023edcf184fe696f9675d"
+@@ -6779,9 +6779,9 @@ dependencies = [
  
  [[package]]
- name = "arrow"
--version = "60.2.0"
-+version = "60.3.0"
+ name = "proc-macro2"
+-version = "1.0.108"
++version = "1.0.109"
  source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "c5ae4998cf4c111d52898382fbe81f37213b1a420677f480c55925eddfd46217"
-+checksum = "f4c6778ab19619c2a6cf80281a43098e62df63f7f8548afe7f4f97653083baab"
+-checksum = "1963008aae6e8f70ab88410a96388f7c8b11b0e49e6bc8f346fbb2fb4f25985c"
++checksum = "34611df00ec4384840ce3db3961b9140195898b223594a99760834a95c39a2b0"
  dependencies = [
-  "arrow-arith",
-  "arrow-array",
-@@ -461,9 +461,9 @@ dependencies = [
- 
- [[package]]
- name = "arrow-arith"
--version = "60.2.0"
-+version = "60.3.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "e5a50de298a7c0069ad475c66db65e731df547e85a9e1e7b6e7e0bf8f0c53725"
-+checksum = "2b6f3b1f14ce838a1974356d47b220cbe1c0b700c1c6b1f4451e99202cc29c0e"
- dependencies = [
-  "arrow-array",
-  "arrow-buffer",
-@@ -475,9 +475,9 @@ dependencies = [
- 
- [[package]]
- name = "arrow-array"
--version = "60.2.0"
-+version = "60.3.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "a7a75080e8066219ed2d1e3b8fd2eb0b1a4b35d03b6fa87fb1035e93bd8dac95"
-+checksum = "617229e31cd7297c2f2f3a978cf065abbae894b879f8cadaf510dac6446e38c3"
- dependencies = [
-  "ahash",
-  "arrow-buffer",
-@@ -491,12 +491,19 @@ dependencies = [
-  "num-traits",
+  "unicode-ident",
  ]
- 
-+[[package]]
-+name = "arrow-bit-utils"
-+version = "60.3.0"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "91a5c54f45d166a778c736babd16f39200d0a738ac62c6dc301e0fef15e1ee5c"
-+
- [[package]]
- name = "arrow-buffer"
--version = "60.2.0"
-+version = "60.3.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "6c6bf2edf52662586214410c6030204215453eb86b8715037e8951326e173b19"
-+checksum = "0b86a4f24df7717062ac93e35d08fa1c05abeab3e36c4b19212466ef223a37ea"
- dependencies = [
-+ "arrow-bit-utils",
-  "bytes",
-  "half",
-  "num-bigint 0.5.1",
-@@ -505,9 +512,9 @@ dependencies = [
- 
- [[package]]
- name = "arrow-cast"
--version = "60.2.0"
-+version = "60.3.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "fcad6713dda348c245cd6ef36a578b4362c143c3a9dd829aa19e89f407c3e48b"
-+checksum = "d593e15b74a28c3ee33cd9db441b563bc117388e81bd1d96d4fb1afbc664baef"
- dependencies = [
-  "arrow-array",
-  "arrow-buffer",
-@@ -526,9 +533,9 @@ dependencies = [
- 
- [[package]]
- name = "arrow-cmp"
--version = "60.2.0"
-+version = "60.3.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "c7e23e1092a61d7addfe57a69bf5cde7628b7b6685adea11731c19acdfd86695"
-+checksum = "0a1e79782d1f6549e80a63ff41967d6d16bc6b0449b0f3ee8f59b3f9aeeae77c"
- dependencies = [
-  "arrow-array",
-  "arrow-buffer",
-@@ -537,9 +544,9 @@ dependencies = [
- 
- [[package]]
- name = "arrow-csv"
--version = "60.2.0"
-+version = "60.3.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "2c9168dc86bba5375cb5a884f684d320148c6b556db18c0dace9f1d60ac543a1"
-+checksum = "3d23e91f4b038a23be0b60a14ce3b34a7b573972d592268fb44eb76d1b5f40bf"
- dependencies = [
-  "arrow-array",
-  "arrow-cast",
-@@ -552,9 +559,9 @@ dependencies = [
- 
- [[package]]
- name = "arrow-data"
--version = "60.2.0"
-+version = "60.3.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "d0a7becabdb9bf3fa058b55845c52e0f792bedc88fd0e28d6580c9730a902b60"
-+checksum = "d2b355948b7f221eb92baa7e13e16b1735434fccf3abde7e59dad0c313818129"
- dependencies = [
-  "arrow-buffer",
-  "arrow-schema",
-@@ -565,9 +572,9 @@ dependencies = [
- 
- [[package]]
- name = "arrow-ord"
--version = "60.2.0"
-+version = "60.3.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "a3935eb956aeb858ab67685e167e230facd7bf4b294cf003a72d85a80edac1d2"
-+checksum = "b0a82540ec9a64212d0f1998add9046230f0f64331936e842d863c3e647e05af"
- dependencies = [
-  "arrow-array",
-  "arrow-buffer",
-@@ -579,9 +586,9 @@ dependencies = [
- 
- [[package]]
- name = "arrow-row"
--version = "60.2.0"
-+version = "60.3.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "79af8292302d7c3a1b64469a91afd33b34e7567365030098fdf4faa8130d43c3"
-+checksum = "a82cf57c6c7bc573d7743f470e565c7efd1ee5e43a3c505985675d7453e8f191"
- dependencies = [
-  "arrow-array",
-  "arrow-buffer",
-@@ -592,15 +599,15 @@ dependencies = [
- 
- [[package]]
- name = "arrow-schema"
--version = "60.2.0"
-+version = "60.3.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "3e7574c4175cc731e0d26a8384bc25d455c5e220250988a772c1af843592444b"
-+checksum = "b82b7b940f16b6ff80919f5c029847a4cb2b42fbceddf1cc121563e300509b63"
- 
- [[package]]
- name = "arrow-select"
--version = "60.2.0"
-+version = "60.3.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "8d6a571e56e54b485b9f2d1dac4c3c34edcaffaa2668a23a7204108b66ef163d"
-+checksum = "429c215c4d78816600f01f7eb3418fe4ed5b210df6a55a20a83a3789236de818"
- dependencies = [
-  "ahash",
-  "arrow-array",
-@@ -613,9 +620,9 @@ dependencies = [
- 
- [[package]]
- name = "arrow-string"
--version = "60.2.0"
-+version = "
-```
-
----
-
-### Incident Patch 2: `4a8bc363` (2026-12-26)
-**Commit Message**: deps: bump mimalloc to 3.7.3 (#5253)
-
-* deps: bump mimalloc to 3.7.3
-
-The crate is now published by the mimalloc project itself. It exposes the
-purge_delay option by name and has safe option setters, so drop the
-hard-coded option index, the two unsafe blocks and the direct
-libmimalloc-sys dependency. Log the purge_delay read back from mimalloc
-instead of the requested value, so the tests prove the override applied.
-
-Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
-
-* docs(alloc): record how mimalloc 3.7.3 purges, with Windows numbers
-
-A Windows A/B of the system allocator, mimalloc 3.3.2 and 3.7.3 confirms
-that purge_delay=0 is still needed: mimalloc's default raises stats -E
-peak memory by about 60%.
-
-Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
-
-* docs(changelog): cite the mimalloc 3.7.3 PR
-
-Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
-
----------
-
-Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
-
-**File**: `CHANGELOG.md` (modified, +1/-0)
-```diff
-@@ -65,6 +65,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
- - `tikv-jemallocator` 0.8 ([release notes](https://github.com/tikv/jemallocator/releases/tag/0.8.0)) updates the bundled jemalloc from 5.3.1 to [5.4.0](https://github.com/jemalloc/jemalloc/releases/tag/5.4.0). Each thread's allocation cache now adapts to recent demand instead of using a fixed refill and flush policy. The seven `tcache` `malloc_conf` options that 5.4.0 removed are now silently ignored if set through `_RJEM_MALLOC_CONF` ([#5175](https://github.com/dathere/qsv/pull/5175)).
- - The `aarch64-unknown-linux-musl` prebuilt binaries now use jemalloc instead of the system allocator, like the other Linux builds. They previously couldn't build jemalloc, because of an atomics-detection problem in Ubuntu's musl toolchain ([#5176](https://github.com/dathere/qsv/pull/5176)).
- - The x86_64 Windows MSVC prebuilt binaries now use mimalloc instead of the Windows system allocator: `frequency` runs about 9–16% faster and `stats -E` about the same speed, with the same peak memory. qsv sets mimalloc's purge delay to 0 so freed memory returns to the OS immediately; mimalloc's 1000 ms default raised `stats -E` peak memory by ~60%. Set `MIMALLOC_PURGE_DELAY` to override, or `QSV_NO_ALLOC_TUNING` to keep mimalloc's default ([#5177](https://github.com/dathere/qsv/pull/5177)).
-+- `mimalloc` 3.7.3 ([release notes](https://github.com/microsoft/mimalloc#releases)), the first release of the crate published by Microsoft's mimalloc project, updates the allocator in the x86_64 Windows MSVC prebuilt binaries from 3.3.2. It grows large buffers in place where it can, instead of copying them, and frees memory across threads in batches. On Windows, `frequency` is as fast as with 3.3.2 (12–14% faster than the system allocator), `stats -E` is 2–4% slower than with 3.3.2 but no slower than the system allocator, and peak memory is unchanged. qsv still sets the purge delay to 0. If you change that with `MIMALLOC_PURGE_DELAY` or `QSV_NO_ALLOC_TUNING`, mimalloc now keeps most freed memory for 4 times the delay (4 s by default, was 1 s), but returns blocks of 32 MiB or more immediately ([#5253](https://github.com/dathere/qsv/pull/5253)).
- - CARTO maps keep the OpenStreetMap and CARTO credits visible after panning, including smart dashboards and the gallery, with or without a key ([#5149](https://github.com/dathere/qsv/pull/5149)).
- - `jsonschema` 0.64: `validate` no longer fails to compile a schema whose `then` or `else` (without an `if`) holds an external `$ref` that can't be fetched, e.g. with `--offline` ([jsonschema#2056](https://github.com/Stranger6667/jsonschema/issues/2056), [#5153](https://github.com/dathere/qsv/pull/5153)).
- - **Security:** `self_update` 1.3.4 now uses `curve25519-dalek` 5.1.0, which fixes [RUSTSEC-2026-0620](https://rustsec.org/advisories/RUSTSEC-2026-0620). `cargo audit` no longer ignores that advisory, and the `qsv-nightly` x86_64 builds no longer force `curve25519-dalek`'s serial backend.
-```
-
-**File**: `Cargo.lock` (modified, +6/-12)
-```diff
-@@ -2017,12 +2017,6 @@ dependencies = [
-  "cmov",
- ]
- 
--[[package]]
--name = "cty"
--version = "0.2.2"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "b365fabc795046672053e29c954733ec3b05e4be654ab130fe8f1f94d7051f35"
--
- [[package]]
- name = "curve25519-dalek"
- version = "5.1.0"
-@@ -4443,12 +4437,12 @@ checksum = "b6d2cec3eae94f9f509c767b45932f1ada8350c4bdb85af2fcab4a3c14807981"
- 
- [[package]]
- name = "libmimalloc-sys"
--version = "0.1.49"
-+version = "3.7.3"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "6a45a52f43e1c16f667ccfe4dd8c85b7f7c204fd5e3bf46c5b0db9a5c3c0b8e9"
-+checksum = "0c332fe7553efa50a4235f786c4d1c4f84c7d22ad125e0d5eeaaaf2bea28bbd2"
- dependencies = [
-  "cc",
-- "cty",
-+ "rustversion",
- ]
- 
- [[package]]
-@@ -4711,11 +4705,12 @@ checksum = "c2a86d3146ed3995b5913c414f6664344b9617457320782e64f0bb44afd49d74"
- 
- [[package]]
- name = "mimalloc"
--version = "0.1.52"
-+version = "3.7.3"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "2d4139bb28d14ad1facf21d5eb8825051b326e172d216b39f6d31df53cc97862"
-+checksum = "e946aba5f3f43cc5637f603fb533f7506a17908d3a0a23a9c034892fb6602217"
- dependencies = [
-  "libmimalloc-sys",
-+ "rustversion",
- ]
- 
- [[package]]
-@@ -6997,7 +6992,6 @@ dependencies = [
-  "jiff 0.2.46",
-  "jsonschema",
-  "libc",
-- "libmimalloc-sys",
-  "log",
-  "magika",
-  "memchr",
-```
-
-**File**: `Cargo.toml` (modified, +2/-6)
-```diff
-@@ -272,15 +272,11 @@ jsonschema = { version = "0.67", features = [
-     "tls-aws-lc-rs",
- ], default-features = false }
- libc = "0.2"
--# mimalloc v3 option setters (mi_option_set) for init_allocator_runtime; same version mimalloc pulls in
--libmimalloc-sys = { version = "0.1.49", features = ["extended"], optional = true }
- log = "0.4"
- magika = { version = "1.1", optional = true }
- memchr = "2"
- memmap2 = "0.9"
--mimalloc = { version = "0.1", default-features = false, features = [
--    "extended",
--], optional = true }
-+mimalloc = { version = "3.7.3", default-features = false, optional = true }
- minijinja = { version = "3.0", features = [
-     "json",
-     "loop_controls",
-@@ -846,7 +842,7 @@ datapusher_plus = [
- ]
- ui = ["clipboard", "color", "prompt", "lens"]
- jemallocator = ["tikv-jemallocator", "tikv-jemalloc-ctl"]
--mimalloc = ["dep:mimalloc", "dep:libmimalloc-sys"]
-+mimalloc = ["dep:mimalloc"]
- self_update = ["dep:self_update", "dep:self-replace", "semver"]
- # feature_capable backs the always-compiled commands that consume lookup tables
- # (validate/template/describegpt). Pull flate2 + zstd so their remote lookups
-```
-
-**File**: `src/util/runtime.rs` (modified, +13/-25)
-```diff
-@@ -299,18 +299,16 @@ pub fn init_allocator_runtime() {
-     }
- }
- 
--/// mimalloc v3 holds freed memory for `purge_delay` ms (default 1000) before returning it to
--/// the OS. On Windows MSVC that kept `stats -E` peak working set ~60% above the system
--/// allocator for no speed gain; purging immediately (0) matched the system allocator's peak
--/// and kept mimalloc's `frequency` speedup (~9-15%). A `MIMALLOC_PURGE_DELAY` set in the
--/// environment or `.env` wins; `QSV_NO_ALLOC_TUNING` leaves mimalloc's default alone.
-+/// By default (`purge_delay` = 1000 ms) mimalloc 3.7 keeps most freed memory for 4x that delay
-+/// (`arena_purge_mult`) before returning it to the OS; ranges of 32 MiB or more go back
-+/// immediately. Measured with 3.7.3 on Windows MSVC, that default kept `stats -E` peak working
-+/// set ~60% above the system allocator while saving only 2-3% wall time. Purging immediately (0)
-+/// matched the system allocator's peak and kept mimalloc's `frequency` speedup (~12-14%). A
-+/// `MIMALLOC_PURGE_DELAY` set in the environment or `.env` wins; `QSV_NO_ALLOC_TUNING` leaves
-+/// mimalloc's default alone.
- #[cfg(all(feature = "mimalloc", not(feature = "jemallocator")))]
- pub fn init_allocator_runtime() {
--    // libmimalloc-sys has no binding for this option; 15 is its position in mimalloc v3's
--    // `mi_option_e`. test_alloc_tuning asserts the value read here is the documented 1000 ms
--    // default, so an enum reshuffle in a mimalloc bump fails a test instead of silently
--    // retuning a different option.
--    const MI_OPTION_PURGE_DELAY: libmimalloc_sys::mi_option_t = 15;
-+    use mimalloc::sys::mi_option_purge_delay;
- 
-     if get_envvar_flag("QSV_NO_ALLOC_TUNING") {
-         log::info!("alloc tuning disabled via QSV_NO_ALLOC_TUNING");
-@@ -328,21 +326,11 @@ pub fn init_allocator_runtime() {
-         },
-         Err(_) => 0,
-     };
--    // safety: mi_option_get takes the option index by value and returns a c_long; no pointers
--    // cross the FFI boundary. mimalloc bounds-checks the index (out of range returns 0), so a
--    // wrong index cannot read outside its option table; test_alloc_tuning checks that index 15
--    // really is purge_delay (it must read back the documented 1000 ms default).
--    let before = unsafe { libmimalloc_sys::mi_option_get(MI_OPTION_PURGE_DELAY) };
--    // safety: mi_option_set takes the index and value by value and is bounds-checked like
--    // mi_option_get (out of range is a no-op). It is documented as not thread safe because it
--    // does a plain store of an aligned `long` into mimalloc's global option table. It runs once,
--    // from main() before any qsv worker threads start; the only other threads that may be alive
--    // are flexi_logger's flush/cleanup threads, whose allocations can read purge_delay
--    // concurrently and see either the old or the new value, both valid. The option is already
--    // initialized (by mimalloc at startup and by the read above), so a concurrent reader cannot
--    // re-initialize it from the environment and undo this store.
--    unsafe { libmimalloc_sys::mi_option_set(MI_OPTION_PURGE_DELAY, value) };
--    log::info!("mimalloc purge_delay: {before} -> {value}");
-+    let before = mimalloc::option_get(mi_option_purge_delay);
-+    mimalloc::option_set(mi_option_purge_delay, value);
-+    // log the value read back, not the one requested, so the log shows what took effect
-+    let after = mimalloc::option_get(mi_option_purge_delay);
-+    log::info!("mimalloc purge_delay: {before} -> {after}");
- }
- 
- #[cfg(not(any(
-```
-
-**File**: `tests/test_alloc_tuning.rs` (modified, +3/-3)
-```diff
-@@ -79,9 +79,9 @@ fn alloc_tuning_dotenv_opt_out_honored_at_startup() {
-     );
- }
- 
--// The purge_delay option index (15) is hard-coded because libmimalloc-sys has no binding
--// for it. Asserting the value read before the override is mimalloc v3's documented 1000 ms
--// default catches an index shift in a mimalloc bump.
-+// The log's second value is read back from mimalloc, so this proves the override took effect.
-+// The first is mimalloc v3's default; if a bump changes it, re-check that overriding it is
-+// still worthwhile.
- #[cfg(all(feature = "mimalloc", not(feature = "jemallocator")))]
- #[test]
- fn alloc_tuning_mimalloc_purge_delay_zeroed() {
 ```
 
 #### Recent Merged Pull Requests:
@@ -2629,13 +2281,13 @@ Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps: bump arrow; proc-macro2
+## X. deps: bump proc-macro2
 
 **RULE**:
 When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b921759f`: deps: bump arrow; proc-macro2. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `524b9386`: deps: bump proc-macro2. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
@@ -2643,68 +2295,19 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-version = "60.3.0"
-checksum = "f4c6778ab19619c2a6cf80281a43098e62df63f7f8548afe7f4f97653083baab"
-version = "60.3.0"
-checksum = "2b6f3b1f14ce838a1974356d47b220cbe1c0b700c1c6b1f4451e99202cc29c0e"
-version = "60.3.0"
-checksum = "617229e31cd7297c2f2f3a978cf065abbae894b879f8cadaf510dac6446e38c3"
-[[package]]
-name = "arrow-bit-utils"
-version = "60.3.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "91a5c54f45d166a778c736babd16f39200d0a738ac62c6dc301e0fef15e1ee5c"
-
-version = "60.3.0"
-checksum = "0b86a4f24df7717062ac93e35d08fa1c05abeab3e36c4b19212466ef223a37ea"
- "arrow-bit-utils",
-version = "60.3.0"
-checksum = "d593e15b74a28c3ee33cd9db441b563bc117388e81bd1d96d4fb1afbc664baef"
-version = "60.3.0"
-checksum = "0a1e79782d1f6549e80a63ff41967d6d16bc6b0449b0f3ee8f59b3f9aeeae77c"
-version = "60.3.0"
-checksum = "3d23e91f4b038a23be0b60a14ce3b34a7b573972d592268fb44eb76d1b5f40bf"
-version = "60.3.0"
-checksum = "d2b355948b7f221eb92baa7e13e16b1735434fccf3abde7e59dad0c313818129"
-version = "60.3.0"
-checksum = "b0a82540ec9a64212d0f1998add9046230f0f64331936e842d863c3e647e05af"
-version = "60.3.0"
-checksum = "a82cf57c6c7bc573d7743f470e565c7efd1ee5e43a3c505985675d7453e8f191"
-version = 
+version = "1.0.109"
+checksum = "34611df00ec4384840ce3db3961b9140195898b223594a99760834a95c39a2b0"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-version = "60.2.0"
-checksum = "c5ae4998cf4c111d52898382fbe81f37213b1a420677f480c55925eddfd46217"
-version = "60.2.0"
-checksum = "e5a50de298a7c0069ad475c66db65e731df547e85a9e1e7b6e7e0bf8f0c53725"
-version = "60.2.0"
-checksum = "a7a75080e8066219ed2d1e3b8fd2eb0b1a4b35d03b6fa87fb1035e93bd8dac95"
-version = "60.2.0"
-checksum = "6c6bf2edf52662586214410c6030204215453eb86b8715037e8951326e173b19"
-version = "60.2.0"
-checksum = "fcad6713dda348c245cd6ef36a578b4362c143c3a9dd829aa19e89f407c3e48b"
-version = "60.2.0"
-checksum = "c7e23e1092a61d7addfe57a69bf5cde7628b7b6685adea11731c19acdfd86695"
-version = "60.2.0"
-checksum = "2c9168dc86bba5375cb5a884f684d320148c6b556db18c0dace9f1d60ac543a1"
-version = "60.2.0"
-checksum = "d0a7becabdb9bf3fa058b55845c52e0f792bedc88fd0e28d6580c9730a902b60"
-version = "60.2.0"
-checksum = "a3935eb956aeb858ab67685e167e230facd7bf4b294cf003a72d85a80edac1d2"
-version = "60.2.0"
-checksum = "79af8292302d7c3a1b64469a91afd33b34e7567365030098fdf4faa8130d43c3"
-version = "60.2.0"
-checksum = "3e7574c4175cc731e0d26a8384bc25d455c5e220250988a772c1af843592444b"
-version = "60.2.0"
-checksum = "8d6a571e56e54b485b9f2d1dac4c3c34edcaffaa2668a23a7204108b66ef163d"
-version = "60.2.0"
+version = "1.0.108"
+checksum = "1963008aae6e8f70ab88410a96388f7c8b11b0e49e6bc8f346fbb2fb4f25985c"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b921759f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `524b9386` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

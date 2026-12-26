@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-26T12:30:06.330Z",
+  "last_updated": "2026-12-26T12:54:16.192Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -350,14 +350,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-xingchen-agi-teleocr",
-      "content_hash": "66d3227e8daae07b82551706029003f57a920a3894e345159930579bee6a4079",
-      "verified_at": "2026-12-23T19:15:35.670Z",
+      "content_hash": "4e7f29df51bc7604d525b3fced1da0eee0ec8cdcc2ab033c3fb4f57c935e88ab",
+      "verified_at": "2026-12-26T12:53:58.297Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-23T19:15:35.670Z"
+      "last_updated": "2026-12-26T12:53:58.297Z"
     },
     "Qwen/Qwen-Image-2.1": {
       "repository": "Qwen/Qwen-Image-2.1",
@@ -3681,14 +3681,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dathere-qsv",
-      "content_hash": "a6979822a34b9b147be2b1dfc7a7b55d6725ea695a2a5cbedaa8194e60c38864",
-      "verified_at": "2026-12-26T02:29:22.704Z",
+      "content_hash": "5574a172b8340e620d2e67cd9b78e922fa1c6e66773105e1ba176f6077b62c6f",
+      "verified_at": "2026-12-26T12:54:16.192Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-26T02:29:22.704Z"
+      "last_updated": "2026-12-26T12:54:16.192Z"
     },
     "assistant-ui/assistant-ui": {
       "repository": "assistant-ui/assistant-ui",
@@ -3861,14 +3861,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-sharkdp-bat",
-      "content_hash": "3fd90b7181bb39988fe280666d924d9a8cf1300d1c71b063848ed5f2e13234b4",
-      "verified_at": "2026-12-25T18:16:11.365Z",
+      "content_hash": "9cbc7ea4fbd12073eefadd8d0160cc984eed450673ce88db811c8e4f4964687a",
+      "verified_at": "2026-12-26T12:54:00.663Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-25T18:16:11.365Z"
+      "last_updated": "2026-12-26T12:54:00.663Z"
     },
     "karakeep-app/karakeep": {
       "repository": "karakeep-app/karakeep",
@@ -3876,14 +3876,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-karakeep-app-karakeep",
-      "content_hash": "84aa9ab7da045a9b09a2dd709c192af5d9dc818ee32dc8c7949f6fd071d43bb0",
-      "verified_at": "2026-12-23T14:26:27.742Z",
+      "content_hash": "d64a09aef1e858bd944051a499a9e03608dba5f1b6ff45a732480cb50091b382",
+      "verified_at": "2026-12-26T12:54:06.334Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-23T14:26:27.742Z"
+      "last_updated": "2026-12-26T12:54:06.334Z"
     },
     "authzed/spicedb": {
       "repository": "authzed/spicedb",
@@ -4416,14 +4416,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-freenet-freenet-core",
-      "content_hash": "62162a78da29c090b3f924e4c591400ae431b389e0eda723c1f8ce6a188ac8b1",
-      "verified_at": "2026-12-25T20:49:27.220Z",
+      "content_hash": "983f2fc00733bef00383de20da0a7eb70e178d5db44dd64bca42cd89df9428c2",
+      "verified_at": "2026-12-26T12:54:12.378Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-25T20:49:27.220Z"
+      "last_updated": "2026-12-26T12:54:12.378Z"
     },
     "vearch/vearch": {
       "repository": "vearch/vearch",
@@ -9516,14 +9516,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-tursodatabase-turso",
-      "content_hash": "6c1725f0a11a7738bc9b2273fb7621669e03e6ea9d3381f5ef734682862c594a",
-      "verified_at": "2026-12-26T06:59:44.860Z",
+      "content_hash": "8bed864616793084a7bddfec9866cb43794a705a72def9ab2cf43433f062ca1a",
+      "verified_at": "2026-12-26T12:54:13.385Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-26T06:59:44.860Z"
+      "last_updated": "2026-12-26T12:54:13.385Z"
     },
     "carbon-design-system/carbon": {
       "repository": "carbon-design-system/carbon",
@@ -10701,14 +10701,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-pingcap-tidb",
-      "content_hash": "3a48ea26221637682d7f74c3050dcb2b49ec49b5525464ef557bbd69b30a48bc",
-      "verified_at": "2026-12-25T00:50:58.186Z",
+      "content_hash": "0fe2cfaf047d7c3cd0a5d99bffafef43f57aa6dc03020590b6952d4f2222cfff",
+      "verified_at": "2026-12-26T12:54:09.474Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-25T00:50:58.186Z"
+      "last_updated": "2026-12-26T12:54:09.474Z"
     },
     "neondatabase/neon": {
       "repository": "neondatabase/neon",

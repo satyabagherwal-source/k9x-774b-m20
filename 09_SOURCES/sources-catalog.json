@@ -305,8 +305,8 @@
     "sourceUrl": "https://huggingface.co/XingChen-AGI/TeleOCR",
     "sourceVersion": "hf-xingchen-agi-teleocr",
     "license": "Open-Source",
-    "contentHash": "66d3227e8daae07b82551706029003f57a920a3894e345159930579bee6a4079",
-    "lastHarvestedAt": "2026-12-23T19:15:35.661Z",
+    "contentHash": "4e7f29df51bc7604d525b3fced1da0eee0ec8cdcc2ab033c3fb4f57c935e88ab",
+    "lastHarvestedAt": "2026-12-26T12:53:58.287Z",
     "learningId": "learn-huggingface-xingchen-agi-teleocr"
   },
   "hf-qwen-qwen-image-2.1": {
@@ -2363,10 +2363,10 @@
     "repository": "dathere/qsv",
     "platform": "github",
     "sourceUrl": "https://github.com/dathere/qsv",
-    "sourceVersion": "b921759f",
+    "sourceVersion": "524b9386",
     "license": "NOASSERTION",
-    "contentHash": "a6979822a34b9b147be2b1dfc7a7b55d6725ea695a2a5cbedaa8194e60c38864",
-    "lastHarvestedAt": "2026-12-26T02:29:22.690Z",
+    "contentHash": "5574a172b8340e620d2e67cd9b78e922fa1c6e66773105e1ba176f6077b62c6f",
+    "lastHarvestedAt": "2026-12-26T12:54:16.182Z",
     "learningId": "learn-github-dathere-qsv"
   },
   "assistant-ui-assistant-ui": {
@@ -2483,20 +2483,20 @@
     "repository": "sharkdp/bat",
     "platform": "github",
     "sourceUrl": "https://github.com/sharkdp/bat",
-    "sourceVersion": "fe0ba833",
+    "sourceVersion": "902b7eb3",
     "license": "Apache-2.0",
-    "contentHash": "3fd90b7181bb39988fe280666d924d9a8cf1300d1c71b063848ed5f2e13234b4",
-    "lastHarvestedAt": "2026-12-25T18:16:11.351Z",
+    "contentHash": "9cbc7ea4fbd12073eefadd8d0160cc984eed450673ce88db811c8e4f4964687a",
+    "lastHarvestedAt": "2026-12-26T12:54:00.654Z",
     "learningId": "learn-github-sharkdp-bat"
   },
   "karakeep-app-karakeep": {
     "repository": "karakeep-app/karakeep",
     "platform": "github",
     "sourceUrl": "https://github.com/karakeep-app/karakeep",
-    "sourceVersion": "8be59b31",
+    "sourceVersion": "2cc28986",
     "license": "AGPL-3.0",
-    "contentHash": "84aa9ab7da045a9b09a2dd709c192af5d9dc818ee32dc8c7949f6fd071d43bb0",
-    "lastHarvestedAt": "2026-12-23T14:26:27.726Z",
+    "contentHash": "d64a09aef1e858bd944051a499a9e03608dba5f1b6ff45a732480cb50091b382",
+    "lastHarvestedAt": "2026-12-26T12:54:06.324Z",
     "learningId": "learn-github-karakeep-app-karakeep"
   },
   "authzed-spicedb": {
@@ -2853,10 +2853,10 @@
     "repository": "freenet/freenet-core",
     "platform": "github",
     "sourceUrl": "https://github.com/freenet/freenet-core",
-    "sourceVersion": "46f022e2",
+    "sourceVersion": "20b0f978",
     "license": "NOASSERTION",
-    "contentHash": "62162a78da29c090b3f924e4c591400ae431b389e0eda723c1f8ce6a188ac8b1",
-    "lastHarvestedAt": "2026-12-25T20:49:27.209Z",
+    "contentHash": "983f2fc00733bef00383de20da0a7eb70e178d5db44dd64bca42cd89df9428c2",
+    "lastHarvestedAt": "2026-12-26T12:54:12.369Z",
     "learningId": "learn-github-freenet-freenet-core"
   },
   "vearch-vearch": {
@@ -7033,10 +7033,10 @@
     "repository": "tursodatabase/turso",
     "platform": "github",
     "sourceUrl": "https://github.com/tursodatabase/turso",
-    "sourceVersion": "13d878c7",
+    "sourceVersion": "c1021adc",
     "license": "MIT",
-    "contentHash": "2ca527ebad35893fb5d9b87d9868f7b460e9ec358f88d388c47a59e49c82c5e5",
-    "lastHarvestedAt": "2026-12-25T03:30:21.704Z",
+    "contentHash": "8bed864616793084a7bddfec9866cb43794a705a72def9ab2cf43433f062ca1a",
+    "lastHarvestedAt": "2026-12-26T12:54:13.376Z",
     "learningId": "learn-github-tursodatabase-turso"
   },
   "flux-iac-tofu-controller": {
@@ -7103,10 +7103,10 @@
     "repository": "pingcap/tidb",
     "platform": "github",
     "sourceUrl": "https://github.com/pingcap/tidb",
-    "sourceVersion": "e25fbf9a",
+    "sourceVersion": "accfa465",
     "license": "Apache-2.0",
-    "contentHash": "3a48ea26221637682d7f74c3050dcb2b49ec49b5525464ef557bbd69b30a48bc",
-    "lastHarvestedAt": "2026-12-25T00:50:58.177Z",
+    "contentHash": "0fe2cfaf047d7c3cd0a5d99bffafef43f57aa6dc03020590b6952d4f2222cfff",
+    "lastHarvestedAt": "2026-12-26T12:54:09.465Z",
     "learningId": "learn-github-pingcap-tidb"
   },
   "neondatabase-neon": {

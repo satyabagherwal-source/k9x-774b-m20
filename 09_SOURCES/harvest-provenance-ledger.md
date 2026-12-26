@@ -22023,3 +22023,10 @@ Every entry in this ledger must capture:
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `99f57368` | Multi-dimensional audit evidence | 2026-12-26T12:08:32.569Z |
 | `learn-huggingface-meta-llama-llama-3-1-8b-instruct` | `https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct` | `hf-meta-ll` | Multi-dimensional audit evidence | 2026-12-26T12:30:06.320Z |
 | `learn-dom-f-1de03d6c` | `project://hf-meta-llama-llama-3.1-8b-instruct` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-meta-llama-llama-3.1-8b-instruct-learnings.md` | 2026-12-26T12:30:43.937Z |
+| `learn-huggingface-xingchen-agi-teleocr` | `https://huggingface.co/XingChen-AGI/TeleOCR` | `hf-xingche` | Multi-dimensional audit evidence | 2026-12-26T12:53:58.287Z |
+| `learn-github-sharkdp-bat` | `https://github.com/sharkdp/bat` | `902b7eb3` | Multi-dimensional audit evidence | 2026-12-26T12:54:00.654Z |
+| `learn-github-karakeep-app-karakeep` | `https://github.com/karakeep-app/karakeep` | `2cc28986` | Multi-dimensional audit evidence | 2026-12-26T12:54:06.324Z |
+| `learn-github-pingcap-tidb` | `https://github.com/pingcap/tidb` | `accfa465` | Multi-dimensional audit evidence | 2026-12-26T12:54:09.465Z |
+| `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `20b0f978` | Multi-dimensional audit evidence | 2026-12-26T12:54:12.369Z |
+| `learn-github-tursodatabase-turso` | `https://github.com/tursodatabase/turso` | `c1021adc` | Multi-dimensional audit evidence | 2026-12-26T12:54:13.376Z |
+| `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `524b9386` | Multi-dimensional audit evidence | 2026-12-26T12:54:16.182Z |
