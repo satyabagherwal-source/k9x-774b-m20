@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-26T18:37:44.172Z",
-  "total_cycles_completed": 20669,
-  "total_learnings_persisted": 20669,
-  "total_rules_promoted": 17388,
+  "last_updated": "2026-12-26T18:55:38.509Z",
+  "total_cycles_completed": 20671,
+  "total_learnings_persisted": 20671,
+  "total_rules_promoted": 17389,
   "history": [
-    {
-      "timestamp": "2026-12-25T10:28:53.499Z",
-      "repository": "xingrui7878-crypto/LokoSpace-AI-Desktop",
-      "learningId": "learn-github-xingrui7878-crypto-lokospace-ai-desktop",
-      "promotedRulesCount": 3,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-25T10:29:03.502Z",
-      "repository": "freenet/freenet-core",
-      "learningId": "learn-github-freenet-freenet-core",
-      "promotedRulesCount": 3,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-25T10:29:03.636Z",
       "repository": "flyhero/antumi",
@@ -1403,6 +1389,20 @@
       "repository": "NucleoidAI/Nucleoid",
       "learningId": "learn-github-nucleoidai-nucleoid",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-26T18:55:25.461Z",
+      "repository": "Comfy-Org/Qwen-Image-2.1",
+      "learningId": "learn-huggingface-comfy-org-qwen-image-2-1",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-26T18:55:38.509Z",
+      "repository": "authelia/authelia",
+      "learningId": "learn-github-authelia-authelia",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

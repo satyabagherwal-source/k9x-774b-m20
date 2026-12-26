@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-26T18:37:53.270Z",
+  "last_updated": "2026-12-26T18:55:54.242Z",
   "directives": [
     {
       "id": "CD-001",
@@ -193341,11 +193341,11 @@
       "domain_letter": "G"
     },
     {
-      "id": "CD-78H5",
+      "id": "CD-5DHE",
       "directive_title": "message_edit, message_delete: Fix time limits under client clock skew.",
       "source_repo": "zulip-zulip-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-78H5-message_edit-message_delete-fix-time-limits-under-client-clock-skew.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-5DHE-message_edit-message_delete-fix-time-limits-under-client-clock-skew.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-26",
@@ -193799,6 +193799,35 @@
       "source_repo": "nucleoidai-nucleoid",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-D6CB84-nuc-273-interactive-error-trace-toggle.md",
+      "staged_date": "2026-12-26"
+    },
+    {
+      "id": "CD-5BQD",
+      "directive_title": "build(deps): update dependency i18next to v27.2.17",
+      "source_repo": "authelia-authelia-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-5BQD-build-deps-update-dependency-i18next-to-v27-2-17.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-26",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-95B267",
+      "directive_title": "build(deps): update dependency i18next to v27.2.17",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "authelia-authelia",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-95B267-build-deps-update-dependency-i18next-to-.md",
+      "staged_date": "2026-12-26"
+    },
+    {
+      "id": "CD-REV-032136",
+      "directive_title": "message_edit, message_delete: Fix time limits under client clock skew.",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zulip-zulip",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-032136-message-edit-message-delete-fix-time-lim.md",
       "staged_date": "2026-12-26"
     }
   ]

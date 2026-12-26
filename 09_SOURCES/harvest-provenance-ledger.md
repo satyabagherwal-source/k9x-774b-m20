@@ -22071,3 +22071,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-taichuai-zdtaichu5-0-9b` | `https://huggingface.co/TaichuAI/ZDTaichu5.0-9B` | `hf-taichua` | Multi-dimensional audit evidence | 2026-12-26T18:37:28.225Z |
 | `learn-github-openreplay-openreplay` | `https://github.com/openreplay/openreplay` | `45c85ab7` | Multi-dimensional audit evidence | 2026-12-26T18:37:35.521Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `438985a8` | Multi-dimensional audit evidence | 2026-12-26T18:37:44.058Z |
+| `learn-huggingface-comfy-org-qwen-image-2-1` | `https://huggingface.co/Comfy-Org/Qwen-Image-2.1` | `hf-comfy-o` | Multi-dimensional audit evidence | 2026-12-26T18:55:25.452Z |
+| `learn-github-authelia-authelia` | `https://github.com/authelia/authelia` | `2e6726c6` | Multi-dimensional audit evidence | 2026-12-26T18:55:38.500Z |

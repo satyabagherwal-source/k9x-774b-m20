@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261224-FC2I",
-    "timestamp": "2026-12-24T04:04:30.810Z",
-    "repository": "google-bert/bert-base-uncased",
-    "learningId": "learn-huggingface-google-bert-bert-base-uncased",
-    "contentHash": "3677193894ae0d78d54c875d7b21f1e3d3187914bde39978d6eeec9a7b84202b",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261224-FISL",
-    "timestamp": "2026-12-24T04:04:39.525Z",
-    "repository": "dosco/deeporg",
-    "learningId": "learn-github-dosco-deeporg",
-    "contentHash": "da968dd56029107379dc28e1b3e300e43664de0d47f78cd33da4cc0f64f6eaf6",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261224-0TN3",
     "timestamp": "2026-12-24T04:21:13.359Z",
     "repository": "BAAI/bge-m3",
@@ -7492,6 +7462,36 @@
     "contentHash": "9724e78b52b2f4b5a504229861ca8a185043889c82284c2673f9555b0d3f043f",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261226-4R9I",
+    "timestamp": "2026-12-26T18:55:25.446Z",
+    "repository": "Comfy-Org/Qwen-Image-2.1",
+    "learningId": "learn-huggingface-comfy-org-qwen-image-2-1",
+    "contentHash": "69e772ec913affdd1fbc4065dd88ddea001cc371d7e823251158dba0adfa5458",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261226-51BX",
+    "timestamp": "2026-12-26T18:55:38.493Z",
+    "repository": "authelia/authelia",
+    "learningId": "learn-github-authelia-authelia",
+    "contentHash": "fada076d9ab153c64651d5466603b5b88b6295dd89b0f98821953729fa471423",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

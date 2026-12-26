@@ -57,17 +57,17 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-26T17:05:13.019Z",
+    "lastChecked": "2026-12-26T18:55:36.656Z",
     "revisionIdentifier": "a397b067",
-    "lastVerified": "2026-12-26T17:05:13.019Z"
+    "lastVerified": "2026-12-26T18:55:36.656Z"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-26T18:37:48.356Z",
-    "lastVerified": "2026-12-26T18:37:48.356Z",
+    "lastChecked": "2026-12-26T18:55:42.942Z",
+    "lastVerified": "2026-12-26T18:55:42.942Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -1908,5 +1908,67 @@
     "lastChecked": "2026-12-26T18:37:37.473Z",
     "revisionIdentifier": "171c7a9e",
     "lastVerified": "2026-12-26T18:37:37.473Z"
+  },
+  "flox-flox": {
+    "name": "flox",
+    "officialUrl": "https://github.com/flox/flox",
+    "lastChecked": "2026-12-26T18:55:21.742Z",
+    "revisionIdentifier": "dbdd59a1",
+    "lastVerified": "2026-12-26T18:55:21.742Z"
+  },
+  "hf-comfy-org-qwen-image-2.1": {
+    "name": "Comfy-Org/Qwen-Image-2.1",
+    "officialUrl": "https://huggingface.co/Comfy-Org/Qwen-Image-2.1",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-26T18:55:24.181Z",
+    "lastVerified": "2026-12-26T18:55:24.181Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-comfy-org-qwen-image-2-1",
+    "contentHash": "69e772ec913affdd1fbc4065dd88ddea001cc371d7e823251158dba0adfa5458",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "alibaba-formily": {
+    "name": "formily",
+    "officialUrl": "https://github.com/alibaba/formily",
+    "lastChecked": "2026-12-26T18:55:27.132Z",
+    "revisionIdentifier": "d9a46442",
+    "lastVerified": "2026-12-26T18:55:27.132Z"
+  },
+  "nats-io-nats.go": {
+    "name": "nats.go",
+    "officialUrl": "https://github.com/nats-io/nats.go",
+    "lastChecked": "2026-12-26T18:55:29.196Z",
+    "revisionIdentifier": "bb9a25c9",
+    "lastVerified": "2026-12-26T18:55:29.196Z"
+  },
+  "authelia-authelia": {
+    "name": "authelia/authelia",
+    "officialUrl": "https://github.com/authelia/authelia",
+    "sourceType": "github",
+    "technology": "Go",
+    "lastChecked": "2026-12-26T18:55:36.092Z",
+    "lastVerified": "2026-12-26T18:55:36.092Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-authelia-authelia",
+    "contentHash": "fada076d9ab153c64651d5466603b5b88b6295dd89b0f98821953729fa471423",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 9,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "infiniflow-infinity": {
+    "name": "infinity",
+    "officialUrl": "https://github.com/infiniflow/infinity",
+    "lastChecked": "2026-12-26T18:55:34.151Z",
+    "revisionIdentifier": "4eab5f9b",
+    "lastVerified": "2026-12-26T18:55:34.151Z"
   }
 }

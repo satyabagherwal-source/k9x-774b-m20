@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-26T18:37:53.640Z",
+  "last_updated": "2026-12-26T18:55:54.758Z",
   "total_records": 4859,
   "domains": {
     "A": {
@@ -10674,8 +10674,8 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-learnings-architecture-intelligence-zulip-zulip-learnings-core-invar.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "b3d655232e5c5b350e0e881b463c1bbf1a16475d54b407cdbf565d84adf634fd",
-      "created_at": "2026-12-26T17:05:22.959Z"
+      "content_hash": "d3a3e9362dbf8aaed8319eb3e7b9f2a3a957dfc4e30fb7fe823208ecefceb39d",
+      "created_at": "2026-12-26T18:55:54.758Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -11418,8 +11418,8 @@
       "title": "Research & Knowledge Intelligence: Comfy-Org/Qwen-Image-2.1 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-comfy-org-qwen-image-2-1-research-knowledge-intelligence-comfy-org-qwen-image.md",
       "repository": "Comfy-Org/Qwen-Image-2.1",
-      "content_hash": "580d28dda57cffa9ac2c899b7fd238e48e94d11f4f5dfba4c2d6503cb620e90e",
-      "created_at": "2026-12-23T23:07:54.714Z"
+      "content_hash": "d07cf50c845e6f480bb7789b7b0d2dcb90c2ac88ad5d363fdf72da6b12e53e23",
+      "created_at": "2026-12-26T18:55:26.031Z"
     },
     "domain_intelligence-technical-construction-intelligence-makecindy-cindy-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-makecindy-cindy-core-invariants",
@@ -11487,8 +11487,8 @@
       "title": "Research & Knowledge Intelligence: hf-comfy-org-qwen-image-2.1-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-comfy-org-qwen-image-2-1-learnings-research-knowledge-intelligence-hf-comfy-o.md",
       "repository": "hf-comfy-org-qwen-image-2.1-learnings",
-      "content_hash": "245188739aa83cb78360262ef6c78c409c46bd2df12f5086938379afa7c4530a",
-      "created_at": "2026-12-23T23:08:17.644Z"
+      "content_hash": "7633f99184907e9880621c849f13e69206d9adb0292f20bbf3de67318567e7a0",
+      "created_at": "2026-12-26T18:55:43.918Z"
     },
     "domain_intelligence-technical-construction-intelligence-makecindy-cindy-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-makecindy-cindy-learnings-core-invariants",
@@ -87646,8 +87646,8 @@
       "title": "Technical Construction Intelligence: authelia/authelia Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-authelia-authelia-technical-construction-intelligence-authelia-authelia-core-inv.md",
       "repository": "authelia/authelia",
-      "content_hash": "0554d9a9f03bb06c12ad31506f0eb3814e9bb75643b1753f7de69bd42ef25811",
-      "created_at": "2026-12-26T01:40:27.214Z"
+      "content_hash": "c69f2a0585fa433068b722b2c097fcc4b0f15efe2a71ec51b2b4b3bc4c110cf5",
+      "created_at": "2026-12-26T18:55:39.548Z"
     },
     "domain_intelligence-technical-construction-intelligence-authelia-authelia-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-authelia-authelia-learnings-core-invariants",
@@ -87655,8 +87655,8 @@
       "title": "Technical Construction Intelligence: authelia-authelia-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-authelia-authelia-learnings-technical-construction-intelligence-authelia-autheli.md",
       "repository": "authelia-authelia-learnings",
-      "content_hash": "87a13166dc859953cbd9bd0661bafd165f8bb5ac6e6a89e04b5ce0b64bdeba83",
-      "created_at": "2026-12-26T01:40:48.567Z"
+      "content_hash": "85f6f02a569b340a8d56eba087f4443ee93ee46e41e538a1ba028b22223e0d74",
+      "created_at": "2026-12-26T18:55:52.449Z"
     },
     "DOM-D-4B9A7362": {
       "record_id": "DOM-D-4B9A7362",
