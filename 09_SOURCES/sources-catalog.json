@@ -5073,10 +5073,10 @@
     "repository": "trinodb/trino",
     "platform": "github",
     "sourceUrl": "https://github.com/trinodb/trino",
-    "sourceVersion": "7168becd",
+    "sourceVersion": "9e06724a",
     "license": "Apache-2.0",
-    "contentHash": "c2e36be73bb654e22ef9c0b7876ac4f97f58b8e062b2927d93b3929c9d795cef",
-    "lastHarvestedAt": "2026-12-24T14:28:39.067Z",
+    "contentHash": "2b78ba3ca409371bd3f82dc0efe21ab7625caf90165b2ff8bda31be8b1fff26c",
+    "lastHarvestedAt": "2026-12-26T00:25:09.333Z",
     "learningId": "learn-github-trinodb-trino"
   },
   "pinterest-gestalt": {
@@ -8703,10 +8703,10 @@
     "repository": "yshrsmz/BuildKonfig",
     "platform": "github",
     "sourceUrl": "https://github.com/yshrsmz/BuildKonfig",
-    "sourceVersion": "715242fe",
+    "sourceVersion": "cf62f8a4",
     "license": "Apache-2.0",
-    "contentHash": "ddfffe5f6a9dafb4323d74654abe3b323da4738329edfd09a4405985b91bb17f",
-    "lastHarvestedAt": "2026-12-22T01:25:37.979Z",
+    "contentHash": "9e42e10374676fab61aea11b3da6587b3a0c2fc37b19e728f4ae238871ae6e11",
+    "lastHarvestedAt": "2026-12-26T00:24:57.995Z",
     "learningId": "learn-github-yshrsmz-buildkonfig"
   },
   "aliarifsoydas-sitemap-checker": {
@@ -8783,10 +8783,10 @@
     "repository": "tmolavi/siteprobe",
     "platform": "github",
     "sourceUrl": "https://github.com/tmolavi/siteprobe",
-    "sourceVersion": "bea973d7",
+    "sourceVersion": "2359009a",
     "license": "MIT",
-    "contentHash": "028e3a72c91863d49d0e8e1389121999ba58cc2551bd89f7190655796acb5630",
-    "lastHarvestedAt": "2026-12-20T22:34:58.515Z",
+    "contentHash": "a3109ee13034d38e19ffa2bcb0cc74b767bbfa68803ffd309163c59241e56915",
+    "lastHarvestedAt": "2026-12-26T00:24:56.639Z",
     "learningId": "learn-github-tmolavi-siteprobe"
   },
   "realm-realm-kotlin": {

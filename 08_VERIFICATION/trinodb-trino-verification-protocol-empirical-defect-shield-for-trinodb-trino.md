@@ -4,22 +4,22 @@
 {
   "source_repository": "trinodb/trino",
   "source_url": "https://github.com/trinodb/trino",
-  "source_version": "7168becd",
+  "source_version": "9e06724a",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-24T14:28:39.547Z",
+  "timestamp": "2026-12-26T00:25:09.862Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-trinodb-trino",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [trinodb/trino](https://github.com/trinodb/trino) (Revision: `7168becd`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-24T14:28:39.547Z`  
+> **Provenance**: Harvested from [trinodb/trino](https://github.com/trinodb/trino) (Revision: `9e06724a`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-26T00:25:09.862Z`  
 > **Learning ID**: `learn-github-trinodb-trino`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `trinodb/trino` (Commit: `7168becd`)
+- **Target Repository**: `trinodb/trino` (Commit: `9e06724a`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/trinodb-trino-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/trinodb/trino](https://github.com/trinodb/trino))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-24T14:28:36.978Z  
+> **Harvest Timestamp**: 2026-12-26T00:25:06.844Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Official repository of Trino, the distributed SQL query engine for big data, formerly known as PrestoSQL (https://trino.io)
 - **Primary Language / Ecosystem**: Java
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 13627 stars
+- **Stars / Engagement**: 13628 stars
 
 ---
 
@@ -1865,376 +1865,324 @@ export const SqlBlock = ({ language, code }) => {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `346309b6` (2026-12-23)
-**Commit Message**: Fix exchange hang with even request multiplier
+### Incident Patch 1: `9e06724a` (2026-12-25)
+**Commit Message**: Fix Parquet statistics of extreme timestamps
 
-With query-level retries, the coordinator reads query results and
-worker output through deduplicating exchanges, whose buffer reports
-unlimited free space. The exchange client multiplied that by the
-concurrent request multiplier to decide how many requests to start,
-and the product overflowed: an odd multiplier wrapped to a large
-positive budget, but an even one wrapped negative. Those exchanges
-then never started a request, so a query running with query-level
-retries never returned its results, already on its first attempt.
-The default multiplier of 3 hid the bug.
+The smallest timestamps in microseconds can be read, but converting
+them for the comparison with a filter overflowed, and the query failed
+because of corrupted statistics. Extreme values in milliseconds had the
+same problem.
 
-Saturate the product instead of letting it wrap.
+Read the data without using statistics that cannot be converted.
 
-**File**: `core/trino-main/src/main/java/io/trino/operator/DirectExchangeClient.java` (modified, +4/-1)
+**File**: `lib/trino-parquet/src/main/java/io/trino/parquet/predicate/TupleDomainParquetPredicate.java` (modified, +14/-2)
 ```diff
-@@ -49,6 +49,7 @@
+@@ -479,7 +479,13 @@ private static Domain getDomain(
+                         return Domain.create(ValueSet.all(type), hasNullValue);
+                     }
  
- import static com.google.common.base.Preconditions.checkArgument;
- import static com.google.common.base.Preconditions.checkState;
-+import static com.google.common.math.LongMath.saturatedMultiply;
- import static java.util.Objects.requireNonNull;
- 
- @ThreadSafe
-@@ -120,6 +121,7 @@ public DirectExchangeClient(
-         this.buffer = requireNonNull(buffer, "buffer is null");
-         this.maxResponseSize = maxResponseSize;
-         this.maxResponseContentLength = requireNonNull(maxResponseContentLength, "maxResponseContentLength is null");
-+        checkArgument(concurrentRequestMultiplier > 0, "concurrentRequestMultiplier must be at least 1: %s", concurrentRequestMultiplier);
-         this.concurrentRequestMultiplier = concurrentRequestMultiplier;
-         this.maxErrorDuration = maxErrorDuration;
-         this.acknowledgePages = acknowledgePages;
-@@ -289,13 +291,14 @@ synchronized int scheduleRequestIfNecessary()
-         long reservedBytesForScheduledClients = runningClients.stream()
-                 .mapToLong(HttpPageBufferClient::getAverageRequestSizeInBytes)
-                 .sum();
-+        long maxBytesToRequest = saturatedMultiply(neededBytes, concurrentRequestMultiplier) - reservedBytesForScheduledClients;
-         long projectedBytesToBeRequested = 0;
-         int clientCount = 0;
- 
-         Iterator<HttpPageBufferClient> clientIterator = queuedClients.iterator();
-         while (clientIterator.hasNext()) {
-             HttpPageBufferClient client = clientIterator.next();
--            if (projectedBytesToBeRequested >= neededBytes * concurrentRequestMultiplier - reservedBytesForScheduledClients) {
-+            if (projectedBytesToBeRequested >= maxBytesToRequest) {
-                 break;
+-                    rangesBuilder.addValue(timestampEncoder.getTimestamp(decodeInt96Timestamp(Binary.fromConstantByteArray(minSlice.getBytes()))));
++                    try {
++                        rangesBuilder.addValue(timestampEncoder.getTimestamp(decodeInt96Timestamp(Binary.fromConstantByteArray(minSlice.getBytes()))));
++                    }
++                    catch (ArithmeticException e) {
++                        // The conversion overflows for values near the limits of the type, so these statistics are not used
++                        return Domain.create(ValueSet.all(type), hasNullValue);
++                    }
+                 }
+                 return Domain.create(rangesBuilder.build(), hasNullValue);
              }
-             projectedBytesToBeRequested += client.getAverageRequestSizeInBytes();
+@@ -512,7 +518,13 @@ private static Domain getDomain(
+                         }
+                     }
+ 
+-                    rangesBuilder.addRangeInclusive(timestampEncoder.getTimestamp(min), timestampEncoder.getTimestamp(max));
++                    try {
++                        rangesBuilder.addRangeInclusive(timestampEncoder.getTimestamp(min), timestampEncoder.getTimestamp(max));
++                    }
++                    catch (ArithmeticException e) {
++                        // The conversion overflows for values near the limits of the type, so these statistics are not used
++                        return Domain.create(ValueSet.all(type), hasNullValue);
++                    }
+                 }
+                 return Domain.create(rangesBuilder.build(), hasNullValue);
+             }
 ```
 
-**File**: `core/trino-main/src/test/java/io/trino/operator/TestDirectExchangeClient.java` (modified, +49/-0)
+**File**: `lib/trino-parquet/src/test/java/io/trino/parquet/TestTupleDomainParquetPredicate.java` (modified, +8/-1)
 ```diff
-@@ -1108,6 +1108,55 @@ public void testScheduleWhenThereIsPendingClient()
-         assertThat(exchangeClient.getRunningClients()).hasSize(1);
+@@ -711,6 +711,10 @@ private void testTimestampInt96(int precision, LocalDateTime baseTime, Object ba
+         assertThat(getDomain(columnDescriptor, timestampType, 10, timestampColumnStats(baseTime, baseTime), ID, UTC)).isEqualTo(singleValue(timestampType, baseDomainValue));
+         // INT96 binary ranges ignored when min <> max
+         assertThat(getDomain(columnDescriptor, timestampType, 10, timestampColumnStats(baseTime.minusSeconds(10), baseTime), ID, UTC)).isEqualTo(create(ValueSet.all(timestampType), false));
++
++        // the conversion of the smallest microseconds overflows
++        LocalDateTime smallestTime = LocalDateTime.of(-290308, 12, 21, 19, 59, 5, 224192000);
++        assertThat(getDomain(columnDescriptor, timestampType, 10, timestampColumnStats(smallestTime, smallestTime), ID, UTC)).isEqualTo(create(ValueSet.all(timestampType), false));
      }
  
-+    @Test
-+    public void testScheduleWhenBufferIsUnbounded()
-+    {
-+        DataSize maxResponseSize = DataSize.of(8, Unit.MEGABYTE);
+     @Test
+@@ -775,6 +779,9 @@ else if (baseDomainValue instanceof LongTimestamp longTimestamp) {
+         long maxValue = toEpochWithPrecision(maxTime, parquetPrecision);
+         assertThat(getDomain(columnDescriptor, timestampType, 10, longColumnStats(minValue, minValue), ID, UTC)).isEqualTo(singleValue(timestampType, baseDomainValue));
+         assertThat(getDomain(columnDescriptor, timestampType, 10, longColumnStats(minValue, maxValue), ID, UTC)).isEqualTo(create(ValueSet.ofRanges(range(timestampType, baseDomainValue, true, maxDomainValue, true)), false));
 +
-+        URI locationOne = URI.create("http://localhost:8080");
-+        URI locationTwo = URI.create("http://localhost:8081");
-+        MockExchangeRequestProcessor processor = new MockExchangeRequestProcessor(maxResponseSize);
-+
-+        HttpPageBufferClient firstClient = createHttpPageBufferClient(processor, maxResponseSize, locationOne, new MockClientCallback());
-+        HttpPageBufferClient secondClient = createHttpPageBufferClient(processor, maxResponseSize, locationTwo, new MockClientCallback());
-+
-+        // a large first response would use up any bounded budget, so the second client is scheduled only if the budget stays unlimited
-+        firstClient.requestSucceeded(DataSize.of(1, Unit.PETABYTE).toBytes());
-+        // an unlimited capacity times an even multiplier is the product that used to wrap negative
-+        int evenMultiplier = 2;
-+
-+        // the query retry buffer always reports unlimited free capacity
-+        @SuppressWarnings("resource")
-+        DirectExchangeClient exchangeClient = new DirectExchangeClient(
-+                "localhost",
-+                DataIntegrityVerification.ABORT,
-+                new DeduplicatingDirectExchangeBuffer(
-+                        scheduler,
-+                        DataSize.of(1, Unit.MEGABYTE),
-+                        RetryPolicy.QUERY,
-+                        new ExchangeManagerRegistry(OpenTelemetry.noop(), Tracing.noopTracer(), new SecretsResolver(ImmutableMap.of()), new ExchangeManagerConfig()),
-+                        Optional.empty(),
-+                        new QueryId("query"),
-+                        Span.getInvalid(),
-+                        createRandomExchangeId()),
-+                maxResponseSize,
-+                MAX_RESPONSE_CONTENT_LENGTH,
-+                evenMultiplier,
-+                new Duration(1, TimeUnit.MINUTES),
-+                true,
-+                new TestingHttpClient(processor, scheduler),
-+                scheduler,
-+                new SimpleLocalMemoryContext(newSimpleAggregatedMemoryContext(), "test"),
-+                pageBufferClientCallbackExecutor,
-+                (_, _) -> {});
-+        exchangeClient.getAllClients().putAll(Map.of(locationOne, firstClient, locationTwo, secondClient));
-+        exchangeClient.getQueuedClients().addAll(ImmutableList.of(firstClient, secondClient));
-+
-+        int clientCount = exchangeClient.scheduleRequestIfNecessary();
-+        assertThat(clientCount).isEqualTo(2);
-+        assertThat(exchangeClient.getRunningClients()).hasSize(2);
-+    }
-+
-     private HttpPageBufferClient createHttpPageBufferClient(TestingHttpClient.Processor processor, DataSize expectedMaxSize, URI location, HttpPageBufferClient.ClientCallback callback)
-     {
-         return new HttpPageBufferClient(
++        // the conversion of the smallest and largest values may overflow
++        assertThat(getDomain(columnDescriptor, timestampType, 10, longColumnStats(Long.MIN_VALUE, Long.MAX_VALUE), ID, UTC).contains(singleValue(timestampType, baseDomainValue))).isTrue();
+     }
+ 
+     @Test
+@@ -853,7 +860,7 @@ private static byte[] toParquetEncoding(LocalDateTime timestamp)
+ 
+         Slice slice = Slices.allocate(12);
+         slice.setLong(0, timeOfDayNanos);
+-        slice.setInt(8, millisToJulianDay(timestamp.atZone(ZoneOffset.UTC).toInstant().toEpochMilli()));
++        slice.setInt(8, millisToJulianDay(startOfDay));
+         return slice.byteArray();
+     }
+ 
 ```
 
 ---
 
-### Incident Patch 2: `20c82e6f` (2026-12-24)
-**Commit Message**: Fix flaky Hive multiple-file insert test
+### Incident Patch 2: `c0ba1f5e` (2026-12-24)
+**Commit Message**: Fix BenchmarkTransformKey and BenchmarkTransformValue
 
-The Hive multiple-file insert test has failed 10 of 105 CI and merge
-queue runs since December 22, and none of about 580 runs before. It
-guarded against a writer keeping the memory of every file it closed
-by running under a 100 MB per-node limit. The writer's node also held
-a 32 MB output buffer, a 32 MB local exchange, and an exchange client
-that fetches up to 12 MB per response past its 4 MB target, so the
-node sat near the limit whatever the writer held, and the test failed
-with those buffers, not the writer, on top.
+Both benchmarks failed during JMH @Setup with ClassCastException
+(Integer cannot be cast to Long/Double) because createChannel passed
+an int position to writeNativeValue for BIGINT and DOUBLE keys.
+BenchmarkTransformValue also failed during setup when resolving
+transform_values because it passed a unary (T) -> T lambda type
+instead of a binary (K, V) -> BOOLEAN lambda matching its comparison
+body.
 
-Assert the table writer's peak memory instead, and drop the node limit.
-The writer peaks near 1.5 MB; keeping closed files' memory raises it to
-about 52 MB or more.
-
-**File**: `plugin/trino-hive/src/test/java/io/trino/plugin/hive/BaseHiveConnectorTest.java` (modified, +9/-2)
+**File**: `core/trino-main/src/test/java/io/trino/operator/scalar/BenchmarkTransformKey.java` (modified, +4/-1)
 ```diff
-@@ -39,6 +39,7 @@
- import io.trino.metastore.PrincipalPrivileges;
- import io.trino.metastore.Storage;
- import io.trino.metastore.Table;
-+import io.trino.operator.OperatorStats;
- import io.trino.spi.connector.CatalogSchemaTableName;
- import io.trino.spi.connector.ColumnMetadata;
- import io.trino.spi.connector.Constraint;
-@@ -2687,7 +2688,14 @@ public void testUnpartitionedInsertWithMultipleFiles()
-                     "AS " +
-                     "SELECT * " +
-                     "FROM tpch.sf1.orders";
--            assertUpdate(singleWriterWithTinyTargetFileSize(), createTargetTable, "SELECT 1500000");
-+            MaterializedResultWithPlan result = getQueryRunner().executeWithPlan(singleWriterWithTinyTargetFileSize(), createTargetTable);
-+            assertThat(result.result().getUpdateCount()).hasValue(1500000);
-+
-+            // the single writer closes a file for every page, so memory kept by closed files would grow with the file count
-+            OperatorStats tableWriterStats = getQueryInfo(getQueryRunner(), result).getQueryStats().getOperatorSummaries().stream()
-+                    .filter(summary -> summary.getOperatorType().equals("TableWriterOperator"))
-+                    .collect(onlyElement());
-+            assertThat(tableWriterStats.getPeakUserMemoryReservation()).isLessThan(DataSize.of(20, MEGABYTE));
-         }
-         finally {
-             assertUpdate("DROP TABLE IF EXISTS " + tableName);
-@@ -2699,7 +2707,6 @@ private Session singleWriterWithTinyTargetFileSize()
-         return Session.builder(getSession())
-                 .setSystemProperty("task_min_writer_count", "1")
-                 .setSystemProperty("task_scale_writers_enabled", "false")
--                .setSystemProperty("query_max_memory_per_node", "100MB")
-                 .setCatalogSessionProperty(catalog, "target_max_file_size", "1B")
-                 .build();
-     }
+@@ -140,19 +140,22 @@ private static Block createChannel(int positionCount, MapType mapType, Type elem
+         {
+             MapBlockBuilder mapBlockBuilder = mapType.createBlockBuilder(null, 1);
+             mapBlockBuilder.buildEntry((keyBuilder, valueBuilder) -> {
++                Object key;
+                 Object value;
+                 for (int position = 0; position < positionCount; position++) {
+                     if (elementType.equals(BIGINT)) {
++                        key = (long) position;
+                         value = ThreadLocalRandom.current().nextLong();
+                     }
+                     else if (elementType.equals(DOUBLE)) {
++                        key = (double) position;
+                         value = ThreadLocalRandom.current().nextDouble();
+                     }
+                     else {
+                         throw new UnsupportedOperationException();
+                     }
+                     // Use position as the key to avoid collision
+-                    writeNativeValue(elementType, keyBuilder, position);
++                    writeNativeValue(elementType, keyBuilder, key);
+                     writeNativeValue(elementType, valueBuilder, value);
+                 }
+             });
+```
+
+**File**: `core/trino-main/src/test/java/io/trino/operator/scalar/BenchmarkTransformValue.java` (modified, +4/-3)
+```diff
+@@ -57,6 +57,7 @@
+ import static io.trino.memory.context.AggregatedMemoryContext.newSimpleAggregatedMemoryContext;
+ import static io.trino.spi.function.OperatorType.LESS_THAN;
+ import static io.trino.spi.type.BigintType.BIGINT;
++import static io.trino.spi.type.BooleanType.BOOLEAN;
+ import static io.trino.spi.type.DoubleType.DOUBLE;
+ import static io.trino.spi.type.TypeUtils.writeNativeValue;
+ import static io.trino.spi.type.VarcharType.VARCHAR;
+@@ -125,7 +126,7 @@ public void setup()
+             MapType mapType = mapType(elementType, elementType);
+             ResolvedFunction resolvedFunction = functionResolution.resolveFunction(
+                     name,
+-                    fromTypes(mapType, new FunctionType(ImmutableList.of(elementType), elementType)));
++                    fromTypes(mapType, new FunctionType(ImmutableList.of(elementType, elementType), BOOLEAN)));
+             ResolvedFunction lessThan = functionResolution.resolveOperator(LESS_THAN, ImmutableList.of(elementType, elementType));
+             projectionsBuilder.add(call(
+                     resolvedFunction,
+@@ -150,11 +151,11 @@ private static Block createChannel(int positionCount, MapType mapType, Type elem
+                 Object value;
+                 for (int position = 0; position < positionCount; position++) {
+                     if (elementType.equals(BIGINT)) {
+-                        key = position;
++                        key = (long) position;
+                         value = ThreadLocalRandom.current().nextLong();
+                     }
+                     else if (elementType.equals(DOUBLE)) {
+-                        key = position;
++                        key = (double) position;
+                         value = ThreadLocalRandom.current().nextDouble();
+                     }
+                     else if (elementType.equals(VARCHAR)) {
 ```
 
 ---
 
-### Incident Patch 3: `b735b535` (2026-12-22)
-**Commit Message**: Fix missing rows in joins after a task retry
+### Incident Patch 3: `248329f3` (2026-12-25)
+**Commit Message**: Fix encrypted Parquet reads that skip pages
 
-A failed build task could report a dynamic filter domain built from
-partial input. The coordinator then ignored the domain of the retried
-task and pruned matching probe rows.
+Each page of an encrypted Parquet column is bound to its position in the
+column chunk. When the column index skipped pages, the reader counted
+only the pages it read, so it used the wrong position for every page
+after a skipped one, and the query failed with a tag mismatch.
 
-**File**: `core/trino-main/src/main/java/io/trino/operator/TaskContext.java` (modified, +4/-0)
+Decrypt a page with its position among all pages of the column chunk.
+
+**File**: `lib/trino-parquet/src/main/java/io/trino/parquet/DataPage.java` (modified, +3/-0)
 ```diff
-@@ -441,6 +441,10 @@ public int getFullGcCount()
- 
-     public void updateDomains(Map<DynamicFilterId, Domain> dynamicFilterDomains)
-     {
-+        // A terminating task may have read only part of its input, and with task retries the coordinator keeps the first domain it gets
-+        if (isTerminatingOrDone()) {
-+            return;
-+        }
-         dynamicFiltersCollector.updateDomains(dynamicFilterDomains);
+@@ -44,6 +44,9 @@ public int getValueCount()
+         return valueCount;
      }
  
++    /**
++     * @return the position of this page among all data pages of its column chunk, including the pages skipped with a column index
++     */
+     public int getPageIndex()
+     {
+         return pageIndex;
 ```
 
-**File**: `core/trino-main/src/test/java/io/trino/execution/TestSqlTask.java` (modified, +41/-0)
+**File**: `lib/trino-parquet/src/main/java/io/trino/parquet/reader/FilteredOffsetIndex.java` (modified, +6/-0)
 ```diff
-@@ -19,6 +19,7 @@
- import com.google.common.collect.ImmutableSet;
- import com.google.common.util.concurrent.Futures;
- import com.google.common.util.concurrent.ListenableFuture;
-+import com.google.common.util.concurrent.SettableFuture;
- import io.airlift.configuration.secrets.SecretsResolver;
- import io.airlift.stats.CounterStat;
- import io.airlift.stats.TestingGcMonitor;
-@@ -51,6 +52,8 @@
- import org.junit.jupiter.api.TestInstance;
- import org.junit.jupiter.api.Timeout;
- import org.junit.jupiter.api.parallel.Execution;
-+import org.junit.jupiter.params.ParameterizedTest;
-+import org.junit.jupiter.params.provider.EnumSource;
- 
- import java.net.URI;
- import java.util.Optional;
-@@ -479,6 +482,44 @@ public void testDynamicFilterFetchAfterTaskDone()
-         assertThat(versionedDynamicFilters.getDynamicFilterDomains()).isEqualTo(ImmutableMap.of(DYNAMIC_FILTER_SOURCE_ID, Domain.none(BIGINT)));
+@@ -68,6 +68,12 @@ public int getCompressedPageSize(int pageIndex)
+         return offsetIndex.getCompressedPageSize(indexMap[pageIndex]);
      }
  
-+    @ParameterizedTest
-+    @EnumSource(value = TaskState.class, names = {"ABORTING", "CANCELING", "FAILING"})
-+    @Timeout(30)
-+    public void testTerminatingTaskReportsNoDynamicFilter(TaskState terminatingState)
-+            throws Exception
-+    {
-+        SqlTask sqlTask = createInitialTask();
-+        sqlTask.updateTask(
-+                TEST_SESSION,
-+                Span.getInvalid(),
-+                Optional.of(PLAN_FRAGMENT_WITH_DYNAMIC_FILTER_SOURCE),
-+                ImmutableMap.of(),
-+                // no split, so the task terminates before any driver of the dynamic filter source exists
-+                ImmutableList.of(new SplitAssignment(TABLE_SCAN_NODE_ID, ImmutableSet.of(), false)),
-+                PipelinedOutputBuffers.createInitial(PARTITIONED).withBuffer(OUT, 0).withNoMoreBufferIds(),
-+                ImmutableMap.of(),
-+                false);
-+        // runs after the task execution's listener for the same state, which closes the dynamic filter source
-+        SettableFuture<Void> terminatingStateNotified = SettableFuture.create();
-+        sqlTask.addStateChangeListener(state -> {
-+            if (state == terminatingState) {
-+                terminatingStateNotified.set(null);
-+            }
-+        });
-+
-+        switch (terminatingState) {
-+            case ABORTING -> sqlTask.abort();
-+            case CANCELING -> sqlTask.cancel();
-+            case FAILING -> sqlTask.failed(new Exception("test"));
-+            default -> throw new IllegalArgumentException("Unexpected terminating state: " + terminatingState);
-+        }
-+        terminatingStateNotified.get();
-+
-+        TaskContext taskContext = sqlTask.getQueryContext().getTaskContextByTaskId(sqlTask.getTaskId());
-+        assertThat(taskContext.getCurrentDynamicFilterDomains().getDynamicFilterDomains()).isEmpty();
-+        assertThat(sqlTask.getTaskStatus().dynamicFiltersVersion()).isEqualTo(INITIAL_DYNAMIC_FILTERS_VERSION);
-+    }
-+
-     private SqlTask createInitialTask()
-     {
-         return createInitialTask(taskNotificationExecutor);
-```
-
-**File**: `testing/trino-faulttolerant-tests/src/test/java/io/trino/faulttolerant/TestFaultTolerantDynamicFilterTaskRetry.java` (added, +143/-0)
-```diff
-@@ -0,0 +1,143 @@
-+/*
-+ * Licensed under the Apache License, Version 2.0 (the "License");
-+ * you may not use this file except in compliance with the License.
-+ * You may obtain a copy of the License at
-+ *
-+ *     http://www.apache.org/licenses/LICENSE-2.0
-+ *
-+ * Unless required by applicable law or agreed to in writing, software
-+ * distributed under the License is distributed on an "AS IS" BASIS,
-+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+ * See the License for the specific language governing permissions and
-+ * limitations under the License.
-+ */
-+package io.trino.faulttolerant;
-+
-+import com.google.common.collect.ImmutableList;
-+import io.trino.Session;
-+import io.trino.connector.MockConnectorFactory;
-+import io.trino.connector.MockConnectorPlugin;
-+import io.trino.execution.FailureInjector;
-+import io.trino.execution.SqlTaskManager;
-+import io.trino.execution.TestingFailureInjectionConfig;
-+import io.trino.execution.TestingFailureInjector;
-+import io.trino.plugin.memory.MemoryQueryRunner;
-+import io.trino.spi.connector.ColumnMetadata;
-+import io.trino.spi.connector.ConnectorSplit;
-+import io.trino.spi.connector.ConnectorSplitSource;
-+import io.trino.spi.connector.DynamicFilterSnapshot;
-+import io.trino.spi.connector.FixedSplitSource;
-+import io.trino.testing.AbstractTestQueryFramework;
-+import io.trino.testing.FaultTolerantExecutionConnectorTestHelper;
-+import io.trino.testing.QueryRunner;
-+import org.junit.jupiter.api.Test;
-+import org.junit.jupiter.api.Timeout;
-+
-+import java.util.List;
-+import java.util.Optional;
-+import java.util.UUID;
-+import java.util.concurrent.CompletableFuture;
-+import java.util.concurrent.ExecutorService;
-+import java.util.concurrent.Future;
-+
-+import static com.google.inject.multibindings.OptionalBinder.newOptionalBinder;
-+import static io.trino.execution.FailureInjector.InjectedFailureType.TASK_FAILURE;
-+import static io.trino.spi.ErrorType.INTERNAL_ERROR;
-+import static io.trino.spi.type.BigintType.BIGINT;
-+import static io.trino.testing.assertions.Assert.assertEventually;
-+import static io.trino.tpch.TpchTable.REGION;
-+import static java.util.concurrent.CompletableFuture.completedFuture;
-+import static java.util.concurrent.Executors.newSingleThreadExecutor;
-+import static org.assertj.core.api.Assertions.assertThat;
-+
-+final class TestFaultTolerantDynamicFilterTaskRetry
-+        extends AbstractTestQueryFramework
-+{
-+    private static final int BUILD_STAGE_ID = 2;
-+
-+    private final CompletableFuture<Void> secondBuildSplitReleased = new CompletableFuture<>();
-+
 +    @Override
-+    protected QueryRunner createQueryRunner()
-+            throws Exception
++    public int getPageOrdinal(int pageIndex)
 +    {
-+        return MemoryQueryRunner.builder()
-+                .setWorkerCount(0)
-+                .setExtraProperties(FaultTolerantExecutionConnectorTestHelper.getExtraProperties())
-+                // Lets the build task start before the second split is released
-+                .addExtraProperty("query.min-schedule-split-batch-size", "1")
-+                .withExchange("filesystem")
-+                .setInitialTables(ImmutableList.of(REGION))
-+                .setAdditionalModule(binder -> newOptionalBinder(binder, FailureInjector.class).setBinding()
-+                        .toInstance(new TestingFailureInjector(new TestingFailureInjectionConfig())))
-+                .setAdditionalSetup(queryRunner -> {
-+                    queryRunner.installPlugin(new MockConnectorPlugin(MockConnectorFactory.builder()
-+                            .withGetColumns(_ -> ImmutableList.of(new ColumnMetadata("regionkey", BIGINT)))
-+                            .withSplitSources(_ -> Optional.of(createBuildSplitSource()))
-+                            .withData((_, split) -> ImmutableList.of(ImmutableList.of(((BuildSplit) split).key())))
-+                            .build()));
-+                    queryRunner.createCatalog("mock", "mock");
-+                })
-+                .build();
++        return offsetIndex.getPageOrdinal(indexMap[pageIndex]);
 +    }
 +
-+    @Test
-+    @Timeout(120)
-+    void testJoinReturnsAllRowsWhenBuildTaskFailsBeforeReadingAllSplits()
-+            throws Exception
+     @Override
+     public long getFirstRowIndex(int pageIndex)
+     {
+```
+
+**File**: `lib/trino-parquet/src/main/java/io/trino/parquet/reader/ParquetColumnChunkIterator.java` (modified, +10/-4)
+```diff
+@@ -152,12 +152,12 @@ public Page next()
+                 }
+                 case DATA_PAGE -> {
+                     checkPageOffset(pageOffset, OptionalInt.empty());
+-                    result = readDataPageV1(pageHeader, uncompressedPageSize, compressedPageSize, getFirstRowIndex(dataPageCount, offsetIndex), dataPageCount);
++                    result = readDataPageV1(pageHeader, uncompressedPageSize, compressedPageSize, getFirstRowIndex(dataPageCount, offsetIndex), getDataPageOrdinal());
+                     ++dataPageCount;
+                 }
+                 case DATA_PAGE_V2 -> {
+                     checkPageOffset(pageOffset, OptionalInt.of(pageHeader.getData_page_header_v2().getNum_rows()));
+-                    result = readDataPageV2(pageHeader, uncompressedPageSize, compressedPageSize, getFirstRowIndex(dataPageCount, offsetIndex), dataPageCount);
++                    result = readDataPageV2(pageHeader, uncompressedPageSize, compressedPageSize, getFirstRowIndex(dataPageCount, offsetIndex), getDataPageOrdinal());
+                     ++dataPageCount;
+                 }
+                 default -> {
+@@ -247,7 +247,7 @@ private byte[] getPageHeaderAAD()
+         checkState(decryptionContext.isPresent());
+ 
+         if (dataPageHeaderAad != null) {
+-            AesCipherUtils.quickUpdatePageAAD(dataPageHeaderAad, dataPageCount);
++            AesCipherUtils.quickUpdatePageAAD(dataPageHeaderAad, getDataPageOrdinal());
+             return dataPageHeaderAad;
+         }
+ 
+@@ -256,10 +256,16 @@ private byte[] getPageHeaderAAD()
+                 ModuleType.DataPageHeader,
+                 metadata.getRowGroupOrdinal(),
+                 metadata.getColumnOrdinal(),
+-                dataPageCount);
++                getDataPageOrdinal());
+         return dataPageHeaderAad;
+     }
+ 
++    // The offset index has only the pages to read, but a page is encrypted with its position among all data pages of the column chunk
++    private int getDataPageOrdinal()
 +    {
-+        String traceToken = UUID.randomUUID().toString();
-+        Session session = Session.builder(getSession())
-+                .setTraceToken(Optional.of(traceToken))
-+                .build();
-+        SqlTaskManager taskManager = getDistributedQueryRunner().getCoordinator().getTaskManager();
++        return offsetIndex == null ? dataPageCount : offsetIndex.getPageOrdinal(dataPageCount);
++    }
 +
-+        try (ExecutorService executor = newSingleThreadExecutor()) {
-+            Future<?> query = executor.submit(() -> assertQueryStats(
-+                    session,
-+                    "SELECT regionkey FROM region JOIN mock.default.build USING (regionkey)",
-+                    stats -> assertThat(stats.getFailedTasks()).isEqualTo(1),
-+                    result -> assertThat(result.getOnlyColumn()).containsExactlyInAnyOrder(2L, 3L)));
-+            try {
-+                assertEventually(() -> assertThat(taskManager.getAllTaskInfo())
-+                        .filter
+     private byte[] getDictionaryPageHeaderAAD()
+     {
+         checkState(decryptionContext.isPresent());
+```
+
+**File**: `lib/trino-parquet/src/test/java/io/trino/parquet/crypto/TestParquetEncryption.java` (modified, +35/-1)
+```diff
+@@ -29,6 +29,7 @@
+ import io.trino.spi.block.Block;
+ import io.trino.spi.block.IntArrayBlock;
+ import io.trino.spi.connector.SourcePage;
++import io.trino.spi.predicate.Domain;
+ import io.trino.spi.predicate.TupleDomain;
+ import io.trino.testing.services.junit.SequentialMethods;
+ import org.apache.hadoop.conf.Configuration;
+@@ -631,6 +632,28 @@ void encryptedBloomFilterPruningTwoColumns()
+         }
+     }
+ 
++    @Test
++    void encryptedColumnIndexPruning()
++            throws IOException
++    {
++        File file = createTempFile("pme-column-index", ".parquet").toFile();
++        file.deleteOnExit();
++
++        writeSingleColumnFile(file, /*compressed*/ false, /*encryptFooter*/ true, /*columnEncryptedWithFooterKey*/ false, Optional.empty(), () -> range(0, 1000), OptionalInt.empty(), OptionalInt.empty());
++
++        List<Integer> values = readSingleColumnFile(
++                file,
++                new TestingKeyRetriever(Optional.of(KEY_FOOT), Optional.of(KEY_AGE), Optional.empty()),
++                /*checkFooterIntegrity*/ true,
++                Optional.empty(),
++                Domain.multipleValues(INTEGER, List.of(350L, 750L)));
++
++        // the pages before, between, and after the matching pages are skipped
++        assertThat(values)
++                .contains(350, 750)
++                .doesNotContain(0, 550, 999);
++    }
++
+     /**
+      * Single‑column writer with knobs.
+      */
+@@ -877,6 +900,17 @@ private static List<Integer> readSingleColumnFile(
+             boolean checkFooterIntegrity,
+             Optional<byte[]> aadPrefix)
+             throws IOException
++    {
++        return readSingleColumnFile(file, keyRetriever, checkFooterIntegrity, aadPrefix, Domain.all(INTEGER));
++    }
++
++    private static List<Integer> readSingleColumnFile(
++            File file,
++            DecryptionKeyRetriever keyRetriever,
++            boolean checkFooterIntegrity,
++            Optional<byte[]> aadPrefix,
++            Domain ageDomain)
++            throws IOException
+     {
+         ParquetDataSource source = new FileParquetDataSource(file, ParquetReaderOptions.builder().build());
+ 
+@@ -897,7 +931,7 @@ private static List<Integer> readSingleColumnFile(
+         Map<List<String>, ColumnDescriptor> byPath = ImmutableMap.of(
+                 ImmutableList.of("age"), descriptor);
+ 
+-        TupleDomain<ColumnDescriptor> domain = TupleDomain.all();
++        TupleDomain<ColumnDescriptor> domain = TupleDomain.withColumnDomains(ImmutableMap.of(descriptor, ageDomain));
+         TupleDomainParquetPredicate predicate = new TupleDomainParquetPredicate(
+                 domain, ImmutableList.of(descriptor), UTC);
+ 
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #33024** (closed): Databricks (@Yogi776)
-- **PR #33023** (2026-12-24): Apply Parquet writer config to Delta checkpoints (@raunaqmorarka)
-- **PR #33012** (2026-12-24): Fix missing S3 UploadPart metrics (@tbaeg)
-- **PR #33009** (closed): Skip unneeded operands in tiled projections (@dain)
-- **PR #33008** (closed): Merge OR row selections through a bitmap (@dain)
-- **PR #33003** (closed): Split projections between tiles and other code (@dain)
+- **PR #33071** (2026-12-26): Fix Parquet statistics of extreme timestamps (@dain)
+- **PR #33070** (2026-12-26): Fix encrypted Parquet reads that skip pages (@dain)
+- **PR #33069** (2026-12-26): Find negative zero with bloom filters (@dain)
+- **PR #33068** (2026-12-26): Fix statistics of padded short decimals (@dain)
+- **PR #33055** (2026-12-24): Temporarily disable JDK 28-ea on CI (@dain)
+- **PR #33047** (2026-12-25): Fix negated Regulator columnar filters (@wendigo)
 
 ---
 
@@ -2254,34 +2202,45 @@ task and pruned matching probe rows.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. exchange hang with even request multiplier
+## X. Parquet statistics of extreme timestamps
 
 **RULE**:
-When implementing operations in `core/trino-main/src/main/java/io/trino/operator/DirectExchangeClient.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in trinodb/trino. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `lib/trino-parquet/src/main/java/io/trino/parquet/predicate/TupleDomainParquetPredicate.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in trinodb/trino. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `346309b6`: exchange hang with even request multiplier. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `9e06724a`: Parquet statistics of extreme timestamps. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `core/trino-main/src/main/java/io/trino/operator/DirectExchangeClient.java`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `lib/trino-parquet/src/main/java/io/trino/parquet/predicate/TupleDomainParquetPredicate.java`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-import static com.google.common.math.LongMath.saturatedMultiply;
-        checkArgument(concurrentRequestMultiplier > 0, "concurrentRequestMultiplier must be at least 1: %s", concurrentRequestMultiplier);
-        long maxBytesToRequest = saturatedMultiply(neededBytes, concurrentRequestMultiplier) - reservedBytesForScheduledClients;
-            if (projectedBytesToBeRequested >= maxBytesToRequest) {
+                    try {
+                        rangesBuilder.addValue(timestampEncoder.getTimestamp(decodeInt96Timestamp(Binary.fromConstantByteArray(minSlice.getBytes()))));
+                    }
+                    catch (ArithmeticException e) {
+                        // The conversion overflows for values near the limits of the type, so these statistics are not used
+                        return Domain.create(ValueSet.all(type), hasNullValue);
+                    }
+                    try {
+                        rangesBuilder.addRangeInclusive(timestampEncoder.getTimestamp(min), timestampEncoder.getTimestamp(max));
+                    }
+                    catch (ArithmeticException e) {
+                        // The conversion overflows for values near the limits of the type, so these statistics are not used
+                        return Domain.create(ValueSet.all(type), hasNullValue);
+                    }
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```java
 // Induced defect failure mode:
-            if (projectedBytesToBeRequested >= neededBytes * concurrentRequestMultiplier - reservedBytesForScheduledClients) {
+                    rangesBuilder.addValue(timestampEncoder.getTimestamp(decodeInt96Timestamp(Binary.fromConstantByteArray(minSlice.getBytes()))));
+                    rangesBuilder.addRangeInclusive(timestampEncoder.getTimestamp(min), timestampEncoder.getTimestamp(max));
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `346309b6` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `9e06724a` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

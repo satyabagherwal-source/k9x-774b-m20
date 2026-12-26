@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-22T01:25:59.805Z",
+  "timestamp": "2026-12-26T00:25:18.565Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-yshrsmz-buildkonfig-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [yshrsmz-buildkonfig-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-22T01:25:59.805Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-26T00:25:18.565Z`  
 > **Learning ID**: `LEARN-EVO-yshrsmz-buildkonfig-learnings`
 
 
@@ -28,10 +28,10 @@ The following architectural invariants have been empirically discovered and reco
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/yshrsmz-buildkonfig-learnings.md`  
 > **Source**: github ([https://github.com/yshrsmz/BuildKonfig](https://github.com/yshrsmz/BuildKonfig))  
-> **Source Version**: `715242fe`  
+> **Source Version**: `cf62f8a4`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-22T01:25:36.372Z  
+> **Timestamp**: 2026-12-26T00:24:56.101Z  
 > **Learning ID**: `learn-github-yshrsmz-buildkonfig`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/yshrsmz-buildkonfig-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/yshrsmz/BuildKonfig](https://github.com/yshrsmz/BuildKonfig))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-22T01:25:36.366Z  
+> **Harvest Timestamp**: 2026-12-26T00:24:56.093Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -92,31 +92,30 @@ The following architectural invariants have been empirically discovered and reco
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f34f3651` (2026-12-19)
-**Commit Message**: fix(deps): update dependency com.android.tools.build:gradle to v9.5.3 (#392)
+### Incident Patch 1: `cf62f8a4` (2026-12-22)
+**Commit Message**: chore(deps): update gradle to v9.9.4 (#402)
 
 Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
 
-**File**: `gradle/libs.versions.toml` (modified, +1/-1)
+**File**: `gradle/wrapper/gradle-wrapper.properties` (modified, +1/-1)
 ```diff
-@@ -1,7 +1,7 @@
- [versions]
- kotlin = "2.4.21"
- dokka = "2.3.1"
--android = "9.5.1"
-+android = "9.5.3"
- ksp = "2.3.14"
- 
- [libraries]
+@@ -1,6 +1,6 @@
+ distributionBase=GRADLE_USER_HOME
+ distributionPath=wrapper/dists
+-distributionUrl=https\://services.gradle.org/distributions/gradle-9.9.3-all.zip
++distributionUrl=https\://services.gradle.org/distributions/gradle-9.9.4-all.zip
+ networkTimeout=10000
+ retries=0
+ retryBackOffMs=500
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #402** (2026-12-22): chore(deps): update gradle to v9.9.4 (@renovate[bot])
 - **PR #401** (2026-12-19): chore(deps): update dependency org.jetbrains.dokka to v2.3.1 (@renovate[bot])
 - **PR #400** (2026-12-19): feat: generate additional objects registered in konfigs (@yshrsmz)
 - **PR #399** (2026-12-12): refactor(plugin): model generated objects as a list of task inputs (@yshrsmz)
 - **PR #398** (2026-12-12): fix(compiler): fail the build when writing a generated file fails (@yshrsmz)
 - **PR #397** (closed): feat: support internal BuildKonfig fields (@mvanhorn)
-- **PR #395** (2026-12-07): chore(deps): update gradle to v9.9.3 (@renovate[bot])
 
 ---
 
@@ -136,31 +135,31 @@ Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps): update dependency com.android.tools.build:gradle to v9.5.3
+## X. deps): update gradle to v9.9.4
 
 **RULE**:
-When implementing operations in `gradle/libs.versions.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in yshrsmz/BuildKonfig. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `gradle/wrapper/gradle-wrapper.properties`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in yshrsmz/BuildKonfig. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f34f3651`: deps): update dependency com.android.tools.build:gradle to v9.5.3. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `cf62f8a4`: deps): update gradle to v9.9.4. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `gradle/libs.versions.toml`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `gradle/wrapper/gradle-wrapper.properties`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-android = "9.5.3"
+distributionUrl=https\://services.gradle.org/distributions/gradle-9.9.4-all.zip
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```kotlin
 // Induced defect failure mode:
-android = "9.5.1"
+distributionUrl=https\://services.gradle.org/distributions/gradle-9.9.3-all.zip
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f34f3651` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `cf62f8a4` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

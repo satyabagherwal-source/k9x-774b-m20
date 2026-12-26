@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-20T22:35:55.999Z",
+  "timestamp": "2026-12-26T00:25:15.945Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-tmolavi-siteprobe-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [tmolavi-siteprobe-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-20T22:35:55.999Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-26T00:25:15.945Z`  
 > **Learning ID**: `LEARN-EVO-tmolavi-siteprobe-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain J (Search & Distribution Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), F (Design Intelligence)
-- **Confidence Rating**: 80%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), E (Creative Intelligence), F (Design Intelligence)
+- **Confidence Rating**: 83%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from tmolavi-siteprobe-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/tmolavi-siteprobe-learnings.md`  
 > **Source**: github ([https://github.com/tmolavi/siteprobe](https://github.com/tmolavi/siteprobe))  
-> **Source Version**: `bea973d7`  
+> **Source Version**: `2359009a`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-20T22:34:56.368Z  
+> **Timestamp**: 2026-12-26T00:24:55.224Z  
 > **Learning ID**: `learn-github-tmolavi-siteprobe`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tmolavi-siteprobe-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tmolavi/siteprobe](https://github.com/tmolavi/siteprobe))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-20T22:34:56.249Z  
+> **Harvest Timestamp**: 2026-12-26T00:24:55.059Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -773,205 +773,274 @@ class CustomCopyrightCheck(BaseCheck):
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `bea973d7` (2026-12-18)
-**Commit Message**: fix(schema): unwrap JSON-LD @graph & multi-type; feat(checks): add unsafe target=_blank and duplicate alt checks + update 5-lang READMEs
+### Incident Patch 1: `2359009a` (2026-12-24)
+**Commit Message**: feat(geo): add AI search vs training bot separation, Content-Signal parsing, and 5-lang README updates
 
-**File**: `README.ar.md` (modified, +2/-2)
+**File**: `README.ar.md` (modified, +7/-0)
 ```diff
-@@ -17,8 +17,8 @@
- ## المزايا الرئيسية
+@@ -81,3 +81,10 @@ siteprobe verify ./siteprobe-report/audit.json --repo /path/to/project
+ - **[أداة مجانية لذكاء الويب وتحليل السيو وGEO](https://molavi.pro/ar/tools/web-intelligence)** — أداة تحليل مجانية عبر المتصفح لفحص السيو التقني وحالة SSR وجاهزية GEO.
  
- - **زاحف AsyncIO:** طابور ذكي متوافق مع `robots.txt` وخرائط الموقع مع تخزين SQLite.
--- **تدقيق السيو التقني وSSR/Hydration:** فحص رموز HTTP، وسلاسل إعادة التوجيه، والروابط القانونية، ومقارنة مخرجات الخادم مع DOM العميل.
--- **التحقق من Schema.org وجاهزية GEO / AEO:** فحص JSON-LD وتوجيهات زواحف الذكاء الاصطناعي (`OAI-SearchBot` و`PerplexityBot` و`ClaudeBot`) وملف `/llms.txt`.
-+- **تدقيق السيو التقني وSSR/Hydration:** فحص رموز HTTP، وسلاسل إعادة التوجيه، والروابط القانونية، وروابط `target="_blank"` المفتقرة لـ `noopener/noreferrer`، وتكرار نصوص `alt`، ومقارنة مخرجات الخادم مع DOM العميل.
-+- **التحقق من Schema.org وجاهزية GEO / AEO:** فحص JSON-LD (بما في ذلك هياكل `@graph` وتعدد `@type`) وتوجيهات زواحف الذكاء الاصطناعي (`OAI-SearchBot` و`PerplexityBot` و`ClaudeBot`) وملف `/llms.txt`.
- - **محرك الإصلاح الآمن والتحقق (`fix` / `verify`):** إنشاء لقطة احتياطية في الذاكرة قبل تعديل الملفات والتراجع التلقائي عند فشل التحقق.
- - **تحليل تأثير تحديثات Google (`update-triage`):** تحليل ملفات CSV الخاصة بـ Search Console دون أي بيانات وهمية.
- - **خادم FastMCP:** توفير 14 أداة مدمجة لوكلاء البرمجة بالذكاء الاصطناعي.
-```
-
-**File**: `README.az.md` (modified, +2/-2)
-```diff
-@@ -15,8 +15,8 @@
- ## Əsas İmkanlar
- 
- - **AsyncIO Skaneri:** `robots.txt` və XML sitemap uyğun sürətli tarama və SQLite saxlama.
--- **Texniki SEO və SSR/Hydration Auditi:** HTTP status kodları, yönləndirmə zəncirləri, canonical yoxlaması və server/klient DOM müqayisəsi.
--- **Schema.org və GEO / AEO Hazırlığı:** JSON-LD yoxlaması, AI bot qaydaları (`OAI-SearchBot`, `PerplexityBot`, `ClaudeBot`) və `/llms.txt` auditi.
-+- **Texniki SEO və SSR/Hydration Auditi:** HTTP status kodları, yönləndirmə zəncirləri, canonical yoxlaması, `noopener/noreferrer` olmayan `target="_blank"` keçidləri, təkrarlanan `alt` mətnləri və server/klient DOM müqayisəsi.
-+- **Schema.org və GEO / AEO Hazırlığı:** `@graph` və çoxlu `@type` dəstəkli JSON-LD yoxlaması, AI bot qaydaları (`OAI-SearchBot`, `PerplexityBot`, `ClaudeBot`) və `/llms.txt` auditi.
- - **Təhlükəsiz Avtodüzəliş və Yoxlama (`fix` / `verify`):** Dəyişiklikdən əvvəl yaddaşda surət saxlayır və yoxlama uğursuz olarsa geri qaytarır.
- - **Google Yeniləmə Təsiri Analizi (`update-triage`):** Search Console CSV faylları üzərindən texniki xəta və alqoritm yeniləməsi analizi.
- - **FastMCP Serveri:** AI kodlaşdırma agentləri üçün 14 native MCP aləti.
-```
-
-**File**: `README.fa.md` (modified, +2/-2)
-```diff
-@@ -17,8 +17,8 @@
- ## ویژگی‌های کلیدی
- 
- - **خزنده AsyncIO:** صف هوشمند، احترام به `robots.txt` و نقشه سایت، ذخیره‌سازی SQLite.
--- **ممیزی سئو تکنیکال و SSR/Hydration:** بررسی کدهای وضعیت HTTP، زنجیره‌های ریدایرکت، تگ‌های Canonical و مقایسه خروجی سرور با DOM کلاینت.
--- **بررسی Schema.org و آمادگی GEO / AEO:** اعتبارسنجی JSON-LD، بررسی مجوز خزنده‌های هوش مصنوعی (`OAI-SearchBot`، `PerplexityBot`، `ClaudeBot`) و حضور `/llms.txt`.
-+- **ممیزی سئو تکنیکال و SSR/Hydration:** بررسی کدهای وضعیت HTTP، زنجیره‌های ریدایرکت، تگ‌های Canonical، لینک‌های `target="_blank"` فاقد `noopener/noreferrer`، `alt` تکراری تصاویر و مقایسه خروجی سرور با DOM کلاینت.
-+- **بررسی Schema.org و آمادگی GEO / AEO:** اعتبارسنجی JSON-LD (شامل ساختارهای تو در توی `@graph` و `@type` چندگانه)، بررسی مجوز خزنده‌های هوش مصنوعی (`OAI-SearchBot`، `PerplexityBot`، `ClaudeBot`) و حضور `/llms.txt`.
- - **موتور اصلاح ایمن و راستی‌آزمایی (`fix` / `verify`):** ایجاد اسنپ‌شات در حافظه پیش از تغییر فایل و بازگشت خودکار در صورت شکست راستی‌آزمایی.
- - **تحلیل افت ترافیک در آپدیت‌های گوگل (`update-triage`):** تحلیل CSV سرچ کنسول بدون داده‌های جعلی یا شبیه‌سازی‌شده.
- - **سرور MCP و مهارت ایجنتی:** ارائه ۱۴ ابزار بومی از طریق FastMCP برای اتصال به کلاینت‌های هوش مصنوعی.
-```
-
-**File**: `README.md` (modified, +3/-3)
-```diff
-@@ -68,10 +68,10 @@ It doesn't just find a missing canonical tag, an unlabelled accessibility input,
- | Component / Feature | Implementation Status | Test Coverage | Description |
- | :--- | :---: | :---: | :--- |
- | **AsyncIO Crawler** | **WORKING** | Verified (Unit & Live) | Polite queue, adaptive backoff, SQLite storage, robots & sitemap parsing. |
--| **Technical SEO Checks** | **WORKING** | Verified (Unit & Live) | HTTP status codes, broken links, redirect chains, canonicals, robots/sitemap. |
-+| **Technical SEO Checks** | **WORKING** | Verified (Unit & Live) | HTTP status codes, broken links, unsafe `target="_blank"` (`noopener`/`noreferrer`), redirect chains, canonicals, robots/sitemap. |
- | **SSR & Hydration Audit** | **WORKING** | Verified (Unit & Live) | Framework signatures, client-only SPA empty shells, and raw server SEO tag parity. |
--| **On-Page SEO Checks** | **WORKING** | Verified (Unit & Live) | Title/description lengths, duplicates, H1 hierarchy, alt tags, hreflangs. |
--| **Schema.org Validator** | **WORKING** | Verified (Unit & Live) | JSON-LD syntax errors, Organization, Article, Breadcrumb, and FAQ schemas. |
-+| **On-Page SEO Checks** | **WORKING** | Verified (Unit & Live) | Title/description lengths, duplicates, H1 hierarchy, missing & duplicate `alt` tags, hreflangs. |
-+| **Schema.org Validator** | **WORKING** | Verified (Unit & Live) | JSON-LD syntax errors, `@graph` & multi-type unwrapping, Organization, Article, Breadcrumb, and FAQ schemas. |
- | **GEO / AEO Readiness** | **WORKING** | Verified (Unit & Live) | Bot directives (OAI-SearchBot, PerplexityBot, ClaudeBot), `/llms.txt`, QA markup. |
- | **Deterministic Scoring** | **WORKING** | Verified (Unit & Live) | 100% transparent formula with itemized deductions and pillar breakdowns. |
- | **Safe Autofix Engine** | **WORKING** | Verified (Unit & Live) | Local file modifier for meta tags, canonicals, alt attributes, robots.txt, llms.txt. |
-```
-
-**File**: `README.tr.md` (modified, +2/-2)
-```diff
-@@ -15,8 +15,8 @@
- ## Temel Özellikler
- 
- - **AsyncIO Tarayıcı:** `robots.txt` ve XML site haritası uyumlu hızlı tarama ve SQLite depolama.
--- **Teknik SEO ve SSR/Hydration Denetimi:** HTTP durum kodları, yönlendirme zincirleri, canonical kontrolleri ve sunucu/istemci DOM karşılaştırması.
--- **Schema.org ve GEO / AEO Hazırlık Kontrolü:** JSON-LD doğrulaması, AI bot yönergeleri (`OAI-SearchBot`, `PerplexityBot`, `ClaudeBot`) ve `/llms.txt` denetimi.
-+- **Teknik SEO ve SSR/Hydration Denetimi:** HTTP durum kodları, yönlendirme zincirleri, canonical kontrolleri, `noopener/noreferrer` eksik `target="_blank"` bağlantıları, yinelenen `alt` metinleri ve sunucu/istemci DOM karşılaştırması.
-+- **Schema.org ve GEO / AEO Hazırlık Kontrolü:** `@graph` ve çoklu `@type` destekli JSON-LD doğrulaması, AI bot yönergeleri (`OAI-SearchBot`, `PerplexityBot`, `ClaudeBot`) ve `/llms.txt` denetimi.
- - **Güvenli Otomatik Düzeltme ve Doğrulama (`fix` / `verify`):** Değişiklik öncesi bellek içi anlık görüntü alır ve doğrulama başarısız olursa otomatik geri alır.
- - **Google Güncelleme Etki Triyajı (`update-triage`):** Search Console CSV verileriyle teknik sorun ve algoritma güncellemesi analizi.
- - **FastMCP Sunucusu:** Yapay zeka kodlama ajanları için 14 yerel MCP aracı.
-```
-
-**File**: `src/siteprobe/checks/onpage/images.py` (modified, +22/-0)
-```diff
-@@ -32,4 +32,26 @@ def run(self, page: CrawlPage, all_pages: List[CrawlPage], context: Dict[str, An
-                 required_capability="source_code",
-                 verification_check="onpage.images",
-             ))
+ </div>
 +
-+        seen_alts: Dict[str, List[str]] = {}
-+        for img in page.images:
-+            if img.alt:
-+                seen_alts.setdefault(img.alt, []).append(img.src)
-+        dup_alts = {alt: srcs for alt, srcs in seen_alts.items() if len(srcs) > 1}
-+        if dup_alts:
-+            findings.append(Finding(
-+                id="onpage.images.duplicate_alt",
-+                category=self.category,
-+                severity=Severity.LOW,
-+                confidence=0.95,
-+                url=page.url,
-+                title=f"{len(dup_alts)} duplicate non-empty alt text value(s) across images",
-+                evidence={"duplicates": {k: len(v) for k, v in list(dup_alts.items())[:5]}},
-+                why_it_matters="Identical alt attributes across distinct images reduce semantic clarity for screen readers and image search.",
-+                recommended_action="Write unique, descriptive alt text for each distinct content image.",
-+                auto_fixable=False,
-+                risk_class=RiskClass.ADVISORY,
-+                required_capability="source_code",
-+                verification_check="onpage.images",
-+            ))
-         return findings
++---
++
++## سجل التحديثات (24 ديسمبر 2026)
++
++- **فصل روبوتات البحث عن روبوتات التدريب:** إضافة `ChatGPT-User` و`Claude-SearchBot` و`Claude-User` إلى `RobotsParser` مع تصنيفها إلى `search_retrieval` و`training`.
++- **دعم Content-Signal:** إضافة تحليل توجيهات `Content-Signal` (`ai-train` و`search` و`ai-input`) وفحص `geo.content_signal.search_blocked` مع إصلاح إعادة ضبط مجموعات `User-agent`.
 ```
 
-**File**: `src/siteprobe/checks/technical/links.py` (modified, +24/-0)
+**File**: `README.az.md` (modified, +7/-0)
 ```diff
-@@ -35,4 +35,28 @@ def run(self, page: CrawlPage, all_pages: List[CrawlPage], context: Dict[str, An
+@@ -77,3 +77,10 @@ SiteProbe skan, texniki SEO, SSR yoxlaması və lokal düzəlişlər üçün **1
+ - **[AI Visibility və GEO Audit Bələdçisi](https://molavi.pro/az/notes/ai-visibility-audit-checklist-2026)** — Süni intellekt axtarış sistemlərində görünməni artırmaq üçün texniki və GEO audit bələdçisi.
+ - **[GEO nədir? Generativ axtarış üçün optimallaşdırma](https://molavi.pro/az/notes/what-is-geo)** — Generativ axtarış sistemlərinin mənbələri necə seçdiyini izah edən əsas bələdçi.
+ - **[Pulsuz Veb Kəşfiyyatı və Texniki SEO / GEO Analiz Aləti](https://molavi.pro/az/tools/web-intelligence)** — Brauzer üzərindən pulsuz texniki SEO, SSR və GEO yoxlaması.
++
++---
++
++## Yenilənmə Qeydləri (24 Dekabr 2026)
++
++- **AI Axtarış və Təlim Botlarının Ayrılması:** `RobotsParser` moduluna `ChatGPT-User`, `Claude-SearchBot` və `Claude-User` əlavə edildi, botlar `search_retrieval` və `training` olaraq qruplaşdırıldı.
++- **Content-Signal Dəstəyi:** `Content-Signal` (`ai-train`, `search`, `ai-input`) direktiv təhlili, `geo.content_signal.search_blocked` yoxlaması və `RobotsParser.parse()` qrup sıfırlama düzəlişi əlavə edildi.
+```
+
+**File**: `README.fa.md` (modified, +7/-0)
+```diff
+@@ -107,3 +107,10 @@ SiteProbe برای خزش، سئو تکنیکال، بررسی SSR، اعتبا
+ - **[ابزار رایگان ممیزی سئو، سنجش رندر سرور (SSR) و هوش مصنوعی](https://molavi.pro/fa/tools/web-intelligence)** — ابزار آنلاین رایگان برای ممیزی سئو تکنیکال، وضعیت SSR و آمادگی GEO.
+ 
+ </div>
++
++---
++
++## گزارش به‌روزرسانی (۳ دی ۱۴۰۵ / 2026-12-24)
++
++- **تفکیک ربات‌های جستجوی هوش مصنوعی از آموزش مدل:** ربات‌های `ChatGPT-User`، `Claude-SearchBot` و `Claude-User` به `RobotsParser` اضافه شدند تا بین دسترسی جستجو (`search_retrieval`) و آموزش (`training`) تفکیک دقیق انجام شود.
++- **پشتیبانی از Content-Signal:** تحلیل دستورالعمل `Content-Signal` (`ai-train`، `search`، `ai-input`) و بررسی `geo.content_signal.search_blocked` به همراه اصلاح بازنشانی گروه‌های `User-agent` در `RobotsParser.parse()` اضافه شد.
+```
+
+**File**: `README.md` (modified, +7/-0)
+```diff
+@@ -539,3 +539,10 @@ See the full provider matrix, fallback patterns, and `.env` templates in [`docs/
+ 
+ SiteProbe is licensed under the [MIT License](LICENSE).
+ Copyright &copy; 2026 Taqi Molavi.
++
++---
++
++## Update Log (2026-12-24)
++
++- **AI Search vs. Training Bot Separation:** Added `ChatGPT-User`, `Claude-SearchBot`, and `Claude-User` to `RobotsParser`, categorizing crawlers into `search_retrieval` vs. `training`.
++- **Content-Signal Support:** Added `Content-Signal` directive parsing (`ai-train`, `search`, `ai-input`) and GEO audit checks (`geo.content_signal.search_blocked`) plus `RobotsParser.parse()` multi-group reset fix.
+```
+
+**File**: `README.tr.md` (modified, +7/-0)
+```diff
+@@ -84,3 +84,10 @@ Tüm sağlayıcı matrisi ve yapılandırma standartları için [`docs/MOLAVI-AI
+ - **[Google AI Görünürlüğü ve AI Visibility Denetim Rehberi](https://molavi.pro/tr/notes/ai-visibility-audit-checklist-2026)** — Yapay zeka arama motorlarında marka görünürlüğünü artırmak için pratik teknik ve GEO denetim rehberi.
+ - **[GEO Nedir? Üretken Motor Optimizasyonu](https://molavi.pro/tr/notes/what-is-geo)** — Üretken arama sistemlerinin kaynakları nasıl seçtiğini ve alıntıladığını açıklayan temel rehber.
+ - **[Ücretsiz Web İstihbaratı ve Teknik SEO / GEO Analiz Aracı](https://molavi.pro/tr/tools/web-intelligence)** — Tarayıcı üzerinden anlık teknik SEO, SSR ve GEO kontrolü.
++
++---
++
++## Güncelleme Notları (24 Aralık 2026)
++
++- **Yapay Zeka Arama ve Eğitim Botu Ayrımı:** `RobotsParser` modülüne `ChatGPT-User`, `Claude-SearchBot` ve `Claude-User` eklendi; botlar `search_retrieval` ve `training` olarak ayrıştırıldı.
++- **Content-Signal Desteği:** `Content-Signal` (`ai-train`, `search`, `ai-input`) yönerge ayrıştırması, `geo.content_signal.search_blocked` denetimi ve `RobotsParser.parse()` grup sıfırlama düzeltmesi eklendi.
+```
+
+**File**: `src/siteprobe/checks/geo/ai_search.py` (modified, +20/-2)
+```diff
+@@ -21,7 +21,7 @@ def run(self, page: CrawlPage, all_pages: List[CrawlPage], context: Dict[str, An
+             if robots:
+                 ai_status = robots.get_ai_crawler_status()
+                 blocked_search_bots = []
+-                for bot_name in ["OAI-SearchBot", "PerplexityBot", "ClaudeBot"]:
++                for bot_name in ["OAI-SearchBot", "ChatGPT-User", "PerplexityBot", "Claude-SearchBot", "ClaudeBot"]:
+                     if bot_name in ai_status and not ai_status[bot_name]["allowed"]:
+                         blocked_search_bots.append(bot_name)
+ 
+@@ -35,7 +35,25 @@ def run(self, page: CrawlPage, all_pages: List[CrawlPage], context: Dict[str, An
+                         title=f"AI search retrieval crawlers blocked: {', '.join(blocked_search_bots)}",
+                         evidence={"blocked_bots": blocked_search_bots, "status": ai_status},
+                         why_it_matters="Blocking AI retrieval bots prevents your site from being cited as an authoritative source in ChatGPT, Perplexity, or Claude answers.",
+-                        recommended_action="Allow OAI-SearchBot and PerplexityBot in robots.txt while optionally disallowing general scraping bots (e.g. CCBot).",
++                        recommended_action="Allow OAI-SearchBot, ChatGPT-User, PerplexityBot, and Claude-SearchBot in robots.txt while optionally disallowing training bots (e.g. GPTBot, CCBot).",
++                        auto_fixable=True,
++                        risk_class=RiskClass.SAFE_AUTOFIX,
++                        required_capability="source_code",
++                        verification_check="geo.ai_search",
++                    ))
++
++                content_signals = robots.get_content_signals() if hasattr(robots, "get_content_signals") else {}
++                if content_signals.get("search") == "no" or content_signals.get("ai-input") == "no":
++                    findings.append(Finding(
++                        id="geo.content_signal.search_blocked",
++                        category=self.category,
++                        severity=Severity.HIGH,
++                        confidence=0.95,
++                        url=page.url,
++                        title="Content-Signal directive restricts AI search or RAG input",
++                        evidence={"content_signals": content_signals},
++                        why_it_matters="Setting Content-Signal search=no or ai-input=no signals AI search engines not to cite or ground answers with your pages.",
++                        recommended_action="Set 'Content-Signal: ai-train=no, search=yes, ai-input=yes' to protect training rights while preserving AI search citations.",
+                         auto_fixable=True,
+                         risk_class=RiskClass.SAFE_AUTOFIX,
                          required_capability="source_code",
-                         verification_check="technical.links",
-                     ))
-+
-+        unsafe_blank = [
-+            link.get("href", "")
-+            for link in page.links
-+            if link.get("target", "").lower() == "_blank"
-+            and "noopener" not in link.get("rel", "").lower()
-+            and "noreferrer" not in link.get("rel", "").lower()
-+        ]
-+        if unsafe_blank:
-+            findings.append(Finding(
-+                id="technical.links.unsafe_target_blank",
-+                category=self.category,
-+                severity=Severity.MEDIUM,
-+                confidence=1.0,
-+                url=page.url,
-+                title=f"{len(unsafe_blank)} target=_blank link(s) missing rel='noopener noreferrer'",
-+                evidence={"count": len(unsafe_blank), "sample_hrefs": unsafe_blank[:5]},
-+                why_it_matters="Links opening in a new tab without rel='noopener noreferrer' expose window.opener to external pages (reverse tabnabbing).",
-+                recommended_action="Add rel='noopener noreferrer' to all target='_blank' anchor tags.",
-+                auto_fixable=True,
-+                risk_class=RiskClass.SAFE_AUTOFIX,
-+                required_capability="source_code",
-+                verification_check="technical.links",
-+            ))
-         return findings
 ```
 
-**File**: `src/siteprobe/crawler/extractors.py` (modified, +21/-7)
+**File**: `src/siteprobe/crawler/robots.py` (modified, +31/-6)
 ```diff
-@@ -85,6 +85,7 @@ def extract_page_data(url: str, html: str, status_code: int, headers: Dict[str,
-                 "text": a.get_text(strip=True),
-                 "internal": internal,
-                 "rel": rel,
-+                "target": (a.get("target") or "").strip(),
-             })
+@@ -3,30 +3,40 @@
+ from urllib.parse import urlparse
  
-     # Images
-@@ -120,23 +121,36 @@ def extract_page_data(url: str, html: str, status_code: int, headers: Dict[str,
-         elif prop.startswith("twitter:"):
-             page.twitter_card[prop] = cont
  
--    # Schema.org JSON-LD
-+    # Schema.org JSON-LD (supports single objects, lists, and @graph arrays)
-+    def _collect_schema_types(node: Any) -> None:
-+        if isinstance(node, dict):
-+            stype = node.get("@type")
-+            if isinstance(stype, list):
-+                for t in stype:
-+                    if isinstance(t, str) and t.strip():
-+                        page.schema_types.append(t.strip())
-+            elif isinstance(stype, str) and stype.strip():
-+                page.schema_types.append(stype.strip())
-+            graph = node.get("@graph")
-+            if isinstance(graph, list):
-+                for g_item in graph:
-+                    _collect_schema_types(g_item)
-+        elif isinstance(node, list):
-+            for item in node:
-+                _collect_schema_types(item)
+-AI_BOT_USER_AGENTS = {
+-    "GPTBot": "OpenAI general training / web crawler",
++AI_SEARCH_BOTS = {
+     "OAI-SearchBot": "OpenAI search / SearchGPT retrieval crawler",
++    "ChatGPT-User": "ChatGPT user-triggered live browsing agent",
+     "PerplexityBot": "Perplexity search retrieval crawler",
+-    "ClaudeBot": "Anthropic search / retrieval crawler",
+-    "anthropic-ai": "Anthropic training crawler",
++    "Claude-SearchBot": "Anthropic Claude search retrieval crawler",
++    "Claude-User": "Anthropic Claude user-triggered fetch agent",
++}
 +
-     for script in soup.find_all("script", type="application/ld+json"):
-         if script.string:
-             try:
-                 data = json.loads(script.string)
-                 if isinstance(data, dict):
-                     page.schema_raw.append(data)
--                    stype = data.get("@type")
--                    if stype:
--                        page.schema_types.append(stype if isinstance(stype, str) else str(stype))
-+                    _collect_schema_types(data)
-                 elif isinstance(data, list):
-                     for item in data:
-                         if isinstance(item, dict):
-                             page.schema_raw.append(item)
--                            stype = item.get("@type")
--                            if stype:
--                                page.schema_types.append(stype if isinstance(stype, str) else str(stype))
-+                            _collect_schema_types(item)
-             except Exception:
-                 page.schema_raw.append({"_parse_error": True, "raw": script.string[:200]})
++AI_TRAINING_BOTS = {
++    "GPTBot": "OpenAI general training / web crawler",
++    "ClaudeBot": "Anthropic general / training crawler",
++    "anthropic-ai": "Anthropic legacy training crawler",
+     "Bytespider": "ByteDance / TikTok AI crawler",
+     "CCBot": "Common Crawl dataset crawler",
+     "Google-Extended": "Google Gemini training control token",
+     "Applebot-Extended": "Apple Intelligence training control token",
+ }
  
++AI_BOT_USER_AGENTS = {**AI_TRAINING_BOTS, **AI_SEARCH_BOTS}
++
+ 
+ class RobotsParser:
+-    """Parses robots.txt and analyzes crawler directives including AI bot permissions."""
++    """Parses robots.txt and analyzes crawler directives including AI bot permissions and Content-Signal."""
+ 
+     def __init__(self, content: str = ""):
+         self.raw_content = content
+         self.sitemaps: List[str] = []
+         self.user_agent_rules: Dict[str, Dict[str, List[str]]] = {}
++        self.content_signals: Dict[str, str] = {}
+         self.parse()
+ 
+     def parse(self) -> None:
+         current_agents: List[str] = []
++        saw_rule_in_group = False
+         for line in self.raw_content.splitlines():
+             line = line.strip()
+             if not line or line.startswith("#"):
+@@ -39,23 +49,32 @@ def parse(self) -> None:
+ 
+                 if key == "user-agent":
+                     agent = val
+-                    if not current_agents:
++                    if not current_agents or saw_rule_in_group:
+                         current_agents = [agent]
++                        saw_rule_in_group = False
+                     else:
+                         current_agents.append(agent)
+                     if agent not in self.user_agent_rules:
+                         self.user_agent_rules[agent] = {"allow": [], "disallow": []}
+                 elif key == "sitemap":
+                     if val and val not in self.sitemaps:
+                         self.sitemaps.append(val)
++                elif key == "content-signal":
++                    for part in val.split(","):
++                        if "=" in part:
++                            sig_k, sig_v = part.split("=", 1)
++                            self.content_signals[sig_k.strip().lower()] = sig_v.strip().lower()
+                 elif key == "disallow" and current_agents:
++                    saw_rule_in_group = True
+                     for ag in current_agents:
+                         self.user_agent_rules[ag]["disallow"].append(val)
+                 elif key == "allow" and current_agents:
++                    saw_rule_in_group = True
+                     for ag in current_agents:
+                         self.user_agent_rules[ag]["allow"].append(val)
+             else:
+                 current_agents = []
++                saw_rule_in_group = False
+ 
+     def is_allowed(self, user_agent: str, path: str) -> bool:
+         """Check whether path is allowed for given user agent using longest matching rule."""
+@@ -80,14 +99,20 @@ def is_allowed(self, user_agent: str, path: str) -> bool:
+                 return False
+         return True
+ 
++    def get_content_signals(self) -> Dict[str, str]:
++        """Return parsed Content-Signal directives (e.g. ai-train, search, ai-input)."""
++        return dict(self.content_signals)
++
+     def get_ai_crawler_status(self) -> Dict[str, Dict[str, any]]:
+         """Evaluate access status for major AI search and training bots."""
+         status = {}
+         for bot, desc in AI_BOT_USER_AGENTS.items():
+             has_specific_rule = bot in self.user_agent_rules
+             allowed_root = self.is_allowed(bot, "/")
++            role = "search_retrieval" if bot in AI_SEARCH_BOTS else "training"
+             status[bot] = {
+                 "description": desc,
++                "role": role,
+                 "explicit_rule": has_specific_rule,
+                 "allowed": allowed_root,
+                 "disallow_all": not allowed_root,
+```
+
+**File**: `tests/test_robots_content_signal.py` (added, +42/-0)
+```diff
+@@ -0,0 +1,42 @@
++from siteprobe.checks.geo.ai_search import GeoAeoCheck
++from siteprobe.crawler.robots import RobotsParser
++from siteprobe.models.crawl import CrawlPage
++
++
++def test_robots_parser_group_reset_and_bot_roles():
++    robots_txt = """
++User-agent: GPTBot
++Disallow: /
++
++User-agent: OAI-SearchBot
++User-agent: Claude-SearchBot
++Allow: /
++
++Content-Signal: ai-train=no, search=yes, ai-input=yes
++"""
++    parser = RobotsParser(robots_txt)
++    status = parser.get_ai_crawler_status()
++
++    assert status["GPTBot"]["allowed"] is False
++    assert status["GPTBot"]["role"] == "training"
++    assert status["OAI-SearchBot"]["allowed"] is True
++    assert status["OAI-SearchBot"]["role"] == "search_retrieval"
++    assert status["Claude-SearchBot"]["allowed"] is True
++    assert status["Claude-SearchBot"]["role"] == "search_retrieval"
++
++    signals = parser.get_content_signals()
++    assert signals == {"ai-train": "no", "search": "yes", "ai-input": "yes"}
++
++
++def test_geo_aeo_check_flags_content_signal_search_blocked():
++    robots = RobotsParser("User-agent: *\nAllow: /\nContent-Signal: ai-train=no, search=no, ai-input=yes\n")
++    page = CrawlPage(
++        url="https://example.com/",
++        depth=0,
++        status_code=200,
++        html="<html><body><h1>Hello</h1></body></html>",
++    )
++    findings = GeoAeoCheck().run(page, [page], {"robots": robots, "has_llms_txt": True})
++    ids = [f.id for f in findings]
++    assert "geo.content_signal.search_blocked" in ids
++    assert "geo.ai_bots.blocked" not in ids
 ```
 
 #### Recent Merged Pull Requests:
@@ -995,13 +1064,13 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. schema): unwrap JSON-LD @graph & multi-type; feat(checks): add unsafe target=_bl
+## X. geo): add AI search vs training bot separation, Content-Signal parsing, and 5-la
 
 **RULE**:
 When implementing operations in `README.ar.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tmolavi/siteprobe. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `bea973d7`: schema): unwrap JSON-LD @graph & multi-type; feat(checks): add unsafe target=_blank and duplicate alt checks + update 5-lang READMEs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2359009a`: geo): add AI search vs training bot separation, Content-Signal parsing, and 5-lang README updates. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.ar.md`.
@@ -1009,19 +1078,23 @@ Subsystems managing Python data structures, boundary deserialization, API parsin
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-- **تدقيق السيو التقني وSSR/Hydration:** فحص رموز HTTP، وسلاسل إعادة التوجيه، والروابط القانونية، وروابط `target="_blank"` المفتقرة لـ `noopener/noreferrer`، وتكرار نصوص `alt`، ومقارنة مخرجات الخادم مع DOM العميل.
-- **التحقق من Schema.org وجاهزية GEO / AEO:** فحص JSON-LD (بما في ذلك هياكل `@graph` وتعدد `@type`) وتوجيهات زواحف الذكاء الاصطناعي (`OAI-SearchBot` و`PerplexityBot` و`ClaudeBot`) وملف `/llms.txt`.
+
+---
+
+## سجل التحديثات (24 ديسمبر 2026)
+
+- **فصل روبوتات البحث عن روبوتات التدريب:** إضافة `ChatGPT-User` و`Claude-SearchBot` و`Claude-User` إلى `RobotsParser` مع تصنيفها إلى `search_retrieval` و`training`.
+- **دعم Content-Signal:** إضافة تحليل توجيهات `Content-Signal` (`ai-train` و`search` و`ai-input`) وفحص `geo.content_signal.search_blocked` مع إصلاح إعادة ضبط مجموعات `User-agent`.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-- **تدقيق السيو التقني وSSR/Hydration:** فحص رموز HTTP، وسلاسل إعادة التوجيه، والروابط القانونية، ومقارنة مخرجات الخادم مع DOM العميل.
-- **التحقق من Schema.org وجاهزية GEO / AEO:** فحص JSON-LD وتوجيهات زواحف الذكاء الاصطناعي (`OAI-SearchBot` و`PerplexityBot` و`ClaudeBot`) وملف `/llms.txt`.
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `bea973d7` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2359009a` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

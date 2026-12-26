@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-26T00:08:14.228Z",
+  "last_updated": "2026-12-26T00:25:09.348Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -7731,14 +7731,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-trinodb-trino",
-      "content_hash": "c2e36be73bb654e22ef9c0b7876ac4f97f58b8e062b2927d93b3929c9d795cef",
-      "verified_at": "2026-12-24T14:28:39.078Z",
+      "content_hash": "2b78ba3ca409371bd3f82dc0efe21ab7625caf90165b2ff8bda31be8b1fff26c",
+      "verified_at": "2026-12-26T00:25:09.347Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-24T14:28:39.078Z"
+      "last_updated": "2026-12-26T00:25:09.347Z"
     },
     "pinterest/gestalt": {
       "repository": "pinterest/gestalt",
@@ -13101,14 +13101,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-yshrsmz-buildkonfig",
-      "content_hash": "ddfffe5f6a9dafb4323d74654abe3b323da4738329edfd09a4405985b91bb17f",
-      "verified_at": "2026-12-22T01:25:37.991Z",
+      "content_hash": "9e42e10374676fab61aea11b3da6587b3a0c2fc37b19e728f4ae238871ae6e11",
+      "verified_at": "2026-12-26T00:24:58.036Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T01:25:37.991Z"
+      "last_updated": "2026-12-26T00:24:58.036Z"
     },
     "aliarifsoydas/sitemap-checker": {
       "repository": "aliarifsoydas/sitemap-checker",
@@ -13221,14 +13221,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-tmolavi-siteprobe",
-      "content_hash": "028e3a72c91863d49d0e8e1389121999ba58cc2551bd89f7190655796acb5630",
-      "verified_at": "2026-12-20T22:34:58.526Z",
+      "content_hash": "a3109ee13034d38e19ffa2bcb0cc74b767bbfa68803ffd309163c59241e56915",
+      "verified_at": "2026-12-26T00:24:56.810Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-20T22:34:58.526Z"
+      "last_updated": "2026-12-26T00:24:56.810Z"
     },
     "realm/realm-kotlin": {
       "repository": "realm/realm-kotlin",

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-26T00:08:25.416Z",
+  "last_updated": "2026-12-26T00:25:22.343Z",
   "total_records": 4811,
   "domains": {
     "A": {
@@ -19069,8 +19069,8 @@
       "title": "Architecture Intelligence: trinodb/trino Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-trinodb-trino-architecture-intelligence-trinodb-trino-core-invariants.md",
       "repository": "trinodb/trino",
-      "content_hash": "784d61d8dc5043ba5db7985fe729feb9229bb8fd601de63dfa88e473cf1cbca5",
-      "created_at": "2026-12-24T14:28:39.990Z"
+      "content_hash": "e77b633f9c3a5124112fc9a3a1e819b4f2ba86e19e68aa06162fe5cdd1b54c25",
+      "created_at": "2026-12-26T00:25:10.419Z"
     },
     "domain_intelligence-architecture-intelligence-oxc-project-oxc-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-oxc-project-oxc-learnings-core-invariants",
@@ -25751,8 +25751,8 @@
       "title": "Architecture Intelligence: trinodb-trino-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-trinodb-trino-learnings-architecture-intelligence-trinodb-trino-learnings-core-i.md",
       "repository": "trinodb-trino-learnings",
-      "content_hash": "37be6a1f3cf97c61653b81f8ec6e0d3264ac39be04118393c506976b53538efb",
-      "created_at": "2026-12-21T15:58:00.891Z"
+      "content_hash": "41273b66e87a168c689b2f2192129eb16724ec6116734a1734d2507942d5a834",
+      "created_at": "2026-12-26T00:25:22.343Z"
     },
     "domain_intelligence-content-information-intelligence-adobe-structured-data-validator-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-adobe-structured-data-validator-core-invariants",
@@ -56369,8 +56369,8 @@
       "title": "Architecture Intelligence: yshrsmz/BuildKonfig Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-yshrsmz-buildkonfig-architecture-intelligence-yshrsmz-buildkonfig-core-invariant.md",
       "repository": "yshrsmz/BuildKonfig",
-      "content_hash": "af2cde98364b149cc0dfc832a522652933d9540b01bfdc34c11d8ad995e22f1f",
-      "created_at": "2026-12-22T01:25:38.962Z"
+      "content_hash": "e4bdf06cf29fe15bb4151b19c6eb74e674e586cc540f1ec815ff9ba3f025aeed",
+      "created_at": "2026-12-26T00:24:59.279Z"
     },
     "domain_intelligence-architecture-intelligence-yshrsmz-buildkonfig-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-yshrsmz-buildkonfig-learnings-core-invariants",
@@ -56378,8 +56378,8 @@
       "title": "Architecture Intelligence: yshrsmz-buildkonfig-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-yshrsmz-buildkonfig-learnings-architecture-intelligence-yshrsmz-buildkonfig-lear.md",
       "repository": "yshrsmz-buildkonfig-learnings",
-      "content_hash": "cbedbf76908fecbebb3174d1b995f3791a543de558605f49bc37de27fa408ea2",
-      "created_at": "2026-12-22T01:26:00.481Z"
+      "content_hash": "d3d7757ad02e12a9922224572c0178f0439e980926ca4913bc9cd1a1d1f2c31c",
+      "created_at": "2026-12-26T00:25:19.362Z"
     },
     "domain_intelligence-quality-verification-intelligence-rook-rook-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-rook-rook-core-invariants",
@@ -70964,8 +70964,8 @@
       "title": "Search & Distribution Intelligence: tmolavi/siteprobe Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-tmolavi-siteprobe-search-distribution-intelligence-tmolavi-siteprobe-core-invari.md",
       "repository": "tmolavi/siteprobe",
-      "content_hash": "284c0d42cfcdbf66c56e1a8852a22ae5b82aab3c295a2f85feeb3fcf081e0851",
-      "created_at": "2026-12-20T22:34:59.533Z"
+      "content_hash": "64ae69cb221b43da5e74c686bbea5280e9354e679d29600a7f998a47b1d28ce1",
+      "created_at": "2026-12-26T00:24:57.999Z"
     },
     "domain_intelligence-technical-construction-intelligence-yshrsmz-buildkonfig-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-yshrsmz-buildkonfig-core-invariants",
@@ -70982,8 +70982,8 @@
       "title": "Search & Distribution Intelligence: tmolavi-siteprobe-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-tmolavi-siteprobe-learnings-search-distribution-intelligence-tmolavi-siteprobe-l.md",
       "repository": "tmolavi-siteprobe-learnings",
-      "content_hash": "dd640fe1e193325be34ec527a426ce02a7246f10330df560a5f7c094a5485d39",
-      "created_at": "2026-12-20T22:35:56.839Z"
+      "content_hash": "3307bd99aec2d9eebff95bd1e4056ff73daa33fc25e0b44a98fe544f0f411ea9",
+      "created_at": "2026-12-26T00:25:16.790Z"
     },
     "DOM-H-254230BE": {
       "record_id": "DOM-H-254230BE",

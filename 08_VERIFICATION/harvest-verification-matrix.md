@@ -21909,3 +21909,6 @@
 | `CYCLE-20261225-BU0W` | `2026-12-25T23:53:11.360Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15979` | Yes (`31589924...`) |
 | `CYCLE-20261226-V295` | `2026-12-26T00:08:08.489Z` | `Orange-OpenSource/hurl` | Commit diff / Patch analysis | `VERIFIED` | `Rule 7098` | Yes (`f2f28dd5...`) |
 | `CYCLE-20261226-V6O3` | `2026-12-26T00:08:14.211Z` | `prof18/feed-flow` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15980` | Yes (`cc9019c9...`) |
+| `CYCLE-20261226-GO52` | `2026-12-26T00:24:56.630Z` | `tmolavi/siteprobe` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/tmolavi-siteprobe-learnings.md` | Yes (`a3109ee1...`) |
+| `CYCLE-20261226-GP6R` | `2026-12-26T00:24:57.987Z` | `yshrsmz/BuildKonfig` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13407` | Yes (`9e42e103...`) |
+| `CYCLE-20261226-GXXQ` | `2026-12-26T00:25:09.326Z` | `trinodb/trino` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15981` | Yes (`2b78ba3c...`) |

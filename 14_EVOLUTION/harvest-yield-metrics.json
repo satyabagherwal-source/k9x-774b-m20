@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-26T00:08:14.225Z",
-  "total_cycles_completed": 20555,
-  "total_learnings_persisted": 20555,
-  "total_rules_promoted": 17286,
+  "last_updated": "2026-12-26T00:25:09.343Z",
+  "total_cycles_completed": 20558,
+  "total_learnings_persisted": 20558,
+  "total_rules_promoted": 17288,
   "history": [
-    {
-      "timestamp": "2026-12-24T23:03:24.242Z",
-      "repository": "autotrust/GEV-26B-Decide-NVFP4",
-      "learningId": "learn-huggingface-autotrust-gev-26b-decide-nvfp4",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-24T23:03:31.302Z",
-      "repository": "tw93/Mole",
-      "learningId": "learn-github-tw93-mole",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-24T23:16:40.015Z",
-      "repository": "SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF",
-      "learningId": "learn-huggingface-sc117-qwen3-8-flash-next-gsq-rco-abliterated-gguf",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-24T23:29:44.085Z",
       "repository": "Qwen/Qwen3-4B",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-26T00:08:14.225Z",
       "repository": "prof18/feed-flow",
       "learningId": "learn-github-prof18-feed-flow",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-26T00:24:56.804Z",
+      "repository": "tmolavi/siteprobe",
+      "learningId": "learn-github-tmolavi-siteprobe",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-26T00:24:58.005Z",
+      "repository": "yshrsmz/BuildKonfig",
+      "learningId": "learn-github-yshrsmz-buildkonfig",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-26T00:25:09.343Z",
+      "repository": "trinodb/trino",
+      "learningId": "learn-github-trinodb-trino",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261223-GLD0",
-    "timestamp": "2026-12-23T18:17:37.572Z",
-    "repository": "deepseek-ai/DeepSeek-R1",
-    "learningId": "learn-huggingface-deepseek-ai-deepseek-r1",
-    "contentHash": "4df84b39a4119860da1664abe659d500d761fd8b40d8bb60a26fe6ea3fe170e5",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261223-GN9L",
-    "timestamp": "2026-12-23T18:17:40.041Z",
-    "repository": "Automattic/harper",
-    "learningId": "learn-github-automattic-harper",
-    "contentHash": "9caa94a971b2a09768d876a3b60da63652707994649f1e027467a219df48c51c",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261223-GU2T",
-    "timestamp": "2026-12-23T18:17:48.869Z",
-    "repository": "gardener/gardener",
-    "learningId": "learn-github-gardener-gardener",
-    "contentHash": "c4e8c83b3d31e0ec52f7cbf2641b46d4c717a13e8af59f8991f3e3e46defabee",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261223-YQ12",
     "timestamp": "2026-12-23T18:31:43.430Z",
     "repository": "moonshotai/Kimi-K3",
@@ -7490,6 +7445,51 @@
     "repository": "prof18/feed-flow",
     "learningId": "learn-github-prof18-feed-flow",
     "contentHash": "cc9019c9b36d9402ad914bf85e1512b344b5eb5b46dcc9857ddcd55703bb6ed1",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261226-GO52",
+    "timestamp": "2026-12-26T00:24:56.630Z",
+    "repository": "tmolavi/siteprobe",
+    "learningId": "learn-github-tmolavi-siteprobe",
+    "contentHash": "a3109ee13034d38e19ffa2bcb0cc74b767bbfa68803ffd309163c59241e56915",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261226-GP6R",
+    "timestamp": "2026-12-26T00:24:57.987Z",
+    "repository": "yshrsmz/BuildKonfig",
+    "learningId": "learn-github-yshrsmz-buildkonfig",
+    "contentHash": "9e42e10374676fab61aea11b3da6587b3a0c2fc37b19e728f4ae238871ae6e11",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261226-GXXQ",
+    "timestamp": "2026-12-26T00:25:09.326Z",
+    "repository": "trinodb/trino",
+    "learningId": "learn-github-trinodb-trino",
+    "contentHash": "2b78ba3ca409371bd3f82dc0efe21ab7625caf90165b2ff8bda31be8b1fff26c",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

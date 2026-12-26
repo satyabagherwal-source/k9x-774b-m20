@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-21T15:58:00.222Z",
+  "timestamp": "2026-12-26T00:25:21.562Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-trinodb-trino-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [trinodb-trino-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-21T15:58:00.222Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-26T00:25:21.562Z`  
 > **Learning ID**: `LEARN-EVO-trinodb-trino-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), F (Design Intelligence)
-- **Confidence Rating**: 71%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), F (Design Intelligence)
+- **Confidence Rating**: 76%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from trinodb-trino-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/trinodb-trino-learnings.md`  
 > **Source**: github ([https://github.com/trinodb/trino](https://github.com/trinodb/trino))  
-> **Source Version**: `56789880`  
+> **Source Version**: `9e06724a`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-21T15:57:46.306Z  
+> **Timestamp**: 2026-12-26T00:25:06.851Z  
 > **Learning ID**: `learn-github-trinodb-trino`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/trinodb-trino-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/trinodb/trino](https://github.com/trinodb/trino))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T15:57:46.299Z  
+> **Harvest Timestamp**: 2026-12-26T00:25:06.844Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Official repository of Trino, the distributed SQL query engine for big data, formerly known as PrestoSQL (https://trino.io)
 - **Primary Language / Ecosystem**: Java
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 13621 stars
+- **Stars / Engagement**: 13628 stars
 
 ---
 
@@ -1882,306 +1882,324 @@ export const SqlBlock = ({ language, code }) => {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a7067041` (2026-12-18)
-**Commit Message**: Count built blocks in transformed page size
+### Incident Patch 1: `9e06724a` (2026-12-25)
+**Commit Message**: Fix Parquet statistics of extreme timestamps
 
-A Hive transformed page reported the retained size of its source page
-and its own wrapper, leaving out the coerced and rebuilt blocks it
-created as channels loaded, while its per-part report included them.
-Stock scans measured pages through the per-part report and were not
-affected, but a caller asking the page for its retained size
-undercounted it.
+The smallest timestamps in microseconds can be read, but converting
+them for the comparison with a filter overflowed, and the query failed
+because of corrupted statistics. Extreme values in milliseconds had the
+same problem.
 
-Size the page from its per-part report, expanding every block so each
-part is counted once: a block reports its nested blocks whole, while
-the page can also walk the same blocks part by part.
+Read the data without using statistics that cannot be converted.
 
-**File**: `plugin/trino-hive/src/main/java/io/trino/plugin/hive/TransformConnectorPageSource.java` (modified, +34/-3)
+**File**: `lib/trino-parquet/src/main/java/io/trino/parquet/predicate/TupleDomainParquetPredicate.java` (modified, +14/-2)
 ```diff
-@@ -29,11 +29,13 @@
- import java.util.List;
- import java.util.Optional;
- import java.util.OptionalLong;
-+import java.util.Set;
- import java.util.concurrent.CompletableFuture;
- import java.util.function.Function;
- import java.util.function.ObjLongConsumer;
+@@ -479,7 +479,13 @@ private static Domain getDomain(
+                         return Domain.create(ValueSet.all(type), hasNullValue);
+                     }
  
- import static com.google.common.base.Preconditions.checkArgument;
-+import static com.google.common.collect.Sets.newIdentityHashSet;
- import static io.airlift.slice.SizeOf.instanceSize;
- import static io.airlift.slice.SizeOf.sizeOf;
- import static io.trino.plugin.base.util.Closables.closeAllSuppress;
-@@ -325,9 +327,11 @@ public long getSizeInBytes()
-         @Override
-         public long getRetainedSizeInBytes()
+-                    rangesBuilder.addValue(timestampEncoder.getTimestamp(decodeInt96Timestamp(Binary.fromConstantByteArray(minSlice.getBytes()))));
++                    try {
++                        rangesBuilder.addValue(timestampEncoder.getTimestamp(decodeInt96Timestamp(Binary.fromConstantByteArray(minSlice.getBytes()))));
++                    }
++                    catch (ArithmeticException e) {
++                        // The conversion overflows for values near the limits of the type, so these statistics are not used
++                        return Domain.create(ValueSet.all(type), hasNullValue);
++                    }
+                 }
+                 return Domain.create(rangesBuilder.build(), hasNullValue);
+             }
+@@ -512,7 +518,13 @@ private static Domain getDomain(
+                         }
+                     }
+ 
+-                    rangesBuilder.addRangeInclusive(timestampEncoder.getTimestamp(min), timestampEncoder.getTimestamp(max));
++                    try {
++                        rangesBuilder.addRangeInclusive(timestampEncoder.getTimestamp(min), timestampEncoder.getTimestamp(max));
++                    }
++                    catch (ArithmeticException e) {
++                        // The conversion overflows for values near the limits of the type, so these statistics are not used
++                        return Domain.create(ValueSet.all(type), hasNullValue);
++                    }
+                 }
+                 return Domain.create(rangesBuilder.build(), hasNullValue);
+             }
+```
+
+**File**: `lib/trino-parquet/src/test/java/io/trino/parquet/TestTupleDomainParquetPredicate.java` (modified, +8/-1)
+```diff
+@@ -711,6 +711,10 @@ private void testTimestampInt96(int precision, LocalDateTime baseTime, Object ba
+         assertThat(getDomain(columnDescriptor, timestampType, 10, timestampColumnStats(baseTime, baseTime), ID, UTC)).isEqualTo(singleValue(timestampType, baseDomainValue));
+         // INT96 binary ranges ignored when min <> max
+         assertThat(getDomain(columnDescriptor, timestampType, 10, timestampColumnStats(baseTime.minusSeconds(10), baseTime), ID, UTC)).isEqualTo(create(ValueSet.all(timestampType), false));
++
++        // the conversion of the smallest microseconds overflows
++        LocalDateTime smallestTime = LocalDateTime.of(-290308, 12, 21, 19, 59, 5, 224192000);
++        assertThat(getDomain(columnDescriptor, timestampType, 10, timestampColumnStats(smallestTime, smallestTime), ID, UTC)).isEqualTo(create(ValueSet.all(timestampType), false));
+     }
+ 
+     @Test
+@@ -775,6 +779,9 @@ else if (baseDomainValue instanceof LongTimestamp longTimestamp) {
+         long maxValue = toEpochWithPrecision(maxTime, parquetPrecision);
+         assertThat(getDomain(columnDescriptor, timestampType, 10, longColumnStats(minValue, minValue), ID, UTC)).isEqualTo(singleValue(timestampType, baseDomainValue));
+         assertThat(getDomain(columnDescriptor, timestampType, 10, longColumnStats(minValue, maxValue), ID, UTC)).isEqualTo(create(ValueSet.ofRanges(range(timestampType, baseDomainValue, true, maxDomainValue, true)), false));
++
++        // the conversion of the smallest and largest values may overflow
++        assertThat(getDomain(columnDescriptor, timestampType, 10, longColumnStats(Long.MIN_VALUE, Long.MAX_VALUE), ID, UTC).contains(singleValue(timestampType, baseDomainValue))).isTrue();
+     }
+ 
+     @Test
+@@ -853,7 +860,7 @@ private static byte[] toParquetEncoding(LocalDateTime timestamp)
+ 
+         Slice slice = Slices.allocate(12);
+         slice.setLong(0, timeOfDayNanos);
+-        slice.setInt(8, millisToJulianDay(timestamp.atZone(ZoneOffset.UTC).toInstant().toEpochMilli()));
++        slice.setInt(8, millisToJulianDay(startOfDay));
+         return slice.byteArray();
+     }
+ 
+```
+
+---
+
+### Incident Patch 2: `c0ba1f5e` (2026-12-24)
+**Commit Message**: Fix BenchmarkTransformKey and BenchmarkTransformValue
+
+Both benchmarks failed during JMH @Setup with ClassCastException
+(Integer cannot be cast to Long/Double) because createChannel passed
+an int position to writeNativeValue for BIGINT and DOUBLE keys.
+BenchmarkTransformValue also failed during setup when resolving
+transform_values because it passed a unary (T) -> T lambda type
+instead of a binary (K, V) -> BOOLEAN lambda matching its comparison
+body.
+
+**File**: `core/trino-main/src/test/java/io/trino/operator/scalar/BenchmarkTransformKey.java` (modified, +4/-1)
+```diff
+@@ -140,19 +140,22 @@ private static Block createChannel(int positionCount, MapType mapType, Type elem
          {
--            return INSTANCE_SIZE +
--                    sizeOf(blocks) +
--                    sourcePage.getRetainedSizeInBytes();
-+            // A block reports its nested blocks as whole parts, but the same nested block can also be
-+            // walked part by part as a channel, so expand every block and count each part once
-+            RetainedBytesByPartVisitor visitor = new RetainedBytesByPartVisitor();
-+            retainedBytesForEachPart(visitor);
-+            return visitor.getRetainedSizeInBytes();
-         }
- 
-         @Override
-@@ -399,5 +403,32 @@ private void selectLoadedBlocks(int[] positions, int offset, int size)
+             MapBlockBuilder mapBlockBuilder = mapType.createBlockBuilder(null, 1);
+             mapBlockBuilder.buildEntry((keyBuilder, valueBuilder) -> {
++                Object key;
+                 Object value;
+                 for (int position = 0; position < positionCount; position++) {
+                     if (elementType.equals(BIGINT)) {
++                        key = (long) position;
+                         value = ThreadLocalRandom.current().nextLong();
+                     }
+                     else if (elementType.equals(DOUBLE)) {
++                        key = (double) position;
+                         value = ThreadLocalRandom.current().nextDouble();
+                     }
+                     else {
+                         throw new UnsupportedOperationException();
+                     }
+                     // Use position as the key to avoid collision
+-                    writeNativeValue(elementType, keyBuilder, position);
++                    writeNativeValue(elementType, keyBuilder, key);
+                     writeNativeValue(elementType, valueBuilder, value);
                  }
-             }
-         }
-+
-+        private static final class RetainedBytesByPartVisitor
-+                implements ObjLongConsumer<Object>
-+        {
-+            private final Set<Object> countedParts = newIdentityHashSet();
-+            private final Set<Block> expandedBlocks = newIdentityHashSet();
-+            private long retainedSizeInBytes;
-+
-+            public long getRetainedSizeInBytes()
-+            {
-+                return retainedSizeInBytes;
-+            }
-+
-+            @Override
-+            public void accept(Object part, long retainedBytes)
-+            {
-+                // walk each block the first time it is reported, whether whole or as itself;
-+                // the walk reports the block again with its instance size, which is counted
-+                if (part instanceof Block block && expandedBlocks.add(block)) {
-+                    block.retainedBytesForEachPart(this);
-+                    return;
-+                }
-+                if (countedParts.add(part)) {
-+                    retainedSizeInBytes += retainedBytes;
-+                }
-+            }
-+        }
-     }
- }
+             });
 ```
 
-**File**: `plugin/trino-hive/src/test/java/io/trino/plugin/hive/TestTransformConnectorPageSource.java` (modified, +45/-0)
+**File**: `core/trino-main/src/test/java/io/trino/operator/scalar/BenchmarkTransformValue.java` (modified, +4/-3)
 ```diff
-@@ -13,16 +13,21 @@
-  */
- package io.trino.plugin.hive;
- 
-+import com.google.common.collect.ImmutableList;
- import io.trino.spi.Page;
- import io.trino.spi.block.Block;
- import io.trino.spi.block.LongArrayBlock;
-+import io.trino.spi.block.RowBlock;
- import io.trino.spi.connector.ConnectorPageSource;
- import io.trino.spi.connector.SourcePage;
- import org.junit.jupiter.api.Test;
- 
- import java.util.Optional;
- import java.util.function.ObjLongConsumer;
- 
-+import static io.airlift.slice.SizeOf.instanceSize;
-+import static io.airlift.slice.SizeOf.sizeOfObjectArray;
-+import static io.trino.spi.block.RowBlock.getRowFieldsFromBlock;
- import static io.trino.spi.type.BigintType.BIGINT;
- import static org.assertj.core.api.Assertions.assertThat;
- 
-@@ -49,6 +54,46 @@ public void testSelectedPositionsRemapLoadedBlockWithoutRetainingCallerArray()
-         assertThat(BIGINT.getLong(page.getBlock(0), 1)).isEqualTo(11);
-     }
- 
-+    @Test
-+    public void testRetainedSizeCountsTransformedBlocks()
-+    {
-+        Block input = new LongArrayBlock(3, Optional.empty(), new long[] {10, 11, 12});
-+        // a larger backing array than the input's, so charging the wrong block changes the size
-+        Block coerced = new LongArrayBlock(3, Optional.empty(), new long[] {20, 21, 22, 23, 24, 25});
-+        ConnectorPageSource pageSource = TransformConnectorPageSource.builder()
-+                .transform(0, _ -> coerced)
-+                .transform(0, block -> RowBlock.fromFieldBlocks(block.getPositionCount(), new Block[] {block}))
-+                .build(new SinglePageSource(new SelectingSourcePage(input)));
-+
-+        SourcePage page = pageSource.getNextSourcePage();
-+        assertThat(page.getBlock(0)).isSameAs(coerced);
-+        Block row = page.getBlock(1);
-+        assertThat(getRowFieldsFromBlock(row)).singleElement().isSameAs(input);
-+
-+        // the row reports the input block as one whole part before the input page walks it part by part,
-+        // and the row's retained size already includes the shared input block
-+        long expectedSize = instanceSize(page.getClass()) + sizeOfObjectArray(2) + coerced.getRetainedSizeInBytes() + row.getRetainedSizeInBytes();
-+        assertThat(page.getRetainedSizeInBytes()).isEqualTo(expectedSize);
-+    }
-+
-+    @Test
-+    public void testRetainedSizeCountsDereferencedFieldOnce()
-+    {
-+        Block field = new LongArrayBlock(3, Optional.empty(), new long[] {10, 11, 12});
-+        Block row = RowBlock.fromFieldBlocks(3, new Block[] {field});
-+        ConnectorPageSource pageSource = TransformConnectorPageSource.builder()
-+                .dereferenceField(ImmutableList.of(0, 0))
-+                .build(new SinglePageSource(new SelectingSourcePage(row)));
-+
-+        SourcePage page = pageSource.getNextSourcePage();
-+        assertThat(page.getBlock(0)).isSameAs(field);
-+
-+        // the dereferenced channel walks the field part by part before the input row reports it as one whole part,
-+        // and the row's retained size already includes the field
-+        long expectedSize = instanceSize(page.getClass()) + sizeOfObjectArray(1) + row.getRetainedSizeInBytes();
-+        assertThat(page.getRetainedSizeInBytes()).isEqualTo(expectedSize);
-+    }
-+
-     private static final class SelectingSourcePage
-             implements SourcePage
-     {
-```
-
----
-
-### Incident Patch 2: `d8820933` (2026-12-18)
-**Commit Message**: Drop refused growth from connector memory usage
-
-When a connector memory context refused a report, the refused growth
-stayed in its usage total. Reports are rounded to 1 MB and sent only
-when they change, so a single report might not show the extra bytes,
-but a context that later released everything never reported zero.
-Stock queries fail on a refusal, so they don't reach this today; a
-caller that survives a refusal and keeps reading does.
-
-Apply the growth only once the context accepts the report.
-
-**File**: `lib/trino-memory-context/src/main/java/io/trino/memory/context/MemoryContextReservationHandler.java` (modified, +2/-2)
-```diff
-@@ -48,12 +48,12 @@ public ListenableFuture<Void> reserveMemory(String allocationTag, long delta)
-     {
-         if (delta != 0) {
-             synchronized (this) {
--                memoryUsage += delta;
--                long roundedUsage = roundUpToGranularity(memoryUsage);
-+                long roundedUsage = roundUpToGranularity(memoryUsage + delta);
-                 if (roundedUsage != reportedUsage) {
-                     memoryContext.setBytes(roundedUsage);
-                     reportedUsage = roundedUsage;
-                 }
-+                memoryUsage += delta;
-             }
-         }
-         return NOT_BLOCKED;
-```
-
-**File**: `lib/trino-memory-context/src/test/java/io/trino/memory/context/TestMemoryContexts.java` (modified, +24/-0)
-```diff
-@@ -18,8 +18,12 @@
- import io.airlift.units.DataSize;
- import org.junit.jupiter.api.Test;
- 
-+import java.util.ArrayList;
-+import java.util.List;
-+
- import static com.google.common.util.concurrent.Futures.immediateVoidFuture;
- import static io.airlift.units.DataSize.Unit.MEGABYTE;
-+import static io.trino.memory.context.AggregatedMemoryContext.newAggregatedMemoryContext;
- import static io.trino.memory.context.AggregatedMemoryContext.newRootAggregatedMemoryContext;
+@@ -57,6 +57,7 @@
  import static io.trino.memory.context.AggregatedMemoryContext.newSimpleAggregatedMemoryContext;
- import static org.assertj.core.api.Assertions.assertThat;
-@@ -251,6 +255,26 @@ public void testClosedAggregateMemoryContext()
-                 .hasMessage("SimpleAggregatedMemoryContext is already closed");
-     }
- 
-+    @Test
-+    public void testRefusedReportLeavesNoCharge()
-+    {
-+        List<Long> reports = new ArrayList<>();
-+        long granule = DataSize.of(1, MEGABYTE).toBytes();
-+        RuntimeException refusal = new IllegalStateException("limit exceeded");
-+        AggregatedMemoryContext aggregateContext = newAggregatedMemoryContext(bytes -> {
-+            if (bytes > granule) {
-+                throw refusal;
-+            }
-+            reports.add(bytes);
-+        });
-+        LocalMemoryContext localContext = aggregateContext.newLocalMemoryContext("test");
-+        localContext.setBytes(granule);
-+        assertThatThrownBy(() -> localContext.setBytes(granule + 1)).isSameAs(refusal);
-+
-+        localContext.close();
-+        assertThat(reports).containsExactly(granule, 0L);
-+    }
-+
-     private static class TestMemoryReservationHandler
-             implements MemoryReservationHandler
-     {
+ import static io.trino.spi.function.OperatorType.LESS_THAN;
+ import static io.trino.spi.type.BigintType.BIGINT;
++import static io.trino.spi.type.BooleanType.BOOLEAN;
+ import static io.trino.spi.type.DoubleType.DOUBLE;
+ import static io.trino.spi.type.TypeUtils.writeNativeValue;
+ import static io.trino.spi.type.VarcharType.VARCHAR;
+@@ -125,7 +126,7 @@ public void setup()
+             MapType mapType = mapType(elementType, elementType);
+             ResolvedFunction resolvedFunction = functionResolution.resolveFunction(
+                     name,
+-                    fromTypes(mapType, new FunctionType(ImmutableList.of(elementType), elementType)));
++                    fromTypes(mapType, new FunctionType(ImmutableList.of(elementType, elementType), BOOLEAN)));
+             ResolvedFunction lessThan = functionResolution.resolveOperator(LESS_THAN, ImmutableList.of(elementType, elementType));
+             projectionsBuilder.add(call(
+                     resolvedFunction,
+@@ -150,11 +151,11 @@ private static Block createChannel(int positionCount, MapType mapType, Type elem
+                 Object value;
+                 for (int position = 0; position < positionCount; position++) {
+                     if (elementType.equals(BIGINT)) {
+-                        key = position;
++                        key = (long) position;
+                         value = ThreadLocalRandom.current().nextLong();
+                     }
+                     else if (elementType.equals(DOUBLE)) {
+-                        key = position;
++                        key = (double) position;
+                         value = ThreadLocalRandom.current().nextDouble();
+                     }
+                     else if (elementType.equals(VARCHAR)) {
 ```
 
 ---
 
-### Incident Patch 3: `7b348740` (2026-12-20)
-**Commit Message**: Keep refused growth out of coarse memory contexts
+### Incident Patch 3: `248329f3` (2026-12-25)
+**Commit Message**: Fix encrypted Parquet reads that skip pages
 
-A coarse-grained operator memory context recorded a new size before its
-parent accepted it. After a refusal it kept the refused size, so later
-sizes in the same granule were not reported, and adding bytes built on
-the refused total. Stock queries fail on the refusal, so they don't
-reach this today.
+Each page of an encrypted Parquet column is bound to its position in the
+column chunk. When the column index skipped pages, the reader counted
+only the pages it read, so it used the wrong position for every page
+after a skipped one, and the query failed with a tag mismatch.
 
-Record the size only after the parent accepts it, as the context's
-try-set path already does.
+Decrypt a page with its position among all pages of the column chunk.
 
-**File**: `lib/trino-memory-context/src/main/java/io/trino/memory/context/CoarseGrainLocalMemoryContext.java` (modified, +4/-3)
+**File**: `lib/trino-parquet/src/main/java/io/trino/parquet/DataPage.java` (modified, +3/-0)
 ```diff
-@@ -65,13 +65,14 @@ synchronized long getExactBytes()
-     @Override
-     public synchronized ListenableFuture<Void> setBytes(long bytes)
-     {
--        exactBytes = bytes;
-         long roundedUpBytes = roundUpToNearest(bytes);
-+        ListenableFuture<Void> future = Futures.immediateVoidFuture();
-         if (roundedUpBytes != currentBytes) {
-+            future = delegate.setBytes(roundedUpBytes);
-             currentBytes = roundedUpBytes;
--            return delegate.setBytes(currentBytes);
-         }
--        return Futures.immediateVoidFuture();
-+        exactBytes = bytes;
-+        return future;
+@@ -44,6 +44,9 @@ public int getValueCount()
+         return valueCount;
      }
  
-     @Override
++    /**
++     * @return the position of this page among all data pages of its column chunk, including the pages skipped with a column index
++     */
+     public int getPageIndex()
+     {
+         return pageIndex;
 ```
 
-**File**: `lib/trino-memory-context/src/test/java/io/trino/memory/context/TestMemoryContexts.java` (modified, +16/-0)
+**File**: `lib/trino-parquet/src/main/java/io/trino/parquet/reader/FilteredOffsetIndex.java` (modified, +6/-0)
 ```diff
-@@ -275,6 +275,22 @@ public void testRefusedReportLeavesNoCharge()
-         assertThat(reports).containsExactly(granule, 0L);
+@@ -68,6 +68,12 @@ public int getCompressedPageSize(int pageIndex)
+         return offsetIndex.getCompressedPageSize(indexMap[pageIndex]);
+     }
+ 
++    @Override
++    public int getPageOrdinal(int pageIndex)
++    {
++        return offsetIndex.getPageOrdinal(indexMap[pageIndex]);
++    }
++
+     @Override
+     public long getFirstRowIndex(int pageIndex)
+     {
+```
+
+**File**: `lib/trino-parquet/src/main/java/io/trino/parquet/reader/ParquetColumnChunkIterator.java` (modified, +10/-4)
+```diff
+@@ -152,12 +152,12 @@ public Page next()
+                 }
+                 case DATA_PAGE -> {
+                     checkPageOffset(pageOffset, OptionalInt.empty());
+-                    result = readDataPageV1(pageHeader, uncompressedPageSize, compressedPageSize, getFirstRowIndex(dataPageCount, offsetIndex), dataPageCount);
++                    result = readDataPageV1(pageHeader, uncompressedPageSize, compressedPageSize, getFirstRowIndex(dataPageCount, offsetIndex), getDataPageOrdinal());
+                     ++dataPageCount;
+                 }
+                 case DATA_PAGE_V2 -> {
+                     checkPageOffset(pageOffset, OptionalInt.of(pageHeader.getData_page_header_v2().getNum_rows()));
+-                    result = readDataPageV2(pageHeader, uncompressedPageSize, compressedPageSize, getFirstRowIndex(dataPageCount, offsetIndex), dataPageCount);
++                    result = readDataPageV2(pageHeader, uncompressedPageSize, compressedPageSize, getFirstRowIndex(dataPageCount, offsetIndex), getDataPageOrdinal());
+                     ++dataPageCount;
+                 }
+                 default -> {
+@@ -247,7 +247,7 @@ private byte[] getPageHeaderAAD()
+         checkState(decryptionContext.isPresent());
+ 
+         if (dataPageHeaderAad != null) {
+-            AesCipherUtils.quickUpdatePageAAD(dataPageHeaderAad, dataPageCount);
++            AesCipherUtils.quickUpdatePageAAD(dataPageHeaderAad, getDataPageOrdinal());
+             return dataPageHeaderAad;
+         }
+ 
+@@ -256,10 +256,16 @@ private byte[] getPageHeaderAAD()
+                 ModuleType.DataPageHeader,
+                 metadata.getRowGroupOrdinal(),
+                 metadata.getColumnOrdinal(),
+-                dataPageCount);
++                getDataPageOrdinal());
+         return dataPageHeaderAad;
+     }
+ 
++    // The offset index has only the pages to read, but a page is encrypted with its position among all data pages of the column chunk
++    private int getDataPageOrdinal()
++    {
++        return offsetIndex == null ? dataPageCount : offsetIndex.getPageOrdinal(dataPageCount);
++    }
++
+     private byte[] getDictionaryPageHeaderAAD()
+     {
+         checkState(decryptionContext.isPresent());
+```
+
+**File**: `lib/trino-parquet/src/test/java/io/trino/parquet/crypto/TestParquetEncryption.java` (modified, +35/-1)
+```diff
+@@ -29,6 +29,7 @@
+ import io.trino.spi.block.Block;
+ import io.trino.spi.block.IntArrayBlock;
+ import io.trino.spi.connector.SourcePage;
++import io.trino.spi.predicate.Domain;
+ import io.trino.spi.predicate.TupleDomain;
+ import io.trino.testing.services.junit.SequentialMethods;
+ import org.apache.hadoop.conf.Configuration;
+@@ -631,6 +632,28 @@ void encryptedBloomFilterPruningTwoColumns()
+         }
      }
  
 +    @Test
-+    public void testCoarseGrainRefusedReport()
++    void encryptedColumnIndexPruning()
++            throws IOException
 +    {
-+        long granule = DataSize.of(1, MEGABYTE).toBytes();
-+        LocalMemoryContext delegate = newAggregatedMemoryContext(bytes -> {
-+            if (bytes > granule) {
-+                throw new IllegalStateException("limit exceeded");
-+            }
-+        }).newLocalMemoryContext("test");
-+        CoarseGrainLocalMemoryContext coarseGrainContext = new CoarseGrainLocalMemoryContext(delegate, granule);
-+        coarseGrainContext.setBytes(granule);
-+        assertThatThrownBy(() -> coarseGrainContext.setBytes(granule + 1)).hasMessage("limit exceeded");
-+        assertThat(coarseGrainContext.getBytes()).isEqualTo(granule);
-+        assertThat(coarseGrainContext.getExactBytes()).isEqualTo(granule);
++        File file = createTempFile("pme-column-index", ".parquet").toFile();
++        file.deleteOnExit();
++
++        writeSingleColumnFile(file, /*compressed*/ false, /*encryptFooter*/ true, /*columnEncryptedWithFooterKey*/ false, Optional.empty(), () -> range(0, 1000), OptionalInt.empty(), OptionalInt.empty());
++
++        List<Integer> values = readSingleColumnFile(
++                file,
++                new TestingKeyRetriever(Optional.of(KEY_FOOT), Optional.of(KEY_AGE), Optional.empty()),
++                /*checkFooterIntegrity*/ true,
++                Optional.empty(),
++                Domain.multipleValues(INTEGER, List.of(350L, 750L)));
++
++        // the pages before, between, and after the matching pages are skipped
++        assertThat(values)
++                .contains(350, 750)
++                .doesNotContain(0, 550, 999);
 +    }
 +
-     private static class TestMemoryReservationHandler
-             implements MemoryReservationHandler
+     /**
+      * Single‑column writer with knobs.
+      */
+@@ -877,6 +900,17 @@ private static List<Integer> readSingleColumnFile(
+             boolean checkFooterIntegrity,
+             Optional<byte[]> aadPrefix)
+             throws IOException
++    {
++        return readSingleColumnFile(file, keyRetriever, checkFooterIntegrity, aadPrefix, Domain.all(INTEGER));
++    }
++
++    private static List<Integer> readSingleColumnFile(
++            File file,
++            DecryptionKeyRetriever keyRetriever,
++            boolean checkFooterIntegrity,
++            Optional<byte[]> aadPrefix,
++            Domain ageDomain)
++            throws IOException
      {
+         ParquetDataSource source = new FileParquetDataSource(file, ParquetReaderOptions.builder().build());
+ 
+@@ -897,7 +931,7 @@ private static List<Integer> readSingleColumnFile(
+         Map<List<String>, ColumnDescriptor> byPath = ImmutableMap.of(
+                 ImmutableList.of("age"), descriptor);
+ 
+-        TupleDomain<ColumnDescriptor> domain = TupleDomain.all();
++        TupleDomain<ColumnDescriptor> domain = TupleDomain.withColumnDomains(ImmutableMap.of(descriptor, ageDomain));
+         TupleDomainParquetPredicate predicate = new TupleDomainParquetPredicate(
+                 domain, ImmutableList.of(descriptor), UTC);
+ 
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #32911** (2026-12-21): Bump io.airlift:airbase from 433 to 435 in the airlift group (@dependabot[bot])
-- **PR #32909** (2026-12-21): Keep semi-join set reserved while probed (@dain)
-- **PR #32904** (closed): Support concurrent multipart uploads in S3OutputStream (@wendigo)
-- **PR #32903** (2026-12-21): Update bun to 1.5.0 (@wendigo)
-- **PR #32900** (2026-12-21): Remove machine learning functions (@dain)
-- **PR #32899** (2026-12-21): Fix listagg dropping values at multiples of 1024 (@dain)
+- **PR #33071** (2026-12-26): Fix Parquet statistics of extreme timestamps (@dain)
+- **PR #33070** (2026-12-26): Fix encrypted Parquet reads that skip pages (@dain)
+- **PR #33069** (2026-12-26): Find negative zero with bloom filters (@dain)
+- **PR #33068** (2026-12-26): Fix statistics of padded short decimals (@dain)
+- **PR #33055** (2026-12-24): Temporarily disable JDK 28-ea on CI (@dain)
+- **PR #33047** (2026-12-25): Fix negated Regulator columnar filters (@wendigo)
 
 ---
 
@@ -2201,58 +2219,45 @@ try-set path already does.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Count built blocks in transformed page size
+## X. Parquet statistics of extreme timestamps
 
 **RULE**:
-When implementing operations in `plugin/trino-hive/src/main/java/io/trino/plugin/hive/TransformConnectorPageSource.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in trinodb/trino. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `lib/trino-parquet/src/main/java/io/trino/parquet/predicate/TupleDomainParquetPredicate.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in trinodb/trino. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a7067041`: Count built blocks in transformed page size. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `9e06724a`: Parquet statistics of extreme timestamps. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `plugin/trino-hive/src/main/java/io/trino/plugin/hive/TransformConnectorPageSource.java`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `lib/trino-parquet/src/main/java/io/trino/parquet/predicate/TupleDomainParquetPredicate.java`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-import java.util.Set;
-import static com.google.common.collect.Sets.newIdentityHashSet;
-            // A block reports its nested blocks as whole parts, but the same nested block can also be
-            // walked part by part as a channel, so expand every block and count each part once
-            RetainedBytesByPartVisitor visitor = new RetainedBytesByPartVisitor();
-            retainedBytesForEachPart(visitor);
-            return visitor.getRetainedSizeInBytes();
-
-        private static final class RetainedBytesByPartVisitor
-                implements ObjLongConsumer<Object>
-        {
-            private final Set<Object> countedParts = newIdentityHashSet();
-            private final Set<Block> expandedBlocks = newIdentityHashSet();
-            private long retainedSizeInBytes;
-
-            public long getRetainedSizeInBytes()
-            {
-                return retainedSizeInBytes;
-            }
-
-            @Override
-            public void accept(Object part, long retainedBytes)
-            {
-                // walk each block the first time it is reported, whether whole or as itself;
-                // the walk reports the block again with its instance size, which is counted
-
+                    try {
+                        rangesBuilder.addValue(timestampEncoder.getTimestamp(decodeInt96Timestamp(Binary.fromConstantByteArray(minSlice.getBytes()))));
+                    }
+                    catch (ArithmeticException e) {
+                        // The conversion overflows for values near the limits of the type, so these statistics are not used
+                        return Domain.create(ValueSet.all(type), hasNullValue);
+                    }
+                    try {
+                        rangesBuilder.addRangeInclusive(timestampEncoder.getTimestamp(min), timestampEncoder.getTimestamp(max));
+                    }
+                    catch (ArithmeticException e) {
+                        // The conversion overflows for values near the limits of the type, so these statistics are not used
+                        return Domain.create(ValueSet.all(type), hasNullValue);
+                    }
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```java
 // Induced defect failure mode:
-            return INSTANCE_SIZE +
-                    sizeOf(blocks) +
-                    sourcePage.getRetainedSizeInBytes();
+                    rangesBuilder.addValue(timestampEncoder.getTimestamp(decodeInt96Timestamp(Binary.fromConstantByteArray(minSlice.getBytes()))));
+                    rangesBuilder.addRangeInclusive(timestampEncoder.getTimestamp(min), timestampEncoder.getTimestamp(max));
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a7067041` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `9e06724a` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
