@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-26T19:18:08.977Z",
+  "updated_at": "2026-12-26T19:37:11.488Z",
   "stats": {
-    "total_discovered": 23053,
-    "approved_pending_harvest": 21929,
+    "total_discovered": 23054,
+    "approved_pending_harvest": 21930,
     "harvested_count": 0,
     "rejected_count": 1124,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 21875,
+      "COMMUNITY_AND_EXPERT": 21876,
       "OFFICIAL_DOCUMENTATION": 693,
       "STANDARDS_AND_SPECIFICATIONS": 263,
       "ENGINEERING_BLOGS": 16,
@@ -499330,6 +499330,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/goodrain-rainbond-learnings.md",
         "fileName": "goodrain-rainbond-learnings.md"
+      }
+    },
+    "SRC-3773E432F774": {
+      "id": "SRC-3773E432F774",
+      "url": "https://huggingface.co/TelegramMessenger/TinyASR",
+      "title": "https://huggingface.co/TelegramMessenger/TinyASR",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-26T19:37:11.488Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-telegrammessenger-tinyasr-learnings.md",
+        "fileName": "hf-telegrammessenger-tinyasr-learnings.md"
       }
     }
   }

@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261224-W8P6",
-    "timestamp": "2026-12-24T04:45:39.210Z",
-    "repository": "google-t5/t5-small",
-    "learningId": "learn-huggingface-google-t5-t5-small",
-    "contentHash": "73179823cf984bcc28d367bfaadf23a01ac77c3ec2a76c93fd3730e00d9d6e3a",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261224-WI1V",
-    "timestamp": "2026-12-24T04:45:51.331Z",
-    "repository": "projectdiscovery/nuclei",
-    "learningId": "learn-github-projectdiscovery-nuclei",
-    "contentHash": "b64f6bdde6e3bdd9a901820c24e5a5d34f718e05a6c47474183e3c2abe730895",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261224-WMR0",
     "timestamp": "2026-12-24T04:45:57.420Z",
     "repository": "NucleoidAI/Nucleoid",
@@ -7492,6 +7462,36 @@
     "contentHash": "0bb259f7a56e47dbbd2e785a649ca144b4eb76f9fb77844524dbeb33631b9d92",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261226-LBYN",
+    "timestamp": "2026-12-26T19:36:18.383Z",
+    "repository": "TelegramMessenger/TinyASR",
+    "learningId": "learn-huggingface-telegrammessenger-tinyasr",
+    "contentHash": "21441e3dcca0d82f583aee08f4d2449bcd470d7a48582d3a0662487ad95b6140",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261226-LE6L",
+    "timestamp": "2026-12-26T19:36:21.261Z",
+    "repository": "XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B",
+    "learningId": "learn-huggingface-xiaomimimo-mimo-v2-6-distill-qwen-9b",
+    "contentHash": "32ade6b4779924f6733d9e631edc7b8605764c5685cd64733b650beee3352b60",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

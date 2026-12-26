@@ -495,8 +495,8 @@
     "sourceUrl": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B",
     "sourceVersion": "hf-xiaomimimo-mimo-v2.6-distill-qwen-9b",
     "license": "Open-Source",
-    "contentHash": "1e8b73ee4cce525d8723bccdc95496857bad24aa415d2313c5e8732f46b5c3f6",
-    "lastHarvestedAt": "2026-12-23T23:40:59.806Z",
+    "contentHash": "32ade6b4779924f6733d9e631edc7b8605764c5685cd64733b650beee3352b60",
+    "lastHarvestedAt": "2026-12-26T19:36:21.267Z",
     "learningId": "learn-huggingface-xiaomimimo-mimo-v2-6-distill-qwen-9b"
   },
   "hf-inclusionai-ming-image-0.1-design": {
@@ -15628,5 +15628,15 @@
     "contentHash": "c96741196697dd7e1ff265cbb9967e6aef834e52010fb6b413ba760d1dbc964a",
     "lastHarvestedAt": "2026-12-26T17:24:21.899Z",
     "learningId": "learn-github-fjall-rs-fjall"
+  },
+  "hf-telegrammessenger-tinyasr": {
+    "repository": "TelegramMessenger/TinyASR",
+    "platform": "huggingface",
+    "sourceUrl": "https://huggingface.co/TelegramMessenger/TinyASR",
+    "sourceVersion": "hf-telegrammessenger-tinyasr",
+    "license": "Open-Source",
+    "contentHash": "21441e3dcca0d82f583aee08f4d2449bcd470d7a48582d3a0662487ad95b6140",
+    "lastHarvestedAt": "2026-12-26T19:36:18.389Z",
+    "learningId": "learn-huggingface-telegrammessenger-tinyasr"
   }
 }

@@ -2,12 +2,12 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-26T15:19:14.275Z",
+  "updated_at": "2026-12-26T19:37:11.340Z",
   "statistics": {
-    "total_nodes": 1249,
-    "total_edges": 439,
+    "total_nodes": 1250,
+    "total_edges": 440,
     "domain_distribution": {
-      "D": 589,
+      "D": 590,
       "M": 1,
       "H": 338,
       "J": 43,
@@ -22,7 +22,7 @@
       "A": 1
     },
     "relation_distribution": {
-      "CONSTRAINED_BY_ARCHITECTURE": 424,
+      "CONSTRAINED_BY_ARCHITECTURE": 425,
       "VERIFIED_BY_TEST": 10,
       "STYLED_BY_DESIGN": 5
     }
@@ -27845,6 +27845,29 @@
       ],
       "created_at": "2026-12-26T15:19:14.275Z",
       "updated_at": "2026-12-26T15:19:14.275Z"
+    },
+    "DOM-D-8D5A0191": {
+      "id": "DOM-D-8D5A0191",
+      "domain": "D",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Forensic Learning Record (Deep Inspection): TelegramMessenger/TinyASR",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-telegrammessenger-tinyasr-learnings.md`  \n> **Source**: huggingface ([https://hug -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-telegrammessenger-tinyasr-learnings.md`  \n> **Source**: huggingface ([https://hug",
+      "confidence": 0.75,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://hf-telegrammessenger-tinyasr/hf-telegrammessenger-tinyasr-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-26T19:36:32.321Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-telegrammessenger-tinyasr)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "D",
+        "Research & Knowledge Intelligence",
+        "M"
+      ],
+      "created_at": "2026-12-26T19:37:11.339Z",
+      "updated_at": "2026-12-26T19:37:11.339Z"
     }
   },
   "edges": [
@@ -32237,6 +32260,16 @@
       "evidenceProvenance": null,
       "rationale": "Cross-domain classification links DOM-D-C9C74A33 [D] with Domain M",
       "created_at": "2026-12-26T15:03:29.096Z"
+    },
+    {
+      "id": "EDGE-E5226DA5C3CF",
+      "sourceId": "DOM-D-8D5A0191",
+      "targetId": "NODE-M-domain-bridge-m",
+      "relationType": "CONSTRAINED_BY_ARCHITECTURE",
+      "weight": 0.9,
+      "evidenceProvenance": null,
+      "rationale": "Cross-domain classification links DOM-D-8D5A0191 [D] with Domain M",
+      "created_at": "2026-12-26T19:37:11.340Z"
     }
   ]
 }

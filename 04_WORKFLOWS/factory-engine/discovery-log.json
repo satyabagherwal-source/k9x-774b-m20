@@ -25180,5 +25180,17 @@
     "qualityScore": 1591,
     "verifiedOrg": false,
     "discoveredAt": "2026-12-26T17:23:25.930Z"
+  },
+  {
+    "name": "TelegramMessenger/TinyASR",
+    "fullName": "TelegramMessenger/TinyASR",
+    "url": "https://huggingface.co/TelegramMessenger/TinyASR",
+    "type": "huggingface",
+    "domain": "huggingface-ai-models",
+    "description": "Verified Hugging Face Model: TelegramMessenger/TinyASR (246 likes, 0 downloads)",
+    "likes": 246,
+    "downloads": 0,
+    "qualityScore": 2460,
+    "discoveredAt": "2026-12-26T19:34:03.237Z"
   }
 ]

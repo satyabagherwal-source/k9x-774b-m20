@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-26T19:18:02.374Z",
+  "last_updated": "2026-12-26T19:36:21.281Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -605,14 +605,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-xiaomimimo-mimo-v2-6-distill-qwen-9b",
-      "content_hash": "1e8b73ee4cce525d8723bccdc95496857bad24aa415d2313c5e8732f46b5c3f6",
-      "verified_at": "2026-12-23T23:40:59.815Z",
+      "content_hash": "32ade6b4779924f6733d9e631edc7b8605764c5685cd64733b650beee3352b60",
+      "verified_at": "2026-12-26T19:36:21.280Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-23T23:40:59.815Z"
+      "last_updated": "2026-12-26T19:36:21.280Z"
     },
     "inclusionAI/Ming-Image-0.1-Design": {
       "repository": "inclusionAI/Ming-Image-0.1-Design",
@@ -23654,6 +23654,21 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2026-12-26T17:24:21.910Z"
+    },
+    "TelegramMessenger/TinyASR": {
+      "repository": "TelegramMessenger/TinyASR",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-huggingface-telegrammessenger-tinyasr",
+      "content_hash": "21441e3dcca0d82f583aee08f4d2449bcd470d7a48582d3a0662487ad95b6140",
+      "verified_at": "2026-12-26T19:36:18.402Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-12-26T19:36:18.402Z"
     }
   },
   "repos": {

@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-26T19:18:11.508Z",
-  "total_records": 4859,
+  "last_updated": "2026-12-26T19:37:17.625Z",
+  "total_records": 4862,
   "domains": {
     "A": {
       "total": 62,
@@ -151,7 +151,7 @@
       ]
     },
     "D": {
-      "total": 1555,
+      "total": 1558,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1707,7 +1707,10 @@
         "domain_intelligence-research-knowledge-intelligence-hf-zyphra-zonos3-small-learnings-core-invariants",
         "domain_intelligence-research-knowledge-intelligence-sauers-daughter-eim1-core-invariants",
         "DOM-D-C9C74A33",
-        "domain_intelligence-research-knowledge-intelligence-hf-sauers-daughter-eim1-learnings-core-invariant"
+        "domain_intelligence-research-knowledge-intelligence-hf-sauers-daughter-eim1-learnings-core-invariant",
+        "domain_intelligence-research-knowledge-intelligence-telegrammessenger-tinyasr-core-invariants",
+        "DOM-D-8D5A0191",
+        "domain_intelligence-research-knowledge-intelligence-hf-telegrammessenger-tinyasr-learnings-core-inva"
       ]
     },
     "E": {
@@ -11601,8 +11604,8 @@
       "title": "Research & Knowledge Intelligence: XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-xiaomimimo-mimo-v2-6-distill-qwen-9b-research-knowledge-intelligence-xiaomimi.md",
       "repository": "XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B",
-      "content_hash": "904c157277f0e879b955f48a419b6e9a86a699b2456bd4049e93a9f55a0cbc3b",
-      "created_at": "2026-12-23T23:41:00.230Z"
+      "content_hash": "3e707e8ca9f4434b0c2a3ac170597b4f4c7057057fb536237d5160d2eb661bfb",
+      "created_at": "2026-12-26T19:36:21.852Z"
     },
     "domain_intelligence-architecture-intelligence-nolabs-ai-nono-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-nolabs-ai-nono-core-invariants",
@@ -11670,8 +11673,8 @@
       "title": "Research & Knowledge Intelligence: hf-xiaomimimo-mimo-v2.6-distill-qwen-9b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-xiaomimimo-mimo-v2-6-distill-qwen-9b-learnings-research-knowledge-intelligenc.md",
       "repository": "hf-xiaomimimo-mimo-v2.6-distill-qwen-9b-learnings",
-      "content_hash": "a139b563a380f090bb005f461f9386b0ec960f960a75a05ebe6a66e8c1644141",
-      "created_at": "2026-12-23T23:41:23.867Z"
+      "content_hash": "32bc0ae820dc9c0efdfed222ec49cf79d36642ba2b2f0b01c8ac942e55516643",
+      "created_at": "2026-12-26T19:37:13.471Z"
     },
     "domain_intelligence-architecture-intelligence-nolabs-ai-nono-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-nolabs-ai-nono-learnings-core-invariants",
@@ -85955,8 +85958,8 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-zseven-w-openpencil-learnings-quality-verification-intelligence-zseven-w-openpen.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "f67bd29beab0bb88da1827b73ebaf88206bf1f2d9cff2dbdcffaaf080f498b46",
-      "created_at": "2026-12-26T16:02:06.358Z"
+      "content_hash": "da08d4ceae122d6b07ed87a3bec1e9b0768afc5a7ca4527cae4e6a96b9f9fa0a",
+      "created_at": "2026-12-26T19:37:17.625Z"
     },
     "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar": {
       "record_id": "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar",
@@ -88460,6 +88463,66 @@
       "repository": "openreplay-openreplay-learnings",
       "content_hash": "77acaa255557e11ee55607fa192806b4f38ae6a8a6b60960a4cd276b813b79f2",
       "created_at": "2026-12-26T18:37:50.527Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-telegrammessenger-tinyasr-core-invariants": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-telegrammessenger-tinyasr-core-invariants",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: TelegramMessenger/TinyASR Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-telegrammessenger-tinyasr-research-knowledge-intelligence-telegrammessenger-t.md",
+      "repository": "TelegramMessenger/TinyASR",
+      "content_hash": "01e57a7000cdc9a750a030e98786cf862aee1dcb202938a04e110441576f4448",
+      "created_at": "2026-12-26T19:36:18.968Z"
+    },
+    "DOM-D-8D5A0191": {
+      "record_id": "DOM-D-8D5A0191",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "M",
+          "id": "feedback_evolution",
+          "name": "Feedback & Evolution Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): TelegramMessenger/TinyASR",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-telegrammessenger-tinyasr-learnings.md`  \n> **Source**: huggingface ([https://huggingface.co/TelegramMessenger/TinyASR](https://huggingface.co/TelegramMessenger/TinyASR))  \n> **Source Version**: `hf-telegramm`  \n> **License**: Open-Source",
+      "content_hash": "191c81bd8cda884f51bf18d90e9d4a0a23644084c6a83cf292c6692e464778e4",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-telegrammessenger-tinyasr-learnings.md`  \n> **Source**: huggingface ([https://hug -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-telegrammessenger-tinyasr-learnings.md`  \n> **Source**: huggingface ([https://hug",
+      "provenance": {
+        "source_uri": "project://hf-telegrammessenger-tinyasr/hf-telegrammessenger-tinyasr-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-26T19:36:32.321Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-telegrammessenger-tinyasr)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of hf-telegrammessenger-tinyasr"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "M"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.75,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-26T19:37:11.256Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-telegrammessenger-tinyasr-learnings-core-inva": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-hf-telegrammessenger-tinyasr-learnings-core-inva",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: hf-telegrammessenger-tinyasr-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-telegrammessenger-tinyasr-learnings-research-knowledge-intelligence-hf-telegr.md",
+      "repository": "hf-telegrammessenger-tinyasr-learnings",
+      "content_hash": "2be2cffa2b32325ac3ddfe8ca1c45834ed0f88bc618a57edeefc7ea95f588417",
+      "created_at": "2026-12-26T19:37:12.251Z"
     }
   }
 }

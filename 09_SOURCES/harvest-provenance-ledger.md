@@ -22077,3 +22077,6 @@ Every entry in this ledger must capture:
 | `learn-github-goodrain-rainbond` | `https://github.com/goodrain/rainbond` | `ff0a6971` | Multi-dimensional audit evidence | 2026-12-26T19:17:56.019Z |
 | `learn-github-caviraoss-longmemory` | `https://github.com/CaviraOSS/LongMemory` | `5191fdb7` | Multi-dimensional audit evidence | 2026-12-26T19:17:59.362Z |
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `d9cd21ba` | Multi-dimensional audit evidence | 2026-12-26T19:18:02.364Z |
+| `learn-huggingface-telegrammessenger-tinyasr` | `https://huggingface.co/TelegramMessenger/TinyASR` | `hf-telegra` | Multi-dimensional audit evidence | 2026-12-26T19:36:18.389Z |
+| `learn-huggingface-xiaomimimo-mimo-v2-6-distill-qwen-9b` | `https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B` | `hf-xiaomim` | Multi-dimensional audit evidence | 2026-12-26T19:36:21.267Z |
+| `learn-dom-d-8d5a0191` | `project://hf-telegrammessenger-tinyasr` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-telegrammessenger-tinyasr-learnings.md` | 2026-12-26T19:37:11.347Z |

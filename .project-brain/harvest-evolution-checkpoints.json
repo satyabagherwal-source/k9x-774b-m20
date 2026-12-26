@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-26T19:18:12.092Z",
+  "last_updated": "2026-12-26T19:37:18.477Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-26T18:55:53.340Z",
@@ -268,7 +268,7 @@
       "staged_for_review": 1
     },
     "zseven-w-openpencil-learnings.md": {
-      "processed_at": "2026-12-26T16:02:04.516Z",
+      "processed_at": "2026-12-26T19:37:14.027Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2003,7 +2003,7 @@
       "staged_for_review": 1
     },
     "hf-xiaomimimo-mimo-v2.6-distill-qwen-9b-learnings.md": {
-      "processed_at": "2026-12-23T23:41:23.385Z",
+      "processed_at": "2026-12-26T19:37:12.759Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -5386,9 +5386,14 @@
       "processed_at": "2026-12-26T17:24:39.607Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
+    },
+    "hf-telegrammessenger-tinyasr-learnings.md": {
+      "processed_at": "2026-12-26T19:37:11.347Z",
+      "promoted_canonical": 1,
+      "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 13974,
-  "total_canonical_promoted": 1233,
-  "total_staged_for_review": 10327
+  "total_dossiers_evaluated": 13977,
+  "total_canonical_promoted": 1234,
+  "total_staged_for_review": 10328
 }

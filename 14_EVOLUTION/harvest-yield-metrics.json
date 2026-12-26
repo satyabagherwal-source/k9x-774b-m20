@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-26T19:18:02.371Z",
-  "total_cycles_completed": 20675,
-  "total_learnings_persisted": 20675,
+  "last_updated": "2026-12-26T19:36:21.276Z",
+  "total_cycles_completed": 20677,
+  "total_learnings_persisted": 20677,
   "total_rules_promoted": 17392,
   "history": [
-    {
-      "timestamp": "2026-12-25T11:16:24.467Z",
-      "repository": "seo-skills/seo-audit-skill",
-      "learningId": "learn-github-seo-skills-seo-audit-skill",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-25T11:16:28.156Z",
-      "repository": "GitLiveApp/firebase-kotlin-sdk",
-      "learningId": "learn-github-gitliveapp-firebase-kotlin-sdk",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-25T11:16:31.599Z",
       "repository": "RustCrypto/hashes",
@@ -1403,6 +1389,20 @@
       "repository": "dathere/qsv",
       "learningId": "learn-github-dathere-qsv",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-26T19:36:18.398Z",
+      "repository": "TelegramMessenger/TinyASR",
+      "learningId": "learn-huggingface-telegrammessenger-tinyasr",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-26T19:36:21.276Z",
+      "repository": "XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B",
+      "learningId": "learn-huggingface-xiaomimimo-mimo-v2-6-distill-qwen-9b",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

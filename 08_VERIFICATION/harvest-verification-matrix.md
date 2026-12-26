@@ -22044,3 +22044,6 @@
 | `CYCLE-20261226-XPD8` | `2026-12-26T19:17:56.012Z` | `goodrain/rainbond` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16080` | Yes (`594ef1e7...`) |
 | `CYCLE-20261226-XRY4` | `2026-12-26T19:17:59.356Z` | `CaviraOSS/LongMemory` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15876` | Yes (`a6d61835...`) |
 | `CYCLE-20261226-XU9I` | `2026-12-26T19:18:02.358Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule EXISTING` | Yes (`0bb259f7...`) |
+| `CYCLE-20261226-LBYN` | `2026-12-26T19:36:18.383Z` | `TelegramMessenger/TinyASR` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-telegrammessenger-tinyasr-learnings.md` | Yes (`21441e3d...`) |
+| `CYCLE-20261226-LE6L` | `2026-12-26T19:36:21.261Z` | `XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-xiaomimimo-mimo-v2.6-distill-qwen-9b-learnings.md` | Yes (`32ade6b4...`) |
+| `CYCLE-2026-12-26-PROJ-EVOLVE` | `2026-12-26T19:37:11.347Z` | `hf-telegrammessenger-tinyasr` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-8D5A0191` [Domain D] | Yes (`191c81bd...`) |
