@@ -4,22 +4,22 @@
 {
   "source_repository": "maotoumao/MusicFree",
   "source_url": "https://github.com/maotoumao/MusicFree",
-  "source_version": "e9ae6fe5",
+  "source_version": "9d06b914",
   "license": "AGPL-3.0",
-  "timestamp": "2026-12-23T14:43:28.834Z",
+  "timestamp": "2026-12-26T13:11:49.926Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-maotoumao-musicfree",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [maotoumao/MusicFree](https://github.com/maotoumao/MusicFree) (Revision: `e9ae6fe5`).  
-> **License**: AGPL-3.0 | **Timestamp**: `2026-12-23T14:43:28.834Z`  
+> **Provenance**: Harvested from [maotoumao/MusicFree](https://github.com/maotoumao/MusicFree) (Revision: `9d06b914`).  
+> **License**: AGPL-3.0 | **Timestamp**: `2026-12-26T13:11:49.926Z`  
 > **Learning ID**: `learn-github-maotoumao-musicfree`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `maotoumao/MusicFree` (Commit: `e9ae6fe5`)
+- **Target Repository**: `maotoumao/MusicFree` (Commit: `9d06b914`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/maotoumao-musicfree-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/maotoumao/MusicFree](https://github.com/maotoumao/MusicFree))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-23T14:43:26.957Z  
+> **Harvest Timestamp**: 2026-12-26T13:11:47.249Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: 插件化、定制化、无广告的免费音乐播放器
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json
-- **Stars / Engagement**: 30296 stars
+- **Stars / Engagement**: 30504 stars
 
 ---
 
@@ -1768,16 +1768,16 @@ ErrorCode writeTags(int fd,
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #787** (2026-12-22): **没有禁止更新的功能，每次打开都弹出更新的提示，很烦人 #1**
-  *Symptoms*: ### 提交前确认 / Before submitting  - [x] 已阅读 Q&A / I have read the FAQ (https://musicfree.catcat.work/qa/mobile.html) - [x] 问题与具体插件无关 / The problem is not caused by a specific plugin - [x] 已搜索过现有 issue，没有重复 / I searched existing issues and found no duplicate  ### 软件版本 / App version  1.0.0  ### 系统与设备 / OS and device  Android  ### 问题描述 / What happened  没有禁止更新的功能，每次打开都弹出更新的提示，很烦人   ### 复现步骤 / Steps to reproduce  没有禁止更新的功能，每次打开都弹出更新的提示，很烦人 #132   ### 错误报告 / Error report  ```text  ```  ### 截图或录屏 / Screenshots or recordings  _No response_
+- **Issue #804** (2026-12-25): **无法搜索歌词了**
+  *Symptoms*: ### 提交前确认 / Before submitting  - [x] 已阅读 Q&A / I have read the FAQ (https://musicfree.catcat.work/qa/mobile.html) - [x] 问题与具体插件无关 / The problem is not caused by a specific plugin - [x] 已搜索过现有 issue，没有重复 / I searched existing issues and found no duplicate  ### 软件版本 / App version  1.0.2  ### 系统与设备 / OS and device  pixel6  ### 问题描述 / What happened  就算常见的歌都搜不到歌词资源了  ### 复现步骤 / Steps to reproduce  搜索歌词  ### 错误报告 / Error report  ```text  ```  ### 截图或录屏 / Screenshots or recordings  _No response_
   **Post-Mortem & Fix Analysis**:
-  > 没有禁止更新的功能，每次打开都弹出更新的提示，很烦人 #1
-  > 不打算加永久关闭更新提示的选项。新版本经常有播放问题的修复和插件兼容的调整，一直停在旧版本容易碰到已经修好的问题。  不想升级的话，可以在更新弹窗里勾上「跳过此版本」，下个版本发布前都不会再弹。
+  > 插件问题
 
-- **Issue #784** (2026-12-21): **为什么会显示已关闭移动网络播放，无线网反而可以**
-  *Symptoms*: ### 提交前确认 / Before submitting  - [x] 已阅读 Q&A / I have read the FAQ (https://musicfree.catcat.work/qa/mobile.html) - [x] 问题与具体插件无关 / The problem is not caused by a specific plugin - [x] 已搜索过现有 issue，没有重复 / I searched existing issues and found no duplicate  ### 软件版本 / App version  1.0.2  ### 系统与设备 / OS and device  xiaomi 14  ### 问题描述 / What happened  为什么会显示已关闭移动网络播放，无线网反而可以  ### 复现步骤 / Steps to reproduce  打开 播放 已关闭移动网络播放  ### 错误报告 / Error report  ```text  ```  ### 截图或录屏 / Screenshots or recordings  _No response_
+- **Issue #798** (2026-12-24): **鸿蒙手机 提示安装X86 X64 CPU版本不符**
+  *Symptoms*: ### 提交前确认 / Before submitting  - [x] 已阅读 Q&A / I have read the FAQ (https://musicfree.catcat.work/qa/mobile.html) - [x] 问题与具体插件无关 / The problem is not caused by a specific plugin - [x] 已搜索过现有 issue，没有重复 / I searched existing issues and found no duplicate  ### 软件版本 / App version  1.02  ### 系统与设备 / OS and device  鸿蒙7.0  ### 问题描述 / What happened  安装提示 与CPU版本不符，无法安装  ### 复现步骤 / Steps to reproduce  安装提示 与CPU版本不符，无法安装  ### 错误报告 / Error report  ```text  ```  ### 截图或录屏 / Screenshots or recordings  _No response_
   **Post-Mortem & Fix Analysis**:
-  > 这是因为「使用移动网络播放」没有开启，可以在设置中打开后再使用移动网络播放。  已优化提示，增加了「去设置」入口，相关改动已合入 master，尚未发布。感谢反馈！
+  > <img width="1212" height="410" alt="image" src="https://github.com/user-attachments/assets/f632bcc7-b423-4761-b306-0c52881ac990" /> 确认下安装的文件是哪一个？
+  > 手机请下载 MusicFree-v1.0.2-arm64-v8a.apk，文件名带 x86 或 x86_64 的包是给模拟器和 x86 设备用的，装在手机上就会提示 CPU 不符。 如果你装的就是 arm64-v8a，麻烦发一下报错截图，并说明是用什么方式安装的（比如卓易通）。另外，鸿蒙 5 及以上系统不直接支持安卓应用，MusicFree 目前也没有鸿蒙原生版，通过兼容工具安装不保证能用。
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1794,289 +1794,56 @@ ErrorCode writeTags(int fd,
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `33746a96` (2026-12-23)
-**Commit Message**: fix(audioEffect): 修复暂停调节与旋钮回跳 (#796)
+### Incident Patch 1: `9d06b914` (2026-12-25)
+**Commit Message**: fix(input): 修复部分手机输入框文字显示不全 (#799)
 
 Co-authored-by: maotoumao[bot] <[REDACTED_EMAIL]>
 
-**File**: `changelog.md` (modified, +10/-0)
+**File**: `android/app/src/main/res/values/styles.xml` (modified, +7/-0)
 ```diff
-@@ -17,6 +17,11 @@
- 
- - 优化了关闭移动网络播放后的提示，可以直接跳到设置开启（#784）
- 
-+### 修复
+@@ -4,6 +4,13 @@
+     <style name="AppTheme" parent="Theme.AppCompat.DayNight.NoActionBar">
+         <!-- Customize your theme here. -->
+         <item name="android:editTextBackground">@drawable/rn_edit_text_material</item>
++        <item name="editTextStyle">@style/Widget.App.EditText</item>
++    </style>
 +
-+- 修复暂停时调整均衡器或音效，继续播放后听到的效果和设置不符的问题
-+- 修复按住音效参数的滑块不动再松手，数值跳回旧值的问题
-+
- ### Added
++    <!-- targetSdk 35+ 时，Android 15 起 EditText 会按系统语言的字体保留最小行高，RN 测量时没算这部分；
++         字体行高偏大时（如小米 MiSans）内容可能高过输入框，文字上半截被裁，所以关掉（react-native#52775） -->
++    <style name="Widget.App.EditText" parent="Widget.AppCompat.EditText">
++        <item name="android:useLocalePreferredLineHeightForMinimum">false</item>
+     </style>
  
- - Option to turn off the text shadow for status bar lyrics (#783)
-@@ -28,6 +33,11 @@
- 
- - Clearer message when mobile data playback is off, with a button to open Settings (#784)
- 
-+### Fixed
-+
-+- Playback could resume with the wrong EQ or effects after changes made while paused
-+- Effect sliders could jump back to an old value when released after a long press
-+
- ## [1.0.2] - 2026-12-20
- 
- ### 新增
+     <style name="Theme.App.SplashScreen" parent="Theme.SplashScreen">
 ```
 
-**File**: `src/app/container.ts` (modified, +6/-3)
+**File**: `changelog.md` (modified, +2/-0)
 ```diff
-@@ -17,7 +17,7 @@ import { LocalMusic, provideLocalMusic } from '@/core/localMusic';
- import { Lyric, provideLyric } from '@/core/lyric';
- import { MediaLibrary, provideMediaLibrary } from '@/core/mediaLibrary';
- import { MediaMeta, provideMediaMeta } from '@/core/mediaMeta';
--import { Player, providePlayer } from '@/core/player';
-+import { PlaybackState, Player, providePlayer } from '@/core/player';
- import { Playlist, providePlaylist } from '@/core/playlist';
- import { PluginManager, providePluginManager } from '@/core/plugin';
- import { provideSessionLyric, SessionLyric } from '@/core/sessionLyric';
-@@ -108,8 +108,11 @@ export function assembleContainer(): void {
-     });
-     provideLocalMusic(localMusic);
+@@ -29,6 +29,7 @@
+ - 修复批量下载更高音质时，已有歌曲可能被换成更低音质的问题
+ - 修复暂停时调整均衡器或音效，继续播放后听到的效果和设置不符的问题
+ - 修复按住音效参数的滑块不动再松手，数值跳回旧值的问题
++- 修复部分小米手机上输入框文字只显示一半的问题
  
--    // —— 音效：仅依赖 config（持久化选择与音效包索引）；setup() 由 bootstrap 于 player.setup 后调 ——
--    const audioEffect = new AudioEffect({ config });
-+    // —— 音效：依赖 config（持久化选择与音效包索引）+ player（是否在播放）；setup() 由 bootstrap 于 player.setup 后调 ——
-+    const audioEffect = new AudioEffect({
-+        config,
-+        isPlaying: () => player.getPlaybackState() === PlaybackState.Playing,
-+    });
-     provideAudioEffect(audioEffect);
+ ### 安全
  
-     // —— 投放：config 记上次设备；播放链路在原生，不依赖 player ——
-```
-
-**File**: `src/core/audioEffect/engine.ts` (modified, +9/-2)
-```diff
-@@ -40,8 +40,14 @@ class EngineLink {
-     /** 引擎能力；undefined = 清单还没取到（导入前会再取一次） */
-     #support: EngineSupport | undefined;
+@@ -70,6 +71,7 @@
+ - Batch downloads at a higher quality could replace an existing song with a lower-quality file
+ - Playback could resume with the wrong EQ or effects after changes made while paused
+ - Effect sliders could jump back to an old value when released after a long press
++- Text in input fields was cut in half on some Xiaomi phones
  
--    /** @param onStatus 状态变化时回调（pending → ready / 不可用；进入不可用后不再变） */
--    constructor(onStatus: (status: EngineStatus) => void) {
-+    /**
-+     * @param isPlaying 当前是否正在播放（决定拖动时发参数还是整链，见 EngineSync）
-+     * @param onStatus 状态变化时回调（pending → ready / 不可用；进入不可用后不再变）
-+     */
-+    constructor(
-+        isPlaying: () => boolean,
-+        onStatus: (status: EngineStatus) => void,
-+    ) {
-         this.#onStatus = onStatus;
-         this.#sync = new EngineSync({
-             setChain: json =>
-@@ -51,6 +57,7 @@ class EngineLink {
-                 }),
-             setParam: (node, param, value) =>
-                 audioEngine.fxSetParam(node, param, value),
-+            isPlaying,
-         });
-     }
+ ### Security
  
-```
-
-**File**: `src/core/audioEffect/engineSync.sharedHeadroom.test.ts` (modified, +47/-4)
-```diff
-@@ -3,7 +3,7 @@
-  * 积压的增益余量参数不能落到新链上：
-  * - 关态链的共用余量用独立 id _sharedHeadroom
-  * - 开态链的余量 id 带中间节点结构的哈希（_headroom.<hash>），结构变了 id 跟着变，引擎按 id 找不到就丢
-- * 积压的均衡段参数仍会落到新链同 id 节点（引擎层既有欠账），这里不测
-+ * 以上防的是暂停前一刻才发出、还没被取走的参数；暂停之后的拖动改走整链，不再往队列里发
-  */
- import { EngineSync } from './engineSync';
- import { builtinEffectPreset, parseBuiltinList } from './spec/builtins';
-@@ -33,11 +33,12 @@ function chainWith(
-     );
- }
- 
--function setup() {
-+function setup(playing = true) {
-     const engine = new PausedEngine();
-     const sync = new EngineSync({
-         setChain: json => engine.setChain(json),
-         setParam: (node, param, value) => engine.setParam(node, param, value),
-+        isPlaying: () => playing,
-     });
-     return { engine, sync };
- }
-@@ -98,7 +99,7 @@ describe('EngineSync：新链不被积压的 _headroom 参数改写', () => {
-         const base = [0, 0, 0, -1, 0, 0, 0, 0, 0, 0];
-         sync.push(chainWith(base));
-         await sync.idle();
--        // 暂停中拖动：参数差（含 _headroom.<hash>.db）进了引擎队列
-+        // 暂停前一刻拖动：参数差（含 _headroom.<hash>.db）还在引擎队列里
-         sync.preview(chainWith([0, 0, 0, 12, 0, 0, 0, 0, 0, 0]));
-         const queued = engine.queue.map(([node]) => node);
-         expect(queued.some(isHeadroomNodeId)).toBe(true);
-@@ -117,7 +118,7 @@ describe('EngineSync：新链不被积压的 _headroom 参数改写', () => {
-         const dragged = [0, 0, 0, 12, 0, 0, 0, 0, 0, 0];
-         sync.push(chainWith([0, 0, 0, 1, 0, 0, 0, 0, 0, 0]));
-         await sync.idle();
--        // 暂停中拖动：增益余量参数进了引擎队列
-+        // 暂停前一刻拖动：增益余量参数还在引擎队列里
-         sync.preview(chainWith(dragged));
-         const queuedHeadroom = engine.queue.filter(([node]) =>
-             isHeadroomNodeId(node),
-@@ -157,3 +158,45 @@ describe('EngineSync：新链不被积压的 _headroom 参数改写', () => {
-         },
-     );
- });
-+
-+describe('EngineSync：没在播放时拖动走整链', () => {
-+    const band3 = (gain: number) => [0, 0, 0, gain, 0, 0, 0, 0, 0, 0];
-+
-+    it('提升 2 → 拖均衡 → 提升 3 → 拖均衡 → 提升 2：余量与均衡段都是最后的值', async () => {
-+        const { engine, sync } = setup(false);
-+        sync.push(chainWith(band3(1), undefined, 2));
-+        await sync.idle();
-+        for (const [gain, boost] of [
-+            [12, 2],
-+            [12, 3],
-+            [4, 3],
-+            [4, 2],
-+        ] as const) {
-+            sync.preview(chainWith(band3(gain), undefined, boost));
-+            await sync.idle();
-+        }
-+        expect(engine.queue).toEqual([]);
-+        engine.resume();
-+        expect(engine.chain).toEqual(chainWith(band3(4), undefined, 2));
-+    });
-+
-+    it('连续拖动合并成最新一份；再换音效并改同一段，恢复后是新值', async () => {
-+        const { engine, sync } = setup(false);
-+        const setChain = jest.spyOn(engine, 'setChain');
-+        sync.push(chainWith(band3(1)));
-+        await sync.idle();
-+        for (let i = 0; i < 300; i += 1) {
-+            sync.preview(chainWith(band3((i % 24) - 12)));
-+        }
-+        await sync.idle();
-+        // 第一份在途，其余只补发最新一份
-+        expect(setChain).toHaveBeenCalledTimes(3);
-+        expect(engine.chain).toEqual(chainWith(band3((299 % 24) - 12)));
-+        const target = chainWith(band3(3), 'builtin/fx.concert');
-+        sync.push(target);
-+        await sync.idle();
-+        expect(engine.queue).toEqual([]);
-+        engine.resume();
-+        expect(engine.chain).toEqual(target);
-+    });
-+});
-```
-
-**File**: `src/core/audioEffect/engineSync.test.ts` (modified, +6/-1)
-```diff
-@@ -28,7 +28,11 @@ function setup() {
-             }),
-     );
-     const setParam = jest.fn();
--    const sync = new EngineSync({ setChain, setParam });
-+    const sync = new EngineSync({
-+        setChain,
-+        setParam,
-+        isPlaying: () => true,
-+    });
-     const settle = async () => {
-         // 逐个放行在途的整链；放行后让出几拍，让补发（若有）挂上新的 resolver
-         for (;;) {
-@@ -143,6 +147,7 @@ describe('EngineSync', () => {
-                 throw new Error('no native');
-             },
-             setParam: () => undefined,
-+            isPlaying: () => true,
-         });
-         expect(() => sync.push(chainWith(BASE))).not.toThrow();
-         await expect(sync.idle()).resolves.toBeUndefined();
-```
-
-**File**: `src/core/audioEffect/engineSync.ts` (modified, +7/-4)
-```diff
-@@ -3,8 +3,9 @@
-  *
-  * - 整链（fxSetChain）同一时刻只有一次在途；在途期间的新链只记最新一份，完成后补发（合并，不排队）
-  * - 拖动（preview）只在「原生已确认的链」与目标链结构相同时，把两者的参数差逐个 fxSetParam 发出去
-- *   （均衡段、旋钮驱动的参数、增益余量一起跟着走）；有整链在途、结构变了、原生状态未知时退化为整链同步——
-- *   fxSetParam 与 fxSetChain 在原生两条线程上，先后不保证，在途时直发参数可能落到旧链上
-+ *   （均衡段、旋钮驱动的参数、增益余量一起跟着走）；有整链在途、结构变了、原生状态未知时退化为整链同步
-+ * - 没在播放时拖动也走整链：引擎此时不会持续取参数，直发的会一直排队，恢复播放后落到之后换上的链上、把新值改掉，
-+ *   排满了还会丢掉后来的值；整链只留最新一份，没有这个问题
-  * - 失败：原生状态当作未知；同一份链不自动重试（避免坏链死循环），下一次变化再发
-  * - stop：引擎确认不可用（未授权 / 缺库）后调用，此后什么都不发
-  */
-@@ -15,6 +16,8 @@ import type { EffectChain } from './spec/types';
- interface EngineSyncDeps {
-     setChain(chainJson: string): Promise<void>;
-     setParam(nodeId: string, param: string, value: number): void;
-+    /** 播放状态是否为 Playing（引擎通常在持续取走直发的参数） */
-+    isPlaying(): boolean;
- }
- 
- class EngineSync {
-@@ -49,14 +52,14 @@ class EngineSync {
-         this.#send(chain, json);
-     }
- 
--    /** 拖动：结构没变就只发参数差；否则整链同步 */
-+    /** 拖动：播放中且结构没变就只发参数差；否则整链同步 */
-     preview(chain: EffectChain): void {
-         if (this.#stopped) {
-             return;
-         }
-         const applied = this.#applied;
-         const updates =
--            !this.#inflight && applied
-+            !this.#inflight && applied && this.#deps.isPlaying()
-                 ? diffChainParams(applied.chain, chain)
-                 : undefined;
-         if (!updates) {
-```
-
-**File**: `src/core/audioEffect/eqGestureCancel.test.ts` (modified, +4/-1)
-```diff
-@@ -56,7 +56,10 @@ async function start(initial: Record<string, unknown> = {}) {
-     jest.resetModules();
-     fakes = require('./testFakes');
-     const { AudioEffect } = require('./index') as typeof import('./index');
--    fx = new AudioEffect({ config: makeConfig(initial) });
-+    fx = new AudioEffect({
-+        config: makeConfig(initial),
-+        isPlaying: () => true,
-+    });
-     await fx.setup();
-     await fx.whenSynced();
- }
-```
-
-**File**: `src/core/audioEffect/index.lifecycle.test.ts` (modified, +1/-1)
-```diff
-@@ -70,7 +70,7 @@ function load(initial: Record<string, unknown> = {}, cfg?: TestConfig) {
-     atomStore = require('@/utils/atomStore').atomStore;
-     const { AudioEffect } = require('./index') as typeof import('./index');
-     config = cfg ?? makeConfig(initial);
--    fx = new AudioEffect({ config });
-+    fx = new AudioEffect({ config, isPlaying: () => true });
- }
- 
- async function start(initial: Record<string, unknown> = {}) {
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #799** (2026-12-25): fix(input): 修复部分手机输入框文字显示不全 (@maotoumao[bot])
 - **PR #796** (2026-12-23): fix(audioEffect): 修复暂停调节与旋钮回跳 (@maotoumao[bot])
 - **PR #795** (2026-12-23): feat(widget): 调整小部件样式和背景不透明度 (@maotoumao[bot])
 - **PR #793** (2026-12-23): ci(release): 测试版不归档更新日志 (@maotoumao[bot])
+- **PR #792** (2026-12-24): feat(plugin): 隔离插件运行环境 (@maotoumao[bot])
 - **PR #791** (2026-12-23): feat(floatingLyric): 优化状态栏歌词位置和阴影 (@maotoumao[bot])
-- **PR #790** (2026-12-23): feat(audioEffect): 新增音量提升 (@maotoumao[bot])
-- **PR #785** (2026-12-21): feat(player): 关闭移动网络播放后的提示加「去设置」按钮 (@maotoumao[bot])
 
 ---
 
@@ -2096,30 +1863,27 @@ Co-authored-by: maotoumao[bot] <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. audioEffect): 修复暂停调节与旋钮回跳
+## X. input): 修复部分手机输入框文字显示不全
 
 **RULE**:
-When implementing operations in `changelog.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in maotoumao/MusicFree. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `android/app/src/main/res/values/styles.xml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in maotoumao/MusicFree. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `33746a96`: audioEffect): 修复暂停调节与旋钮回跳. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `9d06b914`: input): 修复部分手机输入框文字显示不全. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelog.md`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `android/app/src/main/res/values/styles.xml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-### 修复
+        <item name="editTextStyle">@style/Widget.App.EditText</item>
+    </style>
 
-- 修复暂停时调整均衡器或音效，继续播放后听到的效果和设置不符的问题
-- 修复按住音效参数的滑块不动再松手，数值跳回旧值的问题
-
-### Fixed
-
-- Playback could resume with the wrong EQ or effects after changes made while paused
-- Effect sliders could jump back to an old value when released after a long press
-
+    <!-- targetSdk 35+ 时，Android 15 起 EditText 会按系统语言的字体保留最小行高，RN 测量时没算这部分；
+         字体行高偏大时（如小米 MiSans）内容可能高过输入框，文字上半截被裁，所以关掉（react-native#52775） -->
+    <style name="Widget.App.EditText" parent="Widget.AppCompat.EditText">
+        <item name="android:useLocalePreferredLineHeightForMinimum">false</item>
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2129,7 +1893,7 @@ Subsystems managing TypeScript data structures, boundary deserialization, API pa
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `33746a96` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `9d06b914` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

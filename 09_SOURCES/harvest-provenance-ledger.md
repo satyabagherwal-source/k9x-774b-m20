@@ -22030,3 +22030,6 @@ Every entry in this ledger must capture:
 | `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `20b0f978` | Multi-dimensional audit evidence | 2026-12-26T12:54:12.369Z |
 | `learn-github-tursodatabase-turso` | `https://github.com/tursodatabase/turso` | `c1021adc` | Multi-dimensional audit evidence | 2026-12-26T12:54:13.376Z |
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `524b9386` | Multi-dimensional audit evidence | 2026-12-26T12:54:16.182Z |
+| `learn-huggingface-qwen-qwen-image-2-1` | `https://huggingface.co/Qwen/Qwen-Image-2.1` | `hf-qwen-qw` | Multi-dimensional audit evidence | 2026-12-26T13:11:41.986Z |
+| `learn-github-maotoumao-musicfree` | `https://github.com/maotoumao/MusicFree` | `9d06b914` | Multi-dimensional audit evidence | 2026-12-26T13:11:49.426Z |
+| `learn-github-zeromicro-go-zero` | `https://github.com/zeromicro/go-zero` | `d5073762` | Multi-dimensional audit evidence | 2026-12-26T13:11:53.128Z |

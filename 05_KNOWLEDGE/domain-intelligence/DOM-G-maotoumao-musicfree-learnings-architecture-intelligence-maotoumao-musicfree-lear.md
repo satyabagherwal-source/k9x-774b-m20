@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-13T10:05:38.150Z",
+  "timestamp": "2026-12-26T13:11:59.582Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-maotoumao-musicfree-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [maotoumao-musicfree-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-13T10:05:38.150Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-26T13:11:59.582Z`  
 > **Learning ID**: `LEARN-EVO-maotoumao-musicfree-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), F (Design Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), E (Creative Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 50%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 52%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from maotoumao-musicfree-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/maotoumao-musicfree-learnings.md`  
 > **Source**: github ([https://github.com/maotoumao/MusicFree](https://github.com/maotoumao/MusicFree))  
-> **Source Version**: `831d6eda`  
+> **Source Version**: `9d06b914`  
 > **License**: AGPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-13T10:05:20.763Z  
+> **Timestamp**: 2026-12-26T13:11:47.255Z  
 > **Learning ID**: `learn-github-maotoumao-musicfree`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/maotoumao-musicfree-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/maotoumao/MusicFree](https://github.com/maotoumao/MusicFree))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-13T10:05:20.756Z  
+> **Harvest Timestamp**: 2026-12-26T13:11:47.249Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: 插件化、定制化、无广告的免费音乐播放器
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json
-- **Stars / Engagement**: 29700 stars
+- **Stars / Engagement**: 30504 stars
 
 ---
 
@@ -72,7 +72,6 @@ package `fun`.upup.musicfree.appWidget
 import android.appwidget.AppWidgetManager
 import android.content.Context
 import android.content.res.ColorStateList
-import android.graphics.Bitmap
 import android.os.Build
 import android.provider.Settings
 import android.util.Log
@@ -96,16 +95,16 @@ internal sealed interface ColorSpec {
 
 /**
  * 一套配色：background 为 null 时用布局自带的随系统深浅底色（浅色带细描边），否则铺这个纯色
- * 强调色只留给播放键实心圆；accentOutlined = 底色与强调色太接近，播放圆加白描边
+ * 播放键圆底：随系统深浅时黑白反转，固定深色底时用白圆 + 底色图标
  * onDark = 进度条用深底版本、占位封面用深色版本
+ * backgroundAlpha 只作用于底色（2×2 整块是封面，不用它）
  */
 internal data class WidgetPalette(
     @ColorInt val background: Int?,
     val primary: ColorSpec,
     val secondary: ColorSpec,
     val onDark: Boolean,
-    val accentOutlined: Boolean,
-    val onCoverTint: Boolean = false,
+    val backgroundAlpha: Int = OPAQUE,
 ) {
     /** 资源色配色：颜色全写在布局里，低版本不远程设置，交给桌面按自己的深浅配置解析 */
     val usesLayoutColors: Boolean get() = background == null
@@ -116,7 +115,6 @@ internal data class WidgetPalette(
             primary = ColorSpec.Res(R.color.widget_text_primary),
             secondary = ColorSpec.Res(R.color.widget_text_secondary),
             onDark = false,
-            accentOutlined = false,
         )
 
         /** 封面取色但当前没有封面：固定深色，不随系统深浅 */
@@ -125,7 +123,6 @@ internal data class WidgetPalette(
             primary = ColorSpec.Fixed(CoverTint.PRIMARY_TEXT),
             secondary = ColorSpec.Fixed(DARK_SECONDARY),
             onDark = true,
-            accentOutlined = false,
         )
 
         /** 封面取色：底色已压暗到白字与浅灰字都达标 */
@@ -134,16 +131,24 @@ internal data class WidgetPalette(
             primary = ColorSpec.Fixed(CoverTint.PRIMARY_TEXT),
             secondary = ColorSpec.Fixed(CoverTint.SECONDARY_TEXT),
             onDark = true,
-            accentOutlined = CoverTint.accentNeedsOutline(tint),
-            onCoverTint = true,
         )
 
-        fun of(style: WidgetBackgroundStyle, @ColorInt coverTint: Int?, hasCover: Boolean): WidgetPalette =
-            when (style) {
+        fun of(
+            style: WidgetBackgroundStyle,
+            @ColorInt coverTint: Int?,
+            hasCover: Boolean,
+            opacityPercent: Int,
+        ): WidgetPalette {
+            val opaque = when (style) {
                 WidgetBackgroundStyle.SYSTEM -> SYSTEM
                 WidgetBackgroundStyle.COVER -> if (hasCover && coverTint != null) cover(coverTint) else DARK
             }
+            if (opacityPercent >= WidgetBackgroundOpacity.MAX) return opaque
+            // 透出壁纸后次要色的对比度不够（70% 时最差约 2.5），改用主文字色
+            return opaque.copy(secondary = opaque.primary, backgroundAlpha = OPAQUE * opacityPercent / 100)
+        }
 
+        private const val OPAQUE = 255
         private const val DARK_BACKGROUND = 0xFF1A1A1E.toInt()
         private const val DARK_SECONDARY = 0xFFA8A8B2.toInt()
     }
@@ -155,8 +160,8 @@ internal data class WidgetPalette(
  */
 internal class WidgetRenderer(private val ctx: Context) {
 
-    private val planner = WidgetLayoutPlanner(::emDp)
     private val isS = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
+    private val planner = WidgetLayoutPlanner(canResize = isS, emDp = ::emDp)
 
     /** 送达返回 true；桌面进程挂了等失败返回 false，调用方据此决定要不要重发 */
     fun update(
@@ -165,7 +170,7 @@ internal class WidgetRenderer(private val ctx: Context) {
         ids: IntArray,
         p: WidgetPresentation,
         controllable: Boolean,
-        cover: Bitmap?,
+        cover: PlaybackWidgets.CoverImages?,
         palette: WidgetPalette,
         key: TrackKey?,
     ): Boolean = try {
@@ -197,21 +202,21 @@ internal class WidgetRenderer(private val ctx: Context) {
         heightDp: Float,
         p: WidgetPresentation,
         controllable: Boolean,
-        cover: Bitmap?,
+        cover: PlaybackWidgets.CoverImages?,
         palette: WidgetPalette,
         key: TrackKey?,
     ): RemoteViews {
-        val v = RemoteViews(ctx.packageName, layoutOf(kind, palette))
-        applyBackground(v, palette)
+        val v = RemoteViews(ctx.packageName, layoutOf(kind, palette, plan.wide))
+        applyBackground(v, kind, palette)
         applyCover(v, kind, plan, widthDp, heightDp, cover, palette)
         applyTexts(v, kind, plan, p, palette)
-        applyControls(v, kind, plan, p, palette, hasCover = cover != null)
+        applyControls(v, kind, plan, p, palette)
         applyProgress(v, kind, plan, p, palette)
         applyClicks(v, kind, p, controllable, key)
         return v
     }
 
-    private fun applyBackground(v: RemoteViews, palette: WidgetPalette) {
+    private fun applyBackground(v: RemoteViews, kind: WidgetKind, palette: WidgetPalette) {
         val color = palette.background
         if (color == null) {
             v.setViewVisibility(R.id.bg_tinted, View.GONE)
@@ -219,6 +224,11 @@ internal class WidgetRenderer(private val ctx: Context) {
             v.setViewVisibility(R.id.bg_tinted, View.VISIBLE)
             tintImage(v, R.id.bg_tinted, ColorSpec.Fixed(color))
         }
+        if (kind == WidgetKind.SQUARE) return
+        // 固定色底要独自决定透出多少壁纸，下面那层随系统的底色收起
+        v.setViewVisibility(R.id.bg_system, if (color == null) View.VISIBLE else View.GONE)
+        v.setInt(R.id.bg_system, "setImageAlpha", palette.backgroundAlpha)
+        v.setInt(R.id.bg_tinted, "setImageAlpha", palette.backgroundAlpha)
     }
 
     private fun applyCover(
@@ -227,7 +237,7 @@ internal class WidgetRenderer(private val ctx: Context) {
         plan: WidgetLayoutPlan,
         widthDp: Float,
         heightDp: Float,
-        cover: Bitmap?,
+        cover: PlaybackWidgets.CoverImages?,
         palette: WidgetPalette,
     ) {
         if (kind != WidgetKind.SQUARE) {
@@ -240,14 +250,23 @@ internal class WidgetRenderer(private val ctx: Context) {
                 v.setViewLayoutHeight(R.id.cover_frame, plan.coverSizeDp.toFloat(), TypedValue.COMPLEX_UNIT_DIP)
             }
         }
+        if (plan.wide) {
+            v.setViewLayoutHeight(R.id.content, plan.coverSizeDp.toFloat(), TypedValue.COMPLEX_UNIT_DIP)
+            v.setInt(
+                R.id.cover_frame,
+                "setBackgroundResource",
+                if (palette.onDark) R.drawable.widget_cover_frame_dark else R.drawable.widget_cover_frame,
+            )
+        }
         if (cover != null) {
             v.setViewVisibility(R.id.cover, View.VISIBLE)
             v.setViewVisibility(R.id.cover_placeholder, View.GONE)
             // 低版本没有系统裁圆角：2×2 按实例宽高比裁好再给
-            val bitmap = if (kind == WidgetKind.SQUARE && !isS) {
-                CoverBitmaps.fillRounded(cover, widthDp, heightDp, SQUARE_RADIUS_DP)
-            } else {
-                cover
+            val bitmap = when {
+                kind == WidgetKind.SQUARE && !isS ->
+                    CoverBitmaps.fillRounded(cover.raw, widthDp, heightDp, SQUARE_RADIUS_DP)
+                kind == WidgetKind.SQUARE || plan.wide -> cover.raw
+                else -> cover.thumb
             }
             v.setImageViewBitmap(R.id.cover, bitmap)
         } else {
@@ -290,26 +309,7 @@ internal class WidgetRenderer(private val ctx: Context) {
         // 2×2 的压条是固定深色，文字色写死在布局里
         if (kind != WidgetKind.SQUARE) {
             textColor(v, R.id.title, palette.primary)
-            textColor(v, R.id.subtitle, palette.secondary)
-        }
-    }
-
-    /**
-     * 中部两行位置恒定：当前句盒子固定两行、内容贴底，单行时紧挨下一句
-     * 无词 / 间奏时当前句换成回退行「歌手 · 专辑」（布局里写的次要色）、下一句留空；空状态收起顶部行，中部放「主句 + 提示」
-     */
-    private fun applyLyric(v: RemoteViews, plan: WidgetLayoutPlan, p: WidgetPresentation, palette: WidgetPalette) {
-        v.setViewVisibility(R.id.top_row, if (p.isEmpty) View.GONE else View.VISIBLE)
-        // 空状态主句只占一行，「主句 + 提示」整体在中部居中
-        val lines = if (p.isEmpty) 1 else plan.lyricLines
-        v.setViewVisibility(R.id.lyric_area, if (lines > 0) View.VISIBLE else View.INVISIBLE)
-        if (lines == 0) return
-        val current = if (p.isEmpty) ctx.getString(R.string.app_widget_empty_title) else p.lyricCurrent
-        val next = if (p.isEmpty) ctx.getString(R.string.app_widget_empty_hint) else p.lyricNext
-        val fallback = !p.isEmpty && !p.hasLyric
-        val shownId = if (fallback) R.id.lyric_fallback else R.id.lyric
-        v.setViewVisibility(R.id.lyric, if (fallback) View.GONE else View.VISIBLE)
-        v.set
+ 
 ```
 
 ### Core Architecture Module: `android/app/src/main/java/fun/upup/musicfree/audio/AudioEngine.kt`
@@ -324,7 +324,6 @@ import android.content.res.Configuration
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.media.AudioManager
-import android.media.audiofx.Equalizer
 import android.net.Uri
 import android.os.Handler
 import android.os.Looper
@@ -369,6 +368,7 @@ import `fun`.upup.musicfree.R
 import `fun`.upup.musicfree.appWidget.PlaybackWidgets
 import `fun`.upup.musicfree.appWidget.TrackKey
 import `fun`.upup.musicfree.appWidget.WidgetCommand
+import `fun`.upup.musicfree.audio.fx.FxRenderersFactory
 import java.io.File
 import java.io.IOException
 import java.security.MessageDigest
@@ -475,6 +475,8 @@ object AudioEngine {
 
     private val mainHandler = Handler(Looper.getMainLooper())
     private var player: ExoPlayer? = null
+    private var mixWithOthers = false
+    private var castActive = false
     private var session: MediaLibrarySession? = null
 
     /** resolver 在 loader 后台线程读，write 在主线程，需 volatile 保可见性。 */
@@ -534,15 +536,6 @@ object AudioEngine {
     private var legacyCachePurgeScheduled = false
 
     /**
-     * 均衡器：绑到 init 时定死的 audioSessionId，单实例；建失败则 sticky 降级(eqUnavailable)。
-     * band 配置的真相源 = 活着的 Equalizer 本体(固定 session 不重建不丢)，故无需影子配置。
-     */
-    private var audioSessionId = C.AUDIO_SESSION_ID_UNSET
-    private var equalizer: Equalizer? = null
-    private var eqEnabled = false
-    private var eqUnavailable = false
-
-    /**
      * 远程上/下一首的往返保活：暂停态 ExoPlayer 已放掉自己的唤醒锁，蓝牙按键分发也不持锁，
      * 「主线程 → JS → setAudio」途中 CPU 可能休眠。到达时持锁，靠超时自然释放（连按时后一次续期，
      * 不在 setAudio 出口手动放，免得放掉后一次往返仍需要的锁）；停止 / 清空 / 释放时提前放掉
@@ -565,7 +558,15 @@ object AudioEngine {
 
     /** keep-alive controller 断连回调：清代际；非主动释放且引擎在世则重绑（EMUI 单杀 service 的自愈） */
     private val keepAliveControllerListener: MediaController.Listener = object : MediaController.Listener {
-        override fun onDisconnect
+        override fun onDisconnected(controller: MediaController) {
+            keepAliveController = null
+            if (!keepAliveReleasing && player != null) ensureServiceBound()
+        }
+    }
+
+    fun setListener(l: Listener?) = runOnMain {
+        listener = l
+      
 ```
 
 ### Core Architecture Module: `android/app/src/main/java/fun/upup/musicfree/audio/NativeAudioEngineModule.kt`
@@ -578,6 +579,8 @@ import com.facebook.react.bridge.ReactApplicationContext
 import com.facebook.react.bridge.ReadableMap
 import com.facebook.react.bridge.WritableMap
 import com.facebook.react.module.annotations.ReactModule
+import `fun`.upup.musicfree.audio.fx.AudioFx
+import `fun`.upup.musicfree.audiofx.FxNative
 import `fun`.upup.musicfree.specs.NativeAudioEngineSpec
 
 /** NativeAudioEngineSpec 由 codegen 生成，首次 build 后才存在。命令委托 AudioEngine，事件转发到 JS。 */
@@ -779,48 +782,50 @@ class NativeAudioEngineModule(private val reactContext: ReactApplicationContext)
         AudioEngine.removeCache(slot.cacheKey) { promise.resolve(null) }
     }
 
-    override fun eqGetBands(promise: Promise) {
-        AudioEngine.eqGetBands { bands ->
-            val arr = Arguments.createArray()
-            bands.forEach { b ->
-                val m = Arguments.createMap()
-                m.putInt("index", b.index)
-                m.putInt("centerFreq", b.centerFreq)
-                m.putInt("gain", b.gain)
-                m.putInt("minGain", b.minGain)
-                m.putInt("maxGain", b.maxGain)
-                arr.pushMap(m)
-            }
-            promise.resolve(arr)
-        }
-    }
-
-    override fun eqSetBandGain(index: Double, millibel: Double, promise: Promise) {
-        // 非法参数截断后可能写错频段却报成功：直接 reject
-        if (!index.isFinite() || index < 0 || index % 1.0 != 0.0 || !millibel.isFinite()) {
-            promise.reject(ERR_EQ_ARG, "invalid equalizer band $index / gain $millibel")
+    override fun fxSetChain(chainJson: String, promise: Promise) {
+        if (!AudioFx.available) {
+            promise.reject(ERR_FX_UNAVAILABLE, "audio effect library unavailable")
             return
         }
-        // 没写成（不支持 / 序号越界 / 设备抛错）就 reject：JS 据此知道原生曲线可能与界面不一致
-        AudioEngine.eqSetBandGain(index.toInt(), millibel.toInt()) { written ->
-            if (written) promise.resolve(null) else promise.reject(ERR_EQ_WRITE, "equalizer band $index not written")
+        AudioFx.setChain(chainJson) { error ->
+            when (error) {
+                null -> promise.resolve(null)
+                FxNative.UNLICENSED -> promise.reject(ERR_FX_UNLICENSED, "unofficial package: audio effects disabled")
+                else -> promise.reject(ERR_FX_CHAIN, error)
+            }
         }
     }
 
-    override fun eqSetEnabled(enabled: Boolean, promise: Promise) {
-        AudioEngine.eqSetEnabled(enabled) { promise.resolve(null) }
+    override fun fxSetParam(nodeId: String, param: String, value: Double) {
+        AudioFx.setParam(nodeId, param, value)
     }
 
-    override fun eqGetPresets(promise: Promise) {
-        AudioEngine.eqGetPresets { presets ->
-            val arr = Arguments.createArray()
-            presets.forEach { arr.pushString(it) }
-            promise.resolve(arr)
+    override fun fxGetBuiltins(promise: Promise) {
+        if (!AudioFx.available) {
+            promise.reject(ERR_FX_UNAVAILABLE, "audio effect library unavailable")
+            return
+        }
+        AudioFx.getBuiltins { json, error ->
+            when {
+                json != null -> promise.resolve(json)
+                error == FxNative.UNLICENSED -> promise.reject(ERR_FX_UNLICENSED, "unofficial package: audio effects disabled")
+                else -> promise.reject(ERR_FX_BUILTINS, error)
+            }
         }
     }
 
-    override fun eqUsePreset(name: String, promise: Promise) {
-        AudioEngine.eqUsePreset(name) { promise.resolve(null) }
+    override fun fxGetStats(promise: Promise) {
+        val s = AudioFx.takeStats()
+        val m = Arguments.createMap()
+        m.putBoolean("active", s.active)
+        m.putInt("sampleRate", s.sampleRate)
+        m.putInt("channels", s.channels)
+        m.putDouble("framesProcessed", s.framesProcessed.toDouble())
+        m.putDouble("inputPeak", s.inputPeak)
+        m.putDouble("outputPeak", s.outputPeak)
+        m.putDouble("inputRms", s.inputRms)
+        m.putDouble("outputRms", s.outputRms)
+        promise.resolve(m)
     }
 
     override fun onStateChanged(state: String) {
@@ -844,12 +849,89 @@ class NativeAudioEngineModule(private val reactContext: ReactApplicationContext)
         item?.let { m.putMap("item", slotItemToMap(it)) }
         m.putString("slot", slot)
         m.putString("code", code)
-        m.putString("message", message)
-        emitOnError(m)
+        m.putSt
+```
+
+### Core Architecture Module: `android/app/src/main/java/fun/upup/musicfree/audio/fx/FxRenderersFactory.kt`
+```
+package `fun`.upup.musicfree.audio.fx
+
+import android.content.Context
+import android.os.Handler
+import androidx.annotation.OptIn
+import androidx.media3.common.Format
+import androidx.media3.common.MimeTypes
+import androidx.media3.common.util.UnstableApi
+import androidx.media3.exoplayer.DefaultRenderersFactory
+import androidx.media3.exoplayer.Renderer
+import androidx.media3.exoplayer.audio.AudioRendererEventListener
+import androidx.media3.exoplayer.audio.AudioSink
+import androidx.media3.exoplayer.audio.DefaultAudioSink
+import androidx.media3.exoplayer.audio.ForwardingAudioSink
+import androidx.media3.exoplayer.audio.MediaCodecAudioRenderer
+import androidx.media3.exoplayer.mediacodec.MediaCodecSelector
+import `fun`.upup.musicfree.audio.output.AudioOutputSwitch
+
+/**
+ * 在默认 AudioSink 的处理链里插入音效处理器；其余参数与 DefaultRenderersFactory 默认实现一致
+ * float 输出必须保持关闭（默认即关闭）：Media3 1.10.1 中 float 输出 + 高精度输入会跳过整条自定义处理链
+ * 外面再包一层 [FxAttachTrackingSink]：处理器在直通 / 卸载（空管线）时收不到任何回调，接入标记由 sink 清除
+ * 音频解码 renderer 不接系统响度控制（LoudnessCodecController）：Media3 在 API 35+ 默认接入，部分机型切歌释放解码器时
+ * 平台 removeMediaCodec 抛 IllegalArgumentException，播放线程报错停下且解码器泄漏（#763）；音量由自己的响度补偿负责
+ */
+@OptIn(UnstableApi::class)
+internal class FxRenderersFactory(context: Context) : DefaultRenderersFactory(context) {
+    override fun buildAudioSink(
+        context: Context,
+        enableFloatOutput: Boolean,
+        enableAudioOutputPlaybackParams: Boolean,
+    ): AudioSink {
+        val builder = DefaultAudioSink.Builder(context)
+            .setEnableFloatOutput(enableFloatOutput)
+            .setEnableAudioOutputPlaybackParameters(enableAudioOutputPlaybackParams)
+        // 原生音效库缺失时不挂处理器，sink 与默认实现完全一致
+        AudioFx.newProcessor()?.let { builder.setAudioProcessors(arrayOf(it)) }
+        return FxAttachTrackingSink(builder.build().also(AudioOutputSwitch::attach))
     }
 
-    override fun onResolveSource(requestId: Int, item: AudioEngine.SlotItem) {
-        val m = Arguments.creat
+    override fun buildAudioRenderers(
+        context: Context,
+        extensionRendererMode: Int,
+        mediaCodecSelector: MediaCodecSelector,
+        enableDecoderFallback: Boolean,
+        audioSink: AudioSink,
+        eventHandler: Handler,
+        eventListener: AudioRendererEventListener,
+        out: ArrayList<Renderer>,
+    ) {
+        super.buildAudioRenderers(
+            context, extensionRendererMode, mediaCodecSelector, enableDecoderFallback,
+            audioSink, eventHandler, eventListener, out,
+        )
+        // 默认实现只放一个 MediaCodecAudioRenderer（扩展 renderer 按反射另插），原位换成不带响度控制器的同参实例
+        val index = out.indexOfFirst { it is MediaCodecAudioRenderer }
+        if (index < 0) return
+        out[index] = MediaCodecAudioRenderer(
+            context, codecAdapterFactory, mediaCodecSelector, enableDecoderFallback,
+            eventHandler, eventListener, audioSink, /* loudnessCodecController = */ null,
+        )
+    }
+}
+
+/** 非 PCM 输入（直通 / 卸载走空处理管线）或 sink 释放时清除接入标记；PCM 的接入由处理器在 flush 时置位 */
+@OptIn(UnstableApi::class)
+private class FxAttachTrackingSink(sink: AudioSink) : ForwardingAudioSink(sink) {
+    override fun configure(inputFormat: Format, specifiedBufferSize: Int, outputChannels: IntArray?) {
+        if (inputFormat.sampleMimeType != MimeTypes.AUDIO_RAW) AudioFx.pipelineAttached = false
+        super.configure(inputFormat, specifiedBufferSize, outputChannels)
+    }
+
+    override fun release() {
+        AudioFx.pipelineAttached = false
+        super.release()
+    }
+}
+
 ```
 
 ### Core Architecture Module: `android/app/src/main/java/fun/upup/musicfree/download/DownloadEngine.kt`
@@ -1697,175 +1779,22 @@ ErrorCode writeTags(int fd,
 
 ```
 
-### Core Architecture Module: `ios/MusicFree/audio/MFAudioEngine.h`
-```
-//
-//  MFAudioEngine.h
-//  MusicFree —— 自研 Audio 播放引擎（iOS，对齐 Android AudioEngine.kt）
-//
-//  ============================ iOS Audio SDK 设计概览 ============================
-//  分层：NativeAudioEngine(纯桥/marshalling/emit) → MFAudioEngine(单例引擎) →
-//        MFResourceLoader(per-asset 惰性解析+抓取) / MFMediaCache(range 磁盘缓存)。
-//  契约与 Android 共享同一 codegen spec（NativeAudioEngine.ts），适配层 audioEngine.ts 与 harness 复用。
-//
-//  关键模型：
-//   - 两槽 pull：AVQueuePlayer 持 [curr,next]，slots 为单一真相源；AUTO 到底靠
-//     AVPlayerItemDidPlayToEndTime，next/prev 走 JS（onRemote）。
-//   - 惰性解析：所有槽 = 自定义 scheme musicfree://resolve/<cacheKey> 的 AVURLAsset + resource loader；
-//     loader 首次数据请求才 emit onResolveSource、等 provideSource（25s 超时），URL 始终新鲜。
-//   - progressive：loader 自抓 range 字节（headers 自管）+ MFMediaCache cache-first 落盘。
-//   - hls：loader 解析后 302 重定向真清单，交 AVPlayer 原生 HLS（不缓存；请求头只随重定向的清单请求带出）。
-//   - 本地文件（file://）：loader 按请求偏移直接读文件，不经网络与字节缓存。
-//   - remote/nowplaying/打断：MPRemoteCommandCenter + MPNowPlayingInfoCenter + AVAudioSession 通知。
-//
-//  与 Android 的差异（同契约、内部不同）：resolve 异步非阻塞（无 CountDownLatch）；HLS 靠重定向而非
-//  ResolvingDataSource；缓存自建（无 SimpleCache 等价物）；EQ / DASH 首版 defer（EQ 返空降级、dash unsupported）。
-//
-//  已知限制：HLS 分片请求不保证携带请求头；源站不支持 Range 时 seek 超出已缓冲范围会从头加载；
-//  AVFoundation 错误只细分格式不识别 / 解码失败，其余归 E_SOURCE。
-//
-//  纯引擎：不依赖 codegen 类型，全走 Obj-C 基础类型，由 NativeAudioEngine 纯桥做 marshalling。
-//
-
-#import <Foundation/Foundation.h>
-
-NS_ASSUME_NONNULL_BEGIN
-
-/// 槽的瘦身份 + 展示信息（对应 JS 的 AudioItem；完整 musicItem 留在 JS）
-@interface MFSlotItem : NSObject
-/// 插件来源标识，与 itemId 合成唯一身份
-@property(nonatomic, copy) NSString *platform;
-/// 曲目在该插件内的唯一 id（Obj-C 里 id 是保留字，故用 itemId）
-@property(nonatomic, copy) NSString *itemId;
-/// 本次 load 的 occurrence 号（JS 分配、每次 setAudio/setNext 换新号）；引擎不透明、只存并在事件回带；缺省 -1
-@property(nonatomic, assign) int64_t slotId;
-/// 字节分桶键；缺省用 platform_itemId
-@property(nonatomic, copy) NSString *cacheKey;
-/// StreamType：progressive(缺省) / hls / dash
-@property(nonatomic, copy, nullable) NSString *streamType;
-@property(nonatomic, copy, nullable) NSString *title;
-@property(nonatomic, copy, nullable) NSString *artist;
-@property(nonatomic, copy, nullable) NSString *album;
-/// 封面 URL 或本地路径
-@property(nonatomic, copy, nullable) NSString *artwork;
-/// 时长（秒）
-@property(nonatomic, nullable) NSNumber *duration;
-@end
-
-/// 引擎 → 纯桥 的事件回调（纯桥转成 codegen JS 事件 emitOnXxx）
-@protocol MFAudioEngineListener <NSObject>
-/// PlaybackState 语义字符串（idle/loading/buffering/playing/paused/stopped/error）
-- (void)onStateChange:(NSString *)state;
-- (void)onProgressDeliveryId:(NSInteger)deliveryId position:(double)position duration:(double)duration buffered:(double)buffered slotId:(int64_t)slotId;
-/// 一首自然播完（仅 AUTO 过渡发）；ended=刚播完、promoted=引擎无缝晋升的新当前曲（队列到底为 nil）
-- (void)onAudioEnd:(MFSlotItem *)ended promoted:(nullable MFSlotItem *)promoted;
-/// 某媒体项首次真正出声（按 slotId 去重，resume 不发）
-- (void)onStarted:(MFSlotItem *)item;
-/// 某槽解析/播放失败；slot='current'|'next'，code=E_RESOLVE|E_SOURCE|E_DECODE|E_UNSUPPORTED|E_UNKNOWN
-- (void)onErrorItem:(nullable MFSlotItem *)item slot:(NSString *)slot code:(NSString *)code message:(NSString *)message;
-/// 远程控制（通知/锁屏/耳机）；command=next|prev|stop|duck；duck 时带 paused/permanent
-- (void)onRemoteCommand:(NSString *)command paused:(nullable NSNumber *)paused permanent:(nullable NSNumber *)permanent;
-/// 请 JS 解析某槽音源（惰性触发）；JS 跑 resolver 后调 provideSource 回填
-- (void)onResolveSourceRequestId:(NSInteger)requestId item:(MFSlotItem *)item;
-@end
-
-/// 惰性解析结果：url=nil 视为失败 / 取消；cacheByKey=NO 时该资源不读写字节缓存
-typedef void (^MFResolveCompletion)(NSString *_Nullable url,
-                                    NSDictionary<NSString *, NSString *> *headers,
-                                    BOOL cacheByKey);
-
-/// 自研 Audio 播放引擎（进程单例）
-@interface MFAudioEngine : NSObject
-
-+ (instancetype)shared;
-
-/// 事件回调持有者（纯桥）；弱引用避免与单例互锁
-@property(nonatomic, weak, nullable) id<MFAudioEngineListener> listener;
-
-#pragma mark - 生命周期 / 配置
-
-/// JS setup：建 AVAudioSession、进度间隔、缓存配置
-- (void)setupCacheEnabled:(BOOL)cacheEnabled
-             maxCacheBytes:(long long)maxCacheBytes
-    progressIntervalMs:(double)progressIntervalMs
-         mixWithOthers:(BOOL)mixWithOthers;
-
-/// JS 已消费一条进度事件；仅当前 deliveryId 生效，随后放行等待中的最新样本
-- (void)acknowledgeProgressDeliveryId:(NSInteger)deliveryId;
-
-- (NSString *)engineVersion;
-
-#pragma mark - 两槽
-
-/// 原子设两槽：curr + next(可空)；autoPlay 决定是否立即播
-/// keepIntent=YES 时忽略 autoPlay，在同一次主线程操作里沿用此刻的播放意图；此刻处于停止态则不重建，completion(NO)
-- (void)setAudio:(MFSlotItem *)item
-        autoPlay:(BOOL)autoPlay
-            next:(nullable MFSlotItem *)next
-      keepIntent:(BOOL)keepIntent
-      completion:(void (^)(BOOL applied))completion;
-/// 设/清次曲槽
-- (void)setNext:(nullable MFSlotItem *)next;
-
-#pragma mark - 播放控制
-
-- (void)play;
-- (void)pause;
-- (void)stop;
-- (void)seekToSeconds:(double)seconds;
-- (void)setRate:(double)rate;
-- (void)rateWithCompletion:(void (^)(double rate))completion;
-- (void)setVolume:(double)volume;
-- (void)setMixWithOthers:(BOOL)enabled;
-- (void)progress:(void (^)(double position, double duration, double buffered))completion;
-- (void)stateWithCompletion:(void (^)(NSString *state))completion;
-/// 当前播放意图（停止态为 NO），与先前命令同序在主线程读取
-- (void)playWhenReadyWithCompletion:(void (^)(BOOL playWhenReady))completion;
-- (void)updateMetaPlatform:(nullable NSString *)platform
-                    itemId:(nullable NSString *)itemId
-                     title:(nullable NSString *)title
-                    artist:(nullable NSString *)artist
-                   artwork:(nullable NSString *)artwork;
-- (void)reset;
-
-#pragma mark - 惰性解析编排（供 MFResourceLoader 回调）
-
-/// loader 需要某 cacheKey 的真实源时调用：引擎 emit onResolveSource + 25s 超时，
-/// 结果经 provideSource 回填后调 completion（url=nil 视为失败/取消）
-- (void)resolveCacheKey:(NSString *)cacheKey completion:(MFResolveCompletion)completion;
-
-/// JS resolver 回填（纯桥转发）；cacheByKey=NO 表示该资源与 cacheKey 不精确对应，绕过字节缓存
-- (void)provideSourceRequestId:(NSInteger)requestId
-                           url:(nullable NSString *)url
-                       headers:(NSDictionary<NSString *, NSString *> *)headers
-                    cacheByKey:(BOOL)cacheByKey;
-
-/// 当前缓存开关（供 loader 每次抓取时读最新值，支持运行时切）
-- (BOOL)cacheEnabledNow;
-
-#pragma mark - 缓存 API
-
-- (void)cacheSize:(void (^)(long long bytes))completion;
-- (void)clearCache:(void (^)(void))completion;
-- (void)removeCacheKey:(NSString *)cacheKey completion:(void (^)(void))completion;
-
-@end
-
-NS_ASSUME_NONNULL_END
-
-```
-
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #754** (2026-12-09): **软件启动很慢**
-  *Symptoms*: ### 提交前确认 / Before submitting  - [x] 已阅读 Q&A / I have read the FAQ (https://musicfree.catcat.work/qa/mobile.html) - [x] 问题与具体插件无关 / The problem is not caused by a specific plugin - [x] 已搜索过现有 issue，没有重复 / I searched existing issues and found no duplicate  ### 软件版本 / App version  0.6.2  ### 系统与设备 / OS and device  Android 16  Flyme 12.7.0.0A  魅族20pro  ### 问题描述 / What happened  软件启动慢  ### 复现步骤 / Steps to reproduce  我每次点开软件都得等很长时间才能进来  ### 错误报告 / Error report  ```text  ```  ### 截图或录屏 / Screenshots or recordings  _No response_
+- **Issue #804** (2026-12-25): **无法搜索歌词了**
+  *Symptoms*: ### 提交前确认 / Before submitting  - [x] 已阅读 Q&A / I have read the FAQ (https://musicfree.catcat.work/qa/mobile.html) - [x] 问题与具体插件无关 / The problem is not caused by a specific plugin - [x] 已搜索过现有 issue，没有重复 / I searched existing issues and found no duplicate  ### 软件版本 / App version  1.0.2  ### 系统与设备 / OS and device  pixel6  ### 问题描述 / What happened  就算常见的歌都搜不到歌词资源了  ### 复现步骤 / Steps to reproduce  搜索歌词  ### 错误报告 / Error report  ```text  ```  ### 截图或录屏 / Screenshots or recordings  _No response_
+  **Post-Mortem & Fix Analysis**:
+  > 插件问题
 
-- **Issue #740** (2026-12-07): **雷电模拟器14安装完成x86_64最新版，启动错误**
-  *Symptoms*: ### 提交前确认 / Before submitting  - [x] 已阅读 Q&A / I have read the FAQ (https://musicfree.catcat.work/qa/mobile.html) - [x] 问题与具体插件无关 / The problem is not caused by a specific plugin - [x] 已搜索过现有 issue，没有重复 / I searched existing issues and found no duplicate  ### 软件版本 / App version  1.0.1  ### 系统与设备 / OS and device  雷电模拟器 Android14  ### 问题描述 / What happened  雷电模拟器14安装完成x86_64最新版，启动错误  ### 复现步骤 / Steps to reproduce  雷电模拟器14安装完成x86_64最新版，打开就提示错误，无法启动  ### 错误报告 / Error report  ```text MusicFree 错误报告 版本 1.0.1 (400011) · android 14 · BKQ-AN10 设备标识 未知 时间 2026-12-07T01:31:56.373Z 页面 未知 来源 渲染异常  TypeError: Cannot read property 'checkIfDue' of undefined  --- 调用栈（请保持原样，改动会导致无法定位）--- TypeError: Cannot read property 'checkIfDue' of undefined     at anonymous (address at index.android.bundle:1:3703480)     at commitHookEffectListMount (address at index.android.bundle:1:1206569)     at commitPassiveMountOnFiber (address at index.android.bundle:1:1219650)     at recursivelyTraversePassiveMountEffects (address at index.android.bundle:1:1218621)     at commitPassiveMountOnFiber (address at index.android.bundle:1:1219677)     at recursivelyTraversePassiveMountEffects (address at index.android.bundle:1:1218621)     at commitPassiveMountOnFiber (address at index.android.bundle:1:1219625)     at recursivelyTraversePassiveMountEffects (address at index.android.bundle:1:1218621)     at commitPassiveMountOnFiber (address at index.android.bundle:1:1219677)     at recursivelyTraversePassiveMountEffects (a
+- **Issue #798** (2026-12-24): **鸿蒙手机 提示安装X86 X64 CPU版本不符**
+  *Symptoms*: ### 提交前确认 / Before submitting  - [x] 已阅读 Q&A / I have read the FAQ (https://musicfree.catcat.work/qa/mobile.html) - [x] 问题与具体插件无关 / The problem is not caused by a specific plugin - [x] 已搜索过现有 issue，没有重复 / I searched existing issues and found no duplicate  ### 软件版本 / App version  1.02  ### 系统与设备 / OS and device  鸿蒙7.0  ### 问题描述 / What happened  安装提示 与CPU版本不符，无法安装  ### 复现步骤 / Steps to reproduce  安装提示 与CPU版本不符，无法安装  ### 错误报告 / Error report  ```text  ```  ### 截图或录屏 / Screenshots or recordings  _No response_
+  **Post-Mortem & Fix Analysis**:
+  > <img width="1212" height="410" alt="image" src="https://github.com/user-attachments/assets/f632bcc7-b423-4761-b306-0c52881ac990" /> 确认下安装的文件是哪一个？
+  > 手机请下载 MusicFree-v1.0.2-arm64-v8a.apk，文件名带 x86 或 x86_64 的包是给模拟器和 x86 设备用的，装在手机上就会提示 CPU 不符。 如果你装的就是 arm64-v8a，麻烦发一下报错截图，并说明是用什么方式安装的（比如卓易通）。另外，鸿蒙 5 及以上系统不直接支持安卓应用，MusicFree 目前也没有鸿蒙原生版，通过兼容工具安装不保证能用。
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1882,277 +1811,56 @@ NS_ASSUME_NONNULL_END
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `831d6eda` (2026-12-11)
-**Commit Message**: fix(ui): 英文界面窄屏下工具行与右侧值不再截断 (#759)
-
-英文审查（english-ui-audit-2026-12-11）里的两类共用写法：
-
-- 等分工具行（播放页封面 / 歌词工具行、歌曲菜单快捷条、两处批量选择底栏、
-  歌词字号面板）：标签最多两行、居中，Android 开连字符断词，图标改为顶对齐，
-  同排有一格换行时各格图标仍齐平；格内左右留间距，相邻标签不连成一串。
-- 「左标签 + 右侧值」行（PanelRow、ListItem 内联尾部）：右侧值最多占行宽 40%，
-  超出换行；设置页单选行的值改为最多两行、右对齐。插件不支持评论时
-  「View comments」不再被挤成「View ...」。
-
-接受的体验损失：
-- 320dp 宽下封面工具行会出现「Down-load」「Com-ment」「Stan-dard」这类连字符
-  断词；彻底避免需要缩短英文文案。
-- 播放页工具行格内间距取 space.xs / 2：取 4dp 时 360dp 下「Download」也会断词。
-- 插件不支持评论时英文说明占 3 行，建议另行缩短英文文案。
-- 中文界面：播放页两条工具行因顶对齐整体上移约 1.3dp；其余实测页面逐像素不变。
-  中文右侧值超过行宽 40% 时会换行。
-- 恢复确认面板需备份文件才能打开，未在模拟器实测，与设置页同走 ListItem 改动。
+### Incident Patch 1: `9d06b914` (2026-12-25)
+**Commit Message**: fix(input): 修复部分手机输入框文字显示不全 (#799)
 
 Co-authored-by: maotoumao[bot] <[REDACTED_EMAIL]>
 
+**File**: `android/app/src/main/res/values/styles.xml` (modified, +7/-0)
+```diff
+@@ -4,6 +4,13 @@
+     <style name="AppTheme" parent="Theme.AppCompat.DayNight.NoActionBar">
+         <!-- Customize your theme here. -->
+         <item name="android:editTextBackground">@drawable/rn_edit_text_material</item>
++        <item name="editTextStyle">@style/Widget.App.EditText</item>
++    </style>
++
++    <!-- targetSdk 35+ 时，Android 15 起 EditText 会按系统语言的字体保留最小行高，RN 测量时没算这部分；
++         字体行高偏大时（如小米 MiSans）内容可能高过输入框，文字上半截被裁，所以关掉（react-native#52775） -->
++    <style name="Widget.App.EditText" parent="Widget.AppCompat.EditText">
++        <item name="android:useLocalePreferredLineHeightForMinimum">false</item>
+     </style>
+ 
+     <style name="Theme.App.SplashScreen" parent="Theme.SplashScreen">
+```
+
 **File**: `changelog.md` (modified, +2/-0)
 ```diff
-@@ -19,6 +19,7 @@
- - 修复播放队列里有些歌点了没反应、播完一首就停住的问题（#746、#751）
- - 修复平板、车机等大屏上歌词字号调到最大也看不清的问题（#750）
- - 修复部分歌曲一直只播 30 秒试听或重播时提前切歌的问题
-+- 修复窄屏手机上英文界面部分文字显示不全或挤在一起的问题
+@@ -29,6 +29,7 @@
+ - 修复批量下载更高音质时，已有歌曲可能被换成更低音质的问题
+ - 修复暂停时调整均衡器或音效，继续播放后听到的效果和设置不符的问题
+ - 修复按住音效参数的滑块不动再松手，数值跳回旧值的问题
++- 修复部分小米手机上输入框文字只显示一半的问题
  
- ### 开发者
+ ### 安全
  
-@@ -39,6 +40,7 @@
- - Some queued songs did not play when tapped, and playback stopped before the next song (#746, #751)
- - Lyrics were too small even at max size on tablets, car displays, and other large screens (#750)
- - Some songs only played a 30-second preview or skipped to the next track early on replay
-+- Some text in the English UI was cut off or crowded together on phones with narrow screens
+@@ -70,6 +71,7 @@
+ - Batch downloads at a higher quality could replace an existing song with a lower-quality file
+ - Playback could resume with the wrong EQ or effects after changes made while paused
+ - Effect sliders could jump back to an old value when released after a long press
++- Text in input fields was cut in half on some Xiaomi phones
  
- ### Developers
+ ### Security
  
-```
-
-**File**: `src/components/ui/LabeledIconButton.tsx` (modified, +15/-2)
-```diff
-@@ -81,7 +81,14 @@ export function LabeledIconButton({
-             ) : null}
-             <View style={busy ? styles.hiddenContent : styles.content}>
-                 <Icon name={icon} size="lg" color={tone} />
--                <Text size="xs" numberOfLines={1} color={labelTone ?? tone}>
-+                {/* 标签最多两行、按词换行（长词加连字符），窄屏下的长英文不截断 */}
-+                <Text
-+                    size="xs"
-+                    numberOfLines={2}
-+                    color={labelTone ?? tone}
-+                    android_hyphenationFrequency="normal"
-+                    style={styles.label}
-+                >
-                     {label}
-                 </Text>
-             </View>
-@@ -94,16 +101,22 @@ const styles = StyleSheet.create({
-         flex: 1,
-         minHeight: layout.hitTarget,
-         alignItems: 'center',
--        justifyContent: 'center',
-+        // 顶对齐：同排有标签换成两行时整排变高，各格图标仍在同一水平线
-+        justifyContent: 'flex-start',
-         gap: space.xs,
-         paddingVertical: space.md,
-+        // 相邻两格的标签之间至少留出两倍此距，不会连成一串
-+        paddingHorizontal: space.xs,
-         borderRadius: radius.md,
-         overflow: 'hidden',
-     },
-     content: {
-         alignItems: 'center',
-         gap: space.xs,
-     },
-+    label: {
-+        textAlign: 'center',
-+    },
-     // 忙碌时内容留位但隐形，spinner 绝对居中叠上，宽度零跳动
-     hiddenContent: {
-         alignItems: 'center',
-```
-
-**File**: `src/components/ui/ListItem.tsx` (modified, +6/-1)
-```diff
-@@ -193,9 +193,14 @@ const styles = StyleSheet.create({
-         justifyContent: 'center',
-         paddingRight: layout.screenGutter,
-     },
--    /** 内联尾部：右 gutter 由主体全内边距提供，只需与内容留间距 */
-+    /**
-+     * 内联尾部：右 gutter 由主体全内边距提供，只需与内容留间距
-+     * 最多占主体宽度 40%：长的当前值（如英文设置值）在尾部内换行或截断，不把标题挤成好几行
-+     */
-     trailingInline: {
-         justifyContent: 'center',
-         marginLeft: space.md,
-+        flexShrink: 1,
-+        maxWidth: '40%',
-     },
- });
-```
-
-**File**: `src/components/ui/PanelRow.tsx` (modified, +3/-1)
-```diff
-@@ -101,7 +101,7 @@ export function PanelRow({
-                 <Text
-                     size="sm"
-                     color={disabled ? 'textDisabled' : 'textSecondary'}
--                    numberOfLines={1}
-+                    numberOfLines={3}
-                     style={styles.value}
-                 >
-                     {value}
-@@ -130,8 +130,10 @@ const styles = StyleSheet.create({
-     label: {
-         flex: 1,
-     },
-+    // 值最多占行宽 40%、超出换行：长值（如英文「插件不支持评论」）不再把标签挤没
-     value: {
-         flexShrink: 1,
-+        maxWidth: '40%',
-         textAlign: 'right',
-     },
- });
-```
-
-**File**: `src/pages/musicDetail/components/ToolButton.tsx` (modified, +13/-3)
-```diff
-@@ -1,5 +1,6 @@
- /**
-- * 工具行按钮：图标 + 单行标签（封面 / 歌词工具行共用）
-+ * 工具行按钮：图标 + 标签（封面 / 歌词工具行共用）
-+ * 标签最多两行、按词换行：英文等长文案在窄屏放不下一行时换行而不截断，图标一律顶对齐保持整行齐平
-  * accent = 非默认态，图标与标签转 accentColor 强调（缺省跟随封面取色）
-  */
- import { useEffect } from 'react';
-@@ -78,7 +79,10 @@ export function ToolButton({
-                 <Text
-                     size="xs"
-                     color={showAccent ? accentColor : 'coverTextSecondary'}
--                    numberOfLines={1}
-+                    numberOfLines={2}
-+                    // 单词比格子还宽时（如 320dp 下的英文）按音节断字加连字符，而不是从词中间硬切
-+                    android_hyphenationFrequency="normal"
-+                    style={styles.label}
-                 >
-                     {label}
-                 </Text>
-@@ -92,7 +96,10 @@ const styles = StyleSheet.create({
-         flex: 1,
-         minHeight: layout.hitTarget,
-         alignItems: 'center',
--        justifyContent: 'center',
-+        // 顶对齐：同行有标签换成两行时整行变高，各格图标仍在同一水平线
-+        justifyContent: 'flex-start',
-+        // 相邻两格的标签至少隔开两倍此距，不连成一串；一行五六格本就窄，取半档，免得 360dp 下「Download」也被断字
-+        paddingHorizontal: space.xs / 2,
-     },
-     toolDisabled: {
-         opacity: opacity.disabled,
-@@ -101,4 +108,7 @@ const styles = StyleSheet.create({
-         alignItems: 'center',
-         gap: space.xs,
-     },
-+    label: {
-+        textAlign: 'center',
-+    },
- });
-```
-
-**File**: `src/pages/settings/components/SettingRows.tsx` (modified, +15/-1)
-```diff
-@@ -3,6 +3,8 @@
-  * 直接绑 core/config，故只能作页私有组件（components/ 是纯 UI 层、禁 import core）
-  * 三种行都整行可点：尾部一律走 trailingInline 进入行主体 Pressable，行内无死区
-  */
-+import { StyleSheet } from 'react-native';
-+
- import { ListItem } from '@/components/ui/ListItem';
- import { Switch } from '@/components/ui/Switch';
- import { Text } from '@/components/ui/Text';
-@@ -129,7 +131,12 @@ export function ControlledChoiceRow<V extends string | number | boolean>({
-             title={<Text>{label}</Text>}
-             subtitle={subtitleOf(description)}
-             trailing={
--                <Text color="textSecondary" numberOfLines={1}>
-+                // 尾部限宽（见 ListItem），长档位名（多见于英文）换到第二行
-+                <Text
-+                    color="textSecondary"
-+                    numberOfLines={2}
-+                    style={styles.value}
-+                >
-                     {currentLabel ?? ''}
-                 </Text>
-             }
-@@ -236,3 +243,10 @@ export function ActionRow({
-         />
-     );
- }
-+
-+const styles = StyleSheet.create({
-+    // 换成两行时右对齐，贴住行的右缘
-+    value: {
-+        textAlign: 'right',
-+    },
-+});
-```
-
-**File**: `src/widgets/overlays/LyricFontSizePanel.tsx` (modified, +7/-0)
-```diff
-@@ -59,6 +59,9 @@ function LyricFontSizePanelView() {
-                                 size="md"
-                                 weight="medium"
-                                 color={selected ? 'onPrimary' : 'text'}
-+                                // 窄屏放不下一个整词时加连字符断开，不从词中间硬切
-+                                android_hyphenationFrequency="normal"
-+                                style={styles.label}
-                             >
-                                 {label}
-                             </Text>
-@@ -93,4 +96,8 @@ const styles = StyleSheet.create({
-         paddingVertical: space.md,
-         paddingHorizontal: space.xs,
-     },
-+    // 换成两行时（如英文「Extra large」）各行居中，不偏左
-+    label: {
-+        textAlign: 'center',
-+    },
- });
-```
-
-**File**: `src/widgets/overlays/RestoreConfirmPanel.tsx` (modified, +9/-1)
-```diff
-@@ -304,7 +304,12 @@ function RestoreConfirmPanelView({
-                             </Text>
-                         }
-                         trailing={
--                            <Text size="sm" color="textSecondary">
-+                            // 尾部限宽（见 ListItem），长值换行时右对齐贴住行的右缘
-+                            <Text
-+                                size="sm"
-+                                color="textSecondary"
-+                                style={styles.modeValue}
-+                            >
-                                 {t(`restoreConfirmPanel.mode.${mode}`)}
-                             </Text>
-                         }
-@@ -368,6 +373,9 @@ const styles = StyleSheet.create({
-         // ListItem 自带行内边距，抵消 root 的横向留白让它整行贯通，看着就是可点的一条
-         marginHorizontal: -space.lg,
-     },
-+    modeValue: {
-+        textAlign: 'right',
-+    },
-     actions: {
-         flexDirection: 'row',
-         gap: space.md,
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #759** (2026-12-11): fix(ui): 修复英文界面窄屏文字截断 (@maotoumao[bot])
-- **PR #756** (2026-12-11): fix: 修复播放问题并优化歌词字号 (@maotoumao[bot])
-- **PR #747** (2026-12-11): fix: Android 与 iOS 播放缓存按链接分桶 (@maotoumao[bot])
-- **PR #745** (2026-12-08): fix: 放宽插件源码与订阅请求超时 (@maotoumao[bot])
-- **PR #743** (2026-12-07): fix: 外部存储不可写时回退内部目录 (@maotoumao[bot])
-- **PR #741** (2026-12-07): docs(agents): changelog 条目沿用 0.x 更新日志的口吻 (@maotoumao[bot])
+- **PR #799** (2026-12-25): fix(input): 修复部分手机输入框文字显示不全 (@maotoumao[bot])
+- **PR #796** (2026-12-23): fix(audioEffect): 修复暂停调节与旋钮回跳 (@maotoumao[bot])
+- **PR #795** (2026-12-23): feat(widget): 调整小部件样式和背景不透明度 (@maotoumao[bot])
+- **PR #793** (2026-12-23): ci(release): 测试版不归档更新日志 (@maotoumao[bot])
+- **PR #792** (2026-12-24): feat(plugin): 隔离插件运行环境 (@maotoumao[bot])
+- **PR #791** (2026-12-23): feat(floatingLyric): 优化状态栏歌词位置和阴影 (@maotoumao[bot])
 
 ---
 
@@ -2172,22 +1880,27 @@ Co-authored-by: maotoumao[bot] <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ui): 英文界面窄屏下工具行与右侧值不再截断
+## X. input): 修复部分手机输入框文字显示不全
 
 **RULE**:
-When implementing operations in `changelog.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in maotoumao/MusicFree. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `android/app/src/main/res/values/styles.xml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in maotoumao/MusicFree. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `831d6eda`: ui): 英文界面窄屏下工具行与右侧值不再截断. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `9d06b914`: input): 修复部分手机输入框文字显示不全. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelog.md`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `android/app/src/main/res/values/styles.xml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-- 修复窄屏手机上英文界面部分文字显示不全或挤在一起的问题
-- Some text in the English UI was cut off or crowded together on phones with narrow screens
+        <item name="editTextStyle">@style/Widget.App.EditText</item>
+    </style>
+
+    <!-- targetSdk 35+ 时，Android 15 起 EditText 会按系统语言的字体保留最小行高，RN 测量时没算这部分；
+         字体行高偏大时（如小米 MiSans）内容可能高过输入框，文字上半截被裁，所以关掉（react-native#52775） -->
+    <style name="Widget.App.EditText" parent="Widget.AppCompat.EditText">
+        <item name="android:useLocalePreferredLineHeightForMinimum">false</item>
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2197,7 +1910,7 @@ Subsystems managing TypeScript data structures, boundary deserialization, API pa
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `831d6eda` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `9d06b914` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

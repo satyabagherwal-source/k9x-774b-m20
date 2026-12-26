@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-26T12:54:23.970Z",
+  "last_updated": "2026-12-26T13:12:02.908Z",
   "directives": [
     {
       "id": "CD-001",
@@ -193293,6 +193293,50 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-26",
       "domain_letter": "I"
+    },
+    {
+      "id": "CD-UW86",
+      "directive_title": "修复部分手机输入框文字显示不全",
+      "source_repo": "maotoumao/MusicFree",
+      "source_commit": "9d06b914",
+      "staged_file": "11_INBOX/candidate-directives/CD-UW86-.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-26",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-UZ28",
+      "directive_title": "avoid overflowing the total count in CalcEntropy",
+      "source_repo": "zeromicro/go-zero",
+      "source_commit": "d5073762",
+      "staged_file": "11_INBOX/candidate-directives/CD-UZ28-avoid-overflowing-the-total-count-in-calcentropy.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-26",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-V3TN",
+      "directive_title": "input): 修复部分手机输入框文字显示不全",
+      "source_repo": "maotoumao-musicfree-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-V3TN-input.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-26",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-V68R",
+      "directive_title": "mathx): avoid overflowing the total count in CalcEntropy",
+      "source_repo": "zeromicro-go-zero-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-V68R-mathx-avoid-overflowing-the-total-count-in-calcentropy.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-26",
+      "domain_letter": "G"
     }
   ]
 }

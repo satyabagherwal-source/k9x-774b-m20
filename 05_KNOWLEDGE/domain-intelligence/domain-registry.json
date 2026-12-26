@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-26T12:54:24.362Z",
+  "last_updated": "2026-12-26T13:12:03.526Z",
   "total_records": 4851,
   "domains": {
     "A": {
@@ -15004,8 +15004,8 @@
       "title": "Architecture Intelligence: zeromicro/go-zero Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zeromicro-go-zero-architecture-intelligence-zeromicro-go-zero-core-invariants.md",
       "repository": "zeromicro/go-zero",
-      "content_hash": "f6bd5de47572811d721bd1487a7f6b36123a8f2d173b770c2a70085095bf6ed9",
-      "created_at": "2026-12-23T19:42:57.349Z"
+      "content_hash": "8bf59820a5f1036eaa168ee29bf7b17e211d2f4d6a3a96cb12489c9b81649440",
+      "created_at": "2026-12-26T13:11:54.029Z"
     },
     "DOM-D-79605CEE": {
       "record_id": "DOM-D-79605CEE",
@@ -15073,8 +15073,8 @@
       "title": "Architecture Intelligence: zeromicro-go-zero-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zeromicro-go-zero-learnings-architecture-intelligence-zeromicro-go-zero-learning.md",
       "repository": "zeromicro-go-zero-learnings",
-      "content_hash": "169e0894e2dbc731dcf09df41cd7c7dce6482116105da79e03cc488e4242d373",
-      "created_at": "2026-12-23T19:43:06.647Z"
+      "content_hash": "62e340c3d81d1da58a121d9f25b7251268b201199277c1f84bc4711b196e7aba",
+      "created_at": "2026-12-26T13:12:03.526Z"
     },
     "domain_intelligence-research-knowledge-intelligence-deepseek-ai-deepseek-v4-pro-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-deepseek-ai-deepseek-v4-pro-core-invariants",
@@ -33884,8 +33884,8 @@
       "title": "Research & Knowledge Intelligence: Qwen/Qwen-Image-2.1 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-qwen-qwen-image-2-1-research-knowledge-intelligence-qwen-qwen-image-2-1-core-.md",
       "repository": "Qwen/Qwen-Image-2.1",
-      "content_hash": "d998401dac614a88d80a96a56d763722d852fe64d21dea71dfa7dd40e3f0e6dd",
-      "created_at": "2026-12-23T19:28:56.593Z"
+      "content_hash": "bbefc032f38f29af9db53d4295fea24842910223f7e47aa5cbe9080c58a1250c",
+      "created_at": "2026-12-26T13:11:42.486Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-qwen-qwen-image-2-1-learnings-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-qwen-qwen-image-2-1-learnings-core-invariants",
@@ -33893,8 +33893,8 @@
       "title": "Research & Knowledge Intelligence: hf-qwen-qwen-image-2.1-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-qwen-qwen-image-2-1-learnings-research-knowledge-intelligence-hf-qwen-qwen-im.md",
       "repository": "hf-qwen-qwen-image-2.1-learnings",
-      "content_hash": "324d5cd2c4719c3ec83700fcf75d7ab7befb429931fcfd49ce83597874adb673",
-      "created_at": "2026-12-23T19:29:17.860Z"
+      "content_hash": "6a21727a5b9ff44e53d5ef42c423b6168bf92cb8534150b77b8b760757d4e46e",
+      "created_at": "2026-12-26T13:11:58.328Z"
     },
     "domain_intelligence-quality-verification-intelligence-sharkdp-fd-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-sharkdp-fd-core-invariants",
@@ -66050,8 +66050,8 @@
       "title": "Architecture Intelligence: maotoumao/MusicFree Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-maotoumao-musicfree-architecture-intelligence-maotoumao-musicfree-core-invariant.md",
       "repository": "maotoumao/MusicFree",
-      "content_hash": "4fb639bcdedeebe8fff17eaa4c7293ae3a7f50983a000188df757a8dac064fb3",
-      "created_at": "2026-12-13T10:05:23.608Z"
+      "content_hash": "814512ca145f4404524755798da75d9752fbe1bb362f787716e8748798d21832",
+      "created_at": "2026-12-26T13:11:50.475Z"
     },
     "domain_intelligence-quality-verification-intelligence-neuralnomadsai-codenomad-learnings-core-invari": {
       "record_id": "domain_intelligence-quality-verification-intelligence-neuralnomadsai-codenomad-learnings-core-invari",
@@ -66068,8 +66068,8 @@
       "title": "Architecture Intelligence: maotoumao-musicfree-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-maotoumao-musicfree-learnings-architecture-intelligence-maotoumao-musicfree-lear.md",
       "repository": "maotoumao-musicfree-learnings",
-      "content_hash": "89f9570d7920e8ef4ba487ebdd40219da14ad14fe2cc77d3b21677a344dc5fe0",
-      "created_at": "2026-12-13T10:05:38.709Z"
+      "content_hash": "9ae7b2b1ee362de4e24e7f2c619d317837d35f1a3d848830b5b28962b8d2ae82",
+      "created_at": "2026-12-26T13:12:00.268Z"
     },
     "domain_intelligence-research-knowledge-intelligence-syzygyresearch-majorana-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-syzygyresearch-majorana-1-core-invariants",

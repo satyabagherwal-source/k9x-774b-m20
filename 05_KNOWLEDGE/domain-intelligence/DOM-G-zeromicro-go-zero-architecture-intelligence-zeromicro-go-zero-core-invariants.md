@@ -4,24 +4,24 @@
 {
   "source_repository": "zeromicro/go-zero",
   "source_url": "https://github.com/zeromicro/go-zero",
-  "source_version": "b79cfead",
+  "source_version": "d5073762",
   "license": "MIT",
-  "timestamp": "2026-12-23T19:42:56.861Z",
+  "timestamp": "2026-12-26T13:11:53.601Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-zeromicro-go-zero",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [zeromicro/go-zero](https://github.com/zeromicro/go-zero) (Revision: `b79cfead`).  
-> **License**: MIT | **Timestamp**: `2026-12-23T19:42:56.861Z`  
+> **Provenance**: Harvested from [zeromicro/go-zero](https://github.com/zeromicro/go-zero) (Revision: `d5073762`).  
+> **License**: MIT | **Timestamp**: `2026-12-26T13:11:53.601Z`  
 > **Learning ID**: `learn-github-zeromicro-go-zero`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
 - **Secondary Corroborating Domains**: H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 70%
+- **Confidence Rating**: 72%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from zeromicro/go-zero:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/zeromicro-go-zero-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/zeromicro/go-zero](https://github.com/zeromicro/go-zero))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-23T19:42:54.359Z  
+> **Harvest Timestamp**: 2026-12-26T13:11:50.888Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A cloud-native Go microservices framework with cli tool for productivity.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod
-- **Stars / Engagement**: 33487 stars
+- **Stars / Engagement**: 33489 stars
 
 ---
 
@@ -1319,97 +1319,456 @@ func Gunzip(bs []byte) ([]byte, error) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b79cfead` (2026-12-23)
-**Commit Message**: fix(mapping): reject NaN in range validation when marshaling (#6017)
+### Incident Patch 1: `6418bcbe` (2026-12-25)
+**Commit Message**: fix(mathx): avoid overflowing the total count in CalcEntropy (#6020)
 
-**File**: `core/mapping/marshaler.go` (modified, +5/-2)
+**File**: `core/mathx/entropy.go` (modified, +3/-3)
 ```diff
-@@ -2,6 +2,7 @@ package mapping
- 
- import (
- 	"fmt"
-+	"math"
- 	"reflect"
- 	"slices"
- 	"strings"
-@@ -192,8 +193,10 @@ func validateRange(value reflect.Value, opt *fieldOptions) error {
- 		return fmt.Errorf("unknown support type for range %q", value.Type().String())
+@@ -11,13 +11,13 @@ func CalcEntropy(m map[any]int) float64 {
  	}
  
--	// validates [left, right], [left, right), (left, right], (left, right)
--	if val < opt.Range.left ||
-+	// validates [left, right], [left, right), (left, right], (left, right).
-+	// NaN is not comparable, so it can't be within any range.
-+	if math.IsNaN(val) ||
-+		val < opt.Range.left ||
- 		(!opt.Range.leftInclude && val == opt.Range.left) ||
- 		val > opt.Range.right ||
- 		(!opt.Range.rightInclude && val == opt.Range.right) {
+ 	var entropy float64
+-	var total int
++	var total float64
+ 	for _, v := range m {
+-		total += v
++		total += float64(v)
+ 	}
+ 
+ 	for _, v := range m {
+-		proba := float64(v) / float64(total)
++		proba := float64(v) / total
+ 		if proba < epsilon {
+ 			proba = epsilon
+ 		}
 ```
 
-**File**: `core/mapping/marshaler_test.go` (modified, +38/-0)
+**File**: `core/mathx/entropy_test.go` (modified, +6/-0)
 ```diff
-@@ -1,6 +1,7 @@
- package mapping
+@@ -1,11 +1,17 @@
+ package mathx
  
  import (
 +	"math"
  	"testing"
  
  	"github.com/stretchr/testify/assert"
-@@ -379,6 +380,43 @@ func TestMarshal_RangeOut(t *testing.T) {
+ )
+ 
++func TestCalcEntropyLargeCounts(t *testing.T) {
++	counts := map[any]int{"a": math.MaxInt, "b": math.MaxInt}
++	assert.InDelta(t, 1, CalcEntropy(counts), 1e-12)
++}
++
+ func TestCalcEntropy(t *testing.T) {
+ 	const total = 1000
+ 	const count = 100
+```
+
+---
+
+### Incident Patch 2: `641f9190` (2026-12-25)
+**Commit Message**: fix(sqlx): prevent panic when scanning nil multi-level pointer fields (#6026)
+
+**File**: `core/stores/sqlx/orm.go` (modified, +2/-4)
+```diff
+@@ -77,8 +77,7 @@ func getValueInterface(value reflect.Value) (any, error) {
+ 	}
+ 
+ 	if value.Kind() == reflect.Pointer && value.IsNil() {
+-		baseValueType := mapping.Deref(value.Type())
+-		value.Set(reflect.New(baseValueType))
++		value.Set(reflect.New(value.Type().Elem()))
+ 	}
+ 
+ 	return value.Addr().Interface(), nil
+@@ -405,8 +404,7 @@ func unwrapFields(v reflect.Value) []reflect.Value {
+ 		}
+ 
+ 		if child.Kind() == reflect.Ptr && child.IsNil() {
+-			baseValueType := mapping.Deref(child.Type())
+-			child.Set(reflect.New(baseValueType))
++			child.Set(reflect.New(child.Type().Elem()))
+ 		}
+ 
+ 		child = reflect.Indirect(child)
+```
+
+**File**: `core/stores/sqlx/orm_test.go` (modified, +45/-0)
+```diff
+@@ -10,6 +10,7 @@ import (
+ 
+ 	"github.com/DATA-DOG/go-sqlmock"
+ 	"github.com/stretchr/testify/assert"
++	"github.com/stretchr/testify/require"
+ 	"github.com/zeromicro/go-zero/core/stores/dbtest"
+ )
+ 
+@@ -450,6 +451,50 @@ func TestUnmarshalRowStructWithTagsWrongColumns(t *testing.T) {
+ 	})
+ }
+ 
++func TestUnmarshalRowPositionalNestedPointers(t *testing.T) {
++	dbtest.RunTest(t, func(db *sql.DB, mock sqlmock.Sqlmock) {
++		rs := sqlmock.NewRows([]string{"id", "name"}).AddRow(nil, "alice")
++		mock.ExpectQuery("select").WillReturnRows(rs)
++		var row struct {
++			ID   **int64
++			Name ***string
++		}
++		err := query(context.Background(), db, func(rows *sql.Rows) error {
++			return unmarshalRow(&row, rows, true)
++		}, "select")
++		require.NoError(t, err)
++		// Positional scans target the pointee, so NULL clears the inner pointer.
++		require.NotNil(t, row.ID)
++		require.Nil(t, *row.ID)
++		require.NotNil(t, row.Name)
++		require.NotNil(t, *row.Name)
++		require.NotNil(t, **row.Name)
++		require.Equal(t, "alice", ***row.Name)
++	})
++}
++
++func TestUnmarshalRowsTaggedDoublePointer(t *testing.T) {
++	dbtest.RunTest(t, func(db *sql.DB, mock sqlmock.Sqlmock) {
++		rs := sqlmock.NewRows([]string{"id"}).AddRow(1).AddRow(nil).AddRow(2)
++		mock.ExpectQuery("select").WillReturnRows(rs)
++		var result []struct {
++			ID **int64 `db:"id"`
++		}
++		err := query(context.Background(), db, func(rows *sql.Rows) error {
++			return unmarshalRows(&result, rows, true)
++		}, "select")
++		require.NoError(t, err)
++		require.Len(t, result, 3)
++		require.NotNil(t, result[0].ID)
++		require.NotNil(t, *result[0].ID)
++		require.EqualValues(t, 1, **result[0].ID)
++		require.Nil(t, result[1].ID)
++		require.NotNil(t, result[2].ID)
++		require.NotNil(t, *result[2].ID)
++		require.EqualValues(t, 2, **result[2].ID)
++	})
++}
++
+ func TestUnmarshalRowsBool(t *testing.T) {
+ 	dbtest.RunTest(t, func(db *sql.DB, mock sqlmock.Sqlmock) {
+ 		expect := []bool{true, false}
+```
+
+---
+
+### Incident Patch 3: `d5073762` (2026-12-25)
+**Commit Message**: fix(mapping): parse duration strings in slices and maps (#6024)
+
+Co-authored-by: Kevin Wan <[REDACTED_EMAIL]>
+
+**File**: `core/mapping/unmarshaler.go` (modified, +91/-18)
+```diff
+@@ -33,13 +33,18 @@ var (
+ 	durationType        = reflect.TypeOf(time.Duration(0))
+ 	cacheKeys           = make(map[string][]string)
+ 	cacheKeysLock       sync.Mutex
+-	defaultCache        = make(map[string]any)
++	defaultCache        = make(map[sliceDefaultKey]any)
+ 	defaultCacheLock    sync.Mutex
+ 	emptyMap            = map[string]any{}
+ 	emptyValue          = reflect.ValueOf(lang.Placeholder)
+ )
+ 
+ type (
++	sliceDefaultKey struct {
++		elemType reflect.Type
++		value    string
++	}
++
+ 	// Unmarshaler is used to unmarshal with the given tag key.
+ 	Unmarshaler struct {
+ 		key  string
+@@ -112,19 +117,61 @@ func (u *Unmarshaler) fillMapFromString(value reflect.Value, mapValue any) error
+ 		return errValueNotSettable
+ 	}
+ 
++	var str string
+ 	switch v := mapValue.(type) {
+ 	case fmt.Stringer:
+-		if err := jsonx.UnmarshalFromString(v.String(), value.Addr().Interface()); err != nil {
+-			return err
+-		}
++		str = v.String()
+ 	case string:
+-		if err := jsonx.UnmarshalFromString(v, value.Addr().Interface()); err != nil {
+-			return err
+-		}
++		str = v
+ 	default:
+ 		return errUnsupportedType
+ 	}
+ 
++	t := value.Type()
++	if t.Kind() == reflect.Map && t.Key() == reflect.TypeFor[string]() && Deref(t.Elem()) == durationType &&
++		!value.Addr().Type().Implements(reflect.TypeFor[json.Unmarshaler]()) {
++		return fillDurationMapFromString(value, str)
++	}
++
++	return jsonx.UnmarshalFromString(str, value.Addr().Interface())
++}
++
++func fillDurationMapFromString(value reflect.Value, str string) error {
++	var entries map[string]any
++	if err := jsonx.UnmarshalFromString(str, &entries); err != nil {
++		return err
++	}
++
++	// Match encoding/json: null clears the map, while objects reuse existing entries.
++	if entries == nil {
++		value.SetZero()
++		return nil
++	}
++	if value.IsNil() {
++		value.Set(reflect.MakeMapWithSize(value.Type(), len(entries)))
++	}
++
++	elemType := value.Type().Elem()
++	for key, entry := range entries {
++		elem := reflect.New(elemType).Elem()
++		switch v := entry.(type) {
++		case nil:
++			// Keep the zero value.
++		case string:
++			if err := fillDurationElement(elemType, elem, v); err != nil {
++				return err
++			}
++		case json.Number:
++			if err := setValueFromString(durationType.Kind(), elem, v.String()); err != nil {
++				return err
++			}
++		default:
++			return errTypeMismatch
++		}
++
++		value.SetMapIndex(reflect.ValueOf(key), elem)
++	}
++
+ 	return nil
+ }
+ 
+@@ -146,12 +193,12 @@ func (u *Unmarshaler) fillSlice(fieldType reflect.Type, value reflect.Value,
+ 	dereffedBaseType := Deref(baseType)
+ 	dereffedBaseKind := dereffedBaseType.Kind()
+ 	if refValue.Len() == 0 {
+-		SetValue(fieldType, value, reflect.MakeSlice(reflect.SliceOf(baseType), 0, 0))
++		SetValue(fieldType, value, reflect.MakeSlice(Deref(fieldType), 0, 0))
+ 		return nil
+ 	}
+ 
+ 	var valid bool
+-	conv := reflect.MakeSlice(reflect.SliceOf(baseType), refValue.Len(), refValue.Cap())
++	conv := reflect.MakeSlice(Deref(fieldType), refValue.Len(), refValue.Cap())
+ 
+ 	for i := 0; i < refValue.Len(); i++ {
+ 		ithValue := refValue.Index(i).Interface()
+@@ -168,7 +215,7 @@ func (u *Unmarshaler) fillSlice(fieldType reflect.Type, value reflect.Value,
+ 				return err
+ 			}
+ 		case reflect.Slice:
+-			if err := u.fillSlice(dereffedBaseType, conv.Index(i), ithValue, sliceFullName); err != nil {
++			if err := u.fillSlice(baseType, conv.Index(i), ithValue, sliceFullName); err != nil {
+ 				return err
+ 			}
+ 		default:
+@@ -202,8 +249,8 @@ func (u *Unmarshaler) fillSliceFromString(fieldType reflect.Type, value reflect.
+ 	}
+ 
+ 	baseFieldType := Deref(fieldType).Elem()
+-	baseFieldKind := baseFieldType.Kind()
+-	conv := reflect.MakeSlice(reflect.SliceOf(baseFieldType), len(slice), cap(slice))
++	baseFieldKind := Deref(baseFieldType).Kind()
++	conv := reflect.MakeSlice(Deref(fieldType), len(slice), cap(slice))
+ 
+ 	for i := 0; i < len(slice); i++ {
+ 		if err := u.fillSliceValue(conv, i, baseFieldKind, slice[i], fullName); err != nil {
+@@ -228,6 +275,10 @@ func (u *Unmarshaler) fillSliceValue(slice reflect.Value, index int,
+ 	case fmt.Stringer:
+ 		return setValueFromString(baseKind, ithVal, v.String())
+ 	case string:
++		if Deref(ithValType) == durationType {
++			return fillDurationElement(ithValType, ithVal, v)
++		}
++
+ 		return setValueFromString(baseKind, ithVal, v)
+ 	case map[string]any:
+ 		// deref to handle both pointer and non-pointer types.
+@@ -266,19 +317,24 @@ func (u *Unmarshaler) fillSliceValue(slice reflect.Value, index int,
+ func (u *Unmarshaler) fillSliceWithDefault(derefedType reflect.Type, value reflect.Value,
+ 	defaultValue, fullName string) error {
+ 	baseFieldType := Deref(derefedType.Elem())
+-	baseFieldKind := baseFieldType.Kind()
++	key := sliceDefaultKey{elemType: baseFieldType, value: defaultValue}
+ 	defaultCacheLock.Lock()
+-	slice, ok := defaultCache[defaultValue]
++	slice, ok := defaultCache[key]
+ 	defaultCacheLock.Unlock()
+ 	if !ok {
+-		if baseFieldKind == reflect.String {
++		if baseFieldType.Kind() == reflect.String {
+ 			slice = parseGroupedSegments(defaultValue)
+ 		} e
+```
+
+**File**: `core/mapping/unmarshaler_test.go` (modified, +134/-0)
+```diff
+@@ -245,6 +245,140 @@ func TestUnmarshalDurationPtr(t *testing.T) {
  	}
  }
  
-+func TestMarshal_RangeNaN(t *testing.T) {
-+	tests := []any{
-+		struct {
-+			Float64 float64 `json:"float64,range=[0:1]"`
-+		}{
-+			Float64: math.NaN(),
-+		},
-+		struct {
-+			Float64 float64 `form:"float64,range=(0:1)"`
-+		}{
-+			Float64: math.NaN(),
-+		},
-+		struct {
-+			Float32 float32 `json:"float32,range=[0:1],optional"`
-+		}{
-+			Float32: float32(math.NaN()),
-+		},
-+		struct {
-+			Float64 float64 `json:"float64,range=[0:]"`
-+		}{
-+			Float64: math.NaN(),
-+		},
++func TestUnmarshalDurationSlice(t *testing.T) {
++	type inner struct {
++		Durations    []time.Duration   `key:"durations"`
++		PtrDurations []*time.Duration  `key:"ptrs"`
++		Nested       [][]time.Duration `key:"nested"`
++		FromString   []time.Duration   `key:"fromString"`
++		Numbers      []time.Duration   `key:"numbers"`
++		Default      []time.Duration   `key:"default,default=[1s,200ms]"`
++	}
++	m := map[string]any{
++		"durations":  []any{"5s", "100ms"},
++		"ptrs":       []any{"1h"},
++		"nested":     []any{[]any{"1s"}, []any{"2s", "3s"}},
++		"fromString": `["1m","2m"]`,
++		"numbers":    []any{json.Number("5"), "10"},
 +	}
 +
-+	for _, test := range tests {
-+		_, err := Marshal(test)
-+		assert.EqualError(t, err, "NaN out of range")
++	var in inner
++	if assert.NoError(t, UnmarshalKey(m, &in)) {
++		assert.Equal(t, []time.Duration{5 * time.Second, 100 * time.Millisecond}, in.Durations)
++		assert.Len(t, in.PtrDurations, 1)
++		assert.Equal(t, time.Hour, *in.PtrDurations[0])
++		assert.Equal(t, [][]time.Duration{{time.Second}, {2 * time.Second, 3 * time.Second}}, in.Nested)
++		assert.Equal(t, []time.Duration{time.Minute, 2 * time.Minute}, in.FromString)
++		assert.Equal(t, []time.Duration{5, 10}, in.Numbers)
++		assert.Equal(t, []time.Duration{time.Second, 200 * time.Millisecond}, in.Default)
 +	}
 +
-+	_, err := Marshal(struct {
-+		Float64 float64 `json:"float64"`
-+	}{
-+		Float64: math.NaN(),
-+	})
-+	assert.NoError(t, err)
++	m["durations"] = []any{"5 seconds"}
++	assert.ErrorContains(t, UnmarshalKey(m, &in), "5 seconds")
 +}
 +
- func TestMarshal_RangeIllegal(t *testing.T) {
- 	tests := []any{
- 		struct {
++func TestUnmarshalDurationSliceDefaults(t *testing.T) {
++	var in struct {
++		Empty   []time.Duration `key:"empty,default=[]"`
++		Ints    []int           `key:"ints,default=[]"`
++		Strings []string        `key:"strings,default=[\"123\",\"456\"]"`
++		Numbers []time.Duration `key:"numbers,default=[\"123\",\"456\"]"`
++		Quoted  []time.Duration `key:"quoted,default=[\"1s\",\"200ms\"]"`
++	}
++
++	err := UnmarshalKey(map[string]any{}, &in)
++	assert.NoError(t, err)
++	assert.Equal(t, []time.Duration{}, in.Empty)
++	assert.Equal(t, []int{}, in.Ints)
++	assert.Equal(t, []time.Duration{123, 456}, in.Numbers)
++	assert.Equal(t, []time.Duration{time.Second, 200 * time.Millisecond}, in.Quoted)
++}
++
++func TestUnmarshalDurationMap(t *testing.T) {
++	type inner struct {
++		Durations    map[string]time.Duration   `key:"durations"`
++		PtrDurations map[string]*time.Duration  `key:"ptrs"`
++		Slices       map[string][]time.Duration `key:"slices"`
++	}
++	m := map[string]any{
++		"durations": map[string]any{"/a": "5s", "/b": json.Number("10")},
++		"ptrs":      map[string]any{"/a": "1h"},
++		"slices":    map[string]any{"/a": []any{"1s", "2s"}},
++	}
++
++	var in inner
++	if assert.NoError(t, UnmarshalKey(m, &in)) {
++		assert.Equal(t, map[string]time.Duration{"/a": 5 * time.Second, "/b": 10}, in.Durations)
++		assert.Equal(t, time.Hour, *in.PtrDurations["/a"])
++		assert.Equal(t, map[string][]time.Duration{"/a": {time.Second, 2 * time.Second}}, in.Slices)
++	}
++
++	m["durations"] = map[string]any{"/a": "5 seconds"}
++	assert.ErrorContains(t, UnmarshalKey(m, &in), "5 seconds")
++}
++
++func TestUnmarshalDurationSlicePointers(t *testing.T) {
++	seconds := []time.Duration{time.Second}
++	t.Run("slice", func(t *testing.T) {
++		var in struct {
++			D []*[]time.Duration
++		}
++		err := UnmarshalKey(map[string]any{"D": []any{[]any{"1s"}, []any{}}}, &in)
++		assert.NoError(t, err)
++		assert.Equal(t, []*[]time.Duration{&seconds, {}}, in.D)
++	})
++
++	t.Run("named slice", func(t *testing.T) {
++		type delays []time.Duration
++		var in struct {
++			D []*delays
++		}
++		err := UnmarshalKey(map[string]any{"D": []any{[]any{"1s"}, []any{}}}, &in)
++		assert.NoError(t, err)
++		assert.Equal(t, []*delays{{time.Second}, {}}, in.D)
++	})
++
++	t.Run("map", func(t *testing.T) {
++		var in struct {
++			D map[string]*[]time.Duration
++		}
++		err := UnmarshalKey(map[string]any{"D": map[string]any{"a": []any{"1s"}, "b": []any{}}}, &in)
++		assert.NoError(t, err)
++		assert.Equal(t, map[string]*[]time.Duration{"a": &seconds, "b": {}}, in.D)
++	})
++}
++
++func TestUnmarshalDurationCollectionsFromString(t *testing.T) {
++	var in struct {
++		Slice []*time.Duration
++		Map   map[string]time.Duration
++		Ptrs  map[string]*time.Duration
++	}
++	in.Map = map[string]time.Duration{"keep": time.Minute}
++	m := map[string]any{
++		"Slice": `["1s",20]`,
++		"Map":   `{"a":"5s","b":20,"c":null}`,
++		"Ptrs":  `{"a":"1s","b":null}`,
++	}
++	second, nanos := time.Second, time.Duration(20)
++	if assert.NoError(t, UnmarshalKey(m, &in)) {
++		assert.Equal(t, []*time.Duration{&second, &nanos}, in.Slice)
++		assert.Equal(t, map[string]time.Duration{"keep": time.Minute, "a": 5 * time.Second, "b": 20, "c": 0}, in.Map)
++		assert.Equal(t, map[string]*time.Duration{"a": &second, "b": nil}, in.Ptrs)
++	}
++
++	m["Map"] = `{"a":"bad"}`
++	assert.ErrorContains(t, UnmarshalKey(m, &in), "bad")
++	for _, invalid := range []string{`{`, `{"a":false}`, `{"a":1.5}`} {
++		m["Map"] = invalid
++		assert.Error(t, UnmarshalKey(m, &in))
++	}
++
++	m["Map"] = "null"
++	assert.NoError(t, UnmarshalKey(m, &in))
++	assert.Nil(t, in.Map)
++}
++
+ func TestUnmarshalDurationPtrDefault(t *testing.T) {
+ 	type inner struct {
+
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #6017** (2026-12-23): fix(mapping): reject NaN in range validation when marshaling (@aliassar)
-- **PR #6015** (closed): chore(deps): bump k8s.io/apimachinery from 0.35.9 to 0.38.0 (@dependabot[bot])
-- **PR #6014** (closed): chore(deps): bump k8s.io/client-go from 0.35.9 to 0.38.0 (@dependabot[bot])
-- **PR #6013** (2026-12-21): chore(deps): bump github/codeql-action from 4.39.6 to 4.39.7 (@dependabot[bot])
-- **PR #6012** (closed): chore(deps): bump golang.org/x/mod from 0.38.0 to 0.44.0 in /tools/goctl (@dependabot[bot])
-- **PR #6011** (closed): chore(deps): bump go.etcd.io/etcd/client/v3 from 3.6.14 to 3.7.5 (@dependabot[bot])
+- **PR #6026** (2026-12-25): fix(sqlx): prevent panic when scanning nil multi-level pointer fields (@kevwan)
+- **PR #6025** (2026-12-25): feat(goctl): build smaller binaries in the generated Dockerfile (@borderss)
+- **PR #6024** (2026-12-25): fix(mapping): parse duration strings in slices and maps (@Bembaby)
+- **PR #6022** (2026-12-25): fix(goctl): keep comments in empty groups when formatting api files (@Bembaby)
+- **PR #6021** (2026-12-25): feat(sqlx): allow disabling statement info logs per connection (@CL0UD6LOCK)
+- **PR #6020** (2026-12-25): fix(mathx): avoid overflowing the total count in CalcEntropy (@phanthaiduong22)
 
 ---
 
@@ -1429,36 +1788,35 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. mapping): reject NaN in range validation when marshaling
+## X. mathx): avoid overflowing the total count in CalcEntropy
 
 **RULE**:
-When implementing operations in `core/mapping/marshaler.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zeromicro/go-zero. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `core/mathx/entropy.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zeromicro/go-zero. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b79cfead`: mapping): reject NaN in range validation when marshaling. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6418bcbe`: mathx): avoid overflowing the total count in CalcEntropy. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `core/mapping/marshaler.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `core/mathx/entropy.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	"math"
-	// validates [left, right], [left, right), (left, right], (left, right).
-	// NaN is not comparable, so it can't be within any range.
-	if math.IsNaN(val) ||
-		val < opt.Range.left ||
+	var total float64
+		total += float64(v)
+		proba := float64(v) / total
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	// validates [left, right], [left, right), (left, right], (left, right)
-	if val < opt.Range.left ||
+	var total int
+		total += v
+		proba := float64(v) / float64(total)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b79cfead` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6418bcbe` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

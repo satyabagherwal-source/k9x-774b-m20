@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-26T12:54:16.192Z",
+  "last_updated": "2026-12-26T13:11:53.141Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -365,14 +365,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-qwen-qwen-image-2-1",
-      "content_hash": "9327553775a2ffa5b262d31f99d75ac8e794e30035974cb006388c4c4469211b",
-      "verified_at": "2026-12-23T19:28:56.136Z",
+      "content_hash": "16ae100face70061c6e7bcbe6d158b7e5fbdb4ed9d7c75be75743377206f6469",
+      "verified_at": "2026-12-26T13:11:41.997Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-23T19:28:56.136Z"
+      "last_updated": "2026-12-26T13:11:41.997Z"
     },
     "Contrastive-LM/CLM-v0.1-8B": {
       "repository": "Contrastive-LM/CLM-v0.1-8B",
@@ -3966,14 +3966,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-maotoumao-musicfree",
-      "content_hash": "3aa3e5b644cb82f1a245ab1a15283e277c4b3a8138c77d98b00bfc79809147f6",
-      "verified_at": "2026-12-23T14:43:28.350Z",
+      "content_hash": "2d62d35cb8211368c6902281e581a21859da1ffa8732feb67e56875e959162b9",
+      "verified_at": "2026-12-26T13:11:49.437Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-23T14:43:28.350Z"
+      "last_updated": "2026-12-26T13:11:49.438Z"
     },
     "nats-io/nats.go": {
       "repository": "nats-io/nats.go",
@@ -10776,14 +10776,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-zeromicro-go-zero",
-      "content_hash": "2e5a5bc815b708a3444edfc50e125a421c6764cecbaaf5c5b18cef3faf61df49",
-      "verified_at": "2026-12-23T19:42:56.402Z",
+      "content_hash": "78c5807abf7ff91f62959df720aea6cf3e75474286310c7cb2d62436f2b1b6e9",
+      "verified_at": "2026-12-26T13:11:53.140Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-23T19:42:56.402Z"
+      "last_updated": "2026-12-26T13:11:53.140Z"
     },
     "t8y2/dbx": {
       "repository": "t8y2/dbx",

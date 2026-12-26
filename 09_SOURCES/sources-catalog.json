@@ -315,8 +315,8 @@
     "sourceUrl": "https://huggingface.co/Qwen/Qwen-Image-2.1",
     "sourceVersion": "hf-qwen-qwen-image-2.1",
     "license": "Open-Source",
-    "contentHash": "9327553775a2ffa5b262d31f99d75ac8e794e30035974cb006388c4c4469211b",
-    "lastHarvestedAt": "2026-12-23T19:28:56.126Z",
+    "contentHash": "16ae100face70061c6e7bcbe6d158b7e5fbdb4ed9d7c75be75743377206f6469",
+    "lastHarvestedAt": "2026-12-26T13:11:41.986Z",
     "learningId": "learn-huggingface-qwen-qwen-image-2-1"
   },
   "hf-contrastive-lm-clm-v0.1-8b": {
@@ -2553,10 +2553,10 @@
     "repository": "maotoumao/MusicFree",
     "platform": "github",
     "sourceUrl": "https://github.com/maotoumao/MusicFree",
-    "sourceVersion": "e9ae6fe5",
+    "sourceVersion": "9d06b914",
     "license": "AGPL-3.0",
-    "contentHash": "3aa3e5b644cb82f1a245ab1a15283e277c4b3a8138c77d98b00bfc79809147f6",
-    "lastHarvestedAt": "2026-12-23T14:43:28.148Z",
+    "contentHash": "2d62d35cb8211368c6902281e581a21859da1ffa8732feb67e56875e959162b9",
+    "lastHarvestedAt": "2026-12-26T13:11:49.426Z",
     "learningId": "learn-github-maotoumao-musicfree"
   },
   "nats-io-nats.go": {
@@ -7153,10 +7153,10 @@
     "repository": "zeromicro/go-zero",
     "platform": "github",
     "sourceUrl": "https://github.com/zeromicro/go-zero",
-    "sourceVersion": "b79cfead",
+    "sourceVersion": "d5073762",
     "license": "MIT",
-    "contentHash": "2e5a5bc815b708a3444edfc50e125a421c6764cecbaaf5c5b18cef3faf61df49",
-    "lastHarvestedAt": "2026-12-23T19:42:56.390Z",
+    "contentHash": "78c5807abf7ff91f62959df720aea6cf3e75474286310c7cb2d62436f2b1b6e9",
+    "lastHarvestedAt": "2026-12-26T13:11:53.128Z",
     "learningId": "learn-github-zeromicro-go-zero"
   },
   "t8y2-dbx": {

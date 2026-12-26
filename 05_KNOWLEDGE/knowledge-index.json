@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-26T12:54:24.673Z",
+  "last_updated": "2026-12-26T13:12:03.997Z",
   "total_verified_learnings": 9422,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 41319,
+  "total_items": 41324,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -227484,8 +227484,8 @@
       "slug": "zeromicro-go-zero",
       "platform": "github",
       "source_url": "https://github.com/zeromicro/go-zero",
-      "source_version": "b79cfead",
-      "content_hash": "2e5a5bc815b708a3444edfc50e125a421c6764cecbaaf5c5b18cef3faf61df49",
+      "source_version": "d5073762",
+      "content_hash": "78c5807abf7ff91f62959df720aea6cf3e75474286310c7cb2d62436f2b1b6e9",
       "dossier_path": "07_PROJECT_LEARNING/zeromicro-go-zero-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/zeromicro-go-zero-learnings.md",
       "promoted_rules": [
@@ -227568,6 +227568,11 @@
           "number": 15665,
           "title": "reject NaN in range validation when marshaling",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16057,
+          "title": "avoid overflowing the total count in CalcEntropy",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -227575,7 +227580,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-23T19:42:55.851Z",
+      "verified_at": "2026-12-26T13:11:52.481Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -227617,10 +227622,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zeromicro-go-zero-architecture-intelligence-zeromicro-go-zero-core-invariants.md",
       "title": "Architecture Intelligence: zeromicro/go-zero Core Invariants",
       "repository": "zeromicro/go-zero",
-      "source_version": "b79cfead",
-      "content_hash": "f6bd5de47572811d721bd1487a7f6b36123a8f2d173b770c2a70085095bf6ed9",
+      "source_version": "d5073762",
+      "content_hash": "8bf59820a5f1036eaa168ee29bf7b17e211d2f4d6a3a96cb12489c9b81649440",
       "domain_letter": "G",
-      "persisted_at": "2026-12-23T19:42:57.349Z"
+      "persisted_at": "2026-12-26T13:11:54.029Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zeromicro-go-zero": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zeromicro-go-zero",
@@ -227629,10 +227634,10 @@
       "relative_path": "08_VERIFICATION/zeromicro-go-zero-verification-protocol-empirical-defect-shield-for-zeromicro-go.md",
       "title": "Verification Protocol: Empirical Defect Shield for zeromicro/go-zero",
       "repository": "zeromicro/go-zero",
-      "source_version": "b79cfead",
-      "content_hash": "dc59e3b0033f207b71aed38584341d5b9f988c3789943671660fa5873c02f6a1",
+      "source_version": "d5073762",
+      "content_hash": "1d35c65847de01b4dc9e8892c460442444fff3e579115d5171f6d2206c45d525",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T19:42:57.709Z"
+      "persisted_at": "2026-12-26T13:11:54.508Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-qwen-qwen3-8-flash-next-learnings-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-qwen-qwen3-8-flash-next-learnings-core-invari",
@@ -227690,9 +227695,9 @@
       "title": "Architecture Intelligence: zeromicro-go-zero-learnings Core Invariants",
       "repository": "zeromicro-go-zero-learnings",
       "source_version": "HEAD",
-      "content_hash": "169e0894e2dbc731dcf09df41cd7c7dce6482116105da79e03cc488e4242d373",
+      "content_hash": "62e340c3d81d1da58a121d9f25b7251268b201199277c1f84bc4711b196e7aba",
       "domain_letter": "G",
-      "persisted_at": "2026-12-23T19:43:06.647Z"
+      "persisted_at": "2026-12-26T13:12:03.526Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zeromicro-go-zero-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zeromicro-go-zero-learnings",
@@ -227702,9 +227707,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zeromicro-go-zero-learnings",
       "repository": "zeromicro-go-zero-learnings",
       "source_version": "HEAD",
-      "content_hash": "24293f1e21c245ec7070c00d81c65f1eb38b3506289a134f7a69624a68693e14",
+      "content_hash": "0af3ad3ec89d3337fcf4123d7013fdc5d2ba6715f473bf4ba81a51d002eb7281",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T19:43:06.996Z"
+      "persisted_at": "2026-12-26T13:12:03.997Z"
     },
     "learn-huggingface-deepseek-ai-deepseek-v4-pro": {
       "learning_id": "learn-huggingface-deepseek-ai-deepseek-v4-pro",
@@ -305855,13 +305860,13 @@
       "item_id": "candidate_directive-",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-AVHK-.md",
-      "title": "最后一轮只有结束标记时保留此前的工作内容",
-      "repository": "lioensky/VCPToolBox",
-      "source_version": "fb832cc5",
-      "content_hash": "e6dcf88d07a8799097264a8654a63156074f8f3849d4e4c9ebde2cb09ff7e04b",
+      "relative_path": "11_INBOX/candidate-directives/CD-UW86-.md",
+      "title": "修复部分手机输入框文字显示不全",
+      "repository": "maotoumao/MusicFree",
+      "source_version": "9d06b914",
+      "content_hash": "995e3982a3c4c29b73d494de71be8b552d4cda50e5146c5448964c74aba9f548",
       "domain_letter": "G",
-      "persisted_at": "2026-12-25T11:16:36.969Z"
+      "persisted_at": "2026-12-26T13:11:49.927Z"
     },
     "rule-9059": {
       "learning_id": "rule-9059",
@@ -307883,7 +307888,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Qwen/Qwen-Image-2.1",
       "source_version": "hf-qwen-qwen-image-2.1",
-      "content_hash": "9327553775a2ffa5b262d31f99d75ac8e794e30035974cb006388c4c4469211b",
+      "content_hash": "16ae100face70061c6e7bcbe6d158b7e5fbdb4ed9d7c75be75743377206f6469",
       "dossier_path": "07_PROJECT_LEARNING/hf-qwen-qwen-image-2.1-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-qwen-qwen-image-2.1-learnings.md",
       "promoted_rules": [
@@ -307923,7 +307928,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-23T19:28:55.621Z",
+      "verified_at": "2026-12-26T13:11:41.407Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -315444,9 +315449,9 @@
       "title": "Research & Knowledge Intelligence: Qwen/Qwen-Image-2.1 Core Invariants",
       "repository": "Qwen/Qwen-Image-2.1",
       "source_version": "hf-qwen-qwen-image-2.1",
-      "content_hash": "d998401dac614a88d80a96a56d763722d852fe64d21dea71dfa7dd40e3f0e6dd",
+      "content_hash": "bbefc032f38f29af9db53d4295fea24842910223f7e47aa5cbe9080c58a1250c",
       "domain_letter": "D",
-      "persisted_at": "2026-12-23T19:28:56.593Z"
+      "persisted_at": "2026-12-26T13:11:42.486Z"
     },
     "rule-9214": {
       "learning_id": "rule-9214",
@@ -315482,9 +315487,9 @@
       "title": "Research & Knowledge Intelligence: hf-qwen-qwen-image-2.1-learnings Core Invariants",
       "repository": "hf-qwen-qwen-image-2.1-learnings",
       "source_version": "HEAD",
-      "content_hash": "324d5cd2c4719c3ec83700fcf75d7ab7befb429931fcfd49ce83597874adb673",
+      "content_hash": "6a21727a5b9ff44e53d5ef42c423b6168bf92cb8534150b77b8b760757d4e46e",
       "domain_letter": "D",
-      "persisted_at": "2026-12-23T19:29:17.860Z"
+      "persisted_at": "2026-12-26T13:11:58.328Z"
     },
     "candidate_directive-br-fix-cdc-changefeed-conflicts-error-message": {
       "item_id": "candidate_directive-br-fix-cdc-changefeed-conflicts-error-message",
@@ -432573,8 +432578,8 @@
       "slug": "maotoumao-musicfree",
       "platform": "github",
       "source_url": "https://github.com/maotoumao/MusicFree",
-      "source_version": "e9ae6fe5",
-      "content_hash": "3aa3e5b644cb82f1a245ab1a15283e277c4b3a8138c77d98b00bfc79809147f6",
+      "source_version": "9d06b914",
+      "content_hash": "2d62d35cb8211368c6902281e581a21859da1ffa8732feb67e56875e959162b9",
       "dossier_path": "07_PROJECT_LEARNING/maotoumao-musicfree-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/maotoumao-musicfree-learnings.md",
       "promoted_rules": [
@@ -432612,6 +432617,11 @@
           "number": 15067,
           "title": "兼容不支持音量调节的投放设备",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16056,
+          "title": "修复部分手机输入框文字显示不全",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -432619,7 +432629,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-23T14:43:27.565Z",
+      "verified_at": "2026-12-26T13:11:48.830Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -432673,10 +432683,10 @@
       "relative_path": "08_VERIFICATION/maotoumao-musicfree-verification-protocol-empirical-defect-shield-for-maotoumao-.md",
       "title": "Verification Protocol: Empirical Defect Shield for maotoumao/MusicFree",
       "repository": "maotoumao/MusicFree",
-      "source_version": "e9ae6fe5",
-      "content_hash": "e69b5df03d79831bae619791900b4ea982db065e99b44e03fb654c44904efcff",
+      "source_version": "9d06b914",
+      "content_hash": "5e08210e50c8c9fb75d8f47d0cdf7b99b2c3ba9fece7e27ad34868f409a3b16a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T14:43:29.904Z"
+      "persisted_at": "2026-12-26T13:11:50.939Z"
     },
     "rule-12086": {
       "learning_id": "rule-12086",
@@ -432724,9 +432734,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for maotoumao-musicfree-learnings",
       "repository": "maotoumao-musicfree-learnings",
       "source_version": "HEAD",
-      "content_hash": "20bea68cd9533cd4597704244ba36e11170a51b2896f95f92a84a3b364063d66",
+      "content_hash": "52f681b0517188b5403566e80b9608d53d24ec1f38116226bab624c422e5265e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T14:43:38.593Z"
+      "persisted_at": "2026-12-26T13:12:00.744Z"
     },
     "rule-12087": {
       "learning_id": "rule-12087",
@@ -473581,10 +473591,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-maotoumao-musicfree-architecture-intelligence-maotoumao-musicfree-core-invariant.md",
       "title": "Architecture Intelligence: maotoumao/MusicFree Core Invariants",
       "repository": "maotoumao/MusicFree",
-      "source_version": "831d6eda",
-      "content_hash": "4fb639bcdedeebe8fff17eaa4c7293ae3a7f50983a000188df757a8dac064fb3",
+      "source_version": "9d06b914",
+      "content_hash": "814512ca145f4404524755798da75d9752fbe1bb362f787716e8748798d21832",
       "domain_letter": "G",
-      "persisted_at": "2026-12-13T10:05:23.608Z"
+      "persisted_at": "2026-12-26T13:11:50.475Z"
     },
     "rule-13154": {
       "learning_id": "rule-13154",
@@ -473644,9 +473654,9 @@
       "title": "Architecture Intelligence: maotoumao-musicfree-learnings Core Invariants",
       "repository": "maotoumao-musicfree-learnings",
       "source_version": "HEAD",
-      "content_hash": "89f9570d7920e8ef4ba487ebdd40219da14ad14fe2cc77d3b21677a344dc5fe0",
+      "content_hash": "9ae7b2b1ee362de4e24e7f2c619d317837d35f1a3d848830b5b28962b8d2ae82",
       "domain_letter": "G",
-      "persisted_at": "2026-12-13T10:05:38.709Z"
+      "persisted_at": "2026-12-26T13:12:00.268Z"
     },
     "learn-huggingface-syzygyresearch-majorana-1": {
       "learning_id": "learn-huggingface-syzygyresearch-majorana-1",
@@ -582123,6 +582133,70 @@
       "content_hash": "5d9606433f6a48f4a4a735634cc58835505ddc96416ef6d2a49edbe1627a022b",
       "domain_letter": "I",
       "persisted_at": "2026-12-26T12:54:24.362Z"
+    },
+    "rule-16056": {
+      "learning_id": "rule-16056",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16056,
+      "title": "修复部分手机输入框文字显示不全",
+      "source_url": "https://github.com/maotoumao/MusicFree",
+      "source_version": "9d06b914",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-26T13:11:48.830Z"
+    },
+    "rule-16057": {
+      "learning_id": "rule-16057",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16057,
+      "title": "avoid overflowing the total count in CalcEntropy",
+      "source_url": "https://github.com/zeromicro/go-zero",
+      "source_version": "d5073762",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-26T13:11:52.481Z"
+    },
+    "candidate_directive-avoid-overflowing-the-total-count-in-calcentropy": {
+      "item_id": "candidate_directive-avoid-overflowing-the-total-count-in-calcentropy",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-UZ28-avoid-overflowing-the-total-count-in-calcentropy.md",
+      "title": "avoid overflowing the total count in CalcEntropy",
+      "repository": "zeromicro/go-zero",
+      "source_version": "d5073762",
+      "content_hash": "f5093b35cc18c9aefe2c267ba05a4a10719f763ab8ef651441b065cfce853916",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-26T13:11:53.601Z"
+    },
+    "candidate_directive-input": {
+      "item_id": "candidate_directive-input",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-V3TN-input.md",
+      "title": "input): 修复部分手机输入框文字显示不全",
+      "repository": "maotoumao-musicfree-learnings",
+      "source_version": "HEAD",
+      "content_hash": "315887bb448895298c93813b5c87585729b6296d1acb0250c5cb03cfa53c92a9",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-26T13:11:59.772Z"
+    },
+    "candidate_directive-mathx-avoid-overflowing-the-total-count-in-calcentropy": {
+      "item_id": "candidate_directive-mathx-avoid-overflowing-the-total-count-in-calcentropy",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-V68R-mathx-avoid-overflowing-the-total-count-in-calcentropy.md",
+      "title": "mathx): avoid overflowing the total count in CalcEntropy",
+      "repository": "zeromicro-go-zero-learnings",
+      "source_version": "HEAD",
+      "content_hash": "242b63835208b304be44f31b84561f0c50469ad3610bed42b965e0c95d13cfbc",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-26T13:12:02.908Z"
     }
   },
   "ai-builder-brain": {
