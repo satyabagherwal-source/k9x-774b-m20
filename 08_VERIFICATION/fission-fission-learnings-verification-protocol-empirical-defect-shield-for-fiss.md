@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-23T22:06:18.174Z",
+  "timestamp": "2026-12-26T16:46:09.724Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-fission-fission-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [fission-fission-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-23T22:06:18.174Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-26T16:46:09.724Z`  
 > **Learning ID**: `LEARN-EVO-fission-fission-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/fission-fission-learnings.md`  
 > **Source**: github ([https://github.com/fission/fission](https://github.com/fission/fission))  
-> **Source Version**: `419b1858`  
+> **Source Version**: `0e712d5c`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-23T22:05:27.018Z  
+> **Timestamp**: 2026-12-26T16:45:50.775Z  
 > **Learning ID**: `learn-github-fission-fission`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/fission-fission-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/fission/fission](https://github.com/fission/fission))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-23T22:05:27.011Z  
+> **Harvest Timestamp**: 2026-12-26T16:45:50.770Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Fast and Simple Serverless Functions for Kubernetes
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 8957 stars
+- **Stars / Engagement**: 8959 stars
 
 ---
 
@@ -90,6 +90,9 @@ const (
 	// Package conditions
 	PackageConditionBuildSucceeded = "BuildSucceeded"
 	PackageConditionReady          = "Ready"
+	// PackageConditionReferencesUpdating is present while the builder manager
+	// propagates a deployment to Functions. It survives interrupted rollouts.
+	PackageConditionReferencesUpdating = "ReferencesUpdating"
 	// PackageConditionOCIPublished reports the RFC-0012 producer outcome:
 	// True = the build was published as a digest-pinned OCI image; False
 	// with reason OCIPublishDegraded = the push failed and the build fell
@@ -243,12 +246,7 @@ const (
 	MessageQueueTriggerReasonSubscribed      = "Subscribed"
 	MessageQueueTriggerReasonSubscribeFailed = "SubscribeFailed"
 	// MessageQueueTriggerReasonNotOwned: the head that held this trigger's
-	// subscription tore it down because a spec change moved the trigger to a
-	// different MQ type/kind — whether another head picks it up depends on that
-	// head being deployed.
-	MessageQueueTriggerReasonNotOwned = "NotOwned"
-
-	
+	// subscription 
 ```
 
 ### Core Architecture Module: `pkg/apis/core/v1/const.go`
@@ -264,7 +262,7 @@ import (
 )
 
 var (
-	MinimumKubernetesVersion = [3]int{1, 32, 0}
+	MinimumKubernetesVersion = [3]int{1, 34, 0}
 )
 
 const (
@@ -937,11 +935,11 @@ func InternalAuthSecretName() string {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #3660** (2026-12-26): **Function finalizer never clears when FissionTenant is deleted before its Functions finish tearing down**
+  *Symptoms*: ## Summary Deleting a `FissionTenant` while its namespace still has `Function` CRs with a pending `fission.io/function-cleanup` finalizer can permanently wedge that namespace in `Terminating`. The finalizer is never removed because the reconciler responsible for removing it stops receiving events for that namespace the moment the tenant is deleted.  ## Root cause `MembershipPredicate` (pkg/controller/membership.go:40) admits an object only when its namespace is in `utils.NamespaceResolver`'s live tenant set. The executor's shared function reconciler ANDs this predicate onto its watch when the CRD cache is cluster-wide (pkg/executor/funcreconciler/reconciler.go:324-327):      funcPredicate := predicate.Or(predicate.GenerationChangedPredicate{}, deletionTimestampPredicate)     if utils.CrdWatchClusterWide() {         funcPredicate = predicate.And(funcPredicate, controller.MembershipPredicate(utils.DefaultNSResolver()))     }  Deleting the `FissionTenant` CR removes the namespace from the resolver's live set essentially immediately. If a `Function` in that namespace is deleted around the same time (or was already mid-deletion, still holding its finalizer), the delete event that should let the reconciler run `RemoveFinalizer` and let deletion proceed is dropped by `MembershipPredicate` before it ever reaches the reconciler. The Function CR — and therefore the namespace — never finishes deleting.  ## Repro 1. Enable dynamic tenancy (`tenancy.mode=dynamic`). 2. Create a `FissionTen
+
 - **Issue #3610** (2026-08-21): **Flaky: TestAsyncInvocationOnSuccessFunctionDestination times out waiting on the shared async queue under CI contention**
   *Symptoms*: ## Summary  `TestAsyncInvocationOnSuccessFunctionDestination` (suites/serial, RFC-0024) intermittently fails in CI with `Condition never satisfied` after ~120-190s, then passes on rerun.  Observed three times in the last two days on unrelated heads: - PR #3599 head `47980c7e` precursor run, leg v1.36.1 - PR #3599 head `133aaacb` run 30070118449, leg v1.32.11 (122s) - PR #3608 run 30095299405, leg v1.34.8 (190s) — a PR that touches no async code at all  ## Likely mechanism  The test waits for an onSuccess destination fire through the single global async-invocation queue (RFC-0024 design). Under runner contention the delivery/redelivery backoff chain can exceed the test's wait window; the sibling `TestAsyncInvocationDepthCapBounds` showed the same shape once. Related: the settle-budget fix (#3604) removed one source of stuck leases, but the window-vs-backoff race remains.  ## Suggested direction  Either widen the destination-fire wait to comfortably cover the worst-case backoff chain (the async-pin tests in the RFC-0025 suite were recently moved to a 5m window for the same reason), or make the test's function respond immediately so only queue latency (not function latency) is in the budget.
-
-- **Issue #3588** (2026-07-19): **fission function test is broken after router public/internal listener split**
-  *Symptoms*: **Fission/Kubernetes version**  <pre> client:   fission/core:     BuildDate: "2026-06-22T12:02:31Z"     GitCommit: 1e1401cd     Version: v1.27.0 server:   fission/core:     BuildDate: "2026-06-22T12:02:31Z"     GitCommit: 1e1401cd     Version: **v1.27.0** </pre>  **Kubernetes platform (e.g. Google Kubernetes Engine)**  OpenShift/Kubernetes.  Fission is installed in the `fission` namespace. Functions are deployed in the `fission-functions` namespace.  **Describe the bug**  `fission function test` consistently returns `404 page not found` on Fission v1.27.0, including for a minimal valid Python function.  The function itself works correctly when invoked through an HTTPTrigger on the public router. The failure is isolated to the direct invocation path used by `fission function test`.  Verbose output shows that the CLI port-forwards to the public router listener on port `8888`, then calls:  <pre> /fission-function/&lt;namespace&gt;/&lt;function&gt; </pre>  That direct invocation endpoint is no longer served by the public listener. The router therefore returns `404` before the request reaches the executor.  The installed router services appear to be configured as expected:  <pre> $ oc -n fission get svc router router-internal \ -o custom-columns='NAME:.metadata.name,PORT:.spec.ports[*].port,TARGET:.spec.ports[*].targetPort' NAME PORT TARGET router 80 8888 router-internal 8889 8889 </pre>  **To Reproduce**  Create a minimal Python function:  <pre> $ cat &gt; hello_min.py &lt;&lt;'P
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -958,534 +956,194 @@ func InternalAuthSecretName() string {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `56ac4104` (2026-12-22)
-**Commit Message**: Builder: validate commands, cancel interrupted builds and retain diagnostics (#3783)
-
-* builder: return failed build logs without replaying HTTP 500 responses
+### Incident Patch 1: `4d48c675` (2026-12-26)
+**Commit Message**: storagesvc: bound client memory for large signed archive uploads (#3826)
 
 Signed-off-by: Sanket Sudake <[REDACTED_EMAIL]>
 
-* builder: drain both streams, stop canceled builds and bound stored logs
-
-Stream output to pod logs through a single writer. Retain the latest 128 KiB for the HTTP reply and Package status, including responses from older builders.
-
-Signed-off-by: Sanket Sudake <[REDACTED_EMAIL]>
-
-* builder: restrict command selection and scope cleanup to one build
-
-Keep the standard commands and both build.sh forms. Require explicit approval for other wrappers. Filter signing variables and stage each source under a bounded, unique name.
-
-Signed-off-by: Sanket Sudake <[REDACTED_EMAIL]>
-
-* cli: verify local builder wrapper approval against the image ID
-
-Signed-off-by: Sanket Sudake <[REDACTED_EMAIL]>
-
----------
-
-Signed-off-by: Sanket Sudake <[REDACTED_EMAIL]>
-
-**File**: `docs/builder-commands.md` (added, +38/-0)
+**File**: `docs/internal-auth/00-design.md` (modified, +4/-0)
 ```diff
-@@ -0,0 +1,38 @@
-+# Builder command policy
+@@ -301,6 +301,10 @@ Bodies *under* the cap are still drained in full before the signature check —
+ Operators that legitimately need to upload archives larger than 256 MiB should bump the cap rather than disable enforcement; the cap is the largest archive size we expect to see in practice.
+ For the one bulk-data endpoint, `storagesvc /v1/archive`, the cap is operator-tunable: set the Helm value `storagesvc.maxArchiveSizeMib` (env var `STORAGE_MAX_ARCHIVE_SIZE_MIB`).
+ Whether the drained body is *held in memory* is a separate knob: with `VerifierOpts.SpoolThresholdBytes` set (storagesvc sets 4 MiB), over-threshold bodies are hashed while streaming to a temp file and re-read from it, so verifier memory is bounded by the threshold — raising the archive cap no longer requires raising the storagesvc memory request/limit to match.
++The CLI and fetcher also need writable temporary storage for uploads larger than 4 MiB.
++Each client saves one private multipart copy until the request completes so that signing and sending read identical bytes, even for a non-seekable source.
++Allow space for one archive plus multipart headers per concurrent upload on the client.
 +
-+The builder manager checks the effective command before it fetches source.
-+A nonempty Package `spec.buildcmd` takes precedence over Environment `spec.builder.command`.
-+The builder checks each HTTP request independently.
-+Use the exact spelling in the first column.
-+
-+| Command | Execution in an updated builder |
-+| --- | --- |
-+| Empty or `/build` | `/build` |
-+| `build` or `/usr/local/bin/build` | `/usr/local/bin/build` |
-+| `./build.sh` | The executable script in the source directory |
-+| `sh build.sh` | `/bin/sh ./build.sh` in the source directory |
-+| Approved absolute path | The configured wrapper without arguments |
-+
-+## Upgrade
-+
-+Check existing Package and Environment commands before you update the manager.
-+Move custom build steps and arguments into an executable wrapper in the builder image.
-+Use a clean absolute path without whitespace or shell operators, for example `/opt/acme/build`.
-+Set `FISSION_BUILDER_COMMAND` in the builder image and `spec.builder.command` in the Environment to that path.
-+Omit the Package override or set it to the same path.
-+For local builds, use the same image and pass the exact path to `--buildcmd`.
-+The CLI checks the wrapper against the image configuration and starts the image by ID.
-+Setting the variable on the host does not approve a wrapper.
-+
-+Update the builder binary in each environment image.
-+The new manager restricts requests it sends to older images.
-+Older images still apply their original command rules to direct requests and use their original executable search path.
-+
-+## Trust boundary
-+
-+Restrict write access to Environments and builder images.
-+Only use shared builders for trusted source.
-+Scripts and package managers can run source code with the permissions of the builder.
-+The builder removes Fission signing keys from the child environment.
-+This does not isolate the child from other files, processes or network services.
-+Use prebuilt deployment packages for untrusted source.
+ Spool files go to the container's temp dir, and storagesvc's multipart parsing writes its own temp copy of the same body, so a max-size upload transiently occupies up to ~2× the cap on the node's ephemeral storage; size the pod's ephemeral-storage request for `2 × cap × expected concurrent uploads`.
+ A spool failure (full or read-only temp dir) is answered `500`, never `401`, so a disk fault is distinguishable from an auth failure in both status codes and logs.
+ The classification happens during the pre-verification drain, so during a disk fault the 500s (and their error-level log lines) are produced for any allowlisted peer's over-threshold request, signed or not — expect the 5xx rate and error-log volume to track total traffic on that listener, which is the loud signal a broken disk should produce.
 ```
 
-**File**: `docs/rfc/specs/buildlog-head.cfg` (added, +7/-0)
+**File**: `pkg/storagesvc/client/client.go` (modified, +37/-3)
 ```diff
-@@ -0,0 +1,7 @@
-+INIT Init
-+NEXT Next
-+CONSTANTS
-+    LimitSender = TRUE
-+    LimitStatus = TRUE
-+    KeepTail = FALSE
-+INVARIANT SmallReply FitsStatus Diagnostic ShortIntact
-```
-
-**File**: `docs/rfc/specs/buildlog-legacy.cfg` (added, +7/-0)
-```diff
-@@ -0,0 +1,7 @@
-+INIT Init
-+NEXT Next
-+CONSTANTS
-+    LimitSender = TRUE
-+    LimitStatus = FALSE
-+    KeepTail = TRUE
-+INVARIANT SmallReply FitsStatus Diagnostic ShortIntact
-```
-
-**File**: `docs/rfc/specs/buildlog-sender.cfg` (added, +7/-0)
-```diff
-@@ -0,0 +1,7 @@
-+INIT Init
-+NEXT Next
-+CONSTANTS
-+    LimitSender = FALSE
-+    LimitStatus = TRUE
-+    KeepTail = TRUE
-+INVARIANT SmallReply FitsStatus Diagnostic ShortIntact
-```
-
-**File**: `docs/rfc/specs/buildlog.cfg` (added, +7/-0)
-```diff
-@@ -0,0 +1,7 @@
-+INIT Init
-+NEXT Next
-+CONSTANTS
-+    LimitSender = TRUE
-+    LimitStatus = TRUE
-+    KeepTail = TRUE
-+INVARIANT SmallReply FitsStatus Diagnostic ShortIntact
-```
-
-**File**: `docs/rfc/specs/buildlog.checks` (added, +3/-0)
-```diff
-@@ -0,0 +1,3 @@
-+buildlog-sender:SmallReply
-+buildlog-legacy:FitsStatus
-+buildlog-head:Diagnostic
-```
-
-**File**: `docs/rfc/specs/buildlog.md` (added, +16/-0)
-```diff
-@@ -0,0 +1,16 @@
-+# Build log retention
-+
-+`buildlog` models a builder reply and a Package status update with a budget of three symbols.
-+A legacy builder sends all output.
-+The manager can append one symbol before it saves the status.
-+The model checks both size limits and preservation of short logs and the last builder diagnostic.
-+The diagnostic guarantee assumes that the extra message fits alongside the diagnostic and truncation notice.
-+The model excludes JSON encoding and the size of other Package fields.
-+
-+The implementation retains up to 128 KiB including a notice when earlier output is omitted.
-+`TestBuildLogTail` checks UTF-8 boundaries and the full pod stream.
-+`TestPackageStatusBoundsLegacyBuildLog` exercises the status write with an oversized reply.
-+
-+- `buildlog-sender.cfg` sends an oversized response and violates `SmallReply`.
-+- `buildlog-legacy.cfg` stores an oversized legacy reply and violates `FitsStatus`.
-+- `buildlog-head.cfg` loses the final diagnostic and violates `Diagnostic`.
-```
-
-**File**: `docs/rfc/specs/buildlog.tla` (added, +37/-0)
-```diff
-@@ -0,0 +1,37 @@
-+-------------------------- MODULE buildlog --------------------------
-+(* Each element represents a byte. ! is a final diagnostic, # the
-+   truncation notice. A legacy builder can return an unlimited log.
-+   The manager can append another message after receiving the reply. *)
-+EXTENDS Naturals, Sequences
-+CONSTANTS LimitSender, LimitStatus, KeepTail
-+VARIABLES phase, legacy, stream, reply, stored
-+vars == <<phase, legacy, stream, reply, stored>>
-+Budget == 3
-+Limit(s) ==
-+    IF Len(s) <= Budget THEN s
-+    ELSE IF KeepTail THEN <<"#">> \o SubSeq(s, Len(s) - Budget + 2, Len(s))
-+         ELSE SubSeq(s, 1, Budget - 1) \o <<"#">>
-+Init ==
-+    /\ legacy \in BOOLEAN /\ phase = "write"
-+    /\ stream = <<>> /\ reply = <<>> /\ stored = <<>>
-+Write ==
-+    /\ phase = "write" /\ Len(stream) < 5
-+    /\ stream' = Append(stream, "x")
-+    /\ UNCHANGED <<phase, legacy, reply, stored>>
-+Send ==
-+    /\ phase = "write" /\ phase' = "receive"
-+    /\ stream' = Append(stream, "!")
-+    /\ reply' = IF legacy \/ ~LimitSender THEN stream' ELSE Limit(stream')
-+    /\ UNCHANGED <<legacy, stored>>
-+Commit ==
-+    /\ phase = "receive" /\ phase' = "done"
-+    /\ \E extra \in {<<>>, <<"m">>} :
-+          /\ stored' = IF LimitStatus THEN Limit(reply \o extra) ELSE reply \o extra
-+          /\ stream' = stream \o extra
-+    /\ UNCHANGED <<legacy, reply>>
-+Next == Write \/ Send \/ Commit
-+SmallReply == legacy \/ Len(reply) <= Budget
-+FitsStatus == Len(stored) <= Budget
-+Diagnostic == phase = "done" => \E i \in 1..Len(stored) : stored[i] = "!"
-+ShortIntact == (phase = "done" /\ Len(stream) <= Budget) => stored = stream
-+=====================================================================
-```
-
----
-
-### Incident Patch 2: `4cb1a557` (2026-12-22)
-**Commit Message**: Router: isolate live and pinned address lookups and trace rollback probes (#3776)
-
-* router: use the same Function identity for address lookup and publication
-
-Signed-off-by: Sanket Sudake <[REDACTED_EMAIL]>
-
-* integration: bound each rollback probe and report HTTP progress
-
-Signed-off-by: Sanket Sudake <[REDACTED_EMAIL]>
-
-* specs: check address cache ownership across version and UID changes
-
-Signed-off-by: Sanket Sudake <[REDACTED_EMAIL]>
-
-* poolmgr: retire stale warm pods across executor rollouts
-
-An earlier ReplicaSet can already be at zero when the runtime changes. Include its survivors only when the retiring runtime differs from the live Environment and Deployment. Keep teardown scoped to the original ReplicaSet.
-
-Signed-off-by: Sanket Sudake <[REDACTED_EMAIL]>
-
-* router: preserve streaming deadlines during cold starts
-
-Keep the stream watchdog and caller in control of address resolution. A classic function deadline can otherwise abort every specialization. Cover cancellation, policy changes and retries with fake time and a bounded TLA+ model.
-
-Signed-off-by: Sanket Sudake <[REDACTED_EMAIL]>
-
-* router: identify resync corrections and isolate global drift checks
-
-Run the two te
-
-**File**: `.github/workflows/tlc.yaml` (modified, +4/-0)
-```diff
-@@ -9,6 +9,8 @@ on:
-       - 'pkg/executor/funcreconciler/**'
-       - 'pkg/executor/executortype/poolmgr/**'
-       - 'pkg/versioning/aliascontroller*.go'
-+      - 'pkg/router/functionServiceMap.go'
-+      - 'pkg/router/resolver_executor.go'
-       - 'pkg/router/async.go'
-       - 'pkg/router/asyncinvoke/deliverer*.go'
-       - 'pkg/statestore/**'
-@@ -23,6 +25,8 @@ on:
-       - 'pkg/executor/funcreconciler/**'
-       - 'pkg/executor/executortype/poolmgr/**'
-       - 'pkg/versioning/aliascontroller*.go'
-+      - 'pkg/router/functionServiceMap.go'
-+      - 'pkg/router/resolver_executor.go'
-       - 'pkg/router/async.go'
-       - 'pkg/router/asyncinvoke/deliverer*.go'
-       - 'pkg/statestore/**'
-```
-
-**File**: `docs/rfc/specs/README.md` (modified, +31/-0)
-```diff
-@@ -22,6 +22,8 @@ The specs are the design source of truth for these protocols: change the protoco
- | `poolselector.tla` | Immutable selectors for plain and per-image pools | Pool manager |
- | `asyncpin.tla` | Async delivery during a version route miss | Router |
- | `imageadoption.tla` | Idle image Deployments after executor restart | RFC-0012 pool manager |
-+| `addressowner.tla` | Router address publication and concurrent resolution across Function changes | RFC-0002, RFC-0025 |
-+| `streamstart.tla` | Cold start deadlines for streaming requests | Router |
+@@ -13,6 +13,7 @@ import (
+ 	"errors"
+ 	"fmt"
+ 	"io"
++	"math"
+ 	"mime/multipart"
+ 	"net/http"
+ 	"net/url"
+@@ -260,14 +261,34 @@ func UploadWithChecksum(ctx context.Context, c ClientInterface, name string, r i
+ 	return id, fv1.Checksum{Type: fv1.ChecksumTypeSHA256, Sum: hex.EncodeToString(h.Sum(nil))}, nil
+ }
  
- ## RFC-0024 async dispatcher
++// Keep small multipart uploads in memory. Larger uploads need one private
++// snapshot so signing and retries can replay non-seekable checksum readers.
++const uploadMemoryLimit = 4 << 20
++
+ // UploadReader sends the contents of r (of length fileSize, named fileName in
+ // the multipart form) to the storage service and returns the file ID. It is the
+ // reader-based form of Upload: a caller that has already opened the file — for
+ // example through an os.Root on the server-side fetch path — passes the open
+ // file directly so no second, path-based open is needed.
+ func (c *client) UploadReader(ctx context.Context, fileName string, r io.Reader, fileSize int64, metadata *map[string]string) (string, error) {
+-	buf := &bytes.Buffer{}
+-	bodyWriter := multipart.NewWriter(buf)
++	if fileSize < 0 || fileSize == math.MaxInt64 {
++		return "", fmt.Errorf("invalid archive size %d", fileSize)
++	}
++	var buf bytes.Buffer
++	var dst io.Writer = &buf
++	var spool *os.File
++	if fileSize > uploadMemoryLimit {
++		f, err := os.CreateTemp("", "fission-upload-*")
++		if err != nil {
++			return "", fmt.Errorf("create upload spool: %w", err)
++		}
++		defer os.Remove(f.Name())
++		defer f.Close()
++		spool, dst = f, f
++	}
++	// Stop at the first extra byte if the source grows during the upload.
++	r = io.LimitReader(r, fileSize+1)
++	bodyWriter := multipart.NewWriter(dst)
+ 	fileWriter, err := bodyWriter.CreateFormFile("uploadfile", fileName)
+ 	if err != nil {
+ 		return "", err
+@@ -287,10 +308,23 @@ func (c *client) UploadReader(ctx context.Context, fileName string, r io.Reader,
+ 		return "", err
+ 	}
  
-@@ -243,3 +245,32 @@ See `TestImageDeploymentAdoption`, `TestImagePoolDeleteRetry` and `TestPoolDeplo
- - `imageadoption-attached.cfg` ignores the first request and violates `KeepAttached`.
- - `imageadoption-blind.cfg` deletes after replacement or ownership change and violates `KeepForeign`.
- - `imageadoption-drop.cfg` abandons cleanup after one failure and violates `ReclaimIdle`.
+-	req, err := http.NewRequest(http.MethodPost, c.url+"/archive", buf)
++	req, err := http.NewRequestWithContext(ctx, http.MethodPost, c.url+"/archive", &buf)
+ 	if err != nil {
+ 		return "", err
+ 	}
++	if spool != nil {
++		length, err := spool.Seek(0, io.SeekCurrent)
++		if err != nil {
++			return "", err
++		}
++		// Section readers have independent offsets even if the transport is
++		// still closing the preceding request while a redirect is prepared.
++		req.GetBody = func() (io.ReadCloser, error) {
++			return io.NopCloser(io.NewSectionReader(spool, 0, length)), nil
++		}
++		req.ContentLength = length
++		req.Body, _ = req.GetBody()
++	}
+ 	req.Header["X-File-Size"] = []string{fmt.Sprintf("%v", fileSize)}
+ 	req.Header["Content-Type"] = []string{contentType}
+ 
+```
+
+**File**: `pkg/storagesvc/client/upload_test.go` (added, +82/-0)
+```diff
+@@ -0,0 +1,82 @@
++// SPDX-FileCopyrightText: The Fission Authors
++//
++// SPDX-License-Identifier: Apache-2.0
 +
-+## Router address ownership
++package client
 +
-+`addressowner` models one namespace and name with two UIDs, two generations and a pinned version.
-+A handler can hold generation one while a fresh read selects generation two.
-+A pinned caller can arrive while the live lookup is in progress.
-+A delayed invalidation can follow a replacement.
-+The address must be stored under the identity actually sent to the executor.
-+A replacement cannot reuse the previous address or lose its entry to the previous owner.
-+A pinned follower must find its own result after successful publication.
-+The model assumes successful RPCs and excludes cache expiry, pool admission and network errors.
-+`TestAddressOwnerReplacement`, `TestAddressOwnerPinnedFlight` and `TestAddressOwnerRefresh` cover these cases in Go.
++import (
++	"crypto/rand"
++	"crypto/sha256"
++	"fmt"
++	"io"
++	"net/http"
++	"net/http/httptest"
++	"os"
++	"strconv"
++	"strings"
++	"testing"
 +
-+- `addressowner-reuse.cfg` omits UID and violates `NoReuse`.
-+- `addressowner-evict.cfg` lets a late invalidation erase the replacement and violates `PreserveNew`.
-+- `addressowner-join.cfg` combines live and pinned lookups and violates `PinnedResult`.
-+- `addressowner-stale.cfg` refreshes after selecting the cache key and violates `PublishedUnderTarget`.
++	"github.com/stretchr/testify/assert"
++	"github.com/stretchr/testify/require"
 +
-+## Streaming cold starts
++	hmacauth "github.com/fission/fission/pkg/auth/hmac"
++)
 +
-+`streamstart` models a three-tick cold start and a two-tick classic function timeout.
-+Canceling specialization discards its progress, so a second attempt with the same deadline also fails.
-+A streaming request can wait for the pod while the stream watchdog and caller still bound the wait.
-+Idle expiry, maximum duration and disconnect each occur at tick one in separate scenarios.
-+The model stops at address resolution and assumes the executor can finish within its own specialization limit.
-+
-+- `streamstart-splittimeout.cfg` applies the classic timeout to both streaming attempts and violates `StreamProgress`.
-+- `streamstart-honorparent.cfg` ignores stream cancellation and violates `ParentBound`.
-+- `streamstart-boundclassic.cfg` drops the classic deadline and violates `ClassicBound`.
-```
-
-**File**: `docs/rfc/specs/addressowner-evict.cfg` (added, +7/-0)
-```diff
-@@ -0,0 +1,7 @@
-+INIT Init
-+NEXT Next
-+CONSTANTS
-+    CacheUID = FALSE
-+    FlightVersion = TRUE
-+    RefreshFirst = TRUE
-+INVARIANT PreserveNew
-```
-
-**File**: `docs/rfc/specs/addressowner-join.cfg` (added, +7/-0)
-```diff
-@@ -0,0 +1,7 @@
-+INIT Init
-+NEXT Next
-+CONSTANTS
-+    CacheUID = TRUE
-+    FlightVersion = FALSE
-+    RefreshFirst = TRUE
-+INVARIANT PinnedResult
-```
-
-**File**: `docs/rfc/specs/addressowner-reuse.cfg` (added, +7/-0)
-```diff
-@@ -0,0 +1,7 @@
-+INIT Init
-+NEXT Next
-+CONSTANTS
-+    CacheUID = FALSE
-+    FlightVersion = TRUE
-+    RefreshFirst = TRUE
-+INVARIANT NoReuse
-```
-
-**File**: `docs/rfc/specs/addressowner-stale.cfg` (added, +7/-0)
-```diff
-@@ -0,0 +1,7 @@
-+INIT Init
-+NEXT Next
-+CONSTANTS
-+    CacheUID = TRUE
-+    FlightVersion = TRUE
-+    RefreshFirst = FALSE
-+INVARIANT PublishedUnderTarget
-```
-
-**File**: `docs/rfc/specs/addressowner.cfg` (added, +7/-0)
-```diff
-@@ -0,0 +1,7 @@
-+INIT Init
-+NEXT Next
-+CONSTANTS
-+    CacheUID = TRUE
-+    FlightVersion = TRUE
-+    RefreshFirst = TRUE
-+INVARIANT NoReuse PinnedResult PreserveNew PublishedUnderTarget
-```
-
-**File**: `docs/rfc/specs/addressowner.tla` (added, +50/-0)
-```diff
-@@ -0,0 +1,50 @@
-+------------------------- MODULE addressowner -------------------------
-+(* One namespace/name. B replaces A at generation 1. A pinned projection
-+   of A can have the same UID and generation as its live counterpart.
-+   Each request resolves successfully unless it follows another request.
-+   Keep addresses distinct to observe incorrect reuse even if DNS collides. *)
-+CONSTANTS CacheUID, FlightVersion, RefreshFirst
-+VARIABLES phase, cache, flight, waiting, answer
-+vars == <<phase, cache, flight, waiting, answer>>
-+Live == <<"A", 1, "live">>
-+Pin == <<"A", 1, "pinned">>
-+New == <<"B", 1, "live">>
-+Update == <<"A", 2, "live">>
-+Targets == {Live, Pin, New, Update}
-+Key(t) == <<IF CacheUID THEN t[1] ELSE "same", t[2], t[3]>>
-+Lock(t) == <<t[1], t[2], IF FlightVersion THEN t[3] ELSE "same">>
-+(* The handler captured generation 1 before the manager observed generation 2. *)
-+Snapshot(t) == IF t = Update THEN Live ELSE t
-+Selected(t) == IF RefreshFirst THEN t ELSE Snapshot(t)
-+Empty == [k \in {Key(t) : t \in Targets} |-> <<"none", 0, "none">>]
-+Init ==
-+    /\ phase = "start" /\ cache = Empty /\ flight = Live
-+    /\ waiting = FALSE /\ answer = <<"none", 0, "none">>
-+Start ==
-+    /\ phase = "start" /\ phase' = "running"
-+    /\ flight' \in Targets
-+    /\ UNCHANGED <<cache, waiting, answer>>
-+Join ==
-+    /\ phase = "running" /\ phase' = "joined"
-+    /\ waiting' = (Lock(Selected(flight)) = Lock(Pin))
-+    /\ UNCHANGED <<cache, flight, answer>>
-+Publish ==
-+    /\ phase \in {"running","joined"} /\ phase' = "published"
-+    /\ LET key == Key(Selected(flight))
-+       IN cache' = [cache EXCEPT ![key] = flight]
-+    /\ UNCHANGED <<flight, waiting, answer>>
-+Read ==
-+    /\ phase = "published" /\ phase' = "read"
-+    /\ answer' = IF waiting THEN cache[Key(Pin)] ELSE cache[Key(New)]
-+    /\ UNCHANGED <<cache, flight, waiting>>
-+Invalidate ==
-+    /\ phase = "published" /\ phase' = "removed"
-+    /\ cache' = [cache EXCEPT ![Key(Live)] = <<"none", 0, "none">>]
-+    /\ UNCHANGED <<flight, waiting, answer>>
-+Next == Start \/ Join \/ Publish \/ Read \/ Invalidate
-+        \/ (phase \in {"read","removed"} /\ UNCHANGED vars)
-+NoReuse == phase = "read" /\ ~waiting => answer \in {<<"none", 0, "none">>,New}
-+PinnedResult == phase = "read" /\ waiting => answer = Pin
-+PreserveNew == phase = "removed" /\ flight = New => cache[Key(New)] = New
-+PublishedUnderTarget == phase = "published" => cache[Key(flight)] = flight
-+=======================================================================
-```
-
----
-
-### Incident Patch 3: `2e0e293c` (2026-12-23)
-**Commit Message**: cli: isolate local rebuilds and select plugins in executable search order (#3798)
-
-Signed-off-by: Sanket Sudake <[REDACTED_EMAIL]>
-
-**File**: `docs/rfc/specs/localreload-bindings.cfg` (added, +9/-0)
-```diff
-@@ -0,0 +1,9 @@
-+INIT Init
-+NEXT Next
-+CONSTANT Fault = "bindings"
-+INVARIANT Isolated
-+INVARIANT NoOrphans
-+INVARIANT Recoverable
-+INVARIANT ExitOwnership
-+INVARIANT BindingLifetime
-+INVARIANT NoAbandonedCreate
-```
-
-**File**: `docs/rfc/specs/localreload-cancel.cfg` (added, +9/-0)
-```diff
-@@ -0,0 +1,9 @@
-+INIT Init
-+NEXT Next
-+CONSTANT Fault = "cancel"
-+INVARIANT Isolated
-+INVARIANT NoOrphans
-+INVARIANT Recoverable
-+INVARIANT ExitOwnership
-+INVARIANT BindingLifetime
-+INVARIANT NoAbandonedCreate
-```
-
-**File**: `docs/rfc/specs/localreload-early.cfg` (added, +9/-0)
-```diff
-@@ -0,0 +1,9 @@
-+INIT Init
-+NEXT Next
-+CONSTANT Fault = "early"
-+INVARIANT Isolated
-+INVARIANT NoOrphans
-+INVARIANT Recoverable
-+INVARIANT ExitOwnership
-+INVARIANT BindingLifetime
-+INVARIANT NoAbandonedCreate
-```
-
-**File**: `docs/rfc/specs/localreload-keep.cfg` (added, +9/-0)
-```diff
-@@ -0,0 +1,9 @@
-+INIT Init
-+NEXT Next
-+CONSTANT Fault = "keep"
-+INVARIANT Isolated
-+INVARIANT NoOrphans
-+INVARIANT Recoverable
-+INVARIANT ExitOwnership
-+INVARIANT BindingLifetime
-+INVARIANT NoAbandonedCreate
-```
-
-**File**: `docs/rfc/specs/localreload-lostCleanup.cfg` (added, +9/-0)
-```diff
-@@ -0,0 +1,9 @@
-+INIT Init
-+NEXT Next
-+CONSTANT Fault = "lostCleanup"
-+INVARIANT Isolated
-+INVARIANT NoOrphans
-+INVARIANT Recoverable
-+INVARIANT ExitOwnership
-+INVARIANT BindingLifetime
-+INVARIANT NoAbandonedCreate
-```
-
-**File**: `docs/rfc/specs/localreload-reuse.cfg` (added, +9/-0)
-```diff
-@@ -0,0 +1,9 @@
-+INIT Init
-+NEXT Next
-+CONSTANT Fault = "reuse"
-+INVARIANT Isolated
-+INVARIANT NoOrphans
-+INVARIANT Recoverable
-+INVARIANT ExitOwnership
-+INVARIANT BindingLifetime
-+INVARIANT NoAbandonedCreate
-```
-
-**File**: `docs/rfc/specs/localreload.cfg` (added, +9/-0)
-```diff
-@@ -0,0 +1,9 @@
-+INIT Init
-+NEXT Next
-+CONSTANT Fault = "none"
-+INVARIANT Isolated
-+INVARIANT NoOrphans
-+INVARIANT Recoverable
-+INVARIANT ExitOwnership
-+INVARIANT BindingLifetime
-+INVARIANT NoAbandonedCreate
-```
-
-**File**: `docs/rfc/specs/localreload.checks` (added, +6/-0)
-```diff
-@@ -0,0 +1,6 @@
-+localreload-reuse:Isolated
-+localreload-lostCleanup:NoOrphans
-+localreload-early:Recoverable
-+localreload-keep:ExitOwnership
-+localreload-cancel:NoAbandonedCreate
-+localreload-bindings:BindingLifetime
++func TestUploadSpool(t *testing.T) {
++	dir := t.TempDir()
++	t.Setenv("TMPDIR", dir)
++	t.Setenv("TMP", dir)
++	key := make([]byte, 32)
++	rand.Read(key)
++	const size = uploadMemoryLimit + 1
++	content := strings.Repeat("x", size)
++	verify := hmacauth.ServiceVerifier(key, nil, hmacauth.ServiceStoragesvc, hmacauth.VerifierOpts{SkewSec: 60, SpoolThresholdBytes: uploadMemoryLimit})
++	server := httptest.NewServer(verify(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
++		assert.Greater(t, r.ContentLength, int64(size))
++		assert.Equal(t, strconv.Itoa(size), r.Header.Get("X-File-Size"))
++		reader, err := r.MultipartReader()
++		if !assert.NoError(t, err) {
++			return
++		}
++		part, err := reader.NextPart()
++		if !assert.NoError(t, err) {
++			return
++		}
++		assert.Equal(t, "uploadfile", part.FormName())
++		h := sha256.New()
++		n, err := io.Copy(h, part)
++		assert.NoError(t, err)
++		assert.Equal(t, int64(size), n)
++		assert.Equal(t, fmt.Sprintf("%x", sha256.Sum256([]byte(content))), fmt.Sprintf("%x", h.Sum(nil)))
++		fmt.Fprint(w, `{"id":"archive"}`)
++	})))
++	t.Cleanup(server.Close)
++	for _, tc := range []struct {
++		name   string
++		size   int64
++		reject bool
++	}{
++		{"signed", size, false}, {"rejected", size, true}, {"short", size + 1, false}, {"grew", size - 1, false},
++	} {
++		t.Run(tc.name, func(t *testing.T) {
++			signingKey := key
++			if tc.reject {
++				signingKey = []byte("different")
++			}
++			id, sum, err := UploadWithChecksum(t.Context(), MakeClient(server.URL, signingKey), "archive", strings.NewReader(content), tc.size)
++			switch {
++			case tc.reject:
++				require.ErrorContains(t, err, "401")
++			case tc.size != size:
++				require.ErrorContains(t, err, "archive size changed")
++			default:
++				require.NoError(t, err)
++				assert.Equal(t, "archive", id)
++				assert.Equal(t, fmt.Sprintf("%x", sha256.Sum256([]byte(content))), sum.Sum)
++			}
++			files, err := os.ReadDir(dir)
++			require.NoError(t, err)
++			assert.Empty(t, files)
++		})
++	}
++}
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #3804** (2026-12-23): MQ triggers: recover subscriptions, scaler resources and delivery progress (@sanketsudake)
-- **PR #3803** (2026-12-23): MCP: reconcile tool ownership when aliases or tenants change (@sanketsudake)
-- **PR #3802** (2026-12-23): Bundle: report startup failures and track executor releases (@sanketsudake)
-- **PR #3801** (2026-12-23): Timer: cancel obsolete schedules and preserve queued webhook deliveries (@sanketsudake)
-- **PR #3800** (2026-12-23): E2E: wait for the webhook to bind before allocating sibling service ports (@sanketsudake)
-- **PR #3799** (2026-12-23): CLI: validate archive inputs and guard package updates against concurrent edits (@sanketsudake)
+- **PR #3827** (2026-12-26): Recycle functions after runtime tenant configuration changes (@sanketsudake)
+- **PR #3826** (2026-12-26): Bound memory for large storage client uploads (@sanketsudake)
+- **PR #3825** (2026-12-26): Executor: release Function finalizers after tenant offboarding (@sanketsudake)
+- **PR #3824** (2026-12-25): Update Kubernetes clients to v0.38.0 and keep Gateway API v1.7.1 (@sanketsudake)
+- **PR #3823** (closed): chore(deps): bump the go-dependencies group across 1 directory with 6 updates (@dependabot[bot])
+- **PR #3822** (2026-12-25): Update CRD reference generation and isolate Kubernetes tests during rollouts (@sanketsudake)
 
 ---
 
@@ -1505,44 +1163,24 @@ Signed-off-by: Sanket Sudake <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Builder: validate commands, cancel interrupted builds and retain diagnostics
+## X. storagesvc: bound client memory for large signed archive uploads
 
 **RULE**:
-When implementing operations in `docs/builder-commands.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in fission/fission. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/internal-auth/00-design.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in fission/fission. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `56ac4104`: Builder: validate commands, cancel interrupted builds and retain diagnostics. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4d48c675`: storagesvc: bound client memory for large signed archive uploads. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/builder-commands.md`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/internal-auth/00-design.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-# Builder command policy
+The CLI and fetcher also need writable temporary storage for uploads larger than 4 MiB.
+Each client saves one private multipart copy until the request completes so that signing and sending read identical bytes, even for a non-seekable source.
+Allow space for one archive plus multipart headers per concurrent upload on the client.
 
-The builder manager checks the effective command before it fetches source.
-A nonempty Package `spec.buildcmd` takes precedence over Environment `spec.builder.command`.
-The builder checks each HTTP request independently.
-Use the exact spelling in the first column.
-
-| Command | Execution in an updated builder |
-| --- | --- |
-| Empty or `/build` | `/build` |
-| `build` or `/usr/local/bin/build` | `/usr/local/bin/build` |
-| `./build.sh` | The executable script in the source directory |
-| `sh build.sh` | `/bin/sh ./build.sh` in the source directory |
-| Approved absolute path | The configured wrapper without arguments |
-
-## Upgrade
-
-Check existing Package and Environment commands before you update the manager.
-Move custom build steps and arguments into an executable wrapper in the builder image.
-Use a clean absolute path without whitespace or shell operators, for example `/opt/acme/build`.
-Set `FISSION_BUILDER_COMMAND` in the builder image and `spec.builder.command` in the Environment to that path.
-Omit the Package override or set it to the same path.
-For local builds, use the same image and pass the exact path to `--buildcmd`.
-The CLI checks the wrapper against 
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1552,7 +1190,7 @@ The CLI checks the wrapper against
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `56ac4104` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4d48c675` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

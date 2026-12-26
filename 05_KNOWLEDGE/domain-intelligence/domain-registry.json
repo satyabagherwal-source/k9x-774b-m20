@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-26T16:25:38.837Z",
+  "last_updated": "2026-12-26T16:46:10.440Z",
   "total_records": 4855,
   "domains": {
     "A": {
@@ -10934,8 +10934,8 @@
       "title": "Research & Knowledge Intelligence: fastino/GLiNER2.5-Decide Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-fastino-gliner2-5-decide-research-knowledge-intelligence-fastino-gliner2-5-de.md",
       "repository": "fastino/GLiNER2.5-Decide",
-      "content_hash": "d53c8ca1d12068060332a4ae4061dee47647fed0f42495057ea420801030ff56",
-      "created_at": "2026-12-23T21:49:12.922Z"
+      "content_hash": "7c6da2321b0159248e430ebc9c9e3e0ce532393036b765d71a340af1ba9cfa0a",
+      "created_at": "2026-12-26T16:45:44.159Z"
     },
     "domain_intelligence-content-information-intelligence-iliyami-macsai-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-iliyami-macsai-core-invariants",
@@ -11012,8 +11012,8 @@
       "title": "Research & Knowledge Intelligence: hf-fastino-gliner2.5-decide-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-fastino-gliner2-5-decide-learnings-research-knowledge-intelligence-hf-fastino.md",
       "repository": "hf-fastino-gliner2.5-decide-learnings",
-      "content_hash": "b19c491b9865216a8e93ba2743905e859392135959c3d7611f7d4c6c25b5976a",
-      "created_at": "2026-12-23T21:49:38.226Z"
+      "content_hash": "10d5dce1df96b3b8f859db0672c4ceda76f5d3d5969fcc216fc146b3802163a6",
+      "created_at": "2026-12-26T16:46:08.625Z"
     },
     "domain_intelligence-content-information-intelligence-iliyami-macsai-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-iliyami-macsai-learnings-core-invariants",
@@ -18618,8 +18618,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "1e2c26e997b2a9c92b8709e29b6db4c3a6e7e97f128886c85dd08289bb2e0f4e",
-      "created_at": "2026-12-26T15:18:36.614Z"
+      "content_hash": "7d32631bd14bd08876b989ea5c00cc8bc3f9df06a7090384ac88b78c597623e0",
+      "created_at": "2026-12-26T16:46:01.607Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -21844,8 +21844,8 @@
       "title": "Technical Construction Intelligence: metalbear-co/mirrord Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-metalbear-co-mirrord-technical-construction-intelligence-metalbear-co-mirrord-co.md",
       "repository": "metalbear-co/mirrord",
-      "content_hash": "6fad6397da5153133a50142ca27ab24fb00269cb8d25ad3280bef2861e72fcd8",
-      "created_at": "2026-12-25T21:22:02.971Z"
+      "content_hash": "b6bda18ffb5a1a09801cdcee1fdda49ae1a2a3af10bcfc61e9f4e88a8f044012",
+      "created_at": "2026-12-26T16:45:46.136Z"
     },
     "domain_intelligence-technical-construction-intelligence-run-llama-llama_index-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-run-llama-llama_index-core-invariants",
@@ -21871,8 +21871,8 @@
       "title": "Technical Construction Intelligence: metalbear-co-mirrord-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-metalbear-co-mirrord-learnings-technical-construction-intelligence-metalbear-co-.md",
       "repository": "metalbear-co-mirrord-learnings",
-      "content_hash": "fcdca023c4273387a6b2e1a41df42d59e43d99048c623857f8340b71b6b3b29d",
-      "created_at": "2026-12-25T21:22:21.315Z"
+      "content_hash": "2b7e5e2bba31b7457d630a01c2f5918e1ee7a5329b3c869ac24713bfbd6c4ed2",
+      "created_at": "2026-12-26T16:46:07.144Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-dealignai-deepseek-v4-1-flash-uncensored-fp8-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-dealignai-deepseek-v4-1-flash-uncensored-fp8-",
@@ -84061,8 +84061,8 @@
       "title": "Architecture Intelligence: fission/fission Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-fission-fission-architecture-intelligence-fission-fission-core-invariants.md",
       "repository": "fission/fission",
-      "content_hash": "4b73784d71d8275ee3331ae35dec2e697d57d5e8e60158e85acf730011ab6d5a",
-      "created_at": "2026-12-25T03:16:15.468Z"
+      "content_hash": "c92c34bae50a121cade1845db026338b892b0d6efdb2d4d3a171865a7ca22d39",
+      "created_at": "2026-12-26T16:45:53.913Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-ista-daslab-muse-glimmer-1-5-30b-gsq-rco-gguf": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-ista-daslab-muse-glimmer-1-5-30b-gsq-rco-gguf",
@@ -84079,8 +84079,8 @@
       "title": "Architecture Intelligence: fission-fission-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-fission-fission-learnings-architecture-intelligence-fission-fission-learnings-co.md",
       "repository": "fission-fission-learnings",
-      "content_hash": "668d582b2ad44918ac9912d7ea4afdea66f3fe6289e2767ee8b4196f9725be8a",
-      "created_at": "2026-12-22T15:41:04.858Z"
+      "content_hash": "e4c262151e60152ebf633026ba44b18d56a744aeae65566d7412b6aa3a19c54f",
+      "created_at": "2026-12-26T16:46:10.440Z"
     },
     "domain_intelligence-design-intelligence-veirt-weathr-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-veirt-weathr-core-invariants",

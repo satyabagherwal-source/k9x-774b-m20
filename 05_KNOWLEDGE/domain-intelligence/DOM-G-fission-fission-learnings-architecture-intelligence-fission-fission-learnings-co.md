@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-22T15:41:04.094Z",
+  "timestamp": "2026-12-26T16:46:09.724Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-fission-fission-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [fission-fission-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-22T15:41:04.094Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-26T16:46:09.724Z`  
 > **Learning ID**: `LEARN-EVO-fission-fission-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 51%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 55%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from fission-fission-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/fission-fission-learnings.md`  
 > **Source**: github ([https://github.com/fission/fission](https://github.com/fission/fission))  
-> **Source Version**: `8f11a1d6`  
+> **Source Version**: `0e712d5c`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-22T15:40:53.950Z  
+> **Timestamp**: 2026-12-26T16:45:50.775Z  
 > **Learning ID**: `learn-github-fission-fission`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/fission-fission-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/fission/fission](https://github.com/fission/fission))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-22T15:40:53.943Z  
+> **Harvest Timestamp**: 2026-12-26T16:45:50.770Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Fast and Simple Serverless Functions for Kubernetes
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 8958 stars
+- **Stars / Engagement**: 8959 stars
 
 ---
 
@@ -93,6 +93,9 @@ const (
 	// Package conditions
 	PackageConditionBuildSucceeded = "BuildSucceeded"
 	PackageConditionReady          = "Ready"
+	// PackageConditionReferencesUpdating is present while the builder manager
+	// propagates a deployment to Functions. It survives interrupted rollouts.
+	PackageConditionReferencesUpdating = "ReferencesUpdating"
 	// PackageConditionOCIPublished reports the RFC-0012 producer outcome:
 	// True = the build was published as a digest-pinned OCI image; False
 	// with reason OCIPublishDegraded = the push failed and the build fell
@@ -201,6 +204,9 @@ const (
 	// jsonpath='{.status.conditions}'` can tell snapshot-serving from
 	// fallback-serving without reading logs.
 	FunctionReasonToolAliasFallback = "ToolAliasFallback"
+	// The alias or target belongs to another Function, or the snapshot
+	// predates Tool opt-in. The MCP server removes any previous entry.
+	FunctionReasonToolAliasUnavailable = "ToolAliasUnavailable"
 
 	// Provisioned condition reasons (RFC-0026 provisioner).
 	FunctionReasonProvisionedSatisfied = "ProvisionedSatisfied" // ProvisionedReady >= ProvisionedTarget
@@ -240,19 +246,10 @@ const (
 	TimeTriggerReasonInvalidCron    = "InvalidCron" // cron failed the robfig/cron parser (CEL cannot express it)
 
 	// MessageQueueTrigger condition reasons
-	MessageQueueTriggerReasonSubscribed = "Subscribed"
+	MessageQueueTriggerReasonSubscribed      = "Subscribed"
+	MessageQueueTriggerReasonSubscribeFailed = "SubscribeFailed"
 	// MessageQueueTriggerReasonNotOwned: the head that held this trigger's
-	// subscription tore it down because a spec change moved the trigger to a
-	// different MQ type/kind — whether another head picks it up depends on that
-	// head being deployed.
-	MessageQueueTriggerReasonNotOwned = "NotOwned"
-
-	// CanaryConfig condition reasons (mirror Status string enum)
-	CanaryConfigReasonInProgress = "InProgress"
-	CanaryConfigReasonSucceeded  = "Succeeded"
-	CanaryConfigReasonFailed     = "Failed"
-	CanaryConfigReasonAborted    = "Aborted"
-	CanaryConfigReasonUnknown    = 
+	// subscription 
 ```
 
 ### Core Architecture Module: `pkg/apis/core/v1/const.go`
@@ -268,7 +265,7 @@ import (
 )
 
 var (
-	MinimumKubernetesVersion = [3]int{1, 32, 0}
+	MinimumKubernetesVersion = [3]int{1, 34, 0}
 )
 
 const (
@@ -737,6 +734,50 @@ func (spec EnvironmentSpec) EffectiveTerminationGracePeriod() int64 {
 
 ```
 
+### Core Architecture Module: `pkg/apis/core/v1/environment_ref.go`
+```
+// SPDX-FileCopyrightText: The Fission Authors
+//
+// SPDX-License-Identifier: Apache-2.0
+
+package v1
+
+// WithDefaultNamespace resolves a named environment relative to the function
+// or package that references it. An explicit namespace is preserved for validation.
+func (ref EnvironmentReference) WithDefaultNamespace(namespace string) EnvironmentReference {
+	if ref.Name != "" && ref.Namespace == "" {
+		ref.Namespace = namespace
+	}
+	return ref
+}
+
+// ReferencesEnvironment matches a named environment in the function's namespace.
+func (fn *Function) ReferencesEnvironment(namespace, name string) bool {
+	ref := fn.Spec.Environment.WithDefaultNamespace(fn.Namespace)
+	return fn.Namespace == namespace && ref.Name != "" && ref.Name == name && ref.Namespace == namespace
+}
+
+```
+
+### Core Architecture Module: `pkg/apis/core/v1/executor.go`
+```
+// SPDX-FileCopyrightText: The Fission Authors
+//
+// SPDX-License-Identifier: Apache-2.0
+
+package v1
+
+// GetExecutorType applies the Function API default without modifying an
+// informer object or a version snapshot. Unknown explicit types stay invalid.
+func (fn *Function) GetExecutorType() ExecutorType {
+	if t := fn.Spec.InvokeStrategy.ExecutionStrategy.ExecutorType; t != "" {
+		return t
+	}
+	return ExecutorTypePoolmgr
+}
+
+```
+
 ### Core Architecture Module: `pkg/apis/core/v1/functionalias.go`
 ```
 // SPDX-FileCopyrightText: The Fission Authors
@@ -891,168 +932,17 @@ func InternalAuthSecretName() string {
 
 ```
 
-### Core Architecture Module: `pkg/apis/core/v1/mountpath_validation.go`
-```
-// SPDX-FileCopyrightText: The Fission Authors
-//
-// SPDX-License-Identifier: Apache-2.0
-
-package v1
-
-import (
-	"errors"
-	"fmt"
-	"path"
-	"strings"
-)
-
-// CleanMountPath normalises a MountPath and reports whether it is usable.
-//
-// The value is RELATIVE to the /secrets or /configs root, never absolute
-// (RFC-0030 §4): generic pool pods share a fixed set of emptyDirs frozen at
-// pool creation, so the fetcher physically cannot materialise a file at an
-// arbitrary absolute path, and the container executor accepts the same
-// constraint rather than diverging per executor.
-//
-// It is exported because the fetcher must derive exactly the same directory the
-// webhook validated. Two implementations of "where does this go" would drift,
-// and the drift would only show up as files written somewhere nobody looks.
-func CleanMountPath(mountPath string) (string, error) {
-	if mountPath == "" {
-		return "", nil
-	}
-	if path.IsAbs(mountPath) {
-		return "", fmt.Errorf("mountPath %q must be relative: it is resolved under the shared secrets/configs root, not the container filesystem root", mountPath)
-	}
-	if strings.ContainsRune(mountPath, '\\') {
-		return "", fmt.Errorf("mountPath %q must not contain a backslash", mountPath)
-	}
-
-	cleaned := path.Clean(mountPath)
-	// path.Clean turns "a/../.." into ".." and "." into "."; both escape or
-	// collapse to the root, neither of which is a usable per-object directory.
-	if cleaned == "." || cleaned == ".." || strings.HasPrefix(cleaned, "../") {
-		return "", fmt.Errorf("mountPath %q must stay within the shared secrets/configs root", mountPath)
-	}
-	return cleaned, nil
-}
-
-// ObjectSubPath is the directory one referenced object's keys are written to,
-// relative to the shared /secrets or /configs root: MountPath when set, the
-// historical <namespace>/<name> otherwise.
-//
-// Exported so the fetcher derives exactly the directory admission validated.
-// Two implementations of "where does this go" would drift, and the drift would
-// surface only as files written somewhere nobody looks.
-func ObjectSubPath(mountPath, namespace, name string) (string, error) {
-	cleaned, err := CleanMountPath(mountPath)
-	if err != nil {
-		return "", err
-	}
-	if cleaned != "" {
-		return cleaned, nil
-	}
-	return path.Join(namespace, name), nil
-}
-
-// validateMountPaths applies the RFC-0030 §4 rules to a function's file
-// projections: each MountPath must be relative and confined, and no two
-// references of the same kind may resolve to the same directory.
-//
-// The duplicate rule is the part admission can enforce. The final path segment
-// written is the referenced object's DATA KEY, and keys are mutable after
-// admission, so a webhook cannot see them — two references sharing a directory
-// can have one object's later-added key overwrite a file the other wrote.
-// Rejecting the shared directory removes the half this layer can see; the
-// fetcher refuses to overwrite a file another object wrote in the same
-// specialization pass, which covers the keys admission cannot know about.
-//
-// Collisions are computed on the RESOLVED directory, not on MountPath alone. A
-// reference with no MountPath still occupies <namespace>/<name>, so an explicit
-// MountPath of "default/creds" collides with a reference to secret "creds" in
-// namespace "default" even though only one of the two sets the field. Checking
-// explicit values against each other would miss exactly that case while
-// claiming the directory is unshared.
-func (spec FunctionSpec) validateMountPaths() error {
-	var errs error
-
-	// Secrets and ConfigMaps land under DIFFERENT roots, so a path may repeat
-	// across the two kinds without colliding — track them separately.
-	seenSecret := map[string]string{}
-	seenConfig := map[string]string{}
-
-	for _, s := range spec.Secrets {
-		dir, err := ObjectSubPath(s.MountPath, s.Namespace, s.Name)
-		if err != nil {
-			errs = errors.Join(errs, MakeValidationErr(ErrorInvalidValue, "SecretReference.MountPath", s.MountPath, err.Error()))
-			continue
-		}
-		if prev, dup := seenSecret[dir]; dup {
-			errs = errors.Join(errs, MakeValidationErr(ErrorInvalidValue, "SecretReference.MountPath", s.MountPath,
-				fmt.Sprintf("resolves to %q, already used by secret %q; two secrets writing to one directory can overwrite each other's keys", dir, prev)))
-			continue
-		}
-		seenSecret[dir] = s.Name
-	}
-
-	for _, c := range spec.ConfigMaps {
-		dir, err := ObjectSubPath(c.MountPath, c.Namespace, c.Name)
-		if err != nil {
-			errs = errors.Join(errs, MakeValidationErr(ErrorInvalidValue, "ConfigMapReference.MountPath", c.MountPath, err.Error()))
-			continue
-		}
-		if prev, dup := seenConfig[dir]; dup {
-			errs = errors.Join(errs, MakeValidationErr(ErrorInvalidValue, "ConfigMapReference.MountPath", c.MountPath,
-				fmt.Sprintf("resolves to %q, already used by configmap %q; two configmaps writing to one directory can overwrite each other's keys", dir, prev)))
-			continue
-		}
-		seenConfig[dir] = c.Name
-	}
-
-	return errs
-}
-
-```
-
-### Core Architecture Module: `pkg/apis/core/v1/ownerref.go`
-```
-// SPDX-FileCopyrightText: The Fission Authors
-//
-// SPDX-License-Identifier: Apache-2.0
-
-package v1
-
-import (
-	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
-)
-
-// FunctionOwnerRef is the ownerRef an RFC-0025 object (FunctionVersion,
-// FunctionAlias) carries back to the Function it belongs to, so the garbage
-// collector removes it along with that Function; Controller and
-// BlockOwnerDeletion are left unset because no controller adopts these
-// objects and Function deletion must never block on them.
-func FunctionOwnerRef(fn *Function) metav1.OwnerReference {
-	return metav1.OwnerReference{
-		APIVersion: SchemeGroupVersion.String(),
-		Kind:       "Function",
-		Name:       fn.Name,
-		UID:        fn.UID,
-	}
-}
-
-```
-
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #3660** (2026-12-26): **Function finalizer never clears when FissionTenant is deleted before its Functions finish tearing down**
+  *Symptoms*: ## Summary Deleting a `FissionTenant` while its namespace still has `Function` CRs with a pending `fission.io/function-cleanup` finalizer can permanently wedge that namespace in `Terminating`. The finalizer is never removed because the reconciler responsible for removing it stops receiving events for that namespace the moment the tenant is deleted.  ## Root cause `MembershipPredicate` (pkg/controller/membership.go:40) admits an object only when its namespace is in `utils.NamespaceResolver`'s live tenant set. The executor's shared function reconciler ANDs this predicate onto its watch when the CRD cache is cluster-wide (pkg/executor/funcreconciler/reconciler.go:324-327):      funcPredicate := predicate.Or(predicate.GenerationChangedPredicate{}, deletionTimestampPredicate)     if utils.CrdWatchClusterWide() {         funcPredicate = predicate.And(funcPredicate, controller.MembershipPredicate(utils.DefaultNSResolver()))     }  Deleting the `FissionTenant` CR removes the namespace from the resolver's live set essentially immediately. If a `Function` in that namespace is deleted around the same time (or was already mid-deletion, still holding its finalizer), the delete event that should let the reconciler run `RemoveFinalizer` and let deletion proceed is dropped by `MembershipPredicate` before it ever reaches the reconciler. The Function CR — and therefore the namespace — never finishes deleting.  ## Repro 1. Enable dynamic tenancy (`tenancy.mode=dynamic`). 2. Create a `FissionTen
+
 - **Issue #3610** (2026-08-21): **Flaky: TestAsyncInvocationOnSuccessFunctionDestination times out waiting on the shared async queue under CI contention**
   *Symptoms*: ## Summary  `TestAsyncInvocationOnSuccessFunctionDestination` (suites/serial, RFC-0024) intermittently fails in CI with `Condition never satisfied` after ~120-190s, then passes on rerun.  Observed three times in the last two days on unrelated heads: - PR #3599 head `47980c7e` precursor run, leg v1.36.1 - PR #3599 head `133aaacb` run 30070118449, leg v1.32.11 (122s) - PR #3608 run 30095299405, leg v1.34.8 (190s) — a PR that touches no async code at all  ## Likely mechanism  The test waits for an onSuccess destination fire through the single global async-invocation queue (RFC-0024 design). Under runner contention the delivery/redelivery backoff chain can exceed the test's wait window; the sibling `TestAsyncInvocationDepthCapBounds` showed the same shape once. Related: the settle-budget fix (#3604) removed one source of stuck leases, but the window-vs-backoff race remains.  ## Suggested direction  Either widen the destination-fire wait to comfortably cover the worst-case backoff chain (the async-pin tests in the RFC-0025 suite were recently moved to a 5m window for the same reason), or make the test's function respond immediately so only queue latency (not function latency) is in the budget.
-
-- **Issue #3588** (2026-07-19): **fission function test is broken after router public/internal listener split**
-  *Symptoms*: **Fission/Kubernetes version**  <pre> client:   fission/core:     BuildDate: "2026-06-22T12:02:31Z"     GitCommit: 1e1401cd     Version: v1.27.0 server:   fission/core:     BuildDate: "2026-06-22T12:02:31Z"     GitCommit: 1e1401cd     Version: **v1.27.0** </pre>  **Kubernetes platform (e.g. Google Kubernetes Engine)**  OpenShift/Kubernetes.  Fission is installed in the `fission` namespace. Functions are deployed in the `fission-functions` namespace.  **Describe the bug**  `fission function test` consistently returns `404 page not found` on Fission v1.27.0, including for a minimal valid Python function.  The function itself works correctly when invoked through an HTTPTrigger on the public router. The failure is isolated to the direct invocation path used by `fission function test`.  Verbose output shows that the CLI port-forwards to the public router listener on port `8888`, then calls:  <pre> /fission-function/&lt;namespace&gt;/&lt;function&gt; </pre>  That direct invocation endpoint is no longer served by the public listener. The router therefore returns `404` before the request reaches the executor.  The installed router services appear to be configured as expected:  <pre> $ oc -n fission get svc router router-internal \ -o custom-columns='NAME:.metadata.name,PORT:.spec.ports[*].port,TARGET:.spec.ports[*].targetPort' NAME PORT TARGET router 80 8888 router-internal 8889 8889 </pre>  **To Reproduce**  Create a minimal Python function:  <pre> $ cat &gt; hello_min.py &lt;&lt;'P
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1069,411 +959,194 @@ func FunctionOwnerRef(fn *Function) metav1.OwnerReference {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `8f11a1d6` (2026-12-22)
-**Commit Message**: Preserve pool Deployment identity and async version pins (#3774)
-
-Keep specialization on a single Environment revision and protect Deployment updates and deletions against replacement. Preserve immutable selectors during pool updates.
-
-Retry missing async routes on the pinned version until a direct API read confirms deletion.
-
-**File**: `.github/workflows/tlc.yaml` (modified, +6/-2)
-```diff
-@@ -7,8 +7,10 @@ on:
-     paths:
-       - 'docs/rfc/specs/**'
-       - 'pkg/executor/funcreconciler/**'
--      - 'pkg/executor/executortype/poolmgr/reconciler*.go'
-+      - 'pkg/executor/executortype/poolmgr/**'
-       - 'pkg/versioning/aliascontroller*.go'
-+      - 'pkg/router/async.go'
-+      - 'pkg/router/asyncinvoke/deliverer*.go'
-       - 'pkg/statestore/**'
-       - 'pkg/workflow/**'
-       - 'hack/run-tlc.sh'
-@@ -19,8 +21,10 @@ on:
-     paths:
-       - 'docs/rfc/specs/**'
-       - 'pkg/executor/funcreconciler/**'
--      - 'pkg/executor/executortype/poolmgr/reconciler*.go'
-+      - 'pkg/executor/executortype/poolmgr/**'
-       - 'pkg/versioning/aliascontroller*.go'
-+      - 'pkg/router/async.go'
-+      - 'pkg/router/asyncinvoke/deliverer*.go'
-       - 'pkg/statestore/**'
-       - 'pkg/workflow/**'
-       - 'hack/run-tlc.sh'
-```
-
-**File**: `docs/rfc/specs/README.md` (modified, +60/-0)
-```diff
-@@ -17,6 +17,10 @@ The specs are the design source of truth for these protocols: change the protoco
- | `funcdispatch.tla` | Function deletion, backend transitions and finalizer retries | Executor |
- | `poolreplay.tla` | Repeated Function events after pod adoption | Pool manager |
- | `aliasdrift.tla` | Environment changes during alias resolution | RFC-0025 |
-+| `poolenv.tla` | Consistent environment reads during specialization and deployment updates | Pool manager |
-+| `pooldeployment.tla` | Pool Deployment updates, adoption and deletion | Pool manager |
-+| `poolselector.tla` | Immutable selectors for plain and per-image pools | Pool manager |
-+| `asyncpin.tla` | Async delivery during a version route miss | Router |
- 
- ## RFC-0024 async dispatcher
- 
-@@ -164,3 +168,59 @@ It excludes permanent watch failures and changes to multiple environments.
- - `aliasdrift-name.cfg` ignores the named target until resolution reaches the cache and violates `NameMapped`.
- - `aliasdrift-target.cfg` drops a digest resolution event and violates `Converged`.
- - `aliasdrift-patch.cfg` accepts a stale status patch and violates `CurrentWrite`.
-+
-+## Pool Environment snapshots
-+
-+`poolenv` checks that a specialization uses one Environment revision from pod selection through cache publication.
-+An update can publish a new revision for the next request.
-+Building a pod template must leave the shared Environment annotations intact.
-+The model covers one update and one specialization.
-+It assumes callers do not mutate a published Environment.
-+
-+- `poolenv-reload.cfg` reads a different environment after pod selection and violates `E1OneEnvironment`.
-+- `poolenv-alias.cfg` writes template annotations into the shared environment and violates `E2NoTemplateWrites`.
-+
-+## Pool Deployment changes
-+
-+`pooldeployment` checks one writer and one competing change to a Deployment.
-+A status change may have advanced the resource version since pool creation.
-+The pool manager reads the current Deployment, checks its identity and sends its resource version with the update.
-+A failed write leaves the previous environment active.
-+Deletion checks the UID because a replacement can reuse the name.
-+The model assumes atomic Kubernetes requests.
-+The fake-client tests also check finalizers and the environment and image labels on startup adoption.
-+Run `go test -race -run TestPoolDeployment ./pkg/executor/executortype/poolmgr`.
-+
-+- `pooldeployment-adopt.cfg` accepts a replacement before the write and violates `P1KeepReplacement`.
-+- `pooldeployment-delete.cfg` deletes by name alone and violates `P1KeepReplacement`.
-+- `pooldeployment-blind.cfg` overwrites a concurrent update and violates `P2NoLostWrite`.
-+- `pooldeployment-cached.cfg` reuses a stale resource version and violates `P3CurrentRead`.
-+- `pooldeployment-error.cfg` publishes an unsuccessful update and violates `P4PublishOnSuccess`.
-+
-+## Pool selectors
-+
-+The `poolselector` model checks one Environment with a plain pool and two possible image hashes.
-+It checks that label edits preserve the selector and that the pod template still matches it.
-+New plain pools exclude image pods even when the Environment has a reserved hash label.
-+Legacy Deployments keep their original selectors until recreation.
-+This pins any user labels in those selectors on warm pods and leaves legacy plain selectors broad.
-+The model excludes controller timing and assumes valid initial pool identity.
-+See `TestPoolSelector`, `TestLegacyPoolSelector`, and the Kubernetes test `TestEnvPoolsizeUpdate`.
-+
-+- `poolselector-mutable.cfg` includes editable labels in a new selector and violates `Immutable`.
-+- `poolselector-overlap.cfg` lets a new plain pool select image pods and violates `Isolated`.
-+- `poolselector-legacy.cfg` replaces a legacy selector during an update and violates `Immutable`.
-+- `poolselector-hash.cfg` copies an Environment image hash into a plain pod and violates `Routing`.
-+
-+## Async version pins
-+
-+`asyncpin` models one queued call to v1 after the live function moves to v2.
-+A router can miss the v1 route while v1 still exists.
-+Only a marked route miss and a direct API read that confirms deletion permit a call to v2.
-+A live version or a failed read keeps the pin for retry.
-+The model checks one retry after recovery and assumes version names are stable.
-+It excludes ambiguous network failures after execution.
-+
-+- `asyncpin-miss.cfg` treats a route miss as deletion and violates `Pinned`.
-+- `asyncpin-error.cfg` falls back after a failed read and violates `Pinned`.
-+- `asyncpin-marker.cfg` retries a function-generated 404 on v2 and violates `SingleCall`.
-```
-
-**File**: `docs/rfc/specs/asyncpin-error.cfg` (added, +7/-0)
-```diff
-@@ -0,0 +1,7 @@
-+INIT Init
-+NEXT Next
-+CONSTANTS
-+    VerifyGone = TRUE
-+    FailClosed = FALSE
-+    CheckMarker = TRUE
-+INVARIANT Pinned SingleCall Recovered
-```
-
-**File**: `docs/rfc/specs/asyncpin-marker.cfg` (added, +7/-0)
-```diff
-@@ -0,0 +1,7 @@
-+INIT Init
-+NEXT Next
-+CONSTANTS
-+    VerifyGone = TRUE
-+    FailClosed = TRUE
-+    CheckMarker = FALSE
-+INVARIANT Pinned SingleCall Recovered
-```
-
-**File**: `docs/rfc/specs/asyncpin-miss.cfg` (added, +7/-0)
-```diff
-@@ -0,0 +1,7 @@
-+INIT Init
-+NEXT Next
-+CONSTANTS
-+    VerifyGone = FALSE
-+    FailClosed = TRUE
-+    CheckMarker = TRUE
-+INVARIANT Pinned SingleCall Recovered
-```
-
-**File**: `docs/rfc/specs/asyncpin.cfg` (added, +7/-0)
-```diff
-@@ -0,0 +1,7 @@
-+INIT Init
-+NEXT Next
-+CONSTANTS
-+    VerifyGone = TRUE
-+    FailClosed = TRUE
-+    CheckMarker = TRUE
-+INVARIANT Pinned SingleCall Recovered
-```
-
-**File**: `docs/rfc/specs/asyncpin.tla` (added, +40/-0)
-```diff
-@@ -0,0 +1,40 @@
-+--------------------------- MODULE asyncpin ---------------------------
-+(* An enqueue pins v1. The live Function now serves v2. A router replica
-+   may lack the v1 route even while v1 exists. One retry is modeled. *)
-+EXTENDS Naturals, Sequences
-+CONSTANTS VerifyGone, FailClosed, CheckMarker
-+VARIABLES version, route, readOK, phase, attempts, called
-+vars == <<version, route, readOK, phase, attempts, called>>
-+Init ==
-+    /\ version \in {"live", "deleted"}
-+    /\ route \in {"miss", "function404", "ok"}
-+    /\ readOK \in BOOLEAN
-+    /\ phase = "post" /\ attempts = 0 /\ called = <<>>
-+
-+Post ==
-+    /\ phase = "post"
-+    /\ called' = IF route = "miss" THEN called ELSE Append(called, "v1")
-+    /\ phase' = IF route = "miss" \/ (~CheckMarker /\ route = "function404")
-+                THEN "check" ELSE "done"
-+    /\ attempts' = attempts + 1
-+    /\ UNCHANGED <<version, route, readOK>>
-+
-+Check ==
-+    /\ phase = "check"
-+    /\ LET fallback == ~VerifyGone \/ (readOK /\ version = "deleted") \/ (~readOK /\ ~FailClosed)
-+       IN /\ called' = IF fallback THEN Append(called, "v2") ELSE called
-+          /\ phase' = IF fallback THEN "done" ELSE "retry"
-+    /\ UNCHANGED <<version, route, readOK, attempts>>
-+
-+Recover ==
-+    /\ phase = "retry" /\ attempts = 1
-+    /\ readOK' = TRUE
-+    /\ route' = IF version = "live" THEN "ok" ELSE "miss"
-+    /\ phase' = "post"
-+    /\ UNCHANGED <<version, called, attempts>>
-+
-+Next == Post \/ Check \/ Recover
-+Pinned == (called = <<"v2">>) => (version = "deleted" /\ readOK)
-+SingleCall == Len(called) <= 1
-+Recovered == attempts = 2 /\ phase \in {"done", "retry"} => Len(called) = 1
-+=======================================================================
-```
-
-**File**: `docs/rfc/specs/pooldeployment-adopt.cfg` (added, +8/-0)
-```diff
-@@ -0,0 +1,8 @@
-+INIT Init
-+NEXT Next
-+CONSTANTS FreshRead = TRUE
-+          MatchUID = FALSE
-+          UseVersion = TRUE
-+          DeleteUID = TRUE
-+          PublishOnError = FALSE
-+INVARIANTS P1KeepReplacement
-```
-
----
-
-### Incident Patch 2: `26780221` (2026-12-22)
-**Commit Message**: Versioning: detect environment drift and reconcile same-name replacements (#3773)
-
-* versioning: reconcile environment drift across alias cache updates
+### Incident Patch 1: `4d48c675` (2026-12-26)
+**Commit Message**: storagesvc: bound client memory for large signed archive uploads (#3826)
 
 Signed-off-by: Sanket Sudake <[REDACTED_EMAIL]>
 
-* versioning: handle same-name replacements in publishing and retention
-
-Signed-off-by: Sanket Sudake <[REDACTED_EMAIL]>
-
-* specs: check alias drift and concurrent status writes with TLC
-
-Signed-off-by: Sanket Sudake <[REDACTED_EMAIL]>
-
----------
-
-Signed-off-by: Sanket Sudake <[REDACTED_EMAIL]>
-
-**File**: `.github/workflows/tlc.yaml` (modified, +2/-0)
+**File**: `docs/internal-auth/00-design.md` (modified, +4/-0)
 ```diff
-@@ -8,6 +8,7 @@ on:
-       - 'docs/rfc/specs/**'
-       - 'pkg/executor/funcreconciler/**'
-       - 'pkg/executor/executortype/poolmgr/reconciler*.go'
-+      - 'pkg/versioning/aliascontroller*.go'
-       - 'pkg/statestore/**'
-       - 'pkg/workflow/**'
-       - 'hack/run-tlc.sh'
-@@ -19,6 +20,7 @@ on:
-       - 'docs/rfc/specs/**'
-       - 'pkg/executor/funcreconciler/**'
-       - 'pkg/executor/executortype/poolmgr/reconciler*.go'
-+      - 'pkg/versioning/aliascontroller*.go'
-       - 'pkg/statestore/**'
-       - 'pkg/workflow/**'
-       - 'hack/run-tlc.sh'
-```
-
-**File**: `docs/rfc/specs/README.md` (modified, +15/-0)
-```diff
-@@ -16,6 +16,7 @@ The specs are the design source of truth for these protocols: change the protoco
- | `aliasrefresh.tla` | Sticky keys and replacement alias weights on both listeners | RFC-0013 and RFC-0025 |
- | `funcdispatch.tla` | Function deletion, backend transitions and finalizer retries | Executor |
- | `poolreplay.tla` | Repeated Function events after pod adoption | Pool manager |
-+| `aliasdrift.tla` | Environment changes during alias resolution | RFC-0025 |
- 
- ## RFC-0024 async dispatcher
- 
-@@ -149,3 +150,17 @@ A generation change or a separate configuration refresh must recycle the pod.
- The model excludes alias retention and assumes a stable Function UID.
- 
- - `poolreplay-blind.cfg` refreshes on every repeat observation and violates `ReplaySafe`.
+@@ -301,6 +301,10 @@ Bodies *under* the cap are still drained in full before the signature check —
+ Operators that legitimately need to upload archives larger than 256 MiB should bump the cap rather than disable enforcement; the cap is the largest archive size we expect to see in practice.
+ For the one bulk-data endpoint, `storagesvc /v1/archive`, the cap is operator-tunable: set the Helm value `storagesvc.maxArchiveSizeMib` (env var `STORAGE_MAX_ARCHIVE_SIZE_MIB`).
+ Whether the drained body is *held in memory* is a separate knob: with `VerifierOpts.SpoolThresholdBytes` set (storagesvc sets 4 MiB), over-threshold bodies are hashed while streaming to a temp file and re-read from it, so verifier memory is bounded by the threshold — raising the archive cap no longer requires raising the storagesvc memory request/limit to match.
++The CLI and fetcher also need writable temporary storage for uploads larger than 4 MiB.
++Each client saves one private multipart copy until the request completes so that signing and sending read identical bytes, even for a non-seekable source.
++Allow space for one archive plus multipart headers per concurrent upload on the client.
 +
-+## Alias resolution and environment changes
-+
-+`aliasdrift` checks both orders of an environment update and the first resolved target reaching the alias cache.
-+A name pin permits the environment watch to enqueue immediately from the spec.
-+A digest pin requires another reconciliation when the resolved name becomes visible.
-+Once both events arrive and the queue drains, the alias must report the changed generation.
-+The model separately checks that an outdated status patch cannot overwrite a concurrent target edit.
-+It assumes a visible version snapshot, successful cache reads and delivery of both events.
-+It excludes permanent watch failures and changes to multiple environments.
-+
-+- `aliasdrift-name.cfg` ignores the named target until resolution reaches the cache and violates `NameMapped`.
-+- `aliasdrift-target.cfg` drops a digest resolution event and violates `Converged`.
-+- `aliasdrift-patch.cfg` accepts a stale status patch and violates `CurrentWrite`.
+ Spool files go to the container's temp dir, and storagesvc's multipart parsing writes its own temp copy of the same body, so a max-size upload transiently occupies up to ~2× the cap on the node's ephemeral storage; size the pod's ephemeral-storage request for `2 × cap × expected concurrent uploads`.
+ A spool failure (full or read-only temp dir) is answered `500`, never `401`, so a disk fault is distinguishable from an auth failure in both status codes and logs.
+ The classification happens during the pre-verification drain, so during a disk fault the 500s (and their error-level log lines) are produced for any allowlisted peer's over-threshold request, signed or not — expect the 5xx rate and error-log volume to track total traffic on that listener, which is the loud signal a broken disk should produce.
 ```
 
-**File**: `docs/rfc/specs/aliasdrift-name.cfg` (added, +7/-0)
+**File**: `pkg/storagesvc/client/client.go` (modified, +37/-3)
 ```diff
-@@ -0,0 +1,7 @@
-+INIT Init
-+NEXT Next
-+CONSTANTS
-+  ReadSpec = FALSE
-+  WatchTarget = TRUE
-+  GuardPatch = TRUE
-+INVARIANT NameMapped Converged CurrentWrite
-```
-
-**File**: `docs/rfc/specs/aliasdrift-patch.cfg` (added, +7/-0)
-```diff
-@@ -0,0 +1,7 @@
-+INIT Init
-+NEXT Next
-+CONSTANTS
-+  ReadSpec = TRUE
-+  WatchTarget = TRUE
-+  GuardPatch = FALSE
-+INVARIANT NameMapped Converged CurrentWrite
-```
-
-**File**: `docs/rfc/specs/aliasdrift-target.cfg` (added, +7/-0)
-```diff
-@@ -0,0 +1,7 @@
-+INIT Init
-+NEXT Next
-+CONSTANTS
-+  ReadSpec = TRUE
-+  WatchTarget = FALSE
-+  GuardPatch = TRUE
-+INVARIANT NameMapped Converged CurrentWrite
-```
-
-**File**: `docs/rfc/specs/aliasdrift.cfg` (added, +7/-0)
-```diff
-@@ -0,0 +1,7 @@
-+INIT Init
-+NEXT Next
-+CONSTANTS
-+  ReadSpec = TRUE
-+  WatchTarget = TRUE
-+  GuardPatch = TRUE
-+INVARIANT NameMapped Converged CurrentWrite
-```
-
-**File**: `docs/rfc/specs/aliasdrift.tla` (added, +35/-0)
-```diff
-@@ -0,0 +1,35 @@
-+------------------------- MODULE aliasdrift -------------------------
-+(* A status write has resolved the target against generation one. The
-+   environment and alias informers may observe their updates in either order.
-+   One in-flight status patch may also race a spec update. *)
-+CONSTANTS ReadSpec, WatchTarget, GuardPatch
-+VARIABLES pin, seen, env, queued, drift, stale, wrote
-+vars == <<pin,seen,env,queued,drift,stale,wrote>>
-+Init ==
-+    /\ pin \in {"name","digest"}
-+    /\ seen = FALSE /\ env = FALSE /\ queued = FALSE /\ drift = FALSE
-+    /\ stale \in BOOLEAN /\ wrote = FALSE
-+Environment ==
-+    /\ ~env
-+    /\ env' = TRUE
-+    /\ queued' = (queued \/ seen \/ (pin = "name" /\ ReadSpec))
-+    /\ UNCHANGED <<pin,seen,drift,stale,wrote>>
-+Target ==
-+    /\ ~seen
-+    /\ seen' = TRUE
-+    /\ queued' = (queued \/ WatchTarget)
-+    /\ UNCHANGED <<pin,env,drift,stale,wrote>>
-+Drain ==
-+    /\ queued
-+    /\ drift' = env
-+    /\ queued' = FALSE
-+    /\ UNCHANGED <<pin,seen,env,stale,wrote>>
-+Patch ==
-+    /\ ~wrote /\ (~stale \/ ~GuardPatch)
-+    /\ wrote' = TRUE
-+    /\ UNCHANGED <<pin,seen,env,queued,drift,stale>>
-+Next == Environment \/ Target \/ Drain \/ Patch
-+NameMapped == pin = "name" /\ env /\ ~seen => queued \/ drift
-+Converged == env /\ seen /\ ~queued => drift
-+CurrentWrite == wrote => ~stale
-+====================================================================
-```
-
-**File**: `hack/run-tlc.sh` (modified, +4/-1)
-```diff
-@@ -63,7 +63,7 @@ tlc() {
+@@ -13,6 +13,7 @@ import (
+ 	"errors"
+ 	"fmt"
+ 	"io"
++	"math"
+ 	"mime/multipart"
+ 	"net/http"
+ 	"net/url"
+@@ -260,14 +261,34 @@ func UploadWithChecksum(ctx context.Context, c ClientInterface, name string, r i
+ 	return id, fv1.Checksum{Type: fv1.ChecksumTypeSHA256, Sum: hex.EncodeToString(h.Sum(nil))}, nil
+ }
  
- fail=0
++// Keep small multipart uploads in memory. Larger uploads need one private
++// snapshot so signing and retries can replay non-seekable checksum readers.
++const uploadMemoryLimit = 4 << 20
++
+ // UploadReader sends the contents of r (of length fileSize, named fileName in
+ // the multipart form) to the storage service and returns the file ID. It is the
+ // reader-based form of Upload: a caller that has already opened the file — for
+ // example through an os.Root on the server-side fetch path — passes the open
+ // file directly so no second, path-based open is needed.
+ func (c *client) UploadReader(ctx context.Context, fileName string, r io.Reader, fileSize int64, metadata *map[string]string) (string, error) {
+-	buf := &bytes.Buffer{}
+-	bodyWriter := multipart.NewWriter(buf)
++	if fileSize < 0 || fileSize == math.MaxInt64 {
++		return "", fmt.Errorf("invalid archive size %d", fileSize)
++	}
++	var buf bytes.Buffer
++	var dst io.Writer = &buf
++	var spool *os.File
++	if fileSize > uploadMemoryLimit {
++		f, err := os.CreateTemp("", "fission-upload-*")
++		if err != nil {
++			return "", fmt.Errorf("create upload spool: %w", err)
++		}
++		defer os.Remove(f.Name())
++		defer f.Close()
++		spool, dst = f, f
++	}
++	// Stop at the first extra byte if the source grows during the upload.
++	r = io.LimitReader(r, fileSize+1)
++	bodyWriter := multipart.NewWriter(dst)
+ 	fileWriter, err := bodyWriter.CreateFormFile("uploadfile", fileName)
+ 	if err != nil {
+ 		return "", err
+@@ -287,10 +308,23 @@ func (c *client) UploadReader(ctx context.Context, fileName string, r io.Reader,
+ 		return "", err
+ 	}
  
--for cfg in queue.cfg workflowfold.cfg workflowbranch.cfg eventlogsub.cfg quota.cfg aliasgc.cfg routeowner.cfg aliasowner.cfg aliasrefresh.cfg funcdispatch.cfg poolreplay.cfg; do
-+for cfg in queue.cfg workflowfold.cfg workflowbranch.cfg eventlogsub.cfg quota.cfg aliasgc.cfg routeowner.cfg aliasowner.cfg aliasrefresh.cfg funcdispatch.cfg poolreplay.cfg aliasdrift.cfg; do
-   spec="$(basename "${cfg}" .cfg).tla"
-   echo "=== TLC (must pass): ${cfg} ==="
-   if tlc "${cfg}" "${spec}"; then
-@@ -85,6 +85,9 @@ for pair in "queue-unguarded:NoOrphanedCurrentDelivery" \
-   "funcdispatch-uid:ReplacementProtected" \
-   "funcdispatch-drain:DrainSafe" \
-   "poolreplay-blind:ReplaySafe" \
-+  "aliasdrift-name:NameMapped" \
-+  "aliasdrift-target:Converged" \
-+  "aliasdrift-patch:CurrentWrite" \
-   "aliasrefresh-cascade:StickyCurrent" \
-   "aliasrefresh-sticky:StickyCurrent" \
-   "aliasrefresh-internal:SplitCurrent" \
+-	req, err := http.NewRequest(http.MethodPost, c.url+"/archive", buf)
++	req, err := http.NewRequestWithContext(ctx, http.MethodPost, c.url+"/archive", &buf)
+ 	if err != nil {
+ 		return "", err
+ 	}
++	if spool != nil {
++		length, err := spool.Seek(0, io.SeekCurrent)
++		if err != nil {
++			return "", err
++		}
++		// Section readers have independent offsets even if the transport is
++		// still closing the preceding request while a redirect is prepared.
++		req.GetBody = func() (io.ReadCloser, error) {
++			return io.NopCloser(io.NewSectionReader(spool, 0, length)), nil
++		}
++		req.ContentLength = length
++		req.Body, _ = req.GetBody()
++	}
+ 	req.Header["X-File-Size"] = []string{fmt.Sprintf("%v", fileSize)}
+ 	req.Header["Content-Type"] = []string{contentType}
+ 
+```
+
+**File**: `pkg/storagesvc/client/upload_test.go` (added, +82/-0)
+```diff
+@@ -0,0 +1,82 @@
++// SPDX-FileCopyrightText: The Fission Authors
++//
++// SPDX-License-Identifier: Apache-2.0
++
++package client
++
++import (
++	"crypto/rand"
++	"crypto/sha256"
++	"fmt"
++	"io"
++	"net/http"
++	"net/http/httptest"
++	"os"
++	"strconv"
++	"strings"
++	"testing"
++
++	"github.com/stretchr/testify/assert"
++	"github.com/stretchr/testify/require"
++
++	hmacauth "github.com/fission/fission/pkg/auth/hmac"
++)
++
++func TestUploadSpool(t *testing.T) {
++	dir := t.TempDir()
++	t.Setenv("TMPDIR", dir)
++	t.Setenv("TMP", dir)
++	key := make([]byte, 32)
++	rand.Read(key)
++	const size = uploadMemoryLimit + 1
++	content := strings.Repeat("x", size)
++	verify := hmacauth.ServiceVerifier(key, nil, hmacauth.ServiceStoragesvc, hmacauth.VerifierOpts{SkewSec: 60, SpoolThresholdBytes: uploadMemoryLimit})
++	server := httptest.NewServer(verify(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
++		assert.Greater(t, r.ContentLength, int64(size))
++		assert.Equal(t, strconv.Itoa(size), r.Header.Get("X-File-Size"))
++		reader, err := r.MultipartReader()
++		if !assert.NoError(t, err) {
++			return
++		}
++		part, err := reader.NextPart()
++		if !assert.NoError(t, err) {
++			return
++		}
++		assert.Equal(t, "uploadfile", part.FormName())
++		h := sha256.New()
++		n, err := io.Copy(h, part)
++		assert.NoError(t, err)
++		assert.Equal(t, int64(size), n)
++		assert.Equal(t, fmt.Sprintf("%x", sha256.Sum256([]byte(content))), fmt.Sprintf("%x", h.Sum(nil)))
++		fmt.Fprint(w, `{"id":"archive"}`)
++	})))
++	t.Cleanup(server.Close)
++	for _, tc := range []struct {
++		name   string
++		size   int64
++		reject bool
++	}{
++		{"signed", size, false}, {"rejected", size, true}, {"short", size + 1, false}, {"grew", size - 1, false},
++	} {
++		t.Run(tc.name, func(t *testing.T) {
++			signingKey := key
++			if tc.reject {
++				signingKey = []byte("different")
++			}
++			id, sum, err := UploadWithChecksum(t.Context(), MakeClient(server.URL, signingKey), "archive", strings.NewReader(content), tc.size)
++			switch {
++			case tc.reject:
++				require.ErrorContains(t, err, "401")
++			case tc.size != size:
++				require.ErrorContains(t, err, "archive size changed")
++			default:
++				require.NoError(t, err)
++				assert.Equal(t, "archive", id)
++				assert.Equal(t, fmt.Sprintf("%x", sha256.Sum256([]byte(content))), sum.Sum)
++			}
++			files, err := os.ReadDir(dir)
++			require.NoError(t, err)
++			assert.Empty(t, files)
++		})
++	}
++}
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #3774** (2026-12-22): PoolMgr: preserve Deployment identity and selectors, and keep async delivery pinned during route updates (@sanketsudake)
-- **PR #3773** (2026-12-22): Versioning: detect environment drift and reconcile same-name replacements (@sanketsudake)
-- **PR #3772** (2026-12-22): Executor: retry Function cleanup and preserve warm pods on replay (@sanketsudake)
-- **PR #3770** (2026-12-22): Refresh alias routes and reject versions from a replaced Function (@sanketsudake)
-- **PR #3769** (2026-12-17): integration: stabilize cold Go builds and remove the public proxy dependency (@sanketsudake)
-- **PR #3768** (2026-12-17): Align benchmark dependencies and check both Go modules in CI (@sanketsudake)
+- **PR #3827** (2026-12-26): Recycle functions after runtime tenant configuration changes (@sanketsudake)
+- **PR #3826** (2026-12-26): Bound memory for large storage client uploads (@sanketsudake)
+- **PR #3825** (2026-12-26): Executor: release Function finalizers after tenant offboarding (@sanketsudake)
+- **PR #3824** (2026-12-25): Update Kubernetes clients to v0.38.0 and keep Gateway API v1.7.1 (@sanketsudake)
+- **PR #3823** (closed): chore(deps): bump the go-dependencies group across 1 directory with 6 updates (@dependabot[bot])
+- **PR #3822** (2026-12-25): Update CRD reference generation and isolate Kubernetes tests during rollouts (@sanketsudake)
 
 ---
 
@@ -1493,37 +1166,34 @@ Signed-off-by: Sanket Sudake <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Preserve pool Deployment identity and async version pins
+## X. storagesvc: bound client memory for large signed archive uploads
 
 **RULE**:
-When implementing operations in `.github/workflows/tlc.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in fission/fission. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/internal-auth/00-design.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in fission/fission. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `8f11a1d6`: Preserve pool Deployment identity and async version pins. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4d48c675`: storagesvc: bound client memory for large signed archive uploads. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/tlc.yaml`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/internal-auth/00-design.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-      - 'pkg/executor/executortype/poolmgr/**'
-      - 'pkg/router/async.go'
-      - 'pkg/router/asyncinvoke/deliverer*.go'
-      - 'pkg/executor/executortype/poolmgr/**'
-      - 'pkg/router/async.go'
-      - 'pkg/router/asyncinvoke/deliverer*.go'
+The CLI and fetcher also need writable temporary storage for uploads larger than 4 MiB.
+Each client saves one private multipart copy until the request completes so that signing and sending read identical bytes, even for a non-seekable source.
+Allow space for one archive plus multipart headers per concurrent upload on the client.
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-      - 'pkg/executor/executortype/poolmgr/reconciler*.go'
-      - 'pkg/executor/executortype/poolmgr/reconciler*.go'
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `8f11a1d6` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4d48c675` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

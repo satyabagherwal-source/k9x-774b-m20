@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-26T16:25:39.471Z",
+  "last_updated": "2026-12-26T16:46:10.880Z",
   "total_verified_learnings": 9423,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 41354,
+  "total_items": 41362,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112851,9 +112851,9 @@
       "title": "Research & Knowledge Intelligence: hf-fastino-gliner2.5-decide-learnings Core Invariants",
       "repository": "hf-fastino-gliner2.5-decide-learnings",
       "source_version": "HEAD",
-      "content_hash": "b19c491b9865216a8e93ba2743905e859392135959c3d7611f7d4c6c25b5976a",
+      "content_hash": "10d5dce1df96b3b8f859db0672c4ceda76f5d3d5969fcc216fc146b3802163a6",
       "domain_letter": "D",
-      "persisted_at": "2026-12-23T21:49:38.226Z"
+      "persisted_at": "2026-12-26T16:46:08.625Z"
     },
     "domain_intelligence-content-information-intelligence-iliyami-macsai-learnings-core-invariants": {
       "item_id": "domain_intelligence-content-information-intelligence-iliyami-macsai-learnings-core-invariants",
@@ -239592,8 +239592,8 @@
       "slug": "nucleoidai-nucleoid",
       "platform": "github",
       "source_url": "https://github.com/NucleoidAI/Nucleoid",
-      "source_version": "d4f66ca8",
-      "content_hash": "dd246d25994dfcff198e65a2d685c5cb17bbf0c58b225649bdc32dd32aca7c47",
+      "source_version": "78de1281",
+      "content_hash": "699679591dd8f7abcbec544c6f3fd5bfe667fd96bd5684e8ede57d5485ce3cb0",
       "dossier_path": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "promoted_rules": [
@@ -240616,6 +240616,11 @@
           "number": 16065,
           "title": "Draft NUC 278 Lua-Style Inequality",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16072,
+          "title": "Repeat /arc-dataset rounds by default and run ARC agents on OpenCode only",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -240623,7 +240628,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-26T15:18:35.459Z",
+      "verified_at": "2026-12-26T16:46:00.065Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -240677,10 +240682,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "d4f66ca8",
-      "content_hash": "324193e475e99bf0c7e03f641dbc1fa8d55abb4dcc8e7f63a7a673b1ea1325de",
+      "source_version": "78de1281",
+      "content_hash": "f4ff5407c4e874d327c34279ff1095d2ca76a061a0a0ed98320e0cfb8644fb3f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-26T15:18:37.276Z"
+      "persisted_at": "2026-12-26T16:46:02.459Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -242941,10 +242946,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "d4f66ca8",
-      "content_hash": "1e2c26e997b2a9c92b8709e29b6db4c3a6e7e97f128886c85dd08289bb2e0f4e",
+      "source_version": "78de1281",
+      "content_hash": "7d32631bd14bd08876b989ea5c00cc8bc3f9df06a7090384ac88b78c597623e0",
       "domain_letter": "H",
-      "persisted_at": "2026-12-26T15:18:36.614Z"
+      "persisted_at": "2026-12-26T16:46:01.607Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian",
@@ -258988,8 +258993,8 @@
       "slug": "metalbear-co-mirrord",
       "platform": "github",
       "source_url": "https://github.com/metalbear-co/mirrord",
-      "source_version": "6814dcea",
-      "content_hash": "2d3507465d51437c6fdcfc2241d9630e3848d8f718bcb44f6f60dfbbac668d1f",
+      "source_version": "178d56b7",
+      "content_hash": "4f2934cfe5997fe05fdac0952305750987f732a6184833547f08578e638ca52a",
       "dossier_path": "07_PROJECT_LEARNING/metalbear-co-mirrord-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/metalbear-co-mirrord-learnings.md",
       "promoted_rules": [
@@ -259157,6 +259162,11 @@
           "number": 15963,
           "title": "Upgrade Frida to 17.32.3 to fix crashes under gVisor",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16070,
+          "title": "fail bind and connect with a null address instead of crashing",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -259164,7 +259174,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-25T21:22:01.742Z",
+      "verified_at": "2026-12-26T16:45:44.539Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -259206,10 +259216,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-metalbear-co-mirrord-technical-construction-intelligence-metalbear-co-mirrord-co.md",
       "title": "Technical Construction Intelligence: metalbear-co/mirrord Core Invariants",
       "repository": "metalbear-co/mirrord",
-      "source_version": "6814dcea",
-      "content_hash": "6fad6397da5153133a50142ca27ab24fb00269cb8d25ad3280bef2861e72fcd8",
+      "source_version": "178d56b7",
+      "content_hash": "b6bda18ffb5a1a09801cdcee1fdda49ae1a2a3af10bcfc61e9f4e88a8f044012",
       "domain_letter": "H",
-      "persisted_at": "2026-12-25T21:22:02.971Z"
+      "persisted_at": "2026-12-26T16:45:46.136Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-metalbear-co-mirrord": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-metalbear-co-mirrord",
@@ -259218,10 +259228,10 @@
       "relative_path": "08_VERIFICATION/metalbear-co-mirrord-verification-protocol-empirical-defect-shield-for-metalbear.md",
       "title": "Verification Protocol: Empirical Defect Shield for metalbear-co/mirrord",
       "repository": "metalbear-co/mirrord",
-      "source_version": "6814dcea",
-      "content_hash": "58b4f22c4201f123e92633d27848bfe4b1e5b89ebf18599751a35ab17e27c3bd",
+      "source_version": "178d56b7",
+      "content_hash": "798bcb3ffa9b2a0b810e4e5043aca2545a60e408f702e461c13e2501ce58ba8d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T21:22:03.376Z"
+      "persisted_at": "2026-12-26T16:45:46.669Z"
     },
     "learn-github-run-llama-llama_index": {
       "learning_id": "learn-github-run-llama-llama_index",
@@ -259402,9 +259412,9 @@
       "title": "Technical Construction Intelligence: metalbear-co-mirrord-learnings Core Invariants",
       "repository": "metalbear-co-mirrord-learnings",
       "source_version": "HEAD",
-      "content_hash": "fcdca023c4273387a6b2e1a41df42d59e43d99048c623857f8340b71b6b3b29d",
+      "content_hash": "2b7e5e2bba31b7457d630a01c2f5918e1ee7a5329b3c869ac24713bfbd6c4ed2",
       "domain_letter": "H",
-      "persisted_at": "2026-12-25T21:22:21.315Z"
+      "persisted_at": "2026-12-26T16:46:07.144Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-metalbear-co-mirrord-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-metalbear-co-mirrord-learnings",
@@ -259414,9 +259424,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for metalbear-co-mirrord-learnings",
       "repository": "metalbear-co-mirrord-learnings",
       "source_version": "HEAD",
-      "content_hash": "6629146af5ca9ad537b710fa8a62e51c64adbed613704b24f504319a64dab388",
+      "content_hash": "bda7ef3e8cd2f2cf310103768684f5db7af7d7fadc6b963b1269424ab27c5d27",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T21:22:21.637Z"
+      "persisted_at": "2026-12-26T16:46:07.619Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-dealignai-deepseek-v4-1-flash-uncensored-fp8-": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-dealignai-deepseek-v4-1-flash-uncensored-fp8-",
@@ -309572,7 +309582,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/fastino/GLiNER2.5-Decide",
       "source_version": "hf-fastino-gliner2.5-decide",
-      "content_hash": "ddab9aff3d24f5760b10a3deeb6aaa379e0db08a1458fe0a2bd774a8d55d61b2",
+      "content_hash": "cf518c87849ba875f65d9198faf6a61baace3f3cd8229e215278de782aacfbc5",
       "dossier_path": "07_PROJECT_LEARNING/hf-fastino-gliner2.5-decide-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-fastino-gliner2.5-decide-learnings.md",
       "promoted_rules": [
@@ -309592,7 +309602,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-23T21:49:11.784Z",
+      "verified_at": "2026-12-26T16:45:43.112Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -376118,10 +376128,10 @@
       "relative_path": "12_DECISIONS/ADR-nucleoidai-nucleoid-adr-subsystem-boundary-modular-decoupling-in-nucleoidai-nucl.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "d4f66ca8",
-      "content_hash": "b2f51febb5dea8ec5660ab36750391e474e5f1416f747771e8831399a8c8ade4",
+      "source_version": "78de1281",
+      "content_hash": "04c8dfc3801d8935b89aadd0d41fe232863ec8c6baa13cb68bcd2ae36d8a0cdf",
       "domain_letter": "H",
-      "persisted_at": "2026-12-26T15:18:37.000Z"
+      "persisted_at": "2026-12-26T16:46:02.054Z"
     },
     "rule-10593": {
       "learning_id": "rule-10593",
@@ -531929,8 +531939,8 @@
       "slug": "fission-fission",
       "platform": "github",
       "source_url": "https://github.com/fission/fission",
-      "source_version": "319dac53",
-      "content_hash": "7d3f1b74d7a3f792ac281303cde5c19cc7c468d5c0ed676a280606489e180345",
+      "source_version": "0e712d5c",
+      "content_hash": "c8b321964dee6e09ad8fe57918cc3b26f951ef7e4a18748ec205f92764f4d1c7",
       "dossier_path": "07_PROJECT_LEARNING/fission-fission-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/fission-fission-learnings.md",
       "promoted_rules": [
@@ -531948,6 +531958,11 @@
           "number": 15855,
           "title": "Require Kubernetes 1.34 and update the three integration profiles",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16071,
+          "title": "bound client memory for large signed archive uploads",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -531955,7 +531970,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-25T03:16:14.166Z",
+      "verified_at": "2026-12-26T16:45:52.333Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -532009,10 +532024,10 @@
       "relative_path": "08_VERIFICATION/fission-fission-verification-protocol-empirical-defect-shield-for-fission-fissio.md",
       "title": "Verification Protocol: Empirical Defect Shield for fission/fission",
       "repository": "fission/fission",
-      "source_version": "319dac53",
-      "content_hash": "09d7c83928448f34ab2e43d0a4debc1e98493b25b53f88716ac8b731d8b03816",
+      "source_version": "0e712d5c",
+      "content_hash": "e16999661b7b3278d4b101c46945cf131584385901e342950a4e4d04133cbcf9",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T03:16:15.854Z"
+      "persisted_at": "2026-12-26T16:45:54.371Z"
     },
     "candidate_directive-error-preserve-timeout-cancellation-and-unavailable-http-statuses": {
       "item_id": "candidate_directive-error-preserve-timeout-cancellation-and-unavailable-http-statuses",
@@ -532046,9 +532061,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for fission-fission-learnings",
       "repository": "fission-fission-learnings",
       "source_version": "HEAD",
-      "content_hash": "5378eb7c7fdd07a4549886e6006eb9c2155cb39e75bf4d6838c6af7599e37030",
+      "content_hash": "16e2e9dab9b4321df86d8bcf2758ae529d445767a849419f16333742b98c07b3",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T22:06:19.357Z"
+      "persisted_at": "2026-12-26T16:46:10.880Z"
     },
     "rule-14681": {
       "learning_id": "rule-14681",
@@ -560768,10 +560783,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-fission-fission-architecture-intelligence-fission-fission-core-invariants.md",
       "title": "Architecture Intelligence: fission/fission Core Invariants",
       "repository": "fission/fission",
-      "source_version": "319dac53",
-      "content_hash": "4b73784d71d8275ee3331ae35dec2e697d57d5e8e60158e85acf730011ab6d5a",
+      "source_version": "0e712d5c",
+      "content_hash": "c92c34bae50a121cade1845db026338b892b0d6efdb2d4d3a171865a7ca22d39",
       "domain_letter": "G",
-      "persisted_at": "2026-12-25T03:16:15.468Z"
+      "persisted_at": "2026-12-26T16:45:53.913Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-ista-daslab-muse-glimmer-1-5-30b-gsq-rco-gguf": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-ista-daslab-muse-glimmer-1-5-30b-gsq-rco-gguf",
@@ -560793,9 +560808,9 @@
       "title": "Architecture Intelligence: fission-fission-learnings Core Invariants",
       "repository": "fission-fission-learnings",
       "source_version": "HEAD",
-      "content_hash": "668d582b2ad44918ac9912d7ea4afdea66f3fe6289e2767ee8b4196f9725be8a",
+      "content_hash": "e4c262151e60152ebf633026ba44b18d56a744aeae65566d7412b6aa3a19c54f",
       "domain_letter": "G",
-      "persisted_at": "2026-12-22T15:41:04.858Z"
+      "persisted_at": "2026-12-26T16:46:10.440Z"
     },
     "rule-15461": {
       "learning_id": "rule-15461",
@@ -582656,6 +582671,108 @@
       "content_hash": "f1438c61fcd82f1b346f4507ec6f647ff9c9d9ae54900eda449e146245b20364",
       "domain_letter": "H",
       "persisted_at": "2026-12-26T16:25:36.107Z"
+    },
+    "rule-16070": {
+      "learning_id": "rule-16070",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16070,
+      "title": "fail bind and connect with a null address instead of crashing",
+      "source_url": "https://github.com/metalbear-co/mirrord",
+      "source_version": "178d56b7",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-26T16:45:44.539Z"
+    },
+    "candidate_directive-fail-bind-and-connect-with-a-null-address-instead-of-crashing": {
+      "item_id": "candidate_directive-fail-bind-and-connect-with-a-null-address-instead-of-crashing",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-I0BL-fail-bind-and-connect-with-a-null-address-instead-of-crashing.md",
+      "title": "fail bind and connect with a null address instead of crashing",
+      "repository": "metalbear-co/mirrord",
+      "source_version": "178d56b7",
+      "content_hash": "d256eac29ad4b3d5664229019e729ed269fd9d36bf056d8d890246148e937d47",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-26T16:45:45.634Z"
+    },
+    "rule-16071": {
+      "learning_id": "rule-16071",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16071,
+      "title": "bound client memory for large signed archive uploads",
+      "source_url": "https://github.com/fission/fission",
+      "source_version": "0e712d5c",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-26T16:45:52.333Z"
+    },
+    "candidate_directive-bound-client-memory-for-large-signed-archive-uploads": {
+      "item_id": "candidate_directive-bound-client-memory-for-large-signed-archive-uploads",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-I6CJ-bound-client-memory-for-large-signed-archive-uploads.md",
+      "title": "bound client memory for large signed archive uploads",
+      "repository": "fission/fission",
+      "source_version": "0e712d5c",
+      "content_hash": "9ac8a79106d8bf34a8f55cea101c3e5e3ce5aa2492a7353566d475b96ff15503",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-26T16:45:53.445Z"
+    },
+    "rule-16072": {
+      "learning_id": "rule-16072",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16072,
+      "title": "Repeat /arc-dataset rounds by default and run ARC agents on OpenCode only",
+      "source_url": "https://github.com/NucleoidAI/Nucleoid",
+      "source_version": "78de1281",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-26T16:46:00.065Z"
+    },
+    "candidate_directive-repeat-arc-dataset-rounds-by-default-and-run-arc-agents-on-opencode-only": {
+      "item_id": "candidate_directive-repeat-arc-dataset-rounds-by-default-and-run-arc-agents-on-opencode-only",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ICAP-repeat-arc-dataset-rounds-by-default-and-run-arc-agents-on-opencode-only.md",
+      "title": "Repeat /arc-dataset rounds by default and run ARC agents on OpenCode only",
+      "repository": "NucleoidAI/Nucleoid",
+      "source_version": "78de1281",
+      "content_hash": "7045021400d64974454019d041be92106979cc4ac1c0ca0c205893bca6099746",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-26T16:46:01.155Z"
+    },
+    "candidate_directive-layer-fail-bind-and-connect-with-a-null-address-instead-of-crashing": {
+      "item_id": "candidate_directive-layer-fail-bind-and-connect-with-a-null-address-instead-of-crashing",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-IGIH-layer-fail-bind-and-connect-with-a-null-address-instead-of-crashing.md",
+      "title": "layer: fail bind and connect with a null address instead of crashing",
+      "repository": "metalbear-co-mirrord-learnings",
+      "source_version": "HEAD",
+      "content_hash": "00b267e7debbae8a7fdfc381effa01d2bf4127d4d887b92074ebf8a3961af68a",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-26T16:46:06.618Z"
+    },
+    "candidate_directive-storagesvc-bound-client-memory-for-large-signed-archive-uploads": {
+      "item_id": "candidate_directive-storagesvc-bound-client-memory-for-large-signed-archive-uploads",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-IJ1Z-storagesvc-bound-client-memory-for-large-signed-archive-uploads.md",
+      "title": "storagesvc: bound client memory for large signed archive uploads",
+      "repository": "fission-fission-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ef768f23ed9316c3c230d1b8f9ea065852006ec919fdbfa91a0dbfeeca97334f",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-26T16:46:09.911Z"
     }
   },
   "ai-builder-brain": {

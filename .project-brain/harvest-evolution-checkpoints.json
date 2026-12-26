@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-26T16:25:39.795Z",
+  "last_updated": "2026-12-26T16:46:11.277Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-26T13:40:51.944Z",
@@ -428,7 +428,7 @@
       "staged_for_review": 1
     },
     "metalbear-co-mirrord-learnings.md": {
-      "processed_at": "2026-12-25T21:22:18.352Z",
+      "processed_at": "2026-12-26T16:46:05.757Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -523,7 +523,7 @@
       "staged_for_review": 0
     },
     "fission-fission-learnings.md": {
-      "processed_at": "2026-12-23T22:06:16.402Z",
+      "processed_at": "2026-12-26T16:46:09.162Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1933,7 +1933,7 @@
       "staged_for_review": 1
     },
     "hf-fastino-gliner2.5-decide-learnings.md": {
-      "processed_at": "2026-12-23T21:49:37.631Z",
+      "processed_at": "2026-12-26T16:46:08.051Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -5383,7 +5383,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 13953,
+  "total_dossiers_evaluated": 13956,
   "total_canonical_promoted": 1233,
-  "total_staged_for_review": 10313
+  "total_staged_for_review": 10315
 }

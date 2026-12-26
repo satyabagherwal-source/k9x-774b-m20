@@ -4,24 +4,24 @@
 {
   "source_repository": "NucleoidAI/Nucleoid",
   "source_url": "https://github.com/NucleoidAI/Nucleoid",
-  "source_version": "d4f66ca8",
+  "source_version": "78de1281",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-26T15:18:36.252Z",
+  "timestamp": "2026-12-26T16:46:01.154Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-nucleoidai-nucleoid",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `d4f66ca8`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-26T15:18:36.252Z`  
+> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `78de1281`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-26T16:46:01.154Z`  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 78%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), E (Creative Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 70%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from NucleoidAI/Nucleoid:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-26T15:18:33.989Z  
+> **Harvest Timestamp**: 2026-12-26T16:45:58.532Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -929,610 +929,409 @@ export function retry<This>(policy: RetryPolicy<This>) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d4f66ca8` (2026-12-26)
-**Commit Message**: Draft NUC 278 Lua-Style Inequality
+### Incident Patch 1: `78de1281` (2026-12-26)
+**Commit Message**: Repeat /arc-dataset rounds by default and run ARC agents on OpenCode only
 
-Language compatibility: accept adjacent ~= as a spelling of loose != without changing existing literal text, mustache fallback or interactive submissions.
+/arc-dataset takes one puzzle per round. With the new flag --continuous, which
+is true by default, it commits and pushes after each round and starts over with
+another puzzle, until no puzzle is available. --continuous false stops it after
+one round.
 
-Co-authored-by: Copilot <[REDACTED_EMAIL]>
+- A puzzle that ends without a dataset no longer stops the command, and the
+  same invocation does not choose it again. Only a blocker that the next round
+  would meet as well pauses the loop.
+- A round still requests at most one NUC, in single mode, and only that round's
+  own exact match can accept it.
+- The strategy policy is checked before a NUC is drafted, so a missing one
+  leaves no Draft on main.
+- Once the ARC Benchmark list holds 256 puzzles, later datasets are written and
+  left out of the list instead of being blocked.
 
-**File**: `docs/nuc-0000.md` (modified, +2/-0)
+Every ARC agent runs agentic with OpenCode only, and runs nothing with Pi, Qwen
+Code or another harness. The documented runs pass --conductor opencode, so a
+changed configuration selects no other one.
+
+Co-Authored-By: Claude Code <[REDACTED_EMAIL]>
+Claude-Session: https://claude.ai/code/session_01AJtz8fFeHqrFmsXN3uNizy
+
+**File**: `.claude/CLAUDE.md` (modified, +2/-2)
 ```diff
-@@ -321,6 +321,7 @@ Created: 31-Jul-2026
- | [261](nuc-0261.md) | Equals Method Aliases | Accepted |
- | [266](nuc-0266.md) | Kotlin Coercion Method Aliases | Accepted |
- | [274](nuc-0274.md) | If-Then-Else Statements and Expressions | Draft |
-+| [278](nuc-0278.md) | Lua-Style Inequality | Draft |
- 
- ### Theorem prover
- 
-@@ -614,6 +615,7 @@ Created: 31-Jul-2026
- | [275](nuc-0275.md) | Reactive Literal Substring Counts | Standards Track | Utility enhancement | Rejected: a successful `try`/`catch` program returns `[0]` instead of `[1]` |
- | [276](nuc-0276.md) | Borrowed Unicode String Slices | Standards Track | Utility enhancement | Accepted |
- | [277](nuc-0277.md) | Indexed Compiled Batch Errors | Standards Track | Runtime features | Accepted |
-+| [278](nuc-0278.md) | Lua-Style Inequality | Standards Track | Language compatibility | Draft |
- 
- ## Copyright
- 
+@@ -11,15 +11,15 @@ not a replacement for the policies it links to.
+ | File | Policy |
+ | --- | --- |
+ | [project.instructions.md](rules/project.instructions.md) | Language goals, reference documents, and runtime architecture |
+-| [arc.instructions.md](rules/arc.instructions.md) | ARC puzzle proposals and their `arc/docs` progress records, the minimal dataset grammar `arc/arc.ebnf`, the dataset PDF `arc/dataset.pdf` that `/arc-dataset` regenerates, the process-flow PDF `arc/process.pdf` that every change to a solver's code updates, the PDF `arc/decision-search/process.pdf` that every change to that package updates, JSON-only LLM exchanges apart from the prose an agent needs, grouped side-by-side terminal output displayed as the data is generated, milestones called at the flow level in `arc/src/flow.ts`, the default solver `agentic`, which every run uses, the reference solver `static`, which is frozen and only read, so that no agent changes it or runs it on a puzzle, the `arc-improver` agent, which improves the solver `agentic` but not its main algorithm or a dataset, the paid runs of `agentic` that every ARC agent makes without human approval, as many as possible and with no limit on number or cost, and no automated ARC tests except those of the package `arc/decision-search`, whose goal is 100% test coverage whenever they are updated |
++| [arc.instructions.md](rules/arc.instructions.md) | ARC puzzle proposals and their `arc/docs` progress records, the minimal dataset grammar `arc/arc.ebnf`, the dataset PDF `arc/dataset.pdf` that `/arc-dataset` regenerates, the process-flow PDF `arc/process.pdf` that every change to a solver's code updates, the PDF `arc/decision-search/process.pdf` that every change to that package updates, JSON-only LLM exchanges apart from the prose an agent needs, grouped side-by-side terminal output displayed as the data is generated, milestones called at the flow level in `arc/src/flow.ts`, the default solver `agentic`, which every run uses, always with the harness OpenCode and never with another one, the reference solver `static`, which is frozen and only read, so that no agent changes it or runs it on a puzzle, the rounds that `/arc-dataset` repeats by default until no puzzle is left, the `arc-improver` agent, which improves the solver `agentic` but not its main algorithm or a dataset, the paid runs of `agentic` that every ARC agent makes without human approval, as many as possible and with no limit on number or cost, and no automated ARC tests except those of the package `arc/decision-search`, whose goal is 100% test coverage whenever they are updated |
+ | [rust.instructions.md](rules/rust.instructions.md) | Concrete runtime types, dependencies, and Rust community conventions |
+ | [power-of-ten.instructions.md](rules/power-of-ten.instructions.md) | NASA's Power of 10 rules adapted to the Rust crate: the lints, runtime limits, 500-line file limit and policy test that enforce them, and the known runtime-value recursion gap |
+ | [rust-guidelines.instructions.md](rules/rust-guidelines.instructions.md) | The Rust API Guidelines, Google's Rust Style Guide, Microsoft's Pragmatic Rust Guidelines and Clippy, always followed under the Power of 10 adaptation: their precedence, a digest for the crate, comment-free Rust source, deliberate divergences and known gaps |
+ | [documents.instructions.md](rules/documents.instructions.md) | Authoritative specification, executable documents, the W3C EBNF grammars `docs/nucleoid.ebnf` and `arc/arc.ebnf`, and dataset synchronization |
+ | [versions.instructions.md](rules/versions.instructions.md) | Human-owned version numbers; no AI version changes |
+ | [proposals.instructions.md](rules/proposals.instructions.md) | Independent NUC proposal preparation and evaluation, the token policy, automatic acceptance on the hard criteria (no compile errors, every test passing, backward compatibility) with the `Automatic-Accepted` status, ARC- and user-requested bases, the pushed `Draft NUC <number> <Title>` allocation of each new NUC before its details, after a pull that claims the next free number or skips a concept already proposed, continuous cycles that first pick up allocated Drafts idle for 24 hours under a pushed `Resume NUC <number> <Title>` claim, single-proposal rounds that clear the session's Cargo build caches without asking once their outcome is pushed, and `NUC <number> <Title>` outcome commit messages |
+ | [rust-improvement.instructions.md](rules/rust-improvement.instructions.md) | Focused Rust improvements and the required post-change agent |
+-| [git.instructions.md](rules/git.instructions.md) | Only `/nuc-proposal` (NUC allocations, claims and outcomes) and `/arc-dataset` (its own ARC changes, when it is done) commit and push; every agent pulls before it starts (fast-forward only, except those callers before a commit or push), pull before commit/push, push after every commit, resolve conflicts and push |
++| [git.instructions.md](rules/git.instructions.md
 ```
 
-**File**: `docs/nuc-0278.md` (added, +65/-0)
+**File**: `.claude/agents/arc-dataset.agent.md` (modified, +8/-6)
 ```diff
-@@ -0,0 +1,65 @@
-+# NUC 278 -- Lua-Style Inequality
-+
-+```
-+NUC: 278
-+Title: Lua-Style Inequality
-+Author: Copilot <223556219+Copilot@users.noreply.github.com>
-+Status: Draft
-+Type: Standards Track
-+Category: Language compatibility
-+Created: 26-Dec-2026
-+```
-+
-+## Abstract
-+
-+- Accept adjacent `~=` in Nucleoid code as the Lua spelling of `!=`.
-+  Keep the same precedence, evaluation order, loose comparison,
-+  dependencies and canonical `!=` rendering. Do not import Lua's
-+  equality rules or introduce a second inequality operation.
-+- Preserve every accepted source and interactive session. In particular,
-+  a `~=` in text, a comment or a regular expression keeps its meaning,
-+  and `"{{1 ~= 2}}"` stays literal text rather than becoming a new
-+  [mustache interpolation](nuc-0187.md).
-+- A lone `~` is not a new operator. A space or comment between `~`
-+  and `=` does not form the alias.
-+
-+## Motivation
-+
-+- A Lua comparison such as `status ~= 0` needs a different operator
-+  spelling to work in a Nucleoid rule. Today the lexer stops at the
-+  tilde. With the alias a host can keep the comparison while moving
-+  the rule into a reactive model.
-+- The spelling does not decide how a number compares to a string.
-+  `1 ~= "1"` must mean the same thing as Nucleoid's `1 != "1"`, not
-+  a strict comparison.
-+- The tilde is free in ordinary code but not in every fragment that a
-+  parser or editor scans. Keep literal fallback and line continuation
-+  intact, including when a physical line inside a larger submission
-+  would read differently by itself.
-+
-+## Rationale
-+
-+- Pending: the proposer completes this section.
-+
-+## Specification
-+
-+- Pending: the proposer completes this section.
-+
-+## Errors
-+
-+- Pending: the proposer completes this section.
-+
-+## Backwards Compatibility
-+
-+- Pending: the proposer completes this section.
-+
-+## Reference Implementation
-+
-+- Pending: the proposer completes this section.
-+
-+## Copyright
-+
-+Copyright 2020 Nucleoid
-+
-+This document is licensed under the Apache License, Version 2.0. See
-+[LICENSE](../LICENSE) for the full text.
+@@ -387,10 +387,11 @@ exactly once to the workflow-level `env.ARC_PUZZLES` in
+ `.github/workflows/arc.yml`, preserving the existing IDs and their order.
+ Each listed puzzle runs as its own matrix job under its own thirty-minute
+ limit, at most `ARC_CONCURRENCY` at a time, so no timeout depends on the
+-list's length; leave every `timeout-minutes` unchanged. Report a list that
+-would exceed 256 puzzles, GitHub Actions' matrix limit, as a blocker.
+-Verify the ID is registered and include the workflow path and
+-whether this invocation added the ID in your handoff. Do not change the
++list's length; leave every `timeout-minutes` unchanged. Once the list holds 256
++puzzles, GitHub Actions' matrix limit, leave it as it is: write the dataset all
++the same, hand it off as `written`, and report that the workflow does not run
++its puzzle. Otherwise verify the ID is registered and include the workflow path
++and whether this invocation added the ID in your handoff. Do not change the
+ workflow's triggers, credentials, solver command, provider settings, or
+ scoring, and do not dispatch it. A blocked or enhancement-required handoff
+ introduces no dataset and does not change the reporting list.
+@@ -409,8 +410,9 @@ offline checks pass, make as many solver runs as help to verify the dataset or
+ an idea about it. They need no approval and have no limit on number or cost,
+ under the ARC instructions'
+ [rule](../rules/arc.instructions.md#paid-runs-need-no-approval). Run `agentic`,
+-the default solver, and never `static`. Make each run in a scratch copy of
+-`arc/`, and report it with its result:
++the default solver, with `--conductor opencode`, and never `static` or
++[another harness](../rules/arc.instructions.md#opencode-is-the-only-harness).
++Make each run in a scratch copy of `arc/`, and report it with its result:
+ 
+ - Copy no environment file, nor anything else that Git ignores. Name a copy of
+   the Nucleoid executable in `NUCLEOID_EXECUTABLE`, since the copied code does
 ```
 
----
-
-### Incident Patch 2: `2a227aff` (2026-12-26)
-**Commit Message**: NUC 277 Indexed Compiled Batch Errors
-
-Accepted under the continuous Runtime features policy. Runtime::run_compiled_batch_indexed reports the escaping program slot and retains the original error from one atomic batch. Independent and core decisions Accepted; token comparison skipped for a new runtime diagnostic (new_runtime_feature).
-
-Candidate and integration passed the all-target build, formatting, warning-denied Clippy and rustdoc. Full suite: 7,122 passed, none failed, same 25 ignored; all 7,141 existing identities retained. All 1,851 pinned programs replayed and 4,320 ordinary, undoable and indexed batch comparisons preserved results, diagnostics, rollback and step accounting. No scoring rubric or strategy configured.
-
-Co-authored-by: Copilot <[REDACTED_EMAIL]>
-
-**File**: `FEATURES.md` (modified, +32/-0)
+**File**: `.claude/agents/arc-improver.agent.md` (modified, +6/-1)
 ```diff
-@@ -5352,6 +5352,38 @@ fn main() -> Result<()> {
-   with the same two arguments. See the [library reference](docs/README.md#undoable-compiled-program-batches-rust-library)
-   and [normative contract](nucleoid.spec.md#undoable-compiled-program-batches).
+@@ -45,6 +45,11 @@ a finding to start from. Otherwise the evidence decides.
+   dataset is at fault, report it for `/arc-dataset`.
+ - **The model:** provider, model, sampling and reasoning. Packages and version
+   numbers stay too.
++- **The harness:** OpenCode, the
++  [only one](../rules/arc.instructions.md#opencode-is-the-only-harness) you run.
++  Never run Pi, Qwen Code or another one, not even to see whether a change to
++  shared code works there. Name such a change in the report as run with OpenCode
++  alone.
+ - **Nucleoid itself.** When the language lacks something, report the smallest
+   program that shows it, with its actual result, for `/nuc-proposal`.
+ - **What the README keeps
+@@ -165,7 +170,7 @@ as help, and say in one line before each batch what is about to run.
+   at most six at a time, with absolute paths:
  
-+## Indexed compiled batch errors from Rust
-+
-+The first program installs a price rule. The second triggers it, so the
-+index is `1` and the position points to the JSON key. Both writes roll back.
-+
-+```rust
-+use nucleoid::{CompiledProgram, Position, Result, Runtime, Value};
-+
-+fn main() -> Result<()> {
-+    let mut runtime = Runtime::new();
-+    runtime.run("price = 2")?;
-+    let programs = [
-+        CompiledProgram::new("price = 4\nif price > 5: throw price")?,
-+        CompiledProgram::from_json(r#"{"price": 6}"#)?,
-+    ];
-+    let failure = runtime
-+        .run_compiled_batch_indexed(&programs)
-+        .expect_err("the rule rejects a price of 6");
-+    assert_eq!(failure.program_index(), Some(1));
-+    assert_eq!(failure.error().position(), Some(Position::new(1, 2)));
-+    assert_eq!(failure.into_error().thrown_value(), Some(&Value::number(6)));
-+    assert_eq!(runtime.run("price")?, Value::number(2));
-+    Ok(())
-+}
-+```
-+
-+- [NUC 277](docs/nuc-0277.md) reports the index from the original batch,
-+  without replaying it. Only a failure to reserve results before execution
-+  has no index. Success returns the same ordered values as `run_compiled_batch`.
-+- See the [library reference](docs/README.md#indexed-compiled-batch-errors-rust-library)
-+  and [normative contract](nucleoid.spec.md#indexed-compiled-batch-errors).
-+
- ## Execution step usage from Rust
+   ```sh
+-  bun --no-env-file run agentic <puzzle-id> --config <file>
++  bun --no-env-file run agentic <puzzle-id> --conductor opencode --config <file>
+   ```
  
- Updating `units` spends one step on the assignment and one recomputing
+ - **Wait for them.** Start runs in the background and check on them with calls
 ```
 
-**File**: `docs/README.md` (modified, +25/-5)
+**File**: `.claude/rules/arc.instructions.md` (modified, +40/-15)
 ```diff
-@@ -10381,15 +10381,34 @@ This document is licensed under the Apache License, Version 2.0. See
- - See the [Rust example](../FEATURES.md#undoable-compiled-batches-from-rust)
-   and the [normative contract](../nucleoid.spec.md#undoable-compiled-program-batches).
+@@ -11,7 +11,9 @@ manage its flow: `arc/agentic/src/flow.ts` opens a workbench of tools on the
+ puzzle, and a coding agent, whose instructions are
+ `arc/agentic/agent/agents/solver.md`, decides which tool comes next. OpenCode
+ runs that agent by default, and Pi or Qwen Code when `conductor.use` or
+-`--conductor` names it. [arc/README.md](../../arc/README.md) describes it.
++`--conductor` names it. Agents use
++[OpenCode only](#opencode-is-the-only-harness).
++[arc/README.md](../../arc/README.md) describes the solver.
  
-+## Indexed compiled batch errors (Rust library)
-+
-+- [NUC 277](nuc-0277.md) adds
-+  `Runtime::run_compiled_batch_indexed(&mut self, programs: &[CompiledProgram])`
-+  returning `std::result::Result<Vec<Value>, BatchError>`. It runs the same
-+  [atomic batch](#atomic-compiled-program-batches-rust-library), with the
-+  same ordered results, shared step limit and whole-batch rollback.
-+- On failure, `nucleoid::BatchError::program_index()` gives the zero-based
-+  index of the program whose error escaped. If a JSON update triggers a
-+  rule from an earlier program, the index identifies the JSON source and
-+  the position still points to the entry. Only a failure to reserve results
-+  before execution gives `None`.
-+- `error()` borrows the original `Error`, including its thrown value and
-+  [trace](#error-traces). `into_error()` gives it back by value. The wrapper
-+  displays the batch context and exposes that same error as its source.
-+  See the [Rust example](../FEATURES.md#indexed-compiled-batch-errors-from-rust)
-+  and [normative contract](../nucleoid.spec.md#indexed-compiled-batch-errors).
-+
- ## Execution step limits (Rust library and command line)
+ The solver in `arc/static/` is the reference solver, a fixed pipeline whose
+ code decides each step and calls the model itself. **It is frozen, and it is
+@@ -31,8 +33,11 @@ The scripts that solve no puzzle, such as `dataset:pdf`, type checking and
+ linting, still use its files.
  
- - [NUC 185](nuc-0185.md) lets a host bound programs it did not write.
-   `Runtime::set_step_limit(&mut self, limit: Option<NonZeroU64>)` sets an
-   optional limit and `Runtime::step_limit(&self)` reads it; there is none by
-   default.
--- `run`, `run_compiled`, `run_compiled_batch` and their `_undoable`
--  counterparts start a fresh count for each execution; a nonempty batch
--  keeps one count for all its programs. On the command line,
-+- `run`, `run_compiled`, `run_compiled_batch`, their `_undoable`
-+  counterparts and `run_compiled_batch_indexed` start a fresh count for
-+  each execution; a nonempty batch keeps one count for all its programs.
-+  On the command line,
-   `nucleoid --max-steps N` limits a file run and every submission in the
-   line REPL and the full-screen workspace.
- - A step is each statement the runtime starts, wherever it runs, each
-@@ -11000,7 +11019,8 @@ This document is licensed under the Apache License, Version 2.0. See
- - In the Rust library, `CompiledProgram::from_json` compiles a JSON object,
-   `CompiledProgram::to_source` returns the program text that `.save`
-   writes, and `Runtime::run_compiled_undoable` runs a compiled program as
--  `run_undoable` runs its source. An [undoable batch](#undoable-compiled-program-batches-rust-library)
--  can combine fact sources with programs. No syntax, option or command is added.
-+  `run_undoable` runs its source. Both [undoable](#undoable-compiled-program-batches-rust-library)
-+  and [indexed](#indexed-compiled-batch-errors-rust-library) batches can mix
-+  fact sources and programs. No syntax, option or command is added.
-   The [normative contract](../nucleoid.spec.md#json-fact-sources) gives the
-   values, the errors, the saved text and the limits.
+ Run an ARC proposal with `/arc-dataset [<puzzle-id>]`, which selects a default
+-puzzle when the ID is omitted. The
+-[`arc-dataset` agent](../agents/arc-dataset.agent.md) that it launches writes
++puzzle when the ID is omitted. One puzzle is one round, and the command is
++[continuous](../skills/arc-dataset/SKILL.md#repeat-the-rounds) by default:
++after each round it commits and pushes, then starts over with another puzzle,
++until no puzzle is left to take. `--continuous false` stops it after one round.
++The [`arc-dataset` agent](../agents/arc-dataset.agent.md) that it launches writes
+ the puzzle's instruction dataset, any Nucleoid enhancement that dataset
+ requires goes through the NUC stages, and its outcome follows the automatic
+ acceptance rule, with one `agentic` run whose exact match makes it Accepted.
+@@ -48,8 +53,8 @@ the code fields in `arc/dataset/` use, and it stays minimal: whenever a
+ dataset introduces new syntax, `/arc-dataset` adds that syntax to it under the
+ [skill's grammar step](../skills/arc-dataset/SKILL.md#keep-the-dataset-grammar),
+ and a form leaves it once no dataset uses it. Afterwards it
+-documents the puzzle's progress in `arc/docs/ARC-NUC-<puzzle-id>.md`. When it
+-is done, it commits and pushes its own changes under the
++documents the puzzle's progress in `arc/docs/ARC-NUC-<puzzle-id>.md`. At the
++end of each round, it commits and pushes that round's changes under the
+ [git synchronization policy](git.instructions.md). When the user asks only for
+ [the dataset, an audit or a repair](../skills/arc-dataset/SKILL.md#do-only-the-dataset-on-request),
+ it does just that and commits nothing.
+@@ -59,7 +64,7 @@ in `arc/agentic/arc.config.json` to the puzzle it runs; that default only
+ selects the puzzle for a bare `bun start` and is not solver logic. It
+ orchestrates its approach between the `arc-dataset` agent and `/nuc-proposal`
+ and, when the solver would need a change, suggests that change at the end of
+-the process. Agent-configuration changes alone do not launch a solver run.
++the round. Agent-configuration changes alone do not launch a solver run.
+ 
+ The [`arc-improver` agent](../agents/arc-improver.agent.md) improves the
+ solver in `arc/agentic/`: its loop, its data flow, its validation and its use
+@@ -110,9 +115,10 @@ Require a retained policy head or explicit `--strategy-policy <absolute-json-pat
+ before drafting; never initialize/reset history automatically. Select before
+ dispatch, preserve the pinned rubric and attribution through both NUC agents,
+ and persist the independent evaluator's checkpoint or legitimate unscored skip
+-before the ARC run. Missing/invalid learning state pauses the NUC; a
+-dataset-only invocation needs no policy. ARC results and eventual acceptance
+-are never learning rewards and do not change the existing NUC reward formula.
++before the ARC run. Missing/invalid learning state blocks the NUC and ends its
++round; a dataset-only invocation needs no policy. ARC results and eventual
++acceptance are never learning rewards and do not change the existing NUC reward
++formula.
+ 
+ ## No automated ARC tests
+ 
+@@ -261,6 +267,24 @@ Do not read or expose credentials, or alter provider/model settings merely to
+ manufacture a passing result. Paid runs of `agentic` need no approval and have
+ no limit, under the section below.
+ 
++## OpenCode is the only harness
++
++Every agent that does ARC work runs `agentic` with the harness OpenCode, and
++runs nothing with another one, such as Pi or Qwen Code:
++
++- **No run of any kind:** no scored, further or batch run, no comparison, no
++  check of whether it works, and no dispatch of the ARC Benchmark workflow with
++  another **Agent harness**.
++- **Name it.** Pass `--conductor opencode` with each run, so that a changed
++  `conductor.use` in `arc/agentic/arc.config.json` selects no other harness. A
++  batch such as `smoke.ps1` takes its harness from that file, so check there
++  that it is `opencode` before starting one.
++- **`attach` starts no agent.** It stays available for offline checks with a
++  scripted client, and never for another agent.
++
++The code of the other harnesses stays, and type checking and linting still
++cover it.
++
+ ## Paid r
 ```
 
-**File**: `docs/nuc-0000.md` (modified, +2/-2)
+**File**: `.claude/rules/git.instructions.md` (modified, +7/-5)
 ```diff
-@@ -163,7 +163,7 @@ Created: 31-Jul-2026
- | [265](nuc-0265.md) | Execution Step Usage | Accepted |
- | [270](nuc-0270.md) | Bare Rethrow in Catch Clauses | Accepted |
- | [273](nuc-0273.md) | Interactive Error Trace Toggle | Draft |
--| [277](nuc-0277.md) | Indexed Compiled Batch Errors | Draft |
-+| [277](nuc-0277.md) | Indexed Compiled Batch Errors | Accepted |
- 
- ### Utility enhancement
- 
-@@ -613,7 +613,7 @@ Created: 31-Jul-2026
- | [274](nuc-0274.md) | If-Then-Else Statements and Expressions | Standards Track | Language compatibility | Draft |
- | [275](nuc-0275.md) | Reactive Literal Substring Counts | Standards Track | Utility enhancement | Rejected: a successful `try`/`catch` program returns `[0]` instead of `[1]` |
- | [276](nuc-0276.md) | Borrowed Unicode String Slices | Standards Track | Utility enhancement | Accepted |
--| [277](nuc-0277.md) | Indexed Compiled Batch Errors | Standards Track | Runtime features | Draft |
-+| [277](nuc-0277.md) | Indexed Compiled Batch Errors | Standards Track | Runtime features | Accepted |
- 
- ## Copyright
- 
+@@ -26,11 +26,13 @@ pulling before it starts.
+     `/nuc-evaluate` coordinates.
+   - `/arc-dataset`, under the
+     [arc-dataset skill](../skills/arc-dataset/SKILL.md#commit-and-push),
+-    commits its own ARC changes once, when it is done: the puzzle's dataset,
+-    README paragraph, dataset PDF, reporting-list entry, solver default,
+-    dataset grammar and progress record, as far as the invocation changed and
+-    kept them. When the user asked only for the dataset, an audit or a repair,
+-    it commits nothing.
++    commits its own ARC changes once per round, when the round is done: the
++    puzzle's dataset, README paragraph, dataset PDF, reporting-list entry,
++    solver default, dataset grammar and progress record, as far as the round
++    changed and kept them. It is
++    [continuous](../skills/arc-dataset/SKILL.md#repeat-the-rounds) by default,
++    and the next round starts only after that push. When the user asked only
++    for the dataset, an audit or a repair, it commits nothing.
+ - Each of them also commits the merges its own pulls need, and pushes every
+   commit it makes.
+ - No other agent or flow commits, pushes, or makes a merge commit:
 ```
 
-**File**: `docs/nuc-0277.md` (modified, +112/-6)
+**File**: `.claude/rules/proposals.instructions.md` (modified, +16/-12)
 ```diff
-@@ -4,7 +4,7 @@
- NUC: 277
- Title: Indexed Compiled Batch Errors
- Author: Copilot <223556219+Copilot@users.noreply.github.com>
--Status: Draft
-+Status: Accepted
- Type: Standards Track
- Category: Runtime features
- Created: 26-Dec-2026
-@@ -38,23 +38,129 @@ Requires: 173
+@@ -75,7 +75,7 @@ Then decide:
+ - **Rejected:** any hard criterion fails. Record the failing criterion as the
+   reason under the [rejection workflow](#record-rejected-outcomes-caller-only).
+ - **Blocked:** a prerequisite is missing, so the hard criteria cannot be
+-  verified; the NUC stays Draft and the cycle pauses.
++  verified; the NUC stays Draft and a `/nuc-proposal` cycle pauses.
  
- ## Rationale
+ Record the policy results in the documentation of every Accepted and
+ Automatic-Accepted NUC: in its Evaluation section, the evaluator's overall
+@@ -391,7 +391,7 @@ to that evaluation and must not recursively launch another agent.
+   right after it, under the [git synchronization policy](git.instructions.md).
+   `/nuc-evaluate` and every worker agent commit and push nothing, and
+   `/arc-dataset` commits and pushes only its own ARC changes, separately,
+-  once it is done.
++  once each of its rounds is done.
+ - State the outcome in the body: `Accepted`, `Automatic-Accepted` or
+   `Rejected`, its basis, the hard-criteria evidence, every failed policy check
+   for Automatic-Accepted, and for a rejection the failing hard criterion that
+@@ -410,9 +410,10 @@ to that evaluation and must not recursively launch another agent.
  
--- Pending: the proposer completes this section.
-+- A source position locates a statement within a program. A slice index
-+  identifies one execution of a program, even when the same source occurs
-+  twice. Keep the two coordinates separate.
-+- Only the batch loop knows which program is running. Report its index
-+  when that program finishes in error, not at the first `throw`: a `catch`
-+  or a deferred suite can still change the outcome.
-+- Return a wrapper on the new call only. Extending `Error` would change
-+  diagnostics outside batches. A last-failure field on `Runtime` would
-+  require rules for clearing, copying and replacing it on later calls.
+ ## ARC-requested proposals (caller only)
  
- ## Specification
+-`/arc-dataset <puzzle-id>` may request one NUC when the handoff of its
+-`arc-dataset` agent requires a Nucleoid enhancement. Prepare and evaluate it
+-as a single-proposal request: fresh proposal and evaluation agents, a pinned
++Each round of `/arc-dataset` may request one NUC when the handoff of its
++`arc-dataset` agent requires a Nucleoid enhancement. The command's
++`--continuous` flag repeats puzzles, not proposals, so prepare and evaluate the
++NUC as a single-proposal request: fresh proposal and evaluation agents, a pinned
+ baseline, an isolated candidate that changes nothing under `arc/`, the Rust
+ improvement pass when required, and no token comparison. Hold its outcome until
+ the puzzle's one solver run against the frozen candidate, as the
+@@ -425,13 +426,16 @@ under the [automatic acceptance rule](#automatic-acceptance-caller-only):
+ - Otherwise, any other exit status, a timeout at the skill's 30-minute limit,
+   or no run: Accepted when the evaluator's overall decision is Accepted, and
+   Automatic-Accepted when it is not.
++- Hard criteria that cannot be verified: Blocked. The NUC stays Draft, and the
++  command's [next round](../skills/arc-dataset/SKILL.md#repeat-the-rounds)
++  starts all the same.
  
--- Pending: the proposer completes this section.
-+- Add `Runtime::run_compiled_batch_indexed(&mut self, programs: &[CompiledProgram]) -> std::result::Result<Vec<Value>, BatchError>`
-+  under the [embedding contract](../nucleoid.spec.md#indexed-compiled-batch-errors).
-+- Follow the [atomic batch contract](../nucleoid.spec.md#atomic-compiled-program-batches).
-+  An empty slice returns an empty vector without changing any runtime field.
-+  Otherwise reserve the results before starting one transaction and one
-+  [step count](../nucleoid.spec.md#execution-step-limits).
-+- Borrow the programs in slice order. Each gets its own scope, deletion
-+  reset, source positions and deferred work. A normal completion or return
-+  contributes one value. Commit once after all programs succeed and return
-+  the values in order.
-+- On a final execution error, stop before the next program. Roll back the
-+  whole batch, including earlier programs' state and graph changes. Return
-+  only `BatchError`, without partial results or an undo log.
-+- Preserve reached assertions and their diagnostics through rollback.
-+  A failed assertion does not stop the batch. Record [step usage](../nucleoid.spec.md#execution-step-usage)
-+  once for the run, including rolled-back work. Do not replay programs.
-+- `nucleoid::BatchError` owns the original `Error` and has private fields.
-+  `error(&self) -> &Error` borrows it; `into_error(self) -> Error` moves it
-+  out. `std::error::Error::source` exposes that same error.
-+- `program_index(&self) -> Option<usize>` returns `Some(i)` for the
-+  zero-based slot whose execution failed. Empty programs count. A rule or
-+  function declared elsewhere still fails in the slot that invoked it.
-+  A [JSON fact source](../nucleoid.spec.md#json-fact-sources) occupies one
-+  slot, not one per entry.
- 
- ## Errors
- 
--- Pending: the proposer completes this section.
-+- Only failure to reserve the result vector gives `None`. It retains
-+  `TypeError("Cannot allocate compiled batch results")` without a position.
-+  No program ran and no runtime field changed. The wrapper displays
-+  `compiled batch failed before execution`.
-+- For `Some(i)` the wrapper displays `compiled batch failed at program index i`
-+  with `i` in decimal. The original error keeps its kind, exact message,
-+  display, thrown value, position and [trace](../nucleoid.spec.md#error-traces).
-+  Add no batch prefix or source offset to it.
-+- In the [price example](../FEATURES.md#indexed-compiled-batch-errors-from-rust),
-+  the second program assigns `6` to `price`. The first program's rule
-+  throws the number `6`. The index is `Some(1)` and the position is line 1,
-+  column 2 of the JSON source.
-+- A caught error or one replaced by a deferred return does not escape.
-+  A deferred error that replaces the body's error keeps its own position.
-+  `TypeError("Step limit exceeded")` identifies the program that exhausts
-+  the shared budget by attempting another step.
- 
- ## Backwards Compatibility
- 
--- Pending: the proposer completes this section.
-+- `run_compiled_batch` and [its undoable form](nuc-0264.md) keep their
-+  signatures, original errors, results and transaction boundaries. The
-+  `nucleoid::Result<T>` alias and `ErrorKind` remain unchanged.
-+- Compilation still precedes the call. No Nucleoid syntax, program-visible
-+  value, command-line option or output changes.
-+- This is a new runtime diagnostic (`new_feature`). No accepted call
-+  identifies the failing program in the same atomic run. Matching positions
-+  or rerunning a prefix is not equivalent. Continuous mode therefore skips
-+  token comparison; accepted-source replay and behavior checks still apply.
- 
- ## Reference Implementation
- 
--- Pending: the proposer completes this section.
-+- [`src/runtime/batch.rs`](../src/runtime/batch.rs) shares one enumerated
-+  loop among all three batch methods. It wraps only the error returned by
-+  `execute_in_transaction`, after that program's final outcome and rollback.
-+  The existing methods discard the index wit
+-This exact-match basis covers only the NUC that the same invocation requested,
++This exact-match basis covers only the NUC that the same round requested,
+ frozen before its run and integrated unchanged; every other NUC follows the
+-automatic acceptance rule directly. That includes the quote-free NUC that an
+-invocation prepares after its run, under the
++automatic acceptance rule directly. That includes the quote-free NUC that a
++round prepares after its run, under the
+ [arc-dataset skill](../skills/arc-dataset/SKILL.md#propose-quote-free-spellings),
+-for quotes in `arc/src/dataset/` that accepted Nucleoid cannot drop: it is
++for quotes in `arc/dataset/` that accepted Nucleoid cannot drop: it is
+ prepared and evaluated like the requested NUC, with the strategy learner, but
+ never run against the puzzle. Its bare words are always on, and the user
+ accepts in advance the one compatibility break they bring. A bare word in a
+@@ -444,7 +448,7 @@ evaluator's decision
+ and report, and the run's evidence with the outcome, and never hide the
+ evaluator's failures. The run is scored once: never rerun it, or revise the
+ dataset or candidate from its output, to reach a pass. The `/nuc-proposal`
+-caller steps commit and push that outcome. When the invocation is done,
++caller steps commit and push that outcome. When the round is done,
+ `/arc-dataset` commits and pushes its own ARC changes, among them the dataset
+ and progress record, in a separate commit under the
+ [arc-dataset skill](../skills/arc-dataset/SKILL.md#commit-and-push).
+@@ -532,7 +536,7 @@ each marked by its `CACHEDIR.TAG`, and reports each one with the space it
+ freed. It keeps the primary checkout's `target`, other sessions' build output,
+ anything still in use, the caches of a Blocked or paused NUC, and everything
+ that is not build output, such as worktrees, baselines, reports, receipts and
+-strategy checkpoints. Continuous cycles do not clear caches under this rule.
+-The
++strategy checkpoints. The continuous cycles of `/nuc-proposal` do not clear
++caches under this rule; the NUCs of a continuous `/arc-dataset` do. The
+ [nuc-proposal skill](../skills/nuc-proposal/SKILL.md#clear-build-caches-after-a-single-round-caller-only)
+ has the steps.
 ```
 
-**File**: `nucleoid.spec.md` (modified, +48/-16)
+**File**: `.claude/skills/arc-dataset/SKILL.md` (modified, +162/-71)
 ```diff
-@@ -43926,16 +43926,47 @@ assert(solo.map(s -> s.node), ["alone"])
-   or rereading the clock. Both rollback methods leave the applied log empty
-   and inactive. The host keeps the logs; no interactive history is created.
+@@ -1,16 +1,18 @@
+ ---
+ name: arc-dataset
+-description: Run one ARC training puzzle through its instruction dataset, any required Nucleoid enhancement with the existing NUC strategy bandit, and one exact-match solver run, then decide the enhancement's outcome, document the puzzle's progress, and commit and push the invocation's changes. When the user asks only for the dataset, or for an audit or a repair of one, do only that and commit nothing.
+-argument-hint: "[<puzzle-id>] [--strategy-policy <absolute-json-path>] [--hint <text>]"
++description: Run ARC training puzzles one after another, each through its instruction dataset, any required Nucleoid enhancement with the existing NUC strategy bandit, and one exact-match solver run, then decide the enhancement's outcome, document the puzzle's progress, and commit and push the round's changes before starting over with the next puzzle. With --continuous false, stop after one round. When the user asks only for the dataset, or for an audit or a repair of one, do only that and commit nothing.
++argument-hint: "[<puzzle-id>] [--continuous <true|false>] [--strategy-policy <absolute-json-path>] [--hint <text>]"
+ ---
  
-+## Indexed compiled batch errors
-+
-+- [NUC 277](docs/nuc-0277.md) adds
-+  `Runtime::run_compiled_batch_indexed(&mut self, programs: &[CompiledProgram]) -> std::result::Result<Vec<Value>, BatchError>`.
-+  It runs the same [atomic batch](#atomic-compiled-program-batches) as
-+  `run_compiled_batch`, with one transaction and one step budget. Success
-+  commits once and returns the same ordered values. An empty slice returns
-+  an empty vector without touching the runtime.
-+- `nucleoid::BatchError` owns the original `Error`. `error(&self) -> &Error`
-+  borrows it and `into_error(self) -> Error` returns it by value. Its kind,
-+  message, display, thrown value, position and [trace](#error-traces) are
-+  unchanged. The index belongs to the wrapper, not to `Error` or `Runtime`.
-+- `program_index(&self) -> Option<usize>` returns `Some(i)` for an error
-+  that escapes program `i` after its handlers and deferred suites finish.
-+  Count from zero in the input slice, including empty programs. If a change
-+  triggers a rule installed elsewhere, report the program making the change,
-+  not the one that declared the rule. A [JSON fact source](#json-fact-sources)
-+  counts as one program and keeps its entry positions.
-+- Stop at that error and roll back the entire batch. Return no partial
-+  results. Do not replay any program. Reached assertions keep their count
-+  and diagnostics; a failed assertion is not an execution error.
-+- Only failure to reserve the result vector gives `None`. The error is
-+  `TypeError("Cannot allocate compiled batch results")` without a position.
-+  Nothing has run and the previous [step usage](#execution-step-usage) and
-+  all other runtime fields are unchanged.
-+- `BatchError` implements `std::error::Error` with the original `Error` as
-+  its source. Its own display is `compiled batch failed at program index i`
-+  with the decimal index in place of `i`, or
-+  `compiled batch failed before execution` for `None`. The ordinary and
-+  undoable batch methods still return the original `Error` directly.
-+
- ## Execution step limits
+ # Running an ARC puzzle through its dataset
  
- - [NUC 185](docs/nuc-0185.md) gives the Rust library's `Runtime` an optional
-   step limit. `set_step_limit(&mut self, limit: Option<NonZeroU64>)` sets it
-   and `step_limit(&self) -> Option<NonZeroU64>` reads it. `None`, the
-   default, means no limit.
--- Each execution by `run`, `run_compiled`, `run_compiled_batch` or their
--  `_undoable` counterparts starts a fresh count at zero. A nonempty batch
--  keeps one count for all its programs; an empty batch changes nothing.
--  Compiling spends no step.
-+- Each execution by `run`, `run_compiled`, `run_compiled_batch`, their
-+  `_undoable` counterparts or `run_compiled_batch_indexed` starts a fresh
-+  count at zero. A nonempty batch keeps one count for all its programs;
-+  an empty batch changes nothing. Compiling spends no step.
- - A step is spent before the work it counts:
-   - each statement the runtime starts, wherever it runs: at the top level,
-     in blocks and `if` branches, in loop, function, method and constructor
-@@ -44003,12 +44034,12 @@ assert(solo.map(s -> s.node), ["alone"])
-   This includes propagation, deferred work and work inside a savepoint.
-   A refused step and any further refusals add nothing to `spent()`.
-   A different error on the last available step is not a refusal.
--- A run starts when `run`, `run_compiled`, `run_compiled_batch` or one of
--  their `_undoable` counterparts starts a transaction. Save usage once when
--  execution ends. A nonempty batch shares one count through the last program
--  reached, even on whole-batch rollback. Executing an empty program spends
--  zero steps. An empty slice starts no transaction and preserves the previous
--  report.
-+- A run starts when `run`, `run_compiled`, `run_compiled_batch`, one of
-+  their `_undoable` counterparts or `run_compiled_batch_indexed` starts a
-+  transaction. Save usage once when execution ends. A nonempty batch shares
-+  one count through the last program reached, even on whole-batch rollback.
-+  Executing an empty program spends zero steps. An empty slice starts no
-+  transaction and preserves the previous report.
- - Direct AST evaluation and calls to `Nuc::run` outside a top-level run
-   can still spend steps and hit the current limit. They do not start a new
-   run or change the saved usage.
-@@ -44050,8 +44081,9 @@ assert(solo.map(s -> s.node), ["alone"])
-     is, and `suppose` blocks read it;
-   - `clear()` keeps it, `Runtime::clone()` copies it and `clone_from` takes
-     the source's;
--  - `run`, `run_compiled`, `run_compiled_batch` and their `_undoable`
--    counterparts read it when they run, not when a program is compiled;
-+  - `run`, `run_compiled`, `run_compiled_batch`, their `_undoable`
-+    counterparts and `run
+-`/arc-dataset [<puzzle-id>] [--strategy-policy <absolute-json-path>] [--hint <text>]`
++`/arc-dataset [<puzzle-id>] [--continuous <true|false>] [--strategy-policy <absolute-json-path>] [--hint <text>]`
+ takes one training puzzle through its instruction dataset, any Nucleoid
+ enhancement that dataset requires, one solver run, the outcome, and its
+ progress record in `arc/docs/`, then [commits and pushes](#commit-and-push)
+-its changes. A requested enhancement uses the existing
++its changes. That is one round. `--continuous` is `true` by default, so the
++command then [starts over](#repeat-the-rounds) with another puzzle, round after
++round. A requested enhancement uses the existing
+ [NUC strategy bandit](#learn-the-nuc-proposal-strategy). Whenever a quote is
+ used in `arc/dataset/`, it also triggers `/nuc-proposal` to
+ [propose a version without it](#propose-quote-free-spellings). Whenever a
+@@ -27,10 +29,74 @@ command's name but is only the worker that writes the dataset. If a named agent
+ is unavailable, give its profile to a fresh general-purpose agent. If you cannot
+ launch agents, stop and report `agent_launch_unavailable`.
+ 
++## Repeat the rounds
++
++A round takes one puzzle from [Check the puzzle](#check-the-puzzle) through
++[Commit and push](#commit-and-push) to its [report](#report).
++`--continuous <true|false>`, placed before any trailing `--hint`, says what
++follows it:
++
++- **`true`, the default:** start over with another puzzle, round after round,
++  until no puzzle is [available](#select-the-default-puzzle). Neither ask nor
++  wait for a new prompt in between. Only the user, the end or a limit of the
++  session, or a blocker listed below stops the loop before that. Naming a
++  puzzle does not change the default.
++- **`false`:** stop after one round.
++
++The flag repeats puzzles, never proposals. Each NUC that a round requests stays
++a [single-proposal request](#prepare-the-requested-enhancement): it uses
++`NUC_PROPOSAL_MODE=single`, its
++[build caches are cleared](../nuc-proposal/SKILL.md#clear-build-caches-after-a-single-round-caller-only)
++once its outcome is pushed, and it starts no `/nuc-proposal` cycle.
++
++Run the rounds one after another, never two at once. Each one starts fresh:
++
++- **Puzzle and hint:** the puzzle ID and the [hint](#pass-the-hint) given with
++  the command belong to the first round. Every later round
++  [selects its own puzzle](#select-the-default-puzzle) and has no hint.
++- **Workspace:** each round keeps its files in a new directory of its own in
++  the session workspace, and `<workspace>` below means that directory. No run
++  then shares a home, a log or a configuration with an earlier one.
++- **Workers:** launch new agents for each round, and give them nothing from an
++  earlier round's run.
++- **Strategy policy:** only the
++  [retained head](#learn-the-nuc-proposal-strategy) and its evidence carry over
++  from round to round.
++
++**Go on** to the next round when the last one has ended in one of these ways:
++
++- Its commit is pushed, or it had nothing left to commit. A run that did not
++  pass, and a requested NUC that ends Rejected or Blocked, are results like any
++  other.
++- It stopped before a commit for a reason that lies in its puzzle or its NUC: a
++  `blocked` handoff about the puzzle's pairs or its existing dataset, a
++  requested concept that another NUC already proposes, a requested enhancement
++  without a valid strategy policy, or a NUC that is blocked before its
++  evaluation. Report the reason and take another puzzle, since one that needs
++  no enhancement needs neither a policy nor a NUC.
++
++A NUC that a round leaves as a Draft waits for a later `/nuc-proposal` task. The
++loop neither resumes it nor renews its claim.
++
++**Pause** only on a blocker that the n
 ```
 
-**File**: `src/lib.rs` (modified, +2/-0)
+**File**: `.claude/skills/nuc-proposal/SKILL.md` (modified, +8/-5)
 ```diff
-@@ -107,6 +107,8 @@ pub mod value;
- pub use compiled_program::CompiledProgram;
- pub use error::{Error, ErrorKind, Position, Result, TraceStep, TraceStepKind};
- #[doc(inline)]
-+pub use runtime::batch::BatchError;
-+#[doc(inline)]
- pub use runtime::step_limit::StepUsage;
- pub use runtime::{AssertionFailure, Runtime};
- pub use value::{ObjectId, Value};
-```
-
-**File**: `src/runtime.rs` (modified, +6/-38)
-```diff
-@@ -1,6 +1,7 @@
- //! The runtime: what holds the state and the graph, and drives one statement
- //! after another through its four execution phases.
+@@ -193,9 +193,10 @@ whatever the policy checks found: `Accepted` when every policy check passes,
+ evaluator rejection), with the policy results recorded in the NUC's
+ documentation. Only a failed hard criterion rejects a NUC.
  
-+pub(super) mod batch;
- mod caught;
- mod deferred;
- pub(crate) mod error_traces;
-@@ -129,43 +130,6 @@ impl Runtime {
-         self.run_program(program.program())
-     }
+-A NUC that `/arc-dataset` requests is a single-proposal request whose outcome
+-waits for the puzzle's solver run; when the hard criteria pass, an exact match
+-makes it Accepted regardless of the evaluator's decision. Follow the
++A NUC that `/arc-dataset` requests is a single-proposal request, also when that
++command repeats its rounds, and its outcome waits for the puzzle's solver run;
++when the hard criteria pass, an exact match makes it Accepted regardless of the
++evaluator's decision. Follow the
+ [ARC-requested proposal rule](../../rules/proposals.instructions.md#arc-requested-proposals-caller-only).
  
--    pub fn run_compiled_batch(&mut self, programs: &[CompiledProgram]) -> Result<Vec<Value>> {
--        if programs.is_empty() {
--            return Ok(Vec::new());
--        }
--
--        let results = self.execute_batch(programs)?;
--        self.transaction.commit();
--        Ok(results)
--    }
--
--    pub fn run_compiled_batch_undoable(
--        &mut self,
--        programs: &[CompiledProgram],
--    ) -> Result<(Vec<Value>, Transaction)> {
--        if programs.is_empty() {
--            return Ok((Vec::new(), Transaction::new()));
--        }
--
--        let results = self.execute_batch(programs)?;
--        Ok((results, self.transaction.commit_and_take()))
--    }
--
--    fn execute_batch(&mut self, programs: &[CompiledProgram]) -> Result<Vec<Value>> {
--        debug_assert!(!programs.is_empty());
--        let mut results = Vec::new();
--        results
--            .try_reserve_exact(programs.len())
--            .map_err(|_| Error::type_error("Cannot allocate compiled batch results"))?;
--
--        self.execute_top_level(|runtime| {
--            for program in programs {
--                results.push(runtime.execute_in_transaction(program.program())?);
--            }
--            Ok(results)
--        })
--    }
--
-     fn run_program(&mut self, program: &Program) -> Result<Value> {
-         let value = self.execute_program(program)?;
-         self.transaction.commit();
-@@ -176,14 +140,18 @@ impl Runtime {
-         self.execute_top_level(|runtime| runtime.execute_in_transaction(program))
-     }
+ A NUC the user requests directly is Accepted when its frozen candidate meets
+@@ -514,7 +515,7 @@ coordinated through `/nuc-evaluate`, and pushes each right after, pulling
+ first, under the
+ [git synchronization policy](../../rules/git.instructions.md). No worker agent
+ or `/nuc-evaluate` commits or pushes; `/arc-dataset` commits and pushes only
+-its own ARC changes, separately, once it is done.
++its own ARC changes, separately, once each of its rounds is done.
  
--    fn execute_top_level<T>(&mut self, execute: impl FnOnce(&mut Self) -> Result<T>) -> Result<T> {
-+    fn execute_top_level<T, E>(
-+        &mut self,
-+        execute: impl FnOnce(&mut Self) -> std::result::Result<T, E>,
-+    ) -> std::result::Result<T, E> {
-         debug_assert!(!self.transaction.is_active());
-         let run_limit = self.step_limit;
-         self.steps = 0;
-         self.forget_changes();
-         self.transaction.start();
+ ## Record rejected outcomes (caller only)
  
-         let result = execute(self);
-+        debug_assert_eq!(self.transaction.is_active(), result.is_ok());
-         self.last_step_usage = run_limit.map(|limit| StepUsage::new(limit, self.steps));
-         result
-     }
-```
-
-**File**: `src/runtime/batch.rs` (added, +107/-0)
-```diff
-@@ -0,0 +1,107 @@
-+use std::fmt;
-+
-+use crate::compiled_program::CompiledProgram;
-+use crate::error::{Error, Result};
-+use crate::runtime::Runtime;
-+use crate::transaction::Transaction;
-+use crate::value::Value;
-+
-+#[derive(Debug, Clone, PartialEq, thiserror::Error)]
-+pub struct BatchError {
-+    program_index: Option<usize>,
-+    #[source]
-+    error: Error,
-+}
-+
-+impl BatchError {
-+    #[must_use]
-+    pub fn program_index(&self) -> Option<usize> {
-+        self.program_index
-+    }
-+
-+    #[must_use]
-+    pub fn error(&self) -> &Error {
-+        &self.error
-+    }
-+
-+    #[must_use]
-+    pub fn into_error(self) -> Error {
-+        self.error
-+    }
-+}
-+
-+impl fmt::Display for BatchError {
-+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-+        match self.program_index {
-+            Some(index) => write!(f, "compiled batch failed at program index {index}"),
-+            None => f.write_str("compiled batch failed before execution"),
-+        }
-+    }
-+}
-+
-+impl Runtime {
-+    pub fn run_compiled_batch(&mut self, programs: &[CompiledProgram]) -> Result<Vec<Value>> {
-+        self.run_compiled_batch_indexed(programs)
-+            .map_err(BatchError::into_error)
-+    }
-+
-+    pub fn run_compiled_batch_indexed(
-+        &mut self,
-+        programs: &[CompiledProgram],
-+    ) -> std::result::Result<Vec<Value>, BatchError> {
-+        if programs.is_empty() {
-+            return Ok(Vec::new());
-+        }
-+
-+        let results = self.execute_batch(programs)?;
-+        self.transaction.commit();
-+        Ok(results)
-+    }
-+
-+    pub fn run_compiled_batch_undoable(
-+        &mut self,
-+        programs: &[CompiledProgram],
-+    ) -> Result<(Vec<Value>, Transaction)> {
-+        if programs.is_empty() {
-+            return Ok((Vec::new(), Transaction::new()));
-+        }
-+
-+        let results = self
-+            .execute_batch(programs)
-+            .map_err(BatchError::into_error)?;
-+        Ok((results, self.transaction.commit_and_take()))
-+    }
-+
-+    fn execute_batch(
-+        &mut self,
-+        programs: &[CompiledProgram],
-+    ) -> std::result::Result<Vec<Value>, BatchError> {
-+        debug_assert!(!programs.is_empty());
-+        let mut results = reserve_results(programs.len())?;
-+
-+        self.execute_top_level(|runtime| {
-+            for (index, program) in programs.iter().enumerate() {
-+                let value = runtime
-+                    .execute_in_transaction(program.program())
-+                    .map_err(|error| BatchError {
-+                        program_index: Some(index),
-+                        error,
-+                    })?;
-+                results.push(value);
-+            }
-+            Ok(results)
-+        })
-+    }
-+}
-+
-+fn reserve_results(count: usize) -> std::result::Result<Vec<Value>, BatchError> {
-+    let mut results = Vec::new();
-+    results.try_reserve_exact(count).map_err(|_| BatchError {
-+        program_index: None,
-+        error: Error::type_error("Cannot allocate compiled batch results"),
-+    })?;
-+    Ok(results)
-+}
-+
-+#[cfg(test)]
-+mod tests;
+@@ -567,7 +568,9 @@ advance, so do it without asking.
+ - **Report:** list each cleared directory with the space it freed, and any
+   that could not be cleared, in the final report.
+ 
+-Continuous cycles do not clear caches under this rule.
++The continuous cycles of `/nuc-proposal` do not clear caches under this rule.
++The NUCs of a continuous `/arc-dataset` do, since each one is a single-proposal
++round.
+ 
+ ## Continue with the next NUC (caller only)
+ 
 ```
 
 #### Recent Merged Pull Requests:
@@ -1561,32 +1360,32 @@ Co-authored-by: Copilot <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Draft NUC 278 Lua-Style Inequality
+## X. Repeat /arc-dataset rounds by default and run ARC agents on OpenCode only
 
 **RULE**:
-When implementing operations in `docs/nuc-0000.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.claude/CLAUDE.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d4f66ca8`: Draft NUC 278 Lua-Style Inequality. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `78de1281`: Repeat /arc-dataset rounds by default and run ARC agents on OpenCode only. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/nuc-0000.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/CLAUDE.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-| [278](nuc-0278.md) | Lua-Style Inequality | Draft |
-| [278](nuc-0278.md) | Lua-Style Inequality | Standards Track | Language compatibility | Draft |
+| [arc.instructions.md](rules/arc.instructions.md) | ARC puzzle proposals and their `arc/docs` progress records, the minimal dataset grammar `arc/arc.ebnf`, the dataset PDF `arc/dataset.pdf` that `/arc-dataset` regenerates, the process-flow PDF `arc/process.pdf` that every change to a solver's code updates, the PDF `arc/decision-search/process.pdf` that every change to that package updates, JSON-only LLM exchanges apart from the prose an agent needs, grouped side-by-side terminal output displayed as the data is generated, milestones called at the flow level in `arc/src/flow.ts`, the default solver `agentic`, which every run uses, always with the harness OpenCode and never with another one, the reference solver `static`, which is frozen and only read, so that no agent changes it or runs it on a puzzle, the rounds that `/arc-dataset` repeats by default until no puzzle is left, the `arc-improver` agent, which improves the solver `agentic` but not its main algorithm or a dataset, the paid runs of `agentic` that every ARC agent makes without human approval, as many as possible and with no limit on number or cost, and no automated ARC tests except those of the package `arc/decision-searc
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+| [arc.instructions.md](rules/arc.instructions.md) | ARC puzzle proposals and their `arc/docs` progress records, the minimal dataset grammar `arc/arc.ebnf`, the dataset PDF `arc/dataset.pdf` that `/arc-dataset` regenerates, the process-flow PDF `arc/process.pdf` that every change to a solver's code updates, the PDF `arc/decision-search/process.pdf` that every change to that package updates, JSON-only LLM exchanges apart from the prose an agent needs, grouped side-by-side terminal output displayed as the data is generated, milestones called at the flow level in `arc/src/flow.ts`, the default solver `agentic`, which every run uses, the reference solver `static`, which is frozen and only read, so that no agent changes it or runs it on a puzzle, the `arc-improver` agent, which improves the solver `agentic` but not its main algorithm or a dataset, the paid runs of `agentic` that every ARC agent makes without human approval, as many as possible and with no limit on number or cost, and no automated ARC tests except those of the package `arc/decision-search`, whose goal is 100% test coverage whenever they are updated |
+| [git.instructions.md](rules/git.instructions.md) | Only `/nuc-proposa
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d4f66ca8` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `78de1281` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

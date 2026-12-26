@@ -425,8 +425,8 @@
     "sourceUrl": "https://huggingface.co/fastino/GLiNER2.5-Decide",
     "sourceVersion": "hf-fastino-gliner2.5-decide",
     "license": "Open-Source",
-    "contentHash": "ddab9aff3d24f5760b10a3deeb6aaa379e0db08a1458fe0a2bd774a8d55d61b2",
-    "lastHarvestedAt": "2026-12-23T21:49:12.384Z",
+    "contentHash": "cf518c87849ba875f65d9198faf6a61baace3f3cd8229e215278de782aacfbc5",
+    "lastHarvestedAt": "2026-12-26T16:45:43.641Z",
     "learningId": "learn-huggingface-fastino-gliner2-5-decide"
   },
   "hf-ista-daslab-qwen3.8-27b-gsq-rco-gguf": {
@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "d4f66ca8",
+    "sourceVersion": "78de1281",
     "license": "Apache-2.0",
-    "contentHash": "dd246d25994dfcff198e65a2d685c5cb17bbf0c58b225649bdc32dd32aca7c47",
-    "lastHarvestedAt": "2026-12-26T15:18:35.855Z",
+    "contentHash": "699679591dd8f7abcbec544c6f3fd5bfe667fd96bd5684e8ede57d5485ce3cb0",
+    "lastHarvestedAt": "2026-12-26T16:46:00.657Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -2273,10 +2273,10 @@
     "repository": "fission/fission",
     "platform": "github",
     "sourceUrl": "https://github.com/fission/fission",
-    "sourceVersion": "319dac53",
+    "sourceVersion": "0e712d5c",
     "license": "Apache-2.0",
-    "contentHash": "7d3f1b74d7a3f792ac281303cde5c19cc7c468d5c0ed676a280606489e180345",
-    "lastHarvestedAt": "2026-12-25T03:16:14.653Z",
+    "contentHash": "c8b321964dee6e09ad8fe57918cc3b26f951ef7e4a18748ec205f92764f4d1c7",
+    "lastHarvestedAt": "2026-12-26T16:45:52.954Z",
     "learningId": "learn-github-fission-fission"
   },
   "smallstep-cli": {
@@ -3013,10 +3013,10 @@
     "repository": "metalbear-co/mirrord",
     "platform": "github",
     "sourceUrl": "https://github.com/metalbear-co/mirrord",
-    "sourceVersion": "6814dcea",
+    "sourceVersion": "178d56b7",
     "license": "MIT",
-    "contentHash": "2d3507465d51437c6fdcfc2241d9630e3848d8f718bcb44f6f60dfbbac668d1f",
-    "lastHarvestedAt": "2026-12-25T21:22:02.163Z",
+    "contentHash": "4f2934cfe5997fe05fdac0952305750987f732a6184833547f08578e638ca52a",
+    "lastHarvestedAt": "2026-12-26T16:45:45.141Z",
     "learningId": "learn-github-metalbear-co-mirrord"
   },
   "openkruise-kruise": {

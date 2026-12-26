@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-26T16:25:30.402Z",
+  "last_updated": "2026-12-26T16:46:00.670Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -515,14 +515,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-fastino-gliner2-5-decide",
-      "content_hash": "ddab9aff3d24f5760b10a3deeb6aaa379e0db08a1458fe0a2bd774a8d55d61b2",
-      "verified_at": "2026-12-23T21:49:12.396Z",
+      "content_hash": "cf518c87849ba875f65d9198faf6a61baace3f3cd8229e215278de782aacfbc5",
+      "verified_at": "2026-12-26T16:45:43.652Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-23T21:49:12.396Z"
+      "last_updated": "2026-12-26T16:45:43.652Z"
     },
     "ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF": {
       "repository": "ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "dd246d25994dfcff198e65a2d685c5cb17bbf0c58b225649bdc32dd32aca7c47",
-      "verified_at": "2026-12-26T15:18:35.864Z",
+      "content_hash": "699679591dd8f7abcbec544c6f3fd5bfe667fd96bd5684e8ede57d5485ce3cb0",
+      "verified_at": "2026-12-26T16:46:00.669Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-26T15:18:35.864Z"
+      "last_updated": "2026-12-26T16:46:00.669Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -3546,14 +3546,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-fission-fission",
-      "content_hash": "7d3f1b74d7a3f792ac281303cde5c19cc7c468d5c0ed676a280606489e180345",
-      "verified_at": "2026-12-25T03:16:14.664Z",
+      "content_hash": "c8b321964dee6e09ad8fe57918cc3b26f951ef7e4a18748ec205f92764f4d1c7",
+      "verified_at": "2026-12-26T16:45:52.965Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-25T03:16:14.664Z"
+      "last_updated": "2026-12-26T16:45:52.965Z"
     },
     "smallstep/cli": {
       "repository": "smallstep/cli",
@@ -4641,14 +4641,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-metalbear-co-mirrord",
-      "content_hash": "2d3507465d51437c6fdcfc2241d9630e3848d8f718bcb44f6f60dfbbac668d1f",
-      "verified_at": "2026-12-25T21:22:02.173Z",
+      "content_hash": "4f2934cfe5997fe05fdac0952305750987f732a6184833547f08578e638ca52a",
+      "verified_at": "2026-12-26T16:45:45.153Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-25T21:22:02.173Z"
+      "last_updated": "2026-12-26T16:45:45.153Z"
     },
     "openkruise/kruise": {
       "repository": "openkruise/kruise",

@@ -22056,3 +22056,7 @@ Every entry in this ledger must capture:
 | `learn-github-falkordb-falkordb` | `https://github.com/FalkorDB/FalkorDB` | `f78b7313` | Multi-dimensional audit evidence | 2026-12-26T16:01:51.900Z |
 | `learn-huggingface-apple-lensvlm-9b` | `https://huggingface.co/apple/LensVLM-9B` | `hf-apple-l` | Multi-dimensional audit evidence | 2026-12-26T16:25:14.807Z |
 | `learn-github-lancedb-lancedb` | `https://github.com/lancedb/lancedb` | `18da38d3` | Multi-dimensional audit evidence | 2026-12-26T16:25:30.392Z |
+| `learn-huggingface-fastino-gliner2-5-decide` | `https://huggingface.co/fastino/GLiNER2.5-Decide` | `hf-fastino` | Multi-dimensional audit evidence | 2026-12-26T16:45:43.641Z |
+| `learn-github-metalbear-co-mirrord` | `https://github.com/metalbear-co/mirrord` | `178d56b7` | Multi-dimensional audit evidence | 2026-12-26T16:45:45.141Z |
+| `learn-github-fission-fission` | `https://github.com/fission/fission` | `0e712d5c` | Multi-dimensional audit evidence | 2026-12-26T16:45:52.954Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `78de1281` | Multi-dimensional audit evidence | 2026-12-26T16:46:00.657Z |
