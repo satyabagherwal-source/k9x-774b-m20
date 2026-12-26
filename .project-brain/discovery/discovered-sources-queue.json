@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-26T03:39:32.666Z",
+  "updated_at": "2026-12-26T04:19:14.810Z",
   "stats": {
-    "total_discovered": 22939,
+    "total_discovered": 22940,
     "approved_pending_harvest": 21819,
     "harvested_count": 0,
-    "rejected_count": 1120,
+    "rejected_count": 1121,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 21763,
+      "COMMUNITY_AND_EXPERT": 21764,
       "OFFICIAL_DOCUMENTATION": 692,
       "STANDARDS_AND_SPECIFICATIONS": 262,
       "ENGINEERING_BLOGS": 16,
@@ -496850,6 +496850,21 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/ytsaurus-ytsaurus-learnings.md",
         "fileName": "ytsaurus-ytsaurus-learnings.md"
+      }
+    },
+    "SRC-9A5FD397E95F": {
+      "id": "SRC-9A5FD397E95F",
+      "url": "http://example.org/deep",
+      "title": "http://example.org/deep",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-26T04:19:14.810Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/fabio-rovai-open-ontologies-learnings.md",
+        "fileName": "fabio-rovai-open-ontologies-learnings.md"
       }
     }
   }

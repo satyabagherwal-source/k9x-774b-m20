@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-26T04:07:04.602Z",
-  "total_cycles_completed": 20578,
-  "total_learnings_persisted": 20578,
-  "total_rules_promoted": 17305,
+  "last_updated": "2026-12-26T04:19:09.472Z",
+  "total_cycles_completed": 20580,
+  "total_learnings_persisted": 20580,
+  "total_rules_promoted": 17307,
   "history": [
-    {
-      "timestamp": "2026-12-25T00:51:06.988Z",
-      "repository": "zenbu-labs/terminal-browser",
-      "learningId": "learn-github-zenbu-labs-terminal-browser",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-25T01:06:29.505Z",
-      "repository": "facebook/sam3",
-      "learningId": "learn-huggingface-facebook-sam3",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-25T01:06:37.071Z",
       "repository": "msasikanth/twine",
@@ -1403,6 +1389,20 @@
       "repository": "StarTrail-org/LEANN",
       "learningId": "learn-github-startrail-org-leann",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-26T04:19:00.803Z",
+      "repository": "fabio-rovai/open-ontologies",
+      "learningId": "learn-github-fabio-rovai-open-ontologies",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-26T04:19:09.472Z",
+      "repository": "NucleoidAI/Nucleoid",
+      "learningId": "learn-github-nucleoidai-nucleoid",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

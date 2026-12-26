@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "d954a592",
+    "sourceVersion": "4eb6f4d1",
     "license": "Apache-2.0",
-    "contentHash": "13d2591abc30b866b79b8483d9043e1628d424ea2a7ad3b481a2d7def8beb88b",
-    "lastHarvestedAt": "2026-12-26T01:40:38.493Z",
+    "contentHash": "bf9b05cf871882700f5105ecbfa0fed329ea5acd23e883ee13ac4f15c138c8cf",
+    "lastHarvestedAt": "2026-12-26T04:19:09.466Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -11443,10 +11443,10 @@
     "repository": "fabio-rovai/open-ontologies",
     "platform": "github",
     "sourceUrl": "https://github.com/fabio-rovai/open-ontologies",
-    "sourceVersion": "9e6b6b42",
+    "sourceVersion": "3f4d4f88",
     "license": "MIT",
-    "contentHash": "624d03bb92e2aeddc844efd9542cbab373acb24cb07e1585ea84d3d173188e18",
-    "lastHarvestedAt": "2026-12-24T20:55:20.387Z",
+    "contentHash": "d10fe531c589fcd1740c48ba5c2a81b27a9ec8fb8879ccbe6b0adc75826c9b56",
+    "lastHarvestedAt": "2026-12-26T04:19:00.795Z",
     "learningId": "learn-github-fabio-rovai-open-ontologies"
   },
   "hf-liquidai-lfm3-vl-2b": {

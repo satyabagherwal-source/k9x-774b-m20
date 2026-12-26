@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261223-6LJT",
-    "timestamp": "2026-12-23T20:01:49.721Z",
-    "repository": "nvidia/Nemotron-3-Diarization",
-    "learningId": "learn-huggingface-nvidia-nemotron-3-diarization",
-    "contentHash": "1a16313e2fd9b7cadb5dc5a3c6e7b7eed850b234688e968d6f57c8e42eeaa79c",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261223-6RUQ",
-    "timestamp": "2026-12-23T20:01:57.890Z",
-    "repository": "zulip/zulip",
-    "learningId": "learn-github-zulip-zulip",
-    "contentHash": "6dca490363cb7c2eb366862c4438264f9c0d6f30f440b180a8fe55f892ce3b2f",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261223-6U1Z",
     "timestamp": "2026-12-23T20:02:00.743Z",
     "repository": "goharbor/harbor",
@@ -7492,6 +7462,36 @@
     "contentHash": "e147e9842961e65e5fb467b3943ccf552ddf87056ed22dda0f4e367d4e285cd2",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261226-TOOM",
+    "timestamp": "2026-12-26T04:19:00.790Z",
+    "repository": "fabio-rovai/open-ontologies",
+    "learningId": "learn-github-fabio-rovai-open-ontologies",
+    "contentHash": "d10fe531c589fcd1740c48ba5c2a81b27a9ec8fb8879ccbe6b0adc75826c9b56",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261226-TVDH",
+    "timestamp": "2026-12-26T04:19:09.461Z",
+    "repository": "NucleoidAI/Nucleoid",
+    "learningId": "learn-github-nucleoidai-nucleoid",
+    "contentHash": "bf9b05cf871882700f5105ecbfa0fed329ea5acd23e883ee13ac4f15c138c8cf",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

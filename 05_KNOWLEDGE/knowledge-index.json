@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-26T04:07:14.485Z",
+  "last_updated": "2026-12-26T04:19:21.788Z",
   "total_verified_learnings": 9418,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 41152,
+  "total_items": 41154,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "4e704ba0e104e8bd63fe43b80d908043eadb53e41728af7d82348152e6c7b45c",
+      "content_hash": "bf43373b25ca82917c907658cb16e30ad6a2d969476dc382d7fbcabc3cc2ce12",
       "domain_letter": "K",
-      "persisted_at": "2026-12-26T03:55:22.382Z"
+      "persisted_at": "2026-12-26T04:19:21.788Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -225575,13 +225575,13 @@
       "item_id": "candidate_directive-empirical-invariant-guard-in-changelog-md",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-AOG0-empirical-invariant-guard-in-changelog-md.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-TZXX-empirical-invariant-guard-in-changelog-md.md",
       "title": "Empirical Invariant Guard in CHANGELOG.md",
-      "repository": "sharkdp-bat-learnings",
+      "repository": "fabio-rovai-open-ontologies-learnings",
       "source_version": "HEAD",
-      "content_hash": "727f29359a3ade31044d7af3dbbc4981a1eee6f6c3112ca9e65fdc7477334714",
+      "content_hash": "3c34add6eae67b6a9140970975e6cce0b1353f3947c425b60a6cec181487e1e3",
       "domain_letter": "D",
-      "persisted_at": "2026-12-25T18:16:22.081Z"
+      "persisted_at": "2026-12-26T04:19:15.382Z"
     },
     "domain_intelligence-architecture-intelligence-yvgude-lean-ctx-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-yvgude-lean-ctx-core-invariants",
@@ -239517,8 +239517,8 @@
       "slug": "nucleoidai-nucleoid",
       "platform": "github",
       "source_url": "https://github.com/NucleoidAI/Nucleoid",
-      "source_version": "18ee1411",
-      "content_hash": "9b6fa7d2e7d6ba9ad04ba28bc82f347a77236d4d0715abe43aba823955639012",
+      "source_version": "4eb6f4d1",
+      "content_hash": "bf9b05cf871882700f5105ecbfa0fed329ea5acd23e883ee13ac4f15c138c8cf",
       "dossier_path": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "promoted_rules": [
@@ -240511,6 +240511,11 @@
           "number": 15983,
           "title": "Draft NUC 269 Nearest and Farthest Steps of Reasoning Selections",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15999,
+          "title": "Draft NUC 271 Sibling Steps of Reasoning Selections",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -240518,7 +240523,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-26T00:50:40.849Z",
+      "verified_at": "2026-12-26T04:19:08.956Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -240572,10 +240577,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "d954a592",
-      "content_hash": "b8e259fe4237ed26bc0ca60b608009b3b3371f96a716e06ff5174959f7bdb9f3",
+      "source_version": "4eb6f4d1",
+      "content_hash": "cc67a87d387e8859602b28dfd3e672ef82b867a0d5a039d9e0582e0126139559",
       "domain_letter": "K",
-      "persisted_at": "2026-12-26T01:40:40.194Z"
+      "persisted_at": "2026-12-26T04:19:10.951Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -242255,9 +242260,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nucleoidai-nucleoid-learnings",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "6e36ff7f007a2bbf1e8d692f469357ba283471c04a8f333ee4f7c9bb8917c05a",
+      "content_hash": "b5a165703b326e4934cbbb705df76111ba8930870baf04a4895f26fd75d14e75",
       "domain_letter": "K",
-      "persisted_at": "2026-12-26T01:40:55.034Z"
+      "persisted_at": "2026-12-26T04:19:19.425Z"
     },
     "learn-huggingface-qwen-qwen3-8b": {
       "learning_id": "learn-huggingface-qwen-qwen3-8b",
@@ -242836,10 +242841,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "d954a592",
-      "content_hash": "344c42e6fecf9b2a327bdb991ec2007d90d3588fc427c112223c66135c0eca1c",
+      "source_version": "4eb6f4d1",
+      "content_hash": "55886b8d7595f90a16b6a793348f55602bf11c9940beb7ed41f0498af698b792",
       "domain_letter": "H",
-      "persisted_at": "2026-12-26T01:40:39.236Z"
+      "persisted_at": "2026-12-26T04:19:10.202Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian",
@@ -242861,9 +242866,9 @@
       "title": "Technical Construction Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "4e831717e51113c1f4b1671acd03be4eda3befbe3393e213ee0f988f1ab5a554",
+      "content_hash": "becaa41984a9832f9563ebdc391721e66df74384c82e52ed0411a315fa8773e7",
       "domain_letter": "H",
-      "persisted_at": "2026-12-26T01:40:54.032Z"
+      "persisted_at": "2026-12-26T04:19:18.689Z"
     },
     "learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2": {
       "learning_id": "learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2",
@@ -255870,14 +255875,14 @@
       "category": "ENGINEERING_PATTERN",
       "rule_number": 8545,
       "title": "Empirical Invariant Guard in CHANGELOG.md",
-      "source_url": "https://github.com/sharkdp/bat",
-      "source_version": "fe0ba833",
+      "source_url": "https://github.com/fabio-rovai/open-ontologies",
+      "source_version": "3f4d4f88",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-25T18:16:10.820Z"
+      "verified_at": "2026-12-26T04:19:00.388Z"
     },
     "domain_intelligence-search-distribution-intelligence-sharkdp-fd-core-invariants": {
       "item_id": "domain_intelligence-search-distribution-intelligence-sharkdp-fd-core-invariants",
@@ -271453,8 +271458,8 @@
       "slug": "fabio-rovai-open-ontologies",
       "platform": "github",
       "source_url": "https://github.com/fabio-rovai/open-ontologies",
-      "source_version": "9e6b6b42",
-      "content_hash": "624d03bb92e2aeddc844efd9542cbab373acb24cb07e1585ea84d3d173188e18",
+      "source_version": "3f4d4f88",
+      "content_hash": "d10fe531c589fcd1740c48ba5c2a81b27a9ec8fb8879ccbe6b0adc75826c9b56",
       "dossier_path": "07_PROJECT_LEARNING/fabio-rovai-open-ontologies-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/fabio-rovai-open-ontologies-learnings.md",
       "promoted_rules": [
@@ -271529,7 +271534,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-24T20:55:19.802Z",
+      "verified_at": "2026-12-26T04:19:00.388Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -271571,10 +271576,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-fabio-rovai-open-ontologies-architecture-intelligence-fabio-rovai-open-ontologie.md",
       "title": "Architecture Intelligence: fabio-rovai/open-ontologies Core Invariants",
       "repository": "fabio-rovai/open-ontologies",
-      "source_version": "b4cf8549",
-      "content_hash": "77f4827945a5b2b36bde8e2607bf7f607d026f345cc57a97b93885be05f62e59",
+      "source_version": "3f4d4f88",
+      "content_hash": "baa2f7f5ecbee23a3f1b011b16930f4877cc950fef9cb974ca9d830cd9f8f8b5",
       "domain_letter": "G",
-      "persisted_at": "2026-12-22T06:52:53.501Z"
+      "persisted_at": "2026-12-26T04:19:01.578Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-fabio-rovai-open-ontologies": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-fabio-rovai-open-ontologies",
@@ -271583,10 +271588,10 @@
       "relative_path": "08_VERIFICATION/fabio-rovai-open-ontologies-verification-protocol-empirical-defect-shield-for-fa.md",
       "title": "Verification Protocol: Empirical Defect Shield for fabio-rovai/open-ontologies",
       "repository": "fabio-rovai/open-ontologies",
-      "source_version": "9e6b6b42",
-      "content_hash": "df6d818b01bf1aab70eb2f1cdfc64c3b3472e91bd7d712fa2b5c2d2ad0396a1f",
+      "source_version": "3f4d4f88",
+      "content_hash": "edb32e52c6b2ad9c19484f0f8f15116a62a3fe0b4f50ff076457c01d315f83e4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-24T20:55:21.824Z"
+      "persisted_at": "2026-12-26T04:19:02.010Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-conwayresearch-underdog-woof-learnings-core-i": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-conwayresearch-underdog-woof-learnings-core-i",
@@ -271608,9 +271613,9 @@
       "title": "Architecture Intelligence: fabio-rovai-open-ontologies-learnings Core Invariants",
       "repository": "fabio-rovai-open-ontologies-learnings",
       "source_version": "HEAD",
-      "content_hash": "a2c8b6c1071094be36d1e2ac063bb0560fad23a6eb770029375d544a89ba0391",
+      "content_hash": "600c0696621b1af9db3372f5f01243261de2b2dbe14ae7968aa263aa76db33d7",
       "domain_letter": "G",
-      "persisted_at": "2026-12-22T06:53:10.112Z"
+      "persisted_at": "2026-12-26T04:19:15.798Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-fabio-rovai-open-ontologies-le": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-fabio-rovai-open-ontologies-le",
@@ -271620,9 +271625,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for fabio-rovai-open-ontologies-learnings",
       "repository": "fabio-rovai-open-ontologies-learnings",
       "source_version": "HEAD",
-      "content_hash": "d38c95f3692a5f7aeff548346bad4d4bfbae10a5669b2acb36af9c49edb5e4cd",
+      "content_hash": "4fbcd3dbfd85ec3407ae83670136f39bb69f896b636eec271fa567935fdd87cf",
       "domain_letter": "K",
-      "persisted_at": "2026-12-24T20:56:35.899Z"
+      "persisted_at": "2026-12-26T04:19:16.192Z"
     },
     "learn-huggingface-cactus-compute-mirage": {
       "learning_id": "learn-huggingface-cactus-compute-mirage",
@@ -375798,10 +375803,10 @@
       "relative_path": "12_DECISIONS/ADR-nucleoidai-nucleoid-adr-subsystem-boundary-modular-decoupling-in-nucleoidai-nucl.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "d954a592",
-      "content_hash": "8fb513a2926011767726cfe98aa03e02e31ea96968577ead24387357534c69d5",
+      "source_version": "4eb6f4d1",
+      "content_hash": "b87091fe2fa4dc064c91577754fc067837a8fedd027e781f81c5b34184105576",
       "domain_letter": "H",
-      "persisted_at": "2026-12-26T01:40:39.551Z"
+      "persisted_at": "2026-12-26T04:19:10.579Z"
     },
     "rule-10593": {
       "learning_id": "rule-10593",
@@ -546177,9 +546182,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in nucleoidai-nucleoid-learnings",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "0892b34dec6e635064a2f8fadfb0eae66d8873df5f55f3cd709cd1990d524c07",
+      "content_hash": "cbf0e41662e471f631dce85c5c1f5e80dd581cc82e63cfbb2e586a411bee74f6",
       "domain_letter": "H",
-      "persisted_at": "2026-12-26T01:40:54.386Z"
+      "persisted_at": "2026-12-26T04:19:19.076Z"
     },
     "learn-github-zseven-w-op-studio": {
       "learning_id": "learn-github-zseven-w-op-studio",
@@ -569812,13 +569817,13 @@
       "item_id": "candidate_directive-agent-avoid-panicking-design-system-timer-outside-tokio-time-driver",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-Z9IZ-agent-avoid-panicking-design-system-timer-outside-tokio-time-driver.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-U46J-agent-avoid-panicking-design-system-timer-outside-tokio-time-driver.md",
       "title": "agent): avoid panicking design-system timer outside tokio time driver",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "364446adfa9e620a9a4dd6ce54a61538c14d36e630e9af99669290af4a75dfba",
+      "content_hash": "3c97ea057a2c8200da11e872e6b36319e023102772a1c477747674f192a42039",
       "domain_letter": "K",
-      "persisted_at": "2026-12-26T03:55:21.468Z"
+      "persisted_at": "2026-12-26T04:19:20.876Z"
     },
     "domain_intelligence-quality-verification-intelligence-zseven-w-openpencil-learnings-core-invariants": {
       "item_id": "domain_intelligence-quality-verification-intelligence-zseven-w-openpencil-learnings-core-invariants",
@@ -569828,9 +569833,9 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "0cf5cfb5297c95bdaad966d2abf5b18963dfa521a9670f3be83e3921ba9b1384",
+      "content_hash": "f41b402da756345de298ee50f2c35d431d85ef92b7525fecb1826dc8413e265d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-26T03:55:21.961Z"
+      "persisted_at": "2026-12-26T04:19:21.368Z"
     },
     "candidate_directive-dev-__rt-throttle": {
       "item_id": "candidate_directive-dev-__rt-throttle",
@@ -579664,6 +579669,32 @@
       "content_hash": "69e93b960174be2b9c719a956837d65c9fc61a5e12e3aaccda28a0fc3a097dda",
       "domain_letter": "H",
       "persisted_at": "2026-12-26T04:07:11.615Z"
+    },
+    "rule-15999": {
+      "learning_id": "rule-15999",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15999,
+      "title": "Draft NUC 271 Sibling Steps of Reasoning Selections",
+      "source_url": "https://github.com/NucleoidAI/Nucleoid",
+      "source_version": "4eb6f4d1",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-26T04:19:08.956Z"
+    },
+    "candidate_directive-draft-nuc-271-sibling-steps-of-reasoning-selections": {
+      "item_id": "candidate_directive-draft-nuc-271-sibling-steps-of-reasoning-selections",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-U267-draft-nuc-271-sibling-steps-of-reasoning-selections.md",
+      "title": "Draft NUC 271 Sibling Steps of Reasoning Selections",
+      "repository": "nucleoidai-nucleoid-learnings",
+      "source_version": "HEAD",
+      "content_hash": "12cd579759a94721db01f87dbcbba6a4a76f6280338a64d3c447f4e808dee6bd",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-26T04:19:18.271Z"
     }
   },
   "ai-builder-brain": {

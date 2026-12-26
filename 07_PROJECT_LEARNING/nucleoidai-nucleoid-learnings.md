@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source**: github ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
-> **Source Version**: `d954a592`  
+> **Source Version**: `4eb6f4d1`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-26T01:40:36.663Z  
+> **Timestamp**: 2026-12-26T04:19:07.659Z  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-26T01:40:36.657Z  
+> **Harvest Timestamp**: 2026-12-26T04:19:07.655Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -861,147 +861,79 @@ export function retry<This>(policy: RetryPolicy<This>) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d954a592` (2026-12-26)
-**Commit Message**: Draft NUC 270 Bare Rethrow in Catch Clauses
+### Incident Patch 1: `4eb6f4d1` (2026-12-26)
+**Commit Message**: Draft NUC 271 Sibling Steps of Reasoning Selections
 
-Category: Runtime features, drawn uniformly at random for a continuous
-/nuc-proposal cycle: index 1 of the six eligible categories in NUC 1's
-registry, p = 1/6, no redraw, on 26-Dec-2026. No stale Draft was found
-first: the allocated Drafts, NUC 268 and NUC 269, had their latest
-allocation less than 24 hours before the draw.
-- No NUC proposes it, and no accepted test, executable case or dataset
-  record has a statement-level bare throw.
-- At the accepted revision a bare throw statement is a SyntaxError,
-  such as "Unexpected end of line" in a catch clause. The accepted
-  rethrow, catch e: throw e, turns a runtime error into the thrown
-  string of its kind and message: kind Thrown under --error-format
-  json, ErrorKind::Thrown for a host, and an empty error trace.
+Category: Reasoning enhancement. The continuous cycle found no stale allocated Draft and drew index 3 uniformly from the six eligible categories.
 
-Requested change: let a bare throw statement in the body of a catch or
-except clause, including the blocks nested there but not the bodies of
-functions, lambdas, classes or defer suites written there, re-raise the
-error that the innermost running catch clause caught, unchanged: its
-kind, message, thrown value and trace. A rule filed in the clause that
-runs again after the claus
+Keep every selected step sharing a recorded direct input with another selected step using |> siblings. The common input can lie outside the selection. Preserve order, ranks, records, observations and previous parses without evaluating the source twice.
+
+Co-authored-by: Copilot <[REDACTED_EMAIL]>
 
 **File**: `docs/nuc-0000.md` (modified, +2/-0)
 ```diff
-@@ -161,6 +161,7 @@ Created: 31-Jul-2026
- | [258](nuc-0258.md) | Error Traces | Accepted |
- | [264](nuc-0264.md) | Undoable Compiled Program Batches | Accepted |
- | [265](nuc-0265.md) | Execution Step Usage | Accepted |
-+| [270](nuc-0270.md) | Bare Rethrow in Catch Clauses | Draft |
+@@ -269,6 +269,7 @@ Created: 31-Jul-2026
+ | [263](nuc-0263.md) | Input Junctions of Reasoning Selections | Accepted |
+ | [267](nuc-0267.md) | Input Frontiers of Reasoning Selections | Accepted |
+ | [269](nuc-0269.md) | Nearest and Farthest Steps of Reasoning Selections | Accepted |
++| [271](nuc-0271.md) | Sibling Steps of Reasoning Selections | Draft |
  
- ### Utility enhancement
+ ### Language compatibility
  
-@@ -598,6 +599,7 @@ Created: 31-Jul-2026
- | [267](nuc-0267.md) | Input Frontiers of Reasoning Selections | Standards Track | Reasoning enhancement | Accepted |
+@@ -600,6 +601,7 @@ Created: 31-Jul-2026
  | [268](nuc-0268.md) | Object Keys, Values, and Entries | Standards Track | Utility enhancement | Draft |
- | [269](nuc-0269.md) | Nearest and Farthest Steps of Reasoning Selections | Standards Track | Reasoning enhancement | Draft |
-+| [270](nuc-0270.md) | Bare Rethrow in Catch Clauses | Standards Track | Runtime features | Draft |
+ | [269](nuc-0269.md) | Nearest and Farthest Steps of Reasoning Selections | Standards Track | Reasoning enhancement | Accepted |
+ | [270](nuc-0270.md) | Bare Rethrow in Catch Clauses | Standards Track | Runtime features | Draft |
++| [271](nuc-0271.md) | Sibling Steps of Reasoning Selections | Standards Track | Reasoning enhancement | Draft |
  
  ## Copyright
  
 ```
 
-**File**: `docs/nuc-0270.md` (added, +122/-0)
+**File**: `docs/nuc-0271.md` (added, +68/-0)
 ```diff
-@@ -0,0 +1,122 @@
-+# NUC 270 -- Bare Rethrow in Catch Clauses
+@@ -0,0 +1,68 @@
++# NUC 271 -- Sibling Steps of Reasoning Selections
 +
 +```
-+NUC: 270
-+Title: Bare Rethrow in Catch Clauses
-+Author: Can Mingir <canmingir@gmail.com>
++NUC: 271
++Title: Sibling Steps of Reasoning Selections
++Author: Copilot <223556219+Copilot@users.noreply.github.com>
 +Status: Draft
 +Type: Standards Track
-+Category: Runtime features
-+Created: 26-Dec-2026
++Category: Reasoning enhancement
++Created: 25-Dec-2026
++Requires: 48, 106, 133
 +```
 +
 +## Abstract
 +
-+- Let a catch clause re-raise the error it caught, unchanged, with a bare
-+  `throw` statement, as Python's bare `raise`, the `throw;` of C# and C++
-+  and Ruby's bare `raise` in a `rescue` clause do:
-+
-+  ```
-+  try:
-+      total = price * count
-+  catch e:
-+      if e.startsWith("ReferenceError"):
-+          total = 0
-+      else:
-+          throw
-+  ```
-+
-+  A ReferenceError, from an undefined `price` or `count`, sets `total` to
-+  `0`; any other error leaves the clause exactly as it came.
-+- The re-raised error is the caught error itself. Its kind, message,
-+  thrown value and error trace stay as they were, so `--error-format json`,
-+  `--error-trace` and a host's `Error::kind()` report the original failure,
-+  and an outer catch clause binds the value it would have bound without
-+  the inner one. The accepted spelling `catch e: throw e` raises a
-+  different error for every runtime error: the thrown string of its kind
-+  and message, such as `"ReferenceError: missing is not defined"`, of kind
-+  `Thrown` and without its trace.
-+- A bare `throw` is a statement of the body of a `catch` or `except`
-+  clause, including the blocks nested in that body, but not of the bodies
-+  of functions, lambdas, classes or `defer:` suites written there, which
-+  run at other times. It raises the error of the innermost catch clause
-+  still running. A rule that the clause files and that runs again after
-+  the clause has finished, as an `if` whose condition reads a variable
-+  does, has no caught error to raise; the proposal defines the error it
-+  raises there, where the accepted `throw e` raises
-+  `ReferenceError("e is not defined")`.
-+- Only programs that fail at the accepted revision change: every
-+  statement-level bare `throw` is a SyntaxError today, whose message names
-+  what follows it: `SyntaxError("Unexpected end of line")` when its line
-+  ends with a newline, `SyntaxError("Unexpected the end of a block")` when
-+  the program ends right after it, and
-+  `SyntaxError("Unexpected end of input")` for the one-line
-+  `try: throw "a" catch: throw`.
-+  A bare `throw` outside a catch clause keeps its SyntaxError, and so does
-+  a bare `throw` expression such as `x ?? throw`.
-+- The language gains no token and no reserved word. As a Runtime features
-+  proposal for a brand-new feature (`new_feature`), it skips the token
-+  comparison entirely in a continuous cycle; the skip is not a pass. Only
-+  where the caught error is a thrown value does an accepted spelling,
-+  `catch e: throw e`, raise the same error; no accepted program re-raises
-+  a caught runtime error with its kind, message and trace.
++- Add the contextual filter `SELECTION |> siblings`. Keep a step if
++  its recorded `from` list and that of a **different** selected step
++  have a direct input in common. The input itself need not be selected.
++  Use node identity, not equal values or a common indirect ancestor.
++- Evaluate the source once. Compare all steps in the original selection
++  and keep each qualifying step once, in order, with its record, distance
++  and walk direction. Preserve observations, empty and undefined results.
++- Keep `siblings` an ordinary name outside the stage. Respect shadowing
++  and preserve every previously accepted parse and its behavior.
 +
 +## Motivation
 +
-+- Nucleoid has no typed catch clause: `except TypeError:` and
-+  `except ReferenceError:` are SyntaxErrors, and `except Exception:`
-+  catches what `catch:` catches. A program that handles one kind of
-+  failure tests the caught text, as `e.startsWith("ReferenceError")`
-+  does, and has to re-raise the others.
-+- The only accepted way to re-raise is to throw the caught text again,
-+  which turns a runtime error into a different error. With `s = "a"`,
-+  `s.foo()` fails under `--error-format json` with the kind `TypeError`
-+  and the message `a.foo is not a function`. Inside `try:`, re-raised by
-+  `catch e: throw e`, the same failure leaves with the kind `Thrown`, the
-+  message `TypeError: a.foo is not a function` and that text as its
-+  thrown value, so a host that branches on `Error::kind()` sees
-+  `ErrorKind::Thrown`.
-+- The rethrow also drops the error trace of [NUC 258](nuc-0258.md). With
-+  `a = 1`, a rule `if a > 1:` that reads the undefined `missing`, and then
-+  `a = 2`, the uncaught failure prints `in if(a>1)` and `after a = 2.0`
-+  under `--error-trace`. Re-raised by `catch e: throw e`, it prints
-+  neither, and its JSON trace is `[]`.
-+- A rule that a catch clause files keeps running after the clause, and it
-+  does not see the clause's binding: after `catch e:` with
-+  `if x > 5: throw e` in its body, a later `x = 10` raises
-+  `ReferenceError("e is not defined")`.
-+- Python's bare `raise` re-raises the exception being handled. C#'s
-+  `throw;` rethrows it with its stack trace, where `throw e;` resets the
-+  trace. C++'s `throw;` rethrows the exception being handled, and Ruby's
-+  bare `raise` in a `rescue` clause re-raises `$!`. This prior art comes
-+  from the caller's own knowledge of those languages, not from an external
-+  source checked for this Draft.
-+- No NUC proposes it, and no accepted test, executable case or dataset
-+  record has a statement-level bare `throw`.
++- A tax and a fee can both depend on the same base. If `tax = base + 1`,
++  `fee = base + 2` and `bill = tax + fee`, then
++  `why bill |> siblings |> nodes` would give `["tax", "fee"]`. Changing
++  `fee` to read a different base of equal value leaves the bill unchanged
++  but removes the shared input.
++- Neither charge is a [junction](nuc-0263.md): each has one input.
++  Both qualify even if `depth(1)` hides the base. The question is which
++  calculations share an input, not how many selected outputs read each
++  node, the projection proposed by [NUC 156](nuc-0156.md).
++- A comprehension can count who reads each `from` entry, but can repeat
++  the source and returns a list. A selection lets `path`, `distances`
++  or another walk follow without losing the recorded steps.
++- At the accepted revision `why bill |> siblings` raises
++  `TypeError("siblings is not an operation")`.
 +
 +## Rationale
 +
@@ -1013,457 +945,514 @@ runs again after the claus
 +
 +## Errors
 +
++- Pending: the proposer completes this section.
 +
++## Backwards Compatibility
++
++- Pending: the proposer completes this section.
++
++## Reference Implementation
++
++- Pending: the proposer completes this section.
++
++## Copyright
++
++Copyright 2020 Nucleoid
++
++This document is licensed under the Apache License, Version 2.0. See
++[LICENSE](../LICENSE) for the full text.
 ```
 
 ---
 
-### Incident Patch 2: `a47a0097` (2026-12-26)
-**Commit Message**: NUC 266 Kotlin Coercion Method Aliases
+### Incident Patch 2: `ad811d2f` (2026-12-26)
+**Commit Message**: NUC 269 Nearest and Farthest Steps of Reasoning Selections
 
-Accepted under the automatic acceptance rule, in a continuous
-/nuc-proposal cycle: every hard criterion passes, every policy check
-passes, and the independent evaluation's overall decision is Accepted.
-Neither ARC- nor user-requested. Category: Language compatibility, drawn
-uniformly from the five automatically selectable categories that the
-registry then held, so the token comparison was skipped entirely, as
-NUC 1's matrix requires: a skip, not a pass.
+Accepted under the automatic acceptance rule. The independent evaluation and deterministic gate accepted all 1,826 paired cases. Required lexer comparison: 3 shorter, 1,823 unchanged, none longer.
 
-The change: Kotlin's value.coerceIn(minimum, maximum),
-value.coerceAtLeast(minimum) and value.coerceAtMost(maximum) on a number
-receiver mean Math.clamp(value, minimum, maximum), Math.max(value,
-minimum) and Math.min(value, maximum).
-- Each call gives exactly what its Math operation gives, with the same
-  numeric conversion of the bounds, NaN propagation and result for
-  reversed bounds, reaching the native operation directly, so a
-  variable named Math does not change it. The receiver is evaluated
-  first, then the arguments in order.
-- At the accepted revision each such call raised
-  TypeError("number.<name> is not a function") without evaluating its
-  arguments. With that error gone, an ar
+The all-target build, warning-denied Clippy, formatting and rustdoc passed. The frozen and integrated full suites passed 6,986 and 7,009 tests respectively with none failing and the same 25 ignored. All accepted tests remained intact. Both pinned and current programs replayed; legacy parser, execution and graph comparisons confirmed backward compatibility. The public Stage variants require downstream exhaustive match arms.
 
-**File**: `FEATURES.md` (modified, +30/-0)
+Co-authored-by: Copilot <[REDACTED_EMAIL]>
+
+**File**: `FEATURES.md` (modified, +32/-0)
 ```diff
-@@ -2307,6 +2307,36 @@ chosen.push("sms")
-   call with no argument, or with two, keeps the error of an unknown method.
-   See the [root contract](nucleoid.spec.md#equals-method-aliases).
+@@ -1727,6 +1727,38 @@ assert(amounts, [12, 20])
+   starts reading `price` directly, it joins. See [NUC 267](docs/nuc-0267.md)
+   and the [root contract](nucleoid.spec.md#input-frontiers-of-reasoning-selections).
  
-+## Kotlin coercion method aliases
++## Nearest and farthest steps of reasoning selections
 +
-+**Coercion names keep a game's health bar and speed within live limits**
++**Find the most distant effects of a change**
 +
 +```nuc
-+health = 130
-+maxHealth = 100
-+speed = -4
-+shown = health.coerceIn(0, maxHealth)
-+moving = speed.coerceAtLeast(0)
-+capped = (speed * 3).coerceAtMost(10)
-+assert: [shown, moving, capped], [100, 0, -12]
-+maxHealth = 150
-+speed = 5
-+[shown, moving, capped]
-+# return: [130,5,10]
++units = 1
++cost = units + 1
++price = cost * 2
++retail = price + 1
++exported = price + 2
++stock = units + 7
++ends = affects units |> farthest |> nodes
++assert(ends, ["retail", "exported"])
++retail = units + 4
++assert(ends, ["exported"])
++exported = units + 5
++assert(ends, ["price"])
++price = units + 3
++assert(ends, ["cost", "stock", "retail", "exported", "price"])
++1
++# return: 1
 +```
 +
-+- [NUC 266](docs/nuc-0266.md) adds Kotlin's `coerceIn(minimum, maximum)`,
-+  `coerceAtLeast(minimum)` and `coerceAtMost(maximum)` to numbers, as
-+  names of the accepted `Math.clamp(value, minimum, maximum)`,
-+  `Math.max(value, minimum)` and `Math.min(value, maximum)`, with the
-+  number as the value.
-+- `shown`, `moving` and `capped` are declarations, so the raised maximum
-+  and the new speed coerce again: the health bar shows all 130 points once
-+  the maximum allows it. Reversed bounds give the upper bound and a `NaN`
-+  bound gives `NaN`, as in the Math operations, and a call with another
-+  number of arguments keeps the error of an unknown method. See the
-+  [root contract](nucleoid.spec.md#kotlin-coercion-method-aliases).
++- A change to `units` reaches `retail` and `exported` through `cost`
++  and `price`, three steps away. `stock` is a final result too, but
++  only one step away. `farthest` keeps both three-step effects.
++- Each edit leaves the amounts unchanged but shortens a path. Once
++  every calculation reads `units` directly, all five tie at one step.
++  `nearest` keeps the closest steps instead. Both filters keep ties
++  in selection order. See [NUC 269](docs/nuc-0269.md) and the
++  [root contract](nucleoid.spec.md#nearest-and-farthest-steps-of-reasoning-selections).
 +
- ## Initializing constructor parameters
+ ## List and population sums
  
- **Constructor parameters can assign the properties they name**
+ **Sums keep totals live as instances change**
 ```
 
-**File**: `dataset/nucleoid.synth.266.jsonl` (added, +12/-0)
+**File**: `dataset/nucleoid.spec.jsonl` (modified, +4/-3)
+```diff
+@@ -1138,6 +1138,7 @@
+ {"id":"spec-1138","description":"Nucleoid preserves small changes with log1p and expm1","code":"x = 1e-20\nlogChange = Math.log1p(x)\ngrowth = Math.expm1(x)\nassert(logChange / x, 1)\nassert(growth / x, 1)\nx = -1e-20\nassert(logChange / x, 1)\nassert(growth / x, 1)\nx = 0.5\nassert(Math.round(logChange * 1000), 405)\nassert(Math.round(growth * 1000), 649)\n1","return":"1"}
+ {"id":"spec-1139","description":"Nucleoid tracks input junctions through equal-valued rewiring","code":"price = 7\nfee = 1\ntotal = price + fee\nreceipt = total * 10\njoins = why receipt |> junctions |> nodes\nassert(joins, [\"total\"])\ntotal = price + 1\nassert(receipt, 80)\nassert(joins, [])\nreceipt = total * 10 + fee\nassert(joins, [\"receipt\"])\ntotal = price + fee\nassert(joins, [\"receipt\", \"total\"])\n1","return":"1"}
+ {"id":"spec-1140","description":"Nucleoid tracks omitted inputs through equal-valued rewiring","code":"net = 8\nfee = 2\ntotal = net + fee\ntax = total + 1\npaid = tax + fee\ngaps = why paid |> except(fee) |> frontier |> nodes\nassert(gaps, [\"paid\", \"total\"])\npaid = tax + 2\nassert(paid, 13)\nassert(gaps, [\"total\"])\ntotal = net + 2\nassert(gaps, [])\npaid = tax + fee\nassert(gaps, [\"paid\"])\n1","return":"1"}
+-{"id":"spec-1141","description":"Nucleoid keeps base ten exponentiation reactive","code":"power = 2\nscale = Math.exp10(power)\nassert(scale, 100)\npower = 3\nassert(scale, 1000)\npower = -1\nassert(scale, 0.1)\npower = 0\nassert(scale, 1)\npower = \"2\"\nassert(scale, 100)\npower = -2\nassert(scale, 0.01)\npower = 1.5\nassert(scale, Math.pow(10, power))\npower = 309\nassert(scale, Number.POSITIVE_INFINITY)\npower = -400\nassert(scale, 0)\npower = Number.NEGATIVE_INFINITY\nassert(scale, 0)\npower = Number.NaN\nassert(String(scale), \"NaN\")\npower = 3\nassert(scale, 1000)\nscale","return":"1000"}
+-{"id":"spec-1142","description":"Nucleoid omits colons before number led object values","code":"seed = 2\nrecord = {width 3, \"height\" 4, 1 5, bias 1 + seed, \"1\" 6}\nassert(record.width, 3)\nassert(record.height, 4)\nassert(record[\"1\"], 6)\nassert(record.bias, 3)\nseed = 7\nassert(record.bias, 8)\nassert(record.width, 3)\n1","return":"1"}
+-{"id":"spec-1143","description":"Nucleoid isolates disconnected reasoning steps","code":"base = 2\nderived = base + 3\nalone = 9\nsolo = model |> isolated\nassert(solo.map(s -> s.node), [\"alone\"])\nassert(solo.map(s -> s.holds), [9])\nassert(solo[0].from, [])\nassert(solo[0].state, \"stated\")\nbase = 7\nassert(solo.map(s -> s.node), [\"alone\"])\n1","return":"1"}
++{"id":"spec-1141","description":"Nucleoid follows the nearest stated facts when a rule changes","code":"rate = 3\nhours = 4\nlabor = rate * hours\nfee = 2\nbill = labor + fee\nfacts = why bill |> stated |> nearest |> nodes\nassert(facts, [\"fee\"])\nbill = labor + 2\nassert(bill, 14)\nassert(facts, [\"rate\", \"hours\"])\nbill = labor + rate - 1\nassert(facts, [\"rate\"])\nbill = 14\nassert(facts, [\"bill\"])\n1","return":"1"}
++{"id":"spec-1142","description":"Nucleoid keeps base ten exponentiation reactive","code":"power = 2\nscale = Math.exp10(power)\nassert(scale, 100)\npower = 3\nassert(scale, 1000)\npower = -1\nassert(scale, 0.1)\npower = 0\nassert(scale, 1)\npower = \"2\"\nassert(scale, 100)\npower = -2\nassert(scale, 0.01)\npower = 1.5\nassert(scale, Math.pow(10, power))\npower = 309\nassert(scale, Number.POSITIVE_INFINITY)\npower = -400\nassert(scale, 0)\npower = Number.NEGATIVE_INFINITY\nassert(scale, 0)\npower = Number.NaN\nassert(String(scale), \"NaN\")\npower = 3\nassert(scale, 1000)\nscale","return":"1000"}
++{"id":"spec-1143","description":"Nucleoid omits colons before number led object values","code":"seed = 2\nrecord = {width 3, \"height\" 4, 1 5, bias 1 + seed, \"1\" 6}\nassert(record.width, 3)\nassert(record.height, 4)\nassert(record[\"1\"], 6)\nassert(record.bias, 3)\nseed = 7\nassert(record.bias, 8)\nassert(record.width, 3)\n1","return":"1"}
++{"id":"spec-1144","description":"Nucleoid isolates disconnected reasoning steps","code":"base = 2\nderived = base + 3\nalone = 9\nsolo = model |> isolated\nassert(solo.map(s -> s.node), [\"alone\"])\nassert(solo.map(s -> s.holds), [9])\nassert(solo[0].from, [])\nassert(solo[0].state, \"stated\")\nbase = 7\nassert(solo.map(s -> s.node), [\"alone\"])\n1","return":"1"}
+```
+
+**File**: `dataset/nucleoid.synth.269.jsonl` (added, +12/-0)
 ```diff
 @@ -0,0 +1,12 @@
-+{"id":"synth-266-0001","description":"coerceIn keeps a number between two bounds, as Kotlin writes it","code":"percent = 140\npercent.coerceIn(0, 100)","return":"100"}
-+{"id":"synth-266-0002","description":"coerceAtLeast raises a number to a minimum","code":"count = -3\ncount.coerceAtLeast(0)","return":"0"}
-+{"id":"synth-266-0003","description":"coerceAtMost lowers a number to a maximum","code":"speed = 130\nlimit = 120\nspeed.coerceAtMost(limit)","return":"120"}
-+{"id":"synth-266-0004","description":"A number within its bounds stays as it is","code":"[(5).coerceIn(1, 9), (5).coerceAtLeast(2), (5).coerceAtMost(8)]","return":"[5,5,5]"}
-+{"id":"synth-266-0005","description":"Reversed bounds give the upper bound, as Math.clamp gives it","code":"x = 5\nx.coerceIn(9, 1)","return":"1"}
-+{"id":"synth-266-0006","description":"Bounds convert to numbers as Math.clamp, Math.max and Math.min convert them","code":"[(5).coerceIn(\"6\", \"9\"), (5).coerceAtLeast([8]), (5).coerceAtMost(true)]","return":"[6,8,1]"}
-+{"id":"synth-266-0007","description":"A NaN receiver or a NaN bound gives NaN","code":"[String(Number.NaN.coerceIn(0, 10)), String((5).coerceAtLeast(Number.NaN))]","return":"[\"NaN\",\"NaN\"]"}
-+{"id":"synth-266-0008","description":"A declaration that holds coerceIn follows its receiver and its bounds","code":"level = 12\nhigh = 10\nshown = level.coerceIn(0, high)\nhigh = 8\nlevel = 9\nshown","return":"8"}
-+{"id":"synth-266-0009","description":"A class-level rule keeps each instance's reading within bounds","code":"class Gauge\n$Gauge.shown = $Gauge.raw.coerceIn(0, 100)\nGauge(raw=-5)\nGauge(raw=150)\nGauge.map(g -> g.shown)","return":"[0,100]"}
-+{"id":"synth-266-0010","description":"coerceAtLeast inside a map lambda floors every item at zero","code":"[3, -2, 7, -9].map(v -> v.coerceAtLeast(0))","return":"[3,0,7,0]"}
-+{"id":"synth-266-0011","description":"The aliases do not read the name Math, so a Math variable changes only the Math calls","code":"Math = {max: (a, b) -> \"shadowed\"}\n[(5).coerceAtLeast(7), Math.max(5, 7)]","return":"[7,\"shadowed\"]"}
-+{"id":"synth-266-0012","description":"A failed update through coerceIn rolls back","code":"def limit(v) => v > 0 ? v : throw \"no room\"\nsize = 10\nlevel = (15).coerceIn(0, limit(size))\ntry:\n    size = 0\nexcept:\n    r = \"rolled back\"\n[size, level, r]","return":"[10,10,\"rolled back\"]"}
++{"id":"synth-269-0001","description":"Find the closest stated input to an order before the price and quantity behind its subtotal","code":"qty = 3\nprice = 6\nsubtotal = qty * price\npostage = 2\norder = subtotal + postage\nwhy order |> stated |> nearest |> entries","return":"[[\"postage\",2]]"}
++{"id":"synth-269-0002","description":"Keep both farthest inputs even when the hourly cost equals the number of hours","code":"cost = 8\nhours = 8\ncharge = hours * cost\ntax = charge / 2\nwhy tax |> farthest |> holds","return":"[8,8]"}
++{"id":"synth-269-0003","description":"Name both direct effects of a change to parts before they combine in a label","code":"parts = 4\nbox = parts + 1\npack = parts + 2\nlabel = box + pack\naffects parts |> nearest |> nodes","return":"[\"box\",\"pack\"]"}
++{"id":"synth-269-0004","description":"Stop the impact walk at depth two and keep the most distant calculation still visible","code":"units = 3\ncost = units * 2\nsale = cost + 5\nreport = sale * 2\nstock = units + 1\naffects units |> depth(2) |> farthest |> entries","return":"[[\"sale\",11]]"}
++{"id":"synth-269-0005","description":"Use the direct read of b to place it closer to the amount than c and a","code":"a = 2\nb = 5\nc = a + b\nd = c * a\namount = b + d\nwhy amount |> farthest |> nodes","return":"[\"c\",\"a\"]"}
++{"id":"synth-269-0006","description":"A shortcut makes the line tie with the base without changing the bill","code":"base = 3\nline = base * 2\nbill = line + 1\nitems = why bill |> farthest |> nodes\nassert(items, [\"base\"])\nbill = base + line - 2\n[bill, items]","return":"[7,[\"base\",\"line\"]]"}
++{"id":"synth-269-0007","description":"Limit depth after finding the farthest step and compare with finding it after the limit","code":"x = 2\ny = x + 1\nz = y + 2\n[why z |> farthest |> depth(1) |> nodes, why z |> depth(1) |> farthest |> nodes]","return":"[[],[\"y\"]]"}
++{"id":"synth-269-0008","description":"Combine impact and explanation distances and keep both farthest steps in union order","code":"x = 3\ny = x + 1\nz = y + 2\n[affects x |> union(why z) |> farthest |> nodes, affects x |> union(why z) |> farthest |> distances]","return":"[[\"z\",\"x\"],[2,2]]"}
++{"id":"synth-269-0009","description":"Both unwalked references tie at zero through successive nearest and farthest filters","code":"a = 1\nb = 2\nb |> union(a) |> nearest |> farthest |> nodes","return":"[\"b\",\"a\"]"}
++{"id":"synth-269-0010","description":"Distinguish the empty nearest effects from an undefined explanation with a null limit","code":"step = 4\n[affects step |> nearest |> nodes, why step |> depth(null) |> farthest |> nodes]","return":"[[],null]"}
++{"id":"synth-269-0011","description":"Restore the farthest affected charge after a failed edit temporarily ties two calculations","code":"qty = 5\nprice = qty + 2\ncharge = price * 2\nitems = affects qty |> farthest |> nodes\ntry:\n    charge = qty + 9\n    throw items.length\ncatch err: during = err\n[during, items]","return":"[2,[\"charge\"]]"}
++{"id":"synth-269-0012","description":"Evaluate the depth limit just once while keeping the original distance of the farthest fact","code":"area = 6\nwidth = area / 2\nratio = width * 3\nhits = []\ndef limit():\n    hits.push(1)\n    return 2\n[why ratio |> depth(limit()) |> farthest |> distances, hits.length]","return":"[[2],1]"}
 ```
 
-**File**: `docs/README.md` (modified, +51/-1)
+**File**: `docs/README.md` (modified, +44/-2)
 ```diff
-@@ -4676,7 +4676,7 @@ assert(copied, -3)
- | --- | --- |
- | `Object` | `Object()` -- a plain object, not an instance of any type |
- | `Boolean` | `Boolean(value)`; instance `toString()`, `ToString()` and `to_string()`, exactly `String(value)` ([NUC 219](nuc-0219.md)); instance `equals(other)` and `Equals(other)`, exactly `value === other` ([NUC 261](nuc-0261.md)) |
--| `Number` | `Number.MAX_INTEGER`; instance `toString()`, `ToString()` and `to_string()`, exactly `String(number)` ([NUC 219](nuc-0219.md)); instance `equals(other)` and `Equals(other)`, exactly `number === other` ([NUC 261](nuc-0261.md)) |
-+| `Number` | `Number.MAX_INTEGER`; instance `toString()`, `ToString()` and `to_string()`, exactly `String(number)` ([NUC 219](nuc-0219.md)); instance `equals(other)` and `Equals(other)`, exactly `number === other` ([NUC 261](nuc-0261.md)); instance `coerceIn(lower, upper)`, `coerceAtLeast(lower)` and `coerceAtMost(upper)`, exactly `Math.clamp(number, lower, upper)`, `Math.max(number, lower)` and `Math.min(number, upper)` ([NUC 266](nuc-0266.md)) |
- | `Math` | `pow`, `sqrt`, `floor`, `round`, `max`, `min`, `clamp` ([NUC 21](nuc-0021.md)), `lerp` ([NUC 22](nuc-0022.md)), `saturate` ([NUC 23](nuc-0023.md)), `smoothstep(lower, upper, value)` (accepted [NUC 33](nuc-0033.md)), `smootherstep(lower, upper, value)` (accepted [NUC 35](nuc-0035.md)), `remap(start, end, targetStart, targetEnd, value)` (accepted [NUC 39](nuc-0039.md)), `copySign(value, sign)` ([NUC 142](nuc-0142.md)), `hypot(value, ...)` ([NUC 159](nuc-0159.md)) |
- | `String` | `String.fromCharCode`; instance `charAt`, `length`, `lower`, `trim` and `strip`, their C# alias `Trim()` ([NUC 160](nuc-0160.md)), the one-sided trims `trimStart()` and `trimEnd()` ([NUC 253](nuc-0253.md)), `replace`, `replaceAll` (accepted [NUC 42](nuc-0042.md)), `repeat`, `split`, `padStart` and `padEnd` ([NUC 111](nuc-0111.md)), their padding aliases `rjust` and `PadLeft` of `padStart` and `ljust` and `PadRight` of `padEnd` ([NUC 157](nuc-0157.md)), Python's `startswith`, `endswith` and `join(items)`, with the separator as the receiver ([NUC 110](nuc-0110.md)), Rust's `starts_with(prefix)` and `ends_with(suffix)` ([NUC 132](nuc-0132.md)), Swift's `hasPrefix(prefix)` and `hasSuffix(suffix)` ([NUC 186](nuc-0186.md)), the size and emptiness methods `length()`, `size()`, `len()`, `isEmpty()`, `is_empty()` and `isNotEmpty()` ([NUC 116](nuc-0116.md)), the case conversion aliases `uppercase()`, `to_uppercase()` and `uppercased()` of `toUpperCase()`, and `lowercase()`, `to_lowercase()` and `lowercased()` of `toLowerCase()` ([NUC 118](nuc-0118.md)), the reversals `reverse()` and `reversed()`, exactly `text[::-1]` ([NUC 131](nuc-0131.md)), the character lists `chars()`, `toCharArray()` and `ToCharArray()`, exactly `text.split("")` without an argument ([NUC 225](nuc-0225.md)), and the conversions `toString()`, `ToString()` and `to_string()`, exactly `String(text)` ([NUC 219](nuc-0219.md)); the equality aliases `equals(other)` and `Equals(other)`, exactly `text === other` ([NUC 261](nuc-0261.md)) |
- | `Date` | `Date()`, `Date(string)`, `Date(number)`, `Date.now()`, `Date.parse()`; instance `getTime`, `getYear`, `toDateString` |
-@@ -5447,6 +5447,53 @@ assert(bounded, 8)
+@@ -7563,6 +7563,9 @@ route.shift()
+   inputs, whether or not those inputs are selected ([NUC 263](nuc-0263.md)).
+ - `selection |> frontier` keeps steps with at least one recorded direct
+   input outside that selection ([NUC 267](nuc-0267.md)).
++- `selection |> nearest` and `selection |> farthest` keep all steps at
++  the smallest and largest remaining walk distances, respectively
++  ([NUC 269](nuc-0269.md)).
+ - `selection |> nodes` lists the steps' `node` names, as
+   `(selection).map(step => step.node)` does for the selection the pipeline
+   denotes ([NUC 112](nuc-0112.md)).
+@@ -8224,8 +8227,9 @@ levels.length
+   explanation.
+ - `why` keeps its inputs at distance 0, and every `affects` step is at 1 or
+   more. A reference's own step and `model` are at 0. `stated`, `derived`,
+-  `depth`, `diff`, `path`, `intersect`, `except`, `origins` and `outcomes`
+-  keep the distances of the steps they keep, `union` and `xor` keep each
++  `depth`, `diff`, `path`, `intersect`, `except`, `origins`, `outcomes`,
++  `isolated`, `intermediates`, `junctions`, `frontier`, `nearest` and
++  `farthest` retain original distances. `union` and `xor` keep each
+   side's own, and a later walk measures from its own input. An empty
+   selection gives `[]`, and a selection that a `depth(null)` makes
+   undefined gives undefined.
+@@ -9732,6 +9736,8 @@ selection |> isolated                 steps that are both ends of the original s
+ selection |> intermediates            steps at neither end of the original selection (NUC 260)
+ selection |> junctions                steps with at least two inputs in their from list (NUC 263)
+ selection |> frontier                 steps that read an input outside the selection (NUC 267)
++selection |> nearest                  all steps tied at the smallest remaining distance (NUC 269)
++selection |> farthest                 all steps tied at the largest remaining distance (NUC 269)
+ reference |> why |> nodes             the node names of an explanation, in its order (NUC 112)
+ reference |> why |> stated |> nodes   the names of the facts an explanation rests on (NUC 112)
+ reference |> affects |> nodes         the names of what a change of the reference reaches (NUC 112)
+@@ -10079,6 +10085,42 @@ assert(inputs, [])
+ - See [NUC 267](nuc-0267.md) and the
+   [normative contract](../nucleoid.spec.md#input-frontiers-of-reasoning-selections).
  
- Full detail: [NUC 10](nuc-0010.md).
- 
-+### Kotlin coercion method aliases
++## Nearest and farthest steps of reasoning selections (NUC 269)
 +
 +```
-+requested = 30
-+minimum = 16
-+maximum = 26
-+setpoint = requested.coerceIn(minimum, maximum)
-+heating = setpoint.coerceAtLeast(20)
-+cooling = setpoint.coerceAtMost(22)
-+assert: [setpoint, heating, cooling], [26, 26, 22]
-+requested = 12
-+maximum = 24
-+[setpoint, heating, cooling]
++a = 3
++b = 4
++x = a + b
++y = x + a
++z = y + b
++values = why z |> farthest |> holds
++assert(values, [7, 3])
++z = y + 4
++assert(values, [4])
++z = x + b
++assert(values, [3])
++1
 +```
 +
-+- [NUC 266](nuc-0266.md) adds Kotlin's `coerceIn(minimum, maximum)`,
-+  `coerceAtLeast(minimum)` and `coerceAtMost(maximum)` to numbers, as names
-+  of the accepted `Math.clamp(value, minimum, maximum)`,
-+  `Math.max(value, minimum)` and `Math.min(value, maximum)`: the receiver
-+  is the value, and the bounds convert, propagate `NaN` and give the upper
-+  bound when reversed, as those operations do.
-+- `coerceIn` takes exactly two arguments, and `coerceAtLeast` and
-+  `coerceAtMost` exactly one. Another number of arguments keeps the error
-+  of an unknown method, and so does `x.coerceIn(0..<10)`, since a range is
-+  one list. `setpoint`, `heating` and `cooling` are declarations, so the
-+  new request and the lower maximum coerce again, and the last line holds
-+  `[16, 20, 16]`.
-+- A call of an alias is the accepted operation: the same result, reads,
-+  liveness and rollback. It does not read the name `Math`, so a variable
-+  named `Math` changes `Math.clamp` calls but never `coerceIn`. Calls
-+  render as written: after `setpoint = requested.coerceIn(minimum, maximum)`,
-+  the rule that `why` shows is
-+  `setpoint = requested.coerceIn(minimum,maximum)`.
-+- Only numbers change. Objects and instances keep their routing, so a
-+  class's own `coerceIn` method still runs and a missing member still reads
-+  undefined; strings, lists, booleans, class names, dates, func
-```
-
-**File**: `docs/examples.md` (modified, +27/-0)
-```diff
-@@ -3773,6 +3773,33 @@ s2.scanned = [5]
-   See [NUC 261](nuc-0261.md) and the
-   [root contract](../nucleoid.spec.md#equals-method-aliases).
++- `why z` visits `z`, `y`, `b`, `x`, `a` with distances `0, 1, 1, 2, 2`.
++  Both `x` and `a` are farthest. The longer route to `a` through `x`
++  does not count: `y` already reads `a` directly.
++- Replacing `b` with `4` leaves `z` at `14` but moves `b` three
++  edges away. When `z` reads `x` and `b` directly, only `a` is two
++  steps away.
++- `nearest` keeps every step at the least distance left by earlier
++  stages. Initially `why z |> nearest` keeps `z` itself, whereas
++  `why z |> stated |> nearest` keeps `b`. A reference or `model` with
++  no walk has all steps tied at zero.
++- Both stages select once and keep records in order with their distances,
++  direction and all source observations. Empty selections stay empty;
++  undefined selections stay undefined. Both names remain ordinary
++  identifiers. A binding shadows the corresponding stage with
++  `TypeError("nearest is not an operation")` or
++  `TypeError("farthest is not an operation")`.
++- See [NUC 269](nuc-0269.md) and the
++  [normative contract](../nucleoid.spec.md#nearest-and-farthest-steps-of-reasoning-selections).
++
+ ## Copyright
  
-+## Kotlin coercion method aliases
-+
-+**Coercion names keep every drone's reserve charge within live limits**
-+
-+```nuc
-+class Drone
-+minimum = 20
-+$Drone.reserve = $Drone.charge.coerceIn(minimum, 100)
-+$Drone.spare = ($Drone.charge - minimum).coerceAtLeast(0)
-+scout = Drone(charge=12)
-+carrier = Drone(charge=140)
-+assert: [scout.reserve, scout.spare, carrier.reserve, carrier.spare], [20, 0, 100, 120]
-+minimum = 30
-+scout.charge = 45
-+[scout.reserve, scout.spare, carrier.spare]
-+# return: [45,15,110]
-+```
-+
-+- `$Drone.reserve` keeps each drone's charge between the minimum and 100,
-+  and `$Drone.spare` keeps what it holds above the minimum, never less
-+  than zero.
-+- The class-level rules are declarations, so raising the minimum and
-+  charging the scout coerce both drones again: the carrier's spare charge
-+  falls to 110 and the scout's reserve rises to 45. See
-+  [NUC 266](nuc-0266.md) and the
-+  [root contract](../nucleoid.spec.md#kotlin-coercion-method-aliases).
-+
- ## Initializing constructor parameters
- 
- **Initializing parameters keep a fleet's service schedule live**
+ Copyright 2020 Nucleoid
 ```
 
 **File**: `docs/nuc-0000.md` (modified, +2/-2)
 ```diff
-@@ -312,7 +312,7 @@ Created: 31-Jul-2026
- | [244](nuc-0244.md) | C# Interpolated Strings | Rejected: not backward compatible: piped into the line REPL, the session `n = 2`, `function g(z) {`, `return (z`, `/ n // see $"{n}":`, `+ 2)`, `}`, `g(4)` prints `2`, `null` and `4` at the accepted revision but `2` and `4` on the candidate, which lexes the fourth line on its own, so that its final `:` opens a block, where the accepted revision failed at the `$` |
- | [259](nuc-0259.md) | Do-While and Repeat-While Loops | Rejected: not backward compatible: the accepted program `while = (c) -> c`, `repeat = 0`, `as = 0`, `x = 0`, `repeat 2 as do:`, `    x += 1`, `while x < 5`, `x` returns `2.0` at the accepted revision but `5.0` on the candidate, whose first parse run now reads `repeat 2 as` as juxtaposed names before a do-while loop, so NUC 195's indexed loop named `do` is never read |
- | [261](nuc-0261.md) | Equals Method Aliases | Accepted |
--| [266](nuc-0266.md) | Kotlin Coercion Method Aliases | Draft |
-+| [266](nuc-0266.md) | Kotlin Coercion Method Aliases | Accepted |
+@@ -268,7 +268,7 @@ Created: 31-Jul-2026
+ | [260](nuc-0260.md) | Intermediate Steps of Reasoning Selections | Accepted |
+ | [263](nuc-0263.md) | Input Junctions of Reasoning Selections | Accepted |
+ | [267](nuc-0267.md) | Input Frontiers of Reasoning Selections | Accepted |
+-| [269](nuc-0269.md) | Nearest and Farthest Steps of Reasoning Selections | Draft |
++| [269](nuc-0269.md) | Nearest and Farthest Steps of Reasoning Selections | Accepted |
  
- ### Theorem prover
+ ### Language compatibility
  
-@@ -594,7 +594,7 @@ Created: 31-Jul-2026
- | [263](nuc-0263.md) | Input Junctions of Reasoning Selections | Standards Track | Reasoning enhancement | Accepted |
- | [264](nuc-0264.md) | Undoable Compiled Program Batches | Standards Track | Runtime features | Accepted |
- | [265](nuc-0265.md) | Execution Step Usage | Standards Track | Runtime features | Accepted |
--| [266](nuc-0266.md) | Kotlin Coercion Method Aliases | Standards Track | Language compatibility | Draft |
-+| [266](nuc-0266.md) | Kotlin Coercion Method Aliases | Standards Track | Language compatibility | Accepted |
+@@ -598,7 +598,7 @@ Created: 31-Jul-2026
+ | [266](nuc-0266.md) | Kotlin Coercion Method Aliases | Standards Track | Language compatibility | Accepted |
  | [267](nuc-0267.md) | Input Frontiers of Reasoning Selections | Standards Track | Reasoning enhancement | Accepted |
  | [268](nuc-0268.md) | Object Keys, Values, and Entries | Standards Track | Utility enhancement | Draft |
- | [269](nuc-0269.md) | Nearest and Farthest Steps of Reasoning Selections | Standards Track | Reasoning enhancement | Draft |
+-| [269](nuc-0269.md) | Nearest and Farthest Steps of Reasoning Selections | Standards Track | Reasoning enhancement | Draft |
++| [269](nuc-0269.md) | Nearest and Farthest Steps of Reasoning Selections | Standards Track | Reasoning enhancement | Accepted |
+ | [270](nuc-0270.md) | Bare Rethrow in Catch Clauses | Standards Track | Runtime features | Draft |
+ 
+ ## Copyright
 ```
 
-**File**: `docs/nuc-0266.md` (modified, +1424/-21)
+**File**: `docs/nuc-0269.md` (modified, +174/-6)
 ```diff
 @@ -4,7 +4,7 @@
- NUC: 266
- Title: Kotlin Coercion Method Aliases
- Author: Can Mingir <canmingir@gmail.com>
+ NUC: 269
+ Title: Nearest and Farthest Steps of Reasoning Selections
+ Author: Copilot <223556219+Copilot@users.noreply.github.com>
 -Status: Draft
 +Status: Accepted
  Type: Standards Track
- Category: Language compatibility
+ Category: Reasoning enhancement
  Created: 25-Dec-2026
-@@ -22,23 +22,56 @@ Created: 25-Dec-2026
- - Each call means exactly its Math operation, with the receiver as the
-   value: `x.coerceIn(lo, hi)` gives what `Math.clamp(x, lo, hi)` gives,
-   including its numeric conversion of the bounds, its propagation of
--  `NaN` and its result for reversed bounds. Where that differs from
--  Kotlin, such as Kotlin's `IllegalArgumentException` for reversed
--  bounds, the proposal documents the difference.
--- Only calls that raise an error at the accepted revision change. On a
-+  `NaN` and its result for reversed bounds. The call reaches the native
-+  operation directly, so a variable named `Math` does not change it. Where
-+  the result differs from Kotlin's, such as Kotlin's
-+  `IllegalArgumentException` for reversed bounds and its ignoring of a
-+  `NaN` bound, the proposal documents the difference.
-+- Only programs that raise an error at the accepted revision change. On a
-   number receiver each call raises
--  `TypeError("number.<name> is not a function")`, such as
--  `TypeError("number.coerceIn is not a function")` for `x.coerceIn(1, 3)`
--  with `x = 5`. Every other receiver keeps its accepted result: strings,
--  lists and booleans keep their `TypeError`, and an object or a `null`
--  receiver reads a missing member, so `o.coerceIn(1, 3)` stays
--  `undefined`.
-+  `TypeError("number.<name> is not a function")` without evaluating its
-+  arguments, such as `TypeError("number.coerceIn is not a function")` for
-+  `x.coerceIn(1, 3)` with `x = 5`, which now gives `3`. With that error
-+  gone:
-+  - an argument that raises now raises its own error:
-+    `x.coerceIn(1, missing)` raised
-+    `TypeError("number.coerceIn is not a function")` and now raises
-+    `ReferenceError("missing is not defined")`;
-+  - calling the result names the call: `x.coerceIn(1, 3)(1)` raised
-+    `TypeError("number.coerceIn is not a function")` and now raises
-+    `TypeError("x.coerceIn(1,3) is not a function")`;
-+  - a `try` that caught the error now receives the number or the
-+    argument's error: with `x = 12`, a `try` around
-+    `y = x.coerceIn(0, 10)` whose `except` sets `y = "caught"` gave
-+    `"caught"` and now gives `10`, and one around
-+    `y = x.coerceIn(0, missing)` whose `catch error` sets `y = error` gave
-+    `"TypeError: number.coerceIn is not a function"` and now gives
-+    `"ReferenceError: missing is not defined"`;
-+  - a write that rolled back now stands: after `o = {n: {}}`,
-+    `y = o.n.coerceIn(1, 3)` and `first = y.value`, writing `o.n = 12`
-+    raised the error at line 4 and rolled back, and the program now gives
-+    `[null, 3]` for `[first, y]`; and a standing call over a number now
-+    rolls back a later write of a string, so `x = 5`,
-+    `y = x.coerceIn(1, 3)`, a `try` around `x = "a"` whose `except` sets
-+    `r = "rolled back"`, then `[x, y, r]`, raised the error at line 2 and
-+    now gives `[5, 3, "rolled back"]`;
-+  - Kotlin's named arguments are assignments:
-+    `x.coerceIn(maximumValue = 10, minimumValue = 0)` raised the error
-+    without assigning either name, and now assigns both and gives `0`,
-+    `Math.clamp(x, 10, 0)`.
-+- Every other receiver keeps its accepted result: strings, lists and
-+  booleans keep their `TypeError`, an object or a `null` receiver reads a
-+  missing member, so `o.coerceIn(1, 3)` stays undefined, and classes,
-+  dates, functions, regular expressions and namespaces keep their errors.
- - `coerceIn` takes exactly two arguments, and `coerceAtLeast` and
--  `coerceAtMost` exactly one; other numbers of arguments keep the
--  accepted unknown-method error.
--- Kotlin's range argument, `coerceIn(0..100)`, for which Nucleoid has no
--  range syntax, the other `Comparable` receivers such as strings, and
--  Rust's `clamp`, `max` and `min` methods stay out.
-+  `coerceAtMost` exactly one. Calls take no spread arguments, so that
-+  number is the count of argument expressions in each argument row; every
-+  other count keeps the accepted unknown-method error.
-+- Kotlin's range overloads stay out: `0..<100` and `0..=100` build lists,
-+  so `x.coerceIn(0..<100)` passes one list and keeps that error, and
-+  `0..100` is a `SyntaxError` at both revisions. Kotlin's other
-+  `Comparable` receivers, such as strings, and Rust's `clamp`, `max` and
-+  `min` methods stay out too.
- - The language gains no reserved word and no token. As a Language
-   compatibility proposal in a continuous cycle, it skips the token
-   comparison entirely; the skip is not a pass.
-@@ -67,23 +100,1393 @@ Created: 25-Dec-2026
+@@ -46,23 +46,191 @@ Requires: 48, 82, 164
  
  ## Rationale
  
 -- Pending: the proposer completes this section.
-+- **Category and mode.** The allocating continuous cycle found no stale
-+  Draft first: the allocated Drafts NUC 258 (Error Traces) and NUC 265
-+  (Execution Step Usage) belonged to ot
++- Use the same distance as `depth` and `distances`. A fact can be read
++  both directly and through several calculations. Its direct use puts
++  it one step away, regardless of which route the walk discovered first.
++- Keep every tie, not just the first or last step. Two facts at the
++  same distance can explain different parts of a result, even when
++  they hold equal values. Walk order need not be distance order.
++- Select by distance, not by graph ends. A nearby fact can be an
++  origin while a more distant calculation still has inputs. A depth
++  limit can leave that calculation as the farthest visible step.
++- Keep the result a selection. A projection to numbers would lose the
++  records, and sorting by distance would change the pipeline's order.
++  Reading the source again to compute a bound could run a call in
++  `depth(limit())` twice.
+ 
+ ## Specification
+ 
+-- Pending: the proposer completes this section.
++- Add two argument-free filters at the existing pipeline precedence.
++  Evaluate `SELECTION` once. `SELECTION |> nearest` keeps every step
++  at the minimum distance still present; `SELECTION |> farthest` keeps
++  every step at the maximum. An empty selection stays empty and an
++  undefined selection, as from `depth(null)`, stays undefined.
++- Use [the existing distances](../nucleoid.spec.md#distances-of-reasoning-selections).
++  `why` takes the shortest path from any input, counting the inputs at
++  zero. `affects` takes the shortest **positive** path, including a
++  return to an input through a cycle. With no walk, the selected steps
++  of a reference or `model` are all tied at zero.
++- Compare the distances **after** earlier stages. Filters such as
++  `stated`, `depth` and `path` do not renumber steps. `intersect` and
++  `except` preserve left distances. `union` uses the left distance for
++  a shared node and `xor` removes it. For nodes on only one side, both
++  keep that side's distance. Take one extreme across the whole result.
++- Keep the surviving steps in order with their identities, `node`,
++  `holds`, `rule`, `state`, full `from` lists and original distances.
++  Preserve the walk direction for `path`, including the left direction
++  after a set operation. A later walk starts from the surviving steps.
++  A stored list of records stays data, not a saved walk.
++- The filters make no further graph traversal. Preserve all source
++  value and shape observations, even of discarded steps, a missing
++  property or an empty model. Rollback restores both the result and
++  the subscriptions.
++- In the [specification](../nucleoid.spec.md#nearest-and-farthest-steps-of-reasoning-selections),
++  `bill` stays at `14`. Removing the direct fee makes both inputs to
++  `labor` nearest. Reading `rate` directly puts it ahead of `hours`.
++  Stating the bill itself puts a fact at distance zero.
++
++```
++rate = 3
++hours = 4
++labor = rate * hours
++fee = 2
++bill = labor + fee
++facts = why bill |> stated |> nearest |> nodes
++assert(facts, ["fee"])
++bill = labor + 2
++assert(bill, 14)
++assert(facts, ["rate", "hours"])
++bill = labor + rate - 1
++assert(facts, ["rate"])
++bill = 14
++assert(facts, ["bill"])
++1
++```
+ 
+ ## Errors
+ 
+-- Pending: the proposer completes this section.
++- A local, parameter, variable, function or class binding shadows its
++  stage with `TypeError("nearest is not an operation")` or
++  `TypeError("farthest is not an operation")`. Check later stages
++  first, before selecting the source.
++- No new error is introduced. With no shadowing, `missing |> farthest`
++  for an unbound name raises `ReferenceError("missing is not defined")`.
++  `1 |> nearest` raises `TypeError("Cannot explain 1")`. A projection
++  still ends the pipeline: `why x |> holds |> nearest` raises
++  `TypeError("Cannot explain x|>why|>holds")`.
+ 
+ ## Backwards Compatibility
+ 
+-- Pending: the proposer completes this section.
++- Both words remain ordinary lexer identifiers. There is no prefix or
++  call alias. Names, properties, keys and calls keep their meanings.
++  As for `frontier`, `model |> nearest(1)` is two statements, not a
++  stage with an argument.
++- Keep the first success of the previous parser, including the
++  `intermediates`, `junctions` and [frontier](nuc-0267.md) retries.
++  This includes programs that fail at run time and expressions and
++  interpolations that read only a prefix.
++- Only on failure, if either name was encountered in stage position,
++  repeat the sequence through membership abbreviations once from the
++  original tokens and line breaks with both names and the three earlier
++  filters enabled. Probes and interpolations share those readings.
++  
 ```
 
-**File**: `nucleoid.spec.md` (modified, +197/-0)
+**File**: `docs/nucleoid.ebnf` (modified, +29/-5)
 ```diff
-@@ -2740,6 +2740,146 @@ statement positions; caught values and transaction recovery are unchanged.
-   All accepted signatures and runtime programs remain available; no new
-   closure capture or change to inherited resource/scope limitations is implied.
+@@ -1120,7 +1120,9 @@ stage
+       | ISOLATED
+       | INTERMEDIATES
+       | JUNCTIONS
+-      | FRONTIER                                            /* Expr::Reason */
++      | FRONTIER
++      | NEAREST
++      | FARTHEST                                            /* Expr::Reason */
+       | DEPTH LPAREN expression RPAREN                       /* Expr::Depth */
+       | PATH LPAREN expression RPAREN                        /* Expr::Path */
+       | (INTERSECT | EXCEPT) LPAREN expression RPAREN        /* Expr::Combine */
+@@ -2795,6 +2797,8 @@ enumName
+       | INTERMEDIATES
+       | JUNCTIONS
+       | FRONTIER
++      | NEAREST
++      | FARTHEST
+       | MODEL
+       | FIRST
+       | LAST
+@@ -2899,6 +2903,8 @@ ISOLATED         ::= 'isolated'
+ INTERMEDIATES    ::= 'intermediates'
+ JUNCTIONS        ::= 'junctions'
+ FRONTIER         ::= 'frontier'
++NEAREST          ::= 'nearest'
++FARTHEST         ::= 'farthest'
+ MODEL            ::= 'model'
+ FIRST            ::= 'first'
+ LAST             ::= 'last'
+@@ -2990,7 +2996,7 @@ WORD_TOKEN
+       | MODE | WHY | AFFECTS | STATED | DERIVED | DIFF | DEPTH | PATH
+       | INTERSECT | EXCEPT | EXCEPTION | AS | UNION | XOR | NODES | HOLDS
+       | EDGES | INDEGREES | DISTANCES | ENTRIES | ORIGINS | OUTCOMES | ISOLATED
+-      | INTERMEDIATES | JUNCTIONS | FRONTIER | MODEL
++      | INTERMEDIATES | JUNCTIONS | FRONTIER | NEAREST | FARTHEST | MODEL
+       | FIRST | LAST | PREVIOUS | INIT | PYTHON_INIT
  
-+## Kotlin coercion method aliases
-+
-+- [NUC 266](docs/nuc-0266.md) adds the three methods that Kotlin uses to
-+  keep a number within bounds, `coerceIn(minimum, maximum)`,
-+  `coerceAtLeast(minimum)` and `coerceAtMost(maximum)`, as aliases of the
-+  accepted `Math.clamp`, `Math.max` and `Math.min` on numbers. No token,
-+  keyword, global name, error type or message is added.
-+- **Meaning.** On a number, `RECEIVER.coerceIn(A, B)` gives what
-+  `Math.clamp(RECEIVER, A, B)` gives, `RECEIVER.coerceAtLeast(A)` what
-+  `Math.max(RECEIVER, A)` gives and `RECEIVER.coerceAtMost(B)` what
-+  `Math.min(RECEIVER, B)` gives: the receiver is the first value. The
-+  bounds convert as those operations convert them, so `"6"` and `" 9 "`
-+  are `6` and `9`, `[8]` is `8`, `Date(2)` is `2`, literal `null` is `0`,
-+  `true` is `1`, and `"abc"`, `[1, 2]` and `{}` are `NaN`. `NaN` in the
-+  receiver or a bound gives `NaN`, reversed bounds give the upper bound,
-+  so `(5).coerceIn(3, 1)` is `1`, and equal bounds, the infinities and
-+  signed zeros follow the same composition
-+  `Math.min(Math.max(RECEIVER, A), B)`. A call of an alias is the accepted
-+  operation: the same result, Undefined gate, null and deferred-read
-+  assignment handling, reads, dependencies, liveness and rollback, and the
-+  same reading under `.value`, `:=`, `suppose`, `why` and `affects`.
-+- **Native operations.** The aliases reach the native operations directly,
-+  never through the name `Math`. A state variable or a local binding such
-+  as a parameter named `Math`, which `Math.clamp` follows, leaves them
-+  unchanged: after `Math = {clamp: (v, low, high) -> "shadowed"}`,
-+  `(5).coerceIn(0, 4)` is still `4` while `Math.clamp(5, 0, 4)` is
-+  `"shadowed"`.
-+- **Receivers.** A number, however it is reached, including a literal such
-+  as `5.coerceIn(1, 3)` or `(-5).coerceAtLeast(0)`, a name, a property
-+  such as `xs.length`, an index, a call or query result such as `f()` or
-+  `xs.map(v -> v * 2)[0]`, a `.value` snapshot, a version such as `x@first`, a parameter and a property of
-+  `this`, written `this.raw` or, in a class body, `.raw`. `NaN`, the
-+  infinities and `-0` are numbers too.
-+- **Arguments.** `coerceIn` takes exactly two arguments, and
-+  `coerceAtLeast` and `coerceAtMost` exactly one. Calls take no spread
-+  arguments, so a call's arguments are its argument expressions, counted
-+  in each row of a call with argument rows: `x.coerceIn(1, 3; 4, 6)` is
-+  `[x.coerceIn(1, 3), x.coerceIn(4, 6)]`, and a trailing comma adds none.
-+  The receiver is evaluated first and then the arguments from left to
-+  right, as in any method call, and their errors propagate unchanged:
-+  `(5).coerceIn(1, missing)` raises
-+  `ReferenceError("missing is not defined")`. A call with another number of
-+  arguments keeps its accepted reading, as **Unchanged** states.
-+- **Live.** A declaration or class-level rule that holds an alias depends on
-+  what its receiver and its bounds read, as one holding the Math call does:
-+  `level = raw.coerceIn(low, high)` follows `raw`, `low` and `high`, and
-+  `$Tank.level = $Tank.raw.coerceIn(0, $Tank.size)` follows each tank's
-+  `raw` and `size`. A bound that reads a missing property makes the call
-+  undefined, so a declaration holds `null` until the property exists.
-+  Errors roll back through the existing transaction.
-+- **Per evaluation.** The receiver decides the reading each time a call is
-+  evaluated. When a later write replaces a held number with another kind
-+  of value, the re-evaluated call reads its name on that value, as it reads
-+  any other method name: after `y = x.coerceIn(1, 3)` over a number,
-+  writing `x = "a"` raises `TypeError("a.coerceIn is not a function")` and
-+  rolls back, writing an object makes `y` `null`, as the object has no such
-+  member, writing a number makes `y` follow it again, and writing `null`
-+  makes `y` `null`.
-+- **Rendering.** Statements, `why`, `affects`, `--graph` and graph keys show
-+  the call as written, so `why level` after
-+  `level = raw.coerceIn(low, high)` shows the rule
-+  `level = raw.coerceIn(low,high)` and `level` read from `raw`, `low` and
-+  `high`. As for every method call, a negated receiver renders without its
-+  parentheses, so the rule of `y = (-n).coerceAtLeast(0)` shows as
-+  `y = -n.coerceAtLeast(0)`.
-+- **Unchanged.** Only calls of the three names on a number with their
-+  numbers of arguments change, and each raised
-+  `TypeError("number.<name> is not a function")` without evaluating its
-+  arguments.
-+  - Strings, lists and booleans keep the error of an unknown method:
-+    `TypeError("a.coerceIn is not a function")` for `"a".coerceIn(1, 3)`,
-+    `TypeError("xs.coerceIn is not a function")` for a list `xs` and
-
+ NEWLINE
+@@ -3787,6 +3793,15 @@ REGEX_ESCAPE
+  * these readings. Earlier successes, even those that ignore trailing
+  * tokens or fail at run time, win. On failure keep the original diagnostic.
+  * FRONTIER remains an Identifier; no prefix, call alias or limit changes.
++ * Only after every previous run fails, including applicable INTERMEDIATES,
++ * JUNCTIONS and FRONTIER retries, and a stage parser encountered NEAREST
++ * or FARTHEST after PIPE, repeat the sequence through the membership
++ * abbreviation run once with all five enabled (NUC 269). Start from the
++ * original tokens and physical-line metadata. Restarts, probes, tentative
++ * statements, ISOLATED runs and template interpolations share the readings.
++ * Keep earlier successes, even ignored suffixes and run-time failures.
++ * If this retry fails, report the original error. Both words are lexer
++ * Identifiers, with no new prefix, call alias, precedence or limit.
+  *
+  * Mustache-interpolation contract (NUC 187), for a quotedString and a
+  * stringTemplate: read the raw text from the left, taking each ESCAPE as a
+@@ -3817,8 +3832,9 @@ REGEX_ESCAPE
+  * argument-row run, the assignment run, the ordinal run, the tally run,
+  * the abbreviation run, the operator runs, the uniqueness runs, the equal
+  * runs, the solve runs, the consecutive runs, the maximize runs, the
+- * membership abbreviation run or the INTERMEDIATES, JUNCTIONS or FRONTIER
+- * retries, even in a program that those runs read, so a group such as
++ * membership abbreviation run or the INTERMEDIATES, JUNCTIONS, FRONTIER
++ * or NEAREST and FARTHEST retries, even in a program that those runs
++ * read, so a group such as
+  * '{{(none x in xs: x)}}' is text (NUC 189), and so are
+  * '{{ ((n) -> { repeat n as k: pass; return k })(3) }}' (NUC 195),
+  * '{{ {**o}.a }}' (NUC 196), '{{(the x in xs: x)}}' (NUC 198),
+@@ -3842,7 +3858,8 @@ REGEX_ESCAPE
+  * '{{x in xs or in ys}}' (NUC 255) and
+  * '{{model |> intermediates}}' (NUC 260) and
+  * '{{model |> junctions}}' (NUC 263) and
+- * '{{model |> frontier}}' (NUC 267), while
++ * '{{model |> frontier}}' (NUC 267) and
++ * '{{model |> nearest}}' and '{{model |> farthest}}' (NUC 269), while
+  * '{{ {...o}.a }}' interpolates.
+  *
+  * Limits:
+@@ -4133,6 +4150,13 @@ REGEX_ESCAPE
+  *                             Keep records, order, distances, direction and
+  *                             observations. Like JUNCTIONS, the stage is
+  *                             nonterminal and a binding shadows it.
++ * s |> nearest             -> Expr::Reason with Stage::Nearest
++ * s |> farthest            -> Expr::Reason with Stage::Farthest. Select s
++ *                             once and retain all steps at the minimum or
++ *                             maximum remaining DISTANCES value respectively.
++ *                             Keep order, records, distances, direction
++ *                             and observations. Both stages are nonterminal
++ *                             and shadowed by bindings like FRONTIER.
+  * An object containing spread uses Expr::SpreadObject, with later entries
+  * winning; otherwise it uses Expr::ObjectLiteral. Numeric keys become text,
+  * and a shorthand entry 'name' is the entry 'name: name'.
 ```
 
-**File**: `src/lang/ast/call.rs` (modified, +47/-1)
+**File**: `nucleoid.spec.md` (modified, +82/-13)
 ```diff
-@@ -1,6 +1,6 @@
- //! Function, method and constructor calls.
- 
--use std::mem;
-+use std::{iter, mem};
- 
- use indexmap::IndexMap;
- 
-@@ -207,6 +207,12 @@ impl Runtime {
-             (self.evaluate(object, scope)?, None)
-         };
- 
-+        if let Value::Number(number) = receiver {
-+            if let Some(coercion) = Coercion::of(property, arguments.len()) {
-+                return self.coerce(number, coercion, arguments, scope);
-+            }
-+        }
+@@ -5648,8 +5648,8 @@ statement positions; caught values and transaction recovery are unchanged.
+   is frozen when the declaration is stored.
+ - The stage renders as `SOURCE|>depth(LIMIT)` in graph keys, block keys,
+   conditions and `rule` text, with its source and limit rendered once each.
+-  Programs without the stage select, walk and filter exactly as before and
+-  compute no distances.
++  Pipelines without `depth`, `distances`, `nearest` or `farthest` need
++  no distances.
+ - The eight appended entries from
+   `Nucleoid narrows explanations to a reasoning depth` through
+   `Nucleoid restores depth selections after failed changes` specify the
+@@ -41668,6 +41668,25 @@ assert(gaps, ["paid"])
+ 1
+ # return: 1
+ ---
++# Nucleoid follows the nearest stated facts when a rule changes
 +
-         match receiver {
-             value if arguments.is_empty() && converts_to_text(&value, property) => {
-                 Ok(Value::String(value.to_string()))
-@@ -254,6 +260,18 @@ impl Runtime {
-         }
-     }
++rate = 3
++hours = 4
++labor = rate * hours
++fee = 2
++bill = labor + fee
++facts = why bill |> stated |> nearest |> nodes
++assert(facts, ["fee"])
++bill = labor + 2
++assert(bill, 14)
++assert(facts, ["rate", "hours"])
++bill = labor + rate - 1
++assert(facts, ["rate"])
++bill = 14
++assert(facts, ["bill"])
++1
++# return: 1
++---
+ # Nucleoid keeps base ten exponentiation reactive
+ power = 2
+ scale = Math.exp10(power)
+@@ -42027,26 +42046,28 @@ assert(solo.map(s -> s.node), ["alone"])
+ - Steps that no walk produced, the one-step selection of a reference and
+   `model`, are at distance 0, so `total |> distances` is `[0]` and
+   `model |> distances` gives a 0 for every node of the model. `stated`,
+-  `derived`, `depth`, `diff`, `path`, `intersect`, `except`, `origins` and
+-  `outcomes` keep the distances of the steps they keep, `union` and `xor`
+-  keep each side's own, and a later `why` or `affects` measures from its
+-  own input, as for `depth`. So `total |> why |> stated |> distances` is
++  `derived`, `depth`, `diff`, `path`, `intersect`, `except`, `origins`,
++  `outcomes`, `isolated`, `intermediates`, `junctions`, `frontier`,
++  `nearest` and `farthest` keep the distances of the steps they keep,
++  `union` and `xor` keep each side's own, and a later `why` or `affects`
++  measures from its own input, as for `depth`. So
++  `total |> why |> stated |> distances` is
+   `[2, 2]`, how far each fact lies from the conclusion,
+   `total |> why |> depth(1) |> distances` is `[0, 1, 1]`, and
+   `price |> affects |> union(qty |> affects) |> distances` is `[1, 2, 2]`.
+ - `SELECTION` is written as the source of a pipeline is: a reference, which
+   selects its own step; `model`; a prefix stage, as in
+-  `why total |> distances`; or a pipeline of the stages `why`, `affects`,
+-  `stated`, `derived`, `depth`, `path`, `intersect`, `except`, `union`,
+-  `xor`, `diff`, `origins` and `outcomes`. The steps and their order are
+-  exactly those of `SELECTION |> nodes`. An empty selection gives `[]`. A
+-  selection that a `depth` stage with a `null` or undefined limit makes
++  `why total |> distances`; or a pipeline of walks, filters and set
++  operations, as in `why total |> stated |> nearest |> distances`.
++  The steps and their order are exactly those of `SELECTION |> nodes`.
++  An empty selection gives `[]`. A selection that a `depth` stage
++  with a `null` or undefined limit makes
+   undefined gives undefined, which a declaration stores as `null`, as a
+   read from that selection does.
+ - The selection is evaluated with its distances, as a pipeline that holds a
+   `depth` stage is, and observes exactly what it observes without them.
+-  Programs without the stage select, walk and filter exactly as before and
+-  compute no distances.
++  The same distances serve `depth`, `nearest` and `farthest` without
++  requiring a final `distances` stage.
+ - The stage ends the pipeline, as `nodes`, `holds`, `edges` and `indegrees`
+   do: its result is a list of numbers, not a selection. A stage written
+   after it has that list as its source, which is neither a reference nor a
+@@ -43283,6 +43304,54 @@ assert(solo.map(s -> s.node), ["alone"])
+   groups keep their own grammar. There is no new keyword, token kind,
+   prefix, call alias or limit.
  
-+    fn coerce(
-+        &mut self,
-+        number: f64,
-+        coercion: Coercion,
-+        arguments: &[Expr],
-+        scope: &mut Scope,
-+    ) -> Result<Value> {
-+        let bounds = self.evaluate_all(arguments, scope)?;
-+        let values: Vec<Value> = iter::once(Value::Number(number)).chain(bounds).collect();
-+        builtins::math(coercion.operation(), &values)
-+    }
++## Nearest and farthest steps of reasoning selections
 +
-     fn call_string_method(
-         &mut self,
-         text: &str,
-@@ -391,6 +409,34 @@ fn compares_equal(receiver: &Value, property: &str) -> bool {
-         )
- }
- 
-+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-+enum Coercion {
-+    In,
-+    AtLeast,
-+    AtMost,
-+}
-+
-+impl Coercion {
-+    #[must_use]
-+    fn of(property: &str, arity: usize) -> Option<Coercion> {
-+        match (property, arity) {
-+            ("coerceIn", 2) => Some(Coercion::In),
-+            ("coerceAtLeast", 1) => Some(Coercion::AtLeast),
-+            ("coerceAtMost", 1) => Some(Coercion::AtMost),
-+            _ => None,
-+        }
-+    }
-+
-+    #[must_use]
-+    fn operation(self) -> &'static str {
-+        match self {
-+            Coercion::In => "clamp",
-+            Coercion::AtLeast => "max",
-+            Coercion::AtMost => "min",
-+        }
-+    }
-+}
-+
- #[must_use]
- pub(crate) fn has_statics(name: &str) -> bool {
-     Global::from_name(name).and_then(Statics::of).is_some()
++- [NUC 269](docs/nuc-0269.md) adds the filters `SELECTION |> nearest`
++  and `SELECTION |> farthest`. Evaluate `SELECTION` once. Among the steps
++  still selected, keep **all** those at the smallest distance for
++  `nearest` or at the largest distance for `farthest`. An empty selection
++  stays empty. An undefined selection, as from `depth(null)`, stays
++  undefined.
++- Use the [distances](#distances-of-reasoning-selections) already
++  measured by the walk, not discovery order or longest paths. `why`
++  counts the shortest path from any input, including zero edges for
++  the inputs themselves. `affects` counts the shortest positive number
++  of edges, even on a cycle back to an input. A reference or `model`
++  without a walk has all steps tied at zero.
++- Compare the distances left by earlier stages. `depth`, `path` and
++  other filters do not renumber steps. `intersect` and `except`
 ```
 
 #### Recent Merged Pull Requests:
@@ -1492,13 +1481,13 @@ minimum) and Math.min(value, maximum).
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Draft NUC 270 Bare Rethrow in Catch Clauses
+## X. Draft NUC 271 Sibling Steps of Reasoning Selections
 
 **RULE**:
 When implementing operations in `docs/nuc-0000.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d954a592`: Draft NUC 270 Bare Rethrow in Catch Clauses. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4eb6f4d1`: Draft NUC 271 Sibling Steps of Reasoning Selections. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/nuc-0000.md`.
@@ -1506,8 +1495,8 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-| [270](nuc-0270.md) | Bare Rethrow in Catch Clauses | Draft |
-| [270](nuc-0270.md) | Bare Rethrow in Catch Clauses | Standards Track | Runtime features | Draft |
+| [271](nuc-0271.md) | Sibling Steps of Reasoning Selections | Draft |
+| [271](nuc-0271.md) | Sibling Steps of Reasoning Selections | Standards Track | Reasoning enhancement | Draft |
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1517,4 +1506,4 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d954a592` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4eb6f4d1` are properly handled with clean fallback behavior.

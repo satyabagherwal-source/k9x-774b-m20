@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-26T04:07:14.111Z",
+  "last_updated": "2026-12-26T04:19:21.368Z",
   "total_records": 4819,
   "domains": {
     "A": {
@@ -18582,8 +18582,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "344c42e6fecf9b2a327bdb991ec2007d90d3588fc427c112223c66135c0eca1c",
-      "created_at": "2026-12-26T01:40:39.236Z"
+      "content_hash": "55886b8d7595f90a16b6a793348f55602bf11c9940beb7ed41f0498af698b792",
+      "created_at": "2026-12-26T04:19:10.202Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -18642,8 +18642,8 @@
       "title": "Technical Construction Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-learnings-technical-construction-intelligence-nucleoidai-nuc.md",
       "repository": "nucleoidai-nucleoid-learnings",
-      "content_hash": "4e831717e51113c1f4b1671acd03be4eda3befbe3393e213ee0f988f1ab5a554",
-      "created_at": "2026-12-26T01:40:54.032Z"
+      "content_hash": "becaa41984a9832f9563ebdc391721e66df74384c82e52ed0411a315fa8773e7",
+      "created_at": "2026-12-26T04:19:18.689Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp",
@@ -25163,8 +25163,8 @@
       "title": "Architecture Intelligence: fabio-rovai/open-ontologies Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-fabio-rovai-open-ontologies-architecture-intelligence-fabio-rovai-open-ontologie.md",
       "repository": "fabio-rovai/open-ontologies",
-      "content_hash": "77f4827945a5b2b36bde8e2607bf7f607d026f345cc57a97b93885be05f62e59",
-      "created_at": "2026-12-22T06:52:53.501Z"
+      "content_hash": "baa2f7f5ecbee23a3f1b011b16930f4877cc950fef9cb974ca9d830cd9f8f8b5",
+      "created_at": "2026-12-26T04:19:01.578Z"
     },
     "DOM-D-5FCF2E96": {
       "record_id": "DOM-D-5FCF2E96",
@@ -25223,8 +25223,8 @@
       "title": "Architecture Intelligence: fabio-rovai-open-ontologies-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-fabio-rovai-open-ontologies-learnings-architecture-intelligence-fabio-rovai-open.md",
       "repository": "fabio-rovai-open-ontologies-learnings",
-      "content_hash": "a2c8b6c1071094be36d1e2ac063bb0560fad23a6eb770029375d544a89ba0391",
-      "created_at": "2026-12-22T06:53:10.112Z"
+      "content_hash": "600c0696621b1af9db3372f5f01243261de2b2dbe14ae7968aa263aa76db33d7",
+      "created_at": "2026-12-26T04:19:15.798Z"
     },
     "domain_intelligence-research-knowledge-intelligence-cactus-compute-mirage-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-cactus-compute-mirage-core-invariants",
@@ -85915,8 +85915,8 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-zseven-w-openpencil-learnings-quality-verification-intelligence-zseven-w-openpen.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "0cf5cfb5297c95bdaad966d2abf5b18963dfa521a9670f3be83e3921ba9b1384",
-      "created_at": "2026-12-26T03:55:21.961Z"
+      "content_hash": "f41b402da756345de298ee50f2c35d431d85ef92b7525fecb1826dc8413e265d",
+      "created_at": "2026-12-26T04:19:21.368Z"
     },
     "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar": {
       "record_id": "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar",

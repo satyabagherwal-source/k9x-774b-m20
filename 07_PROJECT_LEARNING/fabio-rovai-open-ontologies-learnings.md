@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/fabio-rovai-open-ontologies-learnings.md`  
 > **Source**: github ([https://github.com/fabio-rovai/open-ontologies](https://github.com/fabio-rovai/open-ontologies))  
-> **Source Version**: `9e6b6b42`  
+> **Source Version**: `3f4d4f88`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-24T20:55:18.058Z  
+> **Timestamp**: 2026-12-26T04:18:59.580Z  
 > **Learning ID**: `learn-github-fabio-rovai-open-ontologies`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/fabio-rovai-open-ontologies-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/fabio-rovai/open-ontologies](https://github.com/fabio-rovai/open-ontologies))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-24T20:55:18.051Z  
+> **Harvest Timestamp**: 2026-12-26T04:18:59.416Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Plan, apply and roll back changes to a production ontology, with a blast radius report and a proof an auditor can re-check.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 3575 stars
+- **Stars / Engagement**: 3582 stars
 
 ---
 
@@ -1823,278 +1823,375 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `30d32264` (2026-12-24)
-**Commit Message**: The changelog records the incremental blank-object fix
+### Incident Patch 1: `1c13daa1` (2026-12-25)
+**Commit Message**: Merge pull request #578 from fabio-rovai/fix/tableau-deep-search-stack
 
-**File**: `CHANGELOG.md` (modified, +7/-0)
+The owl-dl tableau no longer aborts when its depth cap is raised
+
+**File**: `CHANGELOG.md` (modified, +5/-0)
 ```diff
-@@ -135,6 +135,13 @@ All notable changes to Open Ontologies are documented here.
+@@ -187,6 +187,11 @@ All notable changes to Open Ontologies are documented here.
  
  ### Fixed
  
-+- **`onto_reason_incremental` concludes from a new edge whose object is a blank
-+  node (#562).** In the past, if the object of a new edge was a blank node, the
-+  incremental reasoner would skip three rules (range, symmetric, inverse:
-+  `rdfs3`, `prp-symp`, `prp-inv1` and `prp-inv2`) and still report the result as
-+  complete. In this fix, the incremental reasoner now skips only the literal
-+  object (which cannot be the subject) and gets the same conclusions as the full
-+  reasoner.
- - **`onto_reason_incremental` now concludes through an anonymous inverse
-   property (#559).** `onto_reason_incremental` now handles anonymous inverse
-   properties by giving the blank nodes the same names as `onto_reason` (decision
++- **The owl-dl tableau no longer aborts when its depth cap is raised
++  (#577).** The owl-dl tableau no longer aborts on a stack overflow when
++  tableaux_max_depth is raised. Every 64 levels the search now continues in a
++  new thread with a 16 MiB stack, so the depth of the search is bounded by the
++  cap and not by the stack of the thread that started it.
+ - **The DL differential asks HermiT about the ontology the engine answered
+   for.** The DL differential now gives HermiT the declarations the engine
+   inferred from use. A run in which no question was compared now reports not
+```
+
+**File**: `src/tableaux.rs` (modified, +52/-3)
+```diff
+@@ -4146,7 +4146,7 @@ impl Tableau {
+                 self.fail_dep = self.all_open();
+                 return Some(false);
+             }
+-            if branch.expand(depth + 1) {
++            if branch.expand_deeper(depth + 1) {
+                 *self = branch;
+                 return Some(true);
+             }
+@@ -4192,6 +4192,55 @@ impl Tableau {
+         true
+     }
+ 
++    /// How many levels of the search run on one stack. See `expand_deeper`.
++    /// Fewer than the default depth cap of 100, which ran on 2 MiB rayon
++    /// threads before `expand_deeper` existed, so the levels left on the
++    /// calling thread are no more than it held then.
++    const LEVELS_PER_STACK: usize = 64;
++
++    /// The stack of each thread `expand_deeper` starts, in bytes. The 64
++    /// levels of `tests/tableaux_deep_search_test.rs` took between 512 KiB
++    /// and 1 MiB in a debug build, where a level takes the most, so this is
++    /// sixteen times that at least.
++    const STACK_PER_LEVELS: usize = 16 << 20;
++
++    /// `expand` on a branch one choice point down, at `depth`.
++    ///
++    /// Each level of the search is a call of `expand` inside the one above,
++    /// so the stack a search needs grows with its depth, which
++    /// `tableaux_max_depth` bounds and `config.toml` may raise. On the calling
++    /// thread alone a deep enough search overflowed the stack, and the
++    /// process aborted instead of answering (a rayon worker's stack is
++    /// 2 MiB). So every `LEVELS_PER_STACK` levels the search goes on in a new
++    /// thread with a stack of its own, which this one waits for. The branch
++    /// is the whole search state, and the cap is a global, so the new thread
++    /// sees all that this one would. A search shallower than that starts no
++    /// thread. When no thread can be started, the branch stops as it does at
++    /// the depth cap: it found no model and refuted nothing.
++    fn expand_deeper(&mut self, depth: usize) -> bool {
++        if !depth.is_multiple_of(Self::LEVELS_PER_STACK) {
++            return self.expand(depth);
++        }
++        let joined = std::thread::scope(|s| {
++            std::thread::Builder::new()
++                .name("owl-dl search".to_string())
++                .stack_size(Self::STACK_PER_LEVELS)
++                .spawn_scoped(s, || self.expand(depth))
++                .ok()
++                .map(|h| h.join())
++        });
++        match joined {
++            Some(Ok(found)) => found,
++            // A panic in the search is the caller's, as on one thread.
++            Some(Err(panic)) => std::panic::resume_unwind(panic),
++            None => {
++                self.budget.exhausted = true;
++                self.fail_dep = self.all_open();
++                false
++            }
++        }
++    }
++
+     fn expand(&mut self, depth: usize) -> bool {
+         let max_depth = crate::runtime::tableaux_max_depth();
+         let max_nodes = crate::runtime::tableaux_max_nodes();
+@@ -4829,7 +4878,7 @@ impl Tableau {
+                         let (keep, remove) = branch.merge_order(a, b);
+                         branch.merge_nodes(keep, remove);
+                         branch.ctx = branch.all_open();
+-                        if branch.expand(depth + 1) {
++                        if branch.expand_deeper(depth + 1) {
+                             *self = branch;
+                             return true;
+                         }
+@@ -4924,7 +4973,7 @@ impl Tableau {
+                         branch.ctx = d;
+                         branch.add_label(nid, disjunct.clone());
+                         branch.ctx = branch.all_open();
+-                        if branch.expand(depth + 1) {
++                        if branch.expand_deeper(depth + 1) {
+                             // Only the model emitter asks for the graph back. See
+                             // `Tableau::capture`.
+                             if self.capture {
+```
+
+**File**: `tests/tableaux_deep_search_test.rs` (added, +120/-0)
+```diff
+@@ -0,0 +1,120 @@
++// SPDX-FileCopyrightText: 2026 Fabio Rovai
++// SPDX-License-Identifier: MIT
++
++//! A search deeper than the stack of the thread that runs it.
++//!
++//! The owl-dl tableau opens a choice point at each level of its search, and
++//! `tableaux_max_depth` bounds how many are open on one branch. It used to
++//! recurse once per level on the calling thread, so with the cap raised in
++//! `config.toml` a deep enough search overflowed that thread's stack and the
++//! process aborted ("has overflowed its stack", SIGABRT) instead of answering.
++//! A rayon worker's stack is 2 MiB. These tests run the binary, as a user
++//! does, so the abort fails a test instead of taking the test harness down.
++
++use std::io::Write as _;
++use std::path::Path;
++use std::process::{Command, Output, Stdio};
++
++/// One individual with `n` disjunctions `A_i ⊔ B_i`, none decided by any
++/// other axiom, so the search on it opens `n` choice points on one branch.
++/// HermiT: consistent, no class unsatisfiable.
++fn open_choices(n: usize) -> String {
++    let mut s = String::from(
++        "@prefix : <http://example.org/deep#> .\n\
++         @prefix owl: <http://www.w3.org/2002/07/owl#> .\n\
++         @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .\n\n\
++         :x a owl:NamedIndividual .\n",
++    );
++    for i in 0..n {
++        s.push_str(&format!(
++            ":A{i} a owl:Class . :B{i} a owl:Class .\n\
++             :x rdf:type [ a owl:Class ; owl:unionOf ( :A{i} :B{i} ) ] .\n"
++        ));
++    }
++    s
++}
++
++/// Load `ttl` and run owl-dl in one `batch` process, over a data directory
++/// whose `config.toml` sets the depth cap and the phase budget (`0`: none).
++fn owl_dl_with_depth_cap(dir: &Path, ttl: &str, max_depth: usize, phase_ms: u64) -> Output {
++    let data = dir.join("data");
++    std::fs::create_dir_all(&data).unwrap();
++    std::fs::write(
++        data.join("config.toml"),
++        format!(
++            "[reasoner]\ntableaux_max_depth = {max_depth}\ntableaux_test_timeout_ms = {phase_ms}\n"
++        ),
++    )
++    .unwrap();
++    let file = dir.join("open_choices.ttl");
++    std::fs::write(&file, ttl).unwrap();
++    let mut child = Command::new(env!("CARGO_BIN_EXE_open-ontologies"))
++        .arg("--no-connect")
++        .arg("--data-dir")
++        .arg(&data)
++        .args(["batch", "-"])
++        .stdin(Stdio::piped())
++        .stdout(Stdio::piped())
++        .stderr(Stdio::piped())
++        .spawn()
++        .expect("binary should run");
++    child
++        .stdin
++        .take()
++        .unwrap()
++        .write_all(format!("load {}\nreason --profile owl-dl\n", file.display()).as_bytes())
++        .unwrap();
++    child.wait_with_output().expect("binary should finish")
++}
++
++/// The owl-dl report from the `reason` line of a batch run.
++fn reason_report(out: &Output) -> serde_json::Value {
++    let stdout = String::from_utf8_lossy(&out.stdout);
++    let line = stdout
++        .lines()
++        .find(|l| l.contains("\"command\":\"reason\""))
++        .unwrap_or_else(|| panic!("no reason line in:\n{stdout}"));
++    let v: serde_json::Value = serde_json::from_str(line).expect("a JSON line");
++    let result = &v["result"];
++    // `reason` hands back the report as JSON text or as an object.
++    match result.as_str() {
++        Some(text) => serde_json::from_str(text).expect("the report is JSON"),
++        None => result.clone(),
++    }
++}
++
++/// 1,000 open choices under a cap of 2,000, with no phase budget: the
++/// search goes 1,000 levels deep and finds the model. On one thread this
++/// aborted on a stack overflow in a debug build from between 400 and 800
++/// levels. HermiT: consistent.
++#[test]
++fn a_search_deeper_than_its_threads_stack_answers() {
++    let dir = tempfile::tempdir().unwrap();
++    let out = owl_dl_with_depth_cap(dir.path(), &open_choices(1_000), 2_000, 0);
++    assert!(
++        out.status.success(),
++        "the run must answer, not abort: {:?}\n{}",
++        out.status,
++        String::from_utf8_lossy(&out.stderr)
++    );
++    let v = reason_report(&out);
++    assert_eq!(v["consistent"], true, "{v:#}");
++}
++
++/// The same ontology under the default cap of 100: the search stops at the
++/// cap and abstains, as it must at a limit. It never answers "inconsistent",
++/// since stopping at a bound refutes nothing. The phase budget is short
++/// because the branches left at the cap are too many to finish.
++#[test]
++fn a_search_stopped_by_the_depth_cap_abstains() {
++    let dir = tempfile::tempdir().unwrap();
++    let out = owl_dl_with_depth_cap(dir.path(), &open_choices(1_000), 100, 1_000);
++    assert!(
++        out.status.success(),
++        "{:?}\n{}",
++        out.status,
++        String::from_utf8_lossy(&out.stderr)
++    );
++    let v = reason_report(&out);
++    assert_ne!(v["consistent"], false, "{v:#}");
++}
 ```
 
 ---
 
-### Incident Patch 2: `777dc753` (2026-12-24)
-**Commit Message**: The changelog records the incremental anonymous inverse fix and the blank-node join fix
+### Incident Patch 2: `b2dd5213` (2026-12-25)
+**Commit Message**: The crate builds the automata of regular role inclusions under a state budget
 
-Two Fixed entries: onto_reason_incremental now names anonymous inverses as onto_reason does (#559), and the incremental transitive join binds its term instead of writing it into the query text.
+A new private module builds, for each role at or above the head of a property chain, the automaton of Horrocks, Kutz and Sattler (KR 2006) that accepts exactly the paths whose ends the role relates. The construction runs under a budget of 4,096 states per automaton and 65,536 states and 1,048,576 transitions in all. When the inclusions are not regular, or an automaton would exceed the budget, it builds nothing and says which.
 
-**File**: `CHANGELOG.md` (modified, +20/-0)
+**File**: `src/lib.rs` (modified, +5/-0)
 ```diff
-@@ -135,6 +135,26 @@ All notable changes to Open Ontologies are documented here.
- 
- ### Fixed
- 
-+- **`onto_reason_incremental` now concludes through an anonymous inverse
-+  property (#559).** `onto_reason_incremental` now handles anonymous inverse
-+  properties by giving the blank nodes the same names as `onto_reason` (decision
-+  0022). This eliminates the error "The predicate of a triple must be an IRI"
-+  and allows the store to retain the blank node. A conclusion with one of these
-+  names as its predicate is used in the run and not written, and the run reports
-+  it in a new field, `anonymous_inverse_properties`. A store that declares an
-+  anonymous inverse `owl:TransitiveProperty` is now refused. The reason it gives
-+  says to run `onto_reason`. The incremental reasoner can't do that join because
-+  the old edges it needs are not in the store. The incremental reasoner now
-+  counts the conclusions it cannot write in any RDF format, in
-+  `skipped_unserialisable`, and shows up to three of them in `skipped_examples`.
-+  `sample_inferences` and `materialized` now reflect only the triples it
-+  actually wrote.
-+- **The incremental transitive join on a blank individual joins only that
-+  individual's edges.** The incremental reasoner was putting the joined term
-+  directly in the query text. The issue was that a blank node in a query is
-+  considered a variable, which in turn would match all the edges of the property
-+  and conclude triples that do not follow. Now the term is passed as a value in
-+  the query, which gives the correct conclusions.
- - **The `owl-rl` and `owl-rl-ext` profiles now conclude through an anonymous
-   inverse property (#528).** An anonymous inverse is a blank node written with
-   `owl:inverseOf`. In the run, each such blank node is assigned a reserved IRI,
+@@ -148,6 +148,11 @@ pub mod state;
+ #[cfg(feature = "embeddings")]
+ pub mod structembed;
+ pub mod tableaux;
++// The automata of the role inclusions, which the tableau reads property
++// chains through. Private: only `tableaux` calls it. Until it does (stage R2,
++// Task 3), nothing reads it.
++#[allow(dead_code)]
++mod role_automata;
+ pub mod toolfilter;
+ /// First-order export (TPTP FOF and ISO/IEC 24707 CLIF) over the translation
+ /// owl-lean's machine-checked adequacy theorem is about.
 ```
 
----
-
-### Incident Patch 3: `feb20aa9` (2026-12-24)
-**Commit Message**: Merge pull request #570 from fabio-rovai/fix/529-product-support
-
-A tracked run records keys and chains in product form
-
-**File**: `CHANGELOG.md` (modified, +14/-0)
+**File**: `src/role_automata.rs` (added, +812/-0)
 ```diff
-@@ -123,6 +123,20 @@ All notable changes to Open Ontologies are documented here.
- 
- ### Changed
- 
-+- **`reason --track-derivations` records a key and a property chain in
-+  product form (#529).** Since #518, a tracked run was refused when one
-+  conclusion had more than 10,000 instances of a key or a property chain,
-+  because those instances are a product. Now the run records them by their
-+  factors, so the count is a sum. A key now gets one record for each key
-+  property and shared value, and one record that joins them. A property chain
-+  now gets one record for each link reached from a start, and one record for
-+  each conclusion. A graph with a key of 6 properties and 8 shared values each
-+  is now tracked in 198 records. Before this change the run was refused at
-+  262,144 instances. A withdrawal keeps exactly what the full record kept. A
-+  differential test compares the two records over 256 random graphs. The
-+  ledger format is now `oo-derivation-ledger/2`, and a version 1 ledger can
-+  still be read. `onto_provenance` and `onto_justify` still have a limit of
-+  10,000. Decision 0023 gives the design.
- - **The equality rules no longer conclude again an identity the closure
-   already holds.** A clique of 300 names took 24 seconds on a debug build
-   and now takes 2 seconds. The closure is the same.
-```
-
-**File**: `docs/decisions/0023-a-product-of-supports-is-recorded-by-its-factors.md` (added, +126/-0)
-```diff
-@@ -0,0 +1,126 @@
-+# 0023 · A product of supports is recorded by its factors
+@@ -0,0 +1,812 @@
++// SPDX-FileCopyrightText: 2026 Fabio Rovai
++// SPDX-License-Identifier: MIT
 +
-+- **Status**: implemented · `src/reason.rs` (`SupportNode`, `Node`, `SupportRecord`,
-+  `expand_product`, `Reasoner::tracked_derivation_graph`, `run_in_scope`),
-+  `src/truth_maintenance.rs` (`LEDGER_FORMAT`, `Ledger::record`, `Ledger::grounded`,
-+  `Ledger::explain`, `Ledger::export_certificate`), `src/truth_maintenance/storage.rs`,
-+  `src/reason_incremental.rs` · `tests/derivation_product_form_test.rs`,
-+  `tests/derivation_product_form_differential_test.rs`, `tests/derivation_ledger_v1_test.rs`,
-+  `tests/derivation_capture_limit_test.rs`, `tests/lean_certificate_test.rs`
-+  (`durable_proof_forest_over_a_product_checks_whole_steps`),
-+  `tests/derivation_product_form_measure_test.rs` · issues #518, #529
-+- **Written**: 2026-12-24
-+- **Related**: decision 0001 (an inference is not an assertion), decision 0002 (an inference
-+  carries a certificate), decision 0021 (a rule that concludes an identity assumes it at the one
-+  pair it proves)
++//! The automata of the role inclusions, which the OWL 2 DL tableau
++//! (`crate::tableaux`) reads property chains through.
++//!
++//! A role inclusion `S1 ∘ ... ∘ Sn ⊑ R` says that a path of `S1`, ..., `Sn`
++//! edges relates its two ends by `R`. Horrocks, Kutz and Sattler (KR 2006)
++//! build, for each role `R`, a finite automaton `B_R` that accepts exactly the
++//! words of roles whose paths relate their ends by `R`, when the inclusions
++//! are regular, and read `∀R.C` as `∀B_R(i).C` on the same node, `i` the
++//! initial state. That label moves along an `S` edge from state `p` to state
++//! `q` when the automaton has the transition `p --S--> q`, and puts `C` on its
++//! node when its state is final. This module builds the automata. The rules
++//! are in `Tableau::expand`.
++//!
++//! The construction is the paper's. One automaton with ε-transitions per
++//! class of equivalent roles, from an initial state `i` to a final state `f`
++//! with a transition on each role of the class. An inclusion `R ∘ R ⊑ R` adds
++//! `f --ε--> i`. `R ∘ S2 ∘ ... ∘ Sn ⊑ R` adds a path of `S2`, ..., `Sn` from `f`
++//! back to `f`, `S1 ∘ ... ∘ Sn-1 ∘ R ⊑ R` one from `i` back to `i`, and any
++//! other `S1 ∘ ... ∘ Sn ⊑ R` one from `i` to `f`. A letter on a role that is
++//! not simple is replaced by a copy of that role's own automaton, and so is a
++//! told sub-role that is not simple. A simple letter stays a letter: the
++//! tableau matches it against every edge on a role at or below it, through
++//! `Tableau::successors`, so the sub-roles of a simple role need no state of
++//! their own. The ε-transitions are then removed, and the states from which
++//! no final state can be reached are dropped.
++//!
++//! The automata can need a number of states exponential in the depth of the
++//! hierarchy, and Kazakov (KR 2008) shows that no other construction avoids
++//! it: `R(i-1) ∘ R(i-1) ⊑ R(i)` for `i` up to `n` makes the automaton of
++//! `R(n)` count `2^n` steps of `R0`. So the construction runs under a budget
++//! (`Budget`). When an automaton would exceed it, or the inclusions are not
++//! regular, nothing is built and the reason is returned (`Refusal`). The
++//! tableau then leaves the chains out and lists them as not modelled.
 +
-+## The problem
++use std::collections::{BTreeSet, HashMap, HashSet, VecDeque};
 +
-+A tracked run keeps a ledger of the instances of the rules. When an assertion is withdrawn, a
-+conclusion remains only if one of its recorded instances still stands. This means that the ledger
-+must contain every instance of a conclusion.
++/// How large the automata may be.
++#[derive(Clone, Copy, Debug)]
++pub(crate) struct Budget {
++    /// The most states one automaton may have, once its ε-transitions are
++    /// removed. While it is built it may have four times as many.
++    pub(crate) per_automaton: usize,
++    /// The most states all the automata may have together.
++    pub(crate) states_in_all: usize,
++    /// The most transitions all the automata may have together.
++    pub(crate) transitions_in_all: usize,
++}
 +
-+For `prp-key`, the instances of one conclusion are a product. There is one for every choice of a
-+shared value at each key property. Six properties with eight shared values each give 262,144
-+instances.
++/// The budget the tableau uses. The chains `R(i-1) ∘ R(i-1) ⊑ R(i)` fit up to
++/// `R(11)`, whose automaton has 4,096 states, and do not fit up to `R(12)`.
++pub(crate) const BUDGET: Budget = Budget {
++    per_automaton: 4_096,
++    states_in_all: 65_536,
++    transitions_in_all: 1_048_576,
++};
 +
-+For `prp-spo2`, it is the same. There is one instance for every path through a property chain.
-+Six links through layers of eight nodes give 32,768 instances.
++/// Why no automaton was built.
++#[derive(Clone, Copy, Debug, PartialEq, Eq)]
++pub(crate) enum Refusal {
++    /// No regular order exists for the inclusions (OWL 2 Structural
++    /// Specification, Section 11.2), so the paths of a role need not form a
++    /// regular language and no finite automaton need accept them.
++    Irregular,
++    /// An automaton, or all of them together, would exceed the budget.
++    OverBudget,
++}
 +
-+From issue #518 until this change, a tracked run was refused when one conclusion had more than
-+10,000 instances. Issue #529 asks for the support to be recorded as the product it is. A partial
-+ledger is not allowed. A missing instance is a support that the withdrawal cannot see.
++impl Refusal {
++    /// What `DlReasoner::constructs_not_modelled` lists beside the chains.
++    pub(crate) fn label(self) -> &'static str {
++        match self {
++            Refusal::Irregular => "an irregular property hierarchy",
++            Refusal::OverBudget => "property chain automata over their state budget",
++        }
++    }
++}
 +
-+## The rule
++/// An automaton without ε-transitions. State 0 is the initial state.
++#[derive(Clone, Debug, Default, PartialEq, Eq)]
++pub(crate) struct Automaton {
++    /// For each state, its transitions as `(role, next state)`, sorted.
++    pub(crate) next: Vec<Vec<(u32, u32)>>,
++    /// For each state, whether it is final.
++    pub(crate) is_final: Vec<bool>,
++}
 +
-+**A tracked run records the support of `prp-key` and `prp-spo2` by its factors, joined through
-+support nodes that are not triples. Every other rule is recorded one instance at a time, as
-+before.**
-+
-+1. For `prp-key` there is one record per key property, pair of individuals and shared value. It
-+   concludes a node, `shared_value`, from `x p z` and `y p z`. One joining record then concludes
-+   `x owl:sameAs y` from the `owl:hasKey` triple, its list cells, the two typings and one node per
-+   key property. The count is a sum, not a product.
-+2. For `prp-spo2`, there is one record for each link a start reaches on a path to an end. The
-+   record concludes a node, `chain_prefix`, from the link and the node one link shorter. One record
-+   for each conclusion then concludes `start p end` from the `owl:propertyChainAxiom` triple, the
-+   list cells and the last node. If the link does not lead to an end, it is not recorded.
-+3. The expanded form leaves out an instance that cites its own conclusion. For a key, a value that
-+   is `y` itself at an `owl:sameAs` position is left out of its node, which leaves out exactly
-+   those instances. A chain keeps such a path, because other paths share its nodes. The records
-+   need the conclusion to ground the conclusion, so they ground nothing.
-+4. `Ledger::grounded` starts from active evidence and grounds triples and support nodes alike. A
-+   node is grounded when one of its records is. Unfolded through its nodes, each record gives back
-+   the expanded instances. So both ledgers ground the same triples after any withdrawal.
-+5. `export_certificate` writes no step for a node. For each conclusion of a joining record, it
-+   expands one witness, through the record that grounded each node first, in the premise order the
-+   expanded rule uses. The certificate format and the checkers (Lean, Isabelle and Rocq) are
-+   unchanged and the checkers check each step whole.
-+6. `Ledger::explain` treats a support node like a triple. For a product it also returns
-+   `witnesses`. A witness gives the rule, the conclusion and one instance whose premises are all
-+   triples.
-+7. The ledger format is now `oo-derivation-ledger/2`. A record can conclude a node and has a
-+   support list. This support list is not included when it is empty. The ledger written as /1 will
-+   still be readable and the meaning of the records will not change. The triple conclusion will be
-+   written the same way in both the `oo-derivation-ledger/1` and the `oo-derivation-ledger/2`. The
-+   index keys will not change.
-+8. Provenance and justification read the graph of every instance, `Reasoner::derivation_graph`.
-+   This graph is still refused when one conclusion has more than 10,000 instances. A tracked run
-+   records the product form instead. It has no such limit for keys and chains.
-+9. A tracked run computes its closure and its certificate with the same walk as an untracked run.
-+   The only thing that is new is the records.
-+10. The incremental reasoner refuses a store that has
-```
-
-**File**: `docs/decisions/README.md` (modified, +1/-0)
-```diff
-@@ -26,6 +26,7 @@ and whose benefit is not gets dropped the first time it is inconvenient.
- | [0020](0020-an-identity-carries-every-statement-and-is-paid-for-by-the-graph-that-states-it.md) | An identity carries every statement, and the graph that states one pays for it | An engine missing a contradiction because it did not carry a statement across an `owl:sameAs`, on the argument that no tracked file stated one |
- | [0021](0021-a-rule-that-concludes-an-identity-assumes-it-at-the-one-pair-it-proves.md) | A rule that concludes an identity assumes it at the one pair it proves | An engine missing a contradiction and an entailment because three rules conclude `owl:sameAs` and its checkers assumed only the half of the identity condition that reads one |
- | [0022](0022-an-anonymous-inverse-is-named-for-the-run-and-spelled-blank-in-the-store.md) | An anonymous inverse is named for the run, and spelled blank in the store | An axiom over `ObjectInverseOf(:r)` concluding nothing, because the step OWL 2 RL takes through it has a blank node for its predicate and RDF has no spelling for that triple |
-+| [0023](0023-a-product-of-supports-is-recorded-by-its-factors.md) | A product of supports is recorded by its factors | A tracked run that never came back, and then one that was refused, because a key's and a chain's instances of one conclusion are a product and the ledger recorded each one |
- 
- This table is not the whole set. Decisions 0009, 0010 and 0011 are in this directory and have no row
- here, and the number 0009 was used twice by two records written in parallel. Both are stated rather
-```
-
-**File**: `docs/reasoning.md` (modified, +11/-7)
-```diff
-@@ -95,13 +95,17 @@ N-Quads dataset dump was about 328 MB for 126,760 data triples. These are
- workload-specific measurements, not fixed overhead ratios or performance
- guarantees. Rule applications and alternative supports determine ledger size.
- 
--Tracking records every instance of a rule. A property chain (`prp-spo2`) has one
--instance per path and a key (`prp-key`) has one per choice of shared values, so
--the count for one conclusion is a product. A run is refused when one conclusion
--has more than 10,000 instances of either rule. The error gives the rule and the
--conclusion, and nothing is written. Run without `--track-derivations` in that
--case. [#529](https://github.com/fabio-rovai/open-ontologies/issues/529) tracks a
--compact record.
-+A property chain (`prp-spo2`) has one instance per path and a key (`prp-key`)
-+has one per choice of shared values, so the count for one conclusion is a
-+product. A tracked run records the key in product form. It has one record for
-+each key property and each shared value, and one record that joins them. A
-+property chain is also recorded in product form. It gets one record per link
-+reached from a start, and one record per conclusion. The number of records is a
-+sum, not a product. Withdrawal keeps exactly what the full record kept.
-+`onto_provenance` and `onto_justify` still read every instance. They are refused
-+when one conclusion has more than 10,000 instances, and the error names the rule
-+and the conclusion. Decision 0023 gives the design
-+([#529](https://github.com/fabio-rovai/open-ontologies/issues/529)).
- 
- A tracked run rejects publication if a concurrent write changes its source
- generation. Retry against the current dataset in that case. Untracked runs
-```
-
-**File**: `python/src/open_ontologies_lite/horn/reason.py` (modified, +1/-1)
-```diff
-@@ -250,7 +250,7 @@ def _facts(store, graphs) -> tuple[list[Fact], list[str]]:
-     The default is the DEFAULT GRAPH ALONE, which is where `OntologyEngine.load()`
-     puts everything, so this package's own users lose nothing by it. The Rust
-     engine flattens every named graph here EXCEPT the inferred one
--    (`src/reason.rs:4789`, `graph.triples_in_scope(&scope)`). Before
-+    (`src/reason.rs:5224`, `graph.triples_in_scope(&scope)`). Before
-     15 September 2026 it excepted nothing, which was the defect above: a store
-     holding a prior materialisation turned derived triples into assertions.
-     """
-```
-
-**File**: `python/tests/test_horn_differential.py` (modified, +1/-1)
-```diff
-@@ -26,7 +26,7 @@
- The assertion is SET EQUALITY OF DERIVED TRIPLES against the Rust `run_horn`, over
- the same `builtin_rules.tsv`. Byte identity of the two `horn.tsv` files is NOT a
- goal and must not be asserted: the Rust emitter sorts interned `u32` triples
--(`src/reason.rs:4859`, `all.sort_unstable()` over `Vec<(u32,u32,u32)>`), so its
-+(`src/reason.rs:5294`, `all.sort_unstable()` over `Vec<(u32,u32,u32)>`), so its
- line order is first-appearance order in the store, not lexicographic order.
- Reproducing it from Python would mean reimplementing the interner and betting on
- identical store-iteration order across two bindings, to buy nothing the set
-```
-
-**File**: `python/tests/test_horn_fixpoint_and_scope.py` (modified, +1/-1)
-```diff
-@@ -24,7 +24,7 @@
- ASSERTIONS. The checker could not detect it: the soundness theorem is conditional
- on the assertions, and it is TOLD what they are, so the result was a green
- absolute verdict about a graph nobody asserted. It now reads
--`src/reason.rs:4789`, `graph.triples_in_scope(&scope)`, and the
-+`src/reason.rs:5224`, `graph.triples_in_scope(&scope)`, and the
- inferred graph is out of scope.
- 
- The two engines still differ in HOW, and the difference is deliberate. Rust
-```
-
-**File**: `src/inputs.rs` (modified, +3/-3)
-```diff
-@@ -336,9 +336,9 @@ pub struct OntoRulesImportInput {
- #[derive(Deserialize, JsonSchema)]
- pub struct OntoReasonInput {
-     /// Opt in to durable evidence and derivation capture. Default false. Every
--    /// rule instance is recorded. A property chain has one per path and a key one
--    /// per choice of shared values, so the run is refused, by rule and conclusion,
--    /// when one conclusion has more than 10000 instances.
-+    /// rule instance is recorded, except that a property chain and a key are
-+    /// recorded in product form: one record per link reached from a start and
-+    /// one per shared key value, not one per path or per choice of shared values.
-     pub track_derivations: Option<bool>,
-     /// Reasoning profile: rdfs (default), owl-rl
-     pub profile: Option<String>,
++/// What the construction reads. Every map and set in it is closed under
++/// inverses, which `ProcessedTBox::new` sees to.
++pub(crate) struct RoleBox<'a> {
++    /// The told hierarchy: each role with its direct super-roles.
++    pub(crate) direct: &'a HashMap<u32, HashSet<u32>>,
++    /// The chains as `(members, head)`, each with two members or more, with
++    /// the inverse of each (`with_inverses`).
++    pub(crate) chains: &'a [(Vec<u32>, u32)],
++    /// The transitive roles. `Trans(t)` is the inclusion `t ∘ t ⊑ t`.
++    pub(crate) transitive: &'a HashSet<u32>,
++    /// The roles an automaton is wanted for: every role at or above the head
++    /// of a ch
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #571** (2026-12-24): Land #564, #565, #566 and #567 (@fabio-rovai)
-- **PR #570** (2026-12-24): A tracked run records keys and chains in product form (@fabio-rovai)
-- **PR #569** (2026-12-24): A support verdict records who judged it and the hash of the source copy they read (@fabio-rovai)
-- **PR #567** (2026-12-24): Add 40 everyday requests that test tool choice (@jkelleman)
-- **PR #566** (2026-12-24): Keep non-ASCII letters in the names onto_induce makes (@dante01yoon)
-- **PR #565** (2026-12-24): Label every tool as read-only, additive or destructive (@jkelleman)
+- **PR #579** (2026-12-26): The owl-dl tableau reads data properties and datatypes (@fabio-rovai)
+- **PR #578** (2026-12-25): The owl-dl tableau no longer aborts when its depth cap is raised (@fabio-rovai)
+- **PR #576** (2026-12-25): The owl-dl tableau reads property chains (@fabio-rovai)
+- **PR #575** (2026-12-25): Land #572 and #573 (@fabio-rovai)
+- **PR #574** (2026-12-25): The owl-dl tableau reads self restrictions, role characteristics, disjoint roles and negative assertions (@fabio-rovai)
+- **PR #573** (2026-12-25): docs: add Arabic README (README.ar.md) (@zeyadsleem)
 
 ---
 
@@ -2114,13 +2211,13 @@ A tracked run records keys and chains in product form
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. The changelog records the incremental blank-object fix
+## X. Empirical Invariant Guard in CHANGELOG.md
 
 **RULE**:
 When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in fabio-rovai/open-ontologies. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `30d32264`: The changelog records the incremental blank-object fix. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `1c13daa1`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
@@ -2128,13 +2225,11 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- **`onto_reason_incremental` concludes from a new edge whose object is a blank
-  node (#562).** In the past, if the object of a new edge was a blank node, the
-  incremental reasoner would skip three rules (range, symmetric, inverse:
-  `rdfs3`, `prp-symp`, `prp-inv1` and `prp-inv2`) and still report the result as
-  complete. In this fix, the incremental reasoner now skips only the literal
-  object (which cannot be the subject) and gets the same conclusions as the full
-  reasoner.
+- **The owl-dl tableau no longer aborts when its depth cap is raised
+  (#577).** The owl-dl tableau no longer aborts on a stack overflow when
+  tableaux_max_depth is raised. Every 64 levels the search now continues in a
+  new thread with a 16 MiB stack, so the depth of the search is bounded by the
+  cap and not by the stack of the thread that started it.
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2144,4 +2239,4 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `30d32264` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `1c13daa1` are properly handled with clean fallback behavior.

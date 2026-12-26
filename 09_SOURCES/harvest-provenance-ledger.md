@@ -21967,3 +21967,5 @@ Every entry in this ledger must capture:
 | `learn-github-ytsaurus-ytsaurus` | `https://github.com/ytsaurus/ytsaurus` | `08f662e7` | Multi-dimensional audit evidence | 2026-12-26T03:39:24.056Z |
 | `learn-github-prometheus-prometheus` | `https://github.com/prometheus/prometheus` | `e3582518` | Multi-dimensional audit evidence | 2026-12-26T04:07:01.341Z |
 | `learn-github-startrail-org-leann` | `https://github.com/StarTrail-org/LEANN` | `82a5d83b` | Multi-dimensional audit evidence | 2026-12-26T04:07:04.501Z |
+| `learn-github-fabio-rovai-open-ontologies` | `https://github.com/fabio-rovai/open-ontologies` | `3f4d4f88` | Multi-dimensional audit evidence | 2026-12-26T04:19:00.795Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `4eb6f4d1` | Multi-dimensional audit evidence | 2026-12-26T04:19:09.466Z |

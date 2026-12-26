@@ -21934,3 +21934,5 @@
 | `CYCLE-20261226-EQS2` | `2026-12-26T03:39:24.050Z` | `ytsaurus/ytsaurus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15997` | Yes (`986e390a...`) |
 | `CYCLE-20261226-E9JS` | `2026-12-26T04:07:01.336Z` | `prometheus/prometheus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15998` | Yes (`5181b42d...`) |
 | `CYCLE-20261226-EBZK` | `2026-12-26T04:07:04.496Z` | `StarTrail-org/LEANN` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/startrail-org-leann-learnings.md` | Yes (`e147e984...`) |
+| `CYCLE-20261226-TOOM` | `2026-12-26T04:19:00.790Z` | `fabio-rovai/open-ontologies` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8545` | Yes (`d10fe531...`) |
+| `CYCLE-20261226-TVDH` | `2026-12-26T04:19:09.461Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15999` | Yes (`bf9b05cf...`) |

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-22T06:53:09.451Z",
+  "timestamp": "2026-12-26T04:19:15.208Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-fabio-rovai-open-ontologies-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [fabio-rovai-open-ontologies-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-22T06:53:09.451Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-26T04:19:15.208Z`  
 > **Learning ID**: `LEARN-EVO-fabio-rovai-open-ontologies-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), E (Creative Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 54%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 60%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from fabio-rovai-open-ontologies-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/fabio-rovai-open-ontologies-learnings.md`  
 > **Source**: github ([https://github.com/fabio-rovai/open-ontologies](https://github.com/fabio-rovai/open-ontologies))  
-> **Source Version**: `b4cf8549`  
+> **Source Version**: `3f4d4f88`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-22T06:52:50.728Z  
+> **Timestamp**: 2026-12-26T04:18:59.580Z  
 > **Learning ID**: `learn-github-fabio-rovai-open-ontologies`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/fabio-rovai-open-ontologies-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/fabio-rovai/open-ontologies](https://github.com/fabio-rovai/open-ontologies))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-22T06:52:50.722Z  
+> **Harvest Timestamp**: 2026-12-26T04:18:59.416Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Plan, apply and roll back changes to a production ontology, with a blast radius report and a proof an auditor can re-check.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 3493 stars
+- **Stars / Engagement**: 3582 stars
 
 ---
 
@@ -517,6 +517,13 @@ No compilation, no native build step: pyoxigraph ships the Oxigraph engine as a
 prebuilt wheel, so everything here is pure Python glue around it. This module is
 deliberately MCP-free so it can be unit-tested in isolation; server.py wires it
 to the MCP transport.
+
+A pyoxigraph store respells a literal of an XSD value type when it is inserted
+(`"01"^^xsd:nonNegativeInteger` comes back as `"1"^^xsd:integer`), so the engine
+loads through `AsWrittenStore` and reads terms back through it: what is reasoned
+over, counted, dumped, saved and converted is what the document wrote (#515).
+SPARQL goes to the pyoxigraph store underneath and has that store's spelling;
+`as_written.py` says why that part cannot be changed here.
 """
 
 from __future__ import annotations
@@ -525,6 +532,8 @@ from dataclasses import dataclass
 from pathlib import Path
 
 import pyoxigraph as ox
+
+from .as_written import AsWrittenStore
 
 # Map friendly format names to Oxigraph RdfFormat values.
 _FORMATS = {
@@ -588,7 +597,10 @@ class OntologyEngine:
     """A single in-memory ontology store with the core lifecycle operations."""
 
     def __init__(self) -> None:
-        self.store = ox.Store()
+        # `written` is what every read of a term goes through. `store` is the
+        # pyoxigraph store inside it, which SPARQL runs against.
+        self.written = AsWrittenStore()
+        self.store = self.written.store
 
     # ---- validation -------------------------------------------------------
     @staticmethod
@@ -604,16 +616,16 @@ class OntologyEngine:
     # ---- load / clear -----------------------------------------------------
     def load(self, data: str, fmt: str = "turtle") -> int:
         """Load RDF text into the store; return total triple count afterwards."""
-        self.store.load(data.encode("utf-8"), format=resolve_format(fmt))
-        return len(self.store)
+        self.written.load(data.encode("utf-8"), resolve_format(fmt))
+        return len(self.written)
 
     def load_path(self, path: str, fmt: str | None = None) -> int:
         p = Path(path)
         rdf_format = resolve_format(fmt) if fmt else ox.RdfFormat.from_extension(p.suffix.lstrip("."))
         if rdf_format is None:
             raise ValueError(f"cannot infer format from {path!r}; pass fmt explicitly")
-        self.store.load(path=str(p), format=rdf_format)
-        return len(self.store)
+        self.written.load(path=str(p), format=rdf_format)
+        return len(self.written)
 
     def load_rows(
         self,
@@ -631,12 +643,12 @@ class OntologyEngine:
         return self.load(ntriples, "ntriples")
 
     def clear(self) -> None:
-        self.store.clear()
+        self.written.clear()
 
     # ---- stats ------------------------------------------------------------
     def stats(self) -> dict[str, int]:
         return {
-            "triples": len(self.store),
+            "triples": len(self.written),
             "classes": self._count(
                 f"SELECT (COUNT(DISTINCT ?c) AS ?n) WHERE {{ ?c a ?t "
                 f"VALUES ?t {{ <{OWL_CLASS}> <{RDFS_CLASS}> }} }}"
@@ -658,7 +670,11 @@ class OntologyEngine:
 
     # ---- query ------------------------------------------------------------
     def query(self, sparql: str) -> dict:
-        """Run SPARQL. Returns a typed dict for SELECT / ASK / CONSTRUCT/DESCRIBE."""
+        """Run SPARQL. Returns a typed dict for SELECT / ASK / CONSTRUCT/DESCRIBE.
+
+        The pyoxigraph store answers, so a literal is matched by value and comes
+        back in that store's spelling, not always the document's.
+        """
         result = self.store.query(sparql)
         if isinstance(result, ox.QueryBoolean):
             return {"type": "boolean", "boolean": bool(result)}
@@ -687,25 +703,24 @@ class OntologyEngine:
         rdf_format = resolve_format(fmt) if fmt else ox.RdfFormat.from_extension(p.suffix.lstrip("."))
         if rdf_format is None:
             raise ValueError(f"cannot infer format from {path!r}; pass fmt explicitly")
-        _dump(self.store, str(p), rdf_format)
+        _dump(self.written, str(p), rdf_format)
         return str(p)
 
     def dump(self, fmt: str = "turtle") -> str:
         """Serialize the loaded store, using the default graph for triple formats."""
-        out = _dump(self.store, None, resolve_format(fmt))
+        out = _dump(self.written, None, resolve_format(fmt))
         return out.decode("utf-8") if isinstance(out, (bytes, bytearray)) else str(out)
 
     def dump_union(self) -> str:
         """Serialize the union of the default and named graphs as Turtle."""
-        triples = self.store.query(
-            "CONSTRUCT WHERE { ?s ?p ?o }", use_default_graph_as_union=True
-        )
-        return triples.serialize(format=ox.RdfFormat.TURTLE).decode("utf-8")
+        # A triple held in two graphs is one triple of the union.
+        triples = dict.fromkeys(quad.triple for quad in self.written)
+        return ox.serialize(triples, format=ox.RdfFormat.TURTLE).decode("utf-8")
 
     @staticmethod
     def convert(data: str, from_fmt: str, to_fmt: str) -> str:
-        tmp = ox.Store()
-        tmp.load(data.encode("utf-8"), format=resolve_format(from_fmt))
+        tmp = AsWrittenStore()
+        tmp.load(data.encode("utf-8"), resolve_format(from_fmt))
         out = _dump(tmp, None, resolve_format(to_fmt))
         return out.decode("utf-8") if isinstance(out, (bytes, bytearray)) else str(out)
 
@@ -729,22 +744,7 @@ class OntologyEngine:
 
     # ---- lint -------------------------------------------------------------
     def lint(self) -> dict:
-        """Cheap structural hygiene checks: missing labels, domains, ranges."""
-        missing_labels = self._terms(
-            f"SELECT DISTINCT ?c WHERE {{ ?c a ?t VALUES ?t {{ <{OWL_CLASS}> <{RDFS_CLASS}> }} "
-            "FILTER NOT EXISTS {{ ?c <http://www.w3.org/2000/01/rdf-schema#label> ?l }} }"
-        )
-        missing_domain = self._terms(
-            f"SELECT DISTINCT ?p WHERE {{ ?p a ?t VALUES ?t {{ {_PROPERTY_VALUES} }} "
-            "FILTER NOT EXISTS {{ ?p <http://www.w3.org/2000/01/rdf-schema#domain> ?d }} }"
-        )
-        missing_range = self._terms(
-            f"SELECT DISTINCT ?p WHERE {{ ?p a ?t VALUES ?t {{ {_PROPERTY_VALUES} }} "
-            "FILTER NOT EXISTS {{ ?p <http://www.w3.org/2000/01/rdf-schema#range> ?r }} }"
-        )
-        issues = (
-            [{"rule": "missing-label", "term": t} for t in missing_labels]
-            + [{"rule": "missing-domain", "te
+        """Cheap structural hygiene 
 ```
 
 ### Core Architecture Module: `src/borderline_loop.rs`
@@ -1260,7 +1260,9 @@ CREATE TABLE IF NOT EXISTS support_verdicts (
     claim_id TEXT PRIMARY KEY,
     verdict TEXT NOT NULL,
     note TEXT,
-    timestamp TEXT NOT NULL DEFAULT (datetime('now'))
+    timestamp TEXT NOT NULL DEFAULT (datetime('now')),
+    judge TEXT,
+    source_sha256 TEXT
 );
 
 CREATE TABLE IF NOT EXISTS tool_feedback (
@@ -1401,10 +1403,26 @@ const MIGRATIONS: &[Migration] = &[
             },
         ],
     },
+    Migration {
+        version: 4,
+        description: "who judged a support verdict and the hash of the source copy read (#568)",
+        columns: &[
+            ColumnAddition {
+                table: "support_verdicts",
+                column: "judge",
+                ddl: "ALTER TABLE support_verdicts ADD COLUMN judge TEXT",
+            },
+            ColumnAddition {
+                table: "support_verdicts",
+                column: "source_sha256",
+                ddl: "ALTER TABLE support_verdicts ADD COLUMN source_sha256 TEXT",
+            },
+        ],
+    },
 ];
 
 /// Schema version a freshly-opened database is brought up to.
-pub const SCHEMA_VERSION: i64 = 3;
+pub const SCHEMA_VERSION: i64 = 4;
 
 /// Modelling-buffer vault: surrogate to original mappings, per session.
 ///
@@ -1440,24 +1458,7 @@ CREATE TABLE IF NOT EXISTS buffer_sessions (
 /// discard-the-error idiom. Asking whether the column is there lets a genuine
 /// failure (locked file, I/O error, corrupt page) propagate, where
 /// `let _ = execute_batch(...)` swallowed it alongside the expected
-/// "duplicate column name".
-fn column_exists(conn: &Connection, table: &str, column: &str) -> Result<bool> {
-    let mut stmt = conn.prepare(&format!("PRAGMA table_info({table})"))?;
-    let mut rows = stmt.query([])?;
-    while let Some(row) = rows.next()? {
-        let name: String = row.get(1)?;
-        if name == column {
-            return Ok(true);
-        }
-    }
-    Ok(false)
-}
-
-/// Add `plans.owner` to a database created before the column existed.
-///
-/// Not a [`MIGRATIONS`] entry, by that list's own rule: it exists for *columns
-/// added to tables that already shipped*, and `plans` has never appeared in a
-///
+/// "duplic
 ```
 
 ### Core Architecture Module: `src/webhook.rs`
@@ -1829,11 +1830,11 @@ mod tests {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #510** (2026-12-21): **is_daemon_alive reads a pid above i32::MAX as a process group, so a pid that cannot exist can read as alive**
-  *Symptoms*: Seen on v2.2.0 (commit fa0a10f2), unix.  `is_daemon_alive` in `src/daemon.rs` takes a `u32` and calls `libc::kill(pid as libc::pid_t, 0)`. A pid above `i32::MAX` wraps to a negative `pid_t`, and `kill` with a negative pid asks about a process group, or about every process the user may signal when it is `-1`. The function rejects `0` only, though its comment says a non-positive pid is rejected.  Case: `is_daemon_alive(u32::MAX)`.  Expected: `false`. No process has that pid.  Actual: `true`. The cast gives `-1` and `kill(-1, 0)` returns 0.  Two tests depend on this. `daemon::tests::a_pid_that_cannot_exist_is_not_alive` and `daemon::tests::a_stale_daemon_file_is_detectable_as_stale` use `u32::MAX - 1`, which the cast turns into `-2`, process group 2. They pass where no process group 2 exists (macOS, the hosted runners) and fail where one does. #500 reports both failing in a Debian container, which fits this; I have not reproduced that environment.  In use, a `daemon.json` holding a pid above `i32::MAX` can read as a live daemon, so the stale file is kept and a command is proxied to it. `daemon stop` is not affected: it checks the command line of the pid with `ps` before it signals, and signals through `kill <pid>` in decimal. 
+- **Issue #541** (2026-12-23): **The tool count test does not read N-tool, a count split over a line end, or more than one word before tools**
+  *Symptoms*: ## What happens  `no_file_states_a_tool_count_this_build_cannot_justify` in `tests/readme_claims_test.rs` fails when a file states a tool total the server does not have. It reads a number followed by the word `tools`, with a qualifier such as `MCP` allowed between them. Three other ways of writing the same total go unread.  ## Reproduce  Append one sentence to `docs/reasoning.md`, run the test, remove the sentence. The server registers 124 tools and a default build advertises 116, so 113 is wrong in every case.  | sentence appended | result | |---|---| | `A sentence with a planted count: 113 MCP tools here.` | FAILED, as it should | | `... the full 113-tool engine here.` | ok | | `... 113 registered tools here.` | ok | | `... 113 MCP` then a line break, then `tools here.` | ok |  ```sh cargo test --test readme_claims_test no_file_states_a_tool_count ```  The first form in the wild: `python/README.md` said "the full 100-tool engine" until it was corrected by hand, and the test had been passing.  A smaller fault in the same test: the failure message quotes the line after the qualifier has been taken out. For the first sentence above it prints  ``` docs/reasoning.md:233: "113 tool" (A sentence with a planted count: 113 tools here.) ```  and the file says `113 MCP tools here.`, so searching the file for the quoted text finds nothing. The line number is right.  ## Why it matters  Three files stated totals the server had outgrown (110, 109 and 113) before the test was extended to r
 
-- **Issue #509** (2026-12-21): **oo-cert rejects the engine's own certificate when owl:sameAs touches an owl:intersectionOf or owl:unionOf list (cls-int1, cls-int2, cls-uni)**
-  *Symptoms*: Seen on v2.2.0 (commit fa0a10f2, release binary aarch64-apple-darwin).  Case:  ```turtle @prefix : <http://example.org/> . @prefix owl: <http://www.w3.org/2002/07/owl#> . @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> . :C owl:intersectionOf ( :A :B ) . :Sub rdfs:subClassOf :A . :x a :Sub , :B . :A owl:sameAs :A2 . ```  then `batch`: `load`, `reason --profile owl-rl-ext --certificate cert`, then `oo-cert cert/asserted.tsv cert/derivations.tsv`.  Expected: `"ok":true`. The checker accepts the certificate the engine wrote.  Actual: `"ok":false`, `"first_rejected":5`, `"rule":"cls-int1"`, conclusion `:x rdf:type :C`. The step cites `_:cell rdf:first :A2`, which eq-rep-o concluded from `:A owl:sameAs :A2`, and the checker reads list cells from the asserted graph only. The conclusion is entailed; the derivation recorded for it cannot be checked.  The same happens on three more paths, each with `owl-rl-ext` and each rejected by `oo-cert`:  - `cls-int1` through the axiom triple: `:C owl:intersectionOf ( :A :B ) . :C owl:sameAs :C2 . :Sub rdfs:subClassOf :A . :x a :Sub , :B .` The step for `:x a :C2` cites `:C2 owl:intersectionOf _:l`, which eq-rep-s concluded. - `cls-int2`: `:C owl:intersectionOf ( :A :B ) . :A owl:sameAs :A2 . :Sub rdfs:subClassOf :C . :x a :Sub .` The step for `:x a :A2` cites the rewritten cell. - `cls-uni`: `:C owl:unionOf ( :A :B ) . :A owl:sameAs :A2 . :Sub rdfs:subClassOf :A . :x a :Sub .` The step for `:x a :C` cites the rewritten cell.  Cause: the fi
+- **Issue #539** (2026-12-23): **workflow_guidance_test reads a skill file as one text and misses a workflow that drops onto_defects**
+  *Symptoms*: ## What happens  `tests/workflow_guidance_test.rs` is meant to fail when a guide reaches `onto_reason` without naming `onto_defects` first. For a skill file it compares the first mention of each name in the whole file. A skill file holds several workflows, so once one of them names `onto_defects` early, the others can lose the step and the test still passes.  ## Reproduce  Delete the data pipeline step in `SKILL.md` that names the check:  ``` 4. `onto_defects`, then `onto_dlp_boundary` -- look for declarations that contradict each other, and learn which axioms the rules cannot see ```  ```sh cargo test --test workflow_guidance_test # test result: ok. 2 passed ```  The pipeline now goes from `onto_shacl` straight to `onto_reason`, and the test passes because the Verify section further up names `onto_defects` before any `onto_reason`.  ## Why  ```rust fn assert_checks_first(name: &str, text: &str) {     let Some(reason) = first_reason(text) else { return };     let defects = text.find("onto_defects") ...     assert!(defects < reason, ...); } ```  is called once per skill file with the whole file as `text`. For the prompts the test is sound, because each prompt is cut out and checked on its own.  ## What would fix it  Check each numbered workflow of a skill file on its own, the way the prompts are split. Or say in the test header that a skill file is checked as one text and what that cannot see. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1850,233 +1851,375 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b4cf8549` (2026-12-21)
-**Commit Message**: Merge pull request #511 from fabio-rovai/land/dec21-fixes
+### Incident Patch 1: `1c13daa1` (2026-12-25)
+**Commit Message**: Merge pull request #578 from fabio-rovai/fix/tableau-deep-search-stack
 
-prp-spo2, list-rule certificates, cls-int1 over the empty list, daemon pid check, vite advisory, evidence-receipts skill
+The owl-dl tableau no longer aborts when its depth cap is raised
 
-**File**: `.github/workflows/ci.yml` (modified, +4/-0)
+**File**: `CHANGELOG.md` (modified, +5/-0)
 ```diff
-@@ -717,6 +717,10 @@ jobs:
-           save-if: ${{ github.ref == 'refs/heads/main' }}
-       - name: Certify every shipped ontology through the proved checker
-         run: OO_REQUIRE_FIXTURES=1 cargo test --test lean_certificate_test -- --nocapture
-+      - name: Check the property-chain rule through the proved checker
-+        # prp-spo2 (#504). Four of its tests run `oo-cert` over certificates the
-+        # engine wrote and over forged ones, and would skip without lake.
-+        run: OO_REQUIRE_FIXTURES=1 cargo test --test prp_spo2_test -- --nocapture
-       - name: Check the verified SHACL Core evaluator against the W3C suite
-         # This job used to run a bare `lake build` while `Shacl` was not a
-         # default target, so the SHACL proofs did not compile at the commit
+@@ -187,6 +187,11 @@ All notable changes to Open Ontologies are documented here.
+ 
+ ### Fixed
+ 
++- **The owl-dl tableau no longer aborts when its depth cap is raised
++  (#577).** The owl-dl tableau no longer aborts on a stack overflow when
++  tableaux_max_depth is raised. Every 64 levels the search now continues in a
++  new thread with a 16 MiB stack, so the depth of the search is bounded by the
++  cap and not by the stack of the thread that started it.
+ - **The DL differential asks HermiT about the ontology the engine answered
+   for.** The DL differential now gives HermiT the declarations the engine
+   inferred from use. A run in which no question was compared now reports not
 ```
 
-**File**: `CHANGELOG.md` (modified, +52/-0)
+**File**: `src/tableaux.rs` (modified, +52/-3)
 ```diff
-@@ -4,6 +4,58 @@ All notable changes to Open Ontologies are documented here.
+@@ -4146,7 +4146,7 @@ impl Tableau {
+                 self.fail_dep = self.all_open();
+                 return Some(false);
+             }
+-            if branch.expand(depth + 1) {
++            if branch.expand_deeper(depth + 1) {
+                 *self = branch;
+                 return Some(true);
+             }
+@@ -4192,6 +4192,55 @@ impl Tableau {
+         true
+     }
  
- ## [Unreleased]
- 
-+### Added
++    /// How many levels of the search run on one stack. See `expand_deeper`.
++    /// Fewer than the default depth cap of 100, which ran on 2 MiB rayon
++    /// threads before `expand_deeper` existed, so the levels left on the
++    /// calling thread are no more than it held then.
++    const LEVELS_PER_STACK: usize = 64;
 +
-+- **The reasoner now evaluates `prp-spo2` (#504).** The OWL 2 RL rule for
-+  `owl:propertyChainAxiom` is now evaluated at `owl-rl` and `owl-rl-ext`.
-+  Before this change, the reasoner did not evaluate `prp-spo2`: from
-+  `:t owl:propertyChainAxiom ( :r :s )`, `:a :r :b` and `:b :s :c` it
-+  concluded nothing, and now it concludes `:a :t :c`. The rule table is now
-+  34 of OWL 2 RL's 78 rules.
++    /// The stack of each thread `expand_deeper` starts, in bytes. The 64
++    /// levels of `tests/tableaux_deep_search_test.rs` took between 512 KiB
++    /// and 1 MiB in a debug build, where a level takes the most, so this is
++    /// sixteen times that at least.
++    const STACK_PER_LEVELS: usize = 16 << 20;
 +
-+  In the case of `prp-spo2`, the certificate cites the axiom triple, the list
-+  cells and the path, and `oo-cert` checks them. The axiom and its list are
-+  read from the asserted triples only. If the chain is empty, then it
-+  concludes nothing. If the chain has an inverse property as a member, then
-+  it also concludes nothing (see #512). `onto_reason_incremental` hands a
-+  store that states a chain to the full reasoner.
-+- **The first community skill in `skills/community` is `evidence-receipts`
-+  (#500).** This skill was contributed by bayfitt. The purpose of this skill
-+  is to verify whether the verification receipts support an outcome for a
-+  task and an artifact version. The skill checks whether the receipt's
-+  structure is correct according to SHACL. Additionally, it uses a SPARQL
-+  query to find the receipts that match the task and version. The results
-+  are then classified as verified, failed, conflict, or unverified. The
-+  source IDs of the receipts are also reported.
++    /// `expand` on a branch one choice point down, at `depth`.
++    ///
++    /// Each level of the search is a call of `expand` inside the one above,
++    /// so the stack a search needs grows with its depth, which
++    /// `tableaux_max_depth` bounds and `config.toml` may raise. On the calling
++    /// thread alone a deep enough search overflowed the stack, and the
++    /// process aborted instead of answering (a rayon worker's stack is
++    /// 2 MiB). So every `LEVELS_PER_STACK` levels the search goes on in a new
++    /// thread with a stack of its own, which this one waits for. The branch
++    /// is the whole search state, and the cap is a global, so the new thread
++    /// sees all that this one would. A search shallower than that starts no
++    /// thread. When no thread can be started, the branch stops as it does at
++    /// the depth cap: it found no model and refuted nothing.
++    fn expand_deeper(&mut self, depth: usize) -> bool {
++        if !depth.is_multiple_of(Self::LEVELS_PER_STACK) {
++            return self.expand(depth);
++        }
++        let joined = std::thread::scope(|s| {
++            std::thread::Builder::new()
++                .name("owl-dl search".to_string())
++                .stack_size(Self::STACK_PER_LEVELS)
++                .spawn_scoped(s, || self.expand(depth))
++                .ok()
++                .map(|h| h.join())
++        });
++        match joined {
++            Some(Ok(found)) => found,
++            // A panic in the search is the caller's, as on one thread.
++            Some(Err(panic)) => std::panic::resume_unwind(panic),
++            None => {
++                self.budget.exhausted = true;
++                self.fail_dep = self.all_open();
++                false
++            }
++        }
++    }
 +
-+### Security
-+
-+- **Studio and its agent sidecar now install a vite past
-+  GHSA-p4f5-76q4-ffq7** (CVE-2026-140097, rated critical): a vite dev server
-+  exposed to the network ran code sent to it in a request.
-+  `studio/package-lock.json` moves vite from 7.3.7 to 7.3.8, and
-+  `studio/src-tauri/sidecars/agent/package-lock.json` moves vite from 8.3.5
-+  to 8.3.8 and rolldown from 1.2.16 to 1.2.18, which holds the vite 8 fix.
-+
-+### Fixed
-+
-+- **The `oo-cert` checker now refuses a `cls-int1` step over an empty list
-+  (#507).** This step was accepted in the past: from
-+  `C owl:intersectionOf rdf:nil` alone it gave `x rdf:type C` for any `x`.
-+  OWL 2 RL states the rule for a list with at least one member. The engine
-+  never wrote the step because it skips empty lists.
-+- **`oo-cert` now accepts the engine's certificate when an `owl:sameAs`
-+  names a class in an `owl:intersectionOf` or `owl:unionOf` list (#509).** In
-+  the past, with `owl-rl-ext`, the engine's certificate was rejected in that
-+  case: a step cited a list cell that `eq-rep-o` had concluded. The list
-+  rules `cls-int1`, `cls-int2`, `cls-uni` and `cls-oo` were changed to read
-+  lists from the asserted triples only. The closure is the same.
-+- **The daemon liveness check now refuses a pid that is not a positive
-+  `pid_t` (#510).** This is because the daemon liveness check read a pid
-+  greater than `i32::MAX` as a process group, and the cast to `pid_t` gave a
-+  negative number. This could result in a pid that cannot exist being read as
-+  a live daemon.
-+
- ## [2.2.0] - 2026-12-20
- 
- ### Added
+     fn expand(&mut self, depth: usize) -> bool {
+         let max_depth = crate::runtime::tableaux_max_depth();
+         let max_nodes = crate::runtime::tableaux_max_nodes();
+@@ -4829,7 +4878,7 @@ impl Tableau {
+                         let (keep, remove) = branch.merge_order(a, b);
+                         branch.merge_nodes(keep, remove);
+                         branch.ctx = branch.all_open();
+-                        if branch.expand(depth + 1) {
++                        if branch.expand_deeper(depth + 1) {
+                             *self = branch;
+                             return true;
+                         }
+@@ -4924,7 +4973,7 @@ impl Tableau {
+                         branch.ctx = d;
+                         branch.add_label(nid, disjunct.clone());
+                         branch.ctx = branch.all_open();
+-                        if branch.expand(depth + 1) {
++                        if branch.expand_deeper(depth + 1) {
+                             // Only the model emitter asks for the graph back. See
+                             // `Tableau::capture`.
+                             if self.capture {
 ```
 
-**File**: `CLAUDE.md` (modified, +3/-3)
+**File**: `tests/tableaux_deep_search_test.rs` (added, +120/-0)
 ```diff
-@@ -18,9 +18,9 @@ When building or modifying ontologies, follow this workflow. Claude decides whic
- ### Reason
- 
- 6. Call `onto_defects` FIRST. A reasoner amplifies whatever the declarations say, so a self-contradicting ontology makes every inference suspect. Fix what it reports before materializing anything
--7. Call `onto_dlp_boundary` SECOND, and read it before trusting anything `onto_reason` returns. `onto_defects` asks whether the declarations contradict each other; this asks a different question the rest of the pipeline never answers: **which of your axioms the rule table can actually see**. A certificate from `onto_reason` is a sound proof about the axioms the rules read and says nothing at all about the ones no rule fires on, so a green certificate over an ontology whose TBox is half invisible is true and misleading at once. The report keeps three failures apart and you act on each differently, because they are fixed in three different places. An axiom `outside_the_fragment` (a disjunction in the consequent, an existential in the head, a cardinality restriction, a negation in the antecedent) is not Horn, and only a rewrite of the ontology helps. An axiom `inside_the_fragment_but_a_rule_is_not_implemented` (`owl:hasKey`, `owl:propertyChainAxiom`, `owl:FunctionalProperty`) is Horn, has an OWL 2 RL rule, and is invisible only because this engine does not run it, so nothing about the ontology is wrong. And an axiom `partially_inside_the_fragment` is half seen, and the question is which half you needed. `not_fully_seen_by_the_rule_table` carries all three counts and never adds them
-+7. Call `onto_dlp_boundary` SECOND, and read it before trusting anything `onto_reason` returns. `onto_defects` asks whether the declarations contradict each other; this asks a different question the rest of the pipeline never answers: **which of your axioms the rule table can actually see**. A certificate from `onto_reason` is a sound proof about the axioms the rules read and says nothing at all about the ones no rule fires on, so a green certificate over an ontology whose TBox is half invisible is true and misleading at once. The report keeps three failures apart and you act on each differently, because they are fixed in three different places. An axiom `outside_the_fragment` (a disjunction in the consequent, an existential in the head, a cardinality restriction, a negation in the antecedent) is not Horn, and only a rewrite of the ontology helps. An axiom `inside_the_fragment_but_a_rule_is_not_implemented` (`owl:hasKey`, `owl:FunctionalProperty`) is Horn, has an OWL 2 RL rule, and is invisible only because this engine does not run it, so nothing about the ontology is wrong. And an axiom `partially_inside_the_fragment` is half seen, and the question is which half you needed. `not_fully_seen_by_the_rule_table` carries all three counts and never adds them
- 7a. `onto_dlp_boundary` answers that question for the ONTOLOGY. `onto_trace_label` answers it for one TRACE: hand it a reasoning trace that claims inference steps and each step comes back `entailed`, `not_entailed` or `outside_the_fragment`, with the same two dimensions kept apart, so a step nobody could ever derive is never reported as a step this graph happens not to support. It also reports the LOCAL answer separately, over the premises the step itself cited, so a step whose reasoning is valid over triples the graph does not hold is visible as exactly that rather than as sound. Over a rule table YOU supply, a checked step earns `entailed_under_supplied_rules_checked` and the family word carries the same qualification, never the bare word, and the report carries the table digest
--8. Call `onto_reason` with profile `rdfs` or `owl-rl` to materialize inferred triples (transitive subclass chains, domain/range propagation, equivalentClass expansion). The profile decides how much of the rule table runs: `rdfs` evaluates 6 of the 29 rules, `owl-rl` 17 and `owl-rl-ext` all 29, and `onto_dlp_boundary` reports which
-+8. Call `onto_reason` with profile `rdfs` or `owl-rl` to materialize inferred triples (transitive subclass chains, domain/range propagation, equivalentClass expansion). The profile decides how much of the rule table runs: `rdfs` evaluates 6 of the 34 rules, `owl-rl` 22 and `owl-rl-ext` all 34, and `onto_dlp_boundary` reports which
- 9. Call `onto_stats` again to verify inferred triple counts are reasonable
- 
- ### Verify
-@@ -78,7 +78,7 @@ Claude dynamically decides the next tool call based on what the previous tool re
- | `onto_vocab_check` | To closed-world-check generated DATA: flags any predicate/class used that is not declared in the loaded ontology (hallucinated terms). Catches what open-world SHACL silently passes. Run on LLM-generated Turtle before `onto_load` |
- | `onto_defects` | BEFORE trusting any fact-level result, and on every marketplace pack before adopting it. Checks the ONTOLOGY against itself with no data present: `transitive_and_functional`, `symmetric_and
+@@ -0,0 +1,120 @@
++// SPDX-FileCopyrightText: 2026 Fabio Rovai
++// SPDX-License-Identifier: MIT
++
++//! A search deeper than the stack of the thread that runs it.
++//!
++//! The owl-dl tableau opens a choice point at each level of its search, and
++//! `tableaux_max_depth` bounds how many are open on one branch. It used to
++//! recurse once per level on the calling thread, so with the cap raised in
++//! `config.toml` a deep enough search overflowed that thread's stack and the
++//! process aborted ("has overflowed its stack", SIGABRT) instead of answering.
++//! A rayon worker's stack is 2 MiB. These tests run the binary, as a user
++//! does, so the abort fails a test instead of taking the test harness down.
++
++use std::io::Write as _;
++use std::path::Path;
++use std::process::{Command, Output, Stdio};
++
++/// One individual with `n` disjunctions `A_i ⊔ B_i`, none decided by any
++/// other axiom, so the search on it opens `n` choice points on one branch.
++/// HermiT: consistent, no class unsatisfiable.
++fn open_choices(n: usize) -> String {
++    let mut s = String::from(
++        "@prefix : <http://example.org/deep#> .\n\
++         @prefix owl: <http://www.w3.org/2002/07/owl#> .\n\
++         @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .\n\n\
++         :x a owl:NamedIndividual .\n",
++    );
++    for i in 0..n {
++        s.push_str(&format!(
++            ":A{i} a owl:Class . :B{i} a owl:Class .\n\
++             :x rdf:type [ a owl:Class ; owl:unionOf ( :A{i} :B{i} ) ] .\n"
++        ));
++    }
++    s
++}
++
++/// Load `ttl` and run owl-dl in one `batch` process, over a data directory
++/// whose `config.toml` sets the depth cap and the phase budget (`0`: none).
++fn owl_dl_with_depth_cap(dir: &Path, ttl: &str, max_depth: usize, phase_ms: u64) -> Output {
++    let data = dir.join("data");
++    std::fs::create_dir_all(&data).unwrap();
++    std::fs::write(
++        data.join("config.toml"),
++        format!(
++            "[reasoner]\ntableaux_max_depth = {max_depth}\ntableaux_test_timeout_ms = {phase_ms}\n"
++        ),
++    )
++    .unwrap();
++    let file = dir.join("open_choices.ttl");
++    std::fs::write(&file, ttl).unwrap();
++    let mut child = Command::new(env!("CARGO_BIN_EXE_open-ontologies"))
++        .arg("--no-connect")
++        .arg("--data-dir")
++        .arg(&data)
++        .args(["batch", "-"])
++        .stdin(Stdio::piped())
++        .stdout(Stdio::piped())
++        .stderr(Stdio::piped())
++        .spawn()
++        .expect("binary should run");
++    child
++        .stdin
++        .take()
++        .unwrap()
++        .write_all(format!("load {}\nreason --profile owl-dl\n", file.display()).as_bytes())
++        .unwrap();
++    child.wait_with_output().expect("binary should finish")
++}
++
++/// The owl-dl report from the `reason` line of a batch run.
++fn reason_report(out: &Output) -> serde_json::Value {
++    let stdout = String::from_utf8_lossy(&out.stdout);
++    let line = stdout
++        .lines()
++        .find(|l| l.contains("\"command\":\"reason\""))
++        .unwrap_or_else(|| panic!("no reason line in:\n{stdout}"));
++    let v: serde_json::Value = serde_json::from_str(line).expect("a JSON line");
++    let result = &v["result"];
++    // `reason` hands back the report as JSON text or as an object.
++    match result.as_str() {
++        Some(text) => serde_json::from_str(text).expect("the report is JSON"),
++        None => result.clone(),
++    }
++}
++
++/// 1,000 open choices under a cap of 2,000, with no phase budget: the
++/// search goes 1,000 levels deep and finds the model. On one thread this
++/// aborted on a stack overflow in a debug build from between 400 and 800
++/// levels. HermiT: consistent.
++#[test]
++fn a_search_deeper_than_its_threads_stack_answers() {
++    let dir = tempfile::tempdir().unwrap();
++    let out = owl_dl_with_depth_cap(dir.path(), &open_choices(1_000), 2_000, 0);
++    assert!(
++        out.status.success(),
++        "the run must answer, not abort: {:?}\n{}",
++        out.status,
++        String::from_utf8_lossy(&out.stderr)
++    );
++    let v = reason_report(&out);
++    assert_eq!(v["consistent"], true, "{v:#}");
++}
++
++/// The same ontology under the default cap of 100: the search stops at the
++/// cap and abstains, as it must at a limit. It never answers "inconsistent",
++/// since stopping at a bound refutes nothing. The phase budget is short
++/// because the branches left at the cap are too many to finish.
++#[test]
++fn a_search_stopped_by_the_depth_cap_abstains() {
++    let dir = tempfile::tempdir().unwrap();
++    let out = owl_dl_with_depth_cap(dir.path(), &open_choices(1_000), 100, 1_000);
++    assert!(
++        out.status.success(),
++        "{:?}\n{}",
++        out.status,
++        String::from_utf8_lossy(&out.stderr)
++    );
++    let v = reason_report(&out);
++    assert_ne!(v["consistent"], false, "{v:#}");
++}
 ```
 
-**File**: `docs/assets/claims/crosswalk.json` (modified, +1/-1)
+---
+
+### Incident Patch 2: `b2dd5213` (2026-12-25)
+**Commit Message**: The crate builds the automata of regular role inclusions under a state budget
+
+A new private module builds, for each role at or above the head of a property chain, the automaton of Horrocks, Kutz and Sattler (KR 2006) that accepts exactly the paths whose ends the role relates. The construction runs under a budget of 4,096 states per automaton and 65,536 states and 1,048,576 transitions in all. When the inclusions are not regular, or an automaton would exceed the budget, it builds nothing and says which.
+
+**File**: `src/lib.rs` (modified, +5/-0)
 ```diff
-@@ -1 +1 @@
--{"command":"crosswalk-certify","result":{"checked":4,"downgraded":2,"gaps":1,"means":"each side was reasoned INDEPENDENTLY under OWL 2 RL and the entailed named ancestors were compared through the mapping itself. What this checks is the POSITION of the two terms in their hierarchies, not what they mean: a downgrade is a refutation (the subject sits under a mapped concept the object does not, or the reverse), and an upheld row means only that nothing this engine can see refutes it. Two siblings under one mapped parent have identical translated ancestors, so a row pairing the wrong sibling is upheld exactly as the right one is, which is why the predicate column never strengthens a claim. Only ancestors both sides can name are compared: an ancestor with no counterpart through the mapping is a coverage gap, named on the row and never counted as a disagreement, and a row with nothing comparable, including a term with no hierarchy at all, is not_refuted_nothing_compared and is NOT certified. A SKOS scheme's hierarchy is its skos:broader closure. It is NOT a proof: the comparison is over 33 of OWL 2 RL's 78 rules, and an axiom no rule fires on contributes to neither side. Run onto_dlp_boundary to see which of your axioms were invisible. No Lean checker has a theorem about SKOS match types, so nothing here is certified in this repository's sense of that word.","rows":[{"because":"the subject is under every ancestor the object is under, and more, so the subject is the MORE SPECIFIC concept and the object is the broader one.","certification":"downgraded","claimed":"http://www.w3.org/2004/02/skos/core#exactMatch","downgraded":true,"object":"http://hqdm.example/Person","object_ancestors":["http://hqdm.example/Thing"],"object_uncovered":[],"subject":"http://ies.example/Person","subject_ancestors":["http://ies.example/Entity","http://ies.example/ResponsibleActor"],"supported":"http://www.w3.org/2004/02/skos/core#broadMatch","untranslatable":[]},{"because":"the subject is under every ancestor the object is under, and more, so the subject is the MORE SPECIFIC concept and the object is the broader one.","certification":"downgraded","claimed":"http://www.w3.org/2004/02/skos/core#exactMatch","downgraded":true,"object":"http://hqdm.example/Organisation","object_ancestors":["http://hqdm.example/Thing"],"object_uncovered":[],"subject":"http://ies.example/Organisation","subject_ancestors":["http://ies.example/Entity","http://ies.example/ResponsibleActor"],"supported":"http://www.w3.org/2004/02/skos/core#broadMatch","untranslatable":[]},{"because":"nothing to compare: neither term has an ancestor the mapping carries across, so the hierarchy can neither support nor refute this row and it is NOT certified.","certification":"not_refuted_nothing_compared","claimed":"http://www.w3.org/2004/02/skos/core#exactMatch","downgraded":false,"object":"http://hqdm.example/Thing","object_ancestors":[],"object_uncovered":[],"subject":"http://ies.example/Entity","subject_ancestors":[],"supported":"http://www.w3.org/2004/02/skos/core#exactMatch","untranslatable":[]},{"because":"both sides entail the same ancestors once translated, over every ancestor the mapping lets the two compare.","certification":"upheld","claimed":"http://www.w3.org/2004/02/skos/core#exactMatch","downgraded":false,"object":"http://hqdm.example/ResponsibleActor","object_ancestors":["http://hqdm.example/Thing"],"object_uncovered":[],"subject":"http://ies.example/ResponsibleActor","subject_ancestors":["http://ies.example/Entity"],"supported":"http://www.w3.org/2004/02/skos/core#exactMatch","untranslatable":[]}],"unmapped":[{"reason":"the crosswalk carries no row for this term, so a reader cannot tell whether it was considered and rejected or never looked at","side":"source","term":"http://ies.example/Event"}],"verdict":"checked_by_this_engine"},"seq":0}
-+{"command":"crosswalk-certify","result":{"checked":4,"downgraded":2,"gaps":1,"means":"each side was reasoned INDEPENDENTLY under OWL 2 RL and the entailed named ancestors were compared through the mapping itself. What this checks is the POSITION of the two terms in their hierarchies, not what they mean: a downgrade is a refutation (the subject sits under a mapped concept the object does not, or the reverse), and an upheld row means only that nothing this engine can see refutes it. Two siblings under one mapped parent have identical translated ancestors, so a row pairing the wrong sibling is upheld exactly as the right one is, which is why the predicate column never strengthens a claim. Only ancestors both sides can name are compared: an ancestor with no counterpart through the mapping is a coverage gap, named on the row and never counted as a disagreement, and a row with nothing comparable, including a term with no hierarchy at all, is not_refuted_nothing_compared and is NOT certified. A SKOS scheme's hierarchy is its skos:broader closure. It is NOT a proof: the comparison is over 34 of OWL 2 RL's 78 rules, and an axi
+@@ -148,6 +148,11 @@ pub mod state;
+ #[cfg(feature = "embeddings")]
+ pub mod structembed;
+ pub mod tableaux;
++// The automata of the role inclusions, which the tableau reads property
++// chains through. Private: only `tableaux` calls it. Until it does (stage R2,
++// Task 3), nothing reads it.
++#[allow(dead_code)]
++mod role_automata;
+ pub mod toolfilter;
+ /// First-order export (TPTP FOF and ISO/IEC 24707 CLIF) over the translation
+ /// owl-lean's machine-checked adequacy theorem is about.
 ```
 
-**File**: `docs/ci-gates.md` (modified, +1/-0)
+**File**: `src/role_automata.rs` (added, +812/-0)
 ```diff
-@@ -64,6 +64,7 @@ job invokes the file at all.
- | test file | needs | provided by | in CI |
- |---|---|---|---|
- | `lean_certificate_test.rs` | lake | `lean` job | **strict** |
-+| `prp_spo2_test.rs` | lake | `lean` job | **strict** |
- | `justify_test.rs` | `benchmark/reference/pizza-reference.owl`, which ships with the repository | `lean` job | **strict** |
- | `repair_certificate_test.rs` | picosat with trace support + `oo-lrat`, for the one leg that refutes a cheaper repair; the other two need nothing | `lean` job builds picosat 965 from the upstream tarball with `--trace` (Ubuntu's `picosat.trace` is built without it) and points `OO_SAT_SOLVER` at it | **strict** |
- | `provenance_test.rs` | the same shipped ontology | `lean` job | **strict** |
-```
-
-**File**: `docs/explanation.md` (modified, +1/-1)
-```diff
-@@ -170,7 +170,7 @@ reports what those runs showed. When they disagree the re-runs win, which is why
- ## What neither tool claims
- 
- Neither makes an ontology correct, and neither is a statement about OWL 2 RL. The rule table is
--this engine's 33 of the profile's 78 rules, so a justification is a claim about what THIS engine
-+this engine's 34 of the profile's 78 rules, so a justification is a claim about what THIS engine
- derives from the graph as loaded. A set that stops yielding the conclusion under this table may
- still yield it under the full profile, and a conclusion this engine never reaches is not a
- non-entailment result.
-```
-
-**File**: `docs/lean-certificates.md` (modified, +12/-12)
-```diff
-@@ -195,7 +195,7 @@ from that subset. Minimality is not in the theorem and is re-run instead.
- > if `checkCert G steps = true` then for every step, `G ⊨ step.conclusion`
- 
- where `G ⊨ t` is truth in every model of `G` under the semantics in `lean/OOCert/Semantics.lean`:
--the RDF-based reading of the thirty-three rules' vocabulary, with each semantic condition the *if*
-+the RDF-based reading of the thirty-four rules' vocabulary, with each semantic condition the *if*
- direction of the W3C condition or a consequence of it, never more.
- 
- Weaker conditions admit more interpretations, so the result carries outward, and that transfer is
-@@ -287,10 +287,10 @@ conclusion occurs in the asserted graph, so that in any model of the graph every
- Nobody has written it.
- 
- One reading of a cell is load-bearing and is flagged at the field: RBS Table 5.4 at `n = 0`, where
--`ICEXT(c1) ∩ … ∩ ICEXT(cn)` is read as `IR`. `Rules.lean`'s `takeChain` accepts an empty chain, so
--`cls-int1` fires on `c owl:intersectionOf rdf:nil` and concludes `x rdf:type c` for every `x`, and
--`Model.int` quantifies over the whole domain, so the engine and the existing Lean already depend on
--that reading.
-+`ICEXT(c1) ∩ … ∩ ICEXT(cn)` is read as `IR`. `Model.int` quantifies over the whole domain, so the
-+existing Lean already depends on that reading. No certificate step does: `cls-int1` used to accept a
-+step over `c owl:intersectionOf rdf:nil` and conclude `x rdf:type c` for every `x`, and since #507
-+it refuses one.
- 
- `lean/OOCert/ConformingWitness.lean` exhibits an interpretation satisfying every stated condition,
- plus every RDF and RDFS axiomatic triple in both tables and three identity rows of RBS Table 5.2
-@@ -602,7 +602,7 @@ emitted from it, and the obstruction is precise rather than a matter of effort:
- 
- - `oo-refute/1` can express the twelve contradiction shapes `OOCert.RefuteConditions` carries, and
-   the producer reaches ten of them. Each shape's premises must be asserted or concluded by a step of
--  the 33-rule forward-chaining prefix. A clash the tableau reaches through `∃`/`∀` expansion, node
-+  the 34-rule forward-chaining prefix. A clash the tableau reaches through `∃`/`∀` expansion, node
-   merging or a cardinality bound above zero is outside that prefix, so there is no derivation the
-   format can carry; a TBox-only clash with no individual is the same boundary. The zero bounds are
-   inside it: `cls-maxc1` and `cls-maxqc1`/`cls-maxqc2` are among the twelve shapes.
-@@ -650,12 +650,12 @@ inference and never the premises. The report carries a digest of the table that
- runs can be compared, and `tests/lean_horn_certificate_test.rs` fails if a user-rule run ever
- reports the absolute verdict.
- 
--Twenty-nine of the engine's thirty-three rules are Horn rules and appear in the built-in table,
-+Twenty-nine of the engine's thirty-four rules are Horn rules and appear in the built-in table,
- which has thirty-one entries because `scm-eqc1` and `scm-eqp1` each license two conclusions;
--thirty-one is the count `the_built_in_rules_are_emitted_as_data` pins. Four are not: `cls-int1`,
--`cls-int2`, `cls-uni` and `cls-oo` each read an RDF list off the graph, so the LIST is a premise and
--the premise count is data rather than fixed by the rule. They remain hardcoded arms. A user rule
--language stops at the same boundary.
-+thirty-one is the count `the_built_in_rules_are_emitted_as_data` pins. Five are not: `cls-int1`,
-+`cls-int2`, `cls-uni`, `cls-oo` and `prp-spo2` each read an RDF list off the graph, so the LIST is a
-+premise and the premise count is data rather than fixed by the rule. They remain hardcoded arms. A
-+user rule language stops at the same boundary.
- 
- ### What a binding must look like
- 
-@@ -921,7 +921,7 @@ The verdict table follows the one above.
- | `preserved_under_supplied_rules_checked` | `OOCert.horn_certificate_sound` | true in every model of the projection that **also satisfies** your rules. Carries the table's digest. Never shortened |
- | `preserved_asserted` | none | the claim is literally in the slice. A lookup, not a theorem |
- | `preserved_unchecked` | none | the ENGINE derived it and no checker looked |
--| `lost_under_profile_unchecked` | none | not derivable from the slice under this profile, bounded by a rule table covering 33 of the profile's 78 rules |
-+| `lost_under_profile_unchecked` | none | not derivable from the slice under this profile, bounded by a rule table covering 34 of the profile's 78 rules |
- | `ungrounded_in_source` | none | NEITHER graph derives it, so the generator invented it and a better retriever will not help |
- 
- Every run also checks monotonicity: OWL RL is monotone and a projection is a subset, so anything the
-```
-
-**File**: `docs/projection-entailment.md` (modified, +2/-2)
-```diff
-@@ -111,7 +111,7 @@ Three kinds of word, never collapsed.
- | `preserved_under_supplied_rules_checked` | the same, over a SUPPLIED Horn table, pronounced by `oo-horn check` | `OOCert.horn_certificate_sound` | true in every model of `P` that **also satisfies** the supplied rules. The rules are assumed and never checked. Carries the table's sha256. Never shortened |
- | `preserved_asserted` | the goal is in `P`'s `asserted.tsv` by exact string | none, and none is required | the goal is literally in the slice. Set membership over the canonical spelling. Not a theorem and it does not pretend to be |
- | `preserved_unchecked` | the goal is derived and no checker ran | none | the ENGINE derived it. Its opinion about its own output, which is what the certificate layer exists to stop being trusted. The report carries the install line and the exact `lake exe oo-cert` command |
--| `lost_under_profile_unchecked` | in `G`'s certificate and in neither part of `P`'s | none | not derivable from `P` under this profile. The engine implements 33 of OWL 2 RL's 78 rules, so this is bounded by the rule table and is not "`P` does not entail it" |
-+| `lost_under_profile_unchecked` | in `G`'s certificate and in neither part of `P`'s | none | not derivable from `P` under this profile. The engine implements 34 of OWL 2 RL's 78 rules, so this is bounded by the rule table and is not "`P` does not entail it" |
- | `ungrounded_in_source` | in NEITHER certificate | none | the source does not derive it either, so the projection did not lose it. The fix is in the generator and not the retriever. Open-world: this is not "false" |
- | `projection_only` | in `P`'s certificate and not in `G`'s | none, and it is a defect report | see the differential below |
- | `certificate_rejected` | the checker REJECTED the sub-certificate this code assembled | none | a defect HERE or in the emitter. It downgrades to nothing, exits 2, and never becomes `preserved_unchecked` |
-@@ -230,7 +230,7 @@ denominator.
-   goals, and a `preserved_checked` on one says nothing about the other.
- - A `lost_*` verdict is an engine opinion about a negative and carries no certificate in this layer,
-   ever.
--- The rule table is this engine's, not W3C's: 33 of OWL 2 RL's 78 rules.
-+- The rule table is this engine's, not W3C's: 34 of OWL 2 RL's 78 rules.
- - The coverage proxy is subject-only, so an inbound-edge loss is invisible to it, and its SPARQL
-   carries `LIMIT 1000`, so a seed with more than a thousand outbound triples has its ratio computed
-   against a truncated source. Seeds in that position are listed in `truncated_seeds`.
+@@ -0,0 +1,812 @@
++// SPDX-FileCopyrightText: 2026 Fabio Rovai
++// SPDX-License-Identifier: MIT
++
++//! The automata of the role inclusions, which the OWL 2 DL tableau
++//! (`crate::tableaux`) reads property chains through.
++//!
++//! A role inclusion `S1 ∘ ... ∘ Sn ⊑ R` says that a path of `S1`, ..., `Sn`
++//! edges relates its two ends by `R`. Horrocks, Kutz and Sattler (KR 2006)
++//! build, for each role `R`, a finite automaton `B_R` that accepts exactly the
++//! words of roles whose paths relate their ends by `R`, when the inclusions
++//! are regular, and read `∀R.C` as `∀B_R(i).C` on the same node, `i` the
++//! initial state. That label moves along an `S` edge from state `p` to state
++//! `q` when the automaton has the transition `p --S--> q`, and puts `C` on its
++//! node when its state is final. This module builds the automata. The rules
++//! are in `Tableau::expand`.
++//!
++//! The construction is the paper's. One automaton with ε-transitions per
++//! class of equivalent roles, from an initial state `i` to a final state `f`
++//! with a transition on each role of the class. An inclusion `R ∘ R ⊑ R` adds
++//! `f --ε--> i`. `R ∘ S2 ∘ ... ∘ Sn ⊑ R` adds a path of `S2`, ..., `Sn` from `f`
++//! back to `f`, `S1 ∘ ... ∘ Sn-1 ∘ R ⊑ R` one from `i` back to `i`, and any
++//! other `S1 ∘ ... ∘ Sn ⊑ R` one from `i` to `f`. A letter on a role that is
++//! not simple is replaced by a copy of that role's own automaton, and so is a
++//! told sub-role that is not simple. A simple letter stays a letter: the
++//! tableau matches it against every edge on a role at or below it, through
++//! `Tableau::successors`, so the sub-roles of a simple role need no state of
++//! their own. The ε-transitions are then removed, and the states from which
++//! no final state can be reached are dropped.
++//!
++//! The automata can need a number of states exponential in the depth of the
++//! hierarchy, and Kazakov (KR 2008) shows that no other construction avoids
++//! it: `R(i-1) ∘ R(i-1) ⊑ R(i)` for `i` up to `n` makes the automaton of
++//! `R(n)` count `2^n` steps of `R0`. So the construction runs under a budget
++//! (`Budget`). When an automaton would exceed it, or the inclusions are not
++//! regular, nothing is built and the reason is returned (`Refusal`). The
++//! tableau then leaves the chains out and lists them as not modelled.
++
++use std::collections::{BTreeSet, HashMap, HashSet, VecDeque};
++
++/// How large the automata may be.
++#[derive(Clone, Copy, Debug)]
++pub(crate) struct Budget {
++    /// The most states one automaton may have, once its ε-transitions are
++    /// removed. While it is built it may have four times as many.
++    pub(crate) per_automaton: usize,
++    /// The most states all the automata may have together.
++    pub(crate) states_in_all: usize,
++    /// The most transitions all the automata may have together.
++    pub(crate) transitions_in_all: usize,
++}
++
++/// The budget the tableau uses. The chains `R(i-1) ∘ R(i-1) ⊑ R(i)` fit up to
++/// `R(11)`, whose automaton has 4,096 states, and do not fit up to `R(12)`.
++pub(crate) const BUDGET: Budget = Budget {
++    per_automaton: 4_096,
++    states_in_all: 65_536,
++    transitions_in_all: 1_048_576,
++};
++
++/// Why no automaton was built.
++#[derive(Clone, Copy, Debug, PartialEq, Eq)]
++pub(crate) enum Refusal {
++    /// No regular order exists for the inclusions (OWL 2 Structural
++    /// Specification, Section 11.2), so the paths of a role need not form a
++    /// regular language and no finite automaton need accept them.
++    Irregular,
++    /// An automaton, or all of them together, would exceed the budget.
++    OverBudget,
++}
++
++impl Refusal {
++    /// What `DlReasoner::constructs_not_modelled` lists beside the chains.
++    pub(crate) fn label(self) -> &'static str {
++        match self {
++            Refusal::Irregular => "an irregular property hierarchy",
++            Refusal::OverBudget => "property chain automata over their state budget",
++        }
++    }
++}
++
++/// An automaton without ε-transitions. State 0 is the initial state.
++#[derive(Clone, Debug, Default, PartialEq, Eq)]
++pub(crate) struct Automaton {
++    /// For each state, its transitions as `(role, next state)`, sorted.
++    pub(crate) next: Vec<Vec<(u32, u32)>>,
++    /// For each state, whether it is final.
++    pub(crate) is_final: Vec<bool>,
++}
++
++/// What the construction reads. Every map and set in it is closed under
++/// inverses, which `ProcessedTBox::new` sees to.
++pub(crate) struct RoleBox<'a> {
++    /// The told hierarchy: each role with its direct super-roles.
++    pub(crate) direct: &'a HashMap<u32, HashSet<u32>>,
++    /// The chains as `(members, head)`, each with two members or more, with
++    /// the inverse of each (`with_inverses`).
++    pub(crate) chains: &'a [(Vec<u32>, u32)],
++    /// The transitive roles. `Trans(t)` is the inclusion `t ∘ t ⊑ t`.
++    pub(crate) transitive: &'a HashSet<u32>,
++    /// The roles an automaton is wanted for: every role at or above the head
++    /// of a ch
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #511** (2026-12-21): prp-spo2, list-rule certificates, cls-int1 over the empty list, daemon pid check, vite advisory, evidence-receipts skill (@fabio-rovai)
-- **PR #502** (2026-12-20): Release 2.2.0 (@fabio-rovai)
-- **PR #500** (2026-12-21): docs: add a community skill for verification receipts (@bayfitt)
-- **PR #499** (2026-12-14): Fix #494-#497: one digest minor, SHACL-SPARQL pre-binding by substitution, parse once (@fabio-rovai)
-- **PR #498** (2026-12-14): Land #483-#493; fix #475-#482, five review findings in the SHACL stack, and the audit advisories (@fabio-rovai)
-- **PR #493** (2026-12-14): shacl: pre-bind $this and the shapes graph inside nested groups (@MatthewYe)
+- **PR #579** (2026-12-26): The owl-dl tableau reads data properties and datatypes (@fabio-rovai)
+- **PR #578** (2026-12-25): The owl-dl tableau no longer aborts when its depth cap is raised (@fabio-rovai)
+- **PR #576** (2026-12-25): The owl-dl tableau reads property chains (@fabio-rovai)
+- **PR #575** (2026-12-25): Land #572 and #573 (@fabio-rovai)
+- **PR #574** (2026-12-25): The owl-dl tableau reads self restrictions, role characteristics, disjoint roles and negative assertions (@fabio-rovai)
+- **PR #573** (2026-12-25): docs: add Arabic README (README.ar.md) (@zeyadsleem)
 
 ---
 
@@ -2096,24 +2239,25 @@ prp-spo2, list-rule certificates, cls-int1 over the empty list, daemon pid check
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in ci.yml
+## X. Empirical Invariant Guard in CHANGELOG.md
 
 **RULE**:
-When implementing operations in `.github/workflows/ci.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in fabio-rovai/open-ontologies. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in fabio-rovai/open-ontologies. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b4cf8549`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `1c13daa1`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/ci.yml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-      - name: Check the property-chain rule through the proved checker
-        # prp-spo2 (#504). Four of its tests run `oo-cert` over certificates the
-        # engine wrote and over forged ones, and would skip without lake.
-        run: OO_REQUIRE_FIXTURES=1 cargo test --test prp_spo2_test -- --nocapture
+- **The owl-dl tableau no longer aborts when its depth cap is raised
+  (#577).** The owl-dl tableau no longer aborts on a stack overflow when
+  tableaux_max_depth is raised. Every 64 levels the search now continues in a
+  new thread with a 16 MiB stack, so the depth of the search is bounded by the
+  cap and not by the stack of the thread that started it.
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2123,7 +2267,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b4cf8549` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `1c13daa1` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

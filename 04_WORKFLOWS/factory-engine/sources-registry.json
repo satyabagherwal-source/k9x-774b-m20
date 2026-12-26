@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-26T04:07:08.694Z",
-    "lastVerified": "2026-12-26T04:07:08.694Z",
+    "lastChecked": "2026-12-26T04:19:13.877Z",
+    "lastVerified": "2026-12-26T04:19:13.877Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -288,22 +288,21 @@
     "lastVerified": "2026-12-25T00:39:10.630Z"
   },
   "nucleoidai-nucleoid": {
-    "name": "Nucleoid",
+    "name": "NucleoidAI/Nucleoid",
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-26T02:46:12.349Z",
-    "lastVerified": "2026-12-26T02:46:12.349Z",
+    "lastChecked": "2026-12-26T04:19:07.655Z",
+    "lastVerified": "2026-12-26T04:19:07.655Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "13d2591abc30b866b79b8483d9043e1628d424ea2a7ad3b481a2d7def8beb88b",
+    "contentHash": "bf9b05cf871882700f5105ecbfa0fed329ea5acd23e883ee13ac4f15c138c8cf",
     "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "d954a592"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "lapce-lapce": {
     "name": "lapce/lapce",
@@ -1220,9 +1219,9 @@
   "cryfs-cryfs": {
     "name": "cryfs",
     "officialUrl": "https://github.com/cryfs/cryfs",
-    "lastChecked": "2026-12-25T21:06:23.608Z",
+    "lastChecked": "2026-12-26T04:18:57.314Z",
     "revisionIdentifier": "e2da97b1",
-    "lastVerified": "2026-12-25T21:06:23.608Z"
+    "lastVerified": "2026-12-26T04:18:57.314Z"
   },
   "neondatabase-neon": {
     "name": "neon",
@@ -3611,9 +3610,9 @@
   "vi-websocat": {
     "name": "websocat",
     "officialUrl": "https://github.com/vi/websocat",
-    "lastChecked": "2026-12-24T05:03:32.126Z",
+    "lastChecked": "2026-12-26T04:18:47.258Z",
     "revisionIdentifier": "c8d91850",
-    "lastVerified": "2026-12-24T05:03:32.126Z"
+    "lastVerified": "2026-12-26T04:18:47.258Z"
   },
   "hf-amazon-chronos-2": {
     "name": "amazon/chronos-2",
@@ -6200,9 +6199,9 @@
   "activeloopai-deeplake": {
     "name": "deeplake",
     "officialUrl": "https://github.com/activeloopai/deeplake",
-    "lastChecked": "2026-12-24T18:16:16.591Z",
+    "lastChecked": "2026-12-26T04:18:59.900Z",
     "revisionIdentifier": "f432041f",
-    "lastVerified": "2026-12-24T18:16:16.591Z"
+    "lastVerified": "2026-12-26T04:18:59.900Z"
   },
   "ataraxy-labs-sem": {
     "name": "sem",
@@ -6820,14 +6819,14 @@
     "officialUrl": "https://github.com/fabio-rovai/open-ontologies",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-24T20:55:18.051Z",
-    "lastVerified": "2026-12-24T20:55:18.051Z",
+    "lastChecked": "2026-12-26T04:18:59.416Z",
+    "lastVerified": "2026-12-26T04:18:59.416Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-fabio-rovai-open-ontologies",
-    "contentHash": "624d03bb92e2aeddc844efd9542cbab373acb24cb07e1585ea84d3d173188e18",
+    "contentHash": "d10fe531c589fcd1740c48ba5c2a81b27a9ec8fb8879ccbe6b0adc75826c9b56",
     "promotedRulesCount": 1,
-    "recentFixesCount": 7,
+    "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -10217,5 +10216,19 @@
     "lastChecked": "2026-12-26T04:06:52.189Z",
     "revisionIdentifier": "50835e2e",
     "lastVerified": "2026-12-26T04:06:52.189Z"
+  },
+  "santifer-santifer-irepair": {
+    "name": "santifer-irepair",
+    "officialUrl": "https://github.com/santifer/santifer-irepair",
+    "lastChecked": "2026-12-26T04:18:49.798Z",
+    "revisionIdentifier": "5c1ce0b2",
+    "lastVerified": "2026-12-26T04:18:49.798Z"
+  },
+  "damascenorafael-reminders-menubar": {
+    "name": "reminders-menubar",
+    "officialUrl": "https://github.com/DamascenoRafael/reminders-menubar",
+    "lastChecked": "2026-12-26T04:18:52.327Z",
+    "revisionIdentifier": "f5330cb5",
+    "lastVerified": "2026-12-26T04:18:52.327Z"
   }
 }
