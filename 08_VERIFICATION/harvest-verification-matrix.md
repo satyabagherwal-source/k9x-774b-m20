@@ -22029,3 +22029,6 @@
 | `CYCLE-20261226-IBWR` | `2026-12-26T16:46:00.651Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16072` | Yes (`69967959...`) |
 | `CYCLE-20261226-6SVB` | `2026-12-26T17:05:02.375Z` | `HemmingwayAI/Hemmingway-1` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-altworld-hemmingway-1-learnings.md` | Yes (`47d8a8b8...`) |
 | `CYCLE-20261226-711O` | `2026-12-26T17:05:12.972Z` | `chaos-mesh/chaos-mesh` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16073` | Yes (`0a349230...`) |
+| `CYCLE-20261226-VLLF` | `2026-12-26T17:24:19.347Z` | `ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ista-daslab-qwen3.8-27b-gsq-rco-gguf-learnings.md` | Yes (`3f68b05e...`) |
+| `CYCLE-20261226-VNK5` | `2026-12-26T17:24:21.893Z` | `fjall-rs/fjall` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16074` | Yes (`c9674119...`) |
+| `CYCLE-20261226-VXM3` | `2026-12-26T17:24:34.923Z` | `databendlabs/databend` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16075` | Yes (`e77395ee...`) |

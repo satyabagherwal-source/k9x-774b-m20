@@ -435,8 +435,8 @@
     "sourceUrl": "https://huggingface.co/ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF",
     "sourceVersion": "hf-ista-daslab-qwen3.8-27b-gsq-rco-gguf",
     "license": "Open-Source",
-    "contentHash": "afd96eea5ea0a90c5bd413d2e0518fcd57e5dec360708c8869d73d39eb933325",
-    "lastHarvestedAt": "2026-12-23T22:24:29.590Z",
+    "contentHash": "3f68b05e0252f3e9240516062de6cfd7b28f6c4a1d9dc6476a9ccf26f33a3ff5",
+    "lastHarvestedAt": "2026-12-26T17:24:19.373Z",
     "learningId": "learn-huggingface-ista-daslab-qwen3-8-27b-gsq-rco-gguf"
   },
   "hf-orcarouter-orcasaq-2-27b": {
@@ -7493,10 +7493,10 @@
     "repository": "databendlabs/databend",
     "platform": "github",
     "sourceUrl": "https://github.com/databendlabs/databend",
-    "sourceVersion": "79c75085",
+    "sourceVersion": "a69e71d7",
     "license": "Apache-2.0",
-    "contentHash": "8d702b6115a502fb60c6b1a350d43a0ceb20377c963d0e0a97130779ef7402ac",
-    "lastHarvestedAt": "2026-12-25T06:19:20.320Z",
+    "contentHash": "e77395ee6faf0a336867a2113b3bbbc7f564e48a0bf89f79da77465395b4136c",
+    "lastHarvestedAt": "2026-12-26T17:24:34.928Z",
     "learningId": "learn-github-databendlabs-databend"
   },
   "atanunq-viu": {
@@ -15618,5 +15618,15 @@
     "contentHash": "5872d301d543066c8206b88879d029fab209e3d29d4ffc3989cf2fd77b234d78",
     "lastHarvestedAt": "2026-12-26T15:02:39.875Z",
     "learningId": "learn-huggingface-sauers-daughter-eim1"
+  },
+  "fjall-rs-fjall": {
+    "repository": "fjall-rs/fjall",
+    "platform": "github",
+    "sourceUrl": "https://github.com/fjall-rs/fjall",
+    "sourceVersion": "394db87f",
+    "license": "Apache-2.0",
+    "contentHash": "c96741196697dd7e1ff265cbb9967e6aef834e52010fb6b413ba760d1dbc964a",
+    "lastHarvestedAt": "2026-12-26T17:24:21.899Z",
+    "learningId": "learn-github-fjall-rs-fjall"
   }
 }

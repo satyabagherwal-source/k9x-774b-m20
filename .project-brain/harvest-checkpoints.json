@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-26T17:05:12.989Z",
+  "last_updated": "2026-12-26T17:24:34.940Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -530,14 +530,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-ista-daslab-qwen3-8-27b-gsq-rco-gguf",
-      "content_hash": "afd96eea5ea0a90c5bd413d2e0518fcd57e5dec360708c8869d73d39eb933325",
-      "verified_at": "2026-12-23T22:24:29.603Z",
+      "content_hash": "3f68b05e0252f3e9240516062de6cfd7b28f6c4a1d9dc6476a9ccf26f33a3ff5",
+      "verified_at": "2026-12-26T17:24:19.384Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-23T22:24:29.603Z"
+      "last_updated": "2026-12-26T17:24:19.384Z"
     },
     "orcarouter/OrcaSAQ-2-27B": {
       "repository": "orcarouter/OrcaSAQ-2-27B",
@@ -11286,14 +11286,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-databendlabs-databend",
-      "content_hash": "8d702b6115a502fb60c6b1a350d43a0ceb20377c963d0e0a97130779ef7402ac",
-      "verified_at": "2026-12-25T06:19:20.331Z",
+      "content_hash": "e77395ee6faf0a336867a2113b3bbbc7f564e48a0bf89f79da77465395b4136c",
+      "verified_at": "2026-12-26T17:24:34.940Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-25T06:19:20.331Z"
+      "last_updated": "2026-12-26T17:24:34.940Z"
     },
     "atanunq/viu": {
       "repository": "atanunq/viu",
@@ -23639,6 +23639,21 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2026-12-26T15:02:39.886Z"
+    },
+    "fjall-rs/fjall": {
+      "repository": "fjall-rs/fjall",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-github-fjall-rs-fjall",
+      "content_hash": "c96741196697dd7e1ff265cbb9967e6aef834e52010fb6b413ba760d1dbc964a",
+      "verified_at": "2026-12-26T17:24:21.910Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-12-26T17:24:21.910Z"
     }
   },
   "repos": {

@@ -25165,5 +25165,20 @@
     "downloads": 2374,
     "qualityScore": 3970,
     "discoveredAt": "2026-12-26T15:00:24.936Z"
+  },
+  {
+    "name": "fjall",
+    "fullName": "fjall-rs/fjall",
+    "url": "https://github.com/fjall-rs/fjall",
+    "type": "github",
+    "domain": "database-storage-engines",
+    "description": "🗻 Log-structured, embeddable key-value storage engine written in Rust",
+    "stars": 2501,
+    "forks": 163,
+    "openIssues": 71,
+    "language": "Rust",
+    "qualityScore": 1591,
+    "verifiedOrg": false,
+    "discoveredAt": "2026-12-26T17:23:25.930Z"
   }
 ]

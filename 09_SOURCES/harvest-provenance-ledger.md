@@ -22062,3 +22062,6 @@ Every entry in this ledger must capture:
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `78de1281` | Multi-dimensional audit evidence | 2026-12-26T16:46:00.657Z |
 | `learn-huggingface-altworld-hemmingway-1` | `https://huggingface.co/Altworld/Hemmingway-1` | `hf-altworl` | Multi-dimensional audit evidence | 2026-12-26T17:05:02.382Z |
 | `learn-github-chaos-mesh-chaos-mesh` | `https://github.com/chaos-mesh/chaos-mesh` | `e5f93cc6` | Multi-dimensional audit evidence | 2026-12-26T17:05:12.979Z |
+| `learn-huggingface-ista-daslab-qwen3-8-27b-gsq-rco-gguf` | `https://huggingface.co/ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF` | `hf-ista-da` | Multi-dimensional audit evidence | 2026-12-26T17:24:19.373Z |
+| `learn-github-fjall-rs-fjall` | `https://github.com/fjall-rs/fjall` | `394db87f` | Multi-dimensional audit evidence | 2026-12-26T17:24:21.899Z |
+| `learn-github-databendlabs-databend` | `https://github.com/databendlabs/databend` | `a69e71d7` | Multi-dimensional audit evidence | 2026-12-26T17:24:34.928Z |

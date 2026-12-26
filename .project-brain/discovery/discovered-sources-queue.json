@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-26T17:05:20.513Z",
+  "updated_at": "2026-12-26T17:24:45.456Z",
   "stats": {
-    "total_discovered": 23015,
-    "approved_pending_harvest": 21892,
+    "total_discovered": 23023,
+    "approved_pending_harvest": 21900,
     "harvested_count": 0,
     "rejected_count": 1123,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 21837,
+      "COMMUNITY_AND_EXPERT": 21845,
       "OFFICIAL_DOCUMENTATION": 693,
       "STANDARDS_AND_SPECIFICATIONS": 263,
       "ENGINEERING_BLOGS": 16,
@@ -498501,6 +498501,182 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/chaos-mesh-chaos-mesh-learnings.md",
         "fileName": "chaos-mesh-chaos-mesh-learnings.md"
+      }
+    },
+    "SRC-EE27E7CC852C": {
+      "id": "SRC-EE27E7CC852C",
+      "url": "https://github.com/fjall-rs/fjall",
+      "title": "https://github.com/fjall-rs/fjall",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-26T17:24:39.742Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/fjall-rs-fjall-learnings.md",
+        "fileName": "fjall-rs-fjall-learnings.md"
+      }
+    },
+    "SRC-DCF7BB65B126": {
+      "id": "SRC-DCF7BB65B126",
+      "url": "https://github.com/fjall-rs/fjall/issues/329",
+      "title": "https://github.com/fjall-rs/fjall/issues/329",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-26T17:24:39.984Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/fjall-rs-fjall-learnings.md",
+        "fileName": "fjall-rs-fjall-learnings.md"
+      }
+    },
+    "SRC-6E152FAFC11A": {
+      "id": "SRC-6E152FAFC11A",
+      "url": "https://github.com/fjall-rs/fjall/pull/303",
+      "title": "https://github.com/fjall-rs/fjall/pull/303",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-26T17:24:40.214Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/fjall-rs-fjall-learnings.md",
+        "fileName": "fjall-rs-fjall-learnings.md"
+      }
+    },
+    "SRC-C23F06FD07B1": {
+      "id": "SRC-C23F06FD07B1",
+      "url": "https://github.com/fjall-rs/fjall/issues/360",
+      "title": "https://github.com/fjall-rs/fjall/issues/360",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-26T17:24:40.531Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/fjall-rs-fjall-learnings.md",
+        "fileName": "fjall-rs-fjall-learnings.md"
+      }
+    },
+    "SRC-05C0CC7BBC04": {
+      "id": "SRC-05C0CC7BBC04",
+      "url": "https://reviewable.io/reviews/databendlabs/databend/21615",
+      "title": "https://reviewable.io/reviews/databendlabs/databend/21615",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-26T17:24:44.718Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/databendlabs-databend-learnings.md",
+        "fileName": "databendlabs-databend-learnings.md"
+      }
+    },
+    "SRC-EBC4F9504EBA": {
+      "id": "SRC-EBC4F9504EBA",
+      "url": "https://github.com/databendlabs/databend/actions/runs/51915939371",
+      "title": "https://github.com/databendlabs/databend/actions/runs/51915939371",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-26T17:24:44.977Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/databendlabs-databend-learnings.md",
+        "fileName": "databendlabs-databend-learnings.md"
+      }
+    },
+    "SRC-42F39C5E010D": {
+      "id": "SRC-42F39C5E010D",
+      "url": "https://github.com/databendlabs/databend/actions/runs/51915939371/job/160515438626",
+      "title": "https://github.com/databendlabs/databend/actions/runs/51915939371/job/160515438626",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-26T17:24:45.203Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/databendlabs-databend-learnings.md",
+        "fileName": "databendlabs-databend-learnings.md"
+      }
+    },
+    "SRC-E099DAADE27A": {
+      "id": "SRC-E099DAADE27A",
+      "url": "https://github.com/databendlabs/databend/actions/runs/51915939371/job/160515439231",
+      "title": "https://github.com/databendlabs/databend/actions/runs/51915939371/job/160515439231",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-26T17:24:45.456Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/databendlabs-databend-learnings.md",
+        "fileName": "databendlabs-databend-learnings.md"
       }
     }
   }

@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-26T17:05:22.959Z",
-  "total_records": 4855,
+  "last_updated": "2026-12-26T17:24:46.683Z",
+  "total_records": 4857,
   "domains": {
     "A": {
       "total": 62,
@@ -1964,7 +1964,7 @@
       ]
     },
     "G": {
-      "total": 714,
+      "total": 716,
       "record_ids": [
         "DOM-G-D1C40B63",
         "domain_intelligence-architecture-intelligence-zulip-zulip-learnings-core-invariants",
@@ -2679,7 +2679,9 @@
         "domain_intelligence-architecture-intelligence-mimblewimble-grin-core-invariants",
         "domain_intelligence-architecture-intelligence-mimblewimble-grin-learnings-core-invariants",
         "domain_intelligence-architecture-intelligence-thebaselab-codeapp-core-invariants",
-        "domain_intelligence-architecture-intelligence-thebaselab-codeapp-learnings-core-invariants"
+        "domain_intelligence-architecture-intelligence-thebaselab-codeapp-learnings-core-invariants",
+        "domain_intelligence-architecture-intelligence-fjall-rs-fjall-core-invariants",
+        "domain_intelligence-architecture-intelligence-fjall-rs-fjall-learnings-core-invariants"
       ]
     },
     "H": {
@@ -11144,8 +11146,8 @@
       "title": "Research & Knowledge Intelligence: ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ista-daslab-qwen3-8-27b-gsq-rco-gguf-research-knowledge-intelligence-ista-das.md",
       "repository": "ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF",
-      "content_hash": "4168efc9203d7eaabbf168e6814610a5c8171929143a6ac1b435ce593afe41bf",
-      "created_at": "2026-12-23T22:24:30.124Z"
+      "content_hash": "045393828c3cdc3c82a94dca5d78a52b528ef959e52a6c2e7c097e2a2c5ef7c2",
+      "created_at": "2026-12-26T17:24:19.865Z"
     },
     "domain_intelligence-architecture-intelligence-a2ui-project-a2ui-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-a2ui-project-a2ui-core-invariants",
@@ -11213,8 +11215,8 @@
       "title": "Research & Knowledge Intelligence: hf-ista-daslab-qwen3.8-27b-gsq-rco-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ista-daslab-qwen3-8-27b-gsq-rco-gguf-learnings-research-knowledge-intelligenc.md",
       "repository": "hf-ista-daslab-qwen3.8-27b-gsq-rco-gguf-learnings",
-      "content_hash": "a35dfce3d822768bdda061b5eb8469da1097027c4fca92a43618259017d4e93b",
-      "created_at": "2026-12-23T22:24:52.589Z"
+      "content_hash": "b45eae61561b802c5b0c6cbd55d3ab7a5dbee61b9bd0fc0651fd3986862757fe",
+      "created_at": "2026-12-26T17:24:43.291Z"
     },
     "domain_intelligence-architecture-intelligence-a2ui-project-a2ui-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-a2ui-project-a2ui-learnings-core-invariants",
@@ -27425,8 +27427,8 @@
       "title": "Architecture Intelligence: databendlabs/databend Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-databendlabs-databend-architecture-intelligence-databendlabs-databend-core-invar.md",
       "repository": "databendlabs/databend",
-      "content_hash": "16918bd77b74def616073b07266717de4d33a08e7adfce1c3fbba9408d98e048",
-      "created_at": "2026-12-20T23:27:00.224Z"
+      "content_hash": "67356f30e81811f498733a720e85b1456c0d1b8d978c2d523c5799bedf8b8f28",
+      "created_at": "2026-12-26T17:24:35.890Z"
     },
     "domain_intelligence-architecture-intelligence-databendlabs-databend-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-databendlabs-databend-learnings-core-invariants",
@@ -27434,8 +27436,8 @@
       "title": "Architecture Intelligence: databendlabs-databend-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-databendlabs-databend-learnings-architecture-intelligence-databendlabs-databend-.md",
       "repository": "databendlabs-databend-learnings",
-      "content_hash": "1a6e545ed74350b3c323d99bdfdab6afbc2d6e1ef9a5386f5fc2d94722095b8b",
-      "created_at": "2026-12-20T23:27:06.480Z"
+      "content_hash": "940f2a0ccff26bcc259e5b29482e61966f561f18a760d4b61cbdd4f4c17353cf",
+      "created_at": "2026-12-26T17:24:46.683Z"
     },
     "domain_intelligence-architecture-intelligence-paradedb-paradedb-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-paradedb-paradedb-learnings-core-invariants",
@@ -88420,6 +88422,24 @@
       "confidence": 0.75,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-26T15:19:14.207Z"
+    },
+    "domain_intelligence-architecture-intelligence-fjall-rs-fjall-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-fjall-rs-fjall-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: fjall-rs/fjall Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-fjall-rs-fjall-architecture-intelligence-fjall-rs-fjall-core-invariants.md",
+      "repository": "fjall-rs/fjall",
+      "content_hash": "47e26964b7f27205fa7ed1c5070f68a9cd6c08361c31e2de55316870f85af02c",
+      "created_at": "2026-12-26T17:24:22.901Z"
+    },
+    "domain_intelligence-architecture-intelligence-fjall-rs-fjall-learnings-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-fjall-rs-fjall-learnings-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: fjall-rs-fjall-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-fjall-rs-fjall-learnings-architecture-intelligence-fjall-rs-fjall-learnings-core.md",
+      "repository": "fjall-rs-fjall-learnings",
+      "content_hash": "1a84f600ecdb005ab8d8765153ee554dc29a7006d412b5530daa1ad6ae19a65f",
+      "created_at": "2026-12-26T17:24:41.620Z"
     }
   }
 }

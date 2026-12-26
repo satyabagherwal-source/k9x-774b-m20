@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-26T17:05:12.986Z",
-  "total_cycles_completed": 20660,
-  "total_learnings_persisted": 20660,
-  "total_rules_promoted": 17383,
+  "last_updated": "2026-12-26T17:24:34.936Z",
+  "total_cycles_completed": 20663,
+  "total_learnings_persisted": 20663,
+  "total_rules_promoted": 17385,
   "history": [
-    {
-      "timestamp": "2026-12-25T08:37:57.585Z",
-      "repository": "bee-san/Ciphey",
-      "learningId": "learn-github-bee-san-ciphey",
-      "promotedRulesCount": 3,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-25T08:38:18.047Z",
-      "repository": "okteto/okteto",
-      "learningId": "learn-github-okteto-okteto",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-25T09:06:29.289Z",
-      "repository": "NucleoidAI/Nucleoid",
-      "learningId": "learn-github-nucleoidai-nucleoid",
-      "promotedRulesCount": 3,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-25T09:06:49.867Z",
       "repository": "apache/maka",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-26T17:05:12.986Z",
       "repository": "chaos-mesh/chaos-mesh",
       "learningId": "learn-github-chaos-mesh-chaos-mesh",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-26T17:24:19.380Z",
+      "repository": "ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF",
+      "learningId": "learn-huggingface-ista-daslab-qwen3-8-27b-gsq-rco-gguf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-26T17:24:21.907Z",
+      "repository": "fjall-rs/fjall",
+      "learningId": "learn-github-fjall-rs-fjall",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-26T17:24:34.936Z",
+      "repository": "databendlabs/databend",
+      "learningId": "learn-github-databendlabs-databend",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

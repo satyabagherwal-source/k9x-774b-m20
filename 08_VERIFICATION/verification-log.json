@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261224-77Z5",
-    "timestamp": "2026-12-24T03:30:12.641Z",
-    "repository": "berty/berty",
-    "learningId": "learn-github-berty-berty",
-    "contentHash": "33f081ddb5ddd052b91fd506738f369744d7a7c159c31fd3115780fc10811c16",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261224-7AK0",
-    "timestamp": "2026-12-24T03:30:15.984Z",
-    "repository": "PeerDB-io/peerdb",
-    "learningId": "learn-github-peerdb-io-peerdb",
-    "contentHash": "b8e771417153d1689427121b315f78cf25bc47d465dbeacee1cf41844a04eb72",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261224-7EEE",
-    "timestamp": "2026-12-24T03:30:20.966Z",
-    "repository": "doobidoo/mcp-memory-service",
-    "learningId": "learn-github-doobidoo-mcp-memory-service",
-    "contentHash": "19e738223f9f06e58e66073ec69e86195b6d135dbc6977248dfb36fb680ba5b4",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261224-7GCH",
     "timestamp": "2026-12-24T03:30:23.489Z",
     "repository": "dathere/qsv",
@@ -7490,6 +7445,51 @@
     "repository": "chaos-mesh/chaos-mesh",
     "learningId": "learn-github-chaos-mesh-chaos-mesh",
     "contentHash": "0a3492308d9545cae5eef9e8572cd5274b5a113fbea7c089c72bc297ecea7bbe",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261226-VLLF",
+    "timestamp": "2026-12-26T17:24:19.347Z",
+    "repository": "ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF",
+    "learningId": "learn-huggingface-ista-daslab-qwen3-8-27b-gsq-rco-gguf",
+    "contentHash": "3f68b05e0252f3e9240516062de6cfd7b28f6c4a1d9dc6476a9ccf26f33a3ff5",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261226-VNK5",
+    "timestamp": "2026-12-26T17:24:21.893Z",
+    "repository": "fjall-rs/fjall",
+    "learningId": "learn-github-fjall-rs-fjall",
+    "contentHash": "c96741196697dd7e1ff265cbb9967e6aef834e52010fb6b413ba760d1dbc964a",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261226-VXM3",
+    "timestamp": "2026-12-26T17:24:34.923Z",
+    "repository": "databendlabs/databend",
+    "learningId": "learn-github-databendlabs-databend",
+    "contentHash": "e77395ee6faf0a336867a2113b3bbbc7f564e48a0bf89f79da77465395b4136c",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {
