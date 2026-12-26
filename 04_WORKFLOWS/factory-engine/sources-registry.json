@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-26T00:25:13.958Z",
-    "lastVerified": "2026-12-26T00:25:13.958Z",
+    "lastChecked": "2026-12-26T00:36:56.398Z",
+    "lastVerified": "2026-12-26T00:36:56.398Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -186,9 +186,9 @@
   "microsoft-security-101": {
     "name": "Security-101",
     "officialUrl": "https://github.com/microsoft/Security-101",
-    "lastChecked": "2026-12-25T17:19:03.092Z",
+    "lastChecked": "2026-12-26T00:36:51.298Z",
     "revisionIdentifier": "c0b437cb",
-    "lastVerified": "2026-12-25T17:19:03.092Z"
+    "lastVerified": "2026-12-26T00:36:51.298Z"
   },
   "meilisearch-meilisearch": {
     "name": "meilisearch",
@@ -202,8 +202,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-25T23:34:34.901Z",
-    "lastVerified": "2026-12-25T23:34:34.901Z",
+    "lastChecked": "2026-12-26T00:36:56.390Z",
+    "lastVerified": "2026-12-26T00:36:56.390Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -2820,9 +2820,9 @@
   "xampprocky-tokei": {
     "name": "tokei",
     "officialUrl": "https://github.com/XAMPPRocky/tokei",
-    "lastChecked": "2026-12-24T01:54:06.447Z",
+    "lastChecked": "2026-12-26T00:36:41.344Z",
     "revisionIdentifier": "c14f7447",
-    "lastVerified": "2026-12-24T01:54:06.447Z"
+    "lastVerified": "2026-12-26T00:36:41.344Z"
   },
   "hf-psrben-visionhope": {
     "name": "PSRben/VisionHOPE",
@@ -5357,9 +5357,9 @@
   "apache-zookeeper": {
     "name": "zookeeper",
     "officialUrl": "https://github.com/apache/zookeeper",
-    "lastChecked": "2026-12-24T14:42:15.905Z",
+    "lastChecked": "2026-12-26T00:36:53.950Z",
     "revisionIdentifier": "2af57286",
-    "lastVerified": "2026-12-24T14:42:15.905Z"
+    "lastVerified": "2026-12-26T00:36:53.950Z"
   },
   "cloudwego-volo": {
     "name": "volo",
@@ -5951,9 +5951,9 @@
   "camptocamp-terraboard": {
     "name": "terraboard",
     "officialUrl": "https://github.com/camptocamp/terraboard",
-    "lastChecked": "2026-12-24T17:33:38.097Z",
+    "lastChecked": "2026-12-26T00:36:48.833Z",
     "revisionIdentifier": "6f6b6b60",
-    "lastVerified": "2026-12-24T17:33:38.097Z"
+    "lastVerified": "2026-12-26T00:36:48.833Z"
   },
   "ytsaurus-ytsaurus": {
     "name": "ytsaurus/ytsaurus",
@@ -9959,5 +9959,19 @@
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "4mmar1mtiaz-seo-tools-by-ammar-imtiaz": {
+    "name": "SEO-tools-by-Ammar-Imtiaz",
+    "officialUrl": "https://github.com/4mmar1mtiaz/SEO-tools-by-Ammar-Imtiaz",
+    "lastChecked": "2026-12-26T00:36:43.813Z",
+    "revisionIdentifier": "7ba4d0e7",
+    "lastVerified": "2026-12-26T00:36:43.813Z"
+  },
+  "badoo-reaktive": {
+    "name": "Reaktive",
+    "officialUrl": "https://github.com/badoo/Reaktive",
+    "lastChecked": "2026-12-26T00:36:46.445Z",
+    "revisionIdentifier": "9d6cb630",
+    "lastVerified": "2026-12-26T00:36:46.445Z"
   }
 }
