@@ -21940,3 +21940,5 @@ Every entry in this ledger must capture:
 | `learn-github-michaelbull-kotlin-result` | `https://github.com/michaelbull/kotlin-result` | `afd6fbff` | Multi-dimensional audit evidence | 2026-12-25T23:53:01.373Z |
 | `learn-github-apple-foundationdb` | `https://github.com/apple/foundationdb` | `98ec30ab` | Multi-dimensional audit evidence | 2026-12-25T23:53:08.386Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `0440d129` | Multi-dimensional audit evidence | 2026-12-25T23:53:11.366Z |
+| `learn-github-orange-opensource-hurl` | `https://github.com/Orange-OpenSource/hurl` | `9adf0f92` | Multi-dimensional audit evidence | 2026-12-26T00:08:08.496Z |
+| `learn-github-prof18-feed-flow` | `https://github.com/prof18/feed-flow` | `ad7e56ab` | Multi-dimensional audit evidence | 2026-12-26T00:08:14.218Z |

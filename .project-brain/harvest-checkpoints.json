@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-25T23:53:11.377Z",
+  "last_updated": "2026-12-26T00:08:14.228Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5721,14 +5721,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-orange-opensource-hurl",
-      "content_hash": "2eec1f78e4b074f86a12c3db4ce3871656398ef549bd6cc6e00565d918c2791d",
-      "verified_at": "2026-12-21T16:24:42.168Z",
+      "content_hash": "f2f28dd5b818de423baa9d6853b60c156bbccbecfa309c920a83358af39d974f",
+      "verified_at": "2026-12-26T00:08:08.505Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-21T16:24:42.168Z"
+      "last_updated": "2026-12-26T00:08:08.505Z"
     },
     "gregberge/svgr": {
       "repository": "gregberge/svgr",
@@ -13041,14 +13041,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-prof18-feed-flow",
-      "content_hash": "9c4f27dde51b019bf72dabe12ea962d631b7d477159e42138ee2d0612ff378ac",
-      "verified_at": "2026-12-22T01:09:21.814Z",
+      "content_hash": "cc9019c9b36d9402ad914bf85e1512b344b5eb5b46dcc9857ddcd55703bb6ed1",
+      "verified_at": "2026-12-26T00:08:14.228Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T01:09:21.814Z"
+      "last_updated": "2026-12-26T00:08:14.228Z"
     },
     "michaelbull/kotlin-result": {
       "repository": "michaelbull/kotlin-result",

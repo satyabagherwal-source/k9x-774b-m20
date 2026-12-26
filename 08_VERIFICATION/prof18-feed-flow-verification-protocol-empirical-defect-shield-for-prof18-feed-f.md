@@ -4,22 +4,22 @@
 {
   "source_repository": "prof18/feed-flow",
   "source_url": "https://github.com/prof18/feed-flow",
-  "source_version": "53ba2f9a",
+  "source_version": "ad7e56ab",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-22T01:09:22.266Z",
+  "timestamp": "2026-12-26T00:08:14.608Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-prof18-feed-flow",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [prof18/feed-flow](https://github.com/prof18/feed-flow) (Revision: `53ba2f9a`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-22T01:09:22.266Z`  
+> **Provenance**: Harvested from [prof18/feed-flow](https://github.com/prof18/feed-flow) (Revision: `ad7e56ab`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-26T00:08:14.608Z`  
 > **Learning ID**: `learn-github-prof18-feed-flow`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `prof18/feed-flow` (Commit: `53ba2f9a`)
+- **Target Repository**: `prof18/feed-flow` (Commit: `ad7e56ab`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/prof18-feed-flow-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/prof18/feed-flow](https://github.com/prof18/feed-flow))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-22T01:09:19.688Z  
+> **Harvest Timestamp**: 2026-12-26T00:08:12.277Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: FeedFlow is a minimalistic RSS Reader available on Android, iOS, macOS, Windows and Linux. Built with Kotlin Multiplatform, Jetpack Compose and SwiftUI.
 - **Primary Language / Ecosystem**: Kotlin
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 1439 stars
+- **Stars / Engagement**: 1441 stars
 
 ---
 
@@ -237,56 +237,6 @@ private fun openAppNotificationSettings(context: Context) {
     Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).apply {
         putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName)
         context.startActivity(this)
-    }
-}
-
-```
-
-### Core Architecture Module: `androidApp/src/main/kotlin/com/prof18/feedflow/android/ui/readermode/ReaderModeEmptyState.kt`
-```
-package com.prof18.feedflow.android.ui.readermode
-
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Article
-import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
-import com.prof18.feedflow.android.ui.style.Spacing
-import com.prof18.feedflow.android.ui.utils.LocalFeedFlowStrings
-
-@Composable
-fun ReaderModeEmptyState(
-    modifier: Modifier = Modifier,
-) {
-    val strings = LocalFeedFlowStrings.current
-    Column(
-        modifier = modifier.fillMaxSize(),
-        verticalArrangement = Arrangement.Center,
-        horizontalAlignment = Alignment.CenterHorizontally,
-    ) {
-        Icon(
-            imageVector = Icons.Default.Article,
-            contentDescription = null,
-            modifier = Modifier
-                .size(56.dp)
-                .padding(bottom = Spacing.regular),
-            tint = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
-
-        Text(
-            text = strings.selectArticleToRead,
-            style = MaterialTheme.typography.titleSmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
     }
 }
 
@@ -590,6 +540,136 @@ fun PreviewTheme(
 
 ```
 
+### Core Architecture Module: `androidApp/src/main/kotlin/com/prof18/feedflow/android/ui/utils/ReduceMotion.kt`
+```
+package com.prof18.feedflow.android.ui.utils
+
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.AnimatedVisibilityScope
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
+import androidx.compose.animation.core.AnimationSpec
+import androidx.compose.animation.core.FiniteAnimationSpec
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.snap
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.expandIn
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkOut
+import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.lazy.LazyListState
+import androidx.compose.foundation.lazy.grid.LazyGridState
+import androidx.compose.foundation.lazy.staggeredgrid.LazyStaggeredGridState
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.State
+import androidx.compose.runtime.compositionLocalOf
+import androidx.compose.ui.Modifier
+
+val LocalReduceMotion = compositionLocalOf { false }
+
+@Composable
+fun ConditionalAnimatedVisibility(
+    visible: Boolean,
+    modifier: Modifier = Modifier,
+    enter: EnterTransition = fadeIn() + expandIn(),
+    exit: ExitTransition = shrinkOut() + fadeOut(),
+    label: String = "AnimatedVisibility",
+    content: @Composable AnimatedVisibilityScope.() -> Unit,
+) {
+    val reduceMotionEnabled = LocalReduceMotion.current
+    AnimatedVisibility(
+        visible = visible,
+        modifier = modifier,
+        enter = if (reduceMotionEnabled) EnterTransition.None else enter,
+        exit = if (reduceMotionEnabled) ExitTransition.None else exit,
+        label = label,
+        content = content,
+    )
+}
+
+@Composable
+fun <T> conditionalAnimateAsState(
+    targetValue: T,
+    animationSpec: AnimationSpec<T>,
+    label: String = "",
+    finishedListener: ((T) -> Unit)? = null,
+    animateFunction: @Composable (
+        targetValue: T,
+        animationSpec: AnimationSpec<T>,
+        label: String,
+        finishedListener: ((T) -> Unit)?,
+    ) -> State<T>,
+): State<T> {
+    val reduceMotionEnabled = LocalReduceMotion.current
+    val actualAnimationSpec = if (reduceMotionEnabled) {
+        snap()
+    } else {
+        animationSpec
+    }
+    return animateFunction(targetValue, actualAnimationSpec, label, finishedListener)
+}
+
+@Composable
+fun conditionalAnimateFloatAsState(
+    targetValue: Float,
+    animationSpec: FiniteAnimationSpec<Float> = spring(),
+    label: String = "",
+    finishedListener: ((Float) -> Unit)? = null,
+): State<Float> {
+    val reduceMotionEnabled = LocalReduceMotion.current
+    val actualAnimationSpec = if (reduceMotionEnabled) {
+        snap()
+    } else {
+        animationSpec
+    }
+    return animateFloatAsState(
+        targetValue = targetValue,
+        animationSpec = actualAnimationSpec,
+        label = label,
+        finishedListener = finishedListener,
+    )
+}
+
+suspend fun LazyListState.scrollToItemConditionally(
+    index: Int,
+    scrollOffset: Int = 0,
+    reduceMotionEnabled: Boolean,
+) {
+    if (reduceMotionEnabled) {
+        scrollToItem(index, scrollOffset)
+    } else {
+        animateScrollToItem(index, scrollOffset)
+    }
+}
+
+suspend fun LazyGridState.scrollToItemConditionally(
+    index: Int,
+    scrollOffset: Int = 0,
+    reduceMotionEnabled: Boolean,
+) {
+    if (reduceMotionEnabled) {
+        scrollToItem(index, scrollOffset)
+    } else {
+        animateScrollToItem(index, scrollOffset)
+    }
+}
+
+@OptIn(ExperimentalFoundationApi::class)
+suspend fun LazyStaggeredGridState.scrollToItemConditionally(
+    index: Int,
+    scrollOffset: Int = 0,
+    reduceMotionEnabled: Boolean,
+) {
+    if (reduceMotionEnabled) {
+        scrollToItem(index, scrollOffset)
+    } else {
+        animateScrollToItem(index, scrollOffset)
+    }
+}
+
+```
+
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
@@ -617,57 +697,532 @@ fun PreviewTheme(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `00138ec2` (2026-12-19)
-**Commit Message**: Run the macOS TestFlight job on macos-26 until Compose 1.13.1 fixes the App Store pkg
+### Incident Patch 1: `8d41691f` (2026-12-22)
+**Commit Message**: Stop Google Reader downloads when the iOS quick refresh runs out of time
 
-**File**: `.github/workflows/macos-testflight-release.yml` (modified, +4/-6)
+**File**: `feedSync/greader/src/commonMain/kotlin/com/prof18/feedflow/feedsync/greader/domain/GReaderRepository.kt` (modified, +20/-8)
 ```diff
-@@ -38,7 +38,10 @@ on:
+@@ -104,11 +104,12 @@ class GReaderRepository internal constructor(
+         databaseHelper.clearDeletedFeedItems()
+     }
  
- jobs:
-   deploy:
--    runs-on: xcode-27
-+    # TODO: move back to xcode-27 with Xcode 27.1 (like the other macOS jobs) once
-+    # Compose Multiplatform 1.13.1 is out: 1.13.0 drops product-def.plist from the
-+    # App Store pkg and App Store Connect rejects it (CMP-11207).
-+    runs-on: macos-26
-     timeout-minutes: 60
-     outputs:
-       release_path: ${{ steps.path_variables.outputs.release_path }}
-@@ -47,11 +50,6 @@ jobs:
-     steps:
-       - uses: actions/checkout@v7
+-    suspend fun sync(): DataResult<Unit> = syncMutex.withLock {
+-        withContext(dispatcherProvider.io) { syncAccount() }
++    /** Once [isBudgetUsedUp] returns true, the articles still missing are left for the next sync. */
++    suspend fun sync(isBudgetUsedUp: () -> Boolean = { false }): DataResult<Unit> = syncMutex.withLock {
++        withContext(dispatcherProvider.io) { syncAccount(isBudgetUsedUp) }
+     }
  
--      # Same toolchain as the iOS jobs: Nuke 14 needs Swift 6.4, which only Xcode 27 ships.
--      - uses: maxim-lobanov/setup-xcode@v1
--        with:
--          xcode-version: '27.1'
--
-       - name: Setup environment
-         uses: ./.github/actions/setup-gradle
-         with:
+-    private suspend fun syncAccount(): DataResult<Unit> {
++    private suspend fun syncAccount(isBudgetUsedUp: () -> Boolean): DataResult<Unit> {
+         logger.d { "Sync started" }
+         val syncStart = Clock.System.now()
+ 
+@@ -137,14 +138,19 @@ class GReaderRepository internal constructor(
+         lastUnreadIds.value = unread.ids
+         applyServerStates(unread = unread, starred = starred)
+ 
+-        val contentResult = downloadMissingItems(
++        val downloadResult = downloadMissingItems(
+             unread = unread,
+             starred = starred,
+             feedSources = feedSources,
+             previousSync = previousSync,
++            isBudgetUsedUp = isBudgetUsedUp,
+         )
+-        if (contentResult.isError()) {
+-            return contentResult
++        if (downloadResult.isError()) {
++            return downloadResult.failure.error()
++        }
++        if (downloadResult.requireSuccess() == DownloadOutcome.STOPPED) {
++            // The last sync date stays, so the articles left behind are still announced when they arrive.
++            return Unit.success()
+         }
+ 
+         // Stamp every source, not only those that returned items, so a source's first real article
+@@ -413,7 +419,8 @@ class GReaderRepository internal constructor(
+         starred: ItemIds,
+         feedSources: List<FeedSource>,
+         previousSync: Long?,
+-    ): DataResult<Unit> {
++        isBudgetUsedUp: () -> Boolean,
++    ): DataResult<DownloadOutcome> {
+         val feedSourcesById = feedSources.associateBy { it.id }
+         val skippedIds = skippedItems.value
+             .filterValues { missingFeedId -> missingFeedId == null || missingFeedId !in feedSourcesById }
+@@ -425,6 +432,9 @@ class GReaderRepository internal constructor(
+             starred.ids.filter { it in missingStarredIds && it !in skippedIds }.take(MAX_DOWNLOADS_PER_LIST)
+ 
+         for (chunk in idsToDownload.distinct().chunked(ITEM_CONTENTS_CHUNK_SIZE)) {
++            if (isBudgetUsedUp()) {
++                return DownloadOutcome.STOPPED.success()
++            }
+             val contentResult = gReaderClient.getItemContents(toServerIds(chunk))
+             if (contentResult.isError()) {
+                 logger.d { "Failed to download missing articles: $contentResult" }
+@@ -437,7 +447,7 @@ class GReaderRepository internal constructor(
+                 previousSync = previousSync,
+             )
+         }
+-        return Unit.success()
++        return DownloadOutcome.FINISHED.success()
+     }
+ 
+     private suspend fun saveDownloadedItems(
+@@ -515,6 +525,8 @@ class GReaderRepository internal constructor(
+         return "$userPrefix/label/${newName.name}"
+     }
+ 
++    private enum class DownloadOutcome { FINISHED, STOPPED }
++
+     private data class ItemIds(val ids: List<String>, val isComplete: Boolean)
+ 
+     companion object {
 ```
 
-**File**: `docs/CI.md` (modified, +1/-1)
+**File**: `shared/src/iosMain/kotlin/com/prof18/feedflow/shared/domain/feed/SerialFeedFetcherRepository.kt` (modified, +14/-12)
 ```diff
-@@ -15,7 +15,7 @@ PR runs cancel when a newer push arrives. macOS runners are the scarce, slow res
+@@ -86,10 +86,11 @@ class SerialFeedFetcherRepository internal constructor(
+     }
  
- A Linux job that fails in "Setup environment" with `429 Too Many Requests` hit Maven Central's rate limit after a Gradle cache miss, not a code problem: rerun it.
+     /**
+-     * The short iOS background refresh. Sync accounts (FreshRSS, Miniflux, Feedbin, …) sync as
+-     * usual. Local feeds skip the cloud backup sync (Dropbox, Google Drive, iCloud), which the long
+-     * background task does, and stop starting new feeds once [timeBudgetMillis] is used up so the
+-     * caller still has time to post notifications; the skipped feeds stay due for the next refresh.
++     * The short iOS background refresh. Feedbin accounts sync as usual. Local feeds skip the cloud
++     * backup sync (Dropbox, Google Drive, iCloud), which the long background task does. Once
++     * [timeBudgetMillis] is used up, local feeds stop starting new feeds and FreshRSS, Miniflux and
++     * BazQux stop downloading articles, so the caller still has time to post notifications; what is
++     * left stays due for the next refresh.
+      */
+     @SuspendInterop.Enabled
+     @Throws(Exception::class)
+@@ -98,18 +99,19 @@ class SerialFeedFetcherRepository internal constructor(
+         return withContext(dispatcherProvider.io) {
+             withSuspensionGuard("FeedFlow quick feed refresh") {
+                 feedStateRepository.emitUpdateStatus(StartedFeedUpdateStatus)
++                val isBudgetUsedUp = {
++                    val isUsedUp = startMark.elapsedNow().inWholeMilliseconds >= timeBudgetMillis
++                    if (isUsedUp) logger.d { "Time budget used up, leaving the rest for the next refresh" }
++                    isUsedUp
++                }
+                 when {
+-                    gReaderRepository.isAccountSet() -> fetchFeedsWithGReader()
++                    gReaderRepository.isAccountSet() -> fetchFeedsWithGReader(isBudgetUsedUp)
+                     feedbinRepository.isAccountSet() -> fetchFeedsWithFeedbin()
+                     else -> {
+                         parseFeedsSerially(
+                             feedSourceUrls = databaseHelper.getFeedSources(),
+                             forceRefresh = false,
+-                            isBudgetUsedUp = {
+-                                val isUsedUp = startMark.elapsedNow().inWholeMilliseconds >= timeBudgetMillis
+-                                if (isUsedUp) logger.d { "Time budget used up, leaving the rest for the next refresh" }
+-                                isUsedUp
+-                            },
++                            isBudgetUsedUp = isBudgetUsedUp,
+                         )
+                         feedStateRepository.publishFetchedFeeds()
+                         feedStateRepository.emitUpdateStatus(FinishedFeedUpdateStatus)
+@@ -119,8 +121,8 @@ class SerialFeedFetcherRepository internal constructor(
+         }
+     }
  
--Every macOS job (`checks`, the iOS build and release jobs, and both macOS desktop release jobs) runs on GitHub's `xcode-27` runner (a preview image) and selects Xcode 27.1 with `maxim-lobanov/setup-xcode`: the iPhone Duo layout uses iOS 27.1 SDK APIs, so Xcode 27.0 cannot build the app, and Swift packages such as Nuke 14 need Swift 6.4, which the `macos-26` image's Xcode 26 lacks.
-+The macOS TestFlight job temporarily runs on `macos-26` with its default Xcode, until Compose Multiplatform 1.13.1 fixes the App Store pkg build (CMP-11207). Every other macOS job (`checks`, the iOS build and release jobs, and the macOS desktop release job) runs on GitHub's `xcode-27` runner (a preview image) and selects Xcode 27.1 with `maxim-lobanov/setup-xcode`: the iPhone Duo layout uses iOS 27.1 SDK APIs, so Xcode 27.0 cannot build the app, and Swift packages such as Nuke 14 need Swift 6.4, which the `macos-26` image's Xcode 26 lacks.
+-    private suspend fun fetchFeedsWithGReader() {
+-        gReaderRepository.sync()
++    private suspend fun fetchFeedsWithGReader(isBudgetUsedUp: () -> Boolean = { false }) {
++        gReaderRepository.sync(isBudgetUsedUp)
+         feedStateRepository.publishFetchedFeeds()
+         feedStateRepository.emitUpdateStatus(FinishedFeedUpdateStatus)
+     }
+```
+
+**File**: `shared/src/iosTest/kotlin/com/prof18/feedflow/shared/domain/feed/SerialFeedFetcherRepositoryFreshRssTest.kt` (modified, +45/-12)
+```diff
+@@ -3,6 +3,7 @@ package com.prof18.feedflow.shared.domain.feed
+ import co.touchlab.kermit.Logger
+ import com.prof18.feedflow.core.model.ArticleOpenMode
+ import com.prof18.feedflow.core.model.FeedFilter
++import com.prof18.feedflow.core.model.FeedItem
+ import com.prof18.feedflow.core.model.FeedOrder
+ import com.prof18.feedflow.core.model.FeedSource
+ import com.prof18.feedflow.core.model.FinishedFeedUpdateStatus
+@@ -18,6 +19,7 @@ import org.koin.core.module.Module
+ import org.koin.test.inject
+ import kotlin.test.Test
+ import kotlin.test.assertEquals
++import kotlin.test.assertNull
+ import kotlin.test.assertTrue
  
- ## iOS
+ class SerialFeedFetcherRepositoryFreshRssTest : FeedFetcherRepositoryTestBase() {
+@@ -36,26 +38,57 @@ class SerialFeedFetcherRepositoryFreshRssTest : FeedFetcherRepositoryTestBase()
  
+     @Test
+     fun `quick refresh syncs a FreshRSS account and stores its items`() = runTest(testDispatcher) {
++        setupAccount()
++
++        repository().refreshFeedsQuickly(timeBudgetMillis = 20_000)
++        advanceUntilIdle()
++
++        assertTrue(storedItems().isNotEmpty())
++        assertEquals(FinishedFeedUpdateStatus, feedStateRepository.updateState.value)
++    }
++
++    @Test
++    fun `quick refresh without time left applies read states and downloads nothing`() = runTest(testDispatcher) {
++        setupAccount()
++        val readElsewhere = FeedItem(
++            id = "00000000000000ff",
++            url = "https://www.20percent.berlin/read-elsewhere",
++            title = "Read elsewhere",
++            subtitle = null,
++            content = null,
++            imageUrl = null,
++            feedSource = berlinFeedSource(),
++            pubDateMillis = 1_000,
++            isRead = false,
++            dateString = null,
++            commentsUrl = null,
++            isBookmarked = false,
++        )
++        databaseHelper.insertFeedItems(listOf(readElsewhere), lastSyncTimestamp = 1)
++
++        repository().refreshFeedsQuickly(timeBudgetMillis = 0)
++        advanceUntilIdle()
++
++        assertEquals(mapOf(readElsewhere.id to true), storedItems().associate { it.url_hash to it.is_read })
++        assertNull(getKoin().get<NetworkSettings>().getLastSyncDate())
++    }
++
++    private suspend fun setupAccount() {
+         val settings: NetworkSettings = getKoin().get()
+         settings.setSyncAccountType(SyncAccounts.FRESH_RSS)
+         settings.setSyncUsername("testuser")
+         settings.setSyncPwd("testpassword")
+         settings.setSyncUrl("https://freshrss.example.com/api/greader.php/")
+         databaseHelper.insertFeedSource(listOf(berlinFeedSource().toParsedFeedSource()))
+-
+-        repository().refreshFeedsQuickly(timeBudgetMillis = 20_000)
+-        advanceUntilIdle()
+-
+-        val items = databaseHelper.getFeedItems(
+-            feedFilter = FeedFilter.Timeline,
+-            pageSize = 50,
+-            showReadItems = true,
+-            sortOrder = FeedOrder.NEWEST_FIRST,
+-        )
+-        assertTrue(items.isNotEmpty())
+-        assertEquals(FinishedFeedUpdateStatus, feedStateRepository.updateState.value)
+     }
+ 
++    private suspend fun storedItems() = databaseHelper.getFeedItems(
++        feedFilter = FeedFilter.Timeline,
++        pageSize = 50,
++        showReadItems = true,
++        sortOrder = FeedOrder.NEWEST_FIRST,
++    )
++
+     private fun repository(): SerialFeedFetcherRepository = SerialFeedFetcherRepository(
+         dispatcherProvider = getKoin().get(),
+         feedStateRepository = feedStateRepository,
+```
+
+---
+
+### Incident Patch 2: `11a7b293` (2026-12-22)
+**Commit Message**: Download BazQux articles by ID and remove the time-based Google Reader sync
+
+**File**: `feedSync/greader/src/commonMain/kotlin/com/prof18/feedflow/feedsync/greader/data/GReaderClient.kt` (modified, +1/-3)
+```diff
+@@ -104,17 +104,15 @@ internal class GReaderClient internal constructor(
+ 
+     suspend fun getStreamItemsIDs(
+         stream: Stream,
+-        since: Long? = null,
+         continuation: String? = null,
+-        count: Int = 15_000,
++        count: Int,
+         excludedStream: Stream? = null,
+     ): DataResult<StreamItemIdDTO> = withContext(dispatcherProvider.io) {
+         val client = getOrCreateHttpClient()
+         return@withContext executeNetwork<StreamItemIdDTO> {
+             client.get(
+                 ReaderResource.Api.Zero.StreamRes.Items.IDs(
+                     s = stream.id,
+-                    ot = since,
+                     c = continuation,
+                     n = count,
+                     xt = excludedStream?.id,
+```
+
+**File**: `feedSync/greader/src/commonMain/kotlin/com/prof18/feedflow/feedsync/greader/data/GReaderResources.kt` (modified, +1/-3)
+```diff
+@@ -58,12 +58,10 @@ class ReaderResource {
+                         val parent: Items = Items(),
+                         // stream ID
+                         val s: String,
+-                        /** Epoch timestamp. Items older than this timestamp are filtered out. */
+-                        val ot: Long? = null,
+                         // continuation
+                         val c: String? = null,
+                         // count
+-                        val n: Int = 15_000,
++                        val n: Int,
+                         // A stream ID to exclude.
+                         val xt: String? = null,
+                         val output: String = "json",
+```
+
+**File**: `feedSync/greader/src/commonMain/kotlin/com/prof18/feedflow/feedsync/greader/di/GReaderModule.kt` (modified, +0/-2)
+```diff
+@@ -27,7 +27,6 @@ fun getGReaderModule(appEnvironment: AppEnvironment) = module {
+             itemContentDTOMapper = ItemContentDTOMapper(
+                 htmlParser = get(),
+             ),
+-            dateFormatter = get(),
+             dispatcherProvider = get(),
+             feedSourceLogoRetriever = get(),
+         )
+@@ -63,7 +62,6 @@ fun getGReaderTestModule(
+             itemContentDTOMapper = ItemContentDTOMapper(
+                 htmlParser = get(),
+             ),
+-            dateFormatter = get(),
+             dispatcherProvider = get(),
+             feedSourceLogoRetriever = get(),
+         )
+```
+
+**File**: `feedSync/greader/src/commonMain/kotlin/com/prof18/feedflow/feedsync/greader/domain/GReaderRepository.kt` (modified, +15/-135)
+```diff
+@@ -2,7 +2,6 @@ package com.prof18.feedflow.feedsync.greader.domain
+ 
+ import arrow.fx.coroutines.parZip
+ import co.touchlab.kermit.Logger
+-import com.prof18.feedflow.core.domain.DateFormatter
+ import com.prof18.feedflow.core.domain.FeedSourceLogoRetriever
+ import com.prof18.feedflow.core.model.CategoryId
+ import com.prof18.feedflow.core.model.CategoryName
+@@ -24,7 +23,6 @@ import com.prof18.feedflow.core.utils.DispatcherProvider
+ import com.prof18.feedflow.database.DatabaseHelper
+ import com.prof18.feedflow.feedsync.greader.data.GReaderClient
+ import com.prof18.feedflow.feedsync.greader.data.dto.ItemContentDTO
+-import com.prof18.feedflow.feedsync.greader.data.dto.ItemDTO
+ import com.prof18.feedflow.feedsync.greader.domain.mapping.ItemContentDTOMapper
+ import com.prof18.feedflow.feedsync.greader.domain.mapping.toFeedSource
+ import com.prof18.feedflow.feedsync.networkcore.NetworkSettings
+@@ -41,7 +39,6 @@ class GReaderRepository internal constructor(
+     private val networkSettings: NetworkSettings,
+     private val databaseHelper: DatabaseHelper,
+     private val itemContentDTOMapper: ItemContentDTOMapper,
+-    private val dateFormatter: DateFormatter,
+     private val dispatcherProvider: DispatcherProvider,
+     private val feedSourceLogoRetriever: FeedSourceLogoRetriever,
+ ) {
+@@ -135,16 +132,12 @@ class GReaderRepository internal constructor(
+         val starred = starredResult.requireSuccess()
+         applyServerStates(unread = unread, starred = starred)
+ 
+-        val contentResult = if (isBazquxAccount()) {
+-            fetchNewContent(since = previousSync, feedSources = feedSources)
+-        } else {
+-            downloadMissingItems(
+-                unread = unread,
+-                starred = starred,
+-                feedSources = feedSources,
+-                previousSync = previousSync,
+-            )
+-        }
++        val contentResult = downloadMissingItems(
++            unread = unread,
++            starred = starred,
++            feedSources = feedSources,
++            previousSync = previousSync,
++        )
+         if (contentResult.isError()) {
+             return contentResult
+         }
+@@ -204,7 +197,7 @@ class GReaderRepository internal constructor(
+         val removeTag = if (isBookmarked) null else Stream.Starred()
+ 
+         val result = gReaderClient.editTag(
+-            itemIds = formatItemIdsForTagging(listOf(feedItemId)),
++            itemIds = toServerIds(listOf(feedItemId.id)),
+             addTag = addTag,
+             removeTag = removeTag,
+         )
+@@ -225,7 +218,7 @@ class GReaderRepository internal constructor(
+         val removeTag = if (isRead) null else Stream.Read()
+ 
+         val result = gReaderClient.editTag(
+-            itemIds = formatItemIdsForTagging(feedItemIds),
++            itemIds = toServerIds(changedIds),
+             addTag = addTag,
+             removeTag = removeTag,
+         )
+@@ -414,7 +407,7 @@ class GReaderRepository internal constructor(
+             starred.ids.filter { it in missingStarredIds && it !in skippedIds }.take(MAX_DOWNLOADS_PER_LIST)
+ 
+         for (chunk in idsToDownload.distinct().chunked(ITEM_CONTENTS_CHUNK_SIZE)) {
+-            val contentResult = gReaderClient.getItemContents(chunk)
++            val contentResult = gReaderClient.getItemContents(toServerIds(chunk))
+             if (contentResult.isError()) {
+                 logger.d { "Failed to download missing articles: $contentResult" }
+                 return contentResult.failure.error()
+@@ -474,107 +467,6 @@ class GReaderRepository internal constructor(
+             arrivedAtMillis < (previousSync - NOTIFICATION_MARGIN_SECONDS) * MILLIS_IN_SECOND
+     }
+ 
+-    private suspend fun fetchNewContent(since: Long?, feedSources: List<FeedSource>): DataResult<Unit> {
+-        val unreadResult = fetchContentWithItemIds(
+-            stream = Stream.ReadingList(),
+-            excludedStream = Stream.Read(),
+-            since = since,
+-            feedSources = feedSources,
+-        )
+-        if (unreadResult.isError()) {
+-            return unreadResult
+-        }
+-        return fetchContentWithItemIds(stream = Stream.Starred(), since = since, feedSources = feedSources)
+-    }
+-
+-    private suspend fun fetchContentWithItemIds(
+-        stream: Stream,
+-        excludedStream: Stream? = null,
+-        since: Long?,
+-        feedSources: List<FeedSource>,
+-    ): DataResult<Unit> {
+-        var idsResult = fetchItemIds(stream = stream, excludedStream = excludedStream, since = since)
+-        if (idsResult.isError()) {
+-            logger.d { "Failed to fetch item IDs: $idsResult" }
+-            return idsResult.failure.error()
+-        }
+-
+-        var itemIds = idsResult.requireSuccess().map { it.id }
+-        if (itemIds.isEmpty() && since != null && !databaseHelper.hasFeedItems()) {
+-            logger.d { "No items with since filter and empty DB; retrying without since" }
+-            idsResult = fetchItemIds(stream = stream, excludedStream = excludedStream, since =
+```
+
+**File**: `feedSync/test-utils/src/commonMain/kotlin/com/prof18/feedflow/feedsync/test/greader/FakeGReaderServer.kt` (modified, +1/-21)
+```diff
+@@ -114,7 +114,6 @@ class FakeGReaderServer(var provider: SyncAccounts = SyncAccounts.FRESH_RSS) {
+         request.path == ITEM_IDS_PATH -> itemIds(request.parameters)
+         request.path == ITEM_CONTENTS_PATH && isAnsweredEmpty(request) -> itemContents(emptyList())
+         request.path == ITEM_CONTENTS_PATH -> itemContents(request.itemIds)
+-        request.path.startsWith(STREAM_CONTENTS_PATH) -> streamContents(request)
+         request.path == "/edit-tag" -> editTag(request)
+         else -> error("FakeGReaderServer does not know ${request.path}")
+     }
+@@ -144,15 +143,6 @@ class FakeGReaderServer(var provider: SyncAccounts = SyncAccounts.FRESH_RSS) {
+         }.toString()
+     }
+ 
+-    private fun streamContents(request: Request): String {
+-        val matching = select(request.path.substringAfter("$STREAM_CONTENTS_PATH/"), request.parameters)
+-        val (page, continuation) = matching.page(request.parameters)
+-        return buildJsonObject {
+-            putJsonArray("items") { page.forEach { add(it.toJson()) } }
+-            put("continuation", continuation)
+-        }.toString()
+-    }
+-
+     private fun itemContents(itemIds: List<String>): String {
+         val requestedIds = itemIds.mapTo(mutableSetOf(), ::parseItemId)
+         return buildJsonObject {
+@@ -181,18 +171,9 @@ class FakeGReaderServer(var provider: SyncAccounts = SyncAccounts.FRESH_RSS) {
+ 
+     private fun select(stream: String, parameters: Parameters): List<Article> {
+         val excluded = parameters.getAll("xt").orEmpty()
+-            // FreshRSS reads a single value, and PHP keeps the last one.
+-            .let { if (provider == SyncAccounts.FRESH_RSS) it.takeLast(1) else it }
+-        val olderThan = parameters["ot"]?.toLong() ?: 0
+         return articles
+             .filter { stream != STARRED || it.isStarred }
+             .filterNot { READ in excluded && it.isRead }
+-            .filterNot { STARRED in excluded && it.isStarred }
+-            .filter {
+-                // Miniflux compares with the publish date, the others with the arrival time.
+-                val time = if (provider == SyncAccounts.MINIFLUX) it.publishedSeconds else it.crawledSeconds
+-                time >= olderThan
+-            }
+             .sortedByDescending { it.id }
+     }
+ 
+@@ -209,7 +190,7 @@ class FakeGReaderServer(var provider: SyncAccounts = SyncAccounts.FRESH_RSS) {
+ 
+     private fun parseItemId(itemId: String): Long {
+         if (provider == SyncAccounts.BAZQUX) {
+-            require(itemId.startsWith(ITEM_ID_PREFIX)) { "BazQux needs the long item id, got $itemId" }
++            require(itemId.startsWith(ITEM_ID_PREFIX)) { "BazQux reads a bare id as decimal, got $itemId" }
+         }
+         return itemId.removePrefix(ITEM_ID_PREFIX).toULong(HEX_RADIX).toLong()
+     }
+@@ -245,7 +226,6 @@ class FakeGReaderServer(var provider: SyncAccounts = SyncAccounts.FRESH_RSS) {
+         private const val LOGIN_PATH = "/accounts/ClientLogin"
+         private const val ITEM_IDS_PATH = "/stream/items/ids"
+         private const val ITEM_CONTENTS_PATH = "/stream/items/contents"
+-        private const val STREAM_CONTENTS_PATH = "/stream/contents"
+         private const val ITEM_ID_PREFIX = "tag:google.com,2005:reader/item/"
+         private const val PAGE_LIMIT = 10_000
+         private const val BAZQUX_PAGE_LIMIT = 50_000
+```
+
+**File**: `shared/src/commonTest/kotlin/com/prof18/feedflow/shared/domain/feed/FeedFetcherRepositoryGReaderSyncTest.kt` (modified, +36/-0)
+```diff
+@@ -360,6 +360,42 @@ class FeedFetcherRepositoryGReaderSyncTest : FeedFetcherRepositoryTestBase() {
+             assertEquals(listOf(late.hexId), databaseHelper.getArticlesToNotify().map { it.id })
+         }
+ 
++    @Test
++    fun `an old BazQux article bookmarked on another device is requested with its long id`() =
++        runTest(testDispatcher) {
++            setupAccount(lastSyncDate = 1_700_000_000, provider = SyncAccounts.BAZQUX)
++            val known = Article(id = 1, isRead = true)
++            val bookmarked = Article(id = -5, crawledSeconds = 1_600_000_000, isRead = true, isStarred = true)
++            store(listOf(known))
++            server.articles = listOf(known, bookmarked)
++
++            sync()
++
++            assertEquals(State(isRead = true, isBookmarked = true), states()[bookmarked.hexId])
++            assertEquals(
++                listOf("tag:google.com,2005:reader/item/fffffffffffffffb"),
++                server.requests.single { it.path == ITEM_CONTENTS }.itemIds,
++            )
++        }
++
++    @Test
++    fun `a sync without changes needs three requests on every service`() = runTest(testDispatcher) {
++        server.articles = listOf(Article(id = 1), Article(id = 2, isRead = true, isStarred = true))
++        listOf(SyncAccounts.FRESH_RSS, SyncAccounts.MINIFLUX, SyncAccounts.BAZQUX).forEach { provider ->
++            setupAccount(provider = provider)
++            sync()
++            val requestsBefore = server.requests.size
++
++            sync()
++
++            assertEquals(
++                listOf("/stream/items/ids", "/stream/items/ids", "/subscription/list"),
++                server.requests.drop(requestsBefore).map { it.path }.sorted(),
++                "Requests of $provider",
++            )
++        }
++    }
++
+     private suspend fun storeAndDelete(article: Article) {
+         store(listOf(article))
+         databaseHelper.deleteOldFeedItems(
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1842** (2026-12-25): Translations update from Hosted Weblate (@hosted-weblate[bot])
+- **PR #1841** (2026-12-24): Translations update from Hosted Weblate (@hosted-weblate[bot])
+- **PR #1839** (2026-12-24): Translations update from Hosted Weblate (@hosted-weblate[bot])
+- **PR #1834** (2026-12-24): Translations update from Hosted Weblate (@hosted-weblate[bot])
 - **PR #1833** (2026-12-22): Translations update from Hosted Weblate (@hosted-weblate[bot])
-- **PR #1829** (2026-12-20): Translations update from Hosted Weblate (@hosted-weblate[bot])
-- **PR #1823** (2026-12-18): Translations update from Hosted Weblate (@hosted-weblate[bot])
-- **PR #1819** (2026-12-18): Translations update from Hosted Weblate (@hosted-weblate[bot])
-- **PR #1816** (2026-12-17): Translations update from Hosted Weblate (@hosted-weblate[bot])
-- **PR #1812** (2026-12-17): Update dependency Collections to v1.7.8 (@renovate[bot])
+- **PR #1830** (2026-12-22): Keep the desktop reader's previous and next tooltips off the buttons so they don't block clicks (@prof18)
 
 ---
 
@@ -687,39 +1242,57 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Run the macOS TestFlight job on macos-26 until Compose 1.13.1 fixes the App Stor
+## X. Stop Google Reader downloads when the iOS quick refresh runs out of time
 
 **RULE**:
-When implementing operations in `.github/workflows/macos-testflight-release.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in prof18/feed-flow. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `feedSync/greader/src/commonMain/kotlin/com/prof18/feedflow/feedsync/greader/domain/GReaderRepository.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in prof18/feed-flow. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `00138ec2`: Run the macOS TestFlight job on macos-26 until Compose 1.13.1 fixes the App Store pkg. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `8d41691f`: Stop Google Reader downloads when the iOS quick refresh runs out of time. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/macos-testflight-release.yml`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `feedSync/greader/src/commonMain/kotlin/com/prof18/feedflow/feedsync/greader/domain/GReaderRepository.kt`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-    # TODO: move back to xcode-27 with Xcode 27.1 (like the other macOS jobs) once
-    # Compose Multiplatform 1.13.1 is out: 1.13.0 drops product-def.plist from the
-    # App Store pkg and App Store Connect rejects it (CMP-11207).
-    runs-on: macos-26
+    /** Once [isBudgetUsedUp] returns true, the articles still missing are left for the next sync. */
+    suspend fun sync(isBudgetUsedUp: () -> Boolean = { false }): DataResult<Unit> = syncMutex.withLock {
+        withContext(dispatcherProvider.io) { syncAccount(isBudgetUsedUp) }
+    private suspend fun syncAccount(isBudgetUsedUp: () -> Boolean): DataResult<Unit> {
+        val downloadResult = downloadMissingItems(
+            isBudgetUsedUp = isBudgetUsedUp,
+        if (downloadResult.isError()) {
+            return downloadResult.failure.error()
+        }
+        if (downloadResult.requireSuccess() == DownloadOutcome.STOPPED) {
+            // The last sync date stays, so the articles left behind are still announced when they arrive.
+            return Unit.success()
+        isBudgetUsedUp: () -> Boolean,
+    ): DataResult<DownloadOutcome> {
+            if (isBudgetUsedUp()) {
+                return DownloadOutcome.STOPPED.success()
+            }
+        return DownloadOutcome.FINISHED.success()
+    private enum class DownloadOutcome { FINISHED, STOPPED }
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```kotlin
 // Induced defect failure mode:
-    runs-on: xcode-27
-      # Same toolchain as the iOS jobs: Nuke 14 needs Swift 6.4, which only Xcode 27 ships.
-      - uses: maxim-lobanov/setup-xcode@v1
-        with:
-          xcode-version: '27.1'
-
+    suspend fun sync(): DataResult<Unit> = syncMutex.withLock {
+        withContext(dispatcherProvider.io) { syncAccount() }
+    private suspend fun syncAccount(): DataResult<Unit> {
+        val contentResult = downloadMissingItems(
+        if (contentResult.isError()) {
+            return contentResult
+    ): DataResult<Unit> {
+        return Unit.success()
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `00138ec2` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `8d41691f` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

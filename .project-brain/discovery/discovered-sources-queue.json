@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-25T23:53:16.812Z",
+  "updated_at": "2026-12-26T00:08:22.479Z",
   "stats": {
-    "total_discovered": 22875,
-    "approved_pending_harvest": 21755,
+    "total_discovered": 22876,
+    "approved_pending_harvest": 21756,
     "harvested_count": 0,
     "rejected_count": 1120,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 21700,
+      "COMMUNITY_AND_EXPERT": 21701,
       "OFFICIAL_DOCUMENTATION": 691,
       "STANDARDS_AND_SPECIFICATIONS": 262,
       "ENGINEERING_BLOGS": 16,
@@ -495442,6 +495442,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/michaelbull-kotlin-result-learnings.md",
         "fileName": "michaelbull-kotlin-result-learnings.md"
+      }
+    },
+    "SRC-2364CB4FFB86": {
+      "id": "SRC-2364CB4FFB86",
+      "url": "https://www.20percent.berlin/read-elsewhere",
+      "title": "https://www.20percent.berlin/read-elsewhere",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-26T00:08:22.479Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/prof18-feed-flow-learnings.md",
+        "fileName": "prof18-feed-flow-learnings.md"
       }
     }
   }

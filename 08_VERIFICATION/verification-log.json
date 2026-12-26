@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261223-TVO8",
-    "timestamp": "2026-12-23T17:59:57.848Z",
-    "repository": "black-forest-labs/FLUX.1-dev",
-    "learningId": "learn-huggingface-black-forest-labs-flux-1-dev",
-    "contentHash": "7eed673070e8e02c28a510ef9b95020c389617decd92566fc2100b4ad31b5558",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261223-TXE3",
-    "timestamp": "2026-12-23T18:00:00.075Z",
-    "repository": "jordond/MaterialKolor",
-    "learningId": "learn-github-jordond-materialkolor",
-    "contentHash": "0da6040c4bdf1a313a332f26b1b6deaba1e90c856c118cff74c254e5fe472a0a",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261223-GLD0",
     "timestamp": "2026-12-23T18:17:37.572Z",
     "repository": "deepseek-ai/DeepSeek-R1",
@@ -7490,6 +7460,36 @@
     "repository": "NucleoidAI/Nucleoid",
     "learningId": "learn-github-nucleoidai-nucleoid",
     "contentHash": "315899246b73ebd0b6d507e5a8e9ab2ad65faf1e4d468266ba0f89bfb173939b",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261226-V295",
+    "timestamp": "2026-12-26T00:08:08.489Z",
+    "repository": "Orange-OpenSource/hurl",
+    "learningId": "learn-github-orange-opensource-hurl",
+    "contentHash": "f2f28dd5b818de423baa9d6853b60c156bbccbecfa309c920a83358af39d974f",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261226-V6O3",
+    "timestamp": "2026-12-26T00:08:14.211Z",
+    "repository": "prof18/feed-flow",
+    "learningId": "learn-github-prof18-feed-flow",
+    "contentHash": "cc9019c9b36d9402ad914bf85e1512b344b5eb5b46dcc9857ddcd55703bb6ed1",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

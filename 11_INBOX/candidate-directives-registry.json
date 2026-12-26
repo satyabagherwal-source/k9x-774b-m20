@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-25T23:53:22.142Z",
+  "last_updated": "2026-12-26T00:08:25.065Z",
   "directives": [
     {
       "id": "CD-001",
@@ -32102,13 +32102,13 @@
     },
     {
       "id": "CD-VDH2",
-      "directive_title": "gate camera link group, prune destructured SDK reads, and write Expo link",
-      "source_repo": "onejs/one",
-      "source_commit": "78627c14",
-      "staged_file": "11_INBOX/candidate-directives/CD-VDH2-gate-camera-link-group-prune-destructured-sdk-reads-and-write-expo-link.md",
-      "status": "STAGED_FOR_REVIEW",
-      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
-      "date_staged": "2026-11-19",
+      "directive_title": "Stop Google Reader downloads when the iOS quick refresh runs out of time",
+      "source_repo": "prof18-feed-flow-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-VDH2-stop-google-reader-downloads-when-the-ios-quick-refresh-runs-out-of-time.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-26",
       "domain_letter": "H"
     },
     {
@@ -43212,14 +43212,14 @@
       "staged_date": "2026-11-21"
     },
     {
-      "id": "CD-S34U",
+      "id": "CD-VBTS",
       "directive_title": "Update crates",
       "source_repo": "orange-opensource-hurl-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-S34U-update-crates.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-VBTS-update-crates.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-12-16",
+      "date_staged": "2026-12-26",
       "domain_letter": "G"
     },
     {
@@ -185870,14 +185870,14 @@
       "staged_date": "2026-12-24"
     },
     {
-      "id": "CD-QZ25",
+      "id": "CD-VF1L",
       "directive_title": "agent): avoid panicking design-system timer outside tokio time driver",
       "source_repo": "zseven-w-openpencil-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-QZ25-agent-avoid-panicking-design-system-timer-outside-tokio-time-driver.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-VF1L-agent-avoid-panicking-design-system-timer-outside-tokio-time-driver.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-12-25",
+      "date_staged": "2026-12-26",
       "domain_letter": "K"
     },
     {
@@ -191519,6 +191519,44 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-0440DF-nuc-258-error-traces.md",
       "staged_date": "2026-12-25"
+    },
+    {
+      "id": "CD-V6Z4",
+      "directive_title": "Stop Google Reader downloads when the iOS quick refresh runs out of time",
+      "source_repo": "prof18/feed-flow",
+      "source_commit": "ad7e56ab",
+      "staged_file": "11_INBOX/candidate-directives/CD-V6Z4-stop-google-reader-downloads-when-the-ios-quick-refresh-runs-out-of-time.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-26",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-E9DB53",
+      "directive_title": "Update crates",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "orange-opensource-hurl",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-E9DB53-update-crates.md",
+      "staged_date": "2026-12-26"
+    },
+    {
+      "id": "CD-REV-7D5BDA",
+      "directive_title": "Stop Google Reader downloads when the iOS quick refresh runs out of time",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "prof18-feed-flow",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-7D5BDA-stop-google-reader-downloads-when-the-io.md",
+      "staged_date": "2026-12-26"
+    },
+    {
+      "id": "CD-REV-F54147",
+      "directive_title": "agent): avoid panicking design-system timer outside tokio time driver",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zseven-w-openpencil",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-F54147-agent-avoid-panicking-design-system-time.md",
+      "staged_date": "2026-12-26"
     }
   ]
 }

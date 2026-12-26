@@ -21907,3 +21907,5 @@
 | `CYCLE-20261225-BMBB` | `2026-12-25T23:53:01.367Z` | `michaelbull/kotlin-result` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15977` | Yes (`9ed43a01...`) |
 | `CYCLE-20261225-BRQ4` | `2026-12-25T23:53:08.380Z` | `apple/foundationdb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15978` | Yes (`af9679ca...`) |
 | `CYCLE-20261225-BU0W` | `2026-12-25T23:53:11.360Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15979` | Yes (`31589924...`) |
+| `CYCLE-20261226-V295` | `2026-12-26T00:08:08.489Z` | `Orange-OpenSource/hurl` | Commit diff / Patch analysis | `VERIFIED` | `Rule 7098` | Yes (`f2f28dd5...`) |
+| `CYCLE-20261226-V6O3` | `2026-12-26T00:08:14.211Z` | `prof18/feed-flow` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15980` | Yes (`cc9019c9...`) |

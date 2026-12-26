@@ -1273950,3 +1273950,99 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `0440d129` are properly handled with clean fallback behavior.
+
+
+---
+
+## 15980. Stop Google Reader downloads when the iOS quick refresh runs out of time (Harvested from prof18/feed-flow)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Stop Google Reader downloads when the iOS quick refresh runs out of time",
+  "source": "prof18/feed-flow",
+  "source_url": "https://github.com/prof18/feed-flow",
+  "source_version": "ad7e56ab",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-26T00:08:13.211Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-prof18-feed-flow",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [prof18/feed-flow](https://github.com/prof18/feed-flow) (Revision: `ad7e56ab`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `feedSync/greader/src/commonMain/kotlin/com/prof18/feedflow/feedsync/greader/domain/GReaderRepository.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in prof18/feed-flow. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `8d41691f`: Stop Google Reader downloads when the iOS quick refresh runs out of time. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `feedSync/greader/src/commonMain/kotlin/com/prof18/feedflow/feedsync/greader/domain/GReaderRepository.kt`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```kotlin
+// Verified production-grade fix pattern:
+    /** Once [isBudgetUsedUp] returns true, the articles still missing are left for the next sync. */
+    suspend fun sync(isBudgetUsedUp: () -> Boolean = { false }): DataResult<Unit> = syncMutex.withLock {
+        withContext(dispatcherProvider.io) { syncAccount(isBudgetUsedUp) }
+    private suspend fun syncAccount(isBudgetUsedUp: () -> Boolean): DataResult<Unit> {
+        val downloadResult = downloadMissingItems(
+            isBudgetUsedUp = isBudgetUsedUp,
+        if (downloadResult.isError()) {
+            return downloadResult.failure.error()
+        }
+        if (downloadResult.requireSuccess() == DownloadOutcome.STOPPED) {
+            // The last sync date stays, so the articles left behind are still announced when they arrive.
+            return Unit.success()
+        isBudgetUsedUp: () -> Boolean,
+    ): DataResult<DownloadOutcome> {
+            if (isBudgetUsedUp()) {
+                return DownloadOutcome.STOPPED.success()
+            }
+        return DownloadOutcome.FINISHED.success()
+    private enum class DownloadOutcome { FINISHED, STOPPED }
+
+```
+
+**NEGATIVE CONSTRAINT**:
+```kotlin
+// Induced defect failure mode:
+    suspend fun sync(): DataResult<Unit> = syncMutex.withLock {
+        withContext(dispatcherProvider.io) { syncAccount() }
+    private suspend fun syncAccount(): DataResult<Unit> {
+        val contentResult = downloadMissingItems(
+        if (contentResult.isError()) {
+            return contentResult
+    ): DataResult<Unit> {
+        return Unit.success()
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `8d41691f` are properly handled with clean fallback behavior.

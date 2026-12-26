@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-25T23:53:22.504Z",
+  "last_updated": "2026-12-26T00:08:25.416Z",
   "total_records": 4811,
   "domains": {
     "A": {
@@ -25991,8 +25991,8 @@
       "title": "Technical Construction Intelligence: prof18/feed-flow Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-prof18-feed-flow-technical-construction-intelligence-prof18-feed-flow-core-invar.md",
       "repository": "prof18/feed-flow",
-      "content_hash": "7246769694fc23e83c46d8d8022359ffb08b0ef24b2a3f277ad046212a96e603",
-      "created_at": "2026-12-22T01:09:22.759Z"
+      "content_hash": "af983b45e9a03412ab5fe6a4d62f38e5605a2d1d295ae7f56290cb1a3ca92560",
+      "created_at": "2026-12-26T00:08:14.961Z"
     },
     "DOM-H-78B796D1": {
       "record_id": "DOM-H-78B796D1",
@@ -26034,8 +26034,8 @@
       "title": "Technical Construction Intelligence: prof18-feed-flow-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-prof18-feed-flow-learnings-technical-construction-intelligence-prof18-feed-flow-.md",
       "repository": "prof18-feed-flow-learnings",
-      "content_hash": "e4a6b1741d8c9c29c1ed4527fc254d3208b18a7237569ef648f30f70b26a66e6",
-      "created_at": "2026-12-22T01:09:41.374Z"
+      "content_hash": "43b52cc1ee43f26046ca31fff834f3fc9d96e4472ad214e9dbf6b9e36502b358",
+      "created_at": "2026-12-26T00:08:23.388Z"
     },
     "domain_intelligence-search-distribution-intelligence-crawlcove-robots-txt-tester-core-invariants": {
       "record_id": "domain_intelligence-search-distribution-intelligence-crawlcove-robots-txt-tester-core-invariants",
@@ -32770,8 +32770,8 @@
       "title": "Architecture Intelligence: Orange-OpenSource/hurl Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-orange-opensource-hurl-architecture-intelligence-orange-opensource-hurl-core-inv.md",
       "repository": "Orange-OpenSource/hurl",
-      "content_hash": "25b149824af30f5054449d48464a1a9303ee79454a94038d9cf9fffed7aa27a1",
-      "created_at": "2026-12-21T16:24:42.879Z"
+      "content_hash": "b6d818f18827a8abc69267f68de00f46818180c0b02ad52c25b3fe6b1616f685",
+      "created_at": "2026-12-26T00:08:09.306Z"
     },
     "domain_intelligence-quality-verification-intelligence-etcd-io-etcd-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-etcd-io-etcd-core-invariants",
@@ -32788,8 +32788,8 @@
       "title": "Architecture Intelligence: orange-opensource-hurl-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-orange-opensource-hurl-learnings-architecture-intelligence-orange-opensource-hur.md",
       "repository": "orange-opensource-hurl-learnings",
-      "content_hash": "1495fb1522f0ffadfab0cc92679115e95e895e11b1084942fa4b15143d5085b9",
-      "created_at": "2026-12-21T16:25:02.350Z"
+      "content_hash": "44794f06b42e86b28f68f8bb676125833387d2615e114fd06ef3858436470e32",
+      "created_at": "2026-12-26T00:08:21.245Z"
     },
     "domain_intelligence-quality-verification-intelligence-etcd-io-etcd-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-etcd-io-etcd-learnings-core-invariants",
@@ -85907,8 +85907,8 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-zseven-w-openpencil-learnings-quality-verification-intelligence-zseven-w-openpen.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "a25b730a5e624343d72bf44d95f0f9182441698f9821b7d404112fe066b71673",
-      "created_at": "2026-12-25T23:08:58.937Z"
+      "content_hash": "72d141c6fa8e3045e6b3c9daef1a84ea195e2bff9c513c39b4d13c33081eb676",
+      "created_at": "2026-12-26T00:08:25.416Z"
     },
     "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar": {
       "record_id": "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar",

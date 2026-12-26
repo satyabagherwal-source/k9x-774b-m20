@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-25T23:53:11.373Z",
-  "total_cycles_completed": 20553,
-  "total_learnings_persisted": 20553,
-  "total_rules_promoted": 17284,
+  "last_updated": "2026-12-26T00:08:14.225Z",
+  "total_cycles_completed": 20555,
+  "total_learnings_persisted": 20555,
+  "total_rules_promoted": 17286,
   "history": [
-    {
-      "timestamp": "2026-12-24T22:49:39.108Z",
-      "repository": "kividbio/kividb",
-      "learningId": "learn-github-kividbio-kividb",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-24T22:49:40.059Z",
-      "repository": "NucleoidAI/Nucleoid",
-      "learningId": "learn-github-nucleoidai-nucleoid",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-24T23:03:24.242Z",
       "repository": "autotrust/GEV-26B-Decide-NVFP4",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-25T23:53:11.373Z",
       "repository": "NucleoidAI/Nucleoid",
       "learningId": "learn-github-nucleoidai-nucleoid",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-26T00:08:08.502Z",
+      "repository": "Orange-OpenSource/hurl",
+      "learningId": "learn-github-orange-opensource-hurl",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-26T00:08:14.225Z",
+      "repository": "prof18/feed-flow",
+      "learningId": "learn-github-prof18-feed-flow",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-25T23:53:23.105Z",
+  "last_updated": "2026-12-26T00:08:25.727Z",
   "total_verified_learnings": 9416,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 41092,
+  "total_items": 41094,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -109509,13 +109509,13 @@
       "rule_number": 7098,
       "title": "Update crates",
       "source_url": "https://github.com/Orange-OpenSource/hurl",
-      "source_version": "e761e718",
+      "source_version": "9adf0f92",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-16T16:08:34.133Z"
+      "verified_at": "2026-12-26T00:08:08.088Z"
     },
     "rule-7099": {
       "learning_id": "rule-7099",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "224667ebfb8f20940e4b2d62027c258d26fbd135c0719e8d63dd977fb3c1387a",
+      "content_hash": "acc27c5995af73604dc2e8ea2d5430a5eb13fd74401b3e871f37111e0632f989",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T23:08:59.321Z"
+      "persisted_at": "2026-12-26T00:08:25.727Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -262845,8 +262845,8 @@
       "slug": "orange-opensource-hurl",
       "platform": "github",
       "source_url": "https://github.com/Orange-OpenSource/hurl",
-      "source_version": "14db97e2",
-      "content_hash": "2eec1f78e4b074f86a12c3db4ce3871656398ef549bd6cc6e00565d918c2791d",
+      "source_version": "9adf0f92",
+      "content_hash": "f2f28dd5b818de423baa9d6853b60c156bbccbecfa309c920a83358af39d974f",
       "dossier_path": "07_PROJECT_LEARNING/orange-opensource-hurl-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/orange-opensource-hurl-learnings.md",
       "promoted_rules": [
@@ -262966,7 +262966,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-21T16:24:41.773Z",
+      "verified_at": "2026-12-26T00:08:08.088Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -263020,10 +263020,10 @@
       "relative_path": "08_VERIFICATION/orange-opensource-hurl-verification-protocol-empirical-defect-shield-for-orange-.md",
       "title": "Verification Protocol: Empirical Defect Shield for Orange-OpenSource/hurl",
       "repository": "Orange-OpenSource/hurl",
-      "source_version": "14db97e2",
-      "content_hash": "1c20a462a4a1d9bf3e5528cd9eb9c2ecd466076bfddde1af9eb78d8b6d01c866",
+      "source_version": "9adf0f92",
+      "content_hash": "fab605bd1c4ed00087fc1f2462c2e40c21825616bbd7b20e51773f1c0d4445ab",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T16:24:43.228Z"
+      "persisted_at": "2026-12-26T00:08:09.635Z"
     },
     "domain_intelligence-technical-construction-intelligence-orange-opensource-hurl-learnings-core-invari": {
       "item_id": "domain_intelligence-technical-construction-intelligence-orange-opensource-hurl-learnings-core-invari",
@@ -263045,9 +263045,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for orange-opensource-hurl-learnings",
       "repository": "orange-opensource-hurl-learnings",
       "source_version": "HEAD",
-      "content_hash": "0942cd34b460fa75738be5de11a12e3b595ff2feca7cbcb81d3477aac1576cf3",
+      "content_hash": "48acbb6dbe032283f43b526909ec2cece74aed0be7c095cf931f2ad0309b8026",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T16:25:02.648Z"
+      "persisted_at": "2026-12-26T00:08:21.557Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-liquidai-lfm3-omni-2b-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-liquidai-lfm3-omni-2b-learnings-core-invarian",
@@ -275561,8 +275561,8 @@
       "slug": "prof18-feed-flow",
       "platform": "github",
       "source_url": "https://github.com/prof18/feed-flow",
-      "source_version": "a609219a",
-      "content_hash": "761d5d70d0cf4ccf4a4930814c7f8626d19e92eee296837b82ac596df32dd627",
+      "source_version": "ad7e56ab",
+      "content_hash": "cc9019c9b36d9402ad914bf85e1512b344b5eb5b46dcc9857ddcd55703bb6ed1",
       "dossier_path": "07_PROJECT_LEARNING/prof18-feed-flow-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/prof18-feed-flow-learnings.md",
       "promoted_rules": [
@@ -275615,6 +275615,11 @@
           "number": 14801,
           "title": "Fail in debug builds when the main thread takes the cloud sync lock",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15980,
+          "title": "Stop Google Reader downloads when the iOS quick refresh runs out of time",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -275622,7 +275627,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-18T14:13:38.771Z",
+      "verified_at": "2026-12-26T00:08:13.749Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -275664,10 +275669,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-prof18-feed-flow-technical-construction-intelligence-prof18-feed-flow-core-invar.md",
       "title": "Technical Construction Intelligence: prof18/feed-flow Core Invariants",
       "repository": "prof18/feed-flow",
-      "source_version": "53ba2f9a",
-      "content_hash": "7246769694fc23e83c46d8d8022359ffb08b0ef24b2a3f277ad046212a96e603",
+      "source_version": "ad7e56ab",
+      "content_hash": "af983b45e9a03412ab5fe6a4d62f38e5605a2d1d295ae7f56290cb1a3ca92560",
       "domain_letter": "H",
-      "persisted_at": "2026-12-22T01:09:22.759Z"
+      "persisted_at": "2026-12-26T00:08:14.961Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-prof18-feed-flow": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-prof18-feed-flow",
@@ -275676,10 +275681,10 @@
       "relative_path": "08_VERIFICATION/prof18-feed-flow-verification-protocol-empirical-defect-shield-for-prof18-feed-f.md",
       "title": "Verification Protocol: Empirical Defect Shield for prof18/feed-flow",
       "repository": "prof18/feed-flow",
-      "source_version": "53ba2f9a",
-      "content_hash": "9bea6c0ac3a92262ec10f098cccde596e7e49b16d1772bf4f68f84c1f66b6182",
+      "source_version": "ad7e56ab",
+      "content_hash": "86705022482e4190b6ba8a5a0c8dd63780e92776ff94d822d03ff179808f9299",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T01:09:23.287Z"
+      "persisted_at": "2026-12-26T00:08:15.280Z"
     },
     "rule-8696": {
       "learning_id": "rule-8696",
@@ -275767,9 +275772,9 @@
       "title": "Technical Construction Intelligence: prof18-feed-flow-learnings Core Invariants",
       "repository": "prof18-feed-flow-learnings",
       "source_version": "HEAD",
-      "content_hash": "e4a6b1741d8c9c29c1ed4527fc254d3208b18a7237569ef648f30f70b26a66e6",
+      "content_hash": "43b52cc1ee43f26046ca31fff834f3fc9d96e4472ad214e9dbf6b9e36502b358",
       "domain_letter": "H",
-      "persisted_at": "2026-12-22T01:09:41.374Z"
+      "persisted_at": "2026-12-26T00:08:23.388Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-prof18-feed-flow-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-prof18-feed-flow-learnings",
@@ -275779,9 +275784,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for prof18-feed-flow-learnings",
       "repository": "prof18-feed-flow-learnings",
       "source_version": "HEAD",
-      "content_hash": "02832726434ddc38f147e11917d2646db56605dd2305d052c49c86a446ff28ee",
+      "content_hash": "1efb2e098bdb15e0c12e37e7c6093a0b6440d90ad2365961b74ca8d4043dbf4f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T01:09:41.804Z"
+      "persisted_at": "2026-12-26T00:08:23.703Z"
     },
     "learn-github-crawlcove-robots-txt-tester": {
       "learning_id": "learn-github-crawlcove-robots-txt-tester",
@@ -311824,10 +311829,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-orange-opensource-hurl-architecture-intelligence-orange-opensource-hurl-core-inv.md",
       "title": "Architecture Intelligence: Orange-OpenSource/hurl Core Invariants",
       "repository": "Orange-OpenSource/hurl",
-      "source_version": "14db97e2",
-      "content_hash": "25b149824af30f5054449d48464a1a9303ee79454a94038d9cf9fffed7aa27a1",
+      "source_version": "9adf0f92",
+      "content_hash": "b6d818f18827a8abc69267f68de00f46818180c0b02ad52c25b3fe6b1616f685",
       "domain_letter": "G",
-      "persisted_at": "2026-12-21T16:24:42.879Z"
+      "persisted_at": "2026-12-26T00:08:09.306Z"
     },
     "rule-9147": {
       "learning_id": "rule-9147",
@@ -311875,9 +311880,9 @@
       "title": "Architecture Intelligence: orange-opensource-hurl-learnings Core Invariants",
       "repository": "orange-opensource-hurl-learnings",
       "source_version": "HEAD",
-      "content_hash": "1495fb1522f0ffadfab0cc92679115e95e895e11b1084942fa4b15143d5085b9",
+      "content_hash": "44794f06b42e86b28f68f8bb676125833387d2615e114fd06ef3858436470e32",
       "domain_letter": "G",
-      "persisted_at": "2026-12-21T16:25:02.350Z"
+      "persisted_at": "2026-12-26T00:08:21.245Z"
     },
     "domain_intelligence-quality-verification-intelligence-etcd-io-etcd-learnings-core-invariants": {
       "item_id": "domain_intelligence-quality-verification-intelligence-etcd-io-etcd-learnings-core-invariants",
@@ -342942,13 +342947,13 @@
       "item_id": "candidate_directive-update-crates",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-S34U-update-crates.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-VBTS-update-crates.md",
       "title": "Update crates",
       "repository": "orange-opensource-hurl-learnings",
       "source_version": "HEAD",
-      "content_hash": "50e70cfc0845fc209e42c5a605bc9c38164a30a70d6f866f51b0fbd5f368f79d",
+      "content_hash": "177ee492efcfbf6b34355753c1f2ccb01928ea42a5478ac80784b7c53ff918e2",
       "domain_letter": "G",
-      "persisted_at": "2026-12-16T16:08:53.984Z"
+      "persisted_at": "2026-12-26T00:08:20.897Z"
     },
     "rule-9820": {
       "learning_id": "rule-9820",
@@ -569727,13 +569732,13 @@
       "item_id": "candidate_directive-agent-avoid-panicking-design-system-timer-outside-tokio-time-driver",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-QZ25-agent-avoid-panicking-design-system-timer-outside-tokio-time-driver.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-VF1L-agent-avoid-panicking-design-system-timer-outside-tokio-time-driver.md",
       "title": "agent): avoid panicking design-system timer outside tokio time driver",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "5a9044e348e5a7c8013bddcb00b96e2bff4c5fa58589c909623f3db9d85ea590",
+      "content_hash": "67e651fb2081099bd07905ee8dff7528a6d9cfc786183fbd81307f89ca7aa953",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T23:08:58.494Z"
+      "persisted_at": "2026-12-26T00:08:25.065Z"
     },
     "domain_intelligence-quality-verification-intelligence-zseven-w-openpencil-learnings-core-invariants": {
       "item_id": "domain_intelligence-quality-verification-intelligence-zseven-w-openpencil-learnings-core-invariants",
@@ -569743,9 +569748,9 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "a25b730a5e624343d72bf44d95f0f9182441698f9821b7d404112fe066b71673",
+      "content_hash": "72d141c6fa8e3045e6b3c9daef1a84ea195e2bff9c513c39b4d13c33081eb676",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T23:08:58.937Z"
+      "persisted_at": "2026-12-26T00:08:25.416Z"
     },
     "candidate_directive-dev-__rt-throttle": {
       "item_id": "candidate_directive-dev-__rt-throttle",
@@ -578787,6 +578792,32 @@
       "content_hash": "a3e5645cbca4dffa3a97af61bc1f8b0757961f5a55f727793d35f15983bdc2a1",
       "domain_letter": "K",
       "persisted_at": "2026-12-25T23:53:17.970Z"
+    },
+    "rule-15980": {
+      "learning_id": "rule-15980",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15980,
+      "title": "Stop Google Reader downloads when the iOS quick refresh runs out of time",
+      "source_url": "https://github.com/prof18/feed-flow",
+      "source_version": "ad7e56ab",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-26T00:08:13.749Z"
+    },
+    "candidate_directive-stop-google-reader-downloads-when-the-ios-quick-refresh-runs-out-of-time": {
+      "item_id": "candidate_directive-stop-google-reader-downloads-when-the-ios-quick-refresh-runs-out-of-time",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-VDH2-stop-google-reader-downloads-when-the-ios-quick-refresh-runs-out-of-time.md",
+      "title": "Stop Google Reader downloads when the iOS quick refresh runs out of time",
+      "repository": "prof18-feed-flow-learnings",
+      "source_version": "HEAD",
+      "content_hash": "21caffd1f7c57040074fa9130041d8700879963d02df6d06789a64fdbd68e7f4",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-26T00:08:23.030Z"
     }
   },
   "ai-builder-brain": {

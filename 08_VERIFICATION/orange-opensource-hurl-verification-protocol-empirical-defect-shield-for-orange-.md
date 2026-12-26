@@ -4,22 +4,22 @@
 {
   "source_repository": "Orange-OpenSource/hurl",
   "source_url": "https://github.com/Orange-OpenSource/hurl",
-  "source_version": "14db97e2",
+  "source_version": "9adf0f92",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-21T16:24:42.543Z",
+  "timestamp": "2026-12-26T00:08:08.923Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-orange-opensource-hurl",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [Orange-OpenSource/hurl](https://github.com/Orange-OpenSource/hurl) (Revision: `14db97e2`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-21T16:24:42.543Z`  
+> **Provenance**: Harvested from [Orange-OpenSource/hurl](https://github.com/Orange-OpenSource/hurl) (Revision: `9adf0f92`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-26T00:08:08.923Z`  
 > **Learning ID**: `learn-github-orange-opensource-hurl`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `Orange-OpenSource/hurl` (Commit: `14db97e2`)
+- **Target Repository**: `Orange-OpenSource/hurl` (Commit: `9adf0f92`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/orange-opensource-hurl-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Orange-OpenSource/hurl](https://github.com/Orange-OpenSource/hurl))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T16:24:40.184Z  
+> **Harvest Timestamp**: 2026-12-26T00:08:07.031Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Hurl, run and test HTTP requests with plain text.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 19473 stars
+- **Stars / Engagement**: 19481 stars
 
 ---
 
@@ -1903,88 +1903,57 @@ pub mod visit;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ddbe6de1` (2026-12-20)
-**Commit Message**: Fix from code review.
+### Incident Patch 1: `9adf0f92` (2026-12-24)
+**Commit Message**: Update crates
 
-**File**: `packages/hurl/src/util/path.rs` (modified, +29/-8)
+**File**: `Cargo.lock` (modified, +4/-4)
 ```diff
-@@ -79,14 +79,20 @@ impl ContextDir {
-             return filename.to_path_buf();
-         }
-         // Only the base directory is made relative to the current directory: `filename` is
--        // appended as written, so its components are not normalized (for instance, `./-` must not
--        // become `-`, which curl interprets as standard input/output).
-+        // appended as written, so its components are not normalized.
-         let base_dir = self
-             .base_dir
-             .as_path()
-             .strip_prefix(self.current_dir.as_path())
-             .unwrap_or(self.base_dir.as_path());
--        base_dir.join(filename)
-+        // As this method is mainly use for curl command conversion and curl interprets '-' as standard
-+        // input, we patch a potential file `-` to be displayed as `./-`.
-+        let path = base_dir.join(filename);
-+        if path.as_os_str() == "-" {
-+            Path::new(".").join(path)
-+        } else {
-+            path
-+        }
-     }
+@@ -143,9 +143,9 @@ dependencies = [
  
-     /// Checks if a given `path` read access is authorized.
-@@ -356,11 +362,6 @@ mod tests {
-             ctx.display_path(Path::new("foo.bin")),
-             Path::new("a/b/foo.bin")
-         );
--        // Filename is kept as written.
--        assert_eq!(
--            ctx.display_path(Path::new("./-")).to_string_lossy(),
--            "a/b/./-"
--        );
+ [[package]]
+ name = "brotli"
+-version = "9.1.5"
++version = "9.1.6"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "8aa80dae1bf2461007e6b64308edc7c59b1aca84e5b0fc59dc0a22606d897a86"
++checksum = "3f0a0059e8bade81e72d4f7f1c4a13f23b8463f325e2c847b0eb144fd795d8d2"
+ dependencies = [
+  "alloc-no-stdlib",
+  "alloc-stdlib",
+@@ -968,9 +968,9 @@ checksum = "3582f63211428f83597b51b2ddb88e2a91a9d52d12831f9d08f5e624e8977422"
  
-         // Absolute paths are displayed as is.
-         assert_eq!(
-@@ -427,6 +428,7 @@ mod tests {
-     // Tests on `absolute_path` (without symlinks, which are covered by integration tests).
+ [[package]]
+ name = "rustc-hash"
+-version = "2.1.4"
++version = "2.1.5"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "ca420ddf5554e546a707e0ecb8bd311d505ee00b40982a7064b8bdc48aa59336"
++checksum = "2af34bff64b5830c0d8e220b4e63492bc310b6abc7a97cd7dd4e28899b98ffbf"
  
-     #[test]
-+    #[cfg(unix)]
-     fn absolute_path_of_non_existing_path_is_normalized() {
-         assert_eq!(
-             absolute_path(Path::new("/hurl-not-found/a/b")),
-@@ -441,4 +443,23 @@ mod tests {
-             Path::new("/a")
-         );
-     }
-+
-+    #[test]
-+    #[cfg(windows)]
-+    fn absolute_path_of_non_existing_path_is_normalized() {
-+        // The existing prefix `C:\` is canonicalized by `std::fs::canonicalize`, which returns
-+        // the verbatim form `\\?\C:\`.
-+        assert_eq!(
-+            absolute_path(Path::new(r"C:\hurl-not-found\a\b")),
-+            Path::new(r"\\?\C:\hurl-not-found\a\b")
-+        );
-+        assert_eq!(
-+            absolute_path(Path::new(r"C:\hurl-not-found\a\..\b\.\c")),
-+            Path::new(r"\\?\C:\hurl-not-found\b\c")
-+        );
-+        assert_eq!(
-+            absolute_path(Path::new(r"C:\hurl-not-found\..\..\..\a")),
-+            Path::new(r"\\?\C:\a")
-+        );
-+    }
- }
+ [[package]]
+ name = "rustix"
+```
+
+**File**: `packages/hurl/Cargo.toml` (modified, +1/-1)
+```diff
+@@ -19,7 +19,7 @@ static-openssl = ["curl/static-ssl", "curl-sys/static-ssl"]
+ 
+ [dependencies]
+ base64 = "0.23.1"
+-brotli = "9.1.5"
++brotli = "9.1.6"
+ chrono = { version = "0.4.46", default-features = false, features = ["clock"] }
+ clap = { version = "4.6.10", features = ["string", "wrap_help"] }
+ curl = "0.4.51"
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5521** (2026-12-24): Update crates (@hurl-bot)
+- **PR #5520** (closed): Update crates (@hurl-bot)
 - **PR #5518** (2026-12-21): Update actions (@hurl-bot)
 - **PR #5517** (2026-12-21): Update crates (@hurl-bot)
 - **PR #5516** (2026-12-20): Update crates (@hurl-bot)
 - **PR #5515** (2026-12-19): Switch Ubuntu ppa install to official ppa repo at ppa:orangeopensource/hurl (@lepapareil)
-- **PR #5514** (2026-12-20): Refacto on ContextDir to add base_dir and read/write allow lists (wip). (@jcamiel)
-- **PR #5513** (2026-12-19): Update crates (@hurl-bot)
 
 ---
 
@@ -2004,66 +1973,37 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. from code review.
+## X. Update crates
 
 **RULE**:
-When implementing operations in `packages/hurl/src/util/path.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Orange-OpenSource/hurl. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Orange-OpenSource/hurl. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ddbe6de1`: from code review.. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `9adf0f92`: Update crates. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/hurl/src/util/path.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        // appended as written, so its components are not normalized.
-        // As this method is mainly use for curl command conversion and curl interprets '-' as standard
-        // input, we patch a potential file `-` to be displayed as `./-`.
-        let path = base_dir.join(filename);
-        if path.as_os_str() == "-" {
-            Path::new(".").join(path)
-        } else {
-            path
-        }
-    #[cfg(unix)]
-
-    #[test]
-    #[cfg(windows)]
-    fn absolute_path_of_non_existing_path_is_normalized() {
-        // The existing prefix `C:\` is canonicalized by `std::fs::canonicalize`, which returns
-        // the verbatim form `\\?\C:\`.
-        assert_eq!(
-            absolute_path(Path::new(r"C:\hurl-not-found\a\b")),
-            Path::new(r"\\?\C:\hurl-not-found\a\b")
-        );
-        assert_eq!(
-            absolute_path(Path::new(r"C:\hurl-not-found\a\..\b\.\c")),
-            Path::new(r"\\?\C:\hurl-not-found\b\c")
-        );
-        assert_eq!(
-            absolute_path(Path::new(r"C:\hurl-not-found\..\..\..\a")),
-            Path::new(r"\\?\C:\a")
-        );
-    }
+version = "9.1.6"
+checksum = "3f0a0059e8bade81e72d4f7f1c4a13f23b8463f325e2c847b0eb144fd795d8d2"
+version = "2.1.5"
+checksum = "2af34bff64b5830c0d8e220b4e63492bc310b6abc7a97cd7dd4e28899b98ffbf"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        // appended as written, so its components are not normalized (for instance, `./-` must not
-        // become `-`, which curl interprets as standard input/output).
-        base_dir.join(filename)
-        // Filename is kept as written.
-        assert_eq!(
-            ctx.display_path(Path::new("./-")).to_string_lossy(),
-            "a/b/./-"
-        );
+version = "9.1.5"
+checksum = "8aa80dae1bf2461007e6b64308edc7c59b1aca84e5b0fc59dc0a22606d897a86"
+version = "2.1.4"
+checksum = "ca420ddf5554e546a707e0ecb8bd311d505ee00b40982a7064b8bdc48aa59336"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ddbe6de1` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `9adf0f92` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

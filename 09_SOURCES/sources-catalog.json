@@ -3733,10 +3733,10 @@
     "repository": "Orange-OpenSource/hurl",
     "platform": "github",
     "sourceUrl": "https://github.com/Orange-OpenSource/hurl",
-    "sourceVersion": "14db97e2",
+    "sourceVersion": "9adf0f92",
     "license": "Apache-2.0",
-    "contentHash": "2eec1f78e4b074f86a12c3db4ce3871656398ef549bd6cc6e00565d918c2791d",
-    "lastHarvestedAt": "2026-12-21T16:24:42.159Z",
+    "contentHash": "f2f28dd5b818de423baa9d6853b60c156bbccbecfa309c920a83358af39d974f",
+    "lastHarvestedAt": "2026-12-26T00:08:08.496Z",
     "learningId": "learn-github-orange-opensource-hurl"
   },
   "gregberge-svgr": {
@@ -8663,10 +8663,10 @@
     "repository": "prof18/feed-flow",
     "platform": "github",
     "sourceUrl": "https://github.com/prof18/feed-flow",
-    "sourceVersion": "53ba2f9a",
+    "sourceVersion": "ad7e56ab",
     "license": "Apache-2.0",
-    "contentHash": "9c4f27dde51b019bf72dabe12ea962d631b7d477159e42138ee2d0612ff378ac",
-    "lastHarvestedAt": "2026-12-22T01:09:21.803Z",
+    "contentHash": "cc9019c9b36d9402ad914bf85e1512b344b5eb5b46dcc9857ddcd55703bb6ed1",
+    "lastHarvestedAt": "2026-12-26T00:08:14.218Z",
     "learningId": "learn-github-prof18-feed-flow"
   },
   "michaelbull-kotlin-result": {
