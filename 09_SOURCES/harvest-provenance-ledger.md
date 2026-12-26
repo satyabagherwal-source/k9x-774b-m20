@@ -21958,3 +21958,6 @@ Every entry in this ledger must capture:
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `d954a592` | Multi-dimensional audit evidence | 2026-12-26T01:40:38.493Z |
 | `learn-github-ydb-platform-ydb` | `https://github.com/ydb-platform/ydb` | `39c1025b` | Multi-dimensional audit evidence | 2026-12-26T01:56:38.553Z |
 | `learn-github-chrisbanes-skills` | `https://github.com/chrisbanes/skills` | `1336ee66` | Multi-dimensional audit evidence | 2026-12-26T02:12:17.608Z |
+| `learn-github-bee-san-ciphey` | `https://github.com/bee-san/Ciphey` | `8df2681f` | Multi-dimensional audit evidence | 2026-12-26T02:29:16.217Z |
+| `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `b921759f` | Multi-dimensional audit evidence | 2026-12-26T02:29:22.690Z |
+| `learn-dom-d-4b9a7362` | `project://bee-san-ciphey` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/bee-san-ciphey-learnings.md` | 2026-12-26T02:30:11.747Z |

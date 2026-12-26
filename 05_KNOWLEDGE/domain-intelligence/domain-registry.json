@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-26T02:12:29.273Z",
-  "total_records": 4814,
+  "last_updated": "2026-12-26T02:30:24.148Z",
+  "total_records": 4815,
   "domains": {
     "A": {
       "total": 61,
@@ -150,7 +150,7 @@
       ]
     },
     "D": {
-      "total": 1545,
+      "total": 1546,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1696,7 +1696,8 @@
         "domain_intelligence-research-knowledge-intelligence-hf-inclusionai-ling-3-3-flash-learnings-core-inv",
         "DOM-D-AA1D7943",
         "domain_intelligence-research-knowledge-intelligence-michaelbull-kotlin-result-core-invariants",
-        "domain_intelligence-research-knowledge-intelligence-michaelbull-kotlin-result-learnings-core-invaria"
+        "domain_intelligence-research-knowledge-intelligence-michaelbull-kotlin-result-learnings-core-invaria",
+        "DOM-D-4B9A7362"
       ]
     },
     "E": {
@@ -14871,8 +14872,8 @@
       "title": "Architecture Intelligence: dathere/qsv Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-architecture-intelligence-dathere-qsv-core-invariants.md",
       "repository": "dathere/qsv",
-      "content_hash": "a8f8e9baadba3ab915f5cbe127361c54c8e348fb2c1d535018635dd95b2001ad",
-      "created_at": "2026-12-25T19:47:57.475Z"
+      "content_hash": "33b439ea3725997664081cf871b3f5a7b06e95b13272217a861643f2de8914e2",
+      "created_at": "2026-12-26T02:29:23.757Z"
     },
     "DOM-D-F5645095": {
       "record_id": "DOM-D-F5645095",
@@ -14940,8 +14941,8 @@
       "title": "Architecture Intelligence: dathere-qsv-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-learnings-architecture-intelligence-dathere-qsv-learnings-core-invar.md",
       "repository": "dathere-qsv-learnings",
-      "content_hash": "7fd4af07def662598454fe603242ef4238fe0ea600f8e3f47ee039971746feff",
-      "created_at": "2026-12-25T19:48:15.549Z"
+      "content_hash": "7b3d4cb7a00d6d9c09d2f000d72a28ab0f5a673ef4a209aeaf7077da73a56300",
+      "created_at": "2026-12-26T02:30:20.685Z"
     },
     "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8-flash-next-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8-flash-next-core-invariants",
@@ -25985,8 +25986,8 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-zvec-ai-zvec-grep-learnings-research-knowledge-intelligence-zvec-ai-zvec-grep-le.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "7c922a030edf353e87318faf30fc06100569c0ef3e679d0250c6f4a98fe37a8c",
-      "created_at": "2026-12-26T01:28:58.100Z"
+      "content_hash": "0459c8ecf96f35a215835540ece570db72404f04863cfc19b33b3cc55dd05cfb",
+      "created_at": "2026-12-26T02:30:24.148Z"
     },
     "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants",
@@ -82715,8 +82716,8 @@
       "title": "Architecture Intelligence: bee-san/Ciphey Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-bee-san-ciphey-architecture-intelligence-bee-san-ciphey-core-invariants.md",
       "repository": "bee-san/Ciphey",
-      "content_hash": "d31040ac92a7af2335d26e17eb119b33a2af8336a030cd9899056394c0dfd1ee",
-      "created_at": "2026-12-25T19:47:52.594Z"
+      "content_hash": "ca917fe296f4797b5012eda19561411ad489cf997feaaec17ea92a6a283156ee",
+      "created_at": "2026-12-26T02:29:16.787Z"
     },
     "domain_intelligence-architecture-intelligence-bee-san-ciphey-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-bee-san-ciphey-learnings-core-invariants",
@@ -82724,8 +82725,8 @@
       "title": "Architecture Intelligence: bee-san-ciphey-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-bee-san-ciphey-learnings-architecture-intelligence-bee-san-ciphey-learnings-core.md",
       "repository": "bee-san-ciphey-learnings",
-      "content_hash": "e06d3590c680fe3388a40500445ed461923fafe3ce7bb8ab761007c42a6cf0e7",
-      "created_at": "2026-12-25T19:48:07.864Z"
+      "content_hash": "bf4060d14da12472aed8bda4ab1099e252b39174b22a2768bd69b8a395224cca",
+      "created_at": "2026-12-26T02:30:13.164Z"
     },
     "DOM-L-969D98A4": {
       "record_id": "DOM-L-969D98A4",
@@ -87612,6 +87613,48 @@
       "repository": "authelia-authelia-learnings",
       "content_hash": "87a13166dc859953cbd9bd0661bafd165f8bb5ac6e6a89e04b5ce0b64bdeba83",
       "created_at": "2026-12-26T01:40:48.567Z"
+    },
+    "DOM-D-4B9A7362": {
+      "record_id": "DOM-D-4B9A7362",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): bee-san/Ciphey",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/bee-san-ciphey-learnings.md`  \n> **Source**: github ([https://github.com/bee-san/Ciphey](https://github.com/bee-san/Ciphey))  \n> **Source Version**: `8df2681f`  \n> **License**: MIT  \n> **Synthesized By**: zero-clone-structural-synthesizer  \n> *",
+      "content_hash": "3994705cd088098e03a51a11caf765769a0f5bd5ed896084b947ac8dce54995b",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/bee-san-ciphey-learnings.md`  \n> **Source**: github ([https://github.com/bee-san/Cip -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/bee-san-ciphey-learnings.md`  \n> **Source**: github ([https://github.com/bee-san/Cip",
+      "provenance": {
+        "source_uri": "project://bee-san-ciphey/bee-san-ciphey-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-26T02:29:27.663Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (bee-san-ciphey)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of bee-san-ciphey"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-26T02:30:11.614Z"
     }
   }
 }

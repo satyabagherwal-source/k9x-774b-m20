@@ -2363,10 +2363,10 @@
     "repository": "dathere/qsv",
     "platform": "github",
     "sourceUrl": "https://github.com/dathere/qsv",
-    "sourceVersion": "8497fa1d",
+    "sourceVersion": "b921759f",
     "license": "NOASSERTION",
-    "contentHash": "a4deec058f8c94acac4f01be8288c815fd55fadc852bd69c290ea991d33048db",
-    "lastHarvestedAt": "2026-12-25T19:47:56.664Z",
+    "contentHash": "a6979822a34b9b147be2b1dfc7a7b55d6725ea695a2a5cbedaa8194e60c38864",
+    "lastHarvestedAt": "2026-12-26T02:29:22.690Z",
     "learningId": "learn-github-dathere-qsv"
   },
   "assistant-ui-assistant-ui": {
@@ -2633,10 +2633,10 @@
     "repository": "bee-san/Ciphey",
     "platform": "github",
     "sourceUrl": "https://github.com/bee-san/Ciphey",
-    "sourceVersion": "69c3c698",
+    "sourceVersion": "8df2681f",
     "license": "MIT",
-    "contentHash": "f104d175d9a4df73496b67b582d66d067eb268c6b59352b62b0bc55e4fdc2e9f",
-    "lastHarvestedAt": "2026-12-25T19:47:51.805Z",
+    "contentHash": "b2ea99d6b634b830f71caaf6130611a601985be1cb96004a2e9ba3bfa0267b56",
+    "lastHarvestedAt": "2026-12-26T02:29:16.217Z",
     "learningId": "learn-github-bee-san-ciphey"
   },
   "pingcap-autoflow": {

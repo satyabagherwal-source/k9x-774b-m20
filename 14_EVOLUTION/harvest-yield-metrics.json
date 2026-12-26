@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-26T02:12:17.617Z",
-  "total_cycles_completed": 20570,
-  "total_learnings_persisted": 20570,
-  "total_rules_promoted": 17300,
+  "last_updated": "2026-12-26T02:29:22.700Z",
+  "total_cycles_completed": 20572,
+  "total_learnings_persisted": 20572,
+  "total_rules_promoted": 17301,
   "history": [
-    {
-      "timestamp": "2026-12-25T00:07:37.249Z",
-      "repository": "Phocinae/Phocinae-Largha-150M-v1",
-      "learningId": "learn-huggingface-phocinae-phocinae-largha-150m-v1",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-25T00:07:44.682Z",
-      "repository": "microsoft/react-native-windows",
-      "learningId": "learn-github-microsoft-react-native-windows",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-25T00:07:52.401Z",
       "repository": "Mintplex-Labs/anything-llm",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-26T02:12:17.617Z",
       "repository": "chrisbanes/skills",
       "learningId": "learn-github-chrisbanes-skills",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-26T02:29:16.226Z",
+      "repository": "bee-san/Ciphey",
+      "learningId": "learn-github-bee-san-ciphey",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-26T02:29:22.700Z",
+      "repository": "dathere/qsv",
+      "learningId": "learn-github-dathere-qsv",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

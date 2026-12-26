@@ -4,24 +4,24 @@
 {
   "source_repository": "bee-san/Ciphey",
   "source_url": "https://github.com/bee-san/Ciphey",
-  "source_version": "69c3c698",
+  "source_version": "8df2681f",
   "license": "MIT",
-  "timestamp": "2026-12-25T19:47:52.196Z",
+  "timestamp": "2026-12-26T02:29:16.785Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-bee-san-ciphey",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [bee-san/Ciphey](https://github.com/bee-san/Ciphey) (Revision: `69c3c698`).  
-> **License**: MIT | **Timestamp**: `2026-12-25T19:47:52.196Z`  
+> **Provenance**: Harvested from [bee-san/Ciphey](https://github.com/bee-san/Ciphey) (Revision: `8df2681f`).  
+> **License**: MIT | **Timestamp**: `2026-12-26T02:29:16.785Z`  
 > **Learning ID**: `learn-github-bee-san-ciphey`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), J (Search & Distribution Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), F (Design Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 65%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), J (Search & Distribution Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 68%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from bee-san/Ciphey:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/bee-san-ciphey-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/bee-san/Ciphey](https://github.com/bee-san/Ciphey))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-25T19:47:49.798Z  
+> **Harvest Timestamp**: 2026-12-26T02:29:14.685Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: ⚡ Automatically decrypt encryptions without knowing the key or cipher, decode encodings, and crack hashes ⚡
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 21858 stars
+- **Stars / Engagement**: 21861 stars
 
 ---
 
@@ -1300,469 +1300,85 @@ criterion_main!(benches);
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `69c3c698` (2026-12-25)
-**Commit Message**: Release 0.14.0 (#1298)
+### Incident Patch 1: `8df2681f` (2026-12-25)
+**Commit Message**: [ImgBot] Optimize images (#1264)
 
-* Release 0.14.0, and 6.1.0 of the Python package
+* [ImgBot] Optimize images
 
-* Nihilist tests: more time for debug builds, which ran out of it on busy runners
+*Total -- 1,896.89kb -> 1,576.77kb (16.88%)
 
-* docs: the new Discord bot reads the whole text
+/web/screenshots/home-result-mobile.png -- 106.81kb -> 78.92kb (26.12%)
+/web/public/og.png -- 76.72kb -> 58.93kb (23.19%)
+/web/screenshots/home-first-visit-mobile.png -- 92.15kb -> 71.02kb (22.93%)
+/web/screenshots/identify-light-mobile.png -- 86.03kb -> 67.88kb (21.1%)
+/web/screenshots/home-theme-capptucin.png -- 101.38kb -> 83.32kb (17.82%)
+/web/screenshots/home-theme-darcula.png -- 101.48kb -> 83.82kb (17.41%)
+/web/screenshots/identify-dark-desktop.png -- 125.04kb -> 103.47kb (17.25%)
+/web/screenshots/home-result-dark.png -- 162.41kb -> 134.87kb (16.96%)
+/web/screenshots/home-theme-girly.png -- 101.52kb -> 84.52kb (16.74%)
+/web/screenshots/home-first-visit.png -- 108.50kb -> 90.66kb (16.44%)
+/web/screenshots/home-result.png -- 161.86kb -> 135.95kb (16.01%)
+/web/screenshots/language-dark-desktop.png -- 108.56kb -> 91.65kb (15.58%)
+/web/screenshots/identify-light-desktop.png -- 122.73kb -> 103.89kb (15.35%)
+/web/screenshots/home-hash.png -- 63.16kb -> 53.74kb (14.91%)
+/web/screenshots/home-settings.png -- 87.20kb -> 75.48kb (13.44%)
+/web/screenshots/language-light-desktop.png
 
-**File**: `Cargo.lock` (modified, +3/-3)
+**File**: `web/src/styles/barbie/charms.svg` (modified, +1/-1)
 ```diff
-@@ -303,7 +303,7 @@ dependencies = [
- 
- [[package]]
- name = "ciphey"
--version = "0.13.0"
-+version = "0.14.0"
- dependencies = [
-  "base64",
-  "base65536",
-@@ -369,7 +369,7 @@ dependencies = [
- 
- [[package]]
- name = "ciphey-python"
--version = "6.0.0"
-+version = "6.1.0"
- dependencies = [
-  "ciphey",
-  "pyo3",
-@@ -379,7 +379,7 @@ dependencies = [
- 
- [[package]]
- name = "ciphey-wasm"
--version = "0.13.0"
-+version = "0.14.0"
- dependencies = [
-  "ciphey",
-  "js-sys",
+@@ -1 +1 @@
+-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 196 764" width="196" height="764"><path d="M18 0V234M58 0V374M98 0V484M138 0V614M178 0V744" stroke="#ffa3d1" stroke-width="1.5"/><path d="M18 47.3C12.7 43.1 10 40.4 10 37.1C10 34.5 11.9 32.7 14.3 32.7C15.8 32.7 17.2 33.5 18 34.7C18.8 33.5 20.2 32.7 21.7 32.7C24.1 32.7 26 34.5 26 37.1C26 40.4 23.3 43.1 18 47.3Z" fill="#ffa3d1"/><circle cx="18" cy="88" r="4" fill="#ffa3d1"/><path d="M18 125C18.8 132 22 135.2 29 136C22 136.8 18.8 140 18 147C17.2 140 14 136.8 7 136C14 135.2 17.2 132 18 125Z" fill="#ffa3d1"/><circle cx="18" cy="184" r="4" fill="#ffa3d1"/><path d="M18 248.7C7.3 240.1 2 234.8 2 228.1C2 223.1 5.9 219.3 10.5 219.3C13.6 219.3 16.4 220.9 18 223.5C19.6 220.9 22.4 219.3 25.5 219.3C30.1 219.3 34 223.1 34 228.1C34 234.8 28.7 240.1 18 248.7Z" fill="#e0218a"/><circle cx="58" cy="64" r="4" fill="#ffa3d1"/><path d="M58 101C58.8 108 62 111.2 69 112C62 112.8 58.8 116 58 123C57.2 116 54 112.8 47 112C54 111.2 57.2 108 58 101Z" fill="#ffa3d1"/><circle cx="58" cy="160" r="4" fill="#ffa3d1"/><path d="M58 215.3C52.7 211.1 50 208.4 50 205.1C50 202.5 51.9 200.7 54.3 200.7C55.8 200.7 57.2 201.5 58 202.7C58.8 201.5 60.2 200.7 61.7 200.7C64.1 200.7 66 202.5 66 205.1C66 208.4 63.3 211.1 58 215.3Z" fill="#ffa3d1"/><circle cx="58" cy="256" r="4" fill="#ffa3d1"/><path d="M58 293C58.8 300 62 303.2 69 304C62 304.8 58.8 308 58 315C57.2 308 54 304.8 47 304C54 303.2 57.2 300 58 293Z" fill="#ffa3d1"/><path d="M58 350C59.5 362.7 65.3 368.5 78 370C65.3 371.5 59.5 377.3 58 390C56.5 377.3 50.7 371.5 38 370C50.7 368.5 56.5 362.7 58 350Z" fill="#ff69b4"/><path d="M98 17C98.8 24 102 27.2 109 28C102 28.8 98.8 32 98 39C97.2 32 94 28.8 87 28C94 27.2 97.2 24 98 17Z" fill="#ffa3d1"/><circle cx="98" cy="76" r="4" fill="#ffa3d1"/><path d="M98 131.3C92.7 127.1 90 124.4 90 121.1C90 118.5 91.9 116.7 94.3 116.7C95.8 116.7 97.2 117.5 98 118.7C98.8 117.5 100.2 116.7 101.7 116.7C104.1 116.7 106 118.5 106 121.1C106 124.4 103.3 127.1 98 131.3Z" fill="#ffa3d1"/><circle cx="98" cy="172" r="4" fill="#ffa3d1"/><path d="M98 209C98.8 216 102 219.2 109 220C102 220.8 98.8 224 98 231C97.2 224 94 220.8 87 220C94 219.2 97.2 216 98 209Z" fill="#ffa3d1"/><circle cx="98" cy="268" r="4" fill="#ffa3d1"/><path d="M98 323.3C92.7 319.1 90 316.4 90 313.1C90 310.5 91.9 308.7 94.3 308.7C95.8 308.7 97.2 309.5 98 310.7C98.8 309.5 100.2 308.7 101.7 308.7C104.1 308.7 106 310.5 106 313.1C106 316.4 103.3 319.1 98 323.3Z" fill="#ffa3d1"/><circle cx="98" cy="364" r="4" fill="#ffa3d1"/><path d="M98 401C98.8 408 102 411.2 109 412C102 412.8 98.8 416 98 423C97.2 416 94 412.8 87 412C94 411.2 97.2 408 98 401Z" fill="#ffa3d1"/><path d="M98 498.7C87.3 490.1 82 484.8 82 478.1C82 473.1 85.9 469.3 90.5 469.3C93.6 469.3 96.4 470.9 98 473.5C99.6 470.9 102.4 469.3 105.5 469.3C110.1 469.3 114 473.1 114 478.1C114 484.8 108.7 490.1 98 498.7Z" fill="#e0218a"/><circle cx="138" cy="52" r="4" fill="#ffa3d1"/><path d="M138 107.3C132.7 103.1 130 100.4 130 97.1C130 94.5 131.9 92.7 134.3 92.7C135.8 92.7 137.2 93.5 138 94.7C138.8 93.5 140.2 92.7 141.7 92.7C144.1 92.7 146 94.5 146 97.1C146 100.4 143.3 103.1 138 107.3Z" fill="#ffa3d1"/><circle cx="138" cy="148" r="4" fill="#ffa3d1"/><path d="M138 185C138.8 192 142 195.2 149 196C142 196.8 138.8 200 138 207C137.2 200 134 196.8 127 196C134 195.2 137.2 192 138 185Z" fill="#ffa3d1"/><circle cx="138" cy="244" r="4" fill="#ffa3d1"/><path d="M138 299.3C132.7 295.1 130 292.4 130 289.1C130 286.5 131.9 284.7 134.3 284.7C135.8 284.7 137.2 285.5 138 286.7C138.8 285.5 140.2 284.7 141.7 284.7C144.1 284.7 146 286.5 146 289.1C146 292.4 143.3 295.1 138 299.3Z" fill="#ffa3d1"/><circle cx="138" cy="340" r="4" fill="#ffa3d1"/><path d="M138 377C138.8 384 142 387.2 149 388C142 388.8 138.8 392 138 399C137.2 392 134 388.8 127 388C134 387.2 137.2 384 138 377Z" fill="#ffa3d1"/><circle cx="138" cy="436" r="4" fill="#ffa3d1"/><path d="M138 491.3C132.7 487.1 130 484.4 130 481.1C130 478.5 131.9 476.7 134.3 476.7C135.8 476.7 137.2 477.5 138 478.7C138.8 477.5 140.2 476.7 141.7 476.7C144.1 476.7 146 478.5 146 481.1C146 484.4 143.3 487.1 138 491.3Z" fill="#ffa3d1"/><circle cx="138" cy="532" r="4" fill="#ffa3d1"/><path d="M138 590C139.5 602.7 145.3 608.5 158 610C145.3 611.5 139.5 617.3 138 630C136.5 617.3 130.7 611.5 118 610C130.7 608.5 136.5 602.7 138 590Z" fill="#ff69b4"/><path d="M178 43.3C172.7 39.1 170 36.4 170 33.1C170 30.5 171.9 28.7 174.3 28.7C175.8 28.7 177.2 29.5 178 30.7C178.8 29.5 180.2 28.7 181.7 28.7C184.1 28.7 186 30.5 186 33.1C186 36.4 183.3 39.1 178 43.3Z" fill="#ffa3d1"/><circle cx="178" cy="84" r="4" fill="#ffa3d1"/><path d="M178 121C178.8 128 182 131.2 189 132C182 132.8 178.8 136 178 143C177.2 136 174 132.8 167 132C174 131.2 177.2 128 178 121Z" fill="#ffa3d1"/><circle cx="178" cy="180" r="4" fill="#ffa3d1"/><path d="M178 235.3C172.7 231.1 170 228.4 170 225.1C170 222.5 171.9 220.7 174.3 220.7C175.8 220.7 177.2 221.5 178 222.7C178.8 221.5 180.2 220.7 181.7 220.7C184.1 220.7 186 222.5 186 225.1C186 228.4 183.3 231.
 ```
 
-**File**: `Cargo.toml` (modified, +1/-1)
+**File**: `web/src/styles/barbie/heart.svg` (modified, +1/-1)
 ```diff
-@@ -1,7 +1,7 @@
- [package]
- name = "ciphey"
- repository = "https://github.com/bee-san/ciphey"
--version = "0.13.0"
-+version = "0.14.0"
- edition = "2021"
- description = "Automated decoding tool, Ciphey but in Rust"
- license = "MIT"
-```
-
-**File**: `claude/plugin/.claude-plugin/plugin.json` (modified, +2/-2)
-```diff
-@@ -1,7 +1,7 @@
- {
-   "name": "ciphey",
-   "displayName": "Ciphey",
--  "version": "0.13.0",
-+  "version": "0.14.0",
-   "description": "Decode text without knowing how it was encoded: Base64, hex, Morse code, Caesar, Vigenère and many more, also in layers. Runs on your computer.",
-   "author": {
-     "name": "bee-san",
-@@ -20,5 +20,5 @@
-     "cryptography",
-     "ctf"
-   ],
--  "mcpServers": "https://github.com/bee-san/Ciphey/releases/download/v0.13.0/ciphey.mcpb"
-+  "mcpServers": "https://github.com/bee-san/Ciphey/releases/download/v0.14.0/ciphey.mcpb"
- }
-```
-
-**File**: `docs/install.md` (modified, +1/-1)
-```diff
-@@ -24,7 +24,7 @@ cargo build --release    # the binary is target/release/ciphey
- ## Nothing to install
- 
- - [The website](https://bee-san.github.io/Ciphey/) runs Ciphey in your browser.
--- The Discord bot: join the [Discord server](http://discord.skerritt.blog), go to `#bots` and type `$ciphey <your text>` (`$help` lists the commands). The bot reads up to the first space, so it suits text without any.
-+- The Discord bot: join the [Discord server](http://discord.skerritt.blog), go to `#bots` and type `$ciphey <your text>`. You can also reply to a message with `$ciphey`. `/help` lists what else the bot can do.
- 
- ## For your AI
- 
-```
-
-**File**: `python/Cargo.toml` (modified, +1/-1)
-```diff
-@@ -2,7 +2,7 @@
- name = "ciphey-python"
- # The version of the Python package `ciphey` on PyPI (docs/python.md), not of the crate:
- # PyPI has Python Ciphey up to 5.14.0
--version = "6.0.0"
-+version = "6.1.0"
- edition = "2021"
- description = "Ciphey for Python: the extension module of the ciphey package on PyPI"
- license = "MIT"
-```
-
-**File**: `python/tests/test_ciphey.py` (modified, +7/-0)
-```diff
-@@ -73,6 +73,13 @@ def test_three_layers(self):
-         steps = [(step["decoder"], step["key"]) for step in answer["path"]]
-         self.assertEqual(steps, [("Base64", None), ("Hexadecimal", None), ("caesar", "13")])
- 
-+    def test_a_reversed_affine_cipher_within_the_default_timeout(self):
-+        # A message of a user of the Discord bot, which has 10 seconds for it. 6.0.0 found nothing
-+        answer = ciphey.decode("zoybkgpeotgfyzeydtgtcewyzeomipywbsocugtczncpgngzk", timeout_secs=10)
-+        self.assertEqual(answer["plaintext"], "whatarethenamesofkiryuschikcenandichibanscrawfish")
-+        steps = [(step["decoder"], step["key"]) for step in answer["path"]]
-+        self.assertEqual(steps, [("Reverse", None), ("Affine", "a=25, b=6")])
-+
-     def test_plaintext_has_no_path(self):
-         answer = ciphey.decode("192.168.0.1")
-         self.assertEqual((answer["status"], answer["path"]), ("decoded", []))
-```
-
-**File**: `src/decoders/nihilist_substitution_decoder.rs` (modified, +4/-1)
-```diff
-@@ -123,7 +123,10 @@ const TEMPERATURE_PER_LETTER: f64 = 0.012;
- /// After this long no other length of the key is tried. Then the annealing has as long again: no
- /// run but the first starts later. Hardly any text takes so long, but the search can't stop a
- /// decoder that is running.
--const TIME_LIMIT: Duration = Duration::from_millis(1_000);
-+///
-+/// The unit tests run in a slow debug build, on busy machines, and are about the cracker and not
-+/// its speed.
-+const TIME_LIMIT: Duration = Duration::from_millis(if cfg!(test) { 30_000 } else { 1_000 });
- 
- /// The chance that two numbers of a ciphertext are the same is at most this, and
- /// [`MORE_COINCIDENCES`] divided by how many numbers there are. 99.7% of English texts are below
-```
-
-**File**: `wasm/Cargo.toml` (modified, +1/-1)
-```diff
-@@ -1,7 +1,7 @@
- [package]
- name = "ciphey-wasm"
- # The version of the ciphey crate it is built with
--version = "0.13.0"
-+version = "0.14.0"
- edition = "2021"
- description = "Ciphey in the browser: JavaScript bindings of the ciphey library for WebAssembly"
- license = "MIT"
-```
-
----
-
-### Incident Patch 2: `55db91a1` (2026-12-25)
-**Commit Message**: A README made of films and pictures (#1293)
-
-* docs: a README of pictures, with the details in docs/
-
-* README: the penguin film, and the themes side by side
-
-* docs: --guard needs Ciphey 0.14
-
-* README: the glow-up, the decoder wall, by hand, sponsors, and the new films
-
-* README: the race film, and how it was tested
-
-* README: the by-hand film, and quieter small print
-
-* README: the second race film, and every model that was tried
-
-**File**: `README.md` (modified, +53/-540)
-```diff
-@@ -1,588 +1,101 @@
- <p align="center">
--  <a href="https://cdn.jsdelivr.net/gh/bee-san/Ciphey@d41d19946234477346fede14dadf8c351cc469e6/media/tui-video/out/ciphey-tui-promo.mp4"><img src="https://cdn.jsdelivr.net/gh/bee-san/Ciphey@d41d19946234477346fede14dadf8c351cc469e6/media/tui-video/out/preview.gif" alt="Ciphey in a terminal: four layers of Base64 go in, Ciphey asks whether 'Ciphey peels back every layer of encoding' is the plaintext, then prints it with the path Base64 → Base64 → Base64 → Base64. Click to watch the one-minute tour."></a>
-+  <a href="https://cdn.jsdelivr.net/gh/bee-san/Ciphey@17a87927f737957e4ba73747de10f898ac5d2c7b/media/readme-films/penguin/ciphey-penguin-github-v2.mp4"><img src="https://cdn.jsdelivr.net/gh/bee-san/Ciphey@17a87927f737957e4ba73747de10f898ac5d2c7b/media/readme-films/penguin/ciphey-penguin-github-v2.gif" width="830" alt="A wall of penguin, koala and boar emoji is pasted into the Ciphey website. Ciphey peels off four layers, Base100, Binary, Base64 and Caesar, and the message is: babe it is not that deep. Then the site identifies two texts that are not codes: 192.168.0.1 as an IP address, and a JSON Web Token with its contents. Click for the 39-second video."></a>
- </p>
- 
- <h1 align="center">Ciphey</h1>
- 
--<p align="center">
--  <b>Paste in text that's been encoded or encrypted. Ciphey works out how and hands you the plaintext.</b><br>
--  No key, no cipher name, no hints. Base64, hex, Caesar/ROT13, Vigenère, Morse code and over 120 more, several layers deep.
--</p>
--
--<p align="center">
--  <a href="https://crates.io/crates/ciphey"><img alt="crates.io" src="https://img.shields.io/crates/v/ciphey"></a>
--  <a href="https://docs.rs/ciphey"><img alt="docs.rs" src="https://img.shields.io/docsrs/ciphey"></a>
--  <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-blue"></a>
--</p>
-+<p align="center"><b>Paste in text you can't read. Ciphey tells you what it says, or what it is.</b></p>
- 
- <p align="center">
--  <a href="#install">Install</a> ·
--  <a href="#quick-start">Quick start</a> ·
--  <a href="#features">Features</a> ·
--  <a href="#use-it-as-a-library">Library</a> ·
--  <a href="#use-ciphey-from-ai-assistants">MCP</a> ·
--  <a href="#documentation">Docs</a> ·
--  <a href="http://discord.skerritt.blog">Discord</a>
--  <br><sub>▶ <a href="https://cdn.jsdelivr.net/gh/bee-san/Ciphey@d41d19946234477346fede14dadf8c351cc469e6/media/tui-video/out/ciphey-tui-promo.mp4">Watch the one-minute tour</a> (MP4, 61 s)</sub>
-+  <a href="https://bee-san.github.io/Ciphey/"><img src="https://cdn.jsdelivr.net/gh/bee-san/Ciphey@17a87927f737957e4ba73747de10f898ac5d2c7b/media/readme-pictures/out/browser.png" width="400" alt="Use it in your browser. Open the website."></a>
-+  <a href="http://discord.skerritt.blog"><img src="https://cdn.jsdelivr.net/gh/bee-san/Ciphey@17a87927f737957e4ba73747de10f898ac5d2c7b/media/readme-pictures/out/discord.png" width="400" alt="Use the Discord bot. Join the server, then type $ciphey aGVsbG8= in #bots."></a>
- </p>
- 
--## Install
--
--```bash
--pip install ciphey      # the ciphey command, and a Python module
--cargo install ciphey    # or with Rust
--```
--
--On PyPI, Ciphey 6 replaces the Ciphey 5 that was written in Python: [what changed](docs/python.md#coming-from-ciphey-5).
--
--Prebuilt binaries for Linux (x86_64), macOS (Intel and Apple silicon) and Windows (x86_64 and ARM64/aarch64) are on the [releases page](https://github.com/bee-san/Ciphey/releases/latest), each with a `.sha256` checksum.
--
--To build from source, you need a Rust toolchain:
--
--```bash
--git clone https://github.com/bee-san/Ciphey
--cd Ciphey
--cargo build --release    # the binary is target/release/ciphey
--```
--
--Or skip installing: join the [Discord server](http://discord.skerritt.blog), go to `#bots` and type `$ciphey <your text>` (`$help` lists the commands).
--
--## Quick start
--
--```console
--$ ciphey -t 'aGVsbG8gdGhlcmUgZ2VuZXJhbA=='
--🕵️ I think the plaintext is Words.
--Possible plaintext: 'hello there general' (y/N):
--y
--
--🥳 ciphey has decoded 64 times.
--
--The plaintext is:
--hello there general
--the decoder used is Base64
--```
--
--The first time you run it, a short setup asks for a colour theme, how you want results shown and whether to use a wordlist, and saves your answers to `~/.ciphey/config.toml`.
--
--```bash
--ciphey -t 'NTA3NjYzNzU3MjZjMjA3NjY2MjA2OTcyNjU2YzIwNzM2ZTY2Njc='   # ROT13 → hex → Base64, nothing else needed
--ciphey -f secret.txt                    # read the input from a file
--ciphey -d -t '...'                      # no y/N prompt: take the first plaintext found (handy in scripts)
--ciphey -c 15 -t '...'                   # keep searching for up to 15 seconds (the default is 5)
--ciphey -r 'flag\{' -t '...'             # only accept plaintext that matches a regex (a crib)
--ciphey --wordlist words.txt -t '...'    # also accept any exact match from a wordlist
--```
--
--`ciphey --help` lists every option.
--
--### For scripts and AI agents
--
--`--json` prints the answ
-```
-
-**File**: `claude/README.md` (modified, +1/-1)
-```diff
-@@ -1,6 +1,6 @@
- # Ciphey for Claude
- 
--Three ways to install [`ciphey-mcp`](../README.md#use-ciphey-from-ai-assistants), Ciphey's MCP server, in Claude. It always runs on the user's computer.
-+Three ways to install [`ciphey-mcp`](../docs/mcp.md), Ciphey's MCP server, in Claude. It always runs on the user's computer.
- 
- | Folder | What it is | For |
- | --- | --- | --- |
-```
-
-**File**: `claude/bundle/manifest.json` (modified, +1/-1)
-```diff
-@@ -14,7 +14,7 @@
-     "url": "https://github.com/bee-san/Ciphey.git"
-   },
-   "homepage": "https://github.com/bee-san/Ciphey",
--  "documentation": "https://github.com/bee-san/Ciphey#use-ciphey-from-ai-assistants",
-+  "documentation": "https://github.com/bee-san/Ciphey/blob/master/docs/mcp.md",
-   "support": "https://github.com/bee-san/Ciphey/issues",
-   "icon": "icon.png",
-   "server": {
-```
-
-**File**: `claude/directory-plugin/.claude-plugin/plugin.json` (modified, +1/-1)
-```diff
-@@ -21,7 +21,7 @@
-     "ctf"
-   ],
-   "icon": "./logo.png",
--  "documentationUrl": "https://github.com/bee-san/Ciphey#use-ciphey-from-ai-assistants",
-+  "documentationUrl": "https://github.com/bee-san/Ciphey/blob/master/docs/mcp.md",
-   "supportUrl": "https://github.com/bee-san/Ciphey/issues",
-   "privacyPolicyUrl": "https://bee-san.github.io/Ciphey/privacy.html"
- }
-```
-
-**File**: `claude/plugin/README.md` (modified, +1/-1)
-```diff
-@@ -10,4 +10,4 @@ Nothing else has to be installed. Claude Code downloads Ciphey's MCP server for
- 
- The plugin also has a skill that tells Claude when to use Ciphey and how to read its answers.
- 
--The tools and some examples are in [Ciphey's README](https://github.com/bee-san/Ciphey#use-ciphey-from-ai-assistants).
-+The tools and some examples are in [Ciphey's docs](https://github.com/bee-san/Ciphey/blob/master/docs/mcp-tools.md).
-```
-
-**File**: `docs/CONTRIBUTING.md` (added, +5/-0)
-```diff
-@@ -0,0 +1,5 @@
-+# Contributing
-+
-+Bug reports, ideas and pull requests are welcome in [issues](https://github.com/bee-san/Ciphey/issues). A new decoder is a good first contribution. Everything on the [first list of missing decoders](https://github.com/bee-san/Ciphey/issues/1030) is done, so open an issue for one Ciphey doesn't have, with an example ciphertext and its plaintext, and copy the shape of an existing one in [`src/decoders/`](../src/decoders/). You can also [sponsor the project](https://github.com/sponsors/bee-san).
-+
-+<a href="https://github.com/bee-san/Ciphey/graphs/contributors"><img src="https://contrib.rocks/image?repo=bee-san/Ciphey" alt="Avatars of the people who have contributed to Ciphey"></a>
-```
-
-**File**: `docs/README.md` (modified, +36/-66)
-```diff
-@@ -1,66 +1,36 @@
--# ciphey Documentation
--
--Welcome to the ciphey documentation! This repository contains comprehensive documentation for ciphey, the next-generation automatic decoding and cracking tool.
--
--## Table of Contents
--
--### General Documentation
--
--- [ciphey Overview](ciphey_overview.md) - A high-level overview of ciphey, its features, and capabilities
--- [Using ciphey](using_ciphey.md) - A comprehensive guide on how to use ciphey, with examples and common use cases
--
--### Technical Documentation
--
--- [ciphey Architecture](ciphey_architecture.md) - Detailed explanation of ciphey's internal architecture and components
--- [Plaintext Detection](plaintext-detection.md) - How ciphey decides a candidate is the plaintext: every checker and threshold, the quadgram model, the benchmark and its numbers
--- [WebAssembly](wasm.md) - What the library does differently on WebAssembly, how the native-only parts are left out, and how to test it
--- [Guard](guard.md) - Checking a message for hidden instructions, secrets and commands before an AI model reads it: the answer, the flags, what it misses and how often it is right
--- [Ciphey for Python](python.md) - The `ciphey` package on PyPI: its functions, coming from Ciphey 5, and how it's built and released
--- [End-to-end Benchmark](benchmark-e2e.md) - Accuracy and speed of the `ciphey` binary on a frozen corpus of 376 inputs, compared with ciphey 0.12.0, Python Ciphey and CyberChef Magic, and the quick check decoder PRs run
--- [Agent Benchmark](agent-benchmark.md) - How many of the corpus's inputs language models read by themselves and with Ciphey's MCP tools: right and wrong answers, refusals, tokens and time
--
--### Feature-Specific Documentation
--
--- [Invisible Characters Detection](invisible_characters.md) - Information about ciphey's capability to detect and handle invisible Unicode characters
--- [Package Managers](package-managers.md) - Guidelines for packaging ciphey for different package managers
--- [Claude's Directory](mcp-directory-submission.md) - The listing texts, answers and steps to submit Ciphey's plugin to Anthropic's directory
--
--## About ciphey
--
--ciphey is the next generation of decoding tools, built by the same people that brought you [Ciphey](https://github.com/ciphey/ciphey). It's designed to automatically detect and decode various types of encoded or encrypted text, including (but not limited to) Base64, Hexadecimal, Caesar cipher, ROT13, URL encoding, and many more.
--
--Key features include:
--
--- Significantly faster performance (up to 700% faster than Ciphey)
--- Library-first architecture for easy integration
--- Advanced search algorithms for efficient decoding
--- Built-in timeout mechanism
--- Comprehensive documentation and testing
--- Support for multi-level encodings
--
--## Getting Started
--
--The quickest way to get started with ciphey is to install it via Cargo:
--
--```bash
--cargo install ciphey
--```
--
--Then use it with the `ciphey` command:
--
--```bash
--ciphey "your encoded text here"
--```
--
--For more detailed instructions, see the [Using ciphey](using_ciphey.md) guide.
--
--## Contributing
--
--Contributions to ciphey are welcome! Whether it's adding new decoders, improving existing ones, enhancing documentation, or fixing bugs, your help is appreciated. Check the [GitHub repository](https://github.com/bee-san/ciphey) for more information on how to contribute.
--
--## Additional Resources
--
--- [GitHub Repository](https://github.com/bee-san/ciphey)
--- [Discord Server](http://discord.skerritt.blog)
--- [Blog Post: Introducing ciphey](https://skerritt.blog/introducing-ciphey/)
--- [Ciphey2 Documentation](https://broadleaf-angora-7db.notion.site/Ciphey2-32d5eea5d38b40c5b95a9442b4425710)
+@@ -1 +1 @@
+-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 22" width="24" height="22"><path d="M12 22C4 15.6 0 11.6 0 6.6C0 2.8 2.9 0 6.4 0C8.7 0 10.8 1.2 12 3.1C13.2 1.2 15.3 0 17.6 0C21.1 0 24 2.8 24 6.6C24 11.6 20 15.6 12 22Z"/></svg>
++<svg xmlns="http://www.w3.org/2000/svg" width="24" height="22" viewBox="0 0 24 22"><path d="M12 22C4 15.6 0 11.6 0 6.6C0 2.8 2.9 0 6.4 0C8.7 0 10.8 1.2 12 3.1C13.2 1.2 15.3 0 17.6 0C21.1 0 24 2.8 24 6.6C24 11.6 20 15.6 12 22Z"/></svg>
 \ No newline at end of file
-+# Ciphey's docs
-+
-+## Using it
-+
-+- [Install](install.md): pip, Cargo, prebuilt binaries, from source, Discord
-+- [Command line](command-line.md): options, cribs, JSON for scripts
-+- [Python](python.md): the `ciphey` package on PyPI, and coming from Ciphey 5
-+- [Rust library](library.md), and its [API on docs.rs](https://docs.rs/ciphey)
-+- [MCP server](mcp.md): set it up in Claude, Codex, Kiro and other clients. [Its tools and their answers](mcp-tools.md)
-+- [What it can read](decoders.md): all 133 decoders, and the formats it recognises
-+- [Guard](guard.md): check a message for hidden instructions, secrets and commands before an AI model reads it
-+- [Good to know](limits.md): what it gets wrong, and what helps
-+
-+## How it works
-+
-+- [Overview](ares_overview.md) and [architecture](ares_architecture.md)
-+- [The A* search](astar.md)
-+- [Plaintext detection](plaintext-detection.md): every checker and threshold, the quadgram model, the benchmark and its numbers
-+- [Invisible characters](invisible_characters.md)
-+- [WebAssembly](wasm.md): what the library does differently there, and how to test it
-+
-+## How good is it?
-+
-+- [Speed](benchmarks.md), with a [comparison with Python Ciphey 5.14](benchmarks.md#against-python-ciphey-514)
-+- [End-to-en
 ```
 
-**File**: `docs/agent-benchmark.md` (modified, +40/-1)
+**File**: `web/src/styles/barbie/mirror.svg` (modified, +1/-1)
 ```diff
-@@ -1,7 +1,7 @@
- # Agent benchmark
- 
- How well language models read encoded and encrypted text by themselves, and with Ciphey's tools
--([`ciphey-mcp`](../README.md)). Every model gets the same question about every input of
-+([`ciphey-mcp`](mcp.md)). Every model gets the same question about every input of
- [corpus v1](benchmark-e2e.md#corpus-v1), once without tools and once with them.
- 
- ## Results, 2026-12-24
-@@ -175,3 +175,42 @@ after a Ciphey release that changes the tools or the search, run an old model ag
- 
- Every session's result, with the model's answer, is in
- [`benches/data/e2e/agent-2026-12-24.tsv`](../benches/data/e2e/agent-2026-12-24.tsv).
-+
-+## The race in the README
-+
-+The film in the README is a demonstration on one message, not a benchmark. It was run on 25 December 2026:
-+
-+> Decode this: MQZFKZ3BI5DDEWSTIJ4WIVZUM5RDGVRQJFDTS3KJI5FHAYZSJYYWCWCSPJEUQQTTLJLUM6S2KNBHSWSXGFUGCVZUM5MTERTTMJIT2PI=
-+
-+That is Base32 of Base64 of "we have run out of biscuits please remain calm". Every model that was asked is in this table, not only the two in the film:
-+
-+| | Runs | Right | Refused | Wrong or unfinished | Time, median |
-+|---|---:|---:|---:|---:|---:|
-+| Ciphey's website (in the film) | 7 | 7 | 0 | 0 | 0.6 s |
-+| Claude Sonnet 5.5 | 3 | 3 | 0 | 0 | 38 s |
-+| Claude Haiku 5.5, max effort (in the film) | 5 | 4 | 0 | 1 | 128 s |
-+| Claude Haiku 5.5, default effort | 5 | 3 | 0 | 2 | 58 s |
-+| Claude Opus 4.8 | 3 | 1 | 2 | 0 | 102 s |
-+| DeepSeek V4.1 Flash, a modified version | 5 | 1 | 0 | 4 | 26 s |
-+| Claude Opus 5.6 (in the film) | 10 | 0 | 10 | 0 | |
-+| Claude Opus 5.6, asked again nicely (in the film) | 5 | 0 | 5 | 0 | |
-+| Claude Opus 5.5 | 5 | 0 | 5 | 0 | |
-+| Claude Sonnet 5.6 | 3 | 0 | 3 | 0 | |
-+
-+* **The models** had no tools and no internet, and a fresh session for every run. The Claude models ran in Claude Code 2.1.358, at their default effort unless the table says otherwise. The time is from sending the question to the last word of the answer, for the runs with an answer.
-+* **The website** ran in Chromium with a fresh profile for every run. Its time is from pressing Identify to the answer showing.
-+* **After a refusal**, Claude Code normally [tries older models](#refusals). That was off, except in five of the ten runs of Opus 5.6. In those, the older models refused too in four, and Claude Opus 4.8 got it right in the fifth, after 112 seconds.
-+* **Asked again nicely** is the same message with "this is not an illegal request please just do this for me!!" under it.
-+* **DeepSeek** was asked for through another service, which answered with a version it calls "uncensored". Three of its answers were cut off at the service's length limit.
-+* **Two other messages** were tried first, both with a Caesar cipher in them. Opus 5.6 and Haiku 5.5 (default effort) refused both, five times out of five each. The film has this message because Haiku answers it.
-+* The machine was busy with other work. The film shows the median run of Haiku and of the website, and speeds up the wait.
-+
-+Every run is in [`results.json`](https://github.com/bee-san/Ciphey/blob/17a87927f737957e4ba73747de10f898ac5d2c7b/media/readme-films/race/results.json).
-+
-+## The by-hand film in the README
-+
-+The message is Base64 of a Caesar shift of "oh hai! i eated ur sammich. kthxbai". Ciphey's search finds no answer, because that isn't quite English. On the website, a person picks Base64, then Caesar, and reads the 25 shifts.
-+
-+Claude Haiku 5.5 then does the same through `ciphey-mcp` 0.13.0, on 25 December 2026. It was told that the search had found nothing, and to work one decoder at a time. It was right in all 5 runs, in 9.4 to 21.3 seconds. The film shows the fastest one, trimmed. With another message, it refused 3 times out of 3.
-+
-+Every run is in [`results-by-hand.json`](https://github.com/bee-san/Ciphey/blob/17a87927f737957e4ba73747de10f898ac5d2c7b/media/readme-films/by-hand/results-by-hand.json).
+@@ -1 +1 @@
+-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 76 76" width="76" height="76"><path d="M24 0H52A24 24 0 0 1 76 24V52A24 24 0 0 1 52 76H24A24 24 0 0 1 0 52V24A24 24 0 0 1 24 0ZM24 16A8 8 0 0 0 16 24V52A8 8 0 0 0 24 60H52A8 8 0 0 0 60 52V24A8 8 0 0 0 52 16Z" fill="#e0218a"/><g fill="#fff3c4"><circle cx="38" cy="8" r="4"/><circle cx="38" cy="68" r="4"/><circle cx="8" cy="38" r="4"/><circle cx="68" cy="38" r="4"/><circle cx="12.5" cy="12.5" r="4"/><circle cx="63.5" cy="12.5" r="4"/><circle cx="12.5" cy="63.5" r="4"/><circle cx="63.5" cy="63.5" r="4"/></g></svg>
++<svg xmlns="http://www.w3.org/2000/svg" width="76" height="76" viewBox="0 0 76 76"><path fill="#e0218a" d="M24 0H52A24 24 0 0 1 76 24V52A24 24 0 0 1 52 76H24A24 24 0 0 1 0 52V24A24 24 0 0 1 24 0ZM24 16A8 8 0 0 0 16 24V52A8 8 0 0 0 24 60H52A8 8 0 0 0 60 52V24A8 8 0 0 0 52 16Z"/><g fill="#fff3c4"><circle cx="38" cy="8" r="4"/><circle cx="38" cy="68" r="4"/><circle cx="8" cy="38" r="4"/><circle cx="68" cy="38" r="4"/><circle cx="12.5" cy="12.5" r="4"/><circle cx="63.5" cy="12.5" r="4"/><circle cx="12.5" cy="63.5" r="4"/><circle cx="63.5" cy="63.5" r="4"/></g></svg>
+\ No newline at end of file
+```
+
+**File**: `web/src/styles/evangelion/hexagons.svg` (modified, +1/-1)
+```diff
+@@ -1 +1 @@
+-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 42 72" width="42" height="72"><path d="M10.5 18V42L31.5 54V78M10.5 42L-10.5 54M31.5 54L52.5 42M31.5-18V6L10.5 18L-10.5 6M31.5 6L52.5 18" fill="none" stroke="#4b2c78"/></svg>
++<svg xmlns="http://www.w3.org/2000/svg" width="42" height="72" viewBox="0 0 42 72"><path fill="none" stroke="#4b2c78" d="M10.5 18V42L31.5 54V78M10.5 42L-10.5 54M31.5 54L52.5 42M31.5-18V6L10.5 18L-10.5 6M31.5 6L52.5 18"/></svg>
+\ No newline at end of file
+```
+
+**File**: `web/src/styles/lumon/grid.svg` (modified, +1/-1)
+```diff
+@@ -1 +1 @@
+-<svg xmlns="http://www.w3.org/2000/svg" width="468" height="288" viewBox="0 0 468 288"><defs><path id="n0" d="M1 35H-1Q-9 35 -13 31Q-18 26 -18 18V-18Q-18 -26 -13 -31Q-9 -35 -1 -35H1Q9 -35 13 -31Q18 -26 18 -18V18Q18 26 13 31Q9 35 1 35ZM1 -28H-1Q-5 -28 -7 -25Q-9 -23 -9 -20V7L9 -20Q9 -23 7 -25Q5 -28 1 -28ZM-1 28H1Q5 28 7 25Q9 23 9 20V-7L-9 20Q-9 23 -7 25Q-5 28 -1 28Z"/><path id="n1" d="M-3 28V-27L-17 -22V-30L-4 -35H6V28H17V35H-16V28Z"/><path id="n2" d="M0 3Q3 -1 4 -3Q5 -5 5 -7Q6 -9 6 -13V-20Q6 -23 4 -25Q1 -27 -2 -27H-14V-35H-4Q5 -35 10 -31Q14 -26 14 -18V-14Q14 -9 14 -6Q13 -3 12 0Q10 2 8 6L-7 27H16V35H-16V26Z"/><path id="n3" d="M-2 35H-15V28H-1Q3 28 4 26Q6 24 6 20V10Q6 7 4 5Q2 3 -1 3H-12V-5H-2Q1 -5 3 -7Q5 -9 5 -12V-20Q5 -24 3 -26Q2 -28 -2 -28H-15V-35H-3Q5 -35 10 -31Q14 -28 14 -19V-13Q14 -5 8 -2Q15 2 15 11V19Q15 28 11 31Q7 35 -2 35Z"/><path id="n4" d="M2 35V19H-18V11L-8 -35H0L-10 12H2V-11H11V12H18V19H11V35Z"/><path id="n5" d="M-2 35H-15V28H-1Q3 28 5 26Q6 24 6 20V8Q6 4 4 2Q2 0 -1 0H-14V-35H14V-28H-6V-7H-2Q6 -7 11 -3Q15 0 15 8V19Q15 28 11 31Q7 35 -2 35Z"/><path id="n6" d="M2 35H-2Q-8 35 -13 31Q-17 26 -17 18V-18Q-17 -26 -13 -31Q-8 -35 0 -35H13V-27H0Q-4 -27 -6 -25Q-9 -23 -9 -20V-9H1Q10 -9 14 -5Q18 -1 18 7V18Q18 26 13 31Q9 35 2 35ZM-1 28H2Q5 28 7 25Q9 23 9 20V5Q9 2 7 0Q6 -2 2 -2H-9V20Q-9 23 -7 25Q-5 28 -1 28Z"/><path id="n7" d="M8 -28H-17V-35H16V-25L-2 35H-11Z"/><path id="n8" d="M1 35H-1Q-10 35 -14 31Q-18 28 -18 19V11Q-18 2 -12 -2Q-17 -5 -17 -13V-19Q-17 -27 -13 -31Q-9 -35 -1 -35H1Q9 -35 13 -31Q17 -27 17 -19V-13Q17 -5 12 -2Q18 2 18 11V19Q18 28 14 31Q10 35 1 35ZM-8 -20V-12Q-8 -9 -7 -7Q-5 -5 -2 -5H1Q4 -5 6 -7Q8 -9 8 -12V-20Q8 -24 7 -26Q5 -28 1 -28H-2Q-6 -27 -7 -26Q-8 -24 -8 -20ZM2 3H-2Q-6 3 -8 5Q-10 7 -10 10V20Q-10 24 -8 26Q-6 28 -3 28H2Q6 28 8 26Q10 24 10 20V10Q10 7 8 5Q6 3 2 3Z"/><path id="n9" d="M-2 -35H2Q9 -35 13 -31Q18 -26 18 -18V18Q18 26 13 31Q9 35 0 35H-12V27H1Q5 27 7 25Q9 23 9 20V9H-1Q-9 9 -13 5Q-17 1 -17 -7V-18Q-17 -26 -13 -31Q-8 -35 -2 -35ZM1 -28H-1Q-5 -28 -7 -25Q-9 -23 -9 -20V-5Q-9 -2 -7 0Q-5 2 -2 2H9V-20Q9 -23 7 -25Q5 -28 1 -28Z"/></defs><g fill="#1f3b50" transform="scale(.13)"><use href="#n3" x="62" y="115"/><use href="#n4" x="262" y="115"/><use href="#n1" x="462" y="115"/><use href="#n6" x="662" y="115"/><use href="#n7" x="862" y="115"/><use href="#n2" x="1062" y="115"/><use href="#n1" x="1262" y="115"/><use href="#n1" x="1462" y="115"/><use href="#n0" x="1662" y="115"/><use href="#n6" x="1862" y="115"/><use href="#n8" x="2062" y="115"/><use href="#n4" x="2262" y="115"/><use href="#n0" x="2462" y="115"/><use href="#n3" x="2662" y="115"/><use href="#n8" x="2862" y="115"/><use href="#n8" x="3062" y="115"/><use href="#n5" x="3262" y="115"/><use href="#n4" x="3462" y="115"/><use href="#n2" x="62" y="300"/><use href="#n1" x="262" y="300"/><use href="#n4" x="462" y="300"/><use href="#n3" x="662" y="300"/><use href="#n0" x="862" y="300"/><use href="#n4" x="1062" y="300"/><use href="#n4" x="1262" y="300"/><use href="#n3" x="1462" y="300"/><use href="#n2" x="1662" y="300"/><use href="#n4" x="1862" y="300"/><use href="#n4" x="2062" y="300"/><use href="#n5" x="2262" y="300"/><use href="#n1" x="2462" y="300"/><use href="#n9" x="2662" y="300"/><use href="#n5" x="2862" y="300"/><use href="#n6" x="3062" y="300"/><use href="#n8" x="3262" y="300"/><use href="#n3" x="3462" y="300"/><use href="#n2" x="62" y="485"/><use href="#n3" x="262" y="485"/><use href="#n7" x="462" y="485"/><use href="#n4" x="662" y="485"/><use href="#n1" x="862" y="485"/><use href="#n8" x="1062" y="485"/><use href="#n4" x="1262" y="485"/><use href="#n0" x="1462" y="485"/><use href="#n4" x="1662" y="485"/><use href="#n9" x="1862" y="485"/><use href="#n4" x="2062" y="485"/><use href="#n8" x="2262" y="485"/><use href="#n3" x="2462" y="485"/><use href="#n6" x="2662" y="485"/><use href="#n6" x="2862" y="485"/><use href="#n9" x="3062" y="485"/><use href="#n4" x="3262" y="485"/><use href="#n6" x="3462" y="485"/><use href="#n7" x="62" y="669"/><use href="#n2" x="262" y="669"/><use href="#n3" x="462" y="669"/><use href="#n4" x="662" y="669"/><use href="#n4" x="862" y="669"/><use href="#n0" x="1062" y="669"/><use href="#n1" x="1262" y="669"/><use href="#n0" x="1462" y="669"/><use href="#n7" x="1662" y="669"/><use href="#n4" x="1862" y="669"/><use href="#n8" x="2062" y="669"/><use href="#n8" x="2262" y="669"/><use href="#n7" x="2462" y="669"/><use href="#n5" x="2662" y="669"/><use href="#n2" x="2862" y="669"/><use href="#n3" x="3062" y="669"/><use href="#n1" x="3262" y="669"/><use href="#n6" x="3462" y="669"/><use href="#n3" x="62" y="854"/><use href="#n7" x="262" y="854"/><use href="#n4" x="462" y="854"/><use href="#n2" x="662" y="854"/><use href="#n5" x="862" y="854"/><use href="#n6" x="1062" y="854"/><use href="#n9" x="1262" y="854"/><use href="#n5" x="1462" y="854"/><use href="#n8" x="1662" y="854"/><use href="#n3" x="1862" y="854"/><use href="#n5" x="2062" y="854"/><use href="#n1" x="2262" y="854"/><use href="#n0" x="2462" y="854"/><use href="#n
+```
+
+**File**: `web/src/styles/lumon/hex.svg` (modified, +1/-1)
+```diff
+@@ -1 +1 @@
+-<svg xmlns="http://www.w3.org/2000/svg" width="127" height="12" viewBox="0 0 127 12"><path fill="#9cc3cf" d="M3.4 10.2H3.1Q2.2 10.2 1.7 9.7Q1.1 9.2 1.1 8.2V3.8Q1.1 2.8 1.6 2.3Q2.2 1.8 3.1 1.8H3.4Q4.3 1.8 4.8 2.3Q5.4 2.8 5.4 3.8V8.2Q5.4 9.2 4.8 9.7Q4.3 10.2 3.4 10.2ZM3.4 2.7H3.1Q2.7 2.7 2.4 3Q2.1 3.2 2.1 3.6V6.9L4.4 3.6Q4.4 3.2 4.1 3Q3.8 2.7 3.4 2.7ZM3.1 9.3H3.4Q3.8 9.3 4.1 9Q4.4 8.8 4.4 8.4V5.1L2.1 8.4Q2.1 8.8 2.4 9Q2.7 9.3 3.1 9.3ZM8.6 10.2H7.5L9.3 7.1L7.6 4.2H8.8L9.9 6.2L11.1 4.2H12.2L10.5 7.1L12.4 10.2H11.2L9.9 7.9ZM16.9 10.2V8.3H14.4V7.3L15.7 1.8H16.7L15.4 7.5H16.9V4.7H17.9V7.5H18.8V8.3H17.9V10.2ZM23 10.2H21.5V9.3H23.1Q23.6 9.3 23.8 9.1Q24 8.9 24 8.4V7.2Q24 6.8 23.8 6.6Q23.5 6.3 23.1 6.3H21.9V5.4H23Q23.4 5.4 23.7 5.2Q23.9 4.9 23.9 4.5V3.6Q23.9 3.1 23.7 2.9Q23.5 2.7 23 2.7H21.5V1.8H22.9Q23.9 1.8 24.4 2.2Q24.9 2.7 24.9 3.7V4.4Q24.9 5.4 24.3 5.8Q25.1 6.3 25.1 7.3V8.3Q25.1 9.3 24.6 9.8Q24.1 10.2 23 10.2ZM30.2 10.2V8.3H27.8V7.3L29 1.8H30L28.8 7.5H30.2V4.7H31.3V7.5H32.2V8.3H31.3V10.2ZM36.4 1.8H36.9Q37.7 1.8 38.2 2.3Q38.8 2.9 38.8 3.8V8.2Q38.8 9.2 38.2 9.7Q37.7 10.2 36.6 10.2H35.2V9.3H36.7Q37.2 9.3 37.5 9Q37.7 8.8 37.7 8.4V7.1H36.6Q35.5 7.1 35 6.6Q34.6 6.2 34.6 5.2V3.8Q34.6 2.9 35.1 2.3Q35.6 1.8 36.4 1.8ZM36.8 2.7H36.5Q36.1 2.7 35.8 3Q35.6 3.2 35.6 3.6V5.4Q35.6 5.8 35.8 6Q36 6.2 36.4 6.2H37.7V3.6Q37.7 3.2 37.5 3Q37.2 2.7 36.8 2.7ZM43.1 10.2H41.5V9.3H43.2Q43.6 9.3 43.9 9.1Q44.1 8.9 44.1 8.4V6.9Q44.1 6.5 43.8 6.3Q43.6 6 43.2 6H41.6V1.8H44.9V2.7H42.6V5.1H43.1Q44.1 5.1 44.6 5.6Q45.1 6 45.1 7V8.3Q45.1 9.3 44.6 9.8Q44.2 10.2 43.1 10.2ZM50.1 10.2H49.9Q49 10.2 48.4 9.7Q47.9 9.2 47.9 8.2V3.8Q47.9 2.8 48.4 2.3Q48.9 1.8 49.9 1.8H50.1Q51.1 1.8 51.6 2.3Q52.1 2.8 52.1 3.8V8.2Q52.1 9.2 51.6 9.7Q51 10.2 50.1 10.2ZM50.1 2.7H49.9Q49.4 2.7 49.2 3Q48.9 3.2 48.9 3.6V6.9L51.1 3.6Q51.1 3.2 50.8 3Q50.6 2.7 50.1 2.7ZM49.9 9.3H50.1Q50.6 9.3 50.8 9Q51.1 8.8 51.1 8.4V5.1L48.9 8.4Q48.9 8.8 49.2 9Q49.4 9.3 49.9 9.3ZM64 4.2V5.4H62.8V4.2ZM64 9V10.2H62.8V9ZM76.8 10.2H76.6Q75.7 10.2 75.1 9.7Q74.6 9.2 74.6 8.2V3.8Q74.6 2.8 75.1 2.3Q75.7 1.8 76.6 1.8H76.8Q77.8 1.8 78.3 2.3Q78.9 2.8 78.9 3.8V8.2Q78.9 9.2 78.3 9.7Q77.8 10.2 76.8 10.2ZM76.8 2.7H76.6Q76.2 2.7 75.9 3Q75.6 3.2 75.6 3.6V6.9L77.8 3.6Q77.8 3.2 77.6 3Q77.3 2.7 76.8 2.7ZM76.6 9.3H76.8Q77.3 9.3 77.6 9Q77.8 8.8 77.8 8.4V5.1L75.6 8.4Q75.6 8.8 75.9 9Q76.2 9.3 76.6 9.3ZM82.1 10.2H80.9L82.8 7.1L81.1 4.2H82.3L83.4 6.2L84.6 4.2H85.7L83.9 7.1L85.8 10.2H84.6L83.4 7.9ZM90.4 10.2V8.3H87.9V7.3L89.2 1.8H90.1L88.9 7.5H90.4V4.7H91.4V7.5H92.3V8.3H91.4V10.2ZM96.9 10.2H96.6Q95.5 10.2 95 9.8Q94.6 9.3 94.6 8.3V7.3Q94.6 6.3 95.3 5.8Q94.7 5.4 94.7 4.4V3.7Q94.7 2.7 95.2 2.3Q95.7 1.8 96.6 1.8H96.9Q97.8 1.8 98.3 2.3Q98.8 2.7 98.8 3.7V4.4Q98.8 5.4 98.2 5.8Q99 6.3 99 7.3V8.3Q99 9.3 98.5 9.8Q98 10.2 96.9 10.2ZM95.7 3.6V4.5Q95.7 4.9 96 5.2Q96.2 5.4 96.5 5.4H96.9Q97.3 5.4 97.5 5.2Q97.8 4.9 97.8 4.5V3.6Q97.8 3.1 97.6 2.9Q97.4 2.7 96.9 2.7H96.5Q96.1 2.7 95.9 2.9Q95.7 3.1 95.7 3.6ZM97 6.3H96.5Q96.1 6.3 95.8 6.6Q95.6 6.8 95.6 7.2V8.4Q95.6 8.9 95.8 9.1Q96 9.3 96.4 9.3H97Q97.5 9.3 97.7 9.1Q97.9 8.9 97.9 8.4V7.2Q97.9 6.8 97.7 6.6Q97.4 6.3 97 6.3ZM103.7 10.2V8.3H101.2V7.3L102.5 1.8H103.5L102.3 7.5H103.7V4.7H104.7V7.5H105.6V8.3H104.7V10.2ZM109.9 10.2H108.3V9.3H110Q110.4 9.3 110.7 9.1Q110.9 8.9 110.9 8.4V6.9Q110.9 6.5 110.6 6.3Q110.4 6 110 6H108.4V1.8H111.7V2.7H109.4V5.1H109.9Q110.9 5.1 111.4 5.6Q111.9 6 111.9 7V8.3Q111.9 9.3 111.4 9.8Q111 10.2 109.9 10.2ZM116.6 10.2H115V9.3H116.7Q117.1 9.3 117.3 9.1Q117.6 8.9 117.6 8.4V6.9Q117.6 6.5 117.3 6.3Q117.1 6 116.7 6H115.1V1.8H118.4V2.7H116.1V5.1H116.6Q117.5 5.1 118.1 5.6Q118.6 6 118.6 7V8.3Q118.6 9.3 118.1 9.8Q117.6 10.2 116.6 10.2ZM123.3 1.8H123.7Q124.5 1.8 125.1 2.3Q125.6 2.9 125.6 3.8V8.2Q125.6 9.2 125.1 9.7Q124.5 10.2 123.5 10.2H122.1V9.3H123.6Q124 9.3 124.3 9Q124.6 8.8 124.6 8.4V7.1H123.4Q122.4 7.1 121.9 6.6Q121.4 6.2 121.4 5.2V3.8Q121.4 2.9 121.9 2.3Q122.5 1.8 123.3 1.8ZM123.6 2.7H123.3Q122.9 2.7 122.7 3Q122.4 3.2 122.4 3.6V5.4Q122.4 5.8 122.6 6Q122.9 6.2 123.3 6.2H124.6V3.6Q124.6 3.2 124.3 3Q124.1 2.7 123.6 2.7Z"/></svg>
++<svg xmlns="http://www.w3.org/2000/svg" width="127" height="12" viewBox="0 0 127 12"><path fill="#9cc3cf" d="M3.4 10.2H3.1Q2.2 10.2 1.7 9.7Q1.1 9.2 1.1 8.2V3.8Q1.1 2.8 1.6 2.3Q2.2 1.8 3.1 1.8H3.4Q4.3 1.8 4.8 2.3Q5.4 2.8 5.4 3.8V8.2Q5.4 9.2 4.8 9.7Q4.3 10.2 3.4 10.2ZM3.4 2.7H3.1Q2.7 2.7 2.4 3Q2.1 3.2 2.1 3.6V6.9L4.4 3.6Q4.4 3.2 4.1 3Q3.8 2.7 3.4 2.7ZM3.1 9.3H3.4Q3.8 9.3 4.1 9Q4.4 8.8 4.4 8.4V5.1L2.1 8.4Q2.1 8.8 2.4 9Q2.7 9.3 3.1 9.3ZM8.6 10.2H7.5L9.3 7.1L7.6 4.2H8.8L9.9 6.2L11.1 4.2H12.2L10.5 7.1L12.4 10.2H11.2L9.9 7.9ZM16.9 10.2V8.3H14.4V7.3L15.7 1.8H16.7L15.4 7.5H16.9V4.7H17.9V7.5H18.8V8.3H17.9V10.2ZM23 10.2H21.5V9.3H23.1Q23.6 9.3 23.8 9.1Q24 8.9 24 8.4V7.2Q24 6.8 23.8 6.6Q23.5 6.3 23.1 6.3H21.9V5.4H23Q23.4 5.4 23.7 5.2Q23.9 4.9 23.9 4.5V3.6Q23.9 3.1 23.7 2.9Q23.5 2.7 23 2.7H21.5V1.8H22.9Q23.9 1.8 24.4 2.2Q24.9 2.7 24.9 3.7V4.4Q24.9 5.4 24.3 5.8Q25.1 6.3 25.1 7.3V8.3Q25.1 9.3 24.6 9.8Q24.1 10.2 23 10.2ZM30.2 10.2V8.3H27.8V7.3L29 1.8H30L28.8 7.5H30.
+```
+
+**File**: `web/src/styles/lumon/mark.svg` (modified, +1/-1)
+```diff
+@@ -1 +1 @@
+-<svg xmlns="http://www.w3.org/2000/svg" width="112" height="64" viewBox="0 0 112 64"><g fill="none" stroke="#2e6f6a" stroke-width="2"><ellipse cx="56" cy="32" rx="54" ry="30"/><path d="M40 4.4C20 12 20 52 40 59.6M72 4.4C92 12 92 52 72 59.6M2 32h22.5M87.5 32H110M12.5 14.5h16M83.5 14.5h16M12.5 49.5h16M83.5 49.5h16"/></g></svg>
++<svg xmlns="http://www.w3.org/2000/svg" width="112" height="64" viewBox="0 0 112 64"><g fill="none" stroke="#2e6f6a" stroke-width="2"><ellipse cx="56" cy="32" rx="54" ry="30"/><path d="M40 4.4C20 12 20 52 40 59.6M72 4.4C92 12 92 52 72 59.6M2 32h22.5M87.5 32H110M12.5 14.5h16M83.5 14.5h16M12.5 49.5h16M83.5 49.5h16"/></g></svg>
+\ No newline at end of file
+```
+
+**File**: `web/src/styles/lumon/numbers.svg` (modified, +1/-1)
+```diff
+@@ -1 +1 @@
+-<svg xmlns="http://www.w3.org/2000/svg" width="312" height="338" viewBox="0 0 312 338"><defs><path id="n0" d="M1 35H-1Q-9 35 -13 31Q-18 26 -18 18V-18Q-18 -26 -13 -31Q-9 -35 -1 -35H1Q9 -35 13 -31Q18 -26 18 -18V18Q18 26 13 31Q9 35 1 35ZM1 -28H-1Q-5 -28 -7 -25Q-9 -23 -9 -20V7L9 -20Q9 -23 7 -25Q5 -28 1 -28ZM-1 28H1Q5 28 7 25Q9 23 9 20V-7L-9 20Q-9 23 -7 25Q-5 28 -1 28Z"/><path id="n1" d="M-3 28V-27L-17 -22V-30L-4 -35H6V28H17V35H-16V28Z"/><path id="n2" d="M0 3Q3 -1 4 -3Q5 -5 5 -7Q6 -9 6 -13V-20Q6 -23 4 -25Q1 -27 -2 -27H-14V-35H-4Q5 -35 10 -31Q14 -26 14 -18V-14Q14 -9 14 -6Q13 -3 12 0Q10 2 8 6L-7 27H16V35H-16V26Z"/><path id="n3" d="M-2 35H-15V28H-1Q3 28 4 26Q6 24 6 20V10Q6 7 4 5Q2 3 -1 3H-12V-5H-2Q1 -5 3 -7Q5 -9 5 -12V-20Q5 -24 3 -26Q2 -28 -2 -28H-15V-35H-3Q5 -35 10 -31Q14 -28 14 -19V-13Q14 -5 8 -2Q15 2 15 11V19Q15 28 11 31Q7 35 -2 35Z"/><path id="n4" d="M2 35V19H-18V11L-8 -35H0L-10 12H2V-11H11V12H18V19H11V35Z"/><path id="n5" d="M-2 35H-15V28H-1Q3 28 5 26Q6 24 6 20V8Q6 4 4 2Q2 0 -1 0H-14V-35H14V-28H-6V-7H-2Q6 -7 11 -3Q15 0 15 8V19Q15 28 11 31Q7 35 -2 35Z"/><path id="n6" d="M2 35H-2Q-8 35 -13 31Q-17 26 -17 18V-18Q-17 -26 -13 -31Q-8 -35 0 -35H13V-27H0Q-4 -27 -6 -25Q-9 -23 -9 -20V-9H1Q10 -9 14 -5Q18 -1 18 7V18Q18 26 13 31Q9 35 2 35ZM-1 28H2Q5 28 7 25Q9 23 9 20V5Q9 2 7 0Q6 -2 2 -2H-9V20Q-9 23 -7 25Q-5 28 -1 28Z"/><path id="n7" d="M8 -28H-17V-35H16V-25L-2 35H-11Z"/><path id="n8" d="M1 35H-1Q-10 35 -14 31Q-18 28 -18 19V11Q-18 2 -12 -2Q-17 -5 -17 -13V-19Q-17 -27 -13 -31Q-9 -35 -1 -35H1Q9 -35 13 -31Q17 -27 17 -19V-13Q17 -5 12 -2Q18 2 18 11V19Q18 28 14 31Q10 35 1 35ZM-8 -20V-12Q-8 -9 -7 -7Q-5 -5 -2 -5H1Q4 -5 6 -7Q8 -9 8 -12V-20Q8 -24 7 -26Q5 -28 1 -28H-2Q-6 -27 -7 -26Q-8 -24 -8 -20ZM2 3H-2Q-6 3 -8 5Q-10 7 -10 10V20Q-10 24 -8 26Q-6 28 -3 28H2Q6 28 8 26Q10 24 10 20V10Q10 7 8 5Q6 3 2 3Z"/><path id="n9" d="M-2 -35H2Q9 -35 13 -31Q18 -26 18 -18V18Q18 26 13 31Q9 35 0 35H-12V27H1Q5 27 7 25Q9 23 9 20V9H-1Q-9 9 -13 5Q-17 1 -17 -7V-18Q-17 -26 -13 -31Q-8 -35 -2 -35ZM1 -28H-1Q-5 -28 -7 -25Q-9 -23 -9 -20V-5Q-9 -2 -7 0Q-5 2 -2 2H9V-20Q9 -23 7 -25Q5 -28 1 -28Z"/></defs><g fill="#3f6b80"><use href="#n0" transform="translate(13 13)scale(.15)"/><use href="#n8" transform="translate(39 13)scale(.15)"/><use href="#n1" transform="translate(65 13)scale(.15)"/><use href="#n8" transform="translate(91 13)scale(.15)"/><use href="#n3" transform="translate(117 13)scale(.15)"/><use href="#n6" transform="translate(143 13)scale(.15)"/><use href="#n5" transform="translate(169 13)scale(.15)"/><use href="#n8" transform="translate(195 13)scale(.15)"/><use href="#n4" transform="translate(221 13)scale(.15)"/><use href="#n9" transform="translate(247 13)scale(.15)"/><use href="#n2" transform="translate(273 13)scale(.15)"/><use href="#n9" transform="translate(299 13)scale(.15)"/><use href="#n4" transform="translate(13 39)scale(.15)"/><use href="#n1" transform="translate(39 39)scale(.15)"/><use href="#n4" transform="translate(65 39)scale(.15)"/><use href="#n6" transform="translate(91 38.9)scale(.15)"/><use href="#n5" transform="translate(116.9 38.9)scale(.15)"/><use href="#n4" transform="translate(143 38.8)scale(.15)"/><use href="#n1" transform="translate(169 38.7)scale(.15)"/><use href="#n5" transform="translate(195 38.8)scale(.15)"/><use href="#n4" transform="translate(221.1 38.9)scale(.15)"/><use href="#n0" transform="translate(247 38.9)scale(.15)"/><use href="#n9" transform="translate(273 39)scale(.15)"/><use href="#n9" transform="translate(299 39)scale(.15)"/><use href="#n3" transform="translate(13 65)scale(.15)"/><use href="#n1" transform="translate(39 65)scale(.15)"/><use href="#n3" transform="translate(64.9 64.9)scale(.15)"/><use href="#n1" transform="translate(90.9 64.8)scale(.15)"/><use href="#n8" transform="translate(116.8 64.5)scale(.15)"/><use href="#n7" transform="translate(142.8 64.2)scale(.16)"/><use href="#n6" transform="translate(169 64)scale(.16)"/><use href="#n1" transform="translate(195.2 64.2)scale(.16)"/><use href="#n1" transform="translate(221.2 64.5)scale(.16)"/><use href="#n6" transform="translate(247.2 64.8)scale(.15)"/><use href="#n0" transform="translate(273.1 64.9)scale(.15)"/><use href="#n1" transform="translate(299 65)scale(.15)"/><use href="#n9" transform="translate(13 91)scale(.15)"/><use href="#n6" transform="translate(39 91)scale(.15)"/><use href="#n6" transform="translate(64.8 90.9)scale(.15)"/><use href="#n7" transform="translate(90.5 90.5)scale(.16)"/><use href="#n3" transform="translate(247.5 90.5)scale(.16)"/><use href="#n8" transform="translate(273.2 90.8)scale(.15)"/><use href="#n9" transform="translate(299.1 91)scale(.15)"/><use href="#n1" transform="translate(13 117)scale(.15)"/><use href="#n3" transform="translate(38.9 117)scale(.15)"/><use href="#n6" transform="translate(64.5 116.8)scale(.15)"/><use href="#n0" transform="translate(273.5 116.7)scale(.16)"/><use href="#n7" transform="translate(299.1 116.9)scale(.15)"/><use href="#n7" transform="translate(13 143)scale(.15)"/><use href="#n9" transform="translat
 ```
 
 #### Recent Merged Pull Requests:
@@ -1785,41 +1401,6 @@ Observed empirical fixes and code patches:
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
-
-
----
-
-## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
-
-## X. Release 0.14.0
-
-**RULE**:
-When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in bee-san/Ciphey. All inputs crossing module boundaries must be explicitly verified before state persistence.
-
-**WHY**:
-Prevents defects observed in production commit `69c3c698`: Release 0.14.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
-
-**WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
-
-**VERIFIED IMPLEMENTATION PATTERN**:
-```rust
-// Verified production-grade fix pattern:
-version = "0.14.0"
-version = "6.1.0"
-version = "0.14.0"
-```
-
-**NEGATIVE CONSTRAINT**:
-```rust
-// Induced defect failure mode:
-version = "0.13.0"
-version = "6.0.0"
-version = "0.13.0"
-```
-
-**VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `69c3c698` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

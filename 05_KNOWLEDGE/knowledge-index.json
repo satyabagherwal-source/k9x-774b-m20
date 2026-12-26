@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-26T02:12:29.696Z",
+  "last_updated": "2026-12-26T02:30:25.141Z",
   "total_verified_learnings": 9417,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 41131,
+  "total_items": 41134,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112083,9 +112083,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "7a826b0a2cf748241a6a232da1f672f66af8cb7d16a0be9cb37c43416e1ea80c",
+      "content_hash": "7fb0d6b6cdff4804bbe4af73ea382b69a128061c38d2226497cc07e4d719a4de",
       "domain_letter": "D",
-      "persisted_at": "2026-12-26T01:28:58.476Z"
+      "persisted_at": "2026-12-26T02:30:24.672Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112095,9 +112095,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "9143e1339bb62def0a3c36cc6e3f932617355deb1ea3834b9533b2d3854e76dc",
+      "content_hash": "a2471d24c72d8fd9b9b8db07aeec94b82141cd70e78ba21880d3819ceaa60ee8",
       "domain_letter": "K",
-      "persisted_at": "2026-12-26T01:28:58.818Z"
+      "persisted_at": "2026-12-26T02:30:25.141Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -112142,10 +112142,10 @@
       "relative_path": "08_VERIFICATION/dathere-qsv-verification-protocol-empirical-defect-shield-for-dathere-qsv.md",
       "title": "Verification Protocol: Empirical Defect Shield for dathere/qsv",
       "repository": "dathere/qsv",
-      "source_version": "8497fa1d",
-      "content_hash": "d778c4ae943ea33a015b7f70acd63b588491af7d38a547f27e40a57b86e7914b",
+      "source_version": "b921759f",
+      "content_hash": "6766b87a182ca70a0914956582374b2ce32ffbf17bcc49b999f6b4b81cb79d53",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T19:47:57.865Z"
+      "persisted_at": "2026-12-26T02:29:24.362Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i",
@@ -112179,9 +112179,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for dathere-qsv-learnings",
       "repository": "dathere-qsv-learnings",
       "source_version": "HEAD",
-      "content_hash": "77f4539ed072aa8e72b0314258c8abdd4100e4832177820368d414cd446348b7",
+      "content_hash": "8f6baa5b2aa3d65e8af8a5e0d3b485e9dd13dccfcacebc2db00608d43a3f6b72",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T19:48:15.919Z"
+      "persisted_at": "2026-12-26T02:30:21.233Z"
     },
     "candidate_directive-export-fix-consent-of-former-subscribers-covering-private-channels": {
       "item_id": "candidate_directive-export-fix-consent-of-former-subscribers-covering-private-channels",
@@ -224708,8 +224708,8 @@
       "slug": "dathere-qsv",
       "platform": "github",
       "source_url": "https://github.com/dathere/qsv",
-      "source_version": "3d863757",
-      "content_hash": "b80d955dac418b3a83f3ea963022a7c066cc968b320266c5a93aa05ba806b9ee",
+      "source_version": "b921759f",
+      "content_hash": "a6979822a34b9b147be2b1dfc7a7b55d6725ea695a2a5cbedaa8194e60c38864",
       "dossier_path": "07_PROJECT_LEARNING/dathere-qsv-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/dathere-qsv-learnings.md",
       "promoted_rules": [
@@ -225347,6 +225347,11 @@
           "number": 15940,
           "title": "reject --pairwise when the CSV has no header row",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15994,
+          "title": "bump arrow; proc-macro2",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -225354,7 +225359,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-25T17:19:16.101Z",
+      "verified_at": "2026-12-26T02:29:22.115Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -227152,10 +227157,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-architecture-intelligence-dathere-qsv-core-invariants.md",
       "title": "Architecture Intelligence: dathere/qsv Core Invariants",
       "repository": "dathere/qsv",
-      "source_version": "8497fa1d",
-      "content_hash": "a8f8e9baadba3ab915f5cbe127361c54c8e348fb2c1d535018635dd95b2001ad",
+      "source_version": "b921759f",
+      "content_hash": "33b439ea3725997664081cf871b3f5a7b06e95b13272217a861643f2de8914e2",
       "domain_letter": "G",
-      "persisted_at": "2026-12-25T19:47:57.475Z"
+      "persisted_at": "2026-12-26T02:29:23.757Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-h3-learnings-core-invariant": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-h3-learnings-core-invariant",
@@ -227225,9 +227230,9 @@
       "title": "Architecture Intelligence: dathere-qsv-learnings Core Invariants",
       "repository": "dathere-qsv-learnings",
       "source_version": "HEAD",
-      "content_hash": "7fd4af07def662598454fe603242ef4238fe0ea600f8e3f47ee039971746feff",
+      "content_hash": "7b3d4cb7a00d6d9c09d2f000d72a28ab0f5a673ef4a209aeaf7077da73a56300",
       "domain_letter": "G",
-      "persisted_at": "2026-12-25T19:48:15.549Z"
+      "persisted_at": "2026-12-26T02:30:20.685Z"
     },
     "learn-huggingface-qwen-qwen3-8-flash-next": {
       "learning_id": "learn-huggingface-qwen-qwen3-8-flash-next",
@@ -275594,9 +275599,9 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "7c922a030edf353e87318faf30fc06100569c0ef3e679d0250c6f4a98fe37a8c",
+      "content_hash": "0459c8ecf96f35a215835540ece570db72404f04863cfc19b33b3cc55dd05cfb",
       "domain_letter": "D",
-      "persisted_at": "2026-12-26T01:28:58.100Z"
+      "persisted_at": "2026-12-26T02:30:24.148Z"
     },
     "learn-github-prof18-feed-flow": {
       "learning_id": "learn-github-prof18-feed-flow",
@@ -554958,8 +554963,8 @@
       "slug": "bee-san-ciphey",
       "platform": "github",
       "source_url": "https://github.com/bee-san/Ciphey",
-      "source_version": "69c3c698",
-      "content_hash": "f104d175d9a4df73496b67b582d66d067eb268c6b59352b62b0bc55e4fdc2e9f",
+      "source_version": "8df2681f",
+      "content_hash": "b2ea99d6b634b830f71caaf6130611a601985be1cb96004a2e9ba3bfa0267b56",
       "dossier_path": "07_PROJECT_LEARNING/bee-san-ciphey-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/bee-san-ciphey-learnings.md",
       "promoted_rules": [
@@ -555024,7 +555029,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-25T19:47:51.268Z",
+      "verified_at": "2026-12-26T02:29:15.544Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -555066,10 +555071,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-bee-san-ciphey-architecture-intelligence-bee-san-ciphey-core-invariants.md",
       "title": "Architecture Intelligence: bee-san/Ciphey Core Invariants",
       "repository": "bee-san/Ciphey",
-      "source_version": "69c3c698",
-      "content_hash": "d31040ac92a7af2335d26e17eb119b33a2af8336a030cd9899056394c0dfd1ee",
+      "source_version": "8df2681f",
+      "content_hash": "ca917fe296f4797b5012eda19561411ad489cf997feaaec17ea92a6a283156ee",
       "domain_letter": "G",
-      "persisted_at": "2026-12-25T19:47:52.594Z"
+      "persisted_at": "2026-12-26T02:29:16.787Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-bee-san-ciphey": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-bee-san-ciphey",
@@ -555129,9 +555134,9 @@
       "title": "Architecture Intelligence: bee-san-ciphey-learnings Core Invariants",
       "repository": "bee-san-ciphey-learnings",
       "source_version": "HEAD",
-      "content_hash": "e06d3590c680fe3388a40500445ed461923fafe3ce7bb8ab761007c42a6cf0e7",
+      "content_hash": "bf4060d14da12472aed8bda4ab1099e252b39174b22a2768bd69b8a395224cca",
       "domain_letter": "G",
-      "persisted_at": "2026-12-25T19:48:07.864Z"
+      "persisted_at": "2026-12-26T02:30:13.164Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-bee-san-ciphey-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-bee-san-ciphey-learnings",
@@ -573207,13 +573212,13 @@
       "item_id": "candidate_directive-index-skip-password-protected-pdfs-and-unsupported-security-handlers",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-QZYD-index-skip-password-protected-pdfs-and-unsupported-security-handlers.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-XZY8-index-skip-password-protected-pdfs-and-unsupported-security-handlers.md",
       "title": "index): skip password-protected PDFs and unsupported security handlers",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "c7ea881457ecd0d9c35dec9cec245b9aa55947bf846e276c5072e494da8504d6",
+      "content_hash": "626fe6e32a5178a434489a8ca7687d8ea1011bd13d7844d79b7457bac5652ad6",
       "domain_letter": "D",
-      "persisted_at": "2026-12-26T01:28:57.734Z"
+      "persisted_at": "2026-12-26T02:30:23.553Z"
     },
     "candidate_directive-worker-stop-saving-a-cut-off-page-when-monolith-is-killed-before-it-finishes": {
       "item_id": "candidate_directive-worker-stop-saving-a-cut-off-page-when-monolith-is-killed-before-it-finishes",
@@ -579362,6 +579367,44 @@
       "content_hash": "dd8884e38010cb450497ce1ec8d9279c9c9bc5f8c880d9f8060c1a8e35e4cc05",
       "domain_letter": "H",
       "persisted_at": "2026-12-26T02:12:23.382Z"
+    },
+    "rule-15994": {
+      "learning_id": "rule-15994",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15994,
+      "title": "bump arrow; proc-macro2",
+      "source_url": "https://github.com/dathere/qsv",
+      "source_version": "b921759f",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-26T02:29:22.115Z"
+    },
+    "candidate_directive-bump-arrow-proc-macro2": {
+      "item_id": "candidate_directive-bump-arrow-proc-macro2",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-WPE7-bump-arrow-proc-macro2.md",
+      "title": "bump arrow; proc-macro2",
+      "repository": "dathere/qsv",
+      "source_version": "b921759f",
+      "content_hash": "c41626c342c3c02947d750fd10ef0839a2e43d93998bb687fddae8a4f6b4e5a7",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-26T02:29:23.217Z"
+    },
+    "candidate_directive-deps-bump-arrow-proc-macro2": {
+      "item_id": "candidate_directive-deps-bump-arrow-proc-macro2",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-XX9V-deps-bump-arrow-proc-macro2.md",
+      "title": "deps: bump arrow; proc-macro2",
+      "repository": "dathere-qsv-learnings",
+      "source_version": "HEAD",
+      "content_hash": "02ed0a9d1f011487282476af4b48d981bea073a5317410225ae2989d331a8ad6",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-26T02:30:20.084Z"
     }
   },
   "ai-builder-brain": {
