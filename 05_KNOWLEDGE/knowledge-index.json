@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-26T22:09:56.465Z",
+  "last_updated": "2026-12-26T22:30:24.266Z",
   "total_verified_learnings": 9426,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -212682,7 +212682,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-Coder-GGUF",
       "source_version": "hf-ista-daslab-qwen3.8-flash-next-gsq-rco-coder-gguf",
-      "content_hash": "6317320bc7a2e4ba13fab695ec90bc4433cf5bf8d4b32266149ca540d8eb8170",
+      "content_hash": "0a4ce91954fb4fc77e33e3ce3dc6ab5d7dd28c95668412af97bb67284e0a7082",
       "dossier_path": "07_PROJECT_LEARNING/hf-ista-daslab-qwen3.8-flash-next-gsq-rco-coder-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-ista-daslab-qwen3.8-flash-next-gsq-rco-coder-gguf-learnings.md",
       "promoted_rules": [],
@@ -212691,7 +212691,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-24T02:07:22.316Z",
+      "verified_at": "2026-12-26T22:30:05.660Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -212708,9 +212708,9 @@
       "title": "Research & Knowledge Intelligence: ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-Coder-GGUF Core Invariants",
       "repository": "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-Coder-GGUF",
       "source_version": "hf-ista-daslab-qwen3.8-flash-next-gsq-rco-coder-gguf",
-      "content_hash": "82e177bff673be2ce7e9a8d56a9ba9f0504e193fab10a425eb57c8fb9b54a11d",
+      "content_hash": "c1b81b2a6cc0153211c11fd549166d0545a77b64963b5169bf8ad042ccd5ba4d",
       "domain_letter": "D",
-      "persisted_at": "2026-12-24T02:07:23.109Z"
+      "persisted_at": "2026-12-26T22:30:06.817Z"
     },
     "learn-github-grpc-grpc-rust": {
       "learning_id": "learn-github-grpc-grpc-rust",
@@ -213553,9 +213553,9 @@
       "title": "Research & Knowledge Intelligence: hf-ista-daslab-qwen3.8-flash-next-gsq-rco-coder-gguf-learnings Core Invariants",
       "repository": "hf-ista-daslab-qwen3.8-flash-next-gsq-rco-coder-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "c67c1c588b5830248252227e953249b5ea7753fa582be95cc1a33415d41f1331",
+      "content_hash": "82d8e3971141dd449443db9fabf622d95e8293406f597f598b715167fd36b3db",
       "domain_letter": "D",
-      "persisted_at": "2026-12-24T02:07:36.851Z"
+      "persisted_at": "2026-12-26T22:30:18.350Z"
     },
     "domain_intelligence-content-information-intelligence-mattermost-mattermost-learnings-core-invariants": {
       "item_id": "domain_intelligence-content-information-intelligence-mattermost-mattermost-learnings-core-invariants",
@@ -223365,9 +223365,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "68e3e5ef07df0cc0bfe5c8b36fbf40371b2caecdc18795f76b04c88572b47520",
+      "content_hash": "cabc6bf2ea14417b67fbded5d2d0a7fb21df993382aca6843a4464ad82f3e644",
       "domain_letter": "H",
-      "persisted_at": "2026-12-26T21:20:57.495Z"
+      "persisted_at": "2026-12-26T22:30:20.523Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio",
@@ -223377,9 +223377,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-permissions-learnings",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "a62ee7158758420e83fd59b663aad149932aa32d79b2fa0ea4149c84744edfb6",
+      "content_hash": "ab4a9d0ee53faabfd6668acb0e1653f0dca5897453bcba0fb60fdd9f74ff9463",
       "domain_letter": "K",
-      "persisted_at": "2026-12-26T21:20:57.912Z"
+      "persisted_at": "2026-12-26T22:30:21.026Z"
     },
     "learn-huggingface-hexgrad-kokoro-82m": {
       "learning_id": "learn-huggingface-hexgrad-kokoro-82m",
@@ -486378,13 +486378,13 @@
       "item_id": "candidate_directive-docs-fix-typos-in-readme",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-BWL6-docs-fix-typos-in-readme.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-T4QI-docs-fix-typos-in-readme.md",
       "title": "docs: fix typos in README",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "2ceb5086a7ac8f050884f7b4b9bd171c89235e591d56f1494fc6d20d1f7306b1",
+      "content_hash": "6162369b7baae295f67ec50b7c190da28e58e4616467f68eb96d1472f50f98ff",
       "domain_letter": "I",
-      "persisted_at": "2026-12-26T21:20:57.019Z"
+      "persisted_at": "2026-12-26T22:30:19.963Z"
     },
     "candidate_directive-deps-bump-github-codeql-action-upload-sarif-from-4-39-4-to-4-39-5": {
       "item_id": "candidate_directive-deps-bump-github-codeql-action-upload-sarif-from-4-39-4-to-4-39-5",
@@ -546704,13 +546704,13 @@
       "item_id": "candidate_directive-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-D8RQ-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-T774-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
       "title": "agent): give the darwin-x64 plugin smoke a rosetta-sized handshake budget",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "cdd12c4b615d65d96c4222a905d0f4d79eac1bc7150c3556a0153863002810a7",
+      "content_hash": "1b159a014657c1c121259e2fb40c6815e34fb533d81a391bb8bc02f49bde3ddc",
       "domain_letter": "H",
-      "persisted_at": "2026-12-26T20:26:00.231Z"
+      "persisted_at": "2026-12-26T22:30:23.153Z"
     },
     "domain_intelligence-technical-construction-intelligence-zseven-w-op-studio-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zseven-w-op-studio-learnings-core-invariants",
@@ -546720,9 +546720,9 @@
       "title": "Technical Construction Intelligence: zseven-w-op-studio-learnings Core Invariants",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "e2d39cb94a298efa39e6c000ff09d7e62bdc5f04d01c839d139978370b170295",
+      "content_hash": "9c885d1963286dfa34341925e69fb28849329752702109d175920492b93b0675",
       "domain_letter": "H",
-      "persisted_at": "2026-12-26T20:26:00.711Z"
+      "persisted_at": "2026-12-26T22:30:23.735Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-op-studio-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-op-studio-learnings",
@@ -546732,9 +546732,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-op-studio-learnings",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "651768c662123f5ec79261b031b6dd6af2d02a3db91c2d0cebfc37d7e0b0bca0",
+      "content_hash": "43a34e6ec613f1e420bfcbf6bcb1aedc6e51c79b28b5a9ff93b92c56009271d3",
       "domain_letter": "K",
-      "persisted_at": "2026-12-26T20:26:01.134Z"
+      "persisted_at": "2026-12-26T22:30:24.266Z"
     },
     "candidate_directive-transport-commons-do-not-match-object-prototype-members-in-router-lookups": {
       "item_id": "candidate_directive-transport-commons-do-not-match-object-prototype-members-in-router-lookups",

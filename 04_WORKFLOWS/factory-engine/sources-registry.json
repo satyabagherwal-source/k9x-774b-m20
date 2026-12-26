@@ -57,17 +57,17 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-26T21:20:49.130Z",
+    "lastChecked": "2026-12-26T22:30:17.364Z",
     "revisionIdentifier": "a397b067",
-    "lastVerified": "2026-12-26T21:20:49.130Z"
+    "lastVerified": "2026-12-26T22:30:17.364Z"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-26T22:09:05.382Z",
-    "lastVerified": "2026-12-26T22:09:05.382Z",
+    "lastChecked": "2026-12-26T22:30:17.372Z",
+    "lastVerified": "2026-12-26T22:30:17.372Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -817,9 +817,9 @@
   "mimblewimble-grin": {
     "name": "grin",
     "officialUrl": "https://github.com/mimblewimble/grin",
-    "lastChecked": "2026-12-26T12:08:22.197Z",
+    "lastChecked": "2026-12-26T22:30:12.357Z",
     "revisionIdentifier": "f3cb6f80",
-    "lastVerified": "2026-12-26T12:08:22.197Z"
+    "lastVerified": "2026-12-26T22:30:12.357Z"
   },
   "chroma-core-chroma": {
     "name": "chroma",
@@ -2596,5 +2596,50 @@
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "clementtsang-bottom": {
+    "name": "bottom",
+    "officialUrl": "https://github.com/ClementTsang/bottom",
+    "lastChecked": "2026-12-26T22:30:02.356Z",
+    "revisionIdentifier": "3b04192e",
+    "lastVerified": "2026-12-26T22:30:02.356Z"
+  },
+  "hf-ista-daslab-qwen3.8-flash-next-gsq-rco-coder-gguf": {
+    "name": "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-Coder-GGUF",
+    "officialUrl": "https://huggingface.co/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-Coder-GGUF",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-26T22:30:04.905Z",
+    "lastVerified": "2026-12-26T22:30:04.905Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-ista-daslab-qwen3-8-flash-next-gsq-rco-coder-gguf",
+    "contentHash": "0a4ce91954fb4fc77e33e3ce3dc6ab5d7dd28c95668412af97bb67284e0a7082",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "devhubapp-devhub": {
+    "name": "devhub",
+    "officialUrl": "https://github.com/devhubapp/devhub",
+    "lastChecked": "2026-12-26T22:30:07.838Z",
+    "revisionIdentifier": "1d0d66a3",
+    "lastVerified": "2026-12-26T22:30:07.838Z"
+  },
+  "aliyuncontainerservice-pouch": {
+    "name": "pouch",
+    "officialUrl": "https://github.com/AliyunContainerService/pouch",
+    "lastChecked": "2026-12-26T22:30:09.867Z",
+    "revisionIdentifier": "ba854f2d",
+    "lastVerified": "2026-12-26T22:30:09.867Z"
+  },
+  "vearch-vearch": {
+    "name": "vearch",
+    "officialUrl": "https://github.com/vearch/vearch",
+    "lastChecked": "2026-12-26T22:30:14.841Z",
+    "revisionIdentifier": "bae78b18",
+    "lastVerified": "2026-12-26T22:30:14.841Z"
   }
 }

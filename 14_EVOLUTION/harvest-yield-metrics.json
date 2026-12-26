@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-26T22:09:00.895Z",
-  "total_cycles_completed": 20697,
-  "total_learnings_persisted": 20697,
+  "last_updated": "2026-12-26T22:30:06.305Z",
+  "total_cycles_completed": 20698,
+  "total_learnings_persisted": 20698,
   "total_rules_promoted": 17402,
   "history": [
-    {
-      "timestamp": "2026-12-25T15:57:54.795Z",
-      "repository": "LLPhant/LLPhant",
-      "learningId": "learn-github-llphant-llphant",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-25T15:58:51.593Z",
       "repository": "NucleoidAI/Nucleoid",
@@ -1403,6 +1396,13 @@
       "repository": "lioensky/VCPToolBox",
       "learningId": "learn-github-lioensky-vcptoolbox",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-26T22:30:06.305Z",
+      "repository": "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-Coder-GGUF",
+      "learningId": "learn-huggingface-ista-daslab-qwen3-8-flash-next-gsq-rco-coder-gguf",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]
