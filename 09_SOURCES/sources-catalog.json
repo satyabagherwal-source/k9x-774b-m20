@@ -215,8 +215,8 @@
     "sourceUrl": "https://huggingface.co/black-forest-labs/FLUX.1-dev",
     "sourceVersion": "hf-black-forest-labs-flux.1-dev",
     "license": "Open-Source",
-    "contentHash": "7eed673070e8e02c28a510ef9b95020c389617decd92566fc2100b4ad31b5558",
-    "lastHarvestedAt": "2026-12-23T17:59:57.854Z",
+    "contentHash": "904d8c242c5776184325cbc11726b1b4ff2c191aebb59045305e4b4f4bd8ced7",
+    "lastHarvestedAt": "2026-12-26T10:44:07.418Z",
     "learningId": "learn-huggingface-black-forest-labs-flux-1-dev"
   },
   "hf-francisring-prism": {
@@ -2193,10 +2193,10 @@
     "repository": "react-hook-form/react-hook-form",
     "platform": "github",
     "sourceUrl": "https://github.com/react-hook-form/react-hook-form",
-    "sourceVersion": "2b16801d",
+    "sourceVersion": "6b1712d6",
     "license": "MIT",
-    "contentHash": "be9c75c55162b76143e11ee6f93c19321181dc93932c7a4ca5330b9d8b689b04",
-    "lastHarvestedAt": "2026-12-23T13:05:50.228Z",
+    "contentHash": "b4621d4fb73267547bfde150051b47db1f62ee4dbca29a7946f4a86938ae8a13",
+    "lastHarvestedAt": "2026-12-26T10:43:09.027Z",
     "learningId": "learn-github-react-hook-form-react-hook-form"
   },
   "higress-group-higress": {

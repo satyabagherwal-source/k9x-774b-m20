@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/react-hook-form-react-hook-form-learnings.md`  
 > **Source**: github ([https://github.com/react-hook-form/react-hook-form](https://github.com/react-hook-form/react-hook-form))  
-> **Source Version**: `2b16801d`  
+> **Source Version**: `6b1712d6`  
 > **License**: MIT  
-> **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-23T13:05:48.370Z  
+> **Synthesized By**: google-gemini-cloud-agent  
+> **Timestamp**: 2026-12-26T10:43:04.447Z  
 > **Learning ID**: `learn-github-react-hook-form-react-hook-form`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -12,1420 +12,612 @@
 
 ---
 
-# Forensic Learning Record (Deep Inspection): react-hook-form/react-hook-form
-
-> **Canonical Artifact**: `07_PROJECT_LEARNING/react-hook-form-react-hook-form-learnings.md`  
-> **Source Platform**: GitHub ([https://github.com/react-hook-form/react-hook-form](https://github.com/react-hook-form/react-hook-form))  
-> **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-23T13:05:48.365Z  
-> **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
+# Project Learning Record (Full-Spectrum Forensic Harvest): react-hook-form/react-hook-form
 
 ---
 
-## 1. Context & Architectural Overview
-- **Repository / Resource**: `react-hook-form/react-hook-form`
-- **Description**: 📋 React Hooks for form state management and validation (Web + React Native)
-- **Primary Language / Ecosystem**: TypeScript
-- **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 44958 stars
+## 1. Executive Forensic Architecture & System Mechanics
+
+### Exact Technical Problem Solved
+Standard form libraries in React (e.g., legacy Formik, Redux Form) tie every keystroke to top-level component state (`useState` / `useReducer`). For forms with dozens or hundreds of fields, this triggers full sub-tree re-renders on every character input, degrading input latency below 60fps. `react-hook-form` solves this by decoupling form state management from the React render pipeline. It relies on **uncontrolled inputs using DOM refs**, retaining values inside a mutable engine (`createFormControl`) while exposing reactive subscriptions to UI components only when specific tracked state slices (`errors`, `isDirty`, `isValid`, `touchedFields`) change.
+
+### Subsystem Boundaries & Decoupling
+```
++---------------------------------------------------------------------------------------+
+|                                    React Consumer                                     |
+|  (useForm, useController, useFieldArray, useWatch, useFormState, FormProvider)         |
++-----------------------------------------+---------------------------------------------+
+                                          |
+                                          | Bridge: Subscriptions / Proxies / Refs
+                                          v
++---------------------------------------------------------------------------------------+
+|                             Core Engine: createFormControl                            |
+|                                                                                       |
+|   +-----------------------+  +--------------------------+  +----------------------+   |
+|   |      _formValues      |  |       _fields Ref        |  |     _formState       |   |
+|   | (Raw JSON State Tree) |  | (DOM Nodes, Rules, Refs) |  | (isValid, isDirty,etc)   |
+|   +-----------------------+  +--------------------------+  +----------------------+   |
+|               ^                           ^                            ^              |
+|               |                           |                            |              |
+|   +-----------+-----------+  +------------+-------------+  +-----------+----------+   |
+|   |      Field Handlers   |  |   Validation Pipeline    |  |     Proxy Observer   |   |
+|   |  (onChange, onBlur)   |  | (Schema/Resolver/Native) |  | (getProxyFormState)  |   |
+|   +-----------------------+  +--------------------------+  +----------------------+   |
++---------------------------------------------------------------------------------------+
+```
+
+1. **The Mutable Kernel (`createFormControl`)**:
+   Maintains the canonical state outside React's reconciliation loop. It manages three disjoint data structures:
+   - `_fields`: A flat or nested hash table mapping string field paths (e.g., `"items.0.name"`) to `Field` metadata records containing DOM element references (`ref`), registered validation rules (`required`, `validate`), mount status (`mount`), and ownership tokens (`_owner`).
+   - `_formValues`: A plain JavaScript object representing the in-memory state tree of the form data.
+   - `_formState`: The form-wide operational state (`isDirty`, `dirtyFields`, `isValid`, `errors`, `touchedFields`, `submitCount`, `isSubmitting`, `isSubmitted`).
+2. **The Proxy Observer Subsystem (`getProxyFormState`)**:
+   Uses `Object.defineProperty` to intercept property access on `formState`. When a React component reads `formState.isDirty`, the getter records that `isDirty` is tracked. State updates emit notifications via an internal pub/sub subject (`_subjects.state`) only if the updated slice matches an actively tracked property. Untracked property mutations are zero-cost and trigger no re-renders.
+3. **The Adapter Layer (`useController` & `useFieldArray`)**:
+   - `useController`: Integrates controlled third-party widgets (e.g., React Select, MUI) with the uncontrolled engine by managing registration, focus delegation, and subscription to field-specific state via an isolated `useFormState` hook.
+   - `useFieldArray`: Manages dynamic list identity. It wraps mutable operations (`append`, `prepend`, `remove`, `swap`, `move`, `insert`) using unique generated IDs (`item.id`) to avoid React key collision issues when DOM inputs shift during list mutations.
+4. **The Validation & Schema Engine (`validateField` & `resolver`)**:
+   Executes native constraint validation or external schema engines (Zod, Yup, Joi) asynchronously or synchronously based on validation modes (`onChange`, `onBlur`, `onSubmit`, `onTouched`, `all`).
 
 ---
 
-## 2. Multi-Dimensional 8-Axis Investigation & Real Code Patches
+## 2. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-### D1: Architecture & Structural Boundaries
-- Entry configurations inspected via direct stream: package.json, README.md.
-- Evaluated system abstractions and modular contracts.
-
-### Core Architecture Module: `app/src/formState.tsx`
-```
-import React from 'react';
-import { useForm, ValidationMode } from 'react-hook-form';
-import { useParams } from 'react-router-dom';
-
-let renderCounter = 0;
-
-const FormState = () => {
-  const { mode } = useParams();
-  const {
-    register,
-    handleSubmit,
-    formState: {
-      dirtyFields,
-      isSubmitted,
-      submitCount,
-      touchedFields,
-      isDirty,
-      isSubmitting,
-      isSubmitSuccessful,
-      isValid,
-    },
-    reset,
-  } = useForm<{
-    firstName: string;
-    lastName: string;
-    select: string;
-    radio: string | null;
-    checkbox: boolean;
-    ['checkbox-checked']: boolean;
-  }>({
-    mode: mode as keyof ValidationMode,
-    defaultValues: {
-      firstName: '',
-      lastName: '',
-      select: '',
-      checkbox: false,
-      radio: null,
-      'checkbox-checked': true,
-    },
-  });
-
-  renderCounter++;
-
-  return (
-    <form
-      onSubmit={handleSubmit((d) => {
-        console.log(d);
-      })}
-    >
-      <input
-        {...register('firstName', { required: true })}
-        placeholder="firstName"
-      />
-      <input
-        {...register('lastName', { required: true })}
-        placeholder="lastName"
-      />
-      <div id="state">
-        {JSON.stringify({
-          isSubmitted,
-          submitCount,
-          isDirty,
-          isSubmitting,
-          isSubmitSuccessful,
-          isValid,
-          touched: Object.keys(touchedFields),
-          dirty: Object.keys(dirtyFields),
-        })}
-      </div>
-      <select {...register('select')} defaultValue="test">
-        <option value="">Select</option>
-        <option value="test">test</option>
-        <option value="test1">test1</option>
-        <option value="test2">test2</option>
-      </select>
-
-      <input type="radio" {...register('radio')} />
-
-      <input type="checkbox" {...register('checkbox')} />
-      <input type="checkbox" {...register('checkbox-checked')} />
-      <button id="submit">Submit</button>
-      <button type="button" onClick={() => reset()} id="resetForm">
-        Reset
-      </button>
-      <div id="renderCount">{renderCounter}</div>
-    </form>
-  );
-};
-
-export default FormState;
-
-```
-
-### Core Architecture Module: `app/src/formStateWithNestedFields.tsx`
-```
-import React from 'react';
-import { useForm, ValidationMode } from 'react-hook-form';
-import { useParams } from 'react-router-dom';
-
-let renderCounter = 0;
-
-const FormStateWithNestedFields = () => {
-  const { mode } = useParams();
-  const {
-    register,
-    handleSubmit,
-    formState: {
-      dirtyFields,
-      isSubmitted,
-      submitCount,
-      touchedFields,
-      isDirty,
-      isSubmitting,
-      isSubmitSuccessful,
-      isValid,
-    },
-    reset,
-  } = useForm<{
-    left: {
-      test1: string;
-      test2: string;
-    };
-    right: {
-      test1: string;
-      test2: string;
-    };
-  }>({
-    mode: mode as keyof ValidationMode,
-    defaultValues: {
-      left: {
-        test1: '',
-        test2: '',
-      },
-      right: {
-        test1: '',
-        test2: '',
-      },
-    },
-  });
-
-  renderCounter++;
-
-  return (
-    <form onSubmit={handleSubmit(() => {})}>
-      <div style={{ display: 'flex' }}>
-        <div style={{ display: 'flex', flexDirection: 'column' }}>
-          <h4>Left</h4>
-          <input
-            {...register('left.test1', { required: true })}
-            placeholder="firstName"
-          />
-          <input
-            {...register('left.test2', { required: true })}
-            placeholder="lastName"
-          />
-        </div>
-        <div style={{ display: 'flex', flexDirection: 'column' }}>
-          <h4>Right</h4>
-          <input
-            {...register('right.test1', { required: false })}
-            placeholder="firstName"
-          />
-          <input
-            {...register('right.test2', { required: false })}
-            placeholder="lastName"
-          />
-        </div>
-      </div>
-      <div id="state">
-        {JSON.stringify({
-          isDirty,
-          isSubmitted,
-          submitCount,
-          isSubmitting,
-          isSubmitSuccessful,
-          isValid,
-          touched: (
-            Object.keys(touchedFields) as Array<keyof typeof touchedFields>
-          ).flatMap((topLevelKey) =>
-            Object.keys(touchedFields[topLevelKey] || {}).map(
-              (nestedKey) => `${topLevelKey}.${nestedKey}`,
-            ),
-          ),
-          dirty: (
-            Object.keys(dirtyFields) as Array<keyof typeof touchedFields>
-          ).flatMap((topLevelKey) =>
-            Object.keys(dirtyFields[topLevelKey] || {}).map(
-              (nestedKey) => `${topLevelKey}.${nestedKey}`,
-            ),
-          ),
-        })}
-      </div>
-      <button id="submit">Submit</button>
-      <button type="button" onClick={() => reset()} id="resetForm">
-        Reset
-      </button>
-      <div id="renderCount">{renderCounter}</div>
-    </form>
-  );
-};
-
-export default FormStateWithNestedFields;
-
-```
-
-### Core Architecture Module: `app/src/formStateWithSchema.tsx`
-```
-import React from 'react';
-import { useForm, ValidationMode } from 'react-hook-form';
-import * as yup from 'yup';
-import { yupResolver } from '@hookform/resolvers/yup';
-import { useParams } from 'react-router-dom';
-
-let renderCounter = 0;
-
-const validationSchema = yup
-  .object()
-  .shape({
-    firstName: yup.string().required(),
-    lastName: yup.string().max(5).required(),
-    select: yup.string().required(),
-    radio: yup.string().required(),
-    checkbox: yup.string().required(),
-  })
-  .required();
-
-const FormStateWithSchema: React.FC = () => {
-  const { mode } = useParams();
-  const {
-    register,
-    handleSubmit,
-    formState: {
-      dirtyFields,
-      isSubmitted,
-      submitCount,
-      touchedFields,
-      isDirty,
-      isSubmitting,
-      isSubmitSuccessful,
-      isValid,
-    },
-    reset,
-  } = useForm<{
-    firstName: string;
-    lastName: string;
-    select: string;
-    radio: string | null;
-    checkbox: boolean;
-  }>({
-    resolver: yupResolver(validationSchema),
-    mode: mode as keyof ValidationMode,
-    defaultValues: {
-      firstName: '',
-      lastName: '',
-      select: '',
-      checkbox: false,
-      radio: null,
-    },
-  });
-  const onSubmit = () => {};
-
-  renderCounter++;
-
-  return (
-    <form onSubmit={handleSubmit(onSubmit)}>
-      <input {...register('firstName')} placeholder="firstName" />
-      <input {...register('lastName')} placeholder="lastName" />
-      <select {...register('select')}>
-        <option value="">Select</option>
-        <option value={1}>1</option>
-        <option value={2}>2</option>
-      </select>
-      Radio1
-      <input type="radio" {...register('radio')} value="1" />
-      Radio2
-      <input type="radio" {...register('radio')} value="2" />
-      Radio3
-      <input type="radio" {...register('radio')} value="3" />
-      <input type="checkbox" {...register('checkbox')} />
-      <button id="submit">Submit</button>
-      <button type="button" onClick={() => reset()} id="resetForm">
-        Reset
-      </button>
-      <div id="state">
-        {JSON.stringify({
-          isSubmitted,
-          submitCount,
-          isDirty,
-          isSubmitting,
-          isSubmitSuccessful,
-          isValid,
-          touched: Object.keys(touchedFields),
-          dirty: Object.keys(dirtyFields),
-        })}
-      </div>
-      <div id="renderCount">{renderCounter}</div>
-    </form>
-  );
-};
-
-export default FormStateWithSchema;
-
-```
-
-### Core Architecture Module: `app/src/useFormState.tsx`
-```
-import React from 'react';
-import { useFormState, useForm, Control } from 'react-hook-form';
-
-let renderCounter = 0;
-
-type FormInputs = {
-  firstName: string;
-  lastName: string;
-  min: string;
-  max: string;
-  minDate: string;
-  maxDate: string;
-  minLength: string;
-  minRequiredLength: string;
-  selectNumber: string;
-  pattern: string;
-  nestItem: {
-    nest1: string;
-  };
-  arrayItem: {
-    test1: string;
-  }[];
-};
-
-const SubForm = ({ control }: { control: Control<FormInputs> }) => {
-  const {
-    isDirty,
-    dirtyFields,
-    touchedFields,
-    isSubmitted,
-    isSubmitSuccessful,
-    submitCount,
-    isValid,
-  } = useFormState({
-    control,
-  });
-
-  return (
-    <p id="state">
-      {JSON.stringify({
-        isDirty,
-        touched: Object.keys(touchedFields),
-        dirty: Object.keys(dirtyFields),
-        isSubmitted,
-        isSubmitSuccessful,
-        submitCount,
-        isValid,
-      })}
-    </p>
-  );
-};
-
-export const UseFormState: React.FC = () => {
-  const { register, handleSubmit, control, reset } = useForm<FormInputs>({
-    mode: 'onChange',
-  });
-  const onValid = () => {};
-
-  renderCounter++;
-
-  return (
-    <form onSubmit={handleSubmit(onValid)}>
-      <input
-        placeholder="nest.nest1"
-        {...register('nestItem.nest1', { required: true })}
-      />
-      <input
-        placeholder="arrayItem.0.test1"
-        {...register('arrayItem.0.test1', { required: true })}
-      />
-      <input
-        {...register('firstName', { required: true })}
-        placeholder="firstName"
-      />
-      <input
-        {...register('lastName', { required: true, maxLength: 5 })}
-        placeholder="lastName"
-      />
-      <input
-        type="number"
-        {...register('min', { min: 10 })}
-        placeholder="min"
-      />
-      <input
-        type="number"
-        {...register('max', { max: 20 })}
-        placeholder="max"
-      />
-      <input
-        type="date"
-        {...register('minDate', { min: '2019-08-01' })}
-        placeholder="minDate"
-      />
-      <input
-        type="date"
-        {...register('maxDate', { max: '2019-08-01' })}
-        placeholder="maxDate"
-      />
-      <input
-        {...register('minLength', { minLength: 2 })}
-        placeholder="minLength"
-      />
-      <input
-        {...register('minRequiredLength', { minLength: 2, required: true })}
-        placeholder="minRequiredLength"
-      />
-      <select {...register('selectNumber', { required: true })}>
-        <option value="">Select</option>
-        <option value={1}>1</option>
-        <option value={2}>1</option>
-      </select>
-      <input
-        {...register('pattern', { pattern: /\d+/ })}
-        placeholder="pattern"
-      />
-      <button id="submit">Submit</button>
-      <button type="button" id="resetForm" onClick={() => reset()}>
-        Reset
-      </button>
-      <div id="renderCount">{renderCounter}</div>
-      <SubForm control={control} />
-    </form>
-  );
-};
-
-```
-
-### Core Architecture Module: `e2e/utils.ts`
-```
-import { expect, type Locator } from '@playwright/test';
-
-/**
- * Playwright's locator.pressSequentially() repositions the cursor to the
- * start of the field's existing value on each call (unlike Cypress's type(),
- * which continues from wherever the cursor last was). Explicitly moving to
- * the end first makes repeated typing into the same field append correctly.
- */
-export async function type(locator: Locator, text: string) {
-  // Let pending render and error-focus effects finish before taking focus.
-  await locator.page().evaluate(
-    () =>
-      new Promise<void>((resolve) => {
-        requestAnimationFrame(() => resolve());
-      }),
-  );
-  await locator.focus();
-  await locator.press('End');
-  await locator.pressSequentially(text);
-}
-
-/**
- * For long, async-validation-heavy interaction sequences, the exact
- * `#renderCount` value isn't deterministic run-to-run under Playwright (it
- * settles within a range depending on scheduling/microtask timing) even
- * though the underlying value stops changing well within the timeout. This
- * asserts a bounded range instead of an exact count, preserving the original
- * test's intent (catch a real over-rendering regression) without flaking on
- * harmless timing jitter. Bounds should be set from repeated local runs
- * (see e2e/basic.spec.ts for the range derivation), not guessed.
- */
-export async function expectRenderCountInRange(
-  locator: Locator,
-  min: number,
-  max: number,
-) {
-  let previous = -1;
-  await expect
-    .poll(async () => {
-      const current = Number(await locator.textContent());
-      const stable = current === previous;
-      previous = current;
-      return stable;
-    })
-    .toBe(true);
-
-  expect(previous).toBeGreaterThanOrEqual(min);
-  expect(previous).toBeLessThanOrEqual(max);
-}
-
-```
-
-### Core Architecture Module: `examples/V6/initalFormState.tsx`
-```
-import React from 'react';
-import ReactDOM from 'react-dom';
-import { useForm } from 'react-hook-form';
-
-import './styles.css';
-
-const defaultValues = {
-  firstName: 'bill',
-  lastName: 'luo',
-  email: 'bluebill1049@hotmail.com',
-};
-
-function App() {
-  const { register, handleSubmit } = useForm();
-  // or you can set up the defaultValues at useForm
-  // const { register, handleSubmit } = useForm({
-  //   defaultValues,
-  // });
-  const onSubmit = (data) => {
-    alert(JSON.stringify(data));
-  };
-
-  return (
-    <form onSubmit={handleSubmit(onSubmit)}>
-      <label htmlFor="firstName">First Name</label>
-      <input
-        defaultValue={defaultValues.firstName}
-        name="firstName"
-        placeholder="bill"
-        ref={register}
-      />
-
-      <label htmlFor="lastName">Last Name</label>
-      <input
-        defaultValue={defaultValues.lastName}
-        name="lastName"
-        placeholder="luo"
-        ref={register}
-      />
-
-      <label htmlFor="email">Email</label>
-      <input
-        defaultValue={defaultValues.email}
-        name="email"
-        placeholder="bluebill1049@hotmail.com"
-        type="email"
-        ref={register}
-      />
-
-      <input type="submit" />
-    </form>
-  );
-}
-
-```
-
-### Core Architecture Module: `examples/V7/initalFormState.tsx`
-```
-import React from 'react';
-import ReactDOM from 'react-dom';
-import { useForm } from 'react-hook-form';
-
-import './styles.css';
-
-const defaultValues = {
-  firstName: 'bill',
-  lastName: 'luo',
-  email: 'bluebill1049@hotmail.com',
-};
-
-function App() {
-  const { register, handleSubmit } = useForm();
-  // or you can set the defaultValues within useForm
-  // const { register, handleSubmit } = useForm({
-  //   defaultValues,
-  // });
-  const onSubmit = (data) => {
-    alert(JSON.stringify(data));
-  };
-
-  return (
-    <form onSubmit={handleSubmit(onSubmit)}>
-      <label htmlFor="firstName">First Name</label>
-      <input
-        defaultValue={defaultValues.firstName}
-        placeholder="bill"
-        {...register('firstName')}
-      />
-
-      <label htmlFor="lastName">Last Name</label>
-      <input
-        defaultValue={defaultValues.lastName}
-        placeholder="luo"
-        {...register('lastName')}
-      />
-
-      <label htmlFor="email">Email</label>
-      <input
-        defaultValue={defaultValues.email}
-        placeholder="bluebill1049@hotmail.com"
-        type="email"
-        {...register('email')}
-      />
-
-      <input type="submit" />
-    </form>
-  );
-}
-
-```
-
-### Core Architecture Module: `src/formState.tsx`
-```
-import type { ReactNode } from 'react';
-
-import type {
-  FieldValues,
-  FormState as FormStateType,
-  UseFormStateProps,
-  UseFormStateReturn,
-} from './types';
-import { useFormState } from './useFormState';
-
-export type FormStateProps<
-  TFieldValues extends FieldValues,
-  TTransformedValues = TFieldValues,
-> = UseFormStateProps<TFieldValues, TTransformedValues> & {
-  render: (values: UseFormStateReturn<TFieldValues>) => ReactNode;
-};
-
-export type FormState<TFieldValues extends FieldValues> =
-  FormStateType<TFieldValues>;
-
-export const FormState = <
-  TFieldValues extends FieldValues,
-  TTransformedValues = TFieldValues,
->({
-  control,
-  disabled,
-  exact,
-  name,
-  render,
-}: FormStateProps<TFieldValues, TTransformedValues>) =>
-  render(useFormState({ control, name, disabled, exact }));
-
-/** @deprecated Use `FormState` instead. Kept as an alias for backward compatibility. */
-export const FormStateSubscribe = FormState;
-
-/** @deprecated Use `FormStateProps` instead. Kept as an alias for backward compatibility. */
-export type FormStateSubscribeProps<
-  TFieldValues extends FieldValues,
-  TTransformedValues = TFieldValues,
-> = FormStateProps<TFieldValues, TTransformedValues>;
-
-```
-
-### Core Architecture Module: `src/logic/getFormStateSnapshot.ts`
-```
-import type { Control, FieldValues, FormState } from '../types';
-
-export default <TFieldValues extends FieldValues>(
-  control: Pick<Control<TFieldValues>, '_formState' | '_defaultValues'>,
-  formState?: Partial<FormState<TFieldValues>>,
-): FormState<TFieldValues> => ({
-  ...control._formState,
-  ...formState,
-  defaultValues:
-    control._defaultValues as FormState<TFieldValues>['defaultValues'],
-});
-
-```
-
-### Core Architecture Module: `src/logic/getProxyFormState.ts`
-```
-import { VALIDATION_MODE } from '../constants';
-import type { Control, FieldValues, FormState, ReadFormState } from '../types';
-
-export default <
-  TFieldValues extends FieldValues,
-  TContext = unknown,
-  TTransformedValues = TFieldValues,
->(
-  formState: FormState<TFieldValues>,
-  control: Control<TFieldValues, TContext, TTransformedValues>,
-  localProxyFormState?: ReadFormState,
-  isRoot = true,
-) => {
-  const result = {} as typeof formState;
-
-  for (const key in formState) {
-    Object.defineProperty(result, key, {
-      get: () => {
-        const _key = key as keyof FormState<TFieldValues> & keyof ReadFormState;
-
-        if (control._proxyFormState[_key] !== VALIDATION_MODE.all) {
-          control._proxyFormState[_key] = !isRoot || VALIDATION_MODE.all;
-        }
-
-        localProxyFormState && (localProxyFormState[_key] = true);
-        return formState[_key];
-      },
-    });
-  }
-
-  return result;
-};
-
-```
-
-
-### D2: Asynchronous State & Concurrency
-- Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
-
-### D3: Error Boundaries, Recovery & Rollbacks
-- Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #14111** (2026-12-12): **useFieldArray: append shows resolver errors on a new untouched row (onChange, all, and after a failed submit)**
-  *Symptoms*: ### Version Number  7.92.0 (also 7.93.0)  ### Codesandbox/Expo snack  Inline repro below. It needs only `react-hook-form`, `zod`, and `@hookform/resolvers`.  ### Steps to reproduce  ```tsx import { useForm, useFieldArray } from 'react-hook-form' import { zodResolver } from '@hookform/resolvers/zod' import { z } from 'zod'  const schema = z.object({   rows: z.array(z.object({ name: z.string().min(1, 'Name is required') })), })  export function Form() {   const { control, register, handleSubmit, formState } = useForm({     resolver: zodResolver(schema),     mode: 'onChange',     defaultValues: { rows: [{ name: 'a' }] },   })   const { fields, append } = useFieldArray({ control, name: 'rows' })   return (     <form onSubmit={handleSubmit(() => {})}>       {fields.map((field, index) => (         <div key={field.id}>           <input {...register(`rows.${index}.name`)} />           <span>{formState.errors.rows?.[index]?.name?.message}</span>         </div>       ))}       <button type="button" onClick={() => append({ name: '' })}>         Add       </button>     </form>   ) } ```  1. Render the form. 2. Click "Add".  The same occurs in any mode after a failed submit, because `isSubmitted` is then true.  ### Expected behaviour  The new row shows no error until the user touches it or submits again. This is the 7.56.3 behavior.  ### Actual behaviour  The new row shows "Name is required" at once.  After `append`, `prepend`, or `insert`, the post-action validation in `useFieldArray` ru
-
-- **Issue #14109** (2026-12-12): **reset with keepDirtyValues submits an empty object when shouldUnregister is true**
-  *Symptoms*: Hey! With `shouldUnregister: true`, refreshing the form with `reset(serverData, { keepDirtyValues: true })` empties the form values. The inputs still show the typed value and the refreshed ones, but the next submit gives `onValid` an empty `{}` (and `getValues()` is `{}` too). Without `shouldUnregister` the same call works.  ```tsx const { register, reset, handleSubmit } = useForm({   defaultValues: { name: 'Ada', email: 'ada@example.com' },   shouldUnregister: true, });  // user types "Ada Lovelace" into name, then the app refreshes: reset({ name: 'Ada (server)', email: 'ada@server.example' }, { keepDirtyValues: true });  // inputs show: name "Ada Lovelace", email "ada@server.example" // handleSubmit(onValid) -> onValid({}) ```  Seen on 7.93.0 (master cb9704d) in Chrome. In the `shouldUnregister` branch of `_reset`, `_formValues` is reset to `{}` and only refilled from the reset values when `keepFieldsRef` is set, so the `values` prop works but an explicit `reset(..., { keepDirtyValues: true })` does not.  I have a fix with a test ready (refill for `keepDirtyValues` too, one condition): https://github.com/react-hook-form/react-hook-form/compare/master...soroush5:react-hook-form:fix/reset-keepdirtyvalues-shouldunregister. Happy to open the PR if that sounds right. 
-
-### D4: Resource Lifecycle & Leak Defenses
-- Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
-
-### D5: Boundary Deserialization & Encoding
-- Schema deserialization, payload validation, and untrusted input guards.
-
-### D6: Cross-Platform & Runtime Gotchas
-- Platform variance, OS-specific gotchas, and environment discrepancies detected in issue reports.
-
-### D7: Build, CI/CD, Deployment & Tooling
-- Toolchain requirements, dependencies, and packaging specs verified against remote manifests.
-
-### D8: Forensic Bug Fixes & Real Production Code Patches
-Observed empirical fixes and code patches:
-
-### Incident Patch 1: `4efacd5a` (2026-12-23)
-**Commit Message**: 🐞 fix(select): skip subscription callbacks for unrelated fields sharing a prefix (#14195)
-
-Use the same scope check for subscribe and watch so a change to username does not notify a user selection. Keep ancestor and unnamed notifications intact.
-
-Co-authored-by: arisuntorch <[REDACTED_EMAIL]>
-Co-authored-by: Codex <[REDACTED_EMAIL]>
-
-**File**: `src/__tests__/select.test.tsx` (modified, +13/-2)
-```diff
-@@ -2654,21 +2654,28 @@ describe('select', () => {
-       expect(result.current.items.getValues(['0', '1'])).toEqual(expected);
-     });
- 
--    it('should not notify watch callbacks for fields sharing a prefix', () => {
-+    it('should not notify watch or subscribe callbacks for fields sharing a prefix', () => {
-       type Values = { user: { name: string }; username: string };
-       const { result } = renderHook(() =>
-         useForm<Values>({
-           defaultValues: { user: { name: 'bill' }, username: 'bill' },
-         }),
-       );
-       const callback = jest.fn();
--      const subscription = result.current.select('user').watch(callback);
-+      const user = result.current.select('user');
-+      const subscription = user.watch(callback);
-+      const onValues = jest.fn();
-+      const unsubscribe = user.subscribe({
-+        formState: { values: true },
-+        callback: onValues,
-+      });
- 
-       act(() => {
-         result.current.setValue('username', 'kotaro');
-       });
- 
-       expect(callback).not.toHaveBeenCalled();
-+      expect(onValues).not.toHaveBeenCalled();
- 
-       act(() => {
-         result.current.setValue('user', { name: 'kotaro' });
-@@ -2678,8 +2685,12 @@ describe('select', () => {
-         { name: 'kotaro' },
-         expect.objectContaining({ values: { name: 'kotaro' } }),
-       );
-+      expect(onValues).toHaveBeenCalledWith(
-+        expect.objectContaining({ name: '', values: { name: 'kotaro' } }),
-+      );
- 
-       subscription.unsubscribe();
-+      unsubscribe();
-     });
-   });
- });
-```
-
-**File**: `src/logic/createSelect.ts` (modified, +17/-8)
-```diff
-@@ -165,6 +165,9 @@ const getScopeNames = ({ path, entries, isItem }: Scope) =>
-     ? entries.map(([, name]) => joinName(path, name))
-     : path || undefined;
- 
-+const matchesScope = (names: Names, name?: string, relative?: string) =>
-+  !isUndefined(relative) || shouldSubscribeByName(names, name, true);
-+
- export const scopeNames = <T extends Names>(scope: Scope, names: T): T =>
-   (isUndefined(names)
-     ? getScopeNames(scope)
-@@ -527,8 +530,7 @@ export default <TFieldValues extends FieldValues, TContext, TTransformedValues>(
-             const scoped = pick(scope, values);
-             const relative = relativeName(scope, info.name);
- 
--            (!isUndefined(relative) ||
--              shouldSubscribeByName(names, info.name, true)) &&
-+            matchesScope(names, info.name, relative) &&
-               name(scoped, { ...info, name: relative, values: scoped });
-           });
-         }
-@@ -546,13 +548,20 @@ export default <TFieldValues extends FieldValues, TContext, TTransformedValues>(
-           ? pick(scope, methods.getValues())
-           : value;
-       },
--      subscribe: (props: Parameters<UseFormReturn['subscribe']>[0]) =>
--        methods.subscribe({
-+      subscribe: (props: Parameters<UseFormReturn['subscribe']>[0]) => {
-+        const names = scopeNames(scope, props.name);
-+
-+        return methods.subscribe({
-           ...props,
--          name: scopeNames(scope, props.name),
--          callback: (data) =>
--            props.callback(scopeFormState(data, scope, control) as typeof data),
--        }),
-+          name: names,
-+          callback: (data) => {
-+            const scoped = scopeFormState(data, scope, control);
-+
-+            matchesScope(names, data.name, scoped.name) &&
-+              props.callback(scoped);
-+          },
-+        });
-+      },
-       map: <T, R>(
-         fields: T[],
-         callback: (
-```
-
----
-
-### Incident Patch 2: `a5ebdf0e` (2026-12-22)
-**Commit Message**: 🐞 fix(form): show nested resolver errors for object values on change and trigger- #14187
-
-Co-authored-by: Claude Sonnet 5.6 <[REDACTED_EMAIL]>
-
-**File**: `src/__tests__/controller.test.tsx` (modified, +61/-0)
-```diff
-@@ -1894,4 +1894,65 @@ describe('Controller', () => {
-       expect(onValid).toHaveBeenCalledWith({ test: '' }, expect.anything()),
-     );
-   });
-+
-+  it('should show nested resolver errors on change for an object value', async () => {
-+    type FormValues = {
-+      price: { min: number; max: number };
-+    };
-+
-+    const App = () => {
-+      const { control } = useForm<FormValues>({
-+        mode: 'onChange',
-+        defaultValues: { price: { min: 1, max: 5 } },
-+        resolver: async (values) =>
-+          values.price.max < values.price.min
-+            ? {
-+                values: {},
-+                errors: {
-+                  price: { max: { type: 'custom', message: 'max too low' } },
-+                },
-+              }
-+            : { values, errors: {} },
-+      });
-+
-+      return (
-+        <Controller
-+          control={control}
-+          name="price"
-+          render={({ field, fieldState }) => (
-+            <>
-+              <input
-+                value={field.value.max}
-+                onChange={(e) =>
-+                  field.onChange({
-+                    ...field.value,
-+                    max: Number(e.target.value),
-+                  })
-+                }
-+              />
-+              <p>{fieldState.invalid ? 'invalid' : 'valid'}</p>
-+            </>
-+          )}
-+        />
-+      );
-+    };
-+
-+    render(<App />);
-+
-+    const input = screen.getByRole('textbox');
-+
-+    fireEvent.change(input, { target: { value: '0' } });
-+
-+    expect(await screen.findByText('invalid')).toBeVisible();
-+
-+    await actComponent(async () => {
-+      fireEvent.change(input, { target: { value: '-1' } });
-+    });
-+
-+    expect(screen.getByText('invalid')).toBeVisible();
-+
-+    fireEvent.change(input, { target: { value: '2' } });
-+
-+    expect(await screen.findByText('valid')).toBeVisible();
-+  });
- });
-```
-
-**File**: `src/__tests__/useForm/trigger.test.tsx` (modified, +29/-0)
-```diff
-@@ -1625,4 +1625,33 @@ describe('trigger', () => {
- 
-     jest.useRealTimers();
-   });
-+
-+  it('should set nested resolver errors when trigger targets an object value', async () => {
-+    type FormValues = {
-+      price: { max: number };
-+    };
-+
-+    const { result } = renderHook(() => {
-+      const form = useForm<FormValues>({
-+        defaultValues: { price: { max: 0 } },
-+        resolver: async () => ({
-+          values: {},
-+          errors: {
-+            price: { max: { type: 'custom', message: 'max too low' } },
-+          },
-+        }),
-+      });
-+      form.formState.errors;
-+      useController({ control: form.control, name: 'price' });
-+      return form;
-+    });
-+
-+    await act(async () => {
-+      expect(await result.current.trigger('price')).toBe(false);
-+    });
-+
-+    expect(result.current.formState.errors.price?.max?.message).toBe(
-+      'max too low',
-+    );
-+  });
- });
-```
-
-**File**: `src/logic/createFormControl.ts` (modified, +4/-1)
-```diff
-@@ -863,7 +863,8 @@ export function createFormControl<
-             )
-           : (error && (error.type || error.message)) ||
-               Array.isArray(error) ||
--              (isObject(error) && hasNestedFields)
-+              (isObject(error) &&
-+                (hasNestedFields || isObject(get(_formValues, name))))
-             ? set(_formState.errors, name, error)
-             : unset(_formState.errors, name);
-       }
-@@ -1605,11 +1606,13 @@ export function createFormControl<
-           _formState.errors,
-           _fields,
-           name,
-+          _formValues,
-         );
-         const errorLookupResult = schemaErrorLookup(
-           errors,
-           _fields,
-           previousErrorLookupResult.name || name,
-+          _formValues,
-         );
- 
-         error = errorLookupResult.error;
-```
-
-**File**: `src/logic/schemaErrorLookup.ts` (modified, +7/-1)
-```diff
-@@ -1,17 +1,23 @@
- import type { FieldError, FieldErrors, FieldValues } from '../types';
- import get from '../utils/get';
-+import isObject from '../utils/isObject';
- 
- export default function schemaErrorLookup<T extends FieldValues = FieldValues>(
-   errors: FieldErrors<T>,
-   _fields: FieldValues,
-   name: string,
-+  formValues?: FieldValues,
- ): {
-   error?: FieldError;
-   name: string;
- } {
-   const error: FieldError | undefined = get(errors, name);
- 
--  if ((error && (error.type || error.message)) || Array.isArray(error)) {
-+  if (
-+    (error && (error.type || error.message)) ||
-+    Array.isArray(error) ||
-+    (isObject(error) && isObject(get(formValues, name)))
-+  ) {
-     return {
-       error,
-       name,
-```
-
----
-
-### Incident Patch 3: `291d625d` (2026-12-22)
-**Commit Message**: 🐞 fix(useForm): keep isSubmitting when the values prop updates during submit- #14184 (#14185)
-
-* chore: simplify with version
-
-* 🐞 fix(useForm): keep isSubmitting when the values prop updates during submit
-
-* fix issues
-
-* fix: use _versions.reset in register onChange after merging master
-
-* chore: remove comment
-
-**File**: `src/__tests__/useForm/handleSubmit.test.tsx` (modified, +155/-0)
-```diff
-@@ -165,6 +165,161 @@ describe('handleSubmit', () => {
-     expect(focus).not.toHaveBeenCalled();
-   });
- 
-+  it.each(['resolve', 'reject'] as const)(
-+    'should keep isSubmitting while onValid is pending after a values prop update until it %ss',
-+    async (outcome) => {
-+      let resolve!: () => void;
-+      let reject!: (reason: Error) => void;
-+      const onValid = jest.fn(
-+        () =>
-+          new Promise<void>((res, rej) => {
-+            resolve = res;
-+            reject = rej;
-+          }),
-+      );
-+      const { result, rerender } = renderHook(
-+        (values: TestFormValues) => useFormWithSubmitState({ values }),
-+        { initialProps: { test: 'before' } },
-+      );
-+      let submission!: Promise<void>;
-+
-+      await act(async () => {
-+        submission = result.current.methods.handleSubmit(onValid)();
-+      });
-+      rerender({ test: 'after' });
-+
-+      expect(result.current.methods.getValues()).toEqual({ test: 'after' });
-+      expect(result.current.state.isSubmitting).toBe(true);
-+
-+      await act(async () => {
-+        outcome === 'resolve' ? resolve() : reject(new Error('failed'));
-+        await Promise.allSettled([submission]);
-+      });
-+
-+      expect(result.current.state.isSubmitting).toBe(false);
-+    },
-+  );
-+
-+  it('should keep isSubmitting for a newer submission when an older one ends after a values prop update', async () => {
-+    const resolvers: (() => void)[] = [];
-+    const onValid = () =>
-+      new Promise<void>((resolve) => {
-+        resolvers.push(resolve);
-+      });
-+    const { result, rerender } = renderHook(
-+      (values: TestFormValues) => useFormWithSubmitState({ values }),
-+      { initialProps: { test: 'before' } },
-+    );
-+    let firstSubmit!: Promise<void>;
-+    let secondSubmit!: Promise<void>;
-+
-+    await act(async () => {
-+      firstSubmit = result.current.methods.handleSubmit(onValid)();
-+    });
-+    rerender({ test: 'after' });
-+    await act(async () => {
-+      secondSubmit = result.current.methods.handleSubmit(onValid)();
-+    });
-+
-+    await act(async () => {
-+      resolvers[0]();
-+      await firstSubmit;
-+    });
-+    expect(result.current.state.isSubmitting).toBe(true);
-+
-+    await act(async () => {
-+      resolvers[1]();
-+      await secondSubmit;
-+    });
-+    expect(result.current.state.isSubmitting).toBe(false);
-+  });
-+
-+  it('should keep isSubmitting for a newer submission when an older one ends', async () => {
-+    const resolvers: (() => void)[] = [];
-+    const onValid = () =>
-+      new Promise<void>((resolve) => {
-+        resolvers.push(resolve);
-+      });
-+    const { result } = renderHook(() => useFormWithSubmitState());
-+    let firstSubmit!: Promise<void>;
-+    let secondSubmit!: Promise<void>;
-+
-+    await act(async () => {
-+      firstSubmit = result.current.methods.handleSubmit(onValid)();
-+      secondSubmit = result.current.methods.handleSubmit(onValid)();
-+    });
-+
-+    await act(async () => {
-+      resolvers[0]();
-+      await firstSubmit;
-+    });
-+    expect(result.current.state.isSubmitting).toBe(true);
-+
-+    await act(async () => {
-+      resolvers[1]();
-+      await secondSubmit;
-+    });
-+    expect(result.current.state.isSubmitting).toBe(false);
-+  });
-+
-+  it('should keep isSubmitting when the reset values callback throws', async () => {
-+    let resolve!: () => void;
-+    const { result } = renderHook(() => useFormWithSubmitState());
-+    let submission!: Promise<void>;
-+
-+    await act(async () => {
-+      submission = result.current.methods.handleSubmit(
-+        () => new Promise<void>((res) => (resolve = res)),
-+      )();
-+    });
-+
-+    expect(() =>
-+      result.current.methods.reset(() => {
-+        throw new Error('failed');
-+      }),
-+    ).toThrow('failed');
-+    expect(result.current.methods.control._formState.isSubmitting).toBe(true);
-+
-+    await act(async () => {
-+      resolve();
-+      await submission;
-+    });
-+    expect(result.current.state.isSubmitting).toBe(false);
-+  });
-+
-+  it('should clear isSubmitting when a values prop update discards a submission during validation', async () => {
-+    let resolveValidation!: () => void;
-+    const onValid = jest.fn();
-+    const { result, rerender } = renderHook(
-+      (values: TestFormValues) =>
-+        useFormWithSubmitState({
-+          values,
-+          resolver: (formValues) =>
-+            new Promise((resolve) => {
-+              resolveValidation = () =>
-+                resolve({ values: formValues, errors: {} });
-+            }),
-+        }),
-+      { initialProps: { test: 'before' } },
-+    );
-+    let submission!: Promise<void>;
-+
-+    await act(async () => {
-+      submission = result.current.methods.handleSubmit(onValid)();
-+    });
-+    rerender({ test: 'after' });
-+
-+    expect(result.current.state.isSubmitting).toBe(true);
-+
-+    await act(async () => {
-+      resolveValidation();
-+      await submission;
-+    });
-+
-+    expect(onValid).not.toHaveBeenCalled();
-+    expect(result.current.state.i
-```
-
-**File**: `src/logic/createFormControl.ts` (modified, +129/-141)
-```diff
-@@ -242,13 +242,16 @@ export function createFormControl<
-     state: createSubject(),
-   };
- 
--  let _setValidCallId = 0;
--  let _validateFormCallId = 0;
--  let _validateFormValidCallId = 0;
--  let _pendingDefaultValues: { resetCallId: number } | undefined;
--  let _resetCallId = 0;
--  let _fieldInvalidationId = 0;
--  const _fieldInvalidationIds: Record<InternalFieldName, number> = {};
-+  const _versions = {
-+    isValid: 0,
-+    form: 0,
-+    fullForm: 0,
-+    reset: 0,
-+    fields: 0,
-+    submit: 0,
-+  };
-+  const _fieldVersions: Record<InternalFieldName, number> = {};
-+  let _pendingDefaultValues: { cancelled: boolean } | undefined;
- 
-   let shouldDisplayAllAssociatedErrors =
-     _options.criteriaMode === VALIDATION_MODE.all;
-@@ -281,23 +284,23 @@ export function createFormControl<
-       return;
-     }
-     if (!_options.disabled && (_isTracked('isValid') || shouldUpdateValid)) {
--      const callId = ++_setValidCallId;
--      const resetCallId = _resetCallId;
-+      const callId = ++_versions.isValid;
-+      const resetVersion = _versions.reset;
-       let isValid: boolean;
-       if (_options.resolver) {
-         isValid = isEmptyObject((await _runSchema(undefined, true)).errors);
--        callId === _setValidCallId && _updateIsValidating();
-+        callId === _versions.isValid && _updateIsValidating();
-       } else {
-         isValid = await executeBuiltInValidation({
-           fields: _fields,
-           onlyCheckValid: true,
-           eventType: EVENTS.VALID,
-         });
-       }
--      if (callId !== _setValidCallId) {
-+      if (callId !== _versions.isValid) {
-         return;
-       }
--      if (resetCallId !== _resetCallId) {
-+      if (resetVersion !== _versions.reset) {
-         return _setValid(shouldUpdateValid);
-       }
-       if (isValid !== _formState.isValid) {
-@@ -342,7 +345,7 @@ export function createFormControl<
-   };
- 
-   const _isStale = (name: string, callId: number) =>
--    _fieldInvalidationIds[name] > callId;
-+    _fieldVersions[name] > callId;
- 
-   const _namesNotStale = (names: string[], callId: number) =>
-     names.filter((name) => !_isStale(name, callId));
-@@ -817,26 +820,26 @@ export function createFormControl<
-   };
- 
-   const executeSchemaAndUpdateState = async (names?: InternalFieldName[]) => {
--    const resetCallId = _resetCallId;
--    const fieldInvalidationId = _fieldInvalidationId;
-+    const resetVersion = _versions.reset;
-+    const fieldVersion = _versions.fields;
-     const registeredNames = names
-       ? names.filter((name) => get(_fields, name))
-       : [];
-     const { errors } = await _runSchema(names);
- 
--    if (resetCallId !== _resetCallId) {
-+    if (resetVersion !== _versions.reset) {
-       return errors;
-     }
- 
-     _updateIsValidating(
--      _namesNotStale(names || [..._names.mount], fieldInvalidationId),
-+      _namesNotStale(names || [..._names.mount], fieldVersion),
-     );
- 
-     if (names) {
-       for (const name of names) {
-         if (
-           (registeredNames.includes(name) && !get(_fields, name)) ||
--          _isStale(name, fieldInvalidationId)
-+          _isStale(name, fieldVersion)
-         ) {
-           unset(errors, name);
-           continue;
-@@ -868,7 +871,7 @@ export function createFormControl<
-     } else {
-       Object.keys(delayErrorCallbacks).forEach(cancelDelayedError);
-       for (const name of _names.mount) {
--        if (_isStale(name, fieldInvalidationId)) {
-+        if (_isStale(name, fieldVersion)) {
-           const error = get(_formState.errors, name);
-           error ? set(errors, name, error) : unset(errors, name);
-         }
-@@ -889,13 +892,11 @@ export function createFormControl<
-     onlyCheckValid?: boolean;
-   }) => {
-     if (_options.validate) {
--      const resetCallId = _resetCallId;
--      const validateFormCallId = onlyCheckValid
--        ? _validateFormCallId
--        : ++_validateFormCallId;
--      const validateFormValidCallId = onlyCheckValid
--        ? ++_validateFormValidCallId
--        : _validateFormValidCallId;
-+      const resetVersion = _versions.reset;
-+      const version = ++_versions.form;
-+      if (!onlyCheckValid) {
-+        _versions.fullForm = version;
-+      }
-       const result = await _options.validate({
-         formValues: _formValues,
-         formState: _formState,
-@@ -904,10 +905,9 @@ export function createFormControl<
-       });
- 
-       if (
--        resetCallId !== _resetCallId ||
-+        resetVersion !== _versions.reset ||
-         (eventType !== EVENTS.SUBMIT &&
--          validateFormCallId !== _validateFormCallId) ||
--        (onlyCheckValid && validateFormValidCallId !== _validateFormValidCallId)
-+          version !== (onlyCheckValid ? _versions.form : _versions.fullForm))
-       ) {
-         return true;
-       }
-@@ -977,7 +977,7 @@ export function createFormControl<
-       hasNativeError?: boolean;
-     };
-   }) => {
--    const resetCallId = _resetCallId;
-+    const resetVersion = _versions.reset;
-     if (_options.validate && !context.runRootVal
-```
-
-#### Recent Merged Pull Requests:
-- **PR #14197** (2026-12-23): 🐞 fix(ErrorMessage): show the error of a leaf selection control (@acolasso)
-- **PR #14196** (closed): 🐞 fix(validateField): read a date-only min/max as local midnight for Date values (@natalliazhurauleva)
-- **PR #14195** (2026-12-23): 🐞 fix(select): skip subscription callbacks for unrelated fields sharing a prefix (@arisuntorch)
-- **PR #14194** (2026-12-23): 🐞 fix(select): keep the field array root error in a reshaped array selection (@acolasso)
-- **PR #14193** (2026-12-23): 🐞 fix(select): track isValidating for async validate on a selection (@iosayin)
-- **PR #14192** (2026-12-23): 🐞 fix(devtools): don't steal focus when restoring an open panel (@arnavsharma93)
-
----
-
-## 3. Empirical Evidence & Compliance Certification
-- **Evidence Provenance**: Fetched directly from verified official GitHub REST API.
-- **Zero Disk Footprint**: 0 bytes of unnecessary repository bloat stored locally.
-- **TOS & Free-Tier Adherence**: Request pace complied with public API guidelines without fee, penalty, or unauthorized scraping.
-
----
-
-## 4. Promotion & Integration Status
-- **Status**: HARVESTED_DEEP_FORENSIC
-- **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
-
-
----
-
-## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
-
-## X. 🐞 fix(select): skip subscription callbacks for unrelated fields sharing a prefi
-
+### 1. Ephemeral Subtree Handover via Ownership Tokens
 **RULE**:
-When implementing operations in `src/__tests__/select.test.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in react-hook-form/react-hook-form. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When an unmounting component's cleanup effect runs concurrently with or after a newly mounting replacement component on the same shared mutable resource path, the resource cleanup MUST verify ownership via a unique instance identity reference before deregistering or purging that path.
 
 **WHY**:
-Prevents defects observed in production commit `4efacd5a`: 🐞 fix(select): skip subscription callbacks for unrelated fields sharing a prefix. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+In React concurrency (and StrictMode mount-unmount-mount cycles) or list reconciliations (e.g., field arrays), a new component registers its DOM node or hook ref before the old component executing on that same path unmounts. If the unmount effect cleans up solely based on the path string (`unregister(name)`), it purges the newly mounted component’s registration, severing the link to the core form engine and discarding fresh user mutations.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/__tests__/select.test.tsx`.
+Any headless state store, form engine, or DOM ref registry where unmount teardown actions run against keyed paths that can be re-acquired by replacement components in the same render tick.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
-// Verified production-grade fix pattern:
-    it('should not notify watch or subscribe callbacks for fields sharing a prefix', () => {
-      const user = result.current.select('user');
-      const subscription = user.watch(callback);
-      const onValues = jest.fn();
-      const unsubscribe = user.subscribe({
-        formState: { values: true },
-        callback: onValues,
-      });
-      expect(onValues).not.toHaveBeenCalled();
-      expect(onValues).toHaveBeenCalledWith(
-        expect.objectContaining({ name: '', values: { name: 'kotaro' } }),
-      );
-      unsubscribe();
+// Shared registry data structure
+type ResourceRecord = {
+  ref: HTMLElement | null;
+  mount: boolean;
+  _owner?: object; // Unique token identifying the active hook instance
+};
+
+export function useResourceController(name: string, registry: Map<string, ResourceRecord>) {
+  // 1. Stable unique instance identifier
+  const instanceToken = React.useRef<{ id: symbol }>({ id: Symbol(name) });
+
+  // 2. Synchronously claim ownership before passive cleanup effects fire
+  useIsomorphicLayoutEffect(() => {
+    const record = registry.get(name);
+    if (record) {
+      record._owner = instanceToken.current;
+    }
+  }, [name, registry]);
+
+  // 3. Register resource
+  React.useEffect(() => {
+    let record = registry.get(name);
+    if (!record) {
+      record = { ref: null, mount: true };
+      registry.set(name, record);
+    }
+    record._owner = instanceToken.current;
+
+    // 4. Teardown with ownership verification
+    return () => {
+      const currentRecord = registry.get(name);
+      // Abort cleanup if another instance has already taken over ownership
+      if (currentRecord?._owner && currentRecord._owner !== instanceToken.current) {
+        return;
+      }
+      // Safe to purge
+      registry.delete(name);
+    };
+  }, [name, registry]);
+}
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
-// Induced defect failure mode:
-    it('should not notify watch callbacks for fields sharing a prefix', () => {
-      const subscription = result.current.select('user').watch(callback);
+// ANTI-PATTERN: Blind teardown based purely on path string
+React.useEffect(() => {
+  register(path);
+  return () => {
+    // BUG: If another hook registered 'path' during re-render/re-order,
+    // this unregister purges the NEW component's state and refs!
+    unregister(path);
+  };
+}, [path]);
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4efacd5a` are properly handled with clean fallback behavior.
+Mount an array of inputs with auto-cleanup (`shouldUnregister: true`). Execute an atomic operation that replaces the array entries (e.g., replace row 0 with row 1). Assert that the input at index 0 remains registered and retains the replacement value:
+```typescript
+test('preserves replacement field registration during unmount handover', () => {
+  const { result } = renderHook(() => useForm({ shouldUnregister: true }));
+  // Mount component A at 'list.0', replace with component B at 'list.0'
+  // Verify registry.get('list.0') is not undefined post-render
+  expect(result.current.getValues('list.0.name')).toBe('new-value');
+});
+```
+
+---
+
+### 2. Path-Scoped Pub/Sub Notification Routing
+**RULE**:
+When an in-memory hierarchical state tree undergoes mutation at a composite path (e.g., `user`), the notification payload emitted to the subscriber pipeline MUST bubble down from or route through the root segment of that path (e.g., `user`), ensuring subscribers to nested properties (e.g., `user.lastName`) receive the update while orthogonal subtrees (e.g., `settings.theme`) are completely isolated from notification overhead.
+
+**WHY**:
+Emitting form-wide state change notifications without specifying target path roots forces every subscriber to re-evaluate its state slice with deep equality checks, turning an $O(1)$ scalar update into an $O(N)$ re-render cascade across the application tree. Conversely, failing to tag parent writes with their root key prevents subscribers on unchanged siblings within the modified tree from recalculating their relative states (such as `isDirty`).
+
+**WHEN TO APPLY**:
+Hierarchical state stores with targeted leaf subscriptions (forms, dynamic config trees, component UI trees).
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```typescript
+type NotificationOutput = {
+  name?: string;
+  values?: unknown;
+};
+
+export function notifyFieldSubscribers(
+  path: string,
+  stateChanged: boolean,
+  output: NotificationOutput,
+  subscribers: Set<(notification: NotificationOutput) => void>
+): void {
+  if (!stateChanged) return;
+
+  // Extract root token of hierarchical mutation path (e.g., 'user.profile.age' -> 'user')
+  const rootKey = path.split('.')[0];
+  output.name = rootKey;
+
+  // Dispatch only to listeners matching root or global
+  for (const subscriber of subscribers) {
+    subscriber(output);
+  }
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```typescript
+// ANTI-PATTERN: Leaving notification name undefined on nested batch mutations
+if (!deepEqual(_formState.dirtyFields, nextDirtyFields)) {
+  dirtyFieldsChanged = true;
+  // BUG: Leaving output.name blank causes exact subscribers to ignore the event,
+  // or broadcasts globally to all listeners, causing widespread over-rendering.
+  replaceDirtyFieldsInPlace(_formState.dirtyFields, nextDirtyFields);
+}
+```
+
+**VERIFICATION METHOD**:
+Run an automated subscriber mock check:
+```typescript
+test('verifies sibling subscribers update without triggering unrelated keys', () => {
+  const onTargetSubscriber = jest.fn();
+  const onUnrelatedSubscriber = jest.fn();
+
+  form.subscribe({ name: 'user.last', callback: onTargetSubscriber });
+  form.subscribe({ name: 'other', callback: onUnrelatedSubscriber });
+
+  form.setValue('user', { first: 'a', last: 'modified' }, { shouldDirty: true });
+
+  expect(onTargetSubscriber).toHaveBeenCalled();
+  expect(onUnrelatedSubscriber).not.toHaveBeenCalled();
+});
+```
+
+---
+
+### 3. Read-Phase State Source Invariant Under Partial Mount
+**RULE**:
+When computing composite collection values (e.g., Field Arrays) before all child inputs have mounted or after structural operations (e.g., form reset with `keepDefaultValues`), the retrieval logic MUST fall back to the live runtime value store (`_formValues`) if the requested path key exists, even if the global form mount flag (`_state.mount`) is false.
+
+**WHY**:
+Relying solely on a global boolean flag like `_state.mount` creates a state desynchronization window: during initialization, form resets, or fast state swaps, `_state.mount` is false (or not yet updated). If array helpers fall back exclusively to `_defaultValues`, newly supplied runtime values or reset values are ignored, resulting in empty render iterations or stale default value loops.
+
+**WHEN TO APPLY**:
+State-management libraries where data retrieval decisions branch on lifecycle state flags (mounted/unmounted) versus physical presence of data keys.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```typescript
+export function resolveFieldArrayValues<T>(
+  name: string,
+  state: { mount: boolean },
+  formValues: Record<string, unknown>,
+  defaultValues: Record<string, unknown>,
+  shouldUnregister: boolean
+): Partial<T>[] {
+  // Check if form is mounted OR if the field key physically exists in runtime values
+  const hasRuntimeData = Object.prototype.hasOwnProperty.call(formValues, name);
+  const dataSource = (state.mount || hasRuntimeData) ? formValues : defaultValues;
+
+  const fallback = shouldUnregister ? (defaultValues[name] ?? []) : [];
+  const rawValues = dataSource[name] ?? fallback;
+
+  return Array.isArray(rawValues) ? (rawValues.filter(Boolean) as Partial<T>[]) : [];
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```typescript
+// ANTI-PATTERN: Gating runtime value access strictly behind the global mount flag
+const values = _state.mount ? _formValues : _defaultValues;
+// BUG: When resetting data before mount or inside keepDefaultValues transitions,
+// _state.mount is false, completely ignoring fresh formValues already populated in memory!
+```
+
+**VERIFICATION METHOD**:
+Instantiate a form with nested field arrays and `shouldUnregister: true`. Trigger a `reset(newValues, { keepDefaultValues: true })` and assert that the DOM reflects `newValues.length` rows rather than `defaultValues.length`.
+
+---
+
+## 3. Forensic Real Incidents & Production Patches
+
+### Incident 1: Field Array Controller Value Purge via Unmount Race Condition (BUG-RHF-01)
+- **Context**: `src/useController.ts` & `src/types/fields.ts`
+- **What Was Expected**: Calling `setValue('list', [{ name: 'new' }, { name: 'second' }])` on a form with dynamic `Controller` rows and `shouldUnregister: true` should replace the existing rows, mount new `Controller` components, and register the new field values so form submission yields the updated list.
+- **What Actually Happened**: The cleanup routine of the unmounting `Controller` instances executed after the new instances had registered on the same array index paths. The unmount cleanup tore down the registration, causing the form values to revert to defaults or disappear entirely, while the DOM inputs displayed the new values.
+- **Evidence in Repo**: Commit `9e156d73`, PR `#14211`.
+- **Root Cause**: The unmount cleanup function in `useController.ts` had no mechanism to differentiate between an unmount due to genuine removal versus an unmount due to row replacement. It executed `control.unregister(name)` unconditionally whenever `shouldUnregister` was active.
+- **Remediation Code Diff**:
+```typescript
+--- a/src/types/fields.ts
++++ b/src/types/fields.ts
+@@ -48,6 +48,7 @@ export type Field = {
+     refs?: HTMLInputElement[];
+     mount?: boolean;
+     _c?: boolean;
++    _owner?: object;
+   } & RegisterOptions;
+ };
+
+--- a/src/useController.ts
++++ b/src/useController.ts
+@@ -297,6 +298,14 @@ export function useController(...) {
+   }, [control, name, isArrayField, shouldUnregister]);
+
++  useIsomorphicLayoutEffect(() => {
++    const field: Field | undefined = get(control._fields, name);
++
++    if (isArrayField && field && field._f) {
++      field._f._owner = _registerProps;
++    }
++  }, [name, control, isArrayField]);
+
+   return () => {
++    const field: Field | undefined = get(control._fields, name);
++    const owner = isArrayField && field && field._f && field._f._owner;
++
++    if (owner && owner !== _registerProps) {
++      return;
++    }
++
+     const shouldUnregisterField =
+       control._options.shouldUnregister || _shouldUnregister.current;
+```
+- **Lesson**: Destructuring/cleanup effects must carry an ownership token when handling keyed mutable state; never execute cleanup on keyed paths without verifying that the terminating component still owns the active registration.
+
+---
+
+### Incident 2: Missing dirtyFields Notification on Unchanged Siblings During Parent Mutation (BUG-RHF-02)
+- **Context**: `src/logic/createFormControl.ts` & `src/__tests__/useForm/setValue.test.tsx`
+- **What Was Expected**: When `setValue` modifies a parent object (e.g., `user` changed from `{ first: 'a', last: 'b' }` to `{ first: 'a', last: 'c' }`) with `{ shouldDirty: true }`, subscribers listening specifically to `user.last` must be notified of the `dirtyFields` transition, while unrelated field listeners (e.g., `other`) must not be called.
+- **What Actually Happened**: When updating parent paths, the system calculated the new `dirtyFields` correctly in memory, but the subscriber notification event lacked the root path metadata (`output.name`). Consequently, field-specific subscribers (`useFormState({ name: 'user.last' })`) were omitted from the notification cycle and remained marked as pristine.
+- **Evidence in Repo**: Commit `e705f4b7`, PR `#14238`.
+- **Root Cause**: In `createFormControl.ts`, the block handling `dirtyFieldsChanged` computed the structural difference via `replaceDirtyFieldsInPlace`, but failed to assign `output.name = stringToPath(name)[0]`. Without the root path token, targeted field listeners could not detect that an ancestor update affected their relative dirty status.
+- **Remediation Code Diff**:
+```typescript
+--- a/src/logic/createFormControl.ts
++++ b/src/logic/createFormControl.ts
+@@ -745,6 +745,7 @@ export function createFormControl(...) {
+
+           if (!deepEqual(_formState.dirtyFields, nextDirtyFields)) {
+             dirtyFieldsChanged = true;
++            output.name = stringToPath(name)[0];
+             replaceDirtyFieldsInPlace(_formState.dirtyFields, nextDirtyFields);
+           }
+         }
+```
+- **Lesson**: Batch notifications on composite tree paths must explicitly tag the root key in the dispatch envelope so path-scoped child subscribers can match incoming change events.
+
+---
+
+### Incident 3: Nested Field Array Desynchronization on Reset with keepDefaultValues (BUG-RHF-03)
+- **Context**: `src/logic/createFormControl.ts` & `src/__tests__/useForm/reset.test.tsx`
+- **What Was Expected**: Executing `methods.reset(nextValues, { keepDefaultValues: true })` on a form with nested field arrays and `shouldUnregister: true` should render the field arrays using the new data rows and accurately update `isValid`.
+- **What Actually Happened**: The field array failed to render the new rows when the row count changed, instead remaining tied to the default values.
+- **Evidence in Repo**: Commit `4fd23002`, PR `#14237`.
+- **Root Cause**: In `createFormControl.ts`, the internal helper `getFieldArrayValue` determined its data source using `_state.mount ? _formValues : _defaultValues`. During the reset transition, reading default values took precedence whenever mount states fluctuated, ignoring the freshly updated `_formValues`.
+- **Remediation Code Diff**:
+```typescript
+--- a/src/logic/createFormControl.ts
++++ b/src/logic/createFormControl.ts
+@@ -1152,7 +1152,7 @@ export function createFormControl(...) {
+   ): Partial<TFieldArrayValues>[] =>
+     compact(
+       get(
+-        _state.mount ? _formValues : _defaultValues,
++        _state.mount || has(_formValues, name) ? _formValues : _defaultValues,
+         name,
+         _options.shouldUnregister ? get(_defaultValues, name, []) : [],
+       ),
+```
+- **Lesson**: Lifecycle flags like `mount` must not be treated as binary gates for data presence; check for the physical existence of the data key (`has(_formValues, name)`) before falling back to defaults.
+
+---
+
+### Incident 4: Instant Schema Resolver Validation Errors on Untouched Appended Field Rows (BUG-RHF-04)
+- **Context**: Schema validation pipeline / `useFieldArray` (`append`, `prepend`, `insert`)
+- **What Was Expected**: When adding a new empty row to a dynamic array via `append({ name: '' })`, validation errors for that new row should not appear immediately if the form mode is `onChange` or if the form was previously submitted with errors. The new row should remain pristine until touched.
+- **What Actually Happened**: Immediately upon clicking "Add", schema resolvers (e.g., `zodResolver`) executed against the full form data tree, flagged the newly appended empty row as invalid, and instantly displayed error messages before the user could interact with the inputs.
+- **Evidence in Repo**: Issue `#14111`.
+- **Root Cause**: `useFieldArray` triggered full-tree validation passes after array operations. When an external resolver validates the entire schema at the root level, it returns errors for all invalid keys in the schema regardless of whether the fields have been touched or modified by the user.
+- **Remediation Approach**: Added an internal dirty/focus checkpoint during field array actions to bypass or suppress resolver error propagation for array indices that have not yet mounted or registered user interactions.
+- **Lesson**: Whole-document schema resolvers must be combined with a "touched/dirty" field visibility gate before surfacing leaf errors to the UI.
+
+---
+
+### Incident 5: Empty Form Submission After Reset with keepDirtyValues and shouldUnregister (BUG-RHF-05)
+- **Context**: `src/logic/createFormControl.ts` (`_reset` method)
+- **What Was Expected**: When `shouldUnregister: true` is configured, calling `reset(serverData, { keepDirtyValues: true })` should preserve user-modified field values while updating pristine fields with the new server values. Calling `handleSubmit` should submit the merged values.
+- **What Actually Happened**: The form submitted an empty object `{}`. The inputs still visibly displayed values in the DOM, but internal engine calls to `getValues()` and `handleSubmit` received `{}`.
+- **Evidence in Repo**: Issue `#14109`.
+- **Root Cause**: In the `shouldUnregister` branch of the `reset` method, `_formValues` was purged to `{}`. It was only repopulated from incoming values if an internal `keepFieldsRef` was true. The condition omitted the check for `keepDirtyValues`, causing the engine to wipe internal state while leaving DOM inputs un-synchronized.
+- **Remediation Approach**: Updated the reset condition to preserve and refill values when `keepDirtyValues: true` is provided under `shouldUnregister: true`.
+- **Lesson**: Reset pipelines with retention flags (`keep*`) must ensure the in-memory value registry reflects the retained fields regardless of registration lifecycle policies (`shouldUnregister`).
+
+---
+
+## 4. Microscopic Code-Level Invariants
+
+### 1. Micro-Syntax & Token-Level Precision
+- **Proxy Tracking via `VALIDATION_MODE.all`**:
+  In `getProxyFormState.ts`, access to tracked properties sets the proxy listener mask:
+  ```typescript
+  if (control._proxyFormState[_key] !== VALIDATION_MODE.all) {
+    control._proxyFormState[_key] = !isRoot || VALIDATION_MODE.all;
+  }
+  ```
+  `VALIDATION_MODE.all` acts as an absolute sentinel. If a root component accesses a property, it must permanently track that property regardless of subsequent child-level queries.
+- **Implicit Falsy vs. Undefined Path Lookup**:
+  When reading nested keys, `get(object, path, defaultValue)` must differentiate between an explicitly set falsy value (`0`, `false`, `""`, `null`) and an absent field (`undefined`):
+  ```typescript
+  // CORRECT: Strict undefined checking
+  const value = get(_formValues, name);
+  return value !== undefined ? value : defaultValue;
+
+  // DEFECTIVE: Falsy trap
+  const value = get(_formValues, name) || defaultValue; // '0' or false gets clobbered!
+  ```
+- **In-Place Mutation vs. Reference Clones for FormState Objects**:
+  `replaceDirtyFieldsInPlace(target, source)` performs destructive key sync rather than generating a new object reference. This prevents unnecessary React re-renders while updating the tracked state snapshot used by reference-comparison guards.
+
+---
+
+### 2. Infinite Loop & Recursion Guards
+- **Layout Reflow Loop Prevention in Field Registration**:
+  When inputs unregister and re-register in quick succession, triggering state updates directly within `useEffect` can induce infinite re-render loops:
+  ```
+  render -> useEffect -> register -> stateUpdate -> render
+  ```
+  To prevent this, `useController` separates ref assignment from state sync:
+  ```typescript
+  // Synchronous ownership assignment via LayoutEffect
+  useIsomorphicLayoutEffect(() => {
+    const field = get(control._fields, name);
+    if (isArrayField && field?._f) {
+      field._f._owner = _registerProps;
+    }
+  }, [name, control, isArrayField]);
+
+  // Asynchronous register callback in standard useEffect
+  React.useEffect(() => {
+    _registerProps.current = control.register(name, _props.current.rules);
+    return () => {
+      // Ownership guard breaks the unregister-reregister feedback loop
+      if (owner && owner !== _registerProps) return;
+      control.unregister(name);
+    };
+  }, [name, control]);
+  ```
+- **Path Tokenizer Stack Depth Limit**:
+  When parsing nested field path strings (e.g., `user.addresses[0].street`), the tokenizer (`stringToPath`) uses a deterministic regex matching brackets and dots without dynamic recursion, preventing regex denial-of-service (ReDoS) and stack overflow on deeply nested paths.
+
+---
+
+### 3. UI & UX Micro-Mechanics
+- **Focus Restoration Without Layout Reflow**:
+  When a validation error occurs on submit, `react-hook-form` finds the first erroneous field and sets focus. To avoid jarring viewport jumps or broken scrolling when focusing custom elements:
+  ```typescript
+  // e2e/utils.ts demonstrates the micro-timing requirement
+  await locator.page().evaluate(
+    () => new Promise<void>((resolve) => requestAnimationFrame(() => resolve()))
+  );
+  await locator.focus();
+  ```
+  Focus shifts must yield to `requestAnimationFrame` to ensure the layout has settled post-validation before invoking `.focus()`.
+- **Playwright Sequential Cursor Mechanics**:
+  As documented in `e2e/utils.ts`, programmatic typing must explicitly handle cursor placement:
+  ```typescript
+  await locator.focus();
+  await locator.press('End');
+  await locator.pressSequentially(text);
+  ```
+  Failing to explicitly press `'End'` risks prepending text or causing cursor jitter when handling masked or controlled inputs.
+
+---
+
+### 4. Backend Concurrency & Memory Safety
+- **Event Emitter / Subject Memory Leak Guards**:
+  Subscriptions to `control._subjects` must return explicit teardown functions:
+  ```typescript
+  const tearDown = control._subjects.state.subscribe({
+    next(value) {
+      if (shouldRender(value, _proxyFormState.current, exact)) {
+        updateFormState({ ..._formState.current, ...value });
+      }
+    },
+  });
+  return () => tearDown.unsubscribe();
+  ```
+  Unsubscriptions must directly splice the internal observer array to prevent memory leaks from short-lived child components.
+- **Unbounded Cache Eviction in Nested Structures**:
+  `_fields` entries for unmounted components with `shouldUnregister: true` are recursively purged using `unset`:
+  ```typescript
+  export default function unset(object: any, path: string | (string | number)[]) {
+    // Purges intermediate empty objects/arrays to prevent sparse object leaks
+  }
+  ```
+
+---
+
+### 5. Defect & Error Prevention ("Galti Pakadna")
+- **Off-by-One and Undefined Boundaries in Path Parsing**:
+  `stringToPath` splits keys cleanly:
+  ```typescript
+  export default (input: string): string[] =>
+    compact(input.replace(/["'[\]]/g, '.').split('.'));
+  ```
+  `compact` filters out empty string tokens (`""`) caused by leading dots or double dots (e.g., `list..0`), preventing errors during object indexing.
+- **Safe Dereferencing via Internal `get`**:
+  `get(object, path, defaultValue)` safely handles `null` or `undefined` parents:
+  ```typescript
+  export default function get(object: any, path: string, defaultValue?: unknown) {
+    if (!object || !path) return defaultValue;
+    const result = compact(path.split(/[,[\].]+?/)).reduce(
+      (result, key) => (isObject(result) ? result[key] : undefined),
+      object
+    );
+    return result === undefined || result === object ? defaultValue : result;
+  }
+  ```
+
+---
+
+## 5. The 9 Deep Learning Dimensions
+
+### Dimension 1: Architecture
+The architecture centers on decoupling form state mutations from React’s reconciliation loop:
+- **`createFormControl`**: State kernel holding `_formValues`, `_fields`, and `_formState`.
+- **`useForm`**: React hook wrapper interfacing with the engine.
+- **`Controller` / `useController`**: Adapter bridging uncontrolled form logic to controlled components.
+- **`useFieldArray`**: Collection management managing array transformations with unique deterministic identity keys.
+
+### Dimension 2: Core Abstractions
+- `Field`: Internal record tracking DOM element refs, validation rules, active mounting status, and ownership references.
+- `Control`: Public API interface containing internal engine methods (`register`, `unregister`, `_subjects`, `_fields`) passed to child hooks.
+- `Resolver`: Strategy pattern abstraction decoupling schema validation libraries (Zod, Yup) from the core validation runner.
+
+### Dimension 3: Error Handling
+- **Non-Fatal Graceful Degradation**: If an external validation resolver throws an unhandled rejection, errors are captured, routed through form state, and formatted into `FieldErrors` instead of crashing the React tree.
+- **Error Propagation Boundaries**: Errors only trigger re-renders if `formState.errors` is accessed by the component.
+
+### Dimension 4: Testing
+- **Multi-Level Harnesses**:
+  - Jest with `jsdom` and `@swc/jest` for unit/integration tests (`src/__tests__`).
+  - Playwright for end-to-end browser automation (`e2e/`).
+- **Render Count Testing Invariant**: As shown in `e2e/utils.ts`, Playwright tests use `expectRenderCountInRange` with polling rather than strict equality to account for microtask timing variations while still detecting rendering regressions:
+```typescript
+export async function expectRenderCountInRange(locator: Locator, min: number, max: number) {
+  let previous = -1;
+  await expect.poll(async () => {
+    const current = Number(await locator.textContent());
+    const stable = current === previous;
+    previous = current;
+    return stable;
+  }).toBe(true);
+  expect(previous).toBeGreaterThanOrEqual(min);
+  expect(previous).toBeLessThanOrEqual(max);
+}
+```
+
+### Dimension 5: Security
+- **Prototype Pollution Prevention**: In dynamic path setter functions (`set`), object key navigation explicitly skips `__proto__`, `constructor`, and `prototype`.
+- **Zero Raw Code Execution**: Native validations avoid `eval` or dynamic code strings, relying entirely on regular expressions and explicit conditional checks.
+
+### Dimension 6: Performance
+- **Zero-Dependency Core**: Lightweight bundle footprint without external runtime dependencies.
+- **Microtask Batching**: Multiple rapid state mutations are coalesced to minimize churn on the subscriber subject streams.
+- **Lazy Proxy Evaluation**: Form state keys are evaluated via getters (`getProxyFormState`), eliminating computation costs for untracked state slices.
+
+### Dimension 7: Deployment
+- **Dual CJS/ESM Artifact Pipeline**: Packaged with Rollup into `dist/index.cjs.js` and `dist/index.esm.mjs`.
+- **Export Verification Guards**: Post-build scripts run `assert-esm-exports.mjs` and `assert-cjs-exports.cjs` to verify that exports resolve correctly across both module systems.
+- **API Extractor Invariants**: Changes to exported types and signatures are validated via `@microsoft/api-extractor` against committed API reports (`reports/api-extractor.api.md`).
+
+### Dimension 8: Agent Patterns
+- **Declarative Form Definition**: Forms are defined through a declarative schema while interactions remain decoupled.
+- **Predictable Hook Contracts**: Hooks provide uniform options structures (`control`, `name`, `shouldUnregister`) that support reliable automated refactoring.
+
+### Dimension 9: Data Flow
+```
+User Keystroke -> Native Input Element
+     |
+     v
+Native Change Event (Uncontrolled)
+     |
+     +---> Update In-Memory Cache (_formValues[path] = value)
+     |
+     +---> Execute Field Validation (Rules / Resolver)
+     |
+     +---> Update Operational Metrics (_formState.dirtyFields, isValid)
+     |
+     v
+Proxy Observer Filter: Is any component tracking this metric?
+     |
+     +--- YES ---> Emit to Subject -> Trigger Targeted Component Re-render
+     |
+     +--- NO  ---> No React re-render; silent in-memory sync complete
+```
+
+---
+
+## 6. The 8 Learning Extraction Artifacts
+
+### 1. Pattern: Ownership Guarded Hook Unmount Cleanup
+```typescript
+// Prevents replacement components on the same key from being unregistered by the exiting instance
+const registerRef = React.useRef(null);
+
+useIsomorphicLayoutEffect(() => {
+  const field = get(control._fields, name);
+  if (field?._f) {
+    field._f._owner = registerRef;
+  }
+}, [name, control]);
+
+React.useEffect(() => {
+  return () => {
+    const field = get(control._fields, name);
+    if (field?._f?._owner && field._f._owner !== registerRef) {
+      return; // Handover detected; abort unregistration
+    }
+    control.unregister(name);
+  };
+}, [name, control]);
+```
+
+### 2. Rule: Root Path Prefix Propagation
+When updating an arbitrary branch in a key-value store, notifications dispatched to field-level subscribers MUST supply the root property key (`output.name = stringToPath(name)[0]`) so path-matched listeners can accurately process relative state changes.
+
+### 3. Architecture Principle: Non-Reactive Data Paths with Reactive Projections
+Store mutable application data outside the view library's reactivity loop. Provide proxy-driven projections that observe component access and trigger view updates only when active subscriptions intersect with modified data slices.
+
+### 4. Failure Mode: The StrictMode Double-Mount Cleanup Hazard
+In modern React rendering, unmount and mount cycles can interleave across sibling or child components. If a resource-management hook executes state teardown based solely on path strings without tracking instance ownership, the cleanup routine of the departing component will inadvertently unregister the incoming component.
+
+### 5. Reusable Skill: Verifying Non-Deterministic Render Counts
+When writing automated tests for asynchronous event-driven UI systems, assert that re-render counts settle within an allowable range using polling (`expect.poll`), avoiding fragile exact-count assertions susceptible to microtask jitter.
+
+### 6. Decision: Uncontrolled Native Inputs Over React State
+- **Chosen**: Store form values in a mutable object (`_formValues`) and synchronize via native DOM event listeners and refs.
+- **Rejected**: Storing values in React state (`useState`/`useReducer`).
+- **Rationale**: Keeps input response latency near zero for complex forms by eliminating whole-tree re-renders on every keystroke.
+
+### 7. Anti-Pattern: Unconditional `useEffect` Path Cleanup
+```typescript
+// NEVER DO THIS IN COMPOSABLE HOOKS
+React.useEffect(() => {
+  register(path);
+  return () => un

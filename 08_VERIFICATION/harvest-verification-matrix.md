@@ -21976,3 +21976,5 @@
 | `CYCLE-20261226-KOVY` | `2026-12-26T10:15:56.158Z` | `Qwen/Qwen3.8-27B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-qwen-qwen3.8-27b-learnings.md` | Yes (`306c240b...`) |
 | `CYCLE-20261226-KUOQ` | `2026-12-26T10:16:03.674Z` | `dkhamsing/open-source-ios-apps` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16030` | Yes (`45f53fe4...`) |
 | `CYCLE-20261226-L2XH` | `2026-12-26T10:16:14.357Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16031` | Yes (`77804652...`) |
+| `CYCLE-20261226-JOT9` | `2026-12-26T10:43:09.021Z` | `react-hook-form/react-hook-form` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16032, Rule 16033, Rule 16034` | Yes (`b4621d4f...`) |
+| `CYCLE-20261226-KXV8` | `2026-12-26T10:44:07.412Z` | `black-forest-labs/FLUX.1-dev` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16035, Rule 16036, Rule 16037` | Yes (`904d8c24...`) |

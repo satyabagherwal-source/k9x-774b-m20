@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-26T10:16:27.979Z",
+  "last_updated": "2026-12-26T10:44:20.821Z",
   "total_records": 4841,
   "domains": {
     "A": {
@@ -12444,8 +12444,8 @@
       "title": "Technical Construction Intelligence: react-hook-form/react-hook-form Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-react-hook-form-react-hook-form-technical-construction-intelligence-react-hook-f.md",
       "repository": "react-hook-form/react-hook-form",
-      "content_hash": "710fc00c89ac0baff2d3f388f47cb5e8034ad222bc25bac810b6a7bcebce1d2d",
-      "created_at": "2026-12-23T13:05:51.081Z"
+      "content_hash": "29a8b7c7c49c404067ca70c3fadefa8bf53ee6ed4b1590a67db071238a3a22cd",
+      "created_at": "2026-12-26T10:43:11.022Z"
     },
     "DOM-D-D194A6F7": {
       "record_id": "DOM-D-D194A6F7",
@@ -29445,8 +29445,8 @@
       "title": "Technical Construction Intelligence: react-hook-form-react-hook-form-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-react-hook-form-react-hook-form-learnings-technical-construction-intelligence-re.md",
       "repository": "react-hook-form-react-hook-form-learnings",
-      "content_hash": "010b17417dd3c82ead2d322b67e8581fe599c2f8c24dbc34e461d2617a4d7287",
-      "created_at": "2026-12-23T13:06:38.575Z"
+      "content_hash": "a51d11ae8d61d40904e90d4d16f980d0114c576c6c25469791b7e8bdb0c907d1",
+      "created_at": "2026-12-26T10:44:17.708Z"
     },
     "domain_intelligence-technical-construction-intelligence-dubzzz-fast-check-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-dubzzz-fast-check-core-invariants",
@@ -71162,8 +71162,8 @@
       "title": "Technical Construction Intelligence: black-forest-labs/FLUX.1-dev Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-black-forest-labs-flux-1-dev-technical-construction-intelligence-black-forest.md",
       "repository": "black-forest-labs/FLUX.1-dev",
-      "content_hash": "b79f57cdfb17c2f90fba3c8fe6f189a8857837518f2b19778021443c4b4570c0",
-      "created_at": "2026-12-13T08:11:35.965Z"
+      "content_hash": "6607f341c1994149dab5060ac0d3bed8b2c9eafb248a116d50aa9622497946ec",
+      "created_at": "2026-12-26T10:44:08.513Z"
     },
     "domain_intelligence-technical-construction-intelligence-hf-black-forest-labs-flux-1-dev-learnings-co": {
       "record_id": "domain_intelligence-technical-construction-intelligence-hf-black-forest-labs-flux-1-dev-learnings-co",
@@ -71171,8 +71171,8 @@
       "title": "Technical Construction Intelligence: hf-black-forest-labs-flux.1-dev-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-black-forest-labs-flux-1-dev-learnings-technical-construction-intelligence-hf.md",
       "repository": "hf-black-forest-labs-flux.1-dev-learnings",
-      "content_hash": "a5d1b0156459554abba1377272a0c94a308b144b8d6575763cfb83ec7b7a19e6",
-      "created_at": "2026-12-13T08:11:40.460Z"
+      "content_hash": "86602b5fd39f023616c47b20e6968928086750d8ff2579c5046723eb167bc9c9",
+      "created_at": "2026-12-26T10:44:14.863Z"
     },
     "domain_intelligence-technical-construction-intelligence-deepseek-ai-deepseek-r1-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-deepseek-ai-deepseek-r1-core-invariants",
@@ -85937,8 +85937,8 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-zseven-w-openpencil-learnings-quality-verification-intelligence-zseven-w-openpen.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "3f997d52e05ac4b409791addd7c62b15255f2ed7081ba77f5719c4d086b7772d",
-      "created_at": "2026-12-26T09:52:14.107Z"
+      "content_hash": "66fab374c612ac8fa6ff871c5859b96fa2d0dec60999e66c1578ef4edd1c18c0",
+      "created_at": "2026-12-26T10:44:20.821Z"
     },
     "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar": {
       "record_id": "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar",

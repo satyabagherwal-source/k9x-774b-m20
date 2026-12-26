@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-26T10:16:14.377Z",
+  "last_updated": "2026-12-26T10:44:07.431Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -230,14 +230,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-black-forest-labs-flux-1-dev",
-      "content_hash": "7eed673070e8e02c28a510ef9b95020c389617decd92566fc2100b4ad31b5558",
-      "verified_at": "2026-12-23T17:59:57.864Z",
+      "content_hash": "904d8c242c5776184325cbc11726b1b4ff2c191aebb59045305e4b4f4bd8ced7",
+      "verified_at": "2026-12-26T10:44:07.430Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-23T17:59:57.864Z"
+      "last_updated": "2026-12-26T10:44:07.430Z"
     },
     "orcarouter/Qwen3.8-Flash-Next-Uncensored-GGUF": {
       "repository": "orcarouter/Qwen3.8-Flash-Next-Uncensored-GGUF",
@@ -3426,14 +3426,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-react-hook-form-react-hook-form",
-      "content_hash": "be9c75c55162b76143e11ee6f93c19321181dc93932c7a4ca5330b9d8b689b04",
-      "verified_at": "2026-12-23T13:05:50.238Z",
+      "content_hash": "b4621d4fb73267547bfde150051b47db1f62ee4dbca29a7946f4a86938ae8a13",
+      "verified_at": "2026-12-26T10:43:09.039Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-23T13:05:50.238Z"
+      "last_updated": "2026-12-26T10:43:09.039Z"
     },
     "higress-group/higress": {
       "repository": "higress-group/higress",
