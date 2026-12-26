@@ -21991,3 +21991,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-convaiinnovations-laya` | `https://huggingface.co/convaiinnovations/laya` | `hf-convaii` | Multi-dimensional audit evidence | 2026-12-26T07:36:23.443Z |
 | `learn-huggingface-edge0-audio8-asr-infinite` | `https://huggingface.co/Edge0/Audio8-ASR-Infinite` | `hf-edge0-a` | Multi-dimensional audit evidence | 2026-12-26T07:52:45.596Z |
 | `learn-github-storybookjs-storybook` | `https://github.com/storybookjs/storybook` | `6d462d75` | Multi-dimensional audit evidence | 2026-12-26T07:52:53.821Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `508df826` | Multi-dimensional audit evidence | 2026-12-26T08:11:08.565Z |
+| `learn-huggingface-abenzerps-qwen-image-2-1-uncensored-gguf` | `https://huggingface.co/abenzerps/Qwen-Image-2.1-Uncensored-GGUF` | `hf-abenzer` | Multi-dimensional audit evidence | 2026-12-26T08:11:12.106Z |

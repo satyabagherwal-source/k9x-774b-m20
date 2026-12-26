@@ -4,17 +4,17 @@
 {
   "source_repository": "NucleoidAI/Nucleoid",
   "source_url": "https://github.com/NucleoidAI/Nucleoid",
-  "source_version": "9e2d4564",
+  "source_version": "508df826",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-26T06:26:00.728Z",
+  "timestamp": "2026-12-26T08:11:09.044Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-nucleoidai-nucleoid",
   "canonical_classification": "architecture_decision"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `9e2d4564`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-26T06:26:00.728Z`  
+> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `508df826`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-26T08:11:09.044Z`  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`
 
 
@@ -30,7 +30,7 @@ During deep inspection of NucleoidAI/Nucleoid, modular boundaries, performance c
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-26T06:25:57.746Z  
+> **Harvest Timestamp**: 2026-12-26T08:10:51.369Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -874,365 +874,76 @@ export function retry<This>(policy: RetryPolicy<This>) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `9e2d4564` (2026-12-26)
-**Commit Message**: Crop both grids before the agentic ARC solver compares them
+### Incident Patch 1: `508df826` (2026-12-26)
+**Commit Message**: Record what the dataset search changes in whole ARC runs
 
-A world model cannot always give an output the blank rows and columns at
-its edges: the composed canvas starts at the input's size, and FIT crops
-it to what is drawn. Right figures of 0520fde7, 8be77c9e and fafffa47
-therefore counted as failures.
+The README listed only the good results of the search. It now also has
+the comparison on 31 random puzzles without a dataset, each run once with
+the search and once without: 8 solved with it, 11 without. That can be
+chance (p = 0.51), so the search has not been shown to solve more puzzles,
+or fewer. The runs with it cost $2.04 in all instead of $3.08.
 
-The expected test output and the result are now both cropped to their
-nonzero cells before they are compared. 0 still means an exact match, and
-a 0 inside the crop counts like any other cell. The check output_mismatch
-crops a training pair's composed and expected outputs the same way. Input
-grids are still compared whole, and the frozen static still compares
-whole grids.
+It also counts the ARC Benchmark run of 719cfe50, 31 of 34, and says how
+much the search varies: in a second pass over the 31 puzzles, a related
+dataset was among the five for 26 instead of 27, but first for 10 instead
+of 15.
 
-Two things are no longer noticed: a figure that is right but stands in a
-wrong place, in the score, and a wrong output_canvas, in the check.
+Co-Authored-By: Claude Code <[REDACTED_EMAIL]>
+Claude-Session: https://claude.ai/code/session_01AJtz8fFeHqrFmsXN3uNizy
 
-The 554 results that the ARC Benchmark had recorded were scored again:
-491 match as whole grids, 539 as crops, and none is lost. On the 135
-annotated training pairs the check stayed open on 7 right ones and now
-stays open on none, and it still finds every output object and every
-output cell that was taken out.
-
-In 43 paid runs, the 34 annotated puzzles once each and nine 
-
-**File**: `.claude/rules/arc.instructions.md` (modified, +8/-2)
+**File**: `arc/agentic/README.md` (modified, +20/-5)
 ```diff
-@@ -202,8 +202,14 @@ Every other rule here still holds, and rules are still inferred from the
- training pairs alone.
+@@ -995,7 +995,8 @@ the dataset PDF belong to the workspace, not to `agentic`.
+   nothing reports a misplaced test object.
+ - **The search.** It compares grids, not rules, so a dataset can look alike and
+   yet not help. For 7 of 48 puzzles without a dataset, none of the five found was
+-  [related](#verification). The agent is told so and has the whole list.
++  [related](#verification). The agent is told so and has the whole list. The
++  search has not been shown to solve more puzzles.
+ - **Lenient Nucleoid.** A rule that misspells a property often runs without
+   an error and yields a wrong state. The checks catch what the training
+   pairs can show, not more.
+@@ -1265,6 +1266,10 @@ average.
+   48 puzzles, and it came first for 24. A random order would give about 15 and 3.
+   On the 34 annotated puzzles, the puzzle's own dataset always came first. A
+   search read 35,000 tokens, cost $0.0007 and took 0.8 seconds.
++- **How much it varies.** Equal requests get slightly different probabilities.
++  Second searches for the 31 random puzzles moved a `relevance` by 4 points in the
++  median and by 22 at most. A related dataset was then among the five for 26 of
++  them instead of 27, but first for 10 instead of 15.
+ - **Which model.** Six decision models of OpenRouter made the same searches, with
+   another wording than the final one:
  
- Preserve puzzle datasets, expected outputs, instruction examples, and scoring.
--Replay every selected training pair, then score held-out predictions by exact
--grid equality, including shape. Record actual per-task before/after differences;
-+Replay every selected training pair, then crop the expected output and the
-+prediction to their nonzero cells and score by exact equality of the two crops,
-+including shape. The composed canvas cannot always give an output its blank
-+edges, so they count on neither side. A `0` inside the crop counts like any
-+other cell, and a difference of `0` is an exact match. The check
-+`output_mismatch` of `agentic` crops a training pair's composed and expected
-+outputs the same way, and input grids are compared whole. The frozen `static`
-+still compares whole grids. Record actual per-task before/after differences;
- an unmeasured result is unknown, not zero. Distinguish manual/offline evaluation
- from live-model results and report failures or regressions without altering
- expected grids or scoring.
-```
-
-**File**: `.claude/skills/arc-dataset/SKILL.md` (modified, +2/-1)
-```diff
-@@ -383,7 +383,8 @@ the background and wait on the printed runner ID with further calls, such as
- invocation to await a notification. At the limit, the command kills the whole
- process tree.
- 
--- `exit 0`: exact match; the test passed.
-+- `exit 0`: exact match of the expected output and the result, both cropped to
-+  their nonzero cells; the test passed.
- - Any other exit status: not passed. The status is the difference score, capped
-   at 255. `1` can also mean a failed run, so report the log's difference or
-   error.
-```
-
-**File**: `.github/workflows/arc.yml` (modified, +1/-1)
-```diff
-@@ -228,7 +228,7 @@ jobs:
-           {
-             echo "## ARC Benchmark $ARC_VERSION${ARC_CONDUCTOR:+ $ARC_CONDUCTOR}${ARC_LOOP:+ $ARC_LOOP}"
-             echo
--            echo 'PASS means an exact grid match. FAIL means a mismatch, error, or timeout. NOT RUN means no completed solver result was recorded.'
-+            echo 'PASS means an exact match; agentic first crops the expected output and the result to their nonzero cells. FAIL means a mismatch, error, or timeout. NOT RUN means no completed solver result was recorded.'
-             echo
-             echo 'Solver logs and exit records are available in the arc-benchmark artifact.'
-             echo
-```
-
-**File**: `arc/README.md` (modified, +31/-12)
-```diff
-@@ -188,8 +188,9 @@ new `arc\agentic\logs\batch-*` directory. It also holds the harness's home for
- each run and the configuration that names it, because runs at the same time
- must not [share a home](agentic/README.md#the-agent). After all runs finish, a
- table shows each puzzle's result, exit code, and elapsed seconds. `PASS` means
--an exact grid match; `FAIL` means a mismatch or execution error; `NOT RUN`
--means the process could not start. A failed puzzle does not cancel the others.
-+an [exact match](#9-compare-the-result); `FAIL` means a mismatch or execution
-+error; `NOT RUN` means the process could not start. A failed puzzle does not
-+cancel the others.
- The script exits with `0` only when all pass, and otherwise exits with `1`.
- 
- ### Genesis puzzle
-@@ -236,8 +237,8 @@ The agentic solver allows a run one hour, so the workflow's thirty minutes end
- a longer run of it first.
- 
- After every puzzle job ends, the `report` job publishes a run summary with a
--table of each puzzle's result, exit code, and elapsed seconds. `PASS` means
--exact grid equality, including shape; `FAIL`
-+table of each puzzle's result, exit code, and elapsed seconds. `PASS` means an
-+[exact match](#9-compare-the-result) as the chosen solver compares; `FAIL`
- means a nonzero exit from a mismatch, execution error, or timeout. Missing
- exit records, such as after a setup failure, report `NOT RUN` instead of
- inventing a score. A summary table at the bottom counts the `PASS`, `FAIL`,
-@@ -4282,7 +4283,7 @@ flowchart LR
-         turns{{"Third turn?"}}
-         stop["CODE · <b>HarnessHost.close</b><br/>Interrupts the session, which cuts off a request under way, and closes the harness"]
-         cfail(["RUN FAILS"])
--        dif["CODE · <b>difference</b><br/>First use of the expected grid: the wrong cells. journal.complete saves them"]
-+        dif["CODE · <b>crop</b>, <b>difference</b><br/>First use of the expected grid: it and the result are cropped, then the wrong cells. journal.complete saves them"]
-         ok(["Exit status: wrong cells, at<br/>most 255. 0: exact match"])
-         host --> TURN
-         attach ----->|submit| dif
-@@ -4903,15 +4904,33 @@ matrices, and it does not modify the input.
- 
- The same prediction path replays every training pair before predicting the
- held-out input. A training mismatch stops the run. Held-out predictions are
--frozen before expected outputs are accessed for exact-grid scoring, including
--shape. Each object executes with the learned declarations in a fresh Nucleoid
--process, so no training instance state carries into prediction.
-+frozen before expected outputs are accessed for scoring. Each object executes
-+with the learned declarations in a fresh Nucleoid process, so no training
-+instance state carries into prediction.
-+
-+##### 9. Compare the result
-+
-+`agentic` crops the expected test output and the result to their nonzero cells
-+and compares the two crops, shape included. The composed canvas starts at the
-+input's size and grows only to hold an object, so a world model cannot always
-+give an output the blank rows and columns at its edges. They count on neither
-+side:
-+
-+- A `0` inside the crop is compared like any other cell.
-+- The crop does not show where the figure stands in its grid, so the right
-+  figure in a wrong place counts as a match.
-+- The terminal shows the two crops, and the run log keeps both grids whole.
-+- The workbench compares the composed output of a training pair with the
-+  pair's output in the same way, in its [check](agentic/README.md#checks)
-+  `output_mismatch`. It compares the input grids whole.
-+
-+`static` is frozen and still compares the whole grids, so a blank row or column
-+at an edge counts there.
- 
- The run summary displays `Difference` as keycap digit emojis after the expected
--and result matrices. Each
--different, missing, or extra cell adds one to the score: `0` means an exact
--match, and higher scores are worse. An extra empty row counts as one shape
--mismatch.
-+and result matrices. Each different, missing, or extra cell adds one to the
-+score: `0` means an exact match, and higher scores are worse. In `static`, an
-+extra empty row counts as one shape mismatch.
- 
- A run exits with the same score, so a caller can check the exit
- status: `0` means an exact match. Exit statuses keep only eight bits, so scores
-```
-
-**File**: `arc/agentic/README.md` (modified, +57/-10)
-```diff
-@@ -74,9 +74,11 @@ harness runs the agent; `conductor.use` in `arc.config.json` holds
- | `--only-puzzle-dataset`   | Offers the genesis examples and the puzzle's own, not all of them                              |
- 
- The solver exits with the number of cells in which the result differs from
--the expected output, at most 255, so `0` is an exact match. A run that fails
--prints a failure box and exits with `1`: the agent never submitted, ran out
--of time, or its model could not be reached.
-+the expected output, at most 255, so `0` is an exact match. Both grids are
-+first [cropped](../README.md#9-compare-the-result) to their nonzero cells,
-+because the composed [canvas](#limits) cannot always give an output its blank
-+edges. A run that fails prints a failure box and exits with `1`: the agent
-+never submitted, ran out of time, or its model could not be reached.
- 
- ### Environment
- 
-@@ -117,8 +119,9 @@ solver runs: it imports nothing from another solver's directory.
-    When it goes [round in circles](#circles), it starts over instead.
- 6. `submit` freezes the prediction, and the run ends there: the conductor
-    waits no longer for the agent, and a harness ends the agent's turn. Only
--   then does the flow read the expected output, compare, and finish the log
--   with `outcome.difference`.
-+   then does the flow read the expected output, crop it and the result to
-+   their nonzero cells, compare the two, and finish the log with
-+   `outcome.difference`. The log keeps both grids whole.
- 
- `src/reporting/journal.ts` checkpoints `current_call` before dispatch and
- adds answered calls to `calls`, including refusals. It writes through
-@@ -322,7 +325,7 @@ stays listed until it is resolved.
- | The rules give every object a state, and no other object                                                 | `no_object`, `unknown_object`               | hard |
- | The rules put every test object that is drawn at a whole column and row, from 0 to 1000                  | `not_integer`, `out_of_range`               | hard |
- | Every nonzero cell of an input belongs to an object                                                      | `uncovered_cells`                           | open |
--| A training pair's output objects compose to the pair's output                                            | `output_mismatch`                           | open |
-+| A training pair's output objects compose to the pair's output, blank edges aside                         | `output_mismatch`                           | open |
- | A training object's output state is what its output cells measure                                        | `state_mismatch`                            | open |
- | A training object's `orientation` turns as its cells do, where they show a turn                          | `state_mismatch`                            | open |
- | A training object has a `kind` under which the rules give the state its output cells measure             | `kind_mismatch`                             | open |
-@@ -338,6 +341,12 @@ object covers what earlier ones put under it, as in the composed output, so
- a cell under a later object's cell may differ from the output's. An output
- instance may be empty, for an object that leaves the output.
- 
-+`output_mismatch` crops the composed output and the pair's output to their
-+nonzero cells, as the [score](../README.md#9-compare-the-result) does, and
-+counts the cells in which the crops differ. So it finds an output cell that no
-+object holds. It does not find a wrong `output_canvas`, which changes only blank
-+edges. `uncovered_cells` compares the whole input grid.
-+
- `state_mismatch` at `color` carries in `expected` the one color of the
- object's cells, or the list of their colors when they have several. Only a
- property named `color` that holds a number is compared.
-@@ -891,6 +900,7 @@ opens one session and hands `serve` from `conductor/worker.ts` three functions:
- | Synthesized pairs  | Made of every training pair, sent with the prediction requests | At least one, made with `synthesize`                                 |
- | Model settings     | `src/lib/openrouter.ts`                                        | The harness's file in `agent/`                                       |
- | Model input        | Messages built by the program                                  | A prose agent file and tool descriptions; JSON otherwise             |
-+| Score              | The whole grids                                                | Both grids cropped to their nonzero cells                            |
- | Log                | The pipeline's stages                                          | The tool calls in order, then the final state                        |
- 
- The [batch runner](../README.md#parallel-local-run), which runs `agentic`, and
-@@ -900,10 +910,17 @@ the dataset PDF belong to the workspace, not to `agentic`.
- 
- - **The canvas.** The output is composed on a canvas that starts as large as
-   the input and grows where a
-```
-
-**File**: `arc/agentic/agent/agents/solver-without-loop.md` (modified, +1/-1)
-```diff
-@@ -50,7 +50,7 @@ Work from the whole to the parts.
- 
-    Every nonzero cell of the input belongs to an object. What an implementation says about place and size must be what the object's input cells measure: `x` and `y` are the column and row of the top-left cell of its bounding box, counted from 0, `width` and `height` are that box's size, and `volume` counts the cells. A `color` given as a number must be the one color of those cells. Every nonzero cell of an output matrix must be the output grid's own cell, unless a later object of the call covers it.
- 
--5. **Apply the rules.** `arc_execute` with `scope: "train"` runs the rules over the objects of every training pair and returns their output states. Its `checks` compare each output state with the object's cells in the training output, and the output objects together with the pair's output. An open check says that the rules, the instances or the canvas are not right yet. `state_mismatch` at `orientation` says that an object's cells turn by another angle than its `orientation` does: `expected` lists the orientations that fit, counted clockwise. For an output state that disagrees, the workbench also tries the object under the other kinds: `kind_mismatch` lists in `expected` the kinds under which the rules give the state its cells measure, so the object's `kind` is what to change; `rule_mismatch` says that no kind does, so the rules or the rest of the object are. Change them with `arc_define` or `arc_instances` and execute again. A new world model keeps the instances.
-+5. **Apply the rules.** `arc_execute` with `scope: "train"` runs the rules over the objects of every training pair and returns their output states. Its `checks` compare each output state with the object's cells in the training output, and the output objects together with the pair's output, both cropped to their nonzero cells, so blank rows and columns at the edges do not count. An open check says that the rules or the instances are not right yet. `state_mismatch` at `orientation` says that an object's cells turn by another angle than its `orientation` does: `expected` lists the orientations that fit, counted clockwise. For an output state that disagrees, the workbench also tries the object under the other kinds: `kind_mismatch` lists in `expected` the kinds under which the rules give the state its cells measure, so the object's `kind` is what to change; `rule_mismatch` says that no kind does, so the rules or the rest of the object are. Change them with `arc_define` or `arc_instances` and execute again. A new world model keeps the instances.
- 
- 6. **Try the rules on variations.** When `arc_synthesize` is among your tools, test the world model on objects the puzzle does not show, before you predict. `arc_synthesize` with a `pair` returns a copy of each of that pair's objects, moved and turned: each copy's `instance_name`, its place and size, and its cells as `crop`.
-    - Figure out each copy as you figured out the training objects, and call `arc_synthesize` again with `implementations`: one statement for each copy, under the copy's `instance_name`. Describe the copy as it is now. It has moved and turned, so its place, its size and its cells have changed, and so has whatever else your class says about its shape or direction.
-```
-
-**File**: `arc/agentic/agent/agents/solver.md` (modified, +1/-1)
-```diff
-@@ -50,7 +50,7 @@ Work from the whole to the parts.
- 
-    Every nonzero cell of the input belongs to an object. What an implementation says about place and size must be what the object's input cells measure: `x` and `y` are the column and row of the top-left cell of its bounding box, counted from 0, `width` and `height` are that box's size, and `volume` counts the cells. A `color` given as a number must be the one color of those cells. Every nonzero cell of an output matrix must be the output grid's own cell, unless a later object of the call covers it.
- 
--5. **Apply the rules.** `arc_execute` with `scope: "train"` runs the rules over the objects of every training pair and returns their output states. Its `checks` compare each output state with the object's cells in the training output, and the output objects together with the pair's output. An open check says that the rules, the instances or the canvas are not right yet. `state_mismatch` at `orientation` says that an object's cells turn by another angle than its `orientation` does: `expected` lists the orientations that fit, counted clockwise. For an output state that disagrees, the workbench also tries the object under the other kinds: `kind_mismatch` lists in `expected` the kinds under which the rules give the state its cells measure, so the object's `kind` is what to change; `rule_mismatch` says that no kind does, so the rules or the rest of the object are.
-+5. **Apply the rules.** `arc_execute` with `scope: "train"` runs the rules over the objects of every training pair and returns their output states. Its `checks` compare each output state with the object's cells in the training output, and the output objects together with the pair's output, both cropped to their nonzero cells, so blank rows and columns at the edges do not count. An open check says that the rules or the instances are not right yet. `state_mismatch` at `orientation` says that an object's cells turn by another angle than its `orientation` does: `expected` lists the orientations that fit, counted clockwise. For an output state that disagrees, the workbench also tries the object under the other kinds: `kind_mismatch` lists in `expected` the kinds under which the rules give the state its cells measure, so the object's `kind` is what to change; `rule_mismatch` says that no kind does, so the rules or the rest of the object are.
- 
-    A pair has failed when Nucleoid refuses its objects or their run, or when an output state disagrees. `remaining` then says what to change:
-    - `arc_instances`: set different instances for that pair, and execute again. Take other objects, other cells for them, another `kind` or another statement. `tries_left` counts how many different sets the pair still takes under this declaration. Where the entry says `"afterwards": "define"`, `arc_define` is refused as `instances_first` until a failed pair has no tries left. That is no judgement on the declaration you sent, which has not run yet: send it again when `remaining` names `arc_define`. Where the entry says `"or": "define"`, you may define a different declaration instead.
-```
-
-**File**: `arc/agentic/arc.ts` (modified, +2/-1)
-```diff
-@@ -21,7 +21,8 @@ import type { Milestones } from "./src/reporting/milestones.ts";
-  *            [--print-config] [--print-tools]
-  *
-  * The exit status is the number of cells in which the result differs from the
-- * expected output, so `0` is an exact match, and `1` for a run that failed.
-+ * expected output, both cropped to their nonzero cells, so `0` is an exact
-+ * match, and `1` for a run that failed.
-  */
- 
- // The terminal shows a failure until the configuration names its reporter.
+@@ -1287,7 +1292,17 @@ average.
+   48, with the first two pairs of each dataset alone 34, and with the names of
+   patterns that a program finds in the grids 33. The order of the datasets in the
+   request hardly mattered: 42 and 40 in two others.
+-- **Whole runs.** With the default model and the loop, all 34 annotated puzzles
+-  matched in one run each. The agent read two examples in the median. One more run,
+-  on `b1948b0a`, missed: the output state had the new color, the model drew the old
+-  one, and no check compares them.
++- **Whole runs, new puzzles.** Each of the 31 random puzzles ran once with the
++  search and once without it, with the default model and the loop. With it, 8 were
++  solved, without it 11. Of the 9 puzzles with different results, 3 were solved
++  only with it and 6 only without it, which can be chance (p = 0.51). So the search
++  has not been shown to solve more puzzles, or fewer. The runs with it cost $2.04
++  in all instead of $3.08, and took 207 seconds in the median instead of 352.
++- **What holds these runs back.** It is rarely a missing example. The agent opened
++  a related dataset in 28 of the 31 runs with the search and failed in 22 of them.
++  Without the search it opened one in 24 and failed in 16.
++- **Whole runs, annotated puzzles.** With the search, 65 of 68 runs matched: 34 of
++  34 on one computer and 31 of 34 in the ARC Benchmark workflow. The agent read
++  two examples in the median. Two more runs gave a match and, on `b1948b0a`, a miss:
++  the output state had the new color, the model drew the old one, and no check
++  compares them.
 ```
 
 ---
 
-### Incident Patch 2: `ff53a9cb` (2026-12-26)
-**Commit Message**: Draft NUC 272 Reactive Rightmost Substring Search
+### Incident Patch 2: `ebc96ccd` (2026-12-26)
+**Commit Message**: Add gravity reference PDF
 
-Category: Utility enhancement. With no stale allocated Draft, the continuous cycle drew index 2 uniformly from six eligible categories.
 
-Add TEXT.lastIndexOf(needle) for the last literal match, including overlaps, in Unicode scalar positions. Mirror the argument and dependency rules of string indexOf. Leave list and population searches, other receivers, property reads and syntax unchanged.
-
-Co-authored-by: Copilot <[REDACTED_EMAIL]>
-
-**File**: `docs/nuc-0000.md` (modified, +2/-0)
-```diff
-@@ -220,6 +220,7 @@ Created: 31-Jul-2026
- | [253](nuc-0253.md) | Reactive One-Sided String Trimming | Accepted |
- | [262](nuc-0262.md) | Reactive Logarithms and Exponentials Near Zero | Accepted |
- | [268](nuc-0268.md) | Object Keys, Values, and Entries | Draft |
-+| [272](nuc-0272.md) | Reactive Rightmost Substring Search | Draft |
- 
- ### Reasoning enhancement
- 
-@@ -602,6 +603,7 @@ Created: 31-Jul-2026
- | [269](nuc-0269.md) | Nearest and Farthest Steps of Reasoning Selections | Standards Track | Reasoning enhancement | Accepted |
- | [270](nuc-0270.md) | Bare Rethrow in Catch Clauses | Standards Track | Runtime features | Draft |
- | [271](nuc-0271.md) | Sibling Steps of Reasoning Selections | Standards Track | Reasoning enhancement | Accepted |
-+| [272](nuc-0272.md) | Reactive Rightmost Substring Search | Standards Track | Utility enhancement | Draft |
- 
- ## Copyright
- 
-```
-
-**File**: `docs/nuc-0272.md` (added, +68/-0)
-```diff
-@@ -0,0 +1,68 @@
-+# NUC 272 -- Reactive Rightmost Substring Search
-+
-+```
-+NUC: 272
-+Title: Reactive Rightmost Substring Search
-+Author: Copilot <223556219+Copilot@users.noreply.github.com>
-+Status: Draft
-+Type: Standards Track
-+Category: Utility enhancement
-+Created: 26-Dec-2026
-+```
-+
-+## Abstract
-+
-+- Add `TEXT.lastIndexOf(needle)` on string receivers. Return the
-+  zero-based position of the rightmost literal match in Unicode
-+  scalar values, or `-1` if there is none. Overlapping matches count:
-+  `"ababa".lastIndexOf("aba")` gives `2`. An empty needle matches at
-+  the end, even in the empty string.
-+- Follow the argument evaluation and text conversion of the accepted
-+  string `indexOf`. Evaluate all supplied arguments once in order,
-+  use only the first for the search and take an omitted argument as
-+  Undefined. No second-argument bound or alias is introduced.
-+- Keep declarations and class rules live. Preserve list and population
-+  searches, user methods, property reads, other receiver kinds and syntax.
-+
-+## Motivation
-+
-+- A routing rule needs the final `::` in `local::tasks::open` to
-+  separate the topic from its parent. It needs the position in the
-+  original text, not just the list of fields. The first match does
-+  not give that boundary.
-+- A list of characters and [NUC 61](nuc-0061.md)'s `lastIndexOf`
-+  suffice for a single character, but no item in that list equals
-+  `::`. Splitting on `aba` also misses the overlapping match in
-+  `ababa`. Reversing both texts and translating the position back
-+  works, but repeats the inputs and needs a separate check for absence.
-+- At the accepted revision `"ababa".lastIndexOf("aba")` raises
-+  `TypeError("ababa.lastIndexOf is not a function")`.
-+  [NUC 111](nuc-0111.md) listed the missing string method and
-+  [NUC 239](nuc-0239.md) set aside an alias for it.
-+
-+## Rationale
-+
-+- Pending: the proposer completes this section.
-+
-+## Specification
-+
-+- Pending: the proposer completes this section.
-+
-+## Errors
-+
-+- Pending: the proposer completes this section.
-+
-+## Backwards Compatibility
-+
-+- Pending: the proposer completes this section.
-+
-+## Reference Implementation
-+
-+- Pending: the proposer completes this section.
-+
-+## Copyright
-+
-+Copyright 2020 Nucleoid
-+
-+This document is licensed under the Apache License, Version 2.0. See
-+[LICENSE](../LICENSE) for the full text.
-```
 
 #### Recent Merged Pull Requests:
 - **PR #75** (closed): Bump uuid from 10.0.0 to 14.0.3 in /arc/v0 in the npm_and_yarn group across 1 directory (@dependabot[bot])
@@ -1260,39 +971,50 @@ Co-authored-by: Copilot <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Crop both grids before the agentic ARC solver compares them
+## X. Record what the dataset search changes in whole ARC runs
 
 **RULE**:
-When implementing operations in `.claude/rules/arc.instructions.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `arc/agentic/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `9e2d4564`: Crop both grids before the agentic ARC solver compares them. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `508df826`: Record what the dataset search changes in whole ARC runs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/rules/arc.instructions.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `arc/agentic/README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-Replay every selected training pair, then crop the expected output and the
-prediction to their nonzero cells and score by exact equality of the two crops,
-including shape. The composed canvas cannot always give an output its blank
-edges, so they count on neither side. A `0` inside the crop counts like any
-other cell, and a difference of `0` is an exact match. The check
-`output_mismatch` of `agentic` crops a training pair's composed and expected
-outputs the same way, and input grids are compared whole. The frozen `static`
-still compares whole grids. Record actual per-task before/after differences;
+  [related](#verification). The agent is told so and has the whole list. The
+  search has not been shown to solve more puzzles.
+- **How much it varies.** Equal requests get slightly different probabilities.
+  Second searches for the 31 random puzzles moved a `relevance` by 4 points in the
+  median and by 22 at most. A related dataset was then among the five for 26 of
+  them instead of 27, but first for 10 instead of 15.
+- **Whole runs, new puzzles.** Each of the 31 random puzzles ran once with the
+  search and once without it, with the default model and the loop. With it, 8 were
+  solved, without it 11. Of the 9 puzzles with different results, 3 were solved
+  only with it and 6 only without it, which can be chance (p = 0.51). So the search
+  has not been shown to solve more puzzles, or fewer. The runs with it cost $2.04
+  in all instead of $3.08, and took 207 seconds in the median instead of 352.
+- **What holds these runs back.** It is rarely a missing example. The agent opened
+  a related dataset in 28 of the 31 runs with the search and failed in 22 of them.
+  Without the search it opened one in 24 and failed in 16.
+- **Whole runs, annotated puzzles.** With the search, 65 of 68 ru
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-Replay every selected training pair, then score held-out predictions by exact
-grid equality, including shape. Record actual per-task before/after differences;
+  [related](#verification). The agent is told so and has the whole list.
+- **Whole runs.** With the default model and the loop, all 34 annotated puzzles
+  matched in one run each. The agent read two examples in the median. One more run,
+  on `b1948b0a`, missed: the output state had the new color, the model drew the old
+  one, and no check compares them.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `9e2d4564` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `508df826` are properly handled with clean fallback behavior.
 
 
 ## Consequences

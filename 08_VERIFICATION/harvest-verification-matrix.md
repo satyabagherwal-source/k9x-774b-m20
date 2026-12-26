@@ -21958,3 +21958,5 @@
 | `CYCLE-20261226-VIJ2` | `2026-12-26T07:36:23.438Z` | `convaiinnovations/laya` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-convaiinnovations-laya-learnings.md` | Yes (`324d43d5...`) |
 | `CYCLE-20261226-GKD1` | `2026-12-26T07:52:45.589Z` | `Edge0/Audio8-ASR-Infinite` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-edge0-audio8-asr-infinite-learnings.md` | Yes (`17eec7d7...`) |
 | `CYCLE-20261226-GQPJ` | `2026-12-26T07:52:53.815Z` | `storybookjs/storybook` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16015` | Yes (`f48d800b...`) |
+| `CYCLE-20261226-47F3` | `2026-12-26T08:11:08.559Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16016` | Yes (`6251618a...`) |
+| `CYCLE-20261226-4A5G` | `2026-12-26T08:11:12.100Z` | `abenzerps/Qwen-Image-2.1-Turbo-Quantized` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-abenzerps-qwen-image-2.1-uncensored-gguf-learnings.md` | Yes (`e2b43672...`) |

@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-26T07:52:53.828Z",
-  "total_cycles_completed": 20598,
-  "total_learnings_persisted": 20598,
-  "total_rules_promoted": 17323,
+  "last_updated": "2026-12-26T08:11:12.115Z",
+  "total_cycles_completed": 20600,
+  "total_learnings_persisted": 20600,
+  "total_rules_promoted": 17324,
   "history": [
-    {
-      "timestamp": "2026-12-25T02:33:56.897Z",
-      "repository": "siderolabs/talos",
-      "learningId": "learn-github-siderolabs-talos",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-25T02:47:30.173Z",
-      "repository": "autotrust/AutoTrust-Decider-Pro-35B-NVFP4",
-      "learningId": "learn-huggingface-autotrust-jev-35b-nvfp4",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-25T02:47:33.037Z",
       "repository": "codewhale-hq/Codewhale",
@@ -1403,6 +1389,20 @@
       "repository": "storybookjs/storybook",
       "learningId": "learn-github-storybookjs-storybook",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-26T08:11:08.573Z",
+      "repository": "NucleoidAI/Nucleoid",
+      "learningId": "learn-github-nucleoidai-nucleoid",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-26T08:11:12.115Z",
+      "repository": "abenzerps/Qwen-Image-2.1-Turbo-Quantized",
+      "learningId": "learn-huggingface-abenzerps-qwen-image-2-1-uncensored-gguf",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]
