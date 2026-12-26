@@ -21949,3 +21949,5 @@ Every entry in this ledger must capture:
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `18ee1411` | Multi-dimensional audit evidence | 2026-12-26T00:50:42.144Z |
 | `learn-github-juicedata-juicefs` | `https://github.com/juicedata/juicefs` | `676c81eb` | Multi-dimensional audit evidence | 2026-12-26T01:04:13.022Z |
 | `learn-github-starrocks-starrocks` | `https://github.com/StarRocks/starrocks` | `035f4f47` | Multi-dimensional audit evidence | 2026-12-26T01:04:20.059Z |
+| `learn-github-o2sh-onefetch` | `https://github.com/o2sh/onefetch` | `d81467c8` | Multi-dimensional audit evidence | 2026-12-26T01:15:58.808Z |
+| `learn-dom-f-c6777a90` | `project://o2sh-onefetch` | `d81467c8` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/o2sh-onefetch-learnings.md` | 2026-12-26T01:16:40.014Z |

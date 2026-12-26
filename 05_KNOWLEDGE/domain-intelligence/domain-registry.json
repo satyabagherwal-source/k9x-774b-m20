@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-26T01:04:30.395Z",
-  "total_records": 4811,
+  "last_updated": "2026-12-26T01:16:46.522Z",
+  "total_records": 4812,
   "domains": {
     "A": {
       "total": 61,
@@ -1709,7 +1709,7 @@
       ]
     },
     "F": {
-      "total": 227,
+      "total": 228,
       "record_ids": [
         "DOM-F-C060CCE1",
         "DOM-F-83D565C2",
@@ -1937,7 +1937,8 @@
         "domain_intelligence-design-intelligence-tencent-hy4-1-flash-core-invariants",
         "domain_intelligence-design-intelligence-hf-tencent-hy4-1-flash-learnings-core-invariants",
         "domain_intelligence-design-intelligence-mohamedrejeb-compose-rich-editor-core-invariants",
-        "domain_intelligence-design-intelligence-mohamedrejeb-compose-rich-editor-learnings-core-invariants"
+        "domain_intelligence-design-intelligence-mohamedrejeb-compose-rich-editor-learnings-core-invariants",
+        "DOM-F-C6777A90"
       ]
     },
     "G": {
@@ -14202,8 +14203,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-permissions-learnings-technical-construction-intelligence-z.md",
       "repository": "zoontek-react-native-permissions-learnings",
-      "content_hash": "16908713ac0c8b89b83f7e6dc248d4c2e8cdd76b60c6318e25d31f1587ab8949",
-      "created_at": "2026-12-26T00:37:00.271Z"
+      "content_hash": "ba44c4b233f946709b7d50c51f6c98a297e258702fbdc7081db85e682e08ea79",
+      "created_at": "2026-12-26T01:16:46.522Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants",
@@ -25982,8 +25983,8 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-zvec-ai-zvec-grep-learnings-research-knowledge-intelligence-zvec-ai-zvec-grep-le.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "92c0b069608378c987257a9e97450fa8513efe353167a0d93b23f7371c96ab8a",
-      "created_at": "2026-12-26T00:36:58.057Z"
+      "content_hash": "d36a307edc87775f50d396da2acab93d98a3952aaa05e80f7756c9a5c7e8f32d",
+      "created_at": "2026-12-26T01:16:43.895Z"
     },
     "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants",
@@ -32995,8 +32996,8 @@
       "title": "Design Intelligence: o2sh/onefetch Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-o2sh-onefetch-design-intelligence-o2sh-onefetch-core-invariants.md",
       "repository": "o2sh/onefetch",
-      "content_hash": "670dd2d2d86b9a4ee0e3a5f1f7866dcf6d21347db4a356bace8824c463a768c0",
-      "created_at": "2026-12-18T06:53:51.484Z"
+      "content_hash": "e18dfbb354012f3fcabf91edabca07937d4bd5f997114d0973f78147c2ad85cf",
+      "created_at": "2026-12-26T01:15:59.577Z"
     },
     "DOM-D-E33EA755": {
       "record_id": "DOM-D-E33EA755",
@@ -33046,8 +33047,8 @@
       "title": "Design Intelligence: o2sh-onefetch-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-o2sh-onefetch-learnings-design-intelligence-o2sh-onefetch-learnings-core-invaria.md",
       "repository": "o2sh-onefetch-learnings",
-      "content_hash": "d79f32f486a878e9d66e1719b110b64e102d45023b5513b7c4db91589207d8d2",
-      "created_at": "2026-12-18T06:54:29.534Z"
+      "content_hash": "2799bf572586b4a96ee939869ad730f324911e0a4f96130d25a4e65ff6076e3b",
+      "created_at": "2026-12-26T01:16:41.240Z"
     },
     "domain_intelligence-architecture-intelligence-crosspaste-crosspaste-desktop-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-crosspaste-crosspaste-desktop-core-invariants",
@@ -87549,6 +87550,48 @@
       "repository": "michaelbull-kotlin-result-learnings",
       "content_hash": "634aa720755d9cd915ae57723359a53b3690f4978972d5fa597552037a8806a1",
       "created_at": "2026-12-25T23:53:17.647Z"
+    },
+    "DOM-F-C6777A90": {
+      "record_id": "DOM-F-C6777A90",
+      "domain_letter": "F",
+      "domain_id": "design",
+      "domain_name": "Design Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "G",
+          "id": "architecture",
+          "name": "Architecture Intelligence"
+        }
+      ],
+      "title": "render): simplify text styling",
+      "content": "When implementing operations in `ARCHITECTURE.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in o2sh/onefetch. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "2a6b57fe7cef5c459f83fb852f3809425df49d54e40a194d0505793701e3d923",
+      "summary": "Prevents defects observed in production commit `e01dc564`: render): simplify text styling. Unvalidated execution paths cause runtime excepti -> When implementing operations in `ARCHITECTURE.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/c",
+      "provenance": {
+        "source_uri": "project://o2sh-onefetch/o2sh-onefetch-learnings.md",
+        "source_version": "d81467c8",
+        "observed_at": "2026-12-26T01:15:57.043Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (o2sh-onefetch)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of o2sh-onefetch"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "G"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.71,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-26T01:16:39.960Z"
     }
   }
 }

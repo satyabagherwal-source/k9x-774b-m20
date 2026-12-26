@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261223-FCIL",
-    "timestamp": "2026-12-23T18:44:39.069Z",
-    "repository": "ducaale/xh",
-    "learningId": "learn-github-ducaale-xh",
-    "contentHash": "166777b01290d9146a53ffc6b664eaec575e5f96cc5b9c79edf4dcf8532114f8",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261223-FH4I",
     "timestamp": "2026-12-23T18:44:45.042Z",
     "repository": "mattermost/mattermost",
@@ -7490,6 +7475,21 @@
     "repository": "StarRocks/starrocks",
     "learningId": "learn-github-starrocks-starrocks",
     "contentHash": "af6a7fd2b8fe860fb96dde262039603b3937bfde8f3227dea337f95e9f7abac9",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261226-AAXF",
+    "timestamp": "2026-12-26T01:15:58.803Z",
+    "repository": "o2sh/onefetch",
+    "learningId": "learn-github-o2sh-onefetch",
+    "contentHash": "502286a5b19ab2f8366ed7b037a8b737b9a346f0e8ef610087d8172d10ab60dc",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

@@ -2,10 +2,10 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-25T23:37:30.500Z",
+  "updated_at": "2026-12-26T01:16:40.010Z",
   "statistics": {
-    "total_nodes": 1234,
-    "total_edges": 435,
+    "total_nodes": 1235,
+    "total_edges": 436,
     "domain_distribution": {
       "D": 585,
       "M": 1,
@@ -14,7 +14,7 @@
       "K": 111,
       "L": 35,
       "G": 1,
-      "F": 74,
+      "F": 75,
       "B": 18,
       "E": 3,
       "I": 27,
@@ -22,7 +22,7 @@
       "A": 1
     },
     "relation_distribution": {
-      "CONSTRAINED_BY_ARCHITECTURE": 420,
+      "CONSTRAINED_BY_ARCHITECTURE": 421,
       "VERIFIED_BY_TEST": 10,
       "STYLED_BY_DESIGN": 5
     }
@@ -27511,6 +27511,29 @@
       ],
       "created_at": "2026-12-25T23:37:30.499Z",
       "updated_at": "2026-12-25T23:37:30.499Z"
+    },
+    "DOM-F-C6777A90": {
+      "id": "DOM-F-C6777A90",
+      "domain": "F",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "render): simplify text styling",
+      "summary": "Prevents defects observed in production commit `e01dc564`: render): simplify text styling. Unvalidated execution paths cause runtime excepti -> When implementing operations in `ARCHITECTURE.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/c",
+      "confidence": 0.71,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://o2sh-onefetch/o2sh-onefetch-learnings.md",
+        "source_version": "d81467c8",
+        "observed_at": "2026-12-26T01:15:57.043Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (o2sh-onefetch)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "F",
+        "Design Intelligence",
+        "G"
+      ],
+      "created_at": "2026-12-26T01:16:40.009Z",
+      "updated_at": "2026-12-26T01:16:40.009Z"
     }
   },
   "edges": [
@@ -31863,6 +31886,16 @@
       "evidenceProvenance": null,
       "rationale": "Cross-domain classification links DOM-J-B7C0E684 [J] with Domain G",
       "created_at": "2026-12-25T23:37:30.500Z"
+    },
+    {
+      "id": "EDGE-EA788F4290B1",
+      "sourceId": "DOM-F-C6777A90",
+      "targetId": "NODE-G-domain-bridge-g",
+      "relationType": "CONSTRAINED_BY_ARCHITECTURE",
+      "weight": 0.9,
+      "evidenceProvenance": null,
+      "rationale": "Cross-domain classification links DOM-F-C6777A90 [F] with Domain G",
+      "created_at": "2026-12-26T01:16:40.010Z"
     }
   ]
 }

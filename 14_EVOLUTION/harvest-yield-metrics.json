@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-26T01:04:20.066Z",
-  "total_cycles_completed": 20562,
-  "total_learnings_persisted": 20562,
-  "total_rules_promoted": 17292,
+  "last_updated": "2026-12-26T01:15:58.814Z",
+  "total_cycles_completed": 20563,
+  "total_learnings_persisted": 20563,
+  "total_rules_promoted": 17293,
   "history": [
-    {
-      "timestamp": "2026-12-24T23:42:53.442Z",
-      "repository": "zvec-ai/zvec-grep",
-      "learningId": "learn-github-zvec-ai-zvec-grep",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-24T23:42:57.970Z",
       "repository": "linkwarden/linkwarden",
@@ -1402,6 +1395,13 @@
       "timestamp": "2026-12-26T01:04:20.066Z",
       "repository": "StarRocks/starrocks",
       "learningId": "learn-github-starrocks-starrocks",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-26T01:15:58.814Z",
+      "repository": "o2sh/onefetch",
+      "learningId": "learn-github-o2sh-onefetch",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

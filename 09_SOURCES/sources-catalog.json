@@ -3993,10 +3993,10 @@
     "repository": "o2sh/onefetch",
     "platform": "github",
     "sourceUrl": "https://github.com/o2sh/onefetch",
-    "sourceVersion": "c16b3a71",
+    "sourceVersion": "d81467c8",
     "license": "MIT",
-    "contentHash": "4498b6df57592c374075913eff96597e36620ec291a9dce4c18aca3602215972",
-    "lastHarvestedAt": "2026-12-23T10:56:56.291Z",
+    "contentHash": "502286a5b19ab2f8366ed7b037a8b737b9a346f0e8ef610087d8172d10ab60dc",
+    "lastHarvestedAt": "2026-12-26T01:15:58.808Z",
     "learningId": "learn-github-o2sh-onefetch"
   },
   "runanywhereai-runanywhere-sdks": {

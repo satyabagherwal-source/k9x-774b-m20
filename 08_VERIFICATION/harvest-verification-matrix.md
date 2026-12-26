@@ -21916,3 +21916,5 @@
 | `CYCLE-20261226-DSNU` | `2026-12-26T00:50:42.138Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15983` | Yes (`9b6fa7d2...`) |
 | `CYCLE-20261226-V6C7` | `2026-12-26T01:04:13.015Z` | `juicedata/juicefs` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15984` | Yes (`d15bc505...`) |
 | `CYCLE-20261226-VBRN` | `2026-12-26T01:04:20.051Z` | `StarRocks/starrocks` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15985` | Yes (`af6a7fd2...`) |
+| `CYCLE-20261226-AAXF` | `2026-12-26T01:15:58.803Z` | `o2sh/onefetch` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15986` | Yes (`502286a5...`) |
+| `CYCLE-2026-12-26-PROJ-EVOLVE` | `2026-12-26T01:16:40.014Z` | `o2sh-onefetch` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-F-C6777A90` [Domain F] | Yes (`2a6b57fe...`) |
