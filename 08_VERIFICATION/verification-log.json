@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261223-YZT7",
-    "timestamp": "2026-12-23T18:31:56.107Z",
-    "repository": "bee-san/Ciphey",
-    "learningId": "learn-github-bee-san-ciphey",
-    "contentHash": "e971fad84d6f343c5fd3e82f397e0d6127aec2eabc262ee07c07a2a4edcb5b62",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261223-FAY0",
-    "timestamp": "2026-12-23T18:44:37.032Z",
-    "repository": "stabilityai/stable-diffusion-xl-base-1.0",
-    "learningId": "learn-huggingface-stabilityai-stable-diffusion-xl-base-1-0",
-    "contentHash": "1de39881a23cd4b6f1eeee578223fd3c9ab0e122b73d877c1f31005fdc828e05",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261223-FCIL",
     "timestamp": "2026-12-23T18:44:39.069Z",
     "repository": "ducaale/xh",
@@ -7490,6 +7460,36 @@
     "repository": "NucleoidAI/Nucleoid",
     "learningId": "learn-github-nucleoidai-nucleoid",
     "contentHash": "9b6fa7d2e7d6ba9ad04ba28bc82f347a77236d4d0715abe43aba823955639012",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261226-V6C7",
+    "timestamp": "2026-12-26T01:04:13.015Z",
+    "repository": "juicedata/juicefs",
+    "learningId": "learn-github-juicedata-juicefs",
+    "contentHash": "d15bc5050b9d0c603f940e55206ab3cf434d59eae7e6ca22e73b36ff83820d35",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261226-VBRN",
+    "timestamp": "2026-12-26T01:04:20.051Z",
+    "repository": "StarRocks/starrocks",
+    "learningId": "learn-github-starrocks-starrocks",
+    "contentHash": "af6a7fd2b8fe860fb96dde262039603b3937bfde8f3227dea337f95e9f7abac9",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

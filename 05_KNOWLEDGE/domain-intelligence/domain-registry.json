@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-26T00:50:56.516Z",
+  "last_updated": "2026-12-26T01:04:30.395Z",
   "total_records": 4811,
   "domains": {
     "A": {
@@ -12579,8 +12579,8 @@
       "title": "Architecture Intelligence: juicedata/juicefs Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-juicedata-juicefs-architecture-intelligence-juicedata-juicefs-core-invariants.md",
       "repository": "juicedata/juicefs",
-      "content_hash": "b57c9ceb533099eceebeee8dc9281ecd78f2b550f19760b40b029ffcd143d300",
-      "created_at": "2026-12-24T18:03:03.837Z"
+      "content_hash": "8389ae7ca2843c5bb02ad6ff90e8eb24d8fadb31a999d84f3c98e014e347429c",
+      "created_at": "2026-12-26T01:04:13.814Z"
     },
     "domain_intelligence-architecture-intelligence-clockworklabs-spacetimedb-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-clockworklabs-spacetimedb-core-invariants",
@@ -19372,8 +19372,8 @@
       "title": "Technical Construction Intelligence: StarRocks/starrocks Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-starrocks-starrocks-technical-construction-intelligence-starrocks-starrocks-core.md",
       "repository": "StarRocks/starrocks",
-      "content_hash": "98235a699bb60528aaadd9788fb2c3aab51e706129011858fd0fecf895a26626",
-      "created_at": "2026-12-24T15:15:51.292Z"
+      "content_hash": "db353d94c55a054fe8e5414389592a8f7940fff2604d02a0def116ef34b8b4c5",
+      "created_at": "2026-12-26T01:04:20.841Z"
     },
     "domain_intelligence-research-knowledge-intelligence-autotrust-autotrust-decider-pro-vision-27b-core-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-autotrust-autotrust-decider-pro-vision-27b-core-",
@@ -19450,8 +19450,8 @@
       "title": "Technical Construction Intelligence: starrocks-starrocks-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-starrocks-starrocks-learnings-technical-construction-intelligence-starrocks-star.md",
       "repository": "starrocks-starrocks-learnings",
-      "content_hash": "cd33766cb5cea2f779dae12298395367e331c3cf4affd7081157faac0720bc64",
-      "created_at": "2026-12-20T17:18:49.021Z"
+      "content_hash": "7e9a3b671c0d3d330c2c30114102ffe0c6aaa189966e710e3b3ef2bbf406e88b",
+      "created_at": "2026-12-26T01:04:28.325Z"
     },
     "domain_intelligence-technical-construction-intelligence-oven-sh-bun-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-oven-sh-bun-core-invariants",
@@ -26546,8 +26546,8 @@
       "title": "Architecture Intelligence: juicedata-juicefs-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-juicedata-juicefs-learnings-architecture-intelligence-juicedata-juicefs-learning.md",
       "repository": "juicedata-juicefs-learnings",
-      "content_hash": "f7d67a56b5ac3911b1df9ae0d35c57a7f0fa6c61d046b69bf7b16dd9df9c5ef3",
-      "created_at": "2026-12-22T04:21:41.376Z"
+      "content_hash": "b4791b8eb80e2cc15a35e41231db3db8cb0b6cd397fb1d4fb077983b486133d5",
+      "created_at": "2026-12-26T01:04:25.714Z"
     },
     "domain_intelligence-research-knowledge-intelligence-pika-labs-pika-h3-flex-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-pika-labs-pika-h3-flex-core-invariants",
@@ -85907,8 +85907,8 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-zseven-w-openpencil-learnings-quality-verification-intelligence-zseven-w-openpen.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "761424dd305d079acafe8c0a2ccf452f70cd4b32f4fa914d9bbd2ee93211c05d",
-      "created_at": "2026-12-26T00:50:56.516Z"
+      "content_hash": "fa7ee8f7ec6051a39f3703a83356525ce8dc63ad2e6ce1965cf140561f8dc48a",
+      "created_at": "2026-12-26T01:04:30.395Z"
     },
     "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar": {
       "record_id": "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar",

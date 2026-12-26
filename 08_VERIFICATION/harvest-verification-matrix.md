@@ -21914,3 +21914,5 @@
 | `CYCLE-20261226-GXXQ` | `2026-12-26T00:25:09.326Z` | `trinodb/trino` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15981` | Yes (`2b78ba3c...`) |
 | `CYCLE-20261226-DHJV` | `2026-12-26T00:50:27.739Z` | `ClementTsang/bottom` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15982` | Yes (`cd17f953...`) |
 | `CYCLE-20261226-DSNU` | `2026-12-26T00:50:42.138Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15983` | Yes (`9b6fa7d2...`) |
+| `CYCLE-20261226-V6C7` | `2026-12-26T01:04:13.015Z` | `juicedata/juicefs` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15984` | Yes (`d15bc505...`) |
+| `CYCLE-20261226-VBRN` | `2026-12-26T01:04:20.051Z` | `StarRocks/starrocks` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15985` | Yes (`af6a7fd2...`) |

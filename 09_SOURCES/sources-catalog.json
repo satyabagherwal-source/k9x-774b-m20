@@ -5223,10 +5223,10 @@
     "repository": "StarRocks/starrocks",
     "platform": "github",
     "sourceUrl": "https://github.com/StarRocks/starrocks",
-    "sourceVersion": "5e22f60e",
+    "sourceVersion": "035f4f47",
     "license": "Apache-2.0",
-    "contentHash": "5d121d0fd46841c59fc119ec44e88c27d9222844b050bc340cd575e006d79f7e",
-    "lastHarvestedAt": "2026-12-24T15:15:50.490Z",
+    "contentHash": "af6a7fd2b8fe860fb96dde262039603b3937bfde8f3227dea337f95e9f7abac9",
+    "lastHarvestedAt": "2026-12-26T01:04:20.059Z",
     "learningId": "learn-github-starrocks-starrocks"
   },
   "lobehub-lobe-ui": {
@@ -6013,10 +6013,10 @@
     "repository": "juicedata/juicefs",
     "platform": "github",
     "sourceUrl": "https://github.com/juicedata/juicefs",
-    "sourceVersion": "fa6eb60d",
+    "sourceVersion": "676c81eb",
     "license": "Apache-2.0",
-    "contentHash": "db7a588956846f3586cd79e0ebac79a339a97e1981ef5bf71987e367408ca604",
-    "lastHarvestedAt": "2026-12-24T18:03:03.014Z",
+    "contentHash": "d15bc5050b9d0c603f940e55206ab3cf434d59eae7e6ca22e73b36ff83820d35",
+    "lastHarvestedAt": "2026-12-26T01:04:13.022Z",
     "learningId": "learn-github-juicedata-juicefs"
   },
   "redisearch-redisearch": {

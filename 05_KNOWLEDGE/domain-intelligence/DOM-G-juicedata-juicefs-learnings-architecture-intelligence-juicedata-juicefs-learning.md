@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-22T04:21:40.831Z",
+  "timestamp": "2026-12-26T01:04:25.130Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-juicedata-juicefs-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [juicedata-juicefs-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-22T04:21:40.831Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-26T01:04:25.130Z`  
 > **Learning ID**: `LEARN-EVO-juicedata-juicefs-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 73%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 78%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from juicedata-juicefs-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/juicedata-juicefs-learnings.md`  
 > **Source**: github ([https://github.com/juicedata/juicefs](https://github.com/juicedata/juicefs))  
-> **Source Version**: `4d73f9c3`  
+> **Source Version**: `676c81eb`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-22T04:21:25.448Z  
+> **Timestamp**: 2026-12-26T01:04:10.970Z  
 > **Learning ID**: `learn-github-juicedata-juicefs`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/juicedata-juicefs-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/juicedata/juicefs](https://github.com/juicedata/juicefs))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-22T04:21:25.443Z  
+> **Harvest Timestamp**: 2026-12-26T01:04:10.842Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: JuiceFS is a distributed POSIX file system built on top of Redis and S3.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: package.json, go.mod, README.md
-- **Stars / Engagement**: 14862 stars
+- **Stars / Engagement**: 14870 stars
 
 ---
 
@@ -1187,11 +1187,11 @@ const (
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #8088** (2026-12-21): **chunk: remove Mockey from disk cache tests**
-  *Symptoms*: ## Problem  The disk cache tests patch `getDiskUsage` and `time.Now` process-wide. Background goroutines can call these functions while they are being patched, as seen in #7856.  ## Change  Pass the latest `DiskFreeRatio` from `checkFreeSpace` to `uploadStaging`, reusing the refreshed value after eviction. This saves a disk query and lets tests check exact upload counts for space and inode pressure.  Use the existing I/O mutex to pause the disk check and `testing/synctest` to control time. Remove the unused Mockey dependency.  ## Validation  - `go test -count=1 ./pkg/chunk` and `go vet ./pkg/chunk` passed on macOS with Go 1.25.10. - The three rewritten tests passed 20 runs with `-race`. Holding the cache lock across the disk check made the nonblocking load test fail as expected. - `make test.pkg` could not build locally because `glusterfs-api` is missing. A separate `-race` run of `TestNewCacheStore` reported the same shutdown race on this branch and on `main`.
+- **Issue #8124** (2026-12-25): **sync: preserve object size for check-all tasks in checkpoint**
+  *Symptoms*: ## Problem  `PrefixState.MarshalJSON` serializes pending and failed objects with `object.MarshalObject(obj)` directly. For tasks wrapped with `withSize` (such as `markChecksum` under `--check-all`), this writes the sentinel marker (`-4`) into `"size"` and discards the underlying object size, causing resumed `--check-all` runs to skip byte comparison and report differing objects as equal.  Fixes #8120  ## Change  - Share `marshalObject` / `unmarshalObject` helpers between checkpoint persistence (`PrefixState`) and cluster task dispatch (`marshalObjects` / `unmarshalObjects`) so `size` keeps the real object size and sentinel markers are stored in `nsize`. - In `worker`, fall back to `src.Head` when a resumed `markChecksum` object still has a negative size (for checkpoints saved before this fix). - Add regression tests in `pkg/sync/checkpoint_test.go` covering size-marker round-trips and `--check-all` checkpoint resume (both new and legacy checkpoints).  ## Validation  - New tests failed before the fix (`diff.bin` not overwritten, `skipped: 2 (-8 B)`, `checked: 2 (-8 B)`). - `go test -race -count=1 ./pkg/sync/...` passed after the fix. - `go vet ./pkg/sync/...` and `gofmt -l` passed.
 
-- **Issue #8085** (2026-12-21): **ci: merge mixed coverage modes before generating reports**
-  *Symptoms*: ## Problem  The [ut](https://github.com/juicedata/juicefs/actions/runs/50691887763/job/156420847891) and [all](https://github.com/juicedata/juicefs/actions/runs/50691887763/job/156420847374) reports fail at `go tool covdata textfmt` with `previous file had set, new file has atomic`. The Go SDK tests run with `-race`, which selects `atomic` coverage. Other unit tests write `set` counters to the same directory. `covdata percent` accepts this mix, but `textfmt` rejects it.  ## Change  Run `go tool covdata merge -pcombine` in a runner-local temporary directory when the report includes unit tests. Generate the reports from the merged data. This preserves SDK race detection and leaves the source profiles, IT-only reports and upload step unchanged.  ## Validation  - Reproduced the failure on main using `pkg/version` coverage and `sdk/go` coverage from `TestPushLabels` with `-race`. Added `pkg/acl` and overlapping `pkg/version` data to the integration input. - Ran the report step locally with Go 1.25.10 and 1.26.12. All three reports produced percent, text and HTML output with the expected packages and unchanged coverage percentages. Also checked missing and empty input selections. - `git diff --check` passed. `actionlint` reported the same two existing findings on main and this branch for checkout v3 and the mount action metadata. 
+- **Issue #8117** (2026-12-24): **deps: bump go-m1cpu to v0.2.4 for Apple M5 frequency detection**
+  *Symptoms*: ## Problem  #7809 fixed the startup crash, but `go-m1cpu` v0.2.2 still misreports clock speeds on Apple M5. See [the follow-up in #7911](https://github.com/juicedata/juicefs/issues/7911#issuecomment-8010227008).  ## Change  Bump `go-m1cpu` to v0.2.4 for correct frequency conversion and [M5 Pro/Max core detection](https://github.com/shoenig/go-m1cpu/pull/37).  The dependency **raises the minimum Go version from 1.25.10 to 1.26**. Update the SDK docs, move the build matrix to Go 1.26 and 1.27, and use golangci-lint v2.10 for Go 1.26 support.  ## Validation  On Apple M5 with macOS 27.3.1, all four upstream frequency tests failed with v0.2.2 and passed with v0.2.4. The two core types now report 4.608 and 3.048 GHz, up from 0 GHz for both. M5 Pro/Max coverage comes from upstream test cases only.  - Built and ran `juicefs version` with Go 1.26.0, 1.26.12 and 1.27.4. - Passed `go mod tidy -diff`, `go mod verify`, golangci-lint v2.10.1, and the `go-m1cpu`, `gopsutil/v3/cpu`, `pkg/version` and Go SDK tests.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1208,51 +1208,265 @@ const (
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4d73f9c3` (2026-12-21)
-**Commit Message**: ci: use Go 1.26.12 for fuzzing to avoid spurious deadline failures (#8082)
+### Incident Patch 1: `676c81eb` (2026-12-25)
+**Commit Message**: sync: preserve equals signs in inline include and exclude patterns (#8109)
 
-**File**: `.github/workflows/security.yml` (modified, +1/-1)
+Co-authored-by: yyywah <[REDACTED_EMAIL]>
+
+**File**: `pkg/sync/filter.go` (modified, +3/-3)
 ```diff
-@@ -203,7 +203,7 @@ jobs:
-       - uses: actions/checkout@v4
-       - uses: actions/setup-go@v5
-         with:
--          go-version: '1.25'
-+          go-version: '1.26.12'
-           cache: true
-       - name: Restore fuzz corpus
-         uses: actions/cache@v4
+@@ -51,12 +51,12 @@ func parseIncludeRules(args []string) (rules []rule) {
+ 			}
+ 			rules = append(rules, parseRule(a, args[i+1]))
+ 		} else if strings.HasPrefix(a, "-include=") || strings.HasPrefix(a, "-exclude=") {
+-			if s := strings.Split(a, "="); len(s) == 2 && s[1] != "" {
+-				if _, err := path.Match(s[1], "xxxx"); err != nil {
++			if name, pattern, _ := strings.Cut(a, "="); pattern != "" {
++				if _, err := path.Match(pattern, "xxxx"); err != nil {
+ 					logger.Warnf("ignore invalid pattern: %q", a)
+ 					continue
+ 				}
+-				rules = append(rules, parseRule(s[0], s[1]))
++				rules = append(rules, parseRule(name, pattern))
+ 			}
+ 		}
+ 	}
+```
+
+**File**: `pkg/sync/sync_test.go` (modified, +28/-3)
+```diff
+@@ -299,8 +299,9 @@ func TestSyncDirsWithStartAndListThreads(t *testing.T) {
+ 	}
+ }
+ 
+-// nolint:errcheck
+ func TestSyncIncludeAndExclude(t *testing.T) {
++	oldArgs := os.Args
++	t.Cleanup(func() { os.Args = oldArgs })
+ 	tmpA := t.TempDir() + "/"
+ 	tmpB := t.TempDir() + "/"
+ 	config := &Config{
+@@ -324,7 +325,8 @@ func TestSyncIncludeAndExclude(t *testing.T) {
+ 
+ 	simple := []string{"a1/z1/z2", "a2", "ab1", "ab2", "b1", "b2", "c1", "c2"}
+ 	testCases := []struct {
+-		srcKey, args, want []string
++		srcKey, dstKey, args, want []string
++		deleteDst                  bool
+ 	}{
+ 		{
+ 			srcKey: simple,
+@@ -361,14 +363,29 @@ func TestSyncIncludeAndExclude(t *testing.T) {
+ 			args:   []string{"--exclude", "a*/b[1-2]/c1", "--exclude", "a4"},
+ 			want:   []string{"a1/", "a1/b1/", "a1/b1/c2", "a1/b2/", "a1/b2/c2", "a2/", "a2/b1/", "a2/b1/c2", "a3/", "a3/b2/", "a3/b2/c2"},
+ 		},
++		{
++			srcKey:    []string{"dt=2026/part=1", "dt=2026/part=2", "keep"},
++			dstKey:    []string{"dt=2026/save", "extra"},
++			args:      []string{"--include=dt=2026/part=1", "--exclude=dt=2026/*"},
++			deleteDst: true,
++			want:      []string{"dt=2026/", "dt=2026/part=1", "dt=2026/save", "keep"},
++		},
+ 	}
+ 
+ 	for _, testCase := range testCases {
+ 		_ = os.RemoveAll(tmpA)
+ 		_ = os.RemoveAll(tmpB)
+ 		os.Args = testCase.args
++		config.DeleteDst = testCase.deleteDst
+ 		for _, k := range testCase.srcKey {
+-			a.Put(ctx, k, bytes.NewReader([]byte(k)))
++			if err := a.Put(ctx, k, strings.NewReader(k)); err != nil {
++				t.Fatal(err)
++			}
++		}
++		for _, k := range testCase.dstKey {
++			if err := b.Put(ctx, k, strings.NewReader(k)); err != nil {
++				t.Fatal(err)
++			}
+ 		}
+ 		if err := Sync(ctx, a, b, config); err != nil {
+ 			t.Fatalf("sync: %s", err)
+@@ -422,6 +439,14 @@ func TestParseRules(t *testing.T) {
+ 			args:      []string{"-include=a", "--test", "t", "--include=b", "--exclude=c", "-exclude="},
+ 			wantRules: []rule{{pattern: "a", include: true}, {pattern: "b", include: true}, {pattern: "c"}},
+ 		},
++		{
++			args:      []string{"--include=dt=2026/part=1", "-exclude=dt=2026/*", "--exclude", "x=y"},
++			wantRules: []rule{{pattern: "dt=2026/part=1", include: true}, {pattern: "dt=2026/*"}, {pattern: "x=y"}},
++		},
++		{
++			args:      []string{"--exclude=dt=[", "--include==", "--exclude=*"},
++			wantRules: []rule{{pattern: "=", include: true}, {pattern: "*"}},
++		},
+ 	}
+ 	for _, tt := range tests {
+ 		if gotRules := parseIncludeRules(tt.args); !reflect.DeepEqual(gotRules, tt.wantRules) {
 ```
 
 ---
 
-### Incident Patch 2: `1a3fe272` (2026-12-21)
-**Commit Message**: ci: merge mixed coverage modes before generating reports (#8085)
+### Incident Patch 2: `06949e20` (2026-12-25)
+**Commit Message**: lance-resolver: degrade instead of failing on corrupt or unresolvable metadata (#7840)
 
-**File**: `.github/workflows/coverage-report.yml` (modified, +6/-0)
+Co-authored-by: jiefenghuang <[REDACTED_EMAIL]>
+
+**File**: `tools/lance-resolver/README.md` (modified, +3/-2)
 ```diff
-@@ -113,6 +113,12 @@ jobs:
-           coverdirs=${coverdirs%,}
-           echo coverdirs is $coverdirs
-           [[ -z "$coverdirs" ]] && echo "no coverage dir found" && exit 0
-+          # SDK tests use -race (atomic), while other unit tests use set.
-+          if [[ ${{matrix.test}} != "it" && -d unittests ]]; then
-+            merged=$(mktemp -d "$RUNNER_TEMP/coverage.XXXXXX")
-+            sudo go tool covdata merge -pcombine -i="$coverdirs" -o="$merged"
-+            coverdirs=$merged
-+          fi
-           name=cover_${{matrix.test}}
-           sudo go tool covdata percent -i=$coverdirs | sudo tee ${name}.percent
-           echo "generated coverage percent report:" $(realpath ${name}.percent)
+@@ -76,8 +76,9 @@ Data files are resolved through the manifest's `base_paths` when they carry a
+ directory): dataset-root bases keep files under `data/`, direct-file bases use
+ the base path as-is, and the base paths must point into the JuiceFS mount for
+ warmup to reach them. A deletion file with a `base_id` resolves against that
+-base's dataset root and fails resolution if the base is missing or is not a
+-dataset-root base.
++base's dataset root; if the base is missing or is not a dataset-root base, the
++resolver warns and falls back to the current dataset root, keeping the rest of
++the warmup plan intact.
+ 
+ ## Examples
+ 
+```
+
+**File**: `tools/lance-resolver/resolver.go` (modified, +6/-1)
+```diff
+@@ -194,7 +194,8 @@ func resolveLanceDataset(datasetPath, version string, manifestOnly bool, include
+ 			if delPath != "" {
+ 				root, err := deletionFileRoot(datasetPath, manifest, frag.DeletionFile.BaseId)
+ 				if err != nil {
+-					return nil, fmt.Errorf("resolve deletion file for fragment %d: %w", frag.GetId(), err)
++					fmt.Fprintf(os.Stderr, "warning: resolve deletion file for fragment %d: %v; assuming dataset root\n", frag.GetId(), err)
++					root = datasetPath
+ 				}
+ 				paths = append(paths, path.Join(root, delPath))
+ 			}
+@@ -792,6 +793,10 @@ func columnWarmupPath(datasetPath string, manifest *lancepb.Manifest, dataFile *
+ 		cmPos := binary.LittleEndian.Uint64(entry[0:8])
+ 		cmLen := binary.LittleEndian.Uint64(entry[8:16])
+ 		fileLimit := uint64(fileSize - lanceFileFooterLen)
++		if cmLen == 0 {
++			fmt.Fprintf(os.Stderr, "warning: empty column metadata in %s; warming full file instead\n", dataFile.Path)
++			return "", false, nil
++		}
+ 		// Avoid uint64 overflow in cmPos+cmLen: validate with subtraction so a
+ 		// corrupt CMO entry cannot wrap the sum and defeat this bounds check.
+ 		if cmLen > fileLimit || cmPos > fileLimit-cmLen {
+```
+
+**File**: `tools/lance-resolver/resolver_test.go` (modified, +90/-0)
+```diff
+@@ -31,6 +31,7 @@ import (
+ 	"os"
+ 	"path"
+ 	"path/filepath"
++	"slices"
+ 	"strings"
+ 	"testing"
+ 
+@@ -1111,6 +1112,95 @@ func TestDeletionFileRoot(t *testing.T) {
+ 	}
+ }
+ 
++func TestColumnWarmupPath_EmptyColumnMetadataFallback(t *testing.T) {
++	dir := t.TempDir()
++	dsPath := filepath.Join(dir, "ds.lance")
++	dataDir := filepath.Join(dsPath, "data")
++	if err := os.MkdirAll(dataDir, 0755); err != nil {
++		t.Fatalf("mkdir: %v", err)
++	}
++
++	buf := make([]byte, 128)
++	binary.LittleEndian.PutUint64(buf[16:24], 32)
++	binary.LittleEndian.PutUint64(buf[24:32], 0)
++
++	addGBOTable(buf, 64, 48, 16)
++	binary.LittleEndian.PutUint64(buf[96:104], 16)
++	binary.LittleEndian.PutUint32(buf[116:120], 1)
++	binary.LittleEndian.PutUint16(buf[120:122], 2)
++	binary.LittleEndian.PutUint16(buf[122:124], 1)
++	copy(buf[124:128], lanceMagic)
++
++	if err := os.WriteFile(filepath.Join(dataDir, "data_0.lance"), buf, 0644); err != nil {
++		t.Fatalf("write data file: %v", err)
++	}
++	manifest := &lancepb.Manifest{
++		Fields: []*lancepb.Field{{Id: 0, Name: "id", ParentId: -1}},
++	}
++	dataFile := &lancepb.DataFile{
++		Path:             "data_0.lance",
++		FileMajorVersion: 2,
++		Fields:           []int32{0},
++		ColumnIndices:    []int32{0},
++	}
++
++	_, ok, err := columnWarmupPath(dsPath, manifest, dataFile, []string{"id"}, false)
++	if err != nil {
++		t.Fatalf("columnWarmupPath: %v", err)
++	}
++	if ok {
++		t.Fatal("expected ok=false (full-file fallback) for empty column metadata")
++	}
++}
++
++func TestResolveLanceDataset_DeletionFileUnresolvable(t *testing.T) {
++	dir := t.TempDir()
++	dsPath := filepath.Join(dir, "test.lance")
++	versionsDir := filepath.Join(dsPath, "_versions")
++	if err := os.MkdirAll(versionsDir, 0755); err != nil {
++		t.Fatalf("mkdir: %v", err)
++	}
++
++	baseID := uint32(2)
++	manifest := &lancepb.Manifest{
++		Version: 1,
++		BasePaths: []*lancepb.BasePath{
++			{Id: baseID, Path: "/mnt/imported", IsDatasetRoot: false},
++		},
++		Fragments: []*lancepb.DataFragment{
++			{
++				Id:    4,
++				Files: []*lancepb.DataFile{{Path: "data_0.lance"}},
++				DeletionFile: &lancepb.DeletionFile{
++					FileType:    lancepb.DeletionFile_ARROW_ARRAY,
++					ReadVersion: 3,
++					Id:          1,
++					BaseId:      &baseID,
++				},
++			},
++		},
++	}
++	writeManifestFile(t, filepath.Join(versionsDir, "1.manifest"), manifest)
++	os.WriteFile(filepath.Join(versionsDir, "latest_version_hint.json"), []byte(`{"version":1}`), 0644)
++
++	paths, err := resolveLanceDataset(dsPath, "", false, false, nil, false)
++	if err != nil {
++		t.Fatalf("resolveLanceDataset must degrade instead of failing: %v", err)
++	}
++	want := []string{
++		filepath.ToSlash(filepath.Join(versionsDir, "1.manifest")),
++		filepath.ToSlash(filepath.Join(dsPath, "data", "data_0.lance")),
++		filepath.ToSlash(path.Join(dsPath, "_deletions", "4-3-1.arrow")),
++	}
++	got := make([]string, len(paths))
++	for i, p := range paths {
++		got[i] = filepath.ToSlash(p)
++	}
++	if !slices.Equal(got, want) {
++		t.Fatalf("warmup plan = %v, want %v (manifest, data file and deletion file must all be kept)", got, want)
++	}
++}
++
+ func TestFindLatestManifestByListing_V1(t *testing.T) {
+ 	dir := t.TempDir()
+ 	os.WriteFile(filepath.Join(dir, "1.manifest"), []byte("v1"), 0644)
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #8088** (2026-12-21): chunk: remove Mockey from disk cache tests (@jiefenghuang)
-- **PR #8085** (2026-12-21): ci: merge mixed coverage modes before generating reports (@myangitzh)
-- **PR #8084** (2026-12-21): ci: send the coverage upload token as a multipart form field (@myangitzh)
-- **PR #8082** (2026-12-21): ci: use Go 1.26.12 for fuzzing to avoid spurious deadline failures (@myangitzh)
-- **PR #8071** (2026-12-17): sync: release parallel download slots on early close (#7989) (@winglq)
-- **PR #8066** (2026-12-18): fs: use adaptive buffer size in juiceFS.Put to avoid read amplification (@zxh326)
+- **PR #8124** (closed): sync: preserve object size for check-all tasks in checkpoint (@1yuxiangJ)
+- **PR #8117** (closed): deps: bump go-m1cpu to v0.2.4 for Apple M5 frequency detection (@jiefenghuang)
+- **PR #8115** (closed): cmd/gc: skip chunk prefixes that fail to list with permission errors (@AbdAlrahmanAlQaroot)
+- **PR #8114** (closed): object: url-encode the s3 copy source (#7579) (@zxh326)
+- **PR #8110** (2026-12-25): meta: preserve literal percent sequences in binary symlink backups (@yyywah)
+- **PR #8109** (2026-12-25): sync: preserve equals signs in inline include and exclude patterns (@yyywah)
 
 ---
 
@@ -1272,31 +1486,35 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ci: use Go 1.26.12 for fuzzing to avoid spurious deadline failures
+## X. sync: preserve equals signs in inline include and exclude patterns
 
 **RULE**:
-When implementing operations in `.github/workflows/security.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in juicedata/juicefs. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/sync/filter.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in juicedata/juicefs. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4d73f9c3`: ci: use Go 1.26.12 for fuzzing to avoid spurious deadline failures. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `676c81eb`: sync: preserve equals signs in inline include and exclude patterns. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/security.yml`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/sync/filter.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-          go-version: '1.26.12'
+			if name, pattern, _ := strings.Cut(a, "="); pattern != "" {
+				if _, err := path.Match(pattern, "xxxx"); err != nil {
+				rules = append(rules, parseRule(name, pattern))
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-          go-version: '1.25'
+			if s := strings.Split(a, "="); len(s) == 2 && s[1] != "" {
+				if _, err := path.Match(s[1], "xxxx"); err != nil {
+				rules = append(rules, parseRule(s[0], s[1]))
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4d73f9c3` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `676c81eb` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

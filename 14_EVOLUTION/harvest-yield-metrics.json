@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-26T00:50:42.152Z",
-  "total_cycles_completed": 20560,
-  "total_learnings_persisted": 20560,
-  "total_rules_promoted": 17290,
+  "last_updated": "2026-12-26T01:04:20.066Z",
+  "total_cycles_completed": 20562,
+  "total_learnings_persisted": 20562,
+  "total_rules_promoted": 17292,
   "history": [
-    {
-      "timestamp": "2026-12-24T23:30:00.656Z",
-      "repository": "rerun-io/rerun",
-      "learningId": "learn-github-rerun-io-rerun",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-24T23:42:51.153Z",
-      "repository": "LoyalAI/Underdog-Saluki-27B-1.0",
-      "learningId": "learn-huggingface-conwayresearch-underdog-saluki-27b-1-0",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-24T23:42:53.442Z",
       "repository": "zvec-ai/zvec-grep",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-26T00:50:42.152Z",
       "repository": "NucleoidAI/Nucleoid",
       "learningId": "learn-github-nucleoidai-nucleoid",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-26T01:04:13.029Z",
+      "repository": "juicedata/juicefs",
+      "learningId": "learn-github-juicedata-juicefs",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-26T01:04:20.066Z",
+      "repository": "StarRocks/starrocks",
+      "learningId": "learn-github-starrocks-starrocks",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

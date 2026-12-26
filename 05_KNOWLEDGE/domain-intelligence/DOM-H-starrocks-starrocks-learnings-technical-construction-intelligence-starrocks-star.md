@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-20T17:18:48.499Z",
+  "timestamp": "2026-12-26T01:04:27.739Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-starrocks-starrocks-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [starrocks-starrocks-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-20T17:18:48.499Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-26T01:04:27.739Z`  
 > **Learning ID**: `LEARN-EVO-starrocks-starrocks-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), K (Quality & Verification Intelligence), G (Architecture Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 67%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 64%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from starrocks-starrocks-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/starrocks-starrocks-learnings.md`  
 > **Source**: github ([https://github.com/StarRocks/starrocks](https://github.com/StarRocks/starrocks))  
-> **Source Version**: `5a4848be`  
+> **Source Version**: `035f4f47`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-20T17:18:41.554Z  
+> **Timestamp**: 2026-12-26T01:04:18.077Z  
 > **Learning ID**: `learn-github-starrocks-starrocks`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/starrocks-starrocks-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/StarRocks/starrocks](https://github.com/StarRocks/starrocks))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-20T17:18:41.399Z  
+> **Harvest Timestamp**: 2026-12-26T01:04:18.072Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The world's fastest open query engine for sub-second analytics both on and off the data lakehouse. With the flexibility to support nearly any scenario, StarRocks provides best-in-class performance for multi-dimensional analytics, real-time analytics, and ad-hoc queries. A Linux Foundation project.
 - **Primary Language / Ecosystem**: Java
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 12356 stars
+- **Stars / Engagement**: 12377 stars
 
 ---
 
@@ -1842,834 +1842,405 @@ public:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f26ab3f7` (2026-12-20)
-**Commit Message**: [BugFix] Skip MV rewrite when an external base column's type changed (#87474)
+### Incident Patch 1: `2adb3667` (2026-12-25)
+**Commit Message**: [BugFix] Fix HikariPool starvation deadlock in JDBCMetadata.getTable() (#88175)
 
-Signed-off-by: Gavin <[REDACTED_EMAIL]>
-Signed-off-by: Kevin Cai <[REDACTED_EMAIL]>
-Co-authored-by: Gavin <[REDACTED_EMAIL]>
-Co-authored-by: Kevin Cai <[REDACTED_EMAIL]>
+Signed-off-by: duanyyyyyyy <[REDACTED_EMAIL]>
+Co-authored-by: Gemini <[REDACTED_EMAIL]>
 
-**File**: `fe/fe-core/src/main/java/com/starrocks/common/profile/Tracers.java` (modified, +6/-0)
+**File**: `fe/fe-core/src/main/java/com/starrocks/connector/jdbc/JDBCMetadata.java` (modified, +20/-7)
 ```diff
-@@ -287,6 +287,12 @@ public static void reasoning(Module module, String reason, Object... args) {
-         tracers.tracer(module, Mode.REASON).reason(reason, args);
-     }
+@@ -381,18 +381,21 @@ public Table getTable(ConnectContext context, String dbName, String tblName) {
+         JDBCTableName jdbcTable = new JDBCTableName(null, dbName, tblName);
+         return tableInstanceCache.get(jdbcTable,
+                 k -> {
+-                    try (Connection connection = getConnection();
+-                            ResultSet columnSet = schemaResolver.getColumns(connection, dbName, tblName)) {
++                    try (Connection connection = getConnection()) {
+                         Map<String, Integer> originalJdbcTypes = new HashMap<>();
+-                        List<Column> fullSchema = schemaResolver.convertToSRTable(columnSet, originalJdbcTypes);
+-                        List<Column> partitionColumns = Lists.newArrayList();
+-                        if (schemaResolver.isSupportPartitionInformation()) {
+-                            partitionColumns = listPartitionColumns(dbName, tblName, fullSchema);
++                        List<Column> fullSchema;
++                        try (ResultSet columnSet = schemaResolver.getColumns(connection, dbName, tblName)) {
++                            fullSchema = schemaResolver.convertToSRTable(columnSet, originalJdbcTypes);
+                         }
+                         if (fullSchema.isEmpty()) {
+                             return null;
+                         }
  
-+    public static void reasoning(Tracers tracers, Module module, String reason, Object... args) {
-+        synchronized (tracers) {
-+            tracers.tracer(module, Mode.REASON).reason(reason, args);
++                        List<Column> partitionColumns = Lists.newArrayList();
++                        if (schemaResolver.isSupportPartitionInformation()) {
++                            partitionColumns = listPartitionColumns(connection, dbName, tblName, fullSchema);
++                        }
++
+                         Long tableId = tableIdCache.getPersistentCache(jdbcTable,
+                                 j -> ConnectorTableId.CONNECTOR_ID_GENERATOR.getNextId().asLong());
+                         Table table = schemaResolver.getTable(tableId, tblName, fullSchema,
+@@ -468,6 +471,16 @@ public List<String> listPartitionNames(String databaseName, String tableName,
+ 
+     public List<Column> listPartitionColumns(String databaseName, String tableName, List<Column> fullSchema) {
+         try (Connection connection = getConnection()) {
++            return listPartitionColumns(connection, databaseName, tableName, fullSchema);
++        } catch (SQLException e) {
++            LOG.warn("list partition columns for JDBC catalog fail!", e);
++            return Lists.newArrayList();
 +        }
 +    }
 +
-     public static void record(String name, String value) {
-         record(Module.BASE, name, value);
-     }
-```
-
-**File**: `fe/fe-core/src/main/java/com/starrocks/sql/analyzer/mv/IvmSchemaCompat.java` (modified, +7/-3)
-```diff
-@@ -66,11 +66,15 @@ public static void compare(List<Field> derivedFields, MaterializedView mv) {
-     // DECIMAL(10,2) → DECIMAL(18,2) (both DECIMAL64, same scale) would pass — overflow at
-     // refresh INSERT instead. Explicit precision check guards against this.
-     public static boolean isColumnCompatible(Column existed, Type derivedType) {
--        if (!existed.getType().matchesType(derivedType)) {
-+        return isTypeCompatible(existed.getType(), derivedType);
-+    }
-+
-+    public static boolean isTypeCompatible(Type existedType, Type derivedType) {
-+        if (!existedType.matchesType(derivedType)) {
-             return false;
++    private List<Column> listPartitionColumns(Connection connection, String databaseName, String tableName,
++                                              List<Column> fullSchema) {
++        try {
+             Set<String> partitionColumnNames = schemaResolver.listPartitionColumns(connection, databaseName, tableName)
+                     .stream().map(String::toLowerCase).collect(Collectors.toSet());
+             if (!partitionColumnNames.isEmpty()) {
+@@ -477,7 +490,7 @@ public List<Column> listPartitionColumns(String databaseName, String tableName,
+             } else {
+                 return Lists.newArrayList();
+             }
+-        } catch (SQLException | StarRocksConnectorException e) {
++        } catch (StarRocksConnectorException e) {
+             LOG.warn("list partition columns for JDBC catalog fail!", e);
+             return Lists.newArrayList();
          }
--        if (existed.getType().isDecimalOfAnyVersion() && derivedType.isDecimalOfAnyVersion()) {
--            ScalarType existedScalar = (ScalarType) existed.getType();
-+        if (existedType.isDecimalOfAnyVersion() && derivedType.isDecimalOfAnyVersion()) {
-+            ScalarType existedScalar = (ScalarType) existedType;
-             ScalarType derivedScalar = (ScalarType) derivedType;
-             if (existedScalar.getScalarPrecision() != derivedScalar.getScalarPrecision()
-                     || existedScalar.getScalarScale() != derivedScalar.getScalarScale()) {
 ```
 
-**File**: `fe/fe-core/src/main/java/com/starrocks/sql/optimizer/MvRewritePreprocessor.java` (modified, +55/-0)
+**File**: `fe/fe-core/src/test/java/com/starrocks/connector/jdbc/JDBCMetadataConnectionPoolTest.java` (added, +401/-0)
 ```diff
-@@ -60,6 +60,8 @@
- import com.starrocks.qe.ConnectContext;
- import com.starrocks.qe.SessionVariable;
- import com.starrocks.server.GlobalStateMgr;
-+import com.starrocks.sql.analyzer.AnalyzerUtils;
-+import com.starrocks.sql.analyzer.mv.IvmSchemaCompat;
- import com.starrocks.sql.common.MetaUtils;
- import com.starrocks.sql.common.PCellSortedSet;
- import com.starrocks.sql.optimizer.base.ColumnRefFactory;
-@@ -73,12 +75,14 @@
- import com.starrocks.sql.optimizer.operator.Projection;
- import com.starrocks.sql.optimizer.operator.logical.LogicalOlapScanOperator;
- import com.starrocks.sql.optimizer.operator.logical.LogicalProjectOperator;
-+import com.starrocks.sql.optimizer.operator.logical.LogicalScanOperator;
- import com.starrocks.sql.optimizer.operator.logical.LogicalViewScanOperator;
- import com.starrocks.sql.optimizer.operator.scalar.ColumnRefOperator;
- import com.starrocks.sql.optimizer.rule.mv.MVCorrelation;
- import com.starrocks.sql.optimizer.rule.mv.MVUtils;
- import com.starrocks.sql.optimizer.rule.mv.MaterializedViewWrapper;
- import com.starrocks.sql.optimizer.rule.transformation.materialization.MvUtils;
-+import com.starrocks.type.Type;
- import org.apache.commons.collections.CollectionUtils;
- import org.apache.logging.log4j.LogManager;
- import org.apache.logging.log4j.Logger;
-@@ -100,6 +104,7 @@
- import java.util.concurrent.Executors;
- import java.util.concurrent.TimeUnit;
- import java.util.concurrent.TimeoutException;
-+import java.util.function.Function;
- import java.util.stream.Collectors;
- 
- import static com.google.common.util.concurrent.MoreExecutors.newDirectExecutorService;
-@@ -568,6 +573,49 @@ public static MVPlanValidationResult isMVValidToRewriteQuery(ConnectContext conn
-         return MVPlanValidationResult.valid();
-     }
- 
-+    /**
-+     * Why the mv can no longer answer queries on its external base tables, or null. Such a table can change a column's
-+     * type (e.g. an Iceberg INT -> BIGINT promote) without a new snapshot, so the mv stays fresh and active until a
-+     * refresh checks its schema, and a rewrite would read the mv's column as the new type.
-+     */
-+    public static String checkExternalSchemaDrift(MaterializedView mv, MvPlanContext mvPlanContext,
-+                                                  Set<Table> queryTables) {
-+        List<LogicalScanOperator> mvScans = MvUtils.getScanOperator(mvPlanContext.getLogicalPlan());
-+        if (mvScans.stream().allMatch(scan -> scan.getTable().isNativeTableOrMaterializedView())) {
-+            return null;
-+        }
-+        // A plan built after the change outputs the new type while the mv still stores the old one.
-+        List<ColumnRefOperator> planOutputs = mvPlanContext.getOutputColumns();
-+        List<Column> mvColumns = mv.getOrderedOutputColumns();
-+        if (planOutputs.size() == mvColumns.size()) {
-+            for (int i = 0; i < mvColumns.size(); i++) {
-+                Type planType = AnalyzerUtils.transformTableColumnType(planOutputs.get(i).getType(), false);
-+                if (!IvmSchemaCompat.isColumnCompatible(mvColumns.get(i), planType)) {
-+                    return String.format("column %s is %s in the mv but %s in its plan",
-+                            mvColumns.get(i).getName(), mvColumns.get(i).getType(), planType);
-+                }
-+            }
-+        }
-+        // A plan cached before the change still reads the old type. Any change counts: one that keeps the column's
-+        // layout can still change a derived type, e.g. a decimal precision change widens the type of c * c.
-+        Map<Table, Table> currentTables = queryTables.stream()
-+                .collect(Collectors.toMap(Function.identity(), Function.identity(), (a, b) -> a));
-+        for (LogicalScanOperator scan : mvScans) {
-+            Table current = currentTables.get(scan.getTable());
-+            if (current == null || current == scan.getTable() || scan.getTable().isNativeTableOrMaterializedView()) {
-+                continue;
-+            }
-+            for (Column planColumn : scan.getColRefToColumnMetaMap().values()) {
-+                Column currentColumn = current.getColumn(planColumn.getName());
-+                if (currentColumn != null && !currentColumn.getType().equals(planColumn.getType())) {
-+                    return String.format("column %s.%s is %s but the mv plan was built with %s", current.getName(),
-+                            planColumn.getName(), currentColumn.getType(), planColumn.getType());
-+                }
-+            }
-+        }
-+        return null;
-+    }
+@@ -0,0 +1,401 @@
++// Copyright 2021-present StarRocks, Inc. All rights reserved.
++//
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++//     https://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
 +
-     /**
-      * Return an invalid result if the given plan contexts are non-empty and none of them is a valid mv plan,
-      * otherwise null (meaning the plan contexts do not rule the mv out).
-@@ -844,6 +892,13 @@ private void prepareMV(Tracers tracers, Set<Table> queryTables, MaterializedView
-                     partitionNamesToRefresh);
-         }
- 
-+        String schemaDrift = checkExternalSchemaDrift(mv, mvPlanContext, queryTables);
-+     
-```
-
-**File**: `fe/fe-core/src/main/java/com/starrocks/sql/optimizer/OptimizerTraceUtil.java` (modified, +6/-0)
-```diff
-@@ -141,6 +141,12 @@ public static void logMVRewriteFailReason(String mvName, String format, Object..
-         logMVRewrite(mvName, format, objects);
-     }
- 
-+    // Records on the caller's tracer, since async MV preparation workers have their own thread-local tracer.
-+    public static void logMVRewriteFailReason(Tracers tracers, String mvName, String format, Object... objects) {
-+        String str = MessageFormatter.arrayFormat(format, objects).getMessage();
-+        Tracers.reasoning(tracers, Tracers.Module.MV, "MV rewrite fail for {}: {} ", mvName, str);
-+    }
++package com.starrocks.connector.jdbc;
 +
-     /**
-      * Used for mv rewrite reason log, the log would be print into the query profile.
-      */
-```
-
-**File**: `fe/fe-core/src/main/java/com/starrocks/sql/optimizer/rule/transformation/materialization/rule/TextMatchBasedRewriteRule.java` (modified, +20/-0)
-```diff
-@@ -34,6 +34,7 @@
- import com.starrocks.qe.ConnectContext;
- import com.starrocks.qe.SessionVariable;
- import com.starrocks.sql.analyzer.AnalyzerUtils;
-+import com.starrocks.sql.analyzer.mv.IvmSchemaCompat;
- import com.starrocks.sql.ast.ParseNode;
- import com.starrocks.sql.ast.StatementBase;
- import com.starrocks.sql.ast.TableRelation;
-@@ -62,6 +63,7 @@
- import com.starrocks.sql.optimizer.rule.transformation.materialization.MvPartitionCompensator;
- import com.starrocks.sql.optimizer.rule.transformation.materialization.MvUtils;
- import com.starrocks.sql.optimizer.transformer.MVTransformerContext;
-+import com.starrocks.type.Type;
- import org.apache.commons.collections4.CollectionUtils;
- import org.apache.logging.log4j.LogManager;
- import org.apache.logging.log4j.Logger;
-@@ -231,6 +233,8 @@ private OptExpression rewriteByTextMatch(OptExpression input,
-             int mvRelatedCount = 0;
-             MVTimelinessArbiter.QueryRewriteParams queryRewriteParams =
-                     MVTimelinessArbiter.QueryRewriteParams.ofQueryRewrite(context);
-+            // The tables this query reads now, to compare with the ones a cached mv plan was built from.
-+            final Set<Table> inputTables = MvUtils.getAllTables(input).stream().collect(Collectors.toSet());
-             for (MaterializedView mv : candidateMvs) {
-                 Pair<Boolean, String> status = isValidForTextBasedRewrite(context, mv);
-                 if (!status.first) {
-@@ -263,6 +267,11 @@ private OptExpression rewriteByTextMatch(OptExpression input,
-                     continue;
-                 }
- 
-+                final String schemaDrift = MvRewritePreprocessor.checkExternalSchemaDrift(mv, mvPlanContext, inputTables);
-+                if (schemaDrift != null) {
-+                    logMVRewrite(context, this, "MV {} cannot be used for rewrite: {}", mv.getName(), schemaDrift);
-+                    continue;
-+                }
-                 final Set<Table> queryTables = MvUtils.getAllTables(mvPlan).stream().collect(Collectors.toSet());
-                 final MaterializationContext mvContext = MvRewritePreprocessor.buildMaterializationContext(context,
-                         mv, mvPlanContext, mvUpdateInfo, queryTables, 0);
-@@ -355,6 +364,17 @@ private OptExpression doTextMatchBasedRewrite(OptimizerContext context,
-         final List<Integer> indexes = getOrderedOutputIndexes(mvPlanContext);
-         final LogicalProjectOperator logicalProjectOperator = getReorderProjection(mvScanOutputColumns,
-                 queryPlanOutputColumns, indexes);
-+        // An external base table may have changed a column's type since the mv was built.
-+        if (MvUtils.getAllTables(mvPlan).stream().anyMatch(t -> !t.isNativeTableOrMaterializedView())) {
-+            for (Map.Entry<ColumnRefOperator, ScalarOperator> e : logicalProjectOperator.getColumnRefMap().entrySet()) {
-+                Type queryType = AnalyzerUtils.transformTableColumnType(e.getKey().getType(), false);
-+                if (!IvmSchemaCompat.isTypeCompatible(e.getValue().getType(), queryType)) {
-+                    logMVRewrite(context, this, "TEXT_BASED_REWRITE: query output {} is {} but the mv column {} is {}",
-+                            e.getKey(), queryType, e.getValue(), e.getValue().getType());
-+                    return null;
-+                }
-+            }
-+        }
-         final OptExpression mvProjectExpression = OptExpression.create(logicalProjectOperator, rewrittenPlan);
- 
-         if (input.getOp().getOpType() == OperatorType.LOGICAL_TOPN) {
-```
-
-**File**: `fe/fe-core/src/test/java/com/starrocks/sql/optimizer/rule/transformation/materialization/MvRefreshAndRewriteIcebergTest.java` (modified, +133/-0)
-```diff
-@@ -15,28 +15,42 @@
- package com.starrocks.sql.optimizer.rule.transformation.materialization;
- 
- import com.starrocks.catalog.BaseTableInfo;
++import com.mockrunner.mock.jdbc.MockResultSet;
 +import com.starrocks.catalog.Column;
- import com.starrocks.catalog.Database;
- import com.starrocks.catalog.MaterializedView;
- import com.starrocks.catalog.MvPlanContext;
- import com.starrocks.catalog.Partition;
++import com.starrocks.catalog.JDBCResource;
++import com.starrocks.catalog.JDBCTable;
 +import com.starrocks.catalog.Table;
- import com.starrocks.common.Config;
- import com.starrocks.common.FeConstants;
-+import com.starrocks.common.profile.Tracers;
- import com.starrocks.connector.iceberg.MockIcebergMetadata;
-+import com.starrocks.connector.iceberg.MockIcebergTable;
 +import com.starrocks.qe.ConnectContext;
- import com.starrocks.server.GlobalStateMgr;
- import com.starrocks.sql.analyzer.MaterializedViewAnalyzer;
- import com.starrocks.sql.ast.CreateMaterializedViewStatement;
- import com.starrocks.sql.optimizer.CachingMvPlanContextBuilder;
- import com.starrocks.sql.plan.ConnectorPlanTestBase;
- import com.starrocks.sql.plan.PlanTestBase;
 +import com.starrocks.type.IntegerType;
-+import com.starrocks.type.PrimitiveType;
-+import com.starrocks.type.Type;
-+import com.starrocks.type.TypeFactory;
- import com.starrocks.utframe.UtFrameUtils;
-+import mockit.Invocation;
-+import mockit.Mock;
-+import mockit.MockUp;
- import org.junit.jupiter.api.Assertions;
- import org.junit.jupiter.api.BeforeAll;
- import org.junit.jupiter.api.MethodOrderer.MethodName;
- import org.junit.jupiter.api.Test;
- import org.junit.jupiter.api.TestMethodOrder;
- 
- import java.util.Arrays;
++import com.starrocks.type.VarcharType;
++import com.zaxxer.hikari.HikariConfig;
++import com.zaxxer.hikari.HikariDataSource;
++import org.junit.jupiter.api.Assertions;
++import org.junit.jupiter.api.Test;
++
++import java.io.PrintWriter;
++import java.lang.reflect.Proxy;
++import java.sql.Connection;
++import java.sql.DatabaseMetaData;
++import java.sql.PreparedStatement;
++import java.sql.ResultSet;
++import java.sql.SQLException;
++import java.sql.SQLFeatureNotSupportedException;
++import java.sql.Types;
++import java.util.ArrayList;
++import java.util.Arrays;
++import java.util.Collections;
 +import java.util.HashMap;
- import java.util.List;
++import java.util.List;
 +import java.util.Map;
- import java.util.stream.Collectors;
- 
- @TestMethodOrder(MethodName.class)
-@@ -88,6 +102,125 @@ public void testTimeTravelQueryIsNotRewrittenByMv() throws Exception {
-         starRocksAssert.dropMaterializedView(mvName);
-     }
- 
-+    @Test
-+    public void testMvNotUsedAfterBaseColumnTypePromoted() throws Exception {
-+        String mvName = "mv_promoted_column";
-+        starRocksAssert.withMaterializedView("create materialized view " + mvName + " " +
-+                    "distributed by hash(id) " +
-+                    "REFRESH DEFERRED MANUAL " +
-+                    "PROPERTIES ('replication_num' = '1') " +
-+                    "as select id, c1, c2 from iceberg0.unpartitioned_db.t_numeric;");
-+        try {
-+            starRocksAssert.getCtx().executeSql("refresh materialized view " + mvName + " with sync mode");
-+            String query = "select sum(c1) from iceberg0.unpartitioned_db.t_numeric";
-+            PlanTestBase.assertContains(getFragmentPlan(query), mvName);
-+            promoteColumnAndAssertMvUnused(mvName, query);
-+        } finally {
-+            starRocksAssert.dropMaterializedView(mvName);
-+        }
++import java.util.concurrent.CountDownLatch;
++import java.util.concurrent.ExecutorService;
++import java.util.concurrent.Executors;
++import java.util.concurrent.Future;
++import java.util.concurrent.TimeUnit;
++import java.util.concurrent.atomic.AtomicBoolean;
++import java.util.concurrent.atomic.AtomicInteger;
++import java.util.logging.Logger;
++import javax.sql.DataSource;
++
++import static com.starrocks.catalog.JDBCResource.DRIVER_CLASS;
++
++public class JDBCMetadataConnectionPoolTest {
++
++    private Map<String, String> buildMysqlProperties(boolean enableCache) {
++        Map<String, String> props = new HashMap<>();
++        props.put(DRIVER_CLASS, "org.mariadb.jdbc.Driver");
++        props.put(JDBCResource.URI, "jdbc:mariadb://127.0.0.1:3306");
++        props.put(JDBCResource.USER, "root");
++        props.put(JDBCResource.PASSWORD, "123456");
++        props.put(JDBCResource.CHECK_SUM, "xxxx");
++        props.put(JDBCResource.DRIVER_URL, "xxxx");
++        props.put("jdbc_meta_cache_enable", String.valueOf(enableCache));
++        return props;
 +    }
 +
-+    @Test
-+    public void testTextMatchNotUsedAfterDecimalPrecisionWidened() throws Exception {
-+        Map<String, Type> types = new HashMap<>();
-+        types.put("c1", TypeFactory.createDecimalV3Type(PrimitiveType.DECIMAL64, 10, 2));
-+        types.put("c2", TypeFactory.createDecimalV3Type(PrimitiveType.DECIMAL128, 25, 24));
-+        mockColumnTypes(types);
-+        // c1 outputs the widened column; same_value only an expression over it, whose comparison type the widening
-+        // changes from DECIMAL(32, 24) to DOUBLE while the output stays BOOLEAN.
-+        String columnQuery = "select id, c1 from iceberg0.unpartitioned_db.t_numeric";
-+        String exprQuery = "select id, c1 = c2 as same_value from iceberg0.unpartitioned_db.t_numeric";
-+        boolean textMatch = connectContext.getSessionVariable().isEnableMaterializedViewTextMatchRewrite();
-+        connectContext.getSessionVariable().setEnableMaterializedViewTextMatchRewrite(true);
-+        try {
-+            starRocksAssert.withMaterializedView("create materialized view mv_decimal_column " +
-+                    "distributed by hash(id) REFRESH DEFERRED MANUAL PROPERTIES ('replication_num' = '1') as " +
-+                    columnQuery);
-+            starRocksAssert.withMaterializedView("create materialized view mv_decimal_expr " +
-+                    "distributed by hash(id) REFRESH DEFERRED MANUAL PROPERTIES ('replication_num' = '1') as " +
-+                    exprQuery);
-+            starRocksAssert.getCtx().executeSql("refresh materialized view mv_decimal_column with sync mode");
-+            starRocksAssert.getCtx().executeSql("refresh materialized view mv_decimal_expr with sync mode");
-+            PlanTestBase.assertContains(getFragmentPlan(columnQuery), "mv_decimal_column");
-+            PlanTestBase.assertContains(getFragmentPlan(exprQuery), "mv_decimal_expr");
++    private MockResultSet createColumnsResultSet(AtomicBoolean closedFlag) {
++        MockResultSet rs = new MockResultSet("columns") {
++            @Override
++            public void close() throws SQLException {
++                if (closedFlag != null) {
++                    closedFlag.set(true);
++                }
++                super.close();
++            }
++        };
++        rs.addColumn("DATA_TYPE", Arrays.asList(Types.INTEGER, Types.VARCHAR));
++        rs.addColumn("TYPE_NAME", Arrays.asList("INTEGER", "VARCHAR"));
++        rs.addColumn("COLUMN_SIZE", Arrays.asList(4, 32));
++        rs.addColumn("DECIMAL_DIGITS", Arrays.asList(0, 0));
++        rs.addColumn("COLUMN_NAME", Arrays.asList("id", "dt"));
++        rs.addColumn("IS_NULLABLE", Arrays.asList("NO", "YES"));
++        return rs;
++    }
 +
-+            types.put("c1", TypeFactory.createDecimalV3Type(PrimitiveType.DECIMAL64, 18, 2));
-+            // the cached mv plans still scan c1 as DECIMAL(10, 2)
-+            PlanTestBase.assertNotContains(getFragmentPlan(columnQuery), "mv_decimal_column");
-+            PlanTestBase.assertNotContains(getFragmentPlan(exprQuery), "mv_decimal_expr");
-+            // a 
++    private MockResultSet createEmptyColumnsResultSet() {
++        MockResultSet rs = new MockResultSet("empty_columns");
++        rs.addColumn("DATA_TYPE", Collections.emptyList());
++        rs.addColumn("TYPE_NAME", Collections.emptyList());
++        rs.addColumn("COLUMN_SIZE", Collections.emptyList());
++        rs.addColumn("DECIMAL_DIGITS", Collections.emptyList());
++        rs.addColumn("COLUMN_NAME", Collections.emptyList());
++        rs.addColumn("IS_NULLABLE", Collections.emptyList());
++        return rs;
++    }
++
++    private MockResultSet createPartitionColumnsResultSet() {
++        MockResultSet rs = new MockResultSet("partitions");
++        rs.addColumn("PARTITION_EXPRESSION", Collections.singletonList("`dt`"));
++        return rs;
++    }
++
++    private MockResultSet createPartitionInfoTablesResultSet() {
++        MockResultSet rs = new MockResultSet("information_schema_tables");
++        rs.addColumn("TABLE_NAME", Collections.singletonList("partitions"));
++        return rs;
++    }
++
++    @FunctionalInterface
++    private interface ColumnResultSupplier {
++        ResultSet get(String dbName, String tblName) throws SQLException;
++    }
++
++    @FunctionalInterface
++    private interface SqlResultSupplier {
++        ResultSet get() throws SQLException;
++    }
++
++    private DataSource createStubDataSource(ColumnResultSupplier columnSupplier,
++                                            SqlResultSupplier partitionQuerySupplier,
++             
 ```
 
 ---
 
-### Incident Patch 2: `5a4848be` (2026-12-20)
-**Commit Message**: [Enhancement] Make Kudu catalog builds optional (#87557)
+### Incident Patch 2: `fbe92115` (2026-12-25)
+**Commit Message**: [BugFix] Fix the memory leak in ColumnExprPredicate::convert_to (#88135)
 
-Signed-off-by: Kevin Cai <[REDACTED_EMAIL]>
+Signed-off-by: Yongbing Wang <[REDACTED_EMAIL]>
+Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
-**File**: `be/CMakeLists.txt` (modified, +1/-0)
+**File**: `be/src/storage_primitive/column_expr_predicate.cpp` (modified, +1/-0)
 ```diff
-@@ -211,6 +211,7 @@ option(WITH_GLIBC_COMPAT "Build starrocks_be with the glibc compatibility shim,
- option(WITH_CONNECTOR_BENCHMARK "Build the benchgen-backed benchmark connector" ON)
- option(WITH_CONNECTOR_ELASTICSEARCH "Build the Elasticsearch connector" ON)
- option(WITH_CONNECTOR_JDBC "Build the JDBC connector" ON)
-+option(WITH_CONNECTOR_KUDU "Build Kudu catalog support" ON)
- option(WITH_CONNECTOR_MYSQL "Build the MySQL connector" ON)
+@@ -255,6 +255,7 @@ Status ColumnExprPredicate::convert_to(const ColumnPredicate** output, const Typ
  
- option(USE_STAROS "Use StarOS to manager tablet info" OFF)
+     ASSIGN_OR_RETURN(auto pred, ColumnExprPredicate::make_column_expr_predicate(target_type_info, _column_id, _state,
+                                                                                 nullptr, _slot_desc));
++    obj_pool->add(pred);
+ 
+     pred->_add_expr_ctxs(_expr_ctxs);
+     pred->_add_expr_ctx(std::move(cast_expr_ctx));
 ```
 
-**File**: `be/src/connector/CMakeLists.txt` (modified, +2/-0)
+**File**: `be/test/storage_primitive/column_predicate_test.cpp` (modified, +29/-0)
 ```diff
-@@ -86,6 +86,8 @@ target_link_libraries(ConnectorHive PUBLIC
-         StarRocksGen
- )
+@@ -12,14 +12,19 @@
+ // See the License for the specific language governing permissions and
+ // limitations under the License.
  
-+target_compile_definitions(ConnectorHive PUBLIC WITH_CONNECTOR_KUDU=$<BOOL:${WITH_CONNECTOR_KUDU}>)
-+
- target_link_libraries(ConnectorHive PRIVATE Formats)
++#include <algorithm>
+ #include <optional>
+ #include <stdexcept>
+ #include <vector>
  
- # Keep native Paimon UT objects under src/: CI removes the test build directory
-```
-
-**File**: `be/src/connector/hive/hive_connector.cpp` (modified, +5/-0)
-```diff
-@@ -173,6 +173,11 @@ std::string HiveDataSource::name() const {
+ #include "base/testutil/assert.h"
+ #include "column/chunk_factory.h"
++#include "common/object_pool.h"
+ #include "gtest/gtest.h"
++#include "runtime/descriptors.h"
+ #include "runtime/runtime_filter.h"
++#include "runtime/runtime_state.h"
++#include "storage_primitive/column_expr_predicate.h"
+ #include "storage_primitive/column_predicate_factory.h"
+ #include "types/geo_type_info.h"
+ #include "types/type_descriptor.h"
+@@ -2395,4 +2400,28 @@ TEST(ColumnPredicateTest, test_convert_cmp_binary_predicate) {
+         EXPECT_EQ(new_p->type(), p->type());
+     }
  }
- 
- Status HiveDataSource::open(RuntimeState* state) {
-+#if !WITH_CONNECTOR_KUDU
-+    if (_scan_range.__isset.use_kudu_jni_reader && _scan_range.use_kudu_jni_reader) {
-+        return Status::NotSupported("Kudu is not included in this build; rebuild with --with-connector-kudu");
++
++// The caller of convert_to() only borrows the converted predicate, so obj_pool has to own it.
++// NOLINTNEXTLINE
++TEST(ColumnPredicateTest, test_convert_expr_predicate_owned_by_pool) {
++    RuntimeState state{TQueryGlobals()};
++    SlotDescriptor slot(0, "c0", TYPE_BIGINT_DESC);
++    ObjectPool pool;
++    ASSIGN_OR_ABORT(auto* predicate, ColumnExprPredicate::make_column_expr_predicate(get_type_info(TYPE_BIGINT), 0,
++                                                                                     &state, nullptr, &slot));
++    pool.add(predicate);
++
++    // The second conversion clones the cast that the first one added.
++    const ColumnPredicate* source = predicate;
++    for (LogicalType target_type : {TYPE_INT, TYPE_SMALLINT}) {
++        const ColumnPredicate* converted = nullptr;
++        ASSERT_OK(source->convert_to(&converted, get_type_info(target_type), &pool));
++        ASSERT_NE(converted, nullptr);
++        EXPECT_NE(converted, source);
++        EXPECT_EQ(converted->type(), PredicateType::kExpr);
++        EXPECT_TRUE(std::any_of(pool._objects.begin(), pool._objects.end(),
++                                [&](const auto& element) { return element.obj == converted; }));
++        source = converted;
 +    }
-+#endif
-     const auto& hdfs_scan_node = _provider->_hdfs_scan_node;
-     if (_split_context != nullptr) {
-         auto split_context = down_cast<FileScanSplitContext*>(_split_context);
-```
-
-**File**: `be/test/connector/hive/hive_connector_test.cpp` (modified, +14/-0)
-```diff
-@@ -63,6 +63,20 @@ TEST_F(HiveConnectorTest, test_open_no_data) {
-     EXPECT_TRUE(status.ok());
- }
- 
-+#if !WITH_CONNECTOR_KUDU
-+TEST_F(HiveConnectorTest, test_kudu_not_included) {
-+    THdfsScanNode scan_node;
-+    HiveDataSourceProvider provider(0, scan_node);
-+    THdfsScanRange scan_range;
-+    scan_range.__set_use_kudu_jni_reader(true);
-+    HiveDataSource data_source(&provider, scan_range);
-+
-+    auto status = data_source.open(nullptr);
-+    EXPECT_TRUE(status.is_not_supported());
-+    EXPECT_NE(status.message().find("Kudu is not included in this build"), std::string::npos);
 +}
-+#endif
-+
- // Test bucket properties constructor
- TEST_F(HiveConnectorTest, test_bucket_properties) {
-     THdfsScanNode hdfs_scan_node;
+ } // namespace starrocks
 ```
 
-**File**: `build-support/README.md` (modified, +24/-0)
-```diff
-@@ -29,3 +29,27 @@ Brief notes on helper scripts in this directory.
- - `build-support/run_clang_format.py`: Run clang-format in check or fix mode for given dirs. Usage: `python3 build-support/run_clang_format.py --help`
- - `build-support/schema_compatibility_waivers.json`: Reviewed compatibility exceptions for deliberate thrift or protobuf removals or other schema waivers. Keep entries narrow and delete them once no longer needed.
- - `build-support/sync_pom_to_gradle.py`: Sync Maven POM settings into Gradle config. Usage: `python3 build-support/sync_pom_to_gradle.py --help`
-+
-+## Optional Kudu catalog build
-+
-+Kudu support is enabled by default. Use the same setting for FE and BE:
-+
-+```bash
-+./build.sh --fe --be -j 20 --without-connector-kudu
-+./build.sh --fe --be -j 20 --with-connector-kudu
-+```
-+
-+Disabling Kudu leaves the client available for FE compilation but excludes it
-+from the FE runtime package. The BE build skips the `kudu-reader` Maven module
-+and its JNI package. Existing Kudu catalogs remain listed and can be dropped;
-+using them reports that Kudu is not included in the build. Unified catalogs
-+continue to serve other table formats. Kudu tables reached through Hive or
-+unified catalogs and Kudu scan ranges sent to BE report the same limitation.
-+
-+For BE unit tests, `run-be-ut.sh` accepts the same two flags. Direct CMake builds
-+can set `-DWITH_CONNECTOR_KUDU=OFF` (default `ON`).
-+
-+FE Kudu table, operator, optimizer, and planner classes still compile into the
-+FE package's `fe-core` JAR. Metadata access rejects Kudu queries when the client is
-+absent, before those queries reach scan planning. The switch controls runtime
-+dependencies and reader packaging; the FE classes remain compiled and packaged.
-```
+---
 
-**File**: `build-support/sync_pom_to_gradle.py` (modified, +3/-3)
-```diff
-@@ -176,8 +176,8 @@ def _generate_gradle_deps_string(deps_dict, vars_map, is_constraints, dep_manage
-         if info.get('type') == 'pom':
-             continue
- 
--        if key == 'com.starrocks:jprotobuf-starrocks' and not is_constraints:
--            # special handling manually
-+        if key in ('com.starrocks:jprotobuf-starrocks', 'org.apache.kudu:kudu-client') and not is_constraints:
-+            # These dependencies have manual configuration outside the sync block.
-             continue
- 
-         merged_info = dep_management.get(key, {}).copy() if dep_management else {}
-@@ -345,4 +345,4 @@ def main():
-         print(json.dumps(all_poms_data, indent=4))
- 
- if __name__ == "__main__":
--    main()
-\ No newline at end of file
-+    main()
-```
+### Incident Patch 3: `0a59bff1` (2026-12-25)
+**Commit Message**: [Enhancement] Make Lance builds opt-in with explicit connector flags (#74664)
 
-**File**: `build.sh` (modified, +23/-4)
+Signed-off-by: Beinan <[REDACTED_EMAIL]>
+Co-authored-by: lixianhai <[REDACTED_EMAIL]>
+Co-authored-by: 得濠 <[REDACTED_EMAIL]>
+Co-authored-by: tianfy17 <[REDACTED_EMAIL]>
+Co-authored-by: Claude <[REDACTED_EMAIL]>
+
+**File**: `build.sh` (modified, +9/-0)
 ```diff
-@@ -151,6 +151,10 @@ Usage: $0 <options>
-                         build Backend without the Elasticsearch connector
-      --without-connector-jdbc
-                         build Backend without the JDBC connector
-+     --with-connector-kudu
-+                        build Frontend and Backend with Kudu support (default)
-+     --without-connector-kudu
-+                        build Frontend and Backend without Kudu support
+@@ -157,6 +157,10 @@ Usage: $0 <options>
+                         build Frontend and Backend without Kudu support
       --without-connector-mysql
                          build Backend without the MySQL connector
++     --with-connector-lance
++                        enable the Lance connector (requires the Lance thirdparty package)
++     --without-connector-lance
++                        build Backend without the Lance connector
       --with-dynamic     build Backend with dynamic linking of individual StarRocks modules (developer option)
-@@ -228,6 +232,8 @@ OPTS=$(${GETOPT_BIN} \
-   -l 'without-connector-benchmark' \
-   -l 'without-connector-elasticsearch' \
-   -l 'without-connector-jdbc' \
-+  -l 'with-connector-kudu' \
-+  -l 'without-connector-kudu' \
+      --with-clang-tidy  build Backend with clang-tidy(default without clang-tidy)
+      --with-glibc-compat
+@@ -235,6 +239,8 @@ OPTS=$(${GETOPT_BIN} \
+   -l 'with-connector-kudu' \
+   -l 'without-connector-kudu' \
    -l 'without-connector-mysql' \
++  -l 'with-connector-lance' \
++  -l 'without-connector-lance' \
    -l 'with-dynamic' \
    -l 'module' \
-@@ -275,6 +281,7 @@ WITH_BENCH=OFF
- WITH_CONNECTOR_BENCHMARK=ON
- WITH_CONNECTOR_ELASTICSEARCH=ON
- WITH_CONNECTOR_JDBC=ON
-+WITH_CONNECTOR_KUDU=ON
- WITH_CONNECTOR_MYSQL=ON
- WITH_CLANG_TIDY=OFF
- WITH_GLIBC_COMPAT=OFF
-@@ -409,6 +416,8 @@ else
-             --without-connector-benchmark) WITH_CONNECTOR_BENCHMARK=OFF; shift ;;
-             --without-connector-elasticsearch) WITH_CONNECTOR_ELASTICSEARCH=OFF; shift ;;
-             --without-connector-jdbc) WITH_CONNECTOR_JDBC=OFF; shift ;;
-+            --with-connector-kudu) WITH_CONNECTOR_KUDU=ON; shift ;;
-+            --without-connector-kudu) WITH_CONNECTOR_KUDU=OFF; shift ;;
+   -l 'with-clang-tidy' \
+@@ -420,6 +426,8 @@ else
+             --with-connector-kudu) WITH_CONNECTOR_KUDU=ON; shift ;;
+             --without-connector-kudu) WITH_CONNECTOR_KUDU=OFF; shift ;;
              --without-connector-mysql) WITH_CONNECTOR_MYSQL=OFF; shift ;;
++            --with-connector-lance) WITH_CONNECTOR_LANCE=ON; shift ;;
++            --without-connector-lance) WITH_CONNECTOR_LANCE=OFF; shift ;;
              --with-dynamic) ENABLE_MULTI_DYNAMIC_LIBS=ON; shift ;;
              --module) BUILD_BE_MODULE=$2; shift 2 ;;
-@@ -487,6 +496,7 @@ echo "Get params:
-     WITH_CONNECTOR_BENCHMARK    -- $WITH_CONNECTOR_BENCHMARK
-     WITH_CONNECTOR_ELASTICSEARCH -- $WITH_CONNECTOR_ELASTICSEARCH
+             --with-clang-tidy) WITH_CLANG_TIDY=ON; shift ;;
+@@ -500,6 +508,7 @@ echo "Get params:
      WITH_CONNECTOR_JDBC         -- $WITH_CONNECTOR_JDBC
-+    WITH_CONNECTOR_KUDU         -- $WITH_CONNECTOR_KUDU
+     WITH_CONNECTOR_KUDU         -- $WITH_CONNECTOR_KUDU
      WITH_CONNECTOR_MYSQL        -- $WITH_CONNECTOR_MYSQL
++    WITH_CONNECTOR_LANCE        -- $WITH_CONNECTOR_LANCE
      WITH_CLANG_TIDY             -- $WITH_CLANG_TIDY
      WITH_GLIBC_COMPAT           -- $WITH_GLIBC_COMPAT
-@@ -571,6 +581,12 @@ if [ "x$DISABLE_JAVA_CHECK_STYLE" = "xON" ] ; then
-     addon_mvn_opts="${addon_mvn_opts} -Dcheckstyle.skip=true"
- fi
- 
-+java_ext_mvn_opts=()
-+if [ "${WITH_CONNECTOR_KUDU}" = "OFF" ]; then
-+    addon_mvn_opts="${addon_mvn_opts} -Dkudu.dependency.scope=provided"
-+    java_ext_mvn_opts=(-pl '!kudu-reader')
-+fi
-+
- # Clean and build Backend
- if [ ${BUILD_BE} -eq 1 ] || [ ${BUILD_FORMAT_LIB} -eq 1 ] ; then
-     if ! ${CMAKE_CMD} --version; then
-@@ -645,6 +661,7 @@ if [ ${BUILD_BE} -eq 1 ] || [ ${BUILD_FORMAT_LIB} -eq 1 ] ; then
-                   -DWITH_CONNECTOR_BENCHMARK=${WITH_CONNECTOR_BENCHMARK} \
-                   -DWITH_CONNECTOR_ELASTICSEARCH=${WITH_CONNECTOR_ELASTICSEARCH} \
-                   -DWITH_CONNECTOR_JDBC=${WITH_CONNECTOR_JDBC}            \
-+                  -DWITH_CONNECTOR_KUDU=${WITH_CONNECTOR_KUDU}            \
-                   -DWITH_CONNECTOR_MYSQL=${WITH_CONNECTOR_MYSQL}          \
-                   -DENABLE_MULTI_DYNAMIC_LIBS=${ENABLE_MULTI_DYNAMIC_LIBS}\
-                   -DWITH_CLANG_TIDY=${WITH_CLANG_TIDY}                  \
-@@ -697,7 +714,7 @@ if [ ${BUILD_BE} -eq 1 ] || [ ${BUILD_FORMAT_LIB} -eq 1 ] ; then
-         if [ ${CLEAN} -eq 1 ]; then
-             ${MVN_CMD} clean
-         fi
--        ${MVN_CMD} $addon_mvn_opts package -DskipTests -T ${PARALLEL}
-+        ${MVN_CMD} $addon_mvn_opts "${java_ext_mvn_opts[@]}" package -DskipTests -T ${PARALLEL}
-         cd ${STARROCKS_HOME}
-     else
-         echo "Skip Building Java Extensions"
-@@ -938,9 +955,11 @@ if [ ${BUILD_BE} -eq 1 ]; then
-         cp -r -p ${STARROCKS_HOME}/java-extensions/fluss-reader/target/fluss-reader-lib ${STARROCKS_OUTPUT}/be/lib/
-         cp -r -p ${STARROCKS_HOME}/java-extensions/fluss-reader/target/starrocks-fluss-reader.jar ${STARROCKS_OUTPUT}/be/lib/jni-packages
-         cp -r -p ${STARROCKS_HOME}/java-extensions/fluss-reader/target/starrocks-fluss-reader.jar ${STARROCKS_OUTPUT}/be/lib/fluss-reader-lib
--        cp -r -p ${STARROCKS_HOME}/java-extensions/kudu-reader/target/kudu-reader-lib ${STARROCKS_OUTPUT}/be/lib/
--        cp -r -p ${STARROCKS_HOME}/java-extensions/kudu-reader/target/starrocks-kudu-reader.jar ${STARROCKS_OUTPUT}/be/lib/jni-packages
--        cp -r -p ${STARROCKS_HOME}/java-extensions/kudu-reader/target/starrocks-kudu-reader.jar ${STARROCKS_OUTPUT}/be/lib/kudu-reader-lib
-+        if [ "${WITH_CONNECTOR_KUDU}" = "ON" ]; then
-+            cp -r -p ${STARROCKS_HOME}/java-extensions/kudu-reader/target/kudu-reader-lib ${STARROCKS_OUTPUT}/be/lib/
-+            cp -r -p ${STARROCKS_HOME}/java-extensions/kudu-reader/target/starrocks-kudu-reader.jar ${STARROCKS_OUTPUT}/be/lib/jni-packages
-+            cp -r -p ${STARROCKS_HOME}/java-extensions/kudu-reader/target/starrocks-kudu-reader.jar ${STARROCKS_OUTPUT}/be/lib/kudu
+     WITH_COMPRESS_DEBUG_SYMBOL  -- $WITH_COMPRESS
 ```
 
-**File**: `fe/README-gradle.md` (modified, +18/-0)
+**File**: `docs/en/data_source/catalog/lance_catalog.md` (modified, +2/-2)
 ```diff
-@@ -43,6 +43,24 @@ This repository still ships a Maven build, but you can use the included Gradle s
-    ```
-    Bind the generated sources to `compileJava` (via `dependsOn`), so those updates happen automatically during `build`.
+@@ -86,7 +86,7 @@ Lance is **disabled by default**. Build and deploy Lance-enabled FE and BE/CN pa
  
-+## Optional Kudu support
-+
-+Kudu is enabled by default. To omit `kudu-client` from the FE runtime libraries,
-+use the same dependency scope property as Maven:
-+
-+```sh
-+./gradlew :fe-server:build -x test -Pkudu.dependency.scope=provided
-+```
-+
-+The client remains available for compiling FE and running its tests. Kudu table,
-+operator, and planner classes remain in the FE core JAR. Runtime metadata access
-+reports that Kudu is unavailable, while other unified catalog formats still work.
-+The `copyDependencies` task removes stale jars when switching settings without a
-+clean build. Omit the property, or set it to `compile`, to include Kudu again.
-+
-+Gradle builds FE only. Build BE with the matching `build.sh` option:
-+`--without-connector-kudu` for `provided`, or `--with-connector-kudu` for `compile`.
-+
- ## Running unit tests
+ ```bash
+ ./thirdparty/build-thirdparty.sh -j2 lance
+-WITH_CONNECTOR_LANCE=ON ./build.sh --fe --be
++./build.sh --fe --be --with-connector-lance
+ ```
  
- - **Module-level tests**: Most modules still “behave like Maven,” meaning they incorporate the same JMockit agent arguments and `fe_ut_parallel` tuning flags.
+-For a custom Linux dependency installation, set `StarRocksLance_ROOT`. Set `WITH_CONNECTOR_LANCE=OFF` to disable Lance. Installation details are in `thirdparty/README.md` in the source tree.
++For a custom Linux dependency installation, set `StarRocksLance_ROOT`. Set `--without-connector-lance` to disable Lance. Installation details are in `thirdparty/README.md` in the source tree.
 ```
 
----
-
-### Incident Patch 3: `5fe2f910` (2026-12-20)
-**Commit Message**: [BugFix] Preserve inferred DUPLICATE KEY value columns during CTAS reanalysis (#87511)
-
-Signed-off-by: Viktor Gnidenko <[REDACTED_EMAIL]>
-
-**File**: `fe/fe-core/src/main/java/com/starrocks/sql/analyzer/CTASAnalyzer.java` (modified, +17/-1)
+**File**: `docs/ja/data_source/catalog/lance_catalog.md` (modified, +2/-2)
 ```diff
-@@ -20,7 +20,9 @@
- import com.starrocks.common.Config;
- import com.starrocks.connector.ConnectorType;
- import com.starrocks.qe.ConnectContext;
-+import com.starrocks.server.CatalogMgr;
- import com.starrocks.server.GlobalStateMgr;
-+import com.starrocks.sql.ast.AggregateType;
- import com.starrocks.sql.ast.ColumnDef;
- import com.starrocks.sql.ast.CreateTableAsSelectStmt;
- import com.starrocks.sql.ast.CreateTableStmt;
-@@ -99,7 +101,8 @@ public static void analyze(CreateTableAsSelectStmt createTableAsSelectStmt, Conn
+@@ -86,7 +86,7 @@ Lance は**デフォルトで無効**です。サポート対象の Linux ホス
  
-         // Recursive CTE execution rewrites and analyzes the same CTAS AST again. Preserve the columns
-         // inferred from the original query instead of appending columns derived from the rewritten query.
--        if (createTableStmt.getColumnDefs().isEmpty()) {
-+        boolean reuseColumnDefs = !createTableStmt.getColumnDefs().isEmpty();
-+        if (!reuseColumnDefs) {
-             for (int i = 0; i < allFields.size(); i++) {
-                 Field field = allFields.get(i);
-                 Type fieldType = field.getType();
-@@ -156,10 +159,23 @@ public static void analyze(CreateTableAsSelectStmt createTableAsSelectStmt, Conn
-             }
-         }
+ ```bash
+ ./thirdparty/build-thirdparty.sh -j2 lance
+-WITH_CONNECTOR_LANCE=ON ./build.sh --fe --be
++./build.sh --fe --be --with-connector-lance
+ ```
  
-+        if (reuseColumnDefs && createTableStmt.isOlapEngine()
-+                && CatalogMgr.isInternalCatalog(tableNameObject.getCatalog())
-+                && keysDesc != null && keysDesc.getKeysType() == KeysType.DUP_KEYS) {
-+            clearInferredValueAggregation(columnDefs);
-+        }
-         CreateTableAnalyzer.analyzeForCtas(createTableStmt, session);
- 
-         InsertStmt insertStmt = createTableAsSelectStmt.getInsertStmt();
-         insertStmt.setQueryStatement(queryStatement);
-     }
- 
-+    private static void clearInferredValueAggregation(List<ColumnDef> columnDefs) {
-+        for (int i = 0; i < columnDefs.size(); i++) {
-+            ColumnDef columnDef = columnDefs.get(i);
-+            if (!columnDef.isKey() && columnDef.getAggregateType() == AggregateType.NONE) {
-+                columnDef.setAggregateType(null);
-+            }
-+        }
-+    }
- }
+-Linux 上でカスタムの依存パッケージを使用する場合は、`StarRocksLance_ROOT` を設定します。`WITH_CONNECTOR_LANCE=OFF` で Lance を無効にできます。インストールの詳細は、ソースツリーの `thirdparty/README.md` を参照してください。
++Linux 上でカスタムの依存パッケージを使用する場合は、`StarRocksLance_ROOT` を設定します。`--without-connector-lance` で Lance を無効にできます。インストールの詳細は、ソースツリーの `thirdparty/README.md` を参照してください。
 ```
 
-**File**: `fe/fe-core/src/test/java/com/starrocks/sql/analyzer/CTASAnalyzerTest.java` (modified, +93/-0)
+**File**: `docs/zh/data_source/catalog/lance_catalog.md` (modified, +2/-2)
 ```diff
-@@ -28,6 +28,7 @@
- import com.starrocks.sql.ast.ColumnDef;
- import com.starrocks.sql.ast.CreateDbStmt;
- import com.starrocks.sql.ast.CreateTableAsSelectStmt;
-+import com.starrocks.sql.ast.CreateTableStmt;
- import com.starrocks.sql.ast.KeysDesc;
- import com.starrocks.sql.ast.KeysType;
- import com.starrocks.sql.ast.QueryStatement;
-@@ -691,6 +692,98 @@ void testNativeGeoCtasRejectsUnsupportedDefinitions(boolean gate, String select,
-         }
-     }
+@@ -86,7 +86,7 @@ Lance **默认关闭**。请在受支持的 Linux 主机上构建并部署启用
  
-+    @ParameterizedTest
-+    @CsvSource(delimiter = '|', value = {
-+            "DUPLICATE KEY(id) | CAST(NULL AS INT) | true | NONE | DUP_KEYS",
-+            "'' | CAST(42 AS INT) | false | NONE | DUP_KEYS",
-+            "DUPLICATE KEY(id, tag) | CAST(42 AS INT) | false | | DUP_KEYS",
-+            "PRIMARY KEY(id) | CAST(NULL AS INT) | true | REPLACE | PRIMARY_KEYS"
-+    })
-+    public void testRepeatedAnalysisPreservesKeyAndValueColumns(
-+            String keyClause, String value, boolean nullable, AggregateType aggregate, KeysType keysType) throws Exception {
-+        ConnectContext ctx = starRocksAssert.getCtx();
-+        String sql = "CREATE TABLE repeated_ctas " + keyClause
-+                + " DISTRIBUTED BY HASH(id) BUCKETS 1 PROPERTIES('replication_num'='1')"
-+                + " AS SELECT CAST('a' AS VARCHAR(10)) AS id, " + value + " AS tag";
-+        CreateTableAsSelectStmt stmt = (CreateTableAsSelectStmt) UtFrameUtils.parseStmtWithNewParser(sql, ctx);
-+        CreateTableStmt ddl = stmt.getCreateTableStmt();
-+        List<ColumnDef> originalDefs = List.copyOf(ddl.getColumnDefs());
-+        boolean tagIsKey = aggregate == null;
-+
-+        for (int pass = 1; pass <= 3; pass++) {
-+            if (pass > 1) {
-+                Analyzer.analyze(stmt, ctx);
-+            }
-+            Assertions.assertEquals(keysType, ddl.getKeysDesc().getKeysType());
-+            Assertions.assertEquals(tagIsKey ? List.of("id", "tag") : List.of("id"),
-+                    ddl.getKeysDesc().getKeysColumnNames());
-+            List<ColumnDef> definitions = ddl.getColumnDefs();
-+            List<Column> columns = ddl.getColumns();
-+            Assertions.assertEquals(2, definitions.size());
-+            Assertions.assertEquals(2, columns.size());
-+            Assertions.assertSame(originalDefs.get(0), definitions.get(0));
-+            Assertions.assertSame(originalDefs.get(1), definitions.get(1));
-+            assertCtasColumn(definitions.get(0), columns.get(0), "id", "varchar(10)", true, false, null);
-+            assertCtasColumn(definitions.get(1), columns.get(1), "tag", "int(11)", tagIsKey, nullable, aggregate);
-+        }
-+    }
-+
-+    @Test
-+    public void testReanalysisRetriesAfterExistingTableError() throws Exception {
-+        ConnectContext ctx = starRocksAssert.getCtx();
-+        String table = "ctas_reanalysis_existing_table";
-+        String create = "CREATE TABLE " + table;
-+        String options = " DUPLICATE KEY(id) DISTRIBUTED BY HASH(id) BUCKETS 1 PROPERTIES('replication_num'='1')";
-+        CreateTableAsSelectStmt stmt = (CreateTableAsSelectStmt) UtFrameUtils.parseStmtWithNewParser(
-+                create + options + " AS SELECT 1 AS id, 42 AS tag", ctx);
-+        CreateTableStmt ddl = stmt.getCreateTableStmt();
-+        List<ColumnDef> original = List.copyOf(ddl.getColumnDefs());
-+        assertRetainedDuplicateKeySchema(ddl, original);
-+
-+        starRocksAssert.withTable(create + " (id INT, tag INT)" + options);
-+        try {
-+            SemanticException error = Assertions.assertThrows(SemanticException.class, () -> Analyzer.analyze(stmt, ctx));
-+            Assertions.assertEquals("Table '" + table + "' already exists", error.getDetailMsg());
-+            List<ColumnDef> definitions = stmt.getCreateTableStmt().getColumnDefs();
-+            Assertions.assertEquals(original.size(), definitions.size());
-+            Assertions.assertSame(original.get(0), definitions.get(0));
-+            Assertions.assertSame(original.get(1), definitions.get(1));
-+        } finally {
-+            starRocksAssert.dropTable(table);
-+        }
-+
-+        Analyzer.analyze(stmt, ctx);
-+        Assertions.assertSame(ddl, stmt.getCreateTableStmt());
-+        assertRetainedDuplicateKeySchema(ddl, original);
-+    }
-+
-+    private static void assertRetainedDuplicateKeySchema(CreateTableStmt ddl, List<ColumnDef> original) {
-+        Assertions.assertEquals(KeysType.DUP_KEYS, ddl.getKeysDesc().getKeysType());
-+        Assertions.assertEquals(List.of("id"), ddl.getKeysDesc().getKeysColumnNames());
-+        List<ColumnDef> definitions = ddl.getColumnDefs();
-+        List<Column> columns = ddl.getColumns();
-+        Assertions.assertEquals(2, definitions.size());
-+        Assertions.assertEquals(2, columns.size());
-+        Assertions.assertSame(original.get(0), definitions.get(0));
-+        Assertions.assertSame(original.get(1), definitions.get(1));
-+        assertCtasColumn(definitions.get(0), columns.get(0), "id", "tinyint(4)", true, false, null);
-+        assertCtasColumn(defin
-```
-
-**File**: `fe/fe-core/src/test/java/com/starrocks/sql/analyzer/CreateTableAnalyzerTest.java` (modified, +12/-0)
-```diff
-@@ -20,6 +20,7 @@
- import com.starrocks.server.RunMode;
- import com.starrocks.sql.ast.CreateTableStmt;
- import com.starrocks.sql.ast.RangeDistributionDesc;
-+import com.starrocks.sql.parser.SqlParser;
- import com.starrocks.utframe.StarRocksAssert;
- import com.starrocks.utframe.UtFrameUtils;
- import org.junit.jupiter.api.AfterAll;
-@@ -57,6 +58,17 @@ public static void afterClass() throws Exception {
-         Config.max_column_number_per_table = 10000;
-     }
+ ```bash
+ ./thirdparty/build-thirdparty.sh -j2 lance
+-WITH_CONNECTOR_LANCE=ON ./build.sh --fe --be
++./build.sh --fe --be --with-connector-lance
+ ```
  
-+    @Test
-+    public void testDuplicateKeyRejectsExplicitSum() {
-+        String sql = "CREATE TABLE test_create_table_db.duplicate_with_sum (id INT, tag INT SUM) DUPLICATE KEY(id)"
-+                + " DISTRIBUTED BY HASH(id) BUCKETS 1 PROPERTIES('replication_num'='1')";
-+        CreateTableStmt stmt = (CreateTableStmt) SqlParser.parse(sql, connectContext.getSessionVariable().getSqlMode()).get(0);
-+        SemanticException exception = assertThrows(SemanticException.class,
-+                () -> CreateTableAnalyzer.analyze(stmt, connectContext));
-+        Assertions.assertEquals("DUP_KEYS table should not specify aggregate type for non-key column[tag]",
-+                exception.getDetailMsg());
-+    }
-+
-     @Test
-     public void testAnalyze() {
-         String sql = "CREATE TABLE test_create_table_db.starrocks_test_table\n" +
+-如需使用自定义的 Linux 依赖安装位置，可设置 `StarRocksLance_ROOT`。设置 `WITH_CONNECTOR_LANCE=OFF` 可关闭 Lance。安装详情参见源码中的 `thirdparty/README.md`。
++如需使用自定义的 Linux 依赖安装位置，可设置 `StarRocksLance_ROOT`。设置 `--without-connector-lance` 可关闭 Lance。安装详情参见源码中的 `thirdparty/README.md`。
 ```
 
-**File**: `test/sql/test_cte/R/test_recursive_cte` (modified, +41/-0)
+**File**: `run-be-ut.sh` (modified, +6/-0)
 ```diff
-@@ -421,3 +421,44 @@ SELECT employee_id FROM q;
- -- result:
- [REGEX].*Doesn't support multi-level recursive CTE.*
- -- !result
-+
-+-- name: test_recursive_cte_duplicate_key_ctas
-+CREATE DATABASE recursive_ctas_dup_${uuid0};
-+-- result:
-+-- !result
-+USE recursive_ctas_dup_${uuid0};
-+-- result:
-+-- !result
-+SET enable_recursive_cte = true;
-+-- result:
-+-- !result
-+CREATE TABLE recursive_ctas
-+DUPLICATE KEY(id)
-+DISTRIBUTED BY HASH(id) BUCKETS 1
-+PROPERTIES('replication_num'='1')
-+AS WITH RECURSIVE r(n) AS (
-+    SELECT CAST(1 AS INT)
-+    UNION ALL
-+    SELECT n + 1 FROM r WHERE n < 3
-+)
-+SELECT n AS id, CAST(42 AS INT) AS tag FROM r;
-+-- result:
-+-- !result
-+[ORDER]SELECT column_name, data_type, column_key, is_nullable
-+FROM information_schema.columns
-+WHERE table_schema = DATABASE() AND table_name = 'recursive_ctas'
-+ORDER BY ordinal_position;
-+-- result:
-+id	int	DUP	YES
-+tag	int		NO
-+-- !result
-+[ORDER]SELECT id, tag FROM recursive_ctas ORDER BY id;
-+-- result:
-+1	42
-+2	42
-+3	42
-+-- !result
-+CLEANUP {
-+DROP TABLE IF EXISTS default_catalog.recursive_ctas_dup_${uuid0}.recursive_ctas FORCE;
-+DROP DATABASE IF EXISTS default_catalog.recursive_ctas_dup_${uuid0} FORCE;
-+} END CLEANUP
-```
-
-**File**: `test/sql/test_cte/T/test_recursive_cte` (modified, +27/-0)
-```diff
-@@ -306,3 +306,30 @@ WITH RECURSIVE q AS (
-     SELECT employee_id, name, manager_id FROM employees WHERE employee_id IN (SELECT employee_id FROM q)
- )
- SELECT employee_id FROM q;
-+
-+-- name: test_recursive_cte_duplicate_key_ctas
-+CREATE DATABASE recursive_ctas_dup_${uuid0};
-+USE recursive_ctas_dup_${uuid0};
-+SET enable_recursive_cte = true;
-+
-+CREATE TABLE recursive_ctas
-+DUPLICATE KEY(id)
-+DISTRIBUTED BY HASH(id) BUCKETS 1
-+PROPERTIES('replication_num'='1')
-+AS WITH RECURSIVE r(n) AS (
-+    SELECT CAST(1 AS INT)
-+    UNION ALL
-+    SELECT n + 1 FROM r WHERE n < 3
-+)
-+SELECT n AS id, CAST(42 AS INT) AS tag FROM r;
-+
-+[ORDER]SELECT column_name, data_type, column_key, is_nullable
-+FROM information_schema.columns
-+WHERE table_schema = DATABASE() AND table_name = 'recursive_ctas'
-+ORDER BY ordinal_position;
-+[ORDER]SELECT id, tag FROM recursive_ctas ORDER BY id;
-+
-+CLEANUP {
-+DROP TABLE IF EXISTS default_catalog.recursive_ctas_dup_${uuid0}.recursive_ctas FORCE;
-+DROP DATABASE IF EXISTS default_catalog.recursive_ctas_dup_${uuid0} FORCE;
-+} END CLEANUP
+@@ -69,6 +69,8 @@ Usage: $0 <options>
+      --without-connector-kudu       build without Kudu support
+      --without-connector-mysql
+                                     build without the MySQL connector
++     --with-connector-lance         build the Lance Rust connector (disabled by default)
++     --without-connector-lance      build without the Lance Rust connector
+      --excluding-test-suit          don't run cases of specific suit
+      --module                       module to run uts (exact binary for a matching --build-target)
+      --build-target TARGET          only build the specified target (e.g. base_test)
+@@ -133,6 +135,8 @@ OPTS=$(${GETOPT_BIN} \
+   -l 'with-connector-kudu' \
+   -l 'without-connector-kudu' \
+   -l 'without-connector-mysql' \
++  -l 'with-connector-lance' \
++  -l 'without-connector-lance' \
+   -l 'excluding-test-suit:' \
+   -l 'use-staros' \
+   -l 'enable-shared-data' \
+@@ -255,6 +259,8 @@ while true; do
+         --with-connector-kudu) WITH_CONNECTOR_KUDU=ON; shift ;;
+         --without-connector-kudu) WITH_CONNECTOR_KUDU=OFF; shift ;;
+         --without-connector-mysql) WITH_CONNECTOR_MYSQL=OFF; shift ;;
++        --with-connector-lance) WITH_CONNECTOR_LANCE=ON; shift ;;
++        --without-connector-lance) WITH_CONNECTOR_LANCE=OFF; shift ;;
+         --without-starcache) WITH_STARCACHE=OFF; shift ;;
+         --excluding-test-suit) EXCLUDING_TEST_SUIT=$2; shift 2;;
+         --enable-shared-data|--use-staros) USE_STAROS=ON; shift ;;
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #87558** (2026-12-20): [Refactor] Share WKB type-code and XY POINT helpers in types/geo_wkb.h (backport #87556) (@mergify[bot])
-- **PR #87557** (2026-12-20): [Enhancement] Make Kudu catalog builds optional (@kevincai)
-- **PR #87556** (2026-12-20): [Refactor] Share WKB type-code and XY POINT helpers in types/geo_wkb.h (@trueeyu)
-- **PR #87555** (2026-12-20): [Refactor] Move WkbGeometryType to types/geo_wkb.h and replace literal WKB type codes (backport #87551) (@mergify[bot])
-- **PR #87551** (2026-12-20): [Refactor] Move WkbGeometryType to types/geo_wkb.h and replace literal WKB type codes (@trueeyu)
-- **PR #87549** (closed): [Refactor] Remove fixed WKB size caps and align GEO nesting depth (@trueeyu)
+- **PR #88311** (2026-12-26): [UT] Wait for reported disk usage in DiskUsageSimTest (@alvin-phoenix-ai)
+- **PR #88310** (2026-12-25): [UT] Order pending readers and flushes in MemLimitedChunkQueueTest (@alvin-phoenix-ai)
+- **PR #88309** (2026-12-25): [UT] Check AVX support only on x86 in CpuTest (@alvin-phoenix-ai)
+- **PR #88308** (2026-12-25): [BugFix] Fix the memory leak in ColumnExprPredicate::convert_to (backport #88135) (@mergify[bot])
+- **PR #88307** (2026-12-25): [BugFix] Plan a transaction stream load against one version of the table schema (backport #82219) (@mergify[bot])
+- **PR #88306** (2026-12-25): [Tool] AI workflows: pick the runners through RUNNER_AI / RUNNER_AI_CODEX (@huailiu1122)
 
 ---
 
@@ -2689,36 +2260,56 @@ Signed-off-by: Viktor Gnidenko <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [BugFix] Skip MV rewrite when an external base column's type changed
+## X. [BugFix] Fix HikariPool starvation deadlock in JDBCMetadata.getTable()
 
 **RULE**:
-When implementing operations in `fe/fe-core/src/main/java/com/starrocks/common/profile/Tracers.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in StarRocks/starrocks. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `fe/fe-core/src/main/java/com/starrocks/connector/jdbc/JDBCMetadata.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in StarRocks/starrocks. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f26ab3f7`: [BugFix] Skip MV rewrite when an external base column's type changed. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2adb3667`: [BugFix] Fix HikariPool starvation deadlock in JDBCMetadata.getTable(). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `fe/fe-core/src/main/java/com/starrocks/common/profile/Tracers.java`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `fe/fe-core/src/main/java/com/starrocks/connector/jdbc/JDBCMetadata.java`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-    public static void reasoning(Tracers tracers, Module module, String reason, Object... args) {
-        synchronized (tracers) {
-            tracers.tracer(module, Mode.REASON).reason(reason, args);
+                    try (Connection connection = getConnection()) {
+                        List<Column> fullSchema;
+                        try (ResultSet columnSet = schemaResolver.getColumns(connection, dbName, tblName)) {
+                            fullSchema = schemaResolver.convertToSRTable(columnSet, originalJdbcTypes);
+                        List<Column> partitionColumns = Lists.newArrayList();
+                        if (schemaResolver.isSupportPartitionInformation()) {
+                            partitionColumns = listPartitionColumns(connection, dbName, tblName, fullSchema);
+                        }
+
+            return listPartitionColumns(connection, databaseName, tableName, fullSchema);
+        } catch (SQLException e) {
+            LOG.warn("list partition columns for JDBC catalog fail!", e);
+            return Lists.newArrayList();
         }
     }
 
+    private List<Column> listPartitionColumns(Connection connection, String databaseName, String tableName,
+                                              List<Column> fullSchema) {
+        try {
+        } catch (StarRocksConnectorException e) {
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```java
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+                    try (Connection connection = getConnection();
+                            ResultSet columnSet = schemaResolver.getColumns(connection, dbName, tblName)) {
+                        List<Column> fullSchema = schemaResolver.convertToSRTable(columnSet, originalJdbcTypes);
+                        List<Column> partitionColumns = Lists.newArrayList();
+                        if (schemaResolver.isSupportPartitionInformation()) {
+                            partitionColumns = listPartitionColumns(dbName, tblName, fullSchema);
+        } catch (SQLException | StarRocksConnectorException e) {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f26ab3f7` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2adb3667` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

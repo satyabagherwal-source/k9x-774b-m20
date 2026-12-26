@@ -21947,3 +21947,5 @@ Every entry in this ledger must capture:
 | `learn-github-trinodb-trino` | `https://github.com/trinodb/trino` | `9e06724a` | Multi-dimensional audit evidence | 2026-12-26T00:25:09.333Z |
 | `learn-github-clementtsang-bottom` | `https://github.com/ClementTsang/bottom` | `3b04192e` | Multi-dimensional audit evidence | 2026-12-26T00:50:27.745Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `18ee1411` | Multi-dimensional audit evidence | 2026-12-26T00:50:42.144Z |
+| `learn-github-juicedata-juicefs` | `https://github.com/juicedata/juicefs` | `676c81eb` | Multi-dimensional audit evidence | 2026-12-26T01:04:13.022Z |
+| `learn-github-starrocks-starrocks` | `https://github.com/StarRocks/starrocks` | `035f4f47` | Multi-dimensional audit evidence | 2026-12-26T01:04:20.059Z |

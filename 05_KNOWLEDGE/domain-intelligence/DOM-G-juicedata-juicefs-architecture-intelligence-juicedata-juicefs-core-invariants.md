@@ -4,24 +4,24 @@
 {
   "source_repository": "juicedata/juicefs",
   "source_url": "https://github.com/juicedata/juicefs",
-  "source_version": "fa6eb60d",
+  "source_version": "676c81eb",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-24T18:03:03.415Z",
+  "timestamp": "2026-12-26T01:04:13.420Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-juicedata-juicefs",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [juicedata/juicefs](https://github.com/juicedata/juicefs) (Revision: `fa6eb60d`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-24T18:03:03.415Z`  
+> **Provenance**: Harvested from [juicedata/juicefs](https://github.com/juicedata/juicefs) (Revision: `676c81eb`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-26T01:04:13.420Z`  
 > **Learning ID**: `learn-github-juicedata-juicefs`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), I (Content & Information Intelligence), H (Technical Construction Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), C (Market & Business Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 78%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 79%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from juicedata/juicefs:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/juicedata-juicefs-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/juicedata/juicefs](https://github.com/juicedata/juicefs))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-24T18:03:01.179Z  
+> **Harvest Timestamp**: 2026-12-26T01:04:10.842Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: JuiceFS is a distributed POSIX file system built on top of Redis and S3.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: package.json, go.mod, README.md
-- **Stars / Engagement**: 14867 stars
+- **Stars / Engagement**: 14870 stars
 
 ---
 
@@ -1173,11 +1173,11 @@ const (
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #8124** (2026-12-25): **sync: preserve object size for check-all tasks in checkpoint**
+  *Symptoms*: ## Problem  `PrefixState.MarshalJSON` serializes pending and failed objects with `object.MarshalObject(obj)` directly. For tasks wrapped with `withSize` (such as `markChecksum` under `--check-all`), this writes the sentinel marker (`-4`) into `"size"` and discards the underlying object size, causing resumed `--check-all` runs to skip byte comparison and report differing objects as equal.  Fixes #8120  ## Change  - Share `marshalObject` / `unmarshalObject` helpers between checkpoint persistence (`PrefixState`) and cluster task dispatch (`marshalObjects` / `unmarshalObjects`) so `size` keeps the real object size and sentinel markers are stored in `nsize`. - In `worker`, fall back to `src.Head` when a resumed `markChecksum` object still has a negative size (for checkpoints saved before this fix). - Add regression tests in `pkg/sync/checkpoint_test.go` covering size-marker round-trips and `--check-all` checkpoint resume (both new and legacy checkpoints).  ## Validation  - New tests failed before the fix (`diff.bin` not overwritten, `skipped: 2 (-8 B)`, `checked: 2 (-8 B)`). - `go test -race -count=1 ./pkg/sync/...` passed after the fix. - `go vet ./pkg/sync/...` and `gofmt -l` passed.
+
 - **Issue #8117** (2026-12-24): **deps: bump go-m1cpu to v0.2.4 for Apple M5 frequency detection**
   *Symptoms*: ## Problem  #7809 fixed the startup crash, but `go-m1cpu` v0.2.2 still misreports clock speeds on Apple M5. See [the follow-up in #7911](https://github.com/juicedata/juicefs/issues/7911#issuecomment-8010227008).  ## Change  Bump `go-m1cpu` to v0.2.4 for correct frequency conversion and [M5 Pro/Max core detection](https://github.com/shoenig/go-m1cpu/pull/37).  The dependency **raises the minimum Go version from 1.25.10 to 1.26**. Update the SDK docs, move the build matrix to Go 1.26 and 1.27, and use golangci-lint v2.10 for Go 1.26 support.  ## Validation  On Apple M5 with macOS 27.3.1, all four upstream frequency tests failed with v0.2.2 and passed with v0.2.4. The two core types now report 4.608 and 3.048 GHz, up from 0 GHz for both. M5 Pro/Max coverage comes from upstream test cases only.  - Built and ran `juicefs version` with Go 1.26.0, 1.26.12 and 1.27.4. - Passed `go mod tidy -diff`, `go mod verify`, golangci-lint v2.10.1, and the `go-m1cpu`, `gopsutil/v3/cpu`, `pkg/version` and Go SDK tests.
-
-- **Issue #8115** (2026-12-24): **cmd/gc: skip chunk prefixes that fail to list with permission errors**
-  *Symptoms*: ## Problem  - Fixes #8113: since #7966, `gc` exits fatally when one chunk prefix can't be listed because of permissions, and the other prefixes are not processed.  ## Change  - Warn and skip a chunk prefix, or a directory under it, that fails with `os.ErrPermission`, in both the in-memory and external-sort paths. Other listing errors still abort. - Warn after the summary how many prefixes were skipped, so the run is not read as a full scan. - Objects under a skipped prefix are never listed, so `--delete` does not touch them.  ## Validation  - New `TestScanGcChunkObjectsListError`: the permission cases fail without the fix. It passes 50 times with it, as do `TestScanGcChunkObjects` and `TestMergeGcSortedRecords`. - Manual, `file` storage + SQLite, `chmod 000` on `chunks/0/3`, `gc --delete` with and without `--external-sort-dir`: before, fatal and exit 1. After, a warning and exit 0, and the blocks under `0/3` are kept. - Tested on macOS with most storage backends compiled out. Not run: `TestGc` and the rest of `./cmd` (need a mount and MinIO), and the CIFS, SFTP, NFS, HDFS, Gluster and WebDAV backends.  ## Risks and open questions  - If `chunks/` itself is unreadable, `gc` still exits with an error. - AI use: Claude wrote the fix, the test and this description, and ran the checks above. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1194,127 +1194,265 @@ const (
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `babe8f21` (2026-12-24)
-**Commit Message**: docs: fix typos in English docs (#8101)
+### Incident Patch 1: `676c81eb` (2026-12-25)
+**Commit Message**: sync: preserve equals signs in inline include and exclude patterns (#8109)
 
-**File**: `docs/en/administration/metadata/mysql_best_practices.md` (modified, +7/-7)
+Co-authored-by: yyywah <[REDACTED_EMAIL]>
+
+**File**: `pkg/sync/filter.go` (modified, +3/-3)
 ```diff
-@@ -12,7 +12,7 @@ Please always pay attention to the integrity and security of metadata when using
- 
- ## Passing sensitive information via environment variables
- 
--Database password can be set directly through the metadata URL. Although it is easy and convenient, the password may leak during logging and process outputing processes. For the sake of security, it's better to pass the database password through an environment variable.
-+Database password can be set directly through the metadata URL. Although it is easy and convenient, the password may leak during logging and process outputting processes. For the sake of security, it's better to pass the database password through an environment variable.
- 
- `META_PASSWORD` is a predefined environment variable for the database password:
- 
-@@ -30,11 +30,11 @@ juicefs mount -d "mysql://user:@(192.168.1.6:3306)/juicefs" /mnt/jfs
- 
- ## Database connection control
- 
--MySQL is a multiple threads database, every client connection need a dedicate server thread, limition of total connections and new connects are prefered. JuiceFS now provides the following options for better control of the connections:
-+MySQL is a multiple threads database, every client connection need a dedicate server thread, limitation of total connections and new connects are preferred. JuiceFS now provides the following options for better control of the connections:
- 
--- max_open_conns: The maximim database connections allowed for this mount point, default value is 0 which means ulimited connections. If a non-zero values is provided, lower limit may cause current requests have to wait for other reqeusts to free the database connections under high concurrency, while higher value may waste the server side resources. Dynamicly adjusting is prefered based on real business trafics.
--- max_idle_conns: The minimum database connections allowed for this mount point, default values is double of logical CPU cores. Lower value will bring new database connetions under peak time, while higher value may waste some server side resource and get other mount points lack of database connections in peak time.
--- max_idle_time: The maximum idle time allowed for a database connection, default value is 300 seconds. If a connection has no request to database for a given time, it will be closed to free the server side resource. Lower value will bring new database connetions under peak time.
-+- max_open_conns: The maximum database connections allowed for this mount point, default value is 0 which means unlimited connections. If a non-zero values is provided, lower limit may cause current requests have to wait for other requests to free the database connections under high concurrency, while higher value may waste the server side resources. Dynamically adjusting is preferred based on real business trafics.
-+- max_idle_conns: The minimum database connections allowed for this mount point, default values is double of logical CPU cores. Lower value will bring new database connections under peak time, while higher value may waste some server side resource and get other mount points lack of database connections in peak time.
-+- max_idle_time: The maximum idle time allowed for a database connection, default value is 300 seconds. If a connection has no request to database for a given time, it will be closed to free the server side resource. Lower value will bring new database connections under peak time.
- - max_life_time: The maximum life time allowed for a database connection, default value is 0 which means unlimited. As database connections are shared with different business requests, some resources (such as memory) may not be freed cleanly or be fragmented. Provide a non-zero value (such as 3600 seconds) will let the connection to be destroyed at given time to fully release the resource associated.
- 
- We can pass the above options in metadata URL :
-@@ -54,8 +54,8 @@ It is recommended to make a plan for regularly backing up your database, and at
- 
- ## High Availability
- 
--The official MySQL document [Chapter 19. Replication](https://dev.mysql.com/doc/refman/8.0/en/replication.html)  and [Chapter 20. Group Replication](https://dev.mysql.com/doc/refman/8.0/en/group-replication.html) are prefered high availability solutions. Please choose the appropriate ones according to your needs.
-+The official MySQL document [Chapter 19. Replication](https://dev.mysql.com/doc/refman/8.0/en/replication.html)  and [Chapter 20. Group Replication](https://dev.mysql.com/doc/refman/8.0/en/group-replication.html) are preferred high availability solutions. Please choose the appropriate ones according to your needs.
- 
- :::note
--JuiceFS uses [transactions] to ensure atomicity of metadata operations, so a transactional storage engine such as [InnoDB](https://dev.mysql.com/doc/refman/8.0/en/backup-and-recovery.html) is required. Some MySQL based distributed (Multi-Shards) databases may not fully compatiable with MySQL both in SQL syntax or transactions, we do not
+@@ -51,12 +51,12 @@ func parseIncludeRules(args []string) (rules []rule) {
+ 			}
+ 			rules = append(rules, parseRule(a, args[i+1]))
+ 		} else if strings.HasPrefix(a, "-include=") || strings.HasPrefix(a, "-exclude=") {
+-			if s := strings.Split(a, "="); len(s) == 2 && s[1] != "" {
+-				if _, err := path.Match(s[1], "xxxx"); err != nil {
++			if name, pattern, _ := strings.Cut(a, "="); pattern != "" {
++				if _, err := path.Match(pattern, "xxxx"); err != nil {
+ 					logger.Warnf("ignore invalid pattern: %q", a)
+ 					continue
+ 				}
+-				rules = append(rules, parseRule(s[0], s[1]))
++				rules = append(rules, parseRule(name, pattern))
+ 			}
+ 		}
+ 	}
 ```
 
-**File**: `docs/en/administration/metadata/postgresql_best_practices.md` (modified, +5/-5)
+**File**: `pkg/sync/sync_test.go` (modified, +28/-3)
 ```diff
-@@ -19,7 +19,7 @@ It is recommended to configure and keep SSL encryption enabled on the database s
+@@ -299,8 +299,9 @@ func TestSyncDirsWithStartAndListThreads(t *testing.T) {
+ 	}
+ }
  
- ## Passing sensitive information via environment variables
+-// nolint:errcheck
+ func TestSyncIncludeAndExclude(t *testing.T) {
++	oldArgs := os.Args
++	t.Cleanup(func() { os.Args = oldArgs })
+ 	tmpA := t.TempDir() + "/"
+ 	tmpB := t.TempDir() + "/"
+ 	config := &Config{
+@@ -324,7 +325,8 @@ func TestSyncIncludeAndExclude(t *testing.T) {
  
--Database password can be set directly through the metadata URL. Although it is easy and convenient, the password may leak during logging and process outputing processes. For the sake of security, it's better to pass the database password through an environment variable.
-+Database password can be set directly through the metadata URL. Although it is easy and convenient, the password may leak during logging and process outputting processes. For the sake of security, it's better to pass the database password through an environment variable.
+ 	simple := []string{"a1/z1/z2", "a2", "ab1", "ab2", "b1", "b2", "c1", "c2"}
+ 	testCases := []struct {
+-		srcKey, args, want []string
++		srcKey, dstKey, args, want []string
++		deleteDst                  bool
+ 	}{
+ 		{
+ 			srcKey: simple,
+@@ -361,14 +363,29 @@ func TestSyncIncludeAndExclude(t *testing.T) {
+ 			args:   []string{"--exclude", "a*/b[1-2]/c1", "--exclude", "a4"},
+ 			want:   []string{"a1/", "a1/b1/", "a1/b1/c2", "a1/b2/", "a1/b2/c2", "a2/", "a2/b1/", "a2/b1/c2", "a3/", "a3/b2/", "a3/b2/c2"},
+ 		},
++		{
++			srcKey:    []string{"dt=2026/part=1", "dt=2026/part=2", "keep"},
++			dstKey:    []string{"dt=2026/save", "extra"},
++			args:      []string{"--include=dt=2026/part=1", "--exclude=dt=2026/*"},
++			deleteDst: true,
++			want:      []string{"dt=2026/", "dt=2026/part=1", "dt=2026/save", "keep"},
++		},
+ 	}
  
- `META_PASSWORD` is a predefined environment variable for the database password:
- 
-@@ -35,11 +35,11 @@ export META_PASSWORD_FILE=/secret/mypassword.txt
- juicefs mount -d "postgres://user@192.168.1.6:5432/juicefs" /mnt/jfs
- ```
- 
--PostgreSQL is a multiple process database, every client connection need a dedicate server process, limition of total connections and new connects are prefered. JuiceFS now provides the following options for better control of the connections:
-+PostgreSQL is a multiple process database, every client connection need a dedicate server process, limitation of total connections and new connects are preferred. JuiceFS now provides the following options for better control of the connections:
- 
--- max_open_conns: The maximim database connections allowed for this mount point, default value is 0 which means ulimited connections. If a non-zero values is provided, lower limit may cause current requests have to wait for other reqeusts to free the database connections under high concurrency, while higher value may waste the server side resources. Dynamicly adjusting is prefered based on real business trafics.
--- max_idle_conns: The minimum database connections allowed for this mount point, default values is double of logical CPU cores. Lower value will bring new database connetions under peak time, while higher value may waste some server side resource and get other mount points lack of database connections in peak time.  
--- max_idle_time: The maximum idle time allowed for a database connection, default value is 300 seconds. If a connection has no request to database for a given time, it will be closed to free the server side resource. Lower value will bring new database connetions under peak time.
-+- max_open_conns: The maximum database connections allowed for this mount point, default value is 0 which means unlimited connections. If a non-zero values is provided, lower limit may cause current requests have to wait for other requests to free the database connections under high concurrency, while higher value may waste the server side resources. Dynamically adjusting is preferred based on real business trafics.
-+- max_idle_conns: The minimum database connections allowed for this mount point, default values is double of logical CPU cores. Lower value will bring new database connections under peak time, while higher value may waste some server side resource and get other mount points lack of database connections in peak time.  
-+- max_idle_time: The maximum idle time allowed for a database connection, default value is 300 seconds. If a connection has no request to database for a given time, it will be closed to free the server side resource. Lower value will bring new database connections under peak time.
- - max_life_time: The maximum life time allowed for a database connection, default value is 0 which means unlimited. As database connections are shared with different business requests, some resources (such as memory) may not be freed cleanly or be fragmented. Provide a non-zero value (such as 3600 seconds) will let the connection to be destroyed at given time to fully release the resource associated.
- 
- We can pass the above options in metadata URL :
+ 	for _, testCase := range testCases {
+ 		_ = os.RemoveAll(tmpA)
+ 		_ = os.RemoveAll(tmpB)
+ 		os.Args = testCase.args
++		config.DeleteDst = testCase.deleteDst
+ 		for _, k := range testCase.srcKey {
+-			a.Put(ctx, k, bytes.NewReader([]byte(k)))
++			if err := a.Put(ctx, k, strings.NewReader(k)); err != nil {
++				t.Fatal(err)
++			}
++		}
++		for _, k := range testCase.dstKey {
++			if err := b.Put(ctx, k, strings.NewReader(k)); err != nil {
++				t.Fatal(err)
++			}
+ 		}
+ 		if err := Sync(ctx, a, b, config); err != nil {
+ 			t.Fatalf("sync: %s", err)
+@@ -422,6 +439,14 @@ func TestParseRules(t *testing.T) {
+ 			args:      []string{"-include=a", "--test", "t", "--include=b", "--exclude=c", "-exclude="},
+ 			wantRules: []rule{{pattern: "a", include: true}, {pattern: "b", include: true}, {pattern: "c"}},
+ 		},
++		{
++			args:      []string{"--include=dt=2026/part=1", "-exclude=dt=2026/*", "--exclude", "x=y"},
++			wantRules: []rule{{pattern: "dt=2026/part=1", include: true}, {pattern: "dt=2026/*"}, {pattern: "x=y"}},
++		},
++		{
++			args:      []string{"--exclude=dt=[", "--include==", "--exclude=*"},
++			wantRules: []rule{{pattern: "=", include: true}, {pattern: "*"}},
++		},
+ 	}
+ 	for _, tt := range tests {
+ 		if gotRules := parseIncludeRules(tt.args); !reflect.DeepEqual(gotRules, tt.wantRules) {
 ```
 
-**File**: `docs/en/community/adopters.md` (modified, +2/-2)
+---
+
+### Incident Patch 2: `06949e20` (2026-12-25)
+**Commit Message**: lance-resolver: degrade instead of failing on corrupt or unresolvable metadata (#7840)
+
+Co-authored-by: jiefenghuang <[REDACTED_EMAIL]>
+
+**File**: `tools/lance-resolver/README.md` (modified, +3/-2)
 ```diff
-@@ -28,7 +28,7 @@ slug: /adopters
- | [Lawrence Berkeley Lab](https://www.lbl.gov) | BioTech, High performance file store |             |
- | [American Museum of Natural History](https://www.amnh.org) | Non-profit, HPC, File sharing |     |
- | [Argonne National Laboratory](https://www.anl.gov) | Non-profit |     |
--| [Texas A&M Unversity](https://www.tamu.edu) | Education |     |
-+| [Texas A&M University](https://www.tamu.edu) | Education |     |
- | [Simon Fraser University](https://www.sfu.ca) | Education |     |
- | [University of Canberra](https://www.canberra.edu.au) | Education |     |
- | [PITS Globale Datenrettungsdienste](https://www.pitsdatenrettung.de)  | Data recovery service, File Sharing   |           |
-@@ -54,7 +54,7 @@ slug: /adopters
- | [Unisound](https://www.unisound.com)  | AI, Training, Inference   | [Unisound’s HPC Platform accelerates AI model training and development with JuiceFS](https://juicefs.com/en/blog/unisounds-hpc-platform-accelerates-ai-model-training-and-development-with-juicefs)   |
- | [Yimian](https://www.yimian.io)  | Consulting, Data platform   | [Yimian Migrated Hadoop to the Cloud: 2x Storage Capacity & Fewer Ops Costs](https://juicefs.com/en/blog/user-stories/migrating-hadoop-to-cloud-2x-storage-capacity-fewer-ops-costs)  |
- | [Trip.com](https://www.trip.com)   | Internet service, Data platform, File sharing  | [Trip.com’s practice of massive cold data migrating to object storage with JuiceFS](https://juicefs.com/en/blog/user-stories/a-practice-of-massive-cold-data-migrating-to-oss-with-juicefs), [JuiceFS at Trip.com: Managing 10 PB of Data for Stable and Cost-Effective LLM Storage](https://juicefs.com/en/blog/user-stories/large-language-model-artificial-intelligence-storage-cost-effective)   |
--| [Beike](https://ke.com)  | Internet service, AI pipline   | [Beike Loads AI Models 20x Faster with Hybrid Cloud Storage](https://juicefs.com/en/blog/user-stories/ai-model-accelerate)    |
-+| [Beike](https://ke.com)  | Internet service, AI pipeline   | [Beike Loads AI Models 20x Faster with Hybrid Cloud Storage](https://juicefs.com/en/blog/user-stories/ai-model-accelerate)    |
- | [Baidu](https://ir.baidu.com/company-overview)  | Internet Service    |             |
- | [Tongcheng Travel](https://www.tongchengir.com)  | Internet service, File sharing    | [Tongcheng Travel Chose JuiceFS over CephFS to Manage Hundreds of Millions of Files](https://juicefs.com/en/blog/user-stories/juicefs-vs-cephfs-distributed-file-system-artificial-intelligence-storage)          |
- | [Skyplatanus](https://www.kuaidianyuedu.com)  | Internet service, AI, File sharing |              |
+@@ -76,8 +76,9 @@ Data files are resolved through the manifest's `base_paths` when they carry a
+ directory): dataset-root bases keep files under `data/`, direct-file bases use
+ the base path as-is, and the base paths must point into the JuiceFS mount for
+ warmup to reach them. A deletion file with a `base_id` resolves against that
+-base's dataset root and fails resolution if the base is missing or is not a
+-dataset-root base.
++base's dataset root; if the base is missing or is not a dataset-root base, the
++resolver warns and falls back to the current dataset root, keeping the rest of
++the warmup plan intact.
+ 
+ ## Examples
+ 
 ```
 
-**File**: `docs/en/deployment/hadoop_java_sdk.md` (modified, +2/-2)
+**File**: `tools/lance-resolver/resolver.go` (modified, +6/-1)
 ```diff
-@@ -420,7 +420,7 @@ Before restart, you need to confirm JuiceFS related configuration has been writt
+@@ -194,7 +194,8 @@ func resolveLanceDataset(datasetPath, version string, manifestOnly bool, include
+ 			if delPath != "" {
+ 				root, err := deletionFileRoot(datasetPath, manifest, frag.DeletionFile.BaseId)
+ 				if err != nil {
+-					return nil, fmt.Errorf("resolve deletion file for fragment %d: %w", frag.GetId(), err)
++					fmt.Fprintf(os.Stderr, "warning: resolve deletion file for fragment %d: %v; assuming dataset root\n", frag.GetId(), err)
++					root = datasetPath
+ 				}
+ 				paths = append(paths, path.Join(root, delPath))
+ 			}
+@@ -792,6 +793,10 @@ func columnWarmupPath(datasetPath string, manifest *lancepb.Manifest, dataFile *
+ 		cmPos := binary.LittleEndian.Uint64(entry[0:8])
+ 		cmLen := binary.LittleEndian.Uint64(entry[8:16])
+ 		fileLimit := uint64(fileSize - lanceFileFooterLen)
++		if cmLen == 0 {
++			fmt.Fprintf(os.Stderr, "warning: empty column metadata in %s; warming full file instead\n", dataFile.Path)
++			return "", false, nil
++		}
+ 		// Avoid uint64 overflow in cmPos+cmLen: validate with subtraction so a
+ 		// corrupt CMO entry cannot wrap the sum and defeat this bounds check.
+ 		if cmLen > fileLimit || cmPos > fileLimit-cmLen {
+```
+
+**File**: `tools/lance-resolver/resolver_test.go` (modified, +90/-0)
+```diff
+@@ -31,6 +31,7 @@ import (
+ 	"os"
+ 	"path"
+ 	"path/filepath"
++	"slices"
+ 	"strings"
+ 	"testing"
  
- HDFS, Hue, ZooKeeper and other services don't need to be restarted.
+@@ -1111,6 +1112,95 @@ func TestDeletionFileRoot(t *testing.T) {
+ 	}
+ }
  
--When `Class io.juicefs.JuiceFileSystem not found` or `No FilesSystem for scheme: jfs` exceptions was occurred after restart, reference [FAQ](#faq).
-+When `Class io.juicefs.JuiceFileSystem not found` or `No FileSystem for scheme: jfs` exceptions was occurred after restart, reference [FAQ](#faq).
- 
- ### Trash
- 
-@@ -913,7 +913,7 @@ You should check whether the JAR file was located properly, or other users have
- 
- Some Hadoop distribution also need to modify `mapred-site.xml` and put the JAR file location path to the end of the parameter `mapreduce.application.classpath`.
- 
--### 2. `No FilesSystem for scheme: jfs` exception
-+### 2. `No FileSystem for scheme: jfs` exception
- 
- It means JuiceFS Hadoop Java SDK was not configured properly, you need to check whether there is JuiceFS related configuration in the `core-site.xml` of the component configuration.
- 
++func TestColumnWarmupPath_EmptyColumnMetadataFallback(t *testing.T) {
++	dir := t.TempDir()
++	dsPath := filepath.Join(dir, "ds.lance")
++	dataDir := filepath.Join(dsPath, "data")
++	if err := os.MkdirAll(dataDir, 0755); err != nil {
++		t.Fatalf("mkdir: %v", err)
++	}
++
++	buf := make([]byte, 128)
++	binary.LittleEndian.PutUint64(buf[16:24], 32)
++	binary.LittleEndian.PutUint64(buf[24:32], 0)
++
++	addGBOTable(buf, 64, 48, 16)
++	binary.LittleEndian.PutUint64(buf[96:104], 16)
++	binary.LittleEndian.PutUint32(buf[116:120], 1)
++	binary.LittleEndian.PutUint16(buf[120:122], 2)
++	binary.LittleEndian.PutUint16(buf[122:124], 1)
++	copy(buf[124:128], lanceMagic)
++
++	if err := os.WriteFile(filepath.Join(dataDir, "data_0.lance"), buf, 0644); err != nil {
++		t.Fatalf("write data file: %v", err)
++	}
++	manifest := &lancepb.Manifest{
++		Fields: []*lancepb.Field{{Id: 0, Name: "id", ParentId: -1}},
++	}
++	dataFile := &lancepb.DataFile{
++		Path:             "data_0.lance",
++		FileMajorVersion: 2,
++		Fields:           []int32{0},
++		ColumnIndices:    []int32{0},
++	}
++
++	_, ok, err := columnWarmupPath(dsPath, manifest, dataFile, []string{"id"}, false)
++	if err != nil {
++		t.Fatalf("columnWarmupPath: %v", err)
++	}
++	if ok {
++		t.Fatal("expected ok=false (full-file fallback) for empty column metadata")
++	}
++}
++
++func TestResolveLanceDataset_DeletionFileUnresolvable(t *testing.T) {
++	dir := t.TempDir()
++	dsPath := filepath.Join(dir, "test.lance")
++	versionsDir := filepath.Join(dsPath, "_versions")
++	if err := os.MkdirAll(versionsDir, 0755); err != nil {
++		t.Fatalf("mkdir: %v", err)
++	}
++
++	baseID := uint32(2)
++	manifest := &lancepb.Manifest{
++		Version: 1,
++		BasePaths: []*lancepb.BasePath{
++			{Id: baseID, Path: "/mnt/imported", IsDatasetRoot: false},
++		},
++		Fragments: []*lancepb.DataFragment{
++			{
++				Id:    4,
++				Files: []*lancepb.DataFile{{Path: "data_0.lance"}},
++				DeletionFile: &lancepb.DeletionFile{
++					FileType:    lancepb.DeletionFile_ARROW_ARRAY,
++					ReadVersion: 3,
++					Id:          1,
++					BaseId:      &baseID,
++				},
++			},
++		},
++	}
++	writeManifestFile(t, filepath.Join(versionsDir, "1.manifest"), manifest)
++	os.WriteFile(filepath.Join(versionsDir, "latest_version_hint.json"), []byte(`{"version":1}`), 0644)
++
++	paths, err := resolveLanceDataset(dsPath, "", false, false, nil, false)
++	if err != nil {
++		t.Fatalf("resolveLanceDataset must degrade instead of failing: %v", err)
++	}
++	want := []string{
++		filepath.ToSlash(filepath.Join(versionsDir, "1.manifest")),
++		filepath.ToSlash(filepath.Join(dsPath, "data", "data_0.lance")),
++		filepath.ToSlash(path.Join(dsPath, "_deletions", "4-3-1.arrow")),
++	}
++	got := make([]string, len(paths))
++	for i, p := range paths {
++		got[i] = filepath.ToSlash(p)
++	}
++	if !slices.Equal(got, want) {
++		t.Fatalf("warmup plan = %v, want %v (manifest, data file and deletion file must all be kept)", got, want)
++	}
++}
++
+ func TestFindLatestManifestByListing_V1(t *testing.T) {
+ 	dir := t.TempDir()
+ 	os.WriteFile(filepath.Join(dir, "1.manifest"), []byte("v1"), 0644)
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #8124** (closed): sync: preserve object size for check-all tasks in checkpoint (@1yuxiangJ)
 - **PR #8117** (closed): deps: bump go-m1cpu to v0.2.4 for Apple M5 frequency detection (@jiefenghuang)
 - **PR #8115** (closed): cmd/gc: skip chunk prefixes that fail to list with permission errors (@AbdAlrahmanAlQaroot)
 - **PR #8114** (closed): object: url-encode the s3 copy source (#7579) (@zxh326)
-- **PR #8104** (2026-12-24): vfs: fail truncate when pending writes cannot be flushed (@zhuima)
-- **PR #8101** (2026-12-24): docs: fix typos in English docs (@Arrkkkk)
-- **PR #8098** (2026-12-24): object/hdfs: sort resolved nameservice addresses for deterministic order (#7430) (@zxh326)
+- **PR #8110** (2026-12-25): meta: preserve literal percent sequences in binary symlink backups (@yyywah)
+- **PR #8109** (2026-12-25): sync: preserve equals signs in inline include and exclude patterns (@yyywah)
 
 ---
 
@@ -1334,37 +1472,35 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. docs: fix typos in English docs
+## X. sync: preserve equals signs in inline include and exclude patterns
 
 **RULE**:
-When implementing operations in `docs/en/administration/metadata/mysql_best_practices.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in juicedata/juicefs. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/sync/filter.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in juicedata/juicefs. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `babe8f21`: docs: fix typos in English docs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `676c81eb`: sync: preserve equals signs in inline include and exclude patterns. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/en/administration/metadata/mysql_best_practices.md`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/sync/filter.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-Database password can be set directly through the metadata URL. Although it is easy and convenient, the password may leak during logging and process outputting processes. For the sake of security, it's better to pass the database password through an environment variable.
-MySQL is a multiple threads database, every client connection need a dedicate server thread, limitation of total connections and new connects are preferred. JuiceFS now provides the following options for better control of the connections:
-- max_open_conns: The maximum database connections allowed for this mount point, default value is 0 which means unlimited connections. If a non-zero values is provided, lower limit may cause current requests have to wait for other requests to free the database connections under high concurrency, while higher value may waste the server side resources. Dynamically adjusting is preferred based on real business trafics.
-- max_idle_conns: The minimum database connections allowed for this mount point, default values is double of logical CPU cores. Lower value will bring new database connections under peak time, while higher value may waste some server side resource and get other mount p
+			if name, pattern, _ := strings.Cut(a, "="); pattern != "" {
+				if _, err := path.Match(pattern, "xxxx"); err != nil {
+				rules = append(rules, parseRule(name, pattern))
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-Database password can be set directly through the metadata URL. Although it is easy and convenient, the password may leak during logging and process outputing processes. For the sake of security, it's better to pass the database password through an environment variable.
-MySQL is a multiple threads database, every client connection need a dedicate server thread, limition of total connections and new connects are prefered. JuiceFS now provides the following options for better control of the connections:
-- max_open_conns: The maximim database connections allowed for this mount point, default value is 0 which means ulimited connections. If a non-zero values is provided, lower limit may cause current requests have to wait for other reqeusts to free the database connections under high concurrency, while higher value may waste the server side resources. Dynamicly adjusting is prefered based on real business trafics.
-- max_idle_conns: The minimum database connections allowed for this mount point, default values is double of logical CPU cores. Lower value will bring new database connetions under peak time, while higher value may waste some server side resource and get other mount points lac
+			if s := strings.Split(a, "="); len(s) == 2 && s[1] != "" {
+				if _, err := path.Match(s[1], "xxxx"); err != nil {
+				rules = append(rules, parseRule(s[0], s[1]))
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `babe8f21` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `676c81eb` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

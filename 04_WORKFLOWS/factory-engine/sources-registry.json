@@ -2,9 +2,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-26T00:08:18.787Z",
+    "lastChecked": "2026-12-26T01:04:14.368Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-26T00:08:18.787Z"
+    "lastVerified": "2026-12-26T01:04:14.368Z"
   },
   "lancedb-lancedb": {
     "name": "lancedb/lancedb",
@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-26T00:50:46.952Z",
-    "lastVerified": "2026-12-26T00:50:46.952Z",
+    "lastChecked": "2026-12-26T01:04:24.005Z",
+    "lastVerified": "2026-12-26T01:04:24.005Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -357,8 +357,8 @@
     "officialUrl": "https://github.com/openziti/zrok",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-25T17:53:10.950Z",
-    "lastVerified": "2026-12-25T17:53:10.950Z",
+    "lastChecked": "2026-12-26T01:04:08.849Z",
+    "lastVerified": "2026-12-26T01:04:08.849Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-openziti-zrok",
@@ -2930,9 +2930,9 @@
   "orf-gping": {
     "name": "gping",
     "officialUrl": "https://github.com/orf/gping",
-    "lastChecked": "2026-12-24T02:20:39.230Z",
+    "lastChecked": "2026-12-26T01:03:58.844Z",
     "revisionIdentifier": "32c80e01",
-    "lastVerified": "2026-12-24T02:20:39.230Z"
+    "lastVerified": "2026-12-26T01:03:58.844Z"
   },
   "hf-ista-daslab-qwen3.8-flash-next-gsq-rco-gguf": {
     "name": "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF",
@@ -5501,14 +5501,14 @@
     "officialUrl": "https://github.com/StarRocks/starrocks",
     "sourceType": "github",
     "technology": "Java",
-    "lastChecked": "2026-12-24T15:15:48.522Z",
-    "lastVerified": "2026-12-24T15:15:48.522Z",
+    "lastChecked": "2026-12-26T01:04:18.072Z",
+    "lastVerified": "2026-12-26T01:04:18.072Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-starrocks-starrocks",
-    "contentHash": "5d121d0fd46841c59fc119ec44e88c27d9222844b050bc340cd575e006d79f7e",
+    "contentHash": "af6a7fd2b8fe860fb96dde262039603b3937bfde8f3227dea337f95e9f7abac9",
     "promotedRulesCount": 1,
-    "recentFixesCount": 15,
+    "recentFixesCount": 11,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -6095,14 +6095,14 @@
     "officialUrl": "https://github.com/juicedata/juicefs",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-24T18:03:01.179Z",
-    "lastVerified": "2026-12-24T18:03:01.179Z",
+    "lastChecked": "2026-12-26T01:04:10.842Z",
+    "lastVerified": "2026-12-26T01:04:10.842Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-juicedata-juicefs",
-    "contentHash": "db7a588956846f3586cd79e0ebac79a339a97e1981ef5bf71987e367408ca604",
+    "contentHash": "d15bc5050b9d0c603f940e55206ab3cf434d59eae7e6ca22e73b36ff83820d35",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -9989,5 +9989,19 @@
     "lastChecked": "2026-12-26T00:50:24.420Z",
     "revisionIdentifier": "3048f024",
     "lastVerified": "2026-12-26T00:50:24.420Z"
+  },
+  "ugolbck-seofordev": {
+    "name": "seofordev",
+    "officialUrl": "https://github.com/ugolbck/seofordev",
+    "lastChecked": "2026-12-26T01:04:01.484Z",
+    "revisionIdentifier": "d791e6dd",
+    "lastVerified": "2026-12-26T01:04:01.484Z"
+  },
+  "juullabs-kable": {
+    "name": "kable",
+    "officialUrl": "https://github.com/JuulLabs/kable",
+    "lastChecked": "2026-12-26T01:04:03.921Z",
+    "revisionIdentifier": "59da1766",
+    "lastVerified": "2026-12-26T01:04:03.921Z"
   }
 }

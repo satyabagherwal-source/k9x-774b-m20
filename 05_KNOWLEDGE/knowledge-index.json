@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-26T00:50:56.954Z",
+  "last_updated": "2026-12-26T01:04:30.717Z",
   "total_verified_learnings": 9416,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 41104,
+  "total_items": 41109,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "7d10c0b2ccfd5e10bc959f2d0392934679971cf5a01ee55cd3f8d08264c557b5",
+      "content_hash": "1d41e5cf3a0a73a0013d14ea0ca28b75603b5bf06db3ba06f0176e4fb22927f0",
       "domain_letter": "K",
-      "persisted_at": "2026-12-26T00:50:56.954Z"
+      "persisted_at": "2026-12-26T01:04:30.717Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -213093,8 +213093,8 @@
       "slug": "juicedata-juicefs",
       "platform": "github",
       "source_url": "https://github.com/juicedata/juicefs",
-      "source_version": "fa6eb60d",
-      "content_hash": "db7a588956846f3586cd79e0ebac79a339a97e1981ef5bf71987e367408ca604",
+      "source_version": "676c81eb",
+      "content_hash": "d15bc5050b9d0c603f940e55206ab3cf434d59eae7e6ca22e73b36ff83820d35",
       "dossier_path": "07_PROJECT_LEARNING/juicedata-juicefs-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/juicedata-juicefs-learnings.md",
       "promoted_rules": [
@@ -213232,6 +213232,11 @@
           "number": 15787,
           "title": "fix typos in English docs",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15984,
+          "title": "preserve equals signs in inline include and exclude patterns",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -213239,7 +213244,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-24T18:03:02.485Z",
+      "verified_at": "2026-12-26T01:04:12.530Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -213267,10 +213272,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-juicedata-juicefs-architecture-intelligence-juicedata-juicefs-core-invariants.md",
       "title": "Architecture Intelligence: juicedata/juicefs Core Invariants",
       "repository": "juicedata/juicefs",
-      "source_version": "fa6eb60d",
-      "content_hash": "b57c9ceb533099eceebeee8dc9281ecd78f2b550f19760b40b029ffcd143d300",
+      "source_version": "676c81eb",
+      "content_hash": "8389ae7ca2843c5bb02ad6ff90e8eb24d8fadb31a999d84f3c98e014e347429c",
       "domain_letter": "G",
-      "persisted_at": "2026-12-24T18:03:03.837Z"
+      "persisted_at": "2026-12-26T01:04:13.814Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-juicedata-juicefs": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-juicedata-juicefs",
@@ -213291,10 +213296,10 @@
       "relative_path": "08_VERIFICATION/juicedata-juicefs-verification-protocol-empirical-defect-shield-for-juicedata-ju.md",
       "title": "Verification Protocol: Empirical Defect Shield for juicedata/juicefs",
       "repository": "juicedata/juicefs",
-      "source_version": "fa6eb60d",
-      "content_hash": "759cc133496838d3868cab664f89ad68472e46d0c8c084f853008e2d6ab3378f",
+      "source_version": "676c81eb",
+      "content_hash": "4a36f687d69869563fec156e95d1c4d06ae256077cb37549d7241ff959b92f5a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-24T18:03:04.203Z"
+      "persisted_at": "2026-12-26T01:04:14.169Z"
     },
     "learn-github-clockworklabs-spacetimedb": {
       "learning_id": "learn-github-clockworklabs-spacetimedb",
@@ -246563,8 +246568,8 @@
       "slug": "starrocks-starrocks",
       "platform": "github",
       "source_url": "https://github.com/StarRocks/starrocks",
-      "source_version": "5e22f60e",
-      "content_hash": "5d121d0fd46841c59fc119ec44e88c27d9222844b050bc340cd575e006d79f7e",
+      "source_version": "035f4f47",
+      "content_hash": "af6a7fd2b8fe860fb96dde262039603b3937bfde8f3227dea337f95e9f7abac9",
       "dossier_path": "07_PROJECT_LEARNING/starrocks-starrocks-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/starrocks-starrocks-learnings.md",
       "promoted_rules": [
@@ -246772,6 +246777,11 @@
           "number": 15773,
           "title": "[BugFix] Lock the dictionary tables of other databases while planning a Broker L",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15985,
+          "title": "[BugFix] Fix HikariPool starvation deadlock in JDBCMetadata.getTable()",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -246779,7 +246789,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-24T15:15:50.001Z",
+      "verified_at": "2026-12-26T01:04:19.569Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -246821,10 +246831,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-starrocks-starrocks-technical-construction-intelligence-starrocks-starrocks-core.md",
       "title": "Technical Construction Intelligence: StarRocks/starrocks Core Invariants",
       "repository": "StarRocks/starrocks",
-      "source_version": "d9dfd79d",
-      "content_hash": "e2b955985453decb5ebc8c68c3815cd2a6277c768884cde1f7b8d0bff2e1c183",
+      "source_version": "035f4f47",
+      "content_hash": "db353d94c55a054fe8e5414389592a8f7940fff2604d02a0def116ef34b8b4c5",
       "domain_letter": "H",
-      "persisted_at": "2026-12-23T07:56:58.304Z"
+      "persisted_at": "2026-12-26T01:04:20.841Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-starrocks-starrocks": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-starrocks-starrocks",
@@ -246833,10 +246843,10 @@
       "relative_path": "08_VERIFICATION/starrocks-starrocks-verification-protocol-empirical-defect-shield-for-starrocks-.md",
       "title": "Verification Protocol: Empirical Defect Shield for StarRocks/starrocks",
       "repository": "StarRocks/starrocks",
-      "source_version": "d9dfd79d",
-      "content_hash": "be3aab8cb960c3b006e600b388e754bc0d597d9f01f1b1884639991c3ddf86f4",
+      "source_version": "035f4f47",
+      "content_hash": "733111b51a5abc26c9319eb120120398b8d7e27959fbd4f16c69178aeb78ed00",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T07:56:58.762Z"
+      "persisted_at": "2026-12-26T01:04:21.175Z"
     },
     "learn-huggingface-autotrust-jev-27b-vl": {
       "learning_id": "learn-huggingface-autotrust-jev-27b-vl",
@@ -246964,9 +246974,9 @@
       "title": "Technical Construction Intelligence: starrocks-starrocks-learnings Core Invariants",
       "repository": "starrocks-starrocks-learnings",
       "source_version": "HEAD",
-      "content_hash": "cd33766cb5cea2f779dae12298395367e331c3cf4affd7081157faac0720bc64",
+      "content_hash": "7e9a3b671c0d3d330c2c30114102ffe0c6aaa189966e710e3b3ef2bbf406e88b",
       "domain_letter": "H",
-      "persisted_at": "2026-12-20T17:18:49.021Z"
+      "persisted_at": "2026-12-26T01:04:28.325Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-starrocks-starrocks-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-starrocks-starrocks-learnings",
@@ -246976,9 +246986,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for starrocks-starrocks-learnings",
       "repository": "starrocks-starrocks-learnings",
       "source_version": "HEAD",
-      "content_hash": "fda4430dd19e7dace5a4cc1ac5e48abba53ebd4f66a79cc73c185cb8549b14d4",
+      "content_hash": "9f8150d2cdb8812a488aba046bb758c096c4b54ee080956c0be8a74e9d9003bd",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T17:18:49.310Z"
+      "persisted_at": "2026-12-26T01:04:28.643Z"
     },
     "learn-github-oven-sh-bun": {
       "learning_id": "learn-github-oven-sh-bun",
@@ -278816,9 +278826,9 @@
       "title": "Architecture Intelligence: juicedata-juicefs-learnings Core Invariants",
       "repository": "juicedata-juicefs-learnings",
       "source_version": "HEAD",
-      "content_hash": "f7d67a56b5ac3911b1df9ae0d35c57a7f0fa6c61d046b69bf7b16dd9df9c5ef3",
+      "content_hash": "b4791b8eb80e2cc15a35e41231db3db8cb0b6cd397fb1d4fb077983b486133d5",
       "domain_letter": "G",
-      "persisted_at": "2026-12-22T04:21:41.376Z"
+      "persisted_at": "2026-12-26T01:04:25.714Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-juicedata-juicefs-learnings": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-juicedata-juicefs-learnings",
@@ -278840,9 +278850,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for juicedata-juicefs-learnings",
       "repository": "juicedata-juicefs-learnings",
       "source_version": "HEAD",
-      "content_hash": "73d04ac5539943f9199915cc5ff610b131bcd52f4c6ff67e8c56a8c59c209e8f",
+      "content_hash": "f5cec51067b92d5b56ee0d633aa2dc35a4fb286552fc1b35564a72f7392a8800",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T04:21:41.680Z"
+      "persisted_at": "2026-12-26T01:04:26.039Z"
     },
     "learn-huggingface-pika-labs-pika-h3-flex": {
       "learning_id": "learn-huggingface-pika-labs-pika-h3-flex",
@@ -569747,13 +569757,13 @@
       "item_id": "candidate_directive-agent-avoid-panicking-design-system-timer-outside-tokio-time-driver",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-E3D9-agent-avoid-panicking-design-system-timer-outside-tokio-time-driver.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-VJH0-agent-avoid-panicking-design-system-timer-outside-tokio-time-driver.md",
       "title": "agent): avoid panicking design-system timer outside tokio time driver",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "e2ba34c74a6dcd06d2c773adc094b117e5e83180a5a9d5fb3fc8a3f28ef9936e",
+      "content_hash": "81ae540982194ed69ced22dd70de1833b46894634f28006b68f01df0c56382a6",
       "domain_letter": "K",
-      "persisted_at": "2026-12-26T00:50:56.014Z"
+      "persisted_at": "2026-12-26T01:04:30.037Z"
     },
     "domain_intelligence-quality-verification-intelligence-zseven-w-openpencil-learnings-core-invariants": {
       "item_id": "domain_intelligence-quality-verification-intelligence-zseven-w-openpencil-learnings-core-invariants",
@@ -569763,9 +569773,9 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "761424dd305d079acafe8c0a2ccf452f70cd4b32f4fa914d9bbd2ee93211c05d",
+      "content_hash": "fa7ee8f7ec6051a39f3703a83356525ce8dc63ad2e6ce1965cf140561f8dc48a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-26T00:50:56.516Z"
+      "persisted_at": "2026-12-26T01:04:30.395Z"
     },
     "candidate_directive-dev-__rt-throttle": {
       "item_id": "candidate_directive-dev-__rt-throttle",
@@ -578959,6 +578969,70 @@
       "content_hash": "48fc2ce8b92544a6cb08aaaba8a3ed56fd922555ba67d3a50e900bd271150c1c",
       "domain_letter": "G",
       "persisted_at": "2026-12-26T00:50:49.473Z"
+    },
+    "rule-15984": {
+      "learning_id": "rule-15984",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15984,
+      "title": "preserve equals signs in inline include and exclude patterns",
+      "source_url": "https://github.com/juicedata/juicefs",
+      "source_version": "676c81eb",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-26T01:04:12.530Z"
+    },
+    "candidate_directive-preserve-equals-signs-in-inline-include-and-exclude-patterns": {
+      "item_id": "candidate_directive-preserve-equals-signs-in-inline-include-and-exclude-patterns",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-V6NF-preserve-equals-signs-in-inline-include-and-exclude-patterns.md",
+      "title": "preserve equals signs in inline include and exclude patterns",
+      "repository": "juicedata/juicefs",
+      "source_version": "676c81eb",
+      "content_hash": "0ecad9bf733ce6e77e55e296476625e87eb4773b4190c7f6a4be7940598e2cd8",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-26T01:04:13.420Z"
+    },
+    "rule-15985": {
+      "learning_id": "rule-15985",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15985,
+      "title": "[BugFix] Fix HikariPool starvation deadlock in JDBCMetadata.getTable()",
+      "source_url": "https://github.com/StarRocks/starrocks",
+      "source_version": "035f4f47",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-26T01:04:19.569Z"
+    },
+    "candidate_directive-bugfix-fix-hikaripool-starvation-deadlock-in-jdbcmetadata-gettable": {
+      "item_id": "candidate_directive-bugfix-fix-hikaripool-starvation-deadlock-in-jdbcmetadata-gettable",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-VHUV-bugfix-fix-hikaripool-starvation-deadlock-in-jdbcmetadata-gettable.md",
+      "title": "[BugFix] Fix HikariPool starvation deadlock in JDBCMetadata.getTable()",
+      "repository": "starrocks-starrocks-learnings",
+      "source_version": "HEAD",
+      "content_hash": "d47b4ffeae585e3cbfdf5748fb78809d5577e41d829de2f5f154031a05040163",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-26T01:04:27.943Z"
+    },
+    "candidate_directive-sync-preserve-equals-signs-in-inline-include-and-exclude-patterns": {
+      "item_id": "candidate_directive-sync-preserve-equals-signs-in-inline-include-and-exclude-patterns",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-VFUN-sync-preserve-equals-signs-in-inline-include-and-exclude-patterns.md",
+      "title": "sync: preserve equals signs in inline include and exclude patterns",
+      "repository": "juicedata-juicefs-learnings",
+      "source_version": "HEAD",
+      "content_hash": "0808ea625d21fa95966d46279a13bd7999d45f128a8ae174cb940a567c71a159",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-26T01:04:25.344Z"
     }
   },
   "ai-builder-brain": {
