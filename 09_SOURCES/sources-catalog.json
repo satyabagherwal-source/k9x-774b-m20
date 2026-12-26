@@ -555,8 +555,8 @@
     "sourceUrl": "https://huggingface.co/orcarouter/OrcaSAQ-2-Cyber-27B-Uncensored-GGUF",
     "sourceVersion": "hf-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf",
     "license": "Open-Source",
-    "contentHash": "4017a51bfcc18e64dcbcefa4327a4701c2142b54e0a8d1c5c80c0edc80ae9f4a",
-    "lastHarvestedAt": "2026-12-24T01:10:53.556Z",
+    "contentHash": "9dfcb6806b0e82c532bc68e61817ed329d52b5d1c8ba9c585fca546fe753f85e",
+    "lastHarvestedAt": "2026-12-26T21:20:37.727Z",
     "learningId": "learn-huggingface-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf"
   },
   "hf-alissonerdx-bfs-best-face-swap": {
@@ -2973,10 +2973,10 @@
     "repository": "beclab/Olares",
     "platform": "github",
     "sourceUrl": "https://github.com/beclab/Olares",
-    "sourceVersion": "7762fae0",
+    "sourceVersion": "e33d3eec",
     "license": "AGPL-3.0",
-    "contentHash": "092bc9066020adbe7aad1bbb6f6d9bd4a9d21cdd9e8c792258f65fb734764b7b",
-    "lastHarvestedAt": "2026-12-25T06:37:45.137Z",
+    "contentHash": "99fdf6e4f2549ad0309079c4614cab1b7657f8281a6fec3921da465650161745",
+    "lastHarvestedAt": "2026-12-26T21:20:47.444Z",
     "learningId": "learn-github-beclab-olares"
   },
   "cryfs-cryfs": {

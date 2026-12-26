@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-26T21:02:39.095Z",
-  "total_cycles_completed": 20687,
-  "total_learnings_persisted": 20687,
-  "total_rules_promoted": 17396,
+  "last_updated": "2026-12-26T21:20:47.453Z",
+  "total_cycles_completed": 20689,
+  "total_learnings_persisted": 20689,
+  "total_rules_promoted": 17397,
   "history": [
-    {
-      "timestamp": "2026-12-25T13:51:38.666Z",
-      "repository": "xingkongliang/skills-manager",
-      "learningId": "learn-github-xingkongliang-skills-manager",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-25T13:51:43.047Z",
-      "repository": "nsh07/Tomato",
-      "learningId": "learn-github-nsh07-tomato",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-25T14:06:39.776Z",
       "repository": "rtk-ai/rtk",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-26T21:02:39.095Z",
       "repository": "1jehuang/jcode",
       "learningId": "learn-github-1jehuang-jcode",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-26T21:20:37.735Z",
+      "repository": "orcarouter/OrcaSAQ-2-Cyber-27B-Uncensored-GGUF",
+      "learningId": "learn-huggingface-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-26T21:20:47.453Z",
+      "repository": "beclab/Olares",
+      "learningId": "learn-github-beclab-olares",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

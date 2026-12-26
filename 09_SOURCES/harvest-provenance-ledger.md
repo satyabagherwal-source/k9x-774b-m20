@@ -22091,3 +22091,5 @@ Every entry in this ledger must capture:
 | `learn-github-ratatui-ratatui` | `https://github.com/ratatui/ratatui` | `6db589aa` | Multi-dimensional audit evidence | 2026-12-26T20:40:03.275Z |
 | `learn-huggingface-xiaomimimo-mimo-v2-6-pro-rl` | `https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-RL` | `hf-xiaomim` | Multi-dimensional audit evidence | 2026-12-26T21:02:35.203Z |
 | `learn-github-1jehuang-jcode` | `https://github.com/1jehuang/jcode` | `604d431a` | Multi-dimensional audit evidence | 2026-12-26T21:02:39.088Z |
+| `learn-huggingface-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf` | `https://huggingface.co/orcarouter/OrcaSAQ-2-Cyber-27B-Uncensored-GGUF` | `hf-orcarou` | Multi-dimensional audit evidence | 2026-12-26T21:20:37.727Z |
+| `learn-github-beclab-olares` | `https://github.com/beclab/Olares` | `e33d3eec` | Multi-dimensional audit evidence | 2026-12-26T21:20:47.444Z |

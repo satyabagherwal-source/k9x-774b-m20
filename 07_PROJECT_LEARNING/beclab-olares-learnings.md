@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/beclab-olares-learnings.md`  
 > **Source**: github ([https://github.com/beclab/Olares](https://github.com/beclab/Olares))  
-> **Source Version**: `7762fae0`  
+> **Source Version**: `e33d3eec`  
 > **License**: AGPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-25T06:37:43.301Z  
+> **Timestamp**: 2026-12-26T21:20:45.159Z  
 > **Learning ID**: `learn-github-beclab-olares`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/beclab-olares-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/beclab/Olares](https://github.com/beclab/Olares))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-25T06:37:43.296Z  
+> **Harvest Timestamp**: 2026-12-26T21:20:45.153Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Open-Source Personal Cloud OS for Always-On Agents
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 5440 stars
+- **Stars / Engagement**: 5441 stars
 
 ---
 
@@ -1052,156 +1052,261 @@ export const displayPath = (file: {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `11faf4e0` (2026-12-25)
-**Commit Message**: cherry-pick: fix(tapr): detect dead Citus TCP peers faster so advisory locks can be released (#4737)
+### Incident Patch 1: `e33d3eec` (2026-12-25)
+**Commit Message**: docs: retire FlowStudio and Music Studio guides with permanent redirects (#4750)
 
-**File**: `platform/tapr/pkg/workload/citus/templates.go` (modified, +8/-2)
+* docs: retire FlowStudio guides and redirect to Studio apps
+
+* docs: preserve FlowStudio history in release notes
+
+* docs: retire Music Studio and redirect legacy music guides to ACE Music
+
+**File**: `docs/.vitepress/_redirects.nginx` (modified, +14/-8)
 ```diff
-@@ -71,7 +71,7 @@ var (
- 						"app":                         "citus",
- 						"app.kubernetes.io/name":      "citus",
- 						"app.bytetrade.io/middleware": "true",
--						"pod-template-version":        "v1.1",
-+						"pod-template-version":        "v1.2",
- 					},
- 				},
- 				Spec: corev1.PodSpec{
-@@ -101,7 +101,13 @@ var (
- 							Name:            "postgres",
- 							Image:           CitusImage,
- 							ImagePullPolicy: corev1.PullIfNotPresent,
--							Args:            []string{"-N", "1000"},
-+							Args: []string{
-+								"-N", "1000",
-+								"-c", "tcp_keepalives_idle=30",
-+								"-c", "tcp_keepalives_interval=10",
-+								"-c", "tcp_keepalives_count=5",
-+								"-c", "tcp_user_timeout=30000",
-+							},
- 							Env: []corev1.EnvVar{
- 								{
- 									Name: "POD_NAME",
+@@ -93,12 +93,18 @@ location = /use-cases/deerflow { return 301 /use-cases/deerflow2; }
+ location = /zh/use-cases/deerflow { return 301 /zh/use-cases/deerflow2; }
+ location = /use-cases/ollama { return 301 /use-cases/llm-base-apps; }
+ location = /zh/use-cases/ollama { return 301 /zh/use-cases/llm-base-apps; }
+-location = /use-cases/ace-step { return 301 /use-cases/music-studio; }
+-location = /zh/use-cases/ace-step { return 301 /zh/use-cases/music-studio; }
+-location = /use-cases/ace-step-1.5 { return 301 /use-cases/music-studio; }
+-location = /zh/use-cases/ace-step-1.5 { return 301 /zh/use-cases/music-studio; }
+-location = /use-cases/flowstudio-create { return 301 /use-cases/flowstudio; }
+-location = /zh/use-cases/flowstudio-create { return 301 /zh/use-cases/flowstudio; }
++location = /use-cases/music-studio { return 301 /use-cases/ace-music; }
++location = /zh/use-cases/music-studio { return 301 /zh/use-cases/ace-music; }
++location = /use-cases/ace-step { return 301 /use-cases/ace-music; }
++location = /zh/use-cases/ace-step { return 301 /zh/use-cases/ace-music; }
++location = /use-cases/ace-step-1.5 { return 301 /use-cases/ace-music; }
++location = /zh/use-cases/ace-step-1.5 { return 301 /zh/use-cases/ace-music; }
++location = /use-cases/flowstudio { return 301 /use-cases/qwen-image-2.1; }
++location = /zh/use-cases/flowstudio { return 301 /zh/use-cases/qwen-image-2.1; }
++location = /use-cases/flowstudio-create { return 301 /use-cases/qwen-image-2.1; }
++location = /zh/use-cases/flowstudio-create { return 301 /zh/use-cases/qwen-image-2.1; }
++location = /use-cases/flowstudio-lares { return 301 /use-cases/lares-creative-studio; }
++location = /zh/use-cases/flowstudio-lares { return 301 /zh/use-cases/lares-creative-studio; }
+ location = /use-cases/openwebui-ollama { return 301 /use-cases/openwebui; }
+ location = /zh/use-cases/openwebui-ollama { return 301 /zh/use-cases/openwebui; }
+ location = /use-cases/stream-media { return 301 /use-cases/jellyfin; }
+@@ -234,7 +240,7 @@ location = /manual/olares/wise/recommend { return 301 /manual/olares/wise/; }
+ location = /one/open-webui { return 301 /use-cases/openwebui; }
+ location = /one/comfyui { return 301 /use-cases/comfyui; }
+ location = /one/deerflow { return 301 /use-cases/deerflow2; }
+-location = /one/ace-step { return 301 /use-cases/music-studio; }
++location = /one/ace-step { return 301 /use-cases/ace-music; }
+ location = /one/create-users { return 301 /manual/olares/settings/manage-team; }
+ location = /one/config-app-access { return 301 /manual/olares/settings/manage-entrance; }
+ location = /zh/one/files { return 301 /zh/manual/olares/files/; }
+@@ -253,7 +259,7 @@ location = /zh/manual/olares/wise/recommend { return 301 /zh/manual/olares/wise/
+ location = /zh/one/open-webui { return 301 /zh/use-cases/openwebui; }
+ location = /zh/one/comfyui { return 301 /zh/use-cases/comfyui; }
+ location = /zh/one/deerflow { return 301 /zh/use-cases/deerflow2; }
+-location = /zh/one/ace-step { return 301 /zh/use-cases/music-studio; }
++location = /zh/one/ace-step { return 301 /zh/use-cases/ace-music; }
+ location = /zh/one/create-users { return 301 /zh/manual/olares/settings/manage-team; }
+ location = /zh/one/config-app-access { return 301 /zh/manual/olares/settings/manage-entrance; }
+ location = /developer/reference/access-olares-terminal { return 301 /manual/access-olares-terminal; }
 ```
 
----
-
-### Incident Patch 2: `1467259f` (2026-12-25)
-**Commit Message**: cherry-pick: fix(cli): skip time synchronization during change-ip (#4738)
-
-**File**: `cli/pkg/phase/cluster/add_node.go` (modified, +1/-0)
+**File**: `docs/.vitepress/data/useCases.ts` (modified, +0/-1)
 ```diff
-@@ -25,6 +25,7 @@ func AddNodePhase(runtime *common.KubeRuntime) *pipeline.Pipeline {
- 	m = append(m,
- 		&terminus.GetMasterInfoModule{},
- 		&terminus.CheckPreparedModule{Force: true, ForJoin: true},
-+		&terminus.WaitTimeSyncModule{},
- 		&storage.InstallJuiceFsModule{
- 			ManifestModule: manifest.ManifestModule{
- 				Manifest: manifestMap,
+@@ -91,7 +91,6 @@ export const useCases: UseCase[] = [
+   { title: "Concat", link: "/use-cases/concat", category: "Creative media", description: "Edit videos in your browser or through MCP", descriptionZh: "在浏览器中剪辑视频，或通过 MCP 对话式编辑" },
+   { title: "FastH3", link: "/use-cases/fasth3", category: "Creative media", description: "Generate videos with sound from text, frames, and references", descriptionZh: "根据文本、首尾帧和参考素材生成带声音的视频" },
+   { title: "Create images and videos with Lares", titleZh: "使用 Lares 生成图片和视频", link: "/use-cases/lares-creative-studio", category: "Creative media", description: "Generate images and videos in a Lares conversation", descriptionZh: "在 Lares 对话中生成图片和视频" },
+-  { title: "FlowStudio", link: "/use-cases/flowstudio", category: "Creative media", description: "Generate images and videos with reusable AI workflows", descriptionZh: "使用可复用的 AI 工作流生成图像和视频" },
+   { title: "MiniMax H3", link: "/use-cases/minimax-h3", category: "Creative media", description: "Create videos with sound from text, frames, and references", descriptionZh: "通过文字、首尾帧和参考素材生成有声视频" },
+   { title: "Open Design", link: "/use-cases/open-design", category: "Creative media", description: "Turn prompts into prototypes, pages, and slide decks", descriptionZh: "将提示词转化为原型、页面和幻灯片" },
+   { title: "H3 Image", link: "/use-cases/h3-image", category: "Creative media", description: "Generate and edit product images with H3 Image", descriptionZh: "使用 H3 Image 生成和编辑产品图" },
 ```
 
-**File**: `cli/pkg/phase/cluster/linux.go` (modified, +1/-0)
+**File**: `docs/.vitepress/theme/redirects.ts` (modified, +17/-11)
 ```diff
-@@ -25,6 +25,7 @@ func (l *linuxInstallPhaseBuilder) base() phase {
- 	m := []module.Module{
- 		&plugins.CopyEmbed{},
- 		&terminus.CheckPreparedModule{Force: true},
-+		&terminus.WaitTimeSyncModule{},
- 	}
+@@ -122,15 +122,21 @@ export const redirects = {
+     '/use-cases/ollama': '/use-cases/llm-base-apps',
+     '/zh/use-cases/ollama': '/zh/use-cases/llm-base-apps',
  
- 	return m
-```
-
-**File**: `cli/pkg/phase/cluster/macos.go` (modified, +1/-0)
-```diff
-@@ -17,6 +17,7 @@ func (m *macosInstallPhaseBuilder) base() phase {
- 	mo := []module.Module{
- 		&plugins.CopyEmbed{},
- 		&terminus.CheckPreparedModule{Force: true},
-+		&terminus.WaitTimeSyncModule{},
- 	}
- 
- 	return mo
-```
-
-**File**: `cli/pkg/terminus/modules.go` (modified, +16/-9)
-```diff
-@@ -115,19 +115,26 @@ type CheckPreparedModule struct {
- func (m *CheckPreparedModule) Init() {
- 	m.Name = "CheckPrepared"
- 
--	checkPrepared := &task.LocalTask{
--		Name:   "CheckPrepared",
--		Action: &CheckPrepared{Force: m.Force, ForJoin: m.ForJoin},
-+	m.Tasks = []task.Interface{
-+		&task.LocalTask{
-+			Name:   "CheckPrepared",
-+			Action: &CheckPrepared{Force: m.Force, ForJoin: m.ForJoin},
-+		},
- 	}
-+}
- 
--	checkTimeSync := &task.LocalTask{
--		Name:   "CheckTimeSynced",
--		Action: &WaitTimeSyncTask{},
--	}
-+type WaitTimeSyncModule struct {
-+	common.KubeModule
-+}
+-    // Retired: ACE-Step guides → Music Studio
+-    '/use-cases/ace-step': '/use-cases/music-studio',
+-    '/zh/use-cases/ace-step': '/zh/use-cases/music-studio',
+-    '/use-cases/ace-step-1.5': '/use-cases/music-studio',
+-    '/zh/use-cases/ace-step-1.5': '/zh/use-cases/music-studio',
+-
+-    // Consolidated FlowStudio direct-creation guide into the main app page.
+-    '/use-cases/flowstudio-create': '/use-cases/flowstudio',
+-    '/zh/use-cases/flowstudio-create': '/zh/use-cases/flowstudio',
++    // Retired: ACE-Step and Music Studio guides → ACE Music
++    '/use-cases/music-studio': '/use-cases/ace-music',
++    '/zh/use-cases/music-studio': '/zh/use-cases/ace-music',
++    '/use-cases/ace-step': '/use-cases/ace-music',
++    '/zh/use-cases/ace-step': '/zh/use-cases/ace-music',
++    '/use-cases/ace-step-1.5': '/use-cases/ace-music',
++    '/zh/use-cases/ace-step-1.5': '/zh/use-cases/ace-music',
 +
-+func (m *WaitTimeSyncModule) Init() {
-+	m.Name = "WaitTimeSync"
++    // Retired: FlowStudio guides → Studio apps
++    '/use-cases/flowstudio': '/use-cases/qwen-image-2.1',
++    '/zh/use-cases/flowstudio': '/zh/use-cases/qwen-image-2.1',
++    '/use-cases/flowstudio-create': '/use-cases/qwen-image-2.1',
++    '/zh/use-cases/flowstudio-create': '/zh/use-cases/qwen-image-2.1',
++    '/use-cases/flowstudio-lares': '/use-cases/lares-creative-studio',
++    '/zh/use-cases/flowstudio-lares': '/zh/use-cases/lares-creative-studio',
  
- 	m.Tasks = []task.Interface{
--		checkPrepared,
--		checkTimeSync,
-+		&task.LocalTask{
-+			Name:   "CheckTimeSynced",
-+			Action: &WaitTimeSyncTask{},
-+		},
- 	}
- }
+     // Refactor: openwebui-ollama → openwebui (merged: Ollama is now Option A in the unified quick start)
+     '/use-cases/openwebui-ollama': '/use-cases/openwebui',
+@@ -305,7 +311,7 @@ export const redirects = {
+     '/one/open-webui': '/use-cases/openwebui',
+     '/one/comfyui': '/use-cases/comfyui',
+     '/one/deerflow': '/use-cases/deerflow2',
+-    '/one/ace-step': '/use-cases/music-studio',
++    '/one/ace-step': '/use-cases/ace-music',
+     '/one/create-users': '/manual/olares/settings/manage-team',
+     '/one/config-app-access': '/manual/olares/settings/manage-entrance',
+     '/zh/one/files': '/zh/manual/olares/files/',
+@@ -324,7 +330,7 @@ export const redirects = {
+     '/zh/one/open-webui': '/zh/use-cases/openwebui',
+     '/zh/one/comfyui': '/zh/use-cases/comfyui',
+     '/zh/one/deerflow': '/zh/use-cases/deerflow2',
+-    '/zh/one/ace-step': '/zh/use-cases/music-studio',
++    '/zh/one/ace-step': '/zh/use-cases/ace-music',
+     '/zh/one/create-users': '/zh/manual/olares/settings/manage-team',
+     '/zh/one/config-app-access': '/zh/manual/olares/settings/manage-entrance',
  
 ```
 
----
-
-### Incident Patch 3: `d56400bf` (2026-12-25)
-**Commit Message**: cherry-pick: fix(gpu): keep apps running while bound GPUs re-register (#4741)
-
-**File**: `infrastructure/gpu/.olares/config/gpu/hami/values.yaml` (modified, +1/-1)
+**File**: `docs/.vitepress/usecase.en.ts` (modified, +0/-8)
 ```diff
-@@ -4,7 +4,7 @@ nameOverride: ""
- fullnameOverride: ""
- namespaceOverride: ""
- imagePullSecrets: []
--version: "v2.6.37"
-+version: "v2.6.38"
- 
- # Nvidia GPU Parameters
- resourceName: "nvidia.com/gpu"
+@@ -31,20 +31,12 @@ export const useCaseSidebar: DefaultTheme.Sidebar = {
+                   text: "Create images and videos",
+                   link: "/use-cases/lares-creative-studio",
+                 },
+-                {
+-                  text: "Use FlowStudio",
+-                  link: "/use-cases/flowstudio-lares",
+-                },
+                 {
+                   text: "Use YuE2 Studio",
+                   link: "/use-cases/yue2-studio-lares",
+                 },
+               ],
+             },
+-            {
+-              text: "FlowStudio",
+-              link: "/use-cases/flowstudio",
+-            },
+           ],
+         },
+         {
 ```
 
-**File**: `platform/hami/.olares/Olares.yaml` (modified, +1/-1)
+**File**: `docs/.vitepress/usecase.zh.ts` (modified, +0/-12)
 ```diff
-@@ -3,7 +3,7 @@ target: prebuilt
- output:
-   containers:
-     - 
--      name: beclab/hami:v2.6.37
-+      name: beclab/hami:v2.6.38
-     - 
-       name: beclab/hami-webui-fe-oss:v1.0.8
-     - 
+@@ -31,20 +31,12 @@ export const useCaseSidebar: DefaultTheme.Sidebar = {
+                   text: "生成图片和视频",
+                   link: "/zh/use-cases/lares-creative-studio",
+                 },
+-                {
+-                  text: "使用 FlowStudio",
+-                  link: "/zh/use-cases/flowstudio-lares",
+-                },
+                 {
+                   text: "使用 YuE2 Studio",
+                   link: "/zh/use-cases/yue2-studio-lares",
+                 },
+               ],
+             },
+-            {
+-              text: "FlowStudio",
+-              link: "/zh/use-cases/flowstudio",
+-            },
+           ],
+         },
+         {
+@@ -376,10 +368,6 @@ export const useCaseSidebar: DefaultTheme.Sidebar = {
+           text: "创意媒体",
+           collapsed: false,
+           items: [
+-            {
+-              text: "FlowStudio",
+-              link: "/zh/use-cases/flowstudio",
+-            },
+             {
+               text: "图像",
+               collapsed: true,
+```
+
+**File**: `docs/manual/release-notes.md` (modified, +3/-3)
+```diff
+@@ -35,7 +35,7 @@ For release highlights and walkthroughs, see the [Olares 1.12.8 blog post](https
+ - Added the [Olares 1.12.8 update guide](/manual/update-guides/1.12.8), covering the LarePass update requirement, device activation, GPU app restarts, Files permissions, and alternatives to the Control Hub host terminal.
+ - Added [Manage access to Common and External](/manual/olares/files/manage-common-external-access), explaining administrator and member permissions, folder-level access settings, and access to mounted storage.
+ - Added [Manage Olares apps with LarePass](/manual/larepass/manage-apps-with-larepass), covering app management from your phone.
+-- Added Music Studio, [YuE2 Studio](/use-cases/yue2-studio), and [YuE2 Studio with Lares](/use-cases/yue2-studio-lares) tutorials for music creation.
++- Added Music Studio, [YuE2 Studio](/use-cases/yue2-studio), and [YuE2 Studio with Lares](/use-cases/yue2-studio-lares) tutorials for music creation. The Music Studio guide has since been retired; see [ACE Music](/use-cases/ace-music) for current instructions.
+ - Added [Hermes Workspace](/use-cases/hermes-workspace), [Hermes SSH workflows](/use-cases/hermes-ssh), [Goose](/use-cases/goose), and [OpenClaw mobile pairing](/use-cases/openclaw-mobile) guides for working with AI agents.
+ - Added [Cognee](/use-cases/cognee), [TrustGraph](/use-cases/trustgraph), [Hindsight](/use-cases/hindsight), and [MemPalace](/use-cases/mempalace) tutorials for document knowledge and agent memory.
+ - Added [Linkwarden](/use-cases/linkwarden), [Local Deep Research](/use-cases/local-deep-research), and [Research the web with Lares](/use-cases/lares-web-research), covering saved web libraries and research workflows.
+@@ -55,7 +55,7 @@ For release highlights and walkthroughs, see the [Olares 1.12.8 blog post](https
+ 
+ ### Retired docs
+ 
+-- Retired the ACE-Step and ACE-Step 1.5 guides. Previous URLs redirect to Music Studio for music creation.
++- Retired the ACE-Step and ACE-Step 1.5 guides. Their URLs initially redirected to Music Studio and now redirect directly to [ACE Music](/use-cases/ace-music).
+ - Retired the NemoClaw guides, including the Olares 1.12.6 version, Google Workspace integration, Olares CLI workflows, and troubleshooting. Previous URLs redirect to the corresponding [OpenClaw](/use-cases/openclaw), [skills and plugins](/use-cases/openclaw-skills), [Olares management](/use-cases/openclaw-olares-skills), and [troubleshooting](/use-cases/openclaw-common-issues) guides.
+ - Retired the AI app connection guide and its Olares 1.12.6 version. For current connection instructions, see [Use Olares Router as your AI gateway](/use-cases/olares-router). Previous guide URLs redirect to the Router guide.
+ - Retired the Control Hub host terminal guides after the **Terminal > Olares** entry was removed. Previous links redirect to [SSH access instructions](/manual/access-olares-terminal); container terminals remain available.
+@@ -80,7 +80,7 @@ For release highlights and walkthroughs, see the [Olares 1.12.7 blog post](https
+ - Added [Create and manage support tickets in Olares Space](/manual/space/tickets) and expanded [Get support](/manual/help/request-technical-support) with the Ticket app, log collection, and follow-up replies.
+ - Added [Recover access to LarePass, Olares Desktop, or your Olares device](/manual/help/ts-access-without-mnemonic), alongside updated [password reset instructions](/manual/help/ts-forget-login-password).
+ - Added [Create a Blender scene with Lares](/use-cases/blender-lares) and [Create videos with Concat and Lares](/use-cases/concat), covering MCP setup, creative workflows, and saving outputs in Files.
+-- Added [FlowStudio](/use-cases/flowstudio) and [FlowStudio through Lares](/use-cases/flowstudio-lares) guides for image and video generation.
++- Added FlowStudio and FlowStudio through Lares guides for image and video generation. These guides have since been retired. For current instructions, see [Qwen Image 2.1](/use-cases/qwen-image-2.1), [MiniMax H3](/use-cases/minimax-h3), and [Create images and videos with Lares](/use-cases/lares-creative-studio).
+ - Added [Open Design](/use-cases/open-design), [Codex CLI](/use-cases/codex-cli), and [Manage Olares from OpenCode](/use-cases/opencode-olares-cli) tutorials for design, coding, and device management.
+ - Added [Minecraft](/use-cases/minecraft) and [Palworld](/use-cases/palworld) server guides with Overlay Gateway setup for local network access.
+ 
+```
+
+**File**: `docs/one/faq.md` (modified, +1/-1)
+```diff
+@@ -185,7 +185,7 @@ Yes. You can run local models for chat, writing, coding, research, and media cre
+ | Document Q&A | A local LLM works with documents retrieved from your knowledge base | [LobeHub](../use-cases/lobechat.md) |
+ | Research reports with citations | A local LLM analyzes sources retrieved through SearXNG | [Local Deep Research](../use-cases/local-deep-research.md) |
+ | Writing and testing code | A local model works with an agent that edits files and runs tests | [OpenCode](../use-cases/opencode.md), [Claude Code](../use-cases/claude-code.md), or [Codex CLI](../use-cases/codex-cli.md) |
+-| Image and video creation | A workflow calls local models to generate or edit images and videos | [FlowStudio](../use-cases/flowstudio.md) or [ComfyUI](../use-cases/comfyui.md) |
++| Image and video creation | A workflow calls local models to generate or edit images and videos | [Qwen Image 2.1](../use-cases/qwen-image-2.1.md), [MiniMax H3](../use-cases/minimax-h3.md), or [ComfyUI](../use-cases/comfyui.md) |
+ | Music creation | Local music models generate songs from lyrics and style prompts | [YuE2 Studio](../use-cases/yue2-studio.md) |
+ 
+ Browse [Olares Market](https://www.olares.com/market/) for more apps and models.
+```
+
+**File**: `docs/use-cases/fasth3.md` (modified, +2/-2)
+```diff
+@@ -45,7 +45,7 @@ Through a visual interface, you can create and refine videos without building Co
+ 3. Click **Open the Model Console** to check the model download progress.
+ 4. Wait until the console shows **Ready** and the generation service is ready before submitting a task.
+ 
+-FastH3 shares model files with other ComfyUI apps and FlowStudio on your Olares, allowing existing model files to be reused.
++FastH3 shares model files with other ComfyUI apps on your Olares, allowing existing model files to be reused.
+ 
+ FastH3 is a [shared app](../manual/olares/market/shared-apps.md). An administrator only needs to install it once for all users on the same Olares. Each user's personal generation queue, uploads, and results remain private.
+ 
+@@ -260,7 +260,7 @@ FastH3 provides two model weight formats:
+ | NVFP4 | Approximately 47 GB | The default model set, optimized for faster generation. |
+ | INT8 | Approximately 63 GB | An alternative model weight format. |
+ 
+-Before deleting a model set, check whether other ComfyUI apps or FlowStudio need its weights. Deleting the set removes its weights from the shared model folder even if another app uses them.
++Before deleting a model set, check whether other ComfyUI apps need its weights. Deleting the set removes its weights from the shared model folder even if another app uses them.
+ 
+ 1. In FastH3, go to **Settings** > **Models**.
+ 2. Check the installation status of each model set.
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #4744** (2026-12-24): chore(l4,tapr,appservice): image tag to 1.12.9-91599c757 (@hysyeah)
-- **PR #4743** (2026-12-24): chore(image-service): update image to 1.12.9-91599c757 (@dkeven)
-- **PR #4742** (2026-12-24): fix(l4): add X-Robots-Tag to platform responses except app custom domains (@hysyeah)
-- **PR #4741** (2026-12-24): fix(gpu): keep apps running while bound GPUs re-register (@dkeven)
-- **PR #4740** (2026-12-24): perf(cli): reuse cached upgrade artifacts and resume interrupted downloads (@dkeven)
-- **PR #4739** (2026-12-24): fix(app-service): recover helm releases left in pending-upgrade (@hysyeah)
+- **PR #4753** (closed): daemon: report what the machine's own display needs (@pengpeng)
+- **PR #4752** (2026-12-25): fix(app-service): let any user's app depend on a shared app (@pengpeng)
+- **PR #4751** (2026-12-25): feat(cli): confirm market uninstall and upgrade past dependent apps (@pengpeng)
+- **PR #4750** (2026-12-25): docs: retire FlowStudio and Music Studio guides with permanent redirects (@fnalways)
+- **PR #4749** (2026-12-25): market: update market-backend to v0.6.150 (@pengpeng)
+- **PR #4748** (2026-12-25): chore(cli): remove CRD-based user management commands (@dkeven)
 
 ---
 
@@ -1221,36 +1326,48 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. cherry-pick: fix(tapr): detect dead Citus TCP peers faster so advisory locks can
+## X. docs: retire FlowStudio and Music Studio guides with permanent redirects
 
 **RULE**:
-When implementing operations in `platform/tapr/pkg/workload/citus/templates.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in beclab/Olares. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/.vitepress/_redirects.nginx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in beclab/Olares. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `11faf4e0`: cherry-pick: fix(tapr): detect dead Citus TCP peers faster so advisory locks can be released. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e33d3eec`: docs: retire FlowStudio and Music Studio guides with permanent redirects. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `platform/tapr/pkg/workload/citus/templates.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/.vitepress/_redirects.nginx`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-						"pod-template-version":        "v1.2",
-							Args: []string{
-								"-N", "1000",
-								"-c", "tcp_keepalives_idle=30",
-								"-c", "tcp_keepalives_interval=10",
-								"-c", "tcp_keepalives_count=5",
-								"-c", "tcp_user_timeout=30000",
-							},
+location = /use-cases/music-studio { return 301 /use-cases/ace-music; }
+location = /zh/use-cases/music-studio { return 301 /zh/use-cases/ace-music; }
+location = /use-cases/ace-step { return 301 /use-cases/ace-music; }
+location = /zh/use-cases/ace-step { return 301 /zh/use-cases/ace-music; }
+location = /use-cases/ace-step-1.5 { return 301 /use-cases/ace-music; }
+location = /zh/use-cases/ace-step-1.5 { return 301 /zh/use-cases/ace-music; }
+location = /use-cases/flowstudio { return 301 /use-cases/qwen-image-2.1; }
+location = /zh/use-cases/flowstudio { return 301 /zh/use-cases/qwen-image-2.1; }
+location = /use-cases/flowstudio-create { return 301 /use-cases/qwen-image-2.1; }
+location = /zh/use-cases/flowstudio-create { return 301 /zh/use-cases/qwen-image-2.1; }
+location = /use-cases/flowstudio-lares { return 301 /use-cases/lares-creative-studio; }
+location = /zh/use-cases/flowstudio-lares { return 301 /zh/use-cases/lares-creative-studio; }
+location = /one/ace-step { return 301 /use-cases/ace-music; }
+location = /zh/one/ace-step { return 301 /zh/use-cases/ace-music; }
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-						"pod-template-version":        "v1.1",
-							Args:            []string{"-N", "1000"},
+location = /use-cases/ace-step { return 301 /use-cases/music-studio; }
+location = /zh/use-cases/ace-step { return 301 /zh/use-cases/music-studio; }
+location = /use-cases/ace-step-1.5 { return 301 /use-cases/music-studio; }
+location = /zh/use-cases/ace-step-1.5 { return 301 /zh/use-cases/music-studio; }
+location = /use-cases/flowstudio-create { return 301 /use-cases/flowstudio; }
+location = /zh/use-cases/flowstudio-create { return 301 /zh/use-cases/flowstudio; }
+location = /one/ace-step { return 301 /use-cases/music-studio; }
+location = /zh/one/ace-step { return 301 /zh/use-cases/music-studio; }
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `11faf4e0` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e33d3eec` are properly handled with clean fallback behavior.

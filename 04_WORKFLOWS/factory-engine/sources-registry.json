@@ -57,17 +57,17 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-26T20:08:55.380Z",
+    "lastChecked": "2026-12-26T21:20:49.130Z",
     "revisionIdentifier": "a397b067",
-    "lastVerified": "2026-12-26T20:08:55.380Z"
+    "lastVerified": "2026-12-26T21:20:49.130Z"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-26T21:02:46.166Z",
-    "lastVerified": "2026-12-26T21:02:46.166Z",
+    "lastChecked": "2026-12-26T21:20:51.925Z",
+    "lastVerified": "2026-12-26T21:20:51.925Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -539,9 +539,9 @@
   "defguard-defguard": {
     "name": "defguard",
     "officialUrl": "https://github.com/DefGuard/defguard",
-    "lastChecked": "2026-12-26T10:16:02.261Z",
+    "lastChecked": "2026-12-26T21:20:43.905Z",
     "revisionIdentifier": "c95311cb",
-    "lastVerified": "2026-12-26T10:16:02.261Z"
+    "lastVerified": "2026-12-26T21:20:43.905Z"
   },
   "topoteretes-cognee": {
     "name": "cognee",
@@ -2366,5 +2366,60 @@
     "lastChecked": "2026-12-26T21:02:44.088Z",
     "revisionIdentifier": "bea6675e",
     "lastVerified": "2026-12-26T21:02:44.088Z"
+  },
+  "rigellute-spotify-tui": {
+    "name": "spotify-tui",
+    "officialUrl": "https://github.com/Rigellute/spotify-tui",
+    "lastChecked": "2026-12-26T21:20:33.878Z",
+    "revisionIdentifier": "c4dcf6b9",
+    "lastVerified": "2026-12-26T21:20:33.878Z"
+  },
+  "hf-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf": {
+    "name": "orcarouter/OrcaSAQ-2-Cyber-27B-Uncensored-GGUF",
+    "officialUrl": "https://huggingface.co/orcarouter/OrcaSAQ-2-Cyber-27B-Uncensored-GGUF",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-26T21:20:36.455Z",
+    "lastVerified": "2026-12-26T21:20:36.455Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf",
+    "contentHash": "9dfcb6806b0e82c532bc68e61817ed329d52b5d1c8ba9c585fca546fe753f85e",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "akveo-react-native-ui-kitten": {
+    "name": "react-native-ui-kitten",
+    "officialUrl": "https://github.com/akveo/react-native-ui-kitten",
+    "lastChecked": "2026-12-26T21:20:39.365Z",
+    "revisionIdentifier": "e73dce62",
+    "lastVerified": "2026-12-26T21:20:39.365Z"
+  },
+  "beclab-olares": {
+    "name": "beclab/Olares",
+    "officialUrl": "https://github.com/beclab/Olares",
+    "sourceType": "github",
+    "technology": "Go",
+    "lastChecked": "2026-12-26T21:20:45.153Z",
+    "lastVerified": "2026-12-26T21:20:45.153Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-beclab-olares",
+    "contentHash": "99fdf6e4f2549ad0309079c4614cab1b7657f8281a6fec3921da465650161745",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 1,
+    "closedIssuesCount": 1,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "liyupi-yu-ai-agent": {
+    "name": "yu-ai-agent",
+    "officialUrl": "https://github.com/liyupi/yu-ai-agent",
+    "lastChecked": "2026-12-26T21:20:46.364Z",
+    "revisionIdentifier": "8b08b4bd",
+    "lastVerified": "2026-12-26T21:20:46.364Z"
   }
 }
