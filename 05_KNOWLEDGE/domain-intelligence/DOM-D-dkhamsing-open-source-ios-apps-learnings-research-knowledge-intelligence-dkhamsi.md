@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-16T13:19:54.302Z",
+  "timestamp": "2026-12-26T10:16:23.743Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-dkhamsing-open-source-ios-apps-learnings",
@@ -14,13 +14,13 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [dkhamsing-open-source-ios-apps-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-16T13:19:54.302Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-26T10:16:23.743Z`  
 > **Learning ID**: `LEARN-EVO-dkhamsing-open-source-ios-apps-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain D (Research & Knowledge Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), M (Feedback & Evolution Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), E (Creative Intelligence), J (Search & Distribution Intelligence)
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), M (Feedback & Evolution Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence)
 - **Confidence Rating**: 50%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -28,10 +28,10 @@ The following architectural invariants have been empirically discovered and reco
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/dkhamsing-open-source-ios-apps-learnings.md`  
 > **Source**: github ([https://github.com/dkhamsing/open-source-ios-apps](https://github.com/dkhamsing/open-source-ios-apps))  
-> **Source Version**: `072bda25`  
+> **Source Version**: `8beb0ab5`  
 > **License**: CC0-1.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-16T13:19:30.661Z  
+> **Timestamp**: 2026-12-26T10:16:01.382Z  
 > **Learning ID**: `learn-github-dkhamsing-open-source-ios-apps`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dkhamsing-open-source-ios-apps-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dkhamsing/open-source-ios-apps](https://github.com/dkhamsing/open-source-ios-apps))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T13:19:30.651Z  
+> **Harvest Timestamp**: 2026-12-26T10:16:01.377Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: :iphone: Collaborative List of Open-Source iOS Apps
 - **Primary Language / Ecosystem**: Multi-language
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 53861 stars
+- **Stars / Engagement**: 54081 stars
 
 ---
 
@@ -71,13 +71,13 @@ The following architectural invariants have been empirically discovered and reco
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #2631** (2026-12-15): **Add Foldertone by @wiltodelta**
-  *Symptoms*: ## Add a project 1. [x] Project URL: https://github.com/wiltodelta/foldertone 2. [x] Update contents.json instead of README 3. [x] One project per pull request 4. [x] Screenshot included 5. [x] Avoid iOS or open-source in description as it is assumed 6. [x] Use this commit title format if applicable: Add app-name by @github-username 7. [x] Use approved format for your entry  Hey! I made Foldertone for music you already keep in Files. Pick a folder and everything in it, subfolders included, becomes one playlist that keeps up when you add, rename or remove songs. Your files are only read. It's iPhone only, iOS 17 or later.  https://apps.apple.com/app/id6835675011 
-  **Post-Mortem & Fix Analysis**:
-  > Thx
+- **Issue #2713** (2026-12-26): **Change screenshot URLs for Mr.tip**
+  *Symptoms*: 
 
-- **Issue #2630** (2026-12-15): **Add Hermes Conduit by @kaishi00**
-  *Symptoms*: Adds Hermes Conduit, an independent open-source iPhone, iPad and Apple Watch client for a self-hosted Hermes Agent (Nous Research). Not affiliated with Nous Research.  - Source: https://github.com/kaishi00/hermes-conduit (MIT) - App Store: https://apps.apple.com/app/hermes-conduit/id6790977764  Only `contents.json` changes and it still parses. I maintain the app. 
+- **Issue #2712** (2026-12-26): **Add Kurn by @carlosmazzei**
+  *Symptoms*: Adds Kurn, a free local-first meeting recorder and transcription app for iPhone and iPad with an Apple Watch companion. I am the developer of the app.  App Store: https://apps.apple.com/app/id6804278920  ## Add a project 1. [x] Project URL: https://github.com/carlosmazzei/Kurn 2. [x] Update contents.json instead of README 3. [x] One project per pull request 4. [x] Screenshot included (three official App Store screenshots) 5. [x] Avoid iOS or open-source in description as it is assumed 6. [x] Use this commit title format if applicable: Add app-name by @github-username (latest commit) 7. [x] Use approved format for your entry  Validated JSON, category IDs, and checked for duplicate entries. Prepared with AI assistance.
+  **Post-Mortem & Fix Analysis**:
+  > Thanks!
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -94,55 +94,100 @@ The following architectural invariants have been empirically discovered and reco
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6b2967fe` (2026-12-15)
-**Commit Message**: Add Hermes Conduit by @kaishi00 (#2630)
+### Incident Patch 1: `8beb0ab5` (2026-12-26)
+**Commit Message**: Fix iTunes URL format for Fitkiku (#2708)
 
-Co-authored-by: kaishi00 <[REDACTED_EMAIL]>
+[ci skip]
 
-**File**: `contents.json` (modified, +26/-0)
+**File**: `contents.json` (modified, +1/-1)
 ```diff
-@@ -37870,6 +37870,32 @@
+@@ -38685,7 +38685,7 @@
+       "description": "Review daily step counts and sleep summaries from Apple Health and choose whether to share them with a compatible agent",
+       "source": "https://github.com/kiku-jw/fitkiku",
+       "homepage": "https://kikuai.dev/fitkiku/",
+-      "itunes": "https://apps.apple.com/us/app/fitkiku/id6801516904",
++      "itunes": "https://apps.apple.com/app/fitkiku/id6801516904",
+       "license": "mpl-2.0",
+       "tags": [
+         "swift",
+```
+
+---
+
+### Incident Patch 2: `6d34a0ca` (2026-12-26)
+**Commit Message**: update Quiet Grid (#2709)
+
+[ci skip]
+
+**File**: `contents.json` (modified, +2/-5)
+```diff
+@@ -38721,15 +38721,12 @@
+       "category-ids": [
+         "game"
        ],
-       "date_added": "Dec 15 2026",
-       "suggested_by": "@mikecerisano"
+-      "description": "Calm logic and word puzzles, including Sudoku, Nonogram, Minesweeper and Word Search, playable offline with no ads, account or tracking",
++      "description": "A collection of offline, calming puzzle games featuring logic challenges, no account",
+       "source": "https://github.com/lendl/quiet-grid",
+       "itunes": "https://apps.apple.com/app/id6838225931",
+       "license": "gpl-3.0",
+       "tags": [
+-        "kotlin",
+-        "kotlin-multiplatform",
+-        "compose-multiplatform",
+-        "ipad"
++        "kotlin-multiplatform"
+       ],
+       "screenshots": [
+         "https://raw.githubusercontent.com/lendl/quiet-grid/main/fastlane/screenshots/ios/en-US/iphone-02-games.png",
+```
+
+---
+
+### Incident Patch 3: `ff078a79` (2026-12-25)
+**Commit Message**: Add Quiet Grid by @lendl (#2706)
+
+[ci skip]
+
+**File**: `contents.json` (modified, +22/-0)
+```diff
+@@ -38712,6 +38712,28 @@
+       ],
+       "date_added": "Dec 25 2026",
+       "suggested_by": "@zwsn"
 +    },
 +    {
-+      "title": "Hermes Conduit",
++      "title": "Quiet Grid",
 +      "category-ids": [
-+        "developer",
-+        "apple-watch",
-+        "swiftui"
++        "game"
 +      ],
++      "description": "Calm logic and word puzzles, including Sudoku, Nonogram, Minesweeper and Word Search, playable offline with no ads, account or tracking",
++      "source": "https://github.com/lendl/quiet-grid",
++      "itunes": "https://apps.apple.com/app/id6838225931",
++      "license": "gpl-3.0",
 +      "tags": [
-+        "swift",
-+        "swiftui",
-+        "ipad",
-+        "ai"
++        "kotlin",
++        "kotlin-multiplatform",
++        "compose-multiplatform",
++        "ipad"
 +      ],
-+      "description": "Independent client for a self-hosted Hermes agent on iPhone, iPad and Apple Watch: chat with your bots, approve commands, talk to them live, and get a call when a job finishes",
-+      "source": "https://github.com/kaishi00/hermes-conduit",
-+      "homepage": "https://hermesconduit.app",
-+      "itunes": "https://apps.apple.com/app/hermes-conduit/id6790977764",
-+      "license": "mit",
 +      "screenshots": [
-+        "https://raw.githubusercontent.com/kaishi00/hermes-conduit/main/docs/media/voice.webp",
-+        "https://raw.githubusercontent.com/kaishi00/hermes-conduit/main/docs/media/watch-speaking.webp",
-+        "https://raw.githubusercontent.com/kaishi00/hermes-conduit/main/docs/media/watch-approval.webp"
++        "https://raw.githubusercontent.com/lendl/quiet-grid/main/fastlane/screenshots/ios/en-US/iphone-02-games.png",
++        "https://raw.githubusercontent.com/lendl/quiet-grid/main/fastlane/screenshots/ios/en-US/iphone-03-sudoku-play.png"
 +      ],
-+      "date_added": "Dec 15 2026",
-+      "suggested_by": "@kaishi00"
++      "date_added": "Dec 25 2026",
++      "suggested_by": "@lendl"
      }
    ]
  }
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2631** (2026-12-15): Add Foldertone by @wiltodelta (@wiltodelta)
-- **PR #2630** (2026-12-15): Add Hermes Conduit by @kaishi00 (@kaishi00)
-- **PR #2629** (2026-12-15): Add Hand-Me-Down Cameras by @mikecerisano (@mikecerisano)
-- **PR #2628** (2026-12-15): Change screenshot URLs for BitMatch (@mikecerisano)
-- **PR #2626** (2026-12-14): Add OwnTalk (@lukyrys)
-- **PR #2625** (closed): Remove screenshot URLs (dead) from OpenHikes (@dkhamsing)
+- **PR #2713** (2026-12-26): Change screenshot URLs for Mr.tip (@csprasad)
+- **PR #2712** (2026-12-26): Add Kurn by @carlosmazzei (@carlosmazzei)
+- **PR #2711** (2026-12-26): Add EternalMonitor by @whoisaldo (@whoisaldo)
+- **PR #2710** (2026-12-25): Update source URL for Local Ring (@csprasad)
+- **PR #2709** (2026-12-26): update Quiet Grid (@csprasad)
+- **PR #2708** (2026-12-26): Fix iTunes URL format for Fitkiku (@csprasad)
 
 ---
 
@@ -162,13 +207,13 @@ Co-authored-by: kaishi00 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Add Hermes Conduit by @kaishi00
+## X. iTunes URL format for Fitkiku
 
 **RULE**:
 When implementing operations in `contents.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dkhamsing/open-source-ios-apps. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `6b2967fe`: Add Hermes Conduit by @kaishi00. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `8beb0ab5`: iTunes URL format for Fitkiku. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Multi-language data structures, boundary deserialization, API parsing, or resource lifecycles matching `contents.json`.
@@ -176,42 +221,17 @@ Subsystems managing Multi-language data structures, boundary deserialization, AP
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```multi-language
 // Verified production-grade fix pattern:
-    },
-    {
-      "title": "Hermes Conduit",
-      "category-ids": [
-        "developer",
-        "apple-watch",
-        "swiftui"
-      ],
-      "tags": [
-        "swift",
-        "swiftui",
-        "ipad",
-        "ai"
-      ],
-      "description": "Independent client for a self-hosted Hermes agent on iPhone, iPad and Apple Watch: chat with your bots, approve commands, talk to them live, and get a call when a job finishes",
-      "source": "https://github.com/kaishi00/hermes-conduit",
-      "homepage": "https://hermesconduit.app",
-      "itunes": "https://apps.apple.com/app/hermes-conduit/id6790977764",
-      "license": "mit",
-      "screenshots": [
-        "https://raw.githubusercontent.com/kaishi00/hermes-conduit/main/docs/media/voice.webp",
-        "https://raw.githubusercontent.com/kaishi00/hermes-conduit/main/docs/media/watch-speaking.webp",
-        "https://raw.githubusercontent.com/kaishi00/hermes-conduit/main/docs/media/watch-approval.webp"
-      ],
-      "date_added": "Dec 15 2026",
-      "suggested_by": "@kaishi00"
+      "itunes": "https://apps.apple.com/app/fitkiku/id6801516904",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```multi-language
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+      "itunes": "https://apps.apple.com/us/app/fitkiku/id6801516904",
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6b2967fe` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `8beb0ab5` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

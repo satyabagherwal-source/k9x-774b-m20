@@ -66,8 +66,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-26T09:51:22.364Z",
-    "lastVerified": "2026-12-26T09:51:22.364Z",
+    "lastChecked": "2026-12-26T10:16:19.116Z",
+    "lastVerified": "2026-12-26T10:16:19.116Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -258,14 +258,14 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-26T08:10:51.369Z",
-    "lastVerified": "2026-12-26T08:10:51.369Z",
+    "lastChecked": "2026-12-26T10:16:12.016Z",
+    "lastVerified": "2026-12-26T10:16:12.016Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "6251618a650344d11fa8afb742d6dc50d7742c67792407017d0bb7b8a26878e6",
+    "contentHash": "77804652d0366861d1e70febe2d2eef9512a364926821ede75c0a3a7523c4e48",
     "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -475,5 +475,67 @@
     "lastChecked": "2026-12-26T09:49:18.142Z",
     "revisionIdentifier": "59dc45d1",
     "lastVerified": "2026-12-26T09:49:18.142Z"
+  },
+  "iii-hq-iii": {
+    "name": "iii",
+    "officialUrl": "https://github.com/iii-hq/iii",
+    "lastChecked": "2026-12-26T10:15:52.265Z",
+    "revisionIdentifier": "eed83c7f",
+    "lastVerified": "2026-12-26T10:15:52.265Z"
+  },
+  "hf-qwen-qwen3.8-27b": {
+    "name": "Qwen/Qwen3.8-27B",
+    "officialUrl": "https://huggingface.co/Qwen/Qwen3.8-27B",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-26T10:15:54.888Z",
+    "lastVerified": "2026-12-26T10:15:54.888Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-qwen-qwen3-8-27b",
+    "contentHash": "306c240bc5833bb0d696ad91d523d61d314196615a2a39bc506f649c9924f997",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "dkhamsing-open-source-ios-apps": {
+    "name": "dkhamsing/open-source-ios-apps",
+    "officialUrl": "https://github.com/dkhamsing/open-source-ios-apps",
+    "sourceType": "github",
+    "technology": "Multi-language",
+    "lastChecked": "2026-12-26T10:16:01.377Z",
+    "lastVerified": "2026-12-26T10:16:01.377Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-dkhamsing-open-source-ios-apps",
+    "contentHash": "45f53fe42be3292f07ff10ff4491140018f42568daddaddfe319b0cc974b8075",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 5,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "kube-rs-kube": {
+    "name": "kube",
+    "officialUrl": "https://github.com/kube-rs/kube",
+    "lastChecked": "2026-12-26T10:15:59.978Z",
+    "revisionIdentifier": "3dfbbd50",
+    "lastVerified": "2026-12-26T10:15:59.978Z"
+  },
+  "defguard-defguard": {
+    "name": "defguard",
+    "officialUrl": "https://github.com/DefGuard/defguard",
+    "lastChecked": "2026-12-26T10:16:02.261Z",
+    "revisionIdentifier": "c95311cb",
+    "lastVerified": "2026-12-26T10:16:02.261Z"
+  },
+  "topoteretes-cognee": {
+    "name": "cognee",
+    "officialUrl": "https://github.com/topoteretes/cognee",
+    "lastChecked": "2026-12-26T10:16:05.076Z",
+    "revisionIdentifier": "8cbd05c2",
+    "lastVerified": "2026-12-26T10:16:05.076Z"
   }
 }

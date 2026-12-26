@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-26T09:52:13.461Z",
+  "last_updated": "2026-12-26T10:16:27.502Z",
   "directives": [
     {
       "id": "CD-001",
@@ -192905,6 +192905,46 @@
       "source_repo": "zseven-w-openpencil",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-FE7EB2-agent-avoid-panicking-design-system-time.md",
+      "staged_date": "2026-12-26"
+    },
+    {
+      "id": "CD-LACD",
+      "directive_title": "iTunes URL format for Fitkiku",
+      "source_repo": "dkhamsing-open-source-ios-apps-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-LACD-itunes-url-format-for-fitkiku.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-26",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-LD2L",
+      "directive_title": "Draft NUC 273 Interactive Error Trace Toggle",
+      "source_repo": "nucleoidai-nucleoid-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-LD2L-draft-nuc-273-interactive-error-trace-toggle.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-26",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-E7CB8A",
+      "directive_title": "iTunes URL format for Fitkiku",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "dkhamsing-open-source-ios-apps",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-E7CB8A-itunes-url-format-for-fitkiku.md",
+      "staged_date": "2026-12-26"
+    },
+    {
+      "id": "CD-REV-00EF6C",
+      "directive_title": "Draft NUC 273 Interactive Error Trace Toggle",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "nucleoidai-nucleoid",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-00EF6C-draft-nuc-273-interactive-error-trace-to.md",
       "staged_date": "2026-12-26"
     }
   ]

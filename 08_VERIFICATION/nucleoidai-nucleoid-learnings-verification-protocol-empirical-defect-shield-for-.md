@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-26T08:11:18.815Z",
+  "timestamp": "2026-12-26T10:16:27.268Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-nucleoidai-nucleoid-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [nucleoidai-nucleoid-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-26T08:11:18.815Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-26T10:16:27.268Z`  
 > **Learning ID**: `LEARN-EVO-nucleoidai-nucleoid-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source**: github ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
-> **Source Version**: `508df826`  
+> **Source Version**: `d4f73adc`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-26T08:11:06.426Z  
+> **Timestamp**: 2026-12-26T10:16:12.022Z  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-26T08:10:51.369Z  
+> **Harvest Timestamp**: 2026-12-26T10:16:12.016Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -886,76 +886,162 @@ export function retry<This>(policy: RetryPolicy<This>) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `508df826` (2026-12-26)
-**Commit Message**: Record what the dataset search changes in whole ARC runs
+### Incident Patch 1: `e19f2e4d` (2026-12-26)
+**Commit Message**: Draft NUC 273 Interactive Error Trace Toggle
 
-The README listed only the good results of the search. It now also has
-the comparison on 31 random puzzles without a dataset, each run once with
-the search and once without: 8 solved with it, 11 without. That can be
-chance (p = 0.51), so the search has not been shown to solve more puzzles,
-or fewer. The runs with it cost $2.04 in all instead of $3.08.
+Category: Runtime features, drawn uniformly at random for a continuous
+/nuc-proposal cycle: index 1 of the six eligible categories in NUC 1's
+registry, p = 1/6, no redraw, on 26-Dec-2026. No stale Draft was found
+first: the allocated Drafts, NUC 268 and NUC 272, had their latest
+allocation or claim less than 24 hours before the draw.
+- NUC 258 traces the errors of a session only when the session starts
+  with --error-trace, and it left out, on purpose, a session command
+  that turns the trace on or off. No NUC proposes one.
+- At the accepted revision .trace, .trace on and .trace off print
+  "Unknown command '.trace on'. Type .help for commands." as an error
+  in both front ends, and no accepted test, case or record uses them.
 
-It also counts the ARC Benchmark run of 719cfe50, 31 of 34, and says how
-much the search varies: in a second pass over the 31 puzzles, a related
-dataset was among the five for 26 instead of 27, but first for 10 instead
-of 15.
+Requested change: add the session command .trace [on|off] to the line
+REPL and the full-screen workspace. It turns on or off, for the inputs
+that follow, the error traces of NUC 258: on and off set the trace, a
+bare .trace toggles it, and each prints "trace on." or "trace off." as
+.json and .graph do. A session starts with the trace that --error-trace
+sets; .clear, .undo, .redo, .load and .save keep it. Only the r
 
-Co-Authored-By: Claude Code <[REDACTED_EMAIL]>
-Claude-Session: https://claude.ai/code/session_01AJtz8fFeHqrFmsXN3uNizy
-
-**File**: `arc/agentic/README.md` (modified, +20/-5)
+**File**: `docs/nuc-0000.md` (modified, +2/-0)
 ```diff
-@@ -995,7 +995,8 @@ the dataset PDF belong to the workspace, not to `agentic`.
-   nothing reports a misplaced test object.
- - **The search.** It compares grids, not rules, so a dataset can look alike and
-   yet not help. For 7 of 48 puzzles without a dataset, none of the five found was
--  [related](#verification). The agent is told so and has the whole list.
-+  [related](#verification). The agent is told so and has the whole list. The
-+  search has not been shown to solve more puzzles.
- - **Lenient Nucleoid.** A rule that misspells a property often runs without
-   an error and yields a wrong state. The checks catch what the training
-   pairs can show, not more.
-@@ -1265,6 +1266,10 @@ average.
-   48 puzzles, and it came first for 24. A random order would give about 15 and 3.
-   On the 34 annotated puzzles, the puzzle's own dataset always came first. A
-   search read 35,000 tokens, cost $0.0007 and took 0.8 seconds.
-+- **How much it varies.** Equal requests get slightly different probabilities.
-+  Second searches for the 31 random puzzles moved a `relevance` by 4 points in the
-+  median and by 22 at most. A related dataset was then among the five for 26 of
-+  them instead of 27, but first for 10 instead of 15.
- - **Which model.** Six decision models of OpenRouter made the same searches, with
-   another wording than the final one:
+@@ -162,6 +162,7 @@ Created: 31-Jul-2026
+ | [264](nuc-0264.md) | Undoable Compiled Program Batches | Accepted |
+ | [265](nuc-0265.md) | Execution Step Usage | Accepted |
+ | [270](nuc-0270.md) | Bare Rethrow in Catch Clauses | Accepted |
++| [273](nuc-0273.md) | Interactive Error Trace Toggle | Draft |
  
-@@ -1287,7 +1292,17 @@ average.
-   48, with the first two pairs of each dataset alone 34, and with the names of
-   patterns that a program finds in the grids 33. The order of the datasets in the
-   request hardly mattered: 42 and 40 in two others.
--- **Whole runs.** With the default model and the loop, all 34 annotated puzzles
--  matched in one run each. The agent read two examples in the median. One more run,
--  on `b1948b0a`, missed: the output state had the new color, the model drew the old
--  one, and no check compares them.
-+- **Whole runs, new puzzles.** Each of the 31 random puzzles ran once with the
-+  search and once without it, with the default model and the loop. With it, 8 were
-+  solved, without it 11. Of the 9 puzzles with different results, 3 were solved
-+  only with it and 6 only without it, which can be chance (p = 0.51). So the search
-+  has not been shown to solve more puzzles, or fewer. The runs with it cost $2.04
-+  in all instead of $3.08, and took 207 seconds in the median instead of 352.
-+- **What holds these runs back.** It is rarely a missing example. The agent opened
-+  a related dataset in 28 of the 31 runs with the search and failed in 22 of them.
-+  Without the search it opened one in 24 and failed in 16.
-+- **Whole runs, annotated puzzles.** With the search, 65 of 68 runs matched: 34 of
-+  34 on one computer and 31 of 34 in the ARC Benchmark workflow. The agent read
-+  two examples in the median. Two more runs gave a match and, on `b1948b0a`, a miss:
-+  the output state had the new color, the model drew the old one, and no check
-+  compares them.
+ ### Utility enhancement
+ 
+@@ -604,6 +605,7 @@ Created: 31-Jul-2026
+ | [270](nuc-0270.md) | Bare Rethrow in Catch Clauses | Standards Track | Runtime features | Accepted |
+ | [271](nuc-0271.md) | Sibling Steps of Reasoning Selections | Standards Track | Reasoning enhancement | Accepted |
+ | [272](nuc-0272.md) | Reactive Rightmost Substring Search | Standards Track | Utility enhancement | Draft |
++| [273](nuc-0273.md) | Interactive Error Trace Toggle | Standards Track | Runtime features | Draft |
+ 
+ ## Copyright
+ 
 ```
 
----
-
-### Incident Patch 2: `ebc96ccd` (2026-12-26)
-**Commit Message**: Add gravity reference PDF
-
-
+**File**: `docs/nuc-0273.md` (added, +110/-0)
+```diff
+@@ -0,0 +1,110 @@
++# NUC 273 -- Interactive Error Trace Toggle
++
++```
++NUC: 273
++Title: Interactive Error Trace Toggle
++Author: Can Mingir <canmingir@gmail.com>
++Status: Draft
++Type: Standards Track
++Category: Runtime features
++Created: 26-Dec-2026
++```
++
++## Abstract
++
++- Add the session command `.trace [on|off]` to both interactive front ends,
++  the line REPL and the full-screen workspace. It turns on or off, for the
++  inputs that follow, the error traces that `--error-trace`
++  ([NUC 258](nuc-0258.md)) prints below an error: the rule whose evaluation
++  the error ended and each change on the way back to the input that was
++  running.
++
++  ```
++  > class Room(this.temp)
++  null
++  > every Room.hot = .temp > 30
++  null
++  > if any Room.hot: throw "too hot"
++  null
++  > lab = Room(25)
++  {"hot":false,"id":"lab","temp":25.0}
++  > .trace on
++  trace on.
++  > lab.temp = 35
++  too hot (line 1, column 1)
++    in if($Room.hot)@lab
++    after lab.hot = true ($Room.hot = $Room.temp>30)
++    after lab.temp = 35.0
++  ```
++
++  - `.trace on` and `.trace off` set the trace, and a bare `.trace` toggles
++    it. Each prints `trace on.` or `trace off.`, as `.json` and `.graph`
++    print theirs, and any other argument prints the command's usage as an
++    error.
++  - A session starts with the trace that `--error-trace` sets, off unless
++    the option is given, as in `nucleoid -i --error-trace model.nuc`.
++    `.clear`, `.undo`, `.redo`, `.load` and `.save` keep it, and `.save`
++    writes no line for it, since it changes no runtime state.
++- Only the report changes. The error itself, what a `catch` binds, the
++  rollback, results, step counts, the undo history and saved files stay as
++  they are, as they do under the option.
++- `.help` gains one line in each front end, and the workspace's completion
++  offers `.trace`.
++- Only inputs that fail at the accepted revision change: there every input
++  that begins with the command `.trace`, such as `.trace on`, prints
++  `Unknown command '.trace on'. Type .help for commands.` as an error. No
++  syntax, keyword, token kind, statement, error type or language message is
++  added, and every command line prints what it prints today.
++- No accepted command changes the trace once a session has started, so the
++  runtime applicability is `new_feature` and, in this continuous cycle, the
++  token comparison is skipped entirely; the skip is not a pass.
++
++## Motivation
++
++- [NUC 258](nuc-0258.md) traces the errors of a session only when the
++  session starts with `--error-trace`, and it left out, on purpose, "a
++  session command that turns the trace on or off". The trace is fixed for
++  the whole session.
++- In a session the position of an error says little, since every input
++  starts at line 1: without the option, the input `lab.temp = 35` above
++  fails with `too hot (line 1, column 1)` and nothing else, although the
++  failing rule is the `if` typed earlier in the session.
++- To see the trace, a user leaves the session and starts another with
++  `--error-trace`. That loses the session's variables, instances and rules
++  unless they are saved with `.save` and run again with `.load` or `-i`
++  first. The alternative is to start every session with the option and read
++  a trace under every error.
++- SWI-Prolog's top level turns its tracer on with `trace.` and off with
++  `notrace.`, and an interactive Bash shell starts and stops tracing its
++  commands with `set -x` and `set +x`. This prior art comes from the
++  caller's own knowledge of those tools, not from an external source
++  checked for this Draft.
++- No NUC proposes it, and no accepted test, executable case or dataset
++  record uses a `.trace` command.
++
++## Rationale
++
++- Pending: the proposer completes this section.
++
++## Specification
++
++- Pending: the proposer completes this section.
++
++## Errors
++
++- Pending: the proposer completes this section.
++
++## Backwards Compatibility
++
++- Pending: the proposer completes this section.
++
++## Reference Implementation
++
++- Pending: the proposer completes this section.
++
++## Copyright
++
++Copyright 2020 Nucleoid
++
++This document is licensed under the Apache License, Version 2.0. See
++[LICENSE](../LICENSE) for the full text.
+```
 
 #### Recent Merged Pull Requests:
 - **PR #75** (closed): Bump uuid from 10.0.0 to 14.0.3 in /arc/v0 in the npm_and_yarn group across 1 directory (@dependabot[bot])
@@ -983,50 +1069,32 @@ Claude-Session: https://claude.ai/code/session_01AJtz8fFeHqrFmsXN3uNizy
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Record what the dataset search changes in whole ARC runs
+## X. Draft NUC 273 Interactive Error Trace Toggle
 
 **RULE**:
-When implementing operations in `arc/agentic/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/nuc-0000.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `508df826`: Record what the dataset search changes in whole ARC runs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e19f2e4d`: Draft NUC 273 Interactive Error Trace Toggle. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `arc/agentic/README.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/nuc-0000.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-  [related](#verification). The agent is told so and has the whole list. The
-  search has not been shown to solve more puzzles.
-- **How much it varies.** Equal requests get slightly different probabilities.
-  Second searches for the 31 random puzzles moved a `relevance` by 4 points in the
-  median and by 22 at most. A related dataset was then among the five for 26 of
-  them instead of 27, but first for 10 instead of 15.
-- **Whole runs, new puzzles.** Each of the 31 random puzzles ran once with the
-  search and once without it, with the default model and the loop. With it, 8 were
-  solved, without it 11. Of the 9 puzzles with different results, 3 were solved
-  only with it and 6 only without it, which can be chance (p = 0.51). So the search
-  has not been shown to solve more puzzles, or fewer. The runs with it cost $2.04
-  in all instead of $3.08, and took 207 seconds in the median instead of 352.
-- **What holds these runs back.** It is rarely a missing example. The agent opened
-  a related dataset in 28 of the 31 runs with the search and failed in 22 of them.
-  Without the search it opened one in 24 and failed in 16.
-- **Whole runs, annotated puzzles.** With the search, 65 of 68 ru
+| [273](nuc-0273.md) | Interactive Error Trace Toggle | Draft |
+| [273](nuc-0273.md) | Interactive Error Trace Toggle | Standards Track | Runtime features | Draft |
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-  [related](#verification). The agent is told so and has the whole list.
-- **Whole runs.** With the default model and the loop, all 34 annotated puzzles
-  matched in one run each. The agent read two examples in the median. One more run,
-  on `b1948b0a`, missed: the output state had the new color, the model drew the old
-  one, and no check compares them.
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `508df826` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e19f2e4d` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-26T09:52:14.107Z",
+  "last_updated": "2026-12-26T10:16:27.979Z",
   "total_records": 4841,
   "domains": {
     "A": {
@@ -12366,8 +12366,8 @@
       "title": "Architecture Intelligence: dkhamsing/open-source-ios-apps Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dkhamsing-open-source-ios-apps-architecture-intelligence-dkhamsing-open-source-i.md",
       "repository": "dkhamsing/open-source-ios-apps",
-      "content_hash": "6ef1da3b7490b88502234e2057b3e528c468733a9f7e8fe1d79aa52fc17b6fd1",
-      "created_at": "2026-12-19T22:58:11.711Z"
+      "content_hash": "30d88a12cabf16ea12abdb9f90ad6a1d74fc3f889e927c25cd6281422a6b7a76",
+      "created_at": "2026-12-26T10:16:04.727Z"
     },
     "domain_intelligence-architecture-intelligence-weaviate-weaviate-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-weaviate-weaviate-core-invariants",
@@ -18604,8 +18604,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "22ad7a4cda1231eb2818bb1bb7f74063d5e106b7024841596bb895744834fd6f",
-      "created_at": "2026-12-26T08:11:09.564Z"
+      "content_hash": "2c2024ab6892e468a9aa1df3124badf43f7fd035e765c70e7d89270ad8461d78",
+      "created_at": "2026-12-26T10:16:15.387Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -18664,8 +18664,8 @@
       "title": "Technical Construction Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-learnings-technical-construction-intelligence-nucleoidai-nuc.md",
       "repository": "nucleoidai-nucleoid-learnings",
-      "content_hash": "d0495156f70ebdda4387857caf5bd7d56d613db6cc58fea1ec56b725c8b9f1cc",
-      "created_at": "2026-12-26T08:11:19.533Z"
+      "content_hash": "7bb44a83b5626b3739bb997fe340a2471a0741d863d320843d457054e0bc1d6b",
+      "created_at": "2026-12-26T10:16:27.979Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp",
@@ -31695,8 +31695,8 @@
       "title": "Research & Knowledge Intelligence: Qwen/Qwen3.8-27B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-qwen-qwen3-8-27b-research-knowledge-intelligence-qwen-qwen3-8-27b-core-invari.md",
       "repository": "Qwen/Qwen3.8-27B",
-      "content_hash": "0320572b54530e7256a5a227758b716392a29f80f0e0c7cf98fea8c36d4f4261",
-      "created_at": "2026-12-23T17:45:35.236Z"
+      "content_hash": "245531af65cfece2e367f4938d378ea0915e63e59a73b16d4cba8c44c7b9537a",
+      "created_at": "2026-12-26T10:15:56.735Z"
     },
     "domain_intelligence-quality-verification-intelligence-nats-io-nats-go-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-nats-io-nats-go-core-invariants",
@@ -31713,8 +31713,8 @@
       "title": "Research & Knowledge Intelligence: hf-qwen-qwen3.8-27b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-qwen-qwen3-8-27b-learnings-research-knowledge-intelligence-hf-qwen-qwen3-8-27.md",
       "repository": "hf-qwen-qwen3.8-27b-learnings",
-      "content_hash": "3711a40ba222c8b149b5cc33b2d083bcda51ec95b5892455f2c35e51a1b42aec",
-      "created_at": "2026-12-23T17:46:01.075Z"
+      "content_hash": "74330db53318acf1286682facaee9221f820e8b34f86d301a2c56eeda6b9c764",
+      "created_at": "2026-12-26T10:16:20.062Z"
     },
     "domain_intelligence-quality-verification-intelligence-nats-io-nats-go-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-nats-io-nats-go-learnings-core-invariants",
@@ -33733,8 +33733,8 @@
       "title": "Research & Knowledge Intelligence: dkhamsing-open-source-ios-apps-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-dkhamsing-open-source-ios-apps-learnings-research-knowledge-intelligence-dkhamsi.md",
       "repository": "dkhamsing-open-source-ios-apps-learnings",
-      "content_hash": "57da385cdf86f10cafc32b9de2ccf5f71a81ec263d9f2e25862bb8a48c81a24a",
-      "created_at": "2026-12-16T13:19:54.948Z"
+      "content_hash": "b7242336fb345d45ffff528cd61a2f1b77ceb61ce9c2a52942c46dba9b8d997e",
+      "created_at": "2026-12-26T10:16:24.427Z"
     },
     "domain_intelligence-technical-construction-intelligence-eclipse-theia-theia-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-eclipse-theia-theia-core-invariants",

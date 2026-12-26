@@ -22006,3 +22006,6 @@ Every entry in this ledger must capture:
 | `learn-github-expo-expo` | `https://github.com/expo/expo` | `097750f8` | Multi-dimensional audit evidence | 2026-12-26T09:49:19.255Z |
 | `learn-huggingface-baai-bge-small-en-v1-5` | `https://huggingface.co/BAAI/bge-small-en-v1.5` | `hf-baai-bg` | Multi-dimensional audit evidence | 2026-12-26T09:51:17.382Z |
 | `learn-dom-h-5a62a4a5` | `project://hf-baai-bge-small-en-v1.5` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-baai-bge-small-en-v1.5-learnings.md` | 2026-12-26T09:52:04.509Z |
+| `learn-huggingface-qwen-qwen3-8-27b` | `https://huggingface.co/Qwen/Qwen3.8-27B` | `hf-qwen-qw` | Multi-dimensional audit evidence | 2026-12-26T10:15:56.164Z |
+| `learn-github-dkhamsing-open-source-ios-apps` | `https://github.com/dkhamsing/open-source-ios-apps` | `8beb0ab5` | Multi-dimensional audit evidence | 2026-12-26T10:16:03.682Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `d4f73adc` | Multi-dimensional audit evidence | 2026-12-26T10:16:14.363Z |

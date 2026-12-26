@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-26T09:52:15.071Z",
+  "last_updated": "2026-12-26T10:16:29.118Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-26T07:53:01.114Z",
@@ -773,7 +773,7 @@
       "staged_for_review": 1
     },
     "nucleoidai-nucleoid-learnings.md": {
-      "processed_at": "2026-12-26T08:11:16.900Z",
+      "processed_at": "2026-12-26T10:16:25.292Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1748,7 +1748,7 @@
       "staged_for_review": 1
     },
     "hf-qwen-qwen3.8-27b-learnings.md": {
-      "processed_at": "2026-12-23T17:46:00.429Z",
+      "processed_at": "2026-12-26T10:16:19.415Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -3263,7 +3263,7 @@
       "staged_for_review": 1
     },
     "dkhamsing-open-source-ios-apps-learnings.md": {
-      "processed_at": "2026-12-23T12:48:03.604Z",
+      "processed_at": "2026-12-26T10:16:20.567Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -5373,7 +5373,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 13905,
+  "total_dossiers_evaluated": 13908,
   "total_canonical_promoted": 1229,
-  "total_staged_for_review": 10283
+  "total_staged_for_review": 10285
 }

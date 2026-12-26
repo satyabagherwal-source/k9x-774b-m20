@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261223-TW4L",
-    "timestamp": "2026-12-23T23:07:54.213Z",
-    "repository": "Comfy-Org/Qwen-Image-2.1",
-    "learningId": "learn-huggingface-comfy-org-qwen-image-2-1",
-    "contentHash": "21ae91942a1202a3443e3af370145338b65873dcca0d7c68849a6550237ca1cc",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261223-TYCH",
-    "timestamp": "2026-12-23T23:07:57.089Z",
-    "repository": "flox/flox",
-    "learningId": "learn-github-flox-flox",
-    "contentHash": "325af7a766ab37e7b82174c8e10de0fb26574321e459a000877dd69d180d489b",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261223-U2RG",
-    "timestamp": "2026-12-23T23:08:02.812Z",
-    "repository": "openreplay/openreplay",
-    "learningId": "learn-github-openreplay-openreplay",
-    "contentHash": "f0670b901b208536cc91bb4bcd6750e161df172ab772650735118f871746405b",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261223-U4R7",
     "timestamp": "2026-12-23T23:08:05.395Z",
     "repository": "authzed/spicedb",
@@ -7492,6 +7447,51 @@
     "contentHash": "f76c50afaae03b2cea4e3be134b2df8f58cc9aacd9f31c92d81b08c6ee4bebc3",
     "status": "VERIFIED",
     "promotedRulesCount": 2,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261226-KOVY",
+    "timestamp": "2026-12-26T10:15:56.158Z",
+    "repository": "Qwen/Qwen3.8-27B",
+    "learningId": "learn-huggingface-qwen-qwen3-8-27b",
+    "contentHash": "306c240bc5833bb0d696ad91d523d61d314196615a2a39bc506f649c9924f997",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261226-KUOQ",
+    "timestamp": "2026-12-26T10:16:03.674Z",
+    "repository": "dkhamsing/open-source-ios-apps",
+    "learningId": "learn-github-dkhamsing-open-source-ios-apps",
+    "contentHash": "45f53fe42be3292f07ff10ff4491140018f42568daddaddfe319b0cc974b8075",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261226-L2XH",
+    "timestamp": "2026-12-26T10:16:14.357Z",
+    "repository": "NucleoidAI/Nucleoid",
+    "learningId": "learn-github-nucleoidai-nucleoid",
+    "contentHash": "77804652d0366861d1e70febe2d2eef9512a364926821ede75c0a3a7523c4e48",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

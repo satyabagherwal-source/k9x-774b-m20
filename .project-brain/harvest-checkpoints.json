@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-26T09:51:17.395Z",
+  "last_updated": "2026-12-26T10:16:14.377Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -215,14 +215,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-qwen-qwen3-8-27b",
-      "content_hash": "e821d478eb1eb27865ed276b7ee7928d012082b651963d1fcf6b25011e9926f1",
-      "verified_at": "2026-12-23T17:45:34.663Z",
+      "content_hash": "306c240bc5833bb0d696ad91d523d61d314196615a2a39bc506f649c9924f997",
+      "verified_at": "2026-12-26T10:15:56.177Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-23T17:45:34.663Z"
+      "last_updated": "2026-12-26T10:15:56.177Z"
     },
     "black-forest-labs/FLUX.1-dev": {
       "repository": "black-forest-labs/FLUX.1-dev",
@@ -3291,14 +3291,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dkhamsing-open-source-ios-apps",
-      "content_hash": "740e06d1b14f32805712451a8d4e5b128ec08b46fb7f7ac3239d55957609f98b",
-      "verified_at": "2026-12-23T12:47:53.716Z",
+      "content_hash": "45f53fe42be3292f07ff10ff4491140018f42568daddaddfe319b0cc974b8075",
+      "verified_at": "2026-12-26T10:16:03.694Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-23T12:47:53.716Z"
+      "last_updated": "2026-12-26T10:16:03.694Z"
     },
     "moby/buildkit": {
       "repository": "moby/buildkit",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "6251618a650344d11fa8afb742d6dc50d7742c67792407017d0bb7b8a26878e6",
-      "verified_at": "2026-12-26T08:11:08.577Z",
+      "content_hash": "77804652d0366861d1e70febe2d2eef9512a364926821ede75c0a3a7523c4e48",
+      "verified_at": "2026-12-26T10:16:14.376Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-26T08:11:08.577Z"
+      "last_updated": "2026-12-26T10:16:14.376Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",

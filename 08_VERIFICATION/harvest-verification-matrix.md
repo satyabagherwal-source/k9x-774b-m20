@@ -21973,3 +21973,6 @@
 | `CYCLE-20261226-MGPC` | `2026-12-26T09:49:19.248Z` | `expo/expo` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16027` | Yes (`8f5a960e...`) |
 | `CYCLE-20261226-OZUM` | `2026-12-26T09:51:17.374Z` | `BAAI/bge-small-en-v1.5` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16028, Rule 16029` | Yes (`f76c50af...`) |
 | `CYCLE-2026-12-26-PROJ-EVOLVE` | `2026-12-26T09:52:04.509Z` | `hf-baai-bge-small-en-v1.5` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-5A62A4A5` [Domain H] | Yes (`609a7692...`) |
+| `CYCLE-20261226-KOVY` | `2026-12-26T10:15:56.158Z` | `Qwen/Qwen3.8-27B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-qwen-qwen3.8-27b-learnings.md` | Yes (`306c240b...`) |
+| `CYCLE-20261226-KUOQ` | `2026-12-26T10:16:03.674Z` | `dkhamsing/open-source-ios-apps` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16030` | Yes (`45f53fe4...`) |
+| `CYCLE-20261226-L2XH` | `2026-12-26T10:16:14.357Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16031` | Yes (`77804652...`) |

@@ -205,8 +205,8 @@
     "sourceUrl": "https://huggingface.co/Qwen/Qwen3.8-27B",
     "sourceVersion": "hf-qwen-qwen3.8-27b",
     "license": "Open-Source",
-    "contentHash": "e821d478eb1eb27865ed276b7ee7928d012082b651963d1fcf6b25011e9926f1",
-    "lastHarvestedAt": "2026-12-23T17:45:34.650Z",
+    "contentHash": "306c240bc5833bb0d696ad91d523d61d314196615a2a39bc506f649c9924f997",
+    "lastHarvestedAt": "2026-12-26T10:15:56.164Z",
     "learningId": "learn-huggingface-qwen-qwen3-8-27b"
   },
   "hf-black-forest-labs-flux.1-dev": {
@@ -2103,10 +2103,10 @@
     "repository": "dkhamsing/open-source-ios-apps",
     "platform": "github",
     "sourceUrl": "https://github.com/dkhamsing/open-source-ios-apps",
-    "sourceVersion": "93939b03",
+    "sourceVersion": "8beb0ab5",
     "license": "CC0-1.0",
-    "contentHash": "740e06d1b14f32805712451a8d4e5b128ec08b46fb7f7ac3239d55957609f98b",
-    "lastHarvestedAt": "2026-12-23T12:47:53.704Z",
+    "contentHash": "45f53fe42be3292f07ff10ff4491140018f42568daddaddfe319b0cc974b8075",
+    "lastHarvestedAt": "2026-12-26T10:16:03.682Z",
     "learningId": "learn-github-dkhamsing-open-source-ios-apps"
   },
   "moby-buildkit": {
@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "508df826",
+    "sourceVersion": "d4f73adc",
     "license": "Apache-2.0",
-    "contentHash": "6251618a650344d11fa8afb742d6dc50d7742c67792407017d0bb7b8a26878e6",
-    "lastHarvestedAt": "2026-12-26T08:11:08.565Z",
+    "contentHash": "77804652d0366861d1e70febe2d2eef9512a364926821ede75c0a3a7523c4e48",
+    "lastHarvestedAt": "2026-12-26T10:16:14.363Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
