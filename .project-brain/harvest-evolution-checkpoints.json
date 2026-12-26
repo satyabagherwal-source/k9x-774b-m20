@@ -1,19 +1,19 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-26T05:07:04.718Z",
+  "last_updated": "2026-12-26T05:19:08.625Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
-      "processed_at": "2026-12-26T05:07:01.815Z",
+      "processed_at": "2026-12-26T05:19:00.876Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
     "zvec-ai-zvec-grep-learnings.md": {
-      "processed_at": "2026-12-26T04:35:50.607Z",
+      "processed_at": "2026-12-26T05:19:03.067Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
     "zleap-ai-sag-learnings.md": {
-      "processed_at": "2026-12-25T15:05:21.665Z",
+      "processed_at": "2026-12-26T05:19:05.696Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -5368,7 +5368,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 13863,
+  "total_dossiers_evaluated": 13866,
   "total_canonical_promoted": 1221,
-  "total_staged_for_review": 10251
+  "total_staged_for_review": 10254
 }

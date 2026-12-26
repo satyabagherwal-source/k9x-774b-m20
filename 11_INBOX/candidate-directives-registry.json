@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-26T05:07:03.118Z",
+  "last_updated": "2026-12-26T05:19:05.663Z",
   "directives": [
     {
       "id": "CD-001",
@@ -184155,11 +184155,11 @@
       "domain_letter": "G"
     },
     {
-      "id": "CD-JGPA",
+      "id": "CD-YV97",
       "directive_title": "webhooks/github: Add option to omit repository name from topics.",
       "source_repo": "zulip-zulip-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-JGPA-webhooks-github-add-option-to-omit-repository-name-from-topics.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-YV97-webhooks-github-add-option-to-omit-repository-name-from-topics.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-26",
@@ -187870,11 +187870,11 @@
       "domain_letter": "H"
     },
     {
-      "id": "CD-FD5A",
+      "id": "CD-YX1K",
       "directive_title": "index): skip password-protected PDFs and unsupported security handlers",
       "source_repo": "zvec-ai-zvec-grep-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-FD5A-index-skip-password-protected-pdfs-and-unsupported-security-handlers.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-YX1K-index-skip-password-protected-pdfs-and-unsupported-security-handlers.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-26",
@@ -192314,6 +192314,33 @@
       "source_repo": "zulip-zulip",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-C8D0C9-webhooks-github-add-option-to-omit-repos.md",
+      "staged_date": "2026-12-26"
+    },
+    {
+      "id": "CD-REV-D746D8",
+      "directive_title": "webhooks/github: Add option to omit repository name from topics.",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zulip-zulip",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-D746D8-webhooks-github-add-option-to-omit-repos.md",
+      "staged_date": "2026-12-26"
+    },
+    {
+      "id": "CD-REV-9D7325",
+      "directive_title": "index): skip password-protected PDFs and unsupported security handlers",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zvec-ai-zvec-grep",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-9D7325-index-skip-password-protected-pdfs-and-u.md",
+      "staged_date": "2026-12-26"
+    },
+    {
+      "id": "CD-REV-2795BA",
+      "directive_title": "Forensic Learning Record (Deep Inspection): Zleap-AI/SAG",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zleap-ai-sag",
+      "domain_letter": "M",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-2795BA-forensic-learning-record-deep-inspection.md",
       "staged_date": "2026-12-26"
     }
   ]
