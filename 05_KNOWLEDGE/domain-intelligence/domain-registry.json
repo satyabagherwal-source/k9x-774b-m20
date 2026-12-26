@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-26T15:03:38.550Z",
-  "total_records": 4854,
+  "last_updated": "2026-12-26T15:19:18.703Z",
+  "total_records": 4855,
   "domains": {
     "A": {
       "total": 62,
@@ -2683,7 +2683,7 @@
       ]
     },
     "H": {
-      "total": 1319,
+      "total": 1320,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -4003,7 +4003,8 @@
         "DOM-H-5A62A4A5",
         "domain_intelligence-technical-construction-intelligence-hf-baai-bge-small-en-v1-5-learnings-core-inv",
         "domain_intelligence-technical-construction-intelligence-max-sixty-worktrunk-core-invariants",
-        "domain_intelligence-technical-construction-intelligence-max-sixty-worktrunk-learnings-core-invariant"
+        "domain_intelligence-technical-construction-intelligence-max-sixty-worktrunk-learnings-core-invariant",
+        "DOM-H-34A66BEE"
       ]
     },
     "I": {
@@ -10588,8 +10589,8 @@
       "title": "Research & Knowledge Intelligence: Viggle/Qwen-Image-2.1-viggle-turbo Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-viggle-qwen-image-2-1-viggle-turbo-research-knowledge-intelligence-viggle-qwe.md",
       "repository": "Viggle/Qwen-Image-2.1-viggle-turbo",
-      "content_hash": "a28a5be9883122d120bf8cb1d2b007403e6f9695a685f86d0eb8aeb40a8d2371",
-      "created_at": "2026-12-23T20:47:09.318Z"
+      "content_hash": "2ad02af353079382240144f7bb35332e9bd91007127abcb90b9bbea1f8663d3a",
+      "created_at": "2026-12-26T15:18:18.502Z"
     },
     "domain_intelligence-product-intelligence-cilium-cilium-core-invariants": {
       "record_id": "domain_intelligence-product-intelligence-cilium-cilium-core-invariants",
@@ -10606,8 +10607,8 @@
       "title": "Research & Knowledge Intelligence: hf-viggle-qwen-image-2.1-viggle-turbo-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-research-knowledge-intelligence-.md",
       "repository": "hf-viggle-qwen-image-2.1-viggle-turbo-learnings",
-      "content_hash": "988d96760ed3985d5d7fdd3293ad8d2b2bf3d3831eb4c0ef53779630a6b0aa3a",
-      "created_at": "2026-12-23T20:47:35.792Z"
+      "content_hash": "7161db39e30a9c7da3835ea1ea355b103f4bb6024dcd46f998d52de947851114",
+      "created_at": "2026-12-26T15:18:40.813Z"
     },
     "domain_intelligence-product-intelligence-cilium-cilium-learnings-core-invariants": {
       "record_id": "domain_intelligence-product-intelligence-cilium-cilium-learnings-core-invariants",
@@ -18617,8 +18618,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "264dea8e1a77b4175fae4d401c8178a1a3fde55fbc29f8665b9582dc4df1acc2",
-      "created_at": "2026-12-26T13:40:45.196Z"
+      "content_hash": "1e2c26e997b2a9c92b8709e29b6db4c3a6e7e97f128886c85dd08289bb2e0f4e",
+      "created_at": "2026-12-26T15:18:36.614Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -18677,8 +18678,8 @@
       "title": "Technical Construction Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-learnings-technical-construction-intelligence-nucleoidai-nuc.md",
       "repository": "nucleoidai-nucleoid-learnings",
-      "content_hash": "3cb80782a09a0902e7c27048da6b0f60df189c7cb01ad6a2342e0b565405fc51",
-      "created_at": "2026-12-26T12:08:42.374Z"
+      "content_hash": "a80471506835adb1d996bb646d9df26f6c1b673dc0a6a34cb98ac1be0bfce462",
+      "created_at": "2026-12-26T15:19:18.703Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp",
@@ -27229,8 +27230,8 @@
       "title": "Technical Construction Intelligence: alibaba/zvec Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-alibaba-zvec-technical-construction-intelligence-alibaba-zvec-core-invariants.md",
       "repository": "alibaba/zvec",
-      "content_hash": "0444e99bb3492bba90b8eac359bd51e680c33f92bd3f0ac54e78877ffe00c087",
-      "created_at": "2026-12-25T05:03:42.268Z"
+      "content_hash": "b74ad173d68308ff337e3a4bf546873c52f4de305564ad67c56c2609469e3faa",
+      "created_at": "2026-12-26T15:18:33.831Z"
     },
     "domain_intelligence-technical-construction-intelligence-fb55-htmlparser2-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-fb55-htmlparser2-learnings-core-invariants",
@@ -39226,8 +39227,8 @@
       "title": "Technical Construction Intelligence: alibaba-zvec-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-alibaba-zvec-learnings-technical-construction-intelligence-alibaba-zvec-learning.md",
       "repository": "alibaba-zvec-learnings",
-      "content_hash": "f771425785c892c51b4d69d3c3c0d9639b7e20883624dc8b27f6aa7b73eaac7a",
-      "created_at": "2026-12-25T05:03:50.141Z"
+      "content_hash": "44beceb36be5d206292a01bdf693a2a1e8597addff36c8d6f41d34fdb8f82e58",
+      "created_at": "2026-12-26T15:19:15.399Z"
     },
     "domain_intelligence-research-knowledge-intelligence-thinkingmachines-inkling-2-mini-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-thinkingmachines-inkling-2-mini-core-invariants",
@@ -88377,6 +88378,48 @@
       "repository": "hf-sauers-daughter-eim1-learnings",
       "content_hash": "06d78f15b3162e1a8076015d62cbd690ca0fc6d9904b96659b364ec27ef1c69a",
       "created_at": "2026-12-26T15:03:30.020Z"
+    },
+    "DOM-H-34A66BEE": {
+      "record_id": "DOM-H-34A66BEE",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "H",
+          "id": "technical_construction",
+          "name": "Technical Construction Intelligence"
+        }
+      ],
+      "title": "buffer): make temporary writeback staging optional and seal build scratch",
+      "content": "When implementing operations in `src/ailego/buffer/vector_page_table.cc`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in alibaba/zvec. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "2b5e5dd9f2954b402da06bc45210b7a1be281fa8fbb91254a5792dac520a9538",
+      "summary": "Prevents defects observed in production commit `5c3954a4`: buffer): make temporary writeback staging optional and seal build scratch. Unvali -> When implementing operations in `src/ailego/buffer/vector_page_table.cc`, engineers MUST enforce rigorous boundary validation, safe state tr",
+      "provenance": {
+        "source_uri": "project://alibaba-zvec/alibaba-zvec-learnings.md",
+        "source_version": "c565d212",
+        "observed_at": "2026-12-26T15:18:31.106Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (alibaba-zvec)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of alibaba-zvec"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "H"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.75,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-26T15:19:14.207Z"
     }
   }
 }

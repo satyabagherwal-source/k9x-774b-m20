@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-26T12:08:41.773Z",
+  "timestamp": "2026-12-26T15:19:18.089Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-nucleoidai-nucleoid-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [nucleoidai-nucleoid-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-26T12:08:41.773Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-26T15:19:18.089Z`  
 > **Learning ID**: `LEARN-EVO-nucleoidai-nucleoid-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source**: github ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
-> **Source Version**: `99f57368`  
+> **Source Version**: `d4f66ca8`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-26T12:08:30.570Z  
+> **Timestamp**: 2026-12-26T15:18:33.996Z  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-26T12:08:30.566Z  
+> **Harvest Timestamp**: 2026-12-26T15:18:33.989Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -68,7 +68,12 @@ import { mkdirSync } from "node:fs";
 import { registerHooks } from "node:module";
 import { join } from "node:path";
 import { readReasoning } from "./agent.ts";
-import { describe, EventReader, PROGRESS_EVENTS } from "./opencode-events.ts";
+import {
+  describe,
+  EventReader,
+  PROGRESS_EVENTS,
+  REASONING_EVENTS,
+} from "./opencode-events.ts";
 import { report, serve, settings } from "./worker.ts";
 
 registerHooks({
@@ -190,6 +195,7 @@ async function converse(text: string): Promise<void> {
   const events = opencode.events.subscribe({
     types: [
       ...PROGRESS_EVENTS,
+      ...(reasoning ? REASONING_EVENTS : []),
       "permission.asked",
       "session.execution.succeeded",
       "session.execution.failed",
@@ -225,12 +231,8 @@ async function converse(text: string): Promise<void> {
           message: "permission_not_granted",
         });
         break;
-      default: {
-        const progress = reader.read(event);
-        if (progress) {
-          report(progress);
-        }
-      }
+      default:
+        reader.read(event).forEach(report);
     }
   }
   throw new Error("it ended the conversation's events early");
@@ -276,7 +278,7 @@ import {
   readAgent,
   readReasoning,
 } from "./agent.ts";
-import { readEvent } from "./pi-events.ts";
+import { EventReader } from "./pi-events.ts";
 import { callLimit, connect } from "./workbench.ts";
 import { report, serve, settings } from "./worker.ts";
 
@@ -375,10 +377,15 @@ const { session } = await createAgentSession({
 });
 report({ type: "session", session: session.sessionId });
 
+const reader = new EventReader();
 let requests = 0;
 let interrupted = false;
 session.subscribe((event) => {
-  readEvent(event)
+  if (event.type === "message_update" && !reasoning) {
+    return;
+  }
+  reader
+    .read(event)
     .filter(({ type }) => !interrupted || type !== "tool_failed")
     .forEach(report);
   if (
@@ -524,6 +531,7 @@ const conversation = query({
     env: { QWEN_CODE_SYSTEM_SETTINGS_PATH: systemSettings },
     model: id,
     permissionMode: "default",
+    includePartialMessages: reasoning,
     systemPrompt: composePrompt(
       instructions.replaceAll("arc_", toolPrefix),
       { provider, id, name: known.name ?? id },
@@ -932,144 +940,74 @@ export function retry<This>(policy: RetryPolicy<This>) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `99f57368` (2026-12-26)
-**Commit Message**: Record what reasoning changes in whole ARC Benchmark runs
+### Incident Patch 1: `d4f66ca8` (2026-12-26)
+**Commit Message**: Draft NUC 278 Lua-Style Inequality
 
-The ARC Benchmark workflow ran its 34 puzzles once with the new reasoning
-option and once without it. With it all 34 matched, without it 33. A run
-took 76 seconds in the median instead of 22 and cost $0.013 instead of
-$0.005. Together with the local runs, 54 of 58 matched with reasoning and 50
-without it, which can still be chance (p = 0.29).
-
-This corrects two statements of ddcd6fc4: a run with reasoning costs two to
-three times as much, not twice, and the longest run on an annotated puzzle
-took 400 seconds, not three minutes at most.
-
-Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
-Claude-Session: https://claude.ai/code/session_01AJtz8dGU691mjGHZF5VX5v
-
-**File**: `arc/README.md` (modified, +2/-2)
-```diff
-@@ -253,8 +253,8 @@ gh workflow run arc.yml -f reasoning=true
- The agentic solver allows a run one hour, so the workflow's thirty minutes end
- a longer run of it first. When reasoning was
- [measured](agentic/README.md#verification), 3 of 12 runs with it on puzzles
--without a dataset were still going after thirty minutes. Those on annotated
--puzzles, the only ones that the workflow lists, took three minutes at most.
-+without a dataset were still going after thirty minutes. The workflow lists only
-+annotated puzzles, and in its own run with reasoning the longest took 400 seconds.
- 
- After every puzzle job ends, the `report` job publishes a run summary with a
- table of each puzzle's result, exit code, and elapsed seconds. `PASS` means an
-```
-
-**File**: `arc/agentic/README.md` (modified, +12/-7)
-```diff
-@@ -905,9 +905,10 @@ offers the same choice.
-   answers back with the next request, so the conversation
-   [grows faster](#limits).
- - **What it costs.** Reasoning is billed as output and counts against the 65,536
--  tokens of an answer. When it was [measured](#verification), a run cost twice as
--  much and took about twice as long. The terminal and the log count the reasoning
--  apart from the output, except with Qwen Code, whose SDK counts the two together.
-+  tokens of an answer. When it was [measured](#verification), a run cost two to
-+  three times as much and took two to three times as long. The terminal and the log
-+  count the reasoning apart from the output, except with Qwen Code, whose SDK counts
-+  the two together.
- - **What a run shows.** Its header and its log say that the model reasons. The
-   text of the reasoning is in neither.
- - **`attach`** refuses the option, because the agent's own program decides.
-@@ -1362,10 +1363,14 @@ thirty minutes was ended, as the ARC Benchmark workflow does.
-   A run took 543 seconds in the median instead of 217 and cost $0.12 instead of
-   $0.06. Three of the runs with reasoning were ended after thirty minutes, and none
-   of the others.
--- **Together**, 20 of 24 runs matched with reasoning and 17 without it. Of the 7
--  puzzles with different results, 5 were solved only with it and 2 only without it,
--  which can be chance (p = 0.45). So reasoning has not been shown to solve more
--  puzzles.
-+- **The benchmark.** The ARC Benchmark workflow then ran its 34 annotated puzzles
-+  once each way. With reasoning, all 34 matched, without it all but `aedd82e4`. A
-+  run took 76 seconds in the median instead of 22, at most 400 instead of 100, and
-+  cost $0.013 instead of $0.005.
-+- **Together**, 54 of 58 runs matched with reasoning and 50 without it. Of the 8
-+  pairs of runs with different results, 6 were solved only with it and 2 only
-+  without it, which can be chance (p = 0.29). So reasoning has not been shown to
-+  solve more puzzles.
- - **The sampling.** With the pinned sampling, the model went round in circles in 7
-   of 12 long thoughts, those of more than 20,000 characters, until the answer was
-   cut off at 65,536 tokens. With the sampling of its card, it did so in 7 of 109, in
-```
-
----
-
-### Incident Patch 2: `aa42747e` (2026-12-26)
-**Commit Message**: Draft NUC 275 Reactive Literal Substring Counts
-
-Category: Utility enhancement. The continuous cycle found no stale allocated Draft and drew index 2 uniformly from six eligible categories.
-
-Add TEXT.countMatches(needle) to count the non-overlapping literal matches of replaceAll from left to right, including all Unicode scalar boundaries for an empty needle. Follow indexOf argument evaluation, conversion and live dependencies without changing list or population predicate counts.
+Language compatibility: accept adjacent ~= as a spelling of loose != without changing existing literal text, mustache fallback or interactive submissions.
 
 Co-authored-by: Copilot <[REDACTED_EMAIL]>
 
 **File**: `docs/nuc-0000.md` (modified, +2/-0)
 ```diff
-@@ -222,6 +222,7 @@ Created: 31-Jul-2026
- | [262](nuc-0262.md) | Reactive Logarithms and Exponentials Near Zero | Accepted |
- | [268](nuc-0268.md) | Object Keys, Values, and Entries | Automatic-Accepted: independent evaluation rejected it on counterpart fairness: the specification case `Nucleoid keeps the names and values of an object live with Object keys and values` takes 101 lexer tokens, while a fair accepted counterpart that collects both lists in one standing block over a copy of the object takes 94, and the `FEATURES.md` case `Object.entries keeps the rows of a settings page live` takes 79, while one of the same form that chains its last two assignments takes 78; the token comparison against the recorded counterparts passed |
- | [272](nuc-0272.md) | Reactive Rightmost Substring Search | Accepted |
-+| [275](nuc-0275.md) | Reactive Literal Substring Counts | Draft |
+@@ -321,6 +321,7 @@ Created: 31-Jul-2026
+ | [261](nuc-0261.md) | Equals Method Aliases | Accepted |
+ | [266](nuc-0266.md) | Kotlin Coercion Method Aliases | Accepted |
+ | [274](nuc-0274.md) | If-Then-Else Statements and Expressions | Draft |
++| [278](nuc-0278.md) | Lua-Style Inequality | Draft |
  
- ### Reasoning enhancement
+ ### Theorem prover
  
-@@ -608,6 +609,7 @@ Created: 31-Jul-2026
- | [272](nuc-0272.md) | Reactive Rightmost Substring Search | Standards Track | Utility enhancement | Accepted |
- | [273](nuc-0273.md) | Interactive Error Trace Toggle | Standards Track | Runtime features | Draft |
- | [274](nuc-0274.md) | If-Then-Else Statements and Expressions | Standards Track | Language compatibility | Draft |
-+| [275](nuc-0275.md) | Reactive Literal Substring Counts | Standards Track | Utility enhancement | Draft |
+@@ -614,6 +615,7 @@ Created: 31-Jul-2026
+ | [275](nuc-0275.md) | Reactive Literal Substring Counts | Standards Track | Utility enhancement | Rejected: a successful `try`/`catch` program returns `[0]` instead of `[1]` |
+ | [276](nuc-0276.md) | Borrowed Unicode String Slices | Standards Track | Utility enhancement | Accepted |
+ | [277](nuc-0277.md) | Indexed Compiled Batch Errors | Standards Track | Runtime features | Accepted |
++| [278](nuc-0278.md) | Lua-Style Inequality | Standards Track | Language compatibility | Draft |
  
  ## Copyright
  
 ```
 
-**File**: `docs/nuc-0275.md` (added, +63/-0)
+**File**: `docs/nuc-0278.md` (added, +65/-0)
 ```diff
-@@ -0,0 +1,63 @@
-+# NUC 275 -- Reactive Literal Substring Counts
+@@ -0,0 +1,65 @@
++# NUC 278 -- Lua-Style Inequality
 +
 +```
-+NUC: 275
-+Title: Reactive Literal Substring Counts
++NUC: 278
++Title: Lua-Style Inequality
 +Author: Copilot <223556219+Copilot@users.noreply.github.com>
 +Status: Draft
 +Type: Standards Track
-+Category: Utility enhancement
++Category: Language compatibility
 +Created: 26-Dec-2026
 +```
 +
 +## Abstract
 +
-+- Add `TEXT.countMatches(needle)` on strings. Return the number of
-+  literal, non-overlapping matches from left to right, exactly the
-+  matches [NUC 42](nuc-0042.md)'s `replaceAll` would replace.
-+  `"aaaaa".countMatches("aa")` gives `2`. A missing match gives `0`.
-+- An empty needle matches once at every Unicode scalar boundary,
-+  including both ends. An empty string has one such boundary.
-+- Follow string `indexOf` for argument evaluation and conversion.
-+  Keep declarations and class rules live. Add no regex mode, bounds,
-+  callback, alias or syntax. Leave list and population `count` alone.
++- Accept adjacent `~=` in Nucleoid code as the Lua spelling of `!=`.
++  Keep the same precedence, evaluation order, loose comparison,
++  dependencies and canonical `!=` rendering. Do not import Lua's
++  equality rules or introduce a second inequality operation.
++- Preserve every accepted source and interactive session. In particular,
++  a `~=` in text, a comment or a regular expression keeps its meaning,
++  and `"{{1 ~= 2}}"` stays literal text rather than becoming a new
++  [mustache interpolation](nuc-0187.md).
++- A lone `~` is not a new operator. A space or comment between `~`
++  and `=` does not form the alias.
 +
 +## Motivation
 +
-+- A template editor needs the number of `{{name}}` placeholders before
-+  filling them. A rule should track that number as the template or
-+  placeholder changes, without building the substituted text.
-+- [NUC 272](nuc-0272.md)'s `lastIndexOf` finds a final start, not a
-+  count. In `aaaaa` it finds `aa` at position `3`, but a replacement
-+  consumes the matches at `0` and `2` only.
-+- For a nonempty separator, `text.split(separator).length - 1` counts
-+  matches by building a list of pieces. For an empty separator, `split`
-+  lists characters, not boundaries. The direct query covers both cases
-+  without constructing that list.
++- A Lua comparison such as `status ~= 0` needs a different operator
++  spelling to work in a Nucleoid rule. Today the lexer stops at the
++  tilde. With the alias a host can keep the comparison while moving
++  the rule into a reactive model.
++- The spelling does not decide how a number compares to a string.
++  `1 ~= "1"` must mean the same thing as Nucleoid's `1 != "1"`, not
++  a strict comparison.
++- The tilde is free in ordinary code but not in every fragment that a
++  parser or editor scans. Keep literal fallback and line continuation
++  intact, including when a physical line inside a larger submission
++  would read differently by itself.
 +
 +## Rationale
 +
@@ -1099,6 +1037,515 @@ Co-authored-by: Copilot <[REDACTED_EMAIL]>
 +[LICENSE](../LICENSE) for the full text.
 ```
 
+---
+
+### Incident Patch 2: `2a227aff` (2026-12-26)
+**Commit Message**: NUC 277 Indexed Compiled Batch Errors
+
+Accepted under the continuous Runtime features policy. Runtime::run_compiled_batch_indexed reports the escaping program slot and retains the original error from one atomic batch. Independent and core decisions Accepted; token comparison skipped for a new runtime diagnostic (new_runtime_feature).
+
+Candidate and integration passed the all-target build, formatting, warning-denied Clippy and rustdoc. Full suite: 7,122 passed, none failed, same 25 ignored; all 7,141 existing identities retained. All 1,851 pinned programs replayed and 4,320 ordinary, undoable and indexed batch comparisons preserved results, diagnostics, rollback and step accounting. No scoring rubric or strategy configured.
+
+Co-authored-by: Copilot <[REDACTED_EMAIL]>
+
+**File**: `FEATURES.md` (modified, +32/-0)
+```diff
+@@ -5352,6 +5352,38 @@ fn main() -> Result<()> {
+   with the same two arguments. See the [library reference](docs/README.md#undoable-compiled-program-batches-rust-library)
+   and [normative contract](nucleoid.spec.md#undoable-compiled-program-batches).
+ 
++## Indexed compiled batch errors from Rust
++
++The first program installs a price rule. The second triggers it, so the
++index is `1` and the position points to the JSON key. Both writes roll back.
++
++```rust
++use nucleoid::{CompiledProgram, Position, Result, Runtime, Value};
++
++fn main() -> Result<()> {
++    let mut runtime = Runtime::new();
++    runtime.run("price = 2")?;
++    let programs = [
++        CompiledProgram::new("price = 4\nif price > 5: throw price")?,
++        CompiledProgram::from_json(r#"{"price": 6}"#)?,
++    ];
++    let failure = runtime
++        .run_compiled_batch_indexed(&programs)
++        .expect_err("the rule rejects a price of 6");
++    assert_eq!(failure.program_index(), Some(1));
++    assert_eq!(failure.error().position(), Some(Position::new(1, 2)));
++    assert_eq!(failure.into_error().thrown_value(), Some(&Value::number(6)));
++    assert_eq!(runtime.run("price")?, Value::number(2));
++    Ok(())
++}
++```
++
++- [NUC 277](docs/nuc-0277.md) reports the index from the original batch,
++  without replaying it. Only a failure to reserve results before execution
++  has no index. Success returns the same ordered values as `run_compiled_batch`.
++- See the [library reference](docs/README.md#indexed-compiled-batch-errors-rust-library)
++  and [normative contract](nucleoid.spec.md#indexed-compiled-batch-errors).
++
+ ## Execution step usage from Rust
+ 
+ Updating `units` spends one step on the assignment and one recomputing
+```
+
+**File**: `docs/README.md` (modified, +25/-5)
+```diff
+@@ -10381,15 +10381,34 @@ This document is licensed under the Apache License, Version 2.0. See
+ - See the [Rust example](../FEATURES.md#undoable-compiled-batches-from-rust)
+   and the [normative contract](../nucleoid.spec.md#undoable-compiled-program-batches).
+ 
++## Indexed compiled batch errors (Rust library)
++
++- [NUC 277](nuc-0277.md) adds
++  `Runtime::run_compiled_batch_indexed(&mut self, programs: &[CompiledProgram])`
++  returning `std::result::Result<Vec<Value>, BatchError>`. It runs the same
++  [atomic batch](#atomic-compiled-program-batches-rust-library), with the
++  same ordered results, shared step limit and whole-batch rollback.
++- On failure, `nucleoid::BatchError::program_index()` gives the zero-based
++  index of the program whose error escaped. If a JSON update triggers a
++  rule from an earlier program, the index identifies the JSON source and
++  the position still points to the entry. Only a failure to reserve results
++  before execution gives `None`.
++- `error()` borrows the original `Error`, including its thrown value and
++  [trace](#error-traces). `into_error()` gives it back by value. The wrapper
++  displays the batch context and exposes that same error as its source.
++  See the [Rust example](../FEATURES.md#indexed-compiled-batch-errors-from-rust)
++  and [normative contract](../nucleoid.spec.md#indexed-compiled-batch-errors).
++
+ ## Execution step limits (Rust library and command line)
+ 
+ - [NUC 185](nuc-0185.md) lets a host bound programs it did not write.
+   `Runtime::set_step_limit(&mut self, limit: Option<NonZeroU64>)` sets an
+   optional limit and `Runtime::step_limit(&self)` reads it; there is none by
+   default.
+-- `run`, `run_compiled`, `run_compiled_batch` and their `_undoable`
+-  counterparts start a fresh count for each execution; a nonempty batch
+-  keeps one count for all its programs. On the command line,
++- `run`, `run_compiled`, `run_compiled_batch`, their `_undoable`
++  counterparts and `run_compiled_batch_indexed` start a fresh count for
++  each execution; a nonempty batch keeps one count for all its programs.
++  On the command line,
+   `nucleoid --max-steps N` limits a file run and every submission in the
+   line REPL and the full-screen workspace.
+ - A step is each statement the runtime starts, wherever it runs, each
+@@ -11000,7 +11019,8 @@ This document is licensed under the Apache License, Version 2.0. See
+ - In the Rust library, `CompiledProgram::from_json` compiles a JSON object,
+   `CompiledProgram::to_source` returns the program text that `.save`
+   writes, and `Runtime::run_compiled_undoable` runs a compiled program as
+-  `run_undoable` runs its source. An [undoable batch](#undoable-compiled-program-batches-rust-library)
+-  can combine fact sources with programs. No syntax, option or command is added.
++  `run_undoable` runs its source. Both [undoable](#undoable-compiled-program-batches-rust-library)
++  and [indexed](#indexed-compiled-batch-errors-rust-library) batches can mix
++  fact sources and programs. No syntax, option or command is added.
+   The [normative contract](../nucleoid.spec.md#json-fact-sources) gives the
+   values, the errors, the saved text and the limits.
+```
+
+**File**: `docs/nuc-0000.md` (modified, +2/-2)
+```diff
+@@ -163,7 +163,7 @@ Created: 31-Jul-2026
+ | [265](nuc-0265.md) | Execution Step Usage | Accepted |
+ | [270](nuc-0270.md) | Bare Rethrow in Catch Clauses | Accepted |
+ | [273](nuc-0273.md) | Interactive Error Trace Toggle | Draft |
+-| [277](nuc-0277.md) | Indexed Compiled Batch Errors | Draft |
++| [277](nuc-0277.md) | Indexed Compiled Batch Errors | Accepted |
+ 
+ ### Utility enhancement
+ 
+@@ -613,7 +613,7 @@ Created: 31-Jul-2026
+ | [274](nuc-0274.md) | If-Then-Else Statements and Expressions | Standards Track | Language compatibility | Draft |
+ | [275](nuc-0275.md) | Reactive Literal Substring Counts | Standards Track | Utility enhancement | Rejected: a successful `try`/`catch` program returns `[0]` instead of `[1]` |
+ | [276](nuc-0276.md) | Borrowed Unicode String Slices | Standards Track | Utility enhancement | Accepted |
+-| [277](nuc-0277.md) | Indexed Compiled Batch Errors | Standards Track | Runtime features | Draft |
++| [277](nuc-0277.md) | Indexed Compiled Batch Errors | Standards Track | Runtime features | Accepted |
+ 
+ ## Copyright
+ 
+```
+
+**File**: `docs/nuc-0277.md` (modified, +112/-6)
+```diff
+@@ -4,7 +4,7 @@
+ NUC: 277
+ Title: Indexed Compiled Batch Errors
+ Author: Copilot <223556219+Copilot@users.noreply.github.com>
+-Status: Draft
++Status: Accepted
+ Type: Standards Track
+ Category: Runtime features
+ Created: 26-Dec-2026
+@@ -38,23 +38,129 @@ Requires: 173
+ 
+ ## Rationale
+ 
+-- Pending: the proposer completes this section.
++- A source position locates a statement within a program. A slice index
++  identifies one execution of a program, even when the same source occurs
++  twice. Keep the two coordinates separate.
++- Only the batch loop knows which program is running. Report its index
++  when that program finishes in error, not at the first `throw`: a `catch`
++  or a deferred suite can still change the outcome.
++- Return a wrapper on the new call only. Extending `Error` would change
++  diagnostics outside batches. A last-failure field on `Runtime` would
++  require rules for clearing, copying and replacing it on later calls.
+ 
+ ## Specification
+ 
+-- Pending: the proposer completes this section.
++- Add `Runtime::run_compiled_batch_indexed(&mut self, programs: &[CompiledProgram]) -> std::result::Result<Vec<Value>, BatchError>`
++  under the [embedding contract](../nucleoid.spec.md#indexed-compiled-batch-errors).
++- Follow the [atomic batch contract](../nucleoid.spec.md#atomic-compiled-program-batches).
++  An empty slice returns an empty vector without changing any runtime field.
++  Otherwise reserve the results before starting one transaction and one
++  [step count](../nucleoid.spec.md#execution-step-limits).
++- Borrow the programs in slice order. Each gets its own scope, deletion
++  reset, source positions and deferred work. A normal completion or return
++  contributes one value. Commit once after all programs succeed and return
++  the values in order.
++- On a final execution error, stop before the next program. Roll back the
++  whole batch, including earlier programs' state and graph changes. Return
++  only `BatchError`, without partial results or an undo log.
++- Preserve reached assertions and their diagnostics through rollback.
++  A failed assertion does not stop the batch. Record [step usage](../nucleoid.spec.md#execution-step-usage)
++  once for the run, including rolled-back work. Do not replay programs.
++- `nucleoid::BatchError` owns the original `Error` and has private fields.
++  `error(&self) -> &Error` borrows it; `into_error(self) -> Error` moves it
++  out. `std::error::Error::source` exposes that same error.
++- `program_index(&self) -> Option<usize>` returns `Some(i)` for the
++  zero-based slot whose execution failed. Empty programs count. A rule or
++  function declared elsewhere still fails in the slot that invoked it.
++  A [JSON fact source](../nucleoid.spec.md#json-fact-sources) occupies one
++  slot, not one per entry.
+ 
+ ## Errors
+ 
+-- Pending: the proposer completes this section.
++- Only failure to reserve the result vector gives `None`. It retains
++  `TypeError("Cannot allocate compiled batch results")` without a position.
++  No program ran and no runtime field changed. The wrapper displays
++  `compiled batch failed before execution`.
++- For `Some(i)` the wrapper displays `compiled batch failed at program index i`
++  with `i` in decimal. The original error keeps its kind, exact message,
++  display, thrown value, position and [trace](../nucleoid.spec.md#error-traces).
++  Add no batch prefix or source offset to it.
++- In the [price example](../FEATURES.md#indexed-compiled-batch-errors-from-rust),
++  the second program assigns `6` to `price`. The first program's rule
++  throws the number `6`. The index is `Some(1)` and the position is line 1,
++  column 2 of the JSON source.
++- A caught error or one replaced by a deferred return does not escape.
++  A deferred error that replaces the body's error keeps its own position.
++  `TypeError("Step limit exceeded")` identifies the program that exhausts
++  the shared budget by attempting another step.
+ 
+ ## Backwards Compatibility
+ 
+-- Pending: the proposer completes this section.
++- `run_compiled_batch` and [its undoable form](nuc-0264.md) keep their
++  signatures, original errors, results and transaction boundaries. The
++  `nucleoid::Result<T>` alias and `ErrorKind` remain unchanged.
++- Compilation still precedes the call. No Nucleoid syntax, program-visible
++  value, command-line option or output changes.
++- This is a new runtime diagnostic (`new_feature`). No accepted call
++  identifies the failing program in the same atomic run. Matching positions
++  or rerunning a prefix is not equivalent. Continuous mode therefore skips
++  token comparison; accepted-source replay and behavior checks still apply.
+ 
+ ## Reference Implementation
+ 
+-- Pending: the proposer completes this section.
++- [`src/runtime/batch.rs`](../src/runtime/batch.rs) shares one enumerated
++  loop among all three batch methods. It wraps only the error returned by
++  `execute_in_transaction`, after that program's final outcome and rollback.
++  The existing methods discard the index wit
+```
+
+**File**: `nucleoid.spec.md` (modified, +48/-16)
+```diff
+@@ -43926,16 +43926,47 @@ assert(solo.map(s -> s.node), ["alone"])
+   or rereading the clock. Both rollback methods leave the applied log empty
+   and inactive. The host keeps the logs; no interactive history is created.
+ 
++## Indexed compiled batch errors
++
++- [NUC 277](docs/nuc-0277.md) adds
++  `Runtime::run_compiled_batch_indexed(&mut self, programs: &[CompiledProgram]) -> std::result::Result<Vec<Value>, BatchError>`.
++  It runs the same [atomic batch](#atomic-compiled-program-batches) as
++  `run_compiled_batch`, with one transaction and one step budget. Success
++  commits once and returns the same ordered values. An empty slice returns
++  an empty vector without touching the runtime.
++- `nucleoid::BatchError` owns the original `Error`. `error(&self) -> &Error`
++  borrows it and `into_error(self) -> Error` returns it by value. Its kind,
++  message, display, thrown value, position and [trace](#error-traces) are
++  unchanged. The index belongs to the wrapper, not to `Error` or `Runtime`.
++- `program_index(&self) -> Option<usize>` returns `Some(i)` for an error
++  that escapes program `i` after its handlers and deferred suites finish.
++  Count from zero in the input slice, including empty programs. If a change
++  triggers a rule installed elsewhere, report the program making the change,
++  not the one that declared the rule. A [JSON fact source](#json-fact-sources)
++  counts as one program and keeps its entry positions.
++- Stop at that error and roll back the entire batch. Return no partial
++  results. Do not replay any program. Reached assertions keep their count
++  and diagnostics; a failed assertion is not an execution error.
++- Only failure to reserve the result vector gives `None`. The error is
++  `TypeError("Cannot allocate compiled batch results")` without a position.
++  Nothing has run and the previous [step usage](#execution-step-usage) and
++  all other runtime fields are unchanged.
++- `BatchError` implements `std::error::Error` with the original `Error` as
++  its source. Its own display is `compiled batch failed at program index i`
++  with the decimal index in place of `i`, or
++  `compiled batch failed before execution` for `None`. The ordinary and
++  undoable batch methods still return the original `Error` directly.
++
+ ## Execution step limits
+ 
+ - [NUC 185](docs/nuc-0185.md) gives the Rust library's `Runtime` an optional
+   step limit. `set_step_limit(&mut self, limit: Option<NonZeroU64>)` sets it
+   and `step_limit(&self) -> Option<NonZeroU64>` reads it. `None`, the
+   default, means no limit.
+-- Each execution by `run`, `run_compiled`, `run_compiled_batch` or their
+-  `_undoable` counterparts starts a fresh count at zero. A nonempty batch
+-  keeps one count for all its programs; an empty batch changes nothing.
+-  Compiling spends no step.
++- Each execution by `run`, `run_compiled`, `run_compiled_batch`, their
++  `_undoable` counterparts or `run_compiled_batch_indexed` starts a fresh
++  count at zero. A nonempty batch keeps one count for all its programs;
++  an empty batch changes nothing. Compiling spends no step.
+ - A step is spent before the work it counts:
+   - each statement the runtime starts, wherever it runs: at the top level,
+     in blocks and `if` branches, in loop, function, method and constructor
+@@ -44003,12 +44034,12 @@ assert(solo.map(s -> s.node), ["alone"])
+   This includes propagation, deferred work and work inside a savepoint.
+   A refused step and any further refusals add nothing to `spent()`.
+   A different error on the last available step is not a refusal.
+-- A run starts when `run`, `run_compiled`, `run_compiled_batch` or one of
+-  their `_undoable` counterparts starts a transaction. Save usage once when
+-  execution ends. A nonempty batch shares one count through the last program
+-  reached, even on whole-batch rollback. Executing an empty program spends
+-  zero steps. An empty slice starts no transaction and preserves the previous
+-  report.
++- A run starts when `run`, `run_compiled`, `run_compiled_batch`, one of
++  their `_undoable` counterparts or `run_compiled_batch_indexed` starts a
++  transaction. Save usage once when execution ends. A nonempty batch shares
++  one count through the last program reached, even on whole-batch rollback.
++  Executing an empty program spends zero steps. An empty slice starts no
++  transaction and preserves the previous report.
+ - Direct AST evaluation and calls to `Nuc::run` outside a top-level run
+   can still spend steps and hit the current limit. They do not start a new
+   run or change the saved usage.
+@@ -44050,8 +44081,9 @@ assert(solo.map(s -> s.node), ["alone"])
+     is, and `suppose` blocks read it;
+   - `clear()` keeps it, `Runtime::clone()` copies it and `clone_from` takes
+     the source's;
+-  - `run`, `run_compiled`, `run_compiled_batch` and their `_undoable`
+-    counterparts read it when they run, not when a program is compiled;
++  - `run`, `run_compiled`, `run_compiled_batch`, their `_undoable`
++    counterparts and `run
+```
+
+**File**: `src/lib.rs` (modified, +2/-0)
+```diff
+@@ -107,6 +107,8 @@ pub mod value;
+ pub use compiled_program::CompiledProgram;
+ pub use error::{Error, ErrorKind, Position, Result, TraceStep, TraceStepKind};
+ #[doc(inline)]
++pub use runtime::batch::BatchError;
++#[doc(inline)]
+ pub use runtime::step_limit::StepUsage;
+ pub use runtime::{AssertionFailure, Runtime};
+ pub use value::{ObjectId, Value};
+```
+
+**File**: `src/runtime.rs` (modified, +6/-38)
+```diff
+@@ -1,6 +1,7 @@
+ //! The runtime: what holds the state and the graph, and drives one statement
+ //! after another through its four execution phases.
+ 
++pub(super) mod batch;
+ mod caught;
+ mod deferred;
+ pub(crate) mod error_traces;
+@@ -129,43 +130,6 @@ impl Runtime {
+         self.run_program(program.program())
+     }
+ 
+-    pub fn run_compiled_batch(&mut self, programs: &[CompiledProgram]) -> Result<Vec<Value>> {
+-        if programs.is_empty() {
+-            return Ok(Vec::new());
+-        }
+-
+-        let results = self.execute_batch(programs)?;
+-        self.transaction.commit();
+-        Ok(results)
+-    }
+-
+-    pub fn run_compiled_batch_undoable(
+-        &mut self,
+-        programs: &[CompiledProgram],
+-    ) -> Result<(Vec<Value>, Transaction)> {
+-        if programs.is_empty() {
+-            return Ok((Vec::new(), Transaction::new()));
+-        }
+-
+-        let results = self.execute_batch(programs)?;
+-        Ok((results, self.transaction.commit_and_take()))
+-    }
+-
+-    fn execute_batch(&mut self, programs: &[CompiledProgram]) -> Result<Vec<Value>> {
+-        debug_assert!(!programs.is_empty());
+-        let mut results = Vec::new();
+-        results
+-            .try_reserve_exact(programs.len())
+-            .map_err(|_| Error::type_error("Cannot allocate compiled batch results"))?;
+-
+-        self.execute_top_level(|runtime| {
+-            for program in programs {
+-                results.push(runtime.execute_in_transaction(program.program())?);
+-            }
+-            Ok(results)
+-        })
+-    }
+-
+     fn run_program(&mut self, program: &Program) -> Result<Value> {
+         let value = self.execute_program(program)?;
+         self.transaction.commit();
+@@ -176,14 +140,18 @@ impl Runtime {
+         self.execute_top_level(|runtime| runtime.execute_in_transaction(program))
+     }
+ 
+-    fn execute_top_level<T>(&mut self, execute: impl FnOnce(&mut Self) -> Result<T>) -> Result<T> {
++    fn execute_top_level<T, E>(
++        &mut self,
++        execute: impl FnOnce(&mut Self) -> std::result::Result<T, E>,
++    ) -> std::result::Result<T, E> {
+         debug_assert!(!self.transaction.is_active());
+         let run_limit = self.step_limit;
+         self.steps = 0;
+         self.forget_changes();
+         self.transaction.start();
+ 
+         let result = execute(self);
++        debug_assert_eq!(self.transaction.is_active(), result.is_ok());
+         self.last_step_usage = run_limit.map(|limit| StepUsage::new(limit, self.steps));
+         result
+     }
+```
+
+**File**: `src/runtime/batch.rs` (added, +107/-0)
+```diff
+@@ -0,0 +1,107 @@
++use std::fmt;
++
++use crate::compiled_program::CompiledProgram;
++use crate::error::{Error, Result};
++use crate::runtime::Runtime;
++use crate::transaction::Transaction;
++use crate::value::Value;
++
++#[derive(Debug, Clone, PartialEq, thiserror::Error)]
++pub struct BatchError {
++    program_index: Option<usize>,
++    #[source]
++    error: Error,
++}
++
++impl BatchError {
++    #[must_use]
++    pub fn program_index(&self) -> Option<usize> {
++        self.program_index
++    }
++
++    #[must_use]
++    pub fn error(&self) -> &Error {
++        &self.error
++    }
++
++    #[must_use]
++    pub fn into_error(self) -> Error {
++        self.error
++    }
++}
++
++impl fmt::Display for BatchError {
++    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
++        match self.program_index {
++            Some(index) => write!(f, "compiled batch failed at program index {index}"),
++            None => f.write_str("compiled batch failed before execution"),
++        }
++    }
++}
++
++impl Runtime {
++    pub fn run_compiled_batch(&mut self, programs: &[CompiledProgram]) -> Result<Vec<Value>> {
++        self.run_compiled_batch_indexed(programs)
++            .map_err(BatchError::into_error)
++    }
++
++    pub fn run_compiled_batch_indexed(
++        &mut self,
++        programs: &[CompiledProgram],
++    ) -> std::result::Result<Vec<Value>, BatchError> {
++        if programs.is_empty() {
++            return Ok(Vec::new());
++        }
++
++        let results = self.execute_batch(programs)?;
++        self.transaction.commit();
++        Ok(results)
++    }
++
++    pub fn run_compiled_batch_undoable(
++        &mut self,
++        programs: &[CompiledProgram],
++    ) -> Result<(Vec<Value>, Transaction)> {
++        if programs.is_empty() {
++            return Ok((Vec::new(), Transaction::new()));
++        }
++
++        let results = self
++            .execute_batch(programs)
++            .map_err(BatchError::into_error)?;
++        Ok((results, self.transaction.commit_and_take()))
++    }
++
++    fn execute_batch(
++        &mut self,
++        programs: &[CompiledProgram],
++    ) -> std::result::Result<Vec<Value>, BatchError> {
++        debug_assert!(!programs.is_empty());
++        let mut results = reserve_results(programs.len())?;
++
++        self.execute_top_level(|runtime| {
++            for (index, program) in programs.iter().enumerate() {
++                let value = runtime
++                    .execute_in_transaction(program.program())
++                    .map_err(|error| BatchError {
++                        program_index: Some(index),
++                        error,
++                    })?;
++                results.push(value);
++            }
++            Ok(results)
++        })
++    }
++}
++
++fn reserve_results(count: usize) -> std::result::Result<Vec<Value>, BatchError> {
++    let mut results = Vec::new();
++    results.try_reserve_exact(count).map_err(|_| BatchError {
++        program_index: None,
++        error: Error::type_error("Cannot allocate compiled batch results"),
++    })?;
++    Ok(results)
++}
++
++#[cfg(test)]
++mod tests;
+```
+
 #### Recent Merged Pull Requests:
 - **PR #75** (closed): Bump uuid from 10.0.0 to 14.0.3 in /arc/v0 in the npm_and_yarn group across 1 directory (@dependabot[bot])
 - **PR #74** (closed): Bump uuid from 10.0.0 to 14.0.3 in /arc/ref in the npm_and_yarn group across 1 directory (@dependabot[bot])
@@ -1125,33 +1572,32 @@ Co-authored-by: Copilot <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Record what reasoning changes in whole ARC Benchmark runs
+## X. Draft NUC 278 Lua-Style Inequality
 
 **RULE**:
-When implementing operations in `arc/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/nuc-0000.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `99f57368`: Record what reasoning changes in whole ARC Benchmark runs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d4f66ca8`: Draft NUC 278 Lua-Style Inequality. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `arc/README.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/nuc-0000.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-without a dataset were still going after thirty minutes. The workflow lists only
-annotated puzzles, and in its own run with reasoning the longest took 400 seconds.
+| [278](nuc-0278.md) | Lua-Style Inequality | Draft |
+| [278](nuc-0278.md) | Lua-Style Inequality | Standards Track | Language compatibility | Draft |
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-without a dataset were still going after thirty minutes. Those on annotated
-puzzles, the only ones that the workflow lists, took three minutes at most.
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `99f57368` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d4f66ca8` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

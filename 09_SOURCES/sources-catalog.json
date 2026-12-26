@@ -365,8 +365,8 @@
     "sourceUrl": "https://huggingface.co/Viggle/Qwen-Image-2.1-viggle-turbo",
     "sourceVersion": "hf-viggle-qwen-image-2.1-viggle-turbo",
     "license": "Open-Source",
-    "contentHash": "5289b043e735673543892fc9092eacae2e9d1d51e198269c95e4705f1f71ab9c",
-    "lastHarvestedAt": "2026-12-23T20:47:08.729Z",
+    "contentHash": "aeb3af7511adaa94e9b9ee7513a9ff764065bdea2bf6b74f78771b02b81e2574",
+    "lastHarvestedAt": "2026-12-26T15:18:18.092Z",
     "learningId": "learn-huggingface-viggle-qwen-image-2-1-viggle-turbo"
   },
   "hf-qwen-qwen-image-2.1-turbo": {
@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "5f7b3cc7",
+    "sourceVersion": "d4f66ca8",
     "license": "Apache-2.0",
-    "contentHash": "bf256d3699ec1d7f421bed82dc8800a5d404aabfb48148111777ce58058e4fc4",
-    "lastHarvestedAt": "2026-12-26T13:40:44.432Z",
+    "contentHash": "dd246d25994dfcff198e65a2d685c5cb17bbf0c58b225649bdc32dd32aca7c47",
+    "lastHarvestedAt": "2026-12-26T15:18:35.855Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -7293,10 +7293,10 @@
     "repository": "alibaba/zvec",
     "platform": "github",
     "sourceUrl": "https://github.com/alibaba/zvec",
-    "sourceVersion": "f18a6538",
+    "sourceVersion": "c565d212",
     "license": "Apache-2.0",
-    "contentHash": "e3339876b54fca3696f69e2e27dfbe987e61a642f3ac190ee8a4ac298c6a838f",
-    "lastHarvestedAt": "2026-12-25T05:03:41.495Z",
+    "contentHash": "44ffcf66b7b3f8bd7ad8ce2abd2cbfa2ea29b0068003233cedd1955b73f2cbb3",
+    "lastHarvestedAt": "2026-12-26T15:18:33.073Z",
     "learningId": "learn-github-alibaba-zvec"
   },
   "zenbu-labs-terminal-browser": {

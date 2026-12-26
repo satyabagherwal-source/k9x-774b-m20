@@ -22045,3 +22045,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-prism-ml-ternary-bonsai-2-27b-gguf` | `https://huggingface.co/prism-ml/Ternary-Bonsai-2-27B-gguf` | `hf-prism-m` | Multi-dimensional audit evidence | 2026-12-26T15:02:42.510Z |
 | `learn-github-pubkey-rxdb` | `https://github.com/pubkey/rxdb` | `90d2816c` | Multi-dimensional audit evidence | 2026-12-26T15:02:49.967Z |
 | `learn-dom-d-c9c74a33` | `project://hf-sauers-daughter-eim1` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-sauers-daughter-eim1-learnings.md` | 2026-12-26T15:03:29.102Z |
+| `learn-huggingface-viggle-qwen-image-2-1-viggle-turbo` | `https://huggingface.co/Viggle/Qwen-Image-2.1-viggle-turbo` | `hf-viggle-` | Multi-dimensional audit evidence | 2026-12-26T15:18:18.092Z |
+| `learn-github-alibaba-zvec` | `https://github.com/alibaba/zvec` | `c565d212` | Multi-dimensional audit evidence | 2026-12-26T15:18:33.073Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `d4f66ca8` | Multi-dimensional audit evidence | 2026-12-26T15:18:35.855Z |
+| `learn-dom-h-34a66bee` | `project://alibaba-zvec` | `c565d212` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/alibaba-zvec-learnings.md` | 2026-12-26T15:19:14.281Z |

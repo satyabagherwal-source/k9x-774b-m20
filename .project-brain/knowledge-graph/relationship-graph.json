@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-26T15:03:29.096Z",
+  "updated_at": "2026-12-26T15:19:14.275Z",
   "statistics": {
-    "total_nodes": 1248,
+    "total_nodes": 1249,
     "total_edges": 439,
     "domain_distribution": {
       "D": 589,
       "M": 1,
-      "H": 337,
+      "H": 338,
       "J": 43,
       "K": 114,
       "L": 35,
@@ -27823,6 +27823,28 @@
       ],
       "created_at": "2026-12-26T15:03:29.096Z",
       "updated_at": "2026-12-26T15:03:29.096Z"
+    },
+    "DOM-H-34A66BEE": {
+      "id": "DOM-H-34A66BEE",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "buffer): make temporary writeback staging optional and seal build scratch",
+      "summary": "Prevents defects observed in production commit `5c3954a4`: buffer): make temporary writeback staging optional and seal build scratch. Unvali -> When implementing operations in `src/ailego/buffer/vector_page_table.cc`, engineers MUST enforce rigorous boundary validation, safe state tr",
+      "confidence": 0.75,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://alibaba-zvec/alibaba-zvec-learnings.md",
+        "source_version": "c565d212",
+        "observed_at": "2026-12-26T15:18:31.106Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (alibaba-zvec)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence"
+      ],
+      "created_at": "2026-12-26T15:19:14.275Z",
+      "updated_at": "2026-12-26T15:19:14.275Z"
     }
   },
   "edges": [

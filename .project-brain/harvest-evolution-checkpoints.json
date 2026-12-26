@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-26T15:03:39.902Z",
+  "last_updated": "2026-12-26T15:19:19.720Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-26T13:40:51.944Z",
@@ -773,7 +773,7 @@
       "staged_for_review": 1
     },
     "nucleoidai-nucleoid-learnings.md": {
-      "processed_at": "2026-12-26T12:08:39.945Z",
+      "processed_at": "2026-12-26T15:19:16.176Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1878,7 +1878,7 @@
       "staged_for_review": 1
     },
     "hf-viggle-qwen-image-2.1-viggle-turbo-learnings.md": {
-      "processed_at": "2026-12-23T20:47:35.158Z",
+      "processed_at": "2026-12-26T15:18:40.330Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -2153,9 +2153,9 @@
       "staged_for_review": 1
     },
     "alibaba-zvec-learnings.md": {
-      "processed_at": "2026-12-25T05:03:49.223Z",
-      "promoted_canonical": 0,
-      "staged_for_review": 1
+      "processed_at": "2026-12-26T15:19:14.281Z",
+      "promoted_canonical": 1,
+      "staged_for_review": 0
     },
     "hf-google-electra-base-discriminator-learnings.md": {
       "processed_at": "2026-12-24T03:48:39.420Z",
@@ -5383,7 +5383,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 13941,
-  "total_canonical_promoted": 1232,
-  "total_staged_for_review": 10306
+  "total_dossiers_evaluated": 13944,
+  "total_canonical_promoted": 1233,
+  "total_staged_for_review": 10307
 }

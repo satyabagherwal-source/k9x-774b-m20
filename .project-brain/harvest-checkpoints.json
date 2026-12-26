@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-26T15:02:49.979Z",
+  "last_updated": "2026-12-26T15:18:35.865Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -440,14 +440,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-viggle-qwen-image-2-1-viggle-turbo",
-      "content_hash": "5289b043e735673543892fc9092eacae2e9d1d51e198269c95e4705f1f71ab9c",
-      "verified_at": "2026-12-23T20:47:08.741Z",
+      "content_hash": "aeb3af7511adaa94e9b9ee7513a9ff764065bdea2bf6b74f78771b02b81e2574",
+      "verified_at": "2026-12-26T15:18:18.102Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-23T20:47:08.741Z"
+      "last_updated": "2026-12-26T15:18:18.102Z"
     },
     "XingChen-AGI/Xing4.0-29B-A4B": {
       "repository": "XingChen-AGI/Xing4.0-29B-A4B",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "bf256d3699ec1d7f421bed82dc8800a5d404aabfb48148111777ce58058e4fc4",
-      "verified_at": "2026-12-26T13:40:44.441Z",
+      "content_hash": "dd246d25994dfcff198e65a2d685c5cb17bbf0c58b225649bdc32dd32aca7c47",
+      "verified_at": "2026-12-26T15:18:35.864Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-26T13:40:44.441Z"
+      "last_updated": "2026-12-26T15:18:35.864Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -10986,14 +10986,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-alibaba-zvec",
-      "content_hash": "e3339876b54fca3696f69e2e27dfbe987e61a642f3ac190ee8a4ac298c6a838f",
-      "verified_at": "2026-12-25T05:03:41.504Z",
+      "content_hash": "44ffcf66b7b3f8bd7ad8ce2abd2cbfa2ea29b0068003233cedd1955b73f2cbb3",
+      "verified_at": "2026-12-26T15:18:33.082Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-25T05:03:41.504Z"
+      "last_updated": "2026-12-26T15:18:33.082Z"
     },
     "zenbu-labs/terminal-browser": {
       "repository": "zenbu-labs/terminal-browser",

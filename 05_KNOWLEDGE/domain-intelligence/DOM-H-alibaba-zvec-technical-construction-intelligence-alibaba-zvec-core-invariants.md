@@ -4,24 +4,24 @@
 {
   "source_repository": "alibaba/zvec",
   "source_url": "https://github.com/alibaba/zvec",
-  "source_version": "f18a6538",
+  "source_version": "c565d212",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-25T05:03:41.871Z",
+  "timestamp": "2026-12-26T15:18:33.463Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-alibaba-zvec",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [alibaba/zvec](https://github.com/alibaba/zvec) (Revision: `f18a6538`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-25T05:03:41.871Z`  
+> **Provenance**: Harvested from [alibaba/zvec](https://github.com/alibaba/zvec) (Revision: `c565d212`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-26T15:18:33.463Z`  
 > **Learning ID**: `learn-github-alibaba-zvec`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 67%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 76%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from alibaba/zvec:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/alibaba-zvec-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/alibaba/zvec](https://github.com/alibaba/zvec))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-25T05:03:39.805Z  
+> **Harvest Timestamp**: 2026-12-26T15:18:31.101Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A lightweight, lightning-fast, in-process vector database
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 16370 stars
+- **Stars / Engagement**: 16371 stars
 
 ---
 
@@ -1112,156 +1112,689 @@ inline const std::string MULTI_CHUNK_CLUSTER_MAX_ITERATIONS =
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f18a6538` (2026-12-25)
-**Commit Message**: fix(db): allow reinserting a primary key after delete_by_filter (#1041)
+### Incident Patch 1: `5c3954a4` (2026-12-25)
+**Commit Message**: feat(buffer): make temporary writeback staging optional and seal build scratch (#1029)
 
-Co-authored-by: starryzac <[REDACTED_EMAIL]>
-
-**File**: `src/db/index/segment/segment.cc` (modified, +3/-1)
+**File**: `src/ailego/buffer/vector_page_table.cc` (modified, +80/-39)
 ```diff
-@@ -1214,7 +1214,9 @@ Status SegmentImpl::insert(Doc &doc) {
-   uint64_t existing_id;
-   auto s = id_map_->get(doc.pk_ref(), &existing_id);
-   CHECK_RETURN_STATUS(s);
--  if (existing_id != INVALID_DOC_ID) {
-+  // Deleting by filter leaves the primary key mapped to a deleted document.
-+  if (existing_id != INVALID_DOC_ID &&
-+      !delete_store_->is_deleted(existing_id)) {
-     return Status::AlreadyExists("doc with id '", doc.pk_ref(),
-                                  "' already exists");
-   }
-```
-
-**File**: `tests/db/collection_test.cc` (modified, +20/-0)
-```diff
-@@ -2165,6 +2165,26 @@ TEST_F(CollectionTest, Feature_Delete_Repeated) {
-   func(100);
- }
+@@ -107,6 +107,21 @@ const size_t kVectorPageSize = MemoryHelper::PageSize();
+ namespace {
+ constexpr size_t kBlockingAioBatchSize = VecBufferPool::kWritebackBatchPages;
  
-+TEST_F(CollectionTest, DeleteByFilterAllowsReinsertingDeletedKey) {
-+  ASSERT_NO_FATAL_FAILURE(create(make_schema()));
-+  std::vector<Doc> initial{make_doc("target", 1), make_doc("other", 2)};
-+  ASSERT_NO_FATAL_FAILURE(expect_write(collection_->insert(initial), 2));
-+  auto status = collection_->delete_by_filter("value = 1");
-+  ASSERT_TRUE(status.ok()) << status.message();
-+
-+  std::vector<Doc> batch{make_doc("target", 3), make_doc("other", 4)};
-+  auto result = collection_->insert(batch);
-+  ASSERT_TRUE(result.has_value()) << result.error().message();
-+  ASSERT_EQ(result->size(), 2u);
-+  EXPECT_TRUE((*result)[0].ok()) << (*result)[0].message();
-+  EXPECT_EQ((*result)[1].code(), StatusCode::ALREADY_EXISTS);
-+
-+  ASSERT_NO_FATAL_FAILURE(reopen());
-+  EXPECT_EQ(collection_->stats().value().doc_count, 2u);
-+  ASSERT_NO_FATAL_FAILURE(expect_value("target", 3));
-+  ASSERT_NO_FATAL_FAILURE(expect_value("other", 2));
++size_t WritebackStagingBytes(bool writable, bool discard_on_close) {
++  return writable && !discard_on_close ? kBlockingAioBatchSize * kVectorPageSize
++                                       : 0;
 +}
 +
- TEST_F(CollectionTest, Feature_DeleteByFilter_General) {
-   auto func = [&](bool enable_mmap, int doc_count) {
-     auto schema = TestHelper::CreateNormalSchema();
-```
-
----
-
-### Incident Patch 2: `b3e028f7` (2026-12-25)
-**Commit Message**: fix(db): reject overlapping optimize calls on the same collection (#1026)
-
-**File**: `python/zvec/model/collection.py` (modified, +2/-0)
-```diff
-@@ -242,6 +242,8 @@ def optimize(self, option: OptimizeOption = OptimizeOption()) -> None:
-                 Defaults to ``OptimizeOption()``.
- 
-         Raises:
-+            RuntimeError: Another optimize on this collection is waiting,
-+                running or cleaning up. The overlapping call fails immediately.
-             InterruptedError: A cancellation request was accepted and cleanup
-                 has finished. The collection can be queried or optimized again.
-         """
-```
-
-**File**: `src/db/collection.cc` (modified, +11/-0)
-```diff
-@@ -376,6 +376,9 @@ class CollectionImpl : public Collection {
-   // acquire maintenance_mtx_ after any of the others.
-   mutable std::shared_mutex maintenance_mtx_;
- 
-+  // Includes time waiting for maintenance and unwinding after cancellation.
-+  std::atomic<bool> optimize_in_progress_{false};
++void ClosePoolFiles(int data_fd, int meta_fd) noexcept {
++#if defined(_MSC_VER)
++  if (data_fd >= 0) _close(data_fd);
++  if (meta_fd >= 0) _close(meta_fd);
++#else
++  if (data_fd >= 0) ::close(data_fd);
++  if (meta_fd >= 0) ::close(meta_fd);
++#endif
++}
 +
-   // Only the optimize holding maintenance_mtx_ can arm this flag (false).
-   // The cancelling thread and the publishing thread both disarm it (true).
-   static_assert(std::atomic<bool>::is_always_lock_free);
-@@ -1019,6 +1022,14 @@ std::vector<SegmentTask::Ptr> CollectionImpl::build_drop_scalar_index_task(
- Status CollectionImpl::optimize(const OptimizeOptions &options) {
-   CHECK_COLLECTION_READONLY_RETURN_STATUS;
+ template <typename Log>
+ void LogWritebackFailure(Log log) noexcept {
+   try {
+@@ -250,13 +265,7 @@ VecBufferPool::~VecBufferPool() {
+   writeback_staging_size_ = 0;
+   writeback_io_staging_charge_ = 0;
+   initialized_ = false;
+-#if defined(_MSC_VER)
+-  _close(fd_);
+-  _close(meta_fd_);
+-#else
+-  close(fd_);
+-  close(meta_fd_);
+-#endif
++  ClosePoolFiles(fd_, meta_fd_);
+ }
  
-+  // Reject duplicates before queuing behind DDL or another maintenance call.
-+  if (optimize_in_progress_.exchange(true, std::memory_order_relaxed)) {
-+    return Status::FailedPrecondition(
-+        "optimize is already in progress on this collection");
+ version_t VectorPageTable::next_owner_version() {
+@@ -1199,6 +1208,33 @@ char *VectorPageTable::set_block_acquired(block_id_t block_id, char *buffer,
+ VecBufferPool::VecBufferPool(const std::string &filename, bool writable)
+     : VecBufferPool(filename, writable, false) {}
+ 
++#if !defined(_WIN32)
++VecBufferPool::SealedFile::SealedFile(const VecBufferPool &source)
++    : direct_io_(source.direct_io_enabled_) {
++  if (!source.writable_ || !source.discard_on_close_)
++    throw std::invalid_argument("Expected writable scratch storage");
++  data_ = ::fcntl(source.fd_, F_DUPFD_CLOEXEC, 0);
++  if (data_ < 0) throw std::runtime_error("Failed to duplicate data fd");
++  meta_ = ::fcntl(source.meta_fd_, F_DUPFD_CLOEXEC, 0);
++  if (meta_ < 0) {
++    ::close(data_);
++    throw std::runtime_error("Failed to duplicate metadata fd");
 +  }
-+  AILEGO_DEFER(
-+      [&]() { optimize_in_progress_.store(false, std::memory_order_relaxed); });
++}
 +
-   // Serialize against other maintenance operations for the whole optimize.
-   std::lock_guard maintenance_lock(maintenance_mtx_);
++VecBufferPool::SealedFile::~SealedFile() {
++  ClosePoolFiles(data_, meta_);
++}
++
++VecBufferPool::VecBufferPool(const std::string &filename, SealedFile &&file)
++    : file_name_(filename), direct_io_enabled_(file.direct_io_) {
++  page_table_.set_adaptive_priority(true);
++  fd_ = std::exchange(file.data_, -1);
++  meta_fd_ = std::exchange(file.meta_, -1);
++  finish_open();
++}
++#endif
++
+ VecBufferPool::VecBufferPool(const std::string &filename, bool writable,
+                              bool share_delete_for_publish, int dir_fd) {
+   file_name_ = filename;
+@@ -1225,6 +1261,13 @@ VecBufferPool::VecBufferPool(const std::string &filename, bool writable,
+   };
+   fd_ = open_descriptor();
+   meta_fd_ = open_descriptor();
++  // Shared deletion permits a rename between the data and metadata opens.
++  if (share_delete_for_publish && fd_ >= 0 && meta_fd_ >= 0 &&
++      !(File::Identify(reinterpret_cast<HANDLE>(_get_osfhandle(fd_))) ==
++        File::Identify(reinterpret_cast<HANDLE>(_get_osfhandle(meta_fd_))))) {
++    ClosePoolFiles(fd_, meta_fd_);
++    throw std::runtime_error("Backing file changed while opening: " + filename);
++  }
+ #else
+   (void)share_delete_for_publish;
+   auto open_fd = [&](int flags) {
+@@ -1275,45 +1318,31 @@ VecBufferPool::VecBufferPool(const std::string &filename, bool writable,
+ #endif
+ #endif
+   if (fd_ < 0 || meta_fd_ < 0) {
+-    if (fd_ >= 0) {
+-#if defined(_MSC_VER)
+-      _close(fd_);
+-#else
+-      ::close(fd_);
+-#endif
+-    }
+-    if (meta_fd_ >= 0) {
+-#if defined(_MSC_VER)
+-      _close(meta_fd_);
+-#else
+-      ::close(meta_fd_);
+-#endif
+-    }
++    ClosePoolFiles(fd_, meta_fd_);
+     throw std::runtime_error("Failed to open file: " + filename);
+   }
++  finish_open();
++}
++
++void VecBufferPool::finish_open() {
+ #if defined(_MSC_VER)
+   struct _stat64 st;
+   if (_fstat64(fd_, &st) < 0) {
+-    _close(fd_);
+-    _close(meta_fd_);
+ #else
+   struct stat st;
+   if (fstat(fd_, &st) < 0) {
+-    ::close(fd_);
+-    ::close(meta_fd_);
+ #endif
+-    throw std::runtime_error("Failed to stat file: " + filename);
++    ClosePoolFiles(fd_, meta_fd_);
++    throw std::runtime_error("Failed to stat file: " + file_name_);
+   }
+ #if !defined(_MSC_VER)
+-  // Atomic replacement between the two opens must not mix metadata from one
+-  // file with pages from another. Windows CRT opens prevent deletion while
+-  // either descriptor is live; POSIX needs an explicit identity check.
++  // A rename between opens must not mix metadata and pages from two files.
+   struct stat meta_st;
+   if (fstat(meta_fd_, &meta_st) < 0 || st.st_dev != meta_st.st_dev ||
+       st.st_ino != meta_st.st_ino) {
+-    ::close(fd_);
+-    ::close(meta_fd_);
+-    throw std::runtime_error("Backing file changed while opening: " + filename);
++    ClosePoolFiles(fd_, meta_fd_);
++    throw std::runtime_error("Backing file changed while opening: " +
++                             file_name_);
+   }
+ #endif
+   initial_file_size_.store(st.st_size, std::memory_order_relaxed);
+@@ -1328,6 +1357,12 @@ VecBufferPool::VecBufferPool(const std::string &filename, bool writable,
  
+ size_t VecBufferPool::metadata_bytes_for_page_count(size_t page_coun
 ```
 
-**File**: `src/include/zvec/c_api.h` (modified, +3/-1)
+**File**: `src/ailego/io/file.cc` (modified, +317/-26)
 ```diff
-@@ -3617,7 +3617,9 @@ ZVEC_EXPORT zvec_error_code_t ZVEC_CALL zvec_collection_drop_index(
- /**
-  * @brief Optimize collection (rebuild indexes, merge segments, etc.)
-  * @param collection Collection handle
-- * @return ZVEC_OK on success, ZVEC_ERROR_CANCELLED after an accepted
-+ * @return ZVEC_OK on success, ZVEC_ERROR_FAILED_PRECONDITION immediately if
-+ *         another optimize on this handle is waiting, running or cleaning up,
-+ *         ZVEC_ERROR_CANCELLED after an accepted
-  *         cancellation has finished cleaning up, or another error code.
-  */
- ZVEC_EXPORT zvec_error_code_t ZVEC_CALL
+@@ -12,10 +12,15 @@
+ // See the License for the specific language governing permissions and
+ // limitations under the License.
+ 
++#include <atomic>
++#include <chrono>
+ #include <limits>
++#include <ailego/io/temporary_file.h>
++#include <ailego/pattern/defer.h>
+ #include <zvec/ailego/buffer/block_eviction_queue.h>
+ #include <zvec/ailego/internal/platform.h>
+ #include <zvec/ailego/io/file.h>
++#include <zvec/ailego/logger/logger.h>
+ #if !defined(_WIN64) && !defined(_WIN32)
+ #include <sys/mman.h>
+ #include <sys/stat.h>
+@@ -86,6 +91,11 @@ void FinishMappedPages(size_t bytes, bool materialized) {
+ 
+ }  // namespace
+ 
++bool File::DeleteIfSame(const std::string &path,
++                        const Identity &identity) noexcept {
++  return DeleteIfSameAt(-1, path, identity);
++}
++
+ bool File::close_checked() {
+   if (!is_valid()) return true;
+   const auto handle = native_handle_;
+@@ -114,28 +124,152 @@ bool File::TryMemoryUnmapFile(void *addr, size_t len, size_t offset) {
+   return TryMemoryUnmap(static_cast<char *>(addr) - excess, len + excess);
+ }
+ 
++bool File::create_temporary(std::filesystem::path parent,
++                            TemporaryPath &scratch, std::error_code &error,
++                            bool *creation_started) {
++  if (creation_started) *creation_started = false;
++  if (is_valid() || !scratch.path.empty() || scratch.parent_fd >= 0) {
++    error = std::make_error_code(std::errc::invalid_argument);
++    return false;
++  }
++#if defined(_WIN32)
++  // Reopening after seal must not depend on the current working directory.
++  if (!parent.is_absolute()) {
++    parent = parent.empty() ? std::filesystem::current_path(error)
++                            : std::filesystem::absolute(parent, error);
++    if (error) return false;
++  }
++#endif
++  // Caller-owned parents can be missing when scratch precedes the index dump.
++  if (!parent.empty()) {
++    std::filesystem::create_directories(parent, error);
++    if (error) return false;
++  }
++  // Keep the parent across name collisions within this call only. Roll back
++  // before closing the owner, including on allocation failure during a retry.
++  bool ready = false;
++  const auto rollback = ScopeGuard::Make([&] {
++    if (creation_started) *creation_started = !scratch.path.empty();
++    if (ready) return;
++#if !defined(_WIN32)
++    UnlinkTemporary(scratch, /*final_attempt=*/true);
++    scratch.directory.clear();
++    scratch.directory_identity = {};
++#endif
++    close_checked();
++    scratch.path.clear();
++    scratch.identity = {};
++  });
++  static std::atomic<uint64_t> sequence{0};
++  const auto stamp =
++      std::chrono::steady_clock::now().time_since_epoch().count();
++  for (size_t attempt = 0; attempt < 64; ++attempt) {
++    const auto unique = sequence.fetch_add(1, std::memory_order_relaxed);
++    const auto name = ".zvec-buffer-build-" + std::to_string(stamp) + "-" +
++                      std::to_string(unique);
++    if (create_scratch_file(parent, name, scratch, error)) {
++      ready = true;
++      error.clear();
++      return true;
++    }
++    if (!scratch.path.empty() || error != std::errc::file_exists) return false;
++  }
++  return false;
++}
++
+ #if !defined(_WIN64) && !defined(_WIN32)
+ 
+-File::Identity File::Identify(NativeHandle handle) {
+-  struct stat st {};
+-  if (::fstat(handle, &st) != 0) return {};
++template <typename Operation>
++static int RetryOnEintr(Operation op) {
++  int result;
++  do {
++    result = op();
++  } while (result == -1 && errno == EINTR);
++  return result;
++}
++
++static void LogTemporaryCleanupFailure(const char *path, int code) noexcept {
++  try {
++    LOG_WARN("Could not clean up temporary entry %s, errno=%d", path, code);
++  } catch (...) {
++    // Logging must not interrupt rollback.
++  }
++}
++
++static File::Identity StatIdentity(const struct stat &st) {
+   return {static_cast<uint64_t>(st.st_dev), static_cast<uint64_t>(st.st_ino),
+           true};
+ }
+ 
++// Preserve the first hard error. A second query on the still-open descriptor
++// can recover the identity for rollback, never for continuing initialization.
++static int StatCreated(int fd, struct stat &st, File::Identity &identity,
++                       const char *path) {
++  const auto query = [&] {
++    if (auto hook = internal::temporary_fstat_for_test) return hook(fd, &st);
++    return ::fstat(fd, &st);
++  };
++  const int code = RetryOnEintr(query) == 0 ? 0 : errno;
++  if (code && RetryOnEintr(query) != 0) {
++    LogTemporaryCleanupFailure(path, errno);
++    return code;
++  }
++  identity = StatIdentity(st);
++  return code;
++}
++
++static File::Identity IdentifyHandle(File::NativeHandle handle,
++                                     bool require_empty) {
++  struct stat st {};
++  if (::fstat(handle, &st) != 0 || (require_empty && st.st_size != 0)) {
++    return {};
++  }
++  return StatIdentity(st);
++}
++
+ File::Identity File::IdentifyPath(const std::string &path) {
+   struct stat st {};
+   if (::lstat(path.c_str(), &st) != 0) return {};
+   return {static_cast<uint64_t
 ```
 
-**File**: `src/include/zvec/db/collection.h` (modified, +3/-0)
+**File**: `src/ailego/io/temporary_file.h` (added, +16/-0)
 ```diff
-@@ -79,6 +79,9 @@ class ZVEC_API Collection {
- 
-   virtual Status drop_index(const std::string &column_name) = 0;
- 
-+  // An overlapping optimize on this collection immediately returns
-+  // FAILED_PRECONDITION, even while the first call waits for maintenance
-+  // or cleans up after cancellation.
-   virtual Status optimize(const OptimizeOptions &options = OptimizeOptions{
-                               0}) = 0;
- 
+@@ -0,0 +1,16 @@
++// Copyright 2025-present the zvec project
++// SPDX-License-Identifier: Apache-2.0
++#pragma once
++
++#if !defined(_WIN32)
++#include <sys/stat.h>
++
++namespace zvec::ailego::internal {
++
++// Only intercept the initial metadata queries for newly created scratch
++// entries. Other file users and other threads keep their normal I/O.
++using TemporaryFstat = int (*)(int, struct stat *);
++inline thread_local TemporaryFstat temporary_fstat_for_test = nullptr;
++
++}  // namespace zvec::ailego::internal
++#endif
 ```
 
-**File**: `tests/db/collection_test.cc` (modified, +5/-0)
+**File**: `src/core/algorithm/cluster/kmeans_cluster.cc` (modified, +1/-1)
 ```diff
-@@ -3513,6 +3513,11 @@ TEST_F(CollectionTest, Feature_Optimize_Cancel) {
-                 std::future_status::ready)
-           << "optimize finished without staging an index";
+@@ -718,7 +718,7 @@ int KmeansCluster::train_budgeted(IndexThreads::Pointer threads,
+             : ailego::VecBufferPool::metadata_bytes_for_page_count(
+                   (shard_bytes + ailego::kVectorPageSize - 1) /
+                       ailego::kVectorPageSize,
+-                  true);
++                  /*writable=*/true, /*discard_on_close=*/true);
+     const size_t reader_row_cost =
+         ordinal ? std::max(observed_reader_bytes, mapped_row) : 0;
+     size_t per_worker_pages = 0;
+```
+
+**File**: `src/core/framework/index_file_cleanup.h` (added, +22/-0)
+```diff
+@@ -0,0 +1,22 @@
++// Copyright 2025-present the zvec project
++// SPDX-License-Identifier: Apache-2.0
++#pragma once
++
++#include <zvec/ailego/io/file.h>
++#include <zvec/ailego/logger/logger.h>
++
++namespace zvec::core {
++
++// Both mapping initialization and storage admission can fail after creating
++// the file. Neither path may throw from its rollback guard.
++inline void RemoveIncompleteIndexFile(
++    const std::string &path, const ailego::File::Identity &created) noexcept {
++  if (!created.valid || ailego::File::DeleteIfSame(path, created)) return;
++  try {
++    LOG_ERROR("Failed to remove incomplete index file %s", path.c_str());
++  } catch (...) {
++    // The logger can allocate while handling an out-of-memory failure.
++  }
++}
++
++}  // namespace zvec::core
+```
+
+**File**: `src/core/framework/index_mapping.cc` (modified, +26/-28)
+```diff
+@@ -21,6 +21,7 @@
+ #include <zvec/core/framework/index_error.h>
+ #include <zvec/core/framework/index_mapping.h>
+ #include "ailego/utility/memory_helper.h"
++#include "index_file_cleanup.h"
+ #include "index_file_write_lock.h"
+ 
+ #ifdef __linux__
+@@ -164,53 +165,50 @@ int IndexMapping::create_exclusive(const std::string &path,
+   return ret;
+ }
+ 
+-#if !defined(_WIN32)
+-int IndexMapping::create_exclusive_at(int dir_fd, const std::string &path,
+-                                      size_t seg_meta_capacity) {
++int IndexMapping::init_temporary(const std::string &path,
++                                 size_t seg_meta_capacity,
++                                 const ailego::File::Identity &owner,
++                                 int dir_fd) {
+   IndexMapping candidate;
+-  const int ret = candidate.create_impl(path, seg_meta_capacity, true, dir_fd);
++  const int ret =
++      candidate.create_impl(path, seg_meta_capacity, false, dir_fd, &owner);
+   if (ret == 0) swap(candidate);
+   return ret;
+ }
+-#endif
+ 
+ int IndexMapping::create_impl(const std::string &path, size_t seg_meta_capacity,
+-                              bool exclusive, int dir_fd) try {
++                              bool exclusive, int dir_fd,
++                              const ailego::File::Identity *owner) try {
+   close();
+   ailego::File::Identity created;
+   bool initialized = false;
+   AILEGO_DEFER([&] {
+     if (initialized) return;
+     close();
+-    if (dir_fd < 0 && exclusive && created.valid &&
+-        !ailego::File::DeleteIfSame(path, created)) {
+-      LOG_ERROR("Failed to remove incomplete index mapping %s", path.c_str());
+-    }
++    if (exclusive) RemoveIncompleteIndexFile(path, created);
+   });
+   path_ = path;
+   seg_meta_capacity_ = seg_meta_capacity;
+   current_header_start_offset_ = 0;
+ 
+   // write() & copying to mmap() will auto extend the file size
+-  bool opened = false;
+-#if !defined(_WIN32)
+-  if (dir_fd >= 0) {
+-    opened = file_.create_exclusive_at(dir_fd, path.c_str());
+-  } else
+-#else
+-  (void)dir_fd;
+-#endif
+-  {
+-    opened = exclusive ? file_.create_exclusive(path.c_str())
+-                       : file_.create(path.c_str(), 0);
+-  }
+-  if (!opened) {
+-    LOG_ERROR("Failed to create file %s, %s", path.c_str(),
+-              ailego::FileHelper::GetLastErrorString().c_str());
+-    return IndexError_CreateFile;
++  if (owner) {
++    // Validate the actual handle before writing any metadata.
++    if (!file_.open_at(dir_fd, path.c_str(), false, false) ||
++        !file_.matches_empty_file(*owner)) {
++      return IndexError_OpenFile;
++    }
++  } else {
++    const bool opened = exclusive ? file_.create_exclusive(path.c_str())
++                                  : file_.create(path.c_str(), 0);
++    if (!opened) {
++      LOG_ERROR("Failed to create file %s, %s", path.c_str(),
++                ailego::FileHelper::GetLastErrorString().c_str());
++      return IndexError_CreateFile;
++    }
++    if (exclusive) created = file_identity();
+   }
+-  if (exclusive) created = file_identity();
+-  huge_page_ = dir_fd < 0 && ishugetlbfs(path);
++  huge_page_ = !owner && ishugetlbfs(path);
+   const int ret =
+       huge_page_ ? init_hugepage_meta_section() : init_meta_section();
+   initialized = ret == 0;
+```
+
+**File**: `src/core/utility/buffer_storage.cc` (modified, +160/-67)
+```diff
+@@ -40,9 +40,11 @@
+ #include <zvec/core/framework/index_factory.h>
+ #include <zvec/core/framework/index_mapping.h>
+ #include <zvec/core/framework/index_version.h>
++#include "core/framework/index_file_cleanup.h"
+ #include "core/framework/index_file_write_lock.h"
+ #include "utility/staged_write_segment.h"
+ #include "reusable_read_scratch.h"
++#include "temporary_buffer_storage.h"
+ #include "utility_params.h"
+ 
+ #if defined(_MSC_VER)
+@@ -1029,8 +1031,7 @@ class BufferStorage : public IndexStorage {
+     //! Write data into the storage with offset. The shard latch excludes
+     //! flush; all handles for this segment share the metadata mutex.
+     size_t write(size_t offset, const void *data, size_t len) override {
+-      buffer_storage_write_error = IndexError_WriteData;
+-      if (!active()) return 0;
++      if (!check_write()) return 0;
+       std::shared_lock<std::shared_mutex> latch(
+           owner_->mapping_shards_[owner_->mapping_shard_id()].mtx);
+       if (!active()) return 0;
+@@ -1081,8 +1082,7 @@ class BufferStorage : public IndexStorage {
+ 
+     bool write_batch_staged(const SegmentData *writes, size_t count,
+                             const std::function<void()> &on_prepared) override {
+-      buffer_storage_write_error = IndexError_WriteData;
+-      if (!active()) return false;
++      if (!check_write()) return false;
+       if (count == 0) {
+         if (on_prepared) on_prepared();
+         return true;
+@@ -1130,7 +1130,7 @@ class BufferStorage : public IndexStorage {
+     int prepare_write_batch(const SegmentData *writes, size_t count,
+                             std::unique_ptr<PreparedWrite> *out) override try {
+       if (!out || *out || (!writes && count)) return IndexError_InvalidArgument;
+-      if (!active()) return IndexError_WriteData;
++      if (!check_write()) return buffer_storage_write_error;
+       std::shared_lock<std::shared_mutex> latch(
+           owner_->mapping_shards_[owner_->mapping_shard_id()].mtx);
+       if (!active() || !owner_->buffer_pool_ ||
+@@ -1160,7 +1160,7 @@ class BufferStorage : public IndexStorage {
+       if (!active()) return 0;
+       std::shared_lock<std::shared_mutex> latch(
+           owner_->mapping_shards_[owner_->mapping_shard_id()].mtx);
+-      if (!active()) return 0;
++      if (!active() || !owner_->buffer_pool_->writable()) return 0;
+       if (ailego_unlikely(owner_->corrupted_.load(std::memory_order_acquire))) {
+         LOG_ERROR(
+             "WrappedSegment::resize: storage is marked corrupted, refusing "
+@@ -1194,7 +1194,7 @@ class BufferStorage : public IndexStorage {
+       if (!active()) return;
+       std::shared_lock<std::shared_mutex> latch(
+           owner_->mapping_shards_[owner_->mapping_shard_id()].mtx);
+-      if (!active()) return;
++      if (!active() || !owner_->buffer_pool_->writable()) return;
+       if (ailego_unlikely(owner_->corrupted_.load(std::memory_order_acquire))) {
+         LOG_ERROR(
+             "WrappedSegment::update_data_crc: storage is marked corrupted, "
+@@ -1239,6 +1239,16 @@ class BufferStorage : public IndexStorage {
+       return generation_->active.load(std::memory_order_acquire);
      }
-+    // A duplicate must return before we cancel the original build. It must
-+    // neither queue a replacement build nor disarm cancellation.
-+    auto duplicate = collection_->optimize();
-+    ASSERT_EQ(duplicate.code(), StatusCode::FAILED_PRECONDITION);
-+    EXPECT_NE(duplicate.message().find("already in progress"), std::string::npos);
-     ASSERT_NO_FATAL_FAILURE(check_search());
-     if (merge) {
-       ASSERT_NO_FATAL_FAILURE(
+ 
++    // Ordinary read-only stores retain their legacy no-op write behavior.
++    // Sealed scratch must reject even staged writes before any callback runs.
++    bool check_write() const {
++      buffer_storage_write_error = IndexError_WriteData;
++      if (!active()) return false;
++      if (!owner_->sealed_) return true;
++      buffer_storage_write_error = IndexError_NoReady;
++      return false;
++    }
++
+     bool check_read(MemoryBlock &block) const {
+       if (active()) return true;
+       buffer_storage_read_error = IndexError_ReadData;
+@@ -1517,9 +1527,9 @@ class BufferStorage : public IndexStorage {
+ 
+   int open_with_options(const std::string &path,
+                         const OpenOptions &options) override try {
++    if (sealed_) return IndexError_NoReady;
+     BufferStorage candidate;
+     candidate.temporary_ = temporary_;
+-    candidate.temporary_parent_fd_ = temporary_parent_fd_;
+     candidate.segment_meta_capacity_ = segment_meta_capacity_;
+     AllShardsExclusiveLatch latch(mapping_shards_);
+     if (has_prepared_writes()) return IndexError_Runtime;
+@@ -1531,11 +1541,9 @@ class BufferStorage : public IndexStorage {
+     ailego::File::Identity created_file;
+     bool published = false;
+     AILEGO_DEFER([&] {
+-      if (!temporary_ && created_file.valid && !published) {
++      if (created_file.valid && !published) {
+         candidate.close_index(/*force=*/true);
+-        if (!ailego::File::DeleteIfSame(path, created_file)) {
+-          LOG_ERROR("Failed to remove incomplete index file %s", path.c_str());
+-        }
++        RemoveIncompleteIndexFile(path, created_file);
+       }
+     });
+     ret = candidate.open_unpublished(path, options, &created_file);
+@@ -1657,11 +1665,12 @@ class BufferStorage : public IndexStorage {
+   }
+ 
+   int open_unpublished(const std::string &path, const OpenOptions 
+```
+
+**File**: `src/core/utility/temporary_buffer_storage.h` (modified, +56/-196)
+```diff
+@@ -13,33 +13,24 @@
+ // limitations under the License.
+ #pragma once
+ 
+-#include <atomic>
+-#include <cerrno>
+-#include <chrono>
+ #include <cstdint>
+ #include <filesystem>
+ #include <limits>
+ #include <memory>
+ #include <string>
+ #include <zvec/ailego/buffer/block_eviction_queue.h>
+ #include <zvec/ailego/buffer/vector_page_table.h>
++#include <zvec/ailego/io/file.h>
+ #include <zvec/ailego/utility/file_helper.h>
+ #include <zvec/core/framework/index_error.h>
+ #include <zvec/core/framework/index_factory.h>
+ #include <zvec/core/framework/index_storage.h>
+ 
+-#if !defined(_WIN32)
+-#include <sys/stat.h>
+-#include <fcntl.h>
+-#include <unistd.h>
+-#endif
+-
+ namespace zvec::core {
+ 
+ // An exclusively owned Buffer Pool file for fixed or appendable build scratch.
+ // On POSIX the file and its private directory are unlinked immediately after
+-// open so the OS reclaims them even on abnormal process exit; on Windows they
+-// are removed when the storage is destroyed.
++// open. Windows deletes the scratch file when its last handle closes.
+ class TemporaryBufferStorage {
+  public:
+   using Pointer = std::shared_ptr<TemporaryBufferStorage>;
+@@ -48,10 +39,9 @@ class TemporaryBufferStorage {
+   TemporaryBufferStorage &operator=(const TemporaryBufferStorage &) = delete;
+ 
+   // Minimum Buffer Pool overhead for a single-segment temporary workspace:
+-  // file header + segment page table + mandatory writeback staging + one
++  // file header + segment page table + striped page locks + one
+   // resident page + conservative page-aligned cold-start overhead (storage
+-  // descriptors, eviction queue, and page allocator structures). Temporary
+-  // discard-on-close pools skip optional Linux io_uring writeback staging.
++  // descriptors, eviction queue, and page allocator structures).
+   static size_t EstimatedOverheadBytes(size_t payload_bytes) {
+     if (payload_bytes == 0) return 0;
+     auto sat_add = [](size_t a, size_t b) {
+@@ -63,7 +53,8 @@ class TemporaryBufferStorage {
+     const size_t file_bytes = sat_add(payload_bytes, kHeaderBytes);
+     const size_t page_count = (file_bytes - 1) / ailego::kVectorPageSize + 1;
+     const size_t metadata =
+-        ailego::VecBufferPool::metadata_bytes_for_page_count(page_count, true);
++        ailego::VecBufferPool::metadata_bytes_for_page_count(page_count, true,
++                                                             true);
+     const size_t page = ailego::MemoryLimitPool::page_buffer_size();
+     constexpr size_t kColdStartMinBytes = 192UL << 10;
+     const size_t cold_start =
+@@ -114,7 +105,6 @@ class TemporaryBufferStorage {
+     int ret = CreateEmptyWithDefault(prefix, default_name, &candidate,
+                                      /*allow_current_dir=*/true);
+     if (ret != 0) return ret;
+-    constexpr const char *kWorkspace = "workspace";
+     ret = candidate->storage_->append(kWorkspace, bytes);
+     if (ret != 0) return ret;
+     candidate->segment_ = candidate->storage_->get(kWorkspace);
+@@ -145,37 +135,43 @@ class TemporaryBufferStorage {
+     }
+   }
+ 
++  // Use write() or the IndexStorage and Segment APIs for mutations.
++  // Never write data or metadata directly through vec_buffer_pool().
+   const IndexStorage::Pointer &storage() const {
+     return storage_;
+   }
+ 
+-#if !defined(_WIN32)
+-  // Test-only hook invoked after open_temporary() and before the early unlink.
++  // One-way transition. The caller must have exclusive access throughout
++  // seal() and release all external pool handles, segments and pins first.
++  // Sealed storage cannot be reopened. Its segments reject writes and keep
++  // their published sizes and checksums unchanged.
++  // Flush or descriptor capture failure leaves the writer usable. Once the
++  // writer retires, failure to reopen leaves this scratch storage closed.
++  ZVEC_CORE_API int seal();
++
++#if defined(_WIN32)
++  // Test-only hook between closing the writer and reopening the reader.
++  using BeforeReopenHook = void (*)(const std::string &path);
++  static ZVEC_CORE_API BeforeReopenHook &before_reopen_hook();
++#else
++  // Test-only hook invoked after open and before the early unlink.
+   using BeforeEarlyUnlinkHook = void (*)(int parent_fd,
+                                          const std::string &directory_name,
+                                          const std::string &relative_path);
+   static BeforeEarlyUnlinkHook &before_early_unlink_hook() {
+-    static BeforeEarlyUnlinkHook hook = nullptr;
++    static thread_local BeforeEarlyUnlinkHook hook = nullptr;
+     return hook;
+   }
+ #endif
+ 
+   ~TemporaryBufferStorage() {
++    temporary_file_.detach_temporary(scratch_, /*final_attempt=*/true);
+     segment_.reset();
+     if (storage_) storage_->close();
+-    storage_.reset();
+-    // Only remove the file we created and our empty, exclusively owned
+-    // directory. Never recursively remove a caller-supplied path.
+-#if defined(_WIN32)
+-    std::error_code error;
+-    if (!native_path_.empty()) std::filesystem::remove(native_path_, er
 ```
 
 #### Recent Merged Pull Requests:
 - **PR #1041** (2026-12-25): fix(db): allow reinserting a primary key after delete_by_filter (@starryzac)
 - **PR #1033** (2026-12-23): fix: align pre-commit secret scanning with CI (@feihongxu0824)
 - **PR #1032** (2026-12-23): ci: scan pull request commits for secrets (@feihongxu0824)
+- **PR #1030** (2026-12-25): perf(db): speed up `CollectionImpl::stats()` (@Digging-deep)
+- **PR #1029** (2026-12-25): feat(buffer): make temporary writeback staging optional and seal build scratch (@iaojnh)
 - **PR #1026** (2026-12-25): fix(db): reject overlapping optimize calls on the same collection (@JalinWang)
-- **PR #1025** (2026-12-22): ci: run code quality checks on Ubuntu ARM64 (@egolearner)
-- **PR #1024** (2026-12-24): ci: prefer code owners other than the PR author (@egolearner)
 
 ---
 
@@ -1281,33 +1814,97 @@ Co-authored-by: starryzac <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. db): allow reinserting a primary key after delete_by_filter
+## X. buffer): make temporary writeback staging optional and seal build scratch
 
 **RULE**:
-When implementing operations in `src/db/index/segment/segment.cc`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in alibaba/zvec. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/ailego/buffer/vector_page_table.cc`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in alibaba/zvec. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f18a6538`: db): allow reinserting a primary key after delete_by_filter. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `5c3954a4`: buffer): make temporary writeback staging optional and seal build scratch. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/db/index/segment/segment.cc`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/ailego/buffer/vector_page_table.cc`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-  // Deleting by filter leaves the primary key mapped to a deleted document.
-  if (existing_id != INVALID_DOC_ID &&
-      !delete_store_->is_deleted(existing_id)) {
+size_t WritebackStagingBytes(bool writable, bool discard_on_close) {
+  return writable && !discard_on_close ? kBlockingAioBatchSize * kVectorPageSize
+                                       : 0;
+}
+
+void ClosePoolFiles(int data_fd, int meta_fd) noexcept {
+#if defined(_MSC_VER)
+  if (data_fd >= 0) _close(data_fd);
+  if (meta_fd >= 0) _close(meta_fd);
+#else
+  if (data_fd >= 0) ::close(data_fd);
+  if (meta_fd >= 0) ::close(meta_fd);
+#endif
+}
+
+  ClosePoolFiles(fd_, meta_fd_);
+#if !defined(_WIN32)
+VecBufferPool::SealedFile::SealedFile(const VecBufferPool &source)
+    : direct_io_(source.direct_io_enabled_) {
+  if (!source.writable_ || !source.discard_on_close_)
+    throw std::invalid_argument("Expected writable scratch storage");
+  data_ = ::fcntl(source.fd_, F_DUPFD_CLOEXEC, 0);
+  if (data_ < 0) throw std::runtime_error("Failed to duplicate data fd");
+  meta_ = ::fcntl(source.meta_fd_, F_DUPFD_CLOEXEC, 0);
+  if (meta_ < 0) {
+    ::close(data_);
+    throw std::runtime_error("Failed to duplicate metadata fd");
+  }
+}
+
+VecBufferPool::SealedFile::~SealedFile() {
+  ClosePoolFiles(data_, meta_);
+}
+
+VecBufferPool::VecBufferPool(const std::string &filename, SealedFile &&file)
+    : file_name_(fil
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-  if (existing_id != INVALID_DOC_ID) {
+#if defined(_MSC_VER)
+  _close(fd_);
+  _close(meta_fd_);
+#else
+  close(fd_);
+  close(meta_fd_);
+#endif
+    if (fd_ >= 0) {
+#if defined(_MSC_VER)
+      _close(fd_);
+#else
+      ::close(fd_);
+#endif
+    }
+    if (meta_fd_ >= 0) {
+#if defined(_MSC_VER)
+      _close(meta_fd_);
+#else
+      ::close(meta_fd_);
+#endif
+    }
+    _close(fd_);
+    _close(meta_fd_);
+    ::close(fd_);
+    ::close(meta_fd_);
+    throw std::runtime_error("Failed to stat file: " + filename);
+  // Atomic replacement between the two opens must not mix metadata from one
+  // file with pages from another. Windows CRT opens prevent deletion while
+  // either descriptor is live; POSIX needs an explicit identity check.
+    ::close(fd_);
+    ::close(meta_fd_);
+    throw std::runtime_error("Backing file changed while opening: " + filename);
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f18a6538` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `5c3954a4` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

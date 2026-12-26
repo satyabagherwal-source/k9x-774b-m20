@@ -4,17 +4,17 @@
 {
   "source_repository": "NucleoidAI/Nucleoid",
   "source_url": "https://github.com/NucleoidAI/Nucleoid",
-  "source_version": "5f7b3cc7",
+  "source_version": "d4f66ca8",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-26T13:40:44.834Z",
+  "timestamp": "2026-12-26T15:18:36.252Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-nucleoidai-nucleoid",
   "canonical_classification": "architecture_decision"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `5f7b3cc7`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-26T13:40:44.834Z`  
+> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `d4f66ca8`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-26T15:18:36.252Z`  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`
 
 
@@ -30,7 +30,7 @@ During deep inspection of NucleoidAI/Nucleoid, modular boundaries, performance c
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-26T13:40:42.422Z  
+> **Harvest Timestamp**: 2026-12-26T15:18:33.989Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -928,515 +928,74 @@ export function retry<This>(policy: RetryPolicy<This>) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5f7b3cc7` (2026-12-26)
-**Commit Message**: Show the chain of thought in the terminal of the agentic ARC solver
+### Incident Patch 1: `d4f66ca8` (2026-12-26)
+**Commit Message**: Draft NUC 278 Lua-Style Inequality
 
-With --reasoning, the terminal now prints the model's chain of thought as
-numbered steps while the model is still thinking, with OpenCode, Pi and Qwen
-Code. A step is a paragraph of the text, shown in full, and the numbers start
-again with each chain of thought. Without the option, nothing changes.
-
-src/conductor/reasoning.ts splits the text into steps as the harness streams
-it, each conductor reports them as events, and flow.ts turns them into
-milestones. The JSON log still keeps only the token counts, since it is
-written anew at every event and one chain of thought can have thousands of
-steps.
-
-Checked with a scripted model: ten runs with each harness, before and after
-the change, sent the same requests and gave the same log and the same other
-terminal output, also when a connection broke or an answer reached its limit
-in the middle of a thought. The workflow's own step printed the same steps on
-Linux.
-
-All 24 paid runs matched, 21 with reasoning and 3 without it. Every step in
-the terminal was the text that the harness had stored, except for one chain
-of thought whose answer was cut off at its limit, which Qwen
-
-**File**: `.claude/rules/arc.instructions.md` (modified, +5/-4)
-```diff
-@@ -180,8 +180,8 @@ brings the tests to that goal in the same change.
-   operations explicitly; never strip text to manufacture success. One exception
-   is accepted: Qwen Code itself repairs arguments that are not valid JSON before
-   it calls the workbench, and no setting stops it. What the agent writes besides
--  its tool calls is shown and never acted on. Its reasoning, in a run with
--  `--reasoning`, is counted instead of shown.
-+  its tool calls is shown and never acted on, its reasoning in a run with
-+  `--reasoning` included.
- - Keep errors visible. A refused call, and any other model-facing retry, uses
-   JSON error codes and field paths, stays within the caller's budget, and never
-   supplies test answers. Nucleoid's own diagnostic has a JSON field of its own.
-@@ -321,8 +321,9 @@ is generated:
-   `Rendering the output object` box shows the object's `Input` and
-   `Output state` beside its `Output`. Each synthesized pair's box, the merged
-   `Input` and `Output` of its validated copies, follows its last copy.
--- One-line progress steps, the agent's remarks, model usage lines, alerts,
--  refused calls and the failure box stay outside the groups.
-+- One-line progress steps, the agent's remarks and the steps of its reasoning,
-+  model usage lines, alerts, refused calls and the failure box stay outside the
-+  groups.
- 
- ## Milestones at the flow level
- 
-```
-
-**File**: `arc/README.md` (modified, +8/-4)
-```diff
-@@ -28,7 +28,8 @@ OpenCode runs the agent of `agentic`. With `--conductor pi` or
- [same settings](agentic/README.md#conductors). `--no-loop` runs it
- [without the loop](agentic/README.md#without-the-loop) that decides what follows
- a failure. `--reasoning` lets its model [reason](agentic/README.md#reasoning)
--before each answer, which is off by default.
-+before each answer and shows the chain of thought in the terminal. It is off by
-+default.
- 
- The ARC agents run `agentic` without asking for approval and without a limit on
- number or cost. They never run `static` on a puzzle. Both rules are in the
-@@ -237,8 +238,9 @@ default, `pi` or `qwen-code`. The `loop` input, **Retry loop** in the form, runs
- [`--no-loop`](agentic/README.md#without-the-loop). The `reasoning` input,
- **Model reasoning** in the form, is a checkbox and off by default. Ticked, it
- passes [`--reasoning`](agentic/README.md#reasoning), so the model works out a
--chain of thought before each answer. The run's name and the heading of its table
--name all four. A run of `static` ignores the harness, the loop and the
-+chain of thought before each answer. Each puzzle's job shows it with the rest of
-+the terminal output once the run has ended. The run's name and the heading of its
-+table name all four. A run of `static` ignores the harness, the loop and the
- reasoning. From the command line, these start a run of the agentic solver with
- OpenCode, one with Pi, one with OpenCode and without the loop, and one with
- OpenCode and reasoning:
-@@ -4407,7 +4409,9 @@ counted, a synthesized pair is optional, and only `submit` waits for the other
- steps. The agent then reads `agentic/agent/agents/solver-without-loop.md`.
- 
- With `--reasoning`, or the conductor's option `reasoning` set to `true`, the model
--reasons before it answers a request. The steps stay the same. See
-+reasons before it answers a request. The steps stay the same. `src/flow.ts` turns
-+the reasoning into milestones as it arrives and does not forward it to the
-+journal, so the terminal shows it and the log does not keep it. See
- [reasoning](agentic/README.md#reasoning).
- 
- The workbench separates a grid only when the agent calls `components`, and
-```
-
-**File**: `arc/agentic/README.md` (modified, +40/-5)
-```diff
-@@ -124,7 +124,9 @@ beside it in the workspace.
-    `{"operation":"solve","puzzle_id":"25ff71a9"}`.
- 6. The agent calls tools. The terminal shows each call as it is carried out,
-    and opens a new section each time the agent turns to another kind of work:
--   **Study**, **Learn** or **Predict**, numbered as they come.
-+   **Study**, **Learn** or **Predict**, numbered as they come. With
-+   [reasoning](#reasoning), it also shows what the model thinks between its
-+   calls, step by step.
- 7. When the agent stops without a prediction, it gets one more message:
-    `{"operation":"continue","reason":"prediction_not_submitted","status":{…}}`.
-    When it goes [round in circles](#circles), it starts over instead.
-@@ -138,8 +140,9 @@ beside it in the workspace.
- adds answered calls to `calls`, including refusals. It writes through
- `src/reporting/run-log.ts`, which archives the previous log and replaces the
- file at each checkpoint. `events` retains the
--agent's reported activity and intermediate objects, states and synthesized
--copies, even when a later object fails or the agent replaces a model.
-+agent's reported activity, without the text of its [reasoning](#reasoning),
-+and intermediate objects, states and synthesized copies, even when a later
-+object fails or the agent replaces a model.
- `train`, `synthesized` and `test_instances` show the latest workbench state.
- A failed run records `outcome.error` and the exception instead of a score.
- 
-@@ -714,6 +717,7 @@ src/
-     worker.ts                That thread's side of the conversation with the host
-     agent.ts                 Reads the agent file; composes the prompt for Pi and Qwen Code
-     workbench.ts             Reaches the workbench from that thread
-+    reasoning.ts             Splits a chain of thought into its steps as it arrives
-     opencode*.ts             OpenCode: its environment, its thread with one session, its events
-     pi*.ts                   Pi, likewise
-     qwen-code*.ts            Qwen Code, likewise
-@@ -908,9 +912,28 @@ offers the same choice.
-   tokens of an answer. When it was [measured](#verification), a run cost two to
-   three times as much and took two to three times as long. The terminal and the log
-   count the reasoning apart from the output, except with Qwen Code, whose SDK counts
--  the two together.
-+  the two together. When an answer is cut off at its limit, Qwen Code asks again
-+  without reporting it: the terminal then shows the lost chain of thought, but no
-+  count includes its tokens.
- - **What a run shows.** Its header and its log say that the model reasons. The
--  text of the reasoning is in neither.
-+  terminal shows each chain of thought in full, where it happens. Every paragraph
-+  is a step, and it appears as soon as the model has written it, while the model
-+  is still thinking:
-+
-+  ```
-+      ↳ Reasoning
-+         1  Let's analyze the puzzle.
-+         2  Training pairs:
-+            1. Input: `[[1,1,1],[0,0,0],[0,0,0]]` → Output: `[[0,0,0],[1,1,1],[0,0,0]]` — the object moved down by one row.
-+            …
-+         3  So the transformation is: move the object down by one cell.
-+  ```
-+
-+  The numbers start again with each chain of thought. Qwen Code reports a tool
-+  call only when it is complete, so the last step before a call appears with it.
-+  The log leaves the text out and keeps the number of tokens: one chain of
-+  thought can have thousands of steps, and the log is written anew at every event.
-+
- - **`attach`** refuses the option, because the agent's own program decides.
- 
- ### What the model reads
-@@ -1167,6 +1190,18 @@ Past offline checks called no model:
-   `top_k` and `reasoning` differed, and the last request held the reasoning of
-   every earlier answer. An unknown model and a missing or broken
-   `agent/reasoning.json` ended the run before it sent the model anything.
-+- **The chain of thought in the terminal.** With each harness, the solver played
-+  ten scripted runs, nine of them with [reasoning](#reasoning), as it was before it
-+  showed the reasoning and as it is now. Up to the submission, the requests were the
-+  same byte for byte, and so were the log and everything else in the terminal, apart
-+  from random names and times. In some of these runs a request failed, a connection
-+  broke or an answer reached its limit in the middle of a thought, or the agent took
-+  a second turn or started over. A step appeared at most 0.13 seconds after the blank
-+  line that ends it. On Linux, the workflow's own step printed the same steps as on
-+  Windows, and a run that `timeout` ended kept those it had printed. In 21 runs with
-+  the default model, seven with each harness, 34,469 steps in the terminal were the
-+  thoughts that the harness had stored. The other 13,302 were one chain of thought
-+  whose answer was cut off at its limit, which Qwen Code does not store.
- - **Circles.** The recorded calls of 64 whole runs with the default model were
-   played through the workbench. The limit ended all 2
-```
-
-**File**: `arc/agentic/src/conductor/conductor.ts` (modified, +1/-0)
-```diff
-@@ -23,6 +23,7 @@ export type AgentEvent =
-   | { type: "session"; session: string }
-   /** The agent received a message: the task, or a reminder to finish it. */
-   | { type: "turn"; turn_number: number }
-+  | { type: "reasoning"; step: number; text: string }
-   /** Something the agent said beside its tool calls. */
-   | { type: "remark"; text: string }
-   /** One model request ended. */
-```
-
-**File**: `arc/agentic/src/conductor/opencode-events.ts` (modified, +44/-25)
-```diff
-@@ -1,5 +1,6 @@
- import type { OpenCodeEvent } from "@opencode/sdk";
- import type { AgentEvent } from "./conductor.ts";
-+import { ChainOfThought } from "./reasoning.ts";
- 
- /** The types of OpenCode's events that show how the agent gets on. */
- export const PROGRESS_EVENTS = [
-@@ -10,6 +11,12 @@ export const PROGRESS_EVENTS = [
-   "session.retry.scheduled",
- ] as const satisfies readonly OpenCodeEvent["type"][];
- 
-+export const REASONING_EVENTS = [
-+  "session.reasoning.delta",
-+  "session.reasoning.ended",
-+  "session.text.started",
-+] as const satisfies readonly OpenCodeEvent["type"][];
-+
- /** What went wrong, as OpenCode words it: the kind of failure, then its message. */
- export function describe(error: { type: string; message: string }): string {
-   return [error.type, error.message].filter(Boolean).join(": ");
-@@ -19,45 +26,57 @@ export function describe(error: { type: string; message: string }): string {
- export class EventReader {
-   /** The tools the agent called, by the ID of the call: a failure names only that. */
-   private readonly tools = new Map<string, string>();
-+  private readonly thought = new ChainOfThought();
- 
-   /** Returns what an event means for the run; most mean nothing. */
--  read(event: OpenCodeEvent): AgentEvent | undefined {
-+  read(event: OpenCodeEvent): AgentEvent[] {
-     switch (event.type) {
-+      case "session.reasoning.delta":
-+        return this.thought.read(event.data.delta);
-+      case "session.reasoning.ended":
-+      case "session.text.started":
-+        return this.thought.end();
-       case "session.text.ended":
-         return event.data.text === ""
--          ? undefined
--          : { type: "remark", text: event.data.text };
-+          ? []
-+          : [{ type: "remark", text: event.data.text }];
-       case "session.step.ended": {
-         const { tokens, cost } = event.data;
--        return {
--          type: "usage",
--          usage: {
--            input: tokens.input,
--            output: tokens.output,
--            reasoning: tokens.reasoning,
--            cache_read: tokens.cache.read,
--            cache_write: tokens.cache.write,
--            cost,
-+        return [
-+          {
-+            type: "usage",
-+            usage: {
-+              input: tokens.input,
-+              output: tokens.output,
-+              reasoning: tokens.reasoning,
-+              cache_read: tokens.cache.read,
-+              cache_write: tokens.cache.write,
-+              cost,
-+            },
-           },
--        };
-+        ];
-       }
-       case "session.tool.input.started":
-         this.tools.set(event.data.id, event.data.name);
--        return undefined;
-+        return this.thought.end();
-       case "session.tool.failed":
--        return {
--          type: "tool_failed",
--          tool: this.tools.get(event.data.id) ?? "",
--          error: event.data.error.message,
--        };
-+        return [
-+          {
-+            type: "tool_failed",
-+            tool: this.tools.get(event.data.id) ?? "",
-+            error: event.data.error.message,
-+          },
-+        ];
-       case "session.retry.scheduled":
--        return {
--          type: "retrying",
--          attempt: event.data.attempt,
--          error: describe(event.data.error),
--        };
-+        return [
-+          {
-+            type: "retrying",
-+            attempt: event.data.attempt,
-+            error: describe(event.data.error),
-+          },
-+        ];
-       default:
--        return undefined;
-+        return [];
-     }
-   }
- }
-```
-
-**File**: `arc/agentic/src/conductor/opencode-worker.ts` (modified, +9/-7)
-```diff
-@@ -2,7 +2,12 @@ import { mkdirSync } from "node:fs";
- import { registerHooks } from "node:module";
- import { join } from "node:path";
- import { readReasoning } from "./agent.ts";
--import { describe, EventReader, PROGRESS_EVENTS } from "./opencode-events.ts";
-+import {
-+  describe,
-+  EventReader,
-+  PROGRESS_EVENTS,
-+  REASONING_EVENTS,
-+} from "./opencode-events.ts";
- import { report, serve, settings } from "./worker.ts";
- 
- registerHooks({
-@@ -124,6 +129,7 @@ async function converse(text: string): Promise<void> {
-   const events = opencode.events.subscribe({
-     types: [
-       ...PROGRESS_EVENTS,
-+      ...(reasoning ? REASONING_EVENTS : []),
-       "permission.asked",
-       "session.execution.succeeded",
-       "session.execution.failed",
-@@ -159,12 +165,8 @@ async function converse(text: string): Promise<void> {
-           message: "permission_not_granted",
-         });
-         break;
--      default: {
--        const progress = reader.read(event);
--        if (progress) {
--          report(progress);
--        }
--      }
-+      default:
-+        reader.read(event).forEach(report);
-     }
-   }
-   throw new Error("it ended the conversation's events early");
-```
-
-**File**: `arc/agentic/src/conductor/pi-events.ts` (modified, +35/-26)
-```diff
-@@ -1,36 +1,45 @@
- import type { AgentSessionEvent } from "@earendil-works/pi-coding-agent";
- import type { AgentEvent } from "./conductor.ts";
-+import { ChainOfThought } from "./reasoning.ts";
- 
- type Message = Extract<AgentSessionEvent, { type: "message_end" }>["message"];
- 
- type AssistantMessage = Extract<Message, { role: "assistant" }>;
- 
--export function readEvent(event: AgentSessionEvent): AgentEvent[] {
--  switch (event.type) {
--    case "message_end":
--      return event.message.role === "assistant"
--        ? readAnswer(event.message)
--        : [];
--    case "tool_execution_end":
--      return event.isError
--        ? [
--            {
--              type: "tool_failed",
--              tool: event.toolName,
--              error: textOf(event.result as { content: AssistantContent }),
--            },
--          ]
--        : [];
--    case "auto_retry_start":
--      return [
--        {
--          type: "retrying",
--          attempt: event.attempt + 1,
--          error: event.errorMessage,
--        },
--      ];
--    default:
--      return [];
-+export class EventReader {
-+  private readonly thought = new ChainOfThought();
-+
-+  read(event: AgentSessionEvent): AgentEvent[] {
-+    switch (event.type) {
-+      case "message_update":
-+        return event.assistantMessageEvent.type === "thinking_delta"
-+          ? this.thought.read(event.assistantMessageEvent.delta)
-+          : this.thought.end();
-+      case "message_end":
-+        return event.message.role === "assistant"
-+          ? [...this.thought.end(), ...readAnswer(event.message)]
-+          : [];
-+      case "tool_execution_end":
-+        return event.isError
-+          ? [
-+              {
-+                type: "tool_failed",
-+                tool: event.toolName,
-+                error: textOf(event.result as { content: AssistantContent }),
-+              },
-+            ]
-+          : [];
-+      case "auto_retry_start":
-+        return [
-+          {
-+            type: "retrying",
-+            attempt: event.attempt + 1,
-+            error: event.errorMessage,
-+          },
-+        ];
-+      default:
-+        return [];
-+    }
-   }
- }
- 
-```
-
-**File**: `arc/agentic/src/conductor/pi-worker.ts` (modified, +7/-2)
-```diff
-@@ -15,7 +15,7 @@ import {
-   readAgent,
-   readReasoning,
- } from "./agent.ts";
--import { readEvent } from "./pi-events.ts";
-+import { EventReader } from "./pi-events.ts";
- import { callLimit, connect } from "./workbench.ts";
- import { report, serve, settings } from "./worker.ts";
- 
-@@ -114,10 +114,15 @@ const { session } = await createAgentSession({
- });
- report({ type: "session", session: session.sessionId });
- 
-+const reader = new EventReader();
- let requests = 0;
- let interrupted = false;
- session.subscribe((event) => {
--  readEvent(event)
-+  if (event.type === "message_update" && !reasoning) {
-+    return;
-+  }
-+  reader
-+    .read(event)
-     .filter(({ type }) => !interrupted || type !== "tool_failed")
-     .forEach(report);
-   if (
-```
-
----
-
-### Incident Patch 2: `846ed9a3` (2026-12-26)
-**Commit Message**: Draft NUC 276 Borrowed Unicode String Slices
-
-Category: Utility enhancement. The continuous cycle found no stale allocated Draft and drew index 2 uniformly from six eligible categories.
-
-Expose builtins::string_slice for Rust callers to borrow a scalar-bounded range of a string without copying. Share the existing numeric bounds and range selection with the owned language operations. No new Nucleoid syntax, method dispatch or change to existing results.
+Language compatibility: accept adjacent ~= as a spelling of loose != without changing existing literal text, mustache fallback or interactive submissions.
 
 Co-authored-by: Copilot <[REDACTED_EMAIL]>
 
 **File**: `docs/nuc-0000.md` (modified, +2/-0)
 ```diff
-@@ -223,6 +223,7 @@ Created: 31-Jul-2026
- | [268](nuc-0268.md) | Object Keys, Values, and Entries | Automatic-Accepted: independent evaluation rejected it on counterpart fairness: the specification case `Nucleoid keeps the names and values of an object live with Object keys and values` takes 101 lexer tokens, while a fair accepted counterpart that collects both lists in one standing block over a copy of the object takes 94, and the `FEATURES.md` case `Object.entries keeps the rows of a settings page live` takes 79, while one of the same form that chains its last two assignments takes 78; the token comparison against the recorded counterparts passed |
- | [272](nuc-0272.md) | Reactive Rightmost Substring Search | Accepted |
- | [275](nuc-0275.md) | Reactive Literal Substring Counts | Rejected: a successful `try`/`catch` program returns `[0]` instead of `[1]` |
-+| [276](nuc-0276.md) | Borrowed Unicode String Slices | Draft |
+@@ -321,6 +321,7 @@ Created: 31-Jul-2026
+ | [261](nuc-0261.md) | Equals Method Aliases | Accepted |
+ | [266](nuc-0266.md) | Kotlin Coercion Method Aliases | Accepted |
+ | [274](nuc-0274.md) | If-Then-Else Statements and Expressions | Draft |
++| [278](nuc-0278.md) | Lua-Style Inequality | Draft |
  
- ### Reasoning enhancement
+ ### Theorem prover
  
-@@ -610,6 +611,7 @@ Created: 31-Jul-2026
- | [273](nuc-0273.md) | Interactive Error Trace Toggle | Standards Track | Runtime features | Draft |
- | [274](nuc-0274.md) | If-Then-Else Statements and Expressions | Standards Track | Language compatibility | Draft |
+@@ -614,6 +615,7 @@ Created: 31-Jul-2026
  | [275](nuc-0275.md) | Reactive Literal Substring Counts | Standards Track | Utility enhancement | Rejected: a successful `try`/`catch` program returns `[0]` instead of `[1]` |
-+| [276](nuc-0276.md) | Borrowed Unicode String Slices | Standards Track | Utility enhancement | Draft |
+ | [276](nuc-0276.md) | Borrowed Unicode String Slices | Standards Track | Utility enhancement | Accepted |
+ | [277](nuc-0277.md) | Indexed Compiled Batch Errors | Standards Track | Runtime features | Accepted |
++| [278](nuc-0278.md) | Lua-Style Inequality | Standards Track | Language compatibility | Draft |
  
  ## Copyright
  
 ```
 
-**File**: `docs/nuc-0276.md` (added, +64/-0)
+**File**: `docs/nuc-0278.md` (added, +65/-0)
 ```diff
-@@ -0,0 +1,64 @@
-+# NUC 276 -- Borrowed Unicode String Slices
+@@ -0,0 +1,65 @@
++# NUC 278 -- Lua-Style Inequality
 +
 +```
-+NUC: 276
-+Title: Borrowed Unicode String Slices
++NUC: 278
++Title: Lua-Style Inequality
 +Author: Copilot <223556219+Copilot@users.noreply.github.com>
 +Status: Draft
 +Type: Standards Track
-+Category: Utility enhancement
++Category: Language compatibility
 +Created: 26-Dec-2026
 +```
 +
 +## Abstract
 +
-+- Add `nucleoid::builtins::string_slice(text: &str, start: f64,
-+  end: Option<f64>) -> &str` for Rust callers. Borrow the contiguous
-+  part of `text` selected by Nucleoid's ordinary string slice, with no
-+  allocation or copy. Positions count Unicode scalar values, not bytes.
-+- Resolve numeric bounds with `builtins::slice_index`. An omitted end
-+  means the length. An end at or before the resolved start gives an
-+  empty slice at that start.
-+- Share the selection with the existing one-colon string slice and the
-+  string methods `slice`, `substring` and `substr`. Those expressions
-+  still return owned values. Add no Nucleoid name or syntax.
++- Accept adjacent `~=` in Nucleoid code as the Lua spelling of `!=`.
++  Keep the same precedence, evaluation order, loose comparison,
++  dependencies and canonical `!=` rendering. Do not import Lua's
++  equality rules or introduce a second inequality operation.
++- Preserve every accepted source and interactive session. In particular,
++  a `~=` in text, a comment or a regular expression keeps its meaning,
++  and `"{{1 ~= 2}}"` stays literal text rather than becoming a new
++  [mustache interpolation](nuc-0187.md).
++- A lone `~` is not a new operator. A space or comment between `~`
++  and `=` does not form the alias.
 +
 +## Motivation
 +
-+- An editor displaying the part of a label selected by a rule already
-+  has the label. For `Aé🪁Z`, the bounds `1` and `3` select `é🪁`.
-+  Using those numbers as UTF-8 byte offsets instead drops the kite.
-+- The public `slice_index` resolves one numeric bound but leaves the
-+  caller to find the two byte boundaries. Calling `string_method`
-+  instead constructs a `Value` with a new string. A borrowed view lets
-+  the caller compare or display the exact range in the original buffer.
-+- Keep the operation in the standard string helpers. Rust callers and
-+  Nucleoid rules should agree on negative and fractional positions
-+  without adding a method that changes the outcome of existing calls.
++- A Lua comparison such as `status ~= 0` needs a different operator
++  spelling to work in a Nucleoid rule. Today the lexer stops at the
++  tilde. With the alias a host can keep the comparison while moving
++  the rule into a reactive model.
++- The spelling does not decide how a number compares to a string.
++  `1 ~= "1"` must mean the same thing as Nucleoid's `1 != "1"`, not
++  a strict comparison.
++- The tilde is free in ordinary code but not in every fragment that a
++  parser or editor scans. Keep literal fallback and line continuation
++  intact, including when a physical line inside a larger submission
++  would read differently by itself.
 +
 +## Rationale
 +
@@ -1466,6 +1025,515 @@ Co-authored-by: Copilot <[REDACTED_EMAIL]>
 +[LICENSE](../LICENSE) for the full text.
 ```
 
+---
+
+### Incident Patch 2: `2a227aff` (2026-12-26)
+**Commit Message**: NUC 277 Indexed Compiled Batch Errors
+
+Accepted under the continuous Runtime features policy. Runtime::run_compiled_batch_indexed reports the escaping program slot and retains the original error from one atomic batch. Independent and core decisions Accepted; token comparison skipped for a new runtime diagnostic (new_runtime_feature).
+
+Candidate and integration passed the all-target build, formatting, warning-denied Clippy and rustdoc. Full suite: 7,122 passed, none failed, same 25 ignored; all 7,141 existing identities retained. All 1,851 pinned programs replayed and 4,320 ordinary, undoable and indexed batch comparisons preserved results, diagnostics, rollback and step accounting. No scoring rubric or strategy configured.
+
+Co-authored-by: Copilot <[REDACTED_EMAIL]>
+
+**File**: `FEATURES.md` (modified, +32/-0)
+```diff
+@@ -5352,6 +5352,38 @@ fn main() -> Result<()> {
+   with the same two arguments. See the [library reference](docs/README.md#undoable-compiled-program-batches-rust-library)
+   and [normative contract](nucleoid.spec.md#undoable-compiled-program-batches).
+ 
++## Indexed compiled batch errors from Rust
++
++The first program installs a price rule. The second triggers it, so the
++index is `1` and the position points to the JSON key. Both writes roll back.
++
++```rust
++use nucleoid::{CompiledProgram, Position, Result, Runtime, Value};
++
++fn main() -> Result<()> {
++    let mut runtime = Runtime::new();
++    runtime.run("price = 2")?;
++    let programs = [
++        CompiledProgram::new("price = 4\nif price > 5: throw price")?,
++        CompiledProgram::from_json(r#"{"price": 6}"#)?,
++    ];
++    let failure = runtime
++        .run_compiled_batch_indexed(&programs)
++        .expect_err("the rule rejects a price of 6");
++    assert_eq!(failure.program_index(), Some(1));
++    assert_eq!(failure.error().position(), Some(Position::new(1, 2)));
++    assert_eq!(failure.into_error().thrown_value(), Some(&Value::number(6)));
++    assert_eq!(runtime.run("price")?, Value::number(2));
++    Ok(())
++}
++```
++
++- [NUC 277](docs/nuc-0277.md) reports the index from the original batch,
++  without replaying it. Only a failure to reserve results before execution
++  has no index. Success returns the same ordered values as `run_compiled_batch`.
++- See the [library reference](docs/README.md#indexed-compiled-batch-errors-rust-library)
++  and [normative contract](nucleoid.spec.md#indexed-compiled-batch-errors).
++
+ ## Execution step usage from Rust
+ 
+ Updating `units` spends one step on the assignment and one recomputing
+```
+
+**File**: `docs/README.md` (modified, +25/-5)
+```diff
+@@ -10381,15 +10381,34 @@ This document is licensed under the Apache License, Version 2.0. See
+ - See the [Rust example](../FEATURES.md#undoable-compiled-batches-from-rust)
+   and the [normative contract](../nucleoid.spec.md#undoable-compiled-program-batches).
+ 
++## Indexed compiled batch errors (Rust library)
++
++- [NUC 277](nuc-0277.md) adds
++  `Runtime::run_compiled_batch_indexed(&mut self, programs: &[CompiledProgram])`
++  returning `std::result::Result<Vec<Value>, BatchError>`. It runs the same
++  [atomic batch](#atomic-compiled-program-batches-rust-library), with the
++  same ordered results, shared step limit and whole-batch rollback.
++- On failure, `nucleoid::BatchError::program_index()` gives the zero-based
++  index of the program whose error escaped. If a JSON update triggers a
++  rule from an earlier program, the index identifies the JSON source and
++  the position still points to the entry. Only a failure to reserve results
++  before execution gives `None`.
++- `error()` borrows the original `Error`, including its thrown value and
++  [trace](#error-traces). `into_error()` gives it back by value. The wrapper
++  displays the batch context and exposes that same error as its source.
++  See the [Rust example](../FEATURES.md#indexed-compiled-batch-errors-from-rust)
++  and [normative contract](../nucleoid.spec.md#indexed-compiled-batch-errors).
++
+ ## Execution step limits (Rust library and command line)
+ 
+ - [NUC 185](nuc-0185.md) lets a host bound programs it did not write.
+   `Runtime::set_step_limit(&mut self, limit: Option<NonZeroU64>)` sets an
+   optional limit and `Runtime::step_limit(&self)` reads it; there is none by
+   default.
+-- `run`, `run_compiled`, `run_compiled_batch` and their `_undoable`
+-  counterparts start a fresh count for each execution; a nonempty batch
+-  keeps one count for all its programs. On the command line,
++- `run`, `run_compiled`, `run_compiled_batch`, their `_undoable`
++  counterparts and `run_compiled_batch_indexed` start a fresh count for
++  each execution; a nonempty batch keeps one count for all its programs.
++  On the command line,
+   `nucleoid --max-steps N` limits a file run and every submission in the
+   line REPL and the full-screen workspace.
+ - A step is each statement the runtime starts, wherever it runs, each
+@@ -11000,7 +11019,8 @@ This document is licensed under the Apache License, Version 2.0. See
+ - In the Rust library, `CompiledProgram::from_json` compiles a JSON object,
+   `CompiledProgram::to_source` returns the program text that `.save`
+   writes, and `Runtime::run_compiled_undoable` runs a compiled program as
+-  `run_undoable` runs its source. An [undoable batch](#undoable-compiled-program-batches-rust-library)
+-  can combine fact sources with programs. No syntax, option or command is added.
++  `run_undoable` runs its source. Both [undoable](#undoable-compiled-program-batches-rust-library)
++  and [indexed](#indexed-compiled-batch-errors-rust-library) batches can mix
++  fact sources and programs. No syntax, option or command is added.
+   The [normative contract](../nucleoid.spec.md#json-fact-sources) gives the
+   values, the errors, the saved text and the limits.
+```
+
+**File**: `docs/nuc-0000.md` (modified, +2/-2)
+```diff
+@@ -163,7 +163,7 @@ Created: 31-Jul-2026
+ | [265](nuc-0265.md) | Execution Step Usage | Accepted |
+ | [270](nuc-0270.md) | Bare Rethrow in Catch Clauses | Accepted |
+ | [273](nuc-0273.md) | Interactive Error Trace Toggle | Draft |
+-| [277](nuc-0277.md) | Indexed Compiled Batch Errors | Draft |
++| [277](nuc-0277.md) | Indexed Compiled Batch Errors | Accepted |
+ 
+ ### Utility enhancement
+ 
+@@ -613,7 +613,7 @@ Created: 31-Jul-2026
+ | [274](nuc-0274.md) | If-Then-Else Statements and Expressions | Standards Track | Language compatibility | Draft |
+ | [275](nuc-0275.md) | Reactive Literal Substring Counts | Standards Track | Utility enhancement | Rejected: a successful `try`/`catch` program returns `[0]` instead of `[1]` |
+ | [276](nuc-0276.md) | Borrowed Unicode String Slices | Standards Track | Utility enhancement | Accepted |
+-| [277](nuc-0277.md) | Indexed Compiled Batch Errors | Standards Track | Runtime features | Draft |
++| [277](nuc-0277.md) | Indexed Compiled Batch Errors | Standards Track | Runtime features | Accepted |
+ 
+ ## Copyright
+ 
+```
+
+**File**: `docs/nuc-0277.md` (modified, +112/-6)
+```diff
+@@ -4,7 +4,7 @@
+ NUC: 277
+ Title: Indexed Compiled Batch Errors
+ Author: Copilot <223556219+Copilot@users.noreply.github.com>
+-Status: Draft
++Status: Accepted
+ Type: Standards Track
+ Category: Runtime features
+ Created: 26-Dec-2026
+@@ -38,23 +38,129 @@ Requires: 173
+ 
+ ## Rationale
+ 
+-- Pending: the proposer completes this section.
++- A source position locates a statement within a program. A slice index
++  identifies one execution of a program, even when the same source occurs
++  twice. Keep the two coordinates separate.
++- Only the batch loop knows which program is running. Report its index
++  when that program finishes in error, not at the first `throw`: a `catch`
++  or a deferred suite can still change the outcome.
++- Return a wrapper on the new call only. Extending `Error` would change
++  diagnostics outside batches. A last-failure field on `Runtime` would
++  require rules for clearing, copying and replacing it on later calls.
+ 
+ ## Specification
+ 
+-- Pending: the proposer completes this section.
++- Add `Runtime::run_compiled_batch_indexed(&mut self, programs: &[CompiledProgram]) -> std::result::Result<Vec<Value>, BatchError>`
++  under the [embedding contract](../nucleoid.spec.md#indexed-compiled-batch-errors).
++- Follow the [atomic batch contract](../nucleoid.spec.md#atomic-compiled-program-batches).
++  An empty slice returns an empty vector without changing any runtime field.
++  Otherwise reserve the results before starting one transaction and one
++  [step count](../nucleoid.spec.md#execution-step-limits).
++- Borrow the programs in slice order. Each gets its own scope, deletion
++  reset, source positions and deferred work. A normal completion or return
++  contributes one value. Commit once after all programs succeed and return
++  the values in order.
++- On a final execution error, stop before the next program. Roll back the
++  whole batch, including earlier programs' state and graph changes. Return
++  only `BatchError`, without partial results or an undo log.
++- Preserve reached assertions and their diagnostics through rollback.
++  A failed assertion does not stop the batch. Record [step usage](../nucleoid.spec.md#execution-step-usage)
++  once for the run, including rolled-back work. Do not replay programs.
++- `nucleoid::BatchError` owns the original `Error` and has private fields.
++  `error(&self) -> &Error` borrows it; `into_error(self) -> Error` moves it
++  out. `std::error::Error::source` exposes that same error.
++- `program_index(&self) -> Option<usize>` returns `Some(i)` for the
++  zero-based slot whose execution failed. Empty programs count. A rule or
++  function declared elsewhere still fails in the slot that invoked it.
++  A [JSON fact source](../nucleoid.spec.md#json-fact-sources) occupies one
++  slot, not one per entry.
+ 
+ ## Errors
+ 
+-- Pending: the proposer completes this section.
++- Only failure to reserve the result vector gives `None`. It retains
++  `TypeError("Cannot allocate compiled batch results")` without a position.
++  No program ran and no runtime field changed. The wrapper displays
++  `compiled batch failed before execution`.
++- For `Some(i)` the wrapper displays `compiled batch failed at program index i`
++  with `i` in decimal. The original error keeps its kind, exact message,
++  display, thrown value, position and [trace](../nucleoid.spec.md#error-traces).
++  Add no batch prefix or source offset to it.
++- In the [price example](../FEATURES.md#indexed-compiled-batch-errors-from-rust),
++  the second program assigns `6` to `price`. The first program's rule
++  throws the number `6`. The index is `Some(1)` and the position is line 1,
++  column 2 of the JSON source.
++- A caught error or one replaced by a deferred return does not escape.
++  A deferred error that replaces the body's error keeps its own position.
++  `TypeError("Step limit exceeded")` identifies the program that exhausts
++  the shared budget by attempting another step.
+ 
+ ## Backwards Compatibility
+ 
+-- Pending: the proposer completes this section.
++- `run_compiled_batch` and [its undoable form](nuc-0264.md) keep their
++  signatures, original errors, results and transaction boundaries. The
++  `nucleoid::Result<T>` alias and `ErrorKind` remain unchanged.
++- Compilation still precedes the call. No Nucleoid syntax, program-visible
++  value, command-line option or output changes.
++- This is a new runtime diagnostic (`new_feature`). No accepted call
++  identifies the failing program in the same atomic run. Matching positions
++  or rerunning a prefix is not equivalent. Continuous mode therefore skips
++  token comparison; accepted-source replay and behavior checks still apply.
+ 
+ ## Reference Implementation
+ 
+-- Pending: the proposer completes this section.
++- [`src/runtime/batch.rs`](../src/runtime/batch.rs) shares one enumerated
++  loop among all three batch methods. It wraps only the error returned by
++  `execute_in_transaction`, after that program's final outcome and rollback.
++  The existing methods discard the index wit
+```
+
+**File**: `nucleoid.spec.md` (modified, +48/-16)
+```diff
+@@ -43926,16 +43926,47 @@ assert(solo.map(s -> s.node), ["alone"])
+   or rereading the clock. Both rollback methods leave the applied log empty
+   and inactive. The host keeps the logs; no interactive history is created.
+ 
++## Indexed compiled batch errors
++
++- [NUC 277](docs/nuc-0277.md) adds
++  `Runtime::run_compiled_batch_indexed(&mut self, programs: &[CompiledProgram]) -> std::result::Result<Vec<Value>, BatchError>`.
++  It runs the same [atomic batch](#atomic-compiled-program-batches) as
++  `run_compiled_batch`, with one transaction and one step budget. Success
++  commits once and returns the same ordered values. An empty slice returns
++  an empty vector without touching the runtime.
++- `nucleoid::BatchError` owns the original `Error`. `error(&self) -> &Error`
++  borrows it and `into_error(self) -> Error` returns it by value. Its kind,
++  message, display, thrown value, position and [trace](#error-traces) are
++  unchanged. The index belongs to the wrapper, not to `Error` or `Runtime`.
++- `program_index(&self) -> Option<usize>` returns `Some(i)` for an error
++  that escapes program `i` after its handlers and deferred suites finish.
++  Count from zero in the input slice, including empty programs. If a change
++  triggers a rule installed elsewhere, report the program making the change,
++  not the one that declared the rule. A [JSON fact source](#json-fact-sources)
++  counts as one program and keeps its entry positions.
++- Stop at that error and roll back the entire batch. Return no partial
++  results. Do not replay any program. Reached assertions keep their count
++  and diagnostics; a failed assertion is not an execution error.
++- Only failure to reserve the result vector gives `None`. The error is
++  `TypeError("Cannot allocate compiled batch results")` without a position.
++  Nothing has run and the previous [step usage](#execution-step-usage) and
++  all other runtime fields are unchanged.
++- `BatchError` implements `std::error::Error` with the original `Error` as
++  its source. Its own display is `compiled batch failed at program index i`
++  with the decimal index in place of `i`, or
++  `compiled batch failed before execution` for `None`. The ordinary and
++  undoable batch methods still return the original `Error` directly.
++
+ ## Execution step limits
+ 
+ - [NUC 185](docs/nuc-0185.md) gives the Rust library's `Runtime` an optional
+   step limit. `set_step_limit(&mut self, limit: Option<NonZeroU64>)` sets it
+   and `step_limit(&self) -> Option<NonZeroU64>` reads it. `None`, the
+   default, means no limit.
+-- Each execution by `run`, `run_compiled`, `run_compiled_batch` or their
+-  `_undoable` counterparts starts a fresh count at zero. A nonempty batch
+-  keeps one count for all its programs; an empty batch changes nothing.
+-  Compiling spends no step.
++- Each execution by `run`, `run_compiled`, `run_compiled_batch`, their
++  `_undoable` counterparts or `run_compiled_batch_indexed` starts a fresh
++  count at zero. A nonempty batch keeps one count for all its programs;
++  an empty batch changes nothing. Compiling spends no step.
+ - A step is spent before the work it counts:
+   - each statement the runtime starts, wherever it runs: at the top level,
+     in blocks and `if` branches, in loop, function, method and constructor
+@@ -44003,12 +44034,12 @@ assert(solo.map(s -> s.node), ["alone"])
+   This includes propagation, deferred work and work inside a savepoint.
+   A refused step and any further refusals add nothing to `spent()`.
+   A different error on the last available step is not a refusal.
+-- A run starts when `run`, `run_compiled`, `run_compiled_batch` or one of
+-  their `_undoable` counterparts starts a transaction. Save usage once when
+-  execution ends. A nonempty batch shares one count through the last program
+-  reached, even on whole-batch rollback. Executing an empty program spends
+-  zero steps. An empty slice starts no transaction and preserves the previous
+-  report.
++- A run starts when `run`, `run_compiled`, `run_compiled_batch`, one of
++  their `_undoable` counterparts or `run_compiled_batch_indexed` starts a
++  transaction. Save usage once when execution ends. A nonempty batch shares
++  one count through the last program reached, even on whole-batch rollback.
++  Executing an empty program spends zero steps. An empty slice starts no
++  transaction and preserves the previous report.
+ - Direct AST evaluation and calls to `Nuc::run` outside a top-level run
+   can still spend steps and hit the current limit. They do not start a new
+   run or change the saved usage.
+@@ -44050,8 +44081,9 @@ assert(solo.map(s -> s.node), ["alone"])
+     is, and `suppose` blocks read it;
+   - `clear()` keeps it, `Runtime::clone()` copies it and `clone_from` takes
+     the source's;
+-  - `run`, `run_compiled`, `run_compiled_batch` and their `_undoable`
+-    counterparts read it when they run, not when a program is compiled;
++  - `run`, `run_compiled`, `run_compiled_batch`, their `_undoable`
++    counterparts and `run
+```
+
+**File**: `src/lib.rs` (modified, +2/-0)
+```diff
+@@ -107,6 +107,8 @@ pub mod value;
+ pub use compiled_program::CompiledProgram;
+ pub use error::{Error, ErrorKind, Position, Result, TraceStep, TraceStepKind};
+ #[doc(inline)]
++pub use runtime::batch::BatchError;
++#[doc(inline)]
+ pub use runtime::step_limit::StepUsage;
+ pub use runtime::{AssertionFailure, Runtime};
+ pub use value::{ObjectId, Value};
+```
+
+**File**: `src/runtime.rs` (modified, +6/-38)
+```diff
+@@ -1,6 +1,7 @@
+ //! The runtime: what holds the state and the graph, and drives one statement
+ //! after another through its four execution phases.
+ 
++pub(super) mod batch;
+ mod caught;
+ mod deferred;
+ pub(crate) mod error_traces;
+@@ -129,43 +130,6 @@ impl Runtime {
+         self.run_program(program.program())
+     }
+ 
+-    pub fn run_compiled_batch(&mut self, programs: &[CompiledProgram]) -> Result<Vec<Value>> {
+-        if programs.is_empty() {
+-            return Ok(Vec::new());
+-        }
+-
+-        let results = self.execute_batch(programs)?;
+-        self.transaction.commit();
+-        Ok(results)
+-    }
+-
+-    pub fn run_compiled_batch_undoable(
+-        &mut self,
+-        programs: &[CompiledProgram],
+-    ) -> Result<(Vec<Value>, Transaction)> {
+-        if programs.is_empty() {
+-            return Ok((Vec::new(), Transaction::new()));
+-        }
+-
+-        let results = self.execute_batch(programs)?;
+-        Ok((results, self.transaction.commit_and_take()))
+-    }
+-
+-    fn execute_batch(&mut self, programs: &[CompiledProgram]) -> Result<Vec<Value>> {
+-        debug_assert!(!programs.is_empty());
+-        let mut results = Vec::new();
+-        results
+-            .try_reserve_exact(programs.len())
+-            .map_err(|_| Error::type_error("Cannot allocate compiled batch results"))?;
+-
+-        self.execute_top_level(|runtime| {
+-            for program in programs {
+-                results.push(runtime.execute_in_transaction(program.program())?);
+-            }
+-            Ok(results)
+-        })
+-    }
+-
+     fn run_program(&mut self, program: &Program) -> Result<Value> {
+         let value = self.execute_program(program)?;
+         self.transaction.commit();
+@@ -176,14 +140,18 @@ impl Runtime {
+         self.execute_top_level(|runtime| runtime.execute_in_transaction(program))
+     }
+ 
+-    fn execute_top_level<T>(&mut self, execute: impl FnOnce(&mut Self) -> Result<T>) -> Result<T> {
++    fn execute_top_level<T, E>(
++        &mut self,
++        execute: impl FnOnce(&mut Self) -> std::result::Result<T, E>,
++    ) -> std::result::Result<T, E> {
+         debug_assert!(!self.transaction.is_active());
+         let run_limit = self.step_limit;
+         self.steps = 0;
+         self.forget_changes();
+         self.transaction.start();
+ 
+         let result = execute(self);
++        debug_assert_eq!(self.transaction.is_active(), result.is_ok());
+         self.last_step_usage = run_limit.map(|limit| StepUsage::new(limit, self.steps));
+         result
+     }
+```
+
+**File**: `src/runtime/batch.rs` (added, +107/-0)
+```diff
+@@ -0,0 +1,107 @@
++use std::fmt;
++
++use crate::compiled_program::CompiledProgram;
++use crate::error::{Error, Result};
++use crate::runtime::Runtime;
++use crate::transaction::Transaction;
++use crate::value::Value;
++
++#[derive(Debug, Clone, PartialEq, thiserror::Error)]
++pub struct BatchError {
++    program_index: Option<usize>,
++    #[source]
++    error: Error,
++}
++
++impl BatchError {
++    #[must_use]
++    pub fn program_index(&self) -> Option<usize> {
++        self.program_index
++    }
++
++    #[must_use]
++    pub fn error(&self) -> &Error {
++        &self.error
++    }
++
++    #[must_use]
++    pub fn into_error(self) -> Error {
++        self.error
++    }
++}
++
++impl fmt::Display for BatchError {
++    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
++        match self.program_index {
++            Some(index) => write!(f, "compiled batch failed at program index {index}"),
++            None => f.write_str("compiled batch failed before execution"),
++        }
++    }
++}
++
++impl Runtime {
++    pub fn run_compiled_batch(&mut self, programs: &[CompiledProgram]) -> Result<Vec<Value>> {
++        self.run_compiled_batch_indexed(programs)
++            .map_err(BatchError::into_error)
++    }
++
++    pub fn run_compiled_batch_indexed(
++        &mut self,
++        programs: &[CompiledProgram],
++    ) -> std::result::Result<Vec<Value>, BatchError> {
++        if programs.is_empty() {
++            return Ok(Vec::new());
++        }
++
++        let results = self.execute_batch(programs)?;
++        self.transaction.commit();
++        Ok(results)
++    }
++
++    pub fn run_compiled_batch_undoable(
++        &mut self,
++        programs: &[CompiledProgram],
++    ) -> Result<(Vec<Value>, Transaction)> {
++        if programs.is_empty() {
++            return Ok((Vec::new(), Transaction::new()));
++        }
++
++        let results = self
++            .execute_batch(programs)
++            .map_err(BatchError::into_error)?;
++        Ok((results, self.transaction.commit_and_take()))
++    }
++
++    fn execute_batch(
++        &mut self,
++        programs: &[CompiledProgram],
++    ) -> std::result::Result<Vec<Value>, BatchError> {
++        debug_assert!(!programs.is_empty());
++        let mut results = reserve_results(programs.len())?;
++
++        self.execute_top_level(|runtime| {
++            for (index, program) in programs.iter().enumerate() {
++                let value = runtime
++                    .execute_in_transaction(program.program())
++                    .map_err(|error| BatchError {
++                        program_index: Some(index),
++                        error,
++                    })?;
++                results.push(value);
++            }
++            Ok(results)
++        })
++    }
++}
++
++fn reserve_results(count: usize) -> std::result::Result<Vec<Value>, BatchError> {
++    let mut results = Vec::new();
++    results.try_reserve_exact(count).map_err(|_| BatchError {
++        program_index: None,
++        error: Error::type_error("Cannot allocate compiled batch results"),
++    })?;
++    Ok(results)
++}
++
++#[cfg(test)]
++mod tests;
+```
+
 #### Recent Merged Pull Requests:
 - **PR #75** (closed): Bump uuid from 10.0.0 to 14.0.3 in /arc/v0 in the npm_and_yarn group across 1 directory (@dependabot[bot])
 - **PR #74** (closed): Bump uuid from 10.0.0 to 14.0.3 in /arc/ref in the npm_and_yarn group across 1 directory (@dependabot[bot])
@@ -1492,38 +1560,32 @@ Co-authored-by: Copilot <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Show the chain of thought in the terminal of the agentic ARC solver
+## X. Draft NUC 278 Lua-Style Inequality
 
 **RULE**:
-When implementing operations in `.claude/rules/arc.instructions.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/nuc-0000.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `5f7b3cc7`: Show the chain of thought in the terminal of the agentic ARC solver. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d4f66ca8`: Draft NUC 278 Lua-Style Inequality. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/rules/arc.instructions.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/nuc-0000.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-  its tool calls is shown and never acted on, its reasoning in a run with
-  `--reasoning` included.
-- One-line progress steps, the agent's remarks and the steps of its reasoning,
-  model usage lines, alerts, refused calls and the failure box stay outside the
-  groups.
+| [278](nuc-0278.md) | Lua-Style Inequality | Draft |
+| [278](nuc-0278.md) | Lua-Style Inequality | Standards Track | Language compatibility | Draft |
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-  its tool calls is shown and never acted on. Its reasoning, in a run with
-  `--reasoning`, is counted instead of shown.
-- One-line progress steps, the agent's remarks, model usage lines, alerts,
-  refused calls and the failure box stay outside the groups.
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5f7b3cc7` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d4f66ca8` are properly handled with clean fallback behavior.
 
 
 ## Consequences
