@@ -6603,10 +6603,10 @@
     "repository": "actions/actions-runner-controller",
     "platform": "github",
     "sourceUrl": "https://github.com/actions/actions-runner-controller",
-    "sourceVersion": "4bcb0fb5",
+    "sourceVersion": "177dda4d",
     "license": "Apache-2.0",
-    "contentHash": "a0f94ef35508f124f01a5f01356c33694f513feaf1299d4857f8b145e25c4a2c",
-    "lastHarvestedAt": "2026-12-24T22:13:23.984Z",
+    "contentHash": "fa341d3aa8b73d71e1224b3126dda88301544bd1812217dc26987df1b0847f0b",
+    "lastHarvestedAt": "2026-12-26T05:34:56.810Z",
     "learningId": "learn-github-actions-actions-runner-controller"
   },
   "vectifyai-pageindex": {

@@ -2,9 +2,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-26T04:35:01.223Z",
+    "lastChecked": "2026-12-26T05:34:56.272Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-26T04:35:01.223Z"
+    "lastVerified": "2026-12-26T05:34:56.272Z"
   },
   "lancedb-lancedb": {
     "name": "lancedb/lancedb",
@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-26T05:19:00.625Z",
-    "lastVerified": "2026-12-26T05:19:00.625Z",
+    "lastChecked": "2026-12-26T05:35:01.275Z",
+    "lastVerified": "2026-12-26T05:35:01.275Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -261,12 +261,12 @@
     "officialUrl": "https://github.com/actions/actions-runner-controller",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-24T22:13:21.311Z",
-    "lastVerified": "2026-12-24T22:13:21.311Z",
+    "lastChecked": "2026-12-26T05:34:54.176Z",
+    "lastVerified": "2026-12-26T05:34:54.176Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-actions-actions-runner-controller",
-    "contentHash": "a0f94ef35508f124f01a5f01356c33694f513feaf1299d4857f8b145e25c4a2c",
+    "contentHash": "fa341d3aa8b73d71e1224b3126dda88301544bd1812217dc26987df1b0847f0b",
     "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
@@ -1562,9 +1562,9 @@
   "zama-ai-tfhe-rs": {
     "name": "tfhe-rs",
     "officialUrl": "https://github.com/zama-ai/tfhe-rs",
-    "lastChecked": "2026-12-25T22:17:54.293Z",
+    "lastChecked": "2026-12-26T05:34:51.367Z",
     "revisionIdentifier": "de9af10f",
-    "lastVerified": "2026-12-25T22:17:54.293Z"
+    "lastVerified": "2026-12-26T05:34:51.367Z"
   },
   "alibaba-zvec": {
     "name": "alibaba/zvec",
@@ -3841,12 +3841,12 @@
     "lastVerified": "2026-12-25T17:53:13.434Z"
   },
   "mufeedvh-code2prompt": {
-    "name": "mufeedvh/code2prompt",
+    "name": "code2prompt",
     "officialUrl": "https://github.com/mufeedvh/code2prompt",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-24T05:57:56.827Z",
-    "lastVerified": "2026-12-24T05:57:56.827Z",
+    "lastChecked": "2026-12-26T05:34:41.312Z",
+    "lastVerified": "2026-12-26T05:34:41.312Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-mufeedvh-code2prompt",
@@ -3855,7 +3855,8 @@
     "recentFixesCount": 4,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "8c6a6879"
   },
   "hf-hexgrad-kokoro-82m": {
     "name": "hexgrad/Kokoro-82M",
@@ -6497,12 +6498,12 @@
     "lastVerified": "2026-12-26T02:29:09.106Z"
   },
   "redisearch-redisearch": {
-    "name": "RediSearch/RediSearch",
+    "name": "RediSearch",
     "officialUrl": "https://github.com/RediSearch/RediSearch",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-24T19:37:21.422Z",
-    "lastVerified": "2026-12-24T19:37:21.422Z",
+    "lastChecked": "2026-12-26T05:34:53.859Z",
+    "lastVerified": "2026-12-26T05:34:53.859Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-redisearch-redisearch",
@@ -6511,7 +6512,8 @@
     "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "578cfabd"
   },
   "vercel-labs-opensrc": {
     "name": "opensrc",
@@ -10325,5 +10327,19 @@
     "lastChecked": "2026-12-26T05:18:50.557Z",
     "revisionIdentifier": "c5c87b85",
     "lastVerified": "2026-12-26T05:18:50.557Z"
+  },
+  "scrapy-plugins-scrapy-deltafetch": {
+    "name": "scrapy-deltafetch",
+    "officialUrl": "https://github.com/scrapy-plugins/scrapy-deltafetch",
+    "lastChecked": "2026-12-26T05:34:43.787Z",
+    "revisionIdentifier": "a8caf39d",
+    "lastVerified": "2026-12-26T05:34:43.787Z"
+  },
+  "shubham0812-swiftui-animations": {
+    "name": "SwiftUI-Animations",
+    "officialUrl": "https://github.com/Shubham0812/SwiftUI-Animations",
+    "lastChecked": "2026-12-26T05:34:46.301Z",
+    "revisionIdentifier": "494a3635",
+    "lastVerified": "2026-12-26T05:34:46.301Z"
   }
 }

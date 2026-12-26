@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-26T05:19:08.215Z",
+  "last_updated": "2026-12-26T05:35:10.354Z",
   "total_verified_learnings": 9419,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 41169,
+  "total_items": 41171,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112203,9 +112203,9 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "dc2c86e9ee2db4b49a307e3e310a074bd165a115feec696981df7160840c7cf9",
+      "content_hash": "8208b9b4b9b53e8f7bea3d3c6f9efd7ea84b7f0bc94d3ad7c173722cfbef09e5",
       "domain_letter": "G",
-      "persisted_at": "2026-12-26T05:19:02.217Z"
+      "persisted_at": "2026-12-26T05:35:09.932Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings",
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "838815571985473122fbd107c949a7dcc437702168bb3304d0c2d71699344e20",
+      "content_hash": "186d30984d814029ca844e62be87e7fa141a5eb39e1085a4a1cf55e5093b0615",
       "domain_letter": "K",
-      "persisted_at": "2026-12-26T05:19:02.631Z"
+      "persisted_at": "2026-12-26T05:35:10.354Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "b7af98e1b052f12da4bd616be3a08f233073dd0a8f5780fa58fc3c05ca58e34e",
+      "content_hash": "57a9787da16f4504ccb2ff7bf58c340465efcfc058c393bba7225cdc36dcd221",
       "domain_letter": "K",
-      "persisted_at": "2026-12-26T05:07:01.285Z"
+      "persisted_at": "2026-12-26T05:35:07.662Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -331933,8 +331933,8 @@
       "slug": "actions-actions-runner-controller",
       "platform": "github",
       "source_url": "https://github.com/actions/actions-runner-controller",
-      "source_version": "4bcb0fb5",
-      "content_hash": "a0f94ef35508f124f01a5f01356c33694f513feaf1299d4857f8b145e25c4a2c",
+      "source_version": "177dda4d",
+      "content_hash": "fa341d3aa8b73d71e1224b3126dda88301544bd1812217dc26987df1b0847f0b",
       "dossier_path": "07_PROJECT_LEARNING/actions-actions-runner-controller-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/actions-actions-runner-controller-learnings.md",
       "promoted_rules": [
@@ -331967,6 +331967,11 @@
           "number": 15817,
           "title": "update link to GitHub's Safe Harbor Policy",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16002,
+          "title": "Parse job_workflow_ref refs that contain @",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -331974,7 +331979,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-24T22:13:23.450Z",
+      "verified_at": "2026-12-26T05:34:56.202Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -332016,22 +332021,22 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-actions-actions-runner-controller-architecture-intelligence-actions-actions-runn.md",
       "title": "Architecture Intelligence: actions/actions-runner-controller Core Invariants",
       "repository": "actions/actions-runner-controller",
-      "source_version": "13ba955a",
-      "content_hash": "20ba9550cfc5d4ef105baec16645544f07799612331f082c4aa859471ad6a944",
+      "source_version": "177dda4d",
+      "content_hash": "8f33bda38595a4fd4f709f4c8aa7db000086ed95e5f1848981c424f42477707e",
       "domain_letter": "G",
-      "persisted_at": "2026-12-17T17:09:34.982Z"
+      "persisted_at": "2026-12-26T05:34:57.872Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-actions-actions-runner-control": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-actions-actions-runner-control",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/actions-actions-runner-controller-verification-protocol-empirical-defect-shield-.md",
-      "title": "Verification Protocol: Empirical Defect Shield for actions/actions-runner-controller",
-      "repository": "actions/actions-runner-controller",
-      "source_version": "4bcb0fb5",
-      "content_hash": "579ae53bae6186790d32b78e6c9bdae6ec65c5d500327023e380f452c34ca7ab",
+      "relative_path": "08_VERIFICATION/actions-actions-runner-controller-learnings-verification-protocol-empirical-defe.md",
+      "title": "Verification Protocol: Empirical Defect Shield for actions-actions-runner-controller-learnings",
+      "repository": "actions-actions-runner-controller-learnings",
+      "source_version": "HEAD",
+      "content_hash": "8c81bacd7adbc5a58c0d60b3ef271486ea124da7e27f5c9fef7254db3ba35b9b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-24T22:13:25.623Z"
+      "persisted_at": "2026-12-26T05:35:04.788Z"
     },
     "rule-9572": {
       "learning_id": "rule-9572",
@@ -332119,9 +332124,9 @@
       "title": "Architecture Intelligence: actions-actions-runner-controller-learnings Core Invariants",
       "repository": "actions-actions-runner-controller-learnings",
       "source_version": "HEAD",
-      "content_hash": "606504e9bb01ab159374c486a9b0fd059c690812f25fcdf862268f01a604871d",
+      "content_hash": "d4c847d156a490a9e5f8db4602ef8639ffdc78267566e005162ab8c9bc6eb220",
       "domain_letter": "G",
-      "persisted_at": "2026-12-17T17:09:41.914Z"
+      "persisted_at": "2026-12-26T05:35:04.350Z"
     },
     "learn-github-itsdecodingai-llm-twin-course": {
       "learning_id": "learn-github-itsdecodingai-llm-twin-course",
@@ -567351,13 +567356,13 @@
       "item_id": "candidate_directive-webhooks-github-add-option-to-omit-repository-name-from-topics",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-YV97-webhooks-github-add-option-to-omit-repository-name-from-topics.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-JLV8-webhooks-github-add-option-to-omit-repository-name-from-topics.md",
       "title": "webhooks/github: Add option to omit repository name from topics.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "d893b0ba72d6857dd8f9f00866be9b6fcf17d43f32d1cb578203c53f244a132d",
+      "content_hash": "193b1de2a34ea509bdd983b2fccd6c065e3eca0d6413603aef071359aeb7098b",
       "domain_letter": "G",
-      "persisted_at": "2026-12-26T05:19:01.820Z"
+      "persisted_at": "2026-12-26T05:35:09.429Z"
     },
     "rule-15667": {
       "learning_id": "rule-15667",
@@ -569822,13 +569827,13 @@
       "item_id": "candidate_directive-agent-avoid-panicking-design-system-timer-outside-tokio-time-driver",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-JEH8-agent-avoid-panicking-design-system-timer-outside-tokio-time-driver.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-JJSC-agent-avoid-panicking-design-system-timer-outside-tokio-time-driver.md",
       "title": "agent): avoid panicking design-system timer outside tokio time driver",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "238ed1607de61327613f276d8ab1e1a713ecb790a4eebd59453ac23f217c6669",
+      "content_hash": "f31b2c948af84dba9c54e42ee097d8b720b25afeab0451863b8bd3541300a491",
       "domain_letter": "K",
-      "persisted_at": "2026-12-26T05:07:00.237Z"
+      "persisted_at": "2026-12-26T05:35:06.733Z"
     },
     "domain_intelligence-quality-verification-intelligence-zseven-w-openpencil-learnings-core-invariants": {
       "item_id": "domain_intelligence-quality-verification-intelligence-zseven-w-openpencil-learnings-core-invariants",
@@ -569838,9 +569843,9 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "9f76e5bf6f000b9ac4e8812b7b3fd30e2ba9a970c7b246ae2fd04c04b8e9e4e0",
+      "content_hash": "374c7dc59271fbc56a0edb3365ac45489b3905afa89d3cefc577ca15d8685e20",
       "domain_letter": "K",
-      "persisted_at": "2026-12-26T05:07:00.783Z"
+      "persisted_at": "2026-12-26T05:35:07.228Z"
     },
     "candidate_directive-dev-__rt-throttle": {
       "item_id": "candidate_directive-dev-__rt-throttle",
@@ -579905,6 +579910,32 @@
       "content_hash": "b250326cb02179e54148acc01bf787b7a4bcd8d0817a0e47aa3c46159a39128e",
       "domain_letter": "K",
       "persisted_at": "2026-12-26T05:06:58.197Z"
+    },
+    "rule-16002": {
+      "learning_id": "rule-16002",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16002,
+      "title": "Parse job_workflow_ref refs that contain @",
+      "source_url": "https://github.com/actions/actions-runner-controller",
+      "source_version": "177dda4d",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-26T05:34:56.202Z"
+    },
+    "candidate_directive-parse-job_workflow_ref-refs-that-contain": {
+      "item_id": "candidate_directive-parse-job_workflow_ref-refs-that-contain",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-JHKH-parse-job_workflow_ref-refs-that-contain.md",
+      "title": "Parse job_workflow_ref refs that contain @",
+      "repository": "actions-actions-runner-controller-learnings",
+      "source_version": "HEAD",
+      "content_hash": "2cd9edf5682246f19d79d53459bfc863614f99df62510821a6cf57ca2140cd76",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-26T05:35:03.861Z"
     }
   },
   "ai-builder-brain": {

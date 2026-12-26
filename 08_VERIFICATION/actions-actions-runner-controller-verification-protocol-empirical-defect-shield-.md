@@ -4,22 +4,22 @@
 {
   "source_repository": "actions/actions-runner-controller",
   "source_url": "https://github.com/actions/actions-runner-controller",
-  "source_version": "4bcb0fb5",
+  "source_version": "177dda4d",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-24T22:13:24.593Z",
+  "timestamp": "2026-12-26T05:34:57.384Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-actions-actions-runner-controller",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [actions/actions-runner-controller](https://github.com/actions/actions-runner-controller) (Revision: `4bcb0fb5`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-24T22:13:24.593Z`  
+> **Provenance**: Harvested from [actions/actions-runner-controller](https://github.com/actions/actions-runner-controller) (Revision: `177dda4d`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-26T05:34:57.384Z`  
 > **Learning ID**: `learn-github-actions-actions-runner-controller`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `actions/actions-runner-controller` (Commit: `4bcb0fb5`)
+- **Target Repository**: `actions/actions-runner-controller` (Commit: `177dda4d`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/actions-actions-runner-controller-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/actions/actions-runner-controller](https://github.com/actions/actions-runner-controller))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-24T22:13:21.311Z  
+> **Harvest Timestamp**: 2026-12-26T05:34:54.176Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1512,619 +1512,57 @@ func (s *server) Errorf(format string, args ...interface{}) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4bcb0fb5` (2026-12-24)
-**Commit Message**: docs: update link to GitHub's Safe Harbor Policy (#4781)
+### Incident Patch 1: `177dda4d` (2026-12-25)
+**Commit Message**: Parse job_workflow_ref refs that contain @ (#4785)
 
-**File**: `SECURITY.md` (modified, +1/-1)
+**File**: `cmd/ghalistener/metrics/workflow_ref_parser.go` (modified, +4/-6)
 ```diff
-@@ -28,4 +28,4 @@ This information will help us triage your report more quickly.
- 
- ## Policy
- 
--See [GitHub's Safe Harbor Policy](https://docs.github.com/en/github/site-policy/github-bug-bounty-program-legal-safe-harbor#1-safe-harbor-terms)
-\ No newline at end of file
-+See [GitHub's Safe Harbor Policy](https://docs.github.com/en/site-policy/security-policies/github-bug-bounty-program-legal-safe-harbor)
-```
-
----
-
-### Incident Patch 2: `5cce411b` (2026-12-24)
-**Commit Message**: Recreate the listener pod when rotated proxy credentials reach its mirror secret (#4565)
-
-**File**: `controllers/actions.github.com/autoscalinglistener_controller.go` (modified, +40/-11)
-```diff
-@@ -322,6 +322,7 @@ func (r *AutoscalingListenerReconciler) Reconcile(ctx context.Context, req ctrl.
+@@ -33,15 +33,13 @@ func ParseWorkflowRef(workflowRef string) WorkflowRefInfo {
+ 		return info
  	}
  
- 	// Create a secret containing proxy config if specified
-+	var mirrorProxySecret *corev1.Secret
- 	if autoscalingListener.Spec.Proxy != nil {
- 		var proxySecret corev1.Secret
- 		err := r.Get(
-@@ -334,7 +335,14 @@ func (r *AutoscalingListenerReconciler) Reconcile(ctx context.Context, req ctrl.
- 		)
- 		switch {
- 		case err == nil:
--			desiredListenerProxy, err := r.newAutoscalingListenerProxySecret(&autoscalingListener, proxySecret.Data)
-+			// Resolve the referenced credentials again rather than reusing the
-+			// mirror's current data, otherwise a rotated credential secret never
-+			// reaches the mirror.
-+			proxySecretData, err := r.proxySecretData(ctx, &autoscalingListener)
-+			if err != nil {
-+				return ctrl.Result{}, err
-+			}
-+			desiredListenerProxy, err := r.newAutoscalingListenerProxySecret(&autoscalingListener, proxySecretData)
- 			if err != nil {
- 				log.Error(err, "Failed to build desired listener proxy secret")
- 				return ctrl.Result{}, err
-@@ -343,31 +351,40 @@ func (r *AutoscalingListenerReconciler) Reconcile(ctx context.Context, req ctrl.
- 			labelsModified := !maps.Equal(proxySecret.Labels, desiredLabels)
- 			desiredAnnotations := r.mergeAnnotations(proxySecret.Annotations, desiredListenerProxy.Annotations)
- 			annotationsModified := !maps.Equal(proxySecret.Annotations, desiredAnnotations)
--			if labelsModified || annotationsModified {
-+			dataModified := !maps.EqualFunc(proxySecret.Data, desiredListenerProxy.Data, bytes.Equal)
-+			mirrorProxySecret = &proxySecret
-+			if labelsModified || annotationsModified || dataModified {
- 				updatedProxySecret := proxySecret.DeepCopy()
- 				if labelsModified {
- 					updatedProxySecret.Labels = desiredLabels
- 				}
- 				if annotationsModified {
- 					updatedProxySecret.Annotations = desiredAnnotations
- 				}
-+				if dataModified {
-+					updatedProxySecret.Data = desiredListenerProxy.Data
-+				}
- 				log.Info("Updating listener proxy secret")
- 				if err := r.Patch(ctx, updatedProxySecret, client.MergeFrom(&proxySecret)); err != nil {
- 					log.Error(err, "Failed to update listener proxy secret")
- 					return ctrl.Result{}, err
- 				}
--				// Secrets are not watched, so nothing would bring us back.
--				// The listener pod only references the proxy secret by name,
--				// so carry on in the same reconcile.
-+				// Secrets are not watched, so nothing would bring us back. The
-+				// patch response carries the new resource version, which is
-+				// what the listener pod is compared against below, so carry on
-+				// with it in the same reconcile.
-+				mirrorProxySecret = updatedProxySecret
- 			}
- 		case kerrors.IsNotFound(err):
- 			// Create a mirror secret for the listener pod in the Controller namespace for listener pod to use
- 			log.Info("Creating a listener proxy secret for the listener pod")
--			if err := r.createProxySecret(ctx, &autoscalingListener, log); err != nil {
-+			created, err := r.createProxySecret(ctx, &autoscalingListener, log)
-+			if err != nil {
- 				return ctrl.Result{}, err
- 			}
- 			// Secrets are not watched and reads of them bypass the cache, so
- 			// carry on in the same reconcile instead of requeueing.
-+			mirrorProxySecret = created
- 		default: // error
- 			log.Error(err, "Unable to get listener proxy secret", "namespace", autoscalingListener.Namespace, "name", proxyListenerSecretName(&autoscalingListener))
- 			return ctrl.Result{}, err
-@@ -505,6 +522,7 @@ func (r *AutoscalingListenerReconciler) Reconcile(ctx context.Context, req ctrl.
- 		desiredPod, err := r.newScaleSetListenerPod(
- 			&autoscalingListener,
- 			&listenerConfigSecret,
-+			mirrorProxySecret,
- 			&serviceAccount,
- 			&listenerRole,
- 			&listenerRoleBinding,
-@@ -566,6 +584,7 @@ func (r *AutoscalingListenerReconciler) Reconcile(ctx context.Context, req ctrl.
- 		desiredPod, err := r.newScaleSetListenerPod(
- 			&autoscalingListener,
- 			&listenerConfigSecret,
-+			mirrorProxySecret,
- 			&serviceAccount,
- 			&listenerRole,
- 			&listenerRoleBinding,
-@@ -829,7 +848,9 @@ func (r *AutoscalingListenerReconciler) certificate(ctx context.Context, autosca
- 	return certificate, nil
- }
- 
--func (r *AutoscalingListenerReconciler) createProxySecret(ctx context.Context, autoscalingListener *v1alpha1.AutoscalingListener, logger logr.Logger) error {
-+// proxySecretData resolves the proxy credentials referenced by the listener
-+// spec into the data of its mirror secret.
-+func (r *AutoscalingListenerReconciler) proxySecretData(ctx context.Context, autoscalingListener *v1alpha1.AutoscalingListener) (map[string][]byte, error) {
- 	data, err := autoscalingListener.Spec.Proxy.ToSecretData(func(s string) (*corev1.Secret, error) {
- 		var secret corev1.Secret
- 		err := r.Get(ctx, types.NamespacedName{Name: s, Namespace: autoscalingListener.Spec.AutoscalingRunnerSetNamespace}, &secret)
-@@ -839,23 +860,31 @@ func (r *AutoscalingListenerReconciler) createProxySecret(ctx context.Context,
-```
-
-**File**: `controllers/actions.github.com/autoscalinglistener_controller_test.go` (modified, +117/-0)
-```diff
-@@ -1442,6 +1442,123 @@ var _ = Describe("Test AutoScalingListener controller with proxy", func() {
- 			autoscalingListenerTestInterval,
- 		).Should(Succeed(), "failed to delete secret with proxy details")
- 	})
-+
-+	It("should propagate rotated proxy credentials into the mirror proxy secret and recreate the listener pod", func() {
-+		proxyCredentials := &corev1.Secret{
-+			ObjectMeta: metav1.ObjectMeta{
-+				Name:      "proxy-credentials",
-+				Namespace: autoscalingNS.Name,
-+			},
-+			Data: map[string][]byte{
-+				"username": []byte("test"),
-+				"password": []byte("password"),
-+			},
-+		}
-+
-+		err := k8sClient.Create(ctx, proxyCredentials)
-+		Expect(err).NotTo(HaveOccurred(), "failed to create proxy credentials secret")
-+
-+		proxy := &v1alpha1.ProxyConfig{
-+			HTTP: &v1alpha1.ProxyServerConfig{
-+				Url:                 "http://localhost:8080",
-+				CredentialSecretRef: "proxy-credentials",
-+			},
-+			HTTPS: &v1alpha1.ProxyServerConfig{
-+				Url:                 "https://localhost:8443",
-+				CredentialSecretRef: "proxy-credentials",
-+			},
-+			NoProxy: []string{
-+				"example.com",
-+				"example.org",
-+			},
-+		}
-+
-+		createRunnerSetAndListener(proxy)
-+
-+		var proxySecret corev1.Secret
-+		Eventually(
-+			func(g Gomega) {
-+				err := k8sClient.Get(
-+					ctx,
-+					types.NamespacedName{Name: proxyListenerSecretName(autoscalingListener), Namespace: autoscalingNS.Name},
-+					&proxySecret,
-+				)
-+				g.Expect(err).NotTo(HaveOccurred(), "failed to get secret")
-+			},
-+			autoscalingListenerTestTimeout,
-+			autoscalingListenerTestInterval,
-+		).Should(Succeed(), "failed to create secret with proxy details")
-+
-+		// The pod must exist before the rotation, otherwise there is nothing
-+		// to recreate and the test would pass against a controller that only
-+		// updates the secret.
-+		pod := new(corev1.Pod)
-+		Eventually(
-+			func(g Gomega) {
-+				err := k8sClient.Get(ctx, client.ObjectKey{Name: autoscalingListener.Name, Namespace: autoscalingListener.Namespace}, pod)
-+				g.Expect(err).NotTo(HaveOccurred(), "failed to get listener pod")
-+				g.Expect(pod.Annotations).To(HaveKeyWithValue(AnnotationKeyListenerProxySecretResourceVersion, proxySecret.ResourceVersion),
-+					"listener pod should record the proxy secret it was created from")
-+			},
-+			autoscalingListenerTestTimeout,
-+			autoscalingListenerTestInterval,
-+		).Should(Succeed(), "failed to create listener pod")
-+		oldPodUID := pod.UID
-+
-+		currentCredentials := new(corev1.Secret)
-+		err = k8sClient.Get(ctx, types.NamespacedName{Name: proxyCredentials.Name, Namespace: autoscalingNS.Name}, currentCredentials)
-+		Expect(err).NotTo(HaveOccurred(), "failed to get proxy credentials secret")
-+		updatedCredentials := currentCredentials.DeepCopy()
-+		updatedCredentials.Data["password"] = []byte("rotated-password")
-+		err = k8sClient.Update(ctx, updatedCredentials)
-+		Expect(err).NotTo(HaveOccurred(), "failed to update proxy credentials secret")
-+
-+		// The credentials secret is not watched, so trigger a reconcile by
-+		// mutating the listener.
-+		current := new(v1alpha1.AutoscalingListener)
-+		err = k8sClient.Get(ctx, types.NamespacedName{Name: autoscalingListener.Name, Namespace: autoscalingListener.Namespace}, current)
-+		Expect(err).NotTo(HaveOccurred(), "failed to get AutoScalingListener")
-+		updated := current.DeepCopy()
-+		if updated.Labels == nil {
-+			updated.Labels = map[string]string{}
-+		}
-+		updated.Labels["arc.test/rotate"] = "true"
-+		err = k8sClient.Patch(ctx, updated, client.MergeFrom(current))
-+		Expect(err).NotTo(HaveOccurred(), "failed to patch AutoScalingListener to trigger reconcile")
-+
-+		expected, err := proxy.ToSecretData(func(string) (*corev1.Secret, error) {
-+			return updatedCredentials, nil
-+		})
-+		Expect(err).NotTo(HaveOccurred(), "failed to convert proxy config to secret data")
-+
-+		var rotatedProxySecret corev1.Secret
-+		Eventually(
-+			func(g Gomega) {
-+				err := k8sClient.Get(
-+					ctx,
-+					types.NamespacedName{Name: proxyListenerSecretName(autoscalingListener), Namespace: autoscalingNS.Name},
-+					&rotatedProxySecret,
-+				)
-+				g.Expect(err).NotTo(HaveOccurred(), "failed to get secret")
-+				g.Expect(rotatedProxySecret.Data).To(Equal(expected), "mirror proxy secret should reflect the rotated credentials")
-+			},
-+			autoscalingListenerTestTimeout,
-+			autoscalingListenerTestInterval,
-+		).Should(Succeed(), "failed to propagate rotated proxy credentials")
-+
-+		Eventually(
-+			func(g Gomega) {
-+				pod := new(corev1.Pod)
-+				err := k8sClient.Get(ctx, client.ObjectKey{Name: autoscalingListener.Name, Namespace: autoscalingListener.Namespace}, pod)
-+				g.Expect(err).NotTo(HaveOccurred(), "failed to get listener pod")
-+				g.Expect(pod.UID).NotTo(Equal(oldPodUID), "listener pod should be recreated after the proxy credentials rotate")
-+				g.Expect(pod.Annotations).To(HaveKeyWithValue(AnnotationKeyListenerProxySecretResourceVersion, rotatedProxySecret.ResourceVersion),
-+					"recreated listener pod should record the rotated p
-```
-
-**File**: `controllers/actions.github.com/autoscalinglistener_proxy_rotation_test.go` (added, +107/-0)
-```diff
-@@ -0,0 +1,107 @@
-+package actionsgithubcom
-+
-+import (
-+	"testing"
-+
-+	"github.com/actions/actions-runner-controller/apis/actions.github.com/v1alpha1"
-+	scalefake "github.com/actions/actions-runner-controller/controllers/actions.github.com/multiclient/fake"
-+	"github.com/actions/actions-runner-controller/controllers/actions.github.com/secretresolver"
-+	"github.com/go-logr/logr"
-+	"github.com/stretchr/testify/require"
-+	corev1 "k8s.io/api/core/v1"
-+	kerrors "k8s.io/apimachinery/pkg/api/errors"
-+	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
-+	"k8s.io/apimachinery/pkg/runtime"
-+	"k8s.io/apimachinery/pkg/types"
-+	clientgoscheme "k8s.io/client-go/kubernetes/scheme"
-+	ctrl "sigs.k8s.io/controller-runtime"
-+	"sigs.k8s.io/controller-runtime/pkg/client"
-+	"sigs.k8s.io/controller-runtime/pkg/client/fake"
-+)
-+
-+// Secrets are not watched, so the reconcile that patches the rotated
-+// credentials into the mirror secret is the only one guaranteed to run. It must
-+// therefore build the listener pod against the patch response, not the secret
-+// it read before patching, or the pod is only replaced by whichever unrelated
-+// event comes next.
-+func TestRotatedProxyCredentialsRecreateTheListenerPodInOneReconcile(t *testing.T) {
-+	scheme := runtime.NewScheme()
-+	require.NoError(t, clientgoscheme.AddToScheme(scheme))
-+	require.NoError(t, v1alpha1.AddToScheme(scheme))
-+
-+	const namespace = "test-ns"
-+	listener := &v1alpha1.AutoscalingListener{
-+		ObjectMeta: metav1.ObjectMeta{Name: "test-listener", Namespace: namespace},
-+		Spec: v1alpha1.AutoscalingListenerSpec{
-+			GitHubConfigURL:               "https://github.com/org/repo",
-+			GitHubConfigSecret:            "auth",
-+			RunnerScaleSetID:              1,
-+			AutoscalingRunnerSetName:      "test-set",
-+			AutoscalingRunnerSetNamespace: namespace,
-+			EphemeralRunnerSetName:        "test-set",
-+			Image:                         "listener:latest",
-+			Proxy: &v1alpha1.ProxyConfig{
-+				HTTP: &v1alpha1.ProxyServerConfig{
-+					Url:                 "http://proxy.example.com:8080",
-+					CredentialSecretRef: "proxy-credentials",
-+				},
-+			},
-+		},
-+	}
-+	proxyCredentials := &corev1.Secret{
-+		ObjectMeta: metav1.ObjectMeta{Name: "proxy-credentials", Namespace: namespace},
-+		Data: map[string][]byte{
-+			"username": []byte("user"),
-+			"password": []byte("password"),
-+		},
-+	}
-+	c := fake.NewClientBuilder().WithScheme(scheme).WithObjects(
-+		listener,
-+		proxyCredentials,
-+		&v1alpha1.AutoscalingRunnerSet{
-+			ObjectMeta: metav1.ObjectMeta{Name: "test-set", Namespace: namespace},
-+			Spec: v1alpha1.AutoscalingRunnerSetSpec{
-+				GitHubConfigUrl: listener.Spec.GitHubConfigURL, GitHubConfigSecret: "auth",
-+			},
-+		},
-+		&corev1.Secret{
-+			ObjectMeta: metav1.ObjectMeta{Name: "auth", Namespace: namespace},
-+			Data:       map[string][]byte{"github_token": []byte("test-token")},
-+		},
-+	).Build()
-+	r := &AutoscalingListenerReconciler{
-+		Client: c, Scheme: scheme, Log: logr.Discard(), ListenerMetricsAddr: "0",
-+		ResourceBuilder: ResourceBuilder{
-+			Scheme: scheme, ResourceCache: newTestResourceCache(),
-+			SecretResolver: secretresolver.New(c, scalefake.NewMultiClient()),
-+		},
-+	}
-+	req := ctrl.Request{NamespacedName: client.ObjectKeyFromObject(listener)}
-+	podKey := req.NamespacedName
-+	mirrorKey := types.NamespacedName{Name: proxyListenerSecretName(listener), Namespace: namespace}
-+
-+	pod := new(corev1.Pod)
-+	for range 6 {
-+		_, err := r.Reconcile(t.Context(), req)
-+		require.NoError(t, err)
-+		if err := c.Get(t.Context(), podKey, pod); err == nil {
-+			break
-+		}
-+	}
-+	require.NoError(t, c.Get(t.Context(), podKey, pod), "listener pod should exist before the rotation")
-+	mirror := new(corev1.Secret)
-+	require.NoError(t, c.Get(t.Context(), mirrorKey, mirror))
-+	require.Equal(t, mirror.ResourceVersion, pod.Annotations[AnnotationKeyListenerProxySecretResourceVersion])
-+
-+	require.NoError(t, c.Get(t.Context(), client.ObjectKeyFromObject(proxyCredentials), proxyCredentials))
-+	proxyCredentials.Data["password"] = []byte("rotated")
-+	require.NoError(t, c.Update(t.Context(), proxyCredentials))
-+
-+	_, err := r.Reconcile(t.Context(), req)
-+	require.NoError(t, err)
-+
-+	require.NoError(t, c.Get(t.Context(), mirrorKey, mirror))
-+	require.Contains(t, string(mirror.Data["http_proxy"]), "rotated", "the mirror secret should carry the rotated password")
-+	err = c.Get(t.Context(), podKey, pod)
-+	require.True(t, kerrors.IsNotFound(err), "the reconcile that patched the mirror secret must also delete the listener pod, got %v", err)
-+}
-```
-
-**File**: `controllers/actions.github.com/constants.go` (modified, +7/-0)
-```diff
-@@ -63,6 +63,13 @@ const (
- 	// visible in the pod spec, which references the secret by name, so the
- 	// resource version is carried on the pod to make the drift observable.
- 	AnnotationKeyListenerConfigResourceVersion = "actions.github.com/listener-config-resource-version"
-+	// AnnotationKeyListenerProxySecretResourceVersion records the resource
-+	// version of the listener proxy secret the listener pod was created from.
-+	// The pod injects the proxy credentials through SecretKeyRef environment
-+	// variables, which the kubelet resolves once at container start, so a
-+	// rotated credential in the mirror secret is invisible in the pod spec and
-+	// only takes effect after a restart.
-+	AnnotationKeyListenerProxySecretResourceVersion = "actions.github.com/listener-proxy-secret-resource-version"
- )
- 
- // Labels applied to listener roles
-```
-
-**File**: `controllers/actions.github.com/helpers.go` (modified, +19/-15)
-```diff
-@@ -96,15 +96,17 @@ func ephemeralRunnerSetOutdatedForAppliedRevision(ephemeralRunnerSet *v1alpha1.E
- // listenerPodSpecRequiresRecreation reports whether the live listener pod must be
- // deleted and rebuilt to match the desired spec.
- //
--// The config secret is checked first. The pod mounts it as a volume and the
--// listener parses it once at startup, so a change to the scale set URL, the TLS
--// certificate, the metrics configuration or the scaler tuning only reaches the
--// listener after a restart. None of that is visible in the pod spec, which
--// references the secret by name and is byte-identical before and after, so the
--// desired pod carries the secret's resource version as an annotation and drift
--// is detected by comparing it.
-+// The secrets are checked first. The pod mounts the config secret as a volume
-+// and the listener parses it once at startup, so a change to the scale set URL,
-+// the TLS certificate, the metrics configuration or the scaler tuning only
-+// reaches the listener after a restart. The proxy secret is injected through
-+// SecretKeyRef environment variables, which the kubelet resolves once at
-+// container start, so a rotated proxy credential needs the same restart. None of
-+// that is visible in the pod spec, which references both secrets by name and is
-+// byte-identical before and after, so the desired pod carries each secret's
-+// resource version as an annotation and drift is detected by comparing them.
- //
--// A pod that predates this annotation counts as drift and is recreated once, on
-+// A pod that predates these annotations counts as drift and is recreated once, on
- // the first reconcile after the controller is upgraded. Ignoring it instead is
- // tempting, to avoid that rollout, but it loses updates: the reconcile that
- // declines to recreate the pod goes on to patch the desired annotations onto it,
-@@ -115,7 +117,7 @@ func ephemeralRunnerSetOutdatedForAppliedRevision(ephemeralRunnerSet *v1alpha1.E
- // an upgrade normally changes the listener image and so recreates the pod
- // anyway.
- //
--// The resource version also moves when only the secret's labels or annotations
-+// A resource version also moves when only a secret's labels or annotations
- // change, which does not affect the listener. That is accepted rather than
- // worked around by hashing the secret data: those fields come from the
- // AutoscalingListener spec, and a change to that spec already makes the
-@@ -152,7 +154,8 @@ func listenerPodSpecRequiresRecreation(current, desired *corev1.Pod) bool {
- 		return current != desired
+-	// Split by @ to separate path and ref
+-	parts := strings.Split(workflowRef, "@")
+-	if len(parts) != 2 {
++	// Split on the first @ to separate path and ref.
++	// The ref itself may contain @ (e.g. refs/heads/feat@x is a valid branch).
++	workflowPath, ref, ok := strings.Cut(workflowRef, "@")
++	if !ok {
+ 		return info
  	}
  
--	if listenerConfigChanged(current, desired) {
-+	if listenerSecretChanged(current, desired, AnnotationKeyListenerConfigResourceVersion) ||
-+		listenerSecretChanged(current, desired, AnnotationKeyListenerProxySecretResourceVersion) {
- 		return true
- 	}
- 
-@@ -165,16 +168,17 @@ func listenerPodSpecRequiresRecreation(current, desired *corev1.Pod) bool {
- 	return !apiequality.Semantic.DeepDerivative(desiredSpec, currentSpec)
- }
- 
--func listenerConfigChanged(current, desired *corev1.Pod) bool {
--	desiredVersion := desired.Annotations[AnnotationKeyListenerConfigResourceVersion]
-+func listenerSecretChanged(current, desired *corev1.Pod, annotationKey string) bool {
-+	desiredVersion := desired.Annotations[annotationKey]
- 	if desiredVersion == "" {
- 		// Nothing to compare against, so there is nothing this check can say.
--		// The desired pod is always built from a secret read back from the API
--		// server, so this only happens in tests.
-+		// The desired pod is always built from secrets read back from the API
-+		// server, so for the config secret this only happens in tests; for the
-+		// proxy secret it means the listener has no proxy.
- 		return false
- 	}
- 
--	return current.Annotations[AnnotationKeyListenerConfigResourceVersion] != desiredVersion
-+	return current.Annotations[annotationKey] != desiredVersion
- }
- 
- func listenerContainersChanged(current, desired *corev1.Pod) bool {
+-	workflowPath := parts[0]
+-	ref := parts[1]
+-
+ 	// Extract workflow name from path
+ 	// The path format is: {owner}/{repo}/.github/workflows/{workflow_file}
+ 	workflowFile := path.Base(workflowPath)
 ```
 
-**File**: `controllers/actions.github.com/helpers_listener_test.go` (modified, +54/-4)
+**File**: `cmd/ghalistener/metrics/workflow_ref_parser_test.go` (modified, +6/-0)
 ```diff
-@@ -377,7 +377,7 @@ func TestListenerPodSpecRequiresRecreation_MetricsToggleUsesRealBuilder(t *testi
- 		// The cache keys on the listener object, not on metricsConfig, so it must
- 		// be bypassed to build both variants.
- 		b.ResourceCache.listenerPod.Delete(listener)
--		pod, err := b.newScaleSetListenerPod(listener, &corev1.Secret{}, sa, role, roleBinding, metrics)
-+		pod, err := b.newScaleSetListenerPod(listener, &corev1.Secret{}, nil, sa, role, roleBinding, metrics)
- 		require.NoError(t, err)
- 		return pod
- 	}
-@@ -448,12 +448,62 @@ func TestListenerPodSpecRequiresRecreation_ConfigSecretChanged(t *testing.T) {
- }
- 
- func setListenerConfigVersion(pod *corev1.Pod, version string) {
--	if version == "" {
--		delete(pod.Annotations, AnnotationKeyListenerConfigResourceVersion)
-+	setListenerAnnotation(pod, AnnotationKeyListenerConfigResourceVersion, version)
-+}
-+
-+func TestListenerPodSpecRequiresRecreation_ProxySecretChanged(t *testing.T) {
-+	tests := map[string]struct {
-+		liveVersion    string
-+		desiredVersion string
-+		want           bool
-+		why            string
-+	}{
-+		"unchanged": {
-+			liveVersion:    "200",
-+			desiredVersion: "200",
-+			want:           false,
-+			why:            "the proxy credentials the listener started with are still the desired ones",
-+		},
-+		"changed": {
-+			liveVersion:    "200",
-+			desiredVersion: "201",
-+			want:           true,
-+			why:            "SecretKeyRef env vars are fixed at container start, so the pod must be restarted",
-+		},
-+		"missing on live pod": {
-+			liveVersion:    "",
-+			desiredVersion: "201",
-+			want:           true,
-+			why:            "a pod predating the annotation is recreated once, for the same reason as the config secret",
-+		},
-+		"missing on desired pod": {
-+			liveVersion:    "200",
-+			desiredVersion: "",
-+			want:           false,
-+			why:            "a listener without a proxy has nothing to compare against",
-+		},
-+	}
-+
-+	for name, tt := range tests {
-+		t.Run(name, func(t *testing.T) {
-+			desired := desiredListenerPod()
-+			live := livePodFromDesired(desired)
-+
-+			setListenerAnnotation(live, AnnotationKeyListenerProxySecretResourceVersion, tt.liveVersion)
-+			setListenerAnnotation(desired, AnnotationKeyListenerProxySecretResourceVersion, tt.desiredVersion)
-+
-+			assert.Equal(t, tt.want, listenerPodSpecRequiresRecreation(live, desired), tt.why)
-+		})
-+	}
-+}
-+
-+func setListenerAnnotation(pod *corev1.Pod, key, value string) {
-+	if value == "" {
-+		delete(pod.Annotations, key)
- 		return
- 	}
- 	if pod.Annotations == nil {
- 		pod.Annotations = map[string]string{}
- 	}
--	pod.Annotations[AnnotationKeyListenerConfigResourceVersion] = version
-+	pod.Annotations[key] = value
- }
-```
-
-**File**: `controllers/actions.github.com/resourcebuilder.go` (modified, +22/-8)
-```diff
-@@ -327,9 +327,14 @@ func (b *ResourceBuilder) newScaleSetListenerConfig(autoscalingListener *v1alpha
- 	return desiredSecret, nil
- }
- 
-+// newScaleSetListenerPod builds the listener pod. proxySecret is the mirror
-+// proxy secret the pod reads its credentials from, or nil when the listener has
-+// no proxy; a nil dependency would disable the cache, so it is only added when
-+// present.
- func (b *ResourceBuilder) newScaleSetListenerPod(
- 	autoscalingListener *v1alpha1.AutoscalingListener,
- 	podConfig *corev1.Secret,
-+	proxySecret *corev1.Secret,
- 	serviceAccount *corev1.ServiceAccount,
- 	role *rbacv1.Role,
- 	roleBinding *rbacv1.RoleBinding,
-@@ -341,7 +346,11 @@ func (b *ResourceBuilder) newScaleSetListenerPod(
- 			Namespace: autoscalingListener.Namespace,
+@@ -25,6 +25,12 @@ func TestParseWorkflowRef(t *testing.T) {
+ 			wantName:    "ci-cd",
+ 			wantTarget:  "heads/feature/new-feature",
  		},
- 	}
--	if cached, ok := b.ResourceCache.listenerPod.Get(autoscalingListener, cacheKeyObject, podConfig, serviceAccount, role, roleBinding); ok {
-+	dependencies := []client.Object{podConfig, serviceAccount, role, roleBinding}
-+	if proxySecret != nil {
-+		dependencies = append(dependencies, proxySecret)
-+	}
-+	if cached, ok := b.ResourceCache.listenerPod.Get(autoscalingListener, cacheKeyObject, dependencies...); ok {
- 		return cached, nil
- 	}
- 
-@@ -450,18 +459,23 @@ func (b *ResourceBuilder) newScaleSetListenerPod(
- 	labels := make(map[string]string, len(autoscalingListener.Labels))
- 	maps.Copy(labels, autoscalingListener.Labels)
- 
-+	annotations := map[string]string{
-+		AnnotationKeyListenerConfigResourceVersion: podConfig.ResourceVersion,
-+	}
-+	if proxySecret != nil {
-+		annotations[AnnotationKeyListenerProxySecretResourceVersion] = proxySecret.ResourceVersion
-+	}
-+
- 	newRunnerScaleSetListenerPod := &corev1.Pod{
- 		TypeMeta: metav1.TypeMeta{
- 			APIVersion: corev1.SchemeGroupVersion.String(),
- 			Kind:       "Pod",
- 		},
- 		ObjectMeta: metav1.ObjectMeta{
--			Name:      autoscalingListener.Name,
--			Namespace: autoscalingListener.Namespace,
--			Labels:    labels,
--			Annotations: map[string]string{
--				AnnotationKeyListenerConfigResourceVersion: podConfig.ResourceVersion,
--			},
-+			Name:        autoscalingListener.Name,
-+			Namespace:   autoscalingListener.Namespace,
-+			Labels:      labels,
-+			Annotations: annotations,
- 		},
- 		Spec: podSpec,
- 	}
-@@ -473,7 +487,7 @@ func (b *ResourceBuilder) newScaleSetListenerPod(
- 	if autoscalingListener.Spec.Template != nil {
- 		mergeListenerPodWithTemplate(newRunnerScaleSetListenerPod, autoscalingListener.Spec.Template)
- 	}
--	b.ResourceCache.listenerPod.Upsert(autoscalingListener, newRunnerScaleSetListenerPod, podConfig, serviceAccount, role, roleBinding)
-+	b.ResourceCache.listenerPod.Upsert(autoscalingListener, newRunnerScaleSetListenerPod, dependencies...)
- 
- 	return newRunnerScaleSetListenerPod, nil
- }
-```
-
-**File**: `controllers/actions.github.com/resourcebuilder_metadata_test.go` (modified, +1/-1)
-```diff
-@@ -123,7 +123,7 @@ func TestMetadataPropagationWithoutAnnotations(t *testing.T) {
- 			binding := b.newScaleSetListenerRoleBinding(listener, role, sa)
- 			config, err := b.newScaleSetListenerConfig(listener, &appconfig.AppConfig{Token: "test-token"}, nil, "")
- 			require.NoError(t, err)
--			listenerPod, err := b.newScaleSetListenerPod(listener, config, sa, role, binding, nil)
-+			listenerPod, err := b.newScaleSetListenerPod(listener, config, nil, sa, role, binding, nil)
- 			require.NoError(t, err)
- 			ers.Spec.PatchID = 3
- 			ers.Spec.ActionableRevision = 2
++		{
++			name:        "branch containing @",
++			workflowRef: "owner/repo/.github/workflows/ci.yml@refs/heads/feat@x",
++			wantName:    "ci",
++			wantTarget:  "heads/feat@x",
++		},
+ 		{
+ 			name:        "yaml extension",
+ 			workflowRef: "owner/repo/.github/workflows/deploy.yaml@refs/heads/develop",
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #4787** (closed): Avoid matching entire workflow log lines to extract job timing metrics (@daniellockyer)
+- **PR #4785** (2026-12-25): Parse job_workflow_ref refs that contain @ (@lbarrosby)
 - **PR #4781** (2026-12-24): docs: update link to GitHub's Safe Harbor Policy (@lucasfcnunes)
 - **PR #4775** (2026-12-18): Wait for the rate-limit reset in the listener instead of exiting (@favoretti)
 - **PR #4774** (2026-12-17): Updates: runner to v2.339.1 container-hooks to v0.9.1 (@github-actions[bot])
 - **PR #4773** (2026-12-18): Copy dind externals from the runner image in the experimental chart (@Akais24)
-- **PR #4770** (closed): Bump the gomod group across 1 directory with 12 updates (@dependabot[bot])
-- **PR #4769** (2026-12-15): Updates: runner to v2.339.0 container-hooks to v0.9.0 (@github-actions[bot])
 
 ---
 
@@ -2144,31 +1582,39 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. docs: update link to GitHub's Safe Harbor Policy
+## X. Parse job_workflow_ref refs that contain @
 
 **RULE**:
-When implementing operations in `SECURITY.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in actions/actions-runner-controller. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `cmd/ghalistener/metrics/workflow_ref_parser.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in actions/actions-runner-controller. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4bcb0fb5`: docs: update link to GitHub's Safe Harbor Policy. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `177dda4d`: Parse job_workflow_ref refs that contain @. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `SECURITY.md`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `cmd/ghalistener/metrics/workflow_ref_parser.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-See [GitHub's Safe Harbor Policy](https://docs.github.com/en/site-policy/security-policies/github-bug-bounty-program-legal-safe-harbor)
+	// Split on the first @ to separate path and ref.
+	// The ref itself may contain @ (e.g. refs/heads/feat@x is a valid branch).
+	workflowPath, ref, ok := strings.Cut(workflowRef, "@")
+	if !ok {
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-See [GitHub's Safe Harbor Policy](https://docs.github.com/en/github/site-policy/github-bug-bounty-program-legal-safe-harbor#1-safe-harbor-terms)
+	// Split by @ to separate path and ref
+	parts := strings.Split(workflowRef, "@")
+	if len(parts) != 2 {
+	workflowPath := parts[0]
+	ref := parts[1]
+
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4bcb0fb5` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `177dda4d` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-26T05:19:08.215Z",
+  "last_updated": "2026-12-26T05:35:09.932Z",
   "total_records": 4822,
   "domains": {
     "A": {
@@ -10637,8 +10637,8 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-learnings-architecture-intelligence-zulip-zulip-learnings-core-invar.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "dc2c86e9ee2db4b49a307e3e310a074bd165a115feec696981df7160840c7cf9",
-      "created_at": "2026-12-26T05:19:02.217Z"
+      "content_hash": "8208b9b4b9b53e8f7bea3d3c6f9efd7ea84b7f0bc94d3ad7c173722cfbef09e5",
+      "created_at": "2026-12-26T05:35:09.932Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -38567,8 +38567,8 @@
       "title": "Architecture Intelligence: actions/actions-runner-controller Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-actions-actions-runner-controller-architecture-intelligence-actions-actions-runn.md",
       "repository": "actions/actions-runner-controller",
-      "content_hash": "20ba9550cfc5d4ef105baec16645544f07799612331f082c4aa859471ad6a944",
-      "created_at": "2026-12-17T17:09:34.982Z"
+      "content_hash": "8f33bda38595a4fd4f709f4c8aa7db000086ed95e5f1848981c424f42477707e",
+      "created_at": "2026-12-26T05:34:57.872Z"
     },
     "domain_intelligence-architecture-intelligence-actions-actions-runner-controller-learnings-core-invar": {
       "record_id": "domain_intelligence-architecture-intelligence-actions-actions-runner-controller-learnings-core-invar",
@@ -38576,8 +38576,8 @@
       "title": "Architecture Intelligence: actions-actions-runner-controller-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-actions-actions-runner-controller-learnings-architecture-intelligence-actions-ac.md",
       "repository": "actions-actions-runner-controller-learnings",
-      "content_hash": "606504e9bb01ab159374c486a9b0fd059c690812f25fcdf862268f01a604871d",
-      "created_at": "2026-12-17T17:09:41.914Z"
+      "content_hash": "d4c847d156a490a9e5f8db4602ef8639ffdc78267566e005162ab8c9bc6eb220",
+      "created_at": "2026-12-26T05:35:04.350Z"
     },
     "domain_intelligence-content-information-intelligence-itsdecodingai-llm-twin-course-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-itsdecodingai-llm-twin-course-core-invariants",
@@ -85918,8 +85918,8 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-zseven-w-openpencil-learnings-quality-verification-intelligence-zseven-w-openpen.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "9f76e5bf6f000b9ac4e8812b7b3fd30e2ba9a970c7b246ae2fd04c04b8e9e4e0",
-      "created_at": "2026-12-26T05:07:00.783Z"
+      "content_hash": "374c7dc59271fbc56a0edb3365ac45489b3905afa89d3cefc577ca15d8685e20",
+      "created_at": "2026-12-26T05:35:07.228Z"
     },
     "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar": {
       "record_id": "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar",

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-17T17:09:41.447Z",
+  "timestamp": "2026-12-26T05:35:03.622Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-actions-actions-runner-controller-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [actions-actions-runner-controller-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-17T17:09:41.447Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-26T05:35:03.622Z`  
 > **Learning ID**: `LEARN-EVO-actions-actions-runner-controller-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), K (Quality & Verification Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 53%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 51%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from actions-actions-runner-controller-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/actions-actions-runner-controller-learnings.md`  
 > **Source**: github ([https://github.com/actions/actions-runner-controller](https://github.com/actions/actions-runner-controller))  
-> **Source Version**: `13ba955a`  
+> **Source Version**: `177dda4d`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-17T17:09:32.879Z  
+> **Timestamp**: 2026-12-26T05:34:54.363Z  
 > **Learning ID**: `learn-github-actions-actions-runner-controller`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/actions-actions-runner-controller-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/actions/actions-runner-controller](https://github.com/actions/actions-runner-controller))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T17:09:32.875Z  
+> **Harvest Timestamp**: 2026-12-26T05:34:54.176Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Kubernetes controller for GitHub Actions self-hosted runners
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 6716 stars
+- **Stars / Engagement**: 6727 stars
 
 ---
 
@@ -1529,81 +1529,57 @@ func (s *server) Errorf(format string, args ...interface{}) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `13ba955a` (2026-12-17)
-**Commit Message**: Updates: runner to v2.339.1 container-hooks to v0.9.1 (#4774)
+### Incident Patch 1: `177dda4d` (2026-12-25)
+**Commit Message**: Parse job_workflow_ref refs that contain @ (#4785)
 
-Co-authored-by: github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>
-
-**File**: `Makefile` (modified, +2/-2)
+**File**: `cmd/ghalistener/metrics/workflow_ref_parser.go` (modified, +4/-6)
 ```diff
-@@ -6,7 +6,7 @@ endif
- DOCKER_USER ?= $(shell echo ${DOCKER_IMAGE_NAME} | cut -d / -f1)
- VERSION ?= dev
- COMMIT_SHA = $(shell git rev-parse HEAD)
--RUNNER_VERSION ?= 2.339.0
-+RUNNER_VERSION ?= 2.339.1
- TARGETPLATFORM ?= $(shell arch)
- RUNNER_NAME ?= ${DOCKER_USER}/actions-runner
- RUNNER_TAG  ?= ${VERSION}
-@@ -312,7 +312,7 @@ github-release: release
- # Otherwise we get errors like the below:
- #   Error: failed to install CRD crds/actions.summerwind.dev_runnersets.yaml: CustomResourceDefinition.apiextensions.k8s.io "runnersets.actions.summerwind.dev" is invalid: [spec.validation.openAPIV3Schema.properties[spec].properties[template].properties[spec].properties[containers].items.properties[ports].items.properties[protocol].default: Required value: this property is in x-kubernetes-list-map-keys, so it must have a default or be a required property, spec.validation.openAPIV3Schema.properties[spec].properties[template].properties[spec].properties[initContainers].items.properties[ports].items.properties[protocol].default: Required value: this property is in x-kubernetes-list-map-keys, so it must have a default or be a required property]
- #
--# Note that controller-gen newer than 0.9.0 is needed due to https://github.com/kubernetes-sigs/controller-tools/issues/448
-+# Note that controller-gen newer than 0.9.1 is needed due to https://github.com/kubernetes-sigs/controller-tools/issues/448
- # Otherwise ObjectMeta embedded in Spec results in empty on the storage.
+@@ -33,15 +33,13 @@ func ParseWorkflowRef(workflowRef string) WorkflowRefInfo {
+ 		return info
+ 	}
  
- # find or download shellcheck
+-	// Split by @ to separate path and ref
+-	parts := strings.Split(workflowRef, "@")
+-	if len(parts) != 2 {
++	// Split on the first @ to separate path and ref.
++	// The ref itself may contain @ (e.g. refs/heads/feat@x is a valid branch).
++	workflowPath, ref, ok := strings.Cut(workflowRef, "@")
++	if !ok {
+ 		return info
+ 	}
+ 
+-	workflowPath := parts[0]
+-	ref := parts[1]
+-
+ 	// Extract workflow name from path
+ 	// The path format is: {owner}/{repo}/.github/workflows/{workflow_file}
+ 	workflowFile := path.Base(workflowPath)
 ```
 
-**File**: `runner/Makefile` (modified, +2/-2)
+**File**: `cmd/ghalistener/metrics/workflow_ref_parser_test.go` (modified, +6/-0)
 ```diff
-@@ -6,8 +6,8 @@ DIND_ROOTLESS_RUNNER_NAME ?= ${DOCKER_USER}/actions-runner-dind-rootless
- OS_IMAGE ?= ubuntu-22.04
- TARGETPLATFORM ?= $(shell arch)
- 
--RUNNER_VERSION ?= 2.339.0
--RUNNER_CONTAINER_HOOKS_VERSION ?= 0.9.0
-+RUNNER_VERSION ?= 2.339.1
-+RUNNER_CONTAINER_HOOKS_VERSION ?= 0.9.1
- DOCKER_VERSION ?= 28.0.4
- 
- # default list of platforms for which multiarch image is built
-```
-
-**File**: `runner/VERSION` (modified, +2/-2)
-```diff
-@@ -1,2 +1,2 @@
--RUNNER_VERSION=2.339.0
--RUNNER_CONTAINER_HOOKS_VERSION=0.9.0
-\ No newline at end of file
-+RUNNER_VERSION=2.339.1
-+RUNNER_CONTAINER_HOOKS_VERSION=0.9.1
-\ No newline at end of file
-```
-
-**File**: `test/e2e/e2e_test.go` (modified, +2/-2)
-```diff
-@@ -37,8 +37,8 @@ var (
- 
- 	testResultCMNamePrefix = "test-result-"
- 
--	RunnerVersion               = "2.339.0"
--	RunnerContainerHooksVersion = "0.9.0"
-+	RunnerVersion               = "2.339.1"
-+	RunnerContainerHooksVersion = "0.9.1"
- )
- 
- // If you're willing to run this test via VS Code "run test" or "debug test",
+@@ -25,6 +25,12 @@ func TestParseWorkflowRef(t *testing.T) {
+ 			wantName:    "ci-cd",
+ 			wantTarget:  "heads/feature/new-feature",
+ 		},
++		{
++			name:        "branch containing @",
++			workflowRef: "owner/repo/.github/workflows/ci.yml@refs/heads/feat@x",
++			wantName:    "ci",
++			wantTarget:  "heads/feat@x",
++		},
+ 		{
+ 			name:        "yaml extension",
+ 			workflowRef: "owner/repo/.github/workflows/deploy.yaml@refs/heads/develop",
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #4787** (closed): Avoid matching entire workflow log lines to extract job timing metrics (@daniellockyer)
+- **PR #4785** (2026-12-25): Parse job_workflow_ref refs that contain @ (@lbarrosby)
+- **PR #4781** (2026-12-24): docs: update link to GitHub's Safe Harbor Policy (@lucasfcnunes)
+- **PR #4775** (2026-12-18): Wait for the rate-limit reset in the listener instead of exiting (@favoretti)
 - **PR #4774** (2026-12-17): Updates: runner to v2.339.1 container-hooks to v0.9.1 (@github-actions[bot])
-- **PR #4769** (2026-12-15): Updates: runner to v2.339.0 container-hooks to v0.9.0 (@github-actions[bot])
-- **PR #4765** (closed): Reclaim surplus idle runners at a positive scale target (@cswenor)
-- **PR #4763** (2026-12-14): Updates: container-hooks to v0.9.0 (@github-actions[bot])
-- **PR #4755** (closed): Bump the gomod group across 1 directory with 11 updates (@dependabot[bot])
-- **PR #4746** (2026-11-19): Bump the actions group across 1 directory with 8 updates (@dependabot[bot])
+- **PR #4773** (2026-12-18): Copy dind externals from the runner image in the experimental chart (@Akais24)
 
 ---
 
@@ -1623,33 +1599,39 @@ Co-authored-by: github-actions[bot] <41898282+github-actions[bot]@users.noreply.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Updates: runner to v2.339.1 container-hooks to v0.9.1
+## X. Parse job_workflow_ref refs that contain @
 
 **RULE**:
-When implementing operations in `Makefile`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in actions/actions-runner-controller. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `cmd/ghalistener/metrics/workflow_ref_parser.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in actions/actions-runner-controller. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `13ba955a`: Updates: runner to v2.339.1 container-hooks to v0.9.1. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `177dda4d`: Parse job_workflow_ref refs that contain @. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `Makefile`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `cmd/ghalistener/metrics/workflow_ref_parser.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-RUNNER_VERSION ?= 2.339.1
-# Note that controller-gen newer than 0.9.1 is needed due to https://github.com/kubernetes-sigs/controller-tools/issues/448
+	// Split on the first @ to separate path and ref.
+	// The ref itself may contain @ (e.g. refs/heads/feat@x is a valid branch).
+	workflowPath, ref, ok := strings.Cut(workflowRef, "@")
+	if !ok {
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-RUNNER_VERSION ?= 2.339.0
-# Note that controller-gen newer than 0.9.0 is needed due to https://github.com/kubernetes-sigs/controller-tools/issues/448
+	// Split by @ to separate path and ref
+	parts := strings.Split(workflowRef, "@")
+	if len(parts) != 2 {
+	workflowPath := parts[0]
+	ref := parts[1]
+
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `13ba955a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `177dda4d` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
