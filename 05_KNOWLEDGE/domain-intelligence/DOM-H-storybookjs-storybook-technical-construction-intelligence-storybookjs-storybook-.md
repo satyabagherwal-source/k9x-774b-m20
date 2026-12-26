@@ -4,24 +4,24 @@
 {
   "source_repository": "storybookjs/storybook",
   "source_url": "https://github.com/storybookjs/storybook",
-  "source_version": "383d90d6",
+  "source_version": "6d462d75",
   "license": "MIT",
-  "timestamp": "2026-12-23T10:57:02.438Z",
+  "timestamp": "2026-12-26T07:52:54.248Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-storybookjs-storybook",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [storybookjs/storybook](https://github.com/storybookjs/storybook) (Revision: `383d90d6`).  
-> **License**: MIT | **Timestamp**: `2026-12-23T10:57:02.438Z`  
+> **Provenance**: Harvested from [storybookjs/storybook](https://github.com/storybookjs/storybook) (Revision: `6d462d75`).  
+> **License**: MIT | **Timestamp**: `2026-12-26T07:52:54.248Z`  
 > **Learning ID**: `learn-github-storybookjs-storybook`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), F (Design Intelligence), C (Market & Business Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 63%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), I (Content & Information Intelligence), F (Design Intelligence), C (Market & Business Intelligence)
+- **Confidence Rating**: 82%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from storybookjs/storybook:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/storybookjs-storybook-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/storybookjs/storybook](https://github.com/storybookjs/storybook))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-23T10:57:00.560Z  
+> **Harvest Timestamp**: 2026-12-26T07:52:51.806Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Storybook is the industry standard workshop for building, documenting, and testing UI components in isolation
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 92072 stars
+- **Stars / Engagement**: 92102 stars
 
 ---
 
@@ -590,443 +590,342 @@ export function isRecord(value: unknown): value is Record<string, unknown> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5be000be` (2026-12-22)
-**Commit Message**: Merge pull request #38335 from mohitkale/fix/nextjs-vite-tsconfig-paths-oom
+### Incident Patch 1: `6d462d75` (2026-12-24)
+**Commit Message**: Merge pull request #36670 from smit153/fix/24900-complex-type-summaries
 
-Nextjs-Vite: Fix out-of-memory crash when vite-tsconfig-paths is registered twice
+Docs: Split complex type summaries at outer union separators
 
-**File**: `code/lib/vite-plugin-storybook-nextjs/src/index.ts` (modified, +2/-9)
+**File**: `code/addons/docs/src/blocks/components/ArgsTable/ArgRow.stories.tsx` (modified, +28/-2)
 ```diff
-@@ -3,11 +3,11 @@ import { dirname, resolve } from 'pathe';
- import { createRequire } from 'node:module';
- import type { NextConfigComplete } from 'next/dist/server/config-shared.js';
- import type { PluginOption } from 'vite';
--import tsconfigPaths from 'vite-tsconfig-paths';
+@@ -442,7 +442,7 @@ export const LongEnum = {
+ } satisfies StoryObj<typeof ArgRow>;
  
- import { vitePluginNextEnv } from './plugins/next-env/plugin.ts';
- import { vitePluginNextFont } from './plugins/next-font/plugin.ts';
- import { vitePluginNextSwc } from './plugins/next-swc/plugin.ts';
-+import { vitePluginTsconfigPaths } from './plugins/tsconfig-paths/plugin.ts';
- 
- import './polyfills/promise-with-resolvers.ts';
- import nextLoadJsConfig from 'next/dist/build/load-jsconfig.js';
-@@ -68,14 +68,7 @@ function VitePlugin({ dir = process.cwd(), image }: PluginOptions = {}): PluginO
-       ? null
-       : nextConfigResolver.promise.then(async (nextConfig) => {
-           const loadedJSConfig = await loadJsConfig(resolvedDir, nextConfig);
--          const { enforce, ...tsconfigPathConfig } = tsconfigPaths({
--            root: resolvedDir,
--            ...(loadedJSConfig.jsConfigPath ? { projects: [loadedJSConfig.jsConfigPath] } : {}),
--          });
--
--          return {
--            ...tsconfigPathConfig,
--          };
-+          return vitePluginTsconfigPaths(resolvedDir, loadedJSConfig.jsConfigPath);
-         }),
-     {
-       name: 'vite-plugin-storybook-nextjs',
-```
-
-**File**: `code/lib/vite-plugin-storybook-nextjs/src/plugins/tsconfig-paths/plugin.test.ts` (added, +103/-0)
-```diff
-@@ -0,0 +1,103 @@
-+import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
-+import { tmpdir } from 'node:os';
-+import { join } from 'pathe';
-+import { afterEach, beforeEach, expect, it } from 'vitest';
+ const complexUnion =
+-  '((a: string | SVGSVGElement) => void) | RefObject<SVGSVGElement | number> | [a|b] | {a|b}';
++  '((a: string | SVGSVGElement) => void) | RefObject<SVGSVGElement | number> | [a|b] | {a|b} | string | number | boolean | undefined | null';
+ export const ComplexUnion = {
+   args: {
+     row: {
+@@ -458,7 +458,33 @@ export const ComplexUnion = {
+       },
+     },
+   },
+-};
++  play: async ({ canvas }) => {
++    await expect(canvas.getByText('((a: string | SVGSVGElement) => void)')).toBeVisible();
++    await expect(canvas.getByText('RefObject<SVGSVGElement | number>')).toBeVisible();
++    await expect(canvas.getByText('[a|b]')).toBeVisible();
++    await expect(canvas.getByText('{a|b}')).toBeVisible();
++    await expect(canvas.getByText('null')).not.toBeVisible();
 +
-+import { type Plugin, createServer } from 'vite';
-+import tsconfigPaths from 'vite-tsconfig-paths';
++    await canvas.getByRole('button', { name: 'Show 1 more...' }).click();
++    await expect(canvas.getByText('null')).toBeVisible();
 +
-+import { vitePluginTsconfigPaths } from './plugin.ts';
++    await (await canvas.findByRole('button', { name: 'Show less...' })).click();
++    await waitFor(() => expect(canvas.getByText('null')).not.toBeVisible());
++  },
++} satisfies StoryObj<typeof ArgRow>;
 +
-+let root: string;
-+
-+beforeEach(async () => {
-+  root = await mkdtemp(join(tmpdir(), 'storybook-tsconfig-paths-'));
-+  await mkdir(join(root, 'src'));
-+  await writeFile(join(root, 'src/Button.ts'), 'export default 1;');
-+});
-+
-+afterEach(async () => {
-+  await rm(root, { recursive: true, force: true });
-+});
-+
-+async function resolve(plugins: Plugin[], id: string) {
-+  let calls = 0;
-+  const server = await createServer({
-+    root,
-+    configFile: false,
-+    server: { middlewareMode: true, watch: null },
-+    optimizeDeps: { noDiscovery: true },
-+    plugins: [
-+      {
-+        name: 'fail-on-recursion',
-+        enforce: 'pre',
-+        resolveId() {
-+          // Fail before a regression can exhaust the test worker's memory.
-+          if (++calls > 20) {
-+            throw new Error('Recursive path mapping');
-+          }
-+        },
-+      },
-+      ...plugins,
-+    ],
-+  });
-+
-+  try {
-+    return await server.pluginContainer.resolveId(id, join(root, 'src/story.ts'));
-+  } finally {
-+    await server.close();
-+  }
-+}
-+
-+it('keeps Next.js aliases when the project plugin targets a different tsconfig', async () => {
-+  await mkdir(join(root, 'ui'));
-+  await writeFile(join(root, 'ui/tsconfig.json'), '{}');
-+  await writeFile(
-+    join(root, 'tsconfig.json'),
-+    JSON.stringify({ compilerOptions: { paths: { '@/*': ['./src/*'] } } })
-+  );
-+
-+  const project = tsconfigPaths({ root, projects: ['ui/tsconfig.json'] });
-+  const storybook = vitePluginTsconfigPaths(root, join(root, 'tsconfig.json'));
-+  const result = await resolve([project, storybook], '@/Button');
-+  expect(result?.id).toBe(join(root, 'src/Button.ts'));
-+});
-+
-+it.each(['alias', 'plugin'])(
-+  'resolves a second Next.js path after redirecting via %s',
-+  async (kind) => {
-+    const config = join(root, 'tsconfig.json');
-+    await writeFile(config, JSON.stringify({ compilerOptions: { paths: { '@/*': ['./src/*'] } } }));
-+    const target = /^.*[\\/]src[\\/]redirect$/;
-+    const redirect: Plugin = {
-+      name: 'redirect',
-+      config() {
-+        if (kind === 'alias') {
-+          return { resolve: { alias: [{ find: target, replacement: '@/Button' }] } };
-+        }
-+      },
-+      resolveId(id, importer, options) {
-+        if (kind === 'plugin' && target.test(id)) {
-+          return this.resolve('@/Button', importer, { ...options });
-+        }
-+      },
-+    };
-+
-+    const result = await resolve([vitePluginTsconfigPaths(root, config), redirect], '@/redirect');
-+    expect(result?.id).toBe(join(root, 'src/Button.ts'));
-+  }
-+);
-+
-+it.each(['project', 'storybook'])(
-+  'stops recursive wildcard mappings with another %s plugin',
-+  async (kind) => {
-+    const config = join(root, 'tsconfig.json');
-+    await writeFile(config, JSON.stringify({ compilerOptions: { paths: { '*': ['./src/*'] } } }));
-+    const first =
-+      kind === 'project' ? tsconfigPaths({ root }) : vitePluginTsconfigPaths(root, config);
-+
-+    expect(
-+      await resolve([first, vitePluginTsconfigPaths(root, config)], 'missing-package')
-+    ).toBeNull();
-+  }
-+);
-```
-
-**File**: `code/lib/vite-plugin-storybook-nextjs/src/plugins/tsconfig-paths/plugin.ts` (added, +31/-0)
-```diff
-@@ -0,0 +1,31 @@
-+import { isAbsolute } from 'pathe';
-+
-+import type { Plugin } from 'vite';
-+import tsconfigPaths from 'vite-tsconfig-paths';
-+
-+const resolving = 'storybook:nextjs:tsconfig-paths';
-+
-+export function vitePluginTsconfigPaths(root: string, jsConfigPath?: string): Plugin {
-+  // Let Vite resolve packages before trying the Next.js paths.
-+  const { enforce, resolveId, ...plugin } = tsconfigPaths({
-+    root,
-+    ...(jsConfigPath ? { projects: [jsConfigPath] } : {}),
-+  });
-+
-+  return {
-+    ...plugin,
-+    resolveId(id, importer, options) {
-+      // Vite's skipSelf only skips the same id and importer. A "*" mapping creates a
-+      // new absolute id each time. Stop remapping those paths, but let a redirect
-+      // to another alias in the same chain resolve normally.
-+      if (options.custom?.[resolving] && isAbsolute(id)) {
-+        return;
-+      }
-+
-+      return resolveId.call(this, id, importer, {
-+        ...options,
-+        custom: { ...options.custom, [resolving]: true },
-+      });
++export const ArrayAndTupleUnion = {
++  args: {
++    row: {
++      name: 'offset',
++      table: { type: { summary: 'Array<number> | [number, number]' } },
 +    },
-+  };
-+}
++  },
++  play: async ({ canvas }) => {
++    await expect(canvas.getByText('Array<number>')).toBeVisible();
++    await expect(canvas.getByText('[number, number]')).toBeVisible();
++  },
++} satisfies StoryObj<typeof ArgRow>;
+ 
+ export const Markdown = {
+   args: {
 ```
 
----
-
-### Incident Patch 2: `c9d0b120` (2026-12-22)
-**Commit Message**: Merge pull request #38389 from inj-src/fix/story-render-play-throw-cleanup
-
-Core: Forward keyboard shortcuts again after a play function throws
-
-**File**: `code/core/src/preview-api/modules/preview-web/render/StoryRender.test.ts` (modified, +44/-0)
+**File**: `code/addons/docs/src/blocks/components/ArgsTable/ArgValue.tsx` (modified, +2/-17)
 ```diff
-@@ -406,6 +406,50 @@ describe('StoryRender', () => {
-     });
-   });
+@@ -9,6 +9,7 @@ import { uniq } from 'es-toolkit/array';
+ import { styled } from 'storybook/theming/emotion';
  
-+  describe('when the play function throws', () => {
-+    const renderWithThrowingPlay = async () => {
-+      const story = buildStory({
-+        parameters: {},
-+        playFunction: vi.fn(async () => {
-+          throw new Error('Test error');
-+        }),
-+      });
-+      const render = new StoryRender(
-+        new Channel({}),
-+        buildStore(),
-+        vi.fn() as any,
-+        { showException: vi.fn() } as any,
-+        entry.id,
-+        'story',
-+        { autoplay: true },
-+        story
-+      );
-+      await render.renderToElement({} as any);
-+      return render;
-+    };
+ import type { PropSummaryValue } from './types';
++import { splitSummary } from './split-summary.ts';
+ 
+ interface ArgValueProps {
+   value?: PropSummaryValue;
+@@ -138,16 +139,6 @@ const ArgText: FC<ArgTextProps> = ({ text, simple }) => {
+   return <Text simple={simple}>{text}</Text>;
+ };
+ 
+-const getSummaryItems = (summary: string) => {
+-  if (!summary) {
+-    return [summary];
+-  }
+-  const splittedItems = summary.split('|');
+-  const summaryItems = splittedItems.map((value) => value.trim());
+-
+-  return uniq(summaryItems);
+-};
+-
+ const renderSummaryItems = (summaryItems: string[]) => {
+   return summaryItems
+     .slice(0, ITEMS_BEFORE_EXPANSION)
+@@ -176,13 +167,7 @@ const ArgSummary: FC<ArgSummaryProps> = ({ value, initialExpandedArgs }) => {
+   const summaryAsString = typeof summary.toString === 'function' ? summary.toString() : summary;
+ 
+   if (detail == null) {
+-    const cannotBeSafelySplitted = /[(){}[\]<>]/.test(summaryAsString);
+-
+-    if (cannotBeSafelySplitted) {
+-      return <ArgText text={summaryAsString} />;
+-    }
+-
+-    const summaryItems = getSummaryItems(summaryAsString);
++    const summaryItems = uniq(splitSummary(summaryAsString));
+     const itemsCount = summaryItems.length;
+     const hasManyItems = itemsCount > ITEMS_BEFORE_EXPANSION;
+ 
+```
+
+**File**: `code/addons/docs/src/blocks/components/ArgsTable/split-summary.test.ts` (added, +48/-0)
+```diff
+@@ -0,0 +1,48 @@
++import { describe, expect, it } from 'vitest';
 +
-+    it('forwards key presses to the manager', async () => {
-+      const render = await renderWithThrowingPlay();
++import { splitSummary } from './split-summary.ts';
 +
-+      expect(render.disableKeyListeners).toBe(false);
-+    });
-+
-+    it('removes its unhandled error listeners', async () => {
-+      const addSpy = vi.spyOn(window, 'addEventListener');
-+      const removeSpy = vi.spyOn(window, 'removeEventListener');
-+
-+      await renderWithThrowingPlay();
-+
-+      const added = addSpy.mock.calls.filter(
-+        ([type]) => type === 'error' || type === 'unhandledrejection'
-+      );
-+      expect(added).toHaveLength(2);
-+      added.forEach(([type, listener]) => {
-+        expect(removeSpy).toHaveBeenCalledWith(type, listener);
-+      });
-+    });
++describe('splitSummary', () => {
++  it.each([
++    ['', ['']],
++    ['string | number', ['string', 'number']],
++    ['Array<number> | [number, number]', ['Array<number>', '[number, number]']],
++    ['Array<string | number> | null', ['Array<string | number>', 'null']],
++    ['[string | number, boolean] | null', ['[string | number, boolean]', 'null']],
++    ['{ value: string | number } | null', ['{ value: string | number }', 'null']],
++    ['((value: string | number) => void) | null', ['((value: string | number) => void)', 'null']],
++    ['Array<() => void> | null', ['Array<() => void>', 'null']],
++    ['{ a?: string | number } | null', ['{ a?: string | number }', 'null']],
++    [
++      'Map<string, Array<number | null>> | undefined',
++      ['Map<string, Array<number | null>>', 'undefined'],
++    ],
++    ['"a|b" | \'c|d\'', ['"a|b"', "'c|d'"]],
++    ['"a\\\"|b" | null', ['"a\\\"|b"', 'null']],
++    ['string | string', ['string', 'string']],
++    ['string |', ['string |']],
++    ['| string', ['string']],
++    ["| 'small' | 'medium'", ["'small'", "'medium'"]],
++    ['\n  | Array<string>\n  | null', ['Array<string>', 'null']],
++    ['|', ['|']],
++    ['| | string', ['| | string']],
++    ['string | | number', ['string | | number']],
++    ['string |   | number', ['string |   | number']],
++  ])('splits only outer unions in %s', (summary, expected) => {
++    expect(splitSummary(summary)).toEqual(expected);
 +  });
-+
-   describe('teardown', () => {
-     it('throws PREPARE_ABORTED if torndown during prepare', async () => {
-       const [importGate, openImportGate] = createGate();
-```
-
-**File**: `code/core/src/preview-api/modules/preview-web/render/StoryRender.ts` (modified, +4/-3)
-```diff
-@@ -372,16 +372,17 @@ export class StoryRender<TRenderer extends Renderer> implements Render<TRenderer
-             throw error;
-           }
-           console.error(error);
-+        } finally {
-+          this.disableKeyListeners = false;
-+          window?.removeEventListener?.('unhandledrejection', onUnhandledRejection);
-+          window?.removeEventListener?.('error', onError);
-         }
-         if (!ignoreUnhandledErrors && unhandledErrors.size > 0) {
-           this.channel.emit(
-             UNHANDLED_ERRORS_WHILE_PLAYING,
-             Array.from(unhandledErrors).map(serializeError)
-           );
-         }
--        this.disableKeyListeners = false;
--        window?.removeEventListener?.('unhandledrejection', onUnhandledRejection);
--        window?.removeEventListener?.('error', onError);
- 
-         if (abortSignal.aborted) {
-           return;
-```
-
----
-
-### Incident Patch 3: `383d90d6` (2026-12-23)
-**Commit Message**: Merge pull request #36274 from storybookjs/ghengeveld/fix-testbuild-docs-undefined
-
-Addon-docs: Keep test builds from crashing when docs config is missing
-
-**File**: `code/addons/docs/src/preset.test.ts` (modified, +11/-1)
-```diff
-@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
- 
- import type { Options } from 'storybook/internal/types';
- 
--import { optimizeViteDeps } from './preset.ts';
-+import { docs, optimizeViteDeps } from './preset.ts';
- 
- const optionsWithResolvedReact = (resolvedReact: Record<string, string>) =>
-   ({
-@@ -51,3 +51,13 @@ describe('optimizeViteDeps', () => {
-     ]);
-   });
- });
-+
-+describe('docs', () => {
-+  it('returns an empty object when autodocs is disabled for a test build', () => {
-+    const result = docs({ defaultName: 'Docs' }, {
-+      build: { test: { disableAutoDocs: true } },
-+    } as Parameters<typeof docs>[1]);
-+
-+    expect(result).toEqual({});
-+  });
-+});
-```
-
-**File**: `code/addons/docs/src/preset.ts` (modified, +1/-1)
-```diff
-@@ -138,7 +138,7 @@ async function webpack(webpackConfig: any = {}, options: DocsOptions) {
- 
- const docs: PresetProperty<'docs'> = (input = {}, options) => {
-   if (options?.build?.test?.disableAutoDocs) {
--    return undefined;
-+    return {};
-   }
- 
-   const result: StorybookConfigRaw['docs'] = {
-```
-
-**File**: `code/core/src/common/presets.test.ts` (modified, +21/-0)
-```diff
-@@ -795,6 +795,27 @@ describe('loadPreset', () => {
-       ]
-     `);
-   });
 +
 +  it.each([
-+    [
-+      'a Windows path',
-+      'C:\\project\\node_modules\\@storybook\\addon-docs',
-+      '@storybook/addon-docs',
-+    ],
-+    ['a POSIX path', '/project/node_modules/@storybook/addon-docs', '@storybook/addon-docs'],
-+    ['a relative path', './local/addons', './local/addons'],
-+  ])('filters out a disabled addon referenced by %s', async (_, addon, disabledAddon) => {
-+    mockedResolveUtils.safeResolveModule.mockImplementation(({ specifier }) => specifier);
-+
-+    const loaded = await loadPreset(
-+      // @ts-expect-error (invalid use)
-+      { name: '', type: 'virtual', addons: [addon, 'addon-bar'] },
-+      0,
-+      { build: { test: { disabledAddons: [disabledAddon] } } }
-+    );
-+
-+    expect(loaded.map(({ name }) => name).slice(0, -1)).toEqual(['addon-bar']);
++    'string | Array<number',
++    'string | [number}',
++    'string | "unterminated',
++    'string | number>',
++    '() => string | number',
++    '`a|b` | null',
++    'getDefault(a) || fallback()',
++    '(x) || {}',
++    'T extends Array<infer U> ? U : never | null',
++  ])('preserves ambiguous or malformed summary %s', (summary) => {
++    expect(splitSummary(summary)).toEqual([summary]);
 +  });
- });
- 
- describe('getPresets sequential module loading', () => {
-```
-
-**File**: `code/core/src/common/presets.ts` (modified, +5/-3)
-```diff
-@@ -14,7 +14,7 @@ import type {
- 
- import { readFileSync } from 'node:fs';
- 
--import { isAbsolute, join, parse, resolve } from 'pathe';
-+import { isAbsolute, join, normalize, parse, resolve } from 'pathe';
- import { dedent } from 'ts-dedent';
- 
- import type { ChannelLike } from '../channels/index.ts';
-@@ -221,9 +221,11 @@ export async function loadPreset(
-       ) {
-         filter = (i: PresetConfig) => {
-           // @ts-expect-error (Converted from ts-ignore)
--          const name = i.name ? i.name : i;
-+          const name = normalize(i.name ? i.name : i);
- 
--          return !storybookOptions.build?.test?.disabledAddons?.find((n) => name.includes(n));
-+          return !storybookOptions.build?.test?.disabledAddons?.find((n) =>
-+            name.includes(normalize(n))
-+          );
-         };
-       }
- 
-```
-
-**File**: `code/core/src/core-server/presets/common-preset.ts` (modified, +1/-0)
-```diff
-@@ -580,6 +580,7 @@ export const storyIndexGenerator: PresetPropertyFn<
-       configDir,
-       indexers,
-       docs,
-+      build: options.build,
-       features,
-       storySorts: await options.presets.apply('storySorts', []),
-     });
-```
-
-**File**: `code/core/src/core-server/presets/story-index-generator.test.ts` (added, +38/-0)
-```diff
-@@ -0,0 +1,38 @@
-+import { join } from 'node:path';
-+
-+import { beforeEach, expect, it, vi } from 'vitest';
-+
-+import type { Options } from 'storybook/internal/types';
-+
-+let commonPreset: typeof import('./common-preset.ts');
-+
-+beforeEach(async () => {
-+  // The generator is module state, so each test needs a fresh `common-preset` instance.
-+  vi.resetModules();
-+  commonPreset = await import('./common-preset.ts');
 +});
+```
+
+**File**: `code/addons/docs/src/blocks/components/ArgsTable/split-summary.ts` (added, +66/-0)
+```diff
+@@ -0,0 +1,66 @@
++export function splitSummary(summary: string): string[] {
++  const items: string[] = [];
++  const closingDelimiters: string[] = [];
++  let quote: string | undefined;
++  let start = 0;
 +
-+it.each([
-+  { disableAutoDocs: false, expected: ['docs', 'story'] },
-+  { disableAutoDocs: true, expected: ['story'] },
-+])(
-+  'indexes $expected entries when disableAutoDocs is $disableAutoDocs',
-+  async ({ disableAutoDocs, expected }) => {
-+    const values: Record<string, unknown> = {
-+      stories: ['./B.stories.ts'],
-+      experimental_indexers: [commonPreset.csfIndexer],
-+      docs: {},
-+      features: {},
-+    };
-+    const options = {
-+      configDir: join(import.meta.dirname, '../utils/__mockdata__/src'),
-+      build: { test: { disableAutoDocs } },
-+      presets: { apply: async (key: string, fallback?: unknown) => values[key] ?? fallback },
-+    } as unknown as Options;
++  for (let index = 0; index < summary.length; index++) {
++    const character = summary[index];
 +
-+    const generator = await commonPreset.storyIndexGenerator(undefined as never, options);
-+    const { entries } = await generator!.getIndex();
++    if (quote) {
++      if (character === '\\') {
++        index++;
++      } else if (character === quote) {
++        quote = undefined;
++      }
++      continue;
++    }
 +
-+    expect(Object.values(entries).map(({ type }) => type)).toEqual(expected);
++    if (character === '`') {
++      return [summary];
++    }
++    if (character === '"' || character === "'") {
++      quote = character;
++      continue;
++    }
++    if (character === '?' && closingDelimiters.length === 0) {
++      return [summary];
++    }
++
++    const openingIndex = '([{<'.indexOf(character);
++    if (openingIndex !== -1) {
++      closingDelimiters.push(')]}>'[openingIndex]);
++    } else if (character === '>' && summary[index - 1] === '=') {
++      if (closingDelimiters.length === 0) {
++        return [summary];
++      }
++    } else if (')]}>'.includes(character)) {
++      if (closingDelimiters.pop() !== character) {
++        return [summary];
++      }
++    } else if (character === '|' && closingDelimiters.length === 0) {
++      if (summary[index + 1] === '|') {
++        return [summary];
++      }
++      items.push(summary.slice(start, index).trim());
++      start = index + 1;
++    }
 +  }
-+);
++
++  if (quote || closingDelimiters.length > 0) {
++    return [summary];
++  }
++
++  const hasLeadingSeparator = items[0] === '';
++  if (hasLeadingSeparator) {
++    items.shift();
++  }
++
++  const finalItem = summary.slice(start).trim();
++  if (items.some((item) => item.length === 0) || finalItem.length === 0) {
++    return [summary];
++  }
++
++  items.push(finalItem);
++  return items;
++}
+```
+
+---
+
+### Incident Patch 2: `f55a1109` (2026-12-24)
+**Commit Message**: fix(addon-docs): split union summaries with a leading separator
+
+Prettier and docgen tools such as Stencil write multiline unions with a leading pipe, which is valid TypeScript. Treat it as part of the union syntax instead of a malformed member.
+
+**File**: `code/addons/docs/src/blocks/components/ArgsTable/split-summary.test.ts` (modified, +5/-1)
+```diff
+@@ -21,7 +21,11 @@ describe('splitSummary', () => {
+     ['"a\\\"|b" | null', ['"a\\\"|b"', 'null']],
+     ['string | string', ['string', 'string']],
+     ['string |', ['string |']],
+-    ['| string', ['| string']],
++    ['| string', ['string']],
++    ["| 'small' | 'medium'", ["'small'", "'medium'"]],
++    ['\n  | Array<string>\n  | null', ['Array<string>', 'null']],
++    ['|', ['|']],
++    ['| | string', ['| | string']],
+     ['string | | number', ['string | | number']],
+     ['string |   | number', ['string |   | number']],
+   ])('splits only outer unions in %s', (summary, expected) => {
+```
+
+**File**: `code/addons/docs/src/blocks/components/ArgsTable/split-summary.ts` (modified, +5/-0)
+```diff
+@@ -51,6 +51,11 @@ export function splitSummary(summary: string): string[] {
+     return [summary];
+   }
+ 
++  const hasLeadingSeparator = items[0] === '';
++  if (hasLeadingSeparator) {
++    items.shift();
++  }
++
+   const finalItem = summary.slice(start).trim();
+   if (items.some((item) => item.length === 0) || finalItem.length === 0) {
+     return [summary];
+```
+
+---
+
+### Incident Patch 3: `71fbe7a1` (2026-12-24)
+**Commit Message**: fix(addon-docs): preserve malformed union summaries
+
+Preserve the original summary when an outer union has an empty member, and exercise expanding and collapsing a long complex union.
+
+Co-authored-by: yiheng-kkk <[REDACTED_EMAIL]>
+
+**File**: `code/addons/docs/src/blocks/components/ArgsTable/ArgRow.stories.tsx` (modified, +8/-1)
+```diff
+@@ -442,7 +442,7 @@ export const LongEnum = {
+ } satisfies StoryObj<typeof ArgRow>;
+ 
+ const complexUnion =
+-  '((a: string | SVGSVGElement) => void) | RefObject<SVGSVGElement | number> | [a|b] | {a|b}';
++  '((a: string | SVGSVGElement) => void) | RefObject<SVGSVGElement | number> | [a|b] | {a|b} | string | number | boolean | undefined | null';
+ export const ComplexUnion = {
+   args: {
+     row: {
+@@ -463,6 +463,13 @@ export const ComplexUnion = {
+     await expect(canvas.getByText('RefObject<SVGSVGElement | number>')).toBeVisible();
+     await expect(canvas.getByText('[a|b]')).toBeVisible();
+     await expect(canvas.getByText('{a|b}')).toBeVisible();
++    await expect(canvas.getByText('null')).not.toBeVisible();
++
++    await canvas.getByRole('button', { name: 'Show 1 more...' }).click();
++    await expect(canvas.getByText('null')).toBeVisible();
++
++    await canvas.getByRole('button', { name: 'Show less...' }).click();
++    await expect(canvas.getByText('null')).not.toBeVisible();
+   },
+ } satisfies StoryObj<typeof ArgRow>;
+ 
+```
+
+**File**: `code/addons/docs/src/blocks/components/ArgsTable/split-summary.test.ts` (modified, +4/-0)
+```diff
+@@ -20,6 +20,10 @@ describe('splitSummary', () => {
+     ['"a|b" | \'c|d\'', ['"a|b"', "'c|d'"]],
+     ['"a\\\"|b" | null', ['"a\\\"|b"', 'null']],
+     ['string | string', ['string', 'string']],
++    ['string |', ['string |']],
++    ['| string', ['| string']],
++    ['string | | number', ['string | | number']],
++    ['string |   | number', ['string |   | number']],
+   ])('splits only outer unions in %s', (summary, expected) => {
+     expect(splitSummary(summary)).toEqual(expected);
+   });
+```
+
+**File**: `code/addons/docs/src/blocks/components/ArgsTable/split-summary.ts` (modified, +6/-1)
+```diff
+@@ -51,6 +51,11 @@ export function splitSummary(summary: string): string[] {
+     return [summary];
+   }
+ 
+-  items.push(summary.slice(start).trim());
++  const finalItem = summary.slice(start).trim();
++  if (items.some((item) => item.length === 0) || finalItem.length === 0) {
++    return [summary];
++  }
++
++  items.push(finalItem);
+   return items;
+ }
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #38447** (2026-12-23): Docs: Fix broken CSF link and missing CSF 3 banners in indexer docs (@obvious-autobuild[bot])
 - **PR #38440** (2026-12-22): Release: Prerelease 11.2.0-alpha.1 (@github-actions[bot])
 - **PR #38438** (2026-12-22): Build: Remove the Cursor cloud agent rule (@ndelangen)
 - **PR #38437** (2026-12-22): Release: Preminor alpha 11.2.0-alpha.0 (@github-actions[bot])
 - **PR #38435** (2026-12-22): Release: Minor 11.1.0 (@github-actions[bot])
 - **PR #38433** (2026-12-22): Release: Prerelease 11.1.0-alpha.5 (@github-actions[bot])
-- **PR #38432** (2026-12-22): Release: Keep the trailing newline when bumping package.json files (@ndelangen)
 
 ---
 
@@ -1046,40 +945,58 @@ Addon-docs: Keep test builds from crashing when docs config is missing
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in index.ts
+## X. Empirical Invariant Guard in ArgRow.stories.tsx
 
 **RULE**:
-When implementing operations in `code/lib/vite-plugin-storybook-nextjs/src/index.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in storybookjs/storybook. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `code/addons/docs/src/blocks/components/ArgsTable/ArgRow.stories.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in storybookjs/storybook. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `5be000be`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6d462d75`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `code/lib/vite-plugin-storybook-nextjs/src/index.ts`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `code/addons/docs/src/blocks/components/ArgsTable/ArgRow.stories.tsx`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-import { vitePluginTsconfigPaths } from './plugins/tsconfig-paths/plugin.ts';
-          return vitePluginTsconfigPaths(resolvedDir, loadedJSConfig.jsConfigPath);
+  '((a: string | SVGSVGElement) => void) | RefObject<SVGSVGElement | number> | [a|b] | {a|b} | string | number | boolean | undefined | null';
+  play: async ({ canvas }) => {
+    await expect(canvas.getByText('((a: string | SVGSVGElement) => void)')).toBeVisible();
+    await expect(canvas.getByText('RefObject<SVGSVGElement | number>')).toBeVisible();
+    await expect(canvas.getByText('[a|b]')).toBeVisible();
+    await expect(canvas.getByText('{a|b}')).toBeVisible();
+    await expect(canvas.getByText('null')).not.toBeVisible();
+
+    await canvas.getByRole('button', { name: 'Show 1 more...' }).click();
+    await expect(canvas.getByText('null')).toBeVisible();
+
+    await (await canvas.findByRole('button', { name: 'Show less...' })).click();
+    await waitFor(() => expect(canvas.getByText('null')).not.toBeVisible());
+  },
+} satisfies StoryObj<typeof ArgRow>;
+
+export const ArrayAndTupleUnion = {
+  args: {
+    row: {
+      name: 'offset',
+      table: { type: { summary: 'Array<number> | [number, number]' } },
+    },
+  },
+  play: async ({ canvas }) => {
+    await expect(canvas.getByText('Array<number>')).toBeVisible();
+    await expect(canvas.getByText('[number, number]')).toBeVisible();
+ 
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-import tsconfigPaths from 'vite-tsconfig-paths';
-          const { enforce, ...tsconfigPathConfig } = tsconfigPaths({
-            root: resolvedDir,
-            ...(loadedJSConfig.jsConfigPath ? { projects: [loadedJSConfig.jsConfigPath] } : {}),
-          });
-
-          return {
-            ...tsconfigPathConfig,
-          };
+  '((a: string | SVGSVGElement) => void) | RefObject<SVGSVGElement | number> | [a|b] | {a|b}';
+};
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5be000be` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6d462d75` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

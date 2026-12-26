@@ -21956,3 +21956,5 @@
 | `CYCLE-2026-12-26-PROJ-EVOLVE` | `2026-12-26T07:21:12.157Z` | `hf-zyphra-zonos3-small` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-A2B9AB59` [Domain D] | Yes (`95c5f317...`) |
 | `CYCLE-2026-12-26-PROJ-EVOLVE` | `2026-12-26T07:22:08.011Z` | `react-react-native` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-2C1F546E` [Domain H] | Yes (`740c552a...`) |
 | `CYCLE-20261226-VIJ2` | `2026-12-26T07:36:23.438Z` | `convaiinnovations/laya` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-convaiinnovations-laya-learnings.md` | Yes (`324d43d5...`) |
+| `CYCLE-20261226-GKD1` | `2026-12-26T07:52:45.589Z` | `Edge0/Audio8-ASR-Infinite` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-edge0-audio8-asr-infinite-learnings.md` | Yes (`17eec7d7...`) |
+| `CYCLE-20261226-GQPJ` | `2026-12-26T07:52:53.815Z` | `storybookjs/storybook` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16015` | Yes (`f48d800b...`) |

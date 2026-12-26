@@ -21989,3 +21989,5 @@ Every entry in this ledger must capture:
 | `learn-dom-d-a2b9ab59` | `project://hf-zyphra-zonos3-small` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-zyphra-zonos3-small-learnings.md` | 2026-12-26T07:21:12.157Z |
 | `learn-dom-h-2c1f546e` | `project://react-react-native` | `487484e8` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/react-react-native-learnings.md` | 2026-12-26T07:22:08.011Z |
 | `learn-huggingface-convaiinnovations-laya` | `https://huggingface.co/convaiinnovations/laya` | `hf-convaii` | Multi-dimensional audit evidence | 2026-12-26T07:36:23.443Z |
+| `learn-huggingface-edge0-audio8-asr-infinite` | `https://huggingface.co/Edge0/Audio8-ASR-Infinite` | `hf-edge0-a` | Multi-dimensional audit evidence | 2026-12-26T07:52:45.596Z |
+| `learn-github-storybookjs-storybook` | `https://github.com/storybookjs/storybook` | `6d462d75` | Multi-dimensional audit evidence | 2026-12-26T07:52:53.821Z |

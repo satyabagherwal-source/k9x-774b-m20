@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-26T07:36:40.457Z",
+  "last_updated": "2026-12-26T07:53:02.476Z",
   "total_records": 4832,
   "domains": {
     "A": {
@@ -10647,8 +10647,8 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-learnings-architecture-intelligence-zulip-zulip-learnings-core-invar.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "04c1eb1a3991824708c3208dfdc36b88ee4fa16f5cda8e31399c61d5cb633f68",
-      "created_at": "2026-12-26T07:36:37.700Z"
+      "content_hash": "3a3cea81823d821b3d72729e9328642517cc6ffd7ede20f224e32ba86867d457",
+      "created_at": "2026-12-26T07:53:02.476Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -11937,8 +11937,8 @@
       "title": "Technical Construction Intelligence: storybookjs/storybook Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-storybookjs-storybook-technical-construction-intelligence-storybookjs-storybook-.md",
       "repository": "storybookjs/storybook",
-      "content_hash": "3c58d09b0dfbb7678e6946a4731f60da2b561ee37a2f97c6cdccabc0b146bdd8",
-      "created_at": "2026-12-23T10:57:02.932Z"
+      "content_hash": "d15e99a272e412473d934783f74f43c59d723189a9eab7d4bdd7709922b1b807",
+      "created_at": "2026-12-26T07:52:54.613Z"
     },
     "DOM-D-33D763C2": {
       "record_id": "DOM-D-33D763C2",
@@ -11997,8 +11997,8 @@
       "title": "Technical Construction Intelligence: storybookjs-storybook-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-storybookjs-storybook-learnings-technical-construction-intelligence-storybookjs-.md",
       "repository": "storybookjs-storybook-learnings",
-      "content_hash": "2de7bd99f7501c702b0b449f0e4613acc2a9e2a05670076b12d96e6ce5147ebd",
-      "created_at": "2026-12-23T10:57:11.564Z"
+      "content_hash": "fde0264883b14050442ef8bff95e129df22376b6f1dd46d38990008607d28a98",
+      "created_at": "2026-12-26T07:53:00.134Z"
     },
     "domain_intelligence-human-need-intelligence-foreactlabs-openexecutive-core-invariants": {
       "record_id": "domain_intelligence-human-need-intelligence-foreactlabs-openexecutive-core-invariants",
@@ -31545,8 +31545,8 @@
       "title": "Research & Knowledge Intelligence: Edge0/Audio8-ASR-Infinite Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-edge0-audio8-asr-infinite-research-knowledge-intelligence-edge0-audio8-asr-in.md",
       "repository": "Edge0/Audio8-ASR-Infinite",
-      "content_hash": "5cf0af64067c269bd26824bcae6a46691735cb37c32823c753ce60bee45f5bf6",
-      "created_at": "2026-12-23T16:12:25.688Z"
+      "content_hash": "2f9266d2df373ab8c1d31c53b1fded9292e594e2802980425cf476e851419638",
+      "created_at": "2026-12-26T07:52:46.009Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-edge0-audio8-asr-infinite-learnings-core-inva": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-edge0-audio8-asr-infinite-learnings-core-inva",
@@ -31554,8 +31554,8 @@
       "title": "Research & Knowledge Intelligence: hf-edge0-audio8-asr-infinite-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-edge0-audio8-asr-infinite-learnings-research-knowledge-intelligence-hf-edge0-.md",
       "repository": "hf-edge0-audio8-asr-infinite-learnings",
-      "content_hash": "86b7c01041038c5867df3ca4d4cce199f2892f255ef6f3779cfeff9ec8e8c87b",
-      "created_at": "2026-12-23T16:12:37.167Z"
+      "content_hash": "7f35136319a01ee74079349d794710202536f7fe4c15952c33a0f67eca343843",
+      "created_at": "2026-12-26T07:52:58.750Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-abenzerps-qwen-image-2-1-uncensored-gguf-lear": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-abenzerps-qwen-image-2-1-uncensored-gguf-lear",

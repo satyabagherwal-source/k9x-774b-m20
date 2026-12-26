@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261223-0U5T",
-    "timestamp": "2026-12-23T21:49:19.409Z",
-    "repository": "callstack/react-native-paper",
-    "learningId": "learn-github-callstack-react-native-paper",
-    "contentHash": "f730f5e202ebed19404bc5e6b2072a7f8e540cbf3e628d1b74bd0bc8e4c55d6a",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261223-12FZ",
-    "timestamp": "2026-12-23T21:49:30.143Z",
-    "repository": "NucleoidAI/Nucleoid",
-    "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "ade9647280e0045439c223364f203e80a02121d5170878606092df8b714b10a8",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261223-LBNV",
     "timestamp": "2026-12-23T22:05:15.211Z",
     "repository": "sabicap/sabi-noema-1.5",
@@ -7492,6 +7462,36 @@
     "contentHash": "324d43d51b2448ad6fe98c59f69a61da62c59e52aea517e9d60a691e3274c24b",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261226-GKD1",
+    "timestamp": "2026-12-26T07:52:45.589Z",
+    "repository": "Edge0/Audio8-ASR-Infinite",
+    "learningId": "learn-huggingface-edge0-audio8-asr-infinite",
+    "contentHash": "17eec7d799a8c557d7daafadbfee189bfd49be920570fefb61bc853d0de5c2c2",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261226-GQPJ",
+    "timestamp": "2026-12-26T07:52:53.815Z",
+    "repository": "storybookjs/storybook",
+    "learningId": "learn-github-storybookjs-storybook",
+    "contentHash": "f48d800b31c24016cba795eba000f415ddc9de1762e43937e83ffe93f215b5c7",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

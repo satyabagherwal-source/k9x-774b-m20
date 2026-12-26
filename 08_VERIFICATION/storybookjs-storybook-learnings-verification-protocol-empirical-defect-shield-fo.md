@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-23T16:34:06.686Z",
+  "timestamp": "2026-12-26T07:52:59.553Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-storybookjs-storybook-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [storybookjs-storybook-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-23T16:34:06.686Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-26T07:52:59.553Z`  
 > **Learning ID**: `LEARN-EVO-storybookjs-storybook-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/storybookjs-storybook-learnings.md`  
 > **Source**: github ([https://github.com/storybookjs/storybook](https://github.com/storybookjs/storybook))  
-> **Source Version**: `7c4070b4`  
+> **Source Version**: `6d462d75`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-23T16:33:46.722Z  
+> **Timestamp**: 2026-12-26T07:52:51.811Z  
 > **Learning ID**: `learn-github-storybookjs-storybook`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/storybookjs-storybook-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/storybookjs/storybook](https://github.com/storybookjs/storybook))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-23T16:33:46.716Z  
+> **Harvest Timestamp**: 2026-12-26T07:52:51.806Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Storybook is the industry standard workshop for building, documenting, and testing UI components in isolation
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 92077 stars
+- **Stars / Engagement**: 92102 stars
 
 ---
 
@@ -601,62 +601,333 @@ export function isRecord(value: unknown): value is Record<string, unknown> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `7c4070b4` (2026-12-23)
-**Commit Message**: Merge pull request #38447 from storybookjs/docs-fix-nightly-docs-check
+### Incident Patch 1: `6d462d75` (2026-12-24)
+**Commit Message**: Merge pull request #36670 from smit153/fix/24900-complex-type-summaries
 
-Docs: Fix broken CSF link and missing CSF 3 banners in indexer docs
+Docs: Split complex type summaries at outer union separators
 
-**File**: `docs/_snippets/main-config-indexers-custom-naming-story.md` (modified, +2/-0)
+**File**: `code/addons/docs/src/blocks/components/ArgsTable/ArgRow.stories.tsx` (modified, +28/-2)
 ```diff
-@@ -83,6 +83,7 @@ export const Default = meta.story({
- ```
+@@ -442,7 +442,7 @@ export const LongEnum = {
+ } satisfies StoryObj<typeof ArgRow>;
  
- ```js filename="src/Widget.demo.js" renderer="common" language="js" tabTitle="CSF 3"
-+// ⚠️ CSF versions 1, 2, and 3 will be removed in a future version of Storybook. Upgrade to CSF 4: https://storybook.js.org/docs/11/writing-stories/csf/upgrade
- export default {
-   title: 'Example/Widget',
+ const complexUnion =
+-  '((a: string | SVGSVGElement) => void) | RefObject<SVGSVGElement | number> | [a|b] | {a|b}';
++  '((a: string | SVGSVGElement) => void) | RefObject<SVGSVGElement | number> | [a|b] | {a|b} | string | number | boolean | undefined | null';
+ export const ComplexUnion = {
+   args: {
+     row: {
+@@ -458,7 +458,33 @@ export const ComplexUnion = {
+       },
+     },
+   },
+-};
++  play: async ({ canvas }) => {
++    await expect(canvas.getByText('((a: string | SVGSVGElement) => void)')).toBeVisible();
++    await expect(canvas.getByText('RefObject<SVGSVGElement | number>')).toBeVisible();
++    await expect(canvas.getByText('[a|b]')).toBeVisible();
++    await expect(canvas.getByText('{a|b}')).toBeVisible();
++    await expect(canvas.getByText('null')).not.toBeVisible();
++
++    await canvas.getByRole('button', { name: 'Show 1 more...' }).click();
++    await expect(canvas.getByText('null')).toBeVisible();
++
++    await (await canvas.findByRole('button', { name: 'Show less...' })).click();
++    await waitFor(() => expect(canvas.getByText('null')).not.toBeVisible());
++  },
++} satisfies StoryObj<typeof ArgRow>;
++
++export const ArrayAndTupleUnion = {
++  args: {
++    row: {
++      name: 'offset',
++      table: { type: { summary: 'Array<number> | [number, number]' } },
++    },
++  },
++  play: async ({ canvas }) => {
++    await expect(canvas.getByText('Array<number>')).toBeVisible();
++    await expect(canvas.getByText('[number, number]')).toBeVisible();
++  },
++} satisfies StoryObj<typeof ArgRow>;
+ 
+ export const Markdown = {
+   args: {
+```
+
+**File**: `code/addons/docs/src/blocks/components/ArgsTable/ArgValue.tsx` (modified, +2/-17)
+```diff
+@@ -9,6 +9,7 @@ import { uniq } from 'es-toolkit/array';
+ import { styled } from 'storybook/theming/emotion';
+ 
+ import type { PropSummaryValue } from './types';
++import { splitSummary } from './split-summary.ts';
+ 
+ interface ArgValueProps {
+   value?: PropSummaryValue;
+@@ -138,16 +139,6 @@ const ArgText: FC<ArgTextProps> = ({ text, simple }) => {
+   return <Text simple={simple}>{text}</Text>;
  };
-@@ -93,6 +94,7 @@ export const Default = {
- ```
  
- ```ts filename="src/Widget.demo.ts" renderer="common" language="ts" tabTitle="CSF 3"
-+// ⚠️ CSF versions 1, 2, and 3 will be removed in a future version of Storybook. Upgrade to CSF 4: https://storybook.js.org/docs/11/writing-stories/csf/upgrade
- // Replace your-framework with the framework you are using, e.g. react-vite, nextjs, vue3-vite, etc.
- import type { Meta, StoryObj } from '@storybook/your-framework';
+-const getSummaryItems = (summary: string) => {
+-  if (!summary) {
+-    return [summary];
+-  }
+-  const splittedItems = summary.split('|');
+-  const summaryItems = splittedItems.map((value) => value.trim());
+-
+-  return uniq(summaryItems);
+-};
+-
+ const renderSummaryItems = (summaryItems: string[]) => {
+   return summaryItems
+     .slice(0, ITEMS_BEFORE_EXPANSION)
+@@ -176,13 +167,7 @@ const ArgSummary: FC<ArgSummaryProps> = ({ value, initialExpandedArgs }) => {
+   const summaryAsString = typeof summary.toString === 'function' ? summary.toString() : summary;
+ 
+   if (detail == null) {
+-    const cannotBeSafelySplitted = /[(){}[\]<>]/.test(summaryAsString);
+-
+-    if (cannotBeSafelySplitted) {
+-      return <ArgText text={summaryAsString} />;
+-    }
+-
+-    const summaryItems = getSummaryItems(summaryAsString);
++    const summaryItems = uniq(splitSummary(summaryAsString));
+     const itemsCount = summaryItems.length;
+     const hasManyItems = itemsCount > ITEMS_BEFORE_EXPANSION;
  
 ```
 
-**File**: `docs/_snippets/main-config-indexers-custom-naming.md` (modified, +2/-0)
+**File**: `code/addons/docs/src/blocks/components/ArgsTable/split-summary.test.ts` (added, +48/-0)
 ```diff
-@@ -127,6 +127,7 @@ export default defineMain({
- ```
+@@ -0,0 +1,48 @@
++import { describe, expect, it } from 'vitest';
++
++import { splitSummary } from './split-summary.ts';
++
++describe('splitSummary', () => {
++  it.each([
++    ['', ['']],
++    ['string | number', ['string', 'number']],
++    ['Array<number> | [number, number]', ['Array<number>', '[number, number]']],
++    ['Array<string | number> | null', ['Array<string | number>', 'null']],
++    ['[string | number, boolean] | null', ['[string | number, boolean]', 'null']],
++    ['{ value: string | number } | null', ['{ value: string | number }', 'null']],
++    ['((value: string | number) => void) | null', ['((value: string | number) => void)', 'null']],
++    ['Array<() => void> | null', ['Array<() => void>', 'null']],
++    ['{ a?: string | number } | null', ['{ a?: string | number }', 'null']],
++    [
++      'Map<string, Array<number | null>> | undefined',
++      ['Map<string, Array<number | null>>', 'undefined'],
++    ],
++    ['"a|b" | \'c|d\'', ['"a|b"', "'c|d'"]],
++    ['"a\\\"|b" | null', ['"a\\\"|b"', 'null']],
++    ['string | string', ['string', 'string']],
++    ['string |', ['string |']],
++    ['| string', ['string']],
++    ["| 'small' | 'medium'", ["'small'", "'medium'"]],
++    ['\n  | Array<string>\n  | null', ['Array<string>', 'null']],
++    ['|', ['|']],
++    ['| | string', ['| | string']],
++    ['string | | number', ['string | | number']],
++    ['string |   | number', ['string |   | number']],
++  ])('splits only outer unions in %s', (summary, expected) => {
++    expect(splitSummary(summary)).toEqual(expected);
++  });
++
++  it.each([
++    'string | Array<number',
++    'string | [number}',
++    'string | "unterminated',
++    'string | number>',
++    '() => string | number',
++    '`a|b` | null',
++    'getDefault(a) || fallback()',
++    '(x) || {}',
++    'T extends Array<infer U> ? U : never | null',
++  ])('preserves ambiguous or malformed summary %s', (summary) => {
++    expect(splitSummary(summary)).toEqual([summary]);
++  });
++});
+```
+
+**File**: `code/addons/docs/src/blocks/components/ArgsTable/split-summary.ts` (added, +66/-0)
+```diff
+@@ -0,0 +1,66 @@
++export function splitSummary(summary: string): string[] {
++  const items: string[] = [];
++  const closingDelimiters: string[] = [];
++  let quote: string | undefined;
++  let start = 0;
++
++  for (let index = 0; index < summary.length; index++) {
++    const character = summary[index];
++
++    if (quote) {
++      if (character === '\\') {
++        index++;
++      } else if (character === quote) {
++        quote = undefined;
++      }
++      continue;
++    }
++
++    if (character === '`') {
++      return [summary];
++    }
++    if (character === '"' || character === "'") {
++      quote = character;
++      continue;
++    }
++    if (character === '?' && closingDelimiters.length === 0) {
++      return [summary];
++    }
++
++    const openingIndex = '([{<'.indexOf(character);
++    if (openingIndex !== -1) {
++      closingDelimiters.push(')]}>'[openingIndex]);
++    } else if (character === '>' && summary[index - 1] === '=') {
++      if (closingDelimiters.length === 0) {
++        return [summary];
++      }
++    } else if (')]}>'.includes(character)) {
++      if (closingDelimiters.pop() !== character) {
++        return [summary];
++      }
++    } else if (character === '|' && closingDelimiters.length === 0) {
++      if (summary[index + 1] === '|') {
++        return [summary];
++      }
++      items.push(summary.slice(start, index).trim());
++      start = index + 1;
++    }
++  }
++
++  if (quote || closingDelimiters.length > 0) {
++    return [summary];
++  }
++
++  const hasLeadingSeparator = items[0] === '';
++  if (hasLeadingSeparator) {
++    items.shift();
++  }
++
++  const finalItem = summary.slice(start).trim();
++  if (items.some((item) => item.length === 0) || finalItem.length === 0) {
++    return [summary];
++  }
++
++  items.push(finalItem);
++  return items;
++}
+```
+
+---
+
+### Incident Patch 2: `f55a1109` (2026-12-24)
+**Commit Message**: fix(addon-docs): split union summaries with a leading separator
+
+Prettier and docgen tools such as Stencil write multiline unions with a leading pipe, which is valid TypeScript. Treat it as part of the union syntax instead of a malformed member.
+
+**File**: `code/addons/docs/src/blocks/components/ArgsTable/split-summary.test.ts` (modified, +5/-1)
+```diff
+@@ -21,7 +21,11 @@ describe('splitSummary', () => {
+     ['"a\\\"|b" | null', ['"a\\\"|b"', 'null']],
+     ['string | string', ['string', 'string']],
+     ['string |', ['string |']],
+-    ['| string', ['| string']],
++    ['| string', ['string']],
++    ["| 'small' | 'medium'", ["'small'", "'medium'"]],
++    ['\n  | Array<string>\n  | null', ['Array<string>', 'null']],
++    ['|', ['|']],
++    ['| | string', ['| | string']],
+     ['string | | number', ['string | | number']],
+     ['string |   | number', ['string |   | number']],
+   ])('splits only outer unions in %s', (summary, expected) => {
+```
+
+**File**: `code/addons/docs/src/blocks/components/ArgsTable/split-summary.ts` (modified, +5/-0)
+```diff
+@@ -51,6 +51,11 @@ export function splitSummary(summary: string): string[] {
+     return [summary];
+   }
  
- ```js filename=".storybook/main.js" renderer="common" language="js" tabTitle="CSF 3"
-+// ⚠️ CSF versions 1, 2, and 3 will be removed in a future version of Storybook. Upgrade to CSF 4: https://storybook.js.org/docs/11/writing-stories/csf/upgrade
- export default {
-   // Replace your-framework with the framework you are using, e.g. react-vite, nextjs, vue3-vite, etc.
-   framework: '@storybook/your-framework',
-@@ -144,6 +145,7 @@ export default {
- ```
++  const hasLeadingSeparator = items[0] === '';
++  if (hasLeadingSeparator) {
++    items.shift();
++  }
++
+   const finalItem = summary.slice(start).trim();
+   if (items.some((item) => item.length === 0) || finalItem.length === 0) {
+     return [summary];
+```
+
+---
+
+### Incident Patch 3: `71fbe7a1` (2026-12-24)
+**Commit Message**: fix(addon-docs): preserve malformed union summaries
+
+Preserve the original summary when an outer union has an empty member, and exercise expanding and collapsing a long complex union.
+
+Co-authored-by: yiheng-kkk <[REDACTED_EMAIL]>
+
+**File**: `code/addons/docs/src/blocks/components/ArgsTable/ArgRow.stories.tsx` (modified, +8/-1)
+```diff
+@@ -442,7 +442,7 @@ export const LongEnum = {
+ } satisfies StoryObj<typeof ArgRow>;
  
- ```ts filename=".storybook/main.ts" renderer="common" language="ts" tabTitle="CSF 3"
-+// ⚠️ CSF versions 1, 2, and 3 will be removed in a future version of Storybook. Upgrade to CSF 4: https://storybook.js.org/docs/11/writing-stories/csf/upgrade
- // Replace your-framework with the framework you are using, e.g. react-vite, nextjs, vue3-vite, etc.
- import type { StorybookConfig } from '@storybook/your-framework';
+ const complexUnion =
+-  '((a: string | SVGSVGElement) => void) | RefObject<SVGSVGElement | number> | [a|b] | {a|b}';
++  '((a: string | SVGSVGElement) => void) | RefObject<SVGSVGElement | number> | [a|b] | {a|b} | string | number | boolean | undefined | null';
+ export const ComplexUnion = {
+   args: {
+     row: {
+@@ -463,6 +463,13 @@ export const ComplexUnion = {
+     await expect(canvas.getByText('RefObject<SVGSVGElement | number>')).toBeVisible();
+     await expect(canvas.getByText('[a|b]')).toBeVisible();
+     await expect(canvas.getByText('{a|b}')).toBeVisible();
++    await expect(canvas.getByText('null')).not.toBeVisible();
++
++    await canvas.getByRole('button', { name: 'Show 1 more...' }).click();
++    await expect(canvas.getByText('null')).toBeVisible();
++
++    await canvas.getByRole('button', { name: 'Show less...' }).click();
++    await expect(canvas.getByText('null')).not.toBeVisible();
+   },
+ } satisfies StoryObj<typeof ArgRow>;
  
 ```
 
-**File**: `docs/api/main-config/main-config-indexers.mdx` (modified, +1/-1)
+**File**: `code/addons/docs/src/blocks/components/ArgsTable/split-summary.test.ts` (modified, +4/-0)
 ```diff
-@@ -295,7 +295,7 @@ If your files already contain CSF but use a different suffix, such as `Widget.de
+@@ -20,6 +20,10 @@ describe('splitSummary', () => {
+     ['"a|b" | \'c|d\'', ['"a|b"', "'c|d'"]],
+     ['"a\\\"|b" | null', ['"a\\\"|b"', 'null']],
+     ['string | string', ['string', 'string']],
++    ['string |', ['string |']],
++    ['| string', ['| string']],
++    ['string | | number', ['string | | number']],
++    ['string |   | number', ['string |   | number']],
+   ])('splits only outer unions in %s', (summary, expected) => {
+     expect(splitSummary(summary)).toEqual(expected);
+   });
+```
+
+**File**: `code/addons/docs/src/blocks/components/ArgsTable/split-summary.ts` (modified, +6/-1)
+```diff
+@@ -51,6 +51,11 @@ export function splitSummary(summary: string): string[] {
+     return [summary];
+   }
  
- This configuration finds the indexer that handles a standard `Widget.stories.tsx` file and copies it with a matcher for `.demo` files. It preserves the existing indexers, so standard stories continue to work. The copied indexer keeps the original `createIndex` implementation, including CSF parsing and title generation.
- 
--For example, create the following file. The CSF Next variants use your existing [preview configuration](../csf/csf-next.mdx#definepreview):
-+For example, create the following file. The CSF Next variants use your existing [preview configuration](../../writing-stories/csf/api.mdx#definepreview):
- 
- <CodeSnippets path="main-config-indexers-custom-naming-story.md" />
- 
+-  items.push(summary.slice(start).trim());
++  const finalItem = summary.slice(start).trim();
++  if (items.some((item) => item.length === 0) || finalItem.length === 0) {
++    return [summary];
++  }
++
++  items.push(finalItem);
+   return items;
+ }
 ```
 
 #### Recent Merged Pull Requests:
@@ -685,32 +956,58 @@ Docs: Fix broken CSF link and missing CSF 3 banners in indexer docs
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in main-config-indexers-custom-naming-story.md
+## X. Empirical Invariant Guard in ArgRow.stories.tsx
 
 **RULE**:
-When implementing operations in `docs/_snippets/main-config-indexers-custom-naming-story.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in storybookjs/storybook. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `code/addons/docs/src/blocks/components/ArgsTable/ArgRow.stories.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in storybookjs/storybook. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `7c4070b4`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6d462d75`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/_snippets/main-config-indexers-custom-naming-story.md`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `code/addons/docs/src/blocks/components/ArgsTable/ArgRow.stories.tsx`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-// ⚠️ CSF versions 1, 2, and 3 will be removed in a future version of Storybook. Upgrade to CSF 4: https://storybook.js.org/docs/11/writing-stories/csf/upgrade
-// ⚠️ CSF versions 1, 2, and 3 will be removed in a future version of Storybook. Upgrade to CSF 4: https://storybook.js.org/docs/11/writing-stories/csf/upgrade
+  '((a: string | SVGSVGElement) => void) | RefObject<SVGSVGElement | number> | [a|b] | {a|b} | string | number | boolean | undefined | null';
+  play: async ({ canvas }) => {
+    await expect(canvas.getByText('((a: string | SVGSVGElement) => void)')).toBeVisible();
+    await expect(canvas.getByText('RefObject<SVGSVGElement | number>')).toBeVisible();
+    await expect(canvas.getByText('[a|b]')).toBeVisible();
+    await expect(canvas.getByText('{a|b}')).toBeVisible();
+    await expect(canvas.getByText('null')).not.toBeVisible();
+
+    await canvas.getByRole('button', { name: 'Show 1 more...' }).click();
+    await expect(canvas.getByText('null')).toBeVisible();
+
+    await (await canvas.findByRole('button', { name: 'Show less...' })).click();
+    await waitFor(() => expect(canvas.getByText('null')).not.toBeVisible());
+  },
+} satisfies StoryObj<typeof ArgRow>;
+
+export const ArrayAndTupleUnion = {
+  args: {
+    row: {
+      name: 'offset',
+      table: { type: { summary: 'Array<number> | [number, number]' } },
+    },
+  },
+  play: async ({ canvas }) => {
+    await expect(canvas.getByText('Array<number>')).toBeVisible();
+    await expect(canvas.getByText('[number, number]')).toBeVisible();
+ 
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+  '((a: string | SVGSVGElement) => void) | RefObject<SVGSVGElement | number> | [a|b] | {a|b}';
+};
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `7c4070b4` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6d462d75` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-26T07:36:23.450Z",
-  "total_cycles_completed": 20596,
-  "total_learnings_persisted": 20596,
-  "total_rules_promoted": 17322,
+  "last_updated": "2026-12-26T07:52:53.828Z",
+  "total_cycles_completed": 20598,
+  "total_learnings_persisted": 20598,
+  "total_rules_promoted": 17323,
   "history": [
-    {
-      "timestamp": "2026-12-25T02:33:49.379Z",
-      "repository": "Veirt/weathr",
-      "learningId": "learn-github-veirt-weathr",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-25T02:33:53.927Z",
-      "repository": "SimonSchubert/LinuxCommandLibrary",
-      "learningId": "learn-github-simonschubert-linuxcommandlibrary",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-25T02:33:56.897Z",
       "repository": "siderolabs/talos",
@@ -1403,6 +1389,20 @@
       "repository": "convaiinnovations/laya",
       "learningId": "learn-huggingface-convaiinnovations-laya",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-26T07:52:45.603Z",
+      "repository": "Edge0/Audio8-ASR-Infinite",
+      "learningId": "learn-huggingface-edge0-audio8-asr-infinite",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-26T07:52:53.828Z",
+      "repository": "storybookjs/storybook",
+      "learningId": "learn-github-storybookjs-storybook",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]
