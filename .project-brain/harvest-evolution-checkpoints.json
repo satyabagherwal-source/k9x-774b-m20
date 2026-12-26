@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-26T22:30:24.699Z",
+  "last_updated": "2026-12-26T22:51:41.101Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-26T18:55:53.340Z",
@@ -2098,7 +2098,7 @@
       "staged_for_review": 1
     },
     "hf-ista-daslab-qwen3.8-flash-next-gsq-rco-gguf-learnings.md": {
-      "processed_at": "2026-12-24T02:20:54.481Z",
+      "processed_at": "2026-12-26T22:51:29.897Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -2358,9 +2358,9 @@
       "staged_for_review": 0
     },
     "i18next-react-i18next-learnings.md": {
-      "processed_at": "2026-12-24T02:39:25.021Z",
-      "promoted_canonical": 1,
-      "staged_for_review": 0
+      "processed_at": "2026-12-26T22:51:31.095Z",
+      "promoted_canonical": 0,
+      "staged_for_review": 1
     },
     "hf-bigscience-bloom-learnings.md": {
       "processed_at": "2026-12-24T09:39:44.769Z",
@@ -4808,7 +4808,7 @@
       "staged_for_review": 0
     },
     "vasu-devs-justhireme-learnings.md": {
-      "processed_at": "2026-12-25T12:11:45.163Z",
+      "processed_at": "2026-12-26T22:51:33.800Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -5398,7 +5398,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 14007,
+  "total_dossiers_evaluated": 14010,
   "total_canonical_promoted": 1236,
-  "total_staged_for_review": 10348
+  "total_staged_for_review": 10350
 }

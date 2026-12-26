@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-26T22:30:23.735Z",
-  "total_records": 4866,
+  "last_updated": "2026-12-26T22:51:40.317Z",
+  "total_records": 4868,
   "domains": {
     "A": {
       "total": 62,
@@ -4425,7 +4425,7 @@
       ]
     },
     "K": {
-      "total": 411,
+      "total": 413,
       "record_ids": [
         "DOM-K-353B93D6",
         "DOM-K-76C43650",
@@ -4837,7 +4837,9 @@
         "DOM-K-BF217DCD",
         "domain_intelligence-quality-verification-intelligence-hf-deepseek-ai-deepseek-r1-learnings-core-inva",
         "domain_intelligence-quality-verification-intelligence-openreplay-openreplay-core-invariants",
-        "domain_intelligence-quality-verification-intelligence-openreplay-openreplay-learnings-core-invariant"
+        "domain_intelligence-quality-verification-intelligence-openreplay-openreplay-learnings-core-invariant",
+        "domain_intelligence-quality-verification-intelligence-vasu-devs-justhireme-core-invariants",
+        "domain_intelligence-quality-verification-intelligence-vasu-devs-justhireme-learnings-core-invariants"
       ]
     },
     "L": {
@@ -12688,8 +12690,8 @@
       "title": "Research & Knowledge Intelligence: ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ista-daslab-qwen3-8-flash-next-gsq-rco-gguf-research-knowledge-intelligence-i.md",
       "repository": "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF",
-      "content_hash": "dc2927bdd5104716db0bd8ed3efda0fce878abcf8681074a264aa6c893865562",
-      "created_at": "2026-12-24T02:20:45.926Z"
+      "content_hash": "8688159ee90c5a30df7173ea88ef90ea3ed89518a267bc61ea98726fe3e29ae7",
+      "created_at": "2026-12-26T22:51:10.133Z"
     },
     "domain_intelligence-technical-construction-intelligence-nervjs-taro-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-nervjs-taro-core-invariants",
@@ -12775,8 +12777,8 @@
       "title": "Research & Knowledge Intelligence: hf-ista-daslab-qwen3.8-flash-next-gsq-rco-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ista-daslab-qwen3-8-flash-next-gsq-rco-gguf-learnings-research-knowledge-inte.md",
       "repository": "hf-ista-daslab-qwen3.8-flash-next-gsq-rco-gguf-learnings",
-      "content_hash": "0a925084a1e6fc904432d8a82e8b90e777fc63193327d780ed83ffa89a2ca020",
-      "created_at": "2026-12-24T02:20:55.016Z"
+      "content_hash": "fd37518a9cf50fea38af09958165e753538019a5c435cb4fb66e72599e44923f",
+      "created_at": "2026-12-26T22:51:30.568Z"
     },
     "domain_intelligence-technical-construction-intelligence-nervjs-taro-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-nervjs-taro-learnings-core-invariants",
@@ -15562,8 +15564,8 @@
       "title": "Technical Construction Intelligence: i18next/react-i18next Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-i18next-react-i18next-technical-construction-intelligence-i18next-react-i18next-.md",
       "repository": "i18next/react-i18next",
-      "content_hash": "82b8df7800cfa7ac9842ca01ab7949b9a2a0fcc887afae5c37c431a129ce4e29",
-      "created_at": "2026-12-24T02:38:42.323Z"
+      "content_hash": "b9c381b190160c6215de6bc3f78e6c4bf2557adf9b6cf38b049bcfedda190620",
+      "created_at": "2026-12-26T22:51:19.489Z"
     },
     "domain_intelligence-technical-construction-intelligence-siderolabs-talos-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-siderolabs-talos-core-invariants",
@@ -15684,8 +15686,8 @@
       "title": "Technical Construction Intelligence: i18next-react-i18next-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-i18next-react-i18next-learnings-technical-construction-intelligence-i18next-reac.md",
       "repository": "i18next-react-i18next-learnings",
-      "content_hash": "32fdf22a0031465a8844b331cba94a7ac2495b09426beec92982e6a035d6b7b1",
-      "created_at": "2026-12-24T02:39:26.335Z"
+      "content_hash": "4c26421a5f6a07d0879a8f669553a75284efdb5aedf5a37ee90fb9489270be3e",
+      "created_at": "2026-12-26T22:51:32.920Z"
     },
     "domain_intelligence-technical-construction-intelligence-siderolabs-talos-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-siderolabs-talos-learnings-core-invariants",
@@ -88629,6 +88631,24 @@
       "repository": "runanywhereai-runanywhere-sdks-learnings",
       "content_hash": "145afa7c83b5368e39cf3c4cfae6415f3975188015578c210ae97c57f2244498",
       "created_at": "2026-12-26T22:09:50.746Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-vasu-devs-justhireme-core-invariants": {
+      "record_id": "domain_intelligence-quality-verification-intelligence-vasu-devs-justhireme-core-invariants",
+      "domain_letter": "K",
+      "title": "Quality & Verification Intelligence: vasu-devs/JustHireMe Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-vasu-devs-justhireme-quality-verification-intelligence-vasu-devs-justhireme-core.md",
+      "repository": "vasu-devs/JustHireMe",
+      "content_hash": "96f6fd11470316fd83eaaa85a5ee7d6c07cb2a7ef6cde9818cc3f7c3fb9b5b24",
+      "created_at": "2026-12-26T22:51:26.252Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-vasu-devs-justhireme-learnings-core-invariants": {
+      "record_id": "domain_intelligence-quality-verification-intelligence-vasu-devs-justhireme-learnings-core-invariants",
+      "domain_letter": "K",
+      "title": "Quality & Verification Intelligence: vasu-devs-justhireme-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-vasu-devs-justhireme-learnings-quality-verification-intelligence-vasu-devs-justh.md",
+      "repository": "vasu-devs-justhireme-learnings",
+      "content_hash": "12758eb15cf19482e24a1afc5cb2d54d2d4f086191d12e21b8a612cb665751e2",
+      "created_at": "2026-12-26T22:51:40.317Z"
     }
   }
 }

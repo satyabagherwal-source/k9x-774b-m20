@@ -615,8 +615,8 @@
     "sourceUrl": "https://huggingface.co/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF",
     "sourceVersion": "hf-ista-daslab-qwen3.8-flash-next-gsq-rco-gguf",
     "license": "Open-Source",
-    "contentHash": "23c8f3633985a52494d2912a09e21939374b1046264acab6c17db179df8885fc",
-    "lastHarvestedAt": "2026-12-24T02:20:45.464Z",
+    "contentHash": "b90b0983c77b4b8c58b500b5a3b5c9dc64f8a56e6a51c78deedd98daaedb2559",
+    "lastHarvestedAt": "2026-12-26T22:51:09.553Z",
     "learningId": "learn-huggingface-ista-daslab-qwen3-8-flash-next-gsq-rco-gguf"
   },
   "hf-facebook-sam3": {
@@ -2933,10 +2933,10 @@
     "repository": "vasu-devs/JustHireMe",
     "platform": "github",
     "sourceUrl": "https://github.com/vasu-devs/JustHireMe",
-    "sourceVersion": "7383e160",
+    "sourceVersion": "209dbf06",
     "license": "AGPL-3.0",
-    "contentHash": "b87995b29e32fcc760d11fcbee5bd2f6c655696ed7ac6ab6b309a9c22b914ce0",
-    "lastHarvestedAt": "2026-12-25T12:11:14.024Z",
+    "contentHash": "f0e67f0d93eb4f16294d552a21d58ca199232a75cc8abe245c65e0c8441cd52c",
+    "lastHarvestedAt": "2026-12-26T22:51:25.077Z",
     "learningId": "learn-github-vasu-devs-justhireme"
   },
   "hunvreus-basecoat": {
@@ -4103,10 +4103,10 @@
     "repository": "i18next/react-i18next",
     "platform": "github",
     "sourceUrl": "https://github.com/i18next/react-i18next",
-    "sourceVersion": "e4109d64",
+    "sourceVersion": "d03d5c1b",
     "license": "MIT",
-    "contentHash": "a6d75c7d682a75c456f219433ebda2ca9bf312354f948795e3949b8d6cfd8e55",
-    "lastHarvestedAt": "2026-12-24T02:38:41.937Z",
+    "contentHash": "2e5a2af9cfbde3de52f0b6dd8abe06a9e9ecf9129e493c2ad0f96a899e64fd2b",
+    "lastHarvestedAt": "2026-12-26T22:51:18.448Z",
     "learningId": "learn-github-i18next-react-i18next"
   },
   "clastix-kamaji": {

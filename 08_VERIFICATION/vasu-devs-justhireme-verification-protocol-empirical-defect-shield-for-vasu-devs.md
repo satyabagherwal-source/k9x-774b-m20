@@ -4,22 +4,22 @@
 {
   "source_repository": "vasu-devs/JustHireMe",
   "source_url": "https://github.com/vasu-devs/JustHireMe",
-  "source_version": "7383e160",
+  "source_version": "209dbf06",
   "license": "AGPL-3.0",
-  "timestamp": "2026-12-25T12:11:14.488Z",
+  "timestamp": "2026-12-26T22:51:25.773Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-vasu-devs-justhireme",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [vasu-devs/JustHireMe](https://github.com/vasu-devs/JustHireMe) (Revision: `7383e160`).  
-> **License**: AGPL-3.0 | **Timestamp**: `2026-12-25T12:11:14.488Z`  
+> **Provenance**: Harvested from [vasu-devs/JustHireMe](https://github.com/vasu-devs/JustHireMe) (Revision: `209dbf06`).  
+> **License**: AGPL-3.0 | **Timestamp**: `2026-12-26T22:51:25.773Z`  
 > **Learning ID**: `learn-github-vasu-devs-justhireme`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `vasu-devs/JustHireMe` (Commit: `7383e160`)
+- **Target Repository**: `vasu-devs/JustHireMe` (Commit: `209dbf06`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/vasu-devs-justhireme-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/vasu-devs/JustHireMe](https://github.com/vasu-devs/JustHireMe))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-25T12:11:11.779Z  
+> **Harvest Timestamp**: 2026-12-26T22:51:23.840Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Local-first AI job intelligence workbench for scraping roles, ranking fit, and generating tailored application materials.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 2295 stars
+- **Stars / Engagement**: 2297 stars
 
 ---
 
@@ -1175,8 +1175,8 @@ def tenant_data_path(*parts: str, tenant: TenantContext | None = None) -> Path:
 - **Issue #131** (2026-06-18): **[Bug]: : Update vite in website/ to fix high severity security issues**
   *Symptoms*: ### Summary  I was auditing the repo and found a couple high severity vulnerabilities in the `website/ `folder's dependencies. **Details:**  - GHSA-v6wh-96g9-6wx3 (vite): NTLMv2 hash disclosure on Windows [link](https://github.com/advisories/GHSA-v6wh-96g9-6wx3) - GHSA-fx2h-pf6j-xcff (vite): server.fs.deny bypass on Windows [link](https://github.com/advisories/GHSA-fx2h-pf6j-xcff)  Both affect vite 8.0.0 - 8.0.15. `npm audit fix` in `website/` cleans it up nicely (now 0 vulns). **Suggestion**: Bump vite in `website/package.json to >= 8.0.16 or latest.` Happy to help with a PR if needed! Thanks for maintaining the project.  ### Steps to reproduce  npm audit fix  ### Expected behavior  .  ### OS / app version  _No response_
 
-- **Issue #121** (2026-07-18): **[Bug]: _parse() and _parse_wellfound() defined twice in scout.py — LLM logic silently overwritten**
-  *Symptoms*: ### Summary  Two functions in `automation/scout.py` are each defined twice in the same file.  The second definitions overwrite the first ones at module load time, making the  original LLM-based extraction logic permanently unreachable dead code.  ### Steps to reproduce  1. Open `backend/automation/scout.py` 2. Search for `def _parse` — two definitions appear 3. Search for `def _parse_wellfound` — two definitions appear 4. Run: python -m pyflakes automation/scout.py    Output confirms: "redefinition of unused '_parse' from line 288"  ### Expected behavior  Each function should be defined exactly once. The intended implementation  (either the LLM logic or the web_sources wrapper) should be the only definition present.  ### OS / app version  Discovered via static analysis (pyflakes) — not OS-specific
+- **Issue #122** (2026-12-26): **[Bug]: nonlocal truncated declared but never assigned in _emit_rich_line — PDF overflow may go undetected**
+  *Symptoms*: ### Summary  In `generation/pdf_renderer.py`, the nested function `_emit_rich_line` declares  `nonlocal truncated` but never assigns to it, making the declaration a no-op and  potentially leaving PDF content overflow undetected.  ### Steps to reproduce  1. Open `backend/generation/pdf_renderer.py` 2. Find the nested function `_emit_rich_line` (around line 414) 3. Note `nonlocal truncated` at line 419 — no assignment to `truncated` exists in the function 4. Run: python -m pyflakes generation/pdf_renderer.py    Output confirms the warning at line 419  ### Expected behavior  Either: - `_emit_rich_line` sets `truncated = True` when rendered content exceeds page bounds, or - The `nonlocal truncated` declaration is removed if the function intentionally only reads the flag  Without one of these fixes, oversized PDF content processed by this function may not  trigger the truncation guard in the outer scope.  ### OS / app version  OS: Windows 11, App version: JustHireMe v0.1
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1193,126 +1193,682 @@ def tenant_data_path(*parts: str, tenant: TenantContext | None = None) -> Path:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `7383e160` (2026-12-24)
-**Commit Message**: Add funding.json for FLOSS/fund (#216)
+### Incident Patch 1: `7009d426` (2026-12-26)
+**Commit Message**: Lead with the job board and keep the paused desktop app in its own guide
 
-* Add funding.json for FLOSS/fund
+Show the browser experience, document local setup and bring finished website changes back to main through checked pull requests.
 
-Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
-
-* Except a Pillow flaw this app cannot reach from the audit
-
-CVE-2026-137940 affects ImageMath, which neither the app nor fpdf2 uses. There is no fixed Pillow release yet.
-
-Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
-
----------
-
-Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
-
-**File**: `.github/workflows/ci.yml` (modified, +2/-0)
+**File**: `.github/CONTRIBUTING.md` (modified, +8/-19)
 ```diff
-@@ -14,7 +14,9 @@ concurrency:
- env:
-   # pip-audit currently reports no fixed versions for these transitive ML advisories.
-   # Keep the audit strict for all other packages; remove entries as upstream fixes land.
-+  # CVE-2026-137940 needs Pillow's ImageMath division, which this app never calls.
-   PIP_AUDIT_IGNORE_VULNS: >-
-+    CVE-2026-137940
-     PYSEC-2024-277 PYSEC-2026-89
-     PYSEC-2025-210 PYSEC-2025-194 PYSEC-2025-196 PYSEC-2025-195 PYSEC-2025-193 PYSEC-2025-192
-     PYSEC-2026-139 PYSEC-2025-191 PYSEC-2025-197 PYSEC-2025-189 PYSEC-2025-190
+@@ -2,26 +2,13 @@
+ 
+ Thank you for helping build JustHireMe.
+ 
+-JustHireMe is a local-first OSS job intelligence workbench. The goal is not to build a spammy auto-apply machine. The goal is to help users find better jobs, understand fit, and generate stronger application material while keeping their data local.
++The [website](../website/) is the active project. It collects public openings from employers and matches them to a résumé in the browser. Desktop development is on hold. The [desktop guide](../docs/desktop.md) covers existing releases.
+ 
+-## Project Scope
++## Website contributions
+ 
+-The core OSS scope is:
++Start from the latest `main`. Keep each change on a short-lived branch and open a pull request back to `main` as soon as that change is tested. Include the steps you ran and any gaps. Wait for all checks to pass before merging. Publishing the website is a separate step.
+ 
+-- scraping job leads from reliable sources
+-- filtering low-quality leads
+-- ranking candidate/job fit
+-- using graph and vector data for profile-aware matching
+-- generating tailored resume, cover letter, and outreach drafts
+-- maintaining a local-first desktop experience
+-
+-Experimental scope:
+-
+-- browser automation
+-- auto-apply
+-- form reading/filling
+-
+-Automation code can be improved, but it should not dominate the main product experience or public docs.
++Follow the [local setup](../README.md#run-the-website-locally) and [website test instructions](../website/LOCAL_FIRST.md#commands). Use fictional profiles and keep the generated job feed out of Git.
+ 
+ ## Code Of Conduct
+ 
+@@ -84,7 +71,7 @@ Prefer small PRs. A good PR usually does one thing:
+ 
+ Avoid mixing unrelated refactors with feature work.
+ 
+-## Local Development Setup
++## Desktop development setup
+ 
+ ### Requirements
+ 
+@@ -186,7 +173,9 @@ Add tests for:
+ 
+ ### UI Changes
+ 
+-At minimum:
++For the website, run the [website checks](../website/LOCAL_FIRST.md#commands) and verify the affected browser flow.
++
++For the desktop app:
+ 
+ - run `npm run typecheck`
+ - run `npm test`
 ```
 
-**File**: `.github/workflows/release.yml` (modified, +2/-0)
+**File**: `AGENTS.md` (added, +11/-0)
 ```diff
-@@ -24,7 +24,9 @@ env:
-   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
-   # pip-audit currently reports no fixed versions for these transitive ML advisories.
-   # Keep the audit strict for all other packages; remove entries as upstream fixes land.
-+  # CVE-2026-137940 needs Pillow's ImageMath division, which this app never calls.
-   PIP_AUDIT_IGNORE_VULNS: >-
-+    CVE-2026-137940
-     PYSEC-2024-277 PYSEC-2026-89
-     PYSEC-2025-210 PYSEC-2025-194 PYSEC-2025-196 PYSEC-2025-195 PYSEC-2025-193 PYSEC-2025-192
-     PYSEC-2026-139 PYSEC-2025-191 PYSEC-2025-197 PYSEC-2025-189 PYSEC-2025-190
+@@ -0,0 +1,11 @@
++# JustHireMe
++
++The job board in `website/` is the active product. Desktop development is on hold. Keep the existing desktop releases and checks working.
++
++## Website changes
++
++- Start new work from the latest `origin/main`. Use a short-lived branch for each focused change. Leave unrelated work in other checkouts alone.
++- Follow [the website guide](website/LOCAL_FIRST.md#commands). Run the relevant tests and build, then exercise the changed flow. Keep personal data, credentials and generated job feeds out of commits.
++- Bring each completed change back to `main` through a pull request as soon as it is approved. Do not accumulate releases on a separate website branch. Follow the maintainer’s approval rules for pushes, pull requests and merges.
++- Merge only after all checks pass on the current revision. Verify that the change reached `origin/main` and report anything still pending.
++- A merge and a production release are separate actions. Keep the existing manual promotion process.
 ```
 
-**File**: `funding.json` (added, +63/-0)
+**File**: `README.md` (modified, +42/-711)
 ```diff
-@@ -0,0 +1,63 @@
-+{
-+  "version": "v1.1.0",
-+  "entity": {
-+    "type": "individual",
-+    "role": "maintainer",
-+    "name": "Vasudev Siddh",
-+    "email": "pls@justhireme.ai",
-+    "description": "I'm a developer in India. I created JustHireMe and maintain it.",
-+    "webpageUrl": {
-+      "url": "https://github.com/vasu-devs"
-+    }
-+  },
-+  "projects": [
-+    {
-+      "guid": "justhireme",
-+      "name": "JustHireMe",
-+      "description": "JustHireMe is a free, open-source desktop app that finds jobs, scores them against your own experience and drafts tailored applications. Your profile stays on your own computer. It runs on Windows, macOS and Linux. By December 2026 it had about 2,300 GitHub stars and its installers had been downloaded about 6,900 times.",
-+      "webpageUrl": {
-+        "url": "https://github.com/vasu-devs/JustHireMe"
-+      },
-+      "repositoryUrl": {
-+        "url": "https://github.com/vasu-devs/JustHireMe"
-+      },
-+      "licenses": [
-+        "spdx:AGPL-3.0"
-+      ],
-+      "tags": [
-+        "desktop-app",
-+        "jobs",
-+        "local-first",
-+        "ai",
-+        "python",
-+        "typescript",
-+        "rust"
-+      ]
-+    }
-+  ],
-+  "funding": {
-+    "channels": [
-+      {
-+        "guid": "bank",
-+        "type": "bank",
-+        "address": "",
-+        "description": "Bank transfer in India. Please email me for the account details."
-+      }
-+    ],
-+    "plans": [
-+      {
-+        "guid": "maintenance-and-features-2027",
-+        "status": "active",
-+        "name": "One year of maintenance and new features",
-+        "description": "Keep the job sources working as sites change, fix reported bugs, and keep signed releases going for Windows, macOS and Linux. Spend more time each week on new job sources and the features users ask for.",
-+        "amount": 25000,
-+        "currency": "USD",
-+        "frequency": "one-time",
-+        "channels": [
-+          "bank"
-+        ]
-+      }
-+    ],
-+    "history": []
+@@ -1,741 +1,72 @@
+-<h1 align="center">JustHireMe</h1>
++# JustHireMe
+ 
+-<p align="center">
+-  <strong>Local-first AI job intelligence for scraping better roles, ranking fit, and generating tailored application materials.</strong>
+-</p>
+-
+-<p align="center">
+-  <a href="LICENSE"><img alt="License: AGPL-3.0" src="https://img.shields.io/badge/license-AGPL--3.0-2ea44f?style=for-the-badge"></a>
+-  <img alt="Status: Stable v1" src="https://img.shields.io/badge/status-stable_v1-16a34a?style=for-the-badge">
+-  <img alt="Local First" src="https://img.shields.io/badge/local--first-yes-0ea5e9?style=for-the-badge">
+-  <img alt="Desktop: Tauri" src="https://img.shields.io/badge/desktop-Tauri-24c8db?style=for-the-badge">
+-  <img alt="Backend: Python" src="https://img.shields.io/badge/backend-Python_3.13-3776ab?style=for-the-badge">
+-  <a href="https://github.com/sponsors/vasu-devs"><img alt="GitHub Sponsors" src="https://img.shields.io/github/sponsors/vasu-devs?style=for-the-badge&logo=githubsponsors&label=Sponsor&color=EA4AAA"></a>
+-</p>
+-
+-<p align="center">
+-  <a href="https://trendshift.io/repositories/30452?utm_source=trendshift-badge&utm_medium=badge&utm_campaign=badge-trendshift-30452" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/30452/daily?language=Python" alt="vasu-devs%2FJustHireMe | Trendshift" width="250" height="55"/></a>
+-  <a href="https://trendshift.io/repositories/30452?utm_source=trendshift-badge&utm_medium=badge&utm_campaign=badge-trendshift-30452" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/30452/daily" alt="vasu-devs%2FJustHireMe | Trendshift" width="250" height="55"/></a>
+-</p>
+-
+-<p align="center">
+-  <a href="#what-it-does">What It Does</a>
+-  &middot;
+-  <a href="#visual-workflow">Workflow</a>
+-  &middot;
+-  <a href="#architecture">Architecture</a>
+-  &middot;
+-  <a href="#quick-start">Quick Start</a>
+-  &middot;
+-  <a href="#standard-procedure">Standard Procedure</a>
+-  &middot;
+-  <a href="#agent-skill-and-mcp">Agent Skill + MCP</a>
+-  &middot;
+-  <a href="#contributing">Contributing</a>
+-  &middot;
+-  <a href="#roadmap">Roadmap</a>
+-</p>
+-
+----
+-
+-## Star History
+-
+-<a href="https://www.star-history.com/?repos=vasu-devs%2FJustHireMe&type=timeline&legend=top-left">
+- <picture>
+-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=vasu-devs/JustHireMe&type=timeline&theme=dark&legend=top-left" />
+-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=vasu-devs/JustHireMe&type=timeline&legend=top-left" />
+-   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=vasu-devs/JustHireMe&type=timeline&legend=top-left" />
+- </picture>
+-</a>
+-
+----
+-
+-## The Short Version
+-
+-JustHireMe is an AGPL-licensed, local-first desktop workbench for people who are tired of noisy job boards and black-box AI apply tools.
+-
+-## Maintainer
+-
+-JustHireMe is built and maintained by Vasudev Siddh - full-stack AI engineer, open-source builder, and the person who got tired of bad job boards and built something better.
+-
+-I take on small paid projects to fix slow or unreliable AI agents. [Email me one example](mailto:siddhvasudev1402@gmail.com?subject=Paid%20agent%20fix%20via%20JustHireMe&body=Please%20use%20made-up%20details.%20Leave%20out%20names%2C%20logs%2C%20recordings%20and%20API%20keys.%0D%0A%0D%0AWhat%20I%20expected%20the%20agent%20to%20do%0D%0A%0D%0AWhat%20happened%20instead%0D%0A%0D%0AStack%20or%20deadline%20%28optional%29%0D%0A) with private details removed.
+-
+-**Sponsor the project** - Sponsorship keeps JustHireMe actively maintained, funds source adapter coverage, and supports the local-first architecture that makes this different from every cloud-first alternative.
+-
+-## Current Status
+-
+-JustHireMe's stable core is the local-first desktop workbench, Python sidecar API, lead ingestion, deterministic ranking, profile-aware matching, local CRM workflows, and document/outreach generation. Every release is built by GitHub Actions from a `v*` tag and now ships installers for **Windows, macOS, and Linux**.
+-
+-| Area | Status |
+-| --- | --- |
+-| Frontend workbench | Stable |
+-| Python sidecar API | Stable |
+-| Scraper, ranking, vector matching, and customizer core | Supported open-source scope |
+-| Windows installer (`.exe`) | Released every version |
+-| macOS installer (`.dmg` + `.app`) | Released every version (ad-hoc signed, **not yet notarized** — Gatekeeper may need "Open Anyway"; see [docs/release/INSTALL_MACOS.md](docs/release/INSTALL_MACOS.md)) |
+-| Linux packages (`.deb` + AppImage) | Released every version |
+-| Auto-update | Built in; the app updates itself from the latest GitHub release |
+-| Thin installer + first-run runtime | Installer is ~100 MB; the heavy runtime (browser + vector libs + embedding model) downloads once on first run, then is cached |
+-| Dark mode | Ligh
+```
+
+**File**: `docs/desktop.md` (added, +615/-0)
+```diff
+@@ -0,0 +1,615 @@
++# JustHireMe desktop app
++
++**Desktop development is on hold.** This guide covers the existing desktop releases.
++For the actively developed project, [open the job board](https://justhireme.ai/) or [run the website locally](../README.md#run-the-website-locally).
++
++[Install the app](#install-the-desktop-app) · [Developer setup](#full-desktop-setup) · [Architecture](#architecture) · [Agent skill and MCP](#agent-skill-and-mcp)
++
++## Desktop features
++
++The desktop edition combines a Tauri workbench and a Python API. The notes below describe the existing releases for Windows, macOS and Linux.
++
++| Area | Status |
++| --- | --- |
++| Frontend workbench | Stable |
++| Python sidecar API | Stable |
++| Scraper, ranking, vector matching, and customizer core | Supported open-source scope |
++| Windows installer (`.exe`) | Released every version |
++| macOS installer (`.dmg` + `.app`) | Released every version (ad-hoc signed, **not yet notarized** — Gatekeeper may need "Open Anyway"; see [docs/release/INSTALL_MACOS.md](../docs/release/INSTALL_MACOS.md)) |
++| Linux packages (`.deb` + AppImage) | Released every version |
++| Auto-update | Built in; the app updates itself from the latest GitHub release |
++| Thin installer + first-run runtime | Installer is ~100 MB; the heavy runtime (browser + vector libs + embedding model) downloads once on first run, then is cached |
++| Dark mode | Light / Dark / System, system-aware, shipped |
++| Local embeddings | Bundled ONNX model (`all-MiniLM-L6-v2`) with a deterministic hashing fallback — semantic matching works fully offline, no API key |
++| Keyless by default | Discovery, ranking, and generation all run with zero API key — local Ollama or your existing Claude Code / Codex CLI subscription can power every LLM step; keyed providers (OpenAI, Gemini, Groq, and 15+ others) are optional, not required |
++| Field-agnostic | Discovery, ranking, and tailoring work for any field (healthcare, trades, finance, law, education, hospitality, creative, software, ...) — scoring is relative to the candidate's own domain, not a fixed tech vocabulary |
++| Location-agnostic | Targets any city/region worldwide; location is auto-detected from your résumé (or set explicitly), with remote / hybrid / onsite preference |
++| Resume tailoring | Works for any field (engineering, design, finance, healthcare, education, trades, ...) |
++| Résumé/profile ingestion | Tolerates real-world profile shapes (PDF/DOCX/TXT/MD, JSON Resume exports, LinkedIn zips, GitHub, portfolio URLs) and shows a transparent import report — what was pulled in, skipped, or capped |
++| Explainable matching | Fit scores are backed by GraphRAG proof from your own Kùzu skill/project graph, not just a number |
++| Browser automation / auto-apply | Guarded, candidate-authorized, disabled per candidate by default |
++| API key storage | Local app settings; `.env` is for development overrides; OS keychain planned |
++
++If you are new here, start with the frontend preview first. If you want to contribute backend behavior, source adapters, or packaging, use the full desktop setup below.
++
++It helps you:
++
++| Stage | What JustHireMe Does | Why It Matters |
++| --- | --- | --- |
++| Scrape | Collect leads from ATS boards, feeds, communities, APIs, and configured sources | You are not locked into one job board |
++| Quality Gate | Reject stale, thin, spammy, senior-only, or low-context leads before they pollute the pipeline | Better signal, less cleanup |
++| Rank | Score lead quality and candidate fit with explainable deterministic rules, feedback learning, and optional LLM reasoning | You can see why a role is worth attention |
++| Match | Use Kuzu graph data and LanceDB vectors to compare jobs against your profile context | Matching is profile-aware, not keyword-only |
++| Customize | Generate tailored resume PDF, cover letter PDF, and outreach drafts | You get a useful package, not just a list of links |
++
++> Guarded auto-apply is opt-in per candidate. It only attempts verified active opportunities that pass candidate fit, eligibility, profile, form-safety, duplicate, and daily-limit gates, and it records success only after the employer site returns positive confirmation. CAPTCHA, authentication, sensitive questions, and ambiguous required fields stop for manual review.
++
++---
++
++## Visual Workflow
++
++```mermaid
++flowchart LR
++    A["Import Resume / Profile"] --> B["Profile Graph<br/>Kuzu"]
++    A --> C["Skill + Project Vectors<br/>LanceDB"]
++    D["Scraper Sources"] --> E["Normalized Leads"]
++    E --> F["Lead Quality Gate"]
++    F --> G["Ranker + Evaluator"]
++    B --> G
++    C --> G
++    G --> H["Lead Pipeline"]
++    H --> I["Customizer"]
++    I --> J["Resume PDF"]
++    I --> K["Cover Letter PDF"]
++    I --> L["Outreach Drafts"]
++```
++
++```mermaid
++flowchart TD
++    S["Source Adapter"] --> N["Normalize Lead"]
++    N --> Q{"Quality Gate"}
++    Q -- "Reject" --> R["Filtered with reason"]
++    Q -- "Accept" --> C["Local CRM"]
++    C --> E["F
+```
+
+---
+
+### Incident Patch 2: `2803d5b2` (2026-12-26)
+**Commit Message**: Add 141 employers hiring in India, and collect in half the memory
+
+Each one's own careers page links to the board it is read from or loads
+its jobs from there. India goes from 1,000 jobs without SmartRecruiters
+to about 1,960.
+
+The nightly run needed more memory than its function has. It now lets go
+of old postings as each employer is read, of the last collection before
+it packs the new one, and reads phrases one employer at a time. The list
+that comes out is the same, plus a few openings that an old copy of
+themselves used to hide.
+
+**File**: `website/LOCAL_FIRST.md` (modified, +4/-2)
+```diff
+@@ -29,7 +29,9 @@ Three checks need extra setup. `tests/analytics-browser.mjs` takes a saved copy
+ 
+ Ten workers share 120 seconds of the function’s 300. Reading the postings and storing them takes the rest. `npm run collect` allows 15 minutes and does the same work without the database.
+ 
+-`server/boards.js` lists the employers: 325 on Ashby, Greenhouse, Lever, Recruitee and Workday. A few rules keep the list useful.
++The function has 2 GB of memory, and Node may take about half of that before it gives up. A run on 18,000 jobs still finishes with 700 MB. To keep it there, `collect` lets go of old postings as each employer is read, `runCollection` lets go of the last collection before it packs the new one, and `phrases.js` reads one employer at a time.
++
++`server/boards.js` lists the employers: 466 on Ashby, Greenhouse, Lever, Recruitee and Workday. A few rules keep the list useful.
+ 
+ - **Window.** 60 days by default. Employers that post hundreds of jobs a month keep 30, so none fills the board.
+ - **Newest first.** Workday needs one request per job, so an employer there is limited to its newest 150. Jobs already known are not requested again.
+@@ -40,7 +42,7 @@ Most Workday sites refuse automated readers, and SmartRecruiters lets only Linke
+ 
+ `server/listingFacts.js` fills in pay, workplace and hours only from explicit text. If a posting contradicts itself, the field stays empty.
+ 
+-**Adding an employer.** Find its board on one of the six platforms, confirm on the company’s own site that the board belongs to it, add it to `boards.js`, then run `npm run collect` and `npm test`. `server/careers.js` looks for board links on some company career pages and reports them under `runs[].discovery` in `/api/collection-status`. It never adds one by itself.
++**Adding an employer.** Find its board on one of the five platforms, confirm on the company’s own site that the board belongs to it (its careers page links to the board or loads its jobs from there), add it to `boards.js`, then run `npm run collect` and `npm test`. `server/careers.js` looks for board links on some company career pages and reports them under `runs[].discovery` in `/api/collection-status`. It never adds one by itself.
+ 
+ ### How long a job stays
+ 
+```
+
+**File**: `website/server/boards.js` (modified, +32/-4)
+```diff
+@@ -3,7 +3,8 @@ import { workdaySites } from "../src/jobs/employerLinks.js";
+ // that no single one fills the board. Everyone else's stay for two (see catalog.js).
+ const busy = 30, busiest = new Set((
+     "lucidmotors openai snowflake anthropic elastic roblox rocketlab nebius scaleai reddit pinterest gopuff weloglobal spotify wpp charliehealth " +
+-    "sierra epicgames scopely ogilvy riotgames grafanalabs airwallex hellofresh formlabs robinhood brex paytmpayments purestorage doordashusa okx").split(" "));
++    "sierra epicgames scopely ogilvy riotgames grafanalabs airwallex hellofresh formlabs robinhood brex paytmpayments purestorage doordashusa okx " +
++    "capco wppmedia nice coupang spacexglobal veeamsoftware fivetran cognition icapitalnetwork").split(" "));
+ // A large Workday employer's list is cut to India and the UK unless named here. Null means all of it.
+ const countries = { sutterhealth:["us"], nyp:["us"], labcorp:["us"], ochsner:["us"], mckesson:["us"], target:["us","in"], postman:null };
+ // Employers whose every job is in one country, and who only name the town.
+@@ -29,7 +30,11 @@ const boards = {
+     preply:"Preply", socure:"Socure", formenergy:"Form Energy", "grow-therapy":"Grow Therapy", bravehealth:"Brave Health", sondermind:"SonderMind",
+     "hinge-health":"Hinge Health", oyster:"Oyster", paddle:"Paddle", supercell:"Supercell", sardine:"Sardine",
+     virtahealth:"Virta Health", nash:"Nash", amplify:"Amplify", babbel:"Babbel", classdojo:"ClassDojo", industrious:"Industrious",
+-    lemfi:"LemFi", "thought-machine":"Thought Machine", snyk:"Snyk", poshmark:"Poshmark", owkin:"Owkin" },
++    lemfi:"LemFi", "thought-machine":"Thought Machine", snyk:"Snyk", poshmark:"Poshmark", owkin:"Owkin",
++    // Hiring in India, added 26 December 2026
++    opengov:"OpenGov", sophos:"Sophos", tekion:"Tekion", certifyos:"CertifyOS", uipath:"UiPath", span:"SPAN", g2:"G2", ddn:"DDN", cognition:"Cognition",
++    qlub:"qlub", "3y-health":"3Y Health", diagrid:"Diagrid", "bidgely-inc":"Bidgely", nivoda:"Nivoda", niural:"Niural", coderabbit:"CodeRabbit",
++    "liveramp-inc":"LiveRamp", beyondsoft:"Beyondsoft", "interview-kickstart":"Interview Kickstart", junipersquare:"Juniper Square" },
+   greenhouse: { purestorage:"Everpure", graphcore:"Graphcore", sigmoid:"Sigmoid", okx:"OKX", taketwo:"Take-Two", autotrader:"Auto Trader",
+     tcs:"Thornbury Community Services", acumen:"Acumen", oneacrefund:"One Acre Fund", axios:"Axios", jumia:"Jumia", doordashusa:"DoorDash",
+     twistbioscience:"Twist Bioscience", chargepoint:"ChargePoint", seatgeek:"SeatGeek", coalition:"Coalition",
+@@ -69,14 +74,37 @@ const boards = {
+     twitch:"Twitch", twochairs:"Two Chairs", uberfreight:"Uber Freight", upstart:"Upstart", vercel:"Vercel", wpp:"WPP", ziprecruiter:"ZipRecruiter",
+     zuora:"Zuora", shipmonk:"ShipMonk", isomorphiclabs:"Isomorphic Labs", cloudbeds:"Cloudbeds", instawork:"Instawork",
+     cloudsek:"CloudSEK", generalassembly:"General Assembly", yipitdatajobs:"YipitData", givedirectly:"GiveDirectly", aclu:"ACLU",
+-    guidepointsecurity:"GuidePoint Security", highradius:"HighRadius", turing:"Turing", truecaller:"Truecaller", druva:"Druva" },
++    guidepointsecurity:"GuidePoint Security", highradius:"HighRadius", turing:"Turing", truecaller:"Truecaller", druva:"Druva",
++    // Hiring in India, added 26 December 2026
++    capco:"Capco", wppmedia:"WPP Media", nice:"NICE", ensono:"Ensono", oliverseapac:"OLIVER", coupang:"Coupang", ethoslife:"Ethos", karya:"Karya",
++    connectwise:"ConnectWise", valtech:"Valtech", smartsheet:"Smartsheet", anaplan:"Anaplan", point72:"Point72", deepintent:"DeepIntent",
++    spacexglobal:"SpaceX", veeamsoftware:"Veeam Software", coherehealth:"Cohere Health", gomotive:"Motive", roboyo:"Roboyo", addepar1:"Addepar",
++    fictiv:"Fictiv", thirdbridge:"Third Bridge", syndigo:"Syndigo", bluevineindia:"Bluevine", guidepoint:"Guidepoint", zoomrx:"ZoomRx",
++    redwoodsoftware:"Redwood Software", freshprints:"Fresh Prints", couchbaseinc:"Couchbase", globalhealthcareexchangeinc:"GHX", konovo:"Konovo",
++    tripactions:"Navan", five9:"Five9", workatbackbase:"Backbase", axicorpfinancialservicesptyltd:"Axi", fivetran:"Fivetran", gruve:"Gruve", rzr:"RZR",
++    blinkhealth:"Blink Health", invoicecloud:"InvoiceCloud", sitimecorporation:"SiTime", zetaglobal:"Zeta Global", galaxydigitalservices:"Galaxy Digital",
++    emergenceai:"Emergence AI", alphasense:"AlphaSense", arcesiumllc:"Arcesium", "66degrees":"66degrees", cannondesign:"CannonDesign",
++    highmetric:"NewRocket", brandtechplus:"Brandtech+", cordance:"Cordance", woolpert:"Woolpert", legion:"Legion", zoominfo:"ZoomInfo", zinnia:"Zinnia",
++    commerceiq:"CommerceIQ", eclinicalsolutions:"eClinical Solutions", gleanwork:"Glean", reltio:"Reltio", knowbe4:"KnowBe4", asteralabs:"Astera Labs",
++    neuraflash:"NeuraFlash", icapitalnetwork:"iCapital", falconx:"FalconX", insurityindia:"Insurity", bottomlinetechnologies:"Bottomline",
++    definitivehcindia:"Defi
+```
+
+**File**: `website/server/catalog.js` (modified, +4/-1)
+```diff
+@@ -1,3 +1,4 @@
++import { createHash } from "node:crypto";
+ import { sources, readBoard } from "./sources.js";
+ import { reviewed } from "../src/jobs/reviewed.js";
+ import { countBoards, day as DAY, expiresAt, freshJobs, retentionDays } from "../src/jobs/freshness.js";
+@@ -56,6 +57,8 @@ export async function collect(previous, now = Date.now(), read = readBoard, targ
+       const failed = !rows;
+       const prior = last?.verified;
+       const verified = failed ? prior || null : checked;
++      // Half of what some employers list is older than we show. Let go of it now: the run has only so much memory.
++      if (rows) rows = freshJobs(rows, boardDays, now);
+       if (failed) rows = verified && now - Date.parse(verified) < 2 * DAY
+         ? cached : [];
+       results[i] = { rows, board: { key, company, verified, failed, attempts, windowDays:boardDays, ...stats, ...(failed ? {reason} : {}), count: rows.length } };
+@@ -70,7 +73,7 @@ export async function collect(previous, now = Date.now(), read = readBoard, targ
+       // Some employers publish the same opening several times over. Show it
+       // once, under the ID people may already have saved.
+       if (job.description) {
+-        const same = [job.company, job.title, job.location, job.workplace, job.description].join("\n");
++        const same = createHash("sha256").update([job.company, job.title, job.location, job.workplace, job.description].join("\n")).digest("base64");
+         const twin = postings.get(same);
+         if (twin && (old.has(twin) || !prior)) continue;
+         if (twin) jobs.delete(twin);
+```
+
+**File**: `website/server/collector.js` (modified, +4/-1)
+```diff
+@@ -56,7 +56,10 @@ export async function runCollection({ recovery = false, now = Date.now(), store
+     report.failed = snapshot.boards.filter(board => board.failed).map(board => board.key);
+     report.sources = snapshot.boards.length;
+     if (report.failed.length === report.sources) throw new Error("All boards failed");
+-    if (expansion && (!previous || snapshot.boards.every(board=>existing.has(board.key) || board.failed)))
++    const alone = !previous;
++    // The run has only so much memory, and packing the new list needs the room.
++    previous = null;
++    if (expansion && (alone || snapshot.boards.every(board=>existing.has(board.key) || board.failed)))
+       throw new Error("Expansion unavailable");
+     step = "publish";
+     const catalog = await publish({ ...snapshot, supply: supplySummary(snapshot, now) }, token, { store, prior,
+```
+
+**File**: `website/server/phrases.js` (modified, +12/-6)
+```diff
+@@ -36,15 +36,21 @@ const add = (list, name, company) => {
+ const count = by => by instanceof Set ? by.size : by === undefined ? 0 : 1;
+ 
+ export function minePhrases(jobs) {
+-  // Employers repeat whole paragraphs across their openings. Each line is read once, for all the jobs that have it.
+-  const stock = new Set(vocabulary.flat().map(spelled)), lines = new Map(), named = new Map(), names = new Map();
+-  jobs.forEach((job, n) => { for (const line of new Set(analyzePosting(job).text.split("\n"))) { const at = lines.get(line); if (at) at.push(n); else lines.set(line, [n]); } });
+-  for (const [line, at] of lines) {
++  const stock = new Set(vocabulary.flat().map(spelled)), named = new Map(), names = new Map();
++  // Employers repeat whole paragraphs across their openings. Each line is read once, for all of that employer's jobs that have it.
++  // One employer at a time: a line keeps its whole posting in memory, and the collector may use only so much.
++  const employer = Map.groupBy(jobs.keys(), n => jobs[n].company);
++  function* linesOf(rows) {
++    const lines = new Map();
++    for (const n of rows) for (const line of new Set(analyzePosting(jobs[n]).text.split("\n"))) { const at = lines.get(line); if (at) at.push(n); else lines.set(line, [n]); }
++    yield* lines;
 +  }
-+}
++  for (const [company, rows] of employer) for (const [line] of linesOf(rows)) {
+     const asked = new Map();
+     for (const [, list] of line.matchAll(cue)) for (const part of list.split(/\b(?:and|or|to|with|for|in|of|while|that|which|as|on|from|within|across|using|through|by|at)\b|[–—]/i))
+       for (const { words, from, to, name } of phrasesIn(part))
+         if ((!around.has(words[from].word) || from < to && opening.has(words[from].word)) && !around.has(words[to].word) && /^\p{L}.|^\p{N}.*\s/u.test(name) && !stock.has(name)) asked.set(name, asked.get(name) || words.slice(from, to + 1).every(token => token.proper));
+-    if (asked.size) for (const company of new Set(at.map(n => jobs[n].company))) for (const [name, proper] of asked) {
++    for (const [name, proper] of asked) {
+       add(named, name, company);
+       if (proper) add(names, name, company);
+     }
+@@ -55,7 +61,7 @@ export function minePhrases(jobs) {
+   named.clear();
+   names.clear();
+   const starts = new Set([...skills.keys()].map(name => name.split(" ")[0]));
+-  for (const [line, at] of lines) {
++  for (const rows of employer.values()) for (const [line, at] of linesOf(rows)) {
+     const here = new Map();
+     for (const { words, from, to, name } of phrasesIn(line, starts)) if (skills.has(name) && here.get(name) !== 1.5) {
+       const weight = firmness(line, words[from].start, words[to].end - words[from].start);
+```
+
+**File**: `website/server/sources.js` (modified, +1/-1)
+```diff
+@@ -264,7 +264,7 @@ export async function readBoard(source, now, signal, stats = {}, days = 30, know
+     let job;
+     try { if (row) job = normalize(source,row,now); } catch { /* isolate a malformed posting */ }
+     if (!job) { rejected++; continue; }
+-    if (/\b(?:talent (?:community|pool|network)|general application|open application|join our talent|expression of interest|future opportunities)\b/i.test(job.title)) continue;
++    if (/\b(?:talent (?:community|pool|network)|general application|open application|join our talent|expression of interest|future opportunit(?:y|ies)|job template)\b/i.test(job.title)) continue;
+     jobs.push(job);
+   }
+   stats.rejected = rejected;
+```
+
+**File**: `website/tests/collector.mjs` (modified, +4/-0)
+```diff
+@@ -207,6 +207,10 @@ test("an opening published several times is shown once, under the ID people alre
+   const next = await collect(first, start + day, async () => [...copies, elsewhere], board);
+   assert.deepEqual(next.jobs.map(job => job.id).sort(), ["greenhouse:b", "greenhouse:d"]);
+   assert.deepEqual(next.changes, { added:0, removed:0, expired:0, carried:0 });
++  // A copy too old to show doesn't take the fresh one with it.
++  const stale = { ...copies[0], posted:new Date(start - 90 * day).toISOString() };
++  const mixed = await collect(null, start, async () => [stale, copies[1]], board);
++  assert.deepEqual(mixed.jobs.map(job => job.id), ["greenhouse:b"]);
+ });
+ 
+ test("titles and plain-text descriptions read cleanly", () => {
+```
+
+**File**: `website/tests/supply.mjs` (modified, +6/-0)
+```diff
+@@ -35,6 +35,12 @@ test("discovery reports a migrated or unknown board without following it",()=>{
+   const result=boardLinks(text,"Linear");
+   assert.deepEqual(result.map(x=>[x.slug,x.review]),[["linear",false],["newboard",true]]);
+ });
++test("a hiring team's template or standing invitation is not an opening",async t=>{
++  const titles=["Data Engineer","India Job Template","Future Opportunity - Customer","Join our Talent Community"];
++  t.mock.method(globalThis,"fetch",async()=>response({jobs:titles.map((title,i)=>({id:i+1,title,absolute_url:"https://job-boards.greenhouse.io/stripe/jobs/"+(i+1),
++    first_published:"2026-12-01T00:00:00Z",content:"Work with data.",location:{name:"Pune, India"}}))}));
++  assert.deepEqual((await readBoard(source("stripe"),now,signal)).map(job=>job.title),["Data Engineer"]);
++});
+ test("Recruitee only accepts live offers on the registered career domain",()=>{
+   const job={title:"Analyst",status:"published",slug:"analyst",careers_url:"https://careers.bunq.com/o/analyst",
+     published_at:"2026-12-01 03:00:00 UTC",description:"Analysis",requirements:"SQL"};
+```
+
+---
+
+### Incident Patch 3: `8c5ae8fc` (2026-12-26)
+**Commit Message**: Bring in the phone fixes, and give every other page the look of the jobs
+
+**File**: `website/src/jobs/Board.jsx` (modified, +1/-1)
+```diff
+@@ -110,7 +110,7 @@ export function Over({ open, from, colour, close, children }) {
+     const sheet = box.current, card = sheet.querySelector(".over-card"), veil = sheet.querySelector(".over-veil");
+     let start = null, before = null, speed = 0;
+     const lay = down => { card.style.translate = down ? `0 ${down}px` : ""; veil.style.opacity = down ? Math.max(.2, 1 - down / card.offsetHeight) : ""; };
+-    const down = event => { const { clientX:x, clientY:y } = event.touches[0]; start = event.touches.length === 1 && innerWidth <= 760 && sheet.scrollTop <= 0 ? { x, y, t:event.timeStamp } : null; before = null; };
++    const down = event => { const { clientX:x, clientY:y } = event.touches[0]; start = event.touches.length === 1 && innerWidth <= 760 && (sheet.scrollTop <= 0 || event.target.closest(".over-head")) ? { x, y, t:event.timeStamp } : null; before = null; };
+     const move = event => {
+       if (!start) return;
+       const { clientX:x, clientY:y } = event.touches[0], far = y - start.y;
+```
+
+**File**: `website/src/jobs/Contact.jsx` (modified, +1/-1)
+```diff
+@@ -61,7 +61,7 @@ export function Contact({ back, sponsor }) {
+             </div>
+             {sponsor ? <>
+               <label>Your name<input name="name" required maxLength={100} autoComplete="name" /></label>
+-              <label>What would you like to sponsor?<textarea name="message" rows={4} maxLength={1200} required
++              <label>What would you like to sponsor?<textarea spellCheck name="message" rows={4} maxLength={1200} required
+                 placeholder="Tell us about your idea, audience and preferred dates." /></label>
+             </> : <>
+               <label>Job title<input name="title" maxLength={140} required placeholder="e.g. Product analyst" /></label>
+```
+
+**File**: `website/src/jobs/Forms.jsx` (modified, +28/-18)
+```diff
+@@ -9,6 +9,8 @@ import { rpc, sendCode, verifyCode } from "./api.js";
+ export const workplaces = ["Remote", "Hybrid", "On-site"];
+ export const commitments = ["Full-time", "Part-time", "Contract", "Internship", "Temporary", "Other"];
+ 
++const byFinger = () => matchMedia("(pointer:coarse)").matches, typed = "input:not([type=checkbox], [type=file], [type=hidden])";
++
+ export function Sheet({ title, close, submit, action, secondary, children, className = "", editor = false, changed, focusField, focusText }) {
+   const dialog = useRef(null);
+   const original = useRef("");
+@@ -25,6 +27,7 @@ export function Sheet({ title, close, submit, action, secondary, children, class
+   useEffect(() => {
+     const element = dialog.current;
+     if (editor) original.current = JSON.stringify([...new FormData(element.querySelector("form"))]);
++    if (editor && byFinger()) element.querySelectorAll(typed).forEach(input => { input.enterKeyHint = "done"; });
+     element.showModal();
+     const field = focusField && element.querySelector("form").elements.namedItem(focusField);
+     if (field) {
+@@ -61,6 +64,13 @@ export function Sheet({ title, close, submit, action, secondary, children, class
+     }
+   }
+ 
++  // On a phone's keyboard, Return means this line is done, not the whole form.
++  function finished(event) {
++    if (!editor || event.key !== "Enter" || event.defaultPrevented || !byFinger() || !event.target.matches(typed)) return;
++    event.preventDefault();
++    event.target.blur();
++  }
++
+   return <>
+     <dialog className={editor ? "editor " + className : className} ref={dialog} aria-labelledby={titleId}
+       onPointerDown={event => { startedOutside.current = event.button === 0 && outside(event); }}
+@@ -71,7 +81,7 @@ export function Sheet({ title, close, submit, action, secondary, children, class
+         startedOutside.current = false;
+       }}
+       onCancel={event => { event.preventDefault(); requestClose(); }}>
+-      <form onSubmit={handleSubmit} autoComplete="off" spellCheck={false}>
++      <form onSubmit={handleSubmit} autoComplete="off" onKeyDown={finished}>
+         <div className="row">
+           <h2 id={titleId}>{title}</h2>
+           <button type="button" className="plain close" aria-label="Close" disabled={busy} onClick={requestClose}>×</button>
+@@ -204,7 +214,7 @@ function EntryFields({ field, value }) {
+               title="Remove entry" onClick={() => remove(index)}><Icon name="trash" /></button>
+           </div>
+         </div>
+-        <textarea id={"entry-" + id} name={index ? field + "-" + index : field} rows={Math.min(12, Math.max(3, text.split("\n").length + 1))} defaultValue={text}
++        <textarea spellCheck id={"entry-" + id} name={index ? field + "-" + index : field} rows={Math.min(12, Math.max(3, text.split("\n").length + 1))} defaultValue={text}
+           placeholder={{ projects:"Bookshop checkout\n• Built the payment flow with Stripe", experience:"Designer · Acme · Mar 2022 – Present\n• What you did and what changed",
+             education:"BSc Statistics · Fergusson College · 2020 – 2023" }[field] || "Name · Issuer · Year"} />
+       </div>
+@@ -277,13 +287,13 @@ function SectionEditor({ focusField, focusText, profile, close, submit }) {
+     close={close} action="Save on this device" submit={save}>
+     {sections[field] && <EntryFields field={field} value={profile[field]} />}
+     {field === "introduction" && <label>Introduction
+-      <textarea name="introduction" maxLength={1800} rows={6} defaultValue={profile.introduction} />
++      <textarea spellCheck name="introduction" maxLength={1800} rows={6} defaultValue={profile.introduction} />
+     </label>}
+     {field === "skills" && <SkillFields value={profile.skills} />}
+     {field === "goal" && <>
+       <label>Target role<input name="goal" maxLength={120} defaultValue={profile.goal} /></label>
+       <Preferences profile={profile} session={{ live:true }} />
+-      <label>Years of relevant experience (optional)<input name="years" type="number" min="0" max="80" step="0.5" defaultValue={profile.years} /></label>
++      <label>Years of relevant experience (optional)<input name="years" type="number" inputMode="decimal" min="0" max="80" step="0.5" defaultValue={profile.years} /></label>
+     </>}
+   </Sheet>;
+ }
+@@ -297,28 +307,28 @@ export function ProfileEditor({ session, profile, close, submit, remove, importe
+   const action = quick && session.live && !fromProfile ? "Save & see matches" : session.device ? "Save on this device" : "Save profile";
+   const more = <>
+     {session.live && <>
+-      <label>Work experience<textarea name="experience" maxLength={entryLimit} rows={6}
++      <label>Work experience<textarea spellCheck name="experience" maxLength={entryLimit} rows={6}
+         defaultValue={profile?.experience} placeholder={"Designer · Acme · Mar 2022 – Present\n• What you did and what changed\n\nLeave a blank line between jobs"} /></label>
+-      <label>Projects<textarea name="projects" maxLength={entryLimit} rows={4}
++ 
+```
+
+**File**: `website/src/jobs/Front.jsx` (modified, +9/-3)
+```diff
+@@ -87,6 +87,7 @@ function Card({ role, on, gone, late, side, colour, tab, stage, Mark, shared, pa
+   </li>;
+ }
+ 
++export const machine = matchMedia("(pointer:coarse)").matches ? "device" : "computer";
+ const hue = (at, i) => colours[(at * 2 + i) % 5];
+ 
+ function Row({ row, at, width, mine, stages, Mark, shared, pass, all }) {
+@@ -145,7 +146,12 @@ function Row({ row, at, width, mine, stages, Mark, shared, pass, all }) {
+   function away() { clearTimeout(timer.current); tilt(null); }
+   function drop(role) {
+     if (gone) return;
+-    if (phone) return glide(() => pass(role));
++    if (phone) {
++      // The next job slides up under the finger, so a double tap would throw that one away too.
++      if (performance.now() - passedAt < 500) return;
++      passedAt = performance.now();
++      return glide(() => pass(role));
++    }
+     const at = roles.indexOf(role), next = roles[at + 1] || roles[at - 1];
+     // The next one opens the same way round, with its buttons where these were.
+     if (next && sides.current.has(role.id)) sides.current.add(next.id); else sides.current.delete(next?.id);
+@@ -174,7 +180,7 @@ function Row({ row, at, width, mine, stages, Mark, shared, pass, all }) {
+   </section>;
+ }
+ 
+-let moving, sliding = false;
++let moving, sliding = false, passedAt = -Infinity;
+ // Every card slides from where it was to where it's going, and the ones that leave or arrive fade.
+ function glide(change) {
+   if (!document.startViewTransition || calm() || document.hidden) return change();
+@@ -349,7 +355,7 @@ export function Welcome({ state, graph, profile, words, busy, upload, take, type
+         <div><input name="goal" aria-label="The work you want" autoComplete="off" maxLength={80} defaultValue={profile?.goal} placeholder="Barista, shop assistant, driver" /><button className="pill black" disabled={busy}>{busy ? "Looking…" : "Look again"}</button></div>
+       </form> : <>
+         <h1>Start with your résumé.</h1>
+-        <p>We’ll show you who’s hiring for what you’ve already done. It’s free, and your résumé never leaves this {matchMedia("(pointer:coarse)").matches ? "device" : "computer"}.</p>
++        <p>We’ll show you who’s hiring for what you’ve already done. It’s free, and your résumé never leaves this {machine}.</p>
+         <div><button className="pill black add-resume" onClick={upload}>Add your résumé</button><span><i>or drop it here, </i>or <button className="plain" onClick={type}>type it in</button></span></div>
+       </>}
+     </div>
+```
+
+**File**: `website/src/jobs/Network.jsx` (modified, +1/-1)
+```diff
+@@ -132,7 +132,7 @@ function Stage({ engine, nodes, selected, select, zoomControls }) {
+     e.preventDefault();
+   }
+   return <>
+-    <svg ref={svg} className="network-stage" aria-label="Interactive profile network"
++    <svg ref={svg} className="network-stage" style={{ touchAction:view ? "none" : "pan-y" }} aria-label="Interactive profile network"
+       role="group" onPointerDown={down} onPointerMove={move} onPointerUp={up}
+       onPointerCancel={up} onLostPointerCapture={up} onKeyDown={keys} onPointerLeave={() => setHover(null)}>
+       <g aria-hidden="true">
+```
+
+**File**: `website/src/jobs/Workspace.jsx` (modified, +2/-2)
+```diff
+@@ -75,7 +75,7 @@ export function TrackEditor({ item, close, save, remove, live }) {
+       <label>Stage<Picker name="stage" label="Stage" defaultValue={item.stage} options={steps} /></label>
+       <label>Follow-up date<input type="date" name="deadline" defaultValue={item.deadline} /></label>
+     </div>
+-    <label>Notes<textarea name="note" defaultValue={item.note} rows={3} maxLength={2500} placeholder="What’s the next step?" /></label>
++    <label>Notes<textarea spellCheck name="note" defaultValue={item.note} rows={3} maxLength={2500} placeholder="What’s the next step?" /></label>
+     <p>{item.sample ? "This example disappears when you create a profile." : "For your own records. This won’t send an application or change an employer’s decision."}</p>
+     {(item.kept || item.id && !item.linked) && <button type="button" className="plain danger" onClick={() => setConfirm(true)}>Remove from pipeline</button>}
+   </Sheet>;
+@@ -243,7 +243,7 @@ export function DeskView({ view, board, catalog, go, track, filter, setFilter, e
+       <div><button className="primary" onClick={upload}>Upload résumé</button></div></div>
+   </main>;
+   if (view === "profile") return <Profile {...{board, market, edit, upload, erase, searches, notice, dropResume, Mark}} visit={go} />;
+-  return <main className={board.live ? "page desk-page" : "wrap desk-page"} data-view={view}>
++  return <main className={board.live ? "page desk-page" : "wrap desk-page"}>
+     {notice && <p role="status">{notice}</p>}
+     {view === "pipeline" && <Pipeline {...{board, track, filter, setFilter, Mark, prepare, go}} />}
+     {view === "documents" && <Documents {...{board, write, remove, initial, choose, edit, upload, track, hiring, need}} />}
+```
+
+**File**: `website/src/jobs/Writer.jsx` (modified, +1/-1)
+```diff
+@@ -129,7 +129,7 @@ export function Writer({ board, role, kind, close, save, remove }) {
+       {!dm && <button type="button" onClick={() => window.print()}>Print</button>}
+     </div>
+     {error && <p role="alert">{error}</p>}
+-    {editing ? <label>{mail || dm ? "Message" : "Document text"}<textarea aria-label="Document text" rows={dm ? 5 : mail ? 9 : 14}
++    {editing ? <label>{mail || dm ? "Message" : "Document text"}<textarea spellCheck aria-label="Document text" rows={dm ? 5 : mail ? 9 : 14}
+       name="text" value={text} required maxLength={40000} onChange={e => setText(e.target.value)} /></label> :
+       <><input type="hidden" name="text" value={text}/><DraftPreview kind={kind} text={text}/></>}
+     {dm && <small>{Array.from(text).length} characters</small>}
+```
+
+**File**: `website/src/jobs/facets.js` (modified, +3/-2)
+```diff
+@@ -79,8 +79,9 @@ function facets(job) {
+   let found = cache.get(job);
+   if (found) return found;
+   const text = (job.title || "").toLowerCase().replace(/[^\p{L}\p{N}&]+/gu, " ").trim();
+-  let category = exact.find(([, test]) => test.test(text))?.[0] || families[occupation(job.title || "")];
+-  if (job.title && occupation(job.title) === "content-ops") category = /business development/.test(text) ? "sales" : "marketing";
++  const work = occupation(job.title || "");
++  let category = exact.find(([, test]) => test.test(text))?.[0] || families[work];
++  if (work === "content-ops") category = /business development/.test(text) ? "sales" : "marketing";
+   category ||= fallback.find(([, test]) => test.test(text))?.[0] || "other";
+   found = { category, level: level(job.title || "", job.commitment) || "mid" };
+   cache.set(job, found);
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #217** (2026-12-26): Make the web job board the primary JustHireMe experience on main (@vasu-devs)
 - **PR #216** (2026-12-24): Add funding.json for FLOSS/fund (@vasu-devs)
-- **PR #203** (2026-12-20): Restore offline semantic matching and verify the runtime pack for v1.7.2 (@vasu-devs)
-- **PR #202** (2026-12-20): Remove unused job cards and prepare JustHireMe v1.7.1 (@vasu-devs)
-- **PR #201** (2026-12-20): Update all dependencies to today's latest (supersedes 13 Dependabot PRs) (@vasu-devs)
-- **PR #200** (2026-12-19): Fix AI scoring for every non-Anthropic provider; validate the Apify actor id (@vasu-devs)
-- **PR #198** (2026-12-19): Tidy the repo: lighter root, grouped docs, no unused files (@vasu-devs)
+- **PR #212** (closed): chore(deps-dev): bump @vitest/coverage-v8 from 4.1.12 to 5.1.2 (@dependabot[bot])
+- **PR #210** (closed): chore(deps-dev): bump typescript from 6.0.3 to 7.1.2 (@dependabot[bot])
+- **PR #208** (closed): chore(deps-dev): update setuptools requirement from >=83.0.0 to >=84.2.1 in /backend (@dependabot[bot])
+- **PR #206** (closed): chore(deps): update python-multipart requirement from >=0.0.32 to >=0.0.37 in /backend (@dependabot[bot])
 
 ---
 
@@ -1332,32 +1888,56 @@ Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Add funding.json for FLOSS/fund
+## X. Lead with the job board and keep the paused desktop app in its own guide
 
 **RULE**:
-When implementing operations in `.github/workflows/ci.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in vasu-devs/JustHireMe. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/CONTRIBUTING.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in vasu-devs/JustHireMe. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `7383e160`: Add funding.json for FLOSS/fund. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `7009d426`: Lead with the job board and keep the paused desktop app in its own guide. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/ci.yml`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/CONTRIBUTING.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-  # CVE-2026-137940 needs Pillow's ImageMath division, which this app never calls.
-    CVE-2026-137940
+The [website](../website/) is the active project. It collects public openings from employers and matches them to a résumé in the browser. Desktop development is on hold. The [desktop guide](../docs/desktop.md) covers existing releases.
+## Website contributions
+Start from the latest `main`. Keep each change on a short-lived branch and open a pull request back to `main` as soon as that change is tested. Include the steps you ran and any gaps. Wait for all checks to pass before merging. Publishing the website is a separate step.
+Follow the [local setup](../README.md#run-the-website-locally) and [website test instructions](../website/LOCAL_FIRST.md#commands). Use fictional profiles and keep the generated job feed out of Git.
+## Desktop development setup
+For the website, run the [website checks](../website/LOCAL_FIRST.md#commands) and verify the affected browser flow.
+
+For the desktop app:
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+JustHireMe is a local-first OSS job intelligence workbench. The goal is not to build a spammy auto-apply machine. The goal is to help users find better jobs, understand fit, and generate stronger application material while keeping their data local.
+## Project Scope
+The core OSS scope is:
+- scraping job leads from reliable sources
+- filtering low-quality leads
+- ranking candidate/job fit
+- using graph and vector data for profile-aware matching
+- generating tailored resume, cover letter, and outreach drafts
+- maintaining a local-first desktop experience
+
+Experimental scope:
+
+- browser automation
+- auto-apply
+- form reading/filling
+
+Automation code can be improved, but it should not dominate the main product experience or public docs.
+## Local Development Setup
+At minimum:
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `7383e160` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `7009d426` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

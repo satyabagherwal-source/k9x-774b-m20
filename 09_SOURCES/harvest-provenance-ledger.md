@@ -22103,3 +22103,6 @@ Every entry in this ledger must capture:
 | `learn-github-lioensky-vcptoolbox` | `https://github.com/lioensky/VCPToolBox` | `fcf12517` | Multi-dimensional audit evidence | 2026-12-26T22:09:00.886Z |
 | `learn-dom-h-d01602fa` | `project://runanywhereai-runanywhere-sdks` | `f12a6e8c` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/runanywhereai-runanywhere-sdks-learnings.md` | 2026-12-26T22:09:49.264Z |
 | `learn-huggingface-ista-daslab-qwen3-8-flash-next-gsq-rco-coder-gguf` | `https://huggingface.co/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-Coder-GGUF` | `hf-ista-da` | Multi-dimensional audit evidence | 2026-12-26T22:30:06.296Z |
+| `learn-huggingface-ista-daslab-qwen3-8-flash-next-gsq-rco-gguf` | `https://huggingface.co/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF` | `hf-ista-da` | Multi-dimensional audit evidence | 2026-12-26T22:51:09.553Z |
+| `learn-github-i18next-react-i18next` | `https://github.com/i18next/react-i18next` | `d03d5c1b` | Multi-dimensional audit evidence | 2026-12-26T22:51:18.448Z |
+| `learn-github-vasu-devs-justhireme` | `https://github.com/vasu-devs/JustHireMe` | `209dbf06` | Multi-dimensional audit evidence | 2026-12-26T22:51:25.077Z |

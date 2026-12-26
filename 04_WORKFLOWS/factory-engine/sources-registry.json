@@ -66,8 +66,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-26T22:30:17.372Z",
-    "lastVerified": "2026-12-26T22:30:17.372Z",
+    "lastChecked": "2026-12-26T22:51:29.622Z",
+    "lastVerified": "2026-12-26T22:51:29.622Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -130,8 +130,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-26T21:34:31.873Z",
-    "lastVerified": "2026-12-26T21:34:31.873Z",
+    "lastChecked": "2026-12-26T22:51:21.051Z",
+    "lastVerified": "2026-12-26T22:51:21.051Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -869,9 +869,9 @@
   "provablehq-snarkos": {
     "name": "snarkOS",
     "officialUrl": "https://github.com/ProvableHQ/snarkOS",
-    "lastChecked": "2026-12-26T12:27:24.705Z",
+    "lastChecked": "2026-12-26T22:51:15.575Z",
     "revisionIdentifier": "1432af00",
-    "lastVerified": "2026-12-26T12:27:24.705Z"
+    "lastVerified": "2026-12-26T22:51:15.575Z"
   },
   "clockworklabs-spacetimedb": {
     "name": "SpacetimeDB",
@@ -2641,5 +2641,70 @@
     "lastChecked": "2026-12-26T22:30:14.841Z",
     "revisionIdentifier": "bae78b18",
     "lastVerified": "2026-12-26T22:30:14.841Z"
+  },
+  "orf-gping": {
+    "name": "gping",
+    "officialUrl": "https://github.com/orf/gping",
+    "lastChecked": "2026-12-26T22:51:05.594Z",
+    "revisionIdentifier": "32c80e01",
+    "lastVerified": "2026-12-26T22:51:05.594Z"
+  },
+  "hf-ista-daslab-qwen3.8-flash-next-gsq-rco-gguf": {
+    "name": "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF",
+    "officialUrl": "https://huggingface.co/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-26T22:51:08.300Z",
+    "lastVerified": "2026-12-26T22:51:08.300Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-ista-daslab-qwen3-8-flash-next-gsq-rco-gguf",
+    "contentHash": "b90b0983c77b4b8c58b500b5a3b5c9dc64f8a56e6a51c78deedd98daaedb2559",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "i18next-react-i18next": {
+    "name": "i18next/react-i18next",
+    "officialUrl": "https://github.com/i18next/react-i18next",
+    "sourceType": "github",
+    "technology": "JavaScript",
+    "lastChecked": "2026-12-26T22:51:16.073Z",
+    "lastVerified": "2026-12-26T22:51:16.073Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-i18next-react-i18next",
+    "contentHash": "2e5a2af9cfbde3de52f0b6dd8abe06a9e9ecf9129e493c2ad0f96a899e64fd2b",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 2,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "kumahq-kuma": {
+    "name": "kuma",
+    "officialUrl": "https://github.com/kumahq/kuma",
+    "lastChecked": "2026-12-26T22:51:13.343Z",
+    "revisionIdentifier": "2af6f363",
+    "lastVerified": "2026-12-26T22:51:13.343Z"
+  },
+  "vasu-devs-justhireme": {
+    "name": "vasu-devs/JustHireMe",
+    "officialUrl": "https://github.com/vasu-devs/JustHireMe",
+    "sourceType": "github",
+    "technology": "Python",
+    "lastChecked": "2026-12-26T22:51:23.840Z",
+    "lastVerified": "2026-12-26T22:51:23.840Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-vasu-devs-justhireme",
+    "contentHash": "f0e67f0d93eb4f16294d552a21d58ca199232a75cc8abe245c65e0c8441cd52c",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 5,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   }
 }

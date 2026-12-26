@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-26T22:30:06.310Z",
+  "last_updated": "2026-12-26T22:51:25.237Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -770,14 +770,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-ista-daslab-qwen3-8-flash-next-gsq-rco-gguf",
-      "content_hash": "23c8f3633985a52494d2912a09e21939374b1046264acab6c17db179df8885fc",
-      "verified_at": "2026-12-24T02:20:45.474Z",
+      "content_hash": "b90b0983c77b4b8c58b500b5a3b5c9dc64f8a56e6a51c78deedd98daaedb2559",
+      "verified_at": "2026-12-26T22:51:09.565Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-24T02:20:45.474Z"
+      "last_updated": "2026-12-26T22:51:09.565Z"
     },
     "unsloth/Qwen3.8-27B-GGUF": {
       "repository": "unsloth/Qwen3.8-27B-GGUF",
@@ -4521,14 +4521,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-vasu-devs-justhireme",
-      "content_hash": "b87995b29e32fcc760d11fcbee5bd2f6c655696ed7ac6ab6b309a9c22b914ce0",
-      "verified_at": "2026-12-25T12:11:14.035Z",
+      "content_hash": "f0e67f0d93eb4f16294d552a21d58ca199232a75cc8abe245c65e0c8441cd52c",
+      "verified_at": "2026-12-26T22:51:25.236Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-25T12:11:14.035Z"
+      "last_updated": "2026-12-26T22:51:25.236Z"
     },
     "hunvreus/basecoat": {
       "repository": "hunvreus/basecoat",
@@ -6276,14 +6276,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-i18next-react-i18next",
-      "content_hash": "a6d75c7d682a75c456f219433ebda2ca9bf312354f948795e3949b8d6cfd8e55",
-      "verified_at": "2026-12-24T02:38:41.946Z",
+      "content_hash": "2e5a2af9cfbde3de52f0b6dd8abe06a9e9ecf9129e493c2ad0f96a899e64fd2b",
+      "verified_at": "2026-12-26T22:51:18.461Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-24T02:38:41.946Z"
+      "last_updated": "2026-12-26T22:51:18.461Z"
     },
     "clastix/kamaji": {
       "repository": "clastix/kamaji",
