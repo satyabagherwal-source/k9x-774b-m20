@@ -9083,10 +9083,10 @@
     "repository": "scrapy/scrapy",
     "platform": "github",
     "sourceUrl": "https://github.com/scrapy/scrapy",
-    "sourceVersion": "585bfeca",
+    "sourceVersion": "5a327c21",
     "license": "BSD-3-Clause",
-    "contentHash": "aa082d69c23090a3c14468be0114deec985d9ac57457bc46ab7c0269def23adf",
-    "lastHarvestedAt": "2026-12-21T03:08:14.321Z",
+    "contentHash": "ea528692d1aa7c27727368aecaf91f892649bc7ab30cf5d7d0e90b0d6346903d",
+    "lastHarvestedAt": "2026-12-26T04:34:54.894Z",
     "learningId": "learn-github-scrapy-scrapy"
   },
   "krzysztofzablocki-inject": {

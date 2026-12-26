@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261223-6U1Z",
-    "timestamp": "2026-12-23T20:02:00.743Z",
-    "repository": "goharbor/harbor",
-    "learningId": "learn-github-goharbor-harbor",
-    "contentHash": "1e205507c7f4430b9c040564c82afef0d3598bddc2e61899b0320850aff83329",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261223-6XP6",
     "timestamp": "2026-12-23T20:02:05.466Z",
     "repository": "t8y2/dbx",
@@ -7492,6 +7477,21 @@
     "contentHash": "bf9b05cf871882700f5105ecbfa0fed329ea5acd23e883ee13ac4f15c138c8cf",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261226-E4VB",
+    "timestamp": "2026-12-26T04:34:54.887Z",
+    "repository": "scrapy/scrapy",
+    "learningId": "learn-github-scrapy-scrapy",
+    "contentHash": "ea528692d1aa7c27727368aecaf91f892649bc7ab30cf5d7d0e90b0d6346903d",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

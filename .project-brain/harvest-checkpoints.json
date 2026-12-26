@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-26T04:19:09.476Z",
+  "last_updated": "2026-12-26T04:34:54.907Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -13671,14 +13671,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-scrapy-scrapy",
-      "content_hash": "aa082d69c23090a3c14468be0114deec985d9ac57457bc46ab7c0269def23adf",
-      "verified_at": "2026-12-21T03:08:14.333Z",
+      "content_hash": "ea528692d1aa7c27727368aecaf91f892649bc7ab30cf5d7d0e90b0d6346903d",
+      "verified_at": "2026-12-26T04:34:54.906Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-21T03:08:14.333Z"
+      "last_updated": "2026-12-26T04:34:54.906Z"
     },
     "krzysztofzablocki/Inject": {
       "repository": "krzysztofzablocki/Inject",

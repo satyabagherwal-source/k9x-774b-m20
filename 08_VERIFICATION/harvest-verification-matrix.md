@@ -21936,3 +21936,5 @@
 | `CYCLE-20261226-EBZK` | `2026-12-26T04:07:04.496Z` | `StarTrail-org/LEANN` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/startrail-org-leann-learnings.md` | Yes (`e147e984...`) |
 | `CYCLE-20261226-TOOM` | `2026-12-26T04:19:00.790Z` | `fabio-rovai/open-ontologies` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8545` | Yes (`d10fe531...`) |
 | `CYCLE-20261226-TVDH` | `2026-12-26T04:19:09.461Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15999` | Yes (`bf9b05cf...`) |
+| `CYCLE-20261226-E4VB` | `2026-12-26T04:34:54.887Z` | `scrapy/scrapy` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/scrapy-scrapy-learnings.md` | Yes (`ea528692...`) |
+| `CYCLE-2026-12-26-PROJ-EVOLVE` | `2026-12-26T04:35:43.206Z` | `scrapy-scrapy` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-C4DDC690` [Domain D] | Yes (`bdb33f73...`) |

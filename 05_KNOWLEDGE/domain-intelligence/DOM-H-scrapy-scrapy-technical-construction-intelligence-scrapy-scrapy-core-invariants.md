@@ -4,24 +4,24 @@
 {
   "source_repository": "scrapy/scrapy",
   "source_url": "https://github.com/scrapy/scrapy",
-  "source_version": "585bfeca",
+  "source_version": "5a327c21",
   "license": "BSD-3-Clause",
-  "timestamp": "2026-12-21T03:08:14.857Z",
+  "timestamp": "2026-12-26T04:34:55.455Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-scrapy-scrapy",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [scrapy/scrapy](https://github.com/scrapy/scrapy) (Revision: `585bfeca`).  
-> **License**: BSD-3-Clause | **Timestamp**: `2026-12-21T03:08:14.857Z`  
+> **Provenance**: Harvested from [scrapy/scrapy](https://github.com/scrapy/scrapy) (Revision: `5a327c21`).  
+> **License**: BSD-3-Clause | **Timestamp**: `2026-12-26T04:34:55.455Z`  
 > **Learning ID**: `learn-github-scrapy-scrapy`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), I (Content & Information Intelligence)
-- **Confidence Rating**: 76%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), J (Search & Distribution Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence)
+- **Confidence Rating**: 81%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from scrapy/scrapy:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/scrapy-scrapy-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/scrapy/scrapy](https://github.com/scrapy/scrapy))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T03:08:11.975Z  
+> **Harvest Timestamp**: 2026-12-26T04:34:53.473Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Scrapy, a fast high-level web crawling & scraping framework for Python.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml
-- **Stars / Engagement**: 65964 stars
+- **Stars / Engagement**: 66028 stars
 
 ---
 
@@ -1945,103 +1945,273 @@ class DownloaderMiddlewareManager(MiddlewareManager):  # pylint: disable=abstrac
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `585bfeca` (2026-12-16)
-**Commit Message**: Add the actionlint pre-commit hook (#8563)
+### Incident Patch 1: `5a327c21` (2026-12-22)
+**Commit Message**: Remove redundant spider middleware module docstrings (#8615)
 
-**File**: `.github/actionlint.yaml` (added, +10/-0)
+**File**: `scrapy/spidermiddlewares/depth.py` (modified, +0/-6)
 ```diff
-@@ -0,0 +1,10 @@
-+self-hosted-runner:
-+  labels:
-+    # CodSpeed's macro runners, used for walltime benchmarks.
-+    - codspeed-macro
-+paths:
-+  .github/workflows/publish.yml:
-+    ignore:
-+      # actionlint does not support the $/ self-repository syntax yet:
-+      # https://github.com/rhysd/actionlint/issues/711
-+      - 'reusable workflow call "\$/.+'
+@@ -1,9 +1,3 @@
+-"""
+-Depth Spider Middleware
+-
+-See documentation in docs/topics/spider-middleware.rst
+-"""
+-
+ from __future__ import annotations
+ 
+ import logging
 ```
 
-**File**: `.github/workflows/codspeed.yml` (modified, +2/-2)
+**File**: `scrapy/spidermiddlewares/httperror.py` (modified, +0/-6)
 ```diff
-@@ -79,8 +79,8 @@ jobs:
-                   PR_NUMBER: ${{ github.event.pull_request.number }}
-                   REPO: ${{ github.repository }}
-               run: |
--                  if gh api --paginate "repos/$REPO/pulls/$PR_NUMBER/files" --jq '.[].filename' \
--                      | grep -qxE 'scrapy/downloadermiddlewares/httpcompression\.py|scrapy/utils/_compression\.py|tests/benchmarks/(__init__|conftest|test_httpcompression)\.py|\.github/workflows/codspeed\.yml|tox\.ini'
-+                  if grep -qxE 'scrapy/downloadermiddlewares/httpcompression\.py|scrapy/utils/_compression\.py|tests/benchmarks/(__init__|conftest|test_httpcompression)\.py|\.github/workflows/codspeed\.yml|tox\.ini' \
-+                      < <(gh api --paginate "repos/$REPO/pulls/$PR_NUMBER/files" --jq '.[].filename')
-                   then
-                       echo changed=true >> "$GITHUB_OUTPUT"
-                   fi
+@@ -1,9 +1,3 @@
+-"""
+-HttpError Spider Middleware
+-
+-See documentation in docs/topics/spider-middleware.rst
+-"""
+-
+ from __future__ import annotations
+ 
+ import logging
 ```
 
-**File**: `.github/workflows/upgrade-ci-pins.yml` (modified, +3/-3)
+**File**: `scrapy/spidermiddlewares/referer.py` (modified, +0/-5)
 ```diff
-@@ -47,9 +47,9 @@ jobs:
-           GH_TOKEN: ${{ steps.app-token.outputs.token }}
-         run: |
-           branch="upgrade-ci-pins-$(date +%Y-%m-%d)"
--          user_id="$(gh api "/users/$APP_SLUG[bot]" --jq .id)"
--          git config user.name "$APP_SLUG[bot]"
--          git config user.email "$user_id+$APP_SLUG[bot]@users.noreply.github.com"
-+          user_id="$(gh api "/users/${APP_SLUG}[bot]" --jq .id)"
-+          git config user.name "${APP_SLUG}[bot]"
-+          git config user.email "$user_id+${APP_SLUG}[bot]@users.noreply.github.com"
-           git switch -c "$branch"
-           git commit -am "Upgrade CI pins"
-           git push "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY.git" "$branch"
+@@ -1,8 +1,3 @@
+-"""
+-RefererMiddleware: populates Request referer field, based on the Response which
+-originated it.
+-"""
+-
+ from __future__ import annotations
+ 
+ import warnings
 ```
 
-**File**: `.pre-commit-config.yaml` (modified, +4/-0)
+**File**: `scrapy/spidermiddlewares/urllength.py` (modified, +0/-6)
 ```diff
-@@ -30,6 +30,10 @@ repos:
-   rev: 0.15.0
-   hooks:
-     - id: sphinx-scrapy
-+- repo: https://github.com/rhysd/actionlint
-+  rev: v1.7.12
-+  hooks:
-+    - id: actionlint
- - repo: https://github.com/zizmorcore/zizmor-pre-commit
-   rev: v1.32.0
-   hooks:
+@@ -1,9 +1,3 @@
+-"""
+-Url Length Spider Middleware
+-
+-See documentation in docs/topics/spider-middleware.rst
+-"""
+-
+ from __future__ import annotations
+ 
+ import logging
 ```
 
 ---
 
-### Incident Patch 2: `4870fe2a` (2026-12-16)
-**Commit Message**: Avoid copying media bodies while computing checksums (#8553)
+### Incident Patch 2: `6b827b7c` (2026-12-22)
+**Commit Message**: Bump typing deps. (#8606)
 
-* Avoid copying media bodies while computing checksums
-
-* Simplify media checksum calculation
-
-* Remove redundant buffer seek
-
-**File**: `scrapy/pipelines/files.py` (modified, +1/-2)
+**File**: `scrapy/commands/parse.py` (modified, +3/-4)
 ```diff
-@@ -903,8 +903,7 @@ async def _file_downloaded(
-     ) -> str:
-         path = self.file_path(request, response=response, info=info, item=item)
-         buf = BytesIO(response.body)
--        checksum = hashlib.file_digest(buf, self.store.checksum_algorithm).hexdigest()
--        buf.seek(0)
-+        checksum = hashlib.new(self.store.checksum_algorithm, response.body).hexdigest()
-         await ensure_awaitable(self.store.persist_file(path, buf, info))
-         return checksum
+@@ -4,7 +4,7 @@
+ import inspect
+ import json
+ import logging
+-from typing import TYPE_CHECKING, Any, ClassVar, TypeVar, overload
++from typing import TYPE_CHECKING, Any, ClassVar, TypeVar, cast, overload
  
+ from itemadapter import ItemAdapter
+ from twisted.internet.defer import Deferred, maybeDeferred
+@@ -152,16 +152,15 @@ def iterate_spider_output(
+     def iterate_spider_output(self, result: _T) -> Iterable[Any]: ...
+ 
+     def iterate_spider_output(self, result: Any) -> Iterable[Any] | Deferred[Any]:
+-        d: Deferred[Any]
+         if inspect.isasyncgen(result):
+             d = deferred_from_coro(
+                 _collect_asyncgen(_aiter_errback(result, self.handle_exception))
+             )
+             return d.addCallback(self.iterate_spider_output)
+         d = deferred_from_coro(result)
+         if inspect.iscoroutine(result):
+-            return d.addCallback(self.iterate_spider_output)
+-        return arg_to_iter(d)
++            return cast("Deferred[Any]", d.addCallback(self.iterate_spider_output))
++        return cast("Deferred[Any]", arg_to_iter(d))
+ 
+     def add_items(self, lvl: int, new_items: list[Any]) -> None:
+         old_items = self.items.get(lvl, [])
+```
+
+**File**: `scrapy/http/headers.py` (modified, +1/-2)
+```diff
+@@ -115,8 +115,7 @@ def _normkey(self, key: str | bytes) -> bytes:
+         if dict.__contains__(self, key):
+             return key
+         lower_key = key.lower()
+-        existing_key: bytes
+-        for existing_key in dict.keys(self):
++        for existing_key in cast("Iterable[bytes]", dict.keys(self)):
+             if existing_key.lower() == lower_key:
+                 return existing_key
+         return key
+```
+
+**File**: `scrapy/statscollectors.py` (modified, +8/-2)
+```diff
+@@ -14,6 +14,8 @@
+ if TYPE_CHECKING:
+     from collections.abc import Iterator
+ 
++    from _typeshed import SupportsRichComparisonT
++
+     from scrapy import Spider
+     from scrapy.crawler import Crawler
+ 
+@@ -81,12 +83,16 @@ def inc_value(
+         d = self._stats
+         d[key] = d.setdefault(key, start) + count
+ 
+-    def max_value(self, key: str, value: Any, spider: Spider | None = None) -> None:
++    def max_value(
++        self, key: str, value: SupportsRichComparisonT, spider: Spider | None = None
++    ) -> None:
+         """Set the *key* stat to *value* if it is not set or lower than
+         *value*."""
+         self._stats[key] = max(self._stats.setdefault(key, value), value)
+ 
+-    def min_value(self, key: str, value: Any, spider: Spider | None = None) -> None:
++    def min_value(
++        self, key: str, value: SupportsRichComparisonT, spider: Spider | None = None
++    ) -> None:
+         """Set the *key* stat to *value* if it is not set or higher than
+         *value*."""
+         self._stats[key] = min(self._stats.setdefault(key, value), value)
+```
+
+**File**: `tests/test_crawl.py` (modified, +2/-2)
+```diff
+@@ -237,7 +237,7 @@ async def test_start_bug_before_yield(
+ 
+         assert len(caplog.records) == 1
+         record = caplog.records[0]
+-        assert record.exc_info is not None
++        assert record.exc_info
+         assert record.exc_info[0] is ZeroDivisionError
+ 
+     @coroutine_test
+@@ -250,7 +250,7 @@ async def test_start_bug_yielding(
+ 
+         assert len(caplog.records) == 1
+         record = caplog.records[0]
+-        assert record.exc_info is not None
++        assert record.exc_info
+         assert record.exc_info[0] is ZeroDivisionError
+ 
+     @coroutine_test
+```
+
+**File**: `tests/test_pipeline_files.py` (modified, +2/-2)
+```diff
+@@ -487,7 +487,7 @@ def file_downloaded(self, response, request, info, *, item=None):
+         assert len(records) == 1
+         assert records[0].levelname == "ERROR"
+         exc_info = records[0].exc_info
+-        assert exc_info is not None
++        assert exc_info
+         assert exc_info[0] is RuntimeError
+ 
+     @coroutine_test
+@@ -1056,7 +1056,7 @@ def test_store_schemes_extended_deprecated(self, tmp_path: Path) -> None:
+         with pytest.warns(ScrapyDeprecationWarning, match="STORE_SCHEMES"):
+ 
+             class DeprecatedPipeline(FilesPipeline):
+-                STORE_SCHEMES = {**FilesPipeline.STORE_SCHEMES, "file": SimpleStore}  # type: ignore[dict-item]
++                STORE_SCHEMES = {**FilesPipeline.STORE_SCHEMES, "file": SimpleStore}
+ 
+         crawler = get_crawler(None, {"FILES_STORE": str(tmp_path)})
+         with pytest.warns(ScrapyDeprecationWarning, match="STORE_SCHEMES"):
+```
+
+**File**: `tests/test_request_cb_kwargs.py` (modified, +2/-2)
+```diff
+@@ -177,13 +177,13 @@ async def test_callback_kwargs(
+             if key in line.getMessage():
+                 exceptions[key] = line
+     takes_less_exc_info = exceptions["takes_less"].exc_info
+-    assert takes_less_exc_info is not None
++    assert takes_less_exc_info
+     assert takes_less_exc_info[0] is TypeError
+     assert str(takes_less_exc_info[1]).endswith(
+         "parse_takes_less() got an unexpected keyword argument 'number'"
+     )
+     takes_more_exc_info = exceptions["takes_more"].exc_info
+-    assert takes_more_exc_info is not None
++    assert takes_more_exc_info
+     assert takes_more_exc_info[0] is TypeError
+     assert str(takes_more_exc_info[1]).endswith(
+         "parse_takes_more() missing 1 required positional argument: 'other'"
+```
+
+**File**: `tox.ini` (modified, +14/-14)
+```diff
+@@ -66,36 +66,36 @@ commands =
+ [testenv:mypy]
+ basepython = python3.11
+ deps =
+-    mypy==2.4.1
++    mypy==2.5.0
+     typing-extensions==4.16.0
+-    Pillow==13.0.0
+-    keyring==22.3.0
+     Protego==0.7.0
+     Twisted==26.10.0
+     aiodns==4.0.4
+     aioftp==0.28.3
+     aiohttp==3.14.5
+     attrs==26.1.0
+-    backports.zstd==1.8.0
+-    boto3-stubs[s3]==1.43.125
+-    botocore-stubs==1.43.125
++    backports.zstd==1.9.0
++    boto3-stubs[s3]==1.45.1
++    botocore-stubs==1.43.126
+     colorlog==6.12.0
+     frostwork==0.2.2
+     h2==4.4.1
+-    httpx2==2.16.0
++    httpx2==2.18.1
++    ipython==9.19.1
+     itemadapter==0.14.0
+-    platformdirs==4.14.5
++    keyring==25.7.0
++    pillow==13.0.0
++    platformdirs==4.15.1
+     ptpython==3.0.32
+-    ipython==9.18.1
+-    pyOpenSSL==26.4.0
++    pyOpenSSL==26.5.1
+     pytest==9.2.0
+-    python-socks[asyncio]==3.2.1
++    python-socks[asyncio]==3.2.2
+     socksio==1.0.0
+-    types-Pygments==2.21.0.20260819
++    types-Pygments==2.21.0.20261216
+     types-defusedxml==0.7.0.20260504
+     types-lxml==2026.2.16
+-    types-pexpect==4.9.0.20260518
+-    uvloop==0.23.0
++    types-pexpect==4.9.0.20261205
++    uvloop==0.24.0
+     w3lib==2.6.0
+ commands =
+     mypy {posargs:scrapy tests}
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #8619** (closed): Explain how named download handlers can report synthetic HTTP status codes (@MENGUEDAVIS)
-- **PR #8618** (closed): fix(http): use replacement dumps_kwargs when serializing data in JsonRequest.replace (@Yaraill)
-- **PR #8617** (closed): Fix HttpxDownloadHandler failing on responses from reset connections (@klapuch)
-- **PR #8616** (closed): Match LinkExtractor deny_extensions and schemes case-insensitively (@waw666waw666)
-- **PR #8613** (closed): Match domains by hostname in url_is_from_any_domain (@wangentong50-cmyk)
-- **PR #8612** (closed): Fix race between S3FilesStore.close() and _get_aio_client() (@glitchoff)
+- **PR #8646** (closed): Fix CaseInsensitiveDict equality to ignore key case (@abdullahtools90-hub)
+- **PR #8644** (closed): Test that dots in allowed domains are matched literally (@nurlanmnn)
+- **PR #8643** (closed): Fix RFC2616Policy failing on max-age without a value (@zip1337)
+- **PR #8642** (closed): Do not send cache validators to redirect targets (@zip1337)
+- **PR #8641** (closed): Do not overwrite the sanitized spider module file in genspider (@waw666waw666)
+- **PR #8636** (closed): Fix race between `S3FilesStore.close()` and `_get_aio_client()` (@shengwei-peng)
 
 ---
 
@@ -2055,46 +2225,6 @@ Observed empirical fixes and code patches:
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
-
-
----
-
-## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
-
-## X. Add the actionlint pre-commit hook
-
-**RULE**:
-When implementing operations in `.github/actionlint.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in scrapy/scrapy. All inputs crossing module boundaries must be explicitly verified before state persistence.
-
-**WHY**:
-Prevents defects observed in production commit `585bfeca`: Add the actionlint pre-commit hook. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
-
-**WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/actionlint.yaml`.
-
-**VERIFIED IMPLEMENTATION PATTERN**:
-```python
-// Verified production-grade fix pattern:
-self-hosted-runner:
-  labels:
-    # CodSpeed's macro runners, used for walltime benchmarks.
-    - codspeed-macro
-paths:
-  .github/workflows/publish.yml:
-    ignore:
-      # actionlint does not support the $/ self-repository syntax yet:
-      # https://github.com/rhysd/actionlint/issues/711
-      - 'reusable workflow call "\$/.+'
-```
-
-**NEGATIVE CONSTRAINT**:
-```python
-// Induced defect failure mode:
-// Defect-prone omission of boundary validation
-```
-
-**VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `585bfeca` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
