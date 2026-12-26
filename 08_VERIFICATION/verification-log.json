@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261224-GAE1",
-    "timestamp": "2026-12-24T05:29:14.137Z",
-    "repository": "risingwavelabs/risingwave",
-    "learningId": "learn-github-risingwavelabs-risingwave",
-    "contentHash": "6b4555eb5c6b0859061ce73da6df9feb765009c7ec382018fe08bcab5241469a",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261224-ZY20",
-    "timestamp": "2026-12-24T05:44:31.272Z",
-    "repository": "CompVis/stable-diffusion-v1-4",
-    "learningId": "learn-huggingface-compvis-stable-diffusion-v1-4",
-    "contentHash": "9c7e35a836cd2137cf47242f26b31a109bdf9cc94127eca2c3de3794d29f6561",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261224-06MZ",
     "timestamp": "2026-12-24T05:44:42.395Z",
     "repository": "aleo-labs-protocol/snarkOS",
@@ -7490,6 +7460,36 @@
     "repository": "ratatui/ratatui",
     "learningId": "learn-github-ratatui-ratatui",
     "contentHash": "f57094a7160c8737fe3784172160909bf5488194cf2da3be087c5dd44ea1f3fe",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261226-OAF1",
+    "timestamp": "2026-12-26T21:02:35.197Z",
+    "repository": "XiaomiMiMo/MiMo-V2.6-Pro-RL",
+    "learningId": "learn-huggingface-xiaomimimo-mimo-v2-6-pro-rl",
+    "contentHash": "e9e8c0f73f20401072c38ef6a3e9b440d4a2da8bf4878ee3ee6589f499f79274",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261226-ODEY",
+    "timestamp": "2026-12-26T21:02:39.082Z",
+    "repository": "1jehuang/jcode",
+    "learningId": "learn-github-1jehuang-jcode",
+    "contentHash": "4ab3dee85bf36049a2408d978f3bfa2c8b5f609e46650f03fae2c0e3848db2e6",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

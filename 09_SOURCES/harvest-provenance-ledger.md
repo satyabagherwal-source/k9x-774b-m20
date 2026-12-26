@@ -22089,3 +22089,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-akatz-ai-minimax-h3-character-swap-lora` | `https://huggingface.co/akatz-ai/MiniMax-H3-Character-Swap-LoRA` | `hf-akatz-a` | Multi-dimensional audit evidence | 2026-12-26T20:25:42.821Z |
 | `learn-huggingface-unsloth-qwen-image-2-1-gguf` | `https://huggingface.co/unsloth/Qwen-Image-2.1-GGUF` | `hf-unsloth` | Multi-dimensional audit evidence | 2026-12-26T20:39:59.426Z |
 | `learn-github-ratatui-ratatui` | `https://github.com/ratatui/ratatui` | `6db589aa` | Multi-dimensional audit evidence | 2026-12-26T20:40:03.275Z |
+| `learn-huggingface-xiaomimimo-mimo-v2-6-pro-rl` | `https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-RL` | `hf-xiaomim` | Multi-dimensional audit evidence | 2026-12-26T21:02:35.203Z |
+| `learn-github-1jehuang-jcode` | `https://github.com/1jehuang/jcode` | `604d431a` | Multi-dimensional audit evidence | 2026-12-26T21:02:39.088Z |

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-26T20:40:03.289Z",
+  "last_updated": "2026-12-26T21:02:39.100Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -680,14 +680,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-xiaomimimo-mimo-v2-6-pro-rl",
-      "content_hash": "192308be73dba06a78b9ba05ba7e1703f1a7e3c2abecea21b779ce39774cfaaf",
-      "verified_at": "2026-12-24T00:57:47.441Z",
+      "content_hash": "e9e8c0f73f20401072c38ef6a3e9b440d4a2da8bf4878ee3ee6589f499f79274",
+      "verified_at": "2026-12-26T21:02:35.215Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-24T00:57:47.441Z"
+      "last_updated": "2026-12-26T21:02:35.215Z"
     },
     "orcarouter/OrcaSAQ-2-Cyber-27B-Uncensored-GGUF": {
       "repository": "orcarouter/OrcaSAQ-2-Cyber-27B-Uncensored-GGUF",
@@ -5541,14 +5541,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-1jehuang-jcode",
-      "content_hash": "b939acb8afc55403ece2605b232f926d281974be91587ef0a61eddd243d4aea9",
-      "verified_at": "2026-12-25T23:36:46.018Z",
+      "content_hash": "4ab3dee85bf36049a2408d978f3bfa2c8b5f609e46650f03fae2c0e3848db2e6",
+      "verified_at": "2026-12-26T21:02:39.099Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-25T23:36:46.018Z"
+      "last_updated": "2026-12-26T21:02:39.099Z"
     },
     "wix/Detox": {
       "repository": "wix/Detox",

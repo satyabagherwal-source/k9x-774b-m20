@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-26T20:40:17.405Z",
+  "last_updated": "2026-12-26T21:02:51.789Z",
   "total_records": 4863,
   "domains": {
     "A": {
@@ -12115,8 +12115,8 @@
       "title": "Research & Knowledge Intelligence: XiaomiMiMo/MiMo-V2.6-Pro-RL Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-xiaomimimo-mimo-v2-6-pro-rl-research-knowledge-intelligence-xiaomimimo-mimo-v.md",
       "repository": "XiaomiMiMo/MiMo-V2.6-Pro-RL",
-      "content_hash": "5b9c17fbc105d37f5b4c2fa1c43eb0ca9e173106574abcc63183daa8cdbefd7f",
-      "created_at": "2026-12-24T00:57:47.912Z"
+      "content_hash": "a20f89af71fe46f86f051ceb01c2d615653d35b6a99d0f9d846f566ea4dd7af2",
+      "created_at": "2026-12-26T21:02:35.715Z"
     },
     "domain_intelligence-architecture-intelligence-appwrite-appwrite-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-appwrite-appwrite-core-invariants",
@@ -12184,8 +12184,8 @@
       "title": "Research & Knowledge Intelligence: hf-xiaomimimo-mimo-v2.6-pro-rl-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-xiaomimimo-mimo-v2-6-pro-rl-learnings-research-knowledge-intelligence-hf-xiao.md",
       "repository": "hf-xiaomimimo-mimo-v2.6-pro-rl-learnings",
-      "content_hash": "d68ab9b5f8f7a85c3bcbdddaa60c62593a9080f17a9b84e2218c142926a32b43",
-      "created_at": "2026-12-24T00:58:09.125Z"
+      "content_hash": "c1029708810b645dc393393eab8c9dec38a6c569074872468eb7b50b30f89a58",
+      "created_at": "2026-12-26T21:02:49.420Z"
     },
     "domain_intelligence-architecture-intelligence-appwrite-appwrite-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-appwrite-appwrite-learnings-core-invariants",
@@ -26034,8 +26034,8 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-zvec-ai-zvec-grep-learnings-research-knowledge-intelligence-zvec-ai-zvec-grep-le.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "e2a6063a90a48ee4d0377dde0d13713bf23cc12b2c1a033301a4f19aff1b9afc",
-      "created_at": "2026-12-26T20:40:17.405Z"
+      "content_hash": "8630668b55a779cd46c3c849ffa4dfb5c0d2015a2d581bbaa799a7fc5cdca034",
+      "created_at": "2026-12-26T21:02:51.789Z"
     },
     "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants",
@@ -27874,8 +27874,8 @@
       "title": "Technical Construction Intelligence: 1jehuang/jcode Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-1jehuang-jcode-technical-construction-intelligence-1jehuang-jcode-core-invariant.md",
       "repository": "1jehuang/jcode",
-      "content_hash": "7b2d6fcffcd4f0ce385f27a7cc2e9f9a71bb055ab568126fddda9f1e92c4c1fd",
-      "created_at": "2026-12-25T23:36:47.897Z"
+      "content_hash": "ae136b006a7a1a28395cc3fcd7ec2a8333080c44e93b4a60564208055d87863a",
+      "created_at": "2026-12-26T21:02:40.078Z"
     },
     "domain_intelligence-quality-verification-intelligence-rdfjs-n3-js-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-rdfjs-n3-js-core-invariants",
@@ -27943,8 +27943,8 @@
       "title": "Technical Construction Intelligence: 1jehuang-jcode-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-1jehuang-jcode-learnings-technical-construction-intelligence-1jehuang-jcode-lear.md",
       "repository": "1jehuang-jcode-learnings",
-      "content_hash": "3b1a5ef7351fa72129ef4712038b6016cd6e52f99b4db36debfddd60576cf940",
-      "created_at": "2026-12-25T23:36:54.127Z"
+      "content_hash": "2a9cd28a8e1a0415d58ec54b02d96e722660067dbc93e3d434b08542e8d62acc",
+      "created_at": "2026-12-26T21:02:47.564Z"
     },
     "domain_intelligence-quality-verification-intelligence-rdfjs-n3-js-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-rdfjs-n3-js-learnings-core-invariants",

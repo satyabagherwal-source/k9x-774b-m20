@@ -22056,3 +22056,5 @@
 | `CYCLE-20261226-CVBY` | `2026-12-26T20:25:42.814Z` | `akatz-ai/MiniMax-H3-Character-Swap-LoRA` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-akatz-ai-minimax-h3-character-swap-lora-learnings.md` | Yes (`8ecda951...`) |
 | `CYCLE-20261226-V8AI` | `2026-12-26T20:39:59.418Z` | `unsloth/Qwen-Image-2.1-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-unsloth-qwen-image-2.1-gguf-learnings.md` | Yes (`5b5d131e...`) |
 | `CYCLE-20261226-VB9F` | `2026-12-26T20:40:03.267Z` | `ratatui/ratatui` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16081` | Yes (`f57094a7...`) |
+| `CYCLE-20261226-OAF1` | `2026-12-26T21:02:35.197Z` | `XiaomiMiMo/MiMo-V2.6-Pro-RL` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-xiaomimimo-mimo-v2.6-pro-rl-learnings.md` | Yes (`e9e8c0f7...`) |
+| `CYCLE-20261226-ODEY` | `2026-12-26T21:02:39.082Z` | `1jehuang/jcode` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16082` | Yes (`4ab3dee8...`) |

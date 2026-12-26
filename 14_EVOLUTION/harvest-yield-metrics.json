@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-26T20:40:03.285Z",
-  "total_cycles_completed": 20685,
-  "total_learnings_persisted": 20685,
-  "total_rules_promoted": 17395,
+  "last_updated": "2026-12-26T21:02:39.095Z",
+  "total_cycles_completed": 20687,
+  "total_learnings_persisted": 20687,
+  "total_rules_promoted": 17396,
   "history": [
-    {
-      "timestamp": "2026-12-25T13:23:51.478Z",
-      "repository": "stencil-hq/tern",
-      "learningId": "learn-github-stencil-hq-tern",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-25T13:24:04.509Z",
-      "repository": "matrixorigin/matrixone",
-      "learningId": "learn-github-matrixorigin-matrixone",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-25T13:51:38.666Z",
       "repository": "xingkongliang/skills-manager",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-26T20:40:03.285Z",
       "repository": "ratatui/ratatui",
       "learningId": "learn-github-ratatui-ratatui",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-26T21:02:35.211Z",
+      "repository": "XiaomiMiMo/MiMo-V2.6-Pro-RL",
+      "learningId": "learn-huggingface-xiaomimimo-mimo-v2-6-pro-rl",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-26T21:02:39.095Z",
+      "repository": "1jehuang/jcode",
+      "learningId": "learn-github-1jehuang-jcode",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

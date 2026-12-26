@@ -66,8 +66,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-26T20:40:10.440Z",
-    "lastVerified": "2026-12-26T20:40:10.440Z",
+    "lastChecked": "2026-12-26T21:02:46.166Z",
+    "lastVerified": "2026-12-26T21:02:46.166Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -269,8 +269,8 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-26T19:51:38.295Z",
-    "lastVerified": "2026-12-26T19:51:38.295Z",
+    "lastChecked": "2026-12-26T21:02:46.158Z",
+    "lastVerified": "2026-12-26T21:02:46.158Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -477,9 +477,9 @@
   "hashicorp-boundary": {
     "name": "boundary",
     "officialUrl": "https://github.com/hashicorp/boundary",
-    "lastChecked": "2026-12-26T09:49:15.647Z",
+    "lastChecked": "2026-12-26T21:02:41.615Z",
     "revisionIdentifier": "eeb38a1a",
-    "lastVerified": "2026-12-26T09:49:15.647Z"
+    "lastVerified": "2026-12-26T21:02:41.615Z"
   },
   "qdrant-qdrant": {
     "name": "qdrant",
@@ -2311,5 +2311,60 @@
     "lastChecked": "2026-12-26T20:40:07.962Z",
     "revisionIdentifier": "22ceec40",
     "lastVerified": "2026-12-26T20:40:07.962Z"
+  },
+  "1jehuang-jcode": {
+    "name": "1jehuang/jcode",
+    "officialUrl": "https://github.com/1jehuang/jcode",
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-26T21:02:36.690Z",
+    "lastVerified": "2026-12-26T21:02:36.690Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-1jehuang-jcode",
+    "contentHash": "4ab3dee85bf36049a2408d978f3bfa2c8b5f609e46650f03fae2c0e3848db2e6",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 2,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-xiaomimimo-mimo-v2.6-pro-rl": {
+    "name": "XiaomiMiMo/MiMo-V2.6-Pro-RL",
+    "officialUrl": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-RL",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-26T21:02:33.944Z",
+    "lastVerified": "2026-12-26T21:02:33.944Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-xiaomimimo-mimo-v2-6-pro-rl",
+    "contentHash": "e9e8c0f73f20401072c38ef6a3e9b440d4a2da8bf4878ee3ee6589f499f79274",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "software-mansion-react-native-reanimated": {
+    "name": "react-native-reanimated",
+    "officialUrl": "https://github.com/software-mansion/react-native-reanimated",
+    "lastChecked": "2026-12-26T21:02:36.471Z",
+    "revisionIdentifier": "7aa72b34",
+    "lastVerified": "2026-12-26T21:02:36.471Z"
+  },
+  "openkruise-kruise": {
+    "name": "kruise",
+    "officialUrl": "https://github.com/openkruise/kruise",
+    "lastChecked": "2026-12-26T21:02:38.896Z",
+    "revisionIdentifier": "01214155",
+    "lastVerified": "2026-12-26T21:02:38.896Z"
+  },
+  "pingcap-autoflow": {
+    "name": "autoflow",
+    "officialUrl": "https://github.com/pingcap/autoflow",
+    "lastChecked": "2026-12-26T21:02:44.088Z",
+    "revisionIdentifier": "bea6675e",
+    "lastVerified": "2026-12-26T21:02:44.088Z"
   }
 }
