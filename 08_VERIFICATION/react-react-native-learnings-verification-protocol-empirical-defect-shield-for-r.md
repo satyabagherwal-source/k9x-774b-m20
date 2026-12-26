@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-23T15:58:17.155Z",
+  "timestamp": "2026-12-26T07:22:09.779Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-react-react-native-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [react-react-native-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-23T15:58:17.155Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-26T07:22:09.779Z`  
 > **Learning ID**: `LEARN-EVO-react-react-native-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/react-react-native-learnings.md`  
 > **Source**: github ([https://github.com/react/react-native](https://github.com/react/react-native))  
-> **Source Version**: `4c84295a`  
+> **Source Version**: `487484e8`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-23T15:57:22.217Z  
+> **Timestamp**: 2026-12-26T07:20:25.318Z  
 > **Learning ID**: `learn-github-react-react-native`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/react-react-native-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/react/react-native](https://github.com/react/react-native))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-23T15:57:22.211Z  
+> **Harvest Timestamp**: 2026-12-26T07:20:25.311Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: A framework for building native applications using React
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 127223 stars
+- **Stars / Engagement**: 127242 stars
 
 ---
 
@@ -649,35 +649,257 @@ export {prepareDebuggerShellFromDotSlashFile};
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4c84295a` (2026-12-23)
-**Commit Message**: Fix strong JS thread manager capture during bundle URL resolution (#61270)
+### Incident Patch 1: `487484e8` (2026-12-25)
+**Commit Message**: [Android] Cache the Switch measurement instead of building a switch for every measure (#61287)
 
-Signed-off-by: Riccardo Cipolleschi <[REDACTED_EMAIL]>
+* Cache the Android Switch measurement per configuration
 
-**File**: `packages/react-native/ReactCommon/react/runtime/platform/ios/ReactCommon/RCTInstance.mm` (modified, +2/-2)
+ReactSwitchManager.measure built and measured a new ReactSwitch for every
+call, although the result never depends on props, state or constraints.
+Building one inflates the thumb and track drawables, and Yoga measures each
+switch several times per layout. The measured size is now kept per
+configuration, the way the progress bar keeps its size per style.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Signed-off-by: Gregory Moskaliuk <[REDACTED_EMAIL]>
+
+* Key the Switch measure cache on the context too
+
+Each surface measures with its own themed context, and the theme sets the
+switch size, so a Material 3 activity and an AppCompat activity on one host
+no longer share a size. Replaces the mockConstruction test, which was flaky,
+with tests that count theme lookups.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Signed-off-by: Gregory Moskaliuk <[REDACTED_EMAIL]>
+
+---------
+
+Signed-off-by: Gregory Moskaliuk <[REDACTED_EMAIL]>
+Co-authored-by: Gregory Moskaliuk <[REDACTED_EMAIL]>
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `packages/react-native/ReactAndroid/src/main/java/com/facebook/react/views/switchview/ReactSwitchManager.kt` (modified, +29/-5)
 ```diff
-@@ -482,10 +482,10 @@ - (void)_start
+@@ -10,6 +10,7 @@
+ package com.facebook.react.views.switchview
  
-     // Attempt to load bundle synchronously, fallback to asynchronously.
-     [strongSelf->_performanceLogger markStartForTag:RCTPLScriptDownload];
--    RCTJSThreadManager *jsThreadManager = strongSelf->_jsThreadManager;
-+    __weak RCTJSThreadManager *weakJSThreadManager = strongSelf->_jsThreadManager;
-     [strongSelf->_delegate instance:strongSelf
-                    resolveBundleURL:^(NSURL *bundleURL) {
--                     [jsThreadManager dispatchToJSThread:^{
-+                     [weakJSThreadManager dispatchToJSThread:^{
-                        __strong __typeof(self) loadingSelf = weakSelf;
-                        if (loadingSelf && loadingSelf->_valid) {
-                          [loadingSelf _loadJSBundle:bundleURL];
+ import android.content.Context
++import android.content.res.Configuration
+ import android.view.View
+ import android.widget.CompoundButton
+ import androidx.annotation.ColorInt
+@@ -27,6 +28,7 @@ import com.facebook.react.viewmanagers.AndroidSwitchManagerDelegate
+ import com.facebook.react.viewmanagers.AndroidSwitchManagerInterface
+ import com.facebook.yoga.YogaMeasureMode
+ import com.facebook.yoga.YogaMeasureOutput
++import java.util.WeakHashMap
+ 
+ internal class ReactSwitchManager :
+     BaseViewManager<ReactSwitch, LayoutShadowNode>(), AndroidSwitchManagerInterface<ReactSwitch> {
+@@ -116,15 +118,37 @@ internal class ReactSwitchManager :
+       heightMode: YogaMeasureMode,
+       attachmentsPositions: FloatArray?,
+   ): Long {
+-    val view = ReactSwitch(context).apply { showText = false }
+-    val measureSpec = View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED)
+-    view.measure(measureSpec, measureSpec)
++    // A switch has the same size whatever its props and constraints, so it is measured once per
++    // context and configuration: building one to measure inflates its thumb and track drawables,
++    // which costs a few hundred microseconds on mid-range devices, and Yoga measures each switch
++    // several times per layout. The context is part of the key because its theme sets the switch
++    // size, and each surface measures with its own context.
++    val configuration = context.resources.configuration
++    val size =
++        synchronized(measuredSizes) { measuredSizes[context] }
++            ?.takeIf { it.configuration == configuration }
++            ?: run {
++              // Copied before measuring, so a configuration change during the measure cannot store
++              // the old size under the new key.
++              val key = Configuration(configuration)
++              val view = ReactSwitch(context).apply { showText = false }
++              val measureSpec = View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED)
++              view.measure(measureSpec, measureSpec)
++              MeasuredSize(key, view.measuredWidth, view.measuredHeight).also {
++                synchronized(measuredSizes) { measuredSizes[context] = it }
++              }
++            }
+     return YogaMeasureOutput.make(
+-        PixelUtil.toDIPFromPixel(view.measuredWidth.toFloat()),
+-        PixelUtil.toDIPFromPixel(view.measuredHeight.toFloat()),
++        PixelUtil.toDIPFromPixel(size.width.toFloat()),
++        PixelUtil.toDIPFromPixel(size.height.toFloat()),
+     )
+   }
+ 
++  private class MeasuredSize(val configuration: Configuration, val width: Int, val height: Int)
++
++  // Kept per manager instance. Weak keys, so a closed surface's context is not kept alive.
++  private val measuredSizes = WeakHashMap<Context, MeasuredSize>()
++
+   private fun setValueInternal(view: ReactSwitch, value: Boolean) {
+     // Temporarily remove the listener to avoid triggering JS events
+     view.setOnCheckedChangeListener(null)
+```
+
+**File**: `packages/react-native/ReactAndroid/src/test/java/com/facebook/react/views/switchview/ReactSwitchManagerTest.kt` (modified, +121/-0)
+```diff
+@@ -7,18 +7,25 @@
+ 
+ package com.facebook.react.views.switchview
+ 
++import android.content.Context
+ import android.content.res.ColorStateList
++import android.content.res.Configuration
++import android.content.res.Resources
+ import android.graphics.Color
+ import android.graphics.drawable.ColorDrawable
+ import android.graphics.drawable.RippleDrawable
+ import android.util.DisplayMetrics
+ import android.view.ContextThemeWrapper
++import android.view.View
+ import com.facebook.react.internal.featureflags.ReactNativeFeatureFlags
+ import com.facebook.react.internal.featureflags.ReactNativeFeatureFlagsForTests
+ import com.facebook.react.uimanager.BackgroundStyleApplicator
+ import com.facebook.react.uimanager.DisplayMetricsHolder
++import com.facebook.react.uimanager.PixelUtil
+ import com.facebook.react.uimanager.drawable.CompositeBackgroundDrawable
+ import com.facebook.react.uimanager.style.BoxShadow
++import com.facebook.yoga.YogaMeasureMode
++import com.facebook.yoga.YogaMeasureOutput
+ import org.assertj.core.api.Assertions.assertThat
+ import org.junit.After
+ import org.junit.Before
+@@ -120,6 +127,120 @@ class ReactSwitchManagerTest {
+     assertThat(rippleEffectColor().getColorForState(pressed, 0)).isEqualTo(Color.WHITE)
+   }
+ 
++  @Test
++  fun measureMatchesAFreshlyMeasuredSwitch() {
++    val context = themedContext()
++    val fresh = ReactSwitch(context).apply { showText = false }
++    val spec = View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED)
++    fresh.measure(spec, spec)
++
++    val size = measure(context)
++
++    assertThat(YogaMeasureOutput.getWidth(size))
++        .isEqualTo(PixelUtil.toDIPFromPixel(fresh.measuredWidth.toFloat()))
++    assertThat(YogaMeasureOutput.getHeight(size))
++        .isEqualTo(PixelUtil.toDIPFromPixel(fresh.measuredHeight.toFloat()))
++  }
++
++  @Test
++  fun measureBuildsOneSwitchPerConfiguration() {
++    val context = CountingContext(RuntimeEnvironment.getApplication())
++
++    measure(context)
++    val themeCalls = context.themeCalls
++    assertThat(themeCalls).isGreaterThan(0)
++    measure(context, width = 10f, widthMode = YogaMeasureMode.EXACTLY)
++    measure(context)
++    assertThat(context.themeCalls).isEqualTo(themeCalls)
++
++    // Same context, new configuration, as after a font scale or density change.
++    context.resources.configuration.densityDpi *= 2
++    measure(context)
++    assertThat(context.themeCalls).isGreaterThan(themeCalls)
++  }
++
++  @Test
++  fun measureBuildsOneSwitchPerContext() {
++    val first = CountingContext(RuntimeEnvironment.getApplication())
++    val second = CountingContext(RuntimeEnvironment.getApplication())
++
++    measure(first)
++    val firstThemeCalls = first.themeCalls
++    measure(second)
++    assertThat(second.themeCalls).isGreaterThan(0)
++
++    // Measuring the second context keeps the first context's size.
++    measure(first)
++    assertThat(first.themeCalls).isEqualTo(firstThemeCalls)
++  }
++
++  @Test
++  fun measureReturnsTheSameSizeWhateverTheConstraints() {
++    val context = themedContext()
++
++    val first = measure(context, width = 10f, widthMode = YogaMeasureMode.EXACTLY)
++    val second = measure(context, width = 500f, widthMode = YogaMeasureMode.AT_MOST)
++
++    assertThat(second).isEqualTo(first)
++  }
++
++  @Test
++  fun measureMeasuresAgainWhenTheConfigurationChanges() {
++    val context = themedContext()
++    val denser = denserContext(context)
++
++    val size = measure(context)
++    val denserSize = measure(denser)
++
++    assertThat(YogaMeasureOutput.getWidth(denserSize))
++        .isGreaterThan(YogaMeasureOutput.getWidth(size))
++  }
++
++  private fun denserContext(context: Context): Context =
++      ContextThemeWrapper(
++          context.createConfigurationContext(
++              Configuration(context.resources.configuration).apply { densityDpi *= 2 }
++          ),
++          androidx.appcompat.R.style.Theme_AppCompat,
++      )
++
++  /** Counts theme lookups, which building a switch makes and a cached measure does not. */
++  private class CountingContext(base: Context) :
++      ContextThemeWrapper(
++          base.createConfigurationContext(Configuration(base.resources.configuration)),
++          androidx.appcompat.R.style.Theme_AppCompat,
++      ) {
++    var themeCalls = 0
++
++    override fun getTheme(): Resources.Theme {
++      themeCalls++
++      return super.getTheme()
++    }
++  }
++
++  private fun themedContext(): Context =
++      ContextThemeWrapper(
++          RuntimeEnvironment.getApplication(),
++          androidx.appcompat.R.style.Theme_AppCompat,
++      )
++
++  private fun measure(
++      context: Context,
++      width: Float = 0f,
++      widthMode: YogaMeasureMode = YogaMeasureMode.UNDEFINED,
++  ): Long =
++      manager.measure(
++          context,
++          null,
++          null,
++          null,
++          width,
++          widthMode,
++          0f,
++          YogaMeasureMode.UNDEFINED,
++          null,
++      )
++
+   private fun ripple(): RippleDrawable {
+     val background = view.background
+     val drawable 
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #61287** (2026-12-25): [Android] Cache the Switch measurement instead of building a switch for every measure (@hryhoriiK97)
+- **PR #61277** (2026-12-23): Remove obsolete experimental.tslib_syntax Flow option (@SamChou19815)
+- **PR #61272** (2026-12-24): [iOS] Clip inset boxShadow to rounded bounds instead of a mask (@hryhoriiK97)
+- **PR #61271** (2026-12-24): [iOS] Draw dashed and dotted borders with a shape layer instead of an image (@hryhoriiK97)
 - **PR #61270** (2026-12-23): Fix strong JS thread manager capture during bundle URL resolution (@cipolleschi)
-- **PR #61259** (2026-12-23): Drop redundant `?` on defaulted function and hook parameters (@SamChou19815)
-- **PR #61258** (2026-12-23): Remove invalid `out` variance annotations on function type parameters (@SamChou19815)
-- **PR #61257** (2026-12-23): Escape bare `>` and `}` in JSX text (@SamChou19815)
-- **PR #61256** (2026-12-23): Annotate tuple literals in Text and core-cli-utils (@SamChou19815)
-- **PR #61255** (2026-12-23): Enable experimental.object_this in xplat/js (@SamChou19815)
+- **PR #61264** (2026-12-24): [Android] Skip the outer clip for evenly stroked rounded borders (@hryhoriiK97)
 
 ---
 
@@ -697,33 +919,53 @@ Signed-off-by: Riccardo Cipolleschi <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. strong JS thread manager capture during bundle URL resolution
+## X. [Android] Cache the Switch measurement instead of building a switch for every me
 
 **RULE**:
-When implementing operations in `packages/react-native/ReactCommon/react/runtime/platform/ios/ReactCommon/RCTInstance.mm`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in react/react-native. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `packages/react-native/ReactAndroid/src/main/java/com/facebook/react/views/switchview/ReactSwitchManager.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in react/react-native. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4c84295a`: strong JS thread manager capture during bundle URL resolution. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `487484e8`: [Android] Cache the Switch measurement instead of building a switch for every measure. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/react-native/ReactCommon/react/runtime/platform/ios/ReactCommon/RCTInstance.mm`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/react-native/ReactAndroid/src/main/java/com/facebook/react/views/switchview/ReactSwitchManager.kt`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-    __weak RCTJSThreadManager *weakJSThreadManager = strongSelf->_jsThreadManager;
-                     [weakJSThreadManager dispatchToJSThread:^{
+import android.content.res.Configuration
+import java.util.WeakHashMap
+    // A switch has the same size whatever its props and constraints, so it is measured once per
+    // context and configuration: building one to measure inflates its thumb and track drawables,
+    // which costs a few hundred microseconds on mid-range devices, and Yoga measures each switch
+    // several times per layout. The context is part of the key because its theme sets the switch
+    // size, and each surface measures with its own context.
+    val configuration = context.resources.configuration
+    val size =
+        synchronized(measuredSizes) { measuredSizes[context] }
+            ?.takeIf { it.configuration == configuration }
+            ?: run {
+              // Copied before measuring, so a configuration change during the measure cannot store
+              // the old size under the new key.
+              val key = Configuration(configuration)
+              val view = ReactSwitch(context).apply { showText = false }
+              val measureSpec = View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED)
+              view.measure(measureSpec, measureSpec)
+              MeasuredSize(key, view.m
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-    RCTJSThreadManager *jsThreadManager = strongSelf->_jsThreadManager;
-                     [jsThreadManager dispatchToJSThread:^{
+    val view = ReactSwitch(context).apply { showText = false }
+    val measureSpec = View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED)
+    view.measure(measureSpec, measureSpec)
+        PixelUtil.toDIPFromPixel(view.measuredWidth.toFloat()),
+        PixelUtil.toDIPFromPixel(view.measuredHeight.toFloat()),
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4c84295a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `487484e8` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

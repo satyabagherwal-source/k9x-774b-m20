@@ -6246,3 +6246,7 @@ https://huggingface.co/ISTA-DASLab/NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-GGUF
 # --- Automatically Discovered by AI Scout Engine [2026-12-26T05:06:29.338Z] ---
 # [HIGH-PERF-SYSTEMS] sheprd-labs/sheprd (1670 score) - Native client for Herdr on macOS, Linux, and Windows, built with Rust and GPUI. 
 https://github.com/sheprd-labs/sheprd
+
+# --- Automatically Discovered by AI Scout Engine [2026-12-26T07:20:09.271Z] ---
+# [HUGGINGFACE-AI-MODELS] Zyphra/ZONOS3-Small (4050 score) - Verified Hugging Face Model: Zyphra/ZONOS3-Small (205 likes, 50293 downloads)
+https://huggingface.co/Zyphra/ZONOS3-Small

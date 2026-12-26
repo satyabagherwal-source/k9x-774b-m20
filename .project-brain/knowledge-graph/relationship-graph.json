@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-26T07:04:22.430Z",
+  "updated_at": "2026-12-26T07:22:08.005Z",
   "statistics": {
-    "total_nodes": 1238,
-    "total_edges": 436,
+    "total_nodes": 1240,
+    "total_edges": 438,
     "domain_distribution": {
-      "D": 587,
+      "D": 588,
       "M": 1,
-      "H": 335,
+      "H": 336,
       "J": 43,
       "K": 111,
       "L": 35,
@@ -22,7 +22,7 @@
       "A": 1
     },
     "relation_distribution": {
-      "CONSTRAINED_BY_ARCHITECTURE": 421,
+      "CONSTRAINED_BY_ARCHITECTURE": 423,
       "VERIFIED_BY_TEST": 10,
       "STYLED_BY_DESIGN": 5
     }
@@ -27600,6 +27600,52 @@
       ],
       "created_at": "2026-12-26T07:04:22.430Z",
       "updated_at": "2026-12-26T07:04:22.430Z"
+    },
+    "DOM-D-A2B9AB59": {
+      "id": "DOM-D-A2B9AB59",
+      "domain": "D",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Forensic Learning Record (Deep Inspection): Zyphra/ZONOS3-Small",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-zyphra-zonos3-small-learnings.md`  \n> **Source**: huggingface ([https://huggingfa -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-zyphra-zonos3-small-learnings.md`  \n> **Source**: huggingface ([https://huggingfa",
+      "confidence": 0.75,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://hf-zyphra-zonos3-small/hf-zyphra-zonos3-small-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-26T07:20:32.376Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-zyphra-zonos3-small)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "D",
+        "Research & Knowledge Intelligence",
+        "M"
+      ],
+      "created_at": "2026-12-26T07:21:12.150Z",
+      "updated_at": "2026-12-26T07:21:12.150Z"
+    },
+    "DOM-H-2C1F546E": {
+      "id": "DOM-H-2C1F546E",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "[Android] Cache the Switch measurement instead of building a switch for every me",
+      "summary": "Prevents defects observed in production commit `487484e8`: [Android] Cache the Switch measurement instead of building a switch for every mea -> When implementing operations in `packages/react-native/ReactAndroid/src/main/java/com/facebook/react/views/switchview/ReactSwitchManager.kt`",
+      "confidence": 0.86,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://react-react-native/react-react-native-learnings.md",
+        "source_version": "487484e8",
+        "observed_at": "2026-12-26T07:20:25.318Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (react-react-native)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence",
+        "G"
+      ],
+      "created_at": "2026-12-26T07:22:08.005Z",
+      "updated_at": "2026-12-26T07:22:08.005Z"
     }
   },
   "edges": [
@@ -31962,6 +32008,26 @@
       "evidenceProvenance": null,
       "rationale": "Cross-domain classification links DOM-F-C6777A90 [F] with Domain G",
       "created_at": "2026-12-26T01:16:40.010Z"
+    },
+    {
+      "id": "EDGE-677020432B86",
+      "sourceId": "DOM-D-A2B9AB59",
+      "targetId": "NODE-M-domain-bridge-m",
+      "relationType": "CONSTRAINED_BY_ARCHITECTURE",
+      "weight": 0.9,
+      "evidenceProvenance": null,
+      "rationale": "Cross-domain classification links DOM-D-A2B9AB59 [D] with Domain M",
+      "created_at": "2026-12-26T07:21:12.150Z"
+    },
+    {
+      "id": "EDGE-FB37BAA92C59",
+      "sourceId": "DOM-H-2C1F546E",
+      "targetId": "NODE-G-domain-bridge-g",
+      "relationType": "CONSTRAINED_BY_ARCHITECTURE",
+      "weight": 0.9,
+      "evidenceProvenance": null,
+      "rationale": "Cross-domain classification links DOM-H-2C1F546E [H] with Domain G",
+      "created_at": "2026-12-26T07:22:08.005Z"
     }
   ]
 }

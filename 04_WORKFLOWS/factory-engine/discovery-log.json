@@ -25126,5 +25126,17 @@
     "qualityScore": 1670,
     "verifiedOrg": false,
     "discoveredAt": "2026-12-26T05:04:13.822Z"
+  },
+  {
+    "name": "Zyphra/ZONOS3-Small",
+    "fullName": "Zyphra/ZONOS3-Small",
+    "url": "https://huggingface.co/Zyphra/ZONOS3-Small",
+    "type": "huggingface",
+    "domain": "huggingface-ai-models",
+    "description": "Verified Hugging Face Model: Zyphra/ZONOS3-Small (205 likes, 50293 downloads)",
+    "likes": 205,
+    "downloads": 50293,
+    "qualityScore": 4050,
+    "discoveredAt": "2026-12-26T07:18:01.204Z"
   }
 ]

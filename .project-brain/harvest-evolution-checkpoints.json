@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-26T07:04:31.399Z",
+  "last_updated": "2026-12-26T07:22:11.697Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-26T06:48:00.037Z",
@@ -3253,7 +3253,7 @@
       "staged_for_review": 1
     },
     "react-react-native-learnings.md": {
-      "processed_at": "2026-12-23T15:58:15.540Z",
+      "processed_at": "2026-12-26T07:22:08.011Z",
       "promoted_canonical": 1,
       "staged_for_review": 0
     },
@@ -5153,7 +5153,7 @@
       "staged_for_review": 0
     },
     "buriy-python-readability-learnings.md": {
-      "processed_at": "2026-12-21T05:29:58.801Z",
+      "processed_at": "2026-12-26T07:21:13.662Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -5366,9 +5366,14 @@
       "processed_at": "2026-12-26T05:06:50.535Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
+    },
+    "hf-zyphra-zonos3-small-learnings.md": {
+      "processed_at": "2026-12-26T07:21:12.158Z",
+      "promoted_canonical": 1,
+      "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 13884,
-  "total_canonical_promoted": 1222,
-  "total_staged_for_review": 10271
+  "total_dossiers_evaluated": 13887,
+  "total_canonical_promoted": 1224,
+  "total_staged_for_review": 10272
 }

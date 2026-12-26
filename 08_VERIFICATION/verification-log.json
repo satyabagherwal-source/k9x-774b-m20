@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261223-ERLY",
-    "timestamp": "2026-12-23T21:32:09.670Z",
-    "repository": "apple/LensVLM-9B",
-    "learningId": "learn-huggingface-apple-lensvlm-9b",
-    "contentHash": "ce62a31bb5f247fbc11bfe09aef807f269428ea11925b10e5b4c08492e760c4c",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261223-F1DR",
-    "timestamp": "2026-12-23T21:32:22.335Z",
-    "repository": "cilium/cilium",
-    "learningId": "learn-github-cilium-cilium",
-    "contentHash": "b63cb191125819e001cdb502f66b7fe466f2ee84bcf2cf58e816f9ca1ecdfc02",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261223-0OQH",
-    "timestamp": "2026-12-23T21:49:12.377Z",
-    "repository": "fastino/GLiNER2.5-Decide",
-    "learningId": "learn-huggingface-fastino-gliner2-5-decide",
-    "contentHash": "ddab9aff3d24f5760b10a3deeb6aaa379e0db08a1458fe0a2bd774a8d55d61b2",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261223-0QTJ",
     "timestamp": "2026-12-23T21:49:15.079Z",
     "repository": "metalbear-co/mirrord",
@@ -7492,6 +7447,51 @@
     "contentHash": "6e86cc8fc41693c37c7e14f9c351abc7e1ab3ea435d77fc157a94c2c60cb85e9",
     "status": "VERIFIED",
     "promotedRulesCount": 3,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261226-ASJZ",
+    "timestamp": "2026-12-26T07:20:16.655Z",
+    "repository": "Zyphra/ZONOS3-Small",
+    "learningId": "learn-huggingface-zyphra-zonos3-small",
+    "contentHash": "2c1fdbd25232725a70efb815880e1a98cc792480399553d702613fd72c54b36b",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261226-AZ7O",
+    "timestamp": "2026-12-26T07:20:25.284Z",
+    "repository": "buriy/python-readability",
+    "learningId": "learn-github-buriy-python-readability",
+    "contentHash": "70113e2936a90e130f547e75e7cb0ff65f809c2e034f5357a8cf0f5841bff87d",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261226-B14L",
+    "timestamp": "2026-12-26T07:20:27.765Z",
+    "repository": "react/react-native",
+    "learningId": "learn-github-react-react-native",
+    "contentHash": "af778d01877a181c44b73ef7196b6ed799644267e2afe7c26ae2e95c3cee891c",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

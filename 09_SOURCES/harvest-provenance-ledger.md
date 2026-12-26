@@ -21983,3 +21983,8 @@ Every entry in this ledger must capture:
 | `learn-github-tursodatabase-turso` | `https://github.com/tursodatabase/limbo` | `c1021adc` | Multi-dimensional audit evidence | 2026-12-26T06:59:44.849Z |
 | `learn-github-aome510-spotify-player` | `https://github.com/aome510/spotify-player` | `9bf5323b` | Multi-dimensional audit evidence | 2026-12-26T07:03:49.425Z |
 | `learn-dom-h-fc48c46a` | `project://aome510-spotify-player` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/aome510-spotify-player-learnings.md` | 2026-12-26T07:04:22.435Z |
+| `learn-huggingface-zyphra-zonos3-small` | `https://huggingface.co/Zyphra/ZONOS3-Small` | `hf-zyphra-` | Multi-dimensional audit evidence | 2026-12-26T07:20:16.661Z |
+| `learn-github-buriy-python-readability` | `https://github.com/buriy/python-readability` | `06de6921` | Multi-dimensional audit evidence | 2026-12-26T07:20:25.291Z |
+| `learn-github-react-react-native` | `https://github.com/react/react-native` | `487484e8` | Multi-dimensional audit evidence | 2026-12-26T07:20:27.771Z |
+| `learn-dom-d-a2b9ab59` | `project://hf-zyphra-zonos3-small` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-zyphra-zonos3-small-learnings.md` | 2026-12-26T07:21:12.157Z |
+| `learn-dom-h-2c1f546e` | `project://react-react-native` | `487484e8` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/react-react-native-learnings.md` | 2026-12-26T07:22:08.011Z |

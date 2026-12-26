@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-26T07:03:49.430Z",
-  "total_cycles_completed": 20592,
-  "total_learnings_persisted": 20592,
-  "total_rules_promoted": 17320,
+  "last_updated": "2026-12-26T07:20:27.779Z",
+  "total_cycles_completed": 20595,
+  "total_learnings_persisted": 20595,
+  "total_rules_promoted": 17322,
   "history": [
-    {
-      "timestamp": "2026-12-25T02:20:24.581Z",
-      "repository": "openbmb/MiniCPM-V-4.7-35B-A3B",
-      "learningId": "learn-huggingface-openbmb-minicpm-v-4-7-35b-a3b",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-25T02:20:32.227Z",
-      "repository": "mrkai77/Loop",
-      "learningId": "learn-github-mrkai77-loop",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-25T02:20:38.019Z",
-      "repository": "freenet/freenet-core",
-      "learningId": "learn-github-freenet-freenet-core",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-25T02:33:46.339Z",
       "repository": "openbmb/MiniCPM-V-4.7-1B",
@@ -1403,6 +1382,27 @@
       "repository": "aome510/spotify-player",
       "learningId": "learn-github-aome510-spotify-player",
       "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-26T07:20:16.671Z",
+      "repository": "Zyphra/ZONOS3-Small",
+      "learningId": "learn-huggingface-zyphra-zonos3-small",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-26T07:20:25.300Z",
+      "repository": "buriy/python-readability",
+      "learningId": "learn-github-buriy-python-readability",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-26T07:20:27.779Z",
+      "repository": "react/react-native",
+      "learningId": "learn-github-react-react-native",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

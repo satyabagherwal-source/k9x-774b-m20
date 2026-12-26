@@ -21950,3 +21950,8 @@
 | `CYCLE-20261226-KE31` | `2026-12-26T06:59:44.845Z` | `tursodatabase/turso` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16009` | Yes (`6c1725f0...`) |
 | `CYCLE-20261226-PMST` | `2026-12-26T07:03:49.421Z` | `aome510/spotify-player` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16010, Rule 16011, Rule 16012` | Yes (`6e86cc8f...`) |
 | `CYCLE-2026-12-26-PROJ-EVOLVE` | `2026-12-26T07:04:22.435Z` | `aome510-spotify-player` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-FC48C46A` [Domain H] | Yes (`c6864c79...`) |
+| `CYCLE-20261226-ASJZ` | `2026-12-26T07:20:16.655Z` | `Zyphra/ZONOS3-Small` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-zyphra-zonos3-small-learnings.md` | Yes (`2c1fdbd2...`) |
+| `CYCLE-20261226-AZ7O` | `2026-12-26T07:20:25.284Z` | `buriy/python-readability` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16013` | Yes (`70113e29...`) |
+| `CYCLE-20261226-B14L` | `2026-12-26T07:20:27.765Z` | `react/react-native` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16014` | Yes (`af778d01...`) |
+| `CYCLE-2026-12-26-PROJ-EVOLVE` | `2026-12-26T07:21:12.157Z` | `hf-zyphra-zonos3-small` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-A2B9AB59` [Domain D] | Yes (`95c5f317...`) |
+| `CYCLE-2026-12-26-PROJ-EVOLVE` | `2026-12-26T07:22:08.011Z` | `react-react-native` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-2C1F546E` [Domain H] | Yes (`740c552a...`) |

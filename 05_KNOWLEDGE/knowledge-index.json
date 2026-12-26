@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-26T07:04:31.030Z",
-  "total_verified_learnings": 9420,
+  "last_updated": "2026-12-26T07:22:11.244Z",
+  "total_verified_learnings": 9421,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 41200,
+  "total_items": 41210,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -114098,10 +114098,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-react-react-native-technical-construction-intelligence-react-react-native-core-i.md",
       "title": "Technical Construction Intelligence: react/react-native Core Invariants",
       "repository": "react/react-native",
-      "source_version": "4c84295a",
-      "content_hash": "0d3b5306a5a196804e6351ec9707f5908d8841a4bd215e1c526dcf98f3ec5705",
+      "source_version": "487484e8",
+      "content_hash": "2db44b5f8e88ddb7bf0ac7ac621879f67e7ef4ea7e8564bdb2e8a54467375a14",
       "domain_letter": "H",
-      "persisted_at": "2026-12-23T15:57:25.601Z"
+      "persisted_at": "2026-12-26T07:20:28.760Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-react-react-native": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-react-react-native",
@@ -114110,10 +114110,10 @@
       "relative_path": "08_VERIFICATION/react-react-native-verification-protocol-empirical-defect-shield-for-react-react.md",
       "title": "Verification Protocol: Empirical Defect Shield for react/react-native",
       "repository": "react/react-native",
-      "source_version": "4c84295a",
-      "content_hash": "db84eeb8499971714f517de0030e6c57f9b2354ceeea74df11ad079620ff2b4e",
+      "source_version": "487484e8",
+      "content_hash": "343cd09c865fab6859a7fe40ff38f2f4fdcb81683323fe185b26a1f072e257d0",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T15:57:26.030Z"
+      "persisted_at": "2026-12-26T07:20:29.194Z"
     },
     "domain_intelligence-architecture-intelligence-mixelpixx-kicad-mcp-server-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-mixelpixx-kicad-mcp-server-learnings-core-invariants",
@@ -293944,8 +293944,8 @@
       "slug": "react-react-native",
       "platform": "github",
       "source_url": "https://github.com/react/react-native",
-      "source_version": "4c84295a",
-      "content_hash": "e42a3e967012e253f2ef3ab8a26a42dbf173fa03474737a2a47c0b09baf76ca4",
+      "source_version": "487484e8",
+      "content_hash": "af778d01877a181c44b73ef7196b6ed799644267e2afe7c26ae2e95c3cee891c",
       "dossier_path": "07_PROJECT_LEARNING/react-react-native-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/react-react-native-learnings.md",
       "promoted_rules": [
@@ -294038,6 +294038,11 @@
           "number": 15643,
           "title": "strong JS thread manager capture during bundle URL resolution",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16014,
+          "title": "[Android] Cache the Switch measurement instead of building a switch for every me",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -294045,7 +294050,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-23T15:57:23.996Z",
+      "verified_at": "2026-12-26T07:20:26.999Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -294136,9 +294141,9 @@
       "title": "Technical Construction Intelligence: react-react-native-learnings Core Invariants",
       "repository": "react-react-native-learnings",
       "source_version": "HEAD",
-      "content_hash": "408ba93c181d70bfb0be89462044b653d68631c0a52f7f9ad3cfb05fc9158302",
+      "content_hash": "1abdf02ad798410298076b85bd2026433c3cf6d5182c4b2e3b3204d226d4f10d",
       "domain_letter": "H",
-      "persisted_at": "2026-12-23T15:58:17.894Z"
+      "persisted_at": "2026-12-26T07:22:10.725Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-react-react-native-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-react-react-native-learnings",
@@ -294148,9 +294153,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for react-react-native-learnings",
       "repository": "react-react-native-learnings",
       "source_version": "HEAD",
-      "content_hash": "a783a7e6178e0c7b2ff20eef949022455f7ba01c301b880da2376bf2ff257ec5",
+      "content_hash": "5beca4559e39603c8a56f9c0f6db7ac0321753cdeba25adcbc3905b1d48bb7b5",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T15:58:18.352Z"
+      "persisted_at": "2026-12-26T07:22:11.244Z"
     },
     "learn-github-mswjs-msw": {
       "learning_id": "learn-github-mswjs-msw",
@@ -551932,8 +551937,8 @@
       "slug": "buriy-python-readability",
       "platform": "github",
       "source_url": "https://github.com/buriy/python-readability",
-      "source_version": "2a2f5d20",
-      "content_hash": "9f926780fff2858e56202d367f86528ef916d6eb2a57783581639016adc0ca90",
+      "source_version": "06de6921",
+      "content_hash": "70113e2936a90e130f547e75e7cb0ff65f809c2e034f5357a8cf0f5841bff87d",
       "dossier_path": "07_PROJECT_LEARNING/buriy-python-readability-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/buriy-python-readability-learnings.md",
       "promoted_rules": [
@@ -551941,6 +551946,11 @@
           "number": 7277,
           "title": "Empirical Invariant Guard in README.md",
           "status": "ALREADY_PRESENT_VERIFIED"
+        },
+        {
+          "number": 16013,
+          "title": "Prepare 0.9.1 with formatted text",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -551948,7 +551958,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-21T05:29:41.332Z",
+      "verified_at": "2026-12-26T07:20:24.657Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -552065,9 +552075,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for buriy-python-readability-learnings",
       "repository": "buriy-python-readability-learnings",
       "source_version": "HEAD",
-      "content_hash": "9c2bd5fc764bd93da1c4bda68df2c997bcda36e34d26381b137c9c80461de38e",
+      "content_hash": "ee72bf7e4cf63bd36052116c596cbe3eaaf54ef2b957b779925300770ca706fb",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T05:30:00.513Z"
+      "persisted_at": "2026-12-26T07:21:17.590Z"
     },
     "rule-15229": {
       "learning_id": "rule-15229",
@@ -580363,6 +580373,145 @@
       "content_hash": "3656b7617f3230cee42647cf05747571130dcac7e65cfc27a0648f21bf7135f0",
       "domain_letter": "K",
       "persisted_at": "2026-12-26T07:04:31.030Z"
+    },
+    "learn-huggingface-zyphra-zonos3-small": {
+      "learning_id": "learn-huggingface-zyphra-zonos3-small",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "Zyphra/ZONOS3-Small",
+      "repository": "Zyphra/ZONOS3-Small",
+      "slug": "hf-zyphra-zonos3-small",
+      "platform": "huggingface",
+      "source_url": "https://huggingface.co/Zyphra/ZONOS3-Small",
+      "source_version": "hf-zyphra-zonos3-small",
+      "content_hash": "2c1fdbd25232725a70efb815880e1a98cc792480399553d702613fd72c54b36b",
+      "dossier_path": "07_PROJECT_LEARNING/hf-zyphra-zonos3-small-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/hf-zyphra-zonos3-small-learnings.md",
+      "promoted_rules": [],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-26T07:20:16.102Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "domain_intelligence-research-knowledge-intelligence-zyphra-zonos3-small-core-invariants": {
+      "item_id": "domain_intelligence-research-knowledge-intelligence-zyphra-zonos3-small-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-zyphra-zonos3-small-research-knowledge-intelligence-zyphra-zonos3-small-core-.md",
+      "title": "Research & Knowledge Intelligence: Zyphra/ZONOS3-Small Core Invariants",
+      "repository": "Zyphra/ZONOS3-Small",
+      "source_version": "hf-zyphra-zonos3-small",
+      "content_hash": "bcab0ee2786d782a940d51e99dfbadd57b7b0b18ffd83a1fc0181b92501a37aa",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-26T07:20:17.224Z"
+    },
+    "rule-16013": {
+      "learning_id": "rule-16013",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16013,
+      "title": "Prepare 0.9.1 with formatted text",
+      "source_url": "https://github.com/buriy/python-readability",
+      "source_version": "06de6921",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-26T07:20:24.657Z"
+    },
+    "candidate_directive-prepare-0-9-1-with-formatted-text": {
+      "item_id": "candidate_directive-prepare-0-9-1-with-formatted-text",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-AZN1-prepare-0-9-1-with-formatted-text.md",
+      "title": "Prepare 0.9.1 with formatted text",
+      "repository": "buriy/python-readability",
+      "source_version": "06de6921",
+      "content_hash": "e9ea8775cd7ba829a63f816d8e69ed096447d7783046d1917ab214f161ddafb0",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-26T07:20:25.839Z"
+    },
+    "domain_intelligence-content-information-intelligence-buriy-python-readability-core-invariants": {
+      "item_id": "domain_intelligence-content-information-intelligence-buriy-python-readability-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-buriy-python-readability-content-information-intelligence-buriy-python-readabili.md",
+      "title": "Content & Information Intelligence: buriy/python-readability Core Invariants",
+      "repository": "buriy/python-readability",
+      "source_version": "06de6921",
+      "content_hash": "24091cbbddcbdd80fd035e967e068badab6a4c0acb266c075ec13494996b452d",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-26T07:20:26.388Z"
+    },
+    "rule-16014": {
+      "learning_id": "rule-16014",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16014,
+      "title": "[Android] Cache the Switch measurement instead of building a switch for every me",
+      "source_url": "https://github.com/react/react-native",
+      "source_version": "487484e8",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-26T07:20:26.999Z"
+    },
+    "candidate_directive-android-cache-the-switch-measurement-instead-of-building-a-switch-for-every-me": {
+      "item_id": "candidate_directive-android-cache-the-switch-measurement-instead-of-building-a-switch-for-every-me",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-D7ZT-android-cache-the-switch-measurement-instead-of-building-a-switch-for-every-me.md",
+      "title": "[Android] Cache the Switch measurement instead of building a switch for every me",
+      "repository": "react-react-native-learnings",
+      "source_version": "HEAD",
+      "content_hash": "43171711cdb315d9065704f58d750edb77514d1e81b475003169562746dab727",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-26T07:22:09.978Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-zyphra-zonos3-small-learnings-core-invariants": {
+      "item_id": "domain_intelligence-research-knowledge-intelligence-hf-zyphra-zonos3-small-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-zyphra-zonos3-small-learnings-research-knowledge-intelligence-hf-zyphra-zonos.md",
+      "title": "Research & Knowledge Intelligence: hf-zyphra-zonos3-small-learnings Core Invariants",
+      "repository": "hf-zyphra-zonos3-small-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ae44cd2a3ca52a401f98663367b0f6915b2c3083cfc0995522e08f7d297fab45",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-26T07:21:13.117Z"
+    },
+    "candidate_directive-readability-prepare-0-9-1-with-formatted-text": {
+      "item_id": "candidate_directive-readability-prepare-0-9-1-with-formatted-text",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-C1JU-readability-prepare-0-9-1-with-formatted-text.md",
+      "title": "Readability: Prepare 0.9.1 with formatted text",
+      "repository": "buriy-python-readability-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ab699f95248fe90c597bda937e23d399c6bfff2dc09c12d8353dde046b9488c9",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-26T07:21:14.971Z"
+    },
+    "domain_intelligence-content-information-intelligence-buriy-python-readability-learnings-core-invaria": {
+      "item_id": "domain_intelligence-content-information-intelligence-buriy-python-readability-learnings-core-invaria",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-buriy-python-readability-learnings-content-information-intelligence-buriy-python.md",
+      "title": "Content & Information Intelligence: buriy-python-readability-learnings Core Invariants",
+      "repository": "buriy-python-readability-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a764cbd6e70803e0d5d4fd1d7cf3132508cfe7f68ab44d3f4f808bbcde5ac23c",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-26T07:21:17.079Z"
     }
   },
   "ai-builder-brain": {

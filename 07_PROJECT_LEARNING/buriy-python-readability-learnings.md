@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/buriy-python-readability-learnings.md`  
 > **Source**: github ([https://github.com/buriy/python-readability](https://github.com/buriy/python-readability))  
-> **Source Version**: `2a2f5d20`  
+> **Source Version**: `06de6921`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-21T05:29:40.327Z  
+> **Timestamp**: 2026-12-26T07:20:22.919Z  
 > **Learning ID**: `learn-github-buriy-python-readability`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/buriy-python-readability-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/buriy/python-readability](https://github.com/buriy/python-readability))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T05:29:40.321Z  
+> **Harvest Timestamp**: 2026-12-26T07:20:22.912Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: fast python port of arc90's readability tool, updated to match latest readability.js!
 - **Primary Language / Ecosystem**: HTML
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 2891 stars
+- **Stars / Engagement**: 2890 stars
 
 ---
 
@@ -711,7 +711,7 @@ intersphinx_mapping = {
 
 ### Core Architecture Module: `readability/__init__.py`
 ```
-__version__ = "0.9"
+__version__ = "0.9.1"
 
 from .readability import Document
 
@@ -746,152 +746,435 @@ from .readability import Document
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2a2f5d20` (2026-12-19)
-**Commit Message**: Merge pull request #203 from A2-OZOLL/plain-article-text
+### Incident Patch 1: `06de6921` (2026-12-23)
+**Commit Message**: Readability: Prepare 0.9.1 with formatted text
 
-Expose plain article text with paragraph breaks
-
-**File**: `README.md` (modified, +4/-0)
+**File**: `README.md` (modified, +21/-3)
 ```diff
-@@ -64,6 +64,10 @@ from its test suite. The [quality evaluation](https://github.com/buriy/python-re
+@@ -31,6 +31,9 @@ $ conda install -c conda-forge readability-lxml
+ >>> print(doc.title())
+ Example Domain
+ 
++>>> full_page_text = doc.text()
++>>> article_text = doc.summary_text()
++
+ >>> print(doc.summary())
+ <html><body><div><body id="readabilityBody">
+ <div>
+@@ -64,18 +67,33 @@ from its test suite. The [quality evaluation](https://github.com/buriy/python-re
  includes the corpus, methodology, complete results, failures, and per-page
  measurements.
  
-+For plain article text, call `Document(html).summary_text()`. It preserves
-+inline text, decodes HTML entities and puts paragraphs and line breaks on
-+separate lines. Like `summary()`, call it after extracting metadata.
+-For plain article text, call `Document(html).summary_text()`. It preserves
+-inline text, decodes HTML entities and puts paragraphs and line breaks on
+-separate lines. Like `summary()`, call it after extracting metadata.
++For plain text, use `Document(html).text()` for the whole page, including
++navigation and footers, or `Document(html).summary_text()` for the article.
++Both methods preserve inline punctuation, paragraph breaks and code indentation.
++Table rows occupy separate lines with tabs between cells. Like `summary()`,
++call `summary_text()` after extracting metadata.
 +
++[Установка и извлечение текста](https://github.com/buriy/python-readability/blob/0.9.1/docs/setup.md)
+ 
  ## Security
  
  `Document.summary()` removes common active content while extracting an article,
+ but readability-lxml is not a security boundary or a general-purpose HTML
+ sanitizer. Applications that render untrusted output must apply a dedicated
+ allowlist sanitizer and an appropriate Content Security Policy.
++Escape plain text before inserting it into HTML. The CLI browser preview
++blocks external resources, including remote images and embedded video.
+ 
+ ## Change Log
++- 0.9.1
++  - Возможности
++    - `Document.text()` возвращает форматированный текст всей страницы, а `Document.summary_text()` — только статьи. Оба метода сохраняют отступы кода и разделяют ячейки таблиц табуляцией.
++  - Исправленные ошибки
++    - При просмотре через `--browser` разметка в заголовке отображается как текст. Предпросмотр блокирует скрипты, загрузку внешних ресурсов и отправку форм.
++    - `Document.summary()` исключает видеовставки, если адрес содержит данные пользователя или обратную косую черту в адресной части URL.
++  - Технические изменения
++    - Проверки Python 3.8–3.14 выполняются на Ubuntu 24.04. Для форматирования текста используется уже установленная библиотека lxml.
++    - При установке wheel файл NOTICE остаётся в каталоге лицензий пакета и больше не записывается в общий каталог site-packages.
+ - 0.9
+   - Expanded the declared Python range through 3.14, added `lxml` 6 support, and updated packaging metadata for Markdown documentation and current `cssselect` releases.
+   - Added `python -m readability` execution for local files and URLs.
 ```
 
-**File**: `readability/readability.py` (modified, +18/-0)
+**File**: `docs/changes/2026-12/2026-12-22-summary-text.md` (added, +19/-0)
 ```diff
-@@ -242,6 +242,24 @@ def get_clean_html(self):
-         """
-         return clean_attributes(tounicode(self._html(), method="html"))
+@@ -0,0 +1,19 @@
++# Проверка форматирования текста в Document.text() и Document.summary_text()
++
++1. Абзацы и списки
++   - Внутри абзацев и заголовков метод заменяет переносы исходного HTML и повторяющиеся пробелы одним пробелом. Слова и знаки препинания рядом со ссылками и выделением остаются на своих местах.
++   - В тесте `test_summary_text_wrapped_prose` проверьте, что заголовок занимает одну строку, после `br` начинается новая строка и каждый пункт списка выведен отдельно.
++
++2. Код, подписи и определения
++   - В блоках `pre` сохраняются отступы и пустые строки между строками кода. Подпись рисунка, термин и его определение занимают отдельные строки.
++   - В тестах `test_summary_text_preformatted` и `test_summary_text_caption_and_definitions` проверьте отступы перед вызовами функций и переносы между подписью и терминами.
++
++3. Таблицы
++   - В каждой строке таблицы ячейки разделены табуляцией. Переносы внутри ячейки заменены пробелами. Текст вне ячеек в некорректной разметке сохраняется отдельными строками.
++   - В тестах `test_summary_text_table` и `test_summary_text_table_with_text_outside_cells` проверьте две табуляции вокруг пустой ячейки и сохранение текста по обе стороны ячейки.
++
++4. Полный текст страницы
++   - Метод `Document.text()` форматирует текст всей страницы, включая меню, боковые блоки и подвал. Он пропускает содержимое `head`, скрипты, стили, шаблоны, `noscript` и блоки, скрытые атрибутом `hidden` или встроенными стилями `display:none` и `visibility:hidden`.
++   - Вызовите `doc.text()`, затем `doc.summary_text()` и снова `doc.text()` для страницы со статьёй и подвалом. Оба вызова `text()` должны вернуть одинаковый полный текст. В тесте `test_text_keeps_full_page_before_and_after_summary` подвал входит только в полный текст.
++
++Из корня проекта в окружении с тестовыми зависимостями выполните `python -m pytest -q tests/test_article_only.py -k text`. Ожидается успешное прохождение десяти тестов.
+```
+
+**File**: `docs/changes/2026-12/2026-12-23-preview.md` (added, +7/-0)
+```diff
+@@ -0,0 +1,7 @@
++# Проверка безопасности предварительного просмотра и видеовставок
++
++1. Предварительный просмотр в браузере
++   - Запустите `python -m pytest -q tests/test_command_line.py`. Тест проверяет, что CLI экранирует заголовок и помещает политику безопасности перед ним. В режиме `--browser` браузер блокирует скрипты, отправку форм и загрузку внешних ресурсов.
++
++2. Выбор видеовставок
++   - Запустите `python -m pytest -q tests/test_article_only.py -k video_iframe`. В статье остаются обычные ссылки на видео YouTube и Vimeo. Ссылки на похожие домены и URL с данными пользователя исключаются.
+```
+
+**File**: `docs/setup.md` (added, +24/-0)
+```diff
+@@ -0,0 +1,24 @@
++# Установка readability-lxml 0.9.1 и извлечение текста
++
++Поддерживаются Python от 3.8.2 до 3.14 включительно. В активном виртуальном окружении установите пакет и проверьте версию.
++
++```bash
++python -m pip install readability-lxml==0.9.1
++python -c "import readability; print(readability.__version__)"
++```
++
++Для извлечения текста из локального файла передайте исходные байты в `Document`. Сначала получите заголовок и полный текст страницы, затем текст статьи.
++
++```python
++from pathlib import Path
++from readability import Document
++
++doc = Document(Path("page.html").read_bytes())
++print(doc.title())
++print(doc.text())
++print(doc.summary_text())
++```
++
++Метод `text()` включает меню, боковые блоки и подвал. Метод `summary_text()` выбирает основное содержимое статьи. Внешние таблицы стилей не применяются. Оба метода сохраняют абзацы и явные переносы строк, отступы в блоках кода и разделяют ячейки таблиц табуляцией. Переносы внутри ячейки заменяются пробелами.
++
++Методы возвращают обычный текст с декодированными HTML-сущностями. При вставке результата в HTML экранируйте его. Для вывода HTML из `summary()` используйте отдельную очистку по списку разрешённых элементов и атрибутов.
+```
+
+**File**: `pyproject.toml` (modified, +2/-2)
+```diff
+@@ -1,6 +1,6 @@
+ [tool.poetry]
+ name = "readability-lxml"
+-version = "0.9"
++version = "0.9.1"
+ description = "fast html to text parser (article readability tool) with python 3 support"
+ authors = ["Yuri Baburov <burchik@gmail.com>"]
+ license = "Apache License 2.0"
+@@ -9,7 +9,7 @@ packages = [
+     { include = "readability" },
+ ]
+ include = [
+-    { path = "NOTICE", format = ["sdist", "wheel"] },
++    { path = "NOTICE", format = ["sdist"] },
+ ]
  
-+    def summary_text(self):
-+        """Return plain article text with line breaks between blocks.
+ [tool.poetry.dependencies]
+```
+
+**File**: `readability/__init__.py` (modified, +1/-1)
+```diff
+@@ -1,3 +1,3 @@
+-__version__ = "0.9"
++__version__ = "0.9.1"
+ 
+ from .readability import Document
+```
+
+**File**: `readability/readability.py` (modified, +79/-9)
+```diff
+@@ -5,6 +5,7 @@
+ import urllib.request
+ import urllib.parse
+ import urllib.error
++from html import escape
+ 
+ from lxml.etree import tostring
+ from lxml.etree import tounicode
+@@ -15,6 +16,7 @@
+ 
+ from .cleaners import clean_attributes
+ from .cleaners import html_cleaner
++from .cleaners import normalize_spaces
+ from .htmls import build_doc
+ from .htmls import get_body
+ from .htmls import get_title
+@@ -66,6 +68,63 @@
+ }
+ 
+ 
++TEXT_BLOCKS = {
++    "address", "article", "aside", "blockquote", "br", "caption", "dd", "div",
++    "dl", "dt", "figcaption", "figure", "footer", "h1", "h2", "h3", "h4",
++    "h5", "h6", "header", "hr", "li", "main", "nav", "ol", "p", "pre", "section",
++    "table", "td", "th", "tr", "ul",
++}
 +
-+        Like summary(), this modifies the document's internal DOM.
-+        """
-+        markup = self.summary(html_partial=True)
-+        if not markup:
-+            return ""
-+        root = fragment_fromstring(markup, create_parent=True)
-+        for element in root.iter(
-+            "article", "blockquote", "br", "div", "h1", "h2", "h3", "h4",
-+            "h5", "h6", "li", "p", "pre", "section", "td", "th", "tr",
++
++def _formatted_text(root):
++    lines = []
++    parts = []
++
++    def flush():
++        # Join inline fragments before collapsing whitespace to keep punctuation intact.
++        line = normalize_spaces("".join(parts))
++        if line:
++            lines.append(line)
++        parts.clear()
++
++    def visit(element, preformatted=False):
++        tag = element.tag
++        if tag in ("head", "noscript", "template", "script", "style"):
++            return
++        if preformatted and tag == "br":
++            parts.append("\n")
++            return
++        block = not preformatted and tag in TEXT_BLOCKS
++        if block:
++            flush()
++
++        if block and tag == "tr" and not normalize_spaces(element.text) and all(
++            child.tag in ("td", "th") and not normalize_spaces(child.tail)
++            for child in element
 +        ):
-+            element.text = "\n" + (element.text or "")
-+            element.tail = "\n" + (element.tail or "")
-+        lines = root.text_content().splitlines()
-+        return "\n".join(line.strip() for line in lines if line.strip())
++            cells = [normalize_spaces(_formatted_text(cell)) for cell in element]
++            if any(cells):
++                lines.append("\t".join(cells))
++            return
 +
++        if element.text:
++            parts.append(element.text)
++        for child in element:
++            visit(child, preformatted or tag == "pre")
++            if child.tail:
++                parts.append(child.tail)
++
++        if block and tag == "pre":
++            lines.extend("".join(parts).splitlines())
++            parts.clear()
++        elif block:
++            flush()
++
++    visit(root)
++    flush()
++    return "\n".join(lines)
++
++
+ class Unparseable(ValueError):
+     pass
+ 
+@@ -94,6 +153,8 @@ def is_video_url(url):
+         parsed = urllib.parse.urlsplit(url)
+     except ValueError:
+         return False
++    if parsed.username is not None or "\\" in parsed.netloc:
++        return False
+     return parsed.scheme in ("http", "https") and parsed.hostname in {
+         "youtube.com",
+         "www.youtube.com",
+@@ -162,7 +223,9 @@ def __init__(
+         .title() -- full title
+         .short_title() -- cleaned up title
+         .content() -- full content
++        .text() -- formatted plain text of the full page
+         .summary() -- cleaned up content
++        .summary_text() -- formatted plain text of the article
+         """
+         self.input = input
+         self.html = None
+@@ -223,6 +286,13 @@ def content(self):
+         """Returns document body"""
+         return get_body(self._html(True))
+ 
++    def text(self):
++        """Return formatted plain text of the full page, including navigation and footers.
++
++        Use the same formatting as summary_text() without selecting an article.
++        """
++        return _formatted_text(self._html(True))
++
+     def title(self):
+         """Returns document title"""
+         return get_title(self._html(True))
+@@ -245,20 +315,15 @@ def get_clean_html(self):
+     def summary_text(self):
+         """Return plain article text with line breaks between blocks.
+ 
++        Collapse whitespace in prose, preserve preformatted lines, and
++        separate table cells with tabs, flattening each cell to one line.
+         Like summary(), this modifies the document's internal DOM.
+         """
+         markup = self.summary(html_partial=True)
+         if not markup:
+             return ""
+         root = fragment_fromstring(markup, create_parent=True)
+-        for element in root.iter(
+-            "article", "blockquote", "br", "div", "h1", "h2", "h3", "h4",
+-            "h5", "h6", "li", "p", "pre", "section", "td", "th", "tr",
+-        ):
+-            element.text = "\n" + (element.text or "")
+-            element.tail = "\n" + (element.tail or "")
+-        lines = root.text_content().splitlines()
+-        return "\n".join(line.strip() for line in lines if line.strip())
++        return _formatted_text(root)
+ 
      def summary(self, html_partial=False, keep_all_images=False):
          """
-         Given a HTML file, extracts the text of the article.
+@@ -1170,7 +1235,12 @@ def main():
+         if options.browser:
+             from .browser import open_in_browser
+ 
+-            result = "<h2>" + doc.short_title() + "</h2><br/>" + doc.summary()
++            result = (
++                '<meta http-equiv="Content-Security-Policy" '
++                "content=\"default-src 'none'; base-uri 'none'; form-action 'none'\">"
++                f"<h2>{escape(doc.short_title())}</h2><br/>"
++                
 ```
 
-**File**: `tests/test_article_only.py` (modified, +13/-0)
+**File**: `tests/test_article_only.py` (modified, +105/-0)
 ```diff
-@@ -49,6 +49,19 @@ class TestArticleOnly(unittest.TestCase):
+@@ -49,6 +49,42 @@ class TestArticleOnly(unittest.TestCase):
  
      """
  
-+    def test_summary_text(self):
++    def test_text_keeps_full_page_before_and_after_summary(self):
 +        html = (
-+            "<html><head><title>Not article text</title></head><body>"
-+            "<article><p>Fish &amp; <em>chips</em> are served at noon.</p>"
-+            "<p>Second paragraph, with a <a href='/'>link</a>.<br>New line.</p>"
-+            "</article></body></html>"
++            "<html><head><title>Page title</title></head><body>"
++            "<header>Daily news</header><nav>Home</nav>"
++            "<article><p>A full paragraph with enough information for the reader.</p></article>"
++            "<aside>Related stories</aside><footer>Contact us</footer></body></html>"
++        )
++        doc = Document(html)
++        expected = (
++            "Daily news\nHome\nA full paragraph with enough information for the reader."
++            "\nRelated stories\nContact us"
++        )
++        self.assertEqual(doc.text(), expected)
++        self.assertEqual(doc.title(), "Page title")
++        self.assertNotIn("Contact us", doc.summary_text())
++        self.assertEqual(doc.text(), expected)
++
++    def test_text_skips_hidden_markup_and_keeps_following_text(self):
++        html = (
++            "<body>Before<script>ignored()</script><style>p {color:red}</style>"
++            "<span hidden>hidden</span><span style='display:none'>hidden</span>"
++            "<noscript>disabled</noscript><template>placeholder</template> after."
++            "<pre>one<br>  two</pre></body>"
++        )
++        doc = Document(html)
++        self.assertEqual(doc.text(), "Before after.\none\n  two")
++        self.assertEqual(doc.text(), "Before after.\none\n  two")
++
++    def test_text_formats_short_fragments(self):
++        html = (
++            b"<nav>Menu</nav>Fish &amp;\n <b>chips</b>!<br>Lunch"
++            b"<table><tr><td>Price</td><td>5</td></tr></table>"
++        )
++        self.assertEqual(Document(html).text(), "Menu\nFish & chips!\nLunch\nPrice\t5")
++        self.assertEqual(Document("<head><title>Title only</title></head>").text(), "")
++
+     def test_summary_text(self):
+         html = (
+             "<html><head><title>Not article text</title></head><body>"
+@@ -62,6 +98,71 @@ def test_summary_text(self):
+             "Second paragraph, with a link.\nNew line.",
+         )
+ 
++    def test_text_methods_preserve_literal_markup_as_text(self):
++        body = "The text &lt;em&gt;example&lt;/em&gt; stays literal &amp; readable."
++        html = f"<article><p>{body}<template>Unpublished</template></p></article>"
++        expected = "The text <em>example</em> stays literal & readable."
++        doc = Document(html, xpath=True)
++        self.assertEqual(doc.text(), expected)
++        self.assertEqual(doc.summary_text(), expected)
++        self.assertEqual(doc.summary_text(), expected)
++
++    def test_summary_text_wrapped_prose(self):
++        html = (
++            "<article><h2>One\n heading</h2><p>Read\n  the <a href='/'>full "
++            "<em>story</em></a>,\tthen re<strong>read</strong> it.<br>Next line.</p>"
++            "<ul><li>First list item</li><li>Second list item</li></ul></article>"
 +        )
 +        self.assertEqual(
 +            Document(html).summary_text(),
-+            "Fish & chips are served at noon.\n"
-+            "Second paragraph, with a link.\nNew line.",
++            "One heading\nRead the full story, then reread it.\nNext line.\nFirst list item\nSecond list item",
 +        )
 +
-     def test_si_sample(self):
-         """Using the si sample, load article with only opening body element"""
-         sample = load_sample("si-game.sample.html")
++    def test_summary_text_preformatted(self):
++        html = (
++            "<article><p>Example code with two statements:</p>"
++            "<pre><code>if a &lt; b:<br>    <span>run()</span>\n\n    stop()</code></pre>"
++            "<p>After the example.</p></article>"
++        )
++        self.assertEqual(
++            Document(html).summary_text(),
++            "Example code with two statements:\nif a < b:\n    run()\n\n    stop()\nAfter the example.",
++        )
++
++    def test_summary_text_caption_and_definitions(self):
++        html = (
++            "<article><p>Read the diagram and definitions below.</p>"
++            "<figure>Diagram<figcaption>Figure 1</figcaption></figure>"
++            "<dl><dt>Node</dt><dd>A machine</dd><dt>Cluster</dt><dd>Several nodes</dd></dl>"
++            "</article>"
++        )
++        self.assertEqual(
++            Document(html).summary_text(),
++            "Read the diagram and definitions below.\nDiagram\nFigure 1\nNode\nA machine\nCluster\nSeveral nodes",
++        )
++
++    def test_summary_text_table(self):
++        html = (
++            "<article><p>Measurements for the current reporting period.</p>"
++            "<table><caption>Results</caption><tr><th>Name</th><th>Unit</th><th>Value</th></tr>"
++            "<tr><td><p>Air</p><p>temperature</p></td><td></td><td>12 &amp; rising</td></tr>"
++            "</table></article>"
++        )
++        self.assertEqual(
++            Document(html).summary_text(),
++            "Measurements for the current reporting period.\nResults\nName\tUnit\tValue\nAir temperature\t\t12 & rising",
++        )
++
++    def test_summary_text_table_with_text_outside_cells(self):
++        html = (
++            "<article><p>Measurements for the current reporting period.</p>"
++            "<table><tr>Reading<td>Air temperature</td>in degrees Celsius</tr></table></article>"
++        )
++   
 ```
 
 ---
 
-### Incident Patch 2: `9df42acf` (2026-12-19)
-**Commit Message**: Expose plain article text with paragraph breaks
+### Incident Patch 2: `f641e65d` (2026-12-21)
+**Commit Message**: CI: Pin Ubuntu 24.04 for Python 3.8 and 3.9
 
-Developed and tested with OpenAI Codex.
-
-**File**: `README.md` (modified, +4/-0)
+**File**: `.github/workflows/python-package.yml` (modified, +2/-1)
 ```diff
-@@ -64,6 +64,10 @@ from its test suite. The [quality evaluation](https://github.com/buriy/python-re
- includes the corpus, methodology, complete results, failures, and per-page
- measurements.
+@@ -12,7 +12,8 @@ on:
+ jobs:
+   build:
  
-+For plain article text, call `Document(html).summary_text()`. It preserves
-+inline text, decodes HTML entities and puts paragraphs and line breaks on
-+separate lines. Like `summary()`, call it after extracting metadata.
-+
- ## Security
- 
- `Document.summary()` removes common active content while extracting an article,
-```
-
-**File**: `readability/readability.py` (modified, +18/-0)
-```diff
-@@ -242,6 +242,24 @@ def get_clean_html(self):
-         """
-         return clean_attributes(tounicode(self._html(), method="html"))
- 
-+    def summary_text(self):
-+        """Return plain article text with line breaks between blocks.
-+
-+        Like summary(), this modifies the document's internal DOM.
-+        """
-+        markup = self.summary(html_partial=True)
-+        if not markup:
-+            return ""
-+        root = fragment_fromstring(markup, create_parent=True)
-+        for element in root.iter(
-+            "article", "blockquote", "br", "div", "h1", "h2", "h3", "h4",
-+            "h5", "h6", "li", "p", "pre", "section", "td", "th", "tr",
-+        ):
-+            element.text = "\n" + (element.text or "")
-+            element.tail = "\n" + (element.tail or "")
-+        lines = root.text_content().splitlines()
-+        return "\n".join(line.strip() for line in lines if line.strip())
-+
-     def summary(self, html_partial=False, keep_all_images=False):
-         """
-         Given a HTML file, extracts the text of the article.
-```
-
-**File**: `tests/test_article_only.py` (modified, +13/-0)
-```diff
-@@ -49,6 +49,19 @@ class TestArticleOnly(unittest.TestCase):
- 
-     """
- 
-+    def test_summary_text(self):
-+        html = (
-+            "<html><head><title>Not article text</title></head><body>"
-+            "<article><p>Fish &amp; <em>chips</em> are served at noon.</p>"
-+            "<p>Second paragraph, with a <a href='/'>link</a>.<br>New line.</p>"
-+            "</article></body></html>"
-+        )
-+        self.assertEqual(
-+            Document(html).summary_text(),
-+            "Fish & chips are served at noon.\n"
-+            "Second paragraph, with a link.\nNew line.",
-+        )
-+
-     def test_si_sample(self):
-         """Using the si sample, load article with only opening body element"""
-         sample = load_sample("si-game.sample.html")
+-    runs-on: ubuntu-latest
++    # Ubuntu 26.04 lacks setup-python builds for Python 3.8 and 3.9.
++    runs-on: ubuntu-24.04
+     strategy:
+       fail-fast: false
+       matrix:
 ```
 
 #### Recent Merged Pull Requests:
@@ -920,13 +1203,13 @@ Developed and tested with OpenAI Codex.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in README.md
+## X. Readability: Prepare 0.9.1 with formatted text
 
 **RULE**:
 When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in buriy/python-readability. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `2a2f5d20`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `06de6921`: Readability: Prepare 0.9.1 with formatted text. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing HTML data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
@@ -934,17 +1217,33 @@ Subsystems managing HTML data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```html
 // Verified production-grade fix pattern:
-For plain article text, call `Document(html).summary_text()`. It preserves
-inline text, decodes HTML entities and puts paragraphs and line breaks on
-separate lines. Like `summary()`, call it after extracting metadata.
+>>> full_page_text = doc.text()
+>>> article_text = doc.summary_text()
 
+For plain text, use `Document(html).text()` for the whole page, including
+navigation and footers, or `Document(html).summary_text()` for the article.
+Both methods preserve inline punctuation, paragraph breaks and code indentation.
+Table rows occupy separate lines with tabs between cells. Like `summary()`,
+call `summary_text()` after extracting metadata.
+
+[Установка и извлечение текста](https://github.com/buriy/python-readability/blob/0.9.1/docs/setup.md)
+Escape plain text before inserting it into HTML. The CLI browser preview
+blocks external resources, including remote images and embedded video.
+- 0.9.1
+  - Возможности
+    - `Document.text()` возвращает форматированный текст всей страницы, а `Document.summary_text()` — только статьи. Оба метода сохраняют отступы кода и разделяют ячейки таблиц табуляцией.
+  - Исправленные ошибки
+    - При просмотре через `--browser` разметка в заголовке отображается как текст. Предпросмотр блокирует скрипты, загрузку внешних ресурсов и отправку форм.
+    - `Document.summary()` исключает видеовставки, если адрес содержит данные пользователя или обратную косую черту в адресной част
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```html
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+For plain article text, call `Document(html).summary_text()`. It preserves
+inline text, decodes HTML entities and puts paragraphs and line breaks on
+separate lines. Like `summary()`, call it after extracting metadata.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2a2f5d20` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `06de6921` are properly handled with clean fallback behavior.

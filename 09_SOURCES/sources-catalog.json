@@ -9293,10 +9293,10 @@
     "repository": "buriy/python-readability",
     "platform": "github",
     "sourceUrl": "https://github.com/buriy/python-readability",
-    "sourceVersion": "2a2f5d20",
+    "sourceVersion": "06de6921",
     "license": "Apache-2.0",
-    "contentHash": "9f926780fff2858e56202d367f86528ef916d6eb2a57783581639016adc0ca90",
-    "lastHarvestedAt": "2026-12-21T05:29:42.063Z",
+    "contentHash": "70113e2936a90e130f547e75e7cb0ff65f809c2e034f5357a8cf0f5841bff87d",
+    "lastHarvestedAt": "2026-12-26T07:20:25.291Z",
     "learningId": "learn-github-buriy-python-readability"
   },
   "louis-cfm-coucou": {
@@ -10273,10 +10273,10 @@
     "repository": "react/react-native",
     "platform": "github",
     "sourceUrl": "https://github.com/react/react-native",
-    "sourceVersion": "4c84295a",
+    "sourceVersion": "487484e8",
     "license": "MIT",
-    "contentHash": "e42a3e967012e253f2ef3ab8a26a42dbf173fa03474737a2a47c0b09baf76ca4",
-    "lastHarvestedAt": "2026-12-23T15:57:24.568Z",
+    "contentHash": "af778d01877a181c44b73ef7196b6ed799644267e2afe7c26ae2e95c3cee891c",
+    "lastHarvestedAt": "2026-12-26T07:20:27.771Z",
     "learningId": "learn-github-react-react-native"
   },
   "faker-js-faker": {
@@ -15588,5 +15588,15 @@
     "contentHash": "39fc3af39985f0115194f4c17ff29011d0bb9368748df82f9fffc00e7a3be714",
     "lastHarvestedAt": "2026-12-26T05:06:43.325Z",
     "learningId": "learn-github-sheprd-labs-sheprd"
+  },
+  "hf-zyphra-zonos3-small": {
+    "repository": "Zyphra/ZONOS3-Small",
+    "platform": "huggingface",
+    "sourceUrl": "https://huggingface.co/Zyphra/ZONOS3-Small",
+    "sourceVersion": "hf-zyphra-zonos3-small",
+    "license": "Open-Source",
+    "contentHash": "2c1fdbd25232725a70efb815880e1a98cc792480399553d702613fd72c54b36b",
+    "lastHarvestedAt": "2026-12-26T07:20:16.661Z",
+    "learningId": "learn-huggingface-zyphra-zonos3-small"
   }
 }

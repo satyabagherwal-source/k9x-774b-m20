@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-26T07:04:30.639Z",
-  "total_records": 4826,
+  "last_updated": "2026-12-26T07:22:10.725Z",
+  "total_records": 4832,
   "domains": {
     "A": {
       "total": 62,
@@ -151,7 +151,7 @@
       ]
     },
     "D": {
-      "total": 1549,
+      "total": 1552,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1701,7 +1701,10 @@
         "DOM-D-4B9A7362",
         "domain_intelligence-research-knowledge-intelligence-ista-daslab-nemochonk-nano-95b-a7b-preview-gsq-r",
         "domain_intelligence-research-knowledge-intelligence-hf-ista-daslab-nemochonk-nano-95b-a7b-preview-gs",
-        "DOM-D-C4DDC690"
+        "DOM-D-C4DDC690",
+        "domain_intelligence-research-knowledge-intelligence-zyphra-zonos3-small-core-invariants",
+        "DOM-D-A2B9AB59",
+        "domain_intelligence-research-knowledge-intelligence-hf-zyphra-zonos3-small-learnings-core-invariants"
       ]
     },
     "E": {
@@ -2670,7 +2673,7 @@
       ]
     },
     "H": {
-      "total": 1313,
+      "total": 1314,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3984,11 +3987,12 @@
         "domain_intelligence-technical-construction-intelligence-authelia-authelia-learnings-core-invariants",
         "domain_intelligence-technical-construction-intelligence-joreilly-confetti-core-invariants",
         "domain_intelligence-technical-construction-intelligence-joreilly-confetti-learnings-core-invariants",
-        "DOM-H-FC48C46A"
+        "DOM-H-FC48C46A",
+        "DOM-H-2C1F546E"
       ]
     },
     "I": {
-      "total": 286,
+      "total": 288,
       "record_ids": [
         "DOM-I-16F011E5",
         "DOM-I-BF0A22A6",
@@ -4275,7 +4279,9 @@
         "DOM-I-005EF1FB",
         "domain_intelligence-content-information-intelligence-mohamedrejeb-calf-core-invariants",
         "DOM-I-067E2BC6",
-        "domain_intelligence-content-information-intelligence-mohamedrejeb-calf-learnings-core-invariants"
+        "domain_intelligence-content-information-intelligence-mohamedrejeb-calf-learnings-core-invariants",
+        "domain_intelligence-content-information-intelligence-buriy-python-readability-core-invariants",
+        "domain_intelligence-content-information-intelligence-buriy-python-readability-learnings-core-invaria"
       ]
     },
     "J": {
@@ -11775,8 +11781,8 @@
       "title": "Technical Construction Intelligence: react/react-native Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-react-react-native-technical-construction-intelligence-react-react-native-core-i.md",
       "repository": "react/react-native",
-      "content_hash": "0d3b5306a5a196804e6351ec9707f5908d8841a4bd215e1c526dcf98f3ec5705",
-      "created_at": "2026-12-23T15:57:25.601Z"
+      "content_hash": "2db44b5f8e88ddb7bf0ac7ac621879f67e7ef4ea7e8564bdb2e8a54467375a14",
+      "created_at": "2026-12-26T07:20:28.760Z"
     },
     "domain_intelligence-architecture-intelligence-mixelpixx-kicad-mcp-server-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-mixelpixx-kicad-mcp-server-learnings-core-invariants",
@@ -28902,8 +28908,8 @@
       "title": "Technical Construction Intelligence: react-react-native-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-react-react-native-learnings-technical-construction-intelligence-react-react-nat.md",
       "repository": "react-react-native-learnings",
-      "content_hash": "408ba93c181d70bfb0be89462044b653d68631c0a52f7f9ad3cfb05fc9158302",
-      "created_at": "2026-12-23T15:58:17.894Z"
+      "content_hash": "1abdf02ad798410298076b85bd2026433c3cf6d5182c4b2e3b3204d226d4f10d",
+      "created_at": "2026-12-26T07:22:10.725Z"
     },
     "domain_intelligence-quality-verification-intelligence-mswjs-msw-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-mswjs-msw-core-invariants",
@@ -87823,6 +87829,126 @@
       "repository": "signerlabs-shipswift-learnings",
       "content_hash": "92c917f607b32c38204ade81c76d26abd93b09ac0044c15749d17c30cca3df40",
       "created_at": "2026-12-26T07:04:30.639Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-zyphra-zonos3-small-core-invariants": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-zyphra-zonos3-small-core-invariants",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: Zyphra/ZONOS3-Small Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-zyphra-zonos3-small-research-knowledge-intelligence-zyphra-zonos3-small-core-.md",
+      "repository": "Zyphra/ZONOS3-Small",
+      "content_hash": "bcab0ee2786d782a940d51e99dfbadd57b7b0b18ffd83a1fc0181b92501a37aa",
+      "created_at": "2026-12-26T07:20:17.224Z"
+    },
+    "domain_intelligence-content-information-intelligence-buriy-python-readability-core-invariants": {
+      "record_id": "domain_intelligence-content-information-intelligence-buriy-python-readability-core-invariants",
+      "domain_letter": "I",
+      "title": "Content & Information Intelligence: buriy/python-readability Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-buriy-python-readability-content-information-intelligence-buriy-python-readabili.md",
+      "repository": "buriy/python-readability",
+      "content_hash": "24091cbbddcbdd80fd035e967e068badab6a4c0acb266c075ec13494996b452d",
+      "created_at": "2026-12-26T07:20:26.388Z"
+    },
+    "DOM-D-A2B9AB59": {
+      "record_id": "DOM-D-A2B9AB59",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "M",
+          "id": "feedback_evolution",
+          "name": "Feedback & Evolution Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): Zyphra/ZONOS3-Small",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-zyphra-zonos3-small-learnings.md`  \n> **Source**: huggingface ([https://huggingface.co/Zyphra/ZONOS3-Small](https://huggingface.co/Zyphra/ZONOS3-Small))  \n> **Source Version**: `hf-zyphra-zo`  \n> **License**: Open-Source  \n> **Synthesized By",
+      "content_hash": "95c5f317eb28fbe22a452fcb52aae6d1aff34e83b6d874af56ddcba1f32dcc11",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-zyphra-zonos3-small-learnings.md`  \n> **Source**: huggingface ([https://huggingfa -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-zyphra-zonos3-small-learnings.md`  \n> **Source**: huggingface ([https://huggingfa",
+      "provenance": {
+        "source_uri": "project://hf-zyphra-zonos3-small/hf-zyphra-zonos3-small-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-26T07:20:32.376Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-zyphra-zonos3-small)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of hf-zyphra-zonos3-small"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "M"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.75,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-26T07:21:11.966Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-zyphra-zonos3-small-learnings-core-invariants": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-hf-zyphra-zonos3-small-learnings-core-invariants",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: hf-zyphra-zonos3-small-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-zyphra-zonos3-small-learnings-research-knowledge-intelligence-hf-zyphra-zonos.md",
+      "repository": "hf-zyphra-zonos3-small-learnings",
+      "content_hash": "ae44cd2a3ca52a401f98663367b0f6915b2c3083cfc0995522e08f7d297fab45",
+      "created_at": "2026-12-26T07:21:13.117Z"
+    },
+    "domain_intelligence-content-information-intelligence-buriy-python-readability-learnings-core-invaria": {
+      "record_id": "domain_intelligence-content-information-intelligence-buriy-python-readability-learnings-core-invaria",
+      "domain_letter": "I",
+      "title": "Content & Information Intelligence: buriy-python-readability-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-buriy-python-readability-learnings-content-information-intelligence-buriy-python.md",
+      "repository": "buriy-python-readability-learnings",
+      "content_hash": "a764cbd6e70803e0d5d4fd1d7cf3132508cfe7f68ab44d3f4f808bbcde5ac23c",
+      "created_at": "2026-12-26T07:21:17.079Z"
+    },
+    "DOM-H-2C1F546E": {
+      "record_id": "DOM-H-2C1F546E",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "G",
+          "id": "architecture",
+          "name": "Architecture Intelligence"
+        }
+      ],
+      "title": "[Android] Cache the Switch measurement instead of building a switch for every me",
+      "content": "When implementing operations in `packages/react-native/ReactAndroid/src/main/java/com/facebook/react/views/switchview/ReactSwitchManager.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in react/react-native. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "740c552a38784ffd8150d530072298f29f03c1511c20ceb13301ee3827ecd0f2",
+      "summary": "Prevents defects observed in production commit `487484e8`: [Android] Cache the Switch measurement instead of building a switch for every mea -> When implementing operations in `packages/react-native/ReactAndroid/src/main/java/com/facebook/react/views/switchview/ReactSwitchManager.kt`",
+      "provenance": {
+        "source_uri": "project://react-react-native/react-react-native-learnings.md",
+        "source_version": "487484e8",
+        "observed_at": "2026-12-26T07:20:25.318Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (react-react-native)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of react-react-native"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "G"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.86,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-26T07:22:07.822Z"
     }
   }
 }

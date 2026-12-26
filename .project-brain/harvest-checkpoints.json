@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-26T07:03:49.433Z",
+  "last_updated": "2026-12-26T07:20:27.784Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -13986,14 +13986,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-buriy-python-readability",
-      "content_hash": "9f926780fff2858e56202d367f86528ef916d6eb2a57783581639016adc0ca90",
-      "verified_at": "2026-12-21T05:29:42.074Z",
+      "content_hash": "70113e2936a90e130f547e75e7cb0ff65f809c2e034f5357a8cf0f5841bff87d",
+      "verified_at": "2026-12-26T07:20:25.304Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-21T05:29:42.074Z"
+      "last_updated": "2026-12-26T07:20:25.304Z"
     },
     "Louis-CFM/coucou": {
       "repository": "Louis-CFM/coucou",
@@ -15426,14 +15426,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-react-react-native",
-      "content_hash": "e42a3e967012e253f2ef3ab8a26a42dbf173fa03474737a2a47c0b09baf76ca4",
-      "verified_at": "2026-12-23T15:57:24.581Z",
+      "content_hash": "af778d01877a181c44b73ef7196b6ed799644267e2afe7c26ae2e95c3cee891c",
+      "verified_at": "2026-12-26T07:20:27.783Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-23T15:57:24.581Z"
+      "last_updated": "2026-12-26T07:20:27.783Z"
     },
     "faker-js/faker": {
       "repository": "faker-js/faker",
@@ -23594,6 +23594,21 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2026-12-26T05:06:43.339Z"
+    },
+    "Zyphra/ZONOS3-Small": {
+      "repository": "Zyphra/ZONOS3-Small",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-huggingface-zyphra-zonos3-small",
+      "content_hash": "2c1fdbd25232725a70efb815880e1a98cc792480399553d702613fd72c54b36b",
+      "verified_at": "2026-12-26T07:20:16.675Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-12-26T07:20:16.675Z"
     }
   },
   "repos": {
