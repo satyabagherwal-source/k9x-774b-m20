@@ -21998,3 +21998,8 @@ Every entry in this ledger must capture:
 | `learn-github-appwrite-appwrite` | `https://github.com/appwrite/appwrite` | `c53dfd56` | Multi-dimensional audit evidence | 2026-12-26T08:46:13.189Z |
 | `learn-github-lapce-lapce` | `https://github.com/lapce/lapce` | `c36b11f7` | Multi-dimensional audit evidence | 2026-12-26T08:51:42.184Z |
 | `learn-dom-k-db0a2c84` | `project://appwrite-appwrite` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/appwrite-appwrite-learnings.md` | 2026-12-26T08:52:29.675Z |
+| `learn-github-laurent22-joplin` | `https://github.com/laurent22/joplin` | `f4f74e46` | Multi-dimensional audit evidence | 2026-12-26T09:23:23.659Z |
+| `learn-huggingface-cross-encoder-ms-marco-minilm-l6-v2` | `https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2` | `hf-cross-e` | Multi-dimensional audit evidence | 2026-12-26T09:23:52.039Z |
+| `learn-dom-f-743e1b95` | `project://hf-cross-encoder-ms-marco-minilm-l6-v2` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-cross-encoder-ms-marco-minilm-l6-v2-learnings.md` | 2026-12-26T09:24:31.554Z |
+| `learn-dom-f-86b26974` | `project://laurent22-joplin` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/laurent22-joplin-learnings.md` | 2026-12-26T09:25:18.989Z |
+| `learn-dom-k-9f279207` | `project://laurent22-joplin` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/laurent22-joplin-learnings.md` | 2026-12-26T09:26:19.937Z |

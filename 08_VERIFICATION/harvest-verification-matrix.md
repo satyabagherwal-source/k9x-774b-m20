@@ -21965,3 +21965,8 @@
 | `CYCLE-20261226-DBCU` | `2026-12-26T08:46:13.182Z` | `appwrite/appwrite` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16018, Rule 16019, Rule 16020` | Yes (`804f9352...`) |
 | `CYCLE-20261226-KD7L` | `2026-12-26T08:51:42.177Z` | `lapce/lapce` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16021` | Yes (`fbf9840e...`) |
 | `CYCLE-2026-12-26-PROJ-EVOLVE` | `2026-12-26T08:52:29.675Z` | `appwrite-appwrite` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-DB0A2C84` [Domain K] | Yes (`080ddce7...`) |
+| `CYCLE-20261226-P4ED` | `2026-12-26T09:23:23.653Z` | `laurent22/joplin` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16022, Rule 16023, Rule 16024` | Yes (`49b06d39...`) |
+| `CYCLE-20261226-PQAP` | `2026-12-26T09:23:52.033Z` | `cross-encoder/ms-marco-MiniLM-L6-v2` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16025, Rule 16026` | Yes (`7e4cf0b6...`) |
+| `CYCLE-2026-12-26-PROJ-EVOLVE` | `2026-12-26T09:24:31.554Z` | `hf-cross-encoder-ms-marco-minilm-l6-v2` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-F-743E1B95` [Domain F] | Yes (`5b3d6041...`) |
+| `CYCLE-2026-12-26-PROJ-EVOLVE` | `2026-12-26T09:25:18.989Z` | `laurent22-joplin` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-F-86B26974` [Domain F] | Yes (`b918f49d...`) |
+| `CYCLE-2026-12-26-PROJ-EVOLVE` | `2026-12-26T09:26:19.937Z` | `laurent22-joplin` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-9F279207` [Domain K] | Yes (`d96d95a3...`) |

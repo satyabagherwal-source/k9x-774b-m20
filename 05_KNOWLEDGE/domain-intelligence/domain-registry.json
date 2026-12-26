@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-26T08:52:32.512Z",
-  "total_records": 4833,
+  "last_updated": "2026-12-26T09:26:30.336Z",
+  "total_records": 4838,
   "domains": {
     "A": {
       "total": 62,
@@ -1717,7 +1717,7 @@
       ]
     },
     "F": {
-      "total": 232,
+      "total": 236,
       "record_ids": [
         "DOM-F-C060CCE1",
         "DOM-F-83D565C2",
@@ -1950,7 +1950,11 @@
         "domain_intelligence-design-intelligence-sheprd-labs-sheprd-core-invariants",
         "domain_intelligence-design-intelligence-sheprd-labs-sheprd-learnings-core-invariants",
         "domain_intelligence-design-intelligence-signerlabs-shipswift-core-invariants",
-        "domain_intelligence-design-intelligence-signerlabs-shipswift-learnings-core-invariants"
+        "domain_intelligence-design-intelligence-signerlabs-shipswift-learnings-core-invariants",
+        "domain_intelligence-design-intelligence-cross-encoder-ms-marco-minilm-l6-v2-core-invariants",
+        "DOM-F-743E1B95",
+        "domain_intelligence-design-intelligence-hf-cross-encoder-ms-marco-minilm-l6-v2-learnings-core-invari",
+        "DOM-F-86B26974"
       ]
     },
     "G": {
@@ -4398,7 +4402,7 @@
       ]
     },
     "K": {
-      "total": 405,
+      "total": 406,
       "record_ids": [
         "DOM-K-353B93D6",
         "DOM-K-76C43650",
@@ -4804,7 +4808,8 @@
         "domain_intelligence-quality-verification-intelligence-cachix-devenv-core-invariants",
         "DOM-K-27D8CCA3",
         "domain_intelligence-quality-verification-intelligence-cachix-devenv-learnings-core-invariants",
-        "DOM-K-DB0A2C84"
+        "DOM-K-DB0A2C84",
+        "DOM-K-9F279207"
       ]
     },
     "L": {
@@ -12190,8 +12195,8 @@
       "title": "Technical Construction Intelligence: laurent22/joplin Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-laurent22-joplin-technical-construction-intelligence-laurent22-joplin-core-invar.md",
       "repository": "laurent22/joplin",
-      "content_hash": "38ea0d4817e420a49180150ce201f27478da656aa81a6a6c87bf7f2d48888854",
-      "created_at": "2026-12-23T17:26:52.194Z"
+      "content_hash": "dcc6a732f596a5558d99ede1feaafc94b1c5b7e19ae92eba4667c53b296b0e76",
+      "created_at": "2026-12-26T09:23:25.624Z"
     },
     "domain_intelligence-technical-construction-intelligence-freenet-freenet-core-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-freenet-freenet-core-core-invariants",
@@ -12268,8 +12273,8 @@
       "title": "Technical Construction Intelligence: laurent22-joplin-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-laurent22-joplin-learnings-technical-construction-intelligence-laurent22-joplin-.md",
       "repository": "laurent22-joplin-learnings",
-      "content_hash": "5fa48a3887940e82561c89bd69fe7b62556c1f694b41acd296ea87ec6f25bc14",
-      "created_at": "2026-12-23T17:27:06.459Z"
+      "content_hash": "76ad50fbb62092349de7e3b62a9b069f8834f513ab4152531121cf23a5b9d0ec",
+      "created_at": "2026-12-26T09:26:25.595Z"
     },
     "domain_intelligence-technical-construction-intelligence-freenet-freenet-core-learnings-core-invarian": {
       "record_id": "domain_intelligence-technical-construction-intelligence-freenet-freenet-core-learnings-core-invarian",
@@ -85929,8 +85934,8 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-zseven-w-openpencil-learnings-quality-verification-intelligence-zseven-w-openpen.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "c1723b96b7b5009f67958ee176b6f69014a5004294f0774e65d7685d593e086f",
-      "created_at": "2026-12-26T06:26:13.969Z"
+      "content_hash": "4b78fe4868243ec0d032189e1b053522c03112bc56a38c2fa21da9be6cca0107",
+      "created_at": "2026-12-26T09:26:30.336Z"
     },
     "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar": {
       "record_id": "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar",
@@ -87984,6 +87989,126 @@
       "confidence": 1,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-26T08:52:29.582Z"
+    },
+    "domain_intelligence-design-intelligence-cross-encoder-ms-marco-minilm-l6-v2-core-invariants": {
+      "record_id": "domain_intelligence-design-intelligence-cross-encoder-ms-marco-minilm-l6-v2-core-invariants",
+      "domain_letter": "F",
+      "title": "Design Intelligence: cross-encoder/ms-marco-MiniLM-L6-v2 Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-hf-cross-encoder-ms-marco-minilm-l6-v2-design-intelligence-cross-encoder-ms-marc.md",
+      "repository": "cross-encoder/ms-marco-MiniLM-L6-v2",
+      "content_hash": "12638ec138b9993d5174033a76178c073af311aed790d6249a85b8e0cd208582",
+      "created_at": "2026-12-26T09:23:52.837Z"
+    },
+    "DOM-F-743E1B95": {
+      "record_id": "DOM-F-743E1B95",
+      "domain_letter": "F",
+      "domain_id": "design",
+      "domain_name": "Design Intelligence",
+      "secondary_domains": [],
+      "title": "Silent Degradation from Missing Segment IDs in Pure Transformers Usage (BUG-CE-01)",
+      "content": "High-level string formatting must never be used to construct compound inputs for transformer models that maintain non-zero `type_vocab_size`. Tokenizer call signatures must receive the constituents as distinct positional/keyword arguments.",
+      "content_hash": "5b3d6041b5ecf317531e44312209d1e143a402d4429569470304d522f8d0c8b3",
+      "summary": "The model configuration specifies `\"type_vocab_size\": 2`. In BERT, token embeddings are summed with segment embeddings. When using string co -> High-level string formatting must never be used to construct compound inputs for transformer models that maintain non-zero `type_vocab_size`",
+      "provenance": {
+        "source_uri": "project://hf-cross-encoder-ms-marco-minilm-l6-v2/hf-cross-encoder-ms-marco-minilm-l6-v2-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-26T09:23:56.743Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-cross-encoder-ms-marco-minilm-l6-v2)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "`README.md` Section *Usage with Transformers*:"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.75,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-26T09:24:31.456Z"
+    },
+    "domain_intelligence-design-intelligence-hf-cross-encoder-ms-marco-minilm-l6-v2-learnings-core-invari": {
+      "record_id": "domain_intelligence-design-intelligence-hf-cross-encoder-ms-marco-minilm-l6-v2-learnings-core-invari",
+      "domain_letter": "F",
+      "title": "Design Intelligence: hf-cross-encoder-ms-marco-minilm-l6-v2-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-hf-cross-encoder-ms-marco-minilm-l6-v2-learnings-design-intelligence-hf-cross-en.md",
+      "repository": "hf-cross-encoder-ms-marco-minilm-l6-v2-learnings",
+      "content_hash": "67dcd8e9f81cbda49b05f829b3c00ea7e8ffb5afe7a4fb633908ea3601e3e424",
+      "created_at": "2026-12-26T09:24:33.318Z"
+    },
+    "DOM-F-86B26974": {
+      "record_id": "DOM-F-86B26974",
+      "domain_letter": "F",
+      "domain_id": "design",
+      "domain_name": "Design Intelligence",
+      "secondary_domains": [],
+      "title": "Subpixel Native Checkbox Clipping Under Windows DirectWrite (BUG-DESKTOP-17417)",
+      "content": "Never use CSS transforms for subpixel typographical nudges of native form controls inside continuous text layout engines; use `position: relative` with `top`/`bottom` offsets.",
+      "content_hash": "b918f49d534c299db2cbeca6a5ff31351aee48b6e4f304786478aba769912494",
+      "summary": "The stylesheet applied `transform: translateY(calc(-0.1em - 1px))` to the `<input type=\"checkbox\">` elements to compensate for font baseline -> Never use CSS transforms for subpixel typographical nudges of native form controls inside continuous text layout engines; use `position: rel",
+      "provenance": {
+        "source_uri": "project://laurent22-joplin/laurent22-joplin-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-26T09:24:34.264Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (laurent22-joplin)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Commit `c2515e5b`, PR #17417."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-26T09:25:18.896Z"
+    },
+    "DOM-K-9F279207": {
+      "record_id": "DOM-K-9F279207",
+      "domain_letter": "K",
+      "domain_id": "quality_verification",
+      "domain_name": "Quality & Verification Intelligence",
+      "secondary_domains": [],
+      "title": "Silent Data Overwrite via Front Matter ID Collisions (BUG-IMPORT-17422)",
+      "content": "External metadata must never be allowed to dictate primary key upsert mechanics without collision isolation.",
+      "content_hash": "d96d95a36cb2add125ebf24b2a90cbb8f8ada84a22a4e85b33d6acd06ecf7c77",
+      "summary": "The import service lacked an existence verification check for front matter IDs. It treated external front matter IDs as authoritative primar -> External metadata must never be allowed to dictate primary key upsert mechanics without collision isolation.",
+      "provenance": {
+        "source_uri": "project://laurent22-joplin/laurent22-joplin-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-26T09:24:34.264Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (laurent22-joplin)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "PR #17452, Issue #17422. Test file: `InteropService_Importer_Md_frontmatter.test.ts`."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-26T09:26:19.845Z"
     }
   }
 }

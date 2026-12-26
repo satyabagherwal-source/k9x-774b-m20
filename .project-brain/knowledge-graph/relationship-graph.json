@@ -2,19 +2,19 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-26T08:52:29.668Z",
+  "updated_at": "2026-12-26T09:26:19.932Z",
   "statistics": {
-    "total_nodes": 1241,
+    "total_nodes": 1244,
     "total_edges": 438,
     "domain_distribution": {
       "D": 588,
       "M": 1,
       "H": 336,
       "J": 43,
-      "K": 112,
+      "K": 113,
       "L": 35,
       "G": 1,
-      "F": 75,
+      "F": 77,
       "B": 18,
       "E": 3,
       "I": 27,
@@ -27668,6 +27668,72 @@
       ],
       "created_at": "2026-12-26T08:52:29.668Z",
       "updated_at": "2026-12-26T08:52:29.668Z"
+    },
+    "DOM-F-743E1B95": {
+      "id": "DOM-F-743E1B95",
+      "domain": "F",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Silent Degradation from Missing Segment IDs in Pure Transformers Usage (BUG-CE-01)",
+      "summary": "The model configuration specifies `\"type_vocab_size\": 2`. In BERT, token embeddings are summed with segment embeddings. When using string co -> High-level string formatting must never be used to construct compound inputs for transformer models that maintain non-zero `type_vocab_size`",
+      "confidence": 0.75,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://hf-cross-encoder-ms-marco-minilm-l6-v2/hf-cross-encoder-ms-marco-minilm-l6-v2-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-26T09:23:56.743Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-cross-encoder-ms-marco-minilm-l6-v2)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "F",
+        "Design Intelligence"
+      ],
+      "created_at": "2026-12-26T09:24:31.549Z",
+      "updated_at": "2026-12-26T09:24:31.549Z"
+    },
+    "DOM-F-86B26974": {
+      "id": "DOM-F-86B26974",
+      "domain": "F",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Subpixel Native Checkbox Clipping Under Windows DirectWrite (BUG-DESKTOP-17417)",
+      "summary": "The stylesheet applied `transform: translateY(calc(-0.1em - 1px))` to the `<input type=\"checkbox\">` elements to compensate for font baseline -> Never use CSS transforms for subpixel typographical nudges of native form controls inside continuous text layout engines; use `position: rel",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://laurent22-joplin/laurent22-joplin-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-26T09:24:34.264Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (laurent22-joplin)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "F",
+        "Design Intelligence"
+      ],
+      "created_at": "2026-12-26T09:25:18.983Z",
+      "updated_at": "2026-12-26T09:25:18.983Z"
+    },
+    "DOM-K-9F279207": {
+      "id": "DOM-K-9F279207",
+      "domain": "K",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Silent Data Overwrite via Front Matter ID Collisions (BUG-IMPORT-17422)",
+      "summary": "The import service lacked an existence verification check for front matter IDs. It treated external front matter IDs as authoritative primar -> External metadata must never be allowed to dictate primary key upsert mechanics without collision isolation.",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://laurent22-joplin/laurent22-joplin-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-26T09:24:34.264Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (laurent22-joplin)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "K",
+        "Quality & Verification Intelligence"
+      ],
+      "created_at": "2026-12-26T09:26:19.932Z",
+      "updated_at": "2026-12-26T09:26:19.932Z"
     }
   },
   "edges": [

@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-26T08:51:42.192Z",
-  "total_cycles_completed": 20604,
-  "total_learnings_persisted": 20604,
-  "total_rules_promoted": 17329,
+  "last_updated": "2026-12-26T09:23:52.046Z",
+  "total_cycles_completed": 20606,
+  "total_learnings_persisted": 20606,
+  "total_rules_promoted": 17334,
   "history": [
-    {
-      "timestamp": "2026-12-25T03:04:16.530Z",
-      "repository": "LiquidAI/LFM2.5-24B-A2B",
-      "learningId": "learn-huggingface-liquidai-lfm2-5-24b-a2b",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-25T03:04:20.077Z",
-      "repository": "biomejs/biome",
-      "learningId": "learn-github-biomejs-biome",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-25T03:04:24.110Z",
       "repository": "meshtastic/Meshtastic-Android",
@@ -1403,6 +1389,20 @@
       "repository": "lapce/lapce",
       "learningId": "learn-github-lapce-lapce",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-26T09:23:23.666Z",
+      "repository": "laurent22/joplin",
+      "learningId": "learn-github-laurent22-joplin",
+      "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-26T09:23:52.046Z",
+      "repository": "cross-encoder/ms-marco-MiniLM-L6-v2",
+      "learningId": "learn-huggingface-cross-encoder-ms-marco-minilm-l6-v2",
+      "promotedRulesCount": 2,
       "status": "PROMOTED"
     }
   ]

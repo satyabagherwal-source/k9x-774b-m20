@@ -155,8 +155,8 @@
     "sourceUrl": "https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2",
     "sourceVersion": "hf-cross-encoder-ms-marco-minilm-l6-v2",
     "license": "Open-Source",
-    "contentHash": "53102727514c3b77b179fef8f68bb9fdd94474828ce0388b69e37c4af84efb81",
-    "lastHarvestedAt": "2026-12-23T17:08:59.648Z",
+    "contentHash": "7e4cf0b6b181fde608700bac2e7533f97ea1e35d6d317f7cb9029a581e814446",
+    "lastHarvestedAt": "2026-12-26T09:23:52.039Z",
     "learningId": "learn-huggingface-cross-encoder-ms-marco-minilm-l6-v2"
   },
   "hf-baai-bge-small-en-v1.5": {
@@ -10313,10 +10313,10 @@
     "repository": "laurent22/joplin",
     "platform": "github",
     "sourceUrl": "https://github.com/laurent22/joplin",
-    "sourceVersion": "745a3c7a",
+    "sourceVersion": "f4f74e46",
     "license": "NOASSERTION",
-    "contentHash": "3e965043e2a0e58a59ba02f576d0f9cc5caea5ef00b157f244800ca5088308c1",
-    "lastHarvestedAt": "2026-12-23T17:26:51.470Z",
+    "contentHash": "49b06d39d1aaebad1e8818ba342ba096ef87de9bbe73cc9c99893ccb1b62702f",
+    "lastHarvestedAt": "2026-12-26T09:23:23.659Z",
     "learningId": "learn-github-laurent22-joplin"
   },
   "appwrite-appwrite": {

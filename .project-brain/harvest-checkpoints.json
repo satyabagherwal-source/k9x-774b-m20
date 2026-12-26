@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-26T08:51:42.197Z",
+  "last_updated": "2026-12-26T09:23:52.051Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -96,14 +96,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-cross-encoder-ms-marco-minilm-l6-v2",
-      "content_hash": "53102727514c3b77b179fef8f68bb9fdd94474828ce0388b69e37c4af84efb81",
-      "verified_at": "2026-12-23T17:08:59.658Z",
+      "content_hash": "7e4cf0b6b181fde608700bac2e7533f97ea1e35d6d317f7cb9029a581e814446",
+      "verified_at": "2026-12-26T09:23:52.050Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-23T17:08:59.658Z"
+      "last_updated": "2026-12-26T09:23:52.050Z"
     },
     "epicweb-dev/advanced-react-patterns": {
       "repository": "epicweb-dev/advanced-react-patterns",
@@ -15486,14 +15486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-laurent22-joplin",
-      "content_hash": "3e965043e2a0e58a59ba02f576d0f9cc5caea5ef00b157f244800ca5088308c1",
-      "verified_at": "2026-12-23T17:26:51.479Z",
+      "content_hash": "49b06d39d1aaebad1e8818ba342ba096ef87de9bbe73cc9c99893ccb1b62702f",
+      "verified_at": "2026-12-26T09:23:23.670Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-23T17:26:51.479Z"
+      "last_updated": "2026-12-26T09:23:23.670Z"
     },
     "appwrite/appwrite": {
       "repository": "appwrite/appwrite",
