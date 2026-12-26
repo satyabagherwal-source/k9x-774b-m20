@@ -1,38 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-26T08:11:12.115Z",
-  "total_cycles_completed": 20600,
-  "total_learnings_persisted": 20600,
-  "total_rules_promoted": 17324,
+  "last_updated": "2026-12-26T08:51:42.192Z",
+  "total_cycles_completed": 20604,
+  "total_learnings_persisted": 20604,
+  "total_rules_promoted": 17329,
   "history": [
-    {
-      "timestamp": "2026-12-25T02:47:33.037Z",
-      "repository": "codewhale-hq/Codewhale",
-      "learningId": "learn-github-codewhale-hq-codewhale",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-25T02:47:38.511Z",
-      "repository": "MohamedRejeb/compose-rich-editor",
-      "learningId": "learn-github-mohamedrejeb-compose-rich-editor",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-25T02:47:41.528Z",
-      "repository": "moby/buildkit",
-      "learningId": "learn-github-moby-buildkit",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-25T02:47:42.785Z",
-      "repository": "RustCrypto/hashes",
-      "learningId": "learn-github-rustcrypto-hashes",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-25T03:04:16.530Z",
       "repository": "LiquidAI/LFM2.5-24B-A2B",
@@ -1403,6 +1375,34 @@
       "repository": "abenzerps/Qwen-Image-2.1-Turbo-Quantized",
       "learningId": "learn-huggingface-abenzerps-qwen-image-2-1-uncensored-gguf",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-26T08:41:17.297Z",
+      "repository": "sentence-transformers/all-MiniLM-L6-v2",
+      "learningId": "learn-huggingface-sentence-transformers-all-minilm-l6-v2",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-26T08:41:51.276Z",
+      "repository": "milvus-io/milvus",
+      "learningId": "learn-github-milvus-io-milvus",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-26T08:46:13.197Z",
+      "repository": "appwrite/appwrite",
+      "learningId": "learn-github-appwrite-appwrite",
+      "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-26T08:51:42.192Z",
+      "repository": "lapce/lapce",
+      "learningId": "learn-github-lapce-lapce",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

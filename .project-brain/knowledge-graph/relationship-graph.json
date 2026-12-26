@@ -2,16 +2,16 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-26T07:22:08.005Z",
+  "updated_at": "2026-12-26T08:52:29.668Z",
   "statistics": {
-    "total_nodes": 1240,
+    "total_nodes": 1241,
     "total_edges": 438,
     "domain_distribution": {
       "D": 588,
       "M": 1,
       "H": 336,
       "J": 43,
-      "K": 111,
+      "K": 112,
       "L": 35,
       "G": 1,
       "F": 75,
@@ -27646,6 +27646,28 @@
       ],
       "created_at": "2026-12-26T07:22:08.005Z",
       "updated_at": "2026-12-26T07:22:08.005Z"
+    },
+    "DOM-K-DB0A2C84": {
+      "id": "DOM-K-DB0A2C84",
+      "domain": "K",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Etsy OAuth2 API Key Authentication Header Omission (BUG-AUTH-02)",
+      "summary": "The developer implemented the standard OAuth2 Bearer token header (`Authorization: Bearer <token>`) but omitted Etsy’s mandatory requirement -> Standard OAuth2 protocol conformance at the transport layer does not guarantee third-party provider compliance. API client integrations must",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://appwrite-appwrite/appwrite-appwrite-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-26T08:51:50.088Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (appwrite-appwrite)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "K",
+        "Quality & Verification Intelligence"
+      ],
+      "created_at": "2026-12-26T08:52:29.668Z",
+      "updated_at": "2026-12-26T08:52:29.668Z"
     }
   },
   "edges": [

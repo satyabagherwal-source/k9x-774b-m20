@@ -145,8 +145,8 @@
     "sourceUrl": "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2",
     "sourceVersion": "hf-sentence-transformers-all-minilm-l6-v2",
     "license": "Open-Source",
-    "contentHash": "9bb1e2fb2eb514664b20682c0efd1aed412e92a464927aa514230245b473f1db",
-    "lastHarvestedAt": "2026-12-23T16:55:55.238Z",
+    "contentHash": "faaded48fd53b04f72a6c4cd03828755c9a39247c0f064b81018c94040e84dce",
+    "lastHarvestedAt": "2026-12-26T08:41:17.288Z",
     "learningId": "learn-huggingface-sentence-transformers-all-minilm-l6-v2"
   },
   "hf-cross-encoder-ms-marco-minilm-l6-v2": {
@@ -6673,10 +6673,10 @@
     "repository": "milvus-io/milvus",
     "platform": "github",
     "sourceUrl": "https://github.com/milvus-io/milvus",
-    "sourceVersion": "6f883e0c",
+    "sourceVersion": "ef370260",
     "license": "Apache-2.0",
-    "contentHash": "49d5d325f1a918b50780415b6847023471a6b22818cb56ecf31f7ec8ebcbb47e",
-    "lastHarvestedAt": "2026-12-25T01:06:44.949Z",
+    "contentHash": "b6a3af8a4f9a0ad213d952f25bcf6211fb91b43a7053d78d0b402ab973f58644",
+    "lastHarvestedAt": "2026-12-26T08:41:51.267Z",
     "learningId": "learn-github-milvus-io-milvus"
   },
   "ynqa-jnv": {
@@ -7913,10 +7913,10 @@
     "repository": "lapce/lapce",
     "platform": "github",
     "sourceUrl": "https://github.com/lapce/lapce",
-    "sourceVersion": "17e106ff",
+    "sourceVersion": "c36b11f7",
     "license": "Apache-2.0",
-    "contentHash": "5f6b6a7abc5c15db5403c1be4bfdef9c5c5f9800fc837322fffce6ce33de6bd6",
-    "lastHarvestedAt": "2026-12-25T15:28:51.888Z",
+    "contentHash": "fbf9840e644fac95439f51495b9412b0f4854f96f13cea99d3d9079c3632dc0b",
+    "lastHarvestedAt": "2026-12-26T08:51:42.184Z",
     "learningId": "learn-github-lapce-lapce"
   },
   "sindresorhus-gifski": {
@@ -10323,10 +10323,10 @@
     "repository": "appwrite/appwrite",
     "platform": "github",
     "sourceUrl": "https://github.com/appwrite/appwrite",
-    "sourceVersion": "300e8c5d",
+    "sourceVersion": "c53dfd56",
     "license": "BSD-3-Clause",
-    "contentHash": "9ba1ecb5600927cf6ae40e4b71caa7b399257360247ea9063351cdab52a19ac1",
-    "lastHarvestedAt": "2026-12-23T17:09:08.301Z",
+    "contentHash": "804f93525bb127198aac1bc4e3ae0d8cce7c3e1671136a9f329c6d2bc6839928",
+    "lastHarvestedAt": "2026-12-26T08:46:13.189Z",
     "learningId": "learn-github-appwrite-appwrite"
   },
   "expo-expo": {

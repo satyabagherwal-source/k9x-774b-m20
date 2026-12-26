@@ -4,22 +4,22 @@
 {
   "source_repository": "milvus-io/milvus",
   "source_url": "https://github.com/milvus-io/milvus",
-  "source_version": "6f883e0c",
+  "source_version": "ef370260",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-25T01:06:45.498Z",
+  "timestamp": "2026-12-26T08:41:51.824Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-milvus-io-milvus",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [milvus-io/milvus](https://github.com/milvus-io/milvus) (Revision: `6f883e0c`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-25T01:06:45.498Z`  
+> **Provenance**: Harvested from [milvus-io/milvus](https://github.com/milvus-io/milvus) (Revision: `ef370260`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-26T08:41:51.824Z`  
 > **Learning ID**: `learn-github-milvus-io-milvus`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `milvus-io/milvus` (Commit: `6f883e0c`)
+- **Target Repository**: `milvus-io/milvus` (Commit: `ef370260`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/milvus-io-milvus-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/milvus-io/milvus](https://github.com/milvus-io/milvus))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-25T01:06:42.711Z  
+> **Harvest Timestamp**: 2026-12-26T08:41:45.989Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Milvus is a high-performance, cloud-native vector database built for scalable vector ANN search
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 46949 stars
+- **Stars / Engagement**: 46953 stars
 
 ---
 
@@ -1499,11 +1499,14 @@ func growSlice[T any](s []T, n, capacity int) []T {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #57472** (2026-12-24): **fix: Wake the WAL balancer when allowRebalance changes**
-  *Symptoms*: issue: #57471  ## Summary  Resuming automatic WAL rebalancing through the management API can leave an idle balancer waiting for its periodic timer or another cluster event. A newly joined StreamingNode can sit idle even when PChannels are eligible to move.  Watch `allowRebalance` and `primaryResourceGroup` through the same nonblocking notification channel. The balance loop reads the effective settings when it wakes, including when deleting a `false` override restores `true`. Both watches are removed on shutdown.  The existing cooldown, recovery lag checks and placement policy still determine whether writers move.  ## Verification  - Added a regression test for updates, override deletion and coalescing notifications across both settings. - Passed `go test -tags dynamic,test -gcflags="all=-N -l" -count=1 ./internal/streamingcoord/server/balancer/...` with isolated embedded etcd. - Passed package-level golangci-lint, gofumpt, gci and `git diff --check`. - In a separate local reproduction with embedded etcd and simulated StreamingNode reports, resuming through the management API triggered a balance round and the writer distribution reached 8/8 from 16/0 without a manual trigger. The test used a one-hour periodic interval and PChannels whose cooldown had elapsed.  Full-cluster end-to-end tests were not run.  Fixes #57471
+- **Issue #57575** (2026-12-26): **fix: Order NaN after every number in ORDER BY**
+  *Symptoms*: issue: #57424  ### What is wrong  `compareValues` in `internal/util/queryutil/helpers.go` returned 0 when either FLOAT or DOUBLE operand was NaN, so NaN compared equal to every number. The comparison was not a total order, and the rows kept by `ORDER BY ... LIMIT k` depended on `k`.  ### What this changes  NaN now sorts after every other value and equal to itself, for both FLOAT and DOUBLE. This is the order `comparePrimitiveAsc` (`internal/core/src/common/Utils.h`) already uses in the segment sort, and the order PostgreSQL uses. With `DESC` the result is negated as before, so NaN comes first, also the same as the segment sort.  `compareValues` is reached through `compareFieldDataRows`, which serves both `OrderByLimitOperator` and the streaming merge in `reduce_stream_helpers.go`, so both get the same order.  ### Tests  - `TestCompareValues`: NaN cases for Float and Double. - `TestOrderByLimitOperator_NaNOrdering`: a dataset with two NaN rows, a `+Inf` row and finite rows, Float and Double, ASC and DESC. For every limit from 1 to the row count, the result must be the first `limit` rows of the full order. It fails on master for every limit from 2 up.  I ran the two tests against a copy of the cgo-free files of the package, because I did not have a segcore build to link the whole package locally. The full package run is left to CI.  ### Not covered  The separate comparison functions in `internal/proxy/search_agg` and `internal/util/function/chain` are not touched. 
 
-- **Issue #57471** (2026-12-24): **[Bug]: Resuming WAL rebalancing through the management API leaves an idle balancer asleep**
-  *Symptoms*: ## Environment  Reproduced on master at d0dc9f4766 with embedded etcd, the MixCoord management handler and the StreamingCoord WAL balancer. The test simulated StreamingNode registrations and replica reports.  ## Steps to reproduce  1. Set `streaming.walBalancer.triggerInterval` to `1h` to isolate event-driven wakeups. Start with 16 PChannels on one healthy StreamingNode. 2. Send `PUT /management/streaming/balance/status` with `{"status":"suspended"}`. 3. Add a second healthy StreamingNode in the same resource group. Wait for the topology to settle and for the PChannels to be eligible for rebalancing. 4. Send `PUT /management/streaming/balance/status` with `{"status":"active"}`. Leave the cluster idle.  ## Actual behavior  GET reports `active`, but the balancer ran no new round during a 10-second observation window. The writer distribution stayed at 16/0. Explicitly triggering the balancer allowed the same layout to reach 8/8.  The management handler updates `streaming.walBalancer.balancePolicy.allowRebalance`. The idle balance loop can wait until its periodic timer or an unrelated event fires.  ## Expected behavior  When the setting takes effect, the balancer should promptly evaluate the current layout under the existing placement policy. This also applies when deleting a `false` override restores the default value of `true`.
+- **Issue #57559** (2026-12-25): **enhance: make multiScalarIndex.enable a manual switch**
+  *Symptoms*: ## Summary  Temporarily remove `VersionGate` auto-enablement from `dataCoord.index.multiScalarIndex.enable` and make it a manual boolean switch (`false` by default). Automatic enablement will be restored before release.  issue: #56264  ### Changes  - `pkg/util/paramtable/component_param.go`: remove `MultiScalarIndexEnable` from `versionGateItems()`, drop `VersionGateSwitcher`, set `DefaultValue: "false"`. - `configs/milvus.yaml`: set `dataCoord.index.multiScalarIndex.enable` default to `false`. - `pkg/util/paramtable/param_item_version_gate_test.go`: update unit test for manual boolean switch behavior (including legacy `"auto"` resolving to `false`). - `docs/design-docs/design_docs/20261130-multi-scalar-index-per-field.md`: update config default and upgrade note concisely.  ### Verification  - `cd pkg && go test -tags dynamic,test -gcflags="all=-N -l" -count=1 ./util/paramtable/...`: passed. - `golangci-lint` on `pkg/util/paramtable/...`: passed (`0 issues`). - Existing `internal/datacoord/index`, `internal/datacoord`, and `internal/datacoord/snapshot` multi-scalar policy/gate tests: passed unchanged.
+  **Post-Mortem & Fix Analysis**:
+  > [ci-v2-notice] Comment /ci-rerun-default to rerun checks selected by changed files. To rerun individual checks, comment with: - /ci-rerun-build-ut-cov - /ci-rerun-build-ut-cov-aws (AWS C6a only, independent non-gating check) - /ci-rerun-e2e-default - /ci-rerun-e2e-amd - /ci-rerun-e2e-pulsar-wp (GCP Pulsar + Woodpecker) - /ci-rerun-code-check - /ci-rerun-build - /ci-rerun-build-all (multi-arch) - /ci-rerun-buildenv (builder images) - /ci-rerun-ut (all split UT) - /ci-rerun-ut-integration - /ci-rerun-ut-go - /ci-rerun-ut-cpp - /ci-rerun-build-ut-cov-tcus (TC-US only, subject to quota) - /ci-rerun-gosdk - /ci-rerun-gosdk-std - /ci-rerun-gosdk-dist-wp - /ci-rerun-e2e-dist-wp - /ci-rerun-code-check-macos  Questions? Contact @zhikunyao.
+  > <!-- ciloop-result-15966 --> ### :x: CI Loop Results  `7a42333`  | Stage | Result | Duration | Tests | |-------|--------|----------|-------| | :white_check_mark: Build | SUCCESS | 16.1min | - | | :white_check_mark: Code-Check | SUCCESS | 8.7min | - | | :x: UT-Integration | FAILURE | 36.5min | - | | :white_check_mark: UT-GO | SUCCESS | 26.8min | - | | :white_check_mark: UT-CPP-Cov | SUCCESS | 51.6min | 24097 total, 24097 passed, 0 failed |  **Total:** 84min | [Pipeline](https://jenkins-milvus-ci.milvus.io/job/MILVUS-CI-V2-PR-PIPELINES/job/milvus-build-ut-ciloop-pipeline-for-tcus/15966/pipeline-overview/) | [Artifacts](https://jenkins-milvus-ci.milvus.io/job/MILVUS-CI-V2-PR-PIPELINES/job/milvus-build-ut-ciloop-pipeline-for-tcus/15966/artifact) **C++ coverage phases:** Compile 26.5min · UT 20.2min · LCOV 4.6min  **Overall Coverage:** 82.1% **Diff Coverage:** Go N/A (0 hit, 0 miss, 0 measurable lines, 2 unmeasured) **Diff Coverage HTML:** [view changed lines](https://jenkins-milvus-ci.milv
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1520,879 +1523,509 @@ func growSlice[T any](s []T, n, capacity int) []T {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4d5cd0ce` (2026-12-24)
-**Commit Message**: fix: remove per-value virtual calls from STL_SORT string index reads (#57083)
+### Incident Patch 1: `7d441ec9` (2026-12-25)
+**Commit Message**: fix: Stop WAL tests when opener setup fails (#57523)
 
-issue: #57082
+issue: #57504
 
-#57088 inlined the numeric row writes of the STL_SORT reader and added
-the row -> position scan for wide matches. String queries that do not
-take that scan still make a virtual `Value()` or `Posting()` call for
-every dictionary value they visit, and an out-of-line `SetPosting` or
-`ClearPosting` call with a `SortedStringPostingView::At()` call for
-every posting row they write. This affects both loading modes of #56764.
-With the single cache cell of engine versions up to 6, it covers LIKE,
-regex, prefix, postfix and infix matches, the per-posting paths of `IN`,
-`NOT IN`, `==`, `!=` and range queries, the dictionary searches of every
-string query, `Contain`, `FindFirstN`, and the rebuild of the row ->
-position map for artifacts that do not persist it. With the blocked
-layout of engine version 7, it covers the calls that the blocked reader
-makes on each pinned dictionary block: `MarkPattern` for pattern
-matches, `MarkMembership` for `IN`, `NOT IN` and `!=`, `Bound` and
-`MarkRange` for `==` and range queries that write posting rows,
-`Contain`, and `AppendPkOffsets` for `FindFirstN`.
+### What changed?
 
-This PR re
+- Stop the shared WAL test immediately if the builder returns an error
+or a nil opener. This keeps the original error visible and prevents a
+panic in `defer o.Close()` from blocking gotestsum reruns.
+- Give Woodpecker `TestWAL` at least 15 seconds to establish each etcd
+connection. Preserve longer configured timeouts and restore the previous
+setting during cleanup.
 
-**File**: `internal/core/src/index/scalar/sort/SortedIndexArtifactTest.cpp` (modified, +568/-0)
+Only test code changes. The cause of the initial connection delay in [UT
+15725](https://jenkins-milvus-ci.milvus.io/job/MILVUS-CI-V2-PR-PIPELINES/job/milvus-build-ut-ciloop-pipeline-for-tcus/15725/pipeline-overview/)
+remains unknown.
+
+### Verification
+
+I ran the Woodpecker package against a local authenticated etcd server
+and Moto S3. All 19 top-level tests passed, including all three storage
+modes in `TestWAL`. I used an isolated volume for the local storage
+tests because the host exceeded the disk watermark.
+
+| Injected condition | Observed result |
+| --- | --- |
+| 6 s delay on the new etcd connection after S3 setup | Reproduced the
+timeout and panic before the change. The updated ObjectStorage test
+passed. |
+| 18 s delay with the 
+
+**File**: `pkg/streaming/walimpls/impls/wp/wp_test.go` (modified, +10/-0)
 ```diff
-@@ -23,13 +23,15 @@
- #include <future>
- #include <initializer_list>
- #include <limits>
-+#include <map>
- #include <numeric>
- #include <optional>
- #include <string_view>
- #include <utility>
- #include <vector>
- 
- #include "index/contracts/query/INullReader.h"
-+#include "index/contracts/query/IPatternMatchReader.h"
- #include "index/contracts/query/IPkLookupReader.h"
- #include "index/contracts/query/IScalarPredicateReader.h"
- #include "index/Meta.h"
-@@ -1633,6 +1635,572 @@ TEST(SortedIndexArtifactTest, StringValueBoundsAreCheckedWhenConsumed) {
-                        [&] { static_cast<void>(predicate->In(1, &key)); });
+@@ -6,6 +6,7 @@ import (
+ 	"fmt"
+ 	"os"
+ 	"path/filepath"
++	"strconv"
+ 	"strings"
+ 	"testing"
+ 	"time"
+@@ -82,6 +83,15 @@ func TestEmbeddedLocalStorageRoot(t *testing.T) {
  }
  
-+// Offsets of the sections of a packed string payload whose offsets do not
-+// wrap.
-+struct PackedStringSections {
-+    size_t string_offsets{0};
-+    size_t string_data{0};
-+    size_t posting_offsets{0};
-+    size_t posting_data{0};
-+    size_t payload_end{0};
-+};
+ func TestWAL(t *testing.T) {
++	// Each storage backend opens a fresh etcd connection. Allow time for
++	// authentication on busy CI workers without shortening a longer timeout.
++	const minDialTimeout = 15 * time.Second
++	dialTimeout := &paramtable.Get().EtcdCfg.DialTimeout
++	if dialTimeout.GetAsDuration(time.Millisecond) < minDialTimeout {
++		old := dialTimeout.SwapTempValue(strconv.FormatInt(minDialTimeout.Milliseconds(), 10))
++		t.Cleanup(func() { dialTimeout.SwapTempValue(old) })
++	}
 +
-+uint32_t
-+ReadPayloadU32(const std::vector<uint8_t>& payload, size_t offset) {
-+    uint32_t value = 0;
-+    EXPECT_LE(offset + sizeof(value), payload.size());
-+    if (offset + sizeof(value) <= payload.size()) {
-+        std::memcpy(&value, payload.data() + offset, sizeof(value));
-+    }
-+    return value;
-+}
-+
-+void
-+WritePayloadU32(std::vector<uint8_t>& payload, size_t offset, uint32_t value) {
-+    ASSERT_LE(offset + sizeof(value), payload.size());
-+    std::memcpy(payload.data() + offset, &value, sizeof(value));
-+}
-+
-+PackedStringSections
-+LocatePackedStrings(const std::vector<uint8_t>& payload) {
-+    PackedStringSections sections;
-+    const auto unique = ReadPayloadU32(payload, 0);
-+    EXPECT_GT(unique, 0);
-+    if (unique == 0) {
-+        return sections;
-+    }
-+    sections.string_offsets = sizeof(uint32_t);
-+    sections.string_data = sections.string_offsets + unique * sizeof(uint32_t);
-+    const auto last_value =
-+        sections.string_data +
-+        ReadPayloadU32(
-+            payload, sections.string_offsets + (unique - 1) * sizeof(uint32_t));
-+    sections.posting_offsets =
-+        last_value + sizeof(uint32_t) + ReadPayloadU32(payload, last_value);
-+    sections.posting_data =
-+        sections.posting_offsets + unique * sizeof(uint32_t);
-+    sections.payload_end = payload.size() - sizeof(uint64_t);
-+    return sections;
-+}
-+
-+// Rows of the damaged string payloads: "apple", "banana" and "cherry" hold
-+// one row each, "zebra" holds the rest. A query that matches only one of the
-+// first three values writes its posting rows instead of scanning the
-+// row -> position map.
-+constexpr uint32_t kDamagedPayloadRows = 512;
-+
-+// One damaged field of the first dictionary entry, "apple". Loading checks
-+// only the last entry of each section, so the damage is found when a query
-+// reads the entry.
-+struct StringPayloadDamage {
-+    const char* name;
-+    bool damages_value;
-+    // The posting offset table also gives the row estimate that chooses
-+    // between writing posting rows and scanning the row -> position map.
-+    bool damages_posting_offset;
-+    void (*apply)(std::vector<uint8_t>&, const PackedStringSections&);
-+};
-+
-+const StringPayloadDamage kStringPayloadDamages[] = {
-+    {"value offset past its section",
-+     true,
-+     false,
-+     [](std::vector<uint8_t>& payload, const PackedStringSections& at) {
-+         WritePayloadU32(
-+             payload, at.string_offsets, std::numeric_limits<uint32_t>::max());
-+     }},
-+    {"value length past its section",
-+     true,
-+     false,
-+     [](std::vector<uint8_t>& payload, const PackedStringSections& at) {
-+         WritePayloadU32(
-+             payload,
-+             at.string_offsets,
-+             static_cast<uint32_t>(at.posting_offsets - at.string_data - 2));
-+     }},
-+    {"value bytes past their section",
-+     true,
-+     false,
-+     [](std::vector<uint8_t>& payload, const PackedStringSections& at) {
-+         WritePayloadU32(
-+             payload, at.string_data, std::numeric_limits<uint32_t>::max());
-+     }},
-+    {"posting offset past the payload",
-+     false,
-+     true,
-+     [](std::vector<uint8_t>& payload, const PackedStringSections& at) {
-+         WritePayloadU32(
-+             payload, at.posting_offsets, std::numeric_limits<uint32_t>::max());
-+     }},
-+    {"posting length past the payload",
-+     false,
-+     true,
-+     [](std::vector<uint8_t>& payload, const PackedStringSections& at) {
-+         WritePayloadU32(
-+             payload,
-+             at.posting_offsets,
-+             static_cast<uint32_t>(at.payload_end - at.posting_data - 2));
-+     }},
-+    {"posting rows past the payload",
-+     false,
-+     false,
-+     [](std::vector<uint8_t>& payload, const PackedStringSections& at) {
-+         WritePayloadU32(payload, at.posting_data, uint32_t{1} << 30);
-+     }},
-+    {"posting row equal to the row count",
-+     false,
-+     false,
-+     [](std::vector<uint8_t>& payload, const PackedStringSections& at) {
-+         WritePayloadU32(
-+             payload, at.posting_data + sizeof(uint32_t), kDamagedPayloadRo
+ 	testCases := []struct {
+ 		name        string
+ 		storageType string
 ```
 
-**File**: `internal/core/src/index/scalar/sort/SortedIndexReader.cpp` (modified, +300/-220)
+**File**: `pkg/streaming/walimpls/test_framework.go` (modified, +1/-3)
 ```diff
-@@ -62,22 +62,52 @@ ReadUint64(const uint8_t* data) {
-     return value;
+@@ -51,10 +51,8 @@ func NewWALImplsTestFramework(t *testing.T, messageCount int, b OpenerBuilderImp
+ 	}
  }
  
--size_t
-+// The checks below run once per visited value or posting row. Their throws
-+// are kept out of line, so the checks inline into query loops as plain
-+// comparisons.
-+
-+[[noreturn, gnu::noinline, gnu::cold]] void
-+ThrowByteSizeOverflow(std::string_view label) {
-+    ThrowInfo(DataFormatBroken, "sorted string {} byte size overflows", label);
-+}
-+
-+[[noreturn, gnu::noinline, gnu::cold]] void
-+ThrowTruncated(std::string_view label) {
-+    ThrowInfo(DataFormatBroken, "truncated sorted string {}", label);
-+}
-+
-+[[noreturn, gnu::noinline, gnu::cold]] void
-+ThrowIndexOutOfRange(std::string_view kind, size_t index) {
-+    ThrowInfo(UnexpectedError,
-+              "sorted string {} index {} is out of range",
-+              kind,
-+              index);
-+}
-+
-+inline size_t
- CheckedBytes(size_t count, size_t width, std::string_view label) {
-     if (width != 0 && count > std::numeric_limits<size_t>::max() / width) {
--        ThrowInfo(
--            DataFormatBroken, "sorted string {} byte size overflows", label);
-+        ThrowByteSizeOverflow(label);
-     }
-     return count * width;
- }
- 
--void
-+inline void
- RequireBytes(size_t offset,
-              size_t bytes,
-              size_t limit,
-              std::string_view label) {
-     if (offset > limit || bytes > limit - offset) {
--        ThrowInfo(DataFormatBroken, "truncated sorted string {}", label);
-+        ThrowTruncated(label);
-+    }
-+}
-+
-+// Checks a caller-provided dictionary index. Query loops derive their indexes
-+// from UniqueCount(), so this never fails for them.
-+inline void
-+RequireIndex(size_t index, size_t count, std::string_view kind) {
-+    if (index >= count) {
-+        ThrowIndexOutOfRange(kind, index);
-     }
- }
- 
-@@ -222,17 +252,13 @@ class HeapStringLayout final : public SortedStringLayout {
- 
-     std::string_view
-     Value(size_t index) const override {
--        AssertInfo(index < values_.size(),
--                   "sorted string value index {} is out of range",
--                   index);
-+        RequireIndex(index, values_.size(), "value");
-         return values_[index];
-     }
- 
-     SortedStringPostingView
-     Posting(size_t index) const override {
--        AssertInfo(index < postings_.size(),
--                   "sorted string posting index {} is out of range",
--                   index);
-+        RequireIndex(index, postings_.size(), "posting");
-         return {reinterpret_cast<const uint8_t*>(postings_[index].data()),
-                 postings_[index].size()};
-     }
-@@ -285,9 +311,7 @@ class PackedStringLayout final : public SortedStringLayout {
- 
-     std::string_view
-     Value(size_t index) const override {
--        AssertInfo(index < descriptor_.unique_count,
--                   "sorted string value index {} is out of range",
--                   index);
-+        RequireIndex(index, descriptor_.unique_count, "value");
-         const auto relative = descriptor_.string_table.Unwrap(
-             index,
-             ReadUint32(data_ + descriptor_.string_offsets +
-@@ -313,9 +337,7 @@ class PackedStringLayout final : public SortedStringLayout {
- 
-     SortedStringPostingView
-     Posting(size_t index) const override {
--        AssertInfo(index < descriptor_.unique_count,
--                   "sorted string posting index {} is out of range",
--                   index);
-+        RequireIndex(index, descriptor_.unique_count, "posting");
-         const auto relative = descriptor_.posting_table.Unwrap(
-             index,
-             ReadUint32(data_ + descriptor_.posting_offsets +
-@@ -381,8 +403,26 @@ class PackedStringLayout final : public SortedStringLayout {
-     PackedDescriptor descriptor_;
- };
- 
-+// Runs `fn` on the concrete layout. Both factory layouts are final, so the
-+// Value() and Posting() calls that `fn` makes per visited value are direct
-+// calls the compiler can inline, and a query pays one dynamic dispatch instead
-+// of one per value. Any other SortedStringLayout runs through its virtual
-+// interface.
-+template <typename Fn>
-+decltype(auto)
-+VisitLayout(const SortedStringLayout& layout, Fn&& fn) {
-+    if (const auto* packed = dynamic_cast<const PackedStringLayout*>(&layout)) {
-+        return fn(*packed);
-+    }
-+    if (const auto* heap = dynamic_cast<const HeapStringLayout*>(&layout)) {
-+        return fn(*heap);
-+    }
-+    return fn(layout);
-+}
-+
-+template <typename Layout>
- size_t
--LowerBound(const SortedStringLayout& layout, std::string_view value) {
-+LowerBound(const Layout& layout, std::string_view value) {
-     size_t left = 0;
-     size_t right = layout.UniqueCount();
-     while (left < right) {
-@@ -396,8 +436,9 @@ LowerBound(const SortedStringLayout& layout, std::string_view value) {
-     return left;
- }
- 
-+template <typename Layout>
- size_t
--UpperBound(const SortedStringLayout& layout, std::string_view value) {
-+UpperBound(const Layout& layout, std::string_view value) {
-     size_t left = 0;
-     size_t right = l
-```
-
-**File**: `internal/core/src/index/scalar/sort/SortedIndexReader.h` (modified, +8/-8)
-```diff
-@@ -16,6 +16,7 @@
- 
- #pragma once
- 
-+#include <algorithm>
- #include <cstddef>
- #include <cstdint>
- #include <functional>
-@@ -98,8 +99,14 @@ class SortedStringOffsetTable {
-     Scan(const uint8_t* table, size_t count);
- 
-     // Returns the true section offset of entry `index` from its stored value.
-+    // Defined inline: queries unwrap one offset per value they visit.
-     uint64_t
--    Unwrap(size_t index, uint32_t stored) const;
-+    Unwrap(size_t index, uint32_t stored) const {
-+        const auto wraps = static_cast<uint64_t>(
-+            std::upper_bound(wraps_.begin(), wraps_.end(), index) -
-+            wraps_.begin());
-+        return static_cast<uint64_t>(stored) + (wraps << 32);
-+    }
- 
-     size_t
-     WrapCount() const {
-@@ -374,13 +381,6 @@ class SortedStorageView<std::string_view> {
-                 PatternOp op) const;
- 
-  private:
--    // Rows whose values have unique ordinals [begin, end).
--    TargetBitmap
--    SelectValues(size_t count,
--                 const int32_t* positions,
--                 size_t begin,
--                 size_t end) const;
--
-     std::shared_ptr<const SortedStringLayout> layout_;
- };
- 
-```
-
-**File**: `internal/core/src/index/scalar/sort/SortedIndexReaderTest.cpp` (modified, +444/-0)
-```diff
-@@ -30,6 +30,8 @@
- #include <fstream>
- #include <iterator>
- #include <limits>
-+#include <map>
-+#include <memory>
- #include <optional>
- #include <span>
- #include <string>
-@@ -823,6 +825,448 @@ TEST(SortedIndexReaderTest, PackedStringSectionOver4GiBReadsWrappedOffsets) {
-     EXPECT_FALSE(std::filesystem::exists(path));
- }
- 
-+// Forwards every call to another layout. String queries cannot resolve it to
-+// a layout type the reader knows, so they read it through the virtual
-+// interface.
-+class ForwardingStringLayout final : public SortedStringLayout {
-+ public:
-+    explicit ForwardingStringLayout(
-+        std::shared_ptr<const SortedStringLayout> inner)
-+        : inner_(std::move(inner)) {
-+    }
-+
-+    size_t
-+    UniqueCount() const override {
-+        return inner_->UniqueCount();
-+    }
-+
-+    std::string_view
-+    Value(size_t index) const override {
-+        return inner_->Value(index);
-+    }
-+
-+    SortedStringPostingView
-+    Posting(size_t index) const override {
-+        return inner_->Posting(index);
-+    }
-+
-+    int64_t
-+    MemoryUsage() const override {
-+        return inner_->MemoryUsage();
-+    }
-+
-+    int64_t
-+    FileUsage() const override {
-+        return inner_->FileUsage();
-+    }
-+
-+ private:
-+    std::shared_ptr<const SortedStringLayout> inner_;
-+};
-+
-+// Without the row -> position map every query writes posting rows.
-+IIndexReaderBasePtr
-+OpenStringReader(std::shared_ptr<const SortedStringLayout> layout,
-+                 const TargetBitmap& validity,
-+                 bool positions) {
-+    SortedIndexStorage<std::string_view>::OpenArgs args;
-+    args.state.valid_bitset = std::make_shared<TargetBitmap>(validity.clone());
-+    args.state.total_num_rows = validity.size();
-+    args.state.value_lookup = positions;
-+    if (positions) {
-+        auto offsets = std::make_shared<const std::vector<int32_t>>(
-+            layout->BuildOffsets(validity.size()));
-+        args.state.idx_to_offsets = offsets->data();
-+        args.state.idx_to_offsets_size = offsets->size();
-+        args.state.idx_to_offsets_owner = std::move(offsets);
-+    }
-+    args.storage.layout = std::move(layout);
-+    return std::make_shared<SortedIndex<std::string_view>>(std::move(args))
-+        ->CreateReader(nullptr);
-+}
-+
-+// String queries run on the concrete layout. Check every query on the packed
-+// layout that loading creates, the heap layout that building creates and a
-+// layout of another type, with and without the row -> position map.
-+TEST(SortedIndexReaderTest, StringQueriesAgreeAcrossLayouts) {
-+    constexpr size_t kRows = 256;
-+    std::vector<std::string> values;
-+    for (size_t row = 0; row < kRows; ++row) {
-+        values.push_back(fmt::format("k{:02}", row * 7 % 12 * 3));
-+    }
-+    ScalarTestData<std::string_view> data(values);
-+    for (size_t row = 9; row < kRows; row += 10) {
-+        data.validity.reset(row);
-+    }
-+    std::map<std::string, SortedStringPostingList> postings;
-+    for (size_t row = 0; row < kRows; ++row) {
-+        if (data.validity[row]) {
-+            postings[values[row]].push_back(static_cast<uint32_t>(row));
-+        }
-+    }
-+    std::vector<std::string> heap_values;
-+    std::vector<SortedStringPostingList> heap_postings;
-+    for (const auto& [value, rows] : postings) {
-+        heap_values.push_back(value);
-+        heap_postings.push_back(rows);
-+    }
-+    const auto& backend =
-+        ScalarReaderBackends().Get<std::string_view>("SortedVarchar");
-+    const ScalarTestInput<std::string_view> input(data);
-+    const auto persisted = SerializeV3(*backend.Build(input.View()));
-+    const auto packed = SortedStringLayout::FromPackedHeap(
-+        persisted.entries.at(std::string(sort_format::kIndexData)));
-+    const std::pair<const char*, std::shared_ptr<const SortedStringLayout>>
-+        layouts[] = {
-+            {"packed", packed},
-+            {"heap",
-+             SortedStringLayout::FromHeap(
-+                 std::move(heap_values), std::move(heap_postings), kRows)},
-+            {"other", std::make_shared<ForwardingStringLayout>(packed)}};
-+
-+    for (const auto& [name, layout] : layouts) {
-+        for (bool positions : {false, true}) {
-+            SCOPED_TRACE(::testing::Message()
-+                         << name << (positions ? ":positions" : ""));
-+            auto reader = OpenStringReader(layout, data.validity, positions);
-+            const auto* predicate =
-+                dynamic_cast<const IScalarPredicateReader<std::string_view>*>(
-+                    reader.get());
-+            const auto* pattern =
-+                dynamic_cast<const IPatternMatchReader*>(reader.get());
-+            const auto* pk =
-+                dynamic_cast<const IPkLookupReader<std::string_view>*>(
-+                    reader.get());
-+            ASSERT_NE(predicate, nullptr);
-+            ASSERT_NE(pattern, nullptr);
-+            ASSERT_NE(pk, nullptr);
-+            const auto expect = [&](const TargetBitmap& actual, auto hit) {
-+                ASSERT_
+-// Run runs the test framework.
+-// if test failed, a error will be returned.
++// Run exercises the WAL on multiple channels after the opener is ready.
+ func (f walImplsTestFramework) Run() {
+-	// create opener.
+ 	o, err := f.b.Build()
+ 	require.NoError(f.t, err)
+ 	require.NotNil(f.t, o)
 ```
 
 ---
 
-### Incident Patch 2: `dfa25c57` (2026-12-24)
-**Commit Message**: fix: rebuild external refresh segments on AwsErrorNoSuchUpload (#57123)
+### Incident Patch 2: `d2ae38ae` (2026-12-25)
+**Commit Message**: fix: limit physical snapshot restore to plaintext sources and targets (#57410)
 
-issue: #55455
+issue: #57409
 
-## Problem
-During external collection refresh (Phase 2), closing a segment's
-`FFIPackedWriter` can fail with S3 `NoSuchUpload` if multipart upload
-completion succeeded on S3 while the acknowledgement was lost before
-retry. `milvus-storage` classifies `NO_SUCH_UPLOAD` as
-`ExtendStatusCode::AwsErrorNoSuchUpload` (`101`, `retryable=true`),
-which `HandleLoonFFIResult` surfaces as `packed.ErrLoonTransient`.
+## Why
 
-Previously:
-- `FFIPackedWriter.Close` destroyed the native writer on return and
-`balanceFragmentsToSegments` immediately failed the whole refresh job
-without retrying.
-- `ExecuteFunctionsForSegment` leaked the native writer if
-`streamBatches` failed before `Close`.
+Physical restore copies files into a new collection without rewriting
+them. Matching numeric `cipher.ezID` values used to pass admission even
+though the collection ID changes. For an external bundle, the same zone
+ID may also refer to a different key in another cluster. Checking schema
+properties alone could miss encryption markers on the collection.
 
 ## Changes
+
+`RestoreSnapshot` and `RestoreExternalSnapshot` now share
+`validateCMEKCompatibility` before collection creation and job
+submission.
+
+| Snapshot | Target database | Physical restore |
+| --- | --- | --- |
+| Plaintext | Plaintext | Allowed |
+| Plaintext | CMEK | `ErrParameterInvalid` |
+| CMEK | Any | `ErrOperationNotSupported` |
+| Invalid cipher metadata | Any | `ErrParameterInvalid` |
+
+`hookutil.IsSnapshotEncrypted` reuses the target parser's checks for a
+single positive zone ID. It checks both `Collection.Schema.Properties`
+and `Collection.Properties`, allowing one ID in either list or one
+matching ID in each. Snapshot zone IDs must use unsigned decimal syntax.
+Missing collection or schema at admission and duplicate, malf
+
+**File**: `internal/datacoord/snapshot/manager.go` (modified, +17/-54)
+```diff
+@@ -704,65 +704,29 @@ func (sm *Manager) ListSnapshots(ctx context.Context, collectionID, partitionID,
+ // Restore Main Flow
+ // ============================================================================
+ 
+-// validateCMEKCompatibility validates that snapshots can only be restored
+-// to databases with matching encryption configuration.
+-//
+-// Validation rules:
+-//   - Non-encrypted snapshots can only be restored to non-encrypted databases
+-//   - Encrypted snapshots can only be restored to databases with matching ezID
+-//
+-// Returns nil if validation passes, error with descriptive message otherwise.
+-func (sm *Manager) validateCMEKCompatibility(
+-	ctx context.Context,
+-	snapshotData *snapshotstorage.SnapshotData,
+-	targetDbName string,
+-) error {
+-	// Defensive nil check - return error for corrupted/invalid snapshot data
+-	if snapshotData == nil || snapshotData.Collection == nil || snapshotData.Collection.Schema == nil {
++// Physical restore copies files without rewriting them for the new collection,
++// even when the source and target share an encryption zone.
++func (sm *Manager) validateCMEKCompatibility(data *snapshotstorage.SnapshotData, targetDB string) error {
++	if data == nil || data.Collection == nil || data.Collection.Schema == nil {
+ 		return merr.WrapErrParameterInvalidMsg("invalid snapshot data: missing collection or schema information")
+ 	}
+ 
+-	// Extract source EZ ID from snapshot collection's SCHEMA properties
+-	// Note: cipher.ezID is the canonical indicator of CMEK encryption for collections.
+-	// cipher.enabled is a database-level flag and is not stored in collection properties.
+-	// If ezID exists, the collection was encrypted and we must validate target DB compatibility.
+-	sourceEzID, hasSourceEz := hookutil.ParseEzIDFromProperties(snapshotData.Collection.Schema.Properties)
 -
-**[`internal/storagev2/packed/ffi_common.go`](internal/storagev2/packed/ffi_common.go)**,
-**[`ffi_common_testutil.go`](internal/storagev2/packed/ffi_common_testutil.go)**,
-&
-**[`ffi_common_test.go`](internal/storagev2/packed/ffi_common_test.go)**
-- Wrapped `AwsErrorNoSuchUpload` (`code=101`) errors in an unexported
-`noSuchUploadError` preserving `ErrLoonTransient` in the `Unwrap()`
-chain, and exported `packed.IsNoSuchUplo
-
-**File**: `internal/datanode/external/function_executor.go` (modified, +19/-0)
-```diff
-@@ -105,6 +105,9 @@ func ExecuteFunctionsForSegment(
+-	// Get target database properties first (needed for both encrypted and non-encrypted snapshots)
+-	db, err := metacache.GetDatabaseOrNotFound(sm.meta.MetaStore, targetDbName)
++	encrypted, err := hookutil.IsSnapshotEncrypted(data.Collection.Schema.Properties, data.Collection.Properties)
  	if err != nil {
- 		return "", merr.Wrap(err, "open output writer")
- 	}
-+	// Release native writer resources if streaming fails before Close.
-+	// Destroy is idempotent and safe when Close also runs defer pw.Destroy().
-+	defer writer.Destroy()
- 	writer.AsNewColumnGroups()
- 
- 	bm25Acc := newBM25Accumulators(schema)
-@@ -335,7 +338,22 @@ func streamBatches(
- 	clusterID string,
- ) (int64, error) {
- 	var totalRows int64
-+	writeStarted := false
- 	for {
-+		// Only honor context cancellation before any rows have been written
-+		// to the native writer. Once WriteRecordBatch has been called,
-+		// milvus-storage's loon_writer_destroy does not call Abort() on
-+		// SDK/GCS multipart streams, so skipping Close() mid-upload could
-+		// leave un-aborted multipart parts invisible to object GC.
-+		// Mid-stream errors from reader.Next(), embedding.RunAll(ctx, ...),
-+		// or writeOutputBatch after writeStarted still exit without Close(),
-+		// matching pre-existing behavior until milvus-storage adds native
-+		// AbortMultipartUpload cleanup on S3CustomOutputStream error/destroy.
-+		if !writeStarted {
-+			if err := ensureContext(ctx); err != nil {
-+				return totalRows, err
-+			}
-+		}
- 		rec, err := reader.Next()
- 		if err == io.EOF {
- 			break
-@@ -366,6 +384,7 @@ func streamBatches(
- 			return totalRows, err
- 		}
- 
-+		writeStarted = true
- 		if err := writeOutputBatch(batch, outputSchema, outputArrow, writer); err != nil {
- 			return totalRows, merr.Wrap(err, "write output batch")
- 		}
-```
-
-**File**: `internal/datanode/external/task_update.go` (modified, +173/-27)
-```diff
-@@ -46,6 +46,7 @@ import (
- 	"strconv"
- 	"strings"
- 	"sync"
-+	"sync/atomic"
- 	"time"
- 
- 	"github.com/cockroachdb/errors"
-@@ -63,10 +64,52 @@ import (
- 	"github.com/milvus-io/milvus/pkg/v3/util/externalspec"
- 	"github.com/milvus-io/milvus/pkg/v3/util/merr"
- 	"github.com/milvus-io/milvus/pkg/v3/util/paramtable"
-+	"github.com/milvus-io/milvus/pkg/v3/util/retry"
- 	"github.com/milvus-io/milvus/pkg/v3/util/timerecord"
- 	"github.com/milvus-io/milvus/pkg/v3/util/typeutil"
- )
- 
-+const (
-+	// segmentManifestRetryAttempts bounds total attempts (initial + retries)
-+	// when rebuilding a segment after a transient storage failure (e.g.
-+	// AwsErrorNoSuchUpload after an ambiguous S3 CompleteMultipartUpload).
-+	segmentManifestRetryAttempts uint = 3
-+
-+	// defaultSegmentManifestRetrySleep is the initial backoff between segment
-+	// rebuild retries unless overridden on a task instance in tests.
-+	defaultSegmentManifestRetrySleep = 500 * time.Millisecond
-+)
-+
-+type manifestBuildResult struct {
-+	segmentID    int64
-+	manifestPath string
-+}
-+
-+func isRetryableSegmentManifestErr(ctx context.Context, err error) bool {
-+	if err == nil {
-+		return false
-+	}
-+	if ctx != nil && ctx.Err() != nil {
-+		return false
-+	}
-+	if errors.IsAny(err, context.Canceled, context.DeadlineExceeded) {
-+		return false
-+	}
-+	if errors.Is(err, packed.ErrLoonPermanent) {
-+		return false
-+	}
-+	if merr.GetErrorType(err) == merr.InputError {
-+		return false
-+	}
-+	// Only rebuild whole segments when storage explicitly confirms the prior
-+	// multipart upload ID is already gone (AwsErrorNoSuchUpload / code 101).
-+	// Generic transient errors (e.g. 503 on Parquet or BM25 stats uploads)
-+	// are not retried because milvus-storage's SDK/GCS CustomOutputStream does
-+	// not abort unfinished multipart uploads on error/destroy, so retrying
-+	// could multiply un-aborted uploads invisible to object GC.
-+	return packed.IsNoSuchUpload(err)
-+}
-+
- func ensureContext(ctx context.Context) error {
- 	if ctx == nil {
- 		return nil
-@@ -111,6 +154,9 @@ type RefreshExternalCollectionTask struct {
- 	// Pre-allocated segment IDs
- 	preallocatedIDRange *datapb.IDRange // pre-allocated segment ID range (begin, end)
- 	nextAllocID         int64           // next available segment ID from pre-allocated range
-+
-+	// Optional per-task retry backoff override (defaults to defaultSegmentManifestRetrySleep).
-+	segmentManifestRetrySleep time.Duration
- }
- 
- // NewRefreshExternalCollectionTask creates a new refresh-external-collection task.
-@@ -1332,46 +1378,72 @@ func (t *RefreshExternalCollectionTask) balanceFragmentsToSegments(ctx context.C
- 	if workers > len(works) {
- 		workers = len(works)
- 	}
--	pool := conc.NewPool[string](workers)
-+	pool := conc.NewPool[manifestBuildResult](workers)
- 	defer pool.Release()
- 
-+	var nextAllocID atomic.Int64
-+	nextAllocID.Store(t.nextAllocID)
-+	allocEnd := t.preallocatedIDRange.End
-+	allocFreshSegmentID := func() (int64, bool) {
-+		for {
-+			cur := nextAllocID.Load()
-+			if cur >= allocEnd {
-+				return 0, false
-+			}
-+			if nextAllocID.CompareAndSwap(cur, cur+1) {
-+				return cur, true
-+			}
-+		}
-+	}
-+
-+	// phase2Ctx cancels unqueued/unstarted segments and retry backoff once any
-+	// worker fails terminally, while in-flight attempts keep caller ctx so a
-+	// sibling failure never interrupts a healthy writer mid-upload (where
-+	// milvus-storage's Destroy does not Abort SDK/GCS multipart streams).
-+	phase2Ctx, cancelPhase2 := context.WithCancel(ctx)
-+	defer cancelPhase2()
-+
- 	manifestPaths := make([]string, len(works))
--	futures := make([]*conc.Future[string], len(works))
-+	futures := make([]*conc.Future[manifestBuildResult], 0, len(works))
- 	for i := range works {
--		i, work := i, works[i]
--		futures[i] = pool.Submit(func() (string, error) {
--			// Honor ctx cancellation so workers bail out quickly once the
--			// caller gives up instead of running createManifestForSegment
--			// for every still-queued segment.
--			if err := ctx.Err(); err != nil {
--				return "", err
--			}
--			var manifestPath string
--			var err error
--			if t.hasFunctions() {
--				manifestPath, err = t.createManifestWithFunctions(ctx, work.segmentID, work.fragments)
--			} else {
--				manifestPath, err = t.createManifestForSegment(ctx, work.segmentID, work.fragments)
-+		if phase2Ctx.Err() != nil {
-+			break
-+		}
-+		work := works[i]
-+		futures = append(futures, pool.Submit(func() (manifestBuildResult, error) {
-+			// Honor cancellation so workers bail out quickly once the
-+			// caller gives up or a sibling segment fails terminally.
-+			if err := phase2Ctx.Err(); err != nil {
-+				return manifestBuildResult{}, err
- 			}
-+			segID, manifestPath, err := t.createSegmentManifestWithRetry(ctx, phase2Ctx, work.segmentID, work.fragments, allocFreshSegmentID)
- 			if err != nil {
--				return "", merr.Wrapf(err, "failed to create manifest for segment %d", work.segmentID)
-+				cancelPhase2()
-+				return manifestBuildResult{}, err
- 			}
--			return manifestPath, nil
--		})
-+			return manifestBuildResult{
-```
-
-**File**: `internal/datanode/external/task_update_test.go` (modified, +1024/-0)
-```diff
-@@ -27,6 +27,7 @@ import (
- 	"sync"
- 	"sync/atomic"
- 	"testing"
-+	"time"
- 
- 	"github.com/apache/arrow/go/v17/arrow"
- 	"github.com/apache/arrow/go/v17/arrow/array"
-@@ -47,6 +48,7 @@ import (
- 	"github.com/milvus-io/milvus/pkg/v3/proto/datapb"
- 	"github.com/milvus-io/milvus/pkg/v3/proto/indexcgopb"
- 	"github.com/milvus-io/milvus/pkg/v3/proto/indexpb"
-+	"github.com/milvus-io/milvus/pkg/v3/util/conc"
- 	"github.com/milvus-io/milvus/pkg/v3/util/externalspec"
- 	"github.com/milvus-io/milvus/pkg/v3/util/merr"
- 	"github.com/milvus-io/milvus/pkg/v3/util/paramtable"
-@@ -5136,3 +5138,1025 @@ func (s *RefreshExternalCollectionTaskSuite) TestOrganizeSegmentsSamplesEverySeg
- 	s.Require().NoError(err)
- 	s.Equal(int32(2), sampleCalls.Load(), "segments with missing physical columns must each be sampled individually")
- }
-+
-+func (s *RefreshExternalCollectionTaskSuite) TestIsRetryableSegmentManifestErr() {
-+	canceledCtx, cancel := context.WithCancel(context.Background())
-+	cancel()
-+
-+	rawNoSuchUploadErr := packed.NewNoSuchUploadErrorForTest("ERROR: AwsErrorNoSuchUpload")
-+	s.True(packed.IsNoSuchUpload(rawNoSuchUploadErr))
-+	s.ErrorIs(rawNoSuchUploadErr, packed.ErrLoonTransient)
-+
-+	noSuchUploadErr := merr.Wrap(rawNoSuchUploadErr, "close output writer")
-+	service503Err := merr.Wrap(
-+		merr.Wrapf(packed.ErrLoonTransient, "FFI operation failed (code=110): ERROR: StorageTransientService 503"),
-+		"close output writer",
-+	)
-+	embeddingRateLimitErr := merr.Wrap(
-+		merr.Wrap(merr.WrapErrServiceUnavailable("call service failed, 429"), "text embedding"),
-+		"execute functions",
-+	)
-+	s.False(isRetryableSegmentManifestErr(context.Background(), nil))
-+	s.False(isRetryableSegmentManifestErr(canceledCtx, noSuchUploadErr))
-+	s.False(isRetryableSegmentManifestErr(context.Background(), context.Canceled))
-+	s.False(isRetryableSegmentManifestErr(context.Background(), context.DeadlineExceeded))
-+	s.False(isRetryableSegmentManifestErr(context.Background(), merr.Wrap(packed.ErrLoonPermanent, "access denied")))
-+	s.False(isRetryableSegmentManifestErr(context.Background(), merr.WrapErrStorage(packed.ErrLoonPermanent, "commit manifest")))
-+	s.False(isRetryableSegmentManifestErr(context.Background(), merr.WrapErrParameterInvalidMsg("bad field")))
-+	s.False(isRetryableSegmentManifestErr(context.Background(), merr.WrapErrServiceInternalMsg("internal bug")))
-+	s.False(isRetryableSegmentManifestErr(context.Background(), embeddingRateLimitErr))
-+	s.False(isRetryableSegmentManifestErr(context.Background(), service503Err))
-+	s.False(isRetryableSegmentManifestErr(context.Background(), merr.WrapErrStorage(packed.ErrLoonTransient, "commit manifest")))
-+	s.False(isRetryableSegmentManifestErr(context.Background(), merr.Wrap(merr.ErrIoTooManyRequests, "throttled")))
-+	s.False(isRetryableSegmentManifestErr(context.Background(), merr.Wrap(merr.ErrIoUnexpectEOF, "read interrupted")))
-+	s.True(isRetryableSegmentManifestErr(context.Background(), noSuchUploadErr))
-+	s.True(isRetryableSegmentManifestErr(context.Background(), merr.WrapErrStorage(rawNoSuchUploadErr, "commit manifest")))
-+}
-+
-+func (s *RefreshExternalCollectionTaskSuite) newFunctionRefreshTask(idBegin, idEnd int64) *RefreshExternalCollectionTask {
-+	schema := &schemapb.CollectionSchema{
-+		Version:      1,
-+		ExternalSpec: `{"format":"parquet"}`,
-+		Fields: []*schemapb.FieldSchema{
-+			{FieldID: 100, Name: "text", DataType: schemapb.DataType_VarChar, ExternalField: "text_col"},
-+			{FieldID: 101, Name: "sparse", DataType: schemapb.DataType_SparseFloatVector, IsFunctionOutput: true},
-+		},
-+		Functions: []*schemapb.FunctionSchema{
-+			{Type: schemapb.FunctionType_BM25, InputFieldIds: []int64{100}, OutputFieldIds: []int64{101}},
-+		},
-+	}
-+	req := &datapb.RefreshExternalCollectionTaskRequest{
-+		TaskID:                 100,
-+		CollectionID:           s.collectionID,
-+		PartitionID:            2000,
-+		ExternalSource:         "s3://bucket/data",
-+		ExternalSpec:           `{"format":"parquet"}`,
-+		Schema:                 schema,
-+		StorageConfig:          &indexpb.StorageConfig{RootPath: "files", StorageType: "minio"},
-+		PreAllocatedSegmentIds: &datapb.IDRange{Begin: idBegin, End: idEnd},
-+		TargetRowsPerSegment:   1000,
-+	}
-+	task := s.newTask(context.Background(), req)
-+	task.parsedSpec = &externalspec.ExternalSpec{Format: "parquet"}
-+	task.columns = []string{"text_col"}
-+	task.preallocatedIDRange = req.GetPreAllocatedSegmentIds()
-+	task.nextAllocID = req.GetPreAllocatedSegmentIds().GetBegin()
-+	task.segmentManifestRetrySleep = time.Millisecond
-+	return task
-+}
-+
-+func (s *RefreshExternalCollectionTaskSuite) TestBalanceFragmentsToSegments_RetriesFunctionSegmentWithFreshIDOnNoSuchUpload() {
-+	const idBegin = int64(3000)
-+	task := s.newFunctionRefreshTask(idBegin, idBegin+10)
-+	fragments := []packed.Fragment{{FilePath: "s3://bucket/data/a.parquet", StartRow: 0, EndRow: 100, RowCount: 100}}
-+
-+	// Run through the real ExecuteFunctionsForSegment and streamBatches path,
-+	// injecting AwsErrorNoSuchUpload onl
-```
-
-**File**: `internal/storagev2/packed/ffi_common.go` (modified, +36/-11)
-```diff
-@@ -48,6 +48,24 @@ var (
- // for the StorageV3 manifest retry policy.
- var ErrLoonCommitRetryable = errors.New("loon transaction commit retryable")
- 
-+var loonErrCodeAwsNoSuchUpload = int32(C.loon_errcode_aws_no_such_upload)
-+
-+type noSuchUploadError struct {
-+	err error
-+}
-+
-+func (e noSuchUploadError) Error() string { return e.err.Error() }
-+func (e noSuchUploadError) Unwrap() error { return e.err }
-+
-+// IsNoSuchUpload reports whether err wraps an AwsErrorNoSuchUpload (code 101)
-+// failure where the remote multipart upload ID is already gone (completed,
-+// aborted, or expired), so rebuilding under a fresh path cannot multiply
-+// unfinished multipart uploads.
-+func IsNoSuchUpload(err error) bool {
-+	var target noSuchUploadError
-+	return errors.As(err, &target)
-+}
-+
- // Property keys exported by milvus-storage/ffi_c.h.
- var (
- 	PropertyFSAddress             = C.GoString(C.loon_properties_fs_address)
-@@ -464,21 +482,28 @@ func HandleLoonFFIResult(ffiResult C.LoonFFIResult) error {
- 		if errMsg != nil {
- 			errStr = C.GoString(errMsg)
- 		}
--		// Classify by the err_code the FFI already carries instead of
--		// flattening every failure to transient: the producer's own
--		// loon_ffi_is_retryable_errcode decides, so a 404/access-denied/
--		// corrupt-data failure stops retry loops instead of spinning them.
--		code := int32(ffiResult.err_code)
--		if C.loon_ffi_is_retryable_errcode(C.int(code)) != 0 {
--			return merr.Wrapf(ErrLoonTransient,
--				"FFI operation failed (code=%d): %s", code, errStr)
+-		return merr.Wrapf(err, "failed to describe target database %s", targetDbName)
+-	}
+-	targetIsEncrypted := hookutil.IsDBEncrypted(db.Properties)
+-
+-	// Case 1: Non-encrypted snapshot
+-	if !hasSourceEz {
+-		if targetIsEncrypted {
+-			return merr.WrapErrParameterInvalidMsg(
+-				"cannot restore non-encrypted collection to CMEK-encrypted database %s", targetDbName)
 -		}
--		return merr.Wrapf(ErrLoonPermanent,
--			"FFI operation failed (code=%d): %s", code, errStr)
-+		return classifyLoonFFIError(int32(ffiResult.err_code), errStr)
+-		return nil // Non-encrypted → Non-encrypted: OK
++		return err
  	}
+-
+-	// Case 2: Encrypted snapshot → target must be encrypted with same ezID
+-	if !targetIsEncrypted {
+-		return merr.WrapErrParameterInvalidMsg(
+-			"cannot restore CMEK-encrypted collection to non-encrypted database %s", targetDbName)
++	if encrypted {
++		return merr.WrapErrOperationNotSupportedMsg(
++			"physical restore of CMEK-encrypted snapshots is not supported, use bulk import with source_type=snapshot")
+ 	}
+ 
+-	// Extract target EZ ID and validate match
+-	targetEzID, hasTargetEz := hookutil.ParseEzIDFromProperties(db.Properties)
+-	if !hasTargetEz {
+-		return merr.WrapErrParameterInvalidMsg(
+-			"target database %s is marked as encrypted but has no encryption zone ID", targetDbName)
++	db, err := metacache.GetDatabaseOrNotFound(sm.meta.MetaStore, targetDB)
++	if err != nil {
++		return merr.Wrapf(err, "failed to describe target database %s", targetDB)
+ 	}
+-
+-	if sourceEzID != targetEzID {
+-		return merr.WrapErrParameterInvalidMsg(
+-			"cannot restore CMEK-encrypted collection to database %s with different encryption zone (source ezID=%d, target ezID=%d)",
+-			targetDbName, sourceEzID, targetEzID)
++	if hookutil.IsDBEncrypted(db.Properties) {
++		return merr.WrapErrParameterInvalidMsg("cannot restore non-encrypted collection to CMEK-encrypted database %s", targetDB)
+ 	}
+-
  	return nil
  }
  
-+func classifyLoonFFIError(code int32, errStr string) error {
-+	// Classify by the err_code the FFI already carries instead of
-+	// flattening every failure to transient: the producer's own
-+	// loon_ffi_is_retryable_errcode decides, so a 404/access-denied/
-+	// corrupt-data failure stops retry loops instead of spinning them.
-+	if C.loon_ffi_is_retryable_errcode(C.int(code)) != 0 {
-+		err := merr.Wrapf(ErrLoonTransient,
-+			"FFI operation failed (code=%d): %s", code, errStr)
-+		if code == loonErrCodeAwsNoSuchUpload {
-+			return noSuchUploadError{err: err}
-+		}
-+		return err
-+	}
-+	return merr.Wrapf(ErrLoonPermanent,
-+		"FFI operation failed (code=%d): %s", code, errStr)
-+}
-+
- type ManifestJSON = sharedstoragev2.ManifestJSON
+@@ -869,9 +833,8 @@ func (sm *Manager) RestoreSnapshot(
+ 		mlog.Int("indexCount", len(snapshotData.Indexes)))
  
- func MarshalManifestPath(basePath string, version int64) string {
+ 	// Phase 1.5: Validate CMEK compatibility
+-	// CMEK-encrypted collections can only be restored to databases with matching encryption zone
+-	if err := sm.validateCMEKCompatibility(ctx, snapshotData, targetDbName); err != nil {
+-		mlog.Warn(context.TODO(), "CMEK compatibility validation failed", mlog.Err(err))
++	if err := sm.validateCMEKCompatibility(snapshotData, targetDbName); err != nil {
++		mlog.Warn(ctx, "CMEK compatibility validation failed", mlog.Err(err))
+ 		return 0, err
+ 	}
+ 
+@@ -982,7 +945,7 @@ func (sm *Manager) RestoreExternalSnapshot(
+ 		mlog.Int("segmentCount", len(snapshotData.Segments)),
+ 		mlog.Int("indexCount", len(snapshotData.Indexes)))
+ 
+-	if err := sm.validateCMEKCompatibility(ctx, snapshotData, targetDbName); err != nil {
++	if err := sm.validateCMEKCompatibility(snapshotData, targetDbName); err != nil {
+ 		logger.Warn(ctx, "CMEK compatibility validation failed", mlog.Err(err))
+ 		return 0, err
+ 	}
 ```
 
-**File**: `internal/storagev2/packed/ffi_common_test.go` (added, +77/-0)
+**File**: `internal/datacoord/snapshot/manager_test.go` (modified, +131/-193)
 ```diff
-@@ -0,0 +1,77 @@
+@@ -3119,190 +3119,12 @@ func TestSnapshotManager_BuildPartitionMapping_DroppingPartition(t *testing.T) {
+ 	assert.Nil(t, result)
+ }
+ 
+-// --- Test validateCMEKCompatibility ---
+-
+-func TestSnapshotManager_ValidateCMEKCompatibility_NonEncryptedSnapshot(t *testing.T) {
+-	ctx := context.Background()
+-
+-	// Non-encrypted snapshot (no cipher.ezID in properties)
+-	snapshotData := &snapshotstorage.SnapshotData{
+-		Collection: &datapb.CollectionDescription{
+-			Schema: &schemapb.CollectionSchema{
+-				Properties: []*commonpb.KeyValuePair{
+-					{Key: "other_key", Value: "other_value"},
+-				},
+-			},
+-		},
+-	}
+-
+-	// Target database: non-encrypted database
+-	sm := &Manager{
+-		meta: meta.NewMetaWithDatabases(&metacache.DatabaseInfo{
+-			Name:       "target_db",
+-			Properties: []*commonpb.KeyValuePair{},
+-		}),
+-	}
+-
+-	// Should pass - non-encrypted snapshot to non-encrypted database
+-	err := sm.validateCMEKCompatibility(ctx, snapshotData, "target_db")
+-
+-	assert.NoError(t, err)
+-}
+-
+-func TestSnapshotManager_ValidateCMEKCompatibility_SameEZDatabase(t *testing.T) {
+-	ctx := context.Background()
+-
+-	// Encrypted snapshot with ezID = 12345
+-	snapshotData := &snapshotstorage.SnapshotData{
+-		Collection: &datapb.CollectionDescription{
+-			Schema: &schemapb.CollectionSchema{
+-				Properties: []*commonpb.KeyValuePair{
+-					{Key: "cipher.ezID", Value: "12345"},
+-				},
+-			},
+-		},
+-	}
+-
+-	// Target database: same ezID
+-	sm := &Manager{
+-		meta: meta.NewMetaWithDatabases(&metacache.DatabaseInfo{
+-			Name: "target_db",
+-			Properties: []*commonpb.KeyValuePair{
+-				{Key: "cipher.ezID", Value: "12345"},
+-				{Key: "cipher.key", Value: "encrypted_root_key"},
+-			},
+-		}),
+-	}
+-
+-	// Should pass - same encryption zone
+-	err := sm.validateCMEKCompatibility(ctx, snapshotData, "target_db")
+-
+-	assert.NoError(t, err)
+-}
+-
+-func TestSnapshotManager_ValidateCMEKCompatibility_NonEncryptedDatabase(t *testing.T) {
+-	ctx := context.Background()
+-
+-	// Encrypted snapshot with ezID = 12345
+-	snapshotData := &snapshotstorage.SnapshotData{
+-		Collection: &datapb.CollectionDescription{
+-			Schema: &schemapb.CollectionSchema{
+-				Properties: []*commonpb.KeyValuePair{
+-					{Key: "cipher.ezID", Value: "12345"},
+-				},
+-			},
+-		},
+-	}
+-
+-	// Target database: non-encrypted database
+-	sm := &Manager{
+-		meta: meta.NewMetaWithDatabases(&metacache.DatabaseInfo{
+-			Name:       "target_db",
+-			Properties: []*commonpb.KeyValuePair{
+-				// No cipher.enabled property or set to false
+-			},
+-		}),
+-	}
+-
+-	// Should fail - cannot restore encrypted snapshot to non-encrypted database
+-	err := sm.validateCMEKCompatibility(ctx, snapshotData, "target_db")
+-
+-	assert.Error(t, err)
+-	assert.True(t, errors.Is(err, merr.ErrParameterInvalid))
+-	assert.Contains(t, err.Error(), "non-encrypted database")
+-}
+-
+-func TestSnapshotManager_ValidateCMEKCompatibility_DifferentEZDatabase(t *testing.T) {
+-	ctx := context.Background()
+-
+-	// Encrypted snapshot with ezID = 12345
+-	snapshotData := &snapshotstorage.SnapshotData{
+-		Collection: &datapb.CollectionDescription{
+-			Schema: &schemapb.CollectionSchema{
+-				Properties: []*commonpb.KeyValuePair{
+-					{Key: "cipher.ezID", Value: "12345"},
+-				},
+-			},
+-		},
+-	}
+-
+-	// Target database: different ezID (67890)
+-	sm := &Manager{
+-		meta: meta.NewMetaWithDatabases(&metacache.DatabaseInfo{
+-			Name: "target_db",
+-			Properties: []*commonpb.KeyValuePair{
+-				{Key: "cipher.enabled", Value: "true"},
+-				{Key: "cipher.ezID", Value: "67890"},
+-				{Key: "cipher.key", Value: "test-root-key"},
+-			},
+-		}),
+-	}
+-
+-	// Should fail - different encryption zone
+-	err := sm.validateCMEKCompatibility(ctx, snapshotData, "target_db")
+-
+-	assert.Error(t, err)
+-	assert.True(t, errors.Is(err, merr.ErrParameterInvalid))
+-	assert.Contains(t, err.Error(), "different encryption zone")
+-	assert.Contains(t, err.Error(), "12345")
+-	assert.Contains(t, err.Error(), "67890")
+-}
+-
+ func TestSnapshotManager_ValidateCMEKCompatibility_DatabaseNotFound(t *testing.T) {
+-	ctx := context.Background()
+-
+-	// Encrypted snapshot with ezID = 12345
+-	snapshotData := &snapshotstorage.SnapshotData{
+-		Collection: &datapb.CollectionDescription{
+-			Schema: &schemapb.CollectionSchema{
+-				Properties: []*commonpb.KeyValuePair{
+-					{Key: "cipher.ezID", Value: "12345"},
+-				},
+-			},
+-		},
+-	}
+-
+-	// The target database does not exist.
+ 	sm := &Manager{meta: meta.NewMetaWithDatabases()}
+-
+-	err := sm.validateCMEKCompatibility(ctx, snapshotData, "target_db")
+-
+-	assert.ErrorIs(t, err, merr.ErrDatabaseNotFound)
+-	assert.Contains(t, err.Error(), "failed to describe target database")
+-}
+-
+-func TestSnapshotManager_ValidateCMEKCompatibility_NonEncryptedToEncrypted(t *testing.T) {
+-	ctx := context.Background()
+-
+-	// Non-encrypted snapshot (no cipher.ezID in properties)
+-	snapshotData := &snapshotstorage.SnapshotData{
+-		Collection: &datapb.CollectionDescription{
+-			Schema: &schemapb.CollectionSchema{
+-				Properties: []*commonpb.KeyValuePair{
+-					{Key: "other
+```
+
+**File**: `internal/util/hookutil/ez.go` (modified, +39/-2)
+```diff
+@@ -73,18 +73,55 @@ func ParseEzIDFromProperties(properties []*commonpb.KeyValuePair) (int64, bool)
+ 
+ // parseTargetEzID requires at most one positive encryption zone ID on the target schema.
+ func parseTargetEzID(properties []*commonpb.KeyValuePair) (int64, bool, error) {
++	return parseUniqueEzID(properties, "target")
++}
++
++// IsSnapshotEncrypted checks both copies of a snapshot's collection properties.
++// An ID may be mirrored across the lists, but each list must be unambiguous.
++func IsSnapshotEncrypted(schema, collection []*commonpb.KeyValuePair) (bool, error) {
++	var sourceID int64
++	for _, properties := range [][]*commonpb.KeyValuePair{schema, collection} {
++		for _, property := range properties {
++			if !strings.HasPrefix(property.GetKey(), "cipher.") {
++				continue
++			}
++			if property.GetKey() != common.EncryptionEzIDKey {
++				return false, merr.WrapErrParameterInvalidMsg("unexpected cipher property on snapshot collection")
++			}
++			// Snapshot metadata requires unsigned decimal syntax. The target
++			// parser also accepts a leading plus sign.
++			if strings.HasPrefix(property.GetValue(), "+") {
++				return false, merr.WrapErrParameterInvalidMsg("invalid snapshot %s", common.EncryptionEzIDKey)
++			}
++		}
++		id, found, err := parseUniqueEzID(properties, "snapshot")
++		if err != nil {
++			return false, err
++		}
++		if !found {
++			continue
++		}
++		if sourceID != 0 && sourceID != id {
++			return false, merr.WrapErrParameterInvalidMsg("conflicting %s in snapshot", common.EncryptionEzIDKey)
++		}
++		sourceID = id
++	}
++	return sourceID != 0, nil
++}
++
++func parseUniqueEzID(properties []*commonpb.KeyValuePair, owner string) (int64, bool, error) {
+ 	var id int64
+ 	var found bool
+ 	for _, property := range properties {
+ 		if property.GetKey() != common.EncryptionEzIDKey {
+ 			continue
+ 		}
+ 		if found {
+-			return 0, false, merr.WrapErrParameterInvalidMsg("duplicate target %s", common.EncryptionEzIDKey)
++			return 0, false, merr.WrapErrParameterInvalidMsg("duplicate %s %s", owner, common.EncryptionEzIDKey)
+ 		}
+ 		parsed, err := strconv.ParseInt(property.GetValue(), 10, 64)
+ 		if err != nil || parsed <= 0 {
+-			return 0, false, merr.WrapErrParameterInvalidMsg("invalid target %s", common.EncryptionEzIDKey)
++			return 0, false, merr.WrapErrParameterInvalidMsg("invalid %s %s", owner, common.EncryptionEzIDKey)
+ 		}
+ 		id = parsed
+ 		found = true
+```
+
+**File**: `internal/util/hookutil/ez_test.go` (modified, +43/-0)
+```diff
+@@ -32,6 +32,49 @@ import (
+ 	"github.com/milvus-io/milvus/pkg/v3/util/paramtable"
+ )
+ 
++func TestIsSnapshotEncrypted(t *testing.T) {
++	ez := func(value string) *commonpb.KeyValuePair {
++		return &commonpb.KeyValuePair{Key: common.EncryptionEzIDKey, Value: value}
++	}
++	for _, tc := range []struct {
++		name               string
++		schema, collection []*commonpb.KeyValuePair
++		encrypted          bool
++		invalid            bool
++	}{
++		{name: "plaintext", schema: []*commonpb.KeyValuePair{nil, {Key: "other"}}},
++		{name: "max ID", schema: []*commonpb.KeyValuePair{ez("9223372036854775807")}, encrypted: true},
++		{name: "collection only", collection: []*commonpb.KeyValuePair{ez("17")}, encrypted: true},
++		{name: "matching IDs", schema: []*commonpb.KeyValuePair{ez("017")}, collection: []*commonpb.KeyValuePair{ez("17")}, encrypted: true},
++		{name: "conflicting IDs", schema: []*commonpb.KeyValuePair{ez("17")}, collection: []*commonpb.KeyValuePair{ez("18")}, invalid: true},
++		{name: "repeated ID", collection: []*commonpb.KeyValuePair{ez("17"), ez("17")}, invalid: true},
++		{name: "invalid mirror", schema: []*commonpb.KeyValuePair{ez("17")}, collection: []*commonpb.KeyValuePair{ez("0")}, invalid: true},
++		{name: "signed ID", schema: []*commonpb.KeyValuePair{ez("+17")}, invalid: true},
++		{name: "orphan key", collection: []*commonpb.KeyValuePair{{Key: common.EncryptionRootKeyKey}}, invalid: true},
++		{name: "extra marker", schema: []*commonpb.KeyValuePair{ez("17"), {Key: "cipher.unknown"}}, invalid: true},
++	} {
++		t.Run(tc.name, func(t *testing.T) {
++			encrypted, err := IsSnapshotEncrypted(tc.schema, tc.collection)
++			if tc.invalid {
++				require.ErrorIs(t, err, merr.ErrParameterInvalid)
++				return
++			}
++			require.NoError(t, err)
++			require.Equal(t, tc.encrypted, encrypted)
++		})
++	}
++}
++
++func TestTargetEzIDPreservesTargetSyntax(t *testing.T) {
++	id, found, err := parseTargetEzID([]*commonpb.KeyValuePair{
++		{Key: common.EncryptionEzIDKey, Value: "+17"},
++		{Key: common.EncryptionEnabledKey, Value: "true"},
++	})
++	require.NoError(t, err)
++	require.True(t, found)
++	require.Equal(t, int64(17), id)
++}
++
+ type failingInitCipher struct {
+ 	testCipher
+ }
+```
+
+**File**: `tests/integration/cmek/snapshot_import_test.go` (added, +444/-0)
+```diff
+@@ -0,0 +1,444 @@
 +// Licensed to the LF AI & Data foundation under one
 +// or more contributor license agreements. See the NOTICE file
 +// distributed with this work for additional information
@@ -2409,727 +2042,235 @@ chain, and exported `packed.IsNoSuchUplo
 +// See the License for the specific language governing permissions and
 +// limitations under the License.
 +
-+package packed
++package cmek
 +
 +import (
++	"context"
++	"fmt"
++	"path"
++	"strconv"
++	"strings"
 +	"testing"
++	"time"
 +
 +	"github.com/cockroachdb/errors"
-+	"github.com/stretchr/testify/assert"
-+	"github.com/stretchr/testify/require"
 +
++	"github.com/milvus-io/milvus-proto/go-api/v3/commonpb"
++	"github.com/milvus-io/milvus-proto/go-api/v3/milvuspb"
++	snapshotstorage "github.com/milvus-io/milvus/internal/snapshotio/storage"
++	"github.com/milvus-io/milvus/internal/storage"
++	"github.com/milvus-io/milvus/internal/util/importutilv2"
++	"github.com/milvus-io/milvus/pkg/v3/common"
++	"github.com/milvus-io/milvus/pkg/v3/proto/datapb"
++	"github.com/milvus-io/milvus/pkg/v3/proto/internalpb"
++	"github.com/milvus-io/milvus/pkg/v3/snapshotio"
++	"github.com/milvus-io/milvus/pkg/v3/util/funcutil"
 +	"github.com/milvus-io/milvus/pkg/v3/util/merr"
++	"github.com/milvus-io/milvus/pkg/v3/util/paramtable"
++	"github.com/milvus-io/milvus/pkg/v3/util/retry"
++	"github.com/milvus-io/milvus/tests/integration/cmek/inspector"
 +)
 +
-+func TestClassifyLoonFFIError(t *testing.T) {
-+	assert.Equal(t, int32(101), loonErrCodeAwsNoSuchUpload)
-+	assert.False(t, IsNoSuchUpload(nil))
-+
-+	t.Run("code 101 aws no such upload matches both transient and IsNoSuchUpload", func(t *testing.T) {
-+		err := classifyLoonFFIError(101, "AwsErrorNoSuchUpload")
-+		require.Error(t, err)
-+		assert.ErrorIs(t, err, ErrLoonTransient)
-+		assert.True(t, IsNoSuchUpload(err))
-+		assert.NotErrorIs(t, err, ErrLoonPermanent)
-+		assert.True(t, errors.Is(err, ErrLoonTransient))
-+		assert.False(t, errors.Is(err, ErrLoonPermanent))
-+
-+		wrapped := merr.Wrap(err, "close output writer")
-+		assert.ErrorIs(t, wrapped, ErrLoonTransient)
-+		assert.True(t, IsNoSuchUpload(wrapped))
-+		assert.True(t, errors.Is(wrapped, ErrLoonTransient))
-+
-+		storageWrapped := merr.WrapErrStorage(err, "commit manifest")
-+		assert.ErrorIs(t, storageWrapped, ErrLoonTransient)
-+		assert.True(t, IsNoSuchUpload(storageWrapped))
-+		assert.True(t, errors.Is(storageWrapped, ErrLoonTransient))
-+	})
-+
-+	t.Run("code 110 transient service 503 matches transient without IsNoSuchUpload", func(t *testing.T) {
-+		err := classifyLoonFFIError(110, "StorageTransientService: 503")
-+		require.Error(t, err)
-+		assert.ErrorIs(t, err, ErrLoonTransient)
-+		assert.False(t, IsNoSuchUpload(err))
-+		assert.NotErrorIs(t, err, ErrLoonPermanent)
-+		assert.True(t, errors.Is(err, ErrLoonTransient))
-+	})
-+
-+	t.Run("code 113 async canceled is not retryable under loon_ffi_is_retryable_errcode", func(t *testing.T) {
-+		err := classifyLoonFFIError(113, "AsyncCanceled")
-+		require.Error(t, err)
-+		assert.ErrorIs(t, err, ErrLoonPermanent)
-+		assert.NotErrorIs(t, err, ErrLoonTransient)
-+		assert.False(t, IsNoSuchUpload(err))
-+	})
-+
-+	t.Run("code 105 access denied maps to permanent", func(t *testing.T) {
-+		err := classifyLoonFFIError(105, "AwsErrorAccessDenied")
-+		require.Error(t, err)
-+		assert.ErrorIs(t, err, ErrLoonPermanent)
-+		assert.NotErrorIs(t, err, ErrLoonTransient)
-+		assert.False(t, IsNoSuchUpload(err))
-+	})
++type snapshotImportSource struct {
++	db, uri, ezk       string
++	collectionID, ezID int64
++	expected           map[int64]consumerRow
 +}
-```
-
-**File**: `internal/storagev2/packed/ffi_common_testutil.go` (added, +27/-0)
-```diff
-@@ -0,0 +1,27 @@
-+// Licensed to the LF AI & Data foundation under one
-+// or more contributor license agreements. See the NOTICE file
-+// distributed with this work for additional information
-+// regarding copyright ownership. The ASF licenses this file
-+// to you under the Apache License, Version 2.0 (the
-+// "License"); you may not use this file except in compliance
-+// with the License. You may obtain a copy of the License at
-+//
-+//     http://www.apache.org/licenses/LICENSE-2.0
-+//
-+// Unless required by applicable law or agreed to in writing, software
-+// distributed under the License is distributed on an "AS IS" BASIS,
-+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// See the License for the specific language governing permissions and
-+// limitations under the License.
 +
-+//go:build test
++func TestSnapshotImportV3(t *testing.T) {
++	s := &rawDataSuite{}
++	s.SetT(t)
++	fixture := propagationFixture{dir: t.TempDir()}
++	s.WithMilvusConfig("MILVUS_CMEK_FIXTURE_CONTROL", fixture.dir)
++	s.WithMilvusConfig("dataCoord.import.checkIntervalHigh", "1")
++	s.WithMilvusConfig("dataCoord.import.scheduleInterval", "0.1")
++	t.Cleanup(func() {
++		if s.Cluster != nil {
++			s.TearDownSuite()
++		}
++	})
++	s.setupRawData(3)
++	ctx := s.Cluster.GetContext()
++	plain := s.exportImportSource(ctx, false)
++	cmek := s.exportImportSource(ctx, true)
 +
-+package packed
++	// Each subtest owns its target. Only same_db reuses the encrypted
++	// source DB created by setupRawData, always with a fresh collection.
++	useTarget := func(t *testing.T, encrypted, sameDB bool) {
++		prevDB, prevEZ := s.dbName, s.ezID
++		parent := s.T()
++		s.SetT(t)
++		t.Cleanup(func() {
++			s.dbName, s.ezID = prevDB, prevEZ
++			s.SetT(parent)
++		})
++		if sameDB {
++			s.dbName, s.ezID = cmek.db, cmek.ezID
++		} else {
++			s.dbName, s.ezID = s.propagationDatabase(ctx, t, encrypted)
++		}
++	}
 +
-+// NewNoSuchUploadErrorForTest constructs a classified AwsErrorNoSuchUpload
-+// (code 101) error through classifyLoonFFIError so cross-package tests
-+// exercise the real production error chain matching both IsNoSuchUpload and
-+// ErrLoonTransient.
-+func NewNoSuchUploadErrorForTest(errMsg string) error {
-+	return classifyLoonFFIError(loonErrCodeAwsNoSuchUpload, errMsg)
-+}
++	for _, tc := range []struct {
++		name              string
++		source            snapshotImportSource
++		encrypted, sameDB bool
++	}{
++		{"source=plain/target=plain", plain, false, false},
++		{"source=plain/target=cmek", plain, true, false},
++		{"source=cmek/target=plain", cmek, false, false},
++		{"source=cmek/target=cmek/same_db", cmek, true, true},
++		{"source=cmek/target=cmek/cross_db", cmek, true, false},
++	} {
++		t.Run(tc.name, func(t *testing.T) {
++			useTarget(t, tc.encrypted, tc.sameDB)
++			if tc.source.ezID != 0 && !tc.sameDB {
++				s.Require().NotEqual(tc.source.ezID, s.ezID)
++			}
++			s.importSnapshotAndVerify(ctx, fixture, tc.source)
++		})
++	}
++
++	t.Run("negative/import_invalid_ezk", func(t *testing.T) {
++		for _, tc := range []struct{ name, reason string }{
++			{"missing", "requires ezk"},
++			{"malformed", "invalid ezk"},
++			{"wrong_zone", "belongs to encryption zone"},
++		} {
++			t.Run(tc.name, func(t *testing.T) {
++				useTarget(t, tc.name == "wrong_zone", false)
++				target := s.prepareRawDataCollection(ctx, consumerCampaign("invalid_ezk"))
++				var ezk string
++				switch tc.name {
++				case "malformed":
++					ezk = "invalid-base64!"
++				case "wrong_zone":
++					s.Require().NotEqual(cmek.ezID, s.ezID)
++					ezk = s.backupSnapshotEZK(ctx)
++				}
++				resp, err := s.Cluster.ProxyClient.ImportV2(ctx, snapshotImportRequest(s.dbName, target.GetCollectionName(), cmek.uri, ezk))
++				s.Require().NoError(err)
++				s.Require().ErrorIs(merr.Error(resp.GetStatus()), merr.ErrImportFailed)
++				s.Require().Contains(resp.GetStatus().GetReason(), tc.reason)
++				s.Require().Empty(resp.GetJobID())
++			})
++		}
++	})
++
++	t.Run("negative/restore_external_snapshot", func(t *testing.T) {
++		for _, name := range []string{"same_db", "cross_db"} {
++			t.Run(name, func(t *testing.T) {
++				useTarget(t, true, name == "same_db")
++				target := "rejected_" + funcutil.GenRandomStr()
++				resp, err := s.Cluster.MilvusClient.RestoreExternalSnapshot(ctx, &milvuspb.RestoreExternalSnapshotRequest{
++					DbName: s.dbName, TargetCollectionName: target, SnapshotMeta
 ```
 
 ---
 
-### Incident Patch 3: `134176f3` (2026-12-24)
-**Commit Message**: fix: count FieldData nulls once and load older sorted index offset maps (#57315)
+### Incident Patch 3: `69e3a1eb` (2026-12-25)
+**Commit Message**: fix: reject CDC force promotion without a replication configuration (#57495)
 
-issue: #57291
+Fixes #57305
 
-## What this fixes
+## What changed
 
-### FieldData null counts
+StreamingCoord can panic when a force-promotion request omits the
+replication configuration. The configuration helper returns nil without
+an error for an absent configuration, and the force-promotion validator
+then dereferences it.
 
-`get_null_count()` disagreed with the validity bitmap on several fill
-paths:
+Reject a missing configuration with an invalid-argument error before
+constructing the helper. The existing deferred cleanup releases the
+broadcast handle, and the request returns before broadcasting a topology
+change.
 
-- The four-argument `FieldDataImpl::FillFieldData(data, valid_data,
-element_count, offset)` copied validity and never counted it.
-- The JSON and GEOMETRY Arrow fills assigned `null_count_ =
-array->null_count()`, so after more than one batch only the last batch's
-nulls were counted.
-- The constructor that takes ready-made data and validity buffers left
-the count at 0.
+## Testing
 
-Nullable scalar fills now count nulls in one place (`AppendValidity`),
-under `tell_mutex_`, so `get_null_count()` equals the unset validity
-bits over the filled rows. Non-nullable FieldData keeps no validity; its
-`get_null_count()` stays the number of nulls in the Arrow arrays it was
-filled from, summed over batches (JSON and GEOMETRY now sum too), which
-is what it reported before for the other types. Two related corrections:
-a nullable fill with `valid_data == nullptr` now writes the appended
-rows as valid (rows appended after an all-null default fill used to keep
-stale null bits in the shared valid
+The new regression test checks that the request returns an
+invalid-argument error, closes the broadcast handle exactly once, and
+never calls Broadcast. The existing success test checks that a valid
+promotion broadcasts exactly once.
 
-**File**: `docs/design-docs/design_docs/20260209-scalar-index-unified-format.md` (modified, +4/-1)
+Signed-off-by: Qi Zhang <[REDACTED_EMAIL]>
+
+**File**: `internal/streamingcoord/server/service/assignment.go` (modified, +5/-1)
 ```diff
-@@ -424,7 +424,8 @@ Each index packs all O(1) metadata into a **single meta entry**, eliminating mul
- Meta structure definitions:
+@@ -78,7 +78,7 @@ func (s *assignmentServiceImpl) UpdateReplicateConfiguration(ctx context.Context
+ 	)
  
- ```cpp
--// ScalarIndexSort:  {"index_length": N, "num_rows": N, "is_nested": bool}
-+// ScalarIndexSort:  {"index_length": N, "num_rows": N, "is_nested": bool,
-+//                    "idx_to_offsets_exact": true}  // optional
- // BitmapIndex:      {"bitmap_index_length": N, "bitmap_index_num_rows": N}
- // StringIndexSort:  {"version": V, "num_rows": N, "is_nested": bool}
- // Tantivy:          {"file_names": [...], "has_null": bool}
-@@ -433,6 +434,8 @@ Meta structure definitions:
- // Hybrid:           {"index_type": uint8}
- ```
- 
-+`idx_to_offsets_exact` states that in `idx_to_offsets` every null row holds -1 and every valid row holds a position in `[0, index_length)`. The numeric builder writes it for maps with at most one value per row or element, and not for ARRAY rows, where a valid empty row holds -1. Older builders did not write it and could break either half, so the loader checks the map of a file without it when the map has a null row. Readers look keys up by name, so older readers ignore it.
+ 	// Force promote path - promotes secondary cluster to standalone primary
+-	// Check this BEFORE normal validation since force promote requires empty config
++	// Force promotion validates the caller-supplied configuration separately.
+ 	if req.GetForcePromote() {
+ 		return s.handleForcePromote(ctx, config)
+ 	}
+@@ -215,6 +215,10 @@ func (s *assignmentServiceImpl) validateReplicateConfiguration(ctx context.Conte
+ // 1. Must contain ONLY the current cluster
+ // 2. Must have NO topology (no replication relationships)
+ func validateForcePromoteConfiguration(config *commonpb.ReplicateConfiguration, currentClusterID string) error {
++	if config == nil {
++		return status.NewInvalidArgument("force promote requires a replicate configuration")
++	}
 +
- ### 5.4 Inheritance Patterns
- 
- **InvertedIndexTantivy** provides `BuildTantivyMeta()` as a virtual hook. Subclasses extend by:
+ 	// Use config helper to validate the configuration structure
+ 	helper, err := replicateutil.NewConfigHelper(currentClusterID, config)
+ 	if err != nil {
 ```
 
-**File**: `internal/core/src/common/FieldData.cpp` (modified, +20/-14)
+**File**: `internal/streamingcoord/server/service/assignment_test.go` (modified, +28/-0)
 ```diff
-@@ -105,7 +105,6 @@ FieldData<ArrayValue>::FillFieldData(
-     }
- 
-     if (this->nullable_) {
--        this->null_count_ += array->null_count();
-         return Base::FillFieldData(values.data(),
-                                    array->null_bitmap_data(),
-                                    element_count,
-@@ -191,12 +190,8 @@ FieldDataImpl<Type, is_type_entire_row>::FillFieldData(
-         std::copy_n(source_data, count, target_data);
-     }
- 
--    // Note: if 'nullable == true` and valid_data is nullptr
--    // means null_count == 0, will fill it with 0xFF
--    if (valid_data != nullptr) {
--        bitset::detail::ElementWiseBitsetPolicy<uint8_t>::op_copy(
--            valid_data, offset, valid_data_.data(), length_, element_count);
--    }
-+    // A null valid_data means every row is valid.
-+    AppendValidity(valid_data, offset, element_count);
- 
-     length_ += element_count;
- }
-@@ -233,13 +228,24 @@ void
- FieldDataImpl<Type, is_type_entire_row>::FillFieldData(
-     const std::shared_ptr<arrow::Array> array) {
-     AssertInfo(array != nullptr, "null arrow array");
--    auto element_count = array->length();
--    if (element_count == 0) {
-+    if (array->length() == 0) {
-         return;
-     }
--    if (!(nullable_ && IsVectorDataType(data_type_))) {
-+    AppendArrowValues(array);
-+    // Nullable data counted its nulls from the validity it stored.
-+    // Non-nullable data stores none, so count the nulls of its input once
-+    // the rows are in.
-+    if (!nullable_) {
-+        std::lock_guard lck(tell_mutex_);
-         null_count_ += array->null_count();
-     }
-+}
-+
-+template <typename Type, bool is_type_entire_row>
-+void
-+FieldDataImpl<Type, is_type_entire_row>::AppendArrowValues(
-+    const std::shared_ptr<arrow::Array>& array) {
-+    auto element_count = array->length();
-     switch (data_type_) {
-         case DataType::BOOL: {
-             if (!(array->type()->id() == arrow::Type::type::BOOL)) {
-@@ -789,8 +795,9 @@ FieldDataVectorImpl<Type, is_type_entire_row>::FillNullableFieldData(
-     }
- 
-     std::lock_guard lck(this->tell_mutex_);
-+    const auto stored_rows = this->StoredVectorRowsLocked();
-     resize_field_data(this->length_ + total_element_count,
--                      this->valid_count_ + valid_count);
-+                      stored_rows + valid_count);
- 
-     if (valid_data) {
-         bitset::detail::ElementWiseBitsetPolicy<uint8_t>::op_copy(
-@@ -806,17 +813,16 @@ FieldDataVectorImpl<Type, is_type_entire_row>::FillNullableFieldData(
- 
-     // update logical to physical offset mapping
-     l2p_mapping_.build(this->valid_data_.data(),
--                       this->valid_count_,
-+                       stored_rows,
-                        this->length_,
-                        total_element_count,
-                        valid_count);
- 
-     if (valid_count > 0) {
-         auto source_data = static_cast<const Type*>(field_data);
--        auto target_data = this->data_.data() + this->valid_count_ * this->dim_;
-+        auto target_data = this->data_.data() + stored_rows * this->dim_;
-         auto count = valid_count * this->dim_;
-         copy_rows(source_data, count, target_data);
--        this->valid_count_ += valid_count;
-     }
- 
-     this->null_count_ += total_element_count - valid_count;
-```
-
-**File**: `internal/core/src/common/FieldData.h` (modified, +9/-13)
-```diff
-@@ -333,6 +333,7 @@ class FieldDataVectorImpl : public FieldDataImpl<Type, is_type_entire_row> {
-         }
-     };
- 
-+    // Callers hold tell_mutex_.
-     void
-     resize_field_data(int64_t num_rows, int64_t valid_count) {
-         Assert(this->nullable_);
-@@ -341,7 +342,7 @@ class FieldDataVectorImpl : public FieldDataImpl<Type, is_type_entire_row> {
-             this->num_rows_ = num_rows;
-             this->valid_data_.resize((num_rows + 7) / 8, 0x00);
-         }
--        if (valid_count > this->valid_count_) {
-+        if (valid_count > this->StoredVectorRowsLocked()) {
-             this->data_.resize(valid_count * this->dim_);
-         }
-     }
-@@ -379,11 +380,7 @@ class FieldDataVectorImpl : public FieldDataImpl<Type, is_type_entire_row> {
- 
-     int64_t
-     DataSize() const override {
--        auto dim = this->dim_;
--        if (this->nullable_) {
--            return sizeof(Type) * this->valid_count_ * dim;
--        }
--        return sizeof(Type) * this->length_ * dim;
-+        return sizeof(Type) * get_valid_rows() * this->dim_;
-     }
- 
-     int64_t
-@@ -396,10 +393,8 @@ class FieldDataVectorImpl : public FieldDataImpl<Type, is_type_entire_row> {
- 
-     int64_t
-     get_valid_rows() const override {
--        if (this->nullable_) {
--            return this->valid_count_;
--        }
--        return this->get_num_rows();
-+        std::shared_lock lck(this->tell_mutex_);
-+        return this->StoredVectorRowsLocked();
-     }
- };
- 
-@@ -425,9 +420,10 @@ class FieldDataSparseVectorImpl
- 
-     int64_t
-     DataSize() const override {
-+        std::shared_lock lck(tell_mutex_);
-+        const auto count = StoredVectorRowsLocked();
-         int64_t data_size = 0;
--        size_t count = nullable_ ? valid_count_ : length_;
--        for (size_t i = 0; i < count; ++i) {
-+        for (int64_t i = 0; i < count; ++i) {
-             data_size += data_[i].data_byte_size();
-         }
-         return data_size;
-@@ -437,7 +433,7 @@ class FieldDataSparseVectorImpl
-     DataSize(ssize_t offset) const override {
-         AssertInfo(offset < get_num_rows(),
-                    "field data subscript out of range");
--        size_t count = nullable_ ? valid_count_ : length_;
-+        const auto count = get_valid_rows();
-         AssertInfo(
-             offset < count,
-             "subscript position don't has valid value offset={}, count={}",
-```
-
-**File**: `internal/core/src/common/FieldDataCopyTest.cpp` (modified, +570/-0)
-```diff
-@@ -16,6 +16,7 @@
- 
- #include <arrow/api.h>
- #include <gtest/gtest.h>
-+#include <algorithm>
- #include <cstring>
- #include <memory>
- #include <optional>
-@@ -384,5 +385,574 @@ TEST(FieldDataOwnershipTest, VectorArraysKeepCompactedNullableLayout) {
-     }
+@@ -23,6 +23,7 @@ import (
+ 	"github.com/milvus-io/milvus/internal/streamingcoord/server/broadcaster/registry"
+ 	"github.com/milvus-io/milvus/internal/streamingcoord/server/resource"
+ 	"github.com/milvus-io/milvus/internal/util/streamingutil/cchannel"
++	"github.com/milvus-io/milvus/internal/util/streamingutil/status"
+ 	"github.com/milvus-io/milvus/pkg/v3/mocks/proto/mock_streamingpb"
+ 	"github.com/milvus-io/milvus/pkg/v3/proto/streamingpb"
+ 	"github.com/milvus-io/milvus/pkg/v3/streaming/util/message"
+@@ -287,6 +288,33 @@ func TestForcePromoteOnPrimaryCluster(t *testing.T) {
+ 	assert.Contains(t, err.Error(), "force promote can only be used on secondary clusters")
  }
  
-+// The null count of nullable data must equal the unset validity bits over the
-+// filled rows, and the valid-row count the rest, whichever producer filled the
-+// rows. Non-nullable data filled from input without nulls passes too; with
-+// nulls in its Arrow input it is checked by ExpectArrowNullsCounted.
-+void
-+ExpectNullCount(const FieldDataBase& field, int64_t nulls) {
-+    int64_t unset = 0;
-+    for (size_t row = 0; row < field.Length(); ++row) {
-+        unset += field.is_valid(row) ? 0 : 1;
-+    }
-+    EXPECT_EQ(unset, nulls);
-+    EXPECT_EQ(field.get_null_count(), nulls);
-+    EXPECT_EQ(field.get_valid_rows(),
-+              static_cast<int64_t>(field.Length()) - nulls);
++func TestForcePromoteRejectsMissingConfiguration(t *testing.T) {
++	useTestClusterPrefix(t)
++	balance.ResetBalancer()
++	balance.Register(mock_balancer.NewMockBalancer(t))
++	t.Cleanup(balance.ResetBalancer)
++
++	broadcast.ResetBroadcaster()
++
++	api := mock_broadcaster.NewMockBroadcastAPI(t)
++	api.EXPECT().Close().Return().Once()
++
++	mb := mock_broadcaster.NewMockBroadcaster(t)
++	mb.EXPECT().WithSecondaryClusterResourceKey(mock.Anything).Return(api, nil).Once()
++	mb.EXPECT().Close().Return().Once()
++	broadcast.Register(mb)
++	t.Cleanup(broadcast.ResetBroadcaster)
++
++	resp, err := NewAssignmentService().UpdateReplicateConfiguration(context.Background(), &streamingpb.UpdateReplicateConfigurationRequest{
++		ForcePromote: true,
++	})
++
++	assert.Nil(t, resp)
++	assert.ErrorContains(t, err, "force promote requires a replicate configuration")
++	assert.True(t, status.AsStreamingError(err).IsInvalidArgument())
++	api.AssertNotCalled(t, "Broadcast", mock.Anything, mock.Anything)
 +}
 +
-+// Non-nullable data keeps no validity, so every row reads as valid, while the
-+// null count is the total of the nulls its Arrow input carried.
-+void
-+ExpectArrowNullsCounted(const FieldDataBase& field, int64_t nulls) {
-+    ASSERT_FALSE(field.IsNullable());
-+    for (size_t row = 0; row < field.Length(); ++row) {
-+        EXPECT_TRUE(field.is_valid(row));
-+    }
-+    EXPECT_EQ(field.get_null_count(), nulls);
-+    EXPECT_EQ(field.get_valid_rows(),
-+              static_cast<int64_t>(field.Length()) - nulls);
-+}
-+
-+// Pack `valid` LSB first, starting at bit `offset`. The bits before `offset`
-+// are unset, so a reader that ignores the offset sees extra nulls.
-+std::vector<uint8_t>
-+PackValidity(const std::vector<bool>& valid, size_t offset) {
-+    std::vector<uint8_t> bits((offset + valid.size() + 7) / 8, 0);
-+    for (size_t i = 0; i < valid.size(); ++i) {
-+        if (valid[i]) {
-+            const auto bit = offset + i;
-+            bits[bit / 8] |= static_cast<uint8_t>(1u << (bit % 8));
-+        }
-+    }
-+    return bits;
-+}
-+
-+int64_t
-+CountNulls(const std::vector<bool>& valid) {
-+    return std::count(valid.begin(), valid.end(), false);
-+}
-+
-+// Fill batches through the four-argument overload: bitmaps that start at bit
-+// offsets 0, 3 and 13, rows that start at unaligned field positions, and a
-+// batch without a bitmap.
-+template <typename T>
-+void
-+ExpectFourArgumentFillsCountNulls(DataType type, const T& value) {
-+    for (int capacity : {0, 64}) {
-+        SCOPED_TRACE(::testing::Message() << "type=" << static_cast<int>(type)
-+                                          << " capacity=" << capacity);
-+        FieldData<T> data(type, true, capacity);
-+        // Subclasses hide the inherited overload; production calls it
-+        // through the base class too.
-+        FieldDataBase& field = data;
-+        int64_t nulls = 0;
-+        for (size_t offset : {0, 3, 13}) {
-+            std::vector<bool> valid(11);
-+            for (size_t i = 0; i < valid.size(); ++i) {
-+                valid[i] = (i + offset) % 3 != 0;
-+            }
-+            const auto bits = PackValidity(valid, offset);
-+            std::vector<T> values(valid.size(), value);
-+            field.FillFieldData(
-+                values.data(), bits.data(), valid.size(), offset);
-+            nulls += CountNulls(valid);
-+        }
-+        std::vector<T> values(5, value);
-+        field.FillFieldData(values.data(), nullptr, values.size(), 0);
-+        ASSERT_EQ(field.Length(), 38);
-+        ExpectNullCount(field, nulls);
-+    }
-+}
-+
-+TEST(FieldDataNullCountTest, FourArgumentFillCountsNullsAtAnyBitOffset) {
-+    ExpectFourArgumentFillsCountNulls<int32_t>(DataType::INT32, 7);
-+    ExpectFourArgumentFillsCountNulls<double>(DataType::DOUBLE, 1.5);
-+    ExpectFourArgumentFillsCountNulls<std::string>(DataType::VARCHAR, "text");
-+    ExpectFourArgumentFillsCountNulls<Array>(DataType::ARRAY, Array());
-+}
-+
-+TEST(FieldDataNullCountTest, NumericArrowBatchesCountEachNullOnce) {
-+    for (bool nullable : {false, true}) {
-+        for (int capacity : {0, 64}) {
-+            SCOPED_TRACE(::testing::Message() << "nullable=" << nullable
-+                                              << " capacity=" << capacity);
-+            FieldData<int64_t> numbers(DataType::INT64, nullable, capacity);
-+            FieldData<bool> flags(DataType::BOOL, nullable, capacity);
-+            int64_t nulls = 0;
-+            for (int batch = 0; batch < 3; ++batch) {
-+                arrow::Int64Builder number_builder;
-+                arrow::BooleanBuilder flag_builder;
-+                // A leading null that the slice drops.
-+                ASSERT_TRUE(number_builder.AppendNull().ok());
-+                ASSERT_TRUE(flag_builder.AppendNull().ok());
-+                for (int row = 0; row < 9; ++row) {
-+                    if (nullable && batch != 1 && row % 4 == batch) {
-+                        ASSERT_TRUE(number_builder.AppendNull().ok());
-+                        ASSERT_TRUE(flag_builder.AppendNull().ok());
-+                        ++
-```
-
-**File**: `internal/core/src/common/FieldDataInterface.h` (modified, +86/-59)
-```diff
-@@ -31,6 +31,7 @@
- #include "arrow/api.h"
- #include "arrow/array/array_binary.h"
- #include "arrow/chunked_array.h"
-+#include "bitset/detail/element_wise.h"
- #include "common/FieldMeta.h"
- #include "common/Utils.h"
- #include "common/VectorTrait.h"
-@@ -383,7 +384,17 @@ class FieldDataImpl : public FieldDataBase {
-         valid_data_ = std::move(valid_data);
-         Assert(data_.size() % dim == 0);
-         num_rows_ = data_.size() / dim;
-+        AssertInfo(valid_data_.size() >= static_cast<size_t>(num_rows_ + 7) / 8,
-+                   "valid_data holds {} bytes, {} rows need {}",
-+                   valid_data_.size(),
-+                   num_rows_,
-+                   (num_rows_ + 7) / 8);
-         length_ = num_rows_;
-+        null_count_ =
-+            num_rows_ -
-+            static_cast<int64_t>(
-+                bitset::detail::ElementWiseBitsetPolicy<uint8_t>::op_count(
-+                    valid_data_.data(), 0, num_rows_));
-     }
+ func TestForcePromoteSuccess(t *testing.T) {
+ 	useTestClusterPrefix(t)
  
-     void
-@@ -552,17 +563,76 @@ class FieldDataImpl : public FieldDataBase {
-     }
- 
-  protected:
-+    // Writes the validity of rows [length_, length_ + element_count), read
-+    // from bits [offset, offset + element_count) of `valid_data`, and counts
-+    // their nulls. A null `valid_data` marks every row valid. Callers hold
-+    // tell_mutex_, have sized valid_data_, and advance length_ afterwards.
-+    void
-+    AppendValidity(const uint8_t* valid_data,
-+                   ssize_t offset,
-+                   ssize_t element_count) {
-+        AssertInfo(nullable_, "validity is only kept for nullable field data");
-+        using Policy = bitset::detail::ElementWiseBitsetPolicy<uint8_t>;
-+        if (valid_data == nullptr) {
-+            Policy::op_fill(valid_data_.data(), length_, element_count, true);
-+            return;
-+        }
-+        Policy::op_copy(
-+            valid_data, offset, valid_data_.data(), length_, element_count);
-+        null_count_ +=
-+            element_count - static_cast<int64_t>(Policy::op_count(
-+                                valid_data_.data(), length_, element_count));
-+    }
-+
-+    // Records the nulls of `array`, whose rows are appended at [length_,
-+    // length_ + array.length()): nullable data stores its validity, and
-+    // non-nullable data only counts them. Callers hold tell_mutex_, have
-+    // sized the field, and advance length_ afterwards.
-+    void
-+    AppendArrowValidity(const arrow::Array& array) {
-+        if (nullable_) {
-+            AppendValidity(
-+                array.null_bitmap_data(), array.offset(), array.length());
-+        } else {
-+            null_count_ += array.null_count();
-+        }
-+    }
-+
-+    // Rows that vector field data holds in data_: nullable vector data
-+    // stores only its valid rows, non-nullable vector data stores every row.
-+    // For nullable data this is also where the next valid row is written.
-+    // Callers hold tell_mutex_, shared or exclusive.
-+    int64_t
-+    StoredVectorRowsLocked() const {
-+        return nullable_ ? static_cast<int64_t>(length_) - null_count_
-+                         : static_cast<int64_t>(length_);
-+    }
-+
-     FixedVector<Type> data_{};
-     FixedVector<uint8_t> valid_data_{};
-     // number of elements data_ can hold
-     int64_t num_rows_;
--    size_t valid_count_{0};
-     mutable std::shared_mutex num_rows_mutex_;
-+    // Guarded by tell_mutex_. Nullable data: the unset validity bits in [0,
-+    // length_); scalar fills add to it only in AppendValidity, and vector
-+    // fills in the same step as they advance length_. Nullable vector data
-+    // stores only its valid rows, so length_ - null_count_ is their count
-+    // and the offset in data_ of the next one (StoredVectorRowsLocked).
-+    // Non-nullable data keeps no validity: the sum of null_count() over the
-+    // Arrow arrays it was filled from, the only trace of nulls in input that
-+    // cannot hold them (the FM index build rejects such input). Fills from
-+    // raw pointers add nothing.
-     int64_t null_count_{0};
-     // number of actual elements in data_
-     size_t length_{};
-     mutable std::shared_mutex tell_mutex_;
-     const ssize_t dim_;
-+
-+ private:
-+    // Appends the rows of a non-empty `array`. Nullable branches pass its
-+    // validity to the 4-argument FillFieldData.
-+    void
-+    AppendArrowValues(const std::shared_ptr<arrow::Array>& array);
- };
- 
- class FieldDataStringImpl : public FieldDataImpl<std::string, true> {
-@@ -634,25 +704,14 @@ class FieldDataStringImpl : public FieldDataImpl<std::string, true> {
-         }
- 
-         std::lock_guard lck(tell_mutex_);
--        null_count_ += array->null_count();
-         if (length_ + n > get_num_rows()) {
-             resize_field_data(length_ + n);
-         }
- 
-         for (int64_t i = 0; i < n; ++i) {
-             data_[length_ + i] = std::string(array->GetView(i));
-         }
--        if (IsNullable()) {
--            auto valid_data = array->null_bitmap_data();
--            if (valid_data != nullptr) {
--
-```
-
-**File**: `internal/core/src/index/scalar/sort/SortedIndexArtifact.cpp` (modified, +8/-2)
-```diff
-@@ -257,12 +257,14 @@ SortedIndexArtifact<T>::SortedIndexArtifact(std::vector<IndexStructure<T>> data,
-                                             TargetBitmap valid_bitset,
-                                             std::vector<int32_t> idx_to_offsets,
-                                             size_t total_num_rows,
--                                            bool nested)
-+                                            bool nested,
-+                                            bool exact_offsets)
-     : data_(std::move(data)),
-       valid_bitset_(std::move(valid_bitset)),
-       idx_to_offsets_(std::move(idx_to_offsets)),
-       total_num_rows_(total_num_rows),
--      nested_(nested) {
-+      nested_(nested),
-+      exact_offsets_(exact_offsets) {
-     static_assert(std::is_trivially_copyable_v<IndexStructure<T>>);
- }
- 
-@@ -392,6 +394,10 @@ SortedIndexArtifact<T>::SerializeImpl(Output& sink) const {
-                      nlohmann::json(total_num_rows_));
-         sink.PutMeta(std::string(sort_format::kNested),
-                      nlohmann::json(nested_));
-+        if (exact_offsets_) {
-+            sink.PutMeta(std::string(sort_format::kIdxToOffsetsExact),
-+                         nlohmann::json(true));
-+        }
-         sink.WriteEntry(
-             std::string(sort_format::kIndexData), data_.data(), data_bytes);
-         sink.WriteEntry(std::string(sort_format::kIdxToOffsets),
-```
-
-**File**: `internal/core/src/index/scalar/sort/SortedIndexArtifact.h` (modified, +6/-1)
-```diff
-@@ -57,11 +57,15 @@ class SortedArtifact : public storage::Artifact {
- template <typename T>
- class SortedIndexArtifact final : public SortedArtifact {
-  public:
-+    // `exact_offsets`: `idx_to_offsets` holds -1 for every invalid coordinate
-+    // and a position in [0, data.size()) for every valid one. The single-cell
-+    // V3 layout then records sort_format::kIdxToOffsetsExact.
-     SortedIndexArtifact(std::vector<IndexStructure<T>> data,
-                         TargetBitmap valid_bitset,
-                         std::vector<int32_t> idx_to_offsets,
-                         size_t total_num_rows,
--                        bool nested);
-+                        bool nested,
-+                        bool exact_offsets);
- 
-     ~SortedIndexArtifact() override;
- 
-@@ -85,6 +89,7 @@ class SortedIndexArtifact final : public SortedArtifact {
-     std::vector<int32_t> idx_to_offsets_;
-     size_t total_num_rows_{0};
-     bool nested_{false};
-+    bool exact_offsets_{false};
- };
- 
- class SortedStringIndexArtifact final : public SortedArtifact {
-```
-
-**File**: `internal/core/src/index/scalar/sort/SortedIndexArtifactTest.cpp` (modified, +91/-0)
-```diff
-@@ -1213,6 +1213,97 @@ TEST(SortedIndexArtifactTest, V3NumericPublishesCompleteAuxiliaryState) {
-         persisted.entries.contains(std::string(sort_format::kValidBitset)));
- }
- 
-+// Whether `persisted` carries the exact-map marker of the single-cell layout.
-+bool
-+MarkedExact(const TestArtifactData& persisted) {
-+    const auto it =
-+        persisted.metadata.find(std::string(sort_format::kIdxToOffsetsExact));
-+    return it != persisted.metadata.end() && it->second == true;
-+}
-+
-+// The builder marks a single-cell numeric map exact where each coordinate
-+// holds at most one value: rows of a scalar field or of a JSON path, and
-+// elements of a nested field. Each null coordinate of such a map holds -1 and
-+// each valid one a position in [0, index_length). String maps, the blocked
-+// layout and the V1/V2 layout, which persists no map, are not marked; for
-+// ARRAY rows see SortedIndexLegacyOffsetsTest.ArrayMapIsNotChecked.
-+TEST(SortedIndexArtifactTest, ExactOffsetsMarkerCoversOneValueMaps) {
-+    const auto numbers = [] {
-+        ScalarTestData<int64_t> data({30, 10, 20, 10, 40});
-+        data.validity.reset(1);
-+        data.validity.reset(4);
-+        return data;
-+    };
-+    const auto& backend = ScalarReaderBackends().Get<int64_t>("SortedInt64");
-+    const auto validity = numbers().validity.clone();
-+    const auto single = SerializeV3(*BuildSorted(backend, numbers()));
-+    EXPECT_TRUE(MarkedExact(single));
-+    const auto& bytes =
-+        single.entries.at(std::string(sort_format::kIdxToOffsets));
-+    std::vector<int32_t> offsets(bytes.size() / sizeof(int32_t));
-+    std::memcpy(offsets.data(), bytes.data(), offsets.size() * sizeof(int32_t));
-+    const auto length =
-+        single.metadata.at(std::string(sort_format::kIndexLength))
-+            .get<int64_t>();
-+    ASSERT_EQ(offsets.size(), validity.size());
-+    for (size_t row = 0; row < offsets.size(); ++row) {
-+        if (validity[row]) {
-+            EXPECT_GE(offsets[row], 0) << row;
-+            EXPECT_LT(offsets[row], length) << row;
-+        } else {
-+            EXPECT_EQ(offsets[row], -1) << row;
-+        }
-+    }
-+
-+    ScalarTestData<double> json_values({2.5, 0.5, 1.5});
-+    json_values.validity.reset(0);
-+    EXPECT_TRUE(MarkedExact(SerializeV3(*BuildSorted(
-+        ScalarReaderBackends().Get<double>("JsonProjectedSortedDouble"),
-+        std::move(json_values)))));
-+
-+    const auto& nested =
-+        ScalarReaderBackends().Get<int64_t>("SortedInt64Nested");
-+    auto nested_params = nested.BuildParams();
-+    nested_params["nullable"] = true;
-+    nested_params[ELEMENT_NULLABLE] = true;
-+    ScalarTestData<int64_t> elements({10, 0, 20});
-+    elements.domain = Domain::Element;
-+    elements.validity_present = true;
-+    elements.validity.reset(1);
-+    const ScalarTestInput<int64_t> element_input(elements);
-+    auto builder =
-+        BuilderRegistry<ScalarBuildInput<int64_t>>::Instance().Create(
-+            families::kSort, nested_params);
-+    ASSERT_NE(builder, nullptr);
-+    const auto nested_persisted =
-+        SerializeV3(*std::move(*builder).Build(element_input.View()));
-+    EXPECT_EQ(nested_persisted.metadata.at(std::string(sort_format::kNested)),
-+              true);
-+    EXPECT_TRUE(MarkedExact(nested_persisted));
-+
-+    ScalarTestData<std::string_view> strings({"b", "a", "c"});
-+    strings.validity.reset(1);
-+    const auto string_persisted = SerializeV3(*BuildSorted(
-+        ScalarReaderBackends().Get<std::string_view>("SortedVarchar"),
-+        std::move(strings)));
-+    EXPECT_TRUE(string_persisted.entries.contains(
-+        std::string(sort_format::kIdxToOffsets)));
-+    EXPECT_FALSE(MarkedExact(string_persisted));
-+
-+    const auto blocked =
-+        BuildRows(numbers(), 7, backend.LoadParams({.row_count = 5}));
-+    EXPECT_TRUE(
-+        blocked.metadata.contains(std::string(sort_format::kBlockVersion)));
-+    EXPECT_FALSE(MarkedExact(blocked));
-+
-+    const auto legacy = SerializeV1V2(*BuildSorted(backend, numbers()));
-+    EXPECT_FALSE(
-+        legacy.entries.contains(std::string(sort_format::kIdxToOffsets)));
-+    EXPECT_FALSE(
-+        legacy.entries.contains(std::string(sort_format::kIdxToOffsetsExact)));
-+    EXPECT_FALSE(MarkedExact(legacy));
-+}
-+
- TEST(SortedIndexArtifactTest, MissingRequiredEntryIsRejected) {
-     const auto& backend =
-         ScalarReaderBackends().Get<int64_t>("SortedInt64NonNull");
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #57472** (2026-12-24): fix: Wake the WAL balancer when allowRebalance changes (@sijie-ni-0214)
-- **PR #57464** (closed): enhance: page and batch legacy Sort stats task cleanup (@Shanmukh-l33t)
-- **PR #57458** (2026-12-24): fix: count reused TEXT LOB references per Mix output segment (@XuanYang-cn)
-- **PR #57456** (2026-12-24): test: stabilize Go tests for write timestamps, snapshot exports, config and log rotation (@sijie-ni-0214)
-- **PR #57453** (2026-12-24): fix: [poc_2.6.17] retry transient storage errors on delta log read and insert log size lookup in binlog import (@czs007)
-- **PR #57441** (2026-12-24): fix: [3.0] wrap pre-registration broadcaster shutdown error as retriable (@weiliu1031)
+- **PR #57575** (2026-12-26): fix: Order NaN after every number in ORDER BY (@smaranz)
+- **PR #57559** (2026-12-25): enhance: make multiScalarIndex.enable a manual switch (@xaxys)
+- **PR #57537** (closed): fix: [3.0] preserve repeated column group files when loading Storage V2 growing segments (@xiaofan-luan)
+- **PR #57523** (2026-12-25): fix: Stop WAL tests when opener setup fails (@congqixia)
+- **PR #57514** (2026-12-25): test: cover ExecuteDQL retry denial, quota charges and search by PK lookup counts (@yanliang567)
+- **PR #57512** (2026-12-25): fix: stop the WAL test framework when opener setup fails (@JayChauhan2)
 
 ---
 
@@ -3149,58 +2290,30 @@ stale null bits in the shared valid
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. remove per-value virtual calls from STL_SORT string index reads
+## X. Stop WAL tests when opener setup fails
 
 **RULE**:
-When implementing operations in `internal/core/src/index/scalar/sort/SortedIndexArtifactTest.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in milvus-io/milvus. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/streaming/walimpls/impls/wp/wp_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in milvus-io/milvus. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4d5cd0ce`: remove per-value virtual calls from STL_SORT string index reads. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `7d441ec9`: Stop WAL tests when opener setup fails. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `internal/core/src/index/scalar/sort/SortedIndexArtifactTest.cpp`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/streaming/walimpls/impls/wp/wp_test.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-#include <map>
-#include "index/contracts/query/IPatternMatchReader.h"
-// Offsets of the sections of a packed string payload whose offsets do not
-// wrap.
-struct PackedStringSections {
-    size_t string_offsets{0};
-    size_t string_data{0};
-    size_t posting_offsets{0};
-    size_t posting_data{0};
-    size_t payload_end{0};
-};
+	"strconv"
+	// Each storage backend opens a fresh etcd connection. Allow time for
+	// authentication on busy CI workers without shortening a longer timeout.
+	const minDialTimeout = 15 * time.Second
+	dialTimeout := &paramtable.Get().EtcdCfg.DialTimeout
+	if dialTimeout.GetAsDuration(time.Millisecond) < minDialTimeout {
+		old := dialTimeout.SwapTempValue(strconv.FormatInt(minDialTimeout.Milliseconds(), 10))
+		t.Cleanup(func() { dialTimeout.SwapTempValue(old) })
+	}
 
-uint32_t
-ReadPayloadU32(const std::vector<uint8_t>& payload, size_t offset) {
-    uint32_t value = 0;
-    EXPECT_LE(offset + sizeof(value), payload.size());
-    if (offset + sizeof(value) <= payload.size()) {
-        std::memcpy(&value, payload.data() + offset, sizeof(value));
-    }
-    return value;
-}
-
-void
-WritePayloadU32(std::vector<uint8_t>& payload, size_t offset, uint32_t value) {
-    ASSERT_LE(offset + sizeof(value), payload.size());
-    std::memcpy(payload.data() + offset, &value, sizeof(value));
-}
-
-PackedStringSections
-LocatePackedStrings(const std::vector<uint8_t>& payload) {
-    PackedStringSections sections;
-    const auto unique = ReadPayloadU32(payload, 0);
-    EXPECT_GT(unique, 0);
-    if (unique == 0) {
-        return sections;
-    }
-    sections.string_offsets = sizeof(uint32_t);
-    sections.string_data = sections.string_offsets + unique *
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -3210,7 +2323,7 @@ LocatePackedStrings(const std::vector<uint8_t>& payload) {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4d5cd0ce` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `7d441ec9` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

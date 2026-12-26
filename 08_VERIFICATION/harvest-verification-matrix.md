@@ -21960,3 +21960,8 @@
 | `CYCLE-20261226-GQPJ` | `2026-12-26T07:52:53.815Z` | `storybookjs/storybook` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16015` | Yes (`f48d800b...`) |
 | `CYCLE-20261226-47F3` | `2026-12-26T08:11:08.559Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16016` | Yes (`6251618a...`) |
 | `CYCLE-20261226-4A5G` | `2026-12-26T08:11:12.100Z` | `abenzerps/Qwen-Image-2.1-Turbo-Quantized` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-abenzerps-qwen-image-2.1-uncensored-gguf-learnings.md` | Yes (`e2b43672...`) |
+| `CYCLE-20261226-6Z1D` | `2026-12-26T08:41:17.281Z` | `sentence-transformers/all-MiniLM-L6-v2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-sentence-transformers-all-minilm-l6-v2-learnings.md` | Yes (`faaded48...`) |
+| `CYCLE-20261226-7P99` | `2026-12-26T08:41:51.261Z` | `milvus-io/milvus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16017` | Yes (`b6a3af8a...`) |
+| `CYCLE-20261226-DBCU` | `2026-12-26T08:46:13.182Z` | `appwrite/appwrite` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16018, Rule 16019, Rule 16020` | Yes (`804f9352...`) |
+| `CYCLE-20261226-KD7L` | `2026-12-26T08:51:42.177Z` | `lapce/lapce` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16021` | Yes (`fbf9840e...`) |
+| `CYCLE-2026-12-26-PROJ-EVOLVE` | `2026-12-26T08:52:29.675Z` | `appwrite-appwrite` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-DB0A2C84` [Domain K] | Yes (`080ddce7...`) |

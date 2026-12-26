@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-26T07:21:14.218Z",
+  "updated_at": "2026-12-26T08:52:30.092Z",
   "stats": {
-    "total_discovered": 22964,
-    "approved_pending_harvest": 21842,
+    "total_discovered": 22965,
+    "approved_pending_harvest": 21843,
     "harvested_count": 0,
     "rejected_count": 1122,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 21788,
+      "COMMUNITY_AND_EXPERT": 21789,
       "OFFICIAL_DOCUMENTATION": 692,
       "STANDARDS_AND_SPECIFICATIONS": 262,
       "ENGINEERING_BLOGS": 16,
@@ -497386,6 +497386,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/buriy-python-readability-learnings.md",
         "fileName": "buriy-python-readability-learnings.md"
+      }
+    },
+    "SRC-327AB1970D14": {
+      "id": "SRC-327AB1970D14",
+      "url": "https://api.etsy.com/v3/application/users",
+      "title": "https://api.etsy.com/v3/application/users",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-26T08:52:30.092Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/appwrite-appwrite-learnings.md",
+        "fileName": "appwrite-appwrite-learnings.md"
       }
     }
   }

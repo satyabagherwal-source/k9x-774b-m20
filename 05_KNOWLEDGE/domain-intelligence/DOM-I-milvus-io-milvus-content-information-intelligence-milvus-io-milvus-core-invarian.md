@@ -4,24 +4,24 @@
 {
   "source_repository": "milvus-io/milvus",
   "source_url": "https://github.com/milvus-io/milvus",
-  "source_version": "29bef916",
+  "source_version": "ef370260",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-23T17:09:17.882Z",
+  "timestamp": "2026-12-26T08:41:51.824Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-milvus-io-milvus",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [milvus-io/milvus](https://github.com/milvus-io/milvus) (Revision: `29bef916`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-23T17:09:17.882Z`  
+> **Provenance**: Harvested from [milvus-io/milvus](https://github.com/milvus-io/milvus) (Revision: `ef370260`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-26T08:41:51.824Z`  
 > **Learning ID**: `learn-github-milvus-io-milvus`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain I (Content & Information Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 56%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence)
+- **Confidence Rating**: 52%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from milvus-io/milvus:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/milvus-io-milvus-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/milvus-io/milvus](https://github.com/milvus-io/milvus))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-23T17:09:15.594Z  
+> **Harvest Timestamp**: 2026-12-26T08:41:45.989Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Milvus is a high-performance, cloud-native vector database built for scalable vector ANN search
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 46938 stars
+- **Stars / Engagement**: 46953 stars
 
 ---
 
@@ -1502,11 +1502,14 @@ func growSlice[T any](s []T, n, capacity int) []T {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #57414** (2026-12-23): **test: Stabilize local file I/O pool ordering for equal-priority tasks**
-  *Symptoms*: ## Why the test flakes  [CI build #15045](https://jenkins-milvus-ci.milvus.io/job/MILVUS-CI-V2-PR-PIPELINES/job/milvus-build-ut-ciloop-pipeline-for-tcus/15045/pipeline-overview/) failed in `AsyncLoadExecutorTest.LocalFileIOPoolOrdersByPriorityAndSequence`. The test expected `10, 20, 21, 30, 40, 50` and observed `10, 21, 20, 30, 40, 50`.  Tasks 20 and 21 both have High priority and sequence 10. The test submits 20 first, but the default async load executor can run their coroutines on different workers. Task 21 can therefore reach the local I/O queue first. Blocking the only I/O worker until all six tasks are pending prevents early execution, yet leaves that enqueue order unconstrained.  ## Change  Give the submitting coroutines a dedicated single-worker executor. This makes the handoff to the I/O queue deterministic without resizing the shared load pool. The real local I/O queue still schedules all six pending tasks. The original priority, sequence, and FIFO assertions are unchanged. No production code changes.  Fixes #57413  ## Validation  Repeated the target test on macOS arm64 using the same native library and GoogleTest flags for both variants.  | Test source | Iterations | Passed | Failed | | --- | ---: | ---: | ---: | | Original | 5,000 | 4,944 | 56 | | This PR | 5,000 | 5,000 | 0 |  All 56 failures had the same 20/21 inversion. The initial investigation also reproduced it 6 times in 1,000 runs with #57405 and 31 times in 2,000 runs with that PR's C++ change reverted. A 
+- **Issue #57575** (2026-12-26): **fix: Order NaN after every number in ORDER BY**
+  *Symptoms*: issue: #57424  ### What is wrong  `compareValues` in `internal/util/queryutil/helpers.go` returned 0 when either FLOAT or DOUBLE operand was NaN, so NaN compared equal to every number. The comparison was not a total order, and the rows kept by `ORDER BY ... LIMIT k` depended on `k`.  ### What this changes  NaN now sorts after every other value and equal to itself, for both FLOAT and DOUBLE. This is the order `comparePrimitiveAsc` (`internal/core/src/common/Utils.h`) already uses in the segment sort, and the order PostgreSQL uses. With `DESC` the result is negated as before, so NaN comes first, also the same as the segment sort.  `compareValues` is reached through `compareFieldDataRows`, which serves both `OrderByLimitOperator` and the streaming merge in `reduce_stream_helpers.go`, so both get the same order.  ### Tests  - `TestCompareValues`: NaN cases for Float and Double. - `TestOrderByLimitOperator_NaNOrdering`: a dataset with two NaN rows, a `+Inf` row and finite rows, Float and Double, ASC and DESC. For every limit from 1 to the row count, the result must be the first `limit` rows of the full order. It fails on master for every limit from 2 up.  I ran the two tests against a copy of the cgo-free files of the package, because I did not have a segcore build to link the whole package locally. The full package run is left to CI.  ### Not covered  The separate comparison functions in `internal/proxy/search_agg` and `internal/util/function/chain` are not touched. 
 
-- **Issue #57413** (2026-12-23): **[Bug]: LocalFileIOPoolOrdersByPriorityAndSequence intermittently reverses equal-key tasks**
-  *Symptoms*: ### Is there an existing issue for this?  - [x] I have searched the existing issues  ### Environment  - Milvus master, test source at `fb86416056` - C++ GoogleTest, reproduced locally on macOS arm64 - Also observed in [Jenkins build #15045](https://jenkins-milvus-ci.milvus.io/job/MILVUS-CI-V2-PR-PIPELINES/job/milvus-build-ut-ciloop-pipeline-for-tcus/15045/pipeline-overview/) on #57405  ### Current Behavior  `AsyncLoadExecutorTest.LocalFileIOPoolOrdersByPriorityAndSequence` intermittently fails the final order assertion. In a local run, 56 of 5,000 iterations failed with the same two tasks reversed.  ### Expected Behavior  The test should establish a deterministic enqueue order for tasks 20 and 21 before checking FIFO behavior in the local I/O queue.  ### Steps To Reproduce  Run the C++ test binary with the following GoogleTest flags on a machine with multiple workers in the default async load executor.  ```text --gtest_filter=AsyncLoadExecutorTest.LocalFileIOPoolOrdersByPriorityAndSequence --gtest_repeat=5000 ```  ### Milvus Log  ```text AsyncLoadExecutorTest.cpp:767: Failure Expected equality of these values:   order     Which is: { 10, 21, 20, 30, 40, 50 }   (std::vector<int>{10, 20, 21, 30, 40, 50})     Which is: { 10, 20, 21, 30, 40, 50 } ```  ### Anything else?  Both tasks have High priority and sequence 10. The test blocks the only local I/O worker while it starts the six coroutines. Those coroutines run on the default multi-worker load executor, so task 21 can reach th
+- **Issue #57559** (2026-12-25): **enhance: make multiScalarIndex.enable a manual switch**
+  *Symptoms*: ## Summary  Temporarily remove `VersionGate` auto-enablement from `dataCoord.index.multiScalarIndex.enable` and make it a manual boolean switch (`false` by default). Automatic enablement will be restored before release.  issue: #56264  ### Changes  - `pkg/util/paramtable/component_param.go`: remove `MultiScalarIndexEnable` from `versionGateItems()`, drop `VersionGateSwitcher`, set `DefaultValue: "false"`. - `configs/milvus.yaml`: set `dataCoord.index.multiScalarIndex.enable` default to `false`. - `pkg/util/paramtable/param_item_version_gate_test.go`: update unit test for manual boolean switch behavior (including legacy `"auto"` resolving to `false`). - `docs/design-docs/design_docs/20261130-multi-scalar-index-per-field.md`: update config default and upgrade note concisely.  ### Verification  - `cd pkg && go test -tags dynamic,test -gcflags="all=-N -l" -count=1 ./util/paramtable/...`: passed. - `golangci-lint` on `pkg/util/paramtable/...`: passed (`0 issues`). - Existing `internal/datacoord/index`, `internal/datacoord`, and `internal/datacoord/snapshot` multi-scalar policy/gate tests: passed unchanged.
+  **Post-Mortem & Fix Analysis**:
+  > [ci-v2-notice] Comment /ci-rerun-default to rerun checks selected by changed files. To rerun individual checks, comment with: - /ci-rerun-build-ut-cov - /ci-rerun-build-ut-cov-aws (AWS C6a only, independent non-gating check) - /ci-rerun-e2e-default - /ci-rerun-e2e-amd - /ci-rerun-e2e-pulsar-wp (GCP Pulsar + Woodpecker) - /ci-rerun-code-check - /ci-rerun-build - /ci-rerun-build-all (multi-arch) - /ci-rerun-buildenv (builder images) - /ci-rerun-ut (all split UT) - /ci-rerun-ut-integration - /ci-rerun-ut-go - /ci-rerun-ut-cpp - /ci-rerun-build-ut-cov-tcus (TC-US only, subject to quota) - /ci-rerun-gosdk - /ci-rerun-gosdk-std - /ci-rerun-gosdk-dist-wp - /ci-rerun-e2e-dist-wp - /ci-rerun-code-check-macos  Questions? Contact @zhikunyao.
+  > <!-- ciloop-result-15966 --> ### :x: CI Loop Results  `7a42333`  | Stage | Result | Duration | Tests | |-------|--------|----------|-------| | :white_check_mark: Build | SUCCESS | 16.1min | - | | :white_check_mark: Code-Check | SUCCESS | 8.7min | - | | :x: UT-Integration | FAILURE | 36.5min | - | | :white_check_mark: UT-GO | SUCCESS | 26.8min | - | | :white_check_mark: UT-CPP-Cov | SUCCESS | 51.6min | 24097 total, 24097 passed, 0 failed |  **Total:** 84min | [Pipeline](https://jenkins-milvus-ci.milvus.io/job/MILVUS-CI-V2-PR-PIPELINES/job/milvus-build-ut-ciloop-pipeline-for-tcus/15966/pipeline-overview/) | [Artifacts](https://jenkins-milvus-ci.milvus.io/job/MILVUS-CI-V2-PR-PIPELINES/job/milvus-build-ut-ciloop-pipeline-for-tcus/15966/artifact) **C++ coverage phases:** Compile 26.5min · UT 20.2min · LCOV 4.6min  **Overall Coverage:** 82.1% **Diff Coverage:** Go N/A (0 hit, 0 miss, 0 measurable lines, 2 unmeasured) **Diff Coverage HTML:** [view changed lines](https://jenkins-milvus-ci.milv
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1523,1386 +1526,754 @@ func growSlice[T any](s []T, n, capacity int) []T {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a768b755` (2026-12-23)
-**Commit Message**: enhance: skip inactive rows by 64-bit words in expression row loops (#57205)
+### Incident Patch 1: `7d441ec9` (2026-12-25)
+**Commit Message**: fix: Stop WAL tests when opener setup fails (#57523)
 
-issue: #57204
+issue: #57504
 
-### What
+### What changed?
 
-With several AND/OR conditions, the later ones receive a mask
-(`bitmap_input`) of the rows that are still undecided, called active
-rows below. Their row loops tested it one bit per row. For `a < 10 &&
-name == "x"` over 1M rows where 1% pass the first condition, the second
-one still made 1M tests to find 10K rows. With about half the rows left,
-the branch was mispredicted so often that a cheap predicate such as `==`
-took longer than without a mask.
+- Stop the shared WAL test immediately if the builder returns an error
+or a nil opener. This keeps the original error visible and prevents a
+panic in `defer o.Close()` from blocking gotestsum reruns.
+- Give Woodpecker `TestWAL` at least 15 seconds to establish each etcd
+connection. Preserve longer configured timeouts and restore the previous
+setting during cleanup.
 
-The loops now call `ForEachActiveRow` (`exec/expression/ActiveRows.h`),
-which reads the mask 64 rows at a time: it skips an empty word, runs a
-plain loop over a full one, and otherwise visits only the set bits.
+Only test code changes. The cause of the initial connection delay in [UT
+15725](https://jenkins-milvus-ci.milvus.io/job/MILVUS-CI-V2-PR-PIPELINES/job/milvus-build-ut-ciloop-pipeline-for-tcus/15725/pipeline-overview/)
+remains unknown.
 
-Converted: JSON, VARCHAR and ARRAY predicates, IN on BOOL and on long
-numeric lists, membership filter, GIS, column compare, `MATCH_*`, and
-the FM-index LIKE/regex recheck. The SIMD IN path and the validity mask
-after a unary compare process the whole batch anyway and now use word
-operations.
+### Verification
 
-Most scans without a mask run through the helper too. It calls the row
-body from only two places and counts rows with an `int`; otherwise
+I ran the Woodpecker package against a local authenticated etcd server
+and Moto S3. All 19 top-level tests passed, including all three storage
+modes in `TestWAL`. I used an isolated volume for the local storage
+tests because the host exceeded the disk watermark.
 
-**File**: `internal/core/src/exec/expression/ActiveRows.h` (added, +73/-0)
+| Injected condition | Observed result |
+| --- | --- |
+| 6 s delay on the new etcd connection after S3 setup | Reproduced the
+timeout and panic before the change. The updated ObjectStorage test
+passed. |
+| 18 s delay with the 
+
+**File**: `pkg/streaming/walimpls/impls/wp/wp_test.go` (modified, +10/-0)
 ```diff
-@@ -0,0 +1,73 @@
-+// Licensed to the LF AI & Data foundation under one
-+// or more contributor license agreements. See the NOTICE file
-+// distributed with this work for additional information
-+// regarding copyright ownership. The ASF licenses this file
-+// to you under the Apache License, Version 2.0 (the
-+// "License"); you may not use this file except in compliance
-+// with the License. You may obtain a copy of the License at
-+//
-+//     http://www.apache.org/licenses/LICENSE-2.0
-+//
-+// Unless required by applicable law or agreed to in writing, software
-+// distributed under the License is distributed on an "AS IS" BASIS,
-+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// See the License for the specific language governing permissions and
-+// limitations under the License.
-+
-+#pragma once
-+
-+#include <algorithm>
-+#include <cstddef>
-+#include <cstdint>
-+
-+#include "common/Types.h"
-+
-+namespace milvus {
-+namespace exec {
-+
-+// Calls func(i), in increasing order, for every i in [0, size) whose bit
-+// cursor + i is set in active_rows, skipping inactive rows a 64-bit word at a
-+// time. An empty active_rows means there is no candidate mask, and every row
-+// is active.
-+//
-+// Scans without a mask run through here too, so keep two calls of func and an
-+// int row number: with more calls GCC stops inlining the row body, and with a
-+// size_t it cannot step pointers in bodies that take an int.
-+template <typename Func>
-+inline void
-+ForEachActiveRow(const TargetBitmapView& active_rows,
-+                 size_t cursor,
-+                 int size,
-+                 Func&& func) {
-+    bool has_mask = !active_rows.empty();
-+    if (has_mask && size == 1) {
-+        // By-offset evaluation often passes one row per call, where a bit test
-+        // is cheaper than reading a word.
-+        if (!active_rows[cursor]) {
-+            return;
-+        }
-+        has_mask = false;
-+    }
-+    for (int row = 0; row < size;) {
-+        int run_end = size;
-+        if (has_mask) {
-+            const int count = std::min(64, size - row);
-+            const uint64_t all_active = ~uint64_t(0) >> (64 - count);
-+            uint64_t word = active_rows.read(cursor + row, count);
-+            run_end = row + count;
-+            if (word != all_active) {
-+                for (; word != 0; word &= word - 1) {
-+                    func(row + __builtin_ctzll(word));
-+                }
-+                row = run_end;
-+                continue;
-+            }
-+        }
-+        for (; row < run_end; ++row) {
-+            func(row);
-+        }
-+    }
-+}
-+
-+}  // namespace exec
-+}  // namespace milvus
-```
-
-**File**: `internal/core/src/exec/expression/ActiveRowsTest.cpp` (added, +66/-0)
-```diff
-@@ -0,0 +1,66 @@
-+// Licensed to the LF AI & Data foundation under one
-+// or more contributor license agreements. See the NOTICE file
-+// distributed with this work for additional information
-+// regarding copyright ownership. The ASF licenses this file
-+// to you under the Apache License, Version 2.0 (the
-+// "License"); you may not use this file except in compliance
-+// with the License. You may obtain a copy of the License at
-+//
-+//     http://www.apache.org/licenses/LICENSE-2.0
-+//
-+// Unless required by applicable law or agreed to in writing, software
-+// distributed under the License is distributed on an "AS IS" BASIS,
-+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// See the License for the specific language governing permissions and
-+// limitations under the License.
-+
-+#include <gtest/gtest.h>
-+
-+#include <random>
-+#include <vector>
-+
-+#include "common/Types.h"
-+#include "exec/expression/ActiveRows.h"
-+
-+namespace milvus::exec {
-+
-+// Compares with a per-bit scan for masks with empty, full and mixed words,
-+// unaligned view offsets and cursors, and partial first and last words.
-+TEST(ActiveRowsTest, MatchesPerBitScan) {
-+    const auto visited = [](const TargetBitmapView& mask,
-+                            size_t cursor,
-+                            int size) {
-+        std::vector<int> rows;
-+        ForEachActiveRow(mask, cursor, size, [&](int i) { rows.push_back(i); });
-+        return rows;
-+    };
-+    EXPECT_EQ(visited(TargetBitmapView{}, 17, 3), (std::vector<int>{0, 1, 2}));
-+
-+    std::mt19937_64 rng(20261221);
-+    constexpr size_t kBits = 1024;
-+    for (double density : {0.0, 0.05, 0.5, 0.95, 1.0}) {
-+        std::bernoulli_distribution bit(density);
-+        TargetBitmap storage(kBits, false);
-+        for (size_t i = 0; i < kBits; ++i) {
-+            storage[i] = bit(rng);
-+        }
-+        for (size_t offset : {0, 1, 63, 64, 70}) {
-+            const auto mask = storage.view(offset, kBits - offset);
-+            for (size_t cursor : {0, 1, 31, 64, 127}) {
-+                for (int size : {0, 1, 63, 64, 65, 129, 500}) {
-+                    std::vector<int> expected;
-+                    for (int i = 0; i < size; ++i) {
-+                        if (mask[cursor + i]) {
-+                            expected.push_back(i);
-+                        }
-+                    }
-+                    ASSERT_EQ(visited(mask, cursor, size), expected)
-+                        << "density=" << density << " offset=" << offset
-+                        << " cursor=" << cursor << " size=" << size;
-+                }
-+            }
-+        }
-+    }
-+}
-+
-+}  // namespace milvus::exec
-```
-
-**File**: `internal/core/src/exec/expression/BinaryRangeExpr.cpp` (modified, +5/-9)
-```diff
-@@ -256,25 +256,21 @@ PhyBinaryRangeFilterExpr::ExecRangeVisitorImplForJsonPreciseNumeric(
-             processed_cursor += size;
-             return;
-         }
--        const bool has_bitmap_input = !bitmap_input.empty();
--        for (int i = 0; i < size; ++i) {
-+        ForEachActiveRow(bitmap_input, processed_cursor, size, [&](int i) {
-             auto offset = i;
-             if constexpr (filter_type == FilterType::random) {
-                 offset = offsets ? offsets[i] : i;
-             }
-             if (valid_data && !valid_data[offset]) {
-                 res[i] = valid_res[i] = false;
--                continue;
--            }
--            if (has_bitmap_input && !bitmap_input[processed_cursor + i]) {
--                continue;
-+                return;
-             }
- 
-             auto number = ExtractJsonNumberWithUint64DoubleFallback(
-                 data[offset], pointer);
-             if (!number.has_value()) {
-                 res[i] = valid_res[i] = false;
--                continue;
-+                return;
-             }
-             auto lower_comparison =
-                 CompareExtractedJsonNumberToBound(*number, lower_bound);
-@@ -283,14 +279,14 @@ PhyBinaryRangeFilterExpr::ExecRangeVisitorImplForJsonPreciseNumeric(
-             if (!lower_comparison.has_value() ||
-                 !upper_comparison.has_value()) {
-                 res[i] = false;
--                continue;
-+                return;
-             }
-             const auto lower_matches = lower_inclusive ? *lower_comparison >= 0
-                                                        : *lower_comparison > 0;
-             const auto upper_matches = upper_inclusive ? *upper_comparison <= 0
-                                                        : *upper_comparison < 0;
-             res[i] = lower_matches && upper_matches;
--        }
-+        });
-         processed_cursor += size;
-     };
- 
-```
-
-**File**: `internal/core/src/exec/expression/BinaryRangeExpr.h` (modified, +9/-20)
-```diff
-@@ -38,6 +38,7 @@
- #include "common/Types.h"
- #include "common/Vector.h"
- #include "common/protobuf_utils.h"
-+#include "exec/expression/ActiveRows.h"
- #include "exec/expression/Element.h"
- #include "exec/expression/EvalCtx.h"
- #include "exec/expression/Expr.h"
-@@ -73,11 +74,7 @@ struct BinaryRangeElementFunc {
-         if constexpr (filter_type == FilterType::random ||
-                       std::is_same_v<T, std::string> ||
-                       std::is_same_v<T, std::string_view>) {
--            bool has_bitmap_input = !bitmap_input.empty();
--            for (size_t i = 0; i < n; ++i) {
--                if (has_bitmap_input && !bitmap_input[i + start_cursor]) {
--                    continue;
--                }
-+            ForEachActiveRow(bitmap_input, start_cursor, n, [&](size_t i) {
-                 auto offset = (offsets) ? offsets[i] : i;
-                 if constexpr (lower_inclusive && upper_inclusive) {
-                     res[i] = val1 <= src[offset] && src[offset] <= val2;
-@@ -88,7 +85,7 @@ struct BinaryRangeElementFunc {
-                 } else {
-                     res[i] = val1 < src[offset] && src[offset] < val2;
-                 }
--            }
-+            });
-             return;
-         }
- 
-@@ -119,9 +116,6 @@ struct BinaryRangeElementFunc {
-             res[i] = valid_res[i] = false;                                  \
-             break;                                                          \
-         }                                                                   \
--        if (has_bitmap_input && !bitmap_input[i + start_cursor]) {          \
--            break;                                                          \
--        }                                                                   \
-         if constexpr (std::is_same_v<GetType, int64_t>) {                   \
-             auto x = ExtractJsonNumberWithUint64DoubleFallback(src[offset], \
-                                                                pointer);    \
-@@ -167,8 +161,7 @@ struct BinaryRangeElementFuncForJson {
-                const TargetBitmapView& bitmap_input,
-                size_t start_cursor,
-                const int32_t* offsets = nullptr) {
--        bool has_bitmap_input = !bitmap_input.empty();
--        for (size_t i = 0; i < n; ++i) {
-+        ForEachActiveRow(bitmap_input, start_cursor, n, [&](size_t i) {
-             auto offset = i;
-             if constexpr (filter_type == FilterType::random) {
-                 offset = (offsets) ? offsets[i] : i;
-@@ -182,7 +175,7 @@ struct BinaryRangeElementFuncForJson {
-             } else {
-                 BinaryRangeJSONCompare(val1 < value && value < val2);
-             }
--        }
-+        });
-     }
- };
- 
-@@ -207,25 +200,21 @@ struct BinaryRangeElementFuncForArray {
-                const TargetBitmapView& bitmap_input,
-                size_t start_cursor,
-                const int32_t* offsets = nullptr) {
--        bool has_bitmap_input = !bitmap_input.empty();
-         AssertInfo(index >= 0,
-                    "array element range predicate requires nested path");
--        for (size_t i = 0; i < n; ++i) {
--            if (has_bitmap_input && !bitmap_input[i + start_cursor]) {
--                continue;
--            }
-+        ForEachActiveRow(bitmap_input, start_cursor, n, [&](size_t i) {
-             size_t offset = i;
-             if constexpr (filter_type == FilterType::random) {
-                 offset = (offsets) ? offsets[i] : i;
-             }
-             if (valid_data && !valid_data[offset]) {
-                 res[i] = valid_res[i] = false;
--                continue;
-+                return;
-             }
-             if (!HasArrayElementAt(src[offset], index)) {
-                 res[i] = false;
-                 valid_res[i] = false;
--                continue;
-+                return;
-             }
-             auto value =
-                 src[offset].template get_data_unchecked<GetType>(index);
-@@ -238,7 +227,7 @@ struct BinaryRangeElementFuncForArray {
-             } else {
-                 res[i] = val1 < value && value < val2;
-             }
--        }
-+        });
-     }
- };
- 
-```
-
-**File**: `internal/core/src/exec/expression/CompareExpr.h` (modified, +3/-5)
-```diff
-@@ -38,6 +38,7 @@
- #include "common/Vector.h"
- #include "common/protobuf_utils.h"
- #include "common/type_c.h"
-+#include "exec/expression/ActiveRows.h"
- #include "exec/expression/EvalCtx.h"
- #include "exec/expression/Expr.h"
- #include "exec/expression/ValueLookupSource.h"
-@@ -109,12 +110,9 @@ struct CompareElementFunc {
-         }
- 
-         if (!bitmap_input.empty()) {
--            for (int i = 0; i < size; ++i) {
--                if (!bitmap_input[start_cursor + i]) {
--                    continue;
--                }
-+            ForEachActiveRow(bitmap_input, start_cursor, size, [&](int i) {
-                 res[i] = CompareColumnValues<T, U, op>(left[i], right[i]);
--            }
-+            });
-             return;
-         }
- 
-```
-
-**File**: `internal/core/src/exec/expression/ExistsExpr.cpp` (modified, +4/-7)
-```diff
-@@ -20,6 +20,7 @@
- 
- #include "bitset/bitset.h"
- #include "common/Consts.h"
-+#include "exec/expression/ActiveRows.h"
- #include "exec/expression/ExprCacheHelper.h"
- #include "common/EasyAssert.h"
- #include "common/Json.h"
-@@ -210,21 +211,17 @@ PhyExistsFilterExpr::EvalJsonExistsForDataSegment(EvalCtx& context) {
-             processed_cursor += size;
-             return;
-         }
--        bool has_bitmap_input = !bitmap_input.empty();
--        for (int i = 0; i < size; ++i) {
-+        ForEachActiveRow(bitmap_input, processed_cursor, size, [&](int i) {
-             auto offset = i;
-             if constexpr (filter_type == FilterType::random) {
-                 offset = (offsets) ? offsets[i] : i;
-             }
-             if (valid_data && !valid_data[offset]) {
-                 res[i] = false;
--                continue;
--            }
--            if (has_bitmap_input && !bitmap_input[processed_cursor + i]) {
--                continue;
-+                return;
-             }
-             res[i] = data[offset].exist(pointer);
--        }
-+        });
-         processed_cursor += size;
-     };
- 
-```
-
-**File**: `internal/core/src/exec/expression/Expr.h` (modified, +70/-55)
-```diff
-@@ -1769,11 +1769,29 @@ class SegmentExpr : public Expr {
-                            FixedVector<bool>,
-                            std::vector<ElementType>>;
- 
-+    // Evaluate the elements that VisitArrayElementRun has left in value_buffer.
-+    template <typename Buffer, typename Consumer>
-+    static void
-+    FlushElements(Buffer& value_buffer, Consumer&& consume) {
-+        if (!value_buffer.empty()) {
-+            consume(value_buffer.data(),
-+                    ValidityView{},
-+                    static_cast<int>(value_buffer.size()));
-+            value_buffer.clear();
-+        }
-+    }
-+
-     // Normalize one physical ARRAY row into batches of logical ElementType.
-     // Scalar ARRAY rows expose their leaf payload, while recursive ARRAY rows
-     // expose their child ArrayValueView values. The caller only sees the
-     // uniform (data, valid_data, size) batch contract. A null element is
-     // reported through valid_data; its value slot is a default value.
-+    //
-+    // Rows are often short, and one consume call per row costs more than a
-+    // cheap predicate. Scalar elements that cannot be null are therefore
-+    // collected in value_buffer across rows. Call FlushElements before
-+    // evaluating anything else, and after the last row while the rows are
-+    // still readable.
-     template <typename ElementType, typename RowType, typename Consumer>
-     static void
-     VisitArrayElementRun(const RowType& row,
-@@ -1832,7 +1850,6 @@ class SegmentExpr : public Expr {
-                              std::is_same_v<ElementType, ArrayValueView>) {
-             // Recursive ARRAY: each element is an inner Array, null when the
-             // inner Array itself is NULL.
--            value_buffer.clear();
-             value_buffer.reserve(static_cast<size_t>(length));
-             for (int32_t i = 0; i < length; ++i) {
-                 value_buffer.push_back(row.array_at(first_element + i));
-@@ -1841,10 +1858,10 @@ class SegmentExpr : public Expr {
-                 return !value_buffer[j - first_element].is_null();
-             });
-             consume(value_buffer.data(), validity(has_null), length);
-+            value_buffer.clear();
-         } else if constexpr (std::is_same_v<Row, ArrayValueView>) {
-             // Element-nullable scalar ARRAY: null leaves keep their logical
-             // slot and are reported invalid.
--            value_buffer.clear();
-             value_buffer.reserve(static_cast<size_t>(length));
-             const bool has_null =
-                 collect_validity([&](int32_t j) { return row.is_valid(j); });
-@@ -1856,22 +1873,32 @@ class SegmentExpr : public Expr {
-                         : ElementType{});
-             }
-             consume(value_buffer.data(), validity(has_null), length);
-+            value_buffer.clear();
-         } else if constexpr (std::is_same_v<ElementType, std::string_view> ||
-                              std::is_same_v<ElementType, std::string> ||
-                              std::is_same_v<ElementType, int8_t> ||
-                              std::is_same_v<ElementType, int16_t>) {
-             // String elements are not contiguous values, and INT8/INT16 are
--            // physically stored as INT32. Normalize them one at a time.
-+            // physically stored as INT32: copy them.
-             for (int32_t i = 0; i < length; ++i) {
--                auto value = row.template get_data_unchecked<ElementType>(
--                    first_element + i);
--                consume(&value, ValidityView{}, 1);
-+                value_buffer.push_back(
-+                    row.template get_data_unchecked<ElementType>(first_element +
-+                                                                 i));
-             }
-         } else {
-             const auto* data =
-                 reinterpret_cast<const ElementType*>(row.data()) +
-                 first_element;
--            consume(data, ValidityView{}, length);
-+            if (length >= 256) {
-+                // Copying a long row costs more than a call of its own.
-+                FlushElements(value_buffer, consume);
-+                consume(data, ValidityView{}, length);
-+            } else {
-+                value_buffer.insert(value_buffer.end(), data, data + length);
-+            }
-+        }
-+        if (value_buffer.size() >= 1024) {
-+            FlushElements(value_buffer, consume);
-         }
-     }
- 
-@@ -1902,6 +1929,18 @@ class SegmentExpr : public Expr {
- 
-         EnsureRawDataPrefetched();
- 
-+        const auto evaluate = [&](const ElementType* data,
-+                                  ValidityView valid_data,
-+                                  int batch_size) {
-+            evaluate_batch(data,
-+                           valid_data,
-+                           nullptr,
-+                           batch_size,
-+                           res + processed_elems,
-+                           valid_res + processed_elems,
-+                           values...);
-+            processe
-```
-
-**File**: `internal/core/src/exec/expression/GISFunctionFilterExpr.cpp` (modified, +25/-48)
-```diff
-@@ -30,6 +30,7 @@
- #include "common/PreparedGeometry.h"
- #include "common/Types.h"
- #include "common/Utils.h"
-+#include "exec/expression/ActiveRows.h"
- #include "index/contracts/query/ISpatialReader.h"
- #include "geos_c.h"
- #include "log/Log.h"
-@@ -65,14 +66,10 @@ namespace exec {
-              * predicate on a per-thread context so concurrent lock-free        \
-              * readers never touch the same non-thread-safe context. */ \
-             GEOSContextHandle_t tls_ctx = GetThreadLocalGEOSContext();           \
--            for (int i = 0; i < size; ++i) {                                     \
-+            ForEachActiveRow(bitmap_input, batch_offset, size, [&](int i) {      \
-                 if (valid_data && !valid_data[i]) {                              \
-                     res[i] = valid_res[i] = false;                               \
--                    continue;                                                    \
--                }                                                                \
--                if (!bitmap_input.empty() &&                                     \
--                    !bitmap_input[batch_offset + i]) {                           \
--                    continue;                                                    \
-+                    return;                                                      \
-                 }                                                                \
-                 auto absolute_offset = segment_offsets[i];                       \
-                 auto cached_geometry =                                           \
-@@ -83,10 +80,10 @@ namespace exec {
-                  * instead of failing the whole query. */ \
-                 if (cached_geometry == nullptr) {                                \
-                     res[i] = false;                                              \
--                    continue;                                                    \
-+                    return;                                                      \
-                 }                                                                \
-                 res[i] = cached_geometry->method(right_source, tls_ctx);         \
--            }                                                                    \
-+            });                                                                  \
-         } else {                                                                 \
-             /* Thread-local context: a throwing row can no longer leak a       \
-              * per-batch GEOS_init_r context. TryParseFromWkb throws only on    \
-@@ -95,23 +92,19 @@ namespace exec {
-              * (see the KNOWN LIMIT note on TryParseFromWkb) -- evaluates to    \
-              * false, matching the cache branch above. */ \
-             GEOSContextHandle_t tls_ctx = GetThreadLocalGEOSContext();           \
--            for (int i = 0; i < size; ++i) {                                     \
-+            ForEachActiveRow(bitmap_input, batch_offset, size, [&](int i) {      \
-                 if (valid_data && !valid_data[i]) {                              \
-                     res[i] = valid_res[i] = false;                               \
--                    continue;                                                    \
--                }                                                                \
--                if (!bitmap_input.empty() &&                                     \
--                    !bitmap_input[batch_offset + i]) {                           \
--                    continue;                                                    \
-+                    return;                                                      \
-                 }                                                                \
-                 Geometry left;                                                   \
-                 if (!left.TryParseFromWkb(                                       \
-                         tls_ctx, data[i].data(), data[i].size())) {              \
-                     res[i] = false;                                              \
--                    continue;                                                    \
-+                    return;                                                      \
-                 }                                                                \
-                 res[i] = left.method(right_source, tls_ctx);                     \
--            }                                                                    \
-+            });                                                                  \
-         }                                                                        \
-     };                                                                           \
-     int64_t processed_size = ProcessDataByScan<_DataType, true>(                 \
-@@ -144,14 +137,10 @@ namespace exec {
-              * predicate on a per-thread con
-```
-
----
-
-### Incident Patch 2: `29bef916` (2026-12-23)
-**Commit Message**: fix: include V3 text and PK stats in final resource estimates (#57114)
-
-issue: #57113
-
-## What changed
-
-QueryNode loads text indexes and PK Bloom filters from a Storage V3
-manifest, but final resource estimation receives a Go load info without
-`TextStatsLogs` or `Statslogs`. Finalization consequently caches an
-estimate that omits these costs.
-
-This follows up on
-[#52282](https://github.com/milvus-io/milvus/issues/52282) and
-[#52284](https://github.com/milvus-io/milvus/pull/52284), which included
-forwarding text statistics but explicitly deferred PK Bloom estimation.
-It supplies the missing text input in the current QueryView path and
-adds the deferred PK contribution at the same finalization boundary.
-
-Prepare a temporary final-estimation input inside
-`segments.FinalizeLoad`:
-
-- Resolve manifest statistics after data, delta and PK preparation
-finish, before caching the final estimate. Reuse statistics already
-decoded into the operation's matching `LoadManifest`; this enrichment
-performs no additional manifest open or storage read.
-- Select text statistics by target schema and required field scope,
-including eligible StructArray text children. Retain size/identity
-metadata without t
-
-**File**: `internal/querynodev2/qvresource/qv_load_parity_test.go` (modified, +3/-2)
-```diff
-@@ -90,7 +90,8 @@ func TestQVExternalDeltasReachSharedLoader(t *testing.T) {
- func TestQVFinalizeRunsAfterAllMetadataConsumers(t *testing.T) {
- 	paramtable.Init()
- 	loader := &fakeQVLoader{segment: &fakeQVSegment{id: 10}}
--	patch := mockey.Mock((*fakeQVLoader).FinalizeLoad).To(func(l *fakeQVLoader, _ qvLoadedSegment) error {
-+	patch := mockey.Mock((*fakeQVLoader).FinalizeLoad).To(func(l *fakeQVLoader, ctx context.Context, _ qvLoadedSegment) error {
-+		require.NoError(t, ctx.Err(), "finalization must use the outer load context after errgroup.Wait")
- 		require.True(t, l.loadCalled)
- 		require.True(t, l.deltaCalled)
- 		require.True(t, l.pkCalled)
-@@ -125,7 +126,7 @@ func TestQVFinalizeCompactsPhysicalSegmentMetadata(t *testing.T) {
- 	before := segment.ResourceUsageEstimate()
- 	require.NotEmpty(t, segment.LoadInfo().GetBinlogPaths())
- 	physical := &qvLocalSegment{segment: segment, collection: collection}
--	require.NoError(t, (realQVSegmentLoader{}).FinalizeLoad(physical))
-+	require.NoError(t, (realQVSegmentLoader{}).FinalizeLoad(ctx, physical))
- 	require.Nil(t, physical.Collection())
- 	require.Nil(t, segment.(*segments.LocalSegment).GetCollection())
- 	require.Empty(t, segment.LoadInfo().GetBinlogPaths())
-```
-
-**File**: `internal/querynodev2/qvresource/qv_physical_segment_loader.go` (modified, +5/-3)
-```diff
-@@ -102,7 +102,7 @@ func (l *queryViewPhysicalSegmentLoader) LoadBase(ctx context.Context, info *que
- 			return nil, nil, err
- 		}
- 	}
--	if err := l.loader.FinalizeLoad(loaded); err != nil {
-+	if err := l.loader.FinalizeLoad(ctx, loaded); err != nil {
- 		return nil, nil, err
- 	}
- 	if info.GetLevel() != datapb.SegmentLevel_L0 {
-@@ -207,12 +207,14 @@ func (l realQVSegmentLoader) LoadPKCandidate(ctx context.Context, segment qvLoad
- 	return nil
- }
- 
--func (l realQVSegmentLoader) FinalizeLoad(segment qvLoadedSegment) error {
-+func (l realQVSegmentLoader) FinalizeLoad(ctx context.Context, segment qvLoadedSegment) error {
- 	local, err := asQVLocalSegment(segment)
- 	if err != nil {
- 		return err
- 	}
--	segments.FinalizeLoad(local.segment)
-+	if err := segments.FinalizeLoad(ctx, local.segment); err != nil {
-+		return err
-+	}
- 	if err := local.segment.(*segments.LocalSegment).DetachPreparingCollection(); err != nil {
- 		return err
- 	}
-```
-
-**File**: `internal/querynodev2/qvresource/qv_physical_segment_loader_test.go` (modified, +87/-0)
-```diff
-@@ -4,6 +4,7 @@ package qvresource
- 
- import (
- 	"context"
-+	"path/filepath"
- 	"strconv"
- 	"sync/atomic"
+@@ -6,6 +6,7 @@ import (
+ 	"fmt"
+ 	"os"
+ 	"path/filepath"
++	"strconv"
+ 	"strings"
  	"testing"
-@@ -18,8 +19,13 @@ import (
- 	"github.com/milvus-io/milvus-proto/go-api/v3/schemapb"
- 	"github.com/milvus-io/milvus/internal/querynodev2/qnview"
- 	"github.com/milvus-io/milvus/internal/querynodev2/segments"
-+	"github.com/milvus-io/milvus/internal/storage"
-+	"github.com/milvus-io/milvus/internal/storagev2/packed"
- 	"github.com/milvus-io/milvus/pkg/v3/proto/datapb"
-+	"github.com/milvus-io/milvus/pkg/v3/proto/indexpb"
- 	"github.com/milvus-io/milvus/pkg/v3/proto/querypb"
-+	"github.com/milvus-io/milvus/pkg/v3/util/merr"
-+	"github.com/milvus-io/milvus/pkg/v3/util/paramtable"
- )
- 
- func TestQueryViewPhysicalSegmentLoader_LoadBorrowsCollectionAndWrapsSegment(t *testing.T) {
-@@ -95,6 +101,87 @@ func TestRealQVSegmentLoader_NewSegmentUsesCollection(t *testing.T) {
- 	assert.Zero(t, collections.getCount)
+ 	"time"
+@@ -82,6 +83,15 @@ func TestEmbeddedLocalStorageRoot(t *testing.T) {
  }
  
-+func TestRealQVSegmentLoaderKeepsManifestStatsOutOfLoadInfo(t *testing.T) {
-+	paramtable.Init()
-+	params := paramtable.Get()
-+	require.NoError(t, params.Save(params.CommonCfg.BloomFilterEnabled.Key, "true"))
-+	t.Cleanup(func() { params.Reset(params.CommonCfg.BloomFilterEnabled.Key) })
-+	dir := t.TempDir()
-+	config := &indexpb.StorageConfig{StorageType: "local", RootPath: dir}
-+	entries := packed.TextIndexStatEntries(map[int64]*datapb.TextIndexStats{
-+		101: {FieldID: 101, MemorySize: 300, LogSize: 400, Files: []string{filepath.Join(dir, "text.v3")}},
-+	}, 3)
-+	entries = append(entries, packed.FieldBinlogStatEntry("bloom_filter", 100, &datapb.FieldBinlog{
-+		Binlogs: []*datapb.Binlog{{LogPath: filepath.Join(dir, "_stats", "bloom_filter.100", "1"), MemorySize: 700}},
-+	}))
-+	pointer, err := packed.CommitManifestUpdates(packed.MarshalManifestPath(dir, packed.ManifestEarliest), config,
-+		&packed.ManifestUpdates{Stats: entries})
-+	require.NoError(t, err)
-+	manifest, err := packed.OpenLoadManifest(t.Context(), pointer, config)
-+	require.NoError(t, err)
-+	defer manifest.Close()
-+	schema := &schemapb.CollectionSchema{Fields: []*schemapb.FieldSchema{
-+		{FieldID: 100, Name: "pk", DataType: schemapb.DataType_Int64, IsPrimaryKey: true},
-+		{FieldID: 101, Name: "body", DataType: schemapb.DataType_VarChar},
-+	}}
-+	collection := segments.NewCollectionWithoutSegcoreForTest(1, schema).WithLoadScope(nil, []int64{100, 101})
-+	runtime := &queryViewCollectionRuntimeGuard{collection: collection, collectionID: 1, schema: schema}
-+	input := &querypb.SegmentLoadInfo{CollectionID: 1, SegmentID: 7, StorageVersion: storage.StorageV3, ManifestPath: pointer}
-+	patch := mockey.Mock(segments.NewSegment).To(func(_ context.Context, _ *segments.Collection, _ segments.SegmentManager, _ segments.SegmentType, _ int64, info *querypb.SegmentLoadInfo) (segments.Segment, error) {
-+		require.Same(t, input, info)
-+		require.Empty(t, info.GetTextStatsLogs())
-+		require.Empty(t, info.GetStatslogs())
-+		return nil, assert.AnError
-+	}).Build()
-+	defer patch.UnPatch()
-+	loader := realQVSegmentLoader{}
-+	_, err = loader.NewSegment(packed.WithLoadManifest(t.Context(), manifest), runtime, input)
-+	require.ErrorIs(t, err, assert.AnError)
-+	require.Equal(t, 1, patch.Times())
-+	require.Empty(t, input.GetTextStatsLogs())
-+	require.Empty(t, input.GetStatslogs())
-+}
-+
-+func TestRealQVSegmentLoaderFinalizeFailureKeepsCollection(t *testing.T) {
-+	collection := segments.NewCollectionWithoutSegcoreForTest(1, &schemapb.CollectionSchema{})
-+	local := &qvLocalSegment{segment: &segments.LocalSegment{}, collection: collection}
-+	ctx := t.Context()
-+	patch := mockey.Mock(segments.FinalizeLoad).To(func(actualCtx context.Context, segment segments.Segment) error {
-+		require.Same(t, ctx, actualCtx)
-+		require.Same(t, local.segment, segment)
-+		return merr.ErrServiceResourceInsufficient
-+	}).Build()
-+	defer patch.UnPatch()
-+	require.ErrorIs(t, (realQVSegmentLoader{}).FinalizeLoad(ctx, local), merr.ErrServiceResourceInsufficient)
-+	require.Same(t, collection, local.Collection(), "failed finalization must not detach the preparing collection")
-+}
-+
-+func TestPhysicalLoadFinalizationFailureReleasesBeforeAdmission(t *testing.T) {
-+	segment := &fakeQVSegment{id: 10}
-+	released := 0
-+	loader := &fakeQVLoader{
-+		segment: segment,
-+		admission: callbackLoadReservation{release: func() {
-+			released++
-+			require.Equal(t, 1, segment.releaseCount)
-+		}},
+ func TestWAL(t *testing.T) {
++	// Each storage backend opens a fresh etcd connection. Allow time for
++	// authentication on busy CI workers without shortening a longer timeout.
++	const minDialTimeout = 15 * time.Second
++	dialTimeout := &paramtable.Get().EtcdCfg.DialTimeout
++	if dialTimeout.GetAsDuration(time.Millisecond) < minDialTimeout {
++		old := dialTimeout.SwapTempValue(strconv.FormatInt(minDialTimeout.Milliseconds(), 10))
++		t.Cleanup(func() { dialTimeout.SwapTempValue(old) })
 +	}
-+	patch := mockey.Mock((*fakeQVLoader).FinalizeLoad).To(func(l *fakeQVLoader, ctx context.Context, loaded qvLoadedSegment) error {
-+		require.NoError(t, ctx.Err())
-+		require.True(t, l.loadCalled && l.deltaCalled && l.pkCalled)
-+		return merr.ErrServiceResourceInsufficient
-+	}).Build()
-+	defer patch.UnPatch()
-+	pin := mockey.Mock((*fakeQVLoader).PinInitialReadState).Return(nil, nil).Build()
-+	defer pin.UnPatch()
-+	loaded, read, err := newQueryViewPhysicalSegmentLoader(nil, loader).LoadBase(t.Context(), &querypb.SegmentLoadInfo{SegmentID: 10}, fakeQVCollectionRuntime{})
-+	require.ErrorIs(t, err, merr.ErrServiceResourceInsuf
++
+ 	testCases := []struct {
+ 		name        string
+ 		storageType string
 ```
 
-**File**: `internal/querynodev2/qvresource/qv_segment_interfaces.go` (modified, +1/-1)
+**File**: `pkg/streaming/walimpls/test_framework.go` (modified, +1/-3)
 ```diff
-@@ -47,5 +47,5 @@ type qvSegmentLoader interface {
- 	LoadSegment(ctx context.Context, segment qvLoadedSegment, info *querypb.SegmentLoadInfo, startPK func(lazy bool)) (segments.LoadResourceReservation, error)
- 	LoadDeltaLogs(ctx context.Context, segment qvLoadedSegment, info *querypb.SegmentLoadInfo) error
- 	LoadPKCandidate(ctx context.Context, segment qvLoadedSegment, info *querypb.SegmentLoadInfo, lazy bool) error
--	FinalizeLoad(segment qvLoadedSegment) error
-+	FinalizeLoad(ctx context.Context, segment qvLoadedSegment) error
- }
-```
-
-**File**: `internal/querynodev2/qvresource/qv_segment_test_fixtures_test.go` (modified, +1/-1)
-```diff
-@@ -157,7 +157,7 @@ func (l *fakeQVLoader) LoadPKCandidate(ctx context.Context, segment qvLoadedSegm
- 	return err
+@@ -51,10 +51,8 @@ func NewWALImplsTestFramework(t *testing.T, messageCount int, b OpenerBuilderImp
+ 	}
  }
  
--func (l *fakeQVLoader) FinalizeLoad(qvLoadedSegment) error {
-+func (l *fakeQVLoader) FinalizeLoad(context.Context, qvLoadedSegment) error {
- 	l.finalized = true
- 	return l.err
- }
-```
-
-**File**: `internal/querynodev2/segments/segment.go` (modified, +16/-10)
-```diff
-@@ -222,20 +222,27 @@ func compactSegmentLoadInfoForRuntime(loadInfo *querypb.SegmentLoadInfo, schema
- }
- 
- // FinalizeLoad caches resource estimates and discards load-only metadata after
--// all data, index, delta and PK metadata consumers have finished.
--func FinalizeLoad(segment Segment) {
-+// all data, index, delta and PK metadata consumers have finished. The load's
-+// manifest must remain open until this returns. Failure leaves metadata intact
-+// for cleanup and must prevent publishing the segment.
-+func FinalizeLoad(ctx context.Context, segment Segment) error {
- 	if local, ok := segment.(*LocalSegment); ok {
--		local.compactLoadInfoForRuntime()
-+		return local.finalizeLoad(ctx)
- 	}
-+	return nil
- }
- 
--func (s *baseSegment) compactLoadInfoForRuntime() {
-+func (s *baseSegment) finalizeLoad(ctx context.Context) error {
- 	if s.segmentType != SegmentTypeSealed || s.Level() == datapb.SegmentLevel_L0 {
--		return
-+		return nil
- 	}
- 	loadInfo := s.LoadInfo()
-+	estimateInfo, err := prepareFinalEstimateInput(ctx, s.collection, loadInfo)
-+	if err != nil {
-+		return err
-+	}
- 	schema := s.collection.Schema()
--	usage, err := estimateLogicalResourceUsageOfSegment(schema, loadInfo, resourceEstimateFactor{
-+	usage, err := estimateLogicalResourceUsageOfSegment(ctx, schema, estimateInfo, resourceEstimateFactor{
- 		deltaDataExpansionFactor:        paramtable.Get().QueryNodeCfg.DeltaDataExpansionRate.GetAsFloat(),
- 		jsonKeyStatsExpansionFactor:     paramtable.Get().QueryNodeCfg.JSONKeyStatsExpansionFactor.GetAsFloat(),
- 		textIndexExpansionFactor:        paramtable.Get().QueryNodeCfg.TextIndexExpansionFactor.GetAsFloat(),
-@@ -244,12 +251,11 @@ func (s *baseSegment) compactLoadInfoForRuntime() {
- 		TieredEvictableDiskCacheRatio:   paramtable.Get().QueryNodeCfg.TieredEvictableDiskCacheRatio.GetAsFloat(),
- 	})
- 	if err != nil {
--		s.resourceUsageCache.Store(nil)
--		mlog.Warn(context.TODO(), "unreachable: failed to get resource usage estimate of segment", mlog.Err(err), mlog.FieldCollectionID(s.Collection()), mlog.FieldSegmentID(s.ID()))
--		return
-+		return err
- 	}
- 	s.resourceUsageCache.Store(usage)
- 	s.loadInfo.Store(compactSegmentLoadInfoForRuntime(loadInfo, schema))
-+	return nil
- }
- 
- func (s *baseSegment) SetPKCandidate(candidate pkoracle.Candidate) {
-@@ -326,7 +332,7 @@ func (s *baseSegment) ResourceUsageEstimate() ResourceUsage {
- 		return *cache
- 	}
- 
--	usage, err := estimateLogicalResourceUsageOfSegment(s.collection.Schema(), s.LoadInfo(), resourceEstimateFactor{
-+	usage, err := estimateLogicalResourceUsageOfSegment(context.TODO(), s.collection.Schema(), s.LoadInfo(), resourceEstimateFactor{
- 		deltaDataExpansionFactor:        paramtable.Get().QueryNodeCfg.DeltaDataExpansionRate.GetAsFloat(),
- 		jsonKeyStatsExpansionFactor:     paramtable.Get().QueryNodeCfg.JSONKeyStatsExpansionFactor.GetAsFloat(),
- 		textIndexExpansionFactor:        paramtable.Get().QueryNodeCfg.TextIndexExpansionFactor.GetAsFloat(),
-```
-
-**File**: `internal/querynodev2/segments/segment_loader.go` (modified, +0/-43)
-```diff
-@@ -97,15 +97,6 @@ type LoadResourceReservation interface {
- 
- type LoadResource = loadresource.LoadResource
- 
--type resourceEstimateFactor struct {
--	deltaDataExpansionFactor        float64
--	jsonKeyStatsExpansionFactor     float64
--	textIndexExpansionFactor        float64
--	TieredEvictionEnabled           bool
--	TieredEvictableMemoryCacheRatio float64
--	TieredEvictableDiskCacheRatio   float64
--}
--
- func NewLoader(
- 	ctx context.Context,
- 	manager *Manager,
-@@ -1177,40 +1168,6 @@ func (loader *segmentLoader) patchEntryNumber(ctx context.Context, segment *Loca
- 	return err
- }
- 
--// this function is used to estimate the logical resource usage of a segment, which should only be used when tiered eviction is enabled
--// the result is the final resource usage of the segment inevictable part plus the final usage of evictable part with cache ratio applied
--// TODO: the inevictable part is not correct, since we cannot know the final resource usage of interim index and default-value column before loading,
--// current they are ignored, but we should consider them in the future
--func estimateLogicalResourceUsageOfSegment(schema *schemapb.CollectionSchema, loadInfo *querypb.SegmentLoadInfo, multiplyFactor resourceEstimateFactor) (usage *ResourceUsage, err error) {
--	options := loadresource.DefaultSegmentFinalEstimateOptions()
--	options.DeltaDataExpansionFactor = multiplyFactor.deltaDataExpansionFactor
--	options.JSONKeyStatsExpansionFactor = multiplyFactor.jsonKeyStatsExpansionFactor
--	options.TextIndexExpansionFactor = multiplyFactor.textIndexExpansionFactor
--	options.TieredEvictionEnabled = multiplyFactor.TieredEvictionEnabled
--	options.TieredEvictableMemoryCacheRatio = multiplyFactor.TieredEvictableMemoryCacheRatio
--	options.TieredEvictableDiskCacheRatio = multiplyFactor.TieredEvictableDiskCacheRatio
--	estimate, err := loadresource.EstimateSegmentFinalResource(context.Background(), schema, loadInfo, options, func(fn func() error) error {
--		_, err := GetDynamicPool().Submit(func() (any, error) {
--			return nil, fn()
--		}).Await()
--		return err
--	})
--	if err != nil {
--		return nil, err
--	}
--
--	mlog.Debug(context.TODO(), "estimate logical resource usage result",
--		mlog.Int64("segmentID", loadInfo.GetSegmentID()),
--		mlog.Uint64("memorySize", estimate.MemoryBytes),
--		mlog.Uint64("diskSize", estimate.DiskBytes),
--	)
--
--	return &ResourceUsage{
--		MemorySize: estimate.MemoryBytes,
--		DiskSize:   estimate.DiskBytes,
--	}, nil
--}
--
- // prepareIndexLoadParams injects QueryNode-local index load parameters into each
- // index's IndexParams in place. These params (e.g. DISKANN num_load_thread) are
- // derived from local QueryNode resources/config and are never persisted in the
-```
-
-**File**: `internal/querynodev2/segments/segment_loader_test.go` (modified, +11/-11)
-```diff
-@@ -1753,7 +1753,7 @@ func (suite *SegmentLoaderTextIndexEstimateSuite) TestLogicalEstimate_NonMmap_Ev
- 		TieredEvictableMemoryCacheRatio: 1.0, // 100% of evictable memory is counted
- 		TieredEvictableDiskCacheRatio:   1.0,
- 	}
--	usage, err := estimateLogicalResourceUsageOfSegment(suite.schema, loadInfo, factor)
-+	usage, err := estimateLogicalResourceUsageOfSegment(context.Background(), suite.schema, loadInfo, factor)
- 	suite.NoError(err)
- 	expectedMemorySize := uint64(textIndexSize) + expectedTantivyValidityBitmapBytes(loadInfo.GetNumOfRows())
- 	suite.EqualValues(expectedMemorySize, usage.MemorySize, "non-mmap text index files and validity bitmap must be in evictable memory")
-@@ -1776,7 +1776,7 @@ func (suite *SegmentLoaderTextIndexEstimateSuite) TestLogicalEstimate_Mmap_Evict
- 		TieredEvictableMemoryCacheRatio: 1.0,
- 		TieredEvictableDiskCacheRatio:   1.0,
- 	}
--	usage, err := estimateLogicalResourceUsageOfSegment(suite.schema, loadInfo, factor)
-+	usage, err := estimateLogicalResourceUsageOfSegment(context.Background(), suite.schema, loadInfo, factor)
- 	suite.NoError(err)
- 	suite.EqualValues(expectedTantivyValidityBitmapBytes(loadInfo.GetNumOfRows()), usage.MemorySize, "mmap text index validity bitmap must be in evictable memory")
- 	suite.EqualValues(textIndexSize, usage.DiskSize, "mmap text index must be in evictable disk")
-@@ -1800,7 +1800,7 @@ func (suite *SegmentLoaderTextIndexEstimateSuite) TestLogicalEstimate_CacheRatio
- 		TieredEvictableMemoryCacheRatio: cacheRatio,
- 		TieredEvictableDiskCacheRatio:   1.0,
- 	}
--	usage, err := estimateLogicalResourceUsageOfSegment(suite.schema, loadInfo, factor)
-+	usage, err := estimateLogicalResourceUsageOfSegment(context.Background(), suite.schema, loadInfo, factor)
- 	suite.NoError(err)
- 	evictableMemorySize := uint64(textIndexSize) + expectedTantivyValidityBitmapBytes(loadInfo.GetNumOfRows())
- 	expected := uint64(float64(evictableMemorySize) * cacheRatio)
-@@ -1819,7 +1819,7 @@ func (suite *SegmentLoaderTextIndexEstimateSuite) TestLogicalEstimate_EmptyTextS
- 		TieredEvictableMemoryCacheRatio: 1.0,
- 		TieredEvictableDiskCacheRatio:   1.0,
- 	}
--	usage, err := estimateLogicalResourceUsageOfSegment(suite.schema, loadInfo, factor)
-+	usage, err := estimateLogicalResourceUsageOfSegment(context.Background(), suite.schema, loadInfo, factor)
- 	suite.NoError(err)
- 	suite.EqualValues(0, usage.MemorySize)
- 	suite.EqualValues(0, usage.DiskSize)
-@@ -1844,7 +1844,7 @@ func (suite *SegmentLoaderTextIndexEstimateSuite) TestLogicalEstimate_MultipleTe
- 		TieredEvictableMemoryCacheRatio: 1.0,
- 		TieredEvictableDiskCacheRatio:   1.0,
- 	}
--	usage, err := estimateLogicalResourceUsageOfSegment(suite.schema, loadInfo, factor)
-+	usage, err := estimateLogicalResourceUsageOfSegment(context.Background(), suite.schema, loadInfo, factor)
- 	suite.NoError(err)
- 	validityBitmapBytes := expectedTantivyValidityBitmapBytes(loadInfo.GetNumOfRows())
- 	suite.EqualValues(uint64(size1+size2)+2*validityBitmapBytes, usage.MemorySize, "each text field must include its word-aligned validity bitmap in logical estimate")
-@@ -1868,7 +1868,7 @@ func (suite *SegmentLoaderTextIndexEstimateSuite) TestLogicalEstimate_DiskCacheR
- 		TieredEvictableMemoryCacheRatio: 1.0,
- 		TieredEvictableDiskCacheRatio:   diskCacheRatio,
- 	}
--	usage, err := estimateLogicalResourceUsageOfSegment(suite.schema, loadInfo, factor)
-+	usage, err := estimateLogicalResourceUsageOfSegment(context.Background(), suite.schema, loadInfo, factor)
- 	suite.NoError(err)
- 	suite.EqualValues(expectedTantivyValidityBitmapBytes(loadInfo.GetNumOfRows()), usage.MemorySize, "mmap text index validity bitmap must remain in memory")
- 	expected := uint64(float64(textIndexSize) * diskCacheRatio)
-@@ -1892,7 +1892,7 @@ func (suite *SegmentLoaderTextIndexEstimateSuite) TestLogicalEstimate_ExpansionF
- 		TieredEvictableMemoryCacheRatio: 1.0,
- 		TieredEvictableDiskCacheRatio:   1.0,
- 	}
--	usage, err := estimateLogicalResourceUsageOfSegment(suite.schema, loadInfo, factor)
-+	usage, err := estimateLogicalResourceUsageOfSegment(context.Background(), suite.schema, loadInfo, factor)
- 	suite.NoError(err)
- 	expected := uint64(float64(textIndexSize)*expansionFactor) + expectedTantivyValidityBitmapBytes(loadInfo.GetNumOfRows())
- 	suite.EqualValues(expected, usage.MemorySize)
-@@ -2124,7 +2124,7 @@ func TestEstimateLogicalResourceUsage_DroppedFieldSkipped(t *testing.T) {
- 			},
- 		}
- 		factor := resourceEstimateFactor{}
--		usage, err := estimateLogicalResourceUsageOfSegment(schema, loadInfo, factor)
-+		usage, err := estimateLogicalResourceUsageOfSegment(context.Background(), schema, loadInfo, factor)
- 		assert.NoError(t, err)
- 		assert.NotNil(t, usage)
- 	})
-@@ -2145,7 +2145,7 @@ func TestEstimateLogicalResourceUsage_DroppedFieldSkipped(t *testing.T) {
- 			},
- 		}
- 		factor := resourceEstimateFactor{}
--		usage, err := estimateLogicalResourceUsageOfSegment(schema, loadInfo, factor)
-+		usage, err := estimateLogicalResourceUsageOfSegment(context.Background(), schema, loadInfo, factor)
- 		
+-// Run runs the test framework.
+-// if test failed, a error will be returned.
++// Run exercises the WAL on multiple channels after the opener is ready.
+ func (f walImplsTestFramework) Run() {
+-	// create opener.
+ 	o, err := f.b.Build()
+ 	require.NoError(f.t, err)
+ 	require.NotNil(f.t, o)
 ```
 
 ---
 
-### Incident Patch 3: `65883589` (2026-12-23)
-**Commit Message**: enhance: cache KnowhereConfig stage params and avoid stack-trace errors on missing optional search params (#57042)
+### Incident Patch 2: `d2ae38ae` (2026-12-25)
+**Commit Message**: fix: limit physical snapshot restore to plaintext sources and targets (#57410)
 
-issue: #57041
+issue: #57409
 
-## Summary
+## Why
 
-Eliminates two major Go CPU hotspots observed under high-QPS `nq=1`
-search workloads (~17% of Go CPU combined):
-
-1. **Lock-free epoch-validated cache for `knowhereConfig` stage
-parameters (~9.2% CPU)**:
-- Avoids full-table `config.Manager.walkProjection` scans on every
-search request (`OptimizeSearchParams -> KnowhereConfig.HasIndexParams
--> ParamGroup.GetValue`).
-2. **Zero-allocation optional KV lookup on Proxy/DQL search & query hot
-paths (~7.6% + 0.9% CPU)**:
-- Replaces `funcutil.GetAttrByKeyFromRepeatedKV` with
-`funcutil.TryGetAttrByKeyFromRepeatedKV` so missing optional
-search/query parameters no longer trigger `cockroachdb/errors`
-`runtime.Callers` stack unwinding (~15x per normal search).
-- Avoids stack capture in `config.Manager.GetConfig` on `ErrKeyNotFound`
-while preserving error message format and `errors.Is(err,
-ErrKeyNotFound)` semantics.
+Physical restore copies files into a new collection without rewriting
+them. Matching numeric `cipher.ezID` values used to pass admission even
+though the collection ID changes. For an external bundle, the same zone
+ID may also refer to a different key in another cluster. Checking schema
+properties alone could miss encryption markers on the collection.
 
 ## Changes
 
-- **`pkg/config/manager.go`, `pkg/config/manager_policy.go`**:
-- Add monotonic `cacheEpoch atomic.Uint64` and `CacheEpoch() uint64` on
-`Manager`, incremented inside `EvictCachedVal
+`RestoreSnapshot` and `RestoreExternalSnapshot` now share
+`validateCMEKCompatibility` before collection creation and job
+submission.
 
-**File**: `internal/proxy/accesslog/info/util.go` (modified, +2/-2)
-```diff
-@@ -95,8 +95,8 @@ func getSdkTypeByUserAgent(userAgents []string) (string, bool) {
- }
- 
- func getAnnsFieldFromKvs(kvs []*commonpb.KeyValuePair) string {
--	field, err := funcutil.GetAttrByKeyFromRepeatedKV("anns_field", kvs)
--	if err != nil {
-+	field, ok := funcutil.TryGetAttrByKeyFromRepeatedKV("anns_field", kvs)
-+	if !ok {
- 		return "default"
- 	}
- 	return field
-```
+| Snapshot | Target database | Physical restore |
+| --- | --- | --- |
+| Plaintext | Plaintext | Allowed |
+| Plaintext | CMEK | `ErrParameterInvalid` |
+| CMEK | Any | `ErrOperationNotSupported` |
+| Invalid cipher metadata | Any | `ErrParameterInvalid` |
 
-**File**: `internal/proxy/dql/feature_usage_hooks.go` (modified, +4/-4)
-```diff
-@@ -237,8 +237,8 @@ func collectLegacyRankStrategy(searchParams []*commonpb.KeyValuePair, set *featu
- 	if set == nil {
- 		return
- 	}
--	strategy, err := funcutil.GetAttrByKeyFromRepeatedKV(RankTypeKey, searchParams)
--	if err != nil || strategy == "" {
-+	strategy, ok := funcutil.TryGetAttrByKeyFromRepeatedKV(RankTypeKey, searchParams)
-+	if !ok || strategy == "" {
- 		// REST v2 sends the key with an empty value when no ranker was given;
- 		// that is no ranker, not an unrecognized one.
- 		return
-@@ -263,8 +263,8 @@ func collectLegacyRankStrategy(searchParams []*commonpb.KeyValuePair, set *featu
- // convertLegacyParams unmarshals a moment later, and only for a legacy hybrid
- // search that carries rank_params.
- func legacyNormScoreEnabled(searchParams []*commonpb.KeyValuePair) bool {
--	raw, err := funcutil.GetAttrByKeyFromRepeatedKV(ParamsKey, searchParams)
--	if err != nil || raw == "" {
-+	raw, ok := funcutil.TryGetAttrByKeyFromRepeatedKV(ParamsKey, searchParams)
-+	if !ok || raw == "" {
- 		return false
- 	}
- 	// The key has to appear literally for the object to hold it, so this skips
-```
+`hookutil.IsSnapshotEncrypted` reuses the target parser's checks for a
+single positive zone ID. It checks both `Collection.Schema.Properties`
+and `Collection.Properties`, allowing one ID in either list or one
+matching ID in each. Snapshot zone IDs must use unsigned decimal syntax.
+Missing collection or schema at admission and duplicate, malf
 
-**File**: `internal/proxy/dql/search_util.go` (modified, +39/-49)
+**File**: `internal/datacoord/snapshot/manager.go` (modified, +17/-54)
 ```diff
-@@ -218,8 +218,8 @@ func (s *SearchInfo) DetermineSearchType(hasFilter bool) internalpb.SearchType {
- // Supports dynamic fields: age:desc (maps to $meta["age"])
- // Validates that fields exist in schema and are sortable types.
- func parseOrderByFields(searchParamsPair []*commonpb.KeyValuePair, schema *schemapb.CollectionSchema) ([]OrderByField, error) {
--	orderByStr, err := funcutil.GetAttrByKeyFromRepeatedKV(OrderByFieldsKey, searchParamsPair)
--	if err != nil || orderByStr == "" {
-+	orderByStr, ok := funcutil.TryGetAttrByKeyFromRepeatedKV(OrderByFieldsKey, searchParamsPair)
-+	if !ok || orderByStr == "" {
- 		return nil, nil
+@@ -704,65 +704,29 @@ func (sm *Manager) ListSnapshots(ctx context.Context, collectionID, partitionID,
+ // Restore Main Flow
+ // ============================================================================
+ 
+-// validateCMEKCompatibility validates that snapshots can only be restored
+-// to databases with matching encryption configuration.
+-//
+-// Validation rules:
+-//   - Non-encrypted snapshots can only be restored to non-encrypted databases
+-//   - Encrypted snapshots can only be restored to databases with matching ezID
+-//
+-// Returns nil if validation passes, error with descriptive message otherwise.
+-func (sm *Manager) validateCMEKCompatibility(
+-	ctx context.Context,
+-	snapshotData *snapshotstorage.SnapshotData,
+-	targetDbName string,
+-) error {
+-	// Defensive nil check - return error for corrupted/invalid snapshot data
+-	if snapshotData == nil || snapshotData.Collection == nil || snapshotData.Collection.Schema == nil {
++// Physical restore copies files without rewriting them for the new collection,
++// even when the source and target share an encryption zone.
++func (sm *Manager) validateCMEKCompatibility(data *snapshotstorage.SnapshotData, targetDB string) error {
++	if data == nil || data.Collection == nil || data.Collection.Schema == nil {
+ 		return merr.WrapErrParameterInvalidMsg("invalid snapshot data: missing collection or schema information")
  	}
  
-@@ -584,7 +584,7 @@ func lastPageCursorState(results *schemapb.SearchResultData) (hasPK bool, pkByte
- }
- 
- func parseSearchIteratorV2Info(searchParamsPair []*commonpb.KeyValuePair, groupByFieldId int64, isIterator bool, offset int64, queryTopK *int64, largeTopKEnabled bool) (*planpb.SearchIteratorV2Info, error) {
--	isIteratorV2Str, _ := funcutil.GetAttrByKeyFromRepeatedKV(SearchIterV2Key, searchParamsPair)
-+	isIteratorV2Str, _ := funcutil.TryGetAttrByKeyFromRepeatedKV(SearchIterV2Key, searchParamsPair)
- 	isIteratorV2, _ := strconv.ParseBool(isIteratorV2Str)
- 	if !isIteratorV2 {
- 		return nil, nil
-@@ -609,7 +609,7 @@ func parseSearchIteratorV2Info(searchParamsPair []*commonpb.KeyValuePair, groupB
- 	}
- 
- 	// parse token, generate if not exist
--	token, _ := funcutil.GetAttrByKeyFromRepeatedKV(SearchIterIdKey, searchParamsPair)
-+	token, _ := funcutil.TryGetAttrByKeyFromRepeatedKV(SearchIterIdKey, searchParamsPair)
- 	if token == "" {
- 		generatedToken, err := uuid.NewRandom()
- 		if err != nil {
-@@ -621,7 +621,7 @@ func parseSearchIteratorV2Info(searchParamsPair []*commonpb.KeyValuePair, groupB
- 	}
- 
- 	// parse batch size, required non-zero value
--	batchSizeStr, _ := funcutil.GetAttrByKeyFromRepeatedKV(SearchIterBatchSizeKey, searchParamsPair)
-+	batchSizeStr, _ := funcutil.TryGetAttrByKeyFromRepeatedKV(SearchIterBatchSizeKey, searchParamsPair)
- 	if batchSizeStr == "" {
- 		return nil, merr.WrapErrParameterMissingMsg("batch size is required")
- 	}
-@@ -642,7 +642,7 @@ func parseSearchIteratorV2Info(searchParamsPair []*commonpb.KeyValuePair, groupB
- 	}
- 
- 	// append optional last bound if applicable
--	lastBoundStr, _ := funcutil.GetAttrByKeyFromRepeatedKV(SearchIterLastBoundKey, searchParamsPair)
-+	lastBoundStr, _ := funcutil.TryGetAttrByKeyFromRepeatedKV(SearchIterLastBoundKey, searchParamsPair)
- 	if lastBoundStr != "" {
- 		lastBound, err := strconv.ParseFloat(lastBoundStr, 32)
- 		if err != nil {
-@@ -659,7 +659,7 @@ func parseSearchIteratorV2Info(searchParamsPair []*commonpb.KeyValuePair, groupB
- 	// Unlike search_iter_id (which many SDKs cache once on page 1 and keep
- 	// constant), search_iter_cursor is updated per page and carries exact
- 	// (last_bound, last_primary_key[, last_element_index]) tie state.
--	cursor, _ := funcutil.GetAttrByKeyFromRepeatedKV(SearchIterCursorKey, searchParamsPair)
-+	cursor, _ := funcutil.TryGetAttrByKeyFromRepeatedKV(SearchIterCursorKey, searchParamsPair)
- 	if cursor != "" {
- 		bound, pkType, hasPK, pkBytes, elemIdx, ok := decodeSearchIterCursor(cursor)
- 		if !ok {
-@@ -684,8 +684,8 @@ func parseSearchInfo(searchParamsPair []*commonpb.KeyValuePair, schema *schemapb
- 	var topK int64
- 	isAdvanced := rankParams != nil
- 	externalLimit := rankParams.GetLimit() + rankParams.GetOffset()
--	topKStr, err := funcutil.GetAttrByKeyFromRepeatedKV(TopKKey, searchParamsPair)
--	if err != nil {
-+	topKStr, ok := funcutil.TryGetAttrByKeyFromRepeatedKV(TopKKey, searchParamsPair)
-+	if !ok {
- 		if externalLimit <= 0 {
- 			return nil, merr.WrapErrParameterMissingMsg("%s is required", TopKKey)
- 		}
-@@ -704,10 +704,10 @@ func parseSearchInfo(searchParamsPair []*commonpb.KeyValuePair, schema *schemapb
- 
- 	requestedLimit := topK
- 
--	isIteratorStr, _ := funcutil.GetAttrByKeyFromRepeatedKV(IteratorField, searchParamsPair)
-+	isIteratorStr, _ := funcutil.TryGetAttrByKeyFromRepeatedKV(IteratorField, searchParamsPair)
- 	isIterator := (isIteratorStr == "True") || (isIteratorStr == "true")
- 
--	collectionIDStr, _ := funcutil.GetAttrByKeyFromRepeatedKV(CollectionID, searchParamsPair)
-+	collectionIDStr, _ := funcutil.TryGetAttrByKeyFromRepeatedKV(CollectionID, searchParamsPair)
- 	collectionId, _ := strconv.ParseInt(collectionIDStr, 0, 64)
- 
- 	if err := validateLimit(topK, largeTopKEnabled); err != nil {
-@@ -727,8 +727,9 @@ func parseSearchInfo(searchParamsPair []*commonpb.KeyValuePair, schema *schemapb
- 	var offset int64
- 	// ignore offset if isAdvanced
- 	if !isAdvanced {
--		offsetStr, err := funcutil.GetAttrByKeyFromRepeatedKV(OffsetKey, searchParamsPair)
--		if err == nil {
-+		offsetStr, ok := funcutil.TryGetAttrByKeyFromRepeatedKV(OffsetKey, searchParamsPair)
-+		if ok {
-+			var err error
- 			offset, err = strconv.ParseInt(offsetStr, 0, 64)
- 			if err != nil {
- 				return nil, merr.WrapErrParameterInvalidMsg("%s [%s] is invalid", OffsetKey, offsetStr)
-@@ -748,21 +749,15 @@ func parseSearchInfo(sea
-```
-
-**File**: `internal/proxy/dql/task_query.go` (modified, +8/-20)
-```diff
-@@ -476,28 +476,23 @@ func parseQueryParams(queryParamsPair []*commonpb.KeyValuePair, largeTopKEnabled
- 		collectionID      int64
- 		extractTimeFields []string
- 	)
--	reduceStopForBestStr, err := funcutil.GetAttrByKeyFromRepeatedKV(ReduceStopForBestKey, queryParamsPair)
--	// if reduce_stop_for_best is provided
--	if err == nil {
-+	if reduceStopForBestStr, ok := funcutil.TryGetAttrByKeyFromRepeatedKV(ReduceStopForBestKey, queryParamsPair); ok {
- 		reduceStopForBest, err = strconv.ParseBool(reduceStopForBestStr)
- 		if err != nil {
- 			return nil, merr.WrapErrParameterInvalid("true or false", reduceStopForBestStr,
- 				"value for reduce_stop_for_best is invalid")
- 		}
- 	}
- 
--	isIteratorStr, err := funcutil.GetAttrByKeyFromRepeatedKV(IteratorField, queryParamsPair)
--	// if reduce_stop_for_best is provided
--	if err == nil {
-+	if isIteratorStr, ok := funcutil.TryGetAttrByKeyFromRepeatedKV(IteratorField, queryParamsPair); ok {
- 		isIterator, err = strconv.ParseBool(isIteratorStr)
- 		if err != nil {
- 			return nil, merr.WrapErrParameterInvalid("true or false", isIteratorStr,
- 				"value for iterator field is invalid")
- 		}
- 	}
- 
--	collectionIdStr, err := funcutil.GetAttrByKeyFromRepeatedKV(CollectionID, queryParamsPair)
--	if err == nil {
-+	if collectionIdStr, ok := funcutil.TryGetAttrByKeyFromRepeatedKV(CollectionID, queryParamsPair); ok {
- 		collectionID, err = strconv.ParseInt(collectionIdStr, 0, 64)
- 		if err != nil {
- 			return nil, merr.WrapErrParameterInvalid("int value for collection_id", CollectionID,
-@@ -516,19 +511,15 @@ func parseQueryParams(queryParamsPair []*commonpb.KeyValuePair, largeTopKEnabled
- 
- 	limit = typeutil.Unlimited
- 	isLimitProvided := false
--	limitStr, err := funcutil.GetAttrByKeyFromRepeatedKV(LimitKey, queryParamsPair)
--	// if limit is provided
--	if err == nil {
-+	if limitStr, ok := funcutil.TryGetAttrByKeyFromRepeatedKV(LimitKey, queryParamsPair); ok {
- 		isLimitProvided = true
- 		limit, err = strconv.ParseInt(limitStr, 0, 64)
- 		if err != nil {
- 			return nil, merr.WrapErrParameterInvalidMsg("%s [%s] is invalid", LimitKey, limitStr)
- 		}
- 	}
- 	if isLimitProvided {
--		offsetStr, err := funcutil.GetAttrByKeyFromRepeatedKV(OffsetKey, queryParamsPair)
--		// if offset is provided
--		if err == nil {
-+		if offsetStr, ok := funcutil.TryGetAttrByKeyFromRepeatedKV(OffsetKey, queryParamsPair); ok {
- 			offset, err = strconv.ParseInt(offsetStr, 0, 64)
- 			if err != nil {
- 				return nil, merr.WrapErrParameterInvalidMsg("%s [%s] is invalid", OffsetKey, offsetStr)
-@@ -540,17 +531,15 @@ func parseQueryParams(queryParamsPair []*commonpb.KeyValuePair, largeTopKEnabled
- 		}
- 	}
- 
--	extractTimeFieldsStr, err := funcutil.GetAttrByKeyFromRepeatedKV(TimefieldsKey, queryParamsPair)
--	if err == nil {
-+	if extractTimeFieldsStr, ok := funcutil.TryGetAttrByKeyFromRepeatedKV(TimefieldsKey, queryParamsPair); ok {
- 		extractTimeFields = strings.FieldsFunc(extractTimeFieldsStr, func(r rune) bool {
- 			return r == ',' || r == ' '
- 		})
- 	}
- 
- 	// parse group by fields
--	groupByFieldsStr, err := funcutil.GetAttrByKeyFromRepeatedKV(GroupByFieldsKey, queryParamsPair)
- 	var groupByFields []string
--	if err == nil {
-+	if groupByFieldsStr, ok := funcutil.TryGetAttrByKeyFromRepeatedKV(GroupByFieldsKey, queryParamsPair); ok {
- 		splitFields := strings.Split(groupByFieldsStr, ",")
- 		for _, field := range splitFields {
- 			trimmed := strings.TrimSpace(field)
-@@ -561,9 +550,8 @@ func parseQueryParams(queryParamsPair []*commonpb.KeyValuePair, largeTopKEnabled
- 	}
- 
- 	// parse order by fields (e.g., "price:desc,rating:asc"). Only colon-separated format is supported.
--	orderByFieldsStr, err := funcutil.GetAttrByKeyFromRepeatedKV(OrderByFieldsKey, queryParamsPair)
- 	var orderByFields []string
--	if err == nil {
-+	if orderByFieldsStr, ok := funcutil.TryGetAttrByKeyFromRepeatedKV(OrderByFieldsKey, queryParamsPair); ok {
- 		splitFields := strings.Split(orderByFieldsStr, ",")
- 		for _, field := range splitFields {
- 			trimmed := strings.TrimSpace(field)
-```
-
-**File**: `internal/proxy/dql/task_search.go` (modified, +13/-17)
-```diff
-@@ -491,7 +491,7 @@ func (t *SearchTask) PreExecute(ctx context.Context) (retErr error) {
- 
- 	// Currently, we get vectors by requery. Once we support getting vectors from search,
- 	// searches with small result size could no longer need requery.
--	traceVal, _ := funcutil.GetAttrByKeyFromRepeatedKV(PipelineTraceKey, t.request.GetSearchParams())
-+	traceVal, _ := funcutil.TryGetAttrByKeyFromRepeatedKV(PipelineTraceKey, t.request.GetSearchParams())
- 	t.traceEnabled = strings.EqualFold(traceVal, "true")
- 	timezone, err := resolveTimezone(ctx, t.request.GetSearchParams(), collectionInfo)
+-	// Extract source EZ ID from snapshot collection's SCHEMA properties
+-	// Note: cipher.ezID is the canonical indicator of CMEK encryption for collections.
+-	// cipher.enabled is a database-level flag and is not stored in collection properties.
+-	// If ezID exists, the collection was encrypted and we must validate target DB compatibility.
+-	sourceEzID, hasSourceEz := hookutil.ParseEzIDFromProperties(snapshotData.Collection.Schema.Properties)
+-
+-	// Get target database properties first (needed for both encrypted and non-encrypted snapshots)
+-	db, err := metacache.GetDatabaseOrNotFound(sm.meta.MetaStore, targetDbName)
++	encrypted, err := hookutil.IsSnapshotEncrypted(data.Collection.Schema.Properties, data.Collection.Properties)
  	if err != nil {
-@@ -667,12 +667,10 @@ func (t *SearchTask) initSearchAggregation() error {
- 		return merr.WrapErrParameterInvalidMsg("highlighter and search_aggregation cannot be used simultaneously")
+-		return merr.Wrapf(err, "failed to describe target database %s", targetDbName)
+-	}
+-	targetIsEncrypted := hookutil.IsDBEncrypted(db.Properties)
+-
+-	// Case 1: Non-encrypted snapshot
+-	if !hasSourceEz {
+-		if targetIsEncrypted {
+-			return merr.WrapErrParameterInvalidMsg(
+-				"cannot restore non-encrypted collection to CMEK-encrypted database %s", targetDbName)
+-		}
+-		return nil // Non-encrypted → Non-encrypted: OK
++		return err
+ 	}
+-
+-	// Case 2: Encrypted snapshot → target must be encrypted with same ezID
+-	if !targetIsEncrypted {
+-		return merr.WrapErrParameterInvalidMsg(
+-			"cannot restore CMEK-encrypted collection to non-encrypted database %s", targetDbName)
++	if encrypted {
++		return merr.WrapErrOperationNotSupportedMsg(
++			"physical restore of CMEK-encrypted snapshots is not supported, use bulk import with source_type=snapshot")
  	}
  
--	groupByField, err := funcutil.GetAttrByKeyFromRepeatedKV(GroupByFieldKey, t.request.GetSearchParams())
--	if err == nil && strings.TrimSpace(groupByField) != "" {
-+	if groupByField, ok := funcutil.TryGetAttrByKeyFromRepeatedKV(GroupByFieldKey, t.request.GetSearchParams()); ok && strings.TrimSpace(groupByField) != "" {
- 		return merr.WrapErrParameterInvalidMsg("group_by_field and search_aggregation cannot be used simultaneously")
+-	// Extract target EZ ID and validate match
+-	targetEzID, hasTargetEz := hookutil.ParseEzIDFromProperties(db.Properties)
+-	if !hasTargetEz {
+-		return merr.WrapErrParameterInvalidMsg(
+-			"target database %s is marked as encrypted but has no encryption zone ID", targetDbName)
++	db, err := metacache.GetDatabaseOrNotFound(sm.meta.MetaStore, targetDB)
++	if err != nil {
++		return merr.Wrapf(err, "failed to describe target database %s", targetDB)
  	}
--	groupByFields, err := funcutil.GetAttrByKeyFromRepeatedKV(GroupByFieldsKey, t.request.GetSearchParams())
--	if err == nil && strings.TrimSpace(groupByFields) != "" {
-+	if groupByFields, ok := funcutil.TryGetAttrByKeyFromRepeatedKV(GroupByFieldsKey, t.request.GetSearchParams()); ok && strings.TrimSpace(groupByFields) != "" {
- 		return merr.WrapErrParameterInvalidMsg("group_by_fields and search_aggregation cannot be used simultaneously")
+-
+-	if sourceEzID != targetEzID {
+-		return merr.WrapErrParameterInvalidMsg(
+-			"cannot restore CMEK-encrypted collection to database %s with different encryption zone (source ezID=%d, target ezID=%d)",
+-			targetDbName, sourceEzID, targetEzID)
++	if hookutil.IsDBEncrypted(db.Properties) {
++		return merr.WrapErrParameterInvalidMsg("cannot restore non-encrypted collection to CMEK-encrypted database %s", targetDB)
+ 	}
+-
+ 	return nil
+ }
+ 
+@@ -869,9 +833,8 @@ func (sm *Manager) RestoreSnapshot(
+ 		mlog.Int("indexCount", len(snapshotData.Indexes)))
+ 
+ 	// Phase 1.5: Validate CMEK compatibility
+-	// CMEK-encrypted collections can only be restored to databases with matching encryption zone
+-	if err := sm.validateCMEKCompatibility(ctx, snapshotData, targetDbName); err != nil {
+-		mlog.Warn(context.TODO(), "CMEK compatibility validation failed", mlog.Err(err))
++	if err := sm.validateCMEKCompatibility(snapshotData, targetDbName); err != nil {
++		mlog.Warn(ctx, "CMEK compatibility validation failed", mlog.Err(err))
+ 		return 0, err
  	}
  
-@@ -738,9 +736,9 @@ func (t *SearchTask) initAdvancedSearchRequest(ctx context.Context) error {
+@@ -982,7 +945,7 @@ func (sm *Manager) RestoreExternalSnapshot(
+ 		mlog.Int("segmentCount", len(snapshotData.Segments)),
+ 		mlog.Int("indexCount", len(snapshotData.Indexes)))
  
- 	// Old SDK hybrid callers pass only singular group_by_field; output must
- 	// downgrade plural→singular the same way the non-advanced path does.
--	_, errGroupByField := funcutil.GetAttrByKeyFromRepeatedKV(GroupByFieldKey, t.request.GetSearchParams())
--	_, errGroupByFields := funcutil.GetAttrByKeyFromRepeatedKV(GroupByFieldsKey, t.request.GetSearchParams())
--	t.legacyGroupByWire = errGroupByField == nil && errGroupByFields != nil && t.request.GetSearchAggregation() == nil
-+	_, hasGroupByField := funcutil.TryGetAttrByKeyFromRepeatedKV(GroupByFieldKey, t.request.GetSearchParams())
-+	_, hasGroupByFields := funcutil.TryGetAttrByKeyFromRepeatedKV(GroupByFieldsKey, t.request.GetSearchParams())
-+	t.legacyGroupByWire = hasGroupByField && !hasGroupByFields && t.request.GetSearchAggregation() == nil
+-	if err := sm.validateCMEKCompatibility(ctx, snapshotData, targetDbName); err != nil {
++	if err := sm.validateCMEKCompatibility(snapshotData, targetDbName); err != nil {
+ 		logger.Warn(ctx, "CMEK compatibility validation failed", mlog.Err(err))
+ 		return 0, err
+ 	}
+```
+
+**File**: `internal/datacoord/snapshot/manager_test.go` (modified, +131/-193)
+```diff
+@@ -3119,190 +3119,12 @@ func TestSnapshotManager_BuildPartitionMapping_DroppingPartition(t *testing.T) {
+ 	assert.Nil(t, result)
+ }
  
- 	var err error
- 	var filterPlanSize int64
-@@ -930,8 +928,7 @@ func (t *SearchTask) initAdvancedSearchRequest(ctx context.Context) error {
+-// --- Test validateCMEKCompatibility ---
+-
+-func TestSnapshotManager_ValidateCMEKCompatibility_NonEncryptedSnapshot(t *testing.T) {
+-	ctx := context.Background()
+-
+-	// Non-encrypted snapshot (no cipher.ezID in properties)
+-	snapshotData := &snapshotstorage.SnapshotData{
+-		Collection: &datapb.CollectionDescription{
+-			Schema: &schemapb.CollectionSchema{
+-				Properties: []*commonpb.KeyValuePair{
+-					{Key: "other_key", Value: "other_value"},
+-				},
+-			},
+-		},
+-	}
+-
+-	// Target database: non-encrypted database
+-	sm := &Manager{
+-		meta: meta.NewMetaWithDatabases(&metacache.DatabaseInfo{
+-			Name:       "target_db",
+-			Properties: []*commonpb.KeyValuePair{},
+-		}),
+-	}
+-
+-	// Should pass - non-encrypted snapshot to non-encrypted database
+-	err := sm.validateCMEKCompatibility(ctx, snapshotData, "target_db")
+-
+-	assert.NoError(t, err)
+-}
+-
+-func TestSnapshotManager_ValidateCMEKCompatibility_SameEZDatabase(t *testing.T) {
+-	ctx := context.Background()
+-
+-	// Encrypted snapshot with ezID = 12345
+-	snapshotData := &snapshotstorage.SnapshotData{
+-		Collection: &datapb.CollectionDescription{
+-			Schema: &schemapb.CollectionSchema{
+-				Properties: []*commonpb.KeyValuePair{
+-					{Key: "cipher.ezID", Value: "12345"},
+-				},
+-			},
+-		},
+-	}
+-
+-	// Target database: same ezID
+-	sm := &Manager{
+-		meta: meta.NewMetaWithDatabases(&metacache.DatabaseInfo{
+-			Name: "target_db",
+-			Properties: []*commonpb.KeyValuePair{
+-				{Key: "cipher.ezID", Value: "12345"},
+-				{Key: "cipher.key", Value: "encrypted_root_key"},
+-			},
+-		}),
+-	}
+-
+-	// Should pass - same encryption zone
+-	err := sm.validateCMEKCompatibility(ctx, snapshotData, "target_db")
+-
+-	assert.NoError(t, err)
+-}
+-
+-func TestSnapshotManager_ValidateCMEKCompatibility_NonEncryptedDatabase(t *testing.T) {
+-	ctx := context.Background()
+-
+-	// Encrypted snapshot with ezID = 12345
+-	snapshotData := &snapshotstorage.SnapshotData{
+-		Collection: &datapb.CollectionDescription{
+-			Schema: &schemapb.CollectionSchema{
+-				Properties: []*commonpb.KeyValuePair{
+-					{Key: "cipher.ezID", Value: "12345"},
+-				},
+-			},
+-		},
+-	}
+-
+-	// Target database: non-encrypted database
+-	sm := &Manager{
+-		meta: meta.NewMetaWithDatabases(&metacache.DatabaseInfo{
+-			Name:       "target_db",
+-			Properties: []*commonpb.KeyValuePair{
+-				// No cipher.enabled property or set to false
+-			},
+-		}),
+-	}
+-
+-	// Should fail - cannot restore encrypted snapshot to non-encrypted database
+-	err := sm.validateCMEKCompatibility(ctx, snapshotData, "target_db")
+-
+-	assert.Error(t, err)
+-	assert.True(t, errors.Is(err, merr.ErrParameterInvalid))
+-	assert.Contains(t, err.Error(), "non-encrypted database")
+-}
+-
+-func TestSnapshotManager_ValidateCMEKCompatibility_DifferentEZDatabase(t *testing.T) {
+-	ctx := context.Background()
+-
+-	// Encrypted snapshot with ezID = 12345
+-	snapshotData := &snapshotstorage.SnapshotData{
+-		Collection: &datapb.CollectionDescription{
+-			Schema: &schemapb.CollectionSchema{
+-				Properties: []*commonpb.KeyValuePair{
+-					{Key: "cipher.ezID", Value: "12345"},
+-				},
+-			},
+-		},
+-	}
+-
+-	// Target database: different ezID (67890)
+-	sm := &Manager{
+-		meta: meta.NewMetaWithDatabases(&metacache.DatabaseInfo{
+-			Name: "target_db",
+-			Properties: []*commonpb.KeyValuePair{
+-				{Key: "cipher.enabled", Value: "true"},
+-				{Key: "cipher.ezID", Value: "67890"},
+-				{Key: "cipher.key", Value: "test-root-key"},
+-			},
+-		}),
+-	}
+-
+-	// Should fail - different encryption zone
+-	err := sm.validateCMEKCompatibility(ctx, snapshotData, "target_db")
+-
+-	assert.Error(t, err)
+-	assert.True(t, errors.Is(err, merr.ErrParameterInvalid))
+-	assert.Contains(t, err.Error(), "different encryption zone")
+-	assert.Contains(t, err.Error(), "12345")
+-	assert.Contains(t, err.Error(), "67890")
+-}
+-
+ func TestSnapshotManager_ValidateCMEKCompatibility_DatabaseNotFound(t *testing.T) {
+-	ctx := context.Background()
+-
+-	// Encrypted snapshot with ezID = 12345
+-	snapshotData := &snapshotstorage.SnapshotData{
+-		Collection: &datapb.CollectionDescription{
+-			Schema: &schemapb.CollectionSchema{
+-				Properties: []*commonpb.KeyValuePair{
+-					{Key: "cipher.ezID", Value: "12345"},
+-				},
+-			},
+-		},
+-	}
+-
+-	// The target database does not exist.
+ 	sm := &Manager{meta: meta.NewMetaWithDatabases()}
+-
+-	err := sm.validateCMEKCompatibility(ctx, snapshotData, "target_db")
+-
+-	assert.ErrorIs(t, err, merr.ErrDatabaseNotFound)
+-	assert.Contains(t, err.Error(), "failed to describe target database")
+-}
+-
+-func TestSnapshotManager_ValidateCMEKCompatibility_NonEncryptedToEncrypted(t *testing.T) {
+-	ctx := context.Background()
+-
+-	// Non-encrypted snapshot (no cipher.ezID in properties)
+-	snapshotData := &snapshotstorage.SnapshotData{
+-		Collection: &datapb.CollectionDescription{
+-			Schema: &schemapb.CollectionSchema{
+-				Properties: []*commonpb.KeyValuePair{
+-					{Key: "other
+```
+
+**File**: `internal/util/hookutil/ez.go` (modified, +39/-2)
+```diff
+@@ -73,18 +73,55 @@ func ParseEzIDFromProperties(properties []*commonpb.KeyValuePair) (int64, bool)
+ 
+ // parseTargetEzID requires at most one positive encryption zone ID on the target schema.
+ func parseTargetEzID(properties []*commonpb.KeyValuePair) (int64, bool, error) {
++	return parseUniqueEzID(properties, "target")
++}
++
++// IsSnapshotEncrypted checks both copies of a snapshot's collection properties.
++// An ID may be mirrored across the lists, but each list must be unambiguous.
++func IsSnapshotEncrypted(schema, collection []*commonpb.KeyValuePair) (bool, error) {
++	var sourceID int64
++	for _, properties := range [][]*commonpb.KeyValuePair{schema, collection} {
++		for _, property := range properties {
++			if !strings.HasPrefix(property.GetKey(), "cipher.") {
++				continue
++			}
++			if property.GetKey() != common.EncryptionEzIDKey {
++				return false, merr.WrapErrParameterInvalidMsg("unexpected cipher property on snapshot collection")
++			}
++			// Snapshot metadata requires unsigned decimal syntax. The target
++			// parser also accepts a leading plus sign.
++			if strings.HasPrefix(property.GetValue(), "+") {
++				return false, merr.WrapErrParameterInvalidMsg("invalid snapshot %s", common.EncryptionEzIDKey)
++			}
++		}
++		id, found, err := parseUniqueEzID(properties, "snapshot")
++		if err != nil {
++			return false, err
++		}
++		if !found {
++			continue
++		}
++		if sourceID != 0 && sourceID != id {
++			return false, merr.WrapErrParameterInvalidMsg("conflicting %s in snapshot", common.EncryptionEzIDKey)
++		}
++		sourceID = id
++	}
++	return sourceID != 0, nil
++}
++
++func parseUniqueEzID(properties []*commonpb.KeyValuePair, owner string) (int64, bool, error) {
+ 	var id int64
+ 	var found bool
+ 	for _, property := range properties {
+ 		if property.GetKey() != common.EncryptionEzIDKey {
+ 			continue
  		}
- 
- 		// set analyzer name for sub search
--		analyzer, err := funcutil.GetAttrByKeyFromRepeatedKV(AnalyzerKey, subReq.GetSearchParams())
--		if err == nil {
-+		if analyzer, ok := funcutil.TryGetAttrByKeyFromRepeatedKV(AnalyzerKey, subReq.GetSearchParams()); ok {
- 			internalSubReq.AnalyzerName = analyzer
+ 		if found {
+-			return 0, false, merr.WrapErrParameterInvalidMsg("duplicate target %s", common.EncryptionEzIDKey)
++			return 0, false, merr.WrapErrParameterInvalidMsg("duplicate %s %s", owner, common.EncryptionEzIDKey)
  		}
- 
-@@ -1180,9 +1177,9 @@ func (t *SearchTask) initSearchRequest(ctx context.Context) error {
- 	log := mlog.With(mlog.Int64("collID", t.GetCollectionID()), mlog.String("collName", t.collectionName))
- 
- 	// Old SDK: group_by_field only, no group_by_fields, no agg → output as singular.
--	_, errGroupByField := funcutil.GetAttrByKeyFromRepeatedKV(GroupByFieldKey, t.request.GetSearchParams())
--	_, errGroupByFields := funcutil.GetAttrByKeyFromRepeatedKV(GroupByFieldsKey, t.request.GetSearchParams())
--	t.legacyGroupByWire = errGroupByField == nil && errGroupByFields != nil && t.request.GetSearchAggregation() == nil
-+	_, hasGroupByField := funcutil.TryGetAttrByKeyFromRepeatedKV(GroupByFieldKey, t.request.GetSearchParams())
-+	_, hasGroupByFields := funcutil.TryGetAttrByKeyFromRepeatedKV(GroupByFieldsKey, t.request.GetSearchParams())
-+	t.legacyGroupByWire = hasGroupByField && !hasGroupByFields && t.request.GetSearchAggregation() == nil
- 
- 	plan, queryInfo, offset, isIterator, orderByFields, searchType, err := t.tryGeneratePlan(
- 		t.request.GetSearchParams(),
-@@ -1239,8 +1236,7 @@ func (t *SearchTask) initSearchRequest(ctx context.Context) error {
- 		return merr.WrapErrParameterInvalidMsg("order_by and function rerank cannot be used together: they specify conflicting sort criteria")
- 	}
- 
--	analyzer, err := funcutil.GetAttrByKeyFromRepeatedKV(AnalyzerKey, t.request.GetSearchParams())
--	if err == nil {
-+	if analyzer, ok := funcutil.TryGetAttrByKeyFromRepeatedKV(AnalyzerKey, t.request.GetSearchParams()); ok {
- 		t.AnalyzerName = analyzer
- 	}
- 
-@@ -1510,8 +1506,8 @@ func (t *SearchTask) tryGeneratePlan(
- 	functionScore *schemapb.FunctionScore,
- 	functionRerank bool,
- ) (*planpb.PlanNode, *planpb.QueryInfo, int64, bool, []OrderByField, internalpb.SearchType, error) {
--	annsFieldName, err := funcutil.GetAttrByKeyFromRepeatedKV(AnnsFieldKey, params)
--	if err != nil || len(annsFieldName) == 0 {
-+	annsFieldName, ok := funcutil.TryGetAttrByKeyFromR
+ 		parsed, err := strconv.ParseInt(property.GetValue(), 10, 64)
+ 		if err != nil || parsed <= 0 {
+-			return 0, false, merr.WrapErrParameterInvalidMsg("invalid target %s", common.EncryptionEzIDKey)
++			return 0, false, merr.WrapErrParameterInvalidMsg("invalid %s %s", owner, common.EncryptionEzIDKey)
+ 		}
+ 		id = parsed
+ 		found = true
 ```
 
-**File**: `internal/proxy/impl.go` (modified, +2/-2)
+**File**: `internal/util/hookutil/ez_test.go` (modified, +43/-0)
 ```diff
-@@ -3267,8 +3267,8 @@ func (node *Proxy) transformSearchByPK(ctx context.Context, request *milvuspb.Se
- 	}
+@@ -32,6 +32,49 @@ import (
+ 	"github.com/milvus-io/milvus/pkg/v3/util/paramtable"
+ )
  
- 	// Get anns_field from search params, or infer from schema if only one vector field exists
--	annsFieldName, err := funcutil.GetAttrByKeyFromRepeatedKV(AnnsFieldKey, request.SearchParams)
--	if err != nil || annsFieldName == "" {
-+	annsFieldName, ok := funcutil.TryGetAttrByKeyFromRepeatedKV(AnnsFieldKey, request.SearchParams)
-+	if !ok || annsFieldName == "" {
- 		vecFields := typeutil.GetVectorFieldSchemas(collectionInfo.Schema.CollectionSchema)
- 		if len(vecFields) == 0 {
- 			return nil, merr.WrapErrParameterInvalidMsg("collection %s has no vector field, search is not supported", request.GetCollectionName())
++func TestIsSnapshotEncrypted(t *testing.T) {
++	ez := func(value string) *commonpb.KeyValuePair {
++		return &commonpb.KeyValuePair{Key: common.EncryptionEzIDKey, Value: value}
++	}
++	for _, tc := range []struct {
++		name               string
++		schema, collection []*commonpb.KeyValuePair
++		encrypted          bool
++		invalid            bool
++	}{
++		{name: "plaintext", schema: []*commonpb.KeyValuePair{nil, {Key: "other"}}},
++		{name: "max ID", schema: []*commonpb.KeyValuePair{ez("9223372036854775807")}, encrypted: true},
++		{name: "collection only", collection: []*commonpb.KeyValuePair{ez("17")}, encrypted: true},
++		{name: "matching IDs", schema: []*commonpb.KeyValuePair{ez("017")}, collection: []*commonpb.KeyValuePair{ez("17")}, encrypted: true},
++		{name: "conflicting IDs", schema: []*commonpb.KeyValuePair{ez("17")}, collection: []*commonpb.KeyValuePair{ez("18")}, invalid: true},
++		{name: "repeated ID", collection: []*commonpb.KeyValuePair{ez("17"), ez("17")}, invalid: true},
++		{name: "invalid mirror", schema: []*commonpb.KeyValuePair{ez("17")}, collection: []*commonpb.KeyValuePair{ez("0")}, invalid: true},
++		{name: "signed ID", schema: []*commonpb.KeyValuePair{ez("+17")}, invalid: true},
++		{name: "orphan key", collection: []*commonpb.KeyValuePair{{Key: common.EncryptionRootKeyKey}}, invalid: true},
++		{name: "extra marker", schema: []*commonpb.KeyValuePair{ez("17"), {Key: "cipher.unknown"}}, invalid: true},
++	} {
++		t.Run(tc.name, func(t *testing.T) {
++			encrypted, err := IsSnapshotEncrypted(tc.schema, tc.collection)
++			if tc.invalid {
++				require.ErrorIs(t, err, merr.ErrParameterInvalid)
++				return
++			}
++			require.NoError(t, err)
++			require.Equal(t, tc.encrypted, encrypted)
++		})
++	}
++}
++
++func TestTargetEzIDPreservesTargetSyntax(t *testing.T) {
++	id, found, err := parseTargetEzID([]*commonpb.KeyValuePair{
++		{Key: common.EncryptionEzIDKey, Value: "+17"},
++		{Key: common.EncryptionEnabledKey, Value: "true"},
++	})
++	require.NoError(t, err)
++	require.True(t, found)
++	require.Equal(t, int64(17), id)
++}
++
+ type failingInitCipher struct {
+ 	testCipher
+ }
 ```
 
-**File**: `internal/proxy/request_registry.go` (modified, +1/-1)
+**File**: `tests/integration/cmek/snapshot_import_test.go` (added, +444/-0)
 ```diff
-@@ -153,7 +153,7 @@ func clientAddrFromContext(ctx context.Context) string {
- // kvInt64 returns the first of keys present in kvs as an int64, or 0.
- func kvInt64(kvs []*commonpb.KeyValuePair, keys ...string) int64 {
- 	for _, key := range keys {
--		if raw, err := funcutil.GetAttrByKeyFromRepeatedKV(key, kvs); err == nil {
-+		if raw, ok := funcutil.TryGetAttrByKeyFromRepeatedKV(key, kvs); ok {
- 			if v, err := strconv.ParseInt(raw, 10, 64); err == nil {
- 				return v
- 			}
+@@ -0,0 +1,444 @@
++// Licensed to the LF AI & Data foundation under one
++// or more contributor license agreements. See the NOTICE file
++// distributed with this work for additional information
++// regarding copyright ownership. The ASF licenses this file
++// to you under the Apache License, Version 2.0 (the
++// "License"); you may not use this file except in compliance
++// with the License. You may obtain a copy of the License at
++//
++//     http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++
++package cmek
++
++import (
++	"context"
++	"fmt"
++	"path"
++	"strconv"
++	"strings"
++	"testing"
++	"time"
++
++	"github.com/cockroachdb/errors"
++
++	"github.com/milvus-io/milvus-proto/go-api/v3/commonpb"
++	"github.com/milvus-io/milvus-proto/go-api/v3/milvuspb"
++	snapshotstorage "github.com/milvus-io/milvus/internal/snapshotio/storage"
++	"github.com/milvus-io/milvus/internal/storage"
++	"github.com/milvus-io/milvus/internal/util/importutilv2"
++	"github.com/milvus-io/milvus/pkg/v3/common"
++	"github.com/milvus-io/milvus/pkg/v3/proto/datapb"
++	"github.com/milvus-io/milvus/pkg/v3/proto/internalpb"
++	"github.com/milvus-io/milvus/pkg/v3/snapshotio"
++	"github.com/milvus-io/milvus/pkg/v3/util/funcutil"
++	"github.com/milvus-io/milvus/pkg/v3/util/merr"
++	"github.com/milvus-io/milvus/pkg/v3/util/paramtable"
++	"github.com/milvus-io/milvus/pkg/v3/util/retry"
++	"github.com/milvus-io/milvus/tests/integration/cmek/inspector"
++)
++
++type snapshotImportSource struct {
++	db, uri, ezk       string
++	collectionID, ezID int64
++	expected           map[int64]consumerRow
++}
++
++func TestSnapshotImportV3(t *testing.T) {
++	s := &rawDataSuite{}
++	s.SetT(t)
++	fixture := propagationFixture{dir: t.TempDir()}
++	s.WithMilvusConfig("MILVUS_CMEK_FIXTURE_CONTROL", fixture.dir)
++	s.WithMilvusConfig("dataCoord.import.checkIntervalHigh", "1")
++	s.WithMilvusConfig("dataCoord.import.scheduleInterval", "0.1")
++	t.Cleanup(func() {
++		if s.Cluster != nil {
++			s.TearDownSuite()
++		}
++	})
++	s.setupRawData(3)
++	ctx := s.Cluster.GetContext()
++	plain := s.exportImportSource(ctx, false)
++	cmek := s.exportImportSource(ctx, true)
++
++	// Each subtest owns its target. Only same_db reuses the encrypted
++	// source DB created by setupRawData, always with a fresh collection.
++	useTarget := func(t *testing.T, encrypted, sameDB bool) {
++		prevDB, prevEZ := s.dbName, s.ezID
++		parent := s.T()
++		s.SetT(t)
++		t.Cleanup(func() {
++			s.dbName, s.ezID = prevDB, prevEZ
++			s.SetT(parent)
++		})
++		if sameDB {
++			s.dbName, s.ezID = cmek.db, cmek.ezID
++		} else {
++			s.dbName, s.ezID = s.propagationDatabase(ctx, t, encrypted)
++		}
++	}
++
++	for _, tc := range []struct {
++		name              string
++		source            snapshotImportSource
++		encrypted, sameDB bool
++	}{
++		{"source=plain/target=plain", plain, false, false},
++		{"source=plain/target=cmek", plain, true, false},
++		{"source=cmek/target=plain", cmek, false, false},
++		{"source=cmek/target=cmek/same_db", cmek, true, true},
++		{"source=cmek/target=cmek/cross_db", cmek, true, false},
++	} {
++		t.Run(tc.name, func(t *testing.T) {
++			useTarget(t, tc.encrypted, tc.sameDB)
++			if tc.source.ezID != 0 && !tc.sameDB {
++				s.Require().NotEqual(tc.source.ezID, s.ezID)
++			}
++			s.importSnapshotAndVerify(ctx, fixture, tc.source)
++		})
++	}
++
++	t.Run("negative/import_invalid_ezk", func(t *testing.T) {
++		for _, tc := range []struct{ name, reason string }{
++			{"missing", "requires ezk"},
++			{"malformed", "invalid ezk"},
++			{"wrong_zone", "belongs to encryption zone"},
++		} {
++			t.Run(tc.name, func(t *testing.T) {
++				useTarget(t, tc.name == "wrong_zone", false)
++				target := s.prepareRawDataCollection(ctx, consumerCampaign("invalid_ezk"))
++				var ezk string
++				switch tc.name {
++				case "malformed":
++					ezk = "invalid-base64!"
++				case "wrong_zone":
++					s.Require().NotEqual(cmek.ezID, s.ezID)
++					ezk = s.backupSnapshotEZK(ctx)
++				}
++				resp, err := s.Cluster.ProxyClient.ImportV2(ctx, snapshotImportRequest(s.dbName, target.GetCollectionName(), cmek.uri, ezk))
++				s.Require().NoError(err)
++				s.Require().ErrorIs(merr.Error(resp.GetStatus()), merr.ErrImportFailed)
++				s.Require().Contains(resp.GetStatus().GetReason(), tc.reason)
++				s.Require().Empty(resp.GetJobID())
++			})
++		}
++	})
++
++	t.Run("negative/restore_external_snapshot", func(t *testing.T) {
++		for _, name := range []string{"same_db", "cross_db"} {
++			t.Run(name, func(t *testing.T) {
++				useTarget(t, true, name == "same_db")
++				target := "rejected_" + funcutil.GenRandomStr()
++				resp, err := s.Cluster.MilvusClient.RestoreExternalSnapshot(ctx, &milvuspb.RestoreExternalSnapshotRequest{
++					DbName: s.dbName, TargetCollectionName: target, SnapshotMeta
 ```
 
-**File**: `internal/proxy/search_auto_load.go` (modified, +1/-1)
+---
+
+### Incident Patch 3: `69e3a1eb` (2026-12-25)
+**Commit Message**: fix: reject CDC force promotion without a replication configuration (#57495)
+
+Fixes #57305
+
+## What changed
+
+StreamingCoord can panic when a force-promotion request omits the
+replication configuration. The configuration helper returns nil without
+an error for an absent configuration, and the force-promotion validator
+then dereferences it.
+
+Reject a missing configuration with an invalid-argument error before
+constructing the helper. The existing deferred cleanup releases the
+broadcast handle, and the request returns before broadcasting a topology
+change.
+
+## Testing
+
+The new regression test checks that the request returns an
+invalid-argument error, closes the broadcast handle exactly once, and
+never calls Broadcast. The existing success test checks that a valid
+promotion broadcasts exactly once.
+
+Signed-off-by: Qi Zhang <[REDACTED_EMAIL]>
+
+**File**: `internal/streamingcoord/server/service/assignment.go` (modified, +5/-1)
 ```diff
-@@ -37,7 +37,7 @@ import (
- // retired, including schema lookup and all shard results. This also applies to
- // explicitly loaded collections. Iterators retain their original read binding.
- func (node *Proxy) retryDQL(ctx context.Context, dbName, collectionName string, params []*commonpb.KeyValuePair, execute func(context.Context) (bool, error)) error {
--	iteratorValue, _ := funcutil.GetAttrByKeyFromRepeatedKV(IteratorField, params)
-+	iteratorValue, _ := funcutil.TryGetAttrByKeyFromRepeatedKV(IteratorField, params)
- 	isIterator, _ := strconv.ParseBool(iteratorValue)
- 	refreshes := 0
- 	autoLoad := Params.ProxyCfg.EnableAutoLoad.GetAsBool()
+@@ -78,7 +78,7 @@ func (s *assignmentServiceImpl) UpdateReplicateConfiguration(ctx context.Context
+ 	)
+ 
+ 	// Force promote path - promotes secondary cluster to standalone primary
+-	// Check this BEFORE normal validation since force promote requires empty config
++	// Force promotion validates the caller-supplied configuration separately.
+ 	if req.GetForcePromote() {
+ 		return s.handleForcePromote(ctx, config)
+ 	}
+@@ -215,6 +215,10 @@ func (s *assignmentServiceImpl) validateReplicateConfiguration(ctx context.Conte
+ // 1. Must contain ONLY the current cluster
+ // 2. Must have NO topology (no replication relationships)
+ func validateForcePromoteConfiguration(config *commonpb.ReplicateConfiguration, currentClusterID string) error {
++	if config == nil {
++		return status.NewInvalidArgument("force promote requires a replicate configuration")
++	}
++
+ 	// Use config helper to validate the configuration structure
+ 	helper, err := replicateutil.NewConfigHelper(currentClusterID, config)
+ 	if err != nil {
+```
+
+**File**: `internal/streamingcoord/server/service/assignment_test.go` (modified, +28/-0)
+```diff
+@@ -23,6 +23,7 @@ import (
+ 	"github.com/milvus-io/milvus/internal/streamingcoord/server/broadcaster/registry"
+ 	"github.com/milvus-io/milvus/internal/streamingcoord/server/resource"
+ 	"github.com/milvus-io/milvus/internal/util/streamingutil/cchannel"
++	"github.com/milvus-io/milvus/internal/util/streamingutil/status"
+ 	"github.com/milvus-io/milvus/pkg/v3/mocks/proto/mock_streamingpb"
+ 	"github.com/milvus-io/milvus/pkg/v3/proto/streamingpb"
+ 	"github.com/milvus-io/milvus/pkg/v3/streaming/util/message"
+@@ -287,6 +288,33 @@ func TestForcePromoteOnPrimaryCluster(t *testing.T) {
+ 	assert.Contains(t, err.Error(), "force promote can only be used on secondary clusters")
+ }
+ 
++func TestForcePromoteRejectsMissingConfiguration(t *testing.T) {
++	useTestClusterPrefix(t)
++	balance.ResetBalancer()
++	balance.Register(mock_balancer.NewMockBalancer(t))
++	t.Cleanup(balance.ResetBalancer)
++
++	broadcast.ResetBroadcaster()
++
++	api := mock_broadcaster.NewMockBroadcastAPI(t)
++	api.EXPECT().Close().Return().Once()
++
++	mb := mock_broadcaster.NewMockBroadcaster(t)
++	mb.EXPECT().WithSecondaryClusterResourceKey(mock.Anything).Return(api, nil).Once()
++	mb.EXPECT().Close().Return().Once()
++	broadcast.Register(mb)
++	t.Cleanup(broadcast.ResetBroadcaster)
++
++	resp, err := NewAssignmentService().UpdateReplicateConfiguration(context.Background(), &streamingpb.UpdateReplicateConfigurationRequest{
++		ForcePromote: true,
++	})
++
++	assert.Nil(t, resp)
++	assert.ErrorContains(t, err, "force promote requires a replicate configuration")
++	assert.True(t, status.AsStreamingError(err).IsInvalidArgument())
++	api.AssertNotCalled(t, "Broadcast", mock.Anything, mock.Anything)
++}
++
+ func TestForcePromoteSuccess(t *testing.T) {
+ 	useTestClusterPrefix(t)
+ 
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #57414** (2026-12-23): test: Stabilize local file I/O pool ordering for equal-priority tasks (@sijie-ni-0214)
-- **PR #57412** (closed): feat: locate per-anchor context windows in ordered query candidates (@Hanaroku152)
-- **PR #57385** (2026-12-23): fix: [3.0] Avoid collection locks in read dispatch (@congqixia)
-- **PR #57370** (2026-12-23): fix: [cp 3.0] authorize REST v2 searches before schema validation (@MrPresent-Han)
-- **PR #57362** (closed): fix: align milvus-common to 555b0a689a for Knowhere 28844894 (@CLiqing)
-- **PR #57339** (2026-12-23): fix: [cp 2.6] cancel availableCtx immediately after WAL close lifetime wait (@chyezh)
+- **PR #57575** (2026-12-26): fix: Order NaN after every number in ORDER BY (@smaranz)
+- **PR #57559** (2026-12-25): enhance: make multiScalarIndex.enable a manual switch (@xaxys)
+- **PR #57537** (closed): fix: [3.0] preserve repeated column group files when loading Storage V2 growing segments (@xiaofan-luan)
+- **PR #57523** (2026-12-25): fix: Stop WAL tests when opener setup fails (@congqixia)
+- **PR #57514** (2026-12-25): test: cover ExecuteDQL retry denial, quota charges and search by PK lookup counts (@yanliang567)
+- **PR #57512** (2026-12-25): fix: stop the WAL test framework when opener setup fails (@JayChauhan2)
 
 ---
 
@@ -2922,53 +2293,30 @@ ErrKeyNotFound)` semantics.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. enhance: skip inactive rows by 64-bit words in expression row loops
+## X. Stop WAL tests when opener setup fails
 
 **RULE**:
-When implementing operations in `internal/core/src/exec/expression/ActiveRows.h`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in milvus-io/milvus. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/streaming/walimpls/impls/wp/wp_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in milvus-io/milvus. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a768b755`: enhance: skip inactive rows by 64-bit words in expression row loops. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `7d441ec9`: Stop WAL tests when opener setup fails. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `internal/core/src/exec/expression/ActiveRows.h`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/streaming/walimpls/impls/wp/wp_test.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-// Licensed to the LF AI & Data foundation under one
-// or more contributor license agreements. See the NOTICE file
-// distributed with this work for additional information
-// regarding copyright ownership. The ASF licenses this file
-// to you under the Apache License, Version 2.0 (the
-// "License"); you may not use this file except in compliance
-// with the License. You may obtain a copy of the License at
-//
-//     http://www.apache.org/licenses/LICENSE-2.0
-//
-// Unless required by applicable law or agreed to in writing, software
-// distributed under the License is distributed on an "AS IS" BASIS,
-// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-// See the License for the specific language governing permissions and
-// limitations under the License.
+	"strconv"
+	// Each storage backend opens a fresh etcd connection. Allow time for
+	// authentication on busy CI workers without shortening a longer timeout.
+	const minDialTimeout = 15 * time.Second
+	dialTimeout := &paramtable.Get().EtcdCfg.DialTimeout
+	if dialTimeout.GetAsDuration(time.Millisecond) < minDialTimeout {
+		old := dialTimeout.SwapTempValue(strconv.FormatInt(minDialTimeout.Milliseconds(), 10))
+		t.Cleanup(func() { dialTimeout.SwapTempValue(old) })
+	}
 
-#pragma once
-
-#include <algorithm>
-#include <cstddef>
-#include <cstdint>
-
-#include "common/Types.h"
-
-namespace milvus {
-namespace exec {
-
-// Calls func(i), in increasing order, for every i in [0, size) whose bit
-// cursor + i is set in active_rows, skipping inactive rows a 64-bit word at a
-// time. An empty active_rows means there is no candidate mask, and every row
-// is active.
-//
-// Scans without a mask ru
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2978,7 +2326,7 @@ namespace exec {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a768b755` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `7d441ec9` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

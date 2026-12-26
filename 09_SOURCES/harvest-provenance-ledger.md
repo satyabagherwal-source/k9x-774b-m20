@@ -21993,3 +21993,8 @@ Every entry in this ledger must capture:
 | `learn-github-storybookjs-storybook` | `https://github.com/storybookjs/storybook` | `6d462d75` | Multi-dimensional audit evidence | 2026-12-26T07:52:53.821Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `508df826` | Multi-dimensional audit evidence | 2026-12-26T08:11:08.565Z |
 | `learn-huggingface-abenzerps-qwen-image-2-1-uncensored-gguf` | `https://huggingface.co/abenzerps/Qwen-Image-2.1-Uncensored-GGUF` | `hf-abenzer` | Multi-dimensional audit evidence | 2026-12-26T08:11:12.106Z |
+| `learn-huggingface-sentence-transformers-all-minilm-l6-v2` | `https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2` | `hf-sentenc` | Multi-dimensional audit evidence | 2026-12-26T08:41:17.288Z |
+| `learn-github-milvus-io-milvus` | `https://github.com/milvus-io/milvus` | `ef370260` | Multi-dimensional audit evidence | 2026-12-26T08:41:51.267Z |
+| `learn-github-appwrite-appwrite` | `https://github.com/appwrite/appwrite` | `c53dfd56` | Multi-dimensional audit evidence | 2026-12-26T08:46:13.189Z |
+| `learn-github-lapce-lapce` | `https://github.com/lapce/lapce` | `c36b11f7` | Multi-dimensional audit evidence | 2026-12-26T08:51:42.184Z |
+| `learn-dom-k-db0a2c84` | `project://appwrite-appwrite` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/appwrite-appwrite-learnings.md` | 2026-12-26T08:52:29.675Z |

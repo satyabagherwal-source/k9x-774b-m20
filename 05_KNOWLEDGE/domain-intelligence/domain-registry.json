@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-26T08:11:22.358Z",
-  "total_records": 4832,
+  "last_updated": "2026-12-26T08:52:32.512Z",
+  "total_records": 4833,
   "domains": {
     "A": {
       "total": 62,
@@ -4398,7 +4398,7 @@
       ]
     },
     "K": {
-      "total": 404,
+      "total": 405,
       "record_ids": [
         "DOM-K-353B93D6",
         "DOM-K-76C43650",
@@ -4803,7 +4803,8 @@
         "domain_intelligence-quality-verification-intelligence-nsh07-tomato-learnings-core-invariants",
         "domain_intelligence-quality-verification-intelligence-cachix-devenv-core-invariants",
         "DOM-K-27D8CCA3",
-        "domain_intelligence-quality-verification-intelligence-cachix-devenv-learnings-core-invariants"
+        "domain_intelligence-quality-verification-intelligence-cachix-devenv-learnings-core-invariants",
+        "DOM-K-DB0A2C84"
       ]
     },
     "L": {
@@ -31572,8 +31573,8 @@
       "title": "Research & Knowledge Intelligence: sentence-transformers/all-MiniLM-L6-v2 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sentence-transformers-all-minilm-l6-v2-research-knowledge-intelligence-senten.md",
       "repository": "sentence-transformers/all-MiniLM-L6-v2",
-      "content_hash": "aa37dbc23dfdf06bd6b8972accdc21ec6e77ea97a96437c81c73a2653a3fc29d",
-      "created_at": "2026-12-23T16:55:55.657Z"
+      "content_hash": "ade92c5f9cd2fa02c087872cd7ba68115f2deb72d6a5ae7e497c5e43cba71094",
+      "created_at": "2026-12-26T08:41:17.888Z"
     },
     "domain_intelligence-technical-construction-intelligence-kubeedge-kubeedge-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-kubeedge-kubeedge-core-invariants",
@@ -31590,8 +31591,8 @@
       "title": "Research & Knowledge Intelligence: hf-sentence-transformers-all-minilm-l6-v2-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sentence-transformers-all-minilm-l6-v2-learnings-research-knowledge-intellige.md",
       "repository": "hf-sentence-transformers-all-minilm-l6-v2-learnings",
-      "content_hash": "ba05d56de21f6741bcf475e8e5cea2721bbd4cbca7d4e6bb2ef83ce240546ce1",
-      "created_at": "2026-12-23T16:56:07.182Z"
+      "content_hash": "1a4b54f0cbef85d92241a24f8c0e925e87316b9f64fe1e7b4bdbfd5a2112348c",
+      "created_at": "2026-12-26T08:51:49.683Z"
     },
     "domain_intelligence-technical-construction-intelligence-kubeedge-kubeedge-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-kubeedge-kubeedge-learnings-core-invariants",
@@ -33557,8 +33558,8 @@
       "title": "Technical Construction Intelligence: appwrite/appwrite Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-appwrite-appwrite-technical-construction-intelligence-appwrite-appwrite-core-inv.md",
       "repository": "appwrite/appwrite",
-      "content_hash": "d00a18ae88ebd3e2356de233d835e968984598d1f0775ea4f4a9cb181cfd3e43",
-      "created_at": "2026-12-23T17:09:09.063Z"
+      "content_hash": "866023b7532de1624e799af43f85f3e40bf6f68661917cf934dce61095ed9fb5",
+      "created_at": "2026-12-26T08:46:15.231Z"
     },
     "domain_intelligence-architecture-intelligence-kubernetes-sigs-aws-load-balancer-controller-core-inva": {
       "record_id": "domain_intelligence-architecture-intelligence-kubernetes-sigs-aws-load-balancer-controller-core-inva",
@@ -33661,8 +33662,8 @@
       "title": "Technical Construction Intelligence: appwrite-appwrite-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-appwrite-appwrite-learnings-technical-construction-intelligence-appwrite-appwrit.md",
       "repository": "appwrite-appwrite-learnings",
-      "content_hash": "d9b8cf6be45952e0cb5cb96e112c19ff1ecdfde8b0154f07642adcdc171fa267",
-      "created_at": "2026-12-23T17:09:23.631Z"
+      "content_hash": "c33f26e0bf2b117c0a4b9e238d6aa5c5ff5c7348b686ae15e271af7f3a4a415d",
+      "created_at": "2026-12-26T08:52:32.512Z"
     },
     "domain_intelligence-architecture-intelligence-kubernetes-sigs-aws-load-balancer-controller-learnings": {
       "record_id": "domain_intelligence-architecture-intelligence-kubernetes-sigs-aws-load-balancer-controller-learnings",
@@ -68299,8 +68300,8 @@
       "title": "Content & Information Intelligence: milvus-io/milvus Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-milvus-io-milvus-content-information-intelligence-milvus-io-milvus-core-invarian.md",
       "repository": "milvus-io/milvus",
-      "content_hash": "4ee2b06b581245dea482b85f40522d124dbcb988e554e80bed51e7c51c0ec6c0",
-      "created_at": "2026-12-23T17:09:18.251Z"
+      "content_hash": "d3faceab9cb6929accff896db65d1aaadf60f86b237c02d12557af20bdf9b598",
+      "created_at": "2026-12-26T08:41:52.306Z"
     },
     "domain_intelligence-content-information-intelligence-milvus-io-milvus-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-milvus-io-milvus-learnings-core-invariants",
@@ -77948,8 +77949,8 @@
       "title": "Quality & Verification Intelligence: lapce/lapce Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-lapce-lapce-quality-verification-intelligence-lapce-lapce-core-invariants.md",
       "repository": "lapce/lapce",
-      "content_hash": "8320448e80138daf6ea687143d8e0c4f249e6915176a55a3d316898c140fe2a8",
-      "created_at": "2026-12-21T07:16:18.869Z"
+      "content_hash": "68f05cbf89e9cbb3f7774eb1346a24ae584bbc2520ba52deff1d6f51372fa3d4",
+      "created_at": "2026-12-26T08:51:43.193Z"
     },
     "domain_intelligence-quality-verification-intelligence-dragonflydb-dragonfly-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-dragonflydb-dragonfly-core-invariants",
@@ -77975,8 +77976,8 @@
       "title": "Quality & Verification Intelligence: lapce-lapce-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-lapce-lapce-learnings-quality-verification-intelligence-lapce-lapce-learnings-co.md",
       "repository": "lapce-lapce-learnings",
-      "content_hash": "146bba6a6a998728095fc406ec313a88f4161912a750189d2a0a2f34ba2fc874",
-      "created_at": "2026-12-21T07:16:39.113Z"
+      "content_hash": "5834fa58980c8b05de143ba493d77c0a095b510a90982efa360e00348ed31cee",
+      "created_at": "2026-12-26T08:51:48.212Z"
     },
     "DOM-F-B2512E73": {
       "record_id": "DOM-F-B2512E73",
@@ -87949,6 +87950,40 @@
       "confidence": 0.86,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-26T07:22:07.822Z"
+    },
+    "DOM-K-DB0A2C84": {
+      "record_id": "DOM-K-DB0A2C84",
+      "domain_letter": "K",
+      "domain_id": "quality_verification",
+      "domain_name": "Quality & Verification Intelligence",
+      "secondary_domains": [],
+      "title": "Etsy OAuth2 API Key Authentication Header Omission (BUG-AUTH-02)",
+      "content": "Standard OAuth2 protocol conformance at the transport layer does not guarantee third-party provider compliance. API client integrations must maintain explicit header isolation contracts enforcing provider-specific secondary identity assertions.",
+      "content_hash": "080ddce7636e148c142fe6cbf2b924a245bfc58d4bd1bb8ca721b3fcad565c29",
+      "summary": "The developer implemented the standard OAuth2 Bearer token header (`Authorization: Bearer <token>`) but omitted Etsy’s mandatory requirement -> Standard OAuth2 protocol conformance at the transport layer does not guarantee third-party provider compliance. API client integrations must",
+      "provenance": {
+        "source_uri": "project://appwrite-appwrite/appwrite-appwrite-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-26T08:51:50.088Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (appwrite-appwrite)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Closed Issue `#15433`. Console config: `src/Appwrite/Platform/Modules/Project/Http/Project/OAuth2/Etsy/Update.php`."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-26T08:52:29.582Z"
     }
   }
 }

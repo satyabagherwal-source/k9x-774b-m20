@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-26T08:11:12.119Z",
+  "last_updated": "2026-12-26T08:51:42.197Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -81,14 +81,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-sentence-transformers-all-minilm-l6-v2",
-      "content_hash": "9bb1e2fb2eb514664b20682c0efd1aed412e92a464927aa514230245b473f1db",
-      "verified_at": "2026-12-23T16:55:55.246Z",
+      "content_hash": "faaded48fd53b04f72a6c4cd03828755c9a39247c0f064b81018c94040e84dce",
+      "verified_at": "2026-12-26T08:41:17.301Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-23T16:55:55.246Z"
+      "last_updated": "2026-12-26T08:41:17.301Z"
     },
     "cross-encoder/ms-marco-MiniLM-L6-v2": {
       "repository": "cross-encoder/ms-marco-MiniLM-L6-v2",
@@ -10071,14 +10071,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-milvus-io-milvus",
-      "content_hash": "49d5d325f1a918b50780415b6847023471a6b22818cb56ecf31f7ec8ebcbb47e",
-      "verified_at": "2026-12-25T01:06:44.960Z",
+      "content_hash": "b6a3af8a4f9a0ad213d952f25bcf6211fb91b43a7053d78d0b402ab973f58644",
+      "verified_at": "2026-12-26T08:41:51.280Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-25T01:06:44.960Z"
+      "last_updated": "2026-12-26T08:41:51.280Z"
     },
     "ynqa/jnv": {
       "repository": "ynqa/jnv",
@@ -11901,14 +11901,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-lapce-lapce",
-      "content_hash": "5f6b6a7abc5c15db5403c1be4bfdef9c5c5f9800fc837322fffce6ce33de6bd6",
-      "verified_at": "2026-12-25T15:28:51.900Z",
+      "content_hash": "fbf9840e644fac95439f51495b9412b0f4854f96f13cea99d3d9079c3632dc0b",
+      "verified_at": "2026-12-26T08:51:42.196Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-25T15:28:51.900Z"
+      "last_updated": "2026-12-26T08:51:42.197Z"
     },
     "sindresorhus/Gifski": {
       "repository": "sindresorhus/Gifski",
@@ -15501,14 +15501,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-appwrite-appwrite",
-      "content_hash": "9ba1ecb5600927cf6ae40e4b71caa7b399257360247ea9063351cdab52a19ac1",
-      "verified_at": "2026-12-23T17:09:08.311Z",
+      "content_hash": "804f93525bb127198aac1bc4e3ae0d8cce7c3e1671136a9f329c6d2bc6839928",
+      "verified_at": "2026-12-26T08:46:13.201Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-23T17:09:08.311Z"
+      "last_updated": "2026-12-26T08:46:13.201Z"
     },
     "expo/expo": {
       "repository": "expo/expo",

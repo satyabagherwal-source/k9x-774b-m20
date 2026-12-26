@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-26T08:11:21.823Z",
+  "last_updated": "2026-12-26T08:52:31.985Z",
   "directives": [
     {
       "id": "CD-001",
@@ -192729,6 +192729,70 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-0097EF-docs-fix-typos-in-readme.md",
       "staged_date": "2026-12-26"
+    },
+    {
+      "id": "CD-7POW",
+      "directive_title": "Stop WAL tests when opener setup fails",
+      "source_repo": "milvus-io/milvus",
+      "source_commit": "ef370260",
+      "staged_file": "11_INBOX/candidate-directives/CD-7POW-stop-wal-tests-when-opener-setup-fails.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-26",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-LEUI",
+      "directive_title": "Finite Queue Sweep Invariant Under Concurrent Re-Queue",
+      "source_repo": "appwrite-appwrite-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-LEUI-finite-queue-sweep-invariant-under-concurrent-re-queue.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-26",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-LEUK",
+      "directive_title": "Absolute De-aliasing of Boolean Form Toggles Against Model Defaults",
+      "source_repo": "appwrite-appwrite-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-LEUK-absolute-de-aliasing-of-boolean-form-toggles-against-model-defaults.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-26",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-KHIA",
+      "directive_title": "Never panic where tree-sitter reads the text",
+      "source_repo": "lapce-lapce-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-KHIA-never-panic-where-tree-sitter-reads-the-text.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-26",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-REV-9B36FE",
+      "directive_title": "Never panic where tree-sitter reads the text",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "lapce-lapce",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-9B36FE-never-panic-where-tree-sitter-reads-the-.md",
+      "staged_date": "2026-12-26"
+    },
+    {
+      "id": "CD-LEUJ",
+      "directive_title": "Kernel-Space TCP State Introspection on Connection Timeout",
+      "source_repo": "appwrite-appwrite-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-LEUJ-kernel-space-tcp-state-introspection-on-connection-timeout.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-26",
+      "domain_letter": "G"
     }
   ]
 }

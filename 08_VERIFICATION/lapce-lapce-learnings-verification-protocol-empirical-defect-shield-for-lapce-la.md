@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-25T15:29:10.987Z",
+  "timestamp": "2026-12-26T08:51:47.507Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-lapce-lapce-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [lapce-lapce-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-25T15:29:10.987Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-26T08:51:47.507Z`  
 > **Learning ID**: `LEARN-EVO-lapce-lapce-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/lapce-lapce-learnings.md`  
 > **Source**: github ([https://github.com/lapce/lapce](https://github.com/lapce/lapce))  
-> **Source Version**: `17e106ff`  
+> **Source Version**: `c36b11f7`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-25T15:28:50.089Z  
+> **Timestamp**: 2026-12-26T08:51:39.798Z  
 > **Learning ID**: `learn-github-lapce-lapce`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/lapce-lapce-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/lapce/lapce](https://github.com/lapce/lapce))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-25T15:28:49.950Z  
+> **Harvest Timestamp**: 2026-12-26T08:41:38.251Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -51,15 +51,15 @@ PROVENANCE_END -->
 - **Repository / Resource**: `lapce/lapce`
 - **Description**: Lightning-fast and Powerful Code Editor written in Rust
 - **Primary Language / Ecosystem**: Rust
-- **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 39281 stars
+- **Discovered Manifests / Configurations**: README.md
+- **Stars / Engagement**: 39285 stars
 
 ---
 
 ## 2. Multi-Dimensional 8-Axis Investigation & Real Code Patches
 
 ### D1: Architecture & Structural Boundaries
-- Entry configurations inspected via direct stream: Cargo.toml, README.md.
+- Entry configurations inspected via direct stream: README.md.
 - Evaluated system abstractions and modular contracts.
 
 ### Core Architecture Module: `lapce-app/src/config/core.rs`
@@ -1483,13 +1483,10 @@ pub fn line_styles(
 
 ### Core Architecture Module: `lapce-core/src/syntax/edit.rs`
 ```
-use floem_editor_core::buffer::{
-    InsertsValueIter,
-    rope_text::{RopeText, RopeTextRef},
-};
+use floem_editor_core::buffer::rope_text::{RopeText, RopeTextRef};
 use lapce_xi_rope::{
     Rope, RopeDelta, RopeInfo,
-    delta::InsertDelta,
+    delta::{DeltaElement, InsertDelta},
     multiset::{CountMatcher, Subset},
 };
 use tree_sitter::Point;
@@ -1517,14 +1514,18 @@ impl SyntaxEdit {
 
         let mut edits = Vec::new();
 
-        let mut insert_edits: Vec<tree_sitter::InputEdit> =
-            InsertsValueIter::new(ins_delta)
-                .map(|insert| {
-                    let start = insert.old_offset;
-                    let inserted = insert.node;
-                    create_insert_edit(text, start, inserted)
-                })
-                .collect();
+        let mut insert_edits = Vec::new();
+        // Two inserts without a copy between them stand at one place of the old text.
+        let mut old_offset = 0;
+        for element in &ins_delta.els {
+            match element {
+                DeltaElement::Copy(_, end) => old_offset = *end,
+                DeltaElement::Insert(inserted) => {
+                    insert_edits
+                        .push(create_insert_edit(text, old_offset, inserted));
+                }
+            }
+        }
         insert_edits.reverse();
         edits.append(&mut insert_edits);
 
@@ -1543,7 +1544,7 @@ impl SyntaxEdit {
 fn point_at_offset(text: &Rope, offset: usize) -> Point {
     let text = RopeTextRef::new(text);
     let line = text.line_of_offset(offset);
-    let col = text.offset_of_line(line + 1).saturating_sub(offset);
+    let col = offset - text.offset_of_line(line);
     Point::new(line, col)
 }
 
@@ -1558,7 +1559,7 @@ fn traverse(point: Point, text: &str) -> Point {
             row += 1;
             column = 0;
         } else {
-            column += 1;
+            column += ch.len_utf8();
         }
     }
     Point { row, column }
@@ -1603,6 +1604,170 @@ pub fn create_delete_edit(
     }
 }
 
+#[cfg(test)]
+mod tests {
+    use std::sync::{Arc, atomic::AtomicUsize};
+
+    use lapce_xi_rope::{Delta, Interval, Rope, RopeDelta};
+    use tree_sitter::{InputEdit, Point};
+
+    use super::SyntaxEdit;
+    use crate::{
+        buffer::{Buffer, rope_text::RopeText},
+        cursor::CursorAffinity,
+        editor::EditType,
+        selection::{SelRegion, Selection},
+        syntax::{SyntaxLayers, highlight::HighlightConfiguration},
+    };
+
+    /// A column counts the bytes from the start of its line.
+    #[test]
+    fn an_edit_has_the_places_of_its_ends() {
+        let text = Rope::from("one\ntwo \u{5b57} three\nfour");
+        let in_two = text.offset_of_line(1) + 4;
+        let point = Point::new;
+        for (from, to, new, places) in [
+            (in_two, in_two, "a\u{f6}", [(1, 4), (1, 4), (1, 7)]),
+            (in_two, in_two, "a\n\u{5b57}b", [(1, 4), (1, 4), (2, 4)]),
+            (in_two, in_two + 3, "", [(1, 4), (1, 7), (1, 4)]),
+            (2, in_two, "", [(0, 2), (1, 4), (0, 2)]),
+            (text.len(), text.len(), "x", [(2, 4), (2, 4), (2, 5)]),
+        ] {
+            let interval = Interval::new(from, to);
+            let delta = Delta::simple_edit(interval, Rope::from(new), text.len());
+            let SyntaxEdit(edits) = SyntaxEdit::from_delta(&text, delta);
+            let [edit] = edits.as_slice() else {
+                panic!("{} edits", edits.len());
+            };
+            let found = [
+                edit.start_position,
+                edit.old_end_position,
+                edit.new_end_position,
+            ];
+            let places = places.map(|(row, column)| point(row, column));
+            assert_eq!(found, places, "{from}..{to} for {new:?}");
+        }
+    }
+
+    /// The bytes of the text after each edit, the one before them first. Those that an edit puts in
+    /// are as `new` has them.
+    fn texts_between(old: &str, new: &str, edits: &[InputEdit]) -> Vec<Vec<u8>> {
+        let mut ids: Vec<usize> = (0..old.len()).collect();
+        let mut texts = vec![ids.clone()];
+        let mut next_id = old.len();
+        for edit in edits {
+            let put_in = edit.new_end_byte - edit.start_byte;
+            let put_in_ids = next_id..next_id + put_in;
+            next_id += put_in;
+            ids.splice(edit.start_byte..edit.old_end_byte, put_in_ids);
+            texts.push(ids.clone());
+        }
+        assert_eq!(ids.len(), new.len(), "the length after {edits:?}");
+        let mut bytes = old.as_bytes().to_vec();
+        bytes.resize(next_id, b'?');
+        for (id, byte) in ids.iter().zip(new.bytes()) {
+            if *id < old.len() {
+                assert_eq!(bytes[*id], byte, "{old:?} to {new:?} by {edits:?}");
+            }
+            bytes[*id] = byte;
+        }
+        let as_bytes = |ids: Vec<usize>| ids.iter().map(|id| bytes[*id]).collect();
+        texts.into_iter().map(as_bytes).collect()
+    }
+
+    /// Claims that the edits make the new text of the old one, each place given in bytes and in rows
+    /// and columns.
+    #[track_caller]
+    fn assert_leads_to(old: &Rope, delta: &RopeDelta) {
+        let SyntaxEdit(edits) = SyntaxEdit::from_delta(old, delta.clone());
+        let new = delta.apply(old).to_string();
+        let texts = texts_between(&old.to_string(), &new, &edits);
+        let point = |text: &[u8], offset: usize| {
+            let before = &text[..offset];
+            let line = before.iter().rposition(|byte| *byte == b'\n');
+            let row = before.iter().filter(|byte| **byte == b'\n').count();
+            Point::new(row, offset - line.map_or(0, |at| at + 1))
+        };
+        for (edit, between) in edits.iter().zip(texts.windows(2)) {
+            let places = [
+                point(&between[0], edit.start_byte),
+                point(&between[0], edit.old_end_byte),
+                point(&between[1], edit.new_end_byte),
+            ];
+            let given = [
+                edit.start_position,
+                edit.old_end_position,
+                edit.new_end_position,
+            ];
+            assert_eq!(given, places, "{old:?} to {new:?} by {edits:?}");
+        }
+    }
+
+    /// The numbers of a seed.
+    struct Random(u64);
+
+    impl Random {
+        fn below(&mut self, n: usize) -> usize {
+            self.0 ^= self.0 << 13;
+            self.0 ^= self.0 >> 7;
+            self.0 ^= self.0 << 17;
+            (self.0 >> 11) as usize % n
+        }
+
+        /// Where a letter of `text` begins or it ends.
+        fn place(&mut self, text: &Rope) -> usize {
+            let offset = self.below(text.len() + 1);
+            text.at_or_prev_codepoint_boundary(offset).unwrap_or(0)
+        }
+
+        /// Carets and selections, of which many begin where another ends.
+        fn selection(&mut self, text: &Rope) -> Selection {
+            let count = 1 + self.below(4);
+            let mut places: Vec<_> =
+                (0..count + 1).map(|_| self.place(text)).collect();
+            places.sort();
+            let mut selection = Selection::new();
+            for ends in places.windows(2) {
+                let from = if self.below(3) == 0 { ends[1] } else { ends[0] };
+                selection.add_region(SelRegion::new(
+                    from,
+                    ends[1],
+                    CursorAffinity::Backward,
+                    None,
+                ));
+            }
+            selection
+        }
+    }
+
+    #[test]
+    fn the_edits_of_any_change_lead_to_the_new_text() {
+        const PARTS: [&str; 6] =
+            ["", "a", "\n", "\u{5b57}", "b\u{f6}\n", "\u{2192}\nc\n"];
+        for seed in 1..=300 {
+            let mut random = Random(seed * 0x9e37_79b9);
+            let mut buffer = Buffer::new("one\ntwo \u{5b57}\n\u{2192}\nfour\n");
+            for _ in 0..30 {
+                let old = buffer.text().clone();
+                let change = match random.below(5) {
+                    0 => buffer.do_undo().map(|undo| undo.1),
+                    1 => buffer.do_redo().map(|redo| redo.1),
+                    _ => {
+                        let selection = random.selection(&old);
+                        let part = PARTS[random.below(PARTS.len())];
+                        buffer.reset_edit_type();
+                        let edit = buffer.edit([(selection, part)], EditType::Other);
+                        Some(edit.1)
+                    }
+                };
+                if let Some(delta) = change {
+                    assert_leads_to(&old, &delta);
+                }
+            }
+        }
+    }
+
+    /// The undo puts in the two parts of the block, with 
 ```
 
 
@@ -1611,11 +1776,11 @@ pub fn create_delete_edit(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #4077** (2026-12-25): **Fix dropping a tab that was closed while dragged**
-  *Symptoms*: Fixes three faults around dragging tabs.  - **A tab closed while it is dragged.** Close the dragged tab with the keyboard and let go: Lapce crashed when it was the last of its group (`removal index (is 2) should be < len (is 2)`), and moved the next tab when it was not. The same went for workspace tabs. The drag kept the tab's place; it now keeps the tab, and its place is looked up at the drop. If the tab is gone, nothing moves. - **Clicks into the editor after that.** A view that is removed while dragged gets no `DragEnd`, so the layer that takes the drop stayed over the editor and took every click. The tab's view now ends the drag when it goes. - **Moving a workspace tab.** The marker for the new place took the pointer from the tab below it, so every second move of the pointer left the tab, and a drop then did nothing. The marker now lets the pointer through.  Five tests close a tab while it is dragged, over a tab, an editor and an editor's edge, and click into the text afterwards. The tests that drop a tab beside another now move the pointer once more before the drop, which shows the third fault. 
+- **Issue #4127** (2026-12-26): **Fix a crash on an undo around a line deleted before**
+  *Symptoms*: An undo could end Lapce with all unsaved text, or leave wrong colours, in a file with colours: delete a line, delete the block of lines around where it was, undo. No quick typing is needed. Selections that touch each other and are replaced did the same.  - Such a change puts in two pieces of text at one place. tree-sitter was told that the second stands as far on as the first is long. In a text with letters beyond ASCII that can be inside of a letter, where reading the text panics. The place of an insert is now the end of the text kept before it. - The columns of an edit counted from the end of its line, and those of new text in letters. They count from the line's start, in bytes, as tree-sitter wants them. - tree-sitter calls from C for the text it reads, and a panic can't pass C, so any wrong offset there ended the process. It now gets the bytes from any offset, or none past the end.  A random test follows typing, several carets, selections that touch, undo and redo, and checks each edit's places in bytes and in rows and columns against the text before and after it.  - [x] Added an entry to `CHANGELOG.md` if this change could be valuable to users 
 
-- **Issue #4076** (2026-12-25): **Fix a crash on closing messages with quick clicks**
-  *Symptoms*: Two quick clicks on the X of a message crashed Lapce when two messages were shown, with "removal index (is 0) should be < len (is 0)". With three, they closed all three, the third one unread.  The first click closes a message, and the next one moves up under the pointer. The second click closes that one, as it should. With it came a double click, which went on to the message around the X and closed whatever was then at its old place in the list.  - A message has an id and is closed by it. Closing one twice does nothing. - A double click on the X is not one on the message. - The messages that stay keep their views, where each change made all of them anew.  A double click on a message's text still closes it, and a right click still copies the text. 
+- **Issue #4120** (2026-12-26): **Search by whole letters, and to an end**
+  *Symptoms*: A search could end Lapce, with unsaved text in it:  - for whole words, when a match ends with a letter beyond ASCII - for a regular expression that can match nothing, such as `x*` or `foo|`, beside such a letter; with whole words on also in plain ASCII - with the on-screen find, in a line with such a letter before the match  Next, Previous and Replace Next with such a regular expression never ended. All of the find now goes through one loop over the matches in place of seven.  Also:  - Replace All replaces what is found in the text as it is at that moment. It went by the last search that was done, which could be of the text before an edit. That answer is no longer taken for the marks and the count either. - `^` is found once in a line. The search went on in the rest of the line as if that were a line, so `^a` was found three times in "aaa". - A match of nothing is found at the end of the text too. - A first letter beyond ASCII in upper case, as in "École", is found when the case does not count. It was not found at all. - The search of the workspace's files answers for a `$` that is not at the end of the file. Its thread ended without an answer. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1632,526 +1797,533 @@ pub fn create_delete_edit(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5930b23a` (2026-12-24)
-**Commit Message**: Make channels to the UI thread by Scope::create_sender
+### Incident Patch 1: `a1ca8f24` (2026-12-26)
+**Commit Message**: Never panic where tree-sitter reads the text
 
-**File**: `lapce-app/src/app.rs` (modified, +1/-2)
+It calls for the text from C, which a panic can't pass, so that any wrong offset ended Lapce.
+
+**File**: `lapce-core/src/syntax/mod.rs` (modified, +1/-11)
 ```diff
-@@ -25,7 +25,6 @@ use floem::{
-     accesskit::Role,
-     action::show_context_menu,
-     event::{EventPropagation, listener},
--    ext_event::create_ext_action,
-     menu::Menu,
-     peniko::{
-         Color,
-@@ -4594,7 +4593,7 @@ pub fn launch() {
-     {
-         let cx = Scope::new();
-         let app_data = app_data.clone();
--        let send = create_ext_action(cx, move |updated| {
-+        let send = cx.create_sender(move |updated| {
-             if updated {
-                 trace!(
-                     TraceLevel::INFO,
+@@ -437,17 +437,7 @@ impl LanguageLayer {
+         unsafe { parser.set_cancellation_flag(Some(cancellation_flag)) };
+         let tree = parser
+             .parse_with(
+-                &mut |byte, _| {
+-                    if byte <= source.len() {
+-                        source
+-                            .iter_chunks(byte..)
+-                            .next()
+-                            .map(|s| s.as_bytes())
+-                            .unwrap_or(&[])
+-                    } else {
+-                        &[]
+-                    }
+-                },
++                &mut |byte, _| util::bytes_from(source, byte),
+                 had_edits.then_some(()).and(self.tree.as_ref()),
+             )
+             .ok_or(Error::Cancelled)?;
 ```
 
-**File**: `lapce-app/src/debug.rs` (modified, +1/-2)
+**File**: `lapce-core/src/syntax/util.rs` (modified, +5/-1)
 ```diff
-@@ -7,7 +7,6 @@ use std::{
- };
- 
- use floem::{
--    ext_event::create_ext_action,
-     reactive::{Memo, RwSignal, Scope, SignalGet, SignalUpdate, SignalWith},
-     views::VirtualVector,
- };
-@@ -360,7 +359,7 @@ impl DapData {
-         let parent = parent.to_vec();
-         let variables_id = self.variables_id;
- 
--        let send = create_ext_action(self.common.scope, move |result| {
-+        let send = self.common.scope.create_sender(move |result| {
-             if let Ok(ProxyResponse::DapVariableResponse { variables }) = result {
-                 variables_id.update(|id| {
-                     *id += 1;
-```
-
-**File**: `lapce-app/src/doc.rs` (modified, +14/-15)
-```diff
-@@ -16,7 +16,6 @@ use std::{
- use floem::{
-     ViewId,
-     action::exec_after,
--    ext_event::create_ext_action,
-     peniko::Color,
-     reactive::{
-         Effect, ReadSignal, RwSignal, Scope, SignalGet, SignalUpdate, SignalWith,
-@@ -1027,7 +1026,7 @@ impl Doc {
-                         let formatted = doc.clone();
-                         let format = move |by, over, after| {
-                             let proxy = formatted.common.proxy.clone();
--                            let send = create_ext_action(scope, move |result| {
-+                            let send = scope.create_sender(move |result| {
-                                 let doc = formatted;
-                                 let current_rev = doc.rev();
-                                 if current_rev != rev
-@@ -1092,7 +1091,7 @@ impl Doc {
-             self.buffer.with_untracked(|b| (b.rev(), b.text().clone()));
- 
-         let doc = self.clone();
--        let send = create_ext_action(self.scope, move |syntax| {
-+        let send = self.scope.create_sender(move |syntax| {
-             if doc.buffer.with_untracked(|b| b.rev()) == rev {
-                 doc.syntax.set(syntax);
-                 doc.do_bracket_colorization();
-@@ -1187,7 +1186,7 @@ impl Doc {
-             .with_untracked(|b| (b.atomic_rev(), b.rev(), b.len()));
- 
-         let doc = self.clone();
--        let send = create_ext_action(self.scope, move |styles| {
-+        let send = self.scope.create_sender(move |styles| {
-             if let Some(styles) = styles {
-                 if doc.buffer.with_untracked(|b| b.rev()) == rev {
-                     doc.semantic_styles.set(Some(styles));
-@@ -1236,7 +1235,7 @@ impl Doc {
-         });
-         let rev = self.rev();
-         if let DocContent::File { path, .. } = doc.content.get_untracked() {
--            let send = create_ext_action(cx, move |result| {
-+            let send = cx.create_sender(move |result| {
-                 if rev != doc.rev() {
-                     return;
-                 }
-@@ -1280,7 +1279,7 @@ impl Doc {
-         let doc = self.clone();
-         let rev = self.rev();
-         if let DocContent::File { path, .. } = doc.content.get_untracked() {
--            let send = create_ext_action(cx, {
-+            let send = cx.create_sender({
-                 let path = path.clone();
-                 move |result| {
-                     if rev != doc.rev() {
-@@ -1333,7 +1332,7 @@ impl Doc {
-             .with_untracked(|b| (b.clone(), b.rev(), b.len()));
- 
-         let doc = self.clone();
--        let send = create_ext_action(self.scope, move |hints| {
-+        let send = self.scope.create_sender(move |hints| {
-             if doc.buffer.with_untracked(|b| b.rev()) == rev {
-                 doc.inlay_hints.set(Some(hints));
-                 doc.clear_text_cache();
-@@ -1405,7 +1404,7 @@ impl Doc {
-         // let doc = self.clone();
-         // let rev = self.rev();
-         // if let DocContent::File { path, .. } = doc.content.get_untracked() {
--        //     let send = create_ext_action(cx, {
-+        //     let send = cx.create_sender({
-         //         move |result| {
-         //             if rev != doc.rev() {
-         //                 return;
-@@ -1577,7 +1576,7 @@ impl Doc {
-             .set(FindProgress::InProgress(Selection::new()));
- 
-         let find_result = self.find_result.clone();
--        let send = create_ext_action(self.scope, move |occurrences: Selection| {
-+        let send = self.scope.create_sender(move |occurrences: Selection| {
-             find_result.occurrences.set(occurrences);
-             find_result.progress.set(FindProgress::Ready);
-         });
-@@ -1640,7 +1639,7 @@ impl Doc {
-             let send = {
-                 let path = path.clone();
-                 let doc = self.clone();
--                create_ext_action(self.scope, move |result| {
-+                self.scope.create_sender(move |result| {
-                     if let Ok(ProxyResponse::BufferHeadResponse {
-                         content, ..
-                     }) = result
-@@ -1690,7 +1689,7 @@ impl Doc {
-         let send = {
-             let atomic_rev = atomic_rev.clone();
-             let head_changes = self.head_changes;
--            create_ext_action(self.scope, move |changes| {
-+            self.scope.create_sender(move |changes| {
-                 let changes = if let Some(changes) = changes {
-                     changes
-                 } else {
-@@ -1724,7 +1723,7 @@ impl Doc {
-             let doc = self.clone();
-             let file = path.clone();
-             let autosave = matches!(by, SaveBy::Autosave);
--            let send = create_ext_action(self.scope, move |result| {
-+            let send = self.scope.create_sender(move |result| {
-                 let failed = |message: String| {
-                     if !(autosave && doc.autosave_failed.replace(true)) {
-                         let message =
-@@ -1793,7 +1792,7 @@ impl Doc {
-         let file = path.clone();
-         let send = {
-            
-```
-
-**File**: `lapce-app/src/editor.rs` (modified, +21/-24)
-```diff
-@@ -11,7 +11,6 @@ use crossbeam_channel::RecvTimeoutError;
- use floem::{
-     ViewId,
-     action::{exec_after, show_context_menu},
--    ext_event::create_ext_action,
-     kurbo::{Point, Rect, Vec2},
-     menu::Menu,
-     prelude::SignalTrack,
-@@ -1327,7 +1326,7 @@ impl EditorData {
- 
-         let internal_command = self.common.internal_command;
-         let cursor = self.cursor().read_only();
--        let send = create_ext_action(self.scope, move |d| {
-+        let send = self.scope.create_sender(move |d| {
-             let current_offset = cursor.with_untracked(|c| c.offset());
-             if current_offset != offset {
-                 return;
-@@ -1466,7 +1465,7 @@ impl EditorData {
-         self.common.proxy.show_call_hierarchy(
-             path,
-             position,
--            create_ext_action(self.scope, move |result| {
-+            self.scope.create_sender(move |result| {
-                 if let Ok(ProxyResponse::ShowCallHierarchyResponse {
-                     items, ..
-                 }) = result
-@@ -1515,7 +1514,7 @@ impl EditorData {
-             (start_position, position)
-         });
-         let scope = window_tab_data.scope;
--        let update_implementation = create_ext_action(self.scope, {
-+        let update_implementation = self.scope.create_sender({
-             let window_tab_data = window_tab_data.clone();
-             move |result| {
-                 if let Ok(ProxyResponse::ReferencesResolveResponse { items }) =
-@@ -1533,7 +1532,7 @@ impl EditorData {
-         self.common.proxy.get_references(
-             path,
-             position,
--            create_ext_action(self.scope, move |result| {
-+            self.scope.create_sender(move |result| {
-                 if let Ok(ProxyResponse::GetReferencesResponse { references }) =
-                     result
-                 {
-@@ -1571,7 +1570,7 @@ impl EditorData {
-             (start_position, position)
-         });
-         let scope = window_tab_data.scope;
--        let update_implementation = create_ext_action(self.scope, {
-+        let update_implementation = self.scope.create_sender({
-             let window_tab_data = window_tab_data.clone();
-             move |result| {
-                 if let Ok(ProxyResponse::ReferencesResolveResponse { items }) =
-@@ -1589,7 +1588,7 @@ impl EditorData {
-         self.common.proxy.go_to_implementation(
-             path,
-             position,
--            create_ext_action(self.scope, {
-+            self.scope.create_sender({
-                 move |result| {
-                     if let Ok(ProxyResponse::GotoImplementationResponse {
-                         resp,
-@@ -1733,8 +1732,7 @@ impl EditorData {
-         }
- 
-         let path2 = path.clone();
--        let send = create_ext_action(
--            self.scope,
-+        let send = self.scope.create_sender(
-             move |items: Vec<lsp_types::InlineCompletionItem>| {
-                 let items = doc.buffer.with_untracked(|buffer| {
-                     items
-@@ -1796,7 +1794,7 @@ impl EditorData {
-                 let offset = self.cursor().with_untracked(|c| c.offset());
-                 let buffer = doc.buffer;
-                 let content = doc.content;
--                let send = create_ext_action(self.scope, move |item| {
-+                let send = self.scope.create_sender(move |item| {
-                     if editor.cursor().with_untracked(|c| c.offset() != offset) {
-                         return;
-                     }
-@@ -2330,16 +2328,15 @@ impl EditorData {
-             (position, rev, diagnostics)
-         });
- 
--        let send = create_ext_action(
--            self.scope,
--            move |resp: (PluginId, CodeActionResponse)| {
--                if doc.rev() == rev {
--                    doc.code_actions().update(|c| {
--                        c.insert(offset, (resp.0, resp.1.into()));
--                    });
--                }
--            },
--        );
-+        let send =
-+            self.scope
-+                .create_sender(move |resp: (PluginId, CodeActionResponse)| {
-+                    if doc.rev() == rev {
-+                        doc.code_actions().update(|c| {
-+                            c.insert(offset, (resp.0, resp.1.into()));
-+                        });
-+                    }
-+                });
- 
-         self.common.proxy.get_code_actions(
-             path,
-@@ -2473,7 +2470,7 @@ impl EditorData {
-     ) {
-         let rev = self.doc().rev();
-         let editor = self.clone();
--        let send = create_ext_action(self.scope, move |result| {
-+        let send = self.scope.create_sender(move |result| {
-             if let Ok(Ok(ProxyResponse::GetDocumentFormatting { edits })) = result {
-                 let current_rev = editor.doc().rev();
-                 if current_rev == rev {
-@@ -2517,7 +2514,7 @@ impl EditorData {
- 
-         if let DocContent::File { path, .. } = content {
-             let editor = self.clone();
--            let send = create_ext_action(self.scope, move |result| {
-+    
-```
-
-**File**: `lapce-app/src/editor/diff.rs` (modified, +2/-3)
-```diff
-@@ -3,7 +3,6 @@ use std::{rc::Rc, sync::atomic};
- use floem::{
-     ParentView, View,
-     event::listener,
--    ext_event::create_ext_action,
-     reactive::{RwSignal, Scope, SignalGet, SignalUpdate, SignalWith},
-     style::CursorStyle,
-     views::{Clip, Decorators, Empty, Label, Stack, Svg, editor::id::EditorId},
-@@ -71,7 +70,7 @@ impl DiffEditorInfo {
- 
-                     {
-                         let doc = doc.clone();
--                        let send = create_ext_action(cx, move |result| {
-+                        let send = cx.create_sender(move |result| {
-                             if let Ok(ProxyResponse::BufferHeadResponse {
-                                 content,
-                                 ..
-@@ -262,7 +261,7 @@ impl DiffEditorData {
- 
-             let send = {
-                 let right_atomic_rev = right_atomic_rev.clone();
--                create_ext_action(cx, move |changes: Option<Vec<DiffLines>>| {
-+                cx.create_sender(move |changes: Option<Vec<DiffLines>>| {
-                     let changes = if let Some(changes) = changes {
-                         changes
-                     } else {
-```
-
-**File**: `lapce-app/src/file_explorer/data.rs` (modified, +1/-2)
-```diff
-@@ -10,7 +10,6 @@ use std::{
- use floem::{
-     action::show_context_menu,
-     event::EventPropagation,
--    ext_event::create_ext_action,
-     menu::Menu,
-     reactive::{ReadSignal, RwSignal, Scope, SignalGet, SignalUpdate, SignalWith},
-     ui_events::keyboard::Modifiers,
-@@ -231,7 +230,7 @@ impl FileExplorerData {
-         let config = self.common.config;
-         let send = {
-             let path = path.to_path_buf();
--            create_ext_action(self.common.scope, move |result| {
-+            self.common.scope.create_sender(move |result| {
-                 let Ok(ProxyResponse::ReadDirResponse { mut items, .. }) = result
-                 else {
-                     done(false);
-```
-
-**File**: `lapce-app/src/global_search.rs` (modified, +1/-2)
-```diff
-@@ -1,7 +1,6 @@
- use std::{ops::Range, path::PathBuf, rc::Rc};
- 
- use floem::{
--    ext_event::create_ext_action,
-     reactive::{Memo, RwSignal, Scope, SignalGet, SignalUpdate, SignalWith},
-     ui_events::keyboard::Modifiers,
-     views::VirtualVector,
-@@ -134,7 +133,7 @@ impl GlobalSearchData {
-                 let is_regex = global_search.common.find.is_regex.get();
-                 let send = {
-                     let global_search = global_search.clone();
--                    create_ext_action(cx, move |result| {
-+                    cx.create_sender(move |result| {
-                         if let Ok(ProxyResponse::GlobalSearchResponse { matches }) =
-                             result
-                         {
-```
-
-**File**: `lapce-app/src/main_split.rs` (modified, +4/-5)
-```diff
-@@ -7,7 +7,6 @@ use std::{
- 
- use floem::{
-     action::{exec_after, save_as},
--    ext_event::create_ext_action,
-     file::{FileDialogOptions, FileInfo},
-     peniko::kurbo::{Point, Rect, Vec2},
-     reactive::{Effect, Memo, RwSignal, Scope, SignalGet, SignalUpdate, SignalWith},
-@@ -781,7 +780,7 @@ impl MainSplitData {
-             {
-                 let doc = doc.clone();
-                 let local_doc = doc.clone();
--                let send = create_ext_action(cx, move |result| {
-+                let send = cx.create_sender(move |result| {
-                     if let Ok(ProxyResponse::NewBufferResponse {
-                         content,
-                         read_only,
-@@ -868,7 +867,7 @@ impl MainSplitData {
- 
-         let send = {
-             let left = left.clone();
--            create_ext_action(self.scope, move |result| {
-+            self.scope.create_sender(move |result| {
-                 if let Ok(ProxyResponse::BufferHeadResponse { content, .. }) = result
-                 {
-                     left.init_content(Rope::from(content));
-@@ -2386,7 +2385,7 @@ impl MainSplitData {
-     /// Resolve a code action and apply its held workspace edit
-     fn resolve_code_action(&self, plugin_id: PluginId, action: CodeAction) {
-         let main_split = self.clone();
--        let send = create_ext_action(self.scope, move |edit| {
-+        let send = self.scope.create_sender(move |edit| {
-             main_split.apply_workspace_edit(&edit);
-         });
-         self.common
-@@ -2645,7 +2644,7 @@ impl MainSplitData {
-         let send = {
-             let path = path.clone();
-             let main_split = self.clone();
--            create_ext_action(self.scope, move |result| {
-+            self.scope.create_sender(move |result| {
-                 if let Ok(ProxyResponse::SaveResponse { on_disk }) = &result {
-                     doc.text_from.borrow_mut().clone_from(on_disk);
-                 }
+@@ -81,7 +81,11 @@ mod tests {
+         parser.set_language(&tree_sitter_json::language()).unwrap();
+         let tree = parser.parse("[\"a\", \"b\", 1234]", None).unwrap();
+         let array = tree.root_node().child(0).unwrap();
+-        for text in ["", "\u{5b57}\u{2192}", "\u{1f980}\u{5b57}\u{2192}\u{1f980}\u{1f980}"] {
++        for text in [
++            "",
++            "\u{5b57}\u{2192}",
++            "\u{1f980}\u{5b57}\u{2192}\u{1f980}\u{1f980}",
++        ] {
+             let rope = Rope::from(text);
+             for n in 0..array.child_count() {
+                 let node = array.child(n).unwrap();
 ```
 
 ---
 
-### Incident Patch 2: `264cb2be` (2026-12-25)
-**Commit Message**: Test quick clicks that close messages
+### Incident Patch 2: `e42b9892` (2026-12-26)
+**Commit Message**: Merge pull request #4100 from lapce/a-large-diff-is-quick
 
-**File**: `lapce-app/tests/app/tests.rs` (modified, +84/-0)
+Keep how many rows the lines of a diff take
+
+**File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -1039,6 +1039,22 @@ pub const ALL: &[Test] = &[
-         "a_message_wraps_a_long_path",
-         a_message_wraps_a_long_path,
-     ),
-+    Test::headless_only(
-+        "two_quick_clicks_on_the_x_close_two_messages",
-+        two_quick_clicks_on_the_x_close_two_messages,
-+    ),
-+    Test::headless_only(
-+        "two_quick_clicks_on_the_x_leave_the_third_message",
-+        two_quick_clicks_on_the_x_leave_the_third_message,
-+    ),
-+    Test::headless_only(
-+        "a_message_that_comes_between_two_clicks_stays",
-+        a_message_that_comes_between_two_clicks_stays,
-+    ),
-+    Test::headless_only(
-+        "a_double_click_on_a_messages_text_closes_that_one",
-+        a_double_click_on_a_messages_text_closes_that_one,
-+    ),
-     Test::headless_only(
-         "a_file_that_was_not_there_and_was_made_since_is_asked_about",
-         a_file_that_was_not_there_and_was_made_since_is_asked_about,
-@@ -9933,6 +9949,74 @@ fn an_autosave_due_as_the_file_is_deleted_does_not_write_it() {
-     assert!(messages.is_empty(), "no message: {messages:?}");
+@@ -17,6 +17,7 @@
+ - A swipe stays in the list or editor it began over, and near an axis on that axis. On Wayland the text goes on after a swipe on a touchpad
+ - The wheel over the line numbers and over the hidden lines of a diff scrolls as over the text
+ - The caret goes over the hidden lines of a diff in one step, and a jump or a find into them shows them. A diff opens with the caret on its first difference, and has a row for the empty line after a file's last line break
++- Typing in a large diff and changing its width are several times quicker
+ - When Lapce hits an internal error (a panic), it writes a `crash-*.log` file with a backtrace to its logs folder and shows a notice with the file's path
+ 
+ ### Bug Fixes
+```
+
+**File**: `lapce-app/src/doc.rs` (modified, +2/-0)
+```diff
+@@ -2663,6 +2663,8 @@ impl Styling for DocStyling {
+         self.apply_colorization(edid, style, line, &default, attrs_list);
+ 
+         let phantom_text = self.doc.phantom_text(edid, style, line);
++        // A style that changes how wide a letter is, such as bold, has to be in the key of a line
++        // in diff_counts.rs too: a diff keeps the number of a line's rows over a change of styles.
+         for line_style in self.doc.line_style(line).iter() {
+             if let Some(fg_color) = line_style.style.fg_color.as_ref() {
+                 if let Some(fg_color) = config.style_color(fg_color) {
+```
+
+**File**: `lapce-app/src/editor.rs` (modified, +36/-21)
+```diff
+@@ -102,6 +102,7 @@ use crate::{
+ };
+ 
+ pub mod diff;
++pub mod diff_counts;
+ pub mod diff_lines;
+ pub mod diff_rows;
+ pub mod diff_scroll;
+@@ -3337,24 +3338,36 @@ impl EditorData {
+         (offset, false, CursorAffinity::Backward)
+     }
+ 
+-    /// Lays out the lines a step can lead to, which can be hidden. floem would do so and take each
+-    /// for a line that is drawn, and with one above the view it would shift the view.
++    /// Lays out the lines a step can lead to, which can be hidden.
+     fn lay_out_around_carets(&self, cursor: &Cursor) {
++        self.lay_out_carets(cursor, 1);
++    }
++
++    /// Lays out the lines of a diff's carets and selections with `around` more to each side. floem
++    /// would do so when it needs them, take each for a line that is drawn, and with one above the
++    /// view it would shift the view.
++    pub fn lay_out_carets(&self, cursor: &Cursor, around: usize) {
+         let last_line = self.editor.last_line();
+-        let around = |offset: usize| {
++        let lay_out = |offset: usize| {
++            // After an edit the carets can still be those of the text before.
++            let offset = offset.min(self.editor.rope_text().len());
+             let line = self.editor.line_of_offset(offset);
+-            for line in line.saturating_sub(1)..=(line + 1).min(last_line) {
++            for line in line.saturating_sub(around)..=(line + around).min(last_line)
++            {
+                 self.editor.text_layout_trigger(line, false);
+             }
+         };
+         match &cursor.mode {
+             CursorMode::Insert(selection) => {
+                 for region in selection.regions() {
+-                    around(region.start);
+-                    around(region.end);
++                    lay_out(region.start);
++                    lay_out(region.end);
+                 }
+             }
+-            _ => around(cursor.offset()),
++            _ => {
++                lay_out(cursor.start_offset());
++                lay_out(cursor.offset());
++            }
+         }
+     }
+ 
+@@ -3430,13 +3443,8 @@ impl EditorData {
+             let went_on = (to > line) == forward;
+             match movement {
+                 Movement::Down | Movement::Up if went_on => {
+-                    let index = match forward {
+-                        true => 0,
+-                        false => {
+-                            let layout = editor.text_layout_trigger(to, false);
+-                            layout.line_count() - 1
+-                        }
+-                    };
++                    let rows = editor.text_layout_trigger(to, false).line_count();
++                    let index = if forward { 0 } else { rows - 1 };
+                     let rvline = RVLine::new(to, index);
+                     let start = ColPosition::Start;
+                     let horiz = horiz.unwrap_or(&start);
+@@ -3985,17 +3993,23 @@ pub(crate) fn compute_screen_lines(
+                     }
+                 };
+                 let first = row - index;
+-                let line_rows = lines
+-                    .iter_rvlines_init(
++                // Not as the iterator below does, which takes the line for one above the view.
++                let layout = lines.get_init_text_layout(
++                    cache_rev, config_id, &text_prov, line, false,
++                );
++                // None are left in the empty space under the line.
++                let in_view = layout.line_count().saturating_sub(index);
++                let in_view = in_view.min(shown.end - row);
++                let line_rows = (in_view > 0).then(|| {
++                    lines.iter_rvlines_init(
+                         &text_prov,
+                         cache_rev,
+                         config_id,
+-                        RVLine::new(line, 0),
++                        RVLine::new(line, index),
+                         false,
+                     )
+-                    .take_while(|info| info.rvline.line == line)
+-                    .skip(index);
+-                for vline_info in line_rows {
++                });
++                for vline_info in line_rows.into_iter().flatten().take(in_view) {
+                     let rvline = vline_info.rvline;
+                     let vline_y = ((first + rvline.line_index) * line_height) as f64;
+                     rvlines.push(rvline);
+@@ -4010,7 +4024,8 @@ pub(crate) fn compute_screen_lines(
+                 }
+                 // The next line, past the space there may be under this one.
+                 row += 1;
+-                while matches!(rows.at(side, row), Place::Line { line: l, .. } if l == line)
++                while row < shown.end
++                    && matches!(rows.at(side, row), Place::Line { line: l, .. } if l == line)
+                 {
+                     row += 1;
+                 }
+```
+
+**File**: `lapce-app/src/editor/diff.rs` (modified, +7/-2)
+```diff
+@@ -35,6 +35,7 @@ use serde::{Deserialize, Serialize};
+ 
+ use super::{
+     EditorData, EditorViewKind,
++    diff_counts::Counts,
+     diff_lines::{
+         Moved, diff_lines, hide_far_lines, hide_what_was_hidden, show_line,
+     },
+@@ -480,6 +481,7 @@ fn rows(
+     sides: [&EditorData; 2],
+ ) -> Memo<Rc<DiffRows>> {
+     let sides = sides.map(|side| {
++        let side = side.clone();
+         let editor = side.editor.clone();
+         let doc = side.doc_signal();
+         let config = side.common.config;
+@@ -488,22 +490,25 @@ fn rows(
+             let editor = editor.clone();
+             cx.create_memo(move |_| Wrap(resolved_wrap(&editor)))
+         };
++        let counts = Rc::new(RefCell::new(Counts::default()));
+         move || {
+             doc.get().cache_rev().track();
+             config.track();
+             editor.floem_style_id.track();
+             // floem's own effect may come after this.
+             editor.lines().set_wrap(wrap.get().0);
+             let editor = editor.clone();
++            let counts = counts.clone();
++            counts.borrow_mut().begin(&editor, wrap.get().0);
++            side.lay_out_carets(&side.cursor().get_untracked(), 0);
+             let last_line = editor.last_line();
+             move |line: usize| {
+                 // Until the changes of an edit are there, those before it can name lines that
+                 // are gone.
+                 if line > last_line {
+                     return 1;
+                 }
+-                // Without telling of the layout: what is made of it here is all there is to do.
+-                editor.text_layout_trigger(line, false).line_count()
++                counts.borrow_mut().rows(&editor, line)
+             }
+         }
+     });
+```
+
+**File**: `lapce-app/src/editor/diff_counts.rs` (added, +215/-0)
+```diff
+@@ -0,0 +1,215 @@
++//! How many rows the lines of an editor take, kept by what a line consists of.
++//!
++//! A line that has the same text and hints as one counted before has as many rows, so that an edit
++//! or a new colour lays out no line but those it changed. Nothing has to be told of an edit, and
++//! nothing is wrong when it is not. For another width the lines are broken anew, which takes a
++//! small part of the time that shaping their letters does.
++
++use std::{
++    collections::HashMap,
++    hash::{DefaultHasher, Hash, Hasher},
++    sync::Arc,
++};
++
++use floem::{
++    reactive::{SignalGet, SignalWith},
++    views::editor::{
++        Editor,
++        layout::TextLayoutLine,
++        phantom_text::PhantomTextLine,
++        text::WrapMethod,
++        visual_line::{ConfigId, ResolvedWrap},
++    },
++};
++use lapce_core::buffer::rope_text::RopeText;
++
++/// Where a layout breaks a line that is not wrapped: a line break, which a hint can have, and
++/// Unicode's line and paragraph separators.
++const BREAKS: [char; 3] = ['\n', '\u{2028}', '\u{2029}'];
++
++/// The lines that were asked for in the last pass, and in the one under way.
++#[derive(Default)]
++pub struct Counts {
++    /// What the shape of all lines hangs on: the config with its fonts and tabs, and whether they
++    /// are wrapped.
++    of: Option<(ConfigId, bool)>,
++    /// The width at which floem wraps a line.
++    width: f32,
++    before: HashMap<u64, Line>,
++    now: HashMap<u64, Line>,
++}
++
++struct Line {
++    layout: Arc<TextLayoutLine>,
++    width: f32,
++    rows: usize,
++}
++
++impl Counts {
++    /// Begins to count lines wrapped at `wrap`. What the last pass did not ask for goes.
++    pub fn begin(&mut self, editor: &Editor, wrap: ResolvedWrap) {
++        self.width = match editor.es.with_untracked(|style| style.wrap_method()) {
++            WrapMethod::WrapWidth { width } => width,
++            _ => editor.viewport.get_untracked().width() as f32,
++        };
++        let of = Some((editor.config_id(), wrap != ResolvedWrap::None));
++        self.before = std::mem::take(&mut self.now);
++        if self.of != of {
++            self.of = of;
++            self.before.clear();
++        }
++    }
++
++    /// The rows of `line`, which is laid out if none like it has been.
++    pub fn rows(&mut self, editor: &Editor, line: usize) -> usize {
++        let hints = editor.phantom_text(line);
++        let is_wrapped = self.of.is_some_and(|(_, is_wrapped)| is_wrapped);
++        let text = editor.rope_text();
++        let text = text.line_content(line);
++        let own_break =
++            |text: &str| text.trim_end_matches(['\r', '\n']).contains(BREAKS);
++        let breaks = || {
++            own_break(&text)
++                || hints.text.iter().any(|hint| hint.text.contains(BREAKS))
++        };
++        if !is_wrapped && !breaks() {
++            return 1;
++        }
++        let key = key(&text, &hints);
++        if let Some(line) = self.now.get(&key) {
++            return line.rows;
++        }
++        let known = self.before.remove(&key);
++        let known = known.and_then(|known| known.at(is_wrapped, self.width));
++        let counted = known.unwrap_or_else(|| {
++            // Without telling of the layout: what is made of it here is all there is to do.
++            let layout = editor.text_layout_trigger(line, false);
++            Line {
++                rows: layout.line_count(),
++                width: self.width,
++                layout,
++            }
++        });
++        self.now.entry(key).or_insert(counted).rows
++    }
++}
++
++impl Line {
++    /// The line at `width`, unless its layout is also in use elsewhere.
++    fn at(mut self, is_wrapped: bool, width: f32) -> Option<Line> {
++        if is_wrapped && self.width != width {
++            let layout = Arc::get_mut(&mut self.layout)?;
++            layout.text.set_size(width, f32::MAX);
++            self.rows = layout.line_count();
++            self.width = width;
++        }
++        Some(self)
++    }
++}
++
++/// Lines with one key have the same shape. Two that differ and have one by chance would show a
++/// line at a wrong height until it is edited.
++fn key(text: &str, hints: &PhantomTextLine) -> u64 {
++    let mut hasher = DefaultHasher::new();
++    text.hash(&mut hasher);
++    for hint in &hints.text {
++        (hint.col, &hint.text, hint.font_size).hash(&mut hasher);
++    }
++    hasher.finish()
++}
++
++#[cfg(test)]
++mod tests {
++    use std::rc::Rc;
++
++    use floem::headless::TestRoot;
++    use floem::{
++        kurbo::Rect,
++        prelude::SignalUpdate,
++        reactive::Scope,
++        views::editor::{text::SimpleStyling, text_document::TextDocument},
++    };
++
++    use super::*;
++
++    const LINES: usize = 60;
++
++    fn editor(cx: Scope) -> Editor {
++        let line = |n: usize| match n % 4 {
++            0 => format!("{n} {}\n", "words that go on and on ".repeat(n)),
++            1 => format!("\t\t{n}\t{}\n", "of a line\t".repeat(8)),
++            2 => format!("{}{n}{}\n", " ".repea
+```
+
+**File**: `lapce-app/tests/app/diff.rs` (modified, +96/-5)
+```diff
+@@ -6,7 +6,10 @@ use floem::{
+     kurbo::{Point, Rect, Vec2},
+     reactive::{SignalGet, SignalUpdate, SignalWith},
+     ui_events::keyboard::Modifiers,
+-    views::editor::{view::DiffSectionKind, visual_line::RVLine},
++    views::editor::{
++        view::DiffSectionKind,
++        visual_line::{RVLine, TextLayoutProvider},
++    },
+ };
+ use lapce_app::{
+     command::{CommandKind, InternalCommand, LapceCommand},
+@@ -566,6 +569,11 @@ fn edit_lines(lapce: &mut Lapce, right: bool, out: Range<usize>, text: String) {
  }
  
-+/// Shows `texts` as messages, in order.
-+fn show_messages(lapce: &mut Lapce, texts: &'static [&'static str]) {
-+    with_first_tab(lapce, move |tab| {
-+        for text in texts {
-+            tab.common.show_error("Said", text.to_string());
-+        }
-+    });
+ fn give_hints(lapce: &mut Lapce, right: bool, lines: Vec<usize>) {
++    let label = ": a hint as long as can be ".repeat(3);
++    give_hints_of(lapce, right, lines, label);
++}
++
++fn give_hints_of(lapce: &mut Lapce, right: bool, lines: Vec<usize>, label: String) {
+     diff_editor(lapce, move |diff| {
+         let doc = if right { &diff.right } else { &diff.left }.doc();
+         let text = doc.buffer.get_untracked();
+@@ -574,9 +582,7 @@ fn give_hints(lapce: &mut Lapce, right: bool, lines: Vec<usize>) {
+             let start = text.offset_of_line(line);
+             let hint = InlayHint {
+                 position: text.offset_to_position(start),
+-                label: InlayHintLabel::String(
+-                    ": a hint as long as can be ".repeat(3),
+-                ),
++                label: InlayHintLabel::String(label.clone()),
+                 kind: None,
+                 text_edits: None,
+                 tooltip: None,
+@@ -704,7 +710,9 @@ fn stays_level_over_any_change(seed: u64) {
+                         Side::Left => &diff.left.editor,
+                         Side::Right => &diff.right.editor,
+                     };
+-                    editor.text_layout(line).line_count()
++                    // Kept nowhere: floem would not lay the line out itself any more.
++                    let wrap = editor.lines().wrap();
++                    editor.new_text_layout(line, 0, wrap).line_count()
+                 });
+                 let hides_caret = |editor: &EditorData, side: Side| {
+                     let editor = &editor.editor;
+@@ -753,6 +761,11 @@ pub fn a_diff_stays_level_over_changes_and_a_far_undo() {
+     stays_level_over_any_change(14_912_788_301_776_526_209);
+ }
+ 
++/// Lines come into view above those that were there, and are laid out then.
++pub fn a_diff_stays_level_over_lines_that_come_into_view() {
++    stays_level_over_any_change(2_541_360_246_100_669_508);
++}
++
+ pub fn a_diff_stays_level_over_other_changes() {
+     stays_level_over_any_change(0x9e37_79b9_7f4a_7c15);
+ }
+@@ -1694,6 +1707,35 @@ pub fn a_caret_far_down_a_wrapped_line_comes_into_view() {
+     assert!(
+         y > sides.view[1].y0 - 0.5 && y + sides.line_height < sides.view[1].y1 + 0.5
+     );
++    let in_view = (sides.view[1].height() / sides.line_height) as usize;
++    assert!(
++        rows.len() <= in_view + 3,
++        "{} rows of {in_view}",
++        rows.len()
++    );
++}
++
++pub fn a_letter_in_a_diff_lays_out_no_line_far_away() {
++    let [left, right] = ["was", "now"].map(long_and_short);
++    let mut lapce = open_two_files(&left, &right, 1100, 700);
++    let far_is_laid_out = |lapce: &Lapce| {
++        diff_editor(lapce, |diff| {
++            [&diff.left, &diff.right].map(|side| {
++                let editor = &side.editor;
++                let rev = side.doc().cache_rev.get_untracked();
++                let lines = editor.lines();
++                let config = editor.config_id();
++                lines.try_get_text_layout(rev, config, 128).is_some()
++            })
++        })
++    };
++    put_caret(&mut lapce, 3, 0);
++    lapce.type_text("a");
 +    lapce.settle();
++    assert!(!far_is_laid_out(&lapce)[1], "after a letter");
++    resized_window_layout(&mut lapce, 1000, 700);
++    assert_eq!(far_is_laid_out(&lapce), [false; 2], "at another width");
++    assert_level(&sides(&lapce), "at another width");
+ }
+ 
+ /// Sets the offset by hand that a view can have where its text ends, since layouts are of 32 bits.
+@@ -1815,3 +1857,52 @@ pub fn a_diff_goes_back_to_the_row_it_was_at_within_a_line() {
+     resized_window_layout(&mut lapce, 900, 1100);
+     assert_eq!(into_line(&lapce, 74, 4), 0.0);
+ }
++
++/// How many rows the right side's `line` is drawn on.
++fn rows_drawn(sides: &Sides, line: usize) -> usize {
++    sides.drawn[1].iter().filter(|row| row.0 == line).count()
 +}
 +
-+/// The middle of the X of the first message.
-+fn first_messages_x(lapce: &mut Lapce) -> (f64, f64) {
-+    let outline = lapce.snapshot();
-+    let title = find_node(&outline, "Label value=\"Said\"").and_then(bounds);
-+    let (left, top, _, height) = title.expect("a message");
-+    let x = nodes(&outline)
-+        .filter(|node| node.trim_start().starts_with("Button \"Close\""))
-+        .filter_map(bounds)
-+        .find(|(x, y, _, _)| *x > left && (*y - top).abs() < height)
-+        .unwrap_or_else(|| panic!("no X in\n{outline}"));
-+    (x.0 + x.2 / 2.0, x.1 + x.3 / 2.0)
-+}
-+
-+fn two_quick_clicks_on_the_x_close_two_messages() {
-+    let mut lapce = Lapce::start(two_files());
-+    show_messages(&mut lapce, &["one", "two"]);
-+    let (x, y) = first_messages_x(&mut lapce);
-+    lapce.click_at(x, y);
-+    lapce.click_at(x, y);
-+    lapce.settle();
-+    assert!(messages(&lapce).is_empty(), "{:?}", messages(&lapce));
-+}
-+
-+fn two_quick_clicks_on_the_x_leave_the_third_message() {
-+    let mut lapce = Lapce::start(two_files());
-+    show_messages(&mut lapce, &["one", "two", "three"]);
-+    let (x, y) = first_messages_x(&mut lapce);
-+    lapce.click_at(x, y);
-+    lapce.click_at(x, y);
-+    lapce.settle();
-+    assert_eq!(messages(&lapce), ["three"]);
-+}
-+
-+fn a_message_that_comes_between_two_clicks_stays() {
-+    let mut lapce = Lapce::start(two_files());
-+    show_messages(&mut lapce, &["one", "two"]);
-+    let (x, y) = first_messages_x(&mut lapce);
-+    lapce.click_at(x, y);
-+    show_messages(&mut lapce, &["three"]);
-+    lapce.click_at(x, y);
-+    lapce.settle();
-+    assert_eq!(messages(&lapce), ["three"]);
-+}
-+
-+fn a_double_click_on_a_messages_text_closes_that_one() {
-+    let mut lapce = Lapce::start(two_files());
-+    show_messages(&mut lapce, &["one", "two", "three"]);
-+    let outline = lapce.snapshot();
-+    let text = find_node(&outline, "Label value=\"two\"").and_then(bounds);
-+    let (x, y, width, height) = text.expect("the text");
-+    let middle = (x + width / 2.0, y + height / 2.0);
-+    lapce.click_at(middle.0, middle.1);
-+    assert_eq!(messages(&lapce), ["one", "two", "three"], "after one click");
-+    lapce.click_at(middle.0, middle.1);
-+    lapce.settle();
-+    assert_eq!(messages(&lapce), ["one", "three"]);
-+}
-+
- fn messages(lapce: &Lapce) -> Vec<String> {
-     read_first_tab(lapce, |tab| {
-         use floem::reactive::SignalGet;
++/// The layout breaks a line at these for all that it does not wrap.
++pub fn a_diff_that_does_not_wrap_has_the_rows_of_line_separators() {
++    let text = |changed: &str| {
++        let line = |n: usize| match n {
++            2 => "two\u{2028}rows\n".to_string(),
++            4 => "three\u{2029}rows\u{2028}here\n".to_string(),
++            6 => format!("{changed}\n"),
++            n => format!("line {n} {}\n", "that is long ".repeat(20)),
++        };
++        (0..9).map(line).collect::<String>()
++    };
++    let settings = "[editor]\nwrap-style = \"none\"\n";
++    let [left, right] = ["was", "now"].map(text);
++    let mut lapce = open_
+```
+
+**File**: `lapce-app/tests/app/tests.rs` (modified, +4/-0)
+```diff
+@@ -904,6 +904,10 @@ pub const ALL: &[Test] = &[
+     Test::headless_only("a_letter_typed_into_a_wrapped_diff_leaves_its_sides_level", diff::a_letter_typed_into_a_wrapped_diff_leaves_its_sides_level),
+     Test::headless_only("a_drag_over_a_bar_selects_what_the_pointer_has_passed", diff::a_drag_over_a_bar_selects_what_the_pointer_has_passed),
+     Test::headless_only("a_diff_has_a_row_for_the_empty_line_at_its_end", diff::a_diff_has_a_row_for_the_empty_line_at_its_end),
++    Test::headless_only("a_diff_that_wraps_at_a_fixed_width_stands_level", diff::a_diff_that_wraps_at_a_fixed_width_stands_level),
++    Test::headless_only("a_diff_that_does_not_wrap_has_the_rows_of_line_separators", diff::a_diff_that_does_not_wrap_has_the_rows_of_line_separators),
++    Test::headless_only("a_diff_stays_level_over_lines_that_come_into_view", diff::a_diff_stays_level_over_lines_that_come_into_view),
++    Test::headless_only("a_letter_in_a_diff_lays_out_no_line_far_away", diff::a_letter_in_a_diff_lays_out_no_line_far_away),
+     Test::headless_only("a_file_that_the_head_does_not_have_keeps_it_when_that_is_told_late", diff::a_file_that_the_head_does_not_have_keeps_it_when_that_is_told_late),
+     Test::headless_only("an_edit_that_leaves_the_rows_as_they_are_moves_the_first_line_too", diff::an_edit_that_leaves_the_rows_as_they_are_moves_the_first_line_too),
+     Test::headless_only("a_zoomed_diff_keeps_its_first_line_at_another_width", diff::a_zoomed_diff_keeps_its_first_line_at_another_width),
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #4077** (2026-12-25): Fix dropping a tab that was closed while dragged (@dzhou121)
-- **PR #4076** (2026-12-25): Fix a crash on closing messages with quick clicks (@dzhou121)
-- **PR #4075** (2026-12-25): Use floem's new names (@dzhou121)
-- **PR #4074** (2026-12-25): Wrap the text of a question and of a message (@dzhou121)
-- **PR #4073** (2026-12-25): Show every error that the status line counts (@dzhou121)
-- **PR #4072** (2026-12-25): Hold a save's line endings by a test, and wait where two tests did not (@dzhou121)
+- **PR #4127** (2026-12-26): Fix a crash on an undo around a line deleted before (@dzhou121)
+- **PR #4120** (2026-12-26): Search by whole letters, and to an end (@dzhou121)
+- **PR #4118** (2026-12-26): Fix a crash on typing quickly into a coloured file with wide letters (@dzhou121)
+- **PR #4117** (2026-12-26): Keep the first line in view over all that is not a scroll (@dzhou121)
+- **PR #4116** (2026-12-26): Keep a diff's sides level after a jump to a hidden line (@dzhou121)
+- **PR #4115** (2026-12-26): Keep an editor's place near its end when the window gets higher (@dzhou121)
 
 ---
 
@@ -2171,32 +2343,41 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Make channels to the UI thread by Scope::create_sender
+## X. Never panic where tree-sitter reads the text
 
 **RULE**:
-When implementing operations in `lapce-app/src/app.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lapce/lapce. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `lapce-core/src/syntax/mod.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lapce/lapce. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `5930b23a`: Make channels to the UI thread by Scope::create_sender. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a1ca8f24`: Never panic where tree-sitter reads the text. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `lapce-app/src/app.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `lapce-core/src/syntax/mod.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        let send = cx.create_sender(move |updated| {
+                &mut |byte, _| util::bytes_from(source, byte),
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    ext_event::create_ext_action,
-        let send = create_ext_action(cx, move |updated| {
+                &mut |byte, _| {
+                    if byte <= source.len() {
+                        source
+                            .iter_chunks(byte..)
+                            .next()
+                            .map(|s| s.as_bytes())
+                            .unwrap_or(&[])
+                    } else {
+                        &[]
+                    }
+                },
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5930b23a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a1ca8f24` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
