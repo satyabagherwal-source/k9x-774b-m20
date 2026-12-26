@@ -2,16 +2,16 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-26T21:50:10.743Z",
+  "updated_at": "2026-12-26T22:09:54.482Z",
   "stats": {
-    "total_discovered": 23071,
-    "approved_pending_harvest": 21943,
+    "total_discovered": 23077,
+    "approved_pending_harvest": 21949,
     "harvested_count": 0,
     "rejected_count": 1128,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 21893,
+      "COMMUNITY_AND_EXPERT": 21898,
       "OFFICIAL_DOCUMENTATION": 693,
-      "STANDARDS_AND_SPECIFICATIONS": 263,
+      "STANDARDS_AND_SPECIFICATIONS": 264,
       "ENGINEERING_BLOGS": 16,
       "SECURITY_ADVISORIES": 182,
       "LEGAL_AND_REGULATORY": 6,
@@ -499698,6 +499698,138 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/bee-san-ciphey-learnings.md",
         "fileName": "bee-san-ciphey-learnings.md"
+      }
+    },
+    "SRC-DF2C22E2BF16": {
+      "id": "SRC-DF2C22E2BF16",
+      "url": "https://github.com/RunanywhereAI/runanywhere-sdks",
+      "title": "https://github.com/RunanywhereAI/runanywhere-sdks",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-26T22:09:49.412Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/runanywhereai-runanywhere-sdks-learnings.md",
+        "fileName": "runanywhereai-runanywhere-sdks-learnings.md"
+      }
+    },
+    "SRC-CBF879D70472": {
+      "id": "SRC-CBF879D70472",
+      "url": "https://redirect.github.com/rust-lang/rust/compare/1.100.1...1.101.0",
+      "title": "https://redirect.github.com/rust-lang/rust/compare/1.100.1...1.101.0",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-26T22:09:53.221Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rustls-rustls-learnings.md",
+        "fileName": "rustls-rustls-learnings.md"
+      }
+    },
+    "SRC-D6C8A6DA8123": {
+      "id": "SRC-D6C8A6DA8123",
+      "url": "https://redirect.github.com/rust-lang/rust/pull/157273",
+      "title": "https://redirect.github.com/rust-lang/rust/pull/157273",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-26T22:09:53.550Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rustls-rustls-learnings.md",
+        "fileName": "rustls-rustls-learnings.md"
+      }
+    },
+    "SRC-6978ECAF34BF": {
+      "id": "SRC-6978ECAF34BF",
+      "url": "https://redirect.github.com/rust-lang/rust/pull/159744",
+      "title": "https://redirect.github.com/rust-lang/rust/pull/159744",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-26T22:09:53.868Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rustls-rustls-learnings.md",
+        "fileName": "rustls-rustls-learnings.md"
+      }
+    },
+    "SRC-5A99BDE52E23": {
+      "id": "SRC-5A99BDE52E23",
+      "url": "https://redirect.github.com/rust-lang/rust/pull/160186",
+      "title": "https://redirect.github.com/rust-lang/rust/pull/160186",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-26T22:09:54.171Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rustls-rustls-learnings.md",
+        "fileName": "rustls-rustls-learnings.md"
+      }
+    },
+    "SRC-44FB24F763F3": {
+      "id": "SRC-44FB24F763F3",
+      "url": "https://www.rfc-editor.org/info/rfc9846",
+      "title": "https://www.rfc-editor.org/info/rfc9846",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "STANDARDS_AND_SPECIFICATIONS",
+      "authorityTier": "CANONICAL_STANDARD",
+      "trustScore": 0.98,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-26T22:09:54.482Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rustls-rustls-learnings.md",
+        "fileName": "rustls-rustls-learnings.md"
       }
     }
   }

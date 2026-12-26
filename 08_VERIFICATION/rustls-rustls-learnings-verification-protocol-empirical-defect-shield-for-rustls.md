@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-20T19:50:16.973Z",
+  "timestamp": "2026-12-26T22:09:55.107Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-rustls-rustls-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [rustls-rustls-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-20T19:50:16.973Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-26T22:09:55.107Z`  
 > **Learning ID**: `LEARN-EVO-rustls-rustls-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/rustls-rustls-learnings.md`  
 > **Source**: github ([https://github.com/rustls/rustls](https://github.com/rustls/rustls))  
-> **Source Version**: `b99155a4`  
+> **Source Version**: `2ca1df77`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-20T19:50:07.661Z  
+> **Timestamp**: 2026-12-26T22:08:54.684Z  
 > **Learning ID**: `learn-github-rustls-rustls`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/rustls-rustls-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/rustls/rustls](https://github.com/rustls/rustls))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-20T19:50:07.656Z  
+> **Harvest Timestamp**: 2026-12-26T22:08:54.678Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: A modern TLS library in Rust
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 7954 stars
+- **Stars / Engagement**: 7964 stars
 
 ---
 
@@ -1321,7 +1321,7 @@ impl ConnectionOutput for ConnectionOutputs {
     fn handle(&mut self, ev: OutputEvent<'_>) {
         match ev {
             OutputEvent::ApplicationProtocol(protocol) => {
-                self.alpn_protocol = Some(ApplicationProtocol::from(protocol.as_ref()).to_owned())
+                self.alpn_protocol = Some(protocol.to_owned())
             }
             OutputEvent::CipherSuite(suite) => self.suite = Some(suite),
             OutputEvent::EarlyExporter(exporter) => self.early_exporter = Some(exporter),
@@ -1386,7 +1386,9 @@ pub(crate) fn maybe_send_fatal_alert(
 #[derive(Debug, PartialEq, Clone, Copy)]
 #[non_exhaustive]
 pub enum HandshakeKind {
-    /
+    /// A full handshake.
+    ///
+    ///
 ```
 
 ### Core Architecture Module: `admin/threads-seq.rs`
@@ -1674,7 +1676,7 @@ pub(crate) fn config(
         cfg.alpn_protocols = opts
             .protocols
             .iter()
-            .map(|proto| ApplicationProtocol::from(proto.as_bytes()).to_owned())
+            .map(|proto| ApplicationProtocol::try_from(proto.clone()).unwrap())
             .collect();
     }
 
@@ -1822,7 +1824,7 @@ impl client::ClientCredentialResolver for MultipleClientCredentialResolver {
                 }
 
                 // if the server sends any issuer hints, respect them
-                if cert.must_match_issuer && !cert.any
+                if cert.must_match_issuer && !cert.any_
 ```
 
 ### Core Architecture Module: `bogo/src/compress.rs`
@@ -2268,17 +2270,13 @@ fn exec(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #3550** (2026-12-20): **docs: resolve links to dependencies with `-Zrustdoc-map`**
-  *Symptoms*: With `--no-deps`, rustdoc has no location for items in other crates, so the link to `pki_types::PrivateKeyDer` in the howto was emitted verbatim as a relative URL and failed the link check.  `-Zrustdoc-map` makes cargo point such links at docs.rs, as docs.rs itself does.  This fixes eg https://github.com/rustls/rustls/actions/runs/50618656629 and should fix https://rustls.dev/docs/ which has been stuck in time for a couple of months.
-  **Post-Mortem & Fix Analysis**:
-  >   # Benchmark results  ## Instruction counts    #### Significant differences    ⚠️ There are significant instruction count differences  <details> <summary>Click to expand</summary>  | Scenario | Baseline | Candidate | Diff | Threshold | | --- | ---: | ---: | ---: | ---: | | handshake_no_resume_aws_lc_rs_1.3_ecdsap256_aes_server | 1331028 | 1335245 | ⚠️ [4217](https://bench.rustls.dev/comparisons/f200f5bc172ff4721796cd3827511fed27243225:0a73c5c48fb871536644e90eb0dd9e23237934e9/cachegrind-diff/handshake_no_resume_aws_lc_rs_1.3_ecdsap256_aes_server) (0.32%) | 0.20% |   </details>    #### Other differences    <details> <summary>Click to expand</summary>  | Scenario | Baseline | Candidate | Diff | Threshold | | --- | ---: | ---: | ---: | ---: | | handshake_no_resume_aws_lc_rs_1.3_ecdsap384_chacha_client | 9419592 | 9482440 | [62848](https://bench.rustls.dev/comparisons/f200f5bc172ff4721796cd3827511fed27243225:0a73c5c48fb871536644e90eb0dd9e23237934e9/cacheg
-  > ## [Codecov](https://app.codecov.io/gh/rustls/rustls/pull/3550?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=rustls) Report :white_check_mark: All modified and coverable lines are covered by tests. :white_check_mark: Project coverage is 96.04%. Comparing base ([`f200f5b`](https://app.codecov.io/gh/rustls/rustls/commit/f200f5bc172ff4721796cd3827511fed27243225?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=rustls)) to head ([`0a73c5c`](https://app.codecov.io/gh/rustls/rustls/commit/0a73c5c48fb871536644e90eb0dd9e23237934e9?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=rustls)).  <details><summary>Additional details and impacted files</summary>    ```diff @@           Coverage Diff           @@ ##             main    #3550   +/-   ## ======================================= 
+- **Issue #3560** (2026-12-26): **Update dependency rust to 1.101**
+  *Symptoms*: > [!IMPORTANT] Mend-hosted Renovate will be moving to a proxy for Maven Central in early 2027. > >Learn more [about why we're making the change, and the dates we're currently targeting in the announcement thread](https://redirect.github.com/renovatebot/renovate/discussions/48599). <hr>  This PR contains the following updates:  | Package | Type | Update | Change | |---|---|---|---| | [rust](https://rust-lang.org/) ([source](https://redirect.github.com/rust-lang/rust), [changelog](https://redirect.github.com/rust-lang/rust/blob/main/RELEASES.md)) | uses-with | minor | `1.85` → `1.101` |  ---  ### Release Notes  <details> <summary>rust-lang/rust (rust)</summary>  ### [`v1.101.0`](https://redirect.github.com/rust-lang/rust/blob/HEAD/RELEASES.md#Version-11010-2026-12-24)  [Compare Source](https://redirect.github.com/rust-lang/rust/compare/1.100.1...1.101.0)  \==========================  <a id="1.101.0-Language"></a>  ## Language  - [Stabilize the `#[optimize]` attribute](https://redirect.github.com/rust-lang/rust/pull/157273), which lets you hint the compiler to optimize an individual function for `size` or `speed`, or to reduce optimizations with `none` (similar to `-Copt-level=0`). The attribute also applies to closures defined inside the annotated function. - [Allow unary operand types to be inferred later](https://redirect.github.com/rust-lang/rust/pull/159744) - [Implement `Fn` traits for safe functions of any ABI](https://redirect.github.com/rust-lang/rust/pull/160186) - [St
 
-- **Issue #3549** (2026-12-20): **Reenable tests needing test provider hashing**
-  *Symptoms*: adac144b5 could/should have enabled these.
+- **Issue #3553** (2026-12-22): **Call to Action: Please open `rustls` to opt-in extensibility for censorship-resistance volunteers**
+  *Symptoms*: ### Summary > I am asking the `rustls` maintainers to take a principled look at our architecture and make room for controlled, opt-in extensibility—not as a theoretical wish list, but as an urgent appeal to support volunteer engineers helping people under severe network censorship.  ### The Appeal > Across the world, authoritarian firewalls still cut off entire populations from independent news, education, medicine, and basic human contact. People living inside those walls are not asking for convenience; they are trying to reach reality.  > A small number of unpaid volunteers are carrying much of that weight on the technical side—projects like `sing-box` and adjacent Rust networking efforts—racing to keep resilient transports alive while Rust itself becomes the foundation of modern systems work. Right now, they are forced to maintain fragile forks, duplicate cryptography, or stay stuck on older stacks just to experiment with `ClientHello` shaping, TLS fingerprinting, or REALITY-style handshakes.  > No technology is ever finished or pure in isolation. Security by default matters—and nobody is asking you to weaken `rustls`'s defaults. What we are pleading for is moral and engineering imagination: leave a clearly marked, opt-in door (behind explicit flags, unsafe/expert boundaries, or separate modules) so `rustls`'s safety and auditability can actually reach the people who need it most.  ### What We Are Asking `rustls` to Commit To - Keep the front door locked by default: Zero r
   **Post-Mortem & Fix Analysis**:
-  >   # Benchmark results  ## Instruction counts    #### Significant differences    ⚠️ There are significant instruction count differences  <details> <summary>Click to expand</summary>  | Scenario | Baseline | Candidate | Diff | Threshold | | --- | ---: | ---: | ---: | ---: | | handshake_no_resume_aws_lc_rs_1.3_ecdsap384_aes_server | 2262849 | 2257615 | ✅ [-5234](https://bench.rustls.dev/comparisons/8745f772473f5959cb97b003a5150e799fc1ec71:89aea6bde0e048efe23abf4b2d546cff6cbf588a/cachegrind-diff/handshake_no_resume_aws_lc_rs_1.3_ecdsap384_aes_server) (-0.23%) | 0.20% |   </details>    #### Other differences    <details> <summary>Click to expand</summary>  | Scenario | Baseline | Candidate | Diff | Threshold | | --- | ---: | ---: | ---: | ---: | | handshake_no_resume_aws_lc_rs_1.2_rsa_aes_server | 12396174 | 12361365 | [-34809](https://bench.rustls.dev/comparisons/8745f772473f5959cb97b003a5150e799fc1ec71:89aea6bde0e048efe23abf4b2d546cff6cbf588a/cachegrind-
-  > ## [Codecov](https://app.codecov.io/gh/rustls/rustls/pull/3549?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=rustls) Report :white_check_mark: All modified and coverable lines are covered by tests. :white_check_mark: Project coverage is 96.04%. Comparing base ([`8745f77`](https://app.codecov.io/gh/rustls/rustls/commit/8745f772473f5959cb97b003a5150e799fc1ec71?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=rustls)) to head ([`89aea6b`](https://app.codecov.io/gh/rustls/rustls/commit/89aea6bde0e048efe23abf4b2d546cff6cbf588a?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=rustls)).  <details><summary>Additional details and impacted files</summary>    ```diff @@           Coverage Diff           @@ ##             main    #3549   +/-   ## ======================================= 
+  > You do not have to use an LLM to express your feelings.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2295,36 +2293,376 @@ fn exec(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b99155a4` (2026-12-20)
-**Commit Message**: docs: resolve links to dependencies with `-Zrustdoc-map`
+### Incident Patch 1: `2ca1df77` (2026-12-19)
+**Commit Message**: Avoid extra allocation and encoding for binder computation
 
-With `--no-deps`, rustdoc has no location for items in other crates,
-so the link to `pki_types::PrivateKeyDer` in the howto was emitted
-verbatim as a relative URL and failed the link check.
-
-`-Zrustdoc-map` makes cargo point such links at docs.rs, as docs.rs
-itself does.
-
-**File**: `.github/workflows/docs.yml` (modified, +1/-1)
+**File**: `rustls/src/client/ech.rs` (modified, +6/-3)
 ```diff
-@@ -40,7 +40,7 @@ jobs:
+@@ -755,12 +755,15 @@ impl EchState {
+         let payload = match resuming.as_ref() {
+             // If we're resuming, we need to update the PSK binder in the inner hello.
+             Some(resuming) => {
+-                let mut chp = HandshakeMessagePayload(HandshakePayload::ClientHello(inner_hello));
+                 let key_schedule =
+                     KeyScheduleEarlyClient::new(resuming.suite, resuming.secret.bytes())?;
+-                tls13::fill_in_psk_binder(&key_schedule, &self.inner_hello_transcript, &mut chp);
++                let payload = tls13::fill_in_psk_binder(
++                    &key_schedule,
++                    &self.inner_hello_transcript,
++                    inner_hello,
++                );
+                 self.early_data_key_schedule = Some(key_schedule);
+-                MessagePayload::handshake(chp)
++                payload
+             }
+             None => MessagePayload::handshake(HandshakeMessagePayload(
+                 HandshakePayload::ClientHello(inner_hello),
+```
+
+**File**: `rustls/src/client/hs.rs` (modified, +2/-6)
+```diff
+@@ -906,12 +906,8 @@ fn emit_client_hello_for_retry(
+         (_, Some(tls13_session)) => {
+             let key_schedule =
+                 KeyScheduleEarlyClient::new(tls13_session.suite, tls13_session.secret.bytes())?;
+-            let mut chp = HandshakeMessagePayload(HandshakePayload::ClientHello(chp_payload));
+-            tls13::fill_in_psk_binder(&key_schedule, &transcript_buffer, &mut chp);
+-            (
+-                MessagePayload::handshake(chp),
+-                Some((tls13_session.suite, key_schedule)),
+-            )
++            let payload = tls13::fill_in_psk_binder(&key_schedule, &transcript_buffer, chp_payload);
++            (payload, Some((tls13_session.suite, key_schedule)))
+         }
  
-       - name: cargo doc
-         # keep features in sync with Cargo.toml `[package.metadata.docs.rs]` section
--        run: cargo doc --locked --features brotli,std,tracing,zlib --no-deps --package rustls
-+        run: cargo doc --locked --features brotli,std,tracing,zlib --no-deps --package rustls -Zrustdoc-map
-         env:
-           RUSTDOCFLAGS: -Dwarnings --cfg=rustls_docsrs --html-after-content tag.html
+         // No early key schedule in other cases.
+```
+
+**File**: `rustls/src/client/tls13.rs` (modified, +16/-27)
+```diff
+@@ -41,9 +41,9 @@ use crate::hash_hs::{HandshakeHash, HandshakeHashBuffer};
+ use crate::key_log::KeyLog;
+ use crate::msgs::{
+     CERTIFICATE_MAX_SIZE_LIMIT, CertificatePayloadTls13, ChangeCipherSpecPayload, ClientExtensions,
+-    Codec, EchConfigPayload, EncryptedExtensions, ExtensionType, HandshakeMessagePayload,
+-    HandshakePayload, KeyShareEntry, KeyUpdateRequest, MaybeEmpty, Message, MessagePayload,
+-    NewSessionTicketPayloadTls13, PresharedKeyBinder, PresharedKeyIdentity, PresharedKeyOffer,
++    ClientHelloPayload, Codec, EchConfigPayload, EncryptedExtensions, ExtensionType,
++    HandshakeMessagePayload, HandshakePayload, KeyShareEntry, KeyUpdateRequest, MaybeEmpty,
++    Message, MessagePayload, NewSessionTicketPayloadTls13, PresharedKeyIdentity, PresharedKeyOffer,
+     ServerHelloPayload, SizedPayload,
+ };
+ use crate::sealed::Sealed;
+@@ -463,32 +463,21 @@ impl KeyExchangeChoice {
+ pub(super) fn fill_in_psk_binder(
+     key_schedule: &KeyScheduleEarlyClient,
+     transcript: &HandshakeHashBuffer,
+-    hmp: &mut HandshakeMessagePayload<'_>,
+-) {
++    ch: ClientHelloPayload,
++) -> MessagePayload<'static> {
+     // The binder is calculated over the clienthello, but doesn't include itself or its
+     // length, or the length of its container.
+-    let binder_plaintext = hmp.encoding_for_binder_signing();
+-    let handshake_hash = transcript.hash_given(key_schedule.hash(), &binder_plaintext);
+-
+-    // Run a fake key_schedule to simulate what the server will do if it chooses
+-    // to resume.
+-    let real_binder = key_schedule.resumption_psk_binder_key_and_sign_verify_data(&handshake_hash);
+-
+-    if let HandshakePayload::ClientHello(ch) = &mut hmp.0 {
+-        if let Some(PresharedKeyOffer {
+-            binders,
+-            identities,
+-        }) = &mut ch.preshared_key_offer
+-        {
+-            // the caller of this function must have set up the desired identity, and a
+-            // matching (dummy) binder; or else the binder we compute here will be incorrect.
+-            // See `prepare_resumption()`.
+-            debug_assert_eq!(identities.len(), 1);
+-            debug_assert_eq!(binders.len(), 1);
+-            debug_assert_eq!(binders[0].as_ref().len(), real_binder.as_ref().len());
+-            binders[0] = PresharedKeyBinder::from(real_binder.as_ref().to_vec());
+-        }
+-    };
++    //
++    // The caller of this function must have set up the desired identity, and a
++    // matching (dummy) binder; or else the binder we compute here will be incorrect.
++    // See `prepare_resumption()`.
++    MessagePayload::client_hello_with_binder(ch, |binder_plaintext| {
++        let handshake_hash = transcript.hash_given(key_schedule.hash(), binder_plaintext);
++
++        // Run a fake key_schedule to simulate what the server will do if it chooses
++        // to resume.
++        key_schedule.resumption_psk_binder_key_and_sign_verify_data(&handshake_hash)
++    })
+ }
  
+ pub(super) fn prepare_resumption(
+```
+
+**File**: `rustls/src/msgs/mod.rs` (modified, +43/-9)
+```diff
+@@ -35,6 +35,7 @@ use alloc::boxed::Box;
+ use alloc::vec::Vec;
+ 
+ use crate::crypto::cipher::{EncodableVersion, Payload, Record, RecordError};
++use crate::crypto::hmac::PublicTag;
+ use crate::enums::{ContentType, ContentTypeName, HandshakeType, ProtocolVersion};
+ use crate::error::{AlertDescription, InvalidMessage};
+ use crate::verify::DigitallySignedStruct;
+@@ -281,6 +282,48 @@ pub(crate) enum MessagePayload<'a> {
+ }
+ 
+ impl<'a> MessagePayload<'a> {
++    /// Like [`Self::handshake()`], for a ClientHello whose PSK binder covers its own encoding.
++    ///
++    /// This combines encoding the message with computing the binder over it.  The binder is
++    /// patched into the encoding (it is always at the end), as well as being edited into `ch`.
++    ///
++    /// `ch` must offer exactly one PSK, with a placeholder binder of the final length.
++    ///
++    /// `compute_binder` is given the encoding of `ch` up to the binders list, and returns
++    /// the real binder.  It is not called if `ch` has no PSK offer.
++    pub(crate) fn client_hello_with_binder(
++        ch: ClientHelloPayload,
++        compute_binder: impl FnOnce(&[u8]) -> PublicTag,
++    ) -> Self {
++        let mut parsed = HandshakeMessagePayload(HandshakePayload::ClientHello(ch));
++        let mut encoded = parsed.encoding();
++
++        let offer = match &mut parsed.0 {
++            HandshakePayload::ClientHello(ch) => ch.preshared_key_offer.as_mut(),
++            _ => None,
++        };
++
++        if let Some(offer) = offer {
++            let plaintext_len = encoded
++                .len()
++                .saturating_sub(offer.encoded_binders_len());
++            let binder = compute_binder(&encoded[..plaintext_len]);
++            let binder = binder.as_ref();
++
++            debug_assert_eq!(offer.identities.len(), 1);
++            debug_assert_eq!(offer.binders.len(), 1);
++            debug_assert_eq!(offer.binders[0].as_ref().len(), binder.len());
++            let placeholder = encoded.len() - binder.len();
++            encoded[placeholder..].copy_from_slice(binder);
++            offer.binders[0] = PresharedKeyBinder::from(binder.to_vec());
++        }
++
++        Self::Handshake {
++            encoded: Payload::new(encoded),
++            parsed,
++        }
++    }
++
+     pub(crate) fn encode(&self, bytes: &mut Vec<u8>) {
+         match self {
+             Self::Alert(x) => x.encode(bytes),
+@@ -496,15 +539,6 @@ impl<'a> HandshakeMessagePayload<'a> {
+             })
+     }
+ 
+-    pub(crate) fn encoding_for_binder_signing(&self) -> Vec<u8> {
+-        let mut ret = self.encoding();
+-        let ret_len = ret
+-            .len()
+-            .saturating_sub(self.total_binder_length());
+-        ret.truncate(ret_len);
+-        ret
+-    }
+-
+     pub(crate) fn total_binder_length(&self) -> usize {
+         match &self.0 {
+             HandshakePayload::ClientHello(ch) => match &ch.preshared_key_offer {
+```
+
+**File**: `rustls/src/server/test.rs` (modified, +2/-1)
+```diff
+@@ -630,10 +630,11 @@ fn resume(
+     // compute a genuine binder for the resumable PSK over the final ClientHello
+     let key_schedule =
+         KeyScheduleEarlyServer::new(Tls13ProtocolSuite::Tcp(TLS13_TEST_SUITE), &secret).unwrap();
++    let encoded = hmp.encoding();
+     let handshake_hash = TLS13_TEST_SUITE
+         .common
+         .hash_provider
+-        .hash(&hmp.encoding_for_binder_signing());
++        .hash(&encoded[..encoded.len() - hmp.total_binder_length()]);
+     let binder = key_schedule.resumption_psk_binder_key_and_sign_verify_data(&handshake_hash);
+     let HandshakePayload::ClientHello(ch) = &mut hmp.0 else {
+         unreachable!();
+```
+
+---
+
+### Incident Patch 2: `92550c36` (2026-12-21)
+**Commit Message**: Construct ClientHello `MessagePayload` alongside binder computation
+
+**File**: `rustls/src/client/ech.rs` (modified, +40/-36)
+```diff
+@@ -751,23 +751,46 @@ impl EchState {
+         // always have the ECH cover name in SNI).
+         self.sent_extensions = inner_hello.collect_used();
+ 
+-        // If we're resuming, we need to update the PSK binder in the inner hello.
+-        if let Some(resuming) = resuming.as_ref() {
+-            let mut chp = HandshakeMessagePayload(HandshakePayload::ClientHello(inner_hello));
+-
+-            let key_schedule =
+-                KeyScheduleEarlyClient::new(resuming.suite, resuming.secret.bytes())?;
+-            tls13::fill_in_psk_binder(&key_schedule, &self.inner_hello_transcript, &mut chp);
+-            self.early_data_key_schedule = Some(key_schedule);
+-
+-            // fill_in_psk_binder works on an owned HandshakeMessagePayload, so we need to
+-            // extract our inner hello back out of it to retain ownership.
+-            inner_hello = match chp.0 {
+-                HandshakePayload::ClientHello(chp) => chp,
+-                // Safety: we construct the HMP above and know its type unconditionally.
+-                _ => unreachable!(),
+-            };
+-        }
++        // Construct the inner hello message that will be used for the transcript.
++        let payload = match resuming.as_ref() {
++            // If we're resuming, we need to update the PSK binder in the inner hello.
++            Some(resuming) => {
++                let mut chp = HandshakeMessagePayload(HandshakePayload::ClientHello(inner_hello));
++                let key_schedule =
++                    KeyScheduleEarlyClient::new(resuming.suite, resuming.secret.bytes())?;
++                tls13::fill_in_psk_binder(&key_schedule, &self.inner_hello_transcript, &mut chp);
++                self.early_data_key_schedule = Some(key_schedule);
++                MessagePayload::handshake(chp)
++            }
++            None => MessagePayload::handshake(HandshakeMessagePayload(
++                HandshakePayload::ClientHello(inner_hello),
++            )),
++        };
++
++        let inner_hello_msg = Message {
++            version: match retryreq {
++                // <https://www.rfc-editor.org/info/rfc9846#section-5.1>:
++                // "This value MUST be set to 0x0303 for all records generated
++                //  by a TLS 1.3 implementation ..."
++                Some(_) => EncodableVersion::Legacy(ProtocolVersion::TLSv1_2),
++                // "... other than an initial ClientHello (i.e., one not
++                // generated after a HelloRetryRequest), where it MAY also be
++                // 0x0301 for compatibility purposes"
++                //
++                // (retryreq == None means we're in the "initial ClientHello" case)
++                None => EncodableVersion::InitialClientHello(Protocol::Tcp),
++            },
++            payload,
++        };
++
++        let MessagePayload::Handshake {
++            parsed: HandshakeMessagePayload(HandshakePayload::ClientHello(inner_hello)),
++            ..
++        } = &inner_hello_msg.payload
++        else {
++            // Safety: we construct the message above and know its type unconditionally.
++            unreachable!();
++        };
+ 
+         trace!("ECH Inner Hello: {inner_hello:#?}");
+ 
+@@ -798,25 +821,6 @@ impl EchState {
+         let padding_len = 31 - ((encoded_hello.len() - 1) % 32);
+         encoded_hello.extend(iter::repeat_n(0, padding_len));
+ 
+-        // Construct the inner hello message that will be used for the transcript.
+-        let inner_hello_msg = Message {
+-            version: match retryreq {
+-                // <https://www.rfc-editor.org/info/rfc9846#section-5.1>:
+-                // "This value MUST be set to 0x0303 for all records generated
+-                //  by a TLS 1.3 implementation ..."
+-                Some(_) => EncodableVersion::Legacy(ProtocolVersion::TLSv1_2),
+-                // "... other than an initial ClientHello (i.e., one not
+-                // generated after a HelloRetryRequest), where it MAY also be
+-                // 0x0301 for compatibility purposes"
+-                //
+-                // (retryreq == None means we're in the "initial ClientHello" case)
+-                None => EncodableVersion::InitialClientHello(Protocol::Tcp),
+-            },
+-            payload: MessagePayload::handshake(HandshakeMessagePayload(
+-                HandshakePayload::ClientHello(inner_hello),
+-            )),
+-        };
+-
+         // Update the inner transcript buffer with the inner hello message.
+         self.inner_hello_transcript
+             .add_message(&inner_hello_msg);
+```
+
+**File**: `rustls/src/client/hs.rs` (modified, +22/-10)
+```diff
+@@ -888,27 +888,39 @@ fn emit_client_hello_for_retry(
+         .map(|share| share.group)
+         .collect();
+ 
+-    let mut chp = HandshakeMessagePayload(HandshakePayload::ClientHello(chp_payload));
+-
+-    let tls13_early_data_key_schedule = match (ech_state.as_mut(), tls13_session) {
++    let (payload, tls13_early_data_key_schedule) = match (ech_state.as_mut(), tls13_session) {
+         // If we're performing ECH and resuming, then the PSK binder will have been dealt with
+         // separately, and we need to take the early_data_key_schedule computed for the inner hello.
+-        (Some(ech_state), Some(tls13_session)) => ech_state
+-            .early_data_key_schedule
+-            .take()
+-            .map(|schedule| (tls13_session.suite, schedule)),
++        (Some(ech_state), Some(tls13_session)) => (
++            MessagePayload::handshake(HandshakeMessagePayload(HandshakePayload::ClientHello(
++                chp_payload,
++            ))),
++            ech_state
++                .early_data_key_schedule
++                .take()
++                .map(|schedule| (tls13_session.suite, schedule)),
++        ),
+ 
+         // When we're not doing ECH and resuming, then the PSK binder need to be filled in as
+         // normal.
+         (_, Some(tls13_session)) => {
+             let key_schedule =
+                 KeyScheduleEarlyClient::new(tls13_session.suite, tls13_session.secret.bytes())?;
++            let mut chp = HandshakeMessagePayload(HandshakePayload::ClientHello(chp_payload));
+             tls13::fill_in_psk_binder(&key_schedule, &transcript_buffer, &mut chp);
+-            Some((tls13_session.suite, key_schedule))
++            (
++                MessagePayload::handshake(chp),
++                Some((tls13_session.suite, key_schedule)),
++            )
+         }
+ 
+         // No early key schedule in other cases.
+-        _ => None,
++        _ => (
++            MessagePayload::handshake(HandshakeMessagePayload(HandshakePayload::ClientHello(
++                chp_payload,
++            ))),
++            None,
++        ),
+     };
+ 
+     let ch = Message {
+@@ -924,7 +936,7 @@ fn emit_client_hello_for_retry(
+             // (retryreq == None means we're in the "initial ClientHello" case)
+             None => EncodableVersion::InitialClientHello(input.protocol),
+         },
+-        payload: MessagePayload::handshake(chp),
++        payload,
+     };
+ 
+     if retryreq.is_some() {
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #3560** (closed): Update dependency rust to 1.101 (@renovate-bot)
 - **PR #3550** (2026-12-20): docs: resolve links to dependencies with `-Zrustdoc-map` (@ctz)
 - **PR #3549** (2026-12-20): Reenable tests needing test provider hashing (@ctz)
+- **PR #3548** (2026-12-26): Avoid extra allocation and encoding for binder computation (@ctz)
+- **PR #3547** (2026-12-23): Make `ApplicationProtocol` construction fallible (@ctz)
 - **PR #3545** (2026-12-18): Prepare 0.24.0-dev.4 (@ctz)
-- **PR #3543** (2026-12-18): Stop tracking negotiated TLS version in `SendPath` (@tgeoghegan)
-- **PR #3542** (2026-12-18): Keep CompressionCache variants consistent and check std API compatibility in CI (@Thanatos9404)
-- **PR #3540** (closed): Withdrawn (@forgo)
 
 ---
 
@@ -2344,31 +2682,38 @@ itself does.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. docs: resolve links to dependencies with `-Zrustdoc-map`
+## X. Avoid extra allocation and encoding for binder computation
 
 **RULE**:
-When implementing operations in `.github/workflows/docs.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rustls/rustls. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `rustls/src/client/ech.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rustls/rustls. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b99155a4`: docs: resolve links to dependencies with `-Zrustdoc-map`. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2ca1df77`: Avoid extra allocation and encoding for binder computation. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/docs.yml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `rustls/src/client/ech.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        run: cargo doc --locked --features brotli,std,tracing,zlib --no-deps --package rustls -Zrustdoc-map
+                let payload = tls13::fill_in_psk_binder(
+                    &key_schedule,
+                    &self.inner_hello_transcript,
+                    inner_hello,
+                );
+                payload
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        run: cargo doc --locked --features brotli,std,tracing,zlib --no-deps --package rustls
+                let mut chp = HandshakeMessagePayload(HandshakePayload::ClientHello(inner_hello));
+                tls13::fill_in_psk_binder(&key_schedule, &self.inner_hello_transcript, &mut chp);
+                MessagePayload::handshake(chp)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b99155a4` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2ca1df77` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

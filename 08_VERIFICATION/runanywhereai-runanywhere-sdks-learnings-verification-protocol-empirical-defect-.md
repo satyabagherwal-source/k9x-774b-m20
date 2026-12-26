@@ -6,16 +6,16 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-13T12:44:11.222Z",
+  "timestamp": "2026-12-26T22:09:49.938Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
-  "learning_id": "LEARN-REEXTRACT-runanywhereai-runanywhere-sdks-learnings",
+  "learning_id": "LEARN-EVO-runanywhereai-runanywhere-sdks-learnings",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [runanywhereai-runanywhere-sdks-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-13T12:44:11.222Z`  
-> **Learning ID**: `LEARN-REEXTRACT-runanywhereai-runanywhere-sdks-learnings`
+> **License**: Open-Source | **Timestamp**: `2026-12-26T22:09:49.938Z`  
+> **Learning ID**: `LEARN-EVO-runanywhereai-runanywhere-sdks-learnings`
 
 
 ## 1. Scope & Verification Target
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/runanywhereai-runanywhere-sdks-learnings.md`  
 > **Source**: github ([https://github.com/RunanywhereAI/runanywhere-sdks](https://github.com/RunanywhereAI/runanywhere-sdks))  
-> **Source Version**: `87865ea8`  
+> **Source Version**: `f12a6e8c`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-06T22:28:41.990Z  
+> **Timestamp**: 2026-12-26T22:08:49.968Z  
 > **Learning ID**: `learn-github-runanywhereai-runanywhere-sdks`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/runanywhereai-runanywhere-sdks-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/RunanywhereAI/runanywhere-sdks](https://github.com/RunanywhereAI/runanywhere-sdks))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-06T22:28:40.737Z  
+> **Harvest Timestamp**: 2026-12-26T22:08:49.960Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Production ready toolkit to run AI locally
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 10332 stars
+- **Stars / Engagement**: 10362 stars
 
 ---
 
@@ -437,7 +437,7 @@ object LlamaCPP {
     const val version = "2.0.0"
 
     /** LlamaCPP library version (underlying C++ library) */
-    const val llamaCppVersion = "runanywhere-b10453.8"
+    const val llamaCppVersion = "runanywhere-v1.2.0.1"
 
     /** Human-readable module name (LlamaCPP). */
     const val moduleName: String = "LlamaCPP"
@@ -1073,6 +1073,7 @@ import kotlinx.coroutines.sync.withLock
 // RAC_ERROR_* constants (signed C ABI value = negated proto-enum magnitude).
 private val RAC_ERROR_BACKEND_UNAVAILABLE = -ErrorCode.ERROR_CODE_BACKEND_UNAVAILABLE.value
 private val RAC_ERROR_CAPABILITY_UNSUPPORTED = -ErrorCode.ERROR_CODE_CAPABILITY_UNSUPPORTED.value
+private val RAC_ERROR_PLUGIN_BUSY = -ErrorCode.ERROR_CODE_PLUGIN_BUSY.value
 
 /**
  * QHexRT module — RunAnywhere's Qualcomm Hexagon NPU backend.
@@ -1160,13 +1161,35 @@ object QHexRT {
         registrationMutex.withLock { registerInternal() }
     }
 
-    /** Unregister the QHexRT backend from the C++ registry. */
+    /**
+     * Unregister the QHexRT backend from the C++ registry.
+     *
+     * Calls native even when [isRegistered] is false: a rejected registration
+     * (unsupported device) still installs the bundle policy, and only the
+     * native unregister removes it. The native call is safe to repeat.
+     */
     suspend fun unregister() {
         registrationMutex.withLock {
-            if (!isRegistered) return
-            unregisterNative()
-            isRegistered = false
-            logger.info("QHexRT backend unregistered")
+            when (val result = unregisterNative()) {
+                RunAnywhereBridge.RAC_SUCCESS,
+                RunAnywhereBridge.RAC_ERROR_MODULE_NOT_FOUND,
+                -> {
+                    if (isRegistered) logger.info("QHexRT backend unregistered")
+                    isRegistered = false
+                }
+                // Native library never loaded, so nothing was installed.
+                RAC_ERROR_BACKEND_UNAVAILABLE -> {
+                    isRegistered = false
+                }
+                RAC_ERROR_PLUGIN_BUSY -> {
+                    logger.warning(
+                        "QHexRT backend still leased by a loaded model; unload it and retry unregistration",
+                    )
+                }
+                else -> {
+                    logger.warning("QHexRT unregistration failed with code: $result")
+                }
+            }
         }
     }
 
@@ -1452,13 +1475,11 @@ internal object QHexRTSkelInstaller {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #1262** (2026-11-04): **Make rac_classify_null_directory_listing decode UTF-8 paths on Windows**
-  *Symptoms*: Follow-up from #1261 by @mlzerotoheroyoutube - thanks again for that PR!  ## What `rac_directory_probe.h:40` documents `path` as UTF-8, but `core/src/infrastructure/file_management/directory_probe.cpp:25` passes the `const char*` straight to `std::filesystem::status`. On Windows that overload decodes with the ANSI code page, so an existing directory with a non-ASCII name can come back as `RAC_ERROR_FILE_NOT_FOUND` (or an inconclusive read failure).  ## Why it matters The function is now public API, so Windows consumers (Electron, Python, cpp-desktop) can reach it. A wrong `FILE_NOT_FOUND` lets orphan pruning clear registry state for a folder that still exists. Not an issue on Android, which is the only caller today.  ## Suggested approach Under `#if defined(_WIN32)` build the path from `rac_to_wstring(path)` (`core/src/core/internal/platform_compat.h`) inside the existing `try` block, or use the desktop UTF-8 path helper if it fits. Alternatively narrow the header doc to say UTF-8 is guaranteed on POSIX only.  ## Done when - [ ] A non-ASCII directory path is classified correctly on Windows, or the header documents the limitation.  Not blocking #1261. @mlzerotoheroyoutube, you know this code well now - you're welcome to take this one if you're interested.  _Opened with help from Claude Code and Codex._  _Reviewed with help from Claude Code and Codex._ <!-- oss-pr-review-merge v1 kind=followup-issue head=80349e4 pr=1261 t=fa04a838d1 --> 
+- **Issue #1466** (2026-12-26): **Shared streamFactory iterator does not close cleanly on return()**
+  *Symptoms*: Follow-up from #1357 by @Deepthanush1337 — thanks again for that PR!  ## What `streamFactory` in `bindings/proto-ts/src/streams/_streamFactory.ts` has a cancellation problem similar to the one #1357 fixed. Its `return()` (line 71) only calls `cancel()`. It does not mark the iterator as closed, clear `queue`, or settle a pending `next()`.  As a result, a later `next()` (line 60) can still return a buffered message. With an empty queue, it returns a promise that may never settle. The React Native transport shows why: `detach()` in `bindings/react-native/packages/core/src/Adapters/HandleStreamAdapter.ts:167` removes the subscriber without calling `onDone`.  ## Why it matters The generated voice agent stream wrapper is built on this function, and both the Web and React Native voice agent adapters use it. Cancelling from outside the reading loop, such as from a Stop button, can leave the reader waiting forever.  ## Suggested approach - In `return()`, set `done`, clear `queue`, and resolve any pending `next()` with `done: true`. - Ignore messages and errors that arrive after the close. - Add regression tests with a fake transport in `bindings/proto-ts/tests/`. The `npm test` script there, added in #1352, already runs in PR CI.  The file is hand-written, so it can be edited directly and code generation will not overwrite it.  ## Done when - [ ] A `next()` that is pending when `return()` is called resolves with `done: true`. - [ ] Buffered messages are not delivered after `return()`.
 
-- **Issue #1257** (2026-11-05): **Voice agent initialize path ignores config.vad_config (VAD threshold never applied)**
-  *Symptoms*: Follow-up from #1255 by @ayaangazali - thanks again for that PR!  ## What The standalone voice-agent compose path builds its config in `core/src/features/voice_agent/voice_agent_d7_abi.cpp` (~line 1347) and passes it to `rac_voice_agent_initialize`, which never reads `config.vad_config`. Only `voice_agent_proto_abi.cpp` (~lines 175-181) configures the VAD component, and it discards the return code with `(void)`. So the presence-aware `activation_threshold` that #1255 now preserves in `config_from_proto` (`voice_agent_internal_helpers.cpp:437`) is ignored on the d7 path.  ## Why it matters A caller who sets `vad_config.activation_threshold` (including an explicit 0.0) through the d7 create path gets the VAD component's default instead. The gap predates #1255.  ## Suggested approach Apply `config.vad_config` to the VAD component in the initialize path through a helper shared with `voice_agent_proto_abi.cpp`, and check its return code instead of discarding it.  ## Done when - [ ] A threshold set through the d7 compose path reaches the VAD component. - [ ] The VAD configure result is checked on both paths.  Not blocking #1255. @ayaangazali, you know this code well now - you're welcome to take this one if you're interested.  _Opened with help from Claude Code and Codex._  _Reviewed with help from Claude Code and Codex._ <!-- oss-pr-review-merge v1 kind=followup-issue head=43d6aff pr=1255 t=6943186997 --> 
-  **Post-Mortem & Fix Analysis**:
-  > Thanks, I'll take this one. One thing I noticed while answering the thread: `rac_voice_agent_initialize` drops all of `vad_config` on that path, so sample rate and frame length are lost too, not only the threshold. Electron's `voice_bridge.cpp` and Flutter's `dart_bridge_voice_agent.dart` both create through `rac_voice_agent_component_create_proto`, so they're the callers that hit it. I'll aim for applying it once inside `rac_voice_agent_initialize` so both create paths share it, and check the result there. PR should be up tomorrow. 
+- **Issue #1465** (2026-12-26): **React Native EventBus delivers buffered events after iterator return()**
+  *Symptoms*: Follow-up from #1357 by @Deepthanush1337 — thanks again for that PR!  ## What #1357 fixed this for the Web EventBus. The React Native EventBus has its own iterator with the same problem. In `bindings/react-native/packages/core/src/Public/Events/EventBus.ts:307`, `return()` closes the iterator and unsubscribes but does not clear `queue`. `next()` (line 293) checks the queue before `isClosed`, so an event buffered before the close is still returned with `done: false`.  The iterator also keeps a single `resolver` (line 269). A second concurrent `next()` overwrites the first one, which then never settles.  ## Why it matters Code that has stopped listening can still receive an old event, and with #1357 merged, Web and React Native behave differently for the same API.  ## Suggested approach - Smallest fix: clear `queue` in `return()`, check `isClosed` first in `next()`, and keep a list of waiters instead of one `resolver`. - Alternative: reuse `iterableFromSubscription` from `@runanywhere/proto-ts/streams/push`. It subscribes on the first `next()`, while the current code subscribes when the iterator is created, so check first whether any caller relies on receiving events from before its first read.  ## Done when - [ ] After `return()`, `next()` always resolves with `done: true`, even if events were buffered. - [ ] Two concurrent `next()` calls both settle, in order. - [ ] Regression tests cover both cases.  Not blocking #1357. @Deepthanush1337, you know this code well now — you're 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1475,1225 +1496,1012 @@ internal object QHexRTSkelInstaller {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `65b3ace3` (2026-11-04)
-**Commit Message**: fix(model-registry): preserve downloads on inconclusive fs probes (#1267)
+### Incident Patch 1: `b5c04891` (2026-12-26)
+**Commit Message**: fix(react-native): serialize commons log level sync and handle rejections (#1328)
 
-* fix(model-registry): preserve downloads on inconclusive fs probes
+* fix(react-native): serialize commons log level sync and handle rejections
 
-Directory listing adapters now return FILE_NOT_FOUND only for confirmed missing or non-directory paths, and FILE_READ_FAILED for denied or inconclusive reads. A failed child type probe aborts the listing instead of being emitted as a regular file.
+The commons log level sink called `void nativeModule.loggerSetMinLevel(level)`
+inside a synchronous try/catch, so:
 
-Before pruning an incomplete model folder, commons requires a successful exhaustive bounded walk of the whole folder tree, so a readable root companion cannot hide an unreadable nested directory. The locked recheck and atomic commit from #1170 are unchanged.
+1. A rejected call was never handled and surfaced as an unhandled promise
+   rejection instead of the intended non-fatal failure.
+2. Calls were not ordered. Nitro runs each one on a shared thread pool with
+   no completion ordering, so setLogLevel(DEBUG) followed by
+   setLogLevel(ERROR) could leave commons at DEBUG while JS reports ERROR.
 
-* fix: address review findings for permission-safe pruning
+LoggingManager now serializes async sink results: at most one native call is
+in flight, changes made meanwhile collapse to the latest, and that one is sent
+when the in-flight call settles. Every result is handled, so rejections stay
+non-fatal and later changes still go through. Synchronous sinks are still
+called immediately, as before.
 
-Treat vanished or unprobeable child entries as inconclusive while still listing dangling symlinks as non-directories. Reject partial, saturated, and oversized-name listings instead of returning success.
+The sink in RunAnywhere.initialize now returns the native promise, and the
+separate direct loggerSetMinLevel call after it (which could race a level
+change made during init) is replaced by awaiting whenCommonsLogLevelSynced().
 
-Walk the whole tree before pruning folders with no finished artifact, include hidden directories in desktop/Web enumeration, and align the desktop adapter with the missing-vs-inconclusive contract.
+Adds LoggingCo
 
-* fix(web): define FILE_READ_FAILED for listing errors
-
-* fix: complete adapter cont
-
-**File**: `bindings/electron/native/posix_platform_adapter.cpp` (modified, +64/-7)
+**File**: `bindings/react-native/packages/core/src/Foundation/Logging/Services/LoggingManager.ts` (modified, +104/-9)
 ```diff
-@@ -27,6 +27,7 @@
- #include "posix_platform_adapter.h"
+@@ -15,17 +15,118 @@ import {
+ } from '../Models/LoggingConfiguration';
+ import { SDKEnvironment } from '@runanywhere/proto-ts/model_types';
  
- #include "rac/core/rac_error.h"
-+#include "rac/core/rac_logger.h"
- #include "rac/core/rac_types.h"
+-export type CommonsLogLevelSink = (level: LogLevel) => void;
++/**
++ * Receives C-ABI minimum log level changes. May return a promise (the Nitro
++ * `loggerSetMinLevel` call does); if it does, updates are serialized.
++ */
++export type CommonsLogLevelSink = (level: LogLevel) => void | Promise<void>;
+ let _commonsLogLevelSink: CommonsLogLevelSink | null = null;
  
- namespace fs = std::filesystem;
-@@ -37,6 +38,36 @@ namespace {
- // so the "callbacks may run on any thread" contract holds without locking.
- std::string g_secure_dir;
- 
-+// Distinguish a confirmed missing/non-directory path from a permission or I/O
-+// failure. The boolean std::filesystem probes collapse both into false, which
-+// lets orphan pruning mistake an unreadable download folder for a vanished one.
-+bool is_confirmed_missing(const std::error_code& ec) {
-+    return ec == std::errc::no_such_file_or_directory || ec == std::errc::not_a_directory;
++// Serialization state for async sinks. Nitro runs each `loggerSetMinLevel`
++// on a shared thread pool with no completion ordering, so concurrent calls
++// could land out of order. At most one call is in flight; changes made in
++// the meantime collapse into `_queuedCommonsLevel`, and only the latest is
++// sent once the in-flight call settles, so commons always ends at the last
++// level the app set.
++//
++// The queue is shared across sink replacement on purpose: the sink is only
++// replaced when the SDK re-initializes, and every sink writes the same native
++// logger, so a new sink's first call waits for an older call still in flight
++// rather than racing it (which could leave commons at the stale level).
++let _inFlightCommonsSync: Promise<void> | null = null;
++let _queuedCommonsLevel: LogLevel | null = null;
++
++function isPromiseLike(value: unknown): value is PromiseLike<void> {
++  return (
++    typeof value === 'object' &&
++    value !== null &&
++    typeof (value as { then?: unknown }).then === 'function'
++  );
 +}
 +
-+// Confirm that `directory` exists and is a directory. Only an affirmative
-+// missing/non-directory result maps to FILE_NOT_FOUND; denied or unknown
-+// probes stay inconclusive for callers that preserve registry state.
-+rac_result_t classify_directory_probe(const fs::path& directory) {
-+    std::error_code ec;
-+    const fs::file_status status = fs::status(directory, ec);
-+    if (is_confirmed_missing(ec)) {
-+        return RAC_ERROR_FILE_NOT_FOUND;
-+    }
-+    if (ec) {
-+        return RAC_ERROR_FILE_READ_FAILED;
-+    }
-+    switch (status.type()) {
-+        case fs::file_type::not_found:
-+            return RAC_ERROR_FILE_NOT_FOUND;
-+        case fs::file_type::none:
-+        case fs::file_type::unknown:
-+            return RAC_ERROR_FILE_READ_FAILED;
-+        default:
-+            return fs::is_directory(status) ? RAC_SUCCESS : RAC_ERROR_FILE_NOT_FOUND;
-+    }
++/** Describe a thrown value without throwing (e.g. `Object.create(null)` breaks `String()`). */
++function describeFailure(error: unknown): string {
++  try {
++    return error instanceof Error ? error.message : String(error);
++  } catch {
++    return Object.prototype.toString.call(error);
++  }
 +}
 +
- const char* level_name(rac_log_level_t lvl) {
-     switch (lvl) {
-         case RAC_LOG_TRACE: return "TRACE";
-@@ -290,28 +321,54 @@ rac_result_t posix_list_dir(const char* dir_path, rac_directory_entry_t* out_ent
-     if (!dir_path || !in_out_count) return RAC_ERROR_INVALID_ARGUMENT;
-     std::error_code ec;
-     fs::path dir(dir_path);
--    if (!fs::is_directory(dir, ec) || ec) return RAC_ERROR_FILE_NOT_FOUND;
-+    const rac_result_t probe_rc = classify_directory_probe(dir);
-+    if (probe_rc != RAC_SUCCESS) return probe_rc;
-     const size_t cap = out_entries ? *in_out_count : 0;
-     size_t written = 0, total = 0;
-     for (fs::directory_iterator it(dir, ec), end; !ec && it != end; it.increment(ec)) {
-         ++total;
-         if (!out_entries || written >= cap) continue;
-         std::string name = it->path().filename().string();
--        if (name.size() + 1 > RAC_DIRECTORY_ENTRY_NAME_MAX) continue;  // skip oversized
-+        if (name.size() + 1 > RAC_DIRECTORY_ENTRY_NAME_MAX) {
-+            // A skipped name makes this a partial listing; callers must not
-+            // mistake it for a complete directory.
-+            RAC_LOG_WARNING("PlatformAdapter", "oversized entry in %s", dir_path);
-+            return RAC_ERROR_FILE_READ_FAILED;
-+        }
-+        // The type probe decides whether the walk recurses. A failed probe
-+        // must stay inconclusive instead of reporting a regular file.
-+        std::error_code type_ec;
-+        fs::file_status child_status = fs::status(it->path(), type_ec);
-+        if (is_confirmed_missing(type_ec)) {
-+            // A dangling symlink has a missing target but is still a
-+            // non-directory entry; a vanished entry stays inconclusive.
-+            type_ec.clear();
-+            child_status = fs::symlink_status(it->path(), type_ec);
-+        }
-+        if (type_ec || child_status.type() == fs::file_type::none ||
-+            child_status.type() == fs::file_type::unknown ||
-+            child_status.type() == fs::file_type::not_found) {
-+            return RAC_ERROR_FILE_READ_FAILED;
-+        }
-+        const bool is_dir = fs::is_directory(child_status);
-         std::strncpy(out_entries[written].name, name.c_str(), RAC_DIRECTORY_ENTRY_NAME_MAX - 1);
-         out_entries[written].name[RAC_DIRECTORY_ENTRY_NAME_MAX - 1] = '\0';
--        std::error_code ec2;
--        bool is_dir = fs::is_directory(it->path(), ec2);
-         out_entries[written].is_dir = is_dir ? RAC_TRUE : RAC_FALSE;
--        out_entries[written].size_bytes =
--            is_dir ? 0 : static_cast<int64_t>(fs::file_size(it->path(), ec2));
--        if (ec2) {
-+        if (is_dir) {
-             out_entries[written].size_bytes = 0;
-+        } else {
-+            std::error_code size_ec;
-+            const auto size = fs::file_size(it->path(), size_ec);
-+            out_entries[written].size_bytes = size_ec ? 0 : static_cast<int64_t>(size);
-         }
-         ++written;
-     }
-     // A failed open/advance is an I/O error, not an empty or shorter listing.
-     if (ec) return RAC_ERROR_FILE_READ_FAILED;
-+    if (out_entries && total > cap) {
-+        // The caller's buffer was too small: a partial fill is not a listing.
-+        return RAC_ERROR_FILE_READ_FAILED;
-+    }
-     *in_out_count = out_entries ? written : total;
-     return RAC_SUCCESS;
- }
-```
-
-**File**: `bindings/electron/native/win32_platform_adapter.cpp` (modified, +64/-7)
-```diff
-@@ -18,6 +18,7 @@
- #include "win32_platform_adapter.h"
- 
- #include "rac/core/rac_error.h"
-+#include "rac/core/rac_logger.h"
- #include "rac/core/rac_types.h"
- 
- namespace fs = std::filesystem;
-@@ -28,6 +29,36 @@ namespace {
- // so the "callbacks may run on any thread" contract holds without locking.
- std::string g_secure_dir;
- 
-+// Distinguish a confirmed missing/non-directory path from a permission or I/O
-+// failure. The boolean std::filesystem probes collapse both into false, which
-+// lets orphan pruning mistake an unreadable download folder for a vanished one.
-+bool is_confirmed_missing(const std::error_code& ec) {
-+    return ec == std::errc::no_such_file_or_directory || ec == std::errc::not_a_directory;
++/**
++ * Native logger failures are non-fatal, but leave a trace so a stale commons
++ * level can be diagnosed. Never throws: it runs inside the sync chain, where a
++ * throw would skip the cleanup and stall every queued update.
++ */
++function reportCommonsSyncFailure(error: unknown): void {
++  try {
++    LoggingManager.shared.log(
++      LogLevel.LOG_LEVEL_WARNING,
++      'Logging',
++      `Commons log level sync failed: ${describeFailure(error)}`
++    );
++  } catch {
++    // Diagnostics must not break the queue.
++  }
 +}
 +
-+// Confirm that `directory` exists and is a directory. Only an affirmative
-+// missing/non-directory result maps to FILE_NOT_FOUND; denied or unknown
-+// probes stay inconclusive for callers that preserve registry state.
-+rac_result_t classify_directory_probe(const fs::path& directory) {
-+    std::error_code ec;
-+    const fs::file_status status = fs::status(directory, ec);
-+    if (is_confirmed_missing(ec)) {
-+        return RAC_ERROR_FILE_NOT_FOUND;
-+    }
-+    if (ec) {
-+        return RAC_ERROR_FILE_READ_FAILED;
-+    }
-+    switch (status.type()) {
-+        case fs::file_type::not_found:
-+            return RAC_ERROR_FILE_NOT_FOUND;
-+        case fs::file_type::none:
-+        case fs::file_type::unknown:
-+            return RAC_ERROR_FILE_READ_FAILED;
-+        default:
-+            return fs::is_directory(status) ? RAC_SUCCESS : RAC_ERROR_FILE_NOT_FOUND;
-+    }
++function sendCommonsLogLevel(level: LogLevel): void {
++  const sink = _commonsLogLevelSink;
++  if (!sink) return;
++  if (_inFlightCommonsSync) {
++    _queuedCommonsLevel = level;
++    return;
++  }
++  let result: void | Promise<void>;
++  try {
++    result = sink(level);
++  } catch (error) {
++    reportCommonsSyncFailure(error);
++    return;
++  }
++  if (!isPromiseLike(result)) return;
++  _inFlightCommonsSync = Promise.resolve(result)
++    .then(
++      () => undefined,
++      // Handled here so a rejection never surfaces as an unhandled promise
++      // rejection, and the queue keeps moving.
++      reportCommonsSyncFailure
++    )
++    .then(finishCommonsSync, finishCommonsSync);
 +}
 +
- const char* level_name(rac_log_level_t lvl) {
-     switch (lvl) {
-         case RAC_LOG_TRACE: return "TRACE";
-@@ -259,28 +290,54 @@ rac_result_t win_list_dir(const char* dir_path, rac_directory_entry_t* out_entri
-     if (!dir_path || !in_out_count) return RAC_ERROR_INVALID_ARGUMENT;
-     std::error_code ec;
-     fs::path dir = utf8_path(dir_path);
--    if (!fs::is_directory(dir, ec) || ec) return RAC_ERROR_FILE_NOT_FOUND;
-+    const rac_result_t probe_rc = classify_directory_probe(dir);
-+    if (probe_rc != RAC_SUCCESS) return probe_rc;
-     const size_t cap = out_entries ? *in_out_count : 0;
-     size_t written = 0, total = 0;
-     for (fs::directory_iterator it(dir, ec), end; !ec && it != end; it.increment(ec)) {
-         ++total;
-         if (!out_entries || written >= cap) continue;
-         std::string name = wide_to_utf8(it->path().filename().wstring());  // UTF-8 contract
--        if (name.size() + 1 > RAC_DIRECTORY_ENTRY_NAME_MAX) continue;  // skip oversized
-+        if (name.size() + 1 > RAC_DIRECTORY_ENTRY_NAME_MAX) {
-+            // A skipped name makes this a partial listing; callers must not
-+            // mistake it for a complete directory.
-+            RAC_LOG_WARNING("PlatformAdapter", "oversized entry in %s", dir_path);
-+            return RAC_ERROR_FILE_READ_FAILED;
-+        }
-+        // The type probe decides whether the walk recurses. A failed probe
-+        // must stay inconclusive instead of reporting a regular file.
-+        std::error_code type_ec;
-+        fs::file_status child_status = fs::status(it->path(), type_ec);
-+        if (is_confirmed_missing(type_ec)) {
-+            // A dangling symlink has a missing target but is still a
-+            // non-directory entry; a vanished entry stays inconclusive.
-+            type_ec.clear();
-+            child_status = fs::symlink_status(it->path(), type_ec);
-+        }
-+        if (type_ec || child_status.type() == fs::file_type::none ||
-+            child_status.type() == fs::file_type::unknown ||
-+            child_status.type() == fs::file_type::not_found) {
-+            return RAC_ERROR_FILE_READ_FAILED;
-+        }
-+        const bool is_dir = fs::is_directory(child_status);
-         std::strncpy(out_entries[written].name, name.c_str(), RAC_DIRECTORY_ENTRY_NAME_MAX - 1);
-         out_entries[written].name[RAC_DIRECTORY_ENTRY_NAME_MAX - 1] = '\0';
--        std::error_code ec2;
--        bool is_dir = fs::is_directory(it->path(), ec2);
-         out_entries[written].is_dir = is_dir ? RAC_TRUE : RAC_FALSE;
--        out_entries[written].size_bytes =
--            is_dir ? 0 : static_cast<int64_t>(fs::file_size(it->path(), ec2));
--        if (ec2) {
-+        if (is_dir) {
-             out_entries[written].size_bytes = 0;
-+        } else {
-+            std::error_code size_ec;
-+            const auto size = fs::file_size(it->path(), size_ec);
-+            out_entries[written].size_bytes = size_ec ? 0 : static_cast<int64_t>(size);
-         }
-         ++written;
-     }
-     // A failed open/advance is an I/O error, not an empty or shorter listing.
-     if (ec) return RAC_ERROR_FILE_READ_FAILED;
-+    if (out_entries && total > cap) {
-+        // The caller's buffer was too small: a partial fill is not a listing.
-+        return RAC_ERROR_FILE_READ_FAILED;
-+    }
-     *in_out_count = out_entries ? written : total;
-     return RAC_SUCCESS;
- }
-```
-
-**File**: `bindings/kotlin/src/main/kotlin/com/runanywhere/sdk/foundation/bridge/extensions/CppBridgePlatformAdapter.kt` (modified, +50/-27)
-```diff
-@@ -10,6 +10,9 @@
- 
- package com.runanywhere.sdk.foundation.bridge.extensions
- 
-+import android.system.ErrnoException
-+import android.system.Os
-+import android.system.OsConstants
- import com.runanywhere.sdk.infrastructure.logging.SDKLogger
- import com.runanywhere.sdk.native.bridge.RunAnywhereBridge
- import java.io.File
-@@ -27,7 +30,7 @@ import java.io.IOException
-  * @property name UTF-8 entry name (no path component). MUST fit in
-  *                [CppBridgePlatformAdapter.NAME_MAX_BYTES] including the
-  *                trailing NUL byte that the JNI layer appends; oversized
-- *                entries MUST be filtered by the producer (we do this in
-+ *                entries MUST make the listing fail (enforced by
-  *                [CppBridgePlatformAdapter.fileListDirectory]).
-  * @property isDir true when the entry is a directory.
-  * @property sizeBytes file size in bytes; 0 for directories or unknown.
-@@ -74,10 +77,8 @@ object CppBridgePlatformAdapter {
-      * returned via [RacDirectoryEntry]. Mirrors
-      * `RAC_DIRECTORY_ENTRY_NAME_MAX` in `rac_platform_adapter.h`.
-      *
--     * Per the truncation contract on `rac_directory_entry_t::name`,
--     * oversized entries MUST be skipped rather than truncated so the
--     * no-error path never returns a half-name that could alias a
--     * different on-disk artifact.
-+     * Per the contract on `rac_directory_entry_t::name`, oversized entries
-+     * make the listing inconclusive. They are never skipped or truncated.
-      */
-     const val NAME_MAX_BYTES: Int = 512
- 
-@@ -361,51 +362,73 @@ object CppBridgePlatformAdapter {
-      * JNI confirms missing/non-directory paths with an error-aware native probe
-      * before returning RAC_ERROR_FILE_NOT_FOUND; denied or inconclusive probes
-      * preserve the registered download path. Thrown failures propagate to JNI
--     * as RAC_ERROR_INTERNAL. A successful empty listing remains an empty array.
--     *
--     * Truncation contract (per `rac_directory_entry_t::name`): entries
--     * whose UTF-8 byte length plus the trailing NUL exceed
--     * [NAME_MAX_BYTES] MUST be skipped rather than silently truncated. We
--     * emit a single WARN log per call that summarises how many entries
--     * were skipped so operators can detect the rare event without flooding
--     * logcat.
-+     * as RAC_ERROR_FILE_READ_FAILED. A successful empty listing remains an
-+     * empty array.
-+     *
-+     * Truncation contract (per `rac_directory_entry_t::name`): an entry whose
-+     * UTF-8 byte length plus the trailing NUL exceeds [NAME_MAX_BYTES] makes
-+     * the listing inconclusive. We log a WARN and throw instead of returning a
-+     * partial listing.
-      */
-     @JvmStatic
-     fun fileListDirectoryCallback(dirPath: String): Array<RacDirectoryEntry>? = readDirectoryEntries(File(dirPath))
- 
-+    /**
-+     * Probe an entry with stat(2)/lstat(2). A failed probe is inconclusive and
-+     * must not be emitted as a regular file; a dangling symlink remains a
-+     * non-directory entry. FIFOs, sockets, and device nodes are rejected.
-+     */
-+    private fun probeDirectoryEntry(child: File): Pair<Boolean, Long> {
-+        val path = child.absolutePath
-+        val info =
-+            try {
-+                Os.stat(path)
-+            } catch (error: ErrnoException) {
-+                if (error.errno == OsConstants.ENOENT || error.errno == OsConstants.ENOTDIR) {
-+                    try {
-+                        Os.lstat(path)
-+                        return false to 0L
-+                    } catch (_: ErrnoException) {
-+                        throw IOException("Directory entry vanished while listing: '$path'", error)
-+                    }
-+                }
-+                throw IOException("Unable to probe directory entry '$path'", error)
-+            }
-+        val isDir = OsConstants.S_ISDIR(info.st_mode)
-+        if (!isDir && !OsConstants.S_ISREG(info.st_mode)) {
-+            throw IOException("Unsupported directory entry type: '$path'")
-+        }
-+        return isDir to if (isDir) 0L else info.st_size
-+    }
-+
-     /**
-      * Read directory entries, preserving probe and enumeration errors for JNI.
-+     * The entry probe is separate so host JVM checks can use their filesystem.
-      *
-      * @throws IOException if an existing directory cannot be enumerated
-      * @throws SecurityException if the filesystem denies a probe or listing
-      */
--    internal fun readDirectoryEntries(dir: File): Array<RacDirectoryEntry>? {
-+    internal fun readDirectoryEntries(
-+        dir: File,
-+        probeEntry: (File) -> Pair<Boolean, Long> = ::probeDirectoryEntry,
-+    ): Array<RacDirectoryEntry>? {
-         if (!dir.exists() || !dir.isDirectory) {
-             // JNI rechecks null because Java can hide stat errors behind false.
-             return null
-         }
-         // A null listing means I/O failure, not a successful empty directory.
-         val children = dir.listFiles() ?: throw IOException("Unable to enumerat
-```
-
-**File**: `bindings/kotlin/src/test/kotlin/com/runanywhere/sdk/foundation/bridge/extensions/CppBridgePlatformAdapterDirectoryTest.kt` (modified, +9/-1)
-```diff
-@@ -9,6 +9,8 @@ import org.junit.Rule
- import org.junit.rules.TemporaryFolder
- import java.io.File
- import java.io.IOException
-+import java.nio.file.Files
-+import java.nio.file.attribute.BasicFileAttributes
- import kotlin.test.Test
- import kotlin.test.assertEquals
- import kotlin.test.assertFailsWith
-@@ -50,7 +52,13 @@ class CppBridgePlatformAdapterDirectoryTest {
-         File(directory, "weights.gguf").writeBytes(ByteArray(42))
-         assertTrue(File(directory, "nested").mkdir())
- 
--        val entries = assertNotNull(CppBridgePlatformAdapter.fileListDirectoryCallback(directory.path)).associateBy { it.name }
-+        val entries =
-+            assertNotNull(
-+                CppBridgePlatformAdapter.readDirectoryEntries(directory) { child ->
-+                    val attributes = Files.readAttributes(child.toPath(), BasicFileAttributes::class.java)
-+                    attributes.isDirectory to if (attributes.isDirectory) 0L else attributes.size()
-+                },
-+            ).associateBy { it.name }
- 
-         assertEquals(setOf("weights.gguf", "nested"), entries.keys)
-         assertEquals(RacDirectoryEntry("weights.gguf", false, 42), entries["weights.gguf"])
-```
-
-**File**: `bindings/python/native/posix_platform_adapter.cpp` (modified, +64/-7)
-```diff
-@@ -27,6 +27,7 @@
- #include "posix_platform_adapter.h"
- 
- #include "rac/core/rac_error.h"
-+#include "rac/core/rac_logger.h"
- #include "rac/core/rac_types.h"
- 
- namespace fs = std::filesystem;
-@@ -37,6 +38,36 @@ namespace {
- // so the "callbacks may run on any thread" contract holds without locking.
- std::string g_secure_dir;
- 
-+// Distinguish a confirmed missing/non-directory path from a permission or I/O
-+// failure. The boolean std::filesystem probes collapse both into false, which
-+// lets orphan pruning mistake an unreadable download folder for a vanished one.
-+bool is_confirmed_missing(const std::error_code& ec) {
-+    return ec == std::errc::no_such_file_or_directory || ec == std::errc::not_a_directory;
++/** Clear the in-flight call and send the latest queued level, if any. Runs whether or not the call failed. */
++function finishCommonsSync(): void {
++  _inFlightCommonsSync = null;
++  const next = _queuedCommonsLevel;
++  _queuedCommonsLevel = null;
++  if (next !== null) sendCommonsLogLevel(next);
 +}
 +
-+// Confirm that `directory` exists and is a directory. Only an affirmative
-+// missing/non-directory result maps to FILE_NOT_FOUND; denied or unknown
-+// probes stay inconclusive for callers that preserve registry state.
-+rac_result_t classify_directory_probe(const fs::path& directory) {
-+    std::error_code ec;
-+    const fs::file_status status = fs::status(directory, ec);
-+    if (is_confirmed_missing(ec)) {
-+        return RAC_ERROR_FILE_NOT_FOUND;
-+    }
-+    if (ec) {
-+        return RAC_ERROR_FILE_READ_FAILED;
-+    }
-+    switch (status.type()) {
-+        case fs::file_type::not_found:
-+            return RAC_ERROR_FILE_NOT_FOUND;
-+        case fs::file_type::none:
-+        case fs::file_type::unknown:
-+            return RAC_ERROR_FILE_READ_FAILED;
-+        default:
-+            return fs::is_directory(status) ? RAC_SUCCESS : RAC_ERROR_FILE_NOT_FOUND;
-+    }
-+}
-+
- const char* level_name(rac_log_level_t lvl) {
-     switch (lvl) {
-         case RAC_LOG_TRACE: return "TRACE";
-@@ -290,28 +321,54 @@ rac_result_t posix_list_dir(const char* dir_path, rac_directory_entry_t* out_ent
-     if (!dir_path || !in_out_count) return RAC_ERROR_INVALID_ARGUMENT;
-     std::error_code ec;
-     fs::path dir(dir_path);
--    if (!fs::is_directory(dir, ec) || ec) return RAC_ERROR_FILE_NOT_FOUND;
-+    const rac_result_t probe_rc = classify_directory_probe(dir);
-+    if (probe_rc != RAC_SUCCESS) return probe_rc;
-     const size_t cap = out_entries ? *in_out_count : 0;
-     size_t written = 0, total = 0;
-     for (fs::directory_iterator it(dir, ec), end; !ec && it != end; it.increment(ec)) {
-         ++total;
-         if (!out_entries || written >= cap) continue;
-         std::string name = it->path().filename().string();
--        if (name.size() + 1 > RAC_DIRECTORY_ENTRY_NAME_MAX) continue;  // skip oversized
-+        if (name.size() + 1 > RAC_DIRECTORY_ENTRY_NAME_MAX) {
-+            // A skipped name makes this a partial listing; callers must not
-+            // mistake it for a complete directory.
-+            RAC_LOG_WARNING("PlatformAdapter", "oversized entry in %s", dir_path);
-+            return RAC_ERROR_FILE_READ_FAILED;
-+        }
-+        // The type probe decides whether the walk recurses. A failed probe
-+        // must stay inconclusive instead of reporting a regular file.
-+        std::error_code type_ec;
-+        fs::file_status child_status = fs::status(it->path(), type_ec);
-+        if (is_confirmed_missing(type_ec)) {
-+            // A dangling symlink has a missing target but is still a
-+            // non-directory entry; a vanished entry stays inconclusive.
-+            type_ec.clear();
-+            child_status = fs::symlink_status(it->path(), type_ec);
-+        }
-+        if (type_ec || child_status.type() == fs::file_type::none ||
-+            child_status.type() == fs::file_type::unknown ||
-+            child_status.type() == fs::file_type::not_found) {
-+            return RAC_ERROR_FILE_READ_FAILED;
-+        }
-+        const bool is_dir = fs::is_directory(child_status);
-         std::strncpy(out_entries[written].name, name.c_str(), RAC_DIRECTORY_ENTRY_NAME_MAX - 1);
-         out_entries[written].name[RAC_DIRECTORY_ENTRY_NAME_MAX - 1] = '\0';
--        std::error_code ec2;
--        bool is_dir = fs::is_directory(it->path(), ec2);
-         out_entries[written].is_dir = is_dir ? RAC_TRUE : RAC_FALSE;
--        out_entries[written].size_bytes =
--            is_dir ? 0 : static_cast<int64_t>(fs::file_size(it->path(), ec2));
--        if (ec2) {
-+        if (is_dir) {
-             out_entries[written].size_bytes = 0;
-+        } else {
-+            std::error_code size_ec;
-+            const auto size = fs::file_size(it->path(), size_ec);
-+            out_entries[written].size_bytes = size_ec ? 0 : static_cast<int64_t>(size);
-         }
-         ++written;
-     }
-     // A failed open/advance is an I/O error, not an empty or shorter listing.
-     if (ec) return RAC_ERROR_FILE_READ_FAILED;
-+    if (out_entries && total > cap) {
-+        // The caller's buffer was too small: a partial fill is not a listing.
-+        return RAC_ERROR_FILE_READ_FAILED;
-+    }
-     *in_out_count = out_entries ? written : total;
-     return RAC_SUCCESS;
- }
-```
-
-**File**: `bindings/python/native/win32_platform_adapter.cpp` (modified, +64/-7)
-```diff
-@@ -21,6 +21,7 @@
- #include "win32_platform_adapter.h"
- 
- #include "rac/core/rac_error.h"
-+#include "rac/core/rac_logger.h"
- #include "rac/core/rac_types.h"
- 
- namespace fs = std::filesystem;
-@@ -31,6 +32,36 @@ namespace {
- // so the "callbacks may run on any thread" contract holds without locking.
- std::string g_secure_dir;
- 
-+// Distinguish a confirmed missing/non-directory path from a permission or I/O
-+// failure. The boolean std::filesystem probes collapse both into false, which
-+// lets orphan pruning mistake an unreadable download folder for a vanished one.
-+bool is_confirmed_missing(const std::error_code& ec) {
-+    return ec == std::errc::no_such_file_or_directory || ec == std::errc::not_a_directory;
-+}
-+
-+// Confirm that `directory` exists and is a directory. Only an affirmative
-+// missing/non-directory result maps to FILE_NOT_FOUND; denied or unknown
-+// probes stay inconclusive for callers that preserve registry state.
-+rac_result_t classify_directory_probe(const fs::path& directory) {
-+    std::error_code ec;
-+    const fs::file_status status = fs::status(directory, ec);
-+    if (is_confirmed_missing(ec)) {
-+        return RAC_ERROR_FILE_NOT_FOUND;
-+    }
-+    if (ec) {
-+        return RAC_ERROR_FILE_READ_FAILED;
-+    }
-+    switch (status.type()) {
-+        case fs::file_type::not_found:
-+            return RAC_ERROR_FILE_NOT_FOUND;
-+        case fs::file_type::none:
-+        case fs::file_type::unknown:
-+            return RAC_ERROR_FILE_READ_FAILED;
-+        default:
-+            return fs::is_directory(status) ? RAC_SUCCESS : RAC_ERROR_FILE_NOT_FOUND;
-+    }
-+}
-+
- const char* level_name(rac_log_level_t lvl) {
-     switch (lvl) {
-         case RAC_LOG_TRACE: return "TRACE";
-@@ -245,28 +276,54 @@ rac_result_t win_list_dir(const char* dir_path, rac_directory_entry_t* out_entri
-     if (!dir_path || !in_out_count) return RAC_ERROR_INVALID_ARGUMENT;
-     std::error_code ec;
-     fs::path dir = utf8_path(dir_path);
--    if (!fs::is_directory(dir, ec) || ec) return RAC_ERROR_FILE_NOT_FOUND;
-+    const rac_result_t probe_rc = classify_directory_probe(dir);
-+    if (probe_rc != RAC_SUCCESS) return probe_rc;
-     const size_t cap = out_entries ? *in_out_count : 0;
-     size_t written = 0, total = 0;
-     for (fs::directory_iterator it(dir, ec), end; !ec && it != end; it.increment(ec)) {
-         ++total;
-         if (!out_entries || written >= cap) continue;
-         std::string name = wide_to_utf8(it->path().filename().wstring());  // UTF-8 contract
--        if (name.size() + 1 > RAC_DIRECTORY_ENTRY_NAME_MAX) continue;  // skip oversized
-+        if (name.size() + 1 > RAC_DIRECTORY_ENTRY_NAME_MAX) {
-+            // A skipped name makes this a partial listing; callers must not
-+            // mistake it for a complete directory.
-+            RAC_LOG_WARNING("PlatformAdapter", "oversized entry in %s", dir_path);
-+            return RAC_ERROR_FILE_READ_FAILED;
-+        }
-+        // The type probe decides whether the walk recurses. A failed probe
-+        // must stay inconclusive instead of reporting a regular file.
-+        std::error_code type_ec;
-+        fs::file_status child_status = fs::status(it->path(), type_ec);
-+        if (is_confirmed_missing(type_ec)) {
-+            // A dangling symlink has a missing target but is still a
-+            // non-directory entry; a vanished entry stays inconclusive.
-+            type_ec.clear();
-+            child_status = fs::symlink_status(it->path(), type_ec);
-+        }
-+        if (type_ec || child_status.type() == fs::file_type::none ||
-+            child_status.type() == fs::file_type::unknown ||
-+            child_status.type() == fs::file_type::not_found) {
-+            return RAC_ERROR_FILE_READ_FAILED;
-+        }
-+        const bool is_dir = fs::is_directory(child_status);
-         std::strncpy(out_entries[written].name, name.c_str(), RAC_DIRECTORY_ENTRY_NAME_MAX - 1);
-         out_entries[written].name[RAC_DIRECTORY_ENTRY_NAME_MAX - 1] = '\0';
--        std::error_code ec2;
--        bool is_dir = fs::is_directory(it->path(), ec2);
-         out_entries[written].is_dir = is_dir ? RAC_TRUE : RAC_FALSE;
--        out_entries[written].size_bytes =
--            is_dir ? 0 : static_cast<int64_t>(fs::file_size(it->path(), ec2));
--        if (ec2) {
-+        if (is_dir) {
-             out_entries[written].size_bytes = 0;
-+        } else {
-+            std::error_code size_ec;
-+            const auto size = fs::file_size(it->path(), size_ec);
-+            out_entries[written].size_bytes = size_ec ? 0 : static_cast<int64_t>(size);
-         }
-         ++written;
-     }
-     // A failed open/advance is an I/O error, not an empty or shorter listing.
-     if (ec) return RAC_ERROR_FILE_READ_FAILED;
-+    if (out_entries && total > cap) {
-+        // The caller's buffer was too small: a partial fill is not a listing.
-+        return RAC_ERROR_FILE_READ_FAILED;
-+    }
-     *in_out_count = out_entries ? written : total;
-     return RAC_SUCCESS;
- }
-```
-
-**File**: `bindings/react-native/packages/core/android/src/main/java/com/margelo/nitro/runanywhere/PlatformAdapterBridge.kt` (modified, +41/-15)
-```diff
-@@ -19,6 +19,9 @@ import android.os.BatteryManager
- import android.os.Build
- import android.os.PowerManager
- import android.provider.Settings
-+import android.system.ErrnoException
-+import android.system.Os
-+import android.system.OsConstants
- import android.util.Log
- import com.margelo.nitro.NitroModules
- import com.runanywhere.sdk.generated.RADefaults
-@@ -699,20 +702,46 @@ object PlatformAdapterBridge {
- 
-     /**
-      * Maximum entry name length (incl. NUL) per `RAC_DIRECTORY_ENTRY_NAME_MAX`.
--     * Oversized entries are skipped per the truncation contract in
--     * `rac_platform_adapter.h::rac_directory_entry_t::name`.
-+     * Oversized entries make the listing inconclusive per the truncation
-+     * contract in `rac_platform_adapter.h::rac_directory_entry_t::name`.
-      */
-     private const val DIRECTORY_ENTRY_NAME_MAX = 512
- 
-+    /**
-+     * Probe an entry with stat(2)/lstat(2). A failed probe is inconclusive and
-+     * must not be emitted as a regular file; a dangling symlink remains a
-+     * non-directory entry.
-+     */
-+    private fun probeDirectoryEntry(child: File): Pair<Boolean, Long> {
-+        val path = child.absolutePath
-+        val info = try {
-+            Os.stat(path)
-+        } catch (error: ErrnoException) {
-+            if (error.errno == OsConstants.ENOENT || error.errno == OsConstants.ENOTDIR) {
-+                try {
-+                    Os.lstat(path)
-+                    return false to 0L
-+                } catch (_: ErrnoException) {
-+                    throw IOException("Directory entry vanished while listing: '$path'", error)
-+                }
-+            }
-+            throw IOException("Unable to probe directory entry '$path'", error)
-+        }
-+        val isDir = OsConstants.S_ISDIR(info.st_mode)
-+        if (!isDir && !OsConstants.S_ISREG(info.st_mode)) {
-+            throw IOException("Unsupported directory entry type: '$path'")
-+        }
-+        return isDir to if (isDir) 0L else info.st_size
-+    }
-+
-     /**
-      * Enumerate directory entries via java.io.File.listFiles().
-      *
-      * @return Array of RacDirectoryEntry or null if the path does not exist /
--     *         is not a directory. Oversized names (UTF-8 + NUL > 512) are
--     *         filtered out with a single WARN summary; the C++ layer enforces
--     *         the same contract defensively.
--     * @throws IOException if an existing directory cannot be enumerated; the
--     *         JNI caller reports any thrown failure as RAC_ERROR_INTERNAL.
-+     *         is not a directory.
-+     * @throws IOException if an existing directory cannot be enumerated or an
-+     *         entry name exceeds [DIRECTORY_ENTRY_NAME_MAX]; the JNI caller
-+     *         reports any thrown failure as RAC_ERROR_FILE_READ_FAILED.
-      */
-     @JvmStatic
-     fun fileListDirectory(dirPath: String): Array<RacDirectoryEntry>? {
-@@ -723,26 +752,23 @@ object PlatformAdapterBridge {
-         // A null listing means I/O failure, not a successful empty directory.
-         val children = dir.listFiles() ?: throw IOException("Unable to enumerate directory '$dirPath'")
- 
--        var skipped = 0
-         val entries = ArrayList<RacDirectoryEntry>(children.size)
-         for (child in children) {
-             val name = child.name
-             val utf8Bytes = name.toByteArray(Charsets.UTF_8)
-             if (utf8Bytes.size + 1 > DIRECTORY_ENTRY_NAME_MAX) {
--                skipped++
--                continue
-+                Log.w(TAG, "fileListDirectory: oversized entry name in $dirPath")
-+                throw IOException("Oversized directory entry name in '$dirPath'")
-             }
-+            val (isDir, sizeBytes) = probeDirectoryEntry(child)
-             entries.add(
-                 RacDirectoryEntry(
-                     name = name,
--                    isDir = child.isDirectory,
--                    sizeBytes = if (child.isFile) child.length() else 0L,
-+                    isDir = isDir,
-+                    sizeBytes = sizeBytes,
-                 ),
-             )
-         }
--        if (skipped > 0) {
--            Log.w(TAG, "fileListDirectory: skipped $skipped oversized entry name(s) in $dirPath")
--        }
-         return entries.toTypedArray()
-     }
- 
-```
-
-**File**: `bindings/react-native/packages/core/cpp/bridges/InitBridge.cpp` (modified, +39/-15)
-```diff
-@@ -12,6 +12,7 @@
- #include "ExternalConfigGuard.hpp"
- #include "HTTPBridge.hpp"
- #include "PlatformDownloadBridge.h"
-+#include "rac/core/rac_logger.h"
- #include "rac/foundation/rac_proto_buffer.h"
- #include "rac/foundation/rac_sha256.h"
- #include "rac/infrastructure/device/rac_device_identity.h" // rac_device_get_or_create_persistent_id
-@@ -570,6 +571,10 @@ namespace AndroidBridge {
-         return callStaticString(g_getTimezoneIdentifierMethod, "getTimezoneIdentifier");
-     }
- 
-+    // Directory enumeration via
-+    // java.io.File.listFiles(). Two-call semantics matching
-+    // rac_file_list_directory_fn. An oversized name makes the listing
-+    // inconclusive; Kotlin throws and this layer also defends against one.
-     static rac_result_t classifyNullDirectoryListing(const char* dir_path) {
-         if (!dir_path) {
-             return RAC_ERROR_INVALID_ARGUMENT;
-@@ -586,9 +591,8 @@ namespace AndroidBridge {
- 
-     // Directory enumeration via
-     // java.io.File.listFiles(). Two-call semantics matching
--    // rac_file_list_directory_fn. Truncation contract: skip oversized
--    // names rather than write a half-name that aliases a different
--    // artifact (Kotlin side already filters; we defend on this side too).
-+    // rac_file_list_directory_fn. An oversized name makes the listing
-+    // inconclusive; Kotlin throws and this layer also defends against one.
-     rac_result_t fileListDirectory(const char* dir_path,
-                                    rac_directory_entry_t* out_entries,
-                                    size_t* in_out_count) {
-@@ -612,7 +616,7 @@ namespace AndroidBridge {
-         if (env->ExceptionCheck()) {
-             env->ExceptionClear();
-             LOGE("Exception in fileListDirectory");
--            return RAC_ERROR_INTERNAL;
-+            return RAC_ERROR_FILE_READ_FAILED;
-         }
-         // Kotlin returns null when File.exists()/isDirectory() are false, but
-         // those also return false on stat errors. Confirm absence before
-@@ -631,14 +635,19 @@ namespace AndroidBridge {
-         }
- 
-         const size_t capacity = *in_out_count;
--        const size_t write_count =
--            (capacity < static_cast<size_t>(total)) ? capacity : static_cast<size_t>(total);
-+        if (static_cast<size_t>(total) > capacity) {
-+            // A partial fill is not a complete listing.
-+            env->DeleteLocalRef(result);
-+            return RAC_ERROR_FILE_READ_FAILED;
-+        }
-+        const size_t write_count = static_cast<size_t>(total);
-         size_t written = 0;
- 
-         for (size_t i = 0; i < write_count; ++i) {
-             jobject entryObj = env->GetObjectArrayElement(result, static_cast<jsize>(i));
-             if (!entryObj) {
--                continue;
-+                env->DeleteLocalRef(result);
-+                return RAC_ERROR_FILE_READ_FAILED;
-             }
-             jclass entryClass = env->GetObjectClass(entryObj);
-             jfieldID nameField = env->GetFieldID(entryClass, "name", "Ljava/lang/String;");
-@@ -651,17 +660,32 @@ namespace AndroidBridge {
- 
-             const char* nameChars =
-                 jName ? env->GetStringUTFChars(jName, nullptr) : nullptr;
--            if (nameChars) {
--                const size_t nameLen = std::strlen(nameChars);
--                if (nameLen + 1 <= RAC_DIRECTORY_ENTRY_NAME_MAX) {
--                    std::memset(out_entries[written].name, 0, RAC_DIRECTORY_ENTRY_NAME_MAX);
--                    std::memcpy(out_entries[written].name, nameChars, nameLen);
--                    out_entries[written].is_dir = jIsDir ? RAC_TRUE : RAC_FALSE;
--                    out_entries[written].size_bytes = static_cast<int64_t>(jSize);
--                    written++;
-+            if (!nameChars) {
-+                env->ExceptionClear();
-+                if (jName) {
-+                    env->DeleteLocalRef(jName);
-                 }
-+                env->DeleteLocalRef(entryClass);
-+                env->DeleteLocalRef(entryObj);
-+                env->DeleteLocalRef(result);
-+                return RAC_ERROR_FILE_READ_FAILED;
-+            }
-+            const size_t nameLen = std::strlen(nameChars);
-+            if (nameLen + 1 > RAC_DIRECTORY_ENTRY_NAME_MAX) {
-+                RAC_LOG_WARNING("PlatformAdapter", "oversized entry in %s", dir_path);
-                 env->ReleaseStringUTFChars(jName, nameChars);
-+                env->DeleteLocalRef(jName);
-+                env->DeleteLocalRef(entryClass);
-+                env->DeleteLocalRef(entryObj);
-+                env->DeleteLocalRef(result);
-+                return RAC_ERROR_FILE_READ_FAILED;
-             }
-+            std::memset(out_entries[written].name, 0, RAC_DIRECTORY_ENTRY_NAME_MAX);
-+            std::memcpy(out_entries[written].name, nameChars, nameLen);
-+            out_entries[written].is_dir = jIsDir ? RAC_TRUE : RAC_FALSE;
-+            out_entries[written].size_bytes = static_cast<int64_t>(jSize);
-+            written++;
-+            env->ReleaseStringUT
-```
-
----
-
-### Incident Patch 2: `7845f05c` (2026-11-04)
-**Commit Message**: fix(android): contain JNI file callback exceptions (#1276)
-
-Every jni_fc_* file callback in runanywhere_commons_jni.cpp now checks and
-clears pending Java exceptions after its NewStringUTF/Call*Method calls, and
-only publishes out-params on a successful call.
-
-- jni_fc_create_directory / jni_fc_delete_path / jni_fc_get_file_size: clear a
-  pending exception from NewStringUTF and from the Call*Method, returning
-  RAC_ERROR_OUT_OF_MEMORY or RAC_ERROR_INTERNAL instead of a stale result.
-- jni_fc_path_exists: zeroes *out_is_directory up front, refuses to run the
-  is_directory probe using a result from an exceptional call, and reports
-  false when the callback throws.
-- jni_fc_get_available_space / jni_fc_get_total_space: return -1 when the
-  callback throws.
-- jni_fc_list_directory: clears exceptions after GetArrayLength,
-  GetObjectArrayElement and GetStringUTFChars, and resets out-params before
-  any early return.
-
-CppBridgeFileManager's FileCallbackProvider wraps listDirectory, pathExists,
-isDirectory, getFileSize, getAvailableSpace and getTotalSpace in try/catch (as
-createDirectory and deletePath already were), so a Kotlin failure becomes a
-sentinel value instead of a pending exce
-
-**File**: `bindings/kotlin/src/main/kotlin/com/runanywhere/sdk/foundation/bridge/extensions/CppBridgeFileManager.kt` (modified, +34/-8)
-```diff
-@@ -174,32 +174,58 @@ object CppBridgeFileManager {
- 
-         @Suppress("unused") // Called from JNI
-         fun listDirectory(path: String): Array<String>? {
--            return File(path).list()
-+            return try {
-+                File(path).list()
-+            } catch (_: Exception) {
-+                null
-+            }
-         }
- 
-         @Suppress("unused") // Called from JNI
-         fun pathExists(path: String): Boolean {
--            return File(path).exists()
-+            return try {
-+                File(path).exists()
-+            } catch (_: Exception) {
-+                false
-+            }
-         }
- 
-         @Suppress("unused") // Called from JNI
-         fun isDirectory(path: String): Boolean {
--            return File(path).isDirectory
-+            return try {
-+                File(path).isDirectory
-+            } catch (_: Exception) {
-+                false
-+            }
-         }
- 
-         @Suppress("unused") // Called from JNI
-         fun getFileSize(path: String): Long {
--            val file = File(path)
--            return if (file.isFile) file.length() else -1L
-+            return try {
-+                val file = File(path)
-+                if (file.isFile) file.length() else -1L
-+            } catch (_: Exception) {
-+                -1L
-+            }
-         }
- 
-         @Suppress("unused") // Called from JNI
--        fun getAvailableSpace(): Long = CppBridgeFileManager.availableSpace()
-+        fun getAvailableSpace(): Long {
-+            return try {
-+                CppBridgeFileManager.availableSpace()
-+            } catch (_: Exception) {
-+                -1L
-+            }
-+        }
- 
-         @Suppress("unused") // Called from JNI
-         fun getTotalSpace(): Long {
--            val baseDir = File(CppBridgeModelPaths.getBaseDirectory())
--            return baseDir.totalSpace
-+            return try {
-+                val baseDir = File(CppBridgeModelPaths.getBaseDirectory())
-+                baseDir.totalSpace
-+            } catch (_: Exception) {
-+                -1L
-+            }
-         }
-     }
- }
-```
-
-**File**: `core/src/jni/runanywhere_commons_jni.cpp` (modified, +68/-35)
-```diff
-@@ -4124,62 +4124,80 @@ static void free_directory_entry_copies(char** entries, size_t count) {
- 
- // JNI file callback implementations
- static rac_result_t jni_fc_create_directory(const char* path, int recursive, void* user_data) {
-+    if (path == nullptr)
-+        return RAC_ERROR_NULL_POINTER;
-     JNIEnv* env = getJNIEnv();
-     if (env == nullptr || g_file_callbacks_obj == nullptr || g_fc_create_directory == nullptr)
-         return RAC_ERROR_NOT_INITIALIZED;
-     jstring jPath = env->NewStringUTF(path);
-+    if (jniClearPendingException(env) || jPath == nullptr) {
-+        env->DeleteLocalRef(jPath);
-+        return RAC_ERROR_OUT_OF_MEMORY;
-+    }
-     jint result = env->CallIntMethod(g_file_callbacks_obj, g_fc_create_directory, jPath,
-                                      static_cast<jboolean>(recursive != 0));
-+    const bool failed = jniClearPendingException(env);
-     env->DeleteLocalRef(jPath);
--    return static_cast<rac_result_t>(result);
-+    return failed ? RAC_ERROR_INTERNAL : static_cast<rac_result_t>(result);
+ /** Register a sink that receives C-ABI minimum log level changes. */
+ export function setCommonsLogLevelSink(sink: CommonsLogLevelSink | null): void {
+   _commonsLogLevelSink = sink;
++  _queuedCommonsLevel = null;
+   if (sink) {
+-    sink(LoggingManager.shared.configuration.minLogLevel);
++    sendCommonsLogLevel(LoggingManager.shared.configuration.minLogLevel);
+   }
  }
  
- static rac_result_t jni_fc_delete_path(const char* path, int recursive, void* user_data) {
-+    if (path == nullptr)
-+        return RAC_ERROR_NULL_POINTER;
-     JNIEnv* env = getJNIEnv();
-     if (env == nullptr || g_file_callbacks_obj == nullptr || g_fc_delete_path == nullptr)
-         return RAC_ERROR_NOT_INITIALIZED;
-     jstring jPath = env->NewStringUTF(path);
-+    if (jniClearPendingException(env) || jPath == nullptr) {
-+        env->DeleteLocalRef(jPath);
-+        return RAC_ERROR_OUT_OF_MEMORY;
-+    }
-     jint result = env->CallIntMethod(g_file_callbacks_obj, g_fc_delete_path, jPath,
-                                      static_cast<jboolean>(recursive != 0));
-+    const bool failed = jniClearPendingException(env);
-     env->DeleteLocalRef(jPath);
--    return static_cast<rac_result_t>(result);
-+    return failed ? RAC_ERROR_INTERNAL : static_cast<rac_result_t>(result);
- }
- 
- static rac_result_t jni_fc_list_directory(const char* path, char*** out_entries, size_t* out_count,
-                                           void* user_data) {
-+    if (out_entries != nullptr) {
-+        *out_entries = nullptr;
-+    }
-+    if (out_count != nullptr) {
-+        *out_count = 0;
-+    }
-     if (path == nullptr || out_entries == nullptr || out_count == nullptr) {
-         return RAC_ERROR_NULL_POINTER;
-     }
--    *out_entries = nullptr;
--    *out_count = 0;
- 
-     JNIEnv* env = getJNIEnv();
-     if (env == nullptr || g_file_callbacks_obj == nullptr || g_fc_list_directory == nullptr)
-         return RAC_ERROR_NOT_INITIALIZED;
- 
-     jstring jPath = env->NewStringUTF(path);
--    if (jPath == nullptr) {
--        if (env->ExceptionCheck() == JNI_TRUE) {
--            env->ExceptionClear();
--        }
-+    if (jniClearPendingException(env) || jPath == nullptr) {
-+        env->DeleteLocalRef(jPath);
-         return RAC_ERROR_OUT_OF_MEMORY;
-     }
-     jobjectArray jEntries = static_cast<jobjectArray>(
-         env->CallObjectMethod(g_file_callbacks_obj, g_fc_list_directory, jPath));
-+    const bool failed = jniClearPendingException(env);
-     env->DeleteLocalRef(jPath);
- 
--    if (env->ExceptionCheck() == JNI_TRUE) {
--        env->ExceptionClear();
--        if (jEntries != nullptr) {
--            env->DeleteLocalRef(jEntries);
--        }
-+    if (failed) {
-+        env->DeleteLocalRef(jEntries);
-         return RAC_ERROR_INTERNAL;
-     }
-     if (jEntries == nullptr) {
-         return RAC_ERROR_FILE_NOT_FOUND;
-     }
- 
-     const jsize count = env->GetArrayLength(jEntries);
-+    if (jniClearPendingException(env)) {
-+        env->DeleteLocalRef(jEntries);
-+        return RAC_ERROR_INTERNAL;
-+    }
-     if (count == 0) {
-         env->DeleteLocalRef(jEntries);
-         return RAC_SUCCESS;
-@@ -4197,25 +4215,20 @@ static rac_result_t jni_fc_list_directory(const char* path, char*** out_entries,
-         return RAC_ERROR_OUT_OF_MEMORY;
-     }
- 
--    // Copy the entries transactionally: any failed JNI/string allocation
--    // frees what has already been copied and reports RAC_ERROR_OUT_OF_MEMORY
--    // instead of returning a partially initialized array or strdup(nullptr).
-+    // Publish only a complete listing; any failed copy rolls back the initialized prefix.
-     for (jsize i = 0; i < count; i++) {
-         auto jEntry = static_cast<jstring>(env->GetObjectArrayElement(jEntries, i));
--        if (jEntry == nullptr) {
--            const bool has_exception = env->ExceptionCheck() == JNI_TRUE;
--            if (has_exception) {
--                env->ExceptionClear();
--            }
-+        const bool entry_failed = jniClearPendingException(env);
-+        if (entry_failed || jEntry == nullptr) {
-+            env->DeleteLocalRef(jEntry);
-             free_directory_entry_copies(entries, static_cast<size_t>(i));
-             env->DeleteLocalRef(jEntries);
--            return has_exception ? RAC_ERROR_INTERNAL : RAC_ERROR_INVALID_ARGUMENT;
-+            return entry_failed ? RAC_ERROR_INTERNAL : RAC
-```
-
----
-
-### Incident Patch 3: `f0efd0ec` (2026-11-04)
-**Commit Message**: fix(commons): decode the directory-probe path as UTF-8 on Windows (#1264)
-
-* fix(commons): decode the probe path as UTF-8 on Windows (#1262)
-
-std::filesystem::status(const char*) decodes with the ANSI code page on
-Windows, so an existing directory with a non-ASCII name could be reported
-as FILE_NOT_FOUND and lose its registry state to orphan pruning. Convert
-the UTF-8 path to UTF-16 strictly (MB_ERR_INVALID_CHARS) before probing,
-and treat malformed UTF-8 as inconclusive (READ_FAILED) rather than
-probing a substituted path. POSIX behaviour is unchanged.
-
-Add non-ASCII existing/missing cases to test_jni_directory_probe (all
-platforms) and a malformed-UTF-8 case on Windows; give the test target
-core/src for platform_compat.h; wrap the 103-column assertion.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-* refactor(commons): share strict UTF-8 conversion; scope probe docs to Windows
-
-- Move the strict converter into platform_compat.h as rac_to_wstring_strict
-  (next to rac_to_wstring) so other Windows path callers can reuse it.
-- Header: strict decoding and READ_FAILED-on-malformed are Windows-only;
-  POSIX passes bytes through (file names are byte strings there).
-- Test: build e
-
-**File**: `core/include/rac/infrastructure/file_management/rac_directory_probe.h` (modified, +4/-0)
-```diff
-@@ -35,6 +35,10 @@ extern "C" {
-  *   so callers keep any registered path until a later refresh.
-  * - `RAC_ERROR_INVALID_ARGUMENT`: @p path is NULL.
-  *
-+ * @p path is UTF-8. On Windows it is strictly converted to UTF-16 before
-+ * probing, and malformed UTF-8 is inconclusive (READ_FAILED). On POSIX the
-+ * bytes are passed through unchanged, since file names there are byte strings.
++/**
++ * Resolves once the commons log level updates pending at the time of the call
++ * have settled: the in-flight call, then the one queued behind it. Settled
++ * does not mean applied: a failed update is logged as a warning and not
++ * retried. Never rejects.
 + *
-  * Never throws; safe to call across a JNI boundary.
-  *
-  * @param path Directory path the platform failed to list (UTF-8).
++ * Bounded to those two calls so an app that keeps changing the level cannot
++ * hold up SDK startup or teardown.
++ */
++export async function whenCommonsLogLevelSynced(): Promise<void> {
++  if (!_inFlightCommonsSync) return;
++  await _inFlightCommonsSync;
++  await _inFlightCommonsSync;
++}
++
+ export interface LogEntry {
+   level: LogLevel;
+   category: string;
+@@ -130,13 +231,7 @@ export class LoggingManager {
+   }
+ 
+   private syncCommonsLogLevel(level: LogLevel): void {
+-    if (_commonsLogLevelSink) {
+-      try {
+-        _commonsLogLevelSink(level);
+-      } catch {
+-        // Sink call failed
+-      }
+-    }
++    sendCommonsLogLevel(level);
+   }
+ 
+   public addDestination(destination: LogDestination): void {
 ```
 
-**File**: `core/src/core/internal/platform_compat.h` (modified, +21/-0)
+**File**: `bindings/react-native/packages/core/src/Foundation/Logging/index.ts` (modified, +1/-0)
 ```diff
-@@ -219,6 +219,27 @@ inline std::wstring rac_to_wstring(const char* s) {
-         return {};
-     return rac_to_wstring(std::string(s));
- }
-+/* Strict variant for paths: rac_to_wstring() replaces malformed bytes with
-+ * U+FFFD, which can silently name a different file. This fails instead.
-+ * Returns false (and clears *out) on NULL or malformed UTF-8; an empty string
-+ * converts to an empty wstring. May throw std::bad_alloc. */
-+inline bool rac_to_wstring_strict(const char* s, std::wstring* out) {
-+    out->clear();
-+    if (!s)
-+        return false;
-+    if (!*s)
-+        return true;
-+    int size = MultiByteToWideChar(CP_UTF8, MB_ERR_INVALID_CHARS, s, -1, nullptr, 0);
-+    if (size <= 0)
-+        return false;
-+    out->resize(static_cast<size_t>(size));
-+    if (MultiByteToWideChar(CP_UTF8, MB_ERR_INVALID_CHARS, s, -1, &(*out)[0], size) != size) {
-+        out->clear();
+@@ -15,6 +15,7 @@ export {
+ export {
+   LoggingManager,
+   setCommonsLogLevelSink,
++  whenCommonsLogLevelSynced,
+   type CommonsLogLevelSink,
+   type LogDestination,
+   type LogEntry,
+```
+
+**File**: `bindings/react-native/packages/core/src/Public/RunAnywhere.ts` (modified, +9/-14)
+```diff
+@@ -15,6 +15,7 @@ import {
+   LoggingManager,
+   LogLevel,
+   setCommonsLogLevelSink,
++  whenCommonsLogLevelSynced,
+ } from '../Foundation/Logging';
+ import { SDKConstants } from '../Foundation/Constants/SDKConstants';
+ import {
+@@ -341,22 +342,16 @@ async function initializeCore(options: InitializeOptions): Promise<void> {
+         }
+ 
+         LoggingManager.shared.applyEnvironmentConfiguration(environment);
++        // Return the native promise so LoggingManager can serialize level
++        // updates (last change wins, in order) and absorb rejections; a throw
++        // here is also caught there, since native logger failure is non-fatal.
+         setCommonsLogLevelSink((lvl: LogLevel) => {
+-          if (isNativeModuleAvailable()) {
+-            try {
+-              const nativeModule = requireNativeModule();
+-              void nativeModule.loggerSetMinLevel(lvl);
+-            } catch {
+-              // Native logger setup failure is non-fatal
+-            }
+-          }
++          if (!isNativeModuleAvailable()) return;
++          return requireNativeModule().loggerSetMinLevel(lvl);
+         });
+-
+-        try {
+-          await native.loggerSetMinLevel(LoggingManager.shared.configuration.minLogLevel);
+-        } catch {
+-          // Native logger setup failure is non-fatal
+-        }
++        // Registering the sink pushes the current level through the same
++        // queue; wait for it rather than issuing a second, unordered call.
++        await whenCommonsLogLevelSynced();
+ 
+         requireCurrentLifecycle(generation, 'initialization');
+         initState = markCoreInitialized(initState, initParams);
+```
+
+**File**: `bindings/react-native/packages/core/tests/unit/LoggingCommonsSync.test.ts` (added, +324/-0)
+```diff
+@@ -0,0 +1,324 @@
++import { LoggingConfiguration } from '@runanywhere/proto-ts/logging';
++import { LogLevel } from '../../src/Foundation/Logging/Models/LogLevel';
++import {
++  type LogDestination,
++  type LogEntry,
++  LoggingManager,
++  setCommonsLogLevelSink,
++  whenCommonsLogLevelSynced,
++} from '../../src/Foundation/Logging/Services/LoggingManager';
++
++interface PendingCall {
++  level: LogLevel;
++  resolve: () => void;
++  reject: (error: unknown) => void;
++}
++
++/**
++ * Stands in for `loggerSetMinLevel` on the Nitro thread pool: every call
++ * returns a promise the test settles by hand, and the level only lands in
++ * "commons" when that promise resolves. Calls that were allowed to run at the
++ * same time could therefore finish in any order.
++ */
++function fakeNativeLogger() {
++  const state = { commonsLevel: null as LogLevel | null };
++  const calls: PendingCall[] = [];
++  const sink = jest.fn(
++    (level: LogLevel) =>
++      new Promise<void>((resolve, reject) => {
++        calls.push({
++          level,
++          resolve: () => {
++            state.commonsLevel = level;
++            resolve();
++          },
++          reject,
++        });
++      })
++  );
++  return { sink, calls, state };
++}
++
++/**
++ * Collect log entries in memory and silence the console destination, so a
++ * test can assert what LoggingManager recorded. afterEach's configure()
++ * restores the console destination.
++ */
++function captureLogs(): { entries: LogEntry[]; stop: () => void } {
++  const entries: LogEntry[] = [];
++  const destination: LogDestination = {
++    identifier: 'test-capture',
++    isAvailable: true,
++    write: (entry) => entries.push(entry),
++    flush: () => undefined,
++  };
++  LoggingManager.shared.setLocalLoggingEnabled(false);
++  LoggingManager.shared.addDestination(destination);
++  return {
++    entries,
++    stop: () => LoggingManager.shared.removeDestination(destination),
++  };
++}
++
++/** Let queued promise callbacks run. */
++function flush(): Promise<void> {
++  return new Promise((resolve) => setImmediate(resolve));
++}
++
++describe('Commons log level sync (React Native)', () => {
++  let previousConfig: LoggingConfiguration;
++
++  beforeEach(() => {
++    previousConfig = { ...LoggingManager.shared.configuration };
++    LoggingManager.shared.setMinLogLevel(LogLevel.LOG_LEVEL_INFO);
++  });
++
++  afterEach(async () => {
++    setCommonsLogLevelSink(null);
++    await whenCommonsLogLevelSynced();
++    LoggingManager.shared.configure(previousConfig);
++  });
++
++  /** Register the fake and settle the push of the current level that registration triggers. */
++  async function registerFake() {
++    const native = fakeNativeLogger();
++    setCommonsLogLevelSink(native.sink);
++    native.calls[0].resolve();
++    await whenCommonsLogLevelSynced();
++    native.calls.length = 0;
++    native.sink.mockClear();
++    return native;
++  }
++
++  test('two rapid changes leave commons at the later level', async () => {
++    const native = await registerFake();
++
++    LoggingManager.shared.setMinLogLevel(LogLevel.LOG_LEVEL_DEBUG);
++    LoggingManager.shared.setMinLogLevel(LogLevel.LOG_LEVEL_ERROR);
++
++    // The second change waits for the first instead of racing it.
++    expect(native.calls.map((c) => c.level)).toEqual([
++      LogLevel.LOG_LEVEL_DEBUG,
++    ]);
++
++    native.calls[0].resolve();
++    await flush();
++    expect(native.calls.map((c) => c.level)).toEqual([
++      LogLevel.LOG_LEVEL_DEBUG,
++      LogLevel.LOG_LEVEL_ERROR,
++    ]);
++
++    native.calls[1].resolve();
++    await whenCommonsLogLevelSynced();
++    expect(native.state.commonsLevel).toBe(LogLevel.LOG_LEVEL_ERROR);
++    expect(LoggingManager.shared.configuration.minLogLevel).toBe(
++      LogLevel.LOG_LEVEL_ERROR
++    );
++  });
++
++  test('a burst of changes sends only the latest after the in-flight call', async () => {
++    const native = await registerFake();
++
++    LoggingManager.shared.setMinLogLevel(LogLevel.LOG_LEVEL_DEBUG);
++    LoggingManager.shared.setMinLogLevel(LogLevel.LOG_LEVEL_INFO);
++    LoggingManager.shared.setMinLogLevel(LogLevel.LOG_LEVEL_WARNING);
++    LoggingManager.shared.configure(
++      LoggingConfiguration.fromPartial({
++        enableLocalLogging: true,
++        minLogLevel: LogLevel.LOG_LEVEL_FATAL,
++      })
++    );
++
++    native.calls[0].resolve();
++    await flush();
++    native.calls[1].resolve();
++    await whenCommonsLogLevelSynced();
++
++    expect(native.calls.map((c) => c.level)).toEqual([
++      LogLevel.LOG_LEVEL_DEBUG,
++      LogLevel.LOG_LEVEL_FATAL,
++    ]);
++    expect(native.state.commonsLevel).toBe(LogLevel.LOG_LEVEL_FATAL);
++  });
++
++  test('a rejected native call is handled: logged as a warning, never rethrown', async () => {
++    const logs = captureLogs();
++    try {
++      const sink = jest.fn(() =>
++        Promise.reject(new Error('native logger unavailable'))
++      );
++      setCommonsLogLevelSink(sink);
++      LoggingManager.shared.setMinLogLevel(LogLevel.LOG_LEVEL_WARNING);
++
++      // Resolves (does not reject) o
+```
+
+---
+
+### Incident Patch 2: `3b672e8d` (2026-12-26)
+**Commit Message**: feat(llamacpp): support Muse Glimmer and fix empty Gemma 4 follow-ups (#1458)
+
+* chore(deps): update llama.cpp to the stable v1.2.0 release
+
+Pin the fork at runanywhere-v1.2.0.1: upstream v1.2.0 plus the Metal
+residency gate, GLiNER on DeBERTa-v3 and pplx-decider joint conversion.
+Maple, Clef and the decision head now come from upstream.
+
+- Score decisions through upstream's pool-span API. The CMake probe looked
+  for a call the pinned fork no longer had and silently built the engine
+  without Clef. A missing API now fails the build instead.
+- Compile the new mtmd core sources and the vendored wuffs image decoder.
+- Set the prompt length passed to mtmd_tokenize. It was uninitialized, so
+  image prompts could be cut short or corrupted.
+
+* fix(llamacpp): let git check out llama.cpp's long web UI paths on Windows
+
+* feat(llamacpp): support chat templates the old API does not know
+
+llama_chat_apply_template matches a fixed list of templates, so a model with any
+other template got a plain "user: ..." prompt and its reply markup was lost.
+Gemma 4 returned an empty reply to every follow-up message because of this. For
+those models, render the prompt and parse the reply with llama.cpp's ow
+
+**File**: `CMakeLists.txt` (modified, +23/-0)
+```diff
+@@ -341,6 +341,29 @@ if(RAC_BUILD_TESTS)
+         target_compile_features(test_plugin_entry_llamacpp PRIVATE cxx_std_17)
+         add_test(NAME plugin_entry_llamacpp_tests COMMAND test_plugin_entry_llamacpp)
+     endif()
++    # llama.cpp engine units that need no weights: they run on the vocab-only and
++    # chat-template files that ship in the pinned llama.cpp source.
++    if(RAC_BACKEND_LLAMACPP AND TARGET rac_backend_llamacpp)
++        FetchContent_GetProperties(llamacpp SOURCE_DIR _rac_llamacpp_source_dir)
++        function(rac_add_llamacpp_unit_test name)
++            add_executable(test_${name} engines/llamacpp/tests/test_${name}.cpp ${ARGN})
++            target_include_directories(test_${name} PRIVATE
++                ${CMAKE_CURRENT_SOURCE_DIR}/engines/llamacpp
++                ${CMAKE_CURRENT_SOURCE_DIR}/core/src
++                ${_rac_llamacpp_source_dir}/src
++                ${_rac_llamacpp_source_dir}/vendor
++            )
++            target_compile_definitions(test_${name} PRIVATE
++                "RAC_LLAMACPP_MODELS_DIR=\"${_rac_llamacpp_source_dir}/models\"")
++            target_link_libraries(test_${name} PRIVATE rac_commons llama llama-common)
++            if(COMMAND rac_link_archive_deps)
++                rac_link_archive_deps(test_${name})
++            endif()
++            target_compile_features(test_${name} PRIVATE cxx_std_20)
++            add_test(NAME ${name}_tests COMMAND test_${name})
++        endfunction()
++        rac_add_llamacpp_unit_test(llamacpp_chat_format engines/llamacpp/chat_format.cpp)
++    endif()
+     # Reranking primitive (RAC_PRIMITIVE_RERANK, ABI v8) contract test. Backend-
+     # neutral: it registers an in-test fake rerank engine, so it needs only
+     # rac_commons + the protobuf runtime (no llama.cpp / ONNX linkage).
+```
+
+**File**: `bindings/python/runanywhere/catalog.py` (modified, +20/-0)
+```diff
+@@ -271,6 +271,16 @@ def _hnpu(repo: str, files: list[str], primary: str, type_: ModelType, label: st
+         True,
+         revision="e7caca5d835a3901a8e0d63e94009429bafafdfc",
+     ),
++    # Text only: llama.cpp v1.2.0 cannot load this release's image projector.
++    "muse-glimmer-1.5-30b": _llm(
++        "meta-models/Muse-Glimmer-1.5-30B-GGUF",
++        "Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf",
++        "Muse Glimmer 1.5 30B (needs 17 GB of free memory)",
++        "30B",
++        14959,
++        True,
++        revision="916bf4e6737f6e99751310a7d4c569f21da516aa",
++    ),
+     # ---- VLMs (GGUF + mmproj, llama.cpp mtmd) ----
+     "smolvlm-256m": _vlm(
+         "ggml-org/SmolVLM-256M-Instruct-GGUF",
+@@ -333,6 +343,16 @@ def _hnpu(repo: str, files: list[str], primary: str, type_: ModelType, label: st
+         1513,
+         revision="36fc16bc95133424921bcc3da009e83b2f23ffb5",
+     ),
++    "muse-glimmer-30b": _vlm(
++        "meta-models/Muse-Glimmer-30B-GGUF",
++        "Muse-Glimmer-30B-KQuant-17GB-Q4_K_M.gguf",
++        "mmproj-Muse-Glimmer-30B-Q4_K_M.gguf",
++        "Muse Glimmer 30B (needs 20 GB of free memory)",
++        "30B",
++        17316,
++        True,
++        revision="b44f1072cf75e918a1b82a3a17b45c4389b076e7",
++    ),
+     # ---- Embeddings (ONNX) ----
+     "minilm": CatalogEntry(
+         type="embedder",
+```
+
+**File**: `engines/AGENTS.md` (modified, +14/-0)
+```diff
+@@ -175,6 +175,20 @@ Include via the `engines/` dir on the include path, e.g.
+ 
+ ---
+ 
++## Chat templates in `llamacpp`
++
++`llama_chat_apply_template` only recognises a fixed list of templates. Models with
++any other template (Muse Glimmer, Inkling 2, Gemma 4) go through
++`engines/llamacpp/chat_format.{h,cpp}`: llama.cpp's own chat code renders the
++prompt and parses the reply, and the engine returns the SDK's usual text, with
++thinking in `<think>`. Tools are not passed to llama.cpp: commons describes them in
++the prompt and reads the `<tool_call>` text the model writes. Templates the old
++function knows keep the old path. A template with its own `enable_thinking` switch keeps its
++own default unless the caller turns thinking off. To support a new template, add its file to
++`engines/llamacpp/tests/test_llamacpp_chat_format.cpp`; it needs no weights.
++
++---
++
+ ## The engine↔runtime relationship
+ 
+ This is the single most-misunderstood part of the architecture (see
+```
+
+**File**: `engines/llamacpp/CMakeLists.txt` (modified, +2/-0)
+```diff
+@@ -283,9 +283,11 @@ set(LLAMACPP_BACKEND_SOURCES
+     # See decision_prompt.h for the span construction.
+     rac_decision_llamacpp.cpp
+     d1_decision.cpp
++    chat_format.cpp
+ )
+ 
+ set(LLAMACPP_BACKEND_HEADERS
++    chat_format.h
+     llamacpp_backend.h
+     llamacpp_logging.h
+     llamacpp_stop_helpers.h
+```
+
+**File**: `engines/llamacpp/chat_format.cpp` (added, +208/-0)
+```diff
+@@ -0,0 +1,208 @@
++#include "chat_format.h"
++
++#include <exception>
++#include <string_view>
++#include <utility>
++
++#include "features/common/utf8_stream_boundary.h"
++#include "rac/core/rac_logger.h"
++
++namespace runanywhere {
++namespace llamacpp_internal {
++
++namespace {
++
++constexpr const char* kLogCategory = "LLM.LlamaCpp.Chat";
++
++bool known_to_llama_chat_apply_template(const char* source) {
++    const llama_chat_message probe{"user", "x"};
++    try {
++        return llama_chat_apply_template(source, &probe, 1, true, nullptr, 0) >= 0;
++    } catch (const std::exception&) {
 +        return false;
 +    }
-+    out->resize(static_cast<size_t>(size - 1)); /* drop the terminating NUL */
-+    return true;
 +}
- #endif
- // ONNX Runtime path handling:
- //   - On Windows, use `std::wstring wp = rac_to_wstring(p); session(env, wp.c_str(), opts);`
-```
-
-**File**: `core/src/infrastructure/file_management/directory_probe.cpp` (modified, +18/-0)
-```diff
-@@ -8,6 +8,13 @@
- 
- #include "rac/infrastructure/file_management/rac_directory_probe.h"
- 
-+#if defined(_WIN32)
-+#include <string>
 +
-+// rac_to_wstring_strict; also brings in <windows.h> with the repo's macro guards.
-+#include "core/internal/platform_compat.h"
-+#endif
++/** Same test llama.cpp's own parsers use to see whether a template can turn thinking off. */
++bool has_thinking_switch(std::string_view source) {
++    return source.find("enable_thinking") != std::string_view::npos;
++}
 +
- // File.exists()/isDirectory() hide stat errors behind false. After the platform
- // returns a null listing, confirm absence using a probe that retains its error.
- // An existing directory is inconclusive too: it may have become accessible
-@@ -19,7 +26,18 @@ extern "C" rac_result_t rac_classify_null_directory_listing(const char* path) {
-     std::error_code error;
-     std::filesystem::file_status status;
-     try {
-+#if defined(_WIN32)
-+        // The narrow std::filesystem::path constructor uses the ANSI code page
-+        // on Windows, so convert the UTF-8 path to UTF-16 first.
-+        std::wstring wide;
-+        if (!rac_to_wstring_strict(path, &wide)) {
-+            // Can't name the path reliably, so don't claim it's missing.
-+            return RAC_ERROR_FILE_READ_FAILED;
++common_chat_msg to_common(const ChatMessage& message) {
++    common_chat_msg out;
++    out.role = message.role;
++    if (message.media_marker.empty()) {
++        out.content = message.content;
++        return out;
++    }
++    common_chat_msg_content_part media;
++    media.type = "media_marker";
++    media.text = message.media_marker;
++    common_chat_msg_content_part text;
++    text.type = "text";
++    text.text = message.content;
++    out.content_parts = {std::move(media), std::move(text)};
++    return out;
++}
++
++/** Commons finds thinking and tool calls by their tags in the reply text. Reasoning that
++ *  quotes one must not close its own block or run a call it only drafted, as Muse Glimmer
++ *  does. `</think>` becomes `</think >`: what was already streamed stays a prefix. */
++std::string without_reply_tags(std::string reasoning) {
++    for (const std::string_view tag :
++         {"<think>", "</think>", "<thinking>", "</thinking>", "<tool_call>", "</tool_call>",
++          "<|tool_call_start|>", "<|tool_call_end|>"}) {
++        for (size_t at = reasoning.find(tag); at != std::string::npos;
++             at = reasoning.find(tag, at + tag.size())) {
++            reasoning.insert(at + tag.size() - 1, 1, ' ');
 +        }
-+        status = std::filesystem::status(std::filesystem::path(wide), error);
-+#else
-         status = std::filesystem::status(path, error);
-+#endif
-     } catch (...) {
-         // Path construction can allocate even with the error-code overload.
-         // Keep failures inconclusive instead of letting them escape through JNI.
-```
-
-**File**: `core/tests/CMakeLists.txt` (modified, +2/-0)
-```diff
-@@ -104,6 +104,8 @@ add_executable(test_jni_directory_probe test_jni_directory_probe.cpp
-     ${CMAKE_CURRENT_LIST_DIR}/../src/infrastructure/file_management/directory_probe.cpp)
- target_include_directories(test_jni_directory_probe PRIVATE
-     ${CMAKE_CURRENT_LIST_DIR}/../include
-+    # directory_probe.cpp includes core/internal/platform_compat.h on Windows.
-+    ${CMAKE_CURRENT_LIST_DIR}/../src
- )
- target_compile_features(test_jni_directory_probe PRIVATE cxx_std_20)
- add_test(NAME jni_directory_probe_tests COMMAND test_jni_directory_probe)
-```
-
-**File**: `core/tests/test_jni_directory_probe.cpp` (modified, +27/-5)
-```diff
-@@ -7,6 +7,7 @@
- #include <cstdio>
- #include <filesystem>
- #include <fstream>
-+#include <string>
- #include <system_error>
- 
- #include "rac/infrastructure/file_management/rac_directory_probe.h"
-@@ -15,6 +16,12 @@ namespace {
- 
- namespace fs = std::filesystem;
- 
-+// The probe takes UTF-8. path::string() uses the ANSI code page on Windows.
-+std::string to_utf8(const fs::path& p) {
-+    const auto u8 = p.u8string();
-+    return std::string(u8.begin(), u8.end());
++    }
++    return reasoning;
 +}
 +
- #define EXPECT_EQ(actual, expected)                                                          \
-     do {                                                                                     \
-         if ((actual) != (expected)) {                                                        \
-@@ -54,15 +61,30 @@ int main() {
-     EXPECT_EQ(fs::is_regular_file(file), true);
- 
-     EXPECT_EQ(rac_classify_null_directory_listing(nullptr), RAC_ERROR_INVALID_ARGUMENT);
--    EXPECT_EQ(rac_classify_null_directory_listing(missing.string().c_str()), RAC_ERROR_FILE_NOT_FOUND);
--    EXPECT_EQ(rac_classify_null_directory_listing(file.string().c_str()), RAC_ERROR_FILE_NOT_FOUND);
-+    EXPECT_EQ(rac_classify_null_directory_listing(to_utf8(missing).c_str()),
-+              RAC_ERROR_FILE_NOT_FOUND);
-+    EXPECT_EQ(rac_classify_null_directory_listing(to_utf8(file).c_str()), RAC_ERROR_FILE_NOT_FOUND);
-     const auto beneath_file = file / "model";
--    EXPECT_EQ(rac_classify_null_directory_listing(beneath_file.string().c_str()),
-+    EXPECT_EQ(rac_classify_null_directory_listing(to_utf8(beneath_file).c_str()),
-               RAC_ERROR_FILE_NOT_FOUND);
-     // A null Java result followed by an existing directory is inconclusive.
--    EXPECT_EQ(rac_classify_null_directory_listing(fixture.model.string().c_str()),
-+    EXPECT_EQ(rac_classify_null_directory_listing(to_utf8(fixture.model).c_str()),
-               RAC_ERROR_FILE_READ_FAILED);
- 
-+    // The path argument is UTF-8 on every platform. On Windows a narrow-path
-+    // probe would decode it with the ANSI code page and miss this directory.
-+    const auto non_ascii = fixture.root / fs::path(u8"modèle-模型");
-+    fs::create_directories(non_ascii);
-+    EXPECT_EQ(rac_classify_null_directory_listing(to_utf8(non_ascii).c_str()),
-+              RAC_ERROR_FILE_READ_FAILED);
-+    EXPECT_EQ(rac_classify_null_directory_listing(to_utf8(non_ascii / u8"缺").c_str()),
-+              RAC_ERROR_FILE_NOT_FOUND);
-+#if defined(_WIN32)
-+    // Malformed UTF-8 cannot name a path reliably, so it must stay inconclusive.
-+    const std::string malformed = to_utf8(fixture.root) + "\\bad\xC3\x28name";
-+    EXPECT_EQ(rac_classify_null_directory_listing(malformed.c_str()), RAC_ERROR_FILE_READ_FAILED);
-+#endif
++}  // namespace
 +
-     std::error_code error;
-     fs::permissions(fixture.blocked, fs::perms::none, error);
-     if (error) {
-@@ -76,7 +98,7 @@ int main() {
++ChatExchange::ChatExchange(const common_chat_templates* templates, const llama_vocab* vocab,
++                           const common_chat_templates_inputs& inputs)
++    : session_(templates, vocab, inputs),
++      // A direct answer starts after an empty reasoning block that is already in the prompt.
++      reasoning_sent_(session_.msg().reasoning_content.size()),
++      content_sent_(session_.msg().content.size()) {}
++
++std::vector<llama_token> ChatExchange::tokenize(const llama_vocab* vocab,
++                                                bool starts_context) const {
++    std::vector<llama_token> tokens;
++    if (starts_context && llama_vocab_get_add_bos(vocab)) {
++        tokens.push_back(llama_vocab_bos(vocab));
++    }
++    for (const auto& part : session_.prompt().parts) {
++        const auto piece = common_tokenize(vocab, part.text, /*add_special=*/false,
++                                           /*parse_special=*/!part.is_input());
++        tokens.insert(tokens.end(), piece.begin(), piece.end());
++    }
++    if (starts_context && llama_vocab_get_add_eos(vocab)) {
++        tokens.push_back(llama_vocab_eos(vocab));
++    }
++    return tokens;
++}
++
++std::string ChatExchange::new_text(const common_chat_msg& message) {
++    std::string out;
++    const std::string reasoning = without_reply_tags(message.reasoning_content);
++    if (reasoning.size() > reasoning_sent_) {
++        if (!thinking_open_) {
++            out += "<think>";
++            thinking_open_ = true;
++        }
++        out += reasoning.substr(reasoning_sent_);
++        reasoning_sent_ = reasoning.size();
++    }
++    if (message.content.size() > content_sent_) {
++        if (thinking_open_) {
++            out += "</think>";
++            thinking_open_ = false;
++        }
++        out += message.content.substr(content_sent_);
++        content_sent_ = message.content.size();
++    }
++    return out;
++}
++
++std::string ChatExchange::feed(const std::string& piece, llama_token token) {
++    pending_.append(piece, token);
++    if (rac::tokens::incomplete_utf8_tail(pending_.text) > 0) {
++        return {};
++    }
++    const common_chat_input chunk = std::exchange(pending_, {});
++    try {
++        return new_text(session_.feed(chunk));
++    } catch (const std::exception& e) {
++        // The session keeps the raw text, so a later token can still complete the message.
++        RAC_LOG_DEBUG(kLogCategory, "partial reply did not parse: %s", e.what());
++        return {};
++    }
++}
++
++std::string ChatExchange::finish() {
++    std::string out;
++    try {
++        out = new_text(session_.finish(std::exchange(pending_, {})));
++    } catch (const std::exception& e) {
++        // Normal when max_tokens cut the reply; everything that parsed was already returned.
++        RAC_LOG_DEBUG(kLogCategory, "reply ended early: %s", e.what());
++    }
++    if (thinking_ope
+```
+
+**File**: `engines/llamacpp/chat_format.h` (added, +105/-0)
+```diff
+@@ -0,0 +1,105 @@
++#ifndef RUNANYWHERE_LLAMACPP_CHAT_FORMAT_H
++#define RUNANYWHERE_LLAMACPP_CHAT_FORMAT_H
++
++/**
++ * Chat formats that llama_chat_apply_template does not know.
++ *
++ * That function matches a fixed list of older templates. Newer models (Muse
++ * Glimmer, Inkling 2) ship a Jinja template and answer in their own message
++ * markup, so they need the template rendered and the reply parsed. llama.cpp's
++ * `common` library does both; this unit turns its result into the text the rest
++ * of the SDK already reads:
++ *
++ *   <think>reasoning</think>answer
++ *
++ * Tools are not passed to llama.cpp. Commons describes them in the prompt, and the
++ * `<tool_call>` text the model writes is part of the answer.
++ *
++ * Nothing here needs a context or weights, so the tests run on template text.
++ */
++
++#include "chat.h"
++#include "common.h"
++
++#include <llama.h>
++
++#include <cstddef>
++#include <memory>
++#include <string>
++#include <vector>
++
++namespace runanywhere {
++namespace llamacpp_internal {
++
++struct ChatMessage {
++    std::string role;
++    std::string content;
++    // Placed before the content when the message carries an image.
++    std::string media_marker;
++};
++
++/** One request: the prompt to run, and the reply parser that belongs to it. */
++class ChatExchange {
++   public:
++    ChatExchange(const common_chat_templates* templates, const llama_vocab* vocab,
++                 const common_chat_templates_inputs& inputs);
++
++    std::string prompt() const { return session_.prompt().str(); }
++
++    /**
++     * Tokens of prompt(). Turn markers count as control tokens only where the template
++     * wrote them, so a marker typed by the user stays plain text.
++     *
++     * @param starts_context Add the vocabulary's BOS and EOS, as for a new context.
++     */
++    std::vector<llama_token> tokenize(const llama_vocab* vocab, bool starts_context) const;
++
++    /** Extra stop strings the template asks for. */
++    const std::vector<std::string>& stops() const { return session_.additional_stops(); }
++
++    /** Add one raw token (special tokens rendered). Returns the new SDK text, often empty. */
++    std::string feed(const std::string& piece, llama_token token);
++
++    /** End of generation. Returns whatever is left. */
++    std::string finish();
++
++   private:
++    std::string new_text(const common_chat_msg& message);
++
++    common_chat_session session_;
++    common_chat_input pending_;  // holds a character split across tokens
++    std::size_t reasoning_sent_ = 0;
++    std::size_t content_sent_ = 0;
++    bool thinking_open_ = false;
++};
++
++class ChatFormat {
++   public:
++    /** Null when the model has no template, or llama_chat_apply_template can handle it. */
++    static std::unique_ptr<ChatFormat> for_model(const llama_model* model);
++
++    /** Same rule on template text alone. */
++    static std::unique_ptr<ChatFormat> for_template(const std::string& source);
++
++    /**
++     * @param direct_answer Skip the reasoning phase and start in the answer. Needed when the
++     *        caller turned thinking off, and when a grammar constrains the output: the grammar
++     *        describes the answer, not the model's own markup around it.
++     * @return Null when the template rejects the messages.
++     */
++    std::unique_ptr<ChatExchange> start(const std::vector<ChatMessage>& messages,
++                                        bool direct_answer) const;
++
++   private:
++    ChatFormat(common_chat_templates_ptr templates, const llama_vocab* vocab,
++               bool has_thinking_switch);
++
++    common_chat_templates_ptr templates_;
++    const llama_vocab* vocab_;
++    bool has_thinking_switch_;
++};
++
++}  // namespace llamacpp_internal
++}  // namespace runanywhere
++
++#endif  // RUNANYWHERE_LLAMACPP_CHAT_FORMAT_H
+```
+
+**File**: `engines/llamacpp/llamacpp_backend.cpp` (modified, +80/-15)
+```diff
+@@ -37,6 +37,7 @@ static void rac_batch_add(llama_batch& batch, llama_token id, llama_pos pos,
+ #include <fstream>
+ #include <optional>
+ #include <string>
++#include <string_view>
+ #include <sys/stat.h>
+ #include <vector>
+ 
+@@ -650,6 +651,7 @@ bool LlamaCppTextGeneration::load_model(const std::string& model_path,
+     llama_sampler_chain_add(sampler_, llama_sampler_init_greedy());
+ 
+     cached_prompt_tokens_.clear();
++    chat_format_ = llamacpp_internal::ChatFormat::for_model(model_);
+     model_loaded_ = true;
+     RAC_LOG_INFO("LLM.LlamaCpp", "Model loaded successfully: context_size=%d", context_size_);
+ 
+@@ -688,6 +690,9 @@ bool LlamaCppTextGeneration::unload_model_internal() {
+         context_ = nullptr;
      }
-     // No synthetic File overrides: the existing model cannot be stat'ed
-     // through its denied ancestor, and must not become a missing-download result.
--    EXPECT_EQ(rac_classify_null_directory_listing(fixture.model.string().c_str()),
-+    EXPECT_EQ(rac_classify_null_directory_listing(to_utf8(fixture.model).c_str()),
-               RAC_ERROR_FILE_READ_FAILED);
-     std::puts("JNI directory probe tests passed, including real permission denial");
-     return 0;
+ 
++    chat_exchange_.reset();
++    chat_format_.reset();
++
+     if (model_) {
+         llama_model_free(model_);
+         model_ = nullptr;
+@@ -712,6 +717,7 @@ std::string LlamaCppTextGeneration::build_prompt(const TextGenerationRequest& re
+     // (both callers build the prompt immediately before run_decode_loop, under
+     // the same mutex).
+     prompt_used_fallback_format_ = false;
++    chat_exchange_.reset();
+ 
+     if (!request.messages.empty()) {
+         messages = request.messages;
+@@ -724,10 +730,12 @@ std::string LlamaCppTextGeneration::build_prompt(const TextGenerationRequest& re
+         // multi-turn Gemma prompt falls through to the single-user-message path
+         // below, which collapses the whole conversation into one turn — the model
+         // then answers as if it had no history.
+-        if (request.prompt.find("<|im_start|>") != std::string::npos ||
+-            request.prompt.find("<|begin_of_text|>") != std::string::npos ||
+-            request.prompt.find("<start_of_turn>") != std::string::npos ||
+-            request.prompt.find("[INST]") != std::string::npos) {
++        //
++        // None of these belong to a ChatFormat template, so there they are user text.
++        if (!chat_format_ && (request.prompt.find("<|im_start|>") != std::string::npos ||
++                              request.prompt.find("<|begin_of_text|>") != std::string::npos ||
++                              request.prompt.find("<start_of_turn>") != std::string::npos ||
++                              request.prompt.find("[INST]") != std::string::npos)) {
+             RAC_LOG_INFO("LLM.LlamaCpp",
+                          "Prompt already contains chat template tokens, using as-is (len=%zu)",
+                          request.prompt.length());
+@@ -740,8 +748,47 @@ std::string LlamaCppTextGeneration::build_prompt(const TextGenerationRequest& re
+         return "";
+     }
+ 
+-    std::string formatted = apply_chat_template(messages, request.system_prompt, true);
+-    return formatted;
++    if (chat_format_) {
++        std::string prompt = start_chat_exchange(messages, request);
++        if (!prompt.empty()) {
++            return prompt;
++        }
++    }
++    return apply_chat_template(messages, request.system_prompt, true);
++}
++
++std::vector<llama_token>
++LlamaCppTextGeneration::tokenize_prompt(const std::string& prompt) const {
++    return chat_exchange_ ? chat_exchange_->tokenize(llama_model_get_vocab(model_), true)
++                          : common_tokenize(context_, prompt, true, true);
++}
++
++std::string LlamaCppTextGeneration::start_chat_exchange(
++    const std::vector<std::pair<std::string, std::string>>& messages,
++    const TextGenerationRequest& request) {
++    std::vector<llamacpp_internal::ChatMessage> chat;
++    chat.reserve(messages.size() + 1);
++    if (!request.system_prompt.empty()) {
++        chat.push_back({"system", request.system_prompt, {}});
++    }
++    for (const auto& [role, content] : messages) {
++        std::string role_lower = role;
++        std::transform(role_lower.begin(), role_lower.end(), role_lower.begin(), ::tolower);
++        chat.push_back({std::move(role_lower), content, {}});
++    }
++    if (request.disable_thinking) {
++        // Commons prepends Qwen's control token for every thinking model. These
++        // formats turn thinking off in the prompt itself and would read it as text.
++        // Typed by a user, the line asks for the same thing.
++        constexpr std::string_view kNoThink = "/no_think\n";
++        std::string& last = chat.back().content;
++        if (last.starts_with(kNoThink)) {
++            last.erase(0, kNoThink.size());
++        }
++    }
++    chat_exchange_ =
++        chat_format_->start(chat, request.disable_thinking || !request.grammar.empty());
++    return chat_exchange_ ? chat_exchange_->prompt() : std::string();
+ }
+ 
+ /**
+@@ -946,12 +993,16 @@ int LlamaCppTextGeneration::run_decode_loop(llama_sampler* sampler, llama_batch&
+     // only. Without them the model writes the next turn and it is rendered and
+     // spoken as if it were the answer.
+     const std::vector<std::string>* stops = &kBuiltinStopSequences;
+-    std::vector<std::string> stops_with_fallback;
++    std::vector<std::string> request_stops;
+     if (prompt_used_fallback
+```
+
+**File**: `engines/llamacpp/llamacpp_backend.h` (modified, +16/-0)
+```diff
+@@ -9,11 +9,14 @@
+  * (rac_llm_llamacpp.cpp).
+  */
+ 
++#include "chat_format.h"
++
+ #include <llama.h>
+ 
+ #include <atomic>
+ #include <cstdint>
+ #include <functional>
++#include <memory>
+ #include <mutex>
+ #include <nlohmann/json.hpp>
+ #include <string>
+@@ -46,6 +49,7 @@ struct TextGenerationRequest {
+     int64_t seed = 0;     // 0 = LLAMA_DEFAULT_SEED
+     int n_threads = 0;    // 0 = backend default (model-load thread count)
+     std::string grammar;  // GBNF rule text; empty = unconstrained
++    bool disable_thinking = false;
+     std::vector<std::string> stop_sequences;
+ };
+ 
+@@ -216,6 +220,12 @@ class LlamaCppTextGeneration {
+     std::string
+     apply_chat_template(const std::vector<std::pair<std::string, std::string>>& messages,
+                         const std::string& system_prompt, bool add_assistant_token);
++    // Tokens for a new context, from the prompt build_prompt() just returned.
++    std::vector<llama_token> tokenize_prompt(const std::string& prompt) const;
++    // Prompt from chat_format_; empty when the template rejects the messages.
++    std::string
++    start_chat_exchange(const std::vector<std::pair<std::string, std::string>>& messages,
++                        const TextGenerationRequest& request);
+     // Plain "role: content" prompt used when llama.cpp cannot apply the GGUF's
+     // chat template. Sets prompt_used_fallback_format_ — see the definition.
+     std::string plain_text_fallback_prompt(const std::vector<llama_chat_message>& chat_messages,
+@@ -248,6 +258,12 @@ class LlamaCppTextGeneration {
+     // run_decode_loop, all under mutex_ within one generate call.
+     bool prompt_used_fallback_format_ = false;
+ 
++    // Set at load for models whose chat template llama_chat_apply_template does
++    // not know. chat_exchange_ belongs to the prompt build_prompt last made and
++    // is null when that prompt did not come from chat_format_.
++    std::unique_ptr<llamacpp_internal::ChatFormat> chat_format_;
++    std::unique_ptr<llamacpp_internal::ChatExchange> chat_exchange_;
++
+     // Cached sampler parameters — skip rebuild when unchanged
+     float cached_temperature_ = -1.0f;
+     float cached_top_p_ = -1.0f;
+```
+
+---
+
+### Incident Patch 3: `6fda0208` (2026-12-26)
+**Commit Message**: fix(cmake): fail CppDesktopKit when RAC_PLUGIN_API_VERSION cannot be parsed (#878) (#1340)
+
+* fix(cmake): fail CppDesktopKit when RAC_PLUGIN_API_VERSION cannot be parsed (#878)
+
+CppDesktopKit.cmake fell back to ABI 9 when the regex found nothing (the
+header is at 14u), and because REGEX REPLACE returns its input unchanged
+on a miss, a malformed define line passed through verbatim as the
+version. Either value would ship in share/runanywhere/PLUGIN_API_VERSION
+and RunAnywhereConfig.
+
+Parse with REGEX MATCH and a capture group, and stop the configure with
+FATAL_ERROR on a miss, matching engines/neurt/CMakeLists.txt.
+
+* fix(cmake): anchor the RAC_PLUGIN_API_VERSION match at both ends
+
+The unanchored match accepted a prefix of the value, so `0x0e` exported 0
+and `14oops` exported 14. Anchor it so only whitespace or a comment may
+follow the number (and allow a CR from a CRLF checkout). Two matching
+defines now also fail instead of picking one.
+
+* cmake: require a single RAC_PLUGIN_API_VERSION define
+
+file(STRINGS) returns every matching line as a list, so a second define
+was joined onto the first with ';' and, when the first carried a //
+comment, swallowed by it. Require exactly one matc
+
+**File**: `cmake/CppDesktopKit.cmake` (modified, +21/-5)
+```diff
+@@ -131,11 +131,27 @@ endif()
+ 
+ # Plugin ABI from the public header, not a stale comment.
+ set(_abi_header "${RAC_SOURCE_DIR}/core/include/rac/plugin/rac_plugin_entry.h")
+-file(STRINGS "${_abi_header}" _abi_line REGEX "#define[ \t]+RAC_PLUGIN_API_VERSION")
+-string(REGEX REPLACE ".*[^0-9]([0-9]+)u?.*" "\\1" RAC_PLUGIN_API_VERSION "${_abi_line}")
+-if(NOT RAC_PLUGIN_API_VERSION)
+-    set(RAC_PLUGIN_API_VERSION "9")
+-endif()
++file(STRINGS "${_abi_header}" _abi_line REGEX "#[ \t]*define[ \t]+RAC_PLUGIN_API_VERSION[ \t]")
++# Exactly one define: file(STRINGS) returns a list, and a second define would
++# otherwise be joined onto the first with `;` and could hide inside its comment.
++list(LENGTH _abi_line _abi_count)
++# REGEX MATCH, not REPLACE: REPLACE hands back its input unchanged on a miss,
++# which would let a malformed line through as the "version". The match is
++# anchored at both ends (only whitespace or one comment may follow the value; a
++# block comment ends at its first `*/`), so `0x0e` or `14oops` fail rather than
++# export a truncated prefix. A parse failure stops the configure, like
++# engines/neurt/CMakeLists.txt: a guessed number would ship in
++# share/runanywhere/PLUGIN_API_VERSION and RunAnywhereConfig.
++set(_abi_match "")
++if(_abi_count EQUAL 1)
++    string(REGEX MATCH
++           "^[ \t]*#[ \t]*define[ \t]+RAC_PLUGIN_API_VERSION[ \t]+([0-9]+)[uU]?[ \t\r]*(//.*|/\\*([^*]|\\*+[^*/])*\\*+/)?[ \t\r]*$"
++           _abi_match "${_abi_line}")
++endif()
++if(NOT _abi_match)
++    message(FATAL_ERROR "Could not read RAC_PLUGIN_API_VERSION from ${_abi_header}")
++endif()
++set(RAC_PLUGIN_API_VERSION "${CMAKE_MATCH_1}")
+ 
+ set(_kit_depends rac_commons)
+ foreach(_t IN ITEMS
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1278** (2026-11-05): fix(voice-agent): apply vad_config in rac_voice_agent_initialize and report a rejected config (@ayaangazali)
-- **PR #1276** (2026-11-04): fix(android): contain JNI file callback exceptions (@shubhamsinnh)
-- **PR #1270** (2026-11-04): fix(electron): check seek results and size bounds in win_file_read (#904) (@shubhamsinnh)
-- **PR #1268** (closed): fix(engines): preserve backend state when plugin unregister is refused (@shubhamsinnh)
-- **PR #1267** (2026-11-04): fix(model-registry): preserve downloads on inconclusive fs probes (@shubhamsinnh)
-- **PR #1266** (2026-11-04): fix: make backend unregister honor RAC_ERROR_PLUGIN_BUSY (@Kathircpe)
+- **PR #1489** (2026-12-26): chore(deps): combine seven dependency updates and five model additions (@sanchitmonga22)
+- **PR #1480** (2026-12-26): fix(react-native): preserve EventBus read order and discard buffered events on close (@Deepthanush1337)
+- **PR #1478** (2026-12-26): fix(proto-ts): close streamFactory iterators on return (@Deepthanush1337)
+- **PR #1476** (closed): feat(python): add Inkling 2 Mini to the model catalog (@sanchitmonga22)
+- **PR #1475** (closed): feat(catalog): add NVIDIA Nemotron 3 and 3.5 chat models (@sanchitmonga22)
+- **PR #1474** (closed): feat(python): add Gemma 3, Gemma 3n and Gemma 4 to the model catalog (@sanchitmonga22)
 
 ---
 
@@ -2713,64 +2521,62 @@ Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. model-registry): preserve downloads on inconclusive fs probes (#1267)
+## X. react-native): serialize commons log level sync and handle rejections
 
 **RULE**:
-When implementing operations in `bindings/electron/native/posix_platform_adapter.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in RunanywhereAI/runanywhere-sdks. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `bindings/react-native/packages/core/src/Foundation/Logging/Services/LoggingManager.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in RunanywhereAI/runanywhere-sdks. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `65b3ace3`: model-registry): preserve downloads on inconclusive fs probes (#1267). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b5c04891`: react-native): serialize commons log level sync and handle rejections. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `bindings/electron/native/posix_platform_adapter.cpp`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `bindings/react-native/packages/core/src/Foundation/Logging/Services/LoggingManager.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-#include "rac/core/rac_logger.h"
-// Distinguish a confirmed missing/non-directory path from a permission or I/O
-// failure. The boolean std::filesystem probes collapse both into false, which
-// lets orphan pruning mistake an unreadable download folder for a vanished one.
-bool is_confirmed_missing(const std::error_code& ec) {
-    return ec == std::errc::no_such_file_or_directory || ec == std::errc::not_a_directory;
-}
+/**
+ * Receives C-ABI minimum log level changes. May return a promise (the Nitro
+ * `loggerSetMinLevel` call does); if it does, updates are serialized.
+ */
+export type CommonsLogLevelSink = (level: LogLevel) => void | Promise<void>;
+// Serialization state for async sinks. Nitro runs each `loggerSetMinLevel`
+// on a shared thread pool with no completion ordering, so concurrent calls
+// could land out of order. At most one call is in flight; changes made in
+// the meantime collapse into `_queuedCommonsLevel`, and only the latest is
+// sent once the in-flight call settles, so commons always ends at the last
+// level the app set.
+//
+// The queue is shared across sink replacement on purpose: the sink is only
+// replaced when the SDK re-initializes, and every sink writes the same native
+// logger, so a new sink's first call waits for an older call still in flight
+// rather than racing it (which could leave commons at the stale level).
+let _inFlightCommonsSync: Promise<void> | null = null;
+let _queuedCommonsLevel: LogLevel | null = null;
 
-// Confirm that `directory` exists and is a directory. Only an affirmative
-// missing/non-directory result maps to FILE_NOT_FOUND; denied or unknown
-// probes stay inconclusive for callers that preserve registry state.
-rac_result_t classify_directory_probe(const fs::path& directory) {
-    std::error_code ec;
-    const fs::file_status status = fs::status(directory, ec);
-    if (is_confirmed_missing(ec)) {
-        return RAC_ERROR_FILE_NOT_FOUND;
-    }
-    if (ec) {
-        return RAC_ERROR_FILE_READ_FAILED;
-    }
-    switch (status.type()) {
-        case fs::file_type::not_found:
-            return RAC_ERROR_FILE_NOT_FOUND;
-        case fs::file_type::none:
-        case fs::file_type::unknown:
-            return RAC_ERROR_FILE_READ_FAILED;
-        default:
-            r
+function isPromiseLike(value: unknown): value is PromiseLike<void> {
+  return (
+    typeof value === 'object' &&
+    value !== null &&
+    typeof (value
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
-// Anti-pattern to NEVER write (induced failure mode):
-    if (!fs::is_directory(dir, ec) || ec) return RAC_ERROR_FILE_NOT_FOUND;
-        if (name.size() + 1 > RAC_DIRECTORY_ENTRY_NAME_MAX) continue;  // skip oversized
-        std::error_code ec2;
-        bool is_dir = fs::is_directory(it->path(), ec2);
-        out_entries[written].size_bytes =
-            is_dir ? 0 : static_cast<int64_t>(fs::file_size(it->path(), ec2));
-        if (ec2) {
+// Induced defect failure mode:
+export type CommonsLogLevelSink = (level: LogLevel) => void;
+    sink(LoggingManager.shared.configuration.minLogLevel);
+    if (_commonsLogLevelSink) {
+      try {
+        _commonsLogLevelSink(level);
+      } catch {
+        // Sink call failed
+      }
+    }
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `65b3ace3` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b5c04891` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-26T21:50:14.336Z",
-  "total_verified_learnings": 9425,
+  "last_updated": "2026-12-26T22:09:56.465Z",
+  "total_verified_learnings": 9426,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 41403,
+  "total_items": 41414,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -212356,7 +212356,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/PSRben/VisionHOPE",
       "source_version": "hf-psrben-visionhope",
-      "content_hash": "e949f9e17443e9781d137f05888cb41d282ad052932c88064aa765c407947296",
+      "content_hash": "889f6c91f82fd05510653f4566509c3b1b84ca038b652207480da5664f387a98",
       "dossier_path": "07_PROJECT_LEARNING/hf-psrben-visionhope-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-psrben-visionhope-learnings.md",
       "promoted_rules": [
@@ -212376,7 +212376,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-24T01:54:10.121Z",
+      "verified_at": "2026-12-26T22:08:43.966Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -212393,9 +212393,9 @@
       "title": "Research & Knowledge Intelligence: PSRben/VisionHOPE Core Invariants",
       "repository": "PSRben/VisionHOPE",
       "source_version": "hf-psrben-visionhope",
-      "content_hash": "b70e9b25a3edf71e6684987525970e5fec723c348a52ccda2a8cef3870332752",
+      "content_hash": "d4d0ed04e43b7611ecc7c4cf1a0e3508bfed674e41fa655f3fa8a4b732283986",
       "domain_letter": "D",
-      "persisted_at": "2026-12-24T01:54:11.214Z"
+      "persisted_at": "2026-12-26T22:08:45.108Z"
     },
     "learn-github-argoproj-argo-workflows": {
       "learning_id": "learn-github-argoproj-argo-workflows",
@@ -212633,9 +212633,9 @@
       "title": "Research & Knowledge Intelligence: hf-psrben-visionhope-learnings Core Invariants",
       "repository": "hf-psrben-visionhope-learnings",
       "source_version": "HEAD",
-      "content_hash": "714065319b62d288ae0c3002905ca26bf43a9ce76fc219d040fe8a017a87c125",
+      "content_hash": "7ac49855ea3838b7b05e624b92e100af49b95556bb823002b320c0fc1c646476",
       "domain_letter": "D",
-      "persisted_at": "2026-12-24T01:54:34.615Z"
+      "persisted_at": "2026-12-26T22:09:06.289Z"
     },
     "candidate_directive-controller-fail-containerset-nodes-of-a-pod-rejected-by-kubelet": {
       "item_id": "candidate_directive-controller-fail-containerset-nodes-of-a-pod-rejected-by-kubelet",
@@ -228089,8 +228089,8 @@
       "slug": "lioensky-vcptoolbox",
       "platform": "github",
       "source_url": "https://github.com/lioensky/VCPToolBox",
-      "source_version": "fb832cc5",
-      "content_hash": "c52dae93ee67c7faddd5bd4936a6258accb36c15a60d7f1314a16adb1b781011",
+      "source_version": "fcf12517",
+      "content_hash": "0bd2239dcd992911e22f3051579a41ed5d0b164337ba9f24b828ead4a2354bb9",
       "dossier_path": "07_PROJECT_LEARNING/lioensky-vcptoolbox-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/lioensky-vcptoolbox-learnings.md",
       "promoted_rules": [
@@ -228253,6 +228253,11 @@
           "number": 15918,
           "title": "最后一轮只有结束标记时保留此前的工作内容",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16088,
+          "title": "bump axios to 1.22.0 to fix a high-severity vulnerability (CVE-2026-15151",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -228260,7 +228265,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-25T11:16:35.922Z",
+      "verified_at": "2026-12-26T22:09:00.230Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -228314,10 +228319,10 @@
       "relative_path": "08_VERIFICATION/lioensky-vcptoolbox-verification-protocol-empirical-defect-shield-for-lioensky-v.md",
       "title": "Verification Protocol: Empirical Defect Shield for lioensky/VCPToolBox",
       "repository": "lioensky/VCPToolBox",
-      "source_version": "fb832cc5",
-      "content_hash": "ae2b9edf50748511c28b56a71fef021dc665a16e4b9e934401d550165eda5e24",
+      "source_version": "fcf12517",
+      "content_hash": "c87c04709b6d38151bd0861637bdf0ac924b9e83730c127918ba7baaec493a8a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T11:16:37.945Z"
+      "persisted_at": "2026-12-26T22:09:02.418Z"
     },
     "candidate_directive-gnd-don-t-unset-nullable-primitive-fields-set-to-0-or-false": {
       "item_id": "candidate_directive-gnd-don-t-unset-nullable-primitive-fields-set-to-0-or-false",
@@ -282421,8 +282426,8 @@
       "slug": "rustls-rustls",
       "platform": "github",
       "source_url": "https://github.com/rustls/rustls",
-      "source_version": "e3b09eeb",
-      "content_hash": "479745c7401e0099ba63b02a4f31b095125b71f5ac978b667f800ff508078356",
+      "source_version": "2ca1df77",
+      "content_hash": "5f9d424508f310bd94b48cf134cc2aa029b2b8814a40f162fa1f3f30fc34e0f3",
       "dossier_path": "07_PROJECT_LEARNING/rustls-rustls-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/rustls-rustls-learnings.md",
       "promoted_rules": [
@@ -282595,6 +282600,11 @@
           "number": 15658,
           "title": "Make ApplicationProtocol construction fallible",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16087,
+          "title": "Avoid extra allocation and encoding for binder computation",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -282602,7 +282612,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-23T18:44:49.894Z",
+      "verified_at": "2026-12-26T22:08:56.496Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -282644,10 +282654,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-rustls-rustls-technical-construction-intelligence-rustls-rustls-core-invariants.md",
       "title": "Technical Construction Intelligence: rustls/rustls Core Invariants",
       "repository": "rustls/rustls",
-      "source_version": "e3b09eeb",
-      "content_hash": "3caa635971e4b6186c749bec8c91a1d61a7c7e08cf8d0abb93b6f1135242c5ef",
+      "source_version": "2ca1df77",
+      "content_hash": "ede27f126529171ebcdb25bdc3db46eaec9f77b0c4039c1fb02c1b3b62b59ad1",
       "domain_letter": "H",
-      "persisted_at": "2026-12-23T18:44:51.194Z"
+      "persisted_at": "2026-12-26T22:08:58.278Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-rustls-rustls": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-rustls-rustls",
@@ -282656,10 +282666,10 @@
       "relative_path": "08_VERIFICATION/rustls-rustls-verification-protocol-empirical-defect-shield-for-rustls-rustls.md",
       "title": "Verification Protocol: Empirical Defect Shield for rustls/rustls",
       "repository": "rustls/rustls",
-      "source_version": "e3b09eeb",
-      "content_hash": "2b83c4296cede9ad1b9a353127451e204ef3ffe4afc4068331d8963b33f68279",
+      "source_version": "2ca1df77",
+      "content_hash": "f1eba04de4b492902dec1671aaa7b6269af7582fe5e1824719c8d80050c4308b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T18:44:51.607Z"
+      "persisted_at": "2026-12-26T22:08:58.778Z"
     },
     "rule-8768": {
       "learning_id": "rule-8768",
@@ -282719,9 +282729,9 @@
       "title": "Technical Construction Intelligence: rustls-rustls-learnings Core Invariants",
       "repository": "rustls-rustls-learnings",
       "source_version": "HEAD",
-      "content_hash": "ea47c1d48380737f34a5d3afa7abdc830c07d4fad3b506c12872c312f5b2bebf",
+      "content_hash": "c59721f9cab53fee70d04c4fc5c8f4d9a6477a95c4e473638f44136a468b39d3",
       "domain_letter": "H",
-      "persisted_at": "2026-12-20T19:50:17.457Z"
+      "persisted_at": "2026-12-26T22:09:55.942Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-rustls-rustls-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-rustls-rustls-learnings",
@@ -282731,9 +282741,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for rustls-rustls-learnings",
       "repository": "rustls-rustls-learnings",
       "source_version": "HEAD",
-      "content_hash": "c2f315d06f2f2674cf155c9e71eb7c2e3edb91d4e970dae21e9cc2aa8ff187ef",
+      "content_hash": "e60ff0f1245e572dbfedd87b7ca9eee148b493541bdbef67bb7ad0c547264186",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T19:50:17.737Z"
+      "persisted_at": "2026-12-26T22:09:56.465Z"
     },
     "candidate_directive-sql-respect-query-block-scope-in-sql-completion": {
       "item_id": "candidate_directive-sql-respect-query-block-scope-in-sql-completion",
@@ -326515,10 +326525,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-lioensky-vcptoolbox-architecture-intelligence-lioensky-vcptoolbox-core-invariant.md",
       "title": "Architecture Intelligence: lioensky/VCPToolBox Core Invariants",
       "repository": "lioensky/VCPToolBox",
-      "source_version": "fb832cc5",
-      "content_hash": "33718c123be85ef5d4057360a8aa5d183d40d5c6300b5e5285b31c54ccaac7e5",
+      "source_version": "fcf12517",
+      "content_hash": "1bfec217a77014cb2b14fb42cbf2e8303d265d0bdc20b0e04f231a75a1e7f305",
       "domain_letter": "G",
-      "persisted_at": "2026-12-25T11:16:37.434Z"
+      "persisted_at": "2026-12-26T22:09:01.921Z"
     },
     "domain_intelligence-technical-construction-intelligence-lapce-lapce-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-lapce-lapce-learnings-core-invariants",
@@ -583392,6 +583402,165 @@
       "content_hash": "083b97f82e4fb369d014fda35d5a8202531f2ac7c778862e99aad87ef3f53102",
       "domain_letter": "G",
       "persisted_at": "2026-12-26T21:50:11.223Z"
+    },
+    "learn-github-runanywhereai-runanywhere-sdks": {
+      "learning_id": "learn-github-runanywhereai-runanywhere-sdks",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "RunanywhereAI/runanywhere-sdks",
+      "repository": "RunanywhereAI/runanywhere-sdks",
+      "slug": "runanywhereai-runanywhere-sdks",
+      "platform": "github",
+      "source_url": "https://github.com/RunanywhereAI/runanywhere-sdks",
+      "source_version": "f12a6e8c",
+      "content_hash": "3ff2ef43d9ba790891a6a0e14bdf8ae29d4137909ccaaca981b5bf62c5839f09",
+      "dossier_path": "07_PROJECT_LEARNING/runanywhereai-runanywhere-sdks-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/runanywhereai-runanywhere-sdks-learnings.md",
+      "promoted_rules": [
+        {
+          "number": 16086,
+          "title": "serialize commons log level sync and handle rejections",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-26T22:08:51.815Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "rule-16086": {
+      "learning_id": "rule-16086",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16086,
+      "title": "serialize commons log level sync and handle rejections",
+      "source_url": "https://github.com/RunanywhereAI/runanywhere-sdks",
+      "source_version": "f12a6e8c",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-26T22:08:51.816Z"
+    },
+    "candidate_directive-serialize-commons-log-level-sync-and-handle-rejections": {
+      "item_id": "candidate_directive-serialize-commons-log-level-sync-and-handle-rejections",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-1JO5-serialize-commons-log-level-sync-and-handle-rejections.md",
+      "title": "serialize commons log level sync and handle rejections",
+      "repository": "RunanywhereAI/runanywhere-sdks",
+      "source_version": "f12a6e8c",
+      "content_hash": "a9489c5312b04ef3f9fb317f5d531b06641668dfbe4543406c587b0e1c908c30",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-26T22:08:52.951Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-runanywhereai-runanywhere-sdks-core-invarian": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-runanywhereai-runanywhere-sdks-core-invarian",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-runanywhereai-runanywhere-sdks-technical-construction-intelligence-runanywhereai.md",
+      "title": "Technical Construction Intelligence: RunanywhereAI/runanywhere-sdks Core Invariants",
+      "repository": "RunanywhereAI/runanywhere-sdks",
+      "source_version": "f12a6e8c",
+      "content_hash": "71fe365bf905342779dc23febfb609d340527dc9863053b3c25b3cb397de66ba",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-26T22:08:53.551Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-runanywhereai-runanywhere-sdks": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-runanywhereai-runanywhere-sdks",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/runanywhereai-runanywhere-sdks-learnings-verification-protocol-empirical-defect-.md",
+      "title": "Verification Protocol: Empirical Defect Shield for runanywhereai-runanywhere-sdks-learnings",
+      "repository": "runanywhereai-runanywhere-sdks-learnings",
+      "source_version": "HEAD",
+      "content_hash": "868e974763378db34bdaa1152581324a9c7876c10706392e1e94274862324033",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-26T22:09:51.322Z"
+    },
+    "rule-16087": {
+      "learning_id": "rule-16087",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16087,
+      "title": "Avoid extra allocation and encoding for binder computation",
+      "source_url": "https://github.com/rustls/rustls",
+      "source_version": "2ca1df77",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-26T22:08:56.496Z"
+    },
+    "candidate_directive-avoid-extra-allocation-and-encoding-for-binder-computation": {
+      "item_id": "candidate_directive-avoid-extra-allocation-and-encoding-for-binder-computation",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-2VTB-avoid-extra-allocation-and-encoding-for-binder-computation.md",
+      "title": "Avoid extra allocation and encoding for binder computation",
+      "repository": "rustls-rustls-learnings",
+      "source_version": "HEAD",
+      "content_hash": "5ec4357080f9c4d941323c213191207a60a4fdceb2ea7823a94dee6ebbc36162",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-26T22:09:55.344Z"
+    },
+    "rule-16088": {
+      "learning_id": "rule-16088",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16088,
+      "title": "bump axios to 1.22.0 to fix a high-severity vulnerability (CVE-2026-15151",
+      "source_url": "https://github.com/lioensky/VCPToolBox",
+      "source_version": "fcf12517",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-26T22:09:00.230Z"
+    },
+    "candidate_directive-bump-axios-to-1-22-0-to-fix-a-high-severity-vulnerability-cve-2026-15151": {
+      "item_id": "candidate_directive-bump-axios-to-1-22-0-to-fix-a-high-severity-vulnerability-cve-2026-15151",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-1Q6J-bump-axios-to-1-22-0-to-fix-a-high-severity-vulnerability-cve-2026-15151.md",
+      "title": "bump axios to 1.22.0 to fix a high-severity vulnerability (CVE-2026-15151",
+      "repository": "lioensky/VCPToolBox",
+      "source_version": "fcf12517",
+      "content_hash": "dd6d2fb6b04e4ee507f55263dd059a45c45c78a7cafe99d7f520c0dcde4f5905",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-26T22:09:01.388Z"
+    },
+    "candidate_directive-react-native-serialize-commons-log-level-sync-and-handle-rejections": {
+      "item_id": "candidate_directive-react-native-serialize-commons-log-level-sync-and-handle-rejections",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-2RTY-react-native-serialize-commons-log-level-sync-and-handle-rejections.md",
+      "title": "react-native): serialize commons log level sync and handle rejections",
+      "repository": "runanywhereai-runanywhere-sdks-learnings",
+      "source_version": "HEAD",
+      "content_hash": "75791e49b69ce6a6c3c3c68c28043f91b64516a8a382ddef5cfdd2dc1a1d0230",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-26T22:09:50.183Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-runanywhereai-runanywhere-sdks-learnings-cor": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-runanywhereai-runanywhere-sdks-learnings-cor",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-runanywhereai-runanywhere-sdks-learnings-technical-construction-intelligence-run.md",
+      "title": "Technical Construction Intelligence: runanywhereai-runanywhere-sdks-learnings Core Invariants",
+      "repository": "runanywhereai-runanywhere-sdks-learnings",
+      "source_version": "HEAD",
+      "content_hash": "145afa7c83b5368e39cf3c4cfae6415f3975188015578c210ae97c57f2244498",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-26T22:09:50.746Z"
     }
   },
   "ai-builder-brain": {

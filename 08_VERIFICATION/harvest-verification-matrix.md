@@ -22064,3 +22064,8 @@
 | `CYCLE-20261226-T7CF` | `2026-12-26T21:34:24.111Z` | `Orange-OpenSource/hurl` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16084` | Yes (`2049a5e1...`) |
 | `CYCLE-20261226-D3JY` | `2026-12-26T21:49:52.318Z` | `ukisai/Swift-1.5-Qwen3.8-27B-GSQ-RCO-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ukisai-swift-1.5-qwen3.8-27b-gsq-rco-gguf-learnings.md` | Yes (`436c1ce7...`) |
 | `CYCLE-20261226-DCFX` | `2026-12-26T21:50:03.837Z` | `bee-san/Ciphey` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16085` | Yes (`d8268f24...`) |
+| `CYCLE-20261226-1D7W` | `2026-12-26T22:08:44.588Z` | `PSRben/VisionHOPE` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-psrben-visionhope-learnings.md` | Yes (`889f6c91...`) |
+| `CYCLE-20261226-1J9K` | `2026-12-26T22:08:52.424Z` | `RunanywhereAI/runanywhere-sdks` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16086` | Yes (`3ff2ef43...`) |
+| `CYCLE-20261226-1MX4` | `2026-12-26T22:08:57.160Z` | `rustls/rustls` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16087` | Yes (`5f9d4245...`) |
+| `CYCLE-20261226-1PSF` | `2026-12-26T22:09:00.879Z` | `lioensky/VCPToolBox` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16088` | Yes (`0bd2239d...`) |
+| `CYCLE-2026-12-26-PROJ-EVOLVE` | `2026-12-26T22:09:49.264Z` | `runanywhereai-runanywhere-sdks` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-D01602FA` [Domain H] | Yes (`f7103190...`) |

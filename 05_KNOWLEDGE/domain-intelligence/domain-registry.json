@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-26T21:50:13.738Z",
-  "total_records": 4863,
+  "last_updated": "2026-12-26T22:09:55.942Z",
+  "total_records": 4866,
   "domains": {
     "A": {
       "total": 62,
@@ -2689,7 +2689,7 @@
       ]
     },
     "H": {
-      "total": 1320,
+      "total": 1323,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -4010,7 +4010,10 @@
         "domain_intelligence-technical-construction-intelligence-hf-baai-bge-small-en-v1-5-learnings-core-inv",
         "domain_intelligence-technical-construction-intelligence-max-sixty-worktrunk-core-invariants",
         "domain_intelligence-technical-construction-intelligence-max-sixty-worktrunk-learnings-core-invariant",
-        "DOM-H-34A66BEE"
+        "DOM-H-34A66BEE",
+        "domain_intelligence-technical-construction-intelligence-runanywhereai-runanywhere-sdks-core-invarian",
+        "DOM-H-D01602FA",
+        "domain_intelligence-technical-construction-intelligence-runanywhereai-runanywhere-sdks-learnings-cor"
       ]
     },
     "I": {
@@ -12526,8 +12529,8 @@
       "title": "Research & Knowledge Intelligence: PSRben/VisionHOPE Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-psrben-visionhope-research-knowledge-intelligence-psrben-visionhope-core-inva.md",
       "repository": "PSRben/VisionHOPE",
-      "content_hash": "b70e9b25a3edf71e6684987525970e5fec723c348a52ccda2a8cef3870332752",
-      "created_at": "2026-12-24T01:54:11.214Z"
+      "content_hash": "d4d0ed04e43b7611ecc7c4cf1a0e3508bfed674e41fa655f3fa8a4b732283986",
+      "created_at": "2026-12-26T22:08:45.108Z"
     },
     "domain_intelligence-human-need-intelligence-argoproj-argo-workflows-core-invariants": {
       "record_id": "domain_intelligence-human-need-intelligence-argoproj-argo-workflows-core-invariants",
@@ -12586,8 +12589,8 @@
       "title": "Research & Knowledge Intelligence: hf-psrben-visionhope-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-psrben-visionhope-learnings-research-knowledge-intelligence-hf-psrben-visionh.md",
       "repository": "hf-psrben-visionhope-learnings",
-      "content_hash": "714065319b62d288ae0c3002905ca26bf43a9ce76fc219d040fe8a017a87c125",
-      "created_at": "2026-12-24T01:54:34.615Z"
+      "content_hash": "7ac49855ea3838b7b05e624b92e100af49b95556bb823002b320c0fc1c646476",
+      "created_at": "2026-12-26T22:09:06.289Z"
     },
     "domain_intelligence-human-need-intelligence-argoproj-argo-workflows-learnings-core-invariants": {
       "record_id": "domain_intelligence-human-need-intelligence-argoproj-argo-workflows-learnings-core-invariants",
@@ -27121,8 +27124,8 @@
       "title": "Technical Construction Intelligence: rustls/rustls Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-rustls-rustls-technical-construction-intelligence-rustls-rustls-core-invariants.md",
       "repository": "rustls/rustls",
-      "content_hash": "3caa635971e4b6186c749bec8c91a1d61a7c7e08cf8d0abb93b6f1135242c5ef",
-      "created_at": "2026-12-23T18:44:51.194Z"
+      "content_hash": "ede27f126529171ebcdb25bdc3db46eaec9f77b0c4039c1fb02c1b3b62b59ad1",
+      "created_at": "2026-12-26T22:08:58.278Z"
     },
     "domain_intelligence-architecture-intelligence-nginx-kubernetes-ingress-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-nginx-kubernetes-ingress-learnings-core-invariants",
@@ -27139,8 +27142,8 @@
       "title": "Technical Construction Intelligence: rustls-rustls-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-rustls-rustls-learnings-technical-construction-intelligence-rustls-rustls-learni.md",
       "repository": "rustls-rustls-learnings",
-      "content_hash": "ea47c1d48380737f34a5d3afa7abdc830c07d4fad3b506c12872c312f5b2bebf",
-      "created_at": "2026-12-20T19:50:17.457Z"
+      "content_hash": "c59721f9cab53fee70d04c4fc5c8f4d9a6477a95c4e473638f44136a468b39d3",
+      "created_at": "2026-12-26T22:09:55.942Z"
     },
     "domain_intelligence-quality-verification-intelligence-lxml-lxml-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-lxml-lxml-core-invariants",
@@ -36846,8 +36849,8 @@
       "title": "Architecture Intelligence: lioensky/VCPToolBox Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-lioensky-vcptoolbox-architecture-intelligence-lioensky-vcptoolbox-core-invariant.md",
       "repository": "lioensky/VCPToolBox",
-      "content_hash": "33718c123be85ef5d4057360a8aa5d183d40d5c6300b5e5285b31c54ccaac7e5",
-      "created_at": "2026-12-25T11:16:37.434Z"
+      "content_hash": "1bfec217a77014cb2b14fb42cbf2e8303d265d0bdc20b0e04f231a75a1e7f305",
+      "created_at": "2026-12-26T22:09:01.921Z"
     },
     "domain_intelligence-technical-construction-intelligence-lapce-lapce-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-lapce-lapce-learnings-core-invariants",
@@ -88566,6 +88569,66 @@
       "confidence": 0.6,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-26T19:52:23.600Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-runanywhereai-runanywhere-sdks-core-invarian": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-runanywhereai-runanywhere-sdks-core-invarian",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: RunanywhereAI/runanywhere-sdks Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-runanywhereai-runanywhere-sdks-technical-construction-intelligence-runanywhereai.md",
+      "repository": "RunanywhereAI/runanywhere-sdks",
+      "content_hash": "71fe365bf905342779dc23febfb609d340527dc9863053b3c25b3cb397de66ba",
+      "created_at": "2026-12-26T22:08:53.551Z"
+    },
+    "DOM-H-D01602FA": {
+      "record_id": "DOM-H-D01602FA",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "H",
+          "id": "technical_construction",
+          "name": "Technical Construction Intelligence"
+        }
+      ],
+      "title": "react-native): serialize commons log level sync and handle rejections",
+      "content": "When implementing operations in `bindings/react-native/packages/core/src/Foundation/Logging/Services/LoggingManager.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in RunanywhereAI/runanywhere-sdks. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "f710319014cd1f42eb83b1db6b6b2ca5c526657ca5f47a34c95b0f83c67fb856",
+      "summary": "Prevents defects observed in production commit `b5c04891`: react-native): serialize commons log level sync and handle rejections. Unvalidate -> When implementing operations in `bindings/react-native/packages/core/src/Foundation/Logging/Services/LoggingManager.ts`, engineers MUST enfo",
+      "provenance": {
+        "source_uri": "project://runanywhereai-runanywhere-sdks/runanywhereai-runanywhere-sdks-learnings.md",
+        "source_version": "f12a6e8c",
+        "observed_at": "2026-12-26T22:08:49.968Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (runanywhereai-runanywhere-sdks)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of runanywhereai-runanywhere-sdks"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "H"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.75,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-26T22:09:49.083Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-runanywhereai-runanywhere-sdks-learnings-cor": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-runanywhereai-runanywhere-sdks-learnings-cor",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: runanywhereai-runanywhere-sdks-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-runanywhereai-runanywhere-sdks-learnings-technical-construction-intelligence-run.md",
+      "repository": "runanywhereai-runanywhere-sdks-learnings",
+      "content_hash": "145afa7c83b5368e39cf3c4cfae6415f3975188015578c210ae97c57f2244498",
+      "created_at": "2026-12-26T22:09:50.746Z"
     }
   }
 }

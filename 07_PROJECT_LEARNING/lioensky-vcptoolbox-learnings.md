@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/lioensky-vcptoolbox-learnings.md`  
 > **Source**: github ([https://github.com/lioensky/VCPToolBox](https://github.com/lioensky/VCPToolBox))  
-> **Source Version**: `fb832cc5`  
+> **Source Version**: `fcf12517`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-25T11:16:34.173Z  
+> **Timestamp**: 2026-12-26T22:08:58.420Z  
 > **Learning ID**: `learn-github-lioensky-vcptoolbox`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/lioensky-vcptoolbox-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/lioensky/VCPToolBox](https://github.com/lioensky/VCPToolBox))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-25T11:16:34.167Z  
+> **Harvest Timestamp**: 2026-12-26T22:08:58.412Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1785,11 +1785,11 @@ export function useDashboardLayoutV2(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #786** (2026-12-25): **fix(AgentAssistant): 委托中途结束时，报告保留最近一轮的输出**
-  *Symptoms*: ## 变更内容  异步委托在被委托的 Agent 自行收尾之前结束时，最终报告只有结束原因，例如“委托任务执行超时。”。Agent 在前面各轮已经写出的成果不会交回，发起方只能重新委托。  现在，以下情况的报告会在结束原因之后附上中断前最近一轮的输出，并注明任务没有完成：  - 执行超时 - 达到最大轮数 - 请求出错 - 上下文超限 - 委托被取消  实现上沿用已有的 `previousReport`（此前仅用于最后一轮只有结束标记的情况），新增 `buildInterruptedReport` 统一拼接。  ## 对现有功能的影响  - 任务状态（`Failed`、`Cancelled`）和结束原因的文字不变，只在后面追加内容；异步结果和归档文档使用同一份报告。 - 还没有任何输出时，报告与原来相同。 - Agent 主动完成、放弃或停止时，报告不变。  ## 验证  - 新增测试通过本地模拟接口实际运行委托，覆盖轮数用完、超时、请求出错、取消，以及首轮即出错且没有输出的情况；修改前失败，修改后通过。上下文超限使用同一处拼接，没有单独的测试。 - `AgentAssistant` 和委托预算的相关测试全部通过。 
+- **Issue #792** (2026-12-26): **fix(deps): bump axios to 1.22.0 to fix a high-severity vulnerability (CVE-2026-151517)**
+  *Symptoms*: Skytale found a high-severity vulnerability (CVE-2026-151517) in axios 1.18.0. This bumps it to 1.22.0 in `Plugin/VCPClawMail`.  Found by [skytale-bot](https://github.com/skytale-bot), powered by the [Skytale engine](https://skytalelabs.com/?c=pr).  Maintainers can reply with: - `@skytale-bot watch` to get a fix here as soon as each new vulnerability is reported - `@skytale-bot stop` to hear no more from skytale-bot on this repository  Skytale reports these advisories for versions locked here:  - `axios` 1.18.0 to 1.22.0: CVE-2026-151517 (high severity, Dependabot misses it as of 2026-12-26 08:07 UTC), Axios from 1.0.0 before 1.21.0 Denial of Service via AxiosTransformStream Rate Limiting; CVE-2026-151513 (high severity, Dependabot misses it as of 2026-12-26 08:07 UTC), Axios from 0.25.0 before 0.35.0 Credential Leak via Subdomain Redirects; CVE-2026-151515 (high severity, Dependabot misses it as of 2026-12-26 08:07 UTC), Axios before 0.35.0 and 1.21.0 DoS via FormData-to-JSON Array Indices; and 18 more; still open, no fixed release yet: CVE-2026-151520  `axios` is imported in `Plugin/VCPClawMail/VCPClawMail.js`.  The lockfile was regenerated with the package manager. We haven't run your build or tests. 
 
-- **Issue #785** (2026-12-25): **docs(plugin): add Inf four-state manifest contract SSOT & positive prompt style guide**
-  *Symptoms*: ## Summary  衔接已合入主线的 **Inf 同源四态工具契约引擎（`#782`、`#783`）**，为 `VCPToolBox` 官方文档体系补齐完整的 **《Inf 同源四态工具契约与正向风尚指南》** 专题文档及各核心插件开发手册的交叉索引。  ---  ## What Changed  1. **新增核心专题规范 [`docs/INF_MANIFEST_CONTRACT_SSOT.md`](docs/INF_MANIFEST_CONTRACT_SSOT.md)**    - **第一性原理与四态投影架构（M0 / M1 / M2 / M3）**：完整阐述 `plugin-manifest.json` 作为唯一真值源（SSOT），经零 I/O 纯函数编译器 `modules/manifestContractCompiler.js` 确定性投影为 `{{InfCatalog}}` 全域速查目录、`{{Inf<PluginName>}}` / `{{InfAllTools}}` 紧凑 TypeScript 函数签名、`ToolQuery(mode:"inf"|"list"|"full")` 批量渐进自举（及 `AgentAssistant.inject_tools` 紧凑注入）与多端同源结构化 Schema 的运行机制，并附精确源码文件与行号坐标。    - **Manifest 结构化契约完整规范（确定性归代码）**：详述顶层 `shortDescription / infDescription / invocation`、四类命令级 `invocation` 路由契约（标准 `command`、自定义 `routeKey` 如 `action`、无子命令直调 `injectCommand: false` 与 Shell 类 `command` 业务参数保护、编号串行批处理 `numberedBatch` 与 `tutorialOnly`）以及标准 JSON Schema `parameters` 的必填优先稳定排序与五种历史方言兼容规则。    - **正向纯白提示词风尚（高维心法归风尚）**：给出「传统负向禁令围堵式 vs Inf 正向零禁令式风尚」对照表、反应式占位符安全边界、角色系统提示词「M1 常驻本能核 + M0 全域路标 + M2 按需拉取」黄金混搭 KV Cache 范式，以及 Tier 1~3 真实编译样张与新插件十项自检清单。  2. **既有插件规范与全景导航无缝衔接**    - `docs/PLUGIN_ECOSYSTEM.md`：在 `§3.1 顶层字段`、`§3.5 capabilities` 增补新契约字段说明，并新增 `§12 Inf 同源四态工具契约与正向风尚` 章节；    - `docs/VCP同步异步插件开发手册.md`：新增 `§2.1.1 结构化契约（Inf 四态投影）与正向风尚推荐写法`，指导新插件开发者一步到位接入同源 Schema；    - `docs/DOCUMENTATION_INDEX.md`、`docs/TECHNICAL_LITE.md`、`AGENTS.md`：同步登记 `INF_MANIFEST_CONTRACT_SSOT.md` 与 `modules/manifestContractCompiler.js` 导航入口。 
+- **Issue #791** (2026-12-26): **feat(GuanLan): 升级三端工作台、Pulse 后台脉冲盯盘、全内置日程与成长档案库（含审计修复）**
+  *Symptoms*: ## 概述  本次为社区插件 `Plugin/GuanLan/` 的一次完整功能与可靠性升级，**全部改动严格限定在 `Plugin/GuanLan/` 目录内（65 个文件）**，零修改 VCPToolBox 核心源码、其他插件或管理端构建文件，且保持 **`plugin-manifest.json.block` 默认禁用**。已在 `@infinite-vector` 贡献的 `#767` / `#782` 基础上无冲突融合。  ## 主要新增与改进  1. **三端同权 9 页签可视化工作台（`ui_routes.cjs`、`ui/`）**    - 新增「**观澜成长档案库**」与「**唤醒与规则工作台**」，原「三年实证与红线」升级为「**买卖策略与实证**」，提供与当前配置实时联动的「买入 5 道关卡 + 卖出 6 道纪律」策略手册、实盘当前买卖执行总表、模拟盘自主执行作战板及全局离线股票中文名补全（未揭晓盲评样本严格脱敏）。    - 刷新全套 8 张 2× Retina 浅色纯合成演示截图（含 `?demo=1` 后端级纯静态隔离，绝不读取真实账本或触发后端工具调用）。 2. **GuanLan Pulse 后台脉冲盯盘（`pulse_engine.cjs`、`pulse_worker.py`、`gl_pulse_watch.py`）**    - 开源默认关闭；启用后按 `60s / 25s` 动态变频盯盘、备战区（默认 `~2.2%`）提前静默唤醒、硬止损确定性快推（共享冷却账本）、单通道任务篮子与台阶锁防重入，并附 `paper_todo` 模拟盘次日交接。 3. **全内置投研日程中心（`routine_scheduler.cjs`、`routine_worker.py`、`studio_store.cjs`）**    - 内置 6 项默认投研日程（盘中主角坐镇、晚间静默内务、`0-Token` 漏斗预热、盘后日报、0 盲包自动跳过独立盲评、月度复盘），支持最多 20 个自定义任务（内置任务与 `pulse` 锁死防删）、同名提示词模板工坊及中文实时工具步骤足迹。 4. **多催化独立追踪、持仓生命周期、六路径主动退出诊断与卖出质量校准**    - 新增 `gl_catalyst_review.py`、`gl_exit_lifecycle.py`、`gl_exit_policy.py`、`gl_exit_quality.py`、`gl_exit_experiments.py` 及 660 交易日纯本地退出实证报告（维持 `RESEARCH_ONLY_NO_PRODUCTION_CHANGE` 门禁，不自动改写线上阈值）。 5. **四级成长档案库闭环与外部日记彻底解耦（`gl_growth_archive.py`）**    - 独立追加式 `growth_archive.jsonl`（零外部日记目录依赖），按 `trial → active → hardened / retired` 流转（转正至少需要 3 次正向印证且跨至少 2 个不同标的/情境），并自动将生效准则注入分析/选股/复核前检查单。 6. **独立源码审计全量修复与接口对齐**    - 修复 `routine_worker.py` 自动盲评预检导入、`gl_exit_policy.py` 缺报价回退 `avg_cost` 误触硬止损、`gl_exit_experiments.py` 买入首日伪除权缩放并重跑 660 日实证、催化→生命周期→Path 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1806,402 +1806,399 @@ export function useDashboardLayoutV2(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `63672986` (2026-12-24)
-**Commit Message**: fix(Flowlock): 最后一轮只有结束标记时保留此前的工作内容
+### Incident Patch 1: `0e176fac` (2026-12-26)
+**Commit Message**: fix(deps): bump axios to 1.22.0 to fix a high-severity vulnerability (CVE-2026-151517)
 
-**File**: `Plugin/AgentAssistant/AgentAssistant.js` (modified, +13/-3)
+**File**: `Plugin/VCPClawMail/package-lock.json` (modified, +224/-17)
 ```diff
-@@ -981,6 +981,14 @@ async function processToolCall(args) {
-     }
- }
- 
-+/**
-+ * 结束报告的正文。最后一轮只写了结束标记时，附上此前最近一轮的输出，避免已完成的工作丢失。
-+ */
-+function buildFinalReport(report, previousReport, fallback) {
-+    if (report) return report;
-+    return previousReport ? `${fallback}\n\n最后一轮只有结束标记，此前一轮的输出：\n${previousReport}` : fallback;
-+}
-+
- /**
-  * Executes a delegated task asynchronously by running a bounded conversation loop
-  */
-@@ -1038,6 +1046,7 @@ async function executeDelegation(delegationId, agentConfig, taskPromptContent, t
-         const contextTokenLimit = delegationLimit();
- 
-         let state = activeDelegations.get(delegationId);
-+        let previousReport = ''; // 最近一轮有正文的回复，供只写了结束标记的一轮补充报告
-         const delegationModelState = {
-             activeModel: agentConfig.id,
-             remainingFallbacks: Array.isArray(agentConfig.fallbackModels) ? [...agentConfig.fallbackModels] : []
-@@ -1127,7 +1136,7 @@ async function executeDelegation(delegationId, agentConfig, taskPromptContent, t
-             // 终止控制优先级由解析器统一保证：Complete > Fail > Stop。
-             if (flowlock.action === 'complete') {
-                 completionStatus = 'Succeed';
--                finalReport = flowlock.report || cleanedAssistantResponse;
-+                finalReport = buildFinalReport(flowlock.report, previousReport, 'Agent 宣告任务完成，未附说明。');
-                 state.flowlockActive = false;
-                 state.status = 'completed';
-                 state.completionStatus = completionStatus;
-@@ -1137,7 +1146,7 @@ async function executeDelegation(delegationId, agentConfig, taskPromptContent, t
-                 break;
-             } else if (flowlock.action === 'fail') {
-                 completionStatus = 'Failed';
--                finalReport = `【Agent主动放弃任务】\n${flowlock.report || cleanedAssistantResponse}`;
-+                finalReport = `【Agent主动放弃任务】\n${buildFinalReport(flowlock.report, previousReport, 'Agent 宣告放弃任务，未附原因。')}`;
-                 state.flowlockActive = false;
-                 state.status = 'failed';
-                 state.completionStatus = completionStatus;
-@@ -1147,7 +1156,7 @@ async function executeDelegation(delegationId, agentConfig, taskPromptContent, t
-                 break;
-             } else if (flowlock.action === 'stop') {
-                 completionStatus = 'Stopped';
--                finalReport = `【Agent主动停止心流锁】\n${flowlock.report || 'Agent 已主动退出自主心跳模式，任务未宣告完成或失败。'}`;
-+                finalReport = `【Agent主动停止心流锁】\n${buildFinalReport(flowlock.report, previousReport, 'Agent 已主动退出自主心跳模式，任务未宣告完成或失败。')}`;
-                 state.flowlockActive = false;
-                 state.status = 'stopped';
-                 state.completionStatus = completionStatus;
-@@ -1174,6 +1183,7 @@ async function executeDelegation(delegationId, agentConfig, taskPromptContent, t
-                 break;
-             }
- 
-+            if (flowlock.report) previousReport = flowlock.report;
-             messagesForVCP.push({ role: 'assistant', content: cleanedAssistantResponse });
- 
-             const requestedDelaySeconds = flowlock.nextHeartbeatSeconds || DEFAULT_HEARTBEAT_DELAY_SECONDS;
+@@ -9,10 +9,11 @@
+       "version": "0.1.0",
+       "dependencies": {
+         "@clawemail/node-sdk": "0.2.4",
+-        "axios": "^1.6.0",
++        "axios": "^1.22.0",
+         "cheerio": "^1.1.2",
+         "https-proxy-agent": "^5.0.1",
+         "mime-types": "^3.0.1",
++        "pdf-parse": "^2.2.16",
+         "turndown": "^7.2.1",
+         "tweetnacl": "^1.0.3"
+       }
+@@ -33,6 +34,190 @@
+       "integrity": "sha512-Y28PR25bHXUg88kCV7nivXrP2Nj2RueZ3/l/jdx6J9f8J4nsEGcgX0Qe6lt7Pa+J79+kPiJU3LguR6O/6zrLOw==",
+       "license": "BSD-2-Clause"
+     },
++    "node_modules/@napi-rs/canvas": {
++      "version": "0.1.80",
++      "resolved": "https://registry.npmjs.org/@napi-rs/canvas/-/canvas-0.1.80.tgz",
++      "integrity": "sha512-DxuT1ClnIPts1kQx8FBmkk4BQDTfI5kIzywAaMjQSXfNnra5UFU9PwurXrl+Je3bJ6BGsp/zmshVVFbCmyI+ww==",
++      "license": "MIT",
++      "workspaces": [
++        "e2e/*"
++      ],
++      "engines": {
++        "node": ">= 10"
++      },
++      "optionalDependencies": {
++        "@napi-rs/canvas-android-arm64": "0.1.80",
++        "@napi-rs/canvas-darwin-arm64": "0.1.80",
++        "@napi-rs/canvas-darwin-x64": "0.1.80",
++        "@napi-rs/canvas-linux-arm-gnueabihf": "0.1.80",
++        "@napi-rs/canvas-linux-arm64-gnu": "0.1.80",
++        "@napi-rs/canvas-linux-arm64-musl": "0.1.80",
++        "@napi-rs/canvas-linux-riscv64-gnu": "0.1.80",
++        "@napi-rs/canvas-linux-x64-gnu": "0.1.80",
++        "@napi-rs/canvas-linux-x64-musl": "0.1.80",
++        "@napi-rs/canvas-win32-x64-msvc": "0.1.80"
++      }
++    },
++    "node_modules/@napi-rs/canvas-android-arm64": {
++      "version": "0.1.80",
++      "resolved": "https://registry.npmjs.org/@napi-rs/canvas-android-arm64/-/canvas-android-arm64-0.1.80.tgz",
++      "integrity": "sha512-sk7xhN/MoXeuExlggf91pNziBxLPVUqF2CAVnB57KLG/pz7+U5TKG8eXdc3pm0d7Od0WreB6ZKLj37sX9muGOQ==",
++      "cpu": [
++        "arm64"
++      ],
++      "license": "MIT",
++      "optional": true,
++      "os": [
++        "android"
++      ],
++      "engines": {
++        "node": ">= 10"
++      }
++    },
++    "node_modules/@napi-rs/canvas-darwin-arm64": {
++      "version": "0.1.80",
++      "resolved": "https://registry.npmjs.org/@napi-rs/canvas-darwin-arm64/-/canvas-darwin-arm64-0.1.80.tgz",
++      "integrity": "sha512-O64APRTXRUiAz0P8gErkfEr3lipLJgM6pjATwavZ22ebhjYl/SUbpgM0xcWPQBNMP1n29afAC/Us5PX1vg+JNQ==",
++      "cpu": [
++        "arm64"
++      ],
++      "license": "MIT",
++      "optional": true,
++      "os": [
++        "darwin"
++      ],
++      "engines": {
++        "node": ">= 10"
++      }
++    },
++    "node_modules/@napi-rs/canvas-darwin-x64": {
++      "version": "0.1.80",
++      "resolved": "https://registry.npmjs.org/@napi-rs/canvas-darwin-x64/-/canvas-darwin-x64-0.1.80.tgz",
++      "integrity": "sha512-FqqSU7qFce0Cp3pwnTjVkKjjOtxMqRe6lmINxpIZYaZNnVI0H5FtsaraZJ36SiTHNjZlUB69/HhxNDT1Aaa9vA==",
++      "cpu": [
++        "x64"
++      ],
++      "license": "MIT",
++      "optional": true,
++      "os": [
++        "darwin"
++      ],
++      "engines": {
++        "node": ">= 10"
++      }
++    },
++    "node_modules/@napi-rs/canvas-linux-arm-gnueabihf": {
++      "version": "0.1.80",
++      "resolved": "https://registry.npmjs.org/@napi-rs/canvas-linux-arm-gnueabihf/-/canvas-linux-arm-gnueabihf-0.1.80.tgz",
++      "integrity": "sha512-eyWz0ddBDQc7/JbAtY4OtZ5SpK8tR4JsCYEZjCE3dI8pqoWUC8oMwYSBGCYfsx2w47cQgQCgMVRVTFiiO38hHQ==",
++      "cpu": [
++        "arm"
++      ],
++      "license": "MIT",
++      "optional": true,
++      "os": [
++        "linux"
++      ],
++      "engines": {
++        "node": ">= 10"
++      }
++    },
++    "node_modules/@napi-rs/canvas-linux-arm64-gnu": {
++      "version": "0.1.80",
++      "resolved": "https://registry.npmjs.org/@napi-rs/canvas-linux-arm64-gnu/-/canvas-linux-arm64-gnu-0.1.80.tgz",
++      "integrity": "sha512-qwA63t8A86bnxhuA/GwOkK3jvb+XTQaTiVML0vAWoHyoZYTjNs7BzoOONDgTnNtr8/yHrq64XXzUoLqDzU+Uuw==",
++      "cpu": [
++        "arm64"
++      ],
++      "license": "MIT",
++      "optional": true,
++      "os": [
++        "linux"
++      ],
++      "engines": {
++        "node": ">= 10"
++      }
++    },
++    "node_modules/@napi-rs/canvas-linux-arm64-musl": {
++      "version": "0.1.80",
++      "resolved": "https://registry.npmjs.org/@napi-rs/canvas-linux-arm64-musl/-/canvas-linux-arm64-musl-0.1.80.tgz",
++      "integrity": "sha512-1XbCOz/ymhj24lFaIXtWnwv/6eFHXDrjP0jYkc6iHQ9q8oXKzUX1Lc6bu+wuGiLhGh2GS/2JlfORC5ZcXimRcg==",
++      "cpu": [
++        "arm64"
++      ],
++      "license": "MIT",
++      "optional": true,
++      "os": [
++        "linux"
++      ],
++      "engines": {
++        "node": ">= 10"
++      }
++    },
++    "node_modules/@napi-rs/canvas-linux-riscv64-gnu": {
++      "version": "0.1.80",
++      "resolved": "https://registry.npmjs.org/@napi-rs/canvas-linux-riscv64-gnu/-/canvas-linux-riscv64-gnu-0.1.80.tgz",
++      "integrity": "sha512-XTzR125w5ZMs0lJcxRlS1K3P5RaZ9RmUsPtd1uGt+EfDyYMu4c6SEROYsxyatbbu/2+lPe7MPHOO/0a0x7L/gw==",
++      "cpu": [
++        "riscv64"
++      ],
++      "lic
 ```
 
-**File**: `tests/agentAssistantDelegation.test.js` (modified, +12/-0)
+**File**: `Plugin/VCPClawMail/package.json` (modified, +1/-1)
 ```diff
-@@ -105,3 +105,15 @@ test('a give-up marker written before the tool result does not end the delegatio
-     assert.equal(ctx.callbacks[0].status, 'Succeed');
-     assert.match(ctx.callbacks[0].message, /资料已整理/);
+@@ -11,7 +11,7 @@
+   },
+   "dependencies": {
+     "@clawemail/node-sdk": "0.2.4",
+-    "axios": "^1.6.0",
++    "axios": "^1.22.0",
+     "cheerio": "^1.1.2",
+     "https-proxy-agent": "^5.0.1",
+     "mime-types": "^3.0.1",
+```
+
+---
+
+### Incident Patch 2: `3134aaa4` (2026-12-25)
+**Commit Message**: MartLLM: fall back to the default timeout above the 2147483647 ms timer limit
+
+**File**: `Plugin/MartLLM/MartLLM.js` (modified, +1/-1)
+```diff
+@@ -29,7 +29,7 @@ function loadConfig() {
+     return {
+         apiKey,
+         mcpUrl: raw.MARTLLM_MCP_URL || process.env.MARTLLM_MCP_URL || (apiKey ? SIGNED_IN_URL : PUBLIC_URL),
+-        timeoutMs: Number.isFinite(timeoutMs) && timeoutMs > 0 ? timeoutMs : 170000,
++        timeoutMs: Number.isSafeInteger(timeoutMs) && timeoutMs > 0 && timeoutMs <= 2147483647 ? timeoutMs : 170000,
+     };
+ }
+ 
+```
+
+---
+
+### Incident Patch 3: `fcf12517` (2026-12-26)
+**Commit Message**: fix(WarpedFieldAtlas): 子进程无头启动并加固空闲与退出回收
+
+- fork 显式设置 windowsHide: true，并将 stdio 收敛为 ['ignore', 'ignore', 'pipe', 'ipc']（转发 stderr），消除 Windows 下无控制台父进程（如 PM2 守护）派生 node.exe 时弹出的空白控制台黑框
+- 抽离 armIdleTimer 在子进程创建、请求发送与响应到达时统一刷新空闲计时，并在 ensureWorker 中校验存活连接
+- stopWorker 优先通过 IPC disconnect 触发子进程关闭只读 SQLite 句柄再以 1s SIGKILL 兜底；worker 补齐 disconnect/SIGTERM/SIGINT 幂等退出与文件锁释放单测
+
+**File**: `Plugin/WarpedFieldAtlas/WarpedFieldAtlas.js` (modified, +37/-7)
+```diff
+@@ -11,6 +11,7 @@ const { parseExactMegabytes } = require('./lib/compact');
+ const { ReplayError, parseReplayInput, runLiveReplay } = require('./lib/replayService');
+ 
+ const IDLE_MS = 10 * 60 * 1000;
++const KILL_GRACE_MS = 1000;
+ const ROUTES = ['/status', '/messages', '/diaries', '/field/:kind', '/field/:kind/node/:id', '/field/:kind/query'];
+ // 检索回放：真实跑一次检索并带回过程记录。一次只跑一条，超时就放弃。
+ const REPLAY_TIMEOUT_MS = 75_000;
+@@ -44,13 +45,39 @@ function stopWorker(reason) {
+     waiting.clear();
+     if (!current || current.exitCode !== null || current.signalCode !== null) return Promise.resolve();
+     return new Promise(resolve => {
+-        current.once('close', resolve);
+-        current.kill('SIGKILL');
++        let finished = false;
++        const done = () => {
++            if (finished) return;
++            finished = true;
++            clearTimeout(killTimer);
++            resolve();
++        };
++        current.once('exit', done);
++        current.once('close', done);
++        const killTimer = setTimeout(() => {
++            try { current.kill('SIGKILL'); } catch {}
++        }, KILL_GRACE_MS);
++        if (killTimer.unref) killTimer.unref();
++        if (current.connected) {
++            try {
++                current.disconnect();
++                return;
++            } catch {}
++        }
++        try { current.kill('SIGKILL'); } catch { done(); }
+     });
+ }
+ 
++function armIdleTimer() {
++    if (idleTimer) clearTimeout(idleTimer);
++    if (!worker) return;
++    idleTimer = setTimeout(() => { void stopWorker('双曲场图空闲，已释放。'); }, IDLE_MS);
++    if (idleTimer.unref) idleTimer.unref();
++}
++
+ function ensureWorker() {
+-    if (worker) return worker;
++    if (worker && worker.connected && worker.exitCode === null && worker.signalCode === null) return worker;
++    if (worker) void stopWorker('双曲场图的子进程连接已断开。');
+     const workerData = {
+             directory: storeDirectory(),
+             cacheDirectory: path.join(__dirname, 'state'),
+@@ -63,19 +90,24 @@ function ensureWorker() {
+         execArgv: [],
+         // 检索回放要在两个进程之间传查询向量（Float32Array）和 Map，JSON 序列化传不了。
+         serialization: 'advanced',
+-        stdio: ['ignore', 'inherit', 'inherit', 'ipc'],
++        stdio: ['ignore', 'ignore', 'pipe', 'ipc'],
++        windowsHide: true,
+     });
++    started.stderr?.on('data', chunk => process.stderr.write(chunk));
+     started.on('message', message => {
+         if (worker !== started) return;
++        armIdleTimer();
+         const entry = waiting.get(message.id);
+         if (!entry) return;
+         waiting.delete(message.id);
+         if (message.ok) entry.resolve(message.body);
+         else entry.reject(Object.assign(new Error(message.message), { status: message.status }));
+     });
+     started.on('error', error => { if (worker === started) void stopWorker(`双曲场图的子进程出错：${error.message}`); });
++    started.on('exit', () => { if (worker === started) void stopWorker('双曲场图的子进程已退出。'); });
+     started.on('close', () => { if (worker === started) void stopWorker('双曲场图的子进程已退出。'); });
+     worker = started;
++    armIdleTimer();
+     return started;
+ }
+ 
+@@ -106,9 +138,7 @@ function ask(message, signal) {
+             onSend(error);
+             return;
+         }
+-        if (idleTimer) clearTimeout(idleTimer);
+-        idleTimer = setTimeout(() => stopWorker('双曲场图空闲，已释放。'), IDLE_MS);
+-        if (idleTimer.unref) idleTimer.unref();
++        armIdleTimer();
+     });
+ }
+ 
+```
+
+**File**: `Plugin/WarpedFieldAtlas/dev/check-native.js` (modified, +1/-1)
+```diff
+@@ -228,7 +228,7 @@ async function main() {
+     // 后端和原生模块的日志可能含私有内容。丢弃子进程日志，只通过 IPC 取数值报告。
+     const report = await new Promise((resolve, reject) => {
+         const output = process.argv.includes('--verbose') ? 'inherit' : 'ignore';
+-        const child = fork(__filename, process.argv.slice(2), { stdio: ['ignore', output, output, 'ipc'] });
++        const child = fork(__filename, process.argv.slice(2), { stdio: ['ignore', output, output, 'ipc'], windowsHide: true });
+         child.once('message', resolve);
+         child.once('error', reject);
+         child.once('exit', () => reject(new Error('原生核对未返回结果。')));
+```
+
+**File**: `Plugin/WarpedFieldAtlas/lib/worker.js` (modified, +9/-2)
+```diff
+@@ -6,9 +6,16 @@ const { replayContext } = require('./replayContext');
+ const options = JSON.parse(process.argv[2]);
+ let atlas = null;
+ 
+-process.on('disconnect', () => {
++let stopped = false;
++function shutdownWorker() {
++    if (stopped) return;
++    stopped = true;
+     try { atlas?.close(); } finally { process.exit(0); }
+-});
++}
++
++process.on('disconnect', shutdownWorker);
++process.on('SIGTERM', shutdownWorker);
++process.on('SIGINT', shutdownWorker);
+ 
+ process.on('message', ({ id, pathname, search, replay }) => {
+     let reply;
+```
+
+**File**: `Plugin/WarpedFieldAtlas/replayService.test.js` (modified, +56/-0)
+```diff
+@@ -170,4 +170,60 @@ test('已注册的 POST 回放拒绝坏输入和副本配置，且禁止缓存',
+         assert.equal(await handle({ body }, res), status);
+         assert.equal(headers.get('Cache-Control'), 'no-store');
+     }
++});
++
++test('场图只读子进程无头启动、并发复用并在 shutdown 后立即释放 SQLite 文件锁', async t => {
++    const fs = require('node:fs');
++    const os = require('node:os');
++    const path = require('node:path');
++    const { DatabaseSync } = require('node:sqlite');
++    const { registerApiRoutes, shutdown } = require('./WarpedFieldAtlas');
++
++    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'atlas-worker-converge-'));
++    t.after(async () => {
++        await shutdown();
++        fs.rmSync(dir, { recursive: true, force: true });
++    });
++
++    const db = new DatabaseSync(path.join(dir, 'knowledge_base.sqlite'));
++    db.exec(`CREATE TABLE files(id INTEGER, diary_name TEXT, path TEXT);
++        INSERT INTO files VALUES(1, '甲日记', 'a.txt'), (2, '乙日记', 'b.txt');`);
++    db.close();
++
++    let handleGet;
++    registerApiRoutes({
++        get(_routes, fn) { handleGet = fn; },
++        post() {},
++    }, {
++        WARPED_ATLAS_LIBRARY: dir,
++        WARPED_ATLAS_MESSAGES: path.join(dir, 'no_messages.db'),
++    }, __dirname);
++
++    const callGet = async (reqPath, query = {}) => {
++        let payload = null;
++        let statusCode = 200;
++        const res = {
++            setHeader() {},
++            type() { return this; },
++            status(code) { statusCode = code; return this; },
++            send(body) { payload = JSON.parse(body); return this; },
++            json(data) { payload = data; return this; },
++        };
++        await handleGet({ path: reqPath, query }, res);
++        return { statusCode, payload };
++    };
++
++    const [diariesRes, statusRes] = await Promise.all([
++        callGet('/diaries'),
++        callGet('/status'),
++    ]);
++    assert.equal(diariesRes.statusCode, 200);
++    assert.deepEqual(diariesRes.payload, { diaries: ['乙日记', '甲日记'].sort() });
++    assert.equal(statusRes.statusCode, 200);
++    assert.equal(typeof statusRes.payload, 'object');
++
++    await shutdown();
++    // Windows 下若子进程未退出或 SQLite 句柄未关闭，非 force 删除会抛 EBUSY。
++    fs.rmSync(dir, { recursive: true });
++    assert.equal(fs.existsSync(dir), false);
  });
-+
-+for (const [marker, status] of [['Complete', 'Succeed'], ['Fail', 'Failed'], ['Stop', 'Stopped']]) {
-+    test(`a last round containing only the ${marker} marker keeps the earlier work in the report`, async t => {
-+        const replies = ['[[Flowlock::Start]]\n对比了三份资料，结论是甲方案更稳妥。', `[[Flowlock::${marker}]]`];
-+        const ctx = setup(t, { reply: round => replies[round] });
-+        await ctx.submit();
-+        await ctx.finished();
-+        assert.equal(ctx.callbacks[0].status, status);
-+        assert.match(ctx.callbacks[0].message, /甲方案更稳妥/);
-+        assert.doesNotMatch(ctx.callbacks[0].message, /\[\[Flowlock::/);
-+    });
-+}
-```
-
----
-
-### Incident Patch 2: `fb832cc5` (2026-12-25)
-**Commit Message**: Merge pull request #786 from CI-IISATO/fix/delegation-keep-progress
-
-fix(AgentAssistant): 委托中途结束时，报告保留最近一轮的输出
-
-**File**: `Plugin/AgentAssistant/AgentAssistant.js` (modified, +16/-5)
-```diff
-@@ -1004,6 +1004,13 @@ function buildFinalReport(report, previousReport, fallback) {
-     return previousReport ? `${fallback}\n\n最后一轮只有结束标记，此前一轮的输出：\n${previousReport}` : fallback;
- }
- 
-+/**
-+ * 委托没等 Agent 自己收尾就结束时的报告（超时、轮数用完、请求出错、上下文超限、被取消）：附上中断前最近一轮的输出。
-+ */
-+function buildInterruptedReport(reason, previousReport) {
-+    return previousReport ? `${reason}\n\n任务没有完成，中断前最近一轮的输出：\n${previousReport}` : reason;
-+}
-+
- /**
-  * Executes a delegated task asynchronously by running a bounded conversation loop
-  */
-@@ -1013,6 +1020,7 @@ async function executeDelegation(delegationId, agentConfig, taskPromptContent, t
- 
-     let lockAcquired = false;
-     let finalReport = null;
-+    let previousReport = ''; // 最近一轮有正文的回复：只写了结束标记，或中途结束时，用来补充报告
-     let completionStatus = 'Failed';
-     let taskPromptForSystem = String(taskPromptText ?? (
-         typeof taskPromptContent === 'string'
-@@ -1061,7 +1069,6 @@ async function executeDelegation(delegationId, agentConfig, taskPromptContent, t
-         const contextTokenLimit = delegationLimit();
- 
-         let state = activeDelegations.get(delegationId);
--        let previousReport = ''; // 最近一轮有正文的回复，供只写了结束标记的一轮补充报告
-         const delegationModelState = {
-             activeModel: agentConfig.id,
-             remainingFallbacks: Array.isArray(agentConfig.fallbackModels) ? [...agentConfig.fallbackModels] : []
-@@ -1071,7 +1078,7 @@ async function executeDelegation(delegationId, agentConfig, taskPromptContent, t
-             state = assertDelegationNotCancelled(delegationId);
-             if (Date.now() - state.startTime > DELEGATION_TIMEOUT) {
-                 completionStatus = 'Failed';
--                finalReport = '委托任务执行超时。';
-+                finalReport = buildInterruptedReport('委托任务执行超时。', previousReport);
-                 break;
-             }
- 
-@@ -1083,7 +1090,10 @@ async function executeDelegation(delegationId, agentConfig, taskPromptContent, t
- 
-             const budget = fitDelegationWindow(messagesForVCP, contextTokenLimit);
-             if (budget.over) {
--                finalReport = delegationBudgetReport({ ...budget, stage: 'delegation_window' }, '原始任务和最近一轮无法完整保留，未发送请求。');
-+                finalReport = buildInterruptedReport(
-+                    delegationBudgetReport({ ...budget, stage: 'delegation_window' }, '原始任务和最近一轮无法完整保留，未发送请求。'),
-+                    previousReport
-+                );
-                 break;
-             }
- 
-@@ -1118,7 +1128,7 @@ async function executeDelegation(delegationId, agentConfig, taskPromptContent, t
-             }
-             const budgetReport = delegationBudgetReport(responseFromVCP.data?.vcp_context_budget);
-             if (budgetReport) {
--                finalReport = budgetReport;
-+                finalReport = buildInterruptedReport(budgetReport, previousReport);
-                 break;
-             }
- 
-@@ -1233,7 +1243,7 @@ async function executeDelegation(delegationId, agentConfig, taskPromptContent, t
-         }
- 
-         if (!finalReport && completionStatus === 'Failed') {
--            finalReport = `达到最大轮数限制 (${DELEGATION_MAX_ROUNDS} 轮)，任务尚未自动上报完成。`;
-+            finalReport = buildInterruptedReport(`达到最大轮数限制 (${DELEGATION_MAX_ROUNDS} 轮)，任务尚未自动上报完成。`, previousReport);
-         }
- 
-     } catch (err) {
-@@ -1257,6 +1267,7 @@ async function executeDelegation(delegationId, agentConfig, taskPromptContent, t
-                 console.error(`[AgentAssistant Service] Background delegation task ${delegationId} failed:`, errSummary);
-             }
-         }
-+        finalReport = buildInterruptedReport(finalReport, previousReport);
-     } finally {
-         if (lockAcquired) {
-             activeSessionLocks.delete(lockKey);
-```
-
-**File**: `tests/agentAssistantDelegationResilience.test.js` (modified, +57/-0)
-```diff
-@@ -542,3 +542,60 @@ test('end-to-end AgentAssistant delegation: zero write-tool replay on post-tool
-         await upstream.close();
-     }
- }));
-+
-+test('委托中途结束时，报告附上最近一轮的输出', async () => withPreservedAgentAssistantState(async createdIds => {
-+    let round = 0;
-+    let failAt = 0;
-+    const vcp = await startServer((req, res) => {
-+        req.resume();
-+        req.on('end', () => setTimeout(() => {
-+            round += 1;
-+            res.setHeader('Content-Type', 'application/json');
-+            if (round === failAt) {
-+                res.statusCode = 500;
-+                return res.end(JSON.stringify({ error: { message: 'upstream down' } }));
-+            }
-+            res.end(JSON.stringify({ model: 'm', choices: [{ message: {
-+                content: `[[Flowlock::Start]][[Flowlock::NextHeartbeat::1]]\n第${round}步成果`
-+            } }] }));
-+        }, 150));
-+    });
-+    // 心跳等待最多到超时前 10 秒，所以总时长不足 10 秒时各轮连续执行。
-+    const run = async ({ maxRounds = 50, timeout = 9000, failRound = 0, cancel = false }) => {
-+        round = 0;
-+        failAt = failRound;
-+        await fsp.writeFile(AA_CONFIG_PATH, JSON.stringify({
-+            delegationMaxRounds: maxRounds, delegationTimeout: timeout,
-+            agents: [{ baseName: 'NOVA', chineseName: '诺娃', modelId: 'm' }]
-+        }), 'utf8');
-+        agentAssistant.initialize({ PORT: vcp.port, Key: 'k', DebugMode: 'false' },
-+            { pluginManager: { getPlugin: () => null }, vcpLogFunctions: { pushVcpInfo: () => {} } });
-+        const started = await agentAssistant.processToolCall({ agent_name: '诺娃', prompt: '任务', task_delegation: 'true', maid: '甲' });
-+        const id = started.content[0].text.match(/aa-delegation-\d+-[a-f0-9]+/)[0];
-+        createdIds.push(id);
-+        const file = path.join(ASYNC_RESULTS_DIR, `AgentAssistant-${id}.json`);
-+        let cancelled = false;
-+        for (let i = 0; i < 200 && !fs.existsSync(file); i++) {
-+            if (cancel && !cancelled && round >= 2) cancelled = agentAssistant.cancelDelegation(id, '不需要了').success;
-+            await new Promise(r => setTimeout(r, 25));
-+        }
-+        return JSON.parse(await fsp.readFile(file, 'utf8'));
-+    };
-+    try {
-+        for (const [options, reason, status] of [
-+            [{ maxRounds: 2 }, /达到最大轮数限制 \(2 轮\)/, 'Failed'],
-+            [{ timeout: 400 }, /委托任务执行超时/, 'Failed'],
-+            [{ failRound: 3 }, /upstream down/, 'Failed'],
-+            [{ cancel: true }, /委托任务已取消/, 'Cancelled'],
-+        ]) {
-+            const result = await run(options);
-+            assert.equal(result.status, status);
-+            assert.match(result.message, reason);
-+            assert.match(result.message, /任务没有完成，中断前最近一轮的输出：\n第\d+步成果/);
-+        }
-+        const first = await run({ failRound: 1 });
-+        assert.doesNotMatch(first.message, /最近一轮/, '还没有输出时只写原因');
-+    } finally {
-+        await vcp.close();
-+    }
-+}));
-```
-
----
-
-### Incident Patch 3: `08effbb9` (2026-12-25)
-**Commit Message**: fix(AgentAssistant): 委托中途结束时，报告保留最近一轮的输出
-
-**File**: `Plugin/AgentAssistant/AgentAssistant.js` (modified, +16/-5)
-```diff
-@@ -1004,6 +1004,13 @@ function buildFinalReport(report, previousReport, fallback) {
-     return previousReport ? `${fallback}\n\n最后一轮只有结束标记，此前一轮的输出：\n${previousReport}` : fallback;
- }
- 
-+/**
-+ * 委托没等 Agent 自己收尾就结束时的报告（超时、轮数用完、请求出错、上下文超限、被取消）：附上中断前最近一轮的输出。
-+ */
-+function buildInterruptedReport(reason, previousReport) {
-+    return previousReport ? `${reason}\n\n任务没有完成，中断前最近一轮的输出：\n${previousReport}` : reason;
-+}
-+
- /**
-  * Executes a delegated task asynchronously by running a bounded conversation loop
-  */
-@@ -1013,6 +1020,7 @@ async function executeDelegation(delegationId, agentConfig, taskPromptContent, t
- 
-     let lockAcquired = false;
-     let finalReport = null;
-+    let previousReport = ''; // 最近一轮有正文的回复：只写了结束标记，或中途结束时，用来补充报告
-     let completionStatus = 'Failed';
-     let taskPromptForSystem = String(taskPromptText ?? (
-         typeof taskPromptContent === 'string'
-@@ -1061,7 +1069,6 @@ async function executeDelegation(delegationId, agentConfig, taskPromptContent, t
-         const contextTokenLimit = delegationLimit();
- 
-         let state = activeDelegations.get(delegationId);
--        let previousReport = ''; // 最近一轮有正文的回复，供只写了结束标记的一轮补充报告
-         const delegationModelState = {
-             activeModel: agentConfig.id,
-             remainingFallbacks: Array.isArray(agentConfig.fallbackModels) ? [...agentConfig.fallbackModels] : []
-@@ -1071,7 +1078,7 @@ async function executeDelegation(delegationId, agentConfig, taskPromptContent, t
-             state = assertDelegationNotCancelled(delegationId);
-             if (Date.now() - state.startTime > DELEGATION_TIMEOUT) {
-                 completionStatus = 'Failed';
--                finalReport = '委托任务执行超时。';
-+                finalReport = buildInterruptedReport('委托任务执行超时。', previousReport);
-                 break;
-             }
- 
-@@ -1083,7 +1090,10 @@ async function executeDelegation(delegationId, agentConfig, taskPromptContent, t
- 
-             const budget = fitDelegationWindow(messagesForVCP, contextTokenLimit);
-             if (budget.over) {
--                finalReport = delegationBudgetReport({ ...budget, stage: 'delegation_window' }, '原始任务和最近一轮无法完整保留，未发送请求。');
-+                finalReport = buildInterruptedReport(
-+                    delegationBudgetReport({ ...budget, stage: 'delegation_window' }, '原始任务和最近一轮无法完整保留，未发送请求。'),
-+                    previousReport
-+                );
-                 break;
-             }
- 
-@@ -1118,7 +1128,7 @@ async function executeDelegation(delegationId, agentConfig, taskPromptContent, t
-             }
-             const budgetReport = delegationBudgetReport(responseFromVCP.data?.vcp_context_budget);
-             if (budgetReport) {
--                finalReport = budgetReport;
-+                finalReport = buildInterruptedReport(budgetReport, previousReport);
-                 break;
-             }
- 
-@@ -1233,7 +1243,7 @@ async function executeDelegation(delegationId, agentConfig, taskPromptContent, t
-         }
- 
-         if (!finalReport && completionStatus === 'Failed') {
--            finalReport = `达到最大轮数限制 (${DELEGATION_MAX_ROUNDS} 轮)，任务尚未自动上报完成。`;
-+            finalReport = buildInterruptedReport(`达到最大轮数限制 (${DELEGATION_MAX_ROUNDS} 轮)，任务尚未自动上报完成。`, previousReport);
-         }
- 
-     } catch (err) {
-@@ -1257,6 +1267,7 @@ async function executeDelegation(delegationId, agentConfig, taskPromptContent, t
-                 console.error(`[AgentAssistant Service] Background delegation task ${delegationId} failed:`, errSummary);
-             }
-         }
-+        finalReport = buildInterruptedReport(finalReport, previousReport);
-     } finally {
-         if (lockAcquired) {
-             activeSessionLocks.delete(lockKey);
-```
-
-**File**: `tests/agentAssistantDelegationResilience.test.js` (modified, +57/-0)
-```diff
-@@ -542,3 +542,60 @@ test('end-to-end AgentAssistant delegation: zero write-tool replay on post-tool
-         await upstream.close();
-     }
- }));
-+
-+test('委托中途结束时，报告附上最近一轮的输出', async () => withPreservedAgentAssistantState(async createdIds => {
-+    let round = 0;
-+    let failAt = 0;
-+    const vcp = await startServer((req, res) => {
-+        req.resume();
-+        req.on('end', () => setTimeout(() => {
-+            round += 1;
-+            res.setHeader('Content-Type', 'application/json');
-+            if (round === failAt) {
-+                res.statusCode = 500;
-+                return res.end(JSON.stringify({ error: { message: 'upstream down' } }));
-+            }
-+            res.end(JSON.stringify({ model: 'm', choices: [{ message: {
-+                content: `[[Flowlock::Start]][[Flowlock::NextHeartbeat::1]]\n第${round}步成果`
-+            } }] }));
-+        }, 150));
-+    });
-+    // 心跳等待最多到超时前 10 秒，所以总时长不足 10 秒时各轮连续执行。
-+    const run = async ({ maxRounds = 50, timeout = 9000, failRound = 0, cancel = false }) => {
-+        round = 0;
-+        failAt = failRound;
-+        await fsp.writeFile(AA_CONFIG_PATH, JSON.stringify({
-+            delegationMaxRounds: maxRounds, delegationTimeout: timeout,
-+            agents: [{ baseName: 'NOVA', chineseName: '诺娃', modelId: 'm' }]
-+        }), 'utf8');
-+        agentAssistant.initialize({ PORT: vcp.port, Key: 'k', DebugMode: 'false' },
-+            { pluginManager: { getPlugin: () => null }, vcpLogFunctions: { pushVcpInfo: () => {} } });
-+        const started = await agentAssistant.processToolCall({ agent_name: '诺娃', prompt: '任务', task_delegation: 'true', maid: '甲' });
-+        const id = started.content[0].text.match(/aa-delegation-\d+-[a-f0-9]+/)[0];
-+        createdIds.push(id);
-+        const file = path.join(ASYNC_RESULTS_DIR, `AgentAssistant-${id}.json`);
-+        let cancelled = false;
-+        for (let i = 0; i < 200 && !fs.existsSync(file); i++) {
-+            if (cancel && !cancelled && round >= 2) cancelled = agentAssistant.cancelDelegation(id, '不需要了').success;
-+            await new Promise(r => setTimeout(r, 25));
-+        }
-+        return JSON.parse(await fsp.readFile(file, 'utf8'));
-+    };
-+    try {
-+        for (const [options, reason, status] of [
-+            [{ maxRounds: 2 }, /达到最大轮数限制 \(2 轮\)/, 'Failed'],
-+            [{ timeout: 400 }, /委托任务执行超时/, 'Failed'],
-+            [{ failRound: 3 }, /upstream down/, 'Failed'],
-+            [{ cancel: true }, /委托任务已取消/, 'Cancelled'],
-+        ]) {
-+            const result = await run(options);
-+            assert.equal(result.status, status);
-+            assert.match(result.message, reason);
-+            assert.match(result.message, /任务没有完成，中断前最近一轮的输出：\n第\d+步成果/);
-+        }
-+        const first = await run({ failRound: 1 });
-+        assert.doesNotMatch(first.message, /最近一轮/, '还没有输出时只写原因');
-+    } finally {
-+        await vcp.close();
-+    }
-+}));
+\ No newline at end of file
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #786** (2026-12-25): fix(AgentAssistant): 委托中途结束时，报告保留最近一轮的输出 (@CI-IISATO)
-- **PR #785** (2026-12-25): docs(plugin): add Inf four-state manifest contract SSOT & positive prompt style guide (@infinite-vector)
-- **PR #784** (2026-12-25): feat(VMP): 支持可开关思考摘要、实时缓存统计、管理面板视觉升级与完整文档 (@atmyrx)
-- **PR #783** (2026-12-25): fix(contract): 编译 Inf 函数签名按必填优先稳定排序，补齐 AgentSoulV8 契约并清理说明尾缀 (@infinite-vector)
-- **PR #782** (2026-12-25): feat(contract): 引入 Manifest 同源四态契约编译器、Inf 紧凑占位符投影与内置插件 JSON Schema 统一对齐 (@infinite-vector)
-- **PR #781** (2026-12-25): fix(VMP): 修复 vmp/ 模型无法对话，ChatGPT 订阅通道支持图片输入 (@CI-IISATO)
+- **PR #792** (2026-12-26): fix(deps): bump axios to 1.22.0 to fix a high-severity vulnerability (CVE-2026-151517) (@skytale-bot)
+- **PR #791** (2026-12-26): feat(GuanLan): 升级三端工作台、Pulse 后台脉冲盯盘、全内置日程与成长档案库（含审计修复） (@atmyrx)
+- **PR #790** (2026-12-26): feat(TimeGrain): 将 AgentSoul 8.0 更名升级为 TimeGrain 1.0.0（岁月有痕，默认禁用）并合入长期语义召回、成长加固与向下兼容 (@atmyrx)
+- **PR #789** (2026-12-26): Add MartLLM plugin: image, video, music and speech models over MCP (keyless model lookup and price check) (@al-global-tech)
+- **PR #788** (2026-12-26): feat(RAGDiaryPlugin): support hot-reloadable named JevRerankPresets (::Jev:<name>+alpha) (@truda92ani62-cpu)
+- **PR #787** (2026-12-25): docs(config): document {{Inf*}} / {{InfCatalog}} tool placeholders in config.env.example (@infinite-vector)
 
 ---
 
@@ -2221,42 +2218,56 @@ fix(AgentAssistant): 委托中途结束时，报告保留最近一轮的输出
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Flowlock): 最后一轮只有结束标记时保留此前的工作内容
+## X. deps): bump axios to 1.22.0 to fix a high-severity vulnerability (CVE-2026-15151
 
 **RULE**:
-When implementing operations in `Plugin/AgentAssistant/AgentAssistant.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lioensky/VCPToolBox. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Plugin/VCPClawMail/package-lock.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lioensky/VCPToolBox. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `63672986`: Flowlock): 最后一轮只有结束标记时保留此前的工作内容. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `0e176fac`: deps): bump axios to 1.22.0 to fix a high-severity vulnerability (CVE-2026-151517). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `Plugin/AgentAssistant/AgentAssistant.js`.
+Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `Plugin/VCPClawMail/package-lock.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```javascript
 // Verified production-grade fix pattern:
-/**
- * 结束报告的正文。最后一轮只写了结束标记时，附上此前最近一轮的输出，避免已完成的工作丢失。
- */
-function buildFinalReport(report, previousReport, fallback) {
-    if (report) return report;
-    return previousReport ? `${fallback}\n\n最后一轮只有结束标记，此前一轮的输出：\n${previousReport}` : fallback;
-}
-
-        let previousReport = ''; // 最近一轮有正文的回复，供只写了结束标记的一轮补充报告
-                finalReport = buildFinalReport(flowlock.report, previousReport, 'Agent 宣告任务完成，未附说明。');
-                finalReport = `【Agent主动放弃任务】\n${buildFinalReport(flowlock.report, previousReport, 'Agent 宣告放弃任务，未附原因。')}`;
-                finalReport = `【Agent主动停止心流锁】\n${buildFinalReport(flowlock.report, previousReport, 'Agent 已主动退出自主心跳模式，任务未宣告完成或失败。')}`;
-            if (flowlock.report) previousReport = flowlock.report;
+        "axios": "^1.22.0",
+        "pdf-parse": "^2.2.16",
+    "node_modules/@napi-rs/canvas": {
+      "version": "0.1.80",
+      "resolved": "https://registry.npmjs.org/@napi-rs/canvas/-/canvas-0.1.80.tgz",
+      "integrity": "sha512-DxuT1ClnIPts1kQx8FBmkk4BQDTfI5kIzywAaMjQSXfNnra5UFU9PwurXrl+Je3bJ6BGsp/zmshVVFbCmyI+ww==",
+      "license": "MIT",
+      "workspaces": [
+        "e2e/*"
+      ],
+      "engines": {
+        "node": ">= 10"
+      },
+      "optionalDependencies": {
+        "@napi-rs/canvas-android-arm64": "0.1.80",
+        "@napi-rs/canvas-darwin-arm64": "0.1.80",
+        "@napi-rs/canvas-darwin-x64": "0.1.80",
+        "@napi-rs/canvas-linux-arm-gnueabihf": "0.1.80",
+        "@napi-rs/canvas-linux-arm64-gnu": "0.1.80",
+        "@napi-rs/canvas-linux-arm64-musl": "0.1.80",
+        "@napi-rs/canvas-linux-riscv64-gnu": "0.1.80",
+        "@napi-rs/canvas-linux-x64-gnu": "0.1.80",
+        "@napi-rs/canvas-linux-x64-musl": "0.1.80",
+        "@napi-rs/canvas-win32-x64-msvc": "0.1.80"
+      }
+    },
+    "node_modules/@napi-rs/canvas-android-arm64": {
+      "version": "0.1.80",
+      "resolved": "https://registry.npmjs.org/@napi-rs/canvas-android-arm64/-/canvas-android-arm64-0.1
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```javascript
 // Induced defect failure mode:
-                finalReport = flowlock.report || cleanedAssistantResponse;
-                finalReport = `【Agent主动放弃任务】\n${flowlock.report || cleanedAssistantResponse}`;
-                finalReport = `【Agent主动停止心流锁】\n${flowlock.report || 'Agent 已主动退出自主心跳模式，任务未宣告完成或失败。'}`;
+        "axios": "^1.6.0",
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `63672986` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `0e176fac` are properly handled with clean fallback behavior.

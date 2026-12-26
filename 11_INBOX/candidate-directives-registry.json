@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-26T21:50:13.368Z",
+  "last_updated": "2026-12-26T22:09:55.344Z",
   "directives": [
     {
       "id": "CD-001",
@@ -194067,6 +194067,59 @@
       "source_repo": "zvec-ai-zvec-grep",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-277731-index-skip-password-protected-pdfs-and-u.md",
+      "staged_date": "2026-12-26"
+    },
+    {
+      "id": "CD-1JO5",
+      "directive_title": "serialize commons log level sync and handle rejections",
+      "source_repo": "RunanywhereAI/runanywhere-sdks",
+      "source_commit": "f12a6e8c",
+      "staged_file": "11_INBOX/candidate-directives/CD-1JO5-serialize-commons-log-level-sync-and-handle-rejections.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-26",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-2VTB",
+      "directive_title": "Avoid extra allocation and encoding for binder computation",
+      "source_repo": "rustls-rustls-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-2VTB-avoid-extra-allocation-and-encoding-for-binder-computation.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-26",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-1Q6J",
+      "directive_title": "bump axios to 1.22.0 to fix a high-severity vulnerability (CVE-2026-15151",
+      "source_repo": "lioensky/VCPToolBox",
+      "source_commit": "fcf12517",
+      "staged_file": "11_INBOX/candidate-directives/CD-1Q6J-bump-axios-to-1-22-0-to-fix-a-high-severity-vulnerability-cve-2026-15151.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-26",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-2RTY",
+      "directive_title": "react-native): serialize commons log level sync and handle rejections",
+      "source_repo": "runanywhereai-runanywhere-sdks-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-2RTY-react-native-serialize-commons-log-level-sync-and-handle-rejections.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-26",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-AAAF95",
+      "directive_title": "Avoid extra allocation and encoding for binder computation",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "rustls-rustls",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-AAAF95-avoid-extra-allocation-and-encoding-for-.md",
       "staged_date": "2026-12-26"
     }
   ]

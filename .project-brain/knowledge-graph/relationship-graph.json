@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-26T19:52:23.694Z",
+  "updated_at": "2026-12-26T22:09:49.255Z",
   "statistics": {
-    "total_nodes": 1251,
+    "total_nodes": 1252,
     "total_edges": 440,
     "domain_distribution": {
       "D": 591,
       "M": 1,
-      "H": 338,
+      "H": 339,
       "J": 43,
       "K": 114,
       "L": 35,
@@ -27890,6 +27890,28 @@
       ],
       "created_at": "2026-12-26T19:52:23.694Z",
       "updated_at": "2026-12-26T19:52:23.694Z"
+    },
+    "DOM-H-D01602FA": {
+      "id": "DOM-H-D01602FA",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "react-native): serialize commons log level sync and handle rejections",
+      "summary": "Prevents defects observed in production commit `b5c04891`: react-native): serialize commons log level sync and handle rejections. Unvalidate -> When implementing operations in `bindings/react-native/packages/core/src/Foundation/Logging/Services/LoggingManager.ts`, engineers MUST enfo",
+      "confidence": 0.75,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://runanywhereai-runanywhere-sdks/runanywhereai-runanywhere-sdks-learnings.md",
+        "source_version": "f12a6e8c",
+        "observed_at": "2026-12-26T22:08:49.968Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (runanywhereai-runanywhere-sdks)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence"
+      ],
+      "created_at": "2026-12-26T22:09:49.255Z",
+      "updated_at": "2026-12-26T22:09:49.255Z"
     }
   },
   "edges": [

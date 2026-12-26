@@ -595,8 +595,8 @@
     "sourceUrl": "https://huggingface.co/PSRben/VisionHOPE",
     "sourceVersion": "hf-psrben-visionhope",
     "license": "Open-Source",
-    "contentHash": "e949f9e17443e9781d137f05888cb41d282ad052932c88064aa765c407947296",
-    "lastHarvestedAt": "2026-12-24T01:54:10.732Z",
+    "contentHash": "889f6c91f82fd05510653f4566509c3b1b84ca038b652207480da5664f387a98",
+    "lastHarvestedAt": "2026-12-26T22:08:44.596Z",
     "learningId": "learn-huggingface-psrben-visionhope"
   },
   "hf-ista-daslab-qwen3.8-flash-next-gsq-rco-coder-gguf": {
@@ -2693,10 +2693,10 @@
     "repository": "rustls/rustls",
     "platform": "github",
     "sourceUrl": "https://github.com/rustls/rustls",
-    "sourceVersion": "e3b09eeb",
+    "sourceVersion": "2ca1df77",
     "license": "NOASSERTION",
-    "contentHash": "479745c7401e0099ba63b02a4f31b095125b71f5ac978b667f800ff508078356",
-    "lastHarvestedAt": "2026-12-23T18:44:50.401Z",
+    "contentHash": "5f9d424508f310bd94b48cf134cc2aa029b2b8814a40f162fa1f3f30fc34e0f3",
+    "lastHarvestedAt": "2026-12-26T22:08:57.168Z",
     "learningId": "learn-github-rustls-rustls"
   },
   "liyupi-yu-ai-agent": {
@@ -2993,10 +2993,10 @@
     "repository": "lioensky/VCPToolBox",
     "platform": "github",
     "sourceUrl": "https://github.com/lioensky/VCPToolBox",
-    "sourceVersion": "fb832cc5",
+    "sourceVersion": "fcf12517",
     "license": "NOASSERTION",
-    "contentHash": "c52dae93ee67c7faddd5bd4936a6258accb36c15a60d7f1314a16adb1b781011",
-    "lastHarvestedAt": "2026-12-25T11:16:36.418Z",
+    "contentHash": "0bd2239dcd992911e22f3051579a41ed5d0b164337ba9f24b828ead4a2354bb9",
+    "lastHarvestedAt": "2026-12-26T22:09:00.886Z",
     "learningId": "learn-github-lioensky-vcptoolbox"
   },
   "megabit-blazorise": {
@@ -4003,10 +4003,10 @@
     "repository": "RunanywhereAI/runanywhere-sdks",
     "platform": "github",
     "sourceUrl": "https://github.com/RunanywhereAI/runanywhere-sdks",
-    "sourceVersion": "87865ea8",
+    "sourceVersion": "f12a6e8c",
     "license": "NOASSERTION",
-    "contentHash": "75b2d47904d371ab3478c33a356d47bdbd87d6b5160e427c08c4e5ccf2c680c9",
-    "lastHarvestedAt": "2026-11-06T22:28:43.449Z",
+    "contentHash": "3ff2ef43d9ba790891a6a0e14bdf8ae29d4137909ccaaca981b5bf62c5839f09",
+    "lastHarvestedAt": "2026-12-26T22:08:52.431Z",
     "learningId": "learn-github-runanywhereai-runanywhere-sdks"
   },
   "krakend-krakend-ce": {

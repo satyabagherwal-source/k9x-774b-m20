@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-26T21:50:03.853Z",
+  "last_updated": "2026-12-26T22:09:00.900Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -740,14 +740,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-psrben-visionhope",
-      "content_hash": "e949f9e17443e9781d137f05888cb41d282ad052932c88064aa765c407947296",
-      "verified_at": "2026-12-24T01:54:10.744Z",
+      "content_hash": "889f6c91f82fd05510653f4566509c3b1b84ca038b652207480da5664f387a98",
+      "verified_at": "2026-12-26T22:08:44.608Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-24T01:54:10.744Z"
+      "last_updated": "2026-12-26T22:08:44.608Z"
     },
     "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-Coder-GGUF": {
       "repository": "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-Coder-GGUF",
@@ -4176,14 +4176,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-rustls-rustls",
-      "content_hash": "479745c7401e0099ba63b02a4f31b095125b71f5ac978b667f800ff508078356",
-      "verified_at": "2026-12-23T18:44:50.411Z",
+      "content_hash": "5f9d424508f310bd94b48cf134cc2aa029b2b8814a40f162fa1f3f30fc34e0f3",
+      "verified_at": "2026-12-26T22:08:57.184Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-23T18:44:50.411Z"
+      "last_updated": "2026-12-26T22:08:57.184Z"
     },
     "liyupi/yu-ai-agent": {
       "repository": "liyupi/yu-ai-agent",
@@ -4611,14 +4611,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-lioensky-vcptoolbox",
-      "content_hash": "c52dae93ee67c7faddd5bd4936a6258accb36c15a60d7f1314a16adb1b781011",
-      "verified_at": "2026-12-25T11:16:36.430Z",
+      "content_hash": "0bd2239dcd992911e22f3051579a41ed5d0b164337ba9f24b828ead4a2354bb9",
+      "verified_at": "2026-12-26T22:09:00.899Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-25T11:16:36.430Z"
+      "last_updated": "2026-12-26T22:09:00.899Z"
     },
     "Megabit/Blazorise": {
       "repository": "Megabit/Blazorise",
@@ -6126,14 +6126,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-runanywhereai-runanywhere-sdks",
-      "content_hash": "75b2d47904d371ab3478c33a356d47bdbd87d6b5160e427c08c4e5ccf2c680c9",
-      "verified_at": "2026-11-06T22:28:43.458Z",
+      "content_hash": "3ff2ef43d9ba790891a6a0e14bdf8ae29d4137909ccaaca981b5bf62c5839f09",
+      "verified_at": "2026-12-26T22:08:52.444Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-06T22:28:43.458Z"
+      "last_updated": "2026-12-26T22:08:52.444Z"
     },
     "krakend/krakend-ce": {
       "repository": "krakend/krakend-ce",

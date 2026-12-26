@@ -22097,3 +22097,8 @@ Every entry in this ledger must capture:
 | `learn-github-orange-opensource-hurl` | `https://github.com/Orange-OpenSource/hurl` | `60520321` | Multi-dimensional audit evidence | 2026-12-26T21:34:24.118Z |
 | `learn-huggingface-ukisai-swift-1-5-qwen3-8-27b-gsq-rco-gguf` | `https://huggingface.co/ukisai/Swift-1.5-Qwen3.8-27B-GSQ-RCO-GGUF` | `hf-ukisai-` | Multi-dimensional audit evidence | 2026-12-26T21:49:52.325Z |
 | `learn-github-bee-san-ciphey` | `https://github.com/bee-san/Ciphey` | `63cc5e33` | Multi-dimensional audit evidence | 2026-12-26T21:50:03.843Z |
+| `learn-huggingface-psrben-visionhope` | `https://huggingface.co/PSRben/VisionHOPE` | `hf-psrben-` | Multi-dimensional audit evidence | 2026-12-26T22:08:44.596Z |
+| `learn-github-runanywhereai-runanywhere-sdks` | `https://github.com/RunanywhereAI/runanywhere-sdks` | `f12a6e8c` | Multi-dimensional audit evidence | 2026-12-26T22:08:52.431Z |
+| `learn-github-rustls-rustls` | `https://github.com/rustls/rustls` | `2ca1df77` | Multi-dimensional audit evidence | 2026-12-26T22:08:57.168Z |
+| `learn-github-lioensky-vcptoolbox` | `https://github.com/lioensky/VCPToolBox` | `fcf12517` | Multi-dimensional audit evidence | 2026-12-26T22:09:00.886Z |
+| `learn-dom-h-d01602fa` | `project://runanywhereai-runanywhere-sdks` | `f12a6e8c` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/runanywhereai-runanywhere-sdks-learnings.md` | 2026-12-26T22:09:49.264Z |
