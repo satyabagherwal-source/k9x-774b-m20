@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261223-LYBT",
-    "timestamp": "2026-12-23T23:57:43.049Z",
-    "repository": "inclusionAI/Ming-Image-0.1-Design",
-    "learningId": "learn-huggingface-inclusionai-ming-image-0-1-design",
-    "contentHash": "4a1cc0260bce7ce20445c7c61120988c17305c0e35ae7b664b7c168b42ce9bb6",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261223-M6TR",
-    "timestamp": "2026-12-23T23:57:54.063Z",
-    "repository": "Permify/permify",
-    "learningId": "learn-github-permify-permify",
-    "contentHash": "de875caae6a2332659907998e4bf921d478e3f4241551f367dcdb06d7168ab98",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261223-MB3F",
-    "timestamp": "2026-12-23T23:57:59.595Z",
-    "repository": "Ontos-AI/knowhere",
-    "learningId": "learn-github-ontos-ai-knowhere",
-    "contentHash": "6a3474c9b47c78d2db652b880f279473b50a8ebca984e38970c14fa10be27c29",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261223-MD1E",
     "timestamp": "2026-12-23T23:58:02.114Z",
     "repository": "NucleoidAI/Nucleoid",
@@ -7490,6 +7445,51 @@
     "repository": "mattermost/mattermost",
     "learningId": "learn-github-mattermost-mattermost",
     "contentHash": "5344c1f56c5fe31d3847d9cc9a3246e2af39c1c2cf7ea83041bec94a597c4091",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261226-L58G",
+    "timestamp": "2026-12-26T12:08:15.808Z",
+    "repository": "stabilityai/stable-diffusion-xl-base-1.0",
+    "learningId": "learn-huggingface-stabilityai-stable-diffusion-xl-base-1-0",
+    "contentHash": "b632a6a81b54fd2fee3c40f350dd55ec374ea8584bf25b395af4a5a2cb400dfa",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261226-LAVT",
+    "timestamp": "2026-12-26T12:08:23.129Z",
+    "repository": "NervJS/taro",
+    "learningId": "learn-github-nervjs-taro",
+    "contentHash": "dcfb9cddc3079bf46ffddbf70390ce2162682a409a0eba6a2231529af7749a63",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261226-LI5T",
+    "timestamp": "2026-12-26T12:08:32.561Z",
+    "repository": "NucleoidAI/Nucleoid",
+    "learningId": "learn-github-nucleoidai-nucleoid",
+    "contentHash": "b90084968899bad2c6cb81c93da77714c0bea037fdedb6fe14b82abb7e2d4139",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

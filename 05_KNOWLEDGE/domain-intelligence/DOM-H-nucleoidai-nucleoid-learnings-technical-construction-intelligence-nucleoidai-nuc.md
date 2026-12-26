@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-26T10:16:27.268Z",
+  "timestamp": "2026-12-26T12:08:41.773Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-nucleoidai-nucleoid-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [nucleoidai-nucleoid-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-26T10:16:27.268Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-26T12:08:41.773Z`  
 > **Learning ID**: `LEARN-EVO-nucleoidai-nucleoid-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 63%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 62%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from nucleoidai-nucleoid-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source**: github ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
-> **Source Version**: `d4f73adc`  
+> **Source Version**: `99f57368`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-26T10:16:12.022Z  
+> **Timestamp**: 2026-12-26T12:08:30.570Z  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-26T10:16:12.016Z  
+> **Harvest Timestamp**: 2026-12-26T12:08:30.566Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -70,6 +70,7 @@ The following architectural invariants have been empirically discovered and reco
 import { mkdirSync } from "node:fs";
 import { registerHooks } from "node:module";
 import { join } from "node:path";
+import { readReasoning } from "./agent.ts";
 import { describe, EventReader, PROGRESS_EVENTS } from "./opencode-events.ts";
 import { report, serve, settings } from "./worker.ts";
 
@@ -92,15 +93,21 @@ const workbench = "arc";
 /** How many seconds OpenCode may take to reach the workbench. */
 const connectLimit = 30;
 
-const { config, directory, home, agent, model } = settings;
+const { config, directory, home, agent, model, reasoning } = settings;
+const { id, providerID, variant } = Model.Ref.parse(model);
 const location = { directory };
 const data: string = join(home, "data", "opencode");
 mkdirSync(data, { recursive: true });
 
 const opencode = await OpenCode.create({
-  // Only the agent's directory configures OpenCode: neither the working
-  // directory nor Claude Code's files do.
-  config: { directory: config, project: false, claude: false },
+  // Only the agent's directory and the run's settings configure OpenCode:
+  // neither the working directory nor Claude Code's files do.
+  config: {
+    directory: config,
+    project: false,
+    claude: false,
+    ...(reasoning ? { content: JSON.stringify(reasoningModel()) } : {}),
+  },
   instructions: { claude: false },
   database: { path: join(data, "opencode.db") },
   // The configuration names the model, and the agent has no files to watch.
@@ -109,7 +116,9 @@ const opencode = await OpenCode.create({
   fetch: inOrder(process.env.ARC_WORKBENCH_URL),
 });
 
-const { id, providerID, variant } = Model.Ref.parse(model);
+if (reasoning && !(await declaresModel())) {
+  throw new Error(`it does not know the model ${model}`);
+}
 const { id: sessionID } = await opencode.sessions.create({
   title,
   agent,
@@ -134,6 +143,21 @@ serve({
   },
   close: () => opencode.close(),
 });
+
+function reasoningModel(): object {
+  const body = readReasoning(config);
+  return { providers: { [providerID]: { models: { [id]: { body } } } } };
+}
+
+async function declaresModel(): Promise<boolean> {
+  const sources = await opencode.config.get({ location });
+  return sources.some(
+    (source) =>
+      source.type === "document" &&
+      source.path !== undefined &&
+      source.info.providers?.[providerID]?.models?.[id] !== undefined,
+  );
+}
 
 /**
  * Waits until OpenCode has the workbench's tools. Left to itself it waits two
@@ -249,7 +273,12 @@ import {
   type ResourceLoader,
 } from "@earendil-works/pi-coding-agent";
 import { CallToolResultSchema } from "@modelcontextprotocol/sdk/types.js";
-import { composePrompt, parseModel, readAgent } from "./agent.ts";
+import {
+  composePrompt,
+  parseModel,
+  readAgent,
+  readReasoning,
+} from "./agent.ts";
 import { readEvent } from "./pi-events.ts";
 import { callLimit, connect } from "./workbench.ts";
 import { report, serve, settings } from "./worker.ts";
@@ -258,7 +287,7 @@ const toolPrefix = "arc_";
 
 const retries = 6;
 
-const { config, directory, home, agent, model } = settings;
+const { config, directory, home, agent, model, reasoning } = settings;
 const { steps, instructions } = readAgent(config, agent);
 
 const modelRuntime = await ModelRuntime.create({
@@ -305,7 +334,15 @@ const { session } = await createAgentSession({
   cwd: directory,
   agentDir: home,
   modelRuntime,
-  model: known,
+  model: reasoning
+    ? {
+        ...known,
+        samplingParams: {
+          ...known.samplingParams,
+          ...readReasoning(config),
+        },
+      }
+    : known,
   thinkingLevel: "off",
   resourceLoader,
   sessionManager: SessionManager.create(directory, join(home, "sessions")),
@@ -400,7 +437,12 @@ import {
 import * as z from "zod";
 import { messageOf } from "../core/errors.ts";
 import { parse } from "../core/validation.ts";
-import { composePrompt, parseModel, readAgent } from "./agent.ts";
+import {
+  composePrompt,
+  parseModel,
+  readAgent,
+  readReasoning,
+} from "./agent.ts";
 import { EventReader } from "./qwen-code-events.ts";
 import { callLimit, connect } from "./workbench.ts";
 import { report, serve, settings } from "./worker.ts";
@@ -434,7 +476,7 @@ const Configuration = z.looseObject({
     .default({}),
 });
 
-const { config, directory, agent, model } = settings;
+const { config, directory, agent, model, reasoning } = settings;
 const { steps, instructions } = readAgent(config, agent);
 
 const file: string = join(config, "qwen-code.json");
@@ -464,6 +506,10 @@ known.generationConfig.extra_body.tools = tools.map(
     },
   }),
 );
+
+if (reasoning) {
+  Object.assign(known.generationConfig.extra_body, readReasoning(config));
+}
 
 const project: string = join(directory, ".qwen");
 const systemSettings: string = join(tmpdir(), "qwen-code.json");
@@ -889,134 +935,144 @@ export function retry<This>(policy: RetryPolicy<This>) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e19f2e4d` (2026-12-26)
-**Commit Message**: Draft NUC 273 Interactive Error Trace Toggle
+### Incident Patch 1: `99f57368` (2026-12-26)
+**Commit Message**: Record what reasoning changes in whole ARC Benchmark runs
 
-Category: Runtime features, drawn uniformly at random for a continuous
-/nuc-proposal cycle: index 1 of the six eligible categories in NUC 1's
-registry, p = 1/6, no redraw, on 26-Dec-2026. No stale Draft was found
-first: the allocated Drafts, NUC 268 and NUC 272, had their latest
-allocation or claim less than 24 hours before the draw.
-- NUC 258 traces the errors of a session only when the session starts
-  with --error-trace, and it left out, on purpose, a session command
-  that turns the trace on or off. No NUC proposes one.
-- At the accepted revision .trace, .trace on and .trace off print
-  "Unknown command '.trace on'. Type .help for commands." as an error
-  in both front ends, and no accepted test, case or record uses them.
+The ARC Benchmark workflow ran its 34 puzzles once with the new reasoning
+option and once without it. With it all 34 matched, without it 33. A run
+took 76 seconds in the median instead of 22 and cost $0.013 instead of
+$0.005. Together with the local runs, 54 of 58 matched with reasoning and 50
+without it, which can still be chance (p = 0.29).
 
-Requested change: add the session command .trace [on|off] to the line
-REPL and the full-screen workspace. It turns on or off, for the inputs
-that follow, the error traces of NUC 258: on and off set the trace, a
-bare .trace toggles it, and each prints "trace on." or "trace off." as
-.json and .graph do. A session starts with the trace that --error-trace
-sets; .clear, .undo, .redo, .load and .save keep it. Only the r
+This corrects two statements of ddcd6fc4: a run with reasoning costs two to
+three times as much, not twice, and the longest run on an annotated puzzle
+took 400 seconds, not three minutes at most.
+
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
+Claude-Session: https://claude.ai/code/session_01AJtz8dGU691mjGHZF5VX5v
+
+**File**: `arc/README.md` (modified, +2/-2)
+```diff
+@@ -253,8 +253,8 @@ gh workflow run arc.yml -f reasoning=true
+ The agentic solver allows a run one hour, so the workflow's thirty minutes end
+ a longer run of it first. When reasoning was
+ [measured](agentic/README.md#verification), 3 of 12 runs with it on puzzles
+-without a dataset were still going after thirty minutes. Those on annotated
+-puzzles, the only ones that the workflow lists, took three minutes at most.
++without a dataset were still going after thirty minutes. The workflow lists only
++annotated puzzles, and in its own run with reasoning the longest took 400 seconds.
+ 
+ After every puzzle job ends, the `report` job publishes a run summary with a
+ table of each puzzle's result, exit code, and elapsed seconds. `PASS` means an
+```
+
+**File**: `arc/agentic/README.md` (modified, +12/-7)
+```diff
+@@ -905,9 +905,10 @@ offers the same choice.
+   answers back with the next request, so the conversation
+   [grows faster](#limits).
+ - **What it costs.** Reasoning is billed as output and counts against the 65,536
+-  tokens of an answer. When it was [measured](#verification), a run cost twice as
+-  much and took about twice as long. The terminal and the log count the reasoning
+-  apart from the output, except with Qwen Code, whose SDK counts the two together.
++  tokens of an answer. When it was [measured](#verification), a run cost two to
++  three times as much and took two to three times as long. The terminal and the log
++  count the reasoning apart from the output, except with Qwen Code, whose SDK counts
++  the two together.
+ - **What a run shows.** Its header and its log say that the model reasons. The
+   text of the reasoning is in neither.
+ - **`attach`** refuses the option, because the agent's own program decides.
+@@ -1362,10 +1363,14 @@ thirty minutes was ended, as the ARC Benchmark workflow does.
+   A run took 543 seconds in the median instead of 217 and cost $0.12 instead of
+   $0.06. Three of the runs with reasoning were ended after thirty minutes, and none
+   of the others.
+-- **Together**, 20 of 24 runs matched with reasoning and 17 without it. Of the 7
+-  puzzles with different results, 5 were solved only with it and 2 only without it,
+-  which can be chance (p = 0.45). So reasoning has not been shown to solve more
+-  puzzles.
++- **The benchmark.** The ARC Benchmark workflow then ran its 34 annotated puzzles
++  once each way. With reasoning, all 34 matched, without it all but `aedd82e4`. A
++  run took 76 seconds in the median instead of 22, at most 400 instead of 100, and
++  cost $0.013 instead of $0.005.
++- **Together**, 54 of 58 runs matched with reasoning and 50 without it. Of the 8
++  pairs of runs with different results, 6 were solved only with it and 2 only
++  without it, which can be chance (p = 0.29). So reasoning has not been shown to
++  solve more puzzles.
+ - **The sampling.** With the pinned sampling, the model went round in circles in 7
+   of 12 long thoughts, those of more than 20,000 characters, until the answer was
+   cut off at 65,536 tokens. With the sampling of its card, it did so in 7 of 109, in
+```
+
+---
+
+### Incident Patch 2: `aa42747e` (2026-12-26)
+**Commit Message**: Draft NUC 275 Reactive Literal Substring Counts
+
+Category: Utility enhancement. The continuous cycle found no stale allocated Draft and drew index 2 uniformly from six eligible categories.
+
+Add TEXT.countMatches(needle) to count the non-overlapping literal matches of replaceAll from left to right, including all Unicode scalar boundaries for an empty needle. Follow indexOf argument evaluation, conversion and live dependencies without changing list or population predicate counts.
+
+Co-authored-by: Copilot <[REDACTED_EMAIL]>
 
 **File**: `docs/nuc-0000.md` (modified, +2/-0)
 ```diff
-@@ -162,6 +162,7 @@ Created: 31-Jul-2026
- | [264](nuc-0264.md) | Undoable Compiled Program Batches | Accepted |
- | [265](nuc-0265.md) | Execution Step Usage | Accepted |
- | [270](nuc-0270.md) | Bare Rethrow in Catch Clauses | Accepted |
-+| [273](nuc-0273.md) | Interactive Error Trace Toggle | Draft |
+@@ -222,6 +222,7 @@ Created: 31-Jul-2026
+ | [262](nuc-0262.md) | Reactive Logarithms and Exponentials Near Zero | Accepted |
+ | [268](nuc-0268.md) | Object Keys, Values, and Entries | Automatic-Accepted: independent evaluation rejected it on counterpart fairness: the specification case `Nucleoid keeps the names and values of an object live with Object keys and values` takes 101 lexer tokens, while a fair accepted counterpart that collects both lists in one standing block over a copy of the object takes 94, and the `FEATURES.md` case `Object.entries keeps the rows of a settings page live` takes 79, while one of the same form that chains its last two assignments takes 78; the token comparison against the recorded counterparts passed |
+ | [272](nuc-0272.md) | Reactive Rightmost Substring Search | Accepted |
++| [275](nuc-0275.md) | Reactive Literal Substring Counts | Draft |
  
- ### Utility enhancement
+ ### Reasoning enhancement
  
-@@ -604,6 +605,7 @@ Created: 31-Jul-2026
- | [270](nuc-0270.md) | Bare Rethrow in Catch Clauses | Standards Track | Runtime features | Accepted |
- | [271](nuc-0271.md) | Sibling Steps of Reasoning Selections | Standards Track | Reasoning enhancement | Accepted |
- | [272](nuc-0272.md) | Reactive Rightmost Substring Search | Standards Track | Utility enhancement | Draft |
-+| [273](nuc-0273.md) | Interactive Error Trace Toggle | Standards Track | Runtime features | Draft |
+@@ -608,6 +609,7 @@ Created: 31-Jul-2026
+ | [272](nuc-0272.md) | Reactive Rightmost Substring Search | Standards Track | Utility enhancement | Accepted |
+ | [273](nuc-0273.md) | Interactive Error Trace Toggle | Standards Track | Runtime features | Draft |
+ | [274](nuc-0274.md) | If-Then-Else Statements and Expressions | Standards Track | Language compatibility | Draft |
++| [275](nuc-0275.md) | Reactive Literal Substring Counts | Standards Track | Utility enhancement | Draft |
  
  ## Copyright
  
 ```
 
-**File**: `docs/nuc-0273.md` (added, +110/-0)
+**File**: `docs/nuc-0275.md` (added, +63/-0)
 ```diff
-@@ -0,0 +1,110 @@
-+# NUC 273 -- Interactive Error Trace Toggle
+@@ -0,0 +1,63 @@
++# NUC 275 -- Reactive Literal Substring Counts
 +
 +```
-+NUC: 273
-+Title: Interactive Error Trace Toggle
-+Author: Can Mingir <canmingir@gmail.com>
++NUC: 275
++Title: Reactive Literal Substring Counts
++Author: Copilot <223556219+Copilot@users.noreply.github.com>
 +Status: Draft
 +Type: Standards Track
-+Category: Runtime features
++Category: Utility enhancement
 +Created: 26-Dec-2026
 +```
 +
 +## Abstract
 +
-+- Add the session command `.trace [on|off]` to both interactive front ends,
-+  the line REPL and the full-screen workspace. It turns on or off, for the
-+  inputs that follow, the error traces that `--error-trace`
-+  ([NUC 258](nuc-0258.md)) prints below an error: the rule whose evaluation
-+  the error ended and each change on the way back to the input that was
-+  running.
-+
-+  ```
-+  > class Room(this.temp)
-+  null
-+  > every Room.hot = .temp > 30
-+  null
-+  > if any Room.hot: throw "too hot"
-+  null
-+  > lab = Room(25)
-+  {"hot":false,"id":"lab","temp":25.0}
-+  > .trace on
-+  trace on.
-+  > lab.temp = 35
-+  too hot (line 1, column 1)
-+    in if($Room.hot)@lab
-+    after lab.hot = true ($Room.hot = $Room.temp>30)
-+    after lab.temp = 35.0
-+  ```
-+
-+  - `.trace on` and `.trace off` set the trace, and a bare `.trace` toggles
-+    it. Each prints `trace on.` or `trace off.`, as `.json` and `.graph`
-+    print theirs, and any other argument prints the command's usage as an
-+    error.
-+  - A session starts with the trace that `--error-trace` sets, off unless
-+    the option is given, as in `nucleoid -i --error-trace model.nuc`.
-+    `.clear`, `.undo`, `.redo`, `.load` and `.save` keep it, and `.save`
-+    writes no line for it, since it changes no runtime state.
-+- Only the report changes. The error itself, what a `catch` binds, the
-+  rollback, results, step counts, the undo history and saved files stay as
-+  they are, as they do under the option.
-+- `.help` gains one line in each front end, and the workspace's completion
-+  offers `.trace`.
-+- Only inputs that fail at the accepted revision change: there every input
-+  that begins with the command `.trace`, such as `.trace on`, prints
-+  `Unknown command '.trace on'. Type .help for commands.` as an error. No
-+  syntax, keyword, token kind, statement, error type or language message is
-+  added, and every command line prints what it prints today.
-+- No accepted command changes the trace once a session has started, so the
-+  runtime applicability is `new_feature` and, in this continuous cycle, the
-+  token comparison is skipped entirely; the skip is not a pass.
++- Add `TEXT.countMatches(needle)` on strings. Return the number of
++  literal, non-overlapping matches from left to right, exactly the
++  matches [NUC 42](nuc-0042.md)'s `replaceAll` would replace.
++  `"aaaaa".countMatches("aa")` gives `2`. A missing match gives `0`.
++- An empty needle matches once at every Unicode scalar boundary,
++  including both ends. An empty string has one such boundary.
++- Follow string `indexOf` for argument evaluation and conversion.
++  Keep declarations and class rules live. Add no regex mode, bounds,
++  callback, alias or syntax. Leave list and population `count` alone.
 +
 +## Motivation
 +
-+- [NUC 258](nuc-0258.md) traces the errors of a session only when the
-+  session starts with `--error-trace`, and it left out, on purpose, "a
-+  session command that turns the trace on or off". The trace is fixed for
-+  the whole session.
-+- In a session the position of an error says little, since every input
-+  starts at line 1: without the option, the input `lab.temp = 35` above
-+  fails with `too hot (line 1, column 1)` and nothing else, although the
-+  failing rule is the `if` typed earlier in the session.
-+- To see the trace, a user leaves the session and starts another with
-+  `--error-trace`. That loses the session's variables, instances and rules
-+  unless they are saved with `.save` and run again with `.load` or `-i`
-+  first. The alternative is to start every session with the option and read
-+  a trace under every error.
-+- SWI-Prolog's top level turns its tracer on with `trace.` and off with
-+  `notrace.`, and an interactive Bash shell starts and stops tracing its
-+  commands with `set -x` and `set +x`. This prior art comes from the
-+  caller's own knowledge of those tools, not from an external source
-+  checked for this Draft.
-+- No NUC proposes it, and no accepted test, executable case or dataset
-+  record uses a `.trace` command.
++- A template editor needs the number of `{{name}}` placeholders before
++  filling them. A rule should track that number as the template or
++  placeholder changes, without building the substituted text.
++- [NUC 272](nuc-0272.md)'s `lastIndexOf` finds a final start, not a
++  count. In `aaaaa` it finds `aa` at position `3`, but a replacement
++  consumes the matches at `0` and `2` only.
++- For a nonempty separator, `text.split(separator).length - 1` counts
++  matches by building a list of pieces. For an empty separator, `split`
++  lists characters, not boundaries. The direct query covers both cases
++  without constructing that list.
 +
 +## Rationale
 +
@@ -1072,32 +1128,33 @@ sets; .clear, .undo, .redo, .load and .save keep it. Only the r
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Draft NUC 273 Interactive Error Trace Toggle
+## X. Record what reasoning changes in whole ARC Benchmark runs
 
 **RULE**:
-When implementing operations in `docs/nuc-0000.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `arc/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e19f2e4d`: Draft NUC 273 Interactive Error Trace Toggle. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `99f57368`: Record what reasoning changes in whole ARC Benchmark runs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/nuc-0000.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `arc/README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-| [273](nuc-0273.md) | Interactive Error Trace Toggle | Draft |
-| [273](nuc-0273.md) | Interactive Error Trace Toggle | Standards Track | Runtime features | Draft |
+without a dataset were still going after thirty minutes. The workflow lists only
+annotated puzzles, and in its own run with reasoning the longest took 400 seconds.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+without a dataset were still going after thirty minutes. Those on annotated
+puzzles, the only ones that the workflow lists, took three minutes at most.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e19f2e4d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `99f57368` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -4,22 +4,22 @@
 {
   "source_repository": "NervJS/taro",
   "source_url": "https://github.com/NervJS/taro",
-  "source_version": "ddfeba21",
+  "source_version": "2cc23627",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-23T13:55:44.617Z",
+  "timestamp": "2026-12-26T12:08:23.553Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-nervjs-taro",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [NervJS/taro](https://github.com/NervJS/taro) (Revision: `ddfeba21`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-23T13:55:44.617Z`  
+> **Provenance**: Harvested from [NervJS/taro](https://github.com/NervJS/taro) (Revision: `2cc23627`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-26T12:08:23.553Z`  
 > **Learning ID**: `learn-github-nervjs-taro`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `NervJS/taro` (Commit: `ddfeba21`)
+- **Target Repository**: `NervJS/taro` (Commit: `2cc23627`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nervjs-taro-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NervJS/taro](https://github.com/NervJS/taro))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-23T13:55:42.743Z  
+> **Harvest Timestamp**: 2026-12-26T12:08:21.107Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1067,8 +1067,34 @@ pub fn normalize_path_path(p: &dyn AsRef<Path>) -> String {
   normalize_path_str(&path)
 }
 
+pub(crate) fn package_manager_program(npm: &NpmType) -> anyhow::Result<PathBuf> {
+  let cmd = PACKAGES_MANAGEMENT
+    .get(npm)
+    .context("未配置包管理器")?
+    .command;
+  // On Windows Rust only appends .exe, but Corepack and npm ship pnpm.cmd.
+  // Respect PATH order for both the version probe and install.
+  #[cfg(windows)]
+  if cmd == "pnpm" {
+    let cwd = env::current_dir()?;
+    let paths = env::var_os("PATH").unwrap_or_default();
+    let mut candidates = env::split_paths(&paths)
+      .filter(|dir| !dir.as_os_str().is_empty())
+      .map(|dir| cwd.join(dir))
+      .flat_map(|dir| [dir.join("pnpm.exe"), dir.join("pnpm.cmd")]);
+    if let Some(path) = candidates.find(|path| path.is_file()) {
+      return Ok(path);
+    }
+  }
+  Ok(PathBuf::from(cmd))
+}
+
 pub async fn execute_command(cmd: &str, args: &[&str]) -> anyhow::Result<()> {
-  let mut command = Command::new(cmd);
+  execute_program(Path::new(cmd), args).await
+}
+
+async fn execute_program(program: &Path, args: &[&str]) -> anyhow::Result<()> {
+  let mut command = Command::new(program);
   command.args(args);
 
   let mut child = command
@@ -1111,36 +1137,44 @@ pub async fn install_deps<F>(npm: &NpmType, project_path: &str, cb: F) -> anyhow
 where
   F: FnOnce(),
 {
-  let command = PACKAGES_MANAGEMENT.get(npm);
-  if let Some(command) = command {
-    let command = command.command;
-    println!(
-      "执行安装项目依赖 {}, 需要一会儿...",
-      style(command.to_owned() + " install").cyan().bold()
-    );
-    
-    // 确保在项目目录中执行
-    env::set_current_dir(project_path)?;
-    
-    let output = execute_command(command, &["install"]).await;
-    match output {
-      result::Result::Ok(_) => {
-        println!(
-          "{} {}",
-          style("✔").green(),
-          format!("{}", style("安装项目依赖成功").green())
-        );
-        cb();
-      }
-      Err(e) => {
-        println!(
-          "{} {}",
-          style("✘").red(),
-          format!("{}", style("安装项目依赖失败，请自行重新安装！").red())
-        );
-        if e.to_string().contains("No such file or directory") {
-          println!("没有找到命令 {}, 请检查！", command);
-        }
+  install_with_program(&package_manager_program(npm)?, project_path, cb).await
+}
+
+pub(crate) async fn install_with_program<F>(
+  program: &Path,
+  project_path: &str,
+  cb: F,
+) -> anyhow::Result<()>
+where
+  F: FnOnce(),
+{
+  let command = program.to_string_lossy();
+  println!(
+    "执行安装项目依赖 {}, 需要一会儿...",
+    style(format!("{command} install")).cyan().bold()
+  );
+
+  // 确保在项目目录中执行
+  env::set_current_dir(project_path)?;
+
+  let output = execute_program(program, &["install"]).await;
+  match output {
+    result::Result::Ok(_) => {
+      println!(
+        "{} {}",
+        style("✔").green(),
+        format!("{}", style("安装项目依赖成功").green())
+      );
+      cb();
+    }
+    Err(e) => {
+      println!(
+        "{} {}",
+        style("✘").red(),
+        format!("{}", style("安装项目依赖失败，请自行重新安装！").red())
+      );
+      if e.to_string().contains("No such file or directory") {
+        println!("没有找到命令 {}, 请检查！", command);
       }
     }
   }
@@ -1227,180 +1261,719 @@ pub fn init_git(project_name: &str, project_path: &str) -> anyhow::Result<()> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ddfeba21` (2026-12-23)
-**Commit Message**: fix(h5): persist reactMeta across HMR factory re-execution (#19688)
+### Incident Patch 1: `2cc23627` (2026-12-25)
+**Commit Message**: fix(cli): 修复默认模板的 Rspack 路径别名解析和 pnpm 11/12 安装配置 (#19789)
 
-* fix(h5): persist reactMeta across HMR factory re-execution
+* fix(cli): 修复默认 TypeScript 模板在 Rspack 下的路径别名解析
 
-reactMeta is a module-level mutable singleton whose R field is assigned only
-during cold start by createReactApp. When HMR re-executes the runtime module
-factory, the singleton resets to EMPTY_OBJ but createReactApp does not re-run,
-leaving R empty and causing "React.useContext is not a function".
+* fix(cli): 根据目标目录的 pnpm 版本生成默认模板安装配置
 
-Persist reactMeta on globalThis so it survives factory re-execution.
+* fix(cli): 保留默认模板启用 Tailwind CSS 后的路径别名解析
 
-Co-Authored-By: Claude Sonnet 4.6 <[REDACTED_EMAIL]>
+* test(cli): 统一 Rspack 路径断言中的 Windows 长短目录名
 
-* fix(h5): gate reactMeta globalThis persistence to dev env
+* fix(cli): 保护已有 pnpm 工作区并统一建项与安装时的版本选择
 
-Only persist reactMeta on globalThis during development HMR. In production,
-keep the module-level singleton so multiple independent Taro runtimes on the
-same page do not overwrite each other's React instance and PageContext.
+* fix(cli): 避免 pnpm 探测改写父目录并复用安装命令路径
 
-* fix(h5): persist reactMeta via module.hot to keep per-runtime isolation
-
-Replace the globalThis-backed persistence with module.hot.data: the
-module-level HMR state is scoped to each bundle's webpack/rspack runtime,
-so HMR re-execution reuses the previous reactMeta within the same bundle
-while independent runtimes on the same page stay isolated. This addr
-
-**File**: `packages/taro-framework-react/src/runtime/react-meta.ts` (modified, +18/-1)
+**File**: `crates/native_binding/__test__/default-template-ts-paths.spec.mjs` (added, +86/-0)
 ```diff
-@@ -9,11 +9,28 @@ interface ReactMeta {
-   R: typeof React
- }
- 
--export const reactMeta: ReactMeta = {
-+interface HotModule {
-+  data?: { reactMeta?: ReactMeta }
-+  dispose?: (callback: (data: { reactMeta?: ReactMeta }) => void) => void
+@@ -0,0 +1,86 @@
++import * as fs from 'node:fs/promises'
++import { createRequire } from 'node:module'
++import { tmpdir } from 'node:os'
++import { join } from 'node:path'
++import { fileURLToPath } from 'node:url'
++import { runInNewContext } from 'node:vm'
++
++import test from 'ava'
++import { register } from 'ts-node'
++
++import binding from '../binding.js'
++
++const packagesDir = fileURLToPath(new URL('../../../packages/', import.meta.url))
++// Binding tests run before the workspace packages are built.
++const typescript = register({ transpileOnly: true, compilerOptions: { module: 'CommonJS', esModuleInterop: true } })
++const { updateConfig } = createRequire(import.meta.url)(join(packagesDir, 'taro-plugin-generator/src/generators/tailwindcss/config.ts'))
++
++class TsconfigPathsPlugin {}
++class UnifiedWebpackPluginV5 {}
++
++async function renderConfig (t, tailwind = false) {
++  const root = await fs.mkdtemp(join(tmpdir(), 'taro-ts-paths-'))
++  t.teardown(() => fs.rm(root, { recursive: true, force: true }))
++  const creator = new binding.Creator(join(packagesDir, 'taro-cli'), root)
++  const options = {
++    projectName: 'demo',
++    template: 'default',
++    framework: binding.FrameworkType.React,
++    compiler: binding.CompilerType.Webpack5,
++    typescript: true,
++    platforms: ['weapp', 'h5']
++  }
++  await creator.createFileFromTemplate('default', 'config/index.js', 'config/index.ts', options)
++  await creator.createFileFromTemplate('default', 'tsconfig.json', 'tsconfig.json', options)
++  const configPath = join(root, 'config/index.ts')
++  if (tailwind) {
++    await updateConfig({ compilerType: 'webpack5', ctx: { helper: { fs }, paths: { configPath } } })
++  }
++
++  const modules = {
++    '@tarojs/cli': { defineConfig: config => config },
++    'tsconfig-paths-webpack-plugin': TsconfigPathsPlugin,
++    'weapp-tailwindcss/webpack': { UnifiedWebpackPluginV5 },
++    './dev': {},
++    './prod': {}
++  }
++  const load = name => {
++    if (!Object.hasOwn(modules, name)) throw new Error(`Unexpected config import: ${name}`)
++    return modules[name]
++  }
++  load.resolve = createRequire(configPath).resolve
++  const exports = {}
++  const source = await fs.readFile(configPath, 'utf8')
++  runInNewContext(typescript.compile(source, configPath), { exports, require: load, process: { env: {} } })
++  return { config: await exports.default(Object.assign, {}), tsconfig: await fs.realpath(join(root, 'tsconfig.json')) }
 +}
 +
-+// reactMeta 是模块级可变单例，R 与 PageContext 由 createReactApp 等入口函数在
-+// 冷启动时赋值。开发态 HMR 使本模块 factory 重新执行时，模块级单例会重置为
-+// EMPTY_OBJ，但 createReactApp 只在入口 bootstrap 冷启动执行一次、不会重跑，
-+// 导致 R 为空、后续 React.useContext is not a function。故借助 module.hot 的
-+// 模块级 data 做跨 factory 重建持久：同一 bundle 内重执行复用原对象，不同 bundle
-+// （同页多份独立 runtime）的 module.hot 互不相通，天然保持运行时隔离。
-+const hot = (typeof module !== 'undefined' ? (module as { hot?: HotModule }).hot : undefined) as HotModule | undefined
++function checkWebpackPaths (t, webpackChain) {
++  const plugins = new Map()
++  const resolve = { plugin: name => ({ use: plugin => plugins.set(name, plugin) }) }
++  webpackChain({ resolve, merge: options => plugins.set('tailwind', options.plugin.install.plugin) })
++  t.is(plugins.get('tsconfig-paths'), TsconfigPathsPlugin)
++  return plugins
++}
 +
-+export const reactMeta: ReactMeta = hot?.data?.reactMeta || {
-   PageContext: EMPTY_OBJ,
-   R: EMPTY_OBJ,
- }
- 
-+hot?.dispose?.(data => {
-+  data.reactMeta = reactMeta
++test('Webpack 5 registers tsconfig paths for mini and H5', async t => {
++  const { config } = await renderConfig(t)
++  checkWebpackPaths(t, config.mini.webpackChain)
++  checkWebpackPaths(t, config.h5.webpackChain)
 +})
 +
- // React 由应用注入，页面和 useRouter 共享同一个上下文。
- export function getRouterContext () {
-   reactMeta.RouterContext ||= reactMeta.R.createContext<typeof Current.router>(null)
++test('Rspack uses the generated tsconfig for mini and H5 without resolve.plugin', async t => {
++  const { config, tsconfig } = await renderConfig(t)
++  for (const target of [config.mini, config.h5]) {
++    const resolve = new Map()
++    target.webpackChain({ resolve })
++    // require.resolve can retain the Windows temp directory's 8.3 short name.
++    t.is(await fs.realpath(resolve.get('tsConfig')), tsconfig)
++  }
++})
++
++test('enabling Tailwind CSS preserves the mini Webpack 5 paths plugin', async t => {
++  const { config } = await renderConfig(t, true)
++  const plugins = checkWebpackPaths(t, config.mini.webpackChain)
++  t.is(plugins.get('tailwind'), UnifiedWebpackPluginV5)
++})
 ```
 
-**File**: `tests/__tests__/react-meta-isolation.spec.ts` (added, +101/-0)
+**File**: `crates/native_binding/__test__/pnpm-workspace.spec.mjs` (added, +196/-0)
 ```diff
-@@ -0,0 +1,101 @@
-+/**
-+ * 覆盖 reactMeta 在 HMR 重执行下的持有，以及同页多份独立 runtime 之间的隔离。
-+ *
-+ * reactMeta 通过 module.hot（webpack/rspack 的模块级 HMR 状态）跨 factory 重执行
-+ * 持久：dispose 阶段把当前 reactMeta 写入 data，重执行时从 data 读回。不同 bundle
-+ * 的 module.hot 互不相通，因此各自的 reactMeta 天然隔离。Jest 不提供 module.hot，
-+ * 这里用 Node vm 构造假的 module 对象来模拟 dispose→data 协议：
-+ *   - 所有 runtime 放在同一个 vm context 内（共享 globalThis）；
-+ *   - 每次加载用独立的 module / module.exports / module.hot，保留模块实例隔离。
-+ * 这样既能验证「不同 runtime 不共享 globalThis 缓存而互相覆盖」，也能验证
-+ * 「同一 runtime 的 HMR 重执行复用 data、R 与 PageContext 的身份保持一致」。
-+ */
-+import { readFileSync } from 'node:fs'
-+import { resolve } from 'node:path'
-+import { createContext, Script } from 'node:vm'
+@@ -0,0 +1,196 @@
++import { spawnSync } from 'node:child_process'
++import { existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
++import { homedir, tmpdir } from 'node:os'
++import { delimiter, dirname, join } from 'node:path'
++import { fileURLToPath } from 'node:url'
 +
-+import { ModuleKind, ScriptTarget, transpileModule } from 'typescript'
++import test from 'ava'
 +
-+const RUNTIME_PATH = resolve(__dirname, '../../packages/taro-framework-react/src/runtime/react-meta.ts')
-+const compiled = transpileModule(readFileSync(RUNTIME_PATH, 'utf8'), {
-+  compilerOptions: {
-+    module: ModuleKind.CommonJS,
-+    target: ScriptTarget.ES2015,
-+    esModuleInterop: true,
-+  },
-+}).outputText
++const windows = process.platform === 'win32'
++const binding = fileURLToPath(new URL('../binding.js', import.meta.url))
++const templateRoot = fileURLToPath(new URL('../../../packages/taro-cli', import.meta.url))
++const workspaceFile = 'pnpm-workspace.yaml'
 +
-+// 用 IIFE 包裹：每次执行在独立函数作用域内，复用同一 context 时顶层 const 不冲突；
-+// module / exports / require 通过参数注入（每次独立），globalThis 仍来自共享 context。
-+const script = new Script(`(function (module, exports, require) {\n${compiled}\n})(module, exports, require)`)
-+
-+const EMPTY_OBJ = Object.freeze({})
-+
-+interface FakeHot {
-+  data?: { reactMeta?: any }
-+  dispose?: (callback: (data: { reactMeta?: any }) => void) => void
++function outsideWorkspace (dir) {
++  let current = realpathSync(dir)
++  while (!existsSync(join(current, workspaceFile))) {
++    const parent = dirname(current)
++    if (parent === current) return true
++    current = parent
++  }
++  return false
 +}
 +
-+// 共享同一个 globalThis，但每次加载用独立的 module / exports / hot，模拟同页多 runtime。
-+const sharedSandbox: any = createContext({
-+  require: (name: string) => {
-+    if (name === '@tarojs/shared') return { EMPTY_OBJ }
-+    throw new Error(`unexpected require: ${name}`)
-+  },
-+})
-+sharedSandbox.globalThis = sharedSandbox
-+
-+function loadRuntime(hot?: FakeHot) {
-+  const moduleObj: any = { exports: {} }
-+  if (hot) moduleObj.hot = hot
-+  sharedSandbox.module = moduleObj
-+  sharedSandbox.exports = moduleObj.exports
-+  script.runInContext(sharedSandbox)
-+  return moduleObj.exports as { reactMeta: any }
++function createFixture (t) {
++  // TMPDIR may itself be inside a checkout with a pnpm workspace.
++  const base = [tmpdir(), windows ? homedir() : '/tmp'].find(outsideWorkspace)
++  if (!base) throw new Error('No temporary directory outside a pnpm workspace')
++  const cwd = mkdtempSync(join(base, 'taro-pnpm-'))
++  t.teardown(() => rmSync(cwd, { recursive: true, force: true }))
++  const projectRoot = join(cwd, 'target')
++  mkdirSync(projectRoot)
++  return { cwd, projectRoot, project: join(projectRoot, 'demo') }
 +}
 +
-+describe('reactMeta 的 module.hot 持久化与隔离', () => {
-+  test('HMR 重执行后 reactMeta 及其 R、PageContext 的身份保持不变', () => {
-+    let disposeCb: ((data: { reactMeta?: any }) => void) | undefined
-+    const rRef = { react: 'A' }
-+    const pageContextRef = { page: 'A' }
++function stubPnpm (cwd) {
++  const command = windows ? '@echo off\r\n"%NODE_BIN%" "%~dp0probe.cjs" %1\r\n' : '#!/bin/sh\nexec "$NODE_BIN" "$STUB" "$1"\n'
++  writeFileSync(join(cwd, windows ? 'pnpm.cmd' : 'pnpm'), command, { mode: 0o755 })
++  writeFileSync(join(cwd, 'probe.cjs'), `
++    const fs = require('node:fs')
++    const arg = process.argv[2]
++    const manifest = JSON.parse(fs.readFileSync('package.json', 'utf8'))
++    const manager = manifest.packageManager || JSON.parse(fs.readFileSync('../package.json', 'utf8')).packageManager
++    const version = manager.split('@')[1]
++    fs.appendFileSync(process.env.CALL_LOG, arg + ' ' + version + '\\n')
++    if (arg === 'install') process.exit(process.env.COREPACK_ENABLE_AUTO_PIN === '1' ? 0 : 2)
++    if (arg !== '--version') process.exit(2)
++    if (process.env.COREPACK_ENABLE_AUTO_PIN !== '0') fs.writeFileSync('auto-pinned', version)
++    if (version === 'fail') { console.error('Corepack refused pnpm'); process.exit(1) }
++    console.log(version)
++  `)
++}
 +
-+    const first = loadRuntime({
-+      data: undefined,
-+      dispose: (callback) => {
-+        disposeCb = callback
-+      },
++function pinPnpm (dir, version) {
++  writeFileSync(join(dir, 'package.json'), JSON.stringify({ packageManager: 'pnpm@' + version }))
++}
++
++function createProject (fixture, { caller = '10.0.0', target = '12.0.0', autoInstall = false, npm = 'Pnpm', handlers = true } = {}) {
++  const { cwd, projectRoot, project } = fixture
++  pinPnpm(cwd, caller)
++  pinPnpm(projectRoot, target)
++  const bin = join(cwd, 'tools')
++  mkdirSync(bin)
++  stubPnpm(bin)
++  const options = {
++    projectRoot,
++    projectName: 'demo',
++    templateRoot,
++    template: 'default',
++    autoInstall,
++    npm,
++    compiler: 'Webpack5',
++    framework: 'React',
++    typescript: true,
++    platforms: ['weapp'],
++    css: 'None',
++    period: 'CreateAPP',
++    version: '4.4.0'
++  }
++  // Binding initialization changes cwd during git init. Keep each case in its own process.
++  const log = join(cwd, 'calls')
++  const result = spawnSync(process.execPath, ['-e', `
++    const options = JSON.parse(process.argv[1])
++    const { handler } = require(options.templateRoot + '/templates/default/template_creator')
++    require(process.argv[2]).createProject(options, process.argv[3] === 'true' ? handler : {}).catch(error => {
++      console.error(error.message)
++      process.exitCode = 1
 +    })
-+    first.reactMeta.R = rRef
-+    first.reactMeta.PageContext = pageContextRef
++  `, JSON.stringify(options), binding, String(handlers)], {
++    cwd,
++    encoding: 'utf8',
++    timeout: 15000,
++    env: {
++      ...process.env,
++      PATH: (windows ? 'tools' : bin) + delimiter + process.env.PATH,
++      COREPACK_ENABLE_AUTO_PIN: '1',
++      CALL_LOG: log,
++      NODE_BIN: process.execPath,
++      STUB: join(bin, 'probe.cjs')
++    }
++  })
++  if (result.error) throw result.error
++  return { ...result, project, calls: existsSync(log) ? readFileSync(log, 'utf8').trim().split('\n') : [] }
++}
 +
-+    // 模拟 webpack/rspack 的 dispose 阶段，把当前 reactMeta 写入 data。
-+    const disposeData: { reactMeta?: any } = {}
-+    disposeCb!(disposeData)
-+    expect(disposeData.reactMeta).toBe(first.reactMeta)
++function checkProject (t, result, workspace) {
++  t.is(result.status, 0, result.stderr || result.stdout)
++  const yaml = join(result.project, workspaceFile)
++  t.is(existsSync(yaml), workspace)
++  const manifest = JSON.parse(readFileSync(join(result.project, 'package.json'), 'utf8'))
++  if (workspace) {
++    t.false('pnpm' in manifest)
++    const entries = Object.entries(manifest.overrides).map(([selector, version]) => `  '${selector}': ${version}`)
++    const contents = readFileSync(yaml, 'utf8').replace(/\r\n/g, '\n')
++    t.true(contents.includes(['overrides:', ...entries].join('\n') + '\n'))
++  } else {
++    t.deepEqual(manifest.pnpm.overrides, manifest.overrides)
++  }
++}
 +
-+    // 第二次 factory 执行：从 hot.data 读回，对象与字段的身份均应保持不变。
-+    const second = loadRuntime({ data: disposeData })
-+    expect(second.reactMeta).toBe(first.reactMeta)
-+    expect(second.reactMeta.R).toBe(rRef)
-+    expect(second.reactMeta.PageContext).toBe(pageContextRef)
++test('pnpm 10 target keeps package.json overrides when launched from pnpm 12', t => {
++  const result = create
+```
+
+**File**: `crates/native_binding/binding.d.ts` (modified, +1/-0)
+```diff
+@@ -35,6 +35,7 @@ export interface CreateOptions {
+   isCustomTemplate?: boolean
+   pluginType?: string
+   platforms?: Array<string>
++  pnpmWorkspace?: boolean
+ }
+ 
+ export function createPage(conf: Page, handlers: Record<string, (err: Error | null, arg: CreateOptions) => any>): Promise<void>
+```
+
+**File**: `crates/taro_init/src/creator.rs` (modified, +12/-0)
+```diff
+@@ -48,6 +48,7 @@ pub struct CreateOptions {
+   pub is_custom_template: Option<bool>,
+   pub plugin_type: Option<String>,
+   pub platforms: Option<Vec<String>>,
++  pub pnpm_workspace: Option<bool>,
+ }
+ 
+ #[derive(Debug)]
+@@ -229,6 +230,13 @@ impl Creator {
+     let mut files_to_process = Vec::new();
+     for file in files {
+       let file_relative_path = normalize_path_str(file.replace(template_path, "").as_str());
++      // Binding callers may omit the CLI's template handlers.
++      if options.template == "default"
++        && file_relative_path == "/_pnpm-workspace.yaml"
++        && options.pnpm_workspace != Some(true)
++      {
++        continue;
++      }
+       let framework = options.framework;
+       let is_vue_framework = framework.is_some_and(|framework| framework == FrameworkType::Vue3);
+       if is_vue_framework && file_relative_path.ends_with(".jsx") {
+@@ -656,6 +664,7 @@ mod tests {
+       is_custom_template: None,
+       plugin_type: None,
+       platforms: None,
++      pnpm_workspace: None,
+     };
+     let js_handlers = HashMap::new();
+     let template_root = template_root.to_string_lossy().to_string();
+@@ -740,6 +749,7 @@ mod tests {
+       is_custom_template: None,
+       plugin_type: None,
+       platforms: None,
++      pnpm_workspace: None,
+     };
+     let js_handlers = HashMap::new();
+     let template_file = template_file.to_string_lossy().to_string();
+@@ -887,6 +897,7 @@ mod tests {
+       is_custom_template: None,
+       plugin_type: None,
+       platforms: None,
++      pnpm_workspace: None,
+     };
+     let js_handlers = HashMap::new();
+     let template_path = template_path.to_string_lossy().to_string();
+@@ -958,6 +969,7 @@ mod tests {
+         is_custom_template: None,
+         plugin_type: None,
+         platforms: None,
++        pnpm_workspace: None,
+       };
+       let js_handlers = HashMap::new();
+       let template_path = template_root.to_string_lossy().to_string();
+```
+
+**File**: `crates/taro_init/src/page.rs` (modified, +1/-0)
+```diff
+@@ -117,6 +117,7 @@ impl Page {
+       is_custom_template: self.is_custom_template.clone(),
+       plugin_type: None,
+       platforms: None,
++      pnpm_workspace: None,
+     };
+     let files = self
+       .base_page_files
+```
+
+**File**: `crates/taro_init/src/plugin.rs` (modified, +1/-0)
+```diff
+@@ -68,6 +68,7 @@ impl Plugin {
+       page_dir: None,
+       set_sub_pkg_page_name: None,
+       platforms: None,
++      pnpm_workspace: None,
+     };
+     let all_files = all_files
+       .iter()
+```
+
+**File**: `crates/taro_init/src/project.rs` (modified, +111/-4)
+```diff
+@@ -1,16 +1,88 @@
+-use std::{collections::HashMap, path::PathBuf};
++use std::{
++  collections::HashMap,
++  path::{Path, PathBuf},
++};
+ 
+ use console::style;
+ use napi::threadsafe_function::ThreadsafeFunction;
+ use napi_derive::napi;
++use tokio::process::Command;
+ 
+ use crate::{
+   constants::{CSSType, CompilerType, FrameworkType, NpmType, PeriodType, FILE_FILTER},
+   creator::{CreateOptions, Creator},
+   rn::edit::change_default_name_in_template,
+-  utils::{get_all_files_in_folder, init_git, install_deps},
++  utils::{get_all_files_in_folder, init_git, install_with_program, package_manager_program},
+ };
+ 
++// pnpm 10.0 reads overrides from package.json. Newer pnpm versions require
++// workspace settings, but a nested workspace would shadow the parent's policy.
++async fn use_pnpm_workspace(
++  project_path: &Path,
++  auto_install: bool,
++  pnpm: &Path,
++) -> anyhow::Result<bool> {
++  let project_path = std::env::current_dir()?.join(project_path);
++  // The project may not exist yet. Resolve links before checking workspace ownership.
++  let existing_dir = project_path
++    .ancestors()
++    .find(|dir| dir.is_dir())
++    .ok_or_else(|| anyhow::anyhow!("找不到项目的父目录: {}", project_path.display()))?;
++  let real_dir = existing_dir.canonicalize()?;
++  if real_dir
++    .ancestors()
++    .any(|dir| dir.join("pnpm-workspace.yaml").is_file())
++  {
++    return Ok(false);
++  }
++  // In-place init replaces package.json with a manifest without packageManager.
++  // Corepack will then select the version from the parent during install.
++  let probe_dir = if existing_dir == project_path && existing_dir.join("package.json").is_file() {
++    real_dir.parent().unwrap_or(&real_dir)
++  } else {
++    existing_dir
++  };
++  match probe_pnpm_version(probe_dir, pnpm).await {
++    Err(error) if !auto_install => {
++      eprintln!("无法检测 pnpm 版本，保留 package.json 中的 pnpm 10 配置: {error}");
++      Ok(false)
++    }
++    result => result,
++  }
++}
++
++async fn probe_pnpm_version(dir: &Path, pnpm: &Path) -> anyhow::Result<bool> {
++  let output = match Command::new(pnpm)
++    // The probe may run outside the project. Never pin a version in the parent manifest.
++    .env("COREPACK_ENABLE_AUTO_PIN", "0")
++    .current_dir(dir)
++    .arg("--version")
++    .output()
++    .await
++  {
++    Ok(output) => output,
++    Err(error) if error.kind() == std::io::ErrorKind::NotFound => {
++      eprintln!("未找到 pnpm，保留 package.json 中的 pnpm 10 配置");
++      return Ok(false);
++    }
++    Err(error) => return Err(error.into()),
++  };
++  anyhow::ensure!(
++    output.status.success(),
++    "pnpm --version 失败: {} {}",
++    output.status,
++    String::from_utf8_lossy(&output.stderr).trim()
++  );
++  pnpm_uses_workspace_settings(std::str::from_utf8(&output.stdout)?.trim())
++}
++
++fn pnpm_uses_workspace_settings(version: &str) -> anyhow::Result<bool> {
++  let (major, _) = version
++    .split_once('.')
++    .ok_or_else(|| anyhow::anyhow!("无效的 pnpm 版本: {version}"))?;
++  Ok(major.parse::<u32>()? >= 11)
++}
++
+ #[derive(Debug)]
+ #[napi(object)]
+ pub struct Project {
+@@ -100,6 +172,12 @@ impl Project {
+     let template_path = creator.get_template_path(&[&self.template]);
+     let filter = &FILE_FILTER;
+     let all_files = get_all_files_in_folder(template_path.clone(), filter, None)?;
++    let auto_install = self.auto_install.unwrap_or(true);
++    // Resolve relative PATH entries before init_git changes the working directory.
++    let program = package_manager_program(&self.npm)?;
++    let pnpm_workspace = self.template == "default"
++      && self.npm == NpmType::Pnpm
++      && use_pnpm_workspace(&project_path, auto_install, &program).await?;
+     let mut create_options = CreateOptions {
+       css: Some(self.css.clone()),
+       css_ext: None,
+@@ -121,6 +199,7 @@ impl Project {
+       is_custom_template: None,
+       plugin_type: None,
+       platforms: self.platforms.clone(),
++      pnpm_workspace: Some(pnpm_workspace),
+     };
+     let all_files = all_files
+       .iter()
+@@ -155,12 +234,40 @@ impl Project {
+     }
+     println!();
+     init_git(&self.project_name, project_path_str.as_str())?;
+-    let auto_install = self.auto_install.unwrap_or(true);
+     if auto_install {
+-      install_deps(&self.npm, project_path_str.as_str(), || self.call_success()).await?;
++      install_with_program(&program, project_path_str.as_str(), || self.call_success()).await?;
+     } else {
+       self.call_success();
+     }
+     Ok(())
+   }
+ }
++
++#[cfg(test)]
++mod tests {
++  use super::*;
++  use crate::constants::HANDLEBARS;
++  use serde_json::{json, Value};
++
++  #[test]
++  fn default_template_keeps_legacy_overrides_only_for_older_pnpm() {
++    let template = include_str!("../../../packages/taro-cli/templates/default/package.json.tmpl");
++    for (version, modern) in [("10.0.0", false), ("11.1.1", true), ("12.30.1", true)] {
++      let workspace = pnpm_uses_workspace_settings(version).unwrap();
++      assert_eq!(workspace, modern);
++      let data = json!({
++        "projectName": "demo", "descriptio
+```
+
+**File**: `crates/taro_init/src/utils.rs` (modified, +65/-31)
+```diff
+@@ -88,8 +88,34 @@ pub fn normalize_path_path(p: &dyn AsRef<Path>) -> String {
+   normalize_path_str(&path)
+ }
+ 
++pub(crate) fn package_manager_program(npm: &NpmType) -> anyhow::Result<PathBuf> {
++  let cmd = PACKAGES_MANAGEMENT
++    .get(npm)
++    .context("未配置包管理器")?
++    .command;
++  // On Windows Rust only appends .exe, but Corepack and npm ship pnpm.cmd.
++  // Respect PATH order for both the version probe and install.
++  #[cfg(windows)]
++  if cmd == "pnpm" {
++    let cwd = env::current_dir()?;
++    let paths = env::var_os("PATH").unwrap_or_default();
++    let mut candidates = env::split_paths(&paths)
++      .filter(|dir| !dir.as_os_str().is_empty())
++      .map(|dir| cwd.join(dir))
++      .flat_map(|dir| [dir.join("pnpm.exe"), dir.join("pnpm.cmd")]);
++    if let Some(path) = candidates.find(|path| path.is_file()) {
++      return Ok(path);
++    }
++  }
++  Ok(PathBuf::from(cmd))
++}
++
+ pub async fn execute_command(cmd: &str, args: &[&str]) -> anyhow::Result<()> {
+-  let mut command = Command::new(cmd);
++  execute_program(Path::new(cmd), args).await
++}
++
++async fn execute_program(program: &Path, args: &[&str]) -> anyhow::Result<()> {
++  let mut command = Command::new(program);
+   command.args(args);
+ 
+   let mut child = command
+@@ -132,36 +158,44 @@ pub async fn install_deps<F>(npm: &NpmType, project_path: &str, cb: F) -> anyhow
+ where
+   F: FnOnce(),
+ {
+-  let command = PACKAGES_MANAGEMENT.get(npm);
+-  if let Some(command) = command {
+-    let command = command.command;
+-    println!(
+-      "执行安装项目依赖 {}, 需要一会儿...",
+-      style(command.to_owned() + " install").cyan().bold()
+-    );
+-    
+-    // 确保在项目目录中执行
+-    env::set_current_dir(project_path)?;
+-    
+-    let output = execute_command(command, &["install"]).await;
+-    match output {
+-      result::Result::Ok(_) => {
+-        println!(
+-          "{} {}",
+-          style("✔").green(),
+-          format!("{}", style("安装项目依赖成功").green())
+-        );
+-        cb();
+-      }
+-      Err(e) => {
+-        println!(
+-          "{} {}",
+-          style("✘").red(),
+-          format!("{}", style("安装项目依赖失败，请自行重新安装！").red())
+-        );
+-        if e.to_string().contains("No such file or directory") {
+-          println!("没有找到命令 {}, 请检查！", command);
+-        }
++  install_with_program(&package_manager_program(npm)?, project_path, cb).await
++}
++
++pub(crate) async fn install_with_program<F>(
++  program: &Path,
++  project_path: &str,
++  cb: F,
++) -> anyhow::Result<()>
++where
++  F: FnOnce(),
++{
++  let command = program.to_string_lossy();
++  println!(
++    "执行安装项目依赖 {}, 需要一会儿...",
++    style(format!("{command} install")).cyan().bold()
++  );
++
++  // 确保在项目目录中执行
++  env::set_current_dir(project_path)?;
++
++  let output = execute_program(program, &["install"]).await;
++  match output {
++    result::Result::Ok(_) => {
++      println!(
++        "{} {}",
++        style("✔").green(),
++        format!("{}", style("安装项目依赖成功").green())
++      );
++      cb();
++    }
++    Err(e) => {
++      println!(
++        "{} {}",
++        style("✘").red(),
++        format!("{}", style("安装项目依赖失败，请自行重新安装！").red())
++      );
++      if e.to_string().contains("No such file or directory") {
++        println!("没有找到命令 {}, 请检查！", command);
+       }
+     }
+   }
+```
+
+---
+
+### Incident Patch 2: `d7b98be4` (2026-12-24)
+**Commit Message**: fix(vite-runner): 小程序默认关闭 postcss-html-transform (#19774)
+
+* fix(vite-runner): 小程序默认关闭 postcss-html-transform
+
+Vite 编译小程序时 htmltransform 默认是 enable: true，没有使用 @tarojs/plugin-html
+的项目里，button、input、textarea 等选择器也会被改写成 .h5-button 这类类名，
+小程序组件匹配不到这些样式。webpack5 runner 小程序默认关闭这个插件，由
+@tarojs/plugin-html 开启，这里和它保持一致。
+
+fix #18380
+
+* fix(plugin-html): 只配置 htmltransform.config 时也开启转换
+
+插件用 ||= 初始化整个 htmltransform 对象，用户只传了 config 时对象已存在，
+插件不会补上 enable。小程序 Vite 默认值改为 false 后，合并配置时转换被关掉，
+div 等选择器不再改写成 .h5-div，removeCursorStyle 也不生效。改为单独补齐缺省的
+enable，同时保留用户显式设置的 false。
+
+**File**: `packages/taro-plugin-html/src/index.ts` (modified, +2/-3)
+```diff
+@@ -92,9 +92,8 @@ function modifyPostcssConfigs (config: Record<string, any>, options: IOptions, i
+   const postcssConfig = config.postcss
+ 
+   if (!isH5) {
+-    postcssConfig.htmltransform ||= {
+-      enable: true
+-    }
++    postcssConfig.htmltransform ||= {}
++    postcssConfig.htmltransform.enable ??= true
+   }
+ 
+   if (options.pxtransformBlackList) {
+```
+
+**File**: `packages/taro-vite-runner/src/defaultConfig/defaultConfig.mini.ts` (modified, +2/-1)
+```diff
+@@ -39,7 +39,8 @@ const defaultConfig: Partial<ViteMiniBuildConfig> = {
+       }
+     },
+     htmltransform: {
+-      enable: true,
++      // 与 webpack5 一致，默认关闭；使用 @tarojs/plugin-html 时由插件开启
++      enable: false,
+       config: {
+         platform,
+         removeCursorStyle: false
+```
+
+**File**: `packages/taro-vite-runner/tests/mini/postcss.spec.ts` (added, +64/-0)
+```diff
+@@ -0,0 +1,64 @@
++import postcss from 'postcss'
++import { describe, expect, test } from 'vitest'
++
++import htmlPlugin from '../../../taro-plugin-html/src/index'
++import { getDefaultPostcssConfig } from '../../src/postcss/postcss.mini'
++import { getPostcssPlugins } from '../../src/utils'
++import { TaroCompilerContext } from '../../src/utils/compiler/mini'
++
++import type { ViteMiniBuildConfig } from '@tarojs/taro/types/compile/viteCompilerContext'
++
++const source = 'view, button, input, textarea { box-sizing: border-box; }\n'
++
++async function compileStyle (rawTaroConfig: Partial<ViteMiniBuildConfig>, css = source) {
++  // Run real config normalization without initializing app/page discovery.
++  const context = Object.assign(Object.create(TaroCompilerContext.prototype), { rawTaroConfig }) as TaroCompilerContext
++  context.processConfig()
++
++  const postcssOption = getDefaultPostcssConfig({
++    designWidth: 750,
++    deviceRatio: context.taroConfig.deviceRatio,
++    postcssOption: context.taroConfig.postcss,
++  })
++  const result = await postcss(getPostcssPlugins(process.cwd(), postcssOption)).process(css, { from: undefined })
++  return result.css
++}
++
++// Run the config hook of @tarojs/plugin-html on a mini program build config.
++function applyHtmlPlugin (postcss: Record<string, any>) {
++  let modifyRunnerOpts: (args: { opts: Record<string, any> }) => void = () => {}
++  const ctx = {
++    helper: { fs: { readFileSync: () => '', writeFileSync: () => {} } },
++    modifyWebpackChain () {},
++    registerMethod () {},
++    onParseCreateElement () {},
++    modifyRunnerOpts (fn) { modifyRunnerOpts = fn },
++  }
++  htmlPlugin(ctx as any, {})
++  const opts = { platform: 'weapp', postcss }
++  modifyRunnerOpts({ opts })
++  return opts.postcss
++}
++
++describe('mini postcss html transform', () => {
++  test('keeps mini program component selectors by default', async () => {
++    expect(await compileStyle({})).toBe(source)
 +  })
 +
-+  test('共享 globalThis 下两份 runtime 仍各自持有独立 reactMeta，互不覆盖', () => {
-+    const runtimeA = loadRuntime({ data: undefined, dispose: () => {} })
-+    const rRefA = { react: 'A' }
-+    runtimeA.reactMeta.R = rRefA
-+    runtimeA.reactMeta.PageContext = { page: 'A' }
++  test('still rewrites HTML tag selectors when @tarojs/plugin-html enables it', async () => {
++    // @tarojs/plugin-html sets `postcss.htmltransform = { enable: true }` for mini program builds.
++    expect(await compileStyle({ postcss: { htmltransform: { enable: true } } })).toBe(
++      'view, .h5-button, .h5-input, .h5-textarea { box-sizing: border-box; }\n'
++    )
++  })
 +
-+    const runtimeB = loadRuntime({ data: undefined, dispose: () => {} })
-+    runtimeB.reactMeta.R = { react: 'B' }
-+    runtimeB.reactMeta.PageContext = { page: 'B' }
++  test('@tarojs/plugin-html enables it when only htmltransform.config is set', async () => {
++    const postcss = applyHtmlPlugin({ htmltransform: { config: { removeCursorStyle: true } } })
++    expect(await compileStyle({ postcss }, 'div { color: red; cursor: pointer }\n')).toBe('.h5-div { color: red }\n')
++  })
 +
-+    // 两份 runtime 共享 globalThis 但 module.hot 独立，B 不应覆盖 A。
-+    expect(runtimeA.reactMeta).not.toBe(runtimeB.reactMeta)
-+    expect(runtimeA.reactMeta.R).toBe(rRefA)
-+    expect(runtimeA.reactMeta.PageContext).toEqual({ page: 'A' })
-+    expect(runtimeB.reactMeta.R).toEqual({ react: 'B' })
-+    expect(runtimeB.reactMeta.PageContext).toEqual({ page: 'B' })
++  test('@tarojs/plugin-html keeps an explicit enable: false', async () => {
++    const postcss = applyHtmlPlugin({ htmltransform: { enable: false } })
++    expect(await compileStyle({ postcss })).toBe(source)
 +  })
 +})
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #19789** (2026-12-25): fix(cli): 修复默认模板的 Rspack 路径别名解析和 pnpm 11/12 安装配置 (@Single-Dancer)
+- **PR #19787** (2026-12-24): feat(node): 将 Node.js 最低支持版本提升至 20.19.0 (@Single-Dancer)
+- **PR #19786** (closed): feat: Taro 4.4 提升 Node.js 最低版本至 20.19 并增强小程序异步分包 (@Single-Dancer)
+- **PR #19783** (closed): feat(h5): 支持 ScrollView 锚点偏移并保留另一轴的定位 (@lupingW)
+- **PR #19774** (2026-12-24): fix(vite-runner): 小程序默认关闭 postcss-html-transform (@b84330808)
 - **PR #19773** (2026-12-18): fix(runtime): 保持微信小程序 WebView 中 dangerouslySetInnerHTML 的 span 行内布局 (@lupingW)
-- **PR #19772** (2026-12-17): fix(alipay): 修复 Button 的 onAgreePrivacyAuthorization 事件名大小写 (@lupingW)
-- **PR #19770** (2026-12-16): fix(runtime): avoid infinite recursion in TaroElement textContent setter (@jay23606)
-- **PR #19769** (2026-12-15): fix(h5): return getVideoInfo size in kB and bitrate in kbps (@yiwenmu1)
-- **PR #19767** (2026-12-14): feat(weapp): 原生 API 支持 Taro 节点作用域，修复 H5 Input 空引用问题 (@Muyouz)
-- **PR #19766** (2026-12-14): feat(weapp): 原生 API 支持 Taro 节点作用域，优化 H5 Picker、WaterFlow 和 Input (@Muyouz)
 
 ---
 
@@ -1420,48 +1993,59 @@ while independent runtimes on the same page stay isolated. This addr
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. h5): persist reactMeta across HMR factory re-execution
+## X. cli): 修复默认模板的 Rspack 路径别名解析和 pnpm 11/12 安装配置
 
 **RULE**:
-When implementing operations in `packages/taro-framework-react/src/runtime/react-meta.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NervJS/taro. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/native_binding/__test__/default-template-ts-paths.spec.mjs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NervJS/taro. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ddfeba21`: h5): persist reactMeta across HMR factory re-execution. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2cc23627`: cli): 修复默认模板的 Rspack 路径别名解析和 pnpm 11/12 安装配置. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/taro-framework-react/src/runtime/react-meta.ts`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/native_binding/__test__/default-template-ts-paths.spec.mjs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-interface HotModule {
-  data?: { reactMeta?: ReactMeta }
-  dispose?: (callback: (data: { reactMeta?: ReactMeta }) => void) => void
-}
+import * as fs from 'node:fs/promises'
+import { createRequire } from 'node:module'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { runInNewContext } from 'node:vm'
 
-// reactMeta 是模块级可变单例，R 与 PageContext 由 createReactApp 等入口函数在
-// 冷启动时赋值。开发态 HMR 使本模块 factory 重新执行时，模块级单例会重置为
-// EMPTY_OBJ，但 createReactApp 只在入口 bootstrap 冷启动执行一次、不会重跑，
-// 导致 R 为空、后续 React.useContext is not a function。故借助 module.hot 的
-// 模块级 data 做跨 factory 重建持久：同一 bundle 内重执行复用原对象，不同 bundle
-// （同页多份独立 runtime）的 module.hot 互不相通，天然保持运行时隔离。
-const hot = (typeof module !== 'undefined' ? (module as { hot?: HotModule }).hot : undefined) as HotModule | undefined
+import test from 'ava'
+import { register } from 'ts-node'
 
-export const reactMeta: ReactMeta = hot?.data?.reactMeta || {
-hot?.dispose?.(data => {
-  data.reactMeta = reactMeta
-})
+import binding from '../binding.js'
 
+const packagesDir = fileURLToPath(new URL('../../../packages/', import.meta.url))
+// Binding tests run before the workspace packages are built.
+const typescript = register({ transpileOnly: true, compilerOptions: { module: 'CommonJS', esModuleInterop: true } })
+const { updateConfig } = createRequire(import.meta.url)(join(packagesDir, 'taro-plugin-generator/src/generators/tailwindcss/config.ts'))
+
+class TsconfigPathsPlugin {}
+class UnifiedWebpackPluginV5 {}
+
+async function renderConfig (t, tailwind = false) {
+  const root = await fs.mkdtemp(join(tmpdir(), 'taro-ts-paths-'))
+  t.teardown(() => fs.rm(root, { recursive: true, force: true }))
+  const creator = new binding.Creator(join(packagesDir, 'taro-cli'), root)
+  const options = {
+    projectName: 'demo',
+    template: 'default',
+    framework: binding.FrameworkType.React,
+    compiler: binding.CompilerType.We
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-export const reactMeta: ReactMeta = {
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ddfeba21` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2cc23627` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

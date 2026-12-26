@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-26T11:36:36.244Z",
+  "last_updated": "2026-12-26T12:08:41.978Z",
   "directives": [
     {
       "id": "CD-001",
@@ -193147,6 +193147,48 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-26",
       "domain_letter": "K"
+    },
+    {
+      "id": "CD-LB7K",
+      "directive_title": "修复默认模板的 Rspack 路径别名解析和 pnpm 11/12 安装配置",
+      "source_repo": "NervJS/taro",
+      "source_commit": "2cc23627",
+      "staged_file": "11_INBOX/candidate-directives/CD-LB7K-rspack-pnpm-11-12.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-26",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-LPFD",
+      "directive_title": "Record what reasoning changes in whole ARC Benchmark runs",
+      "source_repo": "nucleoidai-nucleoid-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-LPFD-record-what-reasoning-changes-in-whole-arc-benchmark-runs.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-26",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-LN0G",
+      "directive_title": "cli): 修复默认模板的 Rspack 路径别名解析和 pnpm 11/12 安装配置",
+      "source_repo": "nervjs-taro-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-LN0G-cli-rspack-pnpm-11-12.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-26",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-689250",
+      "directive_title": "Record what reasoning changes in whole ARC Benchmark runs",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "nucleoidai-nucleoid",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-689250-record-what-reasoning-changes-in-whole-a.md",
+      "staged_date": "2026-12-26"
     }
   ]
 }

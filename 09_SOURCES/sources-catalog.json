@@ -285,8 +285,8 @@
     "sourceUrl": "https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0",
     "sourceVersion": "hf-stabilityai-stable-diffusion-xl-base-1.0",
     "license": "Open-Source",
-    "contentHash": "1de39881a23cd4b6f1eeee578223fd3c9ab0e122b73d877c1f31005fdc828e05",
-    "lastHarvestedAt": "2026-12-23T18:44:37.039Z",
+    "contentHash": "b632a6a81b54fd2fee3c40f350dd55ec374ea8584bf25b395af4a5a2cb400dfa",
+    "lastHarvestedAt": "2026-12-26T12:08:15.815Z",
     "learningId": "learn-huggingface-stabilityai-stable-diffusion-xl-base-1-0"
   },
   "hf-meta-llama-llama-3.1-8b-instruct": {
@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "d4f73adc",
+    "sourceVersion": "99f57368",
     "license": "Apache-2.0",
-    "contentHash": "77804652d0366861d1e70febe2d2eef9512a364926821ede75c0a3a7523c4e48",
-    "lastHarvestedAt": "2026-12-26T10:16:14.363Z",
+    "contentHash": "b90084968899bad2c6cb81c93da77714c0bea037fdedb6fe14b82abb7e2d4139",
+    "lastHarvestedAt": "2026-12-26T12:08:32.569Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -2393,10 +2393,10 @@
     "repository": "NervJS/taro",
     "platform": "github",
     "sourceUrl": "https://github.com/NervJS/taro",
-    "sourceVersion": "ddfeba21",
+    "sourceVersion": "2cc23627",
     "license": "NOASSERTION",
-    "contentHash": "a4df62b6591aabeea300f3fb524288cfa1de2d9f00129824b30590f1dea17dda",
-    "lastHarvestedAt": "2026-12-23T13:55:44.267Z",
+    "contentHash": "dcfb9cddc3079bf46ffddbf70390ce2162682a409a0eba6a2231529af7749a63",
+    "lastHarvestedAt": "2026-12-26T12:08:23.137Z",
     "learningId": "learn-github-nervjs-taro"
   },
   "kubeedge-kubeedge": {

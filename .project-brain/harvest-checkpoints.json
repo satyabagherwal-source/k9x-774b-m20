@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-26T11:36:25.875Z",
+  "last_updated": "2026-12-26T12:08:32.580Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -320,14 +320,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-stabilityai-stable-diffusion-xl-base-1-0",
-      "content_hash": "1de39881a23cd4b6f1eeee578223fd3c9ab0e122b73d877c1f31005fdc828e05",
-      "verified_at": "2026-12-23T18:44:37.050Z",
+      "content_hash": "b632a6a81b54fd2fee3c40f350dd55ec374ea8584bf25b395af4a5a2cb400dfa",
+      "verified_at": "2026-12-26T12:08:15.826Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-23T18:44:37.050Z"
+      "last_updated": "2026-12-26T12:08:15.826Z"
     },
     "meta-llama/Llama-3.1-8B-Instruct": {
       "repository": "meta-llama/Llama-3.1-8B-Instruct",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "77804652d0366861d1e70febe2d2eef9512a364926821ede75c0a3a7523c4e48",
-      "verified_at": "2026-12-26T10:16:14.376Z",
+      "content_hash": "b90084968899bad2c6cb81c93da77714c0bea037fdedb6fe14b82abb7e2d4139",
+      "verified_at": "2026-12-26T12:08:32.579Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-26T10:16:14.376Z"
+      "last_updated": "2026-12-26T12:08:32.579Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -3726,14 +3726,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nervjs-taro",
-      "content_hash": "a4df62b6591aabeea300f3fb524288cfa1de2d9f00129824b30590f1dea17dda",
-      "verified_at": "2026-12-23T13:55:44.274Z",
+      "content_hash": "dcfb9cddc3079bf46ffddbf70390ce2162682a409a0eba6a2231529af7749a63",
+      "verified_at": "2026-12-26T12:08:23.147Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-23T13:55:44.274Z"
+      "last_updated": "2026-12-26T12:08:23.147Z"
     },
     "kubeedge/kubeedge": {
       "repository": "kubeedge/kubeedge",

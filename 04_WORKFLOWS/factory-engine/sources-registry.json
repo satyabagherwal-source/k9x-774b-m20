@@ -66,8 +66,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-26T11:36:29.917Z",
-    "lastVerified": "2026-12-26T11:36:29.917Z",
+    "lastChecked": "2026-12-26T12:08:36.879Z",
+    "lastVerified": "2026-12-26T12:08:36.879Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -258,14 +258,14 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-26T10:16:12.016Z",
-    "lastVerified": "2026-12-26T10:16:12.016Z",
+    "lastChecked": "2026-12-26T12:08:30.566Z",
+    "lastVerified": "2026-12-26T12:08:30.566Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "77804652d0366861d1e70febe2d2eef9512a364926821ede75c0a3a7523c4e48",
+    "contentHash": "b90084968899bad2c6cb81c93da77714c0bea037fdedb6fe14b82abb7e2d4139",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -743,5 +743,67 @@
     "lastChecked": "2026-12-26T11:36:26.601Z",
     "revisionIdentifier": "185688a5",
     "lastVerified": "2026-12-26T11:36:26.601Z"
+  },
+  "ducaale-xh": {
+    "name": "xh",
+    "officialUrl": "https://github.com/ducaale/xh",
+    "lastChecked": "2026-12-26T12:08:12.191Z",
+    "revisionIdentifier": "f852dcfd",
+    "lastVerified": "2026-12-26T12:08:12.191Z"
+  },
+  "hf-stabilityai-stable-diffusion-xl-base-1.0": {
+    "name": "stabilityai/stable-diffusion-xl-base-1.0",
+    "officialUrl": "https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-26T12:08:14.699Z",
+    "lastVerified": "2026-12-26T12:08:14.699Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-stabilityai-stable-diffusion-xl-base-1-0",
+    "contentHash": "b632a6a81b54fd2fee3c40f350dd55ec374ea8584bf25b395af4a5a2cb400dfa",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "nervjs-taro": {
+    "name": "NervJS/taro",
+    "officialUrl": "https://github.com/NervJS/taro",
+    "sourceType": "github",
+    "technology": "TypeScript",
+    "lastChecked": "2026-12-26T12:08:21.107Z",
+    "lastVerified": "2026-12-26T12:08:21.107Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-nervjs-taro",
+    "contentHash": "dcfb9cddc3079bf46ffddbf70390ce2162682a409a0eba6a2231529af7749a63",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 2,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "flux-iac-tofu-controller": {
+    "name": "tofu-controller",
+    "officialUrl": "https://github.com/flux-iac/tofu-controller",
+    "lastChecked": "2026-12-26T12:08:19.686Z",
+    "revisionIdentifier": "35544ff7",
+    "lastVerified": "2026-12-26T12:08:19.686Z"
+  },
+  "mimblewimble-grin": {
+    "name": "grin",
+    "officialUrl": "https://github.com/mimblewimble/grin",
+    "lastChecked": "2026-12-26T12:08:22.197Z",
+    "revisionIdentifier": "f3cb6f80",
+    "lastVerified": "2026-12-26T12:08:22.197Z"
+  },
+  "chroma-core-chroma": {
+    "name": "chroma",
+    "officialUrl": "https://github.com/chroma-core/chroma",
+    "lastChecked": "2026-12-26T12:08:25.154Z",
+    "revisionIdentifier": "de23e663",
+    "lastVerified": "2026-12-26T12:08:25.154Z"
   }
 }

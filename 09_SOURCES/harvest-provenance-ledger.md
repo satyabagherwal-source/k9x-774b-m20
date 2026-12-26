@@ -22018,3 +22018,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-moonshotai-kimi-k3` | `https://huggingface.co/moonshotai/Kimi-K3` | `hf-moonsho` | Multi-dimensional audit evidence | 2026-12-26T11:36:17.513Z |
 | `learn-github-flohoeller-affectui` | `https://github.com/flohoeller/affectui` | `64f1fbe4` | Multi-dimensional audit evidence | 2026-12-26T11:36:17.714Z |
 | `learn-github-mattermost-mattermost` | `https://github.com/mattermost/mattermost` | `9af3ac39` | Multi-dimensional audit evidence | 2026-12-26T11:36:25.862Z |
+| `learn-huggingface-stabilityai-stable-diffusion-xl-base-1-0` | `https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0` | `hf-stabili` | Multi-dimensional audit evidence | 2026-12-26T12:08:15.815Z |
+| `learn-github-nervjs-taro` | `https://github.com/NervJS/taro` | `2cc23627` | Multi-dimensional audit evidence | 2026-12-26T12:08:23.137Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `99f57368` | Multi-dimensional audit evidence | 2026-12-26T12:08:32.569Z |
