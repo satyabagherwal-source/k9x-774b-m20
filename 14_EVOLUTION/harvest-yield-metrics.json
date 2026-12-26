@@ -1,38 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-26T06:47:53.249Z",
-  "total_cycles_completed": 20588,
-  "total_learnings_persisted": 20588,
-  "total_rules_promoted": 17314,
+  "last_updated": "2026-12-26T07:03:49.430Z",
+  "total_cycles_completed": 20592,
+  "total_learnings_persisted": 20592,
+  "total_rules_promoted": 17320,
   "history": [
-    {
-      "timestamp": "2026-12-25T01:53:19.467Z",
-      "repository": "pamburus/hl",
-      "learningId": "learn-github-pamburus-hl",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-25T02:06:24.076Z",
-      "repository": "autotrust/AutoTrust-Decider-Pro-35B",
-      "learningId": "learn-huggingface-autotrust-jev-35b",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-25T02:06:31.204Z",
-      "repository": "pointfreeco/swift-composable-architecture",
-      "learningId": "learn-github-pointfreeco-swift-composable-architecture",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-25T02:06:38.766Z",
-      "repository": "topoteretes/cognee",
-      "learningId": "learn-github-topoteretes-cognee",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-25T02:20:24.581Z",
       "repository": "openbmb/MiniCPM-V-4.7-35B-A3B",
@@ -1403,6 +1375,34 @@
       "repository": "duongductrong/Snapzy",
       "learningId": "learn-github-duongductrong-snapzy",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-26T06:59:33.630Z",
+      "repository": "ArchiveBox/ArchiveBox",
+      "learningId": "learn-github-archivebox-archivebox",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-26T06:59:35.872Z",
+      "repository": "signerlabs/ShipSwift",
+      "learningId": "learn-github-signerlabs-shipswift",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-26T06:59:44.855Z",
+      "repository": "tursodatabase/turso",
+      "learningId": "learn-github-tursodatabase-turso",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-26T07:03:49.430Z",
+      "repository": "aome510/spotify-player",
+      "learningId": "learn-github-aome510-spotify-player",
+      "promotedRulesCount": 3,
       "status": "PROMOTED"
     }
   ]

@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261223-9K8W",
-    "timestamp": "2026-12-23T21:00:07.232Z",
-    "repository": "XingChen-AGI/Xing4.0-29B-A4B",
-    "learningId": "learn-huggingface-xingchen-agi-xing4-0-29b-a4b",
-    "contentHash": "4dcd3d28e96f1bb0ba9bfe492cc647b4763dd7b3f16cd5dc2e9906609d04e372",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261223-TMWI",
-    "timestamp": "2026-12-23T21:15:43.794Z",
-    "repository": "SupersonicLabs/Julia-1",
-    "learningId": "learn-huggingface-supersoniclabs-julia-1",
-    "contentHash": "de054c8ed52e048fa9bb5a375b56e74c86b217a4de89ee0534874a280b55715d",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261223-TPO2",
-    "timestamp": "2026-12-23T21:15:47.378Z",
-    "repository": "FalkorDB/FalkorDB",
-    "learningId": "learn-github-falkordb-falkordb",
-    "contentHash": "c9d09b79162a2173b028b1fad53e40adb8a5dc29b021dccbea4122b0765f7815",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261223-TVZ4",
-    "timestamp": "2026-12-23T21:15:55.552Z",
-    "repository": "siderolabs/talos",
-    "learningId": "learn-github-siderolabs-talos",
-    "contentHash": "bcc634f50291f46f8f2a541aaac35a45a240b382cda15472721f1fbc8abd9e99",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261223-ERLY",
     "timestamp": "2026-12-23T21:32:09.670Z",
     "repository": "apple/LensVLM-9B",
@@ -7492,6 +7432,66 @@
     "contentHash": "9ef5eeaee3ee5e969486ec90b7c7802d6cb34e401775f61fbc07682870c21582",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261226-K5F8",
+    "timestamp": "2026-12-26T06:59:33.620Z",
+    "repository": "ArchiveBox/ArchiveBox",
+    "learningId": "learn-github-archivebox-archivebox",
+    "contentHash": "aeb73b20b5a2ecd898710cb844ee308edc1e2fedffc234e97654896356468af9",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261226-K75I",
+    "timestamp": "2026-12-26T06:59:35.862Z",
+    "repository": "signerlabs/ShipSwift",
+    "learningId": "learn-github-signerlabs-shipswift",
+    "contentHash": "006a72d32f42b046593f10620443bc7cf463ee0b39b43cc4cf7b7ee4ede5b6c2",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261226-KE31",
+    "timestamp": "2026-12-26T06:59:44.845Z",
+    "repository": "tursodatabase/turso",
+    "learningId": "learn-github-tursodatabase-turso",
+    "contentHash": "6c1725f0a11a7738bc9b2273fb7621669e03e6ea9d3381f5ef734682862c594a",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261226-PMST",
+    "timestamp": "2026-12-26T07:03:49.421Z",
+    "repository": "aome510/spotify-player",
+    "learningId": "learn-github-aome510-spotify-player",
+    "contentHash": "6e86cc8fc41693c37c7e14f9c351abc7e1ab3ea435d77fc157a94c2c60cb85e9",
+    "status": "VERIFIED",
+    "promotedRulesCount": 3,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

@@ -21978,3 +21978,8 @@ Every entry in this ledger must capture:
 | `learn-github-clickhouse-clickhouse` | `https://github.com/ClickHouse/ClickHouse` | `b014e72f` | Multi-dimensional audit evidence | 2026-12-26T06:25:59.273Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `9e2d4564` | Multi-dimensional audit evidence | 2026-12-26T06:26:00.143Z |
 | `learn-github-duongductrong-snapzy` | `https://github.com/duongductrong/Snapzy` | `9c3b0497` | Multi-dimensional audit evidence | 2026-12-26T06:47:53.241Z |
+| `learn-github-archivebox-archivebox` | `https://github.com/ArchiveBox/ArchiveBox` | `c4f8b43f` | Multi-dimensional audit evidence | 2026-12-26T06:59:33.624Z |
+| `learn-github-signerlabs-shipswift` | `https://github.com/signerlabs/ShipSwift` | `4f58239a` | Multi-dimensional audit evidence | 2026-12-26T06:59:35.866Z |
+| `learn-github-tursodatabase-turso` | `https://github.com/tursodatabase/limbo` | `c1021adc` | Multi-dimensional audit evidence | 2026-12-26T06:59:44.849Z |
+| `learn-github-aome510-spotify-player` | `https://github.com/aome510/spotify-player` | `9bf5323b` | Multi-dimensional audit evidence | 2026-12-26T07:03:49.425Z |
+| `learn-dom-h-fc48c46a` | `project://aome510-spotify-player` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/aome510-spotify-player-learnings.md` | 2026-12-26T07:04:22.435Z |

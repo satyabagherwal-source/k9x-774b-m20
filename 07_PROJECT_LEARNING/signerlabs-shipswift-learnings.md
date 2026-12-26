@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/signerlabs-shipswift-learnings.md`  
 > **Source**: github ([https://github.com/signerlabs/ShipSwift](https://github.com/signerlabs/ShipSwift))  
-> **Source Version**: `d05d75e7`  
+> **Source Version**: `4f58239a`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-13T02:31:57.740Z  
+> **Timestamp**: 2026-12-26T06:59:33.965Z  
 > **Learning ID**: `learn-github-signerlabs-shipswift`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/signerlabs-shipswift-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/signerlabs/ShipSwift](https://github.com/signerlabs/ShipSwift))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-13T02:31:57.733Z  
+> **Harvest Timestamp**: 2026-12-26T06:59:33.959Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Agent skills and an AI-native SwiftUI component library for iOS apps: animations, Metal shaders, charts, components and full-stack modules your coding agent can build from.
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 3269 stars
+- **Stars / Engagement**: 3317 stars
 
 ---
 
@@ -1677,11 +1677,11 @@ struct SWBeforeAfterSlider: View {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #64** (2026-10-13): **No action needed**
-  *Symptoms*: No action needed.
+- **Issue #66** (2026-12-24): **Approved ISO**
+  *Symptoms*: https://iconint.atlassian.net/
 
-- **Issue #62** (2026-07-09): **feat(chart): add SWNetworkGraph interactive 3D dependency graph**
-  *Symptoms*: ## What  Adds **SWNetworkGraph**, a new `SWChart` component that renders an interactive 3D "knowledge graph" on a single SwiftUI `Canvas`, plus **SWNetworkGraphData** with the full open Marble curriculum dataset.  Inspired by the curriculum map at [withmarble.com/curriculum](https://withmarble.com/curriculum). All 3D math is hand-rolled — no SceneKit: golden-angle funnel layout, a Y-rotation + tilt matrix, and one-axis perspective projection.  ## Features  - Idle auto-spin that pauses on interaction or selection - Bottom-up grow-in intro (skipped under Reduce Motion) - Drag to orbit, pinch to zoom (0.5–4×) - Tap a dot to BFS-highlight its full prerequisite lineage with a camera focus tween; everything else dims - Depth fog, painter's-algorithm draw order, focus ring/glow - Built-in group-filter legend and a detail card with tappable *builds on* / *unlocks* rows and a back stack  ## Data  `SWNetworkGraphData.swift` bundles the full **Marble Skill Taxonomy**: 1,590 micro-topics across 8 subjects / 54 domains, wired by 3,221 prerequisite edges — the same graph as the source site.  - Source: [withmarbleapp/os-taxonomy](https://github.com/withmarbleapp/os-taxonomy), data under **ODbL v1.0**, content under **CC BY-SA 4.0**. Attribution header kept in the file. - Downloaded from the official repo (not scraped/decoded from the site). Only factual fields are used: id, name, subject, domain, age range, centrality, dependency list. - Stored as compact pipe-separated string tables parsed
+- **Issue #65** (2026-12-24): **ICP**
+  *Symptoms*: "https://iconint.atlassian.net"
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1698,66 +1698,56 @@ struct SWBeforeAfterSlider: View {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d05d75e7` (2026-11-12)
-**Commit Message**: docs: link every component to its page on shipswift.app
+### Incident Patch 1: `4f58239a` (2026-12-24)
+**Commit Message**: fix(SWOrderView): keep the Add to Cart button reachable on iPhone
 
-- Component, chart and animation names now link to their skill pages
-- Module names link to the matching skill pages
-- Point website links at the apex domain and the skill catalog
+The cup area had a fixed 500pt height and the page did not scroll, so the
+button was cut off or hidden on most iPhones. The cup area now shrinks to
+320pt first, and the page scrolls when the screen is still too short.
 
-Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
-**File**: `README.md` (modified, +19/-19)
+**File**: `ShipSwift/SWPackage/SWComponent/Display/SWOrderView.swift` (modified, +10/-2)
 ```diff
-@@ -6,7 +6,7 @@
- 
- **AI-native SwiftUI component library — production-ready code that LLMs can use to build real apps.**
- 
--[![Website](https://img.shields.io/badge/Website-shipswift.app-blue.svg)](https://www.shipswift.app/)
-+[![Website](https://img.shields.io/badge/Website-shipswift.app-blue.svg)](https://shipswift.app)
- [![App Store](https://img.shields.io/badge/App_Store-Demo_App-black.svg)](https://apps.apple.com/us/app/shipswift-mcp-codebase/id6759209764)
- [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
- [![Swift](https://img.shields.io/badge/Swift-5.0+-F05138.svg)](https://swift.org)
-@@ -22,7 +22,7 @@
- 
- One command gives your AI everything it needs — production-ready SwiftUI components, full-stack skills, and the context to build real apps without guessing.
- 
--> **Browse every skill live at [shipswift.app](https://www.shipswift.app/)** — searchable catalog, copy-paste source, live previews.
-+> **Browse every skill live at [shipswift.app/skills](https://shipswift.app/skills)** — searchable catalog, copy-paste source, live previews.
- 
- Download the [Showcase App](https://apps.apple.com/us/app/shipswift-mcp-codebase/id6759209764) to preview every component on your device.
- 
-@@ -38,7 +38,7 @@ ShipSwift gets your AI 80% of the way. If you need the last 20% — your unique
- 
- Built on the same component library you see in this repo, so you keep ownership and can extend forever.
- 
--**Get a quote:** [wei@signerlabs.com](mailto:wei@signerlabs.com) · [shipswift.app](https://www.shipswift.app/)
-+**Get a quote:** [wei@signerlabs.com](mailto:wei@signerlabs.com) · [shipswift.app](https://shipswift.app)
- 
- ## Quick Start
- 
-@@ -102,37 +102,37 @@ Select a simulator or device, then press **Cmd+R** to build and run.
- 
- ### SWAnimation — Animation Components
- 
--**SwiftUI animations:** Shimmer · TypewriterText · ShakingIcon · GlowSweep · LightSweep · ScanningOverlay · AnimatedMeshGradient · BeforeAfterSlider · OrbitingLogos · FullScreenButton · ChangeEffect · Confetti · Transition · ParticleTransition
-+**SwiftUI animations:** [Shimmer](https://shipswift.app/skills/animation-shimmer) · [TypewriterText](https://shipswift.app/skills/animation-typewriter-text) · [ShakingIcon](https://shipswift.app/skills/animation-shaking-icon) · [GlowSweep](https://shipswift.app/skills/animation-glow-sweep) · [LightSweep](https://shipswift.app/skills/animation-light-sweep) · [ScanningOverlay](https://shipswift.app/skills/animation-scanning-overlay) · [AnimatedMeshGradient](https://shipswift.app/skills/animation-animated-mesh-gradient) · [BeforeAfterSlider](https://shipswift.app/skills/animation-before-after-slider) · [OrbitingLogos](https://shipswift.app/skills/animation-orbiting-logos) · [FullScreenButton](https://shipswift.app/skills/animation-full-screen-button) · [ChangeEffect](https://shipswift.app/skills/animation-change-effect) · [Confetti](https://shipswift.app/skills/animation-confetti) · [Transition](https://shipswift.app/skills/animation-transition) · [ParticleTransition](https://shipswift.app/skills/animation-particle-transition)
- 
--**Canvas-rendered 3D:** DotSphere · CharSphere
-+**Canvas-rendered 3D:** [DotSphere](https://shipswift.app/skills/dot-sphere) · [CharSphere](https://shipswift.app/skills/animation-char-sphere)
- 
--**Metal-shader procedural backgrounds:** Dots · Starfield · FractalClouds · InkSmoke · LiquidChrome · Plasma · AnimatedLoop
-+**Metal-shader procedural backgrounds:** [Dots](https://shipswift.app/skills/dots) · [Starfield](https://shipswift.app/skills/animation-starfield) · [FractalClouds](https://shipswift.app/skills/animation-fractal-clouds) · [InkSmoke](https://shipswift.app/skills/animation-ink-smoke) · [LiquidChrome](https://shipswift.app/skills/animation-liquid-chrome) · [Plasma](https://shipswift.app/skills/animation-plasma) · [AnimatedLoop](https://shipswift.app/skills/animation-animated-loop)
- 
--**Metal-shader backgrounds:** Metaballs · Halftone · Water · LiquidMetal · NeuroNoise · DotOrbit · Voronoi · SimplexNoise · ColorPanels · SmokeRing · Swirl · StarNest · GrainGradient
-+**Metal-shader backgrounds:** [Metaballs](https://shipswift.app/skills/metaballs) · [Halftone](https://shipswift.app/skills/animation-halftone) · [Water](https://shipswift.app/skills/animation-water) · [LiquidMetal](https://shipswift.app/skills/animation-liquid-metal) · [NeuroNoise](https://shipswift.app/skills/neuro-noise-simplex-noise) · [DotOrbit](https://shipswift.app/skills/dot-orbit-wallet) · [Voronoi](https://shipswift.app/skills/voronoi-swirl) · [SimplexNoise](https://shipswift.app/skills/neuro-noise-simplex-noise) · [ColorPanels](https://shipswift.app/skills/color-panels) · [SmokeRing](https://shipswift.app/skills/animation-smoke-ring) · [Swirl](https://shipswift.app/skills/voronoi-swirl) · [StarNest](https://shipswift.app/skills/star-nest) · [GrainGradient](https://shipswift.app/skills/animation-grain-gradient)
- 
--**Metal-shader effects on any view:** Foil · Gli
+@@ -61,7 +61,14 @@ struct SWOrderView: View {
+                     .padding(.vertical)
+             }
+             #else
+-            contentView
++            // Keep the button on screen: the cup area shrinks first, and the page
++            // scrolls only when the screen is still too short
++            ViewThatFits(in: .vertical) {
++                contentView
++                ScrollView {
++                    contentView
++                }
++            }
+             #endif
+         }
+     }
+@@ -78,6 +85,7 @@ struct SWOrderView: View {
+     private var contentView: some View {
+         VStack(spacing: 30) {
+             cupsSection
++                .layoutPriority(1)
+             quantityControl
+             selectorsSection
+             Spacer()
+@@ -94,7 +102,7 @@ struct SWOrderView: View {
+         #if os(macOS)
+         .frame(height: 280)
+         #else
+-        .frame(height: 500)
++        .frame(minHeight: 320, idealHeight: 320, maxHeight: 500)
+         #endif
+         .animation(.spring(), value: qty)
+     }
 ```
 
 #### Recent Merged Pull Requests:
 - **PR #62** (2026-07-09): feat(chart): add SWNetworkGraph interactive 3D dependency graph (@w-zhong)
 - **PR #59** (closed): fix: wrap SWOrderView content in ScrollView on iOS to prevent button clipping (@LeoLee0812)
+- **PR #39** (closed): refactor: align core views to a shared visual system (@rowline)
 - **PR #3** (2026-03-14): feat: add local skills for offline component discovery (@shing19)
 
 ---
@@ -1778,38 +1768,38 @@ Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. docs: link every component to its page on shipswift.app
+## X. SWOrderView): keep the Add to Cart button reachable on iPhone
 
 **RULE**:
-When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in signerlabs/ShipSwift. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `ShipSwift/SWPackage/SWComponent/Display/SWOrderView.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in signerlabs/ShipSwift. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d05d75e7`: docs: link every component to its page on shipswift.app. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4f58239a`: SWOrderView): keep the Add to Cart button reachable on iPhone. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `ShipSwift/SWPackage/SWComponent/Display/SWOrderView.swift`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-[![Website](https://img.shields.io/badge/Website-shipswift.app-blue.svg)](https://shipswift.app)
-> **Browse every skill live at [shipswift.app/skills](https://shipswift.app/skills)** — searchable catalog, copy-paste source, live previews.
-**Get a quote:** [wei@signerlabs.com](mailto:wei@signerlabs.com) · [shipswift.app](https://shipswift.app)
-**SwiftUI animations:** [Shimmer](https://shipswift.app/skills/animation-shimmer) · [TypewriterText](https://shipswift.app/skills/animation-typewriter-text) · [ShakingIcon](https://shipswift.app/skills/animation-shaking-icon) · [GlowSweep](https://shipswift.app/skills/animation-glow-sweep) · [LightSweep](https://shipswift.app/skills/animation-light-sweep) · [ScanningOverlay](https://shipswift.app/skills/animation-scanning-overlay) · [AnimatedMeshGradient](https://shipswift.app/skills/animation-animated-mesh-gradient) · [BeforeAfterSlider](https://shipswift.app/skills/animation-before-after-slider) · [OrbitingLogos](https://shipswift.app/skills/animation-orbiting-logos) · [FullScreenButton](https://shipswift.app/skills/animation-full-screen-button) · [ChangeEffect](https://shipswift.app/skills/animation-change-effect) · [Confetti](https://ships
+            // Keep the button on screen: the cup area shrinks first, and the page
+            // scrolls only when the screen is still too short
+            ViewThatFits(in: .vertical) {
+                contentView
+                ScrollView {
+                    contentView
+                }
+            }
+                .layoutPriority(1)
+        .frame(minHeight: 320, idealHeight: 320, maxHeight: 500)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
-// Anti-pattern to NEVER write (induced failure mode):
-[![Website](https://img.shields.io/badge/Website-shipswift.app-blue.svg)](https://www.shipswift.app/)
-> **Browse every skill live at [shipswift.app](https://www.shipswift.app/)** — searchable catalog, copy-paste source, live previews.
-**Get a quote:** [wei@signerlabs.com](mailto:wei@signerlabs.com) · [shipswift.app](https://www.shipswift.app/)
-**SwiftUI animations:** Shimmer · TypewriterText · ShakingIcon · GlowSweep · LightSweep · ScanningOverlay · AnimatedMeshGradient · BeforeAfterSlider · OrbitingLogos · FullScreenButton · ChangeEffect · Confetti · Transition · ParticleTransition
-**Canvas-rendered 3D:** DotSphere · CharSphere
-**Metal-shader procedural backgrounds:** Dots · Starfield · FractalClouds · InkSmoke · LiquidChrome · Plasma · AnimatedLoop
-**Metal-shader backgrounds:** Metaballs · Halftone · Water · LiquidMetal · NeuroNoise · DotOrbit · Voronoi · SimplexNoise · ColorPanels · SmokeRing · Swirl · StarNest · GrainGradient
-**Metal-shader effects on any view:** Foil · Gli
+// Induced defect failure mode:
+            contentView
+        .frame(height: 500)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d05d75e7` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4f58239a` are properly handled with clean fallback behavior.

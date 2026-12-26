@@ -21945,3 +21945,8 @@
 | `CYCLE-20261226-CZ4Y` | `2026-12-26T06:25:59.266Z` | `ClickHouse/ClickHouse` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16004` | Yes (`c544e4aa...`) |
 | `CYCLE-20261226-CZT4` | `2026-12-26T06:26:00.136Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16005` | Yes (`4395a783...`) |
 | `CYCLE-20261226-5503` | `2026-12-26T06:47:53.236Z` | `duongductrong/Snapzy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16006` | Yes (`9ef5eeae...`) |
+| `CYCLE-20261226-K5F8` | `2026-12-26T06:59:33.620Z` | `ArchiveBox/ArchiveBox` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16007` | Yes (`aeb73b20...`) |
+| `CYCLE-20261226-K75I` | `2026-12-26T06:59:35.862Z` | `signerlabs/ShipSwift` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16008` | Yes (`006a72d3...`) |
+| `CYCLE-20261226-KE31` | `2026-12-26T06:59:44.845Z` | `tursodatabase/turso` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16009` | Yes (`6c1725f0...`) |
+| `CYCLE-20261226-PMST` | `2026-12-26T07:03:49.421Z` | `aome510/spotify-player` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16010, Rule 16011, Rule 16012` | Yes (`6e86cc8f...`) |
+| `CYCLE-2026-12-26-PROJ-EVOLVE` | `2026-12-26T07:04:22.435Z` | `aome510-spotify-player` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-FC48C46A` [Domain H] | Yes (`c6864c79...`) |

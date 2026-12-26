@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-26T06:48:05.046Z",
-  "total_verified_learnings": 9419,
+  "last_updated": "2026-12-26T07:04:31.030Z",
+  "total_verified_learnings": 9420,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 41180,
+  "total_items": 41200,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113015,25 +113015,25 @@
       "item_id": "domain_intelligence-technical-construction-intelligence-tursodatabase-turso-core-invariants",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-turso-technical-construction-intelligence-tursodatabase-turso-core.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-limbo-technical-construction-intelligence-tursodatabase-turso-core.md",
       "title": "Technical Construction Intelligence: tursodatabase/turso Core Invariants",
       "repository": "tursodatabase/turso",
-      "source_version": "13d878c7",
-      "content_hash": "3d8d317f58e3e69ea6c4c54afd3325a44791b5a735b4fa6882daf4bea7a35fcf",
+      "source_version": "c1021adc",
+      "content_hash": "cc67571335fb734b97c5377d30edb29be06fdb33cbb055a028ba11c697a6af9b",
       "domain_letter": "H",
-      "persisted_at": "2026-12-25T03:30:22.726Z"
+      "persisted_at": "2026-12-26T06:59:45.619Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tursodatabase-turso": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tursodatabase-turso",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/tursodatabase-turso-verification-protocol-empirical-defect-shield-for-tursodatab.md",
+      "relative_path": "08_VERIFICATION/tursodatabase-limbo-verification-protocol-empirical-defect-shield-for-tursodatab.md",
       "title": "Verification Protocol: Empirical Defect Shield for tursodatabase/turso",
       "repository": "tursodatabase/turso",
-      "source_version": "13d878c7",
-      "content_hash": "a2fda30c0808b576d76ac41a75ffb87d6325eaf93682858bed70faa2ef7bac0a",
+      "source_version": "c1021adc",
+      "content_hash": "44edc812a61a03215c785bbae32f305cdbc4ec496c43f771fe301a0e444d4758",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T03:30:23.232Z"
+      "persisted_at": "2026-12-26T06:59:45.982Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-altworld-hemmingway-1-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-altworld-hemmingway-1-learnings-core-invarian",
@@ -214577,13 +214577,13 @@
       "category": "HARVESTED_INTELLIGENCE_DOSSIER",
       "source": "tursodatabase/turso",
       "repository": "tursodatabase/turso",
-      "slug": "tursodatabase-turso",
+      "slug": "tursodatabase-limbo",
       "platform": "github",
-      "source_url": "https://github.com/tursodatabase/turso",
-      "source_version": "13d878c7",
-      "content_hash": "2ca527ebad35893fb5d9b87d9868f7b460e9ec358f88d388c47a59e49c82c5e5",
-      "dossier_path": "07_PROJECT_LEARNING/tursodatabase-turso-learnings.md",
-      "dossier_file": "07_PROJECT_LEARNING/tursodatabase-turso-learnings.md",
+      "source_url": "https://github.com/tursodatabase/limbo",
+      "source_version": "c1021adc",
+      "content_hash": "6c1725f0a11a7738bc9b2273fb7621669e03e6ea9d3381f5ef734682862c594a",
+      "dossier_path": "07_PROJECT_LEARNING/tursodatabase-limbo-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/tursodatabase-limbo-learnings.md",
       "promoted_rules": [
         {
           "number": 8367,
@@ -214854,6 +214854,11 @@
           "number": 15858,
           "title": "Merge 'antithesis: turn on the disk faults' from Mikaël Francoeur",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16009,
+          "title": "Merge 'postgres: support row_to_json of a subquery' from Jussi Saurio",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -214861,7 +214866,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-25T03:30:21.020Z",
+      "verified_at": "2026-12-26T06:59:44.369Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -281760,8 +281765,8 @@
       "slug": "archivebox-archivebox",
       "platform": "github",
       "source_url": "https://github.com/ArchiveBox/ArchiveBox",
-      "source_version": "f354d254",
-      "content_hash": "b6090a8ef78e0106c1344340cba27f1e63d9ad603686775128cfe4597ca60992",
+      "source_version": "c4f8b43f",
+      "content_hash": "aeb73b20b5a2ecd898710cb844ee308edc1e2fedffc234e97654896356468af9",
       "dossier_path": "07_PROJECT_LEARNING/archivebox-archivebox-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/archivebox-archivebox-learnings.md",
       "promoted_rules": [
@@ -281804,6 +281809,11 @@
           "number": 15225,
           "title": "Report unavailable provider personas separately from replay regressions",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16007,
+          "title": "Build archivebox.io with the shared Pages action after gallery verification [ski",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -281811,7 +281821,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-21T05:15:40.747Z",
+      "verified_at": "2026-12-26T06:59:33.118Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -281916,9 +281926,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for archivebox-archivebox-learnings",
       "repository": "archivebox-archivebox-learnings",
       "source_version": "HEAD",
-      "content_hash": "37c7f01d2ba5900872f39959e966f47ab70e85ec313c09070954a6d716647f40",
+      "content_hash": "4865fb82545f25e5ff8e11f737142218fd47f92e108b99826494214b3c79271a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T05:15:49.959Z"
+      "persisted_at": "2026-12-26T07:04:29.088Z"
     },
     "candidate_directive-core-require-create-on-the-schema-for-the-new-owner-of-alter-owner-to": {
       "item_id": "candidate_directive-core-require-create-on-the-schema-for-the-new-owner-of-alter-owner-to",
@@ -318643,8 +318653,8 @@
       "slug": "aome510-spotify-player",
       "platform": "github",
       "source_url": "https://github.com/aome510/spotify-player",
-      "source_version": "2cf53b5f",
-      "content_hash": "d2387de521ae14345c551b7508dd423b3405b58f109ea998acb1f4232773e4e2",
+      "source_version": "9bf5323b",
+      "content_hash": "6e86cc8fc41693c37c7e14f9c351abc7e1ab3ea435d77fc157a94c2c60cb85e9",
       "dossier_path": "07_PROJECT_LEARNING/aome510-spotify-player-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/aome510-spotify-player-learnings.md",
       "promoted_rules": [
@@ -318657,6 +318667,21 @@
           "number": 15725,
           "title": "integrated device URIs playback with patched librespot crates",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16010,
+          "title": "Route-Specific Semantic Filtering on API Fallback Chains",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16011,
+          "title": "Post-Mutation Local Cache Invalidation on Compound Sequence Failures",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16012,
+          "title": "Inactive Device Auto-Recovery State Invalidation Barrier",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -318664,7 +318689,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-24T07:15:05.745Z",
+      "verified_at": "2026-12-26T07:03:48.978Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -318706,10 +318731,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aome510-spotify-player-architecture-intelligence-aome510-spotify-player-core-inv.md",
       "title": "Architecture Intelligence: aome510/spotify-player Core Invariants",
       "repository": "aome510/spotify-player",
-      "source_version": "2cf53b5f",
-      "content_hash": "4d951e95d7ea1a89076521ebe7366bf112a34e59efcb372141309d35b7a737ae",
+      "source_version": "9bf5323b",
+      "content_hash": "77d07a4ed0d24e6bebe27c96ee271adf7a40be3593246100f541b7d5b6bef835",
       "domain_letter": "G",
-      "persisted_at": "2026-12-24T07:15:07.246Z"
+      "persisted_at": "2026-12-26T07:03:51.009Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-aome510-spotify-player": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-aome510-spotify-player",
@@ -318718,10 +318743,10 @@
       "relative_path": "08_VERIFICATION/aome510-spotify-player-verification-protocol-empirical-defect-shield-for-aome510.md",
       "title": "Verification Protocol: Empirical Defect Shield for aome510/spotify-player",
       "repository": "aome510/spotify-player",
-      "source_version": "2cf53b5f",
-      "content_hash": "35105fca7913a201c04c1f8e3b920084a85604e0aeebbef4f02c2af21a343d5d",
+      "source_version": "9bf5323b",
+      "content_hash": "7bde5a965a313dae5e2f8fa809a6f19d4fb31900faaa2592bd761321dc766660",
       "domain_letter": "K",
-      "persisted_at": "2026-12-24T07:15:07.681Z"
+      "persisted_at": "2026-12-26T07:03:51.689Z"
     },
     "rule-9280": {
       "learning_id": "rule-9280",
@@ -318757,9 +318782,9 @@
       "title": "Architecture Intelligence: aome510-spotify-player-learnings Core Invariants",
       "repository": "aome510-spotify-player-learnings",
       "source_version": "HEAD",
-      "content_hash": "d5e0ad7d5d63bc7d12a6a8c5a8ac6c612821e17e3b45ca595f853c7cb400e45a",
+      "content_hash": "d6533802acf1c2e0cdf1dacbb3c82ebf05e48473032e72ce2ee54b1ad8b6a1e1",
       "domain_letter": "G",
-      "persisted_at": "2026-12-24T07:15:18.599Z"
+      "persisted_at": "2026-12-26T07:04:24.425Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-aome510-spotify-player-learnin": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-aome510-spotify-player-learnin",
@@ -318769,9 +318794,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for aome510-spotify-player-learnings",
       "repository": "aome510-spotify-player-learnings",
       "source_version": "HEAD",
-      "content_hash": "196a6f34ea7d83bd8d4c1d14d7f688c5922beb37d90c0a7a8ff8d6f3b65ad8c8",
+      "content_hash": "9619363387e30280ce6a79fc491a3c33d80f259a654ffa5c89f1d522a6d2ebbc",
       "domain_letter": "K",
-      "persisted_at": "2026-12-24T07:15:19.028Z"
+      "persisted_at": "2026-12-26T07:04:25.188Z"
     },
     "rule-9281": {
       "learning_id": "rule-9281",
@@ -333128,10 +333153,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-archivebox-archivebox-architecture-intelligence-archivebox-archivebox-core-invar.md",
       "title": "Architecture Intelligence: ArchiveBox/ArchiveBox Core Invariants",
       "repository": "ArchiveBox/ArchiveBox",
-      "source_version": "55f43f37",
-      "content_hash": "5dc2ecf21282b400c1094dd7f9410a786d6a56084e9831c2631b2bb9c5d5a681",
+      "source_version": "c4f8b43f",
+      "content_hash": "5a1bdd86d13dbae100cab51ff2eefd8dede79b8a892cfb5e252f6810080e69ff",
       "domain_letter": "G",
-      "persisted_at": "2026-12-03T01:57:22.517Z"
+      "persisted_at": "2026-12-26T06:59:34.450Z"
     },
     "rule-9593": {
       "learning_id": "rule-9593",
@@ -333179,9 +333204,9 @@
       "title": "Architecture Intelligence: archivebox-archivebox-learnings Core Invariants",
       "repository": "archivebox-archivebox-learnings",
       "source_version": "HEAD",
-      "content_hash": "7feb4c2ec951a15dc0c224aff25e7c92c54a62820e06800527552e2710a5fc66",
+      "content_hash": "9cea30991f112a5e5ecad7e7d531d5d5e7726b9c5d9b82ea42f3adb0173b0a88",
       "domain_letter": "G",
-      "persisted_at": "2026-12-03T01:57:37.632Z"
+      "persisted_at": "2026-12-26T07:04:28.666Z"
     },
     "domain_intelligence-content-information-intelligence-vcaesar-riot-learnings-core-invariants": {
       "item_id": "domain_intelligence-content-information-intelligence-vcaesar-riot-learnings-core-invariants",
@@ -580065,6 +580090,279 @@
       "content_hash": "f84a606f23593f90ae6ed0cc5d140b7520a75361137e5ce2a9a51c021d7efd06",
       "domain_letter": "H",
       "persisted_at": "2026-12-26T06:47:58.572Z"
+    },
+    "rule-16007": {
+      "learning_id": "rule-16007",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16007,
+      "title": "Build archivebox.io with the shared Pages action after gallery verification [ski",
+      "source_url": "https://github.com/ArchiveBox/ArchiveBox",
+      "source_version": "c4f8b43f",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-26T06:59:33.118Z"
+    },
+    "candidate_directive-build-archivebox-io-with-the-shared-pages-action-after-gallery-verification-ski": {
+      "item_id": "candidate_directive-build-archivebox-io-with-the-shared-pages-action-after-gallery-verification-ski",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-QGRR-build-archivebox-io-with-the-shared-pages-action-after-gallery-verification-ski.md",
+      "title": "Build archivebox.io with the shared Pages action after gallery verification [ski",
+      "repository": "archivebox-archivebox-learnings",
+      "source_version": "HEAD",
+      "content_hash": "f3ceb1328f36877b0feda90eb1b3aaf83952c1e14637ea4a7b2fdefe8203645e",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-26T07:04:28.264Z"
+    },
+    "learn-github-signerlabs-shipswift": {
+      "learning_id": "learn-github-signerlabs-shipswift",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "signerlabs/ShipSwift",
+      "repository": "signerlabs/ShipSwift",
+      "slug": "signerlabs-shipswift",
+      "platform": "github",
+      "source_url": "https://github.com/signerlabs/ShipSwift",
+      "source_version": "4f58239a",
+      "content_hash": "006a72d32f42b046593f10620443bc7cf463ee0b39b43cc4cf7b7ee4ede5b6c2",
+      "dossier_path": "07_PROJECT_LEARNING/signerlabs-shipswift-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/signerlabs-shipswift-learnings.md",
+      "promoted_rules": [
+        {
+          "number": 16008,
+          "title": "keep the Add to Cart button reachable on iPhone",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-26T06:59:35.321Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "rule-16008": {
+      "learning_id": "rule-16008",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16008,
+      "title": "keep the Add to Cart button reachable on iPhone",
+      "source_url": "https://github.com/signerlabs/ShipSwift",
+      "source_version": "4f58239a",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-26T06:59:35.321Z"
+    },
+    "candidate_directive-keep-the-add-to-cart-button-reachable-on-iphone": {
+      "item_id": "candidate_directive-keep-the-add-to-cart-button-reachable-on-iphone",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-K7FV-keep-the-add-to-cart-button-reachable-on-iphone.md",
+      "title": "keep the Add to Cart button reachable on iPhone",
+      "repository": "signerlabs/ShipSwift",
+      "source_version": "4f58239a",
+      "content_hash": "94642ef8ec37c321bf21ba68a88780f74c1cdcf5155d4b00fb8b9de5eebc502c",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-26T06:59:36.236Z"
+    },
+    "domain_intelligence-design-intelligence-signerlabs-shipswift-core-invariants": {
+      "item_id": "domain_intelligence-design-intelligence-signerlabs-shipswift-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-signerlabs-shipswift-design-intelligence-signerlabs-shipswift-core-invariants.md",
+      "title": "Design Intelligence: signerlabs/ShipSwift Core Invariants",
+      "repository": "signerlabs/ShipSwift",
+      "source_version": "4f58239a",
+      "content_hash": "29eaeafc503319abdbc29f78f913f41f898f88a276b4726048575d5db589494c",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-26T06:59:36.596Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-signerlabs-shipswift": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-signerlabs-shipswift",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/signerlabs-shipswift-verification-protocol-empirical-defect-shield-for-signerlab.md",
+      "title": "Verification Protocol: Empirical Defect Shield for signerlabs/ShipSwift",
+      "repository": "signerlabs/ShipSwift",
+      "source_version": "4f58239a",
+      "content_hash": "970c8f67c11284c657efa8e56e74dd2490531203d117584ab016c8d721d5973d",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-26T06:59:36.976Z"
+    },
+    "rule-16009": {
+      "learning_id": "rule-16009",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16009,
+      "title": "Merge 'postgres: support row_to_json of a subquery' from Jussi Saurio",
+      "source_url": "https://github.com/tursodatabase/limbo",
+      "source_version": "c1021adc",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-26T06:59:44.369Z"
+    },
+    "candidate_directive-merge-postgres-support-row_to_json-of-a-subquery-from-jussi-saurio": {
+      "item_id": "candidate_directive-merge-postgres-support-row_to_json-of-a-subquery-from-jussi-saurio",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-KEDH-merge-postgres-support-row_to_json-of-a-subquery-from-jussi-saurio.md",
+      "title": "Merge 'postgres: support row_to_json of a subquery' from Jussi Saurio",
+      "repository": "tursodatabase/turso",
+      "source_version": "c1021adc",
+      "content_hash": "0b929614598bba0415c94e73f2e17cbba375961cf0e6a02b6927a0afc52c98a3",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-26T06:59:45.223Z"
+    },
+    "rule-16010": {
+      "learning_id": "rule-16010",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16010,
+      "title": "Route-Specific Semantic Filtering on API Fallback Chains",
+      "source_url": "https://github.com/aome510/spotify-player",
+      "source_version": "9bf5323b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-26T07:03:48.978Z"
+    },
+    "rule-16011": {
+      "learning_id": "rule-16011",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16011,
+      "title": "Post-Mutation Local Cache Invalidation on Compound Sequence Failures",
+      "source_url": "https://github.com/aome510/spotify-player",
+      "source_version": "9bf5323b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-26T07:03:48.978Z"
+    },
+    "rule-16012": {
+      "learning_id": "rule-16012",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16012,
+      "title": "Inactive Device Auto-Recovery State Invalidation Barrier",
+      "source_url": "https://github.com/aome510/spotify-player",
+      "source_version": "9bf5323b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-26T07:03:48.978Z"
+    },
+    "candidate_directive-route-specific-semantic-filtering-on-api-fallback-chains": {
+      "item_id": "candidate_directive-route-specific-semantic-filtering-on-api-fallback-chains",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-QCSR-route-specific-semantic-filtering-on-api-fallback-chains.md",
+      "title": "Route-Specific Semantic Filtering on API Fallback Chains",
+      "repository": "aome510-spotify-player-learnings",
+      "source_version": "HEAD",
+      "content_hash": "78327229adaac89623ca46a99c3e5c97f2c507ae5bb7cc8cec32b333d8e2004a",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-26T07:04:23.116Z"
+    },
+    "candidate_directive-post-mutation-local-cache-invalidation-on-compound-sequence-failures": {
+      "item_id": "candidate_directive-post-mutation-local-cache-invalidation-on-compound-sequence-failures",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-QCSR-post-mutation-local-cache-invalidation-on-compound-sequence-failures.md",
+      "title": "Post-Mutation Local Cache Invalidation on Compound Sequence Failures",
+      "repository": "aome510-spotify-player-learnings",
+      "source_version": "HEAD",
+      "content_hash": "93b3fbfc4352d3f107cd1d1a023d6a4391e8cbaa7cc6c51327e747e07657d9ca",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-26T07:04:23.580Z"
+    },
+    "candidate_directive-inactive-device-auto-recovery-state-invalidation-barrier": {
+      "item_id": "candidate_directive-inactive-device-auto-recovery-state-invalidation-barrier",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-QCSS-inactive-device-auto-recovery-state-invalidation-barrier.md",
+      "title": "Inactive Device Auto-Recovery State Invalidation Barrier",
+      "repository": "aome510-spotify-player-learnings",
+      "source_version": "HEAD",
+      "content_hash": "87882f62015fa71f193b09673115c754430f6e96297719f2d64bc105836cf16f",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-26T07:04:23.976Z"
+    },
+    "agent_contract-agent-contract-aome510-spotify-player-autonomous-specialist-persona": {
+      "item_id": "agent_contract-agent-contract-aome510-spotify-player-autonomous-specialist-persona",
+      "artifact_type": "agent_contract",
+      "target_folder": "02_AGENT_INTELLIGENCE",
+      "relative_path": "02_AGENT_INTELLIGENCE/aome510-spotify-player-agent-contract-aome510-spotify-player-autonomous-speciali.md",
+      "title": "Agent Contract: aome510/spotify-player Autonomous Specialist Persona",
+      "repository": "aome510/spotify-player",
+      "source_version": "9bf5323b",
+      "content_hash": "5759d05d4aa877d9a3ef6824a99027328b5761b536eee6cb62e267700d786e88",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-26T07:03:51.358Z"
+    },
+    "agent_contract-agent-contract-aome510-spotify-player-learnings-autonomous-specialist-persona": {
+      "item_id": "agent_contract-agent-contract-aome510-spotify-player-learnings-autonomous-specialist-persona",
+      "artifact_type": "agent_contract",
+      "target_folder": "02_AGENT_INTELLIGENCE",
+      "relative_path": "02_AGENT_INTELLIGENCE/aome510-spotify-player-learnings-agent-contract-aome510-spotify-player-learnings.md",
+      "title": "Agent Contract: aome510-spotify-player-learnings Autonomous Specialist Persona",
+      "repository": "aome510-spotify-player-learnings",
+      "source_version": "HEAD",
+      "content_hash": "012dfc87ba13742a43e87c5a8da431bc9087785e84885e834bcacff96983f3cf",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-26T07:04:24.816Z"
+    },
+    "candidate_directive-sworderview-keep-the-add-to-cart-button-reachable-on-iphone": {
+      "item_id": "candidate_directive-sworderview-keep-the-add-to-cart-button-reachable-on-iphone",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-QIB1-sworderview-keep-the-add-to-cart-button-reachable-on-iphone.md",
+      "title": "SWOrderView): keep the Add to Cart button reachable on iPhone",
+      "repository": "signerlabs-shipswift-learnings",
+      "source_version": "HEAD",
+      "content_hash": "7988b5f95aafe457788de509c3f65cf2c1a1d576838add6d6e07252f16a37d9c",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-26T07:04:30.254Z"
+    },
+    "domain_intelligence-design-intelligence-signerlabs-shipswift-learnings-core-invariants": {
+      "item_id": "domain_intelligence-design-intelligence-signerlabs-shipswift-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-signerlabs-shipswift-learnings-design-intelligence-signerlabs-shipswift-learning.md",
+      "title": "Design Intelligence: signerlabs-shipswift-learnings Core Invariants",
+      "repository": "signerlabs-shipswift-learnings",
+      "source_version": "HEAD",
+      "content_hash": "92c917f607b32c38204ade81c76d26abd93b09ac0044c15749d17c30cca3df40",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-26T07:04:30.639Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-signerlabs-shipswift-learnings": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-signerlabs-shipswift-learnings",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/signerlabs-shipswift-learnings-verification-protocol-empirical-defect-shield-for.md",
+      "title": "Verification Protocol: Empirical Defect Shield for signerlabs-shipswift-learnings",
+      "repository": "signerlabs-shipswift-learnings",
+      "source_version": "HEAD",
+      "content_hash": "3656b7617f3230cee42647cf05747571130dcac7e65cfc27a0648f21bf7135f0",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-26T07:04:31.030Z"
     }
   },
   "ai-builder-brain": {

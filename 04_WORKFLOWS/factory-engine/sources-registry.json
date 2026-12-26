@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-26T06:47:57.644Z",
-    "lastVerified": "2026-12-26T06:47:57.644Z",
+    "lastChecked": "2026-12-26T07:03:54.517Z",
+    "lastVerified": "2026-12-26T07:03:54.517Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -131,9 +131,9 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-26T05:50:52.900Z",
+    "lastChecked": "2026-12-26T06:59:39.818Z",
     "revisionIdentifier": "a397b067",
-    "lastVerified": "2026-12-26T05:50:52.900Z"
+    "lastVerified": "2026-12-26T06:59:39.818Z"
   },
   "sxyazi-yazi": {
     "name": "sxyazi/yazi",
@@ -649,9 +649,9 @@
   "kube-rs-kube": {
     "name": "kube",
     "officialUrl": "https://github.com/kube-rs/kube",
-    "lastChecked": "2026-12-24T23:29:48.022Z",
+    "lastChecked": "2026-12-26T06:59:32.214Z",
     "revisionIdentifier": "3dfbbd50",
-    "lastVerified": "2026-12-24T23:29:48.022Z"
+    "lastVerified": "2026-12-26T06:59:32.214Z"
   },
   "defguard-defguard": {
     "name": "defguard",
@@ -1952,12 +1952,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "tailscale-tailscale": {
-    "name": "tailscale/tailscale",
+    "name": "tailscale",
     "officialUrl": "https://github.com/tailscale/tailscale",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-25T23:20:39.212Z",
-    "lastVerified": "2026-12-25T23:20:39.212Z",
+    "lastChecked": "2026-12-26T06:59:35.297Z",
+    "lastVerified": "2026-12-26T06:59:35.297Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-tailscale-tailscale",
@@ -1966,7 +1966,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "b3c6c817"
   },
   "databendlabs-databend": {
     "name": "databendlabs/databend",
@@ -4100,14 +4101,14 @@
     "officialUrl": "https://github.com/aome510/spotify-player",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-24T07:15:04.163Z",
-    "lastVerified": "2026-12-24T07:15:04.163Z",
+    "lastChecked": "2026-12-26T06:59:29.630Z",
+    "lastVerified": "2026-12-26T06:59:29.630Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-aome510-spotify-player",
-    "contentHash": "d2387de521ae14345c551b7508dd423b3405b58f109ea998acb1f4232773e4e2",
-    "promotedRulesCount": 1,
-    "recentFixesCount": 6,
+    "contentHash": "6e86cc8fc41693c37c7e14f9c351abc7e1ab3ea435d77fc157a94c2c60cb85e9",
+    "promotedRulesCount": 3,
+    "recentFixesCount": 3,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -6840,14 +6841,14 @@
     "officialUrl": "https://github.com/tursodatabase/limbo",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-24T20:56:26.109Z",
-    "lastVerified": "2026-12-24T20:56:26.109Z",
+    "lastChecked": "2026-12-26T06:59:43.197Z",
+    "lastVerified": "2026-12-26T06:59:43.197Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-tursodatabase-turso",
-    "contentHash": "dba2821450c5fbafaf3d830b394504d5a2a9578b1a0feab65c82fdba3df9d4a6",
+    "contentHash": "6c1725f0a11a7738bc9b2273fb7621669e03e6ea9d3381f5ef734682862c594a",
     "promotedRulesCount": 1,
-    "recentFixesCount": 6,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -10404,6 +10405,40 @@
     "contentHash": "9ef5eeaee3ee5e969486ec90b7c7802d6cb34e401775f61fbc07682870c21582",
     "promotedRulesCount": 1,
     "recentFixesCount": 2,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "archivebox-archivebox": {
+    "name": "ArchiveBox/ArchiveBox",
+    "officialUrl": "https://github.com/ArchiveBox/ArchiveBox",
+    "sourceType": "github",
+    "technology": "Python",
+    "lastChecked": "2026-12-26T06:59:31.769Z",
+    "lastVerified": "2026-12-26T06:59:31.769Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-archivebox-archivebox",
+    "contentHash": "aeb73b20b5a2ecd898710cb844ee308edc1e2fedffc234e97654896356468af9",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 2,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "signerlabs-shipswift": {
+    "name": "signerlabs/ShipSwift",
+    "officialUrl": "https://github.com/signerlabs/ShipSwift",
+    "sourceType": "github",
+    "technology": "Swift",
+    "lastChecked": "2026-12-26T06:59:33.959Z",
+    "lastVerified": "2026-12-26T06:59:33.959Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-signerlabs-shipswift",
+    "contentHash": "006a72d32f42b046593f10620443bc7cf463ee0b39b43cc4cf7b7ee4ede5b6c2",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"

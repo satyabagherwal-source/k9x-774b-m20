@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-26T06:47:53.253Z",
+  "last_updated": "2026-12-26T07:03:49.433Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -7386,14 +7386,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-aome510-spotify-player",
-      "content_hash": "d2387de521ae14345c551b7508dd423b3405b58f109ea998acb1f4232773e4e2",
-      "verified_at": "2026-12-24T07:15:06.287Z",
+      "content_hash": "6e86cc8fc41693c37c7e14f9c351abc7e1ab3ea435d77fc157a94c2c60cb85e9",
+      "verified_at": "2026-12-26T07:03:49.433Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-24T07:15:06.287Z"
+      "last_updated": "2026-12-26T07:03:49.433Z"
     },
     "react-native-device-info/react-native-device-info": {
       "repository": "react-native-device-info/react-native-device-info",
@@ -9516,14 +9516,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-tursodatabase-turso",
-      "content_hash": "2ca527ebad35893fb5d9b87d9868f7b460e9ec358f88d388c47a59e49c82c5e5",
-      "verified_at": "2026-12-25T03:30:21.719Z",
+      "content_hash": "6c1725f0a11a7738bc9b2273fb7621669e03e6ea9d3381f5ef734682862c594a",
+      "verified_at": "2026-12-26T06:59:44.860Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-25T03:30:21.719Z"
+      "last_updated": "2026-12-26T06:59:44.860Z"
     },
     "carbon-design-system/carbon": {
       "repository": "carbon-design-system/carbon",
@@ -13806,14 +13806,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-signerlabs-shipswift",
-      "content_hash": "6c24125c0f4ee0f4c991f2e776ee010d1d377e11dbb421da4d95e43a89eaea80",
-      "verified_at": "2026-11-13T02:32:07.033Z",
+      "content_hash": "006a72d32f42b046593f10620443bc7cf463ee0b39b43cc4cf7b7ee4ede5b6c2",
+      "verified_at": "2026-12-26T06:59:35.875Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-13T02:32:07.033Z"
+      "last_updated": "2026-12-26T06:59:35.875Z"
     },
     "scrapy-plugins/scrapy-zyte-api": {
       "repository": "scrapy-plugins/scrapy-zyte-api",
@@ -13971,14 +13971,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-archivebox-archivebox",
-      "content_hash": "b6090a8ef78e0106c1344340cba27f1e63d9ad603686775128cfe4597ca60992",
-      "verified_at": "2026-12-21T05:15:41.329Z",
+      "content_hash": "aeb73b20b5a2ecd898710cb844ee308edc1e2fedffc234e97654896356468af9",
+      "verified_at": "2026-12-26T06:59:33.633Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-21T05:15:41.329Z"
+      "last_updated": "2026-12-26T06:59:33.633Z"
     },
     "buriy/python-readability": {
       "repository": "buriy/python-readability",

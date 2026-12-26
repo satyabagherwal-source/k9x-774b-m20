@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-26T06:48:04.233Z",
-  "total_records": 4823,
+  "last_updated": "2026-12-26T07:04:30.639Z",
+  "total_records": 4826,
   "domains": {
     "A": {
       "total": 62,
@@ -1714,7 +1714,7 @@
       ]
     },
     "F": {
-      "total": 230,
+      "total": 232,
       "record_ids": [
         "DOM-F-C060CCE1",
         "DOM-F-83D565C2",
@@ -1945,7 +1945,9 @@
         "domain_intelligence-design-intelligence-mohamedrejeb-compose-rich-editor-learnings-core-invariants",
         "DOM-F-C6777A90",
         "domain_intelligence-design-intelligence-sheprd-labs-sheprd-core-invariants",
-        "domain_intelligence-design-intelligence-sheprd-labs-sheprd-learnings-core-invariants"
+        "domain_intelligence-design-intelligence-sheprd-labs-sheprd-learnings-core-invariants",
+        "domain_intelligence-design-intelligence-signerlabs-shipswift-core-invariants",
+        "domain_intelligence-design-intelligence-signerlabs-shipswift-learnings-core-invariants"
       ]
     },
     "G": {
@@ -2668,7 +2670,7 @@
       ]
     },
     "H": {
-      "total": 1312,
+      "total": 1313,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3981,7 +3983,8 @@
         "domain_intelligence-technical-construction-intelligence-authelia-authelia-core-invariants",
         "domain_intelligence-technical-construction-intelligence-authelia-authelia-learnings-core-invariants",
         "domain_intelligence-technical-construction-intelligence-joreilly-confetti-core-invariants",
-        "domain_intelligence-technical-construction-intelligence-joreilly-confetti-learnings-core-invariants"
+        "domain_intelligence-technical-construction-intelligence-joreilly-confetti-learnings-core-invariants",
+        "DOM-H-FC48C46A"
       ]
     },
     "I": {
@@ -11032,10 +11035,10 @@
       "record_id": "domain_intelligence-technical-construction-intelligence-tursodatabase-turso-core-invariants",
       "domain_letter": "H",
       "title": "Technical Construction Intelligence: tursodatabase/turso Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-turso-technical-construction-intelligence-tursodatabase-turso-core.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-limbo-technical-construction-intelligence-tursodatabase-turso-core.md",
       "repository": "tursodatabase/turso",
-      "content_hash": "3d8d317f58e3e69ea6c4c54afd3325a44791b5a735b4fa6882daf4bea7a35fcf",
-      "created_at": "2026-12-25T03:30:22.726Z"
+      "content_hash": "cc67571335fb734b97c5377d30edb29be06fdb33cbb055a028ba11c697a6af9b",
+      "created_at": "2026-12-26T06:59:45.619Z"
     },
     "DOM-D-991F9C3C": {
       "record_id": "DOM-D-991F9C3C",
@@ -34759,8 +34762,8 @@
       "title": "Architecture Intelligence: aome510/spotify-player Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aome510-spotify-player-architecture-intelligence-aome510-spotify-player-core-inv.md",
       "repository": "aome510/spotify-player",
-      "content_hash": "4d951e95d7ea1a89076521ebe7366bf112a34e59efcb372141309d35b7a737ae",
-      "created_at": "2026-12-24T07:15:07.246Z"
+      "content_hash": "77d07a4ed0d24e6bebe27c96ee271adf7a40be3593246100f541b7d5b6bef835",
+      "created_at": "2026-12-26T07:03:51.009Z"
     },
     "domain_intelligence-architecture-intelligence-aome510-spotify-player-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-aome510-spotify-player-learnings-core-invariants",
@@ -34768,8 +34771,8 @@
       "title": "Architecture Intelligence: aome510-spotify-player-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aome510-spotify-player-learnings-architecture-intelligence-aome510-spotify-playe.md",
       "repository": "aome510-spotify-player-learnings",
-      "content_hash": "d5e0ad7d5d63bc7d12a6a8c5a8ac6c612821e17e3b45ca595f853c7cb400e45a",
-      "created_at": "2026-12-24T07:15:18.599Z"
+      "content_hash": "d6533802acf1c2e0cdf1dacbb3c82ebf05e48473032e72ce2ee54b1ad8b6a1e1",
+      "created_at": "2026-12-26T07:04:24.425Z"
     },
     "domain_intelligence-quality-verification-intelligence-clastix-kamaji-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-clastix-kamaji-core-invariants",
@@ -38718,8 +38721,8 @@
       "title": "Architecture Intelligence: ArchiveBox/ArchiveBox Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-archivebox-archivebox-architecture-intelligence-archivebox-archivebox-core-invar.md",
       "repository": "ArchiveBox/ArchiveBox",
-      "content_hash": "5dc2ecf21282b400c1094dd7f9410a786d6a56084e9831c2631b2bb9c5d5a681",
-      "created_at": "2026-12-03T01:57:22.517Z"
+      "content_hash": "5a1bdd86d13dbae100cab51ff2eefd8dede79b8a892cfb5e252f6810080e69ff",
+      "created_at": "2026-12-26T06:59:34.450Z"
     },
     "domain_intelligence-content-information-intelligence-vcaesar-riot-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-vcaesar-riot-core-invariants",
@@ -38736,8 +38739,8 @@
       "title": "Architecture Intelligence: archivebox-archivebox-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-archivebox-archivebox-learnings-architecture-intelligence-archivebox-archivebox-.md",
       "repository": "archivebox-archivebox-learnings",
-      "content_hash": "7feb4c2ec951a15dc0c224aff25e7c92c54a62820e06800527552e2710a5fc66",
-      "created_at": "2026-12-03T01:57:37.632Z"
+      "content_hash": "9cea30991f112a5e5ecad7e7d531d5d5e7726b9c5d9b82ea42f3adb0173b0a88",
+      "created_at": "2026-12-26T07:04:28.666Z"
     },
     "domain_intelligence-content-information-intelligence-vcaesar-riot-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-vcaesar-riot-learnings-core-invariants",
@@ -87768,6 +87771,58 @@
       "repository": "dragonflydb-dragonfly-learnings",
       "content_hash": "6d1efadf4b35dedcba928a66dc0e7955b9ef909aa97a4eca7cde98bf473424e0",
       "created_at": "2026-12-26T05:51:03.504Z"
+    },
+    "domain_intelligence-design-intelligence-signerlabs-shipswift-core-invariants": {
+      "record_id": "domain_intelligence-design-intelligence-signerlabs-shipswift-core-invariants",
+      "domain_letter": "F",
+      "title": "Design Intelligence: signerlabs/ShipSwift Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-signerlabs-shipswift-design-intelligence-signerlabs-shipswift-core-invariants.md",
+      "repository": "signerlabs/ShipSwift",
+      "content_hash": "29eaeafc503319abdbc29f78f913f41f898f88a276b4726048575d5db589494c",
+      "created_at": "2026-12-26T06:59:36.596Z"
+    },
+    "DOM-H-FC48C46A": {
+      "record_id": "DOM-H-FC48C46A",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [],
+      "title": "Inactive Integrated Device Playback Command Lockout (BUG-DEVICE-02)",
+      "content": "Contextual HTTP error routing requires inspecting both the response status code AND the request route path. Inactive resource representations (`404`) on session-dependent endpoints must trigger local session recreation or explicit device activation, not identity-fallback escalation.",
+      "content_hash": "c6864c79a4bfa2a0cdcb4239a3ff7c8d9f1533f4ea50e020242fcd868b10746b",
+      "summary": "Failure to distinguish between missing endpoints vs missing active devices, combined with blind retry chaining and inability to reconcile lo -> Contextual HTTP error routing requires inspecting both the response status code AND the request route path. Inactive resource representation",
+      "provenance": {
+        "source_uri": "project://aome510-spotify-player/aome510-spotify-player-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-26T07:03:54.688Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (aome510-spotify-player)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Commit `cc79af12`, Issue #1102."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-26T07:04:22.366Z"
+    },
+    "domain_intelligence-design-intelligence-signerlabs-shipswift-learnings-core-invariants": {
+      "record_id": "domain_intelligence-design-intelligence-signerlabs-shipswift-learnings-core-invariants",
+      "domain_letter": "F",
+      "title": "Design Intelligence: signerlabs-shipswift-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-signerlabs-shipswift-learnings-design-intelligence-signerlabs-shipswift-learning.md",
+      "repository": "signerlabs-shipswift-learnings",
+      "content_hash": "92c917f607b32c38204ade81c76d26abd93b09ac0044c15749d17c30cca3df40",
+      "created_at": "2026-12-26T07:04:30.639Z"
     }
   }
 }

@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-26T04:35:43.198Z",
+  "updated_at": "2026-12-26T07:04:22.430Z",
   "statistics": {
-    "total_nodes": 1237,
+    "total_nodes": 1238,
     "total_edges": 436,
     "domain_distribution": {
       "D": 587,
       "M": 1,
-      "H": 334,
+      "H": 335,
       "J": 43,
       "K": 111,
       "L": 35,
@@ -27578,6 +27578,28 @@
       ],
       "created_at": "2026-12-26T04:35:43.197Z",
       "updated_at": "2026-12-26T04:35:43.197Z"
+    },
+    "DOM-H-FC48C46A": {
+      "id": "DOM-H-FC48C46A",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Inactive Integrated Device Playback Command Lockout (BUG-DEVICE-02)",
+      "summary": "Failure to distinguish between missing endpoints vs missing active devices, combined with blind retry chaining and inability to reconcile lo -> Contextual HTTP error routing requires inspecting both the response status code AND the request route path. Inactive resource representation",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://aome510-spotify-player/aome510-spotify-player-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-26T07:03:54.688Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (aome510-spotify-player)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence"
+      ],
+      "created_at": "2026-12-26T07:04:22.430Z",
+      "updated_at": "2026-12-26T07:04:22.430Z"
     }
   },
   "edges": [
