@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-26T09:26:30.336Z",
-  "total_records": 4838,
+  "last_updated": "2026-12-26T09:52:14.107Z",
+  "total_records": 4841,
   "domains": {
     "A": {
       "total": 62,
@@ -2677,7 +2677,7 @@
       ]
     },
     "H": {
-      "total": 1314,
+      "total": 1317,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3992,7 +3992,10 @@
         "domain_intelligence-technical-construction-intelligence-joreilly-confetti-core-invariants",
         "domain_intelligence-technical-construction-intelligence-joreilly-confetti-learnings-core-invariants",
         "DOM-H-FC48C46A",
-        "DOM-H-2C1F546E"
+        "DOM-H-2C1F546E",
+        "domain_intelligence-technical-construction-intelligence-baai-bge-small-en-v1-5-core-invariants",
+        "DOM-H-5A62A4A5",
+        "domain_intelligence-technical-construction-intelligence-hf-baai-bge-small-en-v1-5-learnings-core-inv"
       ]
     },
     "I": {
@@ -12309,8 +12312,8 @@
       "title": "Technical Construction Intelligence: expo/expo Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-expo-expo-technical-construction-intelligence-expo-expo-core-invariants.md",
       "repository": "expo/expo",
-      "content_hash": "e06d82252584bab0f7bd77380ddff8ccbf1ac6a40dbeaaddffcb800c7a131b4f",
-      "created_at": "2026-12-23T17:45:44.745Z"
+      "content_hash": "ca6f6fe46f24b15aac0801f3072d8d4f209f6b0467be109d221be052c53426b4",
+      "created_at": "2026-12-26T09:49:20.422Z"
     },
     "domain_intelligence-technical-construction-intelligence-kucherenko-jscpd-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-kucherenko-jscpd-learnings-core-invariants",
@@ -12336,8 +12339,8 @@
       "title": "Technical Construction Intelligence: expo-expo-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-expo-expo-learnings-technical-construction-intelligence-expo-expo-learnings-core.md",
       "repository": "expo-expo-learnings",
-      "content_hash": "4f7d7de40fb2414d7afef5912dafc463f3ca838b555d71a89f3dd5ad3eafc185",
-      "created_at": "2026-12-23T17:46:03.100Z"
+      "content_hash": "46de70cdc7772c96f93111092a914465008cda032b70c211869fb12c2bbbada4",
+      "created_at": "2026-12-26T09:52:10.809Z"
     },
     "domain_intelligence-research-knowledge-intelligence-alissonerdx-bfs-best-face-swap-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-alissonerdx-bfs-best-face-swap-core-invariants",
@@ -85934,8 +85937,8 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-zseven-w-openpencil-learnings-quality-verification-intelligence-zseven-w-openpen.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "4b78fe4868243ec0d032189e1b053522c03112bc56a38c2fa21da9be6cca0107",
-      "created_at": "2026-12-26T09:26:30.336Z"
+      "content_hash": "3f997d52e05ac4b409791addd7c62b15255f2ed7081ba77f5719c4d086b7772d",
+      "created_at": "2026-12-26T09:52:14.107Z"
     },
     "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar": {
       "record_id": "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar",
@@ -88109,6 +88112,58 @@
       "confidence": 1,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-26T09:26:19.845Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-baai-bge-small-en-v1-5-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-baai-bge-small-en-v1-5-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: BAAI/bge-small-en-v1.5 Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-baai-bge-small-en-v1-5-technical-construction-intelligence-baai-bge-small-en-.md",
+      "repository": "BAAI/bge-small-en-v1.5",
+      "content_hash": "f71735fd58f891c55fa52b08e6d664826cbac2275d0a0a7d621afb2e57cf0c3b",
+      "created_at": "2026-12-26T09:51:18.294Z"
+    },
+    "DOM-H-5A62A4A5": {
+      "record_id": "DOM-H-5A62A4A5",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [],
+      "title": "Cross-Batch Token Dimension Mismatch and CUDA Kernel Traps (BUG-BGE-01)",
+      "content": "Absolute position embeddings must be strictly guarded at the API gateway layer with non-negotiable hard clipping to `max_position_embeddings`.",
+      "content_hash": "609a769285809b5f06d41f5e0ded63bf09b57cfc6592e8415e456ebd83fc9dda",
+      "summary": "The absolute position embedding table `word_embeddings` is sized strictly at `[512, 384]`. Sequence token indices `512` and above resulted i -> Absolute position embeddings must be strictly guarded at the API gateway layer with non-negotiable hard clipping to `max_position_embeddings",
+      "provenance": {
+        "source_uri": "project://hf-baai-bge-small-en-v1.5/hf-baai-bge-small-en-v1.5-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-26T09:51:22.615Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-baai-bge-small-en-v1.5)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "`config.json` specifies `\"max_position_embeddings\": 512`, `\"position_embedding_type\": \"absolute\"`."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-26T09:52:04.372Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-hf-baai-bge-small-en-v1-5-learnings-core-inv": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-hf-baai-bge-small-en-v1-5-learnings-core-inv",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: hf-baai-bge-small-en-v1.5-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-baai-bge-small-en-v1-5-learnings-technical-construction-intelligence-hf-baai-.md",
+      "repository": "hf-baai-bge-small-en-v1.5-learnings",
+      "content_hash": "bf044945fe86d6737e512cb962f9f53922f13dc5532d32649476eb5d33a60caa",
+      "created_at": "2026-12-26T09:52:06.607Z"
     }
   }
 }

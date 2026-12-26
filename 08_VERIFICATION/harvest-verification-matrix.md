@@ -21970,3 +21970,6 @@
 | `CYCLE-2026-12-26-PROJ-EVOLVE` | `2026-12-26T09:24:31.554Z` | `hf-cross-encoder-ms-marco-minilm-l6-v2` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-F-743E1B95` [Domain F] | Yes (`5b3d6041...`) |
 | `CYCLE-2026-12-26-PROJ-EVOLVE` | `2026-12-26T09:25:18.989Z` | `laurent22-joplin` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-F-86B26974` [Domain F] | Yes (`b918f49d...`) |
 | `CYCLE-2026-12-26-PROJ-EVOLVE` | `2026-12-26T09:26:19.937Z` | `laurent22-joplin` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-9F279207` [Domain K] | Yes (`d96d95a3...`) |
+| `CYCLE-20261226-MGPC` | `2026-12-26T09:49:19.248Z` | `expo/expo` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16027` | Yes (`8f5a960e...`) |
+| `CYCLE-20261226-OZUM` | `2026-12-26T09:51:17.374Z` | `BAAI/bge-small-en-v1.5` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16028, Rule 16029` | Yes (`f76c50af...`) |
+| `CYCLE-2026-12-26-PROJ-EVOLVE` | `2026-12-26T09:52:04.509Z` | `hf-baai-bge-small-en-v1.5` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-5A62A4A5` [Domain H] | Yes (`609a7692...`) |

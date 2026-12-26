@@ -22003,3 +22003,6 @@ Every entry in this ledger must capture:
 | `learn-dom-f-743e1b95` | `project://hf-cross-encoder-ms-marco-minilm-l6-v2` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-cross-encoder-ms-marco-minilm-l6-v2-learnings.md` | 2026-12-26T09:24:31.554Z |
 | `learn-dom-f-86b26974` | `project://laurent22-joplin` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/laurent22-joplin-learnings.md` | 2026-12-26T09:25:18.989Z |
 | `learn-dom-k-9f279207` | `project://laurent22-joplin` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/laurent22-joplin-learnings.md` | 2026-12-26T09:26:19.937Z |
+| `learn-github-expo-expo` | `https://github.com/expo/expo` | `097750f8` | Multi-dimensional audit evidence | 2026-12-26T09:49:19.255Z |
+| `learn-huggingface-baai-bge-small-en-v1-5` | `https://huggingface.co/BAAI/bge-small-en-v1.5` | `hf-baai-bg` | Multi-dimensional audit evidence | 2026-12-26T09:51:17.382Z |
+| `learn-dom-h-5a62a4a5` | `project://hf-baai-bge-small-en-v1.5` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-baai-bge-small-en-v1.5-learnings.md` | 2026-12-26T09:52:04.509Z |

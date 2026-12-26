@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-26T09:26:30.964Z",
+  "last_updated": "2026-12-26T09:52:14.616Z",
   "total_verified_learnings": 9421,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 41238,
+  "total_items": 41246,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "f5270a6b4fa0f07c2cab7b38d140ae00fc618ad96739e6d7ca40fd5e2f361c04",
+      "content_hash": "9acc7c15387edb093ad0a1928dc9b6e55885132f1f4ca9f7726ab0d6e9509f74",
       "domain_letter": "K",
-      "persisted_at": "2026-12-26T09:26:30.964Z"
+      "persisted_at": "2026-12-26T09:52:14.616Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -114842,10 +114842,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-expo-expo-technical-construction-intelligence-expo-expo-core-invariants.md",
       "title": "Technical Construction Intelligence: expo/expo Core Invariants",
       "repository": "expo/expo",
-      "source_version": "c12cbfd2",
-      "content_hash": "e06d82252584bab0f7bd77380ddff8ccbf1ac6a40dbeaaddffcb800c7a131b4f",
+      "source_version": "097750f8",
+      "content_hash": "ca6f6fe46f24b15aac0801f3072d8d4f209f6b0467be109d221be052c53426b4",
       "domain_letter": "H",
-      "persisted_at": "2026-12-23T17:45:44.745Z"
+      "persisted_at": "2026-12-26T09:49:20.422Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-expo-expo": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-expo-expo",
@@ -114854,10 +114854,10 @@
       "relative_path": "08_VERIFICATION/expo-expo-verification-protocol-empirical-defect-shield-for-expo-expo.md",
       "title": "Verification Protocol: Empirical Defect Shield for expo/expo",
       "repository": "expo/expo",
-      "source_version": "c12cbfd2",
-      "content_hash": "be33bf209eb023509c552532f11be84e5081f13d5cf4133d1e14ca74795fa7d3",
+      "source_version": "097750f8",
+      "content_hash": "4d7b4a112bfaf67208a5bd3be7df5679114519ce24e0b325e36f51db6039936b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T17:45:45.163Z"
+      "persisted_at": "2026-12-26T09:49:21.057Z"
     },
     "domain_intelligence-technical-construction-intelligence-kucherenko-jscpd-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-kucherenko-jscpd-learnings-core-invariants",
@@ -114903,9 +114903,9 @@
       "title": "Technical Construction Intelligence: expo-expo-learnings Core Invariants",
       "repository": "expo-expo-learnings",
       "source_version": "HEAD",
-      "content_hash": "4f7d7de40fb2414d7afef5912dafc463f3ca838b555d71a89f3dd5ad3eafc185",
+      "content_hash": "46de70cdc7772c96f93111092a914465008cda032b70c211869fb12c2bbbada4",
       "domain_letter": "H",
-      "persisted_at": "2026-12-23T17:46:03.100Z"
+      "persisted_at": "2026-12-26T09:52:10.809Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-expo-expo-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-expo-expo-learnings",
@@ -114915,9 +114915,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for expo-expo-learnings",
       "repository": "expo-expo-learnings",
       "source_version": "HEAD",
-      "content_hash": "1c85233bff1d9e628ed5876658e3b83aa364d396d97e34f5be359cdd6c3df1a1",
+      "content_hash": "36f45621c60a41f6a79e938426b7adc76b218bd2f83014438216f6a90e4045ad",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T17:46:03.519Z"
+      "persisted_at": "2026-12-26T09:52:11.323Z"
     },
     "domain_intelligence-research-knowledge-intelligence-alissonerdx-bfs-best-face-swap-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-alissonerdx-bfs-best-face-swap-core-invariants",
@@ -295537,8 +295537,8 @@
       "slug": "expo-expo",
       "platform": "github",
       "source_url": "https://github.com/expo/expo",
-      "source_version": "c12cbfd2",
-      "content_hash": "2c39b404c968e0b810d115a9205668eaa43d2fc2e26a660519e86171ae8831b4",
+      "source_version": "097750f8",
+      "content_hash": "8f5a960e0e52281d81651fc81d384ef55000a7e41ffbd38cf69f53013bf5a374",
       "dossier_path": "07_PROJECT_LEARNING/expo-expo-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/expo-expo-learnings.md",
       "promoted_rules": [
@@ -295621,6 +295621,11 @@
           "number": 15651,
           "title": "[location][android][next] Refactor handles",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16027,
+          "title": "[ui][iOS] Fix a crash when RNHostView changes size during an animation",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -295628,7 +295633,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-23T17:45:43.156Z",
+      "verified_at": "2026-12-26T09:49:18.612Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -306271,7 +306276,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/BAAI/bge-small-en-v1.5",
       "source_version": "hf-baai-bge-small-en-v1.5",
-      "content_hash": "e532a46dd7facb1fcb9e2508b0790329075529366b3a50cd6ae88c672a0881fa",
+      "content_hash": "f76c50afaae03b2cea4e3be134b2df8f58cc9aacd9f31c92d81b08c6ee4bebc3",
       "dossier_path": "07_PROJECT_LEARNING/hf-baai-bge-small-en-v1.5-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-baai-bge-small-en-v1.5-learnings.md",
       "promoted_rules": [
@@ -306289,6 +306294,16 @@
           "number": 11560,
           "title": "Absolute Position Clamping & Boundary Truncation Invariant",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16028,
+          "title": "Zero-Norm Clamping and Explicit Pooling Selection Invariant",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16029,
+          "title": "Truncation and Text Normalization Alignment Invariant",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -306296,7 +306311,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-23T17:26:44.390Z",
+      "verified_at": "2026-12-26T09:51:16.753Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -413108,9 +413123,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for BAAI/bge-small-en-v1.5",
       "repository": "BAAI/bge-small-en-v1.5",
       "source_version": "hf-baai-bge-small-en-v1.5",
-      "content_hash": "aa9f0aaa14cf7417254638a82cfc6baccfa3136d95ef8bf70a7515680027c9e3",
+      "content_hash": "bf2e9198b09d7d5a12ced6a36b017fc6f1c6b5fddb6c9ad0162afdcc42bcbb78",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T11:43:33.233Z"
+      "persisted_at": "2026-12-26T09:51:18.931Z"
     },
     "candidate_directive-enforce-cls-extraction-over-mean-pooling-in-asymmetric-bi-encoders": {
       "item_id": "candidate_directive-enforce-cls-extraction-over-mean-pooling-in-asymmetric-bi-encoders",
@@ -413168,9 +413183,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for hf-baai-bge-small-en-v1.5-learnings",
       "repository": "hf-baai-bge-small-en-v1.5-learnings",
       "source_version": "HEAD",
-      "content_hash": "8a204f139b30a616e998669fcaa5a33b430440578dcebbe71f5b65052ffd3d3a",
+      "content_hash": "cc4083aae98bc3200195622e05ee7c6c86d3f4e069d8b5879e7574d5b0fe3a78",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T11:43:37.849Z"
+      "persisted_at": "2026-12-26T09:52:07.153Z"
     },
     "candidate_directive-transcribe-fix-snapshot-resolver-when-the-checkout-path-contains-a-src-folder": {
       "item_id": "candidate_directive-transcribe-fix-snapshot-resolver-when-the-checkout-path-contains-a-src-folder",
@@ -569937,13 +569952,13 @@
       "item_id": "candidate_directive-agent-avoid-panicking-design-system-timer-outside-tokio-time-driver",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-T40A-agent-avoid-panicking-design-system-timer-outside-tokio-time-driver.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-Q74K-agent-avoid-panicking-design-system-timer-outside-tokio-time-driver.md",
       "title": "agent): avoid panicking design-system timer outside tokio time driver",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "8d7cda8e0260fafac7e6ab33024aaa3856f4c7b3b192ce3cf73bbe8051ae0a1e",
+      "content_hash": "9c5c0d2e2ccf21f514ec125933bc2bdb9e60ffbe87b999c95512734241c42474",
       "domain_letter": "K",
-      "persisted_at": "2026-12-26T09:26:29.771Z"
+      "persisted_at": "2026-12-26T09:52:13.461Z"
     },
     "domain_intelligence-quality-verification-intelligence-zseven-w-openpencil-learnings-core-invariants": {
       "item_id": "domain_intelligence-quality-verification-intelligence-zseven-w-openpencil-learnings-core-invariants",
@@ -569953,9 +569968,9 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "4b78fe4868243ec0d032189e1b053522c03112bc56a38c2fa21da9be6cca0107",
+      "content_hash": "3f997d52e05ac4b409791addd7c62b15255f2ed7081ba77f5719c4d086b7772d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-26T09:26:30.336Z"
+      "persisted_at": "2026-12-26T09:52:14.107Z"
     },
     "candidate_directive-dev-__rt-throttle": {
       "item_id": "candidate_directive-dev-__rt-throttle",
@@ -580932,6 +580947,108 @@
       "content_hash": "9ed5924edf7acde1e89ef19daaf1badcafa24f8721c736e6833e19f65d7e556f",
       "domain_letter": "H",
       "persisted_at": "2026-12-26T09:26:27.068Z"
+    },
+    "rule-16027": {
+      "learning_id": "rule-16027",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16027,
+      "title": "[ui][iOS] Fix a crash when RNHostView changes size during an animation",
+      "source_url": "https://github.com/expo/expo",
+      "source_version": "097750f8",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-26T09:49:18.612Z"
+    },
+    "candidate_directive-ui-ios-fix-a-crash-when-rnhostview-changes-size-during-an-animation": {
+      "item_id": "candidate_directive-ui-ios-fix-a-crash-when-rnhostview-changes-size-during-an-animation",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-Q4MA-ui-ios-fix-a-crash-when-rnhostview-changes-size-during-an-animation.md",
+      "title": "[ui][iOS] Fix a crash when RNHostView changes size during an animation",
+      "repository": "expo-expo-learnings",
+      "source_version": "HEAD",
+      "content_hash": "192b1b1efd625859d2d846b6d9a456f7c650bf5b77d6483aca031a8a79457a3c",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-26T09:52:10.211Z"
+    },
+    "rule-16028": {
+      "learning_id": "rule-16028",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16028,
+      "title": "Zero-Norm Clamping and Explicit Pooling Selection Invariant",
+      "source_url": "https://huggingface.co/BAAI/bge-small-en-v1.5",
+      "source_version": "hf-baai-bge-small-en-v1.5",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-26T09:51:16.753Z"
+    },
+    "rule-16029": {
+      "learning_id": "rule-16029",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16029,
+      "title": "Truncation and Text Normalization Alignment Invariant",
+      "source_url": "https://huggingface.co/BAAI/bge-small-en-v1.5",
+      "source_version": "hf-baai-bge-small-en-v1.5",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-26T09:51:16.753Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-baai-bge-small-en-v1-5-core-invariants": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-baai-bge-small-en-v1-5-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-baai-bge-small-en-v1-5-technical-construction-intelligence-baai-bge-small-en-.md",
+      "title": "Technical Construction Intelligence: BAAI/bge-small-en-v1.5 Core Invariants",
+      "repository": "BAAI/bge-small-en-v1.5",
+      "source_version": "hf-baai-bge-small-en-v1.5",
+      "content_hash": "f71735fd58f891c55fa52b08e6d664826cbac2275d0a0a7d621afb2e57cf0c3b",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-26T09:51:18.294Z"
+    },
+    "candidate_directive-zero-norm-clamping-and-explicit-pooling-selection-invariant": {
+      "item_id": "candidate_directive-zero-norm-clamping-and-explicit-pooling-selection-invariant",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-Q0UY-zero-norm-clamping-and-explicit-pooling-selection-invariant.md",
+      "title": "Zero-Norm Clamping and Explicit Pooling Selection Invariant",
+      "repository": "hf-baai-bge-small-en-v1.5-learnings",
+      "source_version": "HEAD",
+      "content_hash": "94e357c8f73501e8e09989f5ed53aef8f9f18983d9351ffb8394dd8d8d7e2e6e",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-26T09:52:05.340Z"
+    },
+    "candidate_directive-truncation-and-text-normalization-alignment-invariant": {
+      "item_id": "candidate_directive-truncation-and-text-normalization-alignment-invariant",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-Q0UZ-truncation-and-text-normalization-alignment-invariant.md",
+      "title": "Truncation and Text Normalization Alignment Invariant",
+      "repository": "hf-baai-bge-small-en-v1.5-learnings",
+      "source_version": "HEAD",
+      "content_hash": "1fdd0fdef73af3b4dc66759cee694f5cf512ce82aafc18a7d783ce2764866bc7",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-26T09:52:05.990Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-hf-baai-bge-small-en-v1-5-learnings-core-inv": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-hf-baai-bge-small-en-v1-5-learnings-core-inv",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-baai-bge-small-en-v1-5-learnings-technical-construction-intelligence-hf-baai-.md",
+      "title": "Technical Construction Intelligence: hf-baai-bge-small-en-v1.5-learnings Core Invariants",
+      "repository": "hf-baai-bge-small-en-v1.5-learnings",
+      "source_version": "HEAD",
+      "content_hash": "bf044945fe86d6737e512cb962f9f53922f13dc5532d32649476eb5d33a60caa",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-26T09:52:06.607Z"
     }
   },
   "ai-builder-brain": {

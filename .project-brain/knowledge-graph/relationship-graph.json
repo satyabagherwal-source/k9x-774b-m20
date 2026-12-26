@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-26T09:26:19.932Z",
+  "updated_at": "2026-12-26T09:52:04.500Z",
   "statistics": {
-    "total_nodes": 1244,
+    "total_nodes": 1245,
     "total_edges": 438,
     "domain_distribution": {
       "D": 588,
       "M": 1,
-      "H": 336,
+      "H": 337,
       "J": 43,
       "K": 113,
       "L": 35,
@@ -27734,6 +27734,28 @@
       ],
       "created_at": "2026-12-26T09:26:19.932Z",
       "updated_at": "2026-12-26T09:26:19.932Z"
+    },
+    "DOM-H-5A62A4A5": {
+      "id": "DOM-H-5A62A4A5",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Cross-Batch Token Dimension Mismatch and CUDA Kernel Traps (BUG-BGE-01)",
+      "summary": "The absolute position embedding table `word_embeddings` is sized strictly at `[512, 384]`. Sequence token indices `512` and above resulted i -> Absolute position embeddings must be strictly guarded at the API gateway layer with non-negotiable hard clipping to `max_position_embeddings",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://hf-baai-bge-small-en-v1.5/hf-baai-bge-small-en-v1.5-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-26T09:51:22.615Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-baai-bge-small-en-v1.5)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence"
+      ],
+      "created_at": "2026-12-26T09:52:04.500Z",
+      "updated_at": "2026-12-26T09:52:04.500Z"
     }
   },
   "edges": [

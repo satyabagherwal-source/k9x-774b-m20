@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-26T09:23:52.051Z",
+  "last_updated": "2026-12-26T09:51:17.395Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -126,14 +126,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-baai-bge-small-en-v1-5",
-      "content_hash": "e532a46dd7facb1fcb9e2508b0790329075529366b3a50cd6ae88c672a0881fa",
-      "verified_at": "2026-12-23T17:26:44.851Z",
+      "content_hash": "f76c50afaae03b2cea4e3be134b2df8f58cc9aacd9f31c92d81b08c6ee4bebc3",
+      "verified_at": "2026-12-26T09:51:17.394Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-23T17:26:44.851Z"
+      "last_updated": "2026-12-26T09:51:17.394Z"
     },
     "hasaneyldrm/exercises-dataset": {
       "repository": "hasaneyldrm/exercises-dataset",
@@ -15516,14 +15516,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-expo-expo",
-      "content_hash": "2c39b404c968e0b810d115a9205668eaa43d2fc2e26a660519e86171ae8831b4",
-      "verified_at": "2026-12-23T17:45:43.744Z",
+      "content_hash": "8f5a960e0e52281d81651fc81d384ef55000a7e41ffbd38cf69f53013bf5a374",
+      "verified_at": "2026-12-26T09:49:19.267Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-23T17:45:43.744Z"
+      "last_updated": "2026-12-26T09:49:19.267Z"
     },
     "vercel/swr": {
       "repository": "vercel/swr",

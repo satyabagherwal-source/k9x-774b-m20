@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-26T09:23:52.046Z",
-  "total_cycles_completed": 20606,
-  "total_learnings_persisted": 20606,
-  "total_rules_promoted": 17334,
+  "last_updated": "2026-12-26T09:51:17.390Z",
+  "total_cycles_completed": 20608,
+  "total_learnings_persisted": 20608,
+  "total_rules_promoted": 17337,
   "history": [
-    {
-      "timestamp": "2026-12-25T03:04:24.110Z",
-      "repository": "meshtastic/Meshtastic-Android",
-      "learningId": "learn-github-meshtastic-meshtastic-android",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-25T03:16:04.067Z",
-      "repository": "fishaudio/drama-3",
-      "learningId": "learn-huggingface-fishaudio-drama-3",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-25T03:16:07.810Z",
       "repository": "oxc-project/oxc",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-26T09:23:52.046Z",
       "repository": "cross-encoder/ms-marco-MiniLM-L6-v2",
       "learningId": "learn-huggingface-cross-encoder-ms-marco-minilm-l6-v2",
+      "promotedRulesCount": 2,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-26T09:49:19.263Z",
+      "repository": "expo/expo",
+      "learningId": "learn-github-expo-expo",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-26T09:51:17.390Z",
+      "repository": "BAAI/bge-small-en-v1.5",
+      "learningId": "learn-huggingface-baai-bge-small-en-v1-5",
       "promotedRulesCount": 2,
       "status": "PROMOTED"
     }

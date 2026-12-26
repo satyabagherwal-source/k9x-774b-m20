@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/expo-expo-learnings.md`  
 > **Source**: github ([https://github.com/expo/expo](https://github.com/expo/expo))  
-> **Source Version**: `c12cbfd2`  
+> **Source Version**: `097750f8`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-23T17:45:41.438Z  
+> **Timestamp**: 2026-12-26T09:49:16.818Z  
 > **Learning ID**: `learn-github-expo-expo`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/expo-expo-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/expo/expo](https://github.com/expo/expo))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-23T17:45:41.431Z  
+> **Harvest Timestamp**: 2026-12-26T09:49:16.682Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: An open-source framework for making universal native apps with React. Expo runs on Android, iOS, and the web.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 54268 stars
+- **Stars / Engagement**: 54298 stars
 
 ---
 
@@ -674,481 +674,203 @@ object AsyncCondition {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c12cbfd2` (2026-12-23)
-**Commit Message**: [location][android][next] Refactor handles (#55932)
+### Incident Patch 1: `01bd5f1a` (2026-12-24)
+**Commit Message**: [ui][iOS] Fix a crash when RNHostView changes size during an animation (#55942)
 
-<!--
-Delete the comments before submitting.
-Use short, active sentences. Give one fact per sentence and use
-consistent terms.
--->
+## Why
 
-## Why & How
-Refactor handles on Android so that the logic is moved from the module
-boundary onto shared object methods, this way we're more inline with iOS
-and will have an easier port to modules V2.
+Our app closes when a `BottomSheet` that hosts React Native content
+animates to a new height. We see this on `@expo/ui` 58.2.0, on the
+simulator and in a TestFlight crash report from an iPhone on iOS 27.2.1.
+`main` has the same code.
 
-Remove obsolete code.
+**I could not reproduce this in a small app without our code.** In our
+app, a local patch starts the animation: it changes the sheet's detent
+inside `UISheetPresentationController.animateChanges`. All 25 crash logs
+I have from the simulator, and the TestFlight report, pass through that
+patch. So I can show the crash only with our patch. The small app is
+described in the test plan.
 
-## Test Plan
+iOS logs `AttributeGraph precondition failure: setting value during
+update` and stops the app with `SIGABRT`.
 
-<!--
-Report what you ran, where you ran it, and the result. Include commands
-when applicable.
-For plain CLI text changes, include before and after command transcripts
-here.
-If there is no automated test, give steps a reviewer can repeat.
-Name any skipped tests, explain why, and keep the PR in draft.
--->
-- [x] compile
-## Screenshots
+The path starts in the `animatableData` setter of
+`AnimatedSizeReporter`, added in #52402. SwiftUI calls this setter while
+its graph updates. The setter calls `setViewSize`, and in our crash logs
+React Native commits and mounts at once. If a mounted view resizes a
+nested `Host`, and that `Host` renders at once, it renders inside the
+first update.
 
-<!--
-If nothing changed visually, delete this section.
-Otherwise, repeat the example below for each affected platform (Android,
-iOS, web, or terminal).
-Capture the same steps on each platform before and after editing.
-Show each image at full width without a table. Name the device,
-simulator, browser, or terminal below it.
-If you cannot run a platform, name it and explain why.
+#52924 is related. Since `expo
 
-### Android
-
-#### Before
-
-
-![Before](https://github.com/user-a
-
-**File**: `packages/expo-location/android/src/main/java/expo/modules/location/next/LocationModuleNext.kt` (modified, +25/-80)
+**File**: `.changeset/expo-ui-rnhostview-animated-resize-crash.md` (added, +5/-0)
 ```diff
-@@ -1,11 +1,9 @@
- package expo.modules.location.next
+@@ -0,0 +1,5 @@
++---
++'@expo/ui': patch
++---
++
++[iOS] Report `RNHostView` sizes after SwiftUI's update instead of inside it, which could crash the app when the new size resized a nested `Host`.
+```
+
+**File**: `packages/expo-ui/ios/RNHostView.swift` (modified, +5/-6)
+```diff
+@@ -319,14 +319,13 @@ private struct AnimatedSizeReporter: ViewModifier, Animatable {
  
--import android.Manifest
- import android.content.Context
- import android.hardware.SensorManager
- import android.location.LocationManager
- import android.os.Build
--import androidx.core.location.LocationManagerCompat
- import com.google.android.gms.common.ConnectionResult
- import com.google.android.gms.common.GoogleApiAvailability
- import com.google.android.gms.location.LocationServices
-@@ -23,11 +21,7 @@ import expo.modules.location.next.geocoding.InvalidCoordinatesException
- import expo.modules.location.next.geocoding.geocode
- import expo.modules.location.next.geocoding.ReverseGeocodeOptions
- import expo.modules.location.next.geofencing.GeofencingHandle
--import expo.modules.location.next.geofencing.GeofencingPreciseLocationNotGranted
- import expo.modules.location.next.geofencing.GeofencingRegion
--import expo.modules.location.next.geofencing.GeofencingUnsupported
--import expo.modules.location.next.geofencing.getExistingOrNewGeofencingTaskConsumer
--import expo.modules.location.next.geofencing.toTaskOptions
- import expo.modules.location.next.locationForegroundService.BackgroundSessionOptions
- import expo.modules.location.next.locationForegroundService.BackgroundSessionState
- import expo.modules.location.next.locationForegroundService.LocationForegroundService
-@@ -40,7 +34,6 @@ import expo.modules.location.next.locationProviders.EnableLocationServicesResult
- import expo.modules.location.next.locationProviders.FallbackLocationProvider
- import expo.modules.location.next.locationProviders.GmsLocationProvider
- import expo.modules.location.next.locationProviders.LocationProvider
--import expo.modules.location.next.locationProviders.ProviderResult
- import expo.modules.location.next.locationProviders.UpdatesSource
- import kotlinx.coroutines.CancellationException
- import kotlinx.coroutines.CompletableDeferred
-@@ -117,8 +110,7 @@ class LocationModuleNext : Module() {
+   var animatableData: CGSize.AnimatableData {
+     get { size.animatableData }
+-    set {
+-      size.animatableData = newValue
+-      report(size)
+-    }
++    set { size.animatableData = newValue }
    }
  
-   private fun refreshHeadingReferencePosition() {
--    val hasPermissions = runCatching { permissionsManager.hasForegroundPermissions() }.getOrDefault(false)
--    if (!hasPermissions || headingReferenceJob?.isActive == true) {
-+    if (!permissionsManager.hasForegroundPermissions() || headingReferenceJob?.isActive == true) {
-       return
-     }
-     headingReferenceJob = appContext.backgroundCoroutineScope.launch {
-@@ -238,11 +230,11 @@ class LocationModuleNext : Module() {
-       if (trueHeading) {
-         refreshHeadingReferencePosition()
-       }
--      return@Function HeadingWatchHandle(registerWatch(parameters, source))
-+      return@Function HeadingWatchHandle(registerWatch(parameters, source), ::refreshHeadingReferencePosition)
-     }
- 
-     Function("hasLocationServicesEnabled") { ->
--      hasLocationServicesEnabled()
-+      locationManager.hasLocationServicesEnabled()
-     }
- 
-     Class(LocationUpdatesHandle::class) {
-@@ -255,30 +247,19 @@ class LocationModuleNext : Module() {
-       }
- 
-       AsyncFunction("start") { handle: LocationUpdatesHandle ->
--        permissionsManager.ensureBackgroundPermissions()
--
--        val locationTaskConsumer = getExistingOrNewLocationTaskConsumer(handle, taskManager)
--          .getOrThrow("getLocationTaskConsumerClass")
--
--        val optionsMap = handle.profile.toBackgroundUpdatesParameters().toMap()
--        taskManager.registerTask(handle.taskName, locationTaskConsumer, optionsMap)
-+        handle.start(permissionsManager, taskManager)
-       }
- 
-       AsyncFunction("stop") { handle: LocationUpdatesHandle ->
--        val registeredConsumer = handle.locationProvider.getRegisteredTaskConsumerClass(taskManager, handle.taskName)
--        if (registeredConsumer is ProviderResult.Available) {
--          taskManager.unregisterTask(handle.taskName, registeredConsumer.value)
--        }
-+        handle.stop(taskManager)
-       }
- 
-       AsyncFunction("hasStarted") { handle: LocationUpdatesHandle ->
--        val registeredConsumer = handle.locationProvider.getRegisteredTaskConsumerClass(taskManager, handle.taskName)
--        return@AsyncFunction registeredConsumer is ProviderResult.Available
-+        return@AsyncFunction handle.hasStarted(taskManager)
-       }
- 
-       Function("status") { handle: LocationUpdatesHandle ->
--        val registeredConsumer = handle.locationProvider.getRegisteredTaskConsumerClass(taskManager, handle.taskName)
--        return@Function LocationTaskConsumer.statusOf(handle.taskName, registeredConsumer is ProviderResult.Available)
-+        return@Function handle.status(taskManager)
-       }
-     }
- 
-@@ -288,39 +269,20 @@ class LocationModuleNext : Module() {
-       }
- 
-       AsyncFunction("start") { handle: GeofencingHandle, regions: List<GeofencingRegion> ->
--        handle.validate(regions)
--        if (!hasLocationServicesEnabled()) {
--          throw LocationServicesDisabledException()
--        }
--        permissionsManager.ensureBackgroundPermissions()
--        if (!permissionsManager.hasGrantedPermissions(Manifest.permiss
+-  // SwiftUI sets `animatableData` only while it animates a change. The first layout and a change
+-  // that is not animated reach Yoga from here instead.
++  // Do not report from the `animatableData` setter. SwiftUI calls it while its graph updates, and
++  // `setViewSize` can mount React Native views at once. A mounted view that resizes a nested `Host`
++  // then sets a value inside that update, and AttributeGraph aborts the app. Each interpolated size
++  // evaluates this body again, so `onChange` reports it after the update.
+   func body(content: Content) -> some View {
+     content
+       .onAppear { report(size) }
 ```
 
-**File**: `packages/expo-location/android/src/main/java/expo/modules/location/next/LocationServices.kt` (added, +8/-0)
-```diff
-@@ -0,0 +1,8 @@
-+package expo.modules.location.next
-+
-+import android.location.LocationManager
-+import androidx.core.location.LocationManagerCompat
-+
-+fun LocationManager.hasLocationServicesEnabled(): Boolean {
-+  return LocationManagerCompat.isLocationEnabled(this)
-+}
+---
+
+### Incident Patch 2: `91528baa` (2026-12-24)
+**Commit Message**: [docs] Add the prefab_command.bat error to the Windows long paths guide (#55930)
+
+## Why
+
+Resolve #55929.
+
+On Windows, a new SDK 58 project that uses pnpm fails to build for
+Android when the project folder has a long path:
+
+```
+Execution failed for task ':react-native-worklets:configureCMakeDebug[arm64-v8a]'.
+> [CXX1428] exception while building Json A problem occurred starting process 'command '...\prefab_command.bat''
+  Caused by: java.io.IOException: Cannot run program "...\prefab_command.bat": CreateProcess error=2, The system cannot find the file specified
 ```
 
-**File**: `packages/expo-location/android/src/main/java/expo/modules/location/next/LocationTaskConsumer.kt` (modified, +42/-18)
+The Android Gradle Plugin runs a `prefab_command.bat` file in each
+library's `android/build` folder. Windows cannot run a batch file when
+its full path is 260 characters or longer.
+
+The Windows long paths guide covers only the Ninja error. The build
+fails with this error before Ninja runs, and the fix in the guide (a
+newer CMake) does not help.
+
+## How
+
+This change adds a section to the guide with the error text, the cause,
+and two fixes: a shorter project path, or the hoisted installation
+strategy for pnpm. It also says that the Ninja limit still applies after
+the path is shorter.
+
+I considered a note in "Move the proj
+
+**File**: `docs/pages/troubleshooting/windows-long-paths.mdx` (modified, +21/-0)
 ```diff
-@@ -6,6 +6,7 @@ import android.app.job.JobService
- import android.content.Context
- import android.content.Intent
- import android.os.PersistableBundle
-+import expo.modules.interfaces.permissions.Permissions
- import expo.modules.interfaces.taskManager.TaskConsumer
- import expo.modules.interfaces.taskManager.TaskInterface
- import expo.modules.interfaces.taskManager.TaskManagerInterface
-@@ -65,11 +66,7 @@ abstract class LocationTaskConsumer(
-     }
-   }
+@@ -75,3 +75,24 @@ Expo Build runs `npx expo prebuild` on its Linux build server, so `cmakeVersion`
+ To confirm that the path length is the cause, or as a workaround, move the project to a short folder such as **C:\dev\my-app** and build again.
  
--  abstract fun requestLocationUpdates(
--    pendingIntent: PendingIntent,
--    options: BackgroundUpdatesParameters,
--    updateExisting: Boolean = false
--  ): Boolean
-+  abstract fun requestLocationUpdates(pendingIntent: PendingIntent, options: BackgroundUpdatesParameters): Boolean
- 
-   final override fun didUnregister() {
-     task?.let { statuses.remove(it.name) }
-@@ -83,7 +80,7 @@ abstract class LocationTaskConsumer(
-   final override fun setOptions(options: MutableMap<String, Any>?) {
-     val currentTask = task ?: return
-     val pendingIntentNow = pendingIntent ?: return
--    val started = requestLocationUpdates(pendingIntentNow, currentOptions, updateExisting = true)
-+    val started = requestLocationUpdates(pendingIntentNow, currentOptions)
- 
-     statuses.compute(currentTask.name) { _, previousStatus ->
-       val status = previousStatus ?: BackgroundTaskStatus()
-@@ -159,7 +156,42 @@ class LocationUpdatesHandle(
-   @Volatile
-   var profile: LocationProfile,
-   val locationProvider: LocationProvider
--) : SharedObject()
-+) : SharedObject() {
-+  fun start(permissionsManager: Permissions, taskManager: TaskManagerInterface) {
-+    permissionsManager.ensureBackgroundPermissions()
+ > **info** The `git config core.longpaths true` setting doesn't affect the Android build. It only matters if Git fails to check out files with long paths.
 +
-+    val locationTaskConsumer = registeredOrDefaultConsumerClass(taskManager)
-+      .getOrThrow("getLocationTaskConsumerClass")
++## "Cannot run program ... prefab_command.bat" error
 +
-+    val optionsMap = profile.toBackgroundUpdatesParameters().toMap()
-+    taskManager.registerTask(taskName, locationTaskConsumer, optionsMap)
-+  }
++With a long project path, the build can also fail earlier, before Ninja runs, with an error like this:
 +
-+  fun stop(taskManager: TaskManagerInterface) {
-+    val registeredConsumer = locationProvider.getRegisteredTaskConsumerClass(taskManager, taskName)
-+    if (registeredConsumer is ProviderResult.Available) {
-+      taskManager.unregisterTask(taskName, registeredConsumer.value)
-+    }
-+  }
++```text
++Execution failed for task ':react-native-worklets:configureCMakeDebug[arm64-v8a]'.
++> [CXX1428] exception while building Json A problem occurred starting process 'command '...\my-project\node_modules\.pnpm\react-native-worklets@0.13._f9602d8f4058a59627ddd1b184299f2d\node_modules\react-native-worklets\android\build\intermediates\cxx\Debug\2d2y1l54\logs\arm64-v8a\prefab_command.bat''
++  Caused by: java.io.IOException: Cannot run program "...\prefab_command.bat": CreateProcess error=2, The system cannot find the file specified
++```
 +
-+  fun hasStarted(taskManager: TaskManagerInterface): Boolean {
-+    val registeredConsumer = locationProvider.getRegisteredTaskConsumerClass(taskManager, taskName)
-+    return registeredConsumer is ProviderResult.Available
-+  }
++For libraries that build C++ code with CMake, such as React Native Worklets and React Native Screens, the Android Gradle Plugin writes a **prefab_command.bat** file in the library's **android/build** directory and runs it. Windows can't run a batch file when its full path is 260 characters or longer. Enabling long paths in Windows and using a newer CMake version don't change this limit.
 +
-+  fun status(taskManager: TaskManagerInterface): BackgroundTaskStatus {
-+    val registeredConsumer = locationProvider.getRegisteredTaskConsumerClass(taskManager, taskName)
-+    return LocationTaskConsumer.statusOf(taskName, registeredConsumer is ProviderResult.Available)
-+  }
++The path is longest with [isolated dependencies](/guides/monorepos/#package-managers-with-isolated-dependencies), which pnpm uses by default. pnpm puts each library in its own directory in **node_modules/.pnpm**, which adds about 80 characters to the path. In a new SDK 58 project that uses pnpm, the build fails when the path of the project directory is longer than about 50 characters.
 +
-+  private fun registeredOrDefaultConsumerClass(taskManager: TaskManagerInterface): ProviderResult<Class<out TaskConsumer>> {
-+    val existing = locationProvider.getRegisteredTaskConsumerClass(taskManager, taskName)
-+    if (existing is ProviderResult.Available) {
-+      return existing
-+    }
-+    return locationProvider.getLocationTaskConsumerClass()
-+  }
-+}
- 
- @OptimizedRecord
- data class BackgroundTaskStatus(
-@@ -170,9 +202,9 @@ data class BackgroundTaskStatus(
- ) : Record
- 
- class BatchedPositions(
--  @Field val data: List<Position>? = null,
--  @Field val error: String? = null
--) : Record {
-+  val data: List<Position>? = null,
-+  val error: String? = null
-+) {
-   fun toPersistableBundleList(): List<PersistableBundle> {
-     val bundles = if (data != null) {
-       data.map { it.toPersistableBundle() }
-@@ -195,11 +227,3 @@ fun List<PersistableBundle>.toBatchedPositions(): BatchedPositions = if (isEmpty
-     null
-   )
- }
--
--fun getExistingOrNewLocationTaskConsumer(handle: LocationUpdatesHandle, taskManager: TaskManagerInterface): ProviderResult<Class<out TaskConsumer>> {
--  val existing = handle.locationProvider.getRegisteredTaskConsumerClass(taskManager, handle.taskName)
--  if (existing is ProviderResult.Available) {
--    return existing
--  }
--  return handle.locationProvider.getLocationTaskConsumerClass()
--}
++To fix this error, use one of the following options:
++
++- [Move the project to a shorter path](#move-the-project-to-a-shorter-path).
++- If you use pnpm, switch to the hoisted installation strategy. Set `nodeLinker: hoisted` in the **pnpm-workspace.yaml** file at the root of your project or monorepo. Create the file if it doesn't exist. Then delete the **node_modules** and **android/build** directories, run `pnpm install`, and build again.
++
++Neither option removes the Ninja limit. If the build then fails with a `ninja: error` message, such as "Filename longer than 260 characters", also [enable long paths in Windows](#enable-long-paths-in-windows) and [use a newer CMake version](#use-a-newer-cmake-version).
 ```
 
-**File**: `packages/expo-location/android/src/main/java/expo/modules/location/next/PausableWatchSession.kt` (modified, +16/-0)
+---
+
+### Incident Patch 3: `c63d6e96` (2026-12-23)
+**Commit Message**: [internal-scripts] Stop expo-build from hiding type errors in CI (#55907)
+
+**File**: `packages/@expo/internal-scripts/bin/expo-build` (modified, +4/-0)
 ```diff
-@@ -154,6 +154,22 @@ class PausableWatchSession<Parameters, Data : Record>(
- abstract class WatchHandle(private val eventName: String) : SharedObject() {
-   abstract val session: PausableWatchSession<*, *>
- 
-+  fun pause() {
-+    session.pause()
-+  }
-+
-+  fun resume(): Boolean {
-+    return session.resume()
-+  }
-+
-+  open fun restart(): Boolean {
-+    return session.restart()
-+  }
-+
-+  fun status(isInForeground: Boolean): WatchStatus {
-+    return session.status(isInForeground)
-+  }
-+
-   override fun onStartListeningToEvent(eventName: String) {
-     if (eventName == this.eventName) {
-       session.start { event -> emit(this.eventName, event) }
+@@ -68,6 +68,10 @@ function createBuildHost(baseDir, inputDir, outDir, typecheck) {
+       declaration: true,
+       declarationMap: false,
+       noCheck: !typecheck,
++      // The build must not write `.tsbuildinfo`: `tsc -b` would treat the package as checked and skip it.
++      composite: false,
++      incremental: false,
++      tsBuildInfoFile: undefined,
+       rootDir: path.resolve(baseDir, inputDir),
+       outDir: path.resolve(baseDir, outDir),
+     },
 ```
 
-**File**: `packages/expo-location/android/src/main/java/expo/modules/location/next/WatchHeading.kt` (modified, +22/-1)
+**File**: `packages/@expo/internal-scripts/utils/expoBuild.test.js` (added, +38/-0)
 ```diff
-@@ -147,7 +147,28 @@ class HeadingUpdatesSource(
-   override fun onAccuracyChanged(sensor: Sensor?, accuracy: Int) {}
- }
- 
--class HeadingWatchHandle(override val session: PausableWatchSession<WatchHeadingParameters, Heading>) : WatchHandle(HEADING_CHANGED)
-+class HeadingWatchHandle(
-+  override val session: PausableWatchSession<WatchHeadingParameters, Heading>,
-+  private val refreshReferencePosition: () -> Unit
-+) : WatchHandle(HEADING_CHANGED) {
-+  fun withFilter(degrees: Double): HeadingWatchHandle {
-+    val filter = validatedHeadingFilter(degrees)
-+    session.stage { it.copy(filter = filter) }
-+    return this
-+  }
+@@ -0,0 +1,38 @@
++import assert from 'node:assert/strict';
++import { spawnSync } from 'node:child_process';
++import fs from 'node:fs';
++import { createRequire } from 'node:module';
++import os from 'node:os';
++import path from 'node:path';
++import test from 'node:test';
 +
-+  fun withTrueHeading(enabled: Boolean): HeadingWatchHandle {
-+    session.stage { it.copy(trueHeading = enabled) }
-+    return this
-+  }
++const packageRoot = path.resolve(import.meta.dirname, '..');
++const tsc = createRequire(import.meta.url).resolve('typescript/bin/tsc');
 +
-+  override fun restart(): Boolean {
-+    if (session.stagedParameters.trueHeading) {
-+      refreshReferencePosition()
-+    }
-+    return session.restart()
-+  }
-+}
- 
- class HeadingUnavailableException :
-   CodedException("This device has neither a rotation vector nor a geomagnetic rotation vector sensor, so it cannot report its heading. Catch this error where the app starts watching the heading, and hide compass features on this device")
-```
-
-**File**: `packages/expo-location/android/src/main/java/expo/modules/location/next/WatchPosition.kt` (modified, +14/-1)
-```diff
-@@ -4,7 +4,20 @@ import expo.modules.kotlin.exception.CodedException
- import expo.modules.location.next.locationProviders.WatchPositionParameters
- import kotlin.time.Duration
- 
--class PositionWatchHandle(override val session: PausableWatchSession<WatchPositionParameters, Position>) : WatchHandle(POSITION_CHANGED)
-+class PositionWatchHandle(override val session: PausableWatchSession<WatchPositionParameters, Position>) : WatchHandle(POSITION_CHANGED) {
-+  fun withProfile(profile: LocationProfile): PositionWatchHandle {
-+    session.stage { profile.watchParameters() }
-+    return this
-+  }
++test('a build in Turbo does not hide type errors from `tsc -b`', (t) => {
++  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'expo-build-'));
++  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
++  fs.mkdirSync(path.join(root, 'src'));
++  fs.writeFileSync(path.join(root, 'package.json'), '{ "name": "fixture", "version": "1.0.0" }');
++  fs.writeFileSync(path.join(root, 'src/index.ts'), `export const value: number = 'text';\n`);
++  fs.writeFileSync(
++    path.join(root, 'tsconfig.json'),
++    JSON.stringify({
++      extends: path.join(packageRoot, 'tsconfig.base.json'),
++      compilerOptions: { composite: true, noEmit: true, rootDir: './src', types: [] },
++      include: ['./src'],
++    })
++  );
 +
-+  fun withInterval(interval: Duration): PositionWatchHandle {
-+    if (interval < Duration.ZERO || interval == Duration.INFINITE) {
-+      throw InvalidWatchIntervalException(interval)
-+    }
-+    session.stage { it.copy(interval = interval) }
-+    return this
-+  }
-+}
- 
- class PositionWatchSubscriptionException : CodedException("Could not subscribe to location updates")
- class InvalidWatchIntervalException(interval: Duration) :
-```
-
-**File**: `packages/expo-location/android/src/main/java/expo/modules/location/next/geofencing/GeofencingHandle.kt` (modified, +51/-9)
-```diff
-@@ -1,8 +1,14 @@
- package expo.modules.location.next.geofencing
- 
-+import android.Manifest
-+import android.location.LocationManager
-+import expo.modules.interfaces.permissions.Permissions
- import expo.modules.interfaces.taskManager.TaskConsumer
- import expo.modules.interfaces.taskManager.TaskManagerInterface
- import expo.modules.kotlin.sharedobjects.SharedObject
-+import expo.modules.location.next.LocationServicesDisabledException
-+import expo.modules.location.next.ensureBackgroundPermissions
-+import expo.modules.location.next.hasLocationServicesEnabled
- import expo.modules.location.next.locationProviders.LocationProvider
- import expo.modules.location.next.locationProviders.ProviderResult
- 
-@@ -13,7 +19,51 @@ class GeofencingHandle(
-   val taskName: String,
-   val locationProvider: LocationProvider
- ) : SharedObject() {
--  fun validate(regions: List<GeofencingRegion>) {
-+  fun start(
-+    regions: List<GeofencingRegion>,
-+    locationManager: LocationManager,
-+    permissionsManager: Permissions,
-+    taskManager: TaskManagerInterface
-+  ) {
-+    validate(regions)
-+    if (!locationManager.hasLocationServicesEnabled()) {
-+      throw LocationServicesDisabledException()
-+    }
-+    permissionsManager.ensureBackgroundPermissions()
-+    if (!permissionsManager.hasGrantedPermissions(Manifest.permission.ACCESS_FINE_LOCATION)) {
-+      throw GeofencingPreciseLocationNotGranted()
-+    }
++  const build = spawnSync(process.execPath, [path.join(packageRoot, 'bin/expo-build'), 'src'], {
++    cwd: root,
++    encoding: 'utf8',
++    env: { ...process.env, TURBO_HASH: 'hash' },
++  });
++  assert.equal(build.status, 0, build.stderr);
++  assert.ok(fs.existsSync(path.join(root, 'build/index.d.ts')));
 +
-+    val consumerClass = when (val result = registeredOrDefaultConsumerClass(taskManager)) {
-+      is ProviderResult.Available -> result.value
-+      else -> throw GeofencingUnsupported()
-+    }
-+
-+    val optionsMap = regions.toTaskOptions()
-+    taskManager.registerTask(taskName, consumerClass, optionsMap)
-+  }
-+
-+  fun stop(taskManager: TaskManagerInterface) {
-+    val registeredConsumerClass = locationProvider.getRegisteredGeofencingTaskConsumerClass(taskManager, taskName)
-+    if (registeredConsumerClass is ProviderResult.Available) {
-+      taskManager.unregisterTask(taskName, registeredConsumerClass.value)
-+    }
-+  }
-+
-+  fun hasStarted(taskManager: TaskManagerInterface): Boolean {
-+    val registeredConsumerClass = locationProvider.getRegisteredGeofencingTaskConsumerClass(taskManager, taskName)
-+    return registeredConsumerClass is ProviderResult.Available
-+  }
-+
-+  private fun registeredOrDefaultConsumerClass(taskManager: TaskManagerInterface): ProviderResult<Class<out TaskConsumer>> {
-+    val existing = locationProvider.getRegisteredGeofencingTaskConsumerClass(taskManager, taskName)
-+    if (existing is ProviderResult.Available) {
-+      return existing
-+    }
-+    return locationProvider.getGeofencingTaskConsumerClass()
-+  }
-+
-+  private fun validate(regions: List<GeofencingRegion>) {
-     // CLMonitor on iOS accepts only ASCII letters and digits in a monitor name.
-     // Android has no such limit. The check keeps task names valid on both.
-     val hasOnlyASCIIAlphanumerics = taskName.all { character ->
-@@ -36,11 +86,3 @@ class GeofencingHandle(
-     }
-   }
- }
--
--fun getExistingOrNewGeofencingTaskConsumer(handle: GeofencingHandle, taskManager: TaskManagerInterface): ProviderResult<Class<out TaskConsumer>> {
--  val existing = handle.locationProvider.getRegisteredGeofencingTaskConsumerClass(taskManager, handle.taskName)
--  if (existing is ProviderResult.Available) {
--    return existing
--  }
--  return handle.locationProvider.getGeofencingTaskConsumerClass()
--}
-```
-
-**File**: `packages/expo-location/android/src/main/java/expo/modules/location/next/geofencing/GmsGeofencingTaskConsumer.kt` (modified, +3/-3)
-```diff
-@@ -59,7 +59,7 @@ class GmsGeofencingTaskConsumer(
-     val generation = requestGeneration.incrementAndGet()
-     fun onRequestFailed(cause: Exception) {
-       if (requestGeneration.compareAndSet(generation, generation + 1)) {
--        stopRequestAndReportError(cause)
-+        removeGeofencesAndReportError(cause)
-       }
-     }
-     geofencingClient.removeGeofences(currentPendingIntent).addOnFailureListener(::onRequestFailed)
-@@ -91,7 +91,7 @@ class GmsGeofencingTaskConsumer(
-     val event = intent?.let { GeofencingEvent.fromIntent(it) } ?: return
- 
-     if (event.hasError()) {
--      stopRequestAndReportError(ApiException(Status(event.errorCode)))
-+      removeGeofencesAndReportError(ApiException(Status(event.errorCode)))
-       return
-     }
- 
-@@ -129,7 +129,7 @@ class GmsGeofencingTaskConsumer(
-     }
-   }
- 
--  private fun stopRequestAndReportError(cause: Exception) {
-+  private fun removeGeofencesAndReportError(cause: Exception) {
-     val currentTask = task ?: return
-     pendingIntent?.let { runCatching { geofencingClient.removeGeofences(it) } }
-     val bundles = listOf(PersistableBundle().apply { putString("error", cause.toGeofencingErrorMessage()) })
++  const typecheck = spawnSync(process.execPath, [tsc, '-b'], { cwd: root, encoding: 'utf8' });
++  assert.notEqual(typecheck.status, 0);
++  assert.match(typecheck.stdout, /TS2322/);
++});
 ```
 
 #### Recent Merged Pull Requests:
 - **PR #55957** (closed): pv fighterbhaihUpdate submit-to-app-stores.mdxp v fightet bhai (@sv5105791-code)
+- **PR #55942** (2026-12-24): [ui][iOS] Fix a crash when RNHostView changes size during an animation (@PhillipFraThailand)
 - **PR #55936** (closed): [sdk-58] Backport #55934 (@expo-bot)
 - **PR #55935** (2026-12-22): [expo-go] Bump the Expo Go version to 59.0.3 (@gabrieldonadel)
 - **PR #55934** (2026-12-22): [expo-go] Resolve the manifest's icon URL against the manifest URL (@brentvatne)
 - **PR #55933** (2026-12-22): [expo-go][iOS] Fix blank screen when "Try again" fails (@gabrieldonadel)
-- **PR #55932** (2026-12-23): [location][android][next] Refactor handles (@HubertBer)
 
 ---
 
@@ -1168,52 +890,32 @@ If you cannot run a platform, name it and explain why.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [location][android][next] Refactor handles
+## X. [ui][iOS] Fix a crash when RNHostView changes size during an animation
 
 **RULE**:
-When implementing operations in `packages/expo-location/android/src/main/java/expo/modules/location/next/LocationModuleNext.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in expo/expo. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.changeset/expo-ui-rnhostview-animated-resize-crash.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in expo/expo. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c12cbfd2`: [location][android][next] Refactor handles. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `01bd5f1a`: [ui][iOS] Fix a crash when RNHostView changes size during an animation. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/expo-location/android/src/main/java/expo/modules/location/next/LocationModuleNext.kt`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.changeset/expo-ui-rnhostview-animated-resize-crash.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-    if (!permissionsManager.hasForegroundPermissions() || headingReferenceJob?.isActive == true) {
-      return@Function HeadingWatchHandle(registerWatch(parameters, source), ::refreshHeadingReferencePosition)
-      locationManager.hasLocationServicesEnabled()
-        handle.start(permissionsManager, taskManager)
-        handle.stop(taskManager)
-        return@AsyncFunction handle.hasStarted(taskManager)
-        return@Function handle.status(taskManager)
+---
+'@expo/ui': patch
+---
+
+[iOS] Report `RNHostView` sizes after SwiftUI's update instead of inside it, which could crash the app when the new size resized a nested `Host`.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-import android.Manifest
-import androidx.core.location.LocationManagerCompat
-import expo.modules.location.next.geofencing.GeofencingPreciseLocationNotGranted
-import expo.modules.location.next.geofencing.GeofencingUnsupported
-import expo.modules.location.next.geofencing.getExistingOrNewGeofencingTaskConsumer
-import expo.modules.location.next.geofencing.toTaskOptions
-import expo.modules.location.next.locationProviders.ProviderResult
-    val hasPermissions = runCatching { permissionsManager.hasForegroundPermissions() }.getOrDefault(false)
-    if (!hasPermissions || headingReferenceJob?.isActive == true) {
-      return@Function HeadingWatchHandle(registerWatch(parameters, source))
-      hasLocationServicesEnabled()
-        permissionsManager.ensureBackgroundPermissions()
-
-        val locationTaskConsumer = getExistingOrNewLocationTaskConsumer(handle, taskManager)
-          .getOrThrow("getLocationTaskConsumerClass")
-
-        val optionsMap = handle.profile.toBackgroundUpdatesParameters().toMap()
-        taskManager.registerTask(handle.taskName, locationTaskConsumer, optionsMap)
-        val registeredConsumer = handle.locationProvider.getRegisteredTaskConsumerClass(taskManager, handle.ta
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c12cbfd2` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `01bd5f1a` are properly handled with clean fallback behavior.

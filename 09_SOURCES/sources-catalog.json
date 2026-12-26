@@ -165,8 +165,8 @@
     "sourceUrl": "https://huggingface.co/BAAI/bge-small-en-v1.5",
     "sourceVersion": "hf-baai-bge-small-en-v1.5",
     "license": "Open-Source",
-    "contentHash": "e532a46dd7facb1fcb9e2508b0790329075529366b3a50cd6ae88c672a0881fa",
-    "lastHarvestedAt": "2026-12-23T17:26:44.841Z",
+    "contentHash": "f76c50afaae03b2cea4e3be134b2df8f58cc9aacd9f31c92d81b08c6ee4bebc3",
+    "lastHarvestedAt": "2026-12-26T09:51:17.382Z",
     "learningId": "learn-huggingface-baai-bge-small-en-v1-5"
   },
   "hf-autotrust-glm5.3-flash-e224-dgx-spark": {
@@ -10333,10 +10333,10 @@
     "repository": "expo/expo",
     "platform": "github",
     "sourceUrl": "https://github.com/expo/expo",
-    "sourceVersion": "c12cbfd2",
+    "sourceVersion": "097750f8",
     "license": "MIT",
-    "contentHash": "2c39b404c968e0b810d115a9205668eaa43d2fc2e26a660519e86171ae8831b4",
-    "lastHarvestedAt": "2026-12-23T17:45:43.731Z",
+    "contentHash": "8f5a960e0e52281d81651fc81d384ef55000a7e41ffbd38cf69f53013bf5a374",
+    "lastHarvestedAt": "2026-12-26T09:49:19.255Z",
     "learningId": "learn-github-expo-expo"
   },
   "vercel-swr": {
