@@ -515,8 +515,8 @@
     "sourceUrl": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash",
     "sourceVersion": "hf-deepseek-ai-deepseek-v4.1-flash",
     "license": "Open-Source",
-    "contentHash": "ef22611efd6812b7b19e174e1cb079921e8521f151edf5cc86003a76a810f6e3",
-    "lastHarvestedAt": "2026-12-24T00:11:35.543Z",
+    "contentHash": "d5463a8747f326baf34e676f572538d99d250788cdc46ac19acc387952c181e5",
+    "lastHarvestedAt": "2026-12-26T20:08:44.136Z",
     "learningId": "learn-huggingface-deepseek-ai-deepseek-v4-1-flash"
   },
   "hf-akatz-ai-minimax-h3-character-swap-lora": {
@@ -2803,10 +2803,10 @@
     "repository": "karmada-io/karmada",
     "platform": "github",
     "sourceUrl": "https://github.com/karmada-io/karmada",
-    "sourceVersion": "f7dde72f",
+    "sourceVersion": "d09920d3",
     "license": "Apache-2.0",
-    "contentHash": "dab069e120c4864145d028922099879d27bc17d2a0b7c30c76ed2a90cd1e2576",
-    "lastHarvestedAt": "2026-12-24T00:25:02.309Z",
+    "contentHash": "b51a96f623b168332f4359a9b26d82d953d777944def8bdee9c2a4aea85072e1",
+    "lastHarvestedAt": "2026-12-26T20:08:54.591Z",
     "learningId": "learn-github-karmada-io-karmada"
   },
   "milvus-io-bootcamp": {

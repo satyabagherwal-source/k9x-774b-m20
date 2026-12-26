@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-26T19:52:28.543Z",
+  "last_updated": "2026-12-26T20:09:05.450Z",
   "total_records": 4863,
   "domains": {
     "A": {
@@ -11803,8 +11803,8 @@
       "title": "Research & Knowledge Intelligence: deepseek-ai/DeepSeek-V4.1-Flash Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-deepseek-ai-deepseek-v4-1-flash-research-knowledge-intelligence-deepseek-ai-d.md",
       "repository": "deepseek-ai/DeepSeek-V4.1-Flash",
-      "content_hash": "1216fb45cc2a9d80f7013d5e51b0a93c6c4dd3af9a52b799e72240c860963367",
-      "created_at": "2026-12-24T00:11:36.015Z"
+      "content_hash": "88b35db93359abb4a14d7ef569cddb485fe2782e043c201e08752b28a7300daf",
+      "created_at": "2026-12-26T20:08:44.629Z"
     },
     "domain_intelligence-technical-construction-intelligence-react-react-native-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-react-react-native-core-invariants",
@@ -11872,8 +11872,8 @@
       "title": "Research & Knowledge Intelligence: hf-deepseek-ai-deepseek-v4.1-flash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-deepseek-ai-deepseek-v4-1-flash-learnings-research-knowledge-intelligence-hf-.md",
       "repository": "hf-deepseek-ai-deepseek-v4.1-flash-learnings",
-      "content_hash": "adc41d12410082a54267683d9bdcae12dc0dff440c49ab2d644b0bb181112cc4",
-      "created_at": "2026-12-24T00:11:54.037Z"
+      "content_hash": "5bf3181a5c225f8c82afeeec82de57ffb32474f250001e32ed1be89e127e8266",
+      "created_at": "2026-12-26T20:09:00.419Z"
     },
     "domain_intelligence-research-knowledge-intelligence-efficient-large-model-open-h3-regenerate-2k-core": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-efficient-large-model-open-h3-regenerate-2k-core",
@@ -17654,8 +17654,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-learnings-technical-construction-intelligence-zo.md",
       "repository": "zoontek-react-native-bootsplash-learnings",
-      "content_hash": "7d745a457d62c428f202dc33dde3f72156ce063ab3858fe0e32ce9822954634c",
-      "created_at": "2026-12-25T22:31:53.561Z"
+      "content_hash": "0bedcad9c07078df6bdb82f27c1f1efc0d6225fe2affe95a0165106a5c58ec52",
+      "created_at": "2026-12-26T20:09:05.450Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari",
@@ -27970,8 +27970,8 @@
       "title": "Content & Information Intelligence: karmada-io/karmada Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-karmada-io-karmada-content-information-intelligence-karmada-io-karmada-core-inva.md",
       "repository": "karmada-io/karmada",
-      "content_hash": "2585ca223adfdbda01cf1d7a8a06d58a7351dfd03239226c2c3f9fe5bfd0d0c5",
-      "created_at": "2026-12-21T13:41:55.263Z"
+      "content_hash": "8f2915bbe4ca7d6256b6db15f154a234cd55252e8a5ae923ec5975674b2fb013",
+      "created_at": "2026-12-26T20:08:55.672Z"
     },
     "domain_intelligence-content-information-intelligence-karmada-io-karmada-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-karmada-io-karmada-learnings-core-invariants",
@@ -27979,8 +27979,8 @@
       "title": "Content & Information Intelligence: karmada-io-karmada-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-karmada-io-karmada-learnings-content-information-intelligence-karmada-io-karmada.md",
       "repository": "karmada-io-karmada-learnings",
-      "content_hash": "dd7510594209f37f9a2aad504f24fa65c4176e74109b4ab1bd85c2df45145c37",
-      "created_at": "2026-12-18T00:25:05.409Z"
+      "content_hash": "302a3ff664b25cc25c3abed817a5fd3df137d8bd081fa29ace113b3f016f9985",
+      "created_at": "2026-12-26T20:09:02.333Z"
     },
     "domain_intelligence-architecture-intelligence-digitalbazaar-pyld-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-digitalbazaar-pyld-core-invariants",

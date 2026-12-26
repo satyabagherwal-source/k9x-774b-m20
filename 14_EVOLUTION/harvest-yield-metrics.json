@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-26T19:51:41.315Z",
-  "total_cycles_completed": 20680,
-  "total_learnings_persisted": 20680,
-  "total_rules_promoted": 17393,
+  "last_updated": "2026-12-26T20:08:54.599Z",
+  "total_cycles_completed": 20682,
+  "total_learnings_persisted": 20682,
+  "total_rules_promoted": 17394,
   "history": [
-    {
-      "timestamp": "2026-12-25T12:11:14.032Z",
-      "repository": "vasu-devs/JustHireMe",
-      "learningId": "learn-github-vasu-devs-justhireme",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-25T12:11:38.387Z",
-      "repository": "igorescodro/alkaa",
-      "learningId": "learn-github-igorescodro-alkaa",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-25T12:32:55.382Z",
       "repository": "NucleoidAI/Nucleoid",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-26T19:51:41.315Z",
       "repository": "Ontos-AI/knowhere",
       "learningId": "learn-github-ontos-ai-knowhere",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-26T20:08:44.144Z",
+      "repository": "deepseek-ai/DeepSeek-V4.1-Flash",
+      "learningId": "learn-huggingface-deepseek-ai-deepseek-v4-1-flash",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-26T20:08:54.599Z",
+      "repository": "karmada-io/karmada",
+      "learningId": "learn-github-karmada-io-karmada",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

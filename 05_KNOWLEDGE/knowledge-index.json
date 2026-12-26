@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-26T19:52:29.044Z",
+  "last_updated": "2026-12-26T20:09:05.937Z",
   "total_verified_learnings": 9425,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -114075,9 +114075,9 @@
       "title": "Research & Knowledge Intelligence: deepseek-ai/DeepSeek-V4.1-Flash Core Invariants",
       "repository": "deepseek-ai/DeepSeek-V4.1-Flash",
       "source_version": "hf-deepseek-ai-deepseek-v4.1-flash",
-      "content_hash": "1216fb45cc2a9d80f7013d5e51b0a93c6c4dd3af9a52b799e72240c860963367",
+      "content_hash": "88b35db93359abb4a14d7ef569cddb485fe2782e043c201e08752b28a7300daf",
       "domain_letter": "D",
-      "persisted_at": "2026-12-24T00:11:36.015Z"
+      "persisted_at": "2026-12-26T20:08:44.629Z"
     },
     "candidate_directive-ios-js-timers-when-the-system-clock-changes": {
       "item_id": "candidate_directive-ios-js-timers-when-the-system-clock-changes",
@@ -114147,9 +114147,9 @@
       "title": "Research & Knowledge Intelligence: hf-deepseek-ai-deepseek-v4.1-flash-learnings Core Invariants",
       "repository": "hf-deepseek-ai-deepseek-v4.1-flash-learnings",
       "source_version": "HEAD",
-      "content_hash": "adc41d12410082a54267683d9bdcae12dc0dff440c49ab2d644b0bb181112cc4",
+      "content_hash": "5bf3181a5c225f8c82afeeec82de57ffb32474f250001e32ed1be89e127e8266",
       "domain_letter": "D",
-      "persisted_at": "2026-12-24T00:11:54.037Z"
+      "persisted_at": "2026-12-26T20:09:00.419Z"
     },
     "domain_intelligence-research-knowledge-intelligence-efficient-large-model-open-h3-regenerate-2k-core": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-efficient-large-model-open-h3-regenerate-2k-core",
@@ -238196,9 +238196,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "7d745a457d62c428f202dc33dde3f72156ce063ab3858fe0e32ce9822954634c",
+      "content_hash": "0bedcad9c07078df6bdb82f27c1f1efc0d6225fe2affe95a0165106a5c58ec52",
       "domain_letter": "H",
-      "persisted_at": "2026-12-25T22:31:53.561Z"
+      "persisted_at": "2026-12-26T20:09:05.450Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas",
@@ -238208,9 +238208,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-bootsplash-learnings",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "0298a280c5bb4b0c5e15540e7940888df48a73f89117f85591ce5c3f7f38238f",
+      "content_hash": "3a42be516733d507e345aa057fcbd868f266f93f470a09e14f1c94e6c1662cae",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T22:31:53.870Z"
+      "persisted_at": "2026-12-26T20:09:05.937Z"
     },
     "learn-github-onehumanbeing-esp32-iphone-agent": {
       "learning_id": "learn-github-onehumanbeing-esp32-iphone-agent",
@@ -288351,8 +288351,8 @@
       "slug": "karmada-io-karmada",
       "platform": "github",
       "source_url": "https://github.com/karmada-io/karmada",
-      "source_version": "f7dde72f",
-      "content_hash": "dab069e120c4864145d028922099879d27bc17d2a0b7c30c76ed2a90cd1e2576",
+      "source_version": "d09920d3",
+      "content_hash": "b51a96f623b168332f4359a9b26d82d953d777944def8bdee9c2a4aea85072e1",
       "dossier_path": "07_PROJECT_LEARNING/karmada-io-karmada-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/karmada-io-karmada-learnings.md",
       "promoted_rules": [
@@ -288439,7 +288439,7 @@
         {
           "number": 15694,
           "title": "Empirical Invariant Guard in preemption.go",
-          "status": "PROMOTED_AND_VERIFIED"
+          "status": "ALREADY_PRESENT_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -288447,7 +288447,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-24T00:25:01.805Z",
+      "verified_at": "2026-12-26T20:08:54.126Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -288489,10 +288489,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-karmada-io-karmada-content-information-intelligence-karmada-io-karmada-core-inva.md",
       "title": "Content & Information Intelligence: karmada-io/karmada Core Invariants",
       "repository": "karmada-io/karmada",
-      "source_version": "d016dff9",
-      "content_hash": "2585ca223adfdbda01cf1d7a8a06d58a7351dfd03239226c2c3f9fe5bfd0d0c5",
+      "source_version": "d09920d3",
+      "content_hash": "8f2915bbe4ca7d6256b6db15f154a234cd55252e8a5ae923ec5975674b2fb013",
       "domain_letter": "I",
-      "persisted_at": "2026-12-21T13:41:55.263Z"
+      "persisted_at": "2026-12-26T20:08:55.672Z"
     },
     "agent_contract-agent-contract-karmada-io-karmada-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-karmada-io-karmada-autonomous-specialist-persona",
@@ -288501,10 +288501,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/karmada-io-karmada-agent-contract-karmada-io-karmada-autonomous-specialist-perso.md",
       "title": "Agent Contract: karmada-io/karmada Autonomous Specialist Persona",
       "repository": "karmada-io/karmada",
-      "source_version": "f7dde72f",
-      "content_hash": "65fa5124721bc810dade90fdc23ad1a05168bc715e05522367228583b71b4a62",
-      "domain_letter": "G",
-      "persisted_at": "2026-12-24T00:25:03.448Z"
+      "source_version": "d09920d3",
+      "content_hash": "608fb1391282726036feab7ade03893ff87369eb35b1b9244424494cc74804f7",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-26T20:08:56.152Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-karmada-io-karmada": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-karmada-io-karmada",
@@ -288513,10 +288513,10 @@
       "relative_path": "08_VERIFICATION/karmada-io-karmada-verification-protocol-empirical-defect-shield-for-karmada-io-.md",
       "title": "Verification Protocol: Empirical Defect Shield for karmada-io/karmada",
       "repository": "karmada-io/karmada",
-      "source_version": "a2c9d112",
-      "content_hash": "a9f248b47299b866d9dadfc63bfdefbcffd072d67a8572c0b7f1c9d53a387ce9",
+      "source_version": "d09920d3",
+      "content_hash": "cad0cb464e8fd2c2d3ebdd7746c1de9e92b3d3d3139e2e5654eeb07d41eaf713",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T00:24:59.983Z"
+      "persisted_at": "2026-12-26T20:08:56.591Z"
     },
     "rule-8831": {
       "learning_id": "rule-8831",
@@ -288552,9 +288552,9 @@
       "title": "Content & Information Intelligence: karmada-io-karmada-learnings Core Invariants",
       "repository": "karmada-io-karmada-learnings",
       "source_version": "HEAD",
-      "content_hash": "dd7510594209f37f9a2aad504f24fa65c4176e74109b4ab1bd85c2df45145c37",
+      "content_hash": "302a3ff664b25cc25c3abed817a5fd3df137d8bd081fa29ace113b3f016f9985",
       "domain_letter": "I",
-      "persisted_at": "2026-12-18T00:25:05.409Z"
+      "persisted_at": "2026-12-26T20:09:02.333Z"
     },
     "agent_contract-agent-contract-karmada-io-karmada-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-karmada-io-karmada-learnings-autonomous-specialist-persona",
@@ -288564,9 +288564,9 @@
       "title": "Agent Contract: karmada-io-karmada-learnings Autonomous Specialist Persona",
       "repository": "karmada-io-karmada-learnings",
       "source_version": "HEAD",
-      "content_hash": "d9e9187dba3773f568baa744a4f114aba1272292995fa3d12327df6a2de58bed",
-      "domain_letter": "G",
-      "persisted_at": "2026-12-24T00:25:14.484Z"
+      "content_hash": "7957aa0800cad6926b145dbe33eb1bb2b0071fd9d02a619048808eca3d5ee15e",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-26T20:09:02.793Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-karmada-io-karmada-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-karmada-io-karmada-learnings",
@@ -288576,9 +288576,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for karmada-io-karmada-learnings",
       "repository": "karmada-io-karmada-learnings",
       "source_version": "HEAD",
-      "content_hash": "6b651bcb2454c66a9847fc939ec4d72891f3b3337888b55711af04a2526dd2fd",
+      "content_hash": "d016af8ce79212834576d9fc3dac1ef09ed5f6d587469e667858d4f60a4ee737",
       "domain_letter": "K",
-      "persisted_at": "2026-12-24T00:25:14.761Z"
+      "persisted_at": "2026-12-26T20:09:03.210Z"
     },
     "learn-github-digitalbazaar-pyld": {
       "learning_id": "learn-github-digitalbazaar-pyld",
@@ -310748,7 +310748,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash",
       "source_version": "hf-deepseek-ai-deepseek-v4.1-flash",
-      "content_hash": "ef22611efd6812b7b19e174e1cb079921e8521f151edf5cc86003a76a810f6e3",
+      "content_hash": "d5463a8747f326baf34e676f572538d99d250788cdc46ac19acc387952c181e5",
       "dossier_path": "07_PROJECT_LEARNING/hf-deepseek-ai-deepseek-v4.1-flash-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-deepseek-ai-deepseek-v4.1-flash-learnings.md",
       "promoted_rules": [],
@@ -310757,7 +310757,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-24T00:11:35.000Z",
+      "verified_at": "2026-12-26T20:08:43.525Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -464656,13 +464656,13 @@
       "item_id": "candidate_directive-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-FA0K-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-RHDE-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
       "title": "android): register newarch/oldarch as Kotlin source directories for AGP 9 built-",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "d891180deb9e1d926943d09102244da68ea84938fbb28bb8188fd11d63418438",
+      "content_hash": "5e70dff985f6d62b1d1f95ac2f6410ad0bfe0b9f8cce96f2c184bc2c7b6143b5",
       "domain_letter": "D",
-      "persisted_at": "2026-12-25T22:31:53.204Z"
+      "persisted_at": "2026-12-26T20:09:04.946Z"
     },
     "rule-12899": {
       "learning_id": "rule-12899",
@@ -568788,25 +568788,25 @@
       "rule_number": 15694,
       "title": "Empirical Invariant Guard in preemption.go",
       "source_url": "https://github.com/karmada-io/karmada",
-      "source_version": "f7dde72f",
+      "source_version": "d09920d3",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-24T00:25:01.805Z"
+      "verified_at": "2026-12-26T20:08:54.126Z"
     },
     "candidate_directive-empirical-invariant-guard-in-preemption-go": {
       "item_id": "candidate_directive-empirical-invariant-guard-in-preemption-go",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-LC21-empirical-invariant-guard-in-preemption-go.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-REYC-empirical-invariant-guard-in-preemption-go.md",
       "title": "Empirical Invariant Guard in preemption.go",
       "repository": "karmada-io-karmada-learnings",
       "source_version": "HEAD",
-      "content_hash": "b7e5fbae67696e4bff80f85dca1ee3e07e72d9e129b9a4dcedf6d140b2dac328",
+      "content_hash": "2acb069de50641ed754124f8373b082c0f69f201a08d387c1df6a8e01d6fe04b",
       "domain_letter": "D",
-      "persisted_at": "2026-12-24T00:25:13.801Z"
+      "persisted_at": "2026-12-26T20:09:01.813Z"
     },
     "rule-15695": {
       "learning_id": "rule-15695",

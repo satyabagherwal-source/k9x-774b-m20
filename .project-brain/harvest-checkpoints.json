@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-26T19:51:41.319Z",
+  "last_updated": "2026-12-26T20:08:54.604Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -635,14 +635,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-deepseek-ai-deepseek-v4-1-flash",
-      "content_hash": "ef22611efd6812b7b19e174e1cb079921e8521f151edf5cc86003a76a810f6e3",
-      "verified_at": "2026-12-24T00:11:35.553Z",
+      "content_hash": "d5463a8747f326baf34e676f572538d99d250788cdc46ac19acc387952c181e5",
+      "verified_at": "2026-12-26T20:08:44.149Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-24T00:11:35.553Z"
+      "last_updated": "2026-12-26T20:08:44.149Z"
     },
     "akatz-ai/MiniMax-H3-Character-Swap-LoRA": {
       "repository": "akatz-ai/MiniMax-H3-Character-Swap-LoRA",
@@ -4341,14 +4341,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-karmada-io-karmada",
-      "content_hash": "dab069e120c4864145d028922099879d27bc17d2a0b7c30c76ed2a90cd1e2576",
-      "verified_at": "2026-12-24T00:25:02.320Z",
+      "content_hash": "b51a96f623b168332f4359a9b26d82d953d777944def8bdee9c2a4aea85072e1",
+      "verified_at": "2026-12-26T20:08:54.603Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-24T00:25:02.320Z"
+      "last_updated": "2026-12-26T20:08:54.603Z"
     },
     "milvus-io/bootcamp": {
       "repository": "milvus-io/bootcamp",

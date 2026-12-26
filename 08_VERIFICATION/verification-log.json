@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261224-0ASR",
-    "timestamp": "2026-12-24T05:16:48.171Z",
-    "repository": "wcandillon/react-native-skia",
-    "learningId": "learn-github-wcandillon-react-native-skia",
-    "contentHash": "decfabd48b3af17427afb4066a5b86873c4d5f05526fb3e42db22938e4a03707",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261224-0ATZ",
-    "timestamp": "2026-12-24T05:16:48.215Z",
-    "repository": "argoproj/argo-events",
-    "learningId": "learn-github-argoproj-argo-events",
-    "contentHash": "bc68bb33529455ee0f448c20a952b5c2e9d706664538540fdc07b9183c1cbdd8",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261224-0EUV",
     "timestamp": "2026-12-24T05:16:53.431Z",
     "repository": "pixeltable/pixeltable",
@@ -7490,6 +7460,36 @@
     "repository": "Ontos-AI/knowhere",
     "learningId": "learn-github-ontos-ai-knowhere",
     "contentHash": "71578f10c39a14bec236ee54af630624cf769f6755437f9a6548543c616b227b",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261226-R1B5",
+    "timestamp": "2026-12-26T20:08:44.129Z",
+    "repository": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "learningId": "learn-huggingface-deepseek-ai-deepseek-v4-1-flash",
+    "contentHash": "d5463a8747f326baf34e676f572538d99d250788cdc46ac19acc387952c181e5",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261226-R9DK",
+    "timestamp": "2026-12-26T20:08:54.584Z",
+    "repository": "karmada-io/karmada",
+    "learningId": "learn-github-karmada-io-karmada",
+    "contentHash": "b51a96f623b168332f4359a9b26d82d953d777944def8bdee9c2a4aea85072e1",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {
