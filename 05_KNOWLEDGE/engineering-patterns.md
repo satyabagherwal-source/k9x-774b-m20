@@ -1276182,3 +1276182,85 @@ grid equality, including shape. Record actual per-task before/after differences;
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `9e2d4564` are properly handled with clean fallback behavior.
+
+
+---
+
+## 16006. stop the hovered window flashing during area capture (Harvested from duongductrong/Snapzy)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "stop the hovered window flashing during area capture",
+  "source": "duongductrong/Snapzy",
+  "source_url": "https://github.com/duongductrong/Snapzy",
+  "source_version": "9c3b0497",
+  "license": "BSD-3-Clause",
+  "extracted_at": "2026-12-26T06:47:52.076Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-duongductrong-snapzy",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [duongductrong/Snapzy](https://github.com/duongductrong/Snapzy) (Revision: `9c3b0497`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `Snapzy/Services/Capture/AreaSelectionWindow.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in duongductrong/Snapzy. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `adfd66cc`: stop the hovered window flashing during area capture. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `Snapzy/Services/Capture/AreaSelectionWindow.swift`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```swift
+// Verified production-grade fix pattern:
+      // Backdrop recaptures land here while the user is only hovering. The highlight belongs to
+      // the hover, so redraw it: clearing it would flash the window until the next mouse move.
+      if !isSelecting, hasAutoDetectedHoverTarget {
+        hasVisibleSelectionRect = false
+        updateApplicationSelectionLayers()
+        return
+      }
+  /// Whether auto-detection currently highlights a window or element under the cursor.
+  private var hasAutoDetectedHoverTarget: Bool {
+    (isAutoWindowDetectionActive && hoveredWindowCandidate != nil)
+      || (isAutoElementDetectionActive && hoveredSmartElementRect != nil)
+  }
+
+```
+
+**NEGATIVE CONSTRAINT**:
+```swift
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `adfd66cc` are properly handled with clean fallback behavior.

@@ -9153,10 +9153,10 @@
     "repository": "duongductrong/Snapzy",
     "platform": "github",
     "sourceUrl": "https://github.com/duongductrong/Snapzy",
-    "sourceVersion": "cbb17b52",
+    "sourceVersion": "9c3b0497",
     "license": "BSD-3-Clause",
-    "contentHash": "f4396e5c84ed6550c226c622520f0a05a8a3c0281a09a4f96415d74dda2c00b9",
-    "lastHarvestedAt": "2026-12-22T06:52:51.111Z",
+    "contentHash": "9ef5eeaee3ee5e969486ec90b7c7802d6cb34e401775f61fbc07682870c21582",
+    "lastHarvestedAt": "2026-12-26T06:47:53.241Z",
     "learningId": "learn-github-duongductrong-snapzy"
   },
   "scrapy-plugins-scrapy-deltafetch": {

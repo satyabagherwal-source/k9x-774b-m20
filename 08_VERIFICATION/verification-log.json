@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261223-T98A",
-    "timestamp": "2026-12-23T20:47:26.458Z",
-    "repository": "NucleoidAI/Nucleoid",
-    "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "30628b5a2d3ace312f0a0afb98e5cc6a2b723827abd195680cd97f983f2f95ed",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261223-9K8W",
     "timestamp": "2026-12-23T21:00:07.232Z",
     "repository": "XingChen-AGI/Xing4.0-29B-A4B",
@@ -7490,6 +7475,21 @@
     "repository": "NucleoidAI/Nucleoid",
     "learningId": "learn-github-nucleoidai-nucleoid",
     "contentHash": "4395a783c0d926f8f032da3a678202ad32872935011032b851dd21268b1e9a44",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261226-5503",
+    "timestamp": "2026-12-26T06:47:53.236Z",
+    "repository": "duongductrong/Snapzy",
+    "learningId": "learn-github-duongductrong-snapzy",
+    "contentHash": "9ef5eeaee3ee5e969486ec90b7c7802d6cb34e401775f61fbc07682870c21582",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

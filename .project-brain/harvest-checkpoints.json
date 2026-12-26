@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-26T06:26:00.156Z",
+  "last_updated": "2026-12-26T06:47:53.253Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -13776,14 +13776,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-duongductrong-snapzy",
-      "content_hash": "f4396e5c84ed6550c226c622520f0a05a8a3c0281a09a4f96415d74dda2c00b9",
-      "verified_at": "2026-12-22T06:52:51.123Z",
+      "content_hash": "9ef5eeaee3ee5e969486ec90b7c7802d6cb34e401775f61fbc07682870c21582",
+      "verified_at": "2026-12-26T06:47:53.253Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T06:52:51.123Z"
+      "last_updated": "2026-12-26T06:47:53.253Z"
     },
     "scrapy-plugins/scrapy-deltafetch": {
       "repository": "scrapy-plugins/scrapy-deltafetch",

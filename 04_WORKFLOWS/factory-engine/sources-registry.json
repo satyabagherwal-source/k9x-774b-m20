@@ -2,9 +2,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-26T05:34:56.272Z",
+    "lastChecked": "2026-12-26T06:47:56.034Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-26T05:34:56.272Z"
+    "lastVerified": "2026-12-26T06:47:56.034Z"
   },
   "lancedb-lancedb": {
     "name": "lancedb/lancedb",
@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-26T06:26:04.949Z",
-    "lastVerified": "2026-12-26T06:26:04.949Z",
+    "lastChecked": "2026-12-26T06:47:57.644Z",
+    "lastVerified": "2026-12-26T06:47:57.644Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -587,9 +587,9 @@
   "projectcontour-contour": {
     "name": "contour",
     "officialUrl": "https://github.com/projectcontour/contour",
-    "lastChecked": "2026-12-24T23:16:43.596Z",
+    "lastChecked": "2026-12-26T06:47:48.353Z",
     "revisionIdentifier": "bca22474",
-    "lastVerified": "2026-12-24T23:16:43.596Z"
+    "lastVerified": "2026-12-26T06:47:48.353Z"
   },
   "hashicorp-boundary": {
     "name": "boundary",
@@ -1883,8 +1883,8 @@
     "officialUrl": "https://github.com/trufflesecurity/trufflehog",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-25T23:08:52.357Z",
-    "lastVerified": "2026-12-25T23:08:52.357Z",
+    "lastChecked": "2026-12-26T06:47:50.857Z",
+    "lastVerified": "2026-12-26T06:47:50.857Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-trufflesecurity-trufflehog",
@@ -4053,9 +4053,9 @@
   "wasm-bindgen-wasm-pack": {
     "name": "wasm-pack",
     "officialUrl": "https://github.com/wasm-bindgen/wasm-pack",
-    "lastChecked": "2026-12-24T07:01:25.565Z",
+    "lastChecked": "2026-12-26T06:47:40.837Z",
     "revisionIdentifier": "2071114c",
-    "lastVerified": "2026-12-24T07:01:25.565Z"
+    "lastVerified": "2026-12-26T06:47:40.837Z"
   },
   "hf-minimaxai-minimax-h3": {
     "name": "MiniMaxAI/MiniMax-H3",
@@ -6783,9 +6783,9 @@
   "libsql-libsql": {
     "name": "libsql",
     "officialUrl": "https://github.com/libsql/libsql",
-    "lastChecked": "2026-12-24T20:39:35.170Z",
+    "lastChecked": "2026-12-26T06:47:53.639Z",
     "revisionIdentifier": "ebdb7b6d",
-    "lastVerified": "2026-12-24T20:39:35.170Z"
+    "lastVerified": "2026-12-26T06:47:53.639Z"
   },
   "ynqa-jnv": {
     "name": "jnv",
@@ -10383,5 +10383,29 @@
     "lastChecked": "2026-12-26T06:25:44.384Z",
     "revisionIdentifier": "83b3e6e0",
     "lastVerified": "2026-12-26T06:25:44.384Z"
+  },
+  "webrecorder-browsertrix-crawler": {
+    "name": "browsertrix-crawler",
+    "officialUrl": "https://github.com/webrecorder/browsertrix-crawler",
+    "lastChecked": "2026-12-26T06:47:43.366Z",
+    "revisionIdentifier": "ec9d9a47",
+    "lastVerified": "2026-12-26T06:47:43.366Z"
+  },
+  "duongductrong-snapzy": {
+    "name": "duongductrong/Snapzy",
+    "officialUrl": "https://github.com/duongductrong/Snapzy",
+    "sourceType": "github",
+    "technology": "Swift",
+    "lastChecked": "2026-12-26T06:47:50.946Z",
+    "lastVerified": "2026-12-26T06:47:50.946Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-duongductrong-snapzy",
+    "contentHash": "9ef5eeaee3ee5e969486ec90b7c7802d6cb34e401775f61fbc07682870c21582",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 2,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   }
 }

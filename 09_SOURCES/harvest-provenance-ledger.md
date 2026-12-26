@@ -21977,3 +21977,4 @@ Every entry in this ledger must capture:
 | `learn-github-dragonflydb-dragonfly` | `https://github.com/dragonflydb/dragonfly` | `6f31e445` | Multi-dimensional audit evidence | 2026-12-26T05:50:57.164Z |
 | `learn-github-clickhouse-clickhouse` | `https://github.com/ClickHouse/ClickHouse` | `b014e72f` | Multi-dimensional audit evidence | 2026-12-26T06:25:59.273Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `9e2d4564` | Multi-dimensional audit evidence | 2026-12-26T06:26:00.143Z |
+| `learn-github-duongductrong-snapzy` | `https://github.com/duongductrong/Snapzy` | `9c3b0497` | Multi-dimensional audit evidence | 2026-12-26T06:47:53.241Z |

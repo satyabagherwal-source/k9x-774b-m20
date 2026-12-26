@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-26T06:26:00.151Z",
-  "total_cycles_completed": 20587,
-  "total_learnings_persisted": 20587,
-  "total_rules_promoted": 17313,
+  "last_updated": "2026-12-26T06:47:53.249Z",
+  "total_cycles_completed": 20588,
+  "total_learnings_persisted": 20588,
+  "total_rules_promoted": 17314,
   "history": [
-    {
-      "timestamp": "2026-12-25T01:52:44.420Z",
-      "repository": "abenzerps/Qwen-Image-2.1-Turbo-Quantized",
-      "learningId": "learn-huggingface-abenzerps-qwen-image-2-1-uncensored-quantized",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-25T01:53:19.467Z",
       "repository": "pamburus/hl",
@@ -1402,6 +1395,13 @@
       "timestamp": "2026-12-26T06:26:00.151Z",
       "repository": "NucleoidAI/Nucleoid",
       "learningId": "learn-github-nucleoidai-nucleoid",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-26T06:47:53.249Z",
+      "repository": "duongductrong/Snapzy",
+      "learningId": "learn-github-duongductrong-snapzy",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

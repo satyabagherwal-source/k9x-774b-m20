@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-26T06:26:13.969Z",
+  "last_updated": "2026-12-26T06:48:04.233Z",
   "total_records": 4823,
   "domains": {
     "A": {
@@ -10638,8 +10638,8 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-learnings-architecture-intelligence-zulip-zulip-learnings-core-invar.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "7ca25e272c91a3c5dcfcda5b80886ce1097508168e6fd4b0cfe429f86f66626b",
-      "created_at": "2026-12-26T06:10:12.109Z"
+      "content_hash": "36ede35b888d5c90978929072f9ffee475b6f3e82723a4f2324c00186d92566e",
+      "created_at": "2026-12-26T06:48:01.590Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -25994,8 +25994,8 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-zvec-ai-zvec-grep-learnings-research-knowledge-intelligence-zvec-ai-zvec-grep-le.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "a82bee3089ad84d60db338c430b8ae723d909b6a2b40462e7f1773f06516e19f",
-      "created_at": "2026-12-26T05:19:04.544Z"
+      "content_hash": "c2b90a1d18c139d300460c7b2ccaecdd76ced99b0bf5a05f519e6ba9159f20d0",
+      "created_at": "2026-12-26T06:48:04.233Z"
     },
     "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants",
@@ -26603,8 +26603,8 @@
       "title": "Technical Construction Intelligence: duongductrong/Snapzy Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-duongductrong-snapzy-technical-construction-intelligence-duongductrong-snapzy-co.md",
       "repository": "duongductrong/Snapzy",
-      "content_hash": "534f34e1eaf66a8c5f746f15150f1c9d3ce6dc0a0f0d3960231b8ee771e4e8d8",
-      "created_at": "2026-12-22T06:52:52.326Z"
+      "content_hash": "e8483ee831f5a5a3163c4541be46d5ec5874176cc6d8575cb723477b113bb9a4",
+      "created_at": "2026-12-26T06:47:54.193Z"
     },
     "domain_intelligence-technical-construction-intelligence-duongductrong-snapzy-learnings-core-invarian": {
       "record_id": "domain_intelligence-technical-construction-intelligence-duongductrong-snapzy-learnings-core-invarian",
@@ -26612,8 +26612,8 @@
       "title": "Technical Construction Intelligence: duongductrong-snapzy-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-duongductrong-snapzy-learnings-technical-construction-intelligence-duongductrong.md",
       "repository": "duongductrong-snapzy-learnings",
-      "content_hash": "666fcbceb1f1d5c1da8fcb5fefe6355927f6b357ec573446196b5cf4fe744ba0",
-      "created_at": "2026-12-22T06:53:05.397Z"
+      "content_hash": "cbc135a018e42be9e8c55104fea2b8653c1885af4b4297120a9623218eb07ea0",
+      "created_at": "2026-12-26T06:47:59.052Z"
     },
     "domain_intelligence-research-knowledge-intelligence-ifm-pan2-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-ifm-pan2-core-invariants",
