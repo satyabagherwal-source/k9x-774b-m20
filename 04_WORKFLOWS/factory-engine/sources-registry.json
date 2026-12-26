@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-26T04:35:01.234Z",
-    "lastVerified": "2026-12-26T04:35:01.234Z",
+    "lastChecked": "2026-12-26T04:49:51.436Z",
+    "lastVerified": "2026-12-26T04:49:51.436Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -131,9 +131,9 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-26T03:55:16.382Z",
+    "lastChecked": "2026-12-26T04:49:49.129Z",
     "revisionIdentifier": "a397b067",
-    "lastVerified": "2026-12-26T03:55:16.382Z"
+    "lastVerified": "2026-12-26T04:49:49.129Z"
   },
   "sxyazi-yazi": {
     "name": "sxyazi/yazi",
@@ -1364,9 +1364,9 @@
   "build-trust-ockam": {
     "name": "ockam",
     "officialUrl": "https://github.com/build-trust/ockam",
-    "lastChecked": "2026-12-25T21:38:56.593Z",
+    "lastChecked": "2026-12-26T04:49:43.872Z",
     "revisionIdentifier": "0435d8d7",
-    "lastVerified": "2026-12-25T21:38:56.593Z"
+    "lastVerified": "2026-12-26T04:49:43.872Z"
   },
   "valeriansaliou-sonic": {
     "name": "sonic",
@@ -3731,9 +3731,9 @@
   "fujiapple852-trippy": {
     "name": "trippy",
     "officialUrl": "https://github.com/fujiapple852/trippy",
-    "lastChecked": "2026-12-24T05:28:55.137Z",
+    "lastChecked": "2026-12-26T04:49:33.840Z",
     "revisionIdentifier": "0a164711",
-    "lastVerified": "2026-12-24T05:28:55.137Z"
+    "lastVerified": "2026-12-26T04:49:33.840Z"
   },
   "hf-timm-mobilenetv3_small_100.lamb_in1k": {
     "name": "timm/mobilenetv3_small_100.lamb_in1k",
@@ -6308,12 +6308,12 @@
     "revisionIdentifier": "229de473"
   },
   "vespa-engine-vespa": {
-    "name": "vespa-engine/vespa",
+    "name": "vespa",
     "officialUrl": "https://github.com/vespa-engine/vespa",
     "sourceType": "github",
     "technology": "Java",
-    "lastChecked": "2026-12-24T18:49:36.633Z",
-    "lastVerified": "2026-12-24T18:49:36.633Z",
+    "lastChecked": "2026-12-26T04:49:46.391Z",
+    "lastVerified": "2026-12-26T04:49:46.391Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-vespa-engine-vespa",
@@ -6322,7 +6322,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "c8ddfca2"
   },
   "silasmarvin-lsp-ai": {
     "name": "lsp-ai",
@@ -6955,11 +6956,21 @@
     "lastVerified": "2026-12-24T21:20:45.766Z"
   },
   "dosco-deeporg": {
-    "name": "deeporg",
+    "name": "dosco/deeporg",
     "officialUrl": "https://github.com/dosco/deeporg",
-    "lastChecked": "2026-12-24T21:20:48.049Z",
-    "revisionIdentifier": "338caa96",
-    "lastVerified": "2026-12-24T21:20:48.049Z"
+    "sourceType": "github",
+    "technology": "Go",
+    "lastChecked": "2026-12-26T04:49:44.821Z",
+    "lastVerified": "2026-12-26T04:49:44.821Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-dosco-deeporg",
+    "contentHash": "a3a68cfdd40210c24238d926b61e24a53352ba3ba46cf17f0af7f431313b3790",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 4,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "tickernelz-opencode-mem": {
     "name": "tickernelz/opencode-mem",
@@ -10254,5 +10265,19 @@
     "lastChecked": "2026-12-26T04:34:51.629Z",
     "revisionIdentifier": "8371aeb3",
     "lastVerified": "2026-12-26T04:34:51.629Z"
+  },
+  "scrapy-plugins-scrapy-playwright": {
+    "name": "scrapy-playwright",
+    "officialUrl": "https://github.com/scrapy-plugins/scrapy-playwright",
+    "lastChecked": "2026-12-26T04:49:36.352Z",
+    "revisionIdentifier": "dd0fd459",
+    "lastVerified": "2026-12-26T04:49:36.352Z"
+  },
+  "yattee-yattee": {
+    "name": "yattee",
+    "officialUrl": "https://github.com/yattee/yattee",
+    "lastChecked": "2026-12-26T04:49:38.827Z",
+    "revisionIdentifier": "10ea2798",
+    "lastVerified": "2026-12-26T04:49:38.827Z"
   }
 }

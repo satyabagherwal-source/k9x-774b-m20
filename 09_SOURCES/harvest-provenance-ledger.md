@@ -21971,3 +21971,4 @@ Every entry in this ledger must capture:
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `4eb6f4d1` | Multi-dimensional audit evidence | 2026-12-26T04:19:09.466Z |
 | `learn-github-scrapy-scrapy` | `https://github.com/scrapy/scrapy` | `5a327c21` | Multi-dimensional audit evidence | 2026-12-26T04:34:54.894Z |
 | `learn-dom-d-c4ddc690` | `project://scrapy-scrapy` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/scrapy-scrapy-learnings.md` | 2026-12-26T04:35:43.206Z |
+| `learn-github-dosco-deeporg` | `https://github.com/dosco/deeporg` | `e25520d8` | Multi-dimensional audit evidence | 2026-12-26T04:49:47.028Z |

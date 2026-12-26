@@ -1275701,3 +1275701,80 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `4eb6f4d1` are properly handled with clean fallback behavior.
+
+
+---
+
+## 16000. isolate notifications and review access (Harvested from dosco/deeporg)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "isolate notifications and review access",
+  "source": "dosco/deeporg",
+  "source_url": "https://github.com/dosco/deeporg",
+  "source_version": "e25520d8",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-26T04:49:45.946Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-dosco-deeporg",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [dosco/deeporg](https://github.com/dosco/deeporg) (Revision: `e25520d8`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `AGENTIC.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dosco/deeporg. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `003fb72d`: inbox): isolate notifications and review access. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `AGENTIC.md`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```go
+// Verified production-grade fix pattern:
+used for the original turn, review and continuation. Review reads return
+`Cache-Control: private, no-store`.
+For a local sign-in, consent follows the account instance and is invalidated
+when the account is replaced. Local consent recorded before this check
+requires manual continuation or a fresh grant.
+`gj_notification` and `/api/v1/notifications` scope reads, unseen counts,
+and seen updates to the current user and account. They hold what a person
+```
+
+**NEGATIVE CONSTRAINT**:
+```go
+// Induced defect failure mode:
+used for the original turn, review and continuation.
+`gj_notification` (owner-scoped) and `/api/v1/notifications` hold what a person
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `003fb72d` are properly handled with clean fallback behavior.

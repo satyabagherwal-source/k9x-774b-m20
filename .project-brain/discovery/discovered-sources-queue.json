@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-26T04:19:14.810Z",
+  "updated_at": "2026-12-26T04:49:52.275Z",
   "stats": {
-    "total_discovered": 22940,
-    "approved_pending_harvest": 21819,
+    "total_discovered": 22942,
+    "approved_pending_harvest": 21820,
     "harvested_count": 0,
-    "rejected_count": 1121,
+    "rejected_count": 1122,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 21764,
+      "COMMUNITY_AND_EXPERT": 21766,
       "OFFICIAL_DOCUMENTATION": 692,
       "STANDARDS_AND_SPECIFICATIONS": 262,
       "ENGINEERING_BLOGS": 16,
@@ -496865,6 +496865,43 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/fabio-rovai-open-ontologies-learnings.md",
         "fileName": "fabio-rovai-open-ontologies-learnings.md"
+      }
+    },
+    "SRC-81323AEE5831": {
+      "id": "SRC-81323AEE5831",
+      "url": "https://deeporg.io/start/deploy",
+      "title": "https://deeporg.io/start/deploy",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-26T04:49:52.046Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dosco-deeporg-learnings.md",
+        "fileName": "dosco-deeporg-learnings.md"
+      }
+    },
+    "SRC-0A60DA106E6E": {
+      "id": "SRC-0A60DA106E6E",
+      "url": "http://127.0.0.1:$port",
+      "title": "http://127.0.0.1:$port",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-26T04:49:52.275Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dosco-deeporg-learnings.md",
+        "fileName": "dosco-deeporg-learnings.md"
       }
     }
   }

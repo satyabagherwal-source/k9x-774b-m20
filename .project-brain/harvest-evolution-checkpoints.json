@@ -1,9 +1,9 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-26T04:35:54.066Z",
+  "last_updated": "2026-12-26T04:49:59.261Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
-      "processed_at": "2026-12-26T04:35:47.689Z",
+      "processed_at": "2026-12-26T04:49:56.884Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -268,7 +268,7 @@
       "staged_for_review": 1
     },
     "zseven-w-openpencil-learnings.md": {
-      "processed_at": "2026-12-26T04:19:19.841Z",
+      "processed_at": "2026-12-26T04:49:54.260Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -3648,9 +3648,9 @@
       "staged_for_review": 1
     },
     "dosco-deeporg-learnings.md": {
-      "processed_at": "2026-12-23T14:27:27.118Z",
-      "promoted_canonical": 1,
-      "staged_for_review": 0
+      "processed_at": "2026-12-26T04:49:51.737Z",
+      "promoted_canonical": 0,
+      "staged_for_review": 1
     },
     "shiguangschedule-shiguangschedule-learnings.md": {
       "processed_at": "2026-12-16T02:42:49.751Z",
@@ -5363,7 +5363,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 13857,
+  "total_dossiers_evaluated": 13860,
   "total_canonical_promoted": 1221,
-  "total_staged_for_review": 10245
+  "total_staged_for_review": 10248
 }

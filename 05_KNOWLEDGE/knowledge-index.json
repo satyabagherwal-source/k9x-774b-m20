@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-26T04:35:53.656Z",
+  "last_updated": "2026-12-26T04:49:58.864Z",
   "total_verified_learnings": 9418,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 41154,
+  "total_items": 41157,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112203,9 +112203,9 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "84b18c43de610d26fbd4053c8bdad2ce684be59c17ef0d58d547c8415c12bc89",
+      "content_hash": "64bb24bf47afdde4072dfbc6fcf678556988a3985f93a66c5a78a1c34cdb0d2f",
       "domain_letter": "G",
-      "persisted_at": "2026-12-26T04:35:49.633Z"
+      "persisted_at": "2026-12-26T04:49:58.427Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings",
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "f6644026ff8a1a2a12276dc42d80c8b4741070548a066357d5e3d293bc40a592",
+      "content_hash": "9060ddb99a01cbda25f85b01dd12514a15c91a7a80725305bc8a901dfaa50db0",
       "domain_letter": "K",
-      "persisted_at": "2026-12-26T04:35:50.094Z"
+      "persisted_at": "2026-12-26T04:49:58.864Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "bf43373b25ca82917c907658cb16e30ad6a2d969476dc382d7fbcabc3cc2ce12",
+      "content_hash": "9e20511b9b217f7cc8e6c9a1c218798c3c89e063159442fd1b8a6f59d892e669",
       "domain_letter": "K",
-      "persisted_at": "2026-12-26T04:19:21.788Z"
+      "persisted_at": "2026-12-26T04:49:56.409Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -337547,13 +337547,13 @@
       "category": "HARVESTED_INTELLIGENCE_DOSSIER",
       "source": "dosco/deeporg",
       "repository": "dosco/deeporg",
-      "slug": "dosco-graphjin",
+      "slug": "dosco-deeporg",
       "platform": "github",
-      "source_url": "https://github.com/dosco/graphjin",
-      "source_version": "338caa96",
-      "content_hash": "da968dd56029107379dc28e1b3e300e43664de0d47f78cd33da4cc0f64f6eaf6",
-      "dossier_path": "07_PROJECT_LEARNING/dosco-graphjin-learnings.md",
-      "dossier_file": "07_PROJECT_LEARNING/dosco-graphjin-learnings.md",
+      "source_url": "https://github.com/dosco/deeporg",
+      "source_version": "e25520d8",
+      "content_hash": "a3a68cfdd40210c24238d926b61e24a53352ba3ba46cf17f0af7f431313b3790",
+      "dossier_path": "07_PROJECT_LEARNING/dosco-deeporg-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/dosco-deeporg-learnings.md",
       "promoted_rules": [
         {
           "number": 8489,
@@ -337729,6 +337729,11 @@
           "number": 15515,
           "title": "bump version to v3.28.58 [skip-release] [skip ci]",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16000,
+          "title": "isolate notifications and review access",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -337736,7 +337741,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-24T04:04:38.922Z",
+      "verified_at": "2026-12-26T04:49:46.484Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -337761,13 +337766,13 @@
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-dosco-deeporg",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/dosco-graphjin-verification-protocol-empirical-defect-shield-for-dosco-deeporg.md",
+      "relative_path": "08_VERIFICATION/dosco-deeporg-verification-protocol-empirical-defect-shield-for-dosco-deeporg.md",
       "title": "Verification Protocol: Empirical Defect Shield for dosco/deeporg",
       "repository": "dosco/deeporg",
-      "source_version": "0e710ff5",
-      "content_hash": "51c49efa82ddb6bd77192b678b60f56e5a1b75569a17dd37dcae8c47239f9c7b",
+      "source_version": "e25520d8",
+      "content_hash": "14129350820ebfc45b4e12ff64c48d04c5892897a87be1d38566491d7ee32f53",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T22:11:33.306Z"
+      "persisted_at": "2026-12-26T04:49:48.471Z"
     },
     "rule-9688": {
       "learning_id": "rule-9688",
@@ -337841,9 +337846,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for dosco-deeporg-learnings",
       "repository": "dosco-deeporg-learnings",
       "source_version": "HEAD",
-      "content_hash": "2d5674c2e74b7ba5fdaad41a9ffba1c67b48d7470b12d0e0d6d6b13598a0ae17",
+      "content_hash": "82d5a3451a88e681326a4fd929a6d0df92f3787a8e55bd3b960eea49901ad3c9",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T07:22:08.014Z"
+      "persisted_at": "2026-12-26T04:49:53.785Z"
     },
     "candidate_directive-docs-devtools-describe-how-the-test-tree-shows-retries-and-failed-cucumber-hoo": {
       "item_id": "candidate_directive-docs-devtools-describe-how-the-test-tree-shows-retries-and-failed-cucumber-hoo",
@@ -345772,13 +345777,13 @@
       "item_id": "domain_intelligence-research-knowledge-intelligence-dosco-deeporg-core-invariants",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-dosco-graphjin-research-knowledge-intelligence-dosco-deeporg-core-invariants.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-dosco-deeporg-research-knowledge-intelligence-dosco-deeporg-core-invariants.md",
       "title": "Research & Knowledge Intelligence: dosco/deeporg Core Invariants",
       "repository": "dosco/deeporg",
-      "source_version": "338caa96",
-      "content_hash": "fbc01995ff8d5faa264c5c88409878b3697bdc6a6d124a28dc2548bd3e842b88",
+      "source_version": "e25520d8",
+      "content_hash": "9dd5de2d2424fb8e07cf671e9200db118198849e662612a28d745532b1756afc",
       "domain_letter": "D",
-      "persisted_at": "2026-12-24T04:04:40.048Z"
+      "persisted_at": "2026-12-26T04:49:47.939Z"
     },
     "rule-9885": {
       "learning_id": "rule-9885",
@@ -346552,9 +346557,9 @@
       "title": "Research & Knowledge Intelligence: dosco-deeporg-learnings Core Invariants",
       "repository": "dosco-deeporg-learnings",
       "source_version": "HEAD",
-      "content_hash": "0740571889ffbc657e1009bd3afe00b67bca5711bddcba98dcb688e807738e54",
+      "content_hash": "b7da22c9e3004b0ecf18b0cddc1fbaa9a14afa7b082222016742bb7a2febdf8f",
       "domain_letter": "D",
-      "persisted_at": "2026-12-23T14:27:28.012Z"
+      "persisted_at": "2026-12-26T04:49:53.344Z"
     },
     "candidate_directive-resolve-670-regressions-and-clippy-lints-plus-652-665-669-skip-ci": {
       "item_id": "candidate_directive-resolve-670-regressions-and-clippy-lints-plus-652-665-669-skip-ci",
@@ -567346,13 +567351,13 @@
       "item_id": "candidate_directive-webhooks-github-add-option-to-omit-repository-name-from-topics",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-FAPF-webhooks-github-add-option-to-omit-repository-name-from-topics.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-XHP5-webhooks-github-add-option-to-omit-repository-name-from-topics.md",
       "title": "webhooks/github: Add option to omit repository name from topics.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "e16e77db1607e6a5f799924dbc10ae99c809aebe66f540dc0ac1df859087c797",
+      "content_hash": "65dc081ead514852e716a5a5da51c4ddbb3f5d73e75de7875a2c379eb0a2f96c",
       "domain_letter": "G",
-      "persisted_at": "2026-12-26T04:35:49.107Z"
+      "persisted_at": "2026-12-26T04:49:57.977Z"
     },
     "rule-15667": {
       "learning_id": "rule-15667",
@@ -569817,13 +569822,13 @@
       "item_id": "candidate_directive-agent-avoid-panicking-design-system-timer-outside-tokio-time-driver",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-U46J-agent-avoid-panicking-design-system-timer-outside-tokio-time-driver.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-XFRA-agent-avoid-panicking-design-system-timer-outside-tokio-time-driver.md",
       "title": "agent): avoid panicking design-system timer outside tokio time driver",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "3c97ea057a2c8200da11e872e6b36319e023102772a1c477747674f192a42039",
+      "content_hash": "c2d93aa1978e1c8fbb7d5c5e6c89a569f14641ddf316d97787814884f0c61a1b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-26T04:19:20.876Z"
+      "persisted_at": "2026-12-26T04:49:55.463Z"
     },
     "domain_intelligence-quality-verification-intelligence-zseven-w-openpencil-learnings-core-invariants": {
       "item_id": "domain_intelligence-quality-verification-intelligence-zseven-w-openpencil-learnings-core-invariants",
@@ -569833,9 +569838,9 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "f41b402da756345de298ee50f2c35d431d85ef92b7525fecb1826dc8413e265d",
+      "content_hash": "4c9dbd99b3649154b53fb8f9a074a888feca53b0aa4801c337873c09f5bc5635",
       "domain_letter": "K",
-      "persisted_at": "2026-12-26T04:19:21.368Z"
+      "persisted_at": "2026-12-26T04:49:55.980Z"
     },
     "candidate_directive-dev-__rt-throttle": {
       "item_id": "candidate_directive-dev-__rt-throttle",
@@ -579695,6 +579700,44 @@
       "content_hash": "12cd579759a94721db01f87dbcbba6a4a76f6280338a64d3c447f4e808dee6bd",
       "domain_letter": "H",
       "persisted_at": "2026-12-26T04:19:18.271Z"
+    },
+    "rule-16000": {
+      "learning_id": "rule-16000",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16000,
+      "title": "isolate notifications and review access",
+      "source_url": "https://github.com/dosco/deeporg",
+      "source_version": "e25520d8",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-26T04:49:46.484Z"
+    },
+    "candidate_directive-isolate-notifications-and-review-access": {
+      "item_id": "candidate_directive-isolate-notifications-and-review-access",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-X9M2-isolate-notifications-and-review-access.md",
+      "title": "isolate notifications and review access",
+      "repository": "dosco/deeporg",
+      "source_version": "e25520d8",
+      "content_hash": "958cdd7344c0b5e56b6fec845542c6906b6b28b330882a791ca58261a685f2e3",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-26T04:49:47.500Z"
+    },
+    "candidate_directive-inbox-isolate-notifications-and-review-access": {
+      "item_id": "candidate_directive-inbox-isolate-notifications-and-review-access",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-XDT8-inbox-isolate-notifications-and-review-access.md",
+      "title": "inbox): isolate notifications and review access",
+      "repository": "dosco-deeporg-learnings",
+      "source_version": "HEAD",
+      "content_hash": "55f01b7d91babe1c499fce8586a2759ded6438328b285a50e494a7bbe70ae404",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-26T04:49:52.942Z"
     }
   },
   "ai-builder-brain": {

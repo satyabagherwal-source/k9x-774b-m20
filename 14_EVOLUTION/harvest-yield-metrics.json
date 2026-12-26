@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-26T04:34:54.902Z",
-  "total_cycles_completed": 20581,
-  "total_learnings_persisted": 20581,
-  "total_rules_promoted": 17307,
+  "last_updated": "2026-12-26T04:49:47.036Z",
+  "total_cycles_completed": 20582,
+  "total_learnings_persisted": 20582,
+  "total_rules_promoted": 17308,
   "history": [
-    {
-      "timestamp": "2026-12-25T01:06:44.956Z",
-      "repository": "milvus-io/milvus",
-      "learningId": "learn-github-milvus-io-milvus",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-25T01:20:23.395Z",
       "repository": "AtomicChat/Qwen-Image-2.1-Turbo-Uncensored-GGUF",
@@ -1403,6 +1396,13 @@
       "repository": "scrapy/scrapy",
       "learningId": "learn-github-scrapy-scrapy",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-26T04:49:47.036Z",
+      "repository": "dosco/deeporg",
+      "learningId": "learn-github-dosco-deeporg",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

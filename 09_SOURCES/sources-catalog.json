@@ -13123,10 +13123,10 @@
     "repository": "dosco/deeporg",
     "platform": "github",
     "sourceUrl": "https://github.com/dosco/deeporg",
-    "sourceVersion": "338caa96",
+    "sourceVersion": "e25520d8",
     "license": "Apache-2.0",
-    "contentHash": "ef7169fed9aeddad3ee70d3e34eb23de0b2aa3a5f4a3b9f8b14d0eba1b035d5c",
-    "lastHarvestedAt": "2026-12-23T14:26:27.925Z",
+    "contentHash": "a3a68cfdd40210c24238d926b61e24a53352ba3ba46cf17f0af7f431313b3790",
+    "lastHarvestedAt": "2026-12-26T04:49:47.028Z",
     "learningId": "learn-github-dosco-deeporg"
   },
   "hf-openai-clip-vit-large-patch14": {

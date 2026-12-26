@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-26T04:35:52.790Z",
+  "last_updated": "2026-12-26T04:49:58.427Z",
   "total_records": 4820,
   "domains": {
     "A": {
@@ -10635,8 +10635,8 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-learnings-architecture-intelligence-zulip-zulip-learnings-core-invar.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "84b18c43de610d26fbd4053c8bdad2ce684be59c17ef0d58d547c8415c12bc89",
-      "created_at": "2026-12-26T04:35:49.633Z"
+      "content_hash": "64bb24bf47afdde4072dfbc6fcf678556988a3985f93a66c5a78a1c34cdb0d2f",
+      "created_at": "2026-12-26T04:49:58.427Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -41522,10 +41522,10 @@
       "record_id": "domain_intelligence-research-knowledge-intelligence-dosco-deeporg-core-invariants",
       "domain_letter": "D",
       "title": "Research & Knowledge Intelligence: dosco/deeporg Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-dosco-graphjin-research-knowledge-intelligence-dosco-deeporg-core-invariants.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-dosco-deeporg-research-knowledge-intelligence-dosco-deeporg-core-invariants.md",
       "repository": "dosco/deeporg",
-      "content_hash": "fbc01995ff8d5faa264c5c88409878b3697bdc6a6d124a28dc2548bd3e842b88",
-      "created_at": "2026-12-24T04:04:40.048Z"
+      "content_hash": "9dd5de2d2424fb8e07cf671e9200db118198849e662612a28d745532b1756afc",
+      "created_at": "2026-12-26T04:49:47.939Z"
     },
     "domain_intelligence-technical-construction-intelligence-prunaai-p-image-oss-comfy-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-prunaai-p-image-oss-comfy-core-invariants",
@@ -41750,8 +41750,8 @@
       "title": "Research & Knowledge Intelligence: dosco-deeporg-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-dosco-deeporg-learnings-research-knowledge-intelligence-dosco-deeporg-learnings-.md",
       "repository": "dosco-deeporg-learnings",
-      "content_hash": "0740571889ffbc657e1009bd3afe00b67bca5711bddcba98dcb688e807738e54",
-      "created_at": "2026-12-23T14:27:28.012Z"
+      "content_hash": "b7da22c9e3004b0ecf18b0cddc1fbaa9a14afa7b082222016742bb7a2febdf8f",
+      "created_at": "2026-12-26T04:49:53.344Z"
     },
     "domain_intelligence-research-knowledge-intelligence-mradermacher-deepseek-v4-pro-qwen3-5-9b-uncensor": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-mradermacher-deepseek-v4-pro-qwen3-5-9b-uncensor",
@@ -85916,8 +85916,8 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-zseven-w-openpencil-learnings-quality-verification-intelligence-zseven-w-openpen.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "f41b402da756345de298ee50f2c35d431d85ef92b7525fecb1826dc8413e265d",
-      "created_at": "2026-12-26T04:19:21.368Z"
+      "content_hash": "4c9dbd99b3649154b53fb8f9a074a888feca53b0aa4801c337873c09f5bc5635",
+      "created_at": "2026-12-26T04:49:55.980Z"
     },
     "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar": {
       "record_id": "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar",
