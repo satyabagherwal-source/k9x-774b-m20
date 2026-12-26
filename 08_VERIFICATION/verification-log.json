@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261224-OU3F",
-    "timestamp": "2026-12-24T03:15:54.843Z",
-    "repository": "Cloudflare/clef-flash",
-    "learningId": "learn-huggingface-cloudflare-clef-flash",
-    "contentHash": "803192c004aa61fc4f7873a19ef48fc6cce64421486813531137ebe762a01e79",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261224-72M6",
-    "timestamp": "2026-12-24T03:30:05.694Z",
-    "repository": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
-    "learningId": "learn-huggingface-sentence-transformers-paraphrase-multilingual-minilm-l12-v2",
-    "contentHash": "821394acddd91116d2aa84cd209b5045557e9f866d6cffe7ed7367b935abee2d",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261224-77Z5",
     "timestamp": "2026-12-24T03:30:12.641Z",
     "repository": "berty/berty",
@@ -7490,6 +7460,36 @@
     "repository": "NucleoidAI/Nucleoid",
     "learningId": "learn-github-nucleoidai-nucleoid",
     "contentHash": "699679591dd8f7abcbec544c6f3fd5bfe667fd96bd5684e8ede57d5485ce3cb0",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261226-6SVB",
+    "timestamp": "2026-12-26T17:05:02.375Z",
+    "repository": "HemmingwayAI/Hemmingway-1",
+    "learningId": "learn-huggingface-altworld-hemmingway-1",
+    "contentHash": "47d8a8b8ad640f3ea491bbb2cf01c1ee3fd2af729e0837f232721bbaf7d96209",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261226-711O",
+    "timestamp": "2026-12-26T17:05:12.972Z",
+    "repository": "chaos-mesh/chaos-mesh",
+    "learningId": "learn-github-chaos-mesh-chaos-mesh",
+    "contentHash": "0a3492308d9545cae5eef9e8572cd5274b5a113fbea7c089c72bc297ecea7bbe",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

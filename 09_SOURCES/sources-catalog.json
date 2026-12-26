@@ -415,8 +415,8 @@
     "sourceUrl": "https://huggingface.co/Altworld/Hemmingway-1",
     "sourceVersion": "hf-altworld-hemmingway-1",
     "license": "Open-Source",
-    "contentHash": "486ce37429d0dd3ff1f4d2643b5dc8e67c0093d6407a51ec58c12d11cd15b689",
-    "lastHarvestedAt": "2026-12-23T22:05:18.501Z",
+    "contentHash": "47d8a8b8ad640f3ea491bbb2cf01c1ee3fd2af729e0837f232721bbaf7d96209",
+    "lastHarvestedAt": "2026-12-26T17:05:02.382Z",
     "learningId": "learn-huggingface-altworld-hemmingway-1"
   },
   "hf-fastino-gliner2.5-decide": {
@@ -2343,10 +2343,10 @@
     "repository": "chaos-mesh/chaos-mesh",
     "platform": "github",
     "sourceUrl": "https://github.com/chaos-mesh/chaos-mesh",
-    "sourceVersion": "82db8785",
+    "sourceVersion": "e5f93cc6",
     "license": "Apache-2.0",
-    "contentHash": "6a525ea7765989b9c2d54c631e011cd9a175214caa613f4791a69b1188656260",
-    "lastHarvestedAt": "2026-12-25T03:30:16.610Z",
+    "contentHash": "0a3492308d9545cae5eef9e8572cd5274b5a113fbea7c089c72bc297ecea7bbe",
+    "lastHarvestedAt": "2026-12-26T17:05:12.979Z",
     "learningId": "learn-github-chaos-mesh-chaos-mesh"
   },
   "nolabs-ai-nono": {

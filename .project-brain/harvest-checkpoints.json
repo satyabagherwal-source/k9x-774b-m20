@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-26T16:46:00.670Z",
+  "last_updated": "2026-12-26T17:05:12.989Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3651,14 +3651,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-chaos-mesh-chaos-mesh",
-      "content_hash": "6a525ea7765989b9c2d54c631e011cd9a175214caa613f4791a69b1188656260",
-      "verified_at": "2026-12-25T03:30:16.624Z",
+      "content_hash": "0a3492308d9545cae5eef9e8572cd5274b5a113fbea7c089c72bc297ecea7bbe",
+      "verified_at": "2026-12-26T17:05:12.988Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-25T03:30:16.624Z"
+      "last_updated": "2026-12-26T17:05:12.988Z"
     },
     "nolabs-ai/nono": {
       "repository": "nolabs-ai/nono",
@@ -15636,14 +15636,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-altworld-hemmingway-1",
-      "content_hash": "486ce37429d0dd3ff1f4d2643b5dc8e67c0093d6407a51ec58c12d11cd15b689",
-      "verified_at": "2026-12-23T22:05:18.514Z",
+      "content_hash": "47d8a8b8ad640f3ea491bbb2cf01c1ee3fd2af729e0837f232721bbaf7d96209",
+      "verified_at": "2026-12-26T17:05:02.391Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-23T22:05:18.514Z"
+      "last_updated": "2026-12-26T17:05:02.391Z"
     },
     "nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16": {
       "repository": "nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16",

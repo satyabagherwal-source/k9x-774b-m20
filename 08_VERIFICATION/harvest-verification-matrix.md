@@ -22027,3 +22027,5 @@
 | `CYCLE-20261226-HZXS` | `2026-12-26T16:45:45.136Z` | `metalbear-co/mirrord` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16070` | Yes (`4f2934cf...`) |
 | `CYCLE-20261226-I5YS` | `2026-12-26T16:45:52.948Z` | `fission/fission` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16071` | Yes (`c8b32196...`) |
 | `CYCLE-20261226-IBWR` | `2026-12-26T16:46:00.651Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16072` | Yes (`69967959...`) |
+| `CYCLE-20261226-6SVB` | `2026-12-26T17:05:02.375Z` | `HemmingwayAI/Hemmingway-1` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-altworld-hemmingway-1-learnings.md` | Yes (`47d8a8b8...`) |
+| `CYCLE-20261226-711O` | `2026-12-26T17:05:12.972Z` | `chaos-mesh/chaos-mesh` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16073` | Yes (`0a349230...`) |

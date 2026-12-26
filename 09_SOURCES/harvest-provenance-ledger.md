@@ -22060,3 +22060,5 @@ Every entry in this ledger must capture:
 | `learn-github-metalbear-co-mirrord` | `https://github.com/metalbear-co/mirrord` | `178d56b7` | Multi-dimensional audit evidence | 2026-12-26T16:45:45.141Z |
 | `learn-github-fission-fission` | `https://github.com/fission/fission` | `0e712d5c` | Multi-dimensional audit evidence | 2026-12-26T16:45:52.954Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `78de1281` | Multi-dimensional audit evidence | 2026-12-26T16:46:00.657Z |
+| `learn-huggingface-altworld-hemmingway-1` | `https://huggingface.co/Altworld/Hemmingway-1` | `hf-altworl` | Multi-dimensional audit evidence | 2026-12-26T17:05:02.382Z |
+| `learn-github-chaos-mesh-chaos-mesh` | `https://github.com/chaos-mesh/chaos-mesh` | `e5f93cc6` | Multi-dimensional audit evidence | 2026-12-26T17:05:12.979Z |

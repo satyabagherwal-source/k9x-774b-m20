@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-26T16:46:10.440Z",
+  "last_updated": "2026-12-26T17:05:22.959Z",
   "total_records": 4855,
   "domains": {
     "A": {
@@ -10670,8 +10670,8 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-learnings-architecture-intelligence-zulip-zulip-learnings-core-invar.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "5b427f3b7fd76b415c7ea92e54af577d0cf5b3ee2951ee1661c897d451fe2208",
-      "created_at": "2026-12-26T13:40:53.186Z"
+      "content_hash": "b3d655232e5c5b350e0e881b463c1bbf1a16475d54b407cdbf565d84adf634fd",
+      "created_at": "2026-12-26T17:05:22.959Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -11039,8 +11039,8 @@
       "title": "Research & Knowledge Intelligence: HemmingwayAI/Hemmingway-1 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-altworld-hemmingway-1-research-knowledge-intelligence-hemmingwayai-hemmingway.md",
       "repository": "HemmingwayAI/Hemmingway-1",
-      "content_hash": "c77357b4346eba5398885e525f010f3807a513d40121165f4aff6a71b81405dd",
-      "created_at": "2026-12-23T22:05:19.155Z"
+      "content_hash": "59aa4f337826a6500e5cf062074d64998f48517361aab154c3aade1317b75a8e",
+      "created_at": "2026-12-26T17:05:02.790Z"
     },
     "domain_intelligence-quality-verification-intelligence-saffsanity-sill-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-saffsanity-sill-core-invariants",
@@ -11117,8 +11117,8 @@
       "title": "Research & Knowledge Intelligence: hf-altworld-hemmingway-1-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-altworld-hemmingway-1-learnings-research-knowledge-intelligence-hf-altworld-h.md",
       "repository": "hf-altworld-hemmingway-1-learnings",
-      "content_hash": "9990f7fc9eca8c819ddf6e8a8ddabd569eff3a78414c1b0a7904e7f3b8e52766",
-      "created_at": "2026-12-23T22:06:15.359Z"
+      "content_hash": "d11304e709256fa4cc4f12b0cbca4956b273da64e482fc5c6070bda041643163",
+      "created_at": "2026-12-26T17:05:17.557Z"
     },
     "domain_intelligence-quality-verification-intelligence-saffsanity-sill-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-saffsanity-sill-learnings-core-invariants",
@@ -27695,8 +27695,8 @@
       "title": "Content & Information Intelligence: chaos-mesh-chaos-mesh-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-chaos-mesh-chaos-mesh-learnings-content-information-intelligence-chaos-mesh-chao.md",
       "repository": "chaos-mesh-chaos-mesh-learnings",
-      "content_hash": "372729e4b7069f64b02048975a6bedcaa656d1041d9e9a7c7264225be6e97259",
-      "created_at": "2026-12-25T03:30:40.253Z"
+      "content_hash": "ec6d4c660bbe490b214728a9e05b89348169d0050ffd6c9899e602232f7c5c29",
+      "created_at": "2026-12-26T17:05:21.322Z"
     },
     "domain_intelligence-technical-construction-intelligence-aio-libs-aiohttp-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-aio-libs-aiohttp-core-invariants",
@@ -50322,8 +50322,8 @@
       "title": "Human & Need Intelligence: chaos-mesh/chaos-mesh Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-A-chaos-mesh-chaos-mesh-human-need-intelligence-chaos-mesh-chaos-mesh-core-invaria.md",
       "repository": "chaos-mesh/chaos-mesh",
-      "content_hash": "f77820c2242129f41eac94632f70fa0693fcc7f145fc19d200f97151e094123c",
-      "created_at": "2026-12-25T03:30:17.639Z"
+      "content_hash": "02001595c69068d38bfb692b7732727c3444b6f1b2887919a5ac09233219d0ff",
+      "created_at": "2026-12-26T17:05:13.707Z"
     },
     "domain_intelligence-human-need-intelligence-chaos-mesh-chaos-mesh-learnings-core-invariants": {
       "record_id": "domain_intelligence-human-need-intelligence-chaos-mesh-chaos-mesh-learnings-core-invariants",

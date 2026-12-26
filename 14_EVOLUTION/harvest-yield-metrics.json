@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-26T16:46:00.665Z",
-  "total_cycles_completed": 20658,
-  "total_learnings_persisted": 20658,
-  "total_rules_promoted": 17382,
+  "last_updated": "2026-12-26T17:05:12.986Z",
+  "total_cycles_completed": 20660,
+  "total_learnings_persisted": 20660,
+  "total_rules_promoted": 17383,
   "history": [
-    {
-      "timestamp": "2026-12-25T08:35:56.297Z",
-      "repository": "ISTA-DASLab/DeepSeek-V4.1-Flash-1214-GSQ-RCO-GGUF",
-      "learningId": "learn-huggingface-ista-daslab-deepseek-v4-1-flash-1214-gsq-rco-gguf",
-      "promotedRulesCount": 3,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-25T08:36:24.415Z",
-      "repository": "Maatify/php-seo",
-      "learningId": "learn-github-maatify-php-seo",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-25T08:37:57.585Z",
       "repository": "bee-san/Ciphey",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-26T16:46:00.665Z",
       "repository": "NucleoidAI/Nucleoid",
       "learningId": "learn-github-nucleoidai-nucleoid",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-26T17:05:02.388Z",
+      "repository": "HemmingwayAI/Hemmingway-1",
+      "learningId": "learn-huggingface-altworld-hemmingway-1",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-26T17:05:12.986Z",
+      "repository": "chaos-mesh/chaos-mesh",
+      "learningId": "learn-github-chaos-mesh-chaos-mesh",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-25T03:30:39.444Z",
+  "timestamp": "2026-12-26T17:05:20.787Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-chaos-mesh-chaos-mesh-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [chaos-mesh-chaos-mesh-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-25T03:30:39.444Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-26T17:05:20.787Z`  
 > **Learning ID**: `LEARN-EVO-chaos-mesh-chaos-mesh-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/chaos-mesh-chaos-mesh-learnings.md`  
 > **Source**: github ([https://github.com/chaos-mesh/chaos-mesh](https://github.com/chaos-mesh/chaos-mesh))  
-> **Source Version**: `82db8785`  
+> **Source Version**: `e5f93cc6`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-25T03:30:14.159Z  
+> **Timestamp**: 2026-12-26T17:05:11.175Z  
 > **Learning ID**: `learn-github-chaos-mesh-chaos-mesh`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/chaos-mesh-chaos-mesh-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/chaos-mesh/chaos-mesh](https://github.com/chaos-mesh/chaos-mesh))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-25T03:30:14.153Z  
+> **Harvest Timestamp**: 2026-12-26T17:05:11.170Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: A Chaos Engineering Platform for Kubernetes.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 8027 stars
+- **Stars / Engagement**: 8028 stars
 
 ---
 
@@ -942,11 +942,11 @@ func init() {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #5370** (2026-12-25): **test(api): trim overly defensive PhysicalMachineChaos webhook cases**
-  *Symptoms*: ## What problem does this PR solve?  `api/v1alpha1/physical_machine_chaos_webhook_test.go` included synthetic float and 64-bit integer overflow test cases (`NaN`, `Inf`, sub-nanosecond truncation, and exact 64-bit overflow constants) that test language/numeric edge cases rather than realistic user inputs or webhook business rules.  ## What's changed and how does it work?  - Replaced the sub-nanosecond, `NaN`, `Inf`, and 64-bit overflow entries in `parseNetworkDuration` and `validateNetworkFlood` tables with plain invalid input cases (`"abc"`). - Removed synthetic `NaN` and 64-bit overflow entries (`8EiB`, `8796093022208`, `16777216tbps`, `17179869184gb`) from `PhysicalMachineChaos` action admission and Redis cache limit tests while preserving all realistic validation cases.  Validation: - `gofmt -l`, `go vet ./v1alpha1/...`, and `go test -v ./v1alpha1 -run TestPhysicalMachineRedis` passed in the `api` module; Ginkgo specs will run in CI with envtest.  ## Related changes  - [ ] This change also requires further updates to the [website](https://github.com/chaos-mesh/website) (e.g. docs) - [ ] This change also requires further updates to the `UI interface`  ## Cherry-pick to release branches (optional)  > This PR should be cherry-picked to the following release branches:  - [ ] release-2.8 - [ ] release-2.7  ## Checklist  ### CHANGELOG  > Must include at least one of them.  - [ ] I have updated the `CHANGELOG.md` - [x] I have labeled this PR with "no-need-update-changelog"  ### 
+- **Issue #5388** (2026-12-26): **fix(dashboard): apply action-specific constraints and presets to workflow forms**
+  *Symptoms*: ## What problem does this PR solve?  After #5387, some Workflow fields still accept values that admission rejects. For example, a physical machine network partition shows a blank text box for direction even though only `to`, `from` and `both` are valid. New disk-fill nodes also lack the experiment wizard's `fill-by-fallocate` preset.  ## What's changed and how does it work?  - Generate choices, required fields, integer bounds and action-specific visibility from UI annotations on the Go fields. - Prefill network direction with `to` and disk allocation with `true` on new nodes. Preserve explicit values when editing or importing a node. - Match the webhook's handling of whitespace in physical machine choices.  The CRDs, API defaults and admission behavior are unchanged. Codex assisted with implementation and verification.  ## How was it verified?  API tests, all 21 generator tests and the Dashboard build passed. Regenerating the CRDs and Helm copies produced identical files. Swagger changes are confined to UI annotations in field descriptions.  Browser checks with a mock API covered direction choices, I/O ranges and reopening nodes with `false` and `0`. Lint and TypeScript checks still report the existing errors. No live fault injection was run.  ## Related changes (optional)  - [ ] This change also requires further updates to the [website](https://github.com/chaos-mesh/website) (e.g. docs)  ## Cherry-pick to release branches (optional)  - [ ] release-2.8  ## Checklist  - [ ] I 
 
-- **Issue #5369** (2026-12-25): **fix(api): reject netem percentages outside 0-100**
-  *Symptoms*: ## What problem does this PR solve?  `FloatStr.Validate` only checked that the value parses as a float, so netem percent and correlation fields admitted `150`, `-5`, `NaN` and `+Inf`. That covers loss, duplicate, corrupt and reorder plus every correlation in NetworkChaos, and the BlockChaos delay correlation. The invalid value then travelled to chaos-daemon and failed at the tc netem call during injection instead of being rejected at admission.  Fixes #5368  ## What's changed and how does it work?  - `api/v1alpha1/common_webhook.go`: after the existing parse check, reject NaN, +/-Inf and values outside 0-100, with the same `percent field should be in 0-100` message `Percent.Validate` already uses. Every `FloatStr` field in the api package is a netem percent or correlation, so the bound belongs in the validator itself; this also matches `CheckPercent` for PhysicalMachineChaos. - `api/v1alpha1/common_webhook_test.go`: accepts `0`, `0.5`, `50`, `100`; rejects `150`, `100.1`, `-5`, `-0.1`, `NaN`, `+Inf`, `-Inf`, `Inf`, `abc` and empty. - `CHANGELOG.md`: Fixed entry under Unreleased.  validation; go vet ./v1alpha1/ passed in the api module and compile-only test run passed; no e2e run, webhook validation only  AI assisted with the patch and regression tests; the changes were independently reviewed and tested before submission.  ## Related changes  - [ ] This change also requires further updates to the [website](https://github.com/chaos-mesh/website) (e.g. docs) - [ ] This change al
+- **Issue #5387** (2026-12-26): **fix(dashboard): validate generated experiment forms and preserve explicit zero and false values**
+  *Symptoms*: ## What problem does this PR solve?  The Dashboard dropped explicit zero and false values during submission. For example, an IOChaos experiment with `percent: 0` could be submitted without `percent`, causing Kubernetes to apply the default of 100. Generated Workflow forms also missed constraints that the Dashboard client types do not carry.  ## What's changed and how does it work?  The form generator reads the matching CRD schema alongside the Orval types, using the workspace's existing `js-yaml` dependency. Workflow forms use these constraints for choices and validation. Server defaults appear as hints, and a new `+ui:form:default` marker can prefill new forms.  Blank controls remain unset. Explicit zero and false values survive submission in experiments, schedules and workflows. API defaults are unchanged.  Codex assisted with implementation and verification.  ## How was it verified?  All 17 generator tests and the production build passed. Regenerating from Swagger produced identical form data. Browser checks against a mock API confirmed nested validation and preserved `percent: 0` and `abort: false` in Workflow YAML. Local round-trip checks also covered experiments and schedules.  Dashboard lint and TypeScript checks still report existing errors, with no new diagnostics compared with master. No live cluster was used.  ## Related changes (optional)  - [ ] This change also requires further updates to the [website](https://github.com/chaos-mesh/website) (e.g. docs)  ## Cherry
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -963,276 +963,965 @@ func init() {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2ce2822f` (2026-12-24)
-**Commit Message**: fix(statuscheck): count response body read failures (#5366)
+### Incident Patch 1: `774cf437` (2026-12-25)
+**Commit Message**: fix(workflow): validate Task container and guard against nil panic (#5379)
 
-* fix(statuscheck): count response body read failures
-
-Signed-off-by: Saiyam Pathak <[REDACTED_EMAIL]>
-
-* docs(changelog): update PR #5366 entry
-
-Signed-off-by: Yue Yang <[REDACTED_EMAIL]>
-
----------
-
-Signed-off-by: Saiyam Pathak <[REDACTED_EMAIL]>
 Signed-off-by: Yue Yang <[REDACTED_EMAIL]>
 Co-authored-by: Yue Yang <[REDACTED_EMAIL]>
 
 **File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -81,6 +81,7 @@ For more information and how-to, see [RFC: Keep A Changelog](https://github.com/
+@@ -83,6 +83,7 @@ For more information and how-to, see [RFC: Keep A Changelog](https://github.com/
  
  ### Fixed
  
-+- Count HTTP StatusCheck response body read failures as failed checks instead of discarding them. [#5366](https://github.com/chaos-mesh/chaos-mesh/pull/5366)
++- Reject Workflow Task templates without a container and prevent controller panics. [#5379](https://github.com/chaos-mesh/chaos-mesh/pull/5379)
+ - Fix the JVMChaos return value and missing RemoteCluster chart version in the examples. [#5372](https://github.com/chaos-mesh/chaos-mesh/pull/5372)
+ - Count HTTP StatusCheck response body read failures as failed checks instead of discarding them. [#5366](https://github.com/chaos-mesh/chaos-mesh/pull/5366)
  - Restore raw StressChaos arguments with Dashboard support. Check Schedules and Workflows before upgrading because nonblank `stressngStressors` override `stressors`. [#5364](https://github.com/chaos-mesh/chaos-mesh/pull/5364)
- - Allow finalizer removal on immutable experiments that no longer pass creation checks. [#5360](https://github.com/chaos-mesh/chaos-mesh/pull/5360)
- - Trim structured PhysicalMachineChaos inputs and send only the selected action's settings to chaosd. [#5360](https://github.com/chaos-mesh/chaos-mesh/pull/5360), [#5359](https://github.com/chaos-mesh/chaos-mesh/pull/5359)
 ```
 
-**File**: `controllers/statuscheck/http/http.go` (modified, +1/-1)
+**File**: `api/v1alpha1/workflow_admission_test.go` (modified, +6/-0)
 ```diff
-@@ -84,7 +84,7 @@ func (e *Executor) DoHTTPRequest(client *http.Client, url, method string,
+@@ -116,6 +116,12 @@ var _ = Describe("Workflow admission", func() {
+ 			Name: "experiment", Type: TypePodChaos,
+ 			EmbedChaos: &EmbedChaos{PodChaos: &PodChaosSpec{Action: ContainerKillAction}},
+ 		}, "containerNames"),
++		Entry("task without a task spec", Template{
++			Name: "task", Type: TypeTask,
++		}, "spec.templates[0].task: Required value: task is required"),
++		Entry("task without a container", Template{
++			Name: "task", Type: TypeTask, Task: &Task{},
++		}, "spec.templates[0].task.container: Required value: container is required"),
+ 	)
  
- 	responseBody, err := io.ReadAll(resp.Body)
+ 	It("reports status check errors under the template's statusCheck path", func() {
+```
+
+**File**: `api/v1alpha1/workflow_webhook.go` (modified, +5/-0)
+```diff
+@@ -176,6 +176,11 @@ func validateTemplate(path *field.Path, template Template, allTemplates []Templa
+ 		result = append(result, shouldBeNoConditionalBranches(path, template)...)
+ 		result = append(result, shouldBeNoEmbedChaos(path, template)...)
+ 	case templateType == TypeTask:
++		if template.Task == nil {
++			result = append(result, field.Required(path.Child("task"), "task is required"))
++		} else if template.Task.Container == nil {
++			result = append(result, field.Required(path.Child("task").Child("container"), "container is required"))
++		}
+ 		result = append(result, shouldBeNoChildren(path, template)...)
+ 		result = append(result, shouldBeNoEmbedChaos(path, template)...)
+ 		result = append(result, shouldBeNoSchedule(path, template)...)
+```
+
+**File**: `pkg/workflow/controllers/task_reconciler.go` (modified, +6/-0)
+```diff
+@@ -139,6 +139,9 @@ func (it *TaskReconciler) Reconcile(ctx context.Context, request reconcile.Reque
+ 				}
+ 
+ 				// TODO: update related condition
++				if nodeNeedUpdate.Spec.Task == nil || nodeNeedUpdate.Spec.Task.Container == nil {
++					return errors.Errorf("node %s/%s does not contain task container spec", nodeNeedUpdate.Namespace, nodeNeedUpdate.Name)
++				}
+ 				defaultCollector := collector.DefaultCollector(it.kubeClient, it.restConfig, pods[0].Namespace, pods[0].Name, nodeNeedUpdate.Spec.Task.Container.Name)
+ 				env, err := defaultCollector.CollectContext(ctx)
+ 				if err != nil {
+@@ -396,6 +399,9 @@ func (it *TaskReconciler) SpawnTaskPod(ctx context.Context, node *v1alpha1.Workf
+ 	if node.Spec.Task == nil {
+ 		return nil, errors.Errorf("node %s/%s does not contains spec of Target", node.Namespace, node.Name)
+ 	}
++	if node.Spec.Task.Container == nil {
++		return nil, errors.Errorf("node %s/%s does not contain task container spec", node.Namespace, node.Name)
++	}
+ 	podSpec, err := task.SpawnPodForTask(*node.Spec.Task)
  	if err != nil {
--		return false, "", errors.Wrap(err, "read response body")
-+		return false, errors.Wrap(err, "read response body").Error(), nil
- 	}
- 
- 	return validate(e.logger.WithValues("url", url),
+ 		return nil, err
 ```
 
-**File**: `controllers/statuscheck/http/http_test.go` (modified, +37/-0)
+**File**: `pkg/workflow/controllers/task_reconciler_test.go` (modified, +39/-0)
 ```diff
-@@ -16,6 +16,8 @@
- package http
- 
- import (
-+	"net/http"
-+	"net/http/httptest"
- 	"strings"
- 	"testing"
- 
-@@ -165,3 +167,38 @@ func Test_validateExpressionSkippedOnStatusCodeMismatch(t *testing.T) {
- 		t.Errorf("got ok: %t reason: %q err: %v", ok, reason, err)
- 	}
+@@ -267,3 +267,42 @@ func TestTaskReconcileKeepsChildrenFromPartialCreation(t *testing.T) {
+ 	g.Expect(node.Status.FinishedChildren).To(Equal([]corev1.LocalObjectReference{{Name: first.Name}}))
+ 	g.Expect(node.Status.ActiveChildren).To(HaveLen(1))
  }
 +
-+func TestDoHTTPRequestResponseBody(t *testing.T) {
++func TestTaskReconcileRejectsNilContainerWithoutPanicking(t *testing.T) {
++	ctx := t.Context()
 +	for _, tc := range []struct {
-+		name          string
-+		contentLength string
-+		wantOK        bool
++		name      string
++		completed bool
++		wantErr   bool
++		wantEvent recorder.ChaosEvent
 +	}{
-+		{name: "complete", contentLength: "15", wantOK: true},
-+		{name: "truncated", contentLength: "100"},
++		{name: "during pod spawn", wantErr: true, wantEvent: recorder.TaskPodSpawnFailed{}},
++		{name: "after pod completion", completed: true, wantEvent: recorder.TaskPodPodCompleted{PodName: "completed"}},
 +	} {
 +		t.Run(tc.name, func(t *testing.T) {
-+			server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
-+				w.Header().Set("Content-Length", tc.contentLength)
-+				w.WriteHeader(http.StatusOK)
-+				if _, err := w.Write([]byte(`{"status":"ok"}`)); err != nil {
-+					t.Errorf("write response: %v", err)
-+				}
-+			}))
-+			defer server.Close()
-+			executor := &Executor{logger: logr.Discard()}
-+			for _, criteria := range []v1alpha1.HTTPCriteria{
-+				{StatusCode: "200"},
-+				{StatusCode: "200", Expression: `response.status == "ok"`},
-+			} {
-+				ok, reason, err := executor.DoHTTPRequest(server.Client(), server.URL, http.MethodGet, nil, nil, criteria)
-+				if err != nil || ok != tc.wantOK {
-+					t.Errorf("criteria %+v: got ok=%t reason=%q err=%v; want ok=%t and nil internal error", criteria, ok, reason, err, tc.wantOK)
-+				}
-+				if !tc.wantOK && !strings.Contains(reason, "read response body") {
-+					t.Errorf("criteria %+v: missing body read failure reason: %q", criteria, reason)
-+				}
++			g := NewWithT(t)
++			workflow, node := taskWorkflow()
++			node.Spec.Task = &v1alpha1.Task{}
++			objs := []client.Object{workflow, node}
++			if tc.completed {
++				objs = append(objs, &corev1.Pod{
++					ObjectMeta: metav1.ObjectMeta{Namespace: node.Namespace, Name: "completed", Labels: map[string]string{v1alpha1.LabelControlledBy: node.Name}},
++					Status:     corev1.PodStatus{Phase: corev1.PodSucceeded},
++				})
 +			}
++			kube := workflowUnitClient(t, objs...)
++			events := recorder.NewDebugRecorder()
++			key := client.ObjectKeyFromObject(node)
++
++			_, err := NewTaskReconciler(kube, nil, events, logr.Discard()).Reconcile(ctx, reconcile.Request{NamespacedName: key})
++			if tc.wantErr {
++				g.Expect(err).To(MatchError(ContainSubstring("task container spec")))
++			} else {
++				g.Expect(err).NotTo(HaveOccurred())
++				g.Expect(kube.Get(ctx, key, node)).To(Succeed())
++				g.Expect(node.Status.ConditionalBranchesStatus).To(BeNil())
++			}
++			g.Expect(events.Events[key]).To(ConsistOf(tc.wantEvent))
 +		})
 +	}
 +}
 ```
 
+**File**: `pkg/workflow/task/pod.go` (modified, +4/-0)
+```diff
+@@ -16,6 +16,7 @@
+ package task
+ 
+ import (
++	"github.com/pkg/errors"
+ 	corev1 "k8s.io/api/core/v1"
+ 
+ 	"github.com/chaos-mesh/chaos-mesh/api/v1alpha1"
+@@ -28,6 +29,9 @@ const (
+ )
+ 
+ func SpawnPodForTask(task v1alpha1.Task) (corev1.PodSpec, error) {
++	if task.Container == nil {
++		return corev1.PodSpec{}, errors.New("task container is required")
++	}
+ 	deepCopiedContainer := task.Container.DeepCopy()
+ 	if len(deepCopiedContainer.Resources.Limits) == 0 {
+ 		deepCopiedContainer.Resources.Limits.Cpu().SetMilli(1000)
+```
+
+**File**: `pkg/workflow/task/task_test.go` (modified, +5/-0)
+```diff
+@@ -65,6 +65,11 @@ var _ = Describe("Workflow tasks", func() {
+ 		Expect(template.Tolerations[0].Value).To(Equal("workflow"))
+ 	})
+ 
++	It("returns an error when the task container is missing", func() {
++		_, err := SpawnPodForTask(v1alpha1.Task{})
++		Expect(err).To(MatchError(ContainSubstring("task container is required")))
++	})
++
+ 	It("distinguishes false branch expressions from unevaluable ones", func() {
+ 		evaluator := NewEvaluator(logr.Discard(), nil)
+ 		branches := []v1alpha1.ConditionalBranch{
+```
+
 ---
 
-### Incident Patch 2: `ab1dfe12` (2026-12-25)
-**Commit Message**: fix(workflow): validate statusCheck in StatusCheck templates (#5342)
+### Incident Patch 2: `e5f93cc6` (2026-12-26)
+**Commit Message**: fix(dashboard): apply action-specific constraints and presets to workflow forms (#5388)
 
-Signed-off-by: Srinivas Chippagiri <[REDACTED_EMAIL]>
+Signed-off-by: Yue Yang <[REDACTED_EMAIL]>
 Signed-off-by: Yue Yang <[REDACTED_EMAIL]>
 Co-authored-by: Yue Yang <[REDACTED_EMAIL]>
 
 **File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -92,6 +92,7 @@ For more information and how-to, see [RFC: Keep A Changelog](https://github.com/
- - Forward `jvm-mysql` settings `mysqlConnectorVersion` and `sqlType` to chaosd. [#5354](https://github.com/chaos-mesh/chaos-mesh/pull/5354)
- - Preserve selectors, JVM return values, network source ports and Workflow settings in Dashboard forms. [#5354](https://github.com/chaos-mesh/chaos-mesh/pull/5354)
- - Enforce resource and namespace permissions in the Dashboard. Direct experiment links still work with `get` alone. [#5347](https://github.com/chaos-mesh/chaos-mesh/pull/5347), [#5345](https://github.com/chaos-mesh/chaos-mesh/pull/5345), [#5344](https://github.com/chaos-mesh/chaos-mesh/pull/5344)
-+- Reject Workflow StatusCheck templates with missing or invalid `statusCheck` specs on admission. [#5342](https://github.com/chaos-mesh/chaos-mesh/pull/5342)
- - Shut down the Controller Manager and Dashboard gracefully on a single termination signal. [#5340](https://github.com/chaos-mesh/chaos-mesh/pull/5340)
- - Report Dashboard listener failures at startup and record API request durations. [#5340](https://github.com/chaos-mesh/chaos-mesh/pull/5340)
- - Respect namespace permissions for Dashboard archives. Deleting archives preserves unarchived experiments and their events. [#5338](https://github.com/chaos-mesh/chaos-mesh/pull/5338)
+@@ -10,6 +10,7 @@ For more information and how-to, see [RFC: Keep A Changelog](https://github.com/
+ 
+ ### Added
+ 
++- Apply action-specific constraints, presets and multiline inputs to Dashboard workflow forms. [#5388](https://github.com/chaos-mesh/chaos-mesh/pull/5388)
+ - Validate generated Workflow experiment fields against Kubernetes constraints in the Dashboard. [#5387](https://github.com/chaos-mesh/chaos-mesh/pull/5387)
+ - Reuse daemon mTLS Secrets on Helm upgrades, support external Secrets and reload renewed certificates automatically. The first upgrade may restart `chaos-daemon`. [#5336](https://github.com/chaos-mesh/chaos-mesh/pull/5336)
+ - Block Helm upgrades during active experiments, workflows, pending recoveries or enabled schedules. Emergency overrides apply per revision. [#5334](https://github.com/chaos-mesh/chaos-mesh/pull/5334)
 ```
 
-**File**: `api/v1alpha1/workflow_admission_test.go` (modified, +59/-1)
+**File**: `api/v1alpha1/awschaos_types.go` (modified, +2/-0)
 ```diff
-@@ -41,7 +41,13 @@ var _ = Describe("Workflow admission", func() {
- 						ContainerSelector: ContainerSelector{PodSelector: PodSelector{Mode: OneMode}},
- 					}},
- 				}},
--				{Name: "check", Type: TypeStatusCheck, StatusCheck: &StatusCheckSpec{}},
-+				{Name: "check", Type: TypeStatusCheck, StatusCheck: &StatusCheckSpec{
-+					Type: TypeHTTP,
-+					EmbedStatusCheck: &EmbedStatusCheck{HTTPStatusCheck: &HTTPStatusCheck{
-+						RequestUrl: "http://example.com/healthz",
-+						Criteria:   HTTPCriteria{StatusCode: "200"},
-+					}},
-+				}},
- 				{Name: "wait", Type: TypeSuspend, Deadline: &deadline},
- 			},
- 		}}
-@@ -54,6 +60,23 @@ var _ = Describe("Workflow admission", func() {
- 		Expect(admission.ValidateUpdate(ctx, workflow, invalid)).Error().To(MatchError(ContainSubstring("spec.templates[0].children[0]")))
- 	})
+@@ -97,12 +97,14 @@ type AWSSelector struct {
+ 	// Needed in detach-volume.
+ 	// +ui:form:when=action=='detach-volume'
+ 	// +optional
++	// +ui:form:required
+ 	EbsVolume *string `json:"volumeID,omitempty" webhook:"EbsVolume,nilable"`
  
-+	It("allows metadata-only updates of a workflow admitted with an invalid spec", func() {
-+		legacy := &Workflow{Spec: WorkflowSpec{
-+			Entry:     "check",
-+			Templates: []Template{{Name: "check", Type: TypeStatusCheck}},
-+		}}
-+		Expect(admission.ValidateCreate(ctx, legacy)).Error().To(HaveOccurred())
-+
-+		cleaned := legacy.DeepCopy()
-+		cleaned.Finalizers = []string{"example.com/finalizer"}
-+		Expect(admission.ValidateUpdate(ctx, legacy, cleaned)).Error().NotTo(HaveOccurred())
-+
-+		changed := legacy.DeepCopy()
-+		changed.Spec.Templates[0].Name = "other"
-+		changed.Spec.Entry = "other"
-+		Expect(admission.ValidateUpdate(ctx, legacy, changed)).Error().To(HaveOccurred())
-+	})
-+
- 	DescribeTable("rejects malformed templates during creation",
- 		func(template Template, message string) {
- 			workflow := &Workflow{Spec: WorkflowSpec{Entry: template.Name, Templates: []Template{template}}}
-@@ -64,12 +87,47 @@ var _ = Describe("Workflow admission", func() {
- 		Entry("unrecognized type", Template{Name: "step", Type: "Unsupported"}, "unrecognized template type"),
- 		Entry("missing embedded chaos", Template{Name: "experiment", Type: TypePodChaos}, "the value of chaos PodChaos is required"),
- 		Entry("missing spec for the selected chaos", Template{Name: "experiment", Type: TypePodChaos, EmbedChaos: &EmbedChaos{}}, "missing chaos spec PodChaos"),
-+		Entry("status check without a spec", Template{Name: "check", Type: TypeStatusCheck}, "the value of statusCheck is required"),
-+		Entry("status check with an unknown type", Template{
-+			Name: "check", Type: TypeStatusCheck, StatusCheck: &StatusCheckSpec{Type: "TCP"},
-+		}, "unrecognized type: TCP"),
-+		Entry("http status check without http details", Template{
-+			Name: "check", Type: TypeStatusCheck, StatusCheck: &StatusCheckSpec{Type: TypeHTTP},
-+		}, "the detail of http status check is required"),
-+		Entry("http status check with an invalid url", Template{
-+			Name: "check", Type: TypeStatusCheck, StatusCheck: &StatusCheckSpec{
-+				Type: TypeHTTP,
-+				EmbedStatusCheck: &EmbedStatusCheck{HTTPStatusCheck: &HTTPStatusCheck{
-+					RequestUrl: "not a url",
-+					Criteria:   HTTPCriteria{StatusCode: "200"},
-+				}},
-+			},
-+		}, "invalid http request url"),
-+		Entry("http status check with an invalid status code", Template{
-+			Name: "check", Type: TypeStatusCheck, StatusCheck: &StatusCheckSpec{
-+				Type: TypeHTTP,
-+				EmbedStatusCheck: &EmbedStatusCheck{HTTPStatusCheck: &HTTPStatusCheck{
-+					RequestUrl: "http://example.com/healthz",
-+					Criteria:   HTTPCriteria{StatusCode: "abc"},
-+				}},
-+			},
-+		}, "incorrect status code format"),
- 		Entry("container kill without a container name", Template{
- 			Name: "experiment", Type: TypePodChaos,
- 			EmbedChaos: &EmbedChaos{PodChaos: &PodChaosSpec{Action: ContainerKillAction}},
- 		}, "containerNames"),
- 	)
+ 	// DeviceName indicates the name of the device.
+ 	// Needed in detach-volume.
+ 	// +ui:form:when=action=='detach-volume'
+ 	// +optional
++	// +ui:form:required
+ 	DeviceName *string `json:"deviceName,omitempty" webhook:"AWSDeviceName,nilable"`
+ }
  
-+	It("reports status check errors under the template's statusCheck path", func() {
-+		workflow := &Workflow{Spec: WorkflowSpec{Entry: "entry", Templates: []Template{
-+			{Name: "entry", Type: TypeSerial, Children: []string{"check"}},
-+			{Name: "check", Type: TypeStatusCheck, StatusCheck: &StatusCheckSpec{Type: TypeHTTP}},
-+		}}}
-+		_, err := admission.ValidateCreate(ctx, workflow)
-+		Expect(err).To(MatchError(ContainSubstring("spec.templates[1].statusCheck.http")))
-+		Expect(err).NotTo(MatchError(ContainSubstring("Spec.http")))
-+	})
-+
- 	It("rejects objects of the wrong kind for every admission operation", func() {
- 		pod := &corev1.Pod{}
- 		Expect(admission.ValidateCreate(ctx, pod)).Error().To(MatchError(ContainSubstring("expected type *Workflow")))
 ```
 
-**File**: `api/v1alpha1/workflow_webhook.go` (modified, +25/-0)
+**File**: `api/v1alpha1/azurechaos_types.go` (modified, +4/-0)
 ```diff
-@@ -20,6 +20,7 @@ import (
- 	"fmt"
- 	"reflect"
- 	"sort"
-+	"strings"
- 	"time"
+@@ -83,11 +83,15 @@ type AzureSelector struct {
+ 	// DiskName indicates the name of the disk.
+ 	// Needed in disk-detach.
+ 	// +optional
++	// +ui:form:when=action=='disk-detach'
++	// +ui:form:required
+ 	DiskName *string `json:"diskName,omitempty" webhook:"DiskName,nilable"`
  
- 	"github.com/pkg/errors"
-@@ -68,6 +69,11 @@ func (in *Workflow) ValidateUpdate(ctx context.Context, oldObj runtime.Object, n
- 	}
+ 	// LUN indicates the Logical Unit Number of the data disk.
+ 	// Needed in disk-detach.
+ 	// +optional
++	// +ui:form:when=action=='disk-detach'
++	// +ui:form:required
+ 	LUN *int `json:"lun,omitempty" webhook:"LUN,nilable"`
  
- 	workflowlog.Info("validate update", "name", typedOldObj.GetName())
-+	// Metadata-only updates (finalizers, labels) must keep working for a workflow
-+	// that was admitted before a validation rule existed.
-+	if reflect.DeepEqual(typedOldObj.Spec, typedNewObj.Spec) {
-+		return nil, nil
-+	}
- 	return in.ValidateCreate(ctx, typedNewObj)
+ 	// SecretName defines the name of kubernetes secret. It is used for Azure credentials.
+```
+
+**File**: `api/v1alpha1/dnschaos_type.go` (modified, +2/-0)
+```diff
+@@ -92,6 +92,8 @@ type DNSChaosSpec struct {
+ 	// Names are case-insensitive and may end with a dot. Each name must be unique.
+ 	// Patterns also filter static responses. Unmapped names use normal DNS resolution.
+ 	// +optional
++	// +ui:form:when=action=='static'
++	// +ui:form:required
+ 	DomainIPMappingList []string `json:"domainIpMapping,omitempty"`
  }
  
-@@ -185,6 +191,7 @@ func validateTemplate(path *field.Path, template Template, allTemplates []Templa
- 		result = append(result, shouldBeNoConditionalBranches(path, template)...)
- 		result = append(result, shouldBeNoEmbedChaos(path, template)...)
- 		result = append(result, shouldBeNoSchedule(path, template)...)
-+		result = append(result, validateEmbeddedStatusCheck(path, template)...)
- 	default:
- 		result = append(result, field.Invalid(path.Child("templateType"), template.Type, fmt.Sprintf("unrecognized template type: %s", template.Type)))
- 	}
-@@ -258,6 +265,24 @@ func validateEmbeddedChaos(path *field.Path, template Template) field.ErrorList
- 	return append(result, template.EmbedChaos.Validate(path, string(template.Type))...)
+```
+
+**File**: `api/v1alpha1/gcpchaos_types.go` (modified, +1/-0)
+```diff
+@@ -87,6 +87,7 @@ type GCPSelector struct {
+ 	// Needed in disk-loss.
+ 	// +ui:form:when=action=='disk-loss'
+ 	// +optional
++	// +ui:form:required
+ 	DeviceNames []string `json:"deviceNames,omitempty" webhook:"GCPDeviceNames,nilable"`
  }
  
-+// validateEmbeddedStatusCheck runs the same defaulting and validation the
-+// StatusCheck webhook applies, so a bad spec is rejected when the Workflow is
-+// applied instead of when the controller tries to create the StatusCheck.
-+func validateEmbeddedStatusCheck(path *field.Path, template Template) field.ErrorList {
-+	specPath := path.Child("statusCheck")
-+	if template.StatusCheck == nil {
-+		return field.ErrorList{field.Required(specPath, "the value of statusCheck is required")}
-+	}
+```
+
+**File**: `api/v1alpha1/httpchaos_types.go` (modified, +4/-0)
+```diff
+@@ -49,10 +49,14 @@ type HTTPChaosSpec struct {
+ 	PodHttpChaosActions `json:",inline"`
+ 
+ 	// Port represents the target port to be proxy of.
++	// +ui:form:required
++	// +ui:form:minimum=1
++	// +ui:form:default=80
+ 	Port int32 `json:"port,omitempty" webhook:"Port"`
+ 
+ 	// Path is a rule to select target by uri path in http request.
+ 	// +optional
++	// +ui:form:default=*
+ 	Path *string `json:"path,omitempty"`
+ 
+ 	// Method is a rule to select target by http method in request.
+```
+
+**File**: `api/v1alpha1/iochaos_types.go` (modified, +6/-0)
+```diff
+@@ -64,6 +64,9 @@ type IOChaosSpec struct {
+ 	// refer to: https://www-numi.fnal.gov/offline_software/srt_public_context/WebDocs/Errors/unix_system_errors.html
+ 	// +ui:form:when=action=='fault'
+ 	// +optional
++	// +ui:form:required
++	// +ui:form:minimum=1
++	// +ui:form:maximum=4294967295
+ 	Errno uint32 `json:"errno,omitempty" webhook:"IOErrno"`
+ 
+ 	// Attr defines the overridden attribution
+@@ -90,6 +93,9 @@ type IOChaosSpec struct {
+ 	// +optional
+ 	// +kubebuilder:default=100
+ 	// +kubebuilder:validation:XValidation:rule="self >= 0 && self <= 100",message="percent field should be in 0-100"
++	// +ui:form:minimum=0
++	// +ui:form:maximum=100
++	// +ui:form:default=100
+ 	Percent *int `json:"percent,omitempty" webhook:"Percent"`
+ 
+ 	// VolumePath represents the mount path of injected volume
+```
+
+**File**: `api/v1alpha1/jvmchaos_types.go` (modified, +21/-0)
+```diff
+@@ -96,27 +96,35 @@ type JVMParameter struct {
+ 
+ 	// the return value for action 'return'
+ 	// +optional
++	// +ui:form:when=action=='return'
++	// +ui:form:required
+ 	ReturnValue string `json:"returnValue"`
+ 
+ 	// the exception which needs to throw for action `exception`
+ 	// or the exception message needs to throw in action `mysql`
+ 	// +optional
++	// +ui:form:when=action=='exception'||action=='mysql'
+ 	ThrowException string `json:"exception"`
+ 
+ 	// the latency duration for action 'latency', unit ms
+ 	// or the latency duration in action `mysql`
+ 	// +optional
++	// +ui:form:when=action=='latency'||action=='mysql'
+ 	LatencyDuration int `json:"latency"`
+ 
+ 	// the byteman rule's data for action 'ruleData'
+ 	// +optional
++	// +ui:form:when=action=='ruleData'
++	// +ui:form:required
++	// +ui:form:multiline
+ 	RuleData string `json:"ruleData"`
+ }
+ 
+ // JVMCommonSpec is the common specification for JVMChaos
+ type JVMCommonSpec struct {
+ 	// the port of agent server, default 9277
+ 	// +optional
++	// +ui:form:default=9277
+ 	Port int32 `json:"port,omitempty"`
+ 
+ 	// the pid of Java process which needs to attach
+@@ -127,21 +135,28 @@ type JVMCommonSpec struct {
+ type JVMClassMethodSpec struct {
+ 	// Target class. Required for exception, latency and return.
+ 	// +kubebuilder:validation:Optional
++	// +ui:form:when=action=='latency'||action=='return'||action=='exception'||action=='jvm-latency'||action=='jvm-return'||action=='jvm-exception'
++	// +ui:form:required
+ 	Class string `json:"class,omitempty"`
+ 
+ 	// Target method. Required for exception, latency and return.
+ 	// +kubebuilder:validation:Optional
++	// +ui:form:when=action=='latency'||action=='return'||action=='exception'||action=='jvm-latency'||action=='jvm-return'||action=='jvm-exception'
++	// +ui:form:required
+ 	Method string `json:"method,omitempty"`
+ }
+ 
+ // JVMStressCfgSpec configures CPU or memory stress in the JVM.
+ type JVMStressCfgSpec struct {
+ 	// the CPU core number needs to use, only set it when action is stress
+ 	// +optional
++	// +ui:form:when=action=='stress'
+ 	CPUCount int `json:"cpuCount,omitempty"`
+ 
+ 	// the memory type needs to locate, only set it when action is stress, the value can be 'stack' or 'heap'
+ 	// +optional
++	// +ui:form:when=action=='stress'
++	// +ui:form:enum=stack;heap
+ 	MemoryType string `json:"memType,omitempty"`
+ }
+ 
+@@ -153,19 +168,25 @@ type JVMStressCfgSpec struct {
+ //	only when ((Database == "test" || Database == "") && (Table == "t1" || Table == "") && (SQLType == "select" || SQLType == "")) is true, JVMChaos will inject fault
+ type JVMMySQLSpec struct {
+ 	// the version of mysql-connector-java, only support 5.X.X(set to "5") and 8.X.X(set to "8") now
++	// +ui:form:when=action=='mysql'||action=='jvm-mysql'
++	// +ui:form:required
++	// +ui:form:enum=5;8
+ 	MySQLConnectorVersion string `json:"mysqlConnectorVersion,omitempty"`
+ 
+ 	// the match database
+ 	// default value is "", means match all database
++	// +ui:form:when=action=='mysql'||action=='jvm-mysql'
+ 	Database string `json:"database,omitempty"`
+ 
+ 	// the match table
+ 	// default value is "", means match all table
++	// +ui:form:when=action=='mysql'||action=='jvm-mysql'
+ 	Table string `json:"table,omitempty"`
+ 
+ 	// the match sql type
+ 	// default value is "", means match all SQL type.
+ 	// The value can be 'select', 'insert', 'update', 'delete', 'replace'.
++	// +ui:form:when=action=='mysql'||action=='jvm-mysql'
+ 	SQLType string `json:"sqlType,omitempty"`
+ }
+ 
+```
+
+---
+
+### Incident Patch 3: `a2fc2fec` (2026-12-26)
+**Commit Message**: fix(dashboard): validate generated experiment forms and preserve explicit zero and false values (#5387)
+
+Signed-off-by: Yue Yang <[REDACTED_EMAIL]>
+Signed-off-by: Yue Yang <[REDACTED_EMAIL]>
+Co-authored-by: Yue Yang <[REDACTED_EMAIL]>
+
+**File**: `CHANGELOG.md` (modified, +2/-0)
+```diff
+@@ -10,6 +10,7 @@ For more information and how-to, see [RFC: Keep A Changelog](https://github.com/
+ 
+ ### Added
+ 
++- Validate generated Workflow experiment fields against Kubernetes constraints in the Dashboard. [#5387](https://github.com/chaos-mesh/chaos-mesh/pull/5387)
+ - Reuse daemon mTLS Secrets on Helm upgrades, support external Secrets and reload renewed certificates automatically. The first upgrade may restart `chaos-daemon`. [#5336](https://github.com/chaos-mesh/chaos-mesh/pull/5336)
+ - Block Helm upgrades during active experiments, workflows, pending recoveries or enabled schedules. Emergency overrides apply per revision. [#5334](https://github.com/chaos-mesh/chaos-mesh/pull/5334)
+ - Make the IOChaos startup timeout configurable via `chaosDaemon.todaStartupTimeout` and raise its default from 2s to 10s. [#5327](https://github.com/chaos-mesh/chaos-mesh/pull/5327)
+@@ -83,6 +84,7 @@ For more information and how-to, see [RFC: Keep A Changelog](https://github.com/
+ 
+ ### Fixed
+ 
++- Preserve explicit zero and false values in Dashboard experiments, schedules and workflows. [#5387](https://github.com/chaos-mesh/chaos-mesh/pull/5387)
+ - Stop StatusCheck worker goroutines when `chaos-controller-manager` loses leadership or shuts down. [#5382](https://github.com/chaos-mesh/chaos-mesh/pull/5382)
+ - Reject invalid HTTPChaos patch body, header and query configurations during admission. [#5381](https://github.com/chaos-mesh/chaos-mesh/pull/5381)
+ - Match annotation selectors directly without rejecting valid non-label annotation values. [#5380](https://github.com/chaos-mesh/chaos-mesh/pull/5380)
+```
+
+**File**: `ui/app/src/components/AutoForm/index.tsx` (modified, +53/-57)
+```diff
+@@ -44,7 +44,7 @@ import {
+   scopeInitialValues,
+   workflowNodeInfoInitialValues,
+ } from './data'
+-import { chooseSchemaByBelong, isInstant } from './validation'
++import { chooseSchemaByBelong, formFieldName, isInstant, validateFields } from './validation'
+ 
+ export interface AutoFormProps {
+   belong?: Belong
+@@ -57,19 +57,23 @@ export interface AutoFormProps {
+ export interface AtomFormData {
+   field: 'text' | 'number' | 'select' | 'label' | 'numbers' | 'text-text' | 'text-label' | 'ref'
+   label: string
+-  value: string
++  value?: string | number | boolean | unknown[] | Record<string, unknown>
++  required?: boolean
++  minimum?: number
++  maximum?: number
++  minLength?: number
++  maxLength?: number
++  pattern?: string
++  format?: string
++  serverDefault?: string | number | boolean
+   items?: any[]
+   children?: AtomFormData[]
+   multiple?: boolean
++  freeSolo?: boolean
+   helperText?: string
+   when?: string
+ }
+ 
+-// Both the workflow template and the Byteman rule use "name" in YAML.
+-function formFieldName(kind: string, label: string) {
+-  return kind === 'JVMChaos' && label === 'name' ? 'ruleName' : label
+-}
+-
+ const AutoForm: ReactFCWithChildren<AutoFormProps> = ({
+   belong = Belong.Experiment,
+   id,
+@@ -109,9 +113,7 @@ const AutoForm: ReactFCWithChildren<AutoFormProps> = ({
+         if (d.field === 'ref') {
+           acc[d.label] = d.multiple ? [formToRecords(d.children!)] : formToRecords(d.children!)
+         } else {
+-          const unset =
+-            kind === 'PhysicalMachineChaos' && ((d.field === 'number' && !d.value) || d.label === 'flushConfig')
+-          acc[formFieldName(kind, d.label)] = unset ? '' : d.value
++          acc[formFieldName(kind, d.label)] = d.value
+         }
+ 
+         return acc
+@@ -165,58 +167,39 @@ const AutoForm: ReactFCWithChildren<AutoFormProps> = ({
+     props: FormikProps<FormikValues>,
+     parent?: string,
+     index?: number,
+-  ): any[] => {
+-    const { values, errors, touched, setFieldValue } = props
+-
+-    return form.map(({ field, label, value, items, helperText, children, multiple }) => {
+-      let _label = formFieldName(kind, label)
+-      const error = getIn(errors, _label)
+-      const touch = getIn(touched, _label)
+-      const errorAndTouch = error && touch
++  ): React.ReactNode[] => {
++    const { values, errors, touched, setFieldValue, submitCount } = props
+ 
+-      if (parent) {
+-        if (index !== undefined) {
+-          _label = `${parent}[${index}].${label}`
+-        } else {
+-          _label = `${parent}.${label}`
+-        }
++    return form.map(({ field, label, items, helperText, children, multiple, serverDefault, freeSolo }) => {
++      const prefix = index === undefined ? parent : `${parent}[${index}]`
++      const _label = prefix ? `${prefix}.${label}` : formFieldName(kind, label)
++      const error = (submitCount || getIn(touched, _label)) && getIn(errors, _label)
++      const value = getIn(values, _label)
++      const fieldProps = {
++        name: _label,
++        label,
++        error: !!error,
++        helperText: error || helperText,
+       }
+ 
+       switch (field) {
+         case 'text':
+-          return (
+-            <TextField
+-              key={_label}
+-              name={_label}
+-              label={label}
+-              helperText={errorAndTouch ? error : helperText}
+-              error={errorAndTouch}
+-            />
+-          )
+         case 'number':
+           return (
+             <TextField
+-              type="number"
+               key={_label}
+-              name={_label}
+-              label={label}
+-              helperText={errorAndTouch ? error : helperText}
+-              error={errorAndTouch}
++              {...fieldProps}
++              type={field}
++              value={value ?? ''}
++              placeholder={serverDefault !== undefined ? `Default (${serverDefault})` : undefined}
+             />
+           )
+         case 'select': {
+-          const defaultSave = kind === 'PhysicalMachineChaos' && label === 'flushConfig'
++          const fallback =
++            serverDefault ?? (kind === 'PhysicalMachineChaos' && label === 'flushConfig' ? true : undefined)
+           return (
+-            <SelectField
+-              key={_label}
+-              name={_label}
+-              label={label}
+-              {...(defaultSave ? { value: getIn(values, _label) ?? '' } : { defaultValue: value })}
+-              displayEmpty={defaultSave}
+-              helperText={errorAndTouch ? error : helperText}
+-              error={errorAndTouch}
+-            >
+-              {defaultSave && <MenuItem value="">Default (true)</MenuItem>}
++            <SelectField key={_label} {...fieldProps} value={value ?? ''} displayEmpty>
++              <MenuItem value="">{fallback === undefined ? 'Unset' : `Default (${fallback})`}</MenuItem>
+               {items!.map((option) => (
+                 <MenuItem key={option.toString()} value={option}>
+                   {option.toString()}
+@@ -228,14 +211,27 @@ const AutoForm: Reac
+```
+
+**File**: `ui/app/src/components/AutoForm/validation.ts` (modified, +64/-0)
+```diff
+@@ -14,11 +14,75 @@
+  * limitations under the License.
+  *
+  */
++import { type FormikValues, getIn, setIn } from 'formik'
+ import { array, object, string } from 'yup'
+ 
+ import { schema as scheduleSchema } from '@/components/Schedule/types'
+ 
++import { isDeepEmpty } from '@/lib/utils'
 +
-+	statusCheck := &StatusCheck{Spec: *template.StatusCheck.DeepCopy()}
-+	gw.Default(statusCheck)
-+	errs := gw.Validate(statusCheck)
-+	for _, err := range errs {
-+		err.Field = specPath.String() + strings.TrimPrefix(err.Field, "Spec")
-+	}
-+	return errs
+ import { Belong } from './data'
++import type { AtomFormData } from './index'
++
++// Both the workflow template and the Byteman rule use "name" in YAML.
++export function formFieldName(kind: string, label: string) {
++  return kind === 'JVMChaos' && label === 'name' ? 'ruleName' : label
 +}
 +
- func shouldBeNoTask(path *field.Path, template Template) field.ErrorList {
- 	if template.Task != nil {
- 		return field.ErrorList{
++function fieldError(field: AtomFormData, value: unknown, explicitEmpty: boolean) {
++  if (!explicitEmpty && isDeepEmpty(value)) return field.required ? 'This field is required.' : undefined
++
++  const options = field.items
++  if (options && !field.freeSolo && (Array.isArray(value) ? value : [value]).some((v) => !options.includes(v))) {
++    return 'Select a listed value.'
++  }
++  if (field.field === 'numbers' && (!Array.isArray(value) || !value.every(Number.isSafeInteger))) {
++    return 'Enter whole numbers separated by commas.'
++  }
++  if (field.field === 'number') {
++    if (typeof value !== 'number' || !Number.isSafeInteger(value)) return 'Enter a safe integer.'
++    if (field.minimum !== undefined && value < field.minimum) return `Enter at least ${field.minimum}.`
++    if (field.maximum !== undefined && value > field.maximum) return `Enter at most ${field.maximum}.`
++  }
++
++  if (typeof value !== 'string') return
++  if (field.minLength !== undefined && [...value].length < field.minLength)
++    return `Enter at least ${field.minLength} characters.`
++  if (field.maxLength !== undefined && [...value].length > field.maxLength)
++    return `Enter at most ${field.maxLength} characters.`
++  if (field.pattern && !new RegExp(field.pattern).test(value)) return `Expected format: ${field.pattern}`
++  if (field.format === 'byte' && !/^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$/.test(value)) {
++    return 'Enter a base64-encoded string.'
++  }
++}
++
++export function validateFields(form: AtomFormData[], values: FormikValues, kind: string, original?: FormikValues) {
++  let errors = {}
++  function visit(fields: AtomFormData[], parent = '') {
++    for (const field of fields) {
++      const path = parent ? `${parent}.${field.label}` : formFieldName(kind, field.label)
++      const value = getIn(values, path)
++      if (field.field === 'ref') {
++        // A selected action has an active parameter group. Other optional
++        // objects (such as HTTP TLS) only exist once a value is supplied.
++        if (!field.required && path !== values.action && isDeepEmpty(value)) continue
++        if (field.multiple && Array.isArray(value)) {
++          value.forEach((_, i) => visit(field.children!, `${path}[${i}]`))
++        } else {
++          visit(field.children!, path)
++        }
++        continue
++      }
++
++      // physicalMachineParams preserves empty strings from imported YAML.
++      const explicitEmpty = kind === 'PhysicalMachineChaos' && value === '' && getIn(original, path) === ''
++      const message = fieldError(field, value, explicitEmpty)
++      if (message) errors = setIn(errors, path, message)
++    }
++  }
++  visit(form)
++  return errors
++}
+ 
+ const scopeInitialValuesSchema = {
+   selector: object({
+```
+
+**File**: `ui/app/src/components/NewExperimentNext/data/types.ts` (modified, +27/-20)
+```diff
+@@ -472,8 +472,8 @@ const data: Record<Kind, Definition> = {
+           errno: {
+             field: 'number',
+             label: 'Errno',
+-            value: 0,
+-            helperText: 'The error code returned by I/O operators. By default, it returns a random error code',
++            value: '',
++            helperText: 'The error code returned by I/O operators',
+           },
+           ...ioCommon,
+         },
+@@ -603,8 +603,8 @@ const data: Record<Kind, Definition> = {
+         callchain: [],
+         failtype: 0,
+         headers: [],
+-        probability: 0,
+-        times: 0,
++        probability: '',
++        times: '',
+       },
+     } as any,
+   },
+@@ -719,25 +719,25 @@ const data: Record<Kind, Definition> = {
+           limit: {
+             field: 'number',
+             label: 'Limit',
+-            value: 0,
++            value: '',
+             helperText: 'The number of bytes that can be queued waiting for tokens to become available',
+           },
+           buffer: {
+             field: 'number',
+             label: 'Buffer',
+-            value: 0,
++            value: '',
+             helperText: 'The maximum amount of bytes that tokens can be available instantaneously',
+           },
+           minburst: {
+             field: 'number',
+             label: 'Min burst',
+-            value: 0,
++            value: '',
+             helperText: 'The size of the peakrate bucket',
+           },
+           peakrate: {
+             field: 'number',
+             label: 'Peak rate',
+-            value: 0,
++            value: '',
+             helperText: 'The maximum depletion rate of the bucket',
+           },
+           ...networkCommon,
+@@ -763,7 +763,7 @@ const data: Record<Kind, Definition> = {
+           gracePeriod: {
+             field: 'number',
+             label: 'Grace period',
+-            value: 0,
++            value: '',
+             helperText: 'Optional. Grace period represents the duration in seconds before the pod should be deleted',
+           },
+         },
+@@ -786,12 +786,12 @@ const data: Record<Kind, Definition> = {
+     spec: {
+       stressors: {
+         cpu: {
+-          workers: 0,
+-          load: 0,
++          workers: '',
++          load: '',
+           options: [],
+         },
+         memory: {
+-          workers: 0,
++          workers: '',
+           size: '',
+           options: [],
+         },
+@@ -1231,25 +1231,25 @@ export const dataPhysic: Record<KindPhysic, Definition> = {
+           limit: {
+             field: 'number',
+             label: 'Limit',
+-            value: 0,
++            value: '',
+             helperText: hostFieldHelp('network-bandwidth', 'limit'),
+           },
+           buffer: {
+             field: 'number',
+             label: 'Buffer',
+-            value: 0,
++            value: '',
+             helperText: hostFieldHelp('network-bandwidth', 'buffer'),
+           },
+           minburst: {
+             field: 'number',
+             label: 'Min burst',
+-            value: 0,
++            value: '',
+             helperText: hostFieldHelp('network-bandwidth', 'minburst'),
+           },
+           peakrate: {
+             field: 'number',
+             label: 'Peak rate',
+-            value: 0,
++            value: '',
+             helperText: hostFieldHelp('network-bandwidth', 'peakrate'),
+           },
+           device: {
+@@ -1332,13 +1332,13 @@ export const dataPhysic: Record<KindPhysic, Definition> = {
+           workers: {
+             field: 'number',
+             label: 'Workers',
+-            value: 0,
++            value: '',
+             helperText: hostFieldHelp('stress-cpu', 'workers'),
+           },
+           load: {
+             field: 'number',
+             label: 'Load',
+-            value: 0,
++            value: '',
+             helperText: hostFieldHelp('stress-cpu', 'load'),
+           },
+         },
+@@ -1444,7 +1444,11 @@ export const schema: Partial<Record<Kind, Record<string, Yup.ObjectSchema>>> = {
+       delay: Yup.string().required('The delay is required'),
+     }),
+     fault: Yup.object({
+-      errno: Yup.number().min(0).required('The errno is required'),
++      errno: Yup.number()
++        .transform((value, raw) => (raw === '' ? undefined : value))
++        .integer()
++        .min(1)
++        .required('The errno is required'),
+     }),
+     attrOverride: Yup.object({
+       attr: Yup.array().of(Yup.string()).required('The attr is required'),
+@@ -1515,7 +1519,10 @@ export const schema: Partial<Record<Kind, Record<string, Yup.ObjectSchema>>> = {
+   },
+   PodChaos: {
+     'pod-kill': Yup.object({
+-      gracePeriod: Yup.number().min(0, 'Grace period must be non-negative integer'),
++      gracePeriod: Yup.number()
++        .transform((value, raw) => (raw === '' ? undefined : value))
++        .integer('Grace period must be non-negative integer')
++        .min(0, 'Grace period must be non-negative integer'),
+     }),
+     'container-kill': Yup.object({
+       containerNames: Yup.array().of(Yup.string()).required('At least
+```
+
+**File**: `ui/app/src/components/NewExperimentNext/form/TargetGenerated.tsx` (modified, +1/-1)
+```diff
+@@ -61,7 +61,7 @@ const TargetGenerated: ReactFCWithChildren<TargetGeneratedProps> = ({
+   let initialValues = Object.entries(data).reduce(
+     (acc, [k, v]) => {
+       if (v instanceof Object && v.field) {
+-        acc = setIn(acc, k, env === 'physic' && v.value === 0 ? '' : v.value)
++        acc = setIn(acc, k, v.value)
+       } else {
+         acc[k] = v
+       }
+```
+
+**File**: `ui/app/src/formik/AWSChaos.ts` (modified, +2/-0)
+```diff
+@@ -10,6 +10,7 @@ export const actions = ['ec2-stop', 'ec2-restart', 'detach-volume'],
+       label: 'awsRegion',
+       value: '',
+       helperText: 'AWSRegion defines the region of aws.',
++      required: true,
+     },
+     {
+       field: 'text',
+@@ -23,6 +24,7 @@ export const actions = ['ec2-stop', 'ec2-restart', 'detach-volume'],
+       label: 'ec2Instance',
+       value: '',
+       helperText: 'Ec2Instance indicates the ID of the ec2 instance.',
++      required: true,
+     },
+     {
+       field: 'text',
+```
+
+**File**: `ui/app/src/formik/GCPChaos.ts` (modified, +3/-0)
+```diff
+@@ -17,12 +17,14 @@ export const actions = ['node-stop', 'node-reset', 'disk-loss'],
+       label: 'instance',
+       value: '',
+       helperText: 'Instance defines the name of the instance',
++      required: true,
+     },
+     {
+       field: 'text',
+       label: 'project',
+       value: '',
+       helperText: 'Project defines the ID of gcp project.',
++      required: true,
+     },
+     {
+       field: 'text',
+@@ -41,5 +43,6 @@ export const actions = ['node-stop', 'node-reset', 'disk-loss'],
+       label: 'zone',
+       value: '',
+       helperText: 'Zone defines the zone of gcp project.',
++      required: true,
+     },
+   ]
+```
+
+**File**: `ui/app/src/formik/HTTPChaos.ts` (modified, +19/-7)
+```diff
+@@ -8,15 +8,16 @@ export const actions = [],
+     {
+       field: 'select',
+       label: 'abort',
+-      value: false,
++      value: '',
+       items: [true, false],
+       helperText: 'Optional. Abort is a rule to abort a http session.',
+     },
+     {
+       field: 'number',
+       label: 'code',
+-      value: 0,
++      value: '',
+       helperText: 'Optional. Code is a rule to select target by http status code in response.',
++      format: 'int32',
+     },
+     {
+       field: 'text',
+@@ -40,17 +41,20 @@ export const actions = [],
+           label: 'body',
+           children: [
+             {
+-              field: 'text',
++              field: 'select',
+               label: 'type',
+               value: '',
++              items: ['JSON'],
+               helperText:
+                 'Type represents the patch type, only support `JSON` as [merge patch json](https://tools.ietf.org/html/rfc7396) currently.',
++              required: true,
+             },
+             {
+               field: 'text',
+               label: 'value',
+               value: '',
+               helperText: 'Value is the patch contents.',
++              required: true,
+             },
+           ],
+         },
+@@ -79,8 +83,9 @@ export const actions = [],
+     {
+       field: 'number',
+       label: 'port',
+-      value: 0,
++      value: '',
+       helperText: 'Port represents the target port to be proxy of.',
++      format: 'int32',
+     },
+     {
+       field: 'text',
+@@ -93,16 +98,18 @@ export const actions = [],
+       label: 'replace',
+       children: [
+         {
+-          field: 'numbers',
++          field: 'text',
+           label: 'body',
+-          value: [],
++          value: '',
+           helperText: 'Optional. Body is a rule to replace http message body in target.',
++          format: 'byte',
+         },
+         {
+           field: 'number',
+           label: 'code',
+-          value: 0,
++          value: '',
+           helperText: 'Optional. Code is a rule to replace http status code in response.',
++          format: 'int32',
+         },
+         {
+           field: 'text-text',
+@@ -152,6 +159,7 @@ export const actions = [],
+       value: '',
+       items: ['Request', 'Response'],
+       helperText: 'Target is the object to be selected and injected.',
++      required: true,
+     },
+     {
+       field: 'ref',
+@@ -168,24 +176,28 @@ export const actions = [],
+           label: 'certName',
+           value: '',
+           helperText: 'CertName represents the data name of cert file in secret, `tls.crt` for example',
++          required: true,
+         },
+         {
+           field: 'text',
+           label: 'keyName',
+           value: '',
+           helperText: 'KeyName represents the data name of key file in secret, `tls.key` for example',
++          required: true,
+         },
+         {
+           field: 'text',
+           label: 'secretName',
+           value: '',
+           helperText: 'SecretName represents the name of required secret resource',
++          required: true,
+         },
+         {
+           field: 'text',
+           label: 'secretNamespace',
+           value: '',
+           helperText: 'SecretNamespace represents the namespace of required secret resource',
++          required: true,
+         },
+       ],
+     },
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5370** (2026-12-25): test(api): trim overly defensive PhysicalMachineChaos webhook cases (@g1eny0ung)
-- **PR #5369** (closed): fix(api): reject netem percentages outside 0-100 (@x64vbhv)
-- **PR #5366** (2026-12-24): fix(statuscheck): count response body read failures (@saiyam1814)
-- **PR #5365** (2026-12-23): docs: shorten unreleased changelog entries (@g1eny0ung)
-- **PR #5364** (2026-12-23): fix(stresschaos): forward raw stress-ng arguments to the daemon (@g1eny0ung)
-- **PR #5362** (2026-12-22): chore: update chaosd to v1.7.1 and tighten recent changelog entries (@g1eny0ung)
+- **PR #5388** (2026-12-26): fix(dashboard): apply action-specific constraints and presets to workflow forms (@g1eny0ung)
+- **PR #5387** (2026-12-26): fix(dashboard): validate generated experiment forms and preserve explicit zero and false values (@g1eny0ung)
+- **PR #5383** (2026-12-25): fix(test): wait for controller manager election and cache sync in envtest (@g1eny0ung)
+- **PR #5382** (2026-12-25): fix(statuscheck): shut down manager workers on leadership loss or exit (@g1eny0ung)
+- **PR #5381** (2026-12-25): fix(api): validate HTTPChaos patch fields in webhook and CRD schema (@g1eny0ung)
+- **PR #5380** (2026-12-25): fix(selector): match annotations directly without label value parsing (@g1eny0ung)
 
 ---
 
@@ -1252,13 +1941,13 @@ Co-authored-by: Yue Yang <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. statuscheck): count response body read failures
+## X. workflow): validate Task container and guard against nil panic
 
 **RULE**:
 When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in chaos-mesh/chaos-mesh. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `2ce2822f`: statuscheck): count response body read failures. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `774cf437`: workflow): validate Task container and guard against nil panic. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
@@ -1266,7 +1955,7 @@ Subsystems managing Go data structures, boundary deserialization, API parsing, o
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-- Count HTTP StatusCheck response body read failures as failed checks instead of discarding them. [#5366](https://github.com/chaos-mesh/chaos-mesh/pull/5366)
+- Reject Workflow Task templates without a container and prevent controller panics. [#5379](https://github.com/chaos-mesh/chaos-mesh/pull/5379)
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1276,7 +1965,7 @@ Subsystems managing Go data structures, boundary deserialization, API parsing, o
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2ce2822f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `774cf437` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
