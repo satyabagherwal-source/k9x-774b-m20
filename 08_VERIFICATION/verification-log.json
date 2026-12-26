@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261224-8QUR",
-    "timestamp": "2026-12-24T02:07:24.915Z",
-    "repository": "ClementTsang/bottom",
-    "learningId": "learn-github-clementtsang-bottom",
-    "contentHash": "a0af392d3267bea2d7c78acf16a754f77994bc2e7f2cf79e1505d727646632e8",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261224-PWK2",
-    "timestamp": "2026-12-24T02:20:45.458Z",
-    "repository": "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF",
-    "learningId": "learn-huggingface-ista-daslab-qwen3-8-flash-next-gsq-rco-gguf",
-    "contentHash": "23c8f3633985a52494d2912a09e21939374b1046264acab6c17db179df8885fc",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261224-CUUX",
-    "timestamp": "2026-12-24T02:38:36.345Z",
-    "repository": "unsloth/Qwen3.8-27B-GGUF",
-    "learningId": "learn-huggingface-unsloth-qwen3-8-27b-gguf",
-    "contentHash": "52b4f08616b2c685ae61432c80c6842a0fb19698a84b56bf9ec4ecdcc21e20df",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261224-CZ62",
     "timestamp": "2026-12-24T02:38:41.930Z",
     "repository": "i18next/react-i18next",
@@ -7490,6 +7445,51 @@
     "repository": "NucleoidAI/Nucleoid",
     "learningId": "learn-github-nucleoidai-nucleoid",
     "contentHash": "dd246d25994dfcff198e65a2d685c5cb17bbf0c58b225649bdc32dd32aca7c47",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261226-0ZQP",
+    "timestamp": "2026-12-26T15:36:32.497Z",
+    "repository": "XingChen-AGI/Xing4.0-29B-A4B",
+    "learningId": "learn-huggingface-xingchen-agi-xing4-0-29b-a4b",
+    "contentHash": "cbe95dafc5257efb1256b0f8f782d0f81e22a24df4539f602ed9de4b606aaa99",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261226-14I7",
+    "timestamp": "2026-12-26T15:36:38.671Z",
+    "repository": "siderolabs/talos",
+    "learningId": "learn-github-siderolabs-talos",
+    "contentHash": "ee3c51f437172fd1959db293de36d3b296a0eaf667be7ce161d08b4d73a02e64",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261226-18S0",
+    "timestamp": "2026-12-26T15:36:44.208Z",
+    "repository": "langchain4j/langchain4j",
+    "learningId": "learn-github-langchain4j-langchain4j",
+    "contentHash": "20df8e071d2c2891f085391f3b52d8a096900eeeaf19238cd4533e408baeec90",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

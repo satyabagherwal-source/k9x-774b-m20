@@ -385,8 +385,8 @@
     "sourceUrl": "https://huggingface.co/XingChen-AGI/Xing4.0-29B-A4B",
     "sourceVersion": "hf-xingchen-agi-xing4.0-29b-a4b",
     "license": "Open-Source",
-    "contentHash": "4dcd3d28e96f1bb0ba9bfe492cc647b4763dd7b3f16cd5dc2e9906609d04e372",
-    "lastHarvestedAt": "2026-12-23T21:00:07.239Z",
+    "contentHash": "cbe95dafc5257efb1256b0f8f782d0f81e22a24df4539f602ed9de4b606aaa99",
+    "lastHarvestedAt": "2026-12-26T15:36:32.504Z",
     "learningId": "learn-huggingface-xingchen-agi-xing4-0-29b-a4b"
   },
   "hf-supersoniclabs-julia-1": {
@@ -7353,10 +7353,10 @@
     "repository": "langchain4j/langchain4j",
     "platform": "github",
     "sourceUrl": "https://github.com/langchain4j/langchain4j",
-    "sourceVersion": "09a844b6",
+    "sourceVersion": "957ea920",
     "license": "Apache-2.0",
-    "contentHash": "7495bef3c06d36ee26f41c85bb38faf26a232c53d7b0741b53daf85cbe9c7805",
-    "lastHarvestedAt": "2026-12-25T05:17:01.662Z",
+    "contentHash": "20df8e071d2c2891f085391f3b52d8a096900eeeaf19238cd4533e408baeec90",
+    "lastHarvestedAt": "2026-12-26T15:36:44.215Z",
     "learningId": "learn-github-langchain4j-langchain4j"
   },
   "railwayapp-nixpacks": {
@@ -7383,10 +7383,10 @@
     "repository": "siderolabs/talos",
     "platform": "github",
     "sourceUrl": "https://github.com/siderolabs/talos",
-    "sourceVersion": "21e5bd2e",
+    "sourceVersion": "af2170e9",
     "license": "MPL-2.0",
-    "contentHash": "91aad18b15eb41b2c61c7df620ce0d6f66a8811abb7d508486e9a812442bac60",
-    "lastHarvestedAt": "2026-12-25T02:33:56.890Z",
+    "contentHash": "ee3c51f437172fd1959db293de36d3b296a0eaf667be7ce161d08b4d73a02e64",
+    "lastHarvestedAt": "2026-12-26T15:36:38.677Z",
     "learningId": "learn-github-siderolabs-talos"
   },
   "zilliztech-claude-context": {

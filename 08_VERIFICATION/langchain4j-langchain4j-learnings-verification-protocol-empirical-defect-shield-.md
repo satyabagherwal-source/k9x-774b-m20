@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-25T05:17:08.664Z",
+  "timestamp": "2026-12-26T15:36:52.900Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-langchain4j-langchain4j-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [langchain4j-langchain4j-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-25T05:17:08.664Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-26T15:36:52.900Z`  
 > **Learning ID**: `LEARN-EVO-langchain4j-langchain4j-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/langchain4j-langchain4j-learnings.md`  
 > **Source**: github ([https://github.com/langchain4j/langchain4j](https://github.com/langchain4j/langchain4j))  
-> **Source Version**: `09a844b6`  
+> **Source Version**: `957ea920`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-25T05:17:00.774Z  
+> **Timestamp**: 2026-12-26T15:36:42.133Z  
 > **Learning ID**: `learn-github-langchain4j-langchain4j`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/langchain4j-langchain4j-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/langchain4j/langchain4j](https://github.com/langchain4j/langchain4j))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-25T05:17:00.769Z  
+> **Harvest Timestamp**: 2026-12-26T15:36:42.128Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: LangChain4j is an idiomatic, open-source Java library for building LLM-powered applications on the JVM. It offers a unified API over popular LLM providers and vector stores, and makes implementing tool calling (including MCP support), agents and RAG easy. It integrates seamlessly with enterprise Java frameworks like Quarkus and Spring Boot.
 - **Primary Language / Ecosystem**: Java
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 13561 stars
+- **Stars / Engagement**: 13568 stars
 
 ---
 
@@ -887,460 +887,236 @@ public class TokenStreamToStringFlowAdapter : TokenStreamAdapter {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a461e6ee` (2026-12-24)
-**Commit Message**: Add MemoryId support for Untyped Agents (#7727)
-
-<!--
-Thank you so much for your contribution!
-
-Please fill in all the sections below.
-Please open the PR as ready for review (not as a draft), with tests and
-documentation already included.
-Please note that PRs with breaking changes, or without tests and
-documentation, will be rejected.
-
-Please note that PRs will be reviewed based on the priority of the
-issues they address.
-We ask for your patience. We are doing our best to review your PR as
-quickly as possible.
-Please refrain from pinging and asking when it will be reviewed. Thank
-you for understanding!
--->
+### Incident Patch 1: `957ea920` (2026-12-25)
+**Commit Message**: Fix GOAP dependency graph search cycle loop and boundary handling (#7677)
 
 ## Issue
-
-Closes #4661
+Closes #7676
 
 ## Change
+Fix heuristic deduplication, goal check, and empty-precondition handling
+in `langchain4j-agentic-patterns` GOAP search:
 
-An `UntypedAgent` is invoked with a map, so it has no parameter to
-annotate with `@MemoryId`. An untyped agentic system built with the
-public builders was therefore always stateless: its `AgenticScope` was
-discarded at the end of each call, so it could not be persisted, resumed
-after a human-in-the-loop step or rolled back for each user. An untyped
-agent backed by a model always used one chat memory, whatever
-`chatMemoryProvider` it was given.
+- In `DependencyGraphSearch.search`, guard queue expansion with
+`!state.activatedNodes.contains(node) && remaining.add(node)` so each
+unactivated node is enqueued at most once. This avoids infinite
+loops/OOM on unactivated cycles and prevents exponential blowup on
+diamond DAGs while keeping the heuristic admissible and consistent under
+AND dependencies.
+- In `DependencyGraphSearch.search`, check
+`current.activatedNodes.contains(goal)` instead of
+`current.currentNode.equals(goal)` so multi-start searches that already
+include `goal` succeed regardless of iteration order.
+- In `GoalOrientedSearchGraph.search`, return `List.of()` when filtering
+`preconditions` against graph nodes produces an empty list, matching
+existing `goalNode == null` and `nodesPath == null` behavior so
+`GoalOrientedPlanner` throws `IllegalStateException("No path found for
+goal: ...")`.
+- Add `DependencyGraphSearchTest` covering unactivated self-loops
+(direct and via `GoalOrientedPlanner`)
 
-An untyped agent now takes its memory id from its input map, under the
-key `UntypedAgent.MEMORY_ID_KE
-
-**File**: `docs/docs/tutorials/agents.md` (modified, +66/-4)
+**File**: `langchain4j-agentic-patterns/src/main/java/dev/langchain4j/agentic/patterns/goap/DependencyGraphSearch.java` (modified, +7/-7)
 ```diff
-@@ -202,7 +202,7 @@ public interface UntypedAgent {
- }
- ```
+@@ -26,8 +26,8 @@ public class DependencyGraphSearch {
+      */
+     public static class Node {
+         private final String id;
+-        private final Set<Node> inputNodes = new HashSet<>();      // Required input nodes
+-        private final List<Node> outputNodes = new ArrayList<>();  // Nodes this feeds into
++        private final Set<Node> inputNodes = new HashSet<>(); // Required input nodes
++        private final List<Node> outputNodes = new ArrayList<>(); // Nodes this feeds into
  
--The values in that input map are copied into the `AgenticScope` shared variables, so that they can be accessed by the subagents. The output of the `novelCreator` agent is also taken from the `AgenticScope` shared variable named "story", which has been formerly rewritten by all other agents during the novel creation and editing workflow execution.
-+The values in that input map are copied into the `AgenticScope` shared variables, so that they can be accessed by the subagents. The output of the `novelCreator` agent is also taken from the `AgenticScope` shared variable named "story", which has been formerly rewritten by all other agents during the novel creation and editing workflow execution. The input map is also how an untyped agent is given a memory ID, as explained in [Memory ID of an untyped agent](#memory-id-of-an-untyped-agent).
+         public Node(String id) {
+             this.id = id;
+@@ -39,7 +39,7 @@ private void addInput(Node input) {
  
- Note that also single agents can be defined as `UntypedAgent` instances, without the need of providing a typed interface. For example, the `CreativeWriter` agent could have been defined as follows:
- 
-@@ -3835,6 +3835,55 @@ LegalExpertWithMemory legalExpert = AgenticServices
- 
- By doing so it internally sends a summarization prompt, similar to the one of the `ContextSummarizer` agent discussed before, to the same model of the agent where it has been defined. This also works for an agent configured with a `StreamingChatModel`: the summary is then generated with that streaming model, but it is fully collected before the agent sends its own request. In both cases the summarization is an additional, blocking LLM call that happens before the agent starts answering. It is also possible to add to this method a varargs of the names of the agents whose context should be summarized, so that the summarization is done only for those agents, and not for all the ones used in the agentic system.
- 
-+### Memory ID of an untyped agent
-+
-+An `UntypedAgent` has no method parameter to annotate with `@MemoryId`, so it takes its memory ID from its input map, under the key `UntypedAgent.MEMORY_ID_KEY`. For an untyped agentic system, like a workflow built without an interface, that entry does what the `@MemoryId` parameter of a typed one does:
-+
-+```java
-+UntypedAgent expertRouterAgent = AgenticServices.sequenceBuilder()
-+        .subAgents(routerAgent, expertsAgent)
-+        .outputKey("response")
-+        .build();
-+
-+Object response1 = expertRouterAgent.invoke(Map.of(
-+        UntypedAgent.MEMORY_ID_KEY, "1",
-+        "request", "I broke my leg, what should I do?"));
-+
-+Object legalResponse1 = expertRouterAgent.invoke(Map.of(
-+        UntypedAgent.MEMORY_ID_KEY, "1",
-+        "request", "Should I sue my neighbor who caused this damage?"));
-+```
-+
-+The two invocations work on the same `AgenticScope`, the one with the ID "1", which is also the memory ID given to the subagents having a `@MemoryId` parameter. The entry is written to the `AgenticScope` with the rest of the input. An invocation without it is stateless, and works on an `AgenticScope` that is discarded when the invocation ends. If the `AgenticScope`s are saved in an `AgenticScopeStore`, the untyped system also needs a name of its own, as explained in [AgenticScope registry and persistence](#agenticscope-registry-and-persistence).
-+
-+The memory ID selects the `AgenticScope` and the chat memories of a user, so set it in your code, for instance from the authenticated user, and never take it from the data that a user sends. When the input map is built from a request, remove or overwrite the `UntypedAgent.MEMORY_ID_KEY` entry before invoking the agent. An entry whose value is `null` is refused with an `IllegalArgumentException`, like a `null` argument of a `@MemoryId` parameter, so that a caller that lost the ID of its user does not end up in the `AgenticScope` or in the chat memory of the invocations without one: leave the entry out for a stateless invocation.
-+
-+A single agent defined as an `UntypedAgent` uses the entry as the ID of its chat memory, when it is configured with a `chatMemoryProvider`:
-+
-+```java
-+UntypedAgent medicalExpert = AgenticServices.agentBuilder()
-+        .chatModel(BASE_MODEL)
-+        .userMessage("""
-+            You are a medical expert.
-+            Analyze the following user request under a medical point of view and provide the best possible answer.
-+            The user request is {{request}}.
-+            """)
-+        .inputKey(String.class, "request")
-+        .chatMemoryProvider(memoryId -> MessageWindowChatMemory.withMaxMessages(10))
-+        .outputKey("response")
-+        .build();
-+
-+// the two invocations share the chat memory of the user "1"
-+medicalExpert.invoke(Map.of(UntypedAgent.MEMORY_ID_KEY, "1", "request", "I broke my leg, what should I do?"));
-+medicalExpert.invoke(Map.of(UntypedAgent.MEMORY_ID_KEY, "1", "request", "How long will it take to heal?"));
-+```
-+
-+When such an agent is a subagent of an agentic system, the framework sets t
-```
-
-**File**: `langchain4j-agentic/src/main/java/dev/langchain4j/agentic/UntypedAgent.java` (modified, +36/-0)
-```diff
-@@ -7,8 +7,44 @@
- import java.util.Map;
- 
- public interface UntypedAgent extends AgenticScopeAccess {
-+
-+    /**
-+     * The key of the input map under which an untyped agent is given its memory id, as a parameter annotated with
-+     * {@code @MemoryId} gives it to a typed one:
-+     * <pre>{@code
-+     * agent.invoke(Map.of(UntypedAgent.MEMORY_ID_KEY, userId, "request", request));
-+     * }</pre>
-+     * For an untyped agentic system, like a workflow built without an interface, it is the memory id of the
-+     * {@code AgenticScope} that the call works on: the scope is kept for the next call with the same id, while a call
-+     * without this entry works on a new scope, discarded when it ends. An untyped agentic system whose scopes are
-+     * saved in an {@code AgenticScopeStore} needs a name of its own, set on its builder, since its name is what
-+     * identifies its scopes in the store.
-+     * <p>
-+     * For an untyped agent backed by a model and configured with a {@code chatMemoryProvider} it is the id of the
-+     * chat memory of the invocation. When that agent is a subagent of an agentic system, the framework sets this
-+     * entry itself, to the memory id of the scope when the invocation of the system has one, and leaves it out
-+     * otherwise. Without this entry the agent uses the chat memory shared by all its invocations without a memory
-+     * id.
-+     * <p>
-+     * An entry with a {@code null} value is refused with an {@link IllegalArgumentException}, as a {@code null}
-+     * argument of a {@code @MemoryId} parameter is: an invocation without a memory id leaves the entry out.
-+     * <p>
-+     * The entry selects the scope and the chat memory of a user, so its value must be set by the application, for
-+     * instance from the authenticated user, and never taken from the data that a user sends: when the input map is
-+     * built from a request, remove or overwrite this entry before invoking the agent.
-+     */
-+    String MEMORY_ID_KEY = "@MemoryId";
-+
-+    /**
-+     * Invokes this agent with the given input, whose entry under {@link #MEMORY_ID_KEY}, if any, is the memory id
-+     * of the invocation.
-+     */
-     @Agent
-     Object invoke(@V("input") Map<String, Object> input);
- 
-+    /**
-+     * Invokes this agentic system, like a workflow, as {@link #invoke(Map)} does, returning the
-+     * {@code AgenticScope} of the invocation with its result.
-+     */
-     ResultWithAgenticScope<String> invokeWithAgenticScope(Map<String, Object> input);
- }
-```
-
-**File**: `langchain4j-agentic/src/main/java/dev/langchain4j/agentic/agent/AgentInvocationHandler.java` (modified, +15/-7)
-```diff
-@@ -348,7 +348,7 @@ private void recordChatMemory(AiServiceCompletedEvent event) {
-                 || !modelResponse.isOwnedBy(this)
-                 || !(managedParameters.get(AgenticScope.class) instanceof DefaultAgenticScope agenticScope)
-                 || !agenticScope.recordsChatMemories()
--                || isSharedByAllScopes(chatMemoryId)) {
-+                || isSharedByAllScopes(chatMemoryId, agenticScope)) {
-             return;
+         public void addOutput(Node output) {
+             outputNodes.add(output);
+-            output.addInput(this);  // Automatically set up bidirectional relationship
++            output.addInput(this); // Automatically set up bidirectional relationship
          }
-         ChatMemory chatMemory = context.chatMemoryService.getChatMemory(chatMemoryId);
-@@ -370,7 +370,9 @@ public void restoreChatMemory(DefaultAgenticScope agenticScope) {
-         // a chat memory shared by all the memory ids, as the agent may have been configured since it was recorded,
-         // is never given the conversation of one of them
-         Object chatMemoryId = recorded == null ? null : recorded.chatMemoryIdIn(agenticScope);
--        if (recorded != null && context.chatMemoryService.hasChatMemoryProvider() && !isSharedByAllScopes(chatMemoryId)) {
-+        if (recorded != null
-+                && context.chatMemoryService.hasChatMemoryProvider()
-+                && !isSharedByAllScopes(chatMemoryId, agenticScope)) {
-             ChatMemory chatMemory = context.chatMemoryService.getOrCreateChatMemory(chatMemoryId);
-             if (recorded.messages().isEmpty()) {
-                 chatMemory.clear();
-@@ -407,20 +409,26 @@ public void restoreChatMemory(DefaultAgenticScope agenticScope) {
  
-     /**
-      * @return whether the chat memory under this id is the one of the invocations without a memory id, which all the
--     *         scopes share: that id is a word that can also be the memory id of a scope, so it does not tell by itself
-+     *         scopes share: that id is a word that can also be the memory id of a scope, so it does not tell by
-+     *         itself. It is the chat memory of the given scope only when this agent keeps one for each scope and that
-+     *         word is the memory id of the scope. An untyped agent is given the memory id with its input, which an
-+     *         integration computing the chat memory ids by itself does not read: there it uses the shared one.
-      */
--    private boolean isSharedByAllScopes(Object chatMemoryId) {
--        return ChatMemoryService.DEFAULT.equals(chatMemoryId) && !keepsAChatMemoryForEachScope();
-+    private boolean isSharedByAllScopes(Object chatMemoryId, AgenticScope agenticScope) {
-+        return ChatMemoryService.DEFAULT.equals(chatMemoryId)
-+                && !(keepsAChatMemoryForEachScope() && chatMemoryId.equals(agenticScope.memoryId()));
-     }
+         public Set<Node> getInputNodes() {
+@@ -123,8 +123,7 @@ public static List<Node> search(Node goal, Collection<Node> preconditions) {
  
-     /**
-      * @return whether the chat memory of this agent is another one for each scope, under the memory id of the scope:
--     *         its method has a {@code @MemoryId} parameter, which is given that id, and a provider creates it
-+     *         its method has a {@code @MemoryId} parameter, which is given that id, or it is an untyped agent, which
-+     *         is given that id with its input, and a provider creates it
-      */
-     private boolean keepsAChatMemoryForEachScope() {
-         // asked of the AI service and not of the builder, which an integration providing the chat memories leaves out
-         return context.chatMemoryService.hasChatMemoryProvider()
--                && arguments().stream().anyMatch(argument -> MEMORY_ID_ARG_NAME.equals(argument.name()));
-+                && (context.memoryIdResolver != null
-+                        || arguments().stream().anyMatch(argument -> MEMORY_ID_ARG_NAME.equals(argument.name())));
-     }
- 
-     @Override
-```
-
-**File**: `langchain4j-agentic/src/main/java/dev/langchain4j/agentic/agent/UntypedAgentBuilder.java` (modified, +5/-0)
-```diff
-@@ -1,11 +1,14 @@
- package dev.langchain4j.agentic.agent;
- 
-+import static dev.langchain4j.agentic.internal.AgentUtil.untypedAgentMemoryId;
-+
- import dev.langchain4j.agentic.UntypedAgent;
- import dev.langchain4j.agentic.planner.AgentArgument;
- import dev.langchain4j.agentic.scope.DefaultAgenticScope;
- import dev.langchain4j.service.AiServiceContext;
- import dev.langchain4j.service.AiServices;
- import java.util.Arrays;
-+import java.util.Map;
- 
- public class UntypedAgentBuilder extends AgentBuilder<UntypedAgent, UntypedAgentBuilder> {
- 
-@@ -48,5 +51,7 @@ public UntypedAgentBuilder inputKeys(Class<?> type1, String name1, Class<?> type
-     @Override
-     protected void build(DefaultAgenticScope agenticScope, AiServiceContext context, AiServices<UntypedAgent> aiServices) {
-         context.returnType = returnType;
-+        // the method of an untyped agent has no @MemoryId parameter: its memory id is an entry of its input
-+        context.memoryIdResolver = args -> args[0] instanceof Map<?, ?> input ? untypedAgentMemoryId(input) : null;
-     }
- }
-```
-
-**File**: `langchain4j-agentic/src/main/java/dev/langchain4j/agentic/internal/AbstractServiceBuilder.java` (modified, +10/-0)
-```diff
-@@ -45,6 +45,7 @@ public abstract class AbstractServiceBuilder<T, S> {
-     protected Consumer<AgenticScope> beforeCall = DEFAULT_INIT_FUNCTION;
- 
-     protected String name;
-+    private boolean nameGiven;
-     protected String description;
-     protected String outputKey;
-     protected Function<AgenticScope, Object> output;
-@@ -111,9 +112,18 @@ public S beforeCall(Consumer<AgenticScope> beforeCall) {
- 
-     public S name(String name) {
-         this.name = name;
-+        this.nameGiven = true;
-         return (S) this;
-     }
- 
-+    /**
-+     * @return whether the name of this service was set with {@link #name(String)}, and not taken from its kind or
-+     *         from its agent method
-+     */
-+    boolean nameGiven() {
-+        return nameGiven;
-+    }
-+
-     public S description(String description) {
-         this.description = description;
-         return (S) this;
-```
-
-**File**: `langchain4j-agentic/src/main/java/dev/langchain4j/agentic/internal/AgentUtil.java` (modified, +25/-1)
-```diff
-@@ -63,7 +63,7 @@
- 
- public class AgentUtil {
- 
--    public static final String MEMORY_ID_ARG_NAME = "@MemoryId";
-+    public static final String MEMORY_ID_ARG_NAME = UntypedAgent.MEMORY_ID_KEY;
-     public static final String AGENTIC_SCOPE_ARG_NAME = "@AgenticScope";
-     public static final String LOOP_COUNTER_ARG_NAME = "@LoopCounter";
-     public static final String INVOCATION_PARAMETERS_ARG_NAME = "@InvocationParameters";
-@@ -430,6 +430,23 @@ public static boolean hasSuspendedResponses(AgenticScope agenticScope) {
-                 .anyMatch(value -> value instanceof SuspendedResponse<?> response && !response.isDone());
-     }
- 
-+    /**
-+     * @return the memory id that the input of an untyped agent gives it, under {@link UntypedAgent#MEMORY_ID_KEY}, or
-+     *         {@code null} when the input has no such entry
-+     * @throws IllegalArgumentException when the entry is there with a {@code null} value, as for a {@code null}
-+     *         argument of a {@code @MemoryId} parameter: a caller that lost the id of its user would otherwise work
-+     *         on the scope, or on the chat memory, of the invocations without a memory id
-+     */
-+    public static Object untypedAgentMemoryId(Map<?, ?> input) {
-+        Object memoryId = input.get(UntypedAgent.MEMORY_ID_KEY);
-+        if (memoryId == null && input.containsKey(UntypedAgent.MEMORY_ID_KEY)) {
-+            throw new IllegalArgumentException("The value of the '" + UntypedAgent.MEMORY_ID_KEY
-+                    + "' entry in the input of an untyped agent must not be null: leave the entry out to invoke the"
-+                    + " agent without a memory id");
-+        }
-+        return memoryId;
-+    }
-+
-     /**
-      * Builds the arguments for an untyped agent, which receives the whole {@link AgenticScope} state as a single
-      * {@link Map}. The map is a filtered copy rather than the state itself: a copy so that the recorded
-@@ -440,16 +457,23 @@ public static boolean hasSuspendedResponses(AgenticScope agenticScope) {
-      * and does not know of the others. The execution states of the planners, which the framework keeps in the
-      * scope for itself, are left out too: they are no input of an agent, and they would otherwise be recorded again
-      * with each invocation, and stay in the scope after the call that they belong to.
-+     * <p>
-+     * The entry of the map under {@link UntypedAgent#MEMORY_ID_KEY} is the memory id of the scope, when the scope
-+     * was created for one, and never what the state holds under that key, which any agent can write.
-      */
-     public static AgentInvocationArguments untypedAgentInvocationArguments(AgenticScope agenticScope) {
-         Map<String, Object> args = new HashMap<>();
-         for (var entry : agenticScope.state().entrySet()) {
-             if (!entry.getKey().startsWith(PlannerBasedInvocationHandler.EXECUTION_STATE_PREFIX)
-+                    && !entry.getKey().equals(UntypedAgent.MEMORY_ID_KEY)
-                     && !(entry.getValue() instanceof AsyncResponse)
-                     && isSerializable(entry.getValue())) {
-                 args.put(entry.getKey(), entry.getValue());
+             while (!toCheck.isEmpty()) {
+                 Node node = toCheck.poll();
+-                if (!state.activatedNodes.contains(node)) {
+-                    remaining.add(node);
++                if (!state.activatedNodes.contains(node) && remaining.add(node)) {
+                     toCheck.addAll(node.getInputNodes());
+                 }
              }
-         }
-+        if (agenticScope instanceof DefaultAgenticScope scope && scope.hasMemoryId()) {
-+            args.put(UntypedAgent.MEMORY_ID_KEY, agenticScope.memoryId());
-+        }
-         return new AgentInvocationArguments(args, new Object[] {args});
-     }
+@@ -150,7 +149,8 @@ private static List<Node> search(Collection<Node> startNodes, Node goal, Heurist
+         // Initial state: all start nodes are already activated
+         Set<Node> initialActivated = new HashSet<>(startNodes);
+         // Use first start node as current (arbitrary choice since all are active)
+-        SearchState initialState = new SearchState(initialActivated, startNodes.iterator().next(), 0);
++        SearchState initialState =
++                new SearchState(initialActivated, startNodes.iterator().next(), 0);
+ 
+         PriorityQueue<StateScore> openSet = new PriorityQueue<>();
+         Set<SearchState> visited = new HashSet<>();
+@@ -169,7 +169,7 @@ private static List<Node> search(Collection<Node> startNodes, Node goal, Heurist
+             visited.add(current);
+ 
+             // Check if goal is reached
+-            if (current.currentNode.equals(goal)) {
++            if (current.activatedNodes.contains(goal)) {
+                 return reconstructPath(cameFrom, current);
+             }
  
 ```
 
-**File**: `langchain4j-agentic/src/main/java/dev/langchain4j/agentic/internal/PlannerBasedInvocationHandler.java` (modified, +41/-1)
+**File**: `langchain4j-agentic-patterns/src/main/java/dev/langchain4j/agentic/patterns/goap/GoalOrientedSearchGraph.java` (modified, +6/-3)
 ```diff
-@@ -4,6 +4,7 @@
- import static dev.langchain4j.agentic.internal.AgentUtil.argumentsFromMethod;
- import static dev.langchain4j.agentic.internal.AgentUtil.hasSuspendedResponses;
- import static dev.langchain4j.agentic.internal.AgentUtil.rawType;
-+import static dev.langchain4j.agentic.internal.AgentUtil.untypedAgentMemoryId;
- import static dev.langchain4j.agentic.observability.ComposedAgentListener.composeWithInherited;
- import static dev.langchain4j.agentic.observability.ComposedAgentListener.listenerOfType;
- import static dev.langchain4j.agentic.observability.ListenerNotifierUtil.afterAgentInvocation;
-@@ -22,6 +23,7 @@
- import dev.langchain4j.agentic.planner.AgentArgument;
- import dev.langchain4j.agentic.planner.AgentCondition;
- import dev.langchain4j.agentic.planner.AgentInstance;
-+import dev.langchain4j.agentic.planner.AgenticSystemConfigurationException;
- import dev.langchain4j.agentic.planner.AgenticSystemTopology;
- import dev.langchain4j.agentic.planner.ChatMemoryAccessProvider;
- import dev.langchain4j.agentic.planner.InitPlanningContext;
-@@ -106,6 +108,7 @@ public class PlannerBasedInvocationHandler implements InvocationHandler, Interna
- 
-     private final Class<?> type;
-     private final String name;
-+    private final boolean nameGiven;
-     private final String description;
-     private final Type outputType;
-     private boolean allowStreamingOutput;
-@@ -148,6 +151,7 @@ private PlannerBasedInvocationHandler(
- 
-         this.type = service.agentServiceClass;
-         this.name = service.name;
-+        this.nameGiven = service.nameGiven();
-         this.description = service.description;
-         this.outputType = service.agentReturnType();
-         this.allowStreamingOutput = UntypedAgent.class.isAssignableFrom(this.type)
-@@ -229,11 +233,33 @@ public Object invoke(Object proxy, Method method, Object[] args) throws Exceptio
-     private AgenticScopeRegistry agenticScopeRegistry() {
-         if (isRootCall() && agenticScopeRegistry.get() == null) {
-             agenticScopeRegistry.compareAndSet(
--                    null, new AgenticScopeRegistry(type.getName(), agenticScopeStore, new RegistryOwner()));
-+                    null, new AgenticScopeRegistry(registryId(), agenticScopeStore, new RegistryOwner()));
+@@ -46,9 +46,12 @@ public List<AgentInstance> search(Collection<String> preconditions, String goal)
+             // no agent produces the goal
+             return List.of();
          }
-         return agenticScopeRegistry.get();
-     }
- 
-+    /**
-+     * @return what identifies the scopes of this agentic system in their store, together with their memory ids: the
-+     *         name of its type or, for an untyped system, which has the type of all the other ones, its name
-+     */
-+    private String registryId() {
-+        return type == UntypedAgent.class ? name : type.getName();
-+    }
-+
-+    /**
-+     * Refuses a call with a memory id of an untyped agentic system that was not given a name, when its scope would
-+     * be saved in a store: under its default name, which every other unnamed system of that kind has too, the two
-+     * systems would read and overwrite the scope of each other.
-+     */
-+    private void checkStoredScopesHaveANameOfTheirOwn(AgenticScopeRegistry registry) {
-+        if (type == UntypedAgent.class && !nameGiven && registry.hasStore()) {
-+            throw new AgenticSystemConfigurationException("Cannot invoke the untyped agentic system '" + name
-+                    + "' with a memory id: its AgenticScope would be saved in the store under the name of the system"
-+                    + " and that memory id, and '" + name + "' is the default name of every untyped system of its"
-+                    + " kind. Give the system a name of its own with name(...) on its builder.");
+-        List<Node> nodesPath = DependencyGraphSearch.search(
+-                goalNode,
+-                preconditions.stream().map(nodes::get).filter(Objects::nonNull).toList());
++        List<Node> startNodes =
++                preconditions.stream().map(nodes::get).filter(Objects::nonNull).toList();
++        if (startNodes.isEmpty()) {
++            return List.of();
 +        }
-+    }
-+
-     /**
-      * What the registry of this agentic system, when it is the root one, needs from it to roll back and to fork its
-      * scopes.
-@@ -279,6 +305,10 @@ public void restoreChatMemories(DefaultAgenticScope agenticScope) {
-         @Override
-         public Set<String> memoryIdKeys() {
-             Set<String> keys = new HashSet<>();
-+            if (UntypedAgent.class.isAssignableFrom(type)) {
-+                // written to the state with the rest of the input
-+                keys.add(UntypedAgent.MEMORY_ID_KEY);
-+            }
-             for (Method method : type.getMethods()) {
-                 for (Parameter parameter : method.getParameters()) {
-                     if (parameter.isAnnotationPresent(MemoryId.class)) {
-@@ -1308,6 +1338,9 @@ private DefaultAgenticScope currentAgenticScope(AgenticScopeRegistry registry, M
-         }
++        List<Node> nodesPath = DependencyGraphSearch.search(goalNode, startNodes);
  
-         Object memoryId = memoryId(method, args);
-+        if (memoryId != null) {
-+            checkStoredScopesHaveANameOfTheirOwn(registry);
-+        }
-         DefaultAgenticScope newAgenticScope =
-                 memoryId != null ? getOrCreateAgenticScope(registry, memoryId) : createEphemeralAgenticScope(registry);
-         return newAgenticScope.withErrorHandler(errorHandler);
-@@ -1335,6 +1368,13 @@ private Object memoryId(Method method, Object[] args) {
-                 return args[i];
-          
+         if (nodesPath == null) {
+             return List.of();
 ```
 
-**File**: `langchain4j-agentic/src/main/java/dev/langchain4j/agentic/planner/AgenticService.java` (modified, +12/-3)
+**File**: `langchain4j-agentic-patterns/src/test/java/dev/langchain4j/agentic/patterns/goap/DependencyGraphSearchTest.java` (added, +292/-0)
 ```diff
-@@ -1,5 +1,6 @@
- package dev.langchain4j.agentic.planner;
- 
-+import dev.langchain4j.agentic.UntypedAgent;
- import dev.langchain4j.agentic.agent.ErrorContext;
- import dev.langchain4j.agentic.agent.ErrorRecoveryResult;
- import dev.langchain4j.agentic.declarative.AgenticScopeStoreSupplier;
-@@ -60,7 +61,9 @@ public interface AgenticService<T, A> {
- 
-     /**
-      * Sets the name of this agentic service. If not provided, the method name
--     * of the agent interface is used.
-+     * of the agent interface is used. An untyped agentic system, built without an agent interface, is named after
-+     * its kind by default, like {@code Sequential}, and its name is also what identifies its scopes in an
-+     * {@link AgenticScopeStore}: see {@link #agenticScopeStore(AgenticScopeStore)}.
-      *
-      * @param name the name of the agentic service
-      * @return this builder for fluent chaining
-@@ -169,8 +172,14 @@ public interface AgenticService<T, A> {
-      * Sets the store where the {@link AgenticScope}s of this agentic system are persisted, in place of the one set
-      * globally through {@link AgenticScopePersister}. When it is not set, or set to {@code null}, the global
-      * store is used, if there is one. Only the scopes of the invocations with a memory ID, like the one of a
--     * {@code @MemoryId} parameter of the agent method, are kept in the store: the scope of a stateless invocation
--     * is discarded when the invocation ends.
-+     * {@code @MemoryId} parameter of the agent method, or of the {@link UntypedAgent#MEMORY_ID_KEY} entry of the
-+     * input of an untyped system, are kept in the store: the scope of a stateless invocation is discarded when the
-+     * invocation ends.
-+     * <p>
-+     * The scopes of an agentic system are identified in the store by the type of its agent interface, together with
-+     * their memory ids. An untyped system has no interface of its own, so it is identified by its
-+     * {@link #name(String) name}: it must be given one before it is invoked with a memory ID and a store, a call
-+     * that is otherwise refused, and two untyped systems with the same name share their scopes.
-      * <p>
-      * The store is used when this agentic system is invoked directly. When it runs as a subagent of another agentic
-      * system it works on the scope of that system, persisted in the store of the root one, and the store set here
+@@ -0,0 +1,292 @@
++package dev.langchain4j.agentic.patterns.goap;
++
++import static org.assertj.core.api.Assertions.assertThat;
++import static org.assertj.core.api.Assertions.assertThatThrownBy;
++import static org.junit.jupiter.api.Assertions.assertTimeoutPreemptively;
++
++import dev.langchain4j.agentic.Agent;
++import dev.langchain4j.agentic.AgenticServices;
++import dev.langchain4j.agentic.patterns.goap.DependencyGraphSearch.Node;
++import dev.langchain4j.agentic.planner.AgentArgument;
++import dev.langchain4j.agentic.planner.AgentInstance;
++import dev.langchain4j.agentic.planner.AgenticSystemTopology;
++import dev.langchain4j.data.message.AiMessage;
++import dev.langchain4j.model.chat.ChatModel;
++import dev.langchain4j.model.chat.request.ChatRequest;
++import dev.langchain4j.model.chat.response.ChatResponse;
++import dev.langchain4j.service.UserMessage;
++import dev.langchain4j.service.V;
++import java.lang.reflect.Type;
++import java.time.Duration;
++import java.util.LinkedHashSet;
++import java.util.List;
++import java.util.Set;
++import org.junit.jupiter.api.Test;
++
++class DependencyGraphSearchTest {
++
++    private static final ChatModel STUB_MODEL = new ChatModel() {
++        @Override
++        public ChatResponse chat(ChatRequest request) {
++            return ChatResponse.builder().aiMessage(AiMessage.from("ok")).build();
++        }
++    };
++
++    public interface DraftAgent {
++        @Agent(description = "Creates an initial draft", outputKey = "draft")
++        @UserMessage("Draft about {{topic}}")
++        String draft(@V("topic") String topic);
++    }
++
++    public interface RefineAgent {
++        @Agent(description = "Refines an existing draft", outputKey = "draft")
++        @UserMessage("Refine {{draft}}")
++        String refine(@V("draft") String draft);
++    }
++
++    public interface PublishAgent {
++        @Agent(description = "Publishes a draft", outputKey = "published")
++        @UserMessage("Publish {{draft}}")
++        String publish(@V("draft") String draft);
++    }
++
++    public interface PublishingWorkflow {
++        @Agent(description = "Publishes an article from a topic", outputKey = "published")
++        @UserMessage("Publish about {{topic}}")
++        String publish(@V("topic") String topic);
++    }
++
++    public interface SummaryAgent {
++        @Agent(description = "Summarizes a topic", outputKey = "summary")
++        @UserMessage("Summarize {{topic}}")
++        String summarize(@V("topic") String topic);
++    }
++
++    public interface UnmatchedWorkflow {
++        @Agent(description = "Summarizes unrelated input", outputKey = "summary")
++        @UserMessage("Summarize {{unrelated}}")
++        String summarize(@V("unrelated") String unrelated);
++    }
++
++    @Test
++    void should_return_null_promptly_for_unactivated_self_loop() {
++        Node topic = new Node("topic");
++        Node draft = new Node("draft");
++        Node published = new Node("published");
++        topic.addOutput(draft);
++        draft.addOutput(draft);
++        draft.addOutput(published);
++
++        List<Node> path =
++                assertTimeoutPreemptively(Duration.ofSeconds(5), () -> DependencyGraphSearch.search(published, topic));
++        assertThat(path).isNull();
++    }
++
++    @Test
++    void should_fail_with_illegal_state_in_planner_for_unactivated_self_loop() {
++        DraftAgent draftAgent = AgenticServices.agentBuilder(DraftAgent.class)
++                .chatModel(STUB_MODEL)
++                .build();
++        RefineAgent refineAgent = AgenticServices.agentBuilder(RefineAgent.class)
++                .chatModel(STUB_MODEL)
++                .build();
++        PublishAgent publishAgent = AgenticServices.agentBuilder(PublishAgent.class)
++                .chatModel(STUB_MODEL)
++                .build();
++
++        PublishingWorkflow workflow = AgenticServices.plannerBuilder(PublishingWorkflow.class)
++                .subAgents(draftAgent, refineAgent, publishAgent)
++                .planner(GoalOrientedPlanner::new)
++                .build();
++
++        assertTimeoutPreemptively(
++                Duration.ofSeconds(5),
++                () -> assertThatThrownBy(() -> workflow.publish("ai"))
++                        .isInstanceOf(IllegalStateException.class)
++                        .hasMessageContaining("No path found for goal: published"));
++    }
++
++    @Test
++    void should_return_null_promptly_for_unactivated_mutual_cycle() {
++        Node topic = new Node("topic");
++        Node draft = new Node("draft");
++        Node review = new Node("review");
++        Node published = new Node("published");
++        topic.addOutput(draft);
++        draft.addOutput(review);
++        review.addOutput(draft);
++        review.addOutput(published);
++
++        List<Node> path =
++                assertTimeoutPreemptively(Duration.ofSeconds(5), () -> DependencyGraphSearch.search(published, topic));
++        assertThat(path).isNull();
++    }
++
++    @Test
++    void should_find_path_when_cycle_entry_node_is_already_precondition() 
 ```
 
 #### Recent Merged Pull Requests:
@@ -1369,46 +1145,43 @@ key `UntypedAgent.MEMORY_ID_KE
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Add MemoryId support for Untyped Agents
+## X. GOAP dependency graph search cycle loop and boundary handling
 
 **RULE**:
-When implementing operations in `docs/docs/tutorials/agents.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in langchain4j/langchain4j. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `langchain4j-agentic-patterns/src/main/java/dev/langchain4j/agentic/patterns/goap/DependencyGraphSearch.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in langchain4j/langchain4j. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a461e6ee`: Add MemoryId support for Untyped Agents. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `957ea920`: GOAP dependency graph search cycle loop and boundary handling. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/docs/tutorials/agents.md`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `langchain4j-agentic-patterns/src/main/java/dev/langchain4j/agentic/patterns/goap/DependencyGraphSearch.java`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-The values in that input map are copied into the `AgenticScope` shared variables, so that they can be accessed by the subagents. The output of the `novelCreator` agent is also taken from the `AgenticScope` shared variable named "story", which has been formerly rewritten by all other agents during the novel creation and editing workflow execution. The input map is also how an untyped agent is given a memory ID, as explained in [Memory ID of an untyped agent](#memory-id-of-an-untyped-agent).
-### Memory ID of an untyped agent
-
-An `UntypedAgent` has no method parameter to annotate with `@MemoryId`, so it takes its memory ID from its input map, under the key `UntypedAgent.MEMORY_ID_KEY`. For an untyped agentic system, like a workflow built without an interface, that entry does what the `@MemoryId` parameter of a typed one does:
-
-```java
-UntypedAgent expertRouterAgent = AgenticServices.sequenceBuilder()
-        .subAgents(routerAgent, expertsAgent)
-        .outputKey("response")
-        .build();
-
-Object response1 = expertRouterAgent.invoke(Map.of(
-        UntypedAgent.MEMORY_ID_KEY, "1",
-        "request", "I broke my leg, what should I do?"));
-
-Object legalResponse1 = expertRouterAgent
+        private final Set<Node> inputNodes = new HashSet<>(); // Required input nodes
+        private final List<Node> outputNodes = new ArrayList<>(); // Nodes this feeds into
+            output.addInput(this); // Automatically set up bidirectional relationship
+                if (!state.activatedNodes.contains(node) && remaining.add(node)) {
+        SearchState initialState =
+                new SearchState(initialActivated, startNodes.iterator().next(), 0);
+            if (current.activatedNodes.contains(goal)) {
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```java
 // Induced defect failure mode:
-The values in that input map are copied into the `AgenticScope` shared variables, so that they can be accessed by the subagents. The output of the `novelCreator` agent is also taken from the `AgenticScope` shared variable named "story", which has been formerly rewritten by all other agents during the novel creation and editing workflow execution.
+        private final Set<Node> inputNodes = new HashSet<>();      // Required input nodes
+        private final List<Node> outputNodes = new ArrayList<>();  // Nodes this feeds into
+            output.addInput(this);  // Automatically set up bidirectional relationship
+                if (!state.activatedNodes.contains(node)) {
+                    remaining.add(node);
+        SearchState initialState = new SearchState(initialActivated, startNodes.iterator().next(), 0);
+            if (current.currentNode.equals(goal)) {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a461e6ee` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `957ea920` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

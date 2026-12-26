@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-26T15:18:35.861Z",
-  "total_cycles_completed": 20647,
-  "total_learnings_persisted": 20647,
-  "total_rules_promoted": 17375,
+  "last_updated": "2026-12-26T15:36:44.223Z",
+  "total_cycles_completed": 20650,
+  "total_learnings_persisted": 20650,
+  "total_rules_promoted": 17377,
   "history": [
-    {
-      "timestamp": "2026-12-25T06:49:08.741Z",
-      "repository": "matthart1983/netwatch",
-      "learningId": "learn-github-matthart1983-netwatch",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-25T07:02:35.758Z",
-      "repository": "infiniflow/infinity",
-      "learningId": "learn-github-infiniflow-infinity",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-25T07:14:07.665Z",
-      "repository": "tuist/tuist",
-      "learningId": "learn-github-tuist-tuist",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-25T07:14:08.191Z",
       "repository": "MelnixDev/seo-crawl-audit",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-26T15:18:35.861Z",
       "repository": "NucleoidAI/Nucleoid",
       "learningId": "learn-github-nucleoidai-nucleoid",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-26T15:36:32.512Z",
+      "repository": "XingChen-AGI/Xing4.0-29B-A4B",
+      "learningId": "learn-huggingface-xingchen-agi-xing4-0-29b-a4b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-26T15:36:38.685Z",
+      "repository": "siderolabs/talos",
+      "learningId": "learn-github-siderolabs-talos",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-26T15:36:44.223Z",
+      "repository": "langchain4j/langchain4j",
+      "learningId": "learn-github-langchain4j-langchain4j",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

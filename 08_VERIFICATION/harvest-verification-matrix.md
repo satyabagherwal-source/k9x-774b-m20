@@ -22016,3 +22016,6 @@
 | `CYCLE-20261226-DUUI` | `2026-12-26T15:18:33.066Z` | `alibaba/zvec` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16064` | Yes (`44ffcf66...`) |
 | `CYCLE-20261226-DWZS` | `2026-12-26T15:18:35.848Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16065` | Yes (`dd246d25...`) |
 | `CYCLE-2026-12-26-PROJ-EVOLVE` | `2026-12-26T15:19:14.281Z` | `alibaba-zvec` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-34A66BEE` [Domain H] | Yes (`2b5e5dd9...`) |
+| `CYCLE-20261226-0ZQP` | `2026-12-26T15:36:32.497Z` | `XingChen-AGI/Xing4.0-29B-A4B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-xingchen-agi-xing4.0-29b-a4b-learnings.md` | Yes (`cbe95daf...`) |
+| `CYCLE-20261226-14I7` | `2026-12-26T15:36:38.671Z` | `siderolabs/talos` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16066` | Yes (`ee3c51f4...`) |
+| `CYCLE-20261226-18S0` | `2026-12-26T15:36:44.208Z` | `langchain4j/langchain4j` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16067` | Yes (`20df8e07...`) |

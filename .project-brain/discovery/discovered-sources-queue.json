@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-26T15:03:37.423Z",
+  "updated_at": "2026-12-26T15:36:50.419Z",
   "stats": {
-    "total_discovered": 23004,
-    "approved_pending_harvest": 21881,
+    "total_discovered": 23005,
+    "approved_pending_harvest": 21882,
     "harvested_count": 0,
     "rejected_count": 1123,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 21827,
+      "COMMUNITY_AND_EXPERT": 21828,
       "OFFICIAL_DOCUMENTATION": 693,
       "STANDARDS_AND_SPECIFICATIONS": 262,
       "ENGINEERING_BLOGS": 16,
@@ -498259,6 +498259,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pubkey-rxdb-learnings.md",
         "fileName": "pubkey-rxdb-learnings.md"
+      }
+    },
+    "SRC-291556EB5761": {
+      "id": "SRC-291556EB5761",
+      "url": "https://github.com/siderolabs/go-blockdevice/pull/175",
+      "title": "https://github.com/siderolabs/go-blockdevice/pull/175",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-26T15:36:50.419Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/siderolabs-talos-learnings.md",
+        "fileName": "siderolabs-talos-learnings.md"
       }
     }
   }

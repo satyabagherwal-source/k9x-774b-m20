@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-26T15:18:35.865Z",
+  "last_updated": "2026-12-26T15:36:44.227Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -455,14 +455,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-xingchen-agi-xing4-0-29b-a4b",
-      "content_hash": "4dcd3d28e96f1bb0ba9bfe492cc647b4763dd7b3f16cd5dc2e9906609d04e372",
-      "verified_at": "2026-12-23T21:00:07.248Z",
+      "content_hash": "cbe95dafc5257efb1256b0f8f782d0f81e22a24df4539f602ed9de4b606aaa99",
+      "verified_at": "2026-12-26T15:36:32.516Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-23T21:00:07.248Z"
+      "last_updated": "2026-12-26T15:36:32.516Z"
     },
     "SupersonicLabs/Julia-1": {
       "repository": "SupersonicLabs/Julia-1",
@@ -11076,14 +11076,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-langchain4j-langchain4j",
-      "content_hash": "7495bef3c06d36ee26f41c85bb38faf26a232c53d7b0741b53daf85cbe9c7805",
-      "verified_at": "2026-12-25T05:17:01.827Z",
+      "content_hash": "20df8e071d2c2891f085391f3b52d8a096900eeeaf19238cd4533e408baeec90",
+      "verified_at": "2026-12-26T15:36:44.226Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-25T05:17:01.827Z"
+      "last_updated": "2026-12-26T15:36:44.226Z"
     },
     "railwayapp/nixpacks": {
       "repository": "railwayapp/nixpacks",
@@ -11121,14 +11121,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-siderolabs-talos",
-      "content_hash": "91aad18b15eb41b2c61c7df620ce0d6f66a8811abb7d508486e9a812442bac60",
-      "verified_at": "2026-12-25T02:33:56.900Z",
+      "content_hash": "ee3c51f437172fd1959db293de36d3b296a0eaf667be7ce161d08b4d73a02e64",
+      "verified_at": "2026-12-26T15:36:38.689Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-25T02:33:56.900Z"
+      "last_updated": "2026-12-26T15:36:38.689Z"
     },
     "zilliztech/claude-context": {
       "repository": "zilliztech/claude-context",

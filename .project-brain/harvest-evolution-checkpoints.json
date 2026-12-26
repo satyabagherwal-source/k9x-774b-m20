@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-26T15:19:19.720Z",
+  "last_updated": "2026-12-26T15:36:54.497Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-26T13:40:51.944Z",
@@ -483,7 +483,7 @@
       "staged_for_review": 1
     },
     "siderolabs-talos-learnings.md": {
-      "processed_at": "2026-12-23T21:16:44.313Z",
+      "processed_at": "2026-12-26T15:36:50.111Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1883,7 +1883,7 @@
       "staged_for_review": 0
     },
     "hf-xingchen-agi-xing4.0-29b-a4b-learnings.md": {
-      "processed_at": "2026-12-23T21:00:18.755Z",
+      "processed_at": "2026-12-26T15:36:48.871Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -3353,7 +3353,7 @@
       "staged_for_review": 1
     },
     "langchain4j-langchain4j-learnings.md": {
-      "processed_at": "2026-12-25T05:17:08.417Z",
+      "processed_at": "2026-12-26T15:36:52.545Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -5383,7 +5383,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 13944,
+  "total_dossiers_evaluated": 13947,
   "total_canonical_promoted": 1233,
-  "total_staged_for_review": 10307
+  "total_staged_for_review": 10309
 }

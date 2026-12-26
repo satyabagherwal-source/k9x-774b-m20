@@ -22049,3 +22049,6 @@ Every entry in this ledger must capture:
 | `learn-github-alibaba-zvec` | `https://github.com/alibaba/zvec` | `c565d212` | Multi-dimensional audit evidence | 2026-12-26T15:18:33.073Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `d4f66ca8` | Multi-dimensional audit evidence | 2026-12-26T15:18:35.855Z |
 | `learn-dom-h-34a66bee` | `project://alibaba-zvec` | `c565d212` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/alibaba-zvec-learnings.md` | 2026-12-26T15:19:14.281Z |
+| `learn-huggingface-xingchen-agi-xing4-0-29b-a4b` | `https://huggingface.co/XingChen-AGI/Xing4.0-29B-A4B` | `hf-xingche` | Multi-dimensional audit evidence | 2026-12-26T15:36:32.504Z |
+| `learn-github-siderolabs-talos` | `https://github.com/siderolabs/talos` | `af2170e9` | Multi-dimensional audit evidence | 2026-12-26T15:36:38.677Z |
+| `learn-github-langchain4j-langchain4j` | `https://github.com/langchain4j/langchain4j` | `957ea920` | Multi-dimensional audit evidence | 2026-12-26T15:36:44.215Z |
