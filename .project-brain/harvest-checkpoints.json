@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-26T21:34:24.129Z",
+  "last_updated": "2026-12-26T21:50:03.853Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -725,14 +725,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-ukisai-swift-1-5-qwen3-8-27b-gsq-rco-gguf",
-      "content_hash": "1be3a8a3d75ad1765fe16b6d82fd268eea10cb68792e05a7a33b978b2cb89c8b",
-      "verified_at": "2026-12-24T01:38:00.860Z",
+      "content_hash": "436c1ce78de6aebb6087c1146e72340e8651eea1efacc2f90f166849df896828",
+      "verified_at": "2026-12-26T21:49:52.335Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-24T01:38:00.860Z"
+      "last_updated": "2026-12-26T21:49:52.335Z"
     },
     "PSRben/VisionHOPE": {
       "repository": "PSRben/VisionHOPE",
@@ -4086,14 +4086,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-bee-san-ciphey",
-      "content_hash": "578740e6ecd6b7848a1289f66a7fc5f810ec0c6852f7f4f9535fee2be0f3e8b0",
-      "verified_at": "2026-12-26T11:08:54.495Z",
+      "content_hash": "d8268f241521153fe82c6232aa8a838ab26c0bae1f7ef8bae0a2bccb190fc1d6",
+      "verified_at": "2026-12-26T21:50:03.852Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-26T11:08:54.495Z"
+      "last_updated": "2026-12-26T21:50:03.853Z"
     },
     "pingcap/autoflow": {
       "repository": "pingcap/autoflow",

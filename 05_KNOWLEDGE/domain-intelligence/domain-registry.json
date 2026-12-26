@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-26T21:34:37.267Z",
+  "last_updated": "2026-12-26T21:50:13.738Z",
   "total_records": 4863,
   "domains": {
     "A": {
@@ -12457,8 +12457,8 @@
       "title": "Research & Knowledge Intelligence: ukisai/Swift-1.5-Qwen3.8-27B-GSQ-RCO-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ukisai-swift-1-5-qwen3-8-27b-gsq-rco-gguf-research-knowledge-intelligence-uki.md",
       "repository": "ukisai/Swift-1.5-Qwen3.8-27B-GSQ-RCO-GGUF",
-      "content_hash": "632f66e4c3aca7e80cc0a0223f8e2cab376ec5011f2b832532ccc7b6c3a15c3f",
-      "created_at": "2026-12-24T01:38:01.328Z"
+      "content_hash": "938948153423dbde167b9b0420f85c8f013e87edabc683338207557eb81e13d7",
+      "created_at": "2026-12-26T21:49:52.734Z"
     },
     "domain_intelligence-technical-construction-intelligence-react-hook-form-react-hook-form-core-invaria": {
       "record_id": "domain_intelligence-technical-construction-intelligence-react-hook-form-react-hook-form-core-invaria",
@@ -12517,8 +12517,8 @@
       "title": "Research & Knowledge Intelligence: hf-ukisai-swift-1.5-qwen3.8-27b-gsq-rco-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ukisai-swift-1-5-qwen3-8-27b-gsq-rco-gguf-learnings-research-knowledge-intell.md",
       "repository": "hf-ukisai-swift-1.5-qwen3.8-27b-gsq-rco-gguf-learnings",
-      "content_hash": "243871180fb13ed66aa38e6b654490917534331492268767c845502e135f2de3",
-      "created_at": "2026-12-24T01:38:23.066Z"
+      "content_hash": "17697b2aecb971e24a4768e37f4fac50bee34c7258a07ec8ceb295f4bc8cab45",
+      "created_at": "2026-12-26T21:50:08.508Z"
     },
     "domain_intelligence-research-knowledge-intelligence-psrben-visionhope-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-psrben-visionhope-core-invariants",
@@ -26034,8 +26034,8 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-zvec-ai-zvec-grep-learnings-research-knowledge-intelligence-zvec-ai-zvec-grep-le.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "8630668b55a779cd46c3c849ffa4dfb5c0d2015a2d581bbaa799a7fc5cdca034",
-      "created_at": "2026-12-26T21:02:51.789Z"
+      "content_hash": "14f1d02584d5e5db3396b8930d8feeeafff1b50901025e3c74d23d309ab51952",
+      "created_at": "2026-12-26T21:50:13.738Z"
     },
     "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants",
@@ -82764,8 +82764,8 @@
       "title": "Architecture Intelligence: bee-san/Ciphey Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-bee-san-ciphey-architecture-intelligence-bee-san-ciphey-core-invariants.md",
       "repository": "bee-san/Ciphey",
-      "content_hash": "ce5deab970a825fd433a737b2a1273158a441defcb123d63fa55173070bf923a",
-      "created_at": "2026-12-26T11:08:55.205Z"
+      "content_hash": "3f7ede78ec445e4eb841735bd03845b016b363612dc691507bdeccc0449057fc",
+      "created_at": "2026-12-26T21:50:04.605Z"
     },
     "domain_intelligence-architecture-intelligence-bee-san-ciphey-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-bee-san-ciphey-learnings-core-invariants",
@@ -82773,8 +82773,8 @@
       "title": "Architecture Intelligence: bee-san-ciphey-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-bee-san-ciphey-learnings-architecture-intelligence-bee-san-ciphey-learnings-core.md",
       "repository": "bee-san-ciphey-learnings",
-      "content_hash": "4cc608fb387836e23bd9ee84c8e555d1b7f8c86a12ae5694f9f0f7a48ed40714",
-      "created_at": "2026-12-26T11:10:39.651Z"
+      "content_hash": "fc0bf97298cd038a68f4dfc8e4bca5715bdef05564af85d68d016d639529b5d4",
+      "created_at": "2026-12-26T21:50:11.577Z"
     },
     "DOM-L-969D98A4": {
       "record_id": "DOM-L-969D98A4",

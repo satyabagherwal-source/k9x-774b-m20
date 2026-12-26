@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-26T21:34:37.588Z",
+  "last_updated": "2026-12-26T21:50:14.336Z",
   "total_verified_learnings": 9425,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 41401,
+  "total_items": 41403,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112083,9 +112083,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "5d42af037245c6f993c78272c688512a962de39205e595079f0c4005a68b0432",
+      "content_hash": "0c6ce5898bc682e93639b7544c332ec416f9086613f7e7b1a2c8c414362ccc6f",
       "domain_letter": "D",
-      "persisted_at": "2026-12-26T21:02:52.251Z"
+      "persisted_at": "2026-12-26T21:50:14.063Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112095,9 +112095,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "d66d3cd0fb8aeb182740a342f0464fc190636542911115d2c5104b6436631eea",
+      "content_hash": "f2d0d45146ad3cb66fb6fef2a64cefc7d69f5816d2f253237b1391cb83dd9798",
       "domain_letter": "K",
-      "persisted_at": "2026-12-26T21:02:52.678Z"
+      "persisted_at": "2026-12-26T21:50:14.336Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -115071,9 +115071,9 @@
       "title": "Research & Knowledge Intelligence: ukisai/Swift-1.5-Qwen3.8-27B-GSQ-RCO-GGUF Core Invariants",
       "repository": "ukisai/Swift-1.5-Qwen3.8-27B-GSQ-RCO-GGUF",
       "source_version": "hf-ukisai-swift-1.5-qwen3.8-27b-gsq-rco-gguf",
-      "content_hash": "632f66e4c3aca7e80cc0a0223f8e2cab376ec5011f2b832532ccc7b6c3a15c3f",
+      "content_hash": "938948153423dbde167b9b0420f85c8f013e87edabc683338207557eb81e13d7",
       "domain_letter": "D",
-      "persisted_at": "2026-12-24T01:38:01.328Z"
+      "persisted_at": "2026-12-26T21:49:52.734Z"
     },
     "candidate_directive-fix-reset-keep-mounted-field-names-with-keepfieldsref-so-later-resets-resto": {
       "item_id": "candidate_directive-fix-reset-keep-mounted-field-names-with-keepfieldsref-so-later-resets-resto",
@@ -275814,9 +275814,9 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "8630668b55a779cd46c3c849ffa4dfb5c0d2015a2d581bbaa799a7fc5cdca034",
+      "content_hash": "14f1d02584d5e5db3396b8930d8feeeafff1b50901025e3c74d23d309ab51952",
       "domain_letter": "D",
-      "persisted_at": "2026-12-26T21:02:51.789Z"
+      "persisted_at": "2026-12-26T21:50:13.738Z"
     },
     "learn-github-prof18-feed-flow": {
       "learning_id": "learn-github-prof18-feed-flow",
@@ -311677,7 +311677,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/ukisai/Swift-1.5-Qwen3.8-27B-GSQ-RCO-GGUF",
       "source_version": "hf-ukisai-swift-1.5-qwen3.8-27b-gsq-rco-gguf",
-      "content_hash": "1be3a8a3d75ad1765fe16b6d82fd268eea10cb68792e05a7a33b978b2cb89c8b",
+      "content_hash": "436c1ce78de6aebb6087c1146e72340e8651eea1efacc2f90f166849df896828",
       "dossier_path": "07_PROJECT_LEARNING/hf-ukisai-swift-1.5-qwen3.8-27b-gsq-rco-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-ukisai-swift-1.5-qwen3.8-27b-gsq-rco-gguf-learnings.md",
       "promoted_rules": [],
@@ -311686,7 +311686,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-24T01:38:00.341Z",
+      "verified_at": "2026-12-26T21:49:51.893Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -311703,9 +311703,9 @@
       "title": "Research & Knowledge Intelligence: hf-ukisai-swift-1.5-qwen3.8-27b-gsq-rco-gguf-learnings Core Invariants",
       "repository": "hf-ukisai-swift-1.5-qwen3.8-27b-gsq-rco-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "243871180fb13ed66aa38e6b654490917534331492268767c845502e135f2de3",
+      "content_hash": "17697b2aecb971e24a4768e37f4fac50bee34c7258a07ec8ceb295f4bc8cab45",
       "domain_letter": "D",
-      "persisted_at": "2026-12-24T01:38:23.066Z"
+      "persisted_at": "2026-12-26T21:50:08.508Z"
     },
     "candidate_directive-move-the-calendar-widget-to-ratatui-calendar": {
       "item_id": "candidate_directive-move-the-calendar-widget-to-ratatui-calendar",
@@ -555383,8 +555383,8 @@
       "slug": "bee-san-ciphey",
       "platform": "github",
       "source_url": "https://github.com/bee-san/Ciphey",
-      "source_version": "14a159a6",
-      "content_hash": "578740e6ecd6b7848a1289f66a7fc5f810ec0c6852f7f4f9535fee2be0f3e8b0",
+      "source_version": "63cc5e33",
+      "content_hash": "d8268f241521153fe82c6232aa8a838ab26c0bae1f7ef8bae0a2bccb190fc1d6",
       "dossier_path": "07_PROJECT_LEARNING/bee-san-ciphey-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/bee-san-ciphey-learnings.md",
       "promoted_rules": [
@@ -555447,6 +555447,11 @@
           "number": 16038,
           "title": "the chat's box is at the bottom of a phone, with whole labels and 44 px bu",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16085,
+          "title": "Release 0.15.0",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -555454,7 +555459,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-26T11:08:54.054Z",
+      "verified_at": "2026-12-26T21:50:03.423Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -555496,10 +555501,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-bee-san-ciphey-architecture-intelligence-bee-san-ciphey-core-invariants.md",
       "title": "Architecture Intelligence: bee-san/Ciphey Core Invariants",
       "repository": "bee-san/Ciphey",
-      "source_version": "14a159a6",
-      "content_hash": "ce5deab970a825fd433a737b2a1273158a441defcb123d63fa55173070bf923a",
+      "source_version": "63cc5e33",
+      "content_hash": "3f7ede78ec445e4eb841735bd03845b016b363612dc691507bdeccc0449057fc",
       "domain_letter": "G",
-      "persisted_at": "2026-12-26T11:08:55.205Z"
+      "persisted_at": "2026-12-26T21:50:04.605Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-bee-san-ciphey": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-bee-san-ciphey",
@@ -555508,10 +555513,10 @@
       "relative_path": "08_VERIFICATION/bee-san-ciphey-verification-protocol-empirical-defect-shield-for-bee-san-ciphey.md",
       "title": "Verification Protocol: Empirical Defect Shield for bee-san/Ciphey",
       "repository": "bee-san/Ciphey",
-      "source_version": "14a159a6",
-      "content_hash": "adbbecae20d3956aa05f42ec657648dd6bc6ed7ca29f2f154ef351041d11e3dd",
+      "source_version": "63cc5e33",
+      "content_hash": "ed4d3b0be671453756ea0c794fd113138a04469a3e0f4b87d2a9d9e9fb16f095",
       "domain_letter": "K",
-      "persisted_at": "2026-12-26T11:08:55.502Z"
+      "persisted_at": "2026-12-26T21:50:04.986Z"
     },
     "rule-15318": {
       "learning_id": "rule-15318",
@@ -555559,9 +555564,9 @@
       "title": "Architecture Intelligence: bee-san-ciphey-learnings Core Invariants",
       "repository": "bee-san-ciphey-learnings",
       "source_version": "HEAD",
-      "content_hash": "4cc608fb387836e23bd9ee84c8e555d1b7f8c86a12ae5694f9f0f7a48ed40714",
+      "content_hash": "fc0bf97298cd038a68f4dfc8e4bca5715bdef05564af85d68d016d639529b5d4",
       "domain_letter": "G",
-      "persisted_at": "2026-12-26T11:10:39.651Z"
+      "persisted_at": "2026-12-26T21:50:11.577Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-bee-san-ciphey-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-bee-san-ciphey-learnings",
@@ -555571,9 +555576,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for bee-san-ciphey-learnings",
       "repository": "bee-san-ciphey-learnings",
       "source_version": "HEAD",
-      "content_hash": "5e88c505af81b4209a265e83da94c2cd1067df7c9458a9262bcf1c69ab63afe8",
+      "content_hash": "e2f33f5172d919244c04d1e4527351ab516c7a9fa949843ed007843b58d47f14",
       "domain_letter": "K",
-      "persisted_at": "2026-12-26T11:10:39.973Z"
+      "persisted_at": "2026-12-26T21:50:11.897Z"
     },
     "rule-15319": {
       "learning_id": "rule-15319",
@@ -573637,13 +573642,13 @@
       "item_id": "candidate_directive-index-skip-password-protected-pdfs-and-unsupported-security-handlers",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-OMTE-index-skip-password-protected-pdfs-and-unsupported-security-handlers.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-DJSN-index-skip-password-protected-pdfs-and-unsupported-security-handlers.md",
       "title": "index): skip password-protected PDFs and unsupported security handlers",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "8ac1cc8c44c0ad1b2f318e79bcd9361884337ef110ee375a5d856849396ad007",
+      "content_hash": "b036050aa265690f4971f57692cf2a9b61f8fdf73d8a253b72b00929866d0091",
       "domain_letter": "D",
-      "persisted_at": "2026-12-26T21:02:51.267Z"
+      "persisted_at": "2026-12-26T21:50:13.368Z"
     },
     "candidate_directive-worker-stop-saving-a-cut-off-page-when-monolith-is-killed-before-it-finishes": {
       "item_id": "candidate_directive-worker-stop-saving-a-cut-off-page-when-monolith-is-killed-before-it-finishes",
@@ -583361,6 +583366,32 @@
       "content_hash": "240aceb6f84e5e52bdfb99d339de40ccec03c4a9c3109a6136dd4aa7bdd482f7",
       "domain_letter": "G",
       "persisted_at": "2026-12-26T21:34:33.994Z"
+    },
+    "rule-16085": {
+      "learning_id": "rule-16085",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16085,
+      "title": "Release 0.15.0",
+      "source_url": "https://github.com/bee-san/Ciphey",
+      "source_version": "63cc5e33",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-26T21:50:03.423Z"
+    },
+    "candidate_directive-release-0-15-0": {
+      "item_id": "candidate_directive-release-0-15-0",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-DI52-release-0-15-0.md",
+      "title": "Release 0.15.0",
+      "repository": "bee-san-ciphey-learnings",
+      "source_version": "HEAD",
+      "content_hash": "083b97f82e4fb369d014fda35d5a8202531f2ac7c778862e99aad87ef3f53102",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-26T21:50:11.223Z"
     }
   },
   "ai-builder-brain": {

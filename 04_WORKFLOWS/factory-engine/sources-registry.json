@@ -66,8 +66,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-26T21:34:31.879Z",
-    "lastVerified": "2026-12-26T21:34:31.879Z",
+    "lastChecked": "2026-12-26T21:50:07.792Z",
+    "lastVerified": "2026-12-26T21:50:07.792Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -208,9 +208,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-26T20:40:10.433Z",
+    "lastChecked": "2026-12-26T21:50:03.813Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-26T20:40:10.433Z"
+    "lastVerified": "2026-12-26T21:50:03.813Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -665,14 +665,14 @@
     "officialUrl": "https://github.com/bee-san/Ciphey",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-26T11:05:11.306Z",
-    "lastVerified": "2026-12-26T11:05:11.306Z",
+    "lastChecked": "2026-12-26T21:50:01.867Z",
+    "lastVerified": "2026-12-26T21:50:01.867Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-bee-san-ciphey",
-    "contentHash": "578740e6ecd6b7848a1289f66a7fc5f810ec0c6852f7f4f9535fee2be0f3e8b0",
+    "contentHash": "d8268f241521153fe82c6232aa8a838ab26c0bae1f7ef8bae0a2bccb190fc1d6",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -2476,5 +2476,50 @@
     "lastChecked": "2026-12-26T21:34:29.350Z",
     "revisionIdentifier": "4206aa77",
     "lastVerified": "2026-12-26T21:34:29.350Z"
+  },
+  "asciinema-asciinema": {
+    "name": "asciinema",
+    "officialUrl": "https://github.com/asciinema/asciinema",
+    "lastChecked": "2026-12-26T21:49:48.808Z",
+    "revisionIdentifier": "563c3a05",
+    "lastVerified": "2026-12-26T21:49:48.808Z"
+  },
+  "hf-ukisai-swift-1.5-qwen3.8-27b-gsq-rco-gguf": {
+    "name": "ukisai/Swift-1.5-Qwen3.8-27B-GSQ-RCO-GGUF",
+    "officialUrl": "https://huggingface.co/ukisai/Swift-1.5-Qwen3.8-27B-GSQ-RCO-GGUF",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-26T21:49:51.288Z",
+    "lastVerified": "2026-12-26T21:49:51.288Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-ukisai-swift-1-5-qwen3-8-27b-gsq-rco-gguf",
+    "contentHash": "436c1ce78de6aebb6087c1146e72340e8651eea1efacc2f90f166849df896828",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "jhen0409-react-native-debugger": {
+    "name": "react-native-debugger",
+    "officialUrl": "https://github.com/jhen0409/react-native-debugger",
+    "lastChecked": "2026-12-26T21:49:53.983Z",
+    "revisionIdentifier": "bd3435a4",
+    "lastVerified": "2026-12-26T21:49:53.983Z"
+  },
+  "sorintlab-stolon": {
+    "name": "stolon",
+    "officialUrl": "https://github.com/sorintlab/stolon",
+    "lastChecked": "2026-12-26T21:49:56.303Z",
+    "revisionIdentifier": "bcea7a75",
+    "lastVerified": "2026-12-26T21:49:56.303Z"
+  },
+  "milvus-io-bootcamp": {
+    "name": "bootcamp",
+    "officialUrl": "https://github.com/milvus-io/bootcamp",
+    "lastChecked": "2026-12-26T21:50:01.296Z",
+    "revisionIdentifier": "b2be8cc8",
+    "lastVerified": "2026-12-26T21:50:01.296Z"
   }
 }

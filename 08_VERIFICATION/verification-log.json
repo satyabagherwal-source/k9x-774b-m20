@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261224-70FW",
-    "timestamp": "2026-12-24T06:18:00.572Z",
-    "repository": "meta-llama/Meta-Llama-3-8B",
-    "learningId": "learn-huggingface-meta-llama-meta-llama-3-8b",
-    "contentHash": "02bfdc4c08e04fcb7f003ba9d4485a4fbb76f71e41fe3bd087a908307027fad0",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261224-7CAO",
-    "timestamp": "2026-12-24T06:18:15.936Z",
-    "repository": "MaterializeInc/materialize",
-    "learningId": "learn-github-materializeinc-materialize",
-    "contentHash": "e98035de623085cb75449f8b6d3c6322448c46ca2de00c5dc62fededa1ae85b3",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261224-LX8Q",
     "timestamp": "2026-12-24T06:29:36.266Z",
     "repository": "openai/whisper-large-v3",
@@ -7490,6 +7460,36 @@
     "repository": "Orange-OpenSource/hurl",
     "learningId": "learn-github-orange-opensource-hurl",
     "contentHash": "2049a5e11e2b840b3104a9ae28d1f85a462525ecfc4c7c7642a964b6c39cad29",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261226-D3JY",
+    "timestamp": "2026-12-26T21:49:52.318Z",
+    "repository": "ukisai/Swift-1.5-Qwen3.8-27B-GSQ-RCO-GGUF",
+    "learningId": "learn-huggingface-ukisai-swift-1-5-qwen3-8-27b-gsq-rco-gguf",
+    "contentHash": "436c1ce78de6aebb6087c1146e72340e8651eea1efacc2f90f166849df896828",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261226-DCFX",
+    "timestamp": "2026-12-26T21:50:03.837Z",
+    "repository": "bee-san/Ciphey",
+    "learningId": "learn-github-bee-san-ciphey",
+    "contentHash": "d8268f241521153fe82c6232aa8a838ab26c0bae1f7ef8bae0a2bccb190fc1d6",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

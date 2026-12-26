@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-26T21:20:53.954Z",
+  "updated_at": "2026-12-26T21:50:10.743Z",
   "stats": {
-    "total_discovered": 23065,
-    "approved_pending_harvest": 21937,
+    "total_discovered": 23071,
+    "approved_pending_harvest": 21943,
     "harvested_count": 0,
     "rejected_count": 1128,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 21887,
+      "COMMUNITY_AND_EXPERT": 21893,
       "OFFICIAL_DOCUMENTATION": 693,
       "STANDARDS_AND_SPECIFICATIONS": 263,
       "ENGINEERING_BLOGS": 16,
@@ -499566,6 +499566,138 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/beclab-olares-learnings.md",
         "fileName": "beclab-olares-learnings.md"
+      }
+    },
+    "SRC-465B33E0668F": {
+      "id": "SRC-465B33E0668F",
+      "url": "https://cdn.jsdelivr.net/gh/bee-san/Ciphey@17a87927f737957e4ba73747de10f898ac5d2c7b/media/readme-pictures/out/glowup-phone.png",
+      "title": "https://cdn.jsdelivr.net/gh/bee-san/Ciphey@17a87927f737957e4ba73747de10f898ac5d2c7b/media/readme-pictures/out/glowup-phone.png",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-26T21:50:09.452Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/bee-san-ciphey-learnings.md",
+        "fileName": "bee-san-ciphey-learnings.md"
+      }
+    },
+    "SRC-10DA3A19D433": {
+      "id": "SRC-10DA3A19D433",
+      "url": "https://cdn.jsdelivr.net/gh/bee-san/Ciphey@17a87927f737957e4ba73747de10f898ac5d2c7b/media/readme-pictures/out/glowup.png",
+      "title": "https://cdn.jsdelivr.net/gh/bee-san/Ciphey@17a87927f737957e4ba73747de10f898ac5d2c7b/media/readme-pictures/out/glowup.png",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-26T21:50:09.647Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/bee-san-ciphey-learnings.md",
+        "fileName": "bee-san-ciphey-learnings.md"
+      }
+    },
+    "SRC-1A8F8446FB45": {
+      "id": "SRC-1A8F8446FB45",
+      "url": "https://cdn.jsdelivr.net/gh/bee-san/Ciphey@17a87927f737957e4ba73747de10f898ac5d2c7b/media/readme-pictures/out/wall-phone.png",
+      "title": "https://cdn.jsdelivr.net/gh/bee-san/Ciphey@17a87927f737957e4ba73747de10f898ac5d2c7b/media/readme-pictures/out/wall-phone.png",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-26T21:50:09.841Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/bee-san-ciphey-learnings.md",
+        "fileName": "bee-san-ciphey-learnings.md"
+      }
+    },
+    "SRC-36914760A80B": {
+      "id": "SRC-36914760A80B",
+      "url": "https://cdn.jsdelivr.net/gh/bee-san/Ciphey@17a87927f737957e4ba73747de10f898ac5d2c7b/media/readme-pictures/out/wall.png",
+      "title": "https://cdn.jsdelivr.net/gh/bee-san/Ciphey@17a87927f737957e4ba73747de10f898ac5d2c7b/media/readme-pictures/out/wall.png",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-26T21:50:10.061Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/bee-san-ciphey-learnings.md",
+        "fileName": "bee-san-ciphey-learnings.md"
+      }
+    },
+    "SRC-22E29BBD07BF": {
+      "id": "SRC-22E29BBD07BF",
+      "url": "https://github.com/bee-san/Ciphey/releases/download/v0.15.0/ciphey.mcpb",
+      "title": "https://github.com/bee-san/Ciphey/releases/download/v0.15.0/ciphey.mcpb",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-26T21:50:10.458Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/bee-san-ciphey-learnings.md",
+        "fileName": "bee-san-ciphey-learnings.md"
+      }
+    },
+    "SRC-35749EFF76D5": {
+      "id": "SRC-35749EFF76D5",
+      "url": "https://github.com/rust-lang/rust/issu",
+      "title": "https://github.com/rust-lang/rust/issu",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-26T21:50:10.743Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/bee-san-ciphey-learnings.md",
+        "fileName": "bee-san-ciphey-learnings.md"
       }
     }
   }

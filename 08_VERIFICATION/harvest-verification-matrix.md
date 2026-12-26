@@ -22062,3 +22062,5 @@
 | `CYCLE-20261226-BP72` | `2026-12-26T21:20:47.438Z` | `beclab/Olares` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16083` | Yes (`99fdf6e4...`) |
 | `CYCLE-20261226-T4OW` | `2026-12-26T21:34:20.672Z` | `Alissonerdx/BFS-Best-Face-Swap` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-alissonerdx-bfs-best-face-swap-learnings.md` | Yes (`d42e0df0...`) |
 | `CYCLE-20261226-T7CF` | `2026-12-26T21:34:24.111Z` | `Orange-OpenSource/hurl` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16084` | Yes (`2049a5e1...`) |
+| `CYCLE-20261226-D3JY` | `2026-12-26T21:49:52.318Z` | `ukisai/Swift-1.5-Qwen3.8-27B-GSQ-RCO-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ukisai-swift-1.5-qwen3.8-27b-gsq-rco-gguf-learnings.md` | Yes (`436c1ce7...`) |
+| `CYCLE-20261226-DCFX` | `2026-12-26T21:50:03.837Z` | `bee-san/Ciphey` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16085` | Yes (`d8268f24...`) |

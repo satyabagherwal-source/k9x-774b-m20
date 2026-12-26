@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-26T21:34:36.896Z",
+  "last_updated": "2026-12-26T21:50:13.368Z",
   "directives": [
     {
       "id": "CD-001",
@@ -187861,11 +187861,11 @@
       "domain_letter": "H"
     },
     {
-      "id": "CD-OMTE",
+      "id": "CD-DJSN",
       "directive_title": "index): skip password-protected PDFs and unsupported security handlers",
       "source_repo": "zvec-ai-zvec-grep-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-OMTE-index-skip-password-protected-pdfs-and-unsupported-security-handlers.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-DJSN-index-skip-password-protected-pdfs-and-unsupported-security-handlers.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-26",
@@ -194038,6 +194038,35 @@
       "source_repo": "zseven-w-openpencil",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-61562A-agent-avoid-panicking-design-system-time.md",
+      "staged_date": "2026-12-26"
+    },
+    {
+      "id": "CD-DI52",
+      "directive_title": "Release 0.15.0",
+      "source_repo": "bee-san-ciphey-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-DI52-release-0-15-0.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-26",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-6D0E93",
+      "directive_title": "Release 0.15.0",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "bee-san-ciphey",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-6D0E93-release-0-15-0.md",
+      "staged_date": "2026-12-26"
+    },
+    {
+      "id": "CD-REV-277731",
+      "directive_title": "index): skip password-protected PDFs and unsupported security handlers",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zvec-ai-zvec-grep",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-277731-index-skip-password-protected-pdfs-and-u.md",
       "staged_date": "2026-12-26"
     }
   ]

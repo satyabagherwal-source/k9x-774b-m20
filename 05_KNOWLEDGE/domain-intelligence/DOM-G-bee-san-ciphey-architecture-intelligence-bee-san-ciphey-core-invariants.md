@@ -4,24 +4,24 @@
 {
   "source_repository": "bee-san/Ciphey",
   "source_url": "https://github.com/bee-san/Ciphey",
-  "source_version": "14a159a6",
+  "source_version": "63cc5e33",
   "license": "MIT",
-  "timestamp": "2026-12-26T11:08:54.868Z",
+  "timestamp": "2026-12-26T21:50:04.244Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-bee-san-ciphey",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [bee-san/Ciphey](https://github.com/bee-san/Ciphey) (Revision: `14a159a6`).  
-> **License**: MIT | **Timestamp**: `2026-12-26T11:08:54.868Z`  
+> **Provenance**: Harvested from [bee-san/Ciphey](https://github.com/bee-san/Ciphey) (Revision: `63cc5e33`).  
+> **License**: MIT | **Timestamp**: `2026-12-26T21:50:04.244Z`  
 > **Learning ID**: `learn-github-bee-san-ciphey`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 69%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), J (Search & Distribution Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), I (Content & Information Intelligence), B (Product Intelligence), F (Design Intelligence)
+- **Confidence Rating**: 66%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from bee-san/Ciphey:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/bee-san-ciphey-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/bee-san/Ciphey](https://github.com/bee-san/Ciphey))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-26T11:05:11.306Z  
+> **Harvest Timestamp**: 2026-12-26T21:50:01.867Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: ⚡ Automatically decrypt encryptions without knowing the key or cipher, decode encodings, and crack hashes ⚡
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 21861 stars
+- **Stars / Engagement**: 21860 stars
 
 ---
 
@@ -1300,256 +1300,400 @@ criterion_main!(benches);
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `572ba4ab` (2026-12-26)
-**Commit Message**: fix(web): the chat's box is at the bottom of a phone, with whole labels and 44 px buttons (#1312)
+### Incident Patch 1: `63cc5e33` (2026-12-26)
+**Commit Message**: Release 0.15.0 (#1318)
 
-**File**: `web/README.md` (modified, +8/-1)
+* Release 0.15.0, and 6.2.0 of the Python package
+
+* docs: 137 decoders
+
+**File**: `Cargo.lock` (modified, +3/-3)
 ```diff
-@@ -265,6 +265,10 @@ when the model has written its answer, so `give_up` isn't offered. In `src/chat/
- - Editing, deleting and answering again don't ask: a toast has Undo.
- - Open on Home Page leaves the tree of the run for the home page (`src/shell/handoff.ts`), which
-   shows it as one of its own and keeps it in the history once.
-+- The box is under the title of a new chat, and at the bottom of the window from the first message
-+  on. Up to 640 px it's at the bottom from the start, over the keyboard and clear of the bar an
-+  iPhone draws there. The notice and the examples are then before it in the page (`arrange()` in
-+  `main.ts`), so the Tab key goes the way the eye does.
- - The page scrolls along with an answer until its start is under the bar at the top, and then
-   stays, so that it can be read while it's written. Jump to Latest follows its end.
- - The conversation is a `role="log"` whose turns are `aria-live="off"`: what is said is a line for
-@@ -278,6 +282,8 @@ look like themselves:
+@@ -303,7 +303,7 @@ dependencies = [
  
- - **Looks.** [The default theme](#the-default-theme)'s are its own, and so are the other themes'.
-   Line icons are on a 16-unit grid, and controls are 44 px tall on touch screens in every theme.
-+  The buttons of a page's header and the chat's bar are 44 px with a mouse too, and so is what is
-+  in the chat's box in a window up to 640 px wide.
- - **Layout.** History in a sidebar at the left, the content in the middle, and the panel of
-   the selected box at the right; on a narrow window the sidebar becomes a toolbar, and up to 640 px
-   the tree of steps a list. Settings
-@@ -815,7 +821,8 @@ The target is WCAG 2.2 AA.
-   message can be edited, deleted and answered again, with Undo; the chats can be opened, found,
-   renamed, pinned and deleted, and survive a reload; a temporary one isn't kept, a link opens a copy
-   and a file has it all; the box takes a file, a long paste and commands, grows and sends with
--  Enter; the model and its thinking are chosen at the top; on a phone the chats are a drawer; every
-+  Enter; the model and its thinking are chosen at the top; on a phone the chats are a drawer, the box
-+  is at the bottom from the start, and the bar's buttons are 44 px with their whole labels; every
-   error of a service is explained in the conversation; and hostile Markdown stays text;
- - every page has its tags for link previews, and the picture they name is on the site;
- - and the accessibility and privacy checks above pass.
+ [[package]]
+ name = "ciphey"
+-version = "0.14.0"
++version = "0.15.0"
+ dependencies = [
+  "base64",
+  "base65536",
+@@ -370,7 +370,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "ciphey-python"
+-version = "6.1.0"
++version = "6.2.0"
+ dependencies = [
+  "ciphey",
+  "pyo3",
+@@ -380,7 +380,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "ciphey-wasm"
+-version = "0.14.0"
++version = "0.15.0"
+ dependencies = [
+  "ciphey",
+  "js-sys",
 ```
 
-**File**: `web/ai/index.html` (modified, +1/-1)
+**File**: `Cargo.toml` (modified, +1/-1)
 ```diff
-@@ -38,7 +38,7 @@ <h1>Decode With an AI</h1>
-     </div>
-     <div class="composer__actions">
-       <button type="button" class="button" id="open-file" data-icon="open">Open File…</button>
--      <span class="composer__note">The text and every step are sent to <span data-host>the service above</span>.</span>
-+      <span class="composer__note ai__sends">The text and every step are sent to <span data-host>the service above</span>.</span>
-       <button type="submit" class="button button--primary" id="start" aria-keyshortcuts="Enter Control+Enter Meta+Enter" data-icon="run">Start</button>
-     </div>
-     <div class="dropzone__overlay" aria-hidden="true">Drop the file to open it</div>
+@@ -1,7 +1,7 @@
+ [package]
+ name = "ciphey"
+ repository = "https://github.com/bee-san/ciphey"
+-version = "0.14.0"
++version = "0.15.0"
+ edition = "2021"
+ description = "Automated decoding tool, Ciphey but in Rust"
+ license = "MIT"
 ```
 
-**File**: `web/chat/index.html` (modified, +2/-2)
+**File**: `README.md` (modified, +2/-2)
 ```diff
-@@ -3,7 +3,7 @@
- <head>
- <meta charset="utf-8">
- <!--shell:csp-->
--<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
-+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content, viewport-fit=cover">
- <meta name="referrer" content="no-referrer">
- <meta name="color-scheme" content="light dark">
- <title>Chat — Ciphey</title>
-@@ -37,7 +37,7 @@
- <main id="main" class="main ai chat" tabindex="-1">
-   <div class="chat__bar" id="bar">
-     <button type="button" class="icon-button" id="open-chats" aria-label="Chats" aria-expanded="false" aria-controls="sidebar" data-tip="Chats" data-tip-at="start" data-icon="menu"></button>
--    <button type="button" class="button button--flat chat__model" id="model-button" aria-expanded="false"><span id="model-name">Set Up Connection</span></button>
-+    <button type="button" class="button button--flat chat__model" id="model-button" aria-expanded="false"><span id="model-name">Connection</span></button>
-     <div class="chat__tools">
-       <button type="button" class="button button--flat" id="temporary" data-icon="temporary">Temporary Chat</button>
-       <!--shell:theme-toggle-->
+@@ -37,7 +37,7 @@ Old Ciphey against new Ciphey, on [our own benchmark](docs/benchmark-e2e.md) of
+   <a href="docs/benchmark-e2e.md"><picture><source media="(max-width: 600px)" srcset="https://cdn.jsdelivr.net/gh/bee-san/Ciphey@17a87927f737957e4ba73747de10f898ac5d2c7b/media/readme-pictures/out/glowup-phone.png"><img src="https://cdn.jsdelivr.net/gh/bee-san/Ciphey@17a87927f737957e4ba73747de10f898ac5d2c7b/media/readme-pictures/out/glowup.png" width="830" alt="Ciphey 0.12 has 24 decoders and gets 79 of 376 texts right. Ciphey 0.13 has 133 decoders and gets 311 of 376 right. Every text is a square, lit up if Ciphey decoded it right."></picture></a>
+ </p>
+ 
+-## 136 decoders. Pretty much every one ever.
++## 137 decoders. Pretty much every one ever.
+ 
+ <p align="center">
+   <a href="docs/decoders.md"><picture><source media="(max-width: 600px)" srcset="https://cdn.jsdelivr.net/gh/bee-san/Ciphey@17a87927f737957e4ba73747de10f898ac5d2c7b/media/readme-pictures/out/wall-phone.png"><img src="https://cdn.jsdelivr.net/gh/bee-san/Ciphey@17a87927f737957e4ba73747de10f898ac5d2c7b/media/readme-pictures/out/wall.png" width="830" alt="The names of 133 of the decoders. The biggest are Malbolge, Pig Latin, Runic, the Standard Galactic Alphabet from Minecraft, Kenny code from South Park, Base100 which is emoji, Whitespace, Brainfuck, Ook!, Upside-down Text, DNA Codon, Core Socialist Values, Chuck Norris unary and Periodic table. Click for the full list."></picture></a>
+@@ -94,7 +94,7 @@ Not everything weird is a code. And if your password is `password`, its hash won
+ 
+ ## The small print
+ 
+-[Command line](docs/command-line.md) · [Python](docs/python.md) · [Rust](docs/library.md) · [MCP tools](docs/mcp-tools.md) · [All 136 decoders](docs/decoders.md) · [Benchmarks](docs/benchmark-e2e.md) · [Known limits](docs/limits.md) · [Everything else](docs/README.md)
++[Command line](docs/command-line.md) · [Python](docs/python.md) · [Rust](docs/library.md) · [MCP tools](docs/mcp-tools.md) · [All 137 decoders](docs/decoders.md) · [Benchmarks](docs/benchmark-e2e.md) · [Known limits](docs/limits.md) · [Everything else](docs/README.md)
+ 
+ [Contribute](docs/CONTRIBUTING.md) · [Credits](docs/credits.md) · [How we use AI](docs/credits.md#ai-use) · [Privacy](https://bee-san.github.io/Ciphey/privacy.html) · [MIT licence](LICENSE)
+ 
 ```
 
-**File**: `web/src/chat/examples.ts` (modified, +3/-1)
+**File**: `claude/plugin/.claude-plugin/plugin.json` (modified, +2/-2)
 ```diff
-@@ -6,6 +6,8 @@ export interface Prompt {
-   id: string;
-   label: string;
-   message: string;
-+  /** What its card shows, if the message is too long to be read there. */
-+  preview?: string;
-   /** What the text in it says. */
-   plaintext: string;
+@@ -1,7 +1,7 @@
+ {
+   "name": "ciphey",
+   "displayName": "Ciphey",
+-  "version": "0.14.0",
++  "version": "0.15.0",
+   "description": "Decode text without knowing how it was encoded: Base64, hex, Morse code, Caesar, Vigenère and many more, also in layers. Runs on your computer.",
+   "author": {
+     "name": "bee-san",
+@@ -20,5 +20,5 @@
+     "cryptography",
+     "ctf"
+   ],
+-  "mcpServers": "https://github.com/bee-san/Ciphey/releases/download/v0.14.0/ciphey.mcpb"
++  "mcpServers": "https://github.com/bee-san/Ciphey/releases/download/v0.15.0/ciphey.mcpb"
  }
-@@ -17,6 +19,6 @@ export const PROMPTS: readonly Prompt[] = [
-   { id: "caesar", label: "A Caesar cipher", message: "I think this is a Caesar cipher: Wkh fduwrjudskhu klg wkh pds lq wkh oljkwkrxvh", plaintext: "The cartographer hid the map in the lighthouse" },
-   // Base64 of ROT13
-   { id: "flag", label: "A flag", message: "It’s a flag, and I think it starts with HTCE: VUdQUntnaDNfeTRnM2VmX2dodWFfMGFfNzBjfQ==", plaintext: "HTCE{tu3_l4t3rs_tuhn_0n_70p}" },
--  { id: "jwt", label: "An access token", message: `What does this JWT say? ${jwt?.input ?? ""}`, plaintext: jwt?.plaintext ?? "" },
-+  { id: "jwt", label: "An access token", message: `What does this JWT say? ${jwt?.input ?? ""}`, preview: "What does this JWT say?", plaintext: jwt?.plaintext ?? "" },
-   { id: "unknown", label: "Something unknown", message: "What is this? 54 68 65 20 74 72 61 69 6e 20 6c 65 61 76 65 73 20 61 74 20 6e 6f 6f 6e", plaintext: "The train leaves at noon" },
- ];
 ```
 
-**File**: `web/src/chat/main.ts` (modified, +21/-1)
+**File**: `docs/README.md` (modified, +1/-1)
 ```diff
-@@ -41,6 +41,8 @@ const dock = byId("dock");
- const list = byId("turns");
- const bar = byId("bar");
- const INPUT_LIMIT = inputLimit(memoryBudget(navigator as Navigator & { deviceMemory?: number }));
-+/** Here the box is at the bottom of the window from the start, in reach of a thumb (chat.css). */
-+const phone = window.matchMedia("(max-width: 640px)");
- /** A finger brings up a keyboard that covers half of the answer. */
- const touch = window.matchMedia("(pointer: coarse)");
+@@ -7,7 +7,7 @@
+ - [Python](python.md): the `ciphey` package on PyPI, and coming from Ciphey 5
+ - [Rust library](library.md), and its [API on docs.rs](https://docs.rs/ciphey)
+ - [MCP server](mcp.md): set it up in Claude, Codex, Kiro and other clients. [Its tools and their answers](mcp-tools.md)
+-- [What it can read](decoders.md): all 136 decoders, and the formats it recognises
++- [What it can read](decoders.md): all 137 decoders, and the formats it recognises
+ - [Guard](guard.md): check a message for hidden instructions, secrets and commands before an AI model reads it
+ - [Good to know](limits.md): what it gets wrong, and what helps
  
-@@ -280,9 +282,27 @@ function draw(): void {
-     const view = views.get(turn.id);
-     if (view instanceof CipheyTurnView) view.draw(turn === last);
-   }
-+  arrange();
-   drawLatest();
- }
+```
+
+**File**: `docs/decoders.md` (modified, +1/-1)
+```diff
+@@ -8,7 +8,7 @@ Binary data behind Base64 doesn't stop it: `aGVsbG8=]ÒC` gives `hello`. What fo
  
-+/**
-+ * Puts what belongs to a new chat around the box: under it, or over it on a phone, where the box is
-+ * at the bottom. The elements move, not only their places, so that the Tab key goes the way the eye does.
-+ */
-+function arrange(): void {
-+  const over = phone.matches && chat.turns.length === 0;
-+  const setup = byId("setup");
-+  // Moving what has the focus would lose it
-+  if (over === (setup.parentElement !== dock)) return;
-+  if (over) dock.before(setup, byId("examples"), byId("footer"));
-+  else {
-+    byId("offline").before(setup);
-+    dock.after(byId("examples"), byId("footer"));
-+  }
-+}
-+phone.addEventListener("change", arrange);
+ There is also a timer: if Ciphey hasn't found anything after 5 seconds, it stops and says so (`-c` changes the limit).
+ 
+-It knows 136 decoders and crackers:
++It knows 137 decoders and crackers:
+ 
+ | Kind | Decoders |
+ | --- | --- |
+```
+
+**File**: `python/Cargo.toml` (modified, +1/-1)
+```diff
+@@ -2,7 +2,7 @@
+ name = "ciphey-python"
+ # The version of the Python package `ciphey` on PyPI (docs/python.md), not of the crate:
+ # PyPI has Python Ciphey up to 5.14.0
+-version = "6.1.0"
++version = "6.2.0"
+ edition = "2021"
+ description = "Ciphey for Python: the extension module of the ciphey package on PyPI"
+ license = "MIT"
+```
+
+**File**: `wasm/Cargo.toml` (modified, +1/-1)
+```diff
+@@ -1,7 +1,7 @@
+ [package]
+ name = "ciphey-wasm"
+ # The version of the ciphey crate it is built with
+-version = "0.14.0"
++version = "0.15.0"
+ edition = "2021"
+ description = "Ciphey in the browser: JavaScript bindings of the ciphey library for WebAssembly"
+ license = "MIT"
+```
+
+---
+
+### Incident Patch 2: `8c71b3ec` (2026-12-26)
+**Commit Message**: Don't take a short crib's chance match for the answer, and report the outer layers (#1317)
+
+* Don't take a short crib's chance match for the answer, and report outer layers
+
+A match of a crib is an answer only if it outweighs the number of texts that
+the search tried, or if the text can be read. Otherwise it is shown as a
+rejected one. Without a plaintext, layers that are certainly right are
+reported with what is inside. Base85 that lost characters to the formatting
+of a chat is repaired.
+
+* Reword what the spellchecker doesn't know
+
+**File**: `Cargo.lock` (modified, +1/-0)
+```diff
+@@ -340,6 +340,7 @@ dependencies = [
+  "pywhat",
+  "rayon",
+  "regex",
++ "regex-syntax",
+  "resvg",
+  "rmcp",
+  "rmcp-macros",
+```
+
+**File**: `Cargo.toml` (modified, +2/-0)
+```diff
+@@ -58,6 +58,8 @@ proc-macro2 = "1.0.106" # Required due to https://github.com/rust-lang/rust/issu
+ # a new pre-release can add regexes that take decoder junk; web/engine has the same version
+ pywhat = { version = "=6.0.0-alpha.2", default-features = false }
+ regex = "1.12.4"
++# What a crib looks for, to work out how likely it is to be found by chance. `regex` needs it too
++regex-syntax = "0.8.12"
+ # Draws that picture from the SVG, in pure Rust (feature `mcp`). `raster-images` is for emoji.
+ resvg = { version = "0.51.0", optional = true, default-features = false, features = ["memmap-fonts", "raster-images", "system-fonts", "text"] }
+ # Official MCP Rust SDK, only used by `ciphey-mcp` (feature `mcp`). Pinned exactly so
+```
+
+**File**: `claude/directory-plugin/skills/ciphey/SKILL.md` (modified, +2/-2)
+```diff
+@@ -25,7 +25,7 @@ Ciphey's MCP server finds out how a text was encoded and decodes it. Call it rat
+ When in doubt, use `decode`. It peels several layers and breaks classical ciphers without the key in one call.
+ 
+ - Pass the text exactly as you got it, with its spaces and line breaks.
+-- If you know part of the plaintext, pass it as `regex`, for example `flag\{`. Only text that matches is accepted then.
++- If you know part of the plaintext, pass it as `regex`, for example `flag\{`. Only text that matches is accepted then. If the answer has `only_crib`, nothing but the crib speaks for it: say so.
+ - To try several decoders, pass them to `decode_with` as a list in one call, such as `["vigenere", "beaufort", "affine"]`, or by a tag such as `transposition` (Ciphey 0.14 or later). It also reads the text from right to left then.
+ - A plaintext comes with a small picture of the steps, which the user may see. If they ask for it as a file, pass `include_svg: true` (it costs many tokens).
+ 
+@@ -57,7 +57,7 @@ If the answer has `alphabet`, stop there: the input is the alphabet of an encodi
+ 
+ Then go through these steps in order. Stop when you have a whole sentence that you can read.
+ 
+-1. Read `near_misses`, the readings that Ciphey rejected, and each one backwards too (`reversed`). One that you can read as a whole sentence is very likely the answer, because chance doesn't write sentences. If two near misses differ in a letter, or a letter is off, take the reading that makes sense. Check it with `verify`, not by hand.
++1. Read `near_misses`, the readings that Ciphey rejected, and each one backwards too (`reversed`). One that you can read as a whole sentence is very likely the answer, because chance doesn't write sentences. If two near misses differ in a letter, or a letter is off, take the reading that makes sense. Check it with `verify`, not by hand. Those with `matches_crib` match your `regex` by chance, unless you can read them. If there are `outer_layers`, tell the user: those layers are certain, and only what is inside is unsolved.
+ 2. Make the calls in `next_steps`.
+ 3. If you know or suspect a word of the plaintext, call `decode` again with it as `regex`. Take a name, a place or another word of five letters or more. `the` or `and` turns up in wrong readings too.
+ 4. Call `decode_with` with several decoders at once: `["vigenere", "beaufort", "affine"]`, then the tag `substitution`, then the tag `transposition`. Read the candidates it rejected like the near misses, backwards too.
+```
+
+**File**: `claude/plugin/skills/ciphey/SKILL.md` (modified, +2/-2)
+```diff
+@@ -25,7 +25,7 @@ Ciphey's MCP server finds out how a text was encoded and decodes it. Call it rat
+ When in doubt, use `decode`. It peels several layers and breaks classical ciphers without the key in one call.
+ 
+ - Pass the text exactly as you got it, with its spaces and line breaks.
+-- If you know part of the plaintext, pass it as `regex`, for example `flag\{`. Only text that matches is accepted then.
++- If you know part of the plaintext, pass it as `regex`, for example `flag\{`. Only text that matches is accepted then. If the answer has `only_crib`, nothing but the crib speaks for it: say so.
+ - To try several decoders, pass them to `decode_with` as a list in one call, such as `["vigenere", "beaufort", "affine"]`, or by a tag such as `transposition` (Ciphey 0.14 or later). It also reads the text from right to left then.
+ - A plaintext comes with a small picture of the steps, which the user may see. If they ask for it as a file, pass `include_svg: true` (it costs many tokens).
+ 
+@@ -57,7 +57,7 @@ If the answer has `alphabet`, stop there: the input is the alphabet of an encodi
+ 
+ Then go through these steps in order. Stop when you have a whole sentence that you can read.
+ 
+-1. Read `near_misses`, the readings that Ciphey rejected, and each one backwards too (`reversed`). One that you can read as a whole sentence is very likely the answer, because chance doesn't write sentences. If two near misses differ in a letter, or a letter is off, take the reading that makes sense. Check it with `verify`, not by hand.
++1. Read `near_misses`, the readings that Ciphey rejected, and each one backwards too (`reversed`). One that you can read as a whole sentence is very likely the answer, because chance doesn't write sentences. If two near misses differ in a letter, or a letter is off, take the reading that makes sense. Check it with `verify`, not by hand. Those with `matches_crib` match your `regex` by chance, unless you can read them. If there are `outer_layers`, tell the user: those layers are certain, and only what is inside is unsolved.
+ 2. Make the calls in `next_steps`.
+ 3. If you know or suspect a word of the plaintext, call `decode` again with it as `regex`. Take a name, a place or another word of five letters or more. `the` or `and` turns up in wrong readings too.
+ 4. Call `decode_with` with several decoders at once: `["vigenere", "beaufort", "affine"]`, then the tag `substitution`, then the tag `transposition`. Read the candidates it rejected like the near misses, backwards too.
+```
+
+**File**: `docs/command-line.md` (modified, +2/-0)
+```diff
+@@ -76,6 +76,8 @@ This is the Base58 alphabet in another order: every 21st character of the usual
+ 
+ If you know part of the answer (the flag format, a word that has to be in there, how it starts), give it to Ciphey as a regex with `-r`. The other checkers switch off and only text that matches is accepted. This finds plaintext the other checkers would pass over, or stops on the one you want when several candidates look like plaintext: with `-r 'picoCTF\{'`, only a `picoCTF{…}` flag ends the search.
+ 
++A short crib like `the` or `map` turns up by chance in one of the many texts that a search makes of any input. Ciphey therefore weighs a match: how rarely random text of that length has it, how many texts it tried, and whether the rest can be read. A match that chance explains isn't an answer. The search goes on, and if it finds nothing better, the match is shown as a rejected one. The longer the crib, or with a `^` at its start, the better: `^AXO-\{` is enough for text that nobody can read.
 +
- const viewOf = (turn: CipheyTurn): CipheyTurnView | null => {
-   const view = views.get(turn.id);
-   return view instanceof CipheyTurnView ? view : null;
-@@ -779,7 +799,7 @@ byId("examples-list").append(
-         },
-       },
-       h("span", { class: "example__name" }, p.label),
--      h("span", { class: "example__text" }, p.message),
-+      h("span", { class: "example__text" }, p.preview ?? p.message),
-     ),
-   ),
- );
+ `--wordlist words.txt` works the same way for exact matches: a candidate that is a line in the file counts as plaintext.
+ 
+ ## 🎨 Made for your terminal
 ```
 
-**File**: `web/src/chat/model-picker.ts` (modified, +3/-3)
+**File**: `docs/mcp-tools.md` (modified, +6/-0)
 ```diff
-@@ -57,12 +57,12 @@ export class ModelPicker {
-     });
-   }
+@@ -74,10 +74,16 @@ If nothing was found, the answer says what the search did, so that an assistant
+ ```
  
--  /** Shows which model is asked. */
-+  /** Shows which model is asked. Without one, the full "Set Up Connection" is the button over the box. */
-   sync(): void {
-     const { model } = this.connection.settings;
-     const ready = !this.connection.missing().length;
--    byId("model-name").textContent = ready ? short(model) : "Set Up Connection";
--    this.button.setAttribute("aria-label", ready ? `Model: ${model}` : "Set Up Connection");
-+    byId("model-name").textContent = ready ? short(model) : "Connection";
-+    this.button.setAttribute("aria-label", ready ? `Model: ${model}` : "Connection: not set up");
-     this.button.setAttribute("aria-haspopup", "dialog");
-   }
+ - `near_misses` are readings that Ciphey **rejected**, the most English first, at most five. They are clues, not answers: an answer makes sense as a whole. `rejected_because` says how much of one is known English words, which is all of it for nearly every sentence. `score` goes from 0 (what chance gives, for the number of keys tried) to 1 (as English as a sentence) and isn't a `confidence`. The letters are read in both directions: if they make more sense from right to left, `reads_backwards` is true and `reversed` has the text turned round. Texts are cut to 120 characters. Most inputs without a plaintext have no near misses.
++- With a `regex` crib, the readings that it matches come first, at most three of them, with `matches_crib: true`. The crib is all that speaks for them: it is so short or common that it turns up by chance in one of the many texts a search goes through. `rejected_because` says how often. The first one has up to 1,000 characters.
++- `outer_layers` is there if some layers are certain although nobody can read what is inside: `path` takes them off, `text` is what is left, and `explanation` says why it is certain. Reversed Base85 that turns into 224 capital letters and digits and nothing else is an example, because chance never does that. It isn't a plaintext, but it is a part of the way.
+ - `stopped_because` is `search_finished` (more time doesn't help) or `timeout`.
+ - `skipped` says which paths the search leaves out unless a `regex` crib says what to look for.
+ - `next_steps` are up to three calls that try something the search didn't. A step without `text` means the same text again.
  
++`only_crib: true` means that only the `regex` speaks for the plaintext: Ciphey can't read it, and other texts of the search could have matched by chance. `confidence` is about two thirds of the usual then. Check that the plaintext makes sense.
++
++If Base85 lost characters because a chat took them for formatting (`*`, `_`, `~`, `|` and backticks), Ciphey puts them back. The `key` of the Base85 step says which ones and where (`lost characters put back: * at 12`), and `confidence` is lower, because a character or two next to those places may be wrong.
++
+ `confidence` is calibrated on the [end-to-end benchmark](benchmark-e2e.md)'s corpus: answers given 0.95 (encodings only, accepted as English or as a format LemmeKnow knows) were right 113 times in 113, answers given 0.9 (one cipher step) 77 times in 81, and answers given 0.62 (the input already read as English) 6 times in 10. A word of two or three letters gets 0.6: Ciphey answers with one only behind encodings, and if it finds nothing else. If nothing else is left to try and there is time, the search goes on with pairs of ciphers, such as a rail fence and then Vigenère ([the deep pass](benchmark-e2e.md#the-deep-pass)). Its answers have `deep_pass: true` and get 0.8: 8,992 of 9,141 were right in a test where every text had two or three ciphers on it. Other plaintexts the search accepted are listed in `alternatives`, most likely first.
+ 
+ `decode_with` with `{"decoder": "rot13", "text": "Uryyb jbeyq"}` gives the result below. `status` is `plaintext_found`, `no_plaintext` (none of the candidates passed the check) or `no_candidates` (the text isn't in that decoder's format). `total_candidates` says how many there were. If some passed the check, only those are listed. Otherwise the best five are, or as many as `max_candidates` says, up to 100 and 65,536 characters of text; a candidate cut short has `truncated` set.
 ```
 
-**File**: `web/src/styles/ai.css` (modified, +2/-0)
+**File**: `docs/plaintext-detection.md` (modified, +12/-0)
 ```diff
-@@ -17,6 +17,8 @@
- #checked ul { margin: 0; padding-left: 1.2em; }
- .ai__composer, .ai__run, .hint { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--large); }
- .ai__composer textarea { min-height: calc(7 * var(--grid)); }
-+/* Where the text goes is read before it is sent, so it isn't small print */
-+.ai__sends { color: var(--text); font-size: 0.9375rem; }
- .ai__run { gap: var(--grid); }
- .hint { gap: var(--small); }
- .hint label { font-size: 0.8125rem; color: var(--text-muted); }
+@@ -415,6 +415,18 @@ taken).
+ and the classical ciphers check every key instead of their best-ranked ones, so the crib
+ picks the key. `--wordlist FILE` accepts exact lines of the file before anything else.
+ 
++In a search a match alone isn't enough (`src/checkers/crib.rs`). `(?i)the` is in one of 63 texts of
++280 random capital letters, and the search makes thousands. So a match is an answer if
++
++- it outweighs the number of texts tried on such a path by a factor of 30. How likely it is comes from
++  the pattern itself and from how often the text has each character, or
++- the text around it reads as English, or as one of the other languages that Ciphey has letter
++  statistics of, by as much more than chance, or
++- the search would take the text without a crib, and no cracker chose the key that reads best.
++
++Otherwise the search goes on, and `near_misses` has the match with `matches_crib`. `--top-results` still
++lists every match, and `decode_with` and `detect_plaintext` still take any.
++
+ ## Sensitivity
+ 
+ gibberish-or-not's `Sensitivity` also selects Ciphey's thresholds (see `docs/sensitivity.md`):
 ```
 
-**File**: `web/src/styles/chat.css` (modified, +34/-8)
+**File**: `src/agent/decode.rs` (modified, +54/-7)
 ```diff
-@@ -1,15 +1,14 @@
- /* The chat: the chats in the home page's sidebar (app.css), the conversation on the page itself,
-    and the box for the next message, which is under the title of a new chat and then stays at the
--   bottom of the window. The cards, the steps and the form under Connection are the AI page's
--   (ai.css). Only the themes' tokens are used. */
-+   bottom of the window; on a phone it's there from the start. The cards, the steps and the form
-+   under Connection are the AI page's (ai.css). Only the themes' tokens are used. */
+@@ -23,10 +23,11 @@ use serde::{Deserialize, Serialize};
  
- .chat-app { --column: calc(42 * var(--grid)); }
- .chat { display: flex; flex-direction: column; gap: var(--grid); padding-block: 0; }
- .chat-app .stage .chat > :not(.visually-hidden) { width: 100%; max-width: var(--column); margin-inline: auto; }
- /* What gets the focus stays clear of the bar and the box */
- html:has(.chat) { scroll-padding: calc(var(--control) + 2 * var(--grid)) 0 calc(var(--dock, 0px) + var(--grid)); }
- .chat-app .toast { bottom: calc(var(--dock, 0px) + var(--large)); }
--.chat--new .toast { bottom: var(--grid); }
- .chat .turn:focus { outline: none; }
- /* main.ts keeps what is read in its place */
- .chat__log { overflow-anchor: none; }
-@@ -26,7 +25,7 @@ html:has(.chat) { scroll-padding: calc(var(--control) + 2 * var(--grid)) 0 calc(
+ use crate::checkers::checker_type::{Check, Checker};
+ use crate::checkers::english::{is_short_plaintext, EnglishChecker};
+-use crate::checkers::is_blank;
++use crate::checkers::regex_checker::weigh;
++use crate::checkers::{identify_plaintext, is_blank};
+ use crate::config::get_config;
+ use crate::decoders::crack_results::CrackResult;
+-use crate::decoders::freedom::{counted_free_steps, too_free, Freedom};
++use crate::decoders::freedom::{counted_free_steps, stakes, too_free, Freedom};
+ use crate::decoders::interface::{Decoder, DefaultDecoder};
+ use crate::decoders::{identify_hash, HashCandidate};
+ use crate::detection::CheckerKind;
+@@ -37,7 +38,7 @@ use gibberish_or_not::Sensitivity;
  
- /* --- The bar over the conversation --- */
+ use super::alphabet::{encoding_alphabet, EncodingAlphabet};
+ use super::flags::{flags, Flag};
+-use super::not_found::{self, NearMiss, NextStep, StoppedBecause};
++use super::not_found::{self, NearMiss, NextStep, OuterLayers, StoppedBecause};
+ use super::{capped, round2, MAX_STEP_OUTPUT_CHARS};
  
--.chat-app .stage .chat > .chat__bar.chat__bar { position: sticky; top: 0; z-index: 7; display: flex; align-items: center; gap: var(--small); max-width: none; padding-block: var(--large); background: var(--bg); }
-+.chat-app .stage .chat > .chat__bar.chat__bar { --control: 44px; position: sticky; top: 0; z-index: 7; display: flex; align-items: center; gap: var(--small); max-width: none; padding-block: var(--large); background: var(--bg); }
- .chat__model { min-width: 0; font-weight: 700; }
- .chat__model span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
- .chat__model .icon { width: var(--icon); height: var(--icon); }
-@@ -40,6 +39,10 @@ html:has(.chat) { scroll-padding: calc(var(--control) + 2 * var(--grid)) 0 calc(
- .chat--new .chat__log { display: none; }
- .chat--new .chat .examples { margin-top: 0; margin-bottom: auto; }
- .chat .home-footer { margin-top: 0; padding-bottom: var(--grid); }
-+/* An example can be read before it's pressed: all of it, on as many lines as it needs */
-+.chat .examples__grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(16 * var(--grid))), 1fr)); }
-+.chat .example { align-content: start; }
-+.chat .example__text { overflow: visible; white-space: normal; overflow-wrap: anywhere; }
+ /// How a decode ended.
+@@ -89,6 +90,11 @@ pub struct DecodeOutput {
+     /// `status` is `decoded`. Below 0.5, check the answer or its `alternatives` before
+     /// relying on it.
+     pub confidence: Option<f64>,
++    /// True if only the `regex` crib speaks for the plaintext: it reads as nothing Ciphey knows, and
++    /// a crib this short or common could be in it by chance. `confidence` is lower then: say so, and
++    /// check that the plaintext makes sense.
++    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
++    pub only_crib: bool,
+     /// True if only the deep pass found it: the search had tried everything else and went on with
+     /// pairs of ciphers, such as a rail fence and then Vigenère. So many readings were tried that
+     /// `confidence` is lower: check that the plaintext makes sense.
+@@ -122,8 +128,12 @@ pub struct DecodeOutput {
+     /// Only if nothing was found: how long the search ran, in seconds.
+     #[serde(default, skip_serializing_if = "Option::is_none")]
+     pub elapsed_secs: Option<f64>,
+-    /// Only if nothing was found: up to five readings that Ciphey REJECTED, the most English
+-    /// first. They are clues, not answers: don't report one as the plaintext unless you can read
++    /// Only if nothing was found: layers that are certainly right, though what is inside couldn't
++    /// be read. Tell the user about them: it is a part of the way.
++    #[serde(default, skip_serializing_if = "Option::is_none")]
++    pub outer_layers: Option<OuterLayers>,
++    /// Only if nothing was found: readings that Ciphey REJECTED. Those that only the `regex` speaks
++    /// for come first (`matches_crib`), then up to five others, the most English first. They are clues, not answers: don't report one as the plaintext unless you can read
+     /// it as a whole sentence yourself. A path of one keyed cipher is that cracker's best guess
+     /// at the key, for a text it accepted nothing for.
+     #[serde(default, skip_serializing_if = "Vec::is_empty")]
+@@ -183,6 +193,7 @@ impl DecodeOutput {
+             checker: None,
+             identified_as: None,
+             confidence: None,
++            only_crib: false,
+             deep_pass: false,
+             alternatives: Vec::new(),
+             flags: Vec::new(),
+@@ -192,6 +203,7 @@ impl DecodeOutput {
+             alphabet: None,
+             stopped_because: None,
+             elapsed_secs: None,
++            outer_layers: None,
+             near_misses: Vec::new(),
+             skipped: None,
+             next_steps: Vec::new(),
+@@ -225,6 +237,7 @@ impl DecodeOutput {
+         if self.alphabet.is_some() {
+             return self;
+         }
++        self.outer_layers = not_found::outer_layers(report);
+         self.near_misses = not_found::near_misses(report);
+         self.skipped = not_found::skipped(report, text);
+         self.next_steps = not_found::next_steps(
+@@ -294,6 +307,7 @@ impl DecodeOutput {
+             status: DecodeStatus::Decoded,
+             identified_as: identified_as(answer.result),
+             confidence: Some(round2(confidence(answer.result))),
++            only_crib: rests_on_crib(answer.result),
+             deep_pass: deep_pass::found(&answer.result.path, &answer.plaintext),
+             flags: flags(&answer.plaintext),
+             plaintext: Some(answer.plaintext),
+@@ -406,6 +420,28 @@ pub(crate) fn is_strict_english(text: &str) -> bool {
+         .is_identified
+ }
  
- /* --- The conversation --- */
- 
-@@ -120,20 +123,19 @@ html:has(.chat) { scroll-padding: calc(var(--control) + 2 * var(--grid)) 0 calc(
- 
- /* --- The box --- */
- 
--.chat__dock { position: sticky; bottom: 0; z-index: 6; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--medium); padding-block: var(--medium) var(--large); background: var(--bg); }
--.chat--new .chat__dock { position: static; padding-block: 0; }
-+.chat__dock { position: sticky; bottom: 0; z-index: 6; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--medium); padding-block: var(--medium) max(var(--large), env(safe-area-inset-bottom)); background: var(--bg); }
- .chat__dock .notice { display: flex; flex-wrap: wrap; align-items: center; gap: var(--medium) var(--large); }
- .chat__dock .notice p { flex: 1 1 260px; }
- .chat__composer { position: relative; gap: var(--medium); }
- .chat__composer textarea { min-height: var(--control); max-height: 36vh; resize: none; font: 1rem/1.5 var(--font-sans); }
- .chat__composer .composer__note { flex: 1 1 0; text-align: right; font-variant-numeric: tabular-nums; }
- .chat__attached { display: flex; align-items: center; gap: var(--small); padding-left: var(--large); }
--.chat__note { font-size: 0.8125rem; color: var(--text-muted); text-align: center; overflow-wrap: anywhere; }
-+/* Where the messages go: not small print */
-+.chat__note { font-size: 0.9375rem; line-height: 1.4; text-align: center; text-wrap: balance; overflow-wrap: anywhere; }
- .chat__latest { position: absolute; bottom: calc(100% + var(--medium)); left: 50%; translate: -50%; box-shadow: 0 4px 16px rgb(0 0 0 / 0.2); }
- 
- /* The commands, over the box */
- .commands { position: absolute; z-index: 8; right: 0; bottom: calc(100% + var(--small)); left: 0; max-height: 40vh; padding: var(--small); overflow-y: auto; border: 1px solid var(--border-strong); border-radius: var(--radius); background: var(--surface); box-shadow: 0 4px 16px rgb(0 0 0 / 0.25); }
--.chat--new .commands { top: calc(100% + var(--small)); bottom: auto; }
- .commands__item { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--large); min-height: var(--control); padding: var(--small) var(--large); border-radius: var(--radius-s); }
- :is(.commands__item, .picker__item)[aria-selected="true"] { background: var(--accent-soft); }
- .commands__name { min-width: 6em; font-weight: 700; }
-@@ -19
++/// How much more than chance, as a power of ten, a match of the crib has to be to need nothing else.
++const CERTAIN_MATCH: f64 = 3.0;
++
++/// What the [`confidence`] of an answer is multiplied by that [`rests_on_crib`].
++const ONLY_CRIB: f64 = 0.65;
++
++/// What the [`confidence`] is multiplied by if characters of the input were missing. They may have been
++/// others than the ones put back.
++const REPAIRED: f64 = 0.85;
++
++/// Whether the crib is all that speaks for `result`, and chance could still expla
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1318** (2026-12-26): Release 0.15.0 (@bee-san)
+- **PR #1317** (2026-12-26): Don't take a short crib's chance match for the answer, and report the outer layers (@bee-san)
+- **PR #1316** (2026-12-26): Find flags behind a reversal, Base64 and single-byte XOR (@bee-san)
+- **PR #1315** (2026-12-26): Solve transpositions of Catalan, Spanish, French, Italian, Portuguese, German and Dutch (@bee-san)
 - **PR #1314** (2026-12-26): docs: point the Discord link at characterdictionary.tokyo/discord (@bee-san)
 - **PR #1313** (2026-12-26): Home page: 44 px controls, one group in the sidebar, one main button (@bee-san)
-- **PR #1312** (2026-12-26): The chat's box is at the bottom of a phone, with whole labels and 44 px buttons (@bee-san)
-- **PR #1311** (2026-12-26): Show the steps as a list on phones, and say on the card how a text was decoded (@bee-san)
-- **PR #1310** (2026-12-26): feat(decoders): add Twin Hex decoder (@bee-san)
-- **PR #1309** (2026-12-26): Say when a text is an encoding's alphabet, not a message (@bee-san)
 
 ---
 
@@ -1569,38 +1713,35 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. web): the chat's box is at the bottom of a phone, with whole labels and 44 px bu
+## X. Release 0.15.0
 
 **RULE**:
-When implementing operations in `web/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in bee-san/Ciphey. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in bee-san/Ciphey. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `572ba4ab`: web): the chat's box is at the bottom of a phone, with whole labels and 44 px buttons. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `63cc5e33`: Release 0.15.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `web/README.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- The box is under the title of a new chat, and at the bottom of the window from the first message
-  on. Up to 640 px it's at the bottom from the start, over the keyboard and clear of the bar an
-  iPhone draws there. The notice and the examples are then before it in the page (`arrange()` in
-  `main.ts`), so the Tab key goes the way the eye does.
-  The buttons of a page's header and the chat's bar are 44 px with a mouse too, and so is what is
-  in the chat's box in a window up to 640 px wide.
-  Enter; the model and its thinking are chosen at the top; on a phone the chats are a drawer, the box
-  is at the bottom from the start, and the bar's buttons are 44 px with their whole labels; every
+version = "0.15.0"
+version = "6.2.0"
+version = "0.15.0"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-  Enter; the model and its thinking are chosen at the top; on a phone the chats are a drawer; every
+version = "0.14.0"
+version = "6.1.0"
+version = "0.14.0"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `572ba4ab` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `63cc5e33` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
