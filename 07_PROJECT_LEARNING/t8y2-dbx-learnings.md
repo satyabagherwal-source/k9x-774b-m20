@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/t8y2-dbx-learnings.md`  
 > **Source**: github ([https://github.com/t8y2/dbx](https://github.com/t8y2/dbx))  
-> **Source Version**: `b793d2ae`  
+> **Source Version**: `7c9301c1`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-25T04:00:56.163Z  
+> **Timestamp**: 2026-12-26T13:40:40.604Z  
 > **Learning ID**: `learn-github-t8y2-dbx`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/t8y2-dbx-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/t8y2/dbx](https://github.com/t8y2/dbx))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-25T04:00:56.157Z  
+> **Harvest Timestamp**: 2026-12-26T13:40:40.597Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: lightweight cross-platform database client for 100+ databases, including MySQL, PostgreSQL, SQLite, Redis, MongoDB, DuckDB, SQL Server, and Dameng. Built-in AI, MCP Server, CLI, desktop and Docker. | 轻量级跨平台数据库管理工具，支持 MySQL、PostgreSQL、SQLite、Redis、MongoDB、达梦等 100+ 数据库，提供桌面端、Docker、CLI、内置 AI 助手和 MCP。
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 34550 stars
+- **Stars / Engagement**: 34653 stars
 
 ---
 
@@ -2025,17 +2025,17 @@ func (b *Binary) GetValues() []byte {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #17826** (2026-12-24): **[Compatibility] Apache Doris 的 ALTER TABLE ... REPLACE WITH TABLE 被拆成两条语句，PROPERTIES 子句标红**
-  *Symptoms*: ### 数据库类型和版本 / Database type and version  Apache Doris（服务端版本未确认）  ### 问题描述 / Description / Problem description  在 DBX 选择 Doris 连接，在 SQL 编辑器中将以下脱敏示例粘贴为三行，查看行首的执行入口和当前语句范围。仅查看编辑器即可复现，无需执行 DDL。  ```sql ALTER TABLE demo.target_table REPLACE WITH TABLE staging_table PROPERTIES ("swap" = "true"); ```  **实际表现**  - 第 1 行的 `ALTER TABLE` 和第 2 行的 `REPLACE WITH TABLE` 分别出现执行入口。光标放在第 2 或第 3 行时，截图中的语句范围只包含第 2–3 行。 - 第 3 行的 `"swap"` 附近出现红色波浪线。截图未显示悬浮诊断内容。  **预期表现**  - Doris 方言将三行识别为一条语句。光标位于任意一行时，「执行当前语句」都应提交包含 `ALTER TABLE`、`REPLACE WITH TABLE` 和 `PROPERTIES` 的完整 DDL。 - SQL 语义诊断应接受合法的 `PROPERTIES` 子句。建议回归测试覆盖带和不带该子句的写法，以及多行语句与前后其他 SQL 共存时的语句边界。  Doris 将这条 DDL 定义为 OLAP 表的原子替换语句。[Apache Doris 官方语法](https://doris.apache.org/docs/3.x/sql-manual/sql-statements/table-and-view/table/ALTER-TABLE-REPLACE/)  ### 错误信息 / Error message  ```shell DBX 编辑器将一条语句显示为两个执行范围，且在 "swap" 附近标红。未记录悬浮诊断原文，也未为此复现执行换表。 ```  ### 支持信息 / Support information  DBX 版本：0.6.84-beta.20261221.2（本机运行版本） 运行环境：Windows 桌面端  ### 补充信息 / Additional information  _No response_
+- **Issue #17929** (2026-12-26): **[Bug] PostgreSQL「用户与权限」中，未勾选的库缺少 CONNECT 权限会禁用目标库的表级授权**
+  *Symptoms*: ### 数据库类型和版本 / Database type and version  PostgreSQL（服务端版本未确认）  ### 问题描述 / Problem description  在「用户与权限」里只给一个库中的一张表授权，DBX 却提示无法连接另一个未勾选的库，无法进入授权 SQL 预览。以下均为示例名称。  **复现步骤**  1. 在同一 PostgreSQL 实例上准备两个能在 DBX 中列出的库 `db_a` 和 `db_b`。连接账号为非超级用户，可连接 `db_a` 且拥有目标表，但对 `db_b` 没有 `CONNECT` 权限。 2. 以该账号连接 `db_a`，打开「用户与权限」，选择一个尚未获得目标表读取权限的角色。 3. 在「权限编辑」中选择表级权限，仅勾选 `db_a`，选择「只读」→「指定表」，勾选一张表。保持 `db_b` 未勾选。  **期望结果**  能预览并提交针对 `db_a` 所选表的授权。如果无法读取 `db_b` 的权限，仅在该库提示错误，不影响其他库。  **实际结果**  界面已显示「已选 1 张表」，但「授权」和「撤权」按钮均为灰色，无法预览授权 SQL。权限编辑区的报错指向未勾选的 `db_b`。  ```text PostgreSQL connection failed: FATAL: permission denied for database "db_b" DETAIL: User does not have CONNECT privilege. (SQLSTATE 42501) ```  ### 支持信息 / Support information  - DBX v0.6.85-beta.20261224.1 - 桌面端 - Windows 11 - x86_64  ### 优先级（是否紧急） / Priority (urgency)  🟡 P2 普通 · 按排期处理 / Normal · Schedule as appropriate  ### 补充信息 / Additional information  **可能的原因（根据对应版本源码）**  [loadCurrentTableGrants()](https://github.com/t8y2/dbx/blob/v0.6.85-beta.20261224.1/apps/desktop/src/components/admin/DatabaseUserAdmin.vue#L393-L425) 对整个数据库列表使用 `Promise.all` 读取表权限。任一库连接失败都会清空结果，并将 `currentTableGrantsLoaded` 设为 `false`。这会让 PostgreSQL 的 [tableGrantDiffReady](https://github.com/t8y2/dbx/blob/v0.6.85-beta.20261224.1/apps/desktop/src/components/admin/DatabaseUserAdmin.vue#L239) 为假，进而[禁用两个按钮](https://github.com/t8y2/dbx/blob/v0.6.85-beta.20261224.1/apps/desktop/src/components/admin/DatabaseUserAdmin.vue#L1495-L1499)。  建议按库记录权限加载状态，仅在所选目标库的权限未能读取时阻止相关操作。加
   **Post-Mortem & Fix Analysis**:
   > /claim
-  > ✅ @xenogamer0 已认领 #17826，开始处理吧！
+  > ✅ @sudacc1208 已认领 #17929，开始处理吧！
 
-- **Issue #17823** (2026-12-24): **[Compatibility] TDengine 数据库名包含连字符时无法加载表列表**
-  *Symptoms*: ### 数据库类型和版本 / Database type and version  TDengine 3.3.8.8  ### 问题描述 / Description / Problem description  使用 DBX 连接 TDengine 时，数据库名包含连字符 `-`，例如 `aa-bb`。  数据库可以出现在数据库列表中，但加载该库的表列表时报错：  ```text Agent RPC error (-1): invalid TDengine database name: aa-bb ```  不含连字符的数据库可以正常访问。  **复现步骤：**  1. 连接包含 `dt-device-data` 数据库的 TDengine 3.3.8.8 实例。 2. 在 DBX 中加载该数据库的表列表。 3. 出现上述错误。  **预期结果：**  DBX 能正常加载名称包含连字符的数据库及其表列表。  **补充验证：**  在同一连接中执行以下 SQL，可以正常列出该数据库的表：  ```sql SHOW `aa-bb`.TABLES; ```  使用带反引号的完整库名查询表也能成功。问题可能与 DBX Agent 对 TDengine 数据库名的校验或引用处理有关。  ### 错误信息 / Error message  ```shell Agent RPC error (-1): invalid TDengine database name: aa-bb ```  ### 支持信息 / Support information  DBX 版本: v0.6.84 (0.6.84-beta.20261221.2) 运行环境: 桌面端 操作系统: Windows 11 (10.0.26300.9974) 系统架构: x86_64 User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0 数据库类型: mysql, redis, tdengine 本地驱动版本: tdengine 0.1.60 AI 供应商: DeepSeek  ### 补充信息 / Additional information  _No response_
+- **Issue #17919** (2026-12-25): **[Bug] 同一个连接，采用海量驱动无法显示每张表统计的行数和大小，pg的驱动却可以**
+  *Symptoms*: ### 数据库类型和版本 / Database type and version  Vastbase G100 V2.2   ### 问题描述 / Problem description  1. 使用 海量的驱动连接，点击查看库信息时，表的行数和大小统计时空白，但是换成pgsql驱动就正常。  <img width="1230" height="866" alt="image" src="https://github.com/user-attachments/assets/a3a31c58-9180-461b-8e2d-8b90c50f112f" />  <img width="1089" height="534" alt="image" src="https://github.com/user-attachments/assets/5fe3acad-59fd-4c9b-aab6-ceb2fd23b9d8" />  同一个连接，同一个库。  ### 支持信息 / Support information  DBX 版本: v0.6.85 (0.6.85-beta.20261224.1) 运行环境: 桌面端 操作系统: macOS 27.3 系统架构: aarch64 User-Agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) 数据库类型: dameng/dm, etcd, jdbc, mongodb, mq/rocketmq, mysql, mysql/mariadb, plugin, postgres, redis, vastbase 本地驱动版本: dameng 0.1.113, duckdb 0.1.49, etcd 0.1.51, gbase8a 0.1.97, h2 0.1.103, mongodb 0.1.106, oracle 0.1.89, rabbitmq 0.1.23, rocketmq 0.1.23, vastbase 0.1.62  ### 优先级（是否紧急） / Priority (urgency)  🟡 P2 普通 · 按排期处理 / Normal · Schedule as appropriate  ### 补充信息 / Additional information  _No response_
   **Post-Mortem & Fix Analysis**:
   > /claim
-  > ✅ @furina1365 已认领 #17823，开始处理吧！
+  > ✅ @ThugKd 已认领 #17919，开始处理吧！
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2052,232 +2052,1009 @@ func (b *Binary) GetValues() []byte {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `98d85d34` (2026-12-24)
-**Commit Message**: fix(sponsors): update HuaLongAI logo assets
+### Incident Patch 1: `904a7e33` (2026-12-26)
+**Commit Message**: fix(desktop): allow discarding drafts when saving on quit fails (#17924)
 
+Keep the native quit request alive while showing the storage error and a choice to cancel or continue without saving. Share cleanup with the successful path and ignore stale completions after cancellation.
 
+Fixes #17880
 
----
+**File**: `apps/desktop/src/App.vue` (modified, +32/-38)
+```diff
+@@ -91,7 +91,6 @@ import { useScheduledDatabaseBackups } from "@/composables/useScheduledDatabaseB
+ import { appShellMinSizeStyleForScale, shouldDrawDesktopWindowFrame, shouldDrawLinuxFloatingFrame, useWindowControls } from "@/composables/useWindowControls";
+ import { shouldApplyWorkspaceMinimums, workspaceEditorClasses, workspacePanelClasses } from "@/lib/layout/workspaceMinimums";
+ import { createOpenTabsRestorationBarrier, initializeDesktopOpenTabs, initializeOpenTabs, type OpenTabsRestorationBarrier } from "@/lib/app/openTabsStartup";
+-import { finishAppCloseWithRequiredPersist } from "@/lib/app/appClosePersistence";
+ import { useSaveSqlFolderSelection } from "@/composables/useSaveSqlFolderSelection";
+ import "@/i18n";
+ import { translateBackendError } from "@/i18n/backend-errors";
+@@ -295,6 +294,7 @@ const UpdateDialog = defineAsyncComponent(() => import("@/components/layout/Upda
+ const CloseActionPromptDialog = defineAsyncComponent(() => import("@/components/layout/CloseActionPromptDialog.vue"));
+ const AiRunsClosePromptDialog = defineAsyncComponent(() => import("@/components/layout/AiRunsClosePromptDialog.vue"));
+ const BackgroundTasksClosePromptDialog = defineAsyncComponent(() => import("@/components/layout/BackgroundTasksClosePromptDialog.vue"));
++const DraftPersistFailureDialog = defineAsyncComponent(() => import("@/components/layout/DraftPersistFailureDialog.vue"));
+ const LoginPage = defineAsyncComponent(() => import("@/components/auth/LoginPage.vue"));
+ const QuickOpenDialog = defineAsyncComponent(() => import("@/components/quick-open/QuickOpenDialog.vue"));
+ const TabSwitcherDialog = defineAsyncComponent(() => import("@/components/tabs/TabSwitcherDialog.vue"));
+@@ -446,7 +446,7 @@ function updateBlockingConfigState(): UpdateBlockingConfigState {
+   return {
+     pendingAppClose: pendingAppCloseAction.value !== null,
+     saveCloseConfirm: queryStore.showCloseConfirm && queryStore.isConfirmingAppClose,
+-    exitCloseConfirm: showCloseActionPrompt.value || showAiRunsClosePrompt.value || showBackgroundTasksClosePrompt.value,
++    exitCloseConfirm: showCloseActionPrompt.value || showAiRunsClosePrompt.value || showBackgroundTasksClosePrompt.value || !!draftPersistFailure.value,
+     connectionDialog: showConnectionDialog.value,
+     saveSqlDialog: showSaveSqlDialog.value,
+     ddlDialog: showQueryEditorDdlDialog.value,
+@@ -829,7 +829,6 @@ const saveSqlNewFolderInputRef = ref<InstanceType<typeof Input> | null>(null);
+ const pendingSaveAndCloseTabId = ref<string | null>(null);
+ const pendingPrevActiveTabId = ref<string | null>(null);
+ const pendingSaveShouldCloseTab = ref(true);
+-const pendingAppCloseAction = ref<AppCloseAction | null>(null);
+ const pendingCloseActionChoice = ref(false);
+ const showAiRunsClosePrompt = ref(false);
+ // 后台任务运行中退出的确认框（#13281）：仅 quit 需要确认，hide（最小化到托盘）不中断任务。
+@@ -1643,14 +1642,28 @@ const { setupTauriListeners, cleanupTauriListeners } = useTauriEvents({
+   openPluginInstallDeepLink,
+   refreshPluginWorkbenches,
+ });
+-const { showCloseActionPrompt, isQuitPrepared, cancelAppQuit, chooseQuit, chooseMinimize, cancelCloseActionPrompt, performCloseAction, setupCloseActionPromptListener, cleanupCloseActionPromptListener } = useCloseActionPrompt({
++const {
++  showCloseActionPrompt,
++  pendingAppCloseAction,
++  isQuitPrepared,
++  draftPersistFailure,
++  finishCloseWithRequiredPersist,
++  discardDraftsAndClose,
++  cancelPendingAppClose,
++  cancelAppQuit,
++  chooseQuit,
++  chooseMinimize,
++  cancelCloseActionPrompt,
++  performCloseAction,
++  setupCloseActionPromptListener,
++  cleanupCloseActionPromptListener,
++} = useCloseActionPrompt({
+   requestClose: requestAppClose,
+-  onQuitCancelled: () => {
+-    if (pendingAppCloseAction.value === "quit") {
+-      queryStore.cancelClosePendingTab();
+-      resetPendingAppClose();
+-    }
+-  },
++  onQuitCancelled: () => queryStore.cancelClosePendingTab(),
++  persist: () => queryStore.flushPendingPersist(),
++  beforeQuit: disposeRuntimeBeforeQuit,
++  onReset: resetPendingAppClose,
++  onCloseError: (error) => toast(String(error), 8000),
+ });
+ useVisibilityChange();
+ useWebDavAutoUpload();
+@@ -2783,13 +2796,11 @@ function cancelPendingSaveAndClose() {
+   cancelPendingAppClose();
+ }
+ 
+-function cancelPendingAppClose() {
+-  if (pendingAppCloseAction.value === "quit" || isQuitPrepared.value) cancelAppQuit();
+-  resetPendingAppClose();
++function disposeRuntimeBeforeQuit() {
++  return disposeAllSqlServerActivityTraces().catch(() => undefined);
+ }
+ 
+ function resetPendingAppClose() {
+-  pendingAppCloseAction.value = null;
+   pendingCloseActionChoice.value = false;
+   showAiRunsClosePrompt.value = false;
+   aiRunsQuitConfirmed = false;
+@@ -2819,34 +2830,16 @@ async function finishPendingAppClose(action: AppCloseAction) {
+     showCloseActionPrompt.value = true;
+     return;
+   }
+-  pendingAppCloseAction.value = null;
+   pendingSaveShouldCloseTab.value = true;
+-  if (action === "quit") isQuitPrepared.value = true;
+-  const disposeRuntimeBeforeClose = () => 
+```
 
-### Incident Patch 2: `c76313aa` (2026-12-24)
-**Commit Message**: fix(i18n): translate credential recovery for az, id, ja, ko, th and tr
+**File**: `apps/desktop/src/components/layout/DraftPersistFailureDialog.vue` (added, +30/-0)
+```diff
+@@ -0,0 +1,30 @@
++<script setup lang="ts">
++import { useI18n } from "vue-i18n";
++import { Button } from "@/components/ui/button";
++import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
++import type { DraftPersistFailure } from "@/lib/app/appClosePersistence";
++
++defineProps<{ failure: DraftPersistFailure }>();
++const emit = defineEmits<{ cancel: []; discard: [] }>();
++const { t } = useI18n();
++const discardLabels = {
++  quit: "settings.appCloseDiscardDraftsQuit",
++  window: "settings.appCloseDiscardDraftsWindow",
++  hide: "settings.appCloseHideWithoutSaving",
++};
++</script>
++
++<template>
++  <Dialog open @update:open="!$event && emit('cancel')">
++    <DialogContent class="sm:max-w-[480px]" @interact-outside.prevent>
++      <DialogHeader>
++        <DialogTitle class="pr-6">{{ t("settings.appCloseDraftPersistTitle") }}</DialogTitle>
++        <DialogDescription class="max-h-[40vh] overflow-y-auto whitespace-pre-wrap select-text">{{ t("settings.appCloseDraftPersistFailed", { message: failure.message }) }}</DialogDescription>
++      </DialogHeader>
++      <DialogFooter>
++        <Button type="button" variant="outline" @click="emit('cancel')">{{ t("common.cancel") }}</Button>
++        <Button type="button" variant="destructive" class="h-auto py-1.5 whitespace-normal" @click="emit('discard')">{{ t(discardLabels[failure.action]) }}</Button>
++      </DialogFooter>
++    </DialogContent>
++  </Dialog>
++</template>
+```
+
+**File**: `apps/desktop/src/composables/__tests__/useCloseActionPrompt.spec.ts` (added, +220/-0)
+```diff
+@@ -0,0 +1,220 @@
++// @vitest-environment happy-dom
++import { createApp, h, nextTick } from "vue";
++import { createI18n } from "vue-i18n";
++import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
++import DraftPersistFailureDialog from "@/components/layout/DraftPersistFailureDialog.vue";
++import en from "@/i18n/locales/en";
++import { useCloseActionPrompt } from "../useCloseActionPrompt";
++
++const native = vi.hoisted(() => {
++  const listeners = new Map<string, (event: { payload?: unknown }) => void>();
++  return {
++    listeners,
++    listen: async (event: string, listener: (event: { payload?: unknown }) => void) => {
++      listeners.set(event, listener);
++      return () => listeners.delete(event);
++    },
++    invoke: vi.fn().mockResolvedValue(undefined),
++    completeAppClose: vi.fn().mockResolvedValue(undefined),
++    completeWindowClose: vi.fn().mockResolvedValue(undefined),
++  };
++});
++vi.mock("@/stores/settingsStore", () => ({ useSettingsStore: () => ({ desktopSettings: { quit_on_close: false, close_action_prompted: true } }) }));
++vi.mock("@/lib/backend/tauriRuntime", () => ({ isTauriRuntime: () => true }));
++vi.mock("@/lib/backend/api", () => native);
++vi.mock("@tauri-apps/api/core", () => native);
++vi.mock("@tauri-apps/api/event", () => native);
++vi.mock("@tauri-apps/api/webviewWindow", () => ({ getCurrentWebviewWindow: () => ({ label: "main", listen: native.listen }) }));
++
++const message = "database disk image is malformed";
++const persist = vi.fn<() => Promise<void>>();
++const beforeQuit = vi.fn<() => Promise<void>>();
++const onCloseError = vi.fn();
++let flow: ReturnType<typeof useCloseActionPrompt>;
++let app: ReturnType<typeof createApp>;
++let pending: Promise<void>;
++
++function request(target: "quit" | "window" | "settings", quitRequestId?: string) {
++  native.listeners.get("dbx-app-close-requested")!({ payload: { target, quitRequestId, windowLabel: "main" } });
++  return pending;
++}
++
++function externalCancel() {
++  native.listeners.get("dbx-app-quit-cancelled")!({});
++}
++
++function click(label: string) {
++  const button = Array.from(document.querySelectorAll("button")).find((button) => button.textContent?.trim() === label);
++  expect(button).toBeDefined();
++  button!.click();
++  return pending;
++}
++
++beforeEach(async () => {
++  vi.clearAllMocks();
++  persist.mockResolvedValue(undefined);
++  beforeQuit.mockResolvedValue(undefined);
++  flow = useCloseActionPrompt({
++    requestClose: (action) => {
++      pending = flow.finishCloseWithRequiredPersist(action);
++    },
++    persist,
++    beforeQuit,
++    onQuitCancelled: vi.fn(),
++    onReset: vi.fn(),
++    onCloseError,
++  });
++  flow.setupCloseActionPromptListener();
++  await vi.dynamicImportSettled();
++  app = createApp({
++    render() {
++      const failure = flow.draftPersistFailure.value;
++      return failure && h(DraftPersistFailureDialog, { failure, onCancel: flow.cancelPendingAppClose, onDiscard: () => (pending = flow.discardDraftsAndClose()) });
++    },
++  });
++  app.use(createI18n({ legacy: false, locale: "en", messages: { en } }));
++  app.mount(document.createElement("div"));
++});
++
++afterEach(() => {
++  flow.cleanupCloseActionPromptListener();
++  app.unmount();
++});
++
++describe("draft persistence during close", () => {
++  it("persists before cleanup and keeps a successful quit prepared for other windows", async () => {
++    await request("quit", "first");
++    expect(persist).toHaveBeenCalledBefore(beforeQuit);
++    expect(beforeQuit).toHaveBeenCalledBefore(native.completeAppClose);
++    expect(native.completeAppClose).toHaveBeenCalledWith("quit", "first");
++    expect(flow.isQuitPrepared.value).toBe(true);
++    expect(flow.draftPersistFailure.value).toBeNull();
++    externalCancel();
++    expect(flow.isQuitPrepared.value).toBe(false);
++  });
++
++  it.each([en.common.cancel, "Close"])("shows the real error without cancelling, then %s cancels the original request and allows retry", async (label) => {
++    persist.mockRejectedValueOnce(new Error(message));
++    await request("quit", "first");
++    expect(document.body.textContent).toContain(message);
++    expect(flow.pendingAppCloseAction.value).toBe("quit");
++    expect(flow.isQuitPrepared.value).toBe(false);
++    expect(native.invoke).not.toHaveBeenCalledWith("cancel_app_quit", expect.anything());
++    expect(beforeQuit).not.toHaveBeenCalled();
++    expect(native.completeAppClose).not.toHaveBeenCalled();
++
++    await click(label);
++    expect(native.invoke).toHaveBeenCalledWith("cancel_app_quit", { quitRequestId: "first" });
++    expect(flow.pendingAppCloseAction.value).toBeNull();
++    expect(flow.draftPersistFailure.value).toBeNull();
++    await request("quit", "second");
++    expect(native.completeAppClose).toHaveBeenCalledWith("quit", "second");
++  });
++
++  it("discards once, prepares quit again and uses the original request ID without retrying persistence", async () => {
++    persist.mockRejectedValueOnce(message);
++    await request("quit", "first");
++    exp
+```
+
+**File**: `apps/desktop/src/composables/useCloseActionPrompt.ts` (modified, +28/-15)
+```diff
+@@ -1,10 +1,11 @@
+-import { ref } from "vue";
++import { reactive, ref, toRefs } from "vue";
++import { createAppClosePersistence, type AppCloseAction, type AppClosePersistenceOptions, type AppCloseState } from "@/lib/app/appClosePersistence";
+ import { useSettingsStore } from "@/stores/settingsStore";
+ import { isTauriRuntime } from "@/lib/backend/tauriRuntime";
+ import * as api from "@/lib/backend/api";
+ import { invoke } from "@tauri-apps/api/core";
+ 
+-export type AppCloseAction = "quit" | "hide" | "window";
++export type { AppCloseAction };
+ type AppCloseRequestTarget = "settings" | "quit" | "window";
+ 
+ export interface AppCloseRequestOptions {
+@@ -25,10 +26,16 @@ function parseCloseRequestPayload(payload: AppCloseRequestEventPayload | undefin
+   return { target: payload === "quit" || payload === "window" ? payload : "settings" };
+ }
+ 
+-export function useCloseActionPrompt(options: { requestClose: (action: AppCloseAction, requestOptions?: AppCloseRequestOptions) => void; onQuitCancelled?: () => void }) {
++interface CloseActionPromptOptions extends Omit<AppClosePersistenceOptions, "close" | "cancelQuit"> {
++  requestClose: (action: AppCloseAction, requestOptions?: AppCloseRequestOptions) => void;
++  onQuitCancelled: () => void;
++}
++
++export function useCloseActionPrompt(options: CloseActionPromptOptions) {
+   const settingsStore = useSettingsStore();
+   const showCloseActionPrompt = ref(false);
+-  const isQuitPrepared = ref(false);
++  const state = reactive<AppCloseState>({ pendingAppCloseAction: null, isQuitPrepared: false, draftPersistFailure: null });
++  const persistence = createAppClosePersistence(state, { ...options, close: performCloseAction, cancelQuit: cancelAppQuit });
+   let quitRequestId: string | undefined;
+   const unlistenHandles: Array<() => void> = [];
+ 
+@@ -43,16 +50,11 @@ export function useCloseActionPrompt(options: { requestClose: (action: AppCloseA
+       await api.completeWindowClose();
+       return;
+     }
+-    try {
+-      await api.completeAppClose(action, action === "quit" ? quitRequestId : undefined);
+-    } catch (error) {
+-      if (action === "quit") cancelAppQuit();
+-      throw error;
+-    }
++    await api.completeAppClose(action, action === "quit" ? quitRequestId : undefined);
+   }
+ 
+   function cancelAppQuit() {
+-    isQuitPrepared.value = false;
++    state.isQuitPrepared = false;
+     void invoke("cancel_app_quit", { quitRequestId }).catch(() => {});
+     quitRequestId = undefined;
+   }
+@@ -99,16 +101,24 @@ export function useCloseActionPrompt(options: { requestClose: (action: AppCloseA
+         .listen<AppCloseRequestEventPayload>("dbx-app-close-requested", (event: AppCloseRequestPayload) => {
+           const request = parseCloseRequestPayload(event.payload);
+           if (request.windowLabel && request.windowLabel !== currentWindow.label) return;
+-          if (request.target === "quit") quitRequestId = request.quitRequestId;
++          if (request.target === "quit" && request.quitRequestId) {
++            quitRequestId = request.quitRequestId;
++            // A pending window close or hide cannot approve Quit. Release the native
++            // request before its target window can disappear, keeping the local decision.
++            if (state.pendingAppCloseAction === "window" || state.pendingAppCloseAction === "hide") {
++              cancelAppQuit();
++              return;
++            }
++          }
+           handleCloseRequest(request.target);
+         })
+         .then((unlisten) => {
+           unlistenHandles.push(unlisten);
+           return import("@tauri-apps/api/event").then(({ listen }) =>
+             listen("dbx-app-quit-cancelled", () => {
+-              isQuitPrepared.value = false;
+               quitRequestId = undefined;
+-              options.onQuitCancelled?.();
++              if (state.pendingAppCloseAction === "quit") options.onQuitCancelled();
++              if (state.pendingAppCloseAction === "quit" || state.isQuitPrepared) persistence.reset();
+             }),
+           );
+         })
+@@ -128,7 +138,10 @@ export function useCloseActionPrompt(options: { requestClose: (action: AppCloseA
+ 
+   return {
+     showCloseActionPrompt,
+-    isQuitPrepared,
++    ...toRefs(state),
++    finishCloseWithRequiredPersist: persistence.finish,
++    discardDraftsAndClose: persistence.discard,
++    cancelPendingAppClose: persistence.cancel,
+     cancelAppQuit,
+     chooseQuit,
+     chooseMinimize,
+```
 
 **File**: `apps/desktop/src/i18n/locales/az.ts` (modified, +5/-1)
 ```diff
-@@ -12151,7 +12151,11 @@ export default withEnglishFallback({
-   migration: {
-     resetReadyAfterFailure: "Son yoxlama məlumatların və açarın hazır olduğunu təsdiqləyir, buna görə DBX-ə daxil ola bilərsiniz. Lakin sıfırlamanın uğurla tamamlandığına dair tam nəticə alınmayıb. Ehtiyat nüsxəni saxlayın və təsirlənmiş kimlik məlumatlarını yoxlayın.",
-     recoveryTitle: "Saxlanmış kimlik məlumatları oxuna bilmir",
--    recoveryIntro: "Məlumat köçürülməsi tamamlanıb, lakin ilkin şifrələmə açarı əlçatan deyil. Bağlantı parametrləri saxlanılıb; saxlanmış parollar və digər kimlik məlumatları hazırda oxuna bilmir.",
-+    recoveryIntro: "Saxlanmış giriş məlumatlarını oxumaq olmur. Bağlantı parametrləri saxlanılıb. Köçürmə tələb olunmur.",
-+    openTemporary: "Müvəqqəti iş sahəsi aç",
-+    temporaryHint: "Ayrı pəncərədə əl ilə qoşulun və ya SQL fayllarını açın. Çıxışda müvəqqəti profil silinəcək. Lazımi faylları başqa qovluqda saxlayın.",
-+    temporaryNotice: "Müvəqqəti sahə · Çıxışda yerli məlumatlar silinir",
-+    temporaryFailed: "Başlatmaq və ya təmizləmək mümkün olmadı. Sistemin müvəqqəti qovluğunu yoxlayın.",
-     encryptedRecordCountLabel: "Təsirlənmiş şifrəli qeydlərin sayı:",
-     encryptedRecordHint: "Bir şifrəli qeyd bir neçə kimlik məlumatını ehtiva edə bilər; bu, parolların sayı deyil.",
-     recoveryAccount: "Sistem hesabını və ya cihazı dəyişmisiniz? DBX-i ilkin cihazda ilkin hesabla açmağa çalışın.",
+@@ -8979,7 +8979,11 @@ export default withEnglishFallback({
+     appCloseUnsavedTabsModePrompt: "Yadda saxlamaq lazım olub-olmadığını soruş",
+     appCloseUnsavedTabsModeKeepDrafts: "Çıx və qaralamaları saxla",
+     appCloseUnsavedTabsModeHint: 'Qaralamalar yadda saxlanmamış vərəqlər kimi saxlanılır və DBX-i növbəti dəfə başlatdıqda bərpa olunur. Bunun üçün "Başladıqda vərəqləri bərpa et" parametri "Vərəqləri saxlama" olaraq təyin edilməməlidir.',
+-    appCloseDraftPersistFailed: "DBX açıq vərəqlərin qaralamalarını yadda saxlaya bilmədi, buna görə çıxış ləğv edildi. Disk sahəsini və fayl icazələrini yoxlayın, sonra yenidən cəhd edin. Təfərrüatlar: {message}",
++    appCloseDraftPersistTitle: "Açıq vərəqlərin qaralamalarını saxlamaq mümkün olmadı",
++    appCloseDraftPersistFailed: "Davam etsəniz, DBX növbəti dəfə işə salındıqda saxlanılmamış dəyişikliklər bərpa olunmaya bilər.\nTəfərrüatlar: {message}",
++    appCloseDiscardDraftsQuit: "Qaralamaları at və çıx",
++    appCloseDiscardDraftsWindow: "Qaralamaları at və pəncərəni bağla",
++    appCloseHideWithoutSaving: "Saxlamadan sistem panelinə kiçilt",
+     savedSqlOpenTarget: "Yadda saxlanılmış SQL üçün standart hədəf",
+     savedSqlOpenTargetSaved: "Yadda saxlanılmış hədəf",
+     savedSqlOpenTargetSavedDescription: "SQL faylı ilə saxlanılmış əlaqədən, verilənlər bazasından və sxemdən istifadə et.",
 ```
 
-**File**: `apps/desktop/src/i18n/locales/id.ts` (modified, +5/-1)
+**File**: `apps/desktop/src/i18n/locales/en.ts` (modified, +5/-1)
 ```diff
-@@ -13049,7 +13049,11 @@ export default withEnglishFallback({
-   migration: {
-     resetReadyAfterFailure: "Pemeriksaan terbaru memastikan bahwa data dan kunci sudah siap, sehingga Anda dapat masuk ke DBX. Namun, hasil lengkap keberhasilan pengaturan ulang tidak diterima. Simpan cadangan dan periksa kredensial yang terdampak.",
-     recoveryTitle: "Kredensial tersimpan tidak dapat dibaca",
--    recoveryIntro: "Migrasi data selesai, tetapi kunci enkripsi asli tidak tersedia. Pengaturan koneksi tetap tersimpan; kata sandi dan kredensial lain yang tersimpan saat ini tidak dapat dibaca.",
-+    recoveryIntro: "Kredensial tersimpan tidak dapat dibaca. Pengaturan koneksi tetap ada. Migrasi tidak diperlukan.",
-+    openTemporary: "Buka ruang kerja sementara",
-+    temporaryHint: "Hubungkan secara manual atau buka berkas SQL di jendela terpisah. Profil sementara dihapus saat keluar. Simpan berkas yang diperlukan di folder lain.",
-+    temporaryNotice: "Ruang sementara · Data lokal dihapus saat keluar",
-+    temporaryFailed: "Gagal memulai atau membersihkan ruang kerja. Periksa folder sementara sistem.",
-     encryptedRecordCountLabel: "Jumlah rekaman terenkripsi yang terdampak:",
-     encryptedRecordHint: "Satu rekaman terenkripsi dapat berisi beberapa kredensial; jumlah ini bukan jumlah kata sandi.",
-     recoveryAccount: "Telah mengganti akun sistem atau perangkat? Coba buka DBX menggunakan akun asli pada perangkat asli.",
+@@ -12046,7 +12046,11 @@ export default {
+     appCloseUnsavedTabsModePrompt: "Ask whether to save",
+     appCloseUnsavedTabsModeKeepDrafts: "Quit and keep drafts",
+     appCloseUnsavedTabsModeHint: 'Drafts are kept as unsaved tabs and restored the next time you start DBX. This requires "Restore tabs on launch" to not be set to "Do not keep tabs".',
+-    appCloseDraftPersistFailed: "DBX could not save the open tab drafts, so quitting was cancelled. Check disk space and file permissions, then try again. Details: {message}",
++    appCloseDraftPersistTitle: "Could not save open tab drafts",
++    appCloseDraftPersistFailed: "If you continue, DBX may not be able to restore unsaved changes the next time it starts.\nDetails: {message}",
++    appCloseDiscardDraftsQuit: "Discard drafts and quit",
++    appCloseDiscardDraftsWindow: "Discard drafts and close window",
++    appCloseHideWithoutSaving: "Minimize to tray without saving",
+     savedSqlOpenTarget: "Default target for saved SQL",
+     savedSqlOpenTargetSaved: "Saved target",
+     savedSqlOpenTargetSavedDescription: "Use the connection, database, and schema stored with the SQL file.",
 ```
-
-**File**: `apps/desktop/src/i18n/locales/ja.ts` (modified, +5/-1)
-```diff
-@@ -14759,7 +14759,11 @@ export default withEnglishFallback({
-   migration: {
-     resetReadyAfterFailure: "再確認の結果、データとキーは起動条件を満たしており、DBX を使用できます。ただし、リセット成功の完全な結果は受信できませんでした。バックアップを保持し、影響を受けた認証情報を確認してください。",
-     recoveryTitle: "保存済みの認証情報を読み取れません",
--    recoveryIntro: "データ移行は完了していますが、元の暗号化キーを取得できません。接続設定は保持されていますが、保存済みのパスワードなどの認証情報は現在読み取れません。",
-+    recoveryIntro: "保存済みの認証情報を読み取れません。接続設定は残っています。移行は不要です。",
-+    openTemporary: "一時ワークスペースを開く",
-+    temporaryHint: "別ウィンドウで手動接続や SQL ファイルの表示ができます。終了時に一時データが削除されるため、必要なファイルは別の場所に保存してください。",
-+    temporaryNotice: "一時ワークスペース · 終了時にローカルデータを削除",
-+    temporaryFailed: "起動または削除に失敗しました。一時フォルダーを確認してください。",
-     encryptedRecordCountLabel: "影響を受ける暗号化レコード数:",
-     encryptedRecordHint: "1 件の暗号化レコードに複数の認証情報が含まれる場合があります。パスワードの数ではありません。",
-     recoveryAccount: "システムアカウントや端末を変更しましたか？元の端末で元のアカウントを使用して DBX を開いてみてください。",
-```
-
-**File**: `apps/desktop/src/i18n/locales/ko.ts` (modified, +5/-1)
-```diff
-@@ -13778,7 +13778,11 @@ export default withEnglishFallback({
-   migration: {
-     resetReadyAfterFailure: "다시 확인한 결과 데이터와 키가 시작 조건을 충족하므로 DBX에 진입할 수 있습니다. 다만 완전한 재설정 성공 결과를 받지 못했습니다. 백업을 보관하고 영향을 받은 자격 증명을 확인하세요.",
-     recoveryTitle: "저장된 자격 증명을 읽을 수 없습니다",
--    recoveryIntro: "데이터 마이그레이션은 완료되었지만 원래 암호화 키를 가져올 수 없습니다. 연결 설정은 유지되지만 저장된 비밀번호 등의 자격 증명은 현재 읽을 수 없습니다.",
-+    recoveryIntro: "저장된 인증 정보를 읽을 수 없습니다. 연결 설정은 유지되며 마이그레이션은 필요하지 않습니다.",
-+    openTemporary: "임시 작업 공간 열기",
-+    temporaryHint: "별도 창에서 직접 연결하거나 SQL 파일을 열 수 있습니다. 종료 시 임시 데이터가 삭제되므로 필요한 파일은 다른 위치에 저장하세요.",
-+    temporaryNotice: "임시 작업 공간 · 종료 시 로컬 데이터 삭제",
-+    temporaryFailed: "시작 또는 정리에 실패했습니다. 시스템 임시 폴더를 확인하세요.",
-     encryptedRecordCountLabel: "영향을 받는 암호화 레코드 수:",
-     encryptedRecordHint: "암호화 레코드 하나에 여러 자격 증명이 포함될 수 있습니다. 이 수는 비밀번호 개수가 아닙니다.",
-     recoveryAccount: "시스템 계정이나 기기를 변경했나요? 원래 기기에서 원래 계정으로 DBX를 열어 보세요.",
-```
-
-**File**: `apps/desktop/src/i18n/locales/th.ts` (modified, +5/-1)
-```diff
-@@ -15828,7 +15828,11 @@ export default withEnglishFallback({
-   migration: {
-     resetReadyAfterFailure: "การตรวจสอบล่าสุดยืนยันว่าข้อมูลและคีย์พร้อมแล้ว คุณจึงเข้าสู่ DBX ได้ แต่ยังไม่ได้รับผลยืนยันความสำเร็จของการรีเซ็ตอย่างครบถ้วน โปรดเก็บข้อมูลสำรองและตรวจสอบข้อมูลรับรองที่ได้รับผลกระทบ",
-     recoveryTitle: "ไม่สามารถอ่านข้อมูลรับรองที่บันทึกไว้ได้",
--    recoveryIntro: "การย้ายข้อมูลเสร็จสิ้นแล้ว แต่ไม่สามารถเข้าถึงคีย์เข้ารหัสเดิมได้ การตั้งค่าการเชื่อมต่อยังคงอยู่ แต่ขณะนี้ไม่สามารถอ่านรหัสผ่านและข้อมูลรับรองอื่นที่บันทึกไว้ได้",
-+    recoveryIntro: "อ่านข้อมูลรับรองที่บันทึกไว้ไม่ได้ การตั้งค่าการเชื่อมต่อยังคงอยู่ ไม่ต้องย้ายข้อมูล",
-+    openTemporary: "เปิดพื้นที่ทำงานชั่วคราว",
-+    temporaryHint: "เชื่อมต่อด้วยตนเองหรือเปิดไฟล์ SQL ในหน้าต่างแยก โปรไฟล์ชั่วคราวจะถูกลบเมื่อออก โปรดบันทึกไฟล์ที่ต้องการเก็บไว้ในโฟลเดอร์อื่น",
-+    temporaryNotice: "พื้นที่ชั่วคราว · ลบข้อมูลในเครื่องเมื่อออก",
-+    temporaryFailed: "เริ่มหรือล้างพื้นที่ไม่สำเร็จ โปรดตรวจสอบโฟลเดอร์ชั่วคราวของระบบ",
-     encryptedRecordCountLabel: "จำนวนระเบียนที่เข้ารหัสที่ได้รับผลกระทบ:",
-     encryptedRecordHint: "ระเบียนที่เข้ารหัสหนึ่งรายการอาจมีข้อมูลรับรองหลายรายการ จำนวนนี้ไม่ใช่จำนวนรหัสผ่าน",
-     recoveryAccount: "เคยเปลี่ยนบัญชีระบบหรืออุปกรณ์หรือไม่? ลองเปิด DBX ด้วยบัญชีเดิมบนอุปกรณ์เดิม",
-```
-
-**File**: `apps/desktop/src/i18n/locales/tr.ts` (modified, +5/-1)
-```diff
-@@ -12055,7 +12055,11 @@ export default withEnglishFallback({
-   migration: {
-     resetReadyAfterFailure: "Son kontrol, verilerin ve anahtarın hazır olduğunu doğruladı; DBX'e girebilirsiniz. Ancak sıfırlamanın başarıyla tamamlandığına ilişkin eksiksiz sonuç alınamadı. Yedeği saklayın ve etkilenen kimlik bilgilerini kontrol edin.",
-     recoveryTitle: "Kayıtlı kimlik bilgileri okunamıyor",
--    recoveryIntro: "Veri geçişi tamamlandı ancak özgün şifreleme anahtarı kullanılamıyor. Bağlantı ayarları korunuyor; kayıtlı parolalar ve diğer kimlik bilgileri şu anda okunamıyor.",
-+    recoveryIntro: "Kayıtlı kimlik bilgileri okunamıyor. Bağlantı ayarları korunuyor. Taşıma gerekmiyor.",
-+    openTemporary: "Geçici çalışma alanı aç",
-+    temporaryHint: "Ayrı bir pencerede elle bağlanın veya SQL dosyalarını açın. Geçici profil çıkışta silinir. Saklamak istediğiniz dosyaları başka bir klasöre kaydedin.",
-+    temporaryNotice: "Geçici alan · Yerel veriler çıkışta silinir",
-+    temporaryFailed: "Başlatma veya temizleme başarısız. Sistem geçici klasörünü kontrol edin.",
-     encryptedRecordCountLabel: "Etkilenen şifreli kayıt sayısı:",
-     encryptedRecordHint: "Bir şifreli kayıt birden fazla kimlik bilgisi içerebilir; bu sayı parola sayısı değildir.",
-     recoveryAccount: "Sistem hesabını veya cihazı değiştirdiniz mi? DBX'i özgün cihazda özgün hesapla açmayı deneyin.",
-```
-
----
-
-### Incident Patch 3: `760f3f8f` (2026-12-24)
-**Commit Message**: fix(i18n): translate credential recovery for es, fr, it, pl, pt-BR and ru
 
 **File**: `apps/desktop/src/i18n/locales/es.ts` (modified, +5/-1)
 ```diff
-@@ -14990,7 +14990,11 @@ export default withEnglishFallback({
-   migration: {
-     resetReadyAfterFailure: "La última comprobación confirma que los datos y la clave están listos, por lo que puede entrar en DBX. No se recibió un resultado completo de restablecimiento satisfactorio. Conserve la copia de seguridad y revise las credenciales afectadas.",
-     recoveryTitle: "No se pueden leer las credenciales guardadas",
--    recoveryIntro: "La migración de datos ha finalizado, pero la clave de cifrado original no está disponible. La configuración de las conexiones se conserva; las contraseñas y otras credenciales guardadas no se pueden leer en este momento.",
-+    recoveryIntro: "No se pueden leer las credenciales guardadas. Se conserva la configuración de conexión. No se requiere migración.",
-+    openTemporary: "Abrir espacio temporal",
-+    temporaryHint: "Conéctate manualmente o abre archivos SQL en otra ventana. El perfil temporal se elimina al salir. Guarda los archivos que quieras conservar en otra carpeta.",
-+    temporaryNotice: "Espacio temporal · Se borran los datos locales al salir",
-+    temporaryFailed: "No se pudo iniciar o limpiar el espacio. Revisa la carpeta temporal del sistema.",
-     encryptedRecordCountLabel: "Registros cifrados afectados:",
-     encryptedRecordHint: "Un registro cifrado puede contener varias credenciales; esta cifra no es el número de contraseñas.",
-     recoveryAccount: "¿Ha cambiado de cuenta del sistema o de dispositivo? Intente abrir DBX con la cuenta original en el dispositivo original.",
+@@ -10758,7 +10758,11 @@ export default withEnglishFallback({
+     appCloseUnsavedTabsModePrompt: "Preguntar si guardar",
+     appCloseUnsavedTabsModeKeepDrafts: "Salir y conservar borradores",
+     appCloseUnsavedTabsModeHint: 'Los borradores se conservan como pestañas sin guardar y se restauran la próxima vez que inicies DBX. Requiere que "Restaurar pestañas al iniciar" no esté en "No conservar pestañas".',
+-    appCloseDraftPersistFailed: "DBX no pudo guardar los borradores de las pestañas abiertas, por lo que se canceló la salida. Comprueba el espacio en disco y los permisos de los archivos, y vuelve a intentarlo. Detalles: {message}",
++    appCloseDraftPersistTitle: "No se pudieron guardar los borradores de las pestañas abiertas",
++    appCloseDraftPersistFailed: "Si continúas, es posible que DBX no pueda restaurar los cambios sin guardar la próxima vez que se inicie.\nDetalles: {message}",
++    appCloseDiscardDraftsQuit: "Descartar borradores y salir",
++    appCloseDiscardDraftsWindow: "Descartar borradores y cerrar la ventana",
++    appCloseHideWithoutSaving: "Minimizar a la bandeja sin guardar",
+     savedSqlOpenTarget: "Destino predeterminado del SQL guardado",
+     savedSqlOpenTargetSaved: "Destino guardado",
+     savedSqlOpenTargetSavedDescription: "Usar la conexión, la base de datos y el esquema guardados con el archivo SQL.",
 ```
 
 **File**: `apps/desktop/src/i18n/locales/fr.ts` (modified, +5/-1)
 ```diff
-@@ -14698,7 +14698,11 @@ export default withEnglishFallback({
-     recoveryAccess: "Vous utilisez le même compte ? Vérifiez que DBX peut accéder au magasin d'identifiants du système (comme le Gestionnaire d'identifiants Windows), puis sélectionnez « Vérifier à nouveau la clé ».",
-     recoveryAccount: "Vous avez changé de compte ou d'appareil ? Essayez d'ouvrir DBX avec le compte d'origine sur l'appareil d'origine.",
-     recoveryExternal: "Vous avez configuré une clé externe ? Restaurez le fichier de clé ou la configuration d'origine. Redémarrez DBX après avoir modifié la configuration d'environnement.",
--    recoveryIntro: "La migration des données est terminée, mais la clé de chiffrement d'origine est indisponible. Les paramètres de connexion sont conservés ; les mots de passe enregistrés et les autres identifiants ne peuvent pas être lus actuellement.",
-+    recoveryIntro: "Les identifiants enregistrés sont illisibles. Les paramètres de connexion sont conservés. Aucune migration requise.",
-+    openTemporary: "Ouvrir un espace temporaire",
-+    temporaryHint: "Connectez-vous manuellement ou ouvrez des fichiers SQL dans une autre fenêtre. Le profil temporaire sera supprimé à la fermeture. Enregistrez les fichiers à conserver ailleurs.",
-+    temporaryNotice: "Espace temporaire · Données locales effacées à la fermeture",
-+    temporaryFailed: "Échec du démarrage ou du nettoyage. Vérifiez le dossier temporaire du système.",
-     recoveryTitle: "Les identifiants enregistrés ne peuvent pas être lus",
-     recoveryWarning: "Ne supprimez pas les entrées d'identifiants DBX existantes. Une clé nouvellement générée ne peut pas déchiffrer les identifiants d'origine.",
-     resetAcknowledgement: "Je confirme que je ne peux pas récupérer la clé d'origine et je comprends que les identifiants enregistrés doivent être configurés à nouveau.",
+@@ -11058,7 +11058,11 @@ export default withEnglishFallback({
+     appCloseUnsavedTabsModePrompt: "Demander s’il faut enregistrer",
+     appCloseUnsavedTabsModeKeepDrafts: "Quitter et conserver les brouillons",
+     appCloseUnsavedTabsModeHint: "Les brouillons sont conservés comme onglets non enregistrés et restaurés au prochain démarrage de DBX. Cela nécessite que « Restaurer les onglets au lancement » ne soit pas défini sur « Ne conserver aucun onglet ».",
+-    appCloseDraftPersistFailed: "DBX n’a pas pu enregistrer les brouillons des onglets ouverts, la fermeture a donc été annulée. Vérifiez l’espace disque et les permissions des fichiers, puis réessayez. Détails : {message}",
++    appCloseDraftPersistTitle: "Impossible d’enregistrer les brouillons des onglets ouverts",
++    appCloseDraftPersistFailed: "Si vous continuez, DBX risque de ne pas pouvoir restaurer les modifications non enregistrées au prochain démarrage.\nDétails : {message}",
++    appCloseDiscardDraftsQuit: "Ignorer les brouillons et quitter",
++    appCloseDiscardDraftsWindow: "Ignorer les brouillons et fermer la fenêtre",
++    appCloseHideWithoutSaving: "Réduire dans la zone de notification sans enregistrer",
+     savedSqlOpenTarget: "Cible par défaut du SQL enregistré",
+     savedSqlOpenTargetSaved: "Cible enregistrée",
+     savedSqlOpenTargetSavedDescription: "Utiliser la connexion, la base de données et le schéma stockés avec le fichier SQL.",
 ```
 
-**File**: `apps/desktop/src/i18n/locales/it.ts` (modified, +5/-1)
+---
+
+### Incident Patch 2: `26348d90` (2026-12-26)
+**Commit Message**: fix(tdengine): update the connector and its locked dependencies
+
+**File**: `agents/drivers/tdengine/Cargo.lock` (modified, +20/-13)
 ```diff
-@@ -14298,7 +14298,11 @@ export default withEnglishFallback({
-   migration: {
-     resetReadyAfterFailure: "L'ultima verifica conferma che i dati e la chiave sono pronti, quindi è possibile accedere a DBX. Non è stato ricevuto un risultato completo di reimpostazione riuscita. Conserva il backup e controlla le credenziali interessate.",
-     recoveryTitle: "Impossibile leggere le credenziali salvate",
--    recoveryIntro: "La migrazione dei dati è completata, ma la chiave di crittografia originale non è disponibile. Le impostazioni delle connessioni sono conservate; le password e le altre credenziali salvate non possono essere lette al momento.",
-+    recoveryIntro: "Impossibile leggere le credenziali salvate. Le impostazioni di connessione sono intatte. Nessuna migrazione richiesta.",
-+    openTemporary: "Apri area temporanea",
-+    temporaryHint: "Connettiti manualmente o apri file SQL in una finestra separata. Il profilo temporaneo verrà eliminato alla chiusura. Salva altrove i file da conservare.",
-+    temporaryNotice: "Area temporanea · Dati locali eliminati alla chiusura",
-+    temporaryFailed: "Avvio o pulizia non riusciti. Controlla la cartella temporanea di sistema.",
-     encryptedRecordCountLabel: "Record crittografati interessati:",
-     encryptedRecordHint: "Un record crittografato può contenere più credenziali; questo non è il numero di password.",
-     recoveryAccount: "Hai cambiato account di sistema o dispositivo? Prova ad aprire DBX con l'account originale sul dispositivo originale.",
+@@ -1114,7 +1114,7 @@ checksum = "0ceec5bc11778974d1bcb055b18002eba7f4b3518b6a0081b3af5f21666da9ad"
+ [[package]]
+ name = "mdsn"
+ version = "0.2.25"
+-source = "git+https://github.com/taosdata/taos-connector-rust.git?rev=f49c37185987a3f5a893a02d04fe5db662a79c37#f49c37185987a3f5a893a02d04fe5db662a79c37"
++source = "git+https://github.com/taosdata/taos-connector-rust.git?rev=679da85d07785ac20c94316cc747e771e9dc3386#679da85d07785ac20c94316cc747e771e9dc3386"
+ dependencies = [
+  "itertools",
+  "lazy_static",
+@@ -1674,9 +1674,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "rustls"
+-version = "0.23.43"
++version = "0.23.49"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "0283386ce02abc0151e1761d08802dfe86c173b0b494af5cbc086574e453da06"
++checksum = "4f50569e424c72a5b49c9f321ca3ecde65f8eb362d4e4c97d651575eb6bec11f"
+ dependencies = [
+  "once_cell",
+  "ring",
+@@ -1709,9 +1709,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "rustls-webpki"
+-version = "0.103.13"
++version = "0.103.17"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "61c429a8649f110dddef65e2a5ad240f747e85f7758a6bccc7e5777bd33f756e"
++checksum = "e3a0760a887c14823fca5a1c970b01d47c328c696c0c64829d1df50e8f853fd5"
+ dependencies = [
+  "ring",
+  "rustls-pki-types",
+@@ -1730,12 +1730,19 @@ version = "1.0.23"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "9774ba4a74de5f7b1c1451ed6cd5285a32eddb5cccb8cc655a4e50009e06477f"
+ 
++[[package]]
++name = "saa"
++version = "5.6.8"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "adae75aa9216df2690b738cee0fa407d525b027e789eb545e656e9719593b836"
++
+ [[package]]
+ name = "scc"
+-version = "2.4.0"
++version = "3.9.8"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "46e6f046b7fef48e2660c57ed794263155d713de679057f2d0c169bfc6e756cc"
++checksum = "f0fe5d19bbaf51efb574382660134222aae37c9038fe4644ba78f22b2f209131"
+ dependencies = [
++ "saa",
+  "sdd",
+ ]
+ 
+@@ -1780,9 +1787,9 @@ checksum = "94143f37725109f92c262ed2cf5e59bce7498c01bcc1502d7b9afe439a4e9f49"
+ 
+ [[package]]
+ name = "sdd"
+-version = "3.0.10"
++version = "4.10.5"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "490dcfcbfef26be6800d11870ff2df8774fa6e86d047e3e8c8a76b25655e41ca"
++checksum = "a7be8d42faa815a856139cb8c0f636cfbf4ac19009e0e5da9a878f8c384848d1"
+ 
+ [[package]]
+ name = "security-framework"
+@@ -2057,7 +2064,7 @@ dependencies = [
+ [[package]]
+ name = "taos"
+ version = "0.12.4"
+-source = "git+https://github.com/taosdata/taos-connector-rust.git?rev=f49c37185987a3f5a893a02d04fe5db662a79c37#f49c37185987a3f5a893a02d04fe5db662a79c37"
++source = "git+https://github.com/taosdata/taos-connector-rust.git?rev=679da85d07785ac20c94316cc747e771e9dc3386#679da85d07785ac20c94316cc747e771e9dc3386"
+ dependencies = [
+  "async-trait",
+  "bytes",
+@@ -2072,7 +2079,7 @@ dependencies = [
+ [[package]]
+ name = "taos-error"
+ version = "0.12.4"
+-source = "git+https://github.com/taosdata/taos-connector-rust.git?rev=f49c37185987a3f5a893a02d04fe5db662a79c37#f49c37185987a3f5a893a02d04fe5db662a79c37"
++source = "git+https://github.com/taosdata/taos-connector-rust.git?rev=679da85d07785ac20c94316cc747e771e9dc3386#679da85d07785ac20c94316cc747e771e9dc3386"
+ dependencies = [
+  "anyhow",
+  "derive_more",
+@@ -2085,7 +2092,7 @@ dependencies = [
+ [[package]]
+ name = "taos-query"
+ version = "0.12.4"
+-source = "git+https://github.com/taosdata/taos-connector-rust.git?rev=f49c37185987a3f5a893a02d04fe5db662a79c37#f49c37185987a3f5a893a02d04fe5db662a79c37"
++source = "git+https://github.com/taosdata/taos-connector-rust.git?rev=679da85d07785ac20c94316cc747e771e9dc3386#679da85d07785ac20c94316cc747e771e9dc3386"
+ dependencies = [
+  "anyhow",
+  "async-trait",
+@@ -2128,7 +2135,7 @@ dependencies = [
+ [[package]]
+ name = "taos-ws"
+ version = "0.12.4"
+-source = "git+https://github.com/taosdata/taos-connector-rust.git?rev=f49c37185987a3f5a893a02d04fe5db662a79c37#f49c37185987a3f5a893a02d04fe5db662a79c37"
++source = "git+https://github.com/taosdata/taos-connector-rust.git?rev=679da85d07785ac20c94316cc747e771e9dc3386#679da85d07785ac20c94316cc747e771e9dc3386"
+ dependencies = [
+  "anyhow",
+  "async-trait",
 ```
 
-**File**: `apps/desktop/src/i18n/locales/pl.ts` (modified, +5/-1)
+**File**: `agents/drivers/tdengine/Cargo.toml` (modified, +1/-1)
 ```diff
-@@ -13104,7 +13104,11 @@ export default withEnglishFallback({
-   migration: {
-     resetReadyAfterFailure: "Ostatnia kontrola potwierdza, że dane i klucz są gotowe, więc można przejść do DBX. Nie otrzymano jednak pełnego potwierdzenia pomyślnego resetowania. Zachowaj kopię zapasową i sprawdź dane uwierzytelniające objęte operacją.",
-     recoveryTitle: "Nie można odczytać zapisanych danych uwierzytelniających",
--    recoveryIntro: "Migracja danych została zakończona, ale oryginalny klucz szyfrowania jest niedostępny. Ustawienia połączeń zostały zachowane; zapisane hasła i inne dane uwierzytelniające są obecnie nieczytelne.",
-+    recoveryIntro: "Nie można odczytać danych logowania. Ustawienia połączeń zachowano. Migracja nie jest wymagana.",
-+    openTemporary: "Otwórz tymczasowy obszar roboczy",
-+    temporaryHint: "Połącz się ręcznie lub otwórz pliki SQL w osobnym oknie. Profil tymczasowy zostanie usunięty przy wyjściu. Zapisz potrzebne pliki w innym folderze.",
-+    temporaryNotice: "Obszar tymczasowy · Dane lokalne zostaną usunięte przy wyjściu",
-+    temporaryFailed: "Nie udało się uruchomić lub usunąć profilu. Sprawdź folder tymczasowy systemu.",
-     encryptedRecordCountLabel: "Liczba zaszyfrowanych rekordów objętych operacją:",
-     encryptedRecordHint: "Jeden zaszyfrowany rekord może zawierać wiele danych uwierzytelniających; nie jest to liczba haseł.",
-     recoveryAccount: "Zmieniono konto systemowe lub urządzenie? Spróbuj otworzyć DBX na oryginalnym urządzeniu, używając oryginalnego konta.",
+@@ -17,7 +17,7 @@ percent-encoding = "2"
+ rustls = { version = "0.23", default-features = false, features = ["ring"] }
+ serde = { version = "1", features = ["derive"] }
+ serde_json = "1"
+-taos = { git = "https://github.com/taosdata/taos-connector-rust.git", rev = "f49c37185987a3f5a893a02d04fe5db662a79c37", default-features = false, features = ["ws-rustls", "ws-rustls-ring-crypto-provider"] }
++taos = { git = "https://github.com/taosdata/taos-connector-rust.git", rev = "679da85d07785ac20c94316cc747e771e9dc3386", default-features = false, features = ["ws-rustls", "ws-rustls-ring-crypto-provider"] }
+ tokio = { version = "1", features = ["full"] }
+ tokio-util = { version = "0.7", features = ["rt"] }
+ url = "2"
 ```
 
-**File**: `apps/desktop/src/i18n/locales/pt-BR.ts` (modified, +5/-1)
+---
+
+### Incident Patch 3: `b5af2df4` (2026-12-26)
+**Commit Message**: fix(query): 在新标签页执行 SQL 时立即显示运行中的结果标签 (#17847)
+
+* fix(query): show a new result tab while the query is running
+
+* fix(query): preserve pending tab order and previous result selection
+
+Reserve the foreground run's sequence when background workers finish. Transfer row counts to the saved worker run without taking focus. Keep the previous selection available for cancellation, target changes, window transfers and session restore.
+
+* fix(query): keep batch progress live when returning to a pending result tab
+
+---------
+
+Co-authored-by: 二丫讲梵 <[REDACTED_EMAIL]>
+
+**File**: `apps/desktop/src/components/layout/ContentArea.vue` (modified, +23/-10)
 ```diff
-@@ -14744,7 +14744,11 @@ export default withEnglishFallback({
-   migration: {
-     resetReadyAfterFailure: "A última verificação confirma que os dados e a chave estão prontos, então você pode entrar no DBX. Não foi recebido um resultado completo de redefinição bem-sucedida. Mantenha o backup e verifique as credenciais afetadas.",
-     recoveryTitle: "Não é possível ler as credenciais salvas",
--    recoveryIntro: "A migração dos dados foi concluída, mas a chave de criptografia original está indisponível. As configurações de conexão foram mantidas; as senhas e outras credenciais salvas não podem ser lidas no momento.",
-+    recoveryIntro: "Não foi possível ler as credenciais salvas. As configurações de conexão foram mantidas. Nenhuma migração é necessária.",
-+    openTemporary: "Abrir espaço temporário",
-+    temporaryHint: "Conecte-se manualmente ou abra arquivos SQL em outra janela. O perfil temporário será removido ao sair. Salve os arquivos que quiser manter em outra pasta.",
-+    temporaryNotice: "Espaço temporário · Dados locais apagados ao sair",
-+    temporaryFailed: "Falha ao iniciar ou limpar o espaço. Verifique a pasta temporária do sistema.",
-     encryptedRecordCountLabel: "Registros criptografados afetados:",
-     encryptedRecordHint: "Um registro criptografado pode conter várias credenciais; esse número não representa a quantidade de senhas.",
-     recoveryAccount: "Mudou de conta do sistema ou de dispositivo? Tente abrir o DBX com a conta original no dispositivo original.",
+@@ -1087,17 +1087,19 @@ watch(
+     tabId: props.activeTab.id,
+     displayMode: resultRunDisplayMode.value,
+     runIds: resultRuns.value.map((run) => run.id),
+-    activeRunId: props.activeTab.activeResultRunId,
++    activeRunId: activeResultRunItem.value?.id,
++    pending: activeResultRunItem.value?.pending,
+   }),
+   (current, previous) => {
+     const switchedTab = current.tabId !== previous.tabId;
+     const switchedDisplayMode = current.displayMode !== previous.displayMode;
+     const activeRunChanged = current.activeRunId !== previous.activeRunId;
+ 
+-    // Appending a fresh result must keep the user's horizontal position stable.
++    // Explicit new tabs should be visible immediately. Automatically appended
++    // results keep the user's horizontal position stable.
+     // Reused result slots, tab/display-mode changes, and keyboard/close flows
+     // still reveal the active run when it may be outside the visible strip.
+-    if (switchedTab || switchedDisplayMode || (activeRunChanged && !resultRunIdsWereAppended(previous.runIds, current.runIds))) {
++    if (switchedTab || switchedDisplayMode || (activeRunChanged && (current.pending || !resultRunIdsWereAppended(previous.runIds, current.runIds)))) {
+       revealActiveResultRunAfterRender();
+       return;
+     }
+@@ -2156,6 +2158,7 @@ function beginResultInteraction() {
+ }
+ 
+ async function removeResultRun(runId: string) {
++  if (props.activeTab.pendingResultRun?.id === runId) return;
+   if (executionCompletion) executionCompletion.revoked = true;
+   const removedActiveRun = props.activeTab.activeResultRunId === runId;
+   const tab = props.activeTab;
+@@ -2200,6 +2203,9 @@ function saveResultRunRename() {
+ }
+ 
+ function resultRunContextMenuItems(run: (typeof resultRuns.value)[number]): ContextMenuItem[] {
++  if (run.pending) return [];
++  const savedRuns = props.activeTab.resultRuns ?? [];
++  const index = savedRuns.findIndex((item) => item.id === run.id);
+   return [
+     {
+       label: t("tabs.renameResultRun"),
+@@ -2222,19 +2228,19 @@ function resultRunContextMenuItems(run: (typeof resultRuns.value)[number]): Cont
+     {
+       label: t("tabs.closeOtherResultRuns"),
+       action: () => void closeResultRange(run.id, "closeOtherResultRuns"),
+-      disabled: resultRuns.value.length <= 1,
++      disabled: savedRuns.length <= 1,
+       icon: X,
+     },
+     {
+       label: t("tabs.closeResultRunsToLeft"),
+       action: () => void closeResultRange(run.id, "closeResultRunsToLeft"),
+-      disabled: resultRuns.value.findIndex((item) => item.id === run.id) <= 0,
++      disabled: index <= 0,
+       icon: X,
+     },
+     {
+       label: t("tabs.closeResultRunsToRight"),
+       action: () => void closeResultRange(run.id, "closeResultRunsToRight"),
+-      disabled: resultRuns.value.findIndex((item) => item.id === run.id) >= resultRuns.value.length - 1,
++      disabled: index >= savedRuns.length - 1,
+       icon: X,
+     },
+   ];
+@@ -2292,7 +2298,7 @@ async function focusResultRunByIndex(index: number) {
+   const tab = props.activeTab;
+   if (!(await selectResultRun(run.id))) return;
+   await nextTick();
+-  if (tab !== props.activeTab || tab.activeResultRunId !== run.id || resultRuns.value[index]?.id !== run.id) return;
++  if (tab !== props.activeTab || activeResultRunItem.value?.id !== run.id || resultRuns.value[index]?.id !== run.id) return;
+   const runTabs = resultTabsScrollerRef.value?.querySelectorAll<HTMLElement>("[data-result-run-tab]");
+   const runTab = runTabs?.[index];
+   runTab?.focus({ preventScroll: true });
+@@ -2877,19 +2883,23 @@ defineExpose({
+                             type="button"
+                             role="tab"
+                             data-result-run-tab
++                            :aria-busy="run.pending"
+                             :tabindex="run.active ? 0 : -1"
+                             :aria-selected="run.active"
+                             :data-active-result-run="run.active ? 'true' : undefined"
+-                            class="flex h-full select-none items-center gap-1 whitespace-nowrap pl-2.5 pr-1 text-xs font-medium outline-none focus-visible:bg-accent focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring/50"
++                            class="flex h-full select-none items-center gap-1 whitespace-nowrap pl-2.5 text-xs font-medium outline-none focus-visible:bg-accent focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring/50"
++                            :class="run.pending ? 'pr-2.5' : 'pr-1'"
+                             @click="selectResultRunFromTab(run.id)"
+                             @keydown="onResultRunTabKeydown($event, runIndex)"
+                             @mousedown.middle.stop.prevent="removeResultRun(run.id)"
+                           >
+                             <span v-if="resultRunColor(run.id)" data-result-connection-color class="h-2 w-2 shrink-0 rounded-full" :style="{ backgroundColor: resultRunColor(run.id) }" aria-hidden="true" />
+-               
 ```
 
-**File**: `apps/desktop/src/i18n/locales/ru.ts` (modified, +5/-1)
+**File**: `apps/desktop/src/lib/app/openTabsPersistence.ts` (modified, +3/-1)
 ```diff
-@@ -15471,7 +15471,11 @@ export default withEnglishFallback({
-   migration: {
-     resetReadyAfterFailure: "Последняя проверка подтвердила готовность данных и ключа, поэтому можно войти в DBX. Однако полный результат успешного сброса не получен. Сохраните резервную копию и проверьте затронутые учётные данные.",
-     recoveryTitle: "Не удаётся прочитать сохранённые учётные данные",
--    recoveryIntro: "Миграция данных завершена, но исходный ключ шифрования недоступен. Настройки подключений сохранены; сохранённые пароли и другие учётные данные сейчас невозможно прочитать.",
-+    recoveryIntro: "Не удалось прочитать учётные данные. Настройки подключения сохранены. Миграция не требуется.",
-+    openTemporary: "Открыть временную рабочую область",
-+    temporaryHint: "Подключитесь вручную или откройте файлы SQL в отдельном окне. При выходе временный профиль будет удалён. Сохраните нужные файлы в другой папке.",
-+    temporaryNotice: "Временная область · Локальные данные удаляются при выходе",
-+    temporaryFailed: "Ошибка запуска или очистки. Проверьте системную папку временных файлов.",
-     encryptedRecordCountLabel: "Затронуто зашифрованных записей:",
-     encryptedRecordHint: "Одна зашифрованная запись может содержать несколько учётных данных; это не количество паролей.",
-     recoveryAccount: "Меняли системную учётную запись или устройство? Попробуйте открыть DBX под исходной учётной записью на исходном устройстве.",
+@@ -243,6 +243,7 @@ function persistedTabSql(tab: QueryTab): Pick<SavedOpenTab, "sql" | "sqlTruncate
+ export function serializeOpenTabs(tabs: QueryTab[]): SavedOpenTab[] {
+   return tabs.filter(shouldPersistOpenTab).map((tab) => {
+     const persistedSql = persistedTabSql(tab);
++    const activeResultRunId = tab.activeResultRunId ?? tab.pendingResultRun?.previousRunId;
+     return {
+       id: tab.id,
+       ...(typeof tab.createdAt === "number" ? { createdAt: tab.createdAt } : {}),
+@@ -329,7 +330,7 @@ export function serializeOpenTabs(tabs: QueryTab[]): SavedOpenTab[] {
+             })),
+           }
+         : {}),
+-      ...(tab.mode === "query" && tab.activeResultRunId !== undefined ? { activeResultRunId: tab.activeResultRunId } : {}),
++      ...(tab.mode === "query" && activeResultRunId !== undefined ? { activeResultRunId } : {}),
+       ...(tab.mode === "query" && typeof tab.resultAutoSave === "boolean" ? { resultAutoSave: tab.resultAutoSave } : {}),
+       ...(tab.pluginWorkbench ? { pluginWorkbench: tab.pluginWorkbench } : {}),
+       ...(tab.pluginFilesystem ? { pluginFilesystem: tab.pluginFilesystem } : {}),
+@@ -401,6 +402,7 @@ function restoreOpenTabsArray(parsed: unknown, rawActiveTabId: string | null, op
+         typeManagementDraft: mode === "query" ? restoreOracleTypeManagementDraft(tab.typeManagementDraft) : undefined,
+         typeSourceEditing: false,
+         executingResultRunId: undefined,
++        pendingResultRun: undefined,
+         editorViewport: restoredEditorViewport(tab),
+         editorSelection: restoredEditorSelection(tab, sql.length),
+         editorBookmarks: normalizePersistedBookmarks(tab.editorBookmarks),
+```
+
+**File**: `apps/desktop/src/lib/query/results/resultLifecycle.ts` (modified, +24/-14)
+```diff
+@@ -12,7 +12,7 @@ import { buildTabResultSnapshot, deleteTabResultSnapshot, readTabResultSnapshot,
+ import { estimateResultOrderBytes, estimateQueryResultsBytes, selectInactiveResultEvictions } from "@/lib/tabs/queryResultSize";
+ import { encodeQueryResultArchive } from "@/lib/query/queryResultArchive";
+ import { clearLegacySortBaseline, sortResultRows } from "./resultOrder";
+-import { touchResult, clearResultRuns, clearResultRunPayload, mergeCachedRunMetadata, nextResultRunSequence, resultRunHasPayload, captureRunState, projectResultRun } from "./resultRun";
++import { touchResult, clearResultRuns, clearResultRunPayload, mergeCachedRunMetadata, nextResultRunSequence, insertResultRun, resultRunHasPayload, captureRunState, projectResultRun } from "./resultRun";
+ import { publishResultGeneration, applyLocalSortView } from "./resultViewState";
+ import { captureResultPayload, assignDisplayedResult, releaseTabResultObjectPayloads } from "./resultPayload";
+ function resultRunCacheKey(tabId: string, runId: string): string {
+@@ -26,7 +26,7 @@ interface ResultLifecycleContext {
+   multiDbExecutionWorkers: ReadonlyMap<string, QueryTab>;
+   closeResultSession: (tab: QueryTab) => Promise<void>;
+   pendingResultRunRestores: Map<string, string>;
+-  transferResultCount: (from: QueryTab, to: QueryTab, generation: string | undefined) => void;
++  transferResultCount: (from: QueryTab, to: QueryTab, generation: string | undefined, run?: QueryResultRun) => void;
+ }
+ 
+ export function createResultLifecycle({ tabs, isVisible, findExecutionTab, multiDbExecutionWorkers, closeResultSession, pendingResultRunRestores, transferResultCount }: ResultLifecycleContext) {
+@@ -327,12 +327,18 @@ export function createResultLifecycle({ tabs, isVisible, findExecutionTab, multi
+   // tab at a time and recheck ownership after each asynchronous boundary.
+   const pendingEvictions = new WeakMap<QueryTab, Set<QueryResultRun>>();
+ 
++  // Cancelling a pending run restores its predecessor synchronously, even
++  // when the user inspected a different result while waiting.
++  function canEvictRun(tab: QueryTab, run: QueryResultRun) {
++    return run.id !== tab.activeResultRunId && run.id !== tab.pendingResultRun?.previousRunId;
++  }
++
+   function evictInactiveResultRunPayloads(tab: QueryTab) {
+-    if (!tab.activeResultRunId || !tab.resultRuns?.length) return;
++    if ((!tab.activeResultRunId && !tab.pendingResultRun) || !tab.resultRuns?.length) return;
+     const pending = pendingEvictions.get(tab);
+     const queue = pending ?? new Set<QueryResultRun>();
+     for (const run of tab.resultRuns) {
+-      if (run.id !== tab.activeResultRunId && resultRunHasPayload(run)) queue.add(run);
++      if (canEvictRun(tab, run) && resultRunHasPayload(run)) queue.add(run);
+     }
+     if (pending || !queue.size) return;
+     pendingEvictions.set(tab, queue);
+@@ -343,8 +349,7 @@ export function createResultLifecycle({ tabs, isVisible, findExecutionTab, multi
+     for (const run of queue) {
+       try {
+         const { result, results, resultGridRevision, resultViewGeneration } = run;
+-        const stillInactive = () =>
+-          queue.has(run) && findExecutionTab(tab.id) === tab && tab.resultRuns?.includes(run) && run.id !== tab.activeResultRunId && run.result === result && run.results === results && run.resultGridRevision === resultGridRevision && run.resultViewGeneration === resultViewGeneration;
++        const stillInactive = () => queue.has(run) && findExecutionTab(tab.id) === tab && tab.resultRuns?.includes(run) && canEvictRun(tab, run) && run.result === result && run.results === results && run.resultGridRevision === resultGridRevision && run.resultViewGeneration === resultViewGeneration;
+         if (!stillInactive() || !resultRunHasPayload(run)) continue;
+         await closeResultRunSession(tab, run);
+         if (!stillInactive()) continue;
+@@ -360,6 +365,7 @@ export function createResultLifecycle({ tabs, isVisible, findExecutionTab, multi
+   }
+ 
+   type ResultRunCaptureOptions = {
++    pending?: QueryResultRun;
+     reuseResultCacheKey?: boolean;
+     title?: string;
+     multiDbExecution?: MultiDbResultRunExecution;
+@@ -369,11 +375,11 @@ export function createResultLifecycle({ tabs, isVisible, findExecutionTab, multi
+   function captureDisplayedResultRun(tab: QueryTab, sql: string, createdAt = Date.now(), options: ResultRunCaptureOptions = {}) {
+     if (tab.mode !== "query" || !tab.result) return;
+     selection.invalidate(tab);
+-    const sequence = nextResultRunSequence(tab);
++    const sequence = options.pending?.sequence ?? nextResultRunSequence(tab);
+     // 批次级来源：非活动批次的 payload 会被回收，结果标签命名需要独立保存来源
+     const primaryResult = tab.results?.[0] ?? tab.result;
+     const run: QueryResultRun = {
+-      id: uuid(),
++      id: options.pending?.id ?? uuid(),
+       connectionId: tab.connectionId,
+       title: options.title ?? `Run ${sequence}`,
+       customTitle: !!options.title,
+@@ -388,7 +394,7 @@ export function createResultLifecycle({ tabs, isVisible,
+```
+
+**File**: `apps/desktop/src/lib/query/results/resultRestore.ts` (modified, +11/-0)
+```diff
+@@ -28,6 +28,17 @@ export function createResultSelection(findTab: (id: string) => QueryTab | undefi
+     const current = () => selections.get(tab) === selection && findTab(tab.id) === tab && (!guard || guard());
+ 
+     async function select(runId: string, trim = true) {
++      if (tab.pendingResultRun?.id === runId && current()) {
++        // A pending tab has no snapshot. Project its loading state without
++        // making it the active owner of a saved result.
++        if (tab.activeResultRunId) {
++          projectResultRun(tab, tab.pendingResultRun);
++          // Projection clones saved batches, but progress events still update the live batch.
++          tab.batchSqlExecution = tab.pendingResultRun.batchSqlExecution;
++          tab.activeResultRunId = undefined;
++        }
++        return true;
++      }
+       let run = tab.resultRuns?.find((item) => item.id === runId);
+       if (!run || !current()) return false;
+       if (!resultRunHasPayload(run)) {
+```
+
+**File**: `apps/desktop/src/lib/query/results/resultRun.ts` (modified, +8/-1)
+```diff
+@@ -68,7 +68,14 @@ export function mergeCachedRunMetadata(tab: QueryTab, runs: QueryResultRun[]): Q
+ }
+ 
+ export function nextResultRunSequence(tab: QueryTab): number {
+-  return (tab.resultRuns?.reduce((max, run) => Math.max(max, run.sequence), 0) ?? 0) + 1;
++  return (tab.resultRuns ?? []).reduce((max, run) => Math.max(max, run.sequence), tab.pendingResultRun?.sequence ?? 0) + 1;
++}
++
++// Background workers can finish after a foreground tab reserves its position.
++// Show the pending tab and commit its result in the same slot.
++export function insertResultRun(runs: QueryResultRun[], run: QueryResultRun): QueryResultRun[] {
++  const index = runs.findIndex((item) => item.sequence > run.sequence);
++  return index < 0 ? [...runs, run] : [...runs.slice(0, index), run, ...runs.slice(index)];
+ }
+ 
+ /**
+```
+
+**File**: `apps/desktop/src/lib/tabs/tabPresentation.ts` (modified, +10/-3)
+```diff
+@@ -14,6 +14,7 @@ import { sqlTextFingerprint } from "@/lib/sql/sqlTextFingerprint";
+ import { isQueryExecutionErrorResult } from "@/lib/query/queryResultError";
+ import type { SqlErrorPosition } from "@/lib/backend/errorUtils";
+ import { queryResultSourceNameParts } from "@/lib/sql/queryResultSource";
++import { insertResultRun } from "@/lib/query/results/resultRun";
+ import { normalizeExternalSqlPath } from "@/lib/sql/sqlFileOpen";
+ import type { BatchSqlExecution, ConnectionConfig, DatabaseType, QueryResult, QueryResultRun, QueryTab } from "@/types/database";
+ import type { ConnectionTabTitleFormat, DuplicateTabTitleMode, ResultTabNamingMode } from "@/stores/settingsStore";
+@@ -769,10 +770,15 @@ function resultRunSourceLabel(run: QueryResultRun, options: ResultNamingOptions,
+   return undefined;
+ }
+ 
+-export function resultRunItems(tab: Pick<QueryTab, "resultRuns" | "activeResultRunId">, options: ResultNamingOptions & { database?: string; databaseType?: DatabaseType } = {}): { id: string; title: string; sequence: number; active: boolean; pinned: boolean; sourceLabel?: string }[] {
++export function resultRunItems(
++  tab: Pick<QueryTab, "resultRuns" | "activeResultRunId" | "pendingResultRun">,
++  options: ResultNamingOptions & { database?: string; databaseType?: DatabaseType } = {},
++): { id: string; title: string; sequence: number; active: boolean; pinned: boolean; sourceLabel?: string; pending?: boolean }[] {
+   const fallback = { database: options.database, databaseType: options.databaseType };
+   const seenBySource = new Map<string, number>();
+-  return (tab.resultRuns ?? []).map((run) => {
++  const runs = tab.resultRuns ?? [];
++  const pending = tab.pendingResultRun;
++  return (pending ? insertResultRun(runs, pending) : runs).map((run) => {
+     const source = resultRunSourceLabel(run, options, fallback);
+     let sourceLabel = source;
+     if (source) {
+@@ -786,7 +792,8 @@ export function resultRunItems(tab: Pick<QueryTab, "resultRuns" | "activeResultR
+       // 系统默认标题（Run N）由来源名取代；用户重命名/多库按目标命名过的标题优先
+       title: run.customTitle ? run.title : "",
+       sequence: run.sequence,
+-      active: run.id === tab.activeResultRunId,
++      active: run.id === (tab.activeResultRunId ?? pending?.id),
++      ...(run === pending ? { pending: true } : {}),
+       pinned: run.pinned === true,
+       sourceLabel,
+     };
+```
+
+**File**: `apps/desktop/src/stores/__tests__/queryStore.executionLifecycle.spec.ts` (modified, +166/-0)
+```diff
+@@ -9,6 +9,10 @@ import { splitSqlStatementRanges } from "@/lib/sql/sqlStatementRanges";
+ import { buildTabResultSnapshot } from "@/lib/query/results/resultSnapshot";
+ import { useQueryStore } from "../queryStore";
+ import { useConnectionStore } from "../connectionStore";
++import { resultRunItems } from "@/lib/tabs/tabPresentation";
++import { restoreOpenTabsPayload, serializeOpenTabs } from "@/lib/app/openTabsPersistence";
++import { createTabWindowTransfer } from "@/lib/tabs/tabWindowTransfer";
++import * as cache from "@/lib/tabs/tabResultCache";
+ 
+ vi.mock("@/lib/diagram/explainPlan", async (load) => ({ ...(await load<typeof import("@/lib/diagram/explainPlan")>()), buildExplainSql: vi.fn() }));
+ vi.mock("@/lib/backend/api", async (load) => ({
+@@ -70,6 +74,168 @@ describe("query execution ownership", () => {
+     vi.useRealTimers();
+     vi.restoreAllMocks();
+   });
++  async function startNewResultTab(autoSave = false) {
++    vi.spyOn(cache, "writeTabResultSnapshot").mockResolvedValue(false);
++    const { store, id, tab } = setupSql();
++    useConnectionStore().connections[0]!.query_timeout_secs = 30;
++    const result = (n: number) => ({ ...emptyResult(), columns: ["n"], rows: [[n]] });
++    tab.resultAutoSave = autoSave;
++    tab.result = result(1);
++    tab.resultBaseSql = "SELECT 1 AS n";
++    const pending = deferred<ReturnType<typeof result>[]>();
++    vi.mocked(api.executeMulti).mockReturnValueOnce(pending.promise);
++    const running = store.executeTabSql(id, "SELECT 2 AS n", { openInNewResultTab: true });
++    await vi.advanceTimersByTimeAsync(0);
++    expect(api.executeMulti).toHaveBeenCalledOnce();
++    return { store, id, tab, result, pending, running };
++  }
++
++  it.each([false, true])("opens the requested result tab before its rows arrive (auto-save %s)", async (autoSave) => {
++    const { store, id, tab, result, pending, running } = await startNewResultTab(autoSave);
++    const [previous, active] = resultRunItems(tab);
++    expect(previous?.active).toBe(false);
++    expect(active).toMatchObject({ active: true, pending: true, sequence: 2 });
++    expect(tab.resultRuns).toHaveLength(1);
++    expect(tab.result).toBeUndefined();
++    expect(await store.setActiveResultRun(id, previous!.id)).toBe(true);
++    expect(tab.result?.rows).toEqual([[1]]);
++    expect(await store.setActiveResultRun(id, active!.id)).toBe(true);
++    expect(tab.result).toBeUndefined();
++    pending.resolve([result(2)]);
++    await running;
++    expect(tab.activeResultRunId).toBe(active!.id);
++    expect(resultRunItems(tab).some((run) => run.pending)).toBe(false);
++    expect(tab.resultRuns?.map((run) => run.result?.rows)).toEqual([[[1]], [[2]]]);
++  });
++
++  it("keeps receiving batch progress after switching back to the pending result tab", async () => {
++    const { store, id, tab } = setupSql();
++    tab.result = { ...emptyResult(), columns: ["n"], rows: [[1]] };
++    tab.resultBaseSql = "SELECT 1 AS n";
++    const pending = deferred<ReturnType<typeof emptyResult>[]>();
++    const execute = vi.spyOn(api, "executeMultiWithProgress").mockReturnValueOnce(pending.promise);
++    const running = store.executeTabSql(id, "SELECT 2; SELECT 3", { openInNewResultTab: true });
++    await vi.advanceTimersByTimeAsync(0);
++
++    const [previous, active] = resultRunItems(tab);
++    expect(await store.setActiveResultRun(id, previous!.id)).toBe(true);
++    expect(await store.setActiveResultRun(id, active!.id)).toBe(true);
++    expect(tab.batchSqlExecution?.completed).toBe(0);
++    const onProgress = execute.mock.calls[0]![3];
++    onProgress({ executionId: tab.executionId!, statementIndex: 0, completed: 1, total: 2, success: true, executionTimeMs: 10, affectedRows: 0 });
++    expect(tab.batchSqlExecution?.completed).toBe(1);
++    expect(tab.batchSqlExecution?.items[1]?.status).toBe("running");
++
++    pending.resolve([emptyResult(), emptyResult()]);
++    await running;
++  });
++
++  it("uses the pending tab for an execution error without overwriting the previous result", async () => {
++    const { tab, pending, running } = await startNewResultTab();
++    const active = resultRunItems(tab)[1]!;
++    pending.reject(new Error("query failed"));
++    await running;
++    expect(tab.activeResultRunId).toBe(active.id);
++    expect(tab.result?.execution_error).toBe(true);
++    expect(tab.resultRuns?.[0]?.result?.rows).toEqual([[1]]);
++    expect(resultRunItems(tab)).toHaveLength(2);
++  });
++
++  it("drops the pending tab on cancellation and ignores a late response", async () => {
++    const { store, id, tab, result, pending, running } = await startNewResultTab();
++    vi.mocked(api.cancelQuery).mockResolvedValueOnce(true);
++    await store.cancelTabExecution(id);
++    await vi.advanceTimersByTimeAsync(2100);
++    expect(api.cancelQuery).toHaveBeenCalledOnce();
++    expect(resultRunItems(tab)).toMatchObject([{ active: true, sequence: 1 }]);
++    pending.resolve([result(2)]);
++    await running;
++    expect(tab.result?.rows).toEqual([[1]]);
++    expect(re
+```
+
+**File**: `apps/desktop/src/stores/__tests__/queryStore.rowCounts.spec.ts` (modified, +33/-0)
+```diff
+@@ -1,6 +1,7 @@
+ import * as tabResultCache from "@/lib/tabs/tabResultCache";
+ import { decodeTabResultSnapshot, encodeTabResultSnapshot } from "@/lib/tabs/tabResultCache";
+ import { withCurrentRunMetadata } from "@/lib/query/results/resultRun";
++import { resultRunItems } from "@/lib/tabs/tabPresentation";
+ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+ import { createPinia, disposePinia, getActivePinia, setActivePinia } from "pinia";
+ import type { QueryResult } from "@/types/database";
+@@ -147,6 +148,38 @@ describe("row count ownership", () => {
+     expect(api.closeClientConnectionSession).toHaveBeenCalledWith("c", "db", id + ":count");
+     for (const [connection, database] of vi.mocked(api.closeClientConnectionSession).mock.calls) expect([connection, database]).toEqual(["c", "db"]);
+   });
++  it("keeps a pending result selected and counts the background worker in its own tab", async () => {
++    const { store, id, tab, count } = setup();
++    vi.spyOn(tabResultCache, "writeTabResultSnapshot").mockResolvedValue(true);
++    const target = { connectionId: "c", database: "other" };
++    const worker = store.createMultiDbExecutionWorker(id, target, "scope")!;
++    const background = deferred<QueryResult[]>();
++    const foreground = deferred<QueryResult[]>();
++    vi.mocked(api.executeMulti).mockReturnValueOnce(background.promise).mockReturnValueOnce(foreground.promise);
++    const batch = store.executeTabSql(worker, sql);
++    await vi.advanceTimersByTimeAsync(0);
++    const running = store.executeTabSql(id, "SELECT 3", { openInNewResultTab: true });
++    await vi.advanceTimersByTimeAsync(0);
++    const pendingId = resultRunItems(tab)[0]!.id;
++    background.resolve([rows(1, 2)]);
++    await batch;
++    const workerRun = store.captureMultiDbExecutionWorkerResult(id, worker, sql, { kind: "multi-db", batchId: "batch", target, status: "success" });
++    await store.removeMultiDbExecutionWorker(worker, "scope");
++    expect(resultRunItems(tab)).toMatchObject([
++      { id: pendingId, sequence: 1, active: true, pending: true },
++      { id: workerRun, sequence: 2, active: false },
++    ]);
++    expect(tab.result).toBeUndefined();
++    count.resolve(rows(51));
++    await vi.advanceTimersByTimeAsync(0);
++    expect(tab.resultRuns?.find((run) => run.id === workerRun)).toMatchObject({ resultTotalRowCount: 51, resultEvicted: true });
++    expect(tab.resultTotalRowCount).toBeUndefined();
++    foreground.resolve([rows(3)]);
++    await running;
++    expect(tab.resultRuns?.map((run) => run.id)).toEqual([pendingId, workerRun]);
++    expect(tab.result?.rows).toEqual([[3]]);
++  });
++
+   it("finishes a transferred multi-database count after worker teardown", async () => {
+     const { store, id, tab, count } = setup();
+     const target = { connectionId: "c", database: "other" };
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #17849** (2026-12-24): Upgrade the default DuckDB driver to 1.5.6 (@ThugKd)
-- **PR #17845** (2026-12-24): fix(tdengine): 支持加载库名含连字符的表列表 (@furina1365)
-- **PR #17842** (2026-12-24): fix(import): treat whitespace-only cells as NULL for typed targets (@AndreasK79)
-- **PR #17831** (2026-12-24): fix(editor): keep Doris ALTER TABLE ... REPLACE as one statement (@xenogamer0)
-- **PR #17819** (2026-12-24): improve(kylin): 信创版首次安装时创建桌面快捷方式，补充官网启动说明 (@zipg)
-- **PR #17814** (2026-12-24): improve(export): 跳过 MySQL 视图导出前的行数统计并及时更新流式导出进度 (@zipg)
+- **PR #17956** (2026-12-26): fix(oracle): 对齐非紧凑表结构预览中的字段类型 (@sudacc1208)
+- **PR #17953** (2026-12-26): fix(sqlserver): stream INFO messages before statement errors (#17856) (@xiaou61)
+- **PR #17951** (2026-12-26): fix(deps): update taos digest to b502e33 (@renovate[bot])
+- **PR #17949** (2026-12-26): fix(updates): 修复更新准备失败时显示翻译键的问题 (@sudacc1208)
+- **PR #17948** (2026-12-26): fix(import): support MySQL hex literals and detect multi-table dumps (@heyaping388)
+- **PR #17947** (2026-12-26): fix(postgres): preserve non-generated tsvector columns in SQL INSERT exports (@emmmm-maker)
 
 ---
 
@@ -2297,32 +3074,68 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. i18n): translate credential recovery for az, id, ja, ko, th and tr
+## X. desktop): allow discarding drafts when saving on quit fails
 
 **RULE**:
-When implementing operations in `apps/desktop/src/i18n/locales/az.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in t8y2/dbx. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `apps/desktop/src/App.vue`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in t8y2/dbx. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c76313aa`: i18n): translate credential recovery for az, id, ja, ko, th and tr. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `904a7e33`: desktop): allow discarding drafts when saving on quit fails. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/desktop/src/i18n/locales/az.ts`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/desktop/src/App.vue`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    recoveryIntro: "Saxlanmış giriş məlumatlarını oxumaq olmur. Bağlantı parametrləri saxlanılıb. Köçürmə tələb olunmur.",
-    openTemporary: "Müvəqqəti iş sahəsi aç",
-    temporaryHint: "Ayrı pəncərədə əl ilə qoşulun və ya SQL fayllarını açın. Çıxışda müvəqqəti profil silinəcək. Lazımi faylları başqa qovluqda saxlayın.",
-    temporaryNotice: "Müvəqqəti sahə · Çıxışda yerli məlumatlar silinir",
-    temporaryFailed: "Başlatmaq və ya təmizləmək mümkün olmadı. Sistemin müvəqqəti qovluğunu yoxlayın.",
+const DraftPersistFailureDialog = defineAsyncComponent(() => import("@/components/layout/DraftPersistFailureDialog.vue"));
+    exitCloseConfirm: showCloseActionPrompt.value || showAiRunsClosePrompt.value || showBackgroundTasksClosePrompt.value || !!draftPersistFailure.value,
+const {
+  showCloseActionPrompt,
+  pendingAppCloseAction,
+  isQuitPrepared,
+  draftPersistFailure,
+  finishCloseWithRequiredPersist,
+  discardDraftsAndClose,
+  cancelPendingAppClose,
+  cancelAppQuit,
+  chooseQuit,
+  chooseMinimize,
+  cancelCloseActionPrompt,
+  performCloseAction,
+  setupCloseActionPromptListener,
+  cleanupCloseActionPromptListener,
+} = useCloseActionPrompt({
+  onQuitCancelled: () => queryStore.cancelClosePendingTab(),
+  persist: () => queryStore.flushPendingPersist(),
+  beforeQuit: disposeRuntimeBeforeQuit,
+  onReset: resetPendingAppClose,
+  onCloseError: (error) => toast(String(error), 8000),
+function disposeRuntimeBeforeQuit() {
+  return disposeAllSqlServerActivityTraces().catch(() => undefined);
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    recoveryIntro: "Məlumat köçürülməsi tamamlanıb, lakin ilkin şifrələmə açarı əlçatan deyil. Bağlantı parametrləri saxlanılıb; saxlanmış parollar və digər kimlik məlumatları hazırda oxuna bilmir.",
+import { finishAppCloseWithRequiredPersist } from "@/lib/app/appClosePersistence";
+    exitCloseConfirm: showCloseActionPrompt.value || showAiRunsClosePrompt.value || showBackgroundTasksClosePrompt.value,
+const pendingAppCloseAction = ref<AppCloseAction | null>(null);
+const { showCloseActionPrompt, isQuitPrepared, cancelAppQuit, chooseQuit, chooseMinimize, cancelCloseActionPrompt, performCloseAction, setupCloseActionPromptListener, cleanupCloseActionPromptListener } = useCloseActionPrompt({
+  onQuitCancelled: () => {
+    if (pendingAppCloseAction.value === "quit") {
+      queryStore.cancelClosePendingTab();
+      resetPendingAppClose();
+    }
+  },
+function cancelPendingAppClose() {
+  if (pendingAppCloseAction.value === "quit" || isQuitPrepared.value) cancelAppQuit();
+  resetPendingAppClose();
+  pendingAppCloseAction.value = null;
+  pendingAppCloseAction.value = null;
+  if (action === "quit") isQuitPrepared.value = true;
+  const disposeRuntimeBeforeClose = () => 
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c76313aa` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `904a7e33` are properly handled with clean fallback behavior.

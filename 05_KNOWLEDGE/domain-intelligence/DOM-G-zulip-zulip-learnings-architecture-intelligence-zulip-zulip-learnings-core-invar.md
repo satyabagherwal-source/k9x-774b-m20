@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-26T12:30:48.959Z",
+  "timestamp": "2026-12-26T13:40:52.613Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-zulip-zulip-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [zulip-zulip-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-26T12:30:48.959Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-26T13:40:52.613Z`  
 > **Learning ID**: `LEARN-EVO-zulip-zulip-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 69%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), K (Quality & Verification Intelligence), H (Technical Construction Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 60%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from zulip-zulip-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/zulip-zulip-learnings.md`  
 > **Source**: github ([https://github.com/zulip/zulip](https://github.com/zulip/zulip))  
-> **Source Version**: `4351355c`  
+> **Source Version**: `c34b9078`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-23T20:01:55.505Z  
+> **Timestamp**: 2026-12-26T13:40:34.212Z  
 > **Learning ID**: `learn-github-zulip-zulip`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/zulip-zulip-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/zulip/zulip](https://github.com/zulip/zulip))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-23T20:01:55.499Z  
+> **Harvest Timestamp**: 2026-12-26T13:40:34.207Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Zulip server and web application. Open-source team chat that helps teams stay productive and focused.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: package.json, pyproject.toml, README.md
-- **Stars / Engagement**: 26542 stars
+- **Stars / Engagement**: 26559 stars
 
 ---
 
@@ -1238,11 +1238,14 @@ def check_rabbitmq_queues() -> None:
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #41104** (2026-12-22): **puppeteer: Avoid requiring DNS for zulipdev.com during tests.**
-  *Symptoms*: This allows the Puppeteer test runner and Chromium tests to resolve `zulipdev.com` and its subdomains locally when running without internet access, without needing to modify `/etc/hosts` or run setup scripts as root.  - Connects directly to `127.0.0.1:9981` with explicit `Host` headers in `server_is_up()` (`tools/lib/test_server.py`) and the `/flush_caches` request (`tools/test-js-with-puppeteer`) so startup and cache resets no longer block on public DNS. - Passes `--host-resolver-rules=MAP zulipdev.com 127.0.0.1,MAP *.zulipdev.com 127.0.0.1` to Chromium in `ensure_browser()` (`web/e2e-tests/lib/common.ts`), guarded by `!is_firefox`.  Difference from the earlier discussion on the issue: instead of adding a root-only script to edit `/etc/hosts` in Vagrant/Droplets, this keeps DNS resolution self-contained inside the test runner and Chromium, so it works in any environment (including developer laptops offline).  Note: Firefox still uses system DNS resolution because `--host-resolver-rules` is Chromium-specific.  Fixes: #12599  **How changes were tested:**  - Ran `python -m py_compile tools/lib/test_server.py tools/test-js-with-puppeteer` (exit code 0). - Full Puppeteer/TypeScript E2E suite was not run locally in this environment; relying on CI to verify the full Puppeteer run.  **Screenshots and screen captures:**  Not applicable (test runner tooling only).  <details> <summary>Self-review checklist</summary>  - [x] [Self-reviewed](https://zulip.readthedocs.io/en/latest/contribu
+- **Issue #41141** (2026-12-25): **[ bug] IndexError when a PR title or tag name is empty · Issue #40842 · zulip/zulip during repeated runs**
+  *Symptoms*: **Zulip Server and web app version:**  Local development
+  **Post-Mortem & Fix Analysis**:
+  > @zulipbot  claim 
+  > @spacesyntaxwho You have attempted to claim an issue without the label "help wanted". To learn how to pick up issues, please work through all the "Prior to picking up your first issue" sections of the [Zulip contributor guide](https://zulip.readthedocs.io/en/latest/contributing/index.html).  Please be mindful that attempting to claim issues that aren't available wastes time for other Zulip community members.  <!-- claimBlock --> 
 
-- **Issue #41098** (2026-12-20): **[ai] markdown: Don't autolink invalid email-like strings.**
-  *Symptoms*: Fixes: #14518  The bare-email autolinker accepted any final dot-separated component, so strings like `core-js@2.6.11` and `test@1.0` rendered as `mailto:` links. An explicit `mailto:` prefix was also left as plain text in front of the linked address.  Require the email domain to end in a valid TLD, matching how bare domain URLs are autolinked, and include an optional `mailto:` prefix in the link.  **How changes were tested:**  - [x] `./tools/test-backend zerver.tests.test_markdown` (182 tests passed) - [x] `ruff check` and `ruff format --check` on the changed file  <details> <summary>Self-review checklist</summary>  - [x] [Self-reviewed](https://zulip.readthedocs.io/en/latest/contributing/code-reviewing.html#how-to-review-code) the changes for clarity and maintainability       (variable names, code reuse, readability, etc.). - [x] Followed the [AI use policy](https://zulip.readthedocs.io/en/latest/contributing/contributing.html#ai-use-policy-and-guidelines).  Communicate decisions, questions, and potential concerns.  - [x] Explains differences from previous plans (e.g., issue description). - [x] Highlights technical choices and bugs encountered. - [x] Calls out remaining decisions and concerns. - [x] Automated tests verify logic where appropriate.  Individual commits are ready for review (see [commit discipline](https://zulip.readthedocs.io/en/latest/contributing/commit-discipline.html)).  - [x] Each commit is a coherent idea. - [x] Commit message(s) explain reasoning and mot
+- **Issue #41129** (2026-12-25): **[ai] echo: Fix duplicate copy of a just-sent message.**
+  *Symptoms*: <!-- claude-projects-attribution: {"github_login":"amanagr"} -->  Fixes: #21921  A message we just sent could show up twice in a view, with the same ID on both copies. The steps are:  1. The web app shows the local echo under a temporary ID, such as `1000.01`. 2. A `GET /messages` response includes the same message under its server ID, before the send response or the message event has arrived. The IDs differ, so both copies stay in the list. 3. The local echo gets its server ID, and the list now has two messages with that ID.  This drops the fetched copy in step 3. It also makes lists that only have the fetched copy use the object that `message_store` keeps, so that later edits reach them.  **Technical choices and concerns:**  - An earlier attempt, #38735, deduplicated when messages are added to a list. That can't catch this case, because the IDs still differ then. - Between steps 2 and 3, both copies are still briefly visible. We can't tell that they are the same message until we learn its server ID. - The local echo is kept, rather than the fetched copy, because `message_store` already keeps it. The message's event arrives later and updates its content and flags.  **How changes were tested:**  - [x] New node tests run all five possible orders of the fetch, the send response and the message event, using the real `echo`, `message_store` and `MessageListData` code. They fail without this fix. - [x] The existing node tests for `echo`, `compose` and the message list, event, fetc
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1259,256 +1262,717 @@ def check_rabbitmq_queues() -> None:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4351355c` (2026-12-21)
-**Commit Message**: webhooks/github: Add option to omit repository name from topics.
+### Incident Patch 1: `b49387ab` (2026-11-09)
+**Commit Message**: message_edit, message_delete: Fix time limits under client clock skew.
 
-The repository name is redundant in channels dedicated to a single
-repository. The option is enabled by default, to preserve the existing
-topics. Topics that consist only of the repository name are unaffected.
+The web app decided whether a message was still within the realm's
+limits for editing, moving, and deleting by comparing the message's
+server-generated timestamp against the client's clock. A client
+whose clock ran fast hid these options early, even though the server
+would still accept them. One whose clock ran slow kept offering them
+past the deadline, and the server then rejected them.
 
-Fixes #40991.
+These checks now use the estimate of the server's clock. Locally
+echoed messages are timestamped with it too, so that a message just
+sent is held to the same limits before the server's timestamp
+arrives. Its displayed time also no longer jumps by the clock
+difference then.
 
-**File**: `zerver/lib/integrations.py` (modified, +5/-0)
+Fixes #21717.
+
+Co-authored-by: VishvakR <[REDACTED_EMAIL]>
+Co-Authored-By: Aman Agrawal <[REDACTED_EMAIL]>
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `web/src/echo.ts` (modified, +2/-1)
 ```diff
-@@ -669,6 +669,11 @@ def is_enabled_in_catalog(self) -> bool:
-                 label="Include repository name in the notifications",
-                 input_type="checkbox",
-             ),
-+            WebhookUrlOption(
-+                name="include_repository_name_in_topic",
-+                label="Include repository name in topics",
-+                input_type="checkbox_enabled",
-+            ),
-             WebhookUrlOption(
-                 name="include_emoji_indicators",
-                 label="Include emoji indicators in the notifications",
+@@ -31,6 +31,7 @@ import * as pm_list from "./pm_list.ts";
+ import * as recent_view_data from "./recent_view_data.ts";
+ import * as rows from "./rows.ts";
+ import * as sent_messages from "./sent_messages.ts";
++import * as server_time from "./server_time.ts";
+ import {current_user} from "./state_data.ts";
+ import * as stream_data from "./stream_data.ts";
+ import * as stream_list from "./stream_list.ts";
+@@ -281,7 +282,7 @@ export function insert_local_message(
+         sender_email: people.my_current_email(),
+         sender_full_name: people.my_full_name(),
+         avatar_url: people.small_avatar_url_for_person(current_user),
+-        timestamp: Date.now() / 1000,
++        timestamp: server_time.now(),
+         local_id: local_id_float.toString(),
+         locally_echoed: true,
+         id: local_id_float,
 ```
 
-**File**: `zerver/webhooks/github/doc.md` (modified, +3/-0)
+**File**: `web/src/message_delete.ts` (modified, +2/-1)
 ```diff
-@@ -20,6 +20,9 @@ Get GitHub notifications in Zulip!
-     - Which branches you'll receive notifications from.
-     - Whether to exclude notifications from private repositories.
-     - Whether to include the repository name in the notifications.
-+    - Whether to include the repository name in topics. Recommended if the
-+      channel receives notifications from multiple repositories, since most
-+      messages don't include the repository name.
-     - Whether to include emoji indicators in the notifications.
-     - Whether to use a concise message format for edited issue, pull request,
-       and discussion notifications.
+@@ -8,6 +8,7 @@ import * as dialog_widget from "./dialog_widget.ts";
+ import {$t, $t_html} from "./i18n.ts";
+ import type {Message} from "./message_store.ts";
+ import * as people from "./people.ts";
++import * as server_time from "./server_time.ts";
+ import * as settings_data from "./settings_data.ts";
+ import {realm} from "./state_data.ts";
+ import * as stream_data from "./stream_data.ts";
+@@ -80,7 +81,7 @@ export function get_deletability(message: Message): boolean {
+     }
+ 
+     if (
+-        realm.realm_message_content_delete_limit_seconds + (message.timestamp - Date.now() / 1000) >
++        realm.realm_message_content_delete_limit_seconds + (message.timestamp - server_time.now()) >
+         0
+     ) {
+         return true;
 ```
 
-**File**: `zerver/webhooks/github/tests.py` (modified, +29/-0)
+**File**: `web/src/message_edit.ts` (modified, +6/-5)
 ```diff
-@@ -4,6 +4,7 @@
+@@ -53,6 +53,7 @@ import * as resize from "./resize.ts";
+ import * as resolved_topic from "./resolved_topic.ts";
+ import * as rows from "./rows.ts";
+ import * as saved_snippets_ui from "./saved_snippets_ui.ts";
++import * as server_time from "./server_time.ts";
+ import * as settings_components from "./settings_components.ts";
+ import {current_user, realm} from "./state_data.ts";
+ import * as stream_data from "./stream_data.ts";
+@@ -142,7 +143,7 @@ export function is_topic_editable(message: Message, edit_limit_seconds_buffer =
+     return (
+         realm.realm_move_messages_within_stream_limit_seconds +
+             edit_limit_seconds_buffer +
+-            (message.timestamp - Date.now() / 1000) >
++            (message.timestamp - server_time.now()) >
+         0
+     );
+ }
+@@ -211,7 +212,7 @@ export function is_content_editable(message: Message, edit_limit_seconds_buffer
+         realm.realm_message_content_edit_limit_seconds === null ||
+         realm.realm_message_content_edit_limit_seconds +
+             edit_limit_seconds_buffer +
+-            (message.timestamp - Date.now() / 1000) >
++            (message.timestamp - server_time.now()) >
+             0
+     ) {
+         return true;
+@@ -224,7 +225,7 @@ export function remaining_content_edit_time(message: Message): number {
+         return 0;
+     }
+     const limit_seconds = realm.realm_message_content_edit_limit_seconds ?? Infinity;
+-    return limit_seconds + (message.timestamp - Date.now() / 1000);
++    return limit_seconds + (message.timestamp - server_time.now());
+ }
  
- from zerver.lib.message import truncate_topic
- from zerver.lib.test_classes import WebhookTestCase
-+from zerver.lib.webhooks.common import call_fixture_to_headers, standardize_headers
- from zerver.lib.webhooks.git import COMMITS_LIMIT
- from zerver.models import CustomProfileField
- from zerver.models.realms import get_realm
-@@ -910,6 +911,34 @@ def test_discussion_comment_edited_msg_concise(self) -> None:
-         expected_message = "sbansal1999 edited a [comment](https://github.com/sbansal1999/testing-gh/discussions/20#discussioncomment-6332416) on [discussion #20](https://github.com/sbansal1999/testing-gh/discussions/20)."
-         self.check_webhook("discussion_comment__edited", TOPIC_DISCUSSION_COMMENT, expected_message)
+ export function is_stream_editable(message: Message, edit_limit_seconds_buffer = 0): boolean {
+@@ -257,7 +258,7 @@ export function is_stream_editable(message: Message, edit_limit_seconds_buffer =
+     return (
+         realm.realm_move_messages_between_streams_limit_seconds +
+             edit_limit_seconds_buffer +
+-            (message.timestamp - Date.now() / 1000) >
++            (message.timestamp - server_time.now()) >
+         0
+     );
+ }
+@@ -272,7 +273,7 @@ export function remaining_message_move_time(message: Message): number {
+     }
  
-+    def test_topics_without_repository_name(self) -> None:
-+        self.url = self.build_webhook_url(include_repository_name_in_topic="false")
-+        self.subscribe(self.test_user, self.channel_name)
-+        expected_topic_names = {
-+            "discussion__created": "discussion #3: Tips for Writing Clear and Concise Commit ...",
-+            "discussion_comment": "discussion #20: Lets discuss",
-+            "pull_request__opened": "PR #1 Update the README with new information",
-+            "issues": "issue #2 Spelling error in the README file",
-+            "push__1_commit": "changes",
-+            "deployment": "Deployment on production",
-+            "gollum__wiki_pages": "wiki pages",
-+            "check_run__completed_success": "checks",
-+            # The repository name is the entire topic for this event.
-+            "release": TOPIC_REPO,
-+        }
-+        for fixture_name, expected_topic_name in expected_topic_names.items():
-+            with self.subTest(fixture_name=fixture_name):
-+                message = self.send_webhook_payload(
-+                    self.test_user,
-+                    self.url,
-+                    self.get_payload(fixture_name),
-+                    content_type="application/json",
-+                    **standardize_headers(
-+                        call_fixture_to_headers(self.webhook_dir_name, fixture_name)
-+                    ),
-+                )
-+                self.assertEqual(message.topic_name(), expected_topic_name)
+     const limit_seconds = realm.realm_move_messages_within_stream_limit_seconds ?? Infinity;
+-    return limit_seconds + (message.timestamp - Date.now() / 1000);
++    return limit_seconds + (message.timestamp - server_time.now());
+ }
+ 
+ export function stream_and_topic_exist_in_edit_history(
+```
+
+**File**: `web/tests/echo.test.cjs` (modified, +6/-1)
+```diff
+@@ -99,6 +99,7 @@ const echo = zrequire("echo");
+ const echo_state = zrequire("echo_state");
+ const people = zrequire("people");
+ const pm_conversations = zrequire("pm_conversations");
++const server_time = zrequire("server_time");
+ const {set_current_user, set_realm} = zrequire("state_data");
+ const stream_data = zrequire("stream_data");
+ const stream_topic_history = zrequire("stream_topic_history");
+@@ -491,6 +492,9 @@ run_test("update_message_lists", () => {
+ run_test("insert_local_message streams", ({override}) => {
+     const fake_now = 555;
+     clock.setSystemTime(new Date(fake_now * 1000));
++    // Local echoes are timestamped by the server's clock, which here
++    // is an hour ahead of the client's.
++    server_time.update_offset(fake_now + 3600, server_time.get_request_start());
+ 
+     const local_id_float = 101.01;
+ 
+@@ -509,7 +513,7 @@ run_test("insert_local_message streams", ({override}) => {
+     const insert_new_messages = (message_data) => {
+         const [message] = message_data.raw_messages;
+         assert.equal(message.display_recipient, "general");
+-        assert.equal(message.timestamp, fake_now);
++        assert.equal(message.timestamp, fake_now + 3600);
+         assert.equal(message.sender_email, "iago@zulip.com");
+         assert.equal(message.sender_full_name, "Iago");
+         assert.equal(message.sender_id, 123);
+@@ -530,6 +534,7 @@ run_test("insert_local_message streams", ({override}) => {
+     assert.ok(render_called);
+     assert.ok(get_topic_links_called);
+     assert.ok(insert_message_called);
++    server_time.clear_for_testing();
+ });
+ 
+ run_test("insert_local_message direct message", ({override}) => {
+```
+
+**File**: `web/tests/message_delete.test.cjs` (modified, +25/-1)
+```diff
+@@ -6,11 +6,12 @@ const {make_user_group} = require("./lib/example_group.cjs");
+ const {make_realm} = require("./lib/example_realm.cjs");
+ const {make_stream} = require("./lib/example_stream.cjs");
+ const {make_user, Role} = require("./lib/example_user.cjs");
+-const {mock_esm, zrequire} = require("./lib/namespace.cjs");
++const {clock, mock_esm, zrequire} = require("./lib/namespace.cjs");
+ const {run_test} = require("./lib/test.cjs");
+ const {page_params} = require("./lib/zpage_params.cjs");
+ 
+ const message_delete = zrequire("message_delete");
++const server_time = zrequire("server_time");
+ const stream_data = zrequire("stream_data");
+ const people = zrequire("people");
+ const {set_current_user, set_realm} = zrequire("state_data");
+@@ -221,3 +222,26 @@ run_test("get_deletability", ({override}) => {
+     message.sender_id = moderator.user_id;
+     assert.equal(message_delete.get_deletability(message), false);
+ });
 +
-     def test_comment_edited_unchanged_skipped(self) -> None:
-         self.check_webhook(
-             fixture_name="issue_comment__edited__unchanged",
++run_test("get_deletability uses the server's clock", ({override}) => {
++    override(realm, "realm_can_delete_own_message_group", everyone_group.id);
++    override(realm, "realm_can_delete_any_message_group", nobody_group.id);
++    override(realm, "realm_message_content_delete_limit_seconds", 600);
++    initialize_and_override_current_user(me.user_id, override);
++    const message = {sent_by_me: true, type: "private", timestamp: 5000};
++
++    // The server sent the message 50 seconds ago, by its clock, which
++    // is an hour behind the client's.
++    clock.setSystemTime((5050 + 3600) * 1000);
++    server_time.update_offset(5050, server_time.get_request_start());
++    assert.equal(message_delete.get_deletability(message), true);
++
++    // The server sent the message 650 seconds ago, by its clock, which
++    // is an hour ahead of the client's.
++    clock.setSystemTime((5650 - 3600) * 1000);
++    server_time.update_offset(5650, server_time.get_request_start());
++    assert.equal(message_delete.get_deletability(message), false);
++
++    server_time.clear_for_testing();
++    clock.reset();
++});
 ```
 
-**File**: `zerver/webhooks/github/view.py` (modified, +8/-2)
+**File**: `web/tests/message_edit.test.cjs` (modified, +46/-1)
 ```diff
-@@ -1036,7 +1036,9 @@ def is_merge_queue_push_event(payload: WildValue) -> bool:
-     return payload["ref"].tame(check_string).startswith("refs/heads/gh-readonly-queue/")
+@@ -3,11 +3,12 @@
+ const assert = require("node:assert/strict");
  
+ const {make_realm} = require("./lib/example_realm.cjs");
+-const {mock_esm, zrequire} = require("./lib/namespace.cjs");
++const {clock, mock_esm, zrequire} = require("./lib/namespace.cjs");
+ const {run_test} = require("./lib/test.cjs");
+ const {$} = require("./lib/zjquery.cjs");
  
--def get_topic_based_on_type(payload: WildValue, event: str) -> str:
-+def get_topic_based_on_type(
-+    payload: WildValue, event: str, include_repository_name_in_topic: bool
-+) -> str:
-     if "pull_request" in event:
-         topic_within_repository = TOPIC_WITH_PR_OR_ISSUE_INFO_WITHOUT_REPO_TEMPLATE.format(
-             type="PR",
-@@ -1085,6 +1087,9 @@ def get_topic_based_on_type(payload: WildValue, event: str) -> str:
-     else:
-         return get_repository_name(payload)
+ const message_edit = zrequire("message_edit");
++const server_time = zrequire("server_time");
+ const {set_current_user, set_realm} = zrequire("state_data");
  
-+    if not include_repository_name_in_topic:
-+        return topic_within_repository
+ const is_content_editable = message_edit.is_content_editable;
+@@ -190,6 +191,50 @@ run_test("is_stream_editable", ({override}) => {
+     assert.equal(message_edit.is_stream_editable(message), true);
+ });
+ 
++run_test("time limits use the server's clock", ({override}) => {
++    override(realm, "realm_allow_message_editing", true);
++    override(realm, "realm_message_content_edit_limit_seconds", 600);
++    override(realm, "realm_move_messages_within_stream_limit_seconds", 600);
++    override(realm, "realm_move_messages_between_streams_limit_seconds", 600);
++    override(current_user, "is_moderator", false);
++    override(stream_data, "is_stream_archived_by_id", () => false);
++    override(stream_data, "is_empty_topic_only_channel", () => false);
++    override(stream_data, "get_sub_by_id", () => ({}));
++    override(stream_data, "user_can_move_messages_within_channel", () => true);
++    override(stream_data, "user_can_move_messages_out_of_channel", () => true);
 +
-     separator = " " if event.startswith("discussion") else " / "
-     return f"{get_repository_name(payload)}{separator}{topic_within_repository}"
- 
-@@ -1194,6 +1199,7 @@ def api_github_webhook(
-     user_specified_topic: OptionalUserSpecifiedTopicStr = None,
-     ignore_private_repositories: Json[bool] = False,
-     include_repository_name: Json[bool] = False,
-+    include_repository_name_in_topic: Json[bool] = True,
-     include_emoji_indicators: Json[bool] = True,
-     concise_edit_format: Json[bool] = True,
- ) -> HttpResponse:
-@@ -1214,7 +1220,7 @@ def api_github_webhook(
-         # for events that are valid but not yet handled by us.
-         # See IGNORED_EVENTS, for example.
-         return json_success(request)
--    topic_name = get_topic_based_on_type(payload, event)
-+    topic_name = get_topic_based_on_type(payload, event, include_repository_name_in_topic)
- 
-     body_function = EVENT_FUNCTION_MAPPER[event]
- 
++    const message = {
++        sent_by_me: true,
++        submessages: [],
++        type: "stream",
++        stream_id: 1,
++        timestamp: 5000,
++    };
++
++    // The server sent the message 50 seconds ago, by its clock, which
++    // is an hour behind the client's.
++    clock.setSystemTime((5050 + 3600) * 1000);
++    server_time.update_offset(5050, server_time.get_request_start());
++    assert.equal(is_content_editable(message), true);
++    assert.equal(message_edit.is_topic_editable(message), true);
++    assert.equal(message_edit.is_stream_editable(message), true);
++    assert.equal(message_edit.remaining_content_edit_time(message), 550);
++    assert.equal(message_edit.remaining_message_move_time(message), 550);
++
++    // The server sent the message 650 seconds ago, by its clock, which
++    // is an hour ahead of the client's.
++    clock.setSystemTime((5650 - 3600) * 1000);
++    server_time.update_offset(5650, server_time.get_request_start());
++    assert.equal(is_content_editable(message), false);
++    assert.equal(message_edit.is_topic_editable(message), false);
++    assert.equal(message_edit.is_stream_editable(message), false);
++    assert.equal(message_edit.remaining_content_edit_time(message), 0);
++    assert.equal(message_edit.remaining_message_move_time(message), 0);
++
++    server_time.clear_for_testing();
++    clock.reset();
++});
++
+ run_test("stream_and_topic_exist_in_edit_history", () => {
+     // A message with no edit history should always return false;
+     // the message's current stream_id and topic are not compared
 ```
 
 ---
 
-### Incident Patch 2: `e265f99d` (2026-12-21)
-**Commit Message**: webhooks/github: Add the repository name to topics in one place.
+### Incident Patch 2: `7ced7cfe` (2026-12-22)
+**Commit Message**: claude: Fix a nonexistent setting in the node coverage skill.
 
-Each event now only determines the rest of its topic. This does not
-change any topics.
+The skill said that COVERAGE_EXCLUDE_LINES in tools/test-js-with-node
+excludes unreachable assertions. That setting has never existed, so an
+agent following the skill would leave those lines failing the coverage
+check. They need an istanbul ignore comment.
 
-This is preparation for adding an option to omit the repository name.
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
-**File**: `zerver/lib/webhooks/git.py` (modified, +1/-0)
+**File**: `.claude/skills/debug-node-coverage/SKILL.md` (modified, +3/-5)
 ```diff
-@@ -7,6 +7,7 @@
+@@ -29,8 +29,8 @@ uncovered line:
+ - **Testable code**: A branch or path that can be reached with the
+   right test input. Fix by adding tests.
+ - **Defensive/unreachable assertion**: Code like `assert(false, ...)`
+-  that exists only as a safety net. These are automatically excluded
+-  by `COVERAGE_EXCLUDE_LINES` in `tools/test-js-with-node`.
++  that exists only as a safety net. Nothing excludes these
++  automatically; see Step 4.
+ - **Code that is unreachable or otherwise not worth testing**:
+   Mark with `// istanbul ignore next` comments. Use sparingly.
  
- TOPIC_WITH_BRANCH_TEMPLATE = "{repo} / {branch}"
- TOPIC_WITH_PR_OR_ISSUE_INFO_TEMPLATE = "{repo} / {type} #{id} {title}"
-+TOPIC_WITH_PR_OR_ISSUE_INFO_WITHOUT_REPO_TEMPLATE = "{type} #{id} {title}"
- TOPIC_WITH_RELEASE_TEMPLATE = "{repo} / {tag} {title}"
+@@ -74,9 +74,7 @@ coverage output files to see whether it covered a target line.
+ ## Key files
  
- EMPTY_SHA = "0000000000000000000000000000000000000000"
+ - `tools/test-js-with-node` — Test runner, coverage enforcement,
+-  `EXEMPT_FILES` list, `COVERAGE_EXCLUDE_LINES` patterns
+-- `tools/coveragerc` — Python equivalent (for reference on pattern
+-  style)
++  `EXEMPT_FILES` list
+ - `web/tests/*.test.cjs` — All JS test files
+ - `var/node-coverage/` — Generated coverage reports (HTML viewable
+   at `http://zulipdev.com:9991/node-coverage/index.html`), but
 ```
 
-**File**: `zerver/webhooks/github/view.py` (modified, +14/-22)
+---
+
+### Incident Patch 3: `a85fa076` (2026-12-22)
+**Commit Message**: echo: Fix duplicate copy of a just-sent message.
+
+If a view was fetched after the server had saved a message we sent,
+but before the web app learned its server ID, that message appeared
+twice. This could happen when switching views just after sending.
+
+The IDs still differ when the fetched copy is added, so it can't be
+recognized as a duplicate at that point. When the local echo later
+got its server ID, the list ended up with two messages with the same
+ID, and both stayed until the view was rebuilt. Fix this by dropping
+the fetched copy at that point.
+
+Lists that only have the fetched copy also need to switch to the
+local echo's object, because that is the one that message_store
+updates for later edits. Nothing is lost by keeping the local echo,
+since the events for the message are still to come.
+
+Fixes #21921.
+
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
+
+**File**: `web/src/echo.ts` (modified, +16/-0)
 ```diff
-@@ -25,8 +25,7 @@
- )
- from zerver.lib.webhooks.git import (
-     CONTENT_MESSAGE_TEMPLATE,
--    TOPIC_WITH_BRANCH_TEMPLATE,
--    TOPIC_WITH_PR_OR_ISSUE_INFO_TEMPLATE,
-+    TOPIC_WITH_PR_OR_ISSUE_INFO_WITHOUT_REPO_TEMPLATE,
-     get_commits_comment_action_message,
-     get_issue_event_message,
-     get_issue_labeled_or_unlabeled_event_message,
-@@ -43,7 +42,7 @@
+@@ -517,9 +517,15 @@ export let reify_message_id = (local_id: string, server_id: number): void => {
+     message.locally_echoed = false;
  
- fixture_to_headers = default_fixture_to_headers("HTTP_X_GITHUB_EVENT")
+     const opts = {old_id: Number.parseFloat(local_id), new_id: server_id};
++    const already_fetched = message_store.get(server_id) !== undefined;
  
--TOPIC_FOR_DISCUSSION = "{repo} discussion #{number}: {title}"
-+TOPIC_FOR_DISCUSSION_WITHOUT_REPO = "discussion #{number}: {title}"
- DISCUSSION_TEMPLATES = {
-     "created": "{sender} created [discussion #{discussion_number}]({url}) in {category}:\n\n{body_fence} quote\n### {title}\n{body}\n{body_fence}",
-     "generic_action": "{sender} {action} [discussion #{discussion_number}{configured_title}]({url}).",
-@@ -1039,39 +1038,30 @@ def is_merge_queue_push_event(payload: WildValue) -> bool:
+     message_store.reify_message_id(opts);
+     update_message_lists(opts);
++    if (already_fetched) {
++        // message_store now has the local echo for this id, so lists
++        // that only have the fetched copy would miss later updates.
++        replace_message_in_lists(message);
++    }
+     compose_notifications.reify_message_id(opts);
+     recent_view_data.reify_message_id_if_available(opts);
  
- def get_topic_based_on_type(payload: WildValue, event: str) -> str:
-     if "pull_request" in event:
--        return TOPIC_WITH_PR_OR_ISSUE_INFO_TEMPLATE.format(
--            repo=get_repository_name(payload),
-+        topic_within_repository = TOPIC_WITH_PR_OR_ISSUE_INFO_WITHOUT_REPO_TEMPLATE.format(
-             type="PR",
-             id=payload["pull_request"]["number"].tame(check_int),
-             title=payload["pull_request"]["title"].tame(check_string),
-         )
-     elif event.startswith("issue"):
-         type_for_topic = "PR" if is_pull_request_comment_event(payload) else "issue"
--        return TOPIC_WITH_PR_OR_ISSUE_INFO_TEMPLATE.format(
--            repo=get_repository_name(payload),
-+        topic_within_repository = TOPIC_WITH_PR_OR_ISSUE_INFO_WITHOUT_REPO_TEMPLATE.format(
-             type=type_for_topic,
-             id=payload["issue"]["number"].tame(check_int),
-             title=payload["issue"]["title"].tame(check_string),
-         )
-     elif event.startswith("deployment"):
--        return "{} / Deployment on {}".format(
--            get_repository_name(payload),
--            payload["deployment"]["environment"].tame(check_string),
-+        topic_within_repository = "Deployment on {}".format(
-+            payload["deployment"]["environment"].tame(check_string)
-         )
-     elif event == "membership":
-         return "{} organization".format(payload["organization"]["login"].tame(check_string))
-     elif event == "team":
-         return "team {}".format(payload["team"]["name"].tame(check_string))
-     elif event == "push_commits":
--        return TOPIC_WITH_BRANCH_TEMPLATE.format(
--            repo=get_repository_name(payload),
--            branch=get_branch_name_from_ref(payload["ref"].tame(check_string)),
--        )
-+        topic_within_repository = get_branch_name_from_ref(payload["ref"].tame(check_string))
-     elif event == "gollum":
--        return TOPIC_WITH_BRANCH_TEMPLATE.format(
--            repo=get_repository_name(payload),
--            branch="wiki pages",
--        )
-+        topic_within_repository = "wiki pages"
-     elif event == "ping":
-         if "repository" in payload:
-             return get_repository_name(payload)
-@@ -1084,17 +1074,19 @@ def get_topic_based_on_type(payload: WildValue, event: str) -> str:
-             return "sponsors"
-         raise UnsupportedWebhookEventTypeError(f"ping:{hook_type}")
-     elif event == "check_run":
--        return f"{get_repository_name(payload)} / checks"
-+        topic_within_repository = "checks"
-     elif event.startswith("discussion"):
--        return TOPIC_FOR_DISCUSSION.format(
--            repo=get_repository_name(payload),
-+        topic_within_repository = TOPIC_FOR_DISCUSSION_WITHOUT_REPO.format(
-             number=payload["discussion"]["number"].tame(check_int),
-             title=payload["discussion"]["title"].tame(check_string),
-         )
-     elif event in SPONSORS_EVENT_TYPES:
-         return "sponsors"
-+    else:
-+        return get_repository_name(payload)
+@@ -557,6 +563,16 @@ export function update_message_lists({old_id, new_id}: {old_id: number; new_id:
+     }
+ }
  
--    return get_repository_name(payload)
-+    separator = " " if event.startswith("discussion") else " / "
-+    return f"{get_repository_name(payload)}{separator}{topic_within_repository}"
++function replace_message_in_lists(message: Message): void {
++    for (const msg_list of message_lists.all_rendered_message_lists()) {
++        msg_list.replace_message(message);
++    }
++
++    for (const msg_list_data of message_lists.non_rendered_data()) {
++        msg_list_data.replace_message(message);
++    }
++}
++
+ export function process_from_server(messages: ServerMessage[]): ServerMessage[] {
+     const msgs_to_rerender_or_add_to_narrow = [];
+     // For messages that weren't locally echoed, we go through the
+```
+
+**File**: `web/src/message_list.ts` (modified, +6/-0)
+```diff
+@@ -731,6 +731,12 @@ export class MessageList {
+         }
+     }
  
++    replace_message(message: Message): void {
++        if (this.data.replace_message(message)) {
++            this.rerender_view();
++        }
++    }
++
+     get_last_message_sent_by_me(): Message | undefined {
+         return this.data.get_last_message_sent_by_me();
+     }
+```
+
+**File**: `web/src/message_list_data.ts` (modified, +34/-5)
+```diff
+@@ -590,13 +590,22 @@ export class MessageListData {
+     change_message_id(old_id: number, new_id: number): boolean {
+         // Update our local cache that uses the old id to the new id
+         const msg = this._hash.get(old_id);
+-        if (msg !== undefined) {
+-            this._hash.delete(old_id);
+-            this._hash.set(new_id, msg);
+-        } else {
++        if (msg === undefined) {
+             return false;
+         }
  
- EVENT_FUNCTION_MAPPER: dict[str, Callable[[Helper], str]] = {
++        // A message we sent can be fetched before we learn its server
++        // id, in which case both the local echo and the fetched copy
++        // are in this list. We keep only the local echo.
++        const fetched_copy = this._hash.get(new_id);
++        if (fetched_copy !== undefined) {
++            this._items = this._items.filter((item) => item !== fetched_copy);
++            this._all_items = this._all_items.filter((item) => item !== fetched_copy);
++        }
++
++        this._hash.delete(old_id);
++        this._hash.set(new_id, msg);
++
+         if (this._local_only.has(old_id)) {
+             if (this._is_localonly_id(new_id)) {
+                 this._local_only.add(new_id);
+@@ -608,7 +617,27 @@ export class MessageListData {
+             this._selected_id = new_id;
+         }
+ 
+-        return this.reorder_messages(new_id);
++        const reordered = this.reorder_messages(new_id);
++        return reordered || fetched_copy !== undefined;
++    }
++
++    // Makes this list use the given object for the message with its id.
++    // Returns whether the list had a different object for it.
++    replace_message(message: Message): boolean {
++        const old_message = this._hash.get(message.id);
++        if (old_message === undefined || old_message === message) {
++            return false;
++        }
++
++        if (util.get_match_topic(old_message) !== undefined) {
++            util.set_match_data(message, old_message);
++        }
++
++        const replace = (item: Message): Message => (item === old_message ? message : item);
++        this._items = this._items.map((item) => replace(item));
++        this._all_items = this._all_items.map((item) => replace(item));
++        this._hash.set(message.id, message);
++        return true;
+     }
+ 
+     reorder_messages(new_id: number): boolean {
+```
+
+**File**: `web/tests/echo.test.cjs` (modified, +2/-0)
+```diff
+@@ -72,6 +72,7 @@ message_lists.current = {
+         },
+     },
+     change_message_id: noop,
++    replace_message: noop,
+     add_messages: noop,
+     remove_and_rerender: noop,
+ };
+@@ -89,6 +90,7 @@ const home_msg_list = {
+     },
+     preserver_rendered_state: true,
+     change_message_id: noop,
++    replace_message: noop,
+     add_messages: noop,
+     remove_and_rerender: noop,
+ };
+```
+
+**File**: `web/tests/echo_fetch_race.test.cjs` (added, +158/-0)
+```diff
+@@ -0,0 +1,158 @@
++"use strict";
++
++// These tests cover a message we sent being fetched from the server
++// around the time that we learn its server id. They use the real
++// message_store and MessageListData, since the interaction between
++// those modules and echo is what matters here.
++
++const assert = require("node:assert/strict");
++
++const {make_realm} = require("./lib/example_realm.cjs");
++const {make_stream} = require("./lib/example_stream.cjs");
++const {make_user} = require("./lib/example_user.cjs");
++const {mock_esm, zrequire} = require("./lib/namespace.cjs");
++const {run_test, noop} = require("./lib/test.cjs");
++
++mock_esm("../src/compose_notifications", {reify_message_id: noop});
++mock_esm("../src/drafts", {draft_model: {deleteDrafts: noop}});
++mock_esm("../src/electron_bridge", {electron_bridge: undefined});
++mock_esm("../src/recent_view_data", {reify_message_id_if_available: noop});
++mock_esm("../src/sent_messages", {mark_disparity: noop, report_event_received: noop});
++const message_lists = mock_esm("../src/message_lists", {current: undefined});
++
++const echo = zrequire("echo");
++const {Filter} = zrequire("filter");
++const message_helper = zrequire("message_helper");
++const {MessageListData} = zrequire("message_list_data");
++const message_store = zrequire("message_store");
++const people = zrequire("people");
++const {set_current_user, set_realm} = zrequire("state_data");
++const stream_data = zrequire("stream_data");
++const {initialize_user_settings} = zrequire("user_settings");
++
++set_realm(make_realm());
++initialize_user_settings({user_settings: {}});
++
++const me = make_user({user_id: 7, email: "me@example.com", full_name: "Me"});
++set_current_user(me);
++people.add_active_user(me);
++people.initialize_current_user(me.user_id);
++
++const denmark = make_stream({stream_id: 101, name: "Denmark", subscribed: true});
++stream_data.add_sub_for_tests(denmark);
++
++const old_id = 1000;
++const local_id = "1000.01";
++const server_id = 1003;
++
++function make_raw_message(id) {
++    return {
++        id,
++        type: "stream",
++        stream_id: denmark.stream_id,
++        display_recipient: denmark.name,
++        topic: "lunch",
++        sender_id: me.user_id,
++        sender_full_name: me.full_name,
++        sender_email: me.email,
++        content: "<p>hello</p>",
++        flags: ["read"],
++        reactions: [],
++        submessages: [],
++        topic_links: [],
++        timestamp: 1,
++        client: "website",
++        is_me_message: false,
++    };
++}
++
++function make_list_data() {
++    return new MessageListData({
++        excludes_muted_topics: false,
++        filter: new Filter([
++            {operator: "channel", operand: denmark.stream_id.toString()},
++            {operator: "topic", operand: "lunch"},
++        ]),
++    });
++}
++
++function test_race(label, steps) {
++    run_test(label, ({override}) => {
++        message_store.clear_for_testing();
++
++        // The local echo is only added to the first list. The second one
++        // stands for a view that didn't have the newest messages yet
++        // when the message was sent.
++        const echoed_list = make_list_data();
++        const fetched_only_list = make_list_data();
++        const rendered_list = {
++            data: echoed_list,
++            view: {change_message_id: noop, rerender_messages: noop},
++            change_message_id(old_id, new_id) {
++                echoed_list.change_message_id(old_id, new_id);
++            },
++            replace_message(message) {
++                echoed_list.replace_message(message);
++            },
++            add_messages(messages) {
++                echoed_list.add_messages(messages);
++            },
++        };
++        override(message_lists, "all_rendered_message_lists", () => [rendered_list]);
++        override(message_lists, "non_rendered_data", () => [fetched_only_list]);
++
++        const local_echo = message_helper.process_new_local_message({
++            ...make_raw_message(Number.parseFloat(local_id)),
++            local_id,
++            locally_echoed: true,
++            draft_id: "draft-1",
++            queue_id: "queue-1",
++            to: "[101]",
++            raw_content: "hello",
++            resend: false,
++            content_type: "text/html",
++        });
++        echoed_list.add_messages([local_echo], true);
++        echo.track_local_message(local_echo);
++
++        const actions = {
++            fetch() {
++                const messages = [old_id, server_id].map((id) =>
++                    message_helper.process_new_server_message(make_raw_message(id)),
++                );
++                echoed_list.add_messages(messages, true);
++                fetched_only_list.add_messages(messages, true);
++            },
++            response() {
++                echo.reify_message_id(local_id, server_id);
++            },
++            event() {
++                echo.process_from_server([{...make_raw_message(server_id), local_id}]);
++            },
++        };
++        for (const step o
+```
+
+**File**: `web/tests/message_list.test.cjs` (modified, +25/-0)
+```diff
+@@ -243,6 +243,31 @@ run_test("change_message_id", () => {
+     assert.equal(list.change_message_id(13, 15), undefined);
+ });
+ 
++run_test("replace_message", ({override}) => {
++    override(activity_ui, "rerender_user_sidebar_participants", noop);
++    const list = new MessageList({
++        data: new MessageListData({
++            excludes_muted_topics: false,
++            filter: new Filter([]),
++        }),
++    });
++    list.add_messages([{id: 10}, {id: 20}], {}, true);
++
++    let num_rerenders = 0;
++    list.view.rerender_preserving_scrolltop = () => {
++        num_rerenders += 1;
++    };
++    list.reselect_selected_id = noop;
++
++    const message = {id: 20};
++    list.replace_message(message);
++    assert.equal(list.get(20), message);
++    assert.equal(num_rerenders, 1);
++
++    list.replace_message(message);
++    assert.equal(num_rerenders, 1);
++});
++
+ run_test("last_sent_by_me", ({override}) => {
+     const list = new MessageList({
+         data: new MessageListData({
+```
+
+**File**: `web/tests/message_list_data.test.cjs` (modified, +49/-0)
+```diff
+@@ -144,6 +144,55 @@ run_test("basics", () => {
+     assert.equal(mld.has_unread_messages(), false);
+ });
+ 
++run_test("change_message_id drops an already fetched copy", () => {
++    const mld = new MessageListData({
++        excludes_muted_topics: false,
++        filter: new Filter([]),
++    });
++
++    // With only the local echo in the list, the new id leaves the
++    // order as is, so there is nothing to rerender.
++    mld.add_messages(make_msgs([10, 10.01]), true);
++    mld.get(10.01).id = 13;
++    assert.equal(mld.change_message_id(10.01, 13), false);
++    assert_contents(mld, [10, 13]);
++
++    // The order is also unchanged here, but dropping the fetched copy
++    // requires a rerender.
++    mld.clear();
++    mld.add_messages(make_msgs([10, 10.01, 13]), true);
++    const local_echo = mld.get(10.01);
++    local_echo.id = 13;
++    assert.equal(mld.change_message_id(10.01, 13), true);
++    assert_contents(mld, [10, 13]);
++    assert.equal(mld.get(13), local_echo);
++    assert.equal(mld.last(), local_echo);
++    assert.equal(mld.last_including_muted(), local_echo);
++});
++
++run_test("replace_message", () => {
++    const mld = new MessageListData({
++        excludes_muted_topics: false,
++        filter: new Filter([]),
++    });
++    const [other, fetched] = make_msgs([10, 13]);
++    fetched.match_subject = "highlighted topic";
++    fetched.match_content = "highlighted content";
++    mld.add_messages([other, fetched], true);
++
++    const [missing, replacement] = make_msgs([12, 13]);
++    assert.equal(mld.replace_message(missing), false);
++    assert.equal(mld.replace_message(other), false);
++
++    assert.equal(mld.replace_message(replacement), true);
++    assert.equal(mld.get(13), replacement);
++    assert.equal(mld.last(), replacement);
++    assert.equal(mld.last_including_muted(), replacement);
++    assert.equal(replacement.match_subject, "highlighted topic");
++    assert.equal(replacement.match_content, "highlighted content");
++    assert.deepEqual(mld.all_messages_after_mute_filtering(), [other, replacement]);
++});
++
+ run_test("muting", () => {
+     const dm_filter = new Filter([{operator: "dm", operand: [1]}]);
+     let mld = new MessageListData({
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #41127** (2026-12-23): [ai] self-review: Add eval results for Opus 5.6. (@amanagr)
-- **PR #41124** (2026-12-23): [ai] claude: Tell agents when to stop testing and fixing. (@amanagr)
-- **PR #41121** (2026-12-23): topic: Avoid querying UserProfile to fetch topic participants. (@prakhar1144)
-- **PR #41118** (2026-12-22): [ai] Add guidance and a check for reviewing outside PRs with AI agents. (@amanagr)
-- **PR #41117** (2026-12-22): [ai] commit-message: Name the commit that introduced a bug. (@amanagr)
-- **PR #41113** (2026-12-22): docs: Fix PostgreSQL upgrade instructions for Docker. (@maltokyo)
+- **PR #41147** (2026-12-24): [ai] message_send: Fix the wait period in bot owner notification comments. (@amanagr)
+- **PR #41137** (2026-12-24): [ai] Cover more AI agents in the outside PR guidance and check. (@amanagr)
+- **PR #41133** (2026-12-24): [ai] message_send: Send rate-limited bot owner notifications only once. (@amanagr)
+- **PR #41132** (2026-12-25): [ai] decorator: Tell bot owners when a bot uses the wrong server URL. (@amanagr)
+- **PR #41130** (2026-12-24): [ai] modals: Fix Escape closing both the user card and the modal. (@amanagr)
+- **PR #41129** (2026-12-25): [ai] echo: Fix duplicate copy of a just-sent message. (@amanagr)
 
 ---
 
@@ -1528,35 +1992,32 @@ This is preparation for adding an option to omit the repository name.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. webhooks/github: Add option to omit repository name from topics.
+## X. message_edit, message_delete: Fix time limits under client clock skew.
 
 **RULE**:
-When implementing operations in `zerver/lib/integrations.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zulip/zulip. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `web/src/echo.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zulip/zulip. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4351355c`: webhooks/github: Add option to omit repository name from topics.. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b49387ab`: message_edit, message_delete: Fix time limits under client clock skew.. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `zerver/lib/integrations.py`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `web/src/echo.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-            WebhookUrlOption(
-                name="include_repository_name_in_topic",
-                label="Include repository name in topics",
-                input_type="checkbox_enabled",
-            ),
+import * as server_time from "./server_time.ts";
+        timestamp: server_time.now(),
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+        timestamp: Date.now() / 1000,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4351355c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b49387ab` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

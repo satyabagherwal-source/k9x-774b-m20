@@ -22033,3 +22033,8 @@ Every entry in this ledger must capture:
 | `learn-huggingface-qwen-qwen-image-2-1` | `https://huggingface.co/Qwen/Qwen-Image-2.1` | `hf-qwen-qw` | Multi-dimensional audit evidence | 2026-12-26T13:11:41.986Z |
 | `learn-github-maotoumao-musicfree` | `https://github.com/maotoumao/MusicFree` | `9d06b914` | Multi-dimensional audit evidence | 2026-12-26T13:11:49.426Z |
 | `learn-github-zeromicro-go-zero` | `https://github.com/zeromicro/go-zero` | `d5073762` | Multi-dimensional audit evidence | 2026-12-26T13:11:53.128Z |
+| `learn-huggingface-contrastive-lm-clm-v0-1-8b` | `https://huggingface.co/Contrastive-LM/CLM-v0.1-8B` | `hf-contras` | Multi-dimensional audit evidence | 2026-12-26T13:40:27.247Z |
+| `learn-github-codewhale-hq-codewhale` | `https://github.com/Hmbown/Codewhale` | `97b7045f` | Multi-dimensional audit evidence | 2026-12-26T13:40:30.462Z |
+| `learn-github-zulip-zulip` | `https://github.com/zulip/zulip` | `c34b9078` | Multi-dimensional audit evidence | 2026-12-26T13:40:36.152Z |
+| `learn-github-t8y2-dbx` | `https://github.com/t8y2/dbx` | `7c9301c1` | Multi-dimensional audit evidence | 2026-12-26T13:40:42.574Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `5f7b3cc7` | Multi-dimensional audit evidence | 2026-12-26T13:40:44.432Z |

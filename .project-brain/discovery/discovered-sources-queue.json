@@ -2,15 +2,15 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-26T13:11:59.174Z",
+  "updated_at": "2026-12-26T13:40:52.320Z",
   "stats": {
-    "total_discovered": 22991,
-    "approved_pending_harvest": 21869,
+    "total_discovered": 22993,
+    "approved_pending_harvest": 21870,
     "harvested_count": 0,
-    "rejected_count": 1122,
+    "rejected_count": 1123,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 21815,
-      "OFFICIAL_DOCUMENTATION": 692,
+      "COMMUNITY_AND_EXPERT": 21816,
+      "OFFICIAL_DOCUMENTATION": 693,
       "STANDARDS_AND_SPECIFICATIONS": 262,
       "ENGINEERING_BLOGS": 16,
       "SECURITY_ADVISORIES": 182,
@@ -497980,6 +497980,43 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/maotoumao-musicfree-learnings.md",
         "fileName": "maotoumao-musicfree-learnings.md"
+      }
+    },
+    "SRC-C252C736C738": {
+      "id": "SRC-C252C736C738",
+      "url": "https://zulip.readthedocs.io/en/latest/contributing/index.html",
+      "title": "https://zulip.readthedocs.io/en/latest/contributing/index.html",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "OFFICIAL_DOCUMENTATION",
+      "authorityTier": "AUTHORITATIVE_DOC",
+      "trustScore": 0.92,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-26T13:40:52.118Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/zulip-zulip-learnings.md",
+        "fileName": "zulip-zulip-learnings.md"
+      }
+    },
+    "SRC-E5686FD1AE11": {
+      "id": "SRC-E5686FD1AE11",
+      "url": "http://zulipdev.com:9991/node-coverage/index.html%60",
+      "title": "http://zulipdev.com:9991/node-coverage/index.html%60",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-26T13:40:52.320Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/zulip-zulip-learnings.md",
+        "fileName": "zulip-zulip-learnings.md"
       }
     }
   }

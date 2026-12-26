@@ -325,8 +325,8 @@
     "sourceUrl": "https://huggingface.co/Contrastive-LM/CLM-v0.1-8B",
     "sourceVersion": "hf-contrastive-lm-clm-v0.1-8b",
     "license": "Open-Source",
-    "contentHash": "f164fbe678eca850d5ccb09b8dfd908f5bc581ff285cd01c271975f706c27c90",
-    "lastHarvestedAt": "2026-12-23T19:42:45.751Z",
+    "contentHash": "1919f5c3e6d11a9a03b1a19971c59235d22f0509f93de586cc2b9c0667eb7096",
+    "lastHarvestedAt": "2026-12-26T13:40:27.247Z",
     "learningId": "learn-huggingface-contrastive-lm-clm-v0-1-8b"
   },
   "hf-nvidia-nemotron-3-diarization": {
@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "99f57368",
+    "sourceVersion": "5f7b3cc7",
     "license": "Apache-2.0",
-    "contentHash": "b90084968899bad2c6cb81c93da77714c0bea037fdedb6fe14b82abb7e2d4139",
-    "lastHarvestedAt": "2026-12-26T12:08:32.569Z",
+    "contentHash": "bf256d3699ec1d7f421bed82dc8800a5d404aabfb48148111777ce58058e4fc4",
+    "lastHarvestedAt": "2026-12-26T13:40:44.432Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -2603,20 +2603,20 @@
     "repository": "codewhale-hq/Codewhale",
     "platform": "github",
     "sourceUrl": "https://github.com/Hmbown/Codewhale",
-    "sourceVersion": "794d65f0",
+    "sourceVersion": "97b7045f",
     "license": "MIT",
-    "contentHash": "1aa32b5c71121b5303392375c447b2e796e750329ffd3df3f1363e9e05171620",
-    "lastHarvestedAt": "2026-12-25T18:49:06.101Z",
+    "contentHash": "8235dae208a02d2baa73b28d8e0d0ac9a087f3f6f4a12befcdfb9802599bc21f",
+    "lastHarvestedAt": "2026-12-26T13:40:30.462Z",
     "learningId": "learn-github-codewhale-hq-codewhale"
   },
   "zulip-zulip": {
     "repository": "zulip/zulip",
     "platform": "github",
     "sourceUrl": "https://github.com/zulip/zulip",
-    "sourceVersion": "4351355c",
+    "sourceVersion": "c34b9078",
     "license": "Apache-2.0",
-    "contentHash": "6dca490363cb7c2eb366862c4438264f9c0d6f30f440b180a8fe55f892ce3b2f",
-    "lastHarvestedAt": "2026-12-23T20:01:57.898Z",
+    "contentHash": "1da921573fcc5a891f63fc89bfbeb0b8d75270918cb38f6d3bc4011f2901d02f",
+    "lastHarvestedAt": "2026-12-26T13:40:36.152Z",
     "learningId": "learn-github-zulip-zulip"
   },
   "goodrain-rainbond": {
@@ -7163,10 +7163,10 @@
     "repository": "t8y2/dbx",
     "platform": "github",
     "sourceUrl": "https://github.com/t8y2/dbx",
-    "sourceVersion": "b793d2ae",
+    "sourceVersion": "7c9301c1",
     "license": "Apache-2.0",
-    "contentHash": "3da91a90566355f01968d214a9bd0d3c7c341840b5b785aebc61aa16f88fda43",
-    "lastHarvestedAt": "2026-12-25T04:00:58.167Z",
+    "contentHash": "4534f3c9449e04e00fe6b66a2e4ac47608bbe3da6f4944e65440afb8fbe553a4",
+    "lastHarvestedAt": "2026-12-26T13:40:42.574Z",
     "learningId": "learn-github-t8y2-dbx"
   },
   "ouch-org-ouch": {

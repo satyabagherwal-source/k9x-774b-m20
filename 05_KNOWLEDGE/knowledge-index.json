@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-26T13:12:03.997Z",
+  "last_updated": "2026-12-26T13:40:53.507Z",
   "total_verified_learnings": 9422,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 41324,
+  "total_items": 41332,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112203,9 +112203,9 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "b4ff147dc906fb1a4aaf5b3b393c02217bd6c7a4fae4add1e58be2c8abc4482e",
+      "content_hash": "5b427f3b7fd76b415c7ea92e54af577d0cf5b3ee2951ee1661c897d451fe2208",
       "domain_letter": "G",
-      "persisted_at": "2026-12-26T12:30:49.575Z"
+      "persisted_at": "2026-12-26T13:40:53.186Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings",
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "25c89837fa65b096f3d6ba0e6a17385a2394180f14b7f4696b47287917484276",
+      "content_hash": "f8211278e8f0255ada2dac787cc5870dd4c6e43b3d2e83816823d8d0977b8351",
       "domain_letter": "K",
-      "persisted_at": "2026-12-26T12:30:49.925Z"
+      "persisted_at": "2026-12-26T13:40:53.507Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -216058,8 +216058,8 @@
       "slug": "t8y2-dbx",
       "platform": "github",
       "source_url": "https://github.com/t8y2/dbx",
-      "source_version": "b793d2ae",
-      "content_hash": "3da91a90566355f01968d214a9bd0d3c7c341840b5b785aebc61aa16f88fda43",
+      "source_version": "7c9301c1",
+      "content_hash": "4534f3c9449e04e00fe6b66a2e4ac47608bbe3da6f4944e65440afb8fbe553a4",
       "dossier_path": "07_PROJECT_LEARNING/t8y2-dbx-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/t8y2-dbx-learnings.md",
       "promoted_rules": [
@@ -216272,6 +216272,11 @@
           "number": 15861,
           "title": "translate credential recovery for az, id, ja, ko, th and tr",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16060,
+          "title": "allow discarding drafts when saving on quit fails",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -216279,7 +216284,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-25T04:00:57.626Z",
+      "verified_at": "2026-12-26T13:40:42.093Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -216321,10 +216326,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-t8y2-dbx-technical-construction-intelligence-t8y2-dbx-core-invariants.md",
       "title": "Technical Construction Intelligence: t8y2/dbx Core Invariants",
       "repository": "t8y2/dbx",
-      "source_version": "b793d2ae",
-      "content_hash": "b068287213871cb658ca7f0781eb024e6dd05447cd1cb9ac174d5e8015c6cf20",
+      "source_version": "7c9301c1",
+      "content_hash": "bbb7821e068f9587543682ef4215a98eb413588f9ff1e762209323042f0e5484",
       "domain_letter": "H",
-      "persisted_at": "2026-12-25T04:00:59.081Z"
+      "persisted_at": "2026-12-26T13:40:43.392Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-t8y2-dbx": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-t8y2-dbx",
@@ -217105,8 +217110,8 @@
       "slug": "zulip-zulip",
       "platform": "github",
       "source_url": "https://github.com/zulip/zulip",
-      "source_version": "4351355c",
-      "content_hash": "6dca490363cb7c2eb366862c4438264f9c0d6f30f440b180a8fe55f892ce3b2f",
+      "source_version": "c34b9078",
+      "content_hash": "1da921573fcc5a891f63fc89bfbeb0b8d75270918cb38f6d3bc4011f2901d02f",
       "dossier_path": "07_PROJECT_LEARNING/zulip-zulip-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/zulip-zulip-learnings.md",
       "promoted_rules": [
@@ -217184,6 +217189,11 @@
           "number": 15666,
           "title": "webhooks/github: Add option to omit repository name from topics.",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16059,
+          "title": "message_edit, message_delete: Fix time limits under client clock skew.",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -217191,7 +217201,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-23T20:01:57.307Z",
+      "verified_at": "2026-12-26T13:40:35.664Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -217233,10 +217243,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-architecture-intelligence-zulip-zulip-core-invariants.md",
       "title": "Architecture Intelligence: zulip/zulip Core Invariants",
       "repository": "zulip/zulip",
-      "source_version": "4351355c",
-      "content_hash": "a3d4a0cc845b97045af8c8fe998df097fd275a7ae4154c85be7a50f9fdc3bd8c",
+      "source_version": "c34b9078",
+      "content_hash": "0e7380b8b7fa59134836af1a76dd9bd1ec07690458e3adb74aecc3338d228458",
       "domain_letter": "G",
-      "persisted_at": "2026-12-23T20:01:59.223Z"
+      "persisted_at": "2026-12-26T13:40:36.962Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip",
@@ -217245,10 +217255,10 @@
       "relative_path": "08_VERIFICATION/zulip-zulip-verification-protocol-empirical-defect-shield-for-zulip-zulip.md",
       "title": "Verification Protocol: Empirical Defect Shield for zulip/zulip",
       "repository": "zulip/zulip",
-      "source_version": "9498c7d6",
-      "content_hash": "0868d4da1887fdd273eb96e05df681e6eb64202fb870bd780e4edae6982d0ead",
+      "source_version": "c34b9078",
+      "content_hash": "633ef667baf10ffc6434ba0e4dbe47ea82dd0a5838a9134eca2ffc314735eda3",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T14:58:12.894Z"
+      "persisted_at": "2026-12-26T13:40:37.287Z"
     },
     "learn-github-opentofu-opentofu": {
       "learning_id": "learn-github-opentofu-opentofu",
@@ -239557,8 +239567,8 @@
       "slug": "nucleoidai-nucleoid",
       "platform": "github",
       "source_url": "https://github.com/NucleoidAI/Nucleoid",
-      "source_version": "99f57368",
-      "content_hash": "b90084968899bad2c6cb81c93da77714c0bea037fdedb6fe14b82abb7e2d4139",
+      "source_version": "5f7b3cc7",
+      "content_hash": "bf256d3699ec1d7f421bed82dc8800a5d404aabfb48148111777ce58058e4fc4",
       "dossier_path": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "promoted_rules": [
@@ -240571,6 +240581,11 @@
           "number": 16048,
           "title": "Record what reasoning changes in whole ARC Benchmark runs",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16061,
+          "title": "Show the chain of thought in the terminal of the agentic ARC solver",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -240578,7 +240593,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-26T12:08:32.126Z",
+      "verified_at": "2026-12-26T13:40:44.012Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -240632,10 +240647,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "99f57368",
-      "content_hash": "604c728bae6d2b3e94c642a026d75f3a2d0919f047a828a897e574f778c450ce",
+      "source_version": "5f7b3cc7",
+      "content_hash": "6eecdd8105e727c61bbc6407e646e42b4830ccdebd54623bc1e11b2b629d2293",
       "domain_letter": "K",
-      "persisted_at": "2026-12-26T12:08:34.046Z"
+      "persisted_at": "2026-12-26T13:40:45.861Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -242896,10 +242911,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "99f57368",
-      "content_hash": "50f0add877b66ec62026ae44777059f68999c65a5952533737fbd1d26e92b18b",
+      "source_version": "5f7b3cc7",
+      "content_hash": "264dea8e1a77b4175fae4d401c8178a1a3fde55fbc29f8665b9582dc4df1acc2",
       "domain_letter": "H",
-      "persisted_at": "2026-12-26T12:08:33.359Z"
+      "persisted_at": "2026-12-26T13:40:45.196Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian",
@@ -242983,8 +242998,8 @@
       "slug": "hmbown-codewhale",
       "platform": "github",
       "source_url": "https://github.com/Hmbown/Codewhale",
-      "source_version": "794d65f0",
-      "content_hash": "1aa32b5c71121b5303392375c447b2e796e750329ffd3df3f1363e9e05171620",
+      "source_version": "97b7045f",
+      "content_hash": "8235dae208a02d2baa73b28d8e0d0ac9a087f3f6f4a12befcdfb9802599bc21f",
       "dossier_path": "07_PROJECT_LEARNING/hmbown-codewhale-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hmbown-codewhale-learnings.md",
       "promoted_rules": [
@@ -243272,6 +243287,11 @@
           "number": 15946,
           "title": "gate non-text replies, harden /compact and 409 conflicts",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16058,
+          "title": "Give Rust room to check the TUI MCP conformance future",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -243279,7 +243299,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-25T18:49:05.706Z",
+      "verified_at": "2026-12-26T13:40:30.037Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -243321,10 +243341,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hmbown-codewhale-architecture-intelligence-codewhale-hq-codewhale-core-invariant.md",
       "title": "Architecture Intelligence: codewhale-hq/Codewhale Core Invariants",
       "repository": "codewhale-hq/Codewhale",
-      "source_version": "794d65f0",
-      "content_hash": "a947cd9f72e1a77a838f75edc189853ff585a35dad0d21e38bfb94a150501aa5",
+      "source_version": "97b7045f",
+      "content_hash": "bfe442def08902b9a6897ee7d4d7d53e0e1a05ca4ee656b6a11854b26bdd55b8",
       "domain_letter": "G",
-      "persisted_at": "2026-12-25T18:49:06.895Z"
+      "persisted_at": "2026-12-26T13:40:31.250Z"
     },
     "agent_contract-agent-contract-codewhale-hq-codewhale-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-codewhale-hq-codewhale-autonomous-specialist-persona",
@@ -243333,10 +243353,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/hmbown-codewhale-agent-contract-codewhale-hq-codewhale-autonomous-specialist-per.md",
       "title": "Agent Contract: codewhale-hq/Codewhale Autonomous Specialist Persona",
       "repository": "codewhale-hq/Codewhale",
-      "source_version": "794d65f0",
-      "content_hash": "9334af551b6e663e95d61872f286f8e0363e2c21a14ba7228fd1b8092a20af14",
+      "source_version": "97b7045f",
+      "content_hash": "a6037a9190f712c6f7567290e82ad9558e8fbb0d32ac17ff067e4ecb6bea9226",
       "domain_letter": "G",
-      "persisted_at": "2026-12-25T18:49:07.390Z"
+      "persisted_at": "2026-12-26T13:40:31.649Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-codewhale-hq-codewhale": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-codewhale-hq-codewhale",
@@ -243345,10 +243365,10 @@
       "relative_path": "08_VERIFICATION/hmbown-codewhale-verification-protocol-empirical-defect-shield-for-codewhale-hq-.md",
       "title": "Verification Protocol: Empirical Defect Shield for codewhale-hq/Codewhale",
       "repository": "codewhale-hq/Codewhale",
-      "source_version": "794d65f0",
-      "content_hash": "12e1f88dfcd8642dbe571c28334f6f57575f34a9b6cbf5ee2b55f3843b0ecabd",
+      "source_version": "97b7045f",
+      "content_hash": "40dabd627f3efcf8cd67124e880c82b17fb5bfc02d75dbe876c366551565b5e4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T18:49:07.737Z"
+      "persisted_at": "2026-12-26T13:40:31.927Z"
     },
     "candidate_directive-extension-host-fill-the-dsh-broker-llm-arm-on-the-engine-s-own-auxiliary-model": {
       "item_id": "candidate_directive-extension-host-fill-the-dsh-broker-llm-arm-on-the-engine-s-own-auxiliary-model",
@@ -256421,9 +256441,9 @@
       "title": "Architecture Intelligence: hmbown-codewhale-learnings Core Invariants",
       "repository": "hmbown-codewhale-learnings",
       "source_version": "HEAD",
-      "content_hash": "63228c731df9a61d8dde18008f6aa5a115cde047615257ee4306e62c76b05ef8",
+      "content_hash": "0fbe872fbfc1401bc2a9d08ac71bb27cf46727b2b95c8480765e56dd2882649d",
       "domain_letter": "G",
-      "persisted_at": "2026-12-25T18:49:25.335Z"
+      "persisted_at": "2026-12-26T13:40:50.102Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-hmbown-codewhale-learnings": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-hmbown-codewhale-learnings",
@@ -256445,9 +256465,9 @@
       "title": "Agent Contract: hmbown-codewhale-learnings Autonomous Specialist Persona",
       "repository": "hmbown-codewhale-learnings",
       "source_version": "HEAD",
-      "content_hash": "d3ce79eafb746b68b0dec46093c7d67299e36ffa9f7a323545b0479c9fc59dd3",
+      "content_hash": "6db2e8fccfd600eeb299ab60705cd55d57bd6dc125796bbd954f8c0ecca9587d",
       "domain_letter": "G",
-      "persisted_at": "2026-12-25T18:49:25.705Z"
+      "persisted_at": "2026-12-26T13:40:50.428Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-hmbown-codewhale-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-hmbown-codewhale-learnings",
@@ -256457,9 +256477,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for hmbown-codewhale-learnings",
       "repository": "hmbown-codewhale-learnings",
       "source_version": "HEAD",
-      "content_hash": "4880db6585dd31cae389c44a2d0cdba35e3e85a085091af18d15df680dbafd66",
+      "content_hash": "51acb8e13acc095f72163405a137f9f43a5ef827662e3140e623c2c227b09bad",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T18:49:26.057Z"
+      "persisted_at": "2026-12-26T13:40:50.709Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-speridlabs-iris-3b-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-speridlabs-iris-3b-learnings-core-invariants",
@@ -308072,7 +308092,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Contrastive-LM/CLM-v0.1-8B",
       "source_version": "hf-contrastive-lm-clm-v0.1-8b",
-      "content_hash": "f164fbe678eca850d5ccb09b8dfd908f5bc581ff285cd01c271975f706c27c90",
+      "content_hash": "1919f5c3e6d11a9a03b1a19971c59235d22f0509f93de586cc2b9c0667eb7096",
       "dossier_path": "07_PROJECT_LEARNING/hf-contrastive-lm-clm-v0.1-8b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-contrastive-lm-clm-v0.1-8b-learnings.md",
       "promoted_rules": [],
@@ -308081,7 +308101,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-23T19:42:45.194Z",
+      "verified_at": "2026-12-26T13:40:26.812Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -308098,9 +308118,9 @@
       "title": "Research & Knowledge Intelligence: Contrastive-LM/CLM-v0.1-8B Core Invariants",
       "repository": "Contrastive-LM/CLM-v0.1-8B",
       "source_version": "hf-contrastive-lm-clm-v0.1-8b",
-      "content_hash": "779348e7094a4017e2f364de4a2aea916acf1db2f12e307da0c386ed4e0df656",
+      "content_hash": "77b7f75a95adf0cfcaa307450e712326b572ef60bfe22b247daa860e2558f4c3",
       "domain_letter": "D",
-      "persisted_at": "2026-12-23T19:42:46.240Z"
+      "persisted_at": "2026-12-26T13:40:27.677Z"
     },
     "rule-9092": {
       "learning_id": "rule-9092",
@@ -308136,9 +308156,9 @@
       "title": "Research & Knowledge Intelligence: hf-contrastive-lm-clm-v0.1-8b-learnings Core Invariants",
       "repository": "hf-contrastive-lm-clm-v0.1-8b-learnings",
       "source_version": "HEAD",
-      "content_hash": "c0daface10c443fc1bf848363fa2c5e30d8df9bb29ca34d1ed83f32486a88d32",
+      "content_hash": "b035a0ad9e689a51812fabe7be9fe1938ad241bcca2715ee7586ffb127ac262b",
       "domain_letter": "D",
-      "persisted_at": "2026-12-23T19:43:04.061Z"
+      "persisted_at": "2026-12-26T13:40:51.514Z"
     },
     "rule-9093": {
       "learning_id": "rule-9093",
@@ -376058,10 +376078,10 @@
       "relative_path": "12_DECISIONS/ADR-nucleoidai-nucleoid-adr-subsystem-boundary-modular-decoupling-in-nucleoidai-nucl.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "99f57368",
-      "content_hash": "1ebad2a317ed7030db83bf27c07559855d6cf0e506cc0b937ee79fe38f820a54",
+      "source_version": "5f7b3cc7",
+      "content_hash": "5f1144dcb59155aa2d16f1f2b8299cc480dac584aaac6dcb293aefd4d9916692",
       "domain_letter": "H",
-      "persisted_at": "2026-12-26T12:08:33.755Z"
+      "persisted_at": "2026-12-26T13:40:45.580Z"
     },
     "rule-10593": {
       "learning_id": "rule-10593",
@@ -582197,6 +582217,110 @@
       "content_hash": "242b63835208b304be44f31b84561f0c50469ad3610bed42b965e0c95d13cfbc",
       "domain_letter": "G",
       "persisted_at": "2026-12-26T13:12:02.908Z"
+    },
+    "rule-16058": {
+      "learning_id": "rule-16058",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16058,
+      "title": "Give Rust room to check the TUI MCP conformance future",
+      "source_url": "https://github.com/Hmbown/Codewhale",
+      "source_version": "97b7045f",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-26T13:40:30.037Z"
+    },
+    "candidate_directive-give-rust-room-to-check-the-tui-mcp-conformance-future": {
+      "item_id": "candidate_directive-give-rust-room-to-check-the-tui-mcp-conformance-future",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-W6O6-give-rust-room-to-check-the-tui-mcp-conformance-future.md",
+      "title": "Give Rust room to check the TUI MCP conformance future",
+      "repository": "hmbown-codewhale-learnings",
+      "source_version": "HEAD",
+      "content_hash": "afdc93069d1060a8f6404f69c6dc82bf9f3d155241539a1075450dba6e3ca727",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-26T13:40:49.735Z"
+    },
+    "rule-16059": {
+      "learning_id": "rule-16059",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16059,
+      "title": "message_edit, message_delete: Fix time limits under client clock skew.",
+      "source_url": "https://github.com/zulip/zulip",
+      "source_version": "c34b9078",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-26T13:40:35.664Z"
+    },
+    "candidate_directive-message_edit-message_delete-fix-time-limits-under-client-clock-skew": {
+      "item_id": "candidate_directive-message_edit-message_delete-fix-time-limits-under-client-clock-skew",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-W91L-message_edit-message_delete-fix-time-limits-under-client-clock-skew.md",
+      "title": "message_edit, message_delete: Fix time limits under client clock skew.",
+      "repository": "zulip-zulip-learnings",
+      "source_version": "HEAD",
+      "content_hash": "366024a9826f90e3d00f892d4abdc9d7b5959e38b792ba33a7a07e5ffc681541",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-26T13:40:52.810Z"
+    },
+    "rule-16060": {
+      "learning_id": "rule-16060",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16060,
+      "title": "allow discarding drafts when saving on quit fails",
+      "source_url": "https://github.com/t8y2/dbx",
+      "source_version": "7c9301c1",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-26T13:40:42.093Z"
+    },
+    "candidate_directive-allow-discarding-drafts-when-saving-on-quit-fails": {
+      "item_id": "candidate_directive-allow-discarding-drafts-when-saving-on-quit-fails",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-W1HC-allow-discarding-drafts-when-saving-on-quit-fails.md",
+      "title": "allow discarding drafts when saving on quit fails",
+      "repository": "t8y2/dbx",
+      "source_version": "7c9301c1",
+      "content_hash": "e108c734994d893f82a0b59cb895d393564b826e56d58ea32d58636001853c27",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-26T13:40:43.009Z"
+    },
+    "rule-16061": {
+      "learning_id": "rule-16061",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16061,
+      "title": "Show the chain of thought in the terminal of the agentic ARC solver",
+      "source_url": "https://github.com/NucleoidAI/Nucleoid",
+      "source_version": "5f7b3cc7",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-26T13:40:44.012Z"
+    },
+    "candidate_directive-show-the-chain-of-thought-in-the-terminal-of-the-agentic-arc-solver": {
+      "item_id": "candidate_directive-show-the-chain-of-thought-in-the-terminal-of-the-agentic-arc-solver",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-W2W1-show-the-chain-of-thought-in-the-terminal-of-the-agentic-arc-solver.md",
+      "title": "Show the chain of thought in the terminal of the agentic ARC solver",
+      "repository": "NucleoidAI/Nucleoid",
+      "source_version": "5f7b3cc7",
+      "content_hash": "60887163856b7ff564944103a73b86e0669933001c1dadc25523084c41b2df22",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-26T13:40:44.835Z"
     }
   },
   "ai-builder-brain": {

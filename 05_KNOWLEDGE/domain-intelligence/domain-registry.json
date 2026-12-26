@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-26T13:12:03.526Z",
+  "last_updated": "2026-12-26T13:40:53.186Z",
   "total_records": 4851,
   "domains": {
     "A": {
@@ -10666,8 +10666,8 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-learnings-architecture-intelligence-zulip-zulip-learnings-core-invar.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "b4ff147dc906fb1a4aaf5b3b393c02217bd6c7a4fae4add1e58be2c8abc4482e",
-      "created_at": "2026-12-26T12:30:49.575Z"
+      "content_hash": "5b427f3b7fd76b415c7ea92e54af577d0cf5b3ee2951ee1661c897d451fe2208",
+      "created_at": "2026-12-26T13:40:53.186Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -12892,8 +12892,8 @@
       "title": "Technical Construction Intelligence: t8y2/dbx Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-t8y2-dbx-technical-construction-intelligence-t8y2-dbx-core-invariants.md",
       "repository": "t8y2/dbx",
-      "content_hash": "b068287213871cb658ca7f0781eb024e6dd05447cd1cb9ac174d5e8015c6cf20",
-      "created_at": "2026-12-25T04:00:59.081Z"
+      "content_hash": "bbb7821e068f9587543682ef4215a98eb413588f9ff1e762209323042f0e5484",
+      "created_at": "2026-12-26T13:40:43.392Z"
     },
     "DOM-D-218A5260": {
       "record_id": "DOM-D-218A5260",
@@ -13153,8 +13153,8 @@
       "title": "Architecture Intelligence: zulip/zulip Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-architecture-intelligence-zulip-zulip-core-invariants.md",
       "repository": "zulip/zulip",
-      "content_hash": "a3d4a0cc845b97045af8c8fe998df097fd275a7ae4154c85be7a50f9fdc3bd8c",
-      "created_at": "2026-12-23T20:01:59.223Z"
+      "content_hash": "0e7380b8b7fa59134836af1a76dd9bd1ec07690458e3adb74aecc3338d228458",
+      "created_at": "2026-12-26T13:40:36.962Z"
     },
     "domain_intelligence-architecture-intelligence-opentofu-opentofu-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-opentofu-opentofu-core-invariants",
@@ -18614,8 +18614,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "50f0add877b66ec62026ae44777059f68999c65a5952533737fbd1d26e92b18b",
-      "created_at": "2026-12-26T12:08:33.359Z"
+      "content_hash": "264dea8e1a77b4175fae4d401c8178a1a3fde55fbc29f8665b9582dc4df1acc2",
+      "created_at": "2026-12-26T13:40:45.196Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -18692,8 +18692,8 @@
       "title": "Architecture Intelligence: codewhale-hq/Codewhale Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hmbown-codewhale-architecture-intelligence-codewhale-hq-codewhale-core-invariant.md",
       "repository": "codewhale-hq/Codewhale",
-      "content_hash": "a947cd9f72e1a77a838f75edc189853ff585a35dad0d21e38bfb94a150501aa5",
-      "created_at": "2026-12-25T18:49:06.895Z"
+      "content_hash": "bfe442def08902b9a6897ee7d4d7d53e0e1a05ca4ee656b6a11854b26bdd55b8",
+      "created_at": "2026-12-26T13:40:31.250Z"
     },
     "domain_intelligence-architecture-intelligence-codewhale-hq-codewhale-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-codewhale-hq-codewhale-learnings-core-invariants",
@@ -21183,8 +21183,8 @@
       "title": "Architecture Intelligence: hmbown-codewhale-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hmbown-codewhale-learnings-architecture-intelligence-hmbown-codewhale-learnings-.md",
       "repository": "hmbown-codewhale-learnings",
-      "content_hash": "63228c731df9a61d8dde18008f6aa5a115cde047615257ee4306e62c76b05ef8",
-      "created_at": "2026-12-25T18:49:25.335Z"
+      "content_hash": "0fbe872fbfc1401bc2a9d08ac71bb27cf46727b2b95c8480765e56dd2882649d",
+      "created_at": "2026-12-26T13:40:50.102Z"
     },
     "DOM-D-D6B073D5": {
       "record_id": "DOM-D-D6B073D5",
@@ -32092,8 +32092,8 @@
       "title": "Research & Knowledge Intelligence: Contrastive-LM/CLM-v0.1-8B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-contrastive-lm-clm-v0-1-8b-research-knowledge-intelligence-contrastive-lm-clm.md",
       "repository": "Contrastive-LM/CLM-v0.1-8B",
-      "content_hash": "779348e7094a4017e2f364de4a2aea916acf1db2f12e307da0c386ed4e0df656",
-      "created_at": "2026-12-23T19:42:46.240Z"
+      "content_hash": "77b7f75a95adf0cfcaa307450e712326b572ef60bfe22b247daa860e2558f4c3",
+      "created_at": "2026-12-26T13:40:27.677Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-contrastive-lm-clm-v0-1-8b-learnings-core-inv": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-contrastive-lm-clm-v0-1-8b-learnings-core-inv",
@@ -32101,8 +32101,8 @@
       "title": "Research & Knowledge Intelligence: hf-contrastive-lm-clm-v0.1-8b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-contrastive-lm-clm-v0-1-8b-learnings-research-knowledge-intelligence-hf-contr.md",
       "repository": "hf-contrastive-lm-clm-v0.1-8b-learnings",
-      "content_hash": "c0daface10c443fc1bf848363fa2c5e30d8df9bb29ca34d1ed83f32486a88d32",
-      "created_at": "2026-12-23T19:43:04.061Z"
+      "content_hash": "b035a0ad9e689a51812fabe7be9fe1938ad241bcca2715ee7586ffb127ac262b",
+      "created_at": "2026-12-26T13:40:51.514Z"
     },
     "domain_intelligence-architecture-intelligence-matrixorigin-matrixone-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-matrixorigin-matrixone-core-invariants",

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-26T13:11:53.141Z",
+  "last_updated": "2026-12-26T13:40:44.442Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -380,14 +380,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-contrastive-lm-clm-v0-1-8b",
-      "content_hash": "f164fbe678eca850d5ccb09b8dfd908f5bc581ff285cd01c271975f706c27c90",
-      "verified_at": "2026-12-23T19:42:45.764Z",
+      "content_hash": "1919f5c3e6d11a9a03b1a19971c59235d22f0509f93de586cc2b9c0667eb7096",
+      "verified_at": "2026-12-26T13:40:27.257Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-23T19:42:45.764Z"
+      "last_updated": "2026-12-26T13:40:27.257Z"
     },
     "nvidia/Nemotron-3-Diarization": {
       "repository": "nvidia/Nemotron-3-Diarization",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "b90084968899bad2c6cb81c93da77714c0bea037fdedb6fe14b82abb7e2d4139",
-      "verified_at": "2026-12-26T12:08:32.579Z",
+      "content_hash": "bf256d3699ec1d7f421bed82dc8800a5d404aabfb48148111777ce58058e4fc4",
+      "verified_at": "2026-12-26T13:40:44.441Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-26T12:08:32.579Z"
+      "last_updated": "2026-12-26T13:40:44.441Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -4041,14 +4041,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-codewhale-hq-codewhale",
-      "content_hash": "1aa32b5c71121b5303392375c447b2e796e750329ffd3df3f1363e9e05171620",
-      "verified_at": "2026-12-25T18:49:06.110Z",
+      "content_hash": "8235dae208a02d2baa73b28d8e0d0ac9a087f3f6f4a12befcdfb9802599bc21f",
+      "verified_at": "2026-12-26T13:40:30.473Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-25T18:49:06.110Z"
+      "last_updated": "2026-12-26T13:40:30.473Z"
     },
     "zulip/zulip": {
       "repository": "zulip/zulip",
@@ -4056,14 +4056,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-zulip-zulip",
-      "content_hash": "6dca490363cb7c2eb366862c4438264f9c0d6f30f440b180a8fe55f892ce3b2f",
-      "verified_at": "2026-12-23T20:01:57.927Z",
+      "content_hash": "1da921573fcc5a891f63fc89bfbeb0b8d75270918cb38f6d3bc4011f2901d02f",
+      "verified_at": "2026-12-26T13:40:36.162Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-23T20:01:57.927Z"
+      "last_updated": "2026-12-26T13:40:36.162Z"
     },
     "goodrain/rainbond": {
       "repository": "goodrain/rainbond",
@@ -10791,14 +10791,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-t8y2-dbx",
-      "content_hash": "3da91a90566355f01968d214a9bd0d3c7c341840b5b785aebc61aa16f88fda43",
-      "verified_at": "2026-12-25T04:00:58.177Z",
+      "content_hash": "4534f3c9449e04e00fe6b66a2e4ac47608bbe3da6f4944e65440afb8fbe553a4",
+      "verified_at": "2026-12-26T13:40:42.584Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-25T04:00:58.177Z"
+      "last_updated": "2026-12-26T13:40:42.584Z"
     },
     "ouch-org/ouch": {
       "repository": "ouch-org/ouch",

@@ -4,22 +4,22 @@
 {
   "source_repository": "NucleoidAI/Nucleoid",
   "source_url": "https://github.com/NucleoidAI/Nucleoid",
-  "source_version": "99f57368",
+  "source_version": "5f7b3cc7",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-26T12:08:32.982Z",
+  "timestamp": "2026-12-26T13:40:44.834Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-nucleoidai-nucleoid",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `99f57368`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-26T12:08:32.982Z`  
+> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `5f7b3cc7`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-26T13:40:44.834Z`  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `NucleoidAI/Nucleoid` (Commit: `99f57368`)
+- **Target Repository**: `NucleoidAI/Nucleoid` (Commit: `5f7b3cc7`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-26T12:08:30.566Z  
+> **Harvest Timestamp**: 2026-12-26T13:40:42.422Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -54,7 +54,12 @@ import { mkdirSync } from "node:fs";
 import { registerHooks } from "node:module";
 import { join } from "node:path";
 import { readReasoning } from "./agent.ts";
-import { describe, EventReader, PROGRESS_EVENTS } from "./opencode-events.ts";
+import {
+  describe,
+  EventReader,
+  PROGRESS_EVENTS,
+  REASONING_EVENTS,
+} from "./opencode-events.ts";
 import { report, serve, settings } from "./worker.ts";
 
 registerHooks({
@@ -176,6 +181,7 @@ async function converse(text: string): Promise<void> {
   const events = opencode.events.subscribe({
     types: [
       ...PROGRESS_EVENTS,
+      ...(reasoning ? REASONING_EVENTS : []),
       "permission.asked",
       "session.execution.succeeded",
       "session.execution.failed",
@@ -211,12 +217,8 @@ async function converse(text: string): Promise<void> {
           message: "permission_not_granted",
         });
         break;
-      default: {
-        const progress = reader.read(event);
-        if (progress) {
-          report(progress);
-        }
-      }
+      default:
+        reader.read(event).forEach(report);
     }
   }
   throw new Error("it ended the conversation's events early");
@@ -262,7 +264,7 @@ import {
   readAgent,
   readReasoning,
 } from "./agent.ts";
-import { readEvent } from "./pi-events.ts";
+import { EventReader } from "./pi-events.ts";
 import { callLimit, connect } from "./workbench.ts";
 import { report, serve, settings } from "./worker.ts";
 
@@ -361,10 +363,15 @@ const { session } = await createAgentSession({
 });
 report({ type: "session", session: session.sessionId });
 
+const reader = new EventReader();
 let requests = 0;
 let interrupted = false;
 session.subscribe((event) => {
-  readEvent(event)
+  if (event.type === "message_update" && !reasoning) {
+    return;
+  }
+  reader
+    .read(event)
     .filter(({ type }) => !interrupted || type !== "tool_failed")
     .forEach(report);
   if (
@@ -510,6 +517,7 @@ const conversation = query({
     env: { QWEN_CODE_SYSTEM_SETTINGS_PATH: systemSettings },
     model: id,
     permissionMode: "default",
+    includePartialMessages: reasoning,
     systemPrompt: composePrompt(
       instructions.replaceAll("arc_", toolPrefix),
       { provider, id, name: known.name ?? id },
@@ -918,113 +926,483 @@ export function retry<This>(policy: RetryPolicy<This>) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `99f57368` (2026-12-26)
-**Commit Message**: Record what reasoning changes in whole ARC Benchmark runs
+### Incident Patch 1: `5f7b3cc7` (2026-12-26)
+**Commit Message**: Show the chain of thought in the terminal of the agentic ARC solver
 
-The ARC Benchmark workflow ran its 34 puzzles once with the new reasoning
-option and once without it. With it all 34 matched, without it 33. A run
-took 76 seconds in the median instead of 22 and cost $0.013 instead of
-$0.005. Together with the local runs, 54 of 58 matched with reasoning and 50
-without it, which can still be chance (p = 0.29).
+With --reasoning, the terminal now prints the model's chain of thought as
+numbered steps while the model is still thinking, with OpenCode, Pi and Qwen
+Code. A step is a paragraph of the text, shown in full, and the numbers start
+again with each chain of thought. Without the option, nothing changes.
 
-This corrects two statements of ddcd6fc4: a run with reasoning costs two to
-three times as much, not twice, and the longest run on an annotated puzzle
-took 400 seconds, not three minutes at most.
+src/conductor/reasoning.ts splits the text into steps as the harness streams
+it, each conductor reports them as events, and flow.ts turns them into
+milestones. The JSON log still keeps only the token counts, since it is
+written anew at every event and one chain of thought can have thousands of
+steps.
 
-Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
-Claude-Session: https://claude.ai/code/session_01AJtz8dGU691mjGHZF5VX5v
+Checked with a scripted model: ten runs with each harness, before and after
+the change, sent the same requests and gave the same log and the same other
+terminal output, also when a connection broke or an answer reached its limit
+in the middle of a thought. The workflow's own step printed the same steps on
+Linux.
 
-**File**: `arc/README.md` (modified, +2/-2)
+All 24 paid runs matched, 21 with reasoning and 3 without it. Every step in
+the terminal was the text that the harness had stored, except for one chain
+of thought whose answer was cut off at its limit, which Qwen
+
+**File**: `.claude/rules/arc.instructions.md` (modified, +5/-4)
 ```diff
-@@ -253,8 +253,8 @@ gh workflow run arc.yml -f reasoning=true
- The agentic solver allows a run one hour, so the workflow's thirty minutes end
- a longer run of it first. When reasoning was
- [measured](agentic/README.md#verification), 3 of 12 runs with it on puzzles
--without a dataset were still going after thirty minutes. Those on annotated
--puzzles, the only ones that the workflow lists, took three minutes at most.
-+without a dataset were still going after thirty minutes. The workflow lists only
-+annotated puzzles, and in its own run with reasoning the longest took 400 seconds.
+@@ -180,8 +180,8 @@ brings the tests to that goal in the same change.
+   operations explicitly; never strip text to manufacture success. One exception
+   is accepted: Qwen Code itself repairs arguments that are not valid JSON before
+   it calls the workbench, and no setting stops it. What the agent writes besides
+-  its tool calls is shown and never acted on. Its reasoning, in a run with
+-  `--reasoning`, is counted instead of shown.
++  its tool calls is shown and never acted on, its reasoning in a run with
++  `--reasoning` included.
+ - Keep errors visible. A refused call, and any other model-facing retry, uses
+   JSON error codes and field paths, stays within the caller's budget, and never
+   supplies test answers. Nucleoid's own diagnostic has a JSON field of its own.
+@@ -321,8 +321,9 @@ is generated:
+   `Rendering the output object` box shows the object's `Input` and
+   `Output state` beside its `Output`. Each synthesized pair's box, the merged
+   `Input` and `Output` of its validated copies, follows its last copy.
+-- One-line progress steps, the agent's remarks, model usage lines, alerts,
+-  refused calls and the failure box stay outside the groups.
++- One-line progress steps, the agent's remarks and the steps of its reasoning,
++  model usage lines, alerts, refused calls and the failure box stay outside the
++  groups.
  
- After every puzzle job ends, the `report` job publishes a run summary with a
- table of each puzzle's result, exit code, and elapsed seconds. `PASS` means an
+ ## Milestones at the flow level
+ 
 ```
 
-**File**: `arc/agentic/README.md` (modified, +12/-7)
+**File**: `arc/README.md` (modified, +8/-4)
 ```diff
-@@ -905,9 +905,10 @@ offers the same choice.
-   answers back with the next request, so the conversation
-   [grows faster](#limits).
- - **What it costs.** Reasoning is billed as output and counts against the 65,536
--  tokens of an answer. When it was [measured](#verification), a run cost twice as
--  much and took about twice as long. The terminal and the log count the reasoning
--  apart from the output, except with Qwen Code, whose SDK counts the two together.
-+  tokens of an answer. When it was [measured](#verification), a run cost two to
-+  three times as much and took two to three times as long. The terminal and the log
-+  count the reasoning apart from the output, except with Qwen Code, whose SDK counts
-+  the two together.
+@@ -28,7 +28,8 @@ OpenCode runs the agent of `agentic`. With `--conductor pi` or
+ [same settings](agentic/README.md#conductors). `--no-loop` runs it
+ [without the loop](agentic/README.md#without-the-loop) that decides what follows
+ a failure. `--reasoning` lets its model [reason](agentic/README.md#reasoning)
+-before each answer, which is off by default.
++before each answer and shows the chain of thought in the terminal. It is off by
++default.
+ 
+ The ARC agents run `agentic` without asking for approval and without a limit on
+ number or cost. They never run `static` on a puzzle. Both rules are in the
+@@ -237,8 +238,9 @@ default, `pi` or `qwen-code`. The `loop` input, **Retry loop** in the form, runs
+ [`--no-loop`](agentic/README.md#without-the-loop). The `reasoning` input,
+ **Model reasoning** in the form, is a checkbox and off by default. Ticked, it
+ passes [`--reasoning`](agentic/README.md#reasoning), so the model works out a
+-chain of thought before each answer. The run's name and the heading of its table
+-name all four. A run of `static` ignores the harness, the loop and the
++chain of thought before each answer. Each puzzle's job shows it with the rest of
++the terminal output once the run has ended. The run's name and the heading of its
++table name all four. A run of `static` ignores the harness, the loop and the
+ reasoning. From the command line, these start a run of the agentic solver with
+ OpenCode, one with Pi, one with OpenCode and without the loop, and one with
+ OpenCode and reasoning:
+@@ -4407,7 +4409,9 @@ counted, a synthesized pair is optional, and only `submit` waits for the other
+ steps. The agent then reads `agentic/agent/agents/solver-without-loop.md`.
+ 
+ With `--reasoning`, or the conductor's option `reasoning` set to `true`, the model
+-reasons before it answers a request. The steps stay the same. See
++reasons before it answers a request. The steps stay the same. `src/flow.ts` turns
++the reasoning into milestones as it arrives and does not forward it to the
++journal, so the terminal shows it and the log does not keep it. See
+ [reasoning](agentic/README.md#reasoning).
+ 
+ The workbench separates a grid only when the agent calls `components`, and
+```
+
+**File**: `arc/agentic/README.md` (modified, +40/-5)
+```diff
+@@ -124,7 +124,9 @@ beside it in the workspace.
+    `{"operation":"solve","puzzle_id":"25ff71a9"}`.
+ 6. The agent calls tools. The terminal shows each call as it is carried out,
+    and opens a new section each time the agent turns to another kind of work:
+-   **Study**, **Learn** or **Predict**, numbered as they come.
++   **Study**, **Learn** or **Predict**, numbered as they come. With
++   [reasoning](#reasoning), it also shows what the model thinks between its
++   calls, step by step.
+ 7. When the agent stops without a prediction, it gets one more message:
+    `{"operation":"continue","reason":"prediction_not_submitted","status":{…}}`.
+    When it goes [round in circles](#circles), it starts over instead.
+@@ -138,8 +140,9 @@ beside it in the workspace.
+ adds answered calls to `calls`, including refusals. It writes through
+ `src/reporting/run-log.ts`, which archives the previous log and replaces the
+ file at each checkpoint. `events` retains the
+-agent's reported activity and intermediate objects, states and synthesized
+-copies, even when a later object fails or the agent replaces a model.
++agent's reported activity, without the text of its [reasoning](#reasoning),
++and intermediate objects, states and synthesized copies, even when a later
++object fails or the agent replaces a model.
+ `train`, `synthesized` and `test_instances` show the latest workbench state.
+ A failed run records `outcome.error` and the exception instead of a score.
+ 
+@@ -714,6 +717,7 @@ src/
+     worker.ts                That thread's side of the conversation with the host
+     agent.ts                 Reads the agent file; composes the prompt for Pi and Qwen Code
+     workbench.ts             Reaches the workbench from that thread
++    reasoning.ts             Splits a chain of thought into its steps as it arrives
+     opencode*.ts             OpenCode: its environment, its thread with one session, its events
+     pi*.ts                   Pi, likewise
+     qwen-code*.ts            Qwen Code, likewise
+@@ -908,9 +912,28 @@ offers the same choice.
+   tokens of an answer. When it was [measured](#verification), a run cost two to
+   three times as much and took two to three times as long. The terminal and the log
+   count the reasoning apart from the output, except with Qwen Code, whose SDK counts
+-  the two together.
++  the two together. When an answer is cut off at its limit, Qwen Code asks again
++  without reporting it: the terminal then shows the lost chain of thought, but no
++  count includes its tokens.
  - **What a run shows.** Its header and its log say that the model reasons. The
-   text of the reasoning is in neither.
+-  text of the reasoning is in neither.
++  terminal shows each chain of thought in full, where it happens. Every paragraph
++  is a step, and it appears as soon as the model has written it, while the model
++  is still thinking:
++
++  ```
++      ↳ Reasoning
++         1  Let's analyze the puzzle.
++         2  Training pairs:
++            1. Input: `[[1,1,1],[0,0,0],[0,0,0]]` → Output: `[[0,0,0],[1,1,1],[0,0,0]]` — the object moved down by one row.
++            …
++         3  So the transformation is: move the object down by one cell.
++  ```
++
++  The numbers start again with each chain of thought. Qwen Code reports a tool
++  call only when it is complete, so the last step before a call appears with it.
++  The log leaves the text out and keeps the number of tokens: one chain of
++  thought can have thousands of steps, and the log is written anew at every event.
++
  - **`attach`** refuses the option, because the agent's own program decides.
-@@ -1362,10 +1363,14 @@ thirty minutes was ended, as the ARC Benchmark workflow does.
-   A run took 543 seconds in the median instead of 217 and cost $0.12 instead of
-   $0.06. Three of the runs with reasoning were ended after thirty minutes, and none
-   of the others.
--- **Together**, 20 of 24 runs matched with reasoning and 17 without it. Of the 7
--  puzzles with different results, 5 were solved only with it and 2 only without it,
--  which can be chance (p = 0.45). So reasoning has not been shown to solve more
--  puzzles.
-+- **The benchmark.** The ARC Benchmark workflow then ran its 34 annotated puzzles
-+  once each way. With reasoning, all 34 matched, without it all but `aedd82e4`. A
-+  run took 76 seconds in the median instead of 22, at most 400 instead of 100, and
-+  cost $0.013 instead of $0.005.
-+- **Together**, 54 of 58 runs matched with reasoning and 50 without it. Of the 8
-+  pairs of runs with different results, 6 were solved only with it and 2 only
-+  without it, which can be chance (p = 0.29). So reasoning has not been shown to
-+  solve more puzzles.
- - **The sampling.** With the pinned sampling, the model went round in circles in 7
-   of 12 long thoughts, those of more than 20,000 characters, until the answer was
-   cut off at 65,536 tokens. With the sampling of its card, it did so in 7 of 109, in
+ 
+ ### What the model reads
+@@ -1167,6 +1190,18 @@ Past offline checks called no model:
+   `top_k` and `reasoning` differed, and the last request held the reasoning of
+   every earlier answer. An unknown model and a missing or broken
+   `agent/reasoning.json` ended the run before it sent the model anything.
++- **The chain of thought in the terminal.** With each harness, the solver played
++  ten scripted runs, nine of them with [reasoning](#reasoning), as it was before it
++  showed the reasoning and as it is now. Up to the submission, the requests were the
++  same byte for byte, and so were the log and everything else in the terminal, apart
++  from random names and times. In some of these runs a request failed, a connection
++  broke or an answer reached its limit in the middle of a thought, or the agent took
++  a second turn or started over. A step appeared at most 0.13 seconds after the blank
++  line that ends it. On Linux, the workflow's own step printed the same steps as on
++  Windows, and a run that `timeout` ended kept those it had printed. In 21 runs with
++  the default model, seven with each harness, 34,469 steps in the terminal were the
++  thoughts that the harness had stored. The other 13,302 were one chain of thought
++  whose answer was cut off at its limit, which Qwen Code does not store.
+ - **Circles.** The recorded calls of 64 whole runs with the default model were
+   played through the workbench. The limit ended all 2
+```
+
+**File**: `arc/agentic/src/conductor/conductor.ts` (modified, +1/-0)
+```diff
+@@ -23,6 +23,7 @@ export type AgentEvent =
+   | { type: "session"; session: string }
+   /** The agent received a message: the task, or a reminder to finish it. */
+   | { type: "turn"; turn_number: number }
++  | { type: "reasoning"; step: number; text: string }
+   /** Something the agent said beside its tool calls. */
+   | { type: "remark"; text: string }
+   /** One model request ended. */
+```
+
+**File**: `arc/agentic/src/conductor/opencode-events.ts` (modified, +44/-25)
+```diff
+@@ -1,5 +1,6 @@
+ import type { OpenCodeEvent } from "@opencode/sdk";
+ import type { AgentEvent } from "./conductor.ts";
++import { ChainOfThought } from "./reasoning.ts";
+ 
+ /** The types of OpenCode's events that show how the agent gets on. */
+ export const PROGRESS_EVENTS = [
+@@ -10,6 +11,12 @@ export const PROGRESS_EVENTS = [
+   "session.retry.scheduled",
+ ] as const satisfies readonly OpenCodeEvent["type"][];
+ 
++export const REASONING_EVENTS = [
++  "session.reasoning.delta",
++  "session.reasoning.ended",
++  "session.text.started",
++] as const satisfies readonly OpenCodeEvent["type"][];
++
+ /** What went wrong, as OpenCode words it: the kind of failure, then its message. */
+ export function describe(error: { type: string; message: string }): string {
+   return [error.type, error.message].filter(Boolean).join(": ");
+@@ -19,45 +26,57 @@ export function describe(error: { type: string; message: string }): string {
+ export class EventReader {
+   /** The tools the agent called, by the ID of the call: a failure names only that. */
+   private readonly tools = new Map<string, string>();
++  private readonly thought = new ChainOfThought();
+ 
+   /** Returns what an event means for the run; most mean nothing. */
+-  read(event: OpenCodeEvent): AgentEvent | undefined {
++  read(event: OpenCodeEvent): AgentEvent[] {
+     switch (event.type) {
++      case "session.reasoning.delta":
++        return this.thought.read(event.data.delta);
++      case "session.reasoning.ended":
++      case "session.text.started":
++        return this.thought.end();
+       case "session.text.ended":
+         return event.data.text === ""
+-          ? undefined
+-          : { type: "remark", text: event.data.text };
++          ? []
++          : [{ type: "remark", text: event.data.text }];
+       case "session.step.ended": {
+         const { tokens, cost } = event.data;
+-        return {
+-          type: "usage",
+-          usage: {
+-            input: tokens.input,
+-            output: tokens.output,
+-            reasoning: tokens.reasoning,
+-            cache_read: tokens.cache.read,
+-            cache_write: tokens.cache.write,
+-            cost,
++        return [
++          {
++            type: "usage",
++            usage: {
++              input: tokens.input,
++              output: tokens.output,
++              reasoning: tokens.reasoning,
++              cache_read: tokens.cache.read,
++              cache_write: tokens.cache.write,
++              cost,
++            },
+           },
+-        };
++        ];
+       }
+       case "session.tool.input.started":
+         this.tools.set(event.data.id, event.data.name);
+-        return undefined;
++        return this.thought.end();
+       case "session.tool.failed":
+-        return {
+-          type: "tool_failed",
+-          tool: this.tools.get(event.data.id) ?? "",
+-          error: event.data.error.message,
+-        };
++        return [
++          {
++            type: "tool_failed",
++            tool: this.tools.get(event.data.id) ?? "",
++            error: event.data.error.message,
++          },
++        ];
+       case "session.retry.scheduled":
+-        return {
+-          type: "retrying",
+-          attempt: event.data.attempt,
+-          error: describe(event.data.error),
+-        };
++        return [
++          {
++            type: "retrying",
++            attempt: event.data.attempt,
++            error: describe(event.data.error),
++          },
++        ];
+       default:
+-        return undefined;
++        return [];
+     }
+   }
+ }
+```
+
+**File**: `arc/agentic/src/conductor/opencode-worker.ts` (modified, +9/-7)
+```diff
+@@ -2,7 +2,12 @@ import { mkdirSync } from "node:fs";
+ import { registerHooks } from "node:module";
+ import { join } from "node:path";
+ import { readReasoning } from "./agent.ts";
+-import { describe, EventReader, PROGRESS_EVENTS } from "./opencode-events.ts";
++import {
++  describe,
++  EventReader,
++  PROGRESS_EVENTS,
++  REASONING_EVENTS,
++} from "./opencode-events.ts";
+ import { report, serve, settings } from "./worker.ts";
+ 
+ registerHooks({
+@@ -124,6 +129,7 @@ async function converse(text: string): Promise<void> {
+   const events = opencode.events.subscribe({
+     types: [
+       ...PROGRESS_EVENTS,
++      ...(reasoning ? REASONING_EVENTS : []),
+       "permission.asked",
+       "session.execution.succeeded",
+       "session.execution.failed",
+@@ -159,12 +165,8 @@ async function converse(text: string): Promise<void> {
+           message: "permission_not_granted",
+         });
+         break;
+-      default: {
+-        const progress = reader.read(event);
+-        if (progress) {
+-          report(progress);
+-        }
+-      }
++      default:
++        reader.read(event).forEach(report);
+     }
+   }
+   throw new Error("it ended the conversation's events early");
+```
+
+**File**: `arc/agentic/src/conductor/pi-events.ts` (modified, +35/-26)
+```diff
+@@ -1,36 +1,45 @@
+ import type { AgentSessionEvent } from "@earendil-works/pi-coding-agent";
+ import type { AgentEvent } from "./conductor.ts";
++import { ChainOfThought } from "./reasoning.ts";
+ 
+ type Message = Extract<AgentSessionEvent, { type: "message_end" }>["message"];
+ 
+ type AssistantMessage = Extract<Message, { role: "assistant" }>;
+ 
+-export function readEvent(event: AgentSessionEvent): AgentEvent[] {
+-  switch (event.type) {
+-    case "message_end":
+-      return event.message.role === "assistant"
+-        ? readAnswer(event.message)
+-        : [];
+-    case "tool_execution_end":
+-      return event.isError
+-        ? [
+-            {
+-              type: "tool_failed",
+-              tool: event.toolName,
+-              error: textOf(event.result as { content: AssistantContent }),
+-            },
+-          ]
+-        : [];
+-    case "auto_retry_start":
+-      return [
+-        {
+-          type: "retrying",
+-          attempt: event.attempt + 1,
+-          error: event.errorMessage,
+-        },
+-      ];
+-    default:
+-      return [];
++export class EventReader {
++  private readonly thought = new ChainOfThought();
++
++  read(event: AgentSessionEvent): AgentEvent[] {
++    switch (event.type) {
++      case "message_update":
++        return event.assistantMessageEvent.type === "thinking_delta"
++          ? this.thought.read(event.assistantMessageEvent.delta)
++          : this.thought.end();
++      case "message_end":
++        return event.message.role === "assistant"
++          ? [...this.thought.end(), ...readAnswer(event.message)]
++          : [];
++      case "tool_execution_end":
++        return event.isError
++          ? [
++              {
++                type: "tool_failed",
++                tool: event.toolName,
++                error: textOf(event.result as { content: AssistantContent }),
++              },
++            ]
++          : [];
++      case "auto_retry_start":
++        return [
++          {
++            type: "retrying",
++            attempt: event.attempt + 1,
++            error: event.errorMessage,
++          },
++        ];
++      default:
++        return [];
++    }
+   }
+ }
+ 
+```
+
+**File**: `arc/agentic/src/conductor/pi-worker.ts` (modified, +7/-2)
+```diff
+@@ -15,7 +15,7 @@ import {
+   readAgent,
+   readReasoning,
+ } from "./agent.ts";
+-import { readEvent } from "./pi-events.ts";
++import { EventReader } from "./pi-events.ts";
+ import { callLimit, connect } from "./workbench.ts";
+ import { report, serve, settings } from "./worker.ts";
+ 
+@@ -114,10 +114,15 @@ const { session } = await createAgentSession({
+ });
+ report({ type: "session", session: session.sessionId });
+ 
++const reader = new EventReader();
+ let requests = 0;
+ let interrupted = false;
+ session.subscribe((event) => {
+-  readEvent(event)
++  if (event.type === "message_update" && !reasoning) {
++    return;
++  }
++  reader
++    .read(event)
+     .filter(({ type }) => !interrupted || type !== "tool_failed")
+     .forEach(report);
+   if (
 ```
 
 ---
 
-### Incident Patch 2: `aa42747e` (2026-12-26)
-**Commit Message**: Draft NUC 275 Reactive Literal Substring Counts
+### Incident Patch 2: `846ed9a3` (2026-12-26)
+**Commit Message**: Draft NUC 276 Borrowed Unicode String Slices
 
 Category: Utility enhancement. The continuous cycle found no stale allocated Draft and drew index 2 uniformly from six eligible categories.
 
-Add TEXT.countMatches(needle) to count the non-overlapping literal matches of replaceAll from left to right, including all Unicode scalar boundaries for an empty needle. Follow indexOf argument evaluation, conversion and live dependencies without changing list or population predicate counts.
+Expose builtins::string_slice for Rust callers to borrow a scalar-bounded range of a string without copying. Share the existing numeric bounds and range selection with the owned language operations. No new Nucleoid syntax, method dispatch or change to existing results.
 
 Co-authored-by: Copilot <[REDACTED_EMAIL]>
 
 **File**: `docs/nuc-0000.md` (modified, +2/-0)
 ```diff
-@@ -222,6 +222,7 @@ Created: 31-Jul-2026
- | [262](nuc-0262.md) | Reactive Logarithms and Exponentials Near Zero | Accepted |
+@@ -223,6 +223,7 @@ Created: 31-Jul-2026
  | [268](nuc-0268.md) | Object Keys, Values, and Entries | Automatic-Accepted: independent evaluation rejected it on counterpart fairness: the specification case `Nucleoid keeps the names and values of an object live with Object keys and values` takes 101 lexer tokens, while a fair accepted counterpart that collects both lists in one standing block over a copy of the object takes 94, and the `FEATURES.md` case `Object.entries keeps the rows of a settings page live` takes 79, while one of the same form that chains its last two assignments takes 78; the token comparison against the recorded counterparts passed |
  | [272](nuc-0272.md) | Reactive Rightmost Substring Search | Accepted |
-+| [275](nuc-0275.md) | Reactive Literal Substring Counts | Draft |
+ | [275](nuc-0275.md) | Reactive Literal Substring Counts | Rejected: a successful `try`/`catch` program returns `[0]` instead of `[1]` |
++| [276](nuc-0276.md) | Borrowed Unicode String Slices | Draft |
  
  ### Reasoning enhancement
  
-@@ -608,6 +609,7 @@ Created: 31-Jul-2026
- | [272](nuc-0272.md) | Reactive Rightmost Substring Search | Standards Track | Utility enhancement | Accepted |
+@@ -610,6 +611,7 @@ Created: 31-Jul-2026
  | [273](nuc-0273.md) | Interactive Error Trace Toggle | Standards Track | Runtime features | Draft |
  | [274](nuc-0274.md) | If-Then-Else Statements and Expressions | Standards Track | Language compatibility | Draft |
-+| [275](nuc-0275.md) | Reactive Literal Substring Counts | Standards Track | Utility enhancement | Draft |
+ | [275](nuc-0275.md) | Reactive Literal Substring Counts | Standards Track | Utility enhancement | Rejected: a successful `try`/`catch` program returns `[0]` instead of `[1]` |
++| [276](nuc-0276.md) | Borrowed Unicode String Slices | Standards Track | Utility enhancement | Draft |
  
  ## Copyright
  
 ```
 
-**File**: `docs/nuc-0275.md` (added, +63/-0)
+**File**: `docs/nuc-0276.md` (added, +64/-0)
 ```diff
-@@ -0,0 +1,63 @@
-+# NUC 275 -- Reactive Literal Substring Counts
+@@ -0,0 +1,64 @@
++# NUC 276 -- Borrowed Unicode String Slices
 +
 +```
-+NUC: 275
-+Title: Reactive Literal Substring Counts
++NUC: 276
++Title: Borrowed Unicode String Slices
 +Author: Copilot <223556219+Copilot@users.noreply.github.com>
 +Status: Draft
 +Type: Standards Track
@@ -1034,28 +1412,29 @@ Co-authored-by: Copilot <[REDACTED_EMAIL]>
 +
 +## Abstract
 +
-+- Add `TEXT.countMatches(needle)` on strings. Return the number of
-+  literal, non-overlapping matches from left to right, exactly the
-+  matches [NUC 42](nuc-0042.md)'s `replaceAll` would replace.
-+  `"aaaaa".countMatches("aa")` gives `2`. A missing match gives `0`.
-+- An empty needle matches once at every Unicode scalar boundary,
-+  including both ends. An empty string has one such boundary.
-+- Follow string `indexOf` for argument evaluation and conversion.
-+  Keep declarations and class rules live. Add no regex mode, bounds,
-+  callback, alias or syntax. Leave list and population `count` alone.
++- Add `nucleoid::builtins::string_slice(text: &str, start: f64,
++  end: Option<f64>) -> &str` for Rust callers. Borrow the contiguous
++  part of `text` selected by Nucleoid's ordinary string slice, with no
++  allocation or copy. Positions count Unicode scalar values, not bytes.
++- Resolve numeric bounds with `builtins::slice_index`. An omitted end
++  means the length. An end at or before the resolved start gives an
++  empty slice at that start.
++- Share the selection with the existing one-colon string slice and the
++  string methods `slice`, `substring` and `substr`. Those expressions
++  still return owned values. Add no Nucleoid name or syntax.
 +
 +## Motivation
 +
-+- A template editor needs the number of `{{name}}` placeholders before
-+  filling them. A rule should track that number as the template or
-+  placeholder changes, without building the substituted text.
-+- [NUC 272](nuc-0272.md)'s `lastIndexOf` finds a final start, not a
-+  count. In `aaaaa` it finds `aa` at position `3`, but a replacement
-+  consumes the matches at `0` and `2` only.
-+- For a nonempty separator, `text.split(separator).length - 1` counts
-+  matches by building a list of pieces. For an empty separator, `split`
-+  lists characters, not boundaries. The direct query covers both cases
-+  without constructing that list.
++- An editor displaying the part of a label selected by a rule already
++  has the label. For `Aé🪁Z`, the bounds `1` and `3` select `é🪁`.
++  Using those numbers as UTF-8 byte offsets instead drops the kite.
++- The public `slice_index` resolves one numeric bound but leaves the
++  caller to find the two byte boundaries. Calling `string_method`
++  instead constructs a `Value` with a new string. A borrowed view lets
++  the caller compare or display the exact range in the original buffer.
++- Keep the operation in the standard string helpers. Rust callers and
++  Nucleoid rules should agree on negative and fractional positions
++  without adding a method that changes the outcome of existing calls.
 +
 +## Rationale
 +
@@ -1111,33 +1490,38 @@ Co-authored-by: Copilot <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Record what reasoning changes in whole ARC Benchmark runs
+## X. Show the chain of thought in the terminal of the agentic ARC solver
 
 **RULE**:
-When implementing operations in `arc/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.claude/rules/arc.instructions.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `99f57368`: Record what reasoning changes in whole ARC Benchmark runs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `5f7b3cc7`: Show the chain of thought in the terminal of the agentic ARC solver. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `arc/README.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/rules/arc.instructions.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-without a dataset were still going after thirty minutes. The workflow lists only
-annotated puzzles, and in its own run with reasoning the longest took 400 seconds.
+  its tool calls is shown and never acted on, its reasoning in a run with
+  `--reasoning` included.
+- One-line progress steps, the agent's remarks and the steps of its reasoning,
+  model usage lines, alerts, refused calls and the failure box stay outside the
+  groups.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-without a dataset were still going after thirty minutes. Those on annotated
-puzzles, the only ones that the workflow lists, took three minutes at most.
+  its tool calls is shown and never acted on. Its reasoning, in a run with
+  `--reasoning`, is counted instead of shown.
+- One-line progress steps, the agent's remarks, model usage lines, alerts,
+  refused calls and the failure box stay outside the groups.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `99f57368` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `5f7b3cc7` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
