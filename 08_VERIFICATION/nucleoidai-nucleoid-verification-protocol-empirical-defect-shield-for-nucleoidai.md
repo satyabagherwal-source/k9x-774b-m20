@@ -4,22 +4,22 @@
 {
   "source_repository": "NucleoidAI/Nucleoid",
   "source_url": "https://github.com/NucleoidAI/Nucleoid",
-  "source_version": "4eb6f4d1",
+  "source_version": "9e2d4564",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-26T04:19:09.865Z",
+  "timestamp": "2026-12-26T06:26:00.729Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-nucleoidai-nucleoid",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `4eb6f4d1`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-26T04:19:09.865Z`  
+> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `9e2d4564`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-26T06:26:00.729Z`  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `NucleoidAI/Nucleoid` (Commit: `4eb6f4d1`)
+- **Target Repository**: `NucleoidAI/Nucleoid` (Commit: `9e2d4564`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-26T04:19:07.655Z  
+> **Harvest Timestamp**: 2026-12-26T06:25:57.746Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -872,79 +872,337 @@ export function retry<This>(policy: RetryPolicy<This>) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4eb6f4d1` (2026-12-26)
-**Commit Message**: Draft NUC 271 Sibling Steps of Reasoning Selections
+### Incident Patch 1: `9e2d4564` (2026-12-26)
+**Commit Message**: Crop both grids before the agentic ARC solver compares them
 
-Category: Reasoning enhancement. The continuous cycle found no stale allocated Draft and drew index 3 uniformly from the six eligible categories.
+A world model cannot always give an output the blank rows and columns at
+its edges: the composed canvas starts at the input's size, and FIT crops
+it to what is drawn. Right figures of 0520fde7, 8be77c9e and fafffa47
+therefore counted as failures.
 
-Keep every selected step sharing a recorded direct input with another selected step using |> siblings. The common input can lie outside the selection. Preserve order, ranks, records, observations and previous parses without evaluating the source twice.
+The expected test output and the result are now both cropped to their
+nonzero cells before they are compared. 0 still means an exact match, and
+a 0 inside the crop counts like any other cell. The check output_mismatch
+crops a training pair's composed and expected outputs the same way. Input
+grids are still compared whole, and the frozen static still compares
+whole grids.
+
+Two things are no longer noticed: a figure that is right but stands in a
+wrong place, in the score, and a wrong output_canvas, in the check.
+
+The 554 results that the ARC Benchmark had recorded were scored again:
+491 match as whole grids, 539 as crops, and none is lost. On the 135
+annotated training pairs the check stayed open on 7 right ones and now
+stays open on none, and it still finds every output object and every
+output cell that was taken out.
+
+In 43 paid runs, the 34 annotated puzzles once each and nine 
+
+**File**: `.claude/rules/arc.instructions.md` (modified, +8/-2)
+```diff
+@@ -202,8 +202,14 @@ Every other rule here still holds, and rules are still inferred from the
+ training pairs alone.
+ 
+ Preserve puzzle datasets, expected outputs, instruction examples, and scoring.
+-Replay every selected training pair, then score held-out predictions by exact
+-grid equality, including shape. Record actual per-task before/after differences;
++Replay every selected training pair, then crop the expected output and the
++prediction to their nonzero cells and score by exact equality of the two crops,
++including shape. The composed canvas cannot always give an output its blank
++edges, so they count on neither side. A `0` inside the crop counts like any
++other cell, and a difference of `0` is an exact match. The check
++`output_mismatch` of `agentic` crops a training pair's composed and expected
++outputs the same way, and input grids are compared whole. The frozen `static`
++still compares whole grids. Record actual per-task before/after differences;
+ an unmeasured result is unknown, not zero. Distinguish manual/offline evaluation
+ from live-model results and report failures or regressions without altering
+ expected grids or scoring.
+```
+
+**File**: `.claude/skills/arc-dataset/SKILL.md` (modified, +2/-1)
+```diff
+@@ -383,7 +383,8 @@ the background and wait on the printed runner ID with further calls, such as
+ invocation to await a notification. At the limit, the command kills the whole
+ process tree.
+ 
+-- `exit 0`: exact match; the test passed.
++- `exit 0`: exact match of the expected output and the result, both cropped to
++  their nonzero cells; the test passed.
+ - Any other exit status: not passed. The status is the difference score, capped
+   at 255. `1` can also mean a failed run, so report the log's difference or
+   error.
+```
+
+**File**: `.github/workflows/arc.yml` (modified, +1/-1)
+```diff
+@@ -228,7 +228,7 @@ jobs:
+           {
+             echo "## ARC Benchmark $ARC_VERSION${ARC_CONDUCTOR:+ $ARC_CONDUCTOR}${ARC_LOOP:+ $ARC_LOOP}"
+             echo
+-            echo 'PASS means an exact grid match. FAIL means a mismatch, error, or timeout. NOT RUN means no completed solver result was recorded.'
++            echo 'PASS means an exact match; agentic first crops the expected output and the result to their nonzero cells. FAIL means a mismatch, error, or timeout. NOT RUN means no completed solver result was recorded.'
+             echo
+             echo 'Solver logs and exit records are available in the arc-benchmark artifact.'
+             echo
+```
+
+**File**: `arc/README.md` (modified, +31/-12)
+```diff
+@@ -188,8 +188,9 @@ new `arc\agentic\logs\batch-*` directory. It also holds the harness's home for
+ each run and the configuration that names it, because runs at the same time
+ must not [share a home](agentic/README.md#the-agent). After all runs finish, a
+ table shows each puzzle's result, exit code, and elapsed seconds. `PASS` means
+-an exact grid match; `FAIL` means a mismatch or execution error; `NOT RUN`
+-means the process could not start. A failed puzzle does not cancel the others.
++an [exact match](#9-compare-the-result); `FAIL` means a mismatch or execution
++error; `NOT RUN` means the process could not start. A failed puzzle does not
++cancel the others.
+ The script exits with `0` only when all pass, and otherwise exits with `1`.
+ 
+ ### Genesis puzzle
+@@ -236,8 +237,8 @@ The agentic solver allows a run one hour, so the workflow's thirty minutes end
+ a longer run of it first.
+ 
+ After every puzzle job ends, the `report` job publishes a run summary with a
+-table of each puzzle's result, exit code, and elapsed seconds. `PASS` means
+-exact grid equality, including shape; `FAIL`
++table of each puzzle's result, exit code, and elapsed seconds. `PASS` means an
++[exact match](#9-compare-the-result) as the chosen solver compares; `FAIL`
+ means a nonzero exit from a mismatch, execution error, or timeout. Missing
+ exit records, such as after a setup failure, report `NOT RUN` instead of
+ inventing a score. A summary table at the bottom counts the `PASS`, `FAIL`,
+@@ -4282,7 +4283,7 @@ flowchart LR
+         turns{{"Third turn?"}}
+         stop["CODE · <b>HarnessHost.close</b><br/>Interrupts the session, which cuts off a request under way, and closes the harness"]
+         cfail(["RUN FAILS"])
+-        dif["CODE · <b>difference</b><br/>First use of the expected grid: the wrong cells. journal.complete saves them"]
++        dif["CODE · <b>crop</b>, <b>difference</b><br/>First use of the expected grid: it and the result are cropped, then the wrong cells. journal.complete saves them"]
+         ok(["Exit status: wrong cells, at<br/>most 255. 0: exact match"])
+         host --> TURN
+         attach ----->|submit| dif
+@@ -4903,15 +4904,33 @@ matrices, and it does not modify the input.
+ 
+ The same prediction path replays every training pair before predicting the
+ held-out input. A training mismatch stops the run. Held-out predictions are
+-frozen before expected outputs are accessed for exact-grid scoring, including
+-shape. Each object executes with the learned declarations in a fresh Nucleoid
+-process, so no training instance state carries into prediction.
++frozen before expected outputs are accessed for scoring. Each object executes
++with the learned declarations in a fresh Nucleoid process, so no training
++instance state carries into prediction.
++
++##### 9. Compare the result
++
++`agentic` crops the expected test output and the result to their nonzero cells
++and compares the two crops, shape included. The composed canvas starts at the
++input's size and grows only to hold an object, so a world model cannot always
++give an output the blank rows and columns at its edges. They count on neither
++side:
++
++- A `0` inside the crop is compared like any other cell.
++- The crop does not show where the figure stands in its grid, so the right
++  figure in a wrong place counts as a match.
++- The terminal shows the two crops, and the run log keeps both grids whole.
++- The workbench compares the composed output of a training pair with the
++  pair's output in the same way, in its [check](agentic/README.md#checks)
++  `output_mismatch`. It compares the input grids whole.
++
++`static` is frozen and still compares the whole grids, so a blank row or column
++at an edge counts there.
+ 
+ The run summary displays `Difference` as keycap digit emojis after the expected
+-and result matrices. Each
+-different, missing, or extra cell adds one to the score: `0` means an exact
+-match, and higher scores are worse. An extra empty row counts as one shape
+-mismatch.
++and result matrices. Each different, missing, or extra cell adds one to the
++score: `0` means an exact match, and higher scores are worse. In `static`, an
++extra empty row counts as one shape mismatch.
+ 
+ A run exits with the same score, so a caller can check the exit
+ status: `0` means an exact match. Exit statuses keep only eight bits, so scores
+```
+
+**File**: `arc/agentic/README.md` (modified, +57/-10)
+```diff
+@@ -74,9 +74,11 @@ harness runs the agent; `conductor.use` in `arc.config.json` holds
+ | `--only-puzzle-dataset`   | Offers the genesis examples and the puzzle's own, not all of them                              |
+ 
+ The solver exits with the number of cells in which the result differs from
+-the expected output, at most 255, so `0` is an exact match. A run that fails
+-prints a failure box and exits with `1`: the agent never submitted, ran out
+-of time, or its model could not be reached.
++the expected output, at most 255, so `0` is an exact match. Both grids are
++first [cropped](../README.md#9-compare-the-result) to their nonzero cells,
++because the composed [canvas](#limits) cannot always give an output its blank
++edges. A run that fails prints a failure box and exits with `1`: the agent
++never submitted, ran out of time, or its model could not be reached.
+ 
+ ### Environment
+ 
+@@ -117,8 +119,9 @@ solver runs: it imports nothing from another solver's directory.
+    When it goes [round in circles](#circles), it starts over instead.
+ 6. `submit` freezes the prediction, and the run ends there: the conductor
+    waits no longer for the agent, and a harness ends the agent's turn. Only
+-   then does the flow read the expected output, compare, and finish the log
+-   with `outcome.difference`.
++   then does the flow read the expected output, crop it and the result to
++   their nonzero cells, compare the two, and finish the log with
++   `outcome.difference`. The log keeps both grids whole.
+ 
+ `src/reporting/journal.ts` checkpoints `current_call` before dispatch and
+ adds answered calls to `calls`, including refusals. It writes through
+@@ -322,7 +325,7 @@ stays listed until it is resolved.
+ | The rules give every object a state, and no other object                                                 | `no_object`, `unknown_object`               | hard |
+ | The rules put every test object that is drawn at a whole column and row, from 0 to 1000                  | `not_integer`, `out_of_range`               | hard |
+ | Every nonzero cell of an input belongs to an object                                                      | `uncovered_cells`                           | open |
+-| A training pair's output objects compose to the pair's output                                            | `output_mismatch`                           | open |
++| A training pair's output objects compose to the pair's output, blank edges aside                         | `output_mismatch`                           | open |
+ | A training object's output state is what its output cells measure                                        | `state_mismatch`                            | open |
+ | A training object's `orientation` turns as its cells do, where they show a turn                          | `state_mismatch`                            | open |
+ | A training object has a `kind` under which the rules give the state its output cells measure             | `kind_mismatch`                             | open |
+@@ -338,6 +341,12 @@ object covers what earlier ones put under it, as in the composed output, so
+ a cell under a later object's cell may differ from the output's. An output
+ instance may be empty, for an object that leaves the output.
+ 
++`output_mismatch` crops the composed output and the pair's output to their
++nonzero cells, as the [score](../README.md#9-compare-the-result) does, and
++counts the cells in which the crops differ. So it finds an output cell that no
++object holds. It does not find a wrong `output_canvas`, which changes only blank
++edges. `uncovered_cells` compares the whole input grid.
++
+ `state_mismatch` at `color` carries in `expected` the one color of the
+ object's cells, or the list of their colors when they have several. Only a
+ property named `color` that holds a number is compared.
+@@ -891,6 +900,7 @@ opens one session and hands `serve` from `conductor/worker.ts` three functions:
+ | Synthesized pairs  | Made of every training pair, sent with the prediction requests | At least one, made with `synthesize`                                 |
+ | Model settings     | `src/lib/openrouter.ts`                                        | The harness's file in `agent/`                                       |
+ | Model input        | Messages built by the program                                  | A prose agent file and tool descriptions; JSON otherwise             |
++| Score              | The whole grids                                                | Both grids cropped to their nonzero cells                            |
+ | Log                | The pipeline's stages                                          | The tool calls in order, then the final state                        |
+ 
+ The [batch runner](../README.md#parallel-local-run), which runs `agentic`, and
+@@ -900,10 +910,17 @@ the dataset PDF belong to the workspace, not to `agentic`.
+ 
+ - **The canvas.** The output is composed on a canvas that starts as large as
+   the input and grows where a
+```
+
+**File**: `arc/agentic/agent/agents/solver-without-loop.md` (modified, +1/-1)
+```diff
+@@ -50,7 +50,7 @@ Work from the whole to the parts.
+ 
+    Every nonzero cell of the input belongs to an object. What an implementation says about place and size must be what the object's input cells measure: `x` and `y` are the column and row of the top-left cell of its bounding box, counted from 0, `width` and `height` are that box's size, and `volume` counts the cells. A `color` given as a number must be the one color of those cells. Every nonzero cell of an output matrix must be the output grid's own cell, unless a later object of the call covers it.
+ 
+-5. **Apply the rules.** `arc_execute` with `scope: "train"` runs the rules over the objects of every training pair and returns their output states. Its `checks` compare each output state with the object's cells in the training output, and the output objects together with the pair's output. An open check says that the rules, the instances or the canvas are not right yet. `state_mismatch` at `orientation` says that an object's cells turn by another angle than its `orientation` does: `expected` lists the orientations that fit, counted clockwise. For an output state that disagrees, the workbench also tries the object under the other kinds: `kind_mismatch` lists in `expected` the kinds under which the rules give the state its cells measure, so the object's `kind` is what to change; `rule_mismatch` says that no kind does, so the rules or the rest of the object are. Change them with `arc_define` or `arc_instances` and execute again. A new world model keeps the instances.
++5. **Apply the rules.** `arc_execute` with `scope: "train"` runs the rules over the objects of every training pair and returns their output states. Its `checks` compare each output state with the object's cells in the training output, and the output objects together with the pair's output, both cropped to their nonzero cells, so blank rows and columns at the edges do not count. An open check says that the rules or the instances are not right yet. `state_mismatch` at `orientation` says that an object's cells turn by another angle than its `orientation` does: `expected` lists the orientations that fit, counted clockwise. For an output state that disagrees, the workbench also tries the object under the other kinds: `kind_mismatch` lists in `expected` the kinds under which the rules give the state its cells measure, so the object's `kind` is what to change; `rule_mismatch` says that no kind does, so the rules or the rest of the object are. Change them with `arc_define` or `arc_instances` and execute again. A new world model keeps the instances.
+ 
+ 6. **Try the rules on variations.** When `arc_synthesize` is among your tools, test the world model on objects the puzzle does not show, before you predict. `arc_synthesize` with a `pair` returns a copy of each of that pair's objects, moved and turned: each copy's `instance_name`, its place and size, and its cells as `crop`.
+    - Figure out each copy as you figured out the training objects, and call `arc_synthesize` again with `implementations`: one statement for each copy, under the copy's `instance_name`. Describe the copy as it is now. It has moved and turned, so its place, its size and its cells have changed, and so has whatever else your class says about its shape or direction.
+```
+
+**File**: `arc/agentic/agent/agents/solver.md` (modified, +1/-1)
+```diff
+@@ -50,7 +50,7 @@ Work from the whole to the parts.
+ 
+    Every nonzero cell of the input belongs to an object. What an implementation says about place and size must be what the object's input cells measure: `x` and `y` are the column and row of the top-left cell of its bounding box, counted from 0, `width` and `height` are that box's size, and `volume` counts the cells. A `color` given as a number must be the one color of those cells. Every nonzero cell of an output matrix must be the output grid's own cell, unless a later object of the call covers it.
+ 
+-5. **Apply the rules.** `arc_execute` with `scope: "train"` runs the rules over the objects of every training pair and returns their output states. Its `checks` compare each output state with the object's cells in the training output, and the output objects together with the pair's output. An open check says that the rules, the instances or the canvas are not right yet. `state_mismatch` at `orientation` says that an object's cells turn by another angle than its `orientation` does: `expected` lists the orientations that fit, counted clockwise. For an output state that disagrees, the workbench also tries the object under the other kinds: `kind_mismatch` lists in `expected` the kinds under which the rules give the state its cells measure, so the object's `kind` is what to change; `rule_mismatch` says that no kind does, so the rules or the rest of the object are.
++5. **Apply the rules.** `arc_execute` with `scope: "train"` runs the rules over the objects of every training pair and returns their output states. Its `checks` compare each output state with the object's cells in the training output, and the output objects together with the pair's output, both cropped to their nonzero cells, so blank rows and columns at the edges do not count. An open check says that the rules or the instances are not right yet. `state_mismatch` at `orientation` says that an object's cells turn by another angle than its `orientation` does: `expected` lists the orientations that fit, counted clockwise. For an output state that disagrees, the workbench also tries the object under the other kinds: `kind_mismatch` lists in `expected` the kinds under which the rules give the state its cells measure, so the object's `kind` is what to change; `rule_mismatch` says that no kind does, so the rules or the rest of the object are.
+ 
+    A pair has failed when Nucleoid refuses its objects or their run, or when an output state disagrees. `remaining` then says what to change:
+    - `arc_instances`: set different instances for that pair, and execute again. Take other objects, other cells for them, another `kind` or another statement. `tries_left` counts how many different sets the pair still takes under this declaration. Where the entry says `"afterwards": "define"`, `arc_define` is refused as `instances_first` until a failed pair has no tries left. That is no judgement on the declaration you sent, which has not run yet: send it again when `remaining` names `arc_define`. Where the entry says `"or": "define"`, you may define a different declaration instead.
+```
+
+**File**: `arc/agentic/arc.ts` (modified, +2/-1)
+```diff
+@@ -21,7 +21,8 @@ import type { Milestones } from "./src/reporting/milestones.ts";
+  *            [--print-config] [--print-tools]
+  *
+  * The exit status is the number of cells in which the result differs from the
+- * expected output, so `0` is an exact match, and `1` for a run that failed.
++ * expected output, both cropped to their nonzero cells, so `0` is an exact
++ * match, and `1` for a run that failed.
+  */
+ 
+ // The terminal shows a failure until the configuration names its reporter.
+```
+
+---
+
+### Incident Patch 2: `ff53a9cb` (2026-12-26)
+**Commit Message**: Draft NUC 272 Reactive Rightmost Substring Search
+
+Category: Utility enhancement. With no stale allocated Draft, the continuous cycle drew index 2 uniformly from six eligible categories.
+
+Add TEXT.lastIndexOf(needle) for the last literal match, including overlaps, in Unicode scalar positions. Mirror the argument and dependency rules of string indexOf. Leave list and population searches, other receivers, property reads and syntax unchanged.
 
 Co-authored-by: Copilot <[REDACTED_EMAIL]>
 
 **File**: `docs/nuc-0000.md` (modified, +2/-0)
 ```diff
-@@ -269,6 +269,7 @@ Created: 31-Jul-2026
- | [263](nuc-0263.md) | Input Junctions of Reasoning Selections | Accepted |
- | [267](nuc-0267.md) | Input Frontiers of Reasoning Selections | Accepted |
- | [269](nuc-0269.md) | Nearest and Farthest Steps of Reasoning Selections | Accepted |
-+| [271](nuc-0271.md) | Sibling Steps of Reasoning Selections | Draft |
+@@ -220,6 +220,7 @@ Created: 31-Jul-2026
+ | [253](nuc-0253.md) | Reactive One-Sided String Trimming | Accepted |
+ | [262](nuc-0262.md) | Reactive Logarithms and Exponentials Near Zero | Accepted |
+ | [268](nuc-0268.md) | Object Keys, Values, and Entries | Draft |
++| [272](nuc-0272.md) | Reactive Rightmost Substring Search | Draft |
  
- ### Language compatibility
+ ### Reasoning enhancement
  
-@@ -600,6 +601,7 @@ Created: 31-Jul-2026
- | [268](nuc-0268.md) | Object Keys, Values, and Entries | Standards Track | Utility enhancement | Draft |
+@@ -602,6 +603,7 @@ Created: 31-Jul-2026
  | [269](nuc-0269.md) | Nearest and Farthest Steps of Reasoning Selections | Standards Track | Reasoning enhancement | Accepted |
  | [270](nuc-0270.md) | Bare Rethrow in Catch Clauses | Standards Track | Runtime features | Draft |
-+| [271](nuc-0271.md) | Sibling Steps of Reasoning Selections | Standards Track | Reasoning enhancement | Draft |
+ | [271](nuc-0271.md) | Sibling Steps of Reasoning Selections | Standards Track | Reasoning enhancement | Accepted |
++| [272](nuc-0272.md) | Reactive Rightmost Substring Search | Standards Track | Utility enhancement | Draft |
  
  ## Copyright
  
 ```
 
-**File**: `docs/nuc-0271.md` (added, +68/-0)
+**File**: `docs/nuc-0272.md` (added, +68/-0)
 ```diff
 @@ -0,0 +1,68 @@
-+# NUC 271 -- Sibling Steps of Reasoning Selections
++# NUC 272 -- Reactive Rightmost Substring Search
 +
 +```
-+NUC: 271
-+Title: Sibling Steps of Reasoning Selections
++NUC: 272
++Title: Reactive Rightmost Substring Search
 +Author: Copilot <223556219+Copilot@users.noreply.github.com>
 +Status: Draft
 +Type: Standards Track
-+Category: Reasoning enhancement
-+Created: 25-Dec-2026
-+Requires: 48, 106, 133
++Category: Utility enhancement
++Created: 26-Dec-2026
 +```
 +
 +## Abstract
 +
-+- Add the contextual filter `SELECTION |> siblings`. Keep a step if
-+  its recorded `from` list and that of a **different** selected step
-+  have a direct input in common. The input itself need not be selected.
-+  Use node identity, not equal values or a common indirect ancestor.
-+- Evaluate the source once. Compare all steps in the original selection
-+  and keep each qualifying step once, in order, with its record, distance
-+  and walk direction. Preserve observations, empty and undefined results.
-+- Keep `siblings` an ordinary name outside the stage. Respect shadowing
-+  and preserve every previously accepted parse and its behavior.
++- Add `TEXT.lastIndexOf(needle)` on string receivers. Return the
++  zero-based position of the rightmost literal match in Unicode
++  scalar values, or `-1` if there is none. Overlapping matches count:
++  `"ababa".lastIndexOf("aba")` gives `2`. An empty needle matches at
++  the end, even in the empty string.
++- Follow the argument evaluation and text conversion of the accepted
++  string `indexOf`. Evaluate all supplied arguments once in order,
++  use only the first for the search and take an omitted argument as
++  Undefined. No second-argument bound or alias is introduced.
++- Keep declarations and class rules live. Preserve list and population
++  searches, user methods, property reads, other receiver kinds and syntax.
 +
 +## Motivation
 +
-+- A tax and a fee can both depend on the same base. If `tax = base + 1`,
-+  `fee = base + 2` and `bill = tax + fee`, then
-+  `why bill |> siblings |> nodes` would give `["tax", "fee"]`. Changing
-+  `fee` to read a different base of equal value leaves the bill unchanged
-+  but removes the shared input.
-+- Neither charge is a [junction](nuc-0263.md): each has one input.
-+  Both qualify even if `depth(1)` hides the base. The question is which
-+  calculations share an input, not how many selected outputs read each
-+  node, the projection proposed by [NUC 156](nuc-0156.md).
-+- A comprehension can count who reads each `from` entry, but can repeat
-+  the source and returns a list. A selection lets `path`, `distances`
-+  or another walk follow without losing the recorded steps.
-+- At the accepted revision `why bill |> siblings` raises
-+  `TypeError("siblings is not an operation")`.
++- A routing rule needs the final `::` in `local::tasks::open` to
++  separate the topic from its parent. It needs the position in the
++  original text, not just the list of fields. The first match does
++  not give that boundary.
++- A list of characters and [NUC 61](nuc-0061.md)'s `lastIndexOf`
++  suffice for a single character, but no item in that list equals
++  `::`. Splitting on `aba` also misses the overlapping match in
++  `ababa`. Reversing both texts and translating the position back
++  works, but repeats the inputs and needs a separate check for absence.
++- At the accepted revision `"ababa".lastIndexOf("aba")` raises
++  `TypeError("ababa.lastIndexOf is not a function")`.
++  [NUC 111](nuc-0111.md) listed the missing string method and
++  [NUC 239](nuc-0239.md) set aside an alias for it.
 +
 +## Rationale
 +
@@ -974,498 +1232,6 @@ Co-authored-by: Copilot <[REDACTED_EMAIL]>
 +[LICENSE](../LICENSE) for the full text.
 ```
 
----
-
-### Incident Patch 2: `ad811d2f` (2026-12-26)
-**Commit Message**: NUC 269 Nearest and Farthest Steps of Reasoning Selections
-
-Accepted under the automatic acceptance rule. The independent evaluation and deterministic gate accepted all 1,826 paired cases. Required lexer comparison: 3 shorter, 1,823 unchanged, none longer.
-
-The all-target build, warning-denied Clippy, formatting and rustdoc passed. The frozen and integrated full suites passed 6,986 and 7,009 tests respectively with none failing and the same 25 ignored. All accepted tests remained intact. Both pinned and current programs replayed; legacy parser, execution and graph comparisons confirmed backward compatibility. The public Stage variants require downstream exhaustive match arms.
-
-Co-authored-by: Copilot <[REDACTED_EMAIL]>
-
-**File**: `FEATURES.md` (modified, +32/-0)
-```diff
-@@ -1727,6 +1727,38 @@ assert(amounts, [12, 20])
-   starts reading `price` directly, it joins. See [NUC 267](docs/nuc-0267.md)
-   and the [root contract](nucleoid.spec.md#input-frontiers-of-reasoning-selections).
- 
-+## Nearest and farthest steps of reasoning selections
-+
-+**Find the most distant effects of a change**
-+
-+```nuc
-+units = 1
-+cost = units + 1
-+price = cost * 2
-+retail = price + 1
-+exported = price + 2
-+stock = units + 7
-+ends = affects units |> farthest |> nodes
-+assert(ends, ["retail", "exported"])
-+retail = units + 4
-+assert(ends, ["exported"])
-+exported = units + 5
-+assert(ends, ["price"])
-+price = units + 3
-+assert(ends, ["cost", "stock", "retail", "exported", "price"])
-+1
-+# return: 1
-+```
-+
-+- A change to `units` reaches `retail` and `exported` through `cost`
-+  and `price`, three steps away. `stock` is a final result too, but
-+  only one step away. `farthest` keeps both three-step effects.
-+- Each edit leaves the amounts unchanged but shortens a path. Once
-+  every calculation reads `units` directly, all five tie at one step.
-+  `nearest` keeps the closest steps instead. Both filters keep ties
-+  in selection order. See [NUC 269](docs/nuc-0269.md) and the
-+  [root contract](nucleoid.spec.md#nearest-and-farthest-steps-of-reasoning-selections).
-+
- ## List and population sums
- 
- **Sums keep totals live as instances change**
-```
-
-**File**: `dataset/nucleoid.spec.jsonl` (modified, +4/-3)
-```diff
-@@ -1138,6 +1138,7 @@
- {"id":"spec-1138","description":"Nucleoid preserves small changes with log1p and expm1","code":"x = 1e-20\nlogChange = Math.log1p(x)\ngrowth = Math.expm1(x)\nassert(logChange / x, 1)\nassert(growth / x, 1)\nx = -1e-20\nassert(logChange / x, 1)\nassert(growth / x, 1)\nx = 0.5\nassert(Math.round(logChange * 1000), 405)\nassert(Math.round(growth * 1000), 649)\n1","return":"1"}
- {"id":"spec-1139","description":"Nucleoid tracks input junctions through equal-valued rewiring","code":"price = 7\nfee = 1\ntotal = price + fee\nreceipt = total * 10\njoins = why receipt |> junctions |> nodes\nassert(joins, [\"total\"])\ntotal = price + 1\nassert(receipt, 80)\nassert(joins, [])\nreceipt = total * 10 + fee\nassert(joins, [\"receipt\"])\ntotal = price + fee\nassert(joins, [\"receipt\", \"total\"])\n1","return":"1"}
- {"id":"spec-1140","description":"Nucleoid tracks omitted inputs through equal-valued rewiring","code":"net = 8\nfee = 2\ntotal = net + fee\ntax = total + 1\npaid = tax + fee\ngaps = why paid |> except(fee) |> frontier |> nodes\nassert(gaps, [\"paid\", \"total\"])\npaid = tax + 2\nassert(paid, 13)\nassert(gaps, [\"total\"])\ntotal = net + 2\nassert(gaps, [])\npaid = tax + fee\nassert(gaps, [\"paid\"])\n1","return":"1"}
--{"id":"spec-1141","description":"Nucleoid keeps base ten exponentiation reactive","code":"power = 2\nscale = Math.exp10(power)\nassert(scale, 100)\npower = 3\nassert(scale, 1000)\npower = -1\nassert(scale, 0.1)\npower = 0\nassert(scale, 1)\npower = \"2\"\nassert(scale, 100)\npower = -2\nassert(scale, 0.01)\npower = 1.5\nassert(scale, Math.pow(10, power))\npower = 309\nassert(scale, Number.POSITIVE_INFINITY)\npower = -400\nassert(scale, 0)\npower = Number.NEGATIVE_INFINITY\nassert(scale, 0)\npower = Number.NaN\nassert(String(scale), \"NaN\")\npower = 3\nassert(scale, 1000)\nscale","return":"1000"}
--{"id":"spec-1142","description":"Nucleoid omits colons before number led object values","code":"seed = 2\nrecord = {width 3, \"height\" 4, 1 5, bias 1 + seed, \"1\" 6}\nassert(record.width, 3)\nassert(record.height, 4)\nassert(record[\"1\"], 6)\nassert(record.bias, 3)\nseed = 7\nassert(record.bias, 8)\nassert(record.width, 3)\n1","return":"1"}
--{"id":"spec-1143","description":"Nucleoid isolates disconnected reasoning steps","code":"base = 2\nderived = base + 3\nalone = 9\nsolo = model |> isolated\nassert(solo.map(s -> s.node), [\"alone\"])\nassert(solo.map(s -> s.holds), [9])\nassert(solo[0].from, [])\nassert(solo[0].state, \"stated\")\nbase = 7\nassert(solo.map(s -> s.node), [\"alone\"])\n1","return":"1"}
-+{"id":"spec-1141","description":"Nucleoid follows the nearest stated facts when a rule changes","code":"rate = 3\nhours = 4\nlabor = rate * hours\nfee = 2\nbill = labor + fee\nfacts = why bill |> stated |> nearest |> nodes\nassert(facts, [\"fee\"])\nbill = labor + 2\nassert(bill, 14)\nassert(facts, [\"rate\", \"hours\"])\nbill = labor + rate - 1\nassert(facts, [\"rate\"])\nbill = 14\nassert(facts, [\"bill\"])\n1","return":"1"}
-+{"id":"spec-1142","description":"Nucleoid keeps base ten exponentiation reactive","code":"power = 2\nscale = Math.exp10(power)\nassert(scale, 100)\npower = 3\nassert(scale, 1000)\npower = -1\nassert(scale, 0.1)\npower = 0\nassert(scale, 1)\npower = \"2\"\nassert(scale, 100)\npower = -2\nassert(scale, 0.01)\npower = 1.5\nassert(scale, Math.pow(10, power))\npower = 309\nassert(scale, Number.POSITIVE_INFINITY)\npower = -400\nassert(scale, 0)\npower = Number.NEGATIVE_INFINITY\nassert(scale, 0)\npower = Number.NaN\nassert(String(scale), \"NaN\")\npower = 3\nassert(scale, 1000)\nscale","return":"1000"}
-+{"id":"spec-1143","description":"Nucleoid omits colons before number led object values","code":"seed = 2\nrecord = {width 3, \"height\" 4, 1 5, bias 1 + seed, \"1\" 6}\nassert(record.width, 3)\nassert(record.height, 4)\nassert(record[\"1\"], 6)\nassert(record.bias, 3)\nseed = 7\nassert(record.bias, 8)\nassert(record.width, 3)\n1","return":"1"}
-+{"id":"spec-1144","description":"Nucleoid isolates disconnected reasoning steps","code":"base = 2\nderived = base + 3\nalone = 9\nsolo = model |> isolated\nassert(solo.map(s -> s.node), [\"alone\"])\nassert(solo.map(s -> s.holds), [9])\nassert(solo[0].from, [])\nassert(solo[0].state, \"stated\")\nbase = 7\nassert(solo.map(s -> s.node), [\"alone\"])\n1","return":"1"}
-```
-
-**File**: `dataset/nucleoid.synth.269.jsonl` (added, +12/-0)
-```diff
-@@ -0,0 +1,12 @@
-+{"id":"synth-269-0001","description":"Find the closest stated input to an order before the price and quantity behind its subtotal","code":"qty = 3\nprice = 6\nsubtotal = qty * price\npostage = 2\norder = subtotal + postage\nwhy order |> stated |> nearest |> entries","return":"[[\"postage\",2]]"}
-+{"id":"synth-269-0002","description":"Keep both farthest inputs even when the hourly cost equals the number of hours","code":"cost = 8\nhours = 8\ncharge = hours * cost\ntax = charge / 2\nwhy tax |> farthest |> holds","return":"[8,8]"}
-+{"id":"synth-269-0003","description":"Name both direct effects of a change to parts before they combine in a label","code":"parts = 4\nbox = parts + 1\npack = parts + 2\nlabel = box + pack\naffects parts |> nearest |> nodes","return":"[\"box\",\"pack\"]"}
-+{"id":"synth-269-0004","description":"Stop the impact walk at depth two and keep the most distant calculation still visible","code":"units = 3\ncost = units * 2\nsale = cost + 5\nreport = sale * 2\nstock = units + 1\naffects units |> depth(2) |> farthest |> entries","return":"[[\"sale\",11]]"}
-+{"id":"synth-269-0005","description":"Use the direct read of b to place it closer to the amount than c and a","code":"a = 2\nb = 5\nc = a + b\nd = c * a\namount = b + d\nwhy amount |> farthest |> nodes","return":"[\"c\",\"a\"]"}
-+{"id":"synth-269-0006","description":"A shortcut makes the line tie with the base without changing the bill","code":"base = 3\nline = base * 2\nbill = line + 1\nitems = why bill |> farthest |> nodes\nassert(items, [\"base\"])\nbill = base + line - 2\n[bill, items]","return":"[7,[\"base\",\"line\"]]"}
-+{"id":"synth-269-0007","description":"Limit depth after finding the farthest step and compare with finding it after the limit","code":"x = 2\ny = x + 1\nz = y + 2\n[why z |> farthest |> depth(1) |> nodes, why z |> depth(1) |> farthest |> nodes]","return":"[[],[\"y\"]]"}
-+{"id":"synth-269-0008","description":"Combine impact and explanation distances and keep both farthest steps in union order","code":"x = 3\ny = x + 1\nz = y + 2\n[affects x |> union(why z) |> farthest |> nodes, affects x |> union(why z) |> farthest |> distances]","return":"[[\"z\",\"x\"],[2,2]]"}
-+{"id":"synth-269-0009","description":"Both unwalked references tie at zero through successive nearest and farthest filters","code":"a = 1\nb = 2\nb |> union(a) |> nearest |> farthest |> nodes","return":"[\"b\",\"a\"]"}
-+{"id":"synth-269-0010","description":"Distinguish the empty nearest effects from an undefined explanation with a null limit","code":"step = 4\n[affects step |> nearest |> nodes, why step |> depth(null) |> farthest |> nodes]","return":"[[],null]"}
-+{"id":"synth-269-0011","description":"Restore the farthest affected charge after a failed edit temporarily ties two calculations","code":"qty = 5\nprice = qty + 2\ncharge = price * 2\nitems = affects qty |> farthest |> nodes\ntry:\n    charge = qty + 9\n    throw items.length\ncatch err: during = err\n[during, items]","return":"[2,[\"charge\"]]"}
-+{"id":"synth-269-0012","description":"Evaluate the depth limit just once while keeping the original distance of the farthest fact","code":"area = 6\nwidth = area / 2\nratio = width * 3\nhits = []\ndef limit():\n    hits.push(1)\n    return 2\n[why ratio |> depth(limit()) |> farthest |> distances, hits.length]","return":"[[2],1]"}
-```
-
-**File**: `docs/README.md` (modified, +44/-2)
-```diff
-@@ -7563,6 +7563,9 @@ route.shift()
-   inputs, whether or not those inputs are selected ([NUC 263](nuc-0263.md)).
- - `selection |> frontier` keeps steps with at least one recorded direct
-   input outside that selection ([NUC 267](nuc-0267.md)).
-+- `selection |> nearest` and `selection |> farthest` keep all steps at
-+  the smallest and largest remaining walk distances, respectively
-+  ([NUC 269](nuc-0269.md)).
- - `selection |> nodes` lists the steps' `node` names, as
-   `(selection).map(step => step.node)` does for the selection the pipeline
-   denotes ([NUC 112](nuc-0112.md)).
-@@ -8224,8 +8227,9 @@ levels.length
-   explanation.
- - `why` keeps its inputs at distance 0, and every `affects` step is at 1 or
-   more. A reference's own step and `model` are at 0. `stated`, `derived`,
--  `depth`, `diff`, `path`, `intersect`, `except`, `origins` and `outcomes`
--  keep the distances of the steps they keep, `union` and `xor` keep each
-+  `depth`, `diff`, `path`, `intersect`, `except`, `origins`, `outcomes`,
-+  `isolated`, `intermediates`, `junctions`, `frontier`, `nearest` and
-+  `farthest` retain original distances. `union` and `xor` keep each
-   side's own, and a later walk measures from its own input. An empty
-   selection gives `[]`, and a selection that a `depth(null)` makes
-   undefined gives undefined.
-@@ -9732,6 +9736,8 @@ selection |> isolated                 steps that are both ends of the original s
- selection |> intermediates            steps at neither end of the original selection (NUC 260)
- selection |> junctions                steps with at least two inputs in their from list (NUC 263)
- selection |> frontier                 steps that read an input outside the selection (NUC 267)
-+selection |> nearest                  all steps tied at the smallest remaining distance (NUC 269)
-+selection |> farthest                 all steps tied at the largest remaining distance (NUC 269)
- reference |> why |> nodes             the node names of an explanation, in its order (NUC 112)
- reference |> why |> stated |> nodes   the names of the facts an explanation rests on (NUC 112)
- reference |> affects |> nodes         the names of what a change of the reference reaches (NUC 112)
-@@ -10079,6 +10085,42 @@ assert(inputs, [])
- - See [NUC 267](nuc-0267.md) and the
-   [normative contract](../nucleoid.spec.md#input-frontiers-of-reasoning-selections).
- 
-+## Nearest and farthest steps of reasoning selections (NUC 269)
-+
-+```
-+a = 3
-+b = 4
-+x = a + b
-+y = x + a
-+z = y + b
-+values = why z |> farthest |> holds
-+assert(values, [7, 3])
-+z = y + 4
-+assert(values, [4])
-+z = x + b
-+assert(values, [3])
-+1
-+```
-+
-+- `why z` visits `z`, `y`, `b`, `x`, `a` with distances `0, 1, 1, 2, 2`.
-+  Both `x` and `a` are farthest. The longer route to `a` through `x`
-+  does not count: `y` already reads `a` directly.
-+- Replacing `b` with `4` leaves `z` at `14` but moves `b` three
-+  edges away. When `z` reads `x` and `b` directly, only `a` is two
-+  steps away.
-+- `nearest` keeps every step at the least distance left by earlier
-+  stages. Initially `why z |> nearest` keeps `z` itself, whereas
-+  `why z |> stated |> nearest` keeps `b`. A reference or `model` with
-+  no walk has all steps tied at zero.
-+- Both stages select once and keep records in order with their distances,
-+  direction and all source observations. Empty selections stay empty;
-+  undefined selections stay undefined. Both names remain ordinary
-+  identifiers. A binding shadows the corresponding stage with
-+  `TypeError("nearest is not an operation")` or
-+  `TypeError("farthest is not an operation")`.
-+- See [NUC 269](nuc-0269.md) and the
-+  [normative contract](../nucleoid.spec.md#nearest-and-farthest-steps-of-reasoning-selections).
-+
- ## Copyright
- 
- Copyright 2020 Nucleoid
-```
-
-**File**: `docs/nuc-0000.md` (modified, +2/-2)
-```diff
-@@ -268,7 +268,7 @@ Created: 31-Jul-2026
- | [260](nuc-0260.md) | Intermediate Steps of Reasoning Selections | Accepted |
- | [263](nuc-0263.md) | Input Junctions of Reasoning Selections | Accepted |
- | [267](nuc-0267.md) | Input Frontiers of Reasoning Selections | Accepted |
--| [269](nuc-0269.md) | Nearest and Farthest Steps of Reasoning Selections | Draft |
-+| [269](nuc-0269.md) | Nearest and Farthest Steps of Reasoning Selections | Accepted |
- 
- ### Language compatibility
- 
-@@ -598,7 +598,7 @@ Created: 31-Jul-2026
- | [266](nuc-0266.md) | Kotlin Coercion Method Aliases | Standards Track | Language compatibility | Accepted |
- | [267](nuc-0267.md) | Input Frontiers of Reasoning Selections | Standards Track | Reasoning enhancement | Accepted |
- | [268](nuc-0268.md) | Object Keys, Values, and Entries | Standards Track | Utility enhancement | Draft |
--| [269](nuc-0269.md) | Nearest and Farthest Steps of Reasoning Selections | Standards Track | Reasoning enhancement | Draft |
-+| [269](nuc-0269.md) | Nearest and Farthest Steps of Reasoning Selections | Standards Track | Reasoning enhancement | Accepted |
- | [270](nuc-0270.md) | Bare Rethrow in Catch Clauses | Standards Track | Runtime features | Draft |
- 
- ## Copyright
-```
-
-**File**: `docs/nuc-0269.md` (modified, +174/-6)
-```diff
-@@ -4,7 +4,7 @@
- NUC: 269
- Title: Nearest and Farthest Steps of Reasoning Selections
- Author: Copilot <223556219+Copilot@users.noreply.github.com>
--Status: Draft
-+Status: Accepted
- Type: Standards Track
- Category: Reasoning enhancement
- Created: 25-Dec-2026
-@@ -46,23 +46,191 @@ Requires: 48, 82, 164
- 
- ## Rationale
- 
--- Pending: the proposer completes this section.
-+- Use the same distance as `depth` and `distances`. A fact can be read
-+  both directly and through several calculations. Its direct use puts
-+  it one step away, regardless of which route the walk discovered first.
-+- Keep every tie, not just the first or last step. Two facts at the
-+  same distance can explain different parts of a result, even when
-+  they hold equal values. Walk order need not be distance order.
-+- Select by distance, not by graph ends. A nearby fact can be an
-+  origin while a more distant calculation still has inputs. A depth
-+  limit can leave that calculation as the farthest visible step.
-+- Keep the result a selection. A projection to numbers would lose the
-+  records, and sorting by distance would change the pipeline's order.
-+  Reading the source again to compute a bound could run a call in
-+  `depth(limit())` twice.
- 
- ## Specification
- 
--- Pending: the proposer completes this section.
-+- Add two argument-free filters at the existing pipeline precedence.
-+  Evaluate `SELECTION` once. `SELECTION |> nearest` keeps every step
-+  at the minimum distance still present; `SELECTION |> farthest` keeps
-+  every step at the maximum. An empty selection stays empty and an
-+  undefined selection, as from `depth(null)`, stays undefined.
-+- Use [the existing distances](../nucleoid.spec.md#distances-of-reasoning-selections).
-+  `why` takes the shortest path from any input, counting the inputs at
-+  zero. `affects` takes the shortest **positive** path, including a
-+  return to an input through a cycle. With no walk, the selected steps
-+  of a reference or `model` are all tied at zero.
-+- Compare the distances **after** earlier stages. Filters such as
-+  `stated`, `depth` and `path` do not renumber steps. `intersect` and
-+  `except` preserve left distances. `union` uses the left distance for
-+  a shared node and `xor` removes it. For nodes on only one side, both
-+  keep that side's distance. Take one extreme across the whole result.
-+- Keep the surviving steps in order with their identities, `node`,
-+  `holds`, `rule`, `state`, full `from` lists and original distances.
-+  Preserve the walk direction for `path`, including the left direction
-+  after a set operation. A later walk starts from the surviving steps.
-+  A stored list of records stays data, not a saved walk.
-+- The filters make no further graph traversal. Preserve all source
-+  value and shape observations, even of discarded steps, a missing
-+  property or an empty model. Rollback restores both the result and
-+  the subscriptions.
-+- In the [specification](../nucleoid.spec.md#nearest-and-farthest-steps-of-reasoning-selections),
-+  `bill` stays at `14`. Removing the direct fee makes both inputs to
-+  `labor` nearest. Reading `rate` directly puts it ahead of `hours`.
-+  Stating the bill itself puts a fact at distance zero.
-+
-+```
-+rate = 3
-+hours = 4
-+labor = rate * hours
-+fee = 2
-+bill = labor + fee
-+facts = why bill |> stated |> nearest |> nodes
-+assert(facts, ["fee"])
-+bill = labor + 2
-+assert(bill, 14)
-+assert(facts, ["rate", "hours"])
-+bill = labor + rate - 1
-+assert(facts, ["rate"])
-+bill = 14
-+assert(facts, ["bill"])
-+1
-+```
- 
- ## Errors
- 
--- Pending: the proposer completes this section.
-+- A local, parameter, variable, function or class binding shadows its
-+  stage with `TypeError("nearest is not an operation")` or
-+  `TypeError("farthest is not an operation")`. Check later stages
-+  first, before selecting the source.
-+- No new error is introduced. With no shadowing, `missing |> farthest`
-+  for an unbound name raises `ReferenceError("missing is not defined")`.
-+  `1 |> nearest` raises `TypeError("Cannot explain 1")`. A projection
-+  still ends the pipeline: `why x |> holds |> nearest` raises
-+  `TypeError("Cannot explain x|>why|>holds")`.
- 
- ## Backwards Compatibility
- 
--- Pending: the proposer completes this section.
-+- Both words remain ordinary lexer identifiers. There is no prefix or
-+  call alias. Names, properties, keys and calls keep their meanings.
-+  As for `frontier`, `model |> nearest(1)` is two statements, not a
-+  stage with an argument.
-+- Keep the first success of the previous parser, including the
-+  `intermediates`, `junctions` and [frontier](nuc-0267.md) retries.
-+  This includes programs that fail at run time and expressions and
-+  interpolations that read only a prefix.
-+- Only on failure, if either name was encountered in stage position,
-+  repeat the sequence through membership abbreviations once from the
-+  original tokens and line breaks with both names and the three earlier
-+  filters enabled. Probes and interpolations share those readings.
-+  
-```
-
-**File**: `docs/nucleoid.ebnf` (modified, +29/-5)
-```diff
-@@ -1120,7 +1120,9 @@ stage
-       | ISOLATED
-       | INTERMEDIATES
-       | JUNCTIONS
--      | FRONTIER                                            /* Expr::Reason */
-+      | FRONTIER
-+      | NEAREST
-+      | FARTHEST                                            /* Expr::Reason */
-       | DEPTH LPAREN expression RPAREN                       /* Expr::Depth */
-       | PATH LPAREN expression RPAREN                        /* Expr::Path */
-       | (INTERSECT | EXCEPT) LPAREN expression RPAREN        /* Expr::Combine */
-@@ -2795,6 +2797,8 @@ enumName
-       | INTERMEDIATES
-       | JUNCTIONS
-       | FRONTIER
-+      | NEAREST
-+      | FARTHEST
-       | MODEL
-       | FIRST
-       | LAST
-@@ -2899,6 +2903,8 @@ ISOLATED         ::= 'isolated'
- INTERMEDIATES    ::= 'intermediates'
- JUNCTIONS        ::= 'junctions'
- FRONTIER         ::= 'frontier'
-+NEAREST          ::= 'nearest'
-+FARTHEST         ::= 'farthest'
- MODEL            ::= 'model'
- FIRST            ::= 'first'
- LAST             ::= 'last'
-@@ -2990,7 +2996,7 @@ WORD_TOKEN
-       | MODE | WHY | AFFECTS | STATED | DERIVED | DIFF | DEPTH | PATH
-       | INTERSECT | EXCEPT | EXCEPTION | AS | UNION | XOR | NODES | HOLDS
-       | EDGES | INDEGREES | DISTANCES | ENTRIES | ORIGINS | OUTCOMES | ISOLATED
--      | INTERMEDIATES | JUNCTIONS | FRONTIER | MODEL
-+      | INTERMEDIATES | JUNCTIONS | FRONTIER | NEAREST | FARTHEST | MODEL
-       | FIRST | LAST | PREVIOUS | INIT | PYTHON_INIT
- 
- NEWLINE
-@@ -3787,6 +3793,15 @@ REGEX_ESCAPE
-  * these readings. Earlier successes, even those that ignore trailing
-  * tokens or fail at run time, win. On failure keep the original diagnostic.
-  * FRONTIER remains an Identifier; no prefix, call alias or limit changes.
-+ * Only after every previous run fails, including applicable INTERMEDIATES,
-+ * JUNCTIONS and FRONTIER retries, and a stage parser encountered NEAREST
-+ * or FARTHEST after PIPE, repeat the sequence through the membership
-+ * abbreviation run once with all five enabled (NUC 269). Start from the
-+ * original tokens and physical-line metadata. Restarts, probes, tentative
-+ * statements, ISOLATED runs and template interpolations share the readings.
-+ * Keep earlier successes, even ignored suffixes and run-time failures.
-+ * If this retry fails, report the original error. Both words are lexer
-+ * Identifiers, with no new prefix, call alias, precedence or limit.
-  *
-  * Mustache-interpolation contract (NUC 187), for a quotedString and a
-  * stringTemplate: read the raw text from the left, taking each ESCAPE as a
-@@ -3817,8 +3832,9 @@ REGEX_ESCAPE
-  * argument-row run, the assignment run, the ordinal run, the tally run,
-  * the abbreviation run, the operator runs, the uniqueness runs, the equal
-  * runs, the solve runs, the consecutive runs, the maximize runs, the
-- * membership abbreviation run or the INTERMEDIATES, JUNCTIONS or FRONTIER
-- * retries, even in a program that those runs read, so a group such as
-+ * membership abbreviation run or the INTERMEDIATES, JUNCTIONS, FRONTIER
-+ * or NEAREST and FARTHEST retries, even in a program that those runs
-+ * read, so a group such as
-  * '{{(none x in xs: x)}}' is text (NUC 189), and so are
-  * '{{ ((n) -> { repeat n as k: pass; return k })(3) }}' (NUC 195),
-  * '{{ {**o}.a }}' (NUC 196), '{{(the x in xs: x)}}' (NUC 198),
-@@ -3842,7 +3858,8 @@ REGEX_ESCAPE
-  * '{{x in xs or in ys}}' (NUC 255) and
-  * '{{model |> intermediates}}' (NUC 260) and
-  * '{{model |> junctions}}' (NUC 263) and
-- * '{{model |> frontier}}' (NUC 267), while
-+ * '{{model |> frontier}}' (NUC 267) and
-+ * '{{model |> nearest}}' and '{{model |> farthest}}' (NUC 269), while
-  * '{{ {...o}.a }}' interpolates.
-  *
-  * Limits:
-@@ -4133,6 +4150,13 @@ REGEX_ESCAPE
-  *                             Keep records, order, distances, direction and
-  *                             observations. Like JUNCTIONS, the stage is
-  *                             nonterminal and a binding shadows it.
-+ * s |> nearest             -> Expr::Reason with Stage::Nearest
-+ * s |> farthest            -> Expr::Reason with Stage::Farthest. Select s
-+ *                             once and retain all steps at the minimum or
-+ *                             maximum remaining DISTANCES value respectively.
-+ *                             Keep order, records, distances, direction
-+ *                             and observations. Both stages are nonterminal
-+ *                             and shadowed by bindings like FRONTIER.
-  * An object containing spread uses Expr::SpreadObject, with later entries
-  * winning; otherwise it uses Expr::ObjectLiteral. Numeric keys become text,
-  * and a shorthand entry 'name' is the entry 'name: name'.
-```
-
-**File**: `nucleoid.spec.md` (modified, +82/-13)
-```diff
-@@ -5648,8 +5648,8 @@ statement positions; caught values and transaction recovery are unchanged.
-   is frozen when the declaration is stored.
- - The stage renders as `SOURCE|>depth(LIMIT)` in graph keys, block keys,
-   conditions and `rule` text, with its source and limit rendered once each.
--  Programs without the stage select, walk and filter exactly as before and
--  compute no distances.
-+  Pipelines without `depth`, `distances`, `nearest` or `farthest` need
-+  no distances.
- - The eight appended entries from
-   `Nucleoid narrows explanations to a reasoning depth` through
-   `Nucleoid restores depth selections after failed changes` specify the
-@@ -41668,6 +41668,25 @@ assert(gaps, ["paid"])
- 1
- # return: 1
- ---
-+# Nucleoid follows the nearest stated facts when a rule changes
-+
-+rate = 3
-+hours = 4
-+labor = rate * hours
-+fee = 2
-+bill = labor + fee
-+facts = why bill |> stated |> nearest |> nodes
-+assert(facts, ["fee"])
-+bill = labor + 2
-+assert(bill, 14)
-+assert(facts, ["rate", "hours"])
-+bill = labor + rate - 1
-+assert(facts, ["rate"])
-+bill = 14
-+assert(facts, ["bill"])
-+1
-+# return: 1
-+---
- # Nucleoid keeps base ten exponentiation reactive
- power = 2
- scale = Math.exp10(power)
-@@ -42027,26 +42046,28 @@ assert(solo.map(s -> s.node), ["alone"])
- - Steps that no walk produced, the one-step selection of a reference and
-   `model`, are at distance 0, so `total |> distances` is `[0]` and
-   `model |> distances` gives a 0 for every node of the model. `stated`,
--  `derived`, `depth`, `diff`, `path`, `intersect`, `except`, `origins` and
--  `outcomes` keep the distances of the steps they keep, `union` and `xor`
--  keep each side's own, and a later `why` or `affects` measures from its
--  own input, as for `depth`. So `total |> why |> stated |> distances` is
-+  `derived`, `depth`, `diff`, `path`, `intersect`, `except`, `origins`,
-+  `outcomes`, `isolated`, `intermediates`, `junctions`, `frontier`,
-+  `nearest` and `farthest` keep the distances of the steps they keep,
-+  `union` and `xor` keep each side's own, and a later `why` or `affects`
-+  measures from its own input, as for `depth`. So
-+  `total |> why |> stated |> distances` is
-   `[2, 2]`, how far each fact lies from the conclusion,
-   `total |> why |> depth(1) |> distances` is `[0, 1, 1]`, and
-   `price |> affects |> union(qty |> affects) |> distances` is `[1, 2, 2]`.
- - `SELECTION` is written as the source of a pipeline is: a reference, which
-   selects its own step; `model`; a prefix stage, as in
--  `why total |> distances`; or a pipeline of the stages `why`, `affects`,
--  `stated`, `derived`, `depth`, `path`, `intersect`, `except`, `union`,
--  `xor`, `diff`, `origins` and `outcomes`. The steps and their order are
--  exactly those of `SELECTION |> nodes`. An empty selection gives `[]`. A
--  selection that a `depth` stage with a `null` or undefined limit makes
-+  `why total |> distances`; or a pipeline of walks, filters and set
-+  operations, as in `why total |> stated |> nearest |> distances`.
-+  The steps and their order are exactly those of `SELECTION |> nodes`.
-+  An empty selection gives `[]`. A selection that a `depth` stage
-+  with a `null` or undefined limit makes
-   undefined gives undefined, which a declaration stores as `null`, as a
-   read from that selection does.
- - The selection is evaluated with its distances, as a pipeline that holds a
-   `depth` stage is, and observes exactly what it observes without them.
--  Programs without the stage select, walk and filter exactly as before and
--  compute no distances.
-+  The same distances serve `depth`, `nearest` and `farthest` without
-+  requiring a final `distances` stage.
- - The stage ends the pipeline, as `nodes`, `holds`, `edges` and `indegrees`
-   do: its result is a list of numbers, not a selection. A stage written
-   after it has that list as its source, which is neither a reference nor a
-@@ -43283,6 +43304,54 @@ assert(solo.map(s -> s.node), ["alone"])
-   groups keep their own grammar. There is no new keyword, token kind,
-   prefix, call alias or limit.
- 
-+## Nearest and farthest steps of reasoning selections
-+
-+- [NUC 269](docs/nuc-0269.md) adds the filters `SELECTION |> nearest`
-+  and `SELECTION |> farthest`. Evaluate `SELECTION` once. Among the steps
-+  still selected, keep **all** those at the smallest distance for
-+  `nearest` or at the largest distance for `farthest`. An empty selection
-+  stays empty. An undefined selection, as from `depth(null)`, stays
-+  undefined.
-+- Use the [distances](#distances-of-reasoning-selections) already
-+  measured by the walk, not discovery order or longest paths. `why`
-+  counts the shortest path from any input, including zero edges for
-+  the inputs themselves. `affects` counts the shortest positive number
-+  of edges, even on a cycle back to an input. A reference or `model`
-+  without a walk has all steps tied at zero.
-+- Compare the distances left by earlier stages. `depth`, `path` and
-+  other filters do not renumber steps. `intersect` and `except`
-```
-
 #### Recent Merged Pull Requests:
 - **PR #75** (closed): Bump uuid from 10.0.0 to 14.0.3 in /arc/v0 in the npm_and_yarn group across 1 directory (@dependabot[bot])
 - **PR #74** (closed): Bump uuid from 10.0.0 to 14.0.3 in /arc/ref in the npm_and_yarn group across 1 directory (@dependabot[bot])
@@ -1492,32 +1258,39 @@ Co-authored-by: Copilot <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Draft NUC 271 Sibling Steps of Reasoning Selections
+## X. Crop both grids before the agentic ARC solver compares them
 
 **RULE**:
-When implementing operations in `docs/nuc-0000.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.claude/rules/arc.instructions.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4eb6f4d1`: Draft NUC 271 Sibling Steps of Reasoning Selections. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `9e2d4564`: Crop both grids before the agentic ARC solver compares them. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/nuc-0000.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/rules/arc.instructions.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-| [271](nuc-0271.md) | Sibling Steps of Reasoning Selections | Draft |
-| [271](nuc-0271.md) | Sibling Steps of Reasoning Selections | Standards Track | Reasoning enhancement | Draft |
+Replay every selected training pair, then crop the expected output and the
+prediction to their nonzero cells and score by exact equality of the two crops,
+including shape. The composed canvas cannot always give an output its blank
+edges, so they count on neither side. A `0` inside the crop counts like any
+other cell, and a difference of `0` is an exact match. The check
+`output_mismatch` of `agentic` crops a training pair's composed and expected
+outputs the same way, and input grids are compared whole. The frozen `static`
+still compares whole grids. Record actual per-task before/after differences;
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+Replay every selected training pair, then score held-out predictions by exact
+grid equality, including shape. Record actual per-task before/after differences;
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4eb6f4d1` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `9e2d4564` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -4,22 +4,22 @@
 {
   "source_repository": "ClickHouse/ClickHouse",
   "source_url": "https://github.com/ClickHouse/ClickHouse",
-  "source_version": "200685dc",
+  "source_version": "b014e72f",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-24T20:25:17.942Z",
+  "timestamp": "2026-12-26T06:25:59.851Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-clickhouse-clickhouse",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [ClickHouse/ClickHouse](https://github.com/ClickHouse/ClickHouse) (Revision: `200685dc`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-24T20:25:17.942Z`  
+> **Provenance**: Harvested from [ClickHouse/ClickHouse](https://github.com/ClickHouse/ClickHouse) (Revision: `b014e72f`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-26T06:25:59.851Z`  
 > **Learning ID**: `learn-github-clickhouse-clickhouse`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `ClickHouse/ClickHouse` (Commit: `200685dc`)
+- **Target Repository**: `ClickHouse/ClickHouse` (Commit: `b014e72f`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/clickhouse-clickhouse-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ClickHouse/ClickHouse](https://github.com/ClickHouse/ClickHouse))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-24T20:25:15.829Z  
+> **Harvest Timestamp**: 2026-12-26T06:25:56.850Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: ClickHouse® is a real-time analytics database management system
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 51765 stars
+- **Stars / Engagement**: 51772 stars
 
 ---
 
@@ -1491,11 +1491,11 @@ namespace Util
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #145475** (2026-12-23): **The type name of an aggregate state with a `DateTime64(9)` parameter after 2001-09-09 cannot be parsed back (`Decimal value is too big`)**
-  *Symptoms*: :detective:  ### Describe what's wrong  An aggregate function with a `DateTime64(9)` parameter of 2001-09-09 01:46:40 or later gets a type name that ClickHouse cannot parse back. Everything that reads the type of its state from text then fails with `Decimal value is too big`:  - a table with such a state column can be created, but it cannot be attached again, so it does not load after a server restart; - a query over `remote` or a `Distributed` table fails, because the state goes from the shard to the initiator with its type name; - selecting the state with `clickhouse-client` fails; - a query with `make_distributed_plan = 1` fails when an exchange carries the state.  ### Does it reproduce on the most recent release?  Yes, on 26.12.3.7 and on master (27.1.1.1586, `ca237afbb10c`). 26.8.72.6 is affected too (the setting is `allow_experimental_time_series_aggregate_functions` there). 26.3.82.2 is not: its type name has the parameters as plain strings, and the table attaches.  ### How to reproduce  ```sql SET enable_time_series_aggregate_functions = 1;  CREATE TABLE samples (t DateTime64(9, 'UTC'), v Float64) ENGINE = MergeTree ORDER BY t; INSERT INTO samples VALUES ('2024-01-01 00:00:00', 5);  CREATE TABLE states ENGINE = MergeTree ORDER BY () AS SELECT timeSeriesLastToGridState(     toDateTime64('2024-01-01 00:00:00', 9, 'UTC'), toDateTime64('2024-01-01 00:00:00', 9, 'UTC'), 1, 60)(t, v) AS s FROM samples;  DETACH TABLE states; ATTACH TABLE states; -- Code: 69, ARGUMENT_OUT_OF_
+- **Issue #146693** (2026-12-25): **`DirectKeyValueJoin::convertBlockStructure` skips `applyNegatedNullMap` for `LowCardinality(Nullable(T))`, returning `''`/`0` instead of `NULL` on `LEFT JOIN` with `join_use_nulls = 1`**
+  *Symptoms*: ### Describe what's wrong  In `DirectKeyValueJoin`, a `LEFT JOIN` with `join_use_nulls = 1` silently returns the type's non-`NULL` default value (`''`, `0`, etc., with `isNull = 0`) instead of `NULL` for `LowCardinality(T)` columns on unmatched rows.  This affects `EmbeddedRocksDB` under the default `join_algorithm = 'default'` (which selects `DirectKeyValueJoin`), as well as `MergeTree` with `join_algorithm = 'direct'` (`DirectJoinMergeTreeEntity`), `KeeperMap`, and `Redis`.  ### Root cause  In `src/Interpreters/DirectJoin.cpp`, `convertBlockStructure` casts storage columns to the joined output type (converting `LowCardinality(T)` to `LowCardinality(Nullable(T))` when `join_use_nulls = 1`), and then checks:  ```cpp if (result_columns.back()->isNullable()) {     assert_cast<ColumnNullable *>(result_columns.back().get())->applyNegatedNullMap(null_map); } ```  `ColumnLowCardinality::isNullable` returns `false` even when the dictionary is `Nullable` (`LowCardinality(Nullable(T))`). As a result, `applyNegatedNullMap` is skipped and unmatched rows keep the storage's non-`NULL` default value instead of `NULL`.  ### How to reproduce  ```sql CREATE TABLE rdb (id UInt64, v LowCardinality(String)) ENGINE = EmbeddedRocksDB PRIMARY KEY id; INSERT INTO rdb VALUES (1, 'one');  CREATE TABLE l (id UInt64) ENGINE = Memory; INSERT INTO l VALUES (1), (2);  -- DirectKeyValueJoin (default join_algorithm): SELECT l.id, rdb.v, isNull(rdb.v) FROM l LEFT JOIN rdb ON l.id = rdb.id ORDER BY l.id SETTIN
 
-- **Issue #145386** (2026-12-24): **RefreshTask::getAndLockTargetTable fails with TABLE_IS_READ_ONLY (242) instead of retrying during coordinated refreshable MV EXCHANGE/DROP**
-  *Symptoms*: ### Describe what's wrong  Concurrent `SELECT` queries against the target `Replicated*MergeTree` table of a coordinated non-`APPEND` refreshable materialized view in a `Replicated` database intermittently fail with `Code: 242. DB::Exception: Table is in readonly mode (TABLE_IS_READ_ONLY)` during the refresh's `EXCHANGE TABLES` + `DROP TABLE` swap, even though Keeper is healthy and no permanent replica is read-only.  `RefreshTask::getAndLockTargetTable()` already contains a retry loop for this exact race (`src/Storages/MaterializedView/RefreshTask.cpp`), but it only catches `ErrorCodes::ABORTED`:  ```cpp try {     trySyncReplica(storage, SyncReplicaMode::DEFAULT, {}, context);     ProfileEvents::increment(ProfileEvents::RefreshableViewSyncReplicaSuccess); } catch (Exception & e) {     if (e.code() != ErrorCodes::ABORTED)         throw; ```  Meanwhile, `StorageReplicatedMergeTree::waitForProcessingQueue()` (`src/Storages/StorageReplicatedMergeTree.cpp`) calls `getZooKeeperAndAssertNotReadonly()` on its first line before checking `partial_shutdown_called`:  ```cpp queue.pullLogsToQueue(getZooKeeperAndAssertNotReadonly(), {}, ReplicatedMergeTreeQueue::SYNC); ```  When a reader races with a refresh swap: 1. Reader A resolves the target table name to old UUID `X` just before `EXCHANGE TABLES` completes on that replica. 2. `EXCHANGE TABLES` swaps the target name to new UUID `Y`. 3. Reader B resolves the target name to new UUID `Y`, acquires `replica_sync_mutex`, syncs `Y`, and updat
+- **Issue #146573** (2026-12-25): **`StorageBuffer::writeBlockToDestination` silently drops destination `EPHEMERAL` columns on flush, causing silent `DEFAULT` corruption or 100% row loss**
+  *Symptoms*: ### Describe the bug  When a `Buffer` table flushes rows to a destination table that defines `EPHEMERAL` columns, `StorageBuffer::writeBlockToDestination` silently strips those `EPHEMERAL` columns from the flushed block: - If other non-ephemeral columns exist, destination `DEFAULT`/`MATERIALIZED` columns derived from the `EPHEMERAL` column silently evaluate against its zero/empty default (silent data corruption). - If the destination table is fed only via `EPHEMERAL` columns, the flushed block becomes empty (`block_to_write.columns() == 0`) and **100% of flushed rows are silently discarded**.  ### How to reproduce  Tested with default settings on `v26.11.1.551` and current `master` (`39694e5bb19fe3a6c6dcf321fa42774f6cc6a27a`):  ```sql -- Case A: silent corruption of DEFAULT derived from EPHEMERAL CREATE TABLE dst_eph (id UInt64, e String EPHEMERAL, h UInt64 DEFAULT length(e)) ENGINE = MergeTree ORDER BY id; CREATE TABLE buf_eph (id UInt64, e String)     ENGINE = Buffer(currentDatabase(), dst_eph, 1, 100, 100, 10000, 10000, 1000000, 1000000); INSERT INTO buf_eph (id, e) VALUES (1, 'hello_world'); OPTIMIZE TABLE buf_eph; SELECT 'CASE_A', id, h FROM dst_eph;  -- Case B: 100% silent data loss CREATE TABLE dst_eph2 (e String EPHEMERAL, h UInt64 DEFAULT length(e)) ENGINE = MergeTree ORDER BY h; CREATE TABLE buf_eph2 (e String)     ENGINE = Buffer(currentDatabase(), dst_eph2, 1, 100, 100, 10000, 10000, 1000000, 1000000); INSERT INTO buf_eph2 (e) VALUES ('hello_world'); OPTIMIZE TABL
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1512,1131 +1512,678 @@ namespace Util
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `740ef402` (2026-12-24)
-**Commit Message**: Merge pull request #138910 from lazerg/fix/issue-138754-nested-default-sizes
+### Incident Patch 1: `2da68c49` (2026-12-26)
+**Commit Message**: Merge pull request #146614 from groeneai/fix-orc-filter-push-down-wide-conjunction
 
-Fix inserting into a `Nested` whose omitted members include one with a `DEFAULT`
+Fix stack overflow in ORC filter push down with thousands of conditions
 
-**File**: `src/Interpreters/InsertDependenciesBuilder.cpp` (modified, +4/-2)
+**File**: `src/Processors/Formats/Impl/NativeORCBlockInputFormat.cpp` (modified, +23/-11)
 ```diff
-@@ -713,7 +713,8 @@ class ExecutingInnerQueryFromViewTransform final : public ExceptionKeepingTransf
-                 result_metadata->getColumns(),
-                 local_context,
-                 insert_null_as_default,
--                inner_share_nested_offsets);
-+                inner_share_nested_offsets,
-+                /*nested_sizes_from_defaults=*/ true);
- 
-             auto extracting_subcolumns_dag = createSubcolumnsExtractionActions(
-                 Block(to_convert),
-@@ -2084,7 +2085,8 @@ Chain InsertDependenciesBuilder::createPreSink(const StorageIDMaybeEmpty & view_
-         inner_metadata->getColumns(),
-         insert_context,
-         insert_null_as_default,
--        inner_share_nested_offsets);
-+        inner_share_nested_offsets,
-+        /*nested_sizes_from_defaults=*/ true);
- 
-     auto extracting_subcolumns_dag = createSubcolumnsExtractionActions(
-         Block(to_convert),
-```
-
-**File**: `src/Interpreters/addMissingDefaults.cpp` (modified, +12/-2)
-```diff
-@@ -22,7 +22,8 @@ ActionsDAG addMissingDefaults(
-     const ColumnsDescription & columns,
-     ContextPtr context,
-     bool null_as_default,
--    bool share_nested_offsets)
-+    bool share_nested_offsets,
-+    bool nested_sizes_from_defaults)
+@@ -772,6 +772,8 @@ static void buildORCSearchArgumentImpl(
+     /// True under an odd number of NOTs.
+     bool negated)
  {
-     ActionsDAG actions(header.getColumnsWithTypeAndName());
-     auto & index = actions.getOutputs();
-@@ -54,6 +55,11 @@ ActionsDAG addMissingDefaults(
- 
-     FunctionOverloadResolverPtr func_builder_replicate = FunctionFactory::instance().get("replicate", context);
- 
-+    /// For each nested structure, the member with a default whose sizes its members without a default take.
-+    NameToNameMap nested_sizes_sources;
-+    if (share_nested_offsets && nested_sizes_from_defaults)
-+        nested_sizes_sources = getNestedSizesSources(header, required_columns, columns, null_as_default);
++    checkStackSize();
 +
-     /// We take given columns from the input block and missed columns without default value
-     /// (default and materialized will be computed later).
-     for (const auto & column : required_columns)
-@@ -79,6 +85,10 @@ ActionsDAG addMissingDefaults(
-             continue;
+     if (rpn_stack.empty())
+         throw Exception(ErrorCodes::LOGICAL_ERROR, "Empty rpn stack in buildORCSearchArgumentImpl");
+ 
+@@ -1057,20 +1059,30 @@ static void buildORCSearchArgumentImpl(
+             break;
          }
- 
-+        /// Computed later from the sizes of a member of the same nested structure that has a default expression.
-+        if (array_type && offsets_name != column.name && columns.has(column.name) && nested_sizes_sources.contains(offsets_name))
-+            continue;
-+
-         /** It is necessary to turn a constant column into a full column, since in part of blocks (from other parts),
-         *  it can be full (or the interpreter may decide that it is constant everywhere).
-         */
-@@ -88,7 +98,7 @@ ActionsDAG addMissingDefaults(
-     }
- 
-     /// Computes explicitly specified values by default and materialized columns.
--    if (auto dag = evaluateMissingDefaults(actions.getResultColumns(), required_columns, columns, context, true, null_as_default))
-+    if (auto dag = evaluateMissingDefaults(actions.getResultColumns(), required_columns, columns, context, true, null_as_default, nested_sizes_sources))
-     {
-         /// An expression may read a subcolumn of a column that has just been filled with the default value of its type
-         /// (`d DEFAULT a.x.y` next to an omitted `a.x`). The subcolumn is taken from that column here: the caller has
-```
-
-**File**: `src/Interpreters/addMissingDefaults.h` (modified, +3/-1)
-```diff
-@@ -17,9 +17,11 @@ class ActionsDAG;
-   * 3. Columns that are materialized from other columns (materialized columns)
-   * Also can substitute NULL with DEFAULT value in case of INSERT SELECT query (null_as_default) if according setting is 1.
-   * All three types of columns are materialized (not constants).
-+  * With `nested_sizes_from_defaults`, the members of a `Nested` structure absent from `header` take the sizes of the arrays
-+  * from a member with a default, see `getNestedSizesSources`. Only for an insert, where an absent column has no data.
-   */
- ActionsDAG addMissingDefaults(
-     const Block & header, const NamesAndTypesList & required_columns,
-     const ColumnsDescription & columns, ContextPtr context, bool null_as_default = false,
--    bool share_nested_offsets = true);
-+    bool share_nested_offsets = true, bool nested_sizes_from_defaults = false);
- }
-```
-
-**File**: `src/Interpreters/inplaceBlockConversions.cpp` (modified, +158/-8)
-```diff
-@@ -46,6 +46,8 @@
- #include <Storages/ColumnsDescription.h>
- #include <Storages/StorageInMemoryMetadata.h>
- #include <Storages/StorageDummy.h>
-+#include <Common/MapWithMemoryTracking.h>
-+#include <Common/VectorWithMemoryTracking.h>
- #include <Common/checkStackSize.h>
- #include <Common/quoteString.h>
- 
-@@ -467,7 +469,8 @@ void addDefaultRequiredExpressionsRecursively(
-     const ColumnsDescription & columns,
-     ASTPtr default_expr_list_accum,
-     NameSet & added_columns,
--    bool null_as_default)
-+    bool null_as_default,
-+    const NameToNameMap & nested_sizes_sources)
- {
-     checkStackSize();
- 
-@@ -564,16 +567,38 @@ void addDefaultRequiredExpressionsRecursively(
-             addDefaultRequiredExpressionsRecursively(block,
-                 next_required_column_name, next_column ? next_column->type : required_column_type,
-                 columns, default_expr_list_accum, added_columns,
--                null_as_default && next_column);
-+                null_as_default && next_column, nested_sizes_sources);
-         }
-     }
-     else if (columns.has(required_column_name))
-     {
-         /// In case of dictGet function we allow to use it with identifier dictGet(identifier, 'column_name', key_expression)
-         /// and this identifier will be in required columns. If such column is not in ColumnsDescription we ignore it.
- 
--        /// This column is required, but doesn't have default expression, so lets use "default default"
-         const auto & column = columns.get(required_column_name);
-+
-+        /// A member of a `Nested` structure takes the sizes of the arrays from a member that has a default expression.
-+        String nested_name = Nested::extractTableName(required_column_name);
-+        const auto * array_type = typeid_cast<const DataTypeArray *>(column.type.get());
-+        auto sizes_source_it = nested_sizes_sources.find(nested_name);
-+        if (!is_column_in_query && array_type && nested_name != required_column_name && sizes_source_it != nested_sizes_sources.end())
-+        {
-+            const auto & sizes_source = sizes_source_it->second;
-+            const auto & nested_type = array_type->getNestedType();
-+            auto default_value = makeASTFunction("defaultValueOfTypeName", make_intrusive<ASTLiteral>(nested_type->getName()));
-+            auto replicate = makeASTFunction("replicate", std::move(default_value), make_intrusive<ASTIdentifier>(sizes_source));
-+            auto expr = makeASTFunction("_CAST", std::move(replicate), make_intrusive<ASTLiteral>(column.type->getName()));
-+            default_expr_list_accum->children.emplace_back(setAlias(expr, required_column_name));
-+            added_columns.emplace(required_column_name);
-+
-+            addDefaultRequiredExpressionsRecursively(block,
-+                sizes_source, columns.get(sizes_source).type,
-+                columns, default_expr_list_accum, added_columns,
-+                null_as_default, nested_sizes_sources);
-+            return;
-+        }
-+
-+        /// This column is required, but doesn't have default expression, so lets use "default default"
-         auto default_value = column.type->getDefault();
-         ASTPtr expr = make_intrusive<ASTLiteral>(default_value);
-         if (is_column_in_query && convert_null_to_default)
-@@ -588,13 +613,15 @@ void addDefaultRequiredExpressionsRecursively(
- }
- 
- 
--ASTPtr defaultRequiredExpressions(const Block & block, const NamesAndTypesList & required_columns, const ColumnsDescription & columns, bool null_as_default)
-+ASTPtr defaultRequiredExpressions(
-+    const Block & block, const NamesAndTypesList & required_columns, const ColumnsDescription & columns, bool null_as_default,
-+    const NameToNameMap & nested_sizes_sources)
- {
-     ASTPtr default_expr_list = make_intrusive<ASTExpressionList>();
- 
-     NameSet added_columns;
-     for (const auto & column : required_columns)
--        addDefaultRequiredExpressionsRecursively(block, column.name, column.type, columns, default_expr_list, added_columns, null_as_default);
-+        addDefaultRequiredExpressionsRecursively(block, column.name, column.type, columns, default_expr_list, added_columns, null_as_default, nested_sizes_sources);
- 
-     if (default_expr_list->children.empty())
-         return nullptr;
-@@ -761,7 +788,7 @@ QueryTreeNodePtr resolveMissingDefaults(
-     ContextPtr context,
-     bool null_as_default)
- {
--    ASTPtr expr_list = defaultRequiredExpressions(header, required_columns, columns, null_as_default);
-+    ASTPtr expr_list = defaultRequiredExpressions(header, required_columns, columns, null_as_default, /*nested_sizes_sources=*/ {});
-     if (!expr_list)
-         return nullptr;
-     return resolveExpressionList(header, expr_list, context, columns).expression;
-@@ -773,15 +800,138 @@ std::optional<ActionsDAG> evaluateMissingDefaults(
-     const ColumnsDescription & columns,
-     ContextPtr context,
-     bool save_unneeded_columns,
--    bool null_as_default)
-+    bool null_as_default,
-+    const NameToNameMap & ne
-```
-
-**File**: `src/Interpreters/inplaceBlockConversions.h` (modified, +15/-1)
-```diff
-@@ -39,14 +39,28 @@ QueryTreeNodePtr resolveMissingDefaults(
- 
- /// Create actions which adds missing defaults to block according to required_columns using columns description
- /// or substitute NULL into DEFAULT value in case of INSERT SELECT query (null_as_default) if according setting is 1.
-+/// A missing member of a `Nested` structure in `nested_sizes_sources` takes the sizes from its source.
- /// Return nullptr if no actions required.
- std::optional<ActionsDAG> evaluateMissingDefaults(
-     const Block & header,
-     const NamesAndTypesList & required_columns,
-     const ColumnsDescription & columns,
-     ContextPtr context,
-     bool save_unneeded_columns = true,
--    bool null_as_default = false);
-+    bool null_as_default = false,
-+    const NameToNameMap & nested_sizes_sources = {});
-+
-+/// Columns that the default of `column_name` reads: directly, through a subcolumn, or through columns absent from
-+/// `available_columns`, whose defaults are inlined into the evaluation.
-+NameSet getColumnsReadByDefault(
-+    const String & column_name, const ColumnsDescription & columns, const ColumnDefaults & column_defaults, const Block & available_columns);
-+
-+/// For each `Nested` structure with no member in `block`, the member of `required_columns` with a `DEFAULT` or
-+/// `MATERIALIZED` expression whose array sizes its members without a default take. The source must not read the
-+/// missing members without a default, also through the default of a column in `block` that `null_as_default` evaluates.
-+/// A structure that any default reads as a whole gets no source.
-+NameToNameMap getNestedSizesSources(
-+    const Block & block, const NamesAndTypesList & required_columns, const ColumnsDescription & columns, bool null_as_default);
- 
- /// Tries to convert columns in block to required_columns
- void performRequiredConversions(Block & block, const NamesAndTypesList & required_columns, ContextPtr context,
-```
-
-**File**: `src/Processors/Transforms/AddingDefaultsTransform.cpp` (modified, +0/-53)
-```diff
-@@ -7,7 +7,6 @@
- #include <Interpreters/ExpressionActions.h>
- #include <Interpreters/createSubcolumnsExtractionActions.h>
- #include <Interpreters/inplaceBlockConversions.h>
--#include <Interpreters/RequiredSourceColumnsVisitor.h>
- #include <Processors/Formats/IInputFormat.h>
- #include <Processors/Transforms/AddingDefaultsTransform.h>
- 
-@@ -32,7 +31,6 @@
- #include <DataTypes/DataTypeIPv4andIPv6.h>
- #include <DataTypes/DataTypeString.h>
- #include <DataTypes/DataTypeFixedString.h>
--#include <DataTypes/NestedUtils.h>
- 
- 
- namespace DB
-@@ -141,57 +139,6 @@ static MutableColumnPtr mixColumns(
-     return column_mixed;
- }
- 
--/// The column of `columns` or `available_columns` that `name` is or is a subcolumn of, exact names first.
--/// A name is resolved as the table resolves it: next to a `JSON` column `a` and a `Tuple` column `a.x`, the subcolumn
--/// `a.x.y` belongs to `a.x`, not to `a`. Only a name the table does not know is matched against `available_columns`.
--static String getColumnOfSubcolumn(const ColumnsDescription & columns, const Block & available_columns, const String & name)
--{
--    if (columns.has(name) || available_columns.has(name))
--        return name;
--
--    if (auto column = columns.tryGetColumnOrSubcolumn(GetColumnsOptions::All, name))
--        return column->getNameInStorage();
--
--    for (auto [column_name, subcolumn_name] : Nested::getAllColumnAndSubcolumnPairs(name))
--    {
--        if (const auto * available = available_columns.findByName(column_name);
--            available && available->type->tryGetSubcolumnType(subcolumn_name))
--            return String(column_name);
--    }
--    return name;
--}
--
--/// Columns that the default of `column_name` reads: directly, through a subcolumn, or through columns absent from
--/// `available_columns`, whose defaults are inlined into the evaluation.
--static NameSet getColumnsReadByDefault(
--    const String & column_name, const ColumnsDescription & columns, const ColumnDefaults & column_defaults, const Block & available_columns)
--{
--    NameSet result;
--    NameSet visited{column_name};
--    VectorWithMemoryTracking<ASTPtr> expressions{column_defaults.at(column_name).expression};
--    while (!expressions.empty())
--    {
--        auto expression = expressions.back()->clone();
--        expressions.pop_back();
--
--        RequiredSourceColumnsVisitor::Data data;
--        RequiredSourceColumnsVisitor(data).visit(expression);
--        for (const auto & required : data.requiredColumns())
+         case KeyCondition::RPNElement::FUNCTION_AND:
 -        {
--            auto name = getColumnOfSubcolumn(columns, available_columns, required);
--            if (!visited.insert(name).second)
--                continue;
+-            builder.startAnd();
+-            rpn_stack.pop_back();
+-            buildORCSearchArgumentImpl(key_condition, header, schema, rpn_stack, builder, format_settings, negated);
+-            buildORCSearchArgumentImpl(key_condition, header, schema, rpn_stack, builder, format_settings, negated);
+-            builder.end();
+-            break;
+-        }
+         case KeyCondition::RPNElement::FUNCTION_OR:
+         {
+-            builder.startOr();
++            const auto function = curr.function;
++            if (function == KeyCondition::RPNElement::FUNCTION_AND)
++                builder.startAnd();
++            else
++                builder.startOr();
+             rpn_stack.pop_back();
+-            buildORCSearchArgumentImpl(key_condition, header, schema, rpn_stack, builder, format_settings, negated);
+-            buildORCSearchArgumentImpl(key_condition, header, schema, rpn_stack, builder, format_settings, negated);
++
++            /// In the RPN, `and(x1, ..., xn)` is n - 1 nested binary operators, so its depth grows with n.
++            size_t operands = 2;
++            while (operands > 0)
++            {
++                if (!rpn_stack.empty() && rpn_stack.back().function == function)
++                {
++                    rpn_stack.pop_back();
++                    ++operands;
++                }
++                else
++                {
++                    buildORCSearchArgumentImpl(key_condition, header, schema, rpn_stack, builder, format_settings, negated);
++                    --operands;
++                }
++            }
+             builder.end();
+             break;
+         }
+```
+
+**File**: `tests/queries/0_stateless/06442_orc_filter_push_down_wide_conjunction.reference` (added, +3/-0)
+```diff
+@@ -0,0 +1,3 @@
++2000
++5000
++3000
+```
+
+**File**: `tests/queries/0_stateless/06442_orc_filter_push_down_wide_conjunction.sh` (added, +27/-0)
+```diff
+@@ -0,0 +1,27 @@
++#!/usr/bin/env bash
++# Tags: no-fasttest
++# - no-fasttest: ORC is not built in fasttest
++
++CUR_DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
++# shellcheck source=../shell_config.sh
++. "$CUR_DIR"/../shell_config.sh
++
++# Filter push down of a condition with thousands of operands: https://github.com/ClickHouse/ClickHouse/issues/146047
++# `count()` under `indexHint` is the number of rows read, 1000 per row group.
++
++DATA_FILE="${CLICKHOUSE_TMP}/${CLICKHOUSE_TEST_UNIQUE_NAME}.orc"
++trap 'rm -f "${DATA_FILE}"' EXIT
++
++$CLICKHOUSE_LOCAL -q "
++    INSERT INTO FUNCTION file('${DATA_FILE}', ORC) SELECT number::Int64 AS x FROM numbers(10000)
++    SETTINGS output_format_orc_row_index_stride = 1000, engine_file_truncate_on_insert = 1, max_insert_threads = 1"
++
++# The query is passed to stdin, as the length of one command line argument is limited.
++function rows_read()
++{
++    echo "SELECT count() FROM file('${DATA_FILE}', ORC, 'x Nullable(Int64)') WHERE indexHint($1) SETTINGS input_format_orc_filter_push_down = 1" | $CLICKHOUSE_LOCAL
++}
++
++rows_read "and(x < 1500, $(seq -s ', ' -f 'sin(x) < %.0f' 1 5000))"
++rows_read "or($(seq -s ', ' -f 'x < %.0f' 1 5000))"
++rows_read "(x < 500 AND sin(x) < 1) OR x = 4200 OR (x >= 9500 AND (sin(x) < 1 OR sin(x) < 2))"
+```
+
+---
+
+### Incident Patch 2: `da56f949` (2026-12-26)
+**Commit Message**: Merge pull request #123694 from groeneai/fix-refused-drop-database-keeps-tables
+
+Keep the tables and the replication usable when `DROP DATABASE` is refused
+
+**File**: `src/Interpreters/Context.cpp` (modified, +15/-2)
+```diff
+@@ -9577,6 +9577,13 @@ const AzureSettingsByEndpoint & Context::getStorageAzureSettings() const
+     return *shared->storage_azure_settings;
+ }
+ 
++static thread_local size_t force_drop_flag_consumptions_in_current_thread = 0;
++
++size_t Context::getForceDropFlagConsumptionsInCurrentThread()
++{
++    return force_drop_flag_consumptions_in_current_thread;
++}
++
+ void Context::checkCanBeDropped(const String & database, const String & table, const size_t & size, const size_t & max_size_to_drop) const
+ {
+     if (!max_size_to_drop || size <= max_size_to_drop)
+@@ -9589,8 +9596,14 @@ void Context::checkCanBeDropped(const String & database, const String & table, c
+     {
+         try
+         {
+-            fs::remove(force_file);
+-            return;
++            /// The flag permits a single drop: only the check that actually removed the file may pass.
++            if (fs::remove(force_file))
++            {
++                ++force_drop_flag_consumptions_in_current_thread;
++                return;
++            }
++            /// A concurrent check has consumed the flag.
++            force_file_exists = false;
+         }
+         catch (...)
+         {
+```
+
+**File**: `src/Interpreters/Context.h` (modified, +3/-0)
+```diff
+@@ -2223,6 +2223,9 @@ class Context: public ContextData, public std::enable_shared_from_this<Context>
+     size_t getMaxPartitionSizeToDrop() const;
+     void checkPartitionCanBeDropped(const String & database, const String & table, const size_t & partition_size) const;
+     void checkPartitionCanBeDropped(const String & database, const String & table, const size_t & partition_size, const size_t & max_partition_size_to_drop) const;
++    /// How many size checks on the current thread have passed by consuming the `force_drop_table` flag.
++    /// Comparing the value before and after a check tells whether that particular check consumed the flag.
++    static size_t getForceDropFlagConsumptionsInCurrentThread();
+     /// Only for system.server_settings, actual value is stored in ConfigReloader
+     void setConfigReloaderInterval(size_t value_ms);
+     size_t getConfigReloaderInterval() const;
+```
+
+**File**: `src/Interpreters/InterpreterDropQuery.cpp` (modified, +107/-33)
+```diff
+@@ -16,6 +16,7 @@
+ #include <Parsers/ASTIdentifier.h>
+ #include <Parsers/ASTSetQuery.h>
+ #include <Storages/IStorage.h>
++#include <Storages/MaterializedView/RefreshSet.h>
+ #include <Storages/MergeTree/MergeTreeSettings.h>
+ #include <Storages/MergeTree/MergeTreeSettingsDisks.h>
+ #include <Storages/StorageFactory.h>
+@@ -33,6 +34,8 @@
+ #include <Common/re2.h>
+ #include <Common/setThreadName.h>
+ #include <Common/threadPoolCallbackRunner.h>
++#include <Common/UnorderedSetWithMemoryTracking.h>
++#include <Common/VectorWithMemoryTracking.h>
+ #include <Common/ZooKeeper/KeeperException.h>
+ #include <Core/Settings.h>
+ #include <Core/UUID.h>
+@@ -232,6 +235,15 @@ BlockIO InterpreterDropQuery::executeToTable(ASTDropQuery & query)
+     return res;
+ }
+ 
++static AccessType getDropAccessType(const IStorage & table)
++{
++    if (table.isView())
++        return AccessType::DROP_VIEW;
++    if (table.isDictionary())
++        return AccessType::DROP_DICTIONARY;
++    return AccessType::DROP_TABLE;
++}
++
+ static void checkTableIsEmpty(const StoragePtr & table, const String & table_name, const ContextPtr & context)
+ {
+     auto rows = table->totalRows(context);
+@@ -333,14 +345,7 @@ BlockIO InterpreterDropQuery::executeToTableImpl(
+         if (query.if_empty)
+             checkTableIsEmpty(table, table_id.table_name, getContext());
+ 
+-        AccessFlags drop_storage;
 -
--            result.insert(name);
--            if (available_columns.has(name))
--                continue;
--            if (auto it = column_defaults.find(name); it != column_defaults.end())
--                expressions.push_back(it->second.expression);
+-        if (table->isView())
+-            drop_storage = AccessType::DROP_VIEW;
+-        else if (table->isDictionary())
+-            drop_storage = AccessType::DROP_DICTIONARY;
+-        else
+-            drop_storage = AccessType::DROP_TABLE;
++        AccessFlags drop_storage = getDropAccessType(*table);
+ 
+         /// Authorize before asking whether the table supports transactions: for a lazily loaded table
+         /// (see the `lazy_load_tables` database setting) that loads the table and reveals its engine.
+@@ -555,7 +560,7 @@ BlockIO InterpreterDropQuery::executeToTableImpl(
+                 if (!query.is_dictionary)
+                     table->checkTableCanBeDropped(context_);
+             }
+-            else
++            else if (!tables_with_checked_size.contains(resolveStorageProxy(table)))
+                 table->checkTableCanBeDropped(context_);
+ 
+             /// Check dependencies before shutting table down
+@@ -862,6 +867,8 @@ BlockIO InterpreterDropQuery::executeToDatabaseImpl(const ASTDropQuery & query,
+ 
+     bool drop = query.kind == ASTDropQuery::Kind::Drop;
+     bool truncate = query.kind == ASTDropQuery::Kind::Truncate;
++    /// Stopped below after `check_tables`, so that a refused drop leaves the replication running.
++    bool stop_replication = false;
+ 
+     getContext()->checkAccess(AccessType::DROP_DATABASE, database_name);
+ 
+@@ -895,23 +902,7 @@ BlockIO InterpreterDropQuery::executeToDatabaseImpl(const ASTDropQuery & query,
+ 
+     getContext()->onQueryExecutionStarted();
+     if (!truncate && database->hasReplicationThread())
+-    {
+-        try
+-        {
+-            database->stopReplication();
+-        }
+-        catch (Coordination::Exception & e)
+-        {
+-            /// A DROP does not need replication stopped cleanly: the database is going away, and the
+-            /// ephemeral nodes it holds are released when the Keeper session expires. A DETACH keeps
+-            /// the database on disk to be reattached, so there the error still matters.
+-            if (!drop || !Coordination::isHardwareError(e.code))
+-                throw;
+-            tryLogCurrentException(
+-                getLogger("InterpreterDropQuery"),
+-                fmt::format("Failed to stop replication of database {} before dropping it", backQuoteIfNeed(database_name)));
 -        }
 -    }
--    return result;
--}
--
++        stop_replication = true;
  
- AddingDefaultsTransform::AddingDefaultsTransform(
-     SharedHeader header,
+     if (database->shouldBeEmptyOnDetach())
+     {
+@@ -995,19 +986,100 @@ BlockIO InterpreterDropQuery::executeToDatabaseImpl(const ASTDropQuery & query,
+                 tables.clear(); // don't hold extra shared pointers
+             };
+ 
+-            collect_tables();
++            /// Preparing a table for shutdown cannot be undone, so every check that can refuse the drop runs for all tables first.
++            auto check_tables = [&](const UnorderedSetWithMemoryTracking<String> & skip_size_check)
++            {
++                const auto & settings = getContext()->getSettingsRef();
++                bool check_ref_deps = settings[Setting::check_referential_table_dependencies];
++                bool check_loading_deps = !check_ref_deps && settings[Setting::check_table_dependencies];
++                VectorWithMemoryTracking<StoragePtr> tables_to_check_size;
++                for (const auto & [table_id, _] : tables_to_drop)
++                {
++                    /// Not `DatabaseCatalog::tryGetTable`: it would pin the name to this storage for the rest of the query.
++                    auto table = database->tryGetTable(table_id.table_name, table_context);
++                    if (!table)
++                        continue;
++               
 ```
 
-**File**: `tests/queries/0_stateless/06104_nested_missing_member_sizes_from_default_sibling.reference` (added, +18/-0)
+**File**: `src/Interpreters/InterpreterDropQuery.h` (modified, +5/-1)
 ```diff
-@@ -0,0 +1,18 @@
-+1	[1,2]	[0,0]	['','']
-+2	[3,4,5]	[0,0,0]	['','','']
-+1	[1,2]	[0,0]	[0,0]	2
-+2	[3,4,5]	[0,0,0]	[0,0,0]	3
-+1	[1,2]	[]
-+[]	[1,2]
-+[1,2]	[]
-+1	[2,3]	[0,0]
-+1	[2,3]	[0,0]
-+1	[]	[]
-+1	[]	[]	0
-+1	[]
-+1	[]	[]
-+1	[]	[]	0
-+2	[]	[]	0
-+3	[0,1]	[0,0]	2
-+0	[]	[]
-+2	[0,1]	[[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]]
-```
-
-**File**: `tests/queries/0_stateless/06104_nested_missing_member_sizes_from_default_sibling.sql` (added, +225/-0)
-```diff
-@@ -0,0 +1,225 @@
-+-- https://github.com/ClickHouse/ClickHouse/issues/138754
-+-- Omitted Nested members get arrays of the same size as a sibling computed from its DEFAULT.
-+
-+DROP TABLE IF EXISTS t_nested_default;
-+DROP TABLE IF EXISTS t_nested_default_dst;
-+
-+CREATE TABLE t_nested_default
-+(
-+    k UInt8,
-+    `n.a` Array(UInt8) DEFAULT [1, 2],
-+    `n.b` Array(UInt8),
-+    `n.c` Array(String)
-+)
-+ENGINE = Memory;
-+
-+INSERT INTO t_nested_default (k) VALUES (1);
-+INSERT INTO t_nested_default (k, `n.a`) VALUES (2, [3, 4, 5]);
-+
-+SELECT k, n.a, n.b, n.c FROM t_nested_default ORDER BY k;
-+
-+DROP TABLE t_nested_default;
-+
-+-- Columns computed from an omitted member see its filled value.
-+CREATE TABLE t_nested_default
-+(
-+    k UInt8,
-+    `n.a` Array(UInt8) DEFAULT [1, 2],
-+    `n.b` Array(UInt8),
-+    `n.c` Array(UInt8) DEFAULT `n.b`,
-+    b_len UInt64 MATERIALIZED length(`n.b`)
-+)
-+ENGINE = Memory;
-+
-+INSERT INTO t_nested_default (k) VALUES (1);
-+INSERT INTO t_nested_default (k, `n.a`) VALUES (2, [3, 4, 5]);
-+
-+SELECT k, n.a, n.b, n.c, b_len FROM t_nested_default ORDER BY k;
-+
-+DROP TABLE t_nested_default;
-+
-+-- A member whose default reads an omitted member does not give the sizes, so the insert is rejected as before.
-+CREATE TABLE t_nested_default
-+(
-+    k UInt8,
-+    `n.a` Array(UInt8) DEFAULT arrayConcat(`n.b`, [1]),
-+    `n.b` Array(UInt8)
-+)
-+ENGINE = Memory;
-+
-+INSERT INTO t_nested_default (k) VALUES (1); -- { serverError SIZES_OF_ARRAYS_DONT_MATCH }
-+
-+DROP TABLE t_nested_default;
-+
-+-- Without shared offsets the members are independent.
-+CREATE TABLE t_nested_default
-+(
-+    k UInt8,
-+    `n.a` Array(UInt8) DEFAULT [1, 2],
-+    `n.b` Array(UInt8)
-+)
-+ENGINE = MergeTree ORDER BY k SETTINGS share_nested_offsets = 0;
-+
-+INSERT INTO t_nested_default (k) VALUES (1);
-+
-+SELECT k, n.a, n.b FROM t_nested_default;
-+
-+DROP TABLE t_nested_default;
-+
-+-- A standalone array named like the Nested prefix is not a member and stays empty.
-+CREATE TABLE t_nested_default
-+(
-+    k UInt8,
-+    n Array(UInt8),
-+    `n.a` Array(UInt8) DEFAULT [1, 2]
-+)
-+ENGINE = Memory;
-+
-+INSERT INTO t_nested_default (k) VALUES (1);
-+
-+SELECT n, `n.a` FROM t_nested_default;
-+
-+DROP TABLE t_nested_default;
-+
-+CREATE TABLE t_nested_default
-+(
-+    k UInt8,
-+    n Array(UInt8) DEFAULT [1, 2],
-+    `n.a` Array(UInt8)
-+)
-+ENGINE = Memory;
-+
-+INSERT INTO t_nested_default (k) VALUES (1);
-+
-+SELECT n, `n.a` FROM t_nested_default;
-+
-+DROP TABLE t_nested_default;
-+
-+-- A NULL given for an EPHEMERAL column that the source reads becomes its default, whatever the order of the members.
-+CREATE TABLE t_nested_default
-+(
-+    k UInt8,
-+    `n.b` Array(UInt8),
-+    `n.a` Array(UInt8) DEFAULT if(isNull(x), [1], [2, 3]),
-+    x UInt8 EPHEMERAL 0
-+)
-+ENGINE = Memory;
-+
-+INSERT INTO t_nested_default (k, x) SELECT 1, CAST(NULL AS Nullable(UInt8)) SETTINGS insert_null_as_default = 1;
-+
-+SELECT k, n.a, n.b FROM t_nested_default;
-+
-+DROP TABLE t_nested_default;
-+
-+CREATE TABLE t_nested_default
-+(
-+    k UInt8,
-+    `n.a` Array(UInt8) DEFAULT if(isNull(x), [1], [2, 3]),
-+    `n.b` Array(UInt8),
-+    x UInt8 EPHEMERAL 0
-+)
-+ENGINE = Memory;
-+
-+INSERT INTO t_nested_default (k, x) SELECT 1, CAST(NULL AS Nullable(UInt8)) SETTINGS insert_null_as_default = 1;
-+
-+SELECT k, n.a, n.b FROM t_nested_default;
-+
-+DROP TABLE t_nested_default;
-+
-+-- A source that reads the whole structure does not give the sizes, so the members stay empty as before.
-+CREATE TABLE t_nested_default
-+(
-+    k UInt8,
-+    `n.a` Array(UInt8) DEFAULT getSubcolumn(n, 'b'),
-+    `n.b` Array(UInt8)
-+)
-+ENGINE = Memory;
-+
-+INSERT INTO t_nested_default (k) VALUES (1);
-+
-+SELECT k, n.a, n.b FROM t_nested_default;
-+
-+DROP TABLE t_nested_default;
-+
-+-- A column that reads the whole structure leaves it without a size source as before: the members stay empty with an empty
-+-- source, and the insert is rejected with a nonempty one.
-+CREATE TABLE t_nested_default
-+(
-+    k UInt8,
-+    `n.a` Array(UInt8) DEFAULT [],
-+    `n.b` Array(UInt8),
-+    b_len UInt64 MATERIALIZED length(getSubcolumn(n, 'b'))
-+)
-+ENGINE = Memory;
-+
-+INSERT INTO t_nested_default (k) VALUES (1);
-+
-+SELECT k, n.a, n.b, b_len FROM t_nested_default;
-+
-+DROP TABLE t_nested_default;
-+
-+CREATE TABLE t_nested_default
-+(
-+    k UInt8,
-+    `n.a` Array(UInt8) DEFAULT [1, 2],
-+    `n.b` Array(UInt8),
-+    b_len UInt64 MATERIALIZED length(getSubcolumn(n, 'b'))
-+)
-+ENGINE = Memory;
-+
-+INSERT INTO t_nested_default (k) VALUES (1); -- { serverError SIZES_OF_ARRAYS_DONT_MATCH }
-+
-+DROP TABLE t_nested_default;
-+
-+-- A member not read from a Buffer table does not give the sizes: its stored value may differ from its default.
-+CREATE TABLE t_nested_default_dst (k UInt8, `n.a` Array(UInt8)) ENGINE = Memory;
-+INSERT INTO t_nested_default_dst VALUES (1, []);
-+
-+CREATE TABLE t_nested_default
-+(
-+    k UInt8,
-+    `n.a` Array(UInt8) DEFAULT [1, 2],
-+    `n.b` Array(UInt8)
-+)
-+ENGINE = Buffer(currentDatabase(), t_nested_default_dst, 1, 10, 100, 10000, 100000, 100000
-```
-
----
-
-### Incident Patch 2: `6347d075` (2026-12-24)
-**Commit Message**: Merge pull request #145064 from Algunenano/inlined-vector-memory-tracking
-
-Replace `absl::InlinedVector` with our own memory-tracked `InlinedVector`
-
-**File**: `ci/jobs/scripts/check_style/check_cpp.sh` (modified, +1/-1)
-```diff
-@@ -313,7 +313,7 @@ directories_to_lint_std_containers_usages=(
+@@ -1,13 +1,14 @@
+ #pragma once
  
- for dir in "${directories_to_lint_std_containers_usages[@]}"; do
-     grep "/$dir/" "$STYLE_TMPDIR/all_excluded" |
--        xargs rg -Hn '(std::(deque|list|map|multimap|multiset|queue|set|stack|unordered_map|unordered_multimap|unordered_multiset|unordered_set|vector)|boost::container::devector)<' |
-+        xargs rg -Hn '(std::(deque|list|map|multimap|multiset|queue|set|stack|unordered_map|unordered_multimap|unordered_multiset|unordered_set|vector)|boost::container::devector|\bInlinedVector)<' |
-         grep -vE '^[^:]+:[0-9]+:[[:space:]]*(\*|//|/\*)' |
-         grep -v "STYLE_CHECK_ALLOW_STD_CONTAINERS" && echo "Use an -WithMemoryTracking alternative or mark these usages with STYLE_CHECK_ALLOW_STD_CONTAINERS"
- done
-```
-
-**File**: `src/AggregateFunctions/Combinators/AggregateFunctionForEach.h` (modified, +9/-10)
-```diff
-@@ -3,6 +3,7 @@
- #include <Columns/ColumnArray.h>
- #include <Common/assert_cast.h>
- #include <Common/Arena.h>
-+#include <Common/InlinedVectorWithMemoryTracking.h>
- #include <Common/memory.h>
- #include <base/arithmeticOverflow.h>
- #include <DataTypes/DataTypeArray.h>
-@@ -13,8 +14,6 @@
- #include <IO/WriteHelpers.h>
- #include <IO/ReadHelpers.h>
++#include <Common/SetWithMemoryTracking.h>
+ #include <Databases/IDatabase.h>
+ #include <Interpreters/IInterpreter.h>
+ #include <Parsers/ASTDropQuery.h>
+ #include <Parsers/IAST_fwd.h>
  
--#include <absl/container/inlined_vector.h>
--
- 
- namespace DB
- {
-@@ -212,7 +211,7 @@ class AggregateFunctionForEach final : public IAggregateFunctionDataHelper<Aggre
- 
-     void add(AggregateDataPtr __restrict place, const IColumn ** columns, size_t row_num, Arena * arena) const override
-     {
--        absl::InlinedVector<const IColumn *, 5> nested(num_arguments);
-+        InlinedVectorWithMemoryTracking<const IColumn *, 5> nested(num_arguments);
- 
-         for (size_t i = 0; i < num_arguments; ++i)
-             nested[i] = &assert_cast<const ColumnArray &>(*columns[i]).getData();
-@@ -247,16 +246,16 @@ class AggregateFunctionForEach final : public IAggregateFunctionDataHelper<Aggre
- 
-     /// The row-at-a-time `add` rejects a row whose array arguments do not share boundaries. The
-     /// batch paths take the boundaries from the first argument alone, so they make the same check.
--    absl::InlinedVector<IColumn::OffsetsView, 5> collectTrailingOffsets(const IColumn ** columns) const
-+    InlinedVectorWithMemoryTracking<IColumn::OffsetsView, 5> collectTrailingOffsets(const IColumn ** columns) const
-     {
--        absl::InlinedVector<IColumn::OffsetsView, 5> trailing_offsets;
-+        InlinedVectorWithMemoryTracking<IColumn::OffsetsView, 5> trailing_offsets;
-         for (size_t i = 1; i < num_arguments; ++i)
-             trailing_offsets.push_back(assert_cast<const ColumnArray &>(*columns[i]).getOffsets());
-         return trailing_offsets;
-     }
- 
-     void assertArraySizesMatch(
--        const absl::InlinedVector<IColumn::OffsetsView, 5> & trailing_offsets,
-+        const InlinedVectorWithMemoryTracking<IColumn::OffsetsView, 5> & trailing_offsets,
-         size_t row,
-         size_t begin,
-         size_t end) const
-@@ -273,7 +272,7 @@ class AggregateFunctionForEach final : public IAggregateFunctionDataHelper<Aggre
-         AggregateDataPtr __restrict place,
-         const IColumn ** nested,
-         IColumn::OffsetsView offsets,
--        const absl::InlinedVector<IColumn::OffsetsView, 5> & trailing_offsets,
-+        const InlinedVectorWithMemoryTracking<IColumn::OffsetsView, 5> & trailing_offsets,
-         size_t row,
-         Arena * arena) const
-     {
-@@ -301,7 +300,7 @@ class AggregateFunctionForEach final : public IAggregateFunctionDataHelper<Aggre
-         Arena * arena,
-         ssize_t if_argument_pos = -1) const override
-     {
--        absl::InlinedVector<const IColumn *, 5> nested(num_arguments);
-+        InlinedVectorWithMemoryTracking<const IColumn *, 5> nested(num_arguments);
-         for (size_t i = 0; i < num_arguments; ++i)
-             nested[i] = &assert_cast<const ColumnArray &>(*columns[i]).getData();
- 
-@@ -336,7 +335,7 @@ class AggregateFunctionForEach final : public IAggregateFunctionDataHelper<Aggre
-         Arena * arena,
-         ssize_t if_argument_pos = -1) const override
-     {
--        absl::InlinedVector<const IColumn *, 5> nested(num_arguments);
-+        InlinedVectorWithMemoryTracking<const IColumn *, 5> nested(num_arguments);
-         for (size_t i = 0; i < num_arguments; ++i)
-             nested[i] = &assert_cast<const ColumnArray &>(*columns[i]).getData();
- 
-@@ -369,7 +368,7 @@ class AggregateFunctionForEach final : public IAggregateFunctionDataHelper<Aggre
-         Arena * arena,
-         ssize_t if_argument_pos = -1) const override
-     {
--        absl::InlinedVector<const IColumn *, 5> nested(num_arguments);
-+        InlinedVectorWithMemoryTracking<const IColumn *, 5> nested(num_arguments);
-         for (size_t i = 0; i < num_arguments; ++i)
-             nested[i] = &assert_cast<const ColumnArray &>(*columns[i]).getData();
- 
-```
-
-**File**: `src/AggregateFunctions/Combinators/AggregateFunctionIf.cpp` (modified, +6/-7)
-```diff
-@@ -2,12 +2,11 @@
- #include <AggregateFunctions/Combinators/AggregateFunctionIf.h>
- #include <AggregateFunctions/Combinators/AggregateFunctionNull.h>
- 
-+#include <Common/InlinedVectorWithMemoryTracking.h>
- #include <Common/VectorWithMemoryTracking.h>
- #include <DataTypes/DataTypeCustomSimpleAggregateFunction.h>
- #include <DataTypes/DataTypeTuple.h>
- 
--#include <absl/container/inlined_vector.h>
--
- namespace DB
- {
- 
-@@ -331,7 +330,7 @@ class AggregateFunctionIfNullVariadic final : public AggregateFunctionNullBase<
-     void add(AggregateDataPtr __restrict place, const IColumn ** columns, size_t row_num, Arena * arena) const override
-     {
-         /// This container stores the columns we really pass to the nested function.
--        absl::InlinedVector<const IColumn *, 5> nested_columns(number_of_arguments);
-+        InlinedVectorWithMemoryTracking<const IColumn *, 5> nested_columns(number_of_arguments);
- 
-         for (size_t i = 0; i < number_of_arguments; ++i)
-         {
-@@ -365,7 +364,7 @@ class AggregateFunctionIfNullVariadic final : public AggregateFunctionNullBase<
- 
-         if (num_nullable_arguments == 1)
-         {
--            absl::InlinedVector<const IColumn *, 5> nested_columns(number_of_arguments);
-+            InlinedVectorWithMemoryTracking<const IColumn *, 5> nested_columns(number_of_arguments);
-             const UInt8 * null_map = nullptr;
-             for (size_t arg = 0; arg < number_of_arguments; ++arg)
-             {
-@@ -414,7 +413,7 @@ class AggregateFunctionIfNullVariadic final : public AggregateFunctionNullBase<
-                 final_null_flags[i] = !filter_values[i];
-         }
- 
--        absl::InlinedVector<const IColumn *, 5> nested_columns(number_of_arguments);
-+        InlinedVectorWithMemoryTracking<const IColumn *, 5> nested_columns(number_of_arguments);
-         for (size_t arg = 0; arg < number_of_arguments; arg++)
-         {
-             if (is_nullable[arg])
-@@ -457,7 +456,7 @@ class AggregateFunctionIfNullVariadic final : public AggregateFunctionNullBase<
-         auto final_null_flags = std::make_unique_for_overwrite<UInt8[]>(row_end);
-         std::copy(null_map + row_begin, null_map + row_end, final_null_flags.get() + row_begin);
- 
--        absl::InlinedVector<const IColumn *, 5> nested_columns(number_of_arguments);
-+        InlinedVectorWithMemoryTracking<const IColumn *, 5> nested_columns(number_of_arguments);
-         for (size_t arg = 0; arg < number_of_arguments; ++arg)
-         {
-             if (is_nullable[arg])
-@@ -632,7 +631,7 @@ class AggregateFunctionIfNullVariadic final : public AggregateFunctionNullBase<
-                 condition[i] = filter_values[i] != 0;
-         }
- 
--        absl::InlinedVector<const IColumn *, 5> nested_columns(number_of_arguments);
-+        InlinedVectorWithMemoryTracking<const IColumn *, 5> nested_columns(number_of_arguments);
-         for (size_t arg = 0; arg < filter_column_num; ++arg)
-         {
-             if (is_nullable[arg])
-```
-
-**File**: `src/AggregateFunctions/Combinators/AggregateFunctionNull.h` (modified, +3/-4)
-```diff
-@@ -10,12 +10,11 @@
- #include <DataTypes/DataTypesNumber.h>
- #include <IO/ReadHelpers.h>
- #include <IO/WriteHelpers.h>
-+#include <Common/InlinedVectorWithMemoryTracking.h>
- #include <Common/VectorWithMemoryTracking.h>
- #include <Common/assert_cast.h>
- #include <base/find_symbols.h>
- 
--#include <absl/container/inlined_vector.h>
--
- #include <array>
- #include <cstring>
- 
-@@ -1144,7 +1143,7 @@ class AggregateFunctionNullVariadic final : public AggregateFunctionNullBase<
-     void add(AggregateDataPtr __restrict place, const IColumn ** columns, size_t row_num, Arena * arena) const override
-     {
-         /// This container stores the columns we really pass to the nested function.
--        absl::InlinedVector<const IColumn *, 5> nested_columns(number_of_arguments);
-+        InlinedVectorWithMemoryTracking<const IColumn *, 5> nested_columns(number_of_arguments);
- 
-         for (size_t i = 0; i < number_of_arguments; ++i)
-         {
-@@ -1177,7 +1176,7 @@ class AggregateFunctionNullVariadic final : public AggregateFunctionNullBase<
-     {
-         /// We are going to merge all the flags into a single one to be able to call the nested batching functions
-         VectorWithMemoryTracking<const UInt8 *> nullable_filters;
--        absl::InlinedVector<const IColumn *, 5> nested_columns(number_of_arguments);
-+        InlinedVectorWithMemoryTracking<const IColumn *, 5> nested_columns(number_of_arguments);
- 
-         std::unique_ptr<UInt8[]> final_flags;
-         const UInt8 * final_flags_ptr = nullptr;
-```
-
-**File**: `src/Common/InlinedVector.h` (added, +437/-0)
-```diff
-@@ -0,0 +1,437 @@
-+#pragma once
-+
-+#include <base/defines.h>
-+
-+#include <algorithm>
-+#include <cstddef>
-+#include <cstring>
-+#include <initializer_list>
-+#include <iterator>
-+#include <limits>
 +#include <memory>
-+#include <stdexcept>
-+#include <type_traits>
-+#include <utility>
-+
-+namespace DB
-+{
-+
-+/// A vector that keeps its first `N` elements inline and allocates through `Allocator` beyond them.
-+/// Like `absl::InlinedVector`, it keeps more elements inline if they fit in the space of the heap pointer and capacity,
-+/// so `N = 0` is a vector of 24 bytes that has inline storage only for elements of up to 16 bytes.
-+///
-+/// It has the size and layout of `absl::InlinedVector<T, N>`, but leaves the inline storage uninitialized on
-+/// construction, and it gives the exception guarantees of `std::vector`: an allocation or an element constructor
-+/// that throws while the vector grows leaves it unchanged, and no operation leaks memory when an element
-+/// constructor throws. Elements are relocated by moving, so their move constructor must not throw.
-+template <typename T, size_t N, typename Allocator = std::allocator<T>>
-+requires std::is_nothrow_move_constructible_v<T> && std::is_nothrow_destructible_v<T>
-+class InlinedVector
-+{
-+    static_assert(std::is_empty_v<Allocator> && std::is_default_constructible_v<Allocator>, "The allocator is not stored");
-+    static_assert(std::is_same_v<typename std::allocator_traits<Allocator>::value_type, T>);
-+
-+public:
-+    using value_type = T;
-+    using allocator_type = Allocator;
-+    using size_type = size_t;
-+    using difference_type = ptrdiff_t;
-+    using reference = T &;
-+    using const_reference = const T &;
-+    using pointer = T *;
-+    using const_pointer = const T *;
-+    using iterator = T *;
-+    using const_iterator = const T *;
-+    using reverse_iterator = std::reverse_iterator<iterator>;
-+    using const_reverse_iterator = std::reverse_iterator<const_iterator>;
-+
-+    InlinedVector() noexcept = default; /// NOLINT(cppcoreguidelines-pro-type-member-init,hicpp-member-init)
-+    explicit InlinedVector(size_t n) { resizeImpl(n, n, ValueConstruct{}); } /// NOLINT(cppcoreguidelines-pro-type-member-init,hicpp-member-init)
-+    InlinedVector(size_t n, const T & value) { resizeImpl(n, n, FillConstruct{value}); } /// NOLINT(cppcoreguidelines-pro-type-member-init,hicpp-member-init)
-+    InlinedVector(std::initializer_list<T> list) { assign(list.begin(), list.end()); } /// NOLINT(cppcoreguidelines-pro-type-member-init,hicpp-member-init)
-+
-+    template <std::forward_iterator It>
-+    InlinedVector(It first, It last) { assign(first, last); } /// NOLINT(cppcoreguidelines-pro-type-member-init,hicpp-member-init)
-+
-+    InlinedVector(const InlinedVector & other) { assign(other.begin(), other.end()); } /// NOLINT(cppcoreguidelines-pro-type-member-init,hicpp-member-init)
-+    InlinedVector(InlinedVector && other) noexcept { takeFrom(other); } /// NOLINT(cppcoreguidelines-pro-type-member-init,hicpp-member-init)
-+
-+    InlinedVector & operator=(const InlinedVector & other)
-+    {
-+        if (this != &other)
-+            assign(other.begin(), other.end());
-+        return *this;
-+    }
-+
-+    InlinedVector & operator=(InlinedVector && other) noexcept
-+    {
-+        if (this != &other)
-+        {
-+            destroyAll();
-+            takeFrom(other);
-+        }
-+        return *this;
-+    }
-+
-+    ~InlinedVector() { destroyAll(); }
-+
-+    [[nodiscard]] size_t size() const { return metadata >> 1; }
-+    [[nodiscard]] bool empty() const { return size() == 0; }
-+    [[nodiscard]] size_t capacity() const { return isAllocated() ? storage.allocated.capacity : inline_capacity; }
-+
-+    [[nodiscard]] T * data()
-+    {
-+        if (isAllocated()) [[unlikely]]
-+            return allocatedData();
-+        return inlinedData();
-+    }
-+
-+    [[nodiscard]] const T * data() const
-+    {
-+        if (isAllocated()) [[unlikely]]
-+            return allocatedData();
-+        return inlinedData();
-+    }
-+
-+    [[nodiscard]] T * begin() { return data(); }
-+    [[nodiscard]] T * end() { return data() + size(); }
-+    [[nodiscard]] const T * begin() const { return data(); }
-+    [[nodiscard]] const T * end() const { return data() + size(); }
-+    [[nodiscard]] const T * cbegin() const { return begin(); }
-+    [[nodiscard]] const T * cend() const { return end(); }
-+    [[nodiscard]] reverse_iterator rbegin() { return reverse_iterator(end()); }
-+    [[nodiscard]] reverse_iterator rend() { return reverse_iterator(begin()); }
-+    [[nodiscard]] const_reverse_iterator rbegin() const { return const_reverse_iterator(end()); }
-+    [[nodiscard]] const_reverse_iterator rend() const { return const_reverse_iterator(begin()); }
-+
-+    [[nodiscard]] T & operator[](size_t i) { chassert(i < size()); return data()[i]; }
-+    [[nodiscard]] const T & operator[](size_t i) const { chassert(i < size()); return data()[i]; }
-+    [[nodiscard]] T & front() { checkNotEmpty(); return data()[0]; }
-+    [[nodiscard]
-```
-
-**File**: `src/Common/InlinedVectorWithMemoryTracking.h` (added, +13/-0)
-```diff
-@@ -0,0 +1,13 @@
-+#pragma once
-+
-+#include <Common/AllocatorWithMemoryTracking.h>
-+#include <Common/InlinedVector.h>
-+
-+namespace DB
-+{
-+
-+/// `InlinedVector` whose allocations go through `AllocatorWithMemoryTracking`, see `VectorWithMemoryTracking`.
-+template <typename T, size_t N>
-+using InlinedVectorWithMemoryTracking = InlinedVector<T, N, AllocatorWithMemoryTracking<T>>;
-+
-+}
-```
-
-**File**: `src/Common/tests/gtest_inlined_vector.cpp` (added, +491/-0)
-```diff
-@@ -0,0 +1,491 @@
-+#include <gtest/gtest.h>
-+
-+#include <Common/Exception.h>
-+#include <Common/InlinedVector.h>
-+#include <Common/InlinedVectorWithMemoryTracking.h>
-+#include <Common/MemoryTracker.h>
-+#include <Common/ThreadStatus.h>
-+
-+#include <absl/container/inlined_vector.h>
-+
-+#include <new>
-+#include <string>
-+#include <thread>
-+
-+namespace DB::ErrorCodes
-+{
-+    extern const int MEMORY_LIMIT_EXCEEDED;
-+}
-+
-+using DB::InlinedVector;
-+
-+namespace
-+{
-+
-+template <typename T, size_t N>
-+constexpr bool same_size_as_absl = sizeof(InlinedVector<T, N>) == sizeof(absl::InlinedVector<T, N>)
-+    && alignof(InlinedVector<T, N>) == alignof(absl::InlinedVector<T, N>)
-+    && sizeof(DB::InlinedVectorWithMemoryTracking<T, N>) == sizeof(absl::InlinedVector<T, N>);
-+
-+static_assert(same_size_as_absl<const void *, 5>);
-+static_assert(same_size_as_absl<const char *, 7>);
-+static_assert(same_size_as_absl<UInt8, 64>);
-+static_assert(same_size_as_absl<UInt8, 3>);
-+static_assert(same_size_as_absl<UInt32, 6>);
-+static_assert(same_size_as_absl<UInt64, 1>);
-+static_assert(same_size_as_absl<std::string, 4>);
-+static_assert(same_size_as_absl<std::pair<const void *, void *>, 16>);
-+static_assert(sizeof(InlinedVector<size_t, 7>) == 64);
-+static_assert(sizeof(InlinedVector<UInt64, 0>) == 24);
-+static_assert(sizeof(InlinedVector<std::string, 0>) == 24);
-+
-+/// Counts live elements and refuses to be copied once `copies_left` reaches zero. It fills the space of the heap pointer
-+/// and capacity, so a vector of it keeps exactly `N` elements inline.
-+struct Element
-+{
-+    static inline int live = 0;
-+    static inline int copies_left = -1;
-+    static inline int copies = 0;
-+
-+    int value = 0;
-+    char padding[12] = {};
-+
-+    Element() { ++live; }
-+    Element(int value_) : value(value_) { ++live; } /// NOLINT(google-explicit-constructor)
-+    Element(const Element & other) : value(other.value)
-+    {
-+        if (copies_left == 0)
-+            throw std::runtime_error("copy");
-+        if (copies_left > 0)
-+            --copies_left;
-+        ++live;
-+        ++copies;
-+    }
-+    Element(Element && other) noexcept : value(other.value) { ++live; }
-+    Element & operator=(const Element &) = default;
-+    Element & operator=(Element &&) noexcept = default;
-+    ~Element() { --live; }
-+
-+    bool operator==(const Element & other) const { return value == other.value; }
-+};
-+
-+/// Live bytes of `CountingAllocator`, which refuses to allocate once `allocations_left` reaches zero.
-+size_t live_bytes = 0;
-+int allocations_left = -1;
-+
-+template <typename T>
-+struct CountingAllocator
-+{
-+    using value_type = T;
-+
-+    CountingAllocator() = default;
-+    template <typename U>
-+    CountingAllocator(const CountingAllocator<U> &) {} /// NOLINT(google-explicit-constructor)
-+
-+    T * allocate(size_t n)
-+    {
-+        if (allocations_left == 0)
-+            throw std::bad_alloc();
-+        if (allocations_left > 0)
-+            --allocations_left;
-+        live_bytes += n * sizeof(T);
-+        return std::allocator<T>().allocate(n);
-+    }
-+
-+    void deallocate(T * p, size_t n) noexcept
-+    {
-+        live_bytes -= n * sizeof(T);
-+        std::allocator<T>().deallocate(p, n);
-+    }
-+};
-+
-+using Vector = InlinedVector<Element, 2, CountingAllocator<Element>>;
-+
-+struct InlinedVectorTest : ::testing::Test
-+{
-+    void TearDown() override
-+    {
-+        EXPECT_EQ(Element::live, 0);
-+        EXPECT_EQ(live_bytes, 0u);
-+        Element::copies_left = -1;
-+        allocations_left = -1;
-+    }
-+};
-+
-+std::vector<int> values(const Vector & v)
-+{
-+    std::vector<int> result;
-+    for (const auto & e : v)
-+        result.push_back(e.value);
-+    return result;
-+}
-+
-+}
-+
-+TEST_F(InlinedVectorTest, GrowAndShrink)
-+{
-+    Vector v;
-+    for (int i = 0; i < 100; ++i)
-+        v.emplace_back(i);
-+    EXPECT_EQ(v.size(), 100u);
-+    EXPECT_GE(v.capacity(), 100u);
-+    for (int i = 0; i < 100; ++i)
-+        EXPECT_EQ(v[i].value, i);
-+    v.pop_back();
-+    EXPECT_EQ(v.back().value, 98);
-+    v.resize(3);
-+    EXPECT_EQ(values(v), (std::vector<int>{0, 1, 2}));
-+    v.resize(5, Element(7));
-+    EXPECT_EQ(values(v), (std::vector<int>{0, 1, 2, 7, 7}));
-+    v.erase(v.begin() + 1, v.begin() + 3);
-+    EXPECT_EQ(values(v), (std::vector<int>{0, 7, 7}));
-+    v.erase(std::remove(v.begin(), v.end(), Element(7)), v.end());
-+    EXPECT_EQ(values(v), (std::vector<int>{0}));
-+    v.clear();
-+    EXPECT_TRUE(v.empty());
-+}
-+
-+TEST_F(InlinedVectorTest, PushBackOfOwnElementWhileGrowing)
-+{
-+    Vector v{1, 2};
-+    EXPECT_EQ(v.size(), v.capacity());
-+    v.push_back(v[0]);
-+    v.push_back(v[2]);
-+    v.push_back(v.back());
-+    EXPECT_EQ(values(v), (std::vector<int>{1, 2, 1, 1, 1}));
-+}
-+
-+TEST_F(InlinedVectorTest, RefusedAllocationLeavesVectorUnchanged)
-+{
-+    Vector v{1, 2};
-+    allocations_left = 0;
-+    EXPECT_THROW(v.emplace_back(3), std::bad_alloc);
-+    EXPECT_THROW(v.reserve(10), std::bad_alloc);
-+    EXPECT_THROW(v.resize(10), std::bad_alloc);
-+    Vecto
-```
-
-**File**: `src/Core/Field.cpp` (modified, +6/-6)
-```diff
-@@ -19,7 +19,7 @@
- #include <IO/readDecimalText.h>
- #include <Common/LockMemoryExceptionInThread.h>
+ #include <unordered_set>
  
--#include <absl/container/inlined_vector.h>
-+#include <Common/InlinedVectorWithMemoryTracking.h>
- 
- 
- using namespace std::literals;
-@@ -62,7 +62,7 @@ void Field::createContainerIteratively(const Field & src)
-     /// being copied recursively, so the copy runs with a bounded native stack.
-     initEmptyContainer(src.which);
- 
--    absl::InlinedVector<std::pair<const Field *, Field *>, 16> pending;
-+    InlinedVectorWithMemoryTracking<std::pair<const Field *, Field *>, 16> pending;
- 
-     /// On a mid-copy allocation failure, tear down what was built so we neither leak the
-     /// partial container nor leave the storage in a half-constructed state (matches the
-@@ -149,13 +149,13 @@ void Field::destroyContainerIteratively(Types::Which old_which) noexcept
-     /// trivial), keeping the native stack depth bounded regardless of the nesting depth.
-     ///
-     /// This runs from ~Field, so it must not throw. The worklist can allocate, and allocation
--    /// goes through the throwing operator new, so suppress the memory-limit exception for its
-+    /// goes through the throwing operator new, so suppress the memory-limit exception at every level for its
-     /// lifetime (memory is still tracked, so freeing the value being destroyed is still credited).
-     /// The worklist only holds the current frontier of nested containers, which for a deeply
-     /// nested value is narrow (a deep literal is query-size bounded, so it cannot also be wide);
-     /// the inline buffer keeps that common case allocation-free.
--    LockMemoryExceptionInThread block_memory_limit_exception;
--    absl::InlinedVector<Field, 16> to_destroy;
-+    LockMemoryExceptionInThread block_memory_limit_exception(VariableContext::Global);
-+    InlinedVectorWithMemoryTracking<Field, 16> to_destroy;
- 
-     auto steal_children = [&to_destroy](Field & container, Types::Which w)
-     {
-@@ -1365,7 +1365,7 @@ bool anyFieldSatisfies(const Field & field, bool (*predicate)(const Field &))
+-
+ namespace DB
  {
-     /// Walked with an explicit worklist, like the copy and destroy paths above, so the native stack
-     /// depth does not follow the nesting depth of a value that arrives from data rather than a literal.
--    absl::InlinedVector<const Field *, 16> pending{&field};
-+    InlinedVectorWithMemoryTracking<const Field *, 16> pending{&field};
+ class Context;
+@@ -56,6 +57,9 @@ class InterpreterDropQuery : public IInterpreter, WithMutableContext
+     ASTPtr current_query_ptr;
+     /// Is this a step of another statement rather than a DROP the user issued.
+     bool internal = false;
++    /// Storages whose size check in `executeToDatabaseImpl` consumed `force_drop_table`; a second check would fail without the flag.
++    /// Keyed by `resolveStorageProxy`: the database replaces a loaded lazy proxy by its storage.
++    SetWithMemoryTracking<std::weak_ptr<IStorage>, std::owner_less<>> tables_with_checked_size;
  
-     while (!pending.empty())
-     {
+     BlockIO executeSingleDropQuery(const ASTPtr & drop_query_ptr);
+     BlockIO executeToDatabase(const ASTDropQuery & query);
+```
+
+**File**: `src/Storages/MaterializedView/RefreshTask.cpp` (modified, +3/-0)
+```diff
+@@ -1693,6 +1693,7 @@ std::optional<UUID> RefreshTask::executeRefreshUnlocked(int32_t root_znode_versi
+     ContextMutablePtr refresh_context = view->getContext();
+     ProcessList::EntryPtr process_list_entry;
+     std::optional<StorageID> table_to_drop;
++    SCOPE_EXIT({ execution.temp_table_created.store(false); });
+     auto new_table_id = StorageID::createEmpty();
+ 
+     std::optional<QueryLogElement> query_log_elem;
+@@ -1752,6 +1753,8 @@ std::optional<UUID> RefreshTask::executeRefreshUnlocked(int32_t root_znode_versi
+             QueryScope query_scope;
+             std::tie(refresh_query, query_scope) = view->prepareRefresh(refresh_mode, refresh_context, table_to_drop, stream_cursor);
+             new_table_id = refresh_query->table_id;
++            if (table_to_drop.has_value())
++                execution.temp_table_created.store(true);
+ 
+             /// Add the query to system.processes and allow it to be killed with KILL QUERY.
+             query_for_logging = refresh_query->formatForLogging(
+```
+
+**File**: `src/Storages/MaterializedView/RefreshTask.h` (modified, +3/-0)
+```diff
+@@ -188,6 +188,8 @@ class RefreshTask : public std::enable_shared_from_this<RefreshTask>
+     bool isAppend() const { return refresh_mode != RefreshMode::Replace; }
+ 
+     bool canCreateOrDropOtherTables() const;
++    /// Whether the refresh in progress has created its temporary table, which it drops itself, also when interrupted.
++    bool hasRefreshTemporaryTable() const { return execution.temp_table_created.load(); }
+ 
+     /// Methods to pause/unpause refreshing on this replica or all replicas.
+     /// The per-replica pause and global pause are two separate flags; if either of them is set,
+@@ -344,6 +346,7 @@ class RefreshTask : public std::enable_shared_from_this<RefreshTask>
+         /// Should be writtent to zookeeper only if the refresh succeeds.
+         AllDependenciesInfo dependencies;
+         bool out_of_schedule = false;
++        std::atomic_bool temp_table_created {false};
+     };
+ 
+     struct SchedulingState
+```
+
+**File**: `src/Storages/NATS/StorageNATS.h` (modified, +1/-1)
+```diff
+@@ -139,7 +139,7 @@ class StorageNATS final : public IStreamingStorage, WithContext
+     /// and claimed via the CAS overload of `StreamingBackgroundControl::claimCycle`.
+     std::atomic<UInt64> last_seen_refresh_epoch = 0;
+ 
+-    mutable bool drop_table = false;
++    mutable std::atomic<bool> drop_table = false;
+     bool throw_on_startup_failure;
+     bool fresh_definition;
+ 
+```
+
+**File**: `src/Storages/RabbitMQ/StorageRabbitMQ.h` (modified, +1/-1)
+```diff
+@@ -148,7 +148,7 @@ class StorageRabbitMQ final: public IStreamingStorage, WithContext
+     void scheduleStreamingTasksImpl() override;
+ 
+     size_t read_attempts = 0;
+-    mutable bool drop_table = false;
++    mutable std::atomic<bool> drop_table = false;
+ 
+     RabbitMQConsumerPtr createConsumer();
+     std::atomic<bool> initialized = false;
 ```
 
 ---
 
-### Incident Patch 3: `8717998d` (2026-12-24)
-**Commit Message**: Merge pull request #146333 from Algunenano/aggregate-null-row-loop
+### Incident Patch 3: `ae988d93` (2026-12-26)
+**Commit Message**: Merge pull request #146177 from murphy-4o/unique-key/fix/ignore-insert-visibility
 
-Read the null map once in the row loop of `AggregateFunctionNullUnary`
+UNIQUE KEY: fix INSERTs that return too early or are wrongly deduplicated
 
-**File**: `src/AggregateFunctions/Combinators/AggregateFunctionNull.h` (modified, +16/-7)
+**File**: `src/Common/FailPoint.cpp` (modified, +1/-0)
 ```diff
-@@ -758,7 +758,6 @@ class AggregateFunctionNullUnary final
-         return countBytesInFilter(null_map, row_begin, row_end) * min_rows_per_null > row_end - row_begin;
-     }
+@@ -545,6 +545,7 @@ namespace DB
+     PAUSEABLE_ONCE(smt_check_part_pause_after_check_data) \
+     PAUSEABLE_ONCE(smt_check_part_pause_in_check_data) \
+     REGULAR(transaction_force_unknown_state_after_commit) \
++    REGULAR(transaction_hold_snapshot) \
+     REGULAR(transaction_hold_unknown_state) \
+     PAUSEABLE_ONCE(unique_key_delete_pause_before_commit) \
+     PAUSEABLE_ONCE(unique_key_insert_pause_before_commit) \
+```
+
+**File**: `src/Interpreters/TransactionManager.cpp` (modified, +5/-0)
+```diff
+@@ -52,6 +52,7 @@ namespace FailPoints
+     extern const char transaction_force_unknown_state_after_commit[];
+     extern const char smt_force_txn_rollback_invalidation[];
+     extern const char transaction_hold_unknown_state[];
++    extern const char transaction_hold_snapshot[];
+ }
  
--    /// Not inlined, so that the row loops are compiled as in IAggregateFunctionHelper.
-     template <bool places_are_non_null>
-     NO_INLINE void addBatchRowByRow(
-         size_t row_begin,
-@@ -769,12 +768,22 @@ class AggregateFunctionNullUnary final
-         Arena * arena,
-         ssize_t if_argument_pos) const
+ static void tryWriteEventToSystemLog(LoggerPtr log, ContextPtr context,
+@@ -215,6 +216,10 @@ void TransactionManager::publishLoadedSnapshot(std::optional<CSN> new_snapshot)
+ {
+     if (!new_snapshot)
+         return;
++
++    /// Test-only: commits stay invisible until one lands after its release. No pause: lost replies must still resolve.
++    fiu_do_on(FailPoints::transaction_hold_snapshot, { return; });
++
+     std::lock_guard lock{running_list_mutex};
+     txn_log.publishSnapshot(*new_snapshot);
+     local_tid_counter = Tx::MaxReservedLocalTID;
+```
+
+**File**: `src/Storages/MergeTree/MergeTreeData.cpp` (modified, +5/-4)
+```diff
+@@ -3995,7 +3995,7 @@ static bool isCreationRolledBack(IMergeTreeDataPart & part, LoggerPtr log)
+     }
+ }
+ 
+-void MergeTreeData::loadDataParts(bool skip_sanity_checks, std::optional<std::unordered_set<std::string>> expected_parts)
++MergeTreeData::MutableDataPartsVector MergeTreeData::loadDataParts(bool skip_sanity_checks, std::optional<std::unordered_set<std::string>> expected_parts)
+ {
+     auto component_guard = Coordination::setCurrentComponent("MergeTreeData::loadDataParts");
+     Stopwatch watch;
+@@ -4138,6 +4138,7 @@ void MergeTreeData::loadDataParts(bool skip_sanity_checks, std::optional<std::un
+ 
+     MutableDataPartsVector broken_parts_to_detach;
+     MutableDataPartsVector duplicate_parts_to_remove;
++    MutableDataPartsVector broken_rolled_back_parts;
+ 
+     size_t suspicious_broken_parts = 0;
+     size_t suspicious_broken_parts_bytes = 0;
+@@ -4164,9 +4165,7 @@ void MergeTreeData::loadDataParts(bool skip_sanity_checks, std::optional<std::un
+                 const bool part_storage_is_writable = !is_static_storage && !is_table_readonly && !res.part->isStoredOnReadonlyDisk();
+                 if (hasUniqueKey() && part_storage_is_writable && isCreationRolledBack(*res.part, log.load()))
+                 {
+-                    LOG_WARNING(log, "Removing broken part {}, which a transaction that did not commit created",
+-                        res.part->getDataPartStorage().getFullPath());
+-                    res.part->remove();
++                    broken_rolled_back_parts.push_back(res.part);
+                     continue;
+                 }
+ 
+@@ -4421,6 +4420,8 @@ void MergeTreeData::loadDataParts(bool skip_sanity_checks, std::optional<std::un
+         if (!leader_election_follower_refresh)
+             refresh_parts_task->scheduleAfter(refresh_parts_interval);
+     }
++
++    return broken_rolled_back_parts;
+ }
+ 
+ bool MergeTreeData::mayRetirePartsFromMemory(bool strict_takeover) const
+```
+
+**File**: `src/Storages/MergeTree/MergeTreeData.h` (modified, +2/-1)
+```diff
+@@ -818,7 +818,8 @@ class MergeTreeData : public WithMutableContext, public IStorage, public IBackgr
+     void discardSharedStorageSnapshot(const ContextPtr & query_context) const;
+ 
+     /// Load the set of data parts from disk. Call once - immediately after the object is created.
+-    void loadDataParts(bool skip_sanity_checks, std::optional<std::unordered_set<std::string>> expected_parts);
++    /// Returns the broken parts of rolled back transactions: the caller removes them, after their deduplication entries.
++    MutableDataPartsVector loadDataParts(bool skip_sanity_checks, std::optional<std::unordered_set<std::string>> expected_parts);
+ 
+     /// Check the set of data parts on disk and load if needed, assuming the data on disk can change under the hood.
+     /// This method allows read-only replicas of tables on a shared storage.
+```
+
+**File**: `src/Storages/MergeTree/UniqueKey/BlockAllocation.cpp` (modified, +21/-16)
+```diff
+@@ -1,5 +1,6 @@
+ #include <Storages/MergeTree/UniqueKey/BlockAllocation.h>
+ 
++#include <Interpreters/MergeTreeTransaction.h>
+ #include <Storages/MergeTree/IMergeTreeDataPart.h>
+ #include <Storages/MergeTree/MergeTreeDeduplicationLog.h>
+ #include <Common/Exception.h>
+@@ -8,6 +9,11 @@
+ namespace DB
+ {
+ 
++namespace ErrorCodes
++{
++    extern const int LOGICAL_ERROR;
++}
++
+ BlockAllocation::BlockAllocation(
+     LoggerPtr log,
+     std::unique_ptr<PlainCommittingBlockHolder> block_holder_,
+@@ -16,39 +22,38 @@ BlockAllocation::BlockAllocation(
+     const std::vector<DeduplicationHash> & deduplication_hashes)
+     : block_holder(std::move(block_holder_))
+     , deduplication_log(deduplication_log_)
++    , block_ids(getDeduplicationBlockIds(deduplication_hashes))
+ {
+     part.info.min_block = block_holder->block.number;
+     part.info.max_block = block_holder->block.number;
+     part.setName(part.getNewName(part.info));
+     part_info = part.info;
+ 
+-    if (deduplication_hashes.empty())
++    if (block_ids.empty())
+         return;
+ 
+     chassert(deduplication_log);
+-    auto result = deduplication_log->addPart(getDeduplicationBlockIds(deduplication_hashes), part_info);
+-    for (const auto & res : result)
++    for (const auto & block_id : block_ids)
      {
--        if constexpr (places_are_non_null)
--            IAggregateFunctionHelper<AggregateFunctionNullUnary>::addBatchWithNonNullPlaces(
--                row_begin, row_end, places, place_offset, columns, arena, if_argument_pos);
--        else
--            IAggregateFunctionHelper<AggregateFunctionNullUnary>::addBatch(
--                row_begin, row_end, places, place_offset, columns, arena, if_argument_pos);
-+        const ColumnNullable * column = assert_cast<const ColumnNullable *>(columns[0]);
-+        const IColumn * nested_column = &column->getNestedColumn();
-+        auto null_map_data = column->tryGetNullMapData();
-+        const UInt8 * null_map = null_map_data ? null_map_data->data() : nullptr;
-+        const UInt8 * flags = if_argument_pos >= 0 ? assert_cast<const ColumnUInt8 &>(*columns[if_argument_pos]).getData().data() : nullptr;
-+        const IAggregateFunction & nested = *this->nested_function;
+-        LOG_INFO(log, "Block with ID {} already exists as part {}; ignoring it",
+-            res.block_id, res.part_info.getPartNameForLogs());
+-        dedup_conflicts.push_back(res.block_id);
++        if (!deduplication_log->containsAny({block_id}))
++            continue;
++        LOG_INFO(log, "Block with ID {} already exists; ignoring it", block_id);
++        dedup_conflicts.push_back(block_id);
+     }
+-    registered = dedup_conflicts.empty();
+ }
+ 
+-BlockAllocation::~BlockAllocation()
++void BlockAllocation::registerBlock(const MergeTreeTransactionPtr & txn)
+ {
+-    if (!registered || committed)
++    if (block_ids.empty())
+         return;
+ 
+-    try
+-    {
++    if (!deduplication_log->addPart(block_ids, part_info).empty())
++        throw Exception(ErrorCodes::LOGICAL_ERROR,
++            "UNIQUE KEY INSERT: the block of part {} was deduplicated after its lookup", part_info.getPartNameForLogs());
 +
-+        for (size_t i = row_begin; i < row_end; ++i)
-+        {
-+            if ((flags && !flags[i]) || (!places_are_non_null && !places[i]) || (null_map && null_map[i]))
-+                continue;
++    /// A rollback from outside may have run before the ids were added.
++    if (txn->getState() == MergeTreeTransaction::ROLLED_BACK)
+         deduplication_log->dropPart(part_info);
+-    }
+-    catch (...)
+-    {
+-        tryLogCurrentException(__PRETTY_FUNCTION__);
+-    }
+ }
+ 
+ }
+```
+
+**File**: `src/Storages/MergeTree/UniqueKey/BlockAllocation.h` (modified, +3/-6)
+```diff
+@@ -1,6 +1,7 @@
+ #pragma once
+ 
+ #include <Interpreters/InsertDeduplication.h>
++#include <Interpreters/MergeTreeTransactionHolder.h>
+ #include <Storages/MergeTree/MergeTreeCommittingBlock.h>
+ #include <Storages/MergeTree/MergeTreePartInfo.h>
+ #include <Common/Logger.h>
+@@ -15,7 +16,6 @@ namespace DB
+ class IMergeTreeDataPart;
+ class MergeTreeDeduplicationLog;
+ 
+-/// An INSERT's block number and its entry in the dedup log, from allocation until the part commits.
+ class BlockAllocation
+ {
+ public:
+@@ -26,20 +26,17 @@ class BlockAllocation
+         IMergeTreeDataPart & part,
+         const std::vector<DeduplicationHash> & deduplication_hashes);
+ 
+-    ~BlockAllocation();
+-
+     /// Block ids already in the dedup log: the block is a replay, and nothing is published.
+     [[nodiscard]] const std::vector<std::string> & dedupConflicts() const { return dedup_conflicts; }
+ 
+-    void commit() { committed = true; }
++    void registerBlock(const MergeTreeTransactionPtr & txn);
+ 
+ private:
+     std::unique_ptr<PlainCommittingBlockHolder> block_holder;
+     MergeTreeDeduplicationLog * deduplication_log;
+     MergeTreePartInfo part_info;
++    std::vector<std::string> block_ids;
+     std::vector<std::string> dedup_conflicts;
+-    bool registered = false;
+-    bool committed = false;
+ };
+ 
+ }
+```
+
+**File**: `src/Storages/MergeTree/UniqueKey/UniqueKeyTxn.cpp` (modified, +23/-0)
+```diff
+@@ -33,6 +33,7 @@ namespace ErrorCodes
+     extern const int ABORTED;
+     extern const int SUPPORT_IS_DISABLED;
+     extern const int UNKNOWN_STATUS_OF_TRANSACTION;
++    extern const int VIOLATED_CONSTRAINT;
+ }
+ 
+ class PartitionWriteGuard
+@@ -144,6 +145,9 @@ CSN UniqueKeyTxnManager::commitTransaction(
+             LOG_DEBUG(log, "UNIQUE KEY {} (partition {}): staged nothing, rolling back tid {}",
+                 kind, partition_id, txn->tid);
+             rollbackTransaction(txn);
 +
-+            AggregateDataPtr place = places[i] + place_offset;
-+            this->setFlag(place);
-+            nested.add(this->nestedPlace(place), &nested_column, i, arena);
-+        }
++            /// The rows this write lost to, or the block it repeats, may be committed but not visible yet.
++            waitForCommittedPartsVisible(partition_id, write_guard);
+             return INVALID_CSN;
+         }
+ 
+@@ -187,6 +191,10 @@ CSN UniqueKeyTxnManager::commitTransaction(
+         if (registered_holder && txn && txn->getState() == MergeTreeTransaction::ROLLED_BACK)
+             deleteBitmapStore().removeStagedBitmaps(*registered_holder, staged->allTargets());
+ 
++        /// `abort` refused a key: the client must be able to read it, as above.
++        if (getCurrentExceptionCode() == ErrorCodes::VIOLATED_CONSTRAINT)
++            waitForCommittedPartsVisible(partition_id, write_guard);
++
+         throw;
      }
  
-     template <typename Func>
+@@ -210,4 +218,19 @@ void UniqueKeyTxnManager::throwIfUnresolvedPart(const String & partition_id, std
+             "UNIQUE KEY {} (partition {}): part {} has no creation csn yet; retry the query", kind, partition_id, (*it)->name);
+ }
+ 
++void UniqueKeyTxnManager::waitForCommittedPartsVisible(
++    const String & partition_id, std::optional<PartitionWriteGuard> & write_guard) const
++{
++    CSN newest = Tx::NonTransactionalCSN;
++    for (const auto & part : data.getDataPartsVectorInPartitionForInternalUsage(MergeTreeData::DataPartState::Active, partition_id))
++    {
++        const CSN csn = part->version->getInfo().creation_csn;
++        if (csn != Tx::UnknownCSN && csn != Tx::RolledBackCSN)
++            newest = std::max(newest, csn);
++    }
++
++    write_guard.reset();
++    TransactionManager::instance().waitForCSNLoaded(newest);
++}
++
+ }
+```
+
+**File**: `src/Storages/MergeTree/UniqueKey/UniqueKeyTxn.h` (modified, +6/-1)
+```diff
+@@ -36,7 +36,8 @@ class PartitionWriteGuard;
+ ///      committing transaction, so this precedes the commit;
+ ///   4. commit. A lost Keeper reply is waited out here, so the next writer never stages beside a part that
+ ///      may be live.
+-/// Then wait for `latest_snapshot` to reach the csn, so the writer reads its own write.
++/// Then wait for `latest_snapshot` to reach the csn, so the writer reads its own write. A write that staged nothing, or
++/// that `abort` refused, waits for the newest committed part instead, so it reads the rows it lost to.
+ /// A throw at any step rolls the transaction back. `UniqueKeyTxnManager` drives the steps; the implementation supplies
+ /// `stage` and `publish`, and optionally `prepare`.
+ class IUniqueKeyCommit
+@@ -112,6 +113,10 @@ class UniqueKeyTxnManager
+     /// Throws ABORTED if an Active part in @partition_id is unresolved
+     void throwIfUnresolvedPart(const String & partition_id, std::string_view kind) const;
+ 
++    /// Waits until the committed Active parts are visible. Their csn is read under the guard, as a merge in flight could hide
++    /// the winner's part afterwards; the wait is outside it, so it blocks no other writer.
++    void waitForCommittedPartsVisible(const String & partition_id, std::optional<PartitionWriteGuard> & write_guard) const;
++
+     /// The pessimistic write lock for a partition
+     std::mutex & partitionLock(const String & partition_id);
+ 
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #146456** (2026-12-24): Update version_date.tsv and changelog after v26.8.75.5-lts (@robot-clickhouse)
-- **PR #146428** (closed): Run CI with workload memory reservations (@serxa)
-- **PR #146427** (2026-12-24): Update version_date.tsv and changelog after v26.3.85.2-lts (@robot-clickhouse)
-- **PR #146426** (2026-12-24): Backport #136712 to 26.11: Report the query's settings in the plan with parallel replicas of automatic parallel replicas (@robot-ch-test-poll2)
-- **PR #146422** (2026-12-24): Backport #140282 to 26.10: Skip rows with a NULL key before a `WHERE` condition copied across a `JOIN` can throw (@robot-ch-test-poll2)
-- **PR #146418** (2026-12-24): Backport #141260 to 26.12: Store the explicit legacy `toTime` spelling in row policies created with `use_legacy_to_time` (@robot-ch-test-poll2)
+- **PR #146975** (2026-12-26): Backport #136880 to 26.11: Fix hangs and extra evictions in memory reservation scheduling (@robot-clickhouse)
+- **PR #146950** (2026-12-26): Pin the part layout of the `group_by_multi_low_cardinality` performance test (@groeneai)
+- **PR #146945** (2026-12-26): Backport #136880 to 26.10: Fix hangs and extra evictions in memory reservation scheduling (@robot-clickhouse)
+- **PR #146935** (2026-12-26): Backport #136926 to 26.12: Fix a crash in the workload scheduler after changing workload priorities (@robot-ch-test-poll)
+- **PR #146934** (2026-12-26): Backport #136926 to 26.11: Fix a crash in the workload scheduler after changing workload priorities (@robot-ch-test-poll)
+- **PR #146932** (2026-12-26): Cherry pick #136926 to 26.8: Fix a crash in the workload scheduler after changing workload priorities (@robot-ch-test-poll)
 
 ---
 
@@ -2656,35 +2203,63 @@ Read the null map once in the row loop of `AggregateFunctionNullUnary`
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in InsertDependenciesBuilder.cpp
+## X. Empirical Invariant Guard in NativeORCBlockInputFormat.cpp
 
 **RULE**:
-When implementing operations in `src/Interpreters/InsertDependenciesBuilder.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ClickHouse/ClickHouse. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/Processors/Formats/Impl/NativeORCBlockInputFormat.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ClickHouse/ClickHouse. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `740ef402`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2da68c49`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/Interpreters/InsertDependenciesBuilder.cpp`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/Processors/Formats/Impl/NativeORCBlockInputFormat.cpp`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-                inner_share_nested_offsets,
-                /*nested_sizes_from_defaults=*/ true);
-        inner_share_nested_offsets,
-        /*nested_sizes_from_defaults=*/ true);
+    checkStackSize();
+
+            const auto function = curr.function;
+            if (function == KeyCondition::RPNElement::FUNCTION_AND)
+                builder.startAnd();
+            else
+                builder.startOr();
+
+            /// In the RPN, `and(x1, ..., xn)` is n - 1 nested binary operators, so its depth grows with n.
+            size_t operands = 2;
+            while (operands > 0)
+            {
+                if (!rpn_stack.empty() && rpn_stack.back().function == function)
+                {
+                    rpn_stack.pop_back();
+                    ++operands;
+                }
+                else
+                {
+                    buildORCSearchArgumentImpl(key_condition, header, schema, rpn_stack, builder, format_settings, negated);
+                    --operands;
+                }
+            }
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-                inner_share_nested_offsets);
-        inner_share_nested_offsets);
+        {
+            builder.startAnd();
+            rpn_stack.pop_back();
+            buildORCSearchArgumentImpl(key_condition, header, schema, rpn_stack, builder, format_settings, negated);
+            buildORCSearchArgumentImpl(key_condition, header, schema, rpn_stack, builder, format_settings, negated);
+            builder.end();
+            break;
+        }
+            builder.startOr();
+            buildORCSearchArgumentImpl(key_condition, header, schema, rpn_stack, builder, format_settings, negated);
+            buildORCSearchArgumentImpl(key_condition, header, schema, rpn_stack, builder, format_settings, negated);
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `740ef402` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2da68c49` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

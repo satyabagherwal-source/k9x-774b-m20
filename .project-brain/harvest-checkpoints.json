@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-26T05:50:57.178Z",
+  "last_updated": "2026-12-26T06:26:00.156Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "bf9b05cf871882700f5105ecbfa0fed329ea5acd23e883ee13ac4f15c138c8cf",
-      "verified_at": "2026-12-26T04:19:09.475Z",
+      "content_hash": "4395a783c0d926f8f032da3a678202ad32872935011032b851dd21268b1e9a44",
+      "verified_at": "2026-12-26T06:26:00.156Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-26T04:19:09.475Z"
+      "last_updated": "2026-12-26T06:26:00.156Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -9231,14 +9231,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-clickhouse-clickhouse",
-      "content_hash": "43fa918c70f3e948312e2302d45ec672e3effbe307e689fccd7ff976f647fbee",
-      "verified_at": "2026-12-24T20:25:17.558Z",
+      "content_hash": "c544e4aa05cb5d696f852b9b75e765179012edf90f031cf21db2b6e32c7b92c0",
+      "verified_at": "2026-12-26T06:25:59.285Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-24T20:25:17.558Z"
+      "last_updated": "2026-12-26T06:25:59.285Z"
     },
     "dockview/dockview": {
       "repository": "dockview/dockview",

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-26T06:10:12.555Z",
+  "last_updated": "2026-12-26T06:26:14.379Z",
   "total_verified_learnings": 9419,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 41175,
+  "total_items": 41178,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "1786f97c4762e06ca5ae6b414bb021089e8ff8774cae516bbacc278c964c20e2",
+      "content_hash": "608edf8cdbf428443d1a78533123023022f8e710a631dfc49b69231179c30535",
       "domain_letter": "K",
-      "persisted_at": "2026-12-26T06:10:10.018Z"
+      "persisted_at": "2026-12-26T06:26:14.379Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -240577,10 +240577,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "4eb6f4d1",
-      "content_hash": "cc67a87d387e8859602b28dfd3e672ef82b867a0d5a039d9e0582e0126139559",
+      "source_version": "9e2d4564",
+      "content_hash": "e442cb8b1504005288ab6a7d674e5ca8948a92b5ed2be282c39b30adc982126b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-26T04:19:10.951Z"
+      "persisted_at": "2026-12-26T06:26:01.996Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -242260,9 +242260,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nucleoidai-nucleoid-learnings",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "b5a165703b326e4934cbbb705df76111ba8930870baf04a4895f26fd75d14e75",
+      "content_hash": "ccbf607b1c9ed9afc8cca9c9adf5f7af3cd91c35a6e30da45a73f7a70969b261",
       "domain_letter": "K",
-      "persisted_at": "2026-12-26T04:19:19.425Z"
+      "persisted_at": "2026-12-26T06:26:11.645Z"
     },
     "learn-huggingface-qwen-qwen3-8b": {
       "learning_id": "learn-huggingface-qwen-qwen3-8b",
@@ -242841,10 +242841,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "4eb6f4d1",
-      "content_hash": "55886b8d7595f90a16b6a793348f55602bf11c9940beb7ed41f0498af698b792",
+      "source_version": "9e2d4564",
+      "content_hash": "82e237256034a5b514d40f36cc1026a809f658046afabafd943e364a26742ae1",
       "domain_letter": "H",
-      "persisted_at": "2026-12-26T04:19:10.202Z"
+      "persisted_at": "2026-12-26T06:26:01.209Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian",
@@ -242866,9 +242866,9 @@
       "title": "Technical Construction Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "becaa41984a9832f9563ebdc391721e66df74384c82e52ed0411a315fa8773e7",
+      "content_hash": "08a0167a48e442c7383c4efb246cbe1ad7abb96e177f792b5c064fc7fd495424",
       "domain_letter": "H",
-      "persisted_at": "2026-12-26T04:19:18.689Z"
+      "persisted_at": "2026-12-26T06:26:10.842Z"
     },
     "learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2": {
       "learning_id": "learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2",
@@ -255461,8 +255461,8 @@
       "slug": "clickhouse-clickhouse",
       "platform": "github",
       "source_url": "https://github.com/ClickHouse/ClickHouse",
-      "source_version": "200685dc",
-      "content_hash": "43fa918c70f3e948312e2302d45ec672e3effbe307e689fccd7ff976f647fbee",
+      "source_version": "b014e72f",
+      "content_hash": "c544e4aa05cb5d696f852b9b75e765179012edf90f031cf21db2b6e32c7b92c0",
       "dossier_path": "07_PROJECT_LEARNING/clickhouse-clickhouse-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/clickhouse-clickhouse-learnings.md",
       "promoted_rules": [
@@ -255630,6 +255630,11 @@
           "number": 15805,
           "title": "Empirical Invariant Guard in InsertDependenciesBuilder.cpp",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16004,
+          "title": "Empirical Invariant Guard in NativeORCBlockInputFormat.cpp",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -255637,7 +255642,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-24T20:25:17.037Z",
+      "verified_at": "2026-12-26T06:25:58.759Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -255731,9 +255736,9 @@
       "title": "Technical Construction Intelligence: clickhouse-clickhouse-learnings Core Invariants",
       "repository": "clickhouse-clickhouse-learnings",
       "source_version": "HEAD",
-      "content_hash": "7cdbae09ba50f89c295259b6ee2760458a720b14752a6f0de33f6173d9497928",
+      "content_hash": "3b033b4a837dbd6cf2fc82e340e1952a80551840d6a646479998c66688f07b50",
       "domain_letter": "H",
-      "persisted_at": "2026-12-24T20:25:26.933Z"
+      "persisted_at": "2026-12-26T06:26:07.290Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-clickhouse-clickhouse-learning": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-clickhouse-clickhouse-learning",
@@ -255743,9 +255748,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for clickhouse-clickhouse-learnings",
       "repository": "clickhouse-clickhouse-learnings",
       "source_version": "HEAD",
-      "content_hash": "30cf6e519781b3eb3d12241597ec9dd50e557be1a1342906385ff52f5172e63f",
+      "content_hash": "b58acacf80eae5cc5ea5f23d9482f2c36955d8b123395233046cc3b9d856e5cf",
       "domain_letter": "K",
-      "persisted_at": "2026-12-24T20:25:27.322Z"
+      "persisted_at": "2026-12-26T06:26:07.703Z"
     },
     "learn-huggingface-atomicchat-qwen-image-2-1-turbo-uncensored-gguf": {
       "learning_id": "learn-huggingface-atomicchat-qwen-image-2-1-turbo-uncensored-gguf",
@@ -375818,10 +375823,10 @@
       "relative_path": "12_DECISIONS/ADR-nucleoidai-nucleoid-adr-subsystem-boundary-modular-decoupling-in-nucleoidai-nucl.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "4eb6f4d1",
-      "content_hash": "b87091fe2fa4dc064c91577754fc067837a8fedd027e781f81c5b34184105576",
+      "source_version": "9e2d4564",
+      "content_hash": "386a6795c4dae850f74d8b807a9d5a7aeae74c9837127da43ba0b27be4530d28",
       "domain_letter": "H",
-      "persisted_at": "2026-12-26T04:19:10.579Z"
+      "persisted_at": "2026-12-26T06:26:01.627Z"
     },
     "rule-10593": {
       "learning_id": "rule-10593",
@@ -546197,9 +546202,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in nucleoidai-nucleoid-learnings",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "cbf0e41662e471f631dce85c5c1f5e80dd581cc82e63cfbb2e586a411bee74f6",
+      "content_hash": "663b52c669bd782d13345aeef6718e8842e146fc2615e1a3cfdc44923c8bda6e",
       "domain_letter": "H",
-      "persisted_at": "2026-12-26T04:19:19.076Z"
+      "persisted_at": "2026-12-26T06:26:11.285Z"
     },
     "learn-github-zseven-w-op-studio": {
       "learning_id": "learn-github-zseven-w-op-studio",
@@ -569832,13 +569837,13 @@
       "item_id": "candidate_directive-agent-avoid-panicking-design-system-timer-outside-tokio-time-driver",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-SLY6-agent-avoid-panicking-design-system-timer-outside-tokio-time-driver.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-DA3R-agent-avoid-panicking-design-system-timer-outside-tokio-time-driver.md",
       "title": "agent): avoid panicking design-system timer outside tokio time driver",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "5cc8872a570d52bb939e191041febfdb1dd15221dcf9709adf639fa3aaddcbab",
+      "content_hash": "e9569a332e8a3acef1ffd7b7ffe3050f1b6b542b9c97f4cd6a19d7290ad93d46",
       "domain_letter": "K",
-      "persisted_at": "2026-12-26T06:10:09.055Z"
+      "persisted_at": "2026-12-26T06:26:13.480Z"
     },
     "domain_intelligence-quality-verification-intelligence-zseven-w-openpencil-learnings-core-invariants": {
       "item_id": "domain_intelligence-quality-verification-intelligence-zseven-w-openpencil-learnings-core-invariants",
@@ -569848,9 +569853,9 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "65c2015c4f03ceb8395bda51887a34b0d6546fad31762f74aeeb98b07d77e330",
+      "content_hash": "c1723b96b7b5009f67958ee176b6f69014a5004294f0774e65d7685d593e086f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-26T06:10:09.559Z"
+      "persisted_at": "2026-12-26T06:26:13.969Z"
     },
     "candidate_directive-dev-__rt-throttle": {
       "item_id": "candidate_directive-dev-__rt-throttle",
@@ -579991,6 +579996,44 @@
       "content_hash": "6d1efadf4b35dedcba928a66dc0e7955b9ef909aa97a4eca7cde98bf473424e0",
       "domain_letter": "A",
       "persisted_at": "2026-12-26T05:51:03.504Z"
+    },
+    "rule-16004": {
+      "learning_id": "rule-16004",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16004,
+      "title": "Empirical Invariant Guard in NativeORCBlockInputFormat.cpp",
+      "source_url": "https://github.com/ClickHouse/ClickHouse",
+      "source_version": "b014e72f",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-26T06:25:58.759Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-nativeorcblockinputformat-cpp": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-nativeorcblockinputformat-cpp",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-D4YQ-empirical-invariant-guard-in-nativeorcblockinputformat-cpp.md",
+      "title": "Empirical Invariant Guard in NativeORCBlockInputFormat.cpp",
+      "repository": "clickhouse-clickhouse-learnings",
+      "source_version": "HEAD",
+      "content_hash": "3d224e8c2091ad2e2eb59c911e8024f8a1b53ba474800cc455b54276e75d73d1",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-26T06:26:06.819Z"
+    },
+    "candidate_directive-crop-both-grids-before-the-agentic-arc-solver-compares-them": {
+      "item_id": "candidate_directive-crop-both-grids-before-the-agentic-arc-solver-compares-them",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-D7PB-crop-both-grids-before-the-agentic-arc-solver-compares-them.md",
+      "title": "Crop both grids before the agentic ARC solver compares them",
+      "repository": "nucleoidai-nucleoid-learnings",
+      "source_version": "HEAD",
+      "content_hash": "0c21650b4443d653b200a7685f4e7c57b806a1ff84701c228b29e679fc14354d",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-26T06:26:10.367Z"
     }
   },
   "ai-builder-brain": {

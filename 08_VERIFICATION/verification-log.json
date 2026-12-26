@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261223-SSSM",
-    "timestamp": "2026-12-23T20:47:05.158Z",
-    "repository": "Ryze-AI-Adgent/marketing-engineering-skills",
-    "learningId": "learn-github-ryze-ai-adgent-marketing-engineering-skills",
-    "contentHash": "359ff0a16efb038e5486f19acf9079e2efc992077da209ef7326c0839b7f7439",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261223-SVJM",
-    "timestamp": "2026-12-23T20:47:08.722Z",
-    "repository": "Viggle/Qwen-Image-2.1-viggle-turbo",
-    "learningId": "learn-huggingface-viggle-qwen-image-2-1-viggle-turbo",
-    "contentHash": "5289b043e735673543892fc9092eacae2e9d1d51e198269c95e4705f1f71ab9c",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261223-T98A",
     "timestamp": "2026-12-23T20:47:26.458Z",
     "repository": "NucleoidAI/Nucleoid",
@@ -7490,6 +7460,36 @@
     "repository": "dragonflydb/dragonfly",
     "learningId": "learn-github-dragonflydb-dragonfly",
     "contentHash": "4d85e1addf416cac9111ef998e950b85af1153a0b5497c210af10880469e1a72",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261226-CZ4Y",
+    "timestamp": "2026-12-26T06:25:59.266Z",
+    "repository": "ClickHouse/ClickHouse",
+    "learningId": "learn-github-clickhouse-clickhouse",
+    "contentHash": "c544e4aa05cb5d696f852b9b75e765179012edf90f031cf21db2b6e32c7b92c0",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261226-CZT4",
+    "timestamp": "2026-12-26T06:26:00.136Z",
+    "repository": "NucleoidAI/Nucleoid",
+    "learningId": "learn-github-nucleoidai-nucleoid",
+    "contentHash": "4395a783c0d926f8f032da3a678202ad32872935011032b851dd21268b1e9a44",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

@@ -21942,3 +21942,5 @@
 | `CYCLE-20261226-J1F9` | `2026-12-26T05:06:43.317Z` | `sheprd-labs/sheprd` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16001` | Yes (`39fc3af3...`) |
 | `CYCLE-20261226-JC4J` | `2026-12-26T05:34:56.803Z` | `actions/actions-runner-controller` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16002` | Yes (`fa341d3a...`) |
 | `CYCLE-20261226-3X51` | `2026-12-26T05:50:57.157Z` | `dragonflydb/dragonfly` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16003` | Yes (`4d85e1ad...`) |
+| `CYCLE-20261226-CZ4Y` | `2026-12-26T06:25:59.266Z` | `ClickHouse/ClickHouse` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16004` | Yes (`c544e4aa...`) |
+| `CYCLE-20261226-CZT4` | `2026-12-26T06:26:00.136Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16005` | Yes (`4395a783...`) |

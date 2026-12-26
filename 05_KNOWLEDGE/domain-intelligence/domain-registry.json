@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-26T06:10:12.109Z",
+  "last_updated": "2026-12-26T06:26:13.969Z",
   "total_records": 4823,
   "domains": {
     "A": {
@@ -10824,8 +10824,8 @@
       "title": "Technical Construction Intelligence: ClickHouse/ClickHouse Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-clickhouse-clickhouse-technical-construction-intelligence-clickhouse-clickhouse-.md",
       "repository": "ClickHouse/ClickHouse",
-      "content_hash": "39dea8231763805daad250b1d35d02310b09b304488c9d3a2f642db73c6080a3",
-      "created_at": "2026-12-24T20:25:18.331Z"
+      "content_hash": "ee368a88d1fbe9643c18938a333bdc523904b86b6b8ed76afabca63f88e5bb9f",
+      "created_at": "2026-12-26T06:26:00.364Z"
     },
     "DOM-D-303E5CE5": {
       "record_id": "DOM-D-303E5CE5",
@@ -18586,8 +18586,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "55886b8d7595f90a16b6a793348f55602bf11c9940beb7ed41f0498af698b792",
-      "created_at": "2026-12-26T04:19:10.202Z"
+      "content_hash": "82e237256034a5b514d40f36cc1026a809f658046afabafd943e364a26742ae1",
+      "created_at": "2026-12-26T06:26:01.209Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -18646,8 +18646,8 @@
       "title": "Technical Construction Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-learnings-technical-construction-intelligence-nucleoidai-nuc.md",
       "repository": "nucleoidai-nucleoid-learnings",
-      "content_hash": "becaa41984a9832f9563ebdc391721e66df74384c82e52ed0411a315fa8773e7",
-      "created_at": "2026-12-26T04:19:18.689Z"
+      "content_hash": "08a0167a48e442c7383c4efb246cbe1ad7abb96e177f792b5c064fc7fd495424",
+      "created_at": "2026-12-26T06:26:10.842Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp",
@@ -21065,8 +21065,8 @@
       "title": "Technical Construction Intelligence: clickhouse-clickhouse-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-clickhouse-clickhouse-learnings-technical-construction-intelligence-clickhouse-c.md",
       "repository": "clickhouse-clickhouse-learnings",
-      "content_hash": "7cdbae09ba50f89c295259b6ee2760458a720b14752a6f0de33f6173d9497928",
-      "created_at": "2026-12-24T20:25:26.933Z"
+      "content_hash": "3b033b4a837dbd6cf2fc82e340e1952a80551840d6a646479998c66688f07b50",
+      "created_at": "2026-12-26T06:26:07.290Z"
     },
     "domain_intelligence-research-knowledge-intelligence-atomicchat-qwen-image-2-1-turbo-uncensored-gguf-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-atomicchat-qwen-image-2-1-turbo-uncensored-gguf-",
@@ -85919,8 +85919,8 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-zseven-w-openpencil-learnings-quality-verification-intelligence-zseven-w-openpen.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "65c2015c4f03ceb8395bda51887a34b0d6546fad31762f74aeeb98b07d77e330",
-      "created_at": "2026-12-26T06:10:09.559Z"
+      "content_hash": "c1723b96b7b5009f67958ee176b6f69014a5004294f0774e65d7685d593e086f",
+      "created_at": "2026-12-26T06:26:13.969Z"
     },
     "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar": {
       "record_id": "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar",

@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "4eb6f4d1",
+    "sourceVersion": "9e2d4564",
     "license": "Apache-2.0",
-    "contentHash": "bf9b05cf871882700f5105ecbfa0fed329ea5acd23e883ee13ac4f15c138c8cf",
-    "lastHarvestedAt": "2026-12-26T04:19:09.466Z",
+    "contentHash": "4395a783c0d926f8f032da3a678202ad32872935011032b851dd21268b1e9a44",
+    "lastHarvestedAt": "2026-12-26T06:26:00.143Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -6073,10 +6073,10 @@
     "repository": "ClickHouse/ClickHouse",
     "platform": "github",
     "sourceUrl": "https://github.com/ClickHouse/ClickHouse",
-    "sourceVersion": "200685dc",
+    "sourceVersion": "b014e72f",
     "license": "Apache-2.0",
-    "contentHash": "43fa918c70f3e948312e2302d45ec672e3effbe307e689fccd7ff976f647fbee",
-    "lastHarvestedAt": "2026-12-24T20:25:17.548Z",
+    "contentHash": "c544e4aa05cb5d696f852b9b75e765179012edf90f031cf21db2b6e32c7b92c0",
+    "lastHarvestedAt": "2026-12-26T06:25:59.273Z",
     "learningId": "learn-github-clickhouse-clickhouse"
   },
   "dockview-dockview": {

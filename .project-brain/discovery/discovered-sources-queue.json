@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-26T05:06:55.612Z",
+  "updated_at": "2026-12-26T06:26:06.107Z",
   "stats": {
-    "total_discovered": 22957,
-    "approved_pending_harvest": 21835,
+    "total_discovered": 22958,
+    "approved_pending_harvest": 21836,
     "harvested_count": 0,
     "rejected_count": 1122,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 21781,
+      "COMMUNITY_AND_EXPERT": 21782,
       "OFFICIAL_DOCUMENTATION": 692,
       "STANDARDS_AND_SPECIFICATIONS": 262,
       "ENGINEERING_BLOGS": 16,
@@ -497232,6 +497232,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/sheprd-labs-sheprd-learnings.md",
         "fileName": "sheprd-labs-sheprd-learnings.md"
+      }
+    },
+    "SRC-CFA3CC01B4DC": {
+      "id": "SRC-CFA3CC01B4DC",
+      "url": "https://github.com/ClickHouse/ClickHouse/issues/146047",
+      "title": "https://github.com/ClickHouse/ClickHouse/issues/146047",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-26T06:26:06.107Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/clickhouse-clickhouse-learnings.md",
+        "fileName": "clickhouse-clickhouse-learnings.md"
       }
     }
   }
