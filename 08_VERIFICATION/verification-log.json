@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261224-3Q6V",
-    "timestamp": "2026-12-24T08:35:25.399Z",
-    "repository": "ZSeven-W/op-studio",
-    "learningId": "learn-github-zseven-w-op-studio",
-    "contentHash": "d041895bf75ba12353dc2334219fb80d8fc994615a28c76cdd359c66458ab696",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261224-3QX7",
-    "timestamp": "2026-12-24T08:35:26.347Z",
-    "repository": "meta-llama/Meta-Llama-3-8B-Instruct",
-    "learningId": "learn-huggingface-meta-llama-meta-llama-3-8b-instruct",
-    "contentHash": "3de3e6a34894bee8783a3a25f1701aaa37655f34a110c99661770cc1d9edeed1",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261224-TPTE",
     "timestamp": "2026-12-24T08:55:37.970Z",
     "repository": "zai-org/GLM-5.2",
@@ -7492,6 +7462,36 @@
     "contentHash": "7cea83ea185070482a892e148fa6a04e0bb80507b06b64a09d8ea44be2bf1ea1",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261226-46Q4",
+    "timestamp": "2026-12-26T23:34:54.988Z",
+    "repository": "Cloudflare/clef",
+    "learningId": "learn-huggingface-cloudflare-clef",
+    "contentHash": "45f136dafd3fa1919b1c780fd7fed0feaba428a221b98e87e9fe031d8e3250d9",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261226-4IFB",
+    "timestamp": "2026-12-26T23:35:10.151Z",
+    "repository": "matrixorigin/matrixone",
+    "learningId": "learn-github-matrixorigin-matrixone",
+    "contentHash": "e9d739dde824c66cb0b70ae782ff3026c2c1b42d2680accf06b8bdbfc6aafa1f",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

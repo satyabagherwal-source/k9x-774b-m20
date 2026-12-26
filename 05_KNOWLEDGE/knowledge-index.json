@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-26T23:21:30.334Z",
+  "last_updated": "2026-12-26T23:35:18.865Z",
   "total_verified_learnings": 9426,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 41430,
+  "total_items": 41433,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112083,9 +112083,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "0c6ce5898bc682e93639b7544c332ec416f9086613f7e7b1a2c8c414362ccc6f",
+      "content_hash": "de48041cf71e4ea7cd804fc93155095a8650d0cfbd6056ffb791b825c4028a42",
       "domain_letter": "D",
-      "persisted_at": "2026-12-26T21:50:14.063Z"
+      "persisted_at": "2026-12-26T23:35:18.588Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112095,9 +112095,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "f2d0d45146ad3cb66fb6fef2a64cefc7d69f5816d2f253237b1391cb83dd9798",
+      "content_hash": "73c56964ad116ace7a85233f5b961045c5aaabd876fc4fadaf4762d869d70ec7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-26T21:50:14.336Z"
+      "persisted_at": "2026-12-26T23:35:18.865Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -216625,7 +216625,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Cloudflare/clef",
       "source_version": "hf-cloudflare-clef",
-      "content_hash": "181196924dd2c3f4ad1521a66a2ebece3f41c6d884cdcdbdaab07da8bfa6fe98",
+      "content_hash": "45f136dafd3fa1919b1c780fd7fed0feaba428a221b98e87e9fe031d8e3250d9",
       "dossier_path": "07_PROJECT_LEARNING/hf-cloudflare-clef-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-cloudflare-clef-learnings.md",
       "promoted_rules": [],
@@ -216634,7 +216634,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-24T03:04:14.535Z",
+      "verified_at": "2026-12-26T23:34:54.570Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -216651,9 +216651,9 @@
       "title": "Research & Knowledge Intelligence: Cloudflare/clef Core Invariants",
       "repository": "Cloudflare/clef",
       "source_version": "hf-cloudflare-clef",
-      "content_hash": "5067f65cdd34ed5dba8c6ed7ebc5218b286ccf933291b3eaa887d15278431870",
+      "content_hash": "cfe5a158cd18dc707cbf135897e517cd25417ec7f20a40631ad801f9cd41c69e",
       "domain_letter": "D",
-      "persisted_at": "2026-12-24T03:04:15.339Z"
+      "persisted_at": "2026-12-26T23:34:55.399Z"
     },
     "learn-github-linkerd-linkerd2": {
       "learning_id": "learn-github-linkerd-linkerd2",
@@ -216856,9 +216856,9 @@
       "title": "Research & Knowledge Intelligence: hf-cloudflare-clef-learnings Core Invariants",
       "repository": "hf-cloudflare-clef-learnings",
       "source_version": "HEAD",
-      "content_hash": "8c200681b39bf33dbcc6125e5092946728cdbc1c6c7e5c2f05d5c8eb7a276422",
+      "content_hash": "f633799555d789529169911748d799692d7de9399f389ddd25c40d534b72261c",
       "domain_letter": "D",
-      "persisted_at": "2026-12-24T03:04:34.842Z"
+      "persisted_at": "2026-12-26T23:35:14.728Z"
     },
     "candidate_directive-proxy-v2-374-0": {
       "item_id": "candidate_directive-proxy-v2-374-0",
@@ -229960,8 +229960,8 @@
       "slug": "matrixorigin-matrixone",
       "platform": "github",
       "source_url": "https://github.com/matrixorigin/matrixone",
-      "source_version": "6c89baeb",
-      "content_hash": "4fd49d2aa3fd2c057bd942e4ba393a2a0382718ad1c37eb56b0b22ec4d1b0bb9",
+      "source_version": "9e6e3482",
+      "content_hash": "e9d739dde824c66cb0b70ae782ff3026c2c1b42d2680accf06b8bdbfc6aafa1f",
       "dossier_path": "07_PROJECT_LEARNING/matrixorigin-matrixone-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/matrixorigin-matrixone-learnings.md",
       "promoted_rules": [
@@ -230144,6 +230144,11 @@
           "number": 15926,
           "title": "preserve FLOAT and DOUBLE key identity in Data Branch predicates",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16094,
+          "title": "round decimal text assigned to integer columns in strict mode",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -230151,7 +230156,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-25T13:24:03.998Z",
+      "verified_at": "2026-12-26T23:35:09.703Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -230193,10 +230198,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-matrixorigin-matrixone-technical-construction-intelligence-matrixorigin-matrixon.md",
       "title": "Technical Construction Intelligence: matrixorigin/matrixone Core Invariants",
       "repository": "matrixorigin/matrixone",
-      "source_version": "a32ce322",
-      "content_hash": "8824589f93c4e087e8c9bb8877329866b3ab84d5b0755a66f33bfeb014f81fd1",
+      "source_version": "9e6e3482",
+      "content_hash": "45252114f9907a108a1095aebf81a89044b81f21ad01a1abf5845f4871ad9139",
       "domain_letter": "H",
-      "persisted_at": "2026-12-14T21:38:06.731Z"
+      "persisted_at": "2026-12-26T23:35:10.917Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-matrixorigin-matrixone": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-matrixorigin-matrixone",
@@ -230205,10 +230210,10 @@
       "relative_path": "08_VERIFICATION/matrixorigin-matrixone-verification-protocol-empirical-defect-shield-for-matrixo.md",
       "title": "Verification Protocol: Empirical Defect Shield for matrixorigin/matrixone",
       "repository": "matrixorigin/matrixone",
-      "source_version": "6c89baeb",
-      "content_hash": "e69c4367040969ad4205622344a3512f03391d01e71f19a2311116b846c21e1f",
+      "source_version": "9e6e3482",
+      "content_hash": "67e42f8b16237ade28e79e4b91077b8eb8e88898dc0aea811de0daba06c64292",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T13:24:05.949Z"
+      "persisted_at": "2026-12-26T23:35:11.235Z"
     },
     "learn-huggingface-openai-gpt-oss-20b": {
       "learning_id": "learn-huggingface-openai-gpt-oss-20b",
@@ -269156,9 +269161,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for matrixorigin-matrixone-learnings",
       "repository": "matrixorigin-matrixone-learnings",
       "source_version": "HEAD",
-      "content_hash": "b11cc11d25caf12d1dc109014f70d9366f1f0850aad6572f53f98ff1e0542c21",
+      "content_hash": "51c69f36a3d666cfafa36025628d5d4da4a3598e09ce7c08df11256a339e786b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T13:24:12.809Z"
+      "persisted_at": "2026-12-26T23:35:16.400Z"
     },
     "learn-huggingface-mistralai-mistral-large-4-1t-a52b": {
       "learning_id": "learn-huggingface-mistralai-mistral-large-4-1t-a52b",
@@ -275834,9 +275839,9 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "14f1d02584d5e5db3396b8930d8feeeafff1b50901025e3c74d23d309ab51952",
+      "content_hash": "3b26121fd53cc9f0b550d998527908a923aeb704d73ef06540bf171728d3aae6",
       "domain_letter": "D",
-      "persisted_at": "2026-12-26T21:50:13.738Z"
+      "persisted_at": "2026-12-26T23:35:18.272Z"
     },
     "learn-github-prof18-feed-flow": {
       "learning_id": "learn-github-prof18-feed-flow",
@@ -353140,9 +353145,9 @@
       "title": "Technical Construction Intelligence: matrixorigin-matrixone-learnings Core Invariants",
       "repository": "matrixorigin-matrixone-learnings",
       "source_version": "HEAD",
-      "content_hash": "b564c424367fee2349d232cb0787e9fee9f4ac58a307c2f7f009475fe1f4eeb1",
+      "content_hash": "4f99eca6f00545edd0256d652df20de329d1bb57d9062a5cc546140a4833788b",
       "domain_letter": "H",
-      "persisted_at": "2026-12-14T21:38:11.831Z"
+      "persisted_at": "2026-12-26T23:35:16.079Z"
     },
     "rule-10037": {
       "learning_id": "rule-10037",
@@ -573672,13 +573677,13 @@
       "item_id": "candidate_directive-index-skip-password-protected-pdfs-and-unsupported-security-handlers",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-DJSN-index-skip-password-protected-pdfs-and-unsupported-security-handlers.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-4OEU-index-skip-password-protected-pdfs-and-unsupported-security-handlers.md",
       "title": "index): skip password-protected PDFs and unsupported security handlers",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "b036050aa265690f4971f57692cf2a9b61f8fdf73d8a253b72b00929866d0091",
+      "content_hash": "4067668e0c675c936ec708af010acde6b453c0794059500b8034759a5ebfc983",
       "domain_letter": "D",
-      "persisted_at": "2026-12-26T21:50:13.368Z"
+      "persisted_at": "2026-12-26T23:35:17.911Z"
     },
     "candidate_directive-worker-stop-saving-a-cut-off-page-when-monolith-is-killed-before-it-finishes": {
       "item_id": "candidate_directive-worker-stop-saving-a-cut-off-page-when-monolith-is-killed-before-it-finishes",
@@ -583781,6 +583786,44 @@
       "content_hash": "d562199170ab994181b10560650c7969d5206c1b085e04aa063d474964ff660b",
       "domain_letter": "K",
       "persisted_at": "2026-12-26T23:20:47.062Z"
+    },
+    "rule-16094": {
+      "learning_id": "rule-16094",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16094,
+      "title": "round decimal text assigned to integer columns in strict mode",
+      "source_url": "https://github.com/matrixorigin/matrixone",
+      "source_version": "9e6e3482",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-26T23:35:09.703Z"
+    },
+    "candidate_directive-round-decimal-text-assigned-to-integer-columns-in-strict-mode": {
+      "item_id": "candidate_directive-round-decimal-text-assigned-to-integer-columns-in-strict-mode",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-4IQR-round-decimal-text-assigned-to-integer-columns-in-strict-mode.md",
+      "title": "round decimal text assigned to integer columns in strict mode",
+      "repository": "matrixorigin/matrixone",
+      "source_version": "9e6e3482",
+      "content_hash": "af440067ca2191d143c0bc5bcb39abd85fd67af1d456ab9223c6bb0aad62ddc1",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-26T23:35:10.564Z"
+    },
+    "candidate_directive-sql-round-decimal-text-assigned-to-integer-columns-in-strict-mode": {
+      "item_id": "candidate_directive-sql-round-decimal-text-assigned-to-integer-columns-in-strict-mode",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-4MQ2-sql-round-decimal-text-assigned-to-integer-columns-in-strict-mode.md",
+      "title": "sql): round decimal text assigned to integer columns in strict mode",
+      "repository": "matrixorigin-matrixone-learnings",
+      "source_version": "HEAD",
+      "content_hash": "9e0d3525aadd9401710e8032a8e0018681b820cd8a991fe95627aa3310777d3c",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-26T23:35:15.723Z"
     }
   },
   "ai-builder-brain": {

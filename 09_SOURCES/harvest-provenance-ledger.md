@@ -22114,3 +22114,5 @@ Every entry in this ledger must capture:
 | `learn-github-gitoxidelabs-gitoxide` | `https://github.com/GitoxideLabs/gitoxide` | `5fde4452` | Multi-dimensional audit evidence | 2026-12-26T23:19:51.116Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `a8dafe8f` | Multi-dimensional audit evidence | 2026-12-26T23:20:41.431Z |
 | `learn-dom-d-8045aacc` | `project://nucleoidai-nucleoid` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md` | 2026-12-26T23:21:27.733Z |
+| `learn-huggingface-cloudflare-clef` | `https://huggingface.co/Cloudflare/clef` | `hf-cloudfl` | Multi-dimensional audit evidence | 2026-12-26T23:34:54.995Z |
+| `learn-github-matrixorigin-matrixone` | `https://github.com/matrixorigin/matrixone` | `9e6e3482` | Multi-dimensional audit evidence | 2026-12-26T23:35:10.157Z |

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-26T23:20:41.443Z",
+  "last_updated": "2026-12-26T23:35:10.167Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -860,14 +860,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-cloudflare-clef",
-      "content_hash": "181196924dd2c3f4ad1521a66a2ebece3f41c6d884cdcdbdaab07da8bfa6fe98",
-      "verified_at": "2026-12-24T03:04:14.982Z",
+      "content_hash": "45f136dafd3fa1919b1c780fd7fed0feaba428a221b98e87e9fe031d8e3250d9",
+      "verified_at": "2026-12-26T23:34:55.004Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-24T03:04:14.982Z"
+      "last_updated": "2026-12-26T23:34:55.004Z"
     },
     "Cloudflare/clef-flash": {
       "repository": "Cloudflare/clef-flash",
@@ -4881,14 +4881,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-matrixorigin-matrixone",
-      "content_hash": "4fd49d2aa3fd2c057bd942e4ba393a2a0382718ad1c37eb56b0b22ec4d1b0bb9",
-      "verified_at": "2026-12-25T13:24:04.513Z",
+      "content_hash": "e9d739dde824c66cb0b70ae782ff3026c2c1b42d2680accf06b8bdbfc6aafa1f",
+      "verified_at": "2026-12-26T23:35:10.166Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-25T13:24:04.513Z"
+      "last_updated": "2026-12-26T23:35:10.166Z"
     },
     "fallow-rs/fallow": {
       "repository": "fallow-rs/fallow",

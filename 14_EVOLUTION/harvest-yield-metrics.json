@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-26T23:20:41.439Z",
-  "total_cycles_completed": 20708,
-  "total_learnings_persisted": 20708,
-  "total_rules_promoted": 17407,
+  "last_updated": "2026-12-26T23:35:10.163Z",
+  "total_cycles_completed": 20710,
+  "total_learnings_persisted": 20710,
+  "total_rules_promoted": 17408,
   "history": [
-    {
-      "timestamp": "2026-12-25T18:37:16.332Z",
-      "repository": "aquasecurity/trivy",
-      "learningId": "learn-github-aquasecurity-trivy",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-25T18:37:21.868Z",
-      "repository": "MaterializeInc/materialize",
-      "learningId": "learn-github-materializeinc-materialize",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-25T18:37:23.876Z",
       "repository": "dathere/qsv",
@@ -1403,6 +1389,20 @@
       "repository": "NucleoidAI/Nucleoid",
       "learningId": "learn-github-nucleoidai-nucleoid",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-26T23:34:55.001Z",
+      "repository": "Cloudflare/clef",
+      "learningId": "learn-huggingface-cloudflare-clef",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-26T23:35:10.163Z",
+      "repository": "matrixorigin/matrixone",
+      "learningId": "learn-github-matrixorigin-matrixone",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

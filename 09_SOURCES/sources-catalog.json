@@ -685,8 +685,8 @@
     "sourceUrl": "https://huggingface.co/Cloudflare/clef",
     "sourceVersion": "hf-cloudflare-clef",
     "license": "Open-Source",
-    "contentHash": "181196924dd2c3f4ad1521a66a2ebece3f41c6d884cdcdbdaab07da8bfa6fe98",
-    "lastHarvestedAt": "2026-12-24T03:04:14.975Z",
+    "contentHash": "45f136dafd3fa1919b1c780fd7fed0feaba428a221b98e87e9fe031d8e3250d9",
+    "lastHarvestedAt": "2026-12-26T23:34:54.995Z",
     "learningId": "learn-huggingface-cloudflare-clef"
   },
   "hf-cloudflare-clef-flash": {
@@ -3173,10 +3173,10 @@
     "repository": "matrixorigin/matrixone",
     "platform": "github",
     "sourceUrl": "https://github.com/matrixorigin/matrixone",
-    "sourceVersion": "6c89baeb",
+    "sourceVersion": "9e6e3482",
     "license": "Apache-2.0",
-    "contentHash": "4fd49d2aa3fd2c057bd942e4ba393a2a0382718ad1c37eb56b0b22ec4d1b0bb9",
-    "lastHarvestedAt": "2026-12-25T13:24:04.501Z",
+    "contentHash": "e9d739dde824c66cb0b70ae782ff3026c2c1b42d2680accf06b8bdbfc6aafa1f",
+    "lastHarvestedAt": "2026-12-26T23:35:10.157Z",
     "learningId": "learn-github-matrixorigin-matrixone"
   },
   "fallow-rs-fallow": {
