@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261223-0QTJ",
-    "timestamp": "2026-12-23T21:49:15.079Z",
-    "repository": "metalbear-co/mirrord",
-    "learningId": "learn-github-metalbear-co-mirrord",
-    "contentHash": "27066ef1b3acbff3d716a644804d2872682c5b880e0a00aef11f921bf938e341",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261223-0U5T",
     "timestamp": "2026-12-23T21:49:19.409Z",
     "repository": "callstack/react-native-paper",
@@ -7492,6 +7477,21 @@
     "contentHash": "af778d01877a181c44b73ef7196b6ed799644267e2afe7c26ae2e95c3cee891c",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261226-VIJ2",
+    "timestamp": "2026-12-26T07:36:23.438Z",
+    "repository": "convaiinnovations/laya",
+    "learningId": "learn-huggingface-convaiinnovations-laya",
+    "contentHash": "324d43d51b2448ad6fe98c59f69a61da62c59e52aea517e9d60a691e3274c24b",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

@@ -115,8 +115,8 @@
     "sourceUrl": "https://huggingface.co/convaiinnovations/laya",
     "sourceVersion": "hf-convaiinnovations-laya",
     "license": "Open-Source",
-    "contentHash": "34ad643a5c6976bccef60d85ec4307de2645cbbe4a713ad09a7e433cbaa33d89",
-    "lastHarvestedAt": "2026-12-23T15:57:16.654Z",
+    "contentHash": "324d43d51b2448ad6fe98c59f69a61da62c59e52aea517e9d60a691e3274c24b",
+    "lastHarvestedAt": "2026-12-26T07:36:23.443Z",
     "learningId": "learn-huggingface-convaiinnovations-laya"
   },
   "hf-edge0-audio8-asr-infinite": {

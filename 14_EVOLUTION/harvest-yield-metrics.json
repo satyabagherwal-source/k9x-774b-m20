@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-26T07:20:27.779Z",
-  "total_cycles_completed": 20595,
-  "total_learnings_persisted": 20595,
+  "last_updated": "2026-12-26T07:36:23.450Z",
+  "total_cycles_completed": 20596,
+  "total_learnings_persisted": 20596,
   "total_rules_promoted": 17322,
   "history": [
-    {
-      "timestamp": "2026-12-25T02:33:46.339Z",
-      "repository": "openbmb/MiniCPM-V-4.7-1B",
-      "learningId": "learn-huggingface-openbmb-minicpm-v-4-7-1b",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-25T02:33:49.379Z",
       "repository": "Veirt/weathr",
@@ -1403,6 +1396,13 @@
       "repository": "react/react-native",
       "learningId": "learn-github-react-react-native",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-26T07:36:23.450Z",
+      "repository": "convaiinnovations/laya",
+      "learningId": "learn-huggingface-convaiinnovations-laya",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]
