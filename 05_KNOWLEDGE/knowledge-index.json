@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-26T01:16:46.940Z",
+  "last_updated": "2026-12-26T01:28:58.818Z",
   "total_verified_learnings": 9416,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 41112,
+  "total_items": 41116,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112083,9 +112083,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "343875378a3b5a94f0d6501adcc2d6fcdd590d1dd7a65c47ed43b3d03955d7aa",
+      "content_hash": "7a826b0a2cf748241a6a232da1f672f66af8cb7d16a0be9cb37c43416e1ea80c",
       "domain_letter": "D",
-      "persisted_at": "2026-12-26T01:16:44.310Z"
+      "persisted_at": "2026-12-26T01:28:58.476Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112095,9 +112095,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "2d5dd08cb710628425da3ae9e19b69be4a733f92e5312abfa42a7804c87ea1e8",
+      "content_hash": "9143e1339bb62def0a3c36cc6e3f932617355deb1ea3834b9533b2d3854e76dc",
       "domain_letter": "K",
-      "persisted_at": "2026-12-26T01:16:44.711Z"
+      "persisted_at": "2026-12-26T01:28:58.818Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -248249,8 +248249,8 @@
       "slug": "yugabyte-yugabyte-db",
       "platform": "github",
       "source_url": "https://github.com/yugabyte/yugabyte-db",
-      "source_version": "b03fd8bd",
-      "content_hash": "3076b0531bdedb090569ffb00693473fd3d082e842485bdeff38df53db95e90e",
+      "source_version": "0b88ca45",
+      "content_hash": "4811958e39b5396b76f75d2f34126debf4b1843e7d87c2366cc35e3b639e0681",
       "dossier_path": "07_PROJECT_LEARNING/yugabyte-yugabyte-db-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/yugabyte-yugabyte-db-learnings.md",
       "promoted_rules": [
@@ -248413,6 +248413,11 @@
           "number": 15774,
           "title": "[#39234] YSQL: ConnMgr - Make auth_msg_timeout and alter_guc_stale_backend_ttl_m",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15988,
+          "title": "[#41794] DocDB: Fix PgVectorIndexColocationOnlyTest.ReAddIndexWaitsForPendingDes",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -248420,7 +248425,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-24T15:57:24.727Z",
+      "verified_at": "2026-12-26T01:28:45.128Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -248486,10 +248491,10 @@
       "relative_path": "08_VERIFICATION/yugabyte-yugabyte-db-verification-protocol-empirical-defect-shield-for-yugabyte-.md",
       "title": "Verification Protocol: Empirical Defect Shield for yugabyte/yugabyte-db",
       "repository": "yugabyte/yugabyte-db",
-      "source_version": "b03fd8bd",
-      "content_hash": "68dfad52b126c45e1297484bf7c0b46727b0d0b45d99483b2a1c4bdada6152fb",
+      "source_version": "0b88ca45",
+      "content_hash": "7a71441b4fe3d5d6a407f0c0e7dc6a9b717fe4d93efe298c7149b4de67a23f00",
       "domain_letter": "K",
-      "persisted_at": "2026-12-24T15:57:27.008Z"
+      "persisted_at": "2026-12-26T01:28:46.784Z"
     },
     "domain_intelligence-architecture-intelligence-pola-rs-polars-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-pola-rs-polars-learnings-core-invariants",
@@ -248559,9 +248564,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for yugabyte-yugabyte-db-learnings",
       "repository": "yugabyte-yugabyte-db-learnings",
       "source_version": "HEAD",
-      "content_hash": "20bc0d5201d6abc767b14975e103fe6ad644e2c9000e29fd3fcfd5184c6a51a0",
+      "content_hash": "0a7559568daa7f587327ab71f478cc5c14a957488b765d10578181c15e9466bd",
       "domain_letter": "K",
-      "persisted_at": "2026-12-24T15:57:35.068Z"
+      "persisted_at": "2026-12-26T01:28:56.276Z"
     },
     "learn-huggingface-unsloth-embeddinggemma-2-gguf": {
       "learning_id": "learn-huggingface-unsloth-embeddinggemma-2-gguf",
@@ -264699,8 +264704,8 @@
       "slug": "gitoxidelabs-gitoxide",
       "platform": "github",
       "source_url": "https://github.com/GitoxideLabs/gitoxide",
-      "source_version": "3f41593f",
-      "content_hash": "2fcd68da8d9b39600a7c574ef2d8b9cff7847f77980f2227984c7645bb02abf8",
+      "source_version": "47eca4ec",
+      "content_hash": "701a4a060596237a476bd6170fa44c2df7e12889fe3537f191d67edfc8f1ed23",
       "dossier_path": "07_PROJECT_LEARNING/gitoxidelabs-gitoxide-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/gitoxidelabs-gitoxide-learnings.md",
       "promoted_rules": [
@@ -264873,6 +264878,11 @@
           "number": 15704,
           "title": "default `protocol.file.allow` to `user` like Git",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15987,
+          "title": "Override `renderkid`'s dependencies in the `wasm_github_fetch` example",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -264880,7 +264890,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-24T02:52:59.951Z",
+      "verified_at": "2026-12-26T01:28:31.398Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -264922,10 +264932,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-gitoxidelabs-gitoxide-architecture-intelligence-gitoxidelabs-gitoxide-core-invar.md",
       "title": "Architecture Intelligence: GitoxideLabs/gitoxide Core Invariants",
       "repository": "GitoxideLabs/gitoxide",
-      "source_version": "3f41593f",
-      "content_hash": "3783047b2b4360a9acb4d5e867d5dd77f52cabff12fd14e013ef8e13d55834aa",
+      "source_version": "47eca4ec",
+      "content_hash": "296511e8860028b43a40716fc2d4bf59514537ae5ce93dee1ee565e45cc62f79",
       "domain_letter": "G",
-      "persisted_at": "2026-12-24T02:53:01.437Z"
+      "persisted_at": "2026-12-26T01:28:32.774Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-gitoxidelabs-gitoxide": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-gitoxidelabs-gitoxide",
@@ -264934,10 +264944,10 @@
       "relative_path": "08_VERIFICATION/gitoxidelabs-gitoxide-verification-protocol-empirical-defect-shield-for-gitoxide.md",
       "title": "Verification Protocol: Empirical Defect Shield for GitoxideLabs/gitoxide",
       "repository": "GitoxideLabs/gitoxide",
-      "source_version": "3f41593f",
-      "content_hash": "30d8aec03735a4877f33564f2e44c2e5f886420b77e76e9c66fa404bf3a02ae0",
+      "source_version": "47eca4ec",
+      "content_hash": "566010f9215f1491efa5fcc470d249ec8bee05c70f4cc9f3945392d3e1395612",
       "domain_letter": "K",
-      "persisted_at": "2026-12-24T02:53:01.994Z"
+      "persisted_at": "2026-12-26T01:28:33.139Z"
     },
     "learn-github-melnixdev-seo-crawl-audit": {
       "learning_id": "learn-github-melnixdev-seo-crawl-audit",
@@ -265119,9 +265129,9 @@
       "title": "Architecture Intelligence: gitoxidelabs-gitoxide-learnings Core Invariants",
       "repository": "gitoxidelabs-gitoxide-learnings",
       "source_version": "HEAD",
-      "content_hash": "0e7e785c1b1f00e5176fe66492c881ac28502f15f943ab31c0558f542b14344e",
+      "content_hash": "b2c6336a6bb32b299ea29a895d065237571b967ff21f5c85596ff17c597b5503",
       "domain_letter": "G",
-      "persisted_at": "2026-12-24T02:53:14.113Z"
+      "persisted_at": "2026-12-26T01:28:53.516Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-gitoxidelabs-gitoxide-learning": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-gitoxidelabs-gitoxide-learning",
@@ -265131,9 +265141,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for gitoxidelabs-gitoxide-learnings",
       "repository": "gitoxidelabs-gitoxide-learnings",
       "source_version": "HEAD",
-      "content_hash": "f4c960e6ac33290d067cf286106ae2c47dd6f27ceb2cbbaca82669c02971147d",
+      "content_hash": "2cecbd57f3e648f84d5aa0d409b263256cbea04560aaa922ba9dc552d91c722a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-24T02:53:14.549Z"
+      "persisted_at": "2026-12-26T01:28:53.886Z"
     },
     "domain_intelligence-technical-construction-intelligence-melnixdev-seo-crawl-audit-learnings-core-inv": {
       "item_id": "domain_intelligence-technical-construction-intelligence-melnixdev-seo-crawl-audit-learnings-core-inv",
@@ -275574,9 +275584,9 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "d36a307edc87775f50d396da2acab93d98a3952aaa05e80f7756c9a5c7e8f32d",
+      "content_hash": "7c922a030edf353e87318faf30fc06100569c0ef3e679d0250c6f4a98fe37a8c",
       "domain_letter": "D",
-      "persisted_at": "2026-12-26T01:16:43.895Z"
+      "persisted_at": "2026-12-26T01:28:58.100Z"
     },
     "learn-github-prof18-feed-flow": {
       "learning_id": "learn-github-prof18-feed-flow",
@@ -297765,10 +297775,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-yugabyte-yugabyte-db-quality-verification-intelligence-yugabyte-yugabyte-db-core.md",
       "title": "Quality & Verification Intelligence: yugabyte/yugabyte-db Core Invariants",
       "repository": "yugabyte/yugabyte-db",
-      "source_version": "b03fd8bd",
-      "content_hash": "2420d3a938a6a724fc5e8c512b251446b0b4b890417041343d53d0e4f95a36db",
+      "source_version": "0b88ca45",
+      "content_hash": "5763d5d9ac28c136eef406c78130a29229d5ea5c76504d93dc386742f00365c9",
       "domain_letter": "K",
-      "persisted_at": "2026-12-24T15:57:26.432Z"
+      "persisted_at": "2026-12-26T01:28:46.416Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-speridlabs-idol-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-speridlabs-idol-learnings-core-invariants",
@@ -313633,9 +313643,9 @@
       "title": "Quality & Verification Intelligence: yugabyte-yugabyte-db-learnings Core Invariants",
       "repository": "yugabyte-yugabyte-db-learnings",
       "source_version": "HEAD",
-      "content_hash": "264efdd24a6177ac29fe71005cdbbae726a9182137d47a3f50dde24b4f0d1f82",
+      "content_hash": "33bbf2181cf47b654b4668398a3f0380261bd3c7c91c556e4ab281bf68d1e4ec",
       "domain_letter": "K",
-      "persisted_at": "2026-12-24T15:57:34.596Z"
+      "persisted_at": "2026-12-26T01:28:55.905Z"
     },
     "rule-9183": {
       "learning_id": "rule-9183",
@@ -573182,13 +573192,13 @@
       "item_id": "candidate_directive-index-skip-password-protected-pdfs-and-unsupported-security-handlers",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-B9DH-index-skip-password-protected-pdfs-and-unsupported-security-handlers.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-QZYD-index-skip-password-protected-pdfs-and-unsupported-security-handlers.md",
       "title": "index): skip password-protected PDFs and unsupported security handlers",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "35a68bddb822ceec31cc729705817a2e25bc9999fce90021f21b1d0167edbabb",
+      "content_hash": "c7ea881457ecd0d9c35dec9cec245b9aa55947bf846e276c5072e494da8504d6",
       "domain_letter": "D",
-      "persisted_at": "2026-12-26T01:16:43.446Z"
+      "persisted_at": "2026-12-26T01:28:57.734Z"
     },
     "candidate_directive-worker-stop-saving-a-cut-off-page-when-monolith-is-killed-before-it-finishes": {
       "item_id": "candidate_directive-worker-stop-saving-a-cut-off-page-when-monolith-is-killed-before-it-finishes",
@@ -579076,6 +579086,58 @@
       "content_hash": "61fed926f4d94664ed43a0862981fe2e870f0aa7d006f6a76b0ef2c20bd2dbe2",
       "domain_letter": "F",
       "persisted_at": "2026-12-26T01:16:40.811Z"
+    },
+    "rule-15987": {
+      "learning_id": "rule-15987",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15987,
+      "title": "Override `renderkid`'s dependencies in the `wasm_github_fetch` example",
+      "source_url": "https://github.com/GitoxideLabs/gitoxide",
+      "source_version": "47eca4ec",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-26T01:28:31.398Z"
+    },
+    "candidate_directive-override-renderkid-s-dependencies-in-the-wasm_github_fetch-example": {
+      "item_id": "candidate_directive-override-renderkid-s-dependencies-in-the-wasm_github_fetch-example",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-QWFD-override-renderkid-s-dependencies-in-the-wasm_github_fetch-example.md",
+      "title": "Override `renderkid`'s dependencies in the `wasm_github_fetch` example",
+      "repository": "gitoxidelabs-gitoxide-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a8e246a9be1f629e7696bd937761630a7cddee8499804c329f56363902bb7d3b",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-26T01:28:53.162Z"
+    },
+    "rule-15988": {
+      "learning_id": "rule-15988",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15988,
+      "title": "[#41794] DocDB: Fix PgVectorIndexColocationOnlyTest.ReAddIndexWaitsForPendingDes",
+      "source_url": "https://github.com/yugabyte/yugabyte-db",
+      "source_version": "0b88ca45",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-26T01:28:45.128Z"
+    },
+    "candidate_directive-41794-docdb-fix-pgvectorindexcolocationonlytest-readdindexwaitsforpendingdes": {
+      "item_id": "candidate_directive-41794-docdb-fix-pgvectorindexcolocationonlytest-readdindexwaitsforpendingdes",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-QY84-41794-docdb-fix-pgvectorindexcolocationonlytest-readdindexwaitsforpendingdes.md",
+      "title": "[#41794] DocDB: Fix PgVectorIndexColocationOnlyTest.ReAddIndexWaitsForPendingDes",
+      "repository": "yugabyte-yugabyte-db-learnings",
+      "source_version": "HEAD",
+      "content_hash": "c716b9613ab59c4a1abc587a051c59d591c3f9e2826fe0d140cbab6b5cf198d7",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-26T01:28:55.493Z"
     }
   },
   "ai-builder-brain": {

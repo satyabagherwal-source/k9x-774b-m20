@@ -21951,3 +21951,5 @@ Every entry in this ledger must capture:
 | `learn-github-starrocks-starrocks` | `https://github.com/StarRocks/starrocks` | `035f4f47` | Multi-dimensional audit evidence | 2026-12-26T01:04:20.059Z |
 | `learn-github-o2sh-onefetch` | `https://github.com/o2sh/onefetch` | `d81467c8` | Multi-dimensional audit evidence | 2026-12-26T01:15:58.808Z |
 | `learn-dom-f-c6777a90` | `project://o2sh-onefetch` | `d81467c8` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/o2sh-onefetch-learnings.md` | 2026-12-26T01:16:40.014Z |
+| `learn-github-gitoxidelabs-gitoxide` | `https://github.com/GitoxideLabs/gitoxide` | `47eca4ec` | Multi-dimensional audit evidence | 2026-12-26T01:28:31.940Z |
+| `learn-github-yugabyte-yugabyte-db` | `https://github.com/yugabyte/yugabyte-db` | `0b88ca45` | Multi-dimensional audit evidence | 2026-12-26T01:28:45.638Z |

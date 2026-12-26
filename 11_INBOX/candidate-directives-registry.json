@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-26T01:16:46.070Z",
+  "last_updated": "2026-12-26T01:28:57.734Z",
   "directives": [
     {
       "id": "CD-001",
@@ -187870,11 +187870,11 @@
       "domain_letter": "H"
     },
     {
-      "id": "CD-B9DH",
+      "id": "CD-QZYD",
       "directive_title": "index): skip password-protected PDFs and unsupported security handlers",
       "source_repo": "zvec-ai-zvec-grep-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-B9DH-index-skip-password-protected-pdfs-and-unsupported-security-handlers.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-QZYD-index-skip-password-protected-pdfs-and-unsupported-security-handlers.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-26",
@@ -191789,6 +191789,55 @@
       "source_repo": "zoontek-react-native-permissions",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-1A760E-docs-fix-typos-in-readme.md",
+      "staged_date": "2026-12-26"
+    },
+    {
+      "id": "CD-QWFD",
+      "directive_title": "Override `renderkid`'s dependencies in the `wasm_github_fetch` example",
+      "source_repo": "gitoxidelabs-gitoxide-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-QWFD-override-renderkid-s-dependencies-in-the-wasm_github_fetch-example.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-26",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-QY84",
+      "directive_title": "[#41794] DocDB: Fix PgVectorIndexColocationOnlyTest.ReAddIndexWaitsForPendingDes",
+      "source_repo": "yugabyte-yugabyte-db-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-QY84-41794-docdb-fix-pgvectorindexcolocationonlytest-readdindexwaitsforpendingdes.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-26",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-REV-7776D4",
+      "directive_title": "Override `renderkid`'s dependencies in the `wasm_github_fetch` example",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "gitoxidelabs-gitoxide",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-7776D4-override-renderkid-s-dependencies-in-the.md",
+      "staged_date": "2026-12-26"
+    },
+    {
+      "id": "CD-REV-8D4373",
+      "directive_title": "[#41794] DocDB: Fix PgVectorIndexColocationOnlyTest.ReAddIndexWaitsForPendingDes",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "yugabyte-yugabyte-db",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-8D4373--41794-docdb-fix-pgvectorindexcolocation.md",
+      "staged_date": "2026-12-26"
+    },
+    {
+      "id": "CD-REV-6E40EB",
+      "directive_title": "index): skip password-protected PDFs and unsupported security handlers",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zvec-ai-zvec-grep",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-6E40EB-index-skip-password-protected-pdfs-and-u.md",
       "staged_date": "2026-12-26"
     }
   ]

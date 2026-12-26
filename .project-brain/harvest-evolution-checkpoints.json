@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-26T01:16:47.330Z",
+  "last_updated": "2026-12-26T01:28:59.158Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-25T23:08:59.761Z",
@@ -8,7 +8,7 @@
       "staged_for_review": 1
     },
     "zvec-ai-zvec-grep-learnings.md": {
-      "processed_at": "2026-12-26T01:16:42.115Z",
+      "processed_at": "2026-12-26T01:28:56.671Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -643,7 +643,7 @@
       "staged_for_review": 0
     },
     "gitoxidelabs-gitoxide-learnings.md": {
-      "processed_at": "2026-12-24T02:53:12.691Z",
+      "processed_at": "2026-12-26T01:28:49.971Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -823,7 +823,7 @@
       "staged_for_review": 1
     },
     "yugabyte-yugabyte-db-learnings.md": {
-      "processed_at": "2026-12-24T15:57:31.513Z",
+      "processed_at": "2026-12-26T01:28:54.316Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -5353,7 +5353,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 13824,
+  "total_dossiers_evaluated": 13827,
   "total_canonical_promoted": 1219,
-  "total_staged_for_review": 10214
+  "total_staged_for_review": 10217
 }

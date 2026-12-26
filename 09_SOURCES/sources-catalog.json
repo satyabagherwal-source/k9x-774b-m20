@@ -4043,10 +4043,10 @@
     "repository": "GitoxideLabs/gitoxide",
     "platform": "github",
     "sourceUrl": "https://github.com/GitoxideLabs/gitoxide",
-    "sourceVersion": "3f41593f",
+    "sourceVersion": "47eca4ec",
     "license": "Apache-2.0",
-    "contentHash": "2fcd68da8d9b39600a7c574ef2d8b9cff7847f77980f2227984c7645bb02abf8",
-    "lastHarvestedAt": "2026-12-24T02:53:00.468Z",
+    "contentHash": "701a4a060596237a476bd6170fa44c2df7e12889fe3537f191d67edfc8f1ed23",
+    "lastHarvestedAt": "2026-12-26T01:28:31.940Z",
     "learningId": "learn-github-gitoxidelabs-gitoxide"
   },
   "devhubapp-devhub": {
@@ -5323,10 +5323,10 @@
     "repository": "yugabyte/yugabyte-db",
     "platform": "github",
     "sourceUrl": "https://github.com/yugabyte/yugabyte-db",
-    "sourceVersion": "b03fd8bd",
+    "sourceVersion": "0b88ca45",
     "license": "NOASSERTION",
-    "contentHash": "3076b0531bdedb090569ffb00693473fd3d082e842485bdeff38df53db95e90e",
-    "lastHarvestedAt": "2026-12-24T15:57:25.333Z",
+    "contentHash": "4811958e39b5396b76f75d2f34126debf4b1843e7d87c2366cc35e3b639e0681",
+    "lastHarvestedAt": "2026-12-26T01:28:45.638Z",
     "learningId": "learn-github-yugabyte-yugabyte-db"
   },
   "react95-react95": {

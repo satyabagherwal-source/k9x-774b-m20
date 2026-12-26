@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261223-FH4I",
-    "timestamp": "2026-12-23T18:44:45.042Z",
-    "repository": "mattermost/mattermost",
-    "learningId": "learn-github-mattermost-mattermost",
-    "contentHash": "f6fd522c2083e03b7be893e705403cdf2bae96dc5bf94ef75948d0bbc6ef1bf2",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261223-FL96",
-    "timestamp": "2026-12-23T18:44:50.394Z",
-    "repository": "rustls/rustls",
-    "learningId": "learn-github-rustls-rustls",
-    "contentHash": "479745c7401e0099ba63b02a4f31b095125b71f5ac978b667f800ff508078356",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261223-2EG3",
     "timestamp": "2026-12-23T19:02:34.659Z",
     "repository": "meta-llama/Llama-3.1-8B-Instruct",
@@ -7490,6 +7460,36 @@
     "repository": "o2sh/onefetch",
     "learningId": "learn-github-o2sh-onefetch",
     "contentHash": "502286a5b19ab2f8366ed7b037a8b737b9a346f0e8ef610087d8172d10ab60dc",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261226-QG1R",
+    "timestamp": "2026-12-26T01:28:31.935Z",
+    "repository": "GitoxideLabs/gitoxide",
+    "learningId": "learn-github-gitoxidelabs-gitoxide",
+    "contentHash": "701a4a060596237a476bd6170fa44c2df7e12889fe3537f191d67edfc8f1ed23",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261226-QQMA",
+    "timestamp": "2026-12-26T01:28:45.634Z",
+    "repository": "yugabyte/yugabyte-db",
+    "learningId": "learn-github-yugabyte-yugabyte-db",
+    "contentHash": "4811958e39b5396b76f75d2f34126debf4b1843e7d87c2366cc35e3b639e0681",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

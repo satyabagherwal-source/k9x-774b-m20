@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-26T01:15:58.818Z",
+  "last_updated": "2026-12-26T01:28:45.648Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -6186,14 +6186,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-gitoxidelabs-gitoxide",
-      "content_hash": "2fcd68da8d9b39600a7c574ef2d8b9cff7847f77980f2227984c7645bb02abf8",
-      "verified_at": "2026-12-24T02:53:00.478Z",
+      "content_hash": "701a4a060596237a476bd6170fa44c2df7e12889fe3537f191d67edfc8f1ed23",
+      "verified_at": "2026-12-26T01:28:31.950Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-24T02:53:00.478Z"
+      "last_updated": "2026-12-26T01:28:31.950Z"
     },
     "devhubapp/devhub": {
       "repository": "devhubapp/devhub",
@@ -8106,14 +8106,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-yugabyte-yugabyte-db",
-      "content_hash": "3076b0531bdedb090569ffb00693473fd3d082e842485bdeff38df53db95e90e",
-      "verified_at": "2026-12-24T15:57:25.345Z",
+      "content_hash": "4811958e39b5396b76f75d2f34126debf4b1843e7d87c2366cc35e3b639e0681",
+      "verified_at": "2026-12-26T01:28:45.647Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-24T15:57:25.345Z"
+      "last_updated": "2026-12-26T01:28:45.647Z"
     },
     "React95/React95": {
       "repository": "React95/React95",

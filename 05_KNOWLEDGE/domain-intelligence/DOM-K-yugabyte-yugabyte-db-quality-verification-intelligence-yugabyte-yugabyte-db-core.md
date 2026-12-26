@@ -4,24 +4,24 @@
 {
   "source_repository": "yugabyte/yugabyte-db",
   "source_url": "https://github.com/yugabyte/yugabyte-db",
-  "source_version": "b03fd8bd",
+  "source_version": "0b88ca45",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-24T15:57:25.856Z",
+  "timestamp": "2026-12-26T01:28:46.028Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-yugabyte-yugabyte-db",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [yugabyte/yugabyte-db](https://github.com/yugabyte/yugabyte-db) (Revision: `b03fd8bd`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-24T15:57:25.856Z`  
+> **Provenance**: Harvested from [yugabyte/yugabyte-db](https://github.com/yugabyte/yugabyte-db) (Revision: `0b88ca45`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-26T01:28:46.028Z`  
 > **Learning ID**: `learn-github-yugabyte-yugabyte-db`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain K (Quality & Verification Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), G (Architecture Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 57%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), G (Architecture Intelligence), H (Technical Construction Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 68%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from yugabyte/yugabyte-db:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/yugabyte-yugabyte-db-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/yugabyte/yugabyte-db](https://github.com/yugabyte/yugabyte-db))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-24T15:57:22.930Z  
+> **Harvest Timestamp**: 2026-12-26T01:28:43.875Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: YugabyteDB - the cloud native distributed SQL database for mission-critical applications.
 - **Primary Language / Ecosystem**: C
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 10708 stars
+- **Stars / Engagement**: 10710 stars
 
 ---
 
@@ -2255,17 +2255,11 @@ class _SshRemoteShell(object):
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #41723** (2026-12-24): **[BACKPORT 2026.1][PLAT-24702] YBA: Check the Kubernetes client CA certificate in /home/yugabyte/.yugabytedb (#41715)**
-  *Symptoms*: ## Summary  PLAT-23858 moved the client certificates in Kubernetes pods from `/root/.yugabytedb/` to `/home/yugabyte/.yugabytedb/`, but the health check still read the old path. It found no file and skipped the Client CA expiry check without a warning, so `ybp_health_check_client_ca_cert_validity_days` and the near-expiry error were lost for Kubernetes universes on the new charts.  - On Kubernetes, the Client CA check reads `/home/yugabyte/.yugabytedb/root.crt`. If only `/root/.yugabytedb/root.crt` exists (charts before 2026.1.3.1), it reads that instead. VM universes are unchanged. - The JDBC reference page gives the new path for a YB-TServer pod and notes the old one for earlier charts.  Original commit: d4056f8b8a4cf8f0077b30e308d03fdc78a1095c / #41715  ## Test plan  - [x] Cherry-picked from #41715 without conflicts (chained from the 2026.2 backport #41722) - [x] `build-support/lint.sh --rev origin/2026.1`: no errors - Tested on master in #41715 (`py_compile`, and `get_client_ca_certificate_path` against temp files); not run on a Kubernetes universe  ---------  Co-authored-by: Claude Opus 5.5 <noreply@anthropic.com> 
-  **Post-Mortem & Fix Analysis**:
-  >   <!-- Reviewable:start --> This change is [<img src="https://reviewable.io/review_button.svg" height="34" align="absmiddle" alt="Reviewable"/>](https://reviewable.io/reviews/yugabyte/yugabyte-db/41723) <!-- Reviewable:end --> 
-  > ## Merge conflicts  ### 2026.2 --> 2026.1 No conflicts.  ### master --> 2026.2 No conflicts.  --- _automated · Claude Code (Opus 5.5)_ 
+- **Issue #41834** (2026-12-25): **[#41833] DocDB: Fix QLTabletTest.LeaderLeaseRevocation ignoring a rejected step down**
+  *Symptoms*: ## Summary  The test asked the newly elected intermediate leader to step down before that leader had heard back from the final leader, so `RaftConsensus::StepDown` could reject the request with `LEADER_NOT_READY_TO_STEP_DOWN`. That error is returned in the response while the call itself returns OK, and the test checked only the call, so the intermediate leader stayed in place, acquired a lease once the old leader's lease expired, and failed the assertion that `statuses[1]` is not `HAS_LEASE`. The test now uses the `StepDown` helper from `mini_cluster.cc`, which retries while the leader is not ready and returns any other error; the step down is still not forced and the lease assertions are unchanged. `QLTabletTest.LeaderChange` ignored the step down response in the same way, so it now uses the helper too.  --- _Produced fully automatically by csi-fix.py: Claude Opus (5.6) analyzed the failure logs, wrote the change, and verified it locally._  ## Test plan  ./yb_build.sh tsan --clang21 --cxx-test ql-tablet-test --gtest-filter QLTabletTest.LeaderLeaseRevocation -n 100 --stop-at-failure -- -p 6 ./yb_build.sh asan --clang21 --cxx-test ql-tablet-test --gtest-filter QLTabletTest.LeaderLeaseRevocation -n 180 --stop-at-failure -- -p 6 ./yb_build.sh tsan --clang21 --cxx-test ql-tablet-test --gtest-filter QLTabletTest.LeaderHtLeaseRevocation -n 20 --stop-at-failure -- -p 6 ./yb_build.sh asan --clang21 --cxx-test ql-tablet-test --gtest-filter QLTabletTest.LeaderHtLeaseRevocation -n 20 --
 
-- **Issue #41722** (2026-12-24): **[BACKPORT 2026.2][PLAT-24702] YBA: Check the Kubernetes client CA certificate in /home/yugabyte/.yugabytedb (#41715)**
-  *Symptoms*: ## Summary  PLAT-23858 moved the client certificates in Kubernetes pods from `/root/.yugabytedb/` to `/home/yugabyte/.yugabytedb/`, but the health check still read the old path. It found no file and skipped the Client CA expiry check without a warning, so `ybp_health_check_client_ca_cert_validity_days` and the near-expiry error were lost for Kubernetes universes on the new charts.  - On Kubernetes, the Client CA check reads `/home/yugabyte/.yugabytedb/root.crt`. If only `/root/.yugabytedb/root.crt` exists (charts before 2026.1.3.1), it reads that instead. VM universes are unchanged. - The JDBC reference page gives the new path for a YB-TServer pod and notes the old one for earlier charts.  Original commit: d4056f8b8a4cf8f0077b30e308d03fdc78a1095c / #41715  ## Test plan  - [x] Cherry-picked from #41715 without conflicts - [x] `build-support/lint.sh --rev origin/2026.2`: no errors - Tested on master in #41715 (`py_compile`, and `get_client_ca_certificate_path` against temp files); not run on a Kubernetes universe  ---------  Co-authored-by: Claude Opus 5.5 <noreply@anthropic.com> 
-  **Post-Mortem & Fix Analysis**:
-  >   <!-- Reviewable:start --> This change is [<img src="https://reviewable.io/review_button.svg" height="34" align="absmiddle" alt="Reviewable"/>](https://reviewable.io/reviews/yugabyte/yugabyte-db/41722) <!-- Reviewable:end --> 
-  > ## Merge conflicts  ### master --> 2026.2 No conflicts.  --- _automated · Claude Code (Opus 5.5)_ 
+- **Issue #41795** (2026-12-25): **[#41794] DocDB: Fix PgVectorIndexColocationOnlyTest.ReAddIndexWaitsForPendingDestroy/Colocated early re-add race**
+  *Symptoms*: ## Summary  `Tablet::RemoveTable` removes the index from the tablet metadata and flushes the metadata before it queues the destroy of the index storage, but the test waited only for the metadata to stop listing the index. Its direct `Tablet::AddTable` call could therefore run before the destroy was queued, so `PrepareAddIndex` had nothing to wait for and the re-add completed while the test expected it to block. This is a race in the test only, since Raft applies a re-add only after the whole removal. The test now waits until the destroy of this replica's storage reaches the `VectorLSM::CompleteShutdown:RegistriesStopped` sync point that holds it, then checks that the metadata no longer lists the index before re-adding it.  --- _Produced fully automatically by csi-fix.py: Claude Opus (5.6) analyzed the failure logs, wrote the change, and verified it locally._  ## Test plan  ./yb_build.sh asan --clang21 --cxx-test pg_vector_index_snapshot-test --gtest-filter PgVectorIndexColocationOnlyTest.ReAddIndexWaitsForPendingDestroy/Colocated -n 180 --stop-at-failure -- -p 6 Ran the above locally with no failures. Before the fix, this test reproduced locally (same test command and -p / env as above, without --stop-at-failure) -- with the CSI dashboard rate for reference: - clang21-asan: 1/60 iterations failed locally; CSI 1/50 Machine: GCP n2-standard-16, AlmaLinux 8.10 (Cerulean Leopard) x86_64, 16 vCPU, 63 GiB RAM, Intel(R) Xeon(R) CPU @ 2.80GHz 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2282,420 +2276,115 @@ class _SshRemoteShell(object):
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `9d6a1087` (2026-12-24)
-**Commit Message**: [#39234] YSQL: ConnMgr - Make auth_msg_timeout and alter_guc_stale_backend_ttl_ms flags runtime (#39235)
+### Incident Patch 1: `6d4668f3` (2026-12-25)
+**Commit Message**: [#41794] DocDB: Fix PgVectorIndexColocationOnlyTest.ReAddIndexWaitsForPendingDestroy/Colocated early re-add race (#41795)
 
 ## Summary
 
-Today, `ysql_conn_mgr_auth_msg_timeout` and
-`ysql_conn_mgr_alter_guc_stale_backend_ttl_ms` can only be changed with
-a tserver restart, which drops every client connection on the node.
-Odyssey reads both when it uses them, so a config reload is enough.
+`Tablet::RemoveTable` removes the index from the tablet metadata and flushes the metadata before it queues the destroy of the index storage, but the test waited only for the metadata to stop listing the index. Its direct `Tablet::AddTable` call could therefore run before the destroy was queued, so `PrepareAddIndex` had nothing to wait for and the re-add completed while the test expected it to block. This is a race in the test only, since Raft applies a re-add only after the whole removal. The test now waits until the destroy of this replica's storage reaches the `VectorLSM::CompleteShutdown:RegistriesStopped` sync point that holds it, then checks that the metadata no longer lists the index before re-adding it.
 
-This diff makes both flags runtime. A runtime ConnMgr flag change
-rewrites the Odyssey config and sends it a SIGHUP, but Odyssey only
-picks up the fields `od_config_reload` copies. So:
-- `od_config_reload` copies `yb_alter_guc_stale_backend_ttl_ms`, and the
-reload loop copies the listen block's `client_login_timeout` next to
-`tls_mode`.
-- Both fields are `_Atomic`, like the other reloadable fields, since
-workers read them while the reload writes them.
-- `yb_od_router_expire_stale_lcv_servers` reads the TTL once per ALTER,
-so a reload in the middle of the expiry loop can't give servers
-different TTLs.
+---
+_Produced fully automatically by csi-fix.py: Claude Opus (5.6) analyzed the failure logs, wrote the change, and verified it locally._
 
-What a runtime change does:
-- `ysql_conn_mgr_auth_msg_timeout`: also applies to logins in progress.
-From its next read on, a login is bounded by the new value, counted from
-when the client was accepted. A read already wa
+## Test plan
 
-**File**: `java/yb-ysql-conn-mgr/src/test/java/org/yb/ysqlconnmgr/TestClientAuthTimeout.java` (modified, +48/-0)
+./yb_build.sh asan --clang21 --cxx-test pg_vector_index_snapshot-test --gtest-filter PgVectorIndexColocationOnlyTest.ReAddIndexWaitsForPendingDestroy/Colocated -n 180 --stop-at-failure -- -p 
+
+**File**: `src/yb/yql/pgwrapper/pg_vector_index_snapshot-test.cc` (modified, +10/-4)
 ```diff
-@@ -116,6 +116,54 @@ public void testClientAuthTimeoutAP() throws Exception {
-     }
-   }
+@@ -1631,11 +1631,16 @@ TEST_P(PgVectorIndexColocationOnlyTest, ReAddIndexWaitsForPendingDestroy) {
+   tablet::TableInfoPB index_table_pb;
+   index_table->ToPB(&index_table_pb);
  
-+  // Logs in with a client that waits 2.5 s before answering the password request. That fails
-+  // with the 2 s timeout. After ysql_conn_mgr_auth_msg_timeout is raised to 10 s at runtime,
-+  // the same login succeeds. After it is lowered back to 2 s, it fails again.
-+  @Test
-+  public void testClientAuthTimeoutRuntimeChange() throws Exception {
-+    assertLoginFails();
-+
-+    setAuthMsgTimeout(10000);
-+    try (Connection connection = delayedLoginBuilder().connect(delayedLoginProps())) {
-+      LOG.info("Logged in after raising ysql_conn_mgr_auth_msg_timeout");
++  CountDownLatch destroy_pending{1};
+   CountDownLatch destroys_held{1};
+   std::atomic<bool> re_add_waiting{false};
+   auto* sync_point = SyncPoint::GetInstance();
+   sync_point->SetCallBack(
+-      "VectorLSM::CompleteShutdown:RegistriesStopped", [&destroys_held](void*) {
++      "VectorLSM::CompleteShutdown:RegistriesStopped",
++      [&storage_dir, &destroy_pending, &destroys_held](void* arg) {
++    if (*static_cast<const std::string*>(arg) == storage_dir) {
++      destroy_pending.CountDown();
 +    }
-+
-+    setAuthMsgTimeout(AUTH_MSG_TIMEOUT);
-+    assertLoginFails();
-+  }
-+
-+  private void setAuthMsgTimeout(int timeoutMs) throws Exception {
-+    ConnMgrLogTailer tailer = ConnMgrLogTailer.create(miniCluster, 0);
-+    setServerFlagOnAll("ysql_conn_mgr_auth_msg_timeout", String.valueOf(timeoutMs));
-+    assertNotNull("Expected odyssey to reload its config",
-+        tailer.waitForLogRegex("reconfigure rules", 10, TimeUnit.SECONDS));
-+  }
-+
-+  private Properties delayedLoginProps() {
-+    Properties props = new Properties();
-+    props.setProperty("socketTimeout", String.valueOf(socketTimeout));
-+    props.setProperty("socketFactory", "org.yb.ysqlconnmgr.CloseAfterAuthRequestSocketFactory");
-+    props.setProperty("socketFactoryDelayMs", String.valueOf(driverSleepTime_ms));
-+    props.setProperty("socketFactoryCloseAfterAuth", "false");
-+    return props;
-+  }
-+
-+  private ConnectionBuilder delayedLoginBuilder() {
-+    return getConnectionBuilder().withConnectionEndpoint(ConnectionEndpoint.YSQL_CONN_MGR)
-+        .withUser(USER)
-+        .withPassword(PASS);
-+  }
-+
-+  private void assertLoginFails() throws Exception {
-+    ConnectionBuilder builder = delayedLoginBuilder();
-+    builder.setMaxConnectionAttempts(1);
-+    try (Connection connection = builder.connect(delayedLoginProps())) {
-+      fail("Should not have been able to log in due to conn mgr auth timeout.");
-+    } catch (SQLException e) {
-+      LOG.info("Expected failure: " + e.getMessage());
-+    }
-+  }
-+
-   // A client that connects and sends nothing is closed after the login timeout.
-   @Test
-   public void testIdleClientTimesOut() throws Exception {
-```
-
-**File**: `java/yb-ysql-conn-mgr/src/test/java/org/yb/ysqlconnmgr/TestLogicalClientVersion.java` (modified, +28/-0)
-```diff
-@@ -14,6 +14,7 @@
- package org.yb.ysqlconnmgr;
+     destroys_held.Wait();
+   });
+   sync_point->SetCallBack(
+@@ -1650,9 +1655,10 @@ TEST_P(PgVectorIndexColocationOnlyTest, ReAddIndexWaitsForPendingDestroy) {
+   });
  
- import static org.yb.AssertionWrappers.assertNotEquals;
-+import static org.yb.AssertionWrappers.assertNotNull;
- import static org.yb.AssertionWrappers.assertEquals;
- import static org.yb.AssertionWrappers.assertThrows;
- import static org.yb.AssertionWrappers.assertTrue;
-@@ -25,6 +26,7 @@
- import java.util.List;
- import java.util.Map;
- import java.util.Properties;
-+import java.util.concurrent.TimeUnit;
- import java.util.stream.Collectors;
- import org.junit.Test;
- import org.junit.runner.RunWith;
-@@ -196,6 +198,32 @@ public void testNoVersionBumpOnFailedAlter() throws Exception {
-     }
-   }
+   ASSERT_OK(conn.Execute("DROP INDEX " + kVectorIndexName));
+-  ASSERT_OK(WaitFor([&tablet, &index_table_id] {
+-    return !tablet->metadata()->GetTableInfo(index_table_id).ok();
+-  }, 30s * kTimeMultiplier, "Index removed from the tablet"));
++  // Not just for the metadata to stop listing the index: the removal schedules the destroy after
++  // that, and Raft applies a re-add only after the whole removal.
++  ASSERT_TRUE(destroy_pending.WaitFor(30s * kTimeMultiplier)) << "Destroy did not start";
++  ASSERT_FALSE(tablet->metadata()->HasTable(index_table_id));
  
-+  // A runtime change of ysql_conn_mgr_alter_guc_stale_backend_ttl_ms applies to the next ALTER.
-+  @Test
-+  public void testStaleBackendTtlRuntimeChange() throws Exception {
-+    Map<String, String> tsFlagMap = new HashMap<>();
-+    tsFlagMap.put("ysql_conn_mgr_alter_guc_adoption_strategy", "connection_static");
-+    tsFlagMap.put("ysql_conn_mgr_alter_guc_stale_backend_ttl_ms", "-1");
-+    restartClusterWithAdditionalFlags(Collections.emptyMap(), tsFlagMap);
-+
-+    try (Connection connection = getConnectionBuilder()
-+            .withConnectionEndpoint(ConnectionEndpoint.YSQL_CONN_MGR)
-+            .connect();
-+        Statement statement = connection.createStatement()) {
-+
-+      statement.execute("ALTER ROLE yugabyte SET timezone = 'GMT'");
-+      statement.execute("SELECT 1");
-+
-+      ConnMgrLogTailer tailer = ConnMgrLogTailer.create(miniCluster, TSERVER_IDX);
-+      setServerFlagOnAll("ysql_conn_mgr_alter_guc_stale_backend_ttl_ms", "0");
-+      assertNotNull("Expected odyssey to reload its config",
-+          tailer.waitForLogRegex("reconfigure rules", 10, TimeUnit.SECONDS));
-+
-+      statement.execute("ALTER ROLE yugabyte SET timezone = 'UTC'");
-+      assertThrows(SQLException.class, () -> statement.execute("SELECT 1"));
-+    }
-+  }
-+
-   // The version bump of an ALTER ... SET inside a transaction block happens at commit
-   // time, and not at all if the block is rolled back.
-   @Test
-```
-
-**File**: `src/odyssey/sources/config.c` (modified, +2/-0)
-```diff
-@@ -98,6 +98,8 @@ void od_config_reload(od_config_t *current_config, od_config_t *new_config)
- 		new_config->yb_tcmalloc_gc_interval;
- 	current_config->yb_backend_drain_timeout_ms =
- 		new_config->yb_backend_drain_timeout_ms;
-+	current_config->yb_alter_guc_stale_backend_ttl_ms =
-+		new_config->yb_alter_guc_stale_backend_ttl_ms;
- }
- 
- static void od_config_listen_free(od_config_listen_t *);
-```
-
-**File**: `src/odyssey/sources/config.h` (modified, +2/-2)
-```diff
-@@ -19,7 +19,7 @@ struct od_config_listen {
- 	int backlog;
- 
- 	/* YB: Use uint32 as multiple APIs expect timeout value to be uint32_t*/
--	uint32_t client_login_timeout;
-+	_Atomic uint32_t client_login_timeout;
- 	int compression;
- 
- 	od_list_t link;
-@@ -99,7 +99,7 @@ struct od_config {
- 	int TEST_yb_auth_delay_ms;
- 	int yb_wait_for_rfq_on_sync;
- 	enum yb_od_alter_guc_adoption yb_alter_guc_adoption_strategy;
--	int yb_alter_guc_stale_backend_ttl_ms;
-+	_Atomic int yb_alter_guc_stale_backend_ttl_ms;
- 	_Atomic int yb_max_prepared_statements;
- 	_Atomic int yb_tcmalloc_gc_interval;
- 	_Atomic int yb_backend_drain_timeout_ms;
-```
-
-**File**: `src/odyssey/sources/config_reader.c` (modified, +11/-7)
-```diff
-@@ -775,11 +775,14 @@ static int od_config_reader_listen(od_config_reader_t *reader)
- 				return NOT_OK_RESPONSE;
- 			continue;
- 		/* client_login_timeout */
--		case OD_LCLIENT_LOGIN_TIMEOUT:
--			if (!yb_od_config_reader_number32(
--				    reader, &listen->client_login_timeout))
-+		case OD_LCLIENT_LOGIN_TIMEOUT: {
-+			/* YB: First read uint32 and then assign to _Atomic uint32 */
-+			uint32_t val;
-+			if (!yb_od_config_reader_number32(reader, &val))
- 				return NOT_OK_RESPONSE;
-+			listen->client_login_timeout = val;
- 			continue;
-+		}
- 		/* backlog */
- 		case OD_LBACKLOG:
- 			if (!od_config_reader_number(reader, &listen->backlog))
-@@ -2673,13 +2676,14 @@ static int od_config_reader_parse(od_config_reader_t *reader,
- 			}
- 			continue;
- 		/* yb_alter_guc_stale_backend_ttl_ms */
--		case OD_YB_ALTER_GUC_STALE_BACKEND_TTL_MS:
--			if (!od_config_reader_number(
--				    reader,
--				    &config->yb_alter_guc_stale_backend_ttl_ms)) {
-+		case OD_YB_ALTER_GUC_STALE_BACKEND_TTL_MS: {
-+			int val;
-+			if (!od_config_reader_number(reader, &val)) {
- 				goto error;
- 			}
-+			config->yb_alter_guc_stale_backend_ttl_ms = val;
- 			continue;
-+		}
- 		/* yb_max_prepared_statements */
- 		case OD_YB_MAX_PREPARED_STATEMENTS: {
- 			int val;
-```
-
-**File**: `src/odyssey/sources/router.c` (modified, +5/-3)
-```diff
-@@ -368,7 +368,7 @@ static inline int yb_od_router_expire_stale_lcv_server_cb(od_server_t *server,
- 	} else if (server->yb_expiry_time_us == UINT64_MAX) {
- 		/*
- 		 * server could already have expiry time due to some previous ALTER's TTL so we
--		 * don't modify that. The backend will expire before our TTL anyway.
-+		 * don't modify that.
- 		 */
- 		server->yb_expiry_time_us = now_us + machine_lrand48() % ttl_us;
- 		od_debug(
-@@ -422,8 +422,10 @@ void yb_od_router_expire_stale_lcv_servers(od_router_t *router,
- 		break;
- 	}
- 
-+	int ttl_ms = instance->config.yb_alter_guc_stale_backend_ttl_ms;
-+
- 	/* Early exit if we are not going to close older backends */
--	if (instance->config.yb_alter_guc_stale_backend_ttl_ms == -1) {
-+	if (ttl_ms == -1) {
- 		od_debug(&instance->logger, "lcv check", NULL, NULL,
- 			 "Skipping stale LCV server expiration, ttl_ms is -1");
- 		return;
-@@ -432,7 +434,7 @@ void yb_od_router_expire_stale_lcv_servers(od_router_t *router,
- 	uint64_t now_us = machine_time_us();
- 	void *argv[] = {
- 		&now_us,
--		&instance->config.yb_alter_guc_stale_backend_ttl_ms,
-+		&ttl_ms,
- 		&new_logical_client_version,
- 	};
- 
-```
-
-**File**: `src/odyssey/sources/system.c` (modified, +5/-0)
-```diff
-@@ -776,6 +776,11 @@ void od_system_config_reload(od_system_t *system)
- 				listen_config->tls_opts->tls_mode;
- 		}
- 
-+		/* YB */
-+		if (listen_config != NULL)
-+			server->config->client_login_timeout =
-+				listen_config->client_login_timeout;
-+
- 		if (server->config->tls_opts->tls_mode !=
- 		    OD_CONFIG_TLS_DISABLE) {
- 			machine_tls_t *tls = od_tls_frontend(server->config);
-```
-
-**File**: `src/yb/yql/pggate/ybc_gflags.cc` (modified, +4/-2)
-```diff
-@@ -141,12 +141,14 @@ DEFINE_NON_RUNTIME_CONN_MGR_FLAG(string, alter_guc_adoption_strategy, "gradual",
-     "existing sessions will never see new GUC settings. In 'gradual' and 'connection_static' "
-     "modes, new sessions will always see effects of ALTERs executed before they were created");
- 
--DEFINE_NON_RUNTIME_CONN_MGR_FLAG(int32, alter_guc_stale_backend_ttl_ms, 60000,
-+DEFINE_RUNTIME_CONN_MGR_FLAG(int32, alter_guc_stale_backend_ttl_ms, 60000,
-     "TTL of backends which don't have latest settings of ALTER GUC commands. When set to a "
-     "positive value, stale backends will be terminated uniformly till the TTL period after "
-     "execution of ALTER. -1 means that no action is taken on stale backends. 0 means that stale "
-     "idle backends are destroyed immediately after execution of ALTER and stale active backends "
--    "are destroyed when they get idle");
-+    "are destroyed when they get idle. A runtime change applies to ALTERs executed after it; "
-+    "backends already scheduled for termination by an earlier ALTER keep their termination time, "
-+    "unless the new value is 0, which destroys them once idle as above.");
- 
- DEFINE_NON_RUNTIME_bool(ysql_block_dangerous_roles, false,
-     "Block roles that can potentially be used to escalate to superuser privileges. Intended to be "
+   std::atomic<bool> created{false};
+   TestThreadHolder threads;
 ```
 
 ---
 
-### Incident Patch 2: `511dcdc7` (2026-12-24)
-**Commit Message**: [#40709] YSQL: Fix org.yb.ysqlconnmgr.TestAuthPassthrough#testInvalidStartupOptionKeepsControlBackend (#40710)
+### Incident Patch 2: `4c6f3a04` (2026-12-25)
+**Commit Message**: [#41833] DocDB: Fix QLTabletTest.LeaderLeaseRevocation ignoring a rejected step down (#41834)
 
 ## Summary
 
-When a login is rejected for a bad startup option, conn mgr sends the FATAL to the client first. It then keeps reading the control backend's remaining `ParameterStatus` and `ReadyForQuery` packets, and only after that does `yb_execute_on_control_connection` return the backend to the pool with `od_router_detach`.
-On slow builds such as TSAN, the test reconnects before that happens, so conn mgr opens a second control backend and the single-server-id assertion fails with `expected:<1> but was:<2>`.
-The test now waits, after each rejected login, for the `host based authentication rejected` log line, which conn mgr writes only after the backend is back in the pool. The timeout is scaled with `BuildTypeUtil.adjustTimeout`.
-Opening a second backend while the first is busy is normal pool behavior, not a product bug, and the assertion is unchanged.
-
-Introduced by 596c94f254b ([DB-25932] YSQL: Fail only the logical connection on a startup option error in auth passthrough (#37105)), which added this test: it has failed in CSI since its first run.
+The test asked the newly elected intermediate leader to step down before that leader had heard back from the final leader, so `RaftConsensus::StepDown` could reject the request with `LEADER_NOT_READY_TO_STEP_DOWN`.
+That error is returned in the response while the call itself returns OK, and the test checked only the call, so the intermediate leader stayed in place, acquired a lease once the old leader's lease expired, and failed the assertion that `statuses[1]` is not `HAS_LEASE`.
+The test now uses the `StepDown` helper from `mini_cluster.cc`, which retries while the leader is not ready and returns any other error; the step down is still not forced and the lease assertions are unchanged.
+`QLTabletTest.LeaderChange` ignored the step down response in the same way, so it now uses the helper too.
 
 ---
-_Produced fully aut
+_Produced fully automatically by csi-fix.py: Claude Opus (5.6) analyzed the failure logs, wrote the change, and verified it locally._
 
-**File**: `java/yb-ysql-conn-mgr/src/test/java/org/yb/ysqlconnmgr/TestAuthPassthrough.java` (modified, +6/-0)
+## Test plan
+
+./yb_build.sh tsan --clang21 --cxx-test ql-tablet-test --gtest-filter QLTabletTest.LeaderLeaseRevocation -n 100 --stop-at-failure -- -p
+
+**File**: `src/yb/client/ql-tablet-test.cc` (modified, +5/-10)
 ```diff
-@@ -36,6 +36,7 @@
- import org.junit.Test;
- import org.junit.runner.RunWith;
- import org.yb.YBTestRunner;
-+import org.yb.util.BuildTypeUtil;
- import org.yb.util.RequiresLinux;
- import org.yb.minicluster.LogErrorListener;
- import org.yb.minicluster.MiniYBClusterBuilder;
-@@ -882,6 +883,11 @@ public void testInvalidStartupOptionKeepsControlBackend() throws Exception {
-             error.getMessage().contains(testCase[1]));
+@@ -1044,11 +1044,7 @@ TEST_F(QLTabletTest, LeaderChange) {
+     for (const auto& peer : peers) {
+       if (peer->LeaderStatus() != consensus::LeaderStatus::NOT_LEADER) {
+         LOG(INFO) << "Request step down: " << server->permanent_uuid() << " => " << leader_id;
+-        consensus::LeaderStepDownRequestPB stepdown_request;
+-        stepdown_request.set_tablet_id(peer->tablet_id());
+-        stepdown_request.set_new_leader_uuid(leader_id);
+-        consensus::LeaderStepDownResponsePB resp;
+-        ASSERT_OK(ASSERT_RESULT(peer->GetConsensus())->StepDown(&stepdown_request, &resp));
++        ASSERT_OK(StepDown(peer, leader_id, ForceStepDown::kFalse, 10s * kTimeMultiplier));
+         found = true;
+         break;
        }
-       serverIds.add(waitForAuthPassthroughServerId(tailer));
-+      // The client gets the FATAL while conn mgr still drains the control backend; wait for the
-+      // rejection, logged after the backend is back in the pool, so the next login can reuse it.
-+      assertNotNull("Expected auth rejection log line for '" + testCase[0] + "'",
-+          tailer.waitForLogRegex("host based authentication rejected",
-+              BuildTypeUtil.adjustTimeout(10), TimeUnit.SECONDS));
-     }
- 
-     tailer.skipToEnd();
-```
-
----
-
-### Incident Patch 3: `f31ea47a` (2026-12-24)
-**Commit Message**: [#38887] YSQL: Fix org.yb.pgsql.TestPgRegressThirdPartyExtensionsHll#schedule under Connection Manager (#39764)
-
-## Summary
-
-The `hll` planner hook that enforces `hll.force_groupagg` (`create_upper_paths_hook`) is installed by `_PG_init` only in a backend that has loaded `hll.so`.
-Connection Manager can move a session to a pooled backend that has not loaded it.
-There the replayed `SET` is only a placeholder, so the query is planned without the hook, and `hll.so` loads only afterwards, in `ExecInitAgg`.
-As a result, `disable_hashagg` intermittently planned `HashAggregate` instead of the expected `GroupAggregate`.
-The logs don't show which backend ran the failing `EXPLAIN`, so this cause is inferred from which backends were alive at the time.
-
-Mark `hll.force_groupagg` as `GUC_YB_CONN_MGR_STICKY`, so a session that sets it on a backend with `hll` loaded stays there; other hll sessions stay poolable.
-Also clear the hook's cached aggregate OIDs from a syscache callback on `PROCOID`, because a pooled backend can outlive the 2.14 -> 2.15 extension upgrade that recreates the aggregates.
-
-### Why not make the client sticky when it loads `hll.so` (#39956)?
-
-- `hll.so` loads once per backend
-
-**File**: `src/postgres/third-party-extensions/postgresql-hll/src/hll.c` (modified, +20/-1)
-```diff
-@@ -69,6 +69,8 @@
- #include "MurmurHash3.h"
- 
- /* YB includes */
-+#include "utils/inval.h"
-+#include "utils/syscache.h"
- #include <stddef.h>
- 
- #ifdef PG_MODULE_MAGIC
-@@ -155,6 +157,9 @@ static bool HllAggregateOid(Oid aggregateOid);
- void _PG_init(void);
- void _PG_fini(void);
- 
-+/* YB declarations */
-+static void yb_hll_reset_aggregate_oids(Datum arg, int cacheid, uint32 hashvalue);
-+
- /* _PG_init is the shared library initialization function */
- void _PG_init(void)
- {
-@@ -165,6 +170,10 @@ void _PG_init(void)
- 
- 	previous_upper_path_hook = create_upper_paths_hook;
- 	create_upper_paths_hook = hll_aggregation_restriction_hook;
-+
-+	/* YB: A pooled backend can outlive an upgrade that recreates the aggregates. */
-+	CacheRegisterSyscacheCallback(PROCOID, yb_hll_reset_aggregate_oids,
-+								  (Datum) 0);
- }
- 
- /*
-@@ -440,7 +449,11 @@ RegisterConfigVariables(void)
- 		&ForceGroupAgg,
- 		false,
- 		PGC_USERSET,
--		0,
-+		/*
-+		 * YB: Only a backend that has loaded hll enforces this, so a
-+		 * Connection Manager session that sets it there stays on it.
-+		 */
-+		GUC_YB_CONN_MGR_STICKY,
- 		NULL, NULL, NULL);
- }
- 
-@@ -449,6 +462,12 @@ void _PG_fini(void)
- {
- 	create_upper_paths_hook = previous_upper_path_hook;
- }
-+
-+static void
-+yb_hll_reset_aggregate_oids(Datum arg, int cacheid, uint32 hashvalue)
-+{
-+	aggregateValuesInitialized = false;
-+}
- #endif
- 
- static int32 typmod_log2m(int32 typmod)
+@@ -2051,11 +2047,10 @@ void QLTabletTest::TestLeaderLeaseRevocation(bool ht_lease) {
+       return intermediate_leader_consensus->GetLeaderLeaseStatusIfLeader(nullptr) !=
+                  consensus::LeaderLeaseStatus::NO_MAJORITY_REPLICATED_LEASE;
+     }, 10s, "Intermediate leader replicated lease"));
+-    consensus::LeaderStepDownRequestPB req;
+-    consensus::LeaderStepDownResponsePB resp;
+-    req.set_tablet_id(intermediate_leader_consensus->tablet_id());
+-    req.set_new_leader_uuid(final_leader_ts->server()->permanent_uuid());
+-    ASSERT_OK(intermediate_leader_consensus->StepDown(&req, &resp));
++    // Step down is rejected until the intermediate leader hears from the final one, so retry.
++    ASSERT_OK(StepDown(
++        peers[1], final_leader_ts->server()->permanent_uuid(), ForceStepDown::kFalse,
++        10s * kTimeMultiplier));
+   }
+   peers = ListTabletPeers(cluster_.get(), ListPeersFilter::kAll);
+   ASSERT_EQ(peers.size(), 3);
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #41723** (2026-12-24): [BACKPORT 2026.1][PLAT-24702] YBA: Check the Kubernetes client CA certificate in /home/yugabyte/.yugabytedb (#41715) (@Arpit-yb)
-- **PR #41722** (2026-12-24): [BACKPORT 2026.2][PLAT-24702] YBA: Check the Kubernetes client CA certificate in /home/yugabyte/.yugabytedb (#41715) (@Arpit-yb)
-- **PR #41715** (2026-12-24): [PLAT-24702] YBA: Check the Kubernetes client CA certificate in /home/yugabyte/.yugabytedb (@Arpit-yb)
-- **PR #41713** (2026-12-24): [BACKPORT 2.31.0.8619][PLAT-24478] YBA: Allow deleting an access key that no universe uses (#40816) (@Arpit-yb)
-- **PR #41711** (2026-12-24): [BACKPORT 2026.1][#33312] CDC: Send the tables a publication DDL drops to the master (#40918) (@devansh5398)
-- **PR #41709** (2026-12-24): [BACKPORT 2026.2][#33312] CDC: Send the tables a publication DDL drops to the master (#40918) (@devansh5398)
+- **PR #41834** (2026-12-25): [#41833] DocDB: Fix QLTabletTest.LeaderLeaseRevocation ignoring a rejected step down (@csi-fix)
+- **PR #41795** (2026-12-25): [#41794] DocDB: Fix PgVectorIndexColocationOnlyTest.ReAddIndexWaitsForPendingDestroy/Colocated early re-add race (@csi-fix)
+- **PR #41761** (2026-12-25): [#41760] DocDB: Wait for tablet leaders before dumping or compacting tablets in vector index test helpers (@csi-fix)
+- **PR #41756** (2026-12-24): [BACKPORT 2026.1][PLAT-24480] YBA: Run the Perf Advisor memory precheck on Kubernetes without kube-state-metrics (#41603) (@anmalysh-yb)
+- **PR #41755** (2026-12-24): [BACKPORT 2026.2][PLAT-24480] YBA: Run the Perf Advisor memory precheck on Kubernetes without kube-state-metrics (#41603) (@anmalysh-yb)
+- **PR #41728** (2026-12-25): [BACKPORT 2026.2][#33312] CDC: Remove tables dropped from a publication from its bound slots (#40919) (@devansh5398)
 
 ---
 
@@ -2715,57 +2404,43 @@ Also clear the hook's cached aggregate OIDs from a syscache callback on `PROCOID
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [#39234] YSQL: ConnMgr - Make auth_msg_timeout and alter_guc_stale_backend_ttl_m
+## X. [#41794] DocDB: Fix PgVectorIndexColocationOnlyTest.ReAddIndexWaitsForPendingDes
 
 **RULE**:
-When implementing operations in `java/yb-ysql-conn-mgr/src/test/java/org/yb/ysqlconnmgr/TestClientAuthTimeout.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in yugabyte/yugabyte-db. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/yb/yql/pgwrapper/pg_vector_index_snapshot-test.cc`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in yugabyte/yugabyte-db. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `9d6a1087`: [#39234] YSQL: ConnMgr - Make auth_msg_timeout and alter_guc_stale_backend_ttl_ms flags runtime. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6d4668f3`: [#41794] DocDB: Fix PgVectorIndexColocationOnlyTest.ReAddIndexWaitsForPendingDestroy/Colocated early re-add race. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C data structures, boundary deserialization, API parsing, or resource lifecycles matching `java/yb-ysql-conn-mgr/src/test/java/org/yb/ysqlconnmgr/TestClientAuthTimeout.java`.
+Subsystems managing C data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/yb/yql/pgwrapper/pg_vector_index_snapshot-test.cc`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c
 // Verified production-grade fix pattern:
-  // Logs in with a client that waits 2.5 s before answering the password request. That fails
-  // with the 2 s timeout. After ysql_conn_mgr_auth_msg_timeout is raised to 10 s at runtime,
-  // the same login succeeds. After it is lowered back to 2 s, it fails again.
-  @Test
-  public void testClientAuthTimeoutRuntimeChange() throws Exception {
-    assertLoginFails();
-
-    setAuthMsgTimeout(10000);
-    try (Connection connection = delayedLoginBuilder().connect(delayedLoginProps())) {
-      LOG.info("Logged in after raising ysql_conn_mgr_auth_msg_timeout");
+  CountDownLatch destroy_pending{1};
+      "VectorLSM::CompleteShutdown:RegistriesStopped",
+      [&storage_dir, &destroy_pending, &destroys_held](void* arg) {
+    if (*static_cast<const std::string*>(arg) == storage_dir) {
+      destroy_pending.CountDown();
     }
-
-    setAuthMsgTimeout(AUTH_MSG_TIMEOUT);
-    assertLoginFails();
-  }
-
-  private void setAuthMsgTimeout(int timeoutMs) throws Exception {
-    ConnMgrLogTailer tailer = ConnMgrLogTailer.create(miniCluster, 0);
-    setServerFlagOnAll("ysql_conn_mgr_auth_msg_timeout", String.valueOf(timeoutMs));
-    assertNotNull("Expected odyssey to reload its config",
-        tailer.waitForLogRegex("reconfigure rules", 10, TimeUnit.SECONDS));
-  }
-
-  private Properties delayedLoginProps() {
-    Properties props = new Properties();
-    props.setProperty("socketTimeout", String.valueOf(socketTimeout));
-    props.setProperty("socketFactory", "org.
+  // Not just for the metadata to stop listing the index: the removal schedules the destroy after
+  // that, and Raft applies a re-add only after the whole removal.
+  ASSERT_TRUE(destroy_pending.WaitFor(30s * kTimeMultiplier)) << "Destroy did not start";
+  ASSERT_FALSE(tablet->metadata()->HasTable(index_table_id));
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+      "VectorLSM::CompleteShutdown:RegistriesStopped", [&destroys_held](void*) {
+  ASSERT_OK(WaitFor([&tablet, &index_table_id] {
+    return !tablet->metadata()->GetTableInfo(index_table_id).ok();
+  }, 30s * kTimeMultiplier, "Index removed from the tablet"));
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `9d6a1087` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6d4668f3` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

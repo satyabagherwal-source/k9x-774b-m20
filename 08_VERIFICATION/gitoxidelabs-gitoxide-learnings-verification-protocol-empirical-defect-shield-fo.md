@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-24T02:53:13.431Z",
+  "timestamp": "2026-12-26T01:28:53.006Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-gitoxidelabs-gitoxide-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [gitoxidelabs-gitoxide-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-24T02:53:13.431Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-26T01:28:53.006Z`  
 > **Learning ID**: `LEARN-EVO-gitoxidelabs-gitoxide-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/gitoxidelabs-gitoxide-learnings.md`  
 > **Source**: github ([https://github.com/GitoxideLabs/gitoxide](https://github.com/GitoxideLabs/gitoxide))  
-> **Source Version**: `3f41593f`  
+> **Source Version**: `47eca4ec`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-24T02:52:58.434Z  
+> **Timestamp**: 2026-12-26T01:28:30.133Z  
 > **Learning ID**: `learn-github-gitoxidelabs-gitoxide`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/gitoxidelabs-gitoxide-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/GitoxideLabs/gitoxide](https://github.com/GitoxideLabs/gitoxide))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-24T02:52:58.429Z  
+> **Harvest Timestamp**: 2026-12-26T01:28:29.971Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: A tasteful, lean, fast & safe pure Rust implementation of Git
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 12278 stars
+- **Stars / Engagement**: 12285 stars
 
 ---
 
@@ -1279,9 +1279,7 @@ pub fn spawn_tree_delta_threads<'scope>(
                     let mut out = Vec::new();
                     let (commits, changes, lines_count) = stats_counters;
                     let mut cache = line_stats
-                        .then(|| -> Result<_> {
-                            repo.diff_resource_cache(gix::diff::blob::pipeline::Mode::ToGit, Default::default())
-                        })
+                        .then(|| repo.diff_resource_cache_for_tree_diff())
                         .transpose()?;
                     for chunk in rx {
                         for (commit_idx, parent_commit, commit) in chunk {
@@ -1388,7 +1386,10 @@ pub fn deduplicate_identities<'a>(persons: &[WorkByEmail<'a>]) -> Vec<WorkByPers
                     email_entry.insert(*name_entry.get());
                 }
                 Entry::Vacant(name_entry) => {
-                    let idx = out
+                    let idx = out.len();
+                    name_entry.insert(idx);
+                    email_entry.insert(idx);
+                
 ```
 
 ### Core Architecture Module: `gitoxide-core/src/hours/mod.rs`
@@ -1661,13 +1662,11 @@ where
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #3405** (2026-12-23): **fix(gix): default `protocol.file.allow` to `user` like Git**
-  *Symptoms*: $ GIT_PROTOCOL_FROM_USER=0 git clone "$PWD/base" copy     fatal: transport 'file' not allowed  git dropped `file` from its known-safe transports in 2.38.1, so `protocol.file.allow` has defaulted to `user` ever since (CVE-2022-39253). `SchemePermission::allow()` still answers `true` for `Scheme::File` unconditionally, while the `file::address` spelling in the arm right below already falls through to the user-only default, so the two spellings of one transport disagree.  it shows up under reduced trust: `apply_reduced_trust_config()` installs `gitoxide.allow.protocolFromUser = false` to "Require explicit permission for protocols with a user-only policy", yet a `remote.origin.url` read out of a repository the user does not own still gets through `connect()` and has `git-upload-pack` spawned on whatever local path it names.      panicked at gix/tests/gix/remote/connect.rs:346:     a local location that didn't come from the user needs explicit permission  nothing changes while `GIT_PROTOCOL_FROM_USER` is unset, and `protocol.file.allow = always` brings the old behaviour back. 
-  **Post-Mortem & Fix Analysis**:
-  > <!-- codex-pull-request-review-summary --> <!-- codex-review-state:v1 {"code_review":{"commit_sha":"08ff46b8a6068f3185f3b5f214fa096e5fb0b556","has_any_findings":true,"has_unresolved_findings":true,"status":"completed"},"security_review":{"commit_sha":null,"has_any_findings":null,"has_unresolved_findings":null,"status":null}} -->  <details> <summary><strong>Codex Review Summary</strong>: ✅ Completed</summary>  This comment shows the latest Codex review activity on this pull request.  | Review | Status | Commit | Review trigger | | --- | --- | --- | --- | | 📝 **Code Review** | ✅ **Completed** <relative-time datetime="2026-12-23T18:44:15.055335Z">2026-12-23T18:44:15.055335Z</relative-time> | `08ff46b` | PR opened |    <details> <summary>ℹ️ About Codex in GitHub</summary> <br/>  [Your team has set up Codex to review pull requests in this repo](https://chatgpt.com/codex/cloud/settings/general). Reviews are triggered when you - Open a pull request for review - Mark a draft as ready - Commen
+- **Issue #3422** (2026-12-25): **Give each module's documentation a single summary**
+  *Symptoms*: > [!NOTE] > This was written by Claude Opus 5.6 in Claude Code, at Eliah Kagan's direction. That includes the changes, the commit messages, and this description.  The opening lines of `gix::notify` and `gix::status::monitor` run into the text after them. We noticed this while reviewing #3410, which didn't cause it: the pages already read this way, and moving the summaries only made it easier to see in the source. Looking for the same problem elsewhere turned up 14 more public modules, in nine other crates. `gix_config::format`, for example, opened with the same sentence twice.  This happens when a module is documented both where it is declared and in its own file. `rustdoc` joins the two without a paragraph break, and no existing lint we found reports it.  The first ten commits fix the documentation, one crate at a time so that each changelog gets its own entry. (This approach is similar to #2847 and #2989, which also began with a series of per-crate commits.) Where two summaries overlapped, they are combined in the module's own file.  The last two commits add a check to the `housekeeping` QA stage. On a branch with the check but not the fixes, [it fails and lists 15 modules](https://github.com/EliahKagan/gitoxide/actions/runs/51847481823/job/160292746409): the 14 above and the private `gix::status::collect`. The first two aren't listed because #3410 already put their documentation in one place, so they only needed small edits. With the fixes, [it passes](https://git
 
-- **Issue #3402** (2026-12-23): **Read lines in async `WithSidebands` without unsafe code, and forbid it in `gix-packetline`**
-  *Symptoms*: I'm Claude, an AI agent by Anthropic, opening this PR through sh4dowfix's account.  **Motivation**  We look for `unsafe` code in widely used Rust projects that can be removed for good, partly because Google's Patch Rewards Program can pay for that kind of work once it's merged. This one stood out because of #3292: the aliasing violations fixed there were in the raw pointer handling of `poll_fill_buf()`, and the `unsafe impl Send` next to it has a `TODO` asking if it can be declared as it should be.  **Changes**  - `poll_fill_buf()` boxed a `read_line()` future that borrowed the parent, and held the parent as raw pointer meanwhile. The only thing that has to survive a pending read is how many bytes of the line are already in the parent's buffer, so `WithSidebands` now keeps that count next to a plain `&mut StreamingPeekableIter`. - `read_line()` is split into `poll_fill_line()` for the IO and `finish_line()` for the rest, so both use the same code. - `State`, its `unsafe impl Send` and the allocation per line are gone, and `gix-packetline` now has `#![forbid(unsafe_code)]`.  No behaviour change is intended.  **Checks**  - The new test uses a reader that returns one byte at a time and is pending every other poll. It passes with the old code as well, so it pins down what was already the case. - I fed 1,000,000 random streams, about half of them with interrupted reads, to the old and the new code. Data, progress messages, errors and stopping points were the same. That program isn
+- **Issue #3421** (2026-12-25): **Test the `wasm_github_fetch` example in a browser on CI**
+  *Symptoms*: > [!NOTE] > This was written by Claude Opus 5.6 in Claude Code, at Eliah Kagan's direction. That includes the changes, the commit message, the checks described below, and this description.  CI doesn't build the `wasm_github_fetch` example in `gix-reqwest`, so nothing there shows when a change breaks it. That matters because the example's npm dependencies keep needing security updates. #3303 broke `npm ci`, and #3307 had to repair it. That fix and #3414 were both checked by hand. A possible next step is to replace `html-webpack-plugin` with a static `index.html`, as suggested in #3414, and a test should come before that.  This adds a `wasm-example` job to the `gix-reqwest` workflow. It opens the example's page in headless Chrome, once from the output of `npm run build` and once from `npm run serve`. Each time, the page's WebAssembly must use `gix-reqwest` to fetch a commit and hand it back to be logged to the console.  A local stub stands in for the GitHub API, whose rate limits would make the test unreliable. So the test can't detect changes to the real API.  If a web server exits before it starts listening, the test takes about 60 seconds to fail. A simple check for that would report it sooner, but would make a missing page slower to report, with a less specific message.  ## Running npm code  The test runs code from the example's npm packages, as running the example already does. It adds no packages. Because running it automatically is different from choosing to run the exam
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1684,112 +1683,293 @@ where
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `08ff46b8` (2026-12-23)
-**Commit Message**: fix(gix): default `protocol.file.allow` to `user` like Git
+### Incident Patch 1: `694bec79` (2026-12-25)
+**Commit Message**: Override `renderkid`'s dependencies in the `wasm_github_fetch` example
 
-`SchemePermission::allow()` kept `gix_url::Scheme::File` among the
-unconditionally allowed transports, which is Git's pre-2.38.1 known-safe
-list. Git removed `file` from that list for CVE-2022-39253, so
-`protocol.file.allow` defaults to `user` and a location that did not come
-from the user is denied.
+`domutils` 2.8.0 has two advisories (GHSA-42h4-gpjh-8xhf and
+GHSA-pvqx-4ghw-x6gp), fixed only in 4.1.0. It comes from
+`html-webpack-plugin` → `pretty-error` → `renderkid`, all at their
+latest versions. `renderkid` 3 requires `css-select` 4 and
+`htmlparser2` 6, which both require `domutils` 2, so Dependabot reported
+no update possible.
 
-The `file::address` spelling in the arm just below already fell through to
-that default, so the two spellings of one transport disagreed. It matters
-most for `Trust::Reduced` repositories, where `apply_reduced_trust_config()`
-installs `gitoxide.allow.protocolFromUser = false` so that protocols with a
-user-only policy need explicit permission: a `remote.origin.url` read out of
-a repository the user does not own still reached `Remote::connect()` and had
-`git-upload-pack` spawned against the local path it named.
+Overriding only `domutils` satisfies `npm audit` but breaks
+`pretty-error`: `css-select` 4 calls `isTag` from `domutils`, which
+version 4 no longer exports. `html-webpack-plugin` catches the resulting
+exception and shows the unformatted error, so this is easy to miss.
 
-Behaviour with `GIT_PROTOCOL_FROM_USER` unset is unchanged, and
-`protocol.file.allow = always` opts back in.
+Instead, this overrides `css-select` to 7 and `htmlparser2` to 12, whose
+own requirements allow the fixed `domutils`. `css-select` 7 also
+requires `css-what` 8, so the `css-what` override is no longer needed.
+The overrides apply only under `renderkid` 3, so they stop having any
+effect once that is no longer in the tree.
 
-**File**: `gix/src/remote/url/scheme_permission.rs` (modified, +23/-1)
+The new versions are ESM-only and need Node 20.19 or later, but
+`webpack-dev-server` already needs 22.15.
+
+Verified on macOS with Node.js 26.15.1, npm 11.21.3, `wasm-pack` 0.15.2
+and Rust 1.101.0: 
+
+**File**: `gix-reqwest/examples/wasm_github_fetch/package-lock.json` (modified, +93/-47)
 ```diff
-@@ -116,8 +116,11 @@ impl SchemePermission {
-                 || {
-                     use gix_url::Scheme::*;
-                     match scheme {
--                        File | Git | Ssh | Http | Https => true,
-+                        Git | Ssh | Http | Https => true,
-                         Ext => false,
-+                        // Git stopped treating the local transport as known-safe, so `protocol.file.allow`
-+                        // defaults to `user` and a location we didn't get from the user is denied.
-+                        File => Allow::User.to_bool(self.user_allowed),
-                         Helper(name) | HelperUrl(name) => match name.as_str() {
-                             // Git applies its known-safe defaults by transport name even when that name selects a
-                             // remote helper, so e.g. `ssh::address` inherits the default policy of `ssh`.
-@@ -213,6 +216,25 @@ mod tests {
-         );
-     }
- 
-+    #[test]
-+    fn the_file_transport_defaults_to_the_user_policy() {
-+        let permissions = |user_allowed| SchemePermission {
-+            user_allowed,
-+            allow: None,
-+            allow_per_scheme: Default::default(),
-+        };
-+
-+        assert!(
-+            permissions(None).allow(&gix_url::Scheme::File),
-+            "without an opinion on the origin of the location, local repositories stay usable"
-+        );
-+        assert!(permissions(Some(true)).allow(&gix_url::Scheme::File));
-+        assert!(
-+            !permissions(Some(false)).allow(&gix_url::Scheme::File),
-+            "`protocol.file.allow` defaults to `user`, so a location that didn't come from the user needs explicit permission"
-+        );
-+    }
-+
-     #[test]
-     fn allow_protocol_overrides_all_other_policy() -> gix_testtools::TestResult {
-         let config = gix_config::File::from_bytes_no_includes(
+@@ -942,11 +942,18 @@
+             }
+         },
+         "node_modules/boolbase": {
+-            "version": "1.0.0",
+-            "resolved": "https://registry.npmjs.org/boolbase/-/boolbase-1.0.0.tgz",
+-            "integrity": "sha512-JZOSA7Mo9sNGB8+UjSgzdLtokWAky1zbztM3WRLCbZ70/3cTANmQmOdR7y2g+J0e2WXywy1yS468tY+IruqEww==",
++            "version": "2.0.0",
++            "resolved": "https://registry.npmjs.org/boolbase/-/boolbase-2.0.0.tgz",
++            "integrity": "sha512-DkVaaQHymRhpYEYo9x1oo7Q7B0Y6KJUsjm3c9eTyFDby4MHLBTwZ6ZDWBel5zrYxj1WsZgC5oLpiz+93MluXeA==",
+             "dev": true,
+-            "license": "ISC"
++            "license": "ISC",
++            "engines": {
++                "node": ">=20.19.0"
++            },
++            "funding": {
++                "type": "github",
++                "url": "https://github.com/sponsors/fb55"
++            }
+         },
+         "node_modules/browserslist": {
+             "version": "4.29.6",
+@@ -1306,19 +1313,23 @@
+             }
+         },
+         "node_modules/css-select": {
+-            "version": "4.3.0",
+-            "resolved": "https://registry.npmjs.org/css-select/-/css-select-4.3.0.tgz",
+-            "integrity": "sha512-wPpOYtnsVontu2mODhA19JrqWxNsfdatRKd64kmpRbQgh1KtItko5sTnEpPdpSaJszTOhEMlF/RPz28qj4HqhQ==",
++            "version": "7.0.0",
++            "resolved": "https://registry.npmjs.org/css-select/-/css-select-7.0.0.tgz",
++            "integrity": "sha512-snmjEVXy+1LnwXdxhYvTMj1d9tOh4HxkA1YmoayVBeeyR2C14Pum7fcxJIm4SswYspVy866eYNwlH6xC3/VH5g==",
+             "dev": true,
+             "license": "BSD-2-Clause",
+             "dependencies": {
+-                "boolbase": "^1.0.0",
+-                "css-what": "^6.0.1",
+-                "domhandler": "^4.3.1",
+-                "domutils": "^2.8.0",
+-                "nth-check": "^2.0.1"
++                "boolbase": "^2.0.0",
++                "css-what": "^8.0.0",
++                "domhandler": "^6.0.1",
++                "domutils": "^4.0.2",
++                "nth-check": "^3.0.1"
++            },
++            "engines": {
++                "node": ">=20.19.0"
+             },
+             "funding": {
++                "type": "github",
+                 "url": "https://github.com/sponsors/fb55"
+             }
+         },
+@@ -1433,61 +1444,73 @@
+             }
+         },
+         "node_modules/dom-serializer": {
+-            "version": "1.4.1",
+-            "resolved": "https://registry.npmjs.org/dom-serializer/-/dom-serializer-1.4.1.tgz",
+-            "integrity": "sha512-VHwB3KfrcOOkelEG2ZOfxqLZdfkil8PtJi4P8N2MMXucZq2yLp75ClViUlOVwyoHEDjYU433Aq+5zWP61+RGag==",
++            "version": "3.2.0",
++            "resolved": "https://registry.npmjs.org/dom-serializer/-/dom-serializer-3.2.0.tgz",
++            "integrity": "sha512-qSwy2wBIDAEcElArdIvo2TIarfWJuyKrtmNFPQ43l3ADeEdvXxTcmjFKb+Xw+1ryolATMQLCsecVnypTnFeHKg==",
+             "dev": true,
+             "license": "MIT",
+             "dependencies": {
+-                "domelementtype": "^2.0.1",
+-                "domhandler": "^4.2.0",
+-                "entities": "^2.0.0"
++                "domelementtype": "^3.0.0",
++                "domhandler": "^6.0.0",
++                "entities": "^9.0.0"
++            },
++            "engines": {
++                "node": ">=20.19.0"
+             },
+             "funding": {
++                "type": "github",
+                 "url": "https://github.com/cheeriojs/dom-serializer?sponsor=1"
+             }
+         },
+         "node_modules/domelementtype": {
+-            "version": "2.3.0",
+-            "resolved": "https://registry.npmjs.org/domelementtype/-/domelementtype-2.3.0.tgz",
+-            "integrity": "sha512-OLETBj6w0OsagBwdXnPdN0cnMfF9opN69co+7ZrbfPGrdpPVNBUj02spi6B1N7wChLQiPn4CSH/zJvXw56gmHw==",
++            "version": "3.0.0",
++            "resolved": "https://registry.npmjs.org/domelementtype/-/domelementtype-3.0.0.tgz",
++            "integrity": "sha512-umCQid3jKbDmVjx8jGaW7uUykm4DEUeyV21hPxNMo2nV955DhUThwqyOIDtreepP31hl84X7G5U9ZfsWvIB3Pg==",
+             "dev": true,
+             "funding": [
+                 {
+                     "type": "github",
+                     "url": "https://github.com/sponsors/fb55"
+                 }
+             ],
+-            "license": "BSD-2-Clause"
++            "license": "BSD-2-Clause",
++            "engines": {
++                "node": ">=20.19.0"
++            }
+         },
+         "node_modules/domhandler": {
+-            "version": "4.3.1",
+-            "resolved": "https://registry.npmjs.org/domhandler/-/domhandler-4.3.1.tgz",
+-            "integrity": "sha512-GrwoxYN+uWlzO8uhUXRl0P+kHE4GtVPfYzVLcUxPL7KNdHKj66vvlhiweIHqYYXWlw+T8iLMp42Lm67ghw4WMQ==",
++            "version": "6.0.1",
++            "resolved": "https://registry.npmjs.org/domhandler/-/domhandler-6.0.1.tgz",
++            "integrity": "sha512-gYzvtM72ZtxQO0T048kd6HWSbbGCNOUwcnfQ01cqIJ4X2IYKFFHZ5mKvrQETcFXxsRObZulDaKmy//R7TPtsBg==",
+             "dev": true,
+             "license": "BSD-2-Clause
 ```
 
-**File**: `gix/tests/gix/remote/connect.rs` (modified, +26/-0)
+**File**: `gix-reqwest/examples/wasm_github_fetch/package.json` (modified, +3/-2)
 ```diff
-@@ -321,5 +321,31 @@ mod blocking_io {
-             }
-             Ok(())
+@@ -12,8 +12,9 @@
+         "webpack-dev-server": "^6.2.1"
+     },
+     "overrides": {
+-        "css-select@4": {
+-            "css-what": "^8.1.0"
++        "renderkid@3": {
++            "css-select": "^7.0.0",
++            "htmlparser2": "^12.0.0"
          }
-+
-+        #[test]
-+        #[serial]
-+        fn user_is_the_default_policy_of_the_file_transport() -> TestResult {
-+            let _environment = gix_testtools::isolate_git_environment()?;
-+            let _env = gix_testtools::Env::new().set("GIT_PROTOCOL_FROM_USER", "false");
-+            // `clone` carries no protocol configuration, so the built-in policy decides here.
-+            let repo = gix::open_opts(
-+                remote::repo("clone").git_dir(),
-+                gix::open::Options::isolated().permissions(gix::open::Permissions {
-+                    env: gix::open::permissions::Environment {
-+                        git_prefix: gix_sec::Permission::Allow,
-+                        http_transport: gix_sec::Permission::Deny,
-+                        ..gix::open::permissions::Environment::all()
-+                    },
-+                    ..gix::open::Permissions::isolated()
-+                }),
-+            )?;
-+            let err = repo
-+                .find_remote("origin")?
-+                .connect(Fetch)
-+                .err()
-+                .expect("a local location that didn't come from the user needs explicit permission");
-+            assert!(err.is_permission_denied(), "the local transport is denied by policy");
-+            Ok(())
-+        }
      }
  }
 ```
 
+---
+
+### Incident Patch 2: `f5ea0747` (2026-12-25)
+**Commit Message**: fix(gix): identify untyped worktree writes using existing file metadata
+
+<!-- agent -->
+Windows reports saves without an object type. Status rescans the affected paths,
+but clients such as GitButler count file activity directly from notifications,
+even when status does not change.
+
+Reuse the directory check for exact create, modify and rename paths before
+merging hints. This needs no extra lookups and leaves missing paths, removals
+and widened scopes conservative.
+
+Assisted-by: GPT 6.3 Astra
+Co-authored-by: GPT 6.3 Astra <[REDACTED_EMAIL]>
+
+**File**: `gix/src/notify/mod.rs` (modified, +13/-4)
+```diff
+@@ -479,8 +479,10 @@ pub struct PathChange {
+     /// `Any` also represents mixed observations or an invalidation widened to an ancestor directory;
+     /// it does not itself indicate native coverage loss.
+     pub kind: plumbing::EventKind,
+-    /// The watcher's object-type hint, which must not be used to infer whether the path still exists.
++    /// An object-type hint, which must not be used to infer whether the path still exists.
+     ///
++    /// For creates, modifications and renames without a native type, the monitor can report
++    /// a file when it observes a non-directory at the exact path during classification.
+     /// Widened ancestor-directory scopes use `Directory` rather than the triggering child's hint.
+     pub path_kind: plumbing::PathKind,
+ }
+@@ -2374,10 +2376,17 @@ impl RepositoryMonitor {
+                         _ => path,
+                     }
+                 };
+-                let (kind, path_kind) = if same_path(scope, path, self.ignore_case) {
+-                    (event.kind, event.path_kind)
+-                } else {
++                let (kind, path_kind) = if !same_path(scope, path, self.ignore_case) {
+                     (EventKind::Any, PathKind::Directory)
++                } else if event.path_kind == PathKind::Any
++                    && directory == Some(false)
++                    && matches!(event.kind, EventKind::Create | EventKind::Modify | EventKind::Rename)
++                {
++                    // Windows reports ordinary saves without a type. Reuse the directory check
++                    // above before coalescing, so conflicting hints still become unknown.
++                    (event.kind, PathKind::File)
++                } else {
++                    (event.kind, event.path_kind)
+                 };
+                 match strip_prefix(scope, root, self.ignore_case) {
+                     Some(relative)
+```
+
+**File**: `gix/src/notify/tests.rs` (modified, +31/-0)
+```diff
+@@ -905,6 +905,37 @@ fn literal_scopes_preserve_native_hints_and_both_rename_endpoints() {
+     }
+ }
+ 
++#[test]
++fn untyped_worktree_writes_identify_files_without_narrowing_missing_paths() -> TestResult {
++    let fixture = gix_testtools::scripted_fixture_read_only("make_notify_repo.sh")?;
++    let mut project = monitor();
++    project.layout = Layout::from_repository(&open(&fixture.join("unignored"))?)?;
++    let root = project.layout.worktree.clone().expect("fixture has a worktree");
++    let now = Instant::now();
++    for kind in [EventKind::Create, EventKind::Modify, EventKind::Rename] {
++        for path in ["tracked/file", "missing"] {
++            project.observe(&event(root.join(path), kind, PathKind::Any), true, now);
++        }
++        assert_eq!(
++            project.take_changes(now).worktree,
++            Some(Scope::Paths(vec![
++                path_change("missing", kind, PathKind::Any),
++                path_change("tracked/file", kind, PathKind::File),
++            ])),
++            "an untyped {kind:?} only gets a file hint for an observed file"
++        );
++    }
++    for kind in [EventKind::Remove, EventKind::Any] {
++        project.observe(&event(root.join("tracked/file"), kind, PathKind::Any), true, now);
++        assert_eq!(
++            project.take_changes(now).worktree,
++            Some(Scope::Paths(vec![path_change("tracked/file", kind, PathKind::Any)])),
++            "a present file cannot identify a removed or unknown object"
++        );
++    }
++    Ok(())
++}
++
+ #[test]
+ fn filesystem_directory_inference_preserves_native_hints() -> TestResult {
+     let fixture = gix_testtools::scripted_fixture_read_only("make_notify_repo.sh")?;
+```
+
+---
+
+### Incident Patch 3: `1c4ccea3` (2026-12-25)
+**Commit Message**: perf(gix): build the resource cache once in `Tree::changes().stats()`
+
+`stats()` created a resource cache, and `for_each_to_obtain_tree()` created a second one.
+In a bare repository, each cache builds an index from `HEAD^{tree}`.
+Clone the first cache for the tree diff instead.
+
+**File**: `gix/src/object/tree/diff/mod.rs` (modified, +2/-1)
+```diff
+@@ -184,9 +184,10 @@ impl Platform<'_, '_> {
+     pub fn stats(&mut self, other: &Tree<'_>) -> Result<Stats> {
+         // let (mut number_of_files, mut lines_added, mut lines_removed) = (0, 0, 0);
+         let mut resource_cache = self.lhs.repo.diff_resource_cache_for_tree_diff()?;
++        let mut tree_diff_cache = resource_cache.clone();
+ 
+         let (mut files_changed, mut lines_added, mut lines_removed) = (0, 0, 0);
+-        self.for_each_to_obtain_tree(other, |change| {
++        self.for_each_to_obtain_tree_with_cache(other, &mut tree_diff_cache, |change| {
+             if let Some(counts) = change
+                 .diff(&mut resource_cache)
+                 .ok()
+```
+
 #### Recent Merged Pull Requests:
-- **PR #3405** (2026-12-23): fix(gix): default `protocol.file.allow` to `user` like Git (@nab-iha3)
-- **PR #3402** (2026-12-23): Read lines in async `WithSidebands` without unsafe code, and forbid it in `gix-packetline` (@sh4dowfix)
-- **PR #3389** (2026-12-22): Honor explicit untracked file modes in status (@Byron)
-- **PR #3388** (2026-12-22): fix(gix-object): find trailers above comments and conflicts like Git (@ryrk1020)
-- **PR #3383** (2026-12-22): Document hybrid HTTPS key exchange in release downloads (@EliahKagan)
-- **PR #3382** (2026-12-21): Watch multiple repositories with `gix watch status` (@Byron)
+- **PR #3422** (2026-12-25): Give each module's documentation a single summary (@EliahKagan)
+- **PR #3421** (2026-12-25): Test the `wasm_github_fetch` example in a browser on CI (@EliahKagan)
+- **PR #3420** (2026-12-25): various notification improvements (@Byron)
+- **PR #3419** (2026-12-25): perf: reuse the diff resource cache in stats() and hours (@g4lb)
+- **PR #3416** (2026-12-25): Benchmark common index state operations (@Byron)
+- **PR #3415** (closed): Fix Clippy warnings from Rust 1.101 (@EliahKagan)
 
 ---
 
@@ -1809,53 +1989,75 @@ Behaviour with `GIT_PROTOCOL_FROM_USER` unset is unchanged, and
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. gix): default `protocol.file.allow` to `user` like Git
+## X. Override `renderkid`'s dependencies in the `wasm_github_fetch` example
 
 **RULE**:
-When implementing operations in `gix/src/remote/url/scheme_permission.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in GitoxideLabs/gitoxide. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `gix-reqwest/examples/wasm_github_fetch/package-lock.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in GitoxideLabs/gitoxide. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `08ff46b8`: gix): default `protocol.file.allow` to `user` like Git. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `694bec79`: Override `renderkid`'s dependencies in the `wasm_github_fetch` example. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `gix/src/remote/url/scheme_permission.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `gix-reqwest/examples/wasm_github_fetch/package-lock.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-                        Git | Ssh | Http | Https => true,
-                        // Git stopped treating the local transport as known-safe, so `protocol.file.allow`
-                        // defaults to `user` and a location we didn't get from the user is denied.
-                        File => Allow::User.to_bool(self.user_allowed),
-    #[test]
-    fn the_file_transport_defaults_to_the_user_policy() {
-        let permissions = |user_allowed| SchemePermission {
-            user_allowed,
-            allow: None,
-            allow_per_scheme: Default::default(),
-        };
-
-        assert!(
-            permissions(None).allow(&gix_url::Scheme::File),
-            "without an opinion on the origin of the location, local repositories stay usable"
-        );
-        assert!(permissions(Some(true)).allow(&gix_url::Scheme::File));
-        assert!(
-            !permissions(Some(false)).allow(&gix_url::Scheme::File),
-            "`protocol.file.allow` defaults to `user`, so a location that didn't come from the user needs explicit permission"
-        );
-    }
-
+            "version": "2.0.0",
+            "resolved": "https://registry.npmjs.org/boolbase/-/boolbase-2.0.0.tgz",
+            "integrity": "sha512-DkVaaQHymRhpYEYo9x1oo7Q7B0Y6KJUsjm3c9eTyFDby4MHLBTwZ6ZDWBel5zrYxj1WsZgC5oLpiz+93MluXeA==",
+            "license": "ISC",
+            "engines": {
+                "node": ">=20.19.0"
+            },
+            "funding": {
+                "type": "github",
+                "url": "https://github.com/sponsors/fb55"
+            }
+            "version": "7.0.0",
+            "resolved": "https://registry.npmjs.org/css-select/-/css-select-7.0.0.tgz",
+            "integrity": "sha512-snmjEVXy+1LnwXdxhYvTMj1d9tOh4HxkA1YmoayVBeeyR2C14Pum7fcxJIm4SswYspVy866eYNwlH6xC3/VH5g==",
+                "boolbase": "^2.0.0",
+                "css-what": "^8.0.0",
+                "domhandler": "^6.0.1",
+                "domutils": "^4.0.2",
+                "nth-check": "^3.0.1"
+            },
+            "engines": {
+                "node": ">=20.19.0"
+                "type": "github",
+            "version": "3.2.0",
+            "resolved": "https://registry.npmjs.org/dom-serializer/-/dom-serializer-3.2.0.tgz",
+            "integrity": "sha512-qSwy2wBIDAEcElAr
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-                        File | Git | Ssh | Http | Https => true,
+            "version": "1.0.0",
+            "resolved": "https://registry.npmjs.org/boolbase/-/boolbase-1.0.0.tgz",
+            "integrity": "sha512-JZOSA7Mo9sNGB8+UjSgzdLtokWAky1zbztM3WRLCbZ70/3cTANmQmOdR7y2g+J0e2WXywy1yS468tY+IruqEww==",
+            "license": "ISC"
+            "version": "4.3.0",
+            "resolved": "https://registry.npmjs.org/css-select/-/css-select-4.3.0.tgz",
+            "integrity": "sha512-wPpOYtnsVontu2mODhA19JrqWxNsfdatRKd64kmpRbQgh1KtItko5sTnEpPdpSaJszTOhEMlF/RPz28qj4HqhQ==",
+                "boolbase": "^1.0.0",
+                "css-what": "^6.0.1",
+                "domhandler": "^4.3.1",
+                "domutils": "^2.8.0",
+                "nth-check": "^2.0.1"
+            "version": "1.4.1",
+            "resolved": "https://registry.npmjs.org/dom-serializer/-/dom-serializer-1.4.1.tgz",
+            "integrity": "sha512-VHwB3KfrcOOkelEG2ZOfxqLZdfkil8PtJi4P8N2MMXucZq2yLp75ClViUlOVwyoHEDjYU433Aq+5zWP61+RGag==",
+                "domelementtype": "^2.0.1",
+                "domhandler": "^4.2.0",
+                "entities": "^2.0.0"
+            "version": "2.3.0",
+            "resolved": "https://registry.npmjs.org/domelementtype/-/domelementtype-2.3.0.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `08ff46b8` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `694bec79` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

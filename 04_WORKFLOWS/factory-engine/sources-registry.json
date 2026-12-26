@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-26T01:16:08.309Z",
-    "lastVerified": "2026-12-26T01:16:08.309Z",
+    "lastChecked": "2026-12-26T01:28:49.706Z",
+    "lastVerified": "2026-12-26T01:28:49.706Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -202,8 +202,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-26T00:36:56.390Z",
-    "lastVerified": "2026-12-26T00:36:56.390Z",
+    "lastChecked": "2026-12-26T01:28:32.864Z",
+    "lastVerified": "2026-12-26T01:28:32.864Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -522,9 +522,9 @@
   "nolabs-ai-nono": {
     "name": "nono",
     "officialUrl": "https://github.com/nolabs-ai/nono",
-    "lastChecked": "2026-12-25T18:37:12.523Z",
+    "lastChecked": "2026-12-26T01:28:27.608Z",
     "revisionIdentifier": "d51bd46b",
-    "lastVerified": "2026-12-25T18:37:12.523Z"
+    "lastVerified": "2026-12-26T01:28:27.608Z"
   },
   "vectifyai-pageindex": {
     "name": "PageIndex",
@@ -3052,14 +3052,14 @@
     "officialUrl": "https://github.com/GitoxideLabs/gitoxide",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-24T02:52:58.429Z",
-    "lastVerified": "2026-12-24T02:52:58.429Z",
+    "lastChecked": "2026-12-26T01:28:29.971Z",
+    "lastVerified": "2026-12-26T01:28:29.971Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-gitoxidelabs-gitoxide",
-    "contentHash": "2fcd68da8d9b39600a7c574ef2d8b9cff7847f77980f2227984c7645bb02abf8",
+    "contentHash": "701a4a060596237a476bd6170fa44c2df7e12889fe3537f191d67edfc8f1ed23",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 7,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -5621,14 +5621,14 @@
     "officialUrl": "https://github.com/yugabyte/yugabyte-db",
     "sourceType": "github",
     "technology": "C",
-    "lastChecked": "2026-12-24T15:57:22.930Z",
-    "lastVerified": "2026-12-24T15:57:22.930Z",
+    "lastChecked": "2026-12-26T01:28:43.875Z",
+    "lastVerified": "2026-12-26T01:28:43.875Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-yugabyte-yugabyte-db",
-    "contentHash": "3076b0531bdedb090569ffb00693473fd3d082e842485bdeff38df53db95e90e",
+    "contentHash": "4811958e39b5396b76f75d2f34126debf4b1843e7d87c2366cc35e3b639e0681",
     "promotedRulesCount": 1,
-    "recentFixesCount": 10,
+    "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -6234,9 +6234,9 @@
   "databricks-click": {
     "name": "click",
     "officialUrl": "https://github.com/databricks/click",
-    "lastChecked": "2026-12-24T18:32:21.469Z",
+    "lastChecked": "2026-12-26T01:28:25.002Z",
     "revisionIdentifier": "47ff7d1b",
-    "lastVerified": "2026-12-24T18:32:21.469Z"
+    "lastVerified": "2026-12-26T01:28:25.002Z"
   },
   "mariadb-server": {
     "name": "server",
@@ -10028,5 +10028,19 @@
     "lastChecked": "2026-12-26T01:15:58.307Z",
     "revisionIdentifier": "27f3e87c",
     "lastVerified": "2026-12-26T01:15:58.307Z"
+  },
+  "m0ntydad0n-pseo-engine-oss": {
+    "name": "pseo-engine-oss",
+    "officialUrl": "https://github.com/m0ntydad0n/pseo-engine-oss",
+    "lastChecked": "2026-12-26T01:28:19.985Z",
+    "revisionIdentifier": "945ce349",
+    "lastVerified": "2026-12-26T01:28:19.985Z"
+  },
+  "realm-realm-kotlin": {
+    "name": "realm-kotlin",
+    "officialUrl": "https://github.com/realm/realm-kotlin",
+    "lastChecked": "2026-12-26T01:28:22.568Z",
+    "revisionIdentifier": "9cdc4556",
+    "lastVerified": "2026-12-26T01:28:22.568Z"
   }
 }
