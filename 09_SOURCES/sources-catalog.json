@@ -15578,5 +15578,15 @@
     "contentHash": "c9fd9c858f0920362647d5c6df2e0b4473d799798575f38950ecf37b0fdba1db",
     "lastHarvestedAt": "2026-12-26T02:45:58.545Z",
     "learningId": "learn-huggingface-ista-daslab-nemochonk-nano-95b-a7b-preview-gsq-rco-gguf"
+  },
+  "sheprd-labs-sheprd": {
+    "repository": "sheprd-labs/sheprd",
+    "platform": "github",
+    "sourceUrl": "https://github.com/sheprd-labs/sheprd",
+    "sourceVersion": "00bc2391",
+    "license": "Apache-2.0",
+    "contentHash": "39fc3af39985f0115194f4c17ff29011d0bb9368748df82f9fffc00e7a3be714",
+    "lastHarvestedAt": "2026-12-26T05:06:43.325Z",
+    "learningId": "learn-github-sheprd-labs-sheprd"
   }
 }

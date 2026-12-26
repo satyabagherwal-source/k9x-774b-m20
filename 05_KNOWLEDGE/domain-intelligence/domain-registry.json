@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-26T04:49:58.427Z",
-  "total_records": 4820,
+  "last_updated": "2026-12-26T05:07:03.706Z",
+  "total_records": 4822,
   "domains": {
     "A": {
       "total": 61,
@@ -1713,7 +1713,7 @@
       ]
     },
     "F": {
-      "total": 228,
+      "total": 230,
       "record_ids": [
         "DOM-F-C060CCE1",
         "DOM-F-83D565C2",
@@ -1942,7 +1942,9 @@
         "domain_intelligence-design-intelligence-hf-tencent-hy4-1-flash-learnings-core-invariants",
         "domain_intelligence-design-intelligence-mohamedrejeb-compose-rich-editor-core-invariants",
         "domain_intelligence-design-intelligence-mohamedrejeb-compose-rich-editor-learnings-core-invariants",
-        "DOM-F-C6777A90"
+        "DOM-F-C6777A90",
+        "domain_intelligence-design-intelligence-sheprd-labs-sheprd-core-invariants",
+        "domain_intelligence-design-intelligence-sheprd-labs-sheprd-learnings-core-invariants"
       ]
     },
     "G": {
@@ -10635,8 +10637,8 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-learnings-architecture-intelligence-zulip-zulip-learnings-core-invar.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "64bb24bf47afdde4072dfbc6fcf678556988a3985f93a66c5a78a1c34cdb0d2f",
-      "created_at": "2026-12-26T04:49:58.427Z"
+      "content_hash": "911baaedc714f4ef2131483d67be500648591851c91efacc03c184f35601111c",
+      "created_at": "2026-12-26T05:07:03.706Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -85916,8 +85918,8 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-zseven-w-openpencil-learnings-quality-verification-intelligence-zseven-w-openpen.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "4c9dbd99b3649154b53fb8f9a074a888feca53b0aa4801c337873c09f5bc5635",
-      "created_at": "2026-12-26T04:49:55.980Z"
+      "content_hash": "9f76e5bf6f000b9ac4e8812b7b3fd30e2ba9a970c7b246ae2fd04c04b8e9e4e0",
+      "created_at": "2026-12-26T05:07:00.783Z"
     },
     "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar": {
       "record_id": "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar",
@@ -87738,6 +87740,24 @@
       "confidence": 0.6,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-26T04:35:43.111Z"
+    },
+    "domain_intelligence-design-intelligence-sheprd-labs-sheprd-core-invariants": {
+      "record_id": "domain_intelligence-design-intelligence-sheprd-labs-sheprd-core-invariants",
+      "domain_letter": "F",
+      "title": "Design Intelligence: sheprd-labs/sheprd Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-sheprd-labs-sheprd-design-intelligence-sheprd-labs-sheprd-core-invariants.md",
+      "repository": "sheprd-labs/sheprd",
+      "content_hash": "d49e91400f411519399bbe679bcccafedb52dc42c87bce7fd1cca75e8b5abebd",
+      "created_at": "2026-12-26T05:06:44.407Z"
+    },
+    "domain_intelligence-design-intelligence-sheprd-labs-sheprd-learnings-core-invariants": {
+      "record_id": "domain_intelligence-design-intelligence-sheprd-labs-sheprd-learnings-core-invariants",
+      "domain_letter": "F",
+      "title": "Design Intelligence: sheprd-labs-sheprd-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-sheprd-labs-sheprd-learnings-design-intelligence-sheprd-labs-sheprd-learnings-co.md",
+      "repository": "sheprd-labs-sheprd-learnings",
+      "content_hash": "2e516ce1c78d0fedb5419205de5b4c9676875431ec15c956392378647e9222ed",
+      "created_at": "2026-12-26T05:06:56.861Z"
     }
   }
 }

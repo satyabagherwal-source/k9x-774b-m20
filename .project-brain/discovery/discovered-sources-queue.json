@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-26T04:49:52.275Z",
+  "updated_at": "2026-12-26T05:06:55.612Z",
   "stats": {
-    "total_discovered": 22942,
-    "approved_pending_harvest": 21820,
+    "total_discovered": 22957,
+    "approved_pending_harvest": 21835,
     "harvested_count": 0,
     "rejected_count": 1122,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 21766,
+      "COMMUNITY_AND_EXPERT": 21781,
       "OFFICIAL_DOCUMENTATION": 692,
       "STANDARDS_AND_SPECIFICATIONS": 262,
       "ENGINEERING_BLOGS": 16,
@@ -496902,6 +496902,336 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dosco-deeporg-learnings.md",
         "fileName": "dosco-deeporg-learnings.md"
+      }
+    },
+    "SRC-3262DC2D5471": {
+      "id": "SRC-3262DC2D5471",
+      "url": "https://github.com/sheprd-labs/sheprd",
+      "title": "https://github.com/sheprd-labs/sheprd",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-26T05:06:50.676Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/sheprd-labs-sheprd-learnings.md",
+        "fileName": "sheprd-labs-sheprd-learnings.md"
+      }
+    },
+    "SRC-DE025606B37E": {
+      "id": "SRC-DE025606B37E",
+      "url": "https://$it/",
+      "title": "https://$it/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-26T05:06:50.987Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/sheprd-labs-sheprd-learnings.md",
+        "fileName": "sheprd-labs-sheprd-learnings.md"
+      }
+    },
+    "SRC-B0057DB0C29A": {
+      "id": "SRC-B0057DB0C29A",
+      "url": "https://github.com/login/device",
+      "title": "https://github.com/login/device",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-26T05:06:51.346Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/sheprd-labs-sheprd-learnings.md",
+        "fileName": "sheprd-labs-sheprd-learnings.md"
+      }
+    },
+    "SRC-B90EAF9E4D23": {
+      "id": "SRC-B90EAF9E4D23",
+      "url": "https://github.com/apps/herdr-ui/installations/new",
+      "title": "https://github.com/apps/herdr-ui/installations/new",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-26T05:06:51.649Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/sheprd-labs-sheprd-learnings.md",
+        "fileName": "sheprd-labs-sheprd-learnings.md"
+      }
+    },
+    "SRC-E9CDCD93E3FE": {
+      "id": "SRC-E9CDCD93E3FE",
+      "url": "https://github.com/settings/apps/authorizations",
+      "title": "https://github.com/settings/apps/authorizations",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-26T05:06:51.951Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/sheprd-labs-sheprd-learnings.md",
+        "fileName": "sheprd-labs-sheprd-learnings.md"
+      }
+    },
+    "SRC-9672523398CE": {
+      "id": "SRC-9672523398CE",
+      "url": "https://$host/login/device/code",
+      "title": "https://$host/login/device/code",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-26T05:06:52.272Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/sheprd-labs-sheprd-learnings.md",
+        "fileName": "sheprd-labs-sheprd-learnings.md"
+      }
+    },
+    "SRC-D0C4E15B54C8": {
+      "id": "SRC-D0C4E15B54C8",
+      "url": "https://$host/login/oauth/access_token",
+      "title": "https://$host/login/oauth/access_token",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-26T05:06:52.595Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/sheprd-labs-sheprd-learnings.md",
+        "fileName": "sheprd-labs-sheprd-learnings.md"
+      }
+    },
+    "SRC-88B170ABF180": {
+      "id": "SRC-88B170ABF180",
+      "url": "https://$host/api/v3/user",
+      "title": "https://$host/api/v3/user",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-26T05:06:53.044Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/sheprd-labs-sheprd-learnings.md",
+        "fileName": "sheprd-labs-sheprd-learnings.md"
+      }
+    },
+    "SRC-415D1411C0EA": {
+      "id": "SRC-415D1411C0EA",
+      "url": "https://github.com/sheprd-labs/sheprd/issues",
+      "title": "https://github.com/sheprd-labs/sheprd/issues",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-26T05:06:53.351Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/sheprd-labs-sheprd-learnings.md",
+        "fileName": "sheprd-labs-sheprd-learnings.md"
+      }
+    },
+    "SRC-A58D5F03D38F": {
+      "id": "SRC-A58D5F03D38F",
+      "url": "https://greptile-static-assets.s3.amazonaws.com/badges/Security.svg?v=2",
+      "title": "https://greptile-static-assets.s3.amazonaws.com/badges/Security.svg?v=2",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-26T05:06:53.660Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/sheprd-labs-sheprd-learnings.md",
+        "fileName": "sheprd-labs-sheprd-learnings.md"
+      }
+    },
+    "SRC-56C2D0FFD3D7": {
+      "id": "SRC-56C2D0FFD3D7",
+      "url": "https://github.com/sheprd-labs/sheprd/commit/cb5f17abb68f513c287ed3c5131203a407fa4482",
+      "title": "https://github.com/sheprd-labs/sheprd/commit/cb5f17abb68f513c287ed3c5131203a407fa4482",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-26T05:06:53.984Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/sheprd-labs-sheprd-learnings.md",
+        "fileName": "sheprd-labs-sheprd-learnings.md"
+      }
+    },
+    "SRC-C42D787D4919": {
+      "id": "SRC-C42D787D4919",
+      "url": "https://www.greptile.com/",
+      "title": "https://www.greptile.com/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-26T05:06:54.284Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/sheprd-labs-sheprd-learnings.md",
+        "fileName": "sheprd-labs-sheprd-learnings.md"
+      }
+    },
+    "SRC-52FA1050D59F": {
+      "id": "SRC-52FA1050D59F",
+      "url": "https://app.greptile.com/api/retrigger?id=139248685&amp%3Bsig=d7ba923c60de3dc173fffaac6b5257cb8b6628fcb2d31aadd480dbb97d0e6396",
+      "title": "https://app.greptile.com/api/retrigger?id=139248685&amp%3Bsig=d7ba923c60de3dc173fffaac6b5257cb8b6628fcb2d31aadd480dbb97d0e6396",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-26T05:06:54.587Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/sheprd-labs-sheprd-learnings.md",
+        "fileName": "sheprd-labs-sheprd-learnings.md"
+      }
+    },
+    "SRC-8908C1A3B939": {
+      "id": "SRC-8908C1A3B939",
+      "url": "https://app.greptile.com/-/switch-tenant?tenant=penso&amp%3Bnext=%2Fsheprd-labs%2Fsheprd%2Fpull%2F2234&amp%3Butm_source=greptile_review&amp%3Butm_medium=github&amp%3Butm_campaign=view_in_greptile",
+      "title": "https://app.greptile.com/-/switch-tenant?tenant=penso&amp%3Bnext=%2Fsheprd-labs%2Fsheprd%2Fpull%2F2234&amp%3Butm_source=greptile_review&amp%3Butm_medium=github&amp%3Butm_campaign=view_in_greptile",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-26T05:06:55.173Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/sheprd-labs-sheprd-learnings.md",
+        "fileName": "sheprd-labs-sheprd-learnings.md"
+      }
+    },
+    "SRC-333EE4EE294A": {
+      "id": "SRC-333EE4EE294A",
+      "url": "https://greptile-sta/",
+      "title": "https://greptile-sta/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-26T05:06:55.612Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/sheprd-labs-sheprd-learnings.md",
+        "fileName": "sheprd-labs-sheprd-learnings.md"
       }
     }
   }

@@ -6242,3 +6242,7 @@ https://github.com/authelia/authelia
 # --- Automatically Discovered by AI Scout Engine [2026-12-26T02:45:51.360Z] ---
 # [HUGGINGFACE-AI-MODELS] ISTA-DASLab/NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-GGUF (3910 score) - Verified Hugging Face Model: ISTA-DASLab/NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-
 https://huggingface.co/ISTA-DASLab/NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-GGUF
+
+# --- Automatically Discovered by AI Scout Engine [2026-12-26T05:06:29.338Z] ---
+# [HIGH-PERF-SYSTEMS] sheprd-labs/sheprd (1670 score) - Native client for Herdr on macOS, Linux, and Windows, built with Rust and GPUI. 
+https://github.com/sheprd-labs/sheprd

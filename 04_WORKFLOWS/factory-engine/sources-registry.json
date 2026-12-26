@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-26T04:49:51.436Z",
-    "lastVerified": "2026-12-26T04:49:51.436Z",
+    "lastChecked": "2026-12-26T05:06:50.203Z",
+    "lastVerified": "2026-12-26T05:06:50.203Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -89,9 +89,9 @@
   "stakater-reloader": {
     "name": "Reloader",
     "officialUrl": "https://github.com/stakater/Reloader",
-    "lastChecked": "2026-12-24T21:43:12.156Z",
+    "lastChecked": "2026-12-26T05:06:42.660Z",
     "revisionIdentifier": "627abc28",
-    "lastVerified": "2026-12-24T21:43:12.156Z"
+    "lastVerified": "2026-12-26T05:06:42.660Z"
   },
   "gravitl-netmaker": {
     "name": "netmaker",
@@ -202,8 +202,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-26T04:07:02.524Z",
-    "lastVerified": "2026-12-26T04:07:02.524Z",
+    "lastChecked": "2026-12-26T05:06:50.193Z",
+    "lastVerified": "2026-12-26T05:06:50.193Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -1437,9 +1437,9 @@
   "lunasec-io-lunasec": {
     "name": "lunasec",
     "officialUrl": "https://github.com/lunasec-io/lunasec",
-    "lastChecked": "2026-12-25T21:52:46.960Z",
+    "lastChecked": "2026-12-26T05:06:45.609Z",
     "revisionIdentifier": "c6bb0762",
-    "lastVerified": "2026-12-25T21:52:46.960Z"
+    "lastVerified": "2026-12-26T05:06:45.609Z"
   },
   "seaql-sea-orm": {
     "name": "sea-orm",
@@ -6377,9 +6377,9 @@
   "postgresml-postgresml": {
     "name": "postgresml",
     "officialUrl": "https://github.com/postgresml/postgresml",
-    "lastChecked": "2026-12-24T19:08:30.494Z",
+    "lastChecked": "2026-12-26T05:06:47.835Z",
     "revisionIdentifier": "caf2b6cc",
-    "lastVerified": "2026-12-24T19:08:30.494Z"
+    "lastVerified": "2026-12-26T05:06:47.835Z"
   },
   "graphprotocol-graph-node": {
     "name": "graph-node",
@@ -10279,5 +10279,36 @@
     "lastChecked": "2026-12-26T04:49:38.827Z",
     "revisionIdentifier": "10ea2798",
     "lastVerified": "2026-12-26T04:49:38.827Z"
+  },
+  "scrapy-plugins-scrapy-splash": {
+    "name": "scrapy-splash",
+    "officialUrl": "https://github.com/scrapy-plugins/scrapy-splash",
+    "lastChecked": "2026-12-26T05:06:37.588Z",
+    "revisionIdentifier": "72a87882",
+    "lastVerified": "2026-12-26T05:06:37.588Z"
+  },
+  "oblador-hush": {
+    "name": "hush",
+    "officialUrl": "https://github.com/oblador/hush",
+    "lastChecked": "2026-12-26T05:06:40.044Z",
+    "revisionIdentifier": "255cb1df",
+    "lastVerified": "2026-12-26T05:06:40.044Z"
+  },
+  "sheprd-labs-sheprd": {
+    "name": "sheprd-labs/sheprd",
+    "officialUrl": "https://github.com/sheprd-labs/sheprd",
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-26T05:06:40.660Z",
+    "lastVerified": "2026-12-26T05:06:40.660Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-sheprd-labs-sheprd",
+    "contentHash": "39fc3af39985f0115194f4c17ff29011d0bb9368748df82f9fffc00e7a3be714",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 15,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   }
 }

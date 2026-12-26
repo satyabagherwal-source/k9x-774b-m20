@@ -25111,5 +25111,20 @@
     "downloads": 114542,
     "qualityScore": 3910,
     "discoveredAt": "2026-12-26T02:43:43.380Z"
+  },
+  {
+    "name": "sheprd",
+    "fullName": "sheprd-labs/sheprd",
+    "url": "https://github.com/sheprd-labs/sheprd",
+    "type": "github",
+    "domain": "high-perf-systems",
+    "description": "Native client for Herdr on macOS, Linux, and Windows, built with Rust and GPUI. View terminal sessions, workspaces, Git worktrees, and agent activity through your local Herdr daemon.",
+    "stars": 2501,
+    "forks": 233,
+    "openIssues": 203,
+    "language": "Rust",
+    "qualityScore": 1670,
+    "verifiedOrg": false,
+    "discoveredAt": "2026-12-26T05:04:13.822Z"
   }
 ]

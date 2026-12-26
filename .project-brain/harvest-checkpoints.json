@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-26T04:49:47.041Z",
+  "last_updated": "2026-12-26T05:06:43.340Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -23579,6 +23579,21 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2026-12-26T02:45:58.557Z"
+    },
+    "sheprd-labs/sheprd": {
+      "repository": "sheprd-labs/sheprd",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-github-sheprd-labs-sheprd",
+      "content_hash": "39fc3af39985f0115194f4c17ff29011d0bb9368748df82f9fffc00e7a3be714",
+      "verified_at": "2026-12-26T05:06:43.339Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-12-26T05:06:43.339Z"
     }
   },
   "repos": {
