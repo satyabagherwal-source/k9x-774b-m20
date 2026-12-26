@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-26T05:51:01.562Z",
-    "lastVerified": "2026-12-26T05:51:01.562Z",
+    "lastChecked": "2026-12-26T06:10:04.348Z",
+    "lastVerified": "2026-12-26T06:10:04.348Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -202,8 +202,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-26T05:06:50.193Z",
-    "lastVerified": "2026-12-26T05:06:50.193Z",
+    "lastChecked": "2026-12-26T06:10:04.338Z",
+    "lastVerified": "2026-12-26T06:10:04.338Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -422,9 +422,9 @@
   "kubernetes-sigs-aws-load-balancer-controller": {
     "name": "aws-load-balancer-controller",
     "officialUrl": "https://github.com/kubernetes-sigs/aws-load-balancer-controller",
-    "lastChecked": "2026-12-24T22:49:25.857Z",
+    "lastChecked": "2026-12-26T06:09:56.837Z",
     "revisionIdentifier": "a506c47a",
-    "lastVerified": "2026-12-24T22:49:25.857Z"
+    "lastVerified": "2026-12-26T06:09:56.837Z"
   },
   "smallstep-cli": {
     "name": "cli",
@@ -1718,8 +1718,8 @@
     "officialUrl": "https://github.com/cilium/cilium",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-25T22:45:09.624Z",
-    "lastVerified": "2026-12-25T22:45:09.624Z",
+    "lastChecked": "2026-12-26T06:09:59.343Z",
+    "lastVerified": "2026-12-26T06:09:59.343Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-cilium-cilium",
@@ -3954,9 +3954,9 @@
   "chmln-sd": {
     "name": "sd",
     "officialUrl": "https://github.com/chmln/sd",
-    "lastChecked": "2026-12-24T06:29:32.572Z",
+    "lastChecked": "2026-12-26T06:09:49.346Z",
     "revisionIdentifier": "44febdf8",
-    "lastVerified": "2026-12-24T06:29:32.572Z"
+    "lastVerified": "2026-12-26T06:09:49.346Z"
   },
   "hf-openai-whisper-large-v3": {
     "name": "openai/whisper-large-v3",
@@ -6650,12 +6650,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "duckdb-duckdb": {
-    "name": "duckdb/duckdb",
+    "name": "duckdb",
     "officialUrl": "https://github.com/duckdb/duckdb",
     "sourceType": "github",
     "technology": "C++",
-    "lastChecked": "2026-12-24T20:13:37.400Z",
-    "lastVerified": "2026-12-24T20:13:37.400Z",
+    "lastChecked": "2026-12-26T06:10:01.853Z",
+    "lastVerified": "2026-12-26T06:10:01.853Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-duckdb-duckdb",
@@ -6664,7 +6664,8 @@
     "recentFixesCount": 9,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "0a7e8df5"
   },
   "alexpasmantier-television": {
     "name": "television",
@@ -10355,5 +10356,19 @@
     "lastChecked": "2026-12-26T05:50:42.855Z",
     "revisionIdentifier": "67e3ee9a",
     "lastVerified": "2026-12-26T05:50:42.855Z"
+  },
+  "jina-ai-reader": {
+    "name": "reader",
+    "officialUrl": "https://github.com/jina-ai/reader",
+    "lastChecked": "2026-12-26T06:09:52.031Z",
+    "revisionIdentifier": "a9c8d46c",
+    "lastVerified": "2026-12-26T06:09:52.031Z"
+  },
+  "rechsteiner-parchment": {
+    "name": "Parchment",
+    "officialUrl": "https://github.com/rechsteiner/Parchment",
+    "lastChecked": "2026-12-26T06:09:54.270Z",
+    "revisionIdentifier": "dfb23ea5",
+    "lastVerified": "2026-12-26T06:09:54.270Z"
   }
 }
