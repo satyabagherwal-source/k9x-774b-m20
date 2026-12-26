@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261224-7GCH",
-    "timestamp": "2026-12-24T03:30:23.489Z",
-    "repository": "dathere/qsv",
-    "learningId": "learn-github-dathere-qsv",
-    "contentHash": "16c3909468007e42ad23d4bcaebd58307c0265a74995f605e57e0d443e7b9279",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261224-UC9R",
-    "timestamp": "2026-12-24T03:48:11.295Z",
-    "repository": "inclusionAI/AntOmniEvo",
-    "learningId": "learn-github-inclusionai-antomnievo",
-    "contentHash": "5ab15a26ee0d1f57a42829e0b43378933a90cf33b3fd4c2aff4638f9f74ff7f5",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261224-UERC",
-    "timestamp": "2026-12-24T03:48:14.520Z",
-    "repository": "google/electra-base-discriminator",
-    "learningId": "learn-huggingface-google-electra-base-discriminator",
-    "contentHash": "694484e893f5220dd8887b4eb9fbecd9c768dea294e6bc20b91707fdfa5656f7",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261224-UK93",
     "timestamp": "2026-12-24T03:48:21.639Z",
     "repository": "keybase/client",
@@ -7490,6 +7445,51 @@
     "repository": "databendlabs/databend",
     "learningId": "learn-github-databendlabs-databend",
     "contentHash": "e77395ee6faf0a336867a2113b3bbbc7f564e48a0bf89f79da77465395b4136c",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261226-ZMMF",
+    "timestamp": "2026-12-26T18:23:26.535Z",
+    "repository": "orcarouter/OrcaSAQ-2-27B",
+    "learningId": "learn-huggingface-orcarouter-orcasaq-2-27b",
+    "contentHash": "3882dc48ce5d92c4cfce18bc8861ee638d5aee2dc44596d14aff548d7711d1ba",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261226-ZOCZ",
+    "timestamp": "2026-12-26T18:23:28.787Z",
+    "repository": "fallow-rs/fallow",
+    "learningId": "learn-github-fallow-rs-fallow",
+    "contentHash": "c2c8097145e8714a1ac7e8aa0496d3e2aeb89abf5f27d08b3cfd6dabf2246bbc",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261226-ZXS1",
+    "timestamp": "2026-12-26T18:23:40.993Z",
+    "repository": "paradedb/paradedb",
+    "learningId": "learn-github-paradedb-paradedb",
+    "contentHash": "05b24b808a5a7d6a059ee5b606371c9ac275d92e157c26fefa0d664a9e684666",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

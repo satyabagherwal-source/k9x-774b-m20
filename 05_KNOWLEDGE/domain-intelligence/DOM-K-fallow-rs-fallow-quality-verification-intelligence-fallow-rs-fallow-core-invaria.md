@@ -4,24 +4,24 @@
 {
   "source_repository": "fallow-rs/fallow",
   "source_url": "https://github.com/fallow-rs/fallow",
-  "source_version": "d7131633",
+  "source_version": "1ebc336e",
   "license": "MIT",
-  "timestamp": "2026-12-23T22:37:50.564Z",
+  "timestamp": "2026-12-26T18:23:29.162Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-fallow-rs-fallow",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [fallow-rs/fallow](https://github.com/fallow-rs/fallow) (Revision: `d7131633`).  
-> **License**: MIT | **Timestamp**: `2026-12-23T22:37:50.564Z`  
+> **Provenance**: Harvested from [fallow-rs/fallow](https://github.com/fallow-rs/fallow) (Revision: `1ebc336e`).  
+> **License**: MIT | **Timestamp**: `2026-12-26T18:23:29.162Z`  
 > **Learning ID**: `learn-github-fallow-rs-fallow`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain K (Quality & Verification Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), B (Product Intelligence), F (Design Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 65%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence)
+- **Confidence Rating**: 53%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from fallow-rs/fallow:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/fallow-rs-fallow-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/fallow-rs/fallow](https://github.com/fallow-rs/fallow))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-23T22:37:48.268Z  
+> **Harvest Timestamp**: 2026-12-26T18:23:27.087Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Keep TypeScript and JavaScript codebases clean without reading every line. Catches dead code, duplication, architecture rule violations, import cycles, complexity hotspots, styling drift, and weak tests. Gates PRs and guides coding agents.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 5584 stars
+- **Stars / Engagement**: 5600 stars
 
 ---
 
@@ -441,6 +441,8 @@ fn create_guard_fixture() -> GuardFixture {
             callees: Vec::new(),
             specifiers: Vec::new(),
             allow_names: Vec::new(),
+            deny_names: Vec::new(),
+            match_subpaths: true,
             effects: vec![EffectKind::Network],
             exports: Vec::new(),
             factories: Vec::new(),
@@ -580,10 +582,7 @@ fn create_suppression_inventory_fixture() -> WarmEngineFixture {
     }
 
     let fixture = EngineFixture {
-        _temp_dir: temp_dir,
-        root,
-    };
-    let session = load_session(&fixture.root
+        _temp_dir: temp_
 ```
 
 ### Core Architecture Module: `crates/cli/src/agent_install/hooks.rs`
@@ -693,6 +692,7 @@ fn hook_options(ctx: &Ctx, agent: HookAgentArg, dry_run: bool) -> SetupHooksOpti
         }),
         home: ctx.home.as_deref(),
         strict: ctx.strict,
+        local_only: ctx.local_only,
     }
 }
 
@@ -820,20 +820,14 @@ fn gate_steps(
     let handler = StepReport::new(Some(harness), Step::Hooks, settings_status, ctx.scope())
         .path(ctx, &gate.settings_path)
         .detail(handler_detail);
-    let (script_status, reason) = match gate.script_outcome {
-        ScriptOutcome::Created | ScriptOutcome::Updated => (StepStatus::Written, None),
-        ScriptOutcome::Removed => (StepStatus::Removed, None),
-        ScriptOutcome::Unchanged | ScriptOutcome::NotPresent => (StepStatus::Unchanged, None),
-        ScriptOutcome::UserEditedPreserved => (StepStatus::Refused, Some(Reason::UserEdited)),
+    let script_status = match gate.script_outcome {
+        ScriptOutcome::Created | ScriptOutcome::Updated => StepStatus::Written,
+        ScriptOutcome::Removed => StepStatus::Removed,
+        ScriptOutcome::Unchanged | ScriptOutcome::NotPresent => StepStatus::Unchanged,
     };
-    let mut script = StepReport::new(Some(harness), Step::Hooks, script_status, ctx.scope())
+    let script = StepReport::new(Some(harness), Step::Hooks, script_status, ctx.scope())
         .path(ctx, &gate.script_path)
         .detail("gate script");
-    if matches!(gate.script_outcome, ScriptOutcome::UserEditedPreserved) {
-        script.detail =
-            Some("modified or not fallow-generated; pass --force to replace it".to_string());
-    }
-    script.reason = reason;
     vec![handler, script]
 }
 
@@ -852,7 +846,13 @@ fn routing_block_step(ctx: &Ctx, harness: Harness, block: &AgentsBlockReport) ->
         }
         _ => "routing block".to_string(),
     };
-    let mut step = StepReport::new(Some(harness), Step::Hooks, status
+    let mut step = StepReport::new(Some(harness), Step::Hooks, status, Scope::Shared)
+        .path(ctx, &block.path)
+        .detail(detail);
+    step.reason = reason;
+    step
+}
+
 ```
 
 ### Core Architecture Module: `crates/cli/src/cli_hooks/hook_runtime.rs`
@@ -1283,6 +1283,14 @@ pub enum HooksCli {
         #[arg(long, help_heading = "Gates")]
         no_strict: bool,
 
+        /// With `--target agent` (project scope), restrict the commit gate script to the project's own fallow install (`node_modules/.bin/fallow` or Yarn PnP) and block if it is missing instead of falling back to `PATH`. Reinstalling without this flag keeps the script's current setting.
+        #[arg(long, help_heading = "Gates", conflicts_with = "no_local_only")]
+        local_only: bool,
+
+        /// With `--target agent`, allow the commit gate script to fall back to `fallow` on `PATH`.
+        #[arg(long, help_heading = "Gates")]
+        no_local_only: bool,
+
         /// With `--target git`, run `fallow config baselines prune` before the audit and stage any updated baseline files. A failed prune never blocks the commit, though pruning runs a full-project analysis on each commit.
         ///
         /// Skipped if the working tree has unstaged or untracked changes, or for partial commits with explicit paths.
@@ -1416,7 +1424,6 @@ fn push_gate_entries(
         ScriptOutcome::Updated => HookActionOutcome::Updated,
         ScriptOutcome::Unchanged => HookActionOutcome::Unchanged,
         ScriptOutcome::Removed => HookActionOutcome::Removed,
-        ScriptOutcome::UserEditedPreserved => HookActionOutcome::UserEditedPreserved,
         ScriptOutcome::NotPresent => HookActionOutcome::NotPresent,
     };
     entries.push(HookActionEntry {
@@ -1460,29 +1467,7 @@ fn agent_hooks_envelope(
     report: &setup_hooks::Report,
 ) -> HooksActionOutput {
     let mut entries = Vec::new();
-    if let Some(claude) = &report.claude {
-        push_gate_entries(
-            &mut entries,
-            HookActionSurface::Claude,
-            root,
-            claude,
-            dry_run,
-            mode,
-        );
-    }
-    if let Some(grok) = &report.grok {
-        push_gate_entries(
-            &mut entries,
-            HookActionSurface::Grok,
-            root,
-            grok,
-            dry_run,
-            mode,
-        );
-    }
-    if let Some(codex) = &report.codex {
-        push_gate_entries(
-  
+    if let Some(claude) = &report.cl
 ```
 
 ### Core Architecture Module: `crates/cli/src/init_git_hook_location.rs`
@@ -1650,7 +1635,7 @@ pub fn resolve_file_inputs(root: &Path, files: &[PathBuf], quiet: bool) -> Vec<P
         .collect();
     if !quiet {
         for (original, path) in missing_file_inputs(files, &resolved) {
-            eprintln!(
+            errln!(
                 "Warning: --file '{}' (resolved to '{}') was not found in the project",
                 original.display(),
                 path.display()
@@ -1763,12 +1748,14 @@ mod script;
 pub mod user_launcher;
 use render::posix_single_quote;
 #[cfg(test)]
-pub use render::{FALLOW_GATE_SCRIPT, render_gate_script, rendered_gate_script};
 pub use render::{
-    GateScope, is_generated_gate_script, is_strict_gate_script, is_unmodified_gate_script,
-    is_user_scope_gate_script, render_event_script,
+    FALLOW_GATE_SCRIPT, render_gate_script, render_local_only_gate_script, rendered_gate_script,
 };
-pub use script::strict_choice;
+pub use render::{
+    GateScope, is_generated_gate_script, is_local_only_gate_script, is_strict_gate_script,
+    is_unmodified_gate_script, is_user_scope_gate_script, render_event_script,
+};
+pub use script::{local_only_choice, strict_choice};
 
 /// Static content of `.claude/settings.json` when no prior file exists.
 pub const CLAUDE_SETTINGS_DEFAULT: &str = include_str!("setup_hooks/settings.json");
@@ -1870,11 +1857,11 @@ fn run_setup_hooks_with_label(opts: &SetupHooksOptions<'_>, command_label: &str)
             ExitCode::SUCCESS
         }
         Ok(None) => {
-            eprintln!("No agent hooks found. Pass --agent claude, --agent codex, or --agent grok.");
+            errln!("No agent hooks found. Pass --agent claude, --agent codex, or --agent grok.");
             crate::exit_codes::exit_invalid_input()
         }
         Err(msg) => {
-            eprintln!("{msg}");
+            errln!("{msg}");
             crate::exit_codes::exit_invalid_input()
         }
     }
@@ -1919,8 +1906,7 @@ struct Plan {
 }
 
 #[derive(Debug)]
-struct CodexTargets {
-    /// `None` under `--user`: the routing block lives in th
+st
 ```
 
 
@@ -1929,11 +1915,11 @@ struct CodexTargets {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #7478** (2026-12-23): **audit: a new finding is inherited after a change of only the code layout or a string escape**
-  *Symptoms*: `fallow audit` skips the analysis of the base when each changed JS/TS file has the same tokens and the same syntax tree at both sides. The findings of the current files then count as the findings of the base. Some rules read data that is not in the tokens or the tree. For these rules, the audit can report a new finding as inherited, and the `new-only` gate passes.  This was already so before #7473. That pull request adds the comparison of the syntax trees and does not alter these two cases.  ## Case 1: the layout changes the line count of a clone  1. Set `duplication.minTokens` to 20 and `duplication.minLines` to 3. 2. Put the same function on one line in `src/p/a.js` and in `src/q/a.js`. Commit. 3. Put each statement of the two functions on its own line. Commit. 4. Run `fallow audit --base HEAD~1 --format json --quiet`.  `fallow duplication` reports no clone at the base and one clone at the head. The audit reports `duplication_introduced: 0` and `duplication_inherited: 1`.  ## Case 2: an escape in an import source  1. Commit this `src/index.ts`:     ```ts    import { loadRemote } from '@module-federation/runtime';    loadRemote('checkout/Button');    import 'checkout/Widget';    ```  2. Replace the first `@` with `\x40`. Commit. 3. Run `fallow audit --base HEAD~1`.  The base has no finding. The head has one `unlisted-dependency` finding for `checkout`, because the check for module federation reads the raw source text. The audit reports the finding as inherited, and the verdi
+- **Issue #7707** (2026-12-26): **facts.imports: deduplicate dynamic import rows expanded from local loader helpers**
+  *Symptoms*: ### Problem  `facts.imports` emits multiple rows at the same `(path, line, col, source)` when a module calls a local dynamic-import loader helper more than once.  The extractor expands each call site of a local loader helper into a separate `dynamic_imports` entry with the same expression span and that call site's destructured names. `collect_runtime_import_facts` in `crates/engine/src/graph_queries.rs` emits one row per entry instead of grouping entries that share a non-empty span and source.  ### Example  ```ts async function loadAnalytics() {   return import('./analytics-signals'); }  export async function a() {   const { normalizeLedger } = await loadAnalytics();   return normalizeLedger(); }  export async function b() {   const { normalizeSignals } = await loadAnalytics();   return normalizeSignals(); } ```  Querying `facts.imports` for `src/lib/loader.ts` returns two `dynamic` rows at the same line and column with separate `names` arrays instead of one row with the merged imported names.  ### Expected behavior  Group `dynamic` rows in `collect_runtime_import_facts` by non-empty `(span.start, span.end, source)`:  - Merge distinct destructured names into one `names` array. - Keep `["*"]` when any call site uses whole-module access (empty `destructured_names`).
 
-- **Issue #7462** (2026-12-23): **A Sass block resolves `@use` to a script when the stylesheet is missing**
-  *Symptoms*: ### Problem  A Sass block in a Vue or Svelte file can resolve `@use` to a script. The missing stylesheet then gives no `unresolved-import`, and the script counts as used.  ### Reproduction  Version: 4.0.0-rc.1. The project has no `src/theme.scss`.  - `package.json`: `{"name":"x","private":true,"main":"src/index.ts","dependencies":{"vue":"3","sass":"1"}}` - `tsconfig.json`: `{"compilerOptions":{"paths":{"@/*":["./src/*"]}}}` - `src/index.ts`: `import App from "./App.vue"; console.log(App)` - `src/App.vue`: `<template><p/></template><style lang="scss">@use "@/theme";</style>` - `src/theme.js`: `export const t=1`  Run `fallow dead-code --format json --quiet --no-cache --report-only`.  **Actual:** no finding for `@/theme`, and no finding for `src/theme.js`.  **Expected:** `unresolved-import` for `@/theme` in `src/App.vue`, and `unused-file` for `src/theme.js`.  ### Cause (from the source, not confirmed with a change)  `resolve_resolved_specifier` in `crates/graph/src/resolve/specifier.rs` rejects a script target only when the style kind is `StyleImport::None` in a `.scss` or `.sass` file. A Sass block has the kind `StyleImport::Sass`, so the check does not run.  A fix must keep `@use` of an installed package whose `main` is a script.  ## Decision: not planned  No project with this case is known. It needs a missing stylesheet and a script with the same name in the same directory. Open it again when a real project has this problem. 
+- **Issue #7664** (2026-12-25): **typeof import() in a JSDoc comment does not credit the exports of the module**
+  *Symptoms*: In a JavaScript file, a JSDoc comment with `/** @type {typeof import("./a.js")} */` uses every export of `a.js`.  ### Current behavior Fallow reports each export of `a.js` as `unused-export`, and `fallow fix` offers to remove them.  ### Expected behavior The JSDoc `typeof import("./a.js")` form credits the exports of `a.js`, matching the TypeScript form (`let whole: typeof import("./a.js")`), which credits the exports since #7602.  Note: a JSDoc type that names one export (`typeof import("./a.js").name`) already credits that export.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1950,556 +1936,778 @@ struct CodexTargets {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2612b6f6` (2026-12-23)
-**Commit Message**: fix!: exit 2 for an unwritten report file, a minTokens of 0 and an invalid --since (#7426)
+### Incident Patch 1: `55135545` (2026-12-26)
+**Commit Message**: fix: harden code-config evaluation, graph queries, pagination, and LSP staleness (#7736)
 
-* fix(cli)!: exit 2 when the SARIF report file cannot be written
+* fix: harden code-config evaluation, graph queries, pagination, and LSP staleness
 
-`--sarif-file` printed a warning and kept exit code 0 or 1 when the write
-failed, so code scanning got no alerts from a green job. The run now exits 2
-and the report on stdout is complete, with `exit_code: 2`.
-
-`fallow security` now uses the same writer, so it prints its report too. A
-pipe that the reader closes early does not change the exit code, also for
-`--output-file`. The Action shows the messages of Fallow for exit code 2.
+Keep original workspace hints across custom rule execution and reject manifest drift or missing rule results. Track workspace lists in code-config memoization and run snapshots. Capture local extends chains (including symlinks) on code configs and retain failed evaluation inputs so LSP invalidates cached failures when missing files appear. Reconstruct glob-only files during base config replay and report unresolved comparisons when reconstruction fails. Propagate is_type_only for import type = require(...) and exclude OutOfThread URL references from dynamic import facts. Add a stable occurrence tie-breaker to trace_usage pagination cursors. Track hoisted ancestor node_modules declarations with unique absolute keys. Re-verify LSP document versions after code_lens spawn_blocking completes.
 
 Signed-off-by: Bart Waardenburg <[REDACTED_EMAIL]>
 
-* fix(duplication)!: refuse a minimum token count of 0
+* fix: harden worker source sync, base replay staging, extends snapshots, and LSP staleness
 
-With `minTokens: 0` the detector found no clone, so the duplication gate
-passed on every project. The flag, the config key, the MCP tools and the Node
-bindings now refuse the value. The language server ignores it and keeps the
-value of the config.
+Apply tracked-input error frames to the source code worker. Box WorkerError locati
 
-Signed-off-by: Bart Waardenburg <[REDACTED_EMAIL]>
-
-* fix(health)!: exit 2 for an invalid --since value
-
-A value such as `abc` gave a warning, a report without hotspots and exit code
-0. The CLI, the MCP tool and the Node bindings now refuse a value t
-
-**File**: `.agents/skills/fallow/references/cli/duplication.md` (modified, +1/-1)
+**File**: `crates/cli/tests/integration/snapshots/integration__trace_dependency_usage_tests__trace_dependency_usage_human.snap` (modified, +1/-1)
 ```diff
-@@ -16,7 +16,7 @@ By default, `fallow duplication` excludes two independent groups of files before
- | `--skip-rules` | `string` | - | Exclude these rules or groups (comma-separated, repeatable). Use a report rule code or a group. Valid names: suppressions, code-duplication, stale-suppression, invalid-suppression-marker. |
- | `--mode` | `exact\|structural\|loose` | - | Match exact tokens (default), local renames (structural) or all names and literals (loose) |
- | `--near` | `bool` | `false` | Enable function-scoped near-miss clone detection |
--| `--min-tokens` | `string` | - | Minimum token count for a clone group. Defaults to the config file value, or `50` if unset |
-+| `--min-tokens` | `string` | - | Minimum token count for a clone group, 1 or more. Defaults to the config file value, or `50` if unset |
- | `--min-lines` | `string` | - | Minimum line count for a clone group. Defaults to the config file value, or `5` if unset |
- | `--min-occurrences` | `string` | - | Minimum number of instances before reporting a clone group. Raise this to skip pair-only clones and focus on wider duplication. Defaults to the config file value, or `2` if unset |
- | `--skip-local` | `bool` | `false` | Report only the clone groups with instances in two or more directories |
+@@ -35,7 +35,7 @@ expression: "redact_paths(&output.stdout, &root)"
+     src/components/Badge.tsx:3:31  useSelector call via src/store/hooks.ts:useAppSelector
+     src/components/Counter.tsx:5:16  useSelector call via src/store/hooks.ts:useAppSelector
+     src/components/Counter.tsx:6:16  useSelector call via src/store/hooks.ts:useAppSelector
+-  Next page: --cursor v1.65623334313337366165393762313737007372632f636f6d706f6e656e74732f436f756e7465722e74737800360031360063616c6c0075736553656c6563746f72007372632f73746f72652f686f6f6b732e74733a75736541707053656c6563746f720075736541707053656c6563746f7200
++  Next page: --cursor v1.65623334313337366165393762313737007372632f636f6d706f6e656e74732f436f756e7465722e74737800360031360063616c6c0075736553656c6563746f72007372632f73746f72652f686f6f6b732e74733a75736541707053656c6563746f720075736541707053656c6563746f72000030
+ 
+   Files that import the users (depth 1, 4 file(s)):
+     [1] src/components/Badge.tsx
 ```
 
-**File**: `.claude/skills/fallow/references/cli/duplication.md` (modified, +1/-1)
+**File**: `crates/code-mode/src/protocol.rs` (modified, +2/-0)
 ```diff
-@@ -16,7 +16,7 @@ By default, `fallow duplication` excludes two independent groups of files before
- | `--skip-rules` | `string` | - | Exclude these rules or groups (comma-separated, repeatable). Use a report rule code or a group. Valid names: suppressions, code-duplication, stale-suppression, invalid-suppression-marker. |
- | `--mode` | `exact\|structural\|loose` | - | Match exact tokens (default), local renames (structural) or all names and literals (loose) |
- | `--near` | `bool` | `false` | Enable function-scoped near-miss clone detection |
--| `--min-tokens` | `string` | - | Minimum token count for a clone group. Defaults to the config file value, or `50` if unset |
-+| `--min-tokens` | `string` | - | Minimum token count for a clone group, 1 or more. Defaults to the config file value, or `50` if unset |
- | `--min-lines` | `string` | - | Minimum line count for a clone group. Defaults to the config file value, or `5` if unset |
- | `--min-occurrences` | `string` | - | Minimum number of instances before reporting a clone group. Raise this to skip pair-only clones and focus on wider duplication. Defaults to the config file value, or `2` if unset |
- | `--skip-local` | `bool` | `false` | Report only the clone groups with instances in two or more directories |
+@@ -226,6 +226,8 @@ pub enum WorkerPayload {
+         hint: Option<String>,
+         #[serde(default)]
+         location: Option<WireErrorLocation>,
++        #[serde(default)]
++        inputs: Option<WorkerInputs>,
+     },
+     Log {
+         level: String,
 ```
 
-**File**: `action/scripts/analyze.sh` (modified, +5/-0)
+**File**: `crates/code-mode/src/worker/fallow-code-worker.mjs` (modified, +34/-29)
 ```diff
-@@ -514,6 +514,11 @@ fi
-   if [ "$SARIF_WRITTEN" = true ] && [ -f "$SARIF_FILE" ]; then printf 'sarif=%s\n' "$SARIF_FILE"; fi
- } >> "$GITHUB_OUTPUT"
+@@ -863,6 +863,38 @@ async function handleEvalConfig(req, runtimeInfo) {
+     fs: Object.freeze(createFsApi(canonicalRoot, recordedFiles, recordedGlobs, isSealed)),
+   });
  
-+# Exit code 2 means that the run did not do all that it was asked. No gate
-+# states the reason, so show the messages of the CLI.
-+if [ "$REPORT_EXIT" = 2 ]; then
-+  replay_without_commands "$STDERR_FILE"
-+fi
- if [ "$REPORT_EXIT" != 0 ]; then
-   echo "::error::Fallow exited with code $REPORT_EXIT. Failed gates: ${GATE_FAILED_NAMES:-none}."
- fi
-```
-
-**File**: `action/tests/run.sh` (modified, +5/-0)
-```diff
-@@ -632,6 +632,7 @@ case "$1" in
-     printf '%s\n' "$FALLOW_CI_BASELINE" > "$PWD/ci-baseline"
-     printf 'coverage=%s\ncoverage-root=%s\n' "$FALLOW_COVERAGE" "$FALLOW_COVERAGE_ROOT" > "$PWD/coverage-env"
-     cat "$MOCK_GATE_ENVELOPE"
-+    if [ -n "${MOCK_STDERR:-}" ]; then printf '%s\n' "$MOCK_STDERR" >&2; fi
-     exit 1 ;;
- esac
- SH
-@@ -660,6 +661,7 @@ for code in 0 1 2 8 invalid; do
-     jq --argjson code "$code" '.exit_code = $code | .gate_outcomes = {"example":{"status":"fail","enforced":true}}' "$FIXTURES/duplication.json" > "$file"
-   fi
-   out=$(cd "$RUNNER_TMP" && PATH="$RUNNER_TMP/bin:$PATH" MOCK_GATE_ENVELOPE="$file" \
-+    MOCK_STDERR="Error: failed to write SARIF file" \
-     INPUT_COMMAND=architecture INPUT_REPORT_ONLY=true INPUT_FAIL_ON_FINDINGS=true INPUT_ONLY_RULES="cycles, policy-violation" INPUT_ROOT=. GITHUB_ENV="$RUNNER_TMP/env" GITHUB_OUTPUT="$RUNNER_TMP/output" \
-     bash "$DIR/../scripts/analyze.sh" 2>&1)
-   status=$?
-@@ -670,6 +672,9 @@ for code in 0 1 2 8 invalid; do
-   fi
-   assert_contains "$(cat "$RUNNER_TMP/argv")" "--fail-on-findings" "request warning promotion"
-   assert_contains "$(cat "$RUNNER_TMP/args")" "--report-only" "request report-only"
-+  if [ "$code" = 2 ]; then
-+    assert_contains "$out" "fallow: Error: failed to write SARIF file" "exit code 2 shows the reason: $(basename "$file")"
-+  fi
-   if [ "$code" = 0 ]; then
-     assert_contains "$(cat "$RUNNER_TMP/argv")" "--only-rules=cycles, policy-violation" "pass --only-rules as one argument"
-     assert_contains "$(cat "$RUNNER_TMP/output")" "findings=$(jq .summary.total_findings "$file")" "report total"
-```
-
-**File**: `changelog.d/test-exit-code-contract-min-tokens.md` (added, +3/-0)
-```diff
-@@ -0,0 +1,3 @@
-+### Breaking
++  async function collectInputs() {
++    const moduleEntries = [];
++    for (const modPath of [...trackedModules].toSorted()) {
++      try {
++        const bytes = await fsp.readFile(modPath);
++        moduleEntries.push({ path: modPath, sha256: sha256Hex(bytes) });
++      } catch {
++        moduleEntries.push({ path: modPath, sha256: null });
++      }
++    }
 +
-+- **A job that passed can now exit 2: `minTokens` is 0.** `duplication.minTokens: 0` and `fallow duplication --min-tokens 0` found no clone, so the duplication gate passed on every project. The smallest value is now 1. To turn duplication off, set the `code-duplication` rule to `off`.
-```
-
-**File**: `changelog.d/test-exit-code-contract-report-file.md` (added, +3/-0)
-```diff
-@@ -0,0 +1,3 @@
-+### Breaking
++    const fileEntries = [...recordedFiles.entries()]
++      .toSorted(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))
++      .map(([filePath, hash]) => ({ path: filePath, sha256: hash }));
 +
-+- **A job that passed can now exit 2: the file of `--sarif-file` could not be written.** Before, `fallow`, `fallow dead-code` and `fallow architecture` printed a warning and kept exit code 0 or 1. Code scanning then got no alerts from a green job. The run now exits 2, with or without findings and also with `--report-only`. The report on stdout is complete and has `exit_code: 2`. `fallow security` already exited 2, and it now prints its report too. A pipe that the reader closes early does not change the exit code, also for `--output-file`. The GitHub Action now shows the messages of Fallow for each exit code 2. Correct the path, or make the directory writable.
-```
-
-**File**: `changelog.d/test-exit-code-contract-since.md` (added, +3/-0)
-```diff
-@@ -0,0 +1,3 @@
-+### Breaking
++    const globEntries = [...recordedGlobs.entries()]
++      .toSorted(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))
++      .map(([pattern, hash]) => ({ pattern, sha256: hash }));
 +
-+- **A job that passed can now exit 2: `fallow health --since` has an invalid value.** A value such as `abc` or `2025-13-45` gave a warning and a report without hotspots. Use a duration (`6m`, `90d`, `1y`, `2w`) or a date (`2025-06-01`). A valid window without commits is still a normal run.
-```
-
-**File**: `crates/cli/src/audit.rs` (modified, +1/-1)
-```diff
-@@ -1798,7 +1798,7 @@ pub fn run_audit_with_type_aware(
-             notes::record_incomplete_comparison(opts, &result);
-             let report_exit = print_audit_command_result(opts, &mut result, opts.json_style);
-             notes::print_run_notes(opts, &result, head);
--            if crate::requests::comparison_failed() {
-+            if crate::requests::run_incomplete() {
-                 return exit_invalid_input();
-             }
-             if report_exit != ExitCode::SUCCESS {
-```
-
----
-
-### Incident Patch 2: `b292d8b4` (2026-12-23)
-**Commit Message**: fix(ci)!: reject an input that the command does not use (#7286)
-
-* fix(ci): reject health and coverage inputs that the Action command does not use
-
-The GitHub Action ignored score, trend, save-snapshot, coverage and
-coverage-root when an explicit command did not use them. A step such as
-`command: dead-code` with `score: true` passed and gave no score and no
-message.
-
-The Action now exits 2 before the analysis and names the correct command, as
-the GitLab template does. The shared test helper checks each command with each
-input for both integrations.
-
-Closes #7199
-
-Signed-off-by: Bart Waardenburg <[REDACTED_EMAIL]>
-
-* fix(ci): check the Action inputs before mutation testing
-
-The Action checked the command and its inputs in the analysis step, after the
-install and after mutation testing. A wrong input then used the full mutation
-run before the job failed. The GitLab template checks first.
-
-Move the checks to check-inputs.sh. The first step of the Action runs it, and
-analyze.sh sources it.
-
-Signed-off-by: Bart Waardenburg <[REDACTED_EMAIL]>
-
-* fix(ci)!: reject an input that the command does not use
-
-The Action and the GitLab template ignored inputs of another command, so a
-job passed a
-
-**File**: `.agents/skills/fallow/references/cli/ci-integration.md` (modified, +18/-0)
-```diff
-@@ -4,6 +4,24 @@
- - **GitLab CI**. Include `ci/gitlab-ci.yml` and extend `.fallow`. The template supports Code Quality reports, inline annotations, merge request comments and code review comments. Use `--format codeclimate` or `--format gitlab-codequality` for Code Quality reports. If runners cannot reach `raw.githubusercontent.com`, run `fallow setup ci-template gitlab --vendor`. Commit the generated `ci/` files. Use a local include in GitLab. Set `FALLOW_COMMAND` to `health` before you enable scores, trends or snapshots.
- - **Any CI**: `npx fallow --ci` - equivalent to `--format sarif --fail-on-findings --quiet`
++    const envEntries = [...recordedEnv.entries()]
++      .toSorted(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))
++      .map(([name, hash]) => ({ name, sha256: hash }));
++
++    return {
++      modules: moduleEntries,
++      files: fileEntries,
++      globs: globEntries,
++      env: envEntries,
++      bare_imports: bareImportSeen,
++    };
++  }
++
+   try {
+     const modUrl = pathToFileURL(canonicalConfig).href;
+     const mod = await import(modUrl);
+@@ -980,42 +1012,14 @@ async function handleEvalConfig(req, runtimeInfo) {
+     await resolveFrameworkPlugins(working, ctx, configRelPath);
+     const cleanedConfig = sanitizeJsonValue(working, "config", new Set());
  
-+## Inputs for one command
-+
-+The Action and the GitLab template exit 2 when you set an input that the command does not use. Remove the input, or select a command that uses it. In GitLab, set the variable to `""` to drop a global value from one job.
-+
-+| Action input | GitLab variable | Commands |
-+|--------------|-----------------|----------|
-+| `fail-on-regression`, `tolerance`, `regression-baseline`, `save-regression-baseline` | `FALLOW_FAIL_ON_REGRESSION`, `FALLOW_TOLERANCE`, `FALLOW_REGRESSION_BASELINE`, `FALLOW_SAVE_REGRESSION_BASELINE` | combined run, `dead-code`, `architecture` |
-+| `only-analyses`, `skip-analyses` | `FALLOW_ONLY_ANALYSES`, `FALLOW_SKIP_ANALYSES` | combined run, `audit` |
-+| `gate`, `worsened` | `FALLOW_AUDIT_GATE`, `FALLOW_AUDIT_WORSENED` | `audit` |
-+| `security-gate` | `FALLOW_SECURITY_GATE` | `security` |
-+| `score`, `trend`, `save-snapshot`, `min-score`, `min-severity` | `FALLOW_SCORE`, `FALLOW_TREND`, `FALLOW_SAVE_SNAPSHOT`, `FALLOW_MIN_SCORE`, `FALLOW_MIN_SEVERITY` | `health` |
-+| `coverage`, `coverage-root` | `FALLOW_COVERAGE`, `FALLOW_COVERAGE_ROOT` | combined run, `health`, `audit` |
-+| `runtime-coverage` | `FALLOW_PRODUCTION_COVERAGE` | `health`, `audit`, `security` |
-+| `production` | `FALLOW_PRODUCTION` | combined run and each command except `security` |
-+| `fail-on-findings` | `FALLOW_FAIL_ON_FINDINGS` | combined run and each command except `fix` |
-+| `baseline`, `fail-on-stale-baseline` | `FALLOW_BASELINE`, `FALLOW_FAIL_ON_STALE_BASELINE` | combined run and each command except `fix` and `security` |
-+| `save-baseline` | `FALLOW_SAVE_BASELINE` | combined run, `dead-code`, `architecture`, `duplication`, `health` |
-+
- ## GitLab CI Variables
- 
- | Variable | Default | Description |
-```
-
-**File**: `.agents/skills/fallow/references/patterns.md` (modified, +3/-1)
-```diff
-@@ -137,11 +137,12 @@ GitLab equivalent: `FALLOW_COMMAND: "security"` with `FALLOW_SECURITY_GATE: "new
- ```yaml
- - uses: fallow-rs/fallow@v4
-   with:
-+    command: health
-     score: true
-     changed-since: main
- ```
- 
--Computes a health score (0-100 with letter grade) in combined mode and enables the health delta header in PR comments.
-+Computes a health score (0-100 with letter grade) and enables the health delta header in PR comments. `score`, `trend` and `save-snapshot` need `command: health`. The Action exits 2 when an input is set that the command does not use.
- 
- ### GitHub Actions: Severity-Aware PR Quality Gate (Audit)
- 
-@@ -291,6 +292,7 @@ include:
- fallow:
-   extends: .fallow
-   variables:
-+    FALLOW_COMMAND: "health"
-     FALLOW_SCORE: "true"
-     FALLOW_TREND: "true"
-     FALLOW_COMMENT: "true"
-```
-
-**File**: `.claude/skills/fallow/references/cli/ci-integration.md` (modified, +18/-0)
-```diff
-@@ -4,6 +4,24 @@
- - **GitLab CI**. Include `ci/gitlab-ci.yml` and extend `.fallow`. The template supports Code Quality reports, inline annotations, merge request comments and code review comments. Use `--format codeclimate` or `--format gitlab-codequality` for Code Quality reports. If runners cannot reach `raw.githubusercontent.com`, run `fallow setup ci-template gitlab --vendor`. Commit the generated `ci/` files. Use a local include in GitLab. Set `FALLOW_COMMAND` to `health` before you enable scores, trends or snapshots.
- - **Any CI**: `npx fallow --ci` - equivalent to `--format sarif --fail-on-findings --quiet`
- 
-+## Inputs for one command
-+
-+The Action and the GitLab template exit 2 when you set an input that the command does not use. Remove the input, or select a command that uses it. In GitLab, set the variable to `""` to drop a global value from one job.
-+
-+| Action input | GitLab variable | Commands |
-+|--------------|-----------------|----------|
-+| `fail-on-regression`, `tolerance`, `regression-baseline`, `save-regression-baseline` | `FALLOW_FAIL_ON_REGRESSION`, `FALLOW_TOLERANCE`, `FALLOW_REGRESSION_BASELINE`, `FALLOW_SAVE_REGRESSION_BASELINE` | combined run, `dead-code`, `architecture` |
-+| `only-analyses`, `skip-analyses` | `FALLOW_ONLY_ANALYSES`, `FALLOW_SKIP_ANALYSES` | combined run, `audit` |
-+| `gate`, `worsened` | `FALLOW_AUDIT_GATE`, `FALLOW_AUDIT_WORSENED` | `audit` |
-+| `security-gate` | `FALLOW_SECURITY_GATE` | `security` |
-+| `score`, `trend`, `save-snapshot`, `min-score`, `min-severity` | `FALLOW_SCORE`, `FALLOW_TREND`, `FALLOW_SAVE_SNAPSHOT`, `FALLOW_MIN_SCORE`, `FALLOW_MIN_SEVERITY` | `health` |
-+| `coverage`, `coverage-root` | `FALLOW_COVERAGE`, `FALLOW_COVERAGE_ROOT` | combined run, `health`, `audit` |
-+| `runtime-coverage` | `FALLOW_PRODUCTION_COVERAGE` | `health`, `audit`, `security` |
-+| `production` | `FALLOW_PRODUCTION` | combined run and each command except `security` |
-+| `fail-on-findings` | `FALLOW_FAIL_ON_FINDINGS` | combined run and each command except `fix` |
-+| `baseline`, `fail-on-stale-baseline` | `FALLOW_BASELINE`, `FALLOW_FAIL_ON_STALE_BASELINE` | combined run and each command except `fix` and `security` |
-+| `save-baseline` | `FALLOW_SAVE_BASELINE` | combined run, `dead-code`, `architecture`, `duplication`, `health` |
-+
- ## GitLab CI Variables
- 
- | Variable | Default | Description |
-```
-
-**File**: `.claude/skills/fallow/references/patterns.md` (modified, +3/-1)
-```diff
-@@ -137,11 +137,12 @@ GitLab equivalent: `FALLOW_COMMAND: "security"` with `FALLOW_SECURITY_GATE: "new
- ```yaml
- - uses: fallow-rs/fallow@v4
-   with:
-+    command: health
-     score: true
-     changed-since: main
- ```
- 
--Computes a health score (0-100 with letter grade) in combined mode and enables the health delta header in PR comments.
-+Computes a health score (0-100 with letter grade) and enables the health delta header in PR comments. `score`, `trend` and `save-snapshot` need `command: health`. The Action exits 2 when an input is set that the command does not use.
- 
- ### GitHub Actions: Severity-Aware PR Quality Gate (Audit)
- 
-@@ -291,6 +292,7 @@ include:
- fallow:
-   extends: .fallow
-   variables:
-+    FALLOW_COMMAND: "health"
-     FALLOW_SCORE: "true"
-     FALLOW_TREND: "true"
-     FALLOW_COMMENT: "true"
-```
-
-**File**: `action.yml` (modified, +42/-18)
-```diff
-@@ -54,7 +54,7 @@ inputs:
-     required: false
-     default: 'true'
-   fail-on-findings:
--    description: 'Pass --fail-on-findings to promote warnings and fail on any clone group or security candidate. For audit, fail on counted warnings.'
-+    description: 'Fix rejects true. Pass --fail-on-findings to promote warnings and fail on any clone group or security candidate. For audit, fail on counted warnings.'
-     required: false
-     default: 'false'
-   changed-since:
-@@ -65,13 +65,13 @@ inputs:
-     required: false
-     default: 'true'
-   baseline:
--    description: 'Security rejects this input. Path to a v4 baseline container. The selected analyses read their sections.'
-+    description: 'Security and fix reject this input. Path to a v4 baseline container. The selected analyses read their sections.'
-     required: false
-   save-baseline:
-     description: 'Save the current findings as a baseline file. The dead-code, architecture, duplication and health commands and the combined run use this input. On the combined run it saves the dead-code baseline only: save the others with `fallow health --save-baseline health-baseline.json` and `fallow duplication --save-baseline duplication-baseline.json`. The fix, audit and security commands reject it with exit 2.'
-     required: false
-   fail-on-stale-baseline:
--    description: 'Security rejects true. Pass --fail-on-stale-baseline to the CLI. An incomplete required comparison fails the run.'
-+    description: 'Security and fix reject true. Pass --fail-on-stale-baseline to the CLI. An incomplete required comparison fails the run.'
-     required: false
-     default: 'false'
-   version:
-@@ -223,13 +223,13 @@ inputs:
-     required: false
-     default: ''
-   coverage:
--    description: 'Use command: health or command: audit. Specify the path to an Istanbul coverage-final.json file for CRAP scores.'
-+    description: 'Use command: health, command: audit or no command. Specify the path to an Istanbul coverage-final.json file for CRAP scores.'
-     required: false
-   runtime-coverage:
--    description: 'Path to paid runtime coverage input for the health command: a V8 coverage directory, V8 JSON file, or Istanbul coverage-final.json'
-+    description: 'Use command: health, command: audit or command: security. Specify the path to runtime coverage input: a V8 coverage directory, V8 JSON file, or Istanbul coverage-final.json'
-     required: false
-   coverage-root:
--    description: 'Use command: health or command: audit. Specify the absolute path prefix to remove from coverage or runtime coverage paths.'
-+    description: 'Use command: health, command: audit or no command. Specify the absolute path prefix to remove from the paths in the coverage file.'
-     required: false
-   min-invocations-hot:
-     description: 'Fallow v4 removed min-invocations-hot. Use args --min-invocations-hot.'
-@@ -291,10 +291,10 @@ inputs:
-     required: false
-     default: 'false'
-   min-severity:
--    description: 'Set the minimum severity for complexity findings with a rule set to error. Use moderate, high or critical. Include complexity findings in the report.'
-+    description: 'Use command: health. Set the minimum severity for complexity findings with a rule set to error. Use moderate, high or critical. Include complexity findings in the report.'
-     required: false
-   min-score:
--    description: 'Minimum health score from 0 to 100. Include complexity findings. If you also set min-severity, either gate can fail the job.'
-+    description: 'Use command: health. Set the minimum health score from 0 to 100. Include complexity findings. If you also set min-severity, either gate can fail the job.'
-     required: false
-   fail-on-empty-analysis:
-     description: 'Fail the job when the run analyzed no source file at all, so every count it reports is zero because nothing was measured. Warns and passes by default, because a repository whose scope legitimately holds no source should keep passing.'
-@@ -353,13 +353,13 @@ inputs:
-     default: ''
-   # Audit-specific inputs
-   gate:
--    description: 'Audit verdict gate: new-only (default) fails only introduced findings, all fails on every finding in changed files.'
-+    description: 'Use command: audit. Verdict gate: new-only (default) fails only introduced findings, all fails on every finding in changed files.'
-     required: false
-   worsened:
--    description: 'Audit effect of an inherited complexity finding that got worse under gate new-only: warn (default) gives at least a warn verdict, error counts it like an introduced finding, off reports only the growth of an exceeded metric as worsened.'
-+    description: 'Use command: audit. Effect of an inherited complexity finding that got worse under gate new-only: warn (default) gives at least a warn verdict, error counts it like an introduced finding, off reports only the growth of an exceeded metric as worsened.'
-     required: false
-   security-gate:
--    description: 'Security regression gate: new fails o
-```
-
-**File**: `action/README.md` (modified, +25/-0)
-```diff
-@@ -47,6 +47,31 @@ For `dead-code` or `architecture`, set only one of `only-rules` and
- `only-rules: cycles,policy-violation` with `command: architecture`.
- For a combined run or audit, use `only-analyses` or `skip-analyses`.
- 
-+### Inputs for one command
-+
-+The first step exits with code 2 when you set an input that the command does
-+not use. The error names the input and the commands that use it. Remove the
-+input, or select one of those commands. An input that you do not set never
-+causes this error.
-+
-+| Input | Commands |
-+|---|---|
-+| `fail-on-regression`, `tolerance`, `regression-baseline`, `save-regression-baseline` | combined run, `dead-code`, `architecture` |
-+| `only-analyses`, `skip-analyses` | combined run, `audit` |
-+| `gate`, `worsened` | `audit` |
-+| `security-gate` | `security` |
-+| `score`, `trend`, `save-snapshot`, `min-score`, `min-severity` | `health` |
-+| `coverage`, `coverage-root` | combined run, `health`, `audit` |
-+| `runtime-coverage` | `health`, `audit`, `security` |
-+| `save-baseline` | combined run, `dead-code`, `architecture`, `duplication`, `health` |
-+| `production` | combined run and each command except `security` |
-+| `fail-on-findings` | combined run and each command except `fix` |
-+| `baseline`, `fail-on-stale-baseline` | combined run and each command except `fix` and `security` |
-+
-+The GitLab template has the same rule for the matching variables.
-+
-+### Fix previews
-+
- The `fix` command only previews changes. Keep `dry-run: true`. The Action
- exits with code 2 if you set `dry-run: false` or request approval in `args`.
- Save the JSON report from the `results` output. Review the edits, then run
-```
-
-**File**: `action/scripts/analyze.sh` (modified, +13/-40)
-```diff
-@@ -1,12 +1,8 @@
- #!/usr/bin/env bash
- set -eo pipefail
- 
--case "${INPUT_COMMAND:-}" in
--  ""|dead-code|architecture|duplication|health|audit|security|fix) ;;
--  check) echo "::error::Fallow v4 removed command: check. Use command: dead-code. For the CLI, use \`fallow dead-code\`."; exit 2 ;;
--  dupes) echo "::error::Fallow v4 removed command: dupes. Use command: duplication. For the CLI, use \`fallow duplication\`."; exit 2 ;;
--  *) echo "::error::Invalid Fallow command."; exit 2 ;;
--esac
-+# shellcheck source=check-inputs.sh
-+source "$(dirname -- "${BASH_SOURCE[0]}")/check-inputs.sh"
- 
- # shellcheck source=artifacts.sh
- source "$(dirname -- "${BASH_SOURCE[0]}")/artifacts.sh"
-@@ -151,39 +147,6 @@ refuse_fix_apply() {
- if [ "${INPUT_COMMAND:-}" = fix ] && [ "${INPUT_DRY_RUN:-true}" != true ]; then
-   refuse_fix_apply
- fi
--if [ "$INPUT_COMMAND" = security ]; then
--  if [ "${INPUT_PRODUCTION:-}" = true ]; then
--    echo "::error::security does not accept production."
--    exit 2
--  fi
--  if [ -n "${INPUT_BASELINE:-}" ]; then
--    echo "::error::security does not accept baseline."
--    exit 2
--  fi
--  if [ -n "${INPUT_SAVE_BASELINE:-}" ]; then
--    echo "::error::security does not accept save-baseline."
--    exit 2
--  fi
--  if [ "${INPUT_FAIL_ON_STALE_BASELINE:-}" = true ]; then
--    echo "::error::security does not accept fail-on-stale-baseline."
--    exit 2
--  fi
--fi
--if [ "$INPUT_COMMAND" != health ] && [ -n "${INPUT_MIN_SCORE:-}${INPUT_MIN_SEVERITY:-}" ]; then
--  echo "::error::Use min-score and min-severity with command: health."
--  exit 2
--fi
--if [ -z "$INPUT_COMMAND" ]; then
--  if [ "${INPUT_SCORE:-}" = true ] || [ "${INPUT_TREND:-}" = true ] || [ -n "${INPUT_SAVE_SNAPSHOT:-}" ]; then
--    echo "::error::Use score, trend and save-snapshot with command: health."
--    exit 2
--  fi
--  if [ -n "${INPUT_COVERAGE:-}${INPUT_COVERAGE_ROOT:-}" ]; then
--    echo "::error::Use coverage and coverage-root with command: health or command: audit."
--    exit 2
--  fi
--fi
+-    const moduleEntries = [];
+-    for (const modPath of [...trackedModules].toSorted()) {
+-      try {
+-        const bytes = await fsp.readFile(modPath);
+-        moduleEntries.push({ path: modPath, sha256: sha256Hex(bytes) });
+-      } catch {
+-        moduleEntries.push({ path: modPath, sha256: null });
+-      }
+-    }
 -
- 
- ARGS=()
- [ -n "$INPUT_COMMAND" ] && ARGS+=("$INPUT_COMMAND")
-@@ -236,7 +199,6 @@ case "$INPUT_COMMAND" in
-   health)
-     [ -n "${INPUT_MIN_SCORE:-}" ] && ARGS+=(--min-score "$INPUT_MIN_SCORE")
-     [ -n "${INPUT_MIN_SEVERITY:-}" ] && ARGS+=(--min-severity "$INPUT_MIN_SEVERITY")
--    [ -n "${INPUT_PRODUCTION_COVERAGE:-}" ] && ARGS+=(--runtime-coverage "$INPUT_PRODUCTION_COVERAGE")
-     [ "${INPUT_SCORE:-}" = true ] && ARGS+=(--score)
-     [ "${INPUT_TREND:-}" = true ] && ARGS+=(--trend)
-     case "${INPUT_SAVE_SNAPSHOT:-}" in
-@@ -262,6 +224,17 @@ case "$INPUT_COMMAND" in
-     [ -n "${INPUT_COVERAGE:-}" ] && ARGS+=(--coverage "$INPUT_COVERAGE")
-     [ -n "${INPUT_COVERAGE_ROOT:-}" ] && ARGS+=(--coverage-root "$INPUT_COVERAGE_ROOT")
-     ;;
-+  "")
-+    # The run without a command has no coverage flags. The CLI reads these
-+    # variables instead.
-+    if [ -n "${INPUT_COVERAGE:-}" ]; then export FALLOW_COVERAGE="$INPUT_COVERAGE"; fi
-+    if [ -n "${INPUT_COVERAGE_ROOT:-}" ]; then export FALLOW_COVERAGE_ROOT="$INPUT_COVERAGE_ROOT"; fi
-+    ;;
-+esac
-+case "$INPUT_COMMAND" in
-+  health|audit|security)
-+    [ -n "${INPUT_RUNTIME_COVERAGE:-}" ] && ARGS+=(--runtime-coverage "$INPUT_RUNTIME_COVERAGE")
-+    ;;
- esac
- 
- EXTRA_ARGS=()
+-    const fileEntries = [...recordedFiles.entries()]
+-      .toSorted(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))
+-      .map(([filePath, hash]) => ({ path: filePath, sha256: hash }));
+-
+-    const globEntries = [...recordedGlobs.entries()]
+-      .toSorted(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))
+-      .map(([pattern, hash]) => ({ pattern, sha256: hash }));
+-
+-    const envEntries = [...recordedEnv.entries()]
+-      .toSorted(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))
+-      .map(([name, hash]) => ({ name, sha256: hash }));
+-
+     sendFrame({
+       kind: "eval_result",
+       id: req.id,
+       config: cleanedConfig,
+       manifest: {
+         rules: manifestRules,
+       },
+-      inputs: {
+-        modules: moduleEntries,
+-        files: fileEntries,
+-        globs: globEntries,
+-        env: envEntries,
+-        bare_imports: bareImportSeen,
+-      },
++      inputs: await collectInputs(),
+     });
+   } catch (err) {
+     const code = err?.fallowCode ?? "eval_failed";
+@@ -1028,6 +1032,7 @@ async function handleEvalConfig(req, runtimeInfo) {
+       message: err instanceof Error ? err.message : String(err),
+       hint,
+       location,
++      inputs: await collectInputs(),
+     });
+   } finally {
+     evalSealed = true;
 ```
 
-**File**: `action/scripts/check-inputs.sh` (added, +14/-0)
+**File**: `crates/code-mode/src/worker_host.rs` (modified, +233/-10)
 ```diff
-@@ -0,0 +1,14 @@
-+#!/usr/bin/env bash
-+# Rejects an input that the selected command does not use. The first step of
-+# the Action runs this file, so a wrong input stops the job before mutation
-+# testing. analyze.sh sources it, so a direct call has the same checks.
+@@ -80,6 +80,7 @@ pub struct WorkerErrorLocation {
+ pub struct RunRulesRequest {
+     pub eval: EvalConfigRequest,
+     pub rules: Vec<RuleTarget>,
++    pub expected_manifest: Option<WorkerManifest>,
+     pub rules_timeout: Duration,
+     pub cancellation: Option<Arc<AtomicBool>>,
+ }
+@@ -91,11 +92,20 @@ impl RunRulesRequest {
+         Self {
+             eval,
+             rules,
++            expected_manifest: None,
+             rules_timeout: RULES_TIMEOUT,
+             cancellation: None,
+         }
+     }
+ 
++    /// Require the worker's re-evaluated custom-rule manifest to match
++    /// `manifest` before executing rules.
++    #[must_use]
++    pub fn with_expected_manifest(mut self, manifest: WorkerManifest) -> Self {
++        self.expected_manifest = Some(manifest);
++        self
++    }
 +
-+case "${INPUT_COMMAND:-}" in
-+  ""|dead-code|architecture|duplication|health|audit|security|fix) ;;
-+  check) echo "::error::Fallow v4 removed command: check. Use command: dead-code. For the CLI, use \`fallow dead-code\`."; exit 2 ;;
-+  dupes) echo "::error::Fallow v4 removed command: dupes. Use command: duplication. For the CLI, use \`fallow duplication\`."; exit 2 ;;
-+  *) echo "::error::Invalid Fallow command."; exit 2 ;;
-+esac
-+# shellcheck source=input-rules.sh
-+source "$(dirname -- "${BASH_SOURCE[0]}")/input-rules.sh"
-+check_input_rules action "${INPUT_COMMAND:-}"
+     /// Attach a cooperative cancellation flag that terminates the worker
+     /// process tree when set.
+     #[must_use]
+@@ -132,8 +142,9 @@ pub struct WorkerError {
+     pub kind: WorkerErrorKind,
+     pub message: String,
+     pub hint: Option<String>,
+-    pub location: Option<WorkerErrorLocation>,
++    pub location: Option<Box<WorkerErrorLocation>>,
+     pub stderr_tail: Option<String>,
++    pub inputs: Option<Box<WorkerInputs>>,
+ }
+ 
+ impl std::fmt::Display for WorkerError {
+@@ -262,6 +273,7 @@ fn recv_frame_with_deadline(
+                 )),
+                 location: None,
+                 stderr_tail: None,
++                inputs: None,
+             });
+         }
+         match rx.recv_timeout(deadline - now) {
+@@ -278,6 +290,7 @@ fn recv_frame_with_deadline(
+                     hint: None,
+                     location: None,
+                     stderr_tail: None,
++                    inputs: None,
+                 });
+             }
+             Ok(ReaderEvent::InvalidFrame(err)) => {
+@@ -287,6 +300,7 @@ fn recv_frame_with_deadline(
+                     hint: None,
+                     location: None,
+                     stderr_tail: None,
++                    inputs: None,
+                 });
+             }
+             Ok(ReaderEvent::Eof) => {
+@@ -296,6 +310,7 @@ fn recv_frame_with_deadline(
+                     hint: None,
+                     location: None,
+                     stderr_tail: None,
++                    inputs: None,
+                 });
+             }
+             Ok(ReaderEvent::IoError(err)) => {
+@@ -305,6 +320,7 @@ fn recv_frame_with_deadline(
+                     hint: None,
+                     location: None,
+                     stderr_tail: None,
++                    inputs: None,
+                 });
+             }
+             Err(mpsc::RecvTimeoutError::Timeout) => {
+@@ -320,6 +336,7 @@ fn recv_frame_with_deadline(
+                     )),
+                     location: None,
+                     stderr_tail: None,
++                    inputs: None,
+                 });
+             }
+             Err(mpsc::RecvTimeoutError::Disconnected) => {
+@@ -329,6 +346,7 @@ fn recv_frame_with_deadline(
+                     hint: None,
+                     location: None,
+                     stderr_tail: None,
++                    inputs: None,
+                 });
+             }
+         }
+@@ -362,6 +380,7 @@ fn resolve_supported_runtime()
+             )),
+             location: None,
+             stderr_tail: None,
++            inputs: None,
+         }),
+         RuntimeLookup::NotFound => Err(WorkerError {
+             kind: WorkerErrorKind::RuntimeNotFound,
+@@ -373,6 +392,7 @@ fn resolve_supported_runtime()
+             ),
+             location: None,
+             stderr_tail: None,
++            inputs: None,
+         }),
+     }
+ }
+@@ -399,6 +419,7 @@ where
+         hint: None,
+         location: None,
+         stderr_tail: None,
++        inputs: None,
+     })?;
+ 
+     let mut command = build_worker_command(&runtime, parsed_version, &installed.entry());
+@@ -417,6 +438,7 @@ where
+         hint: None,
+         location: None,
+         stderr_tail: None,
++        inputs: None,
+     })?;
+ 
+     let terminator = child.process_tree_terminator();
+@@ -508,18 +530,90 @@ where
+     F: FnMut(&HostQueryItem) -> Result<serde_json::Value, String>,
+ {
+     with_worker_process(&request.eval, |stdin, stdout_rx, nonce, terminator| {
+-        let _eval = run_eval_exchange(
++        let eval = run_eval_exchange(
+             stdin,
+             stdout_rx,
+             nonce,
+             &request.eval,
+             terminator.clone(),
+             request.cancellation.as_ref(),
+         )?;
+-        run_rules_exchange(stdin, stdout_rx, nonce, request, terminator, &mut on_query)
++        validate_rules_manifest(&eval.manifest, request)?;
++        let result =
++            run_rules_exchange(stdin, stdout_rx, nonce, request, terminator, &mut on_query)?;
++        validate_rules_result(&result, request)?;
++        Ok(result)
+     })
+ }
+ 
++fn validate_rules_manifest(
++    actual: &WorkerManifest,
++    request: &RunRulesRequest,
++) -> Result<(), WorkerError> {
++    if let Some(expected) = &request.e
+```
+
+**File**: `crates/config/src/config/code_config.rs` (modified, +37/-1)
+```diff
+@@ -114,7 +114,18 @@ pub struct CodeEnvInput {
+     pub sha256: Option<String>,
+ }
+ 
+-/// All filesystem, module, and environment inputs observed while evaluating a code config.
++/// One discovered workspace passed to `ctx.workspaces` during code-config
++/// evaluation.
++#[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord)]
++pub struct CodeWorkspaceInput {
++    /// Workspace package name.
++    pub name: String,
++    /// Root-relative workspace path using forward slashes.
++    pub root: String,
++}
++
++/// All filesystem, module, environment, and workspace inputs observed while
++/// evaluating a code config.
+ #[derive(Debug, Clone, Default, PartialEq, Eq)]
+ pub struct CodeInputs {
+     /// Local module files loaded by the config, sorted by path.
+@@ -125,6 +136,8 @@ pub struct CodeInputs {
+     pub globs: Vec<CodeGlobInput>,
+     /// Environment variables read through `ctx.env.get`, sorted by name.
+     pub env: Vec<CodeEnvInput>,
++    /// Discovered workspaces passed to `ctx.workspaces`, sorted by `(root, name)`.
++    pub workspaces: Vec<CodeWorkspaceInput>,
+     /// Whether the config imported at least one bare package specifier.
+     pub bare_imports: bool,
+ }
+@@ -138,6 +151,18 @@ pub struct CodeRuntimeInfo {
+     pub version: String,
+ }
+ 
++/// One local `extends` file observed while loading a code config, capturing
++/// its lexical path, resolved canonical target, and read-time bytes.
++#[derive(Debug, Clone, PartialEq, Eq)]
++pub struct CodeExtendsSnapshot {
++    /// Lexical absolute path as referenced in `extends` (preserves symlinks).
++    pub path: PathBuf,
++    /// Resolved canonical target at parse time, if resolvable.
++    pub canonical: Option<PathBuf>,
++    /// File bytes captured at parse time, if readable within the size bound.
++    pub bytes: Option<Vec<u8>>,
++}
++
+ /// Non-JSON state attached to a loaded [`crate::FallowConfig`] and
+ /// [`crate::ResolvedConfig`] produced from a code config.
+ #[derive(Debug, Clone, PartialEq, Eq)]
+@@ -152,6 +177,9 @@ pub struct CodeConfigState {
+     pub config_path: PathBuf,
+     /// Additional module-resolution fallback roots captured from the host.
+     pub fallback_roots: Vec<PathBuf>,
++    /// Local `extends` files resolved after evaluating the code config,
++    /// capturing each lexical entry path, canonical target, and parse-time bytes.
++    pub extends_files: Vec<CodeExtendsSnapshot>,
+     /// Whether the worker had `module.registerHooks` active during evaluation.
+     pub load_hook: bool,
+ }
+@@ -217,6 +245,9 @@ impl CodeConfigState {
+                 env.sha256.as_deref().unwrap_or("<unset>"),
+             ));
+         }
++        for ws in &self.inputs.workspaces {
++            parts.push(format!("ws:{}:{}", ws.root, ws.name));
++        }
+         let refs: Vec<&str> = parts.iter().map(String::as_str).collect();
+         Some(fallow_types::identity::fnv1a64_parts(&refs))
+     }
+@@ -243,6 +274,7 @@ pub fn validate_code_custom_rules(
+             hint: None,
+             location: None,
+             stderr_tail: None,
++            inputs: None,
+         })
+     };
+     let mut seen: rustc_hash::FxHashSet<(&str, &str)> = rustc_hash::FxHashSet::default();
+@@ -376,6 +408,8 @@ pub struct CodeConfigError {
+     pub location: Option<CodeConfigErrorLocation>,
+     /// Optional bounded stderr tail (never exposed on MCP or LSP).
+     pub stderr_tail: Option<String>,
++    /// Tracked config inputs observed before an evaluation failure, when available.
++    pub inputs: Option<Box<CodeInputs>>,
+ }
+ 
+ impl CodeConfigError {
+@@ -395,6 +429,7 @@ impl CodeConfigError {
+             ),
+             location: None,
+             stderr_tail: None,
++            inputs: None,
+         }
+     }
+ 
+@@ -411,6 +446,7 @@ impl CodeConfigError {
+             hint: Some("Import the file from fallow.config.ts instead.".to_owned()),
+             location: None,
+             stderr_tail: None,
++            inputs: None,
+         }
+     }
+ }
+```
+
+**File**: `crates/config/src/config/extends_resolver.rs` (modified, +53/-2)
+```diff
+@@ -11,7 +11,7 @@ use super::extends_entry::{
+ };
+ use super::{
+     ConfigFormat, ConfigLoadOptions, HTTP_PREFIX, HTTPS_PREFIX, MAX_EXTENDS_DEPTH, NPM_PREFIX,
+-    RemoteExtendsFetcher, migration, normalize_url_for_dedup, parse_config_to_value_in,
++    RemoteExtendsFetcher, migration, normalize_url_for_dedup, parse_config_to_value_and_bytes_in,
+     remote_config_display, resolve_npm_package, starts_with_url_prefix,
+ };
+ 
+@@ -39,6 +39,11 @@ pub(super) struct ExtendsResolver {
+     pub(super) resolved: FxHashMap<ConfigResourceId, ResolvedConfig>,
+     /// The canonical local files that the walk reads, in read order.
+     pub(super) local_files: Vec<PathBuf>,
++    /// Lexical local `extends` targets with their canonical targets and
++    /// parse-time bytes, recorded before canonical deduplication or reuse.
++    pub(super) local_extends_snapshots: Vec<crate::config::CodeExtendsSnapshot>,
++    /// Exact raw bytes read when parsing each canonical local config file.
++    parsed_local_bytes: FxHashMap<PathBuf, Vec<u8>>,
+     /// The merge order of each source that is resolving now, innermost
+     /// last. It is empty when the walk does not record the merge order. See
+     /// [`MergeOrder`].
+@@ -111,6 +116,8 @@ impl ExtendsResolver {
+             active: FxHashSet::default(),
+             resolved: FxHashMap::default(),
+             local_files: Vec::new(),
++            local_extends_snapshots: Vec::new(),
++            parsed_local_bytes: FxHashMap::default(),
+             order_frames: Vec::new(),
+             merge_order: MergeOrder::default(),
+             record_merge_order: false,
+@@ -185,6 +192,37 @@ impl ExtendsResolver {
+         parent.append(&order.0);
+     }
+ 
++    fn record_local_extends_entry(&mut self, path: &Path) {
++        let abs = std::path::absolute(path).unwrap_or_else(|_| path.to_path_buf());
++        if self
++            .local_extends_snapshots
++            .iter()
++            .any(|entry| entry.path == abs)
++        {
++            return;
++        }
++        let canonical = dunce::canonicalize(&abs).ok();
++        let bytes = canonical
++            .as_ref()
++            .and_then(|canon| self.parsed_local_bytes.get(canon).cloned());
++        self.local_extends_snapshots
++            .push(crate::config::CodeExtendsSnapshot {
++                path: abs,
++                canonical,
++                bytes,
++            });
++    }
++
++    fn record_parsed_local_bytes(&mut self, canonical: &Path, bytes: Vec<u8>) {
++        for entry in &mut self.local_extends_snapshots {
++            if entry.canonical.as_deref() == Some(canonical) {
++                entry.bytes = Some(bytes.clone());
++            }
++        }
++        self.parsed_local_bytes
++            .insert(canonical.to_path_buf(), bytes);
++    }
++
+     pub(super) fn resolve_local(
+         &mut self,
+         path: &Path,
+@@ -196,13 +234,19 @@ impl ExtendsResolver {
+                 path.display()
+             ));
+         }
++        if depth > 0 {
++            self.record_local_extends_entry(path);
++        }
+         let canonical = dunce::canonicalize(path).map_err(|e| {
+             miette::miette!(
+                 "Config file not found or unresolvable: {}: {}",
+                 path.display(),
+                 e
+             )
+         })?;
++        if depth > 0 {
++            self.record_local_extends_entry(&canonical);
++        }
+         if let Some(confined) = &self.confined_root
+             && depth > 0
+             && !canonical.starts_with(confined)
+@@ -314,7 +358,9 @@ impl ExtendsResolver {
+                 }
+             }
+         } else {
+-            parse_config_to_value_in(path, inside)?
++            let (parsed, bytes) = parse_config_to_value_and_bytes_in(path, inside)?;
++            self.record_parsed_local_bytes(path, bytes);
++            parsed
+         };
+         let extends = extract_extends(&mut value, &path.display().to_string())?;
+         self.local_values
+@@ -361,6 +407,11 @@ impl ExtendsResolver {
+             })
+             .collect::<Result<Vec<_>, _>>()
+             .map_err(outside_error)?;
++        for target in &targets {
++            if let ExtendsTarget::Local(target_path) = target {
++                self.record_local_extends_entry(target_path);
++            }
++        }
+         let targets = keep_last_entries(targets, extends_target_key);
+         check_extends_count(targets.len(), &path.display().to_string()).map_err(outside_error)?;
+         let mut merged = serde_json::Value::Object(serde_json::Map::new());
+```
+
+**File**: `crates/config/src/config/mod.rs` (modified, +3/-3)
+```diff
+@@ -71,9 +71,9 @@ pub(crate) use boundaries::{expand_boundary_preset, wildcard_placement_error};
+ pub use code_config::{
+     CODE_CONFIG_ENV, CodeConfigAccess, CodeConfigError, CodeConfigErrorKind,
+     CodeConfigErrorLocation, CodeConfigEvaluation, CodeConfigEvaluator, CodeConfigRequest,
+-    CodeConfigState, CodeConfigTrust, CodeEnvInput, CodeFileInput, CodeGlobInput, CodeInputs,
+-    CodeManifest, CodeRuleMeta, CodeRuntimeInfo, code_error_from_report,
+-    parse_code_config_trust_value, validate_code_custom_rules,
++    CodeConfigState, CodeConfigTrust, CodeEnvInput, CodeExtendsSnapshot, CodeFileInput,
++    CodeGlobInput, CodeInputs, CodeManifest, CodeRuleMeta, CodeRuntimeInfo, CodeWorkspaceInput,
++    code_error_from_report, parse_code_config_trust_value, validate_code_custom_rules,
+ };
+ pub use config_globs::{ConfigGlobs, path_below};
+ pub use config_regex::{compile_config_regex, config_regex_error_reason};
+```
+
+**File**: `crates/config/src/config/parsing.rs` (modified, +35/-2)
+```diff
+@@ -147,16 +147,39 @@ fn parse_config_to_value_in(
+     path: &Path,
+     inside: bool,
+ ) -> Result<serde_json::Value, miette::Report> {
++    parse_config_to_value_and_bytes_in(path, inside).map(|(value, _)| value)
++}
++
++/// Reads `path` once and returns both the parsed JSON value and the exact raw
++/// bytes that were parsed.
++fn parse_config_to_value_and_bytes_in(
++    path: &Path,
++    inside: bool,
++) -> Result<(serde_json::Value, Vec<u8>), miette::Report> {
+     // An `extends` target can be outside the project by design, so the read
+     // has no root check. It still refuses devices and very large files, and
+     // the parse errors below name a position but never quote the file.
+-    let content = fallow_io::read_guard::read_to_string_bounded(
++    let bytes = fallow_io::read_guard::read_bytes_bounded(
+         path,
+         fallow_io::read_guard::DEFAULT_MAX_READ_BYTES,
+     )
+     .map_err(|e| miette::miette!("Failed to read config file: {e}"))?;
++    let content = String::from_utf8(bytes.clone()).map_err(|e| {
++        miette::miette!(
++            "Failed to read config file {}: invalid UTF-8: {e}",
++            path.display()
++        )
++    })?;
+     let content = content.trim_start_matches('\u{FEFF}');
++    let value = parse_config_str_to_value_in(path, content, inside)?;
++    Ok((value, bytes))
++}
+ 
++fn parse_config_str_to_value_in(
++    path: &Path,
++    content: &str,
++    inside: bool,
++) -> Result<serde_json::Value, miette::Report> {
+     match ConfigFormat::from_path(path) {
+         ConfigFormat::Toml => {
+             let toml_value: toml::Value = crate::toml_input::from_str(content).map_err(|e| {
+@@ -952,7 +975,17 @@ impl FallowConfig {
+         resolver.project_root = Some(source_root);
+         let mut merged = resolver.resolve_local(path, 0)?;
+         let production_sources = std::mem::take(&mut resolver.production_sources);
+-        let code_state = resolver.code_state.take();
++        let mut code_state = resolver.code_state.take();
++        if let Some(state) = &mut code_state {
++            let mut extends_files: Vec<super::CodeExtendsSnapshot> = resolver
++                .local_extends_snapshots
++                .into_iter()
++                .filter(|entry| entry.path.as_path() != state.config_path.as_path())
++                .collect();
++            extends_files.sort_by(|a, b| a.path.cmp(&b.path));
++            extends_files.dedup_by(|a, b| a.path == b.path);
++            state.extends_files = extends_files;
++        }
+         if base == root {
+             super::path_base::normalize_anchors(&mut merged);
+             let mut config =
 ```
 
 ---
 
-### Incident Patch 3: `1f8ffcbb` (2026-12-23)
-**Commit Message**: fix(security): read request input behind optional chaining (#7492)
+### Incident Patch 2: `89f2612b` (2026-12-26)
+**Commit Message**: feat(security): track named oRPC handlers and RPC middleware inputs (#7722)
 
-* fix(security): read request input behind optional chaining
+Extend named RPC handler tracking from tRPC to oRPC .handler and .route
+callbacks so module-scope functions and arrows reading opts.input or
+destructuring input emit source-backed orpc.input candidates while
+keeping opts.context and shadowed builders or callback names silent.
 
-`fallow security` did not know `req.query?.cmd` as untrusted input. The
-default report of v4 shows this kind of sink only with a known source, so
-`exec(req.query?.cmd)` gave no candidate. Version 3.59.1 reported it without
-a source.
-
-A read with `?.` now gives the same facts as the read without it, when it
-reads `query`, `params` or `body` of a request or context object, or `url`,
-`originalUrl` or `headers` of a request. Other sources behind `?.` stay
-unknown: `event?.data` is often a query result.
-
-The extraction cache moves to 4009 and the security base snapshot to 4003,
-because older entries have no source for these reads.
-
-Refs #7334
+Classify top-level oRPC builder calls before tRPC in both inline and
+named dispatch so *Procedure oRPC builders stay orpc.input and ignored
+oRPC calls never fall through to tRPC. Track the second input parameter
+of inline and named oRPC .use and .middleware callbacks, support
+standalone t.middleware / trpc.middleware callbacks in tRPC, and bump
+CACHE_VERSION to 4060 and SECURITY_BASE_SNAPSHOT_CACHE_VERSION to 4008.
 
 Signed-off-by: Bart Waardenburg <[REDACTED_EMAIL]>
 
-* fix(security): match the plain read for `!` and mixed optional chains
-
-`logger.info(req.body?.id!)` gave a false `secret-pii-log` candidate, because
-the parser puts the `!` inside the chain. `event?.data[0].req.body` got the
-source `message-event-data`, although no path crosses a computed key or a
-call.
-
-Refs #7334
-
-Signed-off-by: Bart Waardenburg <[REDACTED_EMAIL]>
-
-
-**File**: `changelog.d/fix-optional-chaining-request-sources.md` (added, +3/-0)
+**File**: `changelog.d/feat-7315-orpc-named-handler-middleware-input.md` (added, +6/-0)
 ```diff
-@@ -0,0 +1,3 @@
-+### Fixed
+@@ -0,0 +1,6 @@
++### Added
 +
-+- **`fallow security` finds request input behind optional chaining.** A read such as `exec(req.query?.cmd)`, `const { cmd } = req?.body` or `(await context.params)?.id` gave no candidate in the default report of v4.0.0-rc.1. Version 3.59.1 reported the sink without a source. Such a read now gives the same source-backed candidate as the read without `?.`. This applies to `query`, `params` and `body` of a request or context object, and to `url`, `originalUrl` and `headers` of a request. Other sources behind `?.`, such as `event?.data`, still need `--candidates` or the `security.candidates` setting. The parse cache version changes, so the first run after the update is a cold run. (Refs [#7334](https://github.com/fallow-rs/fallow/issues/7334))
++- **`fallow security` tracks named oRPC procedure handlers, oRPC middleware inputs, and standalone tRPC middleware.**
++  Named module-scope callbacks passed to oRPC `.handler` and `.route` methods now emit source-backed `orpc.input` candidates for parameter-object and destructured `input` reads, while keeping `opts.context` and shadowed bindings silent.
++  Inline and named callbacks passed to oRPC `.use` and `.middleware` record their second `input` parameter as `orpc.input`, and standalone `t.middleware` callbacks record `trpc.input` for parameter-object, destructured, and named callbacks.
++  (Fixes [#7315](https://github.com/fallow-rs/fallow/issues/7315))
 ```
 
-**File**: `crates/engine/src/programmatic/runtime/security.rs` (modified, +3/-1)
+**File**: `crates/core/tests/integration_test/security_request_receivers.rs` (modified, +131/-0)
 ```diff
-@@ -733,7 +733,9 @@ fn apply_security_gate(
- /// Version 4002 covers the installed packages of the base run (#7016): the key
- /// has the dependency context, and the entry has the installed files that the
- /// run read.
--const SECURITY_BASE_SNAPSHOT_CACHE_VERSION: u32 = 4002;
-+/// Version 4003 adds the request reads behind `?.` (#7334). A snapshot of the
-+/// default report can miss their candidates, so each one would count as new.
-+const SECURITY_BASE_SNAPSHOT_CACHE_VERSION: u32 = 4003;
+@@ -203,3 +203,134 @@ export const orpcProc = os.handler((opts) => {
+         );
+     }
+ }
++
++#[test]
++fn trpc_and_orpc_param_object_named_handlers_and_middleware_produce_source_backed_candidates() {
++    let dir = tempfile::tempdir().expect("tempdir");
++    let root = dir.path();
++    std::fs::create_dir(root.join("src")).expect("src dir");
++    std::fs::write(
++        root.join("package.json"),
++        r#"{"name":"rpc-param-object","main":"src/index.ts","dependencies":{"@trpc/server":"^11.0.0","@orpc/server":"^1.0.0"}}"#,
++    )
++    .expect("package.json");
++    let source = r#"import { exec } from "node:child_process";
++import { initTRPC } from "@trpc/server";
++import { os } from "@orpc/server";
++
++const t = initTRPC.create();
++
++function runTrpc(opts) {
++  exec(opts.input.cmd); // trpc-named-hit
++}
++
++function runOrpc(opts) {
++  exec(opts.input.cmd); // orpc-named-hit
++}
++
++function runOrpcCtx(opts) {
++  exec(opts.context.cmd); // orpc-ctx-safe
++}
++
++function orpcMw({ context, next }, input) {
++  exec(input.cmd); // orpc-mw-named-hit
++  return next();
++}
++
++export const router = t.router({
++  foundDestructured: t.procedure.mutation(({ input }) => exec(input.cmd)),
++  foundParamObj: t.procedure.mutation((opts) => exec(opts.input.cmd)),
++  foundQuery: t.procedure.query((opts) => exec(opts.input.cmd)),
++  foundSub: t.procedure.subscription((opts) => exec(opts.input.cmd)),
++  foundMw: t.procedure.use((opts) => exec(opts.input.cmd)),
++  foundNamed: t.procedure.mutation(runTrpc),
++  safeCtx: t.procedure.mutation((opts) => exec(opts.ctx.cmd)),
++});
++
++export const orpcInline = os.handler((opts) => exec(opts.input.cmd));
++export const orpcNamed = os.input(schema).handler(runOrpc);
++export const orpcCtxSafe = os.handler(runOrpcCtx);
++export const orpcMwInline = os.use(({ context, next }, input) => {
++  exec(input.cmd); // orpc-mw-inline-hit
++  return next();
++});
++export const orpcMwNamed = os.use(orpcMw);
++"#;
++    std::fs::write(root.join("src/index.ts"), source).expect("index.ts");
++
++    let config = create_config_with_rules(root.to_path_buf(), |rules| {
++        super::common::enable_security_group(rules, "security-sinks");
++    });
++    let results = crate::run(&config).expect("analysis should succeed");
++
++    let source_backed_lines: Vec<u32> = results
++        .security_findings
++        .iter()
++        .filter(|finding| finding.source_backed)
++        .map(|finding| finding.line)
++        .collect();
++
++    let line_for = |needle: &str| -> u32 {
++        let idx = source
++            .lines()
++            .position(|line| line.contains(needle))
++            .unwrap_or_else(|| panic!("`{needle}` not found"));
++        u32::try_from(idx + 1).expect("line fits u32")
++    };
++
++    for expected in [
++        "trpc-named-hit",
++        "orpc-named-hit",
++        "orpc-mw-named-hit",
++        "foundDestructured:",
++        "foundParamObj:",
++        "foundQuery:",
++        "foundSub:",
++        "foundMw:",
++        "orpcInline =",
++        "orpc-mw-inline-hit",
++    ] {
++        assert!(
++            source_backed_lines.contains(&line_for(expected)),
++            "expected `{expected}` to be source-backed, got lines {source_backed_lines:?}"
++        );
++    }
++
++    for excluded in ["orpc-ctx-safe", "safeCtx:"] {
++        assert!(
++            !source_backed_lines.contains(&line_for(excluded)),
++            "`{excluded}` must not produce a source-backed finding, got lines {source_backed_lines:?}"
++        );
++    }
++}
++
++#[test]
++fn non_trpc_mutation_without_package_dependency_stays_silent() {
++    let dir = tempfile::tempdir().expect("tempdir");
++    let root = dir.path();
++    std::fs::create_dir(root.join("src")).expect("src dir");
++    std::fs::write(
++        root.join("package.json"),
++        r#"{"name":"no-rpc","main":"src/index.ts","dependencies":{}}"#,
++    )
++    .expect("package.json");
++    std::fs::write(
++        root.join("src/index.ts"),
++        r#"import { exec } from "node:child_process";
++export const run = custom.procedure.mutation((opts) => exec(opts.input.cmd));
++"#,
++    )
++    .expect("index.ts");
++    let config = create_config_with_rules(root.to_path_buf(), |rules| {
++        super::common::enable_security_group(rules, "security-sinks");
++    });
++    let results = crate::run(&config).expect("analysis should succeed");
++    assert!(
++        results
++            .security_findings
++            .iter()
++            .all(|finding| !finding.source_backed),
++        "non-tRPC `.mutation((opts) => ...)` without `@trpc/server` must stay silent: {:#?}",
++        results.security_findings
++    );
++}
+```
+
+**File**: `crates/engine/src/programmatic/runtime/security.rs` (modified, +2/-1)
+```diff
+@@ -753,7 +753,8 @@ fn apply_security_gate(
+ /// Version 4006 adds `@orpc/server` procedure input sources and validation
+ /// controls (#6751). A snapshot without them misses oRPC tainted sinks.
+ /// Version 4007 tracks optional-chained parameter-object input reads (#7334).
+-const SECURITY_BASE_SNAPSHOT_CACHE_VERSION: u32 = 4007;
++/// Version 4008 tracks named oRPC procedure handlers and oRPC middleware inputs (#7315).
++const SECURITY_BASE_SNAPSHOT_CACHE_VERSION: u32 = 4008;
  
  #[derive(Debug, Clone, Default)]
  struct SecurityKeySnapshot {
@@ -2511,309 +2719,904 @@ Signed-off-by: Bart Waardenburg <[REDACTED_EMAIL]>
  /// extraction semantics change, and give the reason in the commit message and
  /// the CHANGELOG. A stale version serves old extraction results from a warm
  /// cache. The `assert_cached_type_size!` guards below catch shape changes.
--pub(super) const CACHE_VERSION: u32 = 4008;
-+pub(super) const CACHE_VERSION: u32 = 4009;
+-pub(super) const CACHE_VERSION: u32 = 4059;
++pub(super) const CACHE_VERSION: u32 = 4060;
  
  /// Duplication token cache version. Bump it when duplicate tokenization,
  /// normalization, or the on-disk token cache schema changes, and give the
 ```
 
-**File**: `crates/extract/src/tests/js_ts/security_sources.rs` (modified, +66/-0)
+**File**: `crates/extract/src/tests/js_ts/security_sources.rs` (modified, +73/-0)
 ```diff
-@@ -689,3 +689,69 @@ fn sink_flags_identifier_only_arguments() {
-         assert!(!flag(callee), "{callee} reads a non-identifier value");
-     }
+@@ -732,6 +732,79 @@ fn trpc_procedure_param_object_bindings_and_destructuring() {
+     );
  }
-+
-+/// Regression for #7334: `?.` hid each request source, so `fallow security`
-+/// gave no source-backed candidate for `exec(req.query?.cmd)`.
+ 
 +#[test]
-+fn a_request_read_behind_optional_chaining_gives_the_facts_of_the_plain_read() {
-+    let facts = |body: &str| {
-+        let info = parse_ts(&format!(
-+            "async function handle(req, res, context, key) {{ {body} }}"
-+        ));
-+        let sourced = !info.tainted_bindings().is_empty()
-+            || info
-+                .security_sinks()
-+                .iter()
-+                .any(|sink| !sink.arg_source_paths.is_empty());
-+        let facts = format!("{:?} {:?}", info.security_sinks(), info.tainted_bindings());
-+        (sourced, facts)
-+    };
-+    for body in [
-+        "eval(req.query?.cmd);",
-+        "eval(req?.query.cmd);",
-+        "eval(req?.query?.cmd);",
-+        "eval(`run ${req.body?.name}`);",
-+        "eval(req.params?.[key]);",
-+        "eval(req.query?.cmd.trim());",
-+        "eval(req.headers?.get('x-cmd'));",
-+        "eval((req.body as Body)?.cmd);",
-+        "eval((await context.params)?.id);",
-+        "eval(req.body?.cmd!);",
-+        "log.info(req.body?.id);",
-+        "log.info(req.body?.id!);",
-+        "log.info({ id: req.body?.id, email: req.body?.email });",
-+        "const cmd = req.query?.cmd; eval(cmd);",
-+        "const cmd = req.query?.cmd!; eval(cmd);",
-+        "const cmd = req?.originalUrl; eval(cmd);",
-+        "const cmd = (await context.params)?.id; eval(cmd);",
-+        "const { cmd } = req?.query; eval(cmd);",
-+        "const { cmd } = req.body?.input; eval(cmd);",
-+    ] {
-+        // The plain form keeps the length, so the spans are equal too.
-+        let plain = facts(&body.replace("?.[", "  [").replace("?.", " ."));
-+        assert!(plain.0, "{body}");
-+        assert_eq!(facts(body), plain, "{body}");
-+    }
-+}
++fn trpc_standalone_middleware_tracks_param_object_destructured_and_named_callbacks() {
++    let info = parse_ts(
++        r"
++        import { initTRPC } from '@trpc/server';
++        import { exec } from 'node:child_process';
 +
-+#[test]
-+fn optional_chaining_gives_a_source_only_for_a_request_read() {
-+    for body in [
-+        "eval(event?.data);",
-+        "eval(event?.data.name);",
-+        "eval(event?.data[0].req.body);",
-+        "eval(cache?.get(key).req.query);",
-+        "const name = event?.data; eval(name);",
-+        "eval(db.query?.cmd);",
-+        "eval(context?.url);",
-+        "eval(req[key]?.cmd);",
-+    ] {
-+        let info = parse_ts(&format!(
-+            "function handle(event, req, cache, key) {{ {body} }}"
-+        ));
-+        for sink in info.security_sinks() {
-+            assert_eq!(sink.arg_source_paths, Vec::<String>::new(), "{body}");
-+        }
-+        assert!(info.tainted_bindings().is_empty(), "{body}");
-+    }
-+}
-```
-
-**File**: `crates/extract/src/visitor/visit_impl_security_classifiers.rs` (modified, +2/-0)
-```diff
-@@ -5,6 +5,7 @@ use oxc_ast::ast::{
- 
- use fallow_types::extract::{SecurityUrlShape, SinkArgKind, SinkLiteralValue, SinkObjectProperty};
- 
-+use super::visit_source_paths::is_request_call;
- use super::{ModuleInfoExtractor, flatten_callee_path, unwrap_parens, unwrap_static_expr};
- use crate::js_text::JsText;
- 
-@@ -364,6 +365,7 @@ pub(super) fn classify_arg_kind(expr: &Expression<'_>) -> SinkArgKind {
-         }
-         Expression::ObjectExpression(_) => SinkArgKind::Object,
-         Expression::CallExpression(_) => SinkArgKind::Call,
-+        Expression::ChainExpression(chain) if is_request_call(chain) => SinkArgKind::Call,
-         _ => SinkArgKind::Other,
-     }
- }
-```
-
-**File**: `crates/extract/src/visitor/visit_impl_security_sinks.rs` (modified, +16/-19)
-```diff
-@@ -11,7 +11,9 @@ use fallow_types::security_sinks::{JSX_SPREAD_SINK_PROPS, node_binding_module};
- use super::super::ModuleInfoExtractor;
- use super::visit_security_controls::security_control_kind_for_callee;
- use super::visit_sink_value_reads::{is_log_method_call, reads_only_identifier_values};
--use super::visit_source_paths::join_member_path;
-+use super::visit_source_paths::{
-+    join_member_path, push_member_source_paths, request_chain_operands,
-+};
- use super::{
-     classify_arg_kind, classify_url_shape, flatten_member_path, is_non_literal_arg,
-     is_static_write_head_headers, is_token_like_security_name, object_key_metadata,
-@@ -591,24 +593,6 @@ fn push_ident(name: &str, out: &mut Vec<String>) {
-     }
- }
- 
--fn push_source_path(path: String, out: &mut Vec<String>) {
--    if !out.iter().any(|existing| existing == &path) {
--        out.push(path);
--    }
--}
--
--fn push_member_source_paths(path: &str, out: &mut Vec<String>) {
--    // A public env var is build-inlined, not a secret source; record neither the
--    // full path nor the `process.env` / `import.meta.env` object prefix (#890).
--    if fallow_types::extract::is_public_env_path(path) {
--        return;
--    }
--    push_source_path(path.to_string(), out);
--    if let Some((object, _)) = path.rsplit_once('.') {
--        push_source_path(object.to_string(), out);
--    }
--}
--
- /// Collect secret source paths from a `StaticMemberExpression`: flatten the
- /// member path and push it (and its source prefixes), then recurse into the
- /// object. #890: a public env read (`process.env.NEXT_PUBLIC_*`) contributes no
-@@ -662,6 +646,14 @@ fn collect_source_paths_into(expr: &Expression<'_>, out: &mut Vec<String>) {
-         Expression::CallExpression(call) => collect_call_source_paths(call, out),
-         Expression::ObjectExpression(obj) => collect_object_source_paths(obj, out),
-         Expression::ArrayExpression(array) => collect_array_source_paths(array, out),
-+        Expression::ChainExpression(chain) => {
-+            if let Some(path) = flatten_member_path(expr) {
-+                push_member_source_paths(&path, out);
-+            }
-+            for operand in request_chain_operands(chain) {
-+                collect_source_paths_into(operand, out);
-+            }
-+        }
-         _ => {}
-     }
- }
-@@ -747,6 +739,11 @@ fn collect_idents_into(expr: &Expression<'_>, out: &mut Vec<String>) {
-         Expression::CallExpression(call) => collect_call_idents(call, out),
-         Expression::ObjectExpression(obj) => collect_object_idents(obj, out),
-         Expression::ArrayExpression(array) => collect_array_idents(array, out),
-+        Expression::ChainExpression(chain) => {
-+            for operand in request_chain_operands(chain) {
-+                collect_idents_into(operand, out);
-+            }
-+        }
-         _ => {}
-     }
- }
-```
-
-**File**: `crates/extract/src/visitor/visit_impl_sink_value_reads.rs` (modified, +1/-1)
-```diff
-@@ -42,7 +42,7 @@ fn only_identifier_reads(expr: &Expression<'_>, reads: &mut usize) -> bool {
-             *reads += 1;
-             is_identifier_path(&ident.name)
-         }
--        Expression::StaticMemberExpression(_) => {
-+        Expression::StaticMemberExpression(_) | Expression::ChainExpression(_) => {
-             *reads += 1;
-             flatten_member_path(expr).is_some_and(|path| is_identifier_path(&path))
-         }
-```
-
-**File**: `crates/extract/src/visitor/visit_impl_source_paths.rs` (modified, +110/-1)
-```diff
-@@ -4,6 +4,8 @@ use oxc_ast::ast::*;
- 
- use rustc_hash::FxHashSet;
- 
-+use super::unwrap_static_expr;
++        const t = initTRPC.create();
 +
- /// The most links a recorded receiver name holds (`a` plus 64 `.b`).
- ///
- /// No real receiver path is this deep, and factory credit reads only the start
-@@ -17,14 +19,16 @@ pub const MAX_RECORDED_CHAIN_LINKS: usize = 64;
- /// Flatten an expression to a dotted member path, unwrapping `await` and parens.
- /// Returns `None` for anything that is not an identifier-rooted static-member
- /// chain (call results, computed members, etc. are not flattened: a conservative
--/// miss, never a wrong source link).
-+/// miss, never a wrong source link). A chain with `?.` has a path only when it
-+/// reads a request (see `is_request_read`).
- ///
- /// The security-sink walk asks for this path at every link of a chain, so a
- /// path longer than `MAX_RECORDED_CHAIN_LINKS` links is `None`. One call then
- /// stays bounded, and the walk is linear in the chain length.
- pub(super) fn flatten_member_path(expr: &Expression<'_>) -> Option<String> {
-     let mut properties = Vec::new();
-     let mut expr = expr;
-+    let mut optional = false;
-     let root = loop {
-         crate::cost::walk_step();
-         if properties.len() > MAX_RECORDED_CHAIN_LINKS {
-@@ -43,12 +47,100 @@ pub(super) fn flatten_member_path(expr: &Expression<'_>) -> Option<String> {
-                 properties.push(member.property.name.as_str());
-                 expr = &member.object;
-             }
-+            Expression::ChainExpression(chain) => {
-+                optional = true;
-+                expr = match &chain.expression {
-+                    ChainElement::StaticMemberExpression(member) => {
-+                        properties.push(member.property.name.as_str());
-+                        &member.object
-+                    }
-+                    // The parser puts the `!` of `req.query?.cmd!` in the chain.
-+                    ChainElement::TSNonNullExpression(non_null) => &non_null.expression,
-+                    _ => return None,
-+                };
-+            }
-             _ => return None,
-         }
-     };
-+    if optional && !is_request_read(root, &properties) {
-+        return None;
-+    }
-     Some(join_member_path(root, &properties))
- }
- 
-+/// True when a member chain reads request input: `req.query`, `ctx.req.body`,
-+/// `request.headers.host`. The names are those of the `http-request-input` rows
-+/// with a `receiver_allowlist` in `security_matchers.toml`.
-+///
-+/// Only these reads count behind `?.`. The other sources match by weaker names:
-+/// `event?.data` is often a query result, not the payload of a message.
-+fn is_request_read(root: &str, properties_outermost_first: &[&str]) -> bool {
-+    let receivers = properties_outermost_first.iter().skip(1).copied();
-+    properties_outermost_first
++        function runMw(opts) {
++            exec(opts.input.cmd);
++            return opts.next();
++        }
++
++        export const mwParamObj = t.middleware((opts) => {
++            exec(opts.input.cmd);
++            return opts.next();
++        });
++        export const mwDestructured = t.middleware(({ input, next }) => {
++            exec(input.cmd);
++            return next();
++        });
++        export const mwNamed = t.middleware(runMw);
++        export const mwCtxOnly = t.middleware((opts) => {
++            exec(opts.ctx.cmd);
++            return opts.next();
++        });
++        ",
++    );
++    let trpc_sinks: Vec<_> = info
++        .security_sinks()
 +        .iter()
-+        .zip(receivers.chain([root]))
-+        .any(|(property, receiver)| match *property {
-+            "query" | "params" | "body" => {
-+                matches!(receiver, "req" | "request" | "ctx" | "context" | "event")
-+            }
-+            "url" | "originalUrl" | "headers" => matches!(receiver, "req" | "request"),
-+            _ => false,
-+        })
++        .filter(|s| s.arg_source_paths.iter().any(|p| p == "trpc.input"))
++        .collect();
++    assert_eq!(
++        trpc_sinks.len(),
++        2,
++        "expected 2 trpc.input sinks (mwParamObj and mwNamed), got {}: {:#?}",
++        trpc_sinks.len(),
++        info.security_sinks()
++    );
++    assert!(
++        info.tainted_bindings()
++            .iter()
++            .any(|b| b.local == "input" && b.source_path == "trpc.input"),
++        "expected destructured input binding from t.middleware"
++    );
 +}
 +
-+/// The operands of a chain with `?.` that reads a request, as the walk of the
-+/// same chain without `?.` visits them. Each other chain gives none.
-+pub(super) fn request_chain_operands<'b, 'a>(
-+    chain: &'b ChainExpression<'a>,
-+) -> Vec<&'b Expression<'a>> {
-+    let operands = match &chain.expression {
-+        ChainElement::StaticMemberExpression(member) => vec![&member.object],
-+        ChainElement::ComputedMemberExpression(member) => vec![&member.object, &member.expression],
-+        ChainElement::TSNonNullExpression(non_null) => vec![&non_null.expression],
-+        ChainElement::CallExpression(call) => std::iter::once(&call.callee)
-+            .chain(call.arguments.iter().filter_map(Argument::as_expression))
-+            .collect(),
-+        ChainElement::PrivateFieldExpression(_) => Vec::new(),
-+    };
-+    let mut properties = match &chain.expression {
-+        ChainElement::StaticMemberExpression(member) => vec![member.property.name.as_str()],
-+        _ => Vec::new(),
-+    };
-+    let Some(mut spine) = operands.first().copied() else {
-+        return Vec::new();
-+    };
-+    // No path crosses a computed key or a call, so only the names between the
-+    // root and the first of them decide.
-+    loop {
-+        crate::cost::walk_step();
-+        spine = match unwrap_static_expr(spine) {
-+            Expression::StaticMemberExpression(member) => {
-+                properties.push(member.property.name.as_str());
-+                &member.object
-+            }
-+            Expression::ComputedMemberExpression(member) => {
-+                properties.clear();
-+                &member.object
-+            }
-+            Expression::CallExpression(call) => {
-+                properties.clear();
-+                &call.callee
-+            }
++#[test]
++fn non_trpc_middleware_receivers_stay_silent() {
++    let info = parse_ts(
++        r"
++        import { exec } from 'node:child_process';
++
++        export const a = pipeline.middleware((ctx) => exec(ctx.input.cmd));
++        export const b = builder.middleware(({ input }) => exec(input));
++        ",
++    );
++    assert!(
++        info.security_sinks()
++            .iter()
++            .all(|s| s.arg_source_paths.iter().all(|p| p != "trpc.input")),
++        "unrelated .middleware receiver must not emit trpc.input sink"
++    );
++    assert!(
++        info.tainted_bindings()
++            .iter()
++            .all(|b| b.source_path != "trpc.input"),
++        "unrelated .middleware receiver must not emit trpc.input binding"
++    );
++}
++
+ /// Issue #1843: dense minified bundles reuse short identifiers across thousands
+ /// of scopes, so the module-wide, name-keyed `tainted_bindings` set grew
+ /// super-linearly (the O(n) dedup + per-ident chain scans compounding into a
+```
+
+**File**: `crates/extract/src/tests/orpc_security.rs` (modified, +263/-0)
+```diff
+@@ -233,3 +233,266 @@ fn parameter_object_input_reaches_a_sink() {
+         assert_eq!(sink_reads_orpc_input(call), expected, "{call}");
+     }
+ }
++
++fn module_has_orpc_input_source(source: &str) -> bool {
++    let module = parse_ts(source);
++    let sink_has_source = module.security_sinks().iter().any(|sink| {
++        sink.arg_source_paths
++            .iter()
++            .any(|path| path == "orpc.input")
++    });
++    let binding_has_source = module
++        .tainted_bindings()
++        .iter()
++        .any(|binding| binding.source_path == "orpc.input");
++    sink_has_source || binding_has_source
++}
++
++#[test]
++fn named_handlers_record_orpc_input_sources() {
++    for (form, source, expected) in [
++        (
++            "named function handler with parameter object",
++            r#"import { execSync } from "node:child_process";
++            import { os } from "@orpc/server";
++            function run(opts) { execSync(opts.input.cmd); }
++            export const p = os.handler(run);"#,
++            true,
++        ),
++        (
++            "named arrow handler after input chain",
++            r#"import { execSync } from "node:child_process";
++            import { os } from "@orpc/server";
++            const run = (opts) => execSync(opts.input.cmd);
++            export const p = os.input(schema).handler(run);"#,
++            true,
++        ),
++        (
++            "named function handler with destructured input",
++            r#"import { execSync } from "node:child_process";
++            import { os } from "@orpc/server";
++            function run({ input }) { execSync(input.cmd); }
++            export const p = os.handler(run);"#,
++            true,
++        ),
++        (
++            "named handler on derived const builder",
++            r#"import { execSync } from "node:child_process";
++            import { os } from "@orpc/server";
++            const authed = os.use(auth);
++            function run(opts) { execSync(opts.input.cmd); }
++            export const p = authed.input(schema).handler(run);"#,
++            true,
++        ),
++        (
++            "named handler on contract implementer",
++            r#"import { execSync } from "node:child_process";
++            import { implement } from "@orpc/server";
++            const implementer = implement(contract);
++            function run(opts) { execSync(opts.input.cmd); }
++            export const p = implementer.users.find.handler(run);"#,
++            true,
++        ),
++        (
++            "named handler on route",
++            r#"import { execSync } from "node:child_process";
++            import { os } from "@orpc/server";
++            function run(opts) { execSync(opts.input.cmd); }
++            export const p = os.route({ path: "/x" }, run);"#,
++            true,
++        ),
++        (
++            "named handler on required builder",
++            r#"const { execSync } = require("node:child_process");
++            const { os: o } = require("@orpc/server");
++            function run(opts) { execSync(opts.input.cmd); }
++            exports.p = o.handler(run);"#,
++            true,
++        ),
++        (
++            "named handler reading context stays silent",
++            r#"import { execSync } from "node:child_process";
++            import { os } from "@orpc/server";
++            function run(opts) { execSync(opts.context.cmd); }
++            export const p = os.handler(run);"#,
++            false,
++        ),
++        (
++            "shadowed parameter os does not register named handler",
++            r#"import { execSync } from "node:child_process";
++            import { os } from "@orpc/server";
++            function run(opts) { execSync(opts.input.cmd); }
++            export const f = (os) => os.handler(run);"#,
++            false,
++        ),
++        (
++            "block-shadowed os does not register named handler",
++            r#"import { execSync } from "node:child_process";
++            import { os } from "@orpc/server";
++            function run(opts) { execSync(opts.input.cmd); }
++            { const os = other(); os.handler(run); }"#,
++            false,
++        ),
++    ] {
++        assert_eq!(module_has_orpc_input_source(source), expected, "{form}");
++    }
++}
++
++#[test]
++fn middleware_records_second_param_orpc_input_and_excludes_context() {
++    for (form, source, expected) in [
++        (
++            "inline use middleware reads second input parameter",
++            r#"import { execSync } from "node:child_process";
++            import { os } from "@orpc/server";
++            export const p = os.use(({ context, next }, input) => {
++                execSync(input.cmd);
++                return next();
++            });"#,
++            true,
++        ),
++        (
++            "inline middleware helper destructures second input parameter",
++            r#"import { execSync } from "node:child_process";
++            import { os } from "@orpc/server";
++            export const mw = os.middleware((opts, { cmd }) => {
 +        
 ```
 
+**File**: `crates/extract/src/visitor/mod.rs` (modified, +2/-2)
+```diff
+@@ -1350,8 +1350,8 @@ pub(crate) struct ModuleInfoExtractor {
+     param_object_sources: Vec<ParamObjectFrame>,
+     /// Pending parameter-object sources keyed by callback `span.start`.
+     pending_param_object_sources: FxHashMap<u32, (String, &'static str, &'static str)>,
+-    /// Module-scope identifiers passed as tRPC procedure handler callbacks.
+-    trpc_named_handlers: FxHashSet<String>,
++    /// Module-scope identifiers passed as tRPC or oRPC handler/middleware callbacks.
++    named_rpc_handlers: FxHashMap<String, visit_impl::NamedRpcHandlerKind>,
+     /// Direct sink arguments recognized as sanitizer calls.
+     sanitized_sink_args: Vec<SanitizedSinkArg>,
+     /// Defensive control call sites for security surface output.
+```
+
+**File**: `crates/extract/src/visitor/visit_impl.rs` (modified, +1/-0)
+```diff
+@@ -98,6 +98,7 @@ mod visit_object_helpers;
+ mod visit_package_resolution;
+ #[path = "visit_impl_param_sources.rs"]
+ mod visit_param_sources;
++pub(in crate::visitor) use visit_param_sources::NamedRpcHandlerKind;
+ #[path = "visit_impl_passed_on_locals.rs"]
+ mod visit_passed_on_locals;
+ #[path = "visit_impl_pinia.rs"]
+```
+
+---
+
+### Incident Patch 3: `581ba4a8` (2026-12-26)
+**Commit Message**: fix: resolve CLI, watch, JUnit, coverage, hook, and plugin edge cases (#7738)
+
+* fix: resolve CLI, watch, JUnit, coverage, hook, and plugin edge cases
+
+Check package subpaths in has_only_types so fallow fix drops erased imports of declarations-only subpaths instead of writing broken bare imports.
+
+Resolve relative baseline paths in watch so bare filenames do not pass an empty parent directory to the file watcher.
+
+Preserve JUnit suite durations when testcases omit time, reject truncated JUnit XML, reject reversed Vitest/Jest timestamps and empty test file rows, canonicalize symlinked absolute timing paths, reject all-dot git SHAs, count Unicode characters for length limits, and validate the test-cost-report response envelope.
+
+Mark filesystem read path references (readFileSync, readFile, and related APIs) as AssetReference so text reads do not grant transitive test execution coverage. Bump CACHE_VERSION to 4066 and GRAPH_CACHE_VERSION to 4055.
+
+Skip quoted read-only arguments in fallow-gate.sh, strip carriage returns before command classification, and surface missing gate launchers in setup agent status when jq is installed.
+
+Normalize relative Jest --config paths, apply script --r
+
+**File**: `action/scripts/check-run.sh` (modified, +2/-1)
+```diff
+@@ -137,7 +137,8 @@ if [ "${FALLOW_WORKFLOW_ANNOTATIONS:-false}" = "true" ] \
+     POST_DECISION_FILE="$CHECK_RUN_DECISION_FILE"
+   else
+     rm -f -- "$CHECK_RUN_DECISION_FILE"
+-    POST_DECISION_FILE="$PR_DECISION_FILE"
++    echo "::warning::Skipped the Fallow check run: failed to strip annotations from decision file"
++    exit 0
+   fi
+ fi
+ 
+```
+
+**File**: `crates/cli/src/agent_install/status.rs` (modified, +66/-2)
+```diff
+@@ -27,6 +27,8 @@ enum GateBlocker {
+     NativeReaderUnverified,
+     /// The installed native gate differs from the verified managed template.
+     ModifiedNativeGate,
++    /// `jq` is available, but no `fallow` launcher exists for the gate to run.
++    LauncherMissing { local_only: bool },
+     /// PATH resolves a different fallow than this build, and the gate runs
+     /// what PATH resolves because the project has no local launcher.
+     PathVersion(String),
+@@ -102,6 +104,7 @@ impl GateRuntime {
+         if matches!(native, Some((_, NativeGateState::Modified))) {
+             return Some(GateBlocker::ModifiedNativeGate);
+         }
++        let local_only = self.local_only_gates.iter().any(|gate| gate == path);
+         if self.jq_missing {
+             match native {
+                 Some((_, NativeGateState::Available)) => {}
+@@ -111,8 +114,10 @@ impl GateRuntime {
+                 }
+                 _ => return Some(GateBlocker::JqMissing),
+             }
++        } else if matches!(native, Some((_, NativeGateState::Missing))) {
++            return Some(GateBlocker::LauncherMissing { local_only });
+         }
+-        if self.local_only_gates.iter().any(|gate| gate == path) {
++        if local_only {
+             return None;
+         }
+         self.path_version.clone().map(GateBlocker::PathVersion)
+@@ -894,6 +899,14 @@ fn hook_row(
+         Some(GateBlocker::NativeReaderUnverified) => {
+             parts.push("a native reader launcher is present, but its runtime is unverified; status does not execute project launchers or package managers".to_string());
+         }
++        Some(GateBlocker::LauncherMissing { local_only: true }) => {
++            parts.push("local-only gate cannot find a project-local fallow launcher (node_modules/.bin/fallow), so git writes will fail until fallow is installed in the project".to_string());
++        }
++        Some(GateBlocker::LauncherMissing { local_only: false }) => {
++            parts.push(
++                "the gate cannot find a fallow launcher in the project or on PATH".to_string(),
++            );
++        }
+         Some(GateBlocker::PathVersion(version)) => {
+             parts.push(format!(
+                 "PATH resolves fallow {version}, and the gate runs that, not this build"
+@@ -1003,6 +1016,27 @@ fn push_gate_next_actions(surfaces: &[SurfaceStatus], scope: &str, next: &mut Ve
+             mutating: false,
+         });
+     }
++    if let Some(local_only) = surfaces.iter().find_map(|row| match &row.blocker {
++        Some(GateBlocker::LauncherMissing { local_only }) => Some(*local_only),
++        _ => None,
++    }) {
++        next.push(NextAction {
++            id: "gate-launcher-missing",
++            command: if local_only {
++                "npm install --save-dev fallow".to_string()
++            } else {
++                "fallow --version".to_string()
++            },
++            reason: if local_only {
++                "The local-only agent gate requires a project-local fallow launcher (node_modules/.bin/fallow) or Yarn PnP. Install fallow in this project so git commits and pushes can be audited."
++                    .to_string()
++            } else {
++                "The agent gate cannot find a fallow binary in the project or on PATH. Install fallow so git commits and pushes can be audited."
++                    .to_string()
++            },
++            mutating: local_only,
++        });
++    }
+     if let Some(version) = surfaces.iter().find_map(|row| match &row.blocker {
+         Some(GateBlocker::PathVersion(version)) => Some(version.clone()),
+         _ => None,
+@@ -1504,7 +1538,7 @@ mod tests {
+             jq_missing: false,
+             native_gates: vec![(
+                 ".claude/hooks/fallow-gate.sh".to_string(),
+-                NativeGateState::Missing,
++                NativeGateState::Available,
+             )],
+             local_only_gates: vec![".claude/hooks/fallow-gate.sh".to_string()],
+             path_version: Some("3.17.0".to_string()),
+@@ -1517,6 +1551,36 @@ mod tests {
+         );
+         assert_eq!(row.state, SurfaceState::Installed);
+         assert_eq!(row.blocker, None);
++
++        let missing_runtime = GateRuntime {
++            jq_missing: false,
++            native_gates: vec![(
++                ".claude/hooks/fallow-gate.sh".to_string(),
++                NativeGateState::Missing,
++            )],
++            local_only_gates: vec![".claude/hooks/fallow-gate.sh".to_string()],
++            path_version: Some("3.17.0".to_string()),
++        };
++        let missing_row = hook_row(
++            Some(Harness::Claude),
++            &claude_gate(Some(env!("CARGO_PKG_VERSION"))),
++            false,
++            &missing_runtime,
++        );
++        assert_eq!(missing_row.state, SurfaceState::Stale);
++        assert_eq!(
++            missing_row.blocker,
++            Some(GateBlocker::LauncherMissing { local_only: true })
++        );
++        let actions = status_next_actions(&[missing_row], None);
++        let mi
+```
+
+**File**: `crates/cli/src/doctor/sequential.rs` (modified, +19/-2)
+```diff
+@@ -45,6 +45,7 @@ struct RunScope {
+     changed_workspaces: Option<String>,
+     changed_since: Option<String>,
+     production: bool,
++    positional_paths: Vec<String>,
+ }
+ 
+ type ScopeBuckets = Vec<(RunScope, Vec<&'static str>)>;
+@@ -184,6 +185,13 @@ fn check_github_workflow_file(root: &Path, rel_path: &str, checks: &mut Vec<Doct
+     let Ok(doc) = fallow_config::yaml::parse(&text) else {
+         return;
+     };
++    let workflow_default_dir = doc
++        .root()
++        .get("defaults")
++        .and_then(|d| d.get("run"))
++        .and_then(|r| r.get("working-directory"))
++        .and_then(YamlNode::as_str)
++        .map_or("", str::trim);
+     let Some(jobs) = doc.root().get("jobs").and_then(YamlNode::as_mapping) else {
+         return;
+     };
+@@ -194,13 +202,20 @@ fn check_github_workflow_file(root: &Path, rel_path: &str, checks: &mut Vec<Doct
+         let Some(steps) = job_val.get("steps").and_then(YamlNode::as_sequence) else {
+             continue;
+         };
+-        check_github_job_steps(rel_path, job_name, steps, checks);
++        let job_default_dir = job_val
++            .get("defaults")
++            .and_then(|d| d.get("run"))
++            .and_then(|r| r.get("working-directory"))
++            .and_then(YamlNode::as_str)
++            .map_or(workflow_default_dir, str::trim);
++        check_github_job_steps(rel_path, job_name, job_default_dir, steps, checks);
+     }
+ }
+ 
+ fn check_github_job_steps<'a>(
+     rel_path: &str,
+     job_name: &str,
++    default_working_dir: &str,
+     steps: impl Iterator<Item = YamlNode<'a>>,
+     checks: &mut Vec<DoctorCheck>,
+ ) {
+@@ -212,7 +227,7 @@ fn check_github_job_steps<'a>(
+         let working_dir = step
+             .get("working-directory")
+             .and_then(YamlNode::as_str)
+-            .map_or("", str::trim);
++            .map_or(default_working_dir, str::trim);
+         let condition = normalize_github_if(step.get("if").and_then(YamlNode::scalar_text));
+         for (scope, invocations) in extract_scoped_invocations(run_script, working_dir) {
+             merge_job_bucket(&mut buckets, &condition, scope, invocations);
+@@ -531,6 +546,8 @@ fn parse_subcommand_and_scope<'a>(args: &[(usize, &'a str)]) -> (Option<&'a str>
+         }
+         if subcommand.is_none() {
+             subcommand = Some(word);
++        } else {
++            scope.positional_paths.push(normalize_path(word));
+         }
+         index += 1;
+     }
+```
+
+**File**: `crates/cli/src/doctor/sequential_shell.rs` (modified, +29/-1)
+```diff
+@@ -148,7 +148,35 @@ impl<'a> ShellScanner<'a> {
+             self.handle_newline();
+             return;
+         }
+-        if matches!(byte, b';' | b'|' | b'&' | b'(' | b')') {
++        if byte == b'&' {
++            if self.i > 0 && matches!(self.bytes[self.i - 1], b'>' | b'<') {
++                self.current.push('&');
++                self.i += 1;
++                self.at_word_start = false;
++                return;
++            }
++            match self.bytes.get(self.i + 1) {
++                Some(&b'&') => {
++                    self.flush();
++                    self.i += 2;
++                    self.at_word_start = true;
++                }
++                Some(&b'>') => {
++                    self.current.push_str("&>");
++                    self.i += 2;
++                    self.at_word_start = false;
++                }
++                _ => {
++                    // Single `&` runs the preceding command in the background
++                    // in parallel rather than sequentially.
++                    self.current.clear();
++                    self.i += 1;
++                    self.at_word_start = true;
++                }
++            }
++            return;
++        }
++        if matches!(byte, b';' | b'|' | b'(' | b')') {
+             self.flush();
+             self.i += 1;
+             self.at_word_start = true;
+```
+
+**File**: `crates/cli/src/doctor/sequential_tests.rs` (modified, +72/-0)
+```diff
+@@ -443,3 +443,75 @@ fn ignores_trace_queries_and_line_continuations() {
+     let warnings = run_check(root.path());
+     assert!(warnings.is_empty(), "got: {warnings:#?}");
+ }
++
++#[test]
++fn preserves_positional_paths_background_jobs_and_github_job_defaults() {
++    let root = tempfile::tempdir().expect("temp root");
++    std::fs::write(
++        root.path().join("package.json"),
++        r#"{
++  "scripts": {
++    "distinct-paths": "fallow dead-code foo && fallow health bar",
++    "parallel-jobs": "fallow health & fallow dead-code & wait"
++  }
++}"#,
++    )
++    .expect("write package.json");
++    let wf_dir = root.path().join(".github/workflows");
++    std::fs::create_dir_all(&wf_dir).expect("create workflows dir");
++    std::fs::write(
++        wf_dir.join("defaults.yml"),
++        r"on: push
++jobs:
++  distinct-dirs:
++    runs-on: ubuntu-latest
++    defaults:
++      run:
++        working-directory: x
++    steps:
++      - run: fallow health
++      - run: fallow dead-code
++        working-directory: .
++  same-dirs:
++    runs-on: ubuntu-latest
++    defaults:
++      run:
++        working-directory: x
++    steps:
++      - run: fallow health
++      - run: fallow dead-code
++        working-directory: x
++",
++    )
++    .expect("write workflow");
++
++    let warnings = run_check(root.path());
++    assert_eq!(warnings.len(), 1, "got: {warnings:#?}");
++    assert!(
++        warnings[0].message.contains("job 'same-dirs'"),
++        "expected only same-dirs warning, got: {}",
++        warnings[0].message
++    );
++}
++
++#[test]
++fn fd_redirection_with_ampersand_is_not_treated_as_background_job() {
++    let root = tempfile::tempdir().expect("temp root");
++    std::fs::write(
++        root.path().join("package.json"),
++        r#"{
++  "scripts": {
++    "check": "fallow dead-code 2>&1 && fallow health 2>&1"
++  }
++}"#,
++    )
++    .expect("write package.json");
++
++    let warnings = run_check(root.path());
++    assert_eq!(warnings.len(), 1, "got: {warnings:#?}");
++    assert!(
++        warnings[0].message.contains("dead-code, health"),
++        "{}",
++        warnings[0].message
++    );
++}
+```
+
+**File**: `crates/cli/src/global_option_support.rs` (modified, +96/-52)
+```diff
+@@ -1124,59 +1124,103 @@ pub fn rejected_option(
+         path.as_str()
+     };
+     let decisions = command == "audit" && leaf.get_flag("decisions");
+-    GLOBAL_OPTION_SUPPORT.iter().find_map(|row| {
+-        // The decision report shares the audit scope but does not use
+-        // the audit baseline or file sinks.
+-        let (support, decided_by) = if decisions {
+-            let support = match row.option {
+-                "--report-only"
+-                | "--type-aware-project"
+-                | "--diff-stdin"
+-                | "--ci"
+-                | "--fail-on-findings"
+-                | "--fail-on-stale-baseline"
+-                | "--fail-on-parse-error" => Support::Supported,
+-                "--summary" => Support::Rejected {
+-                    message: "Use --summary with the audit report or --brief. Remove --summary for --decisions.",
+-                },
+-                _ if modes::analysis_option(row.option) => row.support_for("audit"),
+-                _ => row.default,
+-            };
+-            (support, "audit --decisions")
+-        } else if command.starts_with("hooks gate-runtime") {
+-            (row.support_for("setup hooks"), "hooks gate-runtime")
+-        } else {
+-            row.lookup(command)
++    let ctx = OptionCheckContext {
++        root,
++        leaf,
++        command,
++        decisions,
++        output,
++    };
++    GLOBAL_OPTION_SUPPORT
++        .iter()
++        .find_map(|row| check_option_row(row, &ctx, true))
++        .or_else(|| {
++            GLOBAL_OPTION_SUPPORT
++                .iter()
++                .find_map(|row| check_option_row(row, &ctx, false))
++        })
++}
++
++struct OptionCheckContext<'a> {
++    root: &'a clap::Command,
++    leaf: &'a ArgMatches,
++    command: &'a str,
++    decisions: bool,
++    output: OutputFormat,
++}
++
++fn resolve_row_support<'a>(
++    row: &GlobalOptionSupport,
++    command: &'a str,
++    decisions: bool,
++) -> (Support, &'a str) {
++    if decisions {
++        let support = match row.option {
++            "--report-only"
++            | "--type-aware-project"
++            | "--diff-stdin"
++            | "--ci"
++            | "--fail-on-findings"
++            | "--fail-on-stale-baseline"
++            | "--fail-on-parse-error" => Support::Supported,
++            "--summary" => Support::Rejected {
++                message: "Use --summary with the audit report or --brief. Remove --summary for --decisions.",
++            },
++            _ if modes::analysis_option(row.option) => row.support_for("audit"),
++            _ => row.default,
+         };
+-        let id = global_arg_id(root, row.option)?;
+-        if row.option == "--format"
+-            && let Some(message) = modes::format_rejection(command, leaf, output)
+-        {
+-            return Some(message);
+-        }
+-        let on_cli = leaf.value_source(id) == Some(ValueSource::CommandLine);
+-        if !should_check_option(row.option, decided_by, on_cli) {
+-            return None;
+-        }
+-        if let Some(message) = mode_rejection_for_option(on_cli, command, leaf, row.option) {
+-            return Some(message);
+-        }
+-        let effective_output = effective_output_for_option(row.option, leaf, id, on_cli, output);
+-        let message = rejected_support_message(support, effective_output)?;
+-        let analysis = modes::analysis_option(row.option);
+-        let path = if analysis && !decisions { command } else { decided_by };
+-        let message = render(message, row.option, path)
+-            .replace("<formats>", &formats_text(support));
+-        if analysis && !message.contains(path) {
+-            return Some(render(SUBCOMMAND_MESSAGE, row.option, path));
+-        }
+-        if matches!(command, "security" | "inspect" | "project info")
+-            && (!message.contains(command) || !message.contains(row.option))
+-        {
+-            return Some(format!("`fallow {command}` does not accept {}. {message}", row.option));
+-        }
+-        Some(message)
+-    })
++        (support, "audit --decisions")
++    } else if command.starts_with("hooks gate-runtime") {
++        (row.support_for("setup hooks"), "hooks gate-runtime")
++    } else {
++        row.lookup(command)
++    }
++}
++
++fn check_option_row(
++    row: &GlobalOptionSupport,
++    ctx: &OptionCheckContext<'_>,
++    explicit_only: bool,
++) -> Option<String> {
++    let (support, decided_by) = resolve_row_support(row, ctx.command, ctx.decisions);
++    let id = global_arg_id(ctx.root, row.option)?;
++    let on_cli = ctx.leaf.value_source(id) == Some(ValueSource::CommandLine);
++    if explicit_only != on_cli {
++        return None;
++    }
++    if row.option == "--format"
++        && let Some(message) = modes::format_rejection(ctx.command, ctx.leaf, ctx.output)
++    {
++        return Some(message);
++    }
++    if !should_check_option(row.option, decided_by, on_cli) {
++        return None;
++    }
++    if let Some(message) = mode_rejection_for_option(on_cli, ctx.command, ctx.leaf, row.option) {
++     
+```
+
+**File**: `crates/cli/src/setup_hooks/fallow-gate.sh` (modified, +50/-7)
+```diff
+@@ -1449,7 +1449,7 @@ gate_git_word() {
+ }
+ 
+ is_git_write_command() {
+-  local cmd="$1" segment cd_dir="" dir value found=1 track=1 separators=';|&'
++  local cmd="${1//$'\r'/}" segment cd_dir="" dir value found=1 track=1 separators=';|&'
+   local open_mark=$'\001(' close_mark=$'\001)' reset_mark=$'\001R' joined=""
+   local cd_steps=0 cd_read=0
+   local -a saved_dirs=() pushed_dirs=()
+@@ -1683,6 +1683,7 @@ gate_write_finish_token() {
+   tok_seen=0
+   tok_quoted=0
+   [ "$seen" -eq 1 ] || return 0
++  gw_pipe_pending=0
+ 
+   if [ "$seg_after_redir" -eq 2 ]; then
+     seg_after_redir=0
+@@ -1694,7 +1695,11 @@ gate_write_finish_token() {
+   fi
+ 
+   if gate_token_has_git_write "$val"; then
+-    gw_hit=1
++    if [ "$seg_state" = git_read ] || [ "$seg_state" = read_only_args ]; then
++      gw_deferred_write=1
++    else
++      gw_hit=1
++    fi
+     return 0
+   fi
+ 
+@@ -1724,7 +1729,7 @@ gate_write_finish_token() {
+   esac
+   shopt -u nocasematch
+ 
+-  if [ "$seg_state" = git_read ]; then
++  if [ "$seg_state" = git_read ] || [ "$seg_state" = read_only_args ]; then
+     return 0
+   fi
+ 
+@@ -1992,6 +1997,9 @@ gate_write_finish_token() {
+   case "$val" in
+     eval | source | '.' | trap)
+       shopt -u nocasematch
++      if [ "$gw_deferred_write" -eq 1 ]; then
++        gw_hit=1
++      fi
+       seg_state=shell_code
+       return 0
+       ;;
+@@ -2009,12 +2017,22 @@ gate_write_finish_token() {
+     sh | bash | rbash | zsh | dash | ksh | ash | mksh | csh | tcsh | fish | \
+       sh[0-9]* | bash[0-9]* | rbash[0-9]* | zsh[0-9]* | dash[0-9]* | ksh[0-9]* | ash[0-9]* | mksh[0-9]* | csh[0-9]* | tcsh[0-9]* | fish[0-9]*)
+       shopt -u nocasematch
++      if [ "$gw_deferred_write" -eq 1 ]; then
++        gw_hit=1
++      fi
+       seg_state=shell_args
+       return 0
+       ;;
+   esac
+   shopt -u nocasematch
+ 
++  case "$base" in
++    echo | printf | grep | egrep | fgrep | rg | ag)
++      seg_state=read_only_args
++      return 0
++      ;;
++  esac
++
+   case "$val" in
+     builtin | command | exec)
+       seg_state=wrapper
+@@ -2089,11 +2107,11 @@ gate_write_pop_nested() {
+ # `grep -rn "push(" app/*.vue` are skipped.
+ gate_quoted_write() {
+   local LC_ALL=C
+-  local cmd="$1" n i=0 c next top_tag="" GW_POPPED="" tab=$'\t'
++  local cmd="${1//$'\r'/}" n i=0 c next top_tag="" GW_POPPED="" tab=$'\t'
+   local quote="" param_depth=0 case_depth=0
+   local tok_val="" tok_dyn=0 tok_assign=0 tok_dollar=0 tok_seen=0 tok_quoted=0
+   local seg_state=cmd seg_wrapper="" seg_skip=0 seg_need_arg=0 seg_after_redir=0
+-  local cmd_has_write=0 cmd_has_git=0 gw_hit=0
++  local cmd_has_write=0 cmd_has_git=0 gw_hit=0 gw_deferred_write=0 gw_pipe_pending=0
+   local in_hd=0 hd_idx=0 gw_hd_next_strip=0 hd_line_end hd_line hd_body_end hd_prefix hd_matched
+   local -a quote_stack=() param_stack=() seg_stack=() tok_val_stack=() tok_meta_stack=()
+   local -a gw_hd_delim=() gw_hd_strip=() gw_hd_quoted=()
+@@ -2325,6 +2343,9 @@ gate_quoted_write() {
+         seg_skip=0
+         seg_need_arg=0
+         seg_after_redir=0
++        if [ "$gw_pipe_pending" -eq 0 ]; then
++          gw_deferred_write=0
++        fi
+         if [ "${#gw_hd_delim[@]}" -gt 0 ] && [ "${#quote_stack[@]}" -eq 0 ]; then
+           in_hd=1
+           hd_idx=0
+@@ -2342,9 +2363,31 @@ gate_quoted_write() {
+         seg_skip=0
+         seg_need_arg=0
+         seg_after_redir=0
++        gw_deferred_write=0
++        gw_pipe_pending=0
++        ;;
++      '&')
++        gate_write_finish_token
++        seg_state=cmd
++        seg_wrapper=""
++        seg_skip=0
++        seg_need_arg=0
++        seg_after_redir=0
++        gw_deferred_write=0
++        gw_pipe_pending=0
+         ;;
+-      '|' | '&')
++      '|')
+         gate_write_finish_token
++        if [ "${cmd:i+1:1}" = '|' ]; then
++          i=$((i + 1))
++          gw_deferred_write=0
++          gw_pipe_pending=0
++        elif [ "${cmd:i+1:1}" = '&' ]; then
++          i=$((i + 1))
++          gw_pipe_pending=1
++        else
++          gw_pipe_pending=1
++        fi
+         seg_state=cmd
+         seg_wrapper=""
+         seg_skip=0
+@@ -3216,7 +3259,7 @@ fi
+ 
+ set -f
+ gate_strip_quoted_heredocs "$CMD"
+-GATE_SCAN_CMD="$GATE_OUT"
++GATE_SCAN_CMD="${GATE_OUT//$'\r'/}"
+ GIT_WRITE=0
+ if is_git_write_command "$GATE_SCAN_CMD"; then
+   GIT_WRITE=1
+```
+
+**File**: `crates/cli/src/setup_hooks_heredoc_tests.rs` (modified, +9/-0)
+```diff
+@@ -230,6 +230,12 @@ fn gate_skips_quoted_non_write_arguments_and_keeps_dynamic_writes() {
+         "xargs -I{} grep \"push(\" {}",
+         "git log --format=\"%s\" | grep \"push(\"",
+         "echo \"push to $BRANCH\"",
++        "echo \"git push\"",
++        "echo \"git push\" && bash scripts/check.sh",
++        "echo \"git push\" || bash scripts/check.sh",
++        "echo \"git push\"; bash scripts/check.sh",
++        "echo \"git push\"\nbash scripts/check.sh",
++        "git log --grep \"git push\"",
+         "cat \"${dir}/push.ts\"",
+         "echo \"commit\" && bash scripts/check.sh",
+     ]);
+@@ -278,6 +284,8 @@ fn gate_skips_quoted_non_write_arguments_and_keeps_dynamic_writes() {
+         "bash -c 'git push'",
+         "bash -c \"git $x\"",
+         "echo \"git push\" | bash",
++        "echo \"git push\" |& bash",
++        "echo \"git push\" |\nbash",
+         "bash <<< \"git push\"",
+         "eval \"git commit\"",
+         "eval \"git $x\"",
+@@ -292,5 +300,6 @@ fn gate_skips_quoted_non_write_arguments_and_keeps_dynamic_writes() {
+         ">& \"x\" \"git\" push",
+         "2>/dev/null git -C \"a b\" commit",
+         "git \\\ncommit -m x",
++        "git push\r\n",
+     ]);
+ }
+```
+
 #### Recent Merged Pull Requests:
-- **PR #7494** (2026-12-23): chore: release v4.0.0 (@BartWaardenburg)
-- **PR #7492** (2026-12-23): fix(security): read request input behind optional chaining (@BartWaardenburg)
-- **PR #7491** (2026-12-23): fix(mutation): do not pass the CI job of a failed run (@BartWaardenburg)
-- **PR #7490** (closed): test: run the Action smoke jobs with the built CLI (@BartWaardenburg)
-- **PR #7487** (2026-12-23): fix(audit): keep the brief from showing exports of a file outside the project (@BartWaardenburg)
-- **PR #7480** (2026-12-23): fix(output)!: omit the section of an analysis that did not run (@BartWaardenburg)
+- **PR #7739** (2026-12-26): fix(graph): bound recursive tsconfig and alias directory traversal (@BartWaardenburg)
+- **PR #7738** (2026-12-26): fix: resolve CLI, watch, JUnit, coverage, hook, and plugin edge cases (@BartWaardenburg)
+- **PR #7737** (2026-12-26): fix(core,extract,mcp): harden dead-code detectors and Code Mode responses (@BartWaardenburg)
+- **PR #7736** (2026-12-26): fix: harden code-config evaluation, graph queries, pagination, and LSP staleness (@BartWaardenburg)
+- **PR #7735** (2026-12-26): fix: harden type-aware gap detection, RPC shadow tracking, and status schema (@BartWaardenburg)
+- **PR #7731** (2026-12-26): ci: warn on skill drift on main and gate it in release validation (@BartWaardenburg)
 
 ---
 
@@ -2833,31 +3636,31 @@ Signed-off-by: Bart Waardenburg <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. fix!: exit 2 for an unwritten report file, a minTokens of 0 and an invalid --sin
+## X. harden code-config evaluation, graph queries, pagination, and LSP staleness
 
 **RULE**:
-When implementing operations in `.agents/skills/fallow/references/cli/duplication.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in fallow-rs/fallow. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/cli/tests/integration/snapshots/integration__trace_dependency_usage_tests__trace_dependency_usage_human.snap`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in fallow-rs/fallow. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `2612b6f6`: fix!: exit 2 for an unwritten report file, a minTokens of 0 and an invalid --since. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `55135545`: harden code-config evaluation, graph queries, pagination, and LSP staleness. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.agents/skills/fallow/references/cli/duplication.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/cli/tests/integration/snapshots/integration__trace_dependency_usage_tests__trace_dependency_usage_human.snap`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-| `--min-tokens` | `string` | - | Minimum token count for a clone group, 1 or more. Defaults to the config file value, or `50` if unset |
+  Next page: --cursor v1.65623334313337366165393762313737007372632f636f6d706f6e656e74732f436f756e7465722e74737800360031360063616c6c0075736553656c6563746f72007372632f73746f72652f686f6f6b732e74733a75736541707053656c6563746f720075736541707053656c6563746f72000030
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-| `--min-tokens` | `string` | - | Minimum token count for a clone group. Defaults to the config file value, or `50` if unset |
+  Next page: --cursor v1.65623334313337366165393762313737007372632f636f6d706f6e656e74732f436f756e7465722e74737800360031360063616c6c0075736553656c6563746f72007372632f73746f72652f686f6f6b732e74733a75736541707053656c6563746f720075736541707053656c6563746f7200
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2612b6f6` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `55135545` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

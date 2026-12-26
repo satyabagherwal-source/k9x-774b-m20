@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-26T17:24:47.092Z",
+  "last_updated": "2026-12-26T18:23:50.842Z",
   "total_verified_learnings": 9424,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 41375,
+  "total_items": 41380,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113319,9 +113319,9 @@
       "title": "Research & Knowledge Intelligence: orcarouter/OrcaSAQ-2-27B Core Invariants",
       "repository": "orcarouter/OrcaSAQ-2-27B",
       "source_version": "hf-orcarouter-orcasaq-2-27b",
-      "content_hash": "6a78fcc63ceabe83f1f65a46db91f9a434483a35619ef693e44238173778379d",
+      "content_hash": "7c648ead4b007c189b46586ced09b955ba67b3e2037de8d33130594a41672a46",
       "domain_letter": "D",
-      "persisted_at": "2026-12-23T22:37:46.829Z"
+      "persisted_at": "2026-12-26T18:23:26.965Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-orcarouter-orcasaq-2-27b-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-orcarouter-orcasaq-2-27b-learnings-core-invar",
@@ -113331,9 +113331,9 @@
       "title": "Research & Knowledge Intelligence: hf-orcarouter-orcasaq-2-27b-learnings Core Invariants",
       "repository": "hf-orcarouter-orcasaq-2-27b-learnings",
       "source_version": "HEAD",
-      "content_hash": "a2fe34e5cb73edf86945dbba0b446dc5ad7de300e97a87d9366e3daf4bf70387",
+      "content_hash": "077659ebd8fd0417a4246824619b7a3460a64ebf9850e0471e71f17b5f74c415",
       "domain_letter": "D",
-      "persisted_at": "2026-12-23T22:38:42.704Z"
+      "persisted_at": "2026-12-26T18:23:47.937Z"
     },
     "domain_intelligence-architecture-intelligence-gauthierpiarrette-highball-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-gauthierpiarrette-highball-learnings-core-invariants",
@@ -221753,8 +221753,8 @@
       "slug": "paradedb-paradedb",
       "platform": "github",
       "source_url": "https://github.com/paradedb/paradedb",
-      "source_version": "9a7121aa",
-      "content_hash": "a512f81104f2ccb4fd9dc460641761aa060ebe57f078d96d1c0bfc28b9d80ce0",
+      "source_version": "7fa9da5e",
+      "content_hash": "05b24b808a5a7d6a059ee5b606371c9ac275d92e157c26fefa0d664a9e684666",
       "dossier_path": "07_PROJECT_LEARNING/paradedb-paradedb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/paradedb-paradedb-learnings.md",
       "promoted_rules": [
@@ -221927,6 +221927,11 @@
           "number": 15872,
           "title": "Let new searches proceed while VACUUM waits for older readers",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16077,
+          "title": "note that dynamic JSON indexing requires ParadeDB 0.28.4+",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -221934,7 +221939,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-25T06:37:49.088Z",
+      "verified_at": "2026-12-26T18:23:40.623Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -221988,10 +221993,10 @@
       "relative_path": "08_VERIFICATION/paradedb-paradedb-verification-protocol-empirical-defect-shield-for-paradedb-par.md",
       "title": "Verification Protocol: Empirical Defect Shield for paradedb/paradedb",
       "repository": "paradedb/paradedb",
-      "source_version": "9a7121aa",
-      "content_hash": "f68da99445d7beee6c858adb97a172a8efc1f95578aed6b24fa89430d9fc1543",
+      "source_version": "7fa9da5e",
+      "content_hash": "ebb69a5cafab09bbcab3ea46fa57f034e547d8750b6689475bb3b5ecf3fde882",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T06:37:50.543Z"
+      "persisted_at": "2026-12-26T18:23:42.343Z"
     },
     "learn-huggingface-amazon-chronos-2": {
       "learning_id": "learn-huggingface-amazon-chronos-2",
@@ -259758,8 +259763,8 @@
       "slug": "fallow-rs-fallow",
       "platform": "github",
       "source_url": "https://github.com/fallow-rs/fallow",
-      "source_version": "7d2d4104",
-      "content_hash": "d76cba07c36465f2f57a803bcf0447ac1fff088756610b6f27d9d45c34607d1f",
+      "source_version": "1ebc336e",
+      "content_hash": "c2c8097145e8714a1ac7e8aa0496d3e2aeb89abf5f27d08b3cfd6dabf2246bbc",
       "dossier_path": "07_PROJECT_LEARNING/fallow-rs-fallow-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/fallow-rs-fallow-learnings.md",
       "promoted_rules": [
@@ -259857,6 +259862,11 @@
           "number": 15678,
           "title": "fix!: exit 2 for an unwritten report file, a minTokens of 0 and an invalid --sin",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16076,
+          "title": "harden code-config evaluation, graph queries, pagination, and LSP staleness",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -259864,7 +259874,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-25T21:52:42.461Z",
+      "verified_at": "2026-12-26T18:23:28.386Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -259904,10 +259914,10 @@
       "relative_path": "08_VERIFICATION/fallow-rs-fallow-verification-protocol-empirical-defect-shield-for-fallow-rs-fal.md",
       "title": "Verification Protocol: Empirical Defect Shield for fallow-rs/fallow",
       "repository": "fallow-rs/fallow",
-      "source_version": "7d2d4104",
-      "content_hash": "c54285aac2b715a50f4bc61c742f9b67504ffb9b5e0cd165a06994773da58711",
+      "source_version": "1ebc336e",
+      "content_hash": "5e9025001441baf163e9ef94f8393b83b90c550a99336f413867a38c10db5932",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T21:52:44.548Z"
+      "persisted_at": "2026-12-26T18:23:29.868Z"
     },
     "learn-huggingface-liquidai-lfm2-5-24b-a2b-gguf": {
       "learning_id": "learn-huggingface-liquidai-lfm2-5-24b-a2b-gguf",
@@ -260041,9 +260051,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for fallow-rs-fallow-learnings",
       "repository": "fallow-rs-fallow-learnings",
       "source_version": "HEAD",
-      "content_hash": "fd57bb77b419b6ba7344ddcc1be2c50c239ecedf92e95d8a4831b0150fcc9bf8",
+      "content_hash": "e284a5709240c7ca9363ab9fb0d1ace5ed455148e3dee086fa13a03e93b53abc",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T21:52:54.193Z"
+      "persisted_at": "2026-12-26T18:23:47.054Z"
     },
     "candidate_directive-embedded-metadata-parameter-authority-gguf-sampling-self-containment": {
       "item_id": "candidate_directive-embedded-metadata-parameter-authority-gguf-sampling-self-containment",
@@ -266534,10 +266544,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-paradedb-paradedb-architecture-intelligence-paradedb-paradedb-core-invariants.md",
       "title": "Architecture Intelligence: paradedb/paradedb Core Invariants",
       "repository": "paradedb/paradedb",
-      "source_version": "9a7121aa",
-      "content_hash": "73462457066265c469bf81764bbdaafb539fb461df64cb687c6ae0587a9b9295",
+      "source_version": "7fa9da5e",
+      "content_hash": "b87fd5e576c8ba0ba32d49d6e690b9934ee5fbf348f940c7bcccb04a81d16250",
       "domain_letter": "G",
-      "persisted_at": "2026-12-25T06:37:50.238Z"
+      "persisted_at": "2026-12-26T18:23:41.836Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-abiray-minimax-h3-image-gguf-learnings-core-i": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-abiray-minimax-h3-image-gguf-learnings-core-i",
@@ -284917,9 +284927,9 @@
       "title": "Architecture Intelligence: paradedb-paradedb-learnings Core Invariants",
       "repository": "paradedb-paradedb-learnings",
       "source_version": "HEAD",
-      "content_hash": "a4ccc3da51e4fc0671e8b0b2ac9c1bf40f06ea86bafb6b4d5a68c2523464d59c",
+      "content_hash": "486237bb155058de12f0cbbdf4a3e658bfef654799b06e839167793b130a4f5b",
       "domain_letter": "G",
-      "persisted_at": "2026-12-23T22:38:46.122Z"
+      "persisted_at": "2026-12-26T18:23:50.457Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-paradedb-paradedb-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-paradedb-paradedb-learnings",
@@ -284929,9 +284939,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for paradedb-paradedb-learnings",
       "repository": "paradedb-paradedb-learnings",
       "source_version": "HEAD",
-      "content_hash": "c42d6a487f973ca66a1261baf49989e8f77273945e303e3a6e6278e3200138ee",
+      "content_hash": "437859e699c2be14021095849cf70081f622226bb2ffaf81b004afc799823a1f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T22:38:46.479Z"
+      "persisted_at": "2026-12-26T18:23:50.842Z"
     },
     "rule-8794": {
       "learning_id": "rule-8794",
@@ -285862,10 +285872,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-fallow-rs-fallow-quality-verification-intelligence-fallow-rs-fallow-core-invaria.md",
       "title": "Quality & Verification Intelligence: fallow-rs/fallow Core Invariants",
       "repository": "fallow-rs/fallow",
-      "source_version": "d7131633",
-      "content_hash": "d013f0f9204e9e2e6dc7da247e92371cd739140b48708c34d2fbb28d94a8a506",
+      "source_version": "1ebc336e",
+      "content_hash": "598fcc27f145cc395b6faf1b5cd381cb50e79f5b7c8efdcea11bf84f11d21917",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T22:37:50.928Z"
+      "persisted_at": "2026-12-26T18:23:29.562Z"
     },
     "learn-github-sozercan-kaset": {
       "learning_id": "learn-github-sozercan-kaset",
@@ -286026,9 +286036,9 @@
       "title": "Quality & Verification Intelligence: fallow-rs-fallow-learnings Core Invariants",
       "repository": "fallow-rs-fallow-learnings",
       "source_version": "HEAD",
-      "content_hash": "6b01315452e709a49188ccd4d45af8594b17c0e436d573356a38eb76ca167165",
+      "content_hash": "e53d0e05aaccadf1eaf7cc98db482d54896c483dedba1b31c0b49bc7de59cae7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T22:38:41.016Z"
+      "persisted_at": "2026-12-26T18:23:46.661Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-abenzerps-qwen-image-2-1-turbo-quantized-lear": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-abenzerps-qwen-image-2-1-turbo-quantized-lear",
@@ -310025,7 +310035,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/orcarouter/OrcaSAQ-2-27B",
       "source_version": "hf-orcarouter-orcasaq-2-27b",
-      "content_hash": "485bb1fcf1be7bbae5fe96301b09fbd5001a3165185f18694e20ec23703e111b",
+      "content_hash": "3882dc48ce5d92c4cfce18bc8861ee638d5aee2dc44596d14aff548d7711d1ba",
       "dossier_path": "07_PROJECT_LEARNING/hf-orcarouter-orcasaq-2-27b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-orcarouter-orcasaq-2-27b-learnings.md",
       "promoted_rules": [],
@@ -310034,7 +310044,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-23T22:37:46.009Z",
+      "verified_at": "2026-12-26T18:23:26.111Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -582966,6 +582976,70 @@
       "content_hash": "96ee770580e5c89e352c41853a5d4200534d4797c2f16f5484fd8f0a9bb4ec5f",
       "domain_letter": "B",
       "persisted_at": "2026-12-26T17:24:46.185Z"
+    },
+    "rule-16076": {
+      "learning_id": "rule-16076",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16076,
+      "title": "harden code-config evaluation, graph queries, pagination, and LSP staleness",
+      "source_url": "https://github.com/fallow-rs/fallow",
+      "source_version": "1ebc336e",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-26T18:23:28.386Z"
+    },
+    "candidate_directive-harden-code-config-evaluation-graph-queries-pagination-and-lsp-staleness": {
+      "item_id": "candidate_directive-harden-code-config-evaluation-graph-queries-pagination-and-lsp-staleness",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-01UU-harden-code-config-evaluation-graph-queries-pagination-and-lsp-staleness.md",
+      "title": "harden code-config evaluation, graph queries, pagination, and LSP staleness",
+      "repository": "fallow-rs-fallow-learnings",
+      "source_version": "HEAD",
+      "content_hash": "bd27cc24ec024fea0b2fd83c94e11eb16ce084bf6f2e18a0774d48d7bbb5ef34",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-26T18:23:46.280Z"
+    },
+    "rule-16077": {
+      "learning_id": "rule-16077",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16077,
+      "title": "note that dynamic JSON indexing requires ParadeDB 0.28.4+",
+      "source_url": "https://github.com/paradedb/paradedb",
+      "source_version": "7fa9da5e",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-26T18:23:40.623Z"
+    },
+    "candidate_directive-note-that-dynamic-json-indexing-requires-paradedb-0-28-4": {
+      "item_id": "candidate_directive-note-that-dynamic-json-indexing-requires-paradedb-0-28-4",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZY2X-note-that-dynamic-json-indexing-requires-paradedb-0-28-4.md",
+      "title": "note that dynamic JSON indexing requires ParadeDB 0.28.4+",
+      "repository": "paradedb/paradedb",
+      "source_version": "7fa9da5e",
+      "content_hash": "ca564ce79a77f5c267af1984a769b8f59c4eea410238d0d01da702cf9ae063c1",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-26T18:23:41.387Z"
+    },
+    "candidate_directive-docs-note-that-dynamic-json-indexing-requires-paradedb-0-28-4": {
+      "item_id": "candidate_directive-docs-note-that-dynamic-json-indexing-requires-paradedb-0-28-4",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-04SA-docs-note-that-dynamic-json-indexing-requires-paradedb-0-28-4.md",
+      "title": "docs: note that dynamic JSON indexing requires ParadeDB 0.28.4+",
+      "repository": "paradedb-paradedb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "8643f4b389fc45de6cf83f0ad4735b456017090f8333a552c232f484c4fa81d5",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-26T18:23:50.075Z"
     }
   },
   "ai-builder-brain": {

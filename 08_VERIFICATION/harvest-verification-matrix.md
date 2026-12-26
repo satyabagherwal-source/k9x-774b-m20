@@ -22032,3 +22032,6 @@
 | `CYCLE-20261226-VLLF` | `2026-12-26T17:24:19.347Z` | `ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ista-daslab-qwen3.8-27b-gsq-rco-gguf-learnings.md` | Yes (`3f68b05e...`) |
 | `CYCLE-20261226-VNK5` | `2026-12-26T17:24:21.893Z` | `fjall-rs/fjall` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16074` | Yes (`c9674119...`) |
 | `CYCLE-20261226-VXM3` | `2026-12-26T17:24:34.923Z` | `databendlabs/databend` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16075` | Yes (`e77395ee...`) |
+| `CYCLE-20261226-ZMMF` | `2026-12-26T18:23:26.535Z` | `orcarouter/OrcaSAQ-2-27B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-orcarouter-orcasaq-2-27b-learnings.md` | Yes (`3882dc48...`) |
+| `CYCLE-20261226-ZOCZ` | `2026-12-26T18:23:28.787Z` | `fallow-rs/fallow` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16076` | Yes (`c2c80971...`) |
+| `CYCLE-20261226-ZXS1` | `2026-12-26T18:23:40.993Z` | `paradedb/paradedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16077` | Yes (`05b24b80...`) |

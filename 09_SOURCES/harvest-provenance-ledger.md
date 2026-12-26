@@ -22065,3 +22065,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-ista-daslab-qwen3-8-27b-gsq-rco-gguf` | `https://huggingface.co/ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF` | `hf-ista-da` | Multi-dimensional audit evidence | 2026-12-26T17:24:19.373Z |
 | `learn-github-fjall-rs-fjall` | `https://github.com/fjall-rs/fjall` | `394db87f` | Multi-dimensional audit evidence | 2026-12-26T17:24:21.899Z |
 | `learn-github-databendlabs-databend` | `https://github.com/databendlabs/databend` | `a69e71d7` | Multi-dimensional audit evidence | 2026-12-26T17:24:34.928Z |
+| `learn-huggingface-orcarouter-orcasaq-2-27b` | `https://huggingface.co/orcarouter/OrcaSAQ-2-27B` | `hf-orcarou` | Multi-dimensional audit evidence | 2026-12-26T18:23:26.541Z |
+| `learn-github-fallow-rs-fallow` | `https://github.com/fallow-rs/fallow` | `1ebc336e` | Multi-dimensional audit evidence | 2026-12-26T18:23:28.792Z |
+| `learn-github-paradedb-paradedb` | `https://github.com/paradedb/paradedb` | `7fa9da5e` | Multi-dimensional audit evidence | 2026-12-26T18:23:40.997Z |

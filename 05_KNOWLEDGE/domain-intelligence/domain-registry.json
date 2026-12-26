@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-26T17:24:46.683Z",
+  "last_updated": "2026-12-26T18:23:50.457Z",
   "total_records": 4857,
   "domains": {
     "A": {
@@ -11260,8 +11260,8 @@
       "title": "Research & Knowledge Intelligence: orcarouter/OrcaSAQ-2-27B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-orcarouter-orcasaq-2-27b-research-knowledge-intelligence-orcarouter-orcasaq-2.md",
       "repository": "orcarouter/OrcaSAQ-2-27B",
-      "content_hash": "6a78fcc63ceabe83f1f65a46db91f9a434483a35619ef693e44238173778379d",
-      "created_at": "2026-12-23T22:37:46.829Z"
+      "content_hash": "7c648ead4b007c189b46586ced09b955ba67b3e2037de8d33130594a41672a46",
+      "created_at": "2026-12-26T18:23:26.965Z"
     },
     "DOM-D-1FD73085": {
       "record_id": "DOM-D-1FD73085",
@@ -11311,8 +11311,8 @@
       "title": "Research & Knowledge Intelligence: hf-orcarouter-orcasaq-2-27b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-orcarouter-orcasaq-2-27b-learnings-research-knowledge-intelligence-hf-orcarou.md",
       "repository": "hf-orcarouter-orcasaq-2-27b-learnings",
-      "content_hash": "a2fe34e5cb73edf86945dbba0b446dc5ad7de300e97a87d9366e3daf4bf70387",
-      "created_at": "2026-12-23T22:38:42.704Z"
+      "content_hash": "077659ebd8fd0417a4246824619b7a3460a64ebf9850e0471e71f17b5f74c415",
+      "created_at": "2026-12-26T18:23:47.937Z"
     },
     "domain_intelligence-architecture-intelligence-gauthierpiarrette-highball-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-gauthierpiarrette-highball-learnings-core-invariants",
@@ -23673,8 +23673,8 @@
       "title": "Architecture Intelligence: paradedb/paradedb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-paradedb-paradedb-architecture-intelligence-paradedb-paradedb-core-invariants.md",
       "repository": "paradedb/paradedb",
-      "content_hash": "73462457066265c469bf81764bbdaafb539fb461df64cb687c6ae0587a9b9295",
-      "created_at": "2026-12-25T06:37:50.238Z"
+      "content_hash": "b87fd5e576c8ba0ba32d49d6e690b9934ee5fbf348f940c7bcccb04a81d16250",
+      "created_at": "2026-12-26T18:23:41.836Z"
     },
     "DOM-D-53AB726C": {
       "record_id": "DOM-D-53AB726C",
@@ -27445,8 +27445,8 @@
       "title": "Architecture Intelligence: paradedb-paradedb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-paradedb-paradedb-learnings-architecture-intelligence-paradedb-paradedb-learning.md",
       "repository": "paradedb-paradedb-learnings",
-      "content_hash": "a4ccc3da51e4fc0671e8b0b2ac9c1bf40f06ea86bafb6b4d5a68c2523464d59c",
-      "created_at": "2026-12-23T22:38:46.122Z"
+      "content_hash": "486237bb155058de12f0cbbdf4a3e658bfef654799b06e839167793b130a4f5b",
+      "created_at": "2026-12-26T18:23:50.457Z"
     },
     "domain_intelligence-technical-construction-intelligence-cachix-devenv-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-cachix-devenv-core-invariants",
@@ -27589,8 +27589,8 @@
       "title": "Quality & Verification Intelligence: fallow-rs/fallow Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-fallow-rs-fallow-quality-verification-intelligence-fallow-rs-fallow-core-invaria.md",
       "repository": "fallow-rs/fallow",
-      "content_hash": "d013f0f9204e9e2e6dc7da247e92371cd739140b48708c34d2fbb28d94a8a506",
-      "created_at": "2026-12-23T22:37:50.928Z"
+      "content_hash": "598fcc27f145cc395b6faf1b5cd381cb50e79f5b7c8efdcea11bf84f11d21917",
+      "created_at": "2026-12-26T18:23:29.562Z"
     },
     "domain_intelligence-content-information-intelligence-sozercan-kaset-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-sozercan-kaset-core-invariants",
@@ -27607,8 +27607,8 @@
       "title": "Quality & Verification Intelligence: fallow-rs-fallow-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-fallow-rs-fallow-learnings-quality-verification-intelligence-fallow-rs-fallow-le.md",
       "repository": "fallow-rs-fallow-learnings",
-      "content_hash": "6b01315452e709a49188ccd4d45af8594b17c0e436d573356a38eb76ca167165",
-      "created_at": "2026-12-23T22:38:41.016Z"
+      "content_hash": "e53d0e05aaccadf1eaf7cc98db482d54896c483dedba1b31c0b49bc7de59cae7",
+      "created_at": "2026-12-26T18:23:46.661Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-abenzerps-qwen-image-2-1-turbo-quantized-lear": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-abenzerps-qwen-image-2-1-turbo-quantized-lear",
