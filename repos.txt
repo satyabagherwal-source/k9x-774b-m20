@@ -6250,3 +6250,7 @@ https://github.com/sheprd-labs/sheprd
 # --- Automatically Discovered by AI Scout Engine [2026-12-26T07:20:09.271Z] ---
 # [HUGGINGFACE-AI-MODELS] Zyphra/ZONOS3-Small (4050 score) - Verified Hugging Face Model: Zyphra/ZONOS3-Small (205 likes, 50293 downloads)
 https://huggingface.co/Zyphra/ZONOS3-Small
+
+# --- Automatically Discovered by AI Scout Engine [2026-12-26T11:36:08.178Z] ---
+# [FULLSTACK-UI] flohoeller/affectui (1447 score) - UI for AI agents. React components for what agents do – agent trees, tool calls,
+https://github.com/flohoeller/affectui

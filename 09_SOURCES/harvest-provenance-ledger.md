@@ -22015,3 +22015,6 @@ Every entry in this ledger must capture:
 | `learn-github-max-sixty-worktrunk` | `https://github.com/max-sixty/worktrunk` | `b328e036` | Multi-dimensional audit evidence | 2026-12-26T11:09:49.108Z |
 | `learn-huggingface-deepseek-ai-deepseek-r1` | `https://huggingface.co/deepseek-ai/DeepSeek-R1` | `hf-deepsee` | Multi-dimensional audit evidence | 2026-12-26T11:09:58.996Z |
 | `learn-dom-k-bf217dcd` | `project://max-sixty-worktrunk` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/max-sixty-worktrunk-learnings.md` | 2026-12-26T11:10:32.144Z |
+| `learn-huggingface-moonshotai-kimi-k3` | `https://huggingface.co/moonshotai/Kimi-K3` | `hf-moonsho` | Multi-dimensional audit evidence | 2026-12-26T11:36:17.513Z |
+| `learn-github-flohoeller-affectui` | `https://github.com/flohoeller/affectui` | `64f1fbe4` | Multi-dimensional audit evidence | 2026-12-26T11:36:17.714Z |
+| `learn-github-mattermost-mattermost` | `https://github.com/mattermost/mattermost` | `9af3ac39` | Multi-dimensional audit evidence | 2026-12-26T11:36:25.862Z |

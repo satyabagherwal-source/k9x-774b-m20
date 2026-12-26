@@ -25138,5 +25138,20 @@
     "downloads": 50293,
     "qualityScore": 4050,
     "discoveredAt": "2026-12-26T07:18:01.204Z"
+  },
+  {
+    "name": "affectui",
+    "fullName": "flohoeller/affectui",
+    "url": "https://github.com/flohoeller/affectui",
+    "type": "github",
+    "domain": "fullstack-ui",
+    "description": "UI for AI agents. React components for what agents do – agent trees, tool calls, traces, handoffs and approvals – and for the rest of your app. One file each, install with shadcn or via MCP. Free and open source.",
+    "stars": 2501,
+    "forks": 156,
+    "openIssues": 0,
+    "language": "TypeScript",
+    "qualityScore": 1447,
+    "verifiedOrg": false,
+    "discoveredAt": "2026-12-26T11:33:10.708Z"
   }
 ]

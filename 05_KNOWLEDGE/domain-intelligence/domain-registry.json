@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-26T11:10:39.651Z",
-  "total_records": 4846,
+  "last_updated": "2026-12-26T11:36:36.648Z",
+  "total_records": 4848,
   "domains": {
     "A": {
       "total": 62,
@@ -1717,7 +1717,7 @@
       ]
     },
     "F": {
-      "total": 236,
+      "total": 238,
       "record_ids": [
         "DOM-F-C060CCE1",
         "DOM-F-83D565C2",
@@ -1954,7 +1954,9 @@
         "domain_intelligence-design-intelligence-cross-encoder-ms-marco-minilm-l6-v2-core-invariants",
         "DOM-F-743E1B95",
         "domain_intelligence-design-intelligence-hf-cross-encoder-ms-marco-minilm-l6-v2-learnings-core-invari",
-        "DOM-F-86B26974"
+        "DOM-F-86B26974",
+        "domain_intelligence-design-intelligence-flohoeller-affectui-core-invariants",
+        "domain_intelligence-design-intelligence-flohoeller-affectui-learnings-core-invariants"
       ]
     },
     "G": {
@@ -31886,8 +31888,8 @@
       "title": "Research & Knowledge Intelligence: moonshotai/Kimi-K3 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-moonshotai-kimi-k3-research-knowledge-intelligence-moonshotai-kimi-k3-core-in.md",
       "repository": "moonshotai/Kimi-K3",
-      "content_hash": "6ea598ebb066c7a760df85f6f5d392bd1cabecf970bf80cbfdb03ede447da446",
-      "created_at": "2026-12-23T18:31:43.828Z"
+      "content_hash": "6d843ac1fb35f6ff99187afec2218ffe5ae5ffa021558c4dd1fffd74ebf1bfcd",
+      "created_at": "2026-12-26T11:36:17.945Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-moonshotai-kimi-k3-learnings-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-moonshotai-kimi-k3-learnings-core-invariants",
@@ -31895,8 +31897,8 @@
       "title": "Research & Knowledge Intelligence: hf-moonshotai-kimi-k3-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-moonshotai-kimi-k3-learnings-research-knowledge-intelligence-hf-moonshotai-ki.md",
       "repository": "hf-moonshotai-kimi-k3-learnings",
-      "content_hash": "0a42f2cdd12ea6a45a67a7c1aa603b1e7c60769acdee79c2e20e3159b47012a8",
-      "created_at": "2026-12-23T18:32:03.685Z"
+      "content_hash": "ded02cdfa56e6f242bdf24abc361e55348095c19dbc5620e8261da2fba27ac77",
+      "created_at": "2026-12-26T11:36:34.792Z"
     },
     "domain_intelligence-technical-construction-intelligence-jithin-sabu-purge-app-learnings-core-invaria": {
       "record_id": "domain_intelligence-technical-construction-intelligence-jithin-sabu-purge-app-learnings-core-invaria",
@@ -33765,8 +33767,8 @@
       "title": "Architecture Intelligence: mattermost/mattermost Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-mattermost-mattermost-architecture-intelligence-mattermost-mattermost-core-invar.md",
       "repository": "mattermost/mattermost",
-      "content_hash": "f37fcd810f08e0ef13fe1d4722f6545b47c8c1c4698748dccf0655f5fd330f52",
-      "created_at": "2026-12-23T18:44:45.825Z"
+      "content_hash": "9f1d2bfa1e5995df11b461d89bfdf09542ed76b2e1d30fecb935facf7a7721ef",
+      "created_at": "2026-12-26T11:36:26.688Z"
     },
     "domain_intelligence-technical-construction-intelligence-eclipse-theia-theia-learnings-core-invariant": {
       "record_id": "domain_intelligence-technical-construction-intelligence-eclipse-theia-theia-learnings-core-invariant",
@@ -33792,8 +33794,8 @@
       "title": "Architecture Intelligence: mattermost-mattermost-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-mattermost-mattermost-learnings-architecture-intelligence-mattermost-mattermost-.md",
       "repository": "mattermost-mattermost-learnings",
-      "content_hash": "b5c3bf31af87ff8456655a6c7f9393bf7c3fccf907e33111cdb59d8b93fa336c",
-      "created_at": "2026-12-23T18:45:01.542Z"
+      "content_hash": "bd98abc9601008529385ae4b57cc7d2de489f9210bd0ef2262d74515f6555122",
+      "created_at": "2026-12-26T11:36:36.648Z"
     },
     "domain_intelligence-architecture-intelligence-nervjs-taro-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-nervjs-taro-core-invariants",
@@ -88239,6 +88241,24 @@
       "repository": "hf-deepseek-ai-deepseek-r1-learnings",
       "content_hash": "31d67f0c15631a7545bc9d20e50d123f54c94766248e2370d96867d6806c7334",
       "created_at": "2026-12-26T11:10:37.867Z"
+    },
+    "domain_intelligence-design-intelligence-flohoeller-affectui-core-invariants": {
+      "record_id": "domain_intelligence-design-intelligence-flohoeller-affectui-core-invariants",
+      "domain_letter": "F",
+      "title": "Design Intelligence: flohoeller/affectui Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-flohoeller-affectui-design-intelligence-flohoeller-affectui-core-invariants.md",
+      "repository": "flohoeller/affectui",
+      "content_hash": "bebfd46922dec6f4308a46746a8f8bb9e31f8cc393c9472e0058a765a3db0711",
+      "created_at": "2026-12-26T11:36:18.533Z"
+    },
+    "domain_intelligence-design-intelligence-flohoeller-affectui-learnings-core-invariants": {
+      "record_id": "domain_intelligence-design-intelligence-flohoeller-affectui-learnings-core-invariants",
+      "domain_letter": "F",
+      "title": "Design Intelligence: flohoeller-affectui-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-flohoeller-affectui-learnings-design-intelligence-flohoeller-affectui-learnings-.md",
+      "repository": "flohoeller-affectui-learnings",
+      "content_hash": "7955ddce3ea3e4374eb3608359a081676f135046094d07689401529b65bd7a00",
+      "created_at": "2026-12-26T11:36:33.146Z"
     }
   }
 }

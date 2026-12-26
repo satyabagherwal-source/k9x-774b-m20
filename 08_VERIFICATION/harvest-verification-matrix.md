@@ -21982,3 +21982,6 @@
 | `CYCLE-20261226-HZFZ` | `2026-12-26T11:09:49.103Z` | `max-sixty/worktrunk` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16039, Rule 16040, Rule 16041` | Yes (`41203c6d...`) |
 | `CYCLE-20261226-I72M` | `2026-12-26T11:09:58.990Z` | `deepseek-ai/DeepSeek-R1` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16042, Rule 16043, Rule 16044` | Yes (`a4890d77...`) |
 | `CYCLE-2026-12-26-PROJ-EVOLVE` | `2026-12-26T11:10:32.144Z` | `max-sixty-worktrunk` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-BF217DCD` [Domain K] | Yes (`b9290f80...`) |
+| `CYCLE-20261226-G12B` | `2026-12-26T11:36:17.507Z` | `moonshotai/Kimi-K3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-moonshotai-kimi-k3-learnings.md` | Yes (`e05ef451...`) |
+| `CYCLE-20261226-G17Y` | `2026-12-26T11:36:17.710Z` | `flohoeller/affectui` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16045` | Yes (`821330be...`) |
+| `CYCLE-20261226-G7IA` | `2026-12-26T11:36:25.858Z` | `mattermost/mattermost` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16046` | Yes (`5344c1f5...`) |

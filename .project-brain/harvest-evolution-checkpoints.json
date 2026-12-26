@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-26T11:10:40.256Z",
+  "last_updated": "2026-12-26T11:36:37.362Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-26T07:53:01.114Z",
@@ -1788,7 +1788,7 @@
       "staged_for_review": 1
     },
     "hf-moonshotai-kimi-k3-learnings.md": {
-      "processed_at": "2026-12-23T18:32:03.214Z",
+      "processed_at": "2026-12-26T11:36:34.352Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -2093,7 +2093,7 @@
       "staged_for_review": 1
     },
     "mattermost-mattermost-learnings.md": {
-      "processed_at": "2026-12-23T18:45:00.005Z",
+      "processed_at": "2026-12-26T11:36:35.223Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -5371,9 +5371,14 @@
       "processed_at": "2026-12-26T07:21:12.158Z",
       "promoted_canonical": 1,
       "staged_for_review": 0
+    },
+    "flohoeller-affectui-learnings.md": {
+      "processed_at": "2026-12-26T11:36:30.152Z",
+      "promoted_canonical": 0,
+      "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 13914,
+  "total_dossiers_evaluated": 13917,
   "total_canonical_promoted": 1230,
-  "total_staged_for_review": 10289
+  "total_staged_for_review": 10291
 }

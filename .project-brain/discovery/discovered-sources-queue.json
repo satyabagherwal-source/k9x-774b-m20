@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-26T10:16:23.301Z",
+  "updated_at": "2026-12-26T11:36:32.322Z",
   "stats": {
-    "total_discovered": 22975,
-    "approved_pending_harvest": 21853,
+    "total_discovered": 22987,
+    "approved_pending_harvest": 21865,
     "harvested_count": 0,
     "rejected_count": 1122,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 21799,
+      "COMMUNITY_AND_EXPERT": 21811,
       "OFFICIAL_DOCUMENTATION": 692,
       "STANDARDS_AND_SPECIFICATIONS": 262,
       "ENGINEERING_BLOGS": 16,
@@ -497628,6 +497628,270 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dkhamsing-open-source-ios-apps-learnings.md",
         "fileName": "dkhamsing-open-source-ios-apps-learnings.md"
+      }
+    },
+    "SRC-E05F5F2E9FAF": {
+      "id": "SRC-E05F5F2E9FAF",
+      "url": "https://github.com/flohoeller/affectui",
+      "title": "https://github.com/flohoeller/affectui",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-26T11:36:30.230Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/flohoeller-affectui-learnings.md",
+        "fileName": "flohoeller-affectui-learnings.md"
+      }
+    },
+    "SRC-6EA912B6B972": {
+      "id": "SRC-6EA912B6B972",
+      "url": "https://www.affectui.com/r/date-picker-clean.json",
+      "title": "https://www.affectui.com/r/date-picker-clean.json",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-26T11:36:30.412Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/flohoeller-affectui-learnings.md",
+        "fileName": "flohoeller-affectui-learnings.md"
+      }
+    },
+    "SRC-A0A1FBAD0A12": {
+      "id": "SRC-A0A1FBAD0A12",
+      "url": "https://www.affectui.com/r/date-picker.json",
+      "title": "https://www.affectui.com/r/date-picker.json",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-26T11:36:30.592Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/flohoeller-affectui-learnings.md",
+        "fileName": "flohoeller-affectui-learnings.md"
+      }
+    },
+    "SRC-30E55A45B774": {
+      "id": "SRC-30E55A45B774",
+      "url": "https://github.com/user-attachments/assets/22f37c6d-f4e2-4161-b1b0-8551f4463bb2",
+      "title": "https://github.com/user-attachments/assets/22f37c6d-f4e2-4161-b1b0-8551f4463bb2",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-26T11:36:30.769Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/flohoeller-affectui-learnings.md",
+        "fileName": "flohoeller-affectui-learnings.md"
+      }
+    },
+    "SRC-1B8400827BDB": {
+      "id": "SRC-1B8400827BDB",
+      "url": "https://www.affectui/",
+      "title": "https://www.affectui/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-26T11:36:30.945Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/flohoeller-affectui-learnings.md",
+        "fileName": "flohoeller-affectui-learnings.md"
+      }
+    },
+    "SRC-FCD84D07ED98": {
+      "id": "SRC-FCD84D07ED98",
+      "url": "https://www.affectui.com/pricing",
+      "title": "https://www.affectui.com/pricing",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-26T11:36:31.161Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/flohoeller-affectui-learnings.md",
+        "fileName": "flohoeller-affectui-learnings.md"
+      }
+    },
+    "SRC-4F5303745091": {
+      "id": "SRC-4F5303745091",
+      "url": "https://www.affectui.com/components/merge-queue",
+      "title": "https://www.affectui.com/components/merge-queue",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-26T11:36:31.397Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/flohoeller-affectui-learnings.md",
+        "fileName": "flohoeller-affectui-learnings.md"
+      }
+    },
+    "SRC-407CD0DECD6E": {
+      "id": "SRC-407CD0DECD6E",
+      "url": "https://www.affectui.com/r/merge-queue-clean.json%60",
+      "title": "https://www.affectui.com/r/merge-queue-clean.json%60",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-26T11:36:31.575Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/flohoeller-affectui-learnings.md",
+        "fileName": "flohoeller-affectui-learnings.md"
+      }
+    },
+    "SRC-634950DDC218": {
+      "id": "SRC-634950DDC218",
+      "url": "https://www.affectui.com/r/merge-queue.json%60",
+      "title": "https://www.affectui.com/r/merge-queue.json%60",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-26T11:36:31.771Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/flohoeller-affectui-learnings.md",
+        "fileName": "flohoeller-affectui-learnings.md"
+      }
+    },
+    "SRC-AE672739046B": {
+      "id": "SRC-AE672739046B",
+      "url": "https://www.affectui.com/components/agent-health-card",
+      "title": "https://www.affectui.com/components/agent-health-card",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-26T11:36:31.957Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/flohoeller-affectui-learnings.md",
+        "fileName": "flohoeller-affectui-learnings.md"
+      }
+    },
+    "SRC-72A61003B1F0": {
+      "id": "SRC-72A61003B1F0",
+      "url": "https://www.affectui.com/r/agent-health-card-clean.json%60",
+      "title": "https://www.affectui.com/r/agent-health-card-clean.json%60",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-26T11:36:32.133Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/flohoeller-affectui-learnings.md",
+        "fileName": "flohoeller-affectui-learnings.md"
+      }
+    },
+    "SRC-64B65E7D0E80": {
+      "id": "SRC-64B65E7D0E80",
+      "url": "https://www.affectui.com/r/agent-health-card.json%60",
+      "title": "https://www.affectui.com/r/agent-health-card.json%60",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-26T11:36:32.322Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/flohoeller-affectui-learnings.md",
+        "fileName": "flohoeller-affectui-learnings.md"
       }
     }
   }

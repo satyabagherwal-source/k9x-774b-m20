@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/mattermost-mattermost-learnings.md`  
 > **Source**: github ([https://github.com/mattermost/mattermost](https://github.com/mattermost/mattermost))  
-> **Source Version**: `2b8ad742`  
+> **Source Version**: `9af3ac39`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-23T18:44:43.070Z  
+> **Timestamp**: 2026-12-26T11:36:24.132Z  
 > **Learning ID**: `learn-github-mattermost-mattermost`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/mattermost-mattermost-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/mattermost/mattermost](https://github.com/mattermost/mattermost))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-23T18:44:43.063Z  
+> **Harvest Timestamp**: 2026-12-26T11:36:24.128Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Mattermost is an open source platform for secure collaboration across the entire software development lifecycle..
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 39939 stars
+- **Stars / Engagement**: 39953 stars
 
 ---
 
@@ -1910,39 +1910,47 @@ func (ps *PlatformService) StopSearchEngine() {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2b8ad742` (2026-12-23)
-**Commit Message**: Fix broken OAuth provider anchors in authentication settings docs (#41352)
+### Incident Patch 1: `c04cbd5d` (2026-12-24)
+**Commit Message**: fix(e2e): wait for pending resize observations in SizeWatcher.getObservations (#41378)
 
-The Select OAuth 2.0 service provider setting linked to
-#gitlab-oauth-2-0-settings, #google-oauth-2-0-settings and
-#entraid-oauth-2-0-settings, which don't exist. The docs site drops the
-dot in "2.0" when slugging headings, so the real anchors are
-#gitlab-oauth-20-settings, #google-oauth-20-settings and
-#entra-id-oauth-20-settings. Also fix the GitLab link text, which read
-"GitLab 2.0 OAuth settings".
+Automatic Merge
 
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `docs/main/administration-guide/configure/authentication-configuration-settings.mdx` (modified, +1/-1)
+**File**: `e2e-tests/playwright/lib/src/layout_shift.ts` (modified, +9/-2)
 ```diff
-@@ -1580,7 +1580,7 @@ Use these settings to configure OAuth 2.0 for account creation and login.
- </colgroup>
- <tbody>
- <tr>
--<td><p>Use this setting to enable OAuth and specify the service provider, with these options:</p><ul><li><strong>Do not allow login via an OAuth 2.0 provider</strong></li><li><strong>GitLab</strong> (Available in all plans; see <a href="#gitlab-oauth-2-0-settings">GitLab 2.0 OAuth settings</a>)</li><li><strong>Google Apps</strong> (Available in Mattermost Enterprise and Professional; see <a href="#google-oauth-2-0-settings">Google OAuth 2.0 settings</a>)</li><li><strong>Entra ID</strong> (Available in Mattermost Enterprise and Professional; see <a href="#entraid-oauth-2-0-settings">Entra ID OAuth 2.0 settings</a>)</li></ul></td>
-+<td><p>Use this setting to enable OAuth and specify the service provider, with these options:</p><ul><li><strong>Do not allow login via an OAuth 2.0 provider</strong></li><li><strong>GitLab</strong> (Available in all plans; see <a href="#gitlab-oauth-20-settings">GitLab OAuth 2.0 settings</a>)</li><li><strong>Google Apps</strong> (Available in Mattermost Enterprise and Professional; see <a href="#google-oauth-20-settings">Google OAuth 2.0 settings</a>)</li><li><strong>Entra ID</strong> (Available in Mattermost Enterprise and Professional; see <a href="#entra-id-oauth-20-settings">Entra ID OAuth 2.0 settings</a>)</li></ul></td>
- <td><ul><li>System Config path: <strong>Authentication &gt; OAuth 2.0</strong></li><li><code>config.json</code> setting: N/A</li><li>Environment variable: N/A</li></ul></td>
- </tr>
- </tbody>
+@@ -7,7 +7,10 @@ export type SizeObservation = {width: number; height: number; at: number};
+ export type SizeWatcher = {
+     /** Callback to clean up and remove the SizeWatcher */
+     cleanup: () => Promise<void>;
+-    /** Returns an array of all height observations made since the last time the page loaded. */
++    /**
++     * Returns an array of all height observations made since the last time the page loaded, including any for DOM
++     * changes made before this was called.
++     */
+     getObservations: () => Promise<SizeObservation[]>;
+     /** Callback that returns true if the watched element has been found. */
+     isWatchingElement: () => Promise<boolean>;
+@@ -90,7 +93,11 @@ export async function watchElementSize(page: Page, elementId: string): Promise<S
+     };
+ 
+     const getObservations = async () => {
+-        return page.evaluate((watcherKey) => {
++        return page.evaluate(async (watcherKey) => {
++            // ResizeObserver reports a DOM change in the next rendering step, after that frame's rAF callbacks, so the
++            // second rAF runs only once every change made before this call has been observed.
++            await new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
++
+             const sizeWatcher: SizeWatcherInternal = (window as any)[watcherKey];
+ 
+             return sizeWatcher.observations;
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #41378** (2026-12-24): fix(e2e): repair post_height.spec.ts on master (@cursor[bot])
+- **PR #41377** (2026-12-24): Automated cherry pick of #40634 (@mattermost-build)
 - **PR #41356** (2026-12-22): Automated cherry pick of #41351 (@mattermost-code)
 - **PR #41352** (2026-12-23): Fix broken OAuth provider anchors in authentication settings docs (@ewwollesen)
 - **PR #41351** (2026-12-22): MM-72079: Bound product notice view updates (@cursor[bot])
 - **PR #41348** (2026-12-23): Docs: explain post-quantum key exchange in the NGINX TLS profiles (@mrckndt)
-- **PR #41341** (2026-12-22): [MM-73276] Add mattermost-govet analyzer for constant regexes compiled in function bodies (@cursor[bot])
-- **PR #41333** (2026-12-22): MM-73266: Simplify the channel view throttle (@hanzei)
 
 ---
 
@@ -1962,28 +1970,37 @@ Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. broken OAuth provider anchors in authentication settings docs
+## X. e2e): wait for pending resize observations in SizeWatcher.getObservations
 
 **RULE**:
-When implementing operations in `docs/main/administration-guide/configure/authentication-configuration-settings.mdx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in mattermost/mattermost. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `e2e-tests/playwright/lib/src/layout_shift.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in mattermost/mattermost. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `2b8ad742`: broken OAuth provider anchors in authentication settings docs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c04cbd5d`: e2e): wait for pending resize observations in SizeWatcher.getObservations. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/main/administration-guide/configure/authentication-configuration-settings.mdx`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `e2e-tests/playwright/lib/src/layout_shift.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-<td><p>Use this setting to enable OAuth and specify the service provider, with these options:</p><ul><li><strong>Do not allow login via an OAuth 2.0 provider</strong></li><li><strong>GitLab</strong> (Available in all plans; see <a href="#gitlab-oauth-20-settings">GitLab OAuth 2.0 settings</a>)</li><li><strong>Google Apps</strong> (Available in Mattermost Enterprise and Professional; see <a href="#google-oauth-20-settings">Google OAuth 2.0 settings</a>)</li><li><strong>Entra ID</strong> (Available in Mattermost Enterprise and Professional; see <a href="#entra-id-oauth-20-settings">Entra ID OAuth 2.0 settings</a>)</li></ul></td>
+    /**
+     * Returns an array of all height observations made since the last time the page loaded, including any for DOM
+     * changes made before this was called.
+     */
+        return page.evaluate(async (watcherKey) => {
+            // ResizeObserver reports a DOM change in the next rendering step, after that frame's rAF callbacks, so the
+            // second rAF runs only once every change made before this call has been observed.
+            await new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-<td><p>Use this setting to enable OAuth and specify the service provider, with these options:</p><ul><li><strong>Do not allow login via an OAuth 2.0 provider</strong></li><li><strong>GitLab</strong> (Available in all plans; see <a href="#gitlab-oauth-2-0-settings">GitLab 2.0 OAuth settings</a>)</li><li><strong>Google Apps</strong> (Available in Mattermost Enterprise and Professional; see <a href="#google-oauth-2-0-settings">Google OAuth 2.0 settings</a>)</li><li><strong>Entra ID</strong> (Available in Mattermost Enterprise and Professional; see <a href="#entraid-oauth-2-0-settings">Entra ID OAuth 2.0 settings</a>)</li></ul></td>
+    /** Returns an array of all height observations made since the last time the page loaded. */
+        return page.evaluate((watcherKey) => {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2b8ad742` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c04cbd5d` are properly handled with clean fallback behavior.

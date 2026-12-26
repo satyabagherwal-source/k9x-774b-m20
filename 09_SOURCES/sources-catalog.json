@@ -275,8 +275,8 @@
     "sourceUrl": "https://huggingface.co/moonshotai/Kimi-K3",
     "sourceVersion": "hf-moonshotai-kimi-k3",
     "license": "Open-Source",
-    "contentHash": "b2b90788378cc6bbdcc57299bd7cf4e658101f9f0b2b9a5728c354a3fdaff86f",
-    "lastHarvestedAt": "2026-12-23T18:31:43.437Z",
+    "contentHash": "e05ef4517e66288c43703555e9f58e71322e2c9b073939d5a4393d58aef12e04",
+    "lastHarvestedAt": "2026-12-26T11:36:17.513Z",
     "learningId": "learn-huggingface-moonshotai-kimi-k3"
   },
   "hf-stabilityai-stable-diffusion-xl-base-1.0": {
@@ -2333,10 +2333,10 @@
     "repository": "mattermost/mattermost",
     "platform": "github",
     "sourceUrl": "https://github.com/mattermost/mattermost",
-    "sourceVersion": "2b8ad742",
+    "sourceVersion": "9af3ac39",
     "license": "NOASSERTION",
-    "contentHash": "f6fd522c2083e03b7be893e705403cdf2bae96dc5bf94ef75948d0bbc6ef1bf2",
-    "lastHarvestedAt": "2026-12-23T18:44:45.049Z",
+    "contentHash": "5344c1f56c5fe31d3847d9cc9a3246e2af39c1c2cf7ea83041bec94a597c4091",
+    "lastHarvestedAt": "2026-12-26T11:36:25.862Z",
     "learningId": "learn-github-mattermost-mattermost"
   },
   "chaos-mesh-chaos-mesh": {
@@ -15598,5 +15598,15 @@
     "contentHash": "2c1fdbd25232725a70efb815880e1a98cc792480399553d702613fd72c54b36b",
     "lastHarvestedAt": "2026-12-26T07:20:16.661Z",
     "learningId": "learn-huggingface-zyphra-zonos3-small"
+  },
+  "flohoeller-affectui": {
+    "repository": "flohoeller/affectui",
+    "platform": "github",
+    "sourceUrl": "https://github.com/flohoeller/affectui",
+    "sourceVersion": "64f1fbe4",
+    "license": "MIT",
+    "contentHash": "821330be545213b334587cd4a663df14a801e411847ff3bd1b880163d9f1ea57",
+    "lastHarvestedAt": "2026-12-26T11:36:17.714Z",
+    "learningId": "learn-github-flohoeller-affectui"
   }
 }
