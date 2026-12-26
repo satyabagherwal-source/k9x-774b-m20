@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-26T23:35:18.272Z",
+  "last_updated": "2026-12-26T23:49:19.904Z",
   "total_records": 4871,
   "domains": {
     "A": {
@@ -13155,8 +13155,8 @@
       "title": "Research & Knowledge Intelligence: Cloudflare/clef-flash Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-cloudflare-clef-flash-research-knowledge-intelligence-cloudflare-clef-flash-c.md",
       "repository": "Cloudflare/clef-flash",
-      "content_hash": "6ae3e046608e53d923ccb78f414343bc41ba0b05c39b1e305860b6363ad1fb14",
-      "created_at": "2026-12-24T03:15:55.235Z"
+      "content_hash": "31025a4fb8f47f0445f6bac5c77b30c03a969a1dfb01c2ac116ff87806f3c0b1",
+      "created_at": "2026-12-26T23:49:02.419Z"
     },
     "domain_intelligence-technical-construction-intelligence-salvo-rs-salvo-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-salvo-rs-salvo-core-invariants",
@@ -13242,8 +13242,8 @@
       "title": "Research & Knowledge Intelligence: hf-cloudflare-clef-flash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-cloudflare-clef-flash-learnings-research-knowledge-intelligence-hf-cloudflare.md",
       "repository": "hf-cloudflare-clef-flash-learnings",
-      "content_hash": "3d6f95d4ef6f8d0facf5f9013b7e1b0b164932a7fbf36cce7a045740588b1834",
-      "created_at": "2026-12-24T03:16:37.942Z"
+      "content_hash": "91b5c9774469e0a621064794749730a3a2f95bb6b6947c5903595bdc05494863",
+      "created_at": "2026-12-26T23:49:13.982Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mi": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mi",
@@ -17662,8 +17662,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-learnings-technical-construction-intelligence-zo.md",
       "repository": "zoontek-react-native-bootsplash-learnings",
-      "content_hash": "0bedcad9c07078df6bdb82f27c1f1efc0d6225fe2affe95a0165106a5c58ec52",
-      "created_at": "2026-12-26T20:09:05.450Z"
+      "content_hash": "880698c3abaf0a68c96fc62f403e0307e973a8f85d88c31e9230c1d20a6a71ff",
+      "created_at": "2026-12-26T23:49:19.904Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari",
@@ -20521,8 +20521,8 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zleap-ai-sag-learnings-technical-construction-intelligence-zleap-ai-sag-learning.md",
       "repository": "zleap-ai-sag-learnings",
-      "content_hash": "804937768ebbb7dd750be4c87831495bbd7f19017c0ff5a8cc6e130dc4c05f89",
-      "created_at": "2026-12-26T05:19:08.215Z"
+      "content_hash": "7145bb1cfd69dbf72f445a631b6af100fdf0089a216256b01f7e74f68db89c1c",
+      "created_at": "2026-12-26T23:49:17.674Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co",

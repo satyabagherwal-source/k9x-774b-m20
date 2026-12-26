@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-26T23:35:18.865Z",
+  "last_updated": "2026-12-26T23:49:20.384Z",
   "total_verified_learnings": 9426,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -216941,7 +216941,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Cloudflare/clef-flash",
       "source_version": "hf-cloudflare-clef-flash",
-      "content_hash": "803192c004aa61fc4f7873a19ef48fc6cce64421486813531137ebe762a01e79",
+      "content_hash": "314d6f384cfeb775cb01e9e1ca9e5b4ea902eb7e8bd68796096847b1ced73972",
       "dossier_path": "07_PROJECT_LEARNING/hf-cloudflare-clef-flash-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-cloudflare-clef-flash-learnings.md",
       "promoted_rules": [],
@@ -216950,7 +216950,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-24T03:15:54.369Z",
+      "verified_at": "2026-12-26T23:49:01.348Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -216967,9 +216967,9 @@
       "title": "Research & Knowledge Intelligence: Cloudflare/clef-flash Core Invariants",
       "repository": "Cloudflare/clef-flash",
       "source_version": "hf-cloudflare-clef-flash",
-      "content_hash": "6ae3e046608e53d923ccb78f414343bc41ba0b05c39b1e305860b6363ad1fb14",
+      "content_hash": "31025a4fb8f47f0445f6bac5c77b30c03a969a1dfb01c2ac116ff87806f3c0b1",
       "domain_letter": "D",
-      "persisted_at": "2026-12-24T03:15:55.235Z"
+      "persisted_at": "2026-12-26T23:49:02.419Z"
     },
     "learn-github-salvo-rs-salvo": {
       "learning_id": "learn-github-salvo-rs-salvo",
@@ -217507,9 +217507,9 @@
       "title": "Research & Knowledge Intelligence: hf-cloudflare-clef-flash-learnings Core Invariants",
       "repository": "hf-cloudflare-clef-flash-learnings",
       "source_version": "HEAD",
-      "content_hash": "3d6f95d4ef6f8d0facf5f9013b7e1b0b164932a7fbf36cce7a045740588b1834",
+      "content_hash": "91b5c9774469e0a621064794749730a3a2f95bb6b6947c5903595bdc05494863",
       "domain_letter": "D",
-      "persisted_at": "2026-12-24T03:16:37.942Z"
+      "persisted_at": "2026-12-26T23:49:13.982Z"
     },
     "candidate_directive-puppet-fix-postgresql-failing-to-start-on-new-installs": {
       "item_id": "candidate_directive-puppet-fix-postgresql-failing-to-start-on-new-installs",
@@ -238216,9 +238216,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "0bedcad9c07078df6bdb82f27c1f1efc0d6225fe2affe95a0165106a5c58ec52",
+      "content_hash": "880698c3abaf0a68c96fc62f403e0307e973a8f85d88c31e9230c1d20a6a71ff",
       "domain_letter": "H",
-      "persisted_at": "2026-12-26T20:09:05.450Z"
+      "persisted_at": "2026-12-26T23:49:19.904Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas",
@@ -238228,9 +238228,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-bootsplash-learnings",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "3a42be516733d507e345aa057fcbd868f266f93f470a09e14f1c94e6c1662cae",
+      "content_hash": "74a7f39cda302b089d0a19a256431661ee9f1837bc38f2fc9a77cc387ea8a477",
       "domain_letter": "K",
-      "persisted_at": "2026-12-26T20:09:05.937Z"
+      "persisted_at": "2026-12-26T23:49:20.384Z"
     },
     "learn-github-onehumanbeing-esp32-iphone-agent": {
       "learning_id": "learn-github-onehumanbeing-esp32-iphone-agent",
@@ -252296,9 +252296,9 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "repository": "zleap-ai-sag-learnings",
       "source_version": "HEAD",
-      "content_hash": "804937768ebbb7dd750be4c87831495bbd7f19017c0ff5a8cc6e130dc4c05f89",
+      "content_hash": "7145bb1cfd69dbf72f445a631b6af100fdf0089a216256b01f7e74f68db89c1c",
       "domain_letter": "H",
-      "persisted_at": "2026-12-26T05:19:08.215Z"
+      "persisted_at": "2026-12-26T23:49:17.674Z"
     },
     "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b": {
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b",
@@ -464711,13 +464711,13 @@
       "item_id": "candidate_directive-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-RHDE-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-MPOL-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
       "title": "android): register newarch/oldarch as Kotlin source directories for AGP 9 built-",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "5e70dff985f6d62b1d1f95ac2f6410ad0bfe0b9f8cce96f2c184bc2c7b6143b5",
+      "content_hash": "e76a8cf1d9ac75576320c4ebe0219e31cfea3306cfd7d736f887046c3a8efd62",
       "domain_letter": "D",
-      "persisted_at": "2026-12-26T20:09:04.946Z"
+      "persisted_at": "2026-12-26T23:49:19.366Z"
     },
     "rule-12899": {
       "learning_id": "rule-12899",

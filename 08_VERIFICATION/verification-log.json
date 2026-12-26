@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261224-TPTE",
-    "timestamp": "2026-12-24T08:55:37.970Z",
-    "repository": "zai-org/GLM-5.2",
-    "learningId": "learn-huggingface-zai-org-glm-5-2",
-    "contentHash": "86b947ce25c1feb181e462c666c79e6640d2e484234ac904b6416e53e0180798",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261224-TW3M",
     "timestamp": "2026-12-24T08:55:46.114Z",
     "repository": "czy0729/Bangumi",
@@ -7492,6 +7477,21 @@
     "contentHash": "e9d739dde824c66cb0b70ae782ff3026c2c1b42d2680accf06b8bdbfc6aafa1f",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261226-MC6X",
+    "timestamp": "2026-12-26T23:49:01.881Z",
+    "repository": "Cloudflare/clef-flash",
+    "learningId": "learn-huggingface-cloudflare-clef-flash",
+    "contentHash": "314d6f384cfeb775cb01e9e1ca9e5b4ea902eb7e8bd68796096847b1ced73972",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

@@ -66,8 +66,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-26T23:35:14.045Z",
-    "lastVerified": "2026-12-26T23:35:14.045Z",
+    "lastChecked": "2026-12-26T23:49:13.159Z",
+    "lastVerified": "2026-12-26T23:49:13.159Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -130,8 +130,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-26T22:51:21.051Z",
-    "lastVerified": "2026-12-26T22:51:21.051Z",
+    "lastChecked": "2026-12-26T23:49:13.151Z",
+    "lastVerified": "2026-12-26T23:49:13.151Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -1186,9 +1186,9 @@
   "build-trust-ockam": {
     "name": "ockam",
     "officialUrl": "https://github.com/build-trust/ockam",
-    "lastChecked": "2026-12-26T14:18:52.335Z",
+    "lastChecked": "2026-12-26T23:49:08.167Z",
     "revisionIdentifier": "0435d8d7",
-    "lastVerified": "2026-12-26T14:18:52.335Z"
+    "lastVerified": "2026-12-26T23:49:08.167Z"
   },
   "valeriansaliou-sonic": {
     "name": "sonic",
@@ -2880,5 +2880,50 @@
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "ekzhang-bore": {
+    "name": "bore",
+    "officialUrl": "https://github.com/ekzhang/bore",
+    "lastChecked": "2026-12-26T23:48:58.098Z",
+    "revisionIdentifier": "00a735a8",
+    "lastVerified": "2026-12-26T23:48:58.098Z"
+  },
+  "hf-cloudflare-clef-flash": {
+    "name": "Cloudflare/clef-flash",
+    "officialUrl": "https://huggingface.co/Cloudflare/clef-flash",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-26T23:49:00.686Z",
+    "lastVerified": "2026-12-26T23:49:00.686Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-cloudflare-clef-flash",
+    "contentHash": "314d6f384cfeb775cb01e9e1ca9e5b4ea902eb7e8bd68796096847b1ced73972",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "berty-berty": {
+    "name": "berty",
+    "officialUrl": "https://github.com/berty/berty",
+    "lastChecked": "2026-12-26T23:49:03.573Z",
+    "revisionIdentifier": "dca0313b",
+    "lastVerified": "2026-12-26T23:49:03.573Z"
+  },
+  "peerdb-io-peerdb": {
+    "name": "peerdb",
+    "officialUrl": "https://github.com/PeerDB-io/peerdb",
+    "lastChecked": "2026-12-26T23:49:05.694Z",
+    "revisionIdentifier": "30619301",
+    "lastVerified": "2026-12-26T23:49:05.694Z"
+  },
+  "featureform-featureform": {
+    "name": "featureform",
+    "officialUrl": "https://github.com/featureform/featureform",
+    "lastChecked": "2026-12-26T23:49:10.606Z",
+    "revisionIdentifier": "dc8b9fca",
+    "lastVerified": "2026-12-26T23:49:10.606Z"
   }
 }

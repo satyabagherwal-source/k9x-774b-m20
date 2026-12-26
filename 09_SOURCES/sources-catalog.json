@@ -695,8 +695,8 @@
     "sourceUrl": "https://huggingface.co/Cloudflare/clef-flash",
     "sourceVersion": "hf-cloudflare-clef-flash",
     "license": "Open-Source",
-    "contentHash": "803192c004aa61fc4f7873a19ef48fc6cce64421486813531137ebe762a01e79",
-    "lastHarvestedAt": "2026-12-24T03:15:54.847Z",
+    "contentHash": "314d6f384cfeb775cb01e9e1ca9e5b4ea902eb7e8bd68796096847b1ced73972",
+    "lastHarvestedAt": "2026-12-26T23:49:01.887Z",
     "learningId": "learn-huggingface-cloudflare-clef-flash"
   },
   "hf-sentence-transformers-paraphrase-multilingual-minilm-l12-v2": {
