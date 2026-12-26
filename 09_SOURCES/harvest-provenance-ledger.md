@@ -22040,3 +22040,4 @@ Every entry in this ledger must capture:
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `5f7b3cc7` | Multi-dimensional audit evidence | 2026-12-26T13:40:44.432Z |
 | `learn-huggingface-nvidia-nemotron-3-diarization` | `https://huggingface.co/nvidia/Nemotron-3-Diarization` | `hf-nvidia-` | Multi-dimensional audit evidence | 2026-12-26T14:18:46.169Z |
 | `learn-github-go-kratos-kratos` | `https://github.com/go-kratos/kratos` | `1184bb6a` | Multi-dimensional audit evidence | 2026-12-26T14:18:55.858Z |
+| `learn-huggingface-lightricks-ltx-2-5` | `https://huggingface.co/Lightricks/LTX-2.5` | `hf-lightri` | Multi-dimensional audit evidence | 2026-12-26T14:36:15.242Z |

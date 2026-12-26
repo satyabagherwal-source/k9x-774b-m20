@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-26T14:19:07.550Z",
+  "last_updated": "2026-12-26T14:36:23.020Z",
   "total_verified_learnings": 9422,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -223335,9 +223335,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "3c729214edcd68cfb583ab7ffe2d2e0f6d475881aa0d0fdf59b50da7eedf6dc0",
+      "content_hash": "8fa7996e773f8d48c5a9ea01d5f77e3bfd8fe0ebefbdd5a2392e55a230f1f5db",
       "domain_letter": "H",
-      "persisted_at": "2026-12-26T08:11:22.358Z"
+      "persisted_at": "2026-12-26T14:36:20.528Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio",
@@ -223347,9 +223347,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-permissions-learnings",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "d129a753f2a1921c683a1e71ae8446bb4ec394a2de277d7fd169eb87c75dd9b0",
+      "content_hash": "438ed53ee2f8668ebafc1f3243db1ab0073254755bccb1584d3b4ff9b7b526d5",
       "domain_letter": "K",
-      "persisted_at": "2026-12-26T08:11:22.796Z"
+      "persisted_at": "2026-12-26T14:36:20.881Z"
     },
     "learn-huggingface-hexgrad-kokoro-82m": {
       "learning_id": "learn-huggingface-hexgrad-kokoro-82m",
@@ -308646,7 +308646,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Lightricks/LTX-2.5",
       "source_version": "hf-lightricks-ltx-2.5",
-      "content_hash": "8033647b0158b782f93422b46f791e94034652bbf2487b705afe3fc19adc8da1",
+      "content_hash": "4e13e4ded41f1a65f062f6ef8204e5c58b5dd340b1bcc1036eac8a3ac8ebb8dc",
       "dossier_path": "07_PROJECT_LEARNING/hf-lightricks-ltx-2.5-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-lightricks-ltx-2.5-learnings.md",
       "promoted_rules": [],
@@ -308655,7 +308655,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-23T20:17:55.050Z",
+      "verified_at": "2026-12-26T14:36:14.762Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -308672,9 +308672,9 @@
       "title": "Research & Knowledge Intelligence: Lightricks/LTX-2.5 Core Invariants",
       "repository": "Lightricks/LTX-2.5",
       "source_version": "hf-lightricks-ltx-2.5",
-      "content_hash": "6a77140d5c0f52900be5d5d977e75ff1948172f1fa131c5628a2969dc7e6ff91",
+      "content_hash": "361b2f3d9acfa32bddc3e70e586aacb52e6debf8a822c814ad4578fc52d6f003",
       "domain_letter": "D",
-      "persisted_at": "2026-12-23T20:17:56.177Z"
+      "persisted_at": "2026-12-26T14:36:15.610Z"
     },
     "rule-9101": {
       "learning_id": "rule-9101",
@@ -308748,9 +308748,9 @@
       "title": "Research & Knowledge Intelligence: hf-lightricks-ltx-2.5-learnings Core Invariants",
       "repository": "hf-lightricks-ltx-2.5-learnings",
       "source_version": "HEAD",
-      "content_hash": "389bec50b8908883c070b8df44fb1f9c0c69c181535a6bff73092111a6f84994",
+      "content_hash": "deb4ea923fc0d7436b9aef75cb5002ab9e0cba018beb96184e29bed0eab1a4b0",
       "domain_letter": "D",
-      "persisted_at": "2026-12-23T20:18:07.582Z"
+      "persisted_at": "2026-12-26T14:36:19.171Z"
     },
     "rule-9103": {
       "learning_id": "rule-9103",
@@ -486268,13 +486268,13 @@
       "item_id": "candidate_directive-docs-fix-typos-in-readme",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-4HNJ-docs-fix-typos-in-readme.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-VKGH-docs-fix-typos-in-readme.md",
       "title": "docs: fix typos in README",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "c29b4b276c77bb044f90d1bdfa40ddca2ec4c83ac42afe87e50869d46427a41e",
+      "content_hash": "1b8fbe488597fb548d408261faa1cd9efd3d23b00f4510ecbe75698b75314ad2",
       "domain_letter": "I",
-      "persisted_at": "2026-12-26T08:11:21.823Z"
+      "persisted_at": "2026-12-26T14:36:20.177Z"
     },
     "candidate_directive-deps-bump-github-codeql-action-upload-sarif-from-4-39-4-to-4-39-5": {
       "item_id": "candidate_directive-deps-bump-github-codeql-action-upload-sarif-from-4-39-4-to-4-39-5",
@@ -546589,13 +546589,13 @@
       "item_id": "candidate_directive-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-9EYO-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-VM26-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
       "title": "agent): give the darwin-x64 plugin smoke a rosetta-sized handshake budget",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "e92ff6d2212b9e7032664cc9f7c280a09907c5b13a4e88f5f543d77fb9d3311e",
+      "content_hash": "f5907ca92836b610a27f95dc5ae57d12b2ecda4ab6934e55c039325a82011053",
       "domain_letter": "H",
-      "persisted_at": "2026-12-26T14:19:06.625Z"
+      "persisted_at": "2026-12-26T14:36:22.255Z"
     },
     "domain_intelligence-technical-construction-intelligence-zseven-w-op-studio-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zseven-w-op-studio-learnings-core-invariants",
@@ -546605,9 +546605,9 @@
       "title": "Technical Construction Intelligence: zseven-w-op-studio-learnings Core Invariants",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "e41ea3d119122c3088ba5d7abdf97364600aea34f76c2bb94ccf050f7c97f3b5",
+      "content_hash": "f31a9a6abcd37e6b1eab00b15e2a2955cab3dc45f0756e4226c89af8120d200d",
       "domain_letter": "H",
-      "persisted_at": "2026-12-26T14:19:07.114Z"
+      "persisted_at": "2026-12-26T14:36:22.631Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-op-studio-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-op-studio-learnings",
@@ -546617,9 +546617,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-op-studio-learnings",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "653ef74f7491a65c9790af4d4b9feb7c0bcd5c3817a05329c4a9dc887da66e47",
+      "content_hash": "a735be130bc87553825b00e94a574b24ee4e0ae66013e76b67370c006236cf4d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-26T14:19:07.550Z"
+      "persisted_at": "2026-12-26T14:36:23.020Z"
     },
     "candidate_directive-transport-commons-do-not-match-object-prototype-members-in-router-lookups": {
       "item_id": "candidate_directive-transport-commons-do-not-match-object-prototype-members-in-router-lookups",

@@ -22007,3 +22007,4 @@
 | `CYCLE-20261226-W2KP` | `2026-12-26T13:40:44.425Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16061` | Yes (`bf256d36...`) |
 | `CYCLE-20261226-8Z6B` | `2026-12-26T14:18:46.163Z` | `nvidia/Nemotron-3-Diarization` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nvidia-nemotron-3-diarization-learnings.md` | Yes (`6a276bcd...`) |
 | `CYCLE-20261226-96NF` | `2026-12-26T14:18:55.851Z` | `go-kratos/kratos` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16062` | Yes (`d2de10ec...`) |
+| `CYCLE-20261226-VGN9` | `2026-12-26T14:36:15.237Z` | `Lightricks/LTX-2.5` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-lightricks-ltx-2.5-learnings.md` | Yes (`4e13e4de...`) |

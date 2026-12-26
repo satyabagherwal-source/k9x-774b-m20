@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-26T14:18:55.867Z",
-  "total_cycles_completed": 20640,
-  "total_learnings_persisted": 20640,
+  "last_updated": "2026-12-26T14:36:15.247Z",
+  "total_cycles_completed": 20641,
+  "total_learnings_persisted": 20641,
   "total_rules_promoted": 17372,
   "history": [
-    {
-      "timestamp": "2026-12-25T06:19:04.964Z",
-      "repository": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
-      "learningId": "learn-huggingface-deepseek-ai-deepseek-v4-1-flash-1017",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-25T06:19:20.327Z",
       "repository": "databendlabs/databend",
@@ -1403,6 +1396,13 @@
       "repository": "go-kratos/kratos",
       "learningId": "learn-github-go-kratos-kratos",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-26T14:36:15.247Z",
+      "repository": "Lightricks/LTX-2.5",
+      "learningId": "learn-huggingface-lightricks-ltx-2-5",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261224-6XOQ",
-    "timestamp": "2026-12-24T01:38:00.842Z",
-    "repository": "ukisai/Swift-1.5-Qwen3.8-27B-GSQ-RCO-GGUF",
-    "learningId": "learn-huggingface-ukisai-swift-1-5-qwen3-8-27b-gsq-rco-gguf",
-    "contentHash": "1be3a8a3d75ad1765fe16b6d82fd268eea10cb68792e05a7a33b978b2cb89c8b",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261224-76MQ",
     "timestamp": "2026-12-24T01:38:12.434Z",
     "repository": "bee-san/Ciphey",
@@ -7492,6 +7477,21 @@
     "contentHash": "d2de10ec6d097ca318db709b83273e19cbff151977a187f781fd57906523588c",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261226-VGN9",
+    "timestamp": "2026-12-26T14:36:15.237Z",
+    "repository": "Lightricks/LTX-2.5",
+    "learningId": "learn-huggingface-lightricks-ltx-2-5",
+    "contentHash": "4e13e4ded41f1a65f062f6ef8204e5c58b5dd340b1bcc1036eac8a3ac8ebb8dc",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,
