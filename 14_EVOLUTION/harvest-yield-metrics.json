@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-26T15:36:44.223Z",
-  "total_cycles_completed": 20650,
-  "total_learnings_persisted": 20650,
-  "total_rules_promoted": 17377,
+  "last_updated": "2026-12-26T16:01:51.908Z",
+  "total_cycles_completed": 20652,
+  "total_learnings_persisted": 20652,
+  "total_rules_promoted": 17378,
   "history": [
-    {
-      "timestamp": "2026-12-25T07:14:08.191Z",
-      "repository": "MelnixDev/seo-crawl-audit",
-      "learningId": "learn-github-melnixdev-seo-crawl-audit",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-25T07:14:17.522Z",
-      "repository": "CaviraOSS/LongMemory",
-      "learningId": "learn-github-caviraoss-longmemory",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-25T07:30:53.604Z",
       "repository": "TableProApp/TablePro",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-26T15:36:44.223Z",
       "repository": "langchain4j/langchain4j",
       "learningId": "learn-github-langchain4j-langchain4j",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-26T16:01:49.874Z",
+      "repository": "SupersonicLabs/Julia-1",
+      "learningId": "learn-huggingface-supersoniclabs-julia-1",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-26T16:01:51.908Z",
+      "repository": "FalkorDB/FalkorDB",
+      "learningId": "learn-github-falkordb-falkordb",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

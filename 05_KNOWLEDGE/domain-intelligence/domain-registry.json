@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-26T15:36:53.577Z",
+  "last_updated": "2026-12-26T16:02:06.358Z",
   "total_records": 4855,
   "domains": {
     "A": {
@@ -10679,8 +10679,8 @@
       "title": "Research & Knowledge Intelligence: SupersonicLabs/Julia-1 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-supersoniclabs-julia-1-research-knowledge-intelligence-supersoniclabs-julia-1.md",
       "repository": "SupersonicLabs/Julia-1",
-      "content_hash": "e69c0ac47280e500585fe34633f3bc54233bf88ccfb410398593f08a39359e5d",
-      "created_at": "2026-12-23T21:15:44.370Z"
+      "content_hash": "8513fae4200d4591fcf4f5956b47371c1215023c04ad45bf8753e2be4ff6f5fc",
+      "created_at": "2026-12-26T16:01:50.471Z"
     },
     "domain_intelligence-technical-construction-intelligence-dragonflydb-dragonfly-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-dragonflydb-dragonfly-core-invariants",
@@ -10697,8 +10697,8 @@
       "title": "Research & Knowledge Intelligence: hf-supersoniclabs-julia-1-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-supersoniclabs-julia-1-learnings-research-knowledge-intelligence-hf-supersoni.md",
       "repository": "hf-supersoniclabs-julia-1-learnings",
-      "content_hash": "cad612740e8622e2baeda4e20b08fc07dcbccbdabe01a719af0fd260a0178f53",
-      "created_at": "2026-12-23T21:16:42.311Z"
+      "content_hash": "055ae7ed061eb89ccebbe5ce2ba5b240f2052ee472494dce7c335eab0cd6dd78",
+      "created_at": "2026-12-26T16:02:04.002Z"
     },
     "domain_intelligence-technical-construction-intelligence-dragonflydb-dragonfly-learnings-core-invaria": {
       "record_id": "domain_intelligence-technical-construction-intelligence-dragonflydb-dragonfly-learnings-core-invaria",
@@ -21679,8 +21679,8 @@
       "title": "Technical Construction Intelligence: FalkorDB/FalkorDB Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-falkordb-falkordb-technical-construction-intelligence-falkordb-falkordb-core-inv.md",
       "repository": "FalkorDB/FalkorDB",
-      "content_hash": "f56269cfd9dea52a962a4f571abf1d2b5e4a2090be3fcf75af3ee603fc78887a",
-      "created_at": "2026-12-25T20:33:14.263Z"
+      "content_hash": "f865861711ed5ce604eb1128db7660d79ccdc1cb76cc606870dde14bccbddd07",
+      "created_at": "2026-12-26T16:01:52.923Z"
     },
     "domain_intelligence-quality-verification-intelligence-tencent-tds-kuiklyui-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-tencent-tds-kuiklyui-core-invariants",
@@ -21697,8 +21697,8 @@
       "title": "Technical Construction Intelligence: falkordb-falkordb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-falkordb-falkordb-learnings-technical-construction-intelligence-falkordb-falkord.md",
       "repository": "falkordb-falkordb-learnings",
-      "content_hash": "b8f1b1f7daa086da4af718bba0af11687271f7a8d1e0f6cd528ccc5097e41698",
-      "created_at": "2026-12-25T20:33:26.498Z"
+      "content_hash": "17a0cadf48224cce3ce7cc23619189dcb97f816b588bb8f813cbfb12216faccc",
+      "created_at": "2026-12-26T16:02:02.542Z"
     },
     "DOM-D-04368044": {
       "record_id": "DOM-D-04368044",
@@ -85951,8 +85951,8 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-zseven-w-openpencil-learnings-quality-verification-intelligence-zseven-w-openpen.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "66fab374c612ac8fa6ff871c5859b96fa2d0dec60999e66c1578ef4edd1c18c0",
-      "created_at": "2026-12-26T10:44:20.821Z"
+      "content_hash": "f67bd29beab0bb88da1827b73ebaf88206bf1f2d9cff2dbdcffaaf080f498b46",
+      "created_at": "2026-12-26T16:02:06.358Z"
     },
     "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar": {
       "record_id": "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar",

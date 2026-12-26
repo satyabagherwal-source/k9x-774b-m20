@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-26T15:36:44.227Z",
+  "last_updated": "2026-12-26T16:01:51.913Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -470,14 +470,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-supersoniclabs-julia-1",
-      "content_hash": "de054c8ed52e048fa9bb5a375b56e74c86b217a4de89ee0534874a280b55715d",
-      "verified_at": "2026-12-23T21:15:43.814Z",
+      "content_hash": "13312268fc063effdd77c666fb8b17f629bd59ac865b3c6c3b89bbef9e8f2422",
+      "verified_at": "2026-12-26T16:01:49.879Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-23T21:15:43.814Z"
+      "last_updated": "2026-12-26T16:01:49.879Z"
     },
     "apple/LensVLM-9B": {
       "repository": "apple/LensVLM-9B",
@@ -4476,14 +4476,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-falkordb-falkordb",
-      "content_hash": "b52d95f4889c08c08a29a3d3b5f2eb59eadd5e1089e68948028a0e905eca8af6",
-      "verified_at": "2026-12-25T20:33:13.253Z",
+      "content_hash": "f446202a5de2842c074499713daba22910bba601714285b01202583b00967853",
+      "verified_at": "2026-12-26T16:01:51.912Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-25T20:33:13.253Z"
+      "last_updated": "2026-12-26T16:01:51.912Z"
     },
     "feathersjs/feathers": {
       "repository": "feathersjs/feathers",

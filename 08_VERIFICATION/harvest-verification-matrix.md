@@ -22019,3 +22019,5 @@
 | `CYCLE-20261226-0ZQP` | `2026-12-26T15:36:32.497Z` | `XingChen-AGI/Xing4.0-29B-A4B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-xingchen-agi-xing4.0-29b-a4b-learnings.md` | Yes (`cbe95daf...`) |
 | `CYCLE-20261226-14I7` | `2026-12-26T15:36:38.671Z` | `siderolabs/talos` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16066` | Yes (`ee3c51f4...`) |
 | `CYCLE-20261226-18S0` | `2026-12-26T15:36:44.208Z` | `langchain4j/langchain4j` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16067` | Yes (`20df8e07...`) |
+| `CYCLE-20261226-XIJN` | `2026-12-26T16:01:49.859Z` | `SupersonicLabs/Julia-1` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-supersoniclabs-julia-1-learnings.md` | Yes (`13312268...`) |
+| `CYCLE-20261226-XK45` | `2026-12-26T16:01:51.893Z` | `FalkorDB/FalkorDB` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16068` | Yes (`f446202a...`) |

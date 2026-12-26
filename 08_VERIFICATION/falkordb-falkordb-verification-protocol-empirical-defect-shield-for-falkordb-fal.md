@@ -4,22 +4,22 @@
 {
   "source_repository": "FalkorDB/FalkorDB",
   "source_url": "https://github.com/FalkorDB/FalkorDB",
-  "source_version": "be4e7234",
+  "source_version": "f78b7313",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-25T20:33:13.765Z",
+  "timestamp": "2026-12-26T16:01:52.450Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-falkordb-falkordb",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [FalkorDB/FalkorDB](https://github.com/FalkorDB/FalkorDB) (Revision: `be4e7234`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-25T20:33:13.765Z`  
+> **Provenance**: Harvested from [FalkorDB/FalkorDB](https://github.com/FalkorDB/FalkorDB) (Revision: `f78b7313`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-26T16:01:52.450Z`  
 > **Learning ID**: `learn-github-falkordb-falkordb`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `FalkorDB/FalkorDB` (Commit: `be4e7234`)
+- **Target Repository**: `FalkorDB/FalkorDB` (Commit: `f78b7313`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/falkordb-falkordb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/FalkorDB/FalkorDB](https://github.com/FalkorDB/FalkorDB))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-25T20:33:10.912Z  
+> **Harvest Timestamp**: 2026-12-26T16:01:49.339Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: A super fast Graph Database uses GraphBLAS under the hood for its sparse adjacency matrix graph representation. Our goal is to provide the best Knowledge Graph for LLM (GraphRAG).
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 10591 stars
+- **Stars / Engagement**: 10593 stars
 
 ---
 
@@ -1371,680 +1371,58 @@ for eng, r in R.items():
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ab7d3f59` (2026-12-24)
-**Commit Message**: fix: bound value nesting where a query builds a value, in GRAPH.EFFECT, and in UDF results (#4471)
+### Incident Patch 1: `f78b7313` (2026-12-26)
+**Commit Message**: ci: Auryn test impact v1.10.0, Auryn 1.9.6 (#4502)
 
-* fix: bound value nesting where a query builds a value, in GRAPH.EFFECT, and in UDF results
-
-MAX_VALUE_NESTING (#3339) bounded the values a query starts from: parsed
-literals and parameters, stored properties, RDB/RESTORE, GRAPH.BULK. A query
-can still build deeper ones, by `reduce` wrapping its accumulator or by a chain
-of clauses each wrapping a value again, and `Value` is dropped, compared and
-replied recursively.
-
-- check_nesting: every place a query builds a list or map around values it
-  already holds (list and map literals, map projection, list comprehension,
-  collect, list.insert, list + element, properties() of a node or
-  relationship) refuses one nested past the cap. A
-  child that is not a list or map costs one comparison. One that is is
-  measured one call per level, on a stack grown as it runs low, and one held
-  in several places is measured once.
-- The effects v3 decoder refuses a list nested past the same cap, as the RDB
-  decoder and GRAPH.BULK do. Nothing a primary stores is deeper.
-- A UDF result array longer than JS_HEAP_SIZE could hold is refused before
-  anyt
-
-**File**: `graph/src/effects/error.rs` (modified, +9/-0)
+**File**: `.github/workflows/_ci-pipeline.yml` (modified, +3/-3)
 ```diff
-@@ -153,6 +153,15 @@ pub enum DecodeError {
-     #[error("unknown SIValue type {0:#x}")]
-     BadValueType(u32),
+@@ -132,7 +132,7 @@ jobs:
+             echo "Every flow test: $(echo "$hit" | tr '\n' ' ')changed."
+           fi
  
-+    /// A list nested more than
-+    /// [`MAX_VALUE_NESTING`](crate::runtime::value::MAX_VALUE_NESTING) deep:
-+    /// deeper than any value a primary will store.
-+    #[error(
-+        "effects value nests deeper than {}",
-+        crate::runtime::value::MAX_VALUE_NESTING
-+    )]
-+    TooDeep,
-+
-     /// A string field that is not valid UTF-8, or is missing its NUL.
-     #[error("malformed string in effects buffer")]
-     BadString,
+-      # Auryn 1.4.0 runs flow files as tests (FalkorDB/Auryn#1057). If this step
++      # Auryn runs flow files as tests (1.4.0+, FalkorDB/Auryn#1057). If this step
+       # fails, the run falls back to every file.
+       #
+       # run-all-above: never by count. Auryn also lists tests it finds in the
+@@ -147,9 +147,9 @@ jobs:
+         id: auryn
+         if: ${{ steps.paths.outputs.all != 'true' }}
+         continue-on-error: true
+-        uses: FalkorDB/auryn-test-impact@51dce304eaba87f83998f0ea38148ddb28b7cff6 # v1.6.5
++        uses: FalkorDB/auryn-test-impact@633e0ab147922af0d9d6790ba70dddad46fb0271 # v1.10.0
+         with:
+-          auryn-version: "1.4.0"
++          auryn-version: "1.9.6"
+           runners: flow
+           run-all-above: "100000"
+           comment: "false"
 ```
 
-**File**: `graph/src/effects/v3/value.rs` (modified, +62/-32)
+**File**: `.github/workflows/rust-push.yml` (modified, +2/-2)
 ```diff
-@@ -5,7 +5,7 @@ use std::sync::Arc;
- 
- use thin_vec::ThinVec;
- 
--use crate::runtime::value::{Point, SharedVector, Value};
-+use crate::runtime::value::{MAX_VALUE_NESTING, Point, SharedVector, Value};
- 
- use crate::graph::graphblas::serialization::si_type;
- 
-@@ -146,19 +146,18 @@ impl EffectDecode<3> for Value {
-     /// legitimate input to bound a hostile one.
-     ///
-     /// With an explicit stack, depth costs heap instead — one `Frame` per open
--    /// container — so the decoder itself has no depth limit and needs none.
-+    /// container — so the decoder itself recurses nowhere.
-     ///
--    /// There is deliberately no cap. A depth ceiling here refused values the
--    /// primary had already built, stored and read back: at 256 a legitimate
--    /// `CREATE (:Deep {v: reduce(acc = [], x IN range(1, 300) | [acc])})`
--    /// reached the replica, failed to decode, and started a forced-resync loop
--    /// that failed again identically. The primary surviving construction *is*
--    /// the validation — a value it cannot hold never gets encoded, because it
--    /// takes the process down first.
-+    /// The value it hands back still does: `Value` is dropped, compared and
-+    /// formatted recursively, and `GRAPH.EFFECT` runs on the main thread, so a
-+    /// list nested past [`MAX_VALUE_NESTING`] is refused here as it is by the
-+    /// RDB decoder and `GRAPH.BULK`. That refuses nothing a primary sends: the
-+    /// primary refuses to build, and so to store, anything deeper.
-     ///
--    /// `Value` is still recursive and still overflows the stack when dropped
--    /// deep enough, on either side. That bound belongs where the value is built,
--    /// not where it is read; see the issue on unbounded nesting.
-+    /// The cap is that bound and no tighter. One at 256, before the primary had
-+    /// a bound of its own, refused a legitimate
-+    /// `CREATE (:Deep {v: reduce(acc = [], x IN range(1, 300) | [acc])})`, and
-+    /// the replica looped on forced resyncs that failed again identically.
-     ///
-     /// Width is bounded against the whole stack, not one level. A container's
-     /// children share the remaining bytes with every sibling its ancestors
-@@ -235,6 +234,10 @@ fn read_one(
-             }
-         }
-         si_type::T_ARRAY => {
-+            // This list sits inside every frame still open.
-+            if stack.len() >= MAX_VALUE_NESTING {
-+                return Err(DecodeError::TooDeep);
-+            }
-             let n = u64::from(r.u32()?);
-             // Its children and the siblings already owed are disjoint bytes.
-             r.guard_count(n + *owed as u64, MIN_VALUE_BYTES)?;
-@@ -436,27 +439,25 @@ mod tests {
-         }
-     }
- 
--    #[test]
--    fn deep_nesting_decodes_because_the_primary_already_survived_it() {
--        // No depth ceiling. One at 256 refused a value the primary builds,
--        // stores and reads back — `reduce(acc = [], x IN range(1, 300) | [acc])`
--        // — so the replica could not apply it and looped on forced resyncs.
--        //
--        // 5,000 levels here rather than 50,000: the decoder handles either, but
--        // *dropping* the result recurses once per level, and that is a property
--        // of `Value` on both sides rather than of this codec. The primary dies
--        // on its own somewhere past 10,000, which is what bounds this in
--        // practice.
--        let levels = 5_000_usize;
-+    /// `levels` lists, each holding the next, around a NULL.
-+    fn nested_lists(levels: usize) -> Vec<u8> {
-         let mut buf = Vec::new();
-         for _ in 0..levels {
--            buf.bytes(&(si_type::T_ARRAY as u32).to_le_bytes());
--            buf.bytes(&1_u32.to_le_bytes());
-+            buf.u32(si_type::T_ARRAY as u32);
-+            buf.u32(1);
-         }
--        buf.bytes(&(si_type::T_NULL as u32).to_le_bytes());
-+        buf.u32(si_type::T_NULL as u32);
-+        buf
-+    }
- 
-+    #[test]
-+    fn nesting_up_to_the_cap_decodes() {
-+        // Exactly as deep as the primary will store: a cap any tighter refused
-+        // `reduce(acc = [], x IN range(1, 300) | [acc])` at 256, and the replica
-+        // looped on forced resyncs.
-+        let buf = nested_lists(MAX_VALUE_NESTING);
-         let mut r = Reader::new(&buf);
--        let v = Value::decode(&mut r).expect("depth is not the decoder's business");
-+        let v = Value::decode(&mut r).expect("the primary stores values this deep");
-         assert!(r.is_empty());
- 
-         let mut depth = 0_usize;
-@@ -466,15 +467,44 @@ mod tests {
-             cur = &items[0];
-             depth += 1;
-         }
--        assert_eq!(depth, levels);
-+        assert_eq!(depth, MAX_VALUE_NESTING);
-         assert_eq!(*cur, Value::Null);
-     }
- 
-+    #[test]
-+    fn nesting_past_the_cap_is_refused() {
-+        // `GRAPH.EFFECT` takes a client's bytes on the main thread, and the
-+        // value it decodes is dropped recursively. One level past the cap is
-+        // refused, and so is a payload of hundre
-```
-
-**File**: `graph/src/runtime/eval.rs` (modified, +6/-1)
-```diff
-@@ -67,7 +67,7 @@ use crate::{
-         ordermap::OrderMap,
-         row::{Row, RowView},
-         runtime::Runtime,
--        value::{CompareValue, Contains, DisjointOrNull, Value, ValueTypeOf},
-+        value::{CompareValue, Contains, DisjointOrNull, Value, ValueTypeOf, check_nesting},
-         vector_expr::{ExprColumn, VectorEval},
-     },
- };
-@@ -515,6 +515,7 @@ impl<'a> ExprEval<'a> {
-                     let value = self.eval_node(&child.child(0), env, agg_group_key)?;
-                     map.insert(key.clone(), value);
-                 }
-+                check_nesting(map.values())?;
-                 return Ok(Value::Map(Arc::new(map)));
-             }
-             ExprIR::MapProjection => {
-@@ -841,6 +842,7 @@ impl<'a> ExprEval<'a> {
-                         for _ in 0..node.num_children() {
-                             list.push(res.pop().unwrap());
-                         }
-+                        check_nesting(&list)?;
-                         res.push(Value::List(Arc::new(list)));
-                     } else if node.num_children() > 0 {
-                         stack.push((node.clone(), true));
-@@ -1194,6 +1196,7 @@ impl<'a> ExprEval<'a> {
-                         let value = self.eval_node(&child.child(0), env, agg_group_key)?;
-                         map.insert(key.clone(), value);
-                     }
-+                    check_nesting(map.values())?;
-                     res.push(Value::Map(Arc::new(map)));
-                 }
-                 ExprIR::MapProjection => {
-@@ -1436,6 +1439,7 @@ impl<'a> ExprEval<'a> {
-         Ok(if count {
-             Value::Int(passed as i64)
-         } else {
-+            check_nesting(&acc)?;
-             Value::List(Arc::new(acc))
-         })
-     }
-@@ -2163,6 +2167,7 @@ impl<'a> ExprEval<'a> {
-             }
-         }
- 
-+        check_nesting(result.values())?;
-         Ok(Value::Map(Arc::new(result)))
-     }
- }
-```
-
-**File**: `graph/src/runtime/functions/aggregation.rs` (modified, +7/-2)
-```diff
-@@ -37,7 +37,7 @@
- use super::{FnType, Functions, Type};
- use crate::runtime::{
-     runtime::Runtime,
--    value::{CompareValue, DisjointOrNull, Value, sort_cmp_f64},
-+    value::{CompareValue, DisjointOrNull, Value, check_nesting, sort_cmp_f64},
- };
- use std::{cmp::Ordering, sync::Arc};
- use thin_vec::thin_vec;
-@@ -51,11 +51,15 @@ pub fn register(funcs: &mut Functions) {
-         fn collect(_, args) {
-             let mut iter = args.iter().cloned();
-             match (iter.next(), iter.next()) {
--                (Some(a), Some(Value::Null)) => Ok(Value::List(Arc::new(thin_vec![a]))),
-+                (Some(a), Some(Value::Null)) => {
-+                    check_nesting([&a])?;
-+                    Ok(Value::List(Arc::new(thin_vec![a])))
-+                }
-                 (Some(a), Some(Value::List(mut l))) => {
-                     if a == Value::Null {
-                         return Ok(Value::List(l));
-                     }
-+                    check_nesting([&a])?;
-                     Arc::make_mut(&mut l).push(a);
-                     Ok(Value::List(l))
-                 }
-@@ -377,6 +381,7 @@ fn collect_batch(
-         Value::Null => Arc::new(thin_vec![]),
-         _ => unreachable!("collect accumulator must be a List"),
-     };
-+    check_nesting(inputs)?;
-     let v = Arc::make_mut(&mut list);
-     v.reserve(inputs.len());
-     for val in inputs {
-```
-
-**File**: `graph/src/runtime/functions/entity.rs` (modified, +13/-3)
-```diff
-@@ -27,7 +27,10 @@
- use super::{FnType, Functions, Type};
- use crate::graph::graph::NodeId;
- use crate::runtime::value::ValueGetType;
--use crate::runtime::{runtime::Runtime, value::Value};
-+use crate::runtime::{
-+    runtime::Runtime,
-+    value::{Value, check_nesting},
-+};
- use arcstr::ArcStr;
- use std::sync::Arc;
- use thin_vec::ThinVec;
-@@ -140,9 +143,16 @@ pub fn register(funcs: &mut Functions) {
-         fn properties(runtime, args) {
-             match args.first() {
-                 Some(Value::Map(map)) => Ok(Value::Map(map.clone())),
--                Some(&Value::Node(id)) => Ok(Value::Map(Arc::new(runtime.get_node_attrs(id)))),
-+                // A map around stored values: one level above the deepest.
-+                Some(&Value::Node(id)) => {
-+                    let attrs = runtime.get_node_attrs(id);
-+                    check_nesting(attrs.values())?;
-+                    Ok(Value::Map(Arc::new(attrs)))
-+                }
-                 Some(Value::Relationship(rel)) => {
--                    Ok(Value::Map(Arc::new(runtime.get_relationship_attrs(*rel))))
-+                    let attrs = runtime.get_relationship_attrs(*rel);
-+                    check_nesting(attrs.values())?;
-+                    Ok(Value::Map(Arc::new(attrs)))
-                 }
-                 Some(Value::Null) => Ok(Value::Null),
- 
-```
-
-**File**: `graph/src/runtime/functions/list.rs` (modified, +4/-1)
-```diff
-@@ -26,7 +26,7 @@
- use super::{FnType, Functions, Type};
- use crate::runtime::{
-     runtime::Runtime,
--    value::{CompareValue, DisjointOrNull, Value},
-+    value::{CompareValue, DisjointOrNull, Value, check_nesting},
- };
- use ahash::RandomState;
- use arcstr::ArcStr;
-@@ -349,6 +349,9 @@ pub fn register(funcs: &mut Functions) {
-                     if !allow_dup && vs.iter().any(is_dup) {
-                         return Ok(Value::List(Arc::clone(vs)));
-                     }
-+                    // Checked only where a list is built: an index out of
-+                    // range or a duplicate returns the list as it was.
-+                    check_nesting([&val])?;
-                     let pos = normalized as usize;
-                     let mut result = ThinVec::with_capacity(vs.len() + 1);
-                     result.extend_from_slice(&vs[..pos]);
-```
-
-**File**: `graph/src/runtime/pending.rs` (modified, +13/-39)
-```diff
-@@ -43,12 +43,7 @@ use crate::{
-         constraint::{ConstraintStatus, ConstraintType},
-         graph::{Graph, LabelId, NodeId, NodeOpError, RelationshipId},
-     },
--    runtime::{
--        ordermap::OrderMap,
--        orderset::OrderSet,
--        runtime::QueryStatistics,
--        value::{MAX_VALUE_NESTING, Value},
--    },
-+    runtime::{ordermap::OrderMap, orderset::OrderSet, runtime::QueryStatistics, value::Value},
- };
- 
- /// Flatten a node_id → [label_ids] map into parallel (rows, cols) arrays.
-@@ -90,26 +85,19 @@ const fn is_valid_property(
-     }
- }
- 
--/// Checks a list property: elements are primitives or lists, nested at most
--/// [`MAX_VALUE_NESTING`] deep. `depth` is the nesting of `items` itself (a
--/// top-level list is depth 1).
-+/// Checks a list property: elements are primitives or lists.
- ///
--/// Lists can be built arbitrarily deep at runtime (e.g. `reduce(a = 1, i IN
--/// range(1, n) | [a])`), so this cannot be caught when the query is parsed.
--/// The bound is what lets every stored value be saved and loaded back: the
--/// RDB decoder refuses anything deeper. The walk is recursive, but stops at
--/// the bound, so it cannot itself run too deep.
--fn validate_list_property(
--    items: &[Value],
--    depth: usize,
--) -> Result<(), String> {
--    if depth > MAX_VALUE_NESTING {
--        return Err(format!(
--            "Property values can only be nested up to {MAX_VALUE_NESTING} levels deep"
--        ));
--    }
-+/// The walk is recursive, one frame per level. That is safe because no value
-+/// nests past [`MAX_VALUE_NESTING`]: the decoders refuse a deeper one, and a
-+/// query building a list or map checks it with [`check_nesting`]. The same
-+/// bound is what lets every stored value load back, since the RDB decoder
-+/// refuses anything deeper.
-+///
-+/// [`MAX_VALUE_NESTING`]: crate::runtime::value::MAX_VALUE_NESTING
-+/// [`check_nesting`]: crate::runtime::value::check_nesting
-+fn validate_list_property(items: &[Value]) -> Result<(), String> {
-     items.iter().try_for_each(|v| match v {
--        Value::List(inner) => validate_list_property(inner, depth + 1),
-+        Value::List(inner) => validate_list_property(inner),
-         v if is_valid_property(v, false) => Ok(()),
-         _ => Err(INVALID_PROPERTY_MSG.into()),
-     })
-@@ -118,7 +106,7 @@ fn validate_list_property(
- /// Checks a property value: a primitive, NULL, or a list of primitives.
- fn validate_property(value: &Value) -> Result<(), String> {
-     match value {
--        Value::List(items) => validate_list_property(items, 1),
-+        Value::List(items) => validate_list_property(items),
-         v if is_valid_property(v, true) => Ok(()),
-         _ => Err(INVALID_PROPERTY_MSG.into()),
-     }
-@@ -2206,20 +2194,6 @@ mod property_nesting_tests {
-         });
-     }
- 
--    #[test]
--    fn a_property_past_the_cap_is_refused() {
--        // Every stored value has to load back, and the RDB decoder refuses
--        // anything deeper than the cap.
--        on_worker_stack(|| {
--            let v = nested(MAX_VALUE_NESTING + 1);
--            let expected = Err(format!(
--                "Property values can only be nested up to {MAX_VALUE_NESTING} levels deep"
--            ));
--            assert_eq!(validate_node_property(&v), expected);
--            assert_eq!(validate_relationship_property(&v), expected);
--        });
--    }
--
-     #[test]
-     fn non_primitive_elements_keep_their_error() {
-         let v = Value::List(Arc::new(thin_vec![Value::Map(Arc::default())]));
-```
-
-**File**: `graph/src/runtime/value.rs` (modified, +259/-9)
-```diff
-@@ -24,6 +24,7 @@
- 
- use arcstr::ArcStr;
- use json_escape::escape_str;
-+use rustc_hash::FxHashMap;
- use std::{
-     cell::RefCell,
-     cmp::Ordering,
-@@ -65,7 +66,8 @@ use crate::{
- /// frame (or a few) per level. A value deep enough exhausts the stack of the
- /// thread that touches it, which is an abort rather than an error. So every
- /// place a nested value can *enter* the engine refuses one deeper than this,
--/// and every recursive walk can then rely on the bound.
-+/// every place a query *builds* one checks it with [`check_nesting`], and every
-+/// recursive walk can then rely on the bound.
- ///
- /// On a release build a 2 MiB thread (Rust's default, and what the query pool
- /// runs on) frees a nested list of about 25,900 levels before its stack runs
-@@ -81,6 +83,111 @@ pub fn value_nesting_error() -> String {
-     format!("Value nesting exceeds the maximum depth of {MAX_VALUE_NESTING}")
- }
- 
-+/// Refuses a list or map about to be built from `children` when it would nest
-+/// past [`MAX_VALUE_NESTING`].
-+///
-+/// Parsing, storage and the decoders bound the values a query starts from, but
-+/// a query also builds values, and some of that building repeats: `reduce`
-+/// wraps its accumulator once per element, and each `WITH [a] AS a` clause
-+/// wraps `a` once more. Neither is bounded by how deeply the query text nests.
-+/// So every place that builds a list or map around values the query already
-+/// holds passes them here, and the bound holds for every value that exists.
-+///
-+/// A child that is not a list or map costs one comparison, so a container of
-+/// scalars, nearly every one a query builds, pays nothing more. A list or map
-+/// child is measured with [`height_within`].
-+///
-+/// # Errors
-+/// [`value_nesting_error`] when the container would nest more than
-+/// [`MAX_VALUE_NESTING`] deep.
-+#[inline]
-+pub fn check_nesting<'a>(children: impl IntoIterator<Item = &'a Value>) -> Result<(), String> {
-+    // A path holds nodes and relationships only, so it is one level and always
-+    // fits: only a list or map child can nest too deep.
-+    let mut children = children.into_iter();
-+    children
-+        .find(|child| matches!(child, Value::List(_) | Value::Map(_)))
-+        .map_or(Ok(()), |first| check_nested_children(first, &mut children))
-+}
-+
-+/// [`check_nesting`] once a list or map child is found: `first`, then the
-+/// children after it.
-+fn check_nested_children<'a>(
-+    first: &'a Value,
-+    rest: &mut dyn Iterator<Item = &'a Value>,
-+) -> Result<(), String> {
-+    let mut measured = FxHashMap::default();
-+    for child in std::iter::once(first).chain(rest) {
-+        // The container being built is one level, so a child may be one level
-+        // shorter than the bound.
-+        if matches!(child, Value::List(_) | Value::Map(_)) {
-+            height_within(child, MAX_VALUE_NESTING - 1, &mut measured)?;
-+        }
-+    }
-+    Ok(())
-+}
-+
-+/// How many levels the list, map or path `container` nests, `[]` and `{}`
-+/// being one; an error once that is known to exceed `limit`. A path is one
-+/// level and is not walked: it holds nodes and relationships only.
-+///
-+/// One call per level, each on a stack with room for it (see
-+/// [`stacker::maybe_grow`]), so at most `limit` calls deep. A list or map held
-+/// in more than one place is measured once: `measured` keeps its height by
-+/// address. `[acc, acc]` shares `acc` rather than copying it, and walking every
-+/// path through such a value would double per level; `[i IN r | big]` holds
-+/// `big` once per element. The values measured are borrowed for the whole
-+/// check, so no address is freed and reused meanwhile.
-+fn height_within(
-+    container: &Value,
-+    limit: usize,
-+    measured: &mut FxHashMap<usize, usize>,
-+) -> Result<usize, String> {
-+    if limit == 0 {
-+        return Err(value_nesting_error());
-+    }
-+    let address = match container {
-+        Value::List(items) if Arc::strong_count(items) > 1 => Some(Arc::as_ptr(items).addr()),
-+        Value::Map(map) if Arc::strong_count(map) > 1 => Some(Arc::as_ptr(map).addr()),
-+        _ => None,
-+    };
-+    if let Some(&height) = address.and_then(|address| measured.get(&address)) {
-+        return if height <= limit {
-+            Ok(height)
-+        } else {
-+            Err(value_nesting_error())
-+        };
-+    }
-+    let tallest_child = match container {
-+        Value::List(items) => tallest(items.iter(), limit - 1, measured)?,
-+        Value::Map(map) => tallest(map.values(), limit - 1, measured)?,
-+        _ => 0,
-+    };
-+    if let Some(address) = address {
-+        measured.insert(address, tallest_child + 1);
-+    }
-+    Ok(tallest_child + 1)
-+}
-+
-+/// The height of the tallest list, map or path among `children`, 0 if there is
-+/// none; an error once that is known to exceed `limit`.
-+fn tallest<'a>(
-+    children: impl Iterator<Item = &'a Value>,
-+    limit: usize,
-+    measured: &mut FxHashMap<usize, usize>,
-+) -> Result<usize, String> {
-+    let mut talles
-```
-
----
-
-### Incident Patch 2: `bfccc6ac` (2026-12-24)
-**Commit Message**: fix: clippy clean on Rust 1.101 (#4486)
-
-CI's lint job installs the stable toolchain, now Rust 1.101.0, whose
-clippy adds three lints that fail -D warnings on main. Each fix is the
-form clippy suggests:
-
-- matrix.rs: an if/else returning false becomes `pending && load`
-  (ifs_as_logical_ops); the load still runs only when pending.
-- set.rs: map_or_else with a constant becomes map_or
-  (unnecessary_lazy_evaluations).
-- pending.rs: `lookups = Vec::new()` becomes `lookups.clear()`
-  (new_instead_of_clear); the list is not used again either way.
-
-**File**: `graph/src/graph/graphblas/matrix.rs` (modified, +1/-5)
-```diff
-@@ -1565,11 +1565,7 @@ impl<T> Dup<Self> for Matrix<T> {
-         } else {
-             None
-         };
--        let dup_pending = if pending {
--            self.has_pending.load(Ordering::Relaxed)
--        } else {
--            false
--        };
-+        let dup_pending = pending && self.has_pending.load(Ordering::Relaxed);
-         Self {
-             m: Arc::new(Handle(unsafe {
-                 let mut m: MaybeUninit<GrB_Matrix> = MaybeUninit::uninit();
-```
-
-**File**: `graph/src/runtime/ops/set.rs` (modified, +1/-1)
-```diff
-@@ -386,7 +386,7 @@ impl Runtime<'_> {
-                         _ => {
-                             return Err(format!(
-                                 "Type mismatch: expected Node but was {}",
--                                run_expr.as_ref().map_or_else(|| "undefined", Value::name)
-+                                run_expr.as_ref().map_or("undefined", Value::name)
-                             ));
-                         }
-                     }
-```
-
-**File**: `graph/src/runtime/pending.rs` (modified, +1/-1)
-```diff
-@@ -207,7 +207,7 @@ where
-                 // One member the index cannot answer for sends the whole set
-                 // to a single scan, so the lookups gathered so far are unused.
-                 use_index = false;
--                lookups = Vec::new();
-+                lookups.clear();
-             }
-         }
-     }
-```
-
----
-
-### Incident Patch 3: `5829c612` (2026-12-24)
-**Commit Message**: fix(parser): keep a multi-type relationship's types in written order (#4474)
-
-* fix(parser): keep a multi-type relationship's types in written order
-
-parse_relationship_pattern dropped repeated types through a HashSet and
-then collected it into QueryRelationship::types. HashSet's iteration
-order depends on a per-process random seed, so `[r:R1|R1|R2|R2]` became
-`[r:R1|R2]` in one server and `[r:R2|R1]` in another, and GRAPH.EXPLAIN
-printed different plans for the same query.
-
-Use the OrderSet that parse_labels already uses: it drops repeats and
-keeps the first occurrence of each type in place.
-
-Fixes #3884
-
-* fix(parser): check repeated relationship types in linear time
-
-OrderSet::insert scans every type kept so far, so a pattern with many
-distinct types took quadratic time to parse (30,000 types: about 630 ms
-in a release build, against 6 ms before the previous commit). Keep the
-written order in a Vec and check repeats with a HashSet, which brings it
-back to about 6 ms.
-
----------
-
-Co-authored-by: Avi Avni <[REDACTED_EMAIL]>
-
-**File**: `graph/src/parser/cypher.rs` (modified, +43/-3)
-```diff
-@@ -3104,9 +3104,17 @@ impl<'a> Parser<'a> {
-         let has_details = optional_match_token!(self.lexer, LBrace);
-         let (alias, types, attrs, var_len) = if has_details {
-             let alias = self.parse_alias_or_unnamed();
--            let mut types = HashSet::new();
-+            // Drop a repeated type but keep the written order, so the plan is
-+            // the same in every server process. The set only answers whether a
-+            // type was seen, so a long list stays linear to parse.
-+            let mut types = vec![];
-             if optional_match_token!(self.lexer, Colon) {
--                types.extend(self.parse_relationship_types()?);
-+                let mut seen = HashSet::new();
-+                for t in self.parse_relationship_types()? {
-+                    if seen.insert(t.clone()) {
-+                        types.push(t);
-+                    }
-+                }
-             }
-             let var_len = if optional_match_token!(self.lexer, Star) {
-                 let start = if let Token::Integer(i) = self.lexer.current()? {
-@@ -3167,7 +3175,7 @@ impl<'a> Parser<'a> {
-                 tree!(ExprIR::Map)
-             };
-             match_token!(self.lexer, RBrace);
--            (alias, types.into_iter().collect(), attrs, var_len)
-+            (alias, types, attrs, var_len)
-         } else {
-             (self.next_unnamed(), vec![], tree!(ExprIR::Map), None)
-         };
-@@ -4400,4 +4408,36 @@ mod tests {
-             assert_eq!(rest.trim_start(), query);
-         }
-     }
-+
-+    // Repeated relationship types are dropped in the order they were written,
-+    // so every server process plans `[r:R2|R1|R2]` the same way.
-+    #[test]
-+    fn relationship_types_keep_written_order() {
-+        with_functions();
-+        for (query, expected) in [
-+            (
-+                "MATCH (a)-[r:R2|R1|R2|R3|R1]->(b) RETURN r",
-+                vec!["R2", "R1", "R3"],
-+            ),
-+            ("MATCH (a)-[r:R1|R1|R2|R2]->(b) RETURN r", vec!["R1", "R2"]),
-+            ("MATCH (a)-[:Z|:A|Z|M]->(b) RETURN a", vec!["Z", "A", "M"]),
-+            (
-+                "MATCH (a)-[:F|E|D|C|B|A|F]->(b) RETURN a",
-+                vec!["F", "E", "D", "C", "B", "A"],
-+            ),
-+        ] {
-+            let QueryIR::Query { clauses, .. } = Parser::new(query).parse().unwrap() else {
-+                panic!("{query:?} did not parse into a query");
-+            };
-+            let Some(QueryIR::Match { pattern, .. }) = clauses.first() else {
-+                panic!("{query:?} does not start with a MATCH");
-+            };
-+            let types = pattern.relationships()[0]
-+                .types
-+                .iter()
-+                .map(ArcStr::as_str)
-+                .collect::<Vec<_>>();
-+            assert_eq!(types, expected, "{query:?}");
-+        }
-+    }
- }
+@@ -368,10 +368,10 @@ jobs:
+           path: ${{ runner.temp }}/flow-lcov
+           merge-multiple: true
+       - name: Record the coverage
+-        uses: FalkorDB/auryn-test-impact@51dce304eaba87f83998f0ea38148ddb28b7cff6 # v1.6.5
++        uses: FalkorDB/auryn-test-impact@633e0ab147922af0d9d6790ba70dddad46fb0271 # v1.10.0
+         env:
+           FLOW_LCOV_DIR: ${{ runner.temp }}/flow-lcov
+         with:
+-          auryn-version: "1.4.0"
++          auryn-version: "1.9.6"
+           runners: flow
+           run-all-above: "0"
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #4502** (2026-12-26): ci: Auryn test impact v1.10.0 / Auryn 1.9.6 (@swilly22)
 - **PR #4491** (2026-12-24): test: the ci-gate tests set AGENT_ONLY, and one covers an agent-only change (@DvirDukhan)
 - **PR #4490** (2026-12-24): refactor(index): remove the unused Redis module bindings (@AviAvni)
 - **PR #4486** (2026-12-24): fix: clippy clean on Rust 1.101 (@DvirDukhan)
 - **PR #4474** (2026-12-24): fix(parser): keep a multi-type relationship's types in written order (@Naveen-chava)
 - **PR #4473** (2026-12-24): test: the flow test files are every tests/flow/test_*.py; no hand-kept lists (@DvirDukhan)
-- **PR #4471** (2026-12-24): fix: bound value nesting where a query builds a value, in GRAPH.EFFECT, and in UDF results (@DvirDukhan)
 
 ---
 
@@ -2064,39 +1442,35 @@ Co-authored-by: Avi Avni <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. bound value nesting where a query builds a value, in GRAPH.EFFECT, and in UDF re
+## X. ci: Auryn test impact v1.10.0, Auryn 1.9.6
 
 **RULE**:
-When implementing operations in `graph/src/effects/error.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in FalkorDB/FalkorDB. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/_ci-pipeline.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in FalkorDB/FalkorDB. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ab7d3f59`: bound value nesting where a query builds a value, in GRAPH.EFFECT, and in UDF results. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f78b7313`: ci: Auryn test impact v1.10.0, Auryn 1.9.6. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `graph/src/effects/error.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/_ci-pipeline.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    /// A list nested more than
-    /// [`MAX_VALUE_NESTING`](crate::runtime::value::MAX_VALUE_NESTING) deep:
-    /// deeper than any value a primary will store.
-    #[error(
-        "effects value nests deeper than {}",
-        crate::runtime::value::MAX_VALUE_NESTING
-    )]
-    TooDeep,
-
+      # Auryn runs flow files as tests (1.4.0+, FalkorDB/Auryn#1057). If this step
+        uses: FalkorDB/auryn-test-impact@633e0ab147922af0d9d6790ba70dddad46fb0271 # v1.10.0
+          auryn-version: "1.9.6"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+      # Auryn 1.4.0 runs flow files as tests (FalkorDB/Auryn#1057). If this step
+        uses: FalkorDB/auryn-test-impact@51dce304eaba87f83998f0ea38148ddb28b7cff6 # v1.6.5
+          auryn-version: "1.4.0"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ab7d3f59` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f78b7313` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

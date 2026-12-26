@@ -395,8 +395,8 @@
     "sourceUrl": "https://huggingface.co/SupersonicLabs/Julia-1",
     "sourceVersion": "hf-supersoniclabs-julia-1",
     "license": "Open-Source",
-    "contentHash": "de054c8ed52e048fa9bb5a375b56e74c86b217a4de89ee0534874a280b55715d",
-    "lastHarvestedAt": "2026-12-23T21:15:43.801Z",
+    "contentHash": "13312268fc063effdd77c666fb8b17f629bd59ac865b3c6c3b89bbef9e8f2422",
+    "lastHarvestedAt": "2026-12-26T16:01:49.866Z",
     "learningId": "learn-huggingface-supersoniclabs-julia-1"
   },
   "hf-apple-lensvlm-9b": {
@@ -2893,10 +2893,10 @@
     "repository": "FalkorDB/FalkorDB",
     "platform": "github",
     "sourceUrl": "https://github.com/FalkorDB/FalkorDB",
-    "sourceVersion": "be4e7234",
+    "sourceVersion": "f78b7313",
     "license": "NOASSERTION",
-    "contentHash": "b52d95f4889c08c08a29a3d3b5f2eb59eadd5e1089e68948028a0e905eca8af6",
-    "lastHarvestedAt": "2026-12-25T20:33:13.241Z",
+    "contentHash": "f446202a5de2842c074499713daba22910bba601714285b01202583b00967853",
+    "lastHarvestedAt": "2026-12-26T16:01:51.900Z",
     "learningId": "learn-github-falkordb-falkordb"
   },
   "feathersjs-feathers": {

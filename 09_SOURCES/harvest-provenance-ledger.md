@@ -22052,3 +22052,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-xingchen-agi-xing4-0-29b-a4b` | `https://huggingface.co/XingChen-AGI/Xing4.0-29B-A4B` | `hf-xingche` | Multi-dimensional audit evidence | 2026-12-26T15:36:32.504Z |
 | `learn-github-siderolabs-talos` | `https://github.com/siderolabs/talos` | `af2170e9` | Multi-dimensional audit evidence | 2026-12-26T15:36:38.677Z |
 | `learn-github-langchain4j-langchain4j` | `https://github.com/langchain4j/langchain4j` | `957ea920` | Multi-dimensional audit evidence | 2026-12-26T15:36:44.215Z |
+| `learn-huggingface-supersoniclabs-julia-1` | `https://huggingface.co/SupersonicLabs/Julia-1` | `hf-superso` | Multi-dimensional audit evidence | 2026-12-26T16:01:49.866Z |
+| `learn-github-falkordb-falkordb` | `https://github.com/FalkorDB/FalkorDB` | `f78b7313` | Multi-dimensional audit evidence | 2026-12-26T16:01:51.900Z |
