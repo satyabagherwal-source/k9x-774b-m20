@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-26T13:40:52.320Z",
+  "updated_at": "2026-12-26T15:03:37.423Z",
   "stats": {
-    "total_discovered": 22993,
-    "approved_pending_harvest": 21870,
+    "total_discovered": 23004,
+    "approved_pending_harvest": 21881,
     "harvested_count": 0,
     "rejected_count": 1123,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 21816,
+      "COMMUNITY_AND_EXPERT": 21827,
       "OFFICIAL_DOCUMENTATION": 693,
       "STANDARDS_AND_SPECIFICATIONS": 262,
       "ENGINEERING_BLOGS": 16,
@@ -498017,6 +498017,248 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/zulip-zulip-learnings.md",
         "fileName": "zulip-zulip-learnings.md"
+      }
+    },
+    "SRC-078305CFCF6B": {
+      "id": "SRC-078305CFCF6B",
+      "url": "https://huggingface.co/Sauers/daughter-eim1",
+      "title": "https://huggingface.co/Sauers/daughter-eim1",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-26T15:03:29.240Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-sauers-daughter-eim1-learnings.md",
+        "fileName": "hf-sauers-daughter-eim1-learnings.md"
+      }
+    },
+    "SRC-A54B01096860": {
+      "id": "SRC-A54B01096860",
+      "url": "https://developer.android.com/jetpack/androidx/releases/coordinatorlayout",
+      "title": "https://developer.android.com/jetpack/androidx/releases/coordinatorlayout",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-26T15:03:32.984Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pubkey-rxdb-learnings.md",
+        "fileName": "pubkey-rxdb-learnings.md"
+      }
+    },
+    "SRC-E98AFFA83DCB": {
+      "id": "SRC-E98AFFA83DCB",
+      "url": "https://cs.android.com/androidx/platform/frameworks/support",
+      "title": "https://cs.android.com/androidx/platform/frameworks/support",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-26T15:03:33.243Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pubkey-rxdb-learnings.md",
+        "fileName": "pubkey-rxdb-learnings.md"
+      }
+    },
+    "SRC-0E819BFA19A4": {
+      "id": "SRC-0E819BFA19A4",
+      "url": "https://developer.mend.io/api/mc/badges/age/maven/androidx.coordinatorlayout:coordinatorlayout/1.4.0?slim=true",
+      "title": "https://developer.mend.io/api/mc/badges/age/maven/androidx.coordinatorlayout:coordinatorlayout/1.4.0?slim=true",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-26T15:03:33.519Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pubkey-rxdb-learnings.md",
+        "fileName": "pubkey-rxdb-learnings.md"
+      }
+    },
+    "SRC-80BEBD920051": {
+      "id": "SRC-80BEBD920051",
+      "url": "https://developer.mend.io/api/mc/badges/confidence/maven/androidx.coordinatorlayout:coordinatorlayout/1.3.0/1.4.0?slim=true",
+      "title": "https://developer.mend.io/api/mc/badges/confidence/maven/androidx.coordinatorlayout:coordinatorlayout/1.3.0/1.4.0?slim=true",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-26T15:03:33.771Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pubkey-rxdb-learnings.md",
+        "fileName": "pubkey-rxdb-learnings.md"
+      }
+    },
+    "SRC-3552F285B55E": {
+      "id": "SRC-3552F285B55E",
+      "url": "https://renovatebot.com/diffs/npm/@vue%2fcompiler-sfc/3.5.47/3.5.48",
+      "title": "https://renovatebot.com/diffs/npm/@vue%2fcompiler-sfc/3.5.47/3.5.48",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-26T15:03:34.328Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pubkey-rxdb-learnings.md",
+        "fileName": "pubkey-rxdb-learnings.md"
+      }
+    },
+    "SRC-F6B392DFF617": {
+      "id": "SRC-F6B392DFF617",
+      "url": "https://developer.mend.io/api/mc/badges/age/npm/@vue%2fcompiler-sfc/3.5.48?slim=true",
+      "title": "https://developer.mend.io/api/mc/badges/age/npm/@vue%2fcompiler-sfc/3.5.48?slim=true",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-26T15:03:34.593Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pubkey-rxdb-learnings.md",
+        "fileName": "pubkey-rxdb-learnings.md"
+      }
+    },
+    "SRC-58AA793775BF": {
+      "id": "SRC-58AA793775BF",
+      "url": "https://developer.mend.io/api/mc/badges/confidence/npm/@vue%2fcompiler-sfc/3.5.47/3.5.48?slim=true",
+      "title": "https://developer.mend.io/api/mc/badges/confidence/npm/@vue%2fcompiler-sfc/3.5.47/3.5.48?slim=true",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-26T15:03:34.898Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pubkey-rxdb-learnings.md",
+        "fileName": "pubkey-rxdb-learnings.md"
+      }
+    },
+    "SRC-3B830CBCA0D5": {
+      "id": "SRC-3B830CBCA0D5",
+      "url": "https://renovatebot.com/diffs/npm/vue/3.5.47/3.5.48",
+      "title": "https://renovatebot.com/diffs/npm/vue/3.5.47/3.5.48",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-26T15:03:36.336Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pubkey-rxdb-learnings.md",
+        "fileName": "pubkey-rxdb-learnings.md"
+      }
+    },
+    "SRC-C3726DE111CA": {
+      "id": "SRC-C3726DE111CA",
+      "url": "https://developer.mend.io/api/mc/badges/age/npm/vue/3.5.48?slim=true",
+      "title": "https://developer.mend.io/api/mc/badges/age/npm/vue/3.5.48?slim=true",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-26T15:03:37.149Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pubkey-rxdb-learnings.md",
+        "fileName": "pubkey-rxdb-learnings.md"
+      }
+    },
+    "SRC-3352ED4320B5": {
+      "id": "SRC-3352ED4320B5",
+      "url": "https://developer.mend.io/api/mc/badges/confidence/npm/vue/3.5.47/3.5.48?slim=true",
+      "title": "https://developer.mend.io/api/mc/badges/confidence/npm/vue/3.5.47/3.5.48?slim=true",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-26T15:03:37.423Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pubkey-rxdb-learnings.md",
+        "fileName": "pubkey-rxdb-learnings.md"
       }
     }
   }

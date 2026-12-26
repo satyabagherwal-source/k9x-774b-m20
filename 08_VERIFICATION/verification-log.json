@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261224-76MQ",
-    "timestamp": "2026-12-24T01:38:12.434Z",
-    "repository": "bee-san/Ciphey",
-    "learningId": "learn-github-bee-san-ciphey",
-    "contentHash": "f53d30ea086f1c38081e4b1e68e03d3ffbced4d5d576dbf1da8e403e811cc321",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261224-7AV3",
-    "timestamp": "2026-12-24T01:38:17.919Z",
-    "repository": "dathere/qsv",
-    "learningId": "learn-github-dathere-qsv",
-    "contentHash": "e2c6a87a239b76bfe6d887dd41c243e72ee316d459f04894a66429aa836407ee",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261224-RQ1W",
-    "timestamp": "2026-12-24T01:54:10.724Z",
-    "repository": "PSRben/VisionHOPE",
-    "learningId": "learn-huggingface-psrben-visionhope",
-    "contentHash": "e949f9e17443e9781d137f05888cb41d282ad052932c88064aa765c407947296",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261224-S2ER",
     "timestamp": "2026-12-24T01:54:26.739Z",
     "repository": "lioensky/VCPToolBox",
@@ -7492,6 +7447,51 @@
     "contentHash": "4e13e4ded41f1a65f062f6ef8204e5c58b5dd340b1bcc1036eac8a3ac8ebb8dc",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261226-TFCU",
+    "timestamp": "2026-12-26T15:02:39.870Z",
+    "repository": "Sauers/daughter-eim1",
+    "learningId": "learn-huggingface-sauers-daughter-eim1",
+    "contentHash": "5872d301d543066c8206b88879d029fab209e3d29d4ffc3989cf2fd77b234d78",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261226-THE1",
+    "timestamp": "2026-12-26T15:02:42.505Z",
+    "repository": "prism-ml/Ternary-Bonsai-2-27B-gguf",
+    "learningId": "learn-huggingface-prism-ml-ternary-bonsai-2-27b-gguf",
+    "contentHash": "fa0993a03517b38da2d653d7542af82e4588b01883cf12706f03da08e447c673",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261226-TN55",
+    "timestamp": "2026-12-26T15:02:49.961Z",
+    "repository": "pubkey/rxdb",
+    "learningId": "learn-github-pubkey-rxdb",
+    "contentHash": "432e9fda3f3d2e259dfecffb1a9a51cb35727d4795ed87226df1ed3440c32d62",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

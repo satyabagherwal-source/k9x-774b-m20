@@ -22041,3 +22041,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-nvidia-nemotron-3-diarization` | `https://huggingface.co/nvidia/Nemotron-3-Diarization` | `hf-nvidia-` | Multi-dimensional audit evidence | 2026-12-26T14:18:46.169Z |
 | `learn-github-go-kratos-kratos` | `https://github.com/go-kratos/kratos` | `1184bb6a` | Multi-dimensional audit evidence | 2026-12-26T14:18:55.858Z |
 | `learn-huggingface-lightricks-ltx-2-5` | `https://huggingface.co/Lightricks/LTX-2.5` | `hf-lightri` | Multi-dimensional audit evidence | 2026-12-26T14:36:15.242Z |
+| `learn-huggingface-sauers-daughter-eim1` | `https://huggingface.co/Sauers/daughter-eim1` | `hf-sauers-` | Multi-dimensional audit evidence | 2026-12-26T15:02:39.875Z |
+| `learn-huggingface-prism-ml-ternary-bonsai-2-27b-gguf` | `https://huggingface.co/prism-ml/Ternary-Bonsai-2-27B-gguf` | `hf-prism-m` | Multi-dimensional audit evidence | 2026-12-26T15:02:42.510Z |
+| `learn-github-pubkey-rxdb` | `https://github.com/pubkey/rxdb` | `90d2816c` | Multi-dimensional audit evidence | 2026-12-26T15:02:49.967Z |
+| `learn-dom-d-c9c74a33` | `project://hf-sauers-daughter-eim1` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-sauers-daughter-eim1-learnings.md` | 2026-12-26T15:03:29.102Z |

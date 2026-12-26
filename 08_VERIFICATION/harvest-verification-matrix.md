@@ -22008,3 +22008,7 @@
 | `CYCLE-20261226-8Z6B` | `2026-12-26T14:18:46.163Z` | `nvidia/Nemotron-3-Diarization` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nvidia-nemotron-3-diarization-learnings.md` | Yes (`6a276bcd...`) |
 | `CYCLE-20261226-96NF` | `2026-12-26T14:18:55.851Z` | `go-kratos/kratos` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16062` | Yes (`d2de10ec...`) |
 | `CYCLE-20261226-VGN9` | `2026-12-26T14:36:15.237Z` | `Lightricks/LTX-2.5` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-lightricks-ltx-2.5-learnings.md` | Yes (`4e13e4de...`) |
+| `CYCLE-20261226-TFCU` | `2026-12-26T15:02:39.870Z` | `Sauers/daughter-eim1` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-sauers-daughter-eim1-learnings.md` | Yes (`5872d301...`) |
+| `CYCLE-20261226-THE1` | `2026-12-26T15:02:42.505Z` | `prism-ml/Ternary-Bonsai-2-27B-gguf` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-prism-ml-ternary-bonsai-2-27b-gguf-learnings.md` | Yes (`fa0993a0...`) |
+| `CYCLE-20261226-TN55` | `2026-12-26T15:02:49.961Z` | `pubkey/rxdb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16063` | Yes (`432e9fda...`) |
+| `CYCLE-2026-12-26-PROJ-EVOLVE` | `2026-12-26T15:03:29.102Z` | `hf-sauers-daughter-eim1` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-C9C74A33` [Domain D] | Yes (`8c9a4dfd...`) |

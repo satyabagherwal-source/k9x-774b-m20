@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-26T14:36:22.631Z",
-  "total_records": 4851,
+  "last_updated": "2026-12-26T15:03:38.550Z",
+  "total_records": 4854,
   "domains": {
     "A": {
       "total": 62,
@@ -151,7 +151,7 @@
       ]
     },
     "D": {
-      "total": 1552,
+      "total": 1555,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1704,7 +1704,10 @@
         "DOM-D-C4DDC690",
         "domain_intelligence-research-knowledge-intelligence-zyphra-zonos3-small-core-invariants",
         "DOM-D-A2B9AB59",
-        "domain_intelligence-research-knowledge-intelligence-hf-zyphra-zonos3-small-learnings-core-invariants"
+        "domain_intelligence-research-knowledge-intelligence-hf-zyphra-zonos3-small-learnings-core-invariants",
+        "domain_intelligence-research-knowledge-intelligence-sauers-daughter-eim1-core-invariants",
+        "DOM-D-C9C74A33",
+        "domain_intelligence-research-knowledge-intelligence-hf-sauers-daughter-eim1-learnings-core-invariant"
       ]
     },
     "E": {
@@ -13441,8 +13444,8 @@
       "title": "Technical Construction Intelligence: pubkey/rxdb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-pubkey-rxdb-technical-construction-intelligence-pubkey-rxdb-core-invariants.md",
       "repository": "pubkey/rxdb",
-      "content_hash": "f44674f1ab56fc482a23b08bcf6f72d4bdedbea671034a88917118a75d2d7d9a",
-      "created_at": "2026-12-23T15:41:02.296Z"
+      "content_hash": "8a46a461e0cc87fc129f65771e0c8c973daa980fb02b360245453398060942de",
+      "created_at": "2026-12-26T15:02:50.942Z"
     },
     "domain_intelligence-architecture-intelligence-k3s-io-k3s-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-k3s-io-k3s-core-invariants",
@@ -13552,8 +13555,8 @@
       "title": "Technical Construction Intelligence: pubkey-rxdb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-pubkey-rxdb-learnings-technical-construction-intelligence-pubkey-rxdb-learnings-.md",
       "repository": "pubkey-rxdb-learnings",
-      "content_hash": "8cb0fc14bcf31d4bd2d1f41d9d8aa7ea845ab70e719356b2503a4c473a71cf17",
-      "created_at": "2026-12-23T15:41:49.331Z"
+      "content_hash": "6f674a1948e0925fd4f3bdf603b1f53dabbe54efe78a62a13bdfa77f6217cab1",
+      "created_at": "2026-12-26T15:03:38.550Z"
     },
     "domain_intelligence-architecture-intelligence-k3s-io-k3s-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-k3s-io-k3s-learnings-core-invariants",
@@ -32335,8 +32338,8 @@
       "title": "Research & Knowledge Intelligence: prism-ml/Ternary-Bonsai-2-27B-gguf Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-prism-ml-ternary-bonsai-2-27b-gguf-research-knowledge-intelligence-prism-ml-t.md",
       "repository": "prism-ml/Ternary-Bonsai-2-27B-gguf",
-      "content_hash": "415fbf7a6c39844a7a6a8edb522d1a1be41a96c26db2ea884665787200f79a9b",
-      "created_at": "2026-12-23T20:31:43.469Z"
+      "content_hash": "68207339d773a25291c6fe34b44555518d4b125547ce96044f462db3a52894e2",
+      "created_at": "2026-12-26T15:02:42.999Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-prism-ml-ternary-bonsai-2-27b-gguf-learnings-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-prism-ml-ternary-bonsai-2-27b-gguf-learnings-",
@@ -32344,8 +32347,8 @@
       "title": "Research & Knowledge Intelligence: hf-prism-ml-ternary-bonsai-2-27b-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-prism-ml-ternary-bonsai-2-27b-gguf-learnings-research-knowledge-intelligence-.md",
       "repository": "hf-prism-ml-ternary-bonsai-2-27b-gguf-learnings",
-      "content_hash": "aa13a186abb05096fdefe05bf82098c0a4494bc12631a8ef25ad4c80d9d7be98",
-      "created_at": "2026-12-23T20:31:58.938Z"
+      "content_hash": "89552165a4b9acf4cfa2d5ec786137f1115b22206bb26cb81a3f6486a3546b24",
+      "created_at": "2026-12-26T15:03:31.177Z"
     },
     "domain_intelligence-quality-verification-intelligence-okteto-okteto-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-okteto-okteto-core-invariants",
@@ -88314,6 +88317,66 @@
       "repository": "karakeep-app-karakeep-learnings",
       "content_hash": "5d9606433f6a48f4a4a735634cc58835505ddc96416ef6d2a49edbe1627a022b",
       "created_at": "2026-12-26T12:54:24.362Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-sauers-daughter-eim1-core-invariants": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-sauers-daughter-eim1-core-invariants",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: Sauers/daughter-eim1 Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sauers-daughter-eim1-research-knowledge-intelligence-sauers-daughter-eim1-cor.md",
+      "repository": "Sauers/daughter-eim1",
+      "content_hash": "b2944f8d2051b325306e629eaa138f8f54544fb511ce3a1c3f3f62636d4651c7",
+      "created_at": "2026-12-26T15:02:40.359Z"
+    },
+    "DOM-D-C9C74A33": {
+      "record_id": "DOM-D-C9C74A33",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "M",
+          "id": "feedback_evolution",
+          "name": "Feedback & Evolution Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): Sauers/daughter-eim1",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-sauers-daughter-eim1-learnings.md`  \n> **Source**: huggingface ([https://huggingface.co/Sauers/daughter-eim1](https://huggingface.co/Sauers/daughter-eim1))  \n> **Source Version**: `hf-sauers-da`  \n> **License**: Open-Source  \n> **Synthesized",
+      "content_hash": "8c9a4dfd556dd5ce18a52b31dc88beb95bcf8dad3a22cd953ff5dba37ee2dab1",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-sauers-daughter-eim1-learnings.md`  \n> **Source**: huggingface ([https://huggingf -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-sauers-daughter-eim1-learnings.md`  \n> **Source**: huggingface ([https://huggingf",
+      "provenance": {
+        "source_uri": "project://hf-sauers-daughter-eim1/hf-sauers-daughter-eim1-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-26T15:02:55.013Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-sauers-daughter-eim1)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of hf-sauers-daughter-eim1"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "M"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.75,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-26T15:03:29.011Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-sauers-daughter-eim1-learnings-core-invariant": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-hf-sauers-daughter-eim1-learnings-core-invariant",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: hf-sauers-daughter-eim1-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sauers-daughter-eim1-learnings-research-knowledge-intelligence-hf-sauers-daug.md",
+      "repository": "hf-sauers-daughter-eim1-learnings",
+      "content_hash": "06d78f15b3162e1a8076015d62cbd690ca0fc6d9904b96659b364ec27ef1c69a",
+      "created_at": "2026-12-26T15:03:30.020Z"
     }
   }
 }

@@ -25153,5 +25153,17 @@
     "qualityScore": 1447,
     "verifiedOrg": false,
     "discoveredAt": "2026-12-26T11:33:10.708Z"
+  },
+  {
+    "name": "Sauers/daughter-eim1",
+    "fullName": "Sauers/daughter-eim1",
+    "url": "https://huggingface.co/Sauers/daughter-eim1",
+    "type": "huggingface",
+    "domain": "huggingface-ai-models",
+    "description": "Verified Hugging Face Model: Sauers/daughter-eim1 (197 likes, 2374 downloads)",
+    "likes": 197,
+    "downloads": 2374,
+    "qualityScore": 3970,
+    "discoveredAt": "2026-12-26T15:00:24.936Z"
   }
 ]

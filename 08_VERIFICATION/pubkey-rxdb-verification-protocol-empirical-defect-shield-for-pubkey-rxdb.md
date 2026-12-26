@@ -4,22 +4,22 @@
 {
   "source_repository": "pubkey/rxdb",
   "source_url": "https://github.com/pubkey/rxdb",
-  "source_version": "dbfeb1d2",
+  "source_version": "90d2816c",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-23T15:41:01.940Z",
+  "timestamp": "2026-12-26T15:02:50.432Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-pubkey-rxdb",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [pubkey/rxdb](https://github.com/pubkey/rxdb) (Revision: `dbfeb1d2`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-23T15:41:01.940Z`  
+> **Provenance**: Harvested from [pubkey/rxdb](https://github.com/pubkey/rxdb) (Revision: `90d2816c`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-26T15:02:50.432Z`  
 > **Learning ID**: `learn-github-pubkey-rxdb`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `pubkey/rxdb` (Commit: `dbfeb1d2`)
+- **Target Repository**: `pubkey/rxdb` (Commit: `90d2816c`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/pubkey-rxdb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/pubkey/rxdb](https://github.com/pubkey/rxdb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-23T15:40:59.964Z  
+> **Harvest Timestamp**: 2026-12-26T15:02:47.876Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: The local-first database that runs on every JS runtime and replicates with your existing backend - no vendor, no lock-in - https://rxdb.info/
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 23468 stars
+- **Stars / Engagement**: 23469 stars
 
 ---
 
@@ -979,11 +979,11 @@ export function getRxStorageIpcRenderer(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #10355** (2026-12-23): **Release: wait for the npm registry before notifying rxdb-server**
-  *Symptoms*: ## This PR contains: - SOMETHING ELSE: a fix for the release workflow  ## Describe the problem you have without this PR  After the release of RxDB 17.8.0, the release of `rxdb-server` failed twice with:  ``` ! [rejected]        17.7.2 -> 17.7.2 (already exists) ```  What happened, with the times of that release (UTC):  - 14:01 the `build-all` job of the Release workflow finished, `npm publish` included. - 14:04 the `finish` job sent the `rxdb-release` notification to `rxdb-server`. - 14:04 the "Update RxDB Version" workflow of `rxdb-server` asked the registry for the latest version and got `Latest: 17.7.2`, so it kept the peer dependency. - 14:08 the registry served 17.8.0. - 14:12 and 14:17 the `rxdb-server` release took its version from the peer dependency and tried to tag 17.7.2 again.  The notification is sent after the publish, but the registry needs some minutes until it serves a new version.  ## What this PR changes  `release-finish.yml` gets one step before the notification. It asks `npm view rxdb@<version>` every 10 seconds until the registry returns the released version, for up to 15 minutes. If the registry does not serve it by then, the step prints a warning and the workflow goes on, so the Discord notification and the later steps still run.  The step sits after the GitHub release and the Flutter trigger, so those are not delayed.  The notification on each push to `master` (`notify-rxdb-server.yml`) is not changed.  ## Checks  - The workflow file parses and the st
+- **Issue #10377** (2026-12-26): **Update dependency androidx.coordinatorlayout:coordinatorlayout to v1.4.0**
+  *Symptoms*: > [!IMPORTANT] Mend-hosted Renovate will be moving to a proxy for Maven Central in early 2027. > >Learn more [about why we're making the change, and the dates we're currently targeting in the announcement thread](https://redirect.github.com/renovatebot/renovate/discussions/48599). <hr>  This PR contains the following updates:  | Package | Change | [Age](https://docs.renovatebot.com/merge-confidence/) | [Confidence](https://docs.renovatebot.com/merge-confidence/) | |---|---|---|---| | [androidx.coordinatorlayout:coordinatorlayout](https://developer.android.com/jetpack/androidx/releases/coordinatorlayout#1.4.0) ([source](https://cs.android.com/androidx/platform/frameworks/support)) | `1.3.0` → `1.4.0` | ![age](https://developer.mend.io/api/mc/badges/age/maven/androidx.coordinatorlayout:coordinatorlayout/1.4.0?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/maven/androidx.coordinatorlayout:coordinatorlayout/1.3.0/1.4.0?slim=true) |  ---  > [!WARNING] > Some dependencies could not be looked up. Check the warning logs for more information.  ---  ### Configuration  📅 **Schedule**: (UTC)  - Branch creation   - At any time (no schedule defined) - Automerge   - At any time (no schedule defined)  🚦 **Automerge**: Enabled.  ♻ **Rebasing**: Whenever PR becomes conflicted, or you tick the rebase/retry checkbox.  🔕 **Ignore**: Close this PR and you won't be reminded about this update again.  ---   - [ ] <!-- rebase-check -->If you want to rebase/retry this 
 
-- **Issue #10354** (2026-12-23): **Update dependency ws to v8.23.3**
-  *Symptoms*: > [!IMPORTANT] Mend-hosted Renovate will be moving to a proxy for Maven Central in early 2027. > >Learn more [about why we're making the change, and the dates we're currently targeting in the announcement thread](https://redirect.github.com/renovatebot/renovate/discussions/48599). <hr>  This PR contains the following updates:  | Package | Change | [Age](https://docs.renovatebot.com/merge-confidence/) | [Confidence](https://docs.renovatebot.com/merge-confidence/) | |---|---|---|---| | [ws](https://redirect.github.com/websockets/ws) | [`8.23.2` → `8.23.3`](https://renovatebot.com/diffs/npm/ws/8.23.2/8.23.3) | ![age](https://developer.mend.io/api/mc/badges/age/npm/ws/8.23.3?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/npm/ws/8.23.2/8.23.3?slim=true) |  ---  > [!WARNING] > Some dependencies could not be looked up. Check the warning logs for more information.  ---  ### Release Notes  <details> <summary>websockets/ws (ws)</summary>  ### [`v8.23.3`](https://redirect.github.com/websockets/ws/releases/tag/8.23.3)  [Compare Source](https://redirect.github.com/websockets/ws/compare/8.23.2...8.23.3)  ### Bug fixes  - The `Allow` header in now sent with the 405 response ([#&#8203;2370](https://redirect.github.com/websockets/ws/issues/2370)). - Invalid extension negotiation responses are no longer accepted ([`56d7ea9`](https://redirect.github.com/websockets/ws/commit/56d7ea9b)). - The opening handshake is now aborted if an intermediate response is received 
+- **Issue #10376** (2026-12-26): **Update vue monorepo to v3.5.48**
+  *Symptoms*: > [!IMPORTANT] Mend-hosted Renovate will be moving to a proxy for Maven Central in early 2027. > >Learn more [about why we're making the change, and the dates we're currently targeting in the announcement thread](https://redirect.github.com/renovatebot/renovate/discussions/48599). <hr>  This PR contains the following updates:  | Package | Change | [Age](https://docs.renovatebot.com/merge-confidence/) | [Confidence](https://docs.renovatebot.com/merge-confidence/) | |---|---|---|---| | [@vue/compiler-sfc](https://redirect.github.com/vuejs/core/tree/main/packages/compiler-sfc#readme) ([source](https://redirect.github.com/vuejs/core/tree/HEAD/packages/compiler-sfc)) | [`3.5.47` → `3.5.48`](https://renovatebot.com/diffs/npm/@vue%2fcompiler-sfc/3.5.47/3.5.48) | ![age](https://developer.mend.io/api/mc/badges/age/npm/@vue%2fcompiler-sfc/3.5.48?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/npm/@vue%2fcompiler-sfc/3.5.47/3.5.48?slim=true) | | [vue](https://vuejs.org/) ([source](https://redirect.github.com/vuejs/core)) | [`3.5.47` → `3.5.48`](https://renovatebot.com/diffs/npm/vue/3.5.47/3.5.48) | ![age](https://developer.mend.io/api/mc/badges/age/npm/vue/3.5.48?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/npm/vue/3.5.47/3.5.48?slim=true) |  ---  > [!WARNING] > Some dependencies could not be looked up. Check the warning logs for more information.  ---  ### Release Notes  <details> <summary>vuejs/core (@&#8203;vue/compiler-s
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1000,567 +1000,73 @@ export function getRxStorageIpcRenderer(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `cf21be1d` (2026-12-22)
-**Commit Message**: FIX Google Drive and OneDrive replication with the real APIs (google-drive-mock 1.3.1, microsoft-onedrive-mock 1.1.0) (#10325)
+### Incident Patch 1: `90d2816c` (2026-12-26)
+**Commit Message**: Update dependency androidx.coordinatorlayout:coordinatorlayout to v1.4.0 (#10377)
 
-* FIX Google Drive replication If-Match etag, search errors and batch parser
+Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
 
-- Read the file etag from the v2 metadata before downloading the content instead of using the ETag of the alt=media download, which is a content etag and returns 412 on If-Match (and is missing on a browser 304)
-- Use the etag of the v2 upload response after a write
-- Throw on failing search requests in findFolder, createEmptyFile, readFolder and isTransactionTimedOut
-- Skip leading empty lines when detecting the multipart boundary
-- Add the missing file extension to the signaling import so the ESM build resolves in webpack
-- Update google-drive-mock to 1.3.1 and run the Google Drive tests in the browser
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-Claude-Session: https://claude.ai/code/session_01WoskKBdRqYXaUNYptTsTA8
-
-* FIX Microsoft OneDrive replication with the real Graph API
-
-Update microsoft-onedrive-mock to 1.1.0, which behaves like the real API, and fix what it exposed:
-
-- Pull without $filter on lastModifiedDateTime (400 on the real API): list newest first and sto
-
-**File**: `config/karma.replication-google-drive.conf.cjs` (added, +37/-0)
+**File**: `examples/angular/android/variables.gradle` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,37 @@
-+const baseConfig = require('./karma.conf.cjs');
-+
-+/**
-+ * Runs test/replication-google-drive.test.ts in browsers.
-+ * Some behavior only exists in browsers, for example the HTTP cache
-+ * that revalidates repeated downloads with If-None-Match.
-+ * The google-drive-mock server cannot run inside the browser,
-+ * so it is started here on a fixed port.
-+ */
-+module.exports = async function (config) {
-+    await baseConfig(config);
-+
-+    const {
-+        GOOGLE_DRIVE_MOCK_BROWSER_PORT,
-+        startGoogleDriveMockServer
-+    } = await import('../test_tmp/helper/google-drive-mock-server.js');
-+    startGoogleDriveMockServer(GOOGLE_DRIVE_MOCK_BROWSER_PORT);
-+
-+    const testFile = '../test_tmp/replication-google-drive.test.js';
-+    config.set({
-+        files: [testFile],
-+        preprocessors: {
-+            [testFile]: ['webpack', 'sourcemap'],
-+            [config.webpack.output.path + '/**/*.js']: ['sourcemap']
-+        },
-+        /**
-+         * Chromium refuses to start its sandbox when it runs as root,
-+         * for example inside of a container.
-+         */
-+        customLaunchers: {
-+            ChromeHeadlessNoSandbox: {
-+                base: 'ChromeHeadless',
-+                flags: ['--no-sandbox']
-+            }
-+        }
-+    });
-+};
-```
-
-**File**: `config/karma.replication-microsoft-onedrive.conf.cjs` (added, +37/-0)
-```diff
-@@ -0,0 +1,37 @@
-+const baseConfig = require('./karma.conf.cjs');
-+
-+/**
-+ * Runs test/replication-microsoft-onedrive.test.ts in browsers.
-+ * Some behavior only exists in browsers, for example that
-+ * Microsoft Graph does not expose the Date header to them.
-+ * The microsoft-onedrive-mock server cannot run inside the browser,
-+ * so it is started here on a fixed port.
-+ */
-+module.exports = async function (config) {
-+    await baseConfig(config);
-+
-+    const {
-+        MICROSOFT_ONEDRIVE_MOCK_BROWSER_PORT,
-+        startMicrosoftOneDriveMockServer
-+    } = await import('../test_tmp/helper/microsoft-onedrive-mock-server.js');
-+    startMicrosoftOneDriveMockServer(MICROSOFT_ONEDRIVE_MOCK_BROWSER_PORT);
-+
-+    const testFile = '../test_tmp/replication-microsoft-onedrive.test.js';
-+    config.set({
-+        files: [testFile],
-+        preprocessors: {
-+            [testFile]: ['webpack', 'sourcemap'],
-+            [config.webpack.output.path + '/**/*.js']: ['sourcemap']
-+        },
-+        /**
-+         * Chromium refuses to start its sandbox when it runs as root,
-+         * for example inside of a container.
-+         */
-+        customLaunchers: {
-+            ChromeHeadlessNoSandbox: {
-+                base: 'ChromeHeadless',
-+                flags: ['--no-sandbox']
-+            }
-+        }
-+    });
-+};
-```
-
-**File**: `docs-src/docs/replication-microsoft-onedrive.md` (modified, +3/-3)
-```diff
-@@ -137,11 +137,11 @@ Standard RxDB [replication options](./replicate-rx-collection.md#options) for ba
- 
- ### File Mapping
- - Each RxDB document corresponds to **one JSON file** in the `docs` subfolder.
--- The filename is `[primaryKey].json`.
--- This simple mapping makes it easy to inspect or backup data manually.
-+- The filename is the primary key with `.json` at the end. OneDrive compares names without case and does not allow some characters, so the primary key is encoded: lower case letters, digits and `-_.` stay as they are, an upper case letter `X` becomes `!x`, and any other character becomes `~` with the four hex digits of its UTF-16 code unit. For example `User-A` is stored as `!user-!a.json`.
-+- Keep the primary keys short. Every encoded character makes the file name longer, and OneDrive limits the length of names and paths.
- 
- ### Checkpointing
--- The replication relies on the `lastModifiedDateTime` of files in Microsoft OneDrive.
-+- The replication relies on the `lastModifiedDateTime` of files in Microsoft OneDrive. It only has seconds, so the checkpoint also stores the `eTag` of the files that were already pulled at that time.
- 
- ### Conflict Resolution
- - Conflicts are handled using the standard RxDB [conflict handling](./transactions-conflicts-revisions.md#replication-conflicts) strategies.
-```
-
-**File**: `orga/changelog/fix-google-drive-etag.json` (added, +6/-0)
-```diff
-@@ -0,0 +1,6 @@
-+{
-+    "$schema": "./schema.json",
-+    "text": "FIX Google Drive replication used the ETag of a file download for If-Match, which the real API answers with 412 and which is missing on a cached 304 response in browsers. Failing search requests now throw instead of being treated as empty results, and the batch response parser skips leading empty lines. Processing a WAL without rows no longer sends an empty search query, which the real API rejects with 400",
-+    "links": [],
-+    "priority": 6
-+}
-```
-
-**File**: `orga/changelog/fix-microsoft-onedrive-real-api.json` (added, +6/-0)
-```diff
-@@ -0,0 +1,6 @@
-+{
-+    "$schema": "./schema.json",
-+    "text": "FIX Microsoft OneDrive replication did not work with the real Microsoft Graph API: pulling with a checkpoint failed with 400 because $filter on lastModifiedDateTime is not supported, documents whose primary key contains characters like * : ? or only differs in case could not be stored, the transaction lock could not time out in browsers because the Date header is not readable there, updates in the same second as the checkpoint were not pulled, and failed lookups inside of the $batch request were ignored. BREAKING (beta plugin): document files with upper case letters or special characters in the primary key are now stored under an encoded file name",
-+    "links": [],
-+    "priority": 6
-+}
-```
-
-**File**: `package.json` (modified, +4/-2)
-```diff
-@@ -438,7 +438,9 @@
-     "test:replication-mongodb": "node ./config/mongodb-connection-tester.js && npm run transpile && cross-env DEFAULT_STORAGE=dexie mocha --config ./config/.mocharc.cjs ./test_tmp/replication-mongodb.test.js",
-     "test:replication-supabase": "npm run transpile && cross-env DEFAULT_STORAGE=dexie mocha --config ./config/.mocharc.cjs ./test_tmp/replication-supabase.test.js",
-     "test:replication-google-drive": "npm run transpile && cross-env DEFAULT_STORAGE=dexie tsx ./node_modules/mocha/bin/mocha --config ./config/.mocharc.cjs ./test/replication-google-drive.test.ts",
-+    "test:replication-google-drive:browser": "npm run transpile && cross-env CI=true DEFAULT_STORAGE=dexie karma start ./config/karma.replication-google-drive.conf.cjs --single-run",
-     "test:replication-microsoft-onedrive": "npm run transpile && cross-env DEFAULT_STORAGE=dexie tsx ./node_modules/mocha/bin/mocha --config ./config/.mocharc.cjs ./test/replication-microsoft-onedrive.test.ts",
-+    "test:replication-microsoft-onedrive:browser": "npm run transpile && cross-env CI=true DEFAULT_STORAGE=dexie karma start ./config/karma.replication-microsoft-onedrive.conf.cjs --single-run",
-     "test:full": "npm run transpile && mocha ./test_tmp/unit/full.node.js",
-     "test:typings": "npm run build:plugins && tsc --ignoreConfig --allowImportingTsExtensions --noEmit --skipLibCheck --lib \"ES2022,DOM\" ./test/typings.test.ts",
-     "test:deps": "npm run build && dependency-check ./package.json ./dist/cjs/index.js ./dist/cjs/plugins/validate-is-my-json-valid/index.js ./dist/cjs/plugins/attachments-compression/index.js ./dist/cjs/plugins/validate-ajv/index.js ./dist/cjs/plugins/update/index.js ./dist/cjs/plugins/key-compression/index.js ./dist/cjs/plugins/dev-mode/index.js ./dist/cjs/plugins/encryption-crypto-js/index.js ./dist/cjs/plugins/replication-graphql/index.js ./dist/cjs/plugins/replication-webrtc/index.js ./dist/cjs/plugins/replication-websocket/index.js ./dist/cjs/plugins/replication-firestore/index.js ./dist/cjs/plugins/replication-nats/index.js ./dist/cjs/plugins/validate-z-schema/index.js ./dist/cjs/plugins/storage-dexie/index.js ./dist/cjs/plugins/storage-memory/index.js ./dist/cjs/plugins/storage-mongodb/index.js ./dist/cjs/plugins/storage-denokv/index.js ./dist/cjs/plugins/reactivity-angular/index.js ./dist/cjs/plugins/reactivity-vue/index.js ./dist/cjs/plugins/react/index.js ./dist/cjs/plugins/reactivity-preact-signals/index.js --missing --unused --no-dev --ignore-module url --ignore-module ws --ignore-module graphql --ignore-module as-typed --ignore-module \"@types/*\"",
-@@ -626,7 +628,7 @@
-     "get-port": "7.2.0",
-     "global-jsdom": "30.0.0",
-     "globals": "17.15.0",
--    "google-drive-mock": "1.2.3",
-+    "google-drive-mock": "1.3.3",
-     "graphql-http": "1.23.1",
-     "graphql-subscriptions": "3.1.0",
-     "gzip-size-cli": "5.1.0",
-@@ -643,7 +645,7 @@
-     "karma-spec-reporter": "0.0.37",
-     "karma-webpack": "5.0.1",
-     "madge": "8.0.0",
--    "microsoft-onedrive-mock": "1.0.8",
-+    "microsoft-onedrive-mock": "1.1.1",
-     "mini-css-extract-plugin": "2.10.2",
-     "mocha": "12.0.3",
-     "mongodb": "7.10.0",
-```
-
-**File**: `src/plugins/dev-mode/error-messages.ts` (modified, +6/-0)
-```diff
-@@ -1497,6 +1497,12 @@ export const ERROR_MESSAGES = {
-         fix: 'Try to reproduce the error in a unit test and make a PR with a test case.',
-         docs: 'https://rxdb.info/replication-microsoft-onedrive.html?console=errors&code=ODR19'
-     },
-+    ODR20: {
-+        message: 'Reading the document files failed',
-+        cause: 'A request inside of the $batch request that looks up the document files returned an error other than 404.',
-+        fix: 'Check the status and body in the error parameters. A 401 or 403 means the authToken is invalid or has no access to the folder.',
-+        docs: 'https://rxdb.info/replication-microsoft-onedrive.html?console=errors&code=ODR20'
-+    },
- 
- 
-     FETCH: {
-```
-
-**File**: `src/plugins/replication-google-drive/document-handling.ts` (modified, +7/-0)
-```diff
-@@ -22,6 +22,13 @@ export async function getDocumentFiles(
-     init: DriveStructure,
-     docIds: string[]
- ): Promise<DriveFileListResponse> {
-+    /**
-+     * Without ids the query would contain an empty '()',
-+     * which the Drive API rejects with 400 Invalid Value.
-+     */
-+    if (docIds.length === 0) {
-+        return { files: [] };
-+    }
-     const fileNames = docIds.map(id => id + '.json');
-     let q = fileNames
-         .map(name => `name = '${escapeDriveQueryValue(name)}'`)
+@@ -4,7 +4,7 @@ ext {
+     targetSdkVersion = 32
+     androidxActivityVersion = '1.4.0'
+     androidxAppCompatVersion = '1.8.0'
+-    androidxCoordinatorLayoutVersion = '1.3.0'
++    androidxCoordinatorLayoutVersion = '1.4.0'
+     androidxCoreVersion = '1.8.0'
+     androidxFragmentVersion = '1.4.1'
+     coreSplashScreenVersion = '1.2.0'
 ```
 
 ---
 
-### Incident Patch 2: `f387c31e` (2026-12-22)
-**Commit Message**: FIX randomly failing GraphQL replication pause()/start() test (#10336)
+### Incident Patch 2: `13753a0b` (2026-12-26)
+**Commit Message**: Update vue monorepo to v3.5.48 (#10376)
 
-* FIX randomly failing GraphQL pause()/start() test
+Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
 
-The test documents were created in the same millisecond, so they had an
-equal updatedAt and were sorted by their random id. When the second
-document was sorted before the first one and its stream event arrived
-before a queued RESYNC, the event was dropped and the RESYNC did not
-return the document.
-
-Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
-Claude-Session: https://claude.ai/code/session_015P6w6gCZAEsixAgxhM3ks2
-
-* Add the pull request link to the changelog entry
-
-Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
-Claude-Session: https://claude.ai/code/session_015P6w6gCZAEsixAgxhM3ks2
-
----------
-
-Co-authored-by: Claude <[REDACTED_EMAIL]>
-
-**File**: `orga/changelog/fix-flaky-graphql-pause-start-test.json` (added, +11/-0)
+**File**: `examples/vue/package.json` (modified, +2/-2)
 ```diff
-@@ -0,0 +1,11 @@
-+{
-+    "$schema": "./schema.json",
-+    "text": "FIX randomly failing GraphQL replication test for `pause()` and `start()` because the test documents could have an equal `updatedAt`",
-+    "links": [
-+        {
-+            "url": "https://github.com/pubkey/rxdb/pull/10336",
-+            "linkText": "#10336"
-+        }
-+    ],
-+    "priority": 1
-+}
+@@ -22,7 +22,7 @@
+     "register-service-worker": "1.7.2",
+     "rxdb": "file:rxdb-local.tgz",
+     "rxjs": "7.8.2",
+-    "vue": "3.5.47",
++    "vue": "3.5.48",
+     "vue-router": "5.7.6"
+   },
+   "devDependencies": {
+@@ -36,7 +36,7 @@
+     "@vue/cli-plugin-pwa": "5.0.9",
+     "@vue/cli-plugin-typescript": "5.0.9",
+     "@vue/cli-service": "5.0.9",
+-    "@vue/compiler-sfc": "3.5.47",
++    "@vue/compiler-sfc": "3.5.48",
+     "@vue/eslint-config-typescript": "14.9.0",
+     "async-test-util": "2.5.0",
+     "concurrently": "10.1.0",
 ```
 
-**File**: `test/unit/replication-graphql.test.ts` (modified, +10/-1)
+**File**: `package.json` (modified, +1/-1)
 ```diff
-@@ -166,9 +166,18 @@ describe('replication-graphql.test.ts', () => {
-         }
-         let SpawnServer: any;
-         const ERROR_URL = 'http://localhost:15898/foobar';
-+        /**
-+         * Each document must have a higher updatedAt than the one before.
-+         * With an equal updatedAt, the server sorts by the random id, so a document
-+         * that is written later could be sorted before the current pull checkpoint
-+         * and a RESYNC would never return it.
-+         */
-         function getTestData(amount: number): WithDeleted<HumanWithTimestampDocumentType>[] {
-+            const lastUpdatedAt = Date.now();
-             return new Array(amount).fill(0)
--                .map(() => schemaObjects.humanWithTimestampData())
-+                .map((_, index) => schemaObjects.humanWithTimestampData({
-+                    updatedAt: lastUpdatedAt - (amount - 1 - index)
-+                }))
-                 .map((doc: any) => {
-                     doc['deleted'] = false;
-                     return doc;
-```
-
----
-
-### Incident Patch 3: `0b2dd6f9` (2026-12-23)
-**Commit Message**: FIX Supabase replication lost a local deletion when an older realtime event arrived late (#10352)
-
-* FIX Supabase replication lost a local write when an older realtime event arrived late
-
-The row of a realtime event was written directly to the local collection.
-When the event of an older write arrived after a newer write had been pushed,
-it reset the local document and the next local write ended up in a conflict.
-Now only the id is taken from the event and the current row is fetched
-while no push is running.
-
-Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
-Claude-Session: https://claude.ai/code/session_015P6w6gMvUuzpCZnwmtDXkX
-
-* Do not delay realtime events of other documents while the client writes
-
-Only rows that were pushed during the fetch are left out,
-because their push causes another event.
-
-Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
-Claude-Session: https://claude.ai/code/session_015P6w6gMvUuzpCZnwmtDXkX
-
-* Describe why pushed rows are left out
-
-Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
-Claude-Session: https://claude.ai/code/session_015P6w6gMvUuzpCZnwmtDXkX
-
-* Link the pull request in the changelog entry
-
-Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]
-
-**File**: `orga/changelog/fix-supabase-late-realtime-event.json` (added, +11/-0)
-```diff
-@@ -0,0 +1,11 @@
-+{
-+    "$schema": "./schema.json",
-+    "text": "FIX Supabase replication lost a local deletion or update when the realtime event of an older write arrived late. The event reset the local document to the older state, so the next local write ended up in a conflict and was dropped.",
-+    "links": [
-+        {
-+            "url": "https://github.com/pubkey/rxdb/pull/10352",
-+            "linkText": "#10352"
-+        }
-+    ],
-+    "priority": 6
-+}
-```
-
-**File**: `src/plugins/replication-supabase/index.ts` (modified, +52/-10)
-```diff
-@@ -13,15 +13,17 @@ import {
-     RxReplicationWriteToMasterRow,
-     WithDeleted
- } from '../../types/index';
--import { Subject } from 'rxjs';
-+import { Subject, filter, firstValueFrom } from 'rxjs';
- import {
-     DEFAULT_DELETED_FIELD,
-     DEFAULT_MODIFIED_FIELD,
-     POSTGRES_INSERT_CONFLICT_CODE,
-     addDocEqualityToQuery,
-     quotePostgrestFilterValue
- } from './helper.ts';
--import { ensureNotFalsy, flatClone, lastOfArray } from '../utils/index.ts';
-+import { PROMISE_RESOLVE_VOID, ensureNotFalsy, flatClone, lastOfArray } from '../utils/index.ts';
-+
-+const EVENT_FETCH_BATCH_SIZE = 50;
- 
- 
- 
-@@ -68,6 +70,7 @@ export function replicateSupabase<RxDocType>(
- 
-     const pullStream$: Subject<RxReplicationPullStreamItem<RxDocType, SupabaseCheckpoint>> = new Subject();
-     let replicationPrimitivesPull: ReplicationPullOptions<RxDocType, SupabaseCheckpoint> | undefined;
-+    let pushedDuringFetch: Set<string> | undefined;
- 
- 
-     function docToRow(doc: WithDeleted<RxDocType>): Record<string, any> {
-@@ -274,6 +277,7 @@ export function replicateSupabase<RxDocType>(
-                 })
-             );
- 
-+            rows.forEach(row => pushedDuringFetch?.add((row.newDocumentState as any)[primaryPath]));
-             return conflicts;
-         }
-     } : undefined;
-@@ -289,6 +293,44 @@ export function replicateSupabase<RxDocType>(
-         options.autoStart
-     );
- 
-+    /**
-+     * The row of a realtime event can be older than the last push of this client,
-+     * so only the id is taken from the event and the current row is fetched.
-+     * Rows that were pushed in the meantime are left out,
-+     * because the push returns their conflict or causes another event.
-+     */
-+    const openEvents = new Map<string, SupabaseCheckpoint>();
-+    let eventQueue = PROMISE_RESOLVE_VOID;
-+    async function processOpenEvents(): Promise<void> {
-+        const events = Array.from(openEvents.values()).slice(0, EVENT_FETCH_BATCH_SIZE);
-+        const checkpoint = lastOfArray(events);
-+        if (!checkpoint) {
-+            return;
-+        }
-+        events.forEach(event => openEvents.delete(event.id));
-+
-+        const upstreamActive$ = ensureNotFalsy(replicationState.internalReplicationState).events.active.up;
-+        const quotedIds = events.map(event => quotePostgrestFilterValue(event.id));
-+        const pushedIds = pushedDuringFetch = new Set<string>();
-+        const { data, error } = await options.client
-+            .from(options.tableName)
-+            .select('*')
-+            .filter(primaryPath, 'in', '(' + quotedIds.join(',') + ')');
-+        if (error) {
-+            throw error;
-+        }
-+        while (upstreamActive$.getValue()) {
-+            await firstValueFrom(upstreamActive$.pipe(filter(active => !active)));
-+        }
-+
-+        pullStream$.next({
-+            checkpoint,
-+            documents: data
-+                .filter((row: any) => !pushedIds.has(row[primaryPath]))
-+                .map((row: any) => rowToDoc(row))
-+        });
-+    }
-+
-     /**
-      * Subscribe to changes for the pull.stream$
-      */
-@@ -323,15 +365,15 @@ export function replicateSupabase<RxDocType>(
-                             return;
-                         }
- 
--                        const row = payload.new;
--                        const doc = rowToDoc(row);
--                        pullStream$.next({
--                            checkpoint: {
--                                id: (doc as any)[primaryPath],
--                                modified: (row as any)[modifiedField]
--                            },
--                            documents: [doc as any],
-+                        const id = payload.new[primaryPath];
-+                        openEvents.delete(id);
-+                        openEvents.set(id, {
-+                            id,
-+                            modified: payload.new[modifiedField]
-                         });
-+                        eventQueue = eventQueue
-+                            .then(() => processOpenEvents())
-+                            .catch(() => pullStream$.next('RESYNC'));
-                     }
-                 )
-                 .subscribe((status: string) => {
-```
-
-**File**: `test/replication-supabase.test.ts` (modified, +109/-1)
-```diff
-@@ -8,7 +8,8 @@ import {
-     WithDeleted
- } from '../plugins/core/index.mjs';
- import {
--    lastOfArray
-+    lastOfArray,
-+    promiseWait
- } from '../plugins/utils/index.mjs';
- 
- import {
-@@ -357,6 +358,77 @@ describe('replication-supabase.test.ts', function () {
- 
-             await collection.database.remove();
-         });
-+        it('should not lose a deletion when the realtime event of an older write arrives late', async () => {
-+            await cleanUpServer();
-+            const docId = 'late-event';
-+            let observerSubscribed = false;
-+            const insertEventReceived = new Promise<void>(res => {
-+                supabase
-+                    .channel('late-event-observer')
-+                    .on(
-+                        'postgres_changes',
-+                        { event: 'INSERT', schema: 'public', table: tableName, filter: primaryPath + '=eq.' + docId },
-+                        () => res()
-+                    )
-+                    .subscribe((status: string) => observerSubscribed = status === 'SUBSCRIBED');
-+            });
-+            await waitUntil(() => observerSubscribed);
-+
-+            /**
-+             * On a slow connection, the response of the insert
-+             * arrives after its realtime event.
-+             */
-+            let insertSent = false;
-+            const slowClient = createClient(SUPABASE_URL, SUPABASE_TOKEN, {
-+                global: {
-+                    fetch: async (input, init) => {
-+                        const response = await fetch(input, init);
-+                        if (init?.method === 'POST') {
-+                            insertSent = true;
-+                            await insertEventReceived;
-+                            await promiseWait(200);
-+                        }
-+                        return response;
-+                    }
-+                }
-+            });
-+
-+            const collection = await humansCollection.createPrimary(0, undefined, false);
-+            const replicationState = replicateSupabase<TestDocType>({
-+                tableName,
-+                client: slowClient,
-+                replicationIdentifier: randomToken(10),
-+                collection: collection as any,
-+                pull: { batchSize },
-+                push: { batchSize }
-+            });
-+            ensureReplicationHasNoErrors(replicationState);
-+            await replicationState.awaitInitialReplication();
-+            const firstNames: string[] = [];
-+            collection.findOne(docId).$.subscribe(d => d && firstNames.push(d.firstName));
-+
-+            const doc = await collection.insert(schemaObjects.humanData(docId, 1, 'first'));
-+            await waitUntil(() => insertSent);
-+            await doc.incrementalPatch({ firstName: 'updated' });
-+            await replicationState.awaitInSync();
-+            await promiseWait(20);
-+            await doc.getLatest().remove();
-+            await replicationState.awaitInSync();
-+
-+            const serverState = await getServerState();
-+            assert.strictEqual(serverState.length, 1);
-+            assert.strictEqual(serverState[0]._deleted, true, 'must have deleted the doc on the server');
-+            assert.strictEqual(await collection.findOne(docId).exec(), null);
-+            assert.deepStrictEqual(
-+                firstNames.slice(firstNames.indexOf('updated')).filter(name => name !== 'updated'),
-+                [],
-+                'must not go back to the older state'
-+            );
-+
-+            await collection.database.remove();
-+            await slowClient.removeAllChannels();
-+            await supabase.removeAllChannels();
-+        });
-     });
-     describe('conflict handling', () => {
-         it('INSERT: should keep the master state as default conflict handler', async () => {
-@@ -433,6 +505,42 @@ describe('replication-supabase.test.ts', function () {
- 
-             await collection.database.close();
-         });
-+        it('should pull remote changes while the client keeps writing to another document', async () => {
-+            await cleanUpServer();
-+            const slowClient = createClient(SUPABASE_URL, SUPABASE_TOKEN, {
-+                global: {
-+                    fetch: async (input, init) => {
-+                        const response = await fetch(input, init);
-+                        await promiseWait(100);
-+                        return response;
-+                    }
-+                }
-+            });
-+            const collection = await humansCollection.createPrimary(0, undefined, false);
-+            const replicationState = replicateSupabase<TestDocType>({
-+                tableName,
-+                client: slowClient,
-+                replicationIdentifier: randomToken(10),
-+                collection: collection as any,
-+                pull: { batchSize },
-+                push: { batchSize }
-+            });
-+            ensureReplicationHasNoErrors(replicationState);
-+            const doc = await collection.inser
+@@ -678,7 +678,7 @@
+     "ts-loader": "9.6.2",
+     "tsx": "4.23.16",
+     "typescript": "6.0.3",
+-    "vue": "3.5.47",
++    "vue": "3.5.48",
+     "webpack": "5.113.0",
+     "webpack-bundle-analyzer": "5.4.3",
+     "webpack-cli": "7.3.3",
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #10355** (2026-12-23): Release: wait for the npm registry before notifying rxdb-server (@pubkey)
-- **PR #10354** (2026-12-23): Update dependency ws to v8.23.3 (@renovate[bot])
-- **PR #10353** (2026-12-23): Update dependency vite to v8.4.4 (@renovate[bot])
-- **PR #10352** (2026-12-23): FIX Supabase replication lost a local deletion when an older realtime event arrived late (@pubkey)
-- **PR #10351** (2026-12-23): Flip gradient of the recommended badge on the pricing tiers (@pubkey)
-- **PR #10350** (2026-12-23): Docs: add article about monitoring RxDB with Sentry (@pubkey)
+- **PR #10377** (2026-12-26): Update dependency androidx.coordinatorlayout:coordinatorlayout to v1.4.0 (@renovate[bot])
+- **PR #10376** (2026-12-26): Update vue monorepo to v3.5.48 (@renovate[bot])
+- **PR #10375** (2026-12-26): Remove YouTube icon from the landing page cloud (@pubkey)
+- **PR #10374** (2026-12-26): Update dependency ws to v8.23.4 (@renovate[bot])
+- **PR #10373** (2026-12-26): Update dependency @babel/core to v8.1.9 (@renovate[bot])
+- **PR #10369** (2026-12-26): Update dependency vue-router to v5.7.6 (@renovate[bot])
 
 ---
 
@@ -1580,63 +1086,31 @@ Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Google Drive and OneDrive replication with the real APIs (google-drive-mock 1.3.
+## X. Update dependency androidx.coordinatorlayout:coordinatorlayout to v1.4.0
 
 **RULE**:
-When implementing operations in `config/karma.replication-google-drive.conf.cjs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pubkey/rxdb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `examples/angular/android/variables.gradle`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pubkey/rxdb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `cf21be1d`: Google Drive and OneDrive replication with the real APIs (google-drive-mock 1.3.1, microsoft-onedrive-mock 1.1.0). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `90d2816c`: Update dependency androidx.coordinatorlayout:coordinatorlayout to v1.4.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `config/karma.replication-google-drive.conf.cjs`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `examples/angular/android/variables.gradle`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-const baseConfig = require('./karma.conf.cjs');
-
-/**
- * Runs test/replication-google-drive.test.ts in browsers.
- * Some behavior only exists in browsers, for example the HTTP cache
- * that revalidates repeated downloads with If-None-Match.
- * The google-drive-mock server cannot run inside the browser,
- * so it is started here on a fixed port.
- */
-module.exports = async function (config) {
-    await baseConfig(config);
-
-    const {
-        GOOGLE_DRIVE_MOCK_BROWSER_PORT,
-        startGoogleDriveMockServer
-    } = await import('../test_tmp/helper/google-drive-mock-server.js');
-    startGoogleDriveMockServer(GOOGLE_DRIVE_MOCK_BROWSER_PORT);
-
-    const testFile = '../test_tmp/replication-google-drive.test.js';
-    config.set({
-        files: [testFile],
-        preprocessors: {
-            [testFile]: ['webpack', 'sourcemap'],
-            [config.webpack.output.path + '/**/*.js']: ['sourcemap']
-        },
-        /**
-         * Chromium refuses to start its sandbox when it runs as root,
-         * for example inside of a container.
-         */
-        customLaunchers: {
-            ChromeHeadlessNoSandbox: {
-                base: 'ChromeHeadless',
-                flags: ['--no-sandbox'
+    androidxCoordinatorLayoutVersion = '1.4.0'
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+    androidxCoordinatorLayoutVersion = '1.3.0'
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `cf21be1d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `90d2816c` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

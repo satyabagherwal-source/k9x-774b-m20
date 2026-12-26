@@ -355,8 +355,8 @@
     "sourceUrl": "https://huggingface.co/prism-ml/Ternary-Bonsai-2-27B-gguf",
     "sourceVersion": "hf-prism-ml-ternary-bonsai-2-27b-gguf",
     "license": "Open-Source",
-    "contentHash": "770e6ec674d4c637674e1bf26cb02439ad1777cf6f3003c8570ade0568c22609",
-    "lastHarvestedAt": "2026-12-23T20:31:43.033Z",
+    "contentHash": "fa0993a03517b38da2d653d7542af82e4588b01883cf12706f03da08e447c673",
+    "lastHarvestedAt": "2026-12-26T15:02:42.510Z",
     "learningId": "learn-huggingface-prism-ml-ternary-bonsai-2-27b-gguf"
   },
   "hf-viggle-qwen-image-2.1-viggle-turbo": {
@@ -2793,10 +2793,10 @@
     "repository": "pubkey/rxdb",
     "platform": "github",
     "sourceUrl": "https://github.com/pubkey/rxdb",
-    "sourceVersion": "dbfeb1d2",
+    "sourceVersion": "90d2816c",
     "license": "Apache-2.0",
-    "contentHash": "685a6132be126b49bda1ef605e88ca36a6ba5dd3dd7cda84eead46f1f1d445be",
-    "lastHarvestedAt": "2026-12-23T15:41:01.528Z",
+    "contentHash": "432e9fda3f3d2e259dfecffb1a9a51cb35727d4795ed87226df1ed3440c32d62",
+    "lastHarvestedAt": "2026-12-26T15:02:49.967Z",
     "learningId": "learn-github-pubkey-rxdb"
   },
   "karmada-io-karmada": {
@@ -15608,5 +15608,15 @@
     "contentHash": "821330be545213b334587cd4a663df14a801e411847ff3bd1b880163d9f1ea57",
     "lastHarvestedAt": "2026-12-26T11:36:17.714Z",
     "learningId": "learn-github-flohoeller-affectui"
+  },
+  "hf-sauers-daughter-eim1": {
+    "repository": "Sauers/daughter-eim1",
+    "platform": "huggingface",
+    "sourceUrl": "https://huggingface.co/Sauers/daughter-eim1",
+    "sourceVersion": "hf-sauers-daughter-eim1",
+    "license": "Open-Source",
+    "contentHash": "5872d301d543066c8206b88879d029fab209e3d29d4ffc3989cf2fd77b234d78",
+    "lastHarvestedAt": "2026-12-26T15:02:39.875Z",
+    "learningId": "learn-huggingface-sauers-daughter-eim1"
   }
 }

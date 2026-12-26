@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-26T14:36:15.247Z",
-  "total_cycles_completed": 20641,
-  "total_learnings_persisted": 20641,
-  "total_rules_promoted": 17372,
+  "last_updated": "2026-12-26T15:02:49.974Z",
+  "total_cycles_completed": 20644,
+  "total_learnings_persisted": 20644,
+  "total_rules_promoted": 17373,
   "history": [
-    {
-      "timestamp": "2026-12-25T06:19:20.327Z",
-      "repository": "databendlabs/databend",
-      "learningId": "learn-github-databendlabs-databend",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-25T06:37:34.179Z",
-      "repository": "datalab-to/indra-ocr",
-      "learningId": "learn-huggingface-datalab-to-indra-ocr",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-25T06:37:41.608Z",
-      "repository": "momenbasel/PureMac",
-      "learningId": "learn-github-momenbasel-puremac",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-25T06:37:45.143Z",
       "repository": "beclab/Olares",
@@ -1403,6 +1382,27 @@
       "repository": "Lightricks/LTX-2.5",
       "learningId": "learn-huggingface-lightricks-ltx-2-5",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-26T15:02:39.883Z",
+      "repository": "Sauers/daughter-eim1",
+      "learningId": "learn-huggingface-sauers-daughter-eim1",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-26T15:02:42.517Z",
+      "repository": "prism-ml/Ternary-Bonsai-2-27B-gguf",
+      "learningId": "learn-huggingface-prism-ml-ternary-bonsai-2-27b-gguf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-26T15:02:49.974Z",
+      "repository": "pubkey/rxdb",
+      "learningId": "learn-github-pubkey-rxdb",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]
