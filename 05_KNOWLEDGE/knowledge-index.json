@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-26T22:51:40.739Z",
+  "last_updated": "2026-12-26T23:05:46.430Z",
   "total_verified_learnings": 9426,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 41420,
+  "total_items": 41426,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -114662,10 +114662,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-technical-construction-intelligence-freenet-freenet-core-co.md",
       "title": "Technical Construction Intelligence: freenet/freenet-core Core Invariants",
       "repository": "freenet/freenet-core",
-      "source_version": "20b0f978",
-      "content_hash": "be4b318b93c6d0633281263865d0adf10c40b214d808fb0de82d6b57451c70fa",
+      "source_version": "6b3c02fc",
+      "content_hash": "29b88d0569b690cc8af9297109eb4f7f5e7ddd2f0457f0136708ad9beaffcea0",
       "domain_letter": "H",
-      "persisted_at": "2026-12-26T12:54:13.188Z"
+      "persisted_at": "2026-12-26T23:05:36.221Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core",
@@ -114674,10 +114674,10 @@
       "relative_path": "08_VERIFICATION/freenet-freenet-core-verification-protocol-empirical-defect-shield-for-freenet-f.md",
       "title": "Verification Protocol: Empirical Defect Shield for freenet/freenet-core",
       "repository": "freenet/freenet-core",
-      "source_version": "20b0f978",
-      "content_hash": "ad3441bc231f9223144a98f16b2f19485fbca4cf1e70dcf8c4738f5b95164e0f",
+      "source_version": "6b3c02fc",
+      "content_hash": "ba65a0afe3db2fba2ac09cdb93ccd87320a564525b220af0c3c0fce94a092e80",
       "domain_letter": "K",
-      "persisted_at": "2026-12-26T12:54:13.841Z"
+      "persisted_at": "2026-12-26T23:05:36.686Z"
     },
     "candidate_directive-update-remove-stored-files-no-document-points-at-sdk-1541-6674": {
       "item_id": "candidate_directive-update-remove-stored-files-no-document-points-at-sdk-1541-6674",
@@ -215307,7 +215307,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/unsloth/Qwen3.8-27B-GGUF",
       "source_version": "hf-unsloth-qwen3.8-27b-gguf",
-      "content_hash": "52b4f08616b2c685ae61432c80c6842a0fb19698a84b56bf9ec4ecdcc21e20df",
+      "content_hash": "05dfaa443dc7f93535c0cefc9353529152e1b1fb028740679f6668611a1cf1ce",
       "dossier_path": "07_PROJECT_LEARNING/hf-unsloth-qwen3.8-27b-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-unsloth-qwen3.8-27b-gguf-learnings.md",
       "promoted_rules": [
@@ -215337,7 +215337,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-24T02:38:35.940Z",
+      "verified_at": "2026-12-26T23:05:22.012Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -215354,9 +215354,9 @@
       "title": "Research & Knowledge Intelligence: unsloth/Qwen3.8-27B-GGUF Core Invariants",
       "repository": "unsloth/Qwen3.8-27B-GGUF",
       "source_version": "hf-unsloth-qwen3.8-27b-gguf",
-      "content_hash": "15f8e2b9658db599185218043de03e4393485f05a54ef7fcaac7a2fa3826595e",
+      "content_hash": "617174437280adde93be1df59c9f937f45c689ee020b31c17f65b8783dbfba58",
       "domain_letter": "D",
-      "persisted_at": "2026-12-24T02:38:36.732Z"
+      "persisted_at": "2026-12-26T23:05:23.103Z"
     },
     "learn-github-open-policy-agent-opa": {
       "learning_id": "learn-github-open-policy-agent-opa",
@@ -216351,9 +216351,9 @@
       "title": "Research & Knowledge Intelligence: hf-unsloth-qwen3.8-27b-gguf-learnings Core Invariants",
       "repository": "hf-unsloth-qwen3.8-27b-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "2b29ef96ce7c32fe263752fb1bbce6204f3ddf9bf10743b898be94a2b4c53643",
+      "content_hash": "e6b4483612f53e6e2a3a040a8031476d6d1fa6a7708373a42951cf3e876d128e",
       "domain_letter": "D",
-      "persisted_at": "2026-12-24T02:38:53.108Z"
+      "persisted_at": "2026-12-26T23:05:43.128Z"
     },
     "candidate_directive-ast-fix-negative-number-location-text-for": {
       "item_id": "candidate_directive-ast-fix-negative-number-location-text-for",
@@ -238718,8 +238718,8 @@
       "slug": "skyhook-io-radar",
       "platform": "github",
       "source_url": "https://github.com/skyhook-io/radar",
-      "source_version": "8b64fdf2",
-      "content_hash": "bd8abbae6f88dccba34c5818c527954c98089d240a760d88d6b5d842d7198ac9",
+      "source_version": "f1396f79",
+      "content_hash": "7e42f42a6281cce2c27bfff5d2a5e8523d1e35c4cfdd128f656d2f1679940112",
       "dossier_path": "07_PROJECT_LEARNING/skyhook-io-radar-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/skyhook-io-radar-learnings.md",
       "promoted_rules": [
@@ -238902,6 +238902,11 @@
           "number": 15705,
           "title": "Pod debug: choose a permission profile, and stop a debug container",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16091,
+          "title": "Require k8s-ui 1.25.1 in radar-app, the version that shipped",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -238909,7 +238914,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-24T02:53:07.452Z",
+      "verified_at": "2026-12-26T23:05:32.663Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -238951,10 +238956,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-skyhook-io-radar-architecture-intelligence-skyhook-io-radar-core-invariants.md",
       "title": "Architecture Intelligence: skyhook-io/radar Core Invariants",
       "repository": "skyhook-io/radar",
-      "source_version": "eff18210",
-      "content_hash": "777b601bc9da4ed985a2aac5458b43b58b441685baab6ccbcb995c3bf995e6b6",
+      "source_version": "f1396f79",
+      "content_hash": "53623f2f3248ee2662cfa278ed8c66330f596e59391ec90e007890df0001cd9d",
       "domain_letter": "G",
-      "persisted_at": "2026-12-25T07:59:59.170Z"
+      "persisted_at": "2026-12-26T23:05:34.431Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-skyhook-io-radar": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-skyhook-io-radar",
@@ -238963,10 +238968,10 @@
       "relative_path": "08_VERIFICATION/skyhook-io-radar-verification-protocol-empirical-defect-shield-for-skyhook-io-ra.md",
       "title": "Verification Protocol: Empirical Defect Shield for skyhook-io/radar",
       "repository": "skyhook-io/radar",
-      "source_version": "eff18210",
-      "content_hash": "8739d1bda1c51e584fa81c1a093c8ccd6050ee6c5ce33187937c88816bfc89b5",
+      "source_version": "f1396f79",
+      "content_hash": "8bbb2ba44eeeeeac6fe8b00820bd685f4bddfe23e9929aebb69f48a97fd38329",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T07:59:59.480Z"
+      "persisted_at": "2026-12-26T23:05:35.307Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-deepseek-ai-deepseek-v3-2-learnings-core-inva": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-deepseek-ai-deepseek-v3-2-learnings-core-inva",
@@ -239000,9 +239005,9 @@
       "title": "Architecture Intelligence: skyhook-io-radar-learnings Core Invariants",
       "repository": "skyhook-io-radar-learnings",
       "source_version": "HEAD",
-      "content_hash": "dcd746ec70c5facc2a61a20cfa2229463fb985d5206bd0a1bc3d0f8bf2aae626",
+      "content_hash": "12cd45929638d70e011c4180e31b21e794c37b265808cbaa258f57db83586e53",
       "domain_letter": "G",
-      "persisted_at": "2026-12-25T08:00:07.243Z"
+      "persisted_at": "2026-12-26T23:05:45.595Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-skyhook-io-radar-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-skyhook-io-radar-learnings",
@@ -239012,9 +239017,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for skyhook-io-radar-learnings",
       "repository": "skyhook-io-radar-learnings",
       "source_version": "HEAD",
-      "content_hash": "c6d40f42ba35ec25dccf7bb1b04d1a49fb1170c2a6ed2af1d156b9f114e46088",
+      "content_hash": "bcd5fde14844f5bd2cb8e3bd3fda5f021ea2c98449cd3aa0a10d2d94cfc3cbff",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T08:00:07.559Z"
+      "persisted_at": "2026-12-26T23:05:46.430Z"
     },
     "learn-huggingface-qwen-qwen3-vl-8b-instruct": {
       "learning_id": "learn-huggingface-qwen-qwen3-vl-8b-instruct",
@@ -312890,8 +312895,8 @@
       "slug": "o2sh-onefetch",
       "platform": "github",
       "source_url": "https://github.com/o2sh/onefetch",
-      "source_version": "d81467c8",
-      "content_hash": "502286a5b19ab2f8366ed7b037a8b737b9a346f0e8ef610087d8172d10ab60dc",
+      "source_version": "89b622d3",
+      "content_hash": "57e863309d80565888cf451ef34c7cf838cd9fe4d804e5e9300ed4bacad3a704",
       "dossier_path": "07_PROJECT_LEARNING/o2sh-onefetch-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/o2sh-onefetch-learnings.md",
       "promoted_rules": [
@@ -312969,6 +312974,11 @@
           "number": 15986,
           "title": "simplify text styling",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16090,
+          "title": "tolerate legacy object-form npm license",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -312976,7 +312986,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-26T01:15:58.288Z",
+      "verified_at": "2026-12-26T23:05:24.087Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -312992,10 +313002,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-o2sh-onefetch-design-intelligence-o2sh-onefetch-core-invariants.md",
       "title": "Design Intelligence: o2sh/onefetch Core Invariants",
       "repository": "o2sh/onefetch",
-      "source_version": "d81467c8",
-      "content_hash": "e18dfbb354012f3fcabf91edabca07937d4bd5f997114d0973f78147c2ad85cf",
+      "source_version": "89b622d3",
+      "content_hash": "283f1141ef491edd450060e3bcee64e0cf28c980d7cb59532c60b786a165481e",
       "domain_letter": "F",
-      "persisted_at": "2026-12-26T01:15:59.577Z"
+      "persisted_at": "2026-12-26T23:05:25.607Z"
     },
     "rule-9158": {
       "learning_id": "rule-9158",
@@ -313031,9 +313041,9 @@
       "title": "Design Intelligence: o2sh-onefetch-learnings Core Invariants",
       "repository": "o2sh-onefetch-learnings",
       "source_version": "HEAD",
-      "content_hash": "2799bf572586b4a96ee939869ad730f324911e0a4f96130d25a4e65ff6076e3b",
+      "content_hash": "88ebbcf58d509cc171e2bbdae6a84e868fd7b118d301f460d5ef24b7197c34cf",
       "domain_letter": "F",
-      "persisted_at": "2026-12-26T01:16:41.240Z"
+      "persisted_at": "2026-12-26T23:05:41.696Z"
     },
     "rule-9159": {
       "learning_id": "rule-9159",
@@ -317575,10 +317585,10 @@
       "relative_path": "08_VERIFICATION/o2sh-onefetch-verification-protocol-empirical-defect-shield-for-o2sh-onefetch.md",
       "title": "Verification Protocol: Empirical Defect Shield for o2sh/onefetch",
       "repository": "o2sh/onefetch",
-      "source_version": "d81467c8",
-      "content_hash": "546d4fd716b2a079c95ba46d61a611d45f3ef6e585fe95410e877929f7239072",
+      "source_version": "89b622d3",
+      "content_hash": "9b924ea08ce1050cacbac3c6899e718554570b7c4026ccf35c5965a7a39e2dca",
       "domain_letter": "K",
-      "persisted_at": "2026-12-26T01:15:59.974Z"
+      "persisted_at": "2026-12-26T23:05:26.177Z"
     },
     "learn-github-rustcrypto-hashes": {
       "learning_id": "learn-github-rustcrypto-hashes",
@@ -317741,9 +317751,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for o2sh-onefetch-learnings",
       "repository": "o2sh-onefetch-learnings",
       "source_version": "HEAD",
-      "content_hash": "f259d43f7f78e2a70b41d2a45ebaf96531e8919ff59e9c33ca62c67bf4902ad7",
+      "content_hash": "8ea2baa578ec9575431ee8c13f62e3633e7d84af61dba5d94c183bb17f75f945",
       "domain_letter": "K",
-      "persisted_at": "2026-12-26T01:16:41.660Z"
+      "persisted_at": "2026-12-26T23:05:42.134Z"
     },
     "candidate_directive-sha2-refactor-riscv_zknh-backends": {
       "item_id": "candidate_directive-sha2-refactor-riscv_zknh-backends",
@@ -336244,10 +336254,10 @@
       "relative_path": "12_DECISIONS/ADR-skyhook-io-radar-adr-subsystem-boundary-modular-decoupling-in-skyhook-io-radar.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in skyhook-io/radar",
       "repository": "skyhook-io/radar",
-      "source_version": "2be1c04c",
-      "content_hash": "d310ebca0b94de815ba1d178e08122c543098b2b52aced5bb1d06f45b1cc3bdb",
+      "source_version": "f1396f79",
+      "content_hash": "cb09e3c730e719cb2ed2abd839136444d13ecec011a6e27cc8d34485a2a5b92e",
       "domain_letter": "G",
-      "persisted_at": "2026-12-21T16:24:50.077Z"
+      "persisted_at": "2026-12-26T23:05:34.880Z"
     },
     "candidate_directive-docs-update-user-guides-for-appports-2-3-1": {
       "item_id": "candidate_directive-docs-update-user-guides-for-appports-2-3-1",
@@ -336281,9 +336291,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in skyhook-io-radar-learnings",
       "repository": "skyhook-io-radar-learnings",
       "source_version": "HEAD",
-      "content_hash": "324c2aa3cc780b2e94da87e0c81aad5dd2a2fa2ef296c3dc8554395564d30102",
+      "content_hash": "c76cb06050ea5cbe0532d887c379a2277caf814e24ddaa918e3053f47cf50b41",
       "domain_letter": "G",
-      "persisted_at": "2026-12-21T16:25:12.121Z"
+      "persisted_at": "2026-12-26T23:05:46.032Z"
     },
     "rule-9649": {
       "learning_id": "rule-9649",
@@ -583640,6 +583650,82 @@
       "content_hash": "12758eb15cf19482e24a1afc5cb2d54d2d4f086191d12e21b8a612cb665751e2",
       "domain_letter": "K",
       "persisted_at": "2026-12-26T22:51:40.317Z"
+    },
+    "rule-16090": {
+      "learning_id": "rule-16090",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16090,
+      "title": "tolerate legacy object-form npm license",
+      "source_url": "https://github.com/o2sh/onefetch",
+      "source_version": "89b622d3",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-26T23:05:24.087Z"
+    },
+    "candidate_directive-tolerate-legacy-object-form-npm-license": {
+      "item_id": "candidate_directive-tolerate-legacy-object-form-npm-license",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-292A-tolerate-legacy-object-form-npm-license.md",
+      "title": "tolerate legacy object-form npm license",
+      "repository": "o2sh/onefetch",
+      "source_version": "89b622d3",
+      "content_hash": "54e6e3d60246987be236e238d75bcff852e1223292d0057c6295838661984952",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-26T23:05:25.091Z"
+    },
+    "rule-16091": {
+      "learning_id": "rule-16091",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16091,
+      "title": "Require k8s-ui 1.25.1 in radar-app, the version that shipped",
+      "source_url": "https://github.com/skyhook-io/radar",
+      "source_version": "f1396f79",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-26T23:05:32.663Z"
+    },
+    "candidate_directive-require-k8s-ui-1-25-1-in-radar-app-the-version-that-shipped": {
+      "item_id": "candidate_directive-require-k8s-ui-1-25-1-in-radar-app-the-version-that-shipped",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-2OI3-require-k8s-ui-1-25-1-in-radar-app-the-version-that-shipped.md",
+      "title": "Require k8s-ui 1.25.1 in radar-app, the version that shipped",
+      "repository": "skyhook-io-radar-learnings",
+      "source_version": "HEAD",
+      "content_hash": "397a59116cf58c1d2221b99694bd39b16b79f1a1f58852efd6ee8e02d82fcf57",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-26T23:05:45.100Z"
+    },
+    "candidate_directive-stop-and-uninstall-the-running-freenet-app": {
+      "item_id": "candidate_directive-stop-and-uninstall-the-running-freenet-app",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-2HC2-stop-and-uninstall-the-running-freenet-app.md",
+      "title": "stop and uninstall the running Freenet.app",
+      "repository": "freenet/freenet-core",
+      "source_version": "6b3c02fc",
+      "content_hash": "0d8d4d95cc4a60d9ab79bc9e9bb7623be836a954bf4d207bba0b82dd535e8411",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-26T23:05:35.811Z"
+    },
+    "candidate_directive-manifest-tolerate-legacy-object-form-npm-license": {
+      "item_id": "candidate_directive-manifest-tolerate-legacy-object-form-npm-license",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-2LGR-manifest-tolerate-legacy-object-form-npm-license.md",
+      "title": "manifest): tolerate legacy object-form npm license",
+      "repository": "o2sh-onefetch-learnings",
+      "source_version": "HEAD",
+      "content_hash": "30db005709e87c13994146d60569728b13296a8fc4cdbfadc77ea2bca7340766",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-26T23:05:41.166Z"
     }
   },
   "ai-builder-brain": {

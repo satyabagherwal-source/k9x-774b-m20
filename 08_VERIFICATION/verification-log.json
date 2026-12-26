@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261224-T5C9",
-    "timestamp": "2026-12-24T07:31:12.585Z",
-    "repository": "clastix/kamaji",
-    "learningId": "learn-github-clastix-kamaji",
-    "contentHash": "a01dae17b546cd979cd4fc0fd53cb183f6d34bc389d46f06f297229442466b38",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261224-9PKC",
-    "timestamp": "2026-12-24T07:44:05.292Z",
-    "repository": "Tongyi-MAI/Z-Image-Turbo",
-    "learningId": "learn-huggingface-tongyi-mai-z-image-turbo",
-    "contentHash": "32b7b31c0768da4e40ae5a62ddd2da14b861825985e51595b05d38f404f33234",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261224-9R3O",
-    "timestamp": "2026-12-24T07:44:07.284Z",
-    "repository": "mtkennerly/ludusavi",
-    "learningId": "learn-github-mtkennerly-ludusavi",
-    "contentHash": "5f2bf9e31f045ed6128a549ef5db3a07c20cd4859c788ca0e731a7f2da20001c",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261224-VGYY",
-    "timestamp": "2026-12-24T08:01:00.586Z",
-    "repository": "openai/gpt-oss-120b",
-    "learningId": "learn-huggingface-openai-gpt-oss-120b",
-    "contentHash": "ff193b67eba370e6ca85d3e9d70fab5e25b070becebafd409f12627228249df4",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261224-2K9M",
     "timestamp": "2026-12-24T08:06:31.450Z",
     "repository": "kucherenko/jscpd",
@@ -7492,6 +7432,66 @@
     "contentHash": "f0e67f0d93eb4f16294d552a21d58ca199232a75cc8abe245c65e0c8441cd52c",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261226-274H",
+    "timestamp": "2026-12-26T23:05:22.577Z",
+    "repository": "unsloth/Qwen3.8-27B-GGUF",
+    "learningId": "learn-huggingface-unsloth-qwen3-8-27b-gguf",
+    "contentHash": "05dfaa443dc7f93535c0cefc9353529152e1b1fb028740679f6668611a1cf1ce",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261226-28P0",
+    "timestamp": "2026-12-26T23:05:24.612Z",
+    "repository": "o2sh/onefetch",
+    "learningId": "learn-github-o2sh-onefetch",
+    "contentHash": "57e863309d80565888cf451ef34c7cf838cd9fe4d804e5e9300ed4bacad3a704",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261226-2FDG",
+    "timestamp": "2026-12-26T23:05:33.268Z",
+    "repository": "skyhook-io/radar",
+    "learningId": "learn-github-skyhook-io-radar",
+    "contentHash": "7e42f42a6281cce2c27bfff5d2a5e8523d1e35c4cfdd128f656d2f1679940112",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261226-2GVR",
+    "timestamp": "2026-12-26T23:05:35.223Z",
+    "repository": "freenet/freenet-core",
+    "learningId": "learn-github-freenet-freenet-core",
+    "contentHash": "090a3ab5b161539fd14a2ff165a5a9a228bf3bbf9eccf09495795a619d364a92",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

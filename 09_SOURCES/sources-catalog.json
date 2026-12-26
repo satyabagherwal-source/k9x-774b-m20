@@ -635,8 +635,8 @@
     "sourceUrl": "https://huggingface.co/unsloth/Qwen3.8-27B-GGUF",
     "sourceVersion": "hf-unsloth-qwen3.8-27b-gguf",
     "license": "Open-Source",
-    "contentHash": "52b4f08616b2c685ae61432c80c6842a0fb19698a84b56bf9ec4ecdcc21e20df",
-    "lastHarvestedAt": "2026-12-24T02:38:36.352Z",
+    "contentHash": "05dfaa443dc7f93535c0cefc9353529152e1b1fb028740679f6668611a1cf1ce",
+    "lastHarvestedAt": "2026-12-26T23:05:22.585Z",
     "learningId": "learn-huggingface-unsloth-qwen3-8-27b-gguf"
   },
   "hf-davidau-qwen3.8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-coder-max-mtp-gguf": {
@@ -2853,10 +2853,10 @@
     "repository": "freenet/freenet-core",
     "platform": "github",
     "sourceUrl": "https://github.com/freenet/freenet-core",
-    "sourceVersion": "20b0f978",
+    "sourceVersion": "6b3c02fc",
     "license": "NOASSERTION",
-    "contentHash": "983f2fc00733bef00383de20da0a7eb70e178d5db44dd64bca42cd89df9428c2",
-    "lastHarvestedAt": "2026-12-26T12:54:12.369Z",
+    "contentHash": "090a3ab5b161539fd14a2ff165a5a9a228bf3bbf9eccf09495795a619d364a92",
+    "lastHarvestedAt": "2026-12-26T23:05:35.308Z",
     "learningId": "learn-github-freenet-freenet-core"
   },
   "vearch-vearch": {
@@ -3393,10 +3393,10 @@
     "repository": "skyhook-io/radar",
     "platform": "github",
     "sourceUrl": "https://github.com/skyhook-io/radar",
-    "sourceVersion": "eff18210",
+    "sourceVersion": "f1396f79",
     "license": "Apache-2.0",
-    "contentHash": "e08c913b2fa8300b6870a5995a9b9aa3cb1f0a3ee8149276046f48cdf88404ce",
-    "lastHarvestedAt": "2026-12-25T07:59:58.409Z",
+    "contentHash": "7e42f42a6281cce2c27bfff5d2a5e8523d1e35c4cfdd128f656d2f1679940112",
+    "lastHarvestedAt": "2026-12-26T23:05:33.274Z",
     "learningId": "learn-github-skyhook-io-radar"
   },
   "mitmproxy-mitmproxy": {
@@ -3993,10 +3993,10 @@
     "repository": "o2sh/onefetch",
     "platform": "github",
     "sourceUrl": "https://github.com/o2sh/onefetch",
-    "sourceVersion": "d81467c8",
+    "sourceVersion": "89b622d3",
     "license": "MIT",
-    "contentHash": "502286a5b19ab2f8366ed7b037a8b737b9a346f0e8ef610087d8172d10ab60dc",
-    "lastHarvestedAt": "2026-12-26T01:15:58.808Z",
+    "contentHash": "57e863309d80565888cf451ef34c7cf838cd9fe4d804e5e9300ed4bacad3a704",
+    "lastHarvestedAt": "2026-12-26T23:05:24.618Z",
     "learningId": "learn-github-o2sh-onefetch"
   },
   "runanywhereai-runanywhere-sdks": {

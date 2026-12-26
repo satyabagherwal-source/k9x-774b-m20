@@ -66,8 +66,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-26T22:51:29.622Z",
-    "lastVerified": "2026-12-26T22:51:29.622Z",
+    "lastChecked": "2026-12-26T23:05:39.652Z",
+    "lastVerified": "2026-12-26T23:05:39.652Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -208,9 +208,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-26T21:50:03.813Z",
+    "lastChecked": "2026-12-26T23:05:34.144Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-26T21:50:03.813Z"
+    "lastVerified": "2026-12-26T23:05:34.144Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -953,14 +953,14 @@
     "officialUrl": "https://github.com/freenet/freenet-core",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-26T12:54:10.317Z",
-    "lastVerified": "2026-12-26T12:54:10.317Z",
+    "lastChecked": "2026-12-26T23:05:32.931Z",
+    "lastVerified": "2026-12-26T23:05:32.931Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-freenet-freenet-core",
-    "contentHash": "983f2fc00733bef00383de20da0a7eb70e178d5db44dd64bca42cd89df9428c2",
+    "contentHash": "090a3ab5b161539fd14a2ff165a5a9a228bf3bbf9eccf09495795a619d364a92",
     "promotedRulesCount": 1,
-    "recentFixesCount": 3,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -2706,5 +2706,70 @@
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "o2sh-onefetch": {
+    "name": "o2sh/onefetch",
+    "officialUrl": "https://github.com/o2sh/onefetch",
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-26T23:05:22.467Z",
+    "lastVerified": "2026-12-26T23:05:22.467Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-o2sh-onefetch",
+    "contentHash": "57e863309d80565888cf451ef34c7cf838cd9fe4d804e5e9300ed4bacad3a704",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 3,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-unsloth-qwen3.8-27b-gguf": {
+    "name": "unsloth/Qwen3.8-27B-GGUF",
+    "officialUrl": "https://huggingface.co/unsloth/Qwen3.8-27B-GGUF",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-26T23:05:21.352Z",
+    "lastVerified": "2026-12-26T23:05:21.352Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-unsloth-qwen3-8-27b-gguf",
+    "contentHash": "05dfaa443dc7f93535c0cefc9353529152e1b1fb028740679f6668611a1cf1ce",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "oblador-react-native-animatable": {
+    "name": "react-native-animatable",
+    "officialUrl": "https://github.com/oblador/react-native-animatable",
+    "lastChecked": "2026-12-26T23:05:24.197Z",
+    "revisionIdentifier": "dfd74137",
+    "lastVerified": "2026-12-26T23:05:24.197Z"
+  },
+  "skyhook-io-radar": {
+    "name": "skyhook-io/radar",
+    "officialUrl": "https://github.com/skyhook-io/radar",
+    "sourceType": "github",
+    "technology": "Go",
+    "lastChecked": "2026-12-26T23:05:31.141Z",
+    "lastVerified": "2026-12-26T23:05:31.141Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-skyhook-io-radar",
+    "contentHash": "7e42f42a6281cce2c27bfff5d2a5e8523d1e35c4cfdd128f656d2f1679940112",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 4,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "tensorchord-pgvecto.rs": {
+    "name": "pgvecto.rs",
+    "officialUrl": "https://github.com/tensorchord/pgvecto.rs",
+    "lastChecked": "2026-12-26T23:05:31.269Z",
+    "revisionIdentifier": "2b290b34",
+    "lastVerified": "2026-12-26T23:05:31.269Z"
   }
 }

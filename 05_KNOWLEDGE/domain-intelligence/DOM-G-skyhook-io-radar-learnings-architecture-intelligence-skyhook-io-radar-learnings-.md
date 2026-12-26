@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-25T08:00:06.671Z",
+  "timestamp": "2026-12-26T23:05:44.881Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-skyhook-io-radar-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [skyhook-io-radar-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-25T08:00:06.671Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-26T23:05:44.881Z`  
 > **Learning ID**: `LEARN-EVO-skyhook-io-radar-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), F (Design Intelligence), H (Technical Construction Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), E (Creative Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 57%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), L (Deployment & Operations Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), E (Creative Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 61%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from skyhook-io-radar-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/skyhook-io-radar-learnings.md`  
 > **Source**: github ([https://github.com/skyhook-io/radar](https://github.com/skyhook-io/radar))  
-> **Source Version**: `eff18210`  
+> **Source Version**: `f1396f79`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-25T07:59:56.339Z  
+> **Timestamp**: 2026-12-26T23:05:31.147Z  
 > **Learning ID**: `learn-github-skyhook-io-radar`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/skyhook-io-radar-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/skyhook-io/radar](https://github.com/skyhook-io/radar))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-25T07:59:56.331Z  
+> **Harvest Timestamp**: 2026-12-26T23:05:31.141Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The missing open-source Kubernetes UI with a built-in MCP server for AI agents. See what's broken, why, and what changed. Issues, Topology, event timeline, Helm, GitOps, live service traffic, and cluster audits - all in one Go binary.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: package.json, go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 4551 stars
+- **Stars / Engagement**: 4559 stars
 
 ---
 
@@ -2283,11 +2283,14 @@ func Page(members []Member, after string, limit int) (page []Member, more bool) 
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #3434** (2026-12-25): **v1.24.2 missing all binary release files**
+  *Symptoms*: v1.24.2 has no .deb file in the release file list and others are missing, too.
+  **Post-Mortem & Fix Analysis**:
+  > sorry about this - there was a github issue (surprise...) that failed the release job. will fix
+  > Radar 1.25 is out, and we'll see what we can do to avoid the missing dekstop app on GH failures next time.
+
 - **Issue #3235** (2026-12-24): **Port forwards stay "running" after their Pod is gone, then fail and never reconnect**
   *Symptoms*: ## Describe the bug  Colleagues keep port forwards open to MariaDB and OpenBao on one of our clusters, and they report frequent drops. That cluster is reached through the GitLab agent for Kubernetes (KAS). We have not found what drops the connection there. This issue is about what Radar does after a drop. A forward to OpenBao in my own Radar, started the day before, was in `error` with the same message as below (for port 8200).  Reproduced on kind by replacing the Pod behind a forward: - Radar keeps showing the forward as `running`, bound to the deleted Pod. - The next connection through it fails. Only then does the forward turn to `error`, with a message that blames the port. - It never reconnects, although the Service has a ready Pod again. You have to delete it and start a new one.  ## To reproduce  1. Start a forward to Service `podinfo`, port 9898. `curl localhost:<port>/healthz` returns 200. 2. Delete the Pod behind it. The Deployment starts a new one. 3. 20 s after the new Pod is Ready, `GET /api/portforwards` still shows the forward as `running`, with the old Pod's name. 4. `curl localhost:<port>/healthz` fails: `curl: (52) Empty reply from server`. 5. Now the forward is `error`: `Lost connection to pod - port 9898 may not be available`. It stays that way.  ## Expected behavior  - The status changes when the Pod is gone or the connection drops, not at the next request. Radar already watches Pods. - A forward to a Service picks a ready Pod again and reconnects, with ba
-
-- **Issue #3234** (2026-12-13): **GitOps list: the row menu (⋮) is off-screen in windows up to 1440 px wide**
-  *Symptoms*: ## Describe the bug  Each row of the GitOps list has a ⋮ menu (for Flux: Reconcile, Reconcile with source, Suspend / Resume). In windows up to 1440 px wide it is off-screen. The table is at least 1040 px wide. With the sidebar and the Filters panel open, a 1280 px window leaves 816 px for it, and a 1440 px window 976 px. The ⋮ column shows only after you scroll the table sideways. On macOS, where scrollbars stay hidden until you scroll, nothing on screen shows it is there.  We thought the list had no actions, so we opened each object's page to suspend it. That page then runs into #3233.  ## To reproduce  1. Make the window 1440 px wide. 2. Open GitOps in list view, with the sidebar and the Filters panel open. 3. The rows have no ⋮. Scroll the table sideways and it appears.  ## Expected behavior  The row menu can be reached without scrolling sideways, e.g. as a sticky last column, or next to the name.  ## Additional context  <img width="2880" height="1800" alt="1-namespace-picked-list-1440" src="https://github.com/user-attachments/assets/c0fb9453-c6b0-4a7c-ad34-8fbdd4727021" />  <img width="2880" height="1800" alt="2-row-menu-after-side-scroll-1440" src="https://github.com/user-attachments/assets/54c348b4-1f06-435e-bd26-48eb9dfa83de" />  <img width="3024" height="1800" alt="2-row-menu-visible-1512" src="https://github.com/user-attachments/assets/fcb43ae0-3fc6-4505-b13f-9a5118fa0d03" />  - Radar version: v1.23.1 and main 6acffa5, same result - Measured in Chrome: the ⋮ is hidde
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2304,1401 +2307,807 @@ func Page(members []Member, after string, limit int) (page []Member, more bool) 
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `9da0c1b4` (2026-12-24)
-**Commit Message**: fix(issues): don't send Pods to nodes a health monitor quarantined (#3449)
+### Incident Patch 1: `df21b476` (2026-12-25)
+**Commit Message**: Require k8s-ui 1.25.1 in radar-app, the version that shipped (#3480)
 
-Part 3 of 3. Base: #3445, which is based on #3441.
+`radar-app` 1.25.1 can't be installed: it requires `k8s-ui` 1.26.0 or
+newer, and the newest published `k8s-ui` is 1.25.1. `npm install` stops
+with `ERESOLVE`.
 
-## Description
+#3393 raised the requirement for a new `k8s-ui` export and assumed the
+next release would be 1.26.0. That export shipped in 1.25.1, so the
+requirement is now `>=1.25.1`.
 
-When a machine is faulty, health monitors such as NVSentinel keep Pods
-off it, either with a taint or by cordoning it. Radar didn't know the
-difference, so for a blocked Pod it could suggest tolerating that taint
-or uncordoning the node. Following that advice puts the Pod on a broken
-machine.
+The publish workflow's comment said to raise the requirement but not to
+what. It now says: the next patch after the latest `k8s-ui` tag, which
+any later release satisfies.
 
-Radar now recognises both:
+## After merging
 
-| Situation | Before | After |
-|---|---|---|
-| Quarantine taint | Add a toleration for the taint, or remove it | Says
-what the taint marks and not to tolerate or remove it |
-| Node cordoned by NVSentinel | Uncordon or recover a node, or general
-advice | "Don't uncordon node X until its fault is fixed: NVSentinel
-cordoned it and may cordon it again while the fault lasts." |
-| Every candidate node is quarantined | Same advice as above | Says the
-Pod waits for healthy capacity |
-| The scheduler doesn't name the taint and the person can't list Nodes |
-Add a toleration for the blocking taint(s) | Says Radar can't tell which
-taint it is, and to ask someone who can see the nodes first |
+This only reaches consumers in a new `radar-app` release (1.25.2).
+`k8s-ui` doesn't need one: `web/src` hasn't changed since 1.25.1.
 
-- If the node's fault has its own Issue, th
+## Checks
 
-**File**: `docs/gpus.md` (modified, +1/-1)
+- `npm install` of the two published 1.25.1 packages in an empty project
+fails with `ERESOLVE`.
+- `npm ci` accepts the changed lockfile, and the test that compares
+`web/package.json` with the lockfile passes.
+
+**File**: `.github/workflows/publish-radar-app.yml` (modified, +3/-1)
 ```diff
-@@ -71,7 +71,7 @@ Beyond `/gpus` itself, Radar surfaces GPU context on the Node, Pod, Issues, and
+@@ -7,7 +7,9 @@ name: Publish @skyhook-io/radar-app
+ # The floor is the k8s-ui peer range in web/package.json. Any PR that imports a
+ # newly added k8s-ui export must raise it in the same change — otherwise this
+ # package advertises compatibility with a k8s-ui that cannot compile it, and
+-# consumers fail at build time with "has no exported member".
++# consumers fail at build time with "has no exported member". Raise it to the next
++# patch after the latest k8s-ui tag: a floor above the version that ships makes
++# radar-app impossible to install.
  
- - **GPU debug shell commands (Node terminal):** Opening a Node debug shell on an NVIDIA GPU node (matched either by advertised NVIDIA GPU resources — whole, shared, MIG, or vGPU — or by NVIDIA node labels such as GPU present, product, positive GPU count, or GKE NVIDIA accelerator labels, so broken-driver and DRA nodes still qualify) shows a collapsed panel of copyable commands: `nvidia-smi` and `nvidia-smi pmon -c 5` for host-installed (`chroot /host`), NVIDIA GPU Operator (`/run/nvidia/driver`), and GKE (`/home/kubernetes/bin/nvidia/bin/nvidia-smi`) driver paths, plus `dmesg | grep -i xid` for Xid errors. When `--disable-exec` is set, the panel reports that debug is unavailable; CPU and non-NVIDIA nodes show no panel.
- - **GPU health monitor faults & per-device kubelet health:** Node conditions from NVSentinel, the EKS node monitoring agent (`AcceleratedHardwareReady=False`), AKS GPU health monitoring (`GPUMissing`, `XIDErrors`, `NVLinkStatusInactive`), and `node-problem-detector` raise `node_fault` Issues with Node page details, banners on Pods running on the faulted node, and reviewed Cordon/Drain pointers; kubelet `ResourceHealthStatus` (`allocatedResourcesStatus`) raises `device_unhealthy` Issues per Pod for both device-plugin and DRA devices. See [Health monitor faults](nodes.md#health-monitor-faults).
--- **Blocking GPU taint diagnosis:** When a Pod fails to schedule due to an untolerated taint (such as `nvidia.com/gpu=present:NoSchedule`), scheduling Issues and MCP `diagnose` name the blocking taint(s) and compare them against the Pod's tolerations — or name an untolerated permanent taint on a pinned Karpenter NodePool. See [`diagnose` evidence limits](mcp.md#diagnose-evidence-limits).
-+- **Blocking GPU taint diagnosis:** When a Pod fails to schedule due to an untolerated taint (such as `nvidia.com/gpu=present:NoSchedule`), scheduling Issues and MCP `diagnose` name the blocking taint(s) and compare them against the Pod's tolerations — or name an untolerated permanent taint on a pinned Karpenter NodePool. A health monitor's quarantine taint is never something to tolerate: the Pod waits for healthy capacity, and a node NVSentinel cordoned is never something to uncordon while its fault lasts ([Health monitor faults](nodes.md#health-monitor-faults)). See [`diagnose` evidence limits](mcp.md#diagnose-evidence-limits).
- - **Applications Overview GPU requests:** `GET /api/applications` and `GET /api/applications/{key}` include unit-honest accelerator request summaries (`accelerators`, `acceleratorRequests`, `acceleratorPodsIncomplete`) reusing Radar's canonical `pkg/accelerators` units so GPUs, MIG slices, TPUs, and AWS Neuron devices are never blended. **Applications** detail Overview renders an accelerator summary row (hidden on CPU-only apps) with links directly to each workload's **Metrics** tab, and flags partial Pod visibility instead of fabricating zeros.
- 
- ## API Contract (`FeatureCapabilities.gpuWorkspace`)
+ on:
+   push:
 ```
 
-**File**: `docs/mcp.md` (modified, +1/-1)
+**File**: `package-lock.json` (modified, +1/-1)
 ```diff
-@@ -859,7 +859,7 @@ Warning events in workload `diagnose` exclude events whose `involvedObject.uid`
- 
- When a pending Pod's selector or node affinity matches a Ready Karpenter NodePool, `diagnose` aligns `startupBlockers` and `relatedIssues` to the pool's provisioning status and adds `capacityProvisioning` (`targetPools`, per-pool `pools` failure counts and reasons containing only target pools with observed failures in the trailing 30-minute activity window — omitted when zero failures are observed or history is unavailable — with `reasons[]` carrying `{reason, count}` failure-observation counts per pool, up to 8 bounded `recentEvents` with `recentEventsTruncated` when more exist, string enum `historyUnavailable` set to `"timeline_unavailable"` or `"timeline_query_failed"` when timeline history cannot be read, and boolean `historyTruncated` when timeline history is bounded). When a pending Pod explicitly pins an existing Karpenter NodePool that is `NotReady` or requires permanent taint tolerations the Pod lacks, `diagnose` surfaces that causal diagnosis in `startupBlockers` and `relatedIssues` without attaching launch-failure history in `capacityProvisioning`. The scheduler doesn't retry a Pod right away when a node it can't use joins or when a node leaves, so when its verdict includes tainted or cordoned nodes, the pinned-pool diagnosis judges the pool against the nodes the cluster has now, not the count in the verdict: it applies only while no node carries the pool's label and no node is still registering with Karpenter without a pool label. The "0/N nodes available" in the message is the scheduler's count at its last attempt. Pinned-pool diagnoses require permission to list Karpenter `NodePools` (plus `Nodes` when live node inventory is checked to rule out cordoned or tainted target nodes); launch-history evidence additionally requires listing `NodeClaims` and cluster `Events` as applicable. Callers lacking the required reads see degraded blockers without leaking unread pool or launch-failure data.
- 
--When the scheduler names an untolerated taint, the blocker's `cause` compares it with the Pod's tolerations, for example "Blocking taint nvidia.com/gpu=present:NoSchedule. This Pod has no toleration for it." Older schedulers name the taint's key and value; newer ones say only "untolerated taint(s)", so the taints come from the cached nodes the Pod targets through its nodeSelector and required node affinity, leaving out node lifecycle taints. The effect comes from those nodes (`NoSchedule` or `NoExecute`; `PreferNoSchedule` never blocks) and is left out when they disagree or none is cached; a taint the scheduler names that only nodes the Pod doesn't target carry is not named. At most three taints are named. Issues carries the same text as its `cause`. When a Karpenter NodePool diagnosis applies instead (the provisioning status above, or a single NodePool the Pod pins that is NotReady or declares a taint the Pod doesn't tolerate), its cause replaces this one. A caller who can't list NodePools then gets the taints the scheduler named for the provisioning status, and no cause for a pinned NodePool. A caller who can't list Nodes gets only the taints the scheduler named, without their effect.
-+When the scheduler names an untolerated taint, the blocker's `cause` compares it with the Pod's tolerations, for example "Blocking taint nvidia.com/gpu=present:NoSchedule. This Pod has no toleration for it." Older schedulers name the taint's key and value; newer ones say only "untolerated taint(s)", so the taints come from the cached nodes the Pod targets through its nodeSelector and required node affinity, leaving out node lifecycle taints. The effect comes from those nodes (`NoSchedule` or `NoExecute`; `PreferNoSchedule` never blocks) and is left out when they disagree or none is cached; a taint the scheduler names that only nodes the Pod doesn't target carry is not named. A taint a health monitor put on the node to quarantine it says so instead, and the action then never suggests tolerating or removing it (see [Health monitor faults](nodes.md#health-monitor-faults)). A target node NVSentinel cordoned is named in the `cause` too, and the action advises against uncordoning it until its fault is fixed; a caller who can't list Nodes gets neither. At most three taints are named. Issues carries the same text as its `cause`. When a Karpenter NodePool diagnosis applies instead (the provisioning status above, or a single NodePool the Pod pins that is NotReady or declares a taint the Pod doesn't tolerate), its cause replaces this one. A caller who can't list NodePools then gets the taints the scheduler named for the provisioning status, and no cause for a pinned NodePool. A caller who can't list Nodes gets only the taints the scheduler named, without their effect; when it names none, there is no `cause`, and the action says Radar can't tell which taint blocks the Pod and to ask someone who can see the nodes before adding a tolerat
+@@ -6685,7 +6685,7 @@
+         "vite": "^8.3.8"
+       },
+       "peerDependencies": {
+-        "@skyhook-io/k8s-ui": ">=1.26.0",
++        "@skyhook-io/k8s-ui": ">=1.25.1",
+         "@tanstack/react-query": ">=5",
+         "@xyflow/react": ">=12.0.0",
+         "clsx": ">=2",
 ```
 
-**File**: `docs/nodes.md` (modified, +19/-0)
+**File**: `web/README.md` (modified, +1/-1)
 ```diff
-@@ -35,6 +35,25 @@ Critical faults point at the reviewed `core/Node/cordon` action (omitted once th
+@@ -10,7 +10,7 @@ This package is source-only — it ships TypeScript + TSX files under `src/`. Co
+ npm install @skyhook-io/radar-app
+ ```
  
- The GPUs Devices list offers the same reviewed Cordon, Uncordon and Drain on every GPU node row, with the safety rules above enforced both in the UI and server-side by the reviewed actions: Drain is disabled and refused while NVSentinel owns evacuation (`drain-failed` and `drain-stopped` allow manual drain), and every entry is disabled and refused on a node being removed (a pending HyperPod replacement keeps them), but Drain is not limited to NVSentinel and EKS faults or to faulted nodes. See [GPUs](gpus.md).
+-Peer deps: `react >=19`, `react-dom >=19`, `react-router-dom >=7`, `@tanstack/react-query >=5`, `@skyhook-io/k8s-ui >=1.26.0`, plus `clsx`, `tailwind-merge`, `lucide-react`, `@xyflow/react`, `elkjs`.
++Peer deps: `react >=19`, `react-dom >=19`, `react-router-dom >=7`, `@tanstack/react-query >=5`, `@skyhook-io/k8s-ui >=1.25.1`, plus `clsx`, `tailwind-merge`, `lucide-react`, `@xyflow/react`, `elkjs`.
  
-+A Pending Pod blocked by a quarantine taint is never advised to tolerate or remove it: the scheduling diagnosis says what the taint marks, names a node whose fault has its own Issue, and says the Pod waits for healthy capacity when every candidate node is quarantined (control-plane nodes are candidates only for a Pod that targets nothing else). Every other taint keeps the usual advice.
-+
-+The same goes for a node NVSentinel cordoned, which most of its default rulesets do instead of tainting, for callers who can list Nodes: the diagnosis names the node, says NVSentinel cordoned it for a fault, and advises against uncordoning it until the fault is fixed. It uses the Node page's rule for "Cordoned by NVSentinel" and also leaves out a dry run, which never cordons. A node somebody else cordoned keeps the usual advice. Beside a node either kind of quarantine holds, a cordoned or not-ready node is named, so the advice to uncordon or recover covers only that node. A caller who can't list Nodes gets the usual advice, since the scheduler says only "node(s) were unschedulable".
-+
-+Radar recognises a quarantine taint in two ways:
-+
-+- **NVSentinel's own record on the node**, for callers who can list Nodes: a taint listed in `quarantineHealthEventAppliedTaints` that the node still carries, whatever its key. The record speaks for its own node only: the same taint on another node is ordinary there, though a Pod that targets both still gets no advice to tolerate it. A dry run, a quarantine that ended and a taint that was there before the quarantine don't count.
-+- **Known taints** (`NodeQuarantineTaints` in `pkg/health/node_faults.go`), for everyone when the scheduler's message names the taint. Newer schedulers say only "untolerated taint(s)", so a caller who can't list Nodes is told Radar can't tell which taint blocks the Pod, and to ask someone who can see the nodes before adding a toleration.
-+
-+| Applied by | Taint | Marks a node |
-+| --- | --- | --- |
-+| NVSentinel rulesets, with the keys its docs suggest (most default rulesets only cordon) | `nvidia.com/gpu-error`, `nvidia.com/gpu-xid-error`, `nvidia.com/gpu-nvlink-error`, `nvidia.com/syslog-xid-error` | quarantined for a GPU fault |
-+| NVSentinel, by default | `nvsentinel.dgxc.nvidia.com/nvcre-cert-failed` | that failed NVIDIA's cluster readiness certification (certification workloads tolerate it on purpose) |
-+| NVSentinel janitor | `nvsentinel.dgxc.nvidia.com/external-remediation` | handed over for repair |
-+| SageMaker HyperPod | `sagemaker.amazonaws.com/node-health-status=Unschedulable` | held back for a detected fault or a deep health check |
-+| Karpenter node repair | `karpenter.sh/rebooting` | being rebooted to repair it |
-+
-+The EKS node monitoring agent, AKS and node-problem-detector document no fault taint of their own. `karpenter.sh/disrupted` and AKS's `remediator.kubernetes.azure.com/unschedulable` are not listed: consolidation and scheduled VM events add them too. A Karpenter NodePool that declares one of these taints itself keeps the toleration advice while it has no node.
-+
- Wherever Radar colors conditions (the Node page, Diagnose evidence), a listed condition in its fault status reads as a fault (critical in red and counted as failing, warning in amber) and in its other boolean status as healthy (`Unknown` reads as unknown, not recovered); `packages/k8s-ui/src/utils/node-faults.ts` mirrors the table and is checked against the same file. Faults do not change the node's status chip. Capacity above allocatable is shown on the Node page as a neutral fact ("2 of 8 not allocatable").
+ ## Use
  
- Every Pod on a faulted node shows the fault in a banner on its page, read from the Node's own Issues (`/api/issues/resource/nodes/_/{node}`), so only a caller who can read the Node sees it; for anyone else that read is refused and the page shows nothing. The Pod's own Issues and every Issues list stay as they are.
 ```
 
-**File**: `internal/k8s/detect_scheduling.go` (modified, +90/-24)
+**File**: `web/package.json` (modified, +1/-1)
 ```diff
-@@ -29,6 +29,7 @@ import (
- 	capacitymodel "github.com/skyhook-io/radar/internal/capacity"
- 	pkgauth "github.com/skyhook-io/radar/pkg/auth"
- 	"github.com/skyhook-io/radar/pkg/gkedisk"
-+	"github.com/skyhook-io/radar/pkg/health"
- 	"github.com/skyhook-io/radar/pkg/issuesapi"
- 	"github.com/skyhook-io/radar/pkg/k8score"
- 	"github.com/skyhook-io/radar/pkg/karpenter"
-@@ -116,6 +117,12 @@ type NodeFacts struct {
- 	Name   string
- 	Labels map[string]string
- 	Taints []corev1.Taint
-+	// NVSentinelTaints are the Taints NVSentinel applied to quarantine the node.
-+	NVSentinelTaints []corev1.Taint
-+	// Cordoned: the node is unschedulable. NVSentinelCordoned: NVSentinel did it.
-+	Cordoned, NVSentinelCordoned bool
-+	// Faulted: a known health monitor reports a fault, which has its own Issue.
-+	Faulted bool
- }
- 
- // MatchExpr is a node-affinity match expression (key, operator, values).
-@@ -416,6 +423,7 @@ func detectSchedulingProblemsInScope(ctx context.Context, cache *ResourceCache,
- 			ownerGroup, ownerKind, ownerName := podOwnerKindName(cache, pod)
- 			total, reasons := parseSchedulerMessage(cond.Message)
- 			vol := volumePlacementFor(cache, pod, pods, ownerKind, ownerName, reasons)
-+			nodeReasons := withNVSentinelCordonReason(pod, cond.Message, reasons, nodes)
- 			pools := karpenterPools()
- 			var karpenterProv *KarpenterPoolProvisioning
- 			var karpenterPinned *KarpenterPinnedPoolDiagnosis
-@@ -426,14 +434,24 @@ func detectSchedulingProblemsInScope(ctx context.Context, cache *ResourceCache,
- 					karpenterPinned, karpenterPinnedCheckedNodes = matchKarpenterPinnedPoolBlocker(pod, total, reasons, allNodes, pools)
- 				}
- 			}
--			taintCause := taintToleranceCause(pod, reasons, nodes)
-+			taintCause := taintToleranceCause(pod, nodeReasons, nodes)
- 			podTaintCause := taintToleranceCause(pod, reasons, nil)
-+			if cordonCause, pointer := nvsentinelCordonCause(pod, nodeReasons, nodes); cordonCause != "" {
-+				if strings.Contains(taintCause, pointer) {
-+					pointer = ""
-+				}
-+				taintCause = strings.TrimSpace(taintCause + " " + cordonCause + pointer)
-+			}
- 			// The scheduler diagnosis as each caller can be told it. Node labels
- 			// and taints, and where a PersistentVolume attaches, come from
- 			// cluster-scoped objects the Pod's own verdict doesn't name.
- 			schedulerDiagnosis := func(nodeCause, podCause string) *issuesapi.DegradedFinding {
- 				form := func(nodes []NodeFacts, vol *volumePlacement, cause string) *issuesapi.DegradedFinding {
--					message, action := diagnoseParsedUnschedulable(pod, cond.Message, total, reasons, nodes, vol)
-+					visibleReasons := reasons
-+					if nodes != nil {
-+						visibleReasons = nodeReasons
-+					}
-+					message, action := diagnoseParsedUnschedulable(pod, cond.Message, total, visibleReasons, nodes, nodes != nil && nodesLoaded, vol)
- 					return &issuesapi.DegradedFinding{Message: message, Cause: cause, Action: action, KeepSubjectOnset: true}
- 				}
- 				unplaced := vol.withoutPersistentVolume()
-@@ -624,21 +642,28 @@ func schedulingSeverity(d time.Duration) string {
- // confidently actionable (Other / unparseable verdict).
- const genericUnschedulableAction = "Use the scheduler message to decide: free or add capacity, or fix the pod's nodeSelector / affinity / tolerations so it matches an available node."
- 
-+// unknownTaintAction is the advice when the scheduler names no taint and no
-+// node says which one it is: it may be a health monitor's quarantine.
-+const unknownTaintAction = "Radar can't tell which taint blocks this Pod. Ask someone who can see the nodes what it's for before adding a toleration: some taints mark a faulty node."
-+
- // diagnoseUnschedulable parses the scheduler verdict ONCE and returns both the
- // operator-facing message and a targeted next-step action, so the two can't be
- // derived from different parses. Pure over its inputs.
- func diagnoseUnschedulable(pod *corev1.Pod, schedMsg string, nodes []NodeFacts) (message, action string) {
- 	total, reasons := parseSchedulerMessage(schedMsg)
--	return diagnoseParsedUnschedulable(pod, schedMsg, total, reasons, nodes, nil)
-+	return diagnoseParsedUnschedulable(pod, schedMsg, total, reasons, nodes, true, nil)
- }
- 
- // diagnoseParsedUnschedulable renders an already-parsed verdict. vol, when
- // set, names the PersistentVolume pinning the pod ahead of the scheduler
- // summary, and a rollout deadlock replaces the per-class action.
--func diagnoseParsedUnschedulable(pod *corev1.Pod, schedMsg string, total int, reasons []SchedulingReason, nodes []NodeFacts, vol *volumePlacement) (message, action string) {
--	sc := schedulingContext{defaultOrder: usesDefaultScheduler(pod)}
-+func diagnoseParsedUnschedulable(pod *corev1.Pod, schedMsg string, total int, reasons []SchedulingReason, nodes []NodeFacts, nodesLoaded bool, vol *volumePlacement) (message, action string) {
-+	sc := schedulingContext{defaultOrder: usesDefaultScheduler(pod), noNodes: len(nodes) == 0}
- 	message, sc.selectorUnsatisfiable = renderUnschedulableMessage(pod, sch
-```
-
-**File**: `internal/k8s/detect_scheduling_cordon_test.go` (added, +200/-0)
-```diff
-@@ -0,0 +1,200 @@
-+package k8s
-+
-+import (
-+	"testing"
-+
-+	corev1 "k8s.io/api/core/v1"
-+	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
-+	"k8s.io/apimachinery/pkg/types"
-+	"k8s.io/client-go/kubernetes/fake"
-+
-+	"github.com/skyhook-io/radar/pkg/karpenter"
-+)
-+
-+func leaveCordon(node string) string {
-+	return "Don't uncordon node " + node + " until its fault is fixed: NVSentinel cordoned it and may cordon it again while the fault lasts."
-+}
-+
-+func TestDetectSchedulingProblems_NVSentinelCordons(t *testing.T) {
-+	defer ResetTestState()
-+	seedKarpenterNodePoolsForTest(t, testReadyGPUNodePool("gpu-ready"), testReadyEC2NodeClass("playground-al2023"))
-+
-+	event := map[string]string{"quarantineHealthEvent": `[{"checkName":"GpuMemWatch"}]`, "quarantineHealthEventIsCordoned": "True"}
-+	with := func(k, v string) map[string]string {
-+		return map[string]string{"quarantineHealthEvent": event["quarantineHealthEvent"], "quarantineHealthEventIsCordoned": "True", k: v}
-+	}
-+	taint := func(key, value string) corev1.Taint {
-+		return corev1.Taint{Key: key, Value: value, Effect: corev1.TaintEffectNoSchedule}
-+	}
-+	node := func(group, name string, annotations map[string]string, cordoned bool, taints ...corev1.Taint) *corev1.Node {
-+		if cordoned {
-+			taints = append(taints, taint(corev1.TaintNodeUnschedulable, ""))
-+		}
-+		return &corev1.Node{
-+			ObjectMeta: metav1.ObjectMeta{Name: name, Labels: map[string]string{"group": group}, Annotations: annotations},
-+			Spec:       corev1.NodeSpec{Unschedulable: cordoned, Taints: taints},
-+		}
-+	}
-+	faulty := func(n *corev1.Node) *corev1.Node {
-+		n.Status.Conditions = []corev1.NodeCondition{{Type: "GpuMemWatch", Status: corev1.ConditionTrue}}
-+		return n
-+	}
-+	quarantine, team, notReady := taint("nvidia.com/gpu-error", "true"), taint("team", "a"), taint(corev1.TaintNodeNotReady, "")
-+	pool := node("pool", "pool-1", event, true)
-+	pool.Labels[karpenter.NodePoolLabelKey] = "gpu-ready"
-+	cs := fake.NewClientset()
-+	for _, n := range []*corev1.Node{
-+		faulty(node("nvs", "nvs-1", event, true)),
-+		node("nvs2", "nvs2-1", event, true), node("nvs2", "nvs2-2", event, true),
-+		node("person", "person-1", nil, true),
-+		node("before", "before-1", with("quarantineHealthEventCordonPreExisting", "True"), true),
-+		node("dry", "dry-1", with("quarantineHealthEventDryRun", "True"), true),
-+		node("mixed", "mixed-1", event, true), faulty(node("mixed", "mixed-2", nil, true)),
-+		faulty(node("both", "both-1", event, true, quarantine)),
-+		faulty(node("tainted", "tainted-1", event, true)), faulty(node("tainted", "tainted-2", nil, false, quarantine)),
-+		faulty(node("same", "same-1", event, true, quarantine)), node("same", "same-2", nil, false, quarantine),
-+		node("notready", "notready-1", event, true), node("notready", "notready-2", nil, false, notReady),
-+		node("ordinary", "ordinary-1", event, true), node("ordinary", "ordinary-2", nil, false, team),
-+		node("full", "full-1", event, true), node("full", "full-2", nil, false),
-+		pool,
-+	} {
-+		if _, err := cs.CoreV1().Nodes().Create(t.Context(), n, metav1.CreateOptions{}); err != nil {
-+			t.Fatal(err)
-+		}
-+	}
-+
-+	const (
-+		unavailable = "Candidate nodes are unavailable (cordoned, not-ready, or reserved by a taint) — uncordon/recover a node, or tolerate the reservation taint."
-+		more        = " More than one constraint blocks scheduling — the message lists them all."
-+		early       = "Some nodes were rejected before the nodeSelector/affinity check. If they're the pod's target nodes, they're cordoned, not ready, or reserved by a taint — uncordon or recover one, or tolerate the reservation taint. Otherwise, no node matches the pod's nodeSelector/affinity — relax it, or label (or add) a matching node."
-+		cordonOne   = "0/1 nodes are available: 1 node(s) were unschedulable."
-+		noClaims    = " no new claims to deallocate, preemption: 0/3 nodes are available: 3 Preemption is not helpful for scheduling."
-+		cordonTwo   = "0/2 nodes are available: 2 node(s) were unschedulable."
-+		cpu         = "Candidate nodes don't have enough cpu — lower the pod's cpu request, free capacity, or add nodes."
-+		gpuFault    = "Blocking taint nvidia.com/gpu-error=true:NoSchedule marks a node quarantined for a GPU fault. It isn't a valid target for a regular workload."
-+		noTeam      = "Blocking taint team=a:NoSchedule. This Pod has no toleration for it."
-+		tolerate    = `Add a toleration for taint "team", or remove it from the target nodes.`
-+	)
-+	cordoned := func(node string) string { return "Node " + node + " is cordoned by NVSentinel for a fault." }
-+	pointer := func(node string) string { return " Node " + node + " has a fault Issue with the details." }
-+
-+	tests := []struct {
-+		name, group, verdict string
-+		cause, action        string
-+		podCause, podAction  string
-+	}{
-+		{"nvsentinel", "nvs", cordonOne,
-+			cordoned("nvs-1") + pointer("nvs-1"), leaveCordon("nvs-1") + " " + waitsForCapacity, "", unavailable},
-+		{"nvsentinel-beside-other-nodes", "nvs", "0/9 nodes are
-```
-
-**File**: `internal/k8s/detect_scheduling_node_access_test.go` (modified, +6/-2)
-```diff
-@@ -183,8 +183,12 @@ func TestDetectSchedulingProblems_VolumePlacementRequiresListPersistentVolumes(t
- 			{[]string{"nodes", "persistentvolumes"}, where + tt.summary, tt.nodeCause},
- 		} {
- 			got := told(p, caller.reads...)
--			if got == nil || got.Message != caller.message || got.Cause != caller.cause || got.Action != p.Action {
--				t.Errorf("%s with %v: got %+v, want message %q cause %q", tt.pod, caller.reads, got, caller.message, caller.cause)
-+			wantAction := p.Action
-+			if tt.pod == "tainted" && !slices.Contains(caller.reads, "nodes") {
-+				wantAction = unknownTaintAction + " More than one constraint blocks scheduling — the message lists them all."
-+			}
-+			if got == nil || got.Message != caller.message || got.Cause != caller.cause || got.Action != wantAction {
-+				t.Errorf("%s with %v: got %+v, want message %q cause %q action %q", tt.pod, caller.reads, got, caller.message, caller.cause, wantAction)
- 			}
- 		}
- 	}
-```
-
-**File**: `internal/k8s/detect_scheduling_quarantine_test.go` (added, +361/-0)
-```diff
-@@ -0,0 +1,361 @@
-+package k8s
-+
-+import (
-+	"strings"
-+	"testing"
-+
-+	corev1 "k8s.io/api/core/v1"
-+	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
-+	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
-+	"k8s.io/apimachinery/pkg/types"
-+	"k8s.io/client-go/kubernetes/fake"
-+
-+	"github.com/skyhook-io/radar/pkg/karpenter"
-+)
-+
-+const (
-+	waitsForCapacity = "Every candidate node is quarantined, so the Pod waits for healthy capacity: a repaired node or a new one."
-+	unknownTaint     = "Radar can't tell which taint blocks this Pod. Ask someone who can see the nodes what it's for before adding a toleration: some taints mark a faulty node."
-+	unnamedTaints    = "Add a toleration for the blocking taint(s), or remove them from the target nodes."
-+)
-+
-+func leaveTaint(key string) string {
-+	return `Don't tolerate or remove quarantine taint "` + key + `" for a regular workload: it keeps Pods off a node that isn't fit to run them.`
-+}
-+
-+func TestDetectSchedulingProblems_QuarantineTaints(t *testing.T) {
-+	defer ResetTestState()
-+	declared := &unstructured.Unstructured{Object: map[string]any{
-+		"apiVersion": karpenter.APIVersionV1, "kind": karpenter.NodePoolKind,
-+		"metadata": map[string]any{"name": "reserved", "generation": int64(1)},
-+		"spec": map[string]any{"template": map[string]any{"spec": map[string]any{
-+			"nodeClassRef": map[string]any{"group": "karpenter.k8s.aws", "kind": "EC2NodeClass", "name": "playground-al2023"},
-+			"taints":       []any{map[string]any{"key": "nvidia.com/gpu-error", "value": "true", "effect": "NoSchedule"}},
-+		}}},
-+		"status": map[string]any{"conditions": []any{map[string]any{"type": "Ready", "status": "True", "observedGeneration": int64(1)}}},
-+	}}
-+	seedKarpenterNodePoolsForTest(t, declared, testReadyGPUNodePool("gpu-ready"), testReadyEC2NodeClass("playground-al2023"))
-+
-+	taint := func(key, value string) corev1.Taint {
-+		return corev1.Taint{Key: key, Value: value, Effect: corev1.TaintEffectNoSchedule}
-+	}
-+	applied := func(taints string) map[string]string {
-+		return map[string]string{"quarantineHealthEvent": `[{"checkName":"GpuMemWatch"}]`, "quarantineHealthEventAppliedTaints": taints}
-+	}
-+	node := func(name, group string, annotations map[string]string, taints ...corev1.Taint) *corev1.Node {
-+		return &corev1.Node{
-+			ObjectMeta: metav1.ObjectMeta{Name: name, Labels: map[string]string{"group": group}, Annotations: annotations},
-+			Spec:       corev1.NodeSpec{Taints: taints},
-+		}
-+	}
-+	known, gpu, custom := taint("nvidia.com/gpu-error", "true"), taint("nvidia.com/gpu", "present"), taint("acme.io/bad-node", "true")
-+	const customApplied = `[{"key":"acme.io/bad-node","value":"true","effect":"NoSchedule","preExisting":false}]`
-+	faulty := node("known-1", "known", nil, known)
-+	faulty.Status.Conditions = []corev1.NodeCondition{{Type: "GpuMemWatch", Status: corev1.ConditionTrue}}
-+	otherFault := node("shared-2", "shared", nil, custom)
-+	otherFault.Status.Conditions = faulty.Status.Conditions
-+	dryRun := applied(`[{"key":"acme.io/dry-run","value":"true","effect":"NoSchedule","preExisting":false}]`)
-+	dryRun["quarantineHealthEventDryRun"] = "True"
-+	nodes := []*corev1.Node{
-+		faulty,
-+		node("custom-1", "custom", applied(customApplied), custom),
-+		node("site-1", "site", nil, custom),
-+		node("shared-1", "shared", applied(customApplied), custom),
-+		otherFault,
-+		node("both-1", "both", nil, known, gpu),
-+		node("two-1", "two", nil, known, taint("team", "a"), gpu),
-+		node("some-1", "some", nil, known),
-+		node("some-2", "some", nil, gpu),
-+		node("open-1", "open", nil, known),
-+		node("open-2", "open", nil),
-+		node("cpu-1", "cpu", nil),
-+		node("left-1", "left", applied(`[{"key":"acme.io/gone","value":"true","effect":"NoSchedule","preExisting":false}]`), gpu),
-+		node("ended-1", "ended", map[string]string{"quarantineHealthEventAppliedTaints": `[{"key":"acme.io/ended","value":"true","effect":"NoSchedule"}]`}, taint("acme.io/ended", "true")),
-+		node("dry-1", "dry", dryRun, taint("acme.io/dry-run", "true")),
-+		node("own-1", "own", applied(`[{"key":"acme.io/own","value":"true","effect":"NoSchedule","preExisting":true}]`), taint("acme.io/own", "true")),
-+		node("ordinary-1", "ordinary", nil, gpu),
-+		node("pool-1", "pool", nil, known),
-+	}
-+	nodes[len(nodes)-1].Labels[karpenter.NodePoolLabelKey] = "gpu-ready"
-+
-+	const (
-+		unnamed   = "0/1 nodes are available: 1 node(s) had untolerated taint(s)."
-+		fault     = "Blocking taint nvidia.com/gpu-error=true:NoSchedule marks a node quarantined for a GPU fault. It isn't a valid target for a regular workload."
-+		faultPod  = "Blocking taint nvidia.com/gpu-error=true marks a node quarantined for a GPU fault. It isn't a valid target for a regular workload."
-+		tolerate  = `Add a toleration for taint "nvidia.com/gpu", or remove it from the target nodes.`
-+		noTol     = "Blocking taint nvidia.com/gpu=present:NoSchedule. This Pod has no toleration for it."
-+		selector  = "No node matches the pod's nodeSelector/affinity — relax it, or label (or ad
-```
-
-**File**: `internal/k8s/detect_scheduling_taint_karpenter_test.go` (modified, +6/-4)
-```diff
-@@ -142,12 +142,14 @@ func TestDetectSchedulingProblems_BlockingTaintBesidePinnedNodePool(t *testing.T
- 			wantNodesRead: true,
- 		},
- 		{
--			name: "another filter also rejects nodes and the count differs",
--			pod:  mkPod("other-blocker", tooSmall, corev1.PodSpec{NodeSelector: map[string]string{karpenter.NodePoolLabelKey: "gpu-tainted"}}),
-+			name:          "another filter also rejects nodes and the count differs",
-+			pod:           mkPod("other-blocker", tooSmall, corev1.PodSpec{NodeSelector: map[string]string{karpenter.NodePoolLabelKey: "gpu-tainted"}}),
-+			wantNodesRead: true,
- 		},
- 		{
--			name: "NodePool is healthy and tolerated and the count differs",
--			pod:  mkPod("healthy-pool", offPool, corev1.PodSpec{NodeSelector: map[string]string{karpenter.NodePoolLabelKey: "gpu-tainted"}, Tolerations: gpuToleration}),
-+			name:          "NodePool is healthy and tolerated and the count differs",
-+			pod:           mkPod("healthy-pool", offPool, corev1.PodSpec{NodeSelector: map[string]string{karpenter.NodePoolLabelKey: "gpu-tainted"}, Tolerations: gpuToleration}),
-+			wantNodesRead: true,
- 		},
- 	}
- 
+@@ -43,7 +43,7 @@
+     "yaml": "^2.9.1"
+   },
+   "peerDependencies": {
+-    "@skyhook-io/k8s-ui": ">=1.26.0",
++    "@skyhook-io/k8s-ui": ">=1.25.1",
+     "@tanstack/react-query": ">=5",
+     "@xyflow/react": ">=12.0.0",
+     "clsx": ">=2",
 ```
 
 ---
 
-### Incident Patch 2: `d08039e5` (2026-12-24)
-**Commit Message**: fix(issues,mcp): keep volume placement and node platform from callers who can't list them (#3448)
+### Incident Patch 2: `ff4bcf47` (2026-12-25)
+**Commit Message**: Warn in the Pods list when a container is near its memory limit (#3468)
 
-Part 2 of 2. Base: #3441.
+The Memory column in the Pods list adds up all containers. In the first
+picture, `checkout-api` looks fine at 27%, although two of its three
+containers are at about 90% of their own limits and close to being
+OOMKilled.
 
-## Description
+A red triangle after the numbers now means a running container is above
+85% of its own memory limit. The rest of the cell is unchanged; the
+column starts 16px wider so long amounts still fit. When the Pod's bar
+is red already, there is no triangle, because the bar says it.
 
-Two places still showed cluster details to people who aren't allowed to
-see them.
+Hovering explains the triangle and shows a bar per container with its
+name, usage, limit and percentage. CPU has the same bars. Containers
+near their limit are always listed. A stopped container says "not
+running" instead of showing its last reading.
 
-**Where a volume can attach.** When a Pod couldn't be scheduled because
-of its storage, anyone who could see the Pod was told which
-PersistentVolume it uses and which zone or nodes that volume attaches
-to. This now needs permission to list PersistentVolumes, separately from
-listing Nodes. Without it, the scheduler's own message is shown:
+No new column, setting, Issue or server change.
 
-| Before | After, without PersistentVolume access |
-|---|---|
-| PVC "data": PersistentVolume pv-data only attaches on nodes with
-zone=…; 1 node(s) volume node-affinity conflict, … | 1 node(s) volume
-node-affinity conflict, … |
+**Before**
 
-The rollout-deadlock diagnosis and its advice stay for everyone; only
-the sentence about where the volume attaches is removed.
+![Pods list on
+main](https://github.com/user-attachments/assets/8376b999-a64f-48a3-9c55-ef67baf3e1bc)
 
-**Node OS and architecture.** The MCP tool `get_runtime_versions` used
-each Node's real platform for callers who can't list Nodes. For them the
-platform is now assumed and marked as such, with no fixed-or-not
-verdict, the same as when a Node can't be read.
+**After**
 
-People with both per
+![Pods list with the
+triangle](https://github.com/user-attachments/assets/9caa96c4-e33a-4c12-b637-c42d8606086f)
 
-**File**: `internal/issues/scheduling_volume_evidence_test.go` (added, +80/-0)
+**On hover**
+
+![Popup with the
+explanation](https://github.com/user-attachments/assets/8371d
+
+**File**: `packages/k8s-ui/src/components/resources/ResourcesView.per-container.test.ts` (modified, +71/-2)
 ```diff
-@@ -0,0 +1,80 @@
-+package issues
-+
-+import (
-+	"strings"
-+	"testing"
-+	"time"
-+
-+	appsv1 "k8s.io/api/apps/v1"
-+	corev1 "k8s.io/api/core/v1"
-+	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
-+	"k8s.io/apimachinery/pkg/runtime"
-+	"k8s.io/apimachinery/pkg/types"
-+	"k8s.io/client-go/kubernetes/fake"
-+
-+	"github.com/skyhook-io/radar/internal/k8s"
-+)
-+
-+// A workload row needs every replica's reads but tells only its
-+// representative's text, so a caller missing another replica's read must still
-+// get all of the representative's text it can read.
-+func TestGroupedSchedulingKeepsWhatTheCallerCanRead(t *testing.T) {
-+	const (
-+		selectorVerdict = "0/1 nodes are available: 1 node(s) didn't match Pod's node affinity/selector."
-+		volumeVerdict   = "0/1 nodes are available: 1 node(s) didn't match PersistentVolume's node affinity."
-+	)
-+	for _, tt := range []struct {
-+		name          string
-+		first, second string
-+		has, denied   string
-+	}{
-+		{"node text represents, without PersistentVolumes", selectorVerdict, volumeVerdict, "node-label", "persistentvolumes"},
-+		{"volume text represents, without Nodes", volumeVerdict, selectorVerdict, "volume-zone", "nodes"},
-+	} {
-+		t.Run(tt.name, func(t *testing.T) {
-+			defer k8s.ResetTestState()
-+			objs := []runtime.Object{
-+				&appsv1.StatefulSet{ObjectMeta: metav1.ObjectMeta{Name: "db", Namespace: "data", UID: "sts"}},
-+				&corev1.Node{ObjectMeta: metav1.ObjectMeta{Name: "n1", Labels: map[string]string{"pool": "node-label"}}},
-+				&corev1.PersistentVolume{ObjectMeta: metav1.ObjectMeta{Name: "pv-1"},
-+					Spec: corev1.PersistentVolumeSpec{NodeAffinity: &corev1.VolumeNodeAffinity{Required: &corev1.NodeSelector{
-+						NodeSelectorTerms: []corev1.NodeSelectorTerm{{MatchExpressions: []corev1.NodeSelectorRequirement{{Key: "zone", Operator: corev1.NodeSelectorOpIn, Values: []string{"volume-zone"}}}}},
-+					}}}},
-+				&corev1.PersistentVolumeClaim{ObjectMeta: metav1.ObjectMeta{Name: "data", Namespace: "data"},
-+					Spec: corev1.PersistentVolumeClaimSpec{VolumeName: "pv-1"}, Status: corev1.PersistentVolumeClaimStatus{Phase: corev1.ClaimBound}},
-+			}
-+			now := time.Now()
-+			for name, verdict := range map[string]string{"db-0": tt.first, "db-1": tt.second} {
-+				objs = append(objs, &corev1.Pod{
-+					ObjectMeta: metav1.ObjectMeta{Name: name, Namespace: "data", UID: types.UID(name), CreationTimestamp: metav1.NewTime(now.Add(-time.Hour)),
-+						OwnerReferences: []metav1.OwnerReference{{APIVersion: "apps/v1", Kind: "StatefulSet", Name: "db", UID: "sts", Controller: new(true)}}},
-+					Spec: corev1.PodSpec{NodeSelector: map[string]string{"pool": "absent"},
-+						Volumes: []corev1.Volume{{Name: "data", VolumeSource: corev1.VolumeSource{PersistentVolumeClaim: &corev1.PersistentVolumeClaimVolumeSource{ClaimName: "data"}}}}},
-+					Status: corev1.PodStatus{Phase: corev1.PodPending, Conditions: []corev1.PodCondition{{
-+						Type: corev1.PodScheduled, Status: corev1.ConditionFalse, Reason: corev1.PodReasonUnschedulable, Message: verdict,
-+						LastTransitionTime: metav1.NewTime(now.Add(-time.Hour)),
-+					}}},
-+				})
-+			}
-+			if err := k8s.InitTestResourceCache(fake.NewClientset(objs...)); err != nil {
-+				t.Fatal(err)
-+			}
-+			var flat []Issue
-+			for _, d := range k8s.DetectSchedulingProblems(k8s.GetResourceCache(), "data") {
-+				flat = append(flat, fromProblem(d, now, SourceScheduling))
-+			}
-+			grouped := GroupIssues(flat)
-+			if len(flat) != 2 || len(grouped) != 1 || !strings.Contains(grouped[0].Message, tt.has) {
-+				t.Fatalf("grouped = %+v, want one row naming %q", grouped, tt.has)
-+			}
-+			shown, ok := ForEvidence(grouped[0], func(r EvidenceRead) bool { return r.Resource != tt.denied }, false)
-+			if !ok || shown.Message != grouped[0].Message {
-+				t.Errorf("without %s: message = %q (shown %v), want %q", tt.denied, shown.Message, ok, grouped[0].Message)
-+			}
-+			shown, ok = ForEvidence(grouped[0], func(EvidenceRead) bool { return false }, false)
-+			if !ok || strings.Contains(shown.Message, tt.has) || !strings.Contains(shown.Message, "0/1 nodes available") {
-+				t.Errorf("without either: message = %q (shown %v), want only the scheduler's verdict", shown.Message, ok)
-+			}
-+		})
-+	}
-+}
-```
-
-**File**: `internal/k8s/detect_scheduling.go` (modified, +47/-28)
-```diff
-@@ -416,8 +416,6 @@ func detectSchedulingProblemsInScope(ctx context.Context, cache *ResourceCache,
- 			ownerGroup, ownerKind, ownerName := podOwnerKindName(cache, pod)
- 			total, reasons := parseSchedulerMessage(cond.Message)
- 			vol := volumePlacementFor(cache, pod, pods, ownerKind, ownerName, reasons)
--			schedMessage, schedAction := diagnoseParsedUnschedulable(pod, cond.Message, total, reasons, nodes, vol)
--			podMessage, podAction := diagnoseParsedUnschedulable(pod, cond.Message, total, reasons, nil, vol)
- 			pools := karpenterPools()
- 			var karpenterProv *KarpenterPoolProvisioning
- 			var karpenterPinned *KarpenterPinnedPoolDiagnosis
-@@ -430,15 +428,45 @@ func detectSchedulingProblemsInScope(ctx context.Context, cache *ResourceCache,
- 			}
- 			taintCause := taintToleranceCause(pod, reasons, nodes)
- 			podTaintCause := taintToleranceCause(pod, reasons, nil)
-+			// The scheduler diagnosis as each caller can be told it. Node labels
-+			// and taints, and where a PersistentVolume attaches, come from
-+			// cluster-scoped objects the Pod's own verdict doesn't name.
-+			schedulerDiagnosis := func(nodeCause, podCause string) *issuesapi.DegradedFinding {
-+				form := func(nodes []NodeFacts, vol *volumePlacement, cause string) *issuesapi.DegradedFinding {
-+					message, action := diagnoseParsedUnschedulable(pod, cond.Message, total, reasons, nodes, vol)
-+					return &issuesapi.DegradedFinding{Message: message, Cause: cause, Action: action, KeepSubjectOnset: true}
-+				}
-+				unplaced := vol.withoutPersistentVolume()
-+				podOnly, withNodes := form(nil, unplaced, podCause), form(nodes, unplaced, nodeCause)
-+				nodeDerived := withNodes.Message != podOnly.Message || withNodes.Action != podOnly.Action || nodeCause != podCause
-+				volumeDerived := vol != nil && len(vol.terms) > 0
-+				told := podOnly
-+				if volumeDerived {
-+					withVolume := form(nil, vol, podCause)
-+					withVolume.RequiredReads, withVolume.Degraded = listPersistentVolumesRead, told
-+					told = withVolume
-+				}
-+				if nodeDerived {
-+					withNodes.RequiredReads, withNodes.Degraded = listNodesRead, told
-+					told = withNodes
-+				}
-+				if nodeDerived && volumeDerived {
-+					withBoth := form(nodes, vol, nodeCause)
-+					withBoth.RequiredReads, withBoth.Degraded = slices.Concat(listNodesRead, listPersistentVolumesRead), told
-+					told = withBoth
-+				}
-+				return told
-+			}
-+			told := schedulerDiagnosis(taintCause, podTaintCause)
- 			detection := Detection{
- 				Kind:                       "Pod",
- 				Namespace:                  pod.Namespace,
- 				Name:                       pod.Name,
- 				Severity:                   schedulingSeverity(dur),
- 				Reason:                     "Unschedulable",
--				Action:                     schedAction,
--				Message:                    schedMessage,
--				Cause:                      taintCause,
-+				Action:                     told.Action,
-+				Message:                    told.Message,
-+				Cause:                      told.Cause,
- 				Age:                        timeutil.FormatAgeShort(ageDur),
- 				AgeSeconds:                 int64(ageDur.Seconds()),
- 				ResourceCreatedAt:          pod.CreationTimestamp.Time,
-@@ -448,31 +476,19 @@ func detectSchedulingProblemsInScope(ctx context.Context, cache *ResourceCache,
- 				CapacityRelevant:           podRequiresKarpenterNodePool(pod),
- 				CapacityRelevantCorrelated: podEvaluatedAgainstKarpenterPools(pod, pools),
- 			}
--			// Node labels and taints are cluster-scoped: a caller who can't list
--			// Nodes gets only what the Pod's own scheduler verdict names. Degraded
--			// is set even without the read, so a workload row folding pods
--			// with and without node-derived text can still be degraded.
--			detection.Degraded = &issuesapi.DegradedFinding{
--				Message:          podMessage,
--				Cause:            podTaintCause,
--				Action:           podAction,
--				KeepSubjectOnset: true,
--			}
--			nodeDerivedText := schedMessage != podMessage || schedAction != podAction
--			if nodeDerivedText || taintCause != podTaintCause {
--				detection.RequiredReads = listNodesRead
--			}
-+			// Degraded starts at this row's own form, and is set even without
-+			// reads: a workload row takes every member's reads but only its
-+			// representative's forms, so a caller missing just another member's
-+			// read must find all of this one there.
-+			detection.RequiredReads, detection.Degraded = told.RequiredReads, told
- 			// withoutKarpenter is the scheduler diagnosis for a caller who can't
--			// make a Karpenter diagnosis's reads. It has Node reads of its own.
-+			// make a Karpenter diagnosis's reads.
- 			withoutKarpenter := func(cause string) *issuesapi.DegradedFinding {
--				d := &issuesapi.DegradedFinding{Message: podMessage, Cause: cause, Action: podAction, KeepSubjectOnset: true, ClearRawMessage: true}
--				if !nodeDerivedText {
--					return d
--				}
--				return &issuesapi.DegradedFinding{
--					Message: schedMessage, Cause: cause, Action: schedAction, KeepSubjectOnset: true,
-```
-
-**File**: `internal/k8s/detect_scheduling_integration_test.go` (modified, +5/-0)
-```diff
-@@ -948,6 +948,11 @@ func TestDetectSchedulingProblems_PersistentVolumeRolloutDeadlock(t *testing.T)
- 		if strings.Contains(p.Message, "selector") || strings.Contains(p.Action, "nodeSelector") {
- 			t.Errorf("volume pin read as a node selector mismatch: %+v", p)
- 		}
-+		const withoutVolume = `Rollout deadlock: pod db-old-x1 from the previous ReplicaSet db-old still holds ReadWriteOnce PVC "data"; ` +
-+			"2 node(s) volume node-affinity conflict, 1 node(s) pod anti-affinity conflict (0/3 nodes available)"
-+		if got := told(p, "nodes"); got == nil || got.Message != withoutVolume || got.Action != p.Action {
-+			t.Errorf("without PersistentVolumes: %+v, want the deadlock without where the volume attaches", got)
-+		}
- 	})
+@@ -1,7 +1,7 @@
+ import { renderToStaticMarkup } from 'react-dom/server'
+ import { describe, expect, it } from 'vitest'
+ import type { ContainerResourceMetrics } from '../../types'
+-import { buildContainerResourceTooltip, podAggregate, readContainer } from './ResourcesView'
++import { buildContainerResourceTooltip, hiddenMemoryRisks, podAggregate, readContainer } from './ResourcesView'
  
- 	// Recreate never runs old and new pods together, so the same verdict is a
+ // Build a CPU-only container fixture; memory fields default to 0.
+ function cpu(name: string, usage: number, request: number, limit: number): ContainerResourceMetrics {
+@@ -155,7 +155,9 @@ describe('buildContainerResourceTooltip with a pod-level budget', () => {
+     expect(html).not.toContain('no limit')
+     expect(html).toContain('pod limit')
+     expect(html).toContain('Pod (shared)')
+-    expect(html).toContain('400m · 40% · 1000m limit · req 500m')
++    expect(html).toContain('400m / 1000m')
++    expect(html).toContain('data-marker-percent="50"')
++    expect(html).toContain('</span>request</span>')
+   })
+ 
+   it('keeps "no limit" when there is no pod-level budget', () => {
+@@ -164,3 +166,70 @@ describe('buildContainerResourceTooltip with a pod-level budget', () => {
+     expect(html).not.toContain('Pod (shared)')
+   })
+ })
++
++describe('hiddenMemoryRisks', () => {
++  const pod = (states: Record<string, 'running' | 'waiting'>, sidecars: string[] = []) => {
++    const statuses = Object.entries(states).map(([name, state]) => ({ name, ready: state === 'running', state: { [state]: {} } }))
++    const isSidecar = ({ name }: { name: string }) => sidecars.includes(name)
++    return {
++      spec: {
++        containers: statuses.filter(s => !isSidecar(s)).map(({ name }) => ({ name })),
++        initContainers: sidecars.map(name => ({ name, restartPolicy: 'Always' })),
++      },
++      status: { phase: 'Running', containerStatuses: statuses.filter(s => !isSidecar(s)), initContainerStatuses: statuses.filter(isSidecar) },
++    }
++  }
++
++  const risks = (resource: ReturnType<typeof pod>, list: ContainerResourceMetrics[]) =>
++    hiddenMemoryRisks(resource, { list, ...podAggregate(list, 'memory') })
++
++  it('reports a container strictly above 85% of its own limit, highest first', () => {
++    const states = pod({ a: 'running', b: 'running', c: 'running' })
++    expect(risks(states, [mem('a', 85, 0, 100), mem('b', 5, 0, 900)])).toEqual([])
++    expect(risks(states, [mem('a', 300, 100, 0), mem('b', 5, 0, 900)])).toEqual([])
++    expect(risks(states, [mem('a', 86, 0, 100), mem('b', 5, 0, 900), mem('c', 95, 0, 100)])).toEqual(['c 95%', 'a 86%'])
++  })
++
++  it("stays quiet when the pod's bar is red already", () => {
++    expect(risks(pod({ a: 'running' }), [mem('a', 95, 0, 100)])).toEqual([])
++    expect(risks(pod({ a: 'running', b: 'running' }), [mem('a', 95, 0, 100), mem('b', 800, 0, 900)])).toEqual([])
++  })
++
++  it("counts native sidecars and ignores a stopped container's last sample", () => {
++    const metrics = [mem('a', 95, 0, 100), mem('b', 90, 0, 100), mem('idle', 5, 0, 900)]
++    expect(risks(pod({ a: 'waiting', b: 'running', idle: 'running' }, ['b']), metrics)).toEqual(['b 90%'])
++    expect(risks(pod({ a: 'waiting', b: 'waiting', idle: 'running' }), metrics)).toEqual([])
++  })
++})
++
++describe('buildContainerResourceTooltip rows', () => {
++  const html = (containers: ContainerResourceMetrics[], running?: string[]) =>
++    renderToStaticMarkup(buildContainerResourceTooltip('Memory', containers, 'memory', n => `${n}Mi`, undefined, undefined, running && new Set(running)))
++  const text = (containers: ContainerResourceMetrics[], running?: string[]) => html(containers, running).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()
++
++  it('puts limited containers first, so one near its limit is never behind the cap', () => {
++    expect(text([mem('req-1', 300, 100, 0), mem('req-2', 200, 100, 0), mem('free', 50, 0, 0), mem('hot', 95, 0, 100)]))
++      .toBe('Memory by container hot 95Mi / 100Mi 95% req-1 300Mi / 100Mi request 300% req-2 200Mi / 100Mi request 200% +1 more → open pod')
++  })
++
++  it('lists every container near its limit, even past the cap', () => {
++    expect(text([mem('a', 96, 0, 100), mem('b', 94, 0, 100), mem('c', 91, 0, 100), mem('d', 88, 0, 100), mem('idle', 5, 0, 100)]))
++      .toMatch(/ d 88Mi \/ 100Mi 88% \+1 more/)
++  })
++
++  it("explains the cell's triangle, only when there is one", () => {
++    const explained = (count: number) =>
++      renderToStaticMarkup(buildContainerResourceTooltip('Memory', [mem('a', 95, 0, 100)], 'memory', n => `${n}Mi`, undefined, undefined, undefined, count))
++    expect(explained(1)).toContain('A container is near its memory limit')
++    expect(explained(1)).toContain('It can be OOMKilled even if the pod total looks fine.')
++    expect(explained(2)).toContain('2 containers are near their memory limits')
++    expect(explained(0)).not.toContain('OOMKilled')
++  })
++
++  it("never shows a stopped container's last sample as a warning", () => {
++    const containers = [mem('worker', 
 ```
 
-**File**: `internal/k8s/detect_scheduling_node_access_test.go` (modified, +77/-6)
+**File**: `packages/k8s-ui/src/components/resources/ResourcesView.scope-columns.test.tsx` (modified, +257/-0)
 ```diff
-@@ -1,6 +1,7 @@
- package k8s
+@@ -224,3 +224,260 @@ it('names a node problem on the Status icon for screen readers', () => {
+   const icon = host!.querySelector<HTMLElement>('tbody [role=img]')!
+   expect(icon.getAttribute('aria-label')).toMatch(/disk ?pressure/i)
+ })
++
++it('marks a pod whose container is near its memory limit, and leaves other rows and CPU alone', () => {
++  const Mi = 1024 * 1024
++  const multiPod = (name: string, containerStates: Array<{ name: string; running?: boolean; ready?: boolean; waiting?: boolean; terminated?: boolean; isSidecar?: boolean }>) => ({
++    apiVersion: 'v1', kind: 'Pod',
++    metadata: { name, namespace: 'app', uid: `app/${name}` },
++    spec: {
++      containers: containerStates.filter(c => !c.isSidecar).map(c => ({ name: c.name, image: 'example' })),
++      initContainers: containerStates.filter(c => c.isSidecar).map(c => ({ name: c.name, image: 'example', restartPolicy: 'Always' })),
++    },
++    status: {
++      phase: 'Running',
++      containerStatuses: containerStates.filter(c => !c.isSidecar).map(c => ({
++        name: c.name,
++        ready: c.ready ?? Boolean(c.running),
++        state: c.running ? { running: { startedAt: '2026-01-01T00:00:00Z' } } : c.waiting ? { waiting: { reason: 'CrashLoopBackOff' } } : { terminated: { reason: 'OOMKilled' } },
++      })),
++      initContainerStatuses: containerStates.filter(c => c.isSidecar).map(c => ({
++        name: c.name,
++        ready: c.ready ?? Boolean(c.running),
++        state: c.running ? { running: { startedAt: '2026-01-01T00:00:00Z' } } : { terminated: { reason: 'Completed' } },
++      })),
++    },
++  })
++
++  const items = [
++    multiPod('hot-limit', [{ name: 'worker', running: true }, { name: 'idle', running: true }]),
++    multiPod('hot-partial', [{ name: 'app', running: true }, { name: 'idle', running: true }]),
++    multiPod('hot-multi', [{ name: 'worker', running: true }, { name: 'cache', running: true }, { name: 'idle', running: true }]),
++    {
++      ...multiPod('hot-pod-budget', [{ name: 'app', running: true }, { name: 'sidecar', running: true }]),
++      spec: {
++        resources: { limits: { memory: '1Gi' } },
++        containers: [{ name: 'app', image: 'example' }, { name: 'sidecar', image: 'example' }],
++        initContainers: [],
++      },
++    },
++    {
++      ...multiPod('pod-budget-only', [{ name: 'app', running: true }, { name: 'sidecar', running: true }]),
++      spec: {
++        resources: { limits: { memory: '1Gi' } },
++        containers: [{ name: 'app', image: 'example' }, { name: 'sidecar', image: 'example' }],
++        initContainers: [],
++      },
++    },
++    multiPod('request-only', [{ name: 'app', running: true }, { name: 'idle', running: true }]),
++    multiPod('already-red', [{ name: 'a', running: true }, { name: 'b', running: true }]),
++    multiPod('single-hot', [{ name: 'solo', running: true }]),
++    multiPod('stopped-hot', [{ name: 'crashed', waiting: true }, { name: 'idle', running: true }]),
++    multiPod('terminated-hot', [{ name: 'job', terminated: true }, { name: 'sidecar', running: true }]),
++    multiPod('unready-hot', [{ name: 'warming', running: true, ready: false }, { name: 'idle', running: true }]),
++    multiPod('sidecar-hot', [{ name: 'app', running: true }, { name: 'istio-proxy', running: true, isSidecar: true }]),
++    multiPod('older-radar', [{ name: 'a', running: true }, { name: 'b', running: true }]),
++  ]
++
++  const topPodMetrics = [
++    {
++      namespace: 'app', name: 'hot-limit',
++      cpu: 950_000_000, cpuRequest: 0, cpuLimit: 2_000_000_000,
++      memory: 115 * Mi, memoryRequest: 0, memoryLimit: 1000 * Mi,
++      containers: [
++        { name: 'worker', cpu: 950_000_000, cpuRequest: 0, cpuLimit: 1_000_000_000, memory: 95 * Mi, memoryRequest: 0, memoryLimit: 100 * Mi },
++        { name: 'idle', cpu: 0, cpuRequest: 0, cpuLimit: 1_000_000_000, memory: 20 * Mi, memoryRequest: 0, memoryLimit: 900 * Mi },
++      ],
++    },
++    {
++      namespace: 'app', name: 'hot-partial',
++      cpu: 10_000_000, cpuRequest: 0, cpuLimit: 0,
++      memory: 60 * Mi, memoryRequest: 0, memoryLimit: 60 * Mi,
++      containers: [
++        { name: 'app', cpu: 5_000_000, cpuRequest: 0, cpuLimit: 0, memory: 57 * Mi, memoryRequest: 0, memoryLimit: 60 * Mi },
++        { name: 'idle', cpu: 5_000_000, cpuRequest: 0, cpuLimit: 0, memory: 3 * Mi, memoryRequest: 0, memoryLimit: 0 },
++      ],
++    },
++    {
++      namespace: 'app', name: 'hot-multi',
++      cpu: 10_000_000, cpuRequest: 0, cpuLimit: 0,
++      memory: 204 * Mi, memoryRequest: 0, memoryLimit: 1100 * Mi,
++      containers: [
++        { name: 'worker', cpu: 5_000_000, cpuRequest: 0, cpuLimit: 0, memory: 95 * Mi, memoryRequest: 0, memoryLimit: 100 * Mi },
++        { name: 'cache', cpu: 5_000_000, cpuRequest: 0, cpuLimit: 0, memory: 89 * Mi, memoryRequest: 0, memoryLimit: 100 * Mi },
++        { name: 'idle', cpu: 0, cpuRequest: 0, cpuLimit: 0, memory: 20 * Mi, memoryRequest: 0, memoryLimit: 900 * Mi },
++      ],
++    },
++    {
++      namespace: 'app
+```
+
+**File**: `packages/k8s-ui/src/components/resources/ResourcesView.tsx` (modified, +88/-44)
+```diff
+@@ -60,7 +60,7 @@ import {
+   PanelLeft,
+ } from 'lucide-react'
+ import { clsx } from 'clsx'
+-import { ResourceBar } from '../ui/ResourceBar'
++import { ResourceBar, ResourceTrack, UTILIZATION_DANGER_PERCENT } from '../ui/ResourceBar'
+ import { CertaintyGlyph } from '../facts/certainty'
+ import { NodePodsCell, NodeRequestedCell, NodeUsageCell, nodePodsSortValue, nodeRequestedLabel, nodeRequestedSortValue, nodeRequestsMark, nodeUsageLabel, nodeUsageSortValue, readNode, type NodeMetricsState } from './node-metric-cells'
+ import type { SelectedResource, APIResource, Capabilities } from '../../types'
+@@ -182,6 +182,7 @@ import {
+   getLogContainerNames,
+   getDefaultLogContainerName,
+   getInitContainerNames,
++  getExecContainerNames,
+ } from './resource-utils'
+ import { TRIVY_GROUP, searchTrivyFindings, type TrivyFindingMatch, type TrivyFindingsSearch } from './resource-utils-trivy'
+ import { getGenericResourceStatus } from './generic-status'
+@@ -808,7 +809,7 @@ const KNOWN_COLUMNS: Record<string, Column[]> = {
+     { key: 'containers', label: 'Containers', width: 'w-32', tooltip: 'Container readiness; hover each square for name and state' },
+     { key: 'status', label: 'Status', width: 'w-40' },
+     { key: 'cpu', label: 'CPU', width: 'w-40', tooltip: 'CPU usage / limit (marker = request)' },
+-    { key: 'memory', label: 'Memory', width: 'w-40', tooltip: 'Memory usage / limit (marker = request)' },
++    { key: 'memory', label: 'Memory', width: 'w-44', tooltip: 'Memory usage / limit (marker = request). The triangle means a container is above 85% of its own limit; hover to see which.' },
+     { key: 'restarts', label: 'Restarts', width: 'w-28' },
+     { key: 'gpu', label: 'GPU', width: 'w-28', tooltip: 'Effective GPU request (requests, falling back to limits) summed across containers', defaultVisible: false },
+     { key: 'podIP', label: 'Pod IP', width: 'w-32', defaultVisible: false },
+@@ -9686,7 +9687,8 @@ function PodCell({ resource, column }: { resource: any; column: string }) {
+       if (!m) return <span className="text-sm text-theme-text-tertiary">-</span>
+       const label = isCPU ? 'CPU' : 'Memory'
+       const format = isCPU ? formatCPU : formatMemoryShort
+-      const { list, podRequest, podLimit, mode, totalUsage, denom, markerPct, unlimitedCount } = podUsage(resource, m, kind)
++      const usage = podUsage(resource, m, kind)
++      const { list, podRequest, podLimit, mode, totalUsage, denom, markerPct, unlimitedCount } = usage
+       if (totalUsage === 0) return <span className="text-sm text-theme-text-tertiary">-</span>
  
- import (
-+	"slices"
- 	"strings"
- 	"testing"
- 	"time"
-@@ -102,12 +103,9 @@ func TestDetectSchedulingProblems_NodeFactsRequireListNodes(t *testing.T) {
- 			if got := p.KarpenterPoolProvisioning != nil || p.KarpenterPinnedPool != nil; got != tt.karpenter {
- 				t.Fatalf("Karpenter diagnosis = %v, want %v", got, tt.karpenter)
- 			}
--			message, reads, denied := p.Message, p.RequiredReads, p.Degraded
--			if tt.karpenter {
--				message, reads, denied = p.Degraded.Message, p.Degraded.RequiredReads, p.Degraded.Degraded
--			}
--			if !strings.Contains(message, tt.withNodes) || !requiresNodes(reads) {
--				t.Errorf("with Nodes: message = %q reads = %+v, want %q behind list nodes", message, reads, tt.withNodes)
-+			withNodes, denied := told(p, "nodes"), told(p)
-+			if withNodes == nil || !strings.Contains(withNodes.Message, tt.withNodes) || !requiresNodes(withNodes.RequiredReads) {
-+				t.Errorf("with Nodes: %+v, want message %q behind list nodes", withNodes, tt.withNodes)
- 			}
- 			if denied == nil {
- 				t.Fatal("no form for a caller who can't list Nodes")
-@@ -119,6 +117,79 @@ func TestDetectSchedulingProblems_NodeFactsRequireListNodes(t *testing.T) {
- 	}
+       // Pod-vs-node context: how full the pod's node is (the risk signal) and
+@@ -9711,7 +9713,16 @@ function PodCell({ resource, column }: { resource: any; column: string }) {
+       const podBudget = podLimit && m.containers?.length
+         ? { usage: totalUsage, limit: podLimit, request: podRequest }
+         : undefined
+-      const tip = buildContainerResourceTooltip(label, list, kind, format, nodeCtx, podBudget)
++      // Metrics keep a stopped container's last sample until the pod expires. Without
++      // a breakdown, the one row is a container only when the pod has just one.
++      const running = m.containers?.length || getExecContainerNames(resource).length === 1
++        ? new Set(getExecContainerNames(resource, { runningOnly: true }))
++        : undefined
++      const nearLimit = isCPU ? [] : hiddenMemoryRisks(resource, usage)
++      const tip = buildContainerResourceTooltip(label, list, kind, format, nodeCtx, podBudget, running, nearLimit.length)
++      const mark = nearLimit.length > 0 && (
++        <AlertTriangle role="img" aria-label={`Near memory limit: ${nearLimit.join(', ')}`} className={clsx('h-3 w-3 shrink-0', SEVERITY_TEXT.error)} />
++      )
+ 
+       // Every container is limited → aggregate bar against the summed limit; a
+       // real pod-level ceiling, so it may go red.
+@@ -9724,6 +9735,7 @@ function PodCell({ resource, column }: { resource: any; column: string }) {
+             percent={pct}
+             colorScheme={getBulletBarScheme(pct, markerPct)}
+             markerPercent={markerPct}
++            mark={mark}
+             tooltip={tip}
+           />
+         )
+@@ -9749,9 +9761,10 @@ function PodCell({ resource, column }: { resource: any; column: string }) {
+       const tag = mode === 'partial' ? `${unlimitedCount} unbounded` : 'no limit'
+       return (
+         <Tooltip content={tip} delay={200} position="top" wrapperClassName="w-full min-w-0">
+-          <span className="inline-flex items-center gap-1.5 min-w-0">
++          <span className="inline-flex items-center gap-1.5 min-w-0 max-w-full">
+             <span className="text-sm text-theme-text-secondary font-mono">{format(totalUsage)}</span>
+-            <span className="text-[10px] text-theme-text-tertiary shrink-0">{tag}</span>
++            <span className="text-[10px] text-theme-text-tertiary truncate">{tag}</span>
++            {mark}
+           </span>
+         </Tooltip>
+       )
+```
+
+**File**: `packages/k8s-ui/src/components/resources/column-content-width.test.ts` (modified, +5/-0)
+```diff
+@@ -232,6 +232,11 @@ describe('usageLabelWidth', () => {
+     expect(usageLabelWidth({ usage: '5m', tag: 'no limit' }, measure)).toBe(20 + 6 + 80)
+     expect(usageLabelWidth(null, measure)).toBe(10)
+   })
++
++  it('leaves room for the warning mark', () => {
++    expect(usageLabelWidth({ used: '1', total: '2', percent: '3%', mark: true }, measure)).toBe('1 / 2'.length * 10 + 4 + 20 + 16)
++    expect(usageLabelWidth({ usage: '5m', tag: 'no limit', mark: true }, measure)).toBe(20 + 6 + 80 + 18)
++  })
+ })
+ 
+ describe('curated grow and fit columns', () => {
+```
+
+**File**: `packages/k8s-ui/src/components/resources/column-content-width.ts` (modified, +5/-3)
+```diff
+@@ -402,13 +402,15 @@ export function containerSquaresWidth(squares: { isInit?: boolean }[]): number {
  }
  
-+// told is the form of d a caller who can list only the given cluster-scoped
-+// resources gets.
-+func told(d Detection, resources ...string) *issuesapi.DegradedFinding {
-+	form := &issuesapi.DegradedFinding{Message: d.Message, Cause: d.Cause, Action: d.Action, RequiredReads: d.RequiredReads, Degraded: d.Degraded}
-+	for form != nil && slices.ContainsFunc(form.RequiredReads, func(r issuesapi.EvidenceRead) bool { return !slices.Contains(resources, r.Resource) }) {
-+		form = form.Degraded
-+	}
-+	return form
-+}
-+
-+func TestDetectSchedulingProblems_VolumePlacementRequiresListPersistentVolumes(t *testing.T) {
-+	defer ResetTestState()
-+	pv := &corev1.PersistentVolume{
-+		ObjectMeta: metav1.ObjectMeta{Name: "pv-1"},
-+		Spec: corev1.PersistentVolumeSpec{NodeAffinity: &corev1.VolumeNodeAffinity{Required: &corev1.NodeSelector{
-+			NodeSelectorTerms: []corev1.NodeSelectorTerm{{MatchExpressions: []corev1.NodeSelectorRequirement{{Key: "zone", Operator: corev1.NodeSelectorOpIn, Values: []string{"a"}}}}},
-+		}}},
-+	}
-+	pvc := &corev1.PersistentVolumeClaim{
-+		ObjectMeta: metav1.ObjectMeta{Name: "data", Namespace: "db"},
-+		Spec:       corev1.PersistentVolumeClaimSpec{VolumeName: "pv-1"},
-+		Status:     corev1.PersistentVolumeClaimStatus{Phase: corev1.ClaimBound},
-+	}
-+	node := &corev1.Node{ObjectMeta: metav1.ObjectMeta{Name: "n1"}, Spec: corev1.NodeSpec{Taints: []corev1.Taint{{Key: "dedicated", Value: "gpu", Effect: corev1.TaintEffectNoSchedule}}}}
-+	pod := func(name, verdict string) *corev1.Pod {
-+		return &corev1.Pod{
-+			ObjectMeta: metav1.ObjectMeta{Name: name, Namespace: "db", UID: types.UID(name)},
-+			Spec: corev1.PodSpec{Volumes: []corev1.Volume{{Name: "data", VolumeSource: corev1.VolumeSource{
-+				PersistentVolumeClaim: &corev1.PersistentVolumeClaimVolumeSource{ClaimName: "data"}}}}},
-+			Status: corev1.PodStatus{Phase: corev1.PodPending, Conditions: []corev1.PodCondition{{
-+				Type: corev1.PodScheduled, Status: corev1.ConditionFalse, Reason: corev1.PodReasonUnschedulable, Message: verdict,
-+			}}},
-+		}
-+	}
-+	if err := InitTestResourceCache(fake.NewClientset(node, pv, pvc,
-+		pod("volume", "0/2 nodes are available: 2 node(s) didn't match PersistentVolume's node affinity."),
-+		pod("tainted", "0/2 nodes are available: 1 node(s) had untolerated taint(s), 1 node(s) didn't match PersistentVolume's node affinity."),
-+	)); err != nil {
-+		t.Fatal(err)
-+	}
-+	problems := DetectSchedulingProblems(GetResourceCache(), "db")
-+
-+	const (
-+		where      = `PVC "data": PersistentVolume pv-1 only attaches on nodes with zone=a; `
-+		taintCause = "Blocking taint dedicated=gpu:NoSchedule. This Pod has no toleration for it."
-+	)
-+	for _, tt := range []struct {
-+		pod, summary, nodeCause string
-+	}{
-+		{"volume", "2 node(s) volume node-affinity conflict (0/2 nodes available)", ""},
-+		{"tainted", "1 node(s) untolerated taint, 1 node(s) volume node-affinity conflict (0/2 nodes available)", taintCause},
-+	} {
-+		p, ok := detectionFor(problems, tt.pod)
-+		if !ok {
-+			t.Fatalf("no detection for %s", tt.pod)
-+		}
-+		for _, caller := range []struct {
-+			reads          []string
-+			message, cause string
-+		}{
-+			{nil, tt.summary, ""},
-+			{[]string{"nodes"}, tt.summary, tt.nodeCause},
-+			{[]string{"persistentvolumes"}, where + tt.summary, ""},
-+			{[]string{"nodes", "persistentvolumes"}, where + tt.summary, tt.nodeCause},
-+		} {
-+			got := told(p, caller.reads...)
-+			if got == nil || got.Message != caller.message || got.Cause != caller.cause || got.Action != p.Action {
-+				t.Errorf("%s with %v: got %+v, want message %q cause %q", tt.pod, caller.reads, got, caller.message, caller.cause)
-+			}
-+		}
-+	}
-+}
-+
- func TestDetectPostBindProblems_NodeMachineTypeRequiresListNodes(t *testing.T) {
- 	defer ResetTestState()
- 	now := time.Now()
-```
-
-**File**: `internal/k8s/detect_scheduling_taint_karpenter_test.go` (modified, +2/-2)
-```diff
-@@ -180,8 +180,8 @@ func TestDetectSchedulingProblems_BlockingTaintBesidePinnedNodePool(t *testing.T
- 			if tt.wantAction != "" && p.Action != tt.wantAction {
- 				t.Errorf("Action\n got  %q\n want %q", p.Action, tt.wantAction)
- 			}
--			if p.Degraded == nil || p.Degraded.Cause != tt.wantDegCause {
--				t.Errorf("Degraded = %+v, want cause %q", p.Degraded, tt.wantDegCause)
-+			if denied := told(p); p.Degraded == nil || denied == nil || denied.Cause != tt.wantDegCause {
-+				t.Errorf("denied form = %+v, want cause %q", denied, tt.wantDegCause)
- 			}
- 			nodesRead := false
- 			for _, r := range p.RequiredReads {
-```
-
-**File**: `internal/k8s/detect_scheduling_taint_test.go` (modified, +1/-1)
-```diff
-@@ -206,7 +206,7 @@ func TestDetectSchedulingProblems_BlockingTaintCause(t *testing.T) {
- 			if p.Cause != want {
- 				t.Errorf("Cause = %q, want %q", p.Cause, want)
- 			}
--			if len(p.RequiredReads) != 1 || p.RequiredReads[0].Resource != "nodes" || p.Degraded == nil || p.Degraded.Cause != "" {
-+			if len(p.RequiredReads) != 1 || p.RequiredReads[0].Resource != "nodes" || told(p) == nil || told(p).Cause != "" {
- 				t.Errorf("RequiredReads = %+v, Degraded = %+v: a caller without node access must not see the Node's taint", p.RequiredReads, p.Degraded)
- 			}
- 			return
-```
-
-**File**: `internal/k8s/detect_scheduling_volume.go` (modified, +12/-0)
-```diff
-@@ -238,6 +238,18 @@ func (vp *volumePlacement) lead() string {
- 	return msg
+ /** What a usage bar shows, for measuring: "used / limit" and a percentage, or a bare usage and a tag. */
+-export type UsageLabel = { used: string; total: string; percent: string } | { usage: string; tag: string }
++export type UsageLabel = ({ used: string; total: string; percent: string } | { usage: string; tag: string }) & { mark?: boolean }
+ 
+ /** Width of a usage bar's label, as ResourceBar and the no-limit cell lay it out. */
+ export function usageLabelWidth(label: UsageLabel | null, measure: MeasureText): number {
+   if (!label) return measure('-', 'body')
+-  if ('usage' in label) return measure(label.usage, 'monoSm') + 6 + measure(label.tag, 'tiny')
+-  return measure(`${label.used} / ${label.total}`, 'monoXs') + 4 + measure(label.percent, 'mono10')
++  const gap = 'usage' in label ? 6 : 4
++  const mark = label.mark ? gap + 12 : 0
++  if ('usage' in label) return measure(label.usage, 'monoSm') + gap + measure(label.tag, 'tiny') + mark
++  return measure(`${label.used} / ${label.total}`, 'monoXs') + gap + measure(label.percent, 'mono10') + mark
  }
  
-+// withoutPersistentVolume keeps what the claim and the namespace's workloads
-+// show: the rollout deadlock, without where the volume attaches. Nil when the
-+// PersistentVolume was the only evidence.
-+func (vp *volumePlacement) withoutPersistentVolume() *volumePlacement {
-+	if vp == nil || vp.holderPod == "" {
-+		return nil
-+	}
-+	claimOnly := *vp
-+	claimOnly.pv, claimOnly.terms = "", nil
-+	return &claimOnly
-+}
-+
- func (vp *volumePlacement) deadlockAction() string {
- 	return fmt.Sprintf("Deployment %s uses RollingUpdate, so the old pod keeps the volume until this pod is Ready, and this pod can't be placed where the volume attaches. "+
- 		"Set strategy: Recreate (the usual fix for a single-replica %s workload), or scale ReplicaSet %s to 0. "+
+ /**
 ```
 
-**File**: `internal/mcp/scheduling_volume_access_test.go` (added, +70/-0)
+**File**: `packages/k8s-ui/src/components/ui/ResourceBar.test.tsx` (modified, +6/-1)
 ```diff
-@@ -0,0 +1,70 @@
-+package mcp
+@@ -1,6 +1,6 @@
+ import { describe, expect, it } from 'vitest'
+ import { renderToStaticMarkup } from 'react-dom/server'
+-import { ResourceBar } from './ResourceBar'
++import { ResourceBar, UTILIZATION_DANGER_PERCENT } from './ResourceBar'
+ 
+ describe('ResourceBar', () => {
+   it('renders a positioned, accessible marker when markerPercent is in (0, 100]', () => {
+@@ -58,4 +58,9 @@ describe('ResourceBar', () => {
+     expect(html).toContain('width:100%')
+     expect(html).toContain('110%')
+   })
 +
-+import (
-+	"encoding/json"
-+	"fmt"
-+	"strings"
-+	"testing"
++  it('turns utilization bars red strictly above UTILIZATION_DANGER_PERCENT', () => {
++    expect(renderToStaticMarkup(<ResourceBar used="85Mi" total="100Mi" percent={UTILIZATION_DANGER_PERCENT} />)).toContain('bg-yellow-500')
++    expect(renderToStaticMarkup(<ResourceBar used="86Mi" total="100Mi" percent={UTILIZATION_DANGER_PERCENT + 0.1} />)).toContain('bg-red-500')
++  })
+ })
+```
+
+**File**: `packages/k8s-ui/src/components/ui/ResourceBar.tsx` (modified, +31/-14)
+```diff
+@@ -23,6 +23,8 @@ interface ResourceBarProps {
+    *  Under "quiet" the marker itself turns amber at ≥95% — a cluster whose
+    *  requests are at capacity is full to the scheduler even when usage is low. */
+   markerPercent?: number
++  /** A small icon right after the numbers. Stacked layout only. */
++  mark?: ReactNode
+   /** Optional tooltip content shown on hover */
+   tooltip?: ReactNode
+   /** The tooltip as plain text. Lets the keyboard reach a stacked bar's tooltip. */
+@@ -35,14 +37,16 @@ interface ResourceBarProps {
+   label?: string
+ }
+ 
++export const UTILIZATION_DANGER_PERCENT = 85
 +
-+	"github.com/modelcontextprotocol/go-sdk/mcp"
-+	corev1 "k8s.io/api/core/v1"
-+	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
-+	"k8s.io/client-go/kubernetes/fake"
-+
-+	"github.com/skyhook-io/radar/internal/k8s"
-+	pkgauth "github.com/skyhook-io/radar/pkg/auth"
-+)
-+
-+func TestDiagnoseNamesVolumePlacementOnlyToPersistentVolumeReaders(t *testing.T) {
-+	const verdict = "0/2 nodes are available: 1 node(s) didn't match Pod's node affinity/selector, 1 node(s) didn't match PersistentVolume's node affinity."
-+	if err := k8s.InitTestResourceCache(fake.NewClientset(
-+		&corev1.Namespace{ObjectMeta: metav1.ObjectMeta{Name: "db"}},
-+		&corev1.Node{ObjectMeta: metav1.ObjectMeta{Name: "n1", Labels: map[string]string{"pool": "node-label"}}},
-+		&corev1.PersistentVolume{ObjectMeta: metav1.ObjectMeta{Name: "pv-1"},
-+			Spec: corev1.PersistentVolumeSpec{NodeAffinity: &corev1.VolumeNodeAffinity{Required: &corev1.NodeSelector{
-+				NodeSelectorTerms: []corev1.NodeSelectorTerm{{MatchExpressions: []corev1.NodeSelectorRequirement{{Key: "zone", Operator: corev1.NodeSelectorOpIn, Values: []string{"volume-zone"}}}}},
-+			}}}},
-+		&corev1.PersistentVolumeClaim{ObjectMeta: metav1.ObjectMeta{Name: "data", Namespace: "db"},
-+			Spec: corev1.PersistentVolumeClaimSpec{VolumeName: "pv-1"}, Status: corev1.PersistentVolumeClaimStatus{Phase: corev1.ClaimBound}},
-+		&corev1.Pod{ObjectMeta: metav1.ObjectMeta{Name: "pinned", Namespace: "db", UID: "pinned"},
-+			Spec: corev1.PodSpec{SchedulerName: "volcano", NodeSelector: map[string]string{"pool": "absent"},
-+				Volumes: []corev1.Volume{{Name: "data", VolumeSource: corev1.VolumeSource{PersistentVolumeClaim: &corev1.PersistentVolumeClaimVolumeSource{ClaimName: "data"}}}}},
-+			Status: corev1.PodStatus{Phase: corev1.PodPending, Conditions: []corev1.PodCondition{{
-+				Type: corev1.PodScheduled, Status: corev1.ConditionFalse, Reason: corev1.PodReasonUnschedulable, Message: verdict,
-+			}}}},
-+	)); err != nil {
-+		t.Fatal(err)
-+	}
-+	k8s.PublishTestConnectionStatus(k8s.ConnectionStatus{State: k8s.StateConnected, Context: "fake-test"})
-+	t.Cleanup(k8s.ResetTestState)
-+	t.Cleanup(invalidateTestPermCache)
-+
-+	for _, nodes := range []bool{false, true} {
-+		for _, volumes := range []bool{false, true} {
-+			username := fmt.Sprintf("nodes-%v-volumes-%v", nodes, volumes)
-+			t.Run(username, func(t *testing.T) {
-+				perms := &pkgauth.UserPermissions{AllowedNamespaces: []string{"db"}}
-+				perms.SetCanI("list", "", "nodes", "", nodes)
-+				perms.SetCanI("list", "", "persistentvolumes", "", volumes)
-+				seedTestPermCache(username, nil, perms)
-+				ctx := pkgauth.ContextWithUser(t.Context(), &pkgauth.User{Username: username})
-+				res, _, err := handleDiagnose(ctx, &mcp.CallToolRequest{}, testDiagnoseInput("pod", "db", "pinned"))
-+				if err != nil {
-+					t.Fatal(err)
-+				}
-+				var out diagnoseResponse
-+				if err := json.Unmarshal([]byte(res.Content[0].(*mcp.TextContent).Text), &out); err != nil {
-+					t.Fatal(err)
-+				}
-+				if len(out.StartupBlockers) != 1 || len(out.RelatedIssues) != 1 {
-+					t.Fatalf("blockers=%+v related=%+v, want one of each", out.StartupBlockers, out.RelatedIssues)
-+				}
-+				for surface, message := range map[string]string{"startupBlockers": out.StartupBlockers[0].Message, "relatedIssues": out.RelatedIssues[0].Message} {
-+					if !strings.Contains(message, "0/2 nodes available") || strings.Contains(message, "node-label") != nodes || strings.Contains(message, "volume-zone") != volumes {
-+						t.Errorf("%s: %q", surface, message)
-+					}
-+				}
-+			})
-+		}
-+	}
+ function getBarColor(percent: number, scheme: ColorScheme): string {
+   if (scheme === 'count') {
+     return percent > 90 ? 'bg-yellow-500' : 'bg-blue-500'
+   }
+   if (scheme === 'quiet') {
+     return percent >= 90 ? 'bg-amber-500' : 'bg-emerald-400'
+   }
+-  if (percent > 85) return 'bg-red-500'
++  if (percent > UTILIZATION_DANGER_PERCENT) return 'bg-red-500'
+   if (percent > 60) return 'bg-yellow-500'
+   return 'bg-green-500'
+ }
+@@ -52,23 +56,20 @@ function getMarkerColor(markerPercent: number, scheme: ColorScheme): string {
+   return 'bg-theme-text-primary/85'
+ }
+ 
+-export function ResourceBar({
+-  used,
+-  total,
++/** The bar alone. `percent` undefined draws an empty track; `dashed` marks a part without a ceiling. */
++export function ResourceTrack({
+   percent,
+   colorScheme = 'utilization',
+   markerPercent,
+-  tooltip,
+-  tooltipLabel,
+-  layout = 'stacked',
+-  label,
+-}: ResourceBarProps) {
++  thin,
++  dashed,
++  className,
++}: Pick<ResourceBarProps, 'percent' | 'colorScheme' | 'markerPercent'> & { thin?: boolean; dashed?: boolean; className?: string }) {
+   const clampedPercent = percent !== undefined && Number.isFinite(percent) ? Math.max(0, Math.min(percent, 100)) : 0
+   const hasMarker = markerPercent != null && Number.isFinite(markerPercent) && markerPercent > 0 && markerPercent <= 100
+-
+-  const track = (
+-    <div className={clsx('relative', layout === 'inline' && 'min-w-16 flex-1')}>
+-      <div className={clsx('rounded-full border border-theme-border bg-theme-elevated overflow-hidden', layout === 'inline' ? 'h-1' : 'h-1.5')}>
++  return (
++    <div className={clsx('relative', className)}>
++      <div className={clsx('rounded-full border border-theme-border overflow-hidden', dashed ? 'border-dashed' : 'bg-theme-elevated', thin ? 'h-1' : 'h-1.5')}>
+         <div
+           className={clsx('h-full rounded-full transition-[width] duration-300 ease-out', getBarColor(clampedPercent, colorScheme))}
+           style={{ width: `${clampedPercent}%` }}
+@@ -80,14 +81,29 @@ export function ResourceBar({
+           data-marker-percent={markerPercent}
+           className={clsx(
+             'pointer-events-none absolute w-[2px] rounded-full ring-1 ring-theme-surface/80',
+-            layout === 'inline' ? '-top-[1px] h-[calc(100%+2px)]' : '-top-[2px] h-[calc(100%+4px)]',
++            thin ? '-top-[1px] h-[calc(100%+2px)]' : '-top-[2px] h-[calc(100%+4px)]',
+             getMarkerColor(markerPercent, colorScheme),
+           )}
+           style={{ left: `clamp(0px, calc(${markerPercent}% - 1px), calc(100% - 2px))` }}
+         />
+       )}
+     </div>
+   )
 +}
++
++export function ResourceBar({
++  used,
++  total,
++  percent,
++  colorScheme = 'utilization',
++  markerPercent,
++  mark,
++  tooltip,
++  tooltipLabel,
++  layout = 'stacked',
++  label,
++}: ResourceBarProps) {
++  const track = <ResourceTrack percent={percent} colorScheme={colorScheme} markerPercent={markerPercent} thin={layout === 'inline'} className={layout === 'inline' ? 'min-w-16 flex-1' : undefined} />
+ 
+   const bar =
+     layout === 'inline' ? (
+@@ -107,6 +123,7 @@ export function ResourceBar({
+           <span className="text-xs font-mono text-theme-text-secondary truncate">
+             {used} / {total}
+           </span>
++          {mark && <span className="mr-auto shrink-0 self-center">{mark}</span>}
+           {percent !== undefined && (
+             <span className="text-[10px] font-mono text-theme-text-tertiary shrink-0">
+               {Math.round(percent)}%
 ```
 
 ---
 
-### Incident Patch 3: `531df632` (2026-12-24)
-**Commit Message**: fix(portforward): detect gone pods, reconnect service forwards, and report cause (#3246)
+### Incident Patch 3: `b59c6256` (2026-12-26)
+**Commit Message**: fix(health): skip ReadinessProbeFailed until the startup probe passes (#3486)
 
 ## Description
 
-Port-forward sessions in `internal/server/portforward.go` previously ran
-a single `client-go` `ForwardPorts()` attempt with `errOut` discarded to
-`io.Discard`. When the backing Pod was deleted or replaced,
-`ForwardPorts()` stayed idle until the next client connection failed,
-leaving the session reported as `running`, then rewrote `lost
-connection` into `"Lost connection to pod - port <N> may not be
-available"` and never reconnected.
+A container with both a `startupProbe` and a `readinessProbe` that takes
+more than five minutes to start is no longer reported as
+`ReadinessProbeFailed`. The kubelet runs no readiness probe until the
+startup probe passes, so the warning blamed a probe that had not run.
 
-This change fixes all three issues:
+### Why
 
-- **Immediate Pod lifecycle detection:** Each tunnel attempt subscribes
-to Radar's typed informer observer
-(`k8s.ResourceCache.SubscribeObservedChanges`) for its bound
-`(namespace, podName)`. When the Pod is deleted, enters termination
-(`DeletionTimestamp != nil`), or exits (`Failed`/`Succeeded`), the
-current attempt is torn down immediately instead of waiting for the next
-client request. Pod-direct forwards transition straight to `error` with
-the Pod cause; Service-backed forwards transition to `reconnecting`.
-- **Automatic Service reconnection with exponential backoff:** Once a
-Service-backed forward (`Service
+`podHasReadinessProbeFailure` in `pkg/health/reasons.go` flags a Running
+pod that has been Ready=False for five minutes when an unready, running
+container has a readiness probe. It never read
+`ContainerStatus.Started`, so a slow start (the issue's case: `started:
+false`, only "Startup probe failed" events) produced the warning and a
+degraded pod level. The Pods list's Degraded filter
+(`runningPodNotReadyCounts` in k8s-ui) mirrors the same check.
 
-**File**: `go.mod` (modified, +1/-1)
+### Changes
+
+The fix has to land in three places, because the server count, the Pods
+list rows and the k8s-ui filter each make this decision:
+
+- `pkg/health/reasons.go`: skip a container that has a startup probe and
+has not started (`Started` nil or false). A container whose startup
+probe passed is checked as before.
+- `packages/k8s-ui/.../resource-utils.ts`: the same con
+
+**File**: `internal/server/resource_summary_typed.go` (modified, +9/-0)
 ```diff
-@@ -20,6 +20,7 @@ require (
- 	github.com/evanphx/json-patch v5.9.11+incompatible
- 	github.com/go-chi/chi/v5 v5.5.0
- 	github.com/go-chi/cors v1.2.2
-+	github.com/go-logr/logr v1.4.4
- 	github.com/godbus/dbus/v5 v5.2.4
- 	github.com/gofrs/flock v0.13.2
- 	github.com/google/cel-go v0.31.0
-@@ -117,7 +118,6 @@ require (
- 	github.com/go-errors/errors v1.5.1 // indirect
- 	github.com/go-gorp/gorp/v3 v3.1.0 // indirect
- 	github.com/go-jose/go-jose/v4 v4.1.6 // indirect
--	github.com/go-logr/logr v1.4.4 // indirect
- 	github.com/go-ole/go-ole v1.3.0 // indirect
- 	github.com/go-openapi/jsonpointer v1.0.2 // indirect
- 	github.com/go-openapi/jsonreference v1.0.2 // indirect
+@@ -127,6 +127,8 @@ type podRowContainer struct {
+ 	Name string `json:"name"`
+ 	// Presence alone distinguishes probe-confirmed OOM recovery from a ready process.
+ 	ReadinessProbe *struct{} `json:"readinessProbe,omitempty"`
++	// Presence alone: the readiness probe runs only after the startup probe passes.
++	StartupProbe *struct{} `json:"startupProbe,omitempty"`
+ 	// RestartPolicy is the native-sidecar marker — dropping it would
+ 	// silently mis-badge sidecar crash loops in podCrashHistoryLevel.
+ 	RestartPolicy *corev1.ContainerRestartPolicy `json:"restartPolicy,omitempty"`
+@@ -162,6 +164,7 @@ type podRowContainerStatus struct {
+ 	State        *corev1.ContainerState `json:"state,omitempty"`
+ 	LastState    *corev1.ContainerState `json:"lastState,omitempty"`
+ 	Ready        bool                   `json:"ready"`
++	Started      *bool                  `json:"started,omitempty"`
+ 	RestartCount int32                  `json:"restartCount"`
+ }
+ 
+@@ -200,6 +203,9 @@ func summaryContainers(containers []corev1.Container, withRestartPolicy, keepRea
+ 		if keepReadinessProbe && c.ReadinessProbe != nil {
+ 			row.ReadinessProbe = &struct{}{}
+ 		}
++		if keepReadinessProbe && c.StartupProbe != nil {
++			row.StartupProbe = &struct{}{}
++		}
+ 		if withRestartPolicy {
+ 			row.RestartPolicy = c.RestartPolicy
+ 		}
+@@ -262,6 +268,9 @@ func summaryContainerStatuses(statuses []corev1.ContainerStatus) []podRowContain
+ 			Ready:        cs.Ready,
+ 			RestartCount: cs.RestartCount,
+ 		}
++		if !cs.Ready {
++			row.Started = cs.Started
++		}
+ 		if cs.State != (corev1.ContainerState{}) {
+ 			row.State = &cs.State
+ 		}
 ```
 
-**File**: `internal/server/portforward.go` (modified, +627/-84)
+**File**: `internal/server/resource_summary_typed_test.go` (modified, +35/-0)
 ```diff
-@@ -16,12 +16,17 @@ import (
- 	"time"
+@@ -363,3 +363,38 @@ func TestPodSummaryKeepsReadinessGateEvidence(t *testing.T) {
+ 		t.Fatalf("OOM-recovered row lost its probe: %s", raw)
+ 	}
+ }
++
++// The readiness probe runs only after the startup probe passes, so an unready
++// row keeps both the startup probe's presence and whether it has passed.
++func TestPodSummaryKeepsStartupProbeEvidence(t *testing.T) {
++	notStarted := false
++	p := &corev1.Pod{
++		Spec: corev1.PodSpec{Containers: []corev1.Container{{
++			Name:           "app",
++			StartupProbe:   &corev1.Probe{ProbeHandler: corev1.ProbeHandler{Exec: &corev1.ExecAction{Command: []string{"cat", "/tmp/ready"}}}},
++			ReadinessProbe: &corev1.Probe{ProbeHandler: corev1.ProbeHandler{Exec: &corev1.ExecAction{Command: []string{"cat", "/tmp/ready"}}}},
++		}}},
++		Status: corev1.PodStatus{
++			Conditions:        []corev1.PodCondition{{Type: corev1.PodReady, Status: corev1.ConditionFalse, LastTransitionTime: metav1.Unix(1700000000, 0)}},
++			ContainerStatuses: []corev1.ContainerStatus{{Name: "app", Started: &notStarted, State: corev1.ContainerState{Running: &corev1.ContainerStateRunning{}}}},
++		},
++	}
++	raw, err := json.Marshal(summarizePodRow(p))
++	if err != nil {
++		t.Fatal(err)
++	}
++	if !bytes.Contains(raw, []byte(`"startupProbe":{}`)) || !bytes.Contains(raw, []byte(`"started":false`)) || bytes.Contains(raw, []byte("/tmp/ready")) {
++		t.Fatalf("unready row needs startup probe presence and started, without the probe body: %s", raw)
++	}
++	// A ready pod pays for neither.
++	started := true
++	p.Status.Conditions[0].Status = corev1.ConditionTrue
++	p.Status.ContainerStatuses[0].Ready, p.Status.ContainerStatuses[0].Started = true, &started
++	raw, err = json.Marshal(summarizePodRow(p))
++	if err != nil {
++		t.Fatal(err)
++	}
++	if bytes.Contains(raw, []byte("startupProbe")) || bytes.Contains(raw, []byte(`"started":`)) {
++		t.Fatalf("ready row pays for unused startup evidence: %s", raw)
++	}
++}
+```
+
+**File**: `packages/k8s-ui/src/components/resources/pod-degraded-category.test.ts` (modified, +8/-0)
+```diff
+@@ -16,8 +16,15 @@ const probed = (notReadyFor: number) => ({
+   status: { ...running({ ready: false }).status, conditions: [{ type: 'Ready', status: 'False', lastTransitionTime: ago(notReadyFor) }] },
+ })
  
- 	"github.com/go-chi/chi/v5"
-+	"github.com/go-logr/logr"
- 	corev1 "k8s.io/api/core/v1"
-+	apierrors "k8s.io/apimachinery/pkg/api/errors"
- 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
- 	"k8s.io/apimachinery/pkg/labels"
-+	"k8s.io/apimachinery/pkg/types"
- 	"k8s.io/apimachinery/pkg/util/intstr"
-+	"k8s.io/apimachinery/pkg/util/wait"
- 	"k8s.io/client-go/kubernetes/scheme"
- 	"k8s.io/client-go/tools/portforward"
-+	"k8s.io/klog/v2"
++const startupProbed = (started: boolean) => ({
++  ...running({ ready: false, started }),
++  spec: { nodeName: 'n1', containers: [{ name: 'app', startupProbe: { exec: { command: ['cat', '/tmp/ready'] } }, readinessProbe: { exec: { command: ['cat', '/tmp/ready'] } } }] },
++  status: { ...running({ ready: false, started }).status, conditions: [{ type: 'Ready', status: 'False', lastTransitionTime: ago(10) }] },
++})
++
+ const degraded = {
+   'running, its readiness probe failing for six minutes': probed(6),
++  'running, its readiness probe failing after its startup probe passed': startupProbed(true),
+   'pending past the startup grace with no container problem yet': { metadata: { name: 'p', creationTimestamp: ago(7) }, spec: { nodeName: 'n1' }, status: { phase: 'Pending' } },
+   'unschedulable past the grace': { metadata: { name: 'p', creationTimestamp: ago(7) }, spec: {}, status: { phase: 'Pending', conditions: [{ type: 'PodScheduled', status: 'False', reason: 'Unschedulable' }] } },
+   'on a lost node (phase Unknown)': { metadata: { name: 'p', creationTimestamp: ago(60) }, spec: { nodeName: 'n1' }, status: { phase: 'Unknown' } },
+@@ -29,6 +36,7 @@ const notDegraded = {
+   healthy: running({}),
+   'running, its readiness probe failing for one minute (still rolling out)': probed(1),
+   'running, a container not ready with no readiness probe': running({ ready: false }),
++  'running, its startup probe not passed yet, so the readiness probe has not run': startupProbed(false),
+   'crash looping (counted as failing)': running({ ready: false, restartCount: 9, state: { waiting: { reason: 'CrashLoopBackOff' } } }),
+   'failed (counted as failing)': { metadata: { name: 'p', creationTimestamp: ago(60) }, spec: {}, status: { phase: 'Failed' } },
+   'pending within the grace': { metadata: { name: 'p', creationTimestamp: ago(1) }, spec: { nodeName: 'n1' }, status: { phase: 'Pending' } },
+```
+
+**File**: `packages/k8s-ui/src/components/resources/resource-utils.ts` (modified, +2/-1)
+```diff
+@@ -140,7 +140,8 @@ function runningPodNotReadyCounts(pod: any): boolean {
+   const notReadyCondition = (pod.status?.conditions || []).find((c: any) => (c.type === 'Ready' || c.type === 'ContainersReady') && c.status === 'False')
+   const since = Date.parse(notReadyCondition?.lastTransitionTime || pod.metadata?.creationTimestamp)
+   const notReadyLongEnough = !!notReadyCondition && (!Number.isFinite(since) || now - since >= CRASH_SETTLE_MS)
+-  const probeFailing = notReadyLongEnough && statuses.some((cs) => !cs.ready && cs.state?.running && containers.some((c) => c.name === cs.name && c.readinessProbe))
++  // The kubelet runs no readiness probe until the startup probe passes.
++  const probeFailing = notReadyLongEnough && statuses.some((cs) => !cs.ready && cs.state?.running && containers.some((c) => c.name === cs.name && c.readinessProbe && (!c.startupProbe || cs.started === true)))
+   const thrashing = statuses.some((cs) => {
+     if ((cs.restartCount ?? 0) <= HIGH_RESTART_THRESHOLD || cs.ready) return false
+     if (cs.state?.waiting) return true
+```
+
+**File**: `pkg/health/pod_test.go` (modified, +42/-0)
+```diff
+@@ -18,6 +18,7 @@ func TestPodGoldenVectors(t *testing.T) {
+ 	now := time.Date(2026, 6, 25, 12, 0, 0, 0, time.UTC)
+ 	old := metav1.NewTime(now.Add(-10 * time.Minute))
+ 	recent := metav1.NewTime(now.Add(-1 * time.Minute))
++	started, notStarted := true, false
  
- 	"k8s.io/client-go/kubernetes"
- 	"k8s.io/client-go/rest"
-@@ -44,21 +49,56 @@ type PortForwardSession struct {
- 	ServicePort   int       `json:"servicePort,omitempty"` // Original service port the user picked, when service-resolved (PodPort holds the resolved container port)
- 	Scheme        string    `json:"scheme,omitempty"`      // "https", "http", "tcp" (known not HTTP), or "" if unknown
- 	StartedAt     time.Time `json:"startedAt"`
--	Status        string    `json:"status"` // "running", "stopped", "error"
-+	Status        string    `json:"status"` // "starting", "running", "reconnecting", "stopped", "error"
- 	Error         string    `json:"error,omitempty"`
- 
- 	admissionID string
- 	cancel      context.CancelFunc
- 	stopCh      chan struct{}
- 	restConfig  *rest.Config         // impersonated or shared config
- 	k8sClient   kubernetes.Interface // impersonated or shared client
-+	conn        *k8s.Connection      // the admitted connection, whose cache reports Pod changes
-+	podUID      types.UID            // the forwarded Pod's incarnation; a same-name replacement is another Pod
+ 	cases := []struct {
+ 		name       string
+@@ -208,6 +209,47 @@ func TestPodGoldenVectors(t *testing.T) {
+ 			},
+ 			wantLevel: LevelHealthy,
+ 		},
++		{
++			name: "readiness probe not run yet while the startup probe has not passed is healthy",
++			pod: &corev1.Pod{
++				ObjectMeta: metav1.ObjectMeta{CreationTimestamp: old},
++				Spec: corev1.PodSpec{Containers: []corev1.Container{{
++					Name: "app", StartupProbe: &corev1.Probe{}, ReadinessProbe: &corev1.Probe{},
++				}}},
++				Status: corev1.PodStatus{
++					Phase: corev1.PodRunning,
++					Conditions: []corev1.PodCondition{{
++						Type: corev1.PodReady, Status: corev1.ConditionFalse, LastTransitionTime: old,
++					}},
++					ContainerStatuses: []corev1.ContainerStatus{{
++						Name: "app", Ready: false, Started: &notStarted,
++						State: corev1.ContainerState{Running: &corev1.ContainerStateRunning{StartedAt: old}},
++					}},
++				},
++			},
++			wantLevel: LevelHealthy,
++		},
++		{
++			name: "readiness probe failing after the startup probe passed is degraded",
++			pod: &corev1.Pod{
++				ObjectMeta: metav1.ObjectMeta{CreationTimestamp: old},
++				Spec: corev1.PodSpec{Containers: []corev1.Container{{
++					Name: "app", StartupProbe: &corev1.Probe{}, ReadinessProbe: &corev1.Probe{},
++				}}},
++				Status: corev1.PodStatus{
++					Phase: corev1.PodRunning,
++					Conditions: []corev1.PodCondition{{
++						Type: corev1.PodReady, Status: corev1.ConditionFalse, LastTransitionTime: old,
++					}},
++					ContainerStatuses: []corev1.ContainerStatus{{
++						Name: "app", Ready: false, Started: &started,
++						State: corev1.ContainerState{Running: &corev1.ContainerStateRunning{StartedAt: old}},
++					}},
++				},
++			},
++			wantLevel:  LevelDegraded,
++			wantReason: "ReadinessProbeFailed",
++		},
+ 		{
+ 			name: "recovered: high restart count but now ready and stable is healthy",
+ 			pod: &corev1.Pod{Status: corev1.PodStatus{
+```
+
+**File**: `pkg/health/reasons.go` (modified, +13/-0)
+```diff
+@@ -163,6 +163,15 @@ func containerHasReadinessProbe(containers []corev1.Container, name string) bool
+ 	return false
  }
  
-+const (
-+	defaultPortForwardBackoffInitial = 1 * time.Second
-+	defaultPortForwardBackoffMax     = 30 * time.Second
-+	portForwardErrBufLimit           = 4096
-+	// An API server that is starting up answers forbidden until its
-+	// authorizer is ready, so a denial ends a reconnecting forward only once
-+	// it repeats.
-+	portForwardMaxDenials = 3
-+	// A refused connection ends a Service forward once the Pod is ready and its
-+	// containers have run this long. Before that the app may still be starting,
-+	// and a container without a readiness probe is ready from its first moment.
-+	portForwardAppStartGrace = 60 * time.Second
-+	// A container that just crashed still reads ready and long-running until the
-+	// kubelet reports it, so a refusal is judged only after this wait.
-+	defaultPortForwardRefusalWait = 5 * time.Second
-+	// The cluster client has no request timeout, so a reconnect lookup through
-+	// a proxy that never answers would otherwise stall the forward for good.
-+	portForwardLookupTimeout = 15 * time.Second
-+	// Neither port-forward upgrade path bounds the wait for the upgrade
-+	// response, so an attempt that isn't ready by then is abandoned.
-+	defaultPortForwardReadyTimeout = 30 * time.Second
-+)
++func containerHasStartupProbe(containers []corev1.Container, name string) bool {
++	for i := range containers {
++		if containers[i].Name == name {
++			return containers[i].StartupProbe != nil
++		}
++	}
++	return false
++}
 +
-+var errPortForwardReadyTimeout = errors.New("timed out waiting for the port-forward connection")
-+
-+type portForwardRunner func(ctx context.Context, session PortForwardSession, stopCh <-chan struct{}, readyCh chan struct{}, errOut io.Writer) error
-+
- // PortForwardManager manages active port forward sessions
- type PortForwardManager struct {
--	sessions map[string]*PortForwardSession
--	mu       sync.RWMutex
--	nextID   int
-+	sessions            map[string]*PortForwardSession
-+	mu                  sync.RWMutex
-+	nextID              int
-+	runForward          portForwardRunner
-+	subscribePodChanges func(k8s.ResourceObserver) func()
-+	backoffInitial      time.Duration
-+	backoffMax          time.Duration
-+	refusalWait         time.Duration
-+	readyTimeout        time.Duration
- }
- 
- func newPortForwardManager() *PortForwardManager {
-@@ -79,7 +119,7 @@ func (m *PortForwardManager) countForAdmission(admissionID string) int {
- 	defer m.mu.RUnlock()
- 	count := 0
- 	for _, session := range m.sessions {
--		if session.admissionID == admissionID && (session.Status == "starting" || session.Status == "running") {
-+		if session.admissionID == admissionID && (session.Status == "starting" || session.Status == "running" || session.Status == "reconnecting") {
- 			count++
+ func restartableInitContainer(pod *corev1.Pod, name string) bool {
+ 	for i := range pod.Spec.InitContainers {
+ 		c := &pod.Spec.InitContainers[i]
+@@ -297,6 +306,10 @@ func podHasReadinessProbeFailure(pod *corev1.Pod, now time.Time) bool {
+ 		if cs.Ready || cs.State.Running == nil {
+ 			continue
  		}
- 	}
-@@ -103,15 +143,15 @@ func (m *PortForwardManager) listForAdmission(admissionID string) []*PortForward
- }
- 
- // holdsLocalPort reports whether a live forward owns the local port,
--// including one still starting that has not bound it yet.
-+// including one that is starting or reconnecting and has not bound it yet.
- func (m *PortForwardManager) holdsLocalPort(port int) bool {
- 	if m == nil {
- 		return false
- 	}
- 	m.mu.RLock()
- 	defer m.mu.RUnlock()
- 	for _, session := range m.sessions {
--		if session.LocalPort == port && (session.Status == "starting" || session.Status == "running") {
-+		if session.LocalPort == port && (session.Status == "starting" || session.Status == "running" || session.Status == "reconnecting") {
++		// The kubelet runs no readiness probe until the startup probe passes.
++		if (cs.Started == nil || !*cs.Started) && containerHasStartupProbe(pod.Spec.Containers, cs.Name) {
++			continue
++		}
+ 		if containerHasReadinessProbe(pod.Spec.Containers, cs.Name) {
  			return true
  		}
- 	}
-@@ -229,7 +269,10 @@ func (m *PortForwardManager) finishStart(sessionID string) (*PortForwardSession,
- 		return nil, errors.New(session.Error)
- 	}
- 
--	session.Status = "running"
-+	
-```
-
-**File**: `internal/server/portforward_local_port_test.go` (modified, +11/-5)
-```diff
-@@ -84,26 +84,32 @@ func TestFindLocalPortFallsBackWhenAnotherLocalAddressHoldsThePort(t *testing.T)
- 	}
- }
- 
--func TestAutoLocalPortSkipsAPortAStartingForwardHolds(t *testing.T) {
-+func TestAutoLocalPortSkipsAPortAnUnboundForwardHolds(t *testing.T) {
-+	// Neither has the port bound: one still sets up its Kubernetes connection,
-+	// the other has closed its listener and binds the same port again.
-+	for _, status := range []string{"starting", "reconnecting"} {
-+		t.Run(status, func(t *testing.T) { testAutoLocalPortSkipsAHeldPort(t, status) })
-+	}
-+}
-+
-+func testAutoLocalPortSkipsAHeldPort(t *testing.T, status string) {
- 	reserved, err := net.Listen("tcp", "127.0.0.1:0")
- 	if err != nil {
- 		t.Fatalf("reserve a free port: %v", err)
- 	}
- 	port := reserved.Addr().(*net.TCPAddr).Port
- 	_ = reserved.Close()
- 
--	// The first forward has chosen port but not bound it yet: its Kubernetes
--	// connection is still being set up.
- 	m := &PortForwardManager{sessions: map[string]*PortForwardSession{
--		"pf-1": {ID: "pf-1", LocalPort: port, Status: "starting"},
-+		"pf-1": {ID: "pf-1", LocalPort: port, Status: status},
- 	}}
- 
- 	got, err := m.autoLocalPort(port, "127.0.0.1")
- 	if err != nil {
- 		t.Fatalf("autoLocalPort(%d): %v", port, err)
- 	}
- 	if got == port {
--		t.Fatalf("autoLocalPort(%d) returned the port a starting forward holds", port)
-+		t.Fatalf("autoLocalPort(%d) returned the port a %s forward holds", port, status)
- 	}
- 
- 	m.sessions["pf-1"].Status = "stopped"
-```
-
-**File**: `internal/server/portforward_reconnect_test.go` (added, +1467/-0)
-```diff
-@@ -0,0 +1,1467 @@
-+package server
-+
-+import (
-+	"context"
-+	"errors"
-+	"fmt"
-+	"io"
-+	"net"
-+	"net/http"
-+	"net/http/httptest"
-+	"strings"
-+	"sync"
-+	"sync/atomic"
-+	"testing"
-+	"time"
-+
-+	corev1 "k8s.io/api/core/v1"
-+	apierrors "k8s.io/apimachinery/pkg/api/errors"
-+	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
-+	"k8s.io/apimachinery/pkg/runtime"
-+	"k8s.io/apimachinery/pkg/runtime/schema"
-+	"k8s.io/apimachinery/pkg/util/httpstream"
-+	"k8s.io/apimachinery/pkg/util/httpstream/spdy"
-+	"k8s.io/apimachinery/pkg/util/intstr"
-+	"k8s.io/client-go/kubernetes"
-+	"k8s.io/client-go/kubernetes/fake"
-+	"k8s.io/client-go/rest"
-+	k8stesting "k8s.io/client-go/testing"
-+
-+	"github.com/skyhook-io/radar/internal/k8s"
-+	"github.com/skyhook-io/radar/internal/portforward/forwardtest"
-+)
-+
-+type testPodHub struct {
-+	mu          sync.Mutex
-+	subscribers map[int]k8s.ResourceObserver
-+	nextID      int
-+}
-+
-+func newTestPodHub() *testPodHub {
-+	return &testPodHub{subscribers: make(map[int]k8s.ResourceObserver)}
-+}
-+
-+func (h *testPodHub) subscribe(fn k8s.ResourceObserver) func() {
-+	h.mu.Lock()
-+	id := h.nextID
-+	h.nextID++
-+	h.subscribers[id] = fn
-+	h.mu.Unlock()
-+	return func() {
-+		h.mu.Lock()
-+		delete(h.subscribers, id)
-+		h.mu.Unlock()
-+	}
-+}
-+
-+func (h *testPodHub) emit(change k8s.ResourceChange, obj any) {
-+	h.emitUpdate(change, obj, nil)
-+}
-+
-+func (h *testPodHub) emitUpdate(change k8s.ResourceChange, obj, oldObj any) {
-+	h.mu.Lock()
-+	subs := make([]k8s.ResourceObserver, 0, len(h.subscribers))
-+	for _, fn := range h.subscribers {
-+		subs = append(subs, fn)
-+	}
-+	h.mu.Unlock()
-+	for _, fn := range subs {
-+		fn(nil, change, obj, oldObj)
-+	}
-+}
-+
-+func (h *testPodHub) subscriberCount() int {
-+	h.mu.Lock()
-+	defer h.mu.Unlock()
-+	return len(h.subscribers)
-+}
-+
-+func pfReadyPod(ns, name string, labels map[string]string) *corev1.Pod {
-+	return &corev1.Pod{
-+		ObjectMeta: metav1.ObjectMeta{Namespace: ns, Name: name, Labels: labels},
-+		Status: corev1.PodStatus{
-+			Phase: corev1.PodRunning,
-+			Conditions: []corev1.PodCondition{
-+				{Type: corev1.PodReady, Status: corev1.ConditionTrue},
-+			},
-+		},
-+	}
-+}
-+
-+func podinfoService(ns, name string, port int32) *corev1.Service {
-+	return &corev1.Service{
-+		ObjectMeta: metav1.ObjectMeta{Namespace: ns, Name: name},
-+		Spec: corev1.ServiceSpec{
-+			Selector: map[string]string{"app": name},
-+			Ports: []corev1.ServicePort{
-+				{Name: "http", Port: port, TargetPort: intstr.FromInt32(port)},
-+			},
-+		},
-+	}
-+}
-+
-+func waitForSessionState(t *testing.T, m *PortForwardManager, id string, pred func(*PortForwardSession) bool) *PortForwardSession {
-+	t.Helper()
-+	deadline := time.Now().Add(3 * time.Second)
-+	for {
-+		m.mu.RLock()
-+		s, ok := m.sessions[id]
-+		var snap PortForwardSession
-+		if ok {
-+			snap = *s
-+		}
-+		m.mu.RUnlock()
-+		if ok && pred(&snap) {
-+			return &snap
-+		}
-+		if time.Now().After(deadline) {
-+			t.Fatalf("timed out waiting for session %s; last state: status=%q pod=%q error=%q", id, snap.Status, snap.PodName, snap.Error)
-+		}
-+		time.Sleep(5 * time.Millisecond)
-+	}
-+}
-+
-+func TestPortForwardPodDeletedMarksPodForwardErrorImmediately(t *testing.T) {
-+	t.Cleanup(k8s.SnapshotTestConnection())
-+	admission := admitTestConnection(t, "cluster-a")
-+	hub := newTestPodHub()
-+	tunnelStopped := make(chan struct{})
-+
-+	m := newPortForwardManager()
-+	m.subscribePodChanges = hub.subscribe
-+	m.runForward = func(_ context.Context, _ PortForwardSession, stopCh <-chan struct{}, readyCh chan struct{}, _ io.Writer) error {
-+		close(readyCh)
-+		<-stopCh
-+		close(tunnelStopped)
-+		return nil
-+	}
-+
-+	ctx, cancel := context.WithCancel(context.Background())
-+	defer cancel()
-+	session := &PortForwardSession{
-+		Namespace:     "default",
-+		PodName:       "web-1",
-+		PodPort:       8080,
-+		LocalPort:     58080,
-+		ListenAddress: "127.0.0.1",
-+		Status:        "starting",
-+		cancel:        cancel,
-+		stopCh:        make(chan struct{}),
-+		k8sClient:     fake.NewSimpleClientset(),
-+	}
-+	id, ok := m.register(session, admission)
-+	if !ok {
-+		t.Fatal("register failed")
-+	}
-+
-+	done := make(chan struct{})
-+	go func() {
-+		defer close(done)
-+		m.runSession(ctx, session)
-+	}()
-+
-+	waitForSessionState(t, m, id, func(s *PortForwardSession) bool { return s.Status == "running" })
-+
-+	hub.emit(k8s.ResourceChange{Kind: "Pod", Namespace: "default", Name: "web-1", Operation: "delete"}, nil)
-+
-+	select {
-+	case <-tunnelStopped:
-+	case <-time.After(2 * time.Second):
-+		t.Fatal("tunnel stopCh was not closed when pod was deleted")
-+	}
-+	select {
-+	case <-done:
-+	case <-time.After(2 * time.Second):
-+		t.Fatal("pod-direct session goroutine did not exit after pod deletion")
-+	}
-+
-+	got := waitForSessionState(t, m, id, func(s *PortForwardSession) bool { return s.Status == "error" })
-+	if !strings.Contains(got.Error, "web-1") || !strings.Contains(strings.ToLower(got.Error), "deleted") {
-+		t.Fatalf("error = %q, want message naming deleted pod web-1", got.Error)
-+	}
-+	if strings.Contains(got.Error, "may not be available
-```
-
-**File**: `internal/server/portforward_scheme_test.go` (modified, +1/-1)
-```diff
-@@ -65,7 +65,7 @@ func TestFindPodForServiceScheme(t *testing.T) {
- func TestValidatePodPortScheme(t *testing.T) {
- 	pod := backendPod("db", true, false)
- 	pod.Spec.Containers[0].Ports = []corev1.ContainerPort{{Name: "postgresql", ContainerPort: 5432}}
--	got, err := validatePodPort(context.Background(), fake.NewClientset(pod), "shop", "db", 5432)
-+	got, _, err := validatePodPort(context.Background(), fake.NewClientset(pod), "shop", "db", 5432)
- 	if err != nil || got != "tcp" {
- 		t.Fatalf("got %q, %v, want tcp", got, err)
- 	}
-```
-
-**File**: `internal/server/portforward_service_test.go` (modified, +2/-2)
-```diff
-@@ -65,8 +65,8 @@ func TestFindPodForServiceSkipsAPodBeingDeleted(t *testing.T) {
- 			if err != nil {
- 				t.Fatal(err)
- 			}
--			if pod != "c-ready" || port != tc.wantPort {
--				t.Fatalf("got %s:%d, want c-ready:%d", pod, port, tc.wantPort)
-+			if pod.Name != "c-ready" || port != tc.wantPort {
-+				t.Fatalf("got %s:%d, want c-ready:%d", pod.Name, port, tc.wantPort)
- 			}
- 		})
- 	}
-```
-
-**File**: `internal/server/velero_store.go` (modified, +1/-1)
-```diff
-@@ -209,7 +209,7 @@ func (s *Server) forwardToVeleroStore(ctx context.Context, conn *k8s.Connection,
- 		}
- 		return nil, failed(err)
- 	}
--	forward, err := conn.PortForwards().StartPod(ctx, portforward.OwnerVelero, target.namespace, target.name, pod, port)
-+	forward, err := conn.PortForwards().StartPod(ctx, portforward.OwnerVelero, target.namespace, target.name, pod.Name, port)
- 	if err != nil {
- 		return nil, failed(err)
- 	}
-```
-
-**File**: `web/src/components/portforward/PortForwardManager.tsx` (modified, +24/-6)
-```diff
-@@ -26,7 +26,7 @@ import { clsx } from 'clsx'
- // CSS_EASE (the shared spring curve) is intentionally NOT used for this panel —
- // its overshoot makes scale animations on small popovers look bouncy.
- // We use a custom ease-out inline instead.
--import { SEVERITY_BADGE } from '../../utils/badge-colors'
-+import { SEVERITY_BADGE, SEVERITY_DOT, SEVERITY_TEXT } from '../../utils/badge-colors'
- import { Tooltip } from '../ui/Tooltip'
- import { useToast } from '../ui/Toast'
- import { openExternal } from '../../utils/navigation'
-@@ -50,10 +50,14 @@ interface PortForwardSession {
-   /** 'tcp' means known not to be HTTP; absent means the server can't tell. */
-   scheme?: 'http' | 'https' | 'tcp'
-   startedAt: string
--  status: 'running' | 'stopped' | 'error'
-+  status: 'starting' | 'running' | 'reconnecting' | 'stopped' | 'error'
-   error?: string
- }
- 
-+// A Service forward whose Pod went away reconnects on its own; poll quickly
-+// while one is in flight so the panel shows it recover.
-+const TRANSITIONAL_POLL_MS = 2000
-+
- function sessionUrl(session: PortForwardSession): string {
-   return `${session.scheme || 'http'}://localhost:${session.localPort}`
- }
-@@ -114,7 +118,8 @@ function usePortForwardQuery(enabled: boolean) {
-     // 30s fallback poll — user mutations invalidate immediately, but out-of-band
-     // session death (pod restart, OOM kill, server-side cleanup) only surfaces on
-     // the next tick.
--    refetchInterval: 30000,
-+    refetchInterval: (query) =>
-+      query.state.data?.some((s) => s.status === 'starting' || s.status === 'reconnecting') ? TRANSITIONAL_POLL_MS : 30000,
-   })
- }
- 
-@@ -357,9 +362,12 @@ export function PortForwardIndicator() {
-   if (count === 0) return null
- 
-   const hasErrors = errorSessions.length > 0
-+  const reconnectingCount = activeSessions.filter((s) => s.status === 'reconnecting').length
-   const tooltipText = hasErrors
-     ? `${pluralize(count, 'port forward')} — ${errorSessions.length} failed`
--    : `${pluralize(count, 'active port forward')}`
-+    : reconnectingCount > 0
-+      ? `${pluralize(count, 'port forward')} — ${reconnectingCount} reconnecting`
-+      : `${pluralize(count, 'active port forward')}`
- 
-   return (
-     <Tooltip content={tooltipText} delay={150} position="bottom" disabled={isPanelOpen}>
-@@ -379,7 +387,7 @@ export function PortForwardIndicator() {
-         {/* Slightly larger than standard pill icons for visual weight as a status indicator. */}
-         <Plug className={clsx(
-           'w-5 h-5',
--          hasErrors ? 'text-red-400' : 'text-green-400'
-+          hasErrors ? 'text-red-400' : reconnectingCount > 0 ? SEVERITY_TEXT.warning : 'text-green-400'
-         )} />
-         <span className="font-mono tabular-nums">{count}</span>
-         {!isPanelOpen && hasErrors && (
-@@ -749,7 +757,9 @@ export function PortForwardPanel() {
-                     <span
-                       className={clsx(
-                         'w-2 h-2 rounded-full shrink-0 mt-[7px]',
--                        session.status === 'running' ? 'bg-green-500' : 'bg-red-500'
-+                        session.status === 'running' ? 'bg-green-500'
-+                          : session.status === 'starting' || session.status === 'reconnecting' ? SEVERITY_DOT.warning
-+                          : 'bg-red-500'
-                       )}
-                     />
-                     <Tooltip content={resourceName} delay={300} position="bottom" disabled={!isPanelOpen} wrapperClassName="min-w-0 flex-1">
-@@ -760,6 +770,9 @@ export function PortForwardPanel() {
-                     {session.status === 'error' && (
-                       <span className={clsx('badge-sm shrink-0', SEVERITY_BADGE.error)}>Failed</span>
-                     )}
-+                    {session.status === 'reconnecting' && (
-+                      <span className={clsx('badge-sm shrink-0', SEVERITY_BADGE.warning)}>Reconnecting</span>
-+                    )}
-                   </div>
-                   <div className="flex items-center gap-0.5 shrink-0">
-                     {session.status === 'running' && (
-@@ -828,6 +841,11 @@ export function PortForwardPanel() {
-                     {session.error}
-                   </div>
-                 )}
-+                {session.status === 'reconnecting' && session.error && (
-+                  <div className={clsx('text-xs bg-amber-500/10 px-2 py-1 rounded', SEVERITY_TEXT.warning)}>
-+                    {session.error}
-+                  </div>
-+                )}
- 
-                 {/* Row 3: URL (+ optional toggle) | copy + open */}
-                 {session.status === 'running' && (
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #3463** (2026-12-24): feat(sveltos): resource pages that show delivery status and why it failed (@nadaverell)
-- **PR #3461** (2026-12-24): feat(sveltos): read access to Sveltos resources, plus a demo environment (@nadaverell)
-- **PR #3459** (2026-12-24): fix(logs): live logs load the range the picker shows (@nadaverell)
-- **PR #3458** (2026-12-24): Open the right owner from timeline links (@nadaverell)
-- **PR #3456** (2026-12-25): Protect the installation namespace for in-cluster Radar Cloud agents (@hisco)
-- **PR #3455** (2026-12-24): refactor(auth): key per-person caches by the full identity (@hisco)
+- **PR #3496** (2026-12-26): Pause and resume Sveltos profiles from Radar (@nadaverell)
+- **PR #3494** (2026-12-26): Show Sveltos delivery results to AI tools through MCP (@nadaverell)
+- **PR #3493** (2026-12-26): List Sveltos profiles and their delivery results in GitOps (@nadaverell)
+- **PR #3488** (2026-12-26): Update redact to v0.4.0 (@nadaverell)
+- **PR #3487** (2026-12-26): Bump the dompurify override to 3.5.0 (@nadaverell)
+- **PR #3486** (2026-12-26): fix(health): skip ReadinessProbeFailed until the startup probe passes (@mvanhorn)
 
 ---
 
@@ -3718,31 +3127,33 @@ Service-backed forward (`Service
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. issues): don't send Pods to nodes a health monitor quarantined
+## X. Require k8s-ui 1.25.1 in radar-app, the version that shipped
 
 **RULE**:
-When implementing operations in `docs/gpus.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in skyhook-io/radar. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/publish-radar-app.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in skyhook-io/radar. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `9da0c1b4`: issues): don't send Pods to nodes a health monitor quarantined. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `df21b476`: Require k8s-ui 1.25.1 in radar-app, the version that shipped. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/gpus.md`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/publish-radar-app.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-- **Blocking GPU taint diagnosis:** When a Pod fails to schedule due to an untolerated taint (such as `nvidia.com/gpu=present:NoSchedule`), scheduling Issues and MCP `diagnose` name the blocking taint(s) and compare them against the Pod's tolerations — or name an untolerated permanent taint on a pinned Karpenter NodePool. A health monitor's quarantine taint is never something to tolerate: the Pod waits for healthy capacity, and a node NVSentinel cordoned is never something to uncordon while its fault lasts ([Health monitor faults](nodes.md#health-monitor-faults)). See [`diagnose` evidence limits](mcp.md#diagnose-evidence-limits).
+# consumers fail at build time with "has no exported member". Raise it to the next
+# patch after the latest k8s-ui tag: a floor above the version that ships makes
+# radar-app impossible to install.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-- **Blocking GPU taint diagnosis:** When a Pod fails to schedule due to an untolerated taint (such as `nvidia.com/gpu=present:NoSchedule`), scheduling Issues and MCP `diagnose` name the blocking taint(s) and compare them against the Pod's tolerations — or name an untolerated permanent taint on a pinned Karpenter NodePool. See [`diagnose` evidence limits](mcp.md#diagnose-evidence-limits).
+# consumers fail at build time with "has no exported member".
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `9da0c1b4` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `df21b476` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

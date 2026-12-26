@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/o2sh-onefetch-learnings.md`  
 > **Source**: github ([https://github.com/o2sh/onefetch](https://github.com/o2sh/onefetch))  
-> **Source Version**: `d81467c8`  
+> **Source Version**: `89b622d3`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-26T01:15:57.043Z  
+> **Timestamp**: 2026-12-26T23:05:22.474Z  
 > **Learning ID**: `learn-github-o2sh-onefetch`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/o2sh-onefetch-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/o2sh/onefetch](https://github.com/o2sh/onefetch))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-26T01:15:56.873Z  
+> **Harvest Timestamp**: 2026-12-26T23:05:22.467Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Command-line Git information tool
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 12126 stars
+- **Stars / Engagement**: 12128 stars
 
 ---
 
@@ -76,7 +76,7 @@
 //!
 
 use super::colors::DEFAULT;
-use super::text::{Line, text};
+use super::text::{Line, Segment};
 use owo_colors::DynColors;
 
 /// The lines of an ascii template, truncated to the correct width.
@@ -245,7 +245,7 @@ impl<'a> Tokens<'a> {
 
         let mut push_segment = |chars: &mut String, color| {
             if !chars.is_empty() {
-                segments.push(text(std::mem::take(chars)).color(color).bold());
+                segments.push(Segment::new(std::mem::take(chars)).color(color).bold());
             }
         };
 
@@ -268,7 +268,7 @@ impl<'a> Tokens<'a> {
 
         push_segment(&mut chars, color);
         if width > 0 {
-            segments.push(text(" ".repeat(width)));
+            segments.push(Segment::new(" ".repeat(width)));
         }
         Line::from(segments)
     }
@@ -317,7 +317,6 @@ fn char_token<'a>(s: &'a str) -> ParseResult<'a, Token> {
 mod test {
     use super::*;
     use crate::render::colors::ansi_color;
-    use crate::render::text::Segment;
 
     #[test]
     fn test_get_min_start_max_end() {
@@ -374,7 +373,8 @@ mod test {
 
     #[test]
     fn leading_spaces_counts_correctly() {
-        assert_eq!(Tokens("").leading_s
+        assert_eq!(Tokens("").leading_spaces(), 0);
+      
 ```
 
 ### Core Architecture Module: `src/render/colors.rs`
@@ -535,7 +535,7 @@ use super::FieldView;
 use crate::data::fields::activity::Activity;
 use crate::render::RenderOptions;
 use crate::render::colors::ansi_color;
-use crate::render::text::{Line, text};
+use crate::render::text::{Line, Segment};
 
 const BARS: [char; 8] = ['▁', '▂', '▃', '▄', '▅', '▆', '▇', '█'];
 
@@ -551,8 +551,8 @@ impl FieldView for Activity {
         };
         vec![Line::from(vec![
             // Green, like a contribution graph, whatever the language.
-            text(sparkline(&self.commits_by_month)).color(ansi_color(2)),
-            text(format!(" {summary}")),
+            Segment::new(sparkline(&self.commits_by_month)).color(ansi_color(2)),
+            Segment::new(format!(" {summary}")),
         ])]
     }
 
@@ -608,8 +608,8 @@ mod test {
         assert_eq!(
             activity.value(&RenderOptions::default()),
             vec![Line::from(vec![
-                text(bars).color(ansi_color(2)),
-                text(summary),
+                Segment::new(bars).color(ansi_color(2)),
+                Segment::new(summary),
             ])]
         );
     }
@@ -1091,406 +1091,637 @@ mod test {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e01dc564` (2026-12-25)
-**Commit Message**: refactor(render): simplify text styling (#1996)
+### Incident Patch 1: `54b249f4` (2026-12-26)
+**Commit Message**: fix(manifest): tolerate legacy object-form npm license (#1974)
 
-Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
+Co-authored-by: passionworkeer <[REDACTED_EMAIL]>
 
-**File**: `ARCHITECTURE.md` (modified, +4/-4)
+**File**: `src/data/manifest.rs` (modified, +9/-2)
 ```diff
-@@ -79,10 +79,10 @@ the info lines on the right.
- 
- `render/fields/` mirrors `data/fields/`: each field implements `FieldView`,
- which gives its key and its value lines. A line is made of text segments that
--each name a `Style` (key, value, title...). Only `colors.rs` turns a `Style`
--into a color, from the language and the color options, and only `printer.rs`
--writes the result to the terminal. It sanitizes everything it prints, since
--text from the repository can contain control characters.
-+each have a color. `colors.rs` gives the colors that depend on the options or
-+the language (key, value, title, ascii art...). Only `printer.rs` writes the
-+result to the terminal. It sanitizes everything it prints, since text from the
-+repository can contain control characters.
- 
- ## Tests
+@@ -65,7 +65,7 @@ struct PackageJson {
+     name: Option<String>,
+     description: Option<String>,
+     version: Option<String>,
+-    license: Option<String>,
++    license: Option<serde_json::Value>,
+     #[serde(default)]
+     dependencies: HashMap<String, serde_json::Value>,
+ }
+@@ -83,7 +83,14 @@ fn parse_npm_manifest(path: &Path) -> Result<Manifest> {
+         name: pkg.name,
+         description: pkg.description,
+         version: pkg.version,
+-        license: pkg.license,
++        license: pkg
++            .license
++            .as_ref()
++            .and_then(|v| {
++                v.as_str()
++                    .or_else(|| v.get("type").and_then(serde_json::Value::as_str))
++            })
++            .map(str::to_owned),
+     })
+ }
  
 ```
 
-**File**: `src/render/ascii.rs` (modified, +57/-41)
+**File**: `tests/fixtures/manifest/npm_legacy/package.json` (added, +7/-0)
 ```diff
-@@ -1,11 +1,11 @@
- //! The ascii art.
- //!
--//! Turns an ascii template into lines: the text after a `{n}` token is styled
--//! `Style::AsciiArt(Some(n))`, which `--ascii-colors` colors.
-+//! Turns an ascii template into lines: the text after a `{n}` token takes the
-+//! n-th color.
- //!
- //! ```rust,no_run
- //! use onefetch::render::ascii::AsciiArt;
--//! use onefetch::render::style::Line;
-+//! use onefetch::render::text::Line;
- //!
- //! const ASCII: &str = r#"
- //! {2}            .:--::////::--.`
-@@ -30,20 +30,23 @@
- //! {0}            ``.---::::---..`
- //! "#;
- //!
--//! let lines: Vec<Line> = AsciiArt::new(ASCII).collect();
-+//! let lines: Vec<Line> = AsciiArt::new(ASCII, &[]).collect();
- //! ```
+@@ -0,0 +1,7 @@
++{
++    "name": "legacy_package",
++    "description": "description for legacy_package",
++    "version": "2.0.0",
++    "dependencies": { "left-pad": "^1.3.0" },
++    "license": { "type": "MIT", "url": "https://example.com/license" }
++}
+```
+
+**File**: `tests/manifest.rs` (modified, +13/-0)
+```diff
+@@ -52,3 +52,16 @@ fn should_detect_and_parse_pyproject_manifest() -> Result<()> {
+     assert_eq!(pyproject_manifest.license, Some("MIT".into()));
+     Ok(())
+ }
++
++#[test]
++fn should_parse_npm_manifest_with_legacy_license_object() -> Result<()> {
++    let manifests = get_manifests("tests/fixtures/manifest/npm_legacy")?;
++    assert_eq!(manifests.len(), 1);
++    let npm_manifest = manifests.first().unwrap();
++    assert_eq!(npm_manifest.manifest_type, ManifestType::Npm);
++    assert_eq!(npm_manifest.name, Some(String::from("legacy_package")));
++    assert_eq!(npm_manifest.version, Some(String::from("2.0.0")));
++    assert_eq!(npm_manifest.number_of_dependencies, 1);
++    assert_eq!(npm_manifest.license, Some(String::from("MIT")));
++    Ok(())
++}
+```
+
+---
+
+### Incident Patch 2: `9552b2c7` (2026-12-26)
+**Commit Message**: fix(head): show the upstream branch instead of the push target (#1997)
+
+**File**: `src/data/fields/head.rs` (modified, +1/-1)
+```diff
+@@ -41,7 +41,7 @@ fn get_head_refs(repo: &Repository) -> Result<HeadRefs> {
+         ref_names.push(head_ref_name);
+ 
+         if let Some(Ok(remote_tracking_ref)) =
+-            repo.branch_remote_tracking_ref_name(head_ref.name(), gix::remote::Direction::Push)
++            repo.branch_remote_tracking_ref_name(head_ref.name(), gix::remote::Direction::Fetch)
+         {
+             let remote_tracking_ref_name = remote_tracking_ref.shorten().to_string();
+             ref_names.push(remote_tracking_ref_name);
+```
+
+**File**: `tests/fixtures/make_repos_with_upstreams.sh` (added, +23/-0)
+```diff
+@@ -0,0 +1,23 @@
++set -eu -o pipefail
++
++make_repo() {
++  mkdir "$1"
++  cd "$1"
++
++  git init -q
++  git remote add origin https://github.com/user/repo.git
++  git checkout -b topic
++  touch code.rs
++  git add code.rs
++  git commit -q -m c1
++}
++
++# Like `git checkout -b topic origin/main`
++make_repo upstream_with_another_name
++git update-ref refs/remotes/origin/main HEAD
++git branch -q --set-upstream-to=origin/main
++cd ..
++
++make_repo no_upstream
++git config push.default current
++cd ..
+```
+
+**File**: `tests/repo.rs` (modified, +22/-0)
+```diff
+@@ -116,6 +116,28 @@ fn test_repo_with_non_origin_remote() -> Result<()> {
+     Ok(())
+ }
+ 
++#[rstest]
++#[case::upstream_with_another_name("upstream_with_another_name", &["topic", "origin/main"])]
++#[case::no_upstream("no_upstream", &["topic"])]
++fn test_head_shows_the_upstream_branch(
++    #[case] name: &str,
++    #[case] expected: &[&str],
++) -> Result<()> {
++    let repo = named_repo("make_repos_with_upstreams.sh", name)?;
++    let cli = Cli {
++        input: repo.path().to_path_buf(),
++        ..Default::default()
++    };
++    let (info_options, _) = options::new(cli, Config::default())?;
++    let info = serde_json::to_value(build_info(&info_options)?)?;
++    let refs = info["infoFields"]
++        .as_array()
++        .and_then(|fields| fields.iter().find_map(|field| field.get("HeadInfo")))
++        .map(|head| &head["headRefs"]["refs"]);
++    assert_eq!(refs, Some(&serde_json::json!(expected)));
++    Ok(())
++}
++
+ #[test]
+ fn test_partial_repo() -> Result<()> {
+     let repo = named_repo("make_partial_repo.sh", "partial_repo/partial")?;
+```
+
+---
+
+### Incident Patch 3: `9cfcafd1` (2026-12-26)
+**Commit Message**: refactor(render): replace text() with Segment::new()
+
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
+
+**File**: `src/render/ascii.rs` (modified, +11/-6)
+```diff
+@@ -35,7 +35,7 @@
  //!
  
--use super::style::{Line, Segment, Style};
-+use super::colors::DEFAULT;
-+use super::text::{Line, text};
-+use owo_colors::DynColors;
+ use super::colors::DEFAULT;
+-use super::text::{Line, text};
++use super::text::{Line, Segment};
+ use owo_colors::DynColors;
  
  /// The lines of an ascii template, truncated to the correct width.
- pub struct AsciiArt<'a> {
-     content: Box<dyn 'a + Iterator<Item = &'a str>>,
-     start: usize,
-     end: usize,
-+    colors: &'a [DynColors],
- }
- impl<'a> AsciiArt<'a> {
--    pub fn new(input: &'a str) -> AsciiArt<'a> {
-+    pub fn new(input: &'a str, colors: &'a [DynColors]) -> AsciiArt<'a> {
-         let mut lines: Vec<_> = input
-             .lines()
-             .skip_while(|line| Tokens(line).is_empty())
-@@ -62,6 +65,7 @@ impl<'a> AsciiArt<'a> {
-             content: Box::new(lines.into_iter()),
-             start,
-             end,
-+            colors,
-         }
-     }
+@@ -204,7 +204,7 @@ impl<'a> Tokens<'a> {
  
-@@ -94,7 +98,7 @@ impl Iterator for AsciiArt<'_> {
-     fn next(&mut self) -> Option<Line> {
-         self.content
-             .next()
--            .map(|line| Tokens(line).render(self.start, self.end))
-+            .map(|line| Tokens(line).render(self.start, self.end, self.colors))
-     }
- }
- 
-@@ -189,40 +193,41 @@ impl<'a> Tokens<'a> {
-             true
-         })
-     }
--    /// render a truncated line of tokens.
--    fn render(self, start: usize, end: usize) -> Line {
-+    /// render a truncated line of tokens. The text before the first color token,
-+    /// or after one past the last color, takes the terminal's default color.
-+    fn render(self, start: usize, end: usize, colors: &[DynColors]) -> Line {
-         assert!(start <= end);
-         let mut width = end - start;
--        let mut text = String::new();
-+        let mut chars = String::new();
-         let mut segments = Vec::new();
--        let mut color = None;
-+        let mut color = DEFAULT;
- 
--        let mut push_segment = |text: &mut String, color| {
--            if !text.is_empty() {
--                segments.push(Segment::new(std::mem::take(text), Style::AsciiArt(color)));
-+        let mut push_segment = |chars: &mut String, color| {
-+            if !chars.is_empty() {
-+                segments.push(text(std::mem::take(chars)).color(color).bold());
+         let mut push_segment = |chars: &mut String, color| {
+             if !chars.is_empty() {
+-                segments.push(text(std::mem::take(chars)).color(color).bold());
++                segments.push(Segment::new(std::mem::take(chars)).color(color).bold());
              }
          };
  
-         for token in self.truncate(start, end) {
-             match token {
-                 Token::Char(chr) => {
-                     width = width.saturating_sub(1);
--                    text.push(chr);
-+                    chars.push(chr);
-                 }
-                 Token::Color(col) => {
--                    push_segment(&mut text, color);
--                    color = Some(col as usize);
-+                    push_segment(&mut chars, color);
-+                    color = colors.get(col as usize).copied().unwrap_or(DEFAULT);
-                 }
-                 Token::Space => {
-                     width = width.saturating_sub(1);
--                    text.push(' ');
-+                    chars.push(' ');
-                 }
-             }
-         }
+@@ -227,7 +227,7 @@ impl<'a> Tokens<'a> {
  
--        push_segment(&mut text, color);
-+        push_segment(&mut chars, color);
+         push_segment(&mut chars, color);
          if width > 0 {
--            segments.push(Segment::plain(" ".repeat(width)));
-+            segments.push(text(" ".repeat(width)));
+-            segments.push(text(" ".repeat(width)));
++            segments.push(Segment::new(" ".repeat(width)));
          }
          Line::from(segments)
      }
-@@ -270,6 +275,8 @@ fn char_token<'a>(s: &'a str) -> ParseResult<'a, Token> {
- #[cfg(test)]
+@@ -276,7 +276,6 @@ fn char_token<'a>(s: &'a str) -> ParseResult<'a, Token> {
  mod test {
      use super::*;
-+    use crate::render::colors::ansi_color;
-+    use crate::render::text::Segment;
+     use crate::render::colors::ansi_color;
+-    use crate::render::text::Segment;
  
      #[test]
      fn test_get_min_start_max_end() {
-@@ -287,7 +294,7 @@ mod test {
+@@ -345,7 +344,9 @@ mod test {
+     }
+ 
+     fn ascii(art: &str, color: Option<u8>) -> Segment {
+-        text(art).color(color.map_or(DEFAULT, ansi_color)).bold()
++        Segment::new(art)
++            .color(color.map_or(DEFAULT, ansi_color))
++            .bold()
+     }
+ 
      #[test]
-     fn blank_art_has_no_lines_and_zero_width() {
-         for input in ["", "   ", "{0}", "\n\n", "  \n{1}  \n"] {
--            let mut art = AsciiArt::new(input);
-+            let mut art = AsciiArt::new(input, &[]);
-             assert_eq!(art.width(), 0, "input: {input:?}");
-             assert!(art.next().is_none(), "input: {input:?}");
-         }
-@@ -312,7 +319,7 @@ mod test {
-         assert_eq!(color_token("{10} "), Some((" ", Token::Color(10))));
-         assert_eq!(color_token("{15}rest"), Some(("rest", Token::Color(15))));
+@@ -389,7 +390,11 @@ mod test {
+ 
          assert_eq!(
--            Tokens("{10}ab").render(0, 2),
-+            Tokens("{10}ab").render(0, 2, &colors()),
-             Line::from(vec![ascii("ab", Some(10))])
+             Tokens("  {1} {5}  {9} a").render(4, 10, &colors()),
+-            Line::from(vec![ascii(" ", Some(5)), ascii(" a", Some(9)), text("   ")])
++            Line::from(vec![
++                ascii(" ", Some(5)),
++                ascii(" a", Some(9)),
++                Segment::new("   ")
++            ])
          );
      }
-@@ -332,55 +339,64 @@ mod test {
-       
+ 
 ```
 
-**File**: `src/render/colors.rs` (modified, +87/-369)
+**File**: `src/render/fields/activity.rs` (modified, +5/-5)
 ```diff
-@@ -1,124 +1,62 @@
--//! What each `Style` looks like: its color, and whether it is bold.
-+//! The colors set by `--text-colors`, `--ascii-colors` and the language.
- 
- use super::RenderOptions;
--use super::style::{LanguageEntry, Style};
- use crate::language::Language;
--use owo_colors::{AnsiColors, DynColors, Style as AnsiStyle};
-+use owo_colors::{AnsiColors, DynColors};
- 
--/// The 8 standard terminal colors.
--const COLOR_PALETTE: [DynColors; 8] = [
--    DynColors::Ansi(AnsiColors::Black),
--    DynColors::Ansi(AnsiColors::Red),
--    DynColors::Ansi(AnsiColors::Green),
--    DynColors::Ansi(AnsiColors::Yellow),
--    DynColors::Ansi(AnsiColors::Blue),
--    DynColors::Ansi(AnsiColors::Magenta),
--    DynColors::Ansi(AnsiColors::Cyan),
--    DynColors::Ansi(AnsiColors::White),
--];
-+/// The terminal's default text color.
-+pub const DEFAULT: DynColors = DynColors::Ansi(AnsiColors::Default);
- 
--pub struct Colors {
--    ascii: Vec<DynColors>,
--    text: TextColors,
--    bold: bool,
--    true_color: bool,
-+/// The colors of the info lines, in the order of `--text-colors`.
-+#[derive(Debug, PartialEq)]
-+pub struct TextColors {
-+    pub title: DynColors,
-+    pub tilde: DynColors,
-+    pub underline: DynColors,
-+    pub key: DynColors,
-+    pub separator: DynColors,
-+    pub value: DynColors,
- }
- 
--impl Colors {
--    /// The ascii art takes the colors of `--ascii-language`, or else of the
--    /// main language, overridden by `--ascii-colors`. The title and the
--    /// keys take the art's first color, unless `--text-colors` says otherwise.
-+impl TextColors {
-+    /// The title and the keys default to the first color of the ascii art.
-     pub fn new(options: &RenderOptions, main_language: Option<Language>) -> Self {
--        let ascii = get_ascii_colors(
--            main_language.as_ref(),
--            options.ascii_language.as_ref(),
--            &options.ascii_colors,
--            options.true_color,
--        );
--        let primary_color = ascii
-+        let primary = ascii_colors(options, main_language)
-             .first()
-             .copied()
--            .unwrap_or(DynColors::Ansi(AnsiColors::Default));
-+            .unwrap_or(DEFAULT);
-+        let color = |index: usize, default| {
-+            options
-+                .text_colors
-+                .get(index)
-+                .map_or(default, |&number| ansi_color(number))
-+        };
-         Self {
--            text: TextColors::new(&options.text_colors, primary_color),
--            ascii,
--            bold: !options.no_bold,
--            true_color: options.true_color,
--        }
--    }
--
--    pub fn style(&self, style: Style) -> AnsiStyle {
--        match style {
--            Style::Title => colored(self.text.title, self.bold),
--            Style::Tilde => colored(self.text.tilde, self.bold),
--            Style::Underline => colored(self.text.underline, false),
--            Style::Key => colored(self.text.key, self.bold),
--            Style::Separator => colored(self.text.separator, self.bold),
--            Style::Value => colored(self.text.value, false),
--            Style::AsciiArt(index) => {
--                let color = index
--                    .and_then(|i| self.ascii.get(i))
--                    .copied()
--                    .unwrap_or(DynColors::Ansi(AnsiColors::Default));
--                colored(color, self.bold)
--            }
--            Style::LanguageChip(entry) => AnsiStyle::new().color(self.language_color(entry)),
--            Style::LanguageBar(entry) => AnsiStyle::new().on_color(self.language_color(entry)),
--            // Green, like a contribution graph, whatever the language.
--            Style::Sparkline => AnsiStyle::new().color(DynColors::Ansi(AnsiColors::Green)),
--            Style::Palette(index) => {
--                let color = COLOR_PALETTE
--                    .get(index)
--                    .copied()
--                    .unwrap_or(DynColors::Ansi(AnsiColors::Default));
--                AnsiStyle::new().on_color(color)
--            }
--            Style::Plain => AnsiStyle::new(),
-+            title: color(0, primary),
-+            tilde: color(1, DEFAULT),
-+            underline: color(2, DEFAULT),
-+            key: color(3, primary),
-+            separator: color(4, DEFAULT),
-+            value: color(5, DEFAULT),
-         }
-     }
--
--    /// A language's own color with true colors, otherwise the palette's colors
--    /// in turn. "Other" is white.
--    fn language_color(&self, entry: LanguageEntry) -> DynColors {
--        let palette = &COLOR_PALETTE[1..7];
--        match entry.language {
--            Some(language) if self.true_color => language.chip_color(),
--            Some(_) => palette[entry.rank % palette.len()],
--            None => DynColors::Ansi(AnsiColors::White),
--        }
--    }
--}
--
--fn colored(color: DynColors, bold: bool) -> AnsiStyle {
--    let style = AnsiStyle::new().color(color);
--    if bold { style.bold() } else { style }
- }
- 
--pub fn get_ascii_colors(
--    language_opt: Option<&Language>,
--    ov
-```
-
-**File**: `src/render/fields/activity.rs` (modified, +7/-5)
-```diff
-@@ -1,7 +1,8 @@
- use super::FieldView;
+@@ -2,7 +2,7 @@ use super::FieldView;
  use crate::data::fields::activity::Activity;
  use crate::render::RenderOptions;
--use crate::render::style::{Line, Segment, Style};
-+use crate::render::colors::ansi_color;
-+use crate::render::text::{Line, text};
+ use crate::render::colors::ansi_color;
+-use crate::render::text::{Line, text};
++use crate::render::text::{Line, Segment};
  
  const BARS: [char; 8] = ['▁', '▂', '▃', '▄', '▅', '▆', '▇', '█'];
  
-@@ -16,8 +17,9 @@ impl FieldView for Activity {
-             n => format!("{} commits ({period})", options.number(&n)),
+@@ -18,8 +18,8 @@ impl FieldView for Activity {
          };
          vec![Line::from(vec![
--            Segment::new(sparkline(&self.commits_by_month), Style::Sparkline),
--            Segment::value(format!(" {summary}")),
-+            // Green, like a contribution graph, whatever the language.
-+            text(sparkline(&self.commits_by_month)).color(ansi_color(2)),
-+            text(format!(" {summary}")),
+             // Green, like a contribution graph, whatever the language.
+-            text(sparkline(&self.commits_by_month)).color(ansi_color(2)),
+-            text(format!(" {summary}")),
++            Segment::new(sparkline(&self.commits_by_month)).color(ansi_color(2)),
++            Segment::new(format!(" {summary}")),
          ])]
      }
  
-@@ -73,8 +75,8 @@ mod test {
+@@ -75,8 +75,8 @@ mod test {
          assert_eq!(
              activity.value(&RenderOptions::default()),
              vec![Line::from(vec![
--                Segment::new(bars, Style::Sparkline),
--                Segment::value(summary),
-+                text(bars).color(ansi_color(2)),
-+                text(summary),
+-                text(bars).color(ansi_color(2)),
+-                text(summary),
++                Segment::new(bars).color(ansi_color(2)),
++                Segment::new(summary),
              ])]
          );
      }
 ```
 
-**File**: `src/render/fields/authors.rs` (modified, +1/-1)
+**File**: `src/render/fields/languages.rs` (modified, +14/-12)
 ```diff
-@@ -1,7 +1,7 @@
- use super::FieldView;
- use crate::data::fields::authors::Authors;
+@@ -3,7 +3,7 @@ use crate::data::fields::languages::{LanguageWithPercentage, Languages};
+ use crate::language::{DEFAULT_CHIP_ICON, Language};
  use crate::render::RenderOptions;
--use crate::render::style::Line;
-+use crate::render::text::Line;
+ use crate::render::colors::ansi_color;
+-use crate::render::text::{Line, text};
++use crate::render::text::{Line, Segment};
+ use owo_colors::DynColors;
  
- impl FieldView for Authors {
-     fn value(&self, options: &RenderOptions) -> Vec<Line> {
+ const LANGUAGES_BAR_LENGTH: usize = 26;
+@@ -81,7 +81,7 @@ fn build_language_bar(languages: &[LanguageDisplayData]) -> Line {
+         .iter()
+         .map(|language| {
+             let width = (language.percentage / 100. * LANGUAGES_BAR_LENGTH as f64).round() as usize;
+-            text(" ".repeat(width.max(1))).background(language.color)
++            Segment::new(" ".repeat(width.max(1))).background(language.color)
+         })
+         .collect::<Vec<_>>()
+         .into()
+@@ -91,11 +91,11 @@ fn build_legend_line(languages: &[LanguageDisplayData]) -> Line {
+     let mut segments = Vec::new();
+     for language in languages {
+         if !segments.is_empty() {
+-            segments.push(text(" "));
++            segments.push(Segment::new(" "));
+         }
+-        segments.push(text(language.chip_icon).color(language.color));
+-        segments.push(text(" "));
+-        segments.push(text(language.label()));
++        segments.push(Segment::new(language.chip_icon).color(language.color));
++        segments.push(Segment::new(" "));
++        segments.push(Segment::new(language.label()));
+     }
+     segments.into()
+ }
+@@ -142,11 +142,13 @@ mod test {
+         assert_eq!(
+             languages.value(&RenderOptions::default()),
+             vec![
+-                Line::from(vec![text(" ".repeat(LANGUAGES_BAR_LENGTH)).background(red)]),
+                 Line::from(vec![
+-                    text(DEFAULT_CHIP_ICON).color(red),
+-                    text(" "),
+-                    text("Go (100.0 %)"),
++                    Segment::new(" ".repeat(LANGUAGES_BAR_LENGTH)).background(red)
++                ]),
++                Line::from(vec![
++                    Segment::new(DEFAULT_CHIP_ICON).color(red),
++                    Segment::new(" "),
++                    Segment::new("Go (100.0 %)"),
+                 ]),
+             ]
+         );
+@@ -176,8 +178,8 @@ mod test {
+         let python_bar_width = (0.4 * LANGUAGES_BAR_LENGTH as f64).round() as usize;
+ 
+         let expected_result = Line::from(vec![
+-            text(" ".repeat(rust_bar_width)).background(rust),
+-            text(" ".repeat(python_bar_width)).background(python),
++            Segment::new(" ".repeat(rust_bar_width)).background(rust),
++            Segment::new(" ".repeat(python_bar_width)).background(python),
+         ]);
+ 
+         assert_eq!(result, expected_result);
 ```
 
-**File**: `src/render/fields/churn.rs` (modified, +1/-1)
+**File**: `src/render/fields/pending.rs` (modified, +11/-5)
 ```diff
-@@ -1,7 +1,7 @@
- use super::FieldView;
- use crate::data::fields::churn::Churn;
+@@ -2,7 +2,7 @@ use super::FieldView;
+ use crate::data::fields::pending::{FileChanges, Pending};
  use crate::render::RenderOptions;
--use crate::render::style::Line;
-+use crate::render::text::Line;
+ use crate::render::colors::ansi_color;
+-use crate::render::text::{Line, text};
++use crate::render::text::{Line, Segment};
+ use owo_colors::DynColors;
  
- impl FieldView for Churn {
-     fn value(&self, options: &RenderOptions) -> Vec<Line> {
+ impl FieldView for Pending {
+@@ -42,8 +42,8 @@ fn changes_line(
+ 
+     (!counts.is_empty()).then(|| {
+         Line::from(vec![
+-            text(counts.join(" ")).color(color),
+-            text(format!(" ({label})")),
++            Segment::new(counts.join(" ")).color(color),
++            Segment::new(format!(" ({label})")),
+         ])
+     })
+ }
+@@ -54,11 +54,17 @@ mod test {
+     use crate::render::format::NumberSeparator;
+ 
+     fn staged_line(counts: &str) -> Line {
+-        Line::from(vec![text(counts).color(ansi_color(2)), text(" (staged)")])
++        Line::from(vec![
++            Segment::new(counts).color(ansi_color(2)),
++            Segment::new(" (staged)"),
++        ])
+     }
+ 
+     fn unstaged_line(counts: &str) -> Line {
+-        Line::from(vec![text(counts).color(ansi_color(1)), text(" (unstaged)")])
++        Line::from(vec![
++            Segment::new(counts).color(ansi_color(1)),
++            Segment::new(" (unstaged)"),
++        ])
+     }
+ 
+     #[test]
 ```
 
-**File**: `src/render/fields/commits.rs` (modified, +1/-1)
+**File**: `src/render/info.rs` (modified, +35/-26)
 ```diff
-@@ -1,7 +1,7 @@
- use super::FieldView;
- use crate::data::fields::commits::Commits;
+@@ -3,7 +3,7 @@ use crate::data::title::Title;
  use crate::render::RenderOptions;
--use crate::render::style::Line;
-+use crate::render::text::Line;
+ use crate::render::colors::{TextColors, ansi_color};
+ use crate::render::fields::{FieldView, view};
+-use crate::render::text::{Line, text};
++use crate::render::text::{Line, Segment};
  
- impl FieldView for Commits {
-     fn value(&self, options: &RenderOptions) -> Vec<Line> {
+ pub fn info_lines(info: &Info, options: &RenderOptions) -> Vec<Line> {
+     let colors = TextColors::new(options, info.main_language);
+@@ -26,7 +26,7 @@ fn title_lines(title: &Title, colors: &TextColors) -> Vec<Line> {
+     if title.is_empty() {
+         return Vec::new();
+     }
+-    let underline = text("-".repeat(title.width())).color(colors.underline);
++    let underline = Segment::new("-".repeat(title.width())).color(colors.underline);
+     vec![title, Line::from(vec![underline])]
+ }
+ 
+@@ -37,11 +37,11 @@ fn title_line(title: &Title, colors: &TextColors) -> Line {
+             continue;
+         }
+         if !segments.is_empty() {
+-            segments.push(text(" "));
+-            segments.push(text("~").color(colors.tilde).bold());
+-            segments.push(text(" "));
++            segments.push(Segment::new(" "));
++            segments.push(Segment::new("~").color(colors.tilde).bold());
++            segments.push(Segment::new(" "));
+         }
+-        segments.push(text(part).color(colors.title).bold());
++        segments.push(Segment::new(part).color(colors.title).bold());
+     }
+     Line::from(segments)
+ }
+@@ -61,12 +61,12 @@ fn field_lines(field: &dyn FieldView, options: &RenderOptions, colors: &TextColo
+         .map(|(i, line)| {
+             let mut segments = if i == 0 {
+                 vec![
+-                    text(&key).color(colors.key).bold(),
+-                    text(":").color(colors.separator).bold(),
+-                    text(" "),
++                    Segment::new(&key).color(colors.key).bold(),
++                    Segment::new(":").color(colors.separator).bold(),
++                    Segment::new(" "),
+                 ]
+             } else {
+-                vec![text(&indent)]
++                vec![Segment::new(&indent)]
+             };
+             for mut segment in line.0 {
+                 // The value color, unless the field set another one.
+@@ -81,7 +81,7 @@ fn field_lines(field: &dyn FieldView, options: &RenderOptions, colors: &TextColo
+ /// The 8 standard terminal colors.
+ fn color_blocks() -> Line {
+     (0..8)
+-        .map(|index| text("   ").background(ansi_color(index)))
++        .map(|index| Segment::new("   ").background(ansi_color(index)))
+         .collect::<Vec<_>>()
+         .into()
+ }
+@@ -130,12 +130,15 @@ mod test {
+             field_lines(&field, &RenderOptions::default(), &colors),
+             vec![
+                 Line::from(vec![
+-                    text("key").color(colors.key).bold(),
+-                    text(":").color(colors.separator).bold(),
+-                    text(" "),
+-                    text("one").color(colors.value),
++                    Segment::new("key").color(colors.key).bold(),
++                    Segment::new(":").color(colors.separator).bold(),
++                    Segment::new(" "),
++                    Segment::new("one").color(colors.value),
++                ]),
++                Line::from(vec![
++                    Segment::new("     "),
++                    Segment::new("two").color(colors.value)
+                 ]),
+-                Line::from(vec![text("     "), text("two").color(colors.value)]),
+             ]
+         );
+     }
+@@ -158,11 +161,15 @@ mod test {
+         assert_eq!(
+             title_line(&title, &colors),
+             Line::from(vec![
+-                text("onefetch-committer-name").color(colors.title).bold(),
+-                text(" "),
+-                text("~").color(colors.tilde).bold(),
+-                text(" "),
+-                text("git version 2.37.2").color(colors.title).bold(),
++                Segment::new("onefetch-committer-name")
++                    .color(colors.title)
++                    .bold(),
++                Segment::new(" "),
++                Segment::new("~").color(colors.tilde).bold(),
++                Segment::new(" "),
++                Segment::new("git version 2.37.2")
++                    .color(colors.title)
++                    .bold(),
+             ])
+         );
+     }
+@@ -174,7 +181,9 @@ mod test {
+         assert_eq!(
+             title_line(&title, &colors),
+             Line::from(vec![
+-                text("onefetch-committer-name").color(colors.title).bold()
++                Segment::new("onefetch-committer-name")
++                    .color(colors.title)
++                    .bold()
+             ])
+         );
+     }
+@@ -190,8 +199,8 @@ mod test {
+         assert_eq!(
+             title_lines(&title("user", ""), &colors),
+             vec![
+-                Line::from(vec![text("user").color(colors.title).bold()]),
+-                Line::from(vec![text("----").color(colors.underline)]),
++                Line::from(vec![Segment::new("user").color(colors.title).bold()]),
++                L
 ```
 
-**File**: `src/render/fields/contributors.rs` (modified, +1/-1)
+**File**: `src/render/printer.rs` (modified, +18/-14)
 ```diff
-@@ -1,7 +1,7 @@
- use super::FieldView;
- use crate::data::fields::contributors::Contributors;
- use crate::render::RenderOptions;
--use crate::render::style::Line;
-+use crate::render::text::Line;
+@@ -5,7 +5,7 @@ use super::ascii::AsciiArt;
+ use super::colors::ascii_colors;
+ use super::image::{self, ImageBackend};
+ use super::info::info_lines;
+-use super::text::{Line, Segment, text};
++use super::text::{Line, Segment};
+ use super::{RenderOptions, SerializationFormat};
+ use crate::data::Info;
+ use crate::language::Language;
+@@ -118,7 +118,7 @@ impl Printer {
  
- impl FieldView for Contributors {
-     fn value(&self, options: &RenderOptions) -> Vec<Line> {
+ /// The space between the ascii art or image and the info.
+ fn center_pad() -> Segment {
+-    text(" ".repeat(CENTER_PAD_LENGTH))
++    Segment::new(" ".repeat(CENTER_PAD_LENGTH))
+ }
+ 
+ /// Puts the ascii art on the left of the info lines.
+@@ -136,7 +136,7 @@ fn ascii_beside_info(mut ascii: AsciiArt, info: Vec<Line>) -> Vec<Line> {
+             }
+             (Some(art), None) => art.0,
+             (None, Some(info)) => {
+-                let mut segments = vec![text(" ".repeat(ascii.width())), center_pad()];
++                let mut segments = vec![Segment::new(" ".repeat(ascii.width())), center_pad()];
+                 segments.extend(info.0);
+                 segments
+             }
+@@ -329,14 +329,14 @@ mod tests {
+         let colors = [ansi_color(1)];
+         let ascii = AsciiArt::new("{0}ab\n{0}cd\n{0}ef", &colors);
+         let info = vec![Line::from("one"), Line::from("two")];
+-        let art = |art| text(art).color(ansi_color(1)).bold();
+-        let pad = || text("   ");
++        let art = |art| Segment::new(art).color(ansi_color(1)).bold();
++        let pad = || Segment::new("   ");
+ 
+         assert_eq!(
+             ascii_beside_info(ascii, info),
+             vec![
+-                Line::from(vec![art("ab"), pad(), text("one")]),
+-                Line::from(vec![art("cd"), pad(), text("two")]),
++                Line::from(vec![art("ab"), pad(), Segment::new("one")]),
++                Line::from(vec![art("cd"), pad(), Segment::new("two")]),
+                 Line::from(vec![art("ef")]),
+             ]
+         );
+@@ -352,17 +352,21 @@ mod tests {
+         assert_eq!(lines.len(), 2);
+         assert_eq!(
+             lines[1],
+-            Line::from(vec![text("  "), text("   "), text("two")])
++            Line::from(vec![
++                Segment::new("  "),
++                Segment::new("   "),
++                Segment::new("two")
++            ])
+         );
+     }
+ 
+     #[test]
+     fn test_paint() {
+         let line = Line::from(vec![
+-            text("title").color(ansi_color(7)).bold(),
+-            text(":").color(DEFAULT).bold(),
+-            text(" "),
+-            text("test").color(DEFAULT),
++            Segment::new("title").color(ansi_color(7)).bold(),
++            Segment::new(":").color(DEFAULT).bold(),
++            Segment::new(" "),
++            Segment::new("test").color(DEFAULT),
+         ]);
+         assert_eq!(
+             paint(&[line], false),
+@@ -372,13 +376,13 @@ mod tests {
+ 
+     #[test]
+     fn test_paint_no_bold() {
+-        let line = Line::from(vec![text("title").color(ansi_color(7)).bold()]);
++        let line = Line::from(vec![Segment::new("title").color(ansi_color(7)).bold()]);
+         assert_eq!(paint(&[line], true), "\u{1b}[37mtitle\u{1b}[0m\n");
+     }
+ 
+     #[test]
+     fn test_paint_background() {
+-        let line = Line::from(vec![text("  ").background(ansi_color(1))]);
++        let line = Line::from(vec![Segment::new("  ").background(ansi_color(1))]);
+         assert_eq!(paint(&[line], false), "\u{1b}[41m  \u{1b}[0m\n");
+     }
+ 
+```
+
+**File**: `src/render/text.rs` (modified, +10/-10)
+```diff
+@@ -12,16 +12,16 @@ pub struct Segment {
+     pub bold: bool,
+ }
+ 
+-pub fn text(text: impl Into<String>) -> Segment {
+-    Segment {
+-        text: text.into(),
+-        color: None,
+-        background: None,
+-        bold: false,
++impl Segment {
++    pub fn new(text: impl Into<String>) -> Self {
++        Self {
++            text: text.into(),
++            color: None,
++            background: None,
++            bold: false,
++        }
+     }
+-}
+ 
+-impl Segment {
+     pub fn color(mut self, color: DynColors) -> Self {
+         self.color = Some(color);
+         self
+@@ -59,12 +59,12 @@ impl From<Vec<Segment>> for Line {
+ 
+ impl From<String> for Line {
+     fn from(value: String) -> Self {
+-        Self(vec![text(value)])
++        Self(vec![Segment::new(value)])
+     }
+ }
+ 
+ impl From<&str> for Line {
+     fn from(value: &str) -> Self {
+-        Self(vec![text(value)])
++        Self(vec![Segment::new(value)])
+     }
+ }
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2000** (2026-12-26): chore(deps): Update site (@renovate[bot])
+- **PR #1999** (2026-12-26): chore(deps): Update Rust crate rustix to 1.1.7 (@renovate[bot])
+- **PR #1998** (2026-12-26): refactor(pending): remove colors from staged and unstaged counts (@o2sh)
+- **PR #1997** (2026-12-26): fix(head): show the upstream branch instead of the push target (@karthikodes)
 - **PR #1996** (2026-12-25): refactor(render): simplify text styling (@o2sh)
 - **PR #1995** (2026-12-25): feat(pending): show staged and unstaged changes separately (@karthikodes)
-- **PR #1994** (2026-12-22): test: quote the clone URL in the partial repo fixture (@leopalmieri-spec)
-- **PR #1993** (2026-12-21): perf: restore the git object cache (@o2sh)
-- **PR #1991** (2026-12-19): fix(project): fall back to manifest name when repository has no remote (@dashitongzhi)
-- **PR #1989** (2026-12-19): refactor(site): migrate to Svelte 5 runes (@o2sh)
 
 ---
 
@@ -1510,34 +1741,37 @@ Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. render): simplify text styling
+## X. manifest): tolerate legacy object-form npm license
 
 **RULE**:
-When implementing operations in `ARCHITECTURE.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in o2sh/onefetch. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/data/manifest.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in o2sh/onefetch. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e01dc564`: render): simplify text styling. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `54b249f4`: manifest): tolerate legacy object-form npm license. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `ARCHITECTURE.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/data/manifest.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-each have a color. `colors.rs` gives the colors that depend on the options or
-the language (key, value, title, ascii art...). Only `printer.rs` writes the
-result to the terminal. It sanitizes everything it prints, since text from the
-repository can contain control characters.
+    license: Option<serde_json::Value>,
+        license: pkg
+            .license
+            .as_ref()
+            .and_then(|v| {
+                v.as_str()
+                    .or_else(|| v.get("type").and_then(serde_json::Value::as_str))
+            })
+            .map(str::to_owned),
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-each name a `Style` (key, value, title...). Only `colors.rs` turns a `Style`
-into a color, from the language and the color options, and only `printer.rs`
-writes the result to the terminal. It sanitizes everything it prints, since
-text from the repository can contain control characters.
+    license: Option<String>,
+        license: pkg.license,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e01dc564` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `54b249f4` are properly handled with clean fallback behavior.

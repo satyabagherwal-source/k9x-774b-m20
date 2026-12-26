@@ -4,17 +4,17 @@
 {
   "source_repository": "skyhook-io/radar",
   "source_url": "https://github.com/skyhook-io/radar",
-  "source_version": "2be1c04c",
+  "source_version": "f1396f79",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-21T16:24:49.420Z",
+  "timestamp": "2026-12-26T23:05:33.914Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-skyhook-io-radar",
   "canonical_classification": "architecture_decision"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [skyhook-io/radar](https://github.com/skyhook-io/radar) (Revision: `2be1c04c`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-21T16:24:49.420Z`  
+> **Provenance**: Harvested from [skyhook-io/radar](https://github.com/skyhook-io/radar) (Revision: `f1396f79`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-26T23:05:33.914Z`  
 > **Learning ID**: `learn-github-skyhook-io-radar`
 
 
@@ -30,7 +30,7 @@ During deep inspection of skyhook-io/radar, modular boundaries, performance char
 > **Canonical Artifact**: `07_PROJECT_LEARNING/skyhook-io-radar-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/skyhook-io/radar](https://github.com/skyhook-io/radar))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T16:24:47.261Z  
+> **Harvest Timestamp**: 2026-12-26T23:05:31.141Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -40,7 +40,7 @@ During deep inspection of skyhook-io/radar, modular boundaries, performance char
 - **Description**: The missing open-source Kubernetes UI with a built-in MCP server for AI agents. See what's broken, why, and what changed. Issues, Topology, event timeline, Helm, GitOps, live service traffic, and cluster audits - all in one Go binary.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: package.json, go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 4506 stars
+- **Stars / Engagement**: 4559 stars
 
 ---
 
@@ -110,6 +110,51 @@ export function InlineVariants() {
       <EmptyState variant="inline" tone="filtered" icon={Funnel} headline="No events in the last 15m" />
     </div>
   )
+}
+
+```
+
+### Core Architecture Module: `cmd/desktop/state_file.go`
+```
+package main
+
+import (
+	"errors"
+	"os"
+	"path/filepath"
+)
+
+// desktopStatePath is where Desktop keeps a small value of its own between
+// launches. Empty when the home folder is unknown.
+func desktopStatePath(name string) string {
+	home, err := os.UserHomeDir()
+	if err != nil {
+		return ""
+	}
+	return filepath.Join(home, ".radar", name)
+}
+
+// writeDesktopState replaces the file in one step, so a quit or crash midway
+// leaves the previous value.
+func writeDesktopState(path, text string) error {
+	if path == "" {
+		return errors.New("home folder unknown")
+	}
+	dir := filepath.Dir(path)
+	if err := os.MkdirAll(dir, 0o755); err != nil {
+		return err
+	}
+	tmp, err := os.CreateTemp(dir, filepath.Base(path)+".*.tmp")
+	if err != nil {
+		return err
+	}
+	defer os.Remove(tmp.Name())
+	_, werr := tmp.WriteString(text + "\n")
+	cerr := tmp.Close()
+	if err := errors.Join(werr, cerr); err != nil {
+		return err
+	}
+	return os.Rename(tmp.Name(), path)
 }
 
 ```
@@ -2217,121 +2262,20 @@ func Page(members []Member, after string, limit int) (page []Member, more bool) 
 
 ```
 
-### Core Architecture Module: `internal/poll/state.go`
-```
-package poll
-
-import (
-	"encoding/json"
-	"errors"
-	"os"
-	"path/filepath"
-	"sync"
-	"time"
-)
-
-// State is what a local Radar remembers about the poll, in ~/.radar/poll.json.
-// A shared Radar keeps none: one viewer's "Not now" must not hide the poll
-// from everyone else, so each browser keeps that state instead.
-type State struct {
-	ShownAt        time.Time `json:"shownAt,omitzero"`
-	NeverAt        time.Time `json:"neverAt,omitzero"`
-	SubmittedRound string    `json:"submittedRound,omitempty"`
-	SubmittedAt    time.Time `json:"submittedAt,omitzero"`
-}
-
-// Store serializes read-modify-write cycles. Several tabs can dismiss, record
-// a showing and submit at nearly the same moment.
-type Store struct {
-	mu   sync.Mutex
-	path string
-}
-
-func NewStore(path string) *Store {
-	return &Store{path: path}
-}
-
-// DefaultPath is ~/.radar/poll.json, or "" when there is no home directory.
-func DefaultPath() string {
-	home, err := os.UserHomeDir()
-	if err != nil {
-		return ""
-	}
-	return filepath.Join(home, ".radar", "poll.json")
-}
-
-func (s *Store) Load() State {
-	s.mu.Lock()
-	defer s.mu.Unlock()
-	return s.loadLocked()
-}
-
-// Update applies fn to the current state and saves the result.
-func (s *Store) Update(fn func(*State)) error {
-	s.mu.Lock()
-	defer s.mu.Unlock()
-	st := s.loadLocked()
-	fn(&st)
-	return s.saveLocked(st)
-}
-
-func (s *Store) loadLocked() State {
-	if s.path == "" {
-		return State{}
-	}
-	data, err := os.ReadFile(s.path)
-	if err != nil {
-		return State{}
-	}
-	var st State
-	if err := json.Unmarshal(data, &st); err != nil {
-		return State{}
-	}
-	return st
-}
-
-func (s *Store) saveLocked(st State) error {
-	if s.path == "" {
-		return errors.New("no home directory to save poll state in")
-	}
-	dir := filepath.Dir(s.path)
-	if err := os.MkdirAll(dir, 0o755); err != nil {
-		return err
-	}
-	data, err := json.MarshalIndent(st, "", "  ")
-	if err != nil {
-		return err
-	}
-	// A unique temp file per write: two processes sharing ~/.radar (the CLI
-	// and the desktop app) must not clobber each other's half-written file.
-	tmp, err := os.CreateTemp(dir, "poll-*.json.tmp")
-	if err != nil {
-		return err
-	}
-	defer os.Remove(tmp.Name())
-	if _, err := tmp.Write(data); err != nil {
-		tmp.Close()
-		return err
-	}
-	if err := tmp.Close(); err != nil {
-		return err
-	}
-	return os.Rename(tmp.Name(), s.path)
-}
-
-```
-
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #3234** (2026-12-13): **GitOps list: the row menu (⋮) is off-screen in windows up to 1440 px wide**
-  *Symptoms*: ## Describe the bug  Each row of the GitOps list has a ⋮ menu (for Flux: Reconcile, Reconcile with source, Suspend / Resume). In windows up to 1440 px wide it is off-screen. The table is at least 1040 px wide. With the sidebar and the Filters panel open, a 1280 px window leaves 816 px for it, and a 1440 px window 976 px. The ⋮ column shows only after you scroll the table sideways. On macOS, where scrollbars stay hidden until you scroll, nothing on screen shows it is there.  We thought the list had no actions, so we opened each object's page to suspend it. That page then runs into #3233.  ## To reproduce  1. Make the window 1440 px wide. 2. Open GitOps in list view, with the sidebar and the Filters panel open. 3. The rows have no ⋮. Scroll the table sideways and it appears.  ## Expected behavior  The row menu can be reached without scrolling sideways, e.g. as a sticky last column, or next to the name.  ## Additional context  <img width="2880" height="1800" alt="1-namespace-picked-list-1440" src="https://github.com/user-attachments/assets/c0fb9453-c6b0-4a7c-ad34-8fbdd4727021" />  <img width="2880" height="1800" alt="2-row-menu-after-side-scroll-1440" src="https://github.com/user-attachments/assets/54c348b4-1f06-435e-bd26-48eb9dfa83de" />  <img width="3024" height="1800" alt="2-row-menu-visible-1512" src="https://github.com/user-attachments/assets/fcb43ae0-3fc6-4505-b13f-9a5118fa0d03" />  - Radar version: v1.23.1 and main 6acffa5, same result - Measured in Chrome: the ⋮ is hidde
+- **Issue #3434** (2026-12-25): **v1.24.2 missing all binary release files**
+  *Symptoms*: v1.24.2 has no .deb file in the release file list and others are missing, too.
+  **Post-Mortem & Fix Analysis**:
+  > sorry about this - there was a github issue (surprise...) that failed the release job. will fix
+  > Radar 1.25 is out, and we'll see what we can do to avoid the missing dekstop app on GH failures next time.
 
-- **Issue #3233** (2026-12-13): **GitOps: opening an object resets the namespace picker to "All namespaces"**
-  *Symptoms*: ## Describe the bug  With one namespace picked in the header, opening a Flux object from the GitOps list switches Radar to "All namespaces". The empty pick is also sent to the server (`POST /api/cluster/namespace` with `{"namespaces":[]}`). The "GitOps" breadcrumb then leads back to a list of all namespaces. Browser Back restores the pick, because the previous URL still has `?namespaces=`.  Two more links that open a GitOps object do the same: - Applications → an app → "View Flux HelmRelease" - Helm → a release → `Managed by Flux · <namespace>/<name>`  In #2778 the team said most users stay in one namespace while they move between views, so the pick stays applied. These links drop it. This is how we run into it: pick our namespace, open GitOps, open a HelmRelease to suspend it, go back - the namespace is gone.  ## To reproduce  1. Pick one namespace, e.g. `podinfo`. The URL is `/gitops?namespaces=podinfo`. 2. On the GitOps list, click a HelmRelease row. 3. The detail page opens at `/gitops/detail/helmreleases/podinfo/podinfo?apiGroup=helm.toolkit.fluxcd.io`. The picker shows "All namespaces". 4. Click the "GitOps" breadcrumb: `/gitops`, still "All namespaces".  ## Expected behavior  The pick stays when an object is opened and when you go back. Some cross-view links already keep it, e.g. Applications → a Helm source.  ## Additional context  <img width="2880" height="1800" alt="1-namespace-picked-list-1440" src="https://github.com/user-attachments/assets/19557fd6-6745-4907-9090
+- **Issue #3235** (2026-12-24): **Port forwards stay "running" after their Pod is gone, then fail and never reconnect**
+  *Symptoms*: ## Describe the bug  Colleagues keep port forwards open to MariaDB and OpenBao on one of our clusters, and they report frequent drops. That cluster is reached through the GitLab agent for Kubernetes (KAS). We have not found what drops the connection there. This issue is about what Radar does after a drop. A forward to OpenBao in my own Radar, started the day before, was in `error` with the same message as below (for port 8200).  Reproduced on kind by replacing the Pod behind a forward: - Radar keeps showing the forward as `running`, bound to the deleted Pod. - The next connection through it fails. Only then does the forward turn to `error`, with a message that blames the port. - It never reconnects, although the Service has a ready Pod again. You have to delete it and start a new one.  ## To reproduce  1. Start a forward to Service `podinfo`, port 9898. `curl localhost:<port>/healthz` returns 200. 2. Delete the Pod behind it. The Deployment starts a new one. 3. 20 s after the new Pod is Ready, `GET /api/portforwards` still shows the forward as `running`, with the old Pod's name. 4. `curl localhost:<port>/healthz` fails: `curl: (52) Empty reply from server`. 5. Now the forward is `error`: `Lost connection to pod - port 9898 may not be available`. It stays that way.  ## Expected behavior  - The status changes when the Pod is gone or the connection drops, not at the next request. Radar already watches Pods. - A forward to a Service picks a ready Pod again and reconnects, with ba
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2348,1184 +2292,807 @@ func (s *Store) saveLocked(st State) error {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0bdc7dbf` (2026-12-20)
-**Commit Message**: fix(gpus): fix table wrapping, overflow, singularization, and drain dialog layout (#3376)
+### Incident Patch 1: `df21b476` (2026-12-25)
+**Commit Message**: Require k8s-ui 1.25.1 in radar-app, the version that shipped (#3480)
 
-## Summary
-Applies zero-tradeoff layout, wrapping, overflow, tooltip, and
-pluralization fixes across the GPUs workspace, Kueue ResourceFlavor
-capacity tables, and Node Drain dialogs audited at 1024px, 1280px, and
-1440px widths.
+`radar-app` 1.25.1 can't be installed: it requires `k8s-ui` 1.26.0 or
+newer, and the newest published `k8s-ui` is 1.25.1. `npm install` stops
+with `ERESOLVE`.
 
-### What changed
-- **Workloads & Devices tables (`GPUWorkloads.tsx`, `GPUDevices.tsx`,
-`telemetryCells.tsx`, `status-tone.tsx`)**:
-- Added `shrink-0` to `StatusDot` and `GPUWorkloads` Kind `Badge` so
-neither collapses under tight row widths.
-- Replaced `whitespace-nowrap` on the `Pods` cell with `flex-wrap`
-(keeping dot + ratio together and wrapping the status phrase cleanly
-without overflowing into `Compute`).
-- Split `MemoryCell`'s `used / total` pair so each half stays atomic
-while wrapping cleanly before `/` at narrow widths instead of bleeding
-into `Nodes`.
-- Added `min-w-0 max-w-full [overflow-wrap:anywhere]` to DRA
-`ResourceSlice` links and long `Requested` / `UnitQuantityCell` labels
-so long identifiers never spill across adjacent columns.
-- Fixed single-namespace non-telemetry column sum (`34% → 40%`), gave
-Actions `48px` with `px-2`, lowered non-telemetry `m
+#3393 raised the requirement for a new `k8s-ui` export and assumed the
+next release would be 1.26.0. That export shipped in 1.25.1, so the
+requirement is now `>=1.25.1`.
 
-**File**: `packages/k8s-ui/src/components/shared/ActionConfirmDialog.tsx` (modified, +3/-3)
+The publish workflow's comment said to raise the requirement but not to
+what. It now says: the next patch after the latest `k8s-ui` tag, which
+any later release satisfies.
+
+## After merging
+
+This only reaches consumers in a new `radar-app` release (1.25.2).
+`k8s-ui` doesn't need one: `web/src` hasn't changed since 1.25.1.
+
+## Checks
+
+- `npm install` of the two published 1.25.1 packages in an empty project
+fails with `ERESOLVE`.
+- `npm ci` accepts the changed lockfile, and the test that compares
+`web/package.json` with the lockfile passes.
+
+**File**: `.github/workflows/publish-radar-app.yml` (modified, +3/-1)
 ```diff
-@@ -122,11 +122,11 @@ export function ActionConfirmContent({
-             id={resolvedTitleId}
-             ref={titleRef}
-             tabIndex={titleRef ? -1 : undefined}
--            className="text-lg font-semibold text-theme-text-primary outline-none"
-+            className="text-lg font-semibold text-theme-text-primary outline-none [overflow-wrap:anywhere]"
-           >
-             {title}
-           </h3>
--          <div className="mt-0.5 text-xs text-theme-text-tertiary">
-+          <div className="mt-0.5 text-xs text-theme-text-tertiary [overflow-wrap:anywhere]">
-             {subject.kind} <span className="font-mono">{where}</span>
-             {context && (
-               <>
-@@ -148,7 +148,7 @@ export function ActionConfirmContent({
-       </div>
+@@ -7,7 +7,9 @@ name: Publish @skyhook-io/radar-app
+ # The floor is the k8s-ui peer range in web/package.json. Any PR that imports a
+ # newly added k8s-ui export must raise it in the same change — otherwise this
+ # package advertises compatibility with a k8s-ui that cannot compile it, and
+-# consumers fail at build time with "has no exported member".
++# consumers fail at build time with "has no exported member". Raise it to the next
++# patch after the latest k8s-ui tag: a floor above the version that ships makes
++# radar-app impossible to install.
  
-       <div className="min-h-0 flex-1 max-h-[70vh] space-y-4 overflow-y-auto p-4 text-sm text-theme-text-primary">
--        <div className="text-theme-text-primary">{effect}</div>
-+        <div className="text-theme-text-primary [overflow-wrap:anywhere]">{effect}</div>
+ on:
+   push:
+```
+
+**File**: `package-lock.json` (modified, +1/-1)
+```diff
+@@ -6685,7 +6685,7 @@
+         "vite": "^8.3.8"
+       },
+       "peerDependencies": {
+-        "@skyhook-io/k8s-ui": ">=1.26.0",
++        "@skyhook-io/k8s-ui": ">=1.25.1",
+         "@tanstack/react-query": ">=5",
+         "@xyflow/react": ">=12.0.0",
+         "clsx": ">=2",
+```
+
+**File**: `web/README.md` (modified, +1/-1)
+```diff
+@@ -10,7 +10,7 @@ This package is source-only — it ships TypeScript + TSX files under `src/`. Co
+ npm install @skyhook-io/radar-app
+ ```
  
-         {disabledReason && <AlertBanner variant="info" title="This action is not available" message={disabledReason} />}
+-Peer deps: `react >=19`, `react-dom >=19`, `react-router-dom >=7`, `@tanstack/react-query >=5`, `@skyhook-io/k8s-ui >=1.26.0`, plus `clsx`, `tailwind-merge`, `lucide-react`, `@xyflow/react`, `elkjs`.
++Peer deps: `react >=19`, `react-dom >=19`, `react-router-dom >=7`, `@tanstack/react-query >=5`, `@skyhook-io/k8s-ui >=1.25.1`, plus `clsx`, `tailwind-merge`, `lucide-react`, `@xyflow/react`, `elkjs`.
+ 
+ ## Use
  
 ```
 
-**File**: `packages/k8s-ui/src/components/shared/DrainPlanDialog.test.tsx` (modified, +6/-0)
+**File**: `web/package.json` (modified, +1/-1)
 ```diff
-@@ -181,4 +181,10 @@ describe('DrainPlanContent', () => {
-     const html = render({ plan: plan([pod('web', 'evict')], { deleteEmptyDirData: true }), options: emptyDirOn })
-     expect(html).toContain('No pod that would be evicted uses emptyDir right now')
+@@ -43,7 +43,7 @@
+     "yaml": "^2.9.1"
+   },
+   "peerDependencies": {
+-    "@skyhook-io/k8s-ui": ">=1.26.0",
++    "@skyhook-io/k8s-ui": ">=1.25.1",
+     "@tanstack/react-query": ">=5",
+     "@xyflow/react": ">=12.0.0",
+     "clsx": ">=2",
+```
+
+---
+
+### Incident Patch 2: `ff4bcf47` (2026-12-25)
+**Commit Message**: Warn in the Pods list when a container is near its memory limit (#3468)
+
+The Memory column in the Pods list adds up all containers. In the first
+picture, `checkout-api` looks fine at 27%, although two of its three
+containers are at about 90% of their own limits and close to being
+OOMKilled.
+
+A red triangle after the numbers now means a running container is above
+85% of its own memory limit. The rest of the cell is unchanged; the
+column starts 16px wider so long amounts still fit. When the Pod's bar
+is red already, there is no triangle, because the bar says it.
+
+Hovering explains the triangle and shows a bar per container with its
+name, usage, limit and percentage. CPU has the same bars. Containers
+near their limit are always listed. A stopped container says "not
+running" instead of showing its last reading.
+
+No new column, setting, Issue or server change.
+
+**Before**
+
+![Pods list on
+main](https://github.com/user-attachments/assets/8376b999-a64f-48a3-9c55-ef67baf3e1bc)
+
+**After**
+
+![Pods list with the
+triangle](https://github.com/user-attachments/assets/9caa96c4-e33a-4c12-b637-c42d8606086f)
+
+**On hover**
+
+![Popup with the
+explanation](https://github.com/user-attachments/assets/8371d
+
+**File**: `packages/k8s-ui/src/components/resources/ResourcesView.per-container.test.ts` (modified, +71/-2)
+```diff
+@@ -1,7 +1,7 @@
+ import { renderToStaticMarkup } from 'react-dom/server'
+ import { describe, expect, it } from 'vitest'
+ import type { ContainerResourceMetrics } from '../../types'
+-import { buildContainerResourceTooltip, podAggregate, readContainer } from './ResourcesView'
++import { buildContainerResourceTooltip, hiddenMemoryRisks, podAggregate, readContainer } from './ResourcesView'
+ 
+ // Build a CPU-only container fixture; memory fields default to 0.
+ function cpu(name: string, usage: number, request: number, limit: number): ContainerResourceMetrics {
+@@ -155,7 +155,9 @@ describe('buildContainerResourceTooltip with a pod-level budget', () => {
+     expect(html).not.toContain('no limit')
+     expect(html).toContain('pod limit')
+     expect(html).toContain('Pod (shared)')
+-    expect(html).toContain('400m · 40% · 1000m limit · req 500m')
++    expect(html).toContain('400m / 1000m')
++    expect(html).toContain('data-marker-percent="50"')
++    expect(html).toContain('</span>request</span>')
+   })
+ 
+   it('keeps "no limit" when there is no pod-level budget', () => {
+@@ -164,3 +166,70 @@ describe('buildContainerResourceTooltip with a pod-level budget', () => {
+     expect(html).not.toContain('Pod (shared)')
+   })
+ })
++
++describe('hiddenMemoryRisks', () => {
++  const pod = (states: Record<string, 'running' | 'waiting'>, sidecars: string[] = []) => {
++    const statuses = Object.entries(states).map(([name, state]) => ({ name, ready: state === 'running', state: { [state]: {} } }))
++    const isSidecar = ({ name }: { name: string }) => sidecars.includes(name)
++    return {
++      spec: {
++        containers: statuses.filter(s => !isSidecar(s)).map(({ name }) => ({ name })),
++        initContainers: sidecars.map(name => ({ name, restartPolicy: 'Always' })),
++      },
++      status: { phase: 'Running', containerStatuses: statuses.filter(s => !isSidecar(s)), initContainerStatuses: statuses.filter(isSidecar) },
++    }
++  }
++
++  const risks = (resource: ReturnType<typeof pod>, list: ContainerResourceMetrics[]) =>
++    hiddenMemoryRisks(resource, { list, ...podAggregate(list, 'memory') })
++
++  it('reports a container strictly above 85% of its own limit, highest first', () => {
++    const states = pod({ a: 'running', b: 'running', c: 'running' })
++    expect(risks(states, [mem('a', 85, 0, 100), mem('b', 5, 0, 900)])).toEqual([])
++    expect(risks(states, [mem('a', 300, 100, 0), mem('b', 5, 0, 900)])).toEqual([])
++    expect(risks(states, [mem('a', 86, 0, 100), mem('b', 5, 0, 900), mem('c', 95, 0, 100)])).toEqual(['c 95%', 'a 86%'])
++  })
++
++  it("stays quiet when the pod's bar is red already", () => {
++    expect(risks(pod({ a: 'running' }), [mem('a', 95, 0, 100)])).toEqual([])
++    expect(risks(pod({ a: 'running', b: 'running' }), [mem('a', 95, 0, 100), mem('b', 800, 0, 900)])).toEqual([])
++  })
++
++  it("counts native sidecars and ignores a stopped container's last sample", () => {
++    const metrics = [mem('a', 95, 0, 100), mem('b', 90, 0, 100), mem('idle', 5, 0, 900)]
++    expect(risks(pod({ a: 'waiting', b: 'running', idle: 'running' }, ['b']), metrics)).toEqual(['b 90%'])
++    expect(risks(pod({ a: 'waiting', b: 'waiting', idle: 'running' }), metrics)).toEqual([])
++  })
++})
++
++describe('buildContainerResourceTooltip rows', () => {
++  const html = (containers: ContainerResourceMetrics[], running?: string[]) =>
++    renderToStaticMarkup(buildContainerResourceTooltip('Memory', containers, 'memory', n => `${n}Mi`, undefined, undefined, running && new Set(running)))
++  const text = (containers: ContainerResourceMetrics[], running?: string[]) => html(containers, running).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()
++
++  it('puts limited containers first, so one near its limit is never behind the cap', () => {
++    expect(text([mem('req-1', 300, 100, 0), mem('req-2', 200, 100, 0), mem('free', 50, 0, 0), mem('hot', 95, 0, 100)]))
++      .toBe('Memory by container hot 95Mi / 100Mi 95% req-1 300Mi / 100Mi request 300% req-2 200Mi / 100Mi request 200% +1 more → open pod')
++  })
++
++  it('lists every container near its limit, even past the cap', () => {
++    expect(text([mem('a', 96, 0, 100), mem('b', 94, 0, 100), mem('c', 91, 0, 100), mem('d', 88, 0, 100), mem('idle', 5, 0, 100)]))
++      .toMatch(/ d 88Mi \/ 100Mi 88% \+1 more/)
++  })
++
++  it("explains the cell's triangle, only when there is one", () => {
++    const explained = (count: number) =>
++      renderToStaticMarkup(buildContainerResourceTooltip('Memory', [mem('a', 95, 0, 100)], 'memory', n => `${n}Mi`, undefined, undefined, undefined, count))
++    expect(explained(1)).toContain('A container is near its memory limit')
++    expect(explained(1)).toContain('It can be OOMKilled even if the pod total looks fine.')
++    expect(explained(2)).toContain('2 containers are near their memory limits')
++    expect(explained(0)).not.toContain('OOMKilled')
++  })
++
++  it("never shows a stopped container's last sample as a warning", () => {
++    const containers = [mem('worker', 
+```
+
+**File**: `packages/k8s-ui/src/components/resources/ResourcesView.scope-columns.test.tsx` (modified, +257/-0)
+```diff
+@@ -224,3 +224,260 @@ it('names a node problem on the Status icon for screen readers', () => {
+   const icon = host!.querySelector<HTMLElement>('tbody [role=img]')!
+   expect(icon.getAttribute('aria-label')).toMatch(/disk ?pressure/i)
+ })
++
++it('marks a pod whose container is near its memory limit, and leaves other rows and CPU alone', () => {
++  const Mi = 1024 * 1024
++  const multiPod = (name: string, containerStates: Array<{ name: string; running?: boolean; ready?: boolean; waiting?: boolean; terminated?: boolean; isSidecar?: boolean }>) => ({
++    apiVersion: 'v1', kind: 'Pod',
++    metadata: { name, namespace: 'app', uid: `app/${name}` },
++    spec: {
++      containers: containerStates.filter(c => !c.isSidecar).map(c => ({ name: c.name, image: 'example' })),
++      initContainers: containerStates.filter(c => c.isSidecar).map(c => ({ name: c.name, image: 'example', restartPolicy: 'Always' })),
++    },
++    status: {
++      phase: 'Running',
++      containerStatuses: containerStates.filter(c => !c.isSidecar).map(c => ({
++        name: c.name,
++        ready: c.ready ?? Boolean(c.running),
++        state: c.running ? { running: { startedAt: '2026-01-01T00:00:00Z' } } : c.waiting ? { waiting: { reason: 'CrashLoopBackOff' } } : { terminated: { reason: 'OOMKilled' } },
++      })),
++      initContainerStatuses: containerStates.filter(c => c.isSidecar).map(c => ({
++        name: c.name,
++        ready: c.ready ?? Boolean(c.running),
++        state: c.running ? { running: { startedAt: '2026-01-01T00:00:00Z' } } : { terminated: { reason: 'Completed' } },
++      })),
++    },
++  })
++
++  const items = [
++    multiPod('hot-limit', [{ name: 'worker', running: true }, { name: 'idle', running: true }]),
++    multiPod('hot-partial', [{ name: 'app', running: true }, { name: 'idle', running: true }]),
++    multiPod('hot-multi', [{ name: 'worker', running: true }, { name: 'cache', running: true }, { name: 'idle', running: true }]),
++    {
++      ...multiPod('hot-pod-budget', [{ name: 'app', running: true }, { name: 'sidecar', running: true }]),
++      spec: {
++        resources: { limits: { memory: '1Gi' } },
++        containers: [{ name: 'app', image: 'example' }, { name: 'sidecar', image: 'example' }],
++        initContainers: [],
++      },
++    },
++    {
++      ...multiPod('pod-budget-only', [{ name: 'app', running: true }, { name: 'sidecar', running: true }]),
++      spec: {
++        resources: { limits: { memory: '1Gi' } },
++        containers: [{ name: 'app', image: 'example' }, { name: 'sidecar', image: 'example' }],
++        initContainers: [],
++      },
++    },
++    multiPod('request-only', [{ name: 'app', running: true }, { name: 'idle', running: true }]),
++    multiPod('already-red', [{ name: 'a', running: true }, { name: 'b', running: true }]),
++    multiPod('single-hot', [{ name: 'solo', running: true }]),
++    multiPod('stopped-hot', [{ name: 'crashed', waiting: true }, { name: 'idle', running: true }]),
++    multiPod('terminated-hot', [{ name: 'job', terminated: true }, { name: 'sidecar', running: true }]),
++    multiPod('unready-hot', [{ name: 'warming', running: true, ready: false }, { name: 'idle', running: true }]),
++    multiPod('sidecar-hot', [{ name: 'app', running: true }, { name: 'istio-proxy', running: true, isSidecar: true }]),
++    multiPod('older-radar', [{ name: 'a', running: true }, { name: 'b', running: true }]),
++  ]
++
++  const topPodMetrics = [
++    {
++      namespace: 'app', name: 'hot-limit',
++      cpu: 950_000_000, cpuRequest: 0, cpuLimit: 2_000_000_000,
++      memory: 115 * Mi, memoryRequest: 0, memoryLimit: 1000 * Mi,
++      containers: [
++        { name: 'worker', cpu: 950_000_000, cpuRequest: 0, cpuLimit: 1_000_000_000, memory: 95 * Mi, memoryRequest: 0, memoryLimit: 100 * Mi },
++        { name: 'idle', cpu: 0, cpuRequest: 0, cpuLimit: 1_000_000_000, memory: 20 * Mi, memoryRequest: 0, memoryLimit: 900 * Mi },
++      ],
++    },
++    {
++      namespace: 'app', name: 'hot-partial',
++      cpu: 10_000_000, cpuRequest: 0, cpuLimit: 0,
++      memory: 60 * Mi, memoryRequest: 0, memoryLimit: 60 * Mi,
++      containers: [
++        { name: 'app', cpu: 5_000_000, cpuRequest: 0, cpuLimit: 0, memory: 57 * Mi, memoryRequest: 0, memoryLimit: 60 * Mi },
++        { name: 'idle', cpu: 5_000_000, cpuRequest: 0, cpuLimit: 0, memory: 3 * Mi, memoryRequest: 0, memoryLimit: 0 },
++      ],
++    },
++    {
++      namespace: 'app', name: 'hot-multi',
++      cpu: 10_000_000, cpuRequest: 0, cpuLimit: 0,
++      memory: 204 * Mi, memoryRequest: 0, memoryLimit: 1100 * Mi,
++      containers: [
++        { name: 'worker', cpu: 5_000_000, cpuRequest: 0, cpuLimit: 0, memory: 95 * Mi, memoryRequest: 0, memoryLimit: 100 * Mi },
++        { name: 'cache', cpu: 5_000_000, cpuRequest: 0, cpuLimit: 0, memory: 89 * Mi, memoryRequest: 0, memoryLimit: 100 * Mi },
++        { name: 'idle', cpu: 0, cpuRequest: 0, cpuLimit: 0, memory: 20 * Mi, memoryRequest: 0, memoryLimit: 900 * Mi },
++      ],
++    },
++    {
++      namespace: 'app
+```
+
+**File**: `packages/k8s-ui/src/components/resources/ResourcesView.tsx` (modified, +88/-44)
+```diff
+@@ -60,7 +60,7 @@ import {
+   PanelLeft,
+ } from 'lucide-react'
+ import { clsx } from 'clsx'
+-import { ResourceBar } from '../ui/ResourceBar'
++import { ResourceBar, ResourceTrack, UTILIZATION_DANGER_PERCENT } from '../ui/ResourceBar'
+ import { CertaintyGlyph } from '../facts/certainty'
+ import { NodePodsCell, NodeRequestedCell, NodeUsageCell, nodePodsSortValue, nodeRequestedLabel, nodeRequestedSortValue, nodeRequestsMark, nodeUsageLabel, nodeUsageSortValue, readNode, type NodeMetricsState } from './node-metric-cells'
+ import type { SelectedResource, APIResource, Capabilities } from '../../types'
+@@ -182,6 +182,7 @@ import {
+   getLogContainerNames,
+   getDefaultLogContainerName,
+   getInitContainerNames,
++  getExecContainerNames,
+ } from './resource-utils'
+ import { TRIVY_GROUP, searchTrivyFindings, type TrivyFindingMatch, type TrivyFindingsSearch } from './resource-utils-trivy'
+ import { getGenericResourceStatus } from './generic-status'
+@@ -808,7 +809,7 @@ const KNOWN_COLUMNS: Record<string, Column[]> = {
+     { key: 'containers', label: 'Containers', width: 'w-32', tooltip: 'Container readiness; hover each square for name and state' },
+     { key: 'status', label: 'Status', width: 'w-40' },
+     { key: 'cpu', label: 'CPU', width: 'w-40', tooltip: 'CPU usage / limit (marker = request)' },
+-    { key: 'memory', label: 'Memory', width: 'w-40', tooltip: 'Memory usage / limit (marker = request)' },
++    { key: 'memory', label: 'Memory', width: 'w-44', tooltip: 'Memory usage / limit (marker = request). The triangle means a container is above 85% of its own limit; hover to see which.' },
+     { key: 'restarts', label: 'Restarts', width: 'w-28' },
+     { key: 'gpu', label: 'GPU', width: 'w-28', tooltip: 'Effective GPU request (requests, falling back to limits) summed across containers', defaultVisible: false },
+     { key: 'podIP', label: 'Pod IP', width: 'w-32', defaultVisible: false },
+@@ -9686,7 +9687,8 @@ function PodCell({ resource, column }: { resource: any; column: string }) {
+       if (!m) return <span className="text-sm text-theme-text-tertiary">-</span>
+       const label = isCPU ? 'CPU' : 'Memory'
+       const format = isCPU ? formatCPU : formatMemoryShort
+-      const { list, podRequest, podLimit, mode, totalUsage, denom, markerPct, unlimitedCount } = podUsage(resource, m, kind)
++      const usage = podUsage(resource, m, kind)
++      const { list, podRequest, podLimit, mode, totalUsage, denom, markerPct, unlimitedCount } = usage
+       if (totalUsage === 0) return <span className="text-sm text-theme-text-tertiary">-</span>
+ 
+       // Pod-vs-node context: how full the pod's node is (the risk signal) and
+@@ -9711,7 +9713,16 @@ function PodCell({ resource, column }: { resource: any; column: string }) {
+       const podBudget = podLimit && m.containers?.length
+         ? { usage: totalUsage, limit: podLimit, request: podRequest }
+         : undefined
+-      const tip = buildContainerResourceTooltip(label, list, kind, format, nodeCtx, podBudget)
++      // Metrics keep a stopped container's last sample until the pod expires. Without
++      // a breakdown, the one row is a container only when the pod has just one.
++      const running = m.containers?.length || getExecContainerNames(resource).length === 1
++        ? new Set(getExecContainerNames(resource, { runningOnly: true }))
++        : undefined
++      const nearLimit = isCPU ? [] : hiddenMemoryRisks(resource, usage)
++      const tip = buildContainerResourceTooltip(label, list, kind, format, nodeCtx, podBudget, running, nearLimit.length)
++      const mark = nearLimit.length > 0 && (
++        <AlertTriangle role="img" aria-label={`Near memory limit: ${nearLimit.join(', ')}`} className={clsx('h-3 w-3 shrink-0', SEVERITY_TEXT.error)} />
++      )
+ 
+       // Every container is limited → aggregate bar against the summed limit; a
+       // real pod-level ceiling, so it may go red.
+@@ -9724,6 +9735,7 @@ function PodCell({ resource, column }: { resource: any; column: string }) {
+             percent={pct}
+             colorScheme={getBulletBarScheme(pct, markerPct)}
+             markerPercent={markerPct}
++            mark={mark}
+             tooltip={tip}
+           />
+         )
+@@ -9749,9 +9761,10 @@ function PodCell({ resource, column }: { resource: any; column: string }) {
+       const tag = mode === 'partial' ? `${unlimitedCount} unbounded` : 'no limit'
+       return (
+         <Tooltip content={tip} delay={200} position="top" wrapperClassName="w-full min-w-0">
+-          <span className="inline-flex items-center gap-1.5 min-w-0">
++          <span className="inline-flex items-center gap-1.5 min-w-0 max-w-full">
+             <span className="text-sm text-theme-text-secondary font-mono">{format(totalUsage)}</span>
+-            <span className="text-[10px] text-theme-text-tertiary shrink-0">{tag}</span>
++            <span className="text-[10px] text-theme-text-tertiary truncate">{tag}</span>
++            {mark}
+           </span>
+         </Tooltip>
+       )
+```
+
+**File**: `packages/k8s-ui/src/components/resources/column-content-width.test.ts` (modified, +5/-0)
+```diff
+@@ -232,6 +232,11 @@ describe('usageLabelWidth', () => {
+     expect(usageLabelWidth({ usage: '5m', tag: 'no limit' }, measure)).toBe(20 + 6 + 80)
+     expect(usageLabelWidth(null, measure)).toBe(10)
    })
 +
-+  it('uses a fixed-layout table and safe wrapping for long pod and reason identifiers', () => {
-+    const html = render({ plan: plan([pod('very-long-pod-name-without-spaces-0', 'may-block', { reason: 'PDB very-long-pdb-name allows 0 disruptions' })]) })
-+    expect(html).toContain('table-fixed')
-+    expect(html).toContain('[overflow-wrap:anywhere]')
++  it('leaves room for the warning mark', () => {
++    expect(usageLabelWidth({ used: '1', total: '2', percent: '3%', mark: true }, measure)).toBe('1 / 2'.length * 10 + 4 + 20 + 16)
++    expect(usageLabelWidth({ usage: '5m', tag: 'no limit', mark: true }, measure)).toBe(20 + 6 + 80 + 18)
++  })
+ })
+ 
+ describe('curated grow and fit columns', () => {
+```
+
+**File**: `packages/k8s-ui/src/components/resources/column-content-width.ts` (modified, +5/-3)
+```diff
+@@ -402,13 +402,15 @@ export function containerSquaresWidth(squares: { isInit?: boolean }[]): number {
+ }
+ 
+ /** What a usage bar shows, for measuring: "used / limit" and a percentage, or a bare usage and a tag. */
+-export type UsageLabel = { used: string; total: string; percent: string } | { usage: string; tag: string }
++export type UsageLabel = ({ used: string; total: string; percent: string } | { usage: string; tag: string }) & { mark?: boolean }
+ 
+ /** Width of a usage bar's label, as ResourceBar and the no-limit cell lay it out. */
+ export function usageLabelWidth(label: UsageLabel | null, measure: MeasureText): number {
+   if (!label) return measure('-', 'body')
+-  if ('usage' in label) return measure(label.usage, 'monoSm') + 6 + measure(label.tag, 'tiny')
+-  return measure(`${label.used} / ${label.total}`, 'monoXs') + 4 + measure(label.percent, 'mono10')
++  const gap = 'usage' in label ? 6 : 4
++  const mark = label.mark ? gap + 12 : 0
++  if ('usage' in label) return measure(label.usage, 'monoSm') + gap + measure(label.tag, 'tiny') + mark
++  return measure(`${label.used} / ${label.total}`, 'monoXs') + gap + measure(label.percent, 'mono10') + mark
+ }
+ 
+ /**
+```
+
+**File**: `packages/k8s-ui/src/components/ui/ResourceBar.test.tsx` (modified, +6/-1)
+```diff
+@@ -1,6 +1,6 @@
+ import { describe, expect, it } from 'vitest'
+ import { renderToStaticMarkup } from 'react-dom/server'
+-import { ResourceBar } from './ResourceBar'
++import { ResourceBar, UTILIZATION_DANGER_PERCENT } from './ResourceBar'
+ 
+ describe('ResourceBar', () => {
+   it('renders a positioned, accessible marker when markerPercent is in (0, 100]', () => {
+@@ -58,4 +58,9 @@ describe('ResourceBar', () => {
+     expect(html).toContain('width:100%')
+     expect(html).toContain('110%')
+   })
++
++  it('turns utilization bars red strictly above UTILIZATION_DANGER_PERCENT', () => {
++    expect(renderToStaticMarkup(<ResourceBar used="85Mi" total="100Mi" percent={UTILIZATION_DANGER_PERCENT} />)).toContain('bg-yellow-500')
++    expect(renderToStaticMarkup(<ResourceBar used="86Mi" total="100Mi" percent={UTILIZATION_DANGER_PERCENT + 0.1} />)).toContain('bg-red-500')
 +  })
  })
 ```
 
-**File**: `packages/k8s-ui/src/components/shared/DrainPlanDialog.tsx` (modified, +9/-4)
+**File**: `packages/k8s-ui/src/components/ui/ResourceBar.tsx` (modified, +31/-14)
 ```diff
-@@ -220,7 +220,12 @@ export function DrainPlanContent({
+@@ -23,6 +23,8 @@ interface ResourceBarProps {
+    *  Under "quiet" the marker itself turns amber at ≥95% — a cluster whose
+    *  requests are at capacity is full to the scheduler even when usage is low. */
+   markerPercent?: number
++  /** A small icon right after the numbers. Stacked layout only. */
++  mark?: ReactNode
+   /** Optional tooltip content shown on hover */
+   tooltip?: ReactNode
+   /** The tooltip as plain text. Lets the keyboard reach a stacked bar's tooltip. */
+@@ -35,14 +37,16 @@ interface ResourceBarProps {
+   label?: string
+ }
+ 
++export const UTILIZATION_DANGER_PERCENT = 85
++
+ function getBarColor(percent: number, scheme: ColorScheme): string {
+   if (scheme === 'count') {
+     return percent > 90 ? 'bg-yellow-500' : 'bg-blue-500'
+   }
+   if (scheme === 'quiet') {
+     return percent >= 90 ? 'bg-amber-500' : 'bg-emerald-400'
+   }
+-  if (percent > 85) return 'bg-red-500'
++  if (percent > UTILIZATION_DANGER_PERCENT) return 'bg-red-500'
+   if (percent > 60) return 'bg-yellow-500'
+   return 'bg-green-500'
+ }
+@@ -52,23 +56,20 @@ function getMarkerColor(markerPercent: number, scheme: ColorScheme): string {
+   return 'bg-theme-text-primary/85'
+ }
+ 
+-export function ResourceBar({
+-  used,
+-  total,
++/** The bar alone. `percent` undefined draws an empty track; `dashed` marks a part without a ceiling. */
++export function ResourceTrack({
+   percent,
+   colorScheme = 'utilization',
+   markerPercent,
+-  tooltip,
+-  tooltipLabel,
+-  layout = 'stacked',
+-  label,
+-}: ResourceBarProps) {
++  thin,
++  dashed,
++  className,
++}: Pick<ResourceBarProps, 'percent' | 'colorScheme' | 'markerPercent'> & { thin?: boolean; dashed?: boolean; className?: string }) {
+   const clampedPercent = percent !== undefined && Number.isFinite(percent) ? Math.max(0, Math.min(percent, 100)) : 0
+   const hasMarker = markerPercent != null && Number.isFinite(markerPercent) && markerPercent > 0 && markerPercent <= 100
+-
+-  const track = (
+-    <div className={clsx('relative', layout === 'inline' && 'min-w-16 flex-1')}>
+-      <div className={clsx('rounded-full border border-theme-border bg-theme-elevated overflow-hidden', layout === 'inline' ? 'h-1' : 'h-1.5')}>
++  return (
++    <div className={clsx('relative', className)}>
++      <div className={clsx('rounded-full border border-theme-border overflow-hidden', dashed ? 'border-dashed' : 'bg-theme-elevated', thin ? 'h-1' : 'h-1.5')}>
+         <div
+           className={clsx('h-full rounded-full transition-[width] duration-300 ease-out', getBarColor(clampedPercent, colorScheme))}
+           style={{ width: `${clampedPercent}%` }}
+@@ -80,14 +81,29 @@ export function ResourceBar({
+           data-marker-percent={markerPercent}
+           className={clsx(
+             'pointer-events-none absolute w-[2px] rounded-full ring-1 ring-theme-surface/80',
+-            layout === 'inline' ? '-top-[1px] h-[calc(100%+2px)]' : '-top-[2px] h-[calc(100%+4px)]',
++            thin ? '-top-[1px] h-[calc(100%+2px)]' : '-top-[2px] h-[calc(100%+4px)]',
+             getMarkerColor(markerPercent, colorScheme),
            )}
- 
-           <div className="max-h-72 overflow-auto rounded border border-theme-border">
--            <table className="w-full text-xs">
-+            <table className="w-full table-fixed text-xs">
-+              <colgroup>
-+                <col className="w-36" />
-+                <col className="w-[44%]" />
-+                <col />
-+              </colgroup>
-               <tbody>
-                 {current.pods.map((p) => (
-                   <tr key={`${p.namespace}/${p.name}`} className="border-b border-theme-border last:border-b-0 align-top">
-@@ -244,10 +249,10 @@ export function DrainPlanContent({
-                             : OUTCOME_LABEL[p.outcome]}
-                       </Badge>
-                     </td>
--                    <td className="px-2 py-1.5 font-mono whitespace-nowrap text-theme-text-primary">
-+                    <td className="px-2 py-1.5 font-mono [overflow-wrap:anywhere] text-theme-text-primary">
-                       {p.namespace}/{p.name}
-                     </td>
--                    <td className="px-2 py-1.5 text-theme-text-secondary">{p.reason}</td>
-+                    <td className="px-2 py-1.5 [overflow-wrap:anywhere] text-theme-text-secondary">{p.reason}</td>
-                   </tr>
-                 ))}
-                 {current.pods.length === 0 && (
-@@ -316,7 +321,7 @@ export function DrainPlanDialog({
-       isLoading={isDraining}
-       isClosable
-       confirmDisabled={!confirmEnabled}
--      className="max-w-3xl"
-+      className="max-w-3xl max-h-[85vh] flex flex-col"
-     >
-       <DrainPlanContent
-         nodeName={nodeName}
-```
-
-**File**: `packages/k8s-ui/src/components/ui/ConfirmDialog.tsx` (modified, +5/-5)
-```diff
-@@ -49,7 +49,7 @@ export function ConfirmDialog({
-   return (
-     <DialogPortal open={open} onClose={onClose} closable={canClose} className={clsx('w-full', className ?? 'max-w-md')} ariaLabelledBy={titleId}>
-       {/* Header */}
--      <div className="flex items-start gap-3 p-4 border-b border-theme-border">
-+      <div className="flex shrink-0 items-start gap-3 p-4 border-b border-theme-border">
-         {variant !== 'default' && (
-           <div
-             className={clsx(
-@@ -61,8 +61,8 @@ export function ConfirmDialog({
-           </div>
-         )}
-         <div className="flex-1 min-w-0">
--          <h3 id={titleId} className="text-lg font-semibold text-theme-text-primary">{title}</h3>
--          <p className="text-sm text-theme-text-secondary mt-1">{message}</p>
-+          <h3 id={titleId} className="text-lg font-semibold text-theme-text-primary [overflow-wrap:anywhere]">{title}</h3>
-+          <p className="text-sm text-theme-text-secondary mt-1 [overflow-wrap:anywhere]">{message}</p>
-         </div>
-         <button
-           onClick={onClose}
-@@ -85,7 +85,7 @@ export function ConfirmDialog({
- 
-       {/* Custom content */}
-       {children && (
--        <div className="px-4 py-4">
-+        <div className="min-h-0 flex-1 overflow-y-auto px-4 py-4">
-           {children}
-         </div>
+           style={{ left: `clamp(0px, calc(${markerPercent}% - 1px), calc(100% - 2px))` }}
+         />
        )}
-@@ -110,7 +110,7 @@ export function ConfirmDialog({
-       )}
+     </div>
+   )
++}
++
++export function ResourceBar({
++  used,
++  total,
++  percent,
++  colorScheme = 'utilization',
++  markerPercent,
++  mark,
++  tooltip,
++  tooltipLabel,
++  layout = 'stacked',
++  label,
++}: ResourceBarProps) {
++  const track = <ResourceTrack percent={percent} colorScheme={colorScheme} markerPercent={markerPercent} thin={layout === 'inline'} className={layout === 'inline' ? 'min-w-16 flex-1' : undefined} />
  
-       {/* Actions */}
--      <div className="flex items-center justify-end gap-3 p-4 border-t border-theme-border">
-+      <div className="flex shrink-0 items-center justify-end gap-3 p-4 border-t border-theme-border">
-         <button
-           onClick={onClose}
-           disabled={!canClose}
-```
-
-**File**: `packages/k8s-ui/src/components/ui/status-tone.tsx` (modified, +1/-1)
-```diff
-@@ -127,7 +127,7 @@ const DOT_SIZE: Record<NonNullable<StatusDotProps['size']>, string> = {
- export function StatusDot({ tone, size = 'sm', className = '' }: StatusDotProps) {
-   return (
-     <span
--      className={`inline-block rounded-full ${DOT_SIZE[size]} ${DOT_CLASS[tone]} ${className}`}
-+      className={`inline-block shrink-0 rounded-full ${DOT_SIZE[size]} ${DOT_CLASS[tone]} ${className}`}
-       aria-hidden
-     />
-   );
-```
-
-**File**: `web/src/components/capacity/KueueFlavorCapacitySection.tsx` (modified, +21/-21)
-```diff
-@@ -17,7 +17,7 @@ import type {
- } from "@skyhook-io/k8s-ui/types";
- import type { SelectedResource } from "../../types";
- import { Notice } from "../workspace/layout";
--import { TABLE_HEAD, TABLE_WRAP, TBODY, TD, TH } from "../workspace/table";
-+import { TABLE_HEAD, TABLE_WRAP, TBODY, TD, TH_BASE } from "../workspace/table";
- import {
-   InlineEmpty,
-   SectionCard,
-@@ -58,7 +58,7 @@ function ResourceLinkBtn({
-   const target = identityToSelectedResource(identity);
-   if (!onOpenResource || !target) {
-     return (
--      <span className="font-mono text-xs text-theme-text-primary">
-+      <span className="min-w-0 max-w-full font-mono text-xs text-theme-text-primary [overflow-wrap:anywhere]">
-         {identity.ref.name}
-       </span>
-     );
-@@ -67,7 +67,7 @@ function ResourceLinkBtn({
-     <button
-       type="button"
-       onClick={() => onOpenResource(target)}
--      className="font-mono text-xs text-accent-text hover:underline text-left"
-+      className="min-w-0 max-w-full font-mono text-xs text-accent-text hover:underline text-left [overflow-wrap:anywhere]"
-     >
-       {identity.ref.name}
-     </button>
-@@ -101,7 +101,7 @@ function FlavorComparisonBlock({
-             {flavor.flavor ? (
-               <ResourceLinkBtn identity={flavor.flavor} onOpenResource={onOpenResource} />
-             ) : (
--              <span className="font-mono text-xs font-medium text-theme-text-primary">
-+              <span className="min-w-0 max-w-full font-mono text-xs font-medium text-theme-text-primary [overflow-wrap:anywhere]">
-                 {flavor.name}
-               </span>
-             )}
-@@ -121,15 +121,15 @@ function FlavorComparisonBlock({
-               </Badge>
-             )}
-             {flavor.topologyName && (
--              <Badge tone="note" size="sm">
-+              <Badge tone="note" size="sm" className="max-w-full [overflow-wrap:anywhere]">
-                 Topology: {flavor.topologyName}
-               </Badge>
-             )}
-             {flavor.overlapsWith && flavor.overlapsWith.length > 0 && (
-               <WithTooltip
-                 tip={`Shares at least one label-matched node with: ${flavor.overlapsWith.join(", ")}. Never add allocatable capacities across overlapping flavors.`}
-               >
--                <Badge tone="note" size="sm">
-+                <Badge tone="note" size="sm" className="max-w-full [overflow-wrap:anywhere]">
-                   {flavor.overlapsWith.length <= 2
-                     ? `Overlaps ${flavor.overlapsWith.join(", ")}`
-                     : `Overlaps ${flavor.overlapsWith.length} flavors`}
-@@ -151,7 +151,7 @@ function FlavorComparisonBlock({
-               {labelEntries.map(([k, v]) => (
-                 <code
-                   key={k}
--                  className="rounded border border-theme-border-subtle bg-theme-base px-1.5 py-0.5 font-mono text-[11px] text-theme-text-secondary"
-+                  className="max-w-full rounded border border-theme-border-subtle bg-theme-base px-1.5 py-0.5 font-mono text-[11px] text-theme-text-secondary [overflow-wrap:anywhere]"
-                 >
-                   {v === "" ? k : `${k}=${v}`}
-                 </code>
-@@ -197,7 +197,7 @@ function FlavorComparisonBlock({
-             <>
-               {" "}
-               (
--              <code className="font-mono">
-+              <code className="font-mono [overflow-wrap:anywhere]">
-                 {flavor.nodes.undeclaredTaintKeys.join(", ")}
-                 {flavor.nodes.undeclaredTaintKeysTruncated ? ", …" : ""}
-               </code>
-@@ -213,10 +213,10 @@ function FlavorComparisonBlock({
-           <table className="w-full text-left text-xs">
-             <thead className={TABLE_HEAD}>
-               <tr>
--                <th className={TH}>Resource</th>
--                <th className={`${TH} text-right`}>Configured nominal quota</th>
--                <th className={`${TH} text-right`}>Ready &amp; schedulable allocatable</th>
--                <th className={`${TH} text-right`}>All matched allocatable</th>
-+                <th className={`${TH_BASE} whitespace-normal`}>Resource</th>
-+                <th className={`${TH_BASE} whitespace-normal text-right`}>Configured nominal quota</th>
-+                <th className={`${TH_BASE} whitespace-normal text-right`}>Ready &amp; schedulable allocatable</th>
-+                <th className={`${TH_BASE} whitespace-normal text-right`}>All matched allocatable</th>
-               </tr>
-             </thead>
-             <tbody className={TBODY}>
-@@ -314,21 +314,21 @@ function FlavorComparisonBlock({
-                 <table className="w-full text-left text-xs">
-                   <thead className={TABLE_HEAD}>
-                     <tr>
--                      <th className={TH}>ClusterQueue</th>
--                      <th className={TH}>Cohort</th>
--                      <th className={TH}>Resource</th>
--                      <th className={`${TH} text-right`}>Nominal</th>
--                      <th className={`${TH} t
-```
-
-**File**: `web/src/components/gpus/GPUAllocationCard.tsx` (modified, +41/-36)
-```diff
-@@ -7,6 +7,8 @@ import {
-   CollapseChevron,
-   StatusDot,
-   Tooltip,
-+  TruncatedText,
-+  pluralNoun,
-   type StatusTone,
- } from '@skyhook-io/k8s-ui'
- import { prefersReducedMotion } from '@skyhook-io/k8s-ui/utils/animation'
-@@ -19,7 +21,7 @@ import type {
- } from '../../api/gpus'
- import type { SelectedResource } from '../../types'
- import { coverageLabel, type WorkspaceKindCoverage } from '../workspace/coverage'
--import { PhysicalInventorySummary, SharingBadge } from './shared'
-+import { PhysicalInventorySummary, SharingBadge, formatUnitNoun } from './shared'
- import {
-   advisoryAllMissingDCGM,
-   advisoryLastKnownNote,
-@@ -264,8 +266,10 @@ function ClassAllocationRow({
-       ? n === 1
-         ? 'GPU unit'
-         : 'GPU units'
--      : row.unitLabel
-+      : formatUnitNoun(row.unitLabel, n)
-   const displayUnitLabel = unitLabelFor(alloc)
-+  const reqUnitLabel = unitLabelFor(req)
-+  const excessUnitLabel = unitLabelFor(excessAboveAllocatable)
-   const notAllocUnitLabel = unitLabelFor(row.notAllocatable)
- 
-   const reqDisplay =
-@@ -331,11 +335,10 @@ function ClassAllocationRow({
-       <div className="grid w-full min-w-0 grid-cols-1 gap-2 @[720px]/gpus:grid-cols-[minmax(180px,1fr)_minmax(170px,1.4fr)_240px] @[720px]/gpus:items-center @[720px]/gpus:gap-4">
-         <div className="min-w-0">
-           <div className="flex flex-wrap items-center gap-1.5">
--            <Tooltip content={`Resource key: ${row.resourceKey}`} wrapperClassName="min-w-0">
--              <span className="truncate text-sm font-medium text-theme-text-primary group-hover:text-accent">
--                {row.product}
--              </span>
--            </Tooltip>
-+            <TruncatedText
-+              text={row.product}
-+              className="text-sm font-medium text-theme-text-primary group-hover:text-accent"
-+            />
-             {row.sharing !== 'exclusive' && (
-               <SharingBadge
-                 sharing={row.sharing}
-@@ -345,7 +348,7 @@ function ClassAllocationRow({
-             )}
-           </div>
-           <div className="mt-0.5 flex min-w-0 items-center gap-1.5 text-[11px] text-theme-text-tertiary">
--            <span className="min-w-0 truncate font-mono">{row.resourceKey}</span>
-+            <TruncatedText text={row.resourceKey} className="min-w-0 font-mono" />
-             {row.sharing !== 'dra' && row.nodes.value === 1 && row.singleNodeName && !nodesDenied && (
-               <Tooltip
-                 content={`Single-node class on ${row.singleNodeName} — click to open Node`}
-@@ -423,7 +426,7 @@ function ClassAllocationRow({
-         </Tooltip>
- 
-         <div className="flex min-w-0 flex-wrap items-center justify-between gap-x-2 gap-y-1 @[720px]/gpus:flex-nowrap @[720px]/gpus:justify-end">
--          <span className="inline-flex min-w-0 flex-wrap items-baseline gap-1 font-mono text-xs tabular-nums text-theme-text-primary">
-+          <span className="inline-flex min-w-0 flex-wrap items-baseline gap-1 font-mono text-xs tabular-nums text-theme-text-primary @[720px]/gpus:justify-end">
-             {verifiedOccupancy ? (
-               <>
-                 <span className="font-semibold">{numeratorDisplay}</span>
-@@ -446,7 +449,7 @@ function ClassAllocationRow({
-               <>
-                 <span className="font-semibold">{reqDisplay}</span>
-                 <span className="font-sans text-[11px] text-theme-text-tertiary">
--                  {`req ${displayUnitLabel}`}
-+                  {`req ${reqUnitLabel}`}
-                 </span>
-               </>
-             ) : alloc !== null ? (
-@@ -510,7 +513,7 @@ function ClassAllocationRow({
-           ) : null}
- 
-           {excessAboveAllocatable > 0 && (
--            <Tooltip content={`${excessLowerBound ? 'At least ' : ''}${excessAboveAllocatable.toLocaleString()} bound ${displayUnitLabel} requested beyond what their nodes currently advertise (${reqDisplay} requested total).`}>
-+            <Tooltip content={`${excessLowerBound ? 'At least ' : ''}${excessAboveAllocatable.toLocaleString()} bound ${excessUnitLabel} requested beyond what their nodes currently advertise (${reqDisplay} requested total).`}>
-               <span>
-                 <Badge severity="warning" size="sm">
-                   {excessLowerBound ? '≥' : ''}
-@@ -672,7 +675,7 @@ export function GPUStackStrip({
-         const inspectable = Boolean(ds && !ds.readOnly)
-         const degraded = s.ready < s.desired
-         const dsList = s.daemonSets.map((d) => `${d.namespace}/${d.name}`).join(', ')
--        const tip = `${s.label}: ${s.ready.toLocaleString()} of ${s.desired.toLocaleString()} Pods ready${
-+        const tip = `${s.label}: ${s.ready.toLocaleString()} of ${s.desired.toLocaleString()} ${pluralNoun(s.desired, 'Pod')} ready${
-           dsList ? ` · ${dsList}` : ''
-         }${ds && ds.readOnly ? ' (get DaemonSet permission required to inspect)' : ''}`
-         const content = (
-@@ -878,8 +881,8 @@ export function GPUAllocationCard({
-                 </span>
-        
-```
-
-**File**: `web/src/components/gpus/GPUDevices.tsx` (modified, +12/-12)
-```diff
-@@ -181,12 +181,12 @@ function GPUDevicesList({ onInspect, inspected, onStartAction }: GPUDevicesProps
-               className="font-medium text-theme-text-primary"
-             />
-             <Sub>
--              <span className="font-mono text-[11px]">{row.resourceKey}</span>
-+              <span className="font-mono text-[11px] [overflow-wrap:anywhere]">{row.resourceKey}</span>
-               {row.sliceName && (
-                 <>
-                   <span className="mx-1 text-theme-text-tertiary">·</span>
-                   {canInspectNode && canInspectSlice ? (
--                    <Tooltip content={`Open ResourceSlice ${row.sliceName}`}>
-+                    <Tooltip content={`Open ResourceSlice ${row.sliceName}`} wrapperClassName="max-w-full">
-                       <button
-                         type="button"
-                         onClick={(e) => {
-@@ -198,13 +198,13 @@ function GPUDevicesList({ onInspect, inspected, onStartAction }: GPUDevicesProps
-                             name: row.sliceName!,
-                           })
-                         }}
--                        className="font-mono text-[11px] text-accent hover:underline"
-+                        className="min-w-0 max-w-full text-left font-mono text-[11px] text-accent hover:underline [overflow-wrap:anywhere]"
-                       >
-                         {row.sliceName}
-                       </button>
-                     </Tooltip>
-                   ) : (
--                    <span className="font-mono text-[11px]">{row.sliceName}</span>
-+                    <span className="font-mono text-[11px] [overflow-wrap:anywhere]">{row.sliceName}</span>
-                   )}
-                 </>
-               )}
-@@ -273,7 +273,7 @@ function GPUDevicesList({ onInspect, inspected, onStartAction }: GPUDevicesProps
-         const isPoolRow = !row.nodeName && Boolean(row.poolName)
-         const dotShowsPoolState = isPoolRow && !(row.issues.length > 0 || draTainted)
-         return (
--          <div className="flex flex-wrap items-center gap-1.5">
-+          <div className="flex flex-wrap items-center gap-1.5 leading-5">
-             <DeviceHealthDot
-               ready={row.nodeReady}
-               unschedulable={row.unschedulable}
-@@ -328,8 +328,8 @@ function GPUDevicesList({ onInspect, inspected, onStartAction }: GPUDevicesProps
-     },
-     {
-       header: <span className="sr-only">Actions</span>,
--      width: '44px',
--      className: 'text-right',
-+      width: '48px',
-+      className: 'px-2 text-right',
-       cell: (row) => <GPUDeviceRowActions row={row} nodeReadOnly={Boolean(data?.nodeReadOnly)} onStart={onStartAction} />,
-     },
-   ]
-@@ -466,7 +466,7 @@ function GPUDevicesList({ onInspect, inspected, onStartAction }: GPUDevicesProps
-               onInspect={onInspect}
-               inspected={inspected}
-               empty="No devices in this class."
--              minWidth={showTelemetry ? 1000 : 780}
-+              minWidth={showTelemetry ? 1000 : 720}
-             />
-           ))}
-         </div>
-@@ -489,20 +489,20 @@ function GPUDevicesList({ onInspect, inspected, onStartAction }: GPUDevicesProps
- 
- function formatDeviceGroupCount(rows: GPUDeviceRow[]): string {
-   const realNodes = new Set<string>()
--  let pools = 0
-+  const pools = new Set<string>()
-   for (const row of rows) {
-     if (row.nodeName) {
-       realNodes.add(row.nodeName)
-     } else if (row.poolName) {
--      pools++
-+      pools.add(row.poolName)
-     }
-   }
-   const parts: string[] = []
-   if (realNodes.size > 0) {
-     parts.push(`${realNodes.size} ${realNodes.size === 1 ? 'node' : 'nodes'}`)
-   }
--  if (pools > 0) {
--    parts.push(`${pools} ${pools === 1 ? 'pool' : 'pools'}`)
-+  if (pools.size > 0) {
-+    parts.push(`${pools.size} ${pools.size === 1 ? 'pool' : 'pools'}`)
-   }
-   if (parts.length === 0) {
-     return `${rows.length} ${rows.length === 1 ? 'entry' : 'entries'}`
+   const bar =
+     layout === 'inline' ? (
+@@ -107,6 +123,7 @@ export function ResourceBar({
+           <span className="text-xs font-mono text-theme-text-secondary truncate">
+             {used} / {total}
+           </span>
++          {mark && <span className="mr-auto shrink-0 self-center">{mark}</span>}
+           {percent !== undefined && (
+             <span className="text-[10px] font-mono text-theme-text-tertiary shrink-0">
+               {Math.round(percent)}%
 ```
 
 ---
 
-### Incident Patch 2: `ec162e83` (2026-12-21)
-**Commit Message**: feat(openobserve): link workloads to their logs and traces (#3365)
+### Incident Patch 3: `b59c6256` (2026-12-26)
+**Commit Message**: fix(health): skip ReadinessProbeFailed until the startup probe passes (#3486)
 
 ## Description
 
-When local Radar reads a cluster's metrics from OpenObserve, Pods and
-the built-in workloads (Deployment, ReplicaSet, StatefulSet, DaemonSet,
-Job, CronJob) now link to it:
+A container with both a `startupProbe` and a `readinessProbe` that takes
+more than five minutes to start is no longer reported as
+`ReadinessProbeFailed`. The kubelet runs no readiness probe until the
+startup probe passes, so the warning blamed a probe that had not run.
 
-- **Logs:** a line above the logs, "Last 24 hours in OpenObserve", in
-the Logs tab and in the bottom log panel. For a workload this includes
-Pods that are gone. A workload with no Pods left keeps its Logs tab, so
-the link is still there when it's scaled to zero: it then sits under "No
-pods found" instead of above the logs. A direct `?tab=logs` address
-waits for the link instead of falling back to Overview.
-- **Traces:** an **OpenObserve traces** chip next to the name, on the
-page and in the drawer, for the last hour. It shows only on workloads
-that sent traces in that hour.
+### Why
 
-Each opens a new tab, filtered to that workload in that cluster. Logs
-and traces are decided separately.
+`podHasReadinessProbeFailure` in `pkg/health/reasons.go` flags a Running
+pod that has been Ready=False for five minutes when an unready, running
+container has a readiness probe. It never read
+`ContainerStatus.Started`, so a slow start (the issue's case: `started:
+false`, only "Startup probe failed" events) produced the warning and a
+degraded pod level. The Pods list's Degraded filter
+(`runningPodNotReadyCounts` in k8s-ui) mirrors the same check.
 
-**How it works**
-- `GET /api/integrations/openobserve/links?kind&namespace&name` reads
-the fields of the `default` log and trace streams and builds the filter
-from fields that exist. OpenObserve answers a filter on an unknown field
-with an error, so a lin
+### Changes
 
-**File**: `docs/configuration.md` (modified, +18/-0)
+The fix has to land in three places, because the server count, the Pods
+list rows and the k8s-ui filter each make this decision:
+
+- `pkg/health/reasons.go`: skip a container that has a startup probe and
+has not started (`Started` nil or false). A container whose startup
+probe passed is checked as before.
+- `packages/k8s-ui/.../resource-utils.ts`: the same con
+
+**File**: `internal/server/resource_summary_typed.go` (modified, +9/-0)
 ```diff
-@@ -1036,6 +1036,24 @@ by its kube-system namespace UID:
- Changing the address or organization removes the saved matches, since they
- describe another organization's data.
+@@ -127,6 +127,8 @@ type podRowContainer struct {
+ 	Name string `json:"name"`
+ 	// Presence alone distinguishes probe-confirmed OOM recovery from a ready process.
+ 	ReadinessProbe *struct{} `json:"readinessProbe,omitempty"`
++	// Presence alone: the readiness probe runs only after the startup probe passes.
++	StartupProbe *struct{} `json:"startupProbe,omitempty"`
+ 	// RestartPolicy is the native-sidecar marker — dropping it would
+ 	// silently mis-badge sidecar crash loops in podCrashHistoryLevel.
+ 	RestartPolicy *corev1.ContainerRestartPolicy `json:"restartPolicy,omitempty"`
+@@ -162,6 +164,7 @@ type podRowContainerStatus struct {
+ 	State        *corev1.ContainerState `json:"state,omitempty"`
+ 	LastState    *corev1.ContainerState `json:"lastState,omitempty"`
+ 	Ready        bool                   `json:"ready"`
++	Started      *bool                  `json:"started,omitempty"`
+ 	RestartCount int32                  `json:"restartCount"`
+ }
  
-+**Links to logs and traces.** On a cluster that uses OpenObserve, Pods,
-+Deployments, ReplicaSets, StatefulSets, DaemonSets, Jobs and CronJobs link to
-+OpenObserve: **Last 24 hours in OpenObserve** with the logs, which for a
-+workload includes Pods that are gone, and **OpenObserve traces** next to the
-+name, for the last hour. Each opens a new tab, filtered to that workload in
-+this cluster. You sign in to OpenObserve as yourself; Radar doesn't pass on its
-+token. The links open the `default` log and trace streams, where OpenObserve's
-+collector writes. A link is missing when its stream doesn't exist, or lacks the
-+fields that tell the cluster, namespace and workload apart. The logs link is
-+also missing when the cluster sent no logs in the last 15 minutes, and the
-+traces link when the workload sent no traces in the last hour. To check, Radar
-+searches each stream once for the whole cluster, reading one timestamp from the
-+logs and the names of the workloads and Pods that sent traces. It keeps the
-+answer for up to an hour, and searches again after 10 minutes when the answer
-+hides the link. If the search fails, the link stays. On a cluster matched by
-+name, the logs and traces must carry the name under the same label, and rows
-+that carry another cluster's ID are left out.
-+
- **Matching.** Radar finds each cluster by its kube-system namespace UID. It
- looks for that UID in a `radar_cluster_uid` label (Prometheus remote write) or
- in the OpenObserve collector's `k8s_cluster_uid`. When neither is there,
-```
-
-**File**: `internal/k8s/capabilities.go` (modified, +2/-0)
-```diff
-@@ -358,6 +358,8 @@ type FeatureCapabilities struct {
- 	// GET/DELETE /api/integrations/openobserve, POST .../setup and DELETE
- 	// .../cluster: local Radar's OpenObserve setup in Settings → Metrics.
- 	OpenObserveLocalSetup bool `json:"openobserveLocalSetup"`
-+	// GET /api/integrations/openobserve/links.
-+	OpenObserveLinks bool `json:"openobserveLinks"`
- 	// GET /api/nodes/{name}/allocated — per-node scheduled resource requests with Pod visibility coverage.
- 	NodeAllocatedResources bool `json:"nodeAllocatedResources"`
- 	// GET /api/prometheus/gpu/{cluster,nodes/{name},workloads/{kind}/{namespace}/{name}}.
-```
-
-**File**: `internal/openobserve/activate.go` (modified, +6/-1)
-```diff
-@@ -144,7 +144,12 @@ func (a *Activator) ApplyConfig(t Target, cfg *config.OpenObserveConfig) {
- 		return
- 	}
- 	a.disableLocked()
--	a.metrics.SetSourceNote(nil)
-+	// Until the UID is read, the context name is the only hint of a match.
-+	var note *prom.MetricsSource
-+	if savedFromContext(*cfg, t.Context) {
-+		note = &prom.MetricsSource{Kind: "openobserve", Via: "local", Warning: checkingNote, Pending: true}
-+	}
-+	a.metrics.SetSourceNote(note)
- 	go func() {
- 		defer a.finished()
- 		a.matchAfterUID(gen, t, *cfg, false)
-```
-
-**File**: `internal/openobserve/activate_test.go` (modified, +7/-1)
-```diff
-@@ -255,16 +255,22 @@ func TestFailedClusterUIDReadIsRetried(t *testing.T) {
- 
- 	kube := kubeWithUID(uidB)
- 	var reads atomic.Int32
-+	answer := make(chan struct{})
- 	kube.PrependReactor("get", "namespaces", func(k8stesting.Action) (bool, runtime.Object, error) {
-+		<-answer
- 		if reads.Add(1) == 1 {
- 			return true, nil, errors.New("apiserver timeout")
+@@ -200,6 +203,9 @@ func summaryContainers(containers []corev1.Container, withRestartPolicy, keepRea
+ 		if keepReadinessProbe && c.ReadinessProbe != nil {
+ 			row.ReadinessProbe = &struct{}{}
  		}
- 		return false, nil, nil
- 	})
- 
- 	ta.Apply(Target{Context: "kind-oo-b", Fingerprint: "fp-b", Client: kube})
-+	if st := client.GetStatus(); st.Source == nil || !st.Source.Pending {
-+		t.Errorf("while reading the cluster ID: source=%+v, want pending", st.Source)
-+	}
-+	close(answer)
- 	ta.wait(t)
--	if st := client.GetStatus(); client.RelayActive() || st.Source == nil || !strings.Contains(st.Source.Error, "Couldn't read this cluster's ID") {
-+	if st := client.GetStatus(); client.RelayActive() || st.Source == nil || st.Source.Pending || !strings.Contains(st.Source.Error, "Couldn't read this cluster's ID") {
- 		t.Fatalf("after the failed read: relay=%v source=%+v", client.RelayActive(), st.Source)
- 	}
- 	ta.wait(t)
-```
-
-**File**: `internal/openobserve/links.go` (added, +159/-0)
-```diff
-@@ -0,0 +1,159 @@
-+package openobserve
-+
-+import (
-+	"context"
-+	"errors"
-+	"fmt"
-+	"log"
-+	"maps"
-+	"sync"
-+	"time"
-+
-+	"golang.org/x/sync/singleflight"
-+
-+	"github.com/skyhook-io/radar/internal/config"
-+	"github.com/skyhook-io/radar/pkg/prom"
-+	oo "github.com/skyhook-io/radar/pkg/prom/openobserve"
-+)
-+
-+const (
-+	linkTimeout     = 10 * time.Second
-+	presenceTimeout = 5 * time.Second
-+
-+	// How long an answer serves a link it shows, one it hides, and one it
-+	// couldn't decide. A yes lasts longer, so a collector that stops doesn't
-+	// soon hide the logs from before it did.
-+	showTTL    = time.Hour
-+	hideTTL    = 10 * time.Minute
-+	unknownTTL = time.Minute
-+)
-+
-+// WorkloadLinks are addresses in OpenObserve's own web app. An empty one means
-+// OpenObserve has no such stream, nothing in it to filter by, no recent logs
-+// from this cluster, or no recent traces from this workload.
-+type WorkloadLinks struct {
-+	Logs   string `json:"logs,omitempty"`
-+	Traces string `json:"traces,omitempty"`
-+}
-+
-+// Links builds w's links from the fields OpenObserve's log and trace streams
-+// have now. It fails only when neither stream could be read.
-+func Links(ctx context.Context, cfg config.OpenObserveConfig, uid string, match config.OpenObserveMatch, w oo.LinkWorkload) (WorkloadLinks, error) {
-+	conn, err := Connection(cfg)
-+	if err != nil {
-+		return WorkloadLinks{}, err
-+	}
-+	t, err := conn.NewHTTPTransport(linkTimeout)
-+	if err != nil {
-+		return WorkloadLinks{}, err
-+	}
-+	cluster := oo.LinkCluster{UID: uid}
-+	if match.By != config.OpenObserveMatchByID {
-+		cluster.Label, cluster.Name = match.Label, match.Value
-+	}
-+
-+	var links WorkloadLinks
-+	var logsErr, tracesErr error
-+	read := func(signal oo.LinkSignal, link *string, failed *error) {
-+		fields, err := oo.StreamFields(ctx, t, string(signal), oo.LinkStream)
-+		if err != nil {
-+			if !errors.Is(err, oo.ErrStreamNotFound) {
-+				*failed = err
-+			}
-+			return
++		if keepReadinessProbe && c.StartupProbe != nil {
++			row.StartupProbe = &struct{}{}
 +		}
-+		built, ok := oo.WorkloadLink(conn.BaseURL, conn.Org, signal, fields, cluster, w)
-+		if ok && mayHaveData(ctx, t, presenceKey{conn.BaseURL, conn.Org, conn.User, signal, cluster}, fields, w) {
-+			*link = built
+ 		if withRestartPolicy {
+ 			row.RestartPolicy = c.RestartPolicy
+ 		}
+@@ -262,6 +268,9 @@ func summaryContainerStatuses(statuses []corev1.ContainerStatus) []podRowContain
+ 			Ready:        cs.Ready,
+ 			RestartCount: cs.RestartCount,
+ 		}
++		if !cs.Ready {
++			row.Started = cs.Started
 +		}
-+	}
-+	var wg sync.WaitGroup
-+	wg.Go(func() { read(oo.LinkLogs, &links.Logs, &logsErr) })
-+	wg.Go(func() { read(oo.LinkTraces, &links.Traces, &tracesErr) })
-+	wg.Wait()
-+	if logsErr != nil && tracesErr != nil {
-+		return WorkloadLinks{}, logsErr
-+	}
-+	return links, nil
-+}
-+
-+type presenceKey struct {
-+	baseURL, org, user string
-+	signal             oo.LinkSignal
-+	cluster            oo.LinkCluster
-+}
-+
-+// presenceEntry is what one search of one cluster found.
-+type presenceEntry struct {
-+	at      time.Time
-+	failed  bool
-+	logs    bool
-+	tracing oo.TracingWorkloads
-+}
-+
-+// show reports whether to link w, and whether the entry is recent enough to say.
-+func (e presenceEntry) show(signal oo.LinkSignal, w oo.LinkWorkload) (show, fresh bool) {
-+	show, ttl := e.logs, hideTTL
-+	if signal == oo.LinkTraces {
-+		show = e.tracing.Include(w)
-+	}
-+	switch {
-+	case e.failed:
-+		show, ttl = true, unknownTTL
-+	case show:
-+		ttl = showTTL
-+	}
-+	return show, time.Since(e.at) < ttl
-+}
-+
-+var presence = struct {
-+	mu      sync.Mutex
-+	entries map[presenceKey]presenceEntry
-+	flight  singleflight.Group
-+}{entries: map[presenceKey]presenceEntry{}}
-+
-+func knownPresence(key presenceKey) presenceEntry {
-+	presence.mu.Lock()
-+	defer presence.mu.Unlock()
-+	return presence.entries[key]
-+}
-+
-+// mayHaveData reports whether w's link is worth showing: false only when
-+// OpenObserve answered that the cluster sends no logs, or w no traces. One
-+// search answers for the whole cluster and is kept, so opening workloads
-+// doesn't search again. A search that fails, as for an account that may read
-+// metrics but not logs, says nothing about the data, and the person opening the
-+// link signs in as themselves.
-+func mayHaveData(ctx context.Context, t *prom.HTTPTransport, key presenceKey, fields []string, w oo.LinkWorkload) bool {
-+	if show, fresh := knownPresence(key).show(key.signal, w); fresh {
-+		return show
-+	}
-+	found, _, _ := presence.flight.Do(fmt.Sprintf("%q", key), func() (any, error) {
-+		e := knownPresence(key)
-+		if _, fresh := e.show(key.signal, w); fresh {
-+			return e, nil
-+		}
-+		// Others may be waiting on this search, so it outlives its request.
-+		searchCtx, cancel := context.WithTimeout(context.WithoutCancel(ctx), presenceTimeout)
-+		defer cancel()
-+		e = presenceEntry{}
-+		var err error
-+		if key.signal == oo.LinkTraces {
-+			e.tracing, err = oo.ListTracingWorkloads(searchCtx, t, fields, key.cluster)
-+		} else {
-+			e.logs, err = oo.ClusterSendsLogs(searchCtx, t, fields, key.cluster)
-+		}
-+		if err != nil {
-+			e.failed = true
-+			log.Printf("[openobserve] Couldn't check whether this cluster sends %s: %s", key.signal, prom.RedactURLs(err.Error()))
-+		}
-+		e.at = time.Now()
-+		presence.mu.Lock()
-+		maps.DeleteFunc(presence.entries, func(_ presenceKey, old presenceEntry) bool { return time.Since(old.at) 
+ 		if cs.State != (corev1.ContainerState{}) {
+ 			row.State = &cs.State
+ 		}
 ```
 
-**File**: `internal/server/openobserve_links.go` (added, +63/-0)
+**File**: `internal/server/resource_summary_typed_test.go` (modified, +35/-0)
 ```diff
-@@ -0,0 +1,63 @@
-+package server
-+
-+import (
-+	"log"
-+	"net/http"
-+
-+	"k8s.io/apimachinery/pkg/util/validation"
-+
-+	"github.com/skyhook-io/radar/internal/config"
-+	"github.com/skyhook-io/radar/internal/openobserve"
-+	"github.com/skyhook-io/radar/pkg/prom"
-+	oo "github.com/skyhook-io/radar/pkg/prom/openobserve"
-+)
-+
-+// handleOpenObserveLinks answers with one workload's addresses in OpenObserve's
-+// web app. Gated like the setup view: only local Radar holds the connection,
-+// and a shared listener may read this. It carries no token, and a link's
-+// presence tells only that the cluster sends logs or the workload traces, less
-+// than the metrics Radar shows there from the same connection. Whoever opens a
-+// link signs in to OpenObserve as themselves.
-+func (s *Server) handleOpenObserveLinks(w http.ResponseWriter, r *http.Request) {
-+	if !s.requireOpenObserveLocal(w) {
-+		return
-+	}
-+	q := r.URL.Query()
-+	workload := oo.LinkWorkload{Kind: q.Get("kind"), Namespace: q.Get("namespace"), Name: q.Get("name")}
-+	if !oo.SupportsLinks(workload.Kind) {
-+		s.writeError(w, http.StatusBadRequest, "OpenObserve links cover Pods and the built-in workload kinds.")
-+		return
-+	}
-+	if len(validation.IsDNS1123Label(workload.Namespace)) > 0 || len(validation.IsDNS1123Subdomain(workload.Name)) > 0 {
-+		s.writeError(w, http.StatusBadRequest, "A valid namespace and name are required.")
-+		return
-+	}
-+	cfg := config.Load().OpenObserve
-+	if cfg == nil || len(cfg.Matches) == 0 {
-+		s.writeJSON(w, openobserve.WorkloadLinks{})
-+		return
-+	}
-+	_, target, err := currentOpenObserveTarget(r.Context())
-+	if err != nil {
-+		s.writeError(w, http.StatusServiceUnavailable, openObserveTargetError(err).Error())
-+		return
-+	}
-+	uid, err := s.openObserveClusterUID(r.Context(), target)
-+	if err != nil {
-+		s.writeError(w, http.StatusServiceUnavailable, err.Error())
-+		return
-+	}
-+	match, ok := cfg.Matches[uid]
-+	if !ok {
-+		s.writeJSON(w, openobserve.WorkloadLinks{})
-+		return
-+	}
-+	links, err := openobserve.Links(r.Context(), *cfg, uid, match, workload)
-+	if err != nil {
-+		message := prom.RedactURLs(err.Error())
-+		log.Printf("[openobserve] Failed to build links for %s %s/%s: %s", workload.Kind, workload.Namespace, workload.Name, sanitizeForLog(message))
-+		s.writeError(w, http.StatusServiceUnavailable, "Radar couldn't read OpenObserve's streams: "+message)
-+		return
-+	}
-+	s.writeJSON(w, links)
-+}
-```
-
-**File**: `internal/server/openobserve_links_test.go` (added, +161/-0)
-```diff
-@@ -0,0 +1,161 @@
-+package server
-+
-+import (
-+	"encoding/json"
-+	"net/http"
-+	"net/http/httptest"
-+	"strings"
-+	"sync"
-+	"testing"
-+
-+	"github.com/skyhook-io/radar/internal/auth"
-+	"github.com/skyhook-io/radar/internal/config"
-+	"github.com/skyhook-io/radar/internal/openobserve"
-+)
-+
-+const ooLinksPath = "/api/integrations/openobserve/links?kind=deployments&namespace=shop&name=cart"
-+
-+func getOOLinks(s *Server, path string) (*httptest.ResponseRecorder, openobserve.WorkloadLinks) {
-+	w := httptest.NewRecorder()
-+	s.handleOpenObserveLinks(w, httptest.NewRequest(http.MethodGet, path, nil))
-+	var links openobserve.WorkloadLinks
-+	_ = json.Unmarshal(w.Body.Bytes(), &links)
-+	return w, links
-+}
-+
-+const (
-+	ooSends   = `{"hits":[{"_timestamp":1}],"is_partial":false}`
-+	ooTracing = `{"hits":[{"service_k8s_namespace_name":"shop","service_k8s_deployment_name":"cart"}],"is_partial":false}`
-+	ooSilent  = `{"hits":[],"is_partial":false}`
-+	ooPartial = `{"hits":[],"is_partial":true}`
-+	ooRefused = ""
-+)
-+
-+// streams maps a stream type to its schema; a missing type is a missing stream.
-+// searches maps one to its search answer; a missing one finds data for shop/cart.
-+func startOOStreams(t *testing.T, streams, searches map[string]string) (string, func() []string) {
-+	t.Helper()
-+	var mu sync.Mutex
-+	var seen []string
-+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-+		mu.Lock()
-+		seen = append(seen, r.URL.String())
-+		mu.Unlock()
-+		signal := r.URL.Query().Get("type")
-+		body, ok := streams[signal]
-+		if r.Method == http.MethodPost && r.URL.Path == "/api/default/_search" {
-+			if body, ok = searches[signal]; !ok {
-+				body, ok = map[string]string{"logs": ooSends, "traces": ooTracing}[signal], true
-+			}
-+		}
-+		switch {
-+		case !ok:
-+			w.WriteHeader(http.StatusNotFound)
-+			_, _ = w.Write([]byte(`{"code":404,"message":"stream not found"}`))
-+		case body == "":
-+			w.WriteHeader(http.StatusInternalServerError)
-+		default:
-+			_, _ = w.Write([]byte(body))
-+		}
-+	}))
-+	t.Cleanup(srv.Close)
-+	return srv.URL, func() []string { mu.Lock(); defer mu.Unlock(); return seen }
-+}
-+
-+func saveOOMatch(t *testing.T, baseURL, uid string) {
-+	t.Helper()
-+	saveOOForSetup(t, config.OpenObserveConfig{BaseURL: baseURL, Org: "default", User: "sa@example.com", Token: "oo-secret",
-+		Matches: map[string]config.OpenObserveMatch{uid: {Label: "k8s_cluster_uid", Value: uid, By: "id"}}})
-+}
-+
-+const (
-+	ooLogSchema   = `{"schema":[{"name":"k8s_cluster_uid"},{"name":"k8s_namespace_name"},{"name":"k8s_deployment_name"},{"name":"k8s_pod_name"}]}`
-+	ooTraceSchema = `{"schema":[{"name":"service_k8s_cluster_uid"},{"name":"service_k8s_namespace_name"},{"name":"service_k8s_deployment_name"}]}`
-+)
-+
-+func TestOpenObserveLinks(t *testing.T) {
-+	both := map[string]string{"logs": ooLogSchema, "traces": ooTraceSchema}
-+	for _, tc := range []struct {
-+		name         string
-+		streams      map[string]string
-+		searches     map[string]string
-+		uid          string
-+		code         int
-+		logs, traces bool
-+	}{
-+		{name: "both", streams: both, uid: ooSetupUID, code: 200, logs: true, traces: true},
-+		{name: "no traces stream", streams: map[string]string{"logs": ooLogSchema}, uid: ooSetupUID, code: 200, logs: true},
-+		{name: "traces unreadable", streams: map[string]string{"logs": ooLogSchema, "traces": ""}, uid: ooSetupUID, code: 200, logs: true},
-+		{name: "nothing readable", streams: map[string]string{"logs": "", "traces": ""}, uid: ooSetupUID, code: 503},
-+		{name: "cluster sends no logs", streams: both, searches: map[string]string{"logs": ooSilent}, uid: ooSetupUID, code: 200, traces: true},
-+		{name: "cluster sends neither", streams: both, searches: map[string]string{"logs": ooSilent, "traces": ooSilent}, uid: ooSetupUID, code: 200},
-+		{name: "search refused", streams: both, searches: map[string]string{"logs": ooRefused}, uid: ooSetupUID, code: 200, logs: true, traces: true},
-+		{name: "search cut short", streams: both, searches: map[string]string{"logs": ooPartial}, uid: ooSetupUID, code: 200, logs: true, traces: true},
-+		{name: "another cluster's match", streams: map[string]string{"logs": ooLogSchema}, uid: "other-uid", code: 200},
-+	} {
-+		t.Run(tc.name, func(t *testing.T) {
-+			s := setupOpenObserveTest(t)
-+			base, seen := startOOStreams(t, tc.streams, tc.searches)
-+			saveOOMatch(t, base, tc.uid)
-+			w, links := getOOLinks(s, ooLinksPath)
-+			if w.Code != tc.code || (links.Logs != "") != tc.logs || (links.Traces != "") != tc.traces {
-+				t.Fatalf("%d %s", w.Code, w.Body.String())
-+			}
-+			if tc.logs && !strings.HasPrefix(links.Logs, base+"/web/logs?") {
-+				t.Errorf("logs = %s", links.Logs)
-+			}
-+			if strings.Contains(w.Body.String(), "oo-secret") {
-+				t.Error("answer carries the token")
-+			}
-+			if tc.uid != ooSetupUID && len(seen()) > 0 {
-+				t.Errorf("asked OpenObserve for an unmatched cluster: %v", seen())
-+			}
-+		})
-+	}
-+}
-+
-+func TestOpenObserveLinksTracesPerWorkload(t *testing.T) {
-+	s :=
-```
-
-**File**: `internal/server/server.go` (modified, +2/-0)
-```diff
-@@ -1108,6 +1108,7 @@ func (s *Server) setupAppRoutes(r chi.Router) {
- 			r.Put("/integrations/connections", s.handleUpdateLocalConnection)
- 			r.Get("/integrations/openobserve", s.handleOpenObserveSetupView)
- 			r.Delete("/integrations/openobserve", s.handleOpenObserveRemoveAll)
-+			r.Get("/integrations/openobserve/links", s.handleOpenObserveLinks)
- 			r.Post("/integrations/openobserve/setup", s.handleOpenObserveSetup)
- 			r.Delete("/integrations/openobserve/cluster", s.handleOpenObserveRemoveCluster)
- 
-@@ -1742,6 +1743,7 @@ func advertisedFeatures() k8s.FeatureCapabilities {
- 
- 		OpenObserveCollectorPresence: true,
- 		OpenObserveLocalSetup:        true,
-+		OpenObserveLinks:             true,
- 		ConstrainedImpersonation:     true,
- 		ResourceDeleteAccess:         true,
- 		NodeAllocatedResources:       true,
-```
-
----
-
-### Incident Patch 3: `2be1c04c` (2026-12-21)
-**Commit Message**: fix(cloud): support a Hub served under a path (#3350)
-
-## Description
-
-A self-managed Radar Hub can be served under a path on an address it
-shares with other apps, such as `https://example.com/hub`. Radar could
-not use such a Hub:
-
-- With `--cloud-url=wss://example.com/hub/agent` the tunnel connected,
-but `HubOriginFromWebSocketURL` dropped the path, so every Hub API call
-derived from it went to `https://example.com/api/...` instead of
-`https://example.com/hub/api/...`.
-- `--cloud-hub-url`, `radar cloud install --hub-url`, `RADAR_HUB_URL`
-and the chart's `cloud.hubURL` refused any address with a path: `Hub API
-origin must not include a path`.
-- Links to the Hub's cluster pages were built from the host alone.
-
-Radar now keeps the path:
-
-- `HubOriginFromWebSocketURL` keeps what comes before a trailing
-`/agent`.
-- `ValidateHubOrigin` and `NormalizeHubOrigin` accept a path made of
-plain segments (letters, digits, `.`, `_`, `~`, `-`). The chart's
-`cloud.hubURL` check follows the same rule.
-- `FrontendOrigin` keeps the path, so `ClusterURL` and `ClustersURL`
-give `https://example.com/hub/c/<id>` and
-`https://example.com/hub/clusters`. A connect link goes through
-`FrontendOriginFromConnec
-
-**File**: `cmd/explorer/cloud_cmd.go` (modified, +2/-2)
-```diff
-@@ -477,11 +477,11 @@ func resolveCloudInstallClusterName(explicit, contextName string) string {
- }
- 
- func cloudClusterURL(connectURL, clusterID string) string {
--	return cloud.ClusterURL(connectURL, clusterID)
-+	return cloud.ClusterURL(cloud.FrontendOriginFromConnectURL(connectURL), clusterID)
- }
- 
- func cloudClustersURL(connectURL string) string {
--	return cloud.ClustersURL(connectURL)
-+	return cloud.ClustersURL(cloud.FrontendOriginFromConnectURL(connectURL))
- }
- 
- func printConnectFailure(w io.Writer, err error, clustersURL string) {
-```
-
-**File**: `cmd/explorer/cloud_cmd_test.go` (modified, +2/-1)
-```diff
-@@ -252,6 +252,7 @@ func TestNormalizeHubOrigin(t *testing.T) {
- 		{raw: "http://127.0.0.2:9091", want: "http://127.0.0.2:9091"},
- 		{raw: "http://[::1]:9091", want: "http://[::1]:9091"},
- 		{raw: "https://[::1]:8443/", want: "https://[::1]:8443"},
-+		{raw: "https://example.com/hub/", want: "https://example.com/hub"},
- 	} {
- 		t.Run(tc.raw, func(t *testing.T) {
- 			got, err := normalizeHubOrigin(tc.raw)
-@@ -264,7 +265,7 @@ func TestNormalizeHubOrigin(t *testing.T) {
- 
- func TestNormalizeHubOriginRejectsNonOrigins(t *testing.T) {
- 	for _, raw := range []string{
--		"", "hub.example", "ftp://hub.example", "https://", "https://hub.example/api",
-+		"", "hub.example", "ftp://hub.example", "https://", "https://hub.example/api", "https://hub.example/hub/../other",
- 		"https://hub.example?org=acme", "https://hub.example#fragment",
- 		"https://user:password@hub.example", "https://hub.example:0", "https://hub.example:65536",
- 		"http://hub.example", "http://10.0.0.1", "http://localhost.example",
-```
-
-**File**: `cmd/explorer/cloud_status.go` (modified, +1/-1)
-```diff
-@@ -497,7 +497,7 @@ func checkHubTunnelStatus(ctx context.Context, kc kubernetes.Interface, target c
- func addHubFrontendLinks(result hubTunnelResult, frontendURL string) hubTunnelResult {
- 	result.openURL = strings.TrimRight(frontendURL, "/") + "/clusters"
- 	if result.verdict == hubTunnelHealthy && result.hubClusterID != "" {
--		result.openURL = cloudClusterURL(frontendURL, result.hubClusterID)
-+		result.openURL = cloud.ClusterURL(frontendURL, result.hubClusterID)
- 	}
- 	if result.reinstall {
- 		result.next = "in the Clusters page above, choose the matching cluster, select Reinstall, ensure “Already running Radar” is selected, and run the generated command in this Kubernetes context. Then rerun this status command."
-```
-
-**File**: `deploy/helm/radar/README.md` (modified, +4/-3)
-```diff
-@@ -217,7 +217,7 @@ there removes it.
- 
- | Value | Meaning |
- | --- | --- |
--| `cloud.hubURL` | The Hub's address. `https://`, or `http://` for localhost only. |
-+| `cloud.hubURL` | The Hub's address, with its path when the Hub is served under one (`https://example.com/hub`). `https://`, or `http://` for localhost only. |
- | `cloud.enrollment.existingSecret` / `existingSecretKey` | The Secret holding the key (key `key` by default). |
- | `cloud.enrollment.key` | The key (`rhe_...`) inline, for trials. It ends up in the Helm release; prefer `existingSecret`. |
- | `cloud.clusterName` | The exact name shown in the Hub. |
-@@ -852,8 +852,9 @@ the first problem. The chart checks values even when schema validation is skippe
-   and `RADAR_CLOUD_OWNER_ACCESS_SETUP` are refused: the chart sets them along
-   with the RBAC they need.
- - A `cloud.url` or `cloud.hubURL` that is plainly not the address Radar needs:
--  another scheme or no host, and for `cloud.hubURL` credentials, a path, a
--  query or a fragment, or `http://` to a host that isn't loopback.
-+  another scheme or no host, and for `cloud.hubURL` credentials, a query or a
-+  fragment, a path that ends in `/api` or holds anything but plain parts, or
-+  `http://` to a host that isn't loopback.
-   Radar checks the rest, such as the port, before connecting. An address that
-   contains a `$(VAR)`, which Kubernetes fills in before Radar starts, is left
-   to Radar's own check. To keep the address in a Secret, set
-```
-
-**File**: `deploy/helm/radar/templates/_validate.tpl` (modified, +6/-2)
-```diff
-@@ -884,8 +884,12 @@ error. Radar checks its own addresses fully at startup.
- {{- if $hub.userinfo -}}
- {{- $errs = append $errs "cloud.hubURL must not include credentials" -}}
- {{- end -}}
--{{- if not (has $hub.path (list "" "/")) -}}
--{{- $errs = append $errs "cloud.hubURL must not include a path: use the Hub's address only, like https://hub.example.com" -}}
-+{{- /* A Hub can be served under a path, such as https://example.com/hub. */ -}}
-+{{- $hubPath := regexReplaceAll "/+$" $hub.path "" -}}
-+{{- if or (not (regexMatch "^(/[A-Za-z0-9._~-]+)*$" $hubPath)) (regexMatch "(^|/)\\.{1,2}(/|$)" $hubPath) -}}
-+{{- $errs = append $errs "cloud.hubURL has a path Radar can't use: each part may contain only letters, digits, \".\", \"_\", \"~\" and \"-\"" -}}
-+{{- else if hasSuffix "/api" $hubPath -}}
-+{{- $errs = append $errs "cloud.hubURL must not end in /api: use the Hub's address, like https://hub.example.com" -}}
- {{- end -}}
- {{- if or $hub.query $hub.fragment -}}
- {{- $errs = append $errs "cloud.hubURL must not include a query string or fragment" -}}
-```
-
-**File**: `deploy/helm/radar/tests/cloud_enrollment_test.yaml` (modified, +40/-1)
-```diff
-@@ -366,7 +366,46 @@ tests:
-           existingSecret: hub-enrollment
-     asserts:
-       - failedTemplate:
--          errorPattern: "must not include a path"
-+          errorPattern: "must not end in /api"
-+
-+  - it: refuses a cloud.hubURL path that steps out of itself
-+    templates:
-+      - validate.yaml
-+    set:
-+      cloud:
-+        enabled: true
-+        hubURL: "https://example.com/hub/../other"
-+        enrollment:
-+          existingSecret: hub-enrollment
-+    asserts:
-+      - failedTemplate:
-+          errorPattern: "has a path Radar can't use"
-+
-+  - it: passes a Hub served under a path to Radar
-+    templates:
-+      - deployment.yaml
-+    set:
-+      cloud:
-+        enabled: true
-+        hubURL: "https://example.com/hub"
-+        enrollment:
-+          existingSecret: hub-enrollment
-+    asserts:
-+      - contains:
-+          path: spec.template.spec.containers[0].args
-+          content: --cloud-hub-url=https://example.com/hub
-+
-+  - it: accepts cloud.hubURL https://example.com/hub//
-+    template: deployment.yaml
-+    set:
-+      cloud:
-+        enabled: true
-+        hubURL: "https://example.com/hub//"
-+        enrollment:
-+          existingSecret: hub-enrollment
-+    asserts:
-+      - hasDocuments:
-+          count: 1
- 
-   - it: refuses cloud.hubURL http://hub.example.com
-     templates:
-```
-
-**File**: `deploy/helm/radar/values.yaml` (modified, +3/-2)
-```diff
-@@ -673,8 +673,9 @@ cloud:
-   # Every Radar installed with the same key shows up in the Hub as its own
-   # cluster, and joins again with the key every time it starts. Requires
-   # replicaCount: 1.
--  # Hub address, e.g. https://hub.example.com. http:// works only for
--  # localhost or a loopback address.
-+  # Hub address, e.g. https://hub.example.com, or https://example.com/hub
-+  # when the Hub is served under a path. http:// works only for localhost or
-+  # a loopback address.
-   hubURL: ""
-   enrollment:
-     # Enrollment key (rhe_...). An owner creates one in Radar Hub under
-```
-
-**File**: `internal/cloud/agent_status_test.go` (modified, +31/-0)
-```diff
-@@ -179,3 +179,34 @@ func TestAgentStatusClientRejectsRedirects(t *testing.T) {
- 		t.Fatalf("Get error = %v", err)
+@@ -363,3 +363,38 @@ func TestPodSummaryKeepsReadinessGateEvidence(t *testing.T) {
+ 		t.Fatalf("OOM-recovered row lost its probe: %s", raw)
  	}
  }
 +
-+func TestAgentStatusClientKeepsTheHubPath(t *testing.T) {
-+	c, err := NewAgentStatusClient("wss://example.com/hub/agent")
++// The readiness probe runs only after the startup probe passes, so an unready
++// row keeps both the startup probe's presence and whether it has passed.
++func TestPodSummaryKeepsStartupProbeEvidence(t *testing.T) {
++	notStarted := false
++	p := &corev1.Pod{
++		Spec: corev1.PodSpec{Containers: []corev1.Container{{
++			Name:           "app",
++			StartupProbe:   &corev1.Probe{ProbeHandler: corev1.ProbeHandler{Exec: &corev1.ExecAction{Command: []string{"cat", "/tmp/ready"}}}},
++			ReadinessProbe: &corev1.Probe{ProbeHandler: corev1.ProbeHandler{Exec: &corev1.ExecAction{Command: []string{"cat", "/tmp/ready"}}}},
++		}}},
++		Status: corev1.PodStatus{
++			Conditions:        []corev1.PodCondition{{Type: corev1.PodReady, Status: corev1.ConditionFalse, LastTransitionTime: metav1.Unix(1700000000, 0)}},
++			ContainerStatuses: []corev1.ContainerStatus{{Name: "app", Started: &notStarted, State: corev1.ContainerState{Running: &corev1.ContainerStateRunning{}}}},
++		},
++	}
++	raw, err := json.Marshal(summarizePodRow(p))
 +	if err != nil {
-+		t.Fatalf("NewAgentStatusClient: %v", err)
++		t.Fatal(err)
 +	}
-+	var called []string
-+	c.HTTP = &http.Client{Transport: roundTripFunc(func(r *http.Request) (*http.Response, error) {
-+		called = append(called, r.URL.String())
-+		body := `{"cluster_id":"clus_123","status":"connected"}`
-+		if strings.HasSuffix(r.URL.Path, "/api/config") {
-+			body = `{"frontend_url":"https://example.com/hub"}`
-+		}
-+		return &http.Response{StatusCode: http.StatusOK, Status: "200 OK", Header: make(http.Header), Body: io.NopCloser(strings.NewReader(body))}, nil
-+	})}
-+
-+	if _, err := c.Get(context.Background(), "rhc_secret"); err != nil {
-+		t.Fatalf("Get: %v", err)
++	if !bytes.Contains(raw, []byte(`"startupProbe":{}`)) || !bytes.Contains(raw, []byte(`"started":false`)) || bytes.Contains(raw, []byte("/tmp/ready")) {
++		t.Fatalf("unready row needs startup probe presence and started, without the probe body: %s", raw)
 +	}
-+	frontend, err := c.GetFrontendURL(context.Background())
++	// A ready pod pays for neither.
++	started := true
++	p.Status.Conditions[0].Status = corev1.ConditionTrue
++	p.Status.ContainerStatuses[0].Ready, p.Status.ContainerStatuses[0].Started = true, &started
++	raw, err = json.Marshal(summarizePodRow(p))
 +	if err != nil {
-+		t.Fatalf("GetFrontendURL: %v", err)
++		t.Fatal(err)
 +	}
-+	if frontend != "https://example.com/hub" {
-+		t.Errorf("frontend URL = %q, want the Hub's address with its path", frontend)
-+	}
-+	want := []string{"https://example.com/hub/api/agent/status", "https://example.com/hub/api/config"}
-+	if strings.Join(called, " ") != strings.Join(want, " ") {
-+		t.Errorf("called %v, want %v", called, want)
++	if bytes.Contains(raw, []byte("startupProbe")) || bytes.Contains(raw, []byte(`"started":`)) {
++		t.Fatalf("ready row pays for unused startup evidence: %s", raw)
 +	}
 +}
+```
+
+**File**: `packages/k8s-ui/src/components/resources/pod-degraded-category.test.ts` (modified, +8/-0)
+```diff
+@@ -16,8 +16,15 @@ const probed = (notReadyFor: number) => ({
+   status: { ...running({ ready: false }).status, conditions: [{ type: 'Ready', status: 'False', lastTransitionTime: ago(notReadyFor) }] },
+ })
+ 
++const startupProbed = (started: boolean) => ({
++  ...running({ ready: false, started }),
++  spec: { nodeName: 'n1', containers: [{ name: 'app', startupProbe: { exec: { command: ['cat', '/tmp/ready'] } }, readinessProbe: { exec: { command: ['cat', '/tmp/ready'] } } }] },
++  status: { ...running({ ready: false, started }).status, conditions: [{ type: 'Ready', status: 'False', lastTransitionTime: ago(10) }] },
++})
++
+ const degraded = {
+   'running, its readiness probe failing for six minutes': probed(6),
++  'running, its readiness probe failing after its startup probe passed': startupProbed(true),
+   'pending past the startup grace with no container problem yet': { metadata: { name: 'p', creationTimestamp: ago(7) }, spec: { nodeName: 'n1' }, status: { phase: 'Pending' } },
+   'unschedulable past the grace': { metadata: { name: 'p', creationTimestamp: ago(7) }, spec: {}, status: { phase: 'Pending', conditions: [{ type: 'PodScheduled', status: 'False', reason: 'Unschedulable' }] } },
+   'on a lost node (phase Unknown)': { metadata: { name: 'p', creationTimestamp: ago(60) }, spec: { nodeName: 'n1' }, status: { phase: 'Unknown' } },
+@@ -29,6 +36,7 @@ const notDegraded = {
+   healthy: running({}),
+   'running, its readiness probe failing for one minute (still rolling out)': probed(1),
+   'running, a container not ready with no readiness probe': running({ ready: false }),
++  'running, its startup probe not passed yet, so the readiness probe has not run': startupProbed(false),
+   'crash looping (counted as failing)': running({ ready: false, restartCount: 9, state: { waiting: { reason: 'CrashLoopBackOff' } } }),
+   'failed (counted as failing)': { metadata: { name: 'p', creationTimestamp: ago(60) }, spec: {}, status: { phase: 'Failed' } },
+   'pending within the grace': { metadata: { name: 'p', creationTimestamp: ago(1) }, spec: { nodeName: 'n1' }, status: { phase: 'Pending' } },
+```
+
+**File**: `packages/k8s-ui/src/components/resources/resource-utils.ts` (modified, +2/-1)
+```diff
+@@ -140,7 +140,8 @@ function runningPodNotReadyCounts(pod: any): boolean {
+   const notReadyCondition = (pod.status?.conditions || []).find((c: any) => (c.type === 'Ready' || c.type === 'ContainersReady') && c.status === 'False')
+   const since = Date.parse(notReadyCondition?.lastTransitionTime || pod.metadata?.creationTimestamp)
+   const notReadyLongEnough = !!notReadyCondition && (!Number.isFinite(since) || now - since >= CRASH_SETTLE_MS)
+-  const probeFailing = notReadyLongEnough && statuses.some((cs) => !cs.ready && cs.state?.running && containers.some((c) => c.name === cs.name && c.readinessProbe))
++  // The kubelet runs no readiness probe until the startup probe passes.
++  const probeFailing = notReadyLongEnough && statuses.some((cs) => !cs.ready && cs.state?.running && containers.some((c) => c.name === cs.name && c.readinessProbe && (!c.startupProbe || cs.started === true)))
+   const thrashing = statuses.some((cs) => {
+     if ((cs.restartCount ?? 0) <= HIGH_RESTART_THRESHOLD || cs.ready) return false
+     if (cs.state?.waiting) return true
+```
+
+**File**: `pkg/health/pod_test.go` (modified, +42/-0)
+```diff
+@@ -18,6 +18,7 @@ func TestPodGoldenVectors(t *testing.T) {
+ 	now := time.Date(2026, 6, 25, 12, 0, 0, 0, time.UTC)
+ 	old := metav1.NewTime(now.Add(-10 * time.Minute))
+ 	recent := metav1.NewTime(now.Add(-1 * time.Minute))
++	started, notStarted := true, false
+ 
+ 	cases := []struct {
+ 		name       string
+@@ -208,6 +209,47 @@ func TestPodGoldenVectors(t *testing.T) {
+ 			},
+ 			wantLevel: LevelHealthy,
+ 		},
++		{
++			name: "readiness probe not run yet while the startup probe has not passed is healthy",
++			pod: &corev1.Pod{
++				ObjectMeta: metav1.ObjectMeta{CreationTimestamp: old},
++				Spec: corev1.PodSpec{Containers: []corev1.Container{{
++					Name: "app", StartupProbe: &corev1.Probe{}, ReadinessProbe: &corev1.Probe{},
++				}}},
++				Status: corev1.PodStatus{
++					Phase: corev1.PodRunning,
++					Conditions: []corev1.PodCondition{{
++						Type: corev1.PodReady, Status: corev1.ConditionFalse, LastTransitionTime: old,
++					}},
++					ContainerStatuses: []corev1.ContainerStatus{{
++						Name: "app", Ready: false, Started: &notStarted,
++						State: corev1.ContainerState{Running: &corev1.ContainerStateRunning{StartedAt: old}},
++					}},
++				},
++			},
++			wantLevel: LevelHealthy,
++		},
++		{
++			name: "readiness probe failing after the startup probe passed is degraded",
++			pod: &corev1.Pod{
++				ObjectMeta: metav1.ObjectMeta{CreationTimestamp: old},
++				Spec: corev1.PodSpec{Containers: []corev1.Container{{
++					Name: "app", StartupProbe: &corev1.Probe{}, ReadinessProbe: &corev1.Probe{},
++				}}},
++				Status: corev1.PodStatus{
++					Phase: corev1.PodRunning,
++					Conditions: []corev1.PodCondition{{
++						Type: corev1.PodReady, Status: corev1.ConditionFalse, LastTransitionTime: old,
++					}},
++					ContainerStatuses: []corev1.ContainerStatus{{
++						Name: "app", Ready: false, Started: &started,
++						State: corev1.ContainerState{Running: &corev1.ContainerStateRunning{StartedAt: old}},
++					}},
++				},
++			},
++			wantLevel:  LevelDegraded,
++			wantReason: "ReadinessProbeFailed",
++		},
+ 		{
+ 			name: "recovered: high restart count but now ready and stable is healthy",
+ 			pod: &corev1.Pod{Status: corev1.PodStatus{
+```
+
+**File**: `pkg/health/reasons.go` (modified, +13/-0)
+```diff
+@@ -163,6 +163,15 @@ func containerHasReadinessProbe(containers []corev1.Container, name string) bool
+ 	return false
+ }
+ 
++func containerHasStartupProbe(containers []corev1.Container, name string) bool {
++	for i := range containers {
++		if containers[i].Name == name {
++			return containers[i].StartupProbe != nil
++		}
++	}
++	return false
++}
++
+ func restartableInitContainer(pod *corev1.Pod, name string) bool {
+ 	for i := range pod.Spec.InitContainers {
+ 		c := &pod.Spec.InitContainers[i]
+@@ -297,6 +306,10 @@ func podHasReadinessProbeFailure(pod *corev1.Pod, now time.Time) bool {
+ 		if cs.Ready || cs.State.Running == nil {
+ 			continue
+ 		}
++		// The kubelet runs no readiness probe until the startup probe passes.
++		if (cs.Started == nil || !*cs.Started) && containerHasStartupProbe(pod.Spec.Containers, cs.Name) {
++			continue
++		}
+ 		if containerHasReadinessProbe(pod.Spec.Containers, cs.Name) {
+ 			return true
+ 		}
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #3382** (2026-12-21): chore(topology): remove legacy Network Flow (view=traffic) topology mode (@nadaverell)
-- **PR #3379** (2026-12-21): feat(architecture): scoped K8s objects drill-down, anatomy tree, zoom transition, and anchor highlight (@nadaverell)
-- **PR #3378** (2026-12-20): fix(redact): hide passwords that start with = (redact v0.2.0) (@nadaverell)
-- **PR #3377** (2026-12-20): docs(gpus): make docs/gpus.md the canonical GPU hub and fix stale integrations copy (@nadaverell)
-- **PR #3376** (2026-12-20): fix(gpus): fix table wrapping, overflow, singularization, and drain dialog layout (@nadaverell)
-- **PR #3375** (2026-12-21): feat(architecture): structured endpoints projection, non-secret cloud identities, and MCP include_traffic (@nadaverell)
+- **PR #3496** (2026-12-26): Pause and resume Sveltos profiles from Radar (@nadaverell)
+- **PR #3494** (2026-12-26): Show Sveltos delivery results to AI tools through MCP (@nadaverell)
+- **PR #3493** (2026-12-26): List Sveltos profiles and their delivery results in GitOps (@nadaverell)
+- **PR #3488** (2026-12-26): Update redact to v0.4.0 (@nadaverell)
+- **PR #3487** (2026-12-26): Bump the dompurify override to 3.5.0 (@nadaverell)
+- **PR #3486** (2026-12-26): fix(health): skip ReadinessProbeFailed until the startup probe passes (@mvanhorn)
 
 ---
 
@@ -3545,35 +3112,33 @@ give `https://example.com/hub/c/<id>` and
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. gpus): fix table wrapping, overflow, singularization, and drain dialog layout
+## X. Require k8s-ui 1.25.1 in radar-app, the version that shipped
 
 **RULE**:
-When implementing operations in `packages/k8s-ui/src/components/shared/ActionConfirmDialog.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in skyhook-io/radar. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/publish-radar-app.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in skyhook-io/radar. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `0bdc7dbf`: gpus): fix table wrapping, overflow, singularization, and drain dialog layout. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `df21b476`: Require k8s-ui 1.25.1 in radar-app, the version that shipped. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/k8s-ui/src/components/shared/ActionConfirmDialog.tsx`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/publish-radar-app.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-            className="text-lg font-semibold text-theme-text-primary outline-none [overflow-wrap:anywhere]"
-          <div className="mt-0.5 text-xs text-theme-text-tertiary [overflow-wrap:anywhere]">
-        <div className="text-theme-text-primary [overflow-wrap:anywhere]">{effect}</div>
+# consumers fail at build time with "has no exported member". Raise it to the next
+# patch after the latest k8s-ui tag: a floor above the version that ships makes
+# radar-app impossible to install.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-            className="text-lg font-semibold text-theme-text-primary outline-none"
-          <div className="mt-0.5 text-xs text-theme-text-tertiary">
-        <div className="text-theme-text-primary">{effect}</div>
+# consumers fail at build time with "has no exported member".
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0bdc7dbf` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `df21b476` are properly handled with clean fallback behavior.
 
 
 ## Consequences

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-26T22:51:40.317Z",
+  "last_updated": "2026-12-26T23:05:45.595Z",
   "total_records": 4868,
   "domains": {
     "A": {
@@ -12234,8 +12234,8 @@
       "title": "Technical Construction Intelligence: freenet/freenet-core Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-technical-construction-intelligence-freenet-freenet-core-co.md",
       "repository": "freenet/freenet-core",
-      "content_hash": "be4b318b93c6d0633281263865d0adf10c40b214d808fb0de82d6b57451c70fa",
-      "created_at": "2026-12-26T12:54:13.188Z"
+      "content_hash": "29b88d0569b690cc8af9297109eb4f7f5e7ddd2f0457f0136708ad9beaffcea0",
+      "created_at": "2026-12-26T23:05:36.221Z"
     },
     "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants",
@@ -12891,8 +12891,8 @@
       "title": "Research & Knowledge Intelligence: unsloth/Qwen3.8-27B-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-unsloth-qwen3-8-27b-gguf-research-knowledge-intelligence-unsloth-qwen3-8-27b-.md",
       "repository": "unsloth/Qwen3.8-27B-GGUF",
-      "content_hash": "15f8e2b9658db599185218043de03e4393485f05a54ef7fcaac7a2fa3826595e",
-      "created_at": "2026-12-24T02:38:36.732Z"
+      "content_hash": "617174437280adde93be1df59c9f937f45c689ee020b31c17f65b8783dbfba58",
+      "created_at": "2026-12-26T23:05:23.103Z"
     },
     "domain_intelligence-technical-construction-intelligence-open-policy-agent-opa-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-open-policy-agent-opa-core-invariants",
@@ -12960,8 +12960,8 @@
       "title": "Research & Knowledge Intelligence: hf-unsloth-qwen3.8-27b-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-unsloth-qwen3-8-27b-gguf-learnings-research-knowledge-intelligence-hf-unsloth.md",
       "repository": "hf-unsloth-qwen3.8-27b-gguf-learnings",
-      "content_hash": "2b29ef96ce7c32fe263752fb1bbce6204f3ddf9bf10743b898be94a2b4c53643",
-      "created_at": "2026-12-24T02:38:53.108Z"
+      "content_hash": "e6b4483612f53e6e2a3a040a8031476d6d1fa6a7708373a42951cf3e876d128e",
+      "created_at": "2026-12-26T23:05:43.128Z"
     },
     "domain_intelligence-technical-construction-intelligence-open-policy-agent-opa-learnings-core-invaria": {
       "record_id": "domain_intelligence-technical-construction-intelligence-open-policy-agent-opa-learnings-core-invaria",
@@ -17791,8 +17791,8 @@
       "title": "Architecture Intelligence: skyhook-io/radar Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-skyhook-io-radar-architecture-intelligence-skyhook-io-radar-core-invariants.md",
       "repository": "skyhook-io/radar",
-      "content_hash": "777b601bc9da4ed985a2aac5458b43b58b441685baab6ccbcb995c3bf995e6b6",
-      "created_at": "2026-12-25T07:59:59.170Z"
+      "content_hash": "53623f2f3248ee2662cfa278ed8c66330f596e59391ec90e007890df0001cd9d",
+      "created_at": "2026-12-26T23:05:34.431Z"
     },
     "DOM-D-694FEEFE": {
       "record_id": "DOM-D-694FEEFE",
@@ -17902,8 +17902,8 @@
       "title": "Architecture Intelligence: skyhook-io-radar-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-skyhook-io-radar-learnings-architecture-intelligence-skyhook-io-radar-learnings-.md",
       "repository": "skyhook-io-radar-learnings",
-      "content_hash": "dcd746ec70c5facc2a61a20cfa2229463fb985d5206bd0a1bc3d0f8bf2aae626",
-      "created_at": "2026-12-25T08:00:07.243Z"
+      "content_hash": "12cd45929638d70e011c4180e31b21e794c37b265808cbaa258f57db83586e53",
+      "created_at": "2026-12-26T23:05:45.595Z"
     },
     "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-vl-8b-instruct-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-vl-8b-instruct-core-invariants",
@@ -33052,8 +33052,8 @@
       "title": "Design Intelligence: o2sh/onefetch Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-o2sh-onefetch-design-intelligence-o2sh-onefetch-core-invariants.md",
       "repository": "o2sh/onefetch",
-      "content_hash": "e18dfbb354012f3fcabf91edabca07937d4bd5f997114d0973f78147c2ad85cf",
-      "created_at": "2026-12-26T01:15:59.577Z"
+      "content_hash": "283f1141ef491edd450060e3bcee64e0cf28c980d7cb59532c60b786a165481e",
+      "created_at": "2026-12-26T23:05:25.607Z"
     },
     "DOM-D-E33EA755": {
       "record_id": "DOM-D-E33EA755",
@@ -33103,8 +33103,8 @@
       "title": "Design Intelligence: o2sh-onefetch-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-o2sh-onefetch-learnings-design-intelligence-o2sh-onefetch-learnings-core-invaria.md",
       "repository": "o2sh-onefetch-learnings",
-      "content_hash": "2799bf572586b4a96ee939869ad730f324911e0a4f96130d25a4e65ff6076e3b",
-      "created_at": "2026-12-26T01:16:41.240Z"
+      "content_hash": "88ebbcf58d509cc171e2bbdae6a84e868fd7b118d301f460d5ef24b7197c34cf",
+      "created_at": "2026-12-26T23:05:41.696Z"
     },
     "domain_intelligence-architecture-intelligence-crosspaste-crosspaste-desktop-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-crosspaste-crosspaste-desktop-core-invariants",

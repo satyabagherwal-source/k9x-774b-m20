@@ -22106,3 +22106,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-ista-daslab-qwen3-8-flash-next-gsq-rco-gguf` | `https://huggingface.co/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF` | `hf-ista-da` | Multi-dimensional audit evidence | 2026-12-26T22:51:09.553Z |
 | `learn-github-i18next-react-i18next` | `https://github.com/i18next/react-i18next` | `d03d5c1b` | Multi-dimensional audit evidence | 2026-12-26T22:51:18.448Z |
 | `learn-github-vasu-devs-justhireme` | `https://github.com/vasu-devs/JustHireMe` | `209dbf06` | Multi-dimensional audit evidence | 2026-12-26T22:51:25.077Z |
+| `learn-huggingface-unsloth-qwen3-8-27b-gguf` | `https://huggingface.co/unsloth/Qwen3.8-27B-GGUF` | `hf-unsloth` | Multi-dimensional audit evidence | 2026-12-26T23:05:22.585Z |
+| `learn-github-o2sh-onefetch` | `https://github.com/o2sh/onefetch` | `89b622d3` | Multi-dimensional audit evidence | 2026-12-26T23:05:24.618Z |
+| `learn-github-skyhook-io-radar` | `https://github.com/skyhook-io/radar` | `f1396f79` | Multi-dimensional audit evidence | 2026-12-26T23:05:33.274Z |
+| `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `6b3c02fc` | Multi-dimensional audit evidence | 2026-12-26T23:05:35.308Z |

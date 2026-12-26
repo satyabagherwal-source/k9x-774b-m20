@@ -22073,3 +22073,7 @@
 | `CYCLE-20261226-JWX6` | `2026-12-26T22:51:09.546Z` | `ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ista-daslab-qwen3.8-flash-next-gsq-rco-gguf-learnings.md` | Yes (`b90b0983...`) |
 | `CYCLE-20261226-K3SA` | `2026-12-26T22:51:18.442Z` | `i18next/react-i18next` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16089` | Yes (`2e5a2af9...`) |
 | `CYCLE-20261226-K8WE` | `2026-12-26T22:51:25.070Z` | `vasu-devs/JustHireMe` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/vasu-devs-justhireme-learnings.md` | Yes (`f0e67f0d...`) |
+| `CYCLE-20261226-274H` | `2026-12-26T23:05:22.577Z` | `unsloth/Qwen3.8-27B-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-unsloth-qwen3.8-27b-gguf-learnings.md` | Yes (`05dfaa44...`) |
+| `CYCLE-20261226-28P0` | `2026-12-26T23:05:24.612Z` | `o2sh/onefetch` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16090` | Yes (`57e86330...`) |
+| `CYCLE-20261226-2FDG` | `2026-12-26T23:05:33.268Z` | `skyhook-io/radar` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16091` | Yes (`7e42f42a...`) |
+| `CYCLE-20261226-2GVR` | `2026-12-26T23:05:35.223Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16092` | Yes (`090a3ab5...`) |
