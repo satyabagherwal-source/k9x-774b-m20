@@ -2,9 +2,9 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-26T11:10:32.138Z",
+  "updated_at": "2026-12-26T12:30:43.931Z",
   "statistics": {
-    "total_nodes": 1246,
+    "total_nodes": 1247,
     "total_edges": 438,
     "domain_distribution": {
       "D": 588,
@@ -14,7 +14,7 @@
       "K": 114,
       "L": 35,
       "G": 1,
-      "F": 77,
+      "F": 78,
       "B": 18,
       "E": 3,
       "I": 27,
@@ -27778,6 +27778,28 @@
       ],
       "created_at": "2026-12-26T11:10:32.137Z",
       "updated_at": "2026-12-26T11:10:32.137Z"
+    },
+    "DOM-F-1DE03D6C": {
+      "id": "DOM-F-1DE03D6C",
+      "domain": "F",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Special Token Header Stripping & Prompt Injection Escape (BUG-LLAMA31-02)",
+      "summary": "The tokenizer regex lexed text using the token dictionary without distinguishing between parsed payload tokens and control tokens. -> User inputs MUST be parsed with literal tokenization semantics; control tokens must only be synthesized via deterministic server-side orches",
+      "confidence": 0.9,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://hf-meta-llama-llama-3.1-8b-instruct/hf-meta-llama-llama-3.1-8b-instruct-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-26T12:30:11.338Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-meta-llama-llama-3.1-8b-instruct)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "F",
+        "Design Intelligence"
+      ],
+      "created_at": "2026-12-26T12:30:43.931Z",
+      "updated_at": "2026-12-26T12:30:43.931Z"
     }
   },
   "edges": [

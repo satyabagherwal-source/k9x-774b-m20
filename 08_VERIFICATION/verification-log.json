@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261223-MD1E",
-    "timestamp": "2026-12-23T23:58:02.114Z",
-    "repository": "NucleoidAI/Nucleoid",
-    "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "253e45fafa623b4edbe1105be4d40f3f69e7b904b0d2bd651e20e697609bbb8e",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261224-3SOH",
     "timestamp": "2026-12-24T00:11:35.537Z",
     "repository": "deepseek-ai/DeepSeek-V4.1-Flash",
@@ -7492,6 +7477,21 @@
     "contentHash": "b90084968899bad2c6cb81c93da77714c0bea037fdedb6fe14b82abb7e2d4139",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261226-D8FD",
+    "timestamp": "2026-12-26T12:30:06.313Z",
+    "repository": "meta-llama/Llama-3.1-8B-Instruct",
+    "learningId": "learn-huggingface-meta-llama-llama-3-1-8b-instruct",
+    "contentHash": "51c1b9f932a72151ed1f8131fba1948165846a7c49bf3160d2eb6affad3c04b5",
+    "status": "VERIFIED",
+    "promotedRulesCount": 3,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

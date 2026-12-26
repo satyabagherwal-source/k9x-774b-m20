@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-26T12:08:42.374Z",
-  "total_records": 4848,
+  "last_updated": "2026-12-26T12:30:51.908Z",
+  "total_records": 4849,
   "domains": {
     "A": {
       "total": 62,
@@ -1717,7 +1717,7 @@
       ]
     },
     "F": {
-      "total": 238,
+      "total": 239,
       "record_ids": [
         "DOM-F-C060CCE1",
         "DOM-F-83D565C2",
@@ -1956,7 +1956,8 @@
         "domain_intelligence-design-intelligence-hf-cross-encoder-ms-marco-minilm-l6-v2-learnings-core-invari",
         "DOM-F-86B26974",
         "domain_intelligence-design-intelligence-flohoeller-affectui-core-invariants",
-        "domain_intelligence-design-intelligence-flohoeller-affectui-learnings-core-invariants"
+        "domain_intelligence-design-intelligence-flohoeller-affectui-learnings-core-invariants",
+        "DOM-F-1DE03D6C"
       ]
     },
     "G": {
@@ -10663,8 +10664,8 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-learnings-architecture-intelligence-zulip-zulip-learnings-core-invar.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "3a3cea81823d821b3d72729e9328642517cc6ffd7ede20f224e32ba86867d457",
-      "created_at": "2026-12-26T07:53:02.476Z"
+      "content_hash": "b4ff147dc906fb1a4aaf5b3b393c02217bd6c7a4fae4add1e58be2c8abc4482e",
+      "created_at": "2026-12-26T12:30:49.575Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -26019,8 +26020,8 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-zvec-ai-zvec-grep-learnings-research-knowledge-intelligence-zvec-ai-zvec-grep-le.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "853984508413aed174589d0fc096c7c79886d7e5155a4ea026aa641e33681cc1",
-      "created_at": "2026-12-26T07:36:40.457Z"
+      "content_hash": "e585d0911d3175efafc9d657b00923b5f1299cf31a3924398eb031c1f4550992",
+      "created_at": "2026-12-26T12:30:51.908Z"
     },
     "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants",
@@ -71369,8 +71370,8 @@
       "title": "Technical Construction Intelligence: meta-llama/Llama-3.1-8B-Instruct Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-meta-llama-llama-3-1-8b-instruct-technical-construction-intelligence-meta-lla.md",
       "repository": "meta-llama/Llama-3.1-8B-Instruct",
-      "content_hash": "95dde82468cbc65f501d7bc8c8494d5e3fed24cf45b52d2a1b7fbfde0f1589e3",
-      "created_at": "2026-12-13T09:13:57.161Z"
+      "content_hash": "2a27e543f37219c2edb1b22d3735ecc7c51f8613fa52ed59e0198111435d7fc0",
+      "created_at": "2026-12-26T12:30:07.188Z"
     },
     "DOM-H-17DA36BA": {
       "record_id": "DOM-H-17DA36BA",
@@ -71446,8 +71447,8 @@
       "title": "Technical Construction Intelligence: hf-meta-llama-llama-3.1-8b-instruct-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-meta-llama-llama-3-1-8b-instruct-learnings-technical-construction-intelligenc.md",
       "repository": "hf-meta-llama-llama-3.1-8b-instruct-learnings",
-      "content_hash": "2e2f5a5e203553db0e30f6d0826b22006cbc65c687456692f0fa1ea14be565f3",
-      "created_at": "2026-12-13T09:15:02.737Z"
+      "content_hash": "c19e6bccf26bc76fe9e56088b9704c3dff2d7dae68e2cd21b984d2512cdffc46",
+      "created_at": "2026-12-26T12:30:45.816Z"
     },
     "DOM-H-BB41F704": {
       "record_id": "DOM-H-BB41F704",
@@ -88259,6 +88260,40 @@
       "repository": "flohoeller-affectui-learnings",
       "content_hash": "7955ddce3ea3e4374eb3608359a081676f135046094d07689401529b65bd7a00",
       "created_at": "2026-12-26T11:36:33.146Z"
+    },
+    "DOM-F-1DE03D6C": {
+      "record_id": "DOM-F-1DE03D6C",
+      "domain_letter": "F",
+      "domain_id": "design",
+      "domain_name": "Design Intelligence",
+      "secondary_domains": [],
+      "title": "Special Token Header Stripping & Prompt Injection Escape (BUG-LLAMA31-02)",
+      "content": "User inputs MUST be parsed with literal tokenization semantics; control tokens must only be synthesized via deterministic server-side orchestration templates.",
+      "content_hash": "d90dd5d266a96b2453de8f9a67b31d04599c7bc3f79bcee64628f21ab14ccea5",
+      "summary": "The tokenizer regex lexed text using the token dictionary without distinguishing between parsed payload tokens and control tokens. -> User inputs MUST be parsed with literal tokenization semantics; control tokens must only be synthesized via deterministic server-side orches",
+      "provenance": {
+        "source_uri": "project://hf-meta-llama-llama-3.1-8b-instruct/hf-meta-llama-llama-3.1-8b-instruct-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-26T12:30:11.338Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-meta-llama-llama-3.1-8b-instruct)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Introduction of `split_special_tokens: false` and strict handling in tokenizer token additions where `special: true` tokens cannot be matched from untrusted text strings."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.9,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-26T12:30:43.859Z"
     }
   }
 }

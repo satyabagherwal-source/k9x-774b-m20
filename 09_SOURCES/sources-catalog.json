@@ -295,8 +295,8 @@
     "sourceUrl": "https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct",
     "sourceVersion": "hf-meta-llama-llama-3.1-8b-instruct",
     "license": "Open-Source",
-    "contentHash": "b91db0c42caa1d4faa48856fbc40e55b8827f1b05a2cd057b0419f6628d75763",
-    "lastHarvestedAt": "2026-12-23T19:02:34.668Z",
+    "contentHash": "51c1b9f932a72151ed1f8131fba1948165846a7c49bf3160d2eb6affad3c04b5",
+    "lastHarvestedAt": "2026-12-26T12:30:06.320Z",
     "learningId": "learn-huggingface-meta-llama-llama-3-1-8b-instruct"
   },
   "hf-xingchen-agi-teleocr": {

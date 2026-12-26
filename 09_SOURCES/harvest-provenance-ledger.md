@@ -22021,3 +22021,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-stabilityai-stable-diffusion-xl-base-1-0` | `https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0` | `hf-stabili` | Multi-dimensional audit evidence | 2026-12-26T12:08:15.815Z |
 | `learn-github-nervjs-taro` | `https://github.com/NervJS/taro` | `2cc23627` | Multi-dimensional audit evidence | 2026-12-26T12:08:23.137Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `99f57368` | Multi-dimensional audit evidence | 2026-12-26T12:08:32.569Z |
+| `learn-huggingface-meta-llama-llama-3-1-8b-instruct` | `https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct` | `hf-meta-ll` | Multi-dimensional audit evidence | 2026-12-26T12:30:06.320Z |
+| `learn-dom-f-1de03d6c` | `project://hf-meta-llama-llama-3.1-8b-instruct` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-meta-llama-llama-3.1-8b-instruct-learnings.md` | 2026-12-26T12:30:43.937Z |

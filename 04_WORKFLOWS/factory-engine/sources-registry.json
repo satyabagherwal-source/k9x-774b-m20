@@ -57,17 +57,17 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-26T10:40:13.307Z",
+    "lastChecked": "2026-12-26T12:27:29.645Z",
     "revisionIdentifier": "a397b067",
-    "lastVerified": "2026-12-26T10:40:13.308Z"
+    "lastVerified": "2026-12-26T12:27:29.645Z"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-26T12:08:36.879Z",
-    "lastVerified": "2026-12-26T12:08:36.879Z",
+    "lastChecked": "2026-12-26T12:30:11.143Z",
+    "lastVerified": "2026-12-26T12:30:11.143Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -805,5 +805,57 @@
     "lastChecked": "2026-12-26T12:08:25.154Z",
     "revisionIdentifier": "de23e663",
     "lastVerified": "2026-12-26T12:08:25.154Z"
+  },
+  "burntsushi-ripgrep": {
+    "name": "ripgrep",
+    "officialUrl": "https://github.com/BurntSushi/ripgrep",
+    "lastChecked": "2026-12-26T12:27:14.656Z",
+    "revisionIdentifier": "496a9db8",
+    "lastVerified": "2026-12-26T12:27:14.656Z"
+  },
+  "hf-meta-llama-llama-3.1-8b-instruct": {
+    "name": "meta-llama/Llama-3.1-8B-Instruct",
+    "officialUrl": "https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-26T12:27:17.497Z",
+    "lastVerified": "2026-12-26T12:27:17.497Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-meta-llama-llama-3-1-8b-instruct",
+    "contentHash": "51c1b9f932a72151ed1f8131fba1948165846a7c49bf3160d2eb6affad3c04b5",
+    "promotedRulesCount": 3,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "jaredpalmer-formik": {
+    "name": "formik",
+    "officialUrl": "https://github.com/jaredpalmer/formik",
+    "lastChecked": "2026-12-26T12:27:19.666Z",
+    "revisionIdentifier": "91475adb",
+    "lastVerified": "2026-12-26T12:27:19.666Z"
+  },
+  "emberstack-kubernetes-reflector": {
+    "name": "kubernetes-reflector",
+    "officialUrl": "https://github.com/emberstack/kubernetes-reflector",
+    "lastChecked": "2026-12-26T12:27:22.149Z",
+    "revisionIdentifier": "584ff453",
+    "lastVerified": "2026-12-26T12:27:22.149Z"
+  },
+  "provablehq-snarkos": {
+    "name": "snarkOS",
+    "officialUrl": "https://github.com/ProvableHQ/snarkOS",
+    "lastChecked": "2026-12-26T12:27:24.705Z",
+    "revisionIdentifier": "1432af00",
+    "lastVerified": "2026-12-26T12:27:24.705Z"
+  },
+  "clockworklabs-spacetimedb": {
+    "name": "SpacetimeDB",
+    "officialUrl": "https://github.com/clockworklabs/SpacetimeDB",
+    "lastChecked": "2026-12-26T12:27:27.227Z",
+    "revisionIdentifier": "5c35bf8d",
+    "lastVerified": "2026-12-26T12:27:27.227Z"
   }
 }
