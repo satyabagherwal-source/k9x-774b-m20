@@ -6234,3 +6234,7 @@ https://github.com/komako-workshop/stringers
 # --- Automatically Discovered by AI Scout Engine [2026-12-25T21:06:07.922Z] ---
 # [HUGGINGFACE-AI-MODELS] inclusionAI/Ling-3.3-flash (1660 score) - Verified Hugging Face Model: inclusionAI/Ling-3.3-flash (166 likes, 0 downloads)
 https://huggingface.co/inclusionAI/Ling-3.3-flash
+
+# --- Automatically Discovered by AI Scout Engine [2026-12-26T01:40:11.296Z] ---
+# [CYBERSECURITY-DEFENSES] authelia/authelia (15904 score) - The Single Sign-On Multi-Factor portal for web apps. OpenID Certified™ and Post-
+https://github.com/authelia/authelia

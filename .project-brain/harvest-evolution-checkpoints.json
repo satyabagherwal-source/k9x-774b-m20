@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-26T01:28:59.158Z",
+  "last_updated": "2026-12-26T01:40:55.367Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-25T23:08:59.761Z",
@@ -773,7 +773,7 @@
       "staged_for_review": 1
     },
     "nucleoidai-nucleoid-learnings.md": {
-      "processed_at": "2026-12-26T00:50:50.979Z",
+      "processed_at": "2026-12-26T01:40:52.189Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -838,7 +838,7 @@
       "staged_for_review": 1
     },
     "greptimeteam-greptimedb-learnings.md": {
-      "processed_at": "2026-12-23T00:31:35.778Z",
+      "processed_at": "2026-12-26T01:40:49.366Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -5351,9 +5351,14 @@
       "processed_at": "2026-12-25T23:53:15.891Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
+    },
+    "authelia-authelia-learnings.md": {
+      "processed_at": "2026-12-26T01:40:43.356Z",
+      "promoted_canonical": 0,
+      "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 13827,
+  "total_dossiers_evaluated": 13830,
   "total_canonical_promoted": 1219,
-  "total_staged_for_review": 10217
+  "total_staged_for_review": 10220
 }

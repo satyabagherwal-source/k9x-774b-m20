@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-26T01:28:58.100Z",
-  "total_records": 4812,
+  "last_updated": "2026-12-26T01:40:54.032Z",
+  "total_records": 4814,
   "domains": {
     "A": {
       "total": 61,
@@ -2661,7 +2661,7 @@
       ]
     },
     "H": {
-      "total": 1308,
+      "total": 1310,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3970,7 +3970,9 @@
         "DOM-H-FE5E306A",
         "domain_intelligence-technical-construction-intelligence-xingrui7878-crypto-lokospace-ai-desktop-lear",
         "domain_intelligence-technical-construction-intelligence-flyhero-antumi-learnings-core-invariants",
-        "DOM-H-20BC4867"
+        "DOM-H-20BC4867",
+        "domain_intelligence-technical-construction-intelligence-authelia-authelia-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-authelia-authelia-learnings-core-invariants"
       ]
     },
     "I": {
@@ -18575,8 +18577,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "9eeb4849c0f75d975ca2a9b88cc74d86d364c6b4aa67daa6895b7d6dd9e088f2",
-      "created_at": "2026-12-26T00:50:43.028Z"
+      "content_hash": "344c42e6fecf9b2a327bdb991ec2007d90d3588fc427c112223c66135c0eca1c",
+      "created_at": "2026-12-26T01:40:39.236Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -18635,8 +18637,8 @@
       "title": "Technical Construction Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-learnings-technical-construction-intelligence-nucleoidai-nuc.md",
       "repository": "nucleoidai-nucleoid-learnings",
-      "content_hash": "3e0b39b25ce0652d6f0b53a51e7a7c337d68a6f2f8564df86ec7e1e76ad5e4db",
-      "created_at": "2026-12-26T00:50:53.498Z"
+      "content_hash": "4e831717e51113c1f4b1671acd03be4eda3befbe3393e213ee0f988f1ab5a554",
+      "created_at": "2026-12-26T01:40:54.032Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp",
@@ -19799,8 +19801,8 @@
       "title": "Architecture Intelligence: GreptimeTeam/greptimedb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-greptimeteam-greptimedb-architecture-intelligence-greptimeteam-greptimedb-core-i.md",
       "repository": "GreptimeTeam/greptimedb",
-      "content_hash": "6ef0dd36d2ebb80de78464efdf8f174c013fc970233d5fb60ac3f7bd86b500f5",
-      "created_at": "2026-12-23T00:31:29.074Z"
+      "content_hash": "4752360c7856c9100a0ac9e5cfccb14f77a034f7c32d7b778b414061aa38e9cd",
+      "created_at": "2026-12-26T01:40:37.725Z"
     },
     "domain_intelligence-content-information-intelligence-apache-arrow-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-apache-arrow-learnings-core-invariants",
@@ -19868,8 +19870,8 @@
       "title": "Architecture Intelligence: greptimeteam-greptimedb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-greptimeteam-greptimedb-learnings-architecture-intelligence-greptimeteam-greptim.md",
       "repository": "greptimeteam-greptimedb-learnings",
-      "content_hash": "d59d02652c22e4d1629920983d431beca58bbaa8eabc7ded797ac492d4c53a91",
-      "created_at": "2026-12-23T00:31:37.901Z"
+      "content_hash": "d717abedd19ef3145b35b7879b4374acea9eceb85db9af225d1a06e59fcb7b38",
+      "created_at": "2026-12-26T01:40:51.447Z"
     },
     "domain_intelligence-research-knowledge-intelligence-autotrust-glm5-3-flash-e224-dgx-spark-core-invar": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-autotrust-glm5-3-flash-e224-dgx-spark-core-invar",
@@ -87592,6 +87594,24 @@
       "confidence": 0.71,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-26T01:16:39.960Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-authelia-authelia-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-authelia-authelia-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: authelia/authelia Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-authelia-authelia-technical-construction-intelligence-authelia-authelia-core-inv.md",
+      "repository": "authelia/authelia",
+      "content_hash": "0554d9a9f03bb06c12ad31506f0eb3814e9bb75643b1753f7de69bd42ef25811",
+      "created_at": "2026-12-26T01:40:27.214Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-authelia-authelia-learnings-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-authelia-authelia-learnings-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: authelia-authelia-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-authelia-authelia-learnings-technical-construction-intelligence-authelia-autheli.md",
+      "repository": "authelia-authelia-learnings",
+      "content_hash": "87a13166dc859953cbd9bd0661bafd165f8bb5ac6e6a89e04b5ce0b64bdeba83",
+      "created_at": "2026-12-26T01:40:48.567Z"
     }
   }
 }

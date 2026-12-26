@@ -25084,5 +25084,20 @@
     "downloads": 0,
     "qualityScore": 1660,
     "discoveredAt": "2026-12-25T21:03:59.857Z"
+  },
+  {
+    "name": "authelia",
+    "fullName": "authelia/authelia",
+    "url": "https://github.com/authelia/authelia",
+    "type": "github",
+    "domain": "cybersecurity-defenses",
+    "description": "The Single Sign-On Multi-Factor portal for web apps. OpenID Certified™ and Post-Quantum Cryptography Ready.",
+    "stars": 30012,
+    "forks": 1579,
+    "openIssues": 87,
+    "language": "Go",
+    "qualityScore": 15904,
+    "verifiedOrg": false,
+    "discoveredAt": "2026-12-26T01:39:00.142Z"
   }
 ]

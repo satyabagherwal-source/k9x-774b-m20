@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261223-2EG3",
-    "timestamp": "2026-12-23T19:02:34.659Z",
-    "repository": "meta-llama/Llama-3.1-8B-Instruct",
-    "learningId": "learn-huggingface-meta-llama-llama-3-1-8b-instruct",
-    "contentHash": "b91db0c42caa1d4faa48856fbc40e55b8827f1b05a2cd057b0419f6628d75763",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261223-2G4T",
-    "timestamp": "2026-12-23T19:02:36.845Z",
-    "repository": "BurntSushi/ripgrep",
-    "learningId": "learn-github-burntsushi-ripgrep",
-    "contentHash": "3c7c3e6250aa844b9422239f4ac864aa1e2fa1ef045f4fc5f9e7673333cffa14",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261223-2MVA",
-    "timestamp": "2026-12-23T19:02:45.574Z",
-    "repository": "flux-iac/tofu-controller",
-    "learningId": "learn-github-flux-iac-tofu-controller",
-    "contentHash": "c392a84a9a5875f1c6c1ce31a611ea80ef696c89a97173710db1ad126653ecaa",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261223-J52F",
     "timestamp": "2026-12-23T19:15:35.655Z",
     "repository": "XingChen-AGI/TeleOCR",
@@ -7490,6 +7445,51 @@
     "repository": "yugabyte/yugabyte-db",
     "learningId": "learn-github-yugabyte-yugabyte-db",
     "contentHash": "4811958e39b5396b76f75d2f34126debf4b1843e7d87c2366cc35e3b639e0681",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261226-5RC1",
+    "timestamp": "2026-12-26T01:40:26.401Z",
+    "repository": "authelia/authelia",
+    "learningId": "learn-github-authelia-authelia",
+    "contentHash": "51ea663f6592d52fab177366d3724673ff5103b6695c053191210da76e0f666f",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261226-5ZE5",
+    "timestamp": "2026-12-26T01:40:36.845Z",
+    "repository": "GreptimeTeam/greptimedb",
+    "learningId": "learn-github-greptimeteam-greptimedb",
+    "contentHash": "8cf2fed28e723d05cbae3a262c3f449f8cff5970e891af6b16b2255487eb861d",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261226-60NT",
+    "timestamp": "2026-12-26T01:40:38.489Z",
+    "repository": "NucleoidAI/Nucleoid",
+    "learningId": "learn-github-nucleoidai-nucleoid",
+    "contentHash": "13d2591abc30b866b79b8483d9043e1628d424ea2a7ad3b481a2d7def8beb88b",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

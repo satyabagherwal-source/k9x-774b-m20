@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-26T01:28:58.818Z",
-  "total_verified_learnings": 9416,
+  "last_updated": "2026-12-26T01:40:55.034Z",
+  "total_verified_learnings": 9417,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 41116,
+  "total_items": 41127,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -240557,10 +240557,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "18ee1411",
-      "content_hash": "fcb985905848f6f269c2bbb4748ddd5b005b4c64fe007418d2954f4c8b33e39c",
+      "source_version": "d954a592",
+      "content_hash": "b8e259fe4237ed26bc0ca60b608009b3b3371f96a716e06ff5174959f7bdb9f3",
       "domain_letter": "K",
-      "persisted_at": "2026-12-26T00:50:43.875Z"
+      "persisted_at": "2026-12-26T01:40:40.194Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -242240,9 +242240,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nucleoidai-nucleoid-learnings",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "0441b328d866f66c6cbb5ac58823cc8b2c1a0ad9b80d45c086ee2c3430d29e1b",
+      "content_hash": "6e36ff7f007a2bbf1e8d692f469357ba283471c04a8f333ee4f7c9bb8917c05a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-26T00:50:54.321Z"
+      "persisted_at": "2026-12-26T01:40:55.034Z"
     },
     "learn-huggingface-qwen-qwen3-8b": {
       "learning_id": "learn-huggingface-qwen-qwen3-8b",
@@ -242821,10 +242821,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "18ee1411",
-      "content_hash": "9eeb4849c0f75d975ca2a9b88cc74d86d364c6b4aa67daa6895b7d6dd9e088f2",
+      "source_version": "d954a592",
+      "content_hash": "344c42e6fecf9b2a327bdb991ec2007d90d3588fc427c112223c66135c0eca1c",
       "domain_letter": "H",
-      "persisted_at": "2026-12-26T00:50:43.028Z"
+      "persisted_at": "2026-12-26T01:40:39.236Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian",
@@ -242846,9 +242846,9 @@
       "title": "Technical Construction Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "3e0b39b25ce0652d6f0b53a51e7a7c337d68a6f2f8564df86ec7e1e76ad5e4db",
+      "content_hash": "4e831717e51113c1f4b1671acd03be4eda3befbe3393e213ee0f988f1ab5a554",
       "domain_letter": "H",
-      "persisted_at": "2026-12-26T00:50:53.498Z"
+      "persisted_at": "2026-12-26T01:40:54.032Z"
     },
     "learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2": {
       "learning_id": "learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2",
@@ -248844,8 +248844,8 @@
       "slug": "greptimeteam-greptimedb",
       "platform": "github",
       "source_url": "https://github.com/GreptimeTeam/greptimedb",
-      "source_version": "bf7b3b28",
-      "content_hash": "a233c954cf6d4fe56e15a0727824a57cfaceb1390fd465defb30963de2519d0e",
+      "source_version": "cdb8bc03",
+      "content_hash": "8cf2fed28e723d05cbae3a262c3f449f8cff5970e891af6b16b2255487eb861d",
       "dossier_path": "07_PROJECT_LEARNING/greptimeteam-greptimedb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/greptimeteam-greptimedb-learnings.md",
       "promoted_rules": [
@@ -249013,6 +249013,11 @@
           "number": 15777,
           "title": "preserve heartbeat leases during leader changes",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15990,
+          "title": "use per-region lifecycle locks",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -249020,7 +249025,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-24T16:11:06.220Z",
+      "verified_at": "2026-12-26T01:40:36.387Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -249062,10 +249067,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-greptimeteam-greptimedb-architecture-intelligence-greptimeteam-greptimedb-core-i.md",
       "title": "Architecture Intelligence: GreptimeTeam/greptimedb Core Invariants",
       "repository": "GreptimeTeam/greptimedb",
-      "source_version": "abca41ec",
-      "content_hash": "6ef0dd36d2ebb80de78464efdf8f174c013fc970233d5fb60ac3f7bd86b500f5",
+      "source_version": "cdb8bc03",
+      "content_hash": "4752360c7856c9100a0ac9e5cfccb14f77a034f7c32d7b778b414061aa38e9cd",
       "domain_letter": "G",
-      "persisted_at": "2026-12-23T00:31:29.074Z"
+      "persisted_at": "2026-12-26T01:40:37.725Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-greptimeteam-greptimedb": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-greptimeteam-greptimedb",
@@ -249074,10 +249079,10 @@
       "relative_path": "08_VERIFICATION/greptimeteam-greptimedb-verification-protocol-empirical-defect-shield-for-grepti.md",
       "title": "Verification Protocol: Empirical Defect Shield for GreptimeTeam/greptimedb",
       "repository": "GreptimeTeam/greptimedb",
-      "source_version": "bf7b3b28",
-      "content_hash": "c03cee4d9c6a6775f12837c0e10f18085d708486981c1a7572c3c11fa338aa49",
+      "source_version": "cdb8bc03",
+      "content_hash": "aa6564ca69f2afaf5c0738252ad0e3d2a001814a72ac9a1a75f2021cf1779f3f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-24T16:11:07.669Z"
+      "persisted_at": "2026-12-26T01:40:38.027Z"
     },
     "candidate_directive-gh-51043-python-reject-null-required-arrow-objects": {
       "item_id": "candidate_directive-gh-51043-python-reject-null-required-arrow-objects",
@@ -249135,9 +249140,9 @@
       "title": "Architecture Intelligence: greptimeteam-greptimedb-learnings Core Invariants",
       "repository": "greptimeteam-greptimedb-learnings",
       "source_version": "HEAD",
-      "content_hash": "d59d02652c22e4d1629920983d431beca58bbaa8eabc7ded797ac492d4c53a91",
+      "content_hash": "d717abedd19ef3145b35b7879b4374acea9eceb85db9af225d1a06e59fcb7b38",
       "domain_letter": "G",
-      "persisted_at": "2026-12-23T00:31:37.901Z"
+      "persisted_at": "2026-12-26T01:40:51.447Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-greptimeteam-greptimedb-learni": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-greptimeteam-greptimedb-learni",
@@ -249147,9 +249152,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for greptimeteam-greptimedb-learnings",
       "repository": "greptimeteam-greptimedb-learnings",
       "source_version": "HEAD",
-      "content_hash": "2495c871651e557ab48c41d3b95bf1f2466df179a726159e0db19fc6f1d54bb3",
+      "content_hash": "47a4c239d108cff483087a1ea30789c5d52ad95b78726ea3db03690f8dab4eff",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T00:31:38.354Z"
+      "persisted_at": "2026-12-26T01:40:51.804Z"
     },
     "learn-huggingface-autotrust-glm5-3-flash-e224-dgx-spark": {
       "learning_id": "learn-huggingface-autotrust-glm5-3-flash-e224-dgx-spark",
@@ -345401,10 +345406,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/nucleoidai-nucleoid-agent-contract-nucleoidai-nucleoid-autonomous-specialist-per.md",
       "title": "Agent Contract: NucleoidAI/Nucleoid Autonomous Specialist Persona",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "a430ab4e",
-      "content_hash": "ec99d1324f5191e9768f14dea676eb3ec0ad517e01c2999f5b4b480e59ed993f",
+      "source_version": "d954a592",
+      "content_hash": "b592580935e88e659be7760bedd74f43afa6e4efb3d089a061340d24efadaa06",
       "domain_letter": "H",
-      "persisted_at": "2026-12-25T09:06:32.095Z"
+      "persisted_at": "2026-12-26T01:40:39.873Z"
     },
     "agent_contract-agent-contract-nucleoidai-nucleoid-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-nucleoidai-nucleoid-learnings-autonomous-specialist-persona",
@@ -345414,9 +345419,9 @@
       "title": "Agent Contract: nucleoidai-nucleoid-learnings Autonomous Specialist Persona",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "1bfaafeb8449e57a98d4ba7daba06cad2354ca3efb256501778fb8a0b8ae974a",
+      "content_hash": "4f3e92f9d5fd72b0ad8775aff33c88f9f32e064af7b439977866dc4a0bd06f29",
       "domain_letter": "H",
-      "persisted_at": "2026-12-25T09:09:39.931Z"
+      "persisted_at": "2026-12-26T01:40:54.700Z"
     },
     "rule-9878": {
       "learning_id": "rule-9878",
@@ -375758,10 +375763,10 @@
       "relative_path": "12_DECISIONS/ADR-nucleoidai-nucleoid-adr-subsystem-boundary-modular-decoupling-in-nucleoidai-nucl.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "18ee1411",
-      "content_hash": "1832bd09e4b0e973413243a6894b6480b952574fff9d6e95e29da48e55cc549a",
+      "source_version": "d954a592",
+      "content_hash": "8fb513a2926011767726cfe98aa03e02e31ea96968577ead24387357534c69d5",
       "domain_letter": "H",
-      "persisted_at": "2026-12-26T00:50:43.467Z"
+      "persisted_at": "2026-12-26T01:40:39.551Z"
     },
     "rule-10593": {
       "learning_id": "rule-10593",
@@ -546137,9 +546142,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in nucleoidai-nucleoid-learnings",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "586b5e2e4e0d30d0033012c9e999c7dc3577c184c12bd2f9d1e7d02cc1ea7f7b",
+      "content_hash": "0892b34dec6e635064a2f8fadfb0eae66d8873df5f55f3cd709cd1990d524c07",
       "domain_letter": "H",
-      "persisted_at": "2026-12-26T00:50:53.933Z"
+      "persisted_at": "2026-12-26T01:40:54.386Z"
     },
     "learn-github-zseven-w-op-studio": {
       "learning_id": "learn-github-zseven-w-op-studio",
@@ -579138,6 +579143,163 @@
       "content_hash": "c716b9613ab59c4a1abc587a051c59d591c3f9e2826fe0d140cbab6b5cf198d7",
       "domain_letter": "K",
       "persisted_at": "2026-12-26T01:28:55.493Z"
+    },
+    "learn-github-authelia-authelia": {
+      "learning_id": "learn-github-authelia-authelia",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "authelia/authelia",
+      "repository": "authelia/authelia",
+      "slug": "authelia-authelia",
+      "platform": "github",
+      "source_url": "https://github.com/authelia/authelia",
+      "source_version": "be53533b",
+      "content_hash": "51ea663f6592d52fab177366d3724673ff5103b6695c053191210da76e0f666f",
+      "dossier_path": "07_PROJECT_LEARNING/authelia-authelia-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/authelia-authelia-learnings.md",
+      "promoted_rules": [
+        {
+          "number": 15989,
+          "title": "build(deps): update dependency domutils to v4.1.2 [security]",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-26T01:40:25.961Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "rule-15989": {
+      "learning_id": "rule-15989",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15989,
+      "title": "build(deps): update dependency domutils to v4.1.2 [security]",
+      "source_url": "https://github.com/authelia/authelia",
+      "source_version": "be53533b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-26T01:40:25.961Z"
+    },
+    "candidate_directive-build-deps-update-dependency-domutils-to-v4-1-2-security": {
+      "item_id": "candidate_directive-build-deps-update-dependency-domutils-to-v4-1-2-security",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-685G-build-deps-update-dependency-domutils-to-v4-1-2-security.md",
+      "title": "build(deps): update dependency domutils to v4.1.2 [security]",
+      "repository": "authelia-authelia-learnings",
+      "source_version": "HEAD",
+      "content_hash": "31fa9af2e6d64b6126a560f069f1525396231abc2515219050ac9e8f68964f00",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-26T01:40:48.197Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-authelia-authelia-core-invariants": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-authelia-authelia-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-authelia-authelia-technical-construction-intelligence-authelia-authelia-core-inv.md",
+      "title": "Technical Construction Intelligence: authelia/authelia Core Invariants",
+      "repository": "authelia/authelia",
+      "source_version": "be53533b",
+      "content_hash": "0554d9a9f03bb06c12ad31506f0eb3814e9bb75643b1753f7de69bd42ef25811",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-26T01:40:27.214Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-authelia-authelia": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-authelia-authelia",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/authelia-authelia-verification-protocol-empirical-defect-shield-for-authelia-aut.md",
+      "title": "Verification Protocol: Empirical Defect Shield for authelia/authelia",
+      "repository": "authelia/authelia",
+      "source_version": "be53533b",
+      "content_hash": "2824de06857f0bcf7142d4cd02a7db0302c3cf4f6fc6a9eed3a509f5931a23a5",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-26T01:40:27.665Z"
+    },
+    "rule-15990": {
+      "learning_id": "rule-15990",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15990,
+      "title": "use per-region lifecycle locks",
+      "source_url": "https://github.com/GreptimeTeam/greptimedb",
+      "source_version": "cdb8bc03",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-26T01:40:36.387Z"
+    },
+    "candidate_directive-use-per-region-lifecycle-locks": {
+      "item_id": "candidate_directive-use-per-region-lifecycle-locks",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-5ZP2-use-per-region-lifecycle-locks.md",
+      "title": "use per-region lifecycle locks",
+      "repository": "GreptimeTeam/greptimedb",
+      "source_version": "cdb8bc03",
+      "content_hash": "258d193baabffa3a44e44fe2ad6e5878f591fcf4ca05e0ea5c4bb29ed76fa3b3",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-26T01:40:37.239Z"
+    },
+    "candidate_directive-draft-nuc-270-bare-rethrow-in-catch-clauses": {
+      "item_id": "candidate_directive-draft-nuc-270-bare-rethrow-in-catch-clauses",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-6CCG-draft-nuc-270-bare-rethrow-in-catch-clauses.md",
+      "title": "Draft NUC 270 Bare Rethrow in Catch Clauses",
+      "repository": "nucleoidai-nucleoid-learnings",
+      "source_version": "HEAD",
+      "content_hash": "d84dc11319d9a9b6edf27f22e2831d1210f562fb202e8c032a7c9a4ec31640b4",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-26T01:40:53.633Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-authelia-authelia-learnings-core-invariants": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-authelia-authelia-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-authelia-authelia-learnings-technical-construction-intelligence-authelia-autheli.md",
+      "title": "Technical Construction Intelligence: authelia-authelia-learnings Core Invariants",
+      "repository": "authelia-authelia-learnings",
+      "source_version": "HEAD",
+      "content_hash": "87a13166dc859953cbd9bd0661bafd165f8bb5ac6e6a89e04b5ce0b64bdeba83",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-26T01:40:48.567Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-authelia-authelia-learnings": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-authelia-authelia-learnings",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/authelia-authelia-learnings-verification-protocol-empirical-defect-shield-for-au.md",
+      "title": "Verification Protocol: Empirical Defect Shield for authelia-authelia-learnings",
+      "repository": "authelia-authelia-learnings",
+      "source_version": "HEAD",
+      "content_hash": "b66969c5f96beb90253edc09554240b3f75103b9cacdb2d359ab4553ff0d80ea",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-26T01:40:48.956Z"
+    },
+    "candidate_directive-file-engine-use-per-region-lifecycle-locks": {
+      "item_id": "candidate_directive-file-engine-use-per-region-lifecycle-locks",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-6ADW-file-engine-use-per-region-lifecycle-locks.md",
+      "title": "file-engine): use per-region lifecycle locks",
+      "repository": "greptimeteam-greptimedb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "98b37984f731abb20e4b1c88b83c5681097f4571714515ff1e4d3691237d3fce",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-26T01:40:51.093Z"
     }
   },
   "ai-builder-brain": {

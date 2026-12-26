@@ -2,15 +2,15 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-26T01:28:52.685Z",
+  "updated_at": "2026-12-26T01:40:50.581Z",
   "stats": {
-    "total_discovered": 22894,
-    "approved_pending_harvest": 21774,
+    "total_discovered": 22922,
+    "approved_pending_harvest": 21802,
     "harvested_count": 0,
     "rejected_count": 1120,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 21719,
-      "OFFICIAL_DOCUMENTATION": 691,
+      "COMMUNITY_AND_EXPERT": 21746,
+      "OFFICIAL_DOCUMENTATION": 692,
       "STANDARDS_AND_SPECIFICATIONS": 262,
       "ENGINEERING_BLOGS": 16,
       "SECURITY_ADVISORIES": 182,
@@ -495860,6 +495860,622 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/gitoxidelabs-gitoxide-learnings.md",
         "fileName": "gitoxidelabs-gitoxide-learnings.md"
+      }
+    },
+    "SRC-5EA8170C11BB": {
+      "id": "SRC-5EA8170C11BB",
+      "url": "https://github.com/authelia/authelia",
+      "title": "https://github.com/authelia/authelia",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-26T01:40:43.467Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/authelia-authelia-learnings.md",
+        "fileName": "authelia-authelia-learnings.md"
+      }
+    },
+    "SRC-4C2C959EA1FB": {
+      "id": "SRC-4C2C959EA1FB",
+      "url": "https://redirect.github.com/jackc/pgx",
+      "title": "https://redirect.github.com/jackc/pgx",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-26T01:40:43.841Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/authelia-authelia-learnings.md",
+        "fileName": "authelia-authelia-learnings.md"
+      }
+    },
+    "SRC-360162C25CDF": {
+      "id": "SRC-360162C25CDF",
+      "url": "https://developer.mend.io/api/mc/badges/age/go/github.com%2fjackc%2fpgx%2fv5/v5.14.0?slim=true",
+      "title": "https://developer.mend.io/api/mc/badges/age/go/github.com%2fjackc%2fpgx%2fv5/v5.14.0?slim=true",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-26T01:40:44.037Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/authelia-authelia-learnings.md",
+        "fileName": "authelia-authelia-learnings.md"
+      }
+    },
+    "SRC-D849E1B314A2": {
+      "id": "SRC-D849E1B314A2",
+      "url": "https://developer.mend.io/api/mc/badges/confidence/go/github.com%2fjackc%2fpgx%2fv5/v5.13.0/v5.14.0?slim=true",
+      "title": "https://developer.mend.io/api/mc/badges/confidence/go/github.com%2fjackc%2fpgx%2fv5/v5.13.0/v5.14.0?slim=true",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-26T01:40:44.210Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/authelia-authelia-learnings.md",
+        "fileName": "authelia-authelia-learnings.md"
+      }
+    },
+    "SRC-E0AD2E579FE7": {
+      "id": "SRC-E0AD2E579FE7",
+      "url": "https://redirect.github.com/jackc/pgx/compare/v5.13.0...v5.14.0",
+      "title": "https://redirect.github.com/jackc/pgx/compare/v5.13.0...v5.14.0",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-26T01:40:44.396Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/authelia-authelia-learnings.md",
+        "fileName": "authelia-authelia-learnings.md"
+      }
+    },
+    "SRC-FEC84902CFF3": {
+      "id": "SRC-FEC84902CFF3",
+      "url": "https://docs.coderabbit.ai/management/seat-assignment",
+      "title": "https://docs.coderabbit.ai/management/seat-assignment",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "OFFICIAL_DOCUMENTATION",
+      "authorityTier": "AUTHORITATIVE_DOC",
+      "trustScore": 0.92,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-26T01:40:44.564Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/authelia-authelia-learnings.md",
+        "fileName": "authelia-authelia-learnings.md"
+      }
+    },
+    "SRC-873A96997EC4": {
+      "id": "SRC-873A96997EC4",
+      "url": "https://redirect.github.com/isaacs/node-tar",
+      "title": "https://redirect.github.com/isaacs/node-tar",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-26T01:40:44.953Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/authelia-authelia-learnings.md",
+        "fileName": "authelia-authelia-learnings.md"
+      }
+    },
+    "SRC-DE36246F7821": {
+      "id": "SRC-DE36246F7821",
+      "url": "https://renovatebot.com/diffs/npm/tar/8.1.12/8.2.0",
+      "title": "https://renovatebot.com/diffs/npm/tar/8.1.12/8.2.0",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-26T01:40:45.146Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/authelia-authelia-learnings.md",
+        "fileName": "authelia-authelia-learnings.md"
+      }
+    },
+    "SRC-65BFAB34ACC7": {
+      "id": "SRC-65BFAB34ACC7",
+      "url": "https://developer.mend.io/api/mc/badges/age/npm/tar/8.2.0?slim=true",
+      "title": "https://developer.mend.io/api/mc/badges/age/npm/tar/8.2.0?slim=true",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-26T01:40:45.331Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/authelia-authelia-learnings.md",
+        "fileName": "authelia-authelia-learnings.md"
+      }
+    },
+    "SRC-CC075E79133F": {
+      "id": "SRC-CC075E79133F",
+      "url": "https://developer.mend.io/api/mc/badges/confidence/npm/tar/8.1.12/8.2.0?slim=true",
+      "title": "https://developer.mend.io/api/mc/badges/confidence/npm/tar/8.1.12/8.2.0?slim=true",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-26T01:40:45.497Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/authelia-authelia-learnings.md",
+        "fileName": "authelia-authelia-learnings.md"
+      }
+    },
+    "SRC-26B1B87C5826": {
+      "id": "SRC-26B1B87C5826",
+      "url": "https://redirect.github.com/isaacs/node-tar/releases/tag/v8.2.0",
+      "title": "https://redirect.github.com/isaacs/node-tar/releases/tag/v8.2.0",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-26T01:40:45.667Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/authelia-authelia-learnings.md",
+        "fileName": "authelia-authelia-learnings.md"
+      }
+    },
+    "SRC-4837D4980A2F": {
+      "id": "SRC-4837D4980A2F",
+      "url": "https://redirect.github.com/isaacs/node-tar/compare/v8.1.12...v8.2.0",
+      "title": "https://redirect.github.com/isaacs/node-tar/compare/v8.1.12...v8.2.0",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-26T01:40:45.853Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/authelia-authelia-learnings.md",
+        "fileName": "authelia-authelia-learnings.md"
+      }
+    },
+    "SRC-A24981C9ADC8": {
+      "id": "SRC-A24981C9ADC8",
+      "url": "https://redirect.github.com/isaacs/node-tar/commit/6436014",
+      "title": "https://redirect.github.com/isaacs/node-tar/commit/6436014",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-26T01:40:46.019Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/authelia-authelia-learnings.md",
+        "fileName": "authelia-authelia-learnings.md"
+      }
+    },
+    "SRC-79A8B84D9898": {
+      "id": "SRC-79A8B84D9898",
+      "url": "https://redirect.github.com/isaacs/node-tar/commit/ceb7aba",
+      "title": "https://redirect.github.com/isaacs/node-tar/commit/ceb7aba",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-26T01:40:46.192Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/authelia-authelia-learnings.md",
+        "fileName": "authelia-authelia-learnings.md"
+      }
+    },
+    "SRC-B37498BD9DC2": {
+      "id": "SRC-B37498BD9DC2",
+      "url": "https://redirect.github.com/isaacs/node-tar/commit/f259207",
+      "title": "https://redirect.github.com/isaacs/node-tar/commit/f259207",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-26T01:40:46.378Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/authelia-authelia-learnings.md",
+        "fileName": "authelia-authelia-learnings.md"
+      }
+    },
+    "SRC-C0EDD271C097": {
+      "id": "SRC-C0EDD271C097",
+      "url": "https://github.com/authelia/authelia/security/dependabot/331",
+      "title": "https://github.com/authelia/authelia/security/dependabot/331",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-26T01:40:46.546Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/authelia-authelia-learnings.md",
+        "fileName": "authelia-authelia-learnings.md"
+      }
+    },
+    "SRC-7C3817F6BB8A": {
+      "id": "SRC-7C3817F6BB8A",
+      "url": "https://gitlab.com/openid/conformance-suite",
+      "title": "https://gitlab.com/openid/conformance-suite",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-26T01:40:46.717Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/authelia-authelia-learnings.md",
+        "fileName": "authelia-authelia-learnings.md"
+      }
+    },
+    "SRC-9E0DEDCDFF7E": {
+      "id": "SRC-9E0DEDCDFF7E",
+      "url": "https://gitlab.com/openid/conformance-suite/tags/release-v5.3.6",
+      "title": "https://gitlab.com/openid/conformance-suite/tags/release-v5.3.6",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-26T01:40:46.901Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/authelia-authelia-learnings.md",
+        "fileName": "authelia-authelia-learnings.md"
+      }
+    },
+    "SRC-504D84564A34": {
+      "id": "SRC-504D84564A34",
+      "url": "https://gitlab.com/openid/conformance-suite/compare/release-v5.3.5...release-v5.3.6",
+      "title": "https://gitlab.com/openid/conformance-suite/compare/release-v5.3.5...release-v5.3.6",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-26T01:40:47.068Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/authelia-authelia-learnings.md",
+        "fileName": "authelia-authelia-learnings.md"
+      }
+    },
+    "SRC-AD26C37A41BF": {
+      "id": "SRC-AD26C37A41BF",
+      "url": "https://openid.net/wp-content/uploads/2024/09/openid_white_320.png",
+      "title": "https://openid.net/wp-content/uploads/2024/09/openid_white_320.png",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-26T01:40:47.244Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/authelia-authelia-learnings.md",
+        "fileName": "authelia-authelia-learnings.md"
+      }
+    },
+    "SRC-3E1212DC0785": {
+      "id": "SRC-3E1212DC0785",
+      "url": "https://gitlab.com/openid/conformance-suite.git",
+      "title": "https://gitlab.com/openid/conformance-suite.git",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-26T01:40:47.428Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/authelia-authelia-learnings.md",
+        "fileName": "authelia-authelia-learnings.md"
+      }
+    },
+    "SRC-F106A0BF7A99": {
+      "id": "SRC-F106A0BF7A99",
+      "url": "https://github.com/authelia/authelia/security/dependabot/325",
+      "title": "https://github.com/authelia/authelia/security/dependabot/325",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-26T01:40:47.594Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/authelia-authelia-learnings.md",
+        "fileName": "authelia-authelia-learnings.md"
+      }
+    },
+    "SRC-D8B735FB47A9": {
+      "id": "SRC-D8B735FB47A9",
+      "url": "https://github.com/GreptimeTeam/greptimedb/issues/11635",
+      "title": "https://github.com/GreptimeTeam/greptimedb/issues/11635",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-26T01:40:49.681Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/greptimeteam-greptimedb-learnings.md",
+        "fileName": "greptimeteam-greptimedb-learnings.md"
+      }
+    },
+    "SRC-5B8D9A5651A2": {
+      "id": "SRC-5B8D9A5651A2",
+      "url": "https://redirect.github.com/GreptimeTeam/greptimedb/pull/10929",
+      "title": "https://redirect.github.com/GreptimeTeam/greptimedb/pull/10929",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-26T01:40:49.860Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/greptimeteam-greptimedb-learnings.md",
+        "fileName": "greptimeteam-greptimedb-learnings.md"
+      }
+    },
+    "SRC-2067D914160A": {
+      "id": "SRC-2067D914160A",
+      "url": "https://redirect.github.com/GreptimeTeam/greptimedb/pull/11006",
+      "title": "https://redirect.github.com/GreptimeTeam/greptimedb/pull/11006",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-26T01:40:50.022Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/greptimeteam-greptimedb-learnings.md",
+        "fileName": "greptimeteam-greptimedb-learnings.md"
+      }
+    },
+    "SRC-0516DEE81080": {
+      "id": "SRC-0516DEE81080",
+      "url": "https://redirect.github.com/GreptimeTeam/greptimedb/pull/11111",
+      "title": "https://redirect.github.com/GreptimeTeam/greptimedb/pull/11111",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-26T01:40:50.224Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/greptimeteam-greptimedb-learnings.md",
+        "fileName": "greptimeteam-greptimedb-learnings.md"
+      }
+    },
+    "SRC-55D61B9095D6": {
+      "id": "SRC-55D61B9095D6",
+      "url": "https://redirect.github.com/GreptimeTeam/greptimedb/pull/11315",
+      "title": "https://redirect.github.com/GreptimeTeam/greptimedb/pull/11315",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-26T01:40:50.411Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/greptimeteam-greptimedb-learnings.md",
+        "fileName": "greptimeteam-greptimedb-learnings.md"
+      }
+    },
+    "SRC-139C33BF783F": {
+      "id": "SRC-139C33BF783F",
+      "url": "https://redirect.github.com/GreptimeTeam/greptimedb/pull/11375",
+      "title": "https://redirect.github.com/GreptimeTeam/greptimedb/pull/11375",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-26T01:40:50.581Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/greptimeteam-greptimedb-learnings.md",
+        "fileName": "greptimeteam-greptimedb-learnings.md"
       }
     }
   }

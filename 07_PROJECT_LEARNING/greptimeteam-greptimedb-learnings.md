@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/greptimeteam-greptimedb-learnings.md`  
 > **Source**: github ([https://github.com/GreptimeTeam/greptimedb](https://github.com/GreptimeTeam/greptimedb))  
-> **Source Version**: `bf7b3b28`  
+> **Source Version**: `cdb8bc03`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-24T16:11:04.796Z  
+> **Timestamp**: 2026-12-26T01:40:35.200Z  
 > **Learning ID**: `learn-github-greptimeteam-greptimedb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/greptimeteam-greptimedb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/GreptimeTeam/greptimedb](https://github.com/GreptimeTeam/greptimedb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-24T16:11:04.790Z  
+> **Harvest Timestamp**: 2026-12-26T01:40:35.195Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: The open-source observability database. One columnar engine for metrics, logs, and traces, on object storage.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 6919 stars
+- **Stars / Engagement**: 6921 stars
 
 ---
 
@@ -1789,13 +1789,14 @@ mod tests {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #11619** (2026-12-24): **perf(mito2): don't split memtable batches of short series before a merge**
-  *Symptoms*: I hereby agree to the terms of the [GreptimeDB CLA](https://github.com/GreptimeTeam/.github/blob/main/CLA.md).  ## Related issue or discussion  No prior issue. Follow-up to #7225, which added the split.  ## What's changed and what's your intention?  ### Problem  A scan that merges several sources can split their batches by series first, so the merge compares whole batches instead of rows. For memtables it does so whenever they hold fewer than 10,240 series in total, even with one row per series. The merge then handles one tiny batch per series, which costs more than merging the rows.  ### Change  - `should_split_flat_batches_for_merge` splits memtable batches only if the memtables average at least 8 rows per series (`MIN_MEM_SPLIT_ROWS`). - The rules for files are the same.  ### Behavior changes  The rows and their order are the same. Affected scans return fewer, larger batches.  | Case | Before | After | | --- | --- | --- | | Merge of overlapping memtable parts, fewer than 10,240 series, fewer than 8 rows per series, no file that causes a split | split by series | not split | | All other scans | | same as before |  ### Non-goals  - Memtables merged together with files that cause a split. - Files with short series.  ### Verification  - `cargo nextest run -p mito2` and clippy pass. The new test covers both sides of the threshold, the existing series limit, and a range where a file causes the split. - Scan benchmark (not in this PR): release build on macOS arm64, one region, me
+- **Issue #11660** (2026-12-26): **revert(release): retain beta.2 fulltext and OTLP metric behavior**
+  *Symptoms*: I hereby agree to the terms of the [GreptimeDB CLA](https://github.com/GreptimeTeam/.github/blob/main/CLA.md).  ## Related issue or discussion  Part of #11635. [Scope decision](https://github.com/GreptimeTeam/greptimedb/issues/11635#issuecomment-8071442909). Separate from the version bump in #11659.  ## What's changed and what's your intention?  ### Problem  The snapshot in #11652 changes which rows `matches()` returns and replaces Tantivy indexes. The native upgrade cases do not cover beta.2. The snapshot also rejects OTLP metric points with more than 256 distinct scalar labels in one attribute set.  ### Change  Reverse #11440, #11439, #11413, #11326 and #11412 on `release/v1.4` only. The workspace version stays at beta.2 in this PR.  The restored Tantivy reader calls `RowGroupSelection::from_row_ids`. #11586 removed that method after #11412 removed its caller. Restore the method, its two helpers and five tests from beta.2. Keep the unrelated range-selector cleanup.  Review focus:  - `src/mito2/src/read/scan_region.rs`: restore the SeqScan split condition and retain the newer time-range handling. - `src/index/src/fulltext_index`: restore Tantivy readers and writers. `Cargo.lock` restores their dependencies. - `src/servers-api/src/otlp/metrics.rs`: retain scalar conversion without flattening nested attributes. - `json2_fulltext_index.result`: retain the later `RepartitionExec` plan lines.  ### Behavior changes  | Case | Before | After | | --- | --- | --- | | `matches('terror'
 
-- **Issue #11618** (2026-12-24): **fix(promql): pass the layout flag in the native frame planner test**
-  *Symptoms*: I hereby agree to the terms of the [GreptimeDB CLA](https://github.com/GreptimeTeam/.github/blob/main/CLA.md).  ## Related issue or discussion  #11546 and #11569  ## What's changed and what's your intention?  ### Problem  `native_frame_request_plans_an_evaluated_vector` calls the test table provider helper without its new `narthex` argument. The `query` test target fails to compile with E0061.  ### Change  Pass `false` to keep the original table layout. The test still requests an evaluated PromQL series frame and checks the same plan.  ### Verification  - `cargo fmt -p query -- --check` passed. - `cargo nextest run --locked -p query` passed.  ## PR Checklist Please convert it to a draft if some of the following conditions are not met.  - [ ] I have written the necessary rustdoc comments. - [ ] I have added the necessary unit tests and integration tests. - [ ] This PR requires documentation updates. - [ ] API changes are backward compatible. - [ ] Schema or data changes are backward compatible. - [ ] This PR needs to be backported to release branches, and I have added the `backport-<target>` labels (e.g. `backport-v1.3` targets `release/v1.3`).  ## Merge timing  - [ ] Skip nightly merge
+- **Issue #11659** (2026-12-26): **chore(release): bump version to 1.4.0-beta.3**
+  *Symptoms*: I hereby agree to the terms of the [GreptimeDB CLA](https://github.com/GreptimeTeam/.github/blob/main/CLA.md).  ## Related issue or discussion  Part of #11635. Follows #11652.  ## What's changed and what's your intention?  ### Problem  `release/v1.4` still reports `1.4.0-beta.2`. The release workflow rejects a tag that differs from the workspace version.  ### Change  Set the workspace version to `1.4.0-beta.3` and update the 81 local package entries and five qualified `substrait` references in `Cargo.lock`.  ### Verification  - `cargo metadata --locked --no-deps --format-version 1` reports all 81 packages at `1.4.0-beta.3`. - `.github/scripts/create-version.sh` with a simulated tag push returns `v1.4.0-beta.3`. - `taplo fmt --check Cargo.toml` and `git diff --check` passed. - Full Rust tests and Clippy were not run locally.  ## PR Checklist Please convert it to a draft if some of the following conditions are not met.   - [ ] I have written the necessary rustdoc comments. - [ ] I have added the necessary unit tests and integration tests. - [ ] This PR requires documentation updates. - [ ] API changes are backward compatible. - [ ] Schema or data changes are backward compatible. - [ ] This PR needs to be backported to release branches, and I have added the `backport-<target>` labels (e.g. `backport-v1.3` targets `release/v1.3`).  ## Merge timing  - [ ] Skip nightly merge  
   **Post-Mortem & Fix Analysis**:
-  > <!-- pr-open-limit --> > [!WARNING] > @WenyXu has **6** open non-draft pull requests in this repository, over the limit of **5**.  Review is the scarcest resource here. Please land or close some of these before pushing this one forward.  - [PR 10263: docs\(rfc\)\: introduce explicit index build plans](https://redirect.github.com/GreptimeTeam/greptimedb/pull/10263) - [PR 10265: docs\(rfc\)\: propose a sketch reader framework](https://redirect.github.com/GreptimeTeam/greptimedb/pull/10265) - [PR 11575: refactor\(meta\)\: unify datanode and flownode leases](https://redirect.github.com/GreptimeTeam/greptimedb/pull/11575) - [PR 11576: ci\: extend manual O11yBench comparisons for metrics\, logs and traces](https://redirect.github.com/GreptimeTeam/greptimedb/pull/11576) - [PR 11616: fix\(query\)\: refresh stale leader routes before the first batch](https://redirect.github.com/GreptimeTeam/greptimedb/pull/11616)  [View your open pull requests](https://github.com/GreptimeTeam/greptimedb/pulls?q
+  > <!-- pr-open-limit --> > [!WARNING] > @discord9 has **9** open non-draft pull requests in this repository, over the limit of **8**.  Review is the scarcest resource here. Please land or close some of these before pushing this one forward.  - [PR 10929: fix\(mito2\)\: protect in\-flight Narthex artifacts from GC](https://redirect.github.com/GreptimeTeam/greptimedb/pull/10929) - [PR 11006: fix\(perf\)\: report per\-iteration range\-cache hits and misses](https://redirect.github.com/GreptimeTeam/greptimedb/pull/11006) - [PR 11111: feat\(mito2\)\: use regex branches in fulltext OR pruning](https://redirect.github.com/GreptimeTeam/greptimedb/pull/11111) - [PR 11315: fix\(promql\)\: route discovery and Narthex queries to native execution](https://redirect.github.com/GreptimeTeam/greptimedb/pull/11315) - [PR 11375: fix\(mito2\)\: respect unknown file retention for dropped regions](https://redirect.github.com/GreptimeTeam/greptimedb/pull/11375) - [PR 11525: perf\(servers\)\: encode Prometheus 
+  > I recommend reverting five changes from #11652 on `release/v1.4` before tagging beta.3.  - #11412, #11413, #11439 and #11440 change which rows `matches()` returns and replace Tantivy with native postings. The upgrade tests skip beta.2, leaving reads of existing indexes unverified across a rebuild. - #11326 turns nested OTLP metric attributes into labels and can increase series cardinality. The new 256-label limit per attribute set can also reject previously accepted scalar-only writes.  Please keep this PR focused on the version bump and handle the reverts separately. I posted the [release scope proposal](https://github.com/GreptimeTeam/greptimedb/issues/11635#issuecomment-8071442909) in #11635.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1812,917 +1813,1198 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4abbe914` (2026-12-24)
-**Commit Message**: fix(meta-srv): preserve heartbeat leases during leader changes (#11601)
+### Incident Patch 1: `286b383f` (2026-12-25)
+**Commit Message**: fix(file-engine): use per-region lifecycle locks (#11612)
 
-* feat(common-meta): stop starting listeners when leadership changes
+* fix(file-engine): use per-region lifecycle locks
 
-Check the caller’s predicate between callbacks so a listener that has
-already started can finish safely. Keep unconditional notification
-for hosts without an election.
+Signed-off-by: Sisyphus <[REDACTED_EMAIL]>
 
-Signed-off-by: wenyxu <[REDACTED_EMAIL]>
+* test(file-engine): cover region lock cleanup
 
-* fix(meta-srv): admit heartbeats after resetting the leader store
+Signed-off-by: Sisyphus <[REDACTED_EMAIL]>
 
-Reset the shared store in the election loop and expose the current
-term start through Metasrv::leader_since. The first heartbeat only
-clears region reports, preserving leases from concurrent heartbeats.
+* test(file-engine): cancel last queued region lock waiter
 
-Interrupt stale cache loads and resume after missed election events
-so a rapid re-election cannot leave heartbeats blocked indefinitely.
-
-Signed-off-by: wenyxu <[REDACTED_EMAIL]>
-
-* fix(datanode): back off after a rejected heartbeat reconnect
-
-Allow the initial handshake to race leader election. On reconnect,
-check for NotLeader before starting the receiver so a rejected
-stream cannot immediately trigger another attempt.
-
-Reuse the existing retry timer and preserve mailbox and stream
-notification handling.
-
-Signed-off-by: wenyxu <[REDACTED_EMAIL]>
+Signed-off-by: Sisyphus <[REDACTED_EMAIL]>
 
 ---------
 
-Signed-o
+Signed-off-by: Sisyphus <[REDACTED_EMAIL]>
 
-**File**: `src/common/meta/src/leadership_notifier.rs` (modified, +20/-1)
+**File**: `src/file-engine/Cargo.toml` (modified, +1/-0)
 ```diff
-@@ -80,7 +80,15 @@ impl LeadershipChangeNotifier {
+@@ -38,3 +38,4 @@ tokio.workspace = true
+ [dev-dependencies]
+ api.workspace = true
+ common-test-util.workspace = true
++object-store = { workspace = true, features = ["testing"] }
+```
+
+**File**: `src/file-engine/src/engine.rs` (modified, +190/-12)
+```diff
+@@ -14,7 +14,7 @@
  
-     /// Notify all listeners that the node has become a leader.
-     pub async fn notify_on_leader_start(&self) {
-+        self.notify_on_leader_start_while(|| true).await;
-+    }
+ use std::any::Any;
+ use std::collections::HashMap;
+-use std::sync::{Arc, RwLock};
++use std::sync::{Arc, Mutex as StdMutex, RwLock};
+ use std::time::Instant;
+ 
+ use api::region::RegionResponse;
+@@ -37,7 +37,7 @@ use store_api::region_request::{
+     RegionRequest, RegionRequirements,
+ };
+ use store_api::storage::{RegionId, ScanRequest, SequenceNumber};
+-use tokio::sync::Mutex;
++use tokio::sync::{Mutex, OwnedMutexGuard, RwLock as AsyncRwLock, RwLockReadGuard};
+ 
+ use crate::config::EngineConfig;
+ use crate::error::{
+@@ -202,12 +202,18 @@ impl RegionEngine for FileRegionEngine {
+ struct EngineInner {
+     /// All regions opened by the engine.
+     ///
+-    /// Writing to `regions` should also hold the `region_mutex`.
++    /// Writing to `regions` requires the region's lock from `lock_region`, or
++    /// `lifecycle` held exclusively. `region_locks` is never held while waiting
++    /// for a per-region mutex.
+     regions: RwLock<HashMap<RegionId, FileRegionRef>>,
+ 
+-    /// Region mutex is used to protect the operations such as creating/opening/closing
+-    /// a region, to avoid things like opening the same region simultaneously.
+-    region_mutex: Mutex<()>,
++    /// Only held while registering or removing a per-region lock.
++    region_locks: StdMutex<HashMap<RegionId, Arc<Mutex<()>>>>,
 +
-+    /// Checks leadership before each callback and lets a running callback finish.
-+    pub async fn notify_on_leader_start_while(&self, is_leader: impl Fn() -> bool) {
-         for listener in &self.listeners {
-+            if !is_leader() {
-+                break;
-+            }
-             if let Err(err) = listener.on_leader_start().await {
-                 error!(
-                     err;
-@@ -142,9 +150,14 @@ mod tests {
-     #[tokio::test]
-     async fn test_leadership_change_notifier() {
-         let mut notifier = LeadershipChangeNotifier::default();
-+        let first_started = Arc::new(AtomicBool::new(false));
-+        let started = first_started.clone();
-         let listener1 = Arc::new(MockListener {
-             name: "listener1".to_string(),
--            on_leader_start_fn: None,
-+            on_leader_start_fn: Some(Box::new(move || {
-+                started.store(true, Ordering::Relaxed);
-+                Ok(())
-+            })),
-             on_follower_start_fn: None,
-         });
-         let called_on_leader_start = Arc::new(AtomicBool::new(false));
-@@ -172,6 +185,12 @@ mod tests {
-         assert_eq!(listener1.name(), "listener1");
-         assert_eq!(listener2.name(), "listener2");
++    /// Region operations share this lock. Only stop needs exclusive access.
++    ///
++    /// Acquired before any region lock.
++    lifecycle: AsyncRwLock<()>,
  
-+        notifier
-+            .notify_on_leader_start_while(|| !first_started.load(Ordering::Relaxed))
-+            .await;
-+        assert!(first_started.load(Ordering::Relaxed));
-+        assert!(!called_on_leader_start.load(Ordering::Relaxed));
+     object_store: ObjectStore,
+ 
+@@ -218,6 +224,31 @@ struct EngineInner {
+ 
+ type EngineInnerRef = Arc<EngineInner>;
+ 
++struct RegionGuard<'a> {
++    // Release the mutex before checking whether the registration is still in use.
++    _lock: OwnedMutexGuard<()>,
++    _registration: RegionRegistration<'a>,
++}
 +
-         notifier.notify_on_leader_start().await;
-         assert!(!called_on_follower_start.load(Ordering::Relaxed));
-         assert!(called_on_leader_start.load(Ordering::Relaxed));
-```
-
-**File**: `src/datanode/src/heartbeat.rs` (modified, +60/-23)
-```diff
-@@ -40,7 +40,7 @@ use common_telemetry::{debug, error, info, trace, warn};
- use common_workload::DatanodeWorkloadType;
- use meta_client::MetaClientRef;
- use meta_client::client::heartbeat::HeartbeatConfig;
--use meta_client::client::{HeartbeatSender, MetaClient};
-+use meta_client::client::{HeartbeatSender, HeartbeatStream, MetaClient};
- use servers_api::addrs;
- use snafu::{OptionExt as _, ResultExt};
- use tokio::sync::{Notify, mpsc, watch};
-@@ -166,8 +166,28 @@ impl HeartbeatTask {
-         leases_notifier: Option<Arc<Notify>>,
-         quit_signal: Arc<Notify>,
-     ) -> Result<(HeartbeatSender, HeartbeatConfig)> {
--        let client_id = meta_client.id();
--        let (tx, mut rx, config) = meta_client.heartbeat().await.context(MetaClientInitSnafu)?;
-+        let streams = meta_client.heartbeat().await.context(MetaClientInitSnafu)?;
-+        Self::start_streams(
-+            streams,
-+            local_gc_enabled,
-+            running,
-+            handler_executor,
-+            mailbox,
-+            leases_notifier,
-+            quit_signal,
-+        )
-+    }
++/// Removes an idle lock when the operation finishes or a waiter is cancelled.
++struct RegionRegistration<'a> {
++    engine: &'a EngineInner,
++    region_id: RegionId,
++    _running: RwLockReadGuard<'a, ()>,
++}
 +
-+    fn start_streams(
-+        (tx, mut rx, config): (HeartbeatSender, HeartbeatStream, HeartbeatConfig),
-+        local_gc_enabled: bool,
-+        running: Arc<AtomicBool>,
-+        handler_executor: HeartbeatResponseHandlerExecutorRef,
-+        mailbox: MailboxRef,
-+        leases_notifier: Option<Arc<Notify>>,
-+        quit_signal: Arc<Notify>,
-+    ) -> Result<(HeartbeatSender, HeartbeatConfig)> {
-+        let client_id = rx.id();
-         if config.gc_enabled != local_gc_enabled {
-             return error::GcConfigMismatchSnafu {
-                 metasrv_gc_enabled: config.gc_enabled,
-@@ -539,17 +559,25 @@ impl HeartbeatTask {
-                     enqueue_timer.observe_duration();
-                     if let Err(e) = result {
-                         error!(e; "Failed to send heartbeat to metasrv");
--                        match Self::create_streams(
--                            &meta_client,
--                            local_gc_enabled,
--                            running.clone(),
--                            handler_executor.clone(),
--                            mailbox.clone(),
--                            leases_notifier.clone(),
--                            quit_signal.clone(),
--                        )
--                        .await
--                        {
-+                        // Startup can race the first election. On reconnect, a rejected
-+                        // stream would wake the sender again if its receiver started.
-+                        let reconnect = meta_client
-+                            .heartbeat()
-+                            .await
-+                            .context(MetaClientInitSnafu)
-+                            .and_then(|(tx, rx, config)| {
-+                                rx.check_handshake().context(MetaClientInitSnafu)?;
-+                                Self::start_streams(
-+                                    (tx, rx, config),
-+                                    local_gc_enabled,
-+                                    running.clone(),
-+                                    handler_executor.clone(),
-+                                    mailbox.clone(),
-+                                    leases_notifier.clone(),
-+                                    quit_signal.clone(),
-+                                )
-+                            });
-+                        match reconnect {
-                             Ok((new_tx, new_config)) => {
-                                 info!("Reconnected to metasrv, heartbeat config: {}", new_config);
-                                 tx = new_tx;
-@@ -911,7 +939,7 @@ mod tests {
- 
-     #[tokio::test]
-     async fn test_leases_notifier_survives_reconnect() {
--        use std::sync::atomic::AtomicUsize;
-+        use std::sync::Mutex;
- 
-         use api::v1::meta::heartbeat_server::{Heartbeat, HeartbeatServer};
-         use api::v1::meta::{
-@@ -925,11 +953,11 @@ mod tests {
-         use store_api::region_engine::RegionEngine;
-         use tonic::{Request, Response, Status, Streaming};
- 
--        // The first stream acts as a metasrv that has not won the election yet: it answers
--        // the handshake as not leader and aborts. The second one grants the lease on release.
-+        // The server rejects startup and two reconnects before granting the lease.
-+        const RETRY_MS: u64 = 100;
-         struct ReconnectingHeartbeatServer {
-             addr: String,
--            connections: Arc<AtomicUsize>,
-+            connections: Arc<Mutex<Vec<Instant>>>,
-             non_lease_handled: mpsc::UnboundedSender<()>,
-             release_lease: Arc<Notify>,
-         }
-@@ -939,7 +967,7 @@ mod tests {
-                 header: Some(header),
-                 heartbeat_config: Some(api::v1::meta::HeartbeatConfig {
-                     heartbeat_interval_ms: 20,
--                    retry_interval_ms: 20,
-+                    retry_interval_ms: RETRY_MS,
-                
-```
-
-**File**: `src/meta-client/src/client/heartbeat.rs` (modified, +11/-5)
-```diff
-@@ -119,12 +119,14 @@ impl HeartbeatSender {
- pub struct HeartbeatStream {
-     id: Id,
-     stream: Streaming<HeartbeatResponse>,
-+    not_leader: bool,
- }
- 
- impl HeartbeatStream {
--    #[inline]
--    fn new(id: Id, stream: Streaming<HeartbeatResponse>) -> Self {
--        Self { id, stream }
-+    /// Startup may tolerate a rejected handshake, but reconnects must back off.
-+    pub fn check_handshake(&self) -> Result<()> {
-+        ensure!(!self.not_leader, error::NoLeaderSnafu);
-+        Ok(())
-     }
- 
-     #[inline]
-@@ -273,13 +275,17 @@ impl Inner {
-         let config = HeartbeatConfig::from_response(&res);
- 
-         info!(
--            "Handshake successful with Metasrv at {}, received config: {}",
-+            "Heartbeat handshake response from Metasrv at {}, config: {}",
-             leader_addr, config
-         );
- 
-         Ok((
-             HeartbeatSender::new(self.id, self.role, sender),
--            HeartbeatStream::new(self.id, stream),
-+            HeartbeatStream {
-+                id: self.id,
-+                stream,
-+                not_leader: crate::client::util::is_not_leader(&res.header),
-+            },
-             config,
-         ))
-     }
-```
-
-**File**: `src/meta-srv/AGENTS.md` (modified, +5/-1)
-```diff
-@@ -40,7 +40,11 @@ abstraction, election, key encoding, and the DDL manager live in `common-meta`;
-   runs the handler chain in `handler/`; responses carry mailbox messages (DDL
-   results, cache invalidation). Heartbeats rejected by `CheckLeaderHandler` stop
-   before node information or datanode/flownode leases are written to `in_memory`;
--  for admitted heartbeats, `OnLeaderStartHandler` runs before those writes.
-+  the election loop resets `in_memory` before publishing the current term in
-+  `State`. `Metasrv::leader_since` exposes the same admission time to services
-+  using the shared store. On the first admitted heartbeat, `OnLeaderStartHandler`
-+  clears only the leader region registry. Concurrent heartbeats may already
-+  have renewed other nodes' leases in `in_memory`.
-   Datanode statistics collection and flownode remapping share `handler/utils.rs`
-   for per-node address persistence. Datanode address
-   updates retain the statistics handler's per-node ordering. Address epochs are
-```
-
-**File**: `src/meta-srv/src/handler.rs` (modified, +162/-25)
-```diff
-@@ -783,9 +783,7 @@ impl HeartbeatHandlerGroupBuilder {
-         self.add_handler_last(ResponseHeaderHandler);
-         self.add_handler_last(CheckLeaderHandler);
-         self.add_handler_last(OnLeaderStartHandler);
--        // Keep-lease handlers write to the leader-local `in_memory` store, so
--        // they must run after `CheckLeaderHandler` and `OnLeaderStartHandler`
--        // (which resets `in_memory` on leadership start).
-+        // Keep-lease handlers write to the leader-local store after admission.
-         self.add_handler_last(DatanodeKeepLeaseHandler);
-         self.add_handler_last(FlownodeKeepLeaseHandler);
-         self.add_handler_last(ExtractStatHandler);
-@@ -1019,7 +1017,8 @@ mod tests {
-     use common_meta::rpc::store::PutRequest;
-     use common_meta::sequence::SequenceBuilder;
-     use futures::future::poll_immediate;
--    use tokio::sync::mpsc;
-+    use store_api::storage::RegionId;
-+    use tokio::sync::{broadcast, mpsc, watch};
- 
-     use super::{
-         HandleControl, HeartbeatAccumulator, HeartbeatHandler, HeartbeatHandlerGroupBuilder,
-@@ -1031,7 +1030,9 @@ mod tests {
-     use crate::handler::test_utils::TestEnv;
-     use crate::handler::{HeartbeatHandlerGroup, HeartbeatMailbox, Pusher};
-     use crate::key::{DatanodeLeaseKey, FlownodeLeaseKey, LeaseValue};
--    use crate::metasrv::Context;
-+    use crate::metasrv::builder::MetasrvBuilder;
-+    use crate::metasrv::{Context, MetasrvOptions};
-+    use crate::procedure::test_util::new_leader_region;
-     use crate::service::mailbox::{Channel, MailboxReceiver, MailboxRef};
- 
-     #[tokio::test]
-@@ -1597,13 +1598,27 @@ mod tests {
-     }
- 
-     struct TestElection {
-+        is_leader: AtomicBool,
-         in_infancy: AtomicBool,
-+        changes: broadcast::Sender<LeaderChangeMessage>,
-+        stopped: watch::Sender<bool>,
-     }
- 
-     impl TestElection {
-+        async fn wait_for_stop(&self) {
-+            self.stopped
-+                .subscribe()
-+                .wait_for(|stopped| *stopped)
-+                .await
-+                .unwrap();
++impl Drop for RegionRegistration<'_> {
++    fn drop(&mut self) {
++        let mut locks = self.engine.region_locks.lock().unwrap();
++        // Holders and waiters each own a reference in addition to the map's.
++        if let Some(lock) = locks.get(&self.region_id)
++            && Arc::strong_count(lock) == 1
++        {
++            locks.remove(&self.region_id);
 +        }
++    }
++}
 +
-         fn new_leader_in_infancy() -> Self {
-             Self {
-+                is_leader: AtomicBool::new(true),
-                 in_infancy: AtomicBool::new(true),
-+                changes: broadcast::channel(4).0,
-+                stopped: watch::channel(false).0,
-             }
-         }
-     }
-@@ -1613,14 +1628,15 @@ mod tests {
-         type Leader = LeaderValue;
- 
-         fn is_leader(&self) -> bool {
--            true
-+            self.is_leader.load(Ordering::Acquire)
-         }
- 
-         fn in_leader_infancy(&self) -> bool {
-             self.in_infancy.swap(false, Ordering::AcqRel)
-         }
- 
-         async fn register_candidate(&self, _: &MetasrvNodeInfo) -> common_meta::error::Result<()> {
-+            self.wait_for_stop().await;
-             Ok(())
-         }
- 
-@@ -1629,6 +1645,7 @@ mod tests {
-         }
- 
-         async fn campaign(&self) -> common_meta::error::Result<()> {
-+            self.wait_for_stop().await;
-             Ok(())
-         }
- 
-@@ -1640,8 +1657,8 @@ mod tests {
-             Ok(())
-         }
- 
--        fn subscribe_leader_change(&self) -> tokio::sync::broadcast::Receiver<LeaderChangeMessage> {
--            tokio::sync::broadcast::channel(1).1
-+        fn subscribe_leader_change(&self) -> broadcast::Receiver<LeaderChangeMessage> {
-+            self.changes.subscribe()
-         }
+ fn ensure_region_requirements(
+     requirements: RegionRequirements,
+     object_store: &ObjectStore,
+@@ -244,7 +275,8 @@ impl EngineInner {
+     ) -> Self {
+         Self {
+             regions: RwLock::new(HashMap::new()),
+-            region_mutex: Mutex::new(()),
++            region_locks: StdMutex::default(),
++            lifecycle: AsyncRwLock::new(()),
+             object_store,
+             local_file_access,
+             remote_storage_access,
+@@ -269,8 +301,25 @@ impl EngineInner {
+         result.map(RegionResponse::new)
      }
  
-@@ -1672,27 +1689,68 @@ mod tests {
-     async fn test_first_heartbeat_after_leader_election_keeps_lease() {
-         for (role, req, lease_key) in keep_lease_cases() {
-             let expected_addr = req.peer.as_ref().unwrap().addr.clone();
--            let group = HeartbeatHandlerGroupBuilder::new(Pushers::default())
--                .add_default_handlers()
--                .build()
--                .unwrap();
--
--            let mut ctx = TestEnv::new().ctx();
--            ctx.election = Some(Arc::new(TestElection::new_leader_in_infancy()));
--            ctx.in_memory
--                .put(PutRequest {
--                    key: b"stale_key".to_vec(),
--                    value: b"stale_value".to_vec(),
--                    prev_kv: false,
-+            let election = Arc::new(TestElection::new_leader_in_infancy());
-+            let builder = MetasrvBuilder::new()
-+                .options(MetasrvOptions {
-+                    enable_telemetry: false,
-+                    ..Default::default()
-                 })
-+                .election(Some(election.clone()));
-+            let builder = if role == Role::Flownode {
-+                builder.heartbeat_handler(
-+                    HeartbeatHandlerGroupBuilder::new(Pushers::default()).add_default_handlers(),
-+                )
-+            } else {
-+                builder
-+            };
-+            let metasrv = builder.build().await.unwrap();
-+            metasrv.try_start().await.unwrap();
-+            let group = metasrv.handler_group().unwrap();
-+            let ctx = metasrv.new_ctx();
-
++    async fn lock_region(&self, region_id: RegionId) -> RegionGuard<'_> {
++        let registration = RegionRegistration {
++            engine: self,
++            region_id,
++            _running: self.lifecycle.read().await,
++        };
++        let mutex = {
++            let mut locks = self.region_locks.lock().unwrap();
++            locks.entry(region_id).or_default().clone()
++        };
++        let lock = mutex.lock_owned().await;
++        RegionGuard {
++            _lock: lock,
++            _registration: registration,
++        }
++    }
++
+     async fn stop(&self) -> EngineResult<()> {
+-        let _lock = self.region_mutex.lock().await;
++        let _lock = self.lifecycle.write().await;
+         self.regions.write().unwrap().clear();
+         Ok(())
+     }
+@@ -308,7 +357,7 @@ impl EngineInner {
+ 
+         info!("Try to create region, region_id: {}", region_id);
+ 
+-        let _lock = self.region_mutex.lock().await;
++        let _lock = self.lock_region(region_id).await;
+         // Check again after acquiring the lock
+         if self.exists(region_id).await {
+             return Ok(0);
+@@ -341,7 +390,7 @@ impl EngineInner {
+ 
+         info!("Try to open region, region_id: {}", region_id);
+ 
+-        let _lock = self.region_mutex.lock().await;
++        let _lock = self.lock_region(region_id).await;
+         // Check again after acquiring the lock
+         if self.exists(region_id).await {
+             return Ok(0);
+@@ -368,7 +417,7 @@ impl EngineInner {
+         region_id: RegionId,
+         _request: RegionCloseRequest,
+     ) -> EngineResult<AffectedRows> {
+-        let _lock = self.region_mutex.lock().await;
++        let _lock = self.lock_region(region_id).await;
+ 
+         let mut regions = self.regions.write().unwrap();
+         if regions.remove(&region_id).is_some() {
+@@ -389,7 +438,7 @@ impl EngineInner {
+ 
+         info!("Try to drop region, region_id: {}", region_id);
+ 
+-        let _lock = self.region_mutex.lock().await;
++        let _lock = self.lock_region(region_id).await;
+ 
+      
 ```
 
-**File**: `src/meta-srv/src/handler/check_leader_handler.rs` (modified, +3/-3)
+---
+
+### Incident Patch 2: `0bd5c00c` (2026-12-25)
+**Commit Message**: fix: keep writes retryable across rolling restarts (#11606)
+
+* fix(servers): drain in-flight requests before closing regions on shutdown
+
+HttpServer and GrpcServer signalled graceful shutdown and returned at
+once, so standalone and datanode shutdown closed the regions under
+requests that were still running. Wait for the serving task, bounded by
+10 seconds, before returning.
+
+Signed-off-by: Dennis Zhuang <[REDACTED_EMAIL]>
+
+* fix(servers): return 503 for transient region states
+
+RegionNotFound, RegionReadonly and RequestOutdated describe a region
+that is restarting, moving or behind a changed route; return 503 so
+HTTP clients retry instead of dropping the write. mito2 reports a stale
+partition rule as RequestOutdated and a stopping engine as
+StorageUnavailable, both retryable.
+
+Signed-off-by: Dennis Zhuang <[REDACTED_EMAIL]>
+
+* fix(error): treat an unreachable peer as StorageUnavailable
+
+A tonic Unavailable without GreptimeDB headers comes from a datanode or
+metasrv that is down. Map it to StorageUnavailable with a retryable hint
+instead of Internal.
+
+Signed-off-by: Dennis Zhuang <[REDACTED_EMAIL]>
+
+* fix(meta-client): report a missing metasrv leader as retryable StorageUnavailable
+
+
+**File**: `src/client/src/database.rs` (modified, +32/-0)
 ```diff
-@@ -19,6 +19,7 @@ use crate::error::Result;
- use crate::handler::{HandleControl, HeartbeatAccumulator, HeartbeatHandler};
- use crate::metasrv::Context;
+@@ -1347,6 +1347,38 @@ mod tests {
+         let actual: Error = status.into();
  
-+/// Admits heartbeats once the current leader has reset its in-memory state.
- pub struct CheckLeaderHandler;
+         assert!(actual.should_retry());
++        assert_eq!(actual.status_code(), StatusCode::StorageUnavailable);
++        assert_eq!(actual.retry_hint(), RetryHint::Retryable);
++    }
++
++    #[tokio::test]
++    async fn test_connection_dropped_mid_request_is_retryable() {
++        use api::v1::HealthCheckRequest;
++        use api::v1::health_check_client::HealthCheckClient;
++        use tokio::io::AsyncReadExt;
++
++        let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
++        let addr = listener.local_addr().unwrap();
++        // Takes the request and drops the connection without answering, as a peer
++        // process that exits under an in-flight request does.
++        let peer = tokio::spawn(async move {
++            let (mut socket, _) = listener.accept().await.unwrap();
++            let mut buf = [0u8; 4096];
++            let _ = socket.read(&mut buf).await.unwrap();
++            tokio::time::sleep(std::time::Duration::from_millis(100)).await;
++        });
++        let channel = tonic::transport::Endpoint::from_shared(format!("http://{addr}"))
++            .unwrap()
++            .connect_lazy();
++        let status = HealthCheckClient::new(channel)
++            .health_check(HealthCheckRequest {})
++            .await
++            .unwrap_err();
++        peer.await.unwrap();
++
++        let err: Error = status.into();
++        assert_eq!(err.status_code(), StatusCode::StorageUnavailable, "{err:?}");
++        assert_eq!(err.retry_hint(), RetryHint::Retryable, "{err:?}");
+     }
  
- #[async_trait::async_trait]
-@@ -37,13 +38,12 @@ impl HeartbeatHandler for CheckLeaderHandler {
-             return Ok(HandleControl::Continue);
-         };
- 
--        if election.is_leader() {
-+        if crate::state::leader_since(&ctx.state, election).is_some() {
-             return Ok(HandleControl::Continue);
-         }
- 
-         warn!(
--            "A heartbeat was received {:?}, however, since the current node is not the leader,\
--            this heartbeat will be disregarded.",
-+            "Ignoring heartbeat {:?} because this node is not ready to serve as leader",
-             req.header
-         );
- 
+     #[tokio::test]
 ```
 
-**File**: `src/meta-srv/src/handler/on_leader_start_handler.rs` (modified, +5/-4)
+**File**: `src/common/error/src/status_code.rs` (modified, +25/-1)
 ```diff
-@@ -18,6 +18,7 @@ use crate::error::Result;
- use crate::handler::{HandleControl, HeartbeatAccumulator, HeartbeatHandler};
- use crate::metasrv::Context;
+@@ -236,6 +236,25 @@ macro_rules! define_from_tonic_status {
+                         .get(key)
+                         .and_then(|v| String::from_utf8(v.as_bytes().to_vec()).ok())
+                 }
++                // Without a GreptimeDB status, `Unavailable` means the peer was unreachable
++                // or refused the connection, and an `Unknown` transport error means it
++                // dropped the connection mid-request, as a restarting datanode or metasrv does.
++                fn peer_unavailable(e: &tonic::Status) -> bool {
++                    match e.code() {
++                        tonic::Code::Unavailable => true,
++                        tonic::Code::Unknown => {
++                            let mut source = std::error::Error::source(e);
++                            while let Some(err) = source {
++                                if err.is::<tonic::transport::Error>() {
++                                    return true;
++                                }
++                                source = err.source();
++                            }
++                            false
++                        }
++                        _ => false,
++                    }
++                }
+                 let code = metadata_value(&e, $crate::GREPTIME_DB_HEADER_ERROR_CODE)
+                     .and_then(|s| {
+                         if let Ok(code) = s.parse::<u32>() {
+@@ -245,6 +264,7 @@ macro_rules! define_from_tonic_status {
+                         }
+                     })
+                     .unwrap_or_else(|| match e.code() {
++                        _ if peer_unavailable(&e) => StatusCode::StorageUnavailable,
+                         tonic::Code::Cancelled => StatusCode::Cancelled,
+                         tonic::Code::DeadlineExceeded => StatusCode::DeadlineExceeded,
+                         _ => StatusCode::Internal,
+@@ -254,7 +274,11 @@ macro_rules! define_from_tonic_status {
+                     .unwrap_or_else(|| e.message().to_string());
+                 let retry_hint = metadata_value(&e, $crate::GREPTIME_DB_HEADER_ERROR_RETRY_HINT)
+                     .and_then(|s| s.parse().ok())
+-                    .unwrap_or($crate::ext::RetryHint::NonRetryable);
++                    .unwrap_or(if peer_unavailable(&e) {
++                        $crate::ext::RetryHint::Retryable
++                    } else {
++                        $crate::ext::RetryHint::NonRetryable
++                    });
  
-+/// Clears region reports on the first admitted heartbeat of a term.
- pub struct OnLeaderStartHandler;
- 
- #[async_trait::async_trait]
-@@ -38,10 +39,10 @@ impl HeartbeatHandler for OnLeaderStartHandler {
- 
-         if election.in_leader_infancy() {
-             ctx.is_infancy = true;
--            // TODO(weny): Unifies the multiple leader state between Context and Metasrv.
--            // we can't ensure the in-memory kv has already been reset in the outside loop.
--            // We still use heartbeat requests to trigger resetting in-memory kv.
--            ctx.reset_in_memory();
-+            // A heartbeat admitted in the previous term can finish after the election
-+            // loop reset. Clear only region reports here. Concurrent heartbeats
-+            // may already have renewed other nodes' leases in the shared store.
-+            ctx.leader_region_registry.reset();
-         }
- 
-         Ok(HandleControl::Continue)
+                 Self::$Variant {
+                     code,
 ```
 
-**File**: `src/meta-srv/src/handler/test_utils.rs` (modified, +5/-2)
+**File**: `src/datanode/src/region_server.rs` (modified, +1/-1)
 ```diff
-@@ -12,8 +12,8 @@
+@@ -4815,7 +4815,7 @@ mod tests {
+             assert_eq!(response.failures[0].0, failed_index);
+             assert_eq!(
+                 response.failures[0].1.status_code(),
+-                StatusCode::InvalidArguments
++                StatusCode::RequestOutdated
+             );
+             let engine = server
+                 .inner
+```
+
+**File**: `src/meta-client/src/client/procedure.rs` (modified, +34/-1)
+```diff
+@@ -518,7 +518,7 @@ mod tests {
+         CommentObjectType, CommentOnTask, CreatorGrantIntent, DdlTask, QueryContext,
+         SubmitDdlTaskRequest, TriggerReason,
+     };
+-    use common_telemetry::common_error::ext::ErrorExt;
++    use common_telemetry::common_error::ext::{ErrorExt, RetryHint};
+     use common_telemetry::info;
+     use tokio::net::TcpListener;
+     use tokio::sync::mpsc;
+@@ -827,4 +827,37 @@ mod tests {
+ 
+         server_handle.abort();
+     }
++
++    #[tokio::test(flavor = "multi_thread")]
++    async fn test_submit_ddl_task_without_reachable_metasrv_is_retryable() {
++        let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
++        let addr = listener.local_addr().unwrap().to_string();
++        drop(listener);
++
++        let mut client = MetaClientBuilder::new(0, Role::Frontend)
++            .enable_procedure()
++            .build();
++        client.start(&[addr.as_str()]).await.unwrap();
++
++        let err = ProcedureExecutor::submit_ddl_task(
++            &client,
++            ExecutorContext {
++                query_context: Some(QueryContext::default()),
++                ..Default::default()
++            },
++            SubmitDdlTaskRequest::new(DdlTask::new_comment_on(CommentOnTask {
++                catalog_name: "greptime".to_string(),
++                schema_name: "public".to_string(),
++                object_type: CommentObjectType::Table,
++                object_name: "test_table".to_string(),
++                column_name: None,
++                object_id: None,
++                comment: None,
++            })),
++        )
++        .await
++        .unwrap_err();
++        assert_eq!(err.status_code(), StatusCode::StorageUnavailable, "{err:?}");
++        assert_eq!(err.retry_hint(), RetryHint::Retryable, "{err:?}");
++    }
+ }
+```
+
+**File**: `src/meta-client/src/error.rs` (modified, +7/-2)
+```diff
+@@ -161,9 +161,12 @@ impl ErrorExt for Error {
+             | Error::CreateHeartbeatStream { .. }
+             | Error::HeartbeatHandshakeTimeout { .. }
+             | Error::CreateChannel { .. }
+-            | Error::RetryTimesExceeded { .. }
+             | Error::ConvertMetaConfig { .. } => StatusCode::Internal,
+ 
++            // Every retry loop that ends here was looking for a reachable metasrv leader,
++            // as during a metasrv restart or leader election.
++            Error::RetryTimesExceeded { .. } => StatusCode::StorageUnavailable,
++
+             Error::ReadOnlyKvBackend { .. } => StatusCode::Unsupported,
+ 
+             Error::MetaServer { code, .. } => *code,
+@@ -178,7 +181,9 @@ impl ErrorExt for Error {
+     fn retry_hint(&self) -> RetryHint {
+         match self {
+             Error::MetaServer { retry_hint, .. } => *retry_hint,
+-            Error::HeartbeatHandshakeTimeout { .. } => RetryHint::Retryable,
++            Error::HeartbeatHandshakeTimeout { .. } | Error::RetryTimesExceeded { .. } => {
++                RetryHint::Retryable
++            }
+             Error::InvalidResponseHeader { source, .. }
+             | Error::ConvertMetaRequest { source, .. }
+             | Error::ConvertMetaResponse { source, .. }
+```
+
+**File**: `src/metric-engine/src/engine/put.rs` (modified, +2/-2)
+```diff
+@@ -2193,7 +2193,7 @@ mod tests {
+             .await
+             .unwrap_err();
+ 
+-        assert_eq!(err.status_code(), StatusCode::InvalidArguments);
++        assert_eq!(err.status_code(), StatusCode::RequestOutdated);
+     }
+ 
+     #[tokio::test]
+@@ -2235,7 +2235,7 @@ mod tests {
+             )
+             .await
+             .unwrap_err();
+-        assert_eq!(err.status_code(), StatusCode::InvalidArguments);
++        assert_eq!(err.status_code(), StatusCode::RequestOutdated);
+ 
+         let response = env
+             .metric()
+```
+
+**File**: `src/mito2/src/engine.rs` (modified, +1/-1)
+```diff
+@@ -733,7 +733,7 @@ impl MitoEngine {
+     /// containing only visible files leaves the manifest and write-load counter unchanged.
+     ///
+     /// A stale routing version returns `PartitionExprVersionMismatch` with status
+-    /// `InvalidArguments` and the `RetryAfterRouteRefresh` hint.
++    /// `RequestOutdated` and the `RetryAfterRouteRefresh` hint.
+     pub async fn ingest_ssts(
+         &self,
+         region_id: RegionId,
+```
+
+**File**: `src/mito2/src/engine/basic_test.rs` (modified, +1/-1)
+```diff
+@@ -98,7 +98,7 @@ async fn test_engine_new_stop_with_format(flat_format: bool) {
+         .await
+         .unwrap_err();
+     assert!(
+-        matches!(err.status_code(), StatusCode::Internal),
++        matches!(err.status_code(), StatusCode::StorageUnavailable),
+         "unexpected err: {err}"
+     );
+ }
+```
+
+---
+
+### Incident Patch 3: `ccbf52eb` (2026-12-25)
+**Commit Message**: fix(mito2): account for shared Arrow buffers in bulk memtables (#11614)
+
+* fix(mito2): account for shared Arrow buffers in bulk memtables
+
+Track retained allocations across partition splits and merges. Keep charges alive for readers and count decoded values separately for write metrics and flush sizing.
+
+Signed-off-by: luofucong <[REDACTED_EMAIL]>
+
+* fix(mito2): maintain bulk memtable memory totals incrementally
+
+Deduplicate split buffers in region and scan estimates. Include nested list view payloads in decoded sizes and keep lock poisoning behavior consistent.
+
+Signed-off-by: luofucong <[REDACTED_EMAIL]>
+
+* fix(mito2): isolate merge group charges and retain decoded part sizes
+
+Signed-off-by: luofucong <[REDACTED_EMAIL]>
+
+* refactor(mito2): drop redundant bulk part byte counts and check merge pairing
+
+Signed-off-by: luofucong <[REDACTED_EMAIL]>
+
+---------
+
+Signed-off-by: luofucong <[REDACTED_EMAIL]>
+
+**File**: `src/mito2/src/engine/scan_bounds_test.rs` (modified, +52/-0)
+```diff
+@@ -12,6 +12,7 @@
  // See the License for the specific language governing permissions and
  // limitations under the License.
  
--use std::sync::Arc;
++use std::error::Error;
+ use std::sync::Arc;
  use std::sync::atomic::{AtomicUsize, Ordering};
-+use std::sync::{Arc, RwLock};
+ use std::time::{Duration, Instant};
+@@ -53,12 +54,63 @@ use crate::engine::MitoEngine;
+ use crate::engine::MitoEngineBuilder;
+ use crate::manifest::action::RegionEdit;
+ use crate::memtable::KeyValues;
++use crate::memtable::bulk::BulkMemtableBuilder;
++use crate::memtable::time_partition::TimePartitions;
+ use crate::read::scan_region::bounds::scan_version_bounds;
++use crate::region::options::MergeMode;
++use crate::region::version::VersionBuilder;
+ use crate::sst::file::{FileMeta, RegionFileId};
+ use crate::sst::location::sst_file_path;
++use crate::test_util::memtable_util::{build_key_values_with_ts_seq_values, metadata_for_test};
+ use crate::test_util::sst_util::{new_sparse_primary_key, sst_region_metadata_with_encoding};
+ use crate::test_util::{CreateRequestBuilder, TestEnv, flush_region, put_rows, rows_schema};
  
- use common_meta::cache_invalidator::{
-     CacheInvalidator, CacheInvalidatorRef, Context as InvalidationContext, DummyCacheInvalidator,
-@@ -32,6 +32,7 @@ use crate::handler::{HeartbeatMailbox, Pushers};
- use crate::metasrv::Context;
- use crate::service::mailbox::MailboxRef;
- use crate::service::store::cached_kv::LeaderCachedKvBackend;
-+use crate::state::State;
- 
- pub struct TestEnv {
-     in_memory: ResettableKvBackendRef,
-@@ -82,14 +83,16 @@ impl TestEnv {
- 
-     /// Returns a new context for testing.
-     pub fn ctx(&self) -> Context {
-+        let server_addr = "127.0.0.1:0000".to_string();
-         Context {
-             in_memory: self.in_memory.clone(),
-             kv_backend: self.kv_backend.clone(),
-             leader_cached_kv_backend: self.leader_cached_kv_backend.clone(),
--            server_addr: "127.0.0.1:0000".to_string(),
-+            server_addr: server_addr.clone(),
-             meta_peer_client: self.meta_peer_client.clone(),
-             mailbox: self.mailbox.clone(),
-             election: None,
-+            state: Arc::new(RwLock::new(State::leader(server_addr, true))),
-             is_infancy: false,
-             table_metadata_manager: self.table_metadata_manager.clone(),
-             cache_invalidator: self.cache_invalidator.clone(),
-```
-
----
-
-### Incident Patch 2: `e538b1f3` (2026-12-24)
-**Commit Message**: perf(common-cache): fix load pool collapse under many callers (#11598)
-
-* perf(common-cache): bound cache loads with a semaphore
-
-LoadPool collapsed once callers outnumbered its workers plus queue
-slots. Every dequeue woke all blocked callers to race for one slot, and
-workers dequeued one at a time through a shared Mutex<Receiver>.
-
-Spawn one task per load and let it wait on a fair semaphore, so a freed
-slot wakes one waiter and nothing serializes dispatch. The task waits
-rather than the caller, so a paused reader still cannot hold a slot.
-
-A job that calls run() on its own task now runs the nested job inline
-instead of deadlocking when outer jobs hold every slot.
-
-Signed-off-by: Dennis Zhuang <[REDACTED_EMAIL]>
-
-* refactor(mito2): give Narthex cache loads their own concurrency default
-
-The load pool reused DEFAULT_MAX_CONCURRENT_SCAN_FILES, the limit above
-which a scan is rejected. Tuning that limit would also have resized the
-pool. The value stays at 384.
-
-Signed-off-by: Dennis Zhuang <[REDACTED_EMAIL]>
-
-* feat(mito2): scale the default SST meta cache with memory
-
-The auto-sized default stopped at 512MB on any machine with more than
-4GB of memory, and decoded metadata gets half o
-
-**File**: `config/config.md` (modified, +2/-2)
-```diff
-@@ -207,7 +207,7 @@
- | `region_engine.mito.global_write_buffer_size` | String | Auto | Global write buffer size for all regions. If not set, it's default to 1/8 of OS memory with a max limitation of 1GB. |
- | `region_engine.mito.global_write_buffer_reject_size` | String | Auto | Global write buffer size threshold to reject write requests. If not set, it's default to 2 times of `global_write_buffer_size`. |
- | `region_engine.mito.default_region_write_buffer_size` | String | `0` | Default write buffer size for each region. Regions stall at this size and reject writes at twice this size. Setting it to 0 disables both limits unless the table specifies `write_buffer_size`. |
--| `region_engine.mito.sst_meta_cache_size` | String | Auto | Cache size for SST metadata. Setting it to 0 to disable the cache.<br/>If not set, it's default to 1/8 of OS memory with a max limitation of 512MB. |
-+| `region_engine.mito.sst_meta_cache_size` | String | Auto | Cache size for SST metadata. Setting it to 0 to disable the cache.<br/>If not set, it's default to 1/8 of OS memory with a max limitation of 512MB or 1/64 of OS memory, whichever is larger. |
- | `region_engine.mito.vector_cache_size` | String | Auto | Cache size for vectors and arrow arrays. Setting it to 0 to disable the cache.<br/>If not set, it's default to 1/16 of OS memory with a max limitation of 512MB. |
- | `region_engine.mito.page_cache_size` | String | Auto | Cache size for pages of SST row groups. Setting it to 0 to disable the cache.<br/>If not set, it's default to 1/8 of OS memory. |
- | `region_engine.mito.selector_result_cache_size` | String | Auto | Cache size for time series selector (e.g. `last_value()`). Setting it to 0 to disable the cache.<br/>If not set, it's default to 1/16 of OS memory with a max limitation of 512MB. |
-@@ -732,7 +732,7 @@
- | `region_engine.mito.global_write_buffer_size` | String | Auto | Global write buffer size for all regions. If not set, it's default to 1/8 of OS memory with a max limitation of 1GB. |
- | `region_engine.mito.global_write_buffer_reject_size` | String | Auto | Global write buffer size threshold to reject write requests. If not set, it's default to 2 times of `global_write_buffer_size` |
- | `region_engine.mito.default_region_write_buffer_size` | String | `0` | Default write buffer size for each region. Regions stall at this size and reject writes at twice this size. Setting it to 0 disables both limits unless the table specifies `write_buffer_size`. |
--| `region_engine.mito.sst_meta_cache_size` | String | Auto | Cache size for SST metadata. Setting it to 0 to disable the cache.<br/>If not set, it's default to 1/8 of OS memory with a max limitation of 512MB. |
-+| `region_engine.mito.sst_meta_cache_size` | String | Auto | Cache size for SST metadata. Setting it to 0 to disable the cache.<br/>If not set, it's default to 1/8 of OS memory with a max limitation of 512MB or 1/64 of OS memory, whichever is larger. |
- | `region_engine.mito.vector_cache_size` | String | Auto | Cache size for vectors and arrow arrays. Setting it to 0 to disable the cache.<br/>If not set, it's default to 1/16 of OS memory with a max limitation of 512MB. |
- | `region_engine.mito.page_cache_size` | String | Auto | Cache size for pages of SST row groups. Setting it to 0 to disable the cache.<br/>If not set, it's default to 1/8 of OS memory. |
- | `region_engine.mito.selector_result_cache_size` | String | Auto | Cache size for time series selector (e.g. `last_value()`). Setting it to 0 to disable the cache.<br/>If not set, it's default to 1/16 of OS memory with a max limitation of 512MB. |
-```
-
-**File**: `config/datanode.example.toml` (modified, +1/-1)
-```diff
-@@ -642,7 +642,7 @@ auto_flush_interval = "10m"
- #+ default_region_write_buffer_size = "0"
- 
- ## Cache size for SST metadata. Setting it to 0 to disable the cache.
--## If not set, it's default to 1/8 of OS memory with a max limitation of 512MB.
-+## If not set, it's default to 1/8 of OS memory with a max limitation of 512MB or 1/64 of OS memory, whichever is larger.
- ## @toml2docs:none-default="Auto"
- #+ sst_meta_cache_size = "512MB"
- 
-```
-
-**File**: `config/standalone.example.toml` (modified, +1/-1)
-```diff
-@@ -906,7 +906,7 @@ auto_flush_interval = "10m"
- #+ default_region_write_buffer_size = "0"
- 
- ## Cache size for SST metadata. Setting it to 0 to disable the cache.
--## If not set, it's default to 1/8 of OS memory with a max limitation of 512MB.
-+## If not set, it's default to 1/8 of OS memory with a max limitation of 512MB or 1/64 of OS memory, whichever is larger.
- ## @toml2docs:none-default="Auto"
- #+ sst_meta_cache_size = "512MB"
- 
-```
-
-**File**: `src/common/cache/src/cache.rs` (modified, +111/-49)
-```diff
-@@ -20,56 +20,58 @@ use std::time::Duration;
- 
- use futures::FutureExt;
- use futures::future::BoxFuture;
--use tokio::sync::{Mutex, Notify, mpsc};
-+use tokio::sync::Semaphore;
- 
- use crate::metrics::{CacheMetrics, CacheSizeMetric, CacheSizeRegistration};
- 
--/// Bounded workers that drive cache misses independently of downstream readers.
-+type SpawnFn = dyn Fn(BoxFuture<'static, ()>) -> tokio::task::JoinHandle<()> + Send + Sync;
++#[tokio::test]
++async fn test_scan_bounds_counts_shared_dictionary_once() -> Result<(), Box<dyn Error>> {
++    let metadata = metadata_for_test();
++    let partitions = TimePartitions::new(
++        metadata.clone(),
++        Arc::new(BulkMemtableBuilder::new(None, true, MergeMode::LastRow)),
++        0,
++        Some(Duration::from_secs(1)),
++    );
++    let rows = build_key_values_with_ts_seq_values(
++        &metadata,
++        "k".repeat(4096),
++        1,
++        [1000, 2000].into_iter(),
++        [Some(1.0); 2].into_iter(),
++        100,
++    );
++    partitions.write(&rows)?;
++    let version = VersionBuilder::new(metadata, partitions).build();
++    let tables = version.memtables.list_memtables();
++    assert_eq!(2, tables.len());
++    let held = version.memtables.mutable_usage();
++    assert!(
++        tables
++            .iter()
++            .map(|t| t.stats().estimated_bytes)
++            .sum::<usize>()
++            >= held + 4096
++    );
++    let result = scan_version_bounds(
++        &version,
++        &CacheStrategy::Disabled,
++        false,
++        &RegionScanBoundsRequest::default(),
++    )
++    .await;
++    assert_eq!(
++        result.bounds,
++        Some(RegionScanBounds {
++            max_rows: 2,
++            scan_cost_bytes: held as u64
++        })
++    );
++    Ok(())
++}
 +
-+/// Drives cache misses on their own tasks, independently of downstream readers,
-+/// and bounds how many run at once.
- pub struct LoadPool {
--    jobs: mpsc::Sender<BoxFuture<'static, ()>>,
--    space: Arc<Notify>,
-+    permits: Arc<Semaphore>,
-+    spawn: Box<SpawnFn>,
+ fn ts_ms(v: i64) -> Expr {
+     lit(ScalarValue::TimestampMillisecond(Some(v), None))
  }
- 
- impl LoadPool {
--    /// Starts a fixed number of workers and buffers up to one job per worker.
--    /// Dropping the pool closes the queue and lets the workers exit.
-+    /// Creates a pool that runs at most `max_concurrency` jobs at a time.
-+    /// Tasks waiting on the semaphore receive permits in FIFO order.
-     pub fn new(
--        workers: NonZeroUsize,
--        mut spawn: impl FnMut(BoxFuture<'static, ()>) -> tokio::task::JoinHandle<()>,
-+        max_concurrency: NonZeroUsize,
-+        spawn: impl Fn(BoxFuture<'static, ()>) -> tokio::task::JoinHandle<()> + Send + Sync + 'static,
-     ) -> Self {
--        let (jobs, receiver) = mpsc::channel::<BoxFuture<'static, ()>>(workers.get());
--        let receiver = Arc::new(Mutex::new(receiver));
--        let space = Arc::new(Notify::new());
--        for _ in 0..workers.get() {
--            let space = space.clone();
--            let receiver = receiver.clone();
--            spawn(Box::pin(async move {
--                loop {
--                    let job = receiver.lock().await.recv().await;
--                    let Some(job) = job else { break };
--                    space.notify_waiters();
--                    job.await;
--                }
--            }));
-+        Self {
-+            permits: Arc::new(Semaphore::new(max_concurrency.get())),
-+            spawn: Box::new(spawn),
-         }
--        Self { jobs, space }
-     }
- 
--    /// Drives a load until it returns or its caller is dropped. A closed queue
--    /// or lost worker reply lets the caller retry directly from storage.
-+    /// Drives a load until it returns or its caller is dropped. Returns `None` if
-+    /// the job panics or its task is lost, so the caller can retry directly from storage.
-+    ///
-+    /// A job must not wait for another `run` on the same pool, directly or through a
-+    /// task it spawns. Once such jobs hold every permit, none of them can finish.
-     pub async fn run<T: Send + 'static>(
-         &self,
-         job: impl Future<Output = T> + Send + 'static,
-     ) -> Option<T> {
--        let slot = self.reserve().await?;
-+        let job = std::panic::AssertUnwindSafe(job).catch_unwind();
-         let (mut reply, result) = tokio::sync::oneshot::channel();
--        slot.send(
-+        let permits = self.permits.clone();
-+        // The spawned task waits for the permit, not the caller. A fair semaphore
-+        // hands a permit to a waiter before it is polled, so a paused reader waiting
-+        // here would hold the permit without using it.
-+        (self.spawn)(
-             async move {
-+                let load = async move {
-+                    let _permit = permits.acquire_owned().await.ok()?;
-+                    job.await.ok()
-+                };
-                 tokio::select! {
-                     biased;
-                     _ = reply.closed() => {}
--                    output = std::panic::AssertUnwindSafe(job).catch_unwind() => {
--                        if let Ok(value) = output {
-+                    value = load => {
-+                        if let Some(value) = value {
-                             let _ = reply.send(value);
-                         }
-                     }
-@@ -79,25 +81,6 @@ impl LoadPool {
-         );
-         result.await.ok()
-     }
--
--    async fn reserve(&self) -> Option<mpsc::Permit<'_, BoxFuture<'static, ()>>> {
--        loop {
--            // Subscribe before checking capacity so a concurrent dequeue wakes us.
--            // An async channel reservation could grant the only free slot to a
--            // paused reader. Reserve only in the poll that actually submits the job.
--            let space = self.space.notified();
--            match self.jobs.try_reserve() {
--                Ok(slot) => return Some(slot),
--                Err(mpsc::error::TrySendError::Closed(_)) => return None,
--                Err(mpsc::error::TrySendError::Full(_)) => {
--                    tokio::select! {
--                        _ = space => (),
--                        _ = self.jobs.closed() => return None,
--                    }
--                }
--            }
--        }
--    }
- }
- 
- /// Reason for releasing an entry from the cache.
-@@ -303,6 +286,9 @@ where
- #[cfg(test)]
- mod tests {
-     use std::sync::atomic::{AtomicUsize, Ordering};
-+    use 
 ```
 
-**File**: `src/mito2/src/access_layer.rs` (modified, +2/-1)
+**File**: `src/mito2/src/memtable.rs` (modified, +31/-1)
 ```diff
-@@ -1380,7 +1380,8 @@ mod tests {
-                 SstWriteContext {
-                     guard: Some(Arc::new(uncommitted.clone())),
-                     cancellation: Some(cancellation),
--                    ..Default::default()
-+                    #[cfg(feature = "enterprise")]
-+                    remote_write: None,
-                 },
-             )
-             .await;
-```
-
-**File**: `src/mito2/src/cache.rs` (modified, +8/-5)
-```diff
-@@ -1314,6 +1314,9 @@ pub struct CacheManager {
+@@ -39,6 +39,8 @@ use store_api::storage::{ColumnId, RegionId, SequenceNumber, SequenceRange};
+ use crate::config::MitoConfig;
+ use crate::error::{InvalidRegionOptionsSnafu, Result, UnsupportedOperationSnafu};
+ use crate::flush::WriteBufferManagerRef;
++use crate::memtable::bulk::tracked::BatchMemory;
++pub use crate::memtable::bulk::tracked::{Derivation as BulkWriteContext, MemoryUsage};
+ use crate::memtable::bulk::{BulkMemtableBuilder, BulkMemtableConfig, CompactDispatcher};
+ use crate::memtable::time_series::TimeSeriesMemtableBuilder;
+ use crate::metrics::WRITE_BUFFER_BYTES;
+@@ -521,6 +523,25 @@ pub trait Memtable: Send + Sync + fmt::Debug {
+     /// New and forked memtables start unmarked.
+     fn is_possibly_flushed(&self) -> bool;
  
- pub type CacheManagerRef = Arc<CacheManager>;
- 
-+/// Default number of Narthex cache loads that run at once.
-+const DEFAULT_NARTHEX_LOAD_WORKERS: NonZeroUsize = NonZeroUsize::new(384).unwrap();
-+
- /// Internal override, read once when the engine starts its Narthex load pool.
- const NARTHEX_LOAD_WORKERS_ENV: &str = "GREPTIME_NARTHEX_CACHE_LOAD_WORKERS";
- 
-@@ -1324,9 +1327,9 @@ fn narthex_load_workers(value: Option<&str>) -> NonZeroUsize {
-         {
-             return workers;
-         }
--        warn!("Invalid {NARTHEX_LOAD_WORKERS_ENV}={value:?}; using the scan I/O default");
-+        warn!("Invalid {NARTHEX_LOAD_WORKERS_ENV}={value:?}; using {DEFAULT_NARTHEX_LOAD_WORKERS}");
-     }
--    NonZeroUsize::new(crate::config::DEFAULT_MAX_CONCURRENT_SCAN_FILES).unwrap_or(NonZeroUsize::MIN)
-+    DEFAULT_NARTHEX_LOAD_WORKERS
- }
- 
- impl CacheManager {
-@@ -2307,11 +2310,11 @@ mod tests {
- 
-     #[test]
-     fn test_narthex_load_workers() {
--        let default = crate::config::DEFAULT_MAX_CONCURRENT_SCAN_FILES;
--        assert_eq!(narthex_load_workers(None).get(), default);
-+        let default = DEFAULT_NARTHEX_LOAD_WORKERS;
-+        assert_eq!(narthex_load_workers(None), default);
-         assert_eq!(narthex_load_workers(Some("3")).get(), 3);
-         for invalid in ["0", "-1", "many", &usize::MAX.to_string()] {
--            assert_eq!(narthex_load_workers(Some(invalid)).get(), default);
-+            assert_eq!(narthex_load_workers(Some(invalid)), default);
-         }
-     }
- 
-```
-
-**File**: `src/mito2/src/cache/columnar.rs` (modified, +1/-1)
-```diff
-@@ -941,7 +941,7 @@ mod tests {
-     #[tokio::test]
-     async fn lost_worker_reply_retries_metadata_without_caching() {
-         let manager = CacheManager::builder().sst_meta_cache_size(8192).build();
--        // The second load must succeed on the same worker that ran the panicking job.
-+        // The second load needs the only slot back from the panicking job.
-         manager
-             .narthex_load_pool
-             .get_or_init(|| LoadPool::new(std::num::NonZeroUsize::MIN, tokio::spawn));
-```
-
-**File**: `src/mito2/src/config.rs` (modified, +12/-3)
-```diff
-@@ -46,6 +46,9 @@ pub(crate) const DEFAULT_MAX_CONCURRENT_SCAN_FILES: usize = 384;
- const GLOBAL_WRITE_BUFFER_SIZE_FACTOR: u64 = 8;
- /// Use `1/SST_META_CACHE_SIZE_FACTOR` of OS memory size as SST meta cache size in default mode
- const SST_META_CACHE_SIZE_FACTOR: u64 = 8;
-+/// SST meta cache sizes above 512MB are limited to `1/LARGE_SST_META_CACHE_SIZE_FACTOR` of OS memory
-+/// in default mode
-+const LARGE_SST_META_CACHE_SIZE_FACTOR: u64 = 64;
- /// Use `1/PREFILTER_RESULT_CACHE_SIZE_FACTOR` of OS memory size as prefilter result cache size in default mode
- const PREFILTER_RESULT_CACHE_SIZE_FACTOR: u64 = 32;
- /// Use `1/INDEX_METADATA_CACHE_SIZE_FACTOR` of OS memory size as index metadata cache size in default mode
-@@ -457,10 +460,13 @@ impl MitoConfig {
-         // Use 2x of global write buffer size as global write buffer reject size.
-         let global_write_buffer_reject_size = global_write_buffer_size * 2;
-         // Page-index-bearing SST metadata can be much larger than footers alone.
--        // Keep the auto-sized default bounded, but allow a larger warm working set.
-+        // Keep the auto-sized default bounded, but let the bound grow on large machines.
-         let sst_meta_cache_size = cmp::min(
-             sys_memory / SST_META_CACHE_SIZE_FACTOR,
--            ReadableSize::mb(512),
-+            cmp::max(
-+                ReadableSize::mb(512),
-+                sys_memory / LARGE_SST_META_CACHE_SIZE_FACTOR,
-+            ),
-         );
-         let prefilter_result_cache_size = cmp::min(
-             sys_memory / PREFILTER_RESULT_CACHE_SIZE_FACTOR,
-@@ -568,8 +574,11 @@ mod tests {
-         assert_eq!(ReadableSize::mb(128), config.sst_meta_cache_size);
-         assert_eq!(ReadableSize::mb(32), config.prefilter_result_cache_size);
- 
--        config.adjust_buffer_and_cache_size(ReadableSize::gb(64));
-+        config.adjust_buffer_and_cache_size(ReadableSize::gb(32));
-         assert_eq!(ReadableSize::mb(512), config.sst_meta_cache_size);
-+
-+        config.adjust_buffer_and_cache_size(ReadableSize::gb(256));
-+        assert_eq!(ReadableSize::gb(4), config.sst_meta_cache_size);
-         assert_eq!(ReadableSize::mb(128), config.prefilter_result_cache_size);
-     }
- 
-```
-
----
-
-### Incident Patch 3: `e74cfd4d` (2026-12-24)
-**Commit Message**: fix(cli): replace the local snapshot manifest atomically (#11474)
-
-* fix(cli): replace the local snapshot manifest atomically
-
-`export-v2 create` rewrites `manifest.json` before and after every chunk.
-On `file://` the file was truncated and written in place, so a crash during
-the write could leave a manifest that neither a resume nor an import can
-read. Write a temporary file and rename it over the manifest.
-
-Signed-off-by: jeremyhi <[REDACTED_EMAIL]>
-
-* fix(cli): build the manifest rename error context lazily
-
-Signed-off-by: jeremyhi <[REDACTED_EMAIL]>
-
----------
-
-Signed-off-by: jeremyhi <[REDACTED_EMAIL]>
-
-**File**: `src/cli/src/data/snapshot_storage.rs` (modified, +46/-2)
-```diff
-@@ -24,7 +24,7 @@ use async_trait::async_trait;
- use common_datasource::packed_writer::WRITE_BYTES;
- use futures::TryStreamExt;
- use object_store::services::{Azblob, Fs, Gcs, Oss, S3};
--use object_store::util::{with_instrument_layers, with_retry_layers};
-+use object_store::util::{is_object_storage, with_instrument_layers, with_retry_layers};
- use object_store::{
-     AzblobConnection, ErrorKind, GcsConnection, ObjectStore, OssConnection, S3Connection,
- };
-@@ -43,6 +43,9 @@ use crate::data::export_v2::schema::SchemaDefinition;
- use crate::data::export_v2::schema::{SCHEMA_DIR, SCHEMAS_FILE, SchemaSnapshot};
- use crate::data::path::data_dir_for_schema_chunk;
- 
-+/// Temporary file that replaces the manifest on the local file system.
-+const MANIFEST_TMP_FILE: &str = "manifest.json.tmp";
-+
- struct RemoteLocation {
-     bucket_or_container: String,
-     root: String,
-@@ -711,7 +714,19 @@ impl SnapshotStorage for OpenDalStorage {
- 
-     async fn write_manifest(&self, manifest: &Manifest) -> Result<()> {
-         let data = serde_json::to_vec_pretty(manifest).context(ManifestSerializeSnafu)?;
--        self.write_file(MANIFEST_FILE, data).await
-+        if is_object_storage(&self.object_store) {
-+            return self.write_file(MANIFEST_FILE, data).await;
-+        }
-+
-+        // A local write truncates the file first, so an interrupted one would
-+        // leave an unreadable manifest. Renaming replaces it atomically.
-+        self.write_file(MANIFEST_TMP_FILE, data).await?;
-+        self.object_store
-+            .rename(MANIFEST_TMP_FILE, MANIFEST_FILE)
-+            .await
-+            .with_context(|_| StorageOperationSnafu {
-+                operation: format!("rename {} to {}", MANIFEST_TMP_FILE, MANIFEST_FILE),
-+            })
-     }
- 
-     async fn write_schema(&self, schema: &SchemaSnapshot) -> Result<()> {
-@@ -1134,6 +1149,35 @@ mod tests {
-         assert_eq!(loaded.snapshot_id, manifest.snapshot_id);
-     }
- 
-+    #[tokio::test]
-+    async fn test_local_manifest_is_replaced_instead_of_overwritten() {
-+        let dir = tempdir().unwrap();
-+        let storage = make_storage_with_rooted_fs(dir.path());
-+        let mut manifest = Manifest::new_full(
-+            "greptime".to_string(),
-+            vec!["public".to_string()],
-+            TimeRange::unbounded(),
-+            DataFormat::Parquet,
-+        );
-+        storage.write_manifest(&manifest).await.unwrap();
-+
-+        // The link keeps the old file reachable: it changes only if the file is
-+        // written in place.
-+        let old_manifest = dir.path().join("old.json");
-+        std::fs::hard_link(dir.path().join(MANIFEST_FILE), &old_manifest).unwrap();
-+        let old_content = std::fs::read(&old_manifest).unwrap();
-+        // An interrupted write leaves its temporary file behind.
-+        let tmp_manifest = dir.path().join(MANIFEST_TMP_FILE);
-+        std::fs::write(&tmp_manifest, "x".repeat(64 * 1024)).unwrap();
-+
-+        manifest.catalog = "replaced".to_string();
-+        storage.write_manifest(&manifest).await.unwrap();
-+
-+        assert_eq!(std::fs::read(&old_manifest).unwrap(), old_content);
-+        assert_eq!(storage.read_manifest().await.unwrap().catalog, "replaced");
-+        assert!(!tmp_manifest.exists());
++    /// Writes one partition of a batch whose buffers may be shared across partitions.
++    fn write_bulk_partition(
++        &self,
++        part: BulkPart,
++        _source: &mut BulkWriteContext<'_>,
++    ) -> Result<()> {
++        self.write_bulk(part)
 +    }
 +
-     #[tokio::test]
-     async fn test_schema_round_trip() {
-         let dir = tempdir().unwrap();
++    /// Adds installed bytes to the usage of a set of memtables.
++    fn accumulate_memory(&self, usage: &mut MemoryUsage) {
++        usage.bytes += self.stats().estimated_bytes;
++    }
++
++    /// Decoded bytes written, sampled before and after each write to update region metrics.
++    fn decoded_bytes(&self) -> usize {
++        self.stats().decoded_bytes()
++    }
++
+     /// Returns the [MemtableStats] info of Memtable.
+     fn stats(&self) -> MemtableStats;
+ 
+@@ -694,6 +715,15 @@ pub(crate) struct MemoryCharge {
+ }
+ 
+ impl MemoryCharge {
++    /// Transfer part of an existing reservation without changing the write buffer totals.
++    fn split(&mut self, bytes: usize) -> Self {
++        self.bytes -= bytes;
++        Self {
++            tracker: self.tracker.clone(),
++            bytes,
++        }
++    }
++
+     pub(crate) fn bytes(&self) -> usize {
+         self.bytes
+     }
+@@ -913,7 +943,7 @@ pub struct EncodedRange {
+     /// Metadata of the encoded range.
+     pub sst_info: SstInfo,
+     /// Keeps the write buffer charged for `data`.
+-    pub(crate) _charges: Vec<Arc<MemoryCharge>>,
++    pub(crate) _charges: Vec<Arc<BatchMemory>>,
+ }
+ 
+ impl EncodedRange {
+```
+
+**File**: `src/mito2/src/memtable/bulk.rs` (modified, +694/-243)
+```diff
+@@ -19,6 +19,7 @@ pub mod context;
+ pub mod part;
+ pub mod part_reader;
+ mod row_group_reader;
++pub(crate) mod tracked;
+ 
+ use std::collections::{BTreeMap, HashSet};
+ use std::sync::atomic::{AtomicBool, AtomicI64, AtomicU64, AtomicUsize, Ordering};
+@@ -41,7 +42,6 @@ use mito_codec::row_converter::{PrimaryKeyCodec, SortField, build_primary_key_co
+ use rayon::prelude::*;
+ use serde::{Deserialize, Serialize};
+ use serde_with::{DisplayFromStr, serde_as};
+-use snafu::ensure;
+ use store_api::codec::PrimaryKeyEncoding;
+ use store_api::metadata::RegionMetadataRef;
+ use store_api::mito_engine_options::FloatFieldEncoding;
+@@ -52,20 +52,22 @@ use crate::batch_size::{estimate_batch_size, widest_row_group_statistic};
+ use crate::compaction::{
+     Json2RewritePlans, collect_json2_rewrite_plans, rewrite_json2_batch, rewrite_json2_schema,
+ };
+-use crate::error::{Result, UnexpectedSnafu, UnsupportedOperationSnafu};
++use crate::error::{Result, UnsupportedOperationSnafu};
+ use crate::flush::WriteBufferManagerRef;
+ use crate::memtable::bulk::context::BulkIterContext;
+ use crate::memtable::bulk::part::{
+     BulkPart, BulkPartEncodeMetrics, BulkPartEncoder, MultiBulkPart, UnorderedPart,
+     should_prune_bulk_part,
+ };
+ use crate::memtable::bulk::part_reader::BulkPartBatchIter;
++use crate::memtable::bulk::tracked::{BatchMemory, Derivation, MemoryUsage, TrackedRecordBatch};
+ use crate::memtable::stats::WriteMetrics;
+ use crate::memtable::{
+-    AllocTracker, BoxedBatchIterator, BoxedRecordBatchIterator, EncodedBulkPart, EncodedRange,
+-    IterBuilder, KeyValues, MemScanMetrics, MemoryCharge, Memtable, MemtableBuilder, MemtableId,
+-    MemtableRange, MemtableRangeContext, MemtableRanges, MemtableRef, MemtableStats, RangesOptions,
+-    group_by_sequence, partition_expr_references_column, region_partition_holds,
++    AllocTracker, BoxedBatchIterator, BoxedPrimaryKeyIterator, BoxedRecordBatchIterator,
++    EncodedBulkPart, EncodedRange, IterBuilder, KeyValues, MemScanMetrics, Memtable,
++    MemtableBuilder, MemtableId, MemtableRange, MemtableRangeContext, MemtableRanges, MemtableRef,
++    MemtableStats, RangesOptions, group_by_sequence, partition_expr_references_column,
++    region_partition_holds,
+ };
+ use crate::read::flat_dedup::{FlatDedupIterator, FlatLastNonNull, FlatLastRow};
+ use crate::read::flat_merge::FlatMergeIterator;
+@@ -184,18 +186,18 @@ enum MergedPart {
+ /// Result of collecting parts to merge
+ struct CollectedParts {
+     /// Consecutive groups of parts ready for merging.
+-    groups: Vec<Vec<PartToMerge>>,
++    groups: Vec<Vec<BulkPartWrapper>>,
+ }
+ 
+ /// All parts in a bulk memtable.
+ #[derive(Default)]
+ struct BulkParts {
+     /// Unordered small parts.
+     unordered_part: UnorderedPart,
+-    /// Write buffer charges of the parts in `unordered_part`.
+-    unordered_charges: Vec<Arc<MemoryCharge>>,
+     /// All parts (raw and encoded).
+     parts: Vec<BulkPartWrapper>,
++    /// Installed raw and encoded parts, excluding the unordered buffer.
++    usage: MemoryUsage,
+ }
+ 
+ impl BulkParts {
+@@ -207,9 +209,25 @@ impl BulkParts {
+ 
+     /// Returns the charged bytes of the parts this memtable holds.
+     fn held_bytes(&self) -> usize {
+-        let unordered: usize = self.unordered_charges.iter().map(|c| c.bytes()).sum();
+-        let parts: usize = self.parts.iter().map(|w| w.charge.bytes()).sum();
+-        unordered + parts
++        self.usage.bytes + self.unordered_part.estimated_bytes()
++    }
++
++    fn install(&mut self, wrapper: BulkPartWrapper) {
++        self.usage.add(&wrapper.charge);
++        self.parts.push(wrapper);
++    }
++
++    fn replace_merged(&mut self, removed: &HashSet<FileId>, installed: Vec<BulkPartWrapper>) {
++        self.parts.retain(|part| {
++            if removed.contains(&part.file_id()) {
++                self.usage.remove(&part.charge);
++                return false;
++            }
++            true
++        });
++        for part in installed {
++            self.install(part);
++        }
+     }
+ 
+     /// Returns true if there is no part.
+@@ -245,40 +263,22 @@ impl BulkParts {
+             || self.unordered_part.estimated_bytes() > encode_bytes_threshold
+     }
+ 
+-    /// Merges recently buffered small writes so queries concatenate fewer parts.
+-    fn coalesce_unordered(
+-        &mut self,
+-        metadata: &RegionMetadataRef,
+-        alloc_tracker: &Arc<AllocTracker>,
+-    ) -> Result<()> {
+-        let (replaced, size) = self.unordered_part.coalesce_pending(metadata)?;
+-        // Charge the merged part before releasing the replaced charges, so the global
+-        // write buffer never undercounts. Charges are kept one per part.
+-        let charge = Arc::new(alloc_tracker.charge(size));
+-        let kept = self.unordered_charges.len() - replaced;
+-        self.unordered_charges.truncate(kept);
+-        self.unordered_charges.push(charge);
+-        Ok(())
+-    }
+-
+     /// Converts buffered small writes into a sorted part once a threshold is reached.
+     fn seal_unordered(
+     
+```
+
+**File**: `src/mito2/src/memtable/bulk/part.rs` (modified, +418/-64)
+```diff
+@@ -31,9 +31,9 @@ use datafusion_common::pruning::PruningStatistics;
+ use datafusion_expr::utils::expr_to_columns;
+ use datatypes::arrow;
+ use datatypes::arrow::array::{
+-    Array, ArrayRef, BinaryArray, BooleanArray, DictionaryArray, StringDictionaryBuilder,
+-    TimestampMicrosecondArray, TimestampMillisecondArray, TimestampNanosecondArray,
+-    TimestampSecondArray, UInt8Array, UInt32Array, UInt64Array,
++    Array, ArrayData, ArrayRef, BinaryArray, BooleanArray, DictionaryArray, MAX_INLINE_VIEW_LEN,
++    OffsetSizeTrait, StringDictionaryBuilder, TimestampMicrosecondArray, TimestampMillisecondArray,
++    TimestampNanosecondArray, TimestampSecondArray, UInt8Array, UInt32Array, UInt64Array,
+ };
+ use datatypes::arrow::compute::{SortColumn, SortOptions, concat_batches};
+ use datatypes::arrow::datatypes::{
+@@ -67,8 +67,13 @@ use crate::error::{
+ };
+ use crate::memtable::bulk::context::{BulkIterContext, BulkIterContextRef};
+ use crate::memtable::bulk::part_reader::{BatchSource, BulkPartBatchIter, ParquetBulkPartIter};
++use crate::memtable::bulk::tracked::{
++    Derivation, MemoryUsage, TrackedRecordBatch, batches_estimated_size,
++};
+ use crate::memtable::time_series::{ValueBuilder, Values};
+-use crate::memtable::{BoxedRecordBatchIterator, EncodedData, MemScanMetrics, MemtableStats};
++use crate::memtable::{
++    AllocTracker, BoxedRecordBatchIterator, EncodedData, MemScanMetrics, MemtableStats,
++};
+ use crate::region::options::MergeMode;
+ use crate::sst::SeriesEstimator;
+ use crate::sst::file::{FileFormat, NarthexSamplePartMeta, NarthexSamplesMeta};
+@@ -80,7 +85,7 @@ use crate::sst::parquet::{
+     COLUMN_INDEX_TRUNCATE_LENGTH, PARQUET_METADATA_KEY, RowGroupValueBytes, SstInfo,
+     apply_column_compression, apply_float_field_encoding, apply_internal_column_encoding,
+     large_value_fields, max_row_group_decoded_size, max_row_group_uncompressed_size,
+-    skip_statistics, var_len_value_bytes,
++    skip_statistics,
+ };
+ 
+ const INIT_DICT_VALUE_CAPACITY: usize = 8;
+@@ -178,6 +183,14 @@ impl BulkPart {
+         record_batch_estimated_size(&self.batch)
+     }
+ 
++    pub(super) fn retained_size(&self) -> usize {
++        batches_estimated_size(std::slice::from_ref(&self.batch))
++    }
++
++    pub(super) fn decoded_size(&self) -> usize {
++        batch_decoded_size(&self.batch)
++    }
++
+     /// Returns the estimated series count in this BulkPart.
+     /// This is calculated from the dictionary values count of the PrimaryKeyArray.
+     pub fn estimated_series_count(&self) -> usize {
+@@ -192,13 +205,22 @@ impl BulkPart {
+ 
+     /// Creates MemtableStats from this BulkPart.
+     pub fn to_memtable_stats(&self, region_metadata: &RegionMetadataRef) -> MemtableStats {
++        self.stats_with_sizes(region_metadata, self.retained_size(), self.decoded_size())
++    }
++
++    pub(super) fn stats_with_sizes(
++        &self,
++        region_metadata: &RegionMetadataRef,
++        estimated_bytes: usize,
++        decoded_bytes: usize,
++    ) -> MemtableStats {
+         let ts_type = region_metadata.time_index_type();
+         let min_ts = ts_type.create_timestamp(self.min_timestamp);
+         let max_ts = ts_type.create_timestamp(self.max_timestamp);
+ 
+         MemtableStats {
+-            estimated_bytes: self.estimated_size(),
+-            decoded_bytes: None,
++            estimated_bytes,
++            decoded_bytes: Some(decoded_bytes),
+             time_range: Some((min_ts, max_ts)),
+             num_rows: self.num_rows(),
+             num_ranges: 1,
+@@ -402,12 +424,11 @@ pub(crate) const UNORDERED_COMPACT_THRESHOLD: usize = 4096;
+ pub struct UnorderedPart {
+     /// Small bulk parts, each sorted, in no order relative to each other. The first
+     /// `num_coalesced` parts are merges of pushed parts.
+-    parts: Vec<BulkPart>,
++    parts: Vec<TrackedRecordBatch>,
+     num_coalesced: usize,
+     /// Total number of rows across all parts.
+     total_rows: usize,
+-    /// Total estimated uncompressed bytes across all parts.
+-    total_bytes: usize,
++    pub(super) usage: MemoryUsage,
+     /// Minimum timestamp across all parts.
+     min_timestamp: i64,
+     /// Maximum timestamp across all parts.
+@@ -435,7 +456,7 @@ impl UnorderedPart {
+             parts: Vec::new(),
+             num_coalesced: 0,
+             total_rows: 0,
+-            total_bytes: 0,
++            usage: MemoryUsage::default(),
+             min_timestamp: i64::MAX,
+             max_timestamp: i64::MIN,
+             max_sequence: 0,
+@@ -477,7 +498,7 @@ impl UnorderedPart {
+ 
+     /// Returns the total estimated uncompressed bytes across all parts.
+     pub(crate) fn estimated_bytes(&self) -> usize {
+-        self.total_bytes
++        self.usage.bytes
+     }
+ 
+     /// Returns the sequence interval occupied by pending small writes.
+@@ -487,13 +508,22 @@ impl UnorderedPart {
+ 
+     /// Adds a BulkPart to this unordered collection.
+     pub fn push(&mut self, part: BulkPart) {
++        self.push_tracked(TrackedRecordBatch::new(
++            part,
++            &Arc
+```
+
+**File**: `src/mito2/src/memtable/bulk/tracked.rs` (added, +383/-0)
+```diff
+@@ -0,0 +1,383 @@
++// Copyright 2023 Greptime Team
++//
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++//     http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++
++//! Arrow allocations owned by installed parts and pinned by readers.
++//! A derived part keeps only the charges of buffers it reused, never its parents.
++
++use std::collections::{HashMap, hash_map::Entry};
++use std::sync::{Arc, Mutex, Weak};
++
++use datatypes::arrow::array::{Array, ArrayData};
++use datatypes::arrow::record_batch::RecordBatch;
++
++use crate::memtable::bulk::part::{BulkPart, decoded_size};
++use crate::memtable::{AllocTracker, MemoryCharge};
++
++/// A buffer slice has the same base pointer and capacity as its allocation.
++/// Only compare addresses while the corresponding batches are alive.
++type Layout = Vec<(usize, usize)>;
++
++fn collect(data: &ArrayData, layout: &mut Layout) {
++    for buffer in data
++        .buffers()
++        .iter()
++        .chain(data.nulls().map(|n| n.buffer()))
++    {
++        if buffer.capacity() > 0 {
++            layout.push((buffer.data_ptr().addr().get(), buffer.capacity()));
++        }
++    }
++    for child in data.child_data() {
++        collect(child, layout);
++    }
++}
++
++fn inspect(batches: &[RecordBatch], decoded: Option<&mut usize>) -> Layout {
++    let mut layout = Vec::with_capacity(batches.first().map_or(0, RecordBatch::num_columns));
++    let mut decoded = decoded;
++    for column in batches.iter().flat_map(RecordBatch::columns) {
++        let data = column.to_data();
++        collect(&data, &mut layout);
++        if let Some(bytes) = decoded.as_deref_mut() {
++            *bytes += decoded_size(&data);
++        }
++    }
++    layout.sort_unstable();
++    layout.dedup();
++    layout
++}
++
++pub(super) fn batches_estimated_size(batches: &[RecordBatch]) -> usize {
++    inspect(batches, None).iter().map(|e| e.1).sum()
++}
++
++/// Ownership begins after WAL and schema conversion. Raw BulkPart stays usable outside Mito.
++pub(super) struct TrackedRecordBatch {
++    pub(super) part: BulkPart,
++    pub(super) memory: Arc<BatchMemory>,
++}
++
++impl TrackedRecordBatch {
++    pub(super) fn new(
++        part: BulkPart,
++        tracker: &Arc<AllocTracker>,
++        source: &mut Derivation<'_>,
++    ) -> Self {
++        let memory = source.track(std::slice::from_ref(&part.batch), tracker);
++        Self { part, memory }
++    }
++}
++
++/// The set of shared charges at installation never changes. Promotion of
++/// private buffers only affects the lifetime of charges after replacement.
++#[derive(Debug)]
++pub(crate) struct BatchMemory {
++    pub(super) retained: usize,
++    pub(super) decoded: usize,
++    shared: Vec<(usize, Arc<MemoryCharge>)>,
++    partitioned: Vec<(usize, Arc<MemoryCharge>)>,
++    private: Mutex<Private>,
++}
++
++#[derive(Debug)]
++struct Private {
++    charge: MemoryCharge,
++    promoted: Vec<(usize, Arc<MemoryCharge>)>,
++}
++
++impl BatchMemory {
++    fn new(
++        retained: usize,
++        decoded: usize,
++        shared: Vec<(usize, Arc<MemoryCharge>)>,
++        partitioned: Vec<(usize, Arc<MemoryCharge>)>,
++        charge: MemoryCharge,
++    ) -> Arc<Self> {
++        Arc::new(Self {
++            retained,
++            decoded,
++            shared,
++            partitioned,
++            private: Mutex::new(Private {
++                charge,
++                promoted: vec![],
++            }),
++        })
++    }
++
++    pub(super) fn encoded(charge: MemoryCharge) -> Arc<Self> {
++        Self::new(charge.bytes(), 0, vec![], vec![], charge)
++    }
++
++    fn share(&self, id: usize, bytes: usize) -> Arc<MemoryCharge> {
++        if let Ok(i) = self.shared.binary_search_by_key(&id, |e| e.0) {
++            return self.shared[i].1.clone();
++        }
++
++        // Only a merge promoting previously private storage needs synchronization.
++        // Splitting a reservation and publishing its token must be one operation.
++        let mut private = self.private.lock().unwrap_or_else(|e| e.into_inner());
++        match private.promoted.binary_search_by_key(&id, |e| e.0) {
++            Ok(i) => private.promoted[i].1.clone(),
++            Err(i) => {
++                let charge = Arc::new(private.charge.split(bytes));
++                private.promoted.insert(i, (id, charge.clone()));
++                charge
++            }
++        }
++    }
++}
++
++enum Source<'a> {
++    /// The incoming batch is not installed. Charge only what a partition retains.
++    Input(Weak<MemoryCharge>),
++    Installed(&'a BatchMemory),
++}
++
++/// Short-lived index for one split or merge. S
+```
+
+**File**: `src/mito2/src/memtable/time_partition.rs` (modified, +21/-9)
+```diff
+@@ -38,6 +38,7 @@ use store_api::metadata::RegionMetadataRef;
+ use crate::error;
+ use crate::error::{InvalidRequestSnafu, Result};
+ use crate::memtable::bulk::part::{BulkPart, BulkPartConverter};
++use crate::memtable::bulk::tracked::{Derivation, MemoryUsage};
+ use crate::memtable::{KeyValues, MemtableBuilderRef, MemtableId, MemtableRef};
+ use crate::sst::{FlatSchemaOptions, to_flat_sst_arrow_schema};
+ 
+@@ -70,7 +71,11 @@ impl TimePartition {
+     }
+ 
+     /// Write a partial [BulkPart] according to [TimePartition::time_range].
+-    fn write_record_batch_partial(&self, part: &BulkPart) -> Result<()> {
++    fn write_record_batch_partial<'a>(
++        &self,
++        part: &'a BulkPart,
++        source: &mut Option<Derivation<'a>>,
++    ) -> Result<()> {
+         let Some(filtered) = filter_record_batch(
+             part,
+             self.time_range.min_timestamp.value(),
+@@ -79,6 +84,12 @@ impl TimePartition {
+         else {
+             return Ok(());
+         };
++        if filtered.num_rows() < part.num_rows() {
++            return self.memtable.write_bulk_partition(
++                filtered,
++                source.get_or_insert_with(|| Derivation::partition(&part.batch)),
++            );
++        }
+         self.write_record_batch(filtered)
+     }
+ }
+@@ -385,16 +396,17 @@ impl TimePartitions {
+             return matching_parts[0].write_record_batch(part);
+         }
+ 
++        let mut source = None;
+         for matching in matching_parts {
+-            matching.write_record_batch_partial(&part)?
++            matching.write_record_batch_partial(&part, &mut source)?
+         }
+ 
+         for missing in missing_parts {
+             let new_part = {
+                 let mut inner = self.inner.lock().unwrap();
+                 self.get_or_create_time_partition(missing, &mut inner)?
+             };
+-            new_part.write_record_batch_partial(&part)?;
++            new_part.write_record_batch_partial(&part, &mut source)?;
+         }
+         Ok(())
+     }
+@@ -545,11 +557,11 @@ impl TimePartitions {
+     /// Returns memory usage.
+     pub(crate) fn memory_usage(&self) -> usize {
+         let inner = self.inner.lock().unwrap();
+-        inner
+-            .parts
+-            .iter()
+-            .map(|part| part.memtable.stats().estimated_bytes)
+-            .sum()
++        let mut usage = MemoryUsage::default();
++        for part in &inner.parts {
++            part.memtable.accumulate_memory(&mut usage);
++        }
++        usage.bytes
+     }
+ 
+     /// Returns the estimated bytes of the rows once decoded.
+@@ -558,7 +570,7 @@ impl TimePartitions {
+         inner
+             .parts
+             .iter()
+-            .map(|part| part.memtable.stats().decoded_bytes())
++            .map(|part| part.memtable.decoded_bytes())
+             .sum()
+     }
+ 
+```
+
+**File**: `src/mito2/src/memtable/version.rs` (modified, +7/-5)
+```diff
+@@ -25,6 +25,7 @@ use store_api::storage::SequenceNumber;
+ 
+ use crate::error::Result;
+ use crate::memtable::bulk::part::BulkPart;
++use crate::memtable::bulk::tracked::MemoryUsage;
+ use crate::memtable::time_partition::{PartTimeRange, TimePartitions};
+ use crate::memtable::{KeyValues, MemtableBuilderRef, MemtableId, MemtableRef};
+ 
+@@ -180,10 +181,11 @@ impl MemtableVersion {
+ 
+     /// Returns the memory usage of the immutable memtables.
+     pub(crate) fn immutables_usage(&self) -> usize {
+-        self.immutables
+-            .iter()
+-            .map(|(mem, _)| mem.stats().estimated_bytes)
+-            .sum()
++        let mut usage = MemoryUsage::default();
++        for (mem, _) in &self.immutables {
++            mem.accumulate_memory(&mut usage);
++        }
++        usage.bytes
+     }
+ 
+     /// Returns the estimated bytes of the rows in all memtables once decoded. It sizes data
+@@ -193,7 +195,7 @@ impl MemtableVersion {
+             + self
+                 .immutables
+                 .iter()
+-                .map(|(mem, _)| mem.stats().decoded_bytes())
++                .map(|(mem, _)| mem.decoded_bytes())
+                 .sum::<usize>()
+     }
+ 
+```
+
+**File**: `src/mito2/src/read/scan_region/bounds.rs` (modified, +8/-10)
+```diff
+@@ -40,6 +40,7 @@ use store_api::region_engine::{
+ use store_api::storage::ColumnId;
+ 
+ use crate::cache::{CacheStrategy, CachedSstMeta};
++use crate::memtable::MemoryUsage;
+ use crate::read::scan_region::aggr::{AggrFilters, KeyBoundMatch, leftmost_primary_key};
+ use crate::region::version::Version;
+ use crate::sst::FormatType;
+@@ -79,7 +80,7 @@ pub(crate) async fn scan_version_bounds(
+     let pruning_range = parsed.pruning_time_range();
+ 
+     let mut total_rows: u64 = 0;
+-    let mut total_bytes: u64 = 0;
++    let mut usage = MemoryUsage::default();
+ 
+     for memtable in version.memtables.list_memtables() {
+         if !budget.check_deadline() || !budget.consume(1) {
+@@ -110,24 +111,21 @@ pub(crate) async fn scan_version_bounds(
+                 return budget.outcome(None);
+             }
+             if !parsed.is_contradictory() {
+-                let (Ok(mem_rows), Ok(mem_bytes)) = (
+-                    u64::try_from(stats.num_rows),
+-                    u64::try_from(stats.estimated_bytes),
+-                ) else {
++                let Ok(mem_rows) = u64::try_from(stats.num_rows) else {
+                     return budget.outcome(None);
+                 };
+-                let (Some(next_rows), Some(next_bytes)) = (
+-                    total_rows.checked_add(mem_rows),
+-                    total_bytes.checked_add(mem_bytes),
+-                ) else {
++                let Some(next_rows) = total_rows.checked_add(mem_rows) else {
+                     return budget.outcome(None);
+                 };
+                 total_rows = next_rows;
+-                total_bytes = next_bytes;
++                memtable.accumulate_memory(&mut usage);
+             }
+         }
+     }
+ 
++    let Ok(total_bytes) = u64::try_from(usage.bytes) else {
++        return budget.outcome(None);
++    };
+     let files = version
+         .ssts
+         .levels()
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #11619** (2026-12-24): perf(mito2): don't split memtable batches of short series before a merge (@fengjiachun)
-- **PR #11618** (2026-12-24): fix(promql): pass the layout flag in the native frame planner test (@WenyXu)
-- **PR #11609** (2026-12-24): feat(mito): expose merge inputs from serialized picker output (@WenyXu)
-- **PR #11604** (2026-12-24): perf(mito2): convert small writes of a last_non_null batch together (@fengjiachun)
-- **PR #11603** (closed): fix(mito2): keep the first labels for unsorted series candidates (@discord9)
-- **PR #11602** (2026-12-24): fix(promql): resolve native grouping keys against series labels (@discord9)
+- **PR #11660** (2026-12-26): revert(release): retain beta.2 fulltext and OTLP metric behavior (@discord9)
+- **PR #11659** (2026-12-26): chore(release): bump version to 1.4.0-beta.3 (@discord9)
+- **PR #11652** (2026-12-25): chore(release): sync v1.4.0-beta.3 with main at cdb8bc03fe8 (@discord9)
+- **PR #11650** (closed): fix(ddl): normalize storage option keys and values [Backport release/v1.4] (@killme2008)
+- **PR #11649** (2026-12-25): perf(mito2): skip Narthex mask caching for large IN lists (@discord9)
+- **PR #11640** (2026-12-25): ci: cut duplicate runs, slim the merge queue, and gate ready PRs [Backport release/v1.4] (@killme2008)
 
 ---
 
@@ -2742,47 +3024,28 @@ Signed-off-by: jeremyhi <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. meta-srv): preserve heartbeat leases during leader changes
+## X. file-engine): use per-region lifecycle locks
 
 **RULE**:
-When implementing operations in `src/common/meta/src/leadership_notifier.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in GreptimeTeam/greptimedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/file-engine/Cargo.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in GreptimeTeam/greptimedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4abbe914`: meta-srv): preserve heartbeat leases during leader changes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `286b383f`: file-engine): use per-region lifecycle locks. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/common/meta/src/leadership_notifier.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/file-engine/Cargo.toml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        self.notify_on_leader_start_while(|| true).await;
-    }
-
-    /// Checks leadership before each callback and lets a running callback finish.
-    pub async fn notify_on_leader_start_while(&self, is_leader: impl Fn() -> bool) {
-            if !is_leader() {
-                break;
-            }
-        let first_started = Arc::new(AtomicBool::new(false));
-        let started = first_started.clone();
-            on_leader_start_fn: Some(Box::new(move || {
-                started.store(true, Ordering::Relaxed);
-                Ok(())
-            })),
-        notifier
-            .notify_on_leader_start_while(|| !first_started.load(Ordering::Relaxed))
-            .await;
-        assert!(first_started.load(Ordering::Relaxed));
-        assert!(!called_on_leader_start.load(Ordering::Relaxed));
-
+object-store = { workspace = true, features = ["testing"] }
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-            on_leader_start_fn: None,
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4abbe914` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `286b383f` are properly handled with clean fallback behavior.

@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "18ee1411",
+    "sourceVersion": "d954a592",
     "license": "Apache-2.0",
-    "contentHash": "9b6fa7d2e7d6ba9ad04ba28bc82f347a77236d4d0715abe43aba823955639012",
-    "lastHarvestedAt": "2026-12-26T00:50:42.144Z",
+    "contentHash": "13d2591abc30b866b79b8483d9043e1628d424ea2a7ad3b481a2d7def8beb88b",
+    "lastHarvestedAt": "2026-12-26T01:40:38.493Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -5373,10 +5373,10 @@
     "repository": "GreptimeTeam/greptimedb",
     "platform": "github",
     "sourceUrl": "https://github.com/GreptimeTeam/greptimedb",
-    "sourceVersion": "bf7b3b28",
+    "sourceVersion": "cdb8bc03",
     "license": "Apache-2.0",
-    "contentHash": "a233c954cf6d4fe56e15a0727824a57cfaceb1390fd465defb30963de2519d0e",
-    "lastHarvestedAt": "2026-12-24T16:11:06.647Z",
+    "contentHash": "8cf2fed28e723d05cbae3a262c3f449f8cff5970e891af6b16b2255487eb861d",
+    "lastHarvestedAt": "2026-12-26T01:40:36.850Z",
     "learningId": "learn-github-greptimeteam-greptimedb"
   },
   "heroui-inc-heroui-native": {
@@ -15558,5 +15558,15 @@
     "contentHash": "e2044406de717d4396ecedffa21096df2a7d5ff555b5c3047edd16c17e1377e7",
     "lastHarvestedAt": "2026-12-25T21:06:14.962Z",
     "learningId": "learn-huggingface-inclusionai-ling-3-3-flash"
+  },
+  "authelia-authelia": {
+    "repository": "authelia/authelia",
+    "platform": "github",
+    "sourceUrl": "https://github.com/authelia/authelia",
+    "sourceVersion": "be53533b",
+    "license": "Apache-2.0",
+    "contentHash": "51ea663f6592d52fab177366d3724673ff5103b6695c053191210da76e0f666f",
+    "lastHarvestedAt": "2026-12-26T01:40:26.405Z",
+    "learningId": "learn-github-authelia-authelia"
   }
 }

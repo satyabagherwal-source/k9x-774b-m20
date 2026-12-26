@@ -21953,3 +21953,6 @@ Every entry in this ledger must capture:
 | `learn-dom-f-c6777a90` | `project://o2sh-onefetch` | `d81467c8` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/o2sh-onefetch-learnings.md` | 2026-12-26T01:16:40.014Z |
 | `learn-github-gitoxidelabs-gitoxide` | `https://github.com/GitoxideLabs/gitoxide` | `47eca4ec` | Multi-dimensional audit evidence | 2026-12-26T01:28:31.940Z |
 | `learn-github-yugabyte-yugabyte-db` | `https://github.com/yugabyte/yugabyte-db` | `0b88ca45` | Multi-dimensional audit evidence | 2026-12-26T01:28:45.638Z |
+| `learn-github-authelia-authelia` | `https://github.com/authelia/authelia` | `be53533b` | Multi-dimensional audit evidence | 2026-12-26T01:40:26.405Z |
+| `learn-github-greptimeteam-greptimedb` | `https://github.com/GreptimeTeam/greptimedb` | `cdb8bc03` | Multi-dimensional audit evidence | 2026-12-26T01:40:36.850Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `d954a592` | Multi-dimensional audit evidence | 2026-12-26T01:40:38.493Z |

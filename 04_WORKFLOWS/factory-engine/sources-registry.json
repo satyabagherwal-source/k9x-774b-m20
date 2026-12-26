@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-26T01:28:49.706Z",
-    "lastVerified": "2026-12-26T01:28:49.706Z",
+    "lastChecked": "2026-12-26T01:40:43.101Z",
+    "lastVerified": "2026-12-26T01:40:43.101Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -292,12 +292,12 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-26T00:50:39.361Z",
-    "lastVerified": "2026-12-26T00:50:39.361Z",
+    "lastChecked": "2026-12-26T01:40:36.657Z",
+    "lastVerified": "2026-12-26T01:40:36.657Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "9b6fa7d2e7d6ba9ad04ba28bc82f347a77236d4d0715abe43aba823955639012",
+    "contentHash": "13d2591abc30b866b79b8483d9043e1628d424ea2a7ad3b481a2d7def8beb88b",
     "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
@@ -594,9 +594,9 @@
   "hashicorp-boundary": {
     "name": "boundary",
     "officialUrl": "https://github.com/hashicorp/boundary",
-    "lastChecked": "2026-12-25T18:49:08.826Z",
+    "lastChecked": "2026-12-26T01:40:27.161Z",
     "revisionIdentifier": "eeb38a1a",
-    "lastVerified": "2026-12-25T18:49:08.826Z"
+    "lastVerified": "2026-12-26T01:40:27.161Z"
   },
   "qdrant-qdrant": {
     "name": "qdrant",
@@ -5696,12 +5696,12 @@
     "officialUrl": "https://github.com/GreptimeTeam/greptimedb",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-24T16:11:04.790Z",
-    "lastVerified": "2026-12-24T16:11:04.790Z",
+    "lastChecked": "2026-12-26T01:40:35.195Z",
+    "lastVerified": "2026-12-26T01:40:35.195Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-greptimeteam-greptimedb",
-    "contentHash": "a233c954cf6d4fe56e15a0727824a57cfaceb1390fd465defb30963de2519d0e",
+    "contentHash": "8cf2fed28e723d05cbae3a262c3f449f8cff5970e891af6b16b2255487eb861d",
     "promotedRulesCount": 1,
     "recentFixesCount": 9,
     "closedIssuesCount": 2,
@@ -6287,12 +6287,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "open-policy-agent-opa": {
-    "name": "open-policy-agent/opa",
+    "name": "opa",
     "officialUrl": "https://github.com/open-policy-agent/opa",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-24T18:49:31.843Z",
-    "lastVerified": "2026-12-24T18:49:31.843Z",
+    "lastChecked": "2026-12-26T01:40:24.548Z",
+    "lastVerified": "2026-12-26T01:40:24.548Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-open-policy-agent-opa",
@@ -6301,7 +6301,8 @@
     "recentFixesCount": 3,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "229de473"
   },
   "vespa-engine-vespa": {
     "name": "vespa-engine/vespa",
@@ -10042,5 +10043,36 @@
     "lastChecked": "2026-12-26T01:28:22.568Z",
     "revisionIdentifier": "9cdc4556",
     "lastVerified": "2026-12-26T01:28:22.568Z"
+  },
+  "sundios-seo-dashboard": {
+    "name": "SEO-Dashboard",
+    "officialUrl": "https://github.com/sundios/SEO-Dashboard",
+    "lastChecked": "2026-12-26T01:40:19.351Z",
+    "revisionIdentifier": "8ca76eb6",
+    "lastVerified": "2026-12-26T01:40:19.351Z"
+  },
+  "mikepenz-multiplatform-markdown-renderer": {
+    "name": "multiplatform-markdown-renderer",
+    "officialUrl": "https://github.com/mikepenz/multiplatform-markdown-renderer",
+    "lastChecked": "2026-12-26T01:40:21.898Z",
+    "revisionIdentifier": "b179b6c7",
+    "lastVerified": "2026-12-26T01:40:21.898Z"
+  },
+  "authelia-authelia": {
+    "name": "authelia/authelia",
+    "officialUrl": "https://github.com/authelia/authelia",
+    "sourceType": "github",
+    "technology": "Go",
+    "lastChecked": "2026-12-26T01:40:24.591Z",
+    "lastVerified": "2026-12-26T01:40:24.591Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-authelia-authelia",
+    "contentHash": "51ea663f6592d52fab177366d3724673ff5103b6695c053191210da76e0f666f",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 30,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   }
 }

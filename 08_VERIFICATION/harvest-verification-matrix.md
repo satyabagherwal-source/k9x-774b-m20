@@ -21920,3 +21920,6 @@
 | `CYCLE-2026-12-26-PROJ-EVOLVE` | `2026-12-26T01:16:40.014Z` | `o2sh-onefetch` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-F-C6777A90` [Domain F] | Yes (`2a6b57fe...`) |
 | `CYCLE-20261226-QG1R` | `2026-12-26T01:28:31.935Z` | `GitoxideLabs/gitoxide` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15987` | Yes (`701a4a06...`) |
 | `CYCLE-20261226-QQMA` | `2026-12-26T01:28:45.634Z` | `yugabyte/yugabyte-db` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15988` | Yes (`4811958e...`) |
+| `CYCLE-20261226-5RC1` | `2026-12-26T01:40:26.401Z` | `authelia/authelia` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15989` | Yes (`51ea663f...`) |
+| `CYCLE-20261226-5ZE5` | `2026-12-26T01:40:36.845Z` | `GreptimeTeam/greptimedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15990` | Yes (`8cf2fed2...`) |
+| `CYCLE-20261226-60NT` | `2026-12-26T01:40:38.489Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15991` | Yes (`13d2591a...`) |
