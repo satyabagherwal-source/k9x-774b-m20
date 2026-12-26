@@ -21963,3 +21963,5 @@ Every entry in this ledger must capture:
 | `learn-dom-d-4b9a7362` | `project://bee-san-ciphey` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/bee-san-ciphey-learnings.md` | 2026-12-26T02:30:11.747Z |
 | `learn-huggingface-ista-daslab-nemochonk-nano-95b-a7b-preview-gsq-rco-gguf` | `https://huggingface.co/ISTA-DASLab/NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-GGUF` | `hf-ista-da` | Multi-dimensional audit evidence | 2026-12-26T02:45:58.545Z |
 | `learn-github-joreilly-confetti` | `https://github.com/joreilly/Confetti` | `87600348` | Multi-dimensional audit evidence | 2026-12-26T02:46:09.465Z |
+| `learn-github-envoyproxy-envoy` | `https://github.com/envoyproxy/envoy` | `3354616d` | Multi-dimensional audit evidence | 2026-12-26T03:39:16.701Z |
+| `learn-github-ytsaurus-ytsaurus` | `https://github.com/ytsaurus/ytsaurus` | `08f662e7` | Multi-dimensional audit evidence | 2026-12-26T03:39:24.056Z |

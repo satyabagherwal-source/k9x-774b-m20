@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261223-0NI5",
-    "timestamp": "2026-12-23T19:29:12.701Z",
-    "repository": "tursodatabase/turso",
-    "learningId": "learn-github-tursodatabase-turso",
-    "contentHash": "db99342ab8d36a96b6aa5b5c7df4e0351dd1491c0232227642246e8577907ab5",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261223-I2UP",
-    "timestamp": "2026-12-23T19:42:45.745Z",
-    "repository": "Contrastive-LM/CLM-v0.1-8B",
-    "learningId": "learn-huggingface-contrastive-lm-clm-v0-1-8b",
-    "contentHash": "f164fbe678eca850d5ccb09b8dfd908f5bc581ff285cd01c271975f706c27c90",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261223-I5H4",
     "timestamp": "2026-12-23T19:42:49.144Z",
     "repository": "codewhale-hq/Codewhale",
@@ -7490,6 +7460,36 @@
     "repository": "joreilly/Confetti",
     "learningId": "learn-github-joreilly-confetti",
     "contentHash": "35319feaed41268dc1a396a416a9c00bafa102b5050ccba4d215cb359cd2cebe",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261226-EL3S",
+    "timestamp": "2026-12-26T03:39:16.696Z",
+    "repository": "envoyproxy/envoy",
+    "learningId": "learn-github-envoyproxy-envoy",
+    "contentHash": "2b6ffb1c4347065604124489a39cd383c5d5040b73078eff1ca56839cbbf8e1f",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261226-EQS2",
+    "timestamp": "2026-12-26T03:39:24.050Z",
+    "repository": "ytsaurus/ytsaurus",
+    "learningId": "learn-github-ytsaurus-ytsaurus",
+    "contentHash": "986e390abfc4fb02e2f0a7b146546552806411f4a8b0623eaed4d6f4fe2c4dc2",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

@@ -21930,3 +21930,5 @@
 | `CYCLE-2026-12-26-PROJ-EVOLVE` | `2026-12-26T02:30:11.747Z` | `bee-san-ciphey` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-4B9A7362` [Domain D] | Yes (`3994705c...`) |
 | `CYCLE-20261226-I1E2` | `2026-12-26T02:45:58.538Z` | `ISTA-DASLab/NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ista-daslab-nemochonk-nano-95b-a7b-preview-gsq-rco-gguf-learnings.md` | Yes (`c9fd9c85...`) |
 | `CYCLE-20261226-I9TF` | `2026-12-26T02:46:09.459Z` | `joreilly/Confetti` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15995` | Yes (`35319fea...`) |
+| `CYCLE-20261226-EL3S` | `2026-12-26T03:39:16.696Z` | `envoyproxy/envoy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15996` | Yes (`2b6ffb1c...`) |
+| `CYCLE-20261226-EQS2` | `2026-12-26T03:39:24.050Z` | `ytsaurus/ytsaurus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15997` | Yes (`986e390a...`) |

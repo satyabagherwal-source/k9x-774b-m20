@@ -4,24 +4,24 @@
 {
   "source_repository": "ytsaurus/ytsaurus",
   "source_url": "https://github.com/ytsaurus/ytsaurus",
-  "source_version": "6beda50d",
+  "source_version": "08f662e7",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-24T17:33:51.820Z",
+  "timestamp": "2026-12-26T03:39:24.534Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-ytsaurus-ytsaurus",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [ytsaurus/ytsaurus](https://github.com/ytsaurus/ytsaurus) (Revision: `6beda50d`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-24T17:33:51.820Z`  
+> **Provenance**: Harvested from [ytsaurus/ytsaurus](https://github.com/ytsaurus/ytsaurus) (Revision: `08f662e7`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-26T03:39:24.534Z`  
 > **Learning ID**: `learn-github-ytsaurus-ytsaurus`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 61%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 74%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from ytsaurus/ytsaurus:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/ytsaurus-ytsaurus-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ytsaurus/ytsaurus](https://github.com/ytsaurus/ytsaurus))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-24T17:33:48.925Z  
+> **Harvest Timestamp**: 2026-12-26T03:39:22.023Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1209,423 +1209,891 @@ private:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b5577818` (2026-12-24)
-**Commit Message**: [yt/go] YT-25644 Fix retries of ExecTx and cross-cell CopyNode and MoveNode
+### Incident Patch 1: `1fec15ca` (2026-12-25)
+**Commit Message**: YQL-21910: Fix DyNumber precision and exponent validation
 
-* Changelog entry
-Type: fix
-Component: go-sdk
+#### Fix DyNumber precision and exponent validation ✎
 
-Fix retries of cross-cell `CopyNode` and `MoveNode`, and keep the parent transaction when `StartTxOptions` are reused, including in `ExecTx` retries.
-commit_hash:f4a86ca6eae4db1520aa1d1d2a35b5e6dbff0173
+Rewrite the decimal-string parsing and encoding logic to correctly enforce the 38-digit mantissa precision limit, where zeros only count toward the precision once a nonzero digit has been encountered. Exponent parsing now uses a 64-bit integer and validates the final effective power directly against the supported range, preventing overflow issues with extreme exponents. The binary encoding is now generated using a fixed-size buffer, and redundant dependencies have been removed from the build configuration.
 
-**File**: `yt/go/yt/integration/transaction_test.go` (modified, +7/-0)
+<a href="https://nda.ya.ru/t/qa0kX64r7DqvtN"><font size="2">Autodescription by Yandex Code Assistant</font></a>
+commit_hash:abea66ef8c63a2545fb03cef0859688caee90edc
+
+**File**: `yql/essentials/types/dynumber/dynumber.cpp` (modified, +82/-187)
 ```diff
-@@ -201,6 +201,13 @@ func (s *Suite) TestNestedTransactions(ctx context.Context, t *testing.T, yc yt.
- 	ok, err = yc.NodeExists(ctx, p, nil)
- 	require.NoError(t, err)
- 	require.False(t, ok)
-+
-+	options := &yt.StartTxOptions{TransactionOptions: &yt.TransactionOptions{TransactionID: rootTx.ID()}}
-+	tx, err := yc.BeginTx(ctx, options)
-+	require.NoError(t, err)
-+	_, err = tx.BeginTx(ctx, options)
-+	require.NoError(t, err)
-+	require.Equal(t, rootTx.ID(), options.TransactionID)
- }
+@@ -1,14 +1,81 @@
+ #include "dynumber.h"
  
- func (s *Suite) TestExecTx_retries(ctx context.Context, t *testing.T, yc yt.Client) {
-```
-
-**File**: `yt/go/yt/internal/httpclient/client.go` (modified, +5/-5)
-```diff
-@@ -438,15 +438,14 @@ func (c *httpClient) doInTx(ctx context.Context, call *internal.Call) (res *inte
- 		panic("doInTx: params has no TransactionOptions()")
- 	}
- 
--	var txOpts yt.TransactionOptions
--	if *params.TransactionOptions() != nil {
--		txOpts = **params.TransactionOptions()
--	}
-+	// The command puts its own transaction into params, but a retry must start from the same parent.
-+	parent := *params.TransactionOptions()
-+	defer func() { *params.TransactionOptions() = parent }()
- 
- 	ctx, cancel := context.WithCancel(ctx)
- 	defer cancel()
- 
--	tx, err := c.BeginTx(ctx, &yt.StartTxOptions{TransactionOptions: &txOpts})
-+	tx, err := c.BeginTx(ctx, &yt.StartTxOptions{TransactionOptions: parent})
- 	if err != nil {
- 		return nil, err
- 	}
-@@ -455,6 +454,7 @@ func (c *httpClient) doInTx(ctx context.Context, call *internal.Call) (res *inte
- 	commandCall.DisableRetries = true
- 	res, err = tx.(*internal.TxInterceptor).Invoke(ctx, &commandCall)
- 	if err != nil {
-+		_ = tx.Abort()
- 		return
- 	}
- 
-```
-
-**File**: `yt/go/yt/internal/rpcclient/client.go` (modified, +7/-0)
-```diff
-@@ -19,6 +19,7 @@ import (
- 	"go.ytsaurus.tech/library/go/core/xerrors"
- 	"go.ytsaurus.tech/yt/go/bus"
- 	"go.ytsaurus.tech/yt/go/compression"
-+	"go.ytsaurus.tech/yt/go/guid"
- 	"go.ytsaurus.tech/yt/go/proto/client/api/rpc_proxy"
- 	"go.ytsaurus.tech/yt/go/proto/core/misc"
- 	"go.ytsaurus.tech/yt/go/ypath"
-@@ -414,6 +415,7 @@ func (c *client) invoke(
- }
- 
- type requestWithTransactionalOptions interface {
-+	TransactionalRequest
- 	GetTransactionalOptions() *rpc_proxy.TTransactionalOptions
- }
- 
-@@ -440,6 +442,8 @@ func (c *client) invokeInTx(
- 		txOpts.SuppressTransactionCoordinatorSync = protoTxOpts.GetSuppressTransactionCoordinatorSync()
- 		txOpts.SuppressUpstreamSync = protoTxOpts.GetSuppressUpstreamSync()
- 	}
-+	// The command puts its own transaction into the request, but a retry must start from the same parent.
-+	defer req.SetTxOptions(&TransactionOptions{TransactionOptions: txOpts})
- 
- 	ctx, cancel := context.WithCancel(ctx)
- 	defer cancel()
-@@ -450,8 +454,11 @@ func (c *client) invokeInTx(
- 	}
- 
- 	commandCall := *call
-+	// Otherwise a late response to a failed attempt is taken for the response to the next one.
-+	commandCall.CallID = guid.New()
- 	commandCall.DisableRetries = true
- 	if err := tx.(*TxInterceptor).Invoke(ctx, &commandCall, rsp, opts...); err != nil {
-+		_ = tx.Abort()
- 		return err
- 	}
- 
-```
-
-**File**: `yt/go/yt/internal/rpcclient/tx.go` (modified, +5/-11)
-```diff
-@@ -51,17 +51,13 @@ func BeginTx(
- 	config *yt.Config,
- 	opts *yt.StartTxOptions,
- ) (yt.Tx, error) {
--	if opts == nil {
--		opts = &yt.StartTxOptions{}
--	}
+-#include <library/cpp/containers/stack_vector/stack_vec.h>
 -
--	updatedOptions := *opts
-+	opts = internal.CopyStartTxOptions(opts)
- 	if opts.Timeout == nil {
- 		txTimeout := yson.Duration(config.GetTxTimeout())
--		updatedOptions.Timeout = &txTimeout
-+		opts.Timeout = &txTimeout
- 	}
+ #include <util/string/cast.h>
+ #include <util/string/builder.h>
+-#include <util/stream/buffer.h>
+-#include <util/stream/format.h>
++#include <array>
  
--	txID, err := e.StartTx(ctx, &updatedOptions)
-+	txID, err := e.StartTx(ctx, opts)
- 	if err != nil {
- 		return nil, err
- 	}
-@@ -71,7 +67,7 @@ func BeginTx(
- 		pingOpts.TransactionID = yt.TxID{}
- 	}
+ namespace NKikimr::NDyNumber {
  
--	tx, err := newTx(ctx, e, log, stop, config, txID, time.Duration(*updatedOptions.Timeout), pingOpts)
-+	tx, err := newTx(ctx, e, log, stop, config, txID, time.Duration(*opts.Timeout), pingOpts)
- 	if err != nil {
- 		return nil, err
- 	}
-@@ -158,9 +154,7 @@ func (t *TxInterceptor) BeginTx(
- 		return
- 	}
++namespace {
++constexpr size_t MaxPrecision = 38;
++constexpr i64 MinPower = -129;
++constexpr i64 MaxPower = 126;
++
++struct TNormalizedNumber {
++    bool Negative = false;
++    i64 Power = 0;
++    std::array<char, MaxPrecision> Digits{};
++    size_t Precision = 0;
++
++    bool ParseMantissa(TStringBuf mantissa) {
++        bool afterDot = false;
++        size_t digitCount = 0;
++        for (char digit : mantissa) {
++            if (digit == '.' && !afterDot) {
++                afterDot = true;
++                continue;
++            }
++            if (digit < '0' || digit > '9') {
++                return false;
++            }
++            if (digit == '0' && !digitCount) {
++                Power -= afterDot;
++                continue;
++            }
++            Power += !afterDot;
++            ++digitCount;
++            // Zeros only contribute to precision once followed by a nonzero digit.
++            if (digit != '0') {
++                if (digitCount > MaxPrecision) {
++                    return false;
++                }
++                Digits[digitCount - 1] = digit - '0';
++                Precision = digitCount;
++            }
++        }
++        return true;
++    }
++};
++
++TMaybe<TNormalizedNumber> NormalizeDyNumber(TStringBuf str) {
++    TNormalizedNumber number;
++    number.Negative = str.SkipPrefix("-");
++    if (!number.Negative) {
++        str.SkipPrefix("+");
++    }
++    if (str.empty()) {
++        return Nothing();
++    }
++
++    i64 exponent = 0;
++    const auto separator = str.find_first_of("eE");
++    if (separator != TStringBuf::npos && !TryFromString(str.SubStr(separator + 1), exponent)) {
++        return Nothing();
++    }
++    if (!number.ParseMantissa(str.SubStr(0, separator))) {
++        return Nothing();
++    }
++    if (number.Precision) {
++        // Check before adding so even extreme exponents cannot overflow.
++        if (exponent < MinPower - number.Power || exponent > MaxPower - number.Power) {
++            return Nothing();
++        }
++        number.Power += exponent;
++    }
++    return number;
++}
++} // namespace
++
+ bool IsValidDyNumber(TStringBuf buffer) {
+     const auto size = buffer.size();
+     if (!size) {
+@@ -44,209 +111,37 @@ bool IsValidDyNumber(TStringBuf buffer) {
+ }
  
--	if opts == nil {
--		opts = &yt.StartTxOptions{}
--	}
-+	opts = internal.CopyStartTxOptions(opts)
- 	if opts.TransactionOptions == nil {
- 		opts.TransactionOptions = &yt.TransactionOptions{}
- 	}
+ bool IsValidDyNumberString(TStringBuf str) {
+-    if (str.empty()) {
+-        return false;
+-    }
+-    auto s = str.data();
+-    auto l = str.size();
+-    const bool neg = '-' == *s;
+-    if (neg || '+' == *s) {
+-        ++s;
+-        --l;
+-    }
+-    if (!l) {
+-        return false;
+-    }
+-    bool hasDot = false;
+-    auto beforeDot = 0U;
+-    auto nonZeroAfterDot = 0U;
+-    bool hasNonZeroAfterDot = false;
+-    auto zeroAfterDot = 0U;
+-    i16 ePower = 0;
+-    auto tailZeros = 0U;
+-    for (auto i = 0U; i < l; ++i) {
+-        const auto c = s[i];
+-        const bool isZero = '0' == c;
+-        if (!hasDot && isZero && !beforeDot) {
+-            continue;
+-        }
+-        if (c == '.') {
+-            if (hasDot) {
+-                return false;
+-            }
+-            hasDot = true;
+-            continue;
+-        }
+-        if (c == 'e' || c == 'E') {
+-            if (++i >= l) {
+-                return false;
+-            }
+-            if (!TryFromString(s + i, l - i, ePower)) {
+-                return false;
+-            }
+-            break;
+-        }
+-        if (!std::isdigit(c)) {
+-            return false;
+-        }
+-        if (!hasDot) {
+-            ++beforeDot;
+-        } else {
+-            if (!isZero) {
+-                hasNonZeroAfterDot = true;
+-            }
+-            if (hasNonZeroAfterDot) {
+-                if (isZero) {
+-                    ++tailZeros;
+-                } else {
+-                    nonZeroAfterDot += tailZeros;
+-                    tailZeros = 0U;
+-                }
+-            } else {
+-                ++zeroAfterDot;
+-                if (beforeDot) {
+-                    ++tailZeros;
+-                }
+-            }
+-        }
+-    }
+-    auto effectivePower = ePower;
+-    if (beforeDot) {
+-        effectivePower += beforeDot;
+-    } else if (hasNonZeroAfterDot) {
+-        effectivePower -= zeroAfterDot;
+-    } else {
+-        return true;
+-    }
+-    if (beforeDot + zeroAfterDot + nonZeroAfterDot > 38U) {
+-        return false;
+-    }
+-    if (effectivePower < -129 || effectivePower > 126) {
+-        return false;
+-    }
+-    return true;
++    return NormalizeDyNumber(str).Defined();
+ }
+ 
+ TMaybe<TString> ParseDyNumberString(TStringBuf str) {
+-    if (str.empty()) {
++    const auto number = NormalizeDyNumber(str);
++    if (!number) {
+         return Nothing();
+     }
+-    auto s = str.data();
+-    auto l = str.size();
+-    const bool neg = '-' == *s;
+-    if
 ```
 
-**File**: `yt/go/yt/internal/transaction.go` (modified, +18/-11)
+**File**: `yql/essentials/types/dynumber/ut/dynumber_ut.cpp` (modified, +70/-0)
 ```diff
-@@ -8,6 +8,7 @@ import (
- 	"golang.org/x/xerrors"
+@@ -27,6 +27,19 @@ void TestDyNumber(TStringBuf test) {
+     UNIT_ASSERT_EQUAL(*dyNumber, *dyNumberAfterString);
+ }
  
- 	"go.ytsaurus.tech/library/go/core/log"
-+	"go.ytsaurus.tech/library/go/ptr"
- 	"go.ytsaurus.tech/yt/go/ypath"
- 	"go.ytsaurus.tech/yt/go/yson"
- 	"go.ytsaurus.tech/yt/go/yt"
-@@ -34,17 +35,13 @@ func BeginTx(
- 	config *yt.Config,
- 	options *yt.StartTxOptions,
- ) (yt.Tx, error) {
--	if options == nil {
--		options = &yt.StartTxOptions{}
--	}
++void CheckEncoding(TStringBuf input, TStringBuf expected) {
++    UNIT_ASSERT_C(IsValidDyNumberString(input), input);
++    const auto parsed = ParseDyNumberString(input);
++    UNIT_ASSERT_C(parsed.Defined(), input);
++    UNIT_ASSERT(IsValidDyNumber(*parsed));
++    UNIT_ASSERT_VALUES_EQUAL(*parsed, expected);
++}
++
++void CheckRejected(TStringBuf input) {
++    UNIT_ASSERT_C(!IsValidDyNumberString(input), input);
++    UNIT_ASSERT_C(!ParseDyNumberString(input), input);
++}
++
+ template <typename T>
+ void TestCast(TStringBuf test, TMaybe<T> value) {
+     UNIT_ASSERT_C(IsValidDyNumberString(test), test);
+@@ -48,6 +61,63 @@ void TestCast(TStringBuf test, TMaybe<T> value) {
+ } // namespace
+ 
+ Y_UNIT_TEST_SUITE(TDyNumberTests) {
++Y_UNIT_TEST(PrecisionOverflow) {
++    CheckRejected("1." + TString(38, '9'));
++    CheckRejected("1" + TString(37, '0') + ".1");
++    CheckRejected("-0." + TString(39, '9'));
++    CheckRejected("1." + TString(65536, '0') + "1");
++    TestDyNumber("1." + TString(36, '0') + "1");
++    TestDyNumber("1." + TString(19, '0') + "1");
++}
++
++Y_UNIT_TEST(InsignificantZeros) {
++    CheckEncoding("1" + TString(38, '0'), "\x02\xa8\x10");
++    CheckEncoding("0." + TString(39, '0') + "1", "\x02\x5a\x10");
++    CheckEncoding("-000.000e125", "\x01");
++    CheckEncoding("+001.020300", "\x02\x82\x10\x20\x30");
++    CheckEncoding("-001.020300", TStringBuf("\x00\x7d\xef\xdf\xcf", 5));
++    CheckEncoding("12.34" + TString(100, '0'), "\x02\x83\x12\x34");
++}
++
++Y_UNIT_TEST(CompensatingExponent) {
++    CheckEncoding("1" + TString(65536, '0') + "e-65536", "\x02\x82\x10");
++    CheckEncoding("0." + TString(65535, '0') + "1e65536", "\x02\x82\x10");
++    CheckRejected("1e9223372036854775807");
++    CheckRejected(".01e-9223372036854775808");
++    CheckRejected("1e9223372036854775808");
++}
++
++Y_UNIT_TEST(EncodingLimits) {
++    CheckEncoding("1e-130", TStringBuf("\x02\x00\x10", 3));
++    CheckEncoding("-1e-130", TStringBuf("\x00\xff\xef", 3));
++    const TString maximum = TString(38, '9') + "E+88";
++    CheckEncoding(maximum, "\x02\xff" + TString(19, '\x99'));
++    CheckEncoding("-" + maximum, TString(2, '\x00') + TString(19, '\x66'));
++    CheckRejected("1e-131");
++    CheckRejected("-1e-131");
++    CheckRejected("1e126");
++    CheckRejected("-1e126");
++}
++
++Y_UNIT_TEST(PositiveByteOrder) {
++    TString previous = "\x01"; // Encoded zero.
++    for (int exponent = -130; exponent <= 125; ++exponent) {
++        for (const auto* mantissa : {"1", "1.01", "1.1", "9.9999999999999999999999999999999999999"}) {
++            const TString input = TString(mantissa) + "e" + ToString(exponent);
++            const auto encoded = ParseDyNumberString(input);
++            UNIT_ASSERT_C(encoded.Defined(), input);
++            UNIT_ASSERT_C(previous < *encoded, input);
++            previous = *encoded;
++        }
++    }
++}
++
++Y_UNIT_TEST(InvalidSyntax) {
++    for (const auto* input : {"", "+", "-", "1..2", "1a", "1e", "1e+", "1e1e2"}) {
++        CheckRejected(input);
++    }
++}
++
+ Y_UNIT_TEST(ParseAndRestore) {
+     TestDyNumber("0");
+     TestDyNumber(".0");
+```
+
+**File**: `yql/essentials/types/dynumber/ya.make` (modified, +0/-4)
+```diff
+@@ -1,9 +1,5 @@
+ LIBRARY()
+ 
+-PEERDIR(
+-    library/cpp/containers/stack_vector
+-)
 -
--	updatedOptions := *options
-+	options = CopyStartTxOptions(options)
- 	if options.Timeout == nil {
- 		txTimeout := yson.Duration(config.GetTxTimeout())
--		updatedOptions.Timeout = &txTimeout
-+		options.Timeout = &txTimeout
- 	}
- 
--	txID, err := e.StartTx(ctx, &updatedOptions)
-+	txID, err := e.StartTx(ctx, options)
- 	if err != nil {
- 		return nil, err
- 	}
-@@ -54,7 +51,7 @@ func BeginTx(
- 		pingOpts.TransactionID = yt.TxID{}
- 	}
- 
--	tx, err := newTx(ctx, e, log, stop, config, txID, time.Duration(*updatedOptions.Timeout), pingOpts)
-+	tx, err := newTx(ctx, e, log, stop, config, txID, time.Duration(*options.Timeout), pingOpts)
- 	if err != nil {
- 		return nil, err
- 	}
-@@ -98,6 +95,18 @@ func AttachTx(
- 	return tx, nil
- }
- 
-+func CopyStartTxOptions(options *yt.StartTxOptions) *yt.StartTxOptions {
-+	if options == nil {
-+		return &yt.StartTxOptions{}
-+	}
-+
-+	optionsCopy := *options
-+	if options.TransactionOptions != nil {
-+		optionsCopy.TransactionOptions = ptr.T(*options.TransactionOptions)
-+	}
-+	return &optionsCopy
-+}
-+
- func newTx(
- 	ctx context.Context,
- 	e Encoder,
-@@ -139,9 +148,7 @@ func (t *TxInterceptor) BeginTx(ctx context.Context, options *yt.StartTxOptions)
- 		return
- 	}
- 
--	if options == nil {
--		options = &yt.StartTxOptions{}
--	}
-+	options = CopyStartTxOptions(options)
- 	if options.TransactionOptions == nil {
- 		options.TransactionOptions = &yt.TransactionOptions{}
- 	}
-```
-
-**File**: `yt/go/yt/multicell/cross_cell_commands_test.go` (modified, +108/-0)
-```diff
-@@ -5,6 +5,7 @@ import (
- 	"fmt"
- 	"net"
- 	"net/http"
-+	"path"
- 	"sync/atomic"
- 	"testing"
- 	"time"
-@@ -16,6 +17,7 @@ import (
- 	"go.ytsaurus.tech/yt/go/ypath"
- 	"go.ytsaurus.tech/yt/go/yt"
- 	"go.ytsaurus.tech/yt/go/yt/clienttest"
-+	"go.ytsaurus.tech/yt/go/yt/internal"
- 	"go.ytsaurus.tech/yt/go/yt/internal/httpclient"
- 	"go.ytsaurus.tech/yt/go/yt/internal/rpcclient"
- 	"go.ytsaurus.tech/yt/go/yttest"
-@@ -181,6 +183,56 @@ func TestCrossCellCopyingInTx(t *testing.T) {
- 	}
- }
- 
-+func TestCrossCellCopyingRetryAfterLostResponse(t *testing.T) {
-+	env := yttest.New(t)
-+
-+	portalEntrance := ypath.Path("//home/some-portal-retry")
-+	portalCellID := 3
-+	yc := clienttest.NewHTTPClient(t, env.L)
-+	_, err := yc.CreateNode(env.Ctx, portalEntrance, yt.NodePortalEntrance,
-+		&yt.CreateNodeOptions{Attributes: map[string]any{"exit_cell_tag": portalCellID}})
-+	require.NoError(t, err)
-+
-+	srcPath := portalEntrance.Child("src-table")
-+	_, err = yc.CreateNode(env.Ctx, srcPath, yt.NodeTable, nil)
-+	require.NoError(t, err)
-+
-+	for _, tc := range []struct {
-+		name string
-+		yc   yt.Client
-+		inTx bool
-+	}{
-+		{"http", clienttest.NewHTTPClient(t, env.L), false},
-+		{"http-in-tx", clienttest.NewHTTPClient(t, env.L), true},
-+		{"rpc", clienttest.NewRPCClient(t, env.L), false},
-+		{"rpc-in-tx", clienttest.NewRPCClient(t, env.L), true},
-+	} {
-+		t.Run(tc.name, func(t *testing.T) {
-+			var yc yt.CypressClient = tc.yc
-+			if tc.inTx {
-+				tx, err := tc.yc.BeginTx(env.Ctx, nil)
-+				require.NoError(t, err)
-+				defer tx.Abort()
-+				yc = tx
-+			}
-+
-+			dstPath := env.TmpPath()
-+			transport := &lossyTransport{}
-+			_, err := yc.CopyNode(withLossyTransport(env.Ctx, transport), srcPath, dstPath, nil)
-+			require.NoError(t, err)
-+			require.Greater(t, transport.copies.Load(), uint32(2))
-+
-+			exists, err := yc.NodeExists(env.Ctx, dstPath, nil)
-+			require.NoError(t, err)
-+			require.True(t, exists)
-+
-+			exists, err = tc.yc.NodeExists(env.Ctx, dstPath, nil)
-+			require.NoError(t, err)
-+			require.Equal(t, !tc.inTx, exists)
-+		})
-+	}
-+}
-+
- type timeoutNetError struct {
- }
- 
-@@ -287,3 +339,59 @@ func newDisconnectedRPCConnDialer(t *testing.T, connect chan struct{}, retriesCo
- 		return newDisconnectedRPCConn(ctx, addr, connect)
- 	}
- }
-+
-+func withLossyTransport(ctx context.Context, transport *lossyTransport) context.Context {
-+	ctx = httpclient.WithRoundTripper(ctx, &lossyRoundTripper{transport})
-+	return rpcclient.WithDialer(ctx, func(ctx context.Context, addr string) rpcclient.BusConn {
-+		return &lossyRPCConn{BusConn: rpcclient.DefaultDial(ctx, addr), lossyTransport: transport}
-+	})
-+}
-+
-+// lossyTransport loses the response to the first copy in a new transaction and slows down the abort of that transaction.
-+type lossyTransport struct {
-+	copies atomic.Uint32
-+}
-+
-+func (l *lossyTransport) onRequest(command string) (loseResponse bool) {
-+	switch command {
-+	case string(internal.VerbAbortTransaction), string(rpcclient.MethodAbortTransaction):
-+		time.Sleep(2 * time.Second) // Longer than the pause between attempts.
-+	case string(internal.VerbCopy), string(rpcclient.MethodCopyNode):
-+		// The first copy fails with a cross-cell error, only the second one runs in a new transaction.
-+		return l.copies.Add(1) == 2
-+	}
-+	return false
-+}
-+
-+type lossyRoundTripper struct {
-+	*lossyTransport
-+}
-+
-+func (l *lossyRoundTripper) RoundTrip(req *http.Request) (*http.Response, error) {
-+	loseResponse := l.onRequest(path.Base(req.URL.Path))
-+	rsp, err := http.DefaultClient.Do(req)
-+	if err == nil && loseResponse {
-+		_ = rsp.Body.Close()
-+		return nil, &timeoutNetError{}
-+	}
-+	return rsp, err
-+}
-+
-+type lossyRPCConn struct {
-+	rpcclient.BusConn
-+	*lossyTransport
-+}
-+
-+func (c *lossyRPCConn) Send(
-+	ctx context.Context,
-+	service, method string,
-+	request, reply proto.Message,
-+	opts ...bus.SendOption,
-+) error {
-+	loseResponse := c.onRequest(method)
-+	err := c.BusConn.Send(ctx, service, method, request, reply, opts...)
-+	if err == nil && loseResponse {
-+		return &timeoutNetError{}
-+	}
-+	return err
-+}
-```
-
-**File**: `yt/go/yt/reader.go` (modified, +1/-5)
-```diff
-@@ -395,11 +395,7 @@ func ReadTableRaw(
- 		r.options = *options
- 	}
- 
--	var parentTx *TransactionOptions
--	if r.options.TransactionOptions != nil {
--		parentTx = ptr.T(*r.options.TransactionOptions)
--	}
--	tx, err := ycTx.BeginTx(ctx, &StartTxOptions{TransactionOptions: parentTx})
-+	tx, err := ycTx.BeginTx(ctx, &StartTxOptions{TransactionOptions: r.options.TransactionOptions})
- 	if err != nil {
- 		return nil, xerrors.Errorf("yt: failed to start read transaction: %w", err)
- 	}
+ SRCS(
+     cast.h
+     dynumber.cpp
 ```
 
 ---
 
-### Incident Patch 2: `f98f7780` (2026-12-24)
-**Commit Message**: YT-30955: Increase wait timeout for two delayed passes in TestControllerInfo::test_bad_object
-commit_hash:47d99d36e0f022d9a438b55610e07494bccf9256
+### Incident Patch 2: `db3f48f2` (2026-12-25)
+**Commit Message**: Fix some Arrow column converter bugs
 
-**File**: `yt/yt/tests/integration/queues/test_queue_agent.py` (modified, +2/-1)
+- Fix TYsonBuffer overflow, refactor incorrect Skip() and NextDouble() methods as well
+- Use existing `NYson::NDetail::TParser` in ReadYson() instead of self-written SkipYson
+- Fix NTCF_COMPLEX handling
+- Fix native JSON expected YT type
+- Extend Optional support across YSON blobs to achieve parity with Skiff implementation
+- Fix Arrow dictionary-encoded types handling
+- Fix incorrect payload length calculation in TTzDateYsonReader
+commit_hash:3e9389bbdb959e14a669dd5e2ddd677cd18ad39e
+
+**File**: `yql/essentials/parser/pg_wrapper/arrow.cpp` (modified, +3/-1)
 ```diff
-@@ -6566,7 +6566,8 @@ def get_timestamps():
-         })
+@@ -524,7 +524,9 @@ class TPgYsonFixedConverter final : public IYsonBlockReaderForPg {
+         } else {
+             Y_ENSURE(buf.Current() == NYson::NDetail::DoubleMarker);
+             buf.Next();
+-            val = FixedToDatum<T>(buf.NextDouble());
++            double value;
++            buf.ReadMany(&value, sizeof(value));
++            val = FixedToDatum<T>(value);
+         }
+         return NUdf::TBlockItem(val);
+     }
+```
+
+**File**: `yql/essentials/providers/common/codec/yt_arrow_converter_interface/yt_arrow_converter_details.h` (modified, +20/-13)
+```diff
+@@ -7,6 +7,8 @@
+ #include <library/cpp/yson/detail.h>
+ #include <library/cpp/yson/varint.h>
  
-         pass_index = bad_object_orchid.get_pass_index()
--        wait(lambda: bad_object_orchid.get_pass_index() - pass_index >= 2)
-+        # NB(apachee): Two delayed passes take at least 2 * CONTROLLER_DELAY_SECONDS, which is equal to the default wait timeout.
-+        wait(lambda: bad_object_orchid.get_pass_index() - pass_index >= 2, timeout=3 * self.CONTROLLER_DELAY_SECONDS)
-         good_object_orchid.wait_fresh_pass()
++#include <cstring>
++
+ namespace NYql {
  
-         min_ts = get_timestamps()[0]
+ using namespace NYson::NDetail;
+@@ -19,12 +21,12 @@ class TYsonBuffer {
+     {
+     }
+ 
+-    constexpr char Next() {
+-        YQL_ENSURE(Available_-- > 0);
+-        return *(++Data_);
++    constexpr void Next() {
++        Skip(1);
+     }
+ 
+-    constexpr char Current() {
++    constexpr char Current() const {
++        YQL_ENSURE(Available_ > 0);
+         return *Data_;
+     }
+ 
+@@ -56,17 +58,19 @@ class TYsonBuffer {
+         return NYson::ZigZagDecode64(ReadVarUI64());
+     }
+ 
+-    double NextDouble() {
+-        double val = *reinterpret_cast<const double*>(Data_);
+-        Data_ += sizeof(double);
+-        return val;
++    void ReadMany(void* buffer, size_t count) {
++        const char* data = Data_;
++        Skip(count);
++        std::memcpy(buffer, data, count);
+     }
+ 
+-    void Skip(i32 cnt) {
+-        Data_ += cnt;
++    constexpr void Skip(size_t count) {
++        YQL_ENSURE(count <= Available_);
++        Data_ += count;
++        Available_ -= count;
+     }
+ 
+-    const char* Data() {
++    const char* Data() const {
+         return Data_;
+     }
+ 
+@@ -81,8 +85,11 @@ class TYsonBuffer {
+         T value = Current() & 0x7f;
+         for (;;) {
+             shift += 7;
+-            value |= T(Next() & 0x7f) << shift;
+-            if (!(Current() & 0x80)) {
++            YQL_ENSURE(shift < sizeof(T) * 8);
++            Next();
++            const char byte = Current();
++            value |= T(byte & 0x7f) << shift;
++            if (!(byte & 0x80)) {
+                 break;
+             }
+         }
+```
+
+**File**: `yt/yql/providers/yt/codec/yt_arrow_converter.cpp` (modified, +99/-125)
+```diff
+@@ -12,10 +12,8 @@
+ #include <yql/essentials/parser/pg_wrapper/interface/arrow.h>
+ #include <yql/essentials/providers/common/codec/yql_codec_type_flags.h>
+ 
+-#include <library/cpp/yson/node/node_io.h>
+ #include <library/cpp/yson/detail.h>
+-#include <library/cpp/yson/varint.h>
+-#include <util/stream/mem.h>
++#include <library/cpp/yson/parser_detail.h>
+ 
+ #include <arrow/array/data.h>
+ #include <arrow/type.h>
+@@ -44,23 +42,27 @@ class IYsonYQLComplexTypeReader : public IYsonComplexTypeReader {
+ public:
+     virtual NUdf::TBlockItem GetItem(TYsonBuffer& buf) = 0;
+     virtual NUdf::TBlockItem GetNotNull(TYsonBuffer&) = 0;
+-    NUdf::TBlockItem GetNullableItem(TYsonBuffer& buf) {
+-        char prev = buf.Current();
++    NUdf::TBlockItem GetNullableItem(TYsonBuffer& buf, bool externalOptional = false) {
++        const char marker = buf.Current();
++        if (marker == EntitySymbol) {
++            buf.Next();
++            return NUdf::TBlockItem();
++        }
+         if constexpr (Native) {
+-            if (prev == EntitySymbol) {
+-                buf.Next();
+-                return NUdf::TBlockItem();
++            if (!externalOptional) {
++                return GetNotNull(buf).MakeOptional();
+             }
++            YQL_ENSURE(marker == BeginListSymbol);
++        } else if (marker != BeginListSymbol) {
++            // ReadYsonValueInTableFormat also accepts unwrapped optional values.
+             return GetNotNull(buf).MakeOptional();
+         }
+         buf.Next();
+-        if (prev == EntitySymbol) {
+-            return NUdf::TBlockItem();
+-        }
+-        YQL_ENSURE(prev == BeginListSymbol);
+-        if (buf.Current() == EndListSymbol) {
+-            buf.Next();
+-            return NUdf::TBlockItem();
++        if constexpr (!Native) {
++            if (buf.Current() == EndListSymbol) {
++                buf.Next();
++                return NUdf::TBlockItem();
++            }
+         }
+         auto result = GetNotNull(buf);
+         if (buf.Current() == ListItemSeparatorSymbol) {
+@@ -319,71 +321,51 @@ std::unique_ptr<IYtColumnConverter> CreateArrowNativeColumnConverter(
+ };
+ 
+ namespace {
+-void SkipYson(TYsonBuffer& buf) {
+-    switch (buf.Current()) {
+-    case BeginListSymbol: {
+-        buf.Next();
+-        for (;;) {
+-            if (buf.Current() == EndListSymbol) {
+-                break;
+-            }
+-            SkipYson(buf);
+-            if (buf.Current() == ListItemSeparatorSymbol) {
+-                buf.Next();
+-            }
+-        }
+-        buf.Next();
+-        break;
+-    }
+-    case BeginAttributesSymbol:
+-    case BeginMapSymbol: {
+-        auto originalEnd = buf.Current()  == BeginMapSymbol ? EndMapSymbol : EndAttributesSymbol;
+-        buf.Next();
+-        for (;;) {
+-            if (buf.Current() == originalEnd) {
+-                break;
+-            }
+-            SkipYson(buf);
+-            YQL_ENSURE(buf.Current() == KeyValueSeparatorSymbol);
+-            buf.Next();
+-            SkipYson(buf);
+-            if (buf.Current() == KeyedItemSeparatorSymbol) {
+-                buf.Next();
+-            }
+-        }
+-        buf.Next();
+-        break;
+-    }
+-    case StringMarker:
+-        buf.Next();
+-        buf.Skip(buf.ReadVarI32());
+-        break;
+-    case Uint64Marker:
+-    case Int64Marker:
+-        buf.Next();
+-        Y_UNUSED(buf.ReadVarI64());
+-        break;
+-    case EntitySymbol:
+-    case TrueMarker:
+-    case FalseMarker:
+-        buf.Next();
+-        break;
+-    case DoubleMarker:
+-        buf.Next();
+-        Y_UNUSED(buf.NextDouble());
+-        break;
+-    default:
+-        YQL_ENSURE(false, "Unexpected char: " + std::string{buf.Current()});
+-    }
+-}
++
++struct TSkipYsonConsumer {
++    void OnStringScalar(TStringBuf) {}
++    void OnInt64Scalar(i64) {}
++    void OnUint64Scalar(ui64) {}
++    void OnDoubleScalar(double) {}
++    void OnBooleanScalar(bool) {}
++    void OnEntity() {}
++    void OnListItem() {}
++    void OnKeyedItem(TStringBuf) {}
++
++    void OnBeginList() {}
++    void OnEndList() {}
++    void OnBeginMap() {}
++    void OnEndMap() {}
++    void OnBeginAttributes() {}
++    void OnEndAttributes() {}
+ };
+ 
+ NUdf::TBlockItem ReadYson(TYsonBuffer& buf) {
+-    const char* beg = buf.Data();
+-    SkipYson(buf);
+-    return NUdf::TBlockItem(std::string_view(beg, buf.Data() - beg));
++    // Parse YSON to determine its size
++    const char* begin = buf.Data();
++    NYson::TStringReader input(begin, begin + buf.Available());
++    TSkipYsonConsumer consumer;
++    NYson::NDetail::TParser<TSkipYsonConsumer, NYson::TStringReader, false> parser(
++        input, &consumer, /*consumeUntilEof=*/false, Nothing());
++    parser.DoParse(NYson::EYsonType::Node);
++
++    const size_t length = parser.Begin() - begin;
++    buf.Skip(length);
++    return NUdf::TBlockItem(std::string_view(begin, length));
+ }
+ 
++std::string_view ReadYsonString(TYsonBuffer& buf) {
++    YQL_ENSURE(buf.Current() == StringMarker);
++    buf.Next();
++    const i32 length = buf.ReadVarI32();
++    YQL_ENSURE(l
+```
+
+**File**: `yt/yql/providers/yt/codec/yt_codec_io_ut.cpp` (modified, +281/-0)
+```diff
+@@ -1,12 +1,16 @@
++#include "yt_arrow_converter.h"
+ #include "yt_codec_io.h"
+ #include "yt_codec_io_ut_helpers.h"
+ 
+ #include <yt/cpp/mapreduce/interface/raw_io_interface/errors.h>
+ #include <yt/cpp/mapreduce/interface/raw_io_interface/io.h>
+ 
++#include <yt/yql/providers/yt/common/yql_configuration.h>
+ #include <yt/yql/providers/yt/lib/yson_helpers/yson_helpers.h>
+ #include <yql/essentials/providers/common/codec/yql_codec.h>
+ #include <yql/essentials/providers/common/codec/yql_codec_type_flags.h>
++#include <yql/essentials/providers/common/codec/yt_arrow_converter_interface/yt_arrow_converter_details.h>
++#include <yql/essentials/public/udf/arrow/memory_pool.h>
+ #include <yql/essentials/minikql/aligned_page_pool.h>
+ #include <yql/essentials/minikql/mkql_function_registry.h>
+ #include <yql/essentials/minikql/mkql_alloc.h>
+@@ -17,7 +21,11 @@
+ #include <yql/essentials/minikql/mkql_string_util.h>
+ #include <yql/essentials/public/decimal/yql_decimal.h>
+ 
++#include <arrow/builder.h>
++#include <arrow/compute/cast.h>
++
+ #include <library/cpp/streams/brotli/brotli.h>
++
+ #include <library/cpp/yson/node/node_visitor.h>
+ #include <library/cpp/yson/public.h>
+ 
+@@ -31,8 +39,10 @@
+ #include <util/generic/vector.h>
+ #include <util/generic/buffer.h>
+ #include <util/generic/ylimits.h>
++#include <util/string/builder.h>
+ #include <util/string/cast.h>
+ 
++#include <algorithm>
+ #include <cstring>
+ #include <utility>
+ 
+@@ -415,6 +425,277 @@ struct TRawWriterFixture: public TSkiffCodecFixture {
+ 
+ } // unnamed
+ 
++Y_UNIT_TEST_SUITE(TArrowSkiffParity) {
++    using TValue = NUdf::TUnboxedValue;
++    using TPod = NUdf::TUnboxedValuePod;
++    using ESlot = NUdf::EDataSlot;
++    using TArray = std::shared_ptr<arrow::Array>;
++    using TValues = TVector<TValue>;
++
++    struct TBufferWriter: NCommon::IBlockWriter {
++        char Buffer[1024];
++        TString Data;
++
++        void SetRecordBoundaryCallback(std::function<void()>) override {
++        }
++        std::pair<char*, char*> NextEmptyBlock() override {
++            return {Buffer, Buffer + sizeof(Buffer)};
++        }
++        void ReturnBlock(size_t size, std::optional<size_t>) override {
++            Data.append(Buffer, size);
++        }
++        void Finish() override {
++        }
++    };
++
++    TArray MakeBlock(TType* type, const TValues& values) {
++        auto builder = NUdf::MakeArrayBuilder(TTypeInfoHelper(), type, *NUdf::GetYqlMemoryPool(), values.size(), nullptr);
++        for (const auto& value : values) {
++            builder->Add(value);
++        }
++        return builder->Build(true).make_array();
++    }
++
++    // Use the same scalar/complex split as TSkiffEncoder and TSkiffDecoder.
++    TArray ReadSkiff(const THolderFactory& factory, TType* type, ui64 flags, const TValues& values) {
++        TBufferWriter bytes;
++        NCommon::TOutputBuf out(bytes, nullptr);
++        for (const auto& value : values) {
++            if (flags & NTCF_COMPLEX) {
++                WriteSkiffComplexValue(type, flags, value, out);
++            } else if (type->IsOptional()) {
++                out.Write(value ? '\1' : '\0');
++                if (value) {
++                    WriteSkiffValue(static_cast<TOptionalType*>(type)->GetItemType(), flags, value.GetOptionalValue(), out, true);
++                }
++            } else {
++                WriteSkiffValue(type, flags, value, out, false);
++            }
++        }
++        out.Finish();
++
++        TSkiffTestInput input(bytes.Data);
++        auto reader = NYql::MakeBlockReader(input, 0, 1024);
++        NCommon::TInputBuf in(*reader, nullptr);
++        TValues decoded;
++        for (size_t i = 0; i < values.size(); ++i) {
++            decoded.push_back(flags & NTCF_COMPLEX
++                                  ? ReadSkiffComplexValue(type, flags, factory, in)
++                                  : ReadSkiffValue(type, flags, factory, in, false));
++        }
++        char extra;
++        UNIT_ASSERT(!in.TryRead(extra));
++        return MakeBlock(type, decoded);
++    }
++
++    // Build the physical Arrow arrays that YT sends for this logical type.
++    TArray MakeYtInput(TType* type, ui64 flags, const TValues& values) {
++        auto* item = type->IsOptional() ? static_cast<TOptionalType*>(type)->GetItemType() : type;
++        if (item->IsData()) {
++            auto block = MakeBlock(type, values);
++            auto cast = [&](auto target) {
++                return ARROW_RESULT(arrow::compute::Cast(arrow::Datum(block), target)).make_array();
++            };
++            const auto slot = *static_cast<TDataType*>(item)->GetDataSlot();
++            switch (slot) {
++                case ESlot::Bool:
++                    return cast(arrow::boolean());
++                case ESlot::Float:
++                    return flags & NTCF_FLOAT ? block : cast(arrow::float64());
++                case ESlot::Date:
++                    if (flags & NTCF_DATE) {
++                        block = cast(arrow::int32());
++                        return cast(arrow::date32());
++ 
 ```
 
 ---
 
-### Incident Patch 3: `00a94377` (2026-12-24)
-**Commit Message**: Restore the pod memory limit on Flow dashboards
-commit_hash:b5c61761739ab052d728afb14140877406963922
+### Incident Patch 3: `022fdf91` (2026-12-25)
+**Commit Message**: Fix YtBlockTableContent behavior for streams with no columns
+commit_hash:36130059cf0ec690f7bd01186f18965e000b78c3
 
-**File**: `yt/admin/dashboards/yt_dashboards/flow/common.py` (modified, +6/-2)
+**File**: `yt/yql/providers/yt/codec/yt_codec_io.cpp` (modified, +8/-3)
 ```diff
-@@ -308,10 +308,14 @@ def build_resource_usage(component: str, add_component_to_title: bool, backend:
-     )
+@@ -1552,6 +1552,14 @@ class TArrowDecoder : public TMkqlReaderImpl::TDecoder {
+         auto rowIndices = batch->GetColumnByName("$row_index");
+         YQL_ENSURE(rowIndices || decoder.Dynamic || Specs_.IsTableContent_);
  
-     if backend == "monitoring":
--        memory = (
-+        memory = MultiSensor(
-             MonitoringExpr(sensor("yt.porto.memory.memory_usage"))
-             .value("container_category", "pod")
--            .alias("Memory Usage - {{host}}")
-+            .alias("Memory Usage - {{host}}"),
-+            MonitoringExpr(sensor("yt.porto.memory.memory_limit"))
-+            .value("container_category", "pod")
-+            .series_min()
-+            .alias("Memory Limit (min across pods)"),
-         )
-     else:
-         memory = MultiSensor(
++        // index of the first row in the block
++        ui64 blockRowIndex = rowIndices ? std::dynamic_pointer_cast<arrow::Int64Scalar>(ARROW_RESULT(rowIndices->GetScalar(0)))->value : 0;
++
++        if (decoder.StructSize == 0 || (decoder.StructSize == 1 && decoder.FillBlockStructSize)) {
++            Chunks_.emplace_back(blockRowIndex, batch->num_rows(), std::vector<arrow::Datum>{});
++            return true;
++        }
++
+         arrow::compute::ExecContext execContext(Pool_);
+         std::vector<arrow::Datum> convertedBatch(decoder.StructSize);
+         for (size_t i = 0; i < inputFields.size(); i++) {
+@@ -1596,9 +1604,6 @@ class TArrowDecoder : public TMkqlReaderImpl::TDecoder {
+             convertedBatch[inputFields[i].StructIndex] = ColumnConverters_[i]->Convert(batchColumn->data());
+         }
+ 
+-        // index of the first row in the block
+-        ui64 blockRowIndex = rowIndices ? std::dynamic_pointer_cast<arrow::Int64Scalar>(ARROW_RESULT(rowIndices->GetScalar(0)))->value : 0;
+-
+         NUdf::TArgsDechunker dechunker(std::move(convertedBatch));
+         std::vector<arrow::Datum> chunk;
+         ui64 chunkLen = 0;
+```
+
+**File**: `yt/yql/providers/yt/gateway/lib/transform-inl.h` (modified, +3/-7)
+```diff
+@@ -123,7 +123,7 @@ TCallableVisitFunc TGatewayTransformer<TExecContextPtr>::operator()(TInternName
+                 }
+ 
+                 auto deliveryMode = ForceLocalTableContent_ ? ETableContentDeliveryMode::File : Settings_->TableContentDeliveryMode.Get(cluster).GetOrElse(ETableContentDeliveryMode::Native);
+-                bool useSkiff = !useBlocks && !ForceDisableSkiff_ && Settings_->TableContentUseSkiff.Get(cluster).GetOrElse(DEFAULT_USE_SKIFF);
++                const bool useSkiff = !useBlocks && !ForceDisableSkiff_ && Settings_->TableContentUseSkiff.Get(cluster).GetOrElse(DEFAULT_USE_SKIFF);
+                 const bool ensureOldTypesOnly = !useSkiff;
+                 const ui64 maxChunksForNativeDelivery = Settings_->TableContentMaxChunksForNativeDelivery.Get().GetOrElse(1000ul);
+                 const ui64 localDataSizeLimit = Settings_->_LocalTableContentLimit.Get().GetOrElse(DEFAULT_LOCAL_TABLE_CONTENT_LIMIT);
+@@ -140,12 +140,8 @@ TCallableVisitFunc TGatewayTransformer<TExecContextPtr>::operator()(TInternName
+                     YQL_ENSURE(!useBlocks);
+                     auto itemType = AS_TYPE(TListType, callable.GetType()->GetReturnType())->GetItemType();
+                     TStructType* itemTypeStruct = AS_TYPE(TStructType, itemType);
+-                    if (itemTypeStruct->GetMembersCount() == 0) {
+-                        useSkiff = false; // TODO: YT-12235
+-                    } else {
+-                        for (ui32 index = 0; index < itemTypeStruct->GetMembersCount(); ++index) {
+-                            structColumns.emplace(itemTypeStruct->GetMemberName(index), index);
+-                        }
++                    for (ui32 index = 0; index < itemTypeStruct->GetMembersCount(); ++index) {
++                        structColumns.emplace(itemTypeStruct->GetMemberName(index), index);
+                     }
+                 }
+                 downloaderOptions.StructColumns = structColumns;
+```
+
+**File**: `yt/yql/providers/yt/provider/yql_yt_block_io_utils.cpp` (modified, +3/-1)
+```diff
+@@ -24,7 +24,9 @@ bool CheckBlockIOSupportedTypes(
+         }
+     } else if (itemType.GetKind() == ETypeAnnotationKind::Struct) {
+         auto& items = itemType.Cast<TStructExprType>()->GetItems();
+-        if (items.empty() || items.size() > wideFlowLimit) {
++        // Allow block lists with no columns for YtBlockTableContent
++        const bool allowEmpty = type.GetKind() == ETypeAnnotationKind::List && wideFlowLimit > 0;
++        if ((items.empty() && !allowEmpty) || items.size() > wideFlowLimit) {
+             unsupportedTypeHandler("fields count doesn't satisfy wide flow requirements");
+             return false;
+         }
+```
+
+**File**: `yt/yql/tests/sql/suites/blocks/table_content_empty_projection.cfg` (added, +2/-0)
+```diff
+@@ -0,0 +1,2 @@
++in Input input_strings.txt
++providers yt
+```
+
+**File**: `yt/yql/tests/sql/suites/blocks/table_content_empty_projection.yql` (added, +23/-0)
+```diff
+@@ -0,0 +1,23 @@
++USE plato;
++
++PRAGMA yt.JobBlockTableContent;
++
++$rows = (
++    SELECT
++        key,
++        'x' AS value
++    FROM
++        Input WITH INLINE
++);
++
++DISCARD SELECT
++    *
++FROM
++    $rows
++LIMIT 1;
++
++SELECT
++    COUNT(*) AS n
++FROM
++    $rows
++;
+```
+
+**File**: `yt/yql/tests/sql/yt_file/part7/canondata/result.json` (modified, +20/-0)
+```diff
+@@ -559,6 +559,26 @@
+             "uri": "https://{canondata_backend}/1781765/3c463e6e68e723be4e5eb4b6e340bc60a38f34b8/resource.tar.gz#test.test_blocks-string_filter--Results_/results.txt"
+         }
+     ],
++    "test.TestYtFile_blocks-table_content_empty_projection-.test[Debug]": [
++        {
++            "uri": "file://test.TestYtFile_blocks-table_content_empty_projection-.test_Debug_/opt.yql"
++        }
++    ],
++    "test.TestYtFile_blocks-table_content_empty_projection-.test[Peephole]": [
++        {
++            "uri": "file://test.TestYtFile_blocks-table_content_empty_projection-.test_Peephole_/opt.yql"
++        }
++    ],
++    "test.TestYtFile_blocks-table_content_empty_projection-.test[Plan]": [
++        {
++            "uri": "file://test.TestYtFile_blocks-table_content_empty_projection-.test_Plan_/plan.txt"
++        }
++    ],
++    "test.TestYtFile_blocks-table_content_empty_projection-.test[Results]": [
++        {
++            "uri": "file://test.TestYtFile_blocks-table_content_empty_projection-.test_Results_/results.txt"
++        }
++    ],
+     "test.TestYtFile_column_group-bigtzdates-.test[Debug]": [
+         {
+             "checksum": "4d714638289e07a3bb1313c762f72320",
+```
+
+**File**: `yt/yql/tests/sql/yt_file/part7/canondata/test.TestYtFile_blocks-table_content_empty_projection-.test_Debug_/opt.yql` (added, +25/-0)
+```diff
+@@ -0,0 +1,25 @@
++(
++(let $1 (YtConfigure! world (DataSource '"yt" '"$all") '"Attr" '"jobblocktablecontent" '""))
++(let $2 (DataSink 'result))
++(let $3 (DataSource '"yt" '"plato"))
++(let $4 '@@["StructType";[["key";["DataType";"String"]];["subkey";["DataType";"String"]];["value";["DataType";"String"]]]]@@)
++(let $5 (YqlRowSpec '('NativeYtTypeFlags '0) '('StrictSchema '1) '('UniqueKeys '0) '('Type $4)))
++(let $6 (YtMeta '('CanWrite '1) '('DoesExist '1) '('YqlCompatibleScheme '1) '('InferredScheme '0) '('IsDynamic '0) '('IsLink '0) '('HasRLS '0)))
++(let $7 (YtStat '('Id '"Input") '('RecordsCount '"10") '('DataSize '"420") '('ChunkCount '1) '('ModifyTime '0) '('Revision '0)))
++(let $8 (YtTable '"Input" $5 $6 $7 '() (Void) (Void) '"plato"))
++(let $9 (Uint64 '1))
++(let $10 (YtReadTable! world $3 '((YtSection '((YtPath $8 '('"key") (Void) (Void) (Void))) '('('"take" $9))))))
++(let $11 '('('"blockInputReady")))
++(let $12 '('type))
++(let $13 '('autoref))
++(let $14 '('unordered))
++(let $15 '($12 '('discard) $13 $14))
++(let $16 (ResFill! $1 $2 (Key) (OrderedFlatMap (YtTableContent $10 $11) (lambda '($23) (Just (AsStruct '('"key" (Member $23 '"key")) '('"value" (String '"x")))))) $15 '"yt"))
++(let $17 (YtReadTable! world $3 '((YtSection '((YtPath $8 '() (Void) (Void) (Void))) '()))))
++(let $18 (lambda '($27) $27))
++(let $19 (AggregationTraits (StructType) (lambda '($24) $9) (lambda '($25 $26) (Inc $26)) $18 $18 (lambda '($28 $29) (AggrAdd $28 $29)) $18 (Uint64 '0)))
++(let $20 (Aggregate (YtTableContent $17 $11) '() '('('Count0 $19)) '()))
++(let $21 '($12 $13 '('columns '('"n")) $14))
++(let $22 (ResFill! (Sync! $1 (Commit! $16 $2)) $2 (Key) (FlatMap $20 (lambda '($30) (Just (AsStruct '('"n" (Member $30 'Count0)))))) $21 '"yt"))
++(return (Commit! (Commit! $22 $2) (DataSink '"yt" '"plato") '('('"epoch" '1))))
++)
+```
+
+**File**: `yt/yql/tests/sql/yt_file/part7/canondata/test.TestYtFile_blocks-table_content_empty_projection-.test_Peephole_/opt.yql` (added, +20/-0)
+```diff
+@@ -0,0 +1,20 @@
++(
++(let $1 (YtConfigure! world (DataSource '"yt" '"$all") '"Attr" '"jobblocktablecontent" '""))
++(let $2 (DataSink 'result))
++(let $3 (DataSource '"yt" '"plato"))
++(let $4 '@@["StructType";[["key";["DataType";"String"]];["subkey";["DataType";"String"]];["value";["DataType";"String"]]]]@@)
++(let $5 (YqlRowSpec '('NativeYtTypeFlags '0) '('StrictSchema '1) '('UniqueKeys '0) '('Type $4)))
++(let $6 (YtMeta '('CanWrite '1) '('DoesExist '1) '('YqlCompatibleScheme '1) '('InferredScheme '0) '('IsDynamic '0) '('IsLink '0) '('HasRLS '0)))
++(let $7 (YtStat '('Id '"Input") '('RecordsCount '"10") '('DataSize '"420") '('ChunkCount '1) '('ModifyTime '0) '('Revision '0)))
++(let $8 (YtTable '"Input" $5 $6 $7 '() (Void) (Void) '"plato"))
++(let $9 (YtReadTable! world $3 '((YtSection '((YtPath $8 '('"key") (Void) (Void) (Void))) '('('"take" (Uint64 '1)))))))
++(let $10 '('type))
++(let $11 '('autoref))
++(let $12 '('unordered))
++(let $13 '($10 '('discard) $11 $12))
++(let $14 (ResFill! $1 $2 (Key) (OrderedMap (ListFromBlocks (YtBlockTableContent $9 '())) (lambda '($18) (AsStruct '('"key" (Member $18 '"key")) '('"value" (String '"x"))))) $13 '"yt"))
++(let $15 (YtReadTable! world $3 '((YtSection '((YtPath $8 '() (Void) (Void) (Void))) '()))))
++(let $16 '($10 $11 '('columns '('"n")) $12))
++(let $17 (ResFill! (Sync! $1 (Commit! $14 $2)) $2 (Key) (AsList (AsStruct '('"n" (Length (ListFromBlocks (YtBlockTableContent $15 '())))))) $16 '"yt"))
++(return (Commit! (Commit! $17 $2) (DataSink '"yt" '"plato") '('('"epoch" '1))))
++)
 ```
 
 #### Recent Merged Pull Requests:
@@ -1634,7 +2102,7 @@ commit_hash:b5c61761739ab052d728afb14140877406963922
 - **PR #1959** (closed): [docs] Update Release Notes (@ytsaurus-actions[bot])
 - **PR #1953** (closed): [docs] Update Release Notes (@ytsaurus-actions[bot])
 - **PR #1951** (closed): [docs] Update Release Notes (@ytsaurus-actions[bot])
-- **PR #1939** (closed): yt/go: add UserScript.DockerImage and structured secure_vault values (@omri-sha)
+- **PR #1949** (closed): yt/go: configurable block size and opt-in encoder reuse for compressed request bodies (@orloffv)
 
 ---
 
@@ -1654,37 +2122,122 @@ commit_hash:b5c61761739ab052d728afb14140877406963922
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [yt/go] YT-25644 Fix retries of ExecTx and cross-cell CopyNode and MoveNode
+## X. YQL-21910: Fix DyNumber precision and exponent validation
 
 **RULE**:
-When implementing operations in `yt/go/yt/integration/transaction_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ytsaurus/ytsaurus. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `yql/essentials/types/dynumber/dynumber.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ytsaurus/ytsaurus. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b5577818`: [yt/go] YT-25644 Fix retries of ExecTx and cross-cell CopyNode and MoveNode. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `1fec15ca`: YQL-21910: Fix DyNumber precision and exponent validation. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `yt/go/yt/integration/transaction_test.go`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `yql/essentials/types/dynumber/dynumber.cpp`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
+#include <array>
+namespace {
+constexpr size_t MaxPrecision = 38;
+constexpr i64 MinPower = -129;
+constexpr i64 MaxPower = 126;
 
-	options := &yt.StartTxOptions{TransactionOptions: &yt.TransactionOptions{TransactionID: rootTx.ID()}}
-	tx, err := yc.BeginTx(ctx, options)
-	require.NoError(t, err)
-	_, err = tx.BeginTx(ctx, options)
-	require.NoError(t, err)
-	require.Equal(t, rootTx.ID(), options.TransactionID)
+struct TNormalizedNumber {
+    bool Negative = false;
+    i64 Power = 0;
+    std::array<char, MaxPrecision> Digits{};
+    size_t Precision = 0;
+
+    bool ParseMantissa(TStringBuf mantissa) {
+        bool afterDot = false;
+        size_t digitCount = 0;
+        for (char digit : mantissa) {
+            if (digit == '.' && !afterDot) {
+                afterDot = true;
+                continue;
+            }
+            if (digit < '0' || digit > '9') {
+                return false;
+            }
+            if (digit == '0' && !digitCount) {
+                Power -= afterDot;
+                continue;
+            }
+            Power += !afterDot;
+            ++digitCount;
+            // Zeros only contribute to precision once followed by a nonzero digit.
+            if (digit != '0') {
+                if (digitCount > MaxPrecision) {
+                    return false;
+                }
+                Digits[digitCount - 1] = digit - '0';
+                Precision = digitCount;
+            }
+        }
+        return true;
+    }
+};
+
+TMaybe<TNormalizedNumber> No
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+#include <library/cpp/containers/stack_vector/stack_vec.h>
+
+#include <util/stream/buffer.h>
+#include <util/stream/format.h>
+    if (str.empty()) {
+        return false;
+    }
+    auto s = str.data();
+    auto l = str.size();
+    const bool neg = '-' == *s;
+    if (neg || '+' == *s) {
+        ++s;
+        --l;
+    }
+    if (!l) {
+        return false;
+    }
+    bool hasDot = false;
+    auto beforeDot = 0U;
+    auto nonZeroAfterDot = 0U;
+    bool hasNonZeroAfterDot = false;
+    auto zeroAfterDot = 0U;
+    i16 ePower = 0;
+    auto tailZeros = 0U;
+    for (auto i = 0U; i < l; ++i) {
+        const auto c = s[i];
+        const bool isZero = '0' == c;
+        if (!hasDot && isZero && !beforeDot) {
+            continue;
+        }
+        if (c == '.') {
+            if (hasDot) {
+                return false;
+            }
+            hasDot = true;
+            continue;
+        }
+        if (c == 'e' || c == 'E') {
+            if (++i >= l) {
+                return false;
+            }
+            if (!TryFromString(s + i, l - i, ePower)) {
+                return false;
+            }
+            break;
+        }
+        if (!std::isdigit(c)) {
+            return false;
+        }
+        if
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b5577818` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `1fec15ca` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

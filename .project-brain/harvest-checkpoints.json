@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-26T02:46:09.479Z",
+  "last_updated": "2026-12-26T03:39:24.067Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -8556,14 +8556,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-ytsaurus-ytsaurus",
-      "content_hash": "06e0ca784be0a13d510acc93ef81a9fafee7024c197aed10f1ebd6496924d9e1",
-      "verified_at": "2026-12-24T17:33:51.325Z",
+      "content_hash": "986e390abfc4fb02e2f0a7b146546552806411f4a8b0623eaed4d6f4fe2c4dc2",
+      "verified_at": "2026-12-26T03:39:24.066Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-24T17:33:51.325Z"
+      "last_updated": "2026-12-26T03:39:24.066Z"
     },
     "franken-ui/ui": {
       "repository": "franken-ui/ui",
@@ -9501,14 +9501,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-envoyproxy-envoy",
-      "content_hash": "36496734d928d7a4e097f4c8587efb7338b48418c5f022ca61d91bab6d026e4d",
-      "verified_at": "2026-12-24T20:13:34.016Z",
+      "content_hash": "2b6ffb1c4347065604124489a39cd383c5d5040b73078eff1ca56839cbbf8e1f",
+      "verified_at": "2026-12-26T03:39:16.711Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-24T20:13:34.016Z"
+      "last_updated": "2026-12-26T03:39:16.711Z"
     },
     "tursodatabase/turso": {
       "repository": "tursodatabase/turso",

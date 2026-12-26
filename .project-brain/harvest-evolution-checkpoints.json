@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-26T02:46:22.970Z",
+  "last_updated": "2026-12-26T03:39:37.348Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-26T02:46:20.510Z",
@@ -228,9 +228,9 @@
       "staged_for_review": 0
     },
     "envoyproxy-envoy-learnings.md": {
-      "processed_at": "2026-12-22T06:10:56.668Z",
-      "promoted_canonical": 1,
-      "staged_for_review": 0
+      "processed_at": "2026-12-26T03:39:28.785Z",
+      "promoted_canonical": 0,
+      "staged_for_review": 1
     },
     "sxyazi-yazi-learnings.md": {
       "processed_at": "2026-12-25T14:42:19.280Z",
@@ -268,7 +268,7 @@
       "staged_for_review": 1
     },
     "zseven-w-openpencil-learnings.md": {
-      "processed_at": "2026-12-26T02:12:24.734Z",
+      "processed_at": "2026-12-26T03:39:34.862Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2718,7 +2718,7 @@
       "staged_for_review": 0
     },
     "ytsaurus-ytsaurus-learnings.md": {
-      "processed_at": "2026-12-24T17:33:57.238Z",
+      "processed_at": "2026-12-26T03:39:31.901Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -5363,7 +5363,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 13842,
+  "total_dossiers_evaluated": 13845,
   "total_canonical_promoted": 1220,
-  "total_staged_for_review": 10231
+  "total_staged_for_review": 10234
 }

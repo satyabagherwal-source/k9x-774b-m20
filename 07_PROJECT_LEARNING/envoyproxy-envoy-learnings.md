@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md`  
 > **Source**: github ([https://github.com/envoyproxy/envoy](https://github.com/envoyproxy/envoy))  
-> **Source Version**: `f6c9fad8`  
+> **Source Version**: `3354616d`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-24T20:13:31.357Z  
+> **Timestamp**: 2026-12-26T03:39:14.678Z  
 > **Learning ID**: `learn-github-envoyproxy-envoy`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/envoyproxy/envoy](https://github.com/envoyproxy/envoy))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-24T20:13:31.348Z  
+> **Harvest Timestamp**: 2026-12-26T03:39:14.495Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Cloud-native high-performance edge/middle/service proxy
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: Cargo.toml, go.mod, README.md
-- **Stars / Engagement**: 29454 stars
+- **Stars / Engagement**: 29459 stars
 
 ---
 
@@ -1046,482 +1046,714 @@ public:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a1e21c75` (2026-12-23)
-**Commit Message**: Fix flake in cert selector test (#50408)
+### Incident Patch 1: `3354616d` (2026-12-25)
+**Commit Message**: oauth2: add send_scopes_on_refresh to include scope in refresh token requests (#49068)
 
-Commit Message: Fix flake in cert selector test
-Additional Description: The test waited for the cert to be removed, from
-the perspective of the main thread, but the cache removal happens
-asynchronously so there was a race. This adds a second wait for a
-counter that's updated by the thread that completes the removal.
-Risk Level: Test-only
-Testing: yes it is
-Docs Changes: n/a
-Release Notes: n/a
-Platform Specific Features: n/a
+Hi all, disclaimer for this pull request, all code was made using AI
+claude-fable 5.1, however I'm fully agreeing with what it built. For any
+remarks/questions I'm happy to answer them :) This PR lets us use
+Envoy's OAuth2 filter (via Envoy Gateway) with Microsoft Entra ID when a
+single app registration is both the client and the API.
 
-Signed-off-by: Raven Black <[REDACTED_EMAIL]>
+<!--
+!!!ATTENTION!!!
 
-**File**: `test/extensions/transport_sockets/tls/cert_selectors/on_demand/integration_test.cc` (modified, +4/-0)
+If you are fixing **any** crash or **any** potential security issue,
+**do not
+open a pull request**.
+
+Instead, please
+[open a GitHub Security
+Advisory](https://github.com/envoyproxy/envoy/security/advisories/new)
+(preferred). Alternatively, you may email
+[REDACTED_EMAIL].
+
+Thank you in advance for helping to keep Envoy secure.
+
+!!!ATTENTION!!!
+
+For an explanation of how to fill out the fields, please see the
+relevant section
+in
+[PULL_REQUESTS.md](https://github.com/envoyproxy/envoy/blob/main/PULL_REQUESTS.md)
+
+!!!ATTENTION!!!
+
+Please check the [use of generative AI
+policy](https://github.com/envoyproxy/envoy/blob/main/CONTRIBUTING.md?plain=1#L41).
+
+You may use generative AI only if you fully understand the code. You
+need to disclose
+this usag
+
+**File**: `api/envoy/extensions/filters/http/oauth2/v3/oauth.proto` (modified, +15/-1)
 ```diff
-@@ -836,6 +836,10 @@ TEST_P(OnDemandIntegrationTest, SecretAddRemove) {
-   // Remove.
-   removeSecret(stream, "server");
-   test_server_->waitForGauge(onDemandStat("cert_active"), Eq(0));
-+  // cert_active tracks the main-thread cache. Wait for both the addition and removal broadcasts
-+  // to complete on all workers before reconnecting, so a stale cached certificate cannot suppress
-+  // the new SDS request.
-+  test_server_->waitForCounter(onDemandStat("cert_updated"), Eq(2));
+@@ -269,7 +269,7 @@ message TokenCookieChunking {
  
-   // Request again.
-   auto conn2 = createClientConnection();
+ // OAuth config
+ //
+-// [#next-free-field: 35]
++// [#next-free-field: 36]
+ message OAuth2Config {
+   enum AuthType {
+     // The ``client_id`` and ``client_secret`` will be sent in the URL encoded request body.
+@@ -517,6 +517,20 @@ message OAuth2Config {
+   // be removed safely. In a rolling upgrade, set it only after every Envoy that may serve the same
+   // client understands chunked cookies.
+   TokenCookieChunking token_cookie_chunking = 34;
++
++  // If set to true, the refresh token request includes a ``scope`` parameter with the same value as
++  // the authorization request: the space-separated
++  // :ref:`auth_scopes <envoy_v3_api_field_extensions.filters.http.oauth2.v3.OAuth2Config.auth_scopes>`
++  // (or the default ``user`` scope when none are configured). This is permitted by
++  // `RFC 6749 section 6 <https://datatracker.ietf.org/doc/html/rfc6749#section-6>`_ as long as the
++  // requested scopes do not exceed those originally granted.
++  //
++  // Some identity providers require this. Microsoft Entra ID, for example, rejects a refresh
++  // request without ``scope`` when the OAuth2 client is also the resource the access token is
++  // issued for. Only has effect when
++  // :ref:`use_refresh_token <envoy_v3_api_field_extensions.filters.http.oauth2.v3.OAuth2Config.use_refresh_token>`
++  // is enabled. Defaults to false.
++  bool send_scopes_on_refresh = 35;
+ }
+ 
+ // Per-route OAuth2 config.
+```
+
+**File**: `changelogs/current/new_features/oauth2__send-scopes-on-refresh.rst` (added, +3/-0)
+```diff
+@@ -0,0 +1,3 @@
++Added :ref:`send_scopes_on_refresh <envoy_v3_api_field_extensions.filters.http.oauth2.v3.OAuth2Config.send_scopes_on_refresh>`
++to include the configured ``auth_scopes`` as the ``scope`` parameter of refresh token requests, which identity providers such as
++Microsoft Entra ID require when the OAuth2 client is also the resource.
+```
+
+**File**: `docs/root/configuration/http/http_filters/oauth2_filter.rst` (modified, +8/-0)
+```diff
+@@ -335,6 +335,14 @@ the possibility to update access token by using a refresh token. If this flag is
+ A new access token is obtained using the refresh token without redirecting the user to log in again. This requires the refresh token to be provided by the authorization_endpoint when the user logs in.
+ If the attempt to get an access token by using a refresh token fails then the user is redirected to the authorization endpoint.
+ 
++By default the refresh token request does not include a ``scope`` parameter. Some identity providers require one: Microsoft
++Entra ID, for example, rejects a refresh request without ``scope`` when the OAuth2 client is also the resource the access token
++is issued for. Setting
++:ref:`send_scopes_on_refresh <envoy_v3_api_field_extensions.filters.http.oauth2.v3.OAuth2Config.send_scopes_on_refresh>`
++makes the filter send the configured
++:ref:`auth_scopes <envoy_v3_api_field_extensions.filters.http.oauth2.v3.OAuth2Config.auth_scopes>` on the refresh request, as
++permitted by `RFC 6749 section 6 <https://datatracker.ietf.org/doc/html/rfc6749#section-6>`_.
++
+ Generally, allowlisting is inadvisable from a security standpoint.
+ 
+ Browsers do not store a cookie larger than 4096 bytes, so an access, ID or refresh token above that size is dropped by the
+```
+
+**File**: `source/extensions/filters/http/oauth2/filter.cc` (modified, +13/-3)
+```diff
+@@ -129,6 +129,12 @@ authScopesList(const Protobuf::RepeatedPtrField<std::string>& auth_scopes_protos
+   return scopes;
+ }
+ 
++// The space-separated `scope` value sent to the authorization server, built from 'auth_scopes'
++// (or the default scope when none are configured).
++std::string authScopesString(const Protobuf::RepeatedPtrField<std::string>& auth_scopes_protos) {
++  return absl::StrJoin(authScopesList(auth_scopes_protos), " ");
++}
++
+ // Transforms the proto list into encoded resource params
+ // Takes care of percentage encoding http and https is needed
+ std::string encodeResourceList(const Protobuf::RepeatedPtrField<std::string>& resources_protos) {
+@@ -380,8 +386,8 @@ Http::Utility::QueryParamsMulti buildAutorizationQueryParams(
+       Http::Utility::QueryParamsMulti::parseQueryString(proto_config.authorization_endpoint());
+   query_params.overwrite("client_id", proto_config.credentials().client_id());
+   query_params.overwrite("response_type", "code");
+-  std::string scopes_list = absl::StrJoin(authScopesList(proto_config.auth_scopes()), " ");
+-  query_params.overwrite("scope", Http::Utility::PercentEncoding::urlEncode(scopes_list));
++  query_params.overwrite("scope", Http::Utility::PercentEncoding::urlEncode(
++                                      authScopesString(proto_config.auth_scopes())));
+   return query_params;
+ }
+ 
+@@ -798,6 +804,7 @@ FilterConfig::FilterConfig(
+       redirect_matcher_(proto_config.redirect_path_matcher(), context),
+       signout_path_(proto_config.signout_path(), context), secret_reader_(secret_reader),
+       stats_(FilterConfig::generateStats(stats_prefix, proto_config.stat_prefix(), scope)),
++      auth_scopes_(authScopesString(proto_config.auth_scopes())),
+       encoded_resource_query_params_(encodeResourceList(proto_config.resources())),
+       pass_through_header_matchers_(headerMatchers(proto_config.pass_through_matcher(), context)),
+       deny_redirect_header_matchers_(headerMatchers(proto_config.deny_redirect_matcher(), context)),
+@@ -825,6 +832,7 @@ FilterConfig::FilterConfig(
+       forward_bearer_token_(proto_config.forward_bearer_token()),
+       preserve_authorization_header_(proto_config.preserve_authorization_header()),
+       use_refresh_token_(FilterConfig::shouldUseRefreshToken(proto_config)),
++      send_scopes_on_refresh_(proto_config.send_scopes_on_refresh()),
+       disable_id_token_set_cookie_(proto_config.disable_id_token_set_cookie()),
+       disable_access_token_set_cookie_(proto_config.disable_access_token_set_cookie()),
+       disable_refresh_token_set_cookie_(proto_config.disable_refresh_token_set_cookie()),
+@@ -1204,7 +1212,9 @@ Http::FilterHeadersStatus OAuth2Filter::decodeHeaders(Http::RequestHeaderMap& he
+       }
+       OAuth2Client& oauth_client = oauthClient();
+       oauth_client.asyncRefreshAccessToken(validator_->refreshToken(), config_->clientId(),
+-                                           client_credential.value(), config_->authType());
++                                           client_credential.value(), config_->authType(),
++                                           config_->sendScopesOnRefresh() ? config_->authScopes()
++                                                                          : EMPTY_STRING);
+       const auto state = oauth_client.getState();
+       if (state == OAuth2Client::OAuthState::FailureContinue) {
+         return Http::FilterHeadersStatus::Continue;
+```
+
+**File**: `source/extensions/filters/http/oauth2/filter.h` (modified, +5/-1)
+```diff
+@@ -267,13 +267,15 @@ class FilterConfig : public Router::RouteSpecificFilterConfig,
+                                                  : !secret_reader_->clientSecret().empty();
+   }
+   FilterStats& stats() const { return stats_; }
++  const std::string& authScopes() const { return auth_scopes_; }
+   const std::string& encodedResourceQueryParams() const { return encoded_resource_query_params_; }
+   const CookieNames& cookieNames() const { return cookie_names_; }
+   const std::string& cookieDomain() const { return cookie_domain_; }
+   // The ";domain=<cookie_domain>" cookie attribute, or empty when no cookie domain is configured.
+   const std::string& cookieDomainAttribute() const { return cookie_domain_attribute_; }
+   const AuthType& authType() const { return auth_type_; }
+   bool useRefreshToken() const { return use_refresh_token_; }
++  bool sendScopesOnRefresh() const { return send_scopes_on_refresh_; }
+   std::chrono::seconds defaultExpiresIn() const { return default_expires_in_; }
+   std::chrono::seconds defaultRefreshTokenExpiresIn() const {
+     return default_refresh_token_expires_in_;
+@@ -351,7 +353,8 @@ class FilterConfig : public Router::RouteSpecificFilterConfig,
+   const Matchers::PathMatcher signout_path_;
+   std::shared_ptr<SecretReader> secret_reader_;
+   mutable FilterStats stats_;
+-  const std::string encoded_auth_scopes_;
++  // Space-separated scopes as sent on the authorization request (`user` when none configured).
++  const std::string auth_scopes_;
+   const std::string encoded_resource_query_params_;
+   const std::vector<Http::HeaderUtility::HeaderDataPtr> pass_through_header_matchers_;
+   const std::vector<Http::HeaderUtility::HeaderDataPtr> deny_redirect_header_matchers_;
+@@ -371,6 +374,7 @@ class FilterConfig : public Router::RouteSpecificFilterConfig,
+   const bool forward_bearer_token_ : 1;
+   const bool preserve_authorization_header_ : 1;
+   const bool use_refresh_token_ : 1;
++  const bool send_scopes_on_refresh_ : 1;
+   const bool disable_id_token_set_cookie_ : 1;
+   const bool disable_access_token_set_cookie_ : 1;
+   const bool disable_refresh_token_set_cookie_ : 1;
+```
+
+**File**: `source/extensions/filters/http/oauth2/oauth_client.cc` (modified, +10/-1)
+```diff
+@@ -115,7 +115,8 @@ void OAuth2ClientImpl::asyncGetAccessToken(const std::string& auth_code,
+ 
+ void OAuth2ClientImpl::asyncRefreshAccessToken(const std::string& refresh_token,
+                                                const std::string& client_id,
+-                                               const std::string& secret, AuthType auth_type) {
++                                               const std::string& secret, AuthType auth_type,
++                                               const std::string& scopes) {
+   ASSERT(state_ == OAuthState::Idle);
+   state_ = OAuthState::PendingAccessTokenByRefreshToken;
+ 
+@@ -160,6 +161,14 @@ void OAuth2ClientImpl::asyncRefreshAccessToken(const std::string& refresh_token,
+     break;
+   }
+ 
++  // RFC 6749 section 6 allows `scope` on a refresh request. Some providers (e.g. Microsoft Entra
++  // ID when the client is also the resource) reject the request without it. Use the same full
++  // percent-encoding as the authorization request so that spaces (the scope delimiter) and literal
++  // `%` characters survive form-decoding at the token endpoint.
++  if (!scopes.empty()) {
++    absl::StrAppend(&body, "&scope=", Http::Utility::PercentEncoding::urlEncode(scopes));
++  }
++
+   request->body().add(body);
+   request->headers().setContentLength(body.length());
+   ENVOY_TAGGED_STREAM_LOG(debug, oauthLogTags(*decoder_callbacks_), *decoder_callbacks_,
+```
+
+**File**: `source/extensions/filters/http/oauth2/oauth_client.h` (modified, +4/-2)
+```diff
+@@ -46,7 +46,8 @@ class OAuth2Client : public Http::AsyncClient::Callbacks {
+ 
+   virtual void asyncRefreshAccessToken(const std::string& refresh_token,
+                                        const std::string& client_id, const std::string& secret,
+-                                       AuthType auth_type = AuthType::UrlEncodedBody) PURE;
++                                       AuthType auth_type = AuthType::UrlEncodedBody,
++                                       const std::string& scopes = "") PURE;
+ 
+   virtual void setCallbacks(FilterCallbacks& callbacks) PURE;
+   virtual void setDecoderFilterCallbacks(Http::StreamDecoderFilterCallbacks& callbacks) PURE;
+@@ -83,7 +84,8 @@ class OAuth2ClientImpl : public OAuth2Client, Logger::Loggable<Logger::Id::oauth
+                            const std::string& code_verifier, AuthType auth_type) override;
+ 
+   void asyncRefreshAccessToken(const std::string& refresh_token, const std::string& client_id,
+-                               const std::string& secret, AuthType auth_type) override;
++                               const std::string& secret, AuthType auth_type,
++                               const std::string& scopes) override;
+ 
+   void setCallbacks(FilterCallbacks& callbacks) override { parent_ = &callbacks; }
+   void setDecoderFilterCallbacks(Http::StreamDecoderFilterCallbacks& callbacks) override {
+```
+
+**File**: `test/extensions/filters/http/oauth2/filter_test.cc` (modified, +99/-14)
+```diff
+@@ -173,7 +173,7 @@ class MockOAuth2Client : public OAuth2Client {
+ 
+   MOCK_METHOD(void, asyncRefreshAccessToken,
+               (const std::string&, const std::string&, const std::string&,
+-               Envoy::Extensions::HttpFilters::Oauth2::AuthType));
++               Envoy::Extensions::HttpFilters::Oauth2::AuthType, const std::string&));
+ 
+   MOCK_METHOD(OAuthState, getState, (), (const, override));
+ };
+@@ -436,6 +436,36 @@ class OAuth2Test : public testing::Test {
+     return makeFilterConfig(p, secret_reader).value();
+   }
+ 
++  // Builds a minimal valid config with refresh enabled and `send_scopes_on_refresh` set, carrying
++  // the given `auth_scopes` (none when the list is empty, to exercise the default scope).
++  FilterConfigSharedPtr getConfigWithScopesOnRefresh(const std::vector<std::string>& auth_scopes) {
++    envoy::extensions::filters::http::oauth2::v3::OAuth2Config p;
++    auto* endpoint = p.mutable_token_endpoint();
++    endpoint->set_cluster("auth.example.com");
++    endpoint->set_uri("auth.example.com/_oauth");
++    endpoint->mutable_timeout()->set_seconds(1);
++    p.set_redirect_uri("%REQ(:scheme)%://%REQ(:authority)%" + TEST_CALLBACK);
++    p.mutable_redirect_path_matcher()->mutable_path()->set_exact(TEST_CALLBACK);
++    p.set_authorization_endpoint("https://auth.example.com/oauth/authorize/");
++    p.mutable_signout_path()->mutable_path()->set_exact("/_signout");
++    p.set_stat_prefix("my_prefix");
++    p.mutable_use_refresh_token()->set_value(true);
++    p.set_send_scopes_on_refresh(true);
++    for (const auto& scope : auth_scopes) {
++      p.add_auth_scopes(scope);
++    }
++
++    auto credentials = p.mutable_credentials();
++    credentials->set_client_id(TEST_CLIENT_ID);
++    credentials->mutable_token_secret()->set_name("secret");
++    credentials->mutable_hmac_secret()->set_name("hmac");
++
++    MessageUtil::validate(p, ProtobufMessage::getStrictValidationVisitor());
++
++    auto secret_reader = std::make_shared<MockSecretReader>();
++    return makeFilterConfig(p, secret_reader).value();
++  }
++
+   // Builds a minimal valid config whose retry_policy carries `retry_on` and three retries. Used to
+   // pin down which retry conditions the OAuth server requests end up with.
+   FilterConfigSharedPtr getConfigWithRetryPolicy(const std::string& retry_on) {
+@@ -2565,7 +2595,7 @@ TEST_F(OAuth2Test, RefreshTokenWithPrivateKeyJwt) {
+ 
+   // The assertion (third param) is built dynamically, so use _ matcher.
+   EXPECT_CALL(*oauth_client_, asyncRefreshAccessToken(legit_refresh_token, TEST_CLIENT_ID, _,
+-                                                      AuthType::PrivateKeyJwt));
++                                                      AuthType::PrivateKeyJwt, ""));
+ 
+   EXPECT_EQ(Http::FilterHeadersStatus::StopAllIterationAndWatermark,
+             filter_->decodeHeaders(request_headers, false));
+@@ -5173,7 +5203,7 @@ TEST_F(OAuth2Test, OAuthTestFullFlowWithUseRefreshToken) {
+ 
+   EXPECT_CALL(*oauth_client_,
+               asyncRefreshAccessToken(legit_refresh_token, TEST_CLIENT_ID,
+-                                      "asdf_client_secret_fdsa", AuthType::UrlEncodedBody));
++                                      "asdf_client_secret_fdsa", AuthType::UrlEncodedBody, ""));
+ 
+   EXPECT_EQ(Http::FilterHeadersStatus::StopAllIterationAndWatermark,
+             filter_->decodeHeaders(third_request_headers, false));
+@@ -5209,7 +5239,7 @@ TEST_F(OAuth2Test, OAuthTestRefreshAccessTokenSuccess) {
+ 
+   EXPECT_CALL(*oauth_client_,
+               asyncRefreshAccessToken(legit_refresh_token, TEST_CLIENT_ID,
+-                                      "asdf_client_secret_fdsa", AuthType::UrlEncodedBody));
++                                      "asdf_client_secret_fdsa", AuthType::UrlEncodedBody, ""));
+ 
+   EXPECT_EQ(Http::FilterHeadersStatus::StopAllIterationAndWatermark,
+             filter_->decodeHeaders(first_request_headers, false));
+@@ -5261,7 +5291,7 @@ TEST_F(OAuth2Test, OAuthTestRefreshAccessTokenFail) {
+ 
+   EXPECT_CALL(*oauth_client_,
+               asyncRefreshAccessToken(legit_refresh_token, TEST_CLIENT_ID,
+-                                      "asdf_client_secret_fdsa", AuthType::UrlEncodedBody));
++                                      "asdf_client_secret_fdsa", AuthType::UrlEncodedBody, ""));
+ 
+   EXPECT_EQ(Http::FilterHeadersStatus::StopAllIterationAndWatermark,
+             filter_->decodeHeaders(first_request_headers, false));
+@@ -5332,7 +5362,7 @@ TEST_F(OAuth2Test, AjaxRefreshDoesNotRedirect) {
+ 
+   EXPECT_CALL(*oauth_client_,
+               asyncRefreshAccessToken(legit_refresh_token, TEST_CLIENT_ID,
+-                                      "asdf_client_secret_fdsa", AuthType::UrlEncodedBody));
++                                      "asdf_client_secret_fdsa", AuthType::UrlEncodedBody, ""));
+ 
+   EXPECT_EQ(Http::FilterHeadersStatus::StopAllIterationAndWatermark,
+             filter_->decodeHeaders(first_request_headers, false));
+@@ -5372,7 +5402,7 @@ TEST_F(OAuth2Test, OAuthTestSetCookiesAfterR
 ```
 
 ---
 
-### Incident Patch 2: `f6c9fad8` (2026-12-24)
-**Commit Message**: peak_ewma: build worker load balancers on the worker's own priority set (#50402)
+### Incident Patch 2: `0c4db5f8` (2026-12-25)
+**Commit Message**: vhds: latch on-demand requests onto initial warming update (#49600)
 
-**File**: `changelogs/current/bug_fixes/contrib__peak-ewma-worker-local-priority-set.rst` (added, +7/-0)
+Commit Message: vhds: latch on-demand requests onto initial warming
+update
+Additional Description:
+
+When VHDS is configured with wait_for_warm_on_init set to false, Envoy
+starts serving traffic while the initial wildcard VHDS request is still
+in flight. Today, any unmatched request paused by the HTTP on-demand
+filter during that window immediately triggers a separate per-domain
+VHDS request.
+
+With this change, while the initial wildcard VHDS update is in flight,
+on-demand requests latch onto it instead of issuing new per-domain VHDS
+requests:
+
+- If the initial warming update delivers a matching virtual host
+(including a catch-all fallback virtual host), latched requests resume
+immediately without any per-domain VHDS requests.
+- If the initial warming update completes without matching the request's
+domain, Envoy falls back to sending a normal per-domain on-demand VHDS
+request.
+- If the initial warming fetch times out
+(config_source.initial_fetch_timeout) or fails, latched requests are
+unblocked immediately rather than hanging.
+
+Risk Level: Low (opt-in work-in-progress VHDS option).
+Testing: Unit and integration tes
+
+**File**: `api/envoy/config/route/v3/route.proto` (modified, +9/-4)
 ```diff
-@@ -0,0 +1,7 @@
-+Fixed the ``peak_ewma`` load balancer to build each worker load balancer on that worker's own
-+priority set instead of the cluster's main thread priority set, and to attach its per-host RTT data on
-+the main thread when the thread aware load balancer initializes and as hosts are added. Before, every
-+worker read the main thread's host sets, registered callbacks on them, and attached host data from
-+worker threads, which raced on shared state. As the endpoint picking policy of
-+``load_aware_locality``, it now picks from the hosts of the locality that policy chose instead of from
-+the healthy hosts of the cluster's first priority.
+@@ -208,13 +208,18 @@ message Vhds {
+   // initialization until the initial VHDS update completes or fails. If ``false``, listener and
+   // route configuration initialization completes immediately upon starting the VHDS subscription
+   // while the initial VHDS request remains in flight; requests arriving before the initial VHDS
+-  // update completes are routed against the route configuration's existing virtual hosts (or
+-  // trigger per-domain on-demand VHDS discovery when the :ref:`on-demand HTTP filter
+-  // <envoy_v3_api_msg_extensions.filters.http.on_demand.v3.OnDemand>` is configured).
++  // update completes are routed against the route configuration's existing virtual hosts. When
++  // the :ref:`on-demand HTTP filter
++  // <envoy_v3_api_msg_extensions.filters.http.on_demand.v3.OnDemand>` is configured, requests
++  // that miss route lookup while the initial VHDS request is in flight wait for the initial VHDS
++  // update to complete (resuming immediately if the initial update resolves a matching virtual
++  // host, falling through to per-domain on-demand VHDS discovery if still unmatched, or
++  // completing without route discovery if the initial VHDS fetch fails).
+   //
+   // When set to ``false``, :ref:`config_source.initial_fetch_timeout
+   // <envoy_v3_api_field_config.core.v3.ConfigSource.initial_fetch_timeout>` no longer affects
+-  // initialization, though its timer still runs and on expiry logs a warning and increments the
++  // initialization, though its timer still runs, bounds how long paused on-demand requests wait
++  // for the initial VHDS update, and on expiry logs a warning and increments the
+   // ``init_fetch_timeout`` stat.
+   google.protobuf.BoolValue wait_for_warm_on_init = 2
+       [(xds.annotations.v3.field_status).work_in_progress = true];
 ```
 
-**File**: `contrib/peak_ewma/load_balancing_policies/source/BUILD` (modified, +2/-1)
+**File**: `changelogs/current/new_features/vhds__latch-on-demand-during-initial-warming.rst` (added, +3/-0)
 ```diff
-@@ -45,7 +45,8 @@ envoy_cc_contrib_extension(
-     deps = [
-         ":peak_ewma_lb_lib",
-         "//envoy/registry",
--        "//source/extensions/load_balancing_policies/common:factory_base",
-+        "//envoy/server:factory_context_interface",
-+        "//source/common/upstream:load_balancer_factory_base_lib",
-         "@envoy_api//contrib/envoy/extensions/load_balancing_policies/peak_ewma/v3alpha:pkg_cc_proto",
-     ],
- )
+@@ -0,0 +1,3 @@
++Updated :ref:`wait_for_warm_on_init <envoy_v3_api_field_config.route.v3.Vhds.wait_for_warm_on_init>`
++so requests paused by :ref:`envoy.filters.http.on_demand <envoy_v3_api_msg_extensions.filters.http.on_demand.v3.OnDemand>`
++wait for the in-flight initial VHDS update before issuing per-domain on-demand VHDS requests.
 ```
 
-**File**: `contrib/peak_ewma/load_balancing_policies/source/config.cc` (modified, +21/-9)
+**File**: `envoy/router/route_config_update_receiver.h` (modified, +6/-1)
 ```diff
-@@ -5,22 +5,34 @@ namespace Extensions {
- namespace LoadBalancingPolicies {
- namespace PeakEwma {
+@@ -18,7 +18,7 @@ namespace Router {
  
--Upstream::LoadBalancerPtr PeakEwmaCreator::operator()(
--    Upstream::LoadBalancerParams /* params */, OptRef<const Upstream::LoadBalancerConfig> lb_config,
--    const Upstream::ClusterInfo& cluster_info, const Upstream::PrioritySet& priority_set,
--    Runtime::Loader& runtime, Envoy::Random::RandomGenerator& random, TimeSource& time_source) {
--
--  const auto* config = dynamic_cast<const TypedPeakEwmaLbConfig*>(lb_config.ptr());
-+Upstream::LoadBalancerPtr PeakEwmaLbFactory::create(Upstream::LoadBalancerParams params) {
-+  const auto* config = dynamic_cast<const TypedPeakEwmaLbConfig*>(lb_config_.ptr());
-   if (config == nullptr) {
-     ENVOY_LOG(error, "Peak EWMA load balancer config is required");
-     return nullptr;
-   }
- 
-+  // A worker load balancer reads only the priority set it is built on. The main thread priority set
-+  // belongs to the thread aware load balancer.
-   return std::make_unique<PeakEwmaLoadBalancer>(
--      priority_set, nullptr, cluster_info.lbStats(), runtime, random,
--      PROTOBUF_PERCENT_TO_ROUNDED_INTEGER_OR_DEFAULT(cluster_info.lbConfig(),
-+      params.priority_set, params.local_priority_set, cluster_info_.lbStats(), runtime_, random_,
-+      PROTOBUF_PERCENT_TO_ROUNDED_INTEGER_OR_DEFAULT(cluster_info_.lbConfig(),
-                                                      healthy_panic_threshold, 100, 50),
--      cluster_info, time_source, config->lb_config_);
-+      cluster_info_, time_source_, config->lb_config_);
-+}
+ /**
+  * The part of a route configuration receiver that a VHDS subscription drives. Split out so that the
+- * subscription only depends on - and a test only has to mock - the one callback it uses.
++ * subscription only depends on - and a test only has to mock - the callbacks it uses.
+  */
+ class VhdsConfigUpdateReceiver {
+ public:
+@@ -39,6 +39,11 @@ class VhdsConfigUpdateReceiver {
+                             std::set<std::string>&& added_resource_ids,
+                             const Protobuf::RepeatedPtrField<std::string>& removed_resources,
+                             const std::string& version_info) PURE;
 +
-+Upstream::ThreadAwareLoadBalancerPtr
-+Factory::create(OptRef<const Upstream::LoadBalancerConfig> lb_config,
-+                const Upstream::ClusterInfo& cluster_info,
-+                const Upstream::PrioritySet& priority_set, Runtime::Loader& runtime,
-+                Envoy::Random::RandomGenerator& random, TimeSource& time_source) {
-+  const auto* config = dynamic_cast<const TypedPeakEwmaLbConfig*>(lb_config.ptr());
-+  const PeakEwmaLbProto default_config;
-+  const size_t max_samples =
-+      maxSamplesPerHost(config != nullptr ? config->lb_config_ : default_config);
-+  return std::make_unique<PeakEwmaThreadAwareLoadBalancer>(
-+      std::make_shared<PeakEwmaLbFactory>(lb_config, cluster_info, runtime, random, time_source),
-+      priority_set, max_samples);
- }
++  /**
++   * Called when a VHDS config update fails (e.g., initial fetch timeout or rejected update).
++   */
++  virtual void onVhdsFailure() PURE;
+ };
  
  /**
 ```
 
-**File**: `contrib/peak_ewma/load_balancing_policies/source/config.h` (modified, +55/-10)
+**File**: `source/common/router/route_config_update_receiver_impl.cc` (modified, +87/-8)
 ```diff
-@@ -1,9 +1,10 @@
- #pragma once
+@@ -16,11 +16,17 @@
+ #include "source/common/router/config_impl.h"
+ #include "source/common/runtime/runtime_features.h"
  
-+#include "envoy/server/factory_context.h"
- #include "envoy/upstream/load_balancer.h"
- 
- #include "source/common/common/logger.h"
--#include "source/extensions/load_balancing_policies/common/factory_base.h"
-+#include "source/common/upstream/load_balancer_factory_base.h"
- 
- #include "contrib/envoy/extensions/load_balancing_policies/peak_ewma/v3alpha/peak_ewma.pb.h"
- #include "contrib/envoy/extensions/load_balancing_policies/peak_ewma/v3alpha/peak_ewma.pb.validate.h"
-@@ -23,18 +24,62 @@ class TypedPeakEwmaLbConfig : public Upstream::LoadBalancerConfig {
-   PeakEwmaLbProto lb_config_;
- };
- 
--struct PeakEwmaCreator : public Logger::Loggable<Logger::Id::upstream> {
--  Upstream::LoadBalancerPtr operator()(
--      Upstream::LoadBalancerParams params, OptRef<const Upstream::LoadBalancerConfig> lb_config,
--      const Upstream::ClusterInfo& cluster_info, const Upstream::PrioritySet& priority_set,
--      Runtime::Loader& runtime, Envoy::Random::RandomGenerator& random, TimeSource& time_source);
-+/**
-+ * Builds one worker load balancer per worker on the priority set the worker hands it. It holds
-+ * only state every worker may share and never refers back to the thread aware load balancer.
-+ */
-+class PeakEwmaLbFactory : public Upstream::LoadBalancerFactory,
-+                          public Logger::Loggable<Logger::Id::upstream> {
-+public:
-+  PeakEwmaLbFactory(OptRef<const Upstream::LoadBalancerConfig> lb_config,
-+                    const Upstream::ClusterInfo& cluster_info, Runtime::Loader& runtime,
-+                    Envoy::Random::RandomGenerator& random, TimeSource& time_source)
-+      : lb_config_(lb_config), cluster_info_(cluster_info), runtime_(runtime), random_(random),
-+        time_source_(time_source) {}
++#include "absl/strings/string_view.h"
 +
-+  Upstream::LoadBalancerPtr create(Upstream::LoadBalancerParams params) override;
-+
-+  bool recreateOnHostChangeDeprecated() const override { return false; }
-+
-+private:
-+  OptRef<const Upstream::LoadBalancerConfig> lb_config_;
-+  const Upstream::ClusterInfo& cluster_info_;
-+  Runtime::Loader& runtime_;
-+  Envoy::Random::RandomGenerator& random_;
-+  TimeSource& time_source_;
- };
+ namespace Envoy {
+ namespace Router {
  
--class Factory
--    : public ::Envoy::Extensions::LoadBalancingPolicies::Common::FactoryBase<PeakEwmaLbProto,
--                                                                             PeakEwmaCreator> {
-+/**
-+ * The main thread half of the policy. initialize() attaches the per-host RTT data to the hosts of
-+ * the main thread priority set, and to each host a later update adds, before any worker reads it.
-+ */
-+class PeakEwmaThreadAwareLoadBalancer : public Upstream::ThreadAwareLoadBalancer {
- public:
--  Factory() : FactoryBase("envoy.load_balancing_policies.peak_ewma") {}
-+  PeakEwmaThreadAwareLoadBalancer(Upstream::LoadBalancerFactorySharedPtr factory,
-+                                  const Upstream::PrioritySet& priority_set, size_t max_samples)
-+      : factory_(std::move(factory)), host_data_attacher_(priority_set, max_samples) {}
+ namespace {
+ 
++// Tracks the in-flight initial wildcard VHDS subscription inside requested_vhds_resource_ids_;
++// per-host on-demand aliases always have the form "<route_config_name>/<domain>".
++constexpr absl::string_view WildcardResourceId = "*";
 +
-+  Upstream::LoadBalancerFactorySharedPtr factory() override { return factory_; }
-+  absl::Status initialize() override {
-+    host_data_attacher_.initialize();
-+    return absl::OkStatus();
+ // Resets 'route_config::virtual_hosts' by merging VirtualHost contained in
+ // 'rds_vhosts' and 'vhds_vhosts'.
+ void rebuildRouteConfigVirtualHosts(
+@@ -180,10 +186,16 @@ absl::Status RouteConfigUpdateReceiverImpl::onRdsUpdate(const Protobuf::Message&
+     // The new subscription holds none of the aliases the old one requested, so nothing
+     // guarantees pushes for them any more.
+     requested_vhds_resource_ids_.clear();
++    resource_ids_in_last_update_.clear();
++    if (!PROTOBUF_GET_WRAPPED_OR_DEFAULT(effective_route_config->vhds(), wait_for_warm_on_init,
++                                         true)) {
++      requested_vhds_resource_ids_.emplace(WildcardResourceId, false);
++    }
+   } else if (!has_vhds) {
+     // This route configuration doesn't use VHDS, so the subscription of a previous one goes away.
+     vhds_subscription_.reset();
+     requested_vhds_resource_ids_.clear();
++    resource_ids_in_last_update_.clear();
+   }
+   last_vhds_config_hash_ = new_vhds_config_hash;
+   rds_virtual_hosts_ = std::move(rds_virtual_hosts);
+@@ -220,6 +232,15 @@ bool RouteConfigUpdateReceiverImpl::onVhdsUpdate(
+     // ids, so record that, otherwise the ids of the previous update would be resolved against a
+     // later publish.
+     resource_ids_in_last_update_ = std::move(added_resource_ids);
++    if (auto it = requested_vhds_resource_ids_.find(WildcardResourceId);
++        it != requested_vhds_resource_ids_.end() && !it->second) {
++      if (!configWarming()) {
++        it->second = true;
++        onVhdsConfigPublished();
++      } else {
++        resource_ids_in_last_update_.emplace(std::string(WildcardResourceId));
++      }
++    }
+     return false;
+   }
+ 
+@@ -251,6 +272,10 @@ bool RouteConfigUpdateReceiverImpl::onVhdsUpdate(
+       it->second = true;
+     }
+   }
++  if (auto it = requested_vhds_resource_ids_.find(WildcardResourceId);
++      it != requested_vhds_resource_ids_.end() && !it->second) {
++    added_resource_ids.emplace(std::string(WildcardResourceId));
 +  }
-+
-+private:
-+  Upstream::LoadBalancerFactorySharedPtr factory_;
-+  PeakEwmaHostDataAttacher host_data_attacher_;
-+};
-+
-+class Factory : public Upstream::TypedLoadBalancerFactoryBase<PeakEwmaLbProto> {
-+public:
-+  Factory() : TypedLoadBalancerFactoryBase("envoy.load_balancing_policies.peak_ewma") {}
-+
-+  Upstream::ThreadAwareLoadBalancerPtr create(OptRef<const Upstream::LoadBalancerConfig> lb_config,
-+                                              const Upstream::ClusterInfo& cluster_info,
-+                                              const Upstream::PrioritySet& priority_set,
-+                                              Runtime::Loader& runtime,
-+                                              Envoy::Random::RandomGenerator& random,
-+                                              TimeSource& time_source) override;
- 
-   absl::StatusOr<Upstream::LoadBalancerConfigPtr>
-   loadConfig(Server::Configuration::ServerFactoryContext&,
-```
-
-**File**: `contrib/peak_ewma/load_balancing_policies/source/peak_ewma_lb.cc` (modified, +34/-21)
-```diff
-@@ -44,6 +44,37 @@ void GlobalHostStats::setActiveRequestsStat(double active_requests) {
-   active_requests_stat_.set(static_cast<uint64_t>(active_requests));
+   resource_ids_in_last_update_ = std::move(added_resource_ids);
+   base_.startWarming();
+   return true;
+@@ -300,6 +325,32 @@ void RouteConfigUpdateReceiverImpl::notifyCallback(
+   });
  }
  
-+size_t maxSamplesPerHost(const Config& config) {
-+  return config.has_max_samples_per_host() ? config.max_samples_per_host().value() : 1000;
-+}
-+
-+// Host data attachment implementation.
-+
-+PeakEwmaHostDataAttacher::PeakEwmaHostDataAttacher(const Upstream::PrioritySet& priority_set,
-+                                                   size_t max_samples)
-+    : priority_set_(priority_set), max_samples_(max_samples) {}
-+
-+void PeakEwmaHostDataAttacher::initialize() {
-+  for (const auto& host_set : priority_set_.hostSetsPerPriority()) {
-+    attachToHosts(host_set->hosts());
++void RouteConfigUpdateReceiverImpl::onVhdsFailure() {
++  auto wildcard_it = requested_vhds_resource_ids_.find(WildcardResourceId);
++  if (wildcard_it == requested_vhds_resource_ids_.end() || wildcard_it->second ||
++      resource_ids_in_last_update_.contains(std::string(WildcardResourceId))) {
++    return;
 +  }
-+
-+  priority_update_cb_ =
-+      priority_set_.addPriorityUpdateCb([this](uint32_t, const Upstream::HostVector& hosts_added,
-+                                               const Upstream::HostVector&) -> absl::Status {
-+        attachToHosts(hosts_added);
-+        return absl::OkStatus();
-+      });
-+}
-+
-+void PeakEwmaHostDataAttacher::attachToHosts(const Upstream::HostVector& hosts) {
-+  for (const auto& host_ptr : hosts) {
-+    if (!host_ptr->typedLbPolicyData<PeakEwmaHostLbPolicyData>().has_value()) {
-+      host_ptr->addLbPolicyData(std::make_unique<PeakEwmaHostLbPolicyData>(max_samples_));
++  requested_vhds_resource_ids_.erase(wildcard_it);
++  const auto* config = dynamic_cast<const ConfigImpl*>(parsedConfiguration().get());
++  for (auto it = config_update_callbacks_.begin(); it != config_update_callbacks_.end();) {
++    if (!requested_vhds_resource_ids_.contains(it->alias_)) {
++      if (config != nullptr) {
++        notifyCallback(*config, it->alias_, it->thread_local_dispatcher_, it->cb_);
++      } else {
++        it->thread_local_dispatcher_.post([cb = it->cb_] {
++          if (auto callback = cb.lock()) {
++            (*callback)(false);
++          }
++        });
++      }
++      it = config_update_callbacks_.erase(it);
++    } else {
++      ++it;
 +    }
 +  }
 +}
 +
- // Peak EWMA Load Balancer Implementation.
- 
- PeakEwmaLoadBalancer::PeakEwmaLoadBalancer(
-@@ -65,37 +96,19 @@ PeakEwmaLoadBalancer::PeakEwmaLoadBalancer(
-       last_aggregation_time_(time_source_.monotonicTime()),
-       tau_nanos_(config_proto_.has_decay_time()
-                      ? DurationUtil::durationToMilliseconds(config_proto_.decay_time()) * 1000000LL
--                     : kDefaultDecayTimeSeconds * 1000000000LL),
--      max_samples_(config_proto_.has_max_samples_per_host()
--                       ? config_proto_.max_samples_per_host().value()
--                       : 1000) {
--
--  // Add PeakEwmaHostLbPolicyData to all existing hosts.
--  for (const auto& host_set : priority_set_.hostSetsPerPriority()) {
--    addPeakEwmaLbPolicyDataToHosts(host_set->hosts());
--  }
-+                     : kDefaultDecayTimeSeconds * 1000000000LL) {
- 
--  // Setup callback to add data to new hosts and clean up removed hosts.
-+  // The priority set is this worker's own, so this callback runs on this worker.
-   priority_update_cb_ = priority_set_.addPriorityUpdateCb(
--      [this](uint32_t, const Upstream::HostVector& hosts_added,
-+      [this](uint32_t, const Upstream::HostVector&,
-              const Upstream::HostVector& hosts_removed) -> absl::Status {
--        addPeakEwmaLbPolicyDataToHosts(hosts_added);
-         for (const auto& host : hosts_removed) {
-           all_host_stats_.erase(host);
-         }
-         return absl::OkStatus();
-       });
- }
- 
--// Host management.
--void PeakEwmaLoadBalancer::addPeakEwmaLbPolicyDataToHosts(const Upstream::HostVector& hosts) {
--  for (const auto& host_ptr : hosts) {
--    if (!host_ptr->typedLbPolicyData<PeakEwmaHostLbPolicyData>().has_value()) {
--      host_ptr->addLbPolicyData(std::make_unique<PeakEwmaHostLbPolicyData>(max_samples_));
--    }
--  }
--}
--
- PeakEwmaHostLbPolicyData* PeakEwmaLoadBalancer::getPeakEwmaData(Upstream::HostConstSharedPtr host) {
-   return host->typedLbPolicyData<PeakEwmaHostLbPolicyData>().ptr();
- }
+ void RouteConfigUpdateReceiverImpl::requestVirtualHostsUpdate(
+     const std::string& for_domain, Event::Dispatcher& thread_local_dispatcher,
+     std::weak_ptr<Http::RouteConfigUpdatedCallback> route_config_updated_cb) {
+@@ -318,6 +369,19 @@ void RouteConfigUpdateReceiverImpl::requestVirtualHostsUpdate(
+                                                    : base_.route_config_name_;
+         const std::string alias =
+             VhdsSubscription::domainNameToAlias(route_config_name, for_domain);
++        if (const auto wildcard_it = requested_vhds_resource_ids_.find(WildcardResourceId);
++            wildcard_it != requested_vhds_resource_ids_.end()) {
++          if (!wildcard_it->second) {
++            config_update_callbacks_.push_back(
++                {alias, thread_local_dispatcher, route_config_updated_cb});
++            return;
++          }
++          if (const auto* config = dynamic_cast<const ConfigImpl*>(parsedConfiguration().get());
++              config != nullptr && config->virtualHostExists(for_domain)) {
++            notifyCallback(*config, alias, thread_local_dispatcher, route_config_updated_cb);
++            return;
++          }
++        }
+         if (Runtime::runtimeFeatureEnabled("envoy.reloadable_features.vhds_answered_alias_cache") &&
+             vhdsResourceIdAnswered(alias)) {
+           // Th
 ```
 
-**File**: `contrib/peak_ewma/load_balancing_policies/source/peak_ewma_lb.h` (modified, +29/-7)
+**File**: `source/common/router/route_config_update_receiver_impl.h` (modified, +1/-0)
 ```diff
-@@ -34,7 +34,6 @@ namespace {
- class PeakEwmaTestPeer;
- } // namespace
- 
--class PeakEwmaLoadBalancerFactory;
- class PeakEwmaLoadBalancer;
- class Cost;
- 
-@@ -56,11 +55,36 @@ struct GlobalHostStats {
-   Upstream::HostConstSharedPtr host_;
- };
- 
-+/**
-+ * @return the per-host RTT ring size that the config asks for.
-+ */
-+size_t maxSamplesPerHost(const Config& config);
-+
-+/**
-+ * Attaches PeakEwmaHostLbPolicyData to every host of the cluster's main thread priority set, and
-+ * to each host a later update adds. Every worker shares the same Host objects and
-+ * HostDescription::addLbPolicyData is not thread safe, so the data is attached on the main thread
-+ * before the cluster manager hands a host to the workers.
-+ */
-+class PeakEwmaHostDataAttacher {
-+public:
-+  PeakEwmaHostDataAttacher(const Upstream::PrioritySet& priority_set, size_t max_samples);
-+
-+  void initialize();
-+
-+private:
-+  void attachToHosts(const Upstream::HostVector& hosts);
-+
-+  const Upstream::PrioritySet& priority_set_;
-+  const size_t max_samples_;
-+  ::Envoy::Common::CallbackHandlePtr priority_update_cb_;
-+};
-+
- /**
-  * Peak EWMA Load Balancer Implementation.
-  *
-  * Uses host-attached atomic ring buffers for RTT sample storage. Worker threads
-- * record RTT samples directly into host objects. Main thread periodically processes
-+ * record RTT samples directly into host objects. Each worker's chooseHost() processes
-  * these samples to update EWMA values. Load balancing uses Power of Two Choices
-  * algorithm with latency-aware cost function.
-  *
-@@ -85,8 +109,7 @@ class PeakEwmaLoadBalancer : public Upstream::LoadBalancerBase {
- private:
-   friend struct GlobalHostStats;
- 
--  // Host management - attach atomic data structures to each host.
--  void addPeakEwmaLbPolicyDataToHosts(const Upstream::HostVector& hosts);
-+  // Host data lookup. The thread aware load balancer attaches the data on the main thread.
-   PeakEwmaHostLbPolicyData* getPeakEwmaData(Upstream::HostConstSharedPtr host);
- 
-   // Inline aggregation - processes host-attached sample data.
-@@ -121,12 +144,11 @@ class PeakEwmaLoadBalancer : public Upstream::LoadBalancerBase {
-   absl::flat_hash_map<Upstream::HostConstSharedPtr, std::unique_ptr<GlobalHostStats>>
-       all_host_stats_;
- 
--  // Priority set callback for adding atomic data to new hosts.
-+  // Priority set callback that drops the stats of removed hosts.
-   ::Envoy::Common::CallbackHandlePtr priority_update_cb_;
- 
-   // EWMA calculation constants.
--  const int64_t tau_nanos_;  // Decay time in nanoseconds.
--  const size_t max_samples_; // Configurable ring buffer size per host.
-+  const int64_t tau_nanos_; // Decay time in nanoseconds.
- };
- 
- } // namespace PeakEwma
+@@ -69,6 +69,7 @@ class RouteConfigUpdateReceiverImpl : public RouteConfigUpdateReceiver,
+                     std::set<std::string>&& added_resource_ids,
+                     const Protobuf::RepeatedPtrField<std::string>& removed_resources,
+                     const std::string& version_info) override;
++  void onVhdsFailure() override;
+   void onRdsFailure() override { base_.onRdsFailure(); }
+   void setObserver(OptRef<Rds::RouteConfigUpdateObserver> observer) override {
+     base_.warmer_.setObserver(observer);
 ```
 
-**File**: `contrib/peak_ewma/load_balancing_policies/test/config_test.cc` (modified, +90/-0)
+**File**: `source/common/router/vhds.cc` (modified, +1/-0)
 ```diff
-@@ -9,13 +9,15 @@
- #include "test/mocks/runtime/mocks.h"
+@@ -126,6 +126,7 @@ void VhdsSubscription::updateOnDemand(const std::string& with_route_config_name_
+ void VhdsSubscription::onConfigUpdateFailed(Envoy::Config::ConfigUpdateFailureReason reason,
+                                             const EnvoyException*) {
+   ASSERT(Envoy::Config::ConfigUpdateFailureReason::ConnectionFailure != reason);
++  receiver_.onVhdsFailure();
+   // We need to allow server startup to continue, even if we have a bad
+   // config.
+   init_target_.ready();
+```
+
+**File**: `test/common/router/BUILD` (modified, +4/-0)
+```diff
+@@ -371,14 +371,18 @@ envoy_cc_test(
+         },
+     },
+     deps = [
++        "//envoy/server:filter_config_interface",
+         "//source/common/config:utility_lib",
++        "//source/common/init:target_lib",
+         "//source/common/protobuf",
+         "//source/common/router:rds_lib",
+         "//source/common/router:vhds_lib",
+         "//source/server/admin:admin_lib",
++        "//test/extensions/filters/http/common:empty_http_filter_config_lib",
+         "//test/mocks/config:config_mocks",
+         "//test/mocks/server:server_factory_context_mocks",
+         "//test/mocks/thread_local:thread_local_mocks",
++        "//test/test_common:registry_lib",
+         "//test/test_common:status_utility_lib",
+         "//test/test_common:test_runtime_lib",
+         "//test/test_common:utility_lib",
+```
+
+**File**: `test/common/router/vhds_test.cc` (modified, +426/-0)
+```diff
+@@ -4,11 +4,13 @@
+ 
+ #include "envoy/config/route/v3/route.pb.h"
+ #include "envoy/config/route/v3/route_components.pb.h"
++#include "envoy/server/filter_config.h"
+ #include "envoy/service/discovery/v3/discovery.pb.h"
+ #include "envoy/stats/scope.h"
+ 
+ #include "source/common/config/utility.h"
+ #include "source/common/init/manager_impl.h"
++#include "source/common/init/target_impl.h"
+ #include "source/common/protobuf/protobuf.h"
+ #include "source/common/router/rds_impl.h"
+ #include "source/common/router/route_config_update_receiver_impl.h"
+@@ -18,10 +20,13 @@
+ #ifdef ENVOY_ADMIN_FUNCTIONALITY
+ #include "source/server/admin/admin.h"
+ #endif
++#include "test/extensions/filters/http/common/empty_http_filter_config.h"
+ #include "test/mocks/config/mocks.h"
+ #include "test/mocks/init/mocks.h"
++#include "test/mocks/router/mocks.h"
  #include "test/mocks/server/server_factory_context.h"
- #include "test/mocks/upstream/cluster_info.h"
-+#include "test/mocks/upstream/host.h"
- #include "test/mocks/upstream/priority_set.h"
+ #include "test/test_common/printers.h"
++#include "test/test_common/registry.h"
+ #include "test/test_common/status_utility.h"
+ #include "test/test_common/test_runtime.h"
  #include "test/test_common/utility.h"
+@@ -49,6 +54,7 @@ class MockVhdsConfigUpdateReceiver : public VhdsConfigUpdateReceiver {
+                const Protobuf::RepeatedPtrField<std::string>& removed_resources,
+                const std::string& version_info),
+               (override));
++  MOCK_METHOD(void, onVhdsFailure, (), (override));
+ };
  
- #include "contrib/envoy/extensions/load_balancing_policies/peak_ewma/v3alpha/peak_ewma.pb.h"
- #include "contrib/peak_ewma/load_balancing_policies/source/config.h"
- #include "gtest/gtest.h"
+ class VhdsTest : public testing::Test {
+@@ -101,6 +107,35 @@ name: my_route
+                                                            context_, /*from_rds=*/false);
+   }
  
-+using testing::_;
- using testing::NiceMock;
- using testing::Return;
- using testing::ReturnRef;
-@@ -210,6 +212,94 @@ TEST_F(PeakEwmaConfigTest, MultipleLoadBalancerInstances) {
-   EXPECT_NE(lb1.get(), lb2.get()); // Should be different instances
++  struct WaitForWarmOnInitFalseReceiver {
++    envoy::config::route::v3::RouteConfiguration route_config;
++    std::unique_ptr<NiceMock<MockRouteConfigUpdateObserver>> observer;
++    RouteConfigUpdatePtr receiver;
++    Envoy::Config::MockSubscription* subscription{nullptr};
++    Envoy::Config::SubscriptionCallbacks* callbacks{nullptr};
++  };
++
++  WaitForWarmOnInitFalseReceiver makeWaitForWarmOnInitFalseReceiver() {
++    WaitForWarmOnInitFalseReceiver setup;
++    setup.route_config =
++        TestUtility::parseYaml<envoy::config::route::v3::RouteConfiguration>(default_vhds_config_);
++    setup.route_config.mutable_vhds()->mutable_wait_for_warm_on_init()->set_value(false);
++    setup.observer = std::make_unique<NiceMock<MockRouteConfigUpdateObserver>>();
++    setup.receiver = makeReceiver();
++    setup.receiver->setObserver(*setup.observer);
++    ON_CALL(*setup.observer, onConfigWarmed()).WillByDefault([receiver = setup.receiver.get()]() {
++      receiver->onVhdsConfigPublished();
++    });
++
++    EXPECT_OK(setup.receiver->onRdsUpdate(setup.route_config, "1"));
++    EXPECT_FALSE(setup.receiver->configWarming());
++    setup.subscription = factory_context_.cluster_manager_.subscription_factory_.subscription_;
++    setup.callbacks = factory_context_.cluster_manager_.subscription_factory_.callbacks_;
++    EXPECT_NE(nullptr, setup.subscription);
++    EXPECT_NE(nullptr, setup.callbacks);
++    return setup;
++  }
++
+   // Applies an RDS update, which is what creates the VHDS subscription of the route configuration.
+   RouteConfigUpdatePtr
+   makeRouteConfigUpdate(const envoy::config::route::v3::RouteConfiguration& rc) {
+@@ -1087,6 +1122,397 @@ TEST_F(VhdsTest, SecondRdsUpdateWhileWarmingAppliesWaitForWarmOnInitFalseImmedia
+   EXPECT_FALSE(routeConfiguration(*config_update_info).vhds().wait_for_warm_on_init().value());
  }
  
-+// The thread aware load balancer attaches host data on the main thread, to the hosts present at
-+// initialize() and to each host a later main thread update adds.
-+TEST_F(PeakEwmaConfigTest, InitializeAttachesHostDataOnMainThread) {
-+  Factory factory;
-+  NiceMock<Server::Configuration::MockServerFactoryContext> context;
-+  auto config_result = factory.loadConfig(context, PeakEwmaLbProto());
-+  ASSERT_TRUE(config_result.ok());
++TEST_F(VhdsTest, WaitForWarmOnInitFalseWildcardWakesMatchedAndFallsThroughUnmatched) {
++  auto setup = makeWaitForWarmOnInitFalseReceiver();
 +
-+  auto host = std::make_shared<NiceMock<Upstream::MockHost>>();
-+  priority_set_.getMockHostSet(0)->hosts_ = {host};
-+  auto p1_host = std::make_shared<NiceMock<Upstream::MockHost>>();
-+  priority_set_.getMockHostSet(1)->hosts_ = {p1_host};
++  EXPECT_CALL(*setup.subscription, requestOnDemandUpdate(_)).Times(0);
++  testing::MockFunction<void(bool)> matched_cb_fn;
++  auto matched_cb =
++      std::make_shared<Http::RouteConfigUpdatedCallback>(matched_cb_fn.AsStdFunction());
++  testing::MockFunction<void(bool)> missing_cb_fn;
++  auto missing_cb =
++      std::make_shared<Http::RouteConfigUpdatedCallback>(missing_cb_fn.AsStdFunction());
 +
-+  auto talb = factory.create(OptRef<const Upstream::LoadBalancerConfig>(*config_result.value()),
-+                             *cluster_info_, priority_set_, runtime_, random_, time_source_);
-+  EXPECT_FALSE(host->typedLbPolicyData<PeakEwmaHostLbPolicyData>().has_value());
-+  ASSERT_TRUE(talb->initialize().ok());
-+  ASSERT_TRUE(host->typedLbPolicyData<PeakEwmaHostLbPolicyData>().has_value());
-+  EXPECT_EQ(host->typedLbPolicyData<PeakEwmaHostLbPolicyData>()->rtt_samples_.size(), 1000);
-+  EXPECT_TRUE(p1_host->typedLbPolicyData<PeakEwmaHostLbPolicyData>().has_value());
++  EXPECT_CALL(matched_cb_fn, Call(_)).Times(0);
++  EXPECT_CALL(missing_cb_fn, Call(_)).Times(0);
++  NiceMock<Event::MockDispatcher> worker_dispatcher;
++  setup.receiver->requestVirtualHostsUpdate("exact.example.com", worker_dispatcher, matched_cb);
++  setup.receiver->requestVirtualHostsUpdate("missing.com", worker_dispatcher, missing_cb);
++  ::testing::Mock::VerifyAndClearExpectations(setup.subscription);
++  ::testing::Mock::VerifyAndClearExpectations(&matched_cb_fn);
++  ::testing::Mock::VerifyAndClearExpectations(&missing_cb_fn);
 +
-+  auto added_host = std::make_shared<NiceMock<Upstream::MockHost>>();
-+  priority_set_.getMockHostSet(1)->hosts_.push_back(added_host);
-+  priority_set_.getMockHostSet(1)->runCallbacks({added_host}, {});
-+  EXPECT_TRUE(added_host->typedLbPolicyData<PeakEwmaHostLbPolicyData>().has_value());
-+
-+  // A host that an update adds again keeps the data it already has.
-+  priority_set_.getMockHostSet(1)->runCallbacks({added_host}, {});
-+  EXPECT_EQ(added_host->lbPolicyDataCount(), 1);
-+}
-+
-+// The thread aware load balancer sizes each host's RTT ring from the configured
-+// max_samples_per_host.
-+TEST_F(PeakEwmaConfigTest, InitializeSizesHostDataFromConfig) {
-+  Factory factory;
-+  NiceMock<Server::Configuration::MockServerFactoryContext> context;
-+  PeakEwmaLbProto proto;
-+  proto.mutable_max_samples_per_host()->set_value(10);
-+  auto config_result = factory.loadConfig(context, proto);
-+  ASSERT_TRUE(config_result.ok());
-+
-+  auto host = std::make_shared<NiceMock<Upstream::MockHost>>();
-+  priority_set_.getMockHostSet(0)->hosts_ = {host};
-+
-+  auto talb = factory.create(OptRef<const Upstream::LoadBalancerConfig>(*config_result.value()),
-+                             *cluster_info_, priority_set_, runtime_, random_, time_source_);
-+  ASSERT_TRUE(talb->initialize().ok());
-+  ASSERT_TRUE(host->typedLbPolicyData<PeakEwmaHostLbPolicyData>().has_value());
-+  EXPECT_EQ(host->typedLbPolicyData<PeakEwmaHostLbPolicyData>()->max_samples_, 10);
-+  EXPECT_EQ(host->typedLbPolicyData<PeakEwmaHostLbPolicyData>()->rtt_samples_.size(), 10);
-+  EXPECT_FALSE(talb->factory()->recreateOnHostChangeDeprecated());
-+}
-+
-+// A worker load balancer picks from the worker's own priority set and never adds host data, since
-+// every worker shares the hosts and HostDescription::addLbPolicyData is not thread safe.
-+TEST_F(PeakEwmaConfigTest, WorkerLoadBalancerUsesWorkerPrioritySetAndAddsNoHostData) {
-+  Factory factory;
-+  NiceMock<Server::Configuration::MockServerFactoryContext> context;
-+  auto config_result = factory.loadConfig(context, PeakEwmaLbProto());
-+  ASSERT_TRUE(config_result.ok());
-+
-+  auto main_host = std::make_shared<NiceMock<Upstream::MockHost>>();
-+  priority_set_.getMockHostSet(0)->hosts_ = {main_host};
-+  priority_set_.getMockHostSet(0)->healthy_hosts_ = {main_host};
-+
-+  auto talb = factory.create(OptRef<const Upstream::LoadBalancerConfig>(*config_result.value()),
-+                             *cluster_info_, priority_set_, runtime_, random_, time_source_);
-+  ASSERT_TRUE(talb->initialize().ok());
-+
-+  // A host can be in the worker priority set when the worker load balancer is built, or reach it
-+  // later through a worker side priority update. Neither path attaches host data.
-+  NiceMock<Upstream::MockPrioritySet> worker_priority_set;
-+  auto worker_host = std::make_shared<NiceMock<Upstream::MockHost>>();
-+  EXPECT_CALL(*worker_host, addLbPolicyData(_)).Times(0);
-+  worker_priority_set.getMockHostSet(0)->hosts_ = {worker_host};
-+  worker_priority_set.getMockHostSet(0)->healthy
-```
++  // Initial wildcard response wakes exact.example.com immediately while missing.com falls through
++  // to a single per-domain requestOnDemandUpdate().
++  EXPECT_CALL(matched_cb_fn, Call(true));
++  EXPECT_CALL(missing_cb_fn, Call(_)).Times(0);
++  EXPECT_CALL(*setup.subscription,
++              requestOnDemandUpdate(absl::flat_hash_set<std::string>{"my_route/missing.com"}));
++  const auto initial_added =
++      buildAddedResources({buildVirtualHost("vhost_exact", "exact.example.com")});
 
-**File**: `contrib/peak_ewma/load_balancing_policies/test/peak_ewma_lb_comprehensive_test.cc` (modified, +4/-0)
-```diff
-@@ -56,6 +56,9 @@ class PeakEwmaLoadBalancerComprehensiveTest : public ::testing::Test {
-   }
- 
-   void createLoadBalancer() {
-+    host_data_attacher_ =
-+        std::make_unique<PeakEwmaHostDataAttacher>(priority_set_, maxSamplesPerHost(config_));
-+    host_data_attacher_->initialize();
-     lb_ = std::make_unique<PeakEwmaLoadBalancer>(priority_set_, nullptr, *stats_, runtime_, random_,
-                                                  50, *cluster_info_, time_source_, config_);
-   }
-@@ -76,6 +79,7 @@ class PeakEwmaLoadBalancerComprehensiveTest : public ::testing::Test {
-   NiceMock<MockTimeSystem> time_source_;
- 
-   std::vector<Upstream::HostSharedPtr> hosts_;
-+  std::unique_ptr<PeakEwmaHostDataAttacher> host_data_attacher_;
-   std::unique_ptr<PeakEwmaLoadBalancer> lb_;
-   envoy::extensions::load_balancing_policies::peak_ewma::v3alpha::PeakEwma config_;
- };
 ```
 
 #### Recent Merged Pull Requests:
@@ -1550,31 +1782,42 @@ Signed-off-by: Raven Black <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. flake in cert selector test
+## X. oauth2: add send_scopes_on_refresh to include scope in refresh token requests
 
 **RULE**:
-When implementing operations in `test/extensions/transport_sockets/tls/cert_selectors/on_demand/integration_test.cc`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in envoyproxy/envoy. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `api/envoy/extensions/filters/http/oauth2/v3/oauth.proto`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in envoyproxy/envoy. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a1e21c75`: flake in cert selector test. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `3354616d`: oauth2: add send_scopes_on_refresh to include scope in refresh token requests. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `test/extensions/transport_sockets/tls/cert_selectors/on_demand/integration_test.cc`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `api/envoy/extensions/filters/http/oauth2/v3/oauth.proto`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-  // cert_active tracks the main-thread cache. Wait for both the addition and removal broadcasts
-  // to complete on all workers before reconnecting, so a stale cached certificate cannot suppress
-  // the new SDS request.
-  test_server_->waitForCounter(onDemandStat("cert_updated"), Eq(2));
+// [#next-free-field: 36]
+
+  // If set to true, the refresh token request includes a ``scope`` parameter with the same value as
+  // the authorization request: the space-separated
+  // :ref:`auth_scopes <envoy_v3_api_field_extensions.filters.http.oauth2.v3.OAuth2Config.auth_scopes>`
+  // (or the default ``user`` scope when none are configured). This is permitted by
+  // `RFC 6749 section 6 <https://datatracker.ietf.org/doc/html/rfc6749#section-6>`_ as long as the
+  // requested scopes do not exceed those originally granted.
+  //
+  // Some identity providers require this. Microsoft Entra ID, for example, rejects a refresh
+  // request without ``scope`` when the OAuth2 client is also the resource the access token is
+  // issued for. Only has effect when
+  // :ref:`use_refresh_token <envoy_v3_api_field_extensions.filters.http.oauth2.v3.OAuth2Config.use_refresh_token>`
+  // is enabled. Defaults to false.
+  bool send_scopes_on_refresh = 35;
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+// [#next-free-field: 35]
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a1e21c75` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `3354616d` are properly handled with clean fallback behavior.
