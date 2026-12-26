@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-26T01:40:53.633Z",
+  "last_updated": "2026-12-26T01:56:49.323Z",
   "directives": [
     {
       "id": "CD-001",
@@ -184155,14 +184155,14 @@
       "domain_letter": "G"
     },
     {
-      "id": "CD-R0PB",
+      "id": "CD-QTRE",
       "directive_title": "webhooks/github: Add option to omit repository name from topics.",
       "source_repo": "zulip-zulip-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-R0PB-webhooks-github-add-option-to-omit-repository-name-from-topics.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-QTRE-webhooks-github-add-option-to-omit-repository-name-from-topics.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-12-25",
+      "date_staged": "2026-12-26",
       "domain_letter": "G"
     },
     {
@@ -185870,11 +185870,11 @@
       "staged_date": "2026-12-24"
     },
     {
-      "id": "CD-VJH0",
+      "id": "CD-QRQ3",
       "directive_title": "agent): avoid panicking design-system timer outside tokio time driver",
       "source_repo": "zseven-w-openpencil-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-VJH0-agent-avoid-panicking-design-system-timer-outside-tokio-time-driver.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-QRQ3-agent-avoid-panicking-design-system-timer-outside-tokio-time-driver.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-26",
@@ -191900,6 +191900,44 @@
       "source_repo": "nucleoidai-nucleoid",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-0D4CA8-draft-nuc-270-bare-rethrow-in-catch-clau.md",
+      "staged_date": "2026-12-26"
+    },
+    {
+      "id": "CD-QPLO",
+      "directive_title": "Require heartbeat replies in both directions in the IPv6 mock cluster test",
+      "source_repo": "ydb-platform-ydb-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-QPLO-require-heartbeat-replies-in-both-directions-in-the-ipv6-mock-cluster-test.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-26",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-REV-344A48",
+      "directive_title": "Require heartbeat replies in both directions in the IPv6 mock cluster test",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "ydb-platform-ydb",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-344A48-require-heartbeat-replies-in-both-direct.md",
+      "staged_date": "2026-12-26"
+    },
+    {
+      "id": "CD-REV-222B15",
+      "directive_title": "agent): avoid panicking design-system timer outside tokio time driver",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zseven-w-openpencil",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-222B15-agent-avoid-panicking-design-system-time.md",
+      "staged_date": "2026-12-26"
+    },
+    {
+      "id": "CD-REV-520B3E",
+      "directive_title": "webhooks/github: Add option to omit repository name from topics.",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zulip-zulip",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-520B3E-webhooks-github-add-option-to-omit-repos.md",
       "staged_date": "2026-12-26"
     }
   ]

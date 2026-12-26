@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261223-J52F",
-    "timestamp": "2026-12-23T19:15:35.655Z",
-    "repository": "XingChen-AGI/TeleOCR",
-    "learningId": "learn-huggingface-xingchen-agi-teleocr",
-    "contentHash": "66d3227e8daae07b82551706029003f57a920a3894e345159930579bee6a4079",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261223-J6E5",
     "timestamp": "2026-12-23T19:15:37.373Z",
     "repository": "sharkdp/bat",
@@ -7490,6 +7475,21 @@
     "repository": "NucleoidAI/Nucleoid",
     "learningId": "learn-github-nucleoidai-nucleoid",
     "contentHash": "13d2591abc30b866b79b8483d9043e1628d424ea2a7ad3b481a2d7def8beb88b",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261226-QLG2",
+    "timestamp": "2026-12-26T01:56:38.546Z",
+    "repository": "ydb-platform/ydb",
+    "learningId": "learn-github-ydb-platform-ydb",
+    "contentHash": "e0b13594776767d3ba850848ef09cccfcc7e0995ed5240bcd139382c5b06a45e",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

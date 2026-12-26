@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-26T01:40:38.498Z",
-  "total_cycles_completed": 20568,
-  "total_learnings_persisted": 20568,
-  "total_rules_promoted": 17298,
+  "last_updated": "2026-12-26T01:56:38.561Z",
+  "total_cycles_completed": 20569,
+  "total_learnings_persisted": 20569,
+  "total_rules_promoted": 17299,
   "history": [
-    {
-      "timestamp": "2026-12-24T23:55:01.513Z",
-      "repository": "ouch-org/ouch",
-      "learningId": "learn-github-ouch-org-ouch",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-24T23:55:14.403Z",
       "repository": "lancedb/lancedb",
@@ -1402,6 +1395,13 @@
       "timestamp": "2026-12-26T01:40:38.498Z",
       "repository": "NucleoidAI/Nucleoid",
       "learningId": "learn-github-nucleoidai-nucleoid",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-26T01:56:38.561Z",
+      "repository": "ydb-platform/ydb",
+      "learningId": "learn-github-ydb-platform-ydb",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

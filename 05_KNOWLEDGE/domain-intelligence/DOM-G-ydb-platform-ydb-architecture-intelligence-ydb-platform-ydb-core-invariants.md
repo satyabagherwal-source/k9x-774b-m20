@@ -4,24 +4,24 @@
 {
   "source_repository": "ydb-platform/ydb",
   "source_url": "https://github.com/ydb-platform/ydb",
-  "source_version": "76385898",
+  "source_version": "39c1025b",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-04T20:12:35.847Z",
+  "timestamp": "2026-12-26T01:56:39.103Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-ydb-platform-ydb",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [ydb-platform/ydb](https://github.com/ydb-platform/ydb) (Revision: `76385898`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-04T20:12:35.847Z`  
+> **Provenance**: Harvested from [ydb-platform/ydb](https://github.com/ydb-platform/ydb) (Revision: `39c1025b`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-26T01:56:39.103Z`  
 > **Learning ID**: `learn-github-ydb-platform-ydb`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), J (Search & Distribution Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 52%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), J (Search & Distribution Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 51%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from ydb-platform/ydb:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/ydb-platform-ydb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ydb-platform/ydb](https://github.com/ydb-platform/ydb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T20:12:34.081Z  
+> **Harvest Timestamp**: 2026-12-26T01:56:36.204Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: YDB is an open source Distributed SQL Database that combines high availability and scalability with strong consistency and ACID transactions
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 4792 stars
+- **Stars / Engagement**: 4795 stars
 
 ---
 
@@ -2058,11 +2058,11 @@ impl Remappable for noncontiguous::NFA {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #61018** (2026-12-01): **Bug: Race between the dnameserver subscription and the first Console update in ConfigsDispatcher**
-  *Symptoms*: ### Problem  With YAML enabled, `ConfigsDispatcher` could select the wrong source for the static node list sent to `dnameserver`. A subscription to `NameserviceConfigItem` should receive the list from the Console tablet’s protobuf configuration (`Yaml: 0`). Before the fix, the source of the first notification depended on which event the dispatcher processed first.  1. **The dispatcher processed the `dnameserver` subscription first.** It registered the subscriber in `StateInit`. When the first Console update arrived, the update handler checked the subscription’s `Yaml: 0` flag and sent the protobuf node list. 2. **The dispatcher processed the Console update first.** It stored the configuration and entered `StateWork`. When `dnameserver` subscribed, the subscription handler built the first notification from the stored configuration. **This handler checked only the global `YamlConfigEnabled` flag and ignored the subscription’s `Yaml: 0` flag.** As a result, `dnameserver` received the YAML node list even though the dispatcher already had the complete `NameserviceConfig` from Console.  ### Impact  If the static node table omits nodes that host VDisks for a required BlobStorage group, the local DSProxy may be unable to connect to enough VDisks to complete reads or writes. Operations on running tablets can fail, and tablets may fail to start after a host reboot.  During the incident, tablets failed to start on the affected nodes after a reboot, and `CreateVolume` requests did not co
+- **Issue #63176** (2026-12-21): **[NEW RBO] Bugs related to distinct**
+  *Symptoms*: ``` SELECT COUNT(*) FROM (     SELECT DISTINCT t.b + SUM(t.c) AS x     FROM t AS t WHERE EXISTS (SELECT 1 FROM u AS u WHERE u.b = t.b)     GROUP BY t.b ) AS q WHERE q.x = 1; ```
 
-- **Issue #60166** (2026-11-20): **[CBO] Missing join condition above non-inner join after CBO reordering**
-  *Symptoms*: When CBO optimizer splits an `INNER JOIN` condition into multiple hyperedges, the chosen join order can leave some equalities unapplied, leading to incorrect results.  Example: ```sql SELECT * FROM A LEFT JOIN B ON A.b = B.a JOIN C ON A.c = C.a AND B.c = C.b; ```  Hypergraph that represents eligible reorderings of this query: ``` A ------ B LEFT  JOIN ON A.b = B.a A ------ C INNER JOIN ON A.c = C.a {A, B} - C INNER JOIN ON B.c = C.b ```  Which makes this candidate eligible: ```sql SELECT * FROM A INNER JOIN C ON A.c = C.a LEFT JOIN B ON A.b = B.a; -- this left join lacks "B.c = C.b" condition ```  Usually in cases where a condition is missing from a tree that CBO selected, it gets added back by `AddMissingConditions` subroutine to eligible joins until the tree is complete. The problem here is that it silently fails to do so because join at the top (the one where the condition needs to be added) is a `LEFT JOIN`, adding that condition to it is impossible.  Suggested solution: in such cases add a filter above outer-join that needs to filter on additional condition.
+- **Issue #62047** (2026-12-08): **DROP COLUMN leaves statistics referencing removed columns**
+  *Symptoms*: `ALTER TABLE ... DROP COLUMN` succeeds but leaves a named statistics definition referencing the removed column. This was reproduced on both row-oriented and standalone column-oriented tables. Row-oriented tables also allow a single `ALTER TABLE` to create statistics on a column that the same statement drops.  ## Reproduction  Named column statistics (`ADD STATISTICS ... WITH (COUNT_MIN_SKETCH)`) must be available on the deployment. Execute each SQL statement as a separate request, using the same database connection.  ### Row-oriented table  ```sql CREATE TABLE stats_drop_row (     id Uint64 NOT NULL,     a Int32,     b Int32,     PRIMARY KEY (id) );  ALTER TABLE stats_drop_row     ADD STATISTICS s ON (a, b) WITH (COUNT_MIN_SKETCH);  ALTER TABLE stats_drop_row DROP COLUMN a; ```  All requests succeed (CLI exit code `0`) without errors or warnings. Inspect the schema:  ```sh ydb scheme describe stats_drop_row --format proto-json-base64 ```  Relevant excerpt, with column types and unrelated fields omitted:  ```json {   "columns": [     {       "name": "id"     },     {       "name": "b"     }   ],   "statistics": [     {       "name": "s",       "columns": [         "a",         "b"       ],       "types": [         "COUNT_MIN_SKETCH"       ]     }   ] } ```  Column `a` no longer exists, but statistics `s` still references it.  ### Column-oriented table  The same issue was reproduced with this table:  ```sql CREATE TABLE stats_drop_column (     id Uint64 NOT NULL,     v Utf8 NOT
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2079,493 +2079,33 @@ impl Remappable for noncontiguous::NFA {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `52eeb5e2` (2026-12-04)
-**Commit Message**: Fix Topic producer teardown deadlock (#61683)
+### Incident Patch 1: `83382423` (2026-12-25)
+**Commit Message**: Require heartbeat replies in both directions in the IPv6 mock cluster test (#64949)
 
-Co-authored-by: Artem Ermoshkin <[REDACTED_EMAIL]>
-Co-authored-by: sisyphus-dev-ai <[REDACTED_EMAIL]>
-Co-authored-by: shfdis <[REDACTED_EMAIL]>
-
-**File**: `ydb/public/sdk/cpp/CHANGELOG.md` (modified, +2/-0)
+**File**: `ydb/apps/bridge_skipper/ydbd_mock/tests/test_instance.py` (modified, +4/-2)
 ```diff
-@@ -4,6 +4,8 @@
- 
- * Endpoint discovery automatically long polls when the server returns a snapshot hash. The default deadline is one minute. After repeated poll failures, the SDK falls back to periodic refreshes and backs off before probing again. Use `SetDiscoveryLongPolling(false)` to disable it.
- 
-+* Fixed a Topic producer teardown deadlock after a terminal `DescribePartition` error.
-+
- ## v3.28.0
- 
- * Fixed Topic producers to retry temporary overloads within the configured limits and reroute writes from inactive partitions.
-```
-
-**File**: `ydb/public/sdk/cpp/src/client/topic/impl/write_session_impl.cpp` (modified, +131/-144)
-```diff
-@@ -177,6 +177,33 @@ namespace NCompressionDetails {
- ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
- // TWriteSessionImpl
- 
-+struct TWriteSessionImpl::TPendingWrites {
-+    decltype(Txs) Transactions;
-+    decltype(WrittenInDeferred) Deferred;
-+    decltype(OriginalMessagesToSend) Queued;
-+    decltype(SentOriginalMessages) Sent;
-+
-+    void Cancel();
-+};
-+
-+struct TWriteSessionImpl::TCloseNotification {
-+    std::shared_ptr<TWriteSessionImpl> Session;
-+    TSessionClosedEvent Event;
-+    TWaiter Waiter;
-+    TPendingWrites Pending;
-+    bool FailInitSeqNo;
-+
-+    void Deliver() {
-+        // Cancellation subscribers can wait on this very waiter or destroy the session.
-+        Waiter.Signal();
-+        Pending.Cancel();
-+        Session->EventsQueue->NotifyClosed(Event);
-+        if (FailInitSeqNo) {
-+            Session->InitSeqNoPromise.SetException("session closed");
-+        }
-+    }
-+};
-+
- TWriteSessionImpl::TWriteSessionImpl(
-         const TWriteSessionSettings& settings,
-          std::shared_ptr<TTopicClient::TImpl> client,
-@@ -389,7 +416,7 @@ void TWriteSessionImpl::ConnectToPreferredPartitionLocation(const TDuration& del
-     NYdbGrpc::IQueueClientContextPtr describePartitionContext = Client->CreateContext();
- 
-     if (!describePartitionContext) {
--        AbortImpl();
-+        AbortImpl().Cancel();
-         return;
-     }
- 
-@@ -415,8 +442,12 @@ void TWriteSessionImpl::ConnectToPreferredPartitionLocation(const TDuration& del
-             response->operation().result().UnpackTo(&result);
- 
-         TStatus st = status.Status == EStatus::SUCCESS ? MakeErrorFromProto(response->operation()) : std::move(status);
-+        std::optional<TCloseNotification> notification;
-         if (auto self = cbContext->LockShared()) {
--            self->OnDescribePartition(st, result, context);
-+            notification = self->OnDescribePartition(st, result, context);
-+        }
-+        if (notification) {
-+            notification->Deliver();
-         }
-     };
- 
-@@ -437,80 +468,73 @@ void TWriteSessionImpl::ConnectToPreferredPartitionLocation(const TDuration& del
-     Connections->ScheduleDelayedTask(std::move(callback), TDeadline::SafeDurationCast(delay));
- }
- 
--void TWriteSessionImpl::OnDescribePartition(const TStatus& status, const Ydb::Topic::DescribePartitionResult& proto, const NYdbGrpc::IQueueClientContextPtr& describePartitionContext)
--{
--    THandleResult handleResult;
--
-+std::optional<TWriteSessionImpl::TCloseNotification> TWriteSessionImpl::OnDescribePartition(
-+    const TStatus& status, const Ydb::Topic::DescribePartitionResult& proto,
-+    const NYdbGrpc::IQueueClientContextPtr& describePartitionContext) {
-     const Ydb::Topic::DescribeTopicResult_PartitionInfo& partition = proto.partition();
-+    THandleResult handleResult;
-+    std::optional<TEndpointKey> preferredEndpoint;
- 
-     with_lock(Lock) {
-         LOG_LAZY(DbDriverState->Log, TLOG_INFO, LogPrefixImpl() << "Got PartitionLocation response. Status " << status.GetStatus() << ", proto:\n" << proto.DebugString());
- 
-         if (DescribePartitionContext == describePartitionContext) {
-             DescribePartitionContext = nullptr;
-         } else {
--            return;
-+            return std::nullopt;
-         }
- 
-         TRACE_LAZY(DbDriverState->Log, "DescribePartitionResponse",
-             TRACE_KV("partition_id", partition.partition_id()),
-             TRACE_KV("active", partition.active()),
-             TRACE_KV("pl_node_id", partition.partition_location().node_id()),
-             TRACE_KV("pl_generation", partition.partition_location().generation()));
--    }
--
--    if (!status.IsSuccess()) {
--        with_lock(Lock) {
-+        std::optional<TPlainStatus> error;
-+        if (!status.IsSuccess()) {
-             if (status.GetStatus() == EStatus::CLIENT_CALL_UNIMPLEMENTED) {
-                 Settings.DirectWriteToPartition_ = false;
--                handleResult = OnErrorImpl({
--                    EStatus::UNAVAILABLE,
--                    MakeIssueWithSubIssues("The server does not support direct write, fallback to in-direct write", status.GetIssues())
--                });
-+                error.emplace(EStatus::UNAVAILABLE,
-+                    MakeIssueWithSubIssues("The server does not support direct write, fallback to in-direct write", status.GetIssues()));
-+            } else {
-+                error.emplace(status.GetStatus(), MakeIssueWithSubIssues("Failed to get partition location", status.GetIssues()));
-+            }
-+        } else if ((Settings.PartitionId_ && partition.partition_id() != *Settings.PartitionId_) ||
-+                   !partition.has_partition_location() || partition.partition_location().node_id() == 0 ||
-+                   partition.partition_location().generation() == 0) {
-+            error.emplace(EStatus::INTERNAL_ERROR, "Wrong partition location");
-+        } else {
-+            preferredEndpoint = GetPreferredEndpointImpl(p
-```
-
-**File**: `ydb/public/sdk/cpp/src/client/topic/impl/write_session_impl.h` (modified, +19/-16)
-```diff
-@@ -82,18 +82,21 @@ class TWriteSessionEventsQueue: public TBaseSessionEventsQueue<TWriteSessionSett
-         return result;
-     }
- 
--    void Close(const TSessionClosedEvent& event) {
--        TWaiter waiter;
--        {
--            std::lock_guard guard(Mutex);
--            CloseEvent = event;
--            Closed = true;
--            waiter = TWaiter(Waiter.ExtractPromise(), this);
--        }
-+    TWaiter PrepareClose(const TSessionClosedEvent& event) {
-+        std::lock_guard guard(Mutex);
-+        CloseEvent = event;
-+        Closed = true;
-+        return TWaiter(Waiter.ExtractPromise(), this);
-+    }
- 
-+    void NotifyClosed(const TSessionClosedEvent& event) {
-         TEventInfo info(event);
-         ApplyHandler(info);
-+    }
- 
-+    void Close(const TSessionClosedEvent& event) {
-+        auto waiter = PrepareClose(event);
-+        NotifyClosed(event);
-         waiter.Signal();
-     }
- 
-@@ -352,7 +355,6 @@ class TWriteSessionImpl : public TContinuationTokenIssuer,
- 
-     struct TTransactionInfo {
-         TSpinLock Lock;
--        bool IsActive = false;
-         bool Subscribed = false;
-         NThreading::TPromise<TStatus> AllAcksReceived;
-         bool CommitCalled = false;
-@@ -370,7 +372,10 @@ class TWriteSessionImpl : public TContinuationTokenIssuer,
-         ui64 UnackedCount = 0;
-     };
- 
--    THandleResult OnErrorImpl(NYdb::TPlainStatus&& status); // true - should Start(), false - should Close(), empty - no action
-+    struct TPendingWrites;
-+    struct TCloseNotification;
-+
-+    THandleResult OnErrorImpl(NYdb::TPlainStatus&& status);
- 
- public:
-     TWriteSessionImpl(const TWriteSessionSettings& settings,
-@@ -462,7 +467,6 @@ class TWriteSessionImpl : public TContinuationTokenIssuer,
-     //std::string GetDebugIdentity() const;
-     TClientMessage GetInitClientMessage();
-     bool CleanupOnAcknowledgedImpl(uint64_t id);
--    void AbortFlushPromisesImpl();
-     bool IsReadyToSendNextImpl() const;
-     uint64_t GetNextIdImpl(const std::optional<uint64_t>& seqNo);
-     uint64_t GetSeqNoImpl(uint64_t id);
-@@ -472,7 +476,7 @@ class TWriteSessionImpl : public TContinuationTokenIssuer,
-     void SendImpl();
-     void SendBatchBlock(const TBlock& block, Ydb::Topic::StreamWriteMessage_WriteRequest* writeRequest);
-     void SendStandardBlock(const TBlock& block, Ydb::Topic::StreamWriteMessage_WriteRequest* writeRequest);
--    void AbortImpl();
-+    [[nodiscard]] TPendingWrites AbortImpl();
-     void CloseImpl(EStatus statusCode, NYdb::NIssue::TIssues&& issues);
-     void CloseImpl(EStatus statusCode, const std::string& message);
-     void CloseImpl(TPlainStatus&& status);
-@@ -487,17 +491,16 @@ class TWriteSessionImpl : public TContinuationTokenIssuer,
-     void UpdateTimedCountersImpl();
- 
-     void ConnectToPreferredPartitionLocation(const TDuration& delay);
--    void OnDescribePartition(const TStatus& status, const Ydb::Topic::DescribePartitionResult& proto, const NYdbGrpc::IQueueClientContextPtr& describePartitionContext);
-+    std::optional<TCloseNotification> OnDescribePartition(
-+        const TStatus& status, const Ydb::Topic::DescribePartitionResult& proto,
-+        const NYdbGrpc::IQueueClientContextPtr& describePartitionContext);
- 
-     std::optional<TEndpointKey> GetPreferredEndpointImpl(ui32 partitionId, uint64_t partitionNodeId);
- 
-     bool TxIsChanged(const Ydb::Topic::StreamWriteMessage_WriteRequest* writeRequest) const;
-     bool DeferredPublishIsChanged(const Ydb::Topic::StreamWriteMessage_WriteRequest& writeRequest) const;
- 
-     void TrySubscribeOnTransactionCommit(TTransactionBase* tx);
--    void CancelPendingWriteAcks();
--    void CancelTransactions();
--    void CancelDeferredPublications();
-     TTransactionInfoPtr GetOrCreateTxInfo(const TTransactionId& txId);
-     void TrySignalAllAcksReceived(ui64 seqNo);
-     void DeleteTx(const TTransactionId& txId);
-```
-
-**File**: `ydb/public/sdk/cpp/src/client/topic/ut/producer_retry_policy_ut.cpp` (modified, +80/-1)
-```diff
-@@ -1,5 +1,6 @@
- #include <ydb/public/api/grpc/ydb_topic_v1.grpc.pb.h>
- #include <ydb/public/api/protos/persqueue_error_codes_v1.pb.h>
-+#include <ydb/public/sdk/cpp/include/ydb-cpp-sdk/client/topic/executor.h>
- #include <ydb/public/sdk/cpp/src/client/topic/impl/producer.h>
- #include <ydb/public/sdk/cpp/src/client/topic/ut/ut_utils/topic_sdk_test_setup.h>
- 
-@@ -39,7 +40,7 @@ namespace {
- 
- constexpr auto Timeout = TDuration::Seconds(15);
- 
--class TOverloadedWriteService final : public Ydb::Topic::V1::TopicService::Service {
-+class TOverloadedWriteService : public Ydb::Topic::V1::TopicService::Service {
-     using TClientMessage = Ydb::Topic::StreamWriteMessage::FromClient;
-     using TServerMessage = Ydb::Topic::StreamWriteMessage::FromServer;
- 
-@@ -79,6 +80,30 @@ class TOverloadedWriteService final : public Ydb::Topic::V1::TopicService::Servi
-     std::atomic<size_t> WriteAttempts{0};
- };
- 
-+class TFailingDescribePartitionService final : public TOverloadedWriteService {
-+public:
-+    grpc::Status DescribePartition(grpc::ServerContext*, const Ydb::Topic::DescribePartitionRequest* request,
-+                                   Ydb::Topic::DescribePartitionResponse* response) override {
-+        if (!AllowFailure.GetFuture().Wait(Timeout)) {
-+            return grpc::Status(grpc::StatusCode::DEADLINE_EXCEEDED, "Test did not release DescribePartition");
-+        }
-+        auto* operation = response->mutable_operation();
-+        operation->set_ready(true);
-+        if (OmitLocation) {
-+            Ydb::Topic::DescribePartitionResult result;
-+            result.mutable_partition()->set_partition_id(request->partition_id());
-+            operation->set_status(Ydb::StatusIds::SUCCESS);
-+            operation->mutable_result()->PackFrom(result);
-+        } else {
-+            operation->set_status(Ydb::StatusIds::BAD_REQUEST);
-+        }
-+        return grpc::Status::OK;
-+    }
-+
-+    NThreading::TPromise<void> AllowFailure = NThreading::NewPromise<void>();
-+    bool OmitLocation = false;
-+};
-+
- void WriteAndFlush(IProducer& producer) {
-     UNIT_ASSERT(producer.Write(TWriteMessage("message")).IsQueued());
-     auto flush = producer.Flush();
-@@ -97,6 +122,60 @@ std::shared_ptr<IProducer> StartProducer(const NTests::TTopicSdkTestSetup& setup
- } // namespace
- 
- Y_UNIT_TEST_SUITE(ProducerRetryPolicy) {
-+    static void CheckProducerTeardownOnDescribePartitionFailure(bool omitLocation, EStatus expectedStatus) {
-+        TFailingDescribePartitionService service;
-+        service.OmitLocation = omitLocation;
-+        const auto port = NTesting::GetFreePort();
-+        const std::string endpoint = "localhost:" + std::to_string(static_cast<ui16>(port));
-+        auto server = grpc::ServerBuilder()
-+                          .AddListeningPort(TString(endpoint), grpc::InsecureServerCredentials())
-+                          .RegisterService(&service)
-+                          .BuildAndStart();
-+        UNIT_ASSERT(server);
-+        Y_DEFER {
-+            server->Shutdown(std::chrono::system_clock::now());
-+            server->Wait();
-+        };
-+
-+        TDriver driver(TDriverConfig().SetEndpoint(endpoint).SetDatabase("/Root").SetDiscoveryMode(EDiscoveryMode::Off));
-+        TTopicClient client(driver);
-+        auto owner = std::make_shared<std::shared_ptr<IProducer>>();
-+        auto closed = NThreading::NewPromise<EStatus>();
-+        auto destroyed = NThreading::NewPromise<void>();
-+        {
-+            auto lifetime = std::shared_ptr<void>(nullptr, [destroyed](void*) mutable { destroyed.TrySetValue(); });
-+            TProducerSettings settings;
-+            settings.Path("topic").Codec(ECodec::RAW);
-+            settings.ProducerIdPrefix("describe-error");
-+            settings.RetryPolicy(IRetryPolicy::GetNoRetryPolicy());
-+            settings.EventHandlers_.HandlersExecutor(CreateSyncExecutor());
-+            settings.EventHandlers_.SessionClosedHandler(
-+                [owner = std::weak_ptr(owner), closed, lifetime](const TSessionClosedEvent& event) mutable {
-+                    Y_UNUSED(lifetime);
-+                    if (auto slot = owner.lock()) {
-+                        slot->reset();
-+                    }
-+                    closed.TrySetValue(event.GetStatus());
-+                });
-+            *owner = client.CreateProducer(settings);
-+        }
-+
-+        UNIT_ASSERT((*owner)->Write(TWriteMessage("message")).IsQueued());
-+        service.AllowFailure.SetValue();
-+        auto status = closed.GetFuture();
-+        UNIT_ASSERT_C(status.Wait(Timeout), "Producer did not report the partition error");
-+        UNIT_ASSERT_VALUES_EQUAL(status.GetValue(), expectedStatus);
-+        UNIT_ASSERT_C(destroyed.GetFuture().Wait(Timeout), "Producer did not release its handlers");
-+    }
-+
-+    Y_UNIT_TEST(ReleasesLastProducerOwnerOnDescribePartitionError) {
-+        CheckProducerTeardownOnDescribePartitionFailure(false, EStatus::BAD_REQUEST);
-+    }
-+
-+    Y_UNIT_TEST(ReleasesLastProducerOwnerOnMissingPartitionLo
-```
-
----
-
-### Incident Patch 2: `12f47c6b` (2026-12-04)
-**Commit Message**: Fix result set compatibility test setup timeouts (#61888)
-
-**File**: `ydb/tests/compatibility/result_set_format/test_result_set_arrow.py` (modified, +12/-11)
-```diff
-@@ -267,8 +267,6 @@ def _try_execute(
-         schema_inclusion_mode=None,
-         arrow_format_settings=None,
-         concurrent_result_sets=False,
--        idempotent=False,
--        parameters=None,
-     ):
-         may_throw = (
-             arrow_format_settings is not None
-@@ -281,8 +279,6 @@ def _try_execute(
-             try:
-                 return pool.execute_with_retries(
-                     query,
--                    parameters=parameters,
--                    retry_settings=ydb.RetrySettings(idempotent=idempotent),
-                     result_set_format=ydb.QueryResultSetFormat.ARROW,
-                     schema_inclusion_mode=schema_inclusion_mode,
-                     arrow_format_settings=arrow_format_settings,
-@@ -312,13 +308,12 @@ def _fill_table(self, table_name, rows_count, store_type, batch_size=100, offset
-         pk_type = ydb.PrimitiveType.Uint64
-         if store_type == "ROW":
-             pk_type = ydb.OptionalType(pk_type)
--        row_type = ydb.StructType().add_member("pk_Uint64", pk_type)
-+        column_types = ydb.BulkUpsertColumns().add_column("pk_Uint64", pk_type)
-         for type_name in self.all_types:
--            row_type.add_member(
-+            column_types.add_column(
-                 f"col_{cleanup_type_name(type_name)}",
-                 ydb.OptionalType(string_to_ydb_type[type_name]),
-             )
--        rows_type = ydb.ListType(row_type)
- 
-         values = []
-         for i in range(rows_count):
-@@ -338,11 +333,17 @@ def _fill_table(self, table_name, rows_count, store_type, batch_size=100, offset
- 
-         assert len(values) != 0
-         assert batch_size > 0
--        # Keep the query independent of batch values to limit compilation work under ASAN.
--        query = f"DECLARE $rows AS {rows_type};\nUPSERT INTO {table_name} SELECT * FROM AS_TABLE($rows);"
-+        # Load the fixture rows without compiling a SQL query.
-+        table_path = f"{self.database_path}/{table_name}"
-+        retry_settings = ydb.RetrySettings(idempotent=True)
-         for batch_start in range(0, rows_count, batch_size):
--            parameters = {"$rows": (values[batch_start:batch_start + batch_size], rows_type)}
--            self._try_execute(query, parameters=parameters, idempotent=True)
-+            ydb.retry_operation_sync(
-+                self.driver.table_client.bulk_upsert,
-+                retry_settings,
-+                table_path,
-+                values[batch_start:batch_start + batch_size],
-+                column_types,
-+            )
- 
-     def _read_table(
-         self,
-```
-
-**File**: `ydb/tests/compatibility/result_set_format/test_result_set_value.py` (modified, +13/-11)
-```diff
-@@ -197,8 +197,6 @@ def _try_execute(
-         query,
-         schema_inclusion_mode=None,
-         concurrent_result_sets=False,
--        parameters=None,
--        idempotent=False,
-     ):
-         with ydb.QuerySessionPool(self.driver) as pool:
-             try:
-@@ -208,12 +206,11 @@ def callee(session):
-                     # hides the per-part schema behaviour this test validates.
-                     return list(session.execute(
-                         query,
--                        parameters=parameters,
-                         result_set_format=ydb.QueryResultSetFormat.VALUE,
-                         schema_inclusion_mode=schema_inclusion_mode,
-                         concurrent_result_sets=concurrent_result_sets,
-                     ))
--                return pool.retry_operation_sync(callee, retry_settings=ydb.RetrySettings(idempotent=idempotent))
-+                return pool.retry_operation_sync(callee)
-             except Exception as e:
-                 assert False, f"Failed query `{query}`, error: {e}"
- 
-@@ -237,13 +234,12 @@ def _fill_table(self, table_name, rows_count, store_type, batch_size=100, offset
-         pk_type = ydb.PrimitiveType.Uint64
-         if store_type == "ROW":
-             pk_type = ydb.OptionalType(pk_type)
--        row_type = ydb.StructType().add_member("pk_Uint64", pk_type)
-+        column_types = ydb.BulkUpsertColumns().add_column("pk_Uint64", pk_type)
-         for type_name in self.all_types:
--            row_type.add_member(
-+            column_types.add_column(
-                 f"col_{cleanup_type_name(type_name)}",
-                 ydb.OptionalType(string_to_ydb_type[type_name]),
-             )
--        rows_type = ydb.ListType(row_type)
- 
-         values = []
-         for i in range(rows_count):
-@@ -263,11 +259,17 @@ def _fill_table(self, table_name, rows_count, store_type, batch_size=100, offset
- 
-         assert len(values) != 0
-         assert batch_size > 0
--        # Keep the query independent of batch values to limit compilation work under ASAN.
--        query = f"DECLARE $rows AS {rows_type};\nUPSERT INTO {table_name} SELECT * FROM AS_TABLE($rows);"
-+        # Load the fixture rows without compiling a SQL query.
-+        table_path = f"{self.database_path}/{table_name}"
-+        retry_settings = ydb.RetrySettings(idempotent=True)
-         for batch_start in range(0, rows_count, batch_size):
--            parameters = {"$rows": (values[batch_start:batch_start + batch_size], rows_type)}
--            self._try_execute(query, parameters=parameters, idempotent=True)
-+            ydb.retry_operation_sync(
-+                self.driver.table_client.bulk_upsert,
-+                retry_settings,
-+                table_path,
-+                values[batch_start:batch_start + batch_size],
-+                column_types,
-+            )
- 
-     def _read_table(
-         self,
-```
-
----
-
-### Incident Patch 3: `26bba3a6` (2026-12-04)
-**Commit Message**: [conveyor_composite] YDBBUGS-1094: Reduce idle spinning in composite conveyor tests (#60488)
-
-**File**: `ydb/core/tx/conveyor_composite/ut/ut_simple.cpp` (modified, +1/-1)
-```diff
-@@ -36,7 +36,7 @@ THolder<TActorSystemSetup> BuildActorSystemSetup(const ui32 threads, const ui32
-     setup->ExecutorsCount = pools;
-     setup->Executors.Reset(new TAutoPtr<NActors::IExecutorPool>[pools]);
-     for (auto idx : xrange(pools)) {
--        setup->Executors[idx] = new NActors::TBasicExecutorPool(idx, threads, 50);
-+        setup->Executors[idx] = new NActors::TBasicExecutorPool(idx, threads, 0);
-     }
- 
-     setup->Scheduler = new NActors::TBasicSchedulerThread(NActors::TSchedulerConfig(512, 0));
+@@ -242,8 +242,10 @@ async def test_ipv6_cluster_has_http_grpc_and_peer_heartbeats(self):
+         self.addAsyncCleanup(cluster.stop)
+         await cluster.start()
+         for own, peer in (("pile1", 1), ("pile2", 0)):
+-            await wait_until(lambda own=own, peer=peer: cluster.inst(own).connected(peer),
+-                             message="IPv6 peer heartbeat")
++            reach = cluster.inst(own).reach
++            # During startup a peer can appear connected before its first reply.
++            await wait_until(lambda reach=reach, peer=peer: peer in reach.last_ok and reach.connected(peer),
++                             message=f"IPv6 heartbeat from {own} to peer {peer}")
+             status, state = await cluster.http(own, "GET", "/state")
+             self.assertEqual(status, 200, state)
+             self.assertEqual(state["pile"], own)
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #61968** (2026-12-04): Update muted_ya (relwithdebinfo) in main (@ydbot)
-- **PR #61967** (2026-12-04): Cover late soft barriers after VDisk tablet deletion (@alexvru)
-- **PR #61961** (2026-12-04): Reset column schema caches for each SchemeShard test environment (@iddqdex)
-- **PR #61960** (2026-12-04): Update muted_ya (relwithdebinfo) in main (@ydbot)
-- **PR #61955** (2026-12-04): Capture point-in-time VDisk barrier snapshots (@alexvru)
-- **PR #61954** (2026-12-04): Update muted_ya (relwithdebinfo) in main (@ydbot)
+- **PR #65000** (2026-12-26): Update muted_ya (relwithdebinfo) in main (@ydbot)
+- **PR #64999** (2026-12-26): Update muted_ya (release-asan) in stable-26-4-1 (@ydbot)
+- **PR #64998** (2026-12-26): Update muted_ya (release-asan) in main (@ydbot)
+- **PR #64997** (2026-12-26): Update muted_ya (relwithdebinfo) in stable-26-4-1 (@ydbot)
+- **PR #64996** (2026-12-26): Update muted_ya (relwithdebinfo) in stable-26-3-1 (@ydbot)
+- **PR #64982** (2026-12-25): Update muted_ya (relwithdebinfo) in main (@ydbot)
 
 ---
 
@@ -2585,32 +2125,35 @@ Co-authored-by: shfdis <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Topic producer teardown deadlock
+## X. Require heartbeat replies in both directions in the IPv6 mock cluster test
 
 **RULE**:
-When implementing operations in `ydb/public/sdk/cpp/CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ydb-platform/ydb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `ydb/apps/bridge_skipper/ydbd_mock/tests/test_instance.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ydb-platform/ydb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `52eeb5e2`: Topic producer teardown deadlock. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `83382423`: Require heartbeat replies in both directions in the IPv6 mock cluster test. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `ydb/public/sdk/cpp/CHANGELOG.md`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `ydb/apps/bridge_skipper/ydbd_mock/tests/test_instance.py`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-* Fixed a Topic producer teardown deadlock after a terminal `DescribePartition` error.
-
+            reach = cluster.inst(own).reach
+            # During startup a peer can appear connected before its first reply.
+            await wait_until(lambda reach=reach, peer=peer: peer in reach.last_ok and reach.connected(peer),
+                             message=f"IPv6 heartbeat from {own} to peer {peer}")
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+            await wait_until(lambda own=own, peer=peer: cluster.inst(own).connected(peer),
+                             message="IPv6 peer heartbeat")
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `52eeb5e2` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `83382423` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

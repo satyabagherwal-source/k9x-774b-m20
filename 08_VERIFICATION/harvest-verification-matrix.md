@@ -21923,3 +21923,4 @@
 | `CYCLE-20261226-5RC1` | `2026-12-26T01:40:26.401Z` | `authelia/authelia` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15989` | Yes (`51ea663f...`) |
 | `CYCLE-20261226-5ZE5` | `2026-12-26T01:40:36.845Z` | `GreptimeTeam/greptimedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15990` | Yes (`8cf2fed2...`) |
 | `CYCLE-20261226-60NT` | `2026-12-26T01:40:38.489Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15991` | Yes (`13d2591a...`) |
+| `CYCLE-20261226-QLG2` | `2026-12-26T01:56:38.546Z` | `ydb-platform/ydb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15992` | Yes (`e0b13594...`) |

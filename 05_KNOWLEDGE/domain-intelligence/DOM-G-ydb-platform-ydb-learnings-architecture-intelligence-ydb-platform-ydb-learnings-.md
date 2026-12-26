@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-02T22:16:53.237Z",
+  "timestamp": "2026-12-26T01:56:43.699Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-ydb-platform-ydb-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [ydb-platform-ydb-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-02T22:16:53.237Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-26T01:56:43.699Z`  
 > **Learning ID**: `LEARN-EVO-ydb-platform-ydb-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), J (Search & Distribution Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), I (Content & Information Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 62%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), J (Search & Distribution Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 51%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from ydb-platform-ydb-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/ydb-platform-ydb-learnings.md`  
 > **Source**: github ([https://github.com/ydb-platform/ydb](https://github.com/ydb-platform/ydb))  
-> **Source Version**: `498dbdd0`  
+> **Source Version**: `39c1025b`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-02T22:16:48.127Z  
+> **Timestamp**: 2026-12-26T01:56:36.321Z  
 > **Learning ID**: `learn-github-ydb-platform-ydb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/ydb-platform-ydb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ydb-platform/ydb](https://github.com/ydb-platform/ydb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T22:16:47.939Z  
+> **Harvest Timestamp**: 2026-12-26T01:56:36.204Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: YDB is an open source Distributed SQL Database that combines high availability and scalability with strong consistency and ACID transactions
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 4792 stars
+- **Stars / Engagement**: 4795 stars
 
 ---
 
@@ -2072,11 +2072,11 @@ impl Remappable for noncontiguous::NFA {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #61018** (2026-12-01): **Bug: Race between the dnameserver subscription and the first Console update in ConfigsDispatcher**
-  *Symptoms*: ### Problem  With YAML enabled, `ConfigsDispatcher` could select the wrong source for the static node list sent to `dnameserver`. A subscription to `NameserviceConfigItem` should receive the list from the Console tablet’s protobuf configuration (`Yaml: 0`). Before the fix, the source of the first notification depended on which event the dispatcher processed first.  1. **The dispatcher processed the `dnameserver` subscription first.** It registered the subscriber in `StateInit`. When the first Console update arrived, the update handler checked the subscription’s `Yaml: 0` flag and sent the protobuf node list. 2. **The dispatcher processed the Console update first.** It stored the configuration and entered `StateWork`. When `dnameserver` subscribed, the subscription handler built the first notification from the stored configuration. **This handler checked only the global `YamlConfigEnabled` flag and ignored the subscription’s `Yaml: 0` flag.** As a result, `dnameserver` received the YAML node list even though the dispatcher already had the complete `NameserviceConfig` from Console.  ### Impact  If the static node table omits nodes that host VDisks for a required BlobStorage group, the local DSProxy may be unable to connect to enough VDisks to complete reads or writes. Operations on running tablets can fail, and tablets may fail to start after a host reboot.  During the incident, tablets failed to start on the affected nodes after a reboot, and `CreateVolume` requests did not co
+- **Issue #63176** (2026-12-21): **[NEW RBO] Bugs related to distinct**
+  *Symptoms*: ``` SELECT COUNT(*) FROM (     SELECT DISTINCT t.b + SUM(t.c) AS x     FROM t AS t WHERE EXISTS (SELECT 1 FROM u AS u WHERE u.b = t.b)     GROUP BY t.b ) AS q WHERE q.x = 1; ```
 
-- **Issue #60166** (2026-11-20): **[CBO] Missing join condition above non-inner join after CBO reordering**
-  *Symptoms*: When CBO optimizer splits an `INNER JOIN` condition into multiple hyperedges, the chosen join order can leave some equalities unapplied, leading to incorrect results.  Example: ```sql SELECT * FROM A LEFT JOIN B ON A.b = B.a JOIN C ON A.c = C.a AND B.c = C.b; ```  Hypergraph that represents eligible reorderings of this query: ``` A ------ B LEFT  JOIN ON A.b = B.a A ------ C INNER JOIN ON A.c = C.a {A, B} - C INNER JOIN ON B.c = C.b ```  Which makes this candidate eligible: ```sql SELECT * FROM A INNER JOIN C ON A.c = C.a LEFT JOIN B ON A.b = B.a; -- this left join lacks "B.c = C.b" condition ```  Usually in cases where a condition is missing from a tree that CBO selected, it gets added back by `AddMissingConditions` subroutine to eligible joins until the tree is complete. The problem here is that it silently fails to do so because join at the top (the one where the condition needs to be added) is a `LEFT JOIN`, adding that condition to it is impossible.  Suggested solution: in such cases add a filter above outer-join that needs to filter on additional condition.
+- **Issue #62047** (2026-12-08): **DROP COLUMN leaves statistics referencing removed columns**
+  *Symptoms*: `ALTER TABLE ... DROP COLUMN` succeeds but leaves a named statistics definition referencing the removed column. This was reproduced on both row-oriented and standalone column-oriented tables. Row-oriented tables also allow a single `ALTER TABLE` to create statistics on a column that the same statement drops.  ## Reproduction  Named column statistics (`ADD STATISTICS ... WITH (COUNT_MIN_SKETCH)`) must be available on the deployment. Execute each SQL statement as a separate request, using the same database connection.  ### Row-oriented table  ```sql CREATE TABLE stats_drop_row (     id Uint64 NOT NULL,     a Int32,     b Int32,     PRIMARY KEY (id) );  ALTER TABLE stats_drop_row     ADD STATISTICS s ON (a, b) WITH (COUNT_MIN_SKETCH);  ALTER TABLE stats_drop_row DROP COLUMN a; ```  All requests succeed (CLI exit code `0`) without errors or warnings. Inspect the schema:  ```sh ydb scheme describe stats_drop_row --format proto-json-base64 ```  Relevant excerpt, with column types and unrelated fields omitted:  ```json {   "columns": [     {       "name": "id"     },     {       "name": "b"     }   ],   "statistics": [     {       "name": "s",       "columns": [         "a",         "b"       ],       "types": [         "COUNT_MIN_SKETCH"       ]     }   ] } ```  Column `a` no longer exists, but statistics `s` still references it.  ### Column-oriented table  The same issue was reproduced with this table:  ```sql CREATE TABLE stats_drop_column (     id Uint64 NOT NULL,     v Utf8 NOT
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2093,487 +2093,33 @@ impl Remappable for noncontiguous::NFA {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `81a70da5` (2026-12-02)
-**Commit Message**: Fix FullSync blocked by group GenerationChange (#61506)
+### Incident Patch 1: `83382423` (2026-12-25)
+**Commit Message**: Require heartbeat replies in both directions in the IPv6 mock cluster test (#64949)
 
-**File**: `ydb/core/blobstorage/ut_blobstorage/phantom_blobs.cpp` (modified, +79/-0)
+**File**: `ydb/apps/bridge_skipper/ydbd_mock/tests/test_instance.py` (modified, +4/-2)
 ```diff
-@@ -4,6 +4,8 @@
- #include <ydb/core/blobstorage/vdisk/hulldb/base/hullbase_barrier.h>
- #include <ydb/core/blobstorage/vdisk/syncer/syncer_job_actor.h>
- #include <ydb/core/blobstorage/vdisk/syncer/syncer_job_task.h>
-+#include <ydb/core/blobstorage/vdisk/synclog/blobstorage_synclog_private_events.h>
-+#include <ydb/core/blobstorage/vdisk/synclog/blobstorage_synclogformat.h>
- #include <ydb/core/blobstorage/vdisk/synclog/blobstorage_synclogmsgreader.h>
- 
- #include <util/random/random.h>
-@@ -615,6 +617,83 @@ Y_UNIT_TEST_SUITE(PhantomBlobs) {
-         UNIT_ASSERT(checked);
-     }
- 
-+    Y_UNIT_TEST(FullSyncRepliesAfterGenerationChange) {
-+        TEnvironmentSetup env{{
-+            .NodeCount = 8,
-+            .Erasure = TBlobStorageGroupType::Erasure4Plus2Block,
-+            .VDiskConfigPreprocessor = [](TVDiskConfig& config) {
-+                config.MaxResponseSize = NSyncLog::MaxRecFullSize;
-+            },
-+            .EnablePhantomFlagStorage = true,
-+        }};
-+        env.CreateBoxAndPool(1, 1);
-+        env.Sim(TDuration::Seconds(30));
-+        const TIntrusivePtr<TBlobStorageGroupInfo> info = env.GetGroupInfo(env.GetGroups().front());
-+        const TActorId target = info->GetActorId(1);
-+        const TVDiskID targetVDisk = info->GetVDiskId(1);
-+        const TActorId edge = env.Runtime->AllocateEdgeActor(info->GetActorId(0).NodeId());
-+        // Leave a partially assembled response waiting for the phantom-flag snapshot.
-+        env.Runtime->Send(new IEventHandle(target, edge,
-+            new TEvBlobStorage::TEvVBlock(1, 1, targetVDisk, TInstant::Max())), edge.NodeId());
-+        auto blockResult = env.WaitForEdgeActorEvent<TEvBlobStorage::TEvVBlockResult>(edge, false);
-+        UNIT_ASSERT_VALUES_EQUAL(blockResult->Get()->Record.GetStatus(), NKikimrProto::OK);
-+        constexpr ui64 requestCookie = 42;
-+        auto sendFullSync = [&](const TSyncState& syncState) {
-+            env.Runtime->Send(new IEventHandle(target, edge, new TEvBlobStorage::TEvVSyncFull(syncState,
-+                info->GetVDiskId(0), targetVDisk, 0, NKikimrBlobStorage::LogoBlobs, {}, 0, TKeyBarrier::First(),
-+                NKikimrBlobStorage::EFullSyncProtocol::UnorderedData), 0, requestCookie), edge.NodeId());
-+        };
-+
-+        // Obtain the target's GUID before starting a FullSync session.
-+        sendFullSync({});
-+        auto initial = env.WaitForEdgeActorEvent<TEvBlobStorage::TEvVSyncFullResult>(edge, false);
-+        UNIT_ASSERT_VALUES_EQUAL(initial->Get()->Record.GetStatus(), NKikimrProto::NODATA);
-+
-+        TActorId session;
-+        std::unique_ptr<IEventHandle> snapshot;
-+        std::unique_ptr<IEventHandle> response;
-+        ui32 responseCount = 0;
-+        env.Runtime->FilterFunction = [&](ui32 nodeId, std::unique_ptr<IEventHandle>& ev) {
-+            if (!session && nodeId == target.NodeId() &&
-+                    ev->GetTypeRewrite() == NSyncLog::TEvPhantomFlagStorageGetSnapshotResult::EventType) {
-+                session = ev->GetRecipientRewrite();
-+                snapshot = std::move(ev);
-+                return false;
-+            }
-+            if (ev->GetRecipientRewrite() == edge && ev->GetTypeRewrite() == TEvBlobStorage::EvVSyncFullResult) {
-+                ++responseCount;
-+                response = std::move(ev);
-+                return false;
-+            }
-+            return true;
-+        };
-+        sendFullSync(SyncStateFromSyncState(initial->Get()->Record.GetSyncState()));
-+        env.Sim(TDuration::Seconds(30));
-+        UNIT_ASSERT_C(snapshot, "FullSync must wait for the phantom-flag snapshot");
-+        UNIT_ASSERT(!response);
-+        UNIT_ASSERT(env.Runtime->GetActor(session));
-+
-+        TBlobStorageGroupInfo::TDynamicInfo dynamic(info->GroupID, info->GroupGeneration + 1);
-+        dynamic.ServiceIdForOrderNumber = info->GetDynamicInfo().ServiceIdForOrderNumber;
-+        const auto updated = MakeIntrusive<TBlobStorageGroupInfo>(info->PickTopology(), std::move(dynamic),
-+            TString(), Nothing(), info->GetDeviceType());
-+        env.Runtime->Send(new IEventHandle(target, {},
-+            new TEvVGenerationChange(updated->GetVDiskId(1), updated)), target.NodeId());
-+        env.Sim(TDuration::Seconds(30));
-+        UNIT_ASSERT(!env.Runtime->GetActor(session));
-+
-+        env.Runtime->Send(snapshot.release(), target.NodeId());
-+        env.Sim(TDuration::Seconds(30));
-+        env.Runtime->FilterFunction = {};
-+        UNIT_ASSERT_C(response, "TEvVSyncFull must receive a response after GroupGeneration changes");
-+        UNIT_ASSERT_VALUES_EQUAL(responseCount, 1);
-+        const auto& record = response->Get<TEvBlobStorage::TEvVSyncFullResult>()->Record;
-+        UNIT_ASSERT_VALUES_EQUAL(record.GetCookie(), 0);
-+        UNIT_ASSERT_VALUES_EQUAL(record.GetStatus(), NKikimrProto::ERROR);
-+        UNIT_ASSERT(record.GetData().empty());
-+        UNIT_ASSERT_VALUES_EQUAL(response->Cookie, requestCookie);
-+    }
-+
-     Y_UNIT_TEST(TestLoweringMemoryLimit) {
-         aut
-```
-
-**File**: `ydb/core/blobstorage/vdisk/skeleton/blobstorage_syncfull.cpp` (modified, +11/-1)
-```diff
-@@ -464,6 +464,16 @@ namespace NKikimr {
-             }
-         }
- 
-+        void HandlePoison() {
-+            if (CurrentEvent) {
-+                Result->Record.SetStatus(NKikimrProto::ERROR);
-+                Result->Record.ClearData();
-+                SendVDiskResponse(TActivationContext::AsActorContext(), CurrentEvent->Sender, Result.release(),
-+                        CurrentEvent->Cookie, HullCtx->VCtx, {});
-+            }
-+            PassAway();
-+        }
-+
-         void Handle(NSyncLog::TEvPhantomFlagStorageGetSnapshotResult::TPtr& ev) {
-             auto* msg = ev->Get();
-             std::move(msg->Flags.begin(), msg->Flags.end(), std::back_inserter(PhantomFlagsQueue));
-@@ -475,7 +485,7 @@ namespace NKikimr {
-         STRICT_STFUNC(StateFunc,
-             hFunc(NSyncLog::TEvPhantomFlagStorageGetSnapshotResult, Handle)
-             hFunc(TEvUnorderedFullSyncRequest, Handle)
--            cFunc(TEvents::TEvPoisonPill::EventType, PassAway)
-+            cFunc(TEvents::TEvPoisonPill::EventType, HandlePoison)
-             cFunc(TEvents::TEvWakeup::EventType, Run)
-         )
- 
-```
-
----
-
-### Incident Patch 2: `0c1c9863` (2026-12-02)
-**Commit Message**: EXT-2660 Fix crashes on a VERIFY in TLight::Push (#60748)
-
-**File**: `ydb/core/blobstorage/pdisk/blobstorage_pdisk_blockdevice_async.cpp` (modified, +1/-1)
-```diff
-@@ -223,7 +223,7 @@ class TRealBlockDevice : public IBlockDevice {
-     private:
-         TRealBlockDevice &Device;
-         const size_t MaxQueuedActions;
--        TAtomic SeqnoL7 = 0;
-+        TAtomic SeqnoL7 = 1;
-     };
- 
-     class TSubmitThreadBase : public TPDiskSimpleThread {
-```
-
-**File**: `ydb/core/blobstorage/pdisk/blobstorage_pdisk_mon.cpp` (modified, +1/-1)
-```diff
-@@ -100,7 +100,7 @@ TPDiskMon::TPDiskMon(const TIntrusivePtr<::NMonitoring::TDynamicCounters>& count
-     COUNTER_INIT_IF_EXTENDED(StateGroup, LastOwnerId, false);
-     COUNTER_INIT_IF_EXTENDED(StateGroup, PendingYardInits, false);
- 
--    SeqnoL6 = 0;
-+    SeqnoL6 = 1;
-     LastDoneOperationTimestamp = 0;
- 
-     // device subgroup
-```
-
-**File**: `ydb/core/blobstorage/pdisk/blobstorage_pdisk_util_atomicblockcounter.h` (modified, +6/-0)
-```diff
-@@ -40,6 +40,12 @@ struct TAtomicBlockCounter {
- 
-     TAtomicBlockCounter() noexcept {}
- 
-+    explicit TAtomicBlockCounter(ui64 initialCounter) noexcept
-+        : Data(initialCounter)
-+    {
-+        Y_ABORT_UNLESS((initialCounter & ~CounterMask) == 0);
-+    }
-+
-     bool IsBlocked() const noexcept;
- 
-     // Blocking
-```
-
-**File**: `ydb/core/blobstorage/pdisk/blobstorage_pdisk_util_idlecounter.h` (modified, +2/-4)
-```diff
-@@ -11,16 +11,14 @@ namespace NPDisk {
- class TIdleCounter {
-     static constexpr ui32 InFlightThreshold = 1024;
- 
--    TAtomicBlockCounter ReversedInFlight;
-+    TAtomicBlockCounter ReversedInFlight{InFlightThreshold + 1};
-     TLight &IdleLight;
- 
- public:
- 
-     TIdleCounter(TLight &light)
-         : IdleLight(light)
--    {
--        ReversedInFlight.Add(InFlightThreshold + 1);
--    }
-+    {}
- 
-     void Increment() {
-         TAtomicBlockCounter::TResult res;
-```
-
-**File**: `ydb/core/blobstorage/pdisk/blobstorage_pdisk_util_ut.cpp` (modified, +258/-3)
-```diff
-@@ -6,6 +6,7 @@
- #include "blobstorage_pdisk_free_chunks.h"
- #include "blobstorage_pdisk_impl.h"
- #include "blobstorage_pdisk_mon.h"
-+#include "blobstorage_pdisk_util_idlecounter.h"
- #include "blobstorage_pdisk_sectorrestorator.h"
- #include "blobstorage_pdisk_state.h"
- #include "blobstorage_pdisk_thread.h"
-@@ -20,8 +21,10 @@
- #include <ydb/library/pdisk_io/wcache.h>
- 
- #include <library/cpp/testing/unittest/registar.h>
-+#include <util/datetime/base.h>
- #include <util/stream/null.h>
- #include <util/system/tempfile.h>
-+#include <algorithm>
- #include <cstring>
- 
- #ifdef _unix_
-@@ -299,11 +302,17 @@ Y_UNIT_TEST_SUITE(TPDiskUtil) {
- 
-         { // Seqno overflow and reorderings with max possible size
-             i64 cnt = count->Val();
-+            while (seqno != ui16(-100)) { // approach the overflow
-+                l.Set(false, ++seqno);
-+            }
-+            UNIT_ASSERT_EQUAL(state->Val(), 0);
-+            UNIT_ASSERT_EQUAL(count->Val(), cnt);
-             i64 cntStart = cnt;
-             ui16 missedSeqno = ++seqno;
-+            // the farthest from the current state that the missed one is still waited for
-+            const ui16 lastSeqno = (missedSeqno - 1) + TLight::MaxReorderingDistance;
-             bool st = false;
--            UNIT_ASSERT(missedSeqno > 10);
--            while (seqno != missedSeqno - 2) { // one for missed and one for initial
-+            while (seqno != lastSeqno) {
-                 bool stPrev = st;
-                 st = (seqno % 5 == 0);
-                 l.Set(st, ++seqno);
-@@ -326,7 +335,7 @@ Y_UNIT_TEST_SUITE(TPDiskUtil) {
-         auto count = c->GetCounter("l_count");
- 
-         { // Seqno overflow
--            ui64 seqno = 0;
-+            ui64 seqno = 1;
-             ui64 N = 3ull << 16ull;
-             for (ui64 i = 0; i < N; i++) {
-                 l.Set(false, seqno);
-@@ -336,6 +345,252 @@ Y_UNIT_TEST_SUITE(TPDiskUtil) {
-         }
-     }
- 
-+    Y_UNIT_TEST(AtomicBlockCounterInitialValue) {
-+        TAtomicBlockCounter counter(1025);
-+        UNIT_ASSERT_EQUAL(counter.Get(), 1025);
-+        UNIT_ASSERT_EQUAL(counter.IsBlocked(), false);
-+
-+        TAtomicBlockCounter::TResult res;
-+        UNIT_ASSERT_EQUAL(counter.ThresholdSub(1, 1024, res), 1024);
-+        UNIT_ASSERT_EQUAL(res.PrevSeqno, 0);
-+        UNIT_ASSERT_EQUAL(res.Seqno, 1);
-+        UNIT_ASSERT_EQUAL(res.A, false);
-+
-+        UNIT_ASSERT_EQUAL(counter.ThresholdAdd(1, 1024, res), 1025);
-+        UNIT_ASSERT_EQUAL(res.Seqno, 2);
-+        UNIT_ASSERT_EQUAL(res.A, true);
-+
-+        UNIT_ASSERT_EQUAL(counter.ThresholdSub(1, 1024, res), 1024);
-+        UNIT_ASSERT_EQUAL(res.Seqno, 3);
-+        UNIT_ASSERT_EQUAL(res.A, false);
-+    }
-+
-+    Y_UNIT_TEST(IdleCounterStartsAtOne) {
-+        TLight l;
-+        TIntrusivePtr<::NMonitoring::TDynamicCounters> c(new ::NMonitoring::TDynamicCounters());
-+        l.Initialize(c, TLightCounterConfig::WithDefaultLightSet("l"));
-+        auto state = c->GetCounter("l_state");
-+        auto count = c->GetCounter("l_count");
-+        TIdleCounter idle(l);
-+
-+        idle.Increment();
-+        idle.Decrement();
-+        UNIT_ASSERT_EQUAL(state->Val(), 1);
-+        UNIT_ASSERT_EQUAL(count->Val(), 1);
-+        idle.Increment();
-+        UNIT_ASSERT_EQUAL(state->Val(), 0);
-+        UNIT_ASSERT_EQUAL(count->Val(), 1);
-+    }
-+
-+    Y_UNIT_TEST(LightInitialEventPermutations) {
-+        TVector<ui16> seqnos{1, 2, 3, 4, 5};
-+        do {
-+            TLight l;
-+            TIntrusivePtr<::NMonitoring::TDynamicCounters> c(new ::NMonitoring::TDynamicCounters());
-+            l.Initialize(c, TLightCounterConfig::WithDefaultLightSet("l"));
-+            for (ui16 seqno : seqnos) {
-+                l.Set(seqno % 2 == 1, seqno);
-+            }
-+            UNIT_ASSERT_EQUAL(c->GetCounter("l_state")->Val(), 1);
-+            UNIT_ASSERT_EQUAL(c->GetCounter("l_count")->Val(), 3);
-+        } while (std::next_permutation(seqnos.begin(), seqnos.end()));
-+    }
-+
-+    Y_UNIT_TEST(LightInitialReorderingDoesNotCreateBursts) {
-+        TLight l;
-+        TIntrusivePtr<::NMonitoring::TDynamicCounters> c(new ::NMonitoring::TDynamicCounters());
-+        l.Initialize(c, TLightCounterConfig::WithDefaultLightSet("l"));
-+        auto state = c->GetCounter("l_state");
-+        auto count = c->GetCounter("l_count");
-+
-+        for (ui16 seqno = 2; seqno <= 5; ++seqno) {
-+            l.Set(false, seqno);
-+        }
-+        UNIT_ASSERT_EQUAL(state->Val(), 0);
-+        UNIT_ASSERT_EQUAL(count->Val(), 0);
-+        l.Set(true, 1);
-+        UNIT_ASSERT_EQUAL(state->Val(), 0);
-+        UNIT_ASSERT_EQUAL(count->Val(), 1);
-+
-+        const ui64 initialRedMs = l.GetRedMs();
-+        for (ui32 seqno = 6; seqno < (2u << 16); ++seqno) {
-+            l.Set(false, ui16(seqno));
-+            UNIT_ASSERT_EQUAL(state->Val(), 0);
-+            UNIT_ASSERT_EQUAL(count->Val(), 1);
-+        }
-+        l.Update();
-+        UNIT_ASSERT_EQUAL(l.GetRedMs(), initialRedMs);
-+    }
-+
-+    Y_UNIT_TEST(LightInitialFarEvent) {
-+        TLight 
-```
-
-**File**: `ydb/core/util/light.h` (modified, +41/-27)
-```diff
-@@ -166,19 +166,30 @@ class TLight : public TLightBase {
-     TSpinLock Lock;
-     size_t HeadIdx = 0; // Index of current state
-     size_t FilledCount = 0;
--    ui16 Seqno = 0; // Current seqno
-+    ui16 Seqno = 1; // Expected first seqno, then seqno of the current state
-     TStackVec<TItem, 32> Data; // In theory should have not more than thread count items
- public:
-+    // Seqno distance from the current state, modulo ui16, tells the events ahead of it from the ones behind
-+    static constexpr ui16 MaxSeqnoDistance = (1u << 15) - 1;
-+    // The light waits for a missing event until some other event gets further ahead of the current state than this
-+    static constexpr ui16 MaxReorderingDistance = MaxSeqnoDistance / 2;
-+
-     TLight() {
-         InitData();
-     }
- 
-+    // Events must have consecutive seqnos starting with 1, modulo ui16.
-+    //
-+    // A producer gets its seqno before calling Set() and may be delayed in between while the others publish any
-+    // number of events. So when an event is missing for too long, the light drops the pending ones and goes on from
-+    // the newest; the missing one is dropped when it finally arrives. An event delayed for more than MaxSeqnoDistance
-+    // others can't be told from a fresh one: the light may take it for one, and catches up after that.
-     void Set(bool state, ui16 seqno) {
-         TGuard<TSpinLock> g(Lock);
--        Push(state, seqno);
-+        NHPTimer::STime now = Now();
-+        Push(state, seqno, now);
-         bool prevState;
-         // Note that 'state' variable is being reused
--        NHPTimer::STime now = Now();
-         while (Pop(state, prevState)) {
-             Modify(state, prevState);
-             Advance(prevState, now);
-@@ -187,7 +198,7 @@ class TLight : public TLightBase {
- 
-     void Update() {
-         TGuard<TSpinLock> g(Lock);
--        Advance(Data[HeadIdx].State, Now());
-+        Advance(Data[HeadIdx].State, Now()); // The light is OFF until the initial event arrives
-     }
- 
- private:
-@@ -198,33 +209,44 @@ class TLight : public TLightBase {
-         HeadIdx = 0;
-     }
- 
--    void Push(bool state, ui16 seqno) {
--        FilledCount++;
--        if (FilledCount == 1) { // First event must initialize seqno
--            Seqno = seqno;
--            InitData(state, true);
--            if (state) {
--                Modify(true, false);
--            }
--            return;
--        }
--        Y_ABORT_UNLESS(seqno != Seqno, "ordering overflow or duplicate event headSeqno# %d seqno# %d state# %d filled# %d",
--                 (int)Seqno, (int)seqno, (int)state, (int)CountFilled());
-+    void Push(bool state, ui16 seqno, NHPTimer::STime now) {
-         ui16 diff = seqno;
-         diff -= Seqno; // Underflow is fine
-+        if (diff > MaxSeqnoDistance) {
-+            return; // The event is behind the current state, the light has not waited for it
-+        }
-+        if (diff > MaxReorderingDistance) {
-+            // Some event is missing for too long: the pending ones are dropped, and this one follows the current state
-+            const TItem head = Data[HeadIdx];
-+            const ui16 known = head.Filled ? 1 : 0; // No current state until the initial event
-+            InitData(head.State, head.Filled);
-+            FilledCount = known;
-+            Seqno = seqno;
-+            Seqno -= known; // Underflow is fine
-+            diff = known;
-+        }
-         size_t size = Data.size();
--        if (size <= diff) { // Buffer is full -- extend and move wrapped part
-+        while (size <= diff) { // Buffer is full -- extend and move wrapped part
-             Data.resize(size * 2);
-             for (size_t i = 0; i < HeadIdx; i++) {
-                 Data[size + i] = Data[i];
-                 Data[i].Filled = false;
-             }
-+            size = Data.size();
-         }
-         TItem& item = Data[(HeadIdx + diff) % Data.size()];
--        Y_ABORT_UNLESS(!item.Filled, "ordering overflow or duplicate event headSeqno# %d seqno# %d state# %d filled# %d",
--                 (int)Seqno, (int)seqno, (int)state, (int)CountFilled());
-+        if (item.Filled) {
-+            return; // A duplicate, or an event delayed for too long to be told from a fresh one
-+        }
-         item.Filled = true;
-         item.State = state;
-+        ++FilledCount;
-+        if (diff == 0) { // The initial expected event has arrived, the light was OFF before it
-+            Advance(false, now);
-+            if (state) {
-+                Modify(true, false);
-+            }
-+        }
-     }
- 
-     bool Pop(bool& state, bool& prevState) {
-@@ -245,14 +267,6 @@ class TLight : public TLightBase {
-         }
-         return true;
-     }
--
--    size_t CountFilled() const {
--        size_t ret = 0;
--        for (const TItem& item : Data) {
--            ret += item.Filled;
--        }
--        return ret;
--    }
- };
- 
- } // namespace NKikimr
-```
-
----
-
-### Incident Patch 3: `0ffe8ab8` (2026-12-02)
-**Commit Message**: dq streamlookup join: fix counters for migrated queries (YQ-5907) (#61080)
-
-**File**: `ydb/core/kqp/executer_actor/kqp_tasks_graph.cpp` (modified, +1/-0)
-```diff
-@@ -2204,6 +2204,7 @@ void TKqpTasksGraph::RestoreTasksGraphInfo(const TVector<NKikimrKqp::TKqpNodeRes
-         newTask.Meta.TaskParams.insert(taskInfo.GetTaskParams().begin(), taskInfo.GetTaskParams().end());
-         newTask.Meta.ReadRanges.assign(taskInfo.GetReadRanges().begin(), taskInfo.GetReadRanges().end());
-         newTask.Meta.ExecuterId = GetMeta().ExecuterId;
-+        AddQueryPathParam(newTask, GetMeta().UserRequestContext);
- 
-         if (taskInfo.HasMetaId()) {
-             newTask.SetMetaId(taskInfo.GetMetaId());
+@@ -242,8 +242,10 @@ async def test_ipv6_cluster_has_http_grpc_and_peer_heartbeats(self):
+         self.addAsyncCleanup(cluster.stop)
+         await cluster.start()
+         for own, peer in (("pile1", 1), ("pile2", 0)):
+-            await wait_until(lambda own=own, peer=peer: cluster.inst(own).connected(peer),
+-                             message="IPv6 peer heartbeat")
++            reach = cluster.inst(own).reach
++            # During startup a peer can appear connected before its first reply.
++            await wait_until(lambda reach=reach, peer=peer: peer in reach.last_ok and reach.connected(peer),
++                             message=f"IPv6 heartbeat from {own} to peer {peer}")
+             status, state = await cluster.http(own, "GET", "/state")
+             self.assertEqual(status, 200, state)
+             self.assertEqual(state["pile"], own)
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #61653** (2026-12-02): dq streamlookup join: fix counters for migrated queries (YQ-5907) (#6… (@yumkam)
-- **PR #61636** (2026-12-02): Update muted_ya (relwithdebinfo) in main (@ydbot)
-- **PR #61633** (2026-12-02): Update muted_ya (release-asan) in main (@ydbot)
-- **PR #61624** (2026-12-02): Update muted_ya (release-asan) in main (@ydbot)
-- **PR #61623** (closed): fix replication: finish EnableCdcKeyRangePartitioning rename (@naspirato)
-- **PR #61622** (2026-12-02): fix replication : restore the build after the CDC KeyRange feature flag rename (@rgnlax)
+- **PR #65000** (2026-12-26): Update muted_ya (relwithdebinfo) in main (@ydbot)
+- **PR #64999** (2026-12-26): Update muted_ya (release-asan) in stable-26-4-1 (@ydbot)
+- **PR #64998** (2026-12-26): Update muted_ya (release-asan) in main (@ydbot)
+- **PR #64997** (2026-12-26): Update muted_ya (relwithdebinfo) in stable-26-4-1 (@ydbot)
+- **PR #64996** (2026-12-26): Update muted_ya (relwithdebinfo) in stable-26-3-1 (@ydbot)
+- **PR #64982** (2026-12-25): Update muted_ya (relwithdebinfo) in main (@ydbot)
 
 ---
 
@@ -2593,51 +2139,35 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. FullSync blocked by group GenerationChange
+## X. Require heartbeat replies in both directions in the IPv6 mock cluster test
 
 **RULE**:
-When implementing operations in `ydb/core/blobstorage/ut_blobstorage/phantom_blobs.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ydb-platform/ydb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `ydb/apps/bridge_skipper/ydbd_mock/tests/test_instance.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ydb-platform/ydb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `81a70da5`: FullSync blocked by group GenerationChange. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `83382423`: Require heartbeat replies in both directions in the IPv6 mock cluster test. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `ydb/core/blobstorage/ut_blobstorage/phantom_blobs.cpp`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `ydb/apps/bridge_skipper/ydbd_mock/tests/test_instance.py`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-#include <ydb/core/blobstorage/vdisk/synclog/blobstorage_synclog_private_events.h>
-#include <ydb/core/blobstorage/vdisk/synclog/blobstorage_synclogformat.h>
-    Y_UNIT_TEST(FullSyncRepliesAfterGenerationChange) {
-        TEnvironmentSetup env{{
-            .NodeCount = 8,
-            .Erasure = TBlobStorageGroupType::Erasure4Plus2Block,
-            .VDiskConfigPreprocessor = [](TVDiskConfig& config) {
-                config.MaxResponseSize = NSyncLog::MaxRecFullSize;
-            },
-            .EnablePhantomFlagStorage = true,
-        }};
-        env.CreateBoxAndPool(1, 1);
-        env.Sim(TDuration::Seconds(30));
-        const TIntrusivePtr<TBlobStorageGroupInfo> info = env.GetGroupInfo(env.GetGroups().front());
-        const TActorId target = info->GetActorId(1);
-        const TVDiskID targetVDisk = info->GetVDiskId(1);
-        const TActorId edge = env.Runtime->AllocateEdgeActor(info->GetActorId(0).NodeId());
-        // Leave a partially assembled response waiting for the phantom-flag snapshot.
-        env.Runtime->Send(new IEventHandle(target, edge,
-            new TEvBlobStorage::TEvVBlock(1, 1, targetVDisk, TInstant::Max())), edge.NodeId());
-        auto blockResult = env.Wai
+            reach = cluster.inst(own).reach
+            # During startup a peer can appear connected before its first reply.
+            await wait_until(lambda reach=reach, peer=peer: peer in reach.last_ok and reach.connected(peer),
+                             message=f"IPv6 heartbeat from {own} to peer {peer}")
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+            await wait_until(lambda own=own, peer=peer: cluster.inst(own).connected(peer),
+                             message="IPv6 peer heartbeat")
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `81a70da5` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `83382423` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

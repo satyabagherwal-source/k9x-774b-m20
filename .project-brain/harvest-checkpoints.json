@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-26T01:40:38.501Z",
+  "last_updated": "2026-12-26T01:56:38.566Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -8256,14 +8256,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-ydb-platform-ydb",
-      "content_hash": "71b54dc53c0fa98941fd005fad82f6262b32cac9ede3606d77c56617aa0ee4df",
-      "verified_at": "2026-12-24T16:26:40.832Z",
+      "content_hash": "e0b13594776767d3ba850848ef09cccfcc7e0995ed5240bcd139382c5b06a45e",
+      "verified_at": "2026-12-26T01:56:38.565Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-24T16:26:40.832Z"
+      "last_updated": "2026-12-26T01:56:38.565Z"
     },
     "arco-design/arco-design-vue": {
       "repository": "arco-design/arco-design-vue",

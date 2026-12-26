@@ -2,9 +2,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-26T01:04:14.368Z",
+    "lastChecked": "2026-12-26T01:56:33.924Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-26T01:04:14.368Z"
+    "lastVerified": "2026-12-26T01:56:33.924Z"
   },
   "lancedb-lancedb": {
     "name": "lancedb/lancedb",
@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-26T01:40:43.101Z",
-    "lastVerified": "2026-12-26T01:40:43.101Z",
+    "lastChecked": "2026-12-26T01:56:42.902Z",
+    "lastVerified": "2026-12-26T01:56:42.902Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -656,9 +656,9 @@
   "defguard-defguard": {
     "name": "defguard",
     "officialUrl": "https://github.com/DefGuard/defguard",
-    "lastChecked": "2026-12-25T19:09:24.002Z",
+    "lastChecked": "2026-12-26T01:56:29.116Z",
     "revisionIdentifier": "c95311cb",
-    "lastVerified": "2026-12-25T19:09:24.002Z"
+    "lastVerified": "2026-12-26T01:56:29.116Z"
   },
   "topoteretes-cognee": {
     "name": "topoteretes/cognee",
@@ -3115,9 +3115,9 @@
   "imsnif-bandwhich": {
     "name": "bandwhich",
     "officialUrl": "https://github.com/imsnif/bandwhich",
-    "lastChecked": "2026-12-24T03:04:11.391Z",
+    "lastChecked": "2026-12-26T01:56:18.949Z",
     "revisionIdentifier": "1899870c",
-    "lastVerified": "2026-12-24T03:04:11.391Z"
+    "lastVerified": "2026-12-26T01:56:18.949Z"
   },
   "hf-cloudflare-clef": {
     "name": "Cloudflare/clef",
@@ -5751,14 +5751,14 @@
     "officialUrl": "https://github.com/ydb-platform/ydb",
     "sourceType": "github",
     "technology": "C++",
-    "lastChecked": "2026-12-24T16:26:38.868Z",
-    "lastVerified": "2026-12-24T16:26:38.868Z",
+    "lastChecked": "2026-12-26T01:56:36.204Z",
+    "lastVerified": "2026-12-26T01:56:36.204Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-ydb-platform-ydb",
-    "contentHash": "71b54dc53c0fa98941fd005fad82f6262b32cac9ede3606d77c56617aa0ee4df",
+    "contentHash": "e0b13594776767d3ba850848ef09cccfcc7e0995ed5240bcd139382c5b06a45e",
     "promotedRulesCount": 1,
-    "recentFixesCount": 7,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -6353,12 +6353,12 @@
     "lastVerified": "2026-12-24T19:08:23.497Z"
   },
   "kubeshark-kubeshark": {
-    "name": "kubeshark/kubeshark",
+    "name": "kubeshark",
     "officialUrl": "https://github.com/kubeshark/kubeshark",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-24T19:08:29.397Z",
-    "lastVerified": "2026-12-24T19:08:29.397Z",
+    "lastChecked": "2026-12-26T01:56:26.421Z",
+    "lastVerified": "2026-12-26T01:56:26.421Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-kubeshark-kubeshark",
@@ -6367,7 +6367,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "b0543976"
   },
   "postgresml-postgresml": {
     "name": "postgresml",
@@ -10074,5 +10075,19 @@
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "gatenlp-ultimate-sitemap-parser": {
+    "name": "ultimate-sitemap-parser",
+    "officialUrl": "https://github.com/GateNLP/ultimate-sitemap-parser",
+    "lastChecked": "2026-12-26T01:56:21.436Z",
+    "revisionIdentifier": "6f532e9d",
+    "lastVerified": "2026-12-26T01:56:21.436Z"
+  },
+  "icerockdev-moko-mvvm": {
+    "name": "moko-mvvm",
+    "officialUrl": "https://github.com/icerockdev/moko-mvvm",
+    "lastChecked": "2026-12-26T01:56:23.961Z",
+    "revisionIdentifier": "ad0f844e",
+    "lastVerified": "2026-12-26T01:56:23.961Z"
   }
 }

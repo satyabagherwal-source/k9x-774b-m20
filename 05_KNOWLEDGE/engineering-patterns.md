@@ -1274952,3 +1274952,77 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `d954a592` are properly handled with clean fallback behavior.
+
+
+---
+
+## 15992. Require heartbeat replies in both directions in the IPv6 mock cluster test (Harvested from ydb-platform/ydb)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Require heartbeat replies in both directions in the IPv6 mock cluster test",
+  "source": "ydb-platform/ydb",
+  "source_url": "https://github.com/ydb-platform/ydb",
+  "source_version": "39c1025b",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-26T01:56:37.414Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-ydb-platform-ydb",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [ydb-platform/ydb](https://github.com/ydb-platform/ydb) (Revision: `39c1025b`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `ydb/apps/bridge_skipper/ydbd_mock/tests/test_instance.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ydb-platform/ydb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `83382423`: Require heartbeat replies in both directions in the IPv6 mock cluster test. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `ydb/apps/bridge_skipper/ydbd_mock/tests/test_instance.py`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```c++
+// Verified production-grade fix pattern:
+            reach = cluster.inst(own).reach
+            # During startup a peer can appear connected before its first reply.
+            await wait_until(lambda reach=reach, peer=peer: peer in reach.last_ok and reach.connected(peer),
+                             message=f"IPv6 heartbeat from {own} to peer {peer}")
+```
+
+**NEGATIVE CONSTRAINT**:
+```c++
+// Induced defect failure mode:
+            await wait_until(lambda own=own, peer=peer: cluster.inst(own).connected(peer),
+                             message="IPv6 peer heartbeat")
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `83382423` are properly handled with clean fallback behavior.

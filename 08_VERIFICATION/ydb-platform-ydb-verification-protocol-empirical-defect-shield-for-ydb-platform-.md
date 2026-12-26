@@ -4,22 +4,22 @@
 {
   "source_repository": "ydb-platform/ydb",
   "source_url": "https://github.com/ydb-platform/ydb",
-  "source_version": "165fbb10",
+  "source_version": "39c1025b",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-24T16:26:41.232Z",
+  "timestamp": "2026-12-26T01:56:39.103Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-ydb-platform-ydb",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [ydb-platform/ydb](https://github.com/ydb-platform/ydb) (Revision: `165fbb10`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-24T16:26:41.232Z`  
+> **Provenance**: Harvested from [ydb-platform/ydb](https://github.com/ydb-platform/ydb) (Revision: `39c1025b`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-26T01:56:39.103Z`  
 > **Learning ID**: `learn-github-ydb-platform-ydb`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `ydb-platform/ydb` (Commit: `165fbb10`)
+- **Target Repository**: `ydb-platform/ydb` (Commit: `39c1025b`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/ydb-platform-ydb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ydb-platform/ydb](https://github.com/ydb-platform/ydb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-24T16:26:38.868Z  
+> **Harvest Timestamp**: 2026-12-26T01:56:36.204Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -2076,480 +2076,33 @@ impl Remappable for noncontiguous::NFA {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `43d39f1c` (2026-12-24)
-**Commit Message**: Suppress gRPC timer thread leaks in stripped TSAN binaries (#64701)
+### Incident Patch 1: `83382423` (2026-12-25)
+**Commit Message**: Require heartbeat replies in both directions in the IPv6 mock cluster test (#64949)
 
-Co-authored-by: Artem Ermoshkin <[REDACTED_EMAIL]>
-
-**File**: `ydb/public/sdk/cpp/src/library/grpc/client/tsan.supp` (modified, +2/-0)
+**File**: `ydb/apps/bridge_skipper/ydbd_mock/tests/test_instance.py` (modified, +4/-2)
 ```diff
-@@ -4,3 +4,5 @@
- thread:grpc_core::Executor::SetThreading
- thread:grpc_core::Executor::Enqueue
- thread:start_timer_thread_and_unlock
-+# Stripped binaries may only expose the caller of the static timer helper.
-+thread:grpc_timer_manager_init
-```
-
----
-
-### Incident Patch 2: `f3d082d8` (2026-12-24)
-**Commit Message**: [YDBBUGS-1477] Fix bloom indexes with mismatching numeric types. (#64516)
-
-**File**: `ydb/core/kqp/ut/olap/indexes/indexes_ut.cpp` (modified, +59/-0)
-```diff
-@@ -3525,6 +3525,11 @@ Y_UNIT_TEST(RenameLocalBloomIndex, EUseQueryService) {
-             SELECT COUNT(*) FROM `/Root/bloomEqualTypesTable` WHERE int_col = 99999
-         )", "int_col");
- 
-+        checkSkipOnAbsentEqual(R"(
-+            --!syntax_v1
-+            SELECT COUNT(*) FROM `/Root/bloomEqualTypesTable` WHERE ts_col = Timestamp("2024-01-04T00:00:00Z")
-+        )", "ts_col");
-+
-         checkSkipOnAbsentEqual(R"(
-             --!syntax_v1
-             SELECT COUNT(*) FROM `/Root/bloomEqualTypesTable` WHERE message = "missing"
-@@ -3583,6 +3588,60 @@ Y_UNIT_TEST(RenameLocalBloomIndex, EUseQueryService) {
-         )", "[[11u;]]");
-     }
- 
-+    Y_UNIT_TEST(BloomFilterEqualWithMismatchedNumericTypes) {
-+        const bool UseQueryService = true;
-+        auto settings = TKikimrSettings().SetColumnShardAlterObjectEnabled(true).SetWithSampleTables(false);
-+        settings.AppConfig.MutableTableServiceConfig()->SetEnableOlapSink(true);
-+        settings.AppConfig.MutableColumnShardConfig()->SetDisabledOnSchemeShard(false);
-+        TKikimrRunner kikimr(settings);
-+        auto csController = NYDBTest::TControllers::RegisterCSControllerGuard<NYDBTest::NColumnShard::TController>();
-+        csController->SetOverridePeriodicWakeupActivationPeriod(TDuration::Seconds(1));
-+        csController->SetOverrideLagForCompactionBeforeTierings(TDuration::Seconds(1));
-+
-+        ExecQuery(kikimr, UseQueryService, R"(
-+            --!syntax_v1
-+            CREATE TABLE `/Root/bloomInt32PredicateTable` (
-+                id Int32 NOT NULL,
-+                v Int64,
-+                PRIMARY KEY (id),
-+                INDEX idx_v_bf LOCAL USING bloom_filter ON (v) WITH (false_positive_probability = 0.01)
-+            ) PARTITION BY HASH(id) WITH (STORE = COLUMN, PARTITION_COUNT = 1)
-+        )");
-+
-+        ExecQuery(kikimr, UseQueryService, R"(
-+            --!syntax_v1
-+            UPSERT INTO `/Root/bloomInt32PredicateTable` (id, v) VALUES (1, 5l);
-+        )");
-+
-+        CompactColumnTable(kikimr, "/Root/bloomInt32PredicateTable");
-+        ExecQuery(kikimr, UseQueryService, R"(
-+            ALTER OBJECT `/Root/bloomInt32PredicateTable` (TYPE TABLE) SET (ACTION=UPSERT_OPTIONS, SCHEME_NEED_ACTUALIZATION=`true`);
-+        )");
-+        csController->WaitActualization(TDuration::Seconds(10));
-+
-+        const TString query = R"(
-+            --!syntax_v1
-+            DECLARE $value AS Int32;
-+            SELECT COUNT(*) FROM `/Root/bloomInt32PredicateTable` WHERE v = $value
-+        )";
-+        const auto countWithInt32Predicate = [&](const i32 value) {
-+            auto params = kikimr.GetTableClient().GetParamsBuilder().AddParam("$value").Int32(value).Build().Build();
-+            auto it = kikimr.GetTableClient().StreamExecuteScanQuery(query, params).GetValueSync();
-+            UNIT_ASSERT_C(it.IsSuccess(), it.GetIssues().ToString());
-+            return StreamResultToYson(it);
-+        };
-+
-+        const intptr_t approvedBefore = csController->GetIndexesApprovedOnSelect().Val();
-+        CompareYson("[[1u;]]", countWithInt32Predicate(5));
-+        UNIT_ASSERT_C(csController->GetIndexesApprovedOnSelect().Val() > approvedBefore,
-+            "Expected bloom index to retain the portion for an existing Int32 parameter");
-+
-+        const intptr_t skippedBefore = csController->GetIndexesSkippingOnSelect().Val();
-+        CompareYson("[[0u;]]", countWithInt32Predicate(6));
-+        UNIT_ASSERT_C(csController->GetIndexesSkippingOnSelect().Val() > skippedBefore,
-+            "Expected bloom index to skip the absent Int32 parameter");
-+    }
-+
-     Y_UNIT_TEST(TestIndicesNotWorkingOnNotSupportedDataTypes) {
-         const bool UseQueryService = true;
-         auto settings = TKikimrSettings()
-```
-
-**File**: `ydb/core/tx/columnshard/engines/storage/indexes/bloom/meta.cpp` (modified, +108/-14)
-```diff
-@@ -2,6 +2,7 @@
- 
- #include <ydb/core/formats/arrow/hash/calcer.h>
- #include <ydb/core/local_indexes/bloom/sizing.h>
-+#include <ydb/core/tx/columnshard/engines/scheme/index_info.h>
- #include <ydb/core/tx/columnshard/engines/storage/chunks/data.h>
- #include <ydb/core/tx/columnshard/engines/storage/indexes/bits_storage/array_power2.h>
- #include <ydb/core/tx/program/program.h>
-@@ -10,15 +11,101 @@
- #include <ydb/library/formats/arrow/hash/xx_hash.h>
- 
- #include <contrib/libs/apache/arrow/cpp/src/arrow/array/builder_primitive.h>
-+#include <contrib/libs/apache/arrow/cpp/src/arrow/compute/cast.h>
-+#include <contrib/libs/apache/arrow/cpp/src/arrow/type_traits.h>
- #include <library/cpp/deprecated/atomic/atomic.h>
- 
- #include <bit>
- #include <cmath>
-+#include <limits>
- 
- #define YDB_LOG_THIS_FILE_COMPONENT NKikimrServices::TX_COLUMNSHARD
- 
- namespace NKikimr::NOlap::NIndexes {
- 
-+namespace {
-+
-+struct TFloatingScalarValue {
-+    double Value;
-+    int Precision;
-+};
-+
-+std::optional<TFloatingScalarValue> GetFloatingScalarValue(const std::shared_ptr<arrow::Scalar>& scalar) {
-+    std::optional<TFloatingScalarValue> result;
-+    NArrow::SwitchType(scalar->type->id(), [&](const auto& type) {
-+        using T = typename std::decay_t<decltype(type)>::T;
-+        if constexpr (arrow::is_physical_floating_type<T>::value) {
-+            using TScalar = typename arrow::TypeTraits<T>::ScalarType;
-+            result = TFloatingScalarValue{ static_cast<double>(static_cast<const TScalar&>(*scalar).value),
-+                std::numeric_limits<typename T::c_type>::digits };
-+        }
-+        return true;
-+    });
-+    return result;
-+}
-+
-+std::shared_ptr<arrow::Scalar> GetOppositeFloatingZero(const std::shared_ptr<arrow::Scalar>& scalar) {
-+    std::shared_ptr<arrow::Scalar> result;
-+    NArrow::SwitchType(scalar->type->id(), [&](const auto& type) {
-+        using T = typename std::decay_t<decltype(type)>::T;
-+        if constexpr (arrow::is_physical_floating_type<T>::value) {
-+            using TScalar = typename arrow::TypeTraits<T>::ScalarType;
-+            const auto value = static_cast<const TScalar&>(*scalar).value;
-+            if (value == 0) {
-+                result = std::make_shared<TScalar>(-value);
-+            }
-+        }
-+        return true;
-+    });
-+    return result;
-+}
-+
-+bool IsByteHashedType(const std::shared_ptr<arrow::DataType>& type) {
-+    return NArrow::SwitchType(type->id(), [](const auto& typeTag) {
-+        using T = typename std::decay_t<decltype(typeTag)>::T;
-+        return arrow::has_string_view<T>::value;
-+    });
-+}
-+
-+// Value with byte representation corresponding to column type
-+std::shared_ptr<arrow::Scalar> GetHashableScalar(
-+    const std::shared_ptr<arrow::Scalar>& value, const std::shared_ptr<arrow::DataType>& columnType) {
-+    if (value->type->Equals(columnType) || (IsByteHashedType(value->type) && IsByteHashedType(columnType))) {
-+        return value;
-+    }
-+
-+    const auto sourceType = value->type->id();
-+    const auto targetType = columnType->id();
-+    // Timestamp literals are represented as UInt64 microseconds.
-+    if (sourceType == arrow::Type::UINT64 && columnType->Equals(arrow::timestamp(arrow::TimeUnit::MICRO))) {
-+        return value;
-+    }
-+    if (!(arrow::is_integer(sourceType) || arrow::is_floating(sourceType)) ||
-+        !(arrow::is_integer(targetType) || arrow::is_floating(targetType))) {
-+        return nullptr;
-+    }
-+
-+    if (const auto floating = GetFloatingScalarValue(value); floating && arrow::is_integer(targetType)) {
-+        // Distinct large integers can compare equal after conversion to a floating-point type.
-+        if (!std::isfinite(floating->Value) || std::abs(floating->Value) >= std::ldexp(1.0, floating->Precision)) {
-+            return nullptr;
-+        }
-+    }
-+
-+    const auto casted = arrow::compute::Cast(arrow::Datum(value), columnType);
-+    if (!casted.ok()) {
-+        return nullptr;
-+    }
-+    const auto hashValue = casted->scalar();
-+    if (const auto floating = GetFloatingScalarValue(hashValue); floating && !std::isfinite(floating->Value)) {
-+        return nullptr;
-+    }
-+    const auto restored = arrow::compute::Cast(*casted, value->type);
-+    return restored.ok() && restored->scalar()->Equals(*value) ? hashValue : nullptr;
-+}
-+
-+}   // namespace
-+
- std::vector<std::shared_ptr<NChunks::TPortionIndexChunk>> TBloomIndexMeta::DoBuildIndexImpl(
-     TChunkedBatchReader& reader, const ui32 recordsCount) const {
-     const ui32 hashesCount = Request.ResolvedHashesCount();
-@@ -101,29 +188,36 @@ std::vector<std::shared_ptr<NChunks::TPortionIndexChunk>> TBloomIndexMeta::DoBui
- }
- 
- bool TBloomIndexMeta::DoCheckValueImpl(const IBitsStorageViewer& data, const std::optional<ui64> category,
--    const std::shared_ptr<arrow::Scalar>& value, const NArrow::NSSA::TIndexCheckOperation& op, const TIndexInfo&) const {
-+    const std::shared_ptr<arrow::Scalar>& value, const NArrow::NSSA::TIndexCheckOperation& op, const TIndexInfo& info) c
-```
-
-**File**: `ydb/core/tx/columnshard/engines/storage/indexes/bloom/ut/bloom_ut.cpp` (modified, +113/-0)
-```diff
-@@ -10,6 +10,7 @@
- 
- #include <contrib/libs/apache/arrow/cpp/src/arrow/array/builder_binary.h>
- #include <contrib/libs/apache/arrow/cpp/src/arrow/array/builder_primitive.h>
-+#include <contrib/libs/apache/arrow/cpp/src/arrow/array/util.h>
- #include <library/cpp/testing/unittest/registar.h>
- #include <yql/essentials/types/binary_json/write.h>
- 
-@@ -91,6 +92,36 @@ std::shared_ptr<NIndexes::TBloomIndexMeta> MakeBloomMeta(const double falsePosit
-         NIndexes::IBitsStorageConstructor::GetDefault());
- }
- 
-+using TBloomCheck = std::pair<std::shared_ptr<arrow::Scalar>, bool>;
-+
-+std::vector<TBloomCheck> MakeZeroChecks(const bool expected) {
-+    return {
-+        { std::make_shared<arrow::FloatScalar>(0.0f), expected },
-+        { std::make_shared<arrow::FloatScalar>(-0.0f), expected },
-+        { std::make_shared<arrow::DoubleScalar>(0.0), expected },
-+        { std::make_shared<arrow::DoubleScalar>(-0.0), expected },
-+        { std::make_shared<arrow::Int32Scalar>(0), expected },
-+        { std::make_shared<arrow::UInt64Scalar>(0), expected },
-+    };
-+}
-+
-+void CheckBloomValues(
-+    const NScheme::TTypeInfo& columnType, const std::shared_ptr<arrow::Scalar>& storedValue, const std::vector<TBloomCheck>& checks) {
-+    const auto schema = MakeBloomSchema(columnType, NIndexes::NDefaults::FalsePositiveProbability, std::nullopt);
-+    const auto array = arrow::MakeArrayFromScalar(*storedValue, 1).ValueOrDie();
-+    const auto chunk = BuildColumnChunkFromArray(*schema, ValueColumnId, array);
-+    const THashMap<ui32, std::vector<std::shared_ptr<IPortionDataChunk>>> data = { { ValueColumnId, { chunk } } };
-+    const auto index = schema->GetIndexInfo().GetIndexVerified(BloomIndexId).GetObjectPtrVerifiedAs<NIndexes::TBloomIndexMeta>();
-+    const auto result = index->BuildIndexOptional(data, 1, schema->GetIndexInfo());
-+    UNIT_ASSERT(result);
-+    UNIT_ASSERT_VALUES_EQUAL(result->size(), 1);
-+    const NArrow::NSSA::TIndexCheckOperation operation(NArrow::NSSA::TIndexCheckOperation::EOperation::Equals, true);
-+    for (const auto& [value, expected] : checks) {
-+        UNIT_ASSERT_VALUES_EQUAL_C(
-+            index->CheckValue(result->front()->GetData(), std::nullopt, value, operation, schema->GetIndexInfo()), expected, value->ToString());
-+    }
-+}
-+
- }   // namespace
- 
- Y_UNIT_TEST_SUITE(TBloomIndexSizing) {
-@@ -220,4 +251,86 @@ Y_UNIT_TEST_SUITE(TBloomReuseCompatibility) {
-     }
- }
- 
-+Y_UNIT_TEST_SUITE(TBloomIndexCheck) {
-+    Y_UNIT_TEST(MismatchedIntegerScalars) {
-+        CheckBloomValues(NScheme::TTypeInfo(NScheme::NTypeIds::Int64), std::make_shared<arrow::Int64Scalar>(5),
-+            {
-+                { std::make_shared<arrow::Int32Scalar>(5), true },
-+                { std::make_shared<arrow::Int32Scalar>(6), false },
-+                { std::make_shared<arrow::DoubleScalar>(5.0), true },
-+                { std::make_shared<arrow::DoubleScalar>(6.0), false },
-+                { std::make_shared<arrow::DoubleScalar>(5.5), true },
-+            });
-+        CheckBloomValues(NScheme::TTypeInfo(NScheme::NTypeIds::Uint64), std::make_shared<arrow::UInt64Scalar>(5),
-+            {
-+                { std::make_shared<arrow::Int32Scalar>(5), true },
-+                { std::make_shared<arrow::Int32Scalar>(6), false },
-+                { std::make_shared<arrow::Int32Scalar>(-1), true },
-+            });
-+        CheckBloomValues(NScheme::TTypeInfo(NScheme::NTypeIds::Uint8), std::make_shared<arrow::UInt8Scalar>(5),
-+            {
-+                { std::make_shared<arrow::Int32Scalar>(5), true },
-+                { std::make_shared<arrow::Int32Scalar>(6), false },
-+                { std::make_shared<arrow::Int32Scalar>(256), true },
-+            });
-+    }
-+
-+    Y_UNIT_TEST(MismatchedFloatingScalars) {
-+        CheckBloomValues(NScheme::TTypeInfo(NScheme::NTypeIds::Float), std::make_shared<arrow::FloatScalar>(1.5f),
-+            {
-+                { std::make_shared<arrow::DoubleScalar>(1.5), true },
-+                { std::make_shared<arrow::DoubleScalar>(2.0), false },
-+                { std::make_shared<arrow::DoubleScalar>(1.50000001), true },
-+            });
-+        CheckBloomValues(NScheme::TTypeInfo(NScheme::NTypeIds::Float), std::make_shared<arrow::FloatScalar>(-0.0f),
-+            {
-+                { std::make_shared<arrow::DoubleScalar>(0.0), true },
-+            });
-+    }
-+
-+    Y_UNIT_TEST(LargeFloatingScalarDoesNotSkipInteger) {
-+        CheckBloomValues(NScheme::TTypeInfo(NScheme::NTypeIds::Int64), std::make_shared<arrow::Int64Scalar>(9007199254740993LL),
-+            {
-+                { std::make_shared<arrow::DoubleScalar>(9007199254740992.0), true },
-+            });
-+    }
-+
-+    Y_UNIT_TEST(TimestampLiteralSkipsAbsentValue) {
-+        CheckBloomValues(NScheme::TTypeInfo(NScheme::NTypeIds::Timestamp),
-+            std::make_shared<arrow::TimestampScalar>(1000000, arrow::timestamp(arrow::TimeUnit::MICRO)),
-+            {
-+                { std::make_shared<arrow::UInt64Scalar>(1000000), true },
-```
-
-**File**: `ydb/core/tx/columnshard/engines/storage/indexes/bloom/ya.make` (modified, +1/-0)
-```diff
-@@ -11,6 +11,7 @@ PEERDIR(
-     ydb/core/protos
-     ydb/core/formats/arrow
-     ydb/core/tx/columnshard/engines/storage/indexes/portions
-+    ydb/core/tx/columnshard/engines/scheme
-     ydb/core/tx/columnshard/engines/storage/indexes/helper
-     ydb/core/tx/columnshard/engines/storage/indexes/bits_storage
- )
-```
-
----
-
-### Incident Patch 3: `1bd89a8a` (2026-12-24)
-**Commit Message**: YDBBUGS-1595 Verify storage pool binding before test cluster startup completes (#64487)
-
-**File**: `ydb/tests/library/clients/kikimr_client.py` (modified, +95/-19)
-```diff
-@@ -1,5 +1,6 @@
- #!/usr/bin/env python
- # -*- coding: utf-8 -*-
-+import logging
- import time
- import os
- 
-@@ -12,7 +13,7 @@
- 
- from google.protobuf.text_format import Parse
- from ydb.core.protos import blobstorage_base3_pb2
--from ydb.core.protos import blobstorage_config_pb2
-+from ydb.core.protos import blobstorage_config_pb2, flat_tx_scheme_pb2
- import ydb.core.protos.msgbus_pb2 as msgbus
- import ydb.core.protos.grpc_pb2_grpc as grpc_server
- from ydb.core.protos.schemeshard import operations_pb2 as schemeshard_pb2
-@@ -21,6 +22,8 @@
- from ydb.public.api.protos.draft.ydb_tablet_pb2 import RestartTabletRequest
- from collections import namedtuple
- 
-+logger = logging.getLogger(__name__)
-+
- 
- class FlatTxId(namedtuple('FlatTxId', ['tx_id', 'schemeshard_tablet_id'])):
-     @staticmethod
-@@ -119,12 +122,15 @@ def describe(self, path, token):
-     def _get_invoke_callee(self, method):
-         return getattr(self._stub, method)
- 
-+    def _invoke_once(self, request, method):
-+        callee = self._get_invoke_callee(method)
-+        return callee(request, timeout=self.__timeout)
-+
-     def invoke(self, request, method):
-         retry = self.__retry_count
-         while True:
-             try:
--                callee = self._get_invoke_callee(method)
--                return callee(request, timeout=self.__timeout)
-+                return self._invoke_once(request, method)
-             except (RuntimeError, grpc.RpcError):
-                 retry -= 1
- 
-@@ -185,26 +191,96 @@ def __poll(self, flat_transaction_response, token):
- 
-         return self.send_request(request, 'SchemeOperationStatus')
- 
--    def bind_storage_pools(self, domain_name, spools, token=None):
-+    def bind_storage_pools(self, domain_name, spools, token=None, timeout_seconds=120):
-         request = msgbus.TSchemeOperation()
-         if token:
-             request.SecurityToken = token
--        scheme_transaction = request.Transaction
--        scheme_operation = scheme_transaction.ModifyScheme
--        scheme_operation.WorkingDir = '/'
--        scheme_operation.OperationType = schemeshard_pb2.ESchemeOpAlterSubDomain
--        domain_description = scheme_operation.SubDomain
--        domain_description.Name = domain_name
-+        operation = request.Transaction.ModifyScheme
-+        operation.WorkingDir = '/'
-+        operation.OperationType = schemeshard_pb2.ESchemeOpAlterSubDomain
-+        operation.SubDomain.Name = domain_name
-         for name, kind in spools.items():
--            domain_description.StoragePools.add(Name=name, Kind=kind)
--        return self.ddl_exec_status(
--            FlatTxId.from_response(
--                self.invoke(
--                    request, 'SchemeOperation'
--                )
--            ),
--            token
--        )
-+            operation.SubDomain.StoragePools.add(Name=name, Kind=kind)
-+
-+        deadline = time.time() + timeout_seconds
-+        return self._bind_storage_pools_with_retry(request, domain_name, spools, token, deadline)
-+
-+    def _bind_storage_pools_with_retry(self, request, domain_name, spools, token, deadline):
-+        attempts = 0
-+        while True:
-+            attempts += 1
-+            try:
-+                response = self._invoke_once(request, 'SchemeOperation')
-+            except grpc.RpcError as error:
-+                if error.code() not in (grpc.StatusCode.UNAVAILABLE, grpc.StatusCode.DEADLINE_EXCEEDED):
-+                    raise
-+                reason = error.code()
-+            else:
-+                if MessageBusStatus.is_ok_status(response.Status):
-+                    break
-+                failed = response.Status == MessageBusStatus.MSTATUS_ERROR
-+                if failed and attempts > 1 and response.SchemeStatus == flat_tx_scheme_pb2.StatusMultipleModifications:
-+                    # An earlier proposal may still be running. Do not start another alter.
-+                    return self._wait_for_storage_pools(domain_name, spools, token, deadline)
-+                if not failed or response.SchemeStatus != flat_tx_scheme_pb2.StatusNotAvailable:
-+                    raise RuntimeError("Cannot bind storage pools to /%s on attempt %d: %s" % (
-+                        domain_name, attempts, response))
-+                reason = response
-+
-+            # A lost reply does not mean the proposal was rejected.
-+            logger.warning(
-+                "Checking storage pools on /%s after bind attempt %d: %s", domain_name, attempts, reason
-+            )
-+            time.sleep(0.5)
-+            result = self._wait_for_storage_pools(domain_name, spools, token, deadline, retry_on_mismatch=True)
-+            if result is not None:
-+                return result
-+
-+        if response.Status == MessageBusStatus.MSTATUS_INPROGRESS:
-+            response = self._wait_for_scheme_transaction(response, token, deadline)
-+        self._wait_for_storage_pools(domain_name, spools, token, deadline)
-+        return response
-+
-+    def _wait_for_scheme_transaction(self, response, token, deadl
-```
-
-**File**: `ydb/tests/library/harness/kikimr_runner.py` (modified, +1/-1)
-```diff
-@@ -710,7 +710,7 @@ def __run(self, timeout_seconds=240):
- 
-         if len(pools) > 0:
-             logger.info("Binding storage pools to domain %s: %s", self.domain_name, pools)
--            self.client.bind_storage_pools(self.domain_name, pools, token=root_token)
-+            self.client.bind_storage_pools(self.domain_name, pools, token=root_token, timeout_seconds=timeout_seconds)
-             default_pool_name = list(pools.keys())[0]
-         else:
-             default_pool_name = ""
+@@ -242,8 +242,10 @@ async def test_ipv6_cluster_has_http_grpc_and_peer_heartbeats(self):
+         self.addAsyncCleanup(cluster.stop)
+         await cluster.start()
+         for own, peer in (("pile1", 1), ("pile2", 0)):
+-            await wait_until(lambda own=own, peer=peer: cluster.inst(own).connected(peer),
+-                             message="IPv6 peer heartbeat")
++            reach = cluster.inst(own).reach
++            # During startup a peer can appear connected before its first reply.
++            await wait_until(lambda reach=reach, peer=peer: peer in reach.last_ok and reach.connected(peer),
++                             message=f"IPv6 heartbeat from {own} to peer {peer}")
+             status, state = await cluster.http(own, "GET", "/state")
+             self.assertEqual(status, 200, state)
+             self.assertEqual(state["pile"], own)
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #64737** (2026-12-24): Fix [Backport stable-26-1] PR #54367: [YDBDOCS-2753] Clarify important reader flag and add consumer usage example for streaming queries (@AlejandroMokhovani)
-- **PR #64734** (2026-12-24): Update muted_ya (release-asan) in stable-26-4-1 (@ydbot)
-- **PR #64733** (2026-12-24): Update muted_ya (relwithdebinfo) in stable-26-4-1 (@ydbot)
-- **PR #64732** (2026-12-24): Mute unstable tests (@UgnineSirdis)
-- **PR #64731** (2026-12-24): Update muted_ya (relwithdebinfo) in main (@ydbot)
-- **PR #64724** (2026-12-24): Update muted_ya (relwithdebinfo) in main (@ydbot)
+- **PR #65000** (2026-12-26): Update muted_ya (relwithdebinfo) in main (@ydbot)
+- **PR #64999** (2026-12-26): Update muted_ya (release-asan) in stable-26-4-1 (@ydbot)
+- **PR #64998** (2026-12-26): Update muted_ya (release-asan) in main (@ydbot)
+- **PR #64997** (2026-12-26): Update muted_ya (relwithdebinfo) in stable-26-4-1 (@ydbot)
+- **PR #64996** (2026-12-26): Update muted_ya (relwithdebinfo) in stable-26-3-1 (@ydbot)
+- **PR #64982** (2026-12-25): Update muted_ya (relwithdebinfo) in main (@ydbot)
 
 ---
 
@@ -2569,32 +2122,35 @@ Co-authored-by: Artem Ermoshkin <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Suppress gRPC timer thread leaks in stripped TSAN binaries
+## X. Require heartbeat replies in both directions in the IPv6 mock cluster test
 
 **RULE**:
-When implementing operations in `ydb/public/sdk/cpp/src/library/grpc/client/tsan.supp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ydb-platform/ydb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `ydb/apps/bridge_skipper/ydbd_mock/tests/test_instance.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ydb-platform/ydb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `43d39f1c`: Suppress gRPC timer thread leaks in stripped TSAN binaries. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `83382423`: Require heartbeat replies in both directions in the IPv6 mock cluster test. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `ydb/public/sdk/cpp/src/library/grpc/client/tsan.supp`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `ydb/apps/bridge_skipper/ydbd_mock/tests/test_instance.py`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-# Stripped binaries may only expose the caller of the static timer helper.
-thread:grpc_timer_manager_init
+            reach = cluster.inst(own).reach
+            # During startup a peer can appear connected before its first reply.
+            await wait_until(lambda reach=reach, peer=peer: peer in reach.last_ok and reach.connected(peer),
+                             message=f"IPv6 heartbeat from {own} to peer {peer}")
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+            await wait_until(lambda own=own, peer=peer: cluster.inst(own).connected(peer),
+                             message="IPv6 peer heartbeat")
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `43d39f1c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `83382423` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
