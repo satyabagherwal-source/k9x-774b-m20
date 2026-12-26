@@ -21974,3 +21974,4 @@ Every entry in this ledger must capture:
 | `learn-github-dosco-deeporg` | `https://github.com/dosco/deeporg` | `e25520d8` | Multi-dimensional audit evidence | 2026-12-26T04:49:47.028Z |
 | `learn-github-sheprd-labs-sheprd` | `https://github.com/sheprd-labs/sheprd` | `00bc2391` | Multi-dimensional audit evidence | 2026-12-26T05:06:43.325Z |
 | `learn-github-actions-actions-runner-controller` | `https://github.com/actions/actions-runner-controller` | `177dda4d` | Multi-dimensional audit evidence | 2026-12-26T05:34:56.810Z |
+| `learn-github-dragonflydb-dragonfly` | `https://github.com/dragonflydb/dragonfly` | `6f31e445` | Multi-dimensional audit evidence | 2026-12-26T05:50:57.164Z |

@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-26T05:34:56.818Z",
-  "total_cycles_completed": 20584,
-  "total_learnings_persisted": 20584,
-  "total_rules_promoted": 17310,
+  "last_updated": "2026-12-26T05:50:57.173Z",
+  "total_cycles_completed": 20585,
+  "total_learnings_persisted": 20585,
+  "total_rules_promoted": 17311,
   "history": [
-    {
-      "timestamp": "2026-12-25T01:20:36.264Z",
-      "repository": "bee-san/Ciphey",
-      "learningId": "learn-github-bee-san-ciphey",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-25T01:34:13.218Z",
       "repository": "speridlabs/iris-3b",
@@ -1402,6 +1395,13 @@
       "timestamp": "2026-12-26T05:34:56.818Z",
       "repository": "actions/actions-runner-controller",
       "learningId": "learn-github-actions-actions-runner-controller",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-26T05:50:57.173Z",
+      "repository": "dragonflydb/dragonfly",
+      "learningId": "learn-github-dragonflydb-dragonfly",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

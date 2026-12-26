@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-26T05:35:09.932Z",
-  "total_records": 4822,
+  "last_updated": "2026-12-26T05:51:08.932Z",
+  "total_records": 4823,
   "domains": {
     "A": {
-      "total": 61,
+      "total": 62,
       "record_ids": [
         "DOM-A-DD59FA01",
         "domain_intelligence-human-need-intelligence-foreactlabs-openexecutive-core-invariants",
@@ -67,7 +67,8 @@
         "domain_intelligence-human-need-intelligence-jithin-sabu-purge-app-core-invariants",
         "domain_intelligence-human-need-intelligence-k3s-io-k3s-core-invariants",
         "domain_intelligence-human-need-intelligence-k3s-io-k3s-learnings-core-invariants",
-        "domain_intelligence-human-need-intelligence-goharbor-harbor-learnings-core-invariants"
+        "domain_intelligence-human-need-intelligence-goharbor-harbor-learnings-core-invariants",
+        "domain_intelligence-human-need-intelligence-dragonflydb-dragonfly-learnings-core-invariants"
       ]
     },
     "B": {
@@ -10637,8 +10638,8 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-learnings-architecture-intelligence-zulip-zulip-learnings-core-invar.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "8208b9b4b9b53e8f7bea3d3c6f9efd7ea84b7f0bc94d3ad7c173722cfbef09e5",
-      "created_at": "2026-12-26T05:35:09.932Z"
+      "content_hash": "c106605e202ddc015eda6bb515d1636125c625882d3ad665895a22dca8a86cf3",
+      "created_at": "2026-12-26T05:51:08.932Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -55557,8 +55558,8 @@
       "title": "Human & Need Intelligence: dragonflydb/dragonfly Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-A-dragonflydb-dragonfly-human-need-intelligence-dragonflydb-dragonfly-core-invaria.md",
       "repository": "dragonflydb/dragonfly",
-      "content_hash": "bbb8b8fbf0690339cc1204f816056703990871764276d022485dbd1c0b94a6d5",
-      "created_at": "2026-12-02T03:43:36.860Z"
+      "content_hash": "ac559331f47d2980890981994e662742c1ffb638933f32e4a2d84c05785f98ef",
+      "created_at": "2026-12-26T05:50:58.194Z"
     },
     "domain_intelligence-research-knowledge-intelligence-medialab-xan-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-medialab-xan-core-invariants",
@@ -85918,8 +85919,8 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-zseven-w-openpencil-learnings-quality-verification-intelligence-zseven-w-openpen.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "374c7dc59271fbc56a0edb3365ac45489b3905afa89d3cefc577ca15d8685e20",
-      "created_at": "2026-12-26T05:35:07.228Z"
+      "content_hash": "18a3493fe757cdec2602c5bf241acbcf73cbe0e7243a73fa43c717cccf06ab1b",
+      "created_at": "2026-12-26T05:51:06.276Z"
     },
     "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar": {
       "record_id": "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar",
@@ -87758,6 +87759,15 @@
       "repository": "sheprd-labs-sheprd-learnings",
       "content_hash": "2e516ce1c78d0fedb5419205de5b4c9676875431ec15c956392378647e9222ed",
       "created_at": "2026-12-26T05:06:56.861Z"
+    },
+    "domain_intelligence-human-need-intelligence-dragonflydb-dragonfly-learnings-core-invariants": {
+      "record_id": "domain_intelligence-human-need-intelligence-dragonflydb-dragonfly-learnings-core-invariants",
+      "domain_letter": "A",
+      "title": "Human & Need Intelligence: dragonflydb-dragonfly-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-A-dragonflydb-dragonfly-learnings-human-need-intelligence-dragonflydb-dragonfly-le.md",
+      "repository": "dragonflydb-dragonfly-learnings",
+      "content_hash": "6d1efadf4b35dedcba928a66dc0e7955b9ef909aa97a4eca7cde98bf473424e0",
+      "created_at": "2026-12-26T05:51:03.504Z"
     }
   }
 }

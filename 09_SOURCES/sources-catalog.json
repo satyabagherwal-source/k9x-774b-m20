@@ -6123,10 +6123,10 @@
     "repository": "dragonflydb/dragonfly",
     "platform": "github",
     "sourceUrl": "https://github.com/dragonflydb/dragonfly",
-    "sourceVersion": "f91af966",
+    "sourceVersion": "6f31e445",
     "license": "NOASSERTION",
-    "contentHash": "608fa44155e3dcc275f6d0283016f3bdc418f98bf5831d364c2b524f4246ba0b",
-    "lastHarvestedAt": "2026-12-24T19:56:59.281Z",
+    "contentHash": "4d85e1addf416cac9111ef998e950b85af1153a0b5497c210af10880469e1a72",
+    "lastHarvestedAt": "2026-12-26T05:50:57.164Z",
     "learningId": "learn-github-dragonflydb-dragonfly"
   },
   "danielpetho-fancy": {

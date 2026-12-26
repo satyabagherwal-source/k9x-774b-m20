@@ -4,22 +4,22 @@
 {
   "source_repository": "dragonflydb/dragonfly",
   "source_url": "https://github.com/dragonflydb/dragonfly",
-  "source_version": "f91af966",
+  "source_version": "6f31e445",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-24T19:56:59.826Z",
+  "timestamp": "2026-12-26T05:50:57.715Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-dragonflydb-dragonfly",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [dragonflydb/dragonfly](https://github.com/dragonflydb/dragonfly) (Revision: `f91af966`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-24T19:56:59.826Z`  
+> **Provenance**: Harvested from [dragonflydb/dragonfly](https://github.com/dragonflydb/dragonfly) (Revision: `6f31e445`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-26T05:50:57.715Z`  
 > **Learning ID**: `learn-github-dragonflydb-dragonfly`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `dragonflydb/dragonfly` (Commit: `f91af966`)
+- **Target Repository**: `dragonflydb/dragonfly` (Commit: `6f31e445`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dragonflydb-dragonfly-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dragonflydb/dragonfly](https://github.com/dragonflydb/dragonfly))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-24T19:56:56.882Z  
+> **Harvest Timestamp**: 2026-12-26T05:50:54.589Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -2334,1391 +2334,343 @@ class Segment {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f91af966` (2026-12-24)
-**Commit Message**: fix(json): handle nested and repeated matches of recursive paths (#9014)
+### Incident Patch 1: `6f780612` (2026-12-25)
+**Commit Message**: fix(ACL): Fix unexpected namespace changes (#9019)
 
-A recursive path such as $..a can match a value nested inside another match, and $..a..a can
-match the same value more than once. The outer value was changed first, so the change of a
-nested one could be lost or applied in the wrong place. Collect all matches of such a path
-before the first change and change them in an order that is safe for nested values. Replies keep
-the document order.
+Consider the following sequence of commands:
 
-- ARR*, STRAPPEND, TOGGLE: inner matches first
-- SET, CLEAR: only the outermost matches
-- MERGE: the outer match first, then the nested ones that are still there
-- ARRINSERT: check every index before the first insert
-- Paths without `..`: change the matches during the walk, without a list
+SET foo default-data
+ACL SETUSER alice ON >pass NAMESPACE:ns1 +@all ~*
 
-Signed-off-by: Volodymyr Yavdoshenko <[REDACTED_EMAIL]>
+AUTH alice pass
+SET foo ns1-data
+GET foo
 
-**File**: `src/core/json/detail/jsoncons_dfs.cc` (modified, +16/-51)
+This returns ns1-data.
+
+ACL SETUSER alice +get
+
+This unexpectedly moved alice to the default namespace, even though no
+namespace was mentioned in the command. This is because the namespace
+string had default value of empty string, and empty string means a
+default namespace! So when Upsert and then Update was run on the user,
+the namespace got moved to default.
+
+As a result:
+
+AUTH alice pass
+GET foo
+
+This returned "default-data" whereas we would have expected alice to
+remain in ns1 and get ns1-data.
+
+The fix is to represent the namespace update with an optional, where the
+nullopt value represents "no change".
+
+Signed-off-by: Abhijat Malviya <[REDACTED_EMAIL]>
+
+**File**: `docs/namespaces.md` (modified, +7/-0)
 ```diff
-@@ -77,22 +77,16 @@ Dfs Dfs::Traverse(absl::Span<const PathSegment> path, const JsonType& root, cons
-   return dfs;
- }
+@@ -42,6 +42,13 @@ ACL SETUSER user1 NAMESPACE:namespace1 ON >user_pass +@all ~*
  
--Dfs Dfs::Mutate(absl::Span<const PathSegment> path, const MutateCallback& callback,
--                JsonType* json) {
-+void Dfs::VisitMatches(absl::Span<const PathSegment> path, JsonType* json, MatchCb cb) {
-   DCHECK(!path.empty());
+ This sets / creates user `user`, using password `user_pass`, using namespace `namespace1`.
  
--  Dfs dfs;
--
-   if (path.size() == 1) {
--    dfs.MutateStep(path[0], callback, json);
--    return dfs;
-+    MatchStep(path[0], 1, json, cb);
-+    return;
-   }
- 
--  // Use vector to maintain order
--  std::vector<JsonType*> nodes_to_mutate;
--
-   using Item = detail::JsonconsDfsItem<false>;
--  vector<Item> stack;
-+  absl::InlinedVector<Item, 8> stack;
-   stack.emplace_back(json);
- 
-   do {
-@@ -109,37 +103,19 @@ Dfs Dfs::Mutate(absl::Span<const PathSegment> path, const MutateCallback& callba
-       if (IsRecursive(next->type())) {
-         unsigned next_seg_id = res->second;
- 
-+        // DESCENT starts with the node itself, which stays on the same level.
-+        unsigned level = stack.back().level() + (next == stack.back().obj_ptr() ? 0 : 1);
++`ACL SETUSER` preserves the user's namespace when you omit `NAMESPACE:`. An empty name
++(`NAMESPACE:`) moves the user back to the default namespace. Changing the namespace closes the
++user's existing connections so that the next authentication selects the new namespace.
 +
-         if (next_seg_id + 1 < path.size()) {
--          stack.emplace_back(next, next_seg_id);
-+          stack.emplace_back(next, next_seg_id, level);
-         } else {
--          // Terminal step: collect node for mutation
--          nodes_to_mutate.push_back(next);
-+          MatchStep(path[next_seg_id], level + 1, next, cb);
-         }
-       }
-     } else {
--      // If Advance failed (e.g., MISMATCH or OUT_OF_BOUNDS), the current node itself
--      // might still be a terminal match because of the previous DESCENT segment.
--      // Instead of mutating immediately (which could break ordering guarantees),
--      // collect the node and defer mutation until after traversal.
--      if (!res && segment_index > 0 && path[segment_index - 1].type() == SegmentType::DESCENT &&
--          stack.back().get_segment_step() == 0) {
--        if (segment_index + 1 == path.size()) {
--          // Terminal node discovered via DESCENT – store for later processing.
--          nodes_to_mutate.push_back(stack.back().obj_ptr());
--        }
--      }
-       stack.pop_back();
-     }
-   } while (!stack.empty());
--
--  // Apply mutations after DFS traversal is complete
--  const PathSegment& terminal_segment = path.back();
--
--  for (auto it = nodes_to_mutate.begin(); it != nodes_to_mutate.end(); ++it) {
--    dfs.MutateStep(terminal_segment, callback, *it);
--  }
--
--  return dfs;
- }
- 
- Dfs Dfs::Delete(absl::Span<const PathSegment> path, JsonType* json) {
-@@ -233,7 +209,7 @@ auto Dfs::PerformStep(const PathSegment& segment, const JsonType& node, const Cb
-   return {};
- }
- 
--auto Dfs::MutateStep(const PathSegment& segment, const MutateCallback& cb, JsonType* node)
-+auto Dfs::MatchStep(const PathSegment& segment, unsigned level, JsonType* node, MatchCb cb)
-     -> nonstd::expected<void, MatchStatus> {
-   switch (segment.type()) {
-     case SegmentType::IDENTIFIER: {
-@@ -242,7 +218,7 @@ auto Dfs::MutateStep(const PathSegment& segment, const MutateCallback& cb, JsonT
- 
-       auto it = node->find(segment.identifier());
-       if (it != node->object_range().end()) {
--        cb(it->key(), &it->value());
-+        cb({&it->value(), 1}, level);
-       }
-     } break;
-     case SegmentType::INDEX: {
-@@ -252,28 +228,17 @@ auto Dfs::MutateStep(const PathSegment& segment, const MutateCallback& cb, JsonT
-       if (index.Empty()) {
-         return make_unexpected(OUT_OF_BOUNDS);
-       }
--
--      while (index.first <= index.second) {
--        auto it = node->array_range().begin() + index.first;
--        cb(nullopt, &*it);
--        ++index.first;
--      }
-+      cb({&node->at(index.first), size_t(index.second - index.first + 1)}, level);
-     } break;
- 
-     case SegmentType::DESCENT:
-     case SegmentType::WILDCARD: {
-       if (node->is_object()) {
--        auto it = node->object_range().begin();
--        while (it != node->object_range().end()) {
--          cb(it->key(), &it->value());
--          ++it;
--        }
--      } else if (node->is_array()) {
--        auto it = node->array_range().begin();
--        while (it != node->array_range().end()) {
--          cb(nullopt, &*it);
--          ++it;
-+        for (auto& k_v : node->object_range()) {
-+          cb({&k_v.value(), 1}, level);
-         }
-+      } else if (node->is_array() && !node->empty()) {
-+        cb({&node->at(0), node->size()}, level);
-       }
-     } break;
-     case SegmentType::FUNCTION:
-```
-
-**File**: `src/core/json/detail/jsoncons_dfs.h` (modified, +17/-5)
-```diff
-@@ -32,7 +32,8 @@ template <bool IsConst> class JsonconsDfsItem {
-   using DepthState = std::pair<Ptr, unsigned>;  // object, segment_idx pair
-   using AdvanceResult = nonstd::expected<DepthState, MatchStatus>;
- 
--  JsonconsDfsItem(Ptr o, unsigned idx = 0) : depth_state_(o, idx) {
-+  JsonconsDfsItem(Ptr o, unsigned idx = 0, unsigned level = 0)
-+      : level_(level), depth_state_(o, idx) {
-   }
- 
-   // Returns the next object to traverse
-@@ -51,6 +52,11 @@ template <bool IsConst> class JsonconsDfsItem {
-     return segment_step_;
-   }
- 
-+  // Nesting depth of the object, the root is at 0.
-+  unsigned level() const {
-+    return level_;
-+  }
++`ACL SAVE` stores namespace names as single tokens. It rejects names containing a space or line
++feed, or ending in a carriage return.
 +
-  private:
-   static bool ShouldIterateAll(SegmentType type) {
-     return type == SegmentType::WILDCARD || type == SegmentType::DESCENT;
-@@ -96,6 +102,7 @@ template <bool IsConst> class JsonconsDfsItem {
- 
-   // For most operations we advance the path segment by 1 when we descent into the children.
-   unsigned segment_step_ = 1;
-+  unsigned level_;
- 
-   DepthState depth_state_;
-   std::variant<std::monostate, ObjIterator, std::pair<ArrayIterator, ArrayIterator>> state_;
-@@ -112,8 +119,12 @@ class Dfs {
- 
-   // TODO: for some operations we need to know the type of mismatches.
-   static Dfs Traverse(absl::Span<const PathSegment> path, const JsonType& json, const Cb& callback);
--  static Dfs Mutate(absl::Span<const PathSegment> path, const MutateCallback& callback,
--                    JsonType* json);
-+
-+  // Receives the matches that lie next to each other in one container and their nesting depth.
-+  using MatchCb = absl::FunctionRef<void(absl::Span<JsonType>, uint32_t)>;
-+
-+  // Calls `cb` for all the matches in document order.
-+  static void VisitMatches(absl::Span<const PathSegment> path, JsonType* json, MatchCb cb);
- 
-   // Simplified deletion without callback - more efficient for deletion operations
-   static Dfs Delete(absl::Span<const PathSegment> path, JsonType* json);
-@@ -128,8 +139,9 @@ class Dfs {
-   nonstd::expected<void, MatchStatus> PerformStep(const PathSegment& segment, const JsonType& node,
-                                                   const Cb& callback);
- 
--  nonstd::expected<void, MatchStatus> MutateStep(const PathSegment& segment,
--                                                 const MutateCallback& cb, JsonType* node);
-+  // Calls `cb` for the children of the node that match the segment.
-+  static nonstd::expected<void, MatchStatus> MatchStep(const PathSegment& segment, unsigned level,
-+                                                       JsonType* node, MatchCb cb);
- 
-   nonstd::expected<void, MatchStatus> DeleteStep(const PathSegment& segment, JsonType* node);
+ For more examples check out `tests/dragonfly/acl_family_test.py` - specifically the
+ `test_namespaces` function.
  
 ```
 
-**File**: `src/core/json/jsonpath_test.cc` (modified, +80/-17)
+**File**: `src/server/acl/acl_family.cc` (modified, +27/-11)
 ```diff
-@@ -409,14 +409,15 @@ TEST_F(JsonPathTest, Mutate) {
-   Path path = driver_.TakePath();
- 
-   JsonType json = ValidJson(R"([1, 2, 3, 5, 6])");
--  auto cb = [](optional<string_view>, JsonType* val) {
--    int intval = val->as<int>();
--    *val = intval + 1;
-+  auto cb = [](const PathMatch& match) {
-+    int intval = match.val->as<int>();
-+    *match.val = intval + 1;
-   };
- 
-   vector<int> arr;
- 
--  MutatePath(path, cb, &json);
-+  PathMatches matches = FindMatches(path, &json);
-+  MutateInnerFirst(&matches, cb);
- 
-   for (JsonType& el : json.array_range()) {
-     arr.push_back(to_int(el));
-@@ -429,17 +430,18 @@ TEST_F(JsonPathTest, Mutate) {
-   ASSERT_EQ(0, Parse("$..a.*"));
-   path = driver_.TakePath();
- 
--  auto cb2 = [](optional<string_view> key, JsonType* val) {
--    if (val->is_int64() && !key) {  // array element
--      *val = 42;
-+  auto cb2 = [](const PathMatch& match) {
-+    if (match.val->is_int64()) {
-+      *match.val = 42;
-     }
--    if (val->is_bool()) {
--      *val = false;
-+    if (match.val->is_bool()) {
-+      *match.val = false;
-     }
-   };
- 
-   auto expected = ValidJson(R"({"a":[42],"inner":{"a":{"bool":false,"c":42}}})");
--  MutatePath(path, cb2, &json);
-+  matches = FindMatches(path, &json);
-+  MutateInnerFirst(&matches, cb2);
- 
-   ASSERT_EQ(expected, json);
- }
-@@ -451,19 +453,80 @@ TEST_F(JsonPathTest, MutateRecursiveDescentKey) {
-   JsonType json = ValidJson(R"({"data":{"value":10,"subdata":{"value":20}}})");
-   JsonType replacement = ValidJson(R"({"value": 30})");
- 
--  auto cb = [&](optional<string_view> key, JsonType* val) {
--    if (key && key.value() == "value" && (val->is_int64() || val->is_double())) {
--      *val = replacement;
--    }
--  };
-+  auto cb = [&](const PathMatch& match) { *match.val = replacement; };
- 
--  unsigned reported_matches = MutatePath(path, cb, &json);
-+  PathMatches matches = FindMatches(path, &json);
-+  EXPECT_EQ(2, matches.size());
-+  MutateInnerFirst(&matches, cb);
- 
-   JsonType expected =
-       ValidJson(R"({"data":{"subdata":{"value":{"value":30}},"value":{"value":30}}})");
- 
-   EXPECT_EQ(expected, json);
--  EXPECT_EQ(0, reported_matches);
-+}
-+
-+TEST_F(JsonPathTest, MutateNestedMatches) {
-+  // Matches the middle array once and the innermost one twice.
-+  ASSERT_EQ(0, Parse("$..a..a"));
-+  Path path = driver_.TakePath();
-+
-+  JsonType json = ValidJson(R"({"a":[{"a":[{"a":[]}]}]})");
-+  PathMatches matches = FindMatches(path, &json);
-+
-+  // Growing the middle array moves the innermost one, so it must be the last to change.
-+  vector<uint32_t> order;
-+  MutateInnerFirst(&matches, [&](const PathMatch& match) {
-+    order.push_back(match.pos);
-+    match.val->push_back(match.pos);
-+  });
-+
-+  EXPECT_THAT(order, ElementsAre(1, 2, 0));
-+  EXPECT_EQ(ValidJson(R"({"a":[{"a":[{"a":[1,2]},0]}]})"), json);
-+}
-+
-+TEST_F(JsonPathTest, MutateOuterFirst) {
-+  ASSERT_EQ(0, Parse("$..a"));
-+  Path path = driver_.TakePath();
-+
-+  JsonType json = ValidJson(R"({"a":{"a":0,"b":"a string that is long enough to be allocated"}})");
-+  PathMatches matches = FindMatches(path, &json);
-+  ASSERT_EQ(2, matches.size());
-+
-+  // The parent operator of the other engine can list a nested match first.
-+  swap(matches[0], matches[1]);
-+
-+  size_t used = m_.used();
-+  unsigned changes = 0;
-+  MutateOuterFirst(&matches, [&](JsonType* val) {
-+    // The value can be large, so it must not be copied to find the nested match again.
-+    EXPECT_EQ(used, m_.used());
-+    *val = 0;
-+    ++changes;
-+  });
-+
-+  EXPECT_EQ(1, changes);
-+  EXPECT_EQ(ValidJson(R"({"a":0})"), json);
-+}
-+
-+TEST_F(JsonPathTest, MutateInPlace) {
-+  JsonType json = ValidJson(R"({"a":[[1],[],[2,3],4],"b":5})");
-+
-+  vector<size_t> counts;
-+  auto add_ten = [&](absl::Span<JsonType> vals) {
-+    counts.push_back(vals.size());
-+    for (JsonType& val : vals)
-+      val = to_int(val) + 10;
-+  };
-+
-+  ASSERT_EQ(0, Parse("$.a[*].*"));
-+  EXPECT_TRUE(TryMutateInPlace(driver_.TakePath(), &json, add_ten));
-+  EXPECT_THAT(counts, ElementsAre(1, 2));
-+
-+  // This path can match one value inside another, so nothing is changed.
-+  ASSERT_EQ(0, Parse("$..b"));
-+  EXPECT_FALSE(TryMutateInPlace(driver_.TakePath(), &json, add_ten));
-+
-+  EXPECT_EQ(ValidJson(R"({"a":[[11],[],[12,13],4],"b":5})"), json);
+@@ -22,7 +22,6 @@
+ #include "absl/container/flat_hash_map.h"
+ #include "absl/container/flat_hash_set.h"
+ #include "absl/flags/commandlineflag.h"
+-#include "absl/numeric/bits.h"
+ #include "absl/strings/ascii.h"
+ #include "absl/strings/escaping.h"
+ #include "absl/strings/match.h"
+@@ -243,6 +242,11 @@ string DbToString(size_t db) {
+   return db == kAllDbs ? "all" : absl::StrCat(db);
  }
  
- TEST_F(JsonPathTest, SubRange) {
-```
-
-**File**: `src/core/json/path.cc` (modified, +190/-6)
-```diff
-@@ -4,6 +4,8 @@
- 
- #include "src/core/json/path.h"
- 
-+#include <absl/algorithm/container.h>
-+#include <absl/container/flat_hash_set.h>
- #include <absl/strings/str_cat.h>
- #include <absl/types/span.h>
- 
-@@ -30,6 +32,105 @@ class JsonPathDriver : public json::Driver {
-   }
- };
- 
-+bool IsContainer(const JsonType& val) {
-+  return val.is_object() || val.is_array();
++// Default namespace is represented as empty string
++string NamespaceToString(string_view ns, bool for_acl_save) {
++  return ns.empty() ? "" : absl::StrCat(for_acl_save ? " NAMESPACE:" : " namespace:", ns);
 +}
 +
-+// Returns a check for the matches that can hold other ones: containers above the deepest match.
-+auto MayHoldOthers(const PathMatches& matches) {
-+  uint32_t deepest = 0;
-+  for (const PathMatch& match : matches)
-+    deepest = max(deepest, match.level);
-+
-+  return [deepest](const PathMatch& match) {
-+    return match.level < deepest && IsContainer(*match.val);
-+  };
-+}
-+
-+using ValueSet = absl::flat_hash_set<const JsonType*>;
-+
-+ValueSet GetValues(const PathMatches& matches) {
-+  ValueSet vals;
-+  vals.reserve(matches.size());
-+  for (const PathMatch& match : matches)
-+    vals.insert(match.val);
-+  return vals;
-+}
-+
-+// An index in an array, a key in an object or the address of an outermost match.
-+using Step = variant<size_t, JsonType::key_type, JsonType*>;
-+
-+// A value nested in another one.
-+struct NestedValue {
-+  const JsonType* val;
-+  const JsonType* holder;  // the container that holds it
-+  size_t pos;              // position in the holder
-+  uint32_t level;          // nesting depth, the outer value is at 0
-+
-+  Step GetStep() const {
-+    return holder->is_object() ? Step{holder->object_range().begin()[pos].key()} : Step{pos};
-+  }
-+};
-+
-+// Calls `cb` for every value nested in `json`, a container after its content.
-+void VisitNested(const JsonType& json, absl::FunctionRef<void(const NestedValue&)> cb) {
-+  // The values on the way to the current one, each with the position of the next value in it.
-+  absl::InlinedVector<pair<const JsonType*, size_t>, 8> way{{&json, 0}};
-+
-+  while (true) {
-+    auto [val, next] = way.back();
-+    if (next < val->size()) {
-+      way.emplace_back(&val->at(next), 0);
-+      continue;
+ string CategoryRuleToString(uint32_t category, Sign sign) {
+   string_view name = category == ALL ? "all" : kCategoryNames[absl::countr_zero(category)];
+   return absl::StrCat(SignPrefix(sign), "@", absl::AsciiStrToLower(name));
+@@ -280,15 +284,16 @@ string CommandRulesToString(const User& user, const RevCommandsIndexStore& famil
+ 
+ // Serializes the user to a rule line. The ACL file format has upper-case keywords and full
+ // password hashes, the ACL LIST format lower-case keywords and truncated hashes.
+-string UserToString(string_view username, const User& user, bool file_format,
++string UserToString(string_view username, const User& user, bool for_acl_save,
+                     const RevCommandsIndexStore& family_commands) {
+   string_view status =
+-      user.IsActive() ? (file_format ? "ON" : "on") : (file_format ? "OFF" : "off");
++      user.IsActive() ? (for_acl_save ? "ON" : "on") : (for_acl_save ? "OFF" : "off");
+   const string keys = KeysToString(user.Keys());
+-  return absl::StrCat(file_format ? "USER " : "user ", username, " ", status, " ",
+-                      PasswordsToString(user, file_format), keys, keys.empty() ? "" : " ",
++  return absl::StrCat(for_acl_save ? "USER " : "user ", username, " ", status, " ",
++                      PasswordsToString(user, for_acl_save), keys, keys.empty() ? "" : " ",
+                       ChannelsToString(user.PubSub()), " ",
+-                      CommandRulesToString(user, family_commands), " $", DbToString(user.Db()));
++                      CommandRulesToString(user, family_commands), " $", DbToString(user.Db()),
++                      NamespaceToString(user.Namespace(), for_acl_save));
+ }
+ 
+ string_view ReasonName(AclLog::Reason reason) {
+@@ -340,7 +345,7 @@ void AclFamily::List(CmdArgParser parser, CommandContext* cmd_cntx) {
+   auto* rb = GetRedisReplyBuilder(cmd_cntx);
+   rb->StartArray(reg.registry.size());
+   for (const auto& [username, user] : reg.registry)
+-    rb->SendSimpleString(UserToString(username, user, false, family_commands_));
++    rb->SendBulkString(UserToString(username, user, false, family_commands_));
+ }
+ 
+ void AclFamily::StreamUpdatesToConnections(
+@@ -413,6 +418,7 @@ void AclFamily::SetUser(CmdArgParser parser, CommandContext* cmd_cntx) {
+     return cmd_cntx->SendError(*error);
+ 
+   auto& update = get<User::UpdateRequest>(req);
++  const bool namespace_changed = exists && update.ns && *update.ns != it->second.Namespace();
+   const bool reset_channels = update.reset_channels;
+   const User& user = UpsertUser(username, std::move(update), &reg.registry);
+ 
+@@ -421,7 +427,9 @@ void AclFamily::SetUser(CmdArgParser parser, CommandContext* cmd_cntx) {
+   if (!exists)
+     return;
+ 
+-  if (reset_channels)
++  // Namespace is set during auth step, it cannot be updated by StreamUpdatesToConnections, so evict
++  // connections for old namespaces if any.
++  if (namespace_changed || reset_channels)
+     EvictConnections(
+         [username](const ConnectionContext& cntx) { return cntx.authed_username == username; });
+   else
+@@ -457,8 +465,13 @@ void AclFamily::Save(CmdArgParser parser, CommandContext* cmd_cntx) {
+   string contents;
+   {
+     const auto reg = registry_->GetRegistryWithLock();
+-    for (const auto& [username, user] : reg.registry)
++    for (const auto& [username, user] : reg.registry) {
++      // The ACL file stores each namespace as a single unquoted token at the end of a line.
++      const auto& ns = user.Namespace();
++      if (ns.find_first_of(" \n") != string::npos || ns.ends_with('\r'))
++        return cmd_cntx->SendError("Cannot save namespace name in ACL file");
+       absl::StrAppend(&contents, UserToString(username, user, true, family_commands_), "\n");
 +    }
-+
-+    way.pop_back();
-+    if (way.empty())
-+      return;
-+
-+    auto& [holder, pos] = way.back();
-+    cb({val, holder, pos++, uint32_t(way.size())});
-+  }
-+}
-+
-+// An outermost match on level 0 or a place inside it. The address of a nested value is lost once
-+// the outer value changes.
-+struct NestedPlace {
-+  Step step;
-+  uint32_t level;
-+  bool is_match;  // otherwise it is a container that leads to a match
-+};
-+
-+using NestedPlaces = absl::InlinedVector<NestedPlace, 4>;
-+
-+// Takes the values nested in `json` out of `matched`. Adds the way to each of them to `places`, a
-+// container after its content.
-+void TakeNested(const JsonType& json, ValueSet* matched, NestedPlaces* places) {
-+  VisitNested(json, [&](const NestedValue& nested) {
-+    bool is_match = matched->erase(nested.val);
-+
-+    // The last place is deeper only if it is inside this value.
-+    if (is_match || (!places->empty() && places->back().level > nested.level))
-+      places->push_back({nested.GetStep(), nested.level, is_match});
-+  });
-+}
-+
-+// Returns the value that `step` leads to from the end of `way`, or null if it is gone.
-+JsonType* FindValue(absl::Span<JsonType* const> way, const Step& step) {
-+  if (auto* match = get_if<JsonType*>(&step))
-+    return *match;
-+
-+  JsonType* holder = way.back();
-+  if (!holder)
-+    return nullptr;
-+
-+  if (auto* key = get_if<JsonType::key_type>(&step))
-+    return holder->contains(*key) ? &holder->at(*key) : nullptr;
-+
-+  size_t index = get<size_t>(step);
-+  return holder->is_array() && index < holder->size() ? &holder->at(index) : nullptr;
-+}
-+
- }  // namespace
- 
- const char* SegmentName(SegmentType type) {
-@@ -139,14 +240,97 @@ nonstd::expected<json::Path, string> ParsePath(string_view path) {
-   return driver.TakePath();
- }
- 
--unsigned MutatePath(const Path& path, MutateCallback callback, JsonType* json) {
--  if (path.empty()) {
--    callback(nullopt, json);
--    return 1;
-+PathMatches FindMatches(const Path& path, JsonType* json) {
-+  if (path.empty())
-+    return {{json, 0, 0}};
-+
-+  PathMatches matches;
-+  Dfs::VisitMatches(path, json, [&](absl::Span<JsonType> vals, uint32_t level) {
-+    matches.reserve(matches.size() + vals.size());
-+    for (JsonType& val : vals) {
-+      uint32_t pos = matches.size();
-+      matches.push_back({&val, level, pos});
-+    }
-+  });
-+  return matches;
-+}
-+
-+void MutateInnerFirst(PathMatches* matches, absl::FunctionRef<void(const PathMatch&)> change) {
-+  if (absl::c_any_of(*matches, MayHoldOthers(*matches))) {
-+    // A repeated match stays on its level, so its changes keep the document order.
-+    absl::c_sort(*matches, [](const PathMatch& l, const PathMatch& r) {
-+      return l.level != r.level ? l.level > r.level : l.pos < r.pos;
-+    });
    }
  
--  Dfs dfs = Dfs::Mutate(path, callback, json);
--  return dfs.matches();
-+  for (const PathMatch& match : *matches)
-+    change(match);
-+}
-+
-+void MutateOuterFirst(PathMatches* matches, absl::FunctionRef<void
+   // Written next to the aclfile and renamed over it, so a reader never sees a partial file.
+@@ -531,9 +544,12 @@ GenericError AclFamily::ParseAclFile(string_view path, UserRequests* requests) c
+ 
+ void AclFamily::AddUsers(UserRequests requests, UserRegistry::RegistryType* registry) {
+   for (auto& [username, req] : requests) {
+-    // Each record starts without commands, also when the file repeats a username.
+-    if (registry->contains(username))
++    // Each record starts without commands and in the default namespace, even for repeated users.
++    if (registry->contains(username)) {
+       req.updates.insert(req.updates.begin(), CategoryRule(Sign::MINUS, AL
 ```
 
-**File**: `src/core/json/path.h` (modified, +29/-4)
+**File**: `src/server/acl/user.cc` (modified, +2/-5)
 ```diff
-@@ -4,7 +4,9 @@
+@@ -84,7 +84,8 @@ void User::Update(UpdateRequest&& req) {
  
- #pragma once
+   SetSelectDb(req.select_db);
  
-+#include <absl/container/inlined_vector.h>
- #include <absl/functional/function_ref.h>
-+#include <absl/types/span.h>
- 
- #include <climits>
- #include <nonstd/expected.hpp>
-@@ -117,13 +119,36 @@ using Path = std::vector<PathSegment>;
- // The second argument is a json value of either object fields or array elements.
- using PathCallback = absl::FunctionRef<void(std::optional<std::string_view>, const JsonType&)>;
- 
--// Returns true if the entry should be deleted, false otherwise.
--using MutateCallback = absl::FunctionRef<void(std::optional<std::string_view>, JsonType*)>;
-+// A value matched by a path.
-+struct PathMatch {
-+  JsonType* val;
-+  uint32_t level;  // nesting depth of the value, the root is at 0
-+  uint32_t pos;    // position among the matches, in document order
-+};
-+
-+using PathMatches = absl::InlinedVector<PathMatch, 4>;
- 
- void EvaluatePath(const Path& path, const JsonType& json, PathCallback callback);
- 
--// returns number of matches found with the given path.
--unsigned MutatePath(const Path& path, MutateCallback callback, JsonType* json);
-+// Returns the matches in document order. A match can be nested inside another one, and several
-+// recursive descents can match the same value more than once. Changing a match may move or free
-+// the ones nested inside it, so use one of the functions below to change them.
-+PathMatches FindMatches(const Path& path, JsonType* json);
-+
-+// Changes the nested matches before the match that holds them.
-+void MutateInnerFirst(PathMatches* matches, absl::FunctionRef<void(const PathMatch&)> change);
-+
-+// Changes the nested matches after the match that holds them. A nested match is found again by its
-+// place in the changed value and skipped if it is gone. The change must be idempotent.
-+void MutateOuterFirst(PathMatches* matches, absl::FunctionRef<void(JsonType*)> change);
-+
-+// Changes only the matches that are not nested inside another one.
-+void MutateOutermost(PathMatches* matches, absl::FunctionRef<void(JsonType*)> change);
-+
-+// Changes the matches during the walk, without a list of them. `change` gets the neighbours in one
-+// container at once. Returns false if the path has `..`, because its matches can nest or repeat.
-+bool TryMutateInPlace(const Path& path, JsonType* json,
-+                      absl::FunctionRef<void(absl::Span<JsonType>)> change);
- 
- // Simplified deletion operation without callback - more efficient for JSON.DEL operations
- unsigned DeletePath(const Path& path, JsonType* json);
-```
-
-**File**: `src/server/detail/wrapped_json_path.h` (modified, +136/-40)
-```diff
-@@ -4,6 +4,7 @@
- 
- #pragma once
- 
-+#include <algorithm>
- #include <string_view>
- #include <utility>
- #include <variant>
-@@ -37,8 +38,10 @@ template <typename T = Nothing> struct MutateCallbackResult {
- };
- 
- template <typename T>
--using JsonPathMutateCallback =
--    absl::FunctionRef<MutateCallbackResult<T>(std::optional<std::string_view>, JsonType*)>;
-+using JsonPathMutateCallback = absl::FunctionRef<MutateCallbackResult<T>(JsonType*)>;
-+
-+using JsonPathCheckCallback = absl::FunctionRef<OpStatus(const JsonType&)>;
-+using JsonPathChangeCallback = absl::FunctionRef<void(JsonType*)>;
- 
- enum class JsonPathType { kV2, kLegacy /*Or V1*/ };
- constexpr JsonPathType kDefaultJsonPathType = JsonPathType::kV2;
-@@ -75,6 +78,12 @@ template <typename T> class JsonCallbackResult {
- 
-   void AddValue(T value);
- 
-+  // Allocates the memory for `count` more values.
-+  void Reserve(size_t count);
-+
-+  // Replaces all the values, a V1 result has one at most.
-+  void SetValues(std::vector<T> values);
-+
-   bool Empty() const;
- 
-   bool IsV1() const;
-@@ -104,9 +113,21 @@ class WrappedJsonPath {
-                                                 JsonPathReadOnlyCallback<T> cb,
-                                                 CallbackResultOptions options) const;
- 
-+  // Calls `cb` for every match, an inner match before the one that holds it. Nothing is changed if
-+  // `check` fails for any of them.
-   template <typename T>
-   OpResult<JsonCallbackResult<std::optional<T>>> ExecuteMutateCallback(
--      JsonType* json_entry, JsonPathMutateCallback<T> cb, CallbackResultOptions options) const;
-+      JsonType* json_entry, JsonPathMutateCallback<T> cb, CallbackResultOptions options,
-+      std::optional<JsonPathCheckCallback> check) const;
-+
-+  // Calls `change` for the matches. Those that can nest or repeat are collected first and `mutate`
-+  // decides which of them to change and in which order.
-+  OpStatus MutateMatches(JsonType* json_entry,
-+                         absl::FunctionRef<void(json::PathMatches*, JsonPathChangeCallback)> mutate,
-+                         JsonPathChangeCallback change) const;
-+
-+  // Calls `cb` once with all the matches, which are valid only until it returns.
-+  OpStatus VisitMatches(JsonType* json_entry, absl::FunctionRef<void(json::PathMatches*)> cb) const;
- 
-   bool IsLegacyModePath() const;
- 
-@@ -175,6 +196,19 @@ template <typename T> void JsonCallbackResult<T>::AddValue(T value) {
-                            &result_.front());
+-  SetNamespace(req.ns);
++  if (req.ns)
++    namespace_ = std::move(*req.ns);
  }
  
-+template <typename T> void JsonCallbackResult<T>::Reserve(size_t count) {
-+  size_t size = IsV1() ? 1 : result_.size() + count;
-+
-+  // Doubles the capacity, because every container with matches asks for a bit more.
-+  if (size > result_.capacity())
-+    result_.reserve(std::max(size, 2 * result_.capacity()));
-+}
-+
-+template <typename T> void JsonCallbackResult<T>::SetValues(std::vector<T> values) {
-+  DCHECK(!IsV1() || values.size() <= 1);
-+  result_ = std::move(values);
-+}
-+
- template <typename T> bool JsonCallbackResult<T>::Empty() const {
-   return result_.empty();
+ void User::SetPasswordHash(std::string_view password, bool is_hashed) {
+@@ -103,10 +104,6 @@ void User::UnsetPassword(std::string_view password) {
+   password_hashes_.erase(StringSHA256(password));
  }
-@@ -243,53 +277,115 @@ JsonCallbackResult<T> WrappedJsonPath::ExecuteReadOnlyCallback(
  
- template <typename T>
- OpResult<JsonCallbackResult<std::optional<T>>> WrappedJsonPath::ExecuteMutateCallback(
--    JsonType* json_entry, JsonPathMutateCallback<T> cb, CallbackResultOptions options) const {
-+    JsonType* json_entry, JsonPathMutateCallback<T> cb, CallbackResultOptions options,
-+    std::optional<JsonPathCheckCallback> check) const {
-+  DCHECK(options.saving_order == CallbackResultOptions::SavingOrder::kSaveLast);
-   JsonCallbackResult<std::optional<T>> mutate_result{InitializePathType(options)};
- 
--  auto mutate_callback = [&cb, &mutate_result](std::optional<std::string_view> path,
--                                               JsonType* val) -> bool {
--    auto res = cb(path, val);
--    if (res.value.has_value()) {
--      mutate_result.AddValue(std::move(res.value).value());
--    } else if (!mutate_result.IsV1()) {
--      mutate_result.AddValue(std::nullopt);
-+  // The changes made during the walk go in the order of the reply.
-+  auto change = [&](absl::Span<JsonType> vals) {
-+    mutate_result.Reserve(vals.size());
-+    for (JsonType& val : vals) {
-+      MutateCallbackResult<T> res = cb(&val);
-+      if (res.value || !mutate_result.IsV1())
-+        mutate_result.AddValue(std::move(res.value));
-     }
--    return res.should_be_deleted;
-   };
-+  if (!check && HoldsJsonPath() && json::TryMutateInPlace(AsJsonPath(), json_entry, change))
-+    return mutate_result;
-+
-+  OpStatus check_status = OpStatus::OK;
-+
-+  OpStatus status = VisitMatches(json_entry, [&](json::PathMatches* matches) {
-+    if (check) {
-+      for (const json::PathMatch& match : *matches) {
-+        check_status = (*check)(*match.val);
-+        if (check_status != OpStatus::OK)
-+          return;
-+      }
-+    }
-+
-+    // The matches are changed in another order than the reply lists them. A V1 reply has only the
-+    // last value, 
+-void User::SetNamespace(const std::string& ns) {
+-  namespace_ = ns;
+-}
+-
+ void User::SetSelectDb(std::optional<size_t> db) {
+   if (db) {
+     db_ = *db;
 ```
 
-**File**: `src/server/json_family.cc` (modified, +58/-74)
+**File**: `src/server/acl/user.h` (modified, +3/-3)
 ```diff
-@@ -619,21 +619,19 @@ OpResult<bool> SetPartialJson(const OpArgs& op_args, string_view key,
-   bool path_exists = false;
-   bool value_was_set = false;
+@@ -80,7 +80,9 @@ class User final {
  
--  // If the path exists, this callback will be called
--  auto mutate_cb = [&](std::optional<std::string_view>, JsonType* val) -> MutateCallbackResult<> {
-+  auto set = [&](JsonType* val) {
-     path_exists = true;
-     if (!is_nx_condition) {
-       value_was_set = true;
-       *val = JsonType(parsed_json.value(), StatelessAllocator<char>{});
-     }
--    return {};
+     // DFLY specific
+     std::optional<size_t> select_db;
+-    std::string ns;
++    // if nullopt, the existing namespace is preserved
++    // if "", namespace is set to default ns
++    std::optional<std::string> ns;
    };
  
--  auto mutate_res = json_path.ExecuteMutateCallback<Nothing>(
--      updater.GetJson(), mutate_cb, CallbackResultOptions::DefaultMutateOptions());
-+  // The new value replaces the matches nested inside the old one as well.
-+  OpStatus status = json_path.MutateMatches(updater.GetJson(), json::MutateOutermost, set);
+   using CategoryChange = uint32_t;
+@@ -176,8 +178,6 @@ class User final {
+   // For ACL pub/sub
+   void SetPubSub(std::vector<UpdatePubSub> pub_sub);
  
-   // Set a new value if the path doesn't exist and the xx condition is not set.
--  if (mutate_res && !path_exists && !is_xx_condition) {
-+  if (status == OpStatus::OK && !path_exists && !is_xx_condition) {
-     auto pointer = ConvertJsonPathToJsonPointer(json_path.Path());
-     if (!pointer) {
-       return OpStatus::SYNTAX_ERR;
-@@ -873,13 +871,15 @@ template <typename T>
- OpResult<JsonCallbackResult<optional<T>>> JsonMutateOperation(
-     const OpArgs& op_args, std::string_view key, const WrappedJsonPath& json_path,
-     JsonPathMutateCallback<T> cb,
--    CallbackResultOptions cb_result_options = CallbackResultOptions::DefaultMutateOptions()) {
-+    CallbackResultOptions cb_result_options = CallbackResultOptions::DefaultMutateOptions(),
-+    std::optional<JsonPathCheckCallback> check = nullopt) {
-   auto it_res = op_args.GetDbSlice().FindMutable(op_args.db_cntx, key, OBJ_JSON);
-   RETURN_ON_BAD_STATUS(it_res);
+-  void SetNamespace(const std::string& ns);
+-
+   void SetSelectDb(std::optional<size_t> db);
  
-   JsonAutoUpdater updater(op_args, key, *std::move(it_res));
- 
--  auto mutate_res = json_path.ExecuteMutateCallback(updater.GetJson(), cb, cb_result_options);
-+  auto mutate_res =
-+      json_path.ExecuteMutateCallback(updater.GetJson(), cb, cb_result_options, check);
- 
-   updater.SetJsonSize();
- 
-@@ -1044,8 +1044,7 @@ OpResult<JsonCallbackResult<OptSize>> OpArrLen(const OpArgs& op_args, string_vie
- template <typename T>
- auto OpToggle(const OpArgs& op_args, string_view key,
-               const WrappedJsonPath& json_path) {  // TODO(change the output type for enhanced path)
--  auto cb = [](std::optional<std::string_view>,
--               JsonType* val) -> MutateCallbackResult<std::optional<T>> {
-+  auto cb = [](JsonType* val) -> MutateCallbackResult<std::optional<T>> {
-     if (val->is_bool()) {
-       bool next_val = val->as_bool() ^ true;
-       *val = next_val;
-@@ -1151,23 +1150,21 @@ OpStatus OpDoubleArithmetic(const OpArgs& op_args, string_view key,
- 
-   JsonAutoUpdater updater(op_args, key, *std::move(it_res));
- 
--  // Allocates before the first change, so a bad_alloc can't leave the matches half changed.
--  absl::InlinedVector<JsonType*, 1> matches;
--  auto collect = [&](std::optional<std::string_view>, JsonType* val) -> MutateCallbackResult<> {
--    matches.push_back(val);
--    return {};
--  };
--  auto res = json_path.ExecuteMutateCallback<Nothing>(
--      updater.GetJson(), collect, CallbackResultOptions::DefaultMutateOptions());
--  result.values.reserve(matches.size());
--  for (JsonType* val : matches)
--    apply(val);
-+  OpStatus status = json_path.VisitMatches(updater.GetJson(), [&](json::PathMatches* matches) {
-+    // Allocates before the first change, so a bad_alloc can't leave the matches half changed.
-+    result.values.reserve(matches->size());
-+
-+    // Only numbers change and nothing is nested inside them, so any order is safe.
-+    for (const json::PathMatch& match : *matches)
-+      apply(match.val);
-+  });
-   updater.SetJsonSize();
- 
-   if (is_result_overflow)
-     return OpStatus::INVALID_NUMERIC_RESULT;
- 
--  RETURN_ON_BAD_STATUS(res);
-+  if (status != OpStatus::OK)
-+    return status;
- 
-   *values = std::move(result.values);
- 
-@@ -1275,7 +1272,7 @@ auto OpObjKeys(const OpArgs& op_args, string_view key, const WrappedJsonPath& js
- 
- OpResult<JsonCallbackResult<OptSize>> OpStrAppend(const OpArgs& op_args, string_view key,
-                                                   const WrappedJsonPath& path, string_view value) {
--  auto cb = [&](optional<string_view>, JsonType* val) -> MutateCallbackResult<size_t> {
-+  auto cb = [&](JsonType* val) -> MutateCallbackResult<size_t> {
-     if (!val->is_string())
-       return {};
- 
-@@ -1290,12 +1287,16 @@ OpResult<JsonCallbackResult<OptSize>> OpStrAppend(const OpArgs& op_args, string_
- // Returns the numbers of values cleared.
- // Clears containers(arrays or objects) and zeroing numbers.
- OpResult<long> OpClear(const OpArgs& op_args, string_view key, const WrappedJsonPath& path) {
-+  auto it_res = op_args.GetDbSlice().FindMutable(op_args.db_cntx, key, OBJ_JSON);
-+  RETURN_ON_BAD_STATUS(it_res);
-+
-+  JsonAutoUpdater updater(op_args, key, *std::move(it_res));
-+
-   long clear_items = 0;
- 
--  auto cb = [&c
+   // Set NOPASS and remove all passwords
 ```
 
-**File**: `src/server/json_family_memory_test.cc` (modified, +23/-0)
+**File**: `tests/dragonfly/acl_family_test.py` (modified, +41/-6)
 ```diff
-@@ -6,6 +6,7 @@
- #include "base/gtest.h"
- #include "base/logging.h"
- #include "facade/facade_test.h"
-+#include "server/detail/wrapped_json_path.h"
- #include "server/test_utils.h"
+@@ -376,26 +376,33 @@ async def test_good_acl_file(df_factory, tmp_dir):
  
- using namespace testing;
-@@ -270,6 +271,28 @@ TEST_F(JsonFamilyMemoryTest, MergeMemoryTrackingCrash) {
-   ASSERT_THAT(resp, "null");
- }
+     await client.execute_command("ACL SETUSER roy ON >mypass +@string +hset $1")
+     await client.execute_command("ACL SETUSER shahar >mypass +@set $2")
+-    await client.execute_command("ACL SETUSER vlad ~foo ~bar* +@string $3")
++    await client.execute_command("ACL SETUSER vlad ~foo ~bar* +@string $3 NAMESPACE:team")
++    vlad_rule = "user vlad off ~foo ~bar* resetchannels -@all +@string $3 namespace:TEAM"
  
-+// A legacy reply has only one value, so the others must not pile up while the matches are changed.
-+TEST_F(JsonFamilyMemoryTest, LegacyReplyKeepsOneValue) {
-+  optional<JsonType> json = ParseJsonUsingShardHeap(R"([{"a":1},{"a":2},{"a":3}])");
-+  ASSERT_TRUE(json);
+     result = await client.execute_command("ACL LIST")
+     assert 4 == len(result)
+     assert "user roy on #ea71c25a7a60224 resetchannels -@all +@string +hset $1" in result
+     assert "user shahar off #ea71c25a7a60224 resetchannels -@all +@set $2" in result
+-    assert "user vlad off ~foo ~bar* resetchannels -@all +@string $3" in result
++    assert vlad_rule in result
+     assert "user default on nopass ~* &* +@all $all" in result
+ 
+     result = await client.execute_command("ACL DELUSER shahar")
+     assert result == 1
+ 
+-    result = await client.execute_command("ACL SAVE")
++    await client.execute_command("ACL SAVE")
+ 
+-    result = await client.execute_command("ACL LOAD")
++    # A failed save must leave the previous file intact.
++    for name in ("two words", "two\nlines", "trailing\r"):
++        await client.execute_command("ACL", "SETUSER", "vlad", f"NAMESPACE:{name}")
++        with pytest.raises(redis.exceptions.ResponseError, match="Cannot save namespace"):
++            await client.execute_command("ACL SAVE")
 +
-+  auto value = make_shared<string>("popped");
-+  auto pop = [&](JsonType*) {
-+    // One owner is the test itself.
-+    EXPECT_LE(value.use_count(), 2);
-+    return MutateCallbackResult<shared_ptr<string>>{.value = value};
-+  };
++    await client.execute_command("ACL LOAD")
+ 
+     result = await client.execute_command("ACL LIST")
+     assert 3 == len(result)
+     assert "user roy on #ea71c25a7a60224 resetchannels -@all +@string +hset $1" in result
+-    assert "user vlad off ~foo ~bar* resetchannels -@all +@string $3" in result
++    assert vlad_rule in result
+     assert "user default on nopass ~* &* +@all $all" in result
+ 
+ 
+@@ -472,9 +479,11 @@ async def connect(user):
+     moved_reader, moved_writer = await connect("moved")
+     gone_reader, gone_writer = await connect("gone")
+ 
++    # The last record for kept omits NAMESPACE, so it uses the default namespace.
+     with open(acl, "w") as f:
+         f.write(
+             "user default on nopass ~* +@all\n"
++            "user kept on >pass NAMESPACE:other ~* +@all\n"
+             "user kept on >pass ~* -@all +ping\n"
+             "user moved on >pass NAMESPACE:other ~* +@all\n"
+         )
+@@ -806,7 +815,33 @@ async def test_namespaces(df_server):
+ 
+     roman = df_server.client()
+     assert await roman.execute_command("AUTH roman roman_pass") == "OK"
+-    assert await roman.execute_command("GET foo") == None
++    assert await roman.execute_command("GET foo") is None
 +
-+  for (string_view str : {"$..a", "$[*].a"}) {
-+    WrappedJsonPath path{*json::ParsePath(str), cmn::StringOrView::FromView(str),
-+                         JsonPathType::kLegacy};
-+    auto res = path.ExecuteMutateCallback<shared_ptr<string>>(
-+        &*json, pop, CallbackResultOptions::DefaultMutateOptions(), nullopt);
-+    ASSERT_TRUE(res);
-+    EXPECT_EQ(res->AsV1(), value);
-+  }
-+}
++    # An unrelated update must preserve the namespace for both existing and new connections.
++    client_id = await adi.client_id()
++    await admin.execute_command("ACL SETUSER adi +get")
++    async with df_server.client(username="adi", password="adi_pass") as fresh:
++        assert await fresh.get("foo") == "bar2"
++    await admin.execute_command("ACL SETUSER adi NAMESPACE:ns1")
++    assert await adi.client_id() == client_id
 +
- TEST_F(JsonFamilyMemoryTestSingleThread, InternedStringSharedBlobAccounting) {
-   // ref count for x = 1
-   ASSERT_THAT(Run("json.set foo $ {\"x\":3}"), "OK");
++    async def move_adi(client, namespace):
++        old_id = await client.client_id()
++        await admin.execute_command(f"ACL SETUSER adi NAMESPACE:{namespace}")
++
++        # SETUSER replies before disconnecting clients. Check the old ID in case of a reconnect.
++        @assert_eventually
++        async def disconnected():
++            assert all(int(c["id"]) != old_id for c in await admin.client_list())
++
++        await disconnected()
++
++    await move_adi(adi, "ns2")
++    async with df_server.client(username="adi", password="adi_pass") as moved:
++        assert await moved.get("foo") is None
++        await move_adi(moved, "")
++    async with df_server.client(username="adi", password="adi_pass") as restored:
++        assert await restored.get("foo") == "admin"
+ 
+ 
+ async def test_default_user_bug(df_server):
 ```
 
 ---
 
-### Incident Patch 2: `13313c81` (2026-12-23)
-**Commit Message**: chore(build): Support helio's shared dependency cache (#9007)
+### Incident Patch 2: `6f31e445` (2026-12-25)
+**Commit Message**: fix(cms): return error on wrong-type destination in CMS.MERGE (#8928)
 
-helio (romange/helio#705) can build third-party dependencies once in a cache
-shared by worktrees (-DHELIO_SHARED_DEPS=ON). Wire Dragonfly into it:
+CmdMerge only checked write_result for KEY_NOTFOUND and INVALID_VALUE,
+falling through to SendOk() when FindMutable returned WRONG_TYPE.
+Forward any remaining non-OK write_result to SendError().
 
-- Register src/external_libs.cmake and patches/ as consumer dependencies, so
-  Dragonfly's own deps (mimalloc, lua, reflex, jsoncons, ...) are cached too.
-- Declare WITH_SEARCH/WITH_SIMSIMD/SIMSIMD_NATIVE_F16 before include(third_party)
-  and pass them to the bootstrap; move DFLY_TOOLS_MAKE into external_libs.cmake.
-- Skip the raw mimalloc ExternalProject and the reflex step when consuming the cache.
-- Set -gsplit-dwarf via CMAKE_{C,CXX}_FLAGS_DEBUG: helio turns the cache off when
-  inherited directory options contain generator expressions.
-- Document the option in docs/build-from-source.md.
+Signed-off-by: aseeb shibin <[REDACTED_EMAIL]>
 
-The default build (HELIO_SHARED_DEPS=OFF) is unchanged.
-
-Signed-off-by: Roman Gershman <[REDACTED_EMAIL]>
-
-**File**: `CMakeLists.txt` (modified, +20/-2)
+**File**: `src/server/cms_family.cc` (modified, +3/-0)
 ```diff
-@@ -132,18 +132,36 @@ endif()
- 
- # Split debug info into .dwo files so the linker handles much less data.
- # Both GCC and Clang support this. GDB resolves .dwo references transparently.
-+# Set through the per-config flag variables rather than a generator expression in
-+# add_compile_options: helio's shared dependency cache (HELIO_SHARED_DEPS) turns itself
-+# off when inherited directory options contain generator expressions.
- CHECK_CXX_COMPILER_FLAG("-gsplit-dwarf" HAS_SPLIT_DWARF_CXX)
- CHECK_C_COMPILER_FLAG("-gsplit-dwarf" HAS_SPLIT_DWARF_C)
- if (HAS_SPLIT_DWARF_CXX)
--  add_compile_options($<$<AND:$<CONFIG:Debug>,$<COMPILE_LANGUAGE:CXX>>:-gsplit-dwarf>)
-+  set(CMAKE_CXX_FLAGS_DEBUG "${CMAKE_CXX_FLAGS_DEBUG} -gsplit-dwarf")
- endif()
- if (HAS_SPLIT_DWARF_C)
--  add_compile_options($<$<AND:$<CONFIG:Debug>,$<COMPILE_LANGUAGE:C>>:-gsplit-dwarf>)
-+  set(CMAKE_C_FLAGS_DEBUG "${CMAKE_C_FLAGS_DEBUG} -gsplit-dwarf")
- endif()
- 
- set(LEGACY_GLOG OFF CACHE BOOL "Use legacy glog instead of absl")
- set(WITH_AWS OFF CACHE BOOL "aws-sdk-cpp is not supported, helio native S3 client is used" FORCE)
- 
-+# Options that select third-party dependencies in src/external_libs.cmake. They are declared
-+# before include(third_party) so that the shared dependency bootstrap sees them.
-+option(WITH_SEARCH "Enable compilation of search module" ON)
-+option(WITH_SIMSIMD "Enable SimSIMD vector optimizations" OFF)
-+option(SIMSIMD_NATIVE_F16 "Enable native float16 support in SimSIMD" OFF)
-+
-+# With -DHELIO_SHARED_DEPS=ON, helio builds its dependencies once in a cache shared by all
-+# worktrees (~/.cache/helio/deps by default) and reuses them. These variables add Dragonfly's
-+# own dependencies to that cache: helio copies and hashes the listed paths, and builds
-+# src/external_libs.cmake in its dependency bootstrap.
-+set(HELIO_SHARED_DEPS_EXTRA_ROOT "${CMAKE_CURRENT_SOURCE_DIR}")
-+set(HELIO_SHARED_DEPS_EXTRA_FILE src/external_libs.cmake)
-+set(HELIO_SHARED_DEPS_EXTRA_PATHS src/external_libs.cmake patches)
-+set(HELIO_SHARED_DEPS_EXTRA_VARS WITH_SEARCH WITH_SIMSIMD SIMSIMD_NATIVE_F16)
-+
- include(third_party)
- include(internal)
- 
-```
-
-**File**: `docs/build-from-source.md` (modified, +18/-0)
-```diff
-@@ -88,6 +88,24 @@ ccache -M 50G              # per-user, global; applies to all projects
- ccache -p | grep max_size  # verify
- ```
- 
-+### Shared third-party dependencies across worktrees
-+
-+Each build directory normally downloads and builds all third-party dependencies (Abseil,
-+GoogleTest, mimalloc, Lua, jsoncons, ...) under `<build-dir>/third_party`. When you
-+work in several git worktrees, opt in to helio's shared dependency cache instead:
-+
-+```bash
-+./helio/blaze.sh -DHELIO_SHARED_DEPS=ON
-+```
-+
-+The first configuration builds the dependencies of both helio and Dragonfly
-+(`src/external_libs.cmake`) once in `~/.cache/helio/deps` (or `$XDG_CACHE_HOME/helio/deps`);
-+later configurations with matching options, compiler and dependency definitions reuse them.
-+Use `-DHELIO_SHARED_DEPS_DIR=<path>` to choose another location. Each worktree still needs its
-+own build directory. The cache does not support `-march=native`, PGO, multi-config generators
-+or custom toolchains. After upgrading system libraries or headers, delete the cache directory
-+and reconfigure. See `helio/README.md` for details.
-+
- ## Step 4 - voilà
- 
- ```bash
-```
-
-**File**: `src/CMakeLists.txt` (modified, +0/-10)
-```diff
-@@ -1,15 +1,5 @@
- option(ENABLE_GIT_VERSION "Build with Git metadata" OFF)
- 
--option(WITH_SIMSIMD "Enable SimSIMD vector optimizations" OFF)
--option(SIMSIMD_NATIVE_F16 "Enable native float16 support in SimSIMD" OFF)
--option(WITH_SEARCH "Enable compilation of search module" ON)
--
--if ("${CMAKE_SYSTEM_NAME}" STREQUAL "FreeBSD")
--  set(DFLY_TOOLS_MAKE "gmake")
--else()
--  set(DFLY_TOOLS_MAKE "make")
--endif()
--
- function(cur_gen_dir out_dir)
-   file(RELATIVE_PATH _rel_folder "${PROJECT_SOURCE_DIR}" "${CMAKE_CURRENT_SOURCE_DIR}")
- 
-```
-
-**File**: `src/external_libs.cmake` (modified, +90/-62)
-```diff
-@@ -1,3 +1,19 @@
-+# This file runs in two places: in the Dragonfly build, and, with -DHELIO_SHARED_DEPS=ON, in
-+# helio's standalone dependency bootstrap (HELIO_DEPS_BOOTSTRAP), which builds and installs
-+# the dependencies into the shared cache. In the Dragonfly build, add_third_party() then only
-+# imports the cached results, and raw ExternalProject calls below must be skipped as well.
-+if(HELIO_SHARED_DEPS AND NOT HELIO_DEPS_BOOTSTRAP)
-+  set(DFLY_BUILD_DEPS OFF)
-+else()
-+  set(DFLY_BUILD_DEPS ON)
-+endif()
-+
-+if ("${CMAKE_SYSTEM_NAME}" STREQUAL "FreeBSD")
-+  set(DFLY_TOOLS_MAKE "gmake")
-+else()
-+  set(DFLY_TOOLS_MAKE "make")
-+endif()
-+
- add_third_party(
-   lua
-   GIT_REPOSITORY https://github.com/dragonflydb/lua
-@@ -30,12 +46,17 @@ add_third_party(
- )
- 
- set(REFLEX "${THIRD_PARTY_LIB_DIR}/reflex/bin/reflex")
--ExternalProject_Add_Step(reflex_project reflex_executable
--  DEPENDEES install
--  COMMAND ${CMAKE_COMMAND} -E true
--  BYPRODUCTS ${REFLEX}
--)
--ExternalProject_Add_StepTargets(reflex_project reflex_executable)
-+if(DFLY_BUILD_DEPS)
-+  ExternalProject_Add_Step(reflex_project reflex_executable
-+    DEPENDEES install
-+    COMMAND ${CMAKE_COMMAND} -E true
-+    BYPRODUCTS ${REFLEX}
-+  )
-+  ExternalProject_Add_StepTargets(reflex_project reflex_executable)
-+else()
-+  # The cached reflex binary already exists; gen_flex() only needs the target name.
-+  add_custom_target(reflex_project-reflex_executable)
-+endif()
- 
- add_third_party(
-   jsoncons
-@@ -66,62 +87,69 @@ set(MIMALLOC_PATCH_DIR ${CMAKE_CURRENT_LIST_DIR}/../patches/mimalloc-v2.5.2)
- set(MIMALLOC_C_FLAGS "-O3 -g -DMI_STAT=0 -DNDEBUG")
- set(MIMALLOC_URL https://github.com/microsoft/mimalloc/archive/refs/tags/v2.5.2.tar.gz)
- set(MIMALLOC_SHA256 5cf9d2a10fae5551b764e888a623da411c6c6beb0221b847f83492ab1932bdab)
--file(MAKE_DIRECTORY ${MIMALLOC_INCLUDE_DIR})
--
--ExternalProject_Add(mimalloc2_project
--  # Download via the shared retry policy (see note above). HELIO_CMAKE_DIR is
--  # exported by helio/cmake/third_party.cmake.
--  DOWNLOAD_COMMAND ${CMAKE_COMMAND}
--      -DURL=${MIMALLOC_URL}
--      -DDEST=${THIRD_PARTY_DIR}/mimalloc2-src-archive
--      -DEXTRACT_DIR=${THIRD_PARTY_DIR}/mimalloc2
--      -DEXPECTED_HASH=${MIMALLOC_SHA256}
--      -P ${HELIO_CMAKE_DIR}/download_retry.cmake
--  # DOWNLOAD_DIR (the download step's working dir) must differ from the source
--  # dir: download_retry.cmake removes EXTRACT_DIR (=the source dir) before
--  # moving the extracted tree into place, so it must not be the step's own CWD.
--  DOWNLOAD_DIR ${THIRD_PARTY_DIR}
--  SOURCE_DIR ${THIRD_PARTY_DIR}/mimalloc2
--  # INSTALL_DIR ${MIMALLOC_ROOT_DIR}
--  UPDATE_COMMAND ""
--
--  PATCH_COMMAND
--      patch -p1 -d ${THIRD_PARTY_DIR}/mimalloc2/ -i ${MIMALLOC_PATCH_DIR}/0_base.patch
--      COMMAND patch -p1 -d ${THIRD_PARTY_DIR}/mimalloc2/ -i ${MIMALLOC_PATCH_DIR}/1_add_stat_type.patch
--      COMMAND patch -p1 -d ${THIRD_PARTY_DIR}/mimalloc2/ -i ${MIMALLOC_PATCH_DIR}/2_return_stat.patch
--  BUILD_COMMAND make mimalloc-static
--
--  INSTALL_COMMAND make install
--  # Copy internal types like mi_page_usage_stats_s and mi_heap_s
--  COMMAND cp -r <SOURCE_DIR>/include/mimalloc ${MIMALLOC_INCLUDE_DIR}/
--
--  LOG_INSTALL ON
--  LOG_DOWNLOAD ON
--  LOG_CONFIGURE ON
--  LOG_BUILD ON
--  LOG_PATCH ON
--  LOG_UPDATE ON
--
--  CMAKE_GENERATOR "Unix Makefiles"
--
--  # Add -DCMAKE_BUILD_TYPE=Debug -DCMAKE_C_FLAGS=-O0 to debug, and set BUILD_BYPRODUCTS to
--  # libmimalloc-debug.a
--
--  BUILD_BYPRODUCTS ${MIMALLOC_ROOT_DIR}/lib/libmimalloc.a
--
--  CMAKE_ARGS -DCMAKE_ARCHIVE_OUTPUT_DIRECTORY:PATH=${MIMALLOC_ROOT_DIR}/lib
--        -DCMAKE_LIBRARY_OUTPUT_DIRECTORY:PATH=${MIMALLOC_ROOT_DIR}/lib
--        -DCMAKE_BUILD_TYPE:STRING=Release
--        -DCMAKE_CXX_COMPILER:STRING=${CMAKE_CXX_COMPILER}
--        -DMI_INSTALL_TOPLEVEL=ON
--        -DMI_OVERRIDE=OFF
--        -DMI_NO_PADDING=ON
--        -DMI_BUILD_TESTS=OFF
--        -DMI_BUILD_SHARED=OFF
--        -DMI_BUILD_OBJECT=OFF
--        -DCMAKE_C_FLAGS=${MIMALLOC_C_FLAGS}
--        -DCMAKE_INSTALL_PREFIX:PATH=${MIMALLOC_ROOT_DIR}
--)
-+if(DFLY_BUILD_DEPS)
-+  file(MAKE_DIRECTORY ${MIMALLOC_INCLUDE_DIR})
-+
-+  ExternalProject_Add(mimalloc2_project
-+    # Download via the shared retry policy (see note above). HELIO_CMAKE_DIR is
-+    # exported by helio/cmake/third_party.cmake.
-+    DOWNLOAD_COMMAND ${CMAKE_COMMAND}
-+        -DURL=${MIMALLOC_URL}
-+        -DDEST=${THIRD_PARTY_DIR}/mimalloc2-src-archive
-+        -DEXTRACT_DIR=${THIRD_PARTY_DIR}/mimalloc2
-+        -DEXPECTED_HASH=${MIMALLOC_SHA256}
-+        -P ${HELIO_CMAKE_DIR}/download_retry.cmake
-+    # DOWNLOAD_DIR (the download step's working dir) must differ from the source
-+    # dir: download_retry.cmake removes EXTRACT_DIR (=the source dir) before
-+    # moving the extracted tree into place, so it must not be the step's own CWD.
-+    DOWNLOAD_DIR ${THIRD_PARTY_DIR}
-+    SOURCE_DIR ${THIRD_PARTY_DIR}/mimalloc2
-+    # INSTALL_DIR ${MIMALLOC_ROOT_DIR}
-+    UPDATE_COMMAND ""
-+
-+    PATCH_COMMAND
-+        patch -p1 -d ${THIRD_PARTY_DIR}
-```
-
----
-
-### Incident Patch 3: `bc146f96` (2026-12-23)
-**Commit Message**: fix(tiering): More metrics about file growth + cancellation tracking (#9015)
-
-Cherry-picked from 343f7c3ea (#8633) on v2.0-branch, which was never merged to main.
-
-Adds tiered_max_shard_file_utilization, tiered_total_failed_grows,
-tiered_offloading_runs/visited metrics, DEBUG SHARDS tiered stats, and
-FullDiskTSTest unit tests (SmallBins::ReportStashFailed was already on main).
-
-**File**: `src/server/debugcmd.cc` (modified, +8/-0)
-```diff
-@@ -1368,6 +1368,8 @@ void DebugCmd::Shards(CommandContext* cmd_cntx) {
-     uint64_t expire_count = 0;
-     uint64_t key_reads = 0;
-     size_t avg_object_size = 0;
-+    uint64_t tiered_entries = 0;
-+    uint64_t tiered_used_bytes = 0;
-   };
- 
-   vector<ShardInfo> infos(shard_set->size());
-@@ -1382,6 +1384,8 @@ void DebugCmd::Shards(CommandContext* cmd_cntx) {
-       stats.key_count += db_stats.key_count;
-       stats.prime_capacity += db_stats.prime_capacity;
-       stats.expire_count += db_stats.expire_count;
-+      stats.tiered_entries += db_stats.tiered_entries;
-+      stats.tiered_used_bytes += db_stats.tiered_used_bytes;
-     }
-     stats.avg_object_size = db_slice.bytes_per_object();
-     stats.key_reads = slice_stats.events.hits + slice_stats.events.misses;
-@@ -1413,12 +1417,16 @@ void DebugCmd::Shards(CommandContext* cmd_cntx) {
-                     "_prime_utilization: ", double(infos[i].key_count) / infos[i].prime_capacity,
-                     "\n");
-     absl::StrAppend(&out, "shard", i, "_avg_object_size: ", infos[i].avg_object_size, "\n");
-+    ADD_STAT(i, tiered_entries);
-+    ADD_STAT(i, tiered_used_bytes);
+@@ -495,6 +495,9 @@ void CmdMerge(CmdArgParser parser, CommandContext* cmd_cntx) {
+   if (write_result == OpStatus::INVALID_VALUE) {
+     return rb->SendError("CMS: dimension mismatch");
    }
- 
-   MAXMIN_STAT(used_memory);
-   MAXMIN_STAT(key_count);
-   MAXMIN_STAT(expire_count);
-   MAXMIN_STAT(key_reads);
-+  MAXMIN_STAT(tiered_entries);
-+  MAXMIN_STAT(tiered_used_bytes);
- 
- #undef ADD_STAT
- #undef MAXMIN_STAT
-```
-
-**File**: `src/server/metrics.cc` (modified, +15/-0)
-```diff
-@@ -794,6 +794,19 @@ void Metrics::Print(uint64_t uptime, const CommandRegistry* registry, DflyCmd* d
-     AppendMetricValue("tiered_scan_usec", m.tiered_stats.total_defrag_usec, {"type"}, {"defrag"},
-                       &resp->body());
- 
-+    AppendMetricWithoutLabels("tiered_max_shard_file_utilization",
-+                              "Highest per-shard ratio of allocated bytes to the max file size",
-+                              m.tiered_stats.max_shard_file_utilization, MetricType::GAUGE,
-+                              &resp->body());
-+
-+    // Background offloading scan activity
-+    AppendMetricHeader("tiered_offloading", "Background offloading scan activity",
-+                       MetricType::COUNTER, &resp->body());
-+    AppendMetricValue("tiered_offloading", m.tiered_stats.total_offloading_runs, {"type"}, {"runs"},
-+                      &resp->body());
-+    AppendMetricValue("tiered_offloading", m.tiered_stats.total_offloading_visited, {"type"},
-+                      {"visited"}, &resp->body());
-+
-     // Hits: ram, cool, missed
-     AppendMetricHeader("tiered_hits", "Tiered hits", MetricType::COUNTER, &resp->body());
-     AppendMetricValue("tiered_hits", m.events.ram_hits, {"type"}, {"ram"}, &resp->body());
-@@ -807,6 +820,8 @@ void Metrics::Print(uint64_t uptime, const CommandRegistry* registry, DflyCmd* d
-                       {"client throttling"}, &resp->body());
-     AppendMetricValue("tiered_overload", m.tiered_stats.total_stash_overflows, {"type"},
-                       {"stash overflows"}, &resp->body());
-+    AppendMetricValue("tiered_overload", m.tiered_stats.total_failed_grows, {"type"},
-+                      {"failed grows"}, &resp->body());
- 
-     AppendMetricWithoutLabels("tiered_clients_throttled", "Currently throttled clients",
-                               m.tiered_stats.clients_throttled, MetricType::GAUGE, &resp->body());
-```
-
-**File**: `src/server/server_family.cc` (modified, +4/-0)
-```diff
-@@ -3652,11 +3652,13 @@ string ServerFamily::FormatInfoMetrics(
-     append("tiered_total_repacks", m.tiered_stats.total_repacks);
- 
-     append("tiered_total_stash_overflows", m.tiered_stats.total_stash_overflows);
-+    append("tiered_total_failed_grows", m.tiered_stats.total_failed_grows);
-     append("tiered_heap_buf_allocations", m.tiered_stats.total_heap_buf_allocs);
-     append("tiered_registered_buf_allocations", m.tiered_stats.total_registered_buf_allocs);
- 
-     append("tiered_allocated_bytes", m.tiered_stats.allocated_bytes);
-     append("tiered_capacity_bytes", m.tiered_stats.capacity_bytes);
-+    append("tiered_max_shard_file_utilization", m.tiered_stats.max_shard_file_utilization);
- 
-     append("tiered_alloc_segment_bytes", m.tiered_stats.alloc_segment_bytes);
-     append("tiered_alloc_large_bytes", m.tiered_stats.alloc_large_bytes);
-@@ -3690,6 +3692,8 @@ string ServerFamily::FormatInfoMetrics(
-     append("tiered_offloading_usec", m.tiered_stats.total_offloading_usec);
-     append("tiered_defrag_usec", m.tiered_stats.total_defrag_usec);
-     append("tiered_offloading_stashes", m.tiered_stats.total_offloading_stashes);
-+    append("tiered_offloading_runs", m.tiered_stats.total_offloading_runs);
-+    append("tiered_offloading_visited", m.tiered_stats.total_offloading_visited);
-     append("tiered_repack_usec", m.tiered_stats.total_repack_usec);
-     append("tiered_ram_hits", m.events.ram_hits);
-     append("tiered_ram_cool_hits", m.events.ram_cool_hits);
-```
-
-**File**: `src/server/stats.cc` (modified, +5/-1)
-```diff
-@@ -12,7 +12,7 @@ namespace dfly {
- #define UMAX(x) (x) = std::max((x), o.x)
- 
- TieredStats& TieredStats::operator+=(const TieredStats& o) {
--  static_assert(sizeof(TieredStats) == 264);
-+  static_assert(sizeof(TieredStats) == 288);
- 
-   ADD(total_stashes);
-   ADD(total_fetches);
-@@ -47,10 +47,14 @@ TieredStats& TieredStats::operator+=(const TieredStats& o) {
-   ADD(total_offloading_usec);
-   ADD(total_defrag_usec);
-   ADD(total_offloading_stashes);
-+  ADD(total_offloading_runs);
-+  ADD(total_offloading_visited);
-+  ADD(total_failed_grows);
-   ADD(total_repacks);
-   ADD(total_repack_usec);
- 
-   UMAX(estimated_bin_bucket_fragmentation);
-+  UMAX(max_shard_file_utilization);
- 
-   ADD(clients_throttled);
-   ADD(total_clients_throttled);
-```
-
-**File**: `src/server/stats.h` (modified, +14/-0)
-```diff
-@@ -48,6 +48,16 @@ struct TieredStats {
-   // Values stashed during background offloading scans (subset of total_stashes).
-   uint64_t total_offloading_stashes = 0;
- 
-+  // Background offloading scans executed.
-+  uint64_t total_offloading_runs = 0;
-+
-+  // Entries visited by background offloading scans.
-+  uint64_t total_offloading_visited = 0;
-+
-+  // Disk file grow requests that failed, either rejected because the file would exceed
-+  // tiered_max_file_size or because fallocate failed.
-+  uint64_t total_failed_grows = 0;
-+
-   // Fragmented bin buckets re-uploaded by the background repack scan to regroup small values
-   // scattered across disk pages.
-   uint64_t total_repacks = 0;
-@@ -59,6 +69,10 @@ struct TieredStats {
-   // completed repack scan pass (1.0 == perfectly packed).
-   float estimated_bin_bucket_fragmentation = 0;
- 
-+  // Highest ratio of allocated bytes to the per-thread max file size across all shards
-+  // (aggregated with max). A single shard nearing ~1.0 can't stash anymore.
-+  float max_shard_file_utilization = 0;
-+
-   // Disk space currently in use (tracked by ExternalAllocator).
-   size_t allocated_bytes = 0;
- 
-```
-
-**File**: `src/server/tiered_storage.cc` (modified, +9/-0)
-```diff
-@@ -672,6 +672,11 @@ TieredStats TieredStorage::GetStats() const {
-     stats.pending_stash_bytes = op_stats.disk_stats.pending_stash_bytes;
-     stats.total_heap_buf_allocs = op_stats.disk_stats.heap_buf_alloc_count;
-     stats.total_registered_buf_allocs = op_stats.disk_stats.registered_buf_alloc_count;
-+    stats.total_failed_grows = op_stats.disk_stats.grow_failures;
-+    if (op_stats.disk_stats.max_file_size > 0) {
-+      stats.max_shard_file_utilization =
-+          float(op_stats.disk_stats.allocated_bytes) / op_stats.disk_stats.max_file_size;
-+    }
-   }
- 
-   {  // SmallBins stats
-@@ -690,6 +695,8 @@ TieredStats TieredStorage::GetStats() const {
-     stats.total_offloading_usec = stats_.offloading_usec;
-     stats.total_defrag_usec = stats_.defrag_usec;
-     stats.total_offloading_stashes = stats_.offloading_stashes;
-+    stats.total_offloading_runs = stats_.offloading_runs;
-+    stats.total_offloading_visited = stats_.offloading_visited;
-     stats.total_repacks = stats_.total_repacks;
-     stats.total_repack_usec = stats_.repack_usec;
-     stats.estimated_bin_bucket_fragmentation = stats_.estimated_bin_bucket_fragmentation;
-@@ -806,6 +813,7 @@ void TieredStorage::RunOffloading(DbIndex dbid) {
- 
-   string tmp;
-   auto cb = [this, dbid, &tmp](PrimeIterator it) mutable {
-+    stats_.offloading_visited++;
-     auto blobs = ShouldStash(
-         it->second, StashContext{.dbid = dbid, .key_expire_ms = it->first.GetExpireTime()});
-     if (blobs) {
-@@ -821,6 +829,7 @@ void TieredStorage::RunOffloading(DbIndex dbid) {
- 
-   PrimeTable& table = op_manager_->db_slice_.GetDBTable(dbid)->prime;
- 
-+  stats_.offloading_runs++;
-   const auto start_cycles = base::CycleClock::Now();
- 
-   // Loop over entry with time and max stash budget.
-```
-
-**File**: `src/server/tiered_storage.h` (modified, +2/-0)
-```diff
-@@ -227,6 +227,8 @@ class TieredStorage : public TieredStorageBase {
-     uint64_t offloading_usec = 0;
-     uint64_t defrag_usec = 0;
-     uint64_t offloading_stashes = 0;
-+    uint64_t offloading_runs = 0;
-+    uint64_t offloading_visited = 0;
-     uint64_t total_clients_throttled = 0;
-     size_t cool_memory_used = 0;
- 
-```
-
-**File**: `src/server/tiered_storage_test.cc` (modified, +62/-0)
-```diff
-@@ -42,6 +42,7 @@ ABSL_DECLARE_FLAG(string, tiered_prefix);
- ABSL_DECLARE_FLAG(float, tiered_offload_threshold);
- ABSL_DECLARE_FLAG(float, tiered_upload_threshold);
- ABSL_DECLARE_FLAG(strings::MemoryBytesFlag, tiered_max_pending_bytes);
-+ABSL_DECLARE_FLAG(strings::MemoryBytesFlag, tiered_max_file_size);
- ABSL_DECLARE_FLAG(bool, tiered_experimental_cooling);
- ABSL_DECLARE_FLAG(uint64_t, registered_buffer_size);
- ABSL_DECLARE_FLAG(bool, tiered_experimental_hash_support);
-@@ -956,6 +957,67 @@ TEST_F(PureDiskTSTest, ThrottleClients) {
-       [&] { return GetMetrics().tiered_stats.total_stashes == fibs.size(); });
++  if (write_result != OpStatus::OK) {
++    return rb->SendError(write_result);
++  }
+   return rb->SendOk();
  }
  
-+// Backing file can't grow beyond its initial 256MB size
-+class FullDiskTSTest : public TieredStorageTest {
-+ protected:
-+  void SetUp() override {
-+    fs.emplace();
-+    SetFlag(&FLAGS_tiered_offload_threshold, 1.0);
-+    SetFlag(&FLAGS_tiered_experimental_cooling, false);
-+    SetFlag(&FLAGS_tiered_max_file_size, strings::MemoryBytesFlag{300_MB});
-+    TieredStorageTest::SetUp();
-+  }
+```
+
+**File**: `src/server/cms_family_test.cc` (modified, +4/-0)
+```diff
+@@ -144,6 +144,10 @@ TEST_F(CmsFamilyTest, Merge) {
+   resp = Run("cms.merge noexist 1 A");
+   EXPECT_THAT(resp, ErrArg("CMS: key does not exist"));
+ 
++  Run({"set", "wrong_type_dest", "foo"});
++  resp = Run("cms.merge wrong_type_dest 1 A");
++  EXPECT_THAT(resp, ErrArg("WRONGTYPE"));
 +
-+  optional<absl::FlagSaver> fs;
-+};
-+
-+// Small bins that fail to stash because the disk is full must release their entries,
-+// so they can be offloaded again once space is available.
-+TEST_F(FullDiskTSTest, SmallBinStashFailure) {
-+  const string big_value = BuildString(4_MB);
-+  int num_big = 0;
-+  while (GetMetrics().tiered_stats.total_failed_grows == 0) {
-+    ASSERT_LT(num_big, 100) << "disk never filled up";
-+    Run({"SET", absl::StrCat("big", num_big++), big_value});
-+  }
-+
-+  const int kNumSmall = 500;
-+  const string small_value = BuildString(100);
-+  const uint64_t cancels_before = GetMetrics().tiered_stats.total_cancels;
-+  for (int i = 0; i < kNumSmall; i++)
-+    Run({"SET", absl::StrCat("small", i), small_value});
-+
-+  auto metrics = GetMetrics();
-+  EXPECT_GT(metrics.tiered_stats.total_cancels, cancels_before);
-+
-+  // Free disk space and wait for background offloading to stash the small values.
-+  for (int i = 0; i < num_big; i++)
-+    Run({"DEL", absl::StrCat("big", i)});
-+
-+  ExpectConditionWithinTimeout(
-+      [&] { return GetMetrics().tiered_stats.small_bins_entries_cnt >= kNumSmall - 50; });
-+
-+  metrics = GetMetrics();
-+  EXPECT_GT(metrics.tiered_stats.total_offloading_runs, 0u);
-+  EXPECT_GT(metrics.tiered_stats.total_offloading_visited, 0u);
-+}
-+
-+TEST_F(FullDiskTSTest, FileUtilization) {
-+  const string value = BuildString(64_KB);
-+  for (int i = 0; GetMetrics().tiered_stats.total_failed_grows == 0; i++) {
-+    ASSERT_LT(i, 10000) << "disk never filled up";
-+    Run({"SET", absl::StrCat("k", i), value});
-+  }
-+
-+  // The 256MB file can't grow within the 300MB limit, so it's mostly full.
-+  EXPECT_GT(GetMetrics().tiered_stats.max_shard_file_utilization, 0.6);
-+
-+  string shards = Run({"DEBUG", "SHARDS"}).GetString();
-+  EXPECT_THAT(shards, HasSubstr("shard0_tiered_entries: "));
-+  EXPECT_THAT(shards, HasSubstr("max_tiered_used_bytes: "));
-+  EXPECT_THAT(shards, Not(HasSubstr("max_tiered_used_bytes: 0\n")));
-+}
-+
- TEST_F(TieredStorageTest, Expiry) {
-   string val = BuildString(100);
-   Run({"psetex", "key1", "1", val});
+   resp = Run("cms.merge C 0 A");
+   EXPECT_THAT(resp, ErrArg("CMS: wrong number of keys"));
+ 
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #9025** (2026-12-25): test(stream): do not let a host stall fail XReadGroupBlockWakeOnInvalidatedStream (@romange)
+- **PR #9019** (2026-12-25): fix(ACL): Fix unexpected namespace changes (@abhijat)
 - **PR #9018** (closed): fix(ACL): Evict user connections after rule update (@abhijat)
 - **PR #9016** (2026-12-23): backport(v2.2): More metrics about file growth + cancellation tracking (@dranikpg)
 - **PR #9015** (2026-12-23): fix(tiering): More metrics about file growth + cancellation tracking (@dranikpg)
 - **PR #9014** (2026-12-24): fix(json): handle nested and repeated matches of recursive paths (@vyavdoshenko)
-- **PR #9011** (2026-12-22): perf(facade): retain and batch pinned Redis and Memcached replies (@romange)
-- **PR #9010** (2026-12-22): fix: deadlock in incoming slot migration during error reporting (@BorysTheDev)
 
 ---
 
@@ -3738,72 +2690,37 @@ FullDiskTSTest unit tests (SmallBins::ReportStashFailed was already on main).
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. json): handle nested and repeated matches of recursive paths
+## X. ACL): Fix unexpected namespace changes
 
 **RULE**:
-When implementing operations in `src/core/json/detail/jsoncons_dfs.cc`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dragonflydb/dragonfly. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/namespaces.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dragonflydb/dragonfly. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f91af966`: json): handle nested and repeated matches of recursive paths. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6f780612`: ACL): Fix unexpected namespace changes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/core/json/detail/jsoncons_dfs.cc`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/namespaces.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-void Dfs::VisitMatches(absl::Span<const PathSegment> path, JsonType* json, MatchCb cb) {
-    MatchStep(path[0], 1, json, cb);
-    return;
-  absl::InlinedVector<Item, 8> stack;
-        // DESCENT starts with the node itself, which stays on the same level.
-        unsigned level = stack.back().level() + (next == stack.back().obj_ptr() ? 0 : 1);
+`ACL SETUSER` preserves the user's namespace when you omit `NAMESPACE:`. An empty name
+(`NAMESPACE:`) moves the user back to the default namespace. Changing the namespace closes the
+user's existing connections so that the next authentication selects the new namespace.
 
-          stack.emplace_back(next, next_seg_id, level);
-          MatchStep(path[next_seg_id], level + 1, next, cb);
-auto Dfs::MatchStep(const PathSegment& segment, unsigned level, JsonType* node, MatchCb cb)
-        cb({&it->value(), 1}, level);
-      cb({&node->at(index.first), size_t(index.second - index.first + 1)}, level);
-        for (auto& k_v : node->object_range()) {
-          cb({&k_v.value(), 1}, level);
-      } else if (node->is_array() && !node->empty()) {
-        cb({&node->at(0), node->size()}, level);
+`ACL SAVE` stores namespace names as single tokens. It rejects names containing a space or line
+feed, or ending in a carriage return.
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-Dfs Dfs::Mutate(absl::Span<const PathSegment> path, const MutateCallback& callback,
-                JsonType* json) {
-  Dfs dfs;
-
-    dfs.MutateStep(path[0], callback, json);
-    return dfs;
-  // Use vector to maintain order
-  std::vector<JsonType*> nodes_to_mutate;
-
-  vector<Item> stack;
-          stack.emplace_back(next, next_seg_id);
-          // Terminal step: collect node for mutation
-          nodes_to_mutate.push_back(next);
-      // If Advance failed (e.g., MISMATCH or OUT_OF_BOUNDS), the current node itself
-      // might still be a terminal match because of the previous DESCENT segment.
-      // Instead of mutating immediately (which could break ordering guarantees),
-      // collect the node and defer mutation until after traversal.
-      if (!res && segment_index > 0 && path[segment_index - 1].type() == SegmentType::DESCENT &&
-          stack.back().get_segment_step() == 0) {
-        if (segment_index + 1 == path.size()) {
-          // Terminal node discovered via DESCENT – store for later processing.
-          nodes_to_mutate.push_back(stack.back().obj_ptr());
-        }
-      }
-
-  // Apply mutations after DFS traversal is complete
-  const PathSegment& terminal_segment 
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f91af966` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6f780612` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

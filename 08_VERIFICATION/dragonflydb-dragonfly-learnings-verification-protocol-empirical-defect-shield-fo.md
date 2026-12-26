@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-21T20:30:44.291Z",
+  "timestamp": "2026-12-26T05:51:02.779Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-dragonflydb-dragonfly-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [dragonflydb-dragonfly-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-21T20:30:44.291Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-26T05:51:02.779Z`  
 > **Learning ID**: `LEARN-EVO-dragonflydb-dragonfly-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/dragonflydb-dragonfly-learnings.md`  
 > **Source**: github ([https://github.com/dragonflydb/dragonfly](https://github.com/dragonflydb/dragonfly))  
-> **Source Version**: `b2d19d8d`  
+> **Source Version**: `6f31e445`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-21T20:30:34.820Z  
+> **Timestamp**: 2026-12-26T05:50:54.787Z  
 > **Learning ID**: `learn-github-dragonflydb-dragonfly`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dragonflydb-dragonfly-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dragonflydb/dragonfly](https://github.com/dragonflydb/dragonfly))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T20:30:34.610Z  
+> **Harvest Timestamp**: 2026-12-26T05:50:54.589Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: A modern replacement for Redis and Memcached
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 32056 stars
+- **Stars / Engagement**: 32098 stars
 
 ---
 
@@ -2348,210 +2348,343 @@ class Segment {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d5530cfc` (2026-12-20)
-**Commit Message**: feat(facade): configure the minimum TCP retransmission timeout on Linux (#9001)
+### Incident Patch 1: `6f780612` (2026-12-25)
+**Commit Message**: fix(ACL): Fix unexpected namespace changes (#9019)
 
-Set TCP_RTO_MIN_US on Linux listeners so accepted sockets inherit the configured floor.
-Zero keeps the OS default. Linux 6.15+ supports the option; use the libc define when
-present and fall back to the UAPI value otherwise.
+Consider the following sequence of commands:
 
-Also clean up listener socket configuration:
-- Check the socket family once and skip all TCP options on Unix sockets. This drops the
-  SO_DOMAIN probe that hid keep-alive errors on UDS, and with it the macOS special case
-  that hid them everywhere.
-- Stop setting TCP_USER_TIMEOUT on Unix sockets, which logged a spurious warning.
-- Log keep-alive failures immediately so errno is not clobbered by later calls.
-- Warn when tcp_rto_min_us is set on a non-Linux build or rejected by the kernel.
+SET foo default-data
+ACL SETUSER alice ON >pass NAMESPACE:ns1 +@all ~*
 
-Signed-off-by: Roman Gershman <[REDACTED_EMAIL]>
+AUTH alice pass
+SET foo ns1-data
+GET foo
 
-**File**: `src/facade/dragonfly_listener.cc` (modified, +32/-37)
+This returns ns1-data.
+
+ACL SETUSER alice +get
+
+This unexpectedly moved alice to the default namespace, even though no
+namespace was mentioned in the command. This is because the namespace
+string had default value of empty string, and empty string means a
+default namespace! So when Upsert and then Update was run on the user,
+the namespace got moved to default.
+
+As a result:
+
+AUTH alice pass
+GET foo
+
+This returned "default-data" whereas we would have expected alice to
+remain in ns1 and get ns1-data.
+
+The fix is to represent the namespace update with an optional, where the
+nullopt value represents "no change".
+
+Signed-off-by: Abhijat Malviya <[REDACTED_EMAIL]>
+
+**File**: `docs/namespaces.md` (modified, +7/-0)
 ```diff
-@@ -42,6 +42,9 @@ ABSL_DECLARE_FLAG(std::string, tls_ca_cert_dir);
- ABSL_FLAG(uint32_t, tcp_keepalive, 300,
-           "the period in seconds of inactivity after which keep-alives are triggerred,"
-           "the duration until an inactive connection is terminated is twice the specified time");
-+ABSL_FLAG(
-+    uint32_t, tcp_rto_min_us, 0,
-+    "Minimum TCP retransmission timeout in microseconds on Linux. Zero keeps the OS default.");
- ABSL_FLAG(uint32_t, tcp_user_timeout, 0,
-           "the maximum period in milliseconds that transimitted data may stay unacknowledged "
-           "before TCP aborts the connection. 0 means OS default timeout");
-@@ -177,54 +180,46 @@ error_code Listener::ConfigureServerSocket(int fd) {
-     LOG(WARNING) << "Could not set reuse addr on socket " << SafeErrorMessage(errno);
-   }
+@@ -42,6 +42,13 @@ ACL SETUSER user1 NAMESPACE:namespace1 ON >user_pass +@all ~*
  
--#ifdef TCP_DEFER_ACCEPT  // TCP_DEFER_ACCEPT is only for Linux, and defined by Linux OS-Kernel
--  if (GetFlag(FLAGS_enable_tcp_defer_accept)) {
--    sockaddr_storage addr;
--    socklen_t len = sizeof(addr);
--    // TCP_DEFER_ACCEPT is only applicable to TCP (IPv4/IPv6) sockets, not Unix domain sockets
--    // (UDS).
--    if (getsockname(fd, reinterpret_cast<sockaddr*>(&addr), &len) == 0 &&
--        (addr.ss_family == AF_INET || addr.ss_family == AF_INET6)) {
--      // Instruct the kernel to defer waking up accept() until actual payload data arrives,
--      // with a timeout of 1 second.
--      // This provides a kernel-level shield against "Pure Zombie" storms - where malicious or
--      // misconfigured clients complete the TCP 3-way handshake but never send data (or immediately
--      // send FIN/RST). The kernel will silently clean up these empty connections without
--      // consuming Dragonfly fibers or OpenSSL memory.
--      // This imposes zero latency penalty on well-behaved clients, as the kernel instantly
--      // yields the connection to user-space the moment their first byte (e.g., TLS ClientHello
--      // or RESP command) arrives.
--      static constexpr int kDeferAcceptTimeoutSec = 1;
--      if (setsockopt(fd, IPPROTO_TCP, TCP_DEFER_ACCEPT, &kDeferAcceptTimeoutSec,
--                     sizeof(kDeferAcceptTimeoutSec)) < 0) {
--        LOG(WARNING) << "Could not set TCP_DEFER_ACCEPT " << SafeErrorMessage(errno);
--      }
-+  sockaddr_storage addr;
-+  socklen_t len = sizeof(addr);
-+  if (getsockname(fd, reinterpret_cast<sockaddr*>(&addr), &len) < 0) {
-+    return error_code(errno, system_category());
-+  }
-+  if (addr.ss_family != AF_INET && addr.ss_family != AF_INET6) {
-+    return {};
-+  }
+ This sets / creates user `user`, using password `user_pass`, using namespace `namespace1`.
+ 
++`ACL SETUSER` preserves the user's namespace when you omit `NAMESPACE:`. An empty name
++(`NAMESPACE:`) moves the user back to the default namespace. Changing the namespace closes the
++user's existing connections so that the next authentication selects the new namespace.
 +
-+#ifdef TCP_DEFER_ACCEPT
-+  if (absl::GetFlag(FLAGS_enable_tcp_defer_accept)) {
-+    // Avoid allocating a connection fiber for clients that disconnect without sending data.
-+    static constexpr int kDeferAcceptTimeoutSec = 1;
-+    if (setsockopt(fd, IPPROTO_TCP, TCP_DEFER_ACCEPT, &kDeferAcceptTimeoutSec,
-+                   sizeof(kDeferAcceptTimeoutSec)) < 0) {
-+      LOG(WARNING) << "Could not set TCP_DEFER_ACCEPT " << SafeErrorMessage(errno);
-     }
-   }
- #endif
--  bool success = ConfigureKeepAlive(fd);
-+  if (!ConfigureKeepAlive(fd)) {
-+    LOG(WARNING) << "Could not configure keep alive " << SafeErrorMessage(errno);
-+  }
++`ACL SAVE` stores namespace names as single tokens. It rejects names containing a space or line
++feed, or ending in a carriage return.
++
+ For more examples check out `tests/dragonfly/acl_family_test.py` - specifically the
+ `test_namespaces` function.
  
- #ifdef __linux__
-   int user_timeout = absl::GetFlag(FLAGS_tcp_user_timeout);
-   if (setsockopt(fd, IPPROTO_TCP, TCP_USER_TIMEOUT, &user_timeout, sizeof(int)) < 0) {
-     LOG(WARNING) << "Could not set user timeout on socket " << SafeErrorMessage(errno);
-   }
--#endif
--
--  if (!success) {
--#ifndef __APPLE__
--    int myerr = errno;
- 
--    int socket_type;
--    socklen_t length = sizeof(socket_type);
--
--    // Ignore the error on UDS.
--    if (getsockopt(fd, SOL_SOCKET, SO_DOMAIN, &socket_type, &length) != 0 ||
--        socket_type != AF_UNIX) {
--      LOG(WARNING) << "Could not configure keep alive " << SafeErrorMessage(myerr);
--    }
--#endif
-+  const uint32_t rto_min_us = absl::GetFlag(FLAGS_tcp_rto_min_us);
-+  if (rto_min_us != 0 &&
-+      setsockopt(fd, IPPROTO_TCP, kTcpRtoMinUs, &rto_min_us, sizeof(rto_min_us)) < 0) {
-+    LOG(WARNING) << "Could not set TCP_RTO_MIN_US=" << rto_min_us << ": " << SafeErrorMessage(errno)
-+                 << ". It requires Linux 6.15+ and at most 200 ms";
-   }
-+#else
-+  if (absl::GetFlag(FLAGS_tcp_rto_min_us) != 0) {
-+    LOG(WARNING) << "tcp_rto_min_us requires Linux";
-+  }
-+#endif
- 
-   return error_code{};
+```
+
+**File**: `src/server/acl/acl_family.cc` (modified, +27/-11)
+```diff
+@@ -22,7 +22,6 @@
+ #include "absl/container/flat_hash_map.h"
+ #include "absl/container/flat_hash_set.h"
+ #include "absl/flags/commandlineflag.h"
+-#include "absl/numeric/bits.h"
+ #include "absl/strings/ascii.h"
+ #include "absl/strings/escaping.h"
+ #include "absl/strings/match.h"
+@@ -243,6 +242,11 @@ string DbToString(size_t db) {
+   return db == kAllDbs ? "all" : absl::StrCat(db);
  }
-```
-
-**File**: `src/facade/dragonfly_listener.h` (modified, +12/-0)
-```diff
-@@ -6,6 +6,7 @@
  
- #include <absl/base/internal/spinlock.h>
- #include <absl/time/time.h>
-+#include <netinet/tcp.h>
- 
- #include <atomic>
- #include <memory>
-@@ -24,6 +25,17 @@ typedef struct ssl_ctx_st SSL_CTX;
- 
- namespace facade {
- 
-+#ifdef __linux__
-+
-+// TCP_RTO_MIN_US is supported since Linux 6.15; older kernels reject it with ENOPROTOOPT.
-+// Older libc headers do not define it, so fall back to its Linux UAPI value.
-+#ifdef TCP_RTO_MIN_US
-+inline constexpr int kTcpRtoMinUs = TCP_RTO_MIN_US;
-+#else
-+inline constexpr int kTcpRtoMinUs = 45;
-+#endif
-+#endif
-+
- class ServiceInterface;
- class Connection;
- 
-```
-
-**File**: `src/server/dragonfly_connection_test.cc` (modified, +34/-0)
-```diff
-@@ -28,6 +28,8 @@
- #include "server/test_utils.h"
- #include "util/accept_server.h"
- 
-+ABSL_DECLARE_FLAG(uint32_t, tcp_rto_min_us);
-+ABSL_DECLARE_FLAG(bool, enable_tcp_defer_accept);
- ABSL_DECLARE_FLAG(bool, enable_resp_io_loop_v2);
- ABSL_DECLARE_FLAG(bool, enable_shared_read_buffer);
- ABSL_DECLARE_FLAG(bool, enable_pipeline_squashing_v2);
-@@ -217,6 +219,38 @@ class DragonflyConnectionTest : public BaseFamilyTest {
-   absl::FlagSaver flag_saver_;
- };
- 
-+#ifdef __linux__
-+class TcpTimeoutTest : public DragonflyConnectionTest {
-+ protected:
-+  void SetUp() override {
-+    absl::SetFlag(&FLAGS_tcp_rto_min_us, 20000);
-+    absl::SetFlag(&FLAGS_enable_tcp_defer_accept, false);
-+    DragonflyConnectionTest::SetUp();
-+  }
-+};
-+
-+TEST_F(TcpTimeoutTest, InheritsMinimumRetransmissionTimeout) {
-+  RawRespClient client{port_};
-+  ASSERT_TRUE(client.SendAll("PING\r\n"));
-+  ASSERT_EQ(client.ReadLine(), "+PONG\r\n");
-+
-+  int rto_us = 0;
-+  int error = 0;
-+  pp_->at(0)->Await([&] {
-+    listener_->TraverseConnections([&](unsigned, util::Connection* conn) {
-+      socklen_t len = sizeof(rto_us);
-+      if (getsockopt(conn->socket()->native_handle(), IPPROTO_TCP, facade::kTcpRtoMinUs, &rto_us,
-+                     &len) < 0)
-+        error = errno;
-+    });
-+  });
-+  if (error == ENOPROTOOPT)
-+    GTEST_SKIP() << "Kernel does not support TCP_RTO_MIN_US";
-+  ASSERT_EQ(error, 0);
-+  EXPECT_EQ(rto_us, 20000);
++// Default namespace is represented as empty string
++string NamespaceToString(string_view ns, bool for_acl_save) {
++  return ns.empty() ? "" : absl::StrCat(for_acl_save ? " NAMESPACE:" : " namespace:", ns);
 +}
-+#endif
 +
- // Run V2 connection tests with private and shared read buffers.
- class DragonflyV2ConnectionTest : public DragonflyConnectionTest,
-                                   public testing::WithParamInterface<bool> {
+ string CategoryRuleToString(uint32_t category, Sign sign) {
+   string_view name = category == ALL ? "all" : kCategoryNames[absl::countr_zero(category)];
+   return absl::StrCat(SignPrefix(sign), "@", absl::AsciiStrToLower(name));
+@@ -280,15 +284,16 @@ string CommandRulesToString(const User& user, const RevCommandsIndexStore& famil
+ 
+ // Serializes the user to a rule line. The ACL file format has upper-case keywords and full
+ // password hashes, the ACL LIST format lower-case keywords and truncated hashes.
+-string UserToString(string_view username, const User& user, bool file_format,
++string UserToString(string_view username, const User& user, bool for_acl_save,
+                     const RevCommandsIndexStore& family_commands) {
+   string_view status =
+-      user.IsActive() ? (file_format ? "ON" : "on") : (file_format ? "OFF" : "off");
++      user.IsActive() ? (for_acl_save ? "ON" : "on") : (for_acl_save ? "OFF" : "off");
+   const string keys = KeysToString(user.Keys());
+-  return absl::StrCat(file_format ? "USER " : "user ", username, " ", status, " ",
+-                      PasswordsToString(user, file_format), keys, keys.empty() ? "" : " ",
++  return absl::StrCat(for_acl_save ? "USER " : "user ", username, " ", status, " ",
++                      PasswordsToString(user, for_acl_save), keys, keys.empty() ? "" : " ",
+                       ChannelsToString(user.PubSub()), " ",
+-                      CommandRulesToString(user, family_commands), " $", DbToString(user.Db()));
++                      CommandRulesToString(user, family_commands), " $", DbToString(user.Db()),
++                      NamespaceToString(user.Namespace(), for_acl_save));
+ }
+ 
+ string_view ReasonName(AclLog::Reason reason) {
+@@ -340,7 +345,7 @@ void AclFamily::List(CmdArgParser parser, CommandContext* cmd_cntx) {
+   auto* rb = GetRedisReplyBuilder(cmd_cntx);
+   rb->StartArray(reg.registry.size());
+   for (const auto& [username, user] : reg.registry)
+-    rb->SendSimpleString(UserToString(username, user, false, family_commands_));
++    rb->SendBulkString(UserToString(username, user, false, family_commands_));
+ }
+ 
+ void AclFamily::StreamUpdatesToConnections(
+@@ -413,6 +418,7 @@ void AclFamily::SetUser(CmdArgParser parser, CommandContext* cmd_cntx) {
+     return cmd_cntx->SendError(*error);
+ 
+   auto& update = get<User::UpdateRequest>(req);
++  const bool namespace_changed = exists && update.ns && *update.ns != it->second.Namespace();
+   const bool reset_channels = update.reset_channels;
+   const User& user = UpsertUser(username, std::move(update), &reg.registry);
+ 
+@@ -421,7 +427,9 @@ void AclFamily::SetUser(CmdArgParser parser, CommandContext* cmd_cntx) {
+   if (!exists)
+     return;
+ 
+-  if (reset_channels)
++  // Namespace is set during auth step, it cannot be updated by StreamUpdatesToConnections, so evict
++  // connections for old namespaces if any.
++  if (namespace_changed || reset_channels)
+     EvictConnections(
+         [username](const ConnectionContext& cntx) { return cntx.authed_username == username; });
+   else
+@@ -457,8 +465,13 @@ void AclFamily::Save(CmdArgParser parser, CommandContext* cmd_cntx) {
+   string contents;
+   {
+     const auto reg = registry_->GetRegistryWithLock();
+-    for (const auto& [username, user] : reg.registry)
++    for (const auto& [username, user] : reg.registry) {
++      // The ACL file stores each namespace as a single unquoted token at the end of a line.
++      const auto& ns = user.Namespace();
++      if (ns.find_first_of(" \n") != string::npos || ns.ends_with('\r'))
++        return cmd_cntx->SendError("Cannot save namespace name in ACL file");
+       absl::StrAppend(&contents, UserToString(username, user, true, family_commands_), "\n");
++    }
+   }
+ 
+   // Written next to the aclfile and renamed over it, so a reader never sees a partial file.
+@@ -531,9 +544,12 @@ GenericError AclFamily::ParseAclFile(string_view path, UserRequests* requests) c
+ 
+ void AclFamily::AddUsers(UserRequests requests, UserRegistry::RegistryType* registry) {
+   for (auto& [username, req] : requests) {
+-    // Each record starts without commands, also when the file repeats a username.
+-    if (registry->contains(username))
++    // Each record starts without commands and in the default namespace, even for repeated users.
++    if (registry->contains(username)) {
+       req.updates.insert(req.updates.begin(), CategoryRule(Sign::MINUS, AL
+```
+
+**File**: `src/server/acl/user.cc` (modified, +2/-5)
+```diff
+@@ -84,7 +84,8 @@ void User::Update(UpdateRequest&& req) {
+ 
+   SetSelectDb(req.select_db);
+ 
+-  SetNamespace(req.ns);
++  if (req.ns)
++    namespace_ = std::move(*req.ns);
+ }
+ 
+ void User::SetPasswordHash(std::string_view password, bool is_hashed) {
+@@ -103,10 +104,6 @@ void User::UnsetPassword(std::string_view password) {
+   password_hashes_.erase(StringSHA256(password));
+ }
+ 
+-void User::SetNamespace(const std::string& ns) {
+-  namespace_ = ns;
+-}
+-
+ void User::SetSelectDb(std::optional<size_t> db) {
+   if (db) {
+     db_ = *db;
+```
+
+**File**: `src/server/acl/user.h` (modified, +3/-3)
+```diff
+@@ -80,7 +80,9 @@ class User final {
+ 
+     // DFLY specific
+     std::optional<size_t> select_db;
+-    std::string ns;
++    // if nullopt, the existing namespace is preserved
++    // if "", namespace is set to default ns
++    std::optional<std::string> ns;
+   };
+ 
+   using CategoryChange = uint32_t;
+@@ -176,8 +178,6 @@ class User final {
+   // For ACL pub/sub
+   void SetPubSub(std::vector<UpdatePubSub> pub_sub);
+ 
+-  void SetNamespace(const std::string& ns);
+-
+   void SetSelectDb(std::optional<size_t> db);
+ 
+   // Set NOPASS and remove all passwords
+```
+
+**File**: `tests/dragonfly/acl_family_test.py` (modified, +41/-6)
+```diff
+@@ -376,26 +376,33 @@ async def test_good_acl_file(df_factory, tmp_dir):
+ 
+     await client.execute_command("ACL SETUSER roy ON >mypass +@string +hset $1")
+     await client.execute_command("ACL SETUSER shahar >mypass +@set $2")
+-    await client.execute_command("ACL SETUSER vlad ~foo ~bar* +@string $3")
++    await client.execute_command("ACL SETUSER vlad ~foo ~bar* +@string $3 NAMESPACE:team")
++    vlad_rule = "user vlad off ~foo ~bar* resetchannels -@all +@string $3 namespace:TEAM"
+ 
+     result = await client.execute_command("ACL LIST")
+     assert 4 == len(result)
+     assert "user roy on #ea71c25a7a60224 resetchannels -@all +@string +hset $1" in result
+     assert "user shahar off #ea71c25a7a60224 resetchannels -@all +@set $2" in result
+-    assert "user vlad off ~foo ~bar* resetchannels -@all +@string $3" in result
++    assert vlad_rule in result
+     assert "user default on nopass ~* &* +@all $all" in result
+ 
+     result = await client.execute_command("ACL DELUSER shahar")
+     assert result == 1
+ 
+-    result = await client.execute_command("ACL SAVE")
++    await client.execute_command("ACL SAVE")
+ 
+-    result = await client.execute_command("ACL LOAD")
++    # A failed save must leave the previous file intact.
++    for name in ("two words", "two\nlines", "trailing\r"):
++        await client.execute_command("ACL", "SETUSER", "vlad", f"NAMESPACE:{name}")
++        with pytest.raises(redis.exceptions.ResponseError, match="Cannot save namespace"):
++            await client.execute_command("ACL SAVE")
++
++    await client.execute_command("ACL LOAD")
+ 
+     result = await client.execute_command("ACL LIST")
+     assert 3 == len(result)
+     assert "user roy on #ea71c25a7a60224 resetchannels -@all +@string +hset $1" in result
+-    assert "user vlad off ~foo ~bar* resetchannels -@all +@string $3" in result
++    assert vlad_rule in result
+     assert "user default on nopass ~* &* +@all $all" in result
+ 
+ 
+@@ -472,9 +479,11 @@ async def connect(user):
+     moved_reader, moved_writer = await connect("moved")
+     gone_reader, gone_writer = await connect("gone")
+ 
++    # The last record for kept omits NAMESPACE, so it uses the default namespace.
+     with open(acl, "w") as f:
+         f.write(
+             "user default on nopass ~* +@all\n"
++            "user kept on >pass NAMESPACE:other ~* +@all\n"
+             "user kept on >pass ~* -@all +ping\n"
+             "user moved on >pass NAMESPACE:other ~* +@all\n"
+         )
+@@ -806,7 +815,33 @@ async def test_namespaces(df_server):
+ 
+     roman = df_server.client()
+     assert await roman.execute_command("AUTH roman roman_pass") == "OK"
+-    assert await roman.execute_command("GET foo") == None
++    assert await roman.execute_command("GET foo") is None
++
++    # An unrelated update must preserve the namespace for both existing and new connections.
++    client_id = await adi.client_id()
++    await admin.execute_command("ACL SETUSER adi +get")
++    async with df_server.client(username="adi", password="adi_pass") as fresh:
++        assert await fresh.get("foo") == "bar2"
++    await admin.execute_command("ACL SETUSER adi NAMESPACE:ns1")
++    assert await adi.client_id() == client_id
++
++    async def move_adi(client, namespace):
++        old_id = await client.client_id()
++        await admin.execute_command(f"ACL SETUSER adi NAMESPACE:{namespace}")
++
++        # SETUSER replies before disconnecting clients. Check the old ID in case of a reconnect.
++        @assert_eventually
++        async def disconnected():
++            assert all(int(c["id"]) != old_id for c in await admin.client_list())
++
++        await disconnected()
++
++    await move_adi(adi, "ns2")
++    async with df_server.client(username="adi", password="adi_pass") as moved:
++        assert await moved.get("foo") is None
++        await move_adi(moved, "")
++    async with df_server.client(username="adi", password="adi_pass") as restored:
++        assert await restored.get("foo") == "admin"
+ 
+ 
+ async def test_default_user_bug(df_server):
+```
+
+---
+
+### Incident Patch 2: `6f31e445` (2026-12-25)
+**Commit Message**: fix(cms): return error on wrong-type destination in CMS.MERGE (#8928)
+
+CmdMerge only checked write_result for KEY_NOTFOUND and INVALID_VALUE,
+falling through to SendOk() when FindMutable returned WRONG_TYPE.
+Forward any remaining non-OK write_result to SendError().
+
+Signed-off-by: aseeb shibin <[REDACTED_EMAIL]>
+
+**File**: `src/server/cms_family.cc` (modified, +3/-0)
+```diff
+@@ -495,6 +495,9 @@ void CmdMerge(CmdArgParser parser, CommandContext* cmd_cntx) {
+   if (write_result == OpStatus::INVALID_VALUE) {
+     return rb->SendError("CMS: dimension mismatch");
+   }
++  if (write_result != OpStatus::OK) {
++    return rb->SendError(write_result);
++  }
+   return rb->SendOk();
+ }
+ 
+```
+
+**File**: `src/server/cms_family_test.cc` (modified, +4/-0)
+```diff
+@@ -144,6 +144,10 @@ TEST_F(CmsFamilyTest, Merge) {
+   resp = Run("cms.merge noexist 1 A");
+   EXPECT_THAT(resp, ErrArg("CMS: key does not exist"));
+ 
++  Run({"set", "wrong_type_dest", "foo"});
++  resp = Run("cms.merge wrong_type_dest 1 A");
++  EXPECT_THAT(resp, ErrArg("WRONGTYPE"));
++
+   resp = Run("cms.merge C 0 A");
+   EXPECT_THAT(resp, ErrArg("CMS: wrong number of keys"));
+ 
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #9003** (2026-12-21): perf(facade): retain and batch pinned Redis and Memcached replies (@romange)
-- **PR #9002** (2026-12-21): feat(core): allow raw ASCII string values for large blob workloads (@romange)
-- **PR #9001** (2026-12-20): feat(facade): configure the minimum TCP retransmission timeout on Linux (@romange)
-- **PR #8996** (2026-12-21): Implement slot migration pause (@BorysTheDev)
-- **PR #8995** (2026-12-21): feat: add PAUSE into slot migration config (@BorysTheDev)
-- **PR #8991** (closed): chore(helm-chart): update to v2.0.9 (@github-actions[bot])
+- **PR #9025** (2026-12-25): test(stream): do not let a host stall fail XReadGroupBlockWakeOnInvalidatedStream (@romange)
+- **PR #9019** (2026-12-25): fix(ACL): Fix unexpected namespace changes (@abhijat)
+- **PR #9018** (closed): fix(ACL): Evict user connections after rule update (@abhijat)
+- **PR #9016** (2026-12-23): backport(v2.2): More metrics about file growth + cancellation tracking (@dranikpg)
+- **PR #9015** (2026-12-23): fix(tiering): More metrics about file growth + cancellation tracking (@dranikpg)
+- **PR #9014** (2026-12-24): fix(json): handle nested and repeated matches of recursive paths (@vyavdoshenko)
 
 ---
 
@@ -2571,73 +2704,37 @@ Signed-off-by: Roman Gershman <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. facade): configure the minimum TCP retransmission timeout on Linux
+## X. ACL): Fix unexpected namespace changes
 
 **RULE**:
-When implementing operations in `src/facade/dragonfly_listener.cc`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dragonflydb/dragonfly. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/namespaces.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dragonflydb/dragonfly. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d5530cfc`: facade): configure the minimum TCP retransmission timeout on Linux. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6f780612`: ACL): Fix unexpected namespace changes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/facade/dragonfly_listener.cc`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/namespaces.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-ABSL_FLAG(
-    uint32_t, tcp_rto_min_us, 0,
-    "Minimum TCP retransmission timeout in microseconds on Linux. Zero keeps the OS default.");
-  sockaddr_storage addr;
-  socklen_t len = sizeof(addr);
-  if (getsockname(fd, reinterpret_cast<sockaddr*>(&addr), &len) < 0) {
-    return error_code(errno, system_category());
-  }
-  if (addr.ss_family != AF_INET && addr.ss_family != AF_INET6) {
-    return {};
-  }
+`ACL SETUSER` preserves the user's namespace when you omit `NAMESPACE:`. An empty name
+(`NAMESPACE:`) moves the user back to the default namespace. Changing the namespace closes the
+user's existing connections so that the next authentication selects the new namespace.
 
-#ifdef TCP_DEFER_ACCEPT
-  if (absl::GetFlag(FLAGS_enable_tcp_defer_accept)) {
-    // Avoid allocating a connection fiber for clients that disconnect without sending data.
-    static constexpr int kDeferAcceptTimeoutSec = 1;
-    if (setsockopt(fd, IPPROTO_TCP, TCP_DEFER_ACCEPT, &kDeferAcceptTimeoutSec,
-                   sizeof(kDeferAcceptTimeoutSec)) < 0) {
-      LOG(WARNING) << "Could not set TCP_DEFER_ACCEPT " << SafeErrorMessage(errno);
-  if (!ConfigureKeepAlive(fd)) {
-    LOG(WARNING) << "Could not configure keep alive " << SafeErrorMessage(errno);
-  }
-  const uint32_t rto_min_us = absl::GetFlag(FLAGS_tcp_rto_min_us);
-  if (rto_min_us != 0 &&
-      setsockopt(fd, IPPROTO_TCP, kTcpRtoMinUs, &rto_min_us, sizeof(rto_min_us)) < 0) {
-    LOG(WARNING) << "Could not set TCP_RTO_MIN_US=
+`ACL SAVE` stores namespace names as single tokens. It rejects names containing a space or line
+feed, or ending in a carriage return.
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-#ifdef TCP_DEFER_ACCEPT  // TCP_DEFER_ACCEPT is only for Linux, and defined by Linux OS-Kernel
-  if (GetFlag(FLAGS_enable_tcp_defer_accept)) {
-    sockaddr_storage addr;
-    socklen_t len = sizeof(addr);
-    // TCP_DEFER_ACCEPT is only applicable to TCP (IPv4/IPv6) sockets, not Unix domain sockets
-    // (UDS).
-    if (getsockname(fd, reinterpret_cast<sockaddr*>(&addr), &len) == 0 &&
-        (addr.ss_family == AF_INET || addr.ss_family == AF_INET6)) {
-      // Instruct the kernel to defer waking up accept() until actual payload data arrives,
-      // with a timeout of 1 second.
-      // This provides a kernel-level shield against "Pure Zombie" storms - where malicious or
-      // misconfigured clients complete the TCP 3-way handshake but never send data (or immediately
-      // send FIN/RST). The kernel will silently clean up these empty connections without
-      // consuming Dragonfly fibers or OpenSSL memory.
-      // This imposes zero latency penalty on well-behaved clients, as the kernel instantly
-      // yields the connection to user-space the moment their first byte (e.g., TLS ClientHello
-      // or RESP command) arrives.
-      static constexpr int kDeferAcceptTimeoutSec = 
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d5530cfc` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6f780612` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

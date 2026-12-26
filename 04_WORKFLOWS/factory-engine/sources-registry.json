@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-26T05:35:01.275Z",
-    "lastVerified": "2026-12-26T05:35:01.275Z",
+    "lastChecked": "2026-12-26T05:51:01.562Z",
+    "lastVerified": "2026-12-26T05:51:01.562Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -131,9 +131,9 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-26T04:49:49.129Z",
+    "lastChecked": "2026-12-26T05:50:52.900Z",
     "revisionIdentifier": "a397b067",
-    "lastVerified": "2026-12-26T04:49:49.129Z"
+    "lastVerified": "2026-12-26T05:50:52.900Z"
   },
   "sxyazi-yazi": {
     "name": "sxyazi/yazi",
@@ -349,9 +349,9 @@
   "nginx-kubernetes-ingress": {
     "name": "kubernetes-ingress",
     "officialUrl": "https://github.com/nginx/kubernetes-ingress",
-    "lastChecked": "2026-12-24T22:33:14.737Z",
+    "lastChecked": "2026-12-26T05:50:45.460Z",
     "revisionIdentifier": "f1832325",
-    "lastVerified": "2026-12-24T22:33:14.737Z"
+    "lastVerified": "2026-12-26T05:50:45.460Z"
   },
   "openziti-zrok": {
     "name": "zrok",
@@ -1644,9 +1644,9 @@
   "sigstore-cosign": {
     "name": "cosign",
     "officialUrl": "https://github.com/sigstore/cosign",
-    "lastChecked": "2026-12-25T22:31:34.545Z",
+    "lastChecked": "2026-12-26T05:50:47.936Z",
     "revisionIdentifier": "f3f035b9",
-    "lastVerified": "2026-12-25T22:31:34.545Z"
+    "lastVerified": "2026-12-26T05:50:47.936Z"
   },
   "langchain4j-langchain4j": {
     "name": "langchain4j/langchain4j",
@@ -3899,9 +3899,9 @@
   "timvisee-ffsend": {
     "name": "ffsend",
     "officialUrl": "https://github.com/timvisee/ffsend",
-    "lastChecked": "2026-12-24T06:17:56.786Z",
+    "lastChecked": "2026-12-26T05:50:37.873Z",
     "revisionIdentifier": "a6d489e4",
-    "lastVerified": "2026-12-24T06:17:56.786Z"
+    "lastVerified": "2026-12-26T05:50:37.873Z"
   },
   "hf-meta-llama-meta-llama-3-8b": {
     "name": "meta-llama/Meta-Llama-3-8B",
@@ -6569,14 +6569,14 @@
     "officialUrl": "https://github.com/dragonflydb/dragonfly",
     "sourceType": "github",
     "technology": "C++",
-    "lastChecked": "2026-12-24T19:56:56.882Z",
-    "lastVerified": "2026-12-24T19:56:56.882Z",
+    "lastChecked": "2026-12-26T05:50:54.589Z",
+    "lastVerified": "2026-12-26T05:50:54.589Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dragonflydb-dragonfly",
-    "contentHash": "608fa44155e3dcc275f6d0283016f3bdc418f98bf5831d364c2b524f4246ba0b",
+    "contentHash": "4d85e1addf416cac9111ef998e950b85af1153a0b5497c210af10880469e1a72",
     "promotedRulesCount": 1,
-    "recentFixesCount": 3,
+    "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -10341,5 +10341,19 @@
     "lastChecked": "2026-12-26T05:34:46.301Z",
     "revisionIdentifier": "494a3635",
     "lastVerified": "2026-12-26T05:34:46.301Z"
+  },
+  "scrapy-plugins-scrapy-zyte-api": {
+    "name": "scrapy-zyte-api",
+    "officialUrl": "https://github.com/scrapy-plugins/scrapy-zyte-api",
+    "lastChecked": "2026-12-26T05:50:40.387Z",
+    "revisionIdentifier": "4ac4958b",
+    "lastVerified": "2026-12-26T05:50:40.387Z"
+  },
+  "krzysztofzablocki-inject": {
+    "name": "Inject",
+    "officialUrl": "https://github.com/krzysztofzablocki/Inject",
+    "lastChecked": "2026-12-26T05:50:42.855Z",
+    "revisionIdentifier": "67e3ee9a",
+    "lastVerified": "2026-12-26T05:50:42.855Z"
   }
 }

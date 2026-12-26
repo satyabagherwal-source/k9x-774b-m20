@@ -4,24 +4,24 @@
 {
   "source_repository": "dragonflydb/dragonfly",
   "source_url": "https://github.com/dragonflydb/dragonfly",
-  "source_version": "36209d8a",
+  "source_version": "6f31e445",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-02T03:43:36.660Z",
+  "timestamp": "2026-12-26T05:50:57.715Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-dragonflydb-dragonfly",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [dragonflydb/dragonfly](https://github.com/dragonflydb/dragonfly) (Revision: `36209d8a`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-02T03:43:36.660Z`  
+> **Provenance**: Harvested from [dragonflydb/dragonfly](https://github.com/dragonflydb/dragonfly) (Revision: `6f31e445`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-26T05:50:57.715Z`  
 > **Learning ID**: `learn-github-dragonflydb-dragonfly`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain A (Human & Need Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 52%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence), I (Content & Information Intelligence)
+- **Confidence Rating**: 58%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from dragonflydb/dragonfly:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dragonflydb-dragonfly-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dragonflydb/dragonfly](https://github.com/dragonflydb/dragonfly))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T03:43:35.300Z  
+> **Harvest Timestamp**: 2026-12-26T05:50:54.589Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A modern replacement for Redis and Memcached
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 31978 stars
+- **Stars / Engagement**: 32098 stars
 
 ---
 
@@ -1159,6 +1159,8 @@ namespace tiering {
 struct TieredCoolRecord;
 }
 
+enum class TieringHint : uint8_t { kDefault, kCold, kCool };
+
 constexpr unsigned kEncodingIntSet = 0;
 constexpr unsigned kEncodingStrMap2 = 2;  // for set/map encodings of strings using DenseSet
 constexpr unsigned kEncodingQL2 = 1;
@@ -1485,7 +1487,7 @@ class CompactObj {
   void ReserveString(size_t size);
   void AppendString(std::string_view str);
 
-  // Will set this to hold OBJ_JSON, after that it is safe to c
+ 
 ```
 
 ### Core Architecture Module: `src/core/cuckoo.h`
@@ -2314,11 +2316,11 @@ class Segment {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #8889** (2026-11-28): **bugs found while fixing the HTTP API close crash**
-  *Symptoms*: will be fixed by https://github.com/dragonflydb/dragonfly/pull/8886 None of these are fixed by the HTTP API close fix (`BUG_HTTP_API_CONNECTION_CLOSE.md`). Line numbers are at `d05b8842a`. HTTP entries need `--expose_http_api`. Entry 1 is likely security-relevant: report it privately, not in a public issue.  ## 1. HTTP: interrupting a connection's first request aborts the server  - **Impact:** process abort (SIGABRT), in Release builds too. On SIGTERM or SHUTDOWN the   save-on-shutdown snapshot is lost. Any `/api` caller allowed a blocking read can arm it. - **Repro:** send `["BLPOP","q","0"]` (or `["XREAD","BLOCK","0","STREAMS","s","$"]`) as the first   request of a new HTTP connection. While it blocks, run CLIENT KILL or SHUTDOWN, or send SIGTERM:   `http_handler.cc:297] Check failed: socket_->IsOpen()`. As the second request on a keep-alive   connection, it survived CLIENT KILL. - **Cause:** the HTTP branch passes the protocol-detection bytes to helio's   `HttpConnection::ParseFromBuffer()`, which runs complete requests inline and ignores their   errors. `HandleRequests()` then CHECKs the socket that was shut down meanwhile. On shutdown, the   abort comes before `ServerFamily::Shutdown()` saves. - **Fix:** call `http_conn.HandleRequests()` only if the socket is open and the connection isn't   closing. In helio, return on a closed socket instead of CHECK-failing.  ## 2. HTTP: blocking commands outlive a client disconnect and later consume data  - **Impact:** silent data los
+- **Issue #8951** (2026-12-07): **Memory freed inside transparent huge pages isn't returned to the OS: host memory stays high while RSS drops; MEMORY DEFRAGMENT/DECOMMIT make the gap bigger**
+  *Symptoms*: **Describe the bug** On Linux with transparent huge pages (THP) available (`madvise` or `always`), memory freed by Dragonfly is mostly **not returned to the OS**, even though `used_memory` and `used_memory_rss` both go down. After deleting ~60% of the keys, Dragonfly reports `used_memory_rss` = 1378 MiB while the host still has ~2063 MiB allocated to the process, so **~685 MiB is invisible to RSS**. `MEMORY DEFRAGMENT` and `MEMORY DECOMMIT` lower RSS further but return nothing, which grows the invisible part to ~880 MiB.  With `MIMALLOC_ALLOW_THP=0` the same workload returns the memory as expected (invisible part stays ~20–30 MiB, close to measurement noise).  Cause, as far as we can tell: - mimalloc marks all of Dragonfly's arenas `MADV_HUGEPAGE`; in our test ~1.8 GiB of a 2 GiB heap was in huge pages (`AnonHugePages`). - Dragonfly sets `mi_option_purge_delay = 0` (`src/server/dfly_main.cc`), so mimalloc purges each freed range immediately with `MADV_DONTNEED`, at 64 KiB granularity, i.e. **parts of 2 MiB huge pages**. - Partly unmapped huge pages are split lazily (`thp_deferred_split_page`): the freed sub-pages stay allocated and charged to the cgroup but no longer count in RSS. - With the default `khugepaged/max_ptes_none = 511`, khugepaged later **re-collapses** those blocks into full huge pages around the remaining live data, so the memory comes back into RSS and becomes permanent (it can no longer be reclaimed).  Consequences: - Container memory keeps growing with each 
 
-- **Issue #8818** (2026-12-01): **SORT/SORT_RO: BY and GET pattern keys bypass cluster slot checks**
-  *Symptoms*: ### Describe the bug  In cluster mode, keys built from `SORT`/`SORT_RO` `BY` and `GET` patterns are never checked against slots. Only the sorted key and the `STORE` destination go through the CROSSSLOT/MOVED checks. Pattern keys are derived from the data and are read on all shards outside the transaction (`FetchGetPatternValues`, `PopulateSortEntriesFromByPattern` in `generic_family.cc`). As a result, pattern keys can be:  - in a different slot than the sorted key: no CROSSSLOT error; - in a slot owned by another node: no MOVED, and SORT silently uses local missing or stale data; - in a migrating slot: not covered by the migration finalization pause (#8817).  ### To reproduce  `--cluster_mode=yes`, one node owns all slots (`{x}` is slot 16287, `{y}` is slot 12222):  ``` > RPUSH {x}list 1 2 > MSET {y}obj_1 one {y}obj_2 two {y}w_1 2 {y}w_2 1 > MGET {x}list {y}obj_1 (error) CROSSSLOT Keys in request don't hash to the same slot > SORT {x}list BY nosort GET {y}obj_* 1) "one" 2) "two" > SORT {x}list BY {y}w_* GET # 1) "2" 2) "1" ```  Then assign slot 12222 to another node:  ``` > GET {y}obj_1 (error) MOVED 12222 127.0.0.1:1 > SORT {x}list BY nosort GET {y}obj_* 1) "" 2) "" > SORT {x}list BY {y}w_* GET #     # weights silently read as 0 1) "1" 2) "2" ```  ### Expected behavior  Same as Redis 7.4+ ([docs](https://redis.io/docs/latest/commands/sort/#restrictions-for-using-external-keys)): in cluster mode, a `BY` pattern containing `*` or a `GET` pattern other than `#` is allowed only 
+- **Issue #8944** (2026-12-08): **Client tracking table (client_tracking_map_) grows without bound on reads of missing keys; eviction removes all data but cannot free it**
+  *Symptoms*: **Describe the bug** With `CLIENT TRACKING` enabled (default or OPTIN mode, e.g. rueidis client-side caching), every tracked read of a key that **does not exist** adds an entry to `DbSlice::client_tracking_map_` via `TrackKey()`. If that key is never written afterwards, the entry is never removed: entries are only erased in `QueueInvalidationTrackingMessageAtomic()` (key modified/expired/evicted) or by `FlushDb()`. Closing the connection, `CLIENT TRACKING OFF` and `DEL` of the missing key don't free it. There's no size limit in `TrackKey()`.  The map is allocated from the shard's memory resource, so it counts toward `used_memory`, but eviction only removes data keys. Under `cache_mode`, once tracking memory pushes `used_memory` past `maxmemory`, Dragonfly evicts **every** key, `used_memory` stays above the limit, and all writes fail with OOM. Since writes are the only thing that clears entries for missing keys, the instance stays stuck until restart or `FLUSHALL`.  Redis/Valkey bound this with `tracking-table-max-keys` (default 1,000,000, present since tracking shipped in Redis 6.0): when exceeded, entries are invalidated and dropped. Dragonfly has no equivalent.  In production (v1.39.0, `maxmemory` 6.4 GiB, rueidis with client-side caching) we saw `used_memory` stuck at ~5.8 GiB with only ~20–70K keys for ~24h, rejecting all writes until we restarted.  Related: #8563 fixed the same removal path (`QueueInvalidationTrackingMessageAtomic`) for expiry/eviction, where the lookup 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2335,312 +2337,343 @@ class Segment {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `76691efa` (2026-12-01)
-**Commit Message**: fix(lua): grow the Lua stack for nested redis.call replies (#8905)
+### Incident Patch 1: `6f780612` (2026-12-25)
+**Commit Message**: fix(ACL): Fix unexpected namespace changes (#9019)
 
-redis.call built a table for every nesting level of a reply without checking the Lua stack, so a
-reply nested deeper than the slots Lua guarantees to C functions wrote past the end of the stack
-block (a JSON document 46 levels deep read with JSON.RESP from a script was enough). The
-translator now grows the stack for each nested table. When the stack cannot grow any more, the
-rest of the reply is dropped, and redis.call raises (redis.pcall returns) "ERR reached lua stack
-limit", the error script results already get for tables nested too deep.
+Consider the following sequence of commands:
 
-Signed-off-by: Volodymyr Yavdoshenko <[REDACTED_EMAIL]>
+SET foo default-data
+ACL SETUSER alice ON >pass NAMESPACE:ns1 +@all ~*
 
-**File**: `src/core/interpreter.cc` (modified, +20/-0)
+AUTH alice pass
+SET foo ns1-data
+GET foo
+
+This returns ns1-data.
+
+ACL SETUSER alice +get
+
+This unexpectedly moved alice to the default namespace, even though no
+namespace was mentioned in the command. This is because the namespace
+string had default value of empty string, and empty string means a
+default namespace! So when Upsert and then Update was run on the user,
+the namespace got moved to default.
+
+As a result:
+
+AUTH alice pass
+GET foo
+
+This returned "default-data" whereas we would have expected alice to
+remain in ns1 and get ns1-data.
+
+The fix is to represent the namespace update with an optional, where the
+nullopt value represents "no change".
+
+Signed-off-by: Abhijat Malviya <[REDACTED_EMAIL]>
+
+**File**: `docs/namespaces.md` (modified, +7/-0)
 ```diff
-@@ -201,6 +201,11 @@ class RedisTranslator : public ObjectExplorer {
+@@ -42,6 +42,13 @@ ACL SETUSER user1 NAMESPACE:namespace1 ON >user_pass +@all ~*
  
-   bool HasError();
+ This sets / creates user `user`, using password `user_pass`, using namespace `namespace1`.
  
-+  // Whether the reply nests deeper than the lua stack can grow, so it can't be translated.
-+  bool TooDeep() const {
-+    return too_deep_;
-+  }
++`ACL SETUSER` preserves the user's namespace when you omit `NAMESPACE:`. An empty name
++(`NAMESPACE:`) moves the user back to the default namespace. Changing the namespace closes the
++user's existing connections so that the next authentication selects the new namespace.
 +
-  private:
-   void ArrayPre() {
-   }
-@@ -213,6 +218,7 @@ class RedisTranslator : public ObjectExplorer {
- 
-   lua_State* lua_;
-   bool has_error_{false};
-+  bool too_deep_{false};
-   // Keep nesting indices inline to avoid a heap allocation for each shallow redis.call array reply.
-   absl::InlinedVector<unsigned, 4> array_index_;
- };
-@@ -273,12 +279,19 @@ void RedisTranslator::OnError(std::string_view str) {
- }
- 
- void RedisTranslator::OnArrayStart(unsigned len) {
-+  // The table and its next element take slots beyond those lua guarantees to C functions.
-+  if (too_deep_ || !lua_checkstack(lua_, 2)) {
-+    too_deep_ = true;
-+    return;
-+  }
-   ArrayPre();
-   lua_createtable(lua_, len, 0);
-   array_index_.push_back(1);
- }
- 
- void RedisTranslator::OnArrayEnd() {
-+  if (too_deep_)
-+    return;
-   CHECK(!array_index_.empty());
-   DCHECK(lua_istable(lua_, -1));
- 
-@@ -1419,6 +1432,7 @@ bool Interpreter::CallRedisFunction(CallArgs::Type call_type, ObjectExplorer* ex
-     explorer = &*translator;
-   }
- 
-+  int top = lua_gettop(lua_);
-   cmd_depth_++;
-   redis_func_(CallArgs{&backed_args_, explorer, call_type, &raise_error});
-   cmd_depth_--;
-@@ -1428,6 +1442,12 @@ bool Interpreter::CallRedisFunction(CallArgs::Type call_type, ObjectExplorer* ex
-   if (!translator)
-     return true;
- 
-+  // Replace the part of the reply that fit on the stack with the error.
-+  if (translator->TooDeep()) {
-+    lua_settop(lua_, top);
-+    translator->OnError(kReplyDepthError);
-+  }
++`ACL SAVE` stores namespace names as single tokens. It rejects names containing a space or line
++feed, or ending in a carriage return.
 +
-   // Raise error for regular 'call' command if needed.
-   if (raise_error && translator->HasError()) {
-     // error is already on top of stack
+ For more examples check out `tests/dragonfly/acl_family_test.py` - specifically the
+ `test_namespaces` function.
+ 
 ```
 
-**File**: `src/core/interpreter_test.cc` (modified, +21/-0)
+**File**: `src/server/acl/acl_family.cc` (modified, +27/-11)
 ```diff
-@@ -486,6 +486,27 @@ TEST_F(InterpreterTest, CallArray) {
-   intptr_.SetRedisFunc(cb);
-   EXPECT_TRUE(Execute("local var = redis.call(''); return {type(var), var}"));
-   EXPECT_EQ("[str(table) [[[bool(0) str(s2)]] i(42)]]", ser_.res);
-+
-+  // Deep replies take more lua stack than lua guarantees to C functions.
-+  int depth = 5000;
-+  intptr_.SetRedisFunc([&depth](auto ca) {
-+    for (int i = 0; i < depth; ++i)
-+      ca.translator->OnArrayStart(1);
-+    ca.translator->OnInt(1);
-+    for (int i = 0; i < depth; ++i)
-+      ca.translator->OnArrayEnd();
-+  });
-+  EXPECT_TRUE(Execute(
-+      "local r, d = redis.call(''), 0; while type(r) == 'table' do d = d + 1; r = r[1] end; "
-+      "return d"));
-+  EXPECT_EQ("i(5000)", ser_.res);
-+
-+  // Past the most the stack can grow, the script gets an error instead.
-+  depth = 10000;
-+  EXPECT_TRUE(Execute("return redis.pcall('')"));
-+  EXPECT_EQ("err(ERR reached lua stack limit)", ser_.res);
-+  EXPECT_FALSE(Execute("return redis.call('')"));
-+  EXPECT_THAT(error_, testing::HasSubstr("reached lua stack limit"));
+@@ -22,7 +22,6 @@
+ #include "absl/container/flat_hash_map.h"
+ #include "absl/container/flat_hash_set.h"
+ #include "absl/flags/commandlineflag.h"
+-#include "absl/numeric/bits.h"
+ #include "absl/strings/ascii.h"
+ #include "absl/strings/escaping.h"
+ #include "absl/strings/match.h"
+@@ -243,6 +242,11 @@ string DbToString(size_t db) {
+   return db == kAllDbs ? "all" : absl::StrCat(db);
  }
  
- TEST_F(InterpreterTest, ArgKeys) {
-```
-
----
-
-### Incident Patch 2: `36209d8a` (2026-12-01)
-**Commit Message**: fix(acl): read default user credentials last when creating a connection (#8853)
-
-Signed-off-by: Kostas Kyrimis <[REDACTED_EMAIL]>
-
-**File**: `src/server/acl/acl_commands_def.h` (modified, +3/-0)
-```diff
-@@ -116,6 +116,9 @@ struct UserCredentials {
-   AclPubSub pub_sub;
-   std::string ns;
-   size_t db{0};
-+
-+  // The user is active and needs no password.
-+  bool nopass{false};
- };
- 
- }  // namespace dfly::acl
-```
-
-**File**: `src/server/acl/user_registry.cc` (modified, +4/-2)
-```diff
-@@ -95,8 +95,10 @@ UserCredentials UserRegistry::GetCredentials(std::string_view username) const {
-     return {};
-   }
-   auto& user = it->second;
--  return {user.AclCategory(), user.AclCommands(), user.Keys(),
--          user.PubSub(),      user.Namespace(),   user.Db()};
-+  UserCredentials cred{user.AclCategory(), user.AclCommands(), user.Keys(),
-+                       user.PubSub(),      user.Namespace(),   user.Db()};
-+  cred.nopass = user.IsActive() && user.HasPassword("");
-+  return cred;
- }
- 
- bool UserRegistry::IsUserActive(std::string_view username) const {
-```
-
-**File**: `src/server/main_service.cc` (modified, +13/-8)
-```diff
-@@ -1897,17 +1897,20 @@ bool RequirePrivilegedAuth() {
-   return !GetFlag(FLAGS_admin_nopass);
- }
- 
--// Whether a client connection that starts as the default user must authenticate first.
--static bool DefaultUserRequiresAuth(const acl::UserRegistry& registry) {
-+// Whether a client connection that starts as the default user, with `cred`, must authenticate.
-+static bool DefaultUserRequiresAuth(const acl::UserCredentials& cred) {
-   // External auth must gate connections even if the default user is nopass.
--  return acl::AuthValidator::IsEnabled() || !registry.AuthUser("default", "");
-+  return acl::AuthValidator::IsEnabled() || !cred.nopass;
- }
- 
- facade::ConnectionContext* Service::CreateContext(facade::Connection* owner) {
--  auto cred = user_registry_.GetCredentials("default");
--  ConnectionContext* res = new ConnectionContext{owner, std::move(cred)};
-+  ConnectionContext* res = new ConnectionContext{owner, {}};
-   res->ns = &namespaces->GetOrInsert("");
- 
-+  // Read last, in one snapshot: no yield until the caller installs the context, so ACL updates
-+  // cannot miss it.
-+  auto cred = user_registry_.GetCredentials("default");
-+
-   if (owner->socket()->IsUDS()) {
-     res->req_auth = false;
-     res->skip_acl_validation = true;
-@@ -1920,9 +1923,10 @@ facade::ConnectionContext* Service::CreateContext(facade::Connection* owner) {
-       res->req_auth = false;
-       res->authenticated = true;  // Automatically authenticated for Memcached protocol
-     } else {
--      res->req_auth = DefaultUserRequiresAuth(user_registry_);
-+      res->req_auth = DefaultUserRequiresAuth(cred);
-     }
-   }
-+  res->SetAclCredentials(std::move(cred));
- 
-   return res;
- }
-@@ -2000,16 +2004,17 @@ void Service::Reset(CmdArgParser, CommandContext* cmd_cntx) {
- 
-   // Restore the default-user ACL identity, matching a freshly created connection.
-   const auto* registry = ServerState::tlocal()->user_registry;
--  cntx->SetAclCredentials(registry->GetCredentials("default"));
-   cntx->authed_username = "default";
-   cntx->ns = &namespaces->GetOrInsert("");
-+  auto cred = registry->GetCredentials("default");
-   cntx->authenticated = false;
-   cntx->auth_expires_at = std::chrono::steady_clock::time_point::max();
- 
-   // Like Valkey, the default user's current password decides if the connection must authenticate.
-   const facade::Connection* owner = cntx->conn();
-   if (!owner->IsPrivileged() && !owner->socket()->IsUDS())
--    cntx->req_auth = DefaultUserRequiresAuth(*registry);
-+    cntx->req_auth = DefaultUserRequiresAuth(cred);
-+  cntx->SetAclCredentials(std::move(cred));
- 
-   rb->SendSimpleString("RESET");
- }
-```
-
----
-
-### Incident Patch 3: `40cb071b` (2026-12-01)
-**Commit Message**: fix(acl): recheck the default user password on RESET (#8852)
-
-Signed-off-by: Kostas Kyrimis <[REDACTED_EMAIL]>
-
-**File**: `src/server/main_service.cc` (modified, +12/-2)
-```diff
-@@ -1897,6 +1897,12 @@ bool RequirePrivilegedAuth() {
-   return !GetFlag(FLAGS_admin_nopass);
- }
- 
-+// Whether a client connection that starts as the default user must authenticate first.
-+static bool DefaultUserRequiresAuth(const acl::UserRegistry& registry) {
-+  // External auth must gate connections even if the default user is nopass.
-+  return acl::AuthValidator::IsEnabled() || !registry.AuthUser("default", "");
++// Default namespace is represented as empty string
++string NamespaceToString(string_view ns, bool for_acl_save) {
++  return ns.empty() ? "" : absl::StrCat(for_acl_save ? " NAMESPACE:" : " namespace:", ns);
 +}
 +
- facade::ConnectionContext* Service::CreateContext(facade::Connection* owner) {
-   auto cred = user_registry_.GetCredentials("default");
-   ConnectionContext* res = new ConnectionContext{owner, std::move(cred)};
-@@ -1914,8 +1920,7 @@ facade::ConnectionContext* Service::CreateContext(facade::Connection* owner) {
-       res->req_auth = false;
-       res->authenticated = true;  // Automatically authenticated for Memcached protocol
-     } else {
--      // External auth must gate connections even if the default user is nopass.
--      res->req_auth = acl::AuthValidator::IsEnabled() || !user_registry_.AuthUser("default", "");
-+      res->req_auth = DefaultUserRequiresAuth(user_registry_);
-     }
+ string CategoryRuleToString(uint32_t category, Sign sign) {
+   string_view name = category == ALL ? "all" : kCategoryNames[absl::countr_zero(category)];
+   return absl::StrCat(SignPrefix(sign), "@", absl::AsciiStrToLower(name));
+@@ -280,15 +284,16 @@ string CommandRulesToString(const User& user, const RevCommandsIndexStore& famil
+ 
+ // Serializes the user to a rule line. The ACL file format has upper-case keywords and full
+ // password hashes, the ACL LIST format lower-case keywords and truncated hashes.
+-string UserToString(string_view username, const User& user, bool file_format,
++string UserToString(string_view username, const User& user, bool for_acl_save,
+                     const RevCommandsIndexStore& family_commands) {
+   string_view status =
+-      user.IsActive() ? (file_format ? "ON" : "on") : (file_format ? "OFF" : "off");
++      user.IsActive() ? (for_acl_save ? "ON" : "on") : (for_acl_save ? "OFF" : "off");
+   const string keys = KeysToString(user.Keys());
+-  return absl::StrCat(file_format ? "USER " : "user ", username, " ", status, " ",
+-                      PasswordsToString(user, file_format), keys, keys.empty() ? "" : " ",
++  return absl::StrCat(for_acl_save ? "USER " : "user ", username, " ", status, " ",
++                      PasswordsToString(user, for_acl_save), keys, keys.empty() ? "" : " ",
+                       ChannelsToString(user.PubSub()), " ",
+-                      CommandRulesToString(user, family_commands), " $", DbToString(user.Db()));
++                      CommandRulesToString(user, family_commands), " $", DbToString(user.Db()),
++                      NamespaceToString(user.Namespace(), for_acl_save));
+ }
+ 
+ string_view ReasonName(AclLog::Reason reason) {
+@@ -340,7 +345,7 @@ void AclFamily::List(CmdArgParser parser, CommandContext* cmd_cntx) {
+   auto* rb = GetRedisReplyBuilder(cmd_cntx);
+   rb->StartArray(reg.registry.size());
+   for (const auto& [username, user] : reg.registry)
+-    rb->SendSimpleString(UserToString(username, user, false, family_commands_));
++    rb->SendBulkString(UserToString(username, user, false, family_commands_));
+ }
+ 
+ void AclFamily::StreamUpdatesToConnections(
+@@ -413,6 +418,7 @@ void AclFamily::SetUser(CmdArgParser parser, CommandContext* cmd_cntx) {
+     return cmd_cntx->SendError(*error);
+ 
+   auto& update = get<User::UpdateRequest>(req);
++  const bool namespace_changed = exists && update.ns && *update.ns != it->second.Namespace();
+   const bool reset_channels = update.reset_channels;
+   const User& user = UpsertUser(username, std::move(update), &reg.registry);
+ 
+@@ -421,7 +427,9 @@ void AclFamily::SetUser(CmdArgParser parser, CommandContext* cmd_cntx) {
+   if (!exists)
+     return;
+ 
+-  if (reset_channels)
++  // Namespace is set during auth step, it cannot be updated by StreamUpdatesToConnections, so evict
++  // connections for old namespaces if any.
++  if (namespace_changed || reset_channels)
+     EvictConnections(
+         [username](const ConnectionContext& cntx) { return cntx.authed_username == username; });
+   else
+@@ -457,8 +465,13 @@ void AclFamily::Save(CmdArgParser parser, CommandContext* cmd_cntx) {
+   string contents;
+   {
+     const auto reg = registry_->GetRegistryWithLock();
+-    for (const auto& [username, user] : reg.registry)
++    for (const auto& [username, user] : reg.registry) {
++      // The ACL file stores each namespace as a single unquoted token at the end of a line.
++      const auto& ns = user.Namespace();
++      if (ns.find_first_of(" \n") != string::npos || ns.ends_with('\r'))
++        return cmd_cntx->SendError("Cannot save namespace name in ACL file");
+       absl::StrAppend(&contents, UserToString(username, user, true, family_commands_), "\n");
++    }
    }
  
-@@ -2001,6 +2006,11 @@ void Service::Reset(CmdArgParser, CommandContext* cmd_cntx) {
-   cntx->authenticated = false;
-   cntx->auth_expires_at = std::chrono::steady_clock::time_point::max();
+   // Written next to the aclfile and renamed over it, so a reader never sees a partial file.
+@@ -531,9 +544,12 @@ GenericError AclFamily::ParseAclFile(string_view path, UserRequests* requests) c
  
-+  // Like Valkey, the default user's current password decides if the connection must authenticate.
-+  const facade::Connection* owner = cntx->conn();
-+  if (!owner->IsPrivileged() && !owner->socket()->IsUDS())
-+    cntx->req_auth = DefaultUserRequiresAuth(*registry);
+ void AclFamily::AddUsers(UserRequests requests, UserRegistry::RegistryType* registry) {
+   for (auto& [username, req] : requests) {
+-    // Each record starts without commands, also when the file repeats a username.
+-    if (registry->contains(username))
++    // Each record starts without commands and in the default namespace, even for repeated users.
++    if (registry->contains(username)) {
+       req.updates.insert(req.updates.begin(), CategoryRule(Sign::MINUS, AL
+```
+
+**File**: `src/server/acl/user.cc` (modified, +2/-5)
+```diff
+@@ -84,7 +84,8 @@ void User::Update(UpdateRequest&& req) {
+ 
+   SetSelectDb(req.select_db);
+ 
+-  SetNamespace(req.ns);
++  if (req.ns)
++    namespace_ = std::move(*req.ns);
+ }
+ 
+ void User::SetPasswordHash(std::string_view password, bool is_hashed) {
+@@ -103,10 +104,6 @@ void User::UnsetPassword(std::string_view password) {
+   password_hashes_.erase(StringSHA256(password));
+ }
+ 
+-void User::SetNamespace(const std::string& ns) {
+-  namespace_ = ns;
+-}
+-
+ void User::SetSelectDb(std::optional<size_t> db) {
+   if (db) {
+     db_ = *db;
+```
+
+**File**: `src/server/acl/user.h` (modified, +3/-3)
+```diff
+@@ -80,7 +80,9 @@ class User final {
+ 
+     // DFLY specific
+     std::optional<size_t> select_db;
+-    std::string ns;
++    // if nullopt, the existing namespace is preserved
++    // if "", namespace is set to default ns
++    std::optional<std::string> ns;
+   };
+ 
+   using CategoryChange = uint32_t;
+@@ -176,8 +178,6 @@ class User final {
+   // For ACL pub/sub
+   void SetPubSub(std::vector<UpdatePubSub> pub_sub);
+ 
+-  void SetNamespace(const std::string& ns);
+-
+   void SetSelectDb(std::optional<size_t> db);
+ 
+   // Set NOPASS and remove all passwords
+```
+
+**File**: `tests/dragonfly/acl_family_test.py` (modified, +41/-6)
+```diff
+@@ -376,26 +376,33 @@ async def test_good_acl_file(df_factory, tmp_dir):
+ 
+     await client.execute_command("ACL SETUSER roy ON >mypass +@string +hset $1")
+     await client.execute_command("ACL SETUSER shahar >mypass +@set $2")
+-    await client.execute_command("ACL SETUSER vlad ~foo ~bar* +@string $3")
++    await client.execute_command("ACL SETUSER vlad ~foo ~bar* +@string $3 NAMESPACE:team")
++    vlad_rule = "user vlad off ~foo ~bar* resetchannels -@all +@string $3 namespace:TEAM"
+ 
+     result = await client.execute_command("ACL LIST")
+     assert 4 == len(result)
+     assert "user roy on #ea71c25a7a60224 resetchannels -@all +@string +hset $1" in result
+     assert "user shahar off #ea71c25a7a60224 resetchannels -@all +@set $2" in result
+-    assert "user vlad off ~foo ~bar* resetchannels -@all +@string $3" in result
++    assert vlad_rule in result
+     assert "user default on nopass ~* &* +@all $all" in result
+ 
+     result = await client.execute_command("ACL DELUSER shahar")
+     assert result == 1
+ 
+-    result = await client.execute_command("ACL SAVE")
++    await client.execute_command("ACL SAVE")
+ 
+-    result = await client.execute_command("ACL LOAD")
++    # A failed save must leave the previous file intact.
++    for name in ("two words", "two\nlines", "trailing\r"):
++        await client.execute_command("ACL", "SETUSER", "vlad", f"NAMESPACE:{name}")
++        with pytest.raises(redis.exceptions.ResponseError, match="Cannot save namespace"):
++            await client.execute_command("ACL SAVE")
 +
-   rb->SendSimpleString("RESET");
++    await client.execute_command("ACL LOAD")
+ 
+     result = await client.execute_command("ACL LIST")
+     assert 3 == len(result)
+     assert "user roy on #ea71c25a7a60224 resetchannels -@all +@string +hset $1" in result
+-    assert "user vlad off ~foo ~bar* resetchannels -@all +@string $3" in result
++    assert vlad_rule in result
+     assert "user default on nopass ~* &* +@all $all" in result
+ 
+ 
+@@ -472,9 +479,11 @@ async def connect(user):
+     moved_reader, moved_writer = await connect("moved")
+     gone_reader, gone_writer = await connect("gone")
+ 
++    # The last record for kept omits NAMESPACE, so it uses the default namespace.
+     with open(acl, "w") as f:
+         f.write(
+             "user default on nopass ~* +@all\n"
++            "user kept on >pass NAMESPACE:other ~* +@all\n"
+             "user kept on >pass ~* -@all +ping\n"
+             "user moved on >pass NAMESPACE:other ~* +@all\n"
+         )
+@@ -806,7 +815,33 @@ async def test_namespaces(df_server):
+ 
+     roman = df_server.client()
+     assert await roman.execute_command("AUTH roman roman_pass") == "OK"
+-    assert await roman.execute_command("GET foo") == None
++    assert await roman.execute_command("GET foo") is None
++
++    # An unrelated update must preserve the namespace for both existing and new connections.
++    client_id = await adi.client_id()
++    await admin.execute_command("ACL SETUSER adi +get")
++    async with df_server.client(username="adi", password="adi_pass") as fresh:
++        assert await fresh.get("foo") == "bar2"
++    await admin.execute_command("ACL SETUSER adi NAMESPACE:ns1")
++    assert await adi.client_id() == client_id
++
++    async def move_adi(client, namespace):
++        old_id = await client.client_id()
++        await admin.execute_command(f"ACL SETUSER adi NAMESPACE:{namespace}")
++
++        # SETUSER replies before disconnecting clients. Check the old ID in case of a reconnect.
++        @assert_eventually
++        async def disconnected():
++            assert all(int(c["id"]) != old_id for c in await admin.client_list())
++
++        await disconnected()
++
++    await move_adi(adi, "ns2")
++    async with df_server.client(username="adi", password="adi_pass") as moved:
++        assert await moved.get("foo") is None
++        await move_adi(moved, "")
++    async with df_server.client(username="adi", password="adi_pass") as restored:
++        assert await restored.get("foo") == "admin"
+ 
+ 
+ async def test_default_user_bug(df_server):
+```
+
+---
+
+### Incident Patch 2: `6f31e445` (2026-12-25)
+**Commit Message**: fix(cms): return error on wrong-type destination in CMS.MERGE (#8928)
+
+CmdMerge only checked write_result for KEY_NOTFOUND and INVALID_VALUE,
+falling through to SendOk() when FindMutable returned WRONG_TYPE.
+Forward any remaining non-OK write_result to SendError().
+
+Signed-off-by: aseeb shibin <[REDACTED_EMAIL]>
+
+**File**: `src/server/cms_family.cc` (modified, +3/-0)
+```diff
+@@ -495,6 +495,9 @@ void CmdMerge(CmdArgParser parser, CommandContext* cmd_cntx) {
+   if (write_result == OpStatus::INVALID_VALUE) {
+     return rb->SendError("CMS: dimension mismatch");
+   }
++  if (write_result != OpStatus::OK) {
++    return rb->SendError(write_result);
++  }
+   return rb->SendOk();
  }
  
 ```
 
-**File**: `src/server/multi_test.cc` (modified, +7/-0)
+**File**: `src/server/cms_family_test.cc` (modified, +4/-0)
 ```diff
-@@ -59,6 +59,13 @@ class MultiTest : public BaseFamilyTest {
-   MultiTest() : BaseFamilyTest() {
-     num_threads_ = kPoolThreadCount;
-   }
-+
-+  void SetUp() override {
-+    BaseFamilyTest::SetUp();
-+
-+    // RESET checks the default user's password, so the registry needs the nopass default user.
-+    TestInitAclFam();
-+  }
- };
+@@ -144,6 +144,10 @@ TEST_F(CmsFamilyTest, Merge) {
+   resp = Run("cms.merge noexist 1 A");
+   EXPECT_THAT(resp, ErrArg("CMS: key does not exist"));
  
- class ScriptJournalTest : public MultiTest, public testing::WithParamInterface<string_view> {
-```
-
-**File**: `tests/dragonfly/acl_family_test.py` (modified, +15/-0)
-```diff
-@@ -614,6 +614,21 @@ async def test_require_pass_with_acl_file_order(df_factory, tmp_dir):
-     assert await client.set("foo", "bar")
++  Run({"set", "wrong_type_dest", "foo"});
++  resp = Run("cms.merge wrong_type_dest 1 A");
++  EXPECT_THAT(resp, ErrArg("WRONGTYPE"));
++
+   resp = Run("cms.merge C 0 A");
+   EXPECT_THAT(resp, ErrArg("CMS: wrong number of keys"));
  
- 
-+async def test_acl_reset_requires_auth_after_default_password(df_factory):
-+    df = df_factory.create()
-+    df.start()
-+    client = aioredis.Redis(port=df.port, decode_responses=True, single_connection_client=True)
-+    assert await client.ping()
-+
-+    # Like Valkey, RESET checks the default user's current password.
-+    await client.execute_command("ACL SETUSER default resetpass >secret")
-+    assert await client.execute_command("RESET") == "RESET"
-+    with pytest.raises(redis.exceptions.AuthenticationError, match="Authentication required"):
-+        await client.get("foo")
-+
-+    await client.aclose()
-+
-+
- async def test_set_acl_file(async_client: aioredis.Redis, tmp_dir):
-     # Note the extra space below, it's intented to also check that we properly parse extra spaces
-     acl_file_content = "USER    roy ON #ea71c25a7a602246b4c39824b855678894a96f43bb9b71319c39700a1e045222 +@string +@fast +hset\nUSER john on nopass +@string"
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #8905** (2026-12-01): fix(lua): grow the Lua stack for nested redis.call replies (@vyavdoshenko)
-- **PR #8904** (2026-12-01): chore(cluster): simplify CmdSerializer (@kostasrim)
-- **PR #8902** (2026-11-30): fix(cluster): aggregate migrated container commands up to the chunk size (@kostasrim)
-- **PR #8901** (2026-11-30): fix: 2 crashes (@BorysTheDev)
-- **PR #8900** (2026-12-01): fix: reject cross-slot SORT BY/GET patterns in cluster mode (@BorysTheDev)
-- **PR #8899** (2026-12-01): feat: oahmap integration (@BorysTheDev)
+- **PR #9025** (2026-12-25): test(stream): do not let a host stall fail XReadGroupBlockWakeOnInvalidatedStream (@romange)
+- **PR #9019** (2026-12-25): fix(ACL): Fix unexpected namespace changes (@abhijat)
+- **PR #9018** (closed): fix(ACL): Evict user connections after rule update (@abhijat)
+- **PR #9016** (2026-12-23): backport(v2.2): More metrics about file growth + cancellation tracking (@dranikpg)
+- **PR #9015** (2026-12-23): fix(tiering): More metrics about file growth + cancellation tracking (@dranikpg)
+- **PR #9014** (2026-12-24): fix(json): handle nested and repeated matches of recursive paths (@vyavdoshenko)
 
 ---
 
@@ -2660,39 +2693,26 @@ Signed-off-by: Kostas Kyrimis <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. lua): grow the Lua stack for nested redis.call replies
+## X. ACL): Fix unexpected namespace changes
 
 **RULE**:
-When implementing operations in `src/core/interpreter.cc`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dragonflydb/dragonfly. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/namespaces.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dragonflydb/dragonfly. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `76691efa`: lua): grow the Lua stack for nested redis.call replies. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6f780612`: ACL): Fix unexpected namespace changes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/core/interpreter.cc`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/namespaces.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-  // Whether the reply nests deeper than the lua stack can grow, so it can't be translated.
-  bool TooDeep() const {
-    return too_deep_;
-  }
+`ACL SETUSER` preserves the user's namespace when you omit `NAMESPACE:`. An empty name
+(`NAMESPACE:`) moves the user back to the default namespace. Changing the namespace closes the
+user's existing connections so that the next authentication selects the new namespace.
 
-  bool too_deep_{false};
-  // The table and its next element take slots beyond those lua guarantees to C functions.
-  if (too_deep_ || !lua_checkstack(lua_, 2)) {
-    too_deep_ = true;
-    return;
-  }
-  if (too_deep_)
-    return;
-  int top = lua_gettop(lua_);
-  // Replace the part of the reply that fit on the stack with the error.
-  if (translator->TooDeep()) {
-    lua_settop(lua_, top);
-    translator->OnError(kReplyDepthError);
-  }
+`ACL SAVE` stores namespace names as single tokens. It rejects names containing a space or line
+feed, or ending in a carriage return.
 
 ```
 
@@ -2703,7 +2723,7 @@ Subsystems managing C++ data structures, boundary deserialization, API parsing, 
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `76691efa` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6f780612` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
