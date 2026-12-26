@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-26T16:01:51.908Z",
-  "total_cycles_completed": 20652,
-  "total_learnings_persisted": 20652,
-  "total_rules_promoted": 17378,
+  "last_updated": "2026-12-26T16:25:30.399Z",
+  "total_cycles_completed": 20654,
+  "total_learnings_persisted": 20654,
+  "total_rules_promoted": 17379,
   "history": [
-    {
-      "timestamp": "2026-12-25T07:30:53.604Z",
-      "repository": "TableProApp/TablePro",
-      "learningId": "learn-github-tableproapp-tablepro",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-25T07:46:30.464Z",
-      "repository": "erkamyaman/rust-anything",
-      "learningId": "learn-github-erkamyaman-rust-anything",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-25T07:46:43.402Z",
       "repository": "Ontos-AI/knowhere",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-26T16:01:51.908Z",
       "repository": "FalkorDB/FalkorDB",
       "learningId": "learn-github-falkordb-falkordb",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-26T16:25:14.814Z",
+      "repository": "apple/LensVLM-9B",
+      "learningId": "learn-huggingface-apple-lensvlm-9b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-26T16:25:30.399Z",
+      "repository": "lancedb/lancedb",
+      "learningId": "learn-github-lancedb-lancedb",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

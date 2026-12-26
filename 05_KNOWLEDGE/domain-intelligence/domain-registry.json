@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-26T16:02:06.358Z",
+  "last_updated": "2026-12-26T16:25:38.837Z",
   "total_records": 4855,
   "domains": {
     "A": {
@@ -10829,8 +10829,8 @@
       "title": "Research & Knowledge Intelligence: apple/LensVLM-9B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-apple-lensvlm-9b-research-knowledge-intelligence-apple-lensvlm-9b-core-invari.md",
       "repository": "apple/LensVLM-9B",
-      "content_hash": "ec7f80e0252f6bd8866433b2a4d7d18fb0c970a36d2088d75d4991d74292d699",
-      "created_at": "2026-12-23T21:32:10.238Z"
+      "content_hash": "50804a0313c7b2588d9f3bb8113e78d1268f4f654b154aadc6c6c1da7922e5af",
+      "created_at": "2026-12-26T16:25:15.221Z"
     },
     "domain_intelligence-content-information-intelligence-crossplane-crossplane-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-crossplane-crossplane-core-invariants",
@@ -10907,8 +10907,8 @@
       "title": "Research & Knowledge Intelligence: hf-apple-lensvlm-9b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-apple-lensvlm-9b-learnings-research-knowledge-intelligence-hf-apple-lensvlm-9.md",
       "repository": "hf-apple-lensvlm-9b-learnings",
-      "content_hash": "6d35445743a831b48df13c64b41774eb892dea973e2fc215f26e4897d57e6a9a",
-      "created_at": "2026-12-23T21:32:26.743Z"
+      "content_hash": "092263f9b4ef0109758b01e959498ca57cd5d58cfb059a820913626f9986c70e",
+      "created_at": "2026-12-26T16:25:35.110Z"
     },
     "domain_intelligence-content-information-intelligence-crossplane-crossplane-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-crossplane-crossplane-learnings-core-invariants",
@@ -23349,8 +23349,8 @@
       "title": "Technical Construction Intelligence: lancedb/lancedb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-lancedb-lancedb-technical-construction-intelligence-lancedb-lancedb-core-invaria.md",
       "repository": "lancedb/lancedb",
-      "content_hash": "6b8f8883d80fb0c90333a4a89579e8692e477eec38bca741396d81b506a2d5ef",
-      "created_at": "2026-12-19T17:12:09.011Z"
+      "content_hash": "d62640db87ba433f58cf06e16b3f87e28c930c434fc5713742ef04ba40022aa8",
+      "created_at": "2026-12-26T16:25:31.195Z"
     },
     "domain_intelligence-technical-construction-intelligence-meshtastic-meshtastic-android-core-invariant": {
       "record_id": "domain_intelligence-technical-construction-intelligence-meshtastic-meshtastic-android-core-invariant",
@@ -23410,8 +23410,8 @@
       "title": "Technical Construction Intelligence: lancedb-lancedb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-lancedb-lancedb-learnings-technical-construction-intelligence-lancedb-lancedb-le.md",
       "repository": "lancedb-lancedb-learnings",
-      "content_hash": "f486ad04d7d7715347a56f82fe8546ff473d1c9e35f15419e999d0b5fa925bfc",
-      "created_at": "2026-12-15T21:34:09.457Z"
+      "content_hash": "b7b62f963eba349cb2b0003ea2409ad2f4004ac97565504125d0ae3ae831e5de",
+      "created_at": "2026-12-26T16:25:36.506Z"
     },
     "domain_intelligence-quality-verification-intelligence-thaw-app-thaw-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-thaw-app-thaw-core-invariants",
@@ -26026,8 +26026,8 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-zvec-ai-zvec-grep-learnings-research-knowledge-intelligence-zvec-ai-zvec-grep-le.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "e585d0911d3175efafc9d657b00923b5f1299cf31a3924398eb031c1f4550992",
-      "created_at": "2026-12-26T12:30:51.908Z"
+      "content_hash": "ba53c22bd0a7f4f6dbe4d13c1480c69dfc2d134fdbc6eabd13c1d2311584dc45",
+      "created_at": "2026-12-26T16:25:38.837Z"
     },
     "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants",

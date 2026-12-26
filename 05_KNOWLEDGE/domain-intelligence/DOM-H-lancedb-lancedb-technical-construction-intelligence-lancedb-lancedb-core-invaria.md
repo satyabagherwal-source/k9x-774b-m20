@@ -4,24 +4,24 @@
 {
   "source_repository": "lancedb/lancedb",
   "source_url": "https://github.com/lancedb/lancedb",
-  "source_version": "8a64fdd5",
+  "source_version": "18da38d3",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-19T17:12:08.686Z",
+  "timestamp": "2026-12-26T16:25:30.814Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-lancedb-lancedb",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [lancedb/lancedb](https://github.com/lancedb/lancedb) (Revision: `8a64fdd5`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-19T17:12:08.686Z`  
+> **Provenance**: Harvested from [lancedb/lancedb](https://github.com/lancedb/lancedb) (Revision: `18da38d3`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-26T16:25:30.814Z`  
 > **Learning ID**: `learn-github-lancedb-lancedb`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 51%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence)
+- **Confidence Rating**: 54%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from lancedb/lancedb:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/lancedb-lancedb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/lancedb/lancedb](https://github.com/lancedb/lancedb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-19T17:12:06.937Z  
+> **Harvest Timestamp**: 2026-12-26T16:25:28.339Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Developer-friendly OSS embedded retrieval library for multimodal AI. Search More; Manage Less.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 12106 stars
+- **Stars / Engagement**: 12149 stars
 
 ---
 
@@ -83,6 +83,8 @@ import {
   isFloat32Array,
   isUint8Array,
 } from "node:util/types";
+import { DataType, DateUnit, TimeUnit, type Vector } from "apache-arrow";
+import { isArrowVector, isLargeList } from "./arrow_type";
 
 export type IntoSql =
   | string
@@ -97,16 +99,30 @@ export type IntoSql =
 
 const INT64_MIN = -(1n << 63n);
 const INT64_MAX = (1n << 63n) - 1n;
+const UINT64_MAX = (1n << 64n) - 1n;
 
-export function toSQL(value: IntoSql | bigint | Float32Array): string {
+/** Whether the update needs the destination type to serialize an extended date. */
+export function containsExtendedDate(value: unknown): boolean {
+  if (isDate(value)) {
+    const year = Date.prototype.getUTCFullYear.call(value);
+    return year < 0 || year > 9999;
+  }
+  return Array.isArray(value) && value.some(containsExtendedDate);
+}
+
+export function toSQL(
+  value: IntoSql | bigint | Float32Array | Vector,
+  type?: DataType,
+): string {
+  if (isArrowVector(value)) {
+    return arrowVectorToSql(value as Vector);
+  }
   if (typeof value === "bigint") {
-    if (value < INT64_MIN || value > INT64_MAX) {
-      throw new RangeError(
-        "bigint update value must fit in a signed 64-bit integer",
-      );
+    if (value < INT64_MIN || value > UINT64_MAX) {
+      throw new RangeError("bigint update value must fit in a 64-bit integer");
     }
     // Casting decimal text also keeps Int64's minimum out of the SQL float path.
-    return `CAST('${value}' AS BIGINT)`;
+    return `CAST('${value}' AS ${value > INT64_MAX ? "BIGINT UNSIGNED" : "BIGINT"})`;
   }
   if (isFloat32Array(value)) {
     const elements = Array.from(
@@ -117,16 +133,148 @@ export function toSQL(value: IntoSql | bigint | Float32Array): string {
             "Float32Array update values must contain only finite numbers",
           );
         }
-        // A float literal for every element keeps SQL array inference independent of magnitude.
-        return Object.is(element, -0) ? "-0.0" : element.toExponential();
+        return toFloatLiteral(element);
       },
     );
     return `[${elements.join(", ")}]`;
   }
-  return toSqlLiteral(value);
+  return toSqlLiteral(value, type);
 }
 
-function toSqlLiteral(value: IntoSql): string {
+/** A float literal for every element keeps SQL array inference independent of magnitude. */
+function toFloatLiteral(value: number): string {
+  return Object.is(value, -0) ? "-0.0" : value.toExponential();
+}
+
+/**
+ * Whether a SQL literal would lose the type of a value, at any depth.  Arrow
+ * returns dates, times, timestamps and durations as numbers without their unit.
+ */
+function losesTypeInSql(type: DataType): boolean {
+  if (DataType.isDictionary(type)) {
+    return losesTypeInSql(type.dictionary);
+  }
+  return (
+    DataType.isDate(type) ||
+    DataType.isTime(type) ||
+    DataType.isTimestamp(type) ||
+    DataType.isDuration(type) ||
+    DataType.isInterval(type) ||
+    DataType.isDecimal(type) ||
+    DataType.isStruct(type) ||
+    DataType.isMap(type) ||
+    DataType.isUnion(type) ||
+    // The item type of a list.
+    (type.children ?? []).some((child) => losesTypeInSql(child.type))
+  );
+}
+
+const HEX_LITERAL = /^X'[0-9a-f]*'$/;
+
+/**
+ * DataFusion's `make_array` cannot unify untyped `NULL` with `Binary`.
+ * Cast `NULL` elements when every non-null element is a binary literal.
+ */
+function typeBinaryNulls(elements: string[]): boolean {
+  let hasNull = false;
+  let hasBinary = false;
+  for (const element of elements) {
+    if (element === "NULL") {
+      hasNull = true;
+    } else if (HEX_LITERAL.test(element)) {
+      hasBinary = true;
+    } else {
+      return false;
+    }
+  }
+  if (!hasNull || !hasBinary) {
+    return false;
+  }
+  for (let i = 0; i < elements.length; i++) {
+    if (elements[i] === "NULL") {
+      elements[i] = "arrow_cast(NULL, 'Binary')";
+    }
+  }
+  return true;
+}
+
+/**
+ * Write a list value that a query returned, which is an Arrow vector.
+ *
+ * The type decides what is rejected, so that a list which is empty or holds only
+ * nulls is treated like any other list of the column.
+ */
+function arrowVectorToSql(vector: Vector): string {
+  const type = DataType.isDictionary(vector.type)
+    ? vector.type.dictionary
+    : vector.type;
+  const unsupported = () =>
+    new Error(
+      `Cannot update a column from an Arrow vector of ${type}. ` +
+        "Write the row with mergeInsert, or use valuesSql.",
+    );
+  if (losesTypeInSql(type)) {
+    throw unsupported();
+  }
+  // Lance only accepts literals inside brackets, see `toSqlLiteral`.
+  let hasExpression = false;
+  const elements = Array.from(vector as Iterable<unknown>, (item) => {
+    if (isArrowVector(item)) {
+      hasExpression = true;
+      return arrowVectorToSql(item as Vector);
+    }
+    if (typeof item === "bigint" && DataType.isInt(type)) {
+      hasExpression = true;
+      return `CAST('${item}' AS ${type.isSigned ? "BIGINT" : "BIGINT UNSIGNED"})`;
+    }
+    if (typeof item === "number" && DataType.isFloat(type)) {
+      if (Number.isFinite(item)) {
+        return toFloatLiteral(item);
+      }
+      hasExpression = true;
+      return toSqlLiteral(item);
+    }
+    if (
+      item === null ||
+      typeof item === "string" ||
+      typeof item === "boolean" ||
+      isUint8Array(item) ||
+      (typeof item === "number" && DataType.isInt(type))
+    ) {
+      return toSqlLiteral(item);
+    }
+    throw unsupported();
+  });
+  if (typeBinaryNulls(elements)) {
+    hasExpression = true;
+  }
+  const rendered = elements.join(", ");
+  return hasExpression ? `make_array(${rendered})` : `[${rendered}]`;
+}
+
+function isTemporalColumn(type: DataType | undefined): boolean {
+  return (
+    type !== undefined && (DataType.isDate(type) || DataType.isTimestamp(type))
+  );
+}
+
+function temporalCastType(type: DataType | undefined): string | undefined {
+  if (type === undefined) return undefined;
+  if (DataType.isDate(type)) {
+    return type.unit === DateUnit.DAY ? "Date32" : "Date64";
+  }
+  if (DataType.isTimestamp(type)) {
+    const unit = ["Second", "Millisecond", "Microsecond", "Nanosecond"][
+      type.unit
+    ];
+    const zone =
+      type.timezone == null ? "None" : `Some(${JSON.stringify(type.timezone)})`;
+    return `Timestamp(${unit}, ${zone})`;
+  }
+  return undefined;
+}
+
+function toSqlLiteral(value: IntoSql, type?: DataType): string {
   if (typeof value === "string") {
     return `'${value.replace(/'/g, "''")}'`;
   } else if (typeof value === "number") {
@@ -138,23 +286,56 @@ function toSqlLiteral(value: IntoSql): string {
         ? "CAST('Infinity' AS DOUBLE)"
         : "CAST('-Infinity' AS DOUBLE)";
     }
-    return value.toString();
+    return Object.is(value, -0) ? "-0.0" : value.toString();
   } else if (typeof value === "boolean") {
     return value ? "TRUE" : "FALSE";
   } else if (value === null) {
     return "NULL";
   } else if (isDate(value)) {
-    return `'${Date.prototype.toISOString.call(value)}'`;
+    const iso = Date.prototype.toISOString.call(value);
+    if (isTemporalColumn(type)) {
+      // Use a typed epoch literal to bypass Arrow's four-digit year parser.
+      const millis = Date.prototype.getTime.call(value);
+      if (
+        type !== undefined &&
+        DataType.isTimestamp(type) &&
+        type.unit === TimeUnit.SECOND
+      ) {
+        // Ingestion floors fractional seconds, including before the epoch.
+        return `arrow_cast(${Math.floor(millis / 1000)}, 'Timestamp(Second, Some("UTC"))')`;
+      }
+      return `arrow_cast(${millis}, 'Timestamp(Millisecond, Some("UTC"))')`;
+    }
+    return `'${iso}'`;
   } else if (Array.isArray(value)) {
-    const elements = value.map(toSqlLiteral).join(", ");
+    const childType =
+      type !== undefined &&
+      (DataType.isList(type) ||
+        DataType.isFixedSizeList(type) ||
+        isLargeList(type))
+        ? type.children[0].type
+        : undefined;
+    const temporalType = temporalCastType(childType);
+    const elements = value.map((item) => {
+      const literal = toSqlLiteral(item, childType);
+      // make_array needs a common type even when a date list mixes typed
+      // Date expressions, ISO strings, and nulls.
+      return temporalType === undefined
+        ? literal
+        : `arrow_cast(${literal}, ${toSqlLiteral(temporalType)})`;
+    });
     // Lance only accepts literals inside brackets. Nested arrays and casts
-    // for non-finite numbers are expressions.
-    const hasExpression = value.some(
-      (item) =>
-        Array.isArray(item) ||
-        (typeof item === "number" && !Number.isFinite(item)),
-    );
-    return hasExpression ? `make_array(${elements})` : `[${elements}]`;
+    // for non-finite numbers or binary nulls are expressions.
+    const hasExpression =
+      temporalType !== undefined ||
+      typeBinaryNulls(elements) ||
+      value.some(
+        (item) =>
+          Array.isArray(item) ||
+          (typeof item === "number" && !Number.isFinite(item)),
+      );
+    const rendered = elements.join(", ");
+    return hasExpression ? `make_array(${rendered})` : `[${rendered}]`;
   } else if (Buffer.isBuffer(value)) {
     return `X'${value.toString("hex")}'`;
   } else if (isUint8Array(value)) {
@@ -240,6 +421,13 @@ pub fn validate_arrow_extension_schemas(source: Buffer, target: Buffer) -> napi:
     let source = ipc_file_to_schema(source.to_vec()).default_error()?;
     let target = ipc_file_to_schema(target.to_vec()).default_error()?;
     validate_schema_cast_extensions(&source, &target).default_error()
+}
+
+pub fn parse_document_granularity(
+    value: &str,
+) -> napi::Result<lancedb::index::scalar::DocumentGranularity> {
+    lancedb::index::scalar::DocumentGranularity::try_from(value)
+        .map_err(|err| napi::Error::from_reason(err.to_string()))
 }
 
 pub fn parse_distance_type(distance_type: impl AsRef<str>) -> napi::Result<DistanceType> {
@@ -663,10 +851,52 @@ IMAGES = Union[
 AUDIO = Union[str, bytes, List[str], List[bytes], pa.Array, pa.ChunkedArray, np.ndarray]
 
 
+_FLOAT32_MAX = float(np.finfo(np.float32).max)
+
+
+def _is_float32_coordinate(value: object) -> bool:
+    # Compare before casting so oversized JSON integers cannot overflow.
+    return type(value) in (int, float) and -_FLOAT32_MAX <= value <= _FLOAT32_MAX
+
+
+def _outside_float32_range(values: np.ndarray) -> bool:
+    # Comparing float16 to the float32 limit can overflow the bound itself.
+    if values.dtype.kind != "f" or values.dtype.itemsize <= 4:
+        return False
+    return bool(np.any(values > _FLOAT32_MAX) or np.any(values < -_FLOAT32_MAX))
+
+
+def _validated_embedding_rows(result: np.ndarray, count: int, provider: str) -> list:
+    if (
+        not isinstance(result, np.ndarray)
+        or np.ma.is_masked(result)
+        or result.ndim != 2
+        or result.shape[0] != count
+        or result.shape[1] == 0
+        or result.dtype.kind not in ("i", "u", "f")
+    ):
+        raise ValueError(
+            f"{provider} returned invalid embeddings for {count} "
+            "texts; "
+            "expected a numeric matrix with one non-empty row per text"
+        )
+    if not np.isfinite(result).all():
+        raise ValueError(f"{provider} returned non-finite embedding values")
+    if _outside_float32_range(result):
+        raise ValueError(f"{provider} returned embeddings outside the float32 range")
+    return result.tolist()
+
+
 class RateLimiter:
     def __init__(self, max_calls: int = 1, period: float = 1.0):
-        if math.isnan(period):
-            raise ValueError("period must not be NaN")
+        if isinstance(period, (bool, np.bool_)) or not math.isfinite(period):
+            raise ValueError(
+                "period must be a finite number, not bool, NaN, or infinity"
+            )
+        if isinstance(max_calls, (bool, np.bool_)) or not math.isfinite(max_calls):
+            raise ValueError(
+                "max_calls must be a finite number, not bool, NaN, or infinity"
+            )
         self.period = period
         self.max_calls = max(1, min(sys.maxsize, math.floor(max_calls)))
 
@@ -675,8 +905,10 @@ class RateLimiter:
         self._lock = threading.RLock()
 
     def _check_sleep(self) -> float:
-        if math.isnan(self.period):
-            raise ValueError("period must not be NaN")
+        if isinstance(self.period, (bool, np.bool_)) or not math.isfinite(self.period):
+            raise ValueError(
+                "period must be a finite number, not bool, NaN, or infinity"
+            )
         current_time = time.monotonic()
         period_remaining = (self._last_reset + self.period) - current_time
 
@@ -717,25 +949,29 @@ class FunctionWrapper:
         self._batch_size = None
         self._progress = False
 
+    @staticmethod
+    def _batch_to_list(batch):
+        if hasattr(batch, "tolist"):
+            return batch.tolist()
+        if hasattr(batch, "to_pylist"):
+            return batch.to_pylist()
+        return list(batch)
+
     def __call__(self, text):
         # Get the embedding with retry
-        if len(self.retry_kwargs) > 0:
+        def call_batch(c):
+            return self.func(self._batch_to_list(c))
 
-            @retry(**self.retry_kwargs)
-            def embed_func(c):
-                return self.func(c.tolist())
-
-        else:
-
-            def embed_func(c):
-                return self.func(c.tolist())
-
+        embed_func = call_batch
+        # Limit inside the retry, so that each attempt counts as a call.
         if self.rate_limiter_kwargs:
-            limiter = RateLimiter(
-                max_calls=self.rate_limiter_kwargs["max_calls"],
-                period=self.rate_limiter_kwargs["period"],
-            )
-            embed_func = limiter(embed_func)
+            if "_limiter" not in self.__dict__:
+                self.__dict__.setdefault(
+                    "_limiter", RateLimiter(**self.rate_limiter_kwargs)
+                )
+            embed_func = self._limiter(embed_func)
+        if self.retry_kwargs:
+            embed_func = retry(**self.retry_kwargs)(embed_func)
         batches = self.to_batches(text)
         embeds = [emb for c in batches for emb in embed_func(c)]
         return embeds
@@ -743,7 +979,14 @@ class FunctionWrapper:
     def __repr__(self):
         return f"EmbeddingFunction(func={self.func})"
 
+    def __getstate__(self):
+        # The lock and monotonic clock window belong to this process.
+        state = self.__dict__.copy()
+        state.pop("_limiter", None)
+        return state
+
     def rate_limit(self, max_calls=0.9, period=1.0):
+        self.__dict__.pop("_limiter", None)
         self.rate_limiter_kwargs = dict(max_calls=max_calls, period=period)
         return self
 
@@ -758,7 +1001,13 @@ class FunctionWrapper:
         return self
 
     def batch_size(self, batch_size):
-        self._batch_size = batch_size
+        if batch_size is not None and (
+            isinstance(batch_size, bool)
+            or not isinstance(batch_size, (int, np.integer))
+            or batch_size <= 0
+        ):
+            raise ValueError("batch_size must be a positive integer")
+        self._batch_size = int(batch_size) if batch_size is not None else None
         return self
 
     def show_progress(self):
@@ -767,15 +1016,18 @@ class FunctionWrapper:
 
     def to_batches(self, arr):
         length = len(arr)
+        if not length:
+            return
+        batch_size = self._batch_size or length
 
         def _chunker(arr):
-            for start_i in range(0, len(arr), self._batch_size):
-                yield arr[start_i : start_i + self._batch_size]
+            for start_i in range(0, len(arr), batch_size):
+                yield arr[start_i : start_i + batch_size]
 
         if self._progress:
             from tqdm.auto import tqdm
 
-            yield from tqdm(_chunker(arr), total=math.ceil(length / self._batch_size))
+            yield from tqdm(_chunker(arr), total=math.ceil(length / batch_size))
         else:
             yield from _chunker(arr)
 
@@ -787,7 +1039,9 @@ def weak_lru(maxsize=128):
     Each live instance gets its own cache of up to ``maxsize`` results, so
     different instances never evict each other's entries. Instances that compare
     equal share one cache. A cache is dropped when the last instance sharing
-    it is garbage collected, so memory usage stays bounded.
+    it is garbage collected, so memory usage stays bounded. Concurrent calls
+    sharing a cache serialize so a missed value is computed once, while
+    distinct caches compute in parallel.
 
     Parameters
     ----------
@@ -831,89 +1085,7 @@ def weak_lru(maxsize=128):
             def __eq__(self, other):
                 return isinstance(other, InstanceKey)
 
-        class CacheGroup:
-            def __init__(self):
-                self.members = {}
-
-                @functools.lru_cache(maxsize)
-                def cached(key, *a, **kw):
-                    return func(key.ref(), *a, **kw)
-
-                self.cache = cached
-
-            def matches(self, instance):
-                # Compare live members by value; weak references are tracked
-                # by identity so equal instances can have separate lifetimes.
-                return any(
-                    (other := ref()) is not None
-                    and (other is instance or other == instance)
-                    for ref in tuple(self.members.values())
-                )
-
-            def add(self, instance, instance_hash):
-                identity = id(instance)
-                if identity in self.members:
-                    return
-
-                def remove(ref):
-                    with lock:
-                        if self.members.get(identity) is ref:
-                            del self.members[identity]
-                            if not self.members:
-                                bucket = groups[instance_hash]
-                                bucket.remove(self)
-                                if not bucket:
-                                    del groups[instance_hash]
-
-                self.members[identity] = weakref.ref(instance, remove)
-
-        @functools.wraps(func)
-        def inner(self, *args, **kwargs):
-            instance_hash = hash(self)
-            with lock:
-                for group in tuple(groups.get(instance_hash, ())):
-                    if group.matches(self):
-                        break
-                else:
-                    group = CacheGroup()
-                # A weakref callback may empty a bucket during lookup.
-                bucket = groups.setdefault(instance_hash, [])
-                if group not in bucket:
-                    bucket.append(group)
-                group.add(self, instance_hash)
-            return group.cache(InstanceKey(self), *args, **kwargs)
-
-        return inner
-
-    return wrapper
-
-
-class RetryStopped(Exception):
-    """Raised instead of retrying once the `stop` event of the retry loop is set."""
-
-
-def _wait_for_retry(delay: float, stop: threading.Event | None) -> None:
-    if stop is None:
-        time.sleep(delay)
-    else:
-        stop.wait(delay)
-
-
-def retry_with_exponential_backoff(
-    func,
-    initial_delay: float = 1,
-    exponential_base: float = 2,
-    jitter: bool = True,
-    max_retries: int = 7,
-    max_delay: float = 60,
-    *,
-    do_not_retry: Callable[[Exception], bool] | None = None,
-    stop: threading.Event | None = None,
-):
-    """Retry a function with exponential backoff.
-
-    Only errors that may succeed when repeated are retried. Errors that carry an
-    
+        cla
 ```
 
 ### Core Architecture Module: `python/python/lancedb/namespace_utils.py`
@@ -985,21 +1157,44 @@ def _normalize_drop_namespace_behavior(behavior: Optional[str]) -> Optional[str]
 
 import math
 import struct
+from typing import TYPE_CHECKING, cast
 
 import pyarrow as pa
 
+if TYPE_CHECKING:
+    from ..query import LanceVectorQueryBuilder
 
-def check_reranker_result(result):
+
+def vector_results_to_tables(
+    results: list[pa.Table] | list["LanceVectorQueryBuilder"],
+) -> list[pa.Table]:
+    # Import lazily because query imports these utilities.
+    from ..query import LanceVectorQueryBuilder
+
+    if not results:
+        raise ValueError("vector_results must not be empty")
+    if all(isinstance(result, pa.Table) for result in results):
+        return cast(list[pa.Table], results)
+    if all(isinstance(result, LanceVectorQueryBuilder) for result in results):
+        return [
+            result.to_arrow() for result in cast(list[LanceVectorQueryBuilder], results)
+        ]
+    raise ValueError(
+        "vector_results must contain only pyarrow.Table values or only "
+        "LanceVectorQueryBuilder values"
+    )
+
+
+def check_reranker_result(result, method: str = "rerank_hybrid"):
+    """Check what a reranker returned; *method* names the reranker method."""
     if not isinstance(result, pa.Table):  # Enforce type
-        raise TypeError(
-            f"rerank_hybrid must return a pyarrow.Table, got {type(result)}"
-        )
+        raise TypeError(f"{method} must return a pyarrow.Table, got {type(result)}")
 
     # Enforce that `_relevance_score` column is present in the result of every
-    # rerank_hybrid method
+    # rerank method
     if "_relevance_score" not in result.column_names:
         raise ValueError(
-            "rerank_hybrid must return a pyarrow.Table with a column"
+            f"{method} must return a pyarrow.Table with a column "
             "named `_relevance_score`"
         )
 
@@ -1039,20 +1234,29 @@ import pathlib
 import re
 import sys
 import warnings
-from datetime import date, datetime, time, timedelta
+from collections.abc import Sequence
+from datetime import date, datetime, time, timedelta, timezone
 from decimal import Decimal
 from enum import Enum
 from functools import singledispatch
-from typing import Tuple, Union, Optional, Any, List
+from typing import Callable, Tuple, Union, Optional, Any, List
 from urllib.parse import urlparse
+from uuid import UUID
 
 import numpy as np
 import pyarrow as pa
+import pyarrow.compute as pc
 import pyarrow.fs as pa_fs
 import pydantic
+from packaging.version import Version
 
 from ._lancedb import validate_table_name as native_validate_table_name
-from .dependencies import _check_for_pandas, pandas as pd
+from .dependencies import (
+    _check_for_pandas,
+    _check_for_polars,
+    pandas as pd,
+    polars as pl,
+)
 
 
 def safe_import_adlfs():
@@ -1243,10 +1447,13 @@ def _format_field_path(path: List[str]) -> str:
 
 
 def _iter_vector_columns(
-    field: pa.Field, path: List[str], dim: Optional[int] = None
+    field: pa.Field,
+    path: List[str],
+    dim: Optional[int],
+    is_vector: Callable[[pa.DataType], bool],
 ) -> List[str]:
     field_path = [*path, field.name]
-    if is_vector_column(field.type):
+    if is_vector(field.type):
         vector_dim = infer_vector_column_dim(field.type)
         if dim is None or vector_dim == dim:
             return [_format_field_path(field_path)]
@@ -1254,8 +1461,22 @@ def _iter_vector_columns(
     if pa.types.is_struct(field.type):
         columns = []
         for idx in range(field.type.num_fields):
-            columns.extend(_iter_vector_columns(field.type.field(idx), field_path, dim))
+            columns.extend(
+                _iter_vector_columns(field.type.field(idx), field_path, dim, is_vector)
+            )
         return columns
+    return []
+
+
+def _find_vector_columns(schema: pa.Schema, dim: Optional[int] = None) -> List[str]:
+    # Int8 columns only count when nothing else matches, so that a table with both
+    # a float32 and an int8 column keeps searching the float32 one by default.
+    for is_vector in (is_vector_column, _is_int8_vector_column):
+        columns = []
+        for field in schema:
+            columns.extend(_iter_vector_columns(field, [], dim, is_vector))
+        if columns:
+            return columns
     return []
 
 
@@ -1272,18 +1493,14 @@ def inf_vector_column_query(schema: pa.Schema, dim: Optional[int] = None) -> str
     -------
     str: the vector column name.
     """
-    vector_col_names = []
-    for field in schema:
-        vector_col_names.extend(_iter_vector_columns(field, [], dim))
+    vector_col_names = _find_vector_columns(schema, dim)
 
     if len(vector_col_names) == 0 and dim is not None:
         # The query's dimension matched no column. If the schema is
         # unambiguous without that filter, the single vector column is still
         # the right one to search: a dimension mismatch is a query-execution
         # error, not a missing-column error.
-        unfiltered = []
-        for field in schema:
-            unfiltered.extend(_iter_vector_columns(field, []))
+        unfiltered = _find_vector_columns(schema)
         if len(unfiltered) == 1:
             return unfiltered[0]
         vector_col_names = unfiltered
@@ -1328,26 +1545,8 @@ def is_vector_column(data_type: pa.DataType) -> bool:
     return False
 
 
-def infer_vector_column_dim(data_type: pa.DataType) -> Optional[int]:
-    data_type = _unwrap_rank1_tensor_type(data_type)
-    if pa.types.is_fixed_size_list(data_type):
-        return data_type.list_size
-    if pa.types.is_list(data_type) or pa.types.is_large_list(data_type):
-        return infer_vector_column_dim(data_type.value_type)
-    return None
-
-
-def _unwrap_rank1_tensor_type(dtype: pa.DataType) -> pa.DataType:
-    if isinstance(dtype, pa.FixedShapeTensorType) and len(dtype.shape) == 1:
-        return dtype.storage_type
-    return dtype
-
-
-def _validate_query_vector(query: Any) -> None:
-    """Reject empty vector inputs before vector-column inference or execution."""
-    if isinstance(query, (list, tuple)):
-        if not query:
-     
+def _is_int8_vector_column(data_type: pa.DataType) -> bool:
+    data_type = _unwrap_rank1_tensor_t
 ```
 
 ### Core Architecture Module: `python/python/lancedb/worker.py`
@@ -1494,11 +1693,11 @@ pub fn validate_function_error_classification(json: &str) -> pyo3::PyResult<()> 
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #6487** (2026-12-19): **fix(python): exclude non-finite padding from GTE pooling**
-  *Symptoms*: Fixes #6486  Select zero for masked tokens before averaging. The regression covers both a partially padded sequence and a fully masked row.  311 tests passed locally. 
+- **Issue #7476** (2026-12-26): **fix(python): write string and binary view columns on PyArrow 16 and 17**
+  *Symptoms*: ## Summary  On PyArrow 16 and 17, writing a string or binary view column fails when LanceDB has to cast it to the table's type. `pa.table()` gives such columns for a Polars frame:  ```python import lancedb import polars as pl import pyarrow as pa  data = pa.table(pl.DataFrame({"id": [1, 2], "text": ["hello", None]})) schema = pa.schema([("id", pa.int64()), ("text", pa.string())])  db = lancedb.connect("memory://") table = db.create_table("t", data, schema=schema) print(table.to_arrow()["text"].to_pylist()) # Before: RuntimeError wrapping pyarrow.lib.ArrowNotImplementedError: #         Unsupported cast from string_view to utf8 # After:  ['hello', None] ```  These PyArrow versions have view types but can't cast them. The same error came from `merge_insert`, from `add` with an embedding function or with `on_bad_vectors` set to `"fill"` or `"null"`, and from blob columns. Only top-level JSON columns had a workaround.  ## Fix  All of these writes share one cast step, which already retries a batch when a value does not fit. It now also retries when PyArrow lacks the cast and the batch has a view to replace. The retry first replaces views with `large_string` or `large_binary`, which every supported PyArrow version can cast. It also does this inside structs, lists, maps and dictionaries. The JSON workaround is no longer needed and is removed.  Newer PyArrow versions still lack a few operations on views. Four kinds of write failed on PyArrow 27 too and now work:  - a string view to a 
 
-- **Issue #6485** (2026-12-19): **fix(python): skip masked scalar inputs in Jina source embeddings**
-  *Symptoms*: Fixes #6484  Use the same NumPy conversion for scalar and batched Jina inputs. A masked scalar now returns a null embedding without calling the encoder.  389 tests passed locally. 
+- **Issue #7473** (2026-12-26): **fix(python): package globals that a class attribute is named after**
+  *Symptoms*: Fixes #7472  The packager took the name for a local one, because the class assigns it. It now also looks for names that a class body reads before it assigns them.  505 tests passed locally. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1515,278 +1714,794 @@ pub fn validate_function_error_classification(json: &str) -> pyo3::PyResult<()> 
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4f4b1a6f` (2026-12-19)
-**Commit Message**: fix(python): update Arrow timestamps outside the datetime range (#6452)
+### Incident Patch 1: `31c136ff` (2026-12-26)
+**Commit Message**: fix(python): preserve query result errors on exit and base exceptions (#7439)
 
-Updating a timestamp column with `pa.scalar(253402300800,
-pa.timestamp("s"))` raises `OverflowError` before LanceDB writes the
-row. Even the last microsecond of year 9999 in UTC can overflow when
-Arrow displays it in Europe/Paris.
-
-Fall back to the stored ticks and unit only when Python cannot represent
-the date. Ordinary timestamps keep their existing rounding. For example,
-writing −1 ns to a seconds column still stores −1 second.
-
-The three overflow cases failed on main and v0.42.1. With the patch, all
-six regression cases passed on both revisions. On main, 140 related
-tests passed, including the nanosecond case without pandas. `make check`
-and `make format` passed with CI’s Ruff 0.9.9. The locked Ruff version
-reports the same repository-wide findings as on main.
-
-**File**: `python/python/lancedb/util.py` (modified, +9/-1)
-```diff
-@@ -616,7 +616,15 @@ def _(value: pa.TimestampScalar):
-     if not value.is_valid:
-         return value_to_sql(None)
-     if value.type.unit != "ns":
--        return value_to_sql(value.as_py())
-+        try:
-+            timestamp = value.as_py()
-+        except OverflowError:
-+            # Only bypass Python for out-of-range dates. A numeric cast
-+            # truncates negative fractions toward zero at lower precision.
-+            unit = _ARROW_TIME_UNITS[value.type.unit]
-+            tz = 'Some("UTC")' if value.type.tz is not None else "None"
-+            return f"arrow_cast({value.value}, 'Timestamp({unit}, {tz})')"
-+        return value_to_sql(timestamp)
-     # Arrow can format nanoseconds directly, without a pandas Timestamp.
-     # Use UTC for zoned values so the literal preserves the instant.
-     timestamp = (
-```
-
-**File**: `python/python/tests/test_util.py` (modified, +25/-0)
-```diff
-@@ -392,6 +392,31 @@ def test_update_long_pandas_timedelta(tmp_path):
-     assert table.to_arrow()["elapsed"][0].value == seconds
- 
- 
-+@pytest.mark.parametrize(
-+    "unit, tz, ticks",
-+    [
-+        ("s", None, 253_402_300_800),  # 10000-01-01
-+        ("ms", "UTC", -62_167_219_200_000),  # 0000-01-01
-+        ("us", "Europe/Paris", 253_402_300_799_999_999),  # 9999-12-31 in UTC
-+    ],
-+)
-+def test_update_arrow_timestamp_outside_datetime_range(unit, tz, ticks):
-+    db = lancedb.connect("memory://")
-+    dtype = pa.timestamp(unit, tz)
-+    table = db.create_table("timestamps", pa.table({"ts": pa.array([0], dtype)}))
-+    table.update(values={"ts": pa.scalar(ticks, dtype)})
-+    assert table.to_arrow()["ts"][0].value == ticks
-+
-+
-+@pytest.mark.parametrize("unit", ["ms", "us", "ns"])
-+def test_update_pre_epoch_timestamp_to_seconds(unit):
-+    db = lancedb.connect("memory://")
-+    data = pa.table({"ts": pa.array([0], pa.timestamp("s"))})
-+    table = db.create_table("timestamps", data)
-+    table.update(values={"ts": pa.scalar(-1, pa.timestamp(unit))})
-+    assert table.to_arrow()["ts"][0].value == -1
-+
-+
- def test_value_to_sql_keeps_nanoseconds(tmp_path):
-     # Arrow scalars and pandas.Timedelta values can hold nanoseconds, which a
-     # Python timedelta or time would round to microseconds.
-```
-
----
-
-### Incident Patch 2: `c184498e` (2026-12-19)
-**Commit Message**: fix(nodejs): make NapiScannable ThreadsafeFunction weak so Node exits cleanly (#6475)
+Follow-up to #5987 and #6288.
 
 ## Summary
-- Switch `NapiScannable`'s `GetNextBatchFn` `ThreadsafeFunction` to
-`weak = true` (`ThreadsafeFunction<bool, Promise<Option<Buffer>>, bool,
-Status, false, true>` built via `.weak::<true>()`), matching
-`nodejs/src/rerankers.rs`.
-- Add a subprocess exit regression test in
-`nodejs/__test__/scannable.test.ts` verifying that constructing a
-`Scannable` does not pin the Node.js event loop open.
 
-## Why
-`NapiScannable::new` created a strong `ThreadsafeFunction` for its
-`get_next_batch` callback. While any `NapiScannable` instance remained
-uncollected, the strong TSFN held a ref on libuv's event loop,
-preventing Node.js scripts and CLI processes from exiting cleanly after
-constructing or using a `Scannable`. During an active scan, the pending
-JS Promise returned to the caller already keeps the event loop alive.
+This PR closes two remaining error-lifecycle gaps in Python
+`AsyncQueryResult` and `QueryResult` (affecting `to_result()`
+context-manager usage and `to_page()`) and removes dead batched-lookup
+code left in `LanceHybridQueryBuilder._distance_indices` after #6288.
 
-## Testing
-- Verified on `main` before the fix that a Node subprocess constructing
-a `Scannable` hangs past its watchdog timeout.
-- `rustfmt --edition 2024 --check nodejs/src/scannable.rs`
-- `pnpm build`, `npx biome check __test__/scannable.test.ts`, `npx tsc
---noEmit -p __test__`
-- `np
+## Root Cause and Public Entrypoint Repro
 
-**File**: `nodejs/__test__/scannable.test.ts` (modified, +69/-0)
+1. **Context-manager exit masking primary errors
+(`AsyncQueryResult.__aexit__` and `QueryResult.__exit__`)**:
+PR #5987 suppressed ordinary `Exception` failures from `close()` inside
+`AsyncQueryResult.__anext__` and `QueryResult.__next__`, so a primary
+read error propagates out of iteration. However, `__aexit__` and
+`__exit__` called `close()` unconditionally without checking whether an
+exception was already propagating (`exc_type is not None`). Under the
+documented context-manager pattern (`async with await query.to_result()
+as r:` / `with query.to_result() as r:`) and in `to_page()` (which wraps
+iteration in `async with` / `with`), `__aexit__` / `__exit__`
+immediately called `close()` again and let a cleanup `Exception` replace
+the primary read error or block-
+
+**File**: `python/python/lancedb/query.py` (modified, +2/-26)
 ```diff
-@@ -1,6 +1,8 @@
- // SPDX-License-Identifier: Apache-2.0
- // SPDX-FileCopyrightText: Copyright The LanceDB Authors
+@@ -6496,28 +6496,6 @@ def _finish_hybrid_results(
+             )
+         return self._apply_arrow_blob_mode(results, blob_mode, blob_sources)
  
-+import { spawn } from "node:child_process";
-+import * as path from "node:path";
- import {
-   Field,
-   Float16,
-@@ -570,4 +572,71 @@ describe("Scannable", () => {
-       expect(scannable.numRows).toBe(2);
-     });
-   });
-+
-+  test("does not keep the Node.js event loop alive after construction", async () => {
-+    const script = `
-+import { Scannable, makeArrowTable } from "./dist/index.js";
-+
-+const table = makeArrowTable([{ id: 1, name: "a" }], { vectorColumns: {} });
-+const scannable = await Scannable.fromTable(table);
-+if (scannable.numRows !== 1) {
-+  throw new Error(\`unexpected numRows: \${scannable.numRows}\`);
-+}
-+`;
-+
-+    await new Promise<void>((resolve, reject) => {
-+      const child = spawn(
-+        process.execPath,
-+        ["--input-type=module", "-e", script],
-+        {
-+          cwd: path.resolve(__dirname, ".."),
-+          stdio: ["ignore", "pipe", "pipe"],
-+        },
-+      );
-+
-+      let stdout = "";
-+      let stderr = "";
-+      child.stdout.on("data", (chunk) => {
-+        stdout += chunk.toString();
-+      });
-+      child.stderr.on("data", (chunk) => {
-+        stderr += chunk.toString();
-+      });
-+
-+      const timeout = setTimeout(() => {
-+        child.kill();
-+        reject(
-+          new Error(
-+            `child process did not exit in time\nstdout:\n${stdout}\nstderr:\n${stderr}`,
-+          ),
-+        );
-+      }, 20_000);
-+
-+      child.on("error", (err) => {
-+        clearTimeout(timeout);
-+        reject(err);
-+      });
-+
-+      child.on("exit", (code, signal) => {
-+        clearTimeout(timeout);
-+        if (signal !== null) {
-+          reject(
-+            new Error(
-+              `child process exited with signal ${signal}\nstdout:\n${stdout}\nstderr:\n${stderr}`,
-+            ),
-+          );
-+          return;
-+        }
-+        if (code !== 0) {
-+          reject(
-+            new Error(
-+              `child process exited with code ${code}\nstdout:\n${stdout}\nstderr:\n${stderr}`,
-+            ),
-+          );
-+          return;
-+        }
-+        resolve();
-+      });
-+    });
-+  });
- });
+-    @staticmethod
+-    def _distance_indices(
+-        original_row_ids: pa.ChunkedArray,
+-        original_query_indices: Optional[pa.ChunkedArray],
+-        results: pa.Table,
+-    ):
+-        if original_query_indices is None or "query_index" not in results.column_names:
+-            return pc.index_in(results["_rowid"], original_row_ids, skip_nulls=True)
+-
+-        # A row can have a different distance to each vector in a batch.
+-        positions: dict[tuple[Any, Any], int] = {}
+-        for i, key in enumerate(
+-            zip(original_row_ids.to_pylist(), original_query_indices.to_pylist())
+-        ):
+-            if key[0] is not None and key[1] is not None:
+-                positions.setdefault(key, i)
+-
+-        result_keys = zip(
+-            results["_rowid"].to_pylist(), results["query_index"].to_pylist()
+-        )
+-        return pa.array([positions.get(key) for key in result_keys], pa.int64())
+-
+     @staticmethod
+     def _combine_hybrid_results(
+         fts_results: pa.Table,
+@@ -6655,10 +6633,8 @@ def _combine_single_hybrid_results(
+             and original_distance_row_ids is not None
+         ):
+             # restore the original distances
+-            indices = LanceHybridQueryBuilder._distance_indices(
+-                original_distance_row_ids,
+-                None,
+-                results,
++            indices = pc.index_in(
++                results["_rowid"], original_distance_row_ids, skip_nulls=True
+             )
+             original_distances = pc.take(original_distances, indices)
+             distance_i = results.column_names.index("_distance")
 ```
 
-**File**: `nodejs/src/scannable.rs` (modified, +7/-2)
+**File**: `python/python/lancedb/query_result.py` (modified, +25/-15)
 ```diff
-@@ -35,7 +35,7 @@ use napi_derive::napi;
- /// single boolean `isStart` (`true` on the first call of each new scan) and
- /// returns a Promise that resolves to a `Buffer` containing one IPC Stream
- /// message, or `null` at end-of-stream.
--type GetNextBatchFn = ThreadsafeFunction<bool, Promise<Option<Buffer>>, bool, Status, false>;
-+type GetNextBatchFn = ThreadsafeFunction<bool, Promise<Option<Buffer>>, bool, Status, false, true>;
+@@ -138,24 +138,22 @@ async def __anext__(self) -> pa.RecordBatch:
+                 TotalHits(*hits) if hits else None,
+                 next_page_token=next_page_token,
+             )
+-        except asyncio.CancelledError:
++        except BaseException as error:
+             if self._failure is None:
+-                self._failure = MetadataCancelled("Query result was closed before EOF")
++                if isinstance(error, asyncio.CancelledError):
++                    self._failure = MetadataCancelled(
++                        "Query result was closed before EOF"
++                    )
++                else:
++                    self._failure = error
+             self._reading = False
+             try:
+                 await self.close()
+             except Exception:
+                 pass
++            if isinstance(error, Exception):
++                raise self._failure
+             raise
+-        except Exception as error:
+-            if self._failure is None:
+-                self._failure = error
+-            self._reading = False
+-            try:
+-                await self.close()
+-            except Exception:
+-                pass
+-            raise self._failure
+         finally:
+             self._reading = False
+         raise StopAsyncIteration
+@@ -196,8 +194,14 @@ async def close(self) -> None:
+     async def __aenter__(self):
+         return self
  
- /// A Rust-side view of a JS-constructed `Scannable`.
- ///
-@@ -83,7 +83,12 @@ impl NapiScannable {
-                     .map_err(|_| napi::Error::from_reason("num_rows must be non-negative"))
-             })
-             .transpose()?;
--        let get_next_batch = Arc::new(get_next_batch.build_threadsafe_function().build()?);
-+        let get_next_batch = Arc::new(
-+            get_next_batch
-+                .build_threadsafe_function()
-+                .weak::<true>()
-+                .build()?,
-+        );
-         Ok(Self {
-             schema,
-             num_rows,
+-    async def __aexit__(self, *exc):
+-        await self.close()
++    async def __aexit__(self, exc_type, exc_val, exc_tb):
++        if exc_type is not None:
++            try:
++                await self.close()
++            except Exception:
++                pass
++        else:
++            await self.close()
+ 
+ 
+ class QueryResult:
+@@ -275,5 +279,11 @@ def close(self) -> None:
+     def __enter__(self):
+         return self
+ 
+-    def __exit__(self, *exc):
+-        self.close()
++    def __exit__(self, exc_type, exc_val, exc_tb):
++        if exc_type is not None:
++            try:
++                self.close()
++            except Exception:
++                pass
++        else:
++            self.close()
+```
+
+**File**: `python/python/tests/test_query_result_close_errors.py` (modified, +391/-7)
+```diff
+@@ -5,9 +5,11 @@
+ 
+ import asyncio
+ 
++import lancedb
+ import pyarrow as pa
+ import pytest
+ 
++from lancedb.arrow import AsyncRecordBatchReader
+ from lancedb.exceptions import MetadataCancelled
+ from lancedb.query_result import AsyncQueryResult, QueryResult
+ 
+@@ -56,24 +58,37 @@ async def close(self) -> None:
+ 
+ 
+ class _FailingLegacyReader:
+-    def __init__(self, next_error: BaseException):
++    def __init__(
++        self,
++        next_error: BaseException,
++        close_error: BaseException | None = None,
++    ):
+         self._next_error = next_error
++        self._close_error = close_error
+         self.schema = pa.schema([("id", pa.int64())])
++        self.close_calls = 0
+ 
+     def __aiter__(self):
+         return self
+ 
+     async def __anext__(self) -> pa.RecordBatch:
+         raise self._next_error
+ 
++    async def _close(self) -> None:
++        self.close_calls += 1
++        if self._close_error is not None:
++            raise self._close_error
++
+ 
+ class _FailingSyncReader:
+     def __init__(
+         self,
+         *,
+-        next_error: BaseException,
+-        close_error: BaseException,
++        batches: list[pa.RecordBatch] | None = None,
++        next_error: BaseException | None = None,
++        close_error: BaseException | None = None,
+     ):
++        self._batches = list(batches or [])
+         self._next_error = next_error
+         self._close_error = close_error
+         self.schema = pa.schema([("id", pa.int64())])
+@@ -83,11 +98,16 @@ def __iter__(self):
+         return self
+ 
+     def __next__(self) -> pa.RecordBatch:
+-        raise self._next_error
++        if self._batches:
++            return self._batches.pop(0)
++        if self._next_error is not None:
++            raise self._next_error
++        raise StopIteration
+ 
+     def close(self) -> None:
+         self.close_calls += 1
+-        raise self._close_error
++        if self._close_error is not None:
++            raise self._close_error
+ 
+ 
+ @pytest.mark.asyncio
+@@ -294,8 +314,6 @@ def test_sync_query_result_over_async_preserves_primary_error_when_close_fails()
+ @pytest.mark.asyncio
+ @pytest.mark.parametrize("during_read", [False, True])
+ async def test_async_query_result_closes_legacy_generator(during_read):
+-    from lancedb.arrow import AsyncRecordBatchReader
+-
+     batch = pa.record_batch({"id": [1]})
+     started = asyncio.Event()
+     unblock = asyncio.Event()
+@@ -330,3 +348,369 @@ async def batches():
+     with pytest.raises(MetadataCancelled):
+         await anext(result)
+     await result.close()
++
++
++@pytest.mark.asyncio
++async def test_async_query_result_aexit_preserves_primary_read_error_when_close_fails():
++    primary = RuntimeError("native read failed")
++    native = _FailingNativeResult(
++        next_error=primary,
++        close_error=OSError("native close failed"),
++    )
++    result = AsyncQueryResult(native)  # type: ignore[arg-type]
++
++    with pytest.raises(RuntimeError, match="native read failed") as exc_info:
++        async with result as r:
++            async for _ in r:
++                pass
++
++    assert exc_info.value is primary
++    assert native.close_calls == 2
++    with pytest.raises(RuntimeError, match="native read failed") as meta_exc:
++        result.metadata()
++    assert meta_exc.value is primary
++
++
++@pytest.mark.asyncio
++@pytest.mark.parametrize("backend", ["native", "legacy_generator"])
++async def test_async_query_result_aexit_preserves_body_error_when_close_fails(
++    backend: str,
++):
++    batch = pa.record_batch({"id": [1]})
++    body_error = ValueError("body failed")
++    close_called = False
++    native: _FailingNativeResult | None = None
++
++    if backend == "native":
++        native = _FailingNativeResult(
++            batches=[batch],
++            close_error=OSError("native body close failed"),
++        )
++        result = AsyncQueryResult(native)  # type: ignore[arg-type]
++    else:
++
++        async def failing_close_gen():
++            nonlocal close_called
++            try:
++                yield batch
++                yield batch
++            finally:
++                close_called = True
++                raise OSError("generator aclose failed")
++
++        reader = AsyncRecordBatchReader._from_batches(batch.schema, failing_close_gen())
++        result = AsyncQueryResult(None, reader)
++
++    with pytest.raises(ValueError, match="body failed") as exc_info:
++        async with result as r:
++            assert await anext(r) == batch
++            raise body_error
++
++    assert exc_info.value is body_error
++    if native is not None:
++        assert native.close_calls == 1
++    else:
++        assert close_called
++    with pytest.raises(MetadataCancelled):
++        result.metadata()
++
++
++@pytest.mark.asyncio
++async def test_async_query_result_aexit_propagates_close_error_on_normal_exit():
++    close_error = OSError("normal async exit close failed")
++    native = _FailingNativeResult(
++        batches=[pa.record_batch({"id": [1]})],
++        close_error=close_error,
++    )
++    
 ```
 
 ---
 
-### Incident Patch 3: `ad141f67` (2026-12-19)
-**Commit Message**: fix(python): accept mixed-case byte units in BlobReader responses (#6458)
+### Incident Patch 2: `c7ded3b4` (2026-12-26)
+**Commit Message**: fix(python): skip starting embedding executor on tables without embeddings (#7460)
 
-A server returning `Content-Range: Bytes 2-4/6` for `Range: bytes=2-4`
-now gets an invalid Content-Range error. [RFC 9110
-§14.1](https://www.rfc-editor.org/rfc/rfc9110.html#section-14.1) makes
-range unit names case-insensitive.
+Follow-up to #6123.
 
-Compare the unit in lowercase. The reader still checks the returned
-offsets, total size and payload length.
+## Summary
 
-The mixed-case response worked on v0.42.1 and v0.43.0-beta.15, then
-failed on main after #6241. All 22 related tests passed with this
-change. `make check` and `make format` passed with CI’s Ruff 0.9.9.
-Repository-wide findings with the locked Ruff version match main.
+Avoids eagerly starting the global `lancedb-embedding` thread pool in
+`AsyncTable.search` and `AsyncTable.embedding_functions` when a table
+has no embedding functions configured:
 
-**File**: `python/python/lancedb/_blob_reader.py` (modified, +3/-1)
+- **Root cause**: `AsyncTable.search` unconditionally submitted
+`resolve_embedding` to `embedding_executor()` even when no column
+matched an embedding config and the embedding cache was empty.
+`AsyncTable.embedding_functions` only checked `if not schema.metadata`,
+starting `embedding_executor()` whenever a table carried non-embedding
+metadata or empty `embedding_functions` metadata.
+- **Fix**: Return `{}` early in `AsyncTable.embedding_functions` when
+`_parse_embedding_function_metadata(schema.metadata)` is empty. On
+`_EmbeddingFunctionCache`, add `is_empty_if_unlocked()`, which acquires
+`self._lock` nonblocking and returns `True` only when the lock is
+immediately free and `self._entries` is empty. In `AsyncTable.search`,
+skip `run_in_executor(embedding_executor(), resolve_embedding)` when
+`matched is None and
+self._embedding_function_cache.is_empty_if_unlocked()`, falling back to
+executor-
+
+**File**: `python/python/lancedb/table.py` (modified, +24/-7)
 ```diff
-@@ -73,7 +73,9 @@ def read_range(offset, length):
-                     unit, span = (response.headers.get("Content-Range") or "").split()
-                     bounds, total = span.split("/")
-                     start, end = bounds.split("-")
--                    if unit != "bytes" or tuple(map(int, (start, end, total))) != (
-+                    if unit.lower() != "bytes" or tuple(
-+                        map(int, (start, end, total))
-+                    ) != (
-                         offset,
-                         offset + length - 1,
-                         size,
+@@ -2502,6 +2502,15 @@ def retain(self, vector_columns: Iterable[str]) -> None:
+             for column in [c for c in self._entries if c not in keep]:
+                 del self._entries[column]
+ 
++    def is_empty_if_unlocked(self) -> bool:
++        """Return True only when the lock is free and no entries are cached."""
++        if not self._lock.acquire(blocking=False):
++            return False
++        try:
++            return not self._entries
++        finally:
++            self._lock.release()
++
+ 
+ async def _prepare_add_data(
+     data: DATA,
+@@ -12299,7 +12308,7 @@ async def embedding_functions(self) -> Dict[str, EmbeddingFunctionConfig]:
+             or empty dict if not configured.
+         """
+         schema = await self.schema()
+-        if not schema.metadata:
++        if not _parse_embedding_function_metadata(schema.metadata):
+             return {}
+         registry = EmbeddingFunctionRegistry.get_instance()
+         return await asyncio.get_running_loop().run_in_executor(
+@@ -13477,12 +13486,20 @@ def resolve_embedding() -> Optional[EmbeddingFunctionConfig]:
+                     function=function,
+                 )
+ 
+-            loop = asyncio.get_running_loop()
+-            # Restoring embedding functions (and pruning the shared cache) can
+-            # wait on the cache lock while another search or write loads
+-            # weights, so run both on the dedicated embedding executor instead
+-            # of blocking the event loop.
+-            func = await loop.run_in_executor(embedding_executor(), resolve_embedding)
++            if (
++                matched is None
++                and self._embedding_function_cache.is_empty_if_unlocked()
++            ):
++                func = None
++            else:
++                loop = asyncio.get_running_loop()
++                # Restoring embedding functions (and pruning the shared cache) can
++                # wait on the cache lock while another search or write loads
++                # weights, so run both on the dedicated embedding executor instead
++                # of blocking the event loop.
++                func = await loop.run_in_executor(
++                    embedding_executor(), resolve_embedding
++                )
+             if func is None and query_type != "auto":
+                 error = ValueError(
+                     f"Column '{vector_column_name}' has no registered "
 ```
 
-**File**: `python/python/tests/test_blob_reader.py` (modified, +3/-1)
+**File**: `python/python/tests/test_table.py` (modified, +116/-0)
 ```diff
-@@ -39,7 +39,9 @@ def log_message(self, *args):
-             thread.join()
+@@ -12457,6 +12457,122 @@ class Schema(LanceModel):
+     assert init_threads[0][1].startswith("lancedb-embedding")
  
  
--@pytest.mark.parametrize("content_range", ["bytes 2-4/6", "bytes 02-04/06"])
-+@pytest.mark.parametrize(
-+    "content_range", ["bytes 2-4/6", "bytes 02-04/06", "Bytes 2-4/6"]
-+)
- def test_http_reader_checks_the_requested_range(blob_range_server, content_range):
-     uri, requests, response = blob_range_server
-     response["range"] = content_range
++@pytest.mark.asyncio
++async def test_async_search_and_embedding_functions_skip_executor_without_embeddings(
++    tmp_path,
++):
++    from lancedb import background_loop
++
++    db = None
++    try:
++        background_loop.reset_background_loop()
++        db = await lancedb.connect_async(tmp_path)
++        tbl = await db.create_table(
++            "no_emb",
++            pa.table(
++                {
++                    "id": [1],
++                    "text": ["hello"],
++                    "vector": pa.array([[1.0, 2.0]], type=pa.list_(pa.float32(), 2)),
++                },
++                schema=pa.schema(
++                    [
++                        pa.field("id", pa.int64()),
++                        pa.field("text", pa.string()),
++                        pa.field("vector", pa.list_(pa.float32(), 2)),
++                    ],
++                    metadata={b"custom_meta": b"yes"},
++                ),
++            ),
++        )
++        empty_emb_tbl = await db.create_table(
++            "empty_emb",
++            pa.table(
++                {"id": [1]},
++                schema=pa.schema(
++                    [pa.field("id", pa.int64())],
++                    metadata={b"embedding_functions": b"[]"},
++                ),
++            ),
++        )
++        assert background_loop._EMBEDDING_EXECUTOR is None
++
++        await tbl.search("hello", query_type="auto", vector_column_name="vector")
++        assert background_loop._EMBEDDING_EXECUTOR is None
++
++        with pytest.raises(ValueError, match="no registered embedding function"):
++            await tbl.search("hello", query_type="vector", vector_column_name="vector")
++        assert background_loop._EMBEDDING_EXECUTOR is None
++
++        assert await tbl.embedding_functions() == {}
++        assert background_loop._EMBEDDING_EXECUTOR is None
++
++        assert await empty_emb_tbl.embedding_functions() == {}
++        assert background_loop._EMBEDDING_EXECUTOR is None
++    finally:
++        if db is not None:
++            db.close()
++        background_loop.reset_background_loop()
++
++
++@pytest.mark.asyncio
++async def test_async_search_prunes_embedding_cache_when_lock_busy(tmp_path):
++    import threading
++    from lancedb import background_loop
++
++    db = None
++    locked = threading.Event()
++    release = threading.Event()
++    holder = None
++    try:
++        background_loop.reset_background_loop()
++        db = await lancedb.connect_async(tmp_path)
++        tbl = await db.create_table(
++            "stale_cache",
++            pa.table(
++                {
++                    "id": [1],
++                    "text": ["hello"],
++                    "vector": pa.array([[1.0, 2.0]], type=pa.list_(pa.float32(), 2)),
++                }
++            ),
++        )
++        cache = tbl._embedding_function_cache
++
++        def hold_lock():
++            with cache._lock:
++                cache._entries["vector"] = object()
++                locked.set()
++                release.wait(timeout=5.0)
++
++        holder = threading.Thread(target=hold_lock, daemon=True)
++        holder.start()
++        assert locked.wait(timeout=5.0)
++
++        search_task = asyncio.create_task(
++            tbl.search("hello", query_type="auto", vector_column_name="vector")
++        )
++        for _ in range(200):
++            if background_loop._EMBEDDING_EXECUTOR is not None:
++                break
++            await asyncio.sleep(0.005)
++        assert background_loop._EMBEDDING_EXECUTOR is not None
++
++        release.set()
++        holder.join(timeout=5.0)
++        assert not holder.is_alive()
++
++        await search_task
++        assert "vector" not in cache._entries
++    finally:
++        release.set()
++        if holder is not None:
++            holder.join(timeout=5.0)
++        if db is not None:
++            db.close()
++        background_loop.reset_background_loop()
++
++
+ @pytest.mark.experimental_functions
+ @pytest.mark.parametrize("batch_size", [None, 8])
+ def test_computed_column_declare_and_refresh(tmp_path, batch_size):
+```
+
+---
+
+### Incident Patch 3: `9153342e` (2026-12-26)
+**Commit Message**: fix(python): reuse one metrics snapshot per OpenTelemetry collection (#7448)
+
+Follow-up to #6015.
+
+## Summary
+
+Shares one `snapshot_lancedb_metrics()` call across all Python
+observable callbacks in a single OpenTelemetry collection cycle in
+`lancedb.otel.instrument_lancedb_metrics`:
+
+- **Root cause**: `scalar_callback`, `bucket_callback`, and
+`field_callback` (registered separately for `_count` and `_sum`) each
+called `snapshot_lancedb_metrics()` independently. During a single
+`MetricReader` collection, updates landing between callbacks caused
+separate captures and different readings across counter, gauge,
+histogram `_bucket`, `_count`, and `_sum` callbacks.
+- **Fix**: Materialize the catalog once, assign each registered callback
+a monotonically increasing ID, and cache points keyed by metric name
+under a `threading.Lock` for the current collection cycle. A new
+snapshot is captured when the cache is empty or `callback_id <=
+last_callback_id` (resetting cycle state cleanly after snapshot
+exceptions caught by the OpenTelemetry SDK or partial cycles), and the
+cache clears after the final callback (`total_callbacks - 1`) finishes.
+
+## Caller Guidance and Scope
+
+- Non-breaking change: e
+
+**File**: `python/python/lancedb/otel.py` (modified, +47/-8)
+```diff
+@@ -17,6 +17,7 @@
+ 
+ from __future__ import annotations
+ 
++import threading
+ import warnings
+ from typing import TYPE_CHECKING, Optional
+ 
+@@ -92,21 +93,59 @@ def instrument_lancedb_metrics(
+     provider = meter_provider or get_meter_provider()
+     meter = provider.get_meter("lancedb")
+ 
++    catalog = list(lancedb_metrics_catalog())
++    total_callbacks = sum(
++        1 if desc.kind in ("counter", "gauge") else 3 if desc.kind == "histogram" else 0
++        for desc in catalog
++    )
++    lock = threading.Lock()
++    cached_by_name: Optional[dict[str, list]] = None
++    last_callback_id = -1
++    next_callback_id = 0
++
++    def alloc_callback_id() -> int:
++        nonlocal next_callback_id
++        callback_id = next_callback_id
++        next_callback_id += 1
++        return callback_id
++
++    def get_points(callback_id: int, metric_name: str):
++        nonlocal cached_by_name, last_callback_id
++        with lock:
++            if cached_by_name is None or callback_id <= last_callback_id:
++                cached_by_name = None
++                last_callback_id = callback_id
++                points_by_name: dict[str, list] = {}
++                for point in snapshot_lancedb_metrics():
++                    points_by_name.setdefault(point.name, []).append(point)
++                cached_by_name = points_by_name
++            else:
++                last_callback_id = callback_id
++            points = cached_by_name.get(metric_name, ())
++            if callback_id == total_callbacks - 1:
++                cached_by_name = None
++                last_callback_id = -1
++            return points
++
+     def scalar_callback(metric_name: str):
++        callback_id = alloc_callback_id()
++
+         def callback(_options):
+             return [
+                 Observation(point.value, point.attributes)
+-                for point in snapshot_lancedb_metrics()
+-                if point.name == metric_name and point.value is not None
++                for point in get_points(callback_id, metric_name)
++                if point.value is not None
+             ]
+ 
+         return callback
+ 
+     def bucket_callback(metric_name: str):
++        callback_id = alloc_callback_id()
++
+         def callback(_options):
+             observations = []
+-            for point in snapshot_lancedb_metrics():
+-                if point.name != metric_name or point.buckets is None:
++            for point in get_points(callback_id, metric_name):
++                if point.buckets is None:
+                     continue
+                 for le, cumulative in point.buckets:
+                     attributes = dict(point.attributes)
+@@ -117,19 +156,19 @@ def callback(_options):
+         return callback
+ 
+     def field_callback(metric_name: str, field: str):
++        callback_id = alloc_callback_id()
++
+         def callback(_options):
+             observations = []
+-            for point in snapshot_lancedb_metrics():
+-                if point.name != metric_name:
+-                    continue
++            for point in get_points(callback_id, metric_name):
+                 value = getattr(point, field)
+                 if value is not None:
+                     observations.append(Observation(value, point.attributes))
+             return observations
+ 
+         return callback
+ 
+-    for desc in lancedb_metrics_catalog():
++    for desc in catalog:
+         unit = desc.unit or ""
+         if desc.kind == "counter":
+             meter.create_observable_counter(
+```
+
+**File**: `python/tests/test_otel.py` (modified, +196/-0)
+```diff
+@@ -99,3 +99,199 @@ def test_instrument_warns_when_recorder_unavailable(monkeypatch):
+     provider = MeterProvider(metric_readers=[reader])
+     with pytest.warns(UserWarning, match="recorder"):
+         assert otel.instrument_lancedb_metrics(provider) is False
++
++
++def test_instrument_lancedb_metrics_reuses_snapshot_per_collection(monkeypatch):
++    pytest.importorskip("opentelemetry.sdk.metrics")
++    from types import SimpleNamespace
++
++    import lancedb.otel as otel
++    from opentelemetry.sdk.metrics import MeterProvider
++    from opentelemetry.sdk.metrics.export import InMemoryMetricReader
++
++    catalog = [
++        SimpleNamespace(name="test_counter", kind="counter", unit="1", description="c"),
++        SimpleNamespace(name="test_gauge", kind="gauge", unit="1", description="g"),
++        SimpleNamespace(name="test_hist", kind="histogram", unit="s", description="h"),
++    ]
++    calls = 0
++
++    def fake_snapshot():
++        nonlocal calls
++        calls += 1
++        n = calls
++        return [
++            SimpleNamespace(name="test_counter", value=n, attributes={"op": "read"}),
++            SimpleNamespace(name="test_gauge", value=n, attributes={"op": "read"}),
++            SimpleNamespace(
++                name="test_hist",
++                buckets=[("+Inf", n)],
++                count=n,
++                sum=n * 0.5,
++                attributes={"op": "read"},
++            ),
++        ]
++
++    monkeypatch.setattr(otel, "_INSTRUMENTED", False)
++    monkeypatch.setattr(otel, "register_lancedb_metrics_recorder", lambda: True)
++    monkeypatch.setattr(otel, "lancedb_metrics_catalog", lambda: catalog)
++    monkeypatch.setattr(otel, "snapshot_lancedb_metrics", fake_snapshot)
++
++    reader = InMemoryMetricReader()
++    provider = MeterProvider(metric_readers=[reader])
++    assert otel.instrument_lancedb_metrics(provider) is True
++
++    first = _metrics_by_name(reader)
++    assert calls == 1
++    assert list(first["test_counter"].data.data_points)[0].value == 1
++    assert list(first["test_gauge"].data.data_points)[0].value == 1
++    assert list(first["test_hist_bucket"].data.data_points)[0].value == 1
++    assert list(first["test_hist_count"].data.data_points)[0].value == 1
++    assert list(first["test_hist_sum"].data.data_points)[0].value == 0.5
++
++    second = _metrics_by_name(reader)
++    assert calls == 2
++    assert list(second["test_counter"].data.data_points)[0].value == 2
++    assert list(second["test_gauge"].data.data_points)[0].value == 2
++    assert list(second["test_hist_bucket"].data.data_points)[0].value == 2
++    assert list(second["test_hist_count"].data.data_points)[0].value == 2
++    assert list(second["test_hist_sum"].data.data_points)[0].value == 1.0
++
++
++def test_instrument_lancedb_metrics_recovers_after_snapshot_error_and_partial_cycle(
++    monkeypatch,
++):
++    pytest.importorskip("opentelemetry.sdk.metrics")
++    from types import SimpleNamespace
++
++    import lancedb.otel as otel
++
++    catalog = [
++        SimpleNamespace(name="test_counter", kind="counter", unit="1", description="c"),
++        SimpleNamespace(name="test_hist", kind="histogram", unit="s", description="h"),
++    ]
++    recorded_callbacks = {}
++
++    class FakeMeter:
++        def create_observable_counter(self, name, callbacks=None, **_kwargs):
++            recorded_callbacks[name] = callbacks[0]
++
++        def create_observable_gauge(self, name, callbacks=None, **_kwargs):
++            recorded_callbacks[name] = callbacks[0]
++
++    class FakeProvider:
++        def get_meter(self, _name):
++            return FakeMeter()
++
++    calls = 0
++    fail_next = True
++
++    def fake_snapshot():
++        nonlocal calls, fail_next
++        calls += 1
++        if fail_next:
++            fail_next = False
++            raise RuntimeError("snapshot boom")
++        n = calls
++        return [
++            SimpleNamespace(name="test_counter", value=n, attributes={"op": "read"}),
++            SimpleNamespace(
++                name="test_hist",
++                buckets=[("+Inf", n)],
++                count=n,
++                sum=n * 0.5,
++                attributes={"op": "read"},
++            ),
++        ]
++
++    monkeypatch.setattr(otel, "_INSTRUMENTED", False)
++    monkeypatch.setattr(otel, "register_lancedb_metrics_recorder", lambda: True)
++    monkeypatch.setattr(otel, "lancedb_metrics_catalog", lambda: catalog)
++    monkeypatch.setattr(otel, "snapshot_lancedb_metrics", fake_snapshot)
++
++    assert otel.instrument_lancedb_metrics(FakeProvider()) is True
++
++    # Failed snapshot must propagate and leave no stale snapshot cached.
++    with pytest.raises(RuntimeError, match="snapshot boom"):
++        recorded_callbacks["test_counter"](None)
++    assert calls == 1
++
++    # Partial cycle: invoke only the first callback, then restart from it;
++    # the repeated callback must capture a fresh snapshot.
++    obs_partial = recorded_callbacks["test_counter"](None)
++    assert calls == 2
++    assert obs_partial[0].value == 2
++
++    
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #6488** (2026-12-19): test(nodejs): synchronize addQueryVector deadlines with query preparation (@Xuanwo)
-- **PR #6487** (2026-12-19): fix(python): exclude non-finite padding from GTE pooling (@biru-codeastromer)
-- **PR #6485** (2026-12-19): fix(python): skip masked scalar inputs in Jina source embeddings (@biru-codeastromer)
-- **PR #6483** (2026-12-19): fix(python): exclude the live OpenAI client from deep copies (@biru-codeastromer)
-- **PR #6480** (closed): fix(nodejs): take &self on Tags.create, delete, and update (@DevaanshKathuria)
-- **PR #6479** (2026-12-19): test(python): cover datetime literal precision far from the epoch (@Xuanwo)
+- **PR #7476** (2026-12-26): fix(python): write string and binary view columns on PyArrow 16 and 17 (@greglum)
+- **PR #7473** (2026-12-26): fix(python): package globals that a class attribute is named after (@biru-codeastromer)
+- **PR #7471** (2026-12-26): fix(python): keep row ids of in-memory tables in StreamingDataset blocks (@biru-codeastromer)
+- **PR #7469** (2026-12-26): fix(python): keep the order of renamed columns in namespace queries (@biru-codeastromer)
+- **PR #7465** (2026-12-26): fix(nodejs): search with multivector rows and batches of row vectors (@greglum)
+- **PR #7464** (2026-12-26): fix(python): fill bad float16 vectors on PyArrow 16 to 20 (@greglum)
 
 ---
 
@@ -1806,39 +2521,57 @@ Repository-wide findings with the locked Ruff version match main.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. python): update Arrow timestamps outside the datetime range
+## X. python): preserve query result errors on exit and base exceptions
 
 **RULE**:
-When implementing operations in `python/python/lancedb/util.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lancedb/lancedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `python/python/lancedb/query.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lancedb/lancedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4f4b1a6f`: python): update Arrow timestamps outside the datetime range. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `31c136ff`: python): preserve query result errors on exit and base exceptions. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `python/python/lancedb/util.py`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `python/python/lancedb/query.py`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        try:
-            timestamp = value.as_py()
-        except OverflowError:
-            # Only bypass Python for out-of-range dates. A numeric cast
-            # truncates negative fractions toward zero at lower precision.
-            unit = _ARROW_TIME_UNITS[value.type.unit]
-            tz = 'Some("UTC")' if value.type.tz is not None else "None"
-            return f"arrow_cast({value.value}, 'Timestamp({unit}, {tz})')"
-        return value_to_sql(timestamp)
+            indices = pc.index_in(
+                results["_rowid"], original_distance_row_ids, skip_nulls=True
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        return value_to_sql(value.as_py())
+    @staticmethod
+    def _distance_indices(
+        original_row_ids: pa.ChunkedArray,
+        original_query_indices: Optional[pa.ChunkedArray],
+        results: pa.Table,
+    ):
+        if original_query_indices is None or "query_index" not in results.column_names:
+            return pc.index_in(results["_rowid"], original_row_ids, skip_nulls=True)
+
+        # A row can have a different distance to each vector in a batch.
+        positions: dict[tuple[Any, Any], int] = {}
+        for i, key in enumerate(
+            zip(original_row_ids.to_pylist(), original_query_indices.to_pylist())
+        ):
+            if key[0] is not None and key[1] is not None:
+                positions.setdefault(key, i)
+
+        result_keys = zip(
+            results["_rowid"].to_pylist(), results["query_index"].to_pylist()
+        )
+        return pa.array([positions.get(key) for key in result_keys], pa.int64())
+
+            indices = LanceHybridQueryBuilder._distance_indices(
+                original_distance_row_ids,
+                None,
+                results,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4f4b1a6f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `31c136ff` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

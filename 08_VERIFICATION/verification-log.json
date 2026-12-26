@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261224-VBSI",
-    "timestamp": "2026-12-24T02:52:58.098Z",
-    "repository": "DavidAU/Qwen3.8-27B-TURBO-Fable-Cold-Fusion-735-882-Heretic-Uncensored-NEO-CODER-MAX-MTP-GGUF",
-    "learningId": "learn-huggingface-davidau-qwen3-8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-coder-max-mtp-gguf",
-    "contentHash": "273e3b8f6a4ad3fb57ea89bf6ef8ed64dc0c2d0cf27355335c2cd67af6e3e7e5",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261224-VDM7",
-    "timestamp": "2026-12-24T02:53:00.463Z",
-    "repository": "GitoxideLabs/gitoxide",
-    "learningId": "learn-github-gitoxidelabs-gitoxide",
-    "contentHash": "2fcd68da8d9b39600a7c574ef2d8b9cff7847f77980f2227984c7645bb02abf8",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261224-VJE2",
     "timestamp": "2026-12-24T02:53:07.946Z",
     "repository": "skyhook-io/radar",
@@ -7490,6 +7460,36 @@
     "repository": "FalkorDB/FalkorDB",
     "learningId": "learn-github-falkordb-falkordb",
     "contentHash": "f446202a5de2842c074499713daba22910bba601714285b01202583b00967853",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261226-RMLS",
+    "timestamp": "2026-12-26T16:25:14.800Z",
+    "repository": "apple/LensVLM-9B",
+    "learningId": "learn-huggingface-apple-lensvlm-9b",
+    "contentHash": "f283e80ea0963b0203b7676e883723502aeb6a134af3955800612cee86bd411a",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261226-RYMO",
+    "timestamp": "2026-12-26T16:25:30.384Z",
+    "repository": "lancedb/lancedb",
+    "learningId": "learn-github-lancedb-lancedb",
+    "contentHash": "6c3747afb9777832ab85bc478858eb905573028f3772ad8a742ebdeb978c24d5",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

@@ -22054,3 +22054,5 @@ Every entry in this ledger must capture:
 | `learn-github-langchain4j-langchain4j` | `https://github.com/langchain4j/langchain4j` | `957ea920` | Multi-dimensional audit evidence | 2026-12-26T15:36:44.215Z |
 | `learn-huggingface-supersoniclabs-julia-1` | `https://huggingface.co/SupersonicLabs/Julia-1` | `hf-superso` | Multi-dimensional audit evidence | 2026-12-26T16:01:49.866Z |
 | `learn-github-falkordb-falkordb` | `https://github.com/FalkorDB/FalkorDB` | `f78b7313` | Multi-dimensional audit evidence | 2026-12-26T16:01:51.900Z |
+| `learn-huggingface-apple-lensvlm-9b` | `https://huggingface.co/apple/LensVLM-9B` | `hf-apple-l` | Multi-dimensional audit evidence | 2026-12-26T16:25:14.807Z |
+| `learn-github-lancedb-lancedb` | `https://github.com/lancedb/lancedb` | `18da38d3` | Multi-dimensional audit evidence | 2026-12-26T16:25:30.392Z |

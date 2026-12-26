@@ -405,8 +405,8 @@
     "sourceUrl": "https://huggingface.co/apple/LensVLM-9B",
     "sourceVersion": "hf-apple-lensvlm-9b",
     "license": "Open-Source",
-    "contentHash": "ce62a31bb5f247fbc11bfe09aef807f269428ea11925b10e5b4c08492e760c4c",
-    "lastHarvestedAt": "2026-12-23T21:32:09.677Z",
+    "contentHash": "f283e80ea0963b0203b7676e883723502aeb6a134af3955800612cee86bd411a",
+    "lastHarvestedAt": "2026-12-26T16:25:14.807Z",
     "learningId": "learn-huggingface-apple-lensvlm-9b"
   },
   "hf-altworld-hemmingway-1": {
@@ -7433,10 +7433,10 @@
     "repository": "lancedb/lancedb",
     "platform": "github",
     "sourceUrl": "https://github.com/lancedb/lancedb",
-    "sourceVersion": "c7f2329d",
+    "sourceVersion": "18da38d3",
     "license": "Apache-2.0",
-    "contentHash": "5ef37670a4c590784300788c51e5728e554a5f1fb386fc134406aa41a4a31c83",
-    "lastHarvestedAt": "2026-12-24T23:55:14.398Z",
+    "contentHash": "6c3747afb9777832ab85bc478858eb905573028f3772ad8a742ebdeb978c24d5",
+    "lastHarvestedAt": "2026-12-26T16:25:30.392Z",
     "learningId": "learn-github-lancedb-lancedb"
   },
   "agent-of-empires-agent-of-empires": {

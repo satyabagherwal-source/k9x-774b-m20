@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-26T16:01:51.913Z",
+  "last_updated": "2026-12-26T16:25:30.402Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -485,14 +485,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-apple-lensvlm-9b",
-      "content_hash": "ce62a31bb5f247fbc11bfe09aef807f269428ea11925b10e5b4c08492e760c4c",
-      "verified_at": "2026-12-23T21:32:09.689Z",
+      "content_hash": "f283e80ea0963b0203b7676e883723502aeb6a134af3955800612cee86bd411a",
+      "verified_at": "2026-12-26T16:25:14.817Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-23T21:32:09.689Z"
+      "last_updated": "2026-12-26T16:25:14.817Z"
     },
     "Altworld/Hemmingway-1": {
       "repository": "Altworld/Hemmingway-1",
@@ -11196,14 +11196,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-lancedb-lancedb",
-      "content_hash": "5ef37670a4c590784300788c51e5728e554a5f1fb386fc134406aa41a4a31c83",
-      "verified_at": "2026-12-24T23:55:14.406Z",
+      "content_hash": "6c3747afb9777832ab85bc478858eb905573028f3772ad8a742ebdeb978c24d5",
+      "verified_at": "2026-12-26T16:25:30.402Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-24T23:55:14.406Z"
+      "last_updated": "2026-12-26T16:25:30.402Z"
     },
     "agent-of-empires/agent-of-empires": {
       "repository": "agent-of-empires/agent-of-empires",

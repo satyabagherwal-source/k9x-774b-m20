@@ -22021,3 +22021,5 @@
 | `CYCLE-20261226-18S0` | `2026-12-26T15:36:44.208Z` | `langchain4j/langchain4j` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16067` | Yes (`20df8e07...`) |
 | `CYCLE-20261226-XIJN` | `2026-12-26T16:01:49.859Z` | `SupersonicLabs/Julia-1` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-supersoniclabs-julia-1-learnings.md` | Yes (`13312268...`) |
 | `CYCLE-20261226-XK45` | `2026-12-26T16:01:51.893Z` | `FalkorDB/FalkorDB` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16068` | Yes (`f446202a...`) |
+| `CYCLE-20261226-RMLS` | `2026-12-26T16:25:14.800Z` | `apple/LensVLM-9B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-apple-lensvlm-9b-learnings.md` | Yes (`f283e80e...`) |
+| `CYCLE-20261226-RYMO` | `2026-12-26T16:25:30.384Z` | `lancedb/lancedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16069` | Yes (`6c3747af...`) |
