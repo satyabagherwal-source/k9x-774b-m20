@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-26T02:29:27.380Z",
-    "lastVerified": "2026-12-26T02:29:27.380Z",
+    "lastChecked": "2026-12-26T02:46:13.864Z",
+    "lastVerified": "2026-12-26T02:46:13.864Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -287,12 +287,12 @@
     "lastVerified": "2026-12-25T00:39:10.630Z"
   },
   "nucleoidai-nucleoid": {
-    "name": "NucleoidAI/Nucleoid",
+    "name": "Nucleoid",
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-26T01:40:36.657Z",
-    "lastVerified": "2026-12-26T01:40:36.657Z",
+    "lastChecked": "2026-12-26T02:46:12.349Z",
+    "lastVerified": "2026-12-26T02:46:12.349Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -301,7 +301,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "d954a592"
   },
   "lapce-lapce": {
     "name": "lapce/lapce",
@@ -884,8 +885,8 @@
     "officialUrl": "https://github.com/rustls/rustls",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-25T20:00:09.515Z",
-    "lastVerified": "2026-12-25T20:00:09.515Z",
+    "lastChecked": "2026-12-26T02:46:07.218Z",
+    "lastVerified": "2026-12-26T02:46:07.218Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-rustls-rustls",
@@ -5913,9 +5914,9 @@
   "lindb-lindb": {
     "name": "lindb",
     "officialUrl": "https://github.com/lindb/lindb",
-    "lastChecked": "2026-12-24T17:16:15.518Z",
+    "lastChecked": "2026-12-26T02:46:09.973Z",
     "revisionIdentifier": "612070e1",
-    "lastVerified": "2026-12-24T17:16:15.518Z"
+    "lastVerified": "2026-12-26T02:46:09.973Z"
   },
   "dicklesworthstone-destructive_command_guard": {
     "name": "Dicklesworthstone/destructive_command_guard",
@@ -6539,12 +6540,12 @@
     "lastVerified": "2026-12-24T19:56:43.776Z"
   },
   "temporalio-temporal": {
-    "name": "temporalio/temporal",
+    "name": "temporal",
     "officialUrl": "https://github.com/temporalio/temporal",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-24T19:56:51.720Z",
-    "lastVerified": "2026-12-24T19:56:51.720Z",
+    "lastChecked": "2026-12-26T02:46:04.787Z",
+    "lastVerified": "2026-12-26T02:46:04.787Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-temporalio-temporal",
@@ -6553,7 +6554,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "3d5633b0"
   },
   "dragonflydb-dragonfly": {
     "name": "dragonflydb/dragonfly",
@@ -10127,5 +10129,46 @@
     "lastChecked": "2026-12-26T02:29:06.580Z",
     "revisionIdentifier": "a6a38404",
     "lastVerified": "2026-12-26T02:29:06.580Z"
+  },
+  "hf-ista-daslab-nemochonk-nano-95b-a7b-preview-gsq-rco-gguf": {
+    "name": "ISTA-DASLab/NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-GGUF",
+    "officialUrl": "https://huggingface.co/ISTA-DASLab/NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-GGUF",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-26T02:45:57.304Z",
+    "lastVerified": "2026-12-26T02:45:57.304Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-ista-daslab-nemochonk-nano-95b-a7b-preview-gsq-rco-gguf",
+    "contentHash": "c9fd9c858f0920362647d5c6df2e0b4473d799798575f38950ecf37b0fdba1db",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "joshcarty-google-searchconsole": {
+    "name": "google-searchconsole",
+    "officialUrl": "https://github.com/joshcarty/google-searchconsole",
+    "lastChecked": "2026-12-26T02:45:59.921Z",
+    "revisionIdentifier": "9ab5a265",
+    "lastVerified": "2026-12-26T02:45:59.921Z"
+  },
+  "joreilly-confetti": {
+    "name": "joreilly/Confetti",
+    "officialUrl": "https://github.com/joreilly/Confetti",
+    "sourceType": "github",
+    "technology": "Kotlin",
+    "lastChecked": "2026-12-26T02:46:07.100Z",
+    "lastVerified": "2026-12-26T02:46:07.100Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-joreilly-confetti",
+    "contentHash": "35319feaed41268dc1a396a416a9c00bafa102b5050ccba4d215cb359cd2cebe",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 8,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   }
 }

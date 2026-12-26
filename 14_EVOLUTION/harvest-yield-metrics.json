@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-26T02:29:22.700Z",
-  "total_cycles_completed": 20572,
-  "total_learnings_persisted": 20572,
-  "total_rules_promoted": 17301,
+  "last_updated": "2026-12-26T02:46:09.474Z",
+  "total_cycles_completed": 20574,
+  "total_learnings_persisted": 20574,
+  "total_rules_promoted": 17302,
   "history": [
-    {
-      "timestamp": "2026-12-25T00:07:52.401Z",
-      "repository": "Mintplex-Labs/anything-llm",
-      "learningId": "learn-github-mintplex-labs-anything-llm",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-25T00:23:18.467Z",
-      "repository": "microsoft/FrogNano-4B-2609",
-      "learningId": "learn-huggingface-microsoft-frognano-4b-2609",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-25T00:23:26.187Z",
       "repository": "CrossPaste/crosspaste-desktop",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-26T02:29:22.700Z",
       "repository": "dathere/qsv",
       "learningId": "learn-github-dathere-qsv",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-26T02:45:58.553Z",
+      "repository": "ISTA-DASLab/NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-GGUF",
+      "learningId": "learn-huggingface-ista-daslab-nemochonk-nano-95b-a7b-preview-gsq-rco-gguf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-26T02:46:09.474Z",
+      "repository": "joreilly/Confetti",
+      "learningId": "learn-github-joreilly-confetti",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

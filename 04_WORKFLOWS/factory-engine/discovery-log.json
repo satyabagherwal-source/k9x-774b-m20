@@ -25099,5 +25099,17 @@
     "qualityScore": 15904,
     "verifiedOrg": false,
     "discoveredAt": "2026-12-26T01:39:00.142Z"
+  },
+  {
+    "name": "ISTA-DASLab/NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-GGUF",
+    "fullName": "ISTA-DASLab/NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-GGUF",
+    "url": "https://huggingface.co/ISTA-DASLab/NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-GGUF",
+    "type": "huggingface",
+    "domain": "huggingface-ai-models",
+    "description": "Verified Hugging Face Model: ISTA-DASLab/NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-GGUF (191 likes, 114542 downloads)",
+    "likes": 191,
+    "downloads": 114542,
+    "qualityScore": 3910,
+    "discoveredAt": "2026-12-26T02:43:43.380Z"
   }
 ]

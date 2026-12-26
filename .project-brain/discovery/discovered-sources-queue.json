@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-26T02:30:18.703Z",
+  "updated_at": "2026-12-26T02:46:18.468Z",
   "stats": {
-    "total_discovered": 22926,
-    "approved_pending_harvest": 21806,
+    "total_discovered": 22937,
+    "approved_pending_harvest": 21817,
     "harvested_count": 0,
     "rejected_count": 1120,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 21750,
+      "COMMUNITY_AND_EXPERT": 21761,
       "OFFICIAL_DOCUMENTATION": 692,
       "STANDARDS_AND_SPECIFICATIONS": 262,
       "ENGINEERING_BLOGS": 16,
@@ -496564,6 +496564,248 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dathere-qsv-learnings.md",
         "fileName": "dathere-qsv-learnings.md"
+      }
+    },
+    "SRC-C53DF89D13ED": {
+      "id": "SRC-C53DF89D13ED",
+      "url": "https://huggingface.co/ISTA-DASLab/NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-GGUF",
+      "title": "https://huggingface.co/ISTA-DASLab/NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-GGUF",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-26T02:46:14.322Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-ista-daslab-nemochonk-nano-95b-a7b-preview-gsq-rco-gguf-learnings.md",
+        "fileName": "hf-ista-daslab-nemochonk-nano-95b-a7b-preview-gsq-rco-gguf-learnings.md"
+      }
+    },
+    "SRC-E354E0212A4F": {
+      "id": "SRC-E354E0212A4F",
+      "url": "https://claude.ai/code/session_017xSuvqyQMzu9G1yr76Nrnz",
+      "title": "https://claude.ai/code/session_017xSuvqyQMzu9G1yr76Nrnz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-26T02:46:15.885Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/joreilly-confetti-learnings.md",
+        "fileName": "joreilly-confetti-learnings.md"
+      }
+    },
+    "SRC-DB04A52390DF": {
+      "id": "SRC-DB04A52390DF",
+      "url": "https://github.com/joreilly/Confetti/assets/6302/ac624a44-4b0b-4a1d-b58b-4ce172b6f3cd",
+      "title": "https://github.com/joreilly/Confetti/assets/6302/ac624a44-4b0b-4a1d-b58b-4ce172b6f3cd",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-26T02:46:16.172Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/joreilly-confetti-learnings.md",
+        "fileName": "joreilly-confetti-learnings.md"
+      }
+    },
+    "SRC-E67E52AC7CC2": {
+      "id": "SRC-E67E52AC7CC2",
+      "url": "https://github.com/webmachinelearning/prompt-api",
+      "title": "https://github.com/webmachinelearning/prompt-api",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-26T02:46:16.439Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/joreilly-confetti-learnings.md",
+        "fileName": "joreilly-confetti-learnings.md"
+      }
+    },
+    "SRC-2F987BB558E8": {
+      "id": "SRC-2F987BB558E8",
+      "url": "https://a2ui.org/",
+      "title": "https://a2ui.org/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-26T02:46:16.701Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/joreilly-confetti-learnings.md",
+        "fileName": "joreilly-confetti-learnings.md"
+      }
+    },
+    "SRC-922DCF54493B": {
+      "id": "SRC-922DCF54493B",
+      "url": "https://confetti-app.dev/graphql",
+      "title": "https://confetti-app.dev/graphql",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-26T02:46:17.101Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/joreilly-confetti-learnings.md",
+        "fileName": "joreilly-confetti-learnings.md"
+      }
+    },
+    "SRC-7027F571B4EF": {
+      "id": "SRC-7027F571B4EF",
+      "url": "https://confetti-app.dev/playground",
+      "title": "https://confetti-app.dev/playground",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-26T02:46:17.365Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/joreilly-confetti-learnings.md",
+        "fileName": "joreilly-confetti-learnings.md"
+      }
+    },
+    "SRC-A5764CBE976C": {
+      "id": "SRC-A5764CBE976C",
+      "url": "https://raw.gi/",
+      "title": "https://raw.gi/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-26T02:46:17.653Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/joreilly-confetti-learnings.md",
+        "fileName": "joreilly-confetti-learnings.md"
+      }
+    },
+    "SRC-DD80C3880AF9": {
+      "id": "SRC-DD80C3880AF9",
+      "url": "https://claude.ai/code/session_017xSuvp5bseaemx4cEsSWwY",
+      "title": "https://claude.ai/code/session_017xSuvp5bseaemx4cEsSWwY",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-26T02:46:17.916Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/joreilly-confetti-learnings.md",
+        "fileName": "joreilly-confetti-learnings.md"
+      }
+    },
+    "SRC-24A3C716DF42": {
+      "id": "SRC-24A3C716DF42",
+      "url": "https://claude.ai/code/session_017xSuvp5bseaemx4cE",
+      "title": "https://claude.ai/code/session_017xSuvp5bseaemx4cE",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-26T02:46:18.180Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/joreilly-confetti-learnings.md",
+        "fileName": "joreilly-confetti-learnings.md"
+      }
+    },
+    "SRC-3902518AB47F": {
+      "id": "SRC-3902518AB47F",
+      "url": "https://claude.ai/code/session_017xSuvosHDKvK7Rem28RNFR",
+      "title": "https://claude.ai/code/session_017xSuvosHDKvK7Rem28RNFR",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-26T02:46:18.468Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/joreilly-confetti-learnings.md",
+        "fileName": "joreilly-confetti-learnings.md"
       }
     }
   }

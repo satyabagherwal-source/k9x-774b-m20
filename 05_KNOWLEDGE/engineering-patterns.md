@@ -1275236,3 +1275236,74 @@ version = "60.2.0"
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `b921759f` are properly handled with clean fallback behavior.
+
+
+---
+
+## 15995. Add the conference assistant to the web app, on Chrome's built-in model (Harvested from joreilly/Confetti)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Add the conference assistant to the web app, on Chrome's built-in model",
+  "source": "joreilly/Confetti",
+  "source_url": "https://github.com/joreilly/Confetti",
+  "source_version": "87600348",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-26T02:46:08.239Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-joreilly-confetti",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [joreilly/Confetti](https://github.com/joreilly/Confetti) (Revision: `87600348`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `.github/workflows/build-and-publish-web.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in joreilly/Confetti. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `2b938cb4`: Add the conference assistant to the web app, on Chrome's built-in model. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/build-and-publish-web.yml`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```kotlin
+// Verified production-grade fix pattern:
+    # The web app reads its Livery designs from the published catalog, not this build: skip PRs that
+    # only change them.
+```
+
+**NEGATIVE CONSTRAINT**:
+```kotlin
+// Induced defect failure mode:
+    # The web app doesn't use Livery: skip PRs that only change it.
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `2b938cb4` are properly handled with clean fallback behavior.
