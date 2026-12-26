@@ -22080,3 +22080,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-telegrammessenger-tinyasr` | `https://huggingface.co/TelegramMessenger/TinyASR` | `hf-telegra` | Multi-dimensional audit evidence | 2026-12-26T19:36:18.389Z |
 | `learn-huggingface-xiaomimimo-mimo-v2-6-distill-qwen-9b` | `https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B` | `hf-xiaomim` | Multi-dimensional audit evidence | 2026-12-26T19:36:21.267Z |
 | `learn-dom-d-8d5a0191` | `project://hf-telegrammessenger-tinyasr` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-telegrammessenger-tinyasr-learnings.md` | 2026-12-26T19:37:11.347Z |
+| `learn-huggingface-inclusionai-ming-image-0-1-design` | `https://huggingface.co/inclusionAI/Ming-Image-0.1-Design` | `hf-inclusi` | Multi-dimensional audit evidence | 2026-12-26T19:51:27.003Z |
+| `learn-github-easegress-io-easegress` | `https://github.com/easegress-io/easegress` | `67da733d` | Multi-dimensional audit evidence | 2026-12-26T19:51:36.169Z |
+| `learn-github-ontos-ai-knowhere` | `https://github.com/Ontos-AI/knowhere` | `930fff03` | Multi-dimensional audit evidence | 2026-12-26T19:51:41.308Z |
+| `learn-dom-d-b5ab2259` | `project://easegress-io-easegress` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/easegress-io-easegress-learnings.md` | 2026-12-26T19:52:23.700Z |

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-26T19:36:21.281Z",
+  "last_updated": "2026-12-26T19:51:41.319Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -620,14 +620,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-inclusionai-ming-image-0-1-design",
-      "content_hash": "4a1cc0260bce7ce20445c7c61120988c17305c0e35ae7b664b7c168b42ce9bb6",
-      "verified_at": "2026-12-23T23:57:43.068Z",
+      "content_hash": "fbb3588a8c574f072dd57731d5fcca7c0efbd2931f0e43fc451b381acf00e596",
+      "verified_at": "2026-12-26T19:51:27.014Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-23T23:57:43.068Z"
+      "last_updated": "2026-12-26T19:51:27.014Z"
     },
     "deepseek-ai/DeepSeek-V4.1-Flash": {
       "repository": "deepseek-ai/DeepSeek-V4.1-Flash",
@@ -3576,14 +3576,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-ontos-ai-knowhere",
-      "content_hash": "9603bcd422ab2854b25576c082b6732d02cad2b0f15f8700caf527728559ffda",
-      "verified_at": "2026-12-25T07:46:43.406Z",
+      "content_hash": "71578f10c39a14bec236ee54af630624cf769f6755437f9a6548543c616b227b",
+      "verified_at": "2026-12-26T19:51:41.318Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-25T07:46:43.406Z"
+      "last_updated": "2026-12-26T19:51:41.318Z"
     },
     "Bitterbot-AI/bitterbot-desktop": {
       "repository": "Bitterbot-AI/bitterbot-desktop",
@@ -4251,14 +4251,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-easegress-io-easegress",
-      "content_hash": "202c71b6c867a413c99adb2d55b678ea30c32d713d142f102a7d39ac00b73a02",
-      "verified_at": "2026-12-22T18:05:24.463Z",
+      "content_hash": "da4bd7ec971c1fde4bb05e06ac6ce9336a4f15ecb775014515b4ab2feb3fcada",
+      "verified_at": "2026-12-26T19:51:36.180Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T18:05:24.463Z"
+      "last_updated": "2026-12-26T19:51:36.180Z"
     },
     "mimblewimble/grin": {
       "repository": "mimblewimble/grin",

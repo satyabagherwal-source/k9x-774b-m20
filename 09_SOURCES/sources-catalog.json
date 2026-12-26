@@ -505,8 +505,8 @@
     "sourceUrl": "https://huggingface.co/inclusionAI/Ming-Image-0.1-Design",
     "sourceVersion": "hf-inclusionai-ming-image-0.1-design",
     "license": "Open-Source",
-    "contentHash": "4a1cc0260bce7ce20445c7c61120988c17305c0e35ae7b664b7c168b42ce9bb6",
-    "lastHarvestedAt": "2026-12-23T23:57:43.056Z",
+    "contentHash": "fbb3588a8c574f072dd57731d5fcca7c0efbd2931f0e43fc451b381acf00e596",
+    "lastHarvestedAt": "2026-12-26T19:51:27.003Z",
     "learningId": "learn-huggingface-inclusionai-ming-image-0-1-design"
   },
   "hf-deepseek-ai-deepseek-v4.1-flash": {
@@ -2293,10 +2293,10 @@
     "repository": "Ontos-AI/knowhere",
     "platform": "github",
     "sourceUrl": "https://github.com/Ontos-AI/knowhere",
-    "sourceVersion": "8c9889aa",
+    "sourceVersion": "930fff03",
     "license": "Apache-2.0",
-    "contentHash": "9603bcd422ab2854b25576c082b6732d02cad2b0f15f8700caf527728559ffda",
-    "lastHarvestedAt": "2026-12-25T07:46:43.394Z",
+    "contentHash": "71578f10c39a14bec236ee54af630624cf769f6755437f9a6548543c616b227b",
+    "lastHarvestedAt": "2026-12-26T19:51:41.308Z",
     "learningId": "learn-github-ontos-ai-knowhere"
   },
   "bitterbot-ai-bitterbot-desktop": {
@@ -2743,10 +2743,10 @@
     "repository": "easegress-io/easegress",
     "platform": "github",
     "sourceUrl": "https://github.com/easegress-io/easegress",
-    "sourceVersion": "203ad0f4",
+    "sourceVersion": "67da733d",
     "license": "Apache-2.0",
-    "contentHash": "202c71b6c867a413c99adb2d55b678ea30c32d713d142f102a7d39ac00b73a02",
-    "lastHarvestedAt": "2026-12-22T18:05:24.452Z",
+    "contentHash": "da4bd7ec971c1fde4bb05e06ac6ce9336a4f15ecb775014515b4ab2feb3fcada",
+    "lastHarvestedAt": "2026-12-26T19:51:36.169Z",
     "learningId": "learn-github-easegress-io-easegress"
   },
   "mimblewimble-grin": {

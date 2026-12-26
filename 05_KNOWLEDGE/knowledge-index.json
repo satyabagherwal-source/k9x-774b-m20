@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-26T19:37:18.078Z",
+  "last_updated": "2026-12-26T19:52:29.044Z",
   "total_verified_learnings": 9425,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -113919,9 +113919,9 @@
       "title": "Research & Knowledge Intelligence: inclusionAI/Ming-Image-0.1-Design Core Invariants",
       "repository": "inclusionAI/Ming-Image-0.1-Design",
       "source_version": "hf-inclusionai-ming-image-0.1-design",
-      "content_hash": "2d9bc694bb8e82c2a1a6cc1aef492b6add74ba250e64608fe865b391b207d915",
+      "content_hash": "626f87e54f043b339a1be8de1ce49948bab6e8c92a9764da4334901b30e023e7",
       "domain_letter": "D",
-      "persisted_at": "2026-12-23T23:57:43.607Z"
+      "persisted_at": "2026-12-26T19:51:27.499Z"
     },
     "candidate_directive-fix-fix-what-the-local-stores-campaign-found-in-maildir-and-mbox": {
       "item_id": "candidate_directive-fix-fix-what-the-local-stores-campaign-found-in-maildir-and-mbox",
@@ -114027,9 +114027,9 @@
       "title": "Research & Knowledge Intelligence: hf-inclusionai-ming-image-0.1-design-learnings Core Invariants",
       "repository": "hf-inclusionai-ming-image-0.1-design-learnings",
       "source_version": "HEAD",
-      "content_hash": "09697a91bb89865ecf0fa2d2d4e62dc194a49a90f5b17e584bc9b5d471fc8baf",
+      "content_hash": "5aabdbd3ba77334b25cd2bca1fc239d8c8b99cfc31f25c32a556e7eac88d5f4d",
       "domain_letter": "D",
-      "persisted_at": "2026-12-23T23:58:07.798Z"
+      "persisted_at": "2026-12-26T19:51:46.481Z"
     },
     "candidate_directive-record-the-board-signature-after-autoroute-import_ses-and-refill_zones": {
       "item_id": "candidate_directive-record-the-board-signature-after-autoroute-import_ses-and-refill_zones",
@@ -224029,8 +224029,8 @@
       "slug": "ontos-ai-knowhere",
       "platform": "github",
       "source_url": "https://github.com/Ontos-AI/knowhere",
-      "source_version": "8c9889aa",
-      "content_hash": "9603bcd422ab2854b25576c082b6732d02cad2b0f15f8700caf527728559ffda",
+      "source_version": "930fff03",
+      "content_hash": "71578f10c39a14bec236ee54af630624cf769f6755437f9a6548543c616b227b",
       "dossier_path": "07_PROJECT_LEARNING/ontos-ai-knowhere-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/ontos-ai-knowhere-learnings.md",
       "promoted_rules": [
@@ -224053,6 +224053,11 @@
           "number": 9067,
           "title": "Reject page-memory documents whose page count cannot be read",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 9092,
+          "title": "Empirical Invariant Guard in AGENTS.md",
+          "status": "ALREADY_PRESENT_VERIFIED"
         },
         {
           "number": 9246,
@@ -224180,7 +224185,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-25T07:46:42.828Z",
+      "verified_at": "2026-12-26T19:51:40.788Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -224222,10 +224227,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-ontos-ai-knowhere-architecture-intelligence-ontos-ai-knowhere-core-invariants.md",
       "title": "Architecture Intelligence: Ontos-AI/knowhere Core Invariants",
       "repository": "Ontos-AI/knowhere",
-      "source_version": "5fbf8f24",
-      "content_hash": "3cf5d18f8ab918224193e05977b11129e4c4e4ae5556ae201d3a85f784bcd9f7",
+      "source_version": "930fff03",
+      "content_hash": "545fa4e331925ca3fd66f8c13e8bd0c006512956b5c79cc4061dab8e923c53b9",
       "domain_letter": "G",
-      "persisted_at": "2026-12-23T23:58:00.598Z"
+      "persisted_at": "2026-12-26T19:51:42.219Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-ontos-ai-knowhere": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-ontos-ai-knowhere",
@@ -224234,10 +224239,10 @@
       "relative_path": "08_VERIFICATION/ontos-ai-knowhere-verification-protocol-empirical-defect-shield-for-ontos-ai-kno.md",
       "title": "Verification Protocol: Empirical Defect Shield for Ontos-AI/knowhere",
       "repository": "Ontos-AI/knowhere",
-      "source_version": "8c9889aa",
-      "content_hash": "8bbf7b223659bf6010c1496a4b3afe2c32ea12c4cbf07d2d3cb46dd64664c398",
+      "source_version": "930fff03",
+      "content_hash": "4acababdb8faa9ccfde467d89ee99f55f5ad58e2c671d91eca7b6dbecb5efa62",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T07:46:44.811Z"
+      "persisted_at": "2026-12-26T19:51:42.670Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-meta-llama-meta-llama-3-8b-learnings-core-inv": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-meta-llama-meta-llama-3-8b-learnings-core-inv",
@@ -224259,9 +224264,9 @@
       "title": "Architecture Intelligence: ontos-ai-knowhere-learnings Core Invariants",
       "repository": "ontos-ai-knowhere-learnings",
       "source_version": "HEAD",
-      "content_hash": "09ddedeefd658bc953827f503481de881510f410a8cedb9afe3441f84deaf5a0",
+      "content_hash": "85fc2d651000707e7c84e260308e8ff6e9edd740e6b667fa5b8785af78dd6b41",
       "domain_letter": "G",
-      "persisted_at": "2026-12-23T23:58:11.910Z"
+      "persisted_at": "2026-12-26T19:52:28.543Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-ontos-ai-knowhere-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-ontos-ai-knowhere-learnings",
@@ -224271,9 +224276,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for ontos-ai-knowhere-learnings",
       "repository": "ontos-ai-knowhere-learnings",
       "source_version": "HEAD",
-      "content_hash": "3f2617015e36df5efebf350253cf358b60589b4d08ec3ddd1015d9565b7ae99f",
+      "content_hash": "0ebfef95023a9b8f6cd3052e9af0b1db6a01d23b48a01df510fc5b2fb18088db",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T07:46:52.097Z"
+      "persisted_at": "2026-12-26T19:52:29.044Z"
     },
     "learn-github-gardener-gardener": {
       "learning_id": "learn-github-gardener-gardener",
@@ -308202,26 +308207,26 @@
       "category": "ENGINEERING_PATTERN",
       "rule_number": 9092,
       "title": "Empirical Invariant Guard in AGENTS.md",
-      "source_url": "https://github.com/tickernelz/opencode-mem",
-      "source_version": "f97c5f3a",
+      "source_url": "https://github.com/Ontos-AI/knowhere",
+      "source_version": "930fff03",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-16T19:09:40.869Z"
+      "verified_at": "2026-12-26T19:51:40.788Z"
     },
     "candidate_directive-empirical-invariant-guard-in-agents-md": {
       "item_id": "candidate_directive-empirical-invariant-guard-in-agents-md",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-8QEK-empirical-invariant-guard-in-agents-md.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-6432-empirical-invariant-guard-in-agents-md.md",
       "title": "Empirical Invariant Guard in AGENTS.md",
-      "repository": "tickernelz-opencode-mem-learnings",
+      "repository": "ontos-ai-knowhere-learnings",
       "source_version": "HEAD",
-      "content_hash": "6abf4b04fdc3ab162c0782284ddff2dcc4162d0fe17f0357bc1dbd4706dce86b",
+      "content_hash": "f98edad4eb63f441c455f547f4087717d1e5f0a588e7b97974a60dbdda582049",
       "domain_letter": "D",
-      "persisted_at": "2026-12-16T19:09:48.332Z"
+      "persisted_at": "2026-12-26T19:52:27.951Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-contrastive-lm-clm-v0-1-8b-learnings-core-inv": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-contrastive-lm-clm-v0-1-8b-learnings-core-inv",
@@ -310704,7 +310709,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/inclusionAI/Ming-Image-0.1-Design",
       "source_version": "hf-inclusionai-ming-image-0.1-design",
-      "content_hash": "4a1cc0260bce7ce20445c7c61120988c17305c0e35ae7b664b7c168b42ce9bb6",
+      "content_hash": "fbb3588a8c574f072dd57731d5fcca7c0efbd2931f0e43fc451b381acf00e596",
       "dossier_path": "07_PROJECT_LEARNING/hf-inclusionai-ming-image-0.1-design-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-inclusionai-ming-image-0.1-design-learnings.md",
       "promoted_rules": [],
@@ -310713,7 +310718,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-23T23:57:42.560Z",
+      "verified_at": "2026-12-26T19:51:26.440Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -485558,8 +485563,8 @@
       "slug": "easegress-io-easegress",
       "platform": "github",
       "source_url": "https://github.com/easegress-io/easegress",
-      "source_version": "203ad0f4",
-      "content_hash": "202c71b6c867a413c99adb2d55b678ea30c32d713d142f102a7d39ac00b73a02",
+      "source_version": "67da733d",
+      "content_hash": "da4bd7ec971c1fde4bb05e06ac6ce9336a4f15ecb775014515b4ab2feb3fcada",
       "dossier_path": "07_PROJECT_LEARNING/easegress-io-easegress-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/easegress-io-easegress-learnings.md",
       "promoted_rules": [
@@ -485584,7 +485589,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-22T18:05:23.940Z",
+      "verified_at": "2026-12-26T19:51:35.564Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -485612,10 +485617,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-easegress-io-easegress-architecture-intelligence-easegress-io-easegress-core-inv.md",
       "title": "Architecture Intelligence: easegress-io/easegress Core Invariants",
       "repository": "easegress-io/easegress",
-      "source_version": "203ad0f4",
-      "content_hash": "f088358835d46e6f19b45ff0ef45aaed77962c84eeadf2d4759cb9687f521440",
+      "source_version": "67da733d",
+      "content_hash": "163570375f26d952f8a4f8d1bd09eb9b256ba83cf721fe2083483985195682b6",
       "domain_letter": "G",
-      "persisted_at": "2026-12-22T18:05:25.338Z"
+      "persisted_at": "2026-12-26T19:51:36.650Z"
     },
     "agent_contract-agent-contract-easegress-io-easegress-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-easegress-io-easegress-autonomous-specialist-persona",
@@ -485624,10 +485629,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/easegress-io-easegress-agent-contract-easegress-io-easegress-autonomous-speciali.md",
       "title": "Agent Contract: easegress-io/easegress Autonomous Specialist Persona",
       "repository": "easegress-io/easegress",
-      "source_version": "203ad0f4",
-      "content_hash": "30dce89fe8c6c0725aa94f26e2b5abc16e21c54183afb4a1adda95fa5c61fe88",
+      "source_version": "67da733d",
+      "content_hash": "49238fdbcd5c18d451b04e816dd8fc845989e1d6c9b54558c32c42f27b191044",
       "domain_letter": "G",
-      "persisted_at": "2026-12-22T18:05:25.770Z"
+      "persisted_at": "2026-12-26T19:51:37.106Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-easegress-io-easegress": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-easegress-io-easegress",
@@ -485675,9 +485680,9 @@
       "title": "Architecture Intelligence: easegress-io-easegress-learnings Core Invariants",
       "repository": "easegress-io-easegress-learnings",
       "source_version": "HEAD",
-      "content_hash": "de39aa9173c935f64f6f95f6ad530690fb89e3b8614c7b705fd9eb710f08d5d1",
+      "content_hash": "05807b5f376664193bd54f80b35a6f509ac83e5cfe3e45b2148d335eae83c714",
       "domain_letter": "G",
-      "persisted_at": "2026-12-18T00:13:03.671Z"
+      "persisted_at": "2026-12-26T19:52:26.226Z"
     },
     "agent_contract-agent-contract-easegress-io-easegress-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-easegress-io-easegress-learnings-autonomous-specialist-persona",
@@ -485687,9 +485692,9 @@
       "title": "Agent Contract: easegress-io-easegress-learnings Autonomous Specialist Persona",
       "repository": "easegress-io-easegress-learnings",
       "source_version": "HEAD",
-      "content_hash": "5719c46be498d8fd1dd3be54397eecebdefcf94fd6b198328a7146c0308e9e40",
+      "content_hash": "9fb7eae01996592acda82e2f310441411533aa345cfa532c149b2048de54b8fd",
       "domain_letter": "G",
-      "persisted_at": "2026-12-18T00:13:04.081Z"
+      "persisted_at": "2026-12-26T19:52:26.729Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-easegress-io-easegress-learnin": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-easegress-io-easegress-learnin",

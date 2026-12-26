@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261224-WMR0",
-    "timestamp": "2026-12-24T04:45:57.420Z",
-    "repository": "NucleoidAI/Nucleoid",
-    "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "733ca3a485591a014f41aeabe6798b793090e84cdf8510fb29bf94ab2edf5a51",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261224-JBNR",
-    "timestamp": "2026-12-24T05:03:36.135Z",
-    "repository": "amazon/chronos-2",
-    "learningId": "learn-huggingface-amazon-chronos-2",
-    "contentHash": "c162d874ee36202be8e328be1357efb88cb98cb6653691f61bedc6955e1f9557",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261224-02OJ",
-    "timestamp": "2026-12-24T05:16:37.651Z",
-    "repository": "Comfy-Org/MiniMax-H3",
-    "learningId": "learn-huggingface-comfy-org-minimax-h3",
-    "contentHash": "a75903be750974c959edd2af6d19e2747204be61e50bb47ac2c8137e0a6976be",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261224-0ASR",
     "timestamp": "2026-12-24T05:16:48.171Z",
     "repository": "wcandillon/react-native-skia",
@@ -7492,6 +7447,51 @@
     "contentHash": "32ade6b4779924f6733d9e631edc7b8605764c5685cd64733b650beee3352b60",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261226-4T1X",
+    "timestamp": "2026-12-26T19:51:26.997Z",
+    "repository": "inclusionAI/Ming-Image-0.1-Design",
+    "learningId": "learn-huggingface-inclusionai-ming-image-0-1-design",
+    "contentHash": "fbb3588a8c574f072dd57731d5fcca7c0efbd2931f0e43fc451b381acf00e596",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261226-504J",
+    "timestamp": "2026-12-26T19:51:36.163Z",
+    "repository": "easegress-io/easegress",
+    "learningId": "learn-github-easegress-io-easegress",
+    "contentHash": "da4bd7ec971c1fde4bb05e06ac6ce9336a4f15ecb775014515b4ab2feb3fcada",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261226-543A",
+    "timestamp": "2026-12-26T19:51:41.302Z",
+    "repository": "Ontos-AI/knowhere",
+    "learningId": "learn-github-ontos-ai-knowhere",
+    "contentHash": "71578f10c39a14bec236ee54af630624cf769f6755437f9a6548543c616b227b",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

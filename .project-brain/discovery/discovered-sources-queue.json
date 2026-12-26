@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-26T19:37:11.488Z",
+  "updated_at": "2026-12-26T19:52:25.406Z",
   "stats": {
-    "total_discovered": 23054,
+    "total_discovered": 23058,
     "approved_pending_harvest": 21930,
     "harvested_count": 0,
-    "rejected_count": 1124,
+    "rejected_count": 1128,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 21876,
+      "COMMUNITY_AND_EXPERT": 21880,
       "OFFICIAL_DOCUMENTATION": 693,
       "STANDARDS_AND_SPECIFICATIONS": 263,
       "ENGINEERING_BLOGS": 16,
@@ -499352,6 +499352,66 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-telegrammessenger-tinyasr-learnings.md",
         "fileName": "hf-telegrammessenger-tinyasr-learnings.md"
+      }
+    },
+    "SRC-2137FF1A2573": {
+      "id": "SRC-2137FF1A2573",
+      "url": "http://localhost:2381/apis/v2/objects%60",
+      "title": "http://localhost:2381/apis/v2/objects%60",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-26T19:52:24.503Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/easegress-io-easegress-learnings.md",
+        "fileName": "easegress-io-easegress-learnings.md"
+      }
+    },
+    "SRC-3A9355D86575": {
+      "id": "SRC-3A9355D86575",
+      "url": "http://localhost:2381/apis/v2/mqttproxy/mq/topics/publish%60",
+      "title": "http://localhost:2381/apis/v2/mqttproxy/mq/topics/publish%60",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-26T19:52:24.829Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/easegress-io-easegress-learnings.md",
+        "fileName": "easegress-io-easegress-learnings.md"
+      }
+    },
+    "SRC-F2E6C22C2A15": {
+      "id": "SRC-F2E6C22C2A15",
+      "url": "http://localhost:2381/apis/v2/objects/demo-pipeline%60",
+      "title": "http://localhost:2381/apis/v2/objects/demo-pipeline%60",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-26T19:52:25.151Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/easegress-io-easegress-learnings.md",
+        "fileName": "easegress-io-easegress-learnings.md"
+      }
+    },
+    "SRC-EA36BFE14B01": {
+      "id": "SRC-EA36BFE14B01",
+      "url": "http://localhost:2380/",
+      "title": "http://localhost:2380/",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-26T19:52:25.406Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/easegress-io-easegress-learnings.md",
+        "fileName": "easegress-io-easegress-learnings.md"
       }
     }
   }

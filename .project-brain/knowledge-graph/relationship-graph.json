@@ -2,12 +2,12 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-26T19:37:11.340Z",
+  "updated_at": "2026-12-26T19:52:23.694Z",
   "statistics": {
-    "total_nodes": 1250,
+    "total_nodes": 1251,
     "total_edges": 440,
     "domain_distribution": {
-      "D": 590,
+      "D": 591,
       "M": 1,
       "H": 338,
       "J": 43,
@@ -27868,6 +27868,28 @@
       ],
       "created_at": "2026-12-26T19:37:11.339Z",
       "updated_at": "2026-12-26T19:37:11.339Z"
+    },
+    "DOM-D-B5AB2259": {
+      "id": "DOM-D-B5AB2259",
+      "domain": "D",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Forensic Learning Record (Deep Inspection): easegress-io/easegress",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/easegress-io-easegress-learnings.md`  \n> **Source**: github ([https://github.com/eas -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/easegress-io-easegress-learnings.md`  \n> **Source**: github ([https://github.com/eas",
+      "confidence": 0.6,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://easegress-io-easegress/easegress-io-easegress-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-26T19:51:46.917Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (easegress-io-easegress)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "D",
+        "Research & Knowledge Intelligence"
+      ],
+      "created_at": "2026-12-26T19:52:23.694Z",
+      "updated_at": "2026-12-26T19:52:23.694Z"
     }
   },
   "edges": [

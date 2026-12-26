@@ -22047,3 +22047,7 @@
 | `CYCLE-20261226-LBYN` | `2026-12-26T19:36:18.383Z` | `TelegramMessenger/TinyASR` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-telegrammessenger-tinyasr-learnings.md` | Yes (`21441e3d...`) |
 | `CYCLE-20261226-LE6L` | `2026-12-26T19:36:21.261Z` | `XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-xiaomimimo-mimo-v2.6-distill-qwen-9b-learnings.md` | Yes (`32ade6b4...`) |
 | `CYCLE-2026-12-26-PROJ-EVOLVE` | `2026-12-26T19:37:11.347Z` | `hf-telegrammessenger-tinyasr` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-8D5A0191` [Domain D] | Yes (`191c81bd...`) |
+| `CYCLE-20261226-4T1X` | `2026-12-26T19:51:26.997Z` | `inclusionAI/Ming-Image-0.1-Design` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-inclusionai-ming-image-0.1-design-learnings.md` | Yes (`fbb3588a...`) |
+| `CYCLE-20261226-504J` | `2026-12-26T19:51:36.163Z` | `easegress-io/easegress` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/easegress-io-easegress-learnings.md` | Yes (`da4bd7ec...`) |
+| `CYCLE-20261226-543A` | `2026-12-26T19:51:41.302Z` | `Ontos-AI/knowhere` | Commit diff / Patch analysis | `VERIFIED` | `Rule 9092` | Yes (`71578f10...`) |
+| `CYCLE-2026-12-26-PROJ-EVOLVE` | `2026-12-26T19:52:23.700Z` | `easegress-io-easegress` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-B5AB2259` [Domain D] | Yes (`6d1f7e25...`) |

@@ -4,17 +4,17 @@
 {
   "source_repository": "easegress-io/easegress",
   "source_url": "https://github.com/easegress-io/easegress",
-  "source_version": "203ad0f4",
+  "source_version": "67da733d",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-22T18:05:24.911Z",
+  "timestamp": "2026-12-26T19:51:36.648Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-easegress-io-easegress",
   "canonical_classification": "agent_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [easegress-io/easegress](https://github.com/easegress-io/easegress) (Revision: `203ad0f4`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-22T18:05:24.911Z`  
+> **Provenance**: Harvested from [easegress-io/easegress](https://github.com/easegress-io/easegress) (Revision: `67da733d`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-26T19:51:36.648Z`  
 > **Learning ID**: `learn-github-easegress-io-easegress`
 
 
@@ -29,7 +29,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/easegress-io-easegress-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/easegress-io/easegress](https://github.com/easegress-io/easegress))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-22T18:05:22.487Z  
+> **Harvest Timestamp**: 2026-12-26T19:51:34.959Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -39,7 +39,7 @@ PROVENANCE_END -->
 - **Description**: A Cloud Native traffic orchestration system. (CNCF Project)
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 5866 stars
+- **Stars / Engagement**: 5867 stars
 
 ---
 
@@ -1990,14 +1990,11 @@ func (worker *Worker) encodeByAcceptType(accept string, jsonSt interface{}, xmlS
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #1525** (2026-10-13): **[Bug]: The KafkaMQTT filter does not automatically reconnect to Kafka if the Kafka broker is unavailable when Easegress starts.**
-  *Symptoms*: **Describe the bug** The KafkaMQTT filter does not automatically reconnect to Kafka if the Kafka broker is unavailable when Easegress starts.  If Kafka is down during Easegress startup, the KafkaMQTT filter initialization fails once. After Kafka becomes available again, Easegress does not retry the connection and the filter remains unavailable until Easegress is restarted or the object configuration is updated.  **To Reproduce** Steps to reproduce the behavior:  1. Stop Kafka broker. 2. Start Easegress. 3. Configure a Pipeline with KafkaMQTT filter pointing to the unavailable Kafka broker. 4. Check Easegress logs.  The following error appears:   recover from Init, err: start sarama producer with address [127.0.0.1:9092] failed: kafka: client has run out of available brokers to talk to: dial tcp 127.0.0.1:9092: connect: connection refused   5. Start Kafka broker. 6. Wait for KafkaMQTT to reconnect.  No reconnect attempts are performed.  The only way to restore the filter is to restart Easegress or update the Pipeline object.  **Expected behavior** KafkaMQTT should automatically retry connecting to Kafka after the initial connection failure.  The filter should recover automatically when Kafka becomes available again without requiring Easegress restart or Pipeline update.  **Version** Easegress v2.11.0  **Configuration MQTT Proxy**  * Easegress Configuration ``` name: pipeline-mqtt-publish kind: Pipeline protocol: MQTT flow: - filter: publish-kafka-backend  filters: - name: publ
+- **Issue #1537** (2026-12-25): **[Bug]: MQTTProxy publish API panics with a nil pointer when a member URL is invalid**
+  *Symptoms*: **Describe the bug** Publishing a message through the MQTTProxy HTTP API panics when the URL of another cluster member cannot be parsed.  `Broker.requestTransfer` sets `req.Header` before checking the error from `http.NewRequest`, so `req` is nil when the URL is invalid. The API returns 500, and the message is not delivered to local clients or to any members not yet processed.  This can happen with a valid startup option: `--api-addr` accepts a service name as the port, for example `localhost:radan-http`, but a URL does not.  **To Reproduce** Steps to reproduce the behavior: 1. Start a two-member cluster. Start member `b` with a service name as its API port, for example `--api-addr localhost:radan-http` (8088 in `/etc/services`). 2. Create the MQTTProxy below through member `a`:    `curl -X POST --data-binary @mqtt.yaml http://localhost:2381/apis/v2/objects` 3. Publish a message through member `a`:    `curl -X POST -d '{"topic":"t","qos":1,"payload":"hi"}' http://localhost:2381/apis/v2/mqttproxy/mq/topics/publish` 4. See the 500 response:    `{"code":500,"message":"runtime error: invalid memory address or nil pointer dereference"}`  **Expected behavior** The invalid member is logged and skipped, and the message is still delivered to local clients and the other members.  **Version** main branch, commit 203ad0f4, built with Go 1.27.5  **Configuration** * Easegress Configuration  Two primary members on one machine, each with its own ports and directories. Member `b` uses `--api-
 
-- **Issue #1170** (2024-01-28): **[Bug]: easegress-server --signal-upgrade=true panic**
-  *Symptoms*:  - Easegress v2.6.4 - 22.04.1-Ubuntu x86_64  ---  When I reload the easegress-server with command `easegress-server --signal-upgrade=true`. It will panic.  ``` panic: close of closed channel  goroutine 1 [running]: github.com/megaease/easegress/v2/pkg/api.(*dynamicMux).close(...)         github.com/megaease/easegress/v2/pkg/api/dynamicmux.go:139 github.com/megaease/easegress/v2/pkg/api.(*Server).Close(0xc000401900, 0x0?)         github.com/megaease/easegress/v2/pkg/api/server.go:131 +0x111 github.com/megaease/easegress/v2/cmd.RunServer()         github.com/megaease/easegress/v2/cmd/server.go:142 +0x78a main.main()         github.com/megaease/easegress/v2/cmd/server/main.go:27 +0x17 ```
-  **Post-Mortem & Fix Analysis**:
-  > Hi, thanks for you report, we will check what happens here...
-  > Fixed
+- **Issue #1535** (2026-12-25): **[Bug]: FileServer filter panics with "close of closed channel" on pipeline reload**
+  *Symptoms*: **Describe the bug** Updating a Pipeline that contains a FileServer filter panics with `close of closed channel`.  `FileServer.Inherit` closes the previous generation, and then `Pipeline.Inherit` closes it again. The second close panics in `BufferPool.Close`.  The panic is recovered and traffic continues, but `Pipeline.Close` stops early, so other filters in the old pipeline may never be closed.  **To Reproduce** Steps to reproduce the behavior: 1. Start Easegress and save the two configurations below as `pipeline.yaml` and `server.yaml`. 2. Create both objects:    `curl -X POST --data-binary @pipeline.yaml http://localhost:2381/apis/v2/objects`    `curl -X POST --data-binary @server.yaml http://localhost:2381/apis/v2/objects` 3. Change `compress: ""` to `compress: "gzip"` in `pipeline.yaml`. 4. Update the pipeline:    `curl -X PUT --data-binary @pipeline.yaml http://localhost:2381/apis/v2/objects/demo-pipeline` 5. See the error in the server log.  **Expected behavior** The pipeline reloads without a panic, and the previous generation is closed only once.  **Version** main branch, commit 203ad0f4, built with Go 1.27.5  **Configuration** * Easegress Configuration  Single node. Only the name, ports and directories were changed from the defaults.  * HTTP server configuration ```yaml name: demo-server kind: HTTPServer port: 10080 https: false rules: - paths:   - pathPrefix: /     backend: demo-pipeline ```  * Pipeline Configuration ```yaml name: demo-pipeline kind: Pipeline filte
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2014,67 +2011,199 @@ func (worker *Worker) encodeByAcceptType(accept string, jsonSt interface{}, xmlS
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `afa2705f` (2026-12-22)
-**Commit Message**: Accept float arguments in the builder addf, subf, mulf and divf template functions (#1533)
+### Incident Patch 1: `67da733d` (2026-12-25)
+**Commit Message**: fix(fileserver): don't close the previous generation in Inherit (#1536)
 
-**File**: `pkg/filters/builder/extrafuncs.go` (modified, +4/-0)
+Reloading a pipeline with a FileServer filter panicked with "close of
+closed channel", because both FileServer.Inherit and Pipeline.Inherit
+closed the previous generation.
+
+Leave closing to the pipeline, as the Filter interface requires, and add
+tests for the filter and for a pipeline reload.
+
+**File**: `pkg/filters/fileserver/fileserver.go` (modified, +0/-1)
 ```diff
-@@ -54,6 +54,10 @@ func toFloat64(val interface{}) float64 {
- 		return float64(v)
- 	case uintptr:
- 		return float64(v)
-+	case float32:
-+		return float64(v)
-+	case float64:
-+		return v
- 	case json.Number:
- 		f, e := v.Float64()
- 		if e == nil {
+@@ -161,7 +161,6 @@ func (f *FileServer) Init() {
+ 
+ // Inherit inherits previous generation of FileServer.
+ func (f *FileServer) Inherit(previousGeneration filters.Filter) {
+-	previousGeneration.Close()
+ 	f.Init()
+ }
+ 
 ```
 
-**File**: `pkg/filters/builder/extrafuncs_test.go` (modified, +9/-0)
+**File**: `pkg/filters/fileserver/fileserver_test.go` (modified, +57/-0)
 ```diff
-@@ -18,8 +18,10 @@
- package builder
+@@ -29,7 +29,10 @@ import (
  
- import (
-+	"bytes"
- 	"encoding/json"
- 	"testing"
-+	"text/template"
- 
+ 	"github.com/megaease/easegress/v2/pkg/context"
+ 	"github.com/megaease/easegress/v2/pkg/logger"
++	"github.com/megaease/easegress/v2/pkg/object/pipeline"
++	"github.com/megaease/easegress/v2/pkg/option"
+ 	"github.com/megaease/easegress/v2/pkg/protocols/httpprot"
++	"github.com/megaease/easegress/v2/pkg/supervisor"
  	"github.com/stretchr/testify/assert"
  )
-@@ -37,6 +39,8 @@ func TestToFloat64(t *testing.T) {
- 	assert.Equal(float64(1), toFloat64(uint64(1)))
- 	assert.Equal(float64(1), toFloat64(uint(1)))
- 	assert.Equal(float64(1), toFloat64(uintptr(1)))
-+	assert.Equal(float64(1.5), toFloat64(float32(1.5)))
-+	assert.Equal(float64(1.5), toFloat64(float64(1.5)))
- 	assert.Equal(float64(123), toFloat64(json.Number("123")))
- 	assert.Equal(float64(1), toFloat64("1"))
- 	assert.Panics(func() { toFloat64("s") })
-@@ -52,6 +56,11 @@ func TestExtraFuncs(t *testing.T) {
- 	assert.Equal(float64(40), extraFuncs["divf"].(func(a, b interface{}) float64)(120, 3))
- 	assert.Panics(func() { extraFuncs["divf"].(func(a, b interface{}) float64)(120, 0) })
  
-+	tpl := template.Must(template.New("").Funcs(extraFuncs).Parse(`{{addf (mulf 1.5 2) 0.5}}`))
-+	var buf bytes.Buffer
-+	assert.NoError(tpl.Execute(&buf, nil))
-+	assert.Equal("3.5", buf.String())
+@@ -349,3 +352,57 @@ func toWindowsPath(path string) string {
+ 	}
+ 	return newPath
+ }
 +
- 	assert.Equal("", extraFuncs["log"].(func(level, msg string) string)("debug", "debug"))
- 	assert.Equal("", extraFuncs["log"].(func(level, msg string) string)("info", "info"))
- 	assert.Equal("", extraFuncs["log"].(func(level, msg string) string)("warn", "warn"))
++func TestInheritKeepsPreviousGenerationOpen(t *testing.T) {
++	assert := assert.New(t)
++
++	prev := &FileServer{spec: &Spec{Root: t.TempDir()}}
++	prev.Init()
++
++	next := &FileServer{spec: &Spec{Root: t.TempDir()}}
++	next.Inherit(prev)
++	defer next.Close()
++
++	// The caller of Inherit owns the previous generation and closes it.
++	select {
++	case <-prev.pool.done:
++		assert.Fail("Inherit should not close the previous generation")
++	default:
++	}
++	assert.NotPanics(prev.Close)
++}
++
++func TestPipelineReload(t *testing.T) {
++	assert := assert.New(t)
++
++	yamlConfig := fmt.Sprintf(`
++name: pipeline
++kind: Pipeline
++filters:
++- name: fileserver
++  kind: FileServer
++  root: %q
++  index: ["index.html"]
++  hidden: [".git"]
++  tryFiles: ["{path}"]
++  cache:
++    cacheFileExtensionFilters:
++    - pattern: ["*.html"]
++      extension: [".html"]
++`, t.TempDir())
++
++	super := supervisor.NewMock(option.New(), nil, nil, nil, false, nil, nil)
++	prevSpec, err := super.NewSpec(yamlConfig)
++	assert.Nil(err)
++	nextSpec, err := super.NewSpec(yamlConfig)
++	assert.Nil(err)
++
++	prev := &pipeline.Pipeline{}
++	prev.Init(prevSpec, nil)
++
++	next := &pipeline.Pipeline{}
++	assert.NotPanics(func() {
++		next.Inherit(nextSpec, prev, nil)
++	})
++	next.Close()
++}
+```
+
+---
+
+### Incident Patch 2: `234f4f0f` (2026-12-25)
+**Commit Message**: fix(mqttproxy): check request error before setting headers (#1538)
+
+requestTransfer set the headers before checking the error returned by
+http.NewRequest. When a member URL could not be parsed, the request was
+nil and publishing a message through the API panicked.
+
+Check the error first, so the invalid member is logged and skipped and
+the message still reaches the other members.
+
+**File**: `pkg/object/mqttproxy/broker.go` (modified, +1/-1)
+```diff
+@@ -577,11 +577,11 @@ func (b *Broker) requestTransfer(span *model.SpanContext, egName, name string, d
+ 	}
+ 	for _, url := range urls {
+ 		req, err := http.NewRequest(http.MethodPost, url, bytes.NewBuffer(jsonData))
+-		req.Header = header.Clone()
+ 		if err != nil {
+ 			logger.SpanErrorf(span, "make new request failed: %v", err)
+ 			continue
+ 		}
++		req.Header = header.Clone()
+ 		resp, err := http.DefaultClient.Do(req)
+ 		if err != nil {
+ 			logger.SpanErrorf(span, "http client send msg failed:%v", err)
+```
+
+**File**: `pkg/object/mqttproxy/mqtt_test.go` (modified, +44/-0)
+```diff
+@@ -27,6 +27,7 @@ import (
+ 	"math"
+ 	"net"
+ 	"net/http"
++	"net/http/httptest"
+ 	"reflect"
+ 	"strconv"
+ 	"sync"
+@@ -1789,6 +1790,49 @@ func TestHTTPDeleteSession(t *testing.T) {
+ 	}
+ }
+ 
++func TestHTTPTransferInvalidMemberURL(t *testing.T) {
++	assert := assert.New(t)
++
++	received := make(chan HTTPJsonData, 1)
++	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
++		data := HTTPJsonData{}
++		assert.Nil(codectool.DecodeJSON(r.Body, &data))
++		received <- data
++	}))
++	defer srv.Close()
++
++	// A service name is a valid port in the api-addr option, but not in a URL.
++	invalidURL, err := updatePort("http://localhost:2380", "localhost:http-alt")
++	assert.Nil(err)
++
++	broker := newBroker(getDefaultSpec(), newStorage(nil), &mockMuxMapper{}, func(_, _ string) (map[string]string, error) {
++		return map[string]string{
++			"invalid": invalidURL,
++			"valid":   srv.URL,
++		}, nil
++	})
++	defer broker.close()
++
++	jsonData, err := codectool.MarshalJSON(HTTPJsonData{Topic: "client", QoS: 1, Payload: "data"})
++	assert.Nil(err)
++	req := httptest.NewRequest(http.MethodPost, "/mqtt", bytes.NewReader(jsonData))
++	w := httptest.NewRecorder()
++
++	assert.NotPanics(func() {
++		broker.httpTopicsPublishHandler(w, req)
++	})
++	assert.Equal(http.StatusOK, w.Code)
++
++	// The invalid member is skipped, the valid one still gets the message.
++	select {
++	case data := <-received:
++		assert.Equal("client", data.Topic)
++		assert.True(data.Distributed)
++	case <-time.After(5 * time.Second):
++		assert.Fail("message not transferred to the valid member")
++	}
++}
++
+ func TestHTTPTransferHeaderCopy(t *testing.T) {
+ 	done := make(chan bool, 2)
+ 
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1538** (2026-12-25): fix(mqttproxy): check request error before setting headers (@Thedarkmatter10)
+- **PR #1536** (2026-12-25): fix(fileserver): don't close the previous generation in Inherit (@Thedarkmatter10)
 - **PR #1534** (2026-12-22): Stop mergeObject from modifying the objects it merges (@basil-k-aji-dev)
 - **PR #1533** (2026-12-22): Accept float arguments in the builder addf, subf, mulf and divf template functions (@basil-k-aji-dev)
 - **PR #1532** (2026-12-17): fix: don't panic on an OIDCAdaptor redirectURI that can't be parsed (@bhavishyajain545)
 - **PR #1531** (2026-12-10): [Snyk] Security upgrade golang from 1.27.3-alpine to 1.27.5-alpine (@caniszczyk)
-- **PR #1530** (2026-11-05): [Snyk] Security upgrade golang from 1.26.4-alpine to 1.27.3-alpine (@caniszczyk)
-- **PR #1526** (2026-10-13): fix(kafka): retry mqtt producer startup (@xxx7xxxx)
 
 ---
 
@@ -2088,40 +2217,6 @@ Observed empirical fixes and code patches:
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
-
-
----
-
-## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
-
-## X. Accept float arguments in the builder addf, subf, mulf and divf template functio
-
-**RULE**:
-When implementing operations in `pkg/filters/builder/extrafuncs.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in easegress-io/easegress. All inputs crossing module boundaries must be explicitly verified before state persistence.
-
-**WHY**:
-Prevents defects observed in production commit `afa2705f`: Accept float arguments in the builder addf, subf, mulf and divf template functions. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
-
-**WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/filters/builder/extrafuncs.go`.
-
-**VERIFIED IMPLEMENTATION PATTERN**:
-```go
-// Verified production-grade fix pattern:
-	case float32:
-		return float64(v)
-	case float64:
-		return v
-```
-
-**NEGATIVE CONSTRAINT**:
-```go
-// Induced defect failure mode:
-// Defect-prone omission of boundary validation
-```
-
-**VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `afa2705f` are properly handled with clean fallback behavior.
 
 
 ## 3. Decision Protocol & Boundary Restrictions
