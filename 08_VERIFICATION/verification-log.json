@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261223-FFE0",
-    "timestamp": "2026-12-23T23:24:38.952Z",
-    "repository": "nats-io/nats.go",
-    "learningId": "learn-github-nats-io-nats-go",
-    "contentHash": "04a5afdebf86200bd77e96bfb801cd0b4d42c775c685ebb3234e6cda86230705",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261223-FJ5P",
-    "timestamp": "2026-12-23T23:24:43.837Z",
-    "repository": "CaviraOSS/LongMemory",
-    "learningId": "learn-github-caviraoss-longmemory",
-    "contentHash": "0bb37c769b747d951068241f7f9ea3dd73576edc5fbec75e6cabb15d80561f1a",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261223-GPGV",
-    "timestamp": "2026-12-23T23:25:38.671Z",
-    "repository": "akhilaaa3/Jev-Omni",
-    "learningId": "learn-huggingface-akhilaaa3-jev-omni",
-    "contentHash": "6368a79b74f63062b8614dd392aa778d84d7089c7a23336f1ac41f55661a47bf",
-    "status": "VERIFIED",
-    "promotedRulesCount": 2,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261223-0G7S",
     "timestamp": "2026-12-23T23:40:59.800Z",
     "repository": "XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B",
@@ -7490,6 +7445,51 @@
     "repository": "black-forest-labs/FLUX.1-dev",
     "learningId": "learn-huggingface-black-forest-labs-flux-1-dev",
     "contentHash": "904d8c242c5776184325cbc11726b1b4ff2c191aebb59045305e4b4f4bd8ced7",
+    "status": "VERIFIED",
+    "promotedRulesCount": 3,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261226-GTAO",
+    "timestamp": "2026-12-26T11:08:54.480Z",
+    "repository": "bee-san/Ciphey",
+    "learningId": "learn-github-bee-san-ciphey",
+    "contentHash": "578740e6ecd6b7848a1289f66a7fc5f810ec0c6852f7f4f9535fee2be0f3e8b0",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261226-HZFZ",
+    "timestamp": "2026-12-26T11:09:49.103Z",
+    "repository": "max-sixty/worktrunk",
+    "learningId": "learn-github-max-sixty-worktrunk",
+    "contentHash": "41203c6d6450c1d8083cff27cadac20ef38c8873f1e99da30e8ad5a47eb8abb8",
+    "status": "VERIFIED",
+    "promotedRulesCount": 3,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261226-I72M",
+    "timestamp": "2026-12-26T11:09:58.990Z",
+    "repository": "deepseek-ai/DeepSeek-R1",
+    "learningId": "learn-huggingface-deepseek-ai-deepseek-r1",
+    "contentHash": "a4890d77560b9db77b39237a42113ffe4bd653897d0d5fe16541d50db2eb37f6",
     "status": "VERIFIED",
     "promotedRulesCount": 3,
     "barriers": {

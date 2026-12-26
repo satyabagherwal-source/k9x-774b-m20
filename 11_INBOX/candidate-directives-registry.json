@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-26T10:44:20.345Z",
+  "last_updated": "2026-12-26T11:10:39.298Z",
   "directives": [
     {
       "id": "CD-001",
@@ -193010,6 +193010,101 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-CA35FC-agent-avoid-panicking-design-system-time.md",
       "staged_date": "2026-12-26"
+    },
+    {
+      "id": "CD-GTLG",
+      "directive_title": "the chat's box is at the bottom of a phone, with whole labels and 44 px bu",
+      "source_repo": "bee-san/Ciphey",
+      "source_commit": "14a159a6",
+      "staged_file": "11_INBOX/candidate-directives/CD-GTLG-the-chat-s-box-is-at-the-bottom-of-a-phone-with-whole-labels-and-44-px-bu.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-26",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-IX40",
+      "directive_title": "Multi-Process Lock Collision Resilience for Shared Git Configurations",
+      "source_repo": "max-sixty-worktrunk-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-IX40-multi-process-lock-collision-resilience-for-shared-git-configurations.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-26",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-HZQF",
+      "directive_title": "Multi-Process Lock Collision Resilience for Shared Git Configurations",
+      "source_repo": "max-sixty/worktrunk",
+      "source_commit": "b328e036",
+      "staged_file": "11_INBOX/candidate-directives/CD-HZQF-multi-process-lock-collision-resilience-for-shared-git-configurations.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-26",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-IX41",
+      "directive_title": "Compare-and-Swap (CAS) Semantic Ref Updating with Fast-Forward Disambiguation",
+      "source_repo": "max-sixty-worktrunk-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-IX41-compare-and-swap-cas-semantic-ref-updating-with-fast-forward-disambiguation.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-26",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-5A82F4",
+      "directive_title": "Config Lock Starvation Across Concurrent Agents (BUG-WT-02)",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "max-sixty-worktrunk",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-5A82F4-config-lock-starvation-across-concurrent.md",
+      "staged_date": "2026-12-26"
+    },
+    {
+      "id": "CD-REV-53E361",
+      "directive_title": "YaRN RoPE Scaling Out-Of-Bounds Context Desynchronization (BUG-R1-01)",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "hf-deepseek-ai-deepseek-r1",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-53E361-yarn-rope-scaling-out-of-bounds-context-.md",
+      "staged_date": "2026-12-26"
+    },
+    {
+      "id": "CD-J080",
+      "directive_title": "Group-Constrained MoE Top-K Gating with Dynamic Sigmoid Normalization",
+      "source_repo": "hf-deepseek-ai-deepseek-r1-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-J080-group-constrained-moe-top-k-gating-with-dynamic-sigmoid-normalization.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-26",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-J081",
+      "directive_title": "Tiled $128 \\times 128$ Dynamic FP8 Quantization with Dual-Scale Clamping",
+      "source_repo": "hf-deepseek-ai-deepseek-r1-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-J081-tiled-128-times-128-dynamic-fp8-quantization-with-dual-scale-clamping.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-26",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-J26A",
+      "directive_title": "web): the chat's box is at the bottom of a phone, with whole labels and 44 px bu",
+      "source_repo": "bee-san-ciphey-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-J26A-web-the-chat-s-box-is-at-the-bottom-of-a-phone-with-whole-labels-and-44-px-bu.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-26",
+      "domain_letter": "G"
     }
   ]
 }

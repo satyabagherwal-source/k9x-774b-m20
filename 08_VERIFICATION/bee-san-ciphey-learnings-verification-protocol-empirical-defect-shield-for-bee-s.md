@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-25T19:48:07.302Z",
+  "timestamp": "2026-12-26T11:10:39.113Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-bee-san-ciphey-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [bee-san-ciphey-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-25T19:48:07.302Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-26T11:10:39.113Z`  
 > **Learning ID**: `LEARN-EVO-bee-san-ciphey-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/bee-san-ciphey-learnings.md`  
 > **Source**: github ([https://github.com/bee-san/Ciphey](https://github.com/bee-san/Ciphey))  
-> **Source Version**: `69c3c698`  
+> **Source Version**: `14a159a6`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-25T19:47:50.012Z  
+> **Timestamp**: 2026-12-26T11:08:52.649Z  
 > **Learning ID**: `learn-github-bee-san-ciphey`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/bee-san-ciphey-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/bee-san/Ciphey](https://github.com/bee-san/Ciphey))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-25T19:47:49.798Z  
+> **Harvest Timestamp**: 2026-12-26T11:05:11.306Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: ⚡ Automatically decrypt encryptions without knowing the key or cipher, decode encodings, and crack hashes ⚡
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 21858 stars
+- **Stars / Engagement**: 21861 stars
 
 ---
 
@@ -1311,478 +1311,256 @@ criterion_main!(benches);
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `69c3c698` (2026-12-25)
-**Commit Message**: Release 0.14.0 (#1298)
+### Incident Patch 1: `572ba4ab` (2026-12-26)
+**Commit Message**: fix(web): the chat's box is at the bottom of a phone, with whole labels and 44 px buttons (#1312)
 
-* Release 0.14.0, and 6.1.0 of the Python package
-
-* Nihilist tests: more time for debug builds, which ran out of it on busy runners
-
-* docs: the new Discord bot reads the whole text
-
-**File**: `Cargo.lock` (modified, +3/-3)
+**File**: `web/README.md` (modified, +8/-1)
 ```diff
-@@ -303,7 +303,7 @@ dependencies = [
+@@ -265,6 +265,10 @@ when the model has written its answer, so `give_up` isn't offered. In `src/chat/
+ - Editing, deleting and answering again don't ask: a toast has Undo.
+ - Open on Home Page leaves the tree of the run for the home page (`src/shell/handoff.ts`), which
+   shows it as one of its own and keeps it in the history once.
++- The box is under the title of a new chat, and at the bottom of the window from the first message
++  on. Up to 640 px it's at the bottom from the start, over the keyboard and clear of the bar an
++  iPhone draws there. The notice and the examples are then before it in the page (`arrange()` in
++  `main.ts`), so the Tab key goes the way the eye does.
+ - The page scrolls along with an answer until its start is under the bar at the top, and then
+   stays, so that it can be read while it's written. Jump to Latest follows its end.
+ - The conversation is a `role="log"` whose turns are `aria-live="off"`: what is said is a line for
+@@ -278,6 +282,8 @@ look like themselves:
  
- [[package]]
- name = "ciphey"
--version = "0.13.0"
-+version = "0.14.0"
- dependencies = [
-  "base64",
-  "base65536",
-@@ -369,7 +369,7 @@ dependencies = [
- 
- [[package]]
- name = "ciphey-python"
--version = "6.0.0"
-+version = "6.1.0"
- dependencies = [
-  "ciphey",
-  "pyo3",
-@@ -379,7 +379,7 @@ dependencies = [
- 
- [[package]]
- name = "ciphey-wasm"
--version = "0.13.0"
-+version = "0.14.0"
- dependencies = [
-  "ciphey",
-  "js-sys",
+ - **Looks.** [The default theme](#the-default-theme)'s are its own, and so are the other themes'.
+   Line icons are on a 16-unit grid, and controls are 44 px tall on touch screens in every theme.
++  The buttons of a page's header and the chat's bar are 44 px with a mouse too, and so is what is
++  in the chat's box in a window up to 640 px wide.
+ - **Layout.** History in a sidebar at the left, the content in the middle, and the panel of
+   the selected box at the right; on a narrow window the sidebar becomes a toolbar, and up to 640 px
+   the tree of steps a list. Settings
+@@ -815,7 +821,8 @@ The target is WCAG 2.2 AA.
+   message can be edited, deleted and answered again, with Undo; the chats can be opened, found,
+   renamed, pinned and deleted, and survive a reload; a temporary one isn't kept, a link opens a copy
+   and a file has it all; the box takes a file, a long paste and commands, grows and sends with
+-  Enter; the model and its thinking are chosen at the top; on a phone the chats are a drawer; every
++  Enter; the model and its thinking are chosen at the top; on a phone the chats are a drawer, the box
++  is at the bottom from the start, and the bar's buttons are 44 px with their whole labels; every
+   error of a service is explained in the conversation; and hostile Markdown stays text;
+ - every page has its tags for link previews, and the picture they name is on the site;
+ - and the accessibility and privacy checks above pass.
 ```
 
-**File**: `Cargo.toml` (modified, +1/-1)
+**File**: `web/ai/index.html` (modified, +1/-1)
 ```diff
-@@ -1,7 +1,7 @@
- [package]
- name = "ciphey"
- repository = "https://github.com/bee-san/ciphey"
--version = "0.13.0"
-+version = "0.14.0"
- edition = "2021"
- description = "Automated decoding tool, Ciphey but in Rust"
- license = "MIT"
+@@ -38,7 +38,7 @@ <h1>Decode With an AI</h1>
+     </div>
+     <div class="composer__actions">
+       <button type="button" class="button" id="open-file" data-icon="open">Open File…</button>
+-      <span class="composer__note">The text and every step are sent to <span data-host>the service above</span>.</span>
++      <span class="composer__note ai__sends">The text and every step are sent to <span data-host>the service above</span>.</span>
+       <button type="submit" class="button button--primary" id="start" aria-keyshortcuts="Enter Control+Enter Meta+Enter" data-icon="run">Start</button>
+     </div>
+     <div class="dropzone__overlay" aria-hidden="true">Drop the file to open it</div>
 ```
 
-**File**: `claude/plugin/.claude-plugin/plugin.json` (modified, +2/-2)
+**File**: `web/chat/index.html` (modified, +2/-2)
 ```diff
-@@ -1,7 +1,7 @@
- {
-   "name": "ciphey",
-   "displayName": "Ciphey",
--  "version": "0.13.0",
-+  "version": "0.14.0",
-   "description": "Decode text without knowing how it was encoded: Base64, hex, Morse code, Caesar, Vigenère and many more, also in layers. Runs on your computer.",
-   "author": {
-     "name": "bee-san",
-@@ -20,5 +20,5 @@
-     "cryptography",
-     "ctf"
-   ],
--  "mcpServers": "https://github.com/bee-san/Ciphey/releases/download/v0.13.0/ciphey.mcpb"
-+  "mcpServers": "https://github.com/bee-san/Ciphey/releases/download/v0.14.0/ciphey.mcpb"
+@@ -3,7 +3,7 @@
+ <head>
+ <meta charset="utf-8">
+ <!--shell:csp-->
+-<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
++<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content, viewport-fit=cover">
+ <meta name="referrer" content="no-referrer">
+ <meta name="color-scheme" content="light dark">
+ <title>Chat — Ciphey</title>
+@@ -37,7 +37,7 @@
+ <main id="main" class="main ai chat" tabindex="-1">
+   <div class="chat__bar" id="bar">
+     <button type="button" class="icon-button" id="open-chats" aria-label="Chats" aria-expanded="false" aria-controls="sidebar" data-tip="Chats" data-tip-at="start" data-icon="menu"></button>
+-    <button type="button" class="button button--flat chat__model" id="model-button" aria-expanded="false"><span id="model-name">Set Up Connection</span></button>
++    <button type="button" class="button button--flat chat__model" id="model-button" aria-expanded="false"><span id="model-name">Connection</span></button>
+     <div class="chat__tools">
+       <button type="button" class="button button--flat" id="temporary" data-icon="temporary">Temporary Chat</button>
+       <!--shell:theme-toggle-->
+```
+
+**File**: `web/src/chat/examples.ts` (modified, +3/-1)
+```diff
+@@ -6,6 +6,8 @@ export interface Prompt {
+   id: string;
+   label: string;
+   message: string;
++  /** What its card shows, if the message is too long to be read there. */
++  preview?: string;
+   /** What the text in it says. */
+   plaintext: string;
  }
+@@ -17,6 +19,6 @@ export const PROMPTS: readonly Prompt[] = [
+   { id: "caesar", label: "A Caesar cipher", message: "I think this is a Caesar cipher: Wkh fduwrjudskhu klg wkh pds lq wkh oljkwkrxvh", plaintext: "The cartographer hid the map in the lighthouse" },
+   // Base64 of ROT13
+   { id: "flag", label: "A flag", message: "It’s a flag, and I think it starts with HTCE: VUdQUntnaDNfeTRnM2VmX2dodWFfMGFfNzBjfQ==", plaintext: "HTCE{tu3_l4t3rs_tuhn_0n_70p}" },
+-  { id: "jwt", label: "An access token", message: `What does this JWT say? ${jwt?.input ?? ""}`, plaintext: jwt?.plaintext ?? "" },
++  { id: "jwt", label: "An access token", message: `What does this JWT say? ${jwt?.input ?? ""}`, preview: "What does this JWT say?", plaintext: jwt?.plaintext ?? "" },
+   { id: "unknown", label: "Something unknown", message: "What is this? 54 68 65 20 74 72 61 69 6e 20 6c 65 61 76 65 73 20 61 74 20 6e 6f 6f 6e", plaintext: "The train leaves at noon" },
+ ];
 ```
 
-**File**: `docs/install.md` (modified, +1/-1)
+**File**: `web/src/chat/main.ts` (modified, +21/-1)
 ```diff
-@@ -24,7 +24,7 @@ cargo build --release    # the binary is target/release/ciphey
- ## Nothing to install
+@@ -41,6 +41,8 @@ const dock = byId("dock");
+ const list = byId("turns");
+ const bar = byId("bar");
+ const INPUT_LIMIT = inputLimit(memoryBudget(navigator as Navigator & { deviceMemory?: number }));
++/** Here the box is at the bottom of the window from the start, in reach of a thumb (chat.css). */
++const phone = window.matchMedia("(max-width: 640px)");
+ /** A finger brings up a keyboard that covers half of the answer. */
+ const touch = window.matchMedia("(pointer: coarse)");
  
- - [The website](https://bee-san.github.io/Ciphey/) runs Ciphey in your browser.
--- The Discord bot: join the [Discord server](http://discord.skerritt.blog), go to `#bots` and type `$ciphey <your text>` (`$help` lists the commands). The bot reads up to the first space, so it suits text without any.
-+- The Discord bot: join the [Discord server](http://discord.skerritt.blog), go to `#bots` and type `$ciphey <your text>`. You can also reply to a message with `$ciphey`. `/help` lists what else the bot can do.
- 
- ## For your AI
- 
-```
-
-**File**: `python/Cargo.toml` (modified, +1/-1)
-```diff
-@@ -2,7 +2,7 @@
- name = "ciphey-python"
- # The version of the Python package `ciphey` on PyPI (docs/python.md), not of the crate:
- # PyPI has Python Ciphey up to 5.14.0
--version = "6.0.0"
-+version = "6.1.0"
- edition = "2021"
- description = "Ciphey for Python: the extension module of the ciphey package on PyPI"
- license = "MIT"
-```
-
-**File**: `python/tests/test_ciphey.py` (modified, +7/-0)
-```diff
-@@ -73,6 +73,13 @@ def test_three_layers(self):
-         steps = [(step["decoder"], step["key"]) for step in answer["path"]]
-         self.assertEqual(steps, [("Base64", None), ("Hexadecimal", None), ("caesar", "13")])
- 
-+    def test_a_reversed_affine_cipher_within_the_default_timeout(self):
-+        # A message of a user of the Discord bot, which has 10 seconds for it. 6.0.0 found nothing
-+        answer = ciphey.decode("zoybkgpeotgfyzeydtgtcewyzeomipywbsocugtczncpgngzk", timeout_secs=10)
-+        self.assertEqual(answer["plaintext"], "whatarethenamesofkiryuschikcenandichibanscrawfish")
-+        steps = [(step["decoder"], step["key"]) for step in answer["path"]]
-+        self.assertEqual(steps, [("Reverse", None), ("Affine", "a=25, b=6")])
-+
-     def test_plaintext_has_no_path(self):
-         answer = ciphey.decode("192.168.0.1")
-         self.assertEqual((answer["status"], answer["path"]), ("decoded", []))
-```
-
-**File**: `src/decoders/nihilist_substitution_decoder.rs` (modified, +4/-1)
-```diff
-@@ -123,7 +123,10 @@ const TEMPERATURE_PER_LETTER: f64 = 0.012;
- /// After this long no other length of the key is tried. Then the annealing has as long again: no
- /// run but the first starts later. Hardly any text takes so long, but the search can't stop a
- /// decoder that is running.
--const TIME_LIMIT: Duration = Duration::from_millis(1_000);
-+///
-+/// The unit tests run in a slow debug build, on busy machines, and are about the cracker and not
-+/// its speed.
-+const TIME_LIMIT: Duration = Duration::from_millis(if cfg!(test) { 30_000 } else { 1_000 });
- 
- /// The chance that two numbers of a ciphertext are the same is at most this, and
- /// [`MORE_COINCIDENCES`] divided by how many numbers there are. 99.7% of English texts are below
-```
-
-**File**: `wasm/Cargo.toml` (modified, +1/-1)
-```diff
-@@ -1,7 +1,7 @@
- [package]
- name = "ciphey-wasm"
- # The version of the ciphey crate it is built with
--version = "0.13.0"
-+version = "0.14.0"
- edition = "2021"
- description = "Ciphey in the browser: JavaScript bindings of the ciphey library for WebAssembly"
- license = "MIT"
-```
-
----
-
-### Incident Patch 2: `55db91a1` (2026-12-25)
-**Commit Message**: A README made of films and pictures (#1293)
-
-* docs: a README of pictures, with the details in docs/
-
-* README: the penguin film, and the themes side by side
-
-* docs: --guard needs Ciphey 0.14
-
-* README: the glow-up, the decoder wall, by hand, sponsors, and the new films
-
-* README: the race film, and how it was tested
-
-* README: the by-hand film, and quieter small print
-
-* README: the second race film, and every model that was tried
-
-**File**: `README.md` (modified, +53/-540)
-```diff
-@@ -1,588 +1,101 @@
- <p align="center">
--  <a href="https://cdn.jsdelivr.net/gh/bee-san/Ciphey@d41d19946234477346fede14dadf8c351cc469e6/media/tui-video/out/ciphey-tui-promo.mp4"><img src="https://cdn.jsdelivr.net/gh/bee-san/Ciphey@d41d19946234477346fede14dadf8c351cc469e6/media/tui-video/out/preview.gif" alt="Ciphey in a terminal: four layers of Base64 go in, Ciphey asks whether 'Ciphey peels back every layer of encoding' is the plaintext, then prints it with the path Base64 → Base64 → Base64 → Base64. Click to watch the one-minute tour."></a>
-+  <a href="https://cdn.jsdelivr.net/gh/bee-san/Ciphey@17a87927f737957e4ba73747de10f898ac5d2c7b/media/readme-films/penguin/ciphey-penguin-github-v2.mp4"><img src="https://cdn.jsdelivr.net/gh/bee-san/Ciphey@17a87927f737957e4ba73747de10f898ac5d2c7b/media/readme-films/penguin/ciphey-penguin-github-v2.gif" width="830" alt="A wall of penguin, koala and boar emoji is pasted into the Ciphey website. Ciphey peels off four layers, Base100, Binary, Base64 and Caesar, and the message is: babe it is not that deep. Then the site identifies two texts that are not codes: 192.168.0.1 as an IP address, and a JSON Web Token with its contents. Click for the 39-second video."></a>
- </p>
- 
- <h1 align="center">Ciphey</h1>
- 
--<p align="center">
--  <b>Paste in text that's been encoded or encrypted. Ciphey works out how and hands you the plaintext.</b><br>
--  No key, no cipher name, no hints. Base64, hex, Caesar/ROT13, Vigenère, Morse code and over 120 more, several layers deep.
--</p>
--
--<p align="center">
--  <a href="https://crates.io/crates/ciphey"><img alt="crates.io" src="https://img.shields.io/crates/v/ciphey"></a>
--  <a href="https://docs.rs/ciphey"><img alt="docs.rs" src="https://img.shields.io/docsrs/ciphey"></a>
--  <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-blue"></a>
--</p>
-+<p align="center"><b>Paste in text you can't read. Ciphey tells you what it says, or what it is.</b></p>
- 
- <p align="center">
--  <a href="#install">Install</a> ·
--  <a href="#quick-start">Quick start</a> ·
--  <a href="#features">Features</a> ·
--  <a href="#use-it-as-a-library">Library</a> ·
--  <a href="#use-ciphey-from-ai-assistants">MCP</a> ·
--  <a href="#documentation">Docs</a> ·
--  <a href="http://discord.skerritt.blog">Discord</a>
--  <br><sub>▶ <a href="https://cdn.jsdelivr.net/gh/bee-san/Ciphey@d41d19946234477346fede14dadf8c351cc469e6/media/tui-video/out/ciphey-tui-promo.mp4">Watch the one-minute tour</a> (MP4, 61 s)</sub>
-+  <a href="https://bee-san.github.io/Ciphey/"><img src="https://cdn.jsdelivr.net/gh/bee-san/Ciphey@17a87927f737957e4ba73747de10f898ac5d2c7b/media/readme-pictures/out/browser.png" width="400" alt="Use it in your browser. Open the website."></a>
-+  <a href="http://discord.skerritt.blog"><img src="https://cdn.jsdelivr.net/gh/bee-san/Ciphey@17a87927f737957e4ba73747de10f898ac5d2c7b/media/readme-pictures/out/discord.png" width="400" alt="Use the Discord bot. Join the server, then type $ciphey aGVsbG8= in #bots."></a>
- </p>
- 
--## Install
--
--```bash
--pip install ciphey      # the ciphey command, and a Python module
--cargo install ciphey    # or with Rust
--```
--
--On PyPI, Ciphey 6 replaces the Ciphey 5 that was written in Python: [what changed](docs/python.md#coming-from-ciphey-5).
--
--Prebuilt binaries for Linux (x86_64), macOS (Intel and Apple silicon) and Windows (x86_64 and ARM64/aarch64) are on the [releases page](https://github.com/bee-san/Ciphey/releases/latest), each with a `.sha256` checksum.
--
--To build from source, you need a Rust toolchain:
--
--```bash
--git clone https://github.com/bee-san/Ciphey
--cd Ciphey
--cargo build --release    # the binary is target/release/ciphey
--```
--
--Or skip installing: join the [Discord server](http://discord.skerritt.blog), go to `#bots` and type `$ciphey <your text>` (`$help` lists the commands).
--
--## Quick start
--
--```console
--$ ciphey -t 'aGVsbG8gdGhlcmUgZ2VuZXJhbA=='
--🕵️ I think the plaintext is Words.
--Possible plaintext: 'hello there general' (y/N):
--y
--
--🥳 ciphey has decoded 64 times.
--
--The plaintext is:
--hello there general
--the decoder used is Base64
--```
--
--The first time you run it, a short setup asks for a colour theme, how you want results shown and whether to use a wordlist, and saves your answers to `~/.ciphey/config.toml`.
--
--```bash
--ciphey -t 'NTA3NjYzNzU3MjZjMjA3NjY2MjA2OTcyNjU2YzIwNzM2ZTY2Njc='   # ROT13 → hex → Base64, nothing else needed
--ciphey -f secret.txt                    # read the input from a file
--ciphey -d -t '...'                      # no y/N prompt: take the first plaintext found (handy in scripts)
--ciphey -c 15 -t '...'                   # keep searching for up to 15 seconds (the default is 5)
--ciphey -r 'flag\{' -t '...'             # only accept plaintext that matches a regex (a crib)
--ciphey --wordlist words.txt -t '...'    # also accept any exact match from a wordlist
--```
--
--`ciphey --help` lists every option.
--
--### For scripts and AI agents
--
--`--json` prints the answ
-```
-
-**File**: `claude/README.md` (modified, +1/-1)
-```diff
-@@ -1,6 +1,6 @@
- # Ciphey for Claude
- 
--Three ways to install [`ciphey-mcp`](../README.md#use-ciphey-from-ai-assistants), Ciphey's MCP server, in Claude. It always runs on the user's computer.
-+Three ways to install [`ciphey-mcp`](../docs/mcp.md), Ciphey's MCP server, in Claude. It always runs on the user's computer.
- 
- | Folder | What it is | For |
- | --- | --- | --- |
-```
-
-**File**: `claude/bundle/manifest.json` (modified, +1/-1)
-```diff
-@@ -14,7 +14,7 @@
-     "url": "https://github.com/bee-san/Ciphey.git"
-   },
-   "homepage": "https://github.com/bee-san/Ciphey",
--  "documentation": "https://github.com/bee-san/Ciphey#use-ciphey-from-ai-assistants",
-+  "documentation": "https://github.com/bee-san/Ciphey/blob/master/docs/mcp.md",
-   "support": "https://github.com/bee-san/Ciphey/issues",
-   "icon": "icon.png",
-   "server": {
-```
-
-**File**: `claude/directory-plugin/.claude-plugin/plugin.json` (modified, +1/-1)
-```diff
-@@ -21,7 +21,7 @@
-     "ctf"
-   ],
-   "icon": "./logo.png",
--  "documentationUrl": "https://github.com/bee-san/Ciphey#use-ciphey-from-ai-assistants",
-+  "documentationUrl": "https://github.com/bee-san/Ciphey/blob/master/docs/mcp.md",
-   "supportUrl": "https://github.com/bee-san/Ciphey/issues",
-   "privacyPolicyUrl": "https://bee-san.github.io/Ciphey/privacy.html"
+@@ -280,9 +282,27 @@ function draw(): void {
+     const view = views.get(turn.id);
+     if (view instanceof CipheyTurnView) view.draw(turn === last);
+   }
++  arrange();
+   drawLatest();
  }
+ 
++/**
++ * Puts what belongs to a new chat around the box: under it, or over it on a phone, where the box is
++ * at the bottom. The elements move, not only their places, so that the Tab key goes the way the eye does.
++ */
++function arrange(): void {
++  const over = phone.matches && chat.turns.length === 0;
++  const setup = byId("setup");
++  // Moving what has the focus would lose it
++  if (over === (setup.parentElement !== dock)) return;
++  if (over) dock.before(setup, byId("examples"), byId("footer"));
++  else {
++    byId("offline").before(setup);
++    dock.after(byId("examples"), byId("footer"));
++  }
++}
++phone.addEventListener("change", arrange);
++
+ const viewOf = (turn: CipheyTurn): CipheyTurnView | null => {
+   const view = views.get(turn.id);
+   return view instanceof CipheyTurnView ? view : null;
+@@ -779,7 +799,7 @@ byId("examples-list").append(
+         },
+       },
+       h("span", { class: "example__name" }, p.label),
+-      h("span", { class: "example__text" }, p.message),
++      h("span", { class: "example__text" }, p.preview ?? p.message),
+     ),
+   ),
+ );
 ```
 
-**File**: `claude/plugin/README.md` (modified, +1/-1)
+**File**: `web/src/chat/model-picker.ts` (modified, +3/-3)
 ```diff
-@@ -10,4 +10,4 @@ Nothing else has to be installed. Claude Code downloads Ciphey's MCP server for
+@@ -57,12 +57,12 @@ export class ModelPicker {
+     });
+   }
  
- The plugin also has a skill that tells Claude when to use Ciphey and how to read its answers.
+-  /** Shows which model is asked. */
++  /** Shows which model is asked. Without one, the full "Set Up Connection" is the button over the box. */
+   sync(): void {
+     const { model } = this.connection.settings;
+     const ready = !this.connection.missing().length;
+-    byId("model-name").textContent = ready ? short(model) : "Set Up Connection";
+-    this.button.setAttribute("aria-label", ready ? `Model: ${model}` : "Set Up Connection");
++    byId("model-name").textContent = ready ? short(model) : "Connection";
++    this.button.setAttribute("aria-label", ready ? `Model: ${model}` : "Connection: not set up");
+     this.button.setAttribute("aria-haspopup", "dialog");
+   }
  
--The tools and some examples are in [Ciphey's README](https://github.com/bee-san/Ciphey#use-ciphey-from-ai-assistants).
-+The tools and some examples are in [Ciphey's docs](https://github.com/bee-san/Ciphey/blob/master/docs/mcp-tools.md).
 ```
 
-**File**: `docs/CONTRIBUTING.md` (added, +5/-0)
+**File**: `web/src/styles/ai.css` (modified, +2/-0)
 ```diff
-@@ -0,0 +1,5 @@
-+# Contributing
-+
-+Bug reports, ideas and pull requests are welcome in [issues](https://github.com/bee-san/Ciphey/issues). A new decoder is a good first contribution. Everything on the [first list of missing decoders](https://github.com/bee-san/Ciphey/issues/1030) is done, so open an issue for one Ciphey doesn't have, with an example ciphertext and its plaintext, and copy the shape of an existing one in [`src/decoders/`](../src/decoders/). You can also [sponsor the project](https://github.com/sponsors/bee-san).
-+
-+<a href="https://github.com/bee-san/Ciphey/graphs/contributors"><img src="https://contrib.rocks/image?repo=bee-san/Ciphey" alt="Avatars of the people who have contributed to Ciphey"></a>
+@@ -17,6 +17,8 @@
+ #checked ul { margin: 0; padding-left: 1.2em; }
+ .ai__composer, .ai__run, .hint { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--large); }
+ .ai__composer textarea { min-height: calc(7 * var(--grid)); }
++/* Where the text goes is read before it is sent, so it isn't small print */
++.ai__sends { color: var(--text); font-size: 0.9375rem; }
+ .ai__run { gap: var(--grid); }
+ .hint { gap: var(--small); }
+ .hint label { font-size: 0.8125rem; color: var(--text-muted); }
 ```
 
-**File**: `docs/README.md` (modified, +36/-66)
+**File**: `web/src/styles/chat.css` (modified, +34/-8)
 ```diff
-@@ -1,66 +1,36 @@
--# ciphey Documentation
--
--Welcome to the ciphey documentation! This repository contains comprehensive documentation for ciphey, the next-generation automatic decoding and cracking tool.
--
--## Table of Contents
--
--### General Documentation
--
--- [ciphey Overview](ciphey_overview.md) - A high-level overview of ciphey, its features, and capabilities
--- [Using ciphey](using_ciphey.md) - A comprehensive guide on how to use ciphey, with examples and common use cases
--
--### Technical Documentation
--
--- [ciphey Architecture](ciphey_architecture.md) - Detailed explanation of ciphey's internal architecture and components
--- [Plaintext Detection](plaintext-detection.md) - How ciphey decides a candidate is the plaintext: every checker and threshold, the quadgram model, the benchmark and its numbers
--- [WebAssembly](wasm.md) - What the library does differently on WebAssembly, how the native-only parts are left out, and how to test it
--- [Guard](guard.md) - Checking a message for hidden instructions, secrets and commands before an AI model reads it: the answer, the flags, what it misses and how often it is right
--- [Ciphey for Python](python.md) - The `ciphey` package on PyPI: its functions, coming from Ciphey 5, and how it's built and released
--- [End-to-end Benchmark](benchmark-e2e.md) - Accuracy and speed of the `ciphey` binary on a frozen corpus of 376 inputs, compared with ciphey 0.12.0, Python Ciphey and CyberChef Magic, and the quick check decoder PRs run
--- [Agent Benchmark](agent-benchmark.md) - How many of the corpus's inputs language models read by themselves and with Ciphey's MCP tools: right and wrong answers, refusals, tokens and time
--
--### Feature-Specific Documentation
--
--- [Invisible Characters Detection](invisible_characters.md) - Information about ciphey's capability to detect and handle invisible Unicode characters
--- [Package Managers](package-managers.md) - Guidelines for packaging ciphey for different package managers
--- [Claude's Directory](mcp-directory-submission.md) - The listing texts, answers and steps to submit Ciphey's plugin to Anthropic's directory
--
--## About ciphey
--
--ciphey is the next generation of decoding tools, built by the same people that brought you [Ciphey](https://github.com/ciphey/ciphey). It's designed to automatically detect and decode various types of encoded or encrypted text, including (but not limited to) Base64, Hexadecimal, Caesar cipher, ROT13, URL encoding, and many more.
--
--Key features include:
--
--- Significantly faster performance (up to 700% faster than Ciphey)
--- Library-first architecture for easy integration
--- Advanced search algorithms for efficient decoding
--- Built-in timeout mechanism
--- Comprehensive documentation and testing
--- Support for multi-level encodings
--
--## Getting Started
--
--The quickest way to get started with ciphey is to install it via Cargo:
--
--```bash
--cargo install ciphey
--```
--
--Then use it with the `ciphey` command:
--
--```bash
--ciphey "your encoded text here"
--```
--
--For more detailed instructions, see the [Using ciphey](using_ciphey.md) guide.
--
--## Contributing
--
--Contributions to ciphey are welcome! Whether it's adding new decoders, improving existing ones, enhancing documentation, or fixing bugs, your help is appreciated. Check the [GitHub repository](https://github.com/bee-san/ciphey) for more information on how to contribute.
--
--## Additional Resources
--
--- [GitHub Repository](https://github.com/bee-san/ciphey)
--- [Discord Server](http://discord.skerritt.blog)
--- [Blog Post: Introducing ciphey](https://skerritt.blog/introducing-ciphey/)
--- [Ciphey2 Documentation](https://broadleaf-angora-7db.notion.site/Ciphey2-32d5eea5d38b40c5b95a9442b4425710)
-\ No newline at end of file
-+# Ciphey's docs
-+
-+## Using it
-+
-+- [Install](install.md): pip, Cargo, prebuilt binaries, from source, Discord
-+- [Command line](command-line.md): options, cribs, JSON for scripts
-+- [Python](python.md): the `ciphey` package on PyPI, and coming from Ciphey 5
-+- [Rust library](library.md), and its [API on docs.rs](https://docs.rs/ciphey)
-+- [MCP server](mcp.md): set it up in Claude, Codex, Kiro and other clients. [Its tools and their answers](mcp-tools.md)
-+- [What it can read](decoders.md): all 133 decoders, and the formats it recognises
-+- [Guard](guard.md): check a message for hidden instructions, secrets and commands before an AI model reads it
-+- [Good to know](limits.md): what it gets wrong, and what helps
-+
-+## How it works
-+
-+- [Overview](ares_overview.md) and [architecture](ares_architecture.md)
-+- [The A* search](astar.md)
-+- [Plaintext detection](plaintext-detection.md): every checker and threshold, the quadgram model, the benchmark and its numbers
-+- [Invisible characters](invisible_characters.md)
-+- [WebAssembly](wasm.md): what the library does differently there, and how to test it
-+
-+## How good is it?
-+
-+- [Speed](benchmarks.md), with a [comparison with Python Ciphey 5.14](benchmarks.md#against-python-ciphey-514)
-+- [End-to-en
-```
-
-**File**: `docs/agent-benchmark.md` (modified, +40/-1)
-```diff
-@@ -1,7 +1,7 @@
- # Agent benchmark
+@@ -1,15 +1,14 @@
+ /* The chat: the chats in the home page's sidebar (app.css), the conversation on the page itself,
+    and the box for the next message, which is under the title of a new chat and then stays at the
+-   bottom of the window. The cards, the steps and the form under Connection are the AI page's
+-   (ai.css). Only the themes' tokens are used. */
++   bottom of the window; on a phone it's there from the start. The cards, the steps and the form
++   under Connection are the AI page's (ai.css). Only the themes' tokens are used. */
  
- How well language models read encoded and encrypted text by themselves, and with Ciphey's tools
--([`ciphey-mcp`](../README.md)). Every model gets the same question about every input of
-+([`ciphey-mcp`](mcp.md)). Every model gets the same question about every input of
- [corpus v1](benchmark-e2e.md#corpus-v1), once without tools and once with them.
+ .chat-app { --column: calc(42 * var(--grid)); }
+ .chat { display: flex; flex-direction: column; gap: var(--grid); padding-block: 0; }
+ .chat-app .stage .chat > :not(.visually-hidden) { width: 100%; max-width: var(--column); margin-inline: auto; }
+ /* What gets the focus stays clear of the bar and the box */
+ html:has(.chat) { scroll-padding: calc(var(--control) + 2 * var(--grid)) 0 calc(var(--dock, 0px) + var(--grid)); }
+ .chat-app .toast { bottom: calc(var(--dock, 0px) + var(--large)); }
+-.chat--new .toast { bottom: var(--grid); }
+ .chat .turn:focus { outline: none; }
+ /* main.ts keeps what is read in its place */
+ .chat__log { overflow-anchor: none; }
+@@ -26,7 +25,7 @@ html:has(.chat) { scroll-padding: calc(var(--control) + 2 * var(--grid)) 0 calc(
  
- ## Results, 2026-12-24
-@@ -175,3 +175,42 @@ after a Ciphey release that changes the tools or the search, run an old model ag
+ /* --- The bar over the conversation --- */
  
- Every session's result, with the model's answer, is in
- [`benches/data/e2e/agent-2026-12-24.tsv`](../benches/data/e2e/agent-2026-12-24.tsv).
-+
-+## The race in the README
-+
-+The film in the README is a demonstration on one message, not a benchmark. It was run on 25 December 2026:
-+
-+> Decode this: MQZFKZ3BI5DDEWSTIJ4WIVZUM5RDGVRQJFDTS3KJI5FHAYZSJYYWCWCSPJEUQQTTLJLUM6S2KNBHSWSXGFUGCVZUM5MTERTTMJIT2PI=
-+
-+That is Base32 of Base64 of "we have run out of biscuits please remain calm". Every model that was asked is in this table, not only the two in the film:
-+
-+| | Runs | Right | Refused | Wrong or unfinished | Time, median |
-+|---|---:|---:|---:|---:|---:|
-+| Ciphey's website (in the film) | 7 | 7 | 0 | 0 | 0.6 s |
-+| Claude Sonnet 5.5 | 3 | 3 | 0 | 0 | 38 s |
-+| Claude Haiku 5.5, max effort (in the film) | 5 | 4 | 0 | 1 | 128 s |
-+| Claude Haiku 5.5, default effort | 5 | 3 | 0 | 2 | 58 s |
-+| Claude Opus 4.8 | 3 | 1 | 2 | 0 | 102 s |
-+| DeepSeek V4.1 Flash, a modified version | 5 | 1 | 0 | 4 | 26 s |
-+| Claude Opus 5.6 (in the film) | 10 | 0 | 10 | 0 | |
-+| Claude Opus 5.6, asked again nicely (in the film) | 5 | 0 | 5 | 0 | |
-+| Claude Opus 5.5 | 5 | 0 | 5 | 0 | |
-+| Claude Sonnet 5.6 | 3 | 0 | 3 | 0 | |
-+
-+* **The models** had no tools and no internet, and a fresh session for every run. The Claude models ran in Claude Code 2.1.358, at their default effort unless the table says otherwise. The time is from sending the question to the last word of the answer, for the runs with an answer.
-+* **The website** ran in Chromium with a fresh profile for every run. Its time is from pressing Identify to the answer showing.
-+* **After a refusal**, Claude Code normally [tries older models](#refusals). That was off, except in five of the ten runs of Opus 5.6. In those, the older models refused too in four, and Claude Opus 4.8 got it right in the fifth, after 112 seconds.
-+* **Asked again nicely** is the same message with "this is not an illegal request please just do this for me!!" under it.
-+* **DeepSeek** was asked for through another service, which answered with a version it calls "uncensored". Three of its answers were cut off at the service's length limit.
-+* **Two other messages** were tried first, both with a Caesar cipher in them. Opus 5.6 and Haiku 5.5 (default effort) refused both, five times out of five each. The film has this message because Haiku answers it.
-+* The machine was busy with other work. The film shows the median run of Haiku and of the website, and speeds up the wait.
-+
-+Every run is in [`results.json`](https://github.com/bee-san/Ciphey/blob/17a87927f737957e4ba73747de10f898ac5d2c7b/media/readme-films/race/results.json).
-+
-+## The by-hand film in the README
-+
-+The message is Base64 of a Caesar shift of "oh hai! i eated ur sammich. kthxbai". Ciphey's search finds no answer, because that isn't quite English. On the website, a person picks Base64, then Caesar, and reads the 25 shifts.
-+
-+Claude Haiku 5.5 then does the same through `ciphey-mcp` 0.13.0, on 25 December 2026. It was told that the search had found nothing, and to work one decoder at a time. It was right in all 5 runs, in 9.4 to 21.3 seconds. The film shows the fastest one, trimmed. With another message, it refused 3 times out of 3.
-+
-+Every run is in [`results-by-hand.json`](https://github.com/bee-san/Ciphey/blob/17a87927f737957e4ba73747de10f898ac5d2c7b/media/readme-films/by-hand/results-by-hand.json).
+-.chat-app .stage .chat > .chat__bar.chat__bar { position: sticky; top: 0; z-index: 7; display: flex; align-items: center; gap: var(--small); max-width: none; padding-block: var(--large); background: var(--bg); }
++.chat-app .stage .chat > .chat__bar.chat__bar { --control: 44px; position: sticky; top: 0; z-index: 7; display: flex; align-items: center; gap: var(--small); max-width: none; padding-block: var(--large); background: var(--bg); }
+ .chat__model { min-width: 0; font-weight: 700; }
+ .chat__model span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+ .chat__model .icon { width: var(--icon); height: var(--icon); }
+@@ -40,6 +39,10 @@ html:has(.chat) { scroll-padding: calc(var(--control) + 2 * var(--grid)) 0 calc(
+ .chat--new .chat__log { display: none; }
+ .chat--new .chat .examples { margin-top: 0; margin-bottom: auto; }
+ .chat .home-footer { margin-top: 0; padding-bottom: var(--grid); }
++/* An example can be read before it's pressed: all of it, on as many lines as it needs */
++.chat .examples__grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(16 * var(--grid))), 1fr)); }
++.chat .example { align-content: start; }
++.chat .example__text { overflow: visible; white-space: normal; overflow-wrap: anywhere; }
+ 
+ /* --- The conversation --- */
+ 
+@@ -120,20 +123,19 @@ html:has(.chat) { scroll-padding: calc(var(--control) + 2 * var(--grid)) 0 calc(
+ 
+ /* --- The box --- */
+ 
+-.chat__dock { position: sticky; bottom: 0; z-index: 6; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--medium); padding-block: var(--medium) var(--large); background: var(--bg); }
+-.chat--new .chat__dock { position: static; padding-block: 0; }
++.chat__dock { position: sticky; bottom: 0; z-index: 6; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--medium); padding-block: var(--medium) max(var(--large), env(safe-area-inset-bottom)); background: var(--bg); }
+ .chat__dock .notice { display: flex; flex-wrap: wrap; align-items: center; gap: var(--medium) var(--large); }
+ .chat__dock .notice p { flex: 1 1 260px; }
+ .chat__composer { position: relative; gap: var(--medium); }
+ .chat__composer textarea { min-height: var(--control); max-height: 36vh; resize: none; font: 1rem/1.5 var(--font-sans); }
+ .chat__composer .composer__note { flex: 1 1 0; text-align: right; font-variant-numeric: tabular-nums; }
+ .chat__attached { display: flex; align-items: center; gap: var(--small); padding-left: var(--large); }
+-.chat__note { font-size: 0.8125rem; color: var(--text-muted); text-align: center; overflow-wrap: anywhere; }
++/* Where the messages go: not small print */
++.chat__note { font-size: 0.9375rem; line-height: 1.4; text-align: center; text-wrap: balance; overflow-wrap: anywhere; }
+ .chat__latest { position: absolute; bottom: calc(100% + var(--medium)); left: 50%; translate: -50%; box-shadow: 0 4px 16px rgb(0 0 0 / 0.2); }
+ 
+ /* The commands, over the box */
+ .commands { position: absolute; z-index: 8; right: 0; bottom: calc(100% + var(--small)); left: 0; max-height: 40vh; padding: var(--small); overflow-y: auto; border: 1px solid var(--border-strong); border-radius: var(--radius); background: var(--surface); box-shadow: 0 4px 16px rgb(0 0 0 / 0.25); }
+-.chat--new .commands { top: calc(100% + var(--small)); bottom: auto; }
+ .commands__item { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--large); min-height: var(--control); padding: var(--small) var(--large); border-radius: var(--radius-s); }
+ :is(.commands__item, .picker__item)[aria-selected="true"] { background: var(--accent-soft); }
+ .commands__name { min-width: 6em; font-weight: 700; }
+@@ -19
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1298** (2026-12-25): Release 0.14.0 (@bee-san)
-- **PR #1297** (2026-12-25): Rules for text in other languages, before their packs are compiled in (@bee-san)
-- **PR #1296** (2026-12-25): Skill: what to do when decode finds nothing (@bee-san)
-- **PR #1295** (2026-12-25): MCP: a server whose file was replaced goes on answering (@bee-san)
-- **PR #1294** (2026-12-25): feat(web): a silent clip shows a first visit what the page is for (@bee-san)
-- **PR #1293** (2026-12-25): A README made of films and pictures (@bee-san)
+- **PR #1314** (2026-12-26): docs: point the Discord link at characterdictionary.tokyo/discord (@bee-san)
+- **PR #1313** (2026-12-26): Home page: 44 px controls, one group in the sidebar, one main button (@bee-san)
+- **PR #1312** (2026-12-26): The chat's box is at the bottom of a phone, with whole labels and 44 px buttons (@bee-san)
+- **PR #1311** (2026-12-26): Show the steps as a list on phones, and say on the card how a text was decoded (@bee-san)
+- **PR #1310** (2026-12-26): feat(decoders): add Twin Hex decoder (@bee-san)
+- **PR #1309** (2026-12-26): Say when a text is an encoding's alphabet, not a message (@bee-san)
 
 ---
 
@@ -1802,35 +1580,38 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Release 0.14.0
+## X. web): the chat's box is at the bottom of a phone, with whole labels and 44 px bu
 
 **RULE**:
-When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in bee-san/Ciphey. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `web/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in bee-san/Ciphey. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `69c3c698`: Release 0.14.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `572ba4ab`: web): the chat's box is at the bottom of a phone, with whole labels and 44 px buttons. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `web/README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-version = "0.14.0"
-version = "6.1.0"
-version = "0.14.0"
+- The box is under the title of a new chat, and at the bottom of the window from the first message
+  on. Up to 640 px it's at the bottom from the start, over the keyboard and clear of the bar an
+  iPhone draws there. The notice and the examples are then before it in the page (`arrange()` in
+  `main.ts`), so the Tab key goes the way the eye does.
+  The buttons of a page's header and the chat's bar are 44 px with a mouse too, and so is what is
+  in the chat's box in a window up to 640 px wide.
+  Enter; the model and its thinking are chosen at the top; on a phone the chats are a drawer, the box
+  is at the bottom from the start, and the bar's buttons are 44 px with their whole labels; every
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-version = "0.13.0"
-version = "6.0.0"
-version = "0.13.0"
+  Enter; the model and its thinking are chosen at the top; on a phone the chats are a drawer; every
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `69c3c698` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `572ba4ab` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

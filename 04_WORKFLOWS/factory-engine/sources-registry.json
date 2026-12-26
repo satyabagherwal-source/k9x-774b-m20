@@ -66,8 +66,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-26T10:44:12.504Z",
-    "lastVerified": "2026-12-26T10:44:12.504Z",
+    "lastChecked": "2026-12-26T11:10:03.332Z",
+    "lastVerified": "2026-12-26T11:10:03.332Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -128,9 +128,9 @@
   "dathere-qsv": {
     "name": "qsv",
     "officialUrl": "https://github.com/dathere/qsv",
-    "lastChecked": "2026-12-26T09:22:12.893Z",
+    "lastChecked": "2026-12-26T11:05:13.561Z",
     "revisionIdentifier": "b921759f",
-    "lastVerified": "2026-12-26T09:22:12.893Z"
+    "lastVerified": "2026-12-26T11:05:13.561Z"
   },
   "sxyazi-yazi": {
     "name": "yazi",
@@ -599,5 +599,77 @@
     "lastChecked": "2026-12-26T10:40:10.773Z",
     "revisionIdentifier": "2fd7bd0f",
     "lastVerified": "2026-12-26T10:40:10.773Z"
+  },
+  "max-sixty-worktrunk": {
+    "name": "max-sixty/worktrunk",
+    "officialUrl": "https://github.com/max-sixty/worktrunk",
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-26T11:05:02.170Z",
+    "lastVerified": "2026-12-26T11:05:02.170Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-max-sixty-worktrunk",
+    "contentHash": "41203c6d6450c1d8083cff27cadac20ef38c8873f1e99da30e8ad5a47eb8abb8",
+    "promotedRulesCount": 3,
+    "recentFixesCount": 21,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-deepseek-ai-deepseek-r1": {
+    "name": "deepseek-ai/DeepSeek-R1",
+    "officialUrl": "https://huggingface.co/deepseek-ai/DeepSeek-R1",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-26T11:05:01.055Z",
+    "lastVerified": "2026-12-26T11:05:01.055Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-deepseek-ai-deepseek-r1",
+    "contentHash": "a4890d77560b9db77b39237a42113ffe4bd653897d0d5fe16541d50db2eb37f6",
+    "promotedRulesCount": 3,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "sudheerj-reactjs-interview-questions": {
+    "name": "reactjs-interview-questions",
+    "officialUrl": "https://github.com/sudheerj/reactjs-interview-questions",
+    "lastChecked": "2026-12-26T11:05:03.516Z",
+    "revisionIdentifier": "55b7d491",
+    "lastVerified": "2026-12-26T11:05:03.516Z"
+  },
+  "devspace-sh-devspace": {
+    "name": "devspace",
+    "officialUrl": "https://github.com/devspace-sh/devspace",
+    "lastChecked": "2026-12-26T11:05:06.043Z",
+    "revisionIdentifier": "8ff62607",
+    "lastVerified": "2026-12-26T11:05:06.043Z"
+  },
+  "bee-san-ciphey": {
+    "name": "bee-san/Ciphey",
+    "officialUrl": "https://github.com/bee-san/Ciphey",
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-26T11:05:11.306Z",
+    "lastVerified": "2026-12-26T11:05:11.306Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-bee-san-ciphey",
+    "contentHash": "578740e6ecd6b7848a1289f66a7fc5f810ec0c6852f7f4f9535fee2be0f3e8b0",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 1,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "weaviate-weaviate": {
+    "name": "weaviate",
+    "officialUrl": "https://github.com/weaviate/weaviate",
+    "lastChecked": "2026-12-26T11:05:11.027Z",
+    "revisionIdentifier": "734db69a",
+    "lastVerified": "2026-12-26T11:05:11.027Z"
   }
 }

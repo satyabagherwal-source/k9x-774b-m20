@@ -21978,3 +21978,7 @@
 | `CYCLE-20261226-L2XH` | `2026-12-26T10:16:14.357Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16031` | Yes (`77804652...`) |
 | `CYCLE-20261226-JOT9` | `2026-12-26T10:43:09.021Z` | `react-hook-form/react-hook-form` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16032, Rule 16033, Rule 16034` | Yes (`b4621d4f...`) |
 | `CYCLE-20261226-KXV8` | `2026-12-26T10:44:07.412Z` | `black-forest-labs/FLUX.1-dev` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16035, Rule 16036, Rule 16037` | Yes (`904d8c24...`) |
+| `CYCLE-20261226-GTAO` | `2026-12-26T11:08:54.480Z` | `bee-san/Ciphey` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16038` | Yes (`578740e6...`) |
+| `CYCLE-20261226-HZFZ` | `2026-12-26T11:09:49.103Z` | `max-sixty/worktrunk` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16039, Rule 16040, Rule 16041` | Yes (`41203c6d...`) |
+| `CYCLE-20261226-I72M` | `2026-12-26T11:09:58.990Z` | `deepseek-ai/DeepSeek-R1` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16042, Rule 16043, Rule 16044` | Yes (`a4890d77...`) |
+| `CYCLE-2026-12-26-PROJ-EVOLVE` | `2026-12-26T11:10:32.144Z` | `max-sixty-worktrunk` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-BF217DCD` [Domain K] | Yes (`b9290f80...`) |

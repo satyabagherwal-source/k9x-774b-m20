@@ -2,16 +2,16 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-26T09:52:04.500Z",
+  "updated_at": "2026-12-26T11:10:32.138Z",
   "statistics": {
-    "total_nodes": 1245,
+    "total_nodes": 1246,
     "total_edges": 438,
     "domain_distribution": {
       "D": 588,
       "M": 1,
       "H": 337,
       "J": 43,
-      "K": 113,
+      "K": 114,
       "L": 35,
       "G": 1,
       "F": 77,
@@ -27756,6 +27756,28 @@
       ],
       "created_at": "2026-12-26T09:52:04.500Z",
       "updated_at": "2026-12-26T09:52:04.500Z"
+    },
+    "DOM-K-BF217DCD": {
+      "id": "DOM-K-BF217DCD",
+      "domain": "K",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Mass Revert of Opus Autonomous Flurry PRs Due to High-Level Regressions (BUG-WT-01)",
+      "summary": "Autonomous models generated localized logic fixes that passed isolated unit tests but violated repository-wide latency budgets and broke Git -> High-velocity autonomous PR campaigns must be validated with end-to-end performance regression suites (profiling syscall/fork counts) and st",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://max-sixty-worktrunk/max-sixty-worktrunk-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-26T11:10:03.523Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (max-sixty-worktrunk)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "K",
+        "Quality & Verification Intelligence"
+      ],
+      "created_at": "2026-12-26T11:10:32.137Z",
+      "updated_at": "2026-12-26T11:10:32.137Z"
     }
   },
   "edges": [

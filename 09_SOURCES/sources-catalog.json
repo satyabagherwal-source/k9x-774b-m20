@@ -265,8 +265,8 @@
     "sourceUrl": "https://huggingface.co/deepseek-ai/DeepSeek-R1",
     "sourceVersion": "hf-deepseek-ai-deepseek-r1",
     "license": "Open-Source",
-    "contentHash": "4df84b39a4119860da1664abe659d500d761fd8b40d8bb60a26fe6ea3fe170e5",
-    "lastHarvestedAt": "2026-12-23T18:17:37.579Z",
+    "contentHash": "a4890d77560b9db77b39237a42113ffe4bd653897d0d5fe16541d50db2eb37f6",
+    "lastHarvestedAt": "2026-12-26T11:09:58.996Z",
     "learningId": "learn-huggingface-deepseek-ai-deepseek-r1"
   },
   "hf-moonshotai-kimi-k3": {
@@ -2323,10 +2323,10 @@
     "repository": "max-sixty/worktrunk",
     "platform": "github",
     "sourceUrl": "https://github.com/max-sixty/worktrunk",
-    "sourceVersion": "164ab645",
+    "sourceVersion": "b328e036",
     "license": "Apache-2.0",
-    "contentHash": "64c1db909d2dbfcbd0313deca7e7badecb57c414e3932436b9b9ca8cb184171f",
-    "lastHarvestedAt": "2026-12-25T17:19:01.943Z",
+    "contentHash": "41203c6d6450c1d8083cff27cadac20ef38c8873f1e99da30e8ad5a47eb8abb8",
+    "lastHarvestedAt": "2026-12-26T11:09:49.108Z",
     "learningId": "learn-github-max-sixty-worktrunk"
   },
   "mattermost-mattermost": {
@@ -2633,10 +2633,10 @@
     "repository": "bee-san/Ciphey",
     "platform": "github",
     "sourceUrl": "https://github.com/bee-san/Ciphey",
-    "sourceVersion": "8df2681f",
+    "sourceVersion": "14a159a6",
     "license": "MIT",
-    "contentHash": "b2ea99d6b634b830f71caaf6130611a601985be1cb96004a2e9ba3bfa0267b56",
-    "lastHarvestedAt": "2026-12-26T02:29:16.217Z",
+    "contentHash": "578740e6ecd6b7848a1289f66a7fc5f810ec0c6852f7f4f9535fee2be0f3e8b0",
+    "lastHarvestedAt": "2026-12-26T11:08:54.486Z",
     "learningId": "learn-github-bee-san-ciphey"
   },
   "pingcap-autoflow": {

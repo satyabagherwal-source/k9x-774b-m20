@@ -22011,3 +22011,7 @@ Every entry in this ledger must capture:
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `d4f73adc` | Multi-dimensional audit evidence | 2026-12-26T10:16:14.363Z |
 | `learn-github-react-hook-form-react-hook-form` | `https://github.com/react-hook-form/react-hook-form` | `6b1712d6` | Multi-dimensional audit evidence | 2026-12-26T10:43:09.027Z |
 | `learn-huggingface-black-forest-labs-flux-1-dev` | `https://huggingface.co/black-forest-labs/FLUX.1-dev` | `hf-black-f` | Multi-dimensional audit evidence | 2026-12-26T10:44:07.418Z |
+| `learn-github-bee-san-ciphey` | `https://github.com/bee-san/Ciphey` | `14a159a6` | Multi-dimensional audit evidence | 2026-12-26T11:08:54.486Z |
+| `learn-github-max-sixty-worktrunk` | `https://github.com/max-sixty/worktrunk` | `b328e036` | Multi-dimensional audit evidence | 2026-12-26T11:09:49.108Z |
+| `learn-huggingface-deepseek-ai-deepseek-r1` | `https://huggingface.co/deepseek-ai/DeepSeek-R1` | `hf-deepsee` | Multi-dimensional audit evidence | 2026-12-26T11:09:58.996Z |
+| `learn-dom-k-bf217dcd` | `project://max-sixty-worktrunk` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/max-sixty-worktrunk-learnings.md` | 2026-12-26T11:10:32.144Z |
