@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-26T03:39:36.954Z",
+  "last_updated": "2026-12-26T03:55:25.067Z",
   "total_verified_learnings": 9418,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -112083,9 +112083,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "7fb0d6b6cdff4804bbe4af73ea382b69a128061c38d2226497cc07e4d719a4de",
+      "content_hash": "51658fe1d3c72b0b03bdb82ae078d2cf85129df0feeaa1c068aabfc4c01ae3bc",
       "domain_letter": "D",
-      "persisted_at": "2026-12-26T02:30:24.672Z"
+      "persisted_at": "2026-12-26T03:55:19.202Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112095,9 +112095,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "a2471d24c72d8fd9b9b8db07aeec94b82141cd70e78ba21880d3819ceaa60ee8",
+      "content_hash": "70cb6888aa10d09f37767ed4ca091b26a0eed23356b7fc96dfb142e1636cdc6e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-26T02:30:25.141Z"
+      "persisted_at": "2026-12-26T03:55:19.570Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -112203,9 +112203,9 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "68371d0f6f6e8bbfac45fae6b568360fbf43cffdac67a3de057b338fe4231a1d",
+      "content_hash": "1498b2da22d6d5867c2ccc925cc7c49ea072cb3241a5d74926f4cca33aba41d3",
       "domain_letter": "G",
-      "persisted_at": "2026-12-26T02:46:22.196Z"
+      "persisted_at": "2026-12-26T03:55:24.632Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings",
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "357be72e66af86867dd482cad51383a7858e22ba8b56792871d1aaff27b0e469",
+      "content_hash": "4b46b580360e6f8c71dc24d917d6f38c1207d32e466ac43990d026d2e9c37885",
       "domain_letter": "K",
-      "persisted_at": "2026-12-26T02:46:22.609Z"
+      "persisted_at": "2026-12-26T03:55:25.067Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "68c7bc96c0d96a2df0e8f48bf303306ad646fdc97e937be66a02a63545af9e08",
+      "content_hash": "4e704ba0e104e8bd63fe43b80d908043eadb53e41728af7d82348152e6c7b45c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-26T03:39:36.954Z"
+      "persisted_at": "2026-12-26T03:55:22.382Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -275609,9 +275609,9 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "0459c8ecf96f35a215835540ece570db72404f04863cfc19b33b3cc55dd05cfb",
+      "content_hash": "f9a44bf021e6a3bc391d7392e1480f876e738588c8755a18955186a9ec9243ff",
       "domain_letter": "D",
-      "persisted_at": "2026-12-26T02:30:24.148Z"
+      "persisted_at": "2026-12-26T03:55:18.782Z"
     },
     "learn-github-prof18-feed-flow": {
       "learning_id": "learn-github-prof18-feed-flow",
@@ -567336,13 +567336,13 @@
       "item_id": "candidate_directive-webhooks-github-add-option-to-omit-repository-name-from-topics",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-IJAJ-webhooks-github-add-option-to-omit-repository-name-from-topics.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZBLN-webhooks-github-add-option-to-omit-repository-name-from-topics.md",
       "title": "webhooks/github: Add option to omit repository name from topics.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "4cc19ab36d5e59949a773d52fc7b820628a483fb5e85fbfe975f555b6c36a69c",
+      "content_hash": "1039a176c562692c519207b9cb5b0b8b89461f9803b92fb4a0288fa7422e9bd2",
       "domain_letter": "G",
-      "persisted_at": "2026-12-26T02:46:21.739Z"
+      "persisted_at": "2026-12-26T03:55:24.155Z"
     },
     "rule-15667": {
       "learning_id": "rule-15667",
@@ -569807,13 +569807,13 @@
       "item_id": "candidate_directive-agent-avoid-panicking-design-system-timer-outside-tokio-time-driver",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-F01G-agent-avoid-panicking-design-system-timer-outside-tokio-time-driver.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-Z9IZ-agent-avoid-panicking-design-system-timer-outside-tokio-time-driver.md",
       "title": "agent): avoid panicking design-system timer outside tokio time driver",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "7a8b598dd7bd83c02faac0d59c30cab89a5dc42f6f7f32ea00be0a9eb8d73ac9",
+      "content_hash": "364446adfa9e620a9a4dd6ce54a61538c14d36e630e9af99669290af4a75dfba",
       "domain_letter": "K",
-      "persisted_at": "2026-12-26T03:39:36.053Z"
+      "persisted_at": "2026-12-26T03:55:21.468Z"
     },
     "domain_intelligence-quality-verification-intelligence-zseven-w-openpencil-learnings-core-invariants": {
       "item_id": "domain_intelligence-quality-verification-intelligence-zseven-w-openpencil-learnings-core-invariants",
@@ -569823,9 +569823,9 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "8f34af901c44ee848da607e8fb35531a6cde4d98b905582406cf811af2452ea3",
+      "content_hash": "0cf5cfb5297c95bdaad966d2abf5b18963dfa521a9670f3be83e3921ba9b1384",
       "domain_letter": "K",
-      "persisted_at": "2026-12-26T03:39:36.508Z"
+      "persisted_at": "2026-12-26T03:55:21.961Z"
     },
     "candidate_directive-dev-__rt-throttle": {
       "item_id": "candidate_directive-dev-__rt-throttle",
@@ -573227,13 +573227,13 @@
       "item_id": "candidate_directive-index-skip-password-protected-pdfs-and-unsupported-security-handlers",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-XZY8-index-skip-password-protected-pdfs-and-unsupported-security-handlers.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-Z738-index-skip-password-protected-pdfs-and-unsupported-security-handlers.md",
       "title": "index): skip password-protected PDFs and unsupported security handlers",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "626fe6e32a5178a434489a8ca7687d8ea1011bd13d7844d79b7457bac5652ad6",
+      "content_hash": "d06e9a0d5d4c0392316a95dcfb166cca9aff7dc510daa008c6bbfc6c2285854c",
       "domain_letter": "D",
-      "persisted_at": "2026-12-26T02:30:23.553Z"
+      "persisted_at": "2026-12-26T03:55:18.311Z"
     },
     "candidate_directive-worker-stop-saving-a-cut-off-page-when-monolith-is-killed-before-it-finishes": {
       "item_id": "candidate_directive-worker-stop-saving-a-cut-off-page-when-monolith-is-killed-before-it-finishes",
