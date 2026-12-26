@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-26T18:23:50.842Z",
+  "last_updated": "2026-12-26T18:37:54.245Z",
   "total_verified_learnings": 9424,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 41380,
+  "total_items": 41385,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113391,9 +113391,9 @@
       "title": "Research & Knowledge Intelligence: TaichuAI/ZDTaichu5.0-9B Core Invariants",
       "repository": "TaichuAI/ZDTaichu5.0-9B",
       "source_version": "hf-taichuai-zdtaichu5.0-9b",
-      "content_hash": "042ccb28de664bb236954870949d4791c1d28a867dbe356e9df52958f1039d2c",
+      "content_hash": "df758637d62a84757edbb6cbd341e6adf8eca0f2ff0c734ff2dff3b1b0b39c11",
       "domain_letter": "D",
-      "persisted_at": "2026-12-23T22:54:16.604Z"
+      "persisted_at": "2026-12-26T18:37:28.624Z"
     },
     "candidate_directive-deps-dev-bump-hono-4574": {
       "item_id": "candidate_directive-deps-dev-bump-hono-4574",
@@ -113451,9 +113451,9 @@
       "title": "Research & Knowledge Intelligence: hf-taichuai-zdtaichu5.0-9b-learnings Core Invariants",
       "repository": "hf-taichuai-zdtaichu5.0-9b-learnings",
       "source_version": "HEAD",
-      "content_hash": "ff3ff0242830e2824c19dc85fdaebd37dcf1b2d94c8fa6b2ad80a67f8b94de03",
+      "content_hash": "05f07244a6e14cfaf60cb6e15f899e07938f7b2a89add8850722237d1c776e58",
       "domain_letter": "D",
-      "persisted_at": "2026-12-23T22:54:27.806Z"
+      "persisted_at": "2026-12-26T18:37:49.084Z"
     },
     "domain_intelligence-architecture-intelligence-microsoft-agent-governance-toolkit-learnings-core-inva": {
       "item_id": "domain_intelligence-architecture-intelligence-microsoft-agent-governance-toolkit-learnings-core-inva",
@@ -223556,8 +223556,8 @@
       "slug": "openreplay-openreplay",
       "platform": "github",
       "source_url": "https://github.com/openreplay/openreplay",
-      "source_version": "4d851ebd",
-      "content_hash": "f0670b901b208536cc91bb4bcd6750e161df172ab772650735118f871746405b",
+      "source_version": "45c85ab7",
+      "content_hash": "f597bb1583daa1bd9ddd58860374ca4a7780ab3d31a9e6a2c5b8ae0638956f6e",
       "dossier_path": "07_PROJECT_LEARNING/openreplay-openreplay-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/openreplay-openreplay-learnings.md",
       "promoted_rules": [
@@ -223615,6 +223615,11 @@
           "number": 15681,
           "title": "move release tag on push, publish in run",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16078,
+          "title": "cli,helm): rotate and check short JWT secrets",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -223622,7 +223627,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-23T23:08:02.285Z",
+      "verified_at": "2026-12-26T18:37:35.042Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -223676,10 +223681,10 @@
       "relative_path": "08_VERIFICATION/openreplay-openreplay-verification-protocol-empirical-defect-shield-for-openrepl.md",
       "title": "Verification Protocol: Empirical Defect Shield for openreplay/openreplay",
       "repository": "openreplay/openreplay",
-      "source_version": "4d851ebd",
-      "content_hash": "acf074a10c4162e1a0a4981433d62f2f3e68d02655fe6e371373b3e26c031d39",
+      "source_version": "45c85ab7",
+      "content_hash": "8b38b646e10035bffc4b0255093dd022ff67a8a0aa621e61ef82c0dc09ecd3f9",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T23:08:04.900Z"
+      "persisted_at": "2026-12-26T18:37:36.912Z"
     },
     "learn-github-crate-crate": {
       "learning_id": "learn-github-crate-crate",
@@ -223957,9 +223962,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for openreplay-openreplay-learnings",
       "repository": "openreplay-openreplay-learnings",
       "source_version": "HEAD",
-      "content_hash": "943e49957153995cb82c0fb22614fd969eab92b89bd47e9620121c861b50925e",
+      "content_hash": "bd4b987ab19eac0b50a8f359886a1e92c028c8a7ea6061b8102195b366d050bc",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T23:08:20.325Z"
+      "persisted_at": "2026-12-26T18:37:51.137Z"
     },
     "learn-huggingface-meta-llama-meta-llama-3-8b": {
       "learning_id": "learn-huggingface-meta-llama-meta-llama-3-8b",
@@ -239602,8 +239607,8 @@
       "slug": "nucleoidai-nucleoid",
       "platform": "github",
       "source_url": "https://github.com/NucleoidAI/Nucleoid",
-      "source_version": "78de1281",
-      "content_hash": "699679591dd8f7abcbec544c6f3fd5bfe667fd96bd5684e8ede57d5485ce3cb0",
+      "source_version": "438985a8",
+      "content_hash": "9724e78b52b2f4b5a504229861ca8a185043889c82284c2673f9555b0d3f043f",
       "dossier_path": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "promoted_rules": [
@@ -240638,7 +240643,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-26T16:46:00.065Z",
+      "verified_at": "2026-12-26T18:37:43.638Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -240692,10 +240697,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "78de1281",
-      "content_hash": "f4ff5407c4e874d327c34279ff1095d2ca76a061a0a0ed98320e0cfb8644fb3f",
+      "source_version": "438985a8",
+      "content_hash": "447dbb63d3cbf303627d606d0952fbdadf6985f4b09bbc47dce33ded7269b844",
       "domain_letter": "K",
-      "persisted_at": "2026-12-26T16:46:02.459Z"
+      "persisted_at": "2026-12-26T18:37:45.544Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -242375,9 +242380,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nucleoidai-nucleoid-learnings",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "59983931544f631db3983966991208794f2bc80a1e4dfc71204c07394873bf03",
+      "content_hash": "5c532ebe0411017492fa4e3b123f63dee211490350b8ef7777264690fca5b3a9",
       "domain_letter": "K",
-      "persisted_at": "2026-12-26T15:19:19.394Z"
+      "persisted_at": "2026-12-26T18:37:54.245Z"
     },
     "learn-huggingface-qwen-qwen3-8b": {
       "learning_id": "learn-huggingface-qwen-qwen3-8b",
@@ -242956,10 +242961,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "78de1281",
-      "content_hash": "7d32631bd14bd08876b989ea5c00cc8bc3f9df06a7090384ac88b78c597623e0",
+      "source_version": "438985a8",
+      "content_hash": "4523ef70039d3a0e86869c0e1182bd3b2ad542064ca9036751e0978d2448c1d2",
       "domain_letter": "H",
-      "persisted_at": "2026-12-26T16:46:01.607Z"
+      "persisted_at": "2026-12-26T18:37:44.936Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian",
@@ -242981,9 +242986,9 @@
       "title": "Technical Construction Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "a80471506835adb1d996bb646d9df26f6c1b673dc0a6a34cb98ac1be0bfce462",
+      "content_hash": "5098512e2908c6396550d08a55096edfea1ad165a581b633111633390bfe2e35",
       "domain_letter": "H",
-      "persisted_at": "2026-12-26T15:19:18.703Z"
+      "persisted_at": "2026-12-26T18:37:53.640Z"
     },
     "learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2": {
       "learning_id": "learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2",
@@ -310100,7 +310105,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/TaichuAI/ZDTaichu5.0-9B",
       "source_version": "hf-taichuai-zdtaichu5.0-9b",
-      "content_hash": "f4e856024a6edf1dc25f0036488a32cd2b3c5afd1c037623eb0f0bf4fbb6083d",
+      "content_hash": "431eb14e5e411777ff7b4570addaae8d635e2545db818474b774e071aad50828",
       "dossier_path": "07_PROJECT_LEARNING/hf-taichuai-zdtaichu5.0-9b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-taichuai-zdtaichu5.0-9b-learnings.md",
       "promoted_rules": [
@@ -310125,7 +310130,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-23T22:54:15.519Z",
+      "verified_at": "2026-12-26T18:37:27.786Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -376148,10 +376153,10 @@
       "relative_path": "12_DECISIONS/ADR-nucleoidai-nucleoid-adr-subsystem-boundary-modular-decoupling-in-nucleoidai-nucl.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "78de1281",
-      "content_hash": "04c8dfc3801d8935b89aadd0d41fe232863ec8c6baa13cb68bcd2ae36d8a0cdf",
+      "source_version": "438985a8",
+      "content_hash": "cb7384c7ce89269b479ab4cd724b5bf49aff962305eec983dbb88f3368617a75",
       "domain_letter": "H",
-      "persisted_at": "2026-12-26T16:46:02.054Z"
+      "persisted_at": "2026-12-26T18:37:45.261Z"
     },
     "rule-10593": {
       "learning_id": "rule-10593",
@@ -546537,9 +546542,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in nucleoidai-nucleoid-learnings",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "0b090e213b5e2ca67c01ffa482d5a6ebab632cbc8747b1fc11a9df696d15f61f",
+      "content_hash": "5d3a0e51b1a577f76b31b972c23bdad23bf6a98c1cf70408dedf5477ec12d8b6",
       "domain_letter": "H",
-      "persisted_at": "2026-12-26T15:19:19.067Z"
+      "persisted_at": "2026-12-26T18:37:53.965Z"
     },
     "learn-github-zseven-w-op-studio": {
       "learning_id": "learn-github-zseven-w-op-studio",
@@ -546928,10 +546933,10 @@
       "relative_path": "12_DECISIONS/ADR-openreplay-openreplay-adr-subsystem-boundary-modular-decoupling-in-openreplay-op.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in openreplay/openreplay",
       "repository": "openreplay/openreplay",
-      "source_version": "4d851ebd",
-      "content_hash": "14cf7cc40c0c403f609ff49ff802b4f9ba6578fa51fcb74cac62a5b9be4b1040",
-      "domain_letter": "G",
-      "persisted_at": "2026-12-23T23:08:04.381Z"
+      "source_version": "45c85ab7",
+      "content_hash": "47caa74691b8355f825593c8cb2b068c0d2e9dd7856492c169ec998ff7a4f5a7",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-26T18:37:36.622Z"
     },
     "candidate_directive-security-update-deps-to-resolve-high-cves-in-go-services-otel-collector-and-a": {
       "item_id": "candidate_directive-security-update-deps-to-resolve-high-cves-in-go-services-otel-collector-and-a",
@@ -546953,9 +546958,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in openreplay-openreplay-learnings",
       "repository": "openreplay-openreplay-learnings",
       "source_version": "HEAD",
-      "content_hash": "a97bcce2adf2816302ea0678189773db5d61eba271e2c88f4a8cce9a5d9978c6",
-      "domain_letter": "G",
-      "persisted_at": "2026-12-23T23:08:19.872Z"
+      "content_hash": "78df9ce1f8cb6350663777ea9b769afd2ee22ecefbc6609521461632820ee9a6",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-26T18:37:50.848Z"
     },
     "rule-15083": {
       "learning_id": "rule-15083",
@@ -583040,6 +583045,68 @@
       "content_hash": "8643f4b389fc45de6cf83f0ad4735b456017090f8333a552c232f484c4fa81d5",
       "domain_letter": "G",
       "persisted_at": "2026-12-26T18:23:50.075Z"
+    },
+    "rule-16078": {
+      "learning_id": "rule-16078",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16078,
+      "title": "cli,helm): rotate and check short JWT secrets",
+      "source_url": "https://github.com/openreplay/openreplay",
+      "source_version": "45c85ab7",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-26T18:37:35.042Z"
+    },
+    "candidate_directive-cli-helm-rotate-and-check-short-jwt-secrets": {
+      "item_id": "candidate_directive-cli-helm-rotate-and-check-short-jwt-secrets",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-I4ZH-cli-helm-rotate-and-check-short-jwt-secrets.md",
+      "title": "cli,helm): rotate and check short JWT secrets",
+      "repository": "openreplay-openreplay-learnings",
+      "source_version": "HEAD",
+      "content_hash": "64df481c151366ae1c03bcdac43433183f1a34ad060b097af282817abe80b3f5",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-26T18:37:50.142Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-openreplay-openreplay-core-invariants": {
+      "item_id": "domain_intelligence-quality-verification-intelligence-openreplay-openreplay-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-openreplay-openreplay-quality-verification-intelligence-openreplay-openreplay-co.md",
+      "title": "Quality & Verification Intelligence: openreplay/openreplay Core Invariants",
+      "repository": "openreplay/openreplay",
+      "source_version": "45c85ab7",
+      "content_hash": "3ab35c105cb74d940fd525211a887b3df234e39b5962c0ff03cf530c221d2ef8",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-26T18:37:36.290Z"
+    },
+    "candidate_directive-nuc-273-interactive-error-trace-toggle": {
+      "item_id": "candidate_directive-nuc-273-interactive-error-trace-toggle",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-I7ED-nuc-273-interactive-error-trace-toggle.md",
+      "title": "NUC 273 Interactive Error Trace Toggle",
+      "repository": "nucleoidai-nucleoid-learnings",
+      "source_version": "HEAD",
+      "content_hash": "966c80cbcef5af7c1d339a1fd8b370e40a96186e1b904428aa570a1223e46394",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-26T18:37:53.270Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-openreplay-openreplay-learnings-core-invariant": {
+      "item_id": "domain_intelligence-quality-verification-intelligence-openreplay-openreplay-learnings-core-invariant",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-openreplay-openreplay-learnings-quality-verification-intelligence-openreplay-ope.md",
+      "title": "Quality & Verification Intelligence: openreplay-openreplay-learnings Core Invariants",
+      "repository": "openreplay-openreplay-learnings",
+      "source_version": "HEAD",
+      "content_hash": "77acaa255557e11ee55607fa192806b4f38ae6a8a6b60960a4cd276b813b79f2",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-26T18:37:50.527Z"
     }
   },
   "ai-builder-brain": {

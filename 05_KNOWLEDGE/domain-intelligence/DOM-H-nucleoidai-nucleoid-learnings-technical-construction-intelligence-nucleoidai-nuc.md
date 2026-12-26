@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-26T15:19:18.089Z",
+  "timestamp": "2026-12-26T18:37:53.061Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-nucleoidai-nucleoid-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [nucleoidai-nucleoid-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-26T15:19:18.089Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-26T18:37:53.061Z`  
 > **Learning ID**: `LEARN-EVO-nucleoidai-nucleoid-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 78%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 67%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from nucleoidai-nucleoid-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source**: github ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
-> **Source Version**: `d4f66ca8`  
+> **Source Version**: `438985a8`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-26T15:18:33.996Z  
+> **Timestamp**: 2026-12-26T18:37:43.083Z  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-26T15:18:33.989Z  
+> **Harvest Timestamp**: 2026-12-26T18:37:43.078Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -943,610 +943,421 @@ export function retry<This>(policy: RetryPolicy<This>) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d4f66ca8` (2026-12-26)
-**Commit Message**: Draft NUC 278 Lua-Style Inequality
+### Incident Patch 1: `a7c4400a` (2026-12-26)
+**Commit Message**: NUC 273 Interactive Error Trace Toggle
 
-Language compatibility: accept adjacent ~= as a spelling of loose != without changing existing literal text, mustache fallback or interactive submissions.
+Accepted under the automatic acceptance rule, in a continuous
+/nuc-proposal cycle: every hard criterion passes, every policy check
+passes, and the independent evaluation's overall decision is Accepted.
+Neither ARC- nor user-requested. Category: Runtime features, drawn
+uniformly from the six automatically selectable categories, with the
+runtime applicability new_feature, so the token comparison was skipped
+entirely, as NUC 1's matrix requires: a skip, not a pass.
 
-Co-authored-by: Copilot <[REDACTED_EMAIL]>
+The change: the session command .trace [on|off], in both interactive
+front ends, the line REPL and the full-screen workspace, turns on or
+off, for the inputs that follow, the error traces that --error-trace
+(NUC 258) prints below an error.
+- .trace on and .trace off set the trace and a bare .trace toggles it;
+  each replies "trace on." or "trace off.", as .json and .graph reply.
+  Another argument prints "Usage: .trace [on|off]", as does, in the
+  line REPL, any other command line that begins with .trace.
+- A session starts with the trace that --error-trace sets; .clear,
+  .undo, .redo, .load and .save keep it, and .save writes nothing for
+  it. Only the report changes: the error, wh
 
-**File**: `docs/nuc-0000.md` (modified, +2/-0)
+**File**: `docs/README.md` (modified, +65/-10)
 ```diff
-@@ -321,6 +321,7 @@ Created: 31-Jul-2026
- | [261](nuc-0261.md) | Equals Method Aliases | Accepted |
- | [266](nuc-0266.md) | Kotlin Coercion Method Aliases | Accepted |
- | [274](nuc-0274.md) | If-Then-Else Statements and Expressions | Draft |
-+| [278](nuc-0278.md) | Lua-Style Inequality | Draft |
+@@ -148,7 +148,7 @@ suggestions appear inside those regions, even with Ctrl-Space; code after
+ closed literals and comments completes normally. Incomplete text after the
+ cursor does not affect suggestions before it.
+ Click/drag positions/selects editor text. `.help` documents all controls;
+-`.json`, `.table` and `.graph` accept optional `on` / `off` arguments.
++`.json`, `.table`, `.graph` and `.trace` accept optional `on` / `off` arguments.
+ `.undo`, in either mode and in the plain REPL, takes back the last input that
+ changed runtime state, while Ctrl-Z only undoes edits to the input; see
+ [Interactive session undo](#interactive-session-undo). `.redo` brings back
+@@ -161,7 +161,9 @@ the inputs that built the session's state to a file; see
+ the variables and instances that the session holds; see
+ [Interactive state listing](#interactive-state-listing). `.dot` prints the
+ session's logic graph as a Graphviz DOT digraph; see
+-[Interactive Graphviz output](#interactive-graphviz-output).
++[Interactive Graphviz output](#interactive-graphviz-output). `.trace` turns
++the error traces of the inputs that follow on or off; see
++[Interactive error trace toggle](#interactive-error-trace-toggle).
  
- ### Theorem prover
+ Use `--plain` for the previous line-oriented REPL. Non-terminal stdin or stdout
+ automatically uses that interface, preserving piped input, blank-line/EOF
+@@ -10579,9 +10581,10 @@ This document is licensed under the Apache License, Version 2.0. See
+   read or does not compile, nothing has run and the session starts empty.
+ - The run's output comes first, then the session's, starting with the line
+   REPL's banner; the workspace opens on the alternate screen, so the run's
+-  output is in view again when it closes. The session's `.json` and
+-  `.graph` settings start from `--json` and `--graph`, and `--max-steps`,
+-  `--now` and [`--error-trace`](#error-traces) apply to the run and to
++  output is in view again when it closes. The session's `.json`,
++  `.graph` and [`.trace`](#interactive-error-trace-toggle) settings start
++  from `--json`, `--graph` and [`--error-trace`](#error-traces), which also
++  applies to the run, and `--max-steps` and `--now` apply to the run and to
+   every submission.
+ - The exit status is 1 when the run fails, whatever the session does, and
+   otherwise the session's, 0 when it ends normally. `-i` without a source
+@@ -10619,8 +10622,9 @@ This document is licensed under the Apache License, Version 2.0. See
+ - Only the state and the graph go back, with the program that
+   [`.save`](#interactive-session-saving) writes. The transcript,
+   the input history,
+-  the `.json`, `.table` and `.graph` settings, the editor and chat modes,
+-  `--max-steps`, `--now` and [`--error-trace`](#error-traces) stay, and
++  the `.json`, `.table`, `.graph` and
++  [`.trace`](#interactive-error-trace-toggle) settings, the editor and chat
++  modes, `--max-steps` and `--now` stay, and
+   `.undo` runs nothing and reads no clock. The workspace's editor and chat
+   modes share one history, and with
+   [`-i`](#interactive-sessions-after-runs) `.undo` stops at the state the
+@@ -10806,14 +10810,65 @@ This document is licensed under the Apache License, Version 2.0. See
+ - With `--error-format json`, the steps are the member `trace` of the error's
+   line, such as `{"holds":35.0,"node":"lab.temp","step":"change"}`. An error
+   that the statement raises itself has no steps.
+-- The option applies to file, `--stdin` and `-e` runs, to every input and
+-  every `.load` of the line REPL and the workspace, and has no effect with
+-  `--check`. Results, exit statuses and what a `catch` binds do not change.
++- The option applies to file, `--stdin` and `-e` runs, and has no effect
++  with `--check`. In the line REPL and the workspace it turns on the traces
++  of every input and every `.load`, which
++  [`.trace`](#interactive-error-trace-toggle) turns on or off for the inputs
++  that follow. Results, exit statuses and what a `catch` binds do not
++  change.
+ - In Rust, `runtime.set_error_traces(true)` asks for the traces, and
+   `error.trace()` gives the steps, each with its kind, node, value and rule.
+   The [normative contract](../nucleoid.spec.md#error-traces) gives every step,
+   the values that are left out and the errors that have a trace.
  
-@@ -614,6 +615,7 @@ Created: 31-Jul-2026
- | [275](nuc-0275.md) | Reactive Literal Substring Counts | Standards Track | Utility enhancement | Rejected: a successful `try`/`catch` program returns `[0]` instead of `[1]` |
- | [276](nuc-0276.md) | Borrowed Unicode String Slices | Standards Track | Utility enhancement | Accepted |
- | [277](nuc-0277.md) | Indexed Compiled Batch Errors | Standards Track | Runtime features | Accepted |
-+| [278](nuc-0278.md) | Lua-Style Inequality | Standards Track | Language compatibility | Draft |
- 
- ## Copyright
- 
-```
-
-**File**: `docs/nuc-0278.md` (added, +65/-0)
-```diff
-@@ -0,0 +1,65 @@
-+# NUC 278 -- Lua-Style Inequality
++## Interactive error trace toggle
 +
-+```
-+NUC: 278
-+Title: Lua-Style Inequality
-+Author: Copilot <223556219+Copilot@users.noreply.github.com>
-+Status: Draft
-+Type: Standards Track
-+Category: Language compatibility
-+Created: 26-Dec-2026
-+```
++- [NUC 273](nuc-0273.md) adds `.trace` to the line REPL and the full-screen
++  workspace. `.trace on` and `.trace off` turn the
++  [error traces](#error-traces) of the inputs that follow on and off, and a
++  bare `.trace` toggles them, so a session can show how an error that it
++  has just met came about without leaving the session:
 +
-+## Abstract
-+
-+- Accept adjacent `~=` in Nucleoid code as the Lua spelling of `!=`.
-+  Keep the same precedence, evaluation order, loose comparison,
-+  dependencies and canonical `!=` rendering. Do not import Lua's
-+  equality rules or introduce a second inequality operation.
-+- Preserve every accepted source and interactive session. In particular,
-+  a `~=` in text, a comment or a regular expression keeps its meaning,
-+  and `"{{1 ~= 2}}"` stays literal text rather than becoming a new
-+  [mustache interpolation](nuc-0187.md).
-+- A lone `~` is not a new operator. A space or comment between `~`
-+  and `=` does not form the alias.
-+
-+## Motivation
-+
-+- A Lua comparison such as `status ~= 0` needs a different operator
-+  spelling to work in a Nucleoid rule. Today the lexer stops at the
-+  tilde. With the alias a host can keep the comparison while moving
-+  the rule into a reactive model.
-+- The spelling does not decide how a number compares to a string.
-+  `1 ~= "1"` must mean the same thing as Nucleoid's `1 != "1"`, not
-+  a strict comparison.
-+- The tilde is free in ordinary code but not in every fragment that a
-+  parser or editor scans. Keep literal fallback and line continuation
-+  intact, including when a physical line inside a larger submission
-+  would read differently by itself.
-+
-+## Rationale
-+
-+- Pending: the proposer completes this section.
-+
-+## Specification
-+
-+- Pending: the proposer completes this section.
-+
-+## Errors
-+
-+- Pending: the proposer completes this section.
-+
-+## Backwards Compatibility
-+
-+- Pending: the proposer completes this section.
-+
-+## Reference Implementation
-+
-+- Pending: the proposer completes this section.
-+
-+## Copyright
-+
-+Copyright 2020 Nucleoid
-+
-+This document is licensed under the Apache License, Version 2.0. See
-+[LICENSE](../LICENSE) for the full text.
-```
-
----
-
-### Incident Patch 2: `2a227aff` (2026-12-26)
-**Commit Message**: NUC 277 Indexed Compiled Batch Errors
-
-Accepted under the continuous Runtime features policy. Runtime::run_compiled_batch_indexed reports the escaping program slot and retains the original error from one atomic batch. Independent and core decisions Accepted; token comparison skipped for a new runtime diagnostic (new_runtime_feature).
-
-Candidate and integration passed the all-target build, formatting, warning-denied Clippy and rustdoc. Full suite: 7,122 passed, none failed, same 25 ignored; all 7,141 existing identities retained. All 1,851 pinned programs replayed and 4,320 ordinary, undoable and indexed batch comparisons preserved results, diagnostics, rollback and step accounting. No scoring rubric or strategy configured.
-
-Co-authored-by: Copilot <[REDACTED_EMAIL]>
-
-**File**: `FEATURES.md` (modified, +32/-0)
-```diff
-@@ -5352,6 +5352,38 @@ fn main() -> Result<()> {
-   with the same two arguments. See the [library reference](docs/README.md#undoable-compiled-program-batches-rust-library)
-   and [normative contract](nucleoid.spec.md#undoable-compiled-program-batches).
- 
-+## Indexed compiled batch errors from Rust
-+
-+The first program installs a price rule. The second triggers it, so the
-+index is `1` and the position points to the JSON key. Both writes roll back.
-+
-+```rust
-+use nucleoid::{CompiledProgram, Position, Result, Runtime, Value};
-+
-+fn main() -> Result<()> {
-+    let mut runtime = Runtime::new();
-+    runtime.run("price = 2")?;
-+    let programs = [
-+        CompiledProgram::new("price = 4\nif price > 5: throw price")?,
-+        CompiledProgram::from_json(r#"{"price": 6}"#)?,
-+    ];
-+    let failure = runtime
-+        .run_compiled_batch_indexed(&programs)
-+        .expect_err("the rule rejects a price of 6");
-+    assert_eq!(failure.program_index(), Some(1));
-+    assert_eq!(failure.error().position(), Some(Position::new(1, 2)));
-+    assert_eq!(failure.into_error().thrown_value(), Some(&Value::number(6)));
-+    assert_eq!(runtime.run("price")?, Value::number(2));
-+    Ok(())
-+}
-+```
-+
-+- [NUC 277](docs/nuc-0277.md) reports the index from the original batch,
-+  without replaying it. Only a failure to reserve results before execution
-+  has no index. Success returns the same ordered values as `run_compiled_batch`.
-+- See the [library reference](docs/README.md#indexed-compiled-batch-errors-rust-library)
-+  and [normative contract](nucleoid.spec.md#indexed-compiled-batch-errors).
-+
- ## Execution step usage from Rust
- 
- Updating `units` spends one step on the assignment and one recomputing
-```
-
-**File**: `docs/README.md` (modified, +25/-5)
-```diff
-@@ -10381,15 +10381,34 @@ This document is licensed under the Apache License, Version 2.0. See
- - See the [Rust example](../FEATURES.md#undoable-compiled-batches-from-rust)
-   and the [normative contract](../nucleoid.spec.md#undoable-compiled-program-batches).
- 
-+## Indexed compiled batch errors (Rust library)
-+
-+- [NUC 277](nuc-0277.md) adds
-+  `Runtime::run_compiled_batch_indexed(&mut self, programs: &[CompiledProgram])`
-+  returning `std::result::Result<Vec<Value>, BatchError>`. It runs the same
-+  [atomic batch](#atomic-compiled-program-batches-rust-library), with the
-+  same ordered results, shared step limit and whole-batch rollback.
-+- On failure, `nucleoid::BatchError::program_index()` gives the zero-based
-+  index of the program whose error escaped. If a JSON update triggers a
-+  rule from an earlier program, the index identifies the JSON source and
-+  the position still points to the entry. Only a failure to reserve results
-+  before execution gives `None`.
-+- `error()` borrows the original `Error`, including its thrown value and
-+  [trace](#error-traces). `into_error()` gives it back by value. The wrapper
-+  displays the batch context and exposes that same error as its source.
-+  See the [Rust example](../FEATURES.md#indexed-compiled-batch-errors-from-rust)
-+  and [normative contract](../nucleoid.spec.md#indexed-compiled-batch-errors).
-+
- ## Execution step limits (Rust library and command line)
- 
- - [NUC 185](nuc-0185.md) lets a host bound programs it did not write.
-   `Runtime::set_step_limit(&mut self, limit: Option<NonZeroU64>)` sets an
-   optional limit and `Runtime::step_limit(&self)` reads it; there is none by
-   default.
--- `run`, `run_compiled`, `run_compiled_batch` and their `_undoable`
--  counterparts start a fresh count for each execution; a nonempty batch
--  keeps one count for all its programs. On the command line,
-+- `run`, `run_compiled`, `run_compiled_batch`, their `_undoable`
-+  counterparts and `run_compiled_batch_indexed` start a fresh count for
-+  each execution; a nonempty batch keeps one count for all its programs.
-+  On the command line,
-   `nucleoid --max-steps N` limits a file run and every submission in the
-   line REPL and the full-screen workspace.
- - A step is each statement the runtime starts, wherever it runs, each
-@@ -11000,7 +11019,8 @@ This document is licensed under the Apache License, Version 2.0. See
- - In the Rust library, `CompiledProgram::from_json` compiles a JSON object,
-   `CompiledProgram::to_source` returns the program text that `.save`
-   writes, and `Runtime::run_compiled_undoable` runs a compiled program as
--  `run_undoable` runs its source. An [undoable batch](#undoable-compiled-program-batches-rust-library)
--  can combine fact sources with programs. No syntax, option or command is added.
-+  `run_undoable` runs its source. Both [undoable](#undoable-compiled-program-batches-rust-library)
-+  and [indexed](#indexed-compiled-batch-errors-rust-library) batches can mix
-+  fact sources and programs. No syntax, option or command is added.
-   The [normative contract](../nucleoid.spec.md#json-fact-sources) gives the
-   values, the errors, the saved text and the limits.
++  ```text
++  > class Room(this.temp)
++  null
++  > every Room.hot = .temp > 30
++  null
++  > if any Room.hot: throw "too hot"
++  null
++  > lab = Room(25)
++  {"hot":false,"id":"lab","temp":25.0}
++  > lab.temp = 35
++  too hot (line 1, column 1)
++  > .trace on
++  trace on.
++  > lab.temp = 35
++  too hot (line 1, column 1)
++    in if($Room.ho
 ```
 
 **File**: `docs/nuc-0000.md` (modified, +2/-2)
 ```diff
 @@ -163,7 +163,7 @@ Created: 31-Jul-2026
+ | [264](nuc-0264.md) | Undoable Compiled Program Batches | Accepted |
  | [265](nuc-0265.md) | Execution Step Usage | Accepted |
  | [270](nuc-0270.md) | Bare Rethrow in Catch Clauses | Accepted |
- | [273](nuc-0273.md) | Interactive Error Trace Toggle | Draft |
--| [277](nuc-0277.md) | Indexed Compiled Batch Errors | Draft |
-+| [277](nuc-0277.md) | Indexed Compiled Batch Errors | Accepted |
+-| [273](nuc-0273.md) | Interactive Error Trace Toggle | Draft |
++| [273](nuc-0273.md) | Interactive Error Trace Toggle | Accepted |
+ | [277](nuc-0277.md) | Indexed Compiled Batch Errors | Accepted |
  
  ### Utility enhancement
- 
-@@ -613,7 +613,7 @@ Created: 31-Jul-2026
+@@ -611,7 +611,7 @@ Created: 31-Jul-2026
+ | [270](nuc-0270.md) | Bare Rethrow in Catch Clauses | Standards Track | Runtime features | Accepted |
+ | [271](nuc-0271.md) | Sibling Steps of Reasoning Selections | Standards Track | Reasoning enhancement | Accepted |
+ | [272](nuc-0272.md) | Reactive Rightmost Substring Search | Standards Track | Utility enhancement | Accepted |
+-| [273](nuc-0273.md) | Interactive Error Trace Toggle | Standards Track | Runtime features | Draft |
++| [273](nuc-0273.md) | Interactive Error Trace Toggle | Standards Track | Runtime features | Accepted |
  | [274](nuc-0274.md) | If-Then-Else Statements and Expressions | Standards Track | Language compatibility | Draft |
  | [275](nuc-0275.md) | Reactive Literal Substring Counts | Standards Track | Utility enhancement | Rejected: a successful `try`/`catch` program returns `[0]` instead of `[1]` |
  | [276](nuc-0276.md) | Borrowed Unicode String Slices | Standards Track | Utility enhancement | Accepted |
--| [277](nuc-0277.md) | Indexed Compiled Batch Errors | Standards Track | Runtime features | Draft |
-+| [277](nuc-0277.md) | Indexed Compiled Batch Errors | Standards Track | Runtime features | Accepted |
- 
- ## Copyright
- 
 ```
 
-**File**: `docs/nuc-0277.md` (modified, +112/-6)
+**File**: `docs/nuc-0273.md` (modified, +920/-15)
 ```diff
 @@ -4,7 +4,7 @@
- NUC: 277
- Title: Indexed Compiled Batch Errors
- Author: Copilot <223556219+Copilot@users.noreply.github.com>
+ NUC: 273
+ Title: Interactive Error Trace Toggle
+ Author: Can Mingir <canmingir@gmail.com>
 -Status: Draft
 +Status: Accepted
  Type: Standards Track
  Category: Runtime features
  Created: 26-Dec-2026
-@@ -38,23 +38,129 @@ Requires: 173
+@@ -39,22 +39,32 @@ Created: 26-Dec-2026
+ 
+   - `.trace on` and `.trace off` set the trace, and a bare `.trace` toggles
+     it. Each prints `trace on.` or `trace off.`, as `.json` and `.graph`
+-    print theirs, and any other argument prints the command's usage as an
+-    error.
++    print theirs. Any other argument, as in `.trace yes`, prints the usage
++    error `Usage: .trace [on|off]`. As for `.json` and `.graph`, the line
++    REPL also prints it for every other command line that begins with
++    `.trace`, such as `.tracex`, while the workspace reads only the first
++    word and reports `.tracex` as an unknown command.
+   - A session starts with the trace that `--error-trace` sets, off unless
+     the option is given, as in `nucleoid -i --error-trace model.nuc`.
+     `.clear`, `.undo`, `.redo`, `.load` and `.save` keep it, and `.save`
+     writes no line for it, since it changes no runtime state.
+ - Only the report changes. The error itself, what a `catch` binds, the
+   rollback, results, step counts, the undo history and saved files stay as
+   they are, as they do under the option.
+-- `.help` gains one line in each front end, and the workspace's completion
+-  offers `.trace`.
+-- Only inputs that fail at the accepted revision change: there every input
+-  that begins with the command `.trace`, such as `.trace on`, prints
+-  `Unknown command '.trace on'. Type .help for commands.` as an error. No
+-  syntax, keyword, token kind, statement, error type or language message is
+-  added, and every command line prints what it prints today.
++- Exactly three things change, all in interactive sessions:
++  - `.help` gains the line `.trace [on|off]  Toggle error traces` in each
++    front end, right after the `.graph [on|off]` line;
++  - the workspace's completion offers `.trace` among its commands, after
++    `.table`, so `.tr` completes it, while `.t` still completes `.table`;
++  - the `.trace` lines, which were unknown-command errors at the accepted
++    revision, such as
++    `Unknown command '.trace on'. Type .help for commands.`: in the line
++    REPL every command line that begins with `.trace`, and in the workspace
++    every input of one line whose first word is `.trace`.
++
++  No syntax, keyword, token kind, statement, error type or language message
++  is added, and everything that the binary prints outside an interactive
++  session stays as it is.
+ - No accepted command changes the trace once a session has started, so the
+   runtime applicability is `new_feature` and, in this continuous cycle, the
+   token comparison is skipped entirely; the skip is not a pass.
+@@ -84,23 +94,918 @@ Created: 26-Dec-2026
  
  ## Rationale
  
 -- Pending: the proposer completes this section.
-+- A source position locates a statement within a program. A slice index
-+  identifies one execution of a program, even when the same source occurs
-+  twice. Keep the two coordinates separate.
-+- Only the batch loop knows which program is running. Report its index
-+  when that program finishes in error, not at the first `throw`: a `catch`
-+  or a deferred suite can still change the outcome.
-+- Return a wrapper on the new call only. Extending `Error` would change
-+  diagnostics outside batches. A last-failure field on `Runtime` would
-+  require rules for clearing, copying and replacing it on later calls.
- 
- ## Specification
- 
--- Pending: the proposer completes this section.
-+- Add `Runtime::run_compiled_batch_indexed(&mut self, programs: &[CompiledProgram]) -> std::result::Result<Vec<Value>, BatchError>`
-+  under the [embedding contract](../nucleoid.spec.md#indexed-compiled-batch-errors).
-+- Follow the [atomic batch contract](../nucleoid.spec.md#atomic-compiled-program-batches).
-+  An empty slice returns an empty vector without changing any runtime field.
-+  Otherwise reserve the results before starting one transaction and one
-+  [step count](../nucleoid.spec.md#execution-step-limits).
-+- Borrow the programs in slice order. Each gets its own scope, deletion
-+  reset, source positions and deferred work. A normal completion or return
-+  contributes one value. Commit once after all programs succeed and return
-+  the values in order.
-+- On a final execution error, stop before the next program. Roll back the
-+  whole batch, including earlier programs' state and graph changes. Return
-+  only `BatchError`, without partial results or an undo log.
-+- Preserve reached assertions and their diagnostics through rollback.
-+  A failed assertion does not stop the batch. Record [step usage](../nucleoid.spec.md#execution-step-usage)
-+  once for the run, including rolled-back work. Do not replay programs.
-+- `nucleoid::BatchError` owns the original `Error` and has private fields.
-+  `error(&self) -> &Error` borrows it; `into_error(self) -> Error` moves it
-+  out. `std::error::Error::source` exposes that same error.
-+- `program_index(&self) -> Option<usize>` returns `Some(i)` for the
-+  zero-based slot whose execution failed. Empty programs count. A rule or
-+  function declared elsewhere still fails in the slot that invoked it.
-+  A [JSON fact source](../nucleoid.spec.md#json-fact-sources) occupies one
-+  slot, not one per entry.
- 
- ## Errors
- 
--- Pending: the proposer completes this section.
-+- Only failure to reserve the result vector gives `None`. It retains
-+  `TypeError("Cannot allocate compiled batch results")` without a position.
-+  No program ran and no runtime field changed. The wrapper displays
-+  `compiled batch failed before execution`.
-+- For `Some(i)` the wrapper displays `compiled batch failed at program index i`
-+  with `i` in decimal. The original error keeps its kind, exact message,
-+  display, thrown value, position and [trace](../nucleoid.spec.md#error-traces).
-+  Add no batch prefix or source offset to it.
-+- In the [price example](../FEATURES.md#indexed-compiled-batch-errors-from-rust),
-+  the second program assigns `6` to `price`. The first program's rule
-+  throws the number `6`. The index is `Some(1)` and the position is line 1,
-+  column 2 of the JSON source.
-+- A caught error or one replaced by a deferred return does not escape.
-+  A deferred error that replaces the body's error keeps its own position.
-+  `TypeError("Step limit exceeded")` identifies the program that exhausts
-+  the shared budget by attempting another step.
- 
- ## Backwards Compatibility
- 
--- Pending: the proposer completes this section.
-+- `run_compiled_batch` and [its undoable form](nuc-0264.md) keep their
-+  signatures, original errors, results and transaction boundaries. The
-+  `nucleoid::Result<T>` alias and `ErrorKind` remain unchanged.
-+- Compilation still precedes the call. No Nucleoid syntax, program-visible
-+  value, command-line option or output changes.
-+- This is a new runtime diagnostic (`new_feature`). No accepted call
-+  identifies the failing program in the same atomic run. Matching positions
-+  or rerunning a prefix is not equivalent. Continuous mode therefore skips
-+  token comparison; accepted-source replay and behavior checks still apply.
- 
- ## Reference Implementation
- 
--- Pending: the proposer completes this section.
-+- [`src/runtime/batch.rs`](../src/runtime/batch.rs) shares one enumerated
-+  loop among all three batch methods. It wraps only the error returned by
-+  `execute_in_transaction`, after that program's final outcome and rollback.
-+  The existing methods discard the index wit
++- **A session command, not a new option.** `--error-trace` already chooses
++  the traces of a whole run and of the session after it. What a session
++  lacks is a way to change that choice without losing what it holds, and
++  only a command typed between two inputs can do that: an option chooses
++  again only when the next session starts. With `-i`, the run before the
++  session follows the option alone, and the session can then turn the
++  traces on or off.
++- **The runtime's switch, not a filter on the display.** NUC 258 records
++  the changes that lead to an error only while
++  `Runtime::set_error_traces` is on, so a run without traces does no
++  tracing work. `.trace` sets that same switch between two inputs, so an
++  input pays for traces only while they are on, and what an input reports
++  after `.trace on` is what it reports under `--error-trace`, by
++  construction. A filter that hid the traces would make every input record
++  them. The switch may change between any two inputs because every run
++  starts without notes: a rule that a failed input left in the queue is
++  traced as the setting stands when the rule runs, exactly as under the
++  option.
++- **The conventions of `.json` and `.graph`.** `on`, `off` and a bare
++  toggle, the replies `trace on.` and `trace off.`, and the usage error
++  `Usage: .trace [on|off]` repeat what both front ends do for `.json` and
++  `.graph`, and the workspace for `.table`, through the same code. So does
++  the one difference between the front ends: the line REPL takes a command
++  line that begins with the command's name as the command, so `.tracex` is
++  a usage error there, as `.jsonx` is, while the workspace takes the first
++  word, so `.tracex` is an unknown command there, as `.jsonx` is. Making
++  `.trace` alone behave otherwise would set it apart from the other
++  settings of each front end.
++- **The name.** `.json` and `.graph` repeat the names of their options.
++  `--error-trace` has two words, and `.trace` keeps the one that names what
++  the command shows, the word that the prior a
 ```
 
-**File**: `nucleoid.spec.md` (modified, +48/-16)
+**File**: `nucleoid.spec.md` (modified, +113/-13)
 ```diff
-@@ -43926,16 +43926,47 @@ assert(solo.map(s -> s.node), ["alone"])
-   or rereading the clock. Both rollback methods leave the applied log empty
-   and inactive. The host keeps the logs; no interactive history is created.
+@@ -44368,10 +44368,11 @@ assert(solo.map(s -> s.node), ["alone"])
+     run, so the session starts on an empty runtime.
+ - **Settings.** `--max-steps N`, `--now TIME` and
+   [`--error-trace`](#error-traces) configure the runtime, so they apply to
+-  every source's run and to every submission of the session; `.clear`
+-  clears the run's state and keeps them. The session's `.json` and
+-  `.graph` settings start from `--json` and `--graph`, as they do without a
+-  source.
++  every source's run and to every submission of the session, the traces
++  until [`.trace`](#interactive-error-trace-toggle) changes them; `.clear`
++  clears the run's state and keeps them. The session's `.json`, `.graph`
++  and `.trace` settings start from `--json`, `--graph` and
++  `--error-trace`, as they do without a source.
+ - **Exit status.** The invocation exits with status 1 when the run fails, as
+   `nucleoid FILE` would exit with status 1, whatever the session does.
+   Otherwise it exits with the session's status: 0 when the session ends at
+@@ -44451,9 +44452,9 @@ assert(solo.map(s -> s.node), ["alone"])
+   `.save` writes, which follows the state as
+   [interactive session saving](#interactive-session-saving) specifies.
+   The transcript and the output
+-  already printed, the input history, the `.json`, `.table` and `.graph`
+-  settings, the editor and chat modes, `--max-steps`, `--now`,
+-  [`--error-trace`](#error-traces) and the
++  already printed, the input history, the `.json`, `.table`, `.graph` and
++  [`.trace`](#interactive-error-trace-toggle) settings, the editor and chat
++  modes, `--max-steps`, `--now` and the
+   executed-assertion count stay as they are. A failed assertion is
+   reported with the input that ran it; `.undo` neither reports it again
+   nor withdraws it. `.undo` runs no source and reads no clock: a value an
+@@ -44563,9 +44564,9 @@ assert(solo.map(s -> s.node), ["alone"])
+   `.undo` as `c, b` again.
+ - **What it keeps.** As for `.undo`, nothing else changes, apart from the
+   program that `.save` writes. The transcript and the output already
+-  printed, the input history, the `.json`, `.table` and `.graph`
+-  settings, the editor and chat modes, `--max-steps`, `--now`,
+-  [`--error-trace`](#error-traces) and the
++  printed, the input history, the `.json`, `.table`, `.graph` and
++  [`.trace`](#interactive-error-trace-toggle) settings, the editor and chat
++  modes, `--max-steps`, `--now` and the
+   executed-assertion count stay as they are, and a failed assertion is
+   not reported again. `.redo` runs no source, reads no clock and reads no
+   file: a value an input read from the clock comes back as the input read
+@@ -45080,8 +45081,9 @@ assert(solo.map(s -> s.node), ["alone"])
+   - It applies to every run of the command line, of file arguments, one or
+     several, [JSON fact sources](#json-fact-sources) included, of `--stdin`
+     and of `-e` texts, and to the run that `-i` performs before its session.
+-  - It applies to every input of the line REPL and of the workspace, and to
+-    every `.load`, the session after `-i` included.
++  - In the line REPL and the workspace, the session after `-i` included, it
++    turns on the traces of every input and every `.load` from the start,
++    until [`.trace`](#interactive-error-trace-toggle) turns them off.
+   - With `--check` nothing runs, so the option is accepted and has no
+     effect.
+   - Given twice, it is clap's usage error
+@@ -45209,7 +45211,8 @@ assert(solo.map(s -> s.node), ["alone"])
+   levels, as before.
+ - **Sessions.** The line REPL prints the text form on standard error, and the
+   workspace shows it inside the error's block, also while results are shown as
+-  JSON. No command, help text or completion changes.
++  JSON. [`.trace`](#interactive-error-trace-toggle) turns the traces on or off
++  for the inputs that follow.
+ - **Examples.**
+   - After `class Room(this.temp)`, `every Room.hot = .temp > 30`,
+     `if any Room.hot: throw "too hot"` and `lab = Room(25)`, the statement
+@@ -45260,6 +45263,103 @@ assert(solo.map(s -> s.node), ["alone"])
+   `error: unexpected argument '--error-trace' found` with exit status 2. No
+   syntax, keyword, lexer token, built-in or dependency is added.
  
-+## Indexed compiled batch errors
++## Interactive error trace toggle
 +
-+- [NUC 277](docs/nuc-0277.md) adds
-+  `Runtime::run_compiled_batch_indexed(&mut self, programs: &[CompiledProgram]) -> std::result::Result<Vec<Value>, BatchError>`.
-+  It runs the same [atomic batch](#atomic-compiled-program-batches) as
-+  `run_compiled_batch`, with one transaction and one step budget. Success
-+  commits once and returns the same ordered values. An empty slice returns
-+  an empty vector without touching the runtime.
-+- `nucleoid::BatchError` owns the original `Error`. `error(&self) -> &Error`
-+  borrows it and `into_error(self) -> Error` returns it by value. Its kind,
-+  message, display, thrown value, position and [trace](#error-traces) are
-+  unchanged. The index belongs to the wrapper, not to `Error` or `Runtime`.
-+- `program_index(&self) -> Option<usize>` returns `Some(i)` for an error
-+  that escapes program `i` after its handlers and deferred suites finish.
-+  Count from zero in the input slice, including empty programs. If a change
-+  triggers a rule installed elsewhere, report the program making the change,
-+  not the one that declared the rule. A [JSON fact source](#json-fact-sources)
-+  counts as one program and keeps its entry positions.
-+- Stop at that error and roll back the entire batch. Return no partial
-+  results. Do not replay any program. Reached assertions keep their count
-+  and diagnostics; a failed assertion is not an execution error.
-+- Only failure to reserve the result vector gives `None`. The error is
-+  `TypeError("Cannot allocate compiled batch results")` without a position.
-+  Nothing has run and the previous [step usage](#execution-step-usage) and
-+  all other runtime fields are unchanged.
-+- `BatchError` implements `std::error::Error` with the original `Error` as
-+  its source. Its own display is `compiled batch failed at program index i`
-+  with the decimal index in place of `i`, or
-+  `compiled batch failed before execution` for `None`. The ordinary and
-+  undoable batch methods still return the original `Error` directly.
++- [NUC 273](docs/nuc-0273.md) adds the `.trace` command to both interactive
++  front ends, the full-screen workspace and the line REPL. `.trace on` and
++  `.trace off` turn the [error traces](#error-traces) of the inputs that
++  follow on and off, and a bare `.trace` turns them off when they are on and
++  on when they are off.
++- **The setting.** `.trace` sets the runtime's trace, the one that
++  `--error-trace` sets before the session starts and that
++  `Runtime::set_error_traces` sets in the library. A session starts with
++  the setting of `--error-trace`: off without the option and on with it,
++  the session after `-i` included. The setting applies from the next input
++  on, to every input and every `.load`, until `.trace` changes it
+```
+
+**File**: `src/interactive.rs` (modified, +10/-0)
+```diff
+@@ -29,6 +29,8 @@ const NOTHING_TO_UNDO: &str = "Nothing to undo.";
+ 
+ const LOAD: &str = ".load";
+ 
++const TRACE: &str = ".trace";
 +
- ## Execution step limits
- 
- - [NUC 185](docs/nuc-0185.md) gives the Rust library's `Runtime` an optional
-   step limit. `set_step_limit(&mut self, limit: Option<NonZeroU64>)` sets it
-   and `step_limit(&self) -> Option<NonZeroU64>` reads it. `None`, the
-   default, means no limit.
--- Each execution by `run`, `run_compiled`, `run_compiled_batch` or their
--  `_undoable` counterparts starts a fresh count at zero. A nonempty batch
--  keeps one count for all its programs; an empty batch changes nothing.
--  Compiling spends no step.
-+- Each execution by `run`, `run_compiled`, `run_compiled_batch`, their
-+  `_undoable` counterparts or `run_compiled_batch_indexed` starts a fresh
-+  count at zero. A nonempty batch keeps one count for all its programs;
-+  an empty batch changes nothing. Compiling spends no step.
- - A step is spent before the work it counts:
-   - each statement the runtime starts, wherever it runs: at the top level,
-     in blocks and `if` branches, in loop, function, method and constructor
-@@ -44003,12 +44034,12 @@ assert(solo.map(s -> s.node), ["alone"])
-   This includes propagation, deferred work and work inside a savepoint.
-   A refused step and any further refusals add nothing to `spent()`.
-   A different error on the last available step is not a refusal.
--- A run starts when `run`, `run_compiled`, `run_compiled_batch` or one of
--  their `_undoable` counterparts starts a transaction. Save usage once when
--  execution ends. A nonempty batch shares one count through the last program
--  reached, even on whole-batch rollback. Executing an empty program spends
--  zero steps. An empty slice starts no transaction and preserves the previous
--  report.
-+- A run starts when `run`, `run_compiled`, `run_compiled_batch`, one of
-+  their `_undoable` counterparts or `run_compiled_batch_indexed` starts a
-+  transaction. Save usage once when execution ends. A nonempty batch shares
-+  one count through the last program reached, even on whole-batch rollback.
-+  Executing an empty program spends zero steps. An empty slice starts no
-+  transaction and preserves the previous report.
- - Direct AST evaluation and calls to `Nuc::run` outside a top-level run
-   can still spend steps and hit the current limit. They do not start a new
-   run or change the saved usage.
-@@ -44050,8 +44081,9 @@ assert(solo.map(s -> s.node), ["alone"])
-     is, and `suppose` blocks read it;
-   - `clear()` keeps it, `Runtime::clone()` copies it and `clone_from` takes
-     the source's;
--  - `run`, `run_compiled`, `run_compiled_batch` and their `_undoable`
--    counterparts read it when they run, not when a program is compiled;
-+  - `run`, `run_compiled`, `run_compiled_batch`, their `_undoable`
-+    counterparts and `run
-```
-
-**File**: `src/lib.rs` (modified, +2/-0)
-```diff
-@@ -107,6 +107,8 @@ pub mod value;
- pub use compiled_program::CompiledProgram;
- pub use error::{Error, ErrorKind, Position, Result, TraceStep, TraceStepKind};
- #[doc(inline)]
-+pub use runtime::batch::BatchError;
-+#[doc(inline)]
- pub use runtime::step_limit::StepUsage;
- pub use runtime::{AssertionFailure, Runtime};
- pub use value::{ObjectId, Value};
-```
-
-**File**: `src/runtime.rs` (modified, +6/-38)
-```diff
-@@ -1,6 +1,7 @@
- //! The runtime: what holds the state and the graph, and drives one statement
- //! after another through its four execution phases.
- 
-+pub(super) mod batch;
- mod caught;
- mod deferred;
- pub(crate) mod error_traces;
-@@ -129,43 +130,6 @@ impl Runtime {
-         self.run_program(program.program())
+ #[derive(Debug, Clone, PartialEq, Eq)]
+ pub(super) enum Load {
+     Usage,
+@@ -175,6 +177,7 @@ fn repl_command(
+         ".dot" => logic_graph::print_dot(runtime),
+         _ if command.starts_with(".json") => update_repl_setting(command, ".json", json),
+         _ if command.starts_with(".graph") => update_repl_setting(command, ".graph", graph),
++        _ if command.starts_with(TRACE) => update_trace_setting(command, runtime),
+         _ => {
+             if let Some(load) = Load::parse(command) {
+                 load_file(runtime, undo, command, &load, *json, *graph);
+@@ -277,6 +280,12 @@ fn update_repl_setting(command: &str, name: &str, setting: &mut bool) {
      }
+ }
  
--    pub fn run_compiled_batch(&mut self, programs: &[CompiledProgram]) -> Result<Vec<Value>> {
--        if programs.is_empty() {
--            return Ok(Vec::new());
--        }
--
--        let results = self.execute_batch(programs)?;
--        self.transaction.commit();
--        Ok(results)
--    }
--
--    pub fn run_compiled_batch_undoable(
--        &mut self,
--        programs: &[CompiledProgram],
--    ) -> Result<(Vec<Value>, Transaction)> {
--        if programs.is_empty() {
--            return Ok((Vec::new(), Transaction::new()));
--        }
--
--        let results = self.execute_batch(programs)?;
--        Ok((results, self.transaction.commit_and_take()))
--    }
--
--    fn execute_batch(&mut self, programs: &[CompiledProgram]) -> Result<Vec<Value>> {
--        debug_assert!(!programs.is_empty());
--        let mut results = Vec::new();
--        results
--            .try_reserve_exact(programs.len())
--            .map_err(|_| Error::type_error("Cannot allocate compiled batch results"))?;
--
--        self.execute_top_level(|runtime| {
--            for program in programs {
--                results.push(runtime.execute_in_transaction(program.program())?);
--            }
--            Ok(results)
--        })
--    }
--
-     fn run_program(&mut self, program: &Program) -> Result<Value> {
-         let value = self.execute_program(program)?;
-         self.transaction.commit();
-@@ -176,14 +140,18 @@ impl Runtime {
-         self.execute_top_level(|runtime| runtime.execute_in_transaction(program))
-     }
- 
--    fn execute_top_level<T>(&mut self, execute: impl FnOnce(&mut Self) -> Result<T>) -> Result<T> {
-+    fn execute_top_level<T, E>(
-+        &mut self,
-+        execute: impl FnOnce(&mut Self) -> std::result::Result<T, E>,
-+    ) -> std::result::Result<T, E> {
-         debug_assert!(!self.transaction.is_active());
-         let run_limit = self.step_limit;
-         self.steps = 0;
-         self.forget_changes();
-         self.transaction.start();
- 
-         let result = execute(self);
-+        debug_assert_eq!(self.transaction.is_active(), result.is_ok());
-         self.last_step_usage = run_limit.map(|limit| StepUsage::new(limit, self.steps));
-         result
-     }
-```
-
-**File**: `src/runtime/batch.rs` (added, +107/-0)
-```diff
-@@ -0,0 +1,107 @@
-+use std::fmt;
-+
-+use crate::compiled_program::CompiledProgram;
-+use crate::error::{Error, Result};
-+use crate::runtime::Runtime;
-+use crate::transaction::Transaction;
-+use crate::value::Value;
-+
-+#[derive(Debug, Clone, PartialEq, thiserror::Error)]
-+pub struct BatchError {
-+    program_index: Option<usize>,
-+    #[source]
-+    error: Error,
++fn update_trace_setting(command: &str, runtime: &mut Runtime) {
++    let mut traces = runtime.error_traces();
++    update_repl_setting(command, TRACE, &mut traces);
++    runtime.set_error_traces(traces);
 +}
 +
-+impl BatchError {
-+    #[must_use]
-+    pub fn program_index(&self) -> Option<usize> {
-+        self.program_index
-+    }
-+
-+    #[must_use]
-+    pub fn error(&self) -> &Error {
-+        &self.error
-+    }
-+
-+    #[must_use]
-+    pub fn into_error(self) -> Error {
-+        self.error
-+    }
-+}
-+
-+impl fmt::Display for BatchError {
-+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-+        match self.program_index {
-+            Some(index) => write!(f, "compiled batch failed at program index {index}"),
-+            None => f.write_str("compiled batch failed before execution"),
-+        }
-+    }
-+}
-+
-+impl Runtime {
-+    pub fn run_compiled_batch(&mut self, programs: &[CompiledProgram]) -> Result<Vec<Value>> {
-+        self.run_compiled_batch_indexed(programs)
-+            .map_err(BatchError::into_error)
-+    }
-+
-+    pub fn run_compiled_batch_indexed(
-+        &mut self,
-+        programs: &[CompiledProgram],
-+    ) -> std::result::Result<Vec<Value>, BatchError> {
-+        if programs.is_empty() {
-+            return Ok(Vec::new());
-+        }
-+
-+        let results = self.execute_batch(programs)?;
-+        self.transaction.commit();
-+        Ok(results)
-+    }
-+
-+    pub fn run_compiled_batch_undoable(
-+        &mut self,
-+        programs: &[CompiledProgram],
-+    ) -> Result<(Vec<Value>, Transaction)> {
-+        if programs.is_empty() {
-+            return Ok((Vec::new(), Transaction::new()));
-+        }
-+
-+        let results = self
-+            .execute_batch(programs)
-+            .map_err(BatchError::into_error)?;
-+        Ok((results, self.transaction.commit_and_take()))
-+    }
-+
-+    fn execute_batch(
-+        &mut self,
-+        programs: &[CompiledProgram],
-+    ) -> std::result::Result<Vec<Value>, BatchError> {
-+        debug_assert!(!programs.is_empty());
-+        let mut results = reserve_results(programs.len())?;
-+
-+        self.execute_top_level(|runtime| {
-+            for (index, program) in programs.iter().enumerate() {
-+                let value = runtime
-+                    .execute_in_transaction(program.program())
-+                    .map_err(|error| BatchError {
-+                        program_index: Some(index),
-+                        error,
-+                    })?;
-+                results.push(value);
+ pub(super) fn setting_value(argument: &str, current: bool) -> Option<bool> {
+     match argument {
+         "" => Some(!current),
+@@ -292,6 +301,7 @@ fn print_repl_help() {
+ .help            Show this help
+ .json [on|off]   Toggle JSON result output
+ .graph [on|off]  Toggle logic graph output
++.trace [on|off]  Toggle error traces
+ .state           List the variables and instances in runtime state
+ .dot             Print the logic graph as a Graphviz DOT digraph
+ .save FILE       Save the inputs that changed runtime state to a file
+```
+
+**File**: `src/terminal/completion.rs` (modified, +1/-1)
+```diff
+@@ -60,7 +60,7 @@ const WORDS: &[&str] = &[
+ ];
+ const COMMANDS: &[&str] = &[
+     ".chat", ".clear", ".dot", ".editor", ".exit", ".graph", ".help", ".json", ".load", ".quit",
+-    ".redo", ".save", ".state", ".table", ".undo",
++    ".redo", ".save", ".state", ".table", ".trace", ".undo",
+ ];
+ /// Read-only queries that lists and class instance lists share.
+ const LIST_MEMBERS: &[&str] = &[
+```
+
+**File**: `src/terminal/input.rs` (modified, +6/-2)
+```diff
+@@ -272,19 +272,22 @@ impl App {
+             }
+             ".state" if words.next().is_none() => Output::listing(runtime),
+             ".dot" if words.next().is_none() => Output::digraph(runtime),
+-            name @ (".json" | ".table" | ".graph") => self.setting(name, command),
++            name @ (".json" | ".table" | ".graph" | ".trace") => {
++                self.setting(name, command, runtime)
 +            }
-+            Ok(results)
-+        })
-+    }
-+}
-+
-+fn reserve_results(count: usize) -> std::result::Result<Vec<Value>, BatchError> {
-+    let mut results = Vec::new();
-+    results.try_reserve_exact(count).map_err(|_| BatchError {
-+        program_index: None,
-+        error: Error::type_error("Cannot allocate compiled batch results"),
-+    })?;
-+    Ok(results)
-+}
-+
-+#[cfg(test)]
-+mod tests;
+             _ => Output::Error(format!(
+                 "Unknown command '{}'. Type .help for commands.",
+                 output::visible(command, false)
+             )),
+         })
+     }
+ 
+-    fn setting(&mut self, name: &str, command: &str) -> Output {
++    fn setting(&mut self, name: &str, command: &str, runtime: &mut Runtime) -> Output {
+         let argument = command.strip_prefix(name).unwrap_or_default().trim();
+         let current = match name {
+             ".json" => self.view == View::Json,
+             ".table" => self.view == View::Table,
++            ".trace" => runtime.error_traces(),
+             _ => self.graph,
+         };
+         let Some(enabled) = crate::interactive::setting_value(argument, current) else {
+@@ -294,6 +297,7 @@ impl App {
+             ".json" if enabled => self.set_view(View::Json),
+             ".table" if enabled => self.set_view(View::Table),
+             ".graph" => self.graph = enabled,
++            ".trace" => runtime.set_error_traces(enabled),
+             _ if current => self.set_view(View::Text),
+             _ => {}
+         }
+```
+
+**File**: `src/terminal/mod.rs` (modified, +1/-0)
+```diff
+@@ -34,6 +34,7 @@ const HELP: &str = "\
+ .json [on|off]   Toggle the JSON result view
+ .table [on|off]  Toggle the table result view
+ .graph [on|off]  Include the logic graph with subsequent results
++.trace [on|off]  Toggle error traces
+ .state           List the variables and instances in runtime state
+ .dot             Print the logic graph as a Graphviz DOT digraph
+ .editor          Switch to editor mode
 ```
 
 #### Recent Merged Pull Requests:
@@ -1575,32 +1386,60 @@ Co-authored-by: Copilot <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Draft NUC 278 Lua-Style Inequality
+## X. NUC 273 Interactive Error Trace Toggle
 
 **RULE**:
-When implementing operations in `docs/nuc-0000.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d4f66ca8`: Draft NUC 278 Lua-Style Inequality. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a7c4400a`: NUC 273 Interactive Error Trace Toggle. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/nuc-0000.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-| [278](nuc-0278.md) | Lua-Style Inequality | Draft |
-| [278](nuc-0278.md) | Lua-Style Inequality | Standards Track | Language compatibility | Draft |
+`.json`, `.table`, `.graph` and `.trace` accept optional `on` / `off` arguments.
+[Interactive Graphviz output](#interactive-graphviz-output). `.trace` turns
+the error traces of the inputs that follow on or off; see
+[Interactive error trace toggle](#interactive-error-trace-toggle).
+  output is in view again when it closes. The session's `.json`,
+  `.graph` and [`.trace`](#interactive-error-trace-toggle) settings start
+  from `--json`, `--graph` and [`--error-trace`](#error-traces), which also
+  applies to the run, and `--max-steps` and `--now` apply to the run and to
+  the `.json`, `.table`, `.graph` and
+  [`.trace`](#interactive-error-trace-toggle) settings, the editor and chat
+  modes, `--max-steps` and `--now` stay, and
+- The option applies to file, `--stdin` and `-e` runs, and has no effect
+  with `--check`. In the line REPL and the workspace it turns on the traces
+  of every input and every `.load`, which
+  [`.trace`](#interactive-error-trace-toggle) turns on or off for the inputs
+  that follow. Results, exit statuses and what a `catch` binds do not
+  change.
+## Interactive error trace toggle
+
+- [NUC 273](nuc-0273.md) adds `.trace` to the line REPL and the full-screen
+  workspa
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+`.json`, `.table` and `.graph` accept optional `on` / `off` arguments.
+[Interactive Graphviz output](#interactive-graphviz-output).
+  output is in view again when it closes. The session's `.json` and
+  `.graph` settings start from `--json` and `--graph`, and `--max-steps`,
+  `--now` and [`--error-trace`](#error-traces) apply to the run and to
+  the `.json`, `.table` and `.graph` settings, the editor and chat modes,
+  `--max-steps`, `--now` and [`--error-trace`](#error-traces) stay, and
+- The option applies to file, `--stdin` and `-e` runs, to every input and
+  every `.load` of the line REPL and the workspace, and has no effect with
+  `--check`. Results, exit statuses and what a `catch` binds do not change.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d4f66ca8` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a7c4400a` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

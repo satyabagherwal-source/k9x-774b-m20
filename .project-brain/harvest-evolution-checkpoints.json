@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-26T18:23:51.189Z",
+  "last_updated": "2026-12-26T18:37:54.528Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-26T17:05:21.971Z",
@@ -773,7 +773,7 @@
       "staged_for_review": 1
     },
     "nucleoidai-nucleoid-learnings.md": {
-      "processed_at": "2026-12-26T15:19:16.176Z",
+      "processed_at": "2026-12-26T18:37:51.529Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1978,7 +1978,7 @@
       "staged_for_review": 1
     },
     "hf-taichuai-zdtaichu5.0-9b-learnings.md": {
-      "processed_at": "2026-12-23T22:54:27.165Z",
+      "processed_at": "2026-12-26T18:37:48.594Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -2253,7 +2253,7 @@
       "staged_for_review": 0
     },
     "openreplay-openreplay-learnings.md": {
-      "processed_at": "2026-12-23T23:08:18.197Z",
+      "processed_at": "2026-12-26T18:37:49.496Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -5388,7 +5388,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 13965,
+  "total_dossiers_evaluated": 13968,
   "total_canonical_promoted": 1233,
-  "total_staged_for_review": 10321
+  "total_staged_for_review": 10323
 }

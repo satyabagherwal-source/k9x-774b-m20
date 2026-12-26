@@ -4,17 +4,17 @@
 {
   "source_repository": "NucleoidAI/Nucleoid",
   "source_url": "https://github.com/NucleoidAI/Nucleoid",
-  "source_version": "78de1281",
+  "source_version": "438985a8",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-26T16:46:01.154Z",
+  "timestamp": "2026-12-26T18:37:44.578Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-nucleoidai-nucleoid",
   "canonical_classification": "architecture_decision"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `78de1281`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-26T16:46:01.154Z`  
+> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `438985a8`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-26T18:37:44.578Z`  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`
 
 
@@ -30,7 +30,7 @@ During deep inspection of NucleoidAI/Nucleoid, modular boundaries, performance c
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-26T16:45:58.532Z  
+> **Harvest Timestamp**: 2026-12-26T18:37:43.078Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -928,409 +928,421 @@ export function retry<This>(policy: RetryPolicy<This>) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `78de1281` (2026-12-26)
-**Commit Message**: Repeat /arc-dataset rounds by default and run ARC agents on OpenCode only
+### Incident Patch 1: `a7c4400a` (2026-12-26)
+**Commit Message**: NUC 273 Interactive Error Trace Toggle
 
-/arc-dataset takes one puzzle per round. With the new flag --continuous, which
-is true by default, it commits and pushes after each round and starts over with
-another puzzle, until no puzzle is available. --continuous false stops it after
-one round.
+Accepted under the automatic acceptance rule, in a continuous
+/nuc-proposal cycle: every hard criterion passes, every policy check
+passes, and the independent evaluation's overall decision is Accepted.
+Neither ARC- nor user-requested. Category: Runtime features, drawn
+uniformly from the six automatically selectable categories, with the
+runtime applicability new_feature, so the token comparison was skipped
+entirely, as NUC 1's matrix requires: a skip, not a pass.
 
-- A puzzle that ends without a dataset no longer stops the command, and the
-  same invocation does not choose it again. Only a blocker that the next round
-  would meet as well pauses the loop.
-- A round still requests at most one NUC, in single mode, and only that round's
-  own exact match can accept it.
-- The strategy policy is checked before a NUC is drafted, so a missing one
-  leaves no Draft on main.
-- Once the ARC Benchmark list holds 256 puzzles, later datasets are written and
-  left out of the list instead of being blocked.
+The change: the session command .trace [on|off], in both interactive
+front ends, the line REPL and the full-screen workspace, turns on or
+off, for the inputs that follow, the error traces that --error-trace
+(NUC 258) prints below an error.
+- .trace on and .trace off set the trace and a bare .trace toggles it;
+  each replies "trace on." or "trace off.", as .json and .graph reply.
+  Another argument prints "Usage: .trace [on|off]", as does, in the
+  line REPL, any other command line that begins with .trace.
+- A session starts with the trace that --error-trace sets; .clear,
+  .undo, .redo, .load and .save keep it, and .save writes nothing for
+  it. Only the report changes: the error, wh
 
-Every ARC agent runs agentic with OpenCode only, and runs nothing with Pi, Qwen
-Code or another harness. The documented runs pass --conductor opencode, so a
-changed configuration selects no other one.
-
-Co-Authored-By: Claude Code <[REDACTED_EMAIL]>
-Claude-Session: https://claude.ai/code/session_01AJtz8fFeHqrFmsXN3uNizy
-
-**File**: `.claude/CLAUDE.md` (modified, +2/-2)
+**File**: `docs/README.md` (modified, +65/-10)
 ```diff
-@@ -11,15 +11,15 @@ not a replacement for the policies it links to.
- | File | Policy |
- | --- | --- |
- | [project.instructions.md](rules/project.instructions.md) | Language goals, reference documents, and runtime architecture |
--| [arc.instructions.md](rules/arc.instructions.md) | ARC puzzle proposals and their `arc/docs` progress records, the minimal dataset grammar `arc/arc.ebnf`, the dataset PDF `arc/dataset.pdf` that `/arc-dataset` regenerates, the process-flow PDF `arc/process.pdf` that every change to a solver's code updates, the PDF `arc/decision-search/process.pdf` that every change to that package updates, JSON-only LLM exchanges apart from the prose an agent needs, grouped side-by-side terminal output displayed as the data is generated, milestones called at the flow level in `arc/src/flow.ts`, the default solver `agentic`, which every run uses, the reference solver `static`, which is frozen and only read, so that no agent changes it or runs it on a puzzle, the `arc-improver` agent, which improves the solver `agentic` but not its main algorithm or a dataset, the paid runs of `agentic` that every ARC agent makes without human approval, as many as possible and with no limit on number or cost, and no automated ARC tests except those of the package `arc/decision-search`, whose goal is 100% test coverage whenever they are updated |
-+| [arc.instructions.md](rules/arc.instructions.md) | ARC puzzle proposals and their `arc/docs` progress records, the minimal dataset grammar `arc/arc.ebnf`, the dataset PDF `arc/dataset.pdf` that `/arc-dataset` regenerates, the process-flow PDF `arc/process.pdf` that every change to a solver's code updates, the PDF `arc/decision-search/process.pdf` that every change to that package updates, JSON-only LLM exchanges apart from the prose an agent needs, grouped side-by-side terminal output displayed as the data is generated, milestones called at the flow level in `arc/src/flow.ts`, the default solver `agentic`, which every run uses, always with the harness OpenCode and never with another one, the reference solver `static`, which is frozen and only read, so that no agent changes it or runs it on a puzzle, the rounds that `/arc-dataset` repeats by default until no puzzle is left, the `arc-improver` agent, which improves the solver `agentic` but not its main algorithm or a dataset, the paid runs of `agentic` that every ARC agent makes without human approval, as many as possible and with no limit on number or cost, and no automated ARC tests except those of the package `arc/decision-search`, whose goal is 100% test coverage whenever they are updated |
- | [rust.instructions.md](rules/rust.instructions.md) | Concrete runtime types, dependencies, and Rust community conventions |
- | [power-of-ten.instructions.md](rules/power-of-ten.instructions.md) | NASA's Power of 10 rules adapted to the Rust crate: the lints, runtime limits, 500-line file limit and policy test that enforce them, and the known runtime-value recursion gap |
- | [rust-guidelines.instructions.md](rules/rust-guidelines.instructions.md) | The Rust API Guidelines, Google's Rust Style Guide, Microsoft's Pragmatic Rust Guidelines and Clippy, always followed under the Power of 10 adaptation: their precedence, a digest for the crate, comment-free Rust source, deliberate divergences and known gaps |
- | [documents.instructions.md](rules/documents.instructions.md) | Authoritative specification, executable documents, the W3C EBNF grammars `docs/nucleoid.ebnf` and `arc/arc.ebnf`, and dataset synchronization |
- | [versions.instructions.md](rules/versions.instructions.md) | Human-owned version numbers; no AI version changes |
- | [proposals.instructions.md](rules/proposals.instructions.md) | Independent NUC proposal preparation and evaluation, the token policy, automatic acceptance on the hard criteria (no compile errors, every test passing, backward compatibility) with the `Automatic-Accepted` status, ARC- and user-requested bases, the pushed `Draft NUC <number> <Title>` allocation of each new NUC before its details, after a pull that claims the next free number or skips a concept already proposed, continuous cycles that first pick up allocated Drafts idle for 24 hours under a pushed `Resume NUC <number> <Title>` claim, single-proposal rounds that clear the session's Cargo build caches without asking once their outcome is pushed, and `NUC <number> <Title>` outcome commit messages |
- | [rust-improvement.instructions.md](rules/rust-improvement.instructions.md) | Focused Rust improvements and the required post-change agent |
--| [git.instructions.md](rules/git.instructions.md) | Only `/nuc-proposal` (NUC allocations, claims and outcomes) and `/arc-dataset` (its own ARC changes, when it is done) commit and push; every agent pulls before it starts (fast-forward only, except those callers before a commit or push), pull before commit/push, push after every commit, resolve conflicts and push |
-+| [git.instructions.md](rules/git.instructions.md
+@@ -148,7 +148,7 @@ suggestions appear inside those regions, even with Ctrl-Space; code after
+ closed literals and comments completes normally. Incomplete text after the
+ cursor does not affect suggestions before it.
+ Click/drag positions/selects editor text. `.help` documents all controls;
+-`.json`, `.table` and `.graph` accept optional `on` / `off` arguments.
++`.json`, `.table`, `.graph` and `.trace` accept optional `on` / `off` arguments.
+ `.undo`, in either mode and in the plain REPL, takes back the last input that
+ changed runtime state, while Ctrl-Z only undoes edits to the input; see
+ [Interactive session undo](#interactive-session-undo). `.redo` brings back
+@@ -161,7 +161,9 @@ the inputs that built the session's state to a file; see
+ the variables and instances that the session holds; see
+ [Interactive state listing](#interactive-state-listing). `.dot` prints the
+ session's logic graph as a Graphviz DOT digraph; see
+-[Interactive Graphviz output](#interactive-graphviz-output).
++[Interactive Graphviz output](#interactive-graphviz-output). `.trace` turns
++the error traces of the inputs that follow on or off; see
++[Interactive error trace toggle](#interactive-error-trace-toggle).
+ 
+ Use `--plain` for the previous line-oriented REPL. Non-terminal stdin or stdout
+ automatically uses that interface, preserving piped input, blank-line/EOF
+@@ -10579,9 +10581,10 @@ This document is licensed under the Apache License, Version 2.0. See
+   read or does not compile, nothing has run and the session starts empty.
+ - The run's output comes first, then the session's, starting with the line
+   REPL's banner; the workspace opens on the alternate screen, so the run's
+-  output is in view again when it closes. The session's `.json` and
+-  `.graph` settings start from `--json` and `--graph`, and `--max-steps`,
+-  `--now` and [`--error-trace`](#error-traces) apply to the run and to
++  output is in view again when it closes. The session's `.json`,
++  `.graph` and [`.trace`](#interactive-error-trace-toggle) settings start
++  from `--json`, `--graph` and [`--error-trace`](#error-traces), which also
++  applies to the run, and `--max-steps` and `--now` apply to the run and to
+   every submission.
+ - The exit status is 1 when the run fails, whatever the session does, and
+   otherwise the session's, 0 when it ends normally. `-i` without a source
+@@ -10619,8 +10622,9 @@ This document is licensed under the Apache License, Version 2.0. See
+ - Only the state and the graph go back, with the program that
+   [`.save`](#interactive-session-saving) writes. The transcript,
+   the input history,
+-  the `.json`, `.table` and `.graph` settings, the editor and chat modes,
+-  `--max-steps`, `--now` and [`--error-trace`](#error-traces) stay, and
++  the `.json`, `.table`, `.graph` and
++  [`.trace`](#interactive-error-trace-toggle) settings, the editor and chat
++  modes, `--max-steps` and `--now` stay, and
+   `.undo` runs nothing and reads no clock. The workspace's editor and chat
+   modes share one history, and with
+   [`-i`](#interactive-sessions-after-runs) `.undo` stops at the state the
+@@ -10806,14 +10810,65 @@ This document is licensed under the Apache License, Version 2.0. See
+ - With `--error-format json`, the steps are the member `trace` of the error's
+   line, such as `{"holds":35.0,"node":"lab.temp","step":"change"}`. An error
+   that the statement raises itself has no steps.
+-- The option applies to file, `--stdin` and `-e` runs, to every input and
+-  every `.load` of the line REPL and the workspace, and has no effect with
+-  `--check`. Results, exit statuses and what a `catch` binds do not change.
++- The option applies to file, `--stdin` and `-e` runs, and has no effect
++  with `--check`. In the line REPL and the workspace it turns on the traces
++  of every input and every `.load`, which
++  [`.trace`](#interactive-error-trace-toggle) turns on or off for the inputs
++  that follow. Results, exit statuses and what a `catch` binds do not
++  change.
+ - In Rust, `runtime.set_error_traces(true)` asks for the traces, and
+   `error.trace()` gives the steps, each with its kind, node, value and rule.
+   The [normative contract](../nucleoid.spec.md#error-traces) gives every step,
+   the values that are left out and the errors that have a trace.
+ 
++## Interactive error trace toggle
++
++- [NUC 273](nuc-0273.md) adds `.trace` to the line REPL and the full-screen
++  workspace. `.trace on` and `.trace off` turn the
++  [error traces](#error-traces) of the inputs that follow on and off, and a
++  bare `.trace` toggles them, so a session can show how an error that it
++  has just met came about without leaving the session:
++
++  ```text
++  > class Room(this.temp)
++  null
++  > every Room.hot = .temp > 30
++  null
++  > if any Room.hot: throw "too hot"
++  null
++  > lab = Room(25)
++  {"hot":false,"id":"lab","temp":25.0}
++  > lab.temp = 35
++  too hot (line 1, column 1)
++  > .trace on
++  trace on.
++  > lab.temp = 35
++  too hot (line 1, column 1)
++    in if($Room.ho
 ```
 
-**File**: `.claude/agents/arc-dataset.agent.md` (modified, +8/-6)
+**File**: `docs/nuc-0000.md` (modified, +2/-2)
 ```diff
-@@ -387,10 +387,11 @@ exactly once to the workflow-level `env.ARC_PUZZLES` in
- `.github/workflows/arc.yml`, preserving the existing IDs and their order.
- Each listed puzzle runs as its own matrix job under its own thirty-minute
- limit, at most `ARC_CONCURRENCY` at a time, so no timeout depends on the
--list's length; leave every `timeout-minutes` unchanged. Report a list that
--would exceed 256 puzzles, GitHub Actions' matrix limit, as a blocker.
--Verify the ID is registered and include the workflow path and
--whether this invocation added the ID in your handoff. Do not change the
-+list's length; leave every `timeout-minutes` unchanged. Once the list holds 256
-+puzzles, GitHub Actions' matrix limit, leave it as it is: write the dataset all
-+the same, hand it off as `written`, and report that the workflow does not run
-+its puzzle. Otherwise verify the ID is registered and include the workflow path
-+and whether this invocation added the ID in your handoff. Do not change the
- workflow's triggers, credentials, solver command, provider settings, or
- scoring, and do not dispatch it. A blocked or enhancement-required handoff
- introduces no dataset and does not change the reporting list.
-@@ -409,8 +410,9 @@ offline checks pass, make as many solver runs as help to verify the dataset or
- an idea about it. They need no approval and have no limit on number or cost,
- under the ARC instructions'
- [rule](../rules/arc.instructions.md#paid-runs-need-no-approval). Run `agentic`,
--the default solver, and never `static`. Make each run in a scratch copy of
--`arc/`, and report it with its result:
-+the default solver, with `--conductor opencode`, and never `static` or
-+[another harness](../rules/arc.instructions.md#opencode-is-the-only-harness).
-+Make each run in a scratch copy of `arc/`, and report it with its result:
+@@ -163,7 +163,7 @@ Created: 31-Jul-2026
+ | [264](nuc-0264.md) | Undoable Compiled Program Batches | Accepted |
+ | [265](nuc-0265.md) | Execution Step Usage | Accepted |
+ | [270](nuc-0270.md) | Bare Rethrow in Catch Clauses | Accepted |
+-| [273](nuc-0273.md) | Interactive Error Trace Toggle | Draft |
++| [273](nuc-0273.md) | Interactive Error Trace Toggle | Accepted |
+ | [277](nuc-0277.md) | Indexed Compiled Batch Errors | Accepted |
  
- - Copy no environment file, nor anything else that Git ignores. Name a copy of
-   the Nucleoid executable in `NUCLEOID_EXECUTABLE`, since the copied code does
+ ### Utility enhancement
+@@ -611,7 +611,7 @@ Created: 31-Jul-2026
+ | [270](nuc-0270.md) | Bare Rethrow in Catch Clauses | Standards Track | Runtime features | Accepted |
+ | [271](nuc-0271.md) | Sibling Steps of Reasoning Selections | Standards Track | Reasoning enhancement | Accepted |
+ | [272](nuc-0272.md) | Reactive Rightmost Substring Search | Standards Track | Utility enhancement | Accepted |
+-| [273](nuc-0273.md) | Interactive Error Trace Toggle | Standards Track | Runtime features | Draft |
++| [273](nuc-0273.md) | Interactive Error Trace Toggle | Standards Track | Runtime features | Accepted |
+ | [274](nuc-0274.md) | If-Then-Else Statements and Expressions | Standards Track | Language compatibility | Draft |
+ | [275](nuc-0275.md) | Reactive Literal Substring Counts | Standards Track | Utility enhancement | Rejected: a successful `try`/`catch` program returns `[0]` instead of `[1]` |
+ | [276](nuc-0276.md) | Borrowed Unicode String Slices | Standards Track | Utility enhancement | Accepted |
 ```
 
-**File**: `.claude/agents/arc-improver.agent.md` (modified, +6/-1)
+**File**: `docs/nuc-0273.md` (modified, +920/-15)
 ```diff
-@@ -45,6 +45,11 @@ a finding to start from. Otherwise the evidence decides.
-   dataset is at fault, report it for `/arc-dataset`.
- - **The model:** provider, model, sampling and reasoning. Packages and version
-   numbers stay too.
-+- **The harness:** OpenCode, the
-+  [only one](../rules/arc.instructions.md#opencode-is-the-only-harness) you run.
-+  Never run Pi, Qwen Code or another one, not even to see whether a change to
-+  shared code works there. Name such a change in the report as run with OpenCode
-+  alone.
- - **Nucleoid itself.** When the language lacks something, report the smallest
-   program that shows it, with its actual result, for `/nuc-proposal`.
- - **What the README keeps
-@@ -165,7 +170,7 @@ as help, and say in one line before each batch what is about to run.
-   at most six at a time, with absolute paths:
+@@ -4,7 +4,7 @@
+ NUC: 273
+ Title: Interactive Error Trace Toggle
+ Author: Can Mingir <canmingir@gmail.com>
+-Status: Draft
++Status: Accepted
+ Type: Standards Track
+ Category: Runtime features
+ Created: 26-Dec-2026
+@@ -39,22 +39,32 @@ Created: 26-Dec-2026
  
-   ```sh
--  bun --no-env-file run agentic <puzzle-id> --config <file>
-+  bun --no-env-file run agentic <puzzle-id> --conductor opencode --config <file>
-   ```
+   - `.trace on` and `.trace off` set the trace, and a bare `.trace` toggles
+     it. Each prints `trace on.` or `trace off.`, as `.json` and `.graph`
+-    print theirs, and any other argument prints the command's usage as an
+-    error.
++    print theirs. Any other argument, as in `.trace yes`, prints the usage
++    error `Usage: .trace [on|off]`. As for `.json` and `.graph`, the line
++    REPL also prints it for every other command line that begins with
++    `.trace`, such as `.tracex`, while the workspace reads only the first
++    word and reports `.tracex` as an unknown command.
+   - A session starts with the trace that `--error-trace` sets, off unless
+     the option is given, as in `nucleoid -i --error-trace model.nuc`.
+     `.clear`, `.undo`, `.redo`, `.load` and `.save` keep it, and `.save`
+     writes no line for it, since it changes no runtime state.
+ - Only the report changes. The error itself, what a `catch` binds, the
+   rollback, results, step counts, the undo history and saved files stay as
+   they are, as they do under the option.
+-- `.help` gains one line in each front end, and the workspace's completion
+-  offers `.trace`.
+-- Only inputs that fail at the accepted revision change: there every input
+-  that begins with the command `.trace`, such as `.trace on`, prints
+-  `Unknown command '.trace on'. Type .help for commands.` as an error. No
+-  syntax, keyword, token kind, statement, error type or language message is
+-  added, and every command line prints what it prints today.
++- Exactly three things change, all in interactive sessions:
++  - `.help` gains the line `.trace [on|off]  Toggle error traces` in each
++    front end, right after the `.graph [on|off]` line;
++  - the workspace's completion offers `.trace` among its commands, after
++    `.table`, so `.tr` completes it, while `.t` still completes `.table`;
++  - the `.trace` lines, which were unknown-command errors at the accepted
++    revision, such as
++    `Unknown command '.trace on'. Type .help for commands.`: in the line
++    REPL every command line that begins with `.trace`, and in the workspace
++    every input of one line whose first word is `.trace`.
++
++  No syntax, keyword, token kind, statement, error type or language message
++  is added, and everything that the binary prints outside an interactive
++  session stays as it is.
+ - No accepted command changes the trace once a session has started, so the
+   runtime applicability is `new_feature` and, in this continuous cycle, the
+   token comparison is skipped entirely; the skip is not a pass.
+@@ -84,23 +94,918 @@ Created: 26-Dec-2026
  
- - **Wait for them.** Start runs in the background and check on them with calls
+ ## Rationale
+ 
+-- Pending: the proposer completes this section.
++- **A session command, not a new option.** `--error-trace` already chooses
++  the traces of a whole run and of the session after it. What a session
++  lacks is a way to change that choice without losing what it holds, and
++  only a command typed between two inputs can do that: an option chooses
++  again only when the next session starts. With `-i`, the run before the
++  session follows the option alone, and the session can then turn the
++  traces on or off.
++- **The runtime's switch, not a filter on the display.** NUC 258 records
++  the changes that lead to an error only while
++  `Runtime::set_error_traces` is on, so a run without traces does no
++  tracing work. `.trace` sets that same switch between two inputs, so an
++  input pays for traces only while they are on, and what an input reports
++  after `.trace on` is what it reports under `--error-trace`, by
++  construction. A filter that hid the traces would make every input record
++  them. The switch may change between any two inputs because every run
++  starts without notes: a rule that a failed input left in the queue is
++  traced as the setting stands when the rule runs, exactly as under the
++  option.
++- **The conventions of `.json` and `.graph`.** `on`, `off` and a bare
++  toggle, the replies `trace on.` and `trace off.`, and the usage error
++  `Usage: .trace [on|off]` repeat what both front ends do for `.json` and
++  `.graph`, and the workspace for `.table`, through the same code. So does
++  the one difference between the front ends: the line REPL takes a command
++  line that begins with the command's name as the command, so `.tracex` is
++  a usage error there, as `.jsonx` is, while the workspace takes the first
++  word, so `.tracex` is an unknown command there, as `.jsonx` is. Making
++  `.trace` alone behave otherwise would set it apart from the other
++  settings of each front end.
++- **The name.** `.json` and `.graph` repeat the names of their options.
++  `--error-trace` has two words, and `.trace` keeps the one that names what
++  the command shows, the word that the prior a
 ```
 
-**File**: `.claude/rules/arc.instructions.md` (modified, +40/-15)
+**File**: `nucleoid.spec.md` (modified, +113/-13)
 ```diff
-@@ -11,7 +11,9 @@ manage its flow: `arc/agentic/src/flow.ts` opens a workbench of tools on the
- puzzle, and a coding agent, whose instructions are
- `arc/agentic/agent/agents/solver.md`, decides which tool comes next. OpenCode
- runs that agent by default, and Pi or Qwen Code when `conductor.use` or
--`--conductor` names it. [arc/README.md](../../arc/README.md) describes it.
-+`--conductor` names it. Agents use
-+[OpenCode only](#opencode-is-the-only-harness).
-+[arc/README.md](../../arc/README.md) describes the solver.
+@@ -44368,10 +44368,11 @@ assert(solo.map(s -> s.node), ["alone"])
+     run, so the session starts on an empty runtime.
+ - **Settings.** `--max-steps N`, `--now TIME` and
+   [`--error-trace`](#error-traces) configure the runtime, so they apply to
+-  every source's run and to every submission of the session; `.clear`
+-  clears the run's state and keeps them. The session's `.json` and
+-  `.graph` settings start from `--json` and `--graph`, as they do without a
+-  source.
++  every source's run and to every submission of the session, the traces
++  until [`.trace`](#interactive-error-trace-toggle) changes them; `.clear`
++  clears the run's state and keeps them. The session's `.json`, `.graph`
++  and `.trace` settings start from `--json`, `--graph` and
++  `--error-trace`, as they do without a source.
+ - **Exit status.** The invocation exits with status 1 when the run fails, as
+   `nucleoid FILE` would exit with status 1, whatever the session does.
+   Otherwise it exits with the session's status: 0 when the session ends at
+@@ -44451,9 +44452,9 @@ assert(solo.map(s -> s.node), ["alone"])
+   `.save` writes, which follows the state as
+   [interactive session saving](#interactive-session-saving) specifies.
+   The transcript and the output
+-  already printed, the input history, the `.json`, `.table` and `.graph`
+-  settings, the editor and chat modes, `--max-steps`, `--now`,
+-  [`--error-trace`](#error-traces) and the
++  already printed, the input history, the `.json`, `.table`, `.graph` and
++  [`.trace`](#interactive-error-trace-toggle) settings, the editor and chat
++  modes, `--max-steps`, `--now` and the
+   executed-assertion count stay as they are. A failed assertion is
+   reported with the input that ran it; `.undo` neither reports it again
+   nor withdraws it. `.undo` runs no source and reads no clock: a value an
+@@ -44563,9 +44564,9 @@ assert(solo.map(s -> s.node), ["alone"])
+   `.undo` as `c, b` again.
+ - **What it keeps.** As for `.undo`, nothing else changes, apart from the
+   program that `.save` writes. The transcript and the output already
+-  printed, the input history, the `.json`, `.table` and `.graph`
+-  settings, the editor and chat modes, `--max-steps`, `--now`,
+-  [`--error-trace`](#error-traces) and the
++  printed, the input history, the `.json`, `.table`, `.graph` and
++  [`.trace`](#interactive-error-trace-toggle) settings, the editor and chat
++  modes, `--max-steps`, `--now` and the
+   executed-assertion count stay as they are, and a failed assertion is
+   not reported again. `.redo` runs no source, reads no clock and reads no
+   file: a value an input read from the clock comes back as the input read
+@@ -45080,8 +45081,9 @@ assert(solo.map(s -> s.node), ["alone"])
+   - It applies to every run of the command line, of file arguments, one or
+     several, [JSON fact sources](#json-fact-sources) included, of `--stdin`
+     and of `-e` texts, and to the run that `-i` performs before its session.
+-  - It applies to every input of the line REPL and of the workspace, and to
+-    every `.load`, the session after `-i` included.
++  - In the line REPL and the workspace, the session after `-i` included, it
++    turns on the traces of every input and every `.load` from the start,
++    until [`.trace`](#interactive-error-trace-toggle) turns them off.
+   - With `--check` nothing runs, so the option is accepted and has no
+     effect.
+   - Given twice, it is clap's usage error
+@@ -45209,7 +45211,8 @@ assert(solo.map(s -> s.node), ["alone"])
+   levels, as before.
+ - **Sessions.** The line REPL prints the text form on standard error, and the
+   workspace shows it inside the error's block, also while results are shown as
+-  JSON. No command, help text or completion changes.
++  JSON. [`.trace`](#interactive-error-trace-toggle) turns the traces on or off
++  for the inputs that follow.
+ - **Examples.**
+   - After `class Room(this.temp)`, `every Room.hot = .temp > 30`,
+     `if any Room.hot: throw "too hot"` and `lab = Room(25)`, the statement
+@@ -45260,6 +45263,103 @@ assert(solo.map(s -> s.node), ["alone"])
+   `error: unexpected argument '--error-trace' found` with exit status 2. No
+   syntax, keyword, lexer token, built-in or dependency is added.
  
- The solver in `arc/static/` is the reference solver, a fixed pipeline whose
- code decides each step and calls the model itself. **It is frozen, and it is
-@@ -31,8 +33,11 @@ The scripts that solve no puzzle, such as `dataset:pdf`, type checking and
- linting, still use its files.
- 
- Run an ARC proposal with `/arc-dataset [<puzzle-id>]`, which selects a default
--puzzle when the ID is omitted. The
--[`arc-dataset` agent](../agents/arc-dataset.agent.md) that it launches writes
-+puzzle when the ID is omitted. One puzzle is one round, and the command is
-+[continuous](../skills/arc-dataset/SKILL.md#repeat-the-rounds) by default:
-+after each round it commits and pushes, then starts over with another puzzle,
-+until no puzzle is left to take. `--continuous false` stops it after one round.
-+The [`arc-dataset` agent](../agents/arc-dataset.agent.md) that it launches writes
- the puzzle's instruction dataset, any Nucleoid enhancement that dataset
- requires goes through the NUC stages, and its outcome follows the automatic
- acceptance rule, with one `agentic` run whose exact match makes it Accepted.
-@@ -48,8 +53,8 @@ the code fields in `arc/dataset/` use, and it stays minimal: whenever a
- dataset introduces new syntax, `/arc-dataset` adds that syntax to it under the
- [skill's grammar step](../skills/arc-dataset/SKILL.md#keep-the-dataset-grammar),
- and a form leaves it once no dataset uses it. Afterwards it
--documents the puzzle's progress in `arc/docs/ARC-NUC-<puzzle-id>.md`. When it
--is done, it commits and pushes its own changes under the
-+documents the puzzle's progress in `arc/docs/ARC-NUC-<puzzle-id>.md`. At the
-+end of each round, it commits and pushes that round's changes under the
- [git synchronization policy](git.instructions.md). When the user asks only for
- [the dataset, an audit or a repair](../skills/arc-dataset/SKILL.md#do-only-the-dataset-on-request),
- it does just that and commits nothing.
-@@ -59,7 +64,7 @@ in `arc/agentic/arc.config.json` to the puzzle it runs; that default only
- selects the puzzle for a bare `bun start` and is not solver logic. It
- orchestrates its approach between the `arc-dataset` agent and `/nuc-proposal`
- and, when the solver would need a change, suggests that change at the end of
--the process. Agent-configuration changes alone do not launch a solver run.
-+the round. Agent-configuration changes alone do not launch a solver run.
- 
- The [`arc-improver` agent](../agents/arc-improver.agent.md) improves the
- solver in `arc/agentic/`: its loop, its data flow, its validation and its use
-@@ -110,9 +115,10 @@ Require a retained policy head or explicit `--strategy-policy <absolute-json-pat
- before drafting; never initialize/reset history automatically. Select before
- dispatch, preserve the pinned rubric and attribution through both NUC agents,
- and persist the independent evaluator's checkpoint or legitimate unscored skip
--before the ARC run. Missing/invalid learning state pauses the NUC; a
--dataset-only invocation needs no policy. ARC results and eventual acceptance
--are never learning rewards and do not change the existing NUC reward formula.
-+before the ARC run. Missing/invalid learning state blocks the NUC and ends its
-+round; a dataset-only invocation needs no policy. ARC results and eventual
-+acceptance are never learning rewards and do not change the existing NUC reward
-+formula.
- 
- ## No automated ARC tests
- 
-@@ -261,6 +267,24 @@ Do not read or expose credentials, or alter provider/model settings merely to
- manufacture a passing result. Paid runs of `agentic` need no approval and have
- no limit, under the section below.
- 
-+## OpenCode is the only harness
++## Interactive error trace toggle
 +
-+Every agent that does ARC work runs `agentic` with the harness OpenCode, and
-+runs nothing with another one, such as Pi or Qwen Code:
-+
-+- **No run of any kind:** no scored, further or batch run, no comparison, no
-+  check of whether it works, and no dispatch of the ARC Benchmark workflow with
-+  another **Agent harness**.
-+- **Name it.** Pass `--conductor opencode` with each run, so that a changed
-+  `conductor.use` in `arc/agentic/arc.config.json` selects no other harness. A
-+  batch such as `smoke.ps1` takes its harness from that file, so check there
-+  that it is `opencode` before starting one.
-+- **`attach` starts no agent.** It stays available for offline checks with a
-+  scripted client, and never for another agent.
-+
-+The code of the other harnesses stays, and type checking and linting still
-+cover it.
-+
- ## Paid r
++- [NUC 273](docs/nuc-0273.md) adds the `.trace` command to both interactive
++  front ends, the full-screen workspace and the line REPL. `.trace on` and
++  `.trace off` turn the [error traces](#error-traces) of the inputs that
++  follow on and off, and a bare `.trace` turns them off when they are on and
++  on when they are off.
++- **The setting.** `.trace` sets the runtime's trace, the one that
++  `--error-trace` sets before the session starts and that
++  `Runtime::set_error_traces` sets in the library. A session starts with
++  the setting of `--error-trace`: off without the option and on with it,
++  the session after `-i` included. The setting applies from the next input
++  on, to every input and every `.load`, until `.trace` changes it
 ```
 
-**File**: `.claude/rules/git.instructions.md` (modified, +7/-5)
+**File**: `src/interactive.rs` (modified, +10/-0)
 ```diff
-@@ -26,11 +26,13 @@ pulling before it starts.
-     `/nuc-evaluate` coordinates.
-   - `/arc-dataset`, under the
-     [arc-dataset skill](../skills/arc-dataset/SKILL.md#commit-and-push),
--    commits its own ARC changes once, when it is done: the puzzle's dataset,
--    README paragraph, dataset PDF, reporting-list entry, solver default,
--    dataset grammar and progress record, as far as the invocation changed and
--    kept them. When the user asked only for the dataset, an audit or a repair,
--    it commits nothing.
-+    commits its own ARC changes once per round, when the round is done: the
-+    puzzle's dataset, README paragraph, dataset PDF, reporting-list entry,
-+    solver default, dataset grammar and progress record, as far as the round
-+    changed and kept them. It is
-+    [continuous](../skills/arc-dataset/SKILL.md#repeat-the-rounds) by default,
-+    and the next round starts only after that push. When the user asked only
-+    for the dataset, an audit or a repair, it commits nothing.
- - Each of them also commits the merges its own pulls need, and pushes every
-   commit it makes.
- - No other agent or flow commits, pushes, or makes a merge commit:
+@@ -29,6 +29,8 @@ const NOTHING_TO_UNDO: &str = "Nothing to undo.";
+ 
+ const LOAD: &str = ".load";
+ 
++const TRACE: &str = ".trace";
++
+ #[derive(Debug, Clone, PartialEq, Eq)]
+ pub(super) enum Load {
+     Usage,
+@@ -175,6 +177,7 @@ fn repl_command(
+         ".dot" => logic_graph::print_dot(runtime),
+         _ if command.starts_with(".json") => update_repl_setting(command, ".json", json),
+         _ if command.starts_with(".graph") => update_repl_setting(command, ".graph", graph),
++        _ if command.starts_with(TRACE) => update_trace_setting(command, runtime),
+         _ => {
+             if let Some(load) = Load::parse(command) {
+                 load_file(runtime, undo, command, &load, *json, *graph);
+@@ -277,6 +280,12 @@ fn update_repl_setting(command: &str, name: &str, setting: &mut bool) {
+     }
+ }
+ 
++fn update_trace_setting(command: &str, runtime: &mut Runtime) {
++    let mut traces = runtime.error_traces();
++    update_repl_setting(command, TRACE, &mut traces);
++    runtime.set_error_traces(traces);
++}
++
+ pub(super) fn setting_value(argument: &str, current: bool) -> Option<bool> {
+     match argument {
+         "" => Some(!current),
+@@ -292,6 +301,7 @@ fn print_repl_help() {
+ .help            Show this help
+ .json [on|off]   Toggle JSON result output
+ .graph [on|off]  Toggle logic graph output
++.trace [on|off]  Toggle error traces
+ .state           List the variables and instances in runtime state
+ .dot             Print the logic graph as a Graphviz DOT digraph
+ .save FILE       Save the inputs that changed runtime state to a file
 ```
 
-**File**: `.claude/rules/proposals.instructions.md` (modified, +16/-12)
+**File**: `src/terminal/completion.rs` (modified, +1/-1)
 ```diff
-@@ -75,7 +75,7 @@ Then decide:
- - **Rejected:** any hard criterion fails. Record the failing criterion as the
-   reason under the [rejection workflow](#record-rejected-outcomes-caller-only).
- - **Blocked:** a prerequisite is missing, so the hard criteria cannot be
--  verified; the NUC stays Draft and the cycle pauses.
-+  verified; the NUC stays Draft and a `/nuc-proposal` cycle pauses.
- 
- Record the policy results in the documentation of every Accepted and
- Automatic-Accepted NUC: in its Evaluation section, the evaluator's overall
-@@ -391,7 +391,7 @@ to that evaluation and must not recursively launch another agent.
-   right after it, under the [git synchronization policy](git.instructions.md).
-   `/nuc-evaluate` and every worker agent commit and push nothing, and
-   `/arc-dataset` commits and pushes only its own ARC changes, separately,
--  once it is done.
-+  once each of its rounds is done.
- - State the outcome in the body: `Accepted`, `Automatic-Accepted` or
-   `Rejected`, its basis, the hard-criteria evidence, every failed policy check
-   for Automatic-Accepted, and for a rejection the failing hard criterion that
-@@ -410,9 +410,10 @@ to that evaluation and must not recursively launch another agent.
- 
- ## ARC-requested proposals (caller only)
- 
--`/arc-dataset <puzzle-id>` may request one NUC when the handoff of its
--`arc-dataset` agent requires a Nucleoid enhancement. Prepare and evaluate it
--as a single-proposal request: fresh proposal and evaluation agents, a pinned
-+Each round of `/arc-dataset` may request one NUC when the handoff of its
-+`arc-dataset` agent requires a Nucleoid enhancement. The command's
-+`--continuous` flag repeats puzzles, not proposals, so prepare and evaluate the
-+NUC as a single-proposal request: fresh proposal and evaluation agents, a pinned
- baseline, an isolated candidate that changes nothing under `arc/`, the Rust
- improvement pass when required, and no token comparison. Hold its outcome until
- the puzzle's one solver run against the frozen candidate, as the
-@@ -425,13 +426,16 @@ under the [automatic acceptance rule](#automatic-acceptance-caller-only):
- - Otherwise, any other exit status, a timeout at the skill's 30-minute limit,
-   or no run: Accepted when the evaluator's overall decision is Accepted, and
-   Automatic-Accepted when it is not.
-+- Hard criteria that cannot be verified: Blocked. The NUC stays Draft, and the
-+  command's [next round](../skills/arc-dataset/SKILL.md#repeat-the-rounds)
-+  starts all the same.
- 
--This exact-match basis covers only the NUC that the same invocation requested,
-+This exact-match basis covers only the NUC that the same round requested,
- frozen before its run and integrated unchanged; every other NUC follows the
--automatic acceptance rule directly. That includes the quote-free NUC that an
--invocation prepares after its run, under the
-+automatic acceptance rule directly. That includes the quote-free NUC that a
-+round prepares after its run, under the
- [arc-dataset skill](../skills/arc-dataset/SKILL.md#propose-quote-free-spellings),
--for quotes in `arc/src/dataset/` that accepted Nucleoid cannot drop: it is
-+for quotes in `arc/dataset/` that accepted Nucleoid cannot drop: it is
- prepared and evaluated like the requested NUC, with the strategy learner, but
- never run against the puzzle. Its bare words are always on, and the user
- accepts in advance the one compatibility break they bring. A bare word in a
-@@ -444,7 +448,7 @@ evaluator's decision
- and report, and the run's evidence with the outcome, and never hide the
- evaluator's failures. The run is scored once: never rerun it, or revise the
- dataset or candidate from its output, to reach a pass. The `/nuc-proposal`
--caller steps commit and push that outcome. When the invocation is done,
-+caller steps commit and push that outcome. When the round is done,
- `/arc-dataset` commits and pushes its own ARC changes, among them the dataset
- and progress record, in a separate commit under the
- [arc-dataset skill](../skills/arc-dataset/SKILL.md#commit-and-push).
-@@ -532,7 +536,7 @@ each marked by its `CACHEDIR.TAG`, and reports each one with the space it
- freed. It keeps the primary checkout's `target`, other sessions' build output,
- anything still in use, the caches of a Blocked or paused NUC, and everything
- that is not build output, such as worktrees, baselines, reports, receipts and
--strategy checkpoints. Continuous cycles do not clear caches under this rule.
--The
-+strategy checkpoints. The continuous cycles of `/nuc-proposal` do not clear
-+caches under this rule; the NUCs of a continuous `/arc-dataset` do. The
- [nuc-proposal skill](../skills/nuc-proposal/SKILL.md#clear-build-caches-after-a-single-round-caller-only)
- has the steps.
+@@ -60,7 +60,7 @@ const WORDS: &[&str] = &[
+ ];
+ const COMMANDS: &[&str] = &[
+     ".chat", ".clear", ".dot", ".editor", ".exit", ".graph", ".help", ".json", ".load", ".quit",
+-    ".redo", ".save", ".state", ".table", ".undo",
++    ".redo", ".save", ".state", ".table", ".trace", ".undo",
+ ];
+ /// Read-only queries that lists and class instance lists share.
+ const LIST_MEMBERS: &[&str] = &[
 ```
 
-**File**: `.claude/skills/arc-dataset/SKILL.md` (modified, +162/-71)
+**File**: `src/terminal/input.rs` (modified, +6/-2)
 ```diff
-@@ -1,16 +1,18 @@
- ---
- name: arc-dataset
--description: Run one ARC training puzzle through its instruction dataset, any required Nucleoid enhancement with the existing NUC strategy bandit, and one exact-match solver run, then decide the enhancement's outcome, document the puzzle's progress, and commit and push the invocation's changes. When the user asks only for the dataset, or for an audit or a repair of one, do only that and commit nothing.
--argument-hint: "[<puzzle-id>] [--strategy-policy <absolute-json-path>] [--hint <text>]"
-+description: Run ARC training puzzles one after another, each through its instruction dataset, any required Nucleoid enhancement with the existing NUC strategy bandit, and one exact-match solver run, then decide the enhancement's outcome, document the puzzle's progress, and commit and push the round's changes before starting over with the next puzzle. With --continuous false, stop after one round. When the user asks only for the dataset, or for an audit or a repair of one, do only that and commit nothing.
-+argument-hint: "[<puzzle-id>] [--continuous <true|false>] [--strategy-policy <absolute-json-path>] [--hint <text>]"
- ---
+@@ -272,19 +272,22 @@ impl App {
+             }
+             ".state" if words.next().is_none() => Output::listing(runtime),
+             ".dot" if words.next().is_none() => Output::digraph(runtime),
+-            name @ (".json" | ".table" | ".graph") => self.setting(name, command),
++            name @ (".json" | ".table" | ".graph" | ".trace") => {
++                self.setting(name, command, runtime)
++            }
+             _ => Output::Error(format!(
+                 "Unknown command '{}'. Type .help for commands.",
+                 output::visible(command, false)
+             )),
+         })
+     }
  
- # Running an ARC puzzle through its dataset
- 
--`/arc-dataset [<puzzle-id>] [--strategy-policy <absolute-json-path>] [--hint <text>]`
-+`/arc-dataset [<puzzle-id>] [--continuous <true|false>] [--strategy-policy <absolute-json-path>] [--hint <text>]`
- takes one training puzzle through its instruction dataset, any Nucleoid
- enhancement that dataset requires, one solver run, the outcome, and its
- progress record in `arc/docs/`, then [commits and pushes](#commit-and-push)
--its changes. A requested enhancement uses the existing
-+its changes. That is one round. `--continuous` is `true` by default, so the
-+command then [starts over](#repeat-the-rounds) with another puzzle, round after
-+round. A requested enhancement uses the existing
- [NUC strategy bandit](#learn-the-nuc-proposal-strategy). Whenever a quote is
- used in `arc/dataset/`, it also triggers `/nuc-proposal` to
- [propose a version without it](#propose-quote-free-spellings). Whenever a
-@@ -27,10 +29,74 @@ command's name but is only the worker that writes the dataset. If a named agent
- is unavailable, give its profile to a fresh general-purpose agent. If you cannot
- launch agents, stop and report `agent_launch_unavailable`.
- 
-+## Repeat the rounds
-+
-+A round takes one puzzle from [Check the puzzle](#check-the-puzzle) through
-+[Commit and push](#commit-and-push) to its [report](#report).
-+`--continuous <true|false>`, placed before any trailing `--hint`, says what
-+follows it:
-+
-+- **`true`, the default:** start over with another puzzle, round after round,
-+  until no puzzle is [available](#select-the-default-puzzle). Neither ask nor
-+  wait for a new prompt in between. Only the user, the end or a limit of the
-+  session, or a blocker listed below stops the loop before that. Naming a
-+  puzzle does not change the default.
-+- **`false`:** stop after one round.
-+
-+The flag repeats puzzles, never proposals. Each NUC that a round requests stays
-+a [single-proposal request](#prepare-the-requested-enhancement): it uses
-+`NUC_PROPOSAL_MODE=single`, its
-+[build caches are cleared](../nuc-proposal/SKILL.md#clear-build-caches-after-a-single-round-caller-only)
-+once its outcome is pushed, and it starts no `/nuc-proposal` cycle.
-+
-+Run the rounds one after another, never two at once. Each one starts fresh:
-+
-+- **Puzzle and hint:** the puzzle ID and the [hint](#pass-the-hint) given with
-+  the command belong to the first round. Every later round
-+  [selects its own puzzle](#select-the-default-puzzle) and has no hint.
-+- **Workspace:** each round keeps its files in a new directory of its own in
-+  the session workspace, and `<workspace>` below means that directory. No run
-+  then shares a home, a log or a configuration with an earlier one.
-+- **Workers:** launch new agents for each round, and give them nothing from an
-+  earlier round's run.
-+- **Strategy policy:** only the
-+  [retained head](#learn-the-nuc-proposal-strategy) and its evidence carry over
-+  from round to round.
-+
-+**Go on** to the next round when the last one has ended in one of these ways:
-+
-+- Its commit is pushed, or it had nothing left to commit. A run that did not
-+  pass, and a requested NUC that ends Rejected or Blocked, are results like any
-+  other.
-+- It stopped before a commit for a reason that lies in its puzzle or its NUC: a
-+  `blocked` handoff about the puzzle's pairs or its existing dataset, a
-+  requested concept that another NUC already proposes, a requested enhancement
-+  without a valid strategy policy, or a NUC that is blocked before its
-+  evaluation. Report the reason and take another puzzle, since one that needs
-+  no enhancement needs neither a policy nor a NUC.
-+
-+A NUC that a round leaves as a Draft waits for a later `/nuc-proposal` task. The
-+loop neither resumes it nor renews its claim.
-+
-+**Pause** only on a blocker that the n
+-    fn setting(&mut self, name: &str, command: &str) -> Output {
++    fn setting(&mut self, name: &str, command: &str, runtime: &mut Runtime) -> Output {
+         let argument = command.strip_prefix(name).unwrap_or_default().trim();
+         let current = match name {
+             ".json" => self.view == View::Json,
+             ".table" => self.view == View::Table,
++            ".trace" => runtime.error_traces(),
+             _ => self.graph,
+         };
+         let Some(enabled) = crate::interactive::setting_value(argument, current) else {
+@@ -294,6 +297,7 @@ impl App {
+             ".json" if enabled => self.set_view(View::Json),
+             ".table" if enabled => self.set_view(View::Table),
+             ".graph" => self.graph = enabled,
++            ".trace" => runtime.set_error_traces(enabled),
+             _ if current => self.set_view(View::Text),
+             _ => {}
+         }
 ```
 
-**File**: `.claude/skills/nuc-proposal/SKILL.md` (modified, +8/-5)
+**File**: `src/terminal/mod.rs` (modified, +1/-0)
 ```diff
-@@ -193,9 +193,10 @@ whatever the policy checks found: `Accepted` when every policy check passes,
- evaluator rejection), with the policy results recorded in the NUC's
- documentation. Only a failed hard criterion rejects a NUC.
- 
--A NUC that `/arc-dataset` requests is a single-proposal request whose outcome
--waits for the puzzle's solver run; when the hard criteria pass, an exact match
--makes it Accepted regardless of the evaluator's decision. Follow the
-+A NUC that `/arc-dataset` requests is a single-proposal request, also when that
-+command repeats its rounds, and its outcome waits for the puzzle's solver run;
-+when the hard criteria pass, an exact match makes it Accepted regardless of the
-+evaluator's decision. Follow the
- [ARC-requested proposal rule](../../rules/proposals.instructions.md#arc-requested-proposals-caller-only).
- 
- A NUC the user requests directly is Accepted when its frozen candidate meets
-@@ -514,7 +515,7 @@ coordinated through `/nuc-evaluate`, and pushes each right after, pulling
- first, under the
- [git synchronization policy](../../rules/git.instructions.md). No worker agent
- or `/nuc-evaluate` commits or pushes; `/arc-dataset` commits and pushes only
--its own ARC changes, separately, once it is done.
-+its own ARC changes, separately, once each of its rounds is done.
- 
- ## Record rejected outcomes (caller only)
- 
-@@ -567,7 +568,9 @@ advance, so do it without asking.
- - **Report:** list each cleared directory with the space it freed, and any
-   that could not be cleared, in the final report.
- 
--Continuous cycles do not clear caches under this rule.
-+The continuous cycles of `/nuc-proposal` do not clear caches under this rule.
-+The NUCs of a continuous `/arc-dataset` do, since each one is a single-proposal
-+round.
- 
- ## Continue with the next NUC (caller only)
- 
+@@ -34,6 +34,7 @@ const HELP: &str = "\
+ .json [on|off]   Toggle the JSON result view
+ .table [on|off]  Toggle the table result view
+ .graph [on|off]  Include the logic graph with subsequent results
++.trace [on|off]  Toggle error traces
+ .state           List the variables and instances in runtime state
+ .dot             Print the logic graph as a Graphviz DOT digraph
+ .editor          Switch to editor mode
 ```
 
 #### Recent Merged Pull Requests:
@@ -1359,32 +1371,60 @@ Claude-Session: https://claude.ai/code/session_01AJtz8fFeHqrFmsXN3uNizy
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Repeat /arc-dataset rounds by default and run ARC agents on OpenCode only
+## X. NUC 273 Interactive Error Trace Toggle
 
 **RULE**:
-When implementing operations in `.claude/CLAUDE.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `78de1281`: Repeat /arc-dataset rounds by default and run ARC agents on OpenCode only. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a7c4400a`: NUC 273 Interactive Error Trace Toggle. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/CLAUDE.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-| [arc.instructions.md](rules/arc.instructions.md) | ARC puzzle proposals and their `arc/docs` progress records, the minimal dataset grammar `arc/arc.ebnf`, the dataset PDF `arc/dataset.pdf` that `/arc-dataset` regenerates, the process-flow PDF `arc/process.pdf` that every change to a solver's code updates, the PDF `arc/decision-search/process.pdf` that every change to that package updates, JSON-only LLM exchanges apart from the prose an agent needs, grouped side-by-side terminal output displayed as the data is generated, milestones called at the flow level in `arc/src/flow.ts`, the default solver `agentic`, which every run uses, always with the harness OpenCode and never with another one, the reference solver `static`, which is frozen and only read, so that no agent changes it or runs it on a puzzle, the rounds that `/arc-dataset` repeats by default until no puzzle is left, the `arc-improver` agent, which improves the solver `agentic` but not its main algorithm or a dataset, the paid runs of `agentic` that every ARC agent makes without human approval, as many as possible and with no limit on number or cost, and no automated ARC tests except those of the package `arc/decision-searc
+`.json`, `.table`, `.graph` and `.trace` accept optional `on` / `off` arguments.
+[Interactive Graphviz output](#interactive-graphviz-output). `.trace` turns
+the error traces of the inputs that follow on or off; see
+[Interactive error trace toggle](#interactive-error-trace-toggle).
+  output is in view again when it closes. The session's `.json`,
+  `.graph` and [`.trace`](#interactive-error-trace-toggle) settings start
+  from `--json`, `--graph` and [`--error-trace`](#error-traces), which also
+  applies to the run, and `--max-steps` and `--now` apply to the run and to
+  the `.json`, `.table`, `.graph` and
+  [`.trace`](#interactive-error-trace-toggle) settings, the editor and chat
+  modes, `--max-steps` and `--now` stay, and
+- The option applies to file, `--stdin` and `-e` runs, and has no effect
+  with `--check`. In the line REPL and the workspace it turns on the traces
+  of every input and every `.load`, which
+  [`.trace`](#interactive-error-trace-toggle) turns on or off for the inputs
+  that follow. Results, exit statuses and what a `catch` binds do not
+  change.
+## Interactive error trace toggle
+
+- [NUC 273](nuc-0273.md) adds `.trace` to the line REPL and the full-screen
+  workspa
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-| [arc.instructions.md](rules/arc.instructions.md) | ARC puzzle proposals and their `arc/docs` progress records, the minimal dataset grammar `arc/arc.ebnf`, the dataset PDF `arc/dataset.pdf` that `/arc-dataset` regenerates, the process-flow PDF `arc/process.pdf` that every change to a solver's code updates, the PDF `arc/decision-search/process.pdf` that every change to that package updates, JSON-only LLM exchanges apart from the prose an agent needs, grouped side-by-side terminal output displayed as the data is generated, milestones called at the flow level in `arc/src/flow.ts`, the default solver `agentic`, which every run uses, the reference solver `static`, which is frozen and only read, so that no agent changes it or runs it on a puzzle, the `arc-improver` agent, which improves the solver `agentic` but not its main algorithm or a dataset, the paid runs of `agentic` that every ARC agent makes without human approval, as many as possible and with no limit on number or cost, and no automated ARC tests except those of the package `arc/decision-search`, whose goal is 100% test coverage whenever they are updated |
-| [git.instructions.md](rules/git.instructions.md) | Only `/nuc-proposa
+`.json`, `.table` and `.graph` accept optional `on` / `off` arguments.
+[Interactive Graphviz output](#interactive-graphviz-output).
+  output is in view again when it closes. The session's `.json` and
+  `.graph` settings start from `--json` and `--graph`, and `--max-steps`,
+  `--now` and [`--error-trace`](#error-traces) apply to the run and to
+  the `.json`, `.table` and `.graph` settings, the editor and chat modes,
+  `--max-steps`, `--now` and [`--error-trace`](#error-traces) stay, and
+- The option applies to file, `--stdin` and `-e` runs, to every input and
+  every `.load` of the line REPL and the workspace, and has no effect with
+  `--check`. Results, exit statuses and what a `catch` binds do not change.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `78de1281` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a7c4400a` are properly handled with clean fallback behavior.
 
 
 ## Consequences

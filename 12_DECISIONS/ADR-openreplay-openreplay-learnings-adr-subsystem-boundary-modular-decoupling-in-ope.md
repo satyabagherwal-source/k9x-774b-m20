@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-23T23:08:18.736Z",
+  "timestamp": "2026-12-26T18:37:49.946Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-openreplay-openreplay-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [openreplay-openreplay-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-23T23:08:18.736Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-26T18:37:49.946Z`  
 > **Learning ID**: `LEARN-EVO-openreplay-openreplay-learnings`
 
 
@@ -27,10 +27,10 @@ During deep inspection of openreplay-openreplay-learnings, modular boundaries, p
 ## Decision
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/openreplay-openreplay-learnings.md`  
 > **Source**: github ([https://github.com/openreplay/openreplay](https://github.com/openreplay/openreplay))  
-> **Source Version**: `4d851ebd`  
+> **Source Version**: `45c85ab7`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-23T23:08:00.742Z  
+> **Timestamp**: 2026-12-26T18:37:33.529Z  
 > **Learning ID**: `learn-github-openreplay-openreplay`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -44,7 +44,7 @@ During deep inspection of openreplay-openreplay-learnings, modular boundaries, p
 > **Canonical Artifact**: `07_PROJECT_LEARNING/openreplay-openreplay-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/openreplay/openreplay](https://github.com/openreplay/openreplay))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-23T23:08:00.737Z  
+> **Harvest Timestamp**: 2026-12-26T18:37:33.524Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -54,7 +54,7 @@ During deep inspection of openreplay-openreplay-learnings, modular boundaries, p
 - **Description**: Session replay, cobrowsing and product analytics you can self-host. Best for reproducing issues and iterating on your product.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 13329 stars
+- **Stars / Engagement**: 13340 stars
 
 ---
 
@@ -894,455 +894,752 @@ from . import errors_details_ch as errors_details
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `7b257e3a` (2026-12-23)
-**Commit Message**: fix(ci): move release tag on push, publish in run (#5429)
+### Incident Patch 1: `f476f7d5` (2026-12-24)
+**Commit Message**: fix(cli,helm): rotate and check short JWT secrets (#5435)
 
-* test(ci): model release tag move and chart publish
+* test(cli): model check_jwt_secrets and hook check
 
-A merged fork PR did not move the release tag, because pull_request
-runs from forks get no secrets. The model checks the push trigger
-fix and the races around it.
+An upgrade from v1.28.0 keeps 20-char JWT secrets. The CLI must give
+each short key a new value on disk before helm, one key at a time, so
+a stop between 2 writes is safe. With existingSecret the CLI cannot
+fix the keys, so a pre-upgrade hook check must fail the upgrade while
+a key is short or missing, and pass after the user fixes the Secret.
 
-Bug.cfg shows the tag moves back with parallel runs. BugEventSha.cfg
-shows an old run or a rerun moves the tag back. BugPublishInput.cfg
-shows a lost or replaced helm-publish run skips a chart change.
-Design.cfg passes. Reach.cfg shows the design finishes.
+The SCIM warning must come before the write. Otherwise a stop after
+the write hides it for ever. Bug and Reach configs must fail. The
+DesignCheckJwt and ExistingSecret configs must pass.
 
-* test(ci): model publish job with chart git tag
+* fix(cli): rotate short JWT secrets on upgrade
 
-The publish job now runs in the same workflow run as the tag move.
-It reads "before" from the latest chart git tag, as chart-releaser
-and argo-helm do. A failed run creates no git tag, so the next run
-still sees the chart change.
+An upgrade from v1.28.0 keeps the 20-char JWT secrets of the install.
+chalice v2.0.0 wants 30 or more, and the new secrets-check hook stops
+the upgrade on a shorter key.
 
-The model lets each write crash once and a human rerun the red run.
-Design passes. The bug configs fail as expected: the event commit
-moves the tag back, "before" from the run input loses a change, and
-a git tag before the helm push loses a change.
+Before helm, give each set JWT or SCIM key that is shorter than 30 a
+new 128-char value in vars.yaml, one key at a time. A rerun after a
+stop then rotates only the keys that are still short, so users log
+out one time. The SCIM warning comes before the write, so a stop
+cannot hide it. With existingSecret the CLI cannot fix the keys:
 
-* test(ci): spec update-tag push run and chart tags
-
-These tests come before the change and fail now. They pin the design
-that the mod
-
-**File**: `.github/specs/update-tag/Bug.cfg` (added, +21/-0)
+**File**: `scripts/helmcharts/openreplay-cli` (modified, +41/-0)
 ```diff
-@@ -0,0 +1,21 @@
-+\* Today: pull_request trigger, no group, event commit, before from the run input. Must fail.
-+SPECIFICATION Spec
-+CONSTANTS
-+  N = 3
-+  Fork = {3}
-+  Charts = {2}
-+  Trigger = "pr"
-+  Serial = FALSE
-+  Head = FALSE
-+  Before = "input"
-+  TagFirst = FALSE
-+  MaxCrash = 1
-+INVARIANTS
-+  TypeOK
-+  NoStalePublish
-+  ChartTagHonest
-+PROPERTIES
-+  TagMonotone
-+  TagReachesHead
-+  PublishCovers
-+CHECK_DEADLOCK FALSE
-```
-
-**File**: `.github/specs/update-tag/BugBeforeInput.cfg` (added, +21/-0)
-```diff
-@@ -0,0 +1,21 @@
-+\* Push + group + main tip, but publish diffs from the tag sha the run read. Must fail: a crash after the tag push loses a chart change.
-+SPECIFICATION Spec
-+CONSTANTS
-+  N = 3
-+  Fork = {3}
-+  Charts = {2}
-+  Trigger = "push"
-+  Serial = TRUE
-+  Head = TRUE
-+  Before = "input"
-+  TagFirst = FALSE
-+  MaxCrash = 1
-+INVARIANTS
-+  TypeOK
-+  NoStalePublish
-+  ChartTagHonest
-+PROPERTIES
-+  TagMonotone
-+  TagReachesHead
-+  PublishCovers
-+CHECK_DEADLOCK FALSE
-```
-
-**File**: `.github/specs/update-tag/BugEventSha.cfg` (added, +21/-0)
-```diff
-@@ -0,0 +1,21 @@
-+\* Push + group, but the run tags its event commit. Must fail: an old run or a rerun moves the tag back.
-+SPECIFICATION Spec
-+CONSTANTS
-+  N = 3
-+  Fork = {3}
-+  Charts = {2}
-+  Trigger = "push"
-+  Serial = TRUE
-+  Head = FALSE
-+  Before = "gittag"
-+  TagFirst = FALSE
-+  MaxCrash = 1
-+INVARIANTS
-+  TypeOK
-+  NoStalePublish
-+  ChartTagHonest
-+PROPERTIES
-+  TagMonotone
-+  TagReachesHead
-+  PublishCovers
-+CHECK_DEADLOCK FALSE
-```
-
-**File**: `.github/specs/update-tag/BugTagFirst.cfg` (added, +21/-0)
-```diff
-@@ -0,0 +1,21 @@
-+\* Design, but the chart git tag comes before the helm push. Must fail: a crash between them loses a chart change.
-+SPECIFICATION Spec
-+CONSTANTS
-+  N = 3
-+  Fork = {3}
-+  Charts = {2}
-+  Trigger = "push"
-+  Serial = TRUE
-+  Head = TRUE
-+  Before = "gittag"
-+  TagFirst = TRUE
-+  MaxCrash = 1
-+INVARIANTS
-+  TypeOK
-+  NoStalePublish
-+  ChartTagHonest
-+PROPERTIES
-+  TagMonotone
-+  TagReachesHead
-+  PublishCovers
-+CHECK_DEADLOCK FALSE
-```
-
-**File**: `.github/specs/update-tag/Design.cfg` (added, +21/-0)
-```diff
-@@ -0,0 +1,21 @@
-+\* Design: push + group + main tip with lease + before from chart git tag + helm push before the git tag. Must pass.
-+SPECIFICATION Spec
-+CONSTANTS
-+  N = 3
-+  Fork = {3}
-+  Charts = {2}
-+  Trigger = "push"
-+  Serial = TRUE
-+  Head = TRUE
-+  Before = "gittag"
-+  TagFirst = FALSE
-+  MaxCrash = 1
-+INVARIANTS
-+  TypeOK
-+  NoStalePublish
-+  ChartTagHonest
-+PROPERTIES
-+  TagMonotone
-+  TagReachesHead
-+  PublishCovers
-+CHECK_DEADLOCK FALSE
-```
-
-**File**: `.github/specs/update-tag/Reach.cfg` (added, +15/-0)
-```diff
-@@ -0,0 +1,15 @@
-+\* Reach: the design must finish with the tag at main and all chart changes published. Must fail.
-+SPECIFICATION Spec
-+CONSTANTS
-+  N = 3
-+  Fork = {3}
-+  Charts = {2}
-+  Trigger = "push"
-+  Serial = TRUE
-+  Head = TRUE
-+  Before = "gittag"
-+  TagFirst = FALSE
-+  MaxCrash = 1
-+INVARIANTS
-+  NeverFinished
-+CHECK_DEADLOCK FALSE
-```
-
-**File**: `.github/specs/update-tag/UpdateTag.tla` (added, +392/-0)
-```diff
-@@ -0,0 +1,392 @@
-+------------------------------- MODULE UpdateTag -------------------------------
-+(***************************************************************************)
-+(* A merge to main moves the release tag (v2.0.0) to main and publishes   *)
-+(* the helm chart if scripts/helmcharts changed since the last publish.    *)
-+(*                                                                         *)
-+(* A commit is a number: commit i is the i-th merge to main. Charts is the *)
-+(* set of commits that change scripts/helmcharts.                          *)
-+(*                                                                         *)
-+(* Actor: one workflow run per commit. In the design the run has 2 jobs:   *)
-+(* tag, then publish (needs: tag). One action = one git or registry call.  *)
-+(*                                                                         *)
-+(* Environment:                                                            *)
-+(*  - GitHub delivers the runs late and in any order.                      *)
-+(*  - Concurrency group: one running run, one pending run. A new run      *)
-+(*    cancels the pending run (cancel-in-progress: false).                 *)
-+(*  - A run can crash after any write (runner lost, API error). The run   *)
-+(*    is red, and a human reruns it. A rerun queues like a new run.       *)
-+(*                                                                         *)
-+(* Trigger = "pr"  : pull_request closed. A fork run has no secrets, so   *)
-+(*                   its tag push fails, also on a rerun.                  *)
-+(*           "push": push to main. Every run has secrets.                  *)
-+(* Serial  = the workflow has a concurrency group.                         *)
-+(* Head    = the run tags the tip of main with a lease on the old tag     *)
-+(*           sha, not its own event commit.                                *)
-+(* Before  = "input" : publish diffs from the tag sha that the run read.   *)
-+(*           "gittag": publish diffs from the latest chart git tag         *)
-+(*                     (openreplay-X.Y.N), as chart-releaser does.         *)
-+(* TagFirst = the run creates the chart git tag before the helm push.      *)
-+(*                                                                         *)
-+(* Not modelled: patch-build-old.yaml moves other tags (v1.28.0) and uses *)
-+(* other chart git tags (openreplay-1.28.N), so it shares no state here. *)
-+(***************************************************************************)
-+EXTENDS Naturals, Sequences, TLC
-+
-+CONSTANTS N, Fork, Charts, Trigger, Serial, Head, Before, TagFirst, MaxCrash
-+
-+ASSUME /\ N \in Nat \ {0}
-+       /\ Fork \subseteq 1..N /\ Charts \subseteq 1..N
-+       /\ Trigger \in {"pr", "push"} /\ Serial \in BOOLEAN /\ Head \in BOOLEAN
-+       /\ Before \in {"input", "gittag"} /\ TagFirst \in BOOLEAN
-+       /\ MaxCrash \in Nat
-+
-+Commits == 1..N
-+NoRun == N + 1                       \* empty slot in the concurrency group
-+Max(S) == CHOOSE x \in S : \A y \in S : x >= y
-+LastChart == IF Charts = {} THEN 0 ELSE Max(Charts)
-+\* git diff a b -- scripts/helmcharts is not empty
-+Changed(a, b) == \E c \in Charts : (a < c /\ c <= b) \/ (b < c /\ c <= a)
-+NoSecrets(i) == Trigger = "pr" /\ i \in Fork
-+
-+(* --algorithm UpdateTag
-+variables
-+  main = 0,              \* tip of main
-+  tag = 0,               \* release tag v2.0.0; 0 = release commit
-+  chartTag = 0,          \* latest chart git tag openreplay-X.Y.N: its commit
-+  registry = <<>>,       \* source commit of each chart version in ECR
-+  utRun = NoRun,         \* concurrency group: running run
-+  utPend = NoRun,        \*                    pending run
-+  cancelled = [i \in Commits |-> FALSE],
-+  crashes = 0;
-+
-+define
-+  LastPub == IF registry = <<>> THEN 0 ELSE registry[Len(registry)]
-+
-+  TypeOK ==
-+    /\ main \in 0..N /\ tag \in 0..N /\ chartTag \in 0..N
-+    /\ utRun \in Commits \cup {NoRun} /\ utPend \in Commits \cup {NoRun}
-+    /\ crashes \in 0..MaxCrash
-+
-+  \* Rules (always true)
-+  NoStalePublish ==       \* a new chart version never has older content
-+    \A k \in 2..Len(registry) : registry[k] >= registry[k - 1]
-+  ChartTagHonest ==       \* the chart git tag never claims a publish that did not happen
-+    chartTag <= LastPub
-+  TagMonotone == [][tag' >= tag]_tag
-+
-+  \* Rules (at some time, with fairness)
-+  TagReachesHead == <>[](tag = N)
-+  PublishCovers == <>[](LastPub >= LastChart)
-+
-+  \* reach: the design must get here, or it passes because it does nothing
-+  NeverFinished == ~(/\ \A i \in Commits : pc[i] = "Done"
-+                     /\ tag = N /\ LastPub >= LastChart)
-+end define;
-+
-+macro crash() begin
-+  await crashes < MaxCrash;
-+  crashes := crashes + 1;
-+  failed := TRUE;
-+  goto Finish;
-+end macro;
-+
-+fair process merge = 0
-+begin
-+  M: while main < N do
-+       main := main + 1;
-+     end while;
-+end process;
-+
-+fair process run \in Commits
-+variables sha = 0, before = 0, from = 0, src = 0, fail
-```
-
-**File**: `.github/tests/helm-publish-dispatch.sh` (modified, +4/-12)
-```diff
-@@ -1,6 +1,7 @@
- #!/usr/bin/env bash
--# Checks that both tag-moving workflows start helm-publish.yaml with the
-+# Checks that patch-build-old.yaml starts helm-publish.yaml with the
- # commit the tag pointed to before it moved. Steps run with git/gh stubbed.
-+# update-tag.yaml calls helm-publish.yaml as a job: see update-tag.sh.
- # Needs: yq.
- # Usage: bash .github/tests/helm-publish-dispatch.sh
- set -uo pipefail
-@@ -23,21 +24,12 @@ EOF
- run_step() { # <workflow> <step name>
-   : >$tmp/calls
-   { cat $tmp/stubs.sh
--    yq ".jobs.*.steps[] | select(.name == \"$2\") | .run" $wf/$1 | sed 's/\${{ env.LATEST_TAG }}/$LATEST_TAG/g'
-+    yq ".jobs.*.steps[] | select(.name == \"$2\") | .run" $wf/$1
-   } >$tmp/step.sh
-   (CALLS=$tmp/calls bash -e $tmp/step.sh >/dev/null 2>$tmp/err) || { echo "step failed: $(tail -2 $tmp/err)" >>$tmp/calls; }
+@@ -527,6 +527,43 @@ function check_clickhouse_password() {
+     rm -f "$tmp"
  }
- dispatch='gh workflow run helm-publish.yaml --ref main -f tag=v1.28.0 -f before=oldsha1234'
  
--# d1: update-tag reads the old tag commit, moves the tag, then dispatches
--LATEST_TAG=v1.28.0 run_step update-tag.yaml "Push main branch to tag"
--grep -qxF "$dispatch" $tmp/calls && ok "d1/update-tag dispatches" || ko "d1/update-tag: $(cat $tmp/calls)"
--rp=$(grep -n 'git rev-parse' $tmp/calls | head -1 | cut -d: -f1)
--push=$(grep -n 'git push origin HEAD:refs/tags/v1.28.0 --force' $tmp/calls | cut -d: -f1)
--gh=$(grep -n '^gh ' $tmp/calls | cut -d: -f1)
--[[ -n $rp && -n $push && -n $gh && $rp -lt $push && $push -lt $gh ]] &&
--  ok "d1/order rev-parse < push < dispatch" || ko "d1/order rev-parse=$rp push=$push gh=$gh"
--
- # d2: patch-build-old dispatches with the backup tag commit after the push
- INPUT_TAG=v1.28.0 BACKUP_TAG=v1.28.0-backup-1 run_step patch-build-old.yaml "Publish helm charts"
- grep -qxF "$dispatch" $tmp/calls && ok "d2/patch-build-old dispatches" || ko "d2/patch-build-old: $(cat $tmp/calls)"
-@@ -47,7 +39,7 @@ names=$(yq '.jobs.deploy.steps[].name' $wf/patch-build-old.yaml)
-   ok "d2/after tag push" || ko "d2/publish step before tag push"
++# chalice wants JWT and SCIM secrets of 30 or more characters, and the
++# secrets-check migration hook stops the upgrade on a shorter one. A
++# v1.28.0 install has 20, and the upgrade keeps old values. Give each short
++# key a new value in vars.yaml before helm, one key at a time: a stop and
++# rerun then rotates only the keys that are still short
++# (specs/CheckJwtSecrets.tla).
++function check_jwt_secrets() {
++    local vars="${OR_DIR}/vars.yaml" tmp out key value secret warned=0
++    secret=$(yq 'explode(.) | .global.orAppSecrets.existingSecret // ""' "$vars")
++    if [[ -n $secret ]]; then
++        log warn "The JWT secrets are in your Secret ${BWHITE}${secret}${YELLOW}. Each JWT and SCIM key in it must have 30 or more characters, else the upgrade stops."
++        return
++    fi
++    for key in assistJWTSecret jwtSecret jwtSpotSecret jwtRefreshSecret jwtSpotRefreshSecret jwtMcpSecret scimAccessSecretKey scimRefreshSecretKey; do
++        value=$(yq "explode(.) | .global.${key} // \"\"" "$vars")
++        [[ -z $value || ${#value} -ge 30 ]] && continue
++        # Warn before the write: after a stop, the rerun finds a long key.
++        [[ $key == scim* ]] && log warn "New ${key}: connect SCIM again in your IdP after the upgrade."
++        [[ $key != scim* && $warned -eq 0 ]] && warned=1 &&
++            log warn "New JWT secrets: all users must log in again after the upgrade."
++        log info "New value for ${BWHITE}global.${key}${GREEN}, it had ${#value} characters"
++        # Write a temp file next to vars.yaml and rename it, so a failed yq,
++        # a full disk or a stop never leaves a broken vars.yaml.
++        if ! out=$(NEW_SECRET=$(openssl rand -hex 64) yq ".global.${key} = strenv(NEW_SECRET)" "$vars") || [[ -z $out ]]; then
++            log err "Cannot write a new global.${key} to ${vars}. The file did not change. Fix the error and rerun the same command."
++        fi
++        tmp=$(sudo mktemp "${vars}.XXXXXX") &&
++            printf '%s\n' "$out" | sudo tee "$tmp" >/dev/null &&
++            sudo chmod --reference="$vars" "$tmp" &&
++            sudo chown --reference="$vars" "$tmp" &&
++            sudo mv "$tmp" "$vars" || {
++            [[ -n $tmp ]] && sudo rm -f "$tmp"
++            log err "Cannot write a new global.${key} to ${vars}. The file did not change. Fix the error and rerun the same command."
++        }
++    done
++}
++
+ # OSS never upgrades the databases chart after install, so a release upgrade
+ # moves the ClickHouse server to the release image on the statefulset
+ # directly. Run from scripts/helmcharts, after vars.yaml is merged: a tag
+@@ -709,6 +746,7 @@ function upgrade() {
+     fi
  
- # d3: GITHUB_TOKEN can dispatch
--for f in update-tag.yaml patch-build-old.yaml; do
-+for f in patch-build-old.yaml; do
-   [[ $(yq '.jobs.*.permissions.actions' $wf/$f) == write ]] && ok "d3/$f actions: write" || ko "d3/$f actions permission"
-   [[ $(yq '.jobs.*.steps[] | select(.run == "*helm-publish*") | .env.GH_TOKEN' $wf/$f) == '${{ github.token }}' ]] &&
-     ok "d3/$f GH_TOKEN" || ko "d3/$f GH_TOKEN missing"
+     [[ $RELEASE_UPGRADE -eq 1 ]] && check_clickhouse_password
++    [[ $RELEASE_UPGRADE -eq 1 ]] && check_jwt_secrets
+ 
+     clone_repo
+     err_cd openreplay/scripts/helmcharts
+@@ -757,6 +795,9 @@ function upgrade() {
+ 
+ function reload() {
+     err_cd $OR_DIR/openreplay/scripts/helmcharts
++    # Give short keys new values before helm. Else the secrets-check hook
++    # stops the reload.
++    check_jwt_secrets
+     sudo cp -f $OR_DIR/vars.yaml .
+     or_helm_upgrade reload
+     return
+```
+
+**File**: `scripts/helmcharts/openreplay/charts/api/templates/deployment.yaml` (modified, +7/-1)
+```diff
+@@ -14,9 +14,15 @@ spec:
+       {{- include "api.selectorLabels" . | nindent 6 }}
+   template:
+     metadata:
+-      {{- with .Values.podAnnotations }}
++      {{- $checksum := include "openreplay.appSecretsChecksum" . }}
++      {{- if or $checksum .Values.podAnnotations }}
+       annotations:
++        {{- with $checksum }}
++        {{- . | nindent 8 }}
++        {{- end }}
++        {{- with .Values.podAnnotations }}
+         {{- toYaml . | nindent 8 }}
++        {{- end }}
+       {{- end }}
+       labels:
+         {{- include "api.selectorLabels" . | nindent 8 }}
+```
+
+**File**: `scripts/helmcharts/openreplay/charts/assist/templates/deployment.yaml` (modified, +7/-1)
+```diff
+@@ -14,9 +14,15 @@ spec:
+       {{- include "assist.selectorLabels" . | nindent 6 }}
+   template:
+     metadata:
+-      {{- with .Values.podAnnotations }}
++      {{- $checksum := include "openreplay.appSecretsChecksum" . }}
++      {{- if or $checksum .Values.podAnnotations }}
+       annotations:
++        {{- with $checksum }}
++        {{- . | nindent 8 }}
++        {{- end }}
++        {{- with .Values.podAnnotations }}
+         {{- toYaml . | nindent 8 }}
++        {{- end }}
+       {{- end }}
+       labels:
+         {{- include "assist.selectorLabels" . | nindent 8 }}
+```
+
+**File**: `scripts/helmcharts/openreplay/charts/chalice/templates/deployment.yaml` (modified, +7/-1)
+```diff
+@@ -14,9 +14,15 @@ spec:
+       {{- include "chalice.selectorLabels" . | nindent 6 }}
+   template:
+     metadata:
+-      {{- with .Values.podAnnotations }}
++      {{- $checksum := include "openreplay.appSecretsChecksum" . }}
++      {{- if or $checksum .Values.podAnnotations }}
+       annotations:
++        {{- with $checksum }}
++        {{- . | nindent 8 }}
++        {{- end }}
++        {{- with .Values.podAnnotations }}
+         {{- toYaml . | nindent 8 }}
++        {{- end }}
+       {{- end }}
+       labels:
+         {{- include "chalice.selectorLabels" . | nindent 8 }}
+```
+
+**File**: `scripts/helmcharts/openreplay/charts/http/templates/deployment.yaml` (modified, +7/-1)
+```diff
+@@ -14,9 +14,15 @@ spec:
+       {{- include "http.selectorLabels" . | nindent 6 }}
+   template:
+     metadata:
+-      {{- with .Values.podAnnotations }}
++      {{- $checksum := include "openreplay.appSecretsChecksum" . }}
++      {{- if or $checksum .Values.podAnnotations }}
+       annotations:
++        {{- with $checksum }}
++        {{- . | nindent 8 }}
++        {{- end }}
++        {{- with .Values.podAnnotations }}
+         {{- toYaml . | nindent 8 }}
++        {{- end }}
+       {{- end }}
+       labels:
+         {{- include "http.selectorLabels" . | nindent 8 }}
+```
+
+**File**: `scripts/helmcharts/openreplay/charts/spot/templates/deployment.yaml` (modified, +7/-1)
+```diff
+@@ -14,9 +14,15 @@ spec:
+       {{- include "spot.selectorLabels" . | nindent 6 }}
+   template:
+     metadata:
+-      {{- with .Values.podAnnotations }}
++      {{- $checksum := include "openreplay.appSecretsChecksum" . }}
++      {{- if or $checksum .Values.podAnnotations }}
+       annotations:
++        {{- with $checksum }}
++        {{- . | nindent 8 }}
++        {{- end }}
++        {{- with .Values.podAnnotations }}
+         {{- toYaml . | nindent 8 }}
++        {{- end }}
+       {{- end }}
+       labels:
+         {{- include "spot.selectorLabels" . | nindent 8 }}
+```
+
+**File**: `scripts/helmcharts/openreplay/templates/_helpers.tpl` (modified, +14/-0)
+```diff
+@@ -197,6 +197,20 @@ optional: true
+ {{- end }}
+ {{- end}}
+ 
++{{- /*
++checksum/app-secrets pod annotation: a hash of the app secrets in or-secrets.
++The pods read them with secretKeyRef, so a new value reaches running pods
++only when the pod template changes. With existingSecret helm cannot see the
++values, so there is no annotation.
++*/ -}}
++{{- define "openreplay.appSecretsChecksum" -}}
++{{- $g := .Values.global -}}
++{{- if not ($g.orAppSecrets).existingSecret -}}
++{{- $v := list $g.assistKey $g.assistJWTSecret $g.jwtSecret $g.jwtSpotSecret $g.tokenSecret $g.jwtRefreshSecret $g.jwtSpotRefreshSecret $g.jwtMcpSecret $g.scimAccessSecretKey $g.scimRefreshSecretKey -}}
++checksum/app-secrets: {{ toJson $v | sha256sum | quote }}
++{{- end -}}
++{{- end -}}
++
+ {{- /*
+ {{- include "openreplay.env" (dict "ctx" . "skippedKeys" list("KEY1" "KEY2"))}}
+ */}}
+```
+
+**File**: `scripts/helmcharts/openreplay/templates/secrets-check.yaml` (added, +91/-0)
+```diff
+@@ -0,0 +1,91 @@
++{{/*
++chalice wants JWT and SCIM secrets of 30 or more characters, and it
++crashes when a JWT secret is missing. This Job reads the Secret that
++chalice reads and stops the install or upgrade before chalice changes.
++It runs on each helm install and upgrade, also with skipMigration.
++Helm runs hooks by weight, then by name: or-secrets (-6), this Job (-6),
++then databases-migrate (-5).
++Each key is optional, so a missing key gives the error below, not a pod error.
++*/}}
++---
++apiVersion: batch/v1
++kind: Job
++metadata:
++  name: secrets-check
++  namespace: "{{ .Release.Namespace }}"
++  labels:
++    {{- include "openreplay.labels" . | nindent 4 }}
++  annotations:
++    "helm.sh/hook": pre-install, pre-upgrade
++    "helm.sh/hook-weight": "-6"
++    "helm.sh/hook-delete-policy": before-hook-creation
++spec:
++  backoffLimit: 0
++  activeDeadlineSeconds: 300
++  template:
++    metadata:
++      {{- with .Values.migrationJob.podAnnotations }}
++      annotations:
++        {{- toYaml . | nindent 8 }}
++      {{- end }}
++    spec:
++      {{- with .Values.nodeSelector }}
++      nodeSelector:
++        {{- toYaml . | nindent 8 }}
++      {{- end }}
++      {{- with .Values.affinity }}
++      affinity:
++        {{- toYaml . | nindent 8 }}
++      {{- end }}
++      {{- with .Values.tolerations }}
++      tolerations:
++        {{- toYaml . | nindent 8 }}
++      {{- end }}
++      restartPolicy: Never
++      containers:
++      - name: secrets-check
++        image: "{{.Values.postgresql.image.registry}}/{{.Values.postgresql.image.repository}}:{{.Values.postgresql.image.tag}}"
++        {{- with $.Values.migrationJob.resources }}
++        resources:
++          {{- toYaml . | nindent 10 }}
++        {{- end }}
++        env:
++          - name: SECRET_NAME
++            value: {{ .Values.global.orAppSecrets.existingSecret | default "or-secrets" | quote }}
++          {{- range $env, $key := dict "ASSIST_JWT_SECRET" "assist-jwt-secret" "JWT_SECRET" "jwt-secret" "JWT_SPOT_SECRET" "jwt-spot-secret" "JWT_REFRESH_SECRET" "jwt-refresh-secret" "JWT_SPOT_REFRESH_SECRET" "jwt-spot-refresh-secret" "JWT_MCP_SECRET" "jwt-mcp-secret" "SCIM_ACCESS_SECRET_KEY" "scim-access-secret-key" "SCIM_REFRESH_SECRET_KEY" "scim-refresh-secret-key" }}
++          - name: {{ $env }}
++            valueFrom:
++              secretKeyRef: {{- include "openreplay.secrets" (dict "key" $key "ctx" $) | nindent 16 }}
++                optional: true
++          {{- end }}
++        command:
++          - /bin/bash
++          - -c
++        args:
++          - |
++            bad=0
++            # check <env> <key> <required>: print the key name, never the value
++            check() {
++              local value="${!1:-}"
++              if [ -z "$value" ]; then
++                [ "$3" = 1 ] && { echo "[error] $2 is missing or empty in Secret ${SECRET_NAME:-}"; bad=1; }
++                return 0
++              fi
++              if [ "${#value}" -lt 30 ]; then
++                echo "[error] $2 in Secret ${SECRET_NAME:-} has ${#value} characters, it needs 30 or more"
++                bad=1
++              fi
++            }
++            check ASSIST_JWT_SECRET assist-jwt-secret 1
++            check JWT_SECRET jwt-secret 1
++            check JWT_SPOT_SECRET jwt-spot-secret 1
++            check JWT_REFRESH_SECRET jwt-refresh-secret 1
++            check JWT_SPOT_REFRESH_SECRET jwt-spot-refresh-secret 1
++            check JWT_MCP_SECRET jwt-mcp-secret 1
++            check SCIM_ACCESS_SECRET_KEY scim-access-secret-key 0
++            check SCIM_REFRESH_SECRET_KEY scim-refresh-secret-key 0
++            if [ "$bad" -ne 0 ]; then
++              echo "Set each key above to a random value of 30 or more characters, for example: openssl rand -hex 64"
++              exit 1
++            fi
++            echo "JWT and SCIM secrets OK"
 ```
 
 ---
 
-### Incident Patch 2: `e8738335` (2026-12-22)
-**Commit Message**: fix(helm): use autoscaling/v2 for the api and spot HPAs (#5270)
+### Incident Patch 2: `45c85ab7` (2026-12-24)
+**Commit Message**: fix(compose): rotate weak JWT keys on upgrade (#5438)
 
-The api and spot charts still render autoscaling/v2beta1, which
-Kubernetes 1.25 removed, so enabling autoscaling for either one fails
-the install with "no matches for kind HorizontalPodAutoscaler in
-version autoscaling/v2beta1". Both charts were added after a9251a8c8
-moved every other chart to autoscaling/v2; apply the same change here.
+* fix(compose): rotate short JWT keys on upgrade
 
-fix #5269
+A later release makes chalice refuse JWT keys with fewer than 30
+characters. Old docker-compose installs have 20-char keys, and
+merge_envs keeps them, so chalice would crash-loop after the upgrade.
 
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+upgrade.sh now gives each short JWT key a new 128-char value, the same
+as the helm CLI. All users must log in again, and the script tells
+them one time. A rerun changes nothing.
 
-**File**: `scripts/helmcharts/openreplay/charts/api/templates/hpa.yaml` (modified, +7/-3)
+A failed write stops the upgrade before migrate and docker compose up.
+common.env stays as it was, and the message gives the path of the old
+env. docker compose up recreates the containers whose env changed, so
+they read the new keys.
+
+Refs: OR-4197
+
+* fix(compose): rotate JWT keys made from JWT_SECRET
+
+install.sh v1.28 and older replaced change_me_jwt inside the other
+placeholders. Thus 4 JWT keys are the 20-char JWT secret plus a fixed
+suffix. COMMON_JWT_SPOT_REFRESH_SECRET has 33 characters, so the
+length rule kept it.
+
+upgrade.sh now also rotates a key with this exact form. A user key
+with only the same suffix stays. The final check uses the same rule,
+so a write that does nothing stops the upgrade.
+
+Ref
+
+**File**: `scripts/docker-compose/docker-envs/chalice.env` (modified, +0/-2)
 ```diff
-@@ -1,5 +1,5 @@
- {{- if .Values.autoscaling.enabled }}
--apiVersion: autoscaling/v2beta1
-+apiVersion: autoscaling/v2
- kind: HorizontalPodAutoscaler
- metadata:
-   name: {{ include "api.fullname" . }}
-@@ -18,12 +18,16 @@ spec:
-     - type: Resource
-       resource:
-         name: cpu
--        targetAverageUtilization: {{ .Values.autoscaling.targetCPUUtilizationPercentage }}
-+        target:
-+          type: Utilization
-+          averageUtilization: {{ .Values.autoscaling.targetCPUUtilizationPercentage }}
-     {{- end }}
-     {{- if .Values.autoscaling.targetMemoryUtilizationPercentage }}
-     - type: Resource
-       resource:
-         name: memory
--        targetAverageUtilization: {{ .Values.autoscaling.targetMemoryUtilizationPercentage }}
-+        target:
-+          type: Utilization
-+          averageUtilization: {{ .Values.autoscaling.targetMemoryUtilizationPercentage }}
-     {{- end }}
- {{- end }}
+@@ -41,8 +41,6 @@ EMAIL_USE_SSL="false"
+ EMAIL_SSL_KEY=""
+ EMAIL_SSL_CERT=""
+ EMAIL_FROM="OpenReplay<do-not-reply@openreplay.com>"
+-SCIM_ACCESS_SECRET_KEY="��e"
+-SCIM_REFRESH_SECRET_KEY="��e"
+ CH_COMPRESSION="false"
+ CLUSTER_URL="svc.cluster.local"
+ JWT_EXPIRATION="86400"
 ```
 
-**File**: `scripts/helmcharts/openreplay/charts/spot/templates/hpa.yaml` (modified, +7/-3)
+**File**: `scripts/docker-compose/hacks/process-secrets.sh` (modified, +7/-1)
 ```diff
-@@ -1,5 +1,5 @@
- {{- if .Values.autoscaling.enabled }}
--apiVersion: autoscaling/v2beta1
-+apiVersion: autoscaling/v2
- kind: HorizontalPodAutoscaler
- metadata:
-   name: {{ include "spot.fullname" . }}
-@@ -18,12 +18,16 @@ spec:
-     - type: Resource
-       resource:
-         name: cpu
--        targetAverageUtilization: {{ .Values.autoscaling.targetCPUUtilizationPercentage }}
-+        target:
-+          type: Utilization
-+          averageUtilization: {{ .Values.autoscaling.targetCPUUtilizationPercentage }}
-     {{- end }}
-     {{- if .Values.autoscaling.targetMemoryUtilizationPercentage }}
-     - type: Resource
-       resource:
-         name: memory
--        targetAverageUtilization: {{ .Values.autoscaling.targetMemoryUtilizationPercentage }}
-+        target:
-+          type: Utilization
-+          averageUtilization: {{ .Values.autoscaling.targetMemoryUtilizationPercentage }}
-     {{- end }}
- {{- end }}
+@@ -9,7 +9,13 @@ for file in yamls/*-openreplay.yaml; do
+         for pair in $pairs; do
+             name=$(echo "$pair" | cut -d: -f1)
+             key=$(echo "$pair" | cut -d: -f2-)
+-            secret_value=$(yq eval ".data.$key" "yamls/or-secrets.yaml")
++            secret_value=$(yq eval ".data.\"$key\" // \"\"" "yamls/or-secrets.yaml")
++            if [[ -z $secret_value ]]; then
++                # Optional secret that or-secrets does not have: keep the env
++                # unset. base64 -d of "null" gives 3 junk bytes.
++                yq eval -i "del(.spec.template.spec.containers[0].env[] | select(.name == \"$name\"))" "$file"
++                continue
++            fi
+             decoded_value=$(echo "$secret_value" | base64 -d)
+             # Delete valueFrom
+             yq eval -i "del(.spec.template.spec.containers[0].env[] | select(.name == \"$name\") | .valueFrom)" "$file"
+```
+
+**File**: `scripts/docker-compose/hacks/render_test.sh` (modified, +56/-0)
+```diff
+@@ -87,6 +87,62 @@ else
+ 	fail "common.env has no value for: $missing"
+ fi
+ 
++# T8: process-secrets.sh copies each secretKeyRef value from or-secrets.
++#     An optional key that or-secrets does not have stays unset: else
++#     "null" goes through base64 -d and the env gets 3 junk bytes.
++mkdir -p "$TMP/ps/yamls"
++cat >"$TMP/ps/yamls/or-secrets.yaml" <<EOF
++kind: Secret
++data:
++  jwt-secret: $(printf 'present-value' | base64)
++EOF
++cat >"$TMP/ps/yamls/chalice-openreplay.yaml" <<'EOF'
++spec:
++  template:
++    spec:
++      containers:
++        - env:
++            - name: KEEP
++              value: "1"
++            - name: JWT_SECRET
++              valueFrom:
++                secretKeyRef:
++                  name: or-secrets
++                  key: jwt-secret
++            - name: SCIM_ACCESS_SECRET_KEY
++              valueFrom:
++                secretKeyRef:
++                  name: or-secrets
++                  key: scim-access-secret-key
++                  optional: true
++EOF
++(cd "$TMP/ps" && bash "$HACKS/process-secrets.sh") >/dev/null 2>&1
++envs="$(yq '.spec.template.spec.containers[0].env[] | .name + "=" + (.value // "<none>")' "$TMP/ps/yamls/chalice-openreplay.yaml")"
++if grep -qx 'JWT_SECRET=present-value' <<<"$envs"; then
++	pass "process-secrets copies a present secret"
++else
++	fail "process-secrets copies a present secret: $(tr '\n' ';' <<<"$envs")"
++fi
++if grep -q '^SCIM_ACCESS_SECRET_KEY=' <<<"$envs"; then
++	fail "process-secrets drops an absent optional secret: $(grep SCIM <<<"$envs" | LC_ALL=C od -c | head -2 | tr '\n' ' ')"
++else
++	pass "process-secrets drops an absent optional secret"
++fi
++if grep -qx 'KEEP=1' <<<"$envs"; then
++	pass "process-secrets keeps plain values"
++else
++	fail "process-secrets keeps plain values"
++fi
++
++# T9: chalice refuses SCIM and JWT keys with fewer than 30 characters, so
++#     no env file may carry junk bytes such as a decoded "null".
++bad="$(LC_ALL=C grep -lP '[^\x00-\x7F]' "$HACKS"/../docker-envs/*.env)"
++if [ -z "$bad" ]; then
++	pass "docker-envs have only ASCII"
++else
++	fail "docker-envs have non-ASCII bytes: $bad"
++fi
++
+ echo
+ if [ "$fails" -eq 0 ]; then
+ 	echo "ALL PASS"
+```
+
+**File**: `scripts/docker-compose/upgrade.sh` (modified, +54/-0)
+```diff
+@@ -54,6 +54,59 @@ function generate_new_secrets() {
+ 	done
+ }
+ 
++# Chalice refuses JWT keys with fewer than 30 characters. Old installs have
++# 20-char keys, and merge_envs keeps them: give each short key a new value.
++JWT_KEYS="COMMON_JWT_SECRET COMMON_JWT_SPOT_SECRET COMMON_JWT_REFRESH_SECRET
++COMMON_JWT_SPOT_REFRESH_SECRET COMMON_JWT_MCP_SECRET COMMON_ASSIST_JWT_SECRET"
++
++# Prints why key $1 in common.env needs a new value, or nothing.
++function jwt_key_problem() {
++	local value
++	value=$(grep -m1 "^$1=" "$new_env_file" | cut -d= -f2-)
++	value=${value#[\"\']}
++	value=${value%[\"\']}
++	if [[ ${#value} -lt 30 ]]; then
++		echo "it had ${#value} characters"
++	# install.sh v1.28 and older replaced change_me_jwt inside the other
++	# placeholders: those keys are the 20-char JWT secret plus a suffix.
++	elif [[ $value =~ ^[0-9a-f]{20}_(spot|refresh|spot_refresh|mcp)$ ]]; then
++		echo "it was made from the old COMMON_JWT_SECRET"
++	fi
++}
++
++# Stop before migrate and docker compose up when a key stays short:
++# else chalice crash-loops.
++function rotate_short_jwt_secrets() {
++	local key new tmp problem warned=0
++	for key in $JWT_KEYS; do
++		problem=$(jwt_key_problem "$key")
++		[[ -z $problem ]] && continue
++		if [[ $warned -eq 0 ]]; then
++			warned=1
++			log_message "[WARN] New JWT secrets: all users must log in again after the upgrade."
++		fi
++		log_message "[INFO] New value for $key, $problem"
++		# Write a temp file next to common.env and rename it, so a failed
++		# command never leaves a broken common.env.
++		tmp=""
++		if ! new=$(openssl rand -hex 64) || [[ ! $new =~ ^[0-9a-f]{128}$ ]] ||
++			! tmp=$(mktemp "${new_env_file}.XXXXXX") ||
++			! awk -v k="$key" -v v="$new" 'index($0, k "=") != 1 { print } END { print k "=" v }' "$new_env_file" >"$tmp" ||
++			! mv "$tmp" "$new_env_file"; then
++			[[ -n $tmp ]] && rm -f "$tmp"
++			log_message "[ERROR] Cannot write a new $key to common.env. Your old env is in $original_env_file. Fix the error and run the upgrade again."
++			exit 1
++		fi
++	done
++	for key in $JWT_KEYS; do
++		problem=$(jwt_key_problem "$key")
++		if [[ -n $problem ]]; then
++			log_message "[ERROR] $key did not change: $problem. The upgrade stops before the restart. Your old env is in $original_env_file."
++			exit 1
++		fi
++	done
++}
++
+ # Function to normalize version numbers for comparison
+ function normalise_version {
+ 	echo "$1" | awk -F. '{ printf("%03d%03d%03d\n", $1, $2, $3); }'
+@@ -129,6 +182,7 @@ function migrate() {
+ # Merge environment variables and perform migration
+ merge_envs
+ generate_new_secrets
++rotate_short_jwt_secrets
+ migrate
+ 
+ # Load variables from common.env into the current shell's environment
+```
+
+**File**: `scripts/docker-compose/upgrade_test.sh` (modified, +225/-4)
+```diff
+@@ -100,7 +100,7 @@ CLICKHOUSE_VERSION=old-clickhouse
+ RETIRED_SERVICE_VERSION=old-retired
+ COMMON_PG_PASSWORD=existing-password
+ COMMON_DOMAIN_NAME=replay.example.test
+-COMMON_JWT_SECRET=existing-secret
++COMMON_JWT_SECRET=existing-secret-0123456789abcdef
+ CUSTOM_SETTING=preserved
+ EOF
+ 	cat >"$root/work/common.env" <<'EOF'
+@@ -135,7 +135,7 @@ EOF
+ 	else
+ 		pass "retired service pin is not reintroduced"
+ 	fi
+-	for expected in COMMON_PG_PASSWORD=existing-password COMMON_DOMAIN_NAME=replay.example.test COMMON_JWT_SECRET=existing-secret CUSTOM_SETTING=preserved; do
++	for expected in COMMON_PG_PASSWORD=existing-password COMMON_DOMAIN_NAME=replay.example.test COMMON_JWT_SECRET=existing-secret-0123456789abcdef CUSTOM_SETTING=preserved; do
+ 		grep -Fxq "$expected" "$merged" && pass "$expected carried forward" || fail "$expected carried forward"
+ 	done
+ 	grep -Fxq 'v1.27.0' "$root/original-version" && pass "migration uses original release" || fail "migration uses original release"
+@@ -156,7 +156,7 @@ test_upgrade_generates_new_secrets() {
+ 	local root; root="$(make_sandbox)"
+ 	cat >"$root/work/old.env" <<'EOF'
+ COMMON_VERSION=v1.27.0
+-COMMON_JWT_SECRET=existing-secret
++COMMON_JWT_SECRET=existing-secret-0123456789abcdef
+ EOF
+ 	cat >"$root/work/common.env" <<'EOF'
+ COMMON_VERSION=v1.28.0
+@@ -171,14 +171,235 @@ EOF
+ 	local merged="$root/work/common.env"
+ 	if grep -q 'change_me_' "$merged"; then fail "no change_me_ placeholder left"; else pass "no change_me_ placeholder left"; fi
+ 	grep -Eq '^COMMON_JWT_MCP_SECRET=[0-9a-f]{128}[0-9a-f]{128}$' "$merged" && pass "MCP secret generated, 256 chars" || fail "MCP secret generated, 256 chars"
+-	grep -Fxq 'COMMON_JWT_SECRET=existing-secret' "$merged" && pass "existing secret kept" || fail "existing secret kept"
++	grep -Fxq 'COMMON_JWT_SECRET=existing-secret-0123456789abcdef' "$merged" && pass "existing secret kept" || fail "existing secret kept"
+ 	rm -rf "$root"
+ }
+ 
++# --- JWT key rotation (OR-4197) ---
++# Chalice will refuse JWT keys with fewer than 30 characters. Old installs
++# have 20-char keys, and merge_envs keeps them. After upgrade.sh, each of
++# the 6 JWT keys must have 30 or more characters, else the upgrade stops
++# before migrate and before docker compose up.
++JWT_KEYS=(COMMON_JWT_SECRET COMMON_JWT_SPOT_SECRET COMMON_JWT_REFRESH_SECRET
++	COMMON_JWT_SPOT_REFRESH_SECRET COMMON_JWT_MCP_SECRET COMMON_ASSIST_JWT_SECRET)
++
++# rep <char> <count>: the char <count> times.
++rep() { local s; printf -v s '%*s' "$2" ''; printf '%s' "${s// /$1}"; }
++
++# Sandbox whose docker and sudo stubs log each call to $root/calls.
++# Schema 1.29.0 makes migrate call docker on an upgrade from v1.28.0.
++make_rotation_sandbox() {
++	local root c; root="$(make_sandbox)"
++	mkdir -p "$root/schema/db/init_dbs/postgresql/1.29.0"
++	for c in docker sudo; do
++		cat >"$root/bin/$c" <<EOF
++#!/usr/bin/env bash
++echo "$c \$*" >>"$root/calls"
++EOF
++	done
++	cat >"$root/work/common.env" <<'EOF'
++COMMON_VERSION=v1.29.0
++COMMON_JWT_SECRET=change_me_jwt
++COMMON_JWT_SPOT_SECRET=change_me_jwt_spot
++COMMON_JWT_REFRESH_SECRET=change_me_jwt_refresh
++COMMON_JWT_SPOT_REFRESH_SECRET=change_me_jwt_spot_refresh
++COMMON_JWT_MCP_SECRET=change_me_jwt_mcp
++COMMON_TOKEN_SECRET=change_me_token_secret
++COMMON_PG_PASSWORD=change_me_pg_password
++COMMON_ASSIST_JWT_SECRET=change_me_assist_jwt_secret
++COMMON_ASSIST_KEY=change_me_assist_key
++EOF
++	cp "$root/work/common.env" "$root/template.env"
++	echo "$root"
++}
++
++# Old v1.28 install: every key has 20 chars (openssl rand -hex 10).
++write_old_env() {
++	cat >"$1" <<EOF
++COMMON_VERSION=v1.28.0
++COMMON_JWT_SECRET=$(rep 1 20)
++COMMON_JWT_SPOT_SECRET=$(rep 2 20)
++COMMON_JWT_REFRESH_SECRET=$(rep 3 20)
++COMMON_JWT_SPOT_REFRESH_SECRET=$(rep 4 20)
++COMMON_JWT_MCP_SECRET=$(rep 5 20)
++COMMON_TOKEN_SECRET=$(rep 8 20)
++COMMON_PG_PASSWORD=pw
++COMMON_ASSIST_JWT_SECRET=$(rep 6 20)
++COMMON_ASSIST_KEY=$(rep 7 20)
++EOF
++}
++
++# run_upgrade <root> <old env name>: output to $root/out, returns the exit code.
++run_upgrade() {
++	(
++		cd "$1/work" || exit 1
++		export PATH="$1/bin:$PATH"
++		source ./upgrade.sh "$2"
++	) >"$1/out" 2>&1
++}
++
++line_of() { grep "^$1=" "$2"; }
++
++test_rotate_short_jwt_keys() {
++	local root rc key line seen="" old new
++	root="$(make_rotation_sandbox)"
++	write_old_env "$root/work/old.env"
++	run_upgrade "$root" old.env; rc=$?
++	local merged="$root/work/common.env"
++	[[ $rc -eq 0 ]] && pass "rotate: upgrade exits 0" || fail "rotate: upgrade exits 0 (rc=$rc)"
++	for key in "${JWT_KEYS[@]}"; do
++		line="$(line_of "$key" "$merged")"
++		[[ $line =~ ^$key=[0-9a-f]{128}$ ]] && pass "rotate: $key has 128 hex chars" || fail "rotate: $key has 128 hex chars"
++		seen+="${line#*=}"$'\n'
++	done
++	[[ $(sort -u <<<"$seen" | grep -c .) -eq 6 ]] && pass "rotate: 6 different values" || fail "rotate: 6 different values"
++	grep -Fxq "COMMON_ASSIST_KEY=$(rep 7 20)" "$merged" && pass "rotate: ASSIST_KEY kept" || fail "rotate: ASSIST_KEY kept"
++	grep -Fxq "COMMON_TOKEN_SECRET=$(rep 8 20)" "$merged" && pass "rota
 ```
 
 ---
 
-### Incident Patch 3: `4d851ebd` (2026-12-23)
-**Commit Message**: test(ci): check chalice chart in patch-build-old
+### Incident Patch 3: `2080e6cd` (2026-12-24)
+**Commit Message**: fix(cli): tell existingSecret users to restart pods (#5437)
 
-Commit d1ad03bca removed the crons service and its mapping to the
-utilities chart, but the test still expected a utilities bump. The
-test failed on main and dev since then.
+* fix(cli): tell existingSecret users to restart pods
 
-Check the chalice chart instead. This also proves that a service
-built from api/ still bumps its own chart.
+Pods read the JWT keys only when they start. With existingSecret,
+helm cannot see the key values, so the chart adds no checksum and
+does not restart the pods after a key change. Old pods then keep
+the old key while new pods use the new one.
 
-Refs: OR-4209
+The warning now gives the kubectl command that restarts the 5
+consumers. It uses a label selector, so it also works with a
+fullnameOverride.
 
-**File**: `.github/tests/patch-build-old.sh` (modified, +2/-2)
+* fix(cli): use nameOverride in the restart selector
+
+Each chart takes its app.kubernetes.io/name label from nameOverride.
+With an override, the printed restart command skipped that service,
+so it kept the old key after the operator ran the command.
+
+The CLI now reads the 5 nameOverride values from vars.yaml. An empty
+or missing value gives the chart name, the same as the Helm default.
+A selector on the release label is not used, because it also
+restarts the ingress controller and 12 other Deployments.
+
+**File**: `scripts/helmcharts/openreplay-cli` (modified, +7/-2)
 ```diff
-@@ -10,7 +10,7 @@ trap 'rm -rf $tmp' EXIT
+@@ -534,10 +534,15 @@ function check_clickhouse_password() {
+ # rerun then rotates only the keys that are still short
+ # (specs/CheckJwtSecrets.tla).
+ function check_jwt_secrets() {
+-    local vars="${OR_DIR}/vars.yaml" tmp out key value secret warned=0
++    local vars="${OR_DIR}/vars.yaml" tmp out key value secret names warned=0
+     secret=$(yq 'explode(.) | .global.orAppSecrets.existingSecret // ""' "$vars")
+     if [[ -n $secret ]]; then
+-        log warn "The JWT secrets are in your Secret ${BWHITE}${secret}${YELLOW}. Each JWT and SCIM key in it must have 30 or more characters, else the upgrade stops."
++        # Each chart takes its name label from nameOverride, as Helm's default does.
++        names=$(yq 'explode(.) as $v | ["api","assist","chalice","http","spot"]
++            | map(. as $c | ($v[$c].nameOverride | select(. != null and . != "")) // $c) | join(",")' "$vars")
++        log warn "The JWT secrets are in your Secret ${BWHITE}${secret}${YELLOW}. Each JWT and SCIM key in it must have 30 or more characters, else the upgrade stops.
++          Pods read the keys only when they start. After you change a key, restart them:
++          ${BWHITE}kubectl -n ${APP_NS} rollout restart deploy -l 'app.kubernetes.io/name in (${names})'${YELLOW}"
+         return
+     fi
+     for key in assistJWTSecret jwtSecret jwtSpotSecret jwtRefreshSecret jwtSpotRefreshSecret jwtMcpSecret scimAccessSecretKey scimRefreshSecretKey; do
+```
+
+**File**: `scripts/helmcharts/test_jwt_secrets.sh` (modified, +27/-0)
+```diff
+@@ -28,6 +28,8 @@ VARS="$OR_DIR/vars.yaml"
+ # The CLI writes $OR_DIR with sudo. log err exits, as in the CLI.
+ # shellcheck disable=SC2034 # used by the eval'd function
+ GREEN='' YELLOW='' RED='' BWHITE='' NC=''
++# shellcheck disable=SC2034,SC2016 # used by the eval'd function; literal regex
++APP_NS=$(sed -n 's/^APP_NS="\${APP_NS:-\(.*\)}"$/\1/p' "$CLI") # the CLI default
+ sudo() { echo "WRITE $*" >&2; "$@"; }
+ log() {
+   local level=$1
+@@ -154,6 +156,31 @@ run_check
+ unchanged && [[ "$(cat "$WORK/rc")" == 0 ]] && grep -q '^\[warn\].*my-secret' "$WORK/out" &&
+   pass "existingSecret: warn, no write, no stop" || fail "existingSecret: warn, no write, no stop"
  
- # Fake repo layout
- mkdir -p $tmp/repo/{backend/cmd/http,ee/backend/cmd/connector,api,frontend}
--for c in chalice utilities frontend http; do
-+for c in chalice frontend http; do
-   mkdir -p $tmp/repo/scripts/helmcharts/openreplay/charts/$c
-   echo 'AppVersion: "v1.27.0"' >$tmp/repo/scripts/helmcharts/openreplay/charts/$c/Chart.yaml
- done
-@@ -41,6 +41,6 @@ hasnt() { ! grep -qF "$1" $CALLS || { echo "FAIL: unexpected call: $1"; fail=1;
- chart() { grep -q "AppVersion: \"$2\"" $tmp/repo/scripts/helmcharts/openreplay/charts/$1/Chart.yaml || { echo "FAIL: $1 chart not $2"; fail=1; }; }
- 
- has "frontend|build.sh|v1.27.1|amd64"
--chart utilities v1.27.1
-+chart chalice v1.27.1
- chart frontend v1.27.1
- [[ $fail == 0 ]] && echo PASS || { cat $CALLS; exit 1; }
++# H2: pods read the keys only at start, and helm cannot see a user Secret.
++# So the warning must give the command that restarts the 5 consumers.
++RESTART="rollout restart deploy -l 'app.kubernetes.io/name in (api,assist,chalice,http,spot)'"
++grep -qF "kubectl -n app $RESTART" "$WORK/out" &&
++  pass "existingSecret: warning gives the restart command" ||
++  fail "existingSecret: warning gives the restart command"
++(APP_NS=ops-app check_jwt_secrets) >"$WORK/out" 2>&1
++grep -qF "kubectl -n ops-app $RESTART" "$WORK/out" &&
++  pass "existingSecret: restart command uses APP_NS" ||
++  fail "existingSecret: restart command uses APP_NS"
++
++# H3: each chart takes its name label from nameOverride, so the selector
++# must use the override when vars.yaml has one.
++setup "$(all_jwt "$S20")
++  orAppSecrets:
++    existingSecret: my-secret
++api:
++  nameOverride: custom-api
++spot:
++  nameOverride: my-spot"
++run_check
++grep -qF "kubectl -n app rollout restart deploy -l 'app.kubernetes.io/name in (custom-api,assist,chalice,http,my-spot)'" "$WORK/out" &&
++  pass "existingSecret: restart command uses nameOverride" ||
++  fail "existingSecret: restart command uses nameOverride"
++
+ # I: upgrade() calls it right after check_clickhouse_password.
+ grep -A1 'RELEASE_UPGRADE -eq 1 ]] && check_clickhouse_password$' "$CLI" |
+   grep -q 'RELEASE_UPGRADE -eq 1 ]] && check_jwt_secrets$' &&
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5438** (2026-12-24): fix(compose): rotate weak JWT keys on upgrade (@rjshrjndrn)
+- **PR #5437** (2026-12-24): fix(cli): tell existingSecret users to restart pods (@rjshrjndrn)
+- **PR #5435** (2026-12-24): fix(cli,helm): rotate and check short JWT secrets (@rjshrjndrn)
 - **PR #5432** (2026-12-23): tracker: cross-domain iframes, outages, back-forward cache, list sorting (@nick-delirium)
 - **PR #5431** (2026-12-23): player: recorded message order, restarted iframes, live time travel, idle CPU (@nick-delirium)
 - **PR #5429** (2026-12-23): fix(ci): move release tag on push, publish in run (@rjshrjndrn)
-- **PR #5426** (2026-12-22): allow overriding api aws address with the public s3 address (@frankwallis)
-- **PR #5425** (2026-12-22): Updated patch build from main 7e71f0c57b3c60235931243846bd6f6179dff33c (@estradino)
-- **PR #5424** (2026-12-22): Updated patch build from main bd7b8d8b4335e09b7fc4c1e4ec52b7bd5846ad8e (@estradino)
 
 ---
 
@@ -1362,41 +1659,38 @@ Refs: OR-4209
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ci): move release tag on push, publish in run
+## X. cli,helm): rotate and check short JWT secrets
 
 **RULE**:
-When implementing operations in `.github/specs/update-tag/Bug.cfg`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in openreplay/openreplay. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `scripts/helmcharts/openreplay-cli`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in openreplay/openreplay. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `7b257e3a`: ci): move release tag on push, publish in run. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f476f7d5`: cli,helm): rotate and check short JWT secrets. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/specs/update-tag/Bug.cfg`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `scripts/helmcharts/openreplay-cli`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-\* Today: pull_request trigger, no group, event commit, before from the run input. Must fail.
-SPECIFICATION Spec
-CONSTANTS
-  N = 3
-  Fork = {3}
-  Charts = {2}
-  Trigger = "pr"
-  Serial = FALSE
-  Head = FALSE
-  Before = "input"
-  TagFirst = FALSE
-  MaxCrash = 1
-INVARIANTS
-  TypeOK
-  NoStalePublish
-  ChartTagHonest
-PROPERTIES
-  TagMonotone
-  TagReachesHead
-  PublishCovers
-CHECK_DEADLOCK FALSE
+# chalice wants JWT and SCIM secrets of 30 or more characters, and the
+# secrets-check migration hook stops the upgrade on a shorter one. A
+# v1.28.0 install has 20, and the upgrade keeps old values. Give each short
+# key a new value in vars.yaml before helm, one key at a time: a stop and
+# rerun then rotates only the keys that are still short
+# (specs/CheckJwtSecrets.tla).
+function check_jwt_secrets() {
+    local vars="${OR_DIR}/vars.yaml" tmp out key value secret warned=0
+    secret=$(yq 'explode(.) | .global.orAppSecrets.existingSecret // ""' "$vars")
+    if [[ -n $secret ]]; then
+        log warn "The JWT secrets are in your Secret ${BWHITE}${secret}${YELLOW}. Each JWT and SCIM key in it must have 30 or more characters, else the upgrade stops."
+        return
+    fi
+    for key in assistJWTSecret jwtSecret jwtSpotSecret jwtRefreshSecret jwtSpotRefreshSecret jwtMcpSecret scimAccessSecretKey scimRefreshSecretKey; do
+        value=$(yq "explode(.) | .global.${key} // \"\"" "$vars")
+        [[ -z $value || ${#value} -ge 30 ]] && continue
+        # Warn before the write: after a stop, the rerun finds a long key.
+        [[ $key == scim* ]] && log warn "New ${key}: connect SCIM again
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1406,7 +1700,7 @@ CHECK_DEADLOCK FALSE
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `7b257e3a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f476f7d5` are properly handled with clean fallback behavior.
 
 
 ## Consequences

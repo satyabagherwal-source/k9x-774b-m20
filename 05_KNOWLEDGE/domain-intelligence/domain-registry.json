@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-26T18:23:50.457Z",
-  "total_records": 4857,
+  "last_updated": "2026-12-26T18:37:53.640Z",
+  "total_records": 4859,
   "domains": {
     "A": {
       "total": 62,
@@ -4418,7 +4418,7 @@
       ]
     },
     "K": {
-      "total": 409,
+      "total": 411,
       "record_ids": [
         "DOM-K-353B93D6",
         "DOM-K-76C43650",
@@ -4828,7 +4828,9 @@
         "DOM-K-9F279207",
         "domain_intelligence-quality-verification-intelligence-deepseek-ai-deepseek-r1-core-invariants",
         "DOM-K-BF217DCD",
-        "domain_intelligence-quality-verification-intelligence-hf-deepseek-ai-deepseek-r1-learnings-core-inva"
+        "domain_intelligence-quality-verification-intelligence-hf-deepseek-ai-deepseek-r1-learnings-core-inva",
+        "domain_intelligence-quality-verification-intelligence-openreplay-openreplay-core-invariants",
+        "domain_intelligence-quality-verification-intelligence-openreplay-openreplay-learnings-core-invariant"
       ]
     },
     "L": {
@@ -11338,8 +11340,8 @@
       "title": "Research & Knowledge Intelligence: TaichuAI/ZDTaichu5.0-9B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-taichuai-zdtaichu5-0-9b-research-knowledge-intelligence-taichuai-zdtaichu5-0-.md",
       "repository": "TaichuAI/ZDTaichu5.0-9B",
-      "content_hash": "042ccb28de664bb236954870949d4791c1d28a867dbe356e9df52958f1039d2c",
-      "created_at": "2026-12-23T22:54:16.604Z"
+      "content_hash": "df758637d62a84757edbb6cbd341e6adf8eca0f2ff0c734ff2dff3b1b0b39c11",
+      "created_at": "2026-12-26T18:37:28.624Z"
     },
     "domain_intelligence-architecture-intelligence-microsoft-agent-governance-toolkit-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-microsoft-agent-governance-toolkit-core-invariants",
@@ -11398,8 +11400,8 @@
       "title": "Research & Knowledge Intelligence: hf-taichuai-zdtaichu5.0-9b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-taichuai-zdtaichu5-0-9b-learnings-research-knowledge-intelligence-hf-taichuai.md",
       "repository": "hf-taichuai-zdtaichu5.0-9b-learnings",
-      "content_hash": "ff3ff0242830e2824c19dc85fdaebd37dcf1b2d94c8fa6b2ad80a67f8b94de03",
-      "created_at": "2026-12-23T22:54:27.806Z"
+      "content_hash": "05f07244a6e14cfaf60cb6e15f899e07938f7b2a89add8850722237d1c776e58",
+      "created_at": "2026-12-26T18:37:49.084Z"
     },
     "domain_intelligence-architecture-intelligence-microsoft-agent-governance-toolkit-learnings-core-inva": {
       "record_id": "domain_intelligence-architecture-intelligence-microsoft-agent-governance-toolkit-learnings-core-inva",
@@ -18620,8 +18622,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "7d32631bd14bd08876b989ea5c00cc8bc3f9df06a7090384ac88b78c597623e0",
-      "created_at": "2026-12-26T16:46:01.607Z"
+      "content_hash": "4523ef70039d3a0e86869c0e1182bd3b2ad542064ca9036751e0978d2448c1d2",
+      "created_at": "2026-12-26T18:37:44.936Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -18680,8 +18682,8 @@
       "title": "Technical Construction Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-learnings-technical-construction-intelligence-nucleoidai-nuc.md",
       "repository": "nucleoidai-nucleoid-learnings",
-      "content_hash": "a80471506835adb1d996bb646d9df26f6c1b673dc0a6a34cb98ac1be0bfce462",
-      "created_at": "2026-12-26T15:19:18.703Z"
+      "content_hash": "5098512e2908c6396550d08a55096edfea1ad165a581b633111633390bfe2e35",
+      "created_at": "2026-12-26T18:37:53.640Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp",
@@ -88440,6 +88442,24 @@
       "repository": "fjall-rs-fjall-learnings",
       "content_hash": "1a84f600ecdb005ab8d8765153ee554dc29a7006d412b5530daa1ad6ae19a65f",
       "created_at": "2026-12-26T17:24:41.620Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-openreplay-openreplay-core-invariants": {
+      "record_id": "domain_intelligence-quality-verification-intelligence-openreplay-openreplay-core-invariants",
+      "domain_letter": "K",
+      "title": "Quality & Verification Intelligence: openreplay/openreplay Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-openreplay-openreplay-quality-verification-intelligence-openreplay-openreplay-co.md",
+      "repository": "openreplay/openreplay",
+      "content_hash": "3ab35c105cb74d940fd525211a887b3df234e39b5962c0ff03cf530c221d2ef8",
+      "created_at": "2026-12-26T18:37:36.290Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-openreplay-openreplay-learnings-core-invariant": {
+      "record_id": "domain_intelligence-quality-verification-intelligence-openreplay-openreplay-learnings-core-invariant",
+      "domain_letter": "K",
+      "title": "Quality & Verification Intelligence: openreplay-openreplay-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-openreplay-openreplay-learnings-quality-verification-intelligence-openreplay-ope.md",
+      "repository": "openreplay-openreplay-learnings",
+      "content_hash": "77acaa255557e11ee55607fa192806b4f38ae6a8a6b60960a4cd276b813b79f2",
+      "created_at": "2026-12-26T18:37:50.527Z"
     }
   }
 }

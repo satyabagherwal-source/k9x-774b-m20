@@ -22035,3 +22035,6 @@
 | `CYCLE-20261226-ZMMF` | `2026-12-26T18:23:26.535Z` | `orcarouter/OrcaSAQ-2-27B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-orcarouter-orcasaq-2-27b-learnings.md` | Yes (`3882dc48...`) |
 | `CYCLE-20261226-ZOCZ` | `2026-12-26T18:23:28.787Z` | `fallow-rs/fallow` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16076` | Yes (`c2c80971...`) |
 | `CYCLE-20261226-ZXS1` | `2026-12-26T18:23:40.993Z` | `paradedb/paradedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16077` | Yes (`05b24b80...`) |
+| `CYCLE-20261226-HO2I` | `2026-12-26T18:37:28.218Z` | `TaichuAI/ZDTaichu5.0-9B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-taichuai-zdtaichu5.0-9b-learnings.md` | Yes (`431eb14e...`) |
+| `CYCLE-20261226-HTP6` | `2026-12-26T18:37:35.514Z` | `openreplay/openreplay` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16078` | Yes (`f597bb15...`) |
+| `CYCLE-20261226-I0AB` | `2026-12-26T18:37:44.051Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md` | Yes (`9724e78b...`) |

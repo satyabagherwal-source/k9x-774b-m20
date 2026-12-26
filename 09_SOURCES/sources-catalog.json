@@ -455,8 +455,8 @@
     "sourceUrl": "https://huggingface.co/TaichuAI/ZDTaichu5.0-9B",
     "sourceVersion": "hf-taichuai-zdtaichu5.0-9b",
     "license": "Open-Source",
-    "contentHash": "f4e856024a6edf1dc25f0036488a32cd2b3c5afd1c037623eb0f0bf4fbb6083d",
-    "lastHarvestedAt": "2026-12-23T22:54:16.014Z",
+    "contentHash": "431eb14e5e411777ff7b4570addaae8d635e2545db818474b774e071aad50828",
+    "lastHarvestedAt": "2026-12-26T18:37:28.225Z",
     "learningId": "learn-huggingface-taichuai-zdtaichu5-0-9b"
   },
   "hf-phocinae-phocinae-largha-150m-v1": {
@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "78de1281",
+    "sourceVersion": "438985a8",
     "license": "Apache-2.0",
-    "contentHash": "699679591dd8f7abcbec544c6f3fd5bfe667fd96bd5684e8ede57d5485ce3cb0",
-    "lastHarvestedAt": "2026-12-26T16:46:00.657Z",
+    "contentHash": "9724e78b52b2f4b5a504229861ca8a185043889c82284c2673f9555b0d3f043f",
+    "lastHarvestedAt": "2026-12-26T18:37:44.058Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -3323,10 +3323,10 @@
     "repository": "openreplay/openreplay",
     "platform": "github",
     "sourceUrl": "https://github.com/openreplay/openreplay",
-    "sourceVersion": "4d851ebd",
+    "sourceVersion": "45c85ab7",
     "license": "NOASSERTION",
-    "contentHash": "f0670b901b208536cc91bb4bcd6750e161df172ab772650735118f871746405b",
-    "lastHarvestedAt": "2026-12-23T23:08:02.818Z",
+    "contentHash": "f597bb1583daa1bd9ddd58860374ca4a7780ab3d31a9e6a2c5b8ae0638956f6e",
+    "lastHarvestedAt": "2026-12-26T18:37:35.521Z",
     "learningId": "learn-github-openreplay-openreplay"
   },
   "kumahq-kuma": {

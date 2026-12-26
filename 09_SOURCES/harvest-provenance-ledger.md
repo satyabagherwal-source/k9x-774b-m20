@@ -22068,3 +22068,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-orcarouter-orcasaq-2-27b` | `https://huggingface.co/orcarouter/OrcaSAQ-2-27B` | `hf-orcarou` | Multi-dimensional audit evidence | 2026-12-26T18:23:26.541Z |
 | `learn-github-fallow-rs-fallow` | `https://github.com/fallow-rs/fallow` | `1ebc336e` | Multi-dimensional audit evidence | 2026-12-26T18:23:28.792Z |
 | `learn-github-paradedb-paradedb` | `https://github.com/paradedb/paradedb` | `7fa9da5e` | Multi-dimensional audit evidence | 2026-12-26T18:23:40.997Z |
+| `learn-huggingface-taichuai-zdtaichu5-0-9b` | `https://huggingface.co/TaichuAI/ZDTaichu5.0-9B` | `hf-taichua` | Multi-dimensional audit evidence | 2026-12-26T18:37:28.225Z |
+| `learn-github-openreplay-openreplay` | `https://github.com/openreplay/openreplay` | `45c85ab7` | Multi-dimensional audit evidence | 2026-12-26T18:37:35.521Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `438985a8` | Multi-dimensional audit evidence | 2026-12-26T18:37:44.058Z |

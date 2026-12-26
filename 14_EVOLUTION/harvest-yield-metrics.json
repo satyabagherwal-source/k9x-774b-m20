@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-26T18:23:41.004Z",
-  "total_cycles_completed": 20666,
-  "total_learnings_persisted": 20666,
-  "total_rules_promoted": 17387,
+  "last_updated": "2026-12-26T18:37:44.172Z",
+  "total_cycles_completed": 20669,
+  "total_learnings_persisted": 20669,
+  "total_rules_promoted": 17388,
   "history": [
-    {
-      "timestamp": "2026-12-25T09:55:16.304Z",
-      "repository": "indexable-inc/blaze",
-      "learningId": "learn-github-indexable-inc-blaze",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-25T09:57:35.647Z",
-      "repository": "lottie-react-native/lottie-react-native",
-      "learningId": "learn-github-lottie-react-native-lottie-react-native",
-      "promotedRulesCount": 3,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-25T10:00:16.487Z",
-      "repository": "koderover/zadig",
-      "learningId": "learn-github-koderover-zadig",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-25T10:28:53.499Z",
       "repository": "xingrui7878-crypto/LokoSpace-AI-Desktop",
@@ -1403,6 +1382,27 @@
       "repository": "paradedb/paradedb",
       "learningId": "learn-github-paradedb-paradedb",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-26T18:37:28.232Z",
+      "repository": "TaichuAI/ZDTaichu5.0-9B",
+      "learningId": "learn-huggingface-taichuai-zdtaichu5-0-9b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-26T18:37:35.528Z",
+      "repository": "openreplay/openreplay",
+      "learningId": "learn-github-openreplay-openreplay",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-26T18:37:44.172Z",
+      "repository": "NucleoidAI/Nucleoid",
+      "learningId": "learn-github-nucleoidai-nucleoid",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]
