@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-26T01:56:49.810Z",
+  "last_updated": "2026-12-26T02:12:29.273Z",
   "total_records": 4814,
   "domains": {
     "A": {
@@ -10629,8 +10629,8 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-learnings-architecture-intelligence-zulip-zulip-learnings-core-invar.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "3f34bc7bcad0bef53fdb2f00bbd6c0a4fcb3968f90f19f95f3631ec83443c7c0",
-      "created_at": "2026-12-26T01:56:49.810Z"
+      "content_hash": "37facd453d3ec8201b377f399adb0cddf6b4f55c3cc4cd82d7d332d2d40ad702",
+      "created_at": "2026-12-26T02:12:29.273Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -26345,8 +26345,8 @@
       "title": "Technical Construction Intelligence: chrisbanes/skills Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-chrisbanes-skills-technical-construction-intelligence-chrisbanes-skills-core-inv.md",
       "repository": "chrisbanes/skills",
-      "content_hash": "5487b583a08d9cb33f582b4bd02b31650b6a3d1a8ec088024d029a2bb105ef72",
-      "created_at": "2026-12-22T03:21:45.209Z"
+      "content_hash": "12f2d3b55479091b12a6176139e8c5fc98451878cfaaed84b0915abcb3eb4f49",
+      "created_at": "2026-12-26T02:12:18.627Z"
     },
     "domain_intelligence-technical-construction-intelligence-chrisbanes-skills-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-chrisbanes-skills-learnings-core-invariants",
@@ -26354,8 +26354,8 @@
       "title": "Technical Construction Intelligence: chrisbanes-skills-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-chrisbanes-skills-learnings-technical-construction-intelligence-chrisbanes-skill.md",
       "repository": "chrisbanes-skills-learnings",
-      "content_hash": "ae99cdd095cae3f73589fc156d73b4c0462b1069a62502ebc654db5db6f19530",
-      "created_at": "2026-12-22T03:21:53.658Z"
+      "content_hash": "b3051df6e724c3098c929bc22741069ee79e550667fce169b9181ab02980220f",
+      "created_at": "2026-12-26T02:12:23.849Z"
     },
     "domain_intelligence-content-information-intelligence-kamgurgul-cpu-info-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-kamgurgul-cpu-info-core-invariants",
@@ -85910,8 +85910,8 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-zseven-w-openpencil-learnings-quality-verification-intelligence-zseven-w-openpen.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "6fd14cb1c344d64e6b5a2ec3eca5ce4a0e012edf6661bc34aa75191900c38f03",
-      "created_at": "2026-12-26T01:56:47.160Z"
+      "content_hash": "c86c6a1ff836a5221bf3335f184db9526541399f5461e585bc86b85f622e12ba",
+      "created_at": "2026-12-26T02:12:26.634Z"
     },
     "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar": {
       "record_id": "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar",

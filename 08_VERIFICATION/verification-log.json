@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261223-J6E5",
-    "timestamp": "2026-12-23T19:15:37.373Z",
-    "repository": "sharkdp/bat",
-    "learningId": "learn-github-sharkdp-bat",
-    "contentHash": "206d53702c7fc71a2724eb1ed1ac3d16131770dc1849bdb5b30b3a8957f792ec",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261223-JBFV",
     "timestamp": "2026-12-23T19:15:43.915Z",
     "repository": "emberstack/kubernetes-reflector",
@@ -7490,6 +7475,21 @@
     "repository": "ydb-platform/ydb",
     "learningId": "learn-github-ydb-platform-ydb",
     "contentHash": "e0b13594776767d3ba850848ef09cccfcc7e0995ed5240bcd139382c5b06a45e",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261226-AQ0Y",
+    "timestamp": "2026-12-26T02:12:17.602Z",
+    "repository": "chrisbanes/skills",
+    "learningId": "learn-github-chrisbanes-skills",
+    "contentHash": "2bc147771bb31fd6a6632b1fbcf115a2c3cdfaa9c317205a37d726173c4fe8ca",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

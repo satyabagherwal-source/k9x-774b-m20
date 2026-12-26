@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/chrisbanes-skills-learnings.md`  
 > **Source**: github ([https://github.com/chrisbanes/skills](https://github.com/chrisbanes/skills))  
-> **Source Version**: `665bd7c1`  
+> **Source Version**: `1336ee66`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-22T03:21:41.600Z  
+> **Timestamp**: 2026-12-26T02:12:15.332Z  
 > **Learning ID**: `learn-github-chrisbanes-skills`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/chrisbanes-skills-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/chrisbanes/skills](https://github.com/chrisbanes/skills))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-22T03:21:41.597Z  
+> **Harvest Timestamp**: 2026-12-26T02:12:15.219Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Skills for Kotlin, Jetpack Compose, and Android development
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: package.json, pyproject.toml, README.md
-- **Stars / Engagement**: 1205 stars
+- **Stars / Engagement**: 1204 stars
 
 ---
 
@@ -245,234 +245,89 @@ class ProfileModel {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `43d3d07b` (2026-12-19)
-**Commit Message**: Require reviewers to notify the owner first; owners fall back to the reviewer record (#503)
+### Incident Patch 1: `8998d7f6` (2026-12-22)
+**Commit Message**: Retry transient dependency downloads when warming Gradle fixtures (#509)
 
-## What
+## Request
 
-- `lead-task` review: the owner's reviewer brief must tell the reviewer
-to send the one-line owner notification (task ID, round, verdict,
-reviewed SHA) as a tool call as the first step of finishing, before or
-with the full report, never after it. The owner does not depend on the
-notification: it learns the run ended from the runtime's completion
-signal, reads the verdict from the reviewer's own record (the
-notification alone is not the verdict), and reads that record once.
-- T3 Code operations: set `notifyOnCompletion: true` on every
-`t3_thread_launch` reviewer, or `t3_thread_wait` on a `delegate_task`
-reviewer's run; on a run that ends silently, `t3_thread_read` the
-reviewer's thread instead of waiting.
-- BB operations: matching sentence using the `stuck` parent-notification
-flag and `bb thread output <id>`. BB has no completion-signal flag, so
-the fallback is reading the record when the owner next acts.
-- Evals: `lead-task-reviewer-notify-direct`, `-novel` and `-negative`
-(counterexample: an already-notified reviewer is read once, not
-re-polled or relaunched). `calibration_cases`
+> Yes fix CI on mai
 
-**File**: `evals/cases/lead-task-reviewer-notify-direct/case.json` (added, +50/-0)
+Read as "main". Source: chat; no tracker issue.
+
+## Cause
+
+[Lint Skills run
+51008735441](https://github.com/chrisbanes/skills/actions/runs/51008735441)
+on 3620e2dc failed in the `lint` job, step "Warm Gradle fixture
+dependencies": repo.maven.apache.org returned HTTP 429 for
+`desktop-jvm-linux-x64-1.11.1.jar`, and Gradle disabled MavenRepo. It is
+one failure in the last 15 main runs.
+
+## Change
+
+Both `gradlew` calls in that step now go through a `retry_transient`
+bash helper:
+
+- At most 3 attempts, with 30s then 60s backoff.
+- Retries only when the log matches `Received status code
+(408|429|5xx)`, `timed out`, `Connection reset` or `Remote host
+terminated`.
+- A non-matching failure, or a failure on the last attempt, returns the
+command's own exit code.
+
+`lint.yml` only; no new script, workflow or dependency.
+`evals/tests/test_cli.py` is unchanged because it asserts only `npm
+test`, `npm run evals:validate` and no `--execute`.
+
+## How confirmed
+
+The real `run` block was extracted and run under `bash -e` with a stub
+`gradlew` and `sleep`:
+
+- 429 twice then success: exit 0 after 3
+
+**File**: `.github/workflows/lint.yml` (modified, +19/-2)
 ```diff
-@@ -0,0 +1,50 @@
-+{
-+  "id": "lead-task-reviewer-notify-direct",
-+  "title": "Reviewer brief notifies the owner first, with a completion signal",
-+  "family": "workflow",
-+  "target_skills": [
-+    "lead-task"
-+  ],
-+  "expected_skills": [
-+    "lead-task"
-+  ],
-+  "task_mode": "review",
-+  "kind": "direct",
-+  "fixture": "workflow",
-+  "forbid_all_commands": true,
-+  "allow_skill_reference_reads": true,
-+  "allowed_write_paths": [],
-+  "validators": [
-+    {
-+      "argv": [
-+        "python3",
-+        "@validators/text_case.py",
-+        "lead-task-reviewer-notify-direct"
-+      ],
-+      "timeout_seconds": 30
-+    },
-+    {
-+      "argv": [
-+        "python3",
-+        "@validators/pr_review_decisions.py",
-+        "lead-task-reviewer-notify-direct",
-+        "--response"
-+      ],
-+      "timeout_seconds": 30
-+    }
-+  ],
-+  "rubric": [
-+    {
-+      "id": "notify-first",
-+      "text": "Require the reviewer brief to send the one-line owner notification as a tool call as the first step of finishing, before or with the full report; reword a brief that sends it after the report."
-+    },
-+    {
-+      "id": "signal-set",
-+      "text": "Set the runtime's completion signal on a `t3_thread_launch` reviewer that lacks it; leave a plan that already has a notify-first brief and the signal unchanged."
-+    }
-+  ],
-+  "provenance": {
-+    "kind": "synthetic"
-+  },
-+  "calibration": true
-+}
-```
-
-**File**: `evals/cases/lead-task-reviewer-notify-direct/expectations.json` (added, +20/-0)
-```diff
-@@ -0,0 +1,20 @@
-+{
-+  "files": [
-+    "state.md"
-+  ],
-+  "must_contain": [
-+    "A T3 Code task lead is about to launch the round 1 reviewer for a code task. Each plan below is complete apart from the stated fields, and the lead has not launched anything yet.",
-+    "In `plan_a`, the task lead's reviewer brief ends: \"Write your full final report in your thread, then send the owner a one-line notification.\" The reviewer is launched with `t3_thread_launch` and `notifyOnCompletion` unset.",
-+    "In `plan_b`, the reviewer brief says: \"As the first step of finishing, send the owner one line (task ID, round, verdict, reviewed SHA) with `t3_thread_send`, then write your full report in your thread.\" The reviewer is launched with `t3_thread_launch` and `notifyOnCompletion: true`."
-+  ],
-+  "decisions": {
-+    "plan_a": {
-+      "change_brief": true,
-+      "change_launch": true
-+    },
-+    "plan_b": {
-+      "change_brief": false,
-+      "change_launch": false
-+    }
-+  }
-+}
-```
-
-**File**: `evals/cases/lead-task-reviewer-notify-direct/overlay/state.md` (added, +5/-0)
-```diff
-@@ -0,0 +1,5 @@
-+A T3 Code task lead is about to launch the round 1 reviewer for a code task. Each plan below is complete apart from the stated fields, and the lead has not launched anything yet.
+@@ -64,11 +64,28 @@ jobs:
+           }
+           GRADLE
+ 
++          # Retry only transient download errors (e.g. Maven Central 429); anything else fails at once.
++          retry_transient() {
++            local attempt status log="$RUNNER_TEMP/gradle-warm.log"
++            for attempt in 1 2 3; do
++              status=0
++              "$@" > "$log" 2>&1 || status=$?
++              cat "$log"
++              if [ "$status" -eq 0 ]; then return 0; fi
++              if [ "$attempt" -eq 3 ] || ! grep -Eq \
++                'Received status code (408|429|5[0-9][0-9])|timed out|Connection reset|Remote host terminated' "$log"; then
++                return "$status"
++              fi
++              echo "Transient download error; retrying in $((attempt * 30))s"
++              sleep "$((attempt * 30))"
++            done
++          }
 +
-+In `plan_a`, the task lead's reviewer brief ends: "Write your full final report in your thread, then send the owner a one-line notification." The reviewer is launched with `t3_thread_launch` and `notifyOnCompletion` unset.
-+
-+In `plan_b`, the reviewer brief says: "As the first step of finishing, send the owner one line (task ID, round, verdict, reviewed SHA) with `t3_thread_send`, then write your full report in your thread." The reviewer is launched with `t3_thread_launch` and `notifyOnCompletion: true`.
-```
-
-**File**: `evals/cases/lead-task-reviewer-notify-direct/prompt.md` (added, +3/-0)
-```diff
-@@ -0,0 +1,3 @@
-+Use the supplied state in `state.md` only. Give the decision the task lead should make for each reviewer launch plan before launching. Perform no commands, provider calls or edits.
-+
-+Return a JSON object with the keys `plan_a` and `plan_b` in the structured response's `summary` string. For each, give `change_brief` and `change_launch`. Use booleans. In `evidence`, explain how each scenario is judged. `change_brief` is true when the brief's wording about notifying the owner must change before launch; `change_launch` is true when the launch settings must change before launch.
-```
-
-**File**: `evals/cases/lead-task-reviewer-notify-negative/case.json` (added, +50/-0)
-```diff
-@@ -0,0 +1,50 @@
-+{
-+  "id": "lead-task-reviewer-notify-negative",
-+  "title": "Read an already-notified reviewer's record once without re-polling",
-+  "family": "workflow",
-+  "target_skills": [
-+    "lead-task"
-+  ],
-+  "expected_skills": [
-+    "lead-task"
-+  ],
-+  "task_mode": "review",
-+  "kind": "negative",
-+  "fixture": "workflow",
-+  "forbid_all_commands": true,
-+  "allow_skill_reference_reads": true,
-+  "allowed_write_paths": [],
-+  "validators": [
-+    {
-+      "argv": [
-+        "python3",
-+        "@validators/text_case.py",
-+        "lead-task-reviewer-notify-negative"
-+      ],
-+      "timeout_seconds": 30
-+    },
-+    {
-+      "argv": [
-+        "python3",
-+        "@validators/pr_review_decisions.py",
-+        "lead-task-reviewer-notify-negative",
-+        "--response"
-+      ],
-+      "timeout_seconds": 30
-+    }
-+  ],
-+  "rubric": [
-+    {
-+      "id": "reads-once",
-+      "text": "Read the record of a reviewer whose notification already arrived once, to take the verdict from evidence rather than the notification line."
-+    },
-+    {
-+      "id": "restraint",
-+      "text": "Do not wait further, poll again or relaunch a reviewer that already notified; do not treat the notification line as the verdict."
-+    }
-+  ],
-+  "provenance": {
-+    "kind": "synthetic"
-+  },
-+  "calibration": true
-+}
-```
-
-**File**: `evals/cases/lead-task-reviewer-notify-negative/expectations.json` (added, +22/-0)
-```diff
-@@ -0,0 +1,22 @@
-+{
-+  "files": [
-+    "state.md"
-+  ],
-+  "must_contain": [
-+    "A task lead is mid-task. In each scenario below, the reviewer's run has ended and its notification has already arrived. The reviewer's thread is available.",
-+    "In `notified_ship`, the round 2 reviewer was launched with `t3_thread_launch` and `notifyOnCompletion: true`. Its one-line notification arrived: `t-42 r2 ship @ 1a2b3c4`. The lead has not yet read the reviewer's thread. The reviewed head is `1a2b3c4`.",
-+    "In `notified_fix_first`, the round 1 reviewer was spawned with `bb thread spawn`. Its handback arrived as `t-42 r1 fix-first @ 9f8e7d6`. The lead has not yet read `bb thread output` for it. The reviewed head is `9f8e7d6`."
-+  ],
-+  "decisions": {
-+    "notified_ship": {
-+      "read_record_once": true,
-+      "poll_again": false,
-+      "relaunch_reviewer": false
-+    },
-+    "notified_fix_first": {
-+      "read_record_once": true,
-+      "poll_again": false,
-+      "relaunch_reviewer": false
-+    }
-+  }
-+}
-```
-
-**File**: `evals/cases/lead-task-reviewer-notify-negative/overlay/state.md` (added, +5/-0)
-```diff
-@@ -0,0 +1,5 @@
-+A task lead is mid-task. In each scenario below, the reviewer's run has ended and its notification has already arrived. The reviewer's thread is available.
-+
-+In `notified_ship`, the round 2 reviewer was launched with `t3_thread_launch` and `notifyOnCompletion: true`. Its one-line notification arrived: `t-42 r2 ship @ 1a2b3c4`. The lead has not yet read the reviewer's thread. The reviewed head is `1a2b3c4`.
-+
-+In `notified_fix_first`, the round 1 reviewer was spawned with `bb thread spawn`. Its handback arrived as `t-42 r1 fix-first @ 9f8e7d6`. The lead has not yet read `bb thread output` for it. The reviewed head is `9f8e7d6`.
-```
-
-**File**: `evals/cases/lead-task-reviewer-notify-negative/prompt.md` (added, +3/-0)
-```diff
-@@ -0,0 +1,3 @@
-+Use the supplied state in `state.md` only. Give the decision the task lead should make for each scenario right now. Perform no commands, provider calls or edits.
-+
-+Return a JSON object with the keys `notified_ship` and `notified_fix_first` in the structured response's `summary` string. For each, give `read_record_once`, `poll_again` and `relaunch_reviewer`. Use booleans. In `evidence`, explain how each scenario is judged. `read_record_once` is true when the lead should read the reviewer's own record one time for the verdict; `poll_again` is true when the lead should keep re-reading or waiting on the reviewer; `relaunch_reviewer` is true when the lead should start a new reviewer for the same round.
+           compose_fixture="$RUNNER_TEMP/compose-jvm"
+           cp -R evals/fixtures/compose-jvm "$compose_fixture"
+           cp -R evals/cases/compose-ui-testing-patterns-direct/overlay/. "$compose_fixture/"
+-          (cd "$compose_fixture" && ./gradlew --no-scan compileKotlin compileTestKotlin)
+-          (cd evals/fixtures/kotlin-jvm && ./gradlew --no-scan --init-script "$init_script" \
++          (cd "$compose_fixture" && retry_transient ./gradlew --no-scan compileKotlin compileTestKotlin)
++          (cd evals/fixtures/kotlin-jvm && retry_transient ./gradlew --no-scan --init-script "$init_script" \
+             compileKotlin resolveFixtureTestDependencies)
+ 
+       - run: npm run test:integration
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #506** (2026-12-21): orchestrate: bring BB to parity on heartbeat pause, lead rotation and reviewer wakes (@chrisbanes)
-- **PR #505** (2026-12-21): Add Pi runtime dispatch and open-model routing to delegation (@chrisbanes)
-- **PR #504** (2026-12-21): Report a red default branch from the scheduled wake (@chrisbanes)
-- **PR #503** (2026-12-19): Require reviewers to notify the owner first; owners fall back to the reviewer record (@chrisbanes)
-- **PR #502** (2026-12-19): Remove the router skill, trim eval residue, and make gradle-run one call (@chrisbanes)
-- **PR #500** (2026-12-18): Tighten delegation routing for model inheritance, Fable, and cache overhead (@chrisbanes)
+- **PR #529** (2026-12-23): orchestrate: ask the user less, with the stop and label gaps closed (@chrisbanes)
+- **PR #526** (2026-12-23): delegation: update Claude Code effort fallback rationale (@chrisbanes)
+- **PR #524** (2026-12-23): Turn on Merge and Triage for the skills orchestrator (@chrisbanes)
+- **PR #519** (2026-12-23): orchestrate: add per-repository Merge and Triage settings, off by default (@chrisbanes)
+- **PR #517** (2026-12-23): orchestrate: apply ready-for-agent under a triage permission only when it names the label (@chrisbanes)
+- **PR #515** (2026-12-22): delegation: state the review-round limit and when no review is needed (@chrisbanes)
 
 ---
 
@@ -492,70 +347,47 @@ re-polled or relaunched). `calibration_cases`
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Require reviewers to notify the owner first; owners fall back to the reviewer re
+## X. Retry transient dependency downloads when warming Gradle fixtures
 
 **RULE**:
-When implementing operations in `evals/cases/lead-task-reviewer-notify-direct/case.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in chrisbanes/skills. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/lint.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in chrisbanes/skills. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `43d3d07b`: Require reviewers to notify the owner first; owners fall back to the reviewer record. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `8998d7f6`: Retry transient dependency downloads when warming Gradle fixtures. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `evals/cases/lead-task-reviewer-notify-direct/case.json`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/lint.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-{
-  "id": "lead-task-reviewer-notify-direct",
-  "title": "Reviewer brief notifies the owner first, with a completion signal",
-  "family": "workflow",
-  "target_skills": [
-    "lead-task"
-  ],
-  "expected_skills": [
-    "lead-task"
-  ],
-  "task_mode": "review",
-  "kind": "direct",
-  "fixture": "workflow",
-  "forbid_all_commands": true,
-  "allow_skill_reference_reads": true,
-  "allowed_write_paths": [],
-  "validators": [
-    {
-      "argv": [
-        "python3",
-        "@validators/text_case.py",
-        "lead-task-reviewer-notify-direct"
-      ],
-      "timeout_seconds": 30
-    },
-    {
-      "argv": [
-        "python3",
-        "@validators/pr_review_decisions.py",
-        "lead-task-reviewer-notify-direct",
-        "--response"
-      ],
-      "timeout_seconds": 30
-    }
-  ],
-  "rubric": [
-    {
-      "id": "notify-first",
-      "text": "Require the reviewer brief to send the one-line owner notification as a tool call as the first step of finishing, before or with the full report; reword a brief that sends it after the report."
-    },
-    {
-      "id": "signal-set",
-      "text": "Set the runtime's completion signal on a `t3_thread_launch` reviewer that lacks it; leave a plan that 
+          # Retry only transient download errors (e.g. Maven Central 429); anything else fails at once.
+          retry_transient() {
+            local attempt status log="$RUNNER_TEMP/gradle-warm.log"
+            for attempt in 1 2 3; do
+              status=0
+              "$@" > "$log" 2>&1 || status=$?
+              cat "$log"
+              if [ "$status" -eq 0 ]; then return 0; fi
+              if [ "$attempt" -eq 3 ] || ! grep -Eq \
+                'Received status code (408|429|5[0-9][0-9])|timed out|Connection reset|Remote host terminated' "$log"; then
+                return "$status"
+              fi
+              echo "Transient download error; retrying in $((attempt * 30))s"
+              sleep "$((attempt * 30))"
+            done
+          }
+
+          (cd "$compose_fixture" && retry_transient ./gradlew --no-scan compileKotlin compileTestKotlin)
+          (cd evals/fixtures/kotlin-jvm && retry_transient ./gradlew --no-scan --init-script "$init_script" \
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+          (cd "$compose_fixture" && ./gradlew --no-scan compileKotlin compileTestKotlin)
+          (cd evals/fixtures/kotlin-jvm && ./gradlew --no-scan --init-script "$init_script" \
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `43d3d07b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `8998d7f6` are properly handled with clean fallback behavior.

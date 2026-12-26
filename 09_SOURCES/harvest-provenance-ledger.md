@@ -21957,3 +21957,4 @@ Every entry in this ledger must capture:
 | `learn-github-greptimeteam-greptimedb` | `https://github.com/GreptimeTeam/greptimedb` | `cdb8bc03` | Multi-dimensional audit evidence | 2026-12-26T01:40:36.850Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `d954a592` | Multi-dimensional audit evidence | 2026-12-26T01:40:38.493Z |
 | `learn-github-ydb-platform-ydb` | `https://github.com/ydb-platform/ydb` | `39c1025b` | Multi-dimensional audit evidence | 2026-12-26T01:56:38.553Z |
+| `learn-github-chrisbanes-skills` | `https://github.com/chrisbanes/skills` | `1336ee66` | Multi-dimensional audit evidence | 2026-12-26T02:12:17.608Z |

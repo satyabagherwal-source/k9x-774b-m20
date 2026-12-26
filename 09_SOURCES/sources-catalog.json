@@ -8873,10 +8873,10 @@
     "repository": "chrisbanes/skills",
     "platform": "github",
     "sourceUrl": "https://github.com/chrisbanes/skills",
-    "sourceVersion": "665bd7c1",
+    "sourceVersion": "1336ee66",
     "license": "Apache-2.0",
-    "contentHash": "908358e4e9835e2afe8775e8b2e0f20a7e50ef6550c7241b7d9636cc01ad99f4",
-    "lastHarvestedAt": "2026-12-22T03:21:44.154Z",
+    "contentHash": "2bc147771bb31fd6a6632b1fbcf115a2c3cdfaa9c317205a37d726173c4fe8ca",
+    "lastHarvestedAt": "2026-12-26T02:12:17.608Z",
     "learningId": "learn-github-chrisbanes-skills"
   },
   "joreilly-confetti": {
