@@ -2,12 +2,12 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-26T22:09:49.255Z",
+  "updated_at": "2026-12-26T23:21:27.692Z",
   "statistics": {
-    "total_nodes": 1252,
+    "total_nodes": 1253,
     "total_edges": 440,
     "domain_distribution": {
-      "D": 591,
+      "D": 592,
       "M": 1,
       "H": 339,
       "J": 43,
@@ -27912,6 +27912,28 @@
       ],
       "created_at": "2026-12-26T22:09:49.255Z",
       "updated_at": "2026-12-26T22:09:49.255Z"
+    },
+    "DOM-D-8045AACC": {
+      "id": "DOM-D-8045AACC",
+      "domain": "D",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Forensic Learning Record (Deep Inspection): NucleoidAI/Nucleoid",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  \n> **Source**: github ([https://github.com/Nucleo -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  \n> **Source**: github ([https://github.com/Nucleo",
+      "confidence": 0.6,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://nucleoidai-nucleoid/nucleoidai-nucleoid-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-26T23:20:49.061Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (nucleoidai-nucleoid)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "D",
+        "Research & Knowledge Intelligence"
+      ],
+      "created_at": "2026-12-26T23:21:27.692Z",
+      "updated_at": "2026-12-26T23:21:27.692Z"
     }
   },
   "edges": [

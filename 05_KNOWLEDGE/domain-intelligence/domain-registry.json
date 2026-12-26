@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-26T23:05:45.595Z",
-  "total_records": 4868,
+  "last_updated": "2026-12-26T23:21:30.334Z",
+  "total_records": 4871,
   "domains": {
     "A": {
       "total": 62,
@@ -151,7 +151,7 @@
       ]
     },
     "D": {
-      "total": 1559,
+      "total": 1560,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1711,7 +1711,8 @@
         "domain_intelligence-research-knowledge-intelligence-telegrammessenger-tinyasr-core-invariants",
         "DOM-D-8D5A0191",
         "domain_intelligence-research-knowledge-intelligence-hf-telegrammessenger-tinyasr-learnings-core-inva",
-        "DOM-D-B5AB2259"
+        "DOM-D-B5AB2259",
+        "DOM-D-8045AACC"
       ]
     },
     "E": {
@@ -4425,7 +4426,7 @@
       ]
     },
     "K": {
-      "total": 413,
+      "total": 415,
       "record_ids": [
         "DOM-K-353B93D6",
         "DOM-K-76C43650",
@@ -4839,7 +4840,9 @@
         "domain_intelligence-quality-verification-intelligence-openreplay-openreplay-core-invariants",
         "domain_intelligence-quality-verification-intelligence-openreplay-openreplay-learnings-core-invariant",
         "domain_intelligence-quality-verification-intelligence-vasu-devs-justhireme-core-invariants",
-        "domain_intelligence-quality-verification-intelligence-vasu-devs-justhireme-learnings-core-invariants"
+        "domain_intelligence-quality-verification-intelligence-vasu-devs-justhireme-learnings-core-invariants",
+        "domain_intelligence-quality-verification-intelligence-gitoxidelabs-gitoxide-core-invariants",
+        "domain_intelligence-quality-verification-intelligence-gitoxidelabs-gitoxide-learnings-core-invariant"
       ]
     },
     "L": {
@@ -12978,8 +12981,8 @@
       "title": "Research & Knowledge Intelligence: DavidAU/Qwen3.8-27B-TURBO-Fable-Cold-Fusion-735-882-Heretic-Uncensored-NEO-CODER-MAX-MTP-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-davidau-qwen3-8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-co.md",
       "repository": "DavidAU/Qwen3.8-27B-TURBO-Fable-Cold-Fusion-735-882-Heretic-Uncensored-NEO-CODER-MAX-MTP-GGUF",
-      "content_hash": "758a0e29b3d76731ac8c75f8e4244e857b4b4024d3d3aa4dc2cbcc77ae31a33c",
-      "created_at": "2026-12-24T02:52:58.589Z"
+      "content_hash": "8e112f6103cfead47e0a3bd18a3abe1703bd0856d873378052f467db9060c833",
+      "created_at": "2026-12-26T23:19:35.557Z"
     },
     "domain_intelligence-technical-construction-intelligence-karakeep-app-karakeep-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-karakeep-app-karakeep-core-invariants",
@@ -12996,8 +12999,8 @@
       "title": "Research & Knowledge Intelligence: hf-davidau-qwen3.8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-coder-max-mtp-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-davidau-qwen3-8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-co.md",
       "repository": "hf-davidau-qwen3.8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-coder-max-mtp-gguf-learnings",
-      "content_hash": "81f29e2a9022cdb27dce9d6d3708690d8717552f75d057b27f16d9fc16f2ebae",
-      "created_at": "2026-12-24T02:53:15.569Z"
+      "content_hash": "ad8a019aa111817be5b44b64d2f113f68ac7566d79f5b374fbea17baf670f7cb",
+      "created_at": "2026-12-26T23:20:48.623Z"
     },
     "domain_intelligence-technical-construction-intelligence-karakeep-app-karakeep-learnings-core-invaria": {
       "record_id": "domain_intelligence-technical-construction-intelligence-karakeep-app-karakeep-learnings-core-invaria",
@@ -18631,8 +18634,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "4523ef70039d3a0e86869c0e1182bd3b2ad542064ca9036751e0978d2448c1d2",
-      "created_at": "2026-12-26T18:37:44.936Z"
+      "content_hash": "44442f86e1da791fd03f42dafd80347b472d57be2dff492c09c2a2c0ccd26cc8",
+      "created_at": "2026-12-26T23:20:41.893Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -18691,8 +18694,8 @@
       "title": "Technical Construction Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-learnings-technical-construction-intelligence-nucleoidai-nuc.md",
       "repository": "nucleoidai-nucleoid-learnings",
-      "content_hash": "5098512e2908c6396550d08a55096edfea1ad165a581b633111633390bfe2e35",
-      "created_at": "2026-12-26T18:37:53.640Z"
+      "content_hash": "07160e1aa13fe105ab0fd3a6bb64d3f8f545143cce5142928f7c26d282990ca2",
+      "created_at": "2026-12-26T23:21:30.334Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp",
@@ -88649,6 +88652,66 @@
       "repository": "vasu-devs-justhireme-learnings",
       "content_hash": "12758eb15cf19482e24a1afc5cb2d54d2d4f086191d12e21b8a612cb665751e2",
       "created_at": "2026-12-26T22:51:40.317Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-gitoxidelabs-gitoxide-core-invariants": {
+      "record_id": "domain_intelligence-quality-verification-intelligence-gitoxidelabs-gitoxide-core-invariants",
+      "domain_letter": "K",
+      "title": "Quality & Verification Intelligence: GitoxideLabs/gitoxide Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-gitoxidelabs-gitoxide-quality-verification-intelligence-gitoxidelabs-gitoxide-co.md",
+      "repository": "GitoxideLabs/gitoxide",
+      "content_hash": "2216efab52d5d50bbc8f82b7757050301c0d68887f02598ce93a58e9bf13f872",
+      "created_at": "2026-12-26T23:19:52.069Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-gitoxidelabs-gitoxide-learnings-core-invariant": {
+      "record_id": "domain_intelligence-quality-verification-intelligence-gitoxidelabs-gitoxide-learnings-core-invariant",
+      "domain_letter": "K",
+      "title": "Quality & Verification Intelligence: gitoxidelabs-gitoxide-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-gitoxidelabs-gitoxide-learnings-quality-verification-intelligence-gitoxidelabs-g.md",
+      "repository": "gitoxidelabs-gitoxide-learnings",
+      "content_hash": "d562199170ab994181b10560650c7969d5206c1b085e04aa063d474964ff660b",
+      "created_at": "2026-12-26T23:20:47.062Z"
+    },
+    "DOM-D-8045AACC": {
+      "record_id": "DOM-D-8045AACC",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): NucleoidAI/Nucleoid",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  \n> **Source**: github ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  \n> **Source Version**: `a8dafe8f`  \n> **License**: Apache-2.0  \n> **Synthesized By**: zero-clone-struct",
+      "content_hash": "105fad9a447aad98b9fdf0a6441f2c8d1feb7e49c17c7e041c7ad6022847c62b",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  \n> **Source**: github ([https://github.com/Nucleo -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  \n> **Source**: github ([https://github.com/Nucleo",
+      "provenance": {
+        "source_uri": "project://nucleoidai-nucleoid/nucleoidai-nucleoid-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-26T23:20:49.061Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (nucleoidai-nucleoid)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of nucleoidai-nucleoid"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-26T23:21:27.514Z"
     }
   }
 }

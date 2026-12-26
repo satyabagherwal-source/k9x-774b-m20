@@ -645,8 +645,8 @@
     "sourceUrl": "https://huggingface.co/DavidAU/Qwen3.8-27B-TURBO-Fable-Cold-Fusion-735-882-Heretic-Uncensored-NEO-CODER-MAX-MTP-GGUF",
     "sourceVersion": "hf-davidau-qwen3.8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-coder-max-mtp-gguf",
     "license": "Open-Source",
-    "contentHash": "273e3b8f6a4ad3fb57ea89bf6ef8ed64dc0c2d0cf27355335c2cd67af6e3e7e5",
-    "lastHarvestedAt": "2026-12-24T02:52:58.104Z",
+    "contentHash": "aae9a1be3b4568c919193c4dfb1e1b8a32c28dbb494ac78dc3d480fc47e7ea65",
+    "lastHarvestedAt": "2026-12-26T23:19:35.073Z",
     "learningId": "learn-huggingface-davidau-qwen3-8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-coder-max-mtp-gguf"
   },
   "hf-canberkkkkkk-ema-lightning": {
@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "438985a8",
+    "sourceVersion": "a8dafe8f",
     "license": "Apache-2.0",
-    "contentHash": "9724e78b52b2f4b5a504229861ca8a185043889c82284c2673f9555b0d3f043f",
-    "lastHarvestedAt": "2026-12-26T18:37:44.058Z",
+    "contentHash": "7cea83ea185070482a892e148fa6a04e0bb80507b06b64a09d8ea44be2bf1ea1",
+    "lastHarvestedAt": "2026-12-26T23:20:41.431Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -4043,10 +4043,10 @@
     "repository": "GitoxideLabs/gitoxide",
     "platform": "github",
     "sourceUrl": "https://github.com/GitoxideLabs/gitoxide",
-    "sourceVersion": "47eca4ec",
+    "sourceVersion": "5fde4452",
     "license": "Apache-2.0",
-    "contentHash": "701a4a060596237a476bd6170fa44c2df7e12889fe3537f191d67edfc8f1ed23",
-    "lastHarvestedAt": "2026-12-26T01:28:31.940Z",
+    "contentHash": "2862a5125f45a733330ed3415aeba80199403b1d0b3cc3a0a37379d8e02be3f4",
+    "lastHarvestedAt": "2026-12-26T23:19:51.116Z",
     "learningId": "learn-github-gitoxidelabs-gitoxide"
   },
   "devhubapp-devhub": {

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-26T23:05:45.100Z",
+  "last_updated": "2026-12-26T23:20:48.016Z",
   "directives": [
     {
       "id": "CD-001",
@@ -194242,6 +194242,35 @@
       "source_repo": "skyhook-io-radar",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-4A2F82-require-k8s-ui-1-25-1-in-radar-app-the-v.md",
+      "staged_date": "2026-12-26"
+    },
+    {
+      "id": "CD-M03K",
+      "directive_title": "Let `gix-reqwest tests pass` be a required check instead",
+      "source_repo": "gitoxidelabs-gitoxide-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-M03K-let-gix-reqwest-tests-pass-be-a-required-check-instead.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-26",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-REV-8096CC",
+      "directive_title": "Let `gix-reqwest tests pass` be a required check instead",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "gitoxidelabs-gitoxide",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-8096CC-let-gix-reqwest-tests-pass-be-a-required.md",
+      "staged_date": "2026-12-26"
+    },
+    {
+      "id": "CD-REV-3B23DC",
+      "directive_title": "Forensic Learning Record (Deep Inspection): DavidAU/Qwen3.8-27B-TURBO-Fable-Cold-Fusion-735-882-Heretic-Uncensored-NEO-CODER-MAX-MTP-GGUF",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "hf-davidau-qwen3.8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-coder-max-mtp-gguf",
+      "domain_letter": "M",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-3B23DC-forensic-learning-record-deep-inspection.md",
       "staged_date": "2026-12-26"
     }
   ]

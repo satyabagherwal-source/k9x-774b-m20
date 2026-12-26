@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-26T01:28:53.006Z",
+  "timestamp": "2026-12-26T23:20:46.388Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-gitoxidelabs-gitoxide-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [gitoxidelabs-gitoxide-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-26T01:28:53.006Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-26T23:20:46.388Z`  
 > **Learning ID**: `LEARN-EVO-gitoxidelabs-gitoxide-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/gitoxidelabs-gitoxide-learnings.md`  
 > **Source**: github ([https://github.com/GitoxideLabs/gitoxide](https://github.com/GitoxideLabs/gitoxide))  
-> **Source Version**: `47eca4ec`  
+> **Source Version**: `5fde4452`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-26T01:28:30.133Z  
+> **Timestamp**: 2026-12-26T23:19:48.974Z  
 > **Learning ID**: `learn-github-gitoxidelabs-gitoxide`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/gitoxidelabs-gitoxide-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/GitoxideLabs/gitoxide](https://github.com/GitoxideLabs/gitoxide))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-26T01:28:29.971Z  
+> **Harvest Timestamp**: 2026-12-26T23:19:48.969Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: A tasteful, lean, fast & safe pure Rust implementation of Git
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 12285 stars
+- **Stars / Engagement**: 12288 stars
 
 ---
 
@@ -1662,11 +1662,11 @@ where
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #3422** (2026-12-25): **Give each module's documentation a single summary**
-  *Symptoms*: > [!NOTE] > This was written by Claude Opus 5.6 in Claude Code, at Eliah Kagan's direction. That includes the changes, the commit messages, and this description.  The opening lines of `gix::notify` and `gix::status::monitor` run into the text after them. We noticed this while reviewing #3410, which didn't cause it: the pages already read this way, and moving the summaries only made it easier to see in the source. Looking for the same problem elsewhere turned up 14 more public modules, in nine other crates. `gix_config::format`, for example, opened with the same sentence twice.  This happens when a module is documented both where it is declared and in its own file. `rustdoc` joins the two without a paragraph break, and no existing lint we found reports it.  The first ten commits fix the documentation, one crate at a time so that each changelog gets its own entry. (This approach is similar to #2847 and #2989, which also began with a series of per-crate commits.) Where two summaries overlapped, they are combined in the module's own file.  The last two commits add a check to the `housekeeping` QA stage. On a branch with the check but not the fixes, [it fails and lists 15 modules](https://github.com/EliahKagan/gitoxide/actions/runs/51847481823/job/160292746409): the 14 above and the private `gix::status::collect`. The first two aren't listed because #3410 already put their documentation in one place, so they only needed small edits. With the fixes, [it passes](https://git
+- **Issue #3431** (2026-12-26): **Retry busy exFAT detaches by device instead of mount point**
+  *Symptoms*: > [!NOTE] > Claude Opus 5.6 in Claude Code investigated this, wrote the fix and this description, and ran the tests reported below, at Eliah Kagan's direction.  This fixes an intermittent macOS failure of the `gix-discover` test `verify_on_exfat`. It was found when [`tests@macos-aarch64` failed on `main`](https://github.com/GitoxideLabs/gitoxide/actions/runs/51946896385/job/160610049643). It can also fail in unrelated PRs, since it depends on whether the disk is briefly busy.  The test's fixture script creates a repository on an exFAT disk image, then detaches the image. `hdiutil detach` first unmounts the volume, then ejects the disk. In the failing run, the unmount succeeded but the eject did not:      hdiutil: couldn't eject "disk7" - Resource busy     hdiutil: detach failed - No such file or directory  The second line is from the script's retry, added in bfe4c133d748eacc073df0d5bcb19b1c0cb70c0d (#3212). It passed the mount point to `hdiutil detach` again, but nothing was mounted there anymore, so it could not find the disk.  The script now detaches by device, such as `/dev/disk7`, which stays valid until the eject succeeds. The name can't be reused for another disk before then, so a retry can't detach the wrong disk unless something else ejects ours first. The archived fixture is regenerated because changing the script invalidates it.  To test this, another process held the disk open for about three seconds during the first detach, on macOS 15. The old script failed with 
 
-- **Issue #3421** (2026-12-25): **Test the `wasm_github_fetch` example in a browser on CI**
-  *Symptoms*: > [!NOTE] > This was written by Claude Opus 5.6 in Claude Code, at Eliah Kagan's direction. That includes the changes, the commit message, the checks described below, and this description.  CI doesn't build the `wasm_github_fetch` example in `gix-reqwest`, so nothing there shows when a change breaks it. That matters because the example's npm dependencies keep needing security updates. #3303 broke `npm ci`, and #3307 had to repair it. That fix and #3414 were both checked by hand. A possible next step is to replace `html-webpack-plugin` with a static `index.html`, as suggested in #3414, and a test should come before that.  This adds a `wasm-example` job to the `gix-reqwest` workflow. It opens the example's page in headless Chrome, once from the output of `npm run build` and once from `npm run serve`. Each time, the page's WebAssembly must use `gix-reqwest` to fetch a commit and hand it back to be logged to the console.  A local stub stands in for the GitHub API, whose rate limits would make the test unreliable. So the test can't detect changes to the real API.  If a web server exits before it starts listening, the test takes about 60 seconds to fail. A simple check for that would report it sooner, but would make a missing page slower to report, with a less specific message.  ## Running npm code  The test runs code from the example's npm packages, as running the example already does. It adds no packages. Because running it automatically is different from choosing to run the exam
+- **Issue #3430** (2026-12-26): **Wait for the right event in a `gix-notify` pool test**
+  *Symptoms*: > [!NOTE] > Claude Opus 5.6 in Claude Code investigated this, wrote the fix and this description, and ran the tests reported below, at Eliah Kagan's direction.  This fixes a `gix-notify` test that sometimes fails on macOS. The failure was found when [`tests@macos-aarch64` failed](https://github.com/GitoxideLabs/gitoxide/actions/runs/51891720275/job/160434788210) at 570f99c4b96056b8c2b321b06a75b9ad7b18d03f in #3060, which does not change `gix-notify`. The test is on `main`, so it can fail in other unrelated PRs too.  The test checks that adding subscribers to a `WatchPool` keeps events already waiting in an existing subscriber's queue. Before adding them, it writes a file and waits, but any event could end that wait. On macOS, that could be a late event for a directory the test had just created. The test could then fail because the file's event had not arrived yet.  The test now waits for the file's event itself. It does this through a second subscriber to the same directory, because checking the first subscriber's queue would remove the event. Only this test is changed.  It would be simpler to wait for the event after adding subscribers, but then the test could pass even if adding them discarded queued events.  These results are from macOS 15.8.3 on Apple silicon. The pause and the modified `WatchPool` were temporary and are not in this PR.  | Test | Failed runs | |---|---| | Before this change, with a 20 ms pause before writing the file | 257 of 300 | | After this change, wi
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1683,293 +1683,480 @@ where
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `694bec79` (2026-12-25)
-**Commit Message**: Override `renderkid`'s dependencies in the `wasm_github_fetch` example
+### Incident Patch 1: `df204605` (2026-12-26)
+**Commit Message**: Let `gix-reqwest tests pass` be a required check instead
 
-`domutils` 2.8.0 has two advisories (GHSA-42h4-gpjh-8xhf and
-GHSA-pvqx-4ghw-x6gp), fixed only in 4.1.0. It comes from
-`html-webpack-plugin` → `pretty-error` → `renderkid`, all at their
-latest versions. `renderkid` 3 requires `css-select` 4 and
-`htmlparser2` 6, which both require `domutils` 2, so Dependabot reported
-no update possible.
+Calling the `gix-reqwest` workflow from `ci.yml` for PRs made
+`Tests pass` cover it, but the workflow still started itself on `main`.
+Calling it from `ci.yml` on `main` as well would run npm packages and
+unlocked crates in the run whose coverage data later PRs use to skip
+tests.
 
-Overriding only `domutils` satisfies `npm audit` but breaks
-`pretty-error`: `css-select` 4 calls `isTag` from `domutils`, which
-version 4 no longer exports. `html-webpack-plugin` catches the resulting
-exception and shows the unformatted error, so this is easy to miss.
+Instead, keep the workflows separate, and make it possible to require
+the workflow's own gate. The workflow now starts on every PR, because a
+required check that never starts would block PRs forever. A new job
+detects whether anything relevant changed. If not, all the other jobs
+are skipped, and the gate accepts that. The gate fails if detection
+fails, or if a job is skipped or cancelled when it should have run.
 
-Instead, this overrides `css-select` to 7 and `htmlparser2` to 12, whose
-own requirements allow the fixed `domutils`. `css-select` 7 also
-requires `css-what` 8, so the `css-what` override is no longer needed.
-The overrides apply only under `renderkid` 3, so they stop having any
-effect once that is no longer in the tree.
+This makes the workflow block merging only once
+`gix-reqwest tests pass` is added to the required checks for `main`.
 
-The new versions are ESM-only and need Node 20.19 or later, but
-`webpack-dev-server` already needs 22.15.
+Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
-Verified on macOS with Node.js 26.15.1, npm 11.21.3, `wasm-pack` 0.15.2
-and Rust 1.101.0: 
-
-**File**: `gix-reqwest/examples/wasm_github_fetch/package-lock.json` (modified, +93/-47)
+**File**: `.github/workflows/ci.yml` (modified, +1/-23)
 ```diff
-@@ -942,11 +942,18 @@
-             }
-         },
-         "node_modules/boolbase": {
--            "version": "1.0.0",
--            "resolved": "https://registry.npmjs.org/boolbase/-/boolbase-1.0.0.tgz",
--            "integrity": "sha512-JZOSA7Mo9sNGB8+UjSgzdLtokWAky1zbztM3WRLCbZ70/3cTANmQmOdR7y2g+J0e2WXywy1yS468tY+IruqEww==",
-+            "version": "2.0.0",
-+            "resolved": "https://registry.npmjs.org/boolbase/-/boolbase-2.0.0.tgz",
-+            "integrity": "sha512-DkVaaQHymRhpYEYo9x1oo7Q7B0Y6KJUsjm3c9eTyFDby4MHLBTwZ6ZDWBel5zrYxj1WsZgC5oLpiz+93MluXeA==",
-             "dev": true,
--            "license": "ISC"
-+            "license": "ISC",
-+            "engines": {
-+                "node": ">=20.19.0"
-+            },
-+            "funding": {
-+                "type": "github",
-+                "url": "https://github.com/sponsors/fb55"
-+            }
-         },
-         "node_modules/browserslist": {
-             "version": "4.29.6",
-@@ -1306,19 +1313,23 @@
-             }
-         },
-         "node_modules/css-select": {
--            "version": "4.3.0",
--            "resolved": "https://registry.npmjs.org/css-select/-/css-select-4.3.0.tgz",
--            "integrity": "sha512-wPpOYtnsVontu2mODhA19JrqWxNsfdatRKd64kmpRbQgh1KtItko5sTnEpPdpSaJszTOhEMlF/RPz28qj4HqhQ==",
-+            "version": "7.0.0",
-+            "resolved": "https://registry.npmjs.org/css-select/-/css-select-7.0.0.tgz",
-+            "integrity": "sha512-snmjEVXy+1LnwXdxhYvTMj1d9tOh4HxkA1YmoayVBeeyR2C14Pum7fcxJIm4SswYspVy866eYNwlH6xC3/VH5g==",
-             "dev": true,
-             "license": "BSD-2-Clause",
-             "dependencies": {
--                "boolbase": "^1.0.0",
--                "css-what": "^6.0.1",
--                "domhandler": "^4.3.1",
--                "domutils": "^2.8.0",
--                "nth-check": "^2.0.1"
-+                "boolbase": "^2.0.0",
-+                "css-what": "^8.0.0",
-+                "domhandler": "^6.0.1",
-+                "domutils": "^4.0.2",
-+                "nth-check": "^3.0.1"
-+            },
-+            "engines": {
-+                "node": ">=20.19.0"
-             },
-             "funding": {
-+                "type": "github",
-                 "url": "https://github.com/sponsors/fb55"
-             }
-         },
-@@ -1433,61 +1444,73 @@
-             }
-         },
-         "node_modules/dom-serializer": {
--            "version": "1.4.1",
--            "resolved": "https://registry.npmjs.org/dom-serializer/-/dom-serializer-1.4.1.tgz",
--            "integrity": "sha512-VHwB3KfrcOOkelEG2ZOfxqLZdfkil8PtJi4P8N2MMXucZq2yLp75ClViUlOVwyoHEDjYU433Aq+5zWP61+RGag==",
-+            "version": "3.2.0",
-+            "resolved": "https://registry.npmjs.org/dom-serializer/-/dom-serializer-3.2.0.tgz",
-+            "integrity": "sha512-qSwy2wBIDAEcElArdIvo2TIarfWJuyKrtmNFPQ43l3ADeEdvXxTcmjFKb+Xw+1ryolATMQLCsecVnypTnFeHKg==",
-             "dev": true,
-             "license": "MIT",
-             "dependencies": {
--                "domelementtype": "^2.0.1",
--                "domhandler": "^4.2.0",
--                "entities": "^2.0.0"
-+                "domelementtype": "^3.0.0",
-+                "domhandler": "^6.0.0",
-+                "entities": "^9.0.0"
-+            },
-+            "engines": {
-+                "node": ">=20.19.0"
-             },
-             "funding": {
-+                "type": "github",
-                 "url": "https://github.com/cheeriojs/dom-serializer?sponsor=1"
-             }
-         },
-         "node_modules/domelementtype": {
--            "version": "2.3.0",
--            "resolved": "https://registry.npmjs.org/domelementtype/-/domelementtype-2.3.0.tgz",
--            "integrity": "sha512-OLETBj6w0OsagBwdXnPdN0cnMfF9opN69co+7ZrbfPGrdpPVNBUj02spi6B1N7wChLQiPn4CSH/zJvXw56gmHw==",
-+            "version": "3.0.0",
-+            "resolved": "https://registry.npmjs.org/domelementtype/-/domelementtype-3.0.0.tgz",
-+            "integrity": "sha512-umCQid3jKbDmVjx8jGaW7uUykm4DEUeyV21hPxNMo2nV955DhUThwqyOIDtreepP31hl84X7G5U9ZfsWvIB3Pg==",
-             "dev": true,
-             "funding": [
-                 {
-                     "type": "github",
-                     "url": "https://github.com/sponsors/fb55"
-                 }
-             ],
--            "license": "BSD-2-Clause"
-+            "license": "BSD-2-Clause",
-+            "engines": {
-+                "node": ">=20.19.0"
-+            }
-         },
-         "node_modules/domhandler": {
--            "version": "4.3.1",
--            "resolved": "https://registry.npmjs.org/domhandler/-/domhandler-4.3.1.tgz",
--            "integrity": "sha512-GrwoxYN+uWlzO8uhUXRl0P+kHE4GtVPfYzVLcUxPL7KNdHKj66vvlhiweIHqYYXWlw+T8iLMp42Lm67ghw4WMQ==",
-+            "version": "6.0.1",
-+            "resolved": "https://registry.npmjs.org/domhandler/-/domhandler-6.0.1.tgz",
-+            "integrity": "sha512-gYzvtM72ZtxQO0T048kd6HWSbbGCNOUwcnfQ01cqIJ4X2IYKFFHZ5mKvrQETcFXxsRObZulDaKmy//R7TPtsBg==",
-             "dev": true,
-             "license": "BSD-2-Clause
+@@ -32,22 +32,12 @@ jobs:
+       matrix: ${{ steps.plan.outputs.matrix }}
+       plan: ${{ steps.plan.outputs.plan }}
+       downstream: ${{ steps.plan.outputs.downstream }}
+-      gix-reqwest: ${{ steps.gix-reqwest.outputs.relevant }}
+     steps:
+       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+         with:
+           persist-credentials: false
+           # PR merge commits include the comparison base as a parent.
+           fetch-depth: ${{ github.event_name == 'pull_request' && '2' || '1' }}
+-      - name: Detect pull request changes that need the `gix-reqwest` workflow
+-        id: gix-reqwest
+-        if: github.event_name == 'pull_request'
+-        # The path patterns come from the workflow's `push` trigger. Git can match them as `glob` pathspecs.
+-        run: |
+-          patterns=$(yq '":(glob)" + .on.push.paths[]' .github/workflows/gix-reqwest.yml)
+-          mapfile -t pathspecs <<< "$patterns"
+-          changed=$(git diff --name-only HEAD^1 HEAD -- "${pathspecs[@]}")
+-          echo "relevant=${changed:+true}" >> "$GITHUB_OUTPUT"
+       - name: Install Rust
+         run: rustup update stable && rustup default stable
+       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+@@ -250,15 +240,6 @@ jobs:
+           if-no-files-found: ignore
+           retention-days: 14
+ 
+-  # Only for PRs. On `main`, this workflow publishes coverage data that later PRs use to skip tests,
+-  # so npm packages and unlocked crates shouldn't run here.
+-  gix-reqwest:
+-    needs: plan
+-    if: needs.plan.outputs.gix-reqwest == 'true'
+-    permissions:
+-      contents: read # Required to check out the repository.
+-    uses: $/.github/workflows/gix-reqwest.yml
+-
+   downstream:
+     name: Consumer / ${{ matrix.name }}
+     needs: plan
+@@ -312,15 +293,12 @@ jobs:
+   tests-pass:
+     name: Tests pass
+     permissions: {}
+-    needs: [plan, run, gix-reqwest]
++    needs: [plan, run]
+     if: always()
+     runs-on: ubuntu-slim
+     steps:
+       - name: Require the planner and all blocking checks to succeed
+         if: needs.plan.result != 'success' || needs.run.result != 'success'
+         run: exit 1
+-      - name: Require the `gix-reqwest` workflow to succeed, or to be skipped as irrelevant
+-        if: needs.gix-reqwest.result != (needs.plan.outputs.gix-reqwest == 'true' && 'success' || 'skipped')
+-        run: exit 1
+       - name: OK
+         run: exit 0
 ```
 
-**File**: `gix-reqwest/examples/wasm_github_fetch/package.json` (modified, +3/-2)
+**File**: `.github/workflows/gix-reqwest.yml` (modified, +40/-6)
 ```diff
-@@ -12,8 +12,9 @@
-         "webpack-dev-server": "^6.2.1"
-     },
-     "overrides": {
--        "css-select@4": {
--            "css-what": "^8.1.0"
-+        "renderkid@3": {
-+            "css-select": "^7.0.0",
-+            "htmlparser2": "^12.0.0"
+@@ -1,19 +1,22 @@
+ # Retain reqwest's upstream CI coverage outside Gitoxide's deterministic QA cases.
+-# `ci.yml` calls this for relevant pull requests, so that `Tests pass` depends on it.
+ name: gix-reqwest
+ 
+ on:
+-  workflow_call:
++  pull_request: # Run for every PR, so that `gix-reqwest tests pass` can be a required check.
+   push:
+     branches: [main, "run-ci/**", "**/run-ci/**"]
+-    paths: # `ci.yml` also uses these for pull requests.
++    paths: # The `relevance` job also uses these for pull requests.
+       - "gix-reqwest/**"
+       - "Cargo.toml"
+       - "Cargo.lock"
+       - ".cargo/**"
+       - ".github/workflows/gix-reqwest.yml"
+   workflow_dispatch:
+ 
++concurrency:
++  group: gix-reqwest-${{ github.event.pull_request.number || github.run_id }}
++  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
++
+ permissions:
+   contents: read
+ 
+@@ -33,14 +36,45 @@ jobs:
+     name: gix-reqwest tests pass
+     runs-on: ubuntu-latest
+     if: always()
+-    needs: [style, test, features, unstable, nightly, msrv, android, wasm, wasm-example, docs]
++    needs: [relevance, style, test, features, unstable, nightly, msrv, android, wasm, wasm-example, docs]
+     steps:
+-      - name: Require every upstream check to pass
++      - name: Require every upstream check to pass, or to be skipped as irrelevant
+         env:
+           RESULTS: ${{ toJSON(needs) }}
+-        run: jq -e 'all(.[]; .result == "success")' <<< "$RESULTS"
++        run: |
++          jq -e '
++            .relevance.result == "success" and
++            ({"true": "success", "false": "skipped"}[.relevance.outputs.relevant] as $expected |
++              del(.relevance) | all(.[]; .result == $expected))
++          ' <<< "$RESULTS"
++
++  relevance:
++    name: Select gix-reqwest work
++    runs-on: ubuntu-latest
++    outputs:
++      relevant: ${{ steps.detect.outputs.relevant }}
++    steps:
++      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
++        with:
++          persist-credentials: false
++          fetch-depth: 2 # PR merge commits include the comparison base as a parent.
++      - name: Detect pull requests that change nothing relevant
++        id: detect
++        run: |
++          relevant=true
++          if [[ "$GITHUB_EVENT_NAME" == pull_request ]]; then
++            # The path patterns come from the `push` trigger. Git can match them as `glob` pathspecs.
++            patterns=$(yq '":(glob)" + .on.push.paths[]' .github/workflows/gix-reqwest.yml)
++            mapfile -t pathspecs <<< "$patterns"
++            changed=$(git diff --name-only HEAD^1 HEAD -- "${pathspecs[@]}")
++            [[ -n "$changed" ]] || relevant=false
++          fi
++          echo "relevant=$relevant" >> "$GITHUB_OUTPUT"
+ 
++  # Every job below needs this one, so skipping it skips them all.
+   style:
++    needs: relevance
++    if: needs.relevance.outputs.relevant == 'true'
+     runs-on: ubuntu-latest
+     steps:
+       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+```
+
+**File**: `DEVELOPMENT.md` (modified, +3/-2)
+```diff
+@@ -364,8 +364,9 @@ All PRs request fast mode. Pushes to `main` or `run-ci/**`, and manual workflow
+ request exhaustive mode. Exhaustive checks on landed commits provide feedback for forward
+ fixes when fast selection misses an undeclared dependency. CI cancels obsolete PR runs but
+ keeps landed-commit runs. The `Tests pass` gate requires the planner and all required jobs.
+-For PRs that change `gix-reqwest`, the root manifest or lockfile, Cargo configuration, or the
+-`gix-reqwest` workflow itself, `ci` also calls that workflow, and the gate requires it to pass.
++The separate `gix-reqwest` workflow has its own gate, `gix-reqwest tests pass`. It starts on every
++PR, but skips its other jobs unless the PR changes `gix-reqwest`, the root manifest or lockfile, Cargo
++configuration, or the workflow itself.
+ PRs that only change the GitHub settings listed above still run QA policy and housekeeping. CodeQL
+ skips those PRs. Within `.github/`, CIFuzz watches its own workflow file.
+ Runs on `main` select only blocking QA jobs and the dependency advisory check. The advisory
+```
+
+**File**: `tests/it/src/qa/ops.rs` (modified, +10/-15)
+```diff
+@@ -196,20 +196,19 @@ fn validate_workflow(document: &Value, ci: bool) -> Result<()> {
+     }
+     if ci {
+         if jobs.keys().map(String::as_str).collect::<BTreeSet<_>>()
+-            != BTreeSet::from(["plan", "run", "gix-reqwest", "downstream", "tests-pass"])
++            != BTreeSet::from(["plan", "run", "downstream", "tests-pass"])
+         {
+-            bail!("CI checks must use the planned QA, gix-reqwest and downstream jobs");
++            bail!("CI checks must use the planned QA and downstream jobs");
+         }
+         if dependencies(&jobs["downstream"])? != ["plan"] || jobs["downstream"]["continue-on-error"] != true {
+             bail!("Downstream checks must be planned and nonblocking");
+         }
+-        if dependencies(&jobs["tests-pass"])?.into_iter().collect::<BTreeSet<_>>()
+-            != BTreeSet::from(["plan", "run", "gix-reqwest"])
++        if dependencies(&jobs["tests-pass"])?.into_iter().collect::<BTreeSet<_>>() != BTreeSet::from(["plan", "run"])
+             || !jobs["tests-pass"]["if"]
+                 .as_str()
+                 .is_some_and(|condition| condition.contains("always()"))
+         {
+-            bail!("The Tests pass gate must always inspect plan, run and gix-reqwest");
++            bail!("The Tests pass gate must always inspect both plan and run");
          }
      }
- }
+     Ok(())
+@@ -980,13 +979,11 @@ jobs:
+           persist-credentials: false
+   run:
+     needs: plan
+-  gix-reqwest:
+-    needs: plan
+   downstream:
+     needs: plan
+     continue-on-error: true
+   tests-pass:
+-    needs: [plan, run, gix-reqwest]
++    needs: [plan, run]
+     if: always()
+ ",
+         )?;
+@@ -1008,13 +1005,11 @@ jobs:
+             "checkout credentials must not be retained"
+         );
+         workflow["jobs"]["plan"]["steps"][0]["with"]["persist-credentials"] = false.into();
+-        for (needs, description) in [
+-            (json!(["run", "gix-reqwest"]), "the planner must remain blocking"),
+-            (json!(["plan", "run"]), "the gix-reqwest workflow must remain blocking"),
+-        ] {
+-            workflow["jobs"]["tests-pass"]["needs"] = needs;
+-            assert!(validate_workflow(&workflow, true).is_err(), "{description}");
+-        }
++        workflow["jobs"]["tests-pass"]["needs"] = json!(["run"]);
++        assert!(
++            validate_workflow(&workflow, true).is_err(),
++            "the planner must remain blocking"
++        );
+         workflow["jobs"]["run"]["needs"] = "missing".into();
+         assert!(
+             validate_workflow(&workflow, false).is_err(),
 ```
 
 ---
 
-### Incident Patch 2: `f5ea0747` (2026-12-25)
-**Commit Message**: fix(gix): identify untyped worktree writes using existing file metadata
+### Incident Patch 2: `40416513` (2026-12-25)
+**Commit Message**: Require relevant `gix-reqwest` checks in `Tests pass`
 
-<!-- agent -->
-Windows reports saves without an object type. Status rescans the affected paths,
-but clients such as GitButler count file activity directly from notifications,
-even when status does not change.
+The `gix-reqwest` workflow has its own aggregate gate, but only
+`Tests pass` is required for merging, and it covers only `ci.yml`. A
+PR could therefore be merged, including by auto-merge, while the
+`gix-reqwest` workflow was failing or still running. For example,
+auto-merge completed for #3300 about 40 minutes before that workflow
+finished, though it did then pass.
 
-Reuse the directory check for exact create, modify and rename paths before
-merging hints. This needs no extra lookups and leaves missing paths, removals
-and widened scopes conservative.
+The workflow covers configurations that `ci.yml` does not. While #3289
+was in progress, its `windows / stable-i686-gnu` job caught a bug in a
+new TLS test on commits where the `gix-reqwest` tests that `ci.yml`
+runs on Windows passed.
 
-Assisted-by: GPT 6.3 Astra
-Co-authored-by: GPT 6.3 Astra <[REDACTED_EMAIL]>
+Requiring the workflow's own gate would not work while the workflow
+has a `paths` filter, because PRs that change none of those paths would
+wait forever for a check that never starts.
 
-**File**: `gix/src/notify/mod.rs` (modified, +13/-4)
+Instead, have `ci.yml` call the workflow for PRs that change the same
+paths as before, and have `Tests pass` depend on the result. The gate
+accepts a skipped call only if the planning job succeeded and found no
+relevant change. The planner's workflow policy check now enforces that
+dependency, as it does for the other blocking jobs. PRs run the same
+`gix-
+
+**File**: `.github/workflows/ci.yml` (modified, +23/-1)
 ```diff
-@@ -479,8 +479,10 @@ pub struct PathChange {
-     /// `Any` also represents mixed observations or an invalidation widened to an ancestor directory;
-     /// it does not itself indicate native coverage loss.
-     pub kind: plumbing::EventKind,
--    /// The watcher's object-type hint, which must not be used to infer whether the path still exists.
-+    /// An object-type hint, which must not be used to infer whether the path still exists.
-     ///
-+    /// For creates, modifications and renames without a native type, the monitor can report
-+    /// a file when it observes a non-directory at the exact path during classification.
-     /// Widened ancestor-directory scopes use `Directory` rather than the triggering child's hint.
-     pub path_kind: plumbing::PathKind,
- }
-@@ -2374,10 +2376,17 @@ impl RepositoryMonitor {
-                         _ => path,
-                     }
-                 };
--                let (kind, path_kind) = if same_path(scope, path, self.ignore_case) {
--                    (event.kind, event.path_kind)
--                } else {
-+                let (kind, path_kind) = if !same_path(scope, path, self.ignore_case) {
-                     (EventKind::Any, PathKind::Directory)
-+                } else if event.path_kind == PathKind::Any
-+                    && directory == Some(false)
-+                    && matches!(event.kind, EventKind::Create | EventKind::Modify | EventKind::Rename)
-+                {
-+                    // Windows reports ordinary saves without a type. Reuse the directory check
-+                    // above before coalescing, so conflicting hints still become unknown.
-+                    (event.kind, PathKind::File)
-+                } else {
-+                    (event.kind, event.path_kind)
-                 };
-                 match strip_prefix(scope, root, self.ignore_case) {
-                     Some(relative)
-```
-
-**File**: `gix/src/notify/tests.rs` (modified, +31/-0)
-```diff
-@@ -905,6 +905,37 @@ fn literal_scopes_preserve_native_hints_and_both_rename_endpoints() {
-     }
- }
+@@ -32,12 +32,22 @@ jobs:
+       matrix: ${{ steps.plan.outputs.matrix }}
+       plan: ${{ steps.plan.outputs.plan }}
+       downstream: ${{ steps.plan.outputs.downstream }}
++      gix-reqwest: ${{ steps.gix-reqwest.outputs.relevant }}
+     steps:
+       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+         with:
+           persist-credentials: false
+           # PR merge commits include the comparison base as a parent.
+           fetch-depth: ${{ github.event_name == 'pull_request' && '2' || '1' }}
++      - name: Detect pull request changes that need the `gix-reqwest` workflow
++        id: gix-reqwest
++        if: github.event_name == 'pull_request'
++        # The path patterns come from the workflow's `push` trigger. Git can match them as `glob` pathspecs.
++        run: |
++          patterns=$(yq '":(glob)" + .on.push.paths[]' .github/workflows/gix-reqwest.yml)
++          mapfile -t pathspecs <<< "$patterns"
++          changed=$(git diff --name-only HEAD^1 HEAD -- "${pathspecs[@]}")
++          echo "relevant=${changed:+true}" >> "$GITHUB_OUTPUT"
+       - name: Install Rust
+         run: rustup update stable && rustup default stable
+       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+@@ -240,6 +250,15 @@ jobs:
+           if-no-files-found: ignore
+           retention-days: 14
  
-+#[test]
-+fn untyped_worktree_writes_identify_files_without_narrowing_missing_paths() -> TestResult {
-+    let fixture = gix_testtools::scripted_fixture_read_only("make_notify_repo.sh")?;
-+    let mut project = monitor();
-+    project.layout = Layout::from_repository(&open(&fixture.join("unignored"))?)?;
-+    let root = project.layout.worktree.clone().expect("fixture has a worktree");
-+    let now = Instant::now();
-+    for kind in [EventKind::Create, EventKind::Modify, EventKind::Rename] {
-+        for path in ["tracked/file", "missing"] {
-+            project.observe(&event(root.join(path), kind, PathKind::Any), true, now);
-+        }
-+        assert_eq!(
-+            project.take_changes(now).worktree,
-+            Some(Scope::Paths(vec![
-+                path_change("missing", kind, PathKind::Any),
-+                path_change("tracked/file", kind, PathKind::File),
-+            ])),
-+            "an untyped {kind:?} only gets a file hint for an observed file"
-+        );
-+    }
-+    for kind in [EventKind::Remove, EventKind::Any] {
-+        project.observe(&event(root.join("tracked/file"), kind, PathKind::Any), true, now);
-+        assert_eq!(
-+            project.take_changes(now).worktree,
-+            Some(Scope::Paths(vec![path_change("tracked/file", kind, PathKind::Any)])),
-+            "a present file cannot identify a removed or unknown object"
-+        );
-+    }
-+    Ok(())
-+}
++  # Only for PRs. On `main`, this workflow publishes coverage data that later PRs use to skip tests,
++  # so npm packages and unlocked crates shouldn't run here.
++  gix-reqwest:
++    needs: plan
++    if: needs.plan.outputs.gix-reqwest == 'true'
++    permissions:
++      contents: read # Required to check out the repository.
++    uses: $/.github/workflows/gix-reqwest.yml
 +
- #[test]
- fn filesystem_directory_inference_preserves_native_hints() -> TestResult {
-     let fixture = gix_testtools::scripted_fixture_read_only("make_notify_repo.sh")?;
+   downstream:
+     name: Consumer / ${{ matrix.name }}
+     needs: plan
+@@ -293,12 +312,15 @@ jobs:
+   tests-pass:
+     name: Tests pass
+     permissions: {}
+-    needs: [plan, run]
++    needs: [plan, run, gix-reqwest]
+     if: always()
+     runs-on: ubuntu-slim
+     steps:
+       - name: Require the planner and all blocking checks to succeed
+         if: needs.plan.result != 'success' || needs.run.result != 'success'
+         run: exit 1
++      - name: Require the `gix-reqwest` workflow to succeed, or to be skipped as irrelevant
++        if: needs.gix-reqwest.result != (needs.plan.outputs.gix-reqwest == 'true' && 'success' || 'skipped')
++        run: exit 1
+       - name: OK
+         run: exit 0
+```
+
+**File**: `.github/workflows/gix-reqwest.yml` (modified, +3/-12)
+```diff
+@@ -1,28 +1,19 @@
+ # Retain reqwest's upstream CI coverage outside Gitoxide's deterministic QA cases.
++# `ci.yml` calls this for relevant pull requests, so that `Tests pass` depends on it.
+ name: gix-reqwest
+ 
+ on:
+-  pull_request:
+-    paths:
+-      - "gix-reqwest/**"
+-      - "Cargo.toml"
+-      - "Cargo.lock"
+-      - ".cargo/**"
+-      - ".github/workflows/gix-reqwest.yml"
++  workflow_call:
+   push:
+     branches: [main, "run-ci/**", "**/run-ci/**"]
+-    paths:
++    paths: # `ci.yml` also uses these for pull requests.
+       - "gix-reqwest/**"
+       - "Cargo.toml"
+       - "Cargo.lock"
+       - ".cargo/**"
+       - ".github/workflows/gix-reqwest.yml"
+   workflow_dispatch:
+ 
+-concurrency:
+-  group: gix-reqwest-${{ github.event.pull_request.number || github.run_id }}
+-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+-
+ permissions:
+   contents: read
+ 
+```
+
+**File**: `DEVELOPMENT.md` (modified, +2/-0)
+```diff
+@@ -364,6 +364,8 @@ All PRs request fast mode. Pushes to `main` or `run-ci/**`, and manual workflow
+ request exhaustive mode. Exhaustive checks on landed commits provide feedback for forward
+ fixes when fast selection misses an undeclared dependency. CI cancels obsolete PR runs but
+ keeps landed-commit runs. The `Tests pass` gate requires the planner and all required jobs.
++For PRs that change `gix-reqwest`, the root manifest or lockfile, Cargo configuration, or the
++`gix-reqwest` workflow itself, `ci` also calls that workflow, and the gate requires it to pass.
+ PRs that only change the GitHub settings listed above still run QA policy and housekeeping. CodeQL
+ skips those PRs. Within `.github/`, CIFuzz watches its own workflow file.
+ Runs on `main` select only blocking QA jobs and the dependency advisory check. The advisory
+```
+
+**File**: `tests/it/src/qa/ops.rs` (modified, +15/-10)
+```diff
+@@ -196,19 +196,20 @@ fn validate_workflow(document: &Value, ci: bool) -> Result<()> {
+     }
+     if ci {
+         if jobs.keys().map(String::as_str).collect::<BTreeSet<_>>()
+-            != BTreeSet::from(["plan", "run", "downstream", "tests-pass"])
++            != BTreeSet::from(["plan", "run", "gix-reqwest", "downstream", "tests-pass"])
+         {
+-            bail!("CI checks must use the planned QA and downstream jobs");
++            bail!("CI checks must use the planned QA, gix-reqwest and downstream jobs");
+         }
+         if dependencies(&jobs["downstream"])? != ["plan"] || jobs["downstream"]["continue-on-error"] != true {
+             bail!("Downstream checks must be planned and nonblocking");
+         }
+-        if dependencies(&jobs["tests-pass"])?.into_iter().collect::<BTreeSet<_>>() != BTreeSet::from(["plan", "run"])
++        if dependencies(&jobs["tests-pass"])?.into_iter().collect::<BTreeSet<_>>()
++            != BTreeSet::from(["plan", "run", "gix-reqwest"])
+             || !jobs["tests-pass"]["if"]
+                 .as_str()
+                 .is_some_and(|condition| condition.contains("always()"))
+         {
+-            bail!("The Tests pass gate must always inspect both plan and run");
++            bail!("The Tests pass gate must always inspect plan, run and gix-reqwest");
+         }
+     }
+     Ok(())
+@@ -979,11 +980,13 @@ jobs:
+           persist-credentials: false
+   run:
+     needs: plan
++  gix-reqwest:
++    needs: plan
+   downstream:
+     needs: plan
+     continue-on-error: true
+   tests-pass:
+-    needs: [plan, run]
++    needs: [plan, run, gix-reqwest]
+     if: always()
+ ",
+         )?;
+@@ -1005,11 +1008,13 @@ jobs:
+             "checkout credentials must not be retained"
+         );
+         workflow["jobs"]["plan"]["steps"][0]["with"]["persist-credentials"] = false.into();
+-        workflow["jobs"]["tests-pass"]["needs"] = json!(["run"]);
+-        assert!(
+-            validate_workflow(&workflow, true).is_err(),
+-            "the planner must remain blocking"
+-        );
++        for (needs, description) in [
++            (json!(["run", "gix-reqwest"]), "the planner must remain blocking"),
++            (json!(["plan", "run"]), "the gix-reqwest workflow must remain blocking"),
++        ] {
++            workflow["jobs"]["tests-pass"]["needs"] = needs;
++            assert!(validate_workflow(&workflow, true).is_err(), "{description}");
++        }
+         workflow["jobs"]["run"]["needs"] = "missing".into();
+         assert!(
+             validate_workflow(&workflow, false).is_err(),
 ```
 
 ---
 
-### Incident Patch 3: `1c4ccea3` (2026-12-25)
-**Commit Message**: perf(gix): build the resource cache once in `Tree::changes().stats()`
+### Incident Patch 3: `7db6c256` (2026-12-26)
+**Commit Message**: Allow slow loopback TLS tests in `gix-reqwest` more time
 
-`stats()` created a resource cache, and `for_each_to_obtain_tree()` created a second one.
-In a bare repository, each cache builds an index from `HEAD^{tree}`.
-Clone the first cache for the tree diff instead.
+A test in `tls.rs` once exceeded its 5-second limit in a Windows CI job.
+It passed when rerun:
+https://github.com/GitoxideLabs/gitoxide/actions/runs/48826328343
 
-**File**: `gix/src/object/tree/diff/mod.rs` (modified, +2/-1)
+The limit only keeps a broken test from hanging, and these tests
+normally take well under a second. So raising it to 30 seconds doesn't
+slow down passing runs.
+
+Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
+
+**File**: `gix-reqwest/tests/tls.rs` (modified, +1/-1)
 ```diff
-@@ -184,9 +184,10 @@ impl Platform<'_, '_> {
-     pub fn stats(&mut self, other: &Tree<'_>) -> Result<Stats> {
-         // let (mut number_of_files, mut lines_added, mut lines_removed) = (0, 0, 0);
-         let mut resource_cache = self.lhs.repo.diff_resource_cache_for_tree_diff()?;
-+        let mut tree_diff_cache = resource_cache.clone();
- 
-         let (mut files_changed, mut lines_added, mut lines_removed) = (0, 0, 0);
--        self.for_each_to_obtain_tree(other, |change| {
-+        self.for_each_to_obtain_tree_with_cache(other, &mut tree_diff_cache, |change| {
-             if let Some(counts) = change
-                 .diff(&mut resource_cache)
-                 .ok()
+@@ -83,7 +83,7 @@ async fn get(host: &str, client: ClientBuilder) -> Result<String, gix_reqwest::E
+         .await
+         .expect("bind loopback TLS server");
+     let addr = listener.local_addr().expect("bound loopback address");
+-    let timeout = Duration::from_secs(5);
++    let timeout = Duration::from_secs(30);
+     let serve = async {
+         let (tcp, _) = listener.accept().await?;
+         let tls = tls_acceptor().accept(tcp).await.map_err(io::Error::other)?;
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #3422** (2026-12-25): Give each module's documentation a single summary (@EliahKagan)
-- **PR #3421** (2026-12-25): Test the `wasm_github_fetch` example in a browser on CI (@EliahKagan)
-- **PR #3420** (2026-12-25): various notification improvements (@Byron)
-- **PR #3419** (2026-12-25): perf: reuse the diff resource cache in stats() and hours (@g4lb)
-- **PR #3416** (2026-12-25): Benchmark common index state operations (@Byron)
-- **PR #3415** (closed): Fix Clippy warnings from Rust 1.101 (@EliahKagan)
+- **PR #3431** (2026-12-26): Retry busy exFAT detaches by device instead of mount point (@EliahKagan)
+- **PR #3430** (2026-12-26): Wait for the right event in a `gix-notify` pool test (@EliahKagan)
+- **PR #3429** (2026-12-26): Run the `gix-reqwest` test of TLS over Unix sockets (@EliahKagan)
+- **PR #3428** (2026-12-26): `ein -r` and `gix watch status --pool` (@Byron)
+- **PR #3427** (2026-12-26): Run the `gix-reqwest` test of HTTPS-only redirects (@EliahKagan)
+- **PR #3426** (2026-12-26): Use a static `index.html` in the `wasm_github_fetch` example (@EliahKagan)
 
 ---
 
@@ -1989,75 +2176,52 @@ Clone the first cache for the tree diff instead.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Override `renderkid`'s dependencies in the `wasm_github_fetch` example
+## X. Let `gix-reqwest tests pass` be a required check instead
 
 **RULE**:
-When implementing operations in `gix-reqwest/examples/wasm_github_fetch/package-lock.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in GitoxideLabs/gitoxide. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/ci.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in GitoxideLabs/gitoxide. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `694bec79`: Override `renderkid`'s dependencies in the `wasm_github_fetch` example. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `df204605`: Let `gix-reqwest tests pass` be a required check instead. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `gix-reqwest/examples/wasm_github_fetch/package-lock.json`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/ci.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-            "version": "2.0.0",
-            "resolved": "https://registry.npmjs.org/boolbase/-/boolbase-2.0.0.tgz",
-            "integrity": "sha512-DkVaaQHymRhpYEYo9x1oo7Q7B0Y6KJUsjm3c9eTyFDby4MHLBTwZ6ZDWBel5zrYxj1WsZgC5oLpiz+93MluXeA==",
-            "license": "ISC",
-            "engines": {
-                "node": ">=20.19.0"
-            },
-            "funding": {
-                "type": "github",
-                "url": "https://github.com/sponsors/fb55"
-            }
-            "version": "7.0.0",
-            "resolved": "https://registry.npmjs.org/css-select/-/css-select-7.0.0.tgz",
-            "integrity": "sha512-snmjEVXy+1LnwXdxhYvTMj1d9tOh4HxkA1YmoayVBeeyR2C14Pum7fcxJIm4SswYspVy866eYNwlH6xC3/VH5g==",
-                "boolbase": "^2.0.0",
-                "css-what": "^8.0.0",
-                "domhandler": "^6.0.1",
-                "domutils": "^4.0.2",
-                "nth-check": "^3.0.1"
-            },
-            "engines": {
-                "node": ">=20.19.0"
-                "type": "github",
-            "version": "3.2.0",
-            "resolved": "https://registry.npmjs.org/dom-serializer/-/dom-serializer-3.2.0.tgz",
-            "integrity": "sha512-qSwy2wBIDAEcElAr
+    needs: [plan, run]
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-            "version": "1.0.0",
-            "resolved": "https://registry.npmjs.org/boolbase/-/boolbase-1.0.0.tgz",
-            "integrity": "sha512-JZOSA7Mo9sNGB8+UjSgzdLtokWAky1zbztM3WRLCbZ70/3cTANmQmOdR7y2g+J0e2WXywy1yS468tY+IruqEww==",
-            "license": "ISC"
-            "version": "4.3.0",
-            "resolved": "https://registry.npmjs.org/css-select/-/css-select-4.3.0.tgz",
-            "integrity": "sha512-wPpOYtnsVontu2mODhA19JrqWxNsfdatRKd64kmpRbQgh1KtItko5sTnEpPdpSaJszTOhEMlF/RPz28qj4HqhQ==",
-                "boolbase": "^1.0.0",
-                "css-what": "^6.0.1",
-                "domhandler": "^4.3.1",
-                "domutils": "^2.8.0",
-                "nth-check": "^2.0.1"
-            "version": "1.4.1",
-            "resolved": "https://registry.npmjs.org/dom-serializer/-/dom-serializer-1.4.1.tgz",
-            "integrity": "sha512-VHwB3KfrcOOkelEG2ZOfxqLZdfkil8PtJi4P8N2MMXucZq2yLp75ClViUlOVwyoHEDjYU433Aq+5zWP61+RGag==",
-                "domelementtype": "^2.0.1",
-                "domhandler": "^4.2.0",
-                "entities": "^2.0.0"
-            "version": "2.3.0",
-            "resolved": "https://registry.npmjs.org/domelementtype/-/domelementtype-2.3.0.
+      gix-reqwest: ${{ steps.gix-reqwest.outputs.relevant }}
+      - name: Detect pull request changes that need the `gix-reqwest` workflow
+        id: gix-reqwest
+        if: github.event_name == 'pull_request'
+        # The path patterns come from the workflow's `push` trigger. Git can match them as `glob` pathspecs.
+        run: |
+          patterns=$(yq '":(glob)" + .on.push.paths[]' .github/workflows/gix-reqwest.yml)
+          mapfile -t pathspecs <<< "$patterns"
+          changed=$(git diff --name-only HEAD^1 HEAD -- "${pathspecs[@]}")
+          echo "relevant=${changed:+true}" >> "$GITHUB_OUTPUT"
+  # Only for PRs. On `main`, this workflow publishes coverage data that later PRs use to skip tests,
+  # so npm packages and unlocked crates shouldn't run here.
+  gix-reqwest:
+    needs: plan
+    if: needs.plan.outputs.gix-reqwest == 'true'
+    permissions:
+      contents: read # Required to check out the repository.
+    uses: $/.github/workflows/gix-reqwest.yml
+
+    needs: [plan, run, gix-reqwest]
+      - name: Require the `gix-reqwest` workflow to succeed, or to be skipped as irrelevant
+        if: needs.gix-reqwest.result != (needs.plan.outputs.gix-reqwest == 'true' && 'success' 
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `694bec79` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `df204605` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

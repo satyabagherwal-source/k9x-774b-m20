@@ -22110,3 +22110,7 @@ Every entry in this ledger must capture:
 | `learn-github-o2sh-onefetch` | `https://github.com/o2sh/onefetch` | `89b622d3` | Multi-dimensional audit evidence | 2026-12-26T23:05:24.618Z |
 | `learn-github-skyhook-io-radar` | `https://github.com/skyhook-io/radar` | `f1396f79` | Multi-dimensional audit evidence | 2026-12-26T23:05:33.274Z |
 | `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `6b3c02fc` | Multi-dimensional audit evidence | 2026-12-26T23:05:35.308Z |
+| `learn-huggingface-davidau-qwen3-8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-coder-max-mtp-gguf` | `https://huggingface.co/DavidAU/Qwen3.8-27B-TURBO-Fable-Cold-Fusion-735-882-Heretic-Uncensored-NEO-CODER-MAX-MTP-GGUF` | `hf-davidau` | Multi-dimensional audit evidence | 2026-12-26T23:19:35.073Z |
+| `learn-github-gitoxidelabs-gitoxide` | `https://github.com/GitoxideLabs/gitoxide` | `5fde4452` | Multi-dimensional audit evidence | 2026-12-26T23:19:51.116Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `a8dafe8f` | Multi-dimensional audit evidence | 2026-12-26T23:20:41.431Z |
+| `learn-dom-d-8045aacc` | `project://nucleoidai-nucleoid` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md` | 2026-12-26T23:21:27.733Z |

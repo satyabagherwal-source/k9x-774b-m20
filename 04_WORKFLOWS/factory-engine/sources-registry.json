@@ -66,8 +66,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-26T23:05:39.652Z",
-    "lastVerified": "2026-12-26T23:05:39.652Z",
+    "lastChecked": "2026-12-26T23:20:44.852Z",
+    "lastVerified": "2026-12-26T23:20:44.852Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -265,22 +265,21 @@
     "lastVerified": "2026-12-26T08:10:45.182Z"
   },
   "nucleoidai-nucleoid": {
-    "name": "Nucleoid",
+    "name": "NucleoidAI/Nucleoid",
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-26T22:08:55.842Z",
-    "lastVerified": "2026-12-26T22:08:55.842Z",
+    "lastChecked": "2026-12-26T23:20:40.268Z",
+    "lastVerified": "2026-12-26T23:20:40.268Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "9724e78b52b2f4b5a504229861ca8a185043889c82284c2673f9555b0d3f043f",
+    "contentHash": "7cea83ea185070482a892e148fa6a04e0bb80507b06b64a09d8ea44be2bf1ea1",
     "promotedRulesCount": 0,
-    "recentFixesCount": 1,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "438985a8"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "lapce-lapce": {
     "name": "lapce/lapce",
@@ -1043,9 +1042,9 @@
   "cryfs-cryfs": {
     "name": "cryfs",
     "officialUrl": "https://github.com/cryfs/cryfs",
-    "lastChecked": "2026-12-26T13:11:47.788Z",
+    "lastChecked": "2026-12-26T23:19:41.139Z",
     "revisionIdentifier": "e2da97b1",
-    "lastVerified": "2026-12-26T13:11:47.788Z"
+    "lastVerified": "2026-12-26T23:19:41.139Z"
   },
   "neondatabase-neon": {
     "name": "neon",
@@ -2771,5 +2770,60 @@
     "lastChecked": "2026-12-26T23:05:31.269Z",
     "revisionIdentifier": "2b290b34",
     "lastVerified": "2026-12-26T23:05:31.269Z"
+  },
+  "gitoxidelabs-gitoxide": {
+    "name": "GitoxideLabs/gitoxide",
+    "officialUrl": "https://github.com/GitoxideLabs/gitoxide",
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-26T23:19:48.969Z",
+    "lastVerified": "2026-12-26T23:19:48.969Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-gitoxidelabs-gitoxide",
+    "contentHash": "2862a5125f45a733330ed3415aeba80199403b1d0b3cc3a0a37379d8e02be3f4",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 8,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-davidau-qwen3.8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-coder-max-mtp-gguf": {
+    "name": "DavidAU/Qwen3.8-27B-TURBO-Fable-Cold-Fusion-735-882-Heretic-Uncensored-NEO-CODER-MAX-MTP-GGUF",
+    "officialUrl": "https://huggingface.co/DavidAU/Qwen3.8-27B-TURBO-Fable-Cold-Fusion-735-882-Heretic-Uncensored-NEO-CODER-MAX-MTP-GGUF",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-26T23:19:33.841Z",
+    "lastVerified": "2026-12-26T23:19:33.841Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-davidau-qwen3-8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-coder-max-mtp-gguf",
+    "contentHash": "aae9a1be3b4568c919193c4dfb1e1b8a32c28dbb494ac78dc3d480fc47e7ea65",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "margelo-react-native-vision-camera": {
+    "name": "react-native-vision-camera",
+    "officialUrl": "https://github.com/margelo/react-native-vision-camera",
+    "lastChecked": "2026-12-26T23:19:36.543Z",
+    "revisionIdentifier": "d54fc486",
+    "lastVerified": "2026-12-26T23:19:36.543Z"
+  },
+  "okteto-okteto": {
+    "name": "okteto",
+    "officialUrl": "https://github.com/okteto/okteto",
+    "lastChecked": "2026-12-26T23:19:39.012Z",
+    "revisionIdentifier": "919a4992",
+    "lastVerified": "2026-12-26T23:19:39.012Z"
+  },
+  "neuron-core-neuron-ai": {
+    "name": "neuron-ai",
+    "officialUrl": "https://github.com/neuron-core/neuron-ai",
+    "lastChecked": "2026-12-26T23:19:43.686Z",
+    "revisionIdentifier": "0d6a0201",
+    "lastVerified": "2026-12-26T23:19:43.686Z"
   }
 }

@@ -22077,3 +22077,7 @@
 | `CYCLE-20261226-28P0` | `2026-12-26T23:05:24.612Z` | `o2sh/onefetch` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16090` | Yes (`57e86330...`) |
 | `CYCLE-20261226-2FDG` | `2026-12-26T23:05:33.268Z` | `skyhook-io/radar` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16091` | Yes (`7e42f42a...`) |
 | `CYCLE-20261226-2GVR` | `2026-12-26T23:05:35.223Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16092` | Yes (`090a3ab5...`) |
+| `CYCLE-20261226-KGWR` | `2026-12-26T23:19:35.067Z` | `DavidAU/Qwen3.8-27B-TURBO-Fable-Cold-Fusion-735-882-Heretic-Uncensored-NEO-CODER-MAX-MTP-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-davidau-qwen3.8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-coder-max-mtp-gguf-learnings.md` | Yes (`aae9a1be...`) |
+| `CYCLE-20261226-KTAF` | `2026-12-26T23:19:51.111Z` | `GitoxideLabs/gitoxide` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16093` | Yes (`2862a512...`) |
+| `CYCLE-20261226-LW40` | `2026-12-26T23:20:41.424Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md` | Yes (`7cea83ea...`) |
+| `CYCLE-2026-12-26-PROJ-EVOLVE` | `2026-12-26T23:21:27.733Z` | `nucleoidai-nucleoid` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-8045AACC` [Domain D] | Yes (`105fad9a...`) |

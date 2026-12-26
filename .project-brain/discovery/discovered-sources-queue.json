@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-26T23:05:44.397Z",
+  "updated_at": "2026-12-26T23:20:45.987Z",
   "stats": {
-    "total_discovered": 23097,
-    "approved_pending_harvest": 21969,
+    "total_discovered": 23100,
+    "approved_pending_harvest": 21972,
     "harvested_count": 0,
     "rejected_count": 1128,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 21918,
+      "COMMUNITY_AND_EXPERT": 21921,
       "OFFICIAL_DOCUMENTATION": 693,
       "STANDARDS_AND_SPECIFICATIONS": 264,
       "ENGINEERING_BLOGS": 16,
@@ -500270,6 +500270,72 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/skyhook-io-radar-learnings.md",
         "fileName": "skyhook-io-radar-learnings.md"
+      }
+    },
+    "SRC-A11E011035A6": {
+      "id": "SRC-A11E011035A6",
+      "url": "https://github.com/GitoxideLabs/gitoxide/actions/runs/51946896385/job/160610049643",
+      "title": "https://github.com/GitoxideLabs/gitoxide/actions/runs/51946896385/job/160610049643",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-26T23:20:45.442Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/gitoxidelabs-gitoxide-learnings.md",
+        "fileName": "gitoxidelabs-gitoxide-learnings.md"
+      }
+    },
+    "SRC-C2677812E846": {
+      "id": "SRC-C2677812E846",
+      "url": "https://github.com/GitoxideLabs/gitoxide/actions/runs/51891720275/job/160434788210",
+      "title": "https://github.com/GitoxideLabs/gitoxide/actions/runs/51891720275/job/160434788210",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-26T23:20:45.737Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/gitoxidelabs-gitoxide-learnings.md",
+        "fileName": "gitoxidelabs-gitoxide-learnings.md"
+      }
+    },
+    "SRC-C30425EE060C": {
+      "id": "SRC-C30425EE060C",
+      "url": "https://github.com/GitoxideLabs/gitoxide/actions/runs/48826328343",
+      "title": "https://github.com/GitoxideLabs/gitoxide/actions/runs/48826328343",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-26T23:20:45.987Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/gitoxidelabs-gitoxide-learnings.md",
+        "fileName": "gitoxidelabs-gitoxide-learnings.md"
       }
     }
   }

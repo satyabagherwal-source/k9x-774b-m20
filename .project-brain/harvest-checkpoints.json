@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-26T23:05:35.321Z",
+  "last_updated": "2026-12-26T23:20:41.443Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -800,14 +800,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-davidau-qwen3-8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-coder-max-mtp-gguf",
-      "content_hash": "273e3b8f6a4ad3fb57ea89bf6ef8ed64dc0c2d0cf27355335c2cd67af6e3e7e5",
-      "verified_at": "2026-12-24T02:52:58.114Z",
+      "content_hash": "aae9a1be3b4568c919193c4dfb1e1b8a32c28dbb494ac78dc3d480fc47e7ea65",
+      "verified_at": "2026-12-26T23:19:35.085Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-24T02:52:58.114Z"
+      "last_updated": "2026-12-26T23:19:35.085Z"
     },
     "canberkkkkkk/ema-lightning": {
       "repository": "canberkkkkkk/ema-lightning",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "9724e78b52b2f4b5a504229861ca8a185043889c82284c2673f9555b0d3f043f",
-      "verified_at": "2026-12-26T18:37:44.177Z",
+      "content_hash": "7cea83ea185070482a892e148fa6a04e0bb80507b06b64a09d8ea44be2bf1ea1",
+      "verified_at": "2026-12-26T23:20:41.442Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-26T18:37:44.177Z"
+      "last_updated": "2026-12-26T23:20:41.442Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -6186,14 +6186,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-gitoxidelabs-gitoxide",
-      "content_hash": "701a4a060596237a476bd6170fa44c2df7e12889fe3537f191d67edfc8f1ed23",
-      "verified_at": "2026-12-26T01:28:31.950Z",
+      "content_hash": "2862a5125f45a733330ed3415aeba80199403b1d0b3cc3a0a37379d8e02be3f4",
+      "verified_at": "2026-12-26T23:19:51.128Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-26T01:28:31.950Z"
+      "last_updated": "2026-12-26T23:19:51.128Z"
     },
     "devhubapp/devhub": {
       "repository": "devhubapp/devhub",
