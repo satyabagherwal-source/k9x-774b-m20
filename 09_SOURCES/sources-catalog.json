@@ -1225,8 +1225,8 @@
     "sourceUrl": "https://huggingface.co/Qwen/Qwen3-8B",
     "sourceVersion": "hf-qwen-qwen3-8b",
     "license": "Open-Source",
-    "contentHash": "672a89f57bcac0de47b894b2e3b7f8e77da0afb42a2ccd423c52fe36fff54e5e",
-    "lastHarvestedAt": "2026-12-24T17:47:39.282Z",
+    "contentHash": "110cfbb2daedece56cbb36a249ea0d39f790bd992a02d05af0ba3b81d26fd2ad",
+    "lastHarvestedAt": "2026-12-27T15:59:17.772Z",
     "learningId": "learn-huggingface-qwen-qwen3-8b"
   },
   "hf-google-vit-base-patch16-224": {

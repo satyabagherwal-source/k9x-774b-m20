@@ -22239,3 +22239,4 @@ Every entry in this ledger must capture:
 | `learn-github-ytsaurus-ytsaurus` | `https://github.com/ytsaurus/ytsaurus` | `7b2e0a97` | Multi-dimensional audit evidence | 2026-12-27T14:39:32.019Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `041489de` | Multi-dimensional audit evidence | 2026-12-27T14:39:32.434Z |
 | `learn-dom-l-735ecac1` | `project://argoproj-argo-workflows` | `8f575eb7` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/argoproj-argo-workflows-learnings.md` | 2026-12-27T14:40:19.660Z |
+| `learn-huggingface-qwen-qwen3-8b` | `https://huggingface.co/Qwen/Qwen3-8B` | `hf-qwen-qw` | Multi-dimensional audit evidence | 2026-12-27T15:59:17.772Z |

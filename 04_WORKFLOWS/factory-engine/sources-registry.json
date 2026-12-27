@@ -57,17 +57,17 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-27T12:57:47.056Z",
+    "lastChecked": "2026-12-27T15:59:29.174Z",
     "revisionIdentifier": "a397b067",
-    "lastVerified": "2026-12-27T12:57:47.056Z"
+    "lastVerified": "2026-12-27T15:59:29.174Z"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-27T14:39:37.312Z",
-    "lastVerified": "2026-12-27T14:39:37.312Z",
+    "lastChecked": "2026-12-27T15:59:29.181Z",
+    "lastVerified": "2026-12-27T15:59:29.181Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -413,9 +413,9 @@
   "nolabs-ai-nono": {
     "name": "nono",
     "officialUrl": "https://github.com/nolabs-ai/nono",
-    "lastChecked": "2026-12-27T04:25:18.395Z",
+    "lastChecked": "2026-12-27T15:59:24.183Z",
     "revisionIdentifier": "d51bd46b",
-    "lastVerified": "2026-12-27T04:25:18.395Z"
+    "lastVerified": "2026-12-27T15:59:24.183Z"
   },
   "vectifyai-pageindex": {
     "name": "PageIndex",
@@ -5515,5 +5515,50 @@
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "sentrux-sentrux": {
+    "name": "sentrux",
+    "officialUrl": "https://github.com/sentrux/sentrux",
+    "lastChecked": "2026-12-27T15:59:14.195Z",
+    "revisionIdentifier": "6f8ff3c1",
+    "lastVerified": "2026-12-27T15:59:14.195Z"
+  },
+  "hf-qwen-qwen3-8b": {
+    "name": "Qwen/Qwen3-8B",
+    "officialUrl": "https://huggingface.co/Qwen/Qwen3-8B",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-27T15:59:16.735Z",
+    "lastVerified": "2026-12-27T15:59:16.735Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-qwen-qwen3-8b",
+    "contentHash": "110cfbb2daedece56cbb36a249ea0d39f790bd992a02d05af0ba3b81d26fd2ad",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "lysine-dev-okio": {
+    "name": "okio",
+    "officialUrl": "https://github.com/lysine-dev/okio",
+    "lastChecked": "2026-12-27T15:59:19.400Z",
+    "revisionIdentifier": "0ad572ba",
+    "lastVerified": "2026-12-27T15:59:19.400Z"
+  },
+  "juicedata-juicefs": {
+    "name": "juicefs",
+    "officialUrl": "https://github.com/juicedata/juicefs",
+    "lastChecked": "2026-12-27T15:59:21.727Z",
+    "revisionIdentifier": "676c81eb",
+    "lastVerified": "2026-12-27T15:59:21.727Z"
+  },
+  "apache-incubator-pegasus": {
+    "name": "incubator-pegasus",
+    "officialUrl": "https://github.com/apache/incubator-pegasus",
+    "lastChecked": "2026-12-27T15:59:26.669Z",
+    "revisionIdentifier": "f8a71333",
+    "lastVerified": "2026-12-27T15:59:26.669Z"
   }
 }

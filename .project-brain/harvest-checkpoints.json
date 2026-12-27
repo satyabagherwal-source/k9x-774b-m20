@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-27T14:39:32.448Z",
+  "last_updated": "2026-12-27T15:59:17.782Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1610,14 +1610,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-qwen-qwen3-8b",
-      "content_hash": "672a89f57bcac0de47b894b2e3b7f8e77da0afb42a2ccd423c52fe36fff54e5e",
-      "verified_at": "2026-12-24T17:47:39.292Z",
+      "content_hash": "110cfbb2daedece56cbb36a249ea0d39f790bd992a02d05af0ba3b81d26fd2ad",
+      "verified_at": "2026-12-27T15:59:17.781Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-24T17:47:39.292Z"
+      "last_updated": "2026-12-27T15:59:17.781Z"
     },
     "google/vit-base-patch16-224": {
       "repository": "google/vit-base-patch16-224",
