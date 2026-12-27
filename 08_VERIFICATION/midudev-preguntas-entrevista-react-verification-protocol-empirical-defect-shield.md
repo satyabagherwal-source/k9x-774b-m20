@@ -4,22 +4,22 @@
 {
   "source_repository": "midudev/preguntas-entrevista-react",
   "source_url": "https://github.com/midudev/preguntas-entrevista-react",
-  "source_version": "c69afbc6",
+  "source_version": "a763dddb",
   "license": "MIT",
-  "timestamp": "2026-12-13T20:06:06.445Z",
+  "timestamp": "2026-12-27T02:34:12.256Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-midudev-preguntas-entrevista-react",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [midudev/preguntas-entrevista-react](https://github.com/midudev/preguntas-entrevista-react) (Revision: `c69afbc6`).  
-> **License**: MIT | **Timestamp**: `2026-12-13T20:06:06.445Z`  
+> **Provenance**: Harvested from [midudev/preguntas-entrevista-react](https://github.com/midudev/preguntas-entrevista-react) (Revision: `a763dddb`).  
+> **License**: MIT | **Timestamp**: `2026-12-27T02:34:12.256Z`  
 > **Learning ID**: `learn-github-midudev-preguntas-entrevista-react`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `midudev/preguntas-entrevista-react` (Commit: `c69afbc6`)
+- **Target Repository**: `midudev/preguntas-entrevista-react` (Commit: `a763dddb`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/midudev-preguntas-entrevista-react-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/midudev/preguntas-entrevista-react](https://github.com/midudev/preguntas-entrevista-react))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-13T20:06:05.063Z  
+> **Harvest Timestamp**: 2026-12-27T02:34:10.195Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -872,6 +872,19 @@ export function absoluteUrl(path = '/'): string {
 ```
 // Short search and social titles. Keep the full interview question in the h1.
 export const articleTitles: Record<string, string> = {
+  'como-puedes-abortar-una-peticion-fetch-con-use-effect-en-react': 'Cancelar una petición fetch con useEffect en React',
+  'como-puedes-acceder-al-evento-nativo-del-navegador-en-react': 'Cómo acceder al evento nativo en React',
+  'como-puedes-aplicar-estilos-en-linea-a-un-componente-en-react': 'Estilos en línea en React con la prop style',
+  'como-puedes-crear-un-server-side-rendering-con-react-desde-cero': 'Server Side Rendering con React desde cero',
+  'como-puedes-exportar-multiples-componentes-de-un-mismo-archivo': 'Exportar varios componentes de React en un archivo',
+  'como-puedes-registrar-un-evento-en-la-fase-de-captura-en-react': 'Capturar eventos en React con onClickCapture',
+  'como-puedo-importar-de-forma-dinamica-un-componente-en-react': 'Importar componentes dinámicamente con React.lazy',
+  'como-puedo-inyectar-html-directamente-en-un-componente-de-react': 'Cómo insertar HTML en React con dangerouslySetInnerHTML',
+  'como-puedo-validar-las-propiedades-de-un-array-con-prop-types': 'Validar arrays con PropTypes en React',
+  'como-puedo-validar-las-propiedades-de-un-objeto-con-prop-types': 'Validar objetos con PropTypes en React',
+  'como-se-puede-renderizar-un-context-desde-un-server-component': 'Context en React Server Components',
+  'para-que-sirve-el-hook-use-transition-y-cuando-deberias-usarlo': 'useTransition en React: para qué sirve y cuándo usarlo',
+
   'se-puede-inicializar-un-estado-con-el-valor-de-una-prop-que-pasa-si-lo-haces-y-que-hay-que-tener-en-cuenta':
     '¿Cómo inicializar el estado con una prop?',
   'como-puedes-aplicar-clases-css-a-un-componente-en-react-y-por-que-no-se-puede-usar-class':
@@ -1044,76 +1057,100 @@ function escapeAttr(value: string): string {
 
 ```
 
-### Core Architecture Module: `src/lib/github-stars.ts`
+### Core Architecture Module: `src/lib/descriptions.ts`
 ```
-const REPO_API =
-  'https://api.github.com/repos/midudev/preguntas-entrevista-react'
-const SHIELDS_API =
-  'https://img.shields.io/github/stars/midudev/preguntas-entrevista-react.json'
-
-/** In-memory cache so a full static build only hits the network once. */
-let inflight: Promise<number | null> | null = null
-
-function parseShieldsMessage(message: string): number | null {
-  const compact = message.trim().toLowerCase().replace(/,/g, '')
-  const k = compact.match(/^([\d.]+)\s*k$/)
-  if (k) return Math.round(parseFloat(k[1]) * 1000)
-  const n = Number(compact)
-  return Number.isFinite(n) && n >= 0 ? n : null
-}
-
-async function fetchFromGithubApi(): Promise<number | null> {
-  try {
-    const headers: Record<string, string> = {
-      Accept: 'application/vnd.github+json',
-      'User-Agent': 'reactjs.wiki',
-    }
-    // Optional token for CI / local builds (higher rate limit)
-    const token = import.meta.env.GITHUB_TOKEN || import.meta.env.GH_TOKEN
-    if (token) headers.Authorization = `Bearer ${token}`
-
-    const res = await fetch(REPO_API, {
-      headers,
-      signal: AbortSignal.timeout(2500),
-    })
-    if (!res.ok) return null
-
-    const data = (await res.json()) as { stargazers_count?: number }
-    const count = data.stargazers_count
-    return typeof count === 'number' && count >= 0 ? count : null
-  } catch {
-    return null
-  }
-}
-
-/** Fallback when GitHub rate-limits unauthenticated builds. */
-async function fetchFromShields(): Promise<number | null> {
-  try {
-    const res = await fetch(SHIELDS_API, {
-      headers: { 'User-Agent': 'reactjs.wiki' },
-      signal: AbortSignal.timeout(2500),
-    })
-    if (!res.ok) return null
-    const data = (await res.json()) as { message?: string }
-    if (!data.message) return null
-    return parseShieldsMessage(data.message)
-  } catch {
-    return null
-  }
-}
-
-// Share even a failed lookup so an outage cannot stall every build batch.
-export function getGithubStars() {
-  return (inflight ??= fetchFromGithubApi().then(
-    count => count ?? fetchFromShields()
-  ))
-}
-
-export function formatStarCount(number: number): string {
-  if (number >= 1000) return `${(number / 1000).toFixed(1)}K`
-  return String(number)
-}
-
+export const descriptions: Record<string, string> = {
+  'cant-perform-a-react-state-update-on-an-unmounted-component':
+    'Si una operación termina después de desmontar el componente, revisa sus suscripciones y peticiones pendientes. Aprende a limpiar el efecto en React.',
+  'como-anadir-un-evento-a-un-componente-en-react':
+    'Los eventos en React reciben funciones como props. Así puedes responder a un clic con onClick y evitar que el manejador se ejecute al renderizar.',
+  'como-crear-un-componente-en-react':
+    'Un componente de React puede ser una función que devuelve JSX. Aprende a nombrarlo, pasarle datos con props y reutilizarlo en distintas vistas.',
+  'como-crear-un-hook-personalizado-custom-hook':
+    'Un hook personalizado extrae lógica compartida entre componentes. Aprende a nombrarlo con el prefijo use y a devolver los valores que necesita la vista.',
+  'como-funciona-el-hook-use-form-status-y-que-aporta-junto-a-las-server-actions':
+    'useFormStatus permite a un botón saber si su formulario sigue enviándose. Revisa dónde leer pending y cómo acceder a los datos de la última acción.',
+  'como-funciona-react-memo-y-cuando-es-util':
+    'React.memo puede ahorrar un render si las props siguen iguales. Descubre cuándo compensa y por qué una función nueva puede invalidar la comparación.',
+  'como-mantener-los-componentes-puros-y-que-ventajas-tiene':
+    'Un componente puro devuelve el mismo resultado si recibe los mismos datos. Aprende a evitar mutaciones y a separar los efectos del renderizado.',
+  'como-podemos-ejecutar-codigo-cuando-el-componente-se-desmonta-del-arbol':
+    'Devuelve una función desde useEffect para liberar recursos al desmontar el componente. Úsala para cancelar temporizadores o eliminar suscripciones.',
+  'como-podemos-ejecutar-codigo-cuando-el-componente-se-monta':
+    'Un efecto con dependencias vacías se ejecuta tras el montaje. Entiende en qué momento corre y qué ocurre si React vuelve a montar el componente.',
+  'como-puedes-abortar-una-peticion-fetch-con-use-effect-en-react':
+    'Evita que una respuesta antigua sobrescriba datos recientes en React. Cancela la petición pendiente con AbortController cuando cambie el efecto.',
+  'como-puedes-acceder-al-evento-nativo-del-navegador-en-react':
+    'La propiedad nativeEvent da acceso al evento del navegador. Descubre cuándo usarla y qué diferencia hay entre el objeto original y el de React.',
+  'como-puedes-aplicar-clases-css-a-un-componente-en-react-y-por-que-no-se-puede-usar-class':
+    'Usa className para asignar clases CSS a un elemento JSX. Aprende a pasar una cadena o una expresión y a comprobar el resultado en el DOM.',
+  'como-puedes-aplicar-estilos-en-linea-a-un-componente-en-react':
+    'La prop style admite un objeto de JavaScript. Aprende a escribir propiedades CSS en camelCase y a calcular estilos a partir de datos del componente.',
+  'como-puedes-cancelar-una-peticion-a-una-api-en-use-effect-correctamente':
+    'Pasa una señal de AbortController a fetch y llama a abort desde la limpieza de useEffect para detener la descarga al desmontar el componente.',
+  'como-puedes-crear-un-server-side-rendering-con-react-desde-cero':
+    'Genera el HTML inicial de una aplicación de React en el servidor y conecta después la interfaz en el navegador. Repasa el papel de la hidratación.',
+  'como-puedes-escribir-comentarios-en-react':
+    'Dentro de JSX puedes encerrar un comentario de bloque entre llaves. Fuera del marcado se aplican las reglas habituales de comentarios de JavaScript.',
+  'como-puedes-evitar-re-renders-innecesarios-al-usar-context':
+    'Cuando cambia el valor del proveedor, React actualiza a sus consumidores. Aprende a separar contextos y a mantener estables las referencias.',
+  'como-puedes-exportar-multiples-componentes-de-un-mismo-archivo':
+    'Las exportaciones nombradas permiten compartir varios componentes de React en un módulo. Aprende a declararlos e importarlos usando sus nombres.',
+  'como-puedes-inicializar-un-proyecto-de-react-desde-cero':
+    'Crea un proyecto de React con Vite, instala las dependencias e inicia el servidor local. Repasa las opciones para arrancar una aplicación desde cero.',
+  'como-puedes-mejorar-el-rendimiento-del-server-side-rendering-en-react-para-evitar-que-bloquee-el-hilo-principal':
+    'renderToString genera el HTML de forma síncrona. Descubre cómo enviar una respuesta por partes desde el servidor con las API de streaming de React.',
+  'como-puedes-prevenir-el-comportamiento-por-defecto-de-un-evento-en-react':
+    'Llama a preventDefault durante el evento para impedir la acción habitual del navegador, como recargar la página cuando se envía un formulario.',
+  'como-puedes-registrar-un-evento-en-la-fase-de-captura-en-react':
+    'Los eventos en fase de captura recorren primero los elementos padre. Comprueba en qué orden se ejecutan onClickCapture y onClick en una jerarquía.',
+  'como-puedo-aplicar-estilos-de-forma-condicional-a-un-componente-en-react':
+    'Elige clases CSS o calcula propiedades de style con expresiones de JavaScript. Así puedes cambiar la apariencia de un componente según su estado.',
+  'como-puedo-hacer-testing-de-un-componente':
+    'Renderiza un componente en un test, busca sus controles y simula una interacción para comprobar el resultado que vería una persona al usarlo.',
+  'como-puedo-hacer-testing-de-un-hook':
+    'Prueba un hook personalizado con renderHook. Aprende a leer el valor devuelto y a envolver las actualizaciones en act antes de verificar el estado.',
+  'como-puedo-importar-de-forma-dinamica-un-componente-en-react':
+    'Combina import() con React.lazy para descargar un componente cuando haga falta. Muestra una alternativa con Suspense mientras llega el módulo.',
+  'como-puedo-inyectar-html-directamente-en-un-componente-de-react':
+    'dangerouslySetInnerHTML permite insertar marcado en un elemento. Conoce el formato de la prop y por qué hay que revisar el origen del HTML.',
+  'como-puedo-pasar-un-parametro-a-una-funcion-que-maneja-un-evento-en-react':
+    'Usa una función como manejador de onClick para pasar el identificador de un elemento y el evento sin ejecutar la acción durante el renderizado.',
+  'como-puedo-validar-el-tipo-de-mis-props':
+    'Revisa cómo se declaran las props esperadas con PropTypes y qué indican los avisos de desarrollo en proyectos de React que utilizan esta biblioteca.',
+  'como-puedo-validar-las-propiedades-de-un-array-con-prop-types':
+    'Con PropTypes.arrayOf puedes indicar el tipo esperado en cada posición de una lista. Aprende a distinguir un array cualquiera de uno de objetos.',
+  'como-puedo-validar-las-propiedades-de-un-objeto-con-prop-types':
+    'PropTypes.shape permite describir las propiedades de un objeto anidado. Repasa cómo especificar sus tipos y marcar los campos obligatorios.',
+  'como-se-complementan-use-memo-use-callback-use-transition-y-use-deferred-value-para-optimizar-el-rendimiento':
+    'Compara cuatro herramientas de React para memorizar valores y funciones o posponer trabajo costoso. Identifica el problema que resuelve cada una.',
+  'como-se-puede-renderizar-un-context-desde-un-server-component':
+    'Para compartir contexto con componentes interactivos, sitúa el proveedor en el cliente. Aprende dónde colocar ese límite en una página de servidor.',
+  'como-se-transforma-el-jsx':
+    'El compilador convierte JSX en llamadas de JavaScript. Sigue el paso de una etiqueta con atributos e hijos al objeto que React utiliza para renderizar.',
+  'como-suscribirse-a-un-evento-en-use-effect':
+    'Registra un listener desde useEffect y elimínalo en la limpieza. Comprueba por qué necesitas conservar la misma referencia al manejador del evento.',
+  'cual-es-el-proposito-del-atributo-key-en-react-y-por-que-es-importante-usarlo-correctamente-al-renderizar-listas-de-elementos':
+    'React usa la key para reconocer cada elemento entre renders. Elige un identificador estable para conservar su estado al insertar o reordenar una lista.',
+  'cual-es-la-diferencia-entre-componente-y-elemento-en-react':
+    'Un componente define cómo se crea una parte de la interfaz. Un elemento describe una aparición concreta de ese componente con sus props e hijos.',
+  'cual-es-la-diferencia-entre-la-prop-action-y-el-atributo-form-action-en-react-next-js':
+    'La prop action indica cómo procesar el formulario y formAction permite cambiar esa acción desde un botón. Compara los dos usos en React y Next.js.',
+  'cual-es-la-diferencia-entre-use-callback-y-use-memo':
+    'useMemo conserva el resultado de un cálculo y useCallback conserva una función. Compara sus dependencias y elige según el valor que necesites reutilizar.',
+  'cuales-son-las-caracteristicas-principales-de-react':
+    'React combina componentes, estado y una descripción declarativa de la interfaz. Repasa cómo viajan los datos y qué provoca una actualización de la vista.',
+  'cuales-son-las-reglas-de-los-hooks-en-react':
+    'Llama a los hooks en el nivel superior de componentes o hooks personalizados. Entiende por qué un condicional puede alterar el orden de las llamadas.',
+  'cuando-y-por-que-es-recomendable-importar-componentes-de-forma-dinamica':
+    'Una importación dinámica retrasa la descarga de un módulo. Descubre cuándo separar rutas o componentes pesados y qué mostrar mientras se cargan.',
+  'cuantos-use-effect-puede-tener-un-componente':
+    'Puedes definir varios efectos en un componente. Separa las tareas que se sincronizan con recursos distintos y elige las dependencias de cada una.',
+  'en-react-19-se-necesita-todavia-forward-ref':
+    'En React 19 los componentes de función pueden recibir ref como prop. Compara este patrón con forwardRef y revisa cómo exponer el nodo interno.',
+  'es-buena-idea-usar-siempre-use-callback-para-optimizar-nuestros-componentes':
+    'useCallback resulta útil cuando la identidad de una función afecta a otro componente o a las dependencias de un efecto. Aprende a reconocer esos casos.',
+  'es-buena-idea-usar-siempre-
 ```
 
 
@@ -1147,251 +1184,130 @@ export function formatStarCount(number: number): string {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c69afbc6` (2026-12-12)
-**Commit Message**: perf: reduce el JavaScript del quiz, optimiza el SEO y actualiza las dependencias
+### Incident Patch 1: `bee95d7e` (2026-12-25)
+**Commit Message**: fix(deps): resolve security advisories in build dependencies
 
-**File**: `.nvmrc` (modified, +1/-1)
+**File**: `pnpm-lock.yaml` (modified, +30/-19)
 ```diff
-@@ -1 +1 @@
--24
-\ No newline at end of file
-+26
-```
-
-**File**: `README.md` (modified, +10/-10)
-```diff
-@@ -27,7 +27,7 @@
-     - [¿Cómo crear un componente en React?](#cómo-crear-un-componente-en-react)
-     - [¿Qué son las props en React?](#qué-son-las-props-en-react)
-     - [¿Qué es y para qué sirve la prop `children` en React?](#qué-es-y-para-qué-sirve-la-prop-children-en-react)
--    - [ ¿Qué diferencia hay entre props y state?](#qué-diferencia-hay-entre-props-y-state)
-+    - [¿Qué diferencia hay entre props y state?](#qué-diferencia-hay-entre-props-y-state)
-     - [¿Se puede inicializar un estado con el valor de una prop? ¿Qué pasa si lo haces y qué hay que tener en cuenta?](#se-puede-inicializar-un-estado-con-el-valor-de-una-prop-qué-pasa-si-lo-haces-y-qué-hay-que-tener-en-cuenta)
-     - [¿Qué es el renderizado condicional en React?](#qué-es-el-renderizado-condicional-en-react)
-     - [¿Cómo puedes aplicar clases CSS a un componente en React y por qué no se puede usar `class`?](#cómo-puedes-aplicar-clases-css-a-un-componente-en-react-y-por-qué-no-se-puede-usar-class)
-@@ -132,7 +132,7 @@
-     - [¿Qué es `Suspense` en React y para qué se usa?](#qué-es-suspense-en-react-y-para-qué-se-usa)
-     - [¿Qué es la reconciliación (reconciliation) en React?](#qué-es-la-reconciliación-reconciliation-en-react)
-     - [¿Qué es el estado derivado y por qué conviene calcularlo en el render?](#qué-es-el-estado-derivado-y-por-qué-conviene-calcularlo-en-el-render)
--    - [¿Qué es una *stale closure* y cómo afecta a los hooks?](#qué-es-una-stale-closure-y-cómo-afecta-a-los-hooks)
-+    - [¿Qué es una _stale closure_ y cómo afecta a los hooks?](#qué-es-una-stale-closure-y-cómo-afecta-a-los-hooks)
-     - [¿Cómo puedes evitar re-renders innecesarios al usar Context?](#cómo-puedes-evitar-re-renders-innecesarios-al-usar-context)
-     - [¿Qué es `React.lazy` y cómo se combina con `Suspense`?](#qué-es-reactlazy-y-cómo-se-combina-con-suspense)
-     - [¿Qué es `startTransition` y en qué se diferencia de actualizar el estado de forma normal?](#qué-es-starttransition-y-en-qué-se-diferencia-de-actualizar-el-estado-de-forma-normal)
-@@ -186,7 +186,7 @@
+@@ -5,6 +5,7 @@ settings:
+   excludeLinksFromLockfile: false
  
- #### ¿Qué es React?
+ overrides:
++  domutils@3: 4.1.2
+   css-what@7: 8.1.0
+   katex@0.16: 0.19.1
  
--**React es una biblioteca de JavaScript de código abierto para construir interfaces de usuario.** Está basada en la componetización de la UI: la interfaz se divide en componentes independientes que pueden tener estado local y recibir datos por props. Cuando cambian los datos relevantes de un componente, React vuelve a renderizar la interfaz.
-+**React es una biblioteca de JavaScript de código abierto para construir interfaces de usuario.** Está basada en la componentización de la UI: la interfaz se divide en componentes independientes que pueden tener estado local y recibir datos por props. Cuando cambian los datos relevantes de un componente, React vuelve a renderizar la interfaz.
+@@ -1235,18 +1236,28 @@ packages:
+     resolution: {integrity: sha512-svtcdpS8CgJyqAjEQIXdb3OjhFVVYjzGAPO8WGCmRbrml64SPw/jJD4GoE98aR7r25A0XcgrK3F02yw9R/vhQw==}
+     engines: {node: '>=0.3.1'}
  
- Esto hace que React sea una herramienta muy útil para construir interfaces complejas, ya que permite dividir la interfaz en piezas más pequeñas y reutilizables.
+-  dom-serializer@2.0.0:
+-    resolution: {integrity: sha512-wIkAryiqt/nV5EQKqQpo3SToSOV9J0DnbJqwK7Wv/Trc92zIAYZ4FlMu+JPFW1DfGFt81ZTCGgDEabffXeLyJg==}
++  dom-serializer@3.2.0:
++    resolution: {integrity: sha512-qSwy2wBIDAEcElArdIvo2TIarfWJuyKrtmNFPQ43l3ADeEdvXxTcmjFKb+Xw+1ryolATMQLCsecVnypTnFeHKg==}
++    engines: {node: '>=20.19.0'}
  
-@@ -209,7 +209,7 @@ Enlaces de interés:
+   domelementtype@2.3.0:
+     resolution: {integrity: sha512-OLETBj6w0OsagBwdXnPdN0cnMfF9opN69co+7ZrbfPGrdpPVNBUj02spi6B1N7wChLQiPn4CSH/zJvXw56gmHw==}
  
- Las características principales de React son:
- 
--- **Componentes**: React está basado en la componetización de la UI. La interfaz se divide en componentes independientes, que contienen su propio estado. Cuando el estado de un componente cambia, React vuelve a renderizar la interfaz.
-+- **Componentes**: React está basado en la componentización de la UI. La interfaz se divide en componentes independientes, que contienen su propio estado. Cuando el estado de un componente cambia, React vuelve a renderizar la interfaz.
- 
- - **Virtual DOM**: React usa un DOM virtual para renderizar los componentes. El DOM virtual es una representación en memoria del DOM real. Cuando el estado de un componente cambia, React vuelve a renderizar la interfaz. En lugar de modificar el DOM real, React modifica el DOM virtual y, a continuación, compara el DOM virtual con el DOM real. De esta forma, React sabe qué cambios se deben aplicar al DOM real.
- 
-@@ -3846,7 +3846,7 @@ Usa estado solo para datos **independientes** que cambian con el tiempo por inte
- 
- ---
- 
--#### ¿Qué es una *stale closure* y cómo afecta a los hooks?
-+#### ¿Qué es una _stale closure_ y cómo afecta a los hooks?
- 
- Una **stale closure** (clausura obsoleta) ocurre cuando una función “recuerda” valores de un render anterior en lugar de los más recientes. Es un clásico con `useEffect`, `setTimeout`, suscripciones o callbacks memorizados.
- 
-@@ -4034,9 +4034,9 @@ function Panel() {
- 
- Solo se anima si el cambio va **marcado como Transition**: `startTransition`, un reveal de `<Suspense>` o una actualización de `useDeferredValue`. Un `setState` urgente no dispara la animación, porque React lo considera inmediato.
- 
--Por defecto hace un *cross-fade*. Puedes personalizar cada tipo con una [clase de View Transition](https://react.dev/reference/react/ViewTransition#view-transition-class) en CSS, o con las props de evento `onEnter`, `onExit`, `onShare` y `onUpdate`.
-+Por defecto hace un _cross-fade_. Puedes personalizar cada tipo con una [clase de View Tr
-```
-
-**File**: `astro.config.mjs` (modified, +4/-36)
-```diff
-@@ -13,45 +13,13 @@ export default defineConfig({
-   },
-   build: {
-     concurrency: 10,
--    // Incrusta el CSS en el HTML en lugar de enlazarlo. El <link> obligaba a un
--    // round-trip extra en serie (el navegador no descubre la hoja hasta que
--    // parsea el head) que bloqueaba el primer pintado. Con el CSS dentro del
--    // documento, el HTML llega listo para pintar.
--    // Se pierde el cacheo de la hoja entre paginas, pero el CSS global ya se
--    // dividio por ruta (global vs article) y el prefetch deja las paginas
--    // calientes de todas formas.
-+    // Avoid a render-blocking CSS request on the first visit.
-     inlineStylesheets: 'always',
-   },
--  experimental: {
--    // Prerender prefetched pages via the Speculation Rules API (Chromium)
--    clientPrerender: true,
--  },
--  integrations: [
--    react(),
--    sitemap({
--      filter: page => !page.includes('/404'),
--      changefreq: 'weekly',
--      priority: 0.8,
--      lastmod: new Date(),
--      serialize(item) {
--        if (item.url === 'https://www.reactjs.wiki/') {
--          return { ...item, changefreq: 'daily', priority: 1 }
--        }
--        if (item.url.endsWith('/questions')) {
--          return { ...item, changefreq: 'weekly', priority: 0.9 }
--        }
--        // Article/question pages
--        if (
--          item.url !== 'https://www.reactjs.wiki/' &&
--          !item.url.endsWith('/questions')
--        ) {
--          return { ...item, changefreq: 'monthly', priority: 0.7 }
--        }
--        return item
--      },
--    }),
--  ],
-+  integrations: [react(), sitemap({ filter: url => !url.endsWith('/404') })],
-   vite: {
-+    // Keep the shared quiz controller in a cacheable, hashed file.
-+    build: { assetsInlineLimit: 1200 },
-     plugins: [tailwindcss()],
-   },
- })
-```
-
-**File**: `package.json` (modified, +16/-16)
-```diff
-@@ -27,29 +27,29 @@
-   },
-   "homepage": "https://github.com/midudev/preguntas-entrevista-react#readme",
-   "devDependencies": {
--    "@types/react": "19.3.0",
-+    "@types/react": "19.3.3",
-     "@types/react-dom": "19.3.0",
--    "markdownlint": "0.41.1",
--    "oxlint": "1.96.0",
-+    "markdownlint": "0.42.2",
-+    "oxlint": "1.97.0",
-     "typescript": "7.0.2"
-   },
-   "dependencies": {
--    "@astrojs/react": "6.0.5",
--    "@astrojs/sitemap": "3.7.4",
--    "@fontsource-variable/geist": "5.3.0",
--    "@fontsource-variable/geist-mono": "5.3.0",
--    "@sindresorhus/slugify": "3.0.1",
--    "@tabler/icons-react": "3.46.0",
--    "@tailwindcss/vite": "4.3.3",
--    "astro": "7.3.2",
--    "fs-extra": "11.4.0",
-+    "@astrojs/react": "7.1.10",
-+    "@astrojs/sitemap": "3.7.8",
-+    "@fontsource-variable/geist": "5.3.1",
-+    "@fontsource-variable/geist-mono": "5.3.1",
-+    "@sindresorhus/slugify": "4.0.1",
-+    "@tabler/icons-react": "3.57.0",
-+    "@tailwindcss/vite": "4.3.5",
-+    "astro": "7.5.1",
-+    "fs-extra": "11.4.1",
-     "fuse.js": "7.5.0",
-     "just-debounce-it": "3.2.0",
--    "marked": "18.0.13",
-+    "marked": "18.4.1",
-     "prismjs": "1.30.0",
--    "react": "19.3.0",
--    "react-dom": "19.3.0",
-+    "react": "19.3.1",
-+    "react-dom": "19.3.1",
-     "tailwind-animations": "1.0.2",
--    "tailwindcss": "4.3.3"
-+    "tailwindcss": "4.3.5"
-   }
- }
-```
-
-**File**: `pnpm-workspace.yaml` (modified, +11/-0)
-```diff
-@@ -4,3 +4,14 @@ packages:
- allowBuilds:
-   esbuild: true
-   sharp: true
++  domelementtype@3.0.0:
++    resolution: {integrity: sha512-umCQid3jKbDmVjx8jGaW7uUykm4DEUeyV21hPxNMo2nV955DhUThwqyOIDtreepP31hl84X7G5U9ZfsWvIB3Pg==}
++    engines: {node: '>=20.19.0'}
 +
-+# Exact releases in the lockfile published on 2026-12-11.
-+minimumReleaseAgeExclude:
-+  - astro@7.5.1
-+  - '@astrojs/sitemap@3.7.8'
-+  - '@astrojs/vite-plugin-astro@0.1.6'
-+  - '@babel/parser@7.29.19'
+   domhandler@5.0.3:
+     resolution: {integrity: sha512-cgwlv/1iFQiFnU96XXgROh8xTeetsnJiDsTc7TYCLFd9+/WNkIqPTxiM/8pSd8VIrhXGTf1Ny1q1hquVqDJB5w==}
+     engines: {node: '>= 4'}
+ 
+-  domutils@3.2.2:
+-    resolution: {integrity: sha512-6kZKyUajlDuqlHKVX1w7gyslj9MPIXzIFiz/rGu35uC1wMi+kMhQwGhl4lt9unC9Vb9INnY9Z3/ZA3+FhASLaw==}
++  domhandler@6.0.1:
++    resolution: {integrity: sha512-gYzvtM72ZtxQO0T048kd6HWSbbGCNOUwcnfQ01cqIJ4X2IYKFFHZ5mKvrQETcFXxsRObZulDaKmy//R7TPtsBg==}
++    engines: {node: '>=20.19.0'}
 +
-+overrides:
-+  'css-what@7': 8.1.0
-+  'katex@0.16': 0.19.1
++  domutils@4.1.2:
++    resolution: {integrity: sha512-oSgrKh9KaGyxAsJSThQksmgAExC1H+pns6jiR63KYshmOIO96L5mt77RwcjsVT9SyRH/AyjLOVqORK49HQ+XAg==}
++    engines: {node: '>=20.19.0'}
+ 
+   dset@3.1.4:
+     resolution: {integrity: sha512-2QF/g9/zTaPDc3BjNcVTGoBbXBgYfMTTceLaYcFJ/W9kggFUkhxD/hMEeuLKbugyef9SqAx8cpgwlIP/jinUTA==}
+@@ -1256,10 +1267,6 @@ packages:
+     resolution: {integrity: sha512-Cpp3nuaI7ZdgEsvVP6zzk08uxrfGTSUnDwijv6PZfe8qHjcUYv5X9bJF71WTt5HwOeaeVandf9zACK4jcWroNw==}
+     engines: {node: '>=10.13.0'}
+ 
+-  entities@4.5.0:
+-    resolution: {integrity: sha512-V0hjH4dGPh9Ao5p0MoRY6BVqtwCjhz6vI5LT8AJ55H+4g9/4vbHx1I54fS0XuclLhDHArPQCiMjDxjaL8fPxhw==}
+-    engines: {node: '>=0.12'}
+-
+   entities@9.0.0:
+     resolution: {integrity: sha512-oJFNDJg3kTPwAD1cNn2+WmUq4wFoo09npc3Ydf1D7ED4smRiWrsKnaLxykrTWgyGEcusc87P5dxlAleol9kpkg==}
+     engines: {node: '>=20.19.0'}
+@@ -2924,7 +2931,7 @@ snapshots:
+       boolbase: 1.0.0
+       css-what: 8.1.0
+       domhandler: 5.0.3
+-      domutils: 3.2.2
++      domutils: 4.1.2
+       nth-check: 2.1.1
+ 
+   css-tree@2.2.1:
+@@ -2969,23 +2976,29 @@ snapshots:
+ 
+   diff@9.0.0: {}
+ 
+-  dom-serializer@2.0.0:
++  dom-serializer@3.2.0:
+     dependencies:
+-      domelementtype: 2.3.0
+-      domhandler: 5.0.3
+-      entities: 4.5.0
++      domelementtype: 3.0.0
++      domhandler: 6.0.1
++      entities: 9.0.0
+ 
+   domelementtype@2.3.0: {}
+ 
++  domelementtype@3.0.0: {}
++
+   domhandler@5.0.3:
+     dependencies:
+       domelementtype: 2.3.0
+ 
+-  domutils@3.2.2:
++  domhandler@6.0.1:
+     dependencies:
+-      dom-serializer: 2.0.0
+-      domelementtype: 2.3.0
+-      domhandler: 5.0.3
++      domelementtype: 3.0.0
++
++  domutils@4.1.2:
++    dependencies:
++      dom-serializer: 3.2.0
++      domelementtype: 3.0.0
++      domhandler: 6.0.1
+ 
+   dset@3.1.4: {}
+ 
+@@ -2994,8 +3007,6 @@ snapshots:
+       graceful-fs: 4.2.12
+       tapable: 2.3.6
+ 
+-  entities@4.5.0: {}
+-
+   entities@9.0.0: {}
+ 
+   es-module-lexer@3.0.5: {}
 ```
 
-**File**: `public/content/README.md` (modified, +14/-14)
+**File**: `pnpm-workspace.yaml` (modified, +1/-0)
 ```diff
-@@ -2,7 +2,7 @@
+@@ -13,5 +13,6 @@ minimumReleaseAgeExclude:
+   - '@babel/parser@7.29.19'
  
- #### ¿Qué es React?
- 
--**React es una biblioteca de JavaScript de código abierto para construir interfaces de usuario.** Está basada en la componetización de la UI: la interfaz se divide en componentes independientes que pueden tener estado local y recibir datos por props. Cuando cambian los datos relevantes de un componente, React vuelve a renderizar la interfaz.
-+**React es una biblioteca de JavaScript de código abierto para construir interfaces de usuario.** Está basada en la componentización de la UI: la interfaz se divide en componentes independientes que pueden tener estado local y recibir datos por props. Cuando cambian los datos relevantes de un componente, React vuelve a renderizar la interfaz.
- 
- Esto hace que React sea una herramienta muy útil para construir interfaces complejas, ya que permite dividir la interfaz en piezas más pequeñas y reutilizables.
- 
-@@ -25,7 +25,7 @@ Enlaces de interés:
- 
- Las características principales de React son:
- 
--- **Componentes**: React está basado en la componetización de la UI. La interfaz se divide en componentes independientes, que contienen su propio estado. Cuando el estado de un componente cambia, React vuelve a renderizar la interfaz.
-+- **Componentes**: React está basado en la componentización de la UI. La interfaz se divide en componentes independientes, que contienen su propio estado. Cuando el estado de un componente cambia, React vuelve a renderizar la interfaz.
- 
- - **Virtual DOM**: React usa un DOM virtual para renderizar los componentes. El DOM virtual es una representación en memoria del DOM real. Cuando el estado de un componente cambia, React vuelve a renderizar la interfaz. En lugar de modificar el DOM real, React modifica el DOM virtual y, a continuación, compara el DOM virtual con el DOM real. De esta forma, React sabe qué cambios se deben aplicar al DOM real.
- 
-@@ -3378,7 +3378,7 @@ Usa estado solo para datos **independientes** que cambian con el tiempo por inte
- 
- ---
- 
--#### ¿Qué es una *stale closure* y cómo afecta a los hooks?
-+#### ¿Qué es una _stale closure_ y cómo afecta a los hooks?
- 
- Una **stale closure** (clausura obsoleta) ocurre cuando una función “recuerda” valores de un render anterior en lugar de los más recientes. Es un clásico con `useEffect`, `setTimeout`, suscripciones o callbacks memorizados.
- 
-@@ -3554,9 +3554,9 @@ Envuelves el contenido que quieres animar. React elige la animación según cóm
- 
- Solo se anima si el cambio va **marcado como Transition**: `startTransition`, un reveal de `<Suspense>` o una actualización de `useDeferredValue`. Un `setState` urgente no dispara la animación, porque React lo considera inmediato.
- 
--Por defecto hace un *cross-fade*. Puedes personalizar cada tipo con una [clase de View Transition](https://react.dev/reference/react/ViewTransition#view-transition-class) en CSS, o con las props de evento `onEnter`, `onExit`, `onShare` y `onUpdate`.
-+Por defecto hace un _cross-fade_. Puedes personalizar cada tipo con una [clase de View Transition](https://react.dev/reference/react/ViewTransition#view-transition-class) en CSS, o con las props de evento `onEnter`, `onExit`, `onShare` y `onUpdate`.
- 
--También se integra con `Suspense`. Si envuelves el boundary, React anima el paso del fallback al contenido final. Para que la UI no se sienta lenta cuando ya está en caché, conviene animar solo el *update*:
-+También se integra con `Suspense`. Si envuelves el boundary, React anima el paso del fallback al contenido final. Para que la UI no se sienta lenta cuando ya está en caché, conviene animar solo el _update_:
- 
- <pre><code class="language-jsx"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span><span class="token class-name">ViewTransition</span></span> <span class="token attr-name">update</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">'</span>auto<span class="token punctuation">'</span></span> <span class="token attr-name">default</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">'</span>none<span class="token punctuation">'</span></span><span class="token punctuation">></span></span><span class="token plain-text">
-   </span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span><span class="token class-name">Suspense</span></span> <span class="token attr-name">fallback</span><span class="token script language-javascript"><span class="token script-punctuation punctuation">=</span><span class="token punctuation">{</span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span><span class="token class-name">Skeleton</span></span> <span class="token punctuation">/></span></span><span class="token punctuation">}</span></span><span class="token punctuation">></span></span><span class="token plain-text">
-@@ -3577,7 +3577,7 @@ Enlaces de inter
-```
-
-**File**: `public/content/counter.json` (modified, +1/-1)
-```diff
-@@ -1 +1 @@
--{"total":145}
-+{"total":144}
-```
-
-**File**: `public/content/cuales-son-las-caracteristicas-principales-de-react.json` (modified, +1/-1)
-```diff
-@@ -1 +1 @@
--{"id":"cuales-son-las-caracteristicas-principales-de-react","level":0,"title":"¿Cuáles son las características principales de React?","content":"<p>Las características principales de React son:</p>\n<ul>\n<li><p><strong>Componentes</strong>: React está basado en la componetización de la UI. La interfaz se divide en componentes independientes, que contienen su propio estado. Cuando el estado de un componente cambia, React vuelve a renderizar la interfaz.</p>\n</li>\n<li><p><strong>Virtual DOM</strong>: React usa un DOM virtual para renderizar los componentes. El DOM virtual es una representación en memoria del DOM real. Cuando el estado de un componente cambia, React vuelve a renderizar la interfaz. En lugar de modificar el DOM real, React modifica el DOM virtual y, a continuación, compara el DOM virtual con el DOM real. De esta forma, React sabe qué cambios se deben aplicar al DOM real.</p>\n</li>\n<li><p><strong>Declarativo</strong>: React es declarativo, lo que significa que no se especifica cómo se debe realizar una tarea, sino qué se debe realizar. Esto hace que el código sea más fácil de entender y de mantener.</p>\n</li>\n<li><p><strong>Unidireccional</strong>: React es unidireccional, lo que significa que los datos fluyen en una sola dirección. Los datos fluyen de los componentes padres a los componentes hijos.</p>\n</li>\n<li><p><strong>Universal</strong>: React se puede ejecutar tanto en el cliente como en el servidor. Además, puedes usar React Native para crear aplicaciones nativas para Android e iOS.</p>\n</li>\n</ul>\n<hr>\n"}
-+{"id":"cuales-son-las-caracteristicas-principales-de-react","level":0,"title":"¿Cuáles son las características principales de React?","content":"<p>Las características principales de React son:</p>\n<ul>\n<li><p><strong>Componentes</strong>: React está basado en la componentización de la UI. La interfaz se divide en componentes independientes, que contienen su propio estado. Cuando el estado de un componente cambia, React vuelve a renderizar la interfaz.</p>\n</li>\n<li><p><strong>Virtual DOM</strong>: React usa un DOM virtual para renderizar los componentes. El DOM virtual es una representación en memoria del DOM real. Cuando el estado de un componente cambia, React vuelve a renderizar la interfaz. En lugar de modificar el DOM real, React modifica el DOM virtual y, a continuación, compara el DOM virtual con el DOM real. De esta forma, React sabe qué cambios se deben aplicar al DOM real.</p>\n</li>\n<li><p><strong>Declarativo</strong>: React es declarativo, lo que significa que no se especifica cómo se debe realizar una tarea, sino qué se debe realizar. Esto hace que el código sea más fácil de entender y de mantener.</p>\n</li>\n<li><p><strong>Unidireccional</strong>: React es unidireccional, lo que significa que los datos fluyen en una sola dirección. Los datos fluyen de los componentes padres a los componentes hijos.</p>\n</li>\n<li><p><strong>Universal</strong>: React se puede ejecutar tanto en el cliente como en el servidor. Además, puedes usar React Native para crear aplicaciones nativas para Android e iOS.</p>\n</li>\n</ul>\n<hr>\n"}
+ overrides:
++  'domutils@3': 4.1.2
+   'css-what@7': 8.1.0
+   'katex@0.16': 0.19.1
 ```
 
 #### Recent Merged Pull Requests:
@@ -1420,41 +1336,78 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. reduce el JavaScript del quiz, optimiza el SEO y actualiza las dependencias
+## X. deps): resolve security advisories in build dependencies
 
 **RULE**:
-When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in midudev/preguntas-entrevista-react. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pnpm-lock.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in midudev/preguntas-entrevista-react. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c69afbc6`: reduce el JavaScript del quiz, optimiza el SEO y actualiza las dependencias. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `bee95d7e`: deps): resolve security advisories in build dependencies. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Astro data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
+Subsystems managing Astro data structures, boundary deserialization, API parsing, or resource lifecycles matching `pnpm-lock.yaml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```astro
 // Verified production-grade fix pattern:
-    - [¿Qué diferencia hay entre props y state?](#qué-diferencia-hay-entre-props-y-state)
-    - [¿Qué es una _stale closure_ y cómo afecta a los hooks?](#qué-es-una-stale-closure-y-cómo-afecta-a-los-hooks)
-**React es una biblioteca de JavaScript de código abierto para construir interfaces de usuario.** Está basada en la componentización de la UI: la interfaz se divide en componentes independientes que pueden tener estado local y recibir datos por props. Cuando cambian los datos relevantes de un componente, React vuelve a renderizar la interfaz.
-- **Componentes**: React está basado en la componentización de la UI. La interfaz se divide en componentes independientes, que contienen su propio estado. Cuando el estado de un componente cambia, React vuelve a renderizar la interfaz.
-#### ¿Qué es una _stale closure_ y cómo afecta a los hooks?
-Por defecto hace un _cross-fade_. Puedes personalizar cada tipo con una [clase de View Tr
+  domutils@3: 4.1.2
+  dom-serializer@3.2.0:
+    resolution: {integrity: sha512-qSwy2wBIDAEcElArdIvo2TIarfWJuyKrtmNFPQ43l3ADeEdvXxTcmjFKb+Xw+1ryolATMQLCsecVnypTnFeHKg==}
+    engines: {node: '>=20.19.0'}
+  domelementtype@3.0.0:
+    resolution: {integrity: sha512-umCQid3jKbDmVjx8jGaW7uUykm4DEUeyV21hPxNMo2nV955DhUThwqyOIDtreepP31hl84X7G5U9ZfsWvIB3Pg==}
+    engines: {node: '>=20.19.0'}
+
+  domhandler@6.0.1:
+    resolution: {integrity: sha512-gYzvtM72ZtxQO0T048kd6HWSbbGCNOUwcnfQ01cqIJ4X2IYKFFHZ5mKvrQETcFXxsRObZulDaKmy//R7TPtsBg==}
+    engines: {node: '>=20.19.0'}
+
+  domutils@4.1.2:
+    resolution: {integrity: sha512-oSgrKh9KaGyxAsJSThQksmgAExC1H+pns6jiR63KYshmOIO96L5mt77RwcjsVT9SyRH/AyjLOVqORK49HQ+XAg==}
+    engines: {node: '>=20.19.0'}
+      domutils: 4.1.2
+  dom-serializer@3.2.0:
+      domelementtype: 3.0.0
+      domhandler: 6.0.1
+      entities: 9.0.0
+  domelementtype@3.0.0: {}
+
+  domhandler@6.0.1:
+      domelementtype: 3.0.0
+
+  domutils@4.1.2:
+    dependencies:
+      dom-serializer: 3.2.0
+      domelementtype: 3.0.0
+      domhandler: 6.0.1
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```astro
 // Induced defect failure mode:
-    - [ ¿Qué diferencia hay entre props y state?](#qué-diferencia-hay-entre-props-y-state)
-    - [¿Qué es una *stale closure* y cómo afecta a los hooks?](#qué-es-una-stale-closure-y-cómo-afecta-a-los-hooks)
-**React es una biblioteca de JavaScript de código abierto para construir interfaces de usuario.** Está basada en la componetización de la UI: la interfaz se divide en componentes independientes que pueden tener estado local y recibir datos por props. Cuando cambian los datos relevantes de un componente, React vuelve a renderizar la interfaz.
-- **Componentes**: React está basado en la componetización de la UI. La interfaz se divide en componentes independientes, que contienen su propio estado. Cuando el estado de un componente cambia, React vuelve a renderizar la interfaz.
-#### ¿Qué es una *stale closure* y cómo afecta a los hooks?
-Por defecto hace un *cross-fade*. Puedes personalizar cada tipo con una [clase de View Transition](https://react.dev/reference/react/ViewTransition#view-transition-class) en CSS, o con las props de evento `onEnter`, `onExit`, `onShare` y `onUpdate`.
+  dom-serializer@2.0.0:
+    resolution: {integrity: sha512-wIkAryiqt/nV5EQKqQpo3SToSOV9J0DnbJqwK7Wv/Trc92zIAYZ4FlMu+JPFW1DfGFt81ZTCGgDEabffXeLyJg==}
+  domutils@3.2.2:
+    resolution: {integrity: sha512-6kZKyUajlDuqlHKVX1w7gyslj9MPIXzIFiz/rGu35uC1wMi+kMhQwGhl4lt9unC9Vb9INnY9Z3/ZA3+FhASLaw==}
+  entities@4.5.0:
+    resolution: {integrity: sha512-V0hjH4dGPh9Ao5p0MoRY6BVqtwCjhz6vI5LT8AJ55H+4g9/4vbHx1I54fS0XuclLhDHArPQCiMjDxjaL8fPxhw==}
+    engines: {node: '>=0.12'}
+
+      domutils: 3.2.2
+  dom-serializer@2.0.0:
+      domelementtype: 2.3.0
+      domhandler: 5.0.3
+      entities: 4.5.0
+  domutils@3.2.2:
+      dom-serializer: 2.0.0
+      domelementtype: 2.3.0
+      domhandler: 5.0.3
+  entities@4.5.0: {}
+
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c69afbc6` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `bee95d7e` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

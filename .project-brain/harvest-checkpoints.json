@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-27T02:22:29.792Z",
+  "last_updated": "2026-12-27T02:34:11.883Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1070,14 +1070,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-hexgrad-kokoro-82m",
-      "content_hash": "4b98e6b84ff11716952a5d7f0b536d51247f0ac7aefb9ea6dc2fd5eeb2ef5674",
-      "verified_at": "2026-12-24T05:57:55.621Z",
+      "content_hash": "3bdce0294149100be5527f2c23ed85948554aee6937e751d6b33d21c43c7534a",
+      "verified_at": "2026-12-27T02:34:03.940Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-24T05:57:55.621Z"
+      "last_updated": "2026-12-27T02:34:03.940Z"
     },
     "openai/whisper-large-v3": {
       "repository": "openai/whisper-large-v3",
@@ -7701,14 +7701,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-midudev-preguntas-entrevista-react",
-      "content_hash": "51afa62ccaf42cd1c7e19166e1c66b96bb5661789fccd9eb8a425bbab5a2173a",
-      "verified_at": "2026-12-13T20:06:06.067Z",
+      "content_hash": "9e4dffb2608cef2e238bc3156b670c0c10c51a9b2780ffc294869ec623c8c5d8",
+      "verified_at": "2026-12-27T02:34:11.882Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-13T20:06:06.067Z"
+      "last_updated": "2026-12-27T02:34:11.883Z"
     },
     "Orange-Cyberdefense/GOAD": {
       "repository": "Orange-Cyberdefense/GOAD",

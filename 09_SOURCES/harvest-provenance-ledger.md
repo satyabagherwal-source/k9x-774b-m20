@@ -22137,3 +22137,5 @@ Every entry in this ledger must capture:
 | `learn-github-mufeedvh-code2prompt` | `https://github.com/mufeedvh/code2prompt` | `5cb2732c` | Multi-dimensional audit evidence | 2026-12-27T02:08:06.707Z |
 | `learn-huggingface-compvis-stable-diffusion-v1-4` | `https://huggingface.co/CompVis/stable-diffusion-v1-4` | `hf-compvis` | Multi-dimensional audit evidence | 2026-12-27T02:22:17.245Z |
 | `learn-github-mitmproxy-mitmproxy` | `https://github.com/mitmproxy/mitmproxy` | `6525b82a` | Multi-dimensional audit evidence | 2026-12-27T02:22:29.779Z |
+| `learn-huggingface-hexgrad-kokoro-82m` | `https://huggingface.co/hexgrad/Kokoro-82M` | `hf-hexgrad` | Multi-dimensional audit evidence | 2026-12-27T02:34:03.918Z |
+| `learn-github-midudev-preguntas-entrevista-react` | `https://github.com/midudev/preguntas-entrevista-react` | `a763dddb` | Multi-dimensional audit evidence | 2026-12-27T02:34:11.874Z |

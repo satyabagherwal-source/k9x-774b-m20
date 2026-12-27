@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-27T02:22:29.787Z",
-  "total_cycles_completed": 20731,
-  "total_learnings_persisted": 20731,
-  "total_rules_promoted": 17418,
+  "last_updated": "2026-12-27T02:34:11.880Z",
+  "total_cycles_completed": 20733,
+  "total_learnings_persisted": 20733,
+  "total_rules_promoted": 17419,
   "history": [
-    {
-      "timestamp": "2026-12-25T21:06:34.731Z",
-      "repository": "NucleoidAI/Nucleoid",
-      "learningId": "learn-github-nucleoidai-nucleoid",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-25T21:22:02.170Z",
-      "repository": "metalbear-co/mirrord",
-      "learningId": "learn-github-metalbear-co-mirrord",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-25T21:22:10.523Z",
       "repository": "gocd/gocd",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-27T02:22:29.787Z",
       "repository": "mitmproxy/mitmproxy",
       "learningId": "learn-github-mitmproxy-mitmproxy",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-27T02:34:03.924Z",
+      "repository": "hexgrad/Kokoro-82M",
+      "learningId": "learn-huggingface-hexgrad-kokoro-82m",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-27T02:34:11.880Z",
+      "repository": "midudev/preguntas-entrevista-react",
+      "learningId": "learn-github-midudev-preguntas-entrevista-react",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

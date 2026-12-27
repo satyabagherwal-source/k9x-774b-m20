@@ -57,17 +57,17 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-27T01:34:38.445Z",
+    "lastChecked": "2026-12-27T02:34:14.446Z",
     "revisionIdentifier": "a397b067",
-    "lastVerified": "2026-12-27T01:34:38.445Z"
+    "lastVerified": "2026-12-27T02:34:14.446Z"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-27T02:22:34.275Z",
-    "lastVerified": "2026-12-27T02:22:34.275Z",
+    "lastChecked": "2026-12-27T02:34:15.921Z",
+    "lastVerified": "2026-12-27T02:34:15.921Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -1856,9 +1856,9 @@
   "aleo-labs-protocol-snarkos": {
     "name": "snarkOS",
     "officialUrl": "https://github.com/aleo-labs-protocol/snarkOS",
-    "lastChecked": "2026-12-26T18:23:32.967Z",
+    "lastChecked": "2026-12-27T02:34:09.370Z",
     "revisionIdentifier": "1432af00",
-    "lastVerified": "2026-12-26T18:23:32.967Z"
+    "lastVerified": "2026-12-27T02:34:09.370Z"
   },
   "paradedb-paradedb": {
     "name": "paradedb/paradedb",
@@ -3465,5 +3465,60 @@
     "lastChecked": "2026-12-27T02:22:25.529Z",
     "revisionIdentifier": "e449d171",
     "lastVerified": "2026-12-27T02:22:25.529Z"
+  },
+  "chmln-sd": {
+    "name": "sd",
+    "officialUrl": "https://github.com/chmln/sd",
+    "lastChecked": "2026-12-27T02:33:59.263Z",
+    "revisionIdentifier": "44febdf8",
+    "lastVerified": "2026-12-27T02:33:59.263Z"
+  },
+  "hf-hexgrad-kokoro-82m": {
+    "name": "hexgrad/Kokoro-82M",
+    "officialUrl": "https://huggingface.co/hexgrad/Kokoro-82M",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-27T02:34:02.000Z",
+    "lastVerified": "2026-12-27T02:34:02.000Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-hexgrad-kokoro-82m",
+    "contentHash": "3bdce0294149100be5527f2c23ed85948554aee6937e751d6b33d21c43c7534a",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "midudev-preguntas-entrevista-react": {
+    "name": "midudev/preguntas-entrevista-react",
+    "officialUrl": "https://github.com/midudev/preguntas-entrevista-react",
+    "sourceType": "github",
+    "technology": "Astro",
+    "lastChecked": "2026-12-27T02:34:10.195Z",
+    "lastVerified": "2026-12-27T02:34:10.195Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-midudev-preguntas-entrevista-react",
+    "contentHash": "9e4dffb2608cef2e238bc3156b670c0c10c51a9b2780ffc294869ec623c8c5d8",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 1,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "go-eagle-eagle": {
+    "name": "eagle",
+    "officialUrl": "https://github.com/go-eagle/eagle",
+    "lastChecked": "2026-12-27T02:34:06.991Z",
+    "revisionIdentifier": "b1301b09",
+    "lastVerified": "2026-12-27T02:34:06.991Z"
+  },
+  "erikgrinaker-toydb": {
+    "name": "toydb",
+    "officialUrl": "https://github.com/erikgrinaker/toydb",
+    "lastChecked": "2026-12-27T02:34:11.757Z",
+    "revisionIdentifier": "2d7cd32e",
+    "lastVerified": "2026-12-27T02:34:11.757Z"
   }
 }

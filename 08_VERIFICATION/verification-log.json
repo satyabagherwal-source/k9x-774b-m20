@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261224-ZHDN",
-    "timestamp": "2026-12-24T11:20:05.051Z",
-    "repository": "RustCrypto/hashes",
-    "learningId": "learn-github-rustcrypto-hashes",
-    "contentHash": "ad651a8f09664b6659072c8f46130c53f09755b0da487a69c20e25b72efb9c86",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261224-ZJ9D",
-    "timestamp": "2026-12-24T11:20:07.489Z",
-    "repository": "sfu-db/connector-x",
-    "learningId": "learn-github-sfu-db-connector-x",
-    "contentHash": "99eef3d3e7910ef2301d218c5d3cf4d4aea355de0b4dd95fe480ab35a5da682b",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261224-36H8",
     "timestamp": "2026-12-24T11:22:57.548Z",
     "repository": "tencent/Hy4.1-flash",
@@ -7490,6 +7460,36 @@
     "repository": "mitmproxy/mitmproxy",
     "learningId": "learn-github-mitmproxy-mitmproxy",
     "contentHash": "21c602574359097db6f4c8f65c18dbe14ecd767b560821ffe55d803298d987ad",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261227-IKND",
+    "timestamp": "2026-12-27T02:34:03.913Z",
+    "repository": "hexgrad/Kokoro-82M",
+    "learningId": "learn-huggingface-hexgrad-kokoro-82m",
+    "contentHash": "3bdce0294149100be5527f2c23ed85948554aee6937e751d6b33d21c43c7534a",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261227-IQSD",
+    "timestamp": "2026-12-27T02:34:11.869Z",
+    "repository": "midudev/preguntas-entrevista-react",
+    "learningId": "learn-github-midudev-preguntas-entrevista-react",
+    "contentHash": "9e4dffb2608cef2e238bc3156b670c0c10c51a9b2780ffc294869ec623c8c5d8",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

@@ -835,8 +835,8 @@
     "sourceUrl": "https://huggingface.co/hexgrad/Kokoro-82M",
     "sourceVersion": "hf-hexgrad-kokoro-82m",
     "license": "Open-Source",
-    "contentHash": "4b98e6b84ff11716952a5d7f0b536d51247f0ac7aefb9ea6dc2fd5eeb2ef5674",
-    "lastHarvestedAt": "2026-12-24T05:57:55.611Z",
+    "contentHash": "3bdce0294149100be5527f2c23ed85948554aee6937e751d6b33d21c43c7534a",
+    "lastHarvestedAt": "2026-12-27T02:34:03.918Z",
     "learningId": "learn-huggingface-hexgrad-kokoro-82m"
   },
   "hf-openai-whisper-large-v3": {
@@ -5053,10 +5053,10 @@
     "repository": "midudev/preguntas-entrevista-react",
     "platform": "github",
     "sourceUrl": "https://github.com/midudev/preguntas-entrevista-react",
-    "sourceVersion": "c69afbc6",
+    "sourceVersion": "a763dddb",
     "license": "MIT",
-    "contentHash": "51afa62ccaf42cd1c7e19166e1c66b96bb5661789fccd9eb8a425bbab5a2173a",
-    "lastHarvestedAt": "2026-12-13T20:06:05.970Z",
+    "contentHash": "9e4dffb2608cef2e238bc3156b670c0c10c51a9b2780ffc294869ec623c8c5d8",
+    "lastHarvestedAt": "2026-12-27T02:34:11.874Z",
     "learningId": "learn-github-midudev-preguntas-entrevista-react"
   },
   "orange-cyberdefense-goad": {
