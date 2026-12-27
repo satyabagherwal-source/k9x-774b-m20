@@ -22188,3 +22188,6 @@ Every entry in this ledger must capture:
 | `learn-github-salvo-rs-salvo` | `https://github.com/salvo-rs/salvo` | `905b16c8` | Multi-dimensional audit evidence | 2026-12-27T07:07:27.038Z |
 | `learn-huggingface-aleph-alpha-kolibri-1` | `https://huggingface.co/Aleph-Alpha/Kolibri-1` | `hf-aleph-a` | Multi-dimensional audit evidence | 2026-12-27T07:21:28.591Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `c3a4cea1` | Multi-dimensional audit evidence | 2026-12-27T07:21:45.581Z |
+| `learn-huggingface-fermionresearch-phonon-2` | `https://huggingface.co/FermionResearch/Phonon-2` | `hf-fermion` | Multi-dimensional audit evidence | 2026-12-27T07:33:24.994Z |
+| `learn-github-gocd-gocd` | `https://github.com/gocd/gocd` | `b1de2142` | Multi-dimensional audit evidence | 2026-12-27T07:33:34.789Z |
+| `learn-github-apache-shardingsphere` | `https://github.com/apache/shardingsphere` | `499d504d` | Multi-dimensional audit evidence | 2026-12-27T07:33:40.242Z |

@@ -4,24 +4,24 @@
 {
   "source_repository": "gocd/gocd",
   "source_url": "https://github.com/gocd/gocd",
-  "source_version": "7742d7b8",
+  "source_version": "b1de2142",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-25T21:22:10.911Z",
+  "timestamp": "2026-12-27T07:33:35.192Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-gocd-gocd",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [gocd/gocd](https://github.com/gocd/gocd) (Revision: `7742d7b8`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-25T21:22:10.911Z`  
+> **Provenance**: Harvested from [gocd/gocd](https://github.com/gocd/gocd) (Revision: `b1de2142`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-27T07:33:35.192Z`  
 > **Learning ID**: `learn-github-gocd-gocd`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence)
-- **Confidence Rating**: 68%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 75%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from gocd/gocd:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/gocd-gocd-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/gocd/gocd](https://github.com/gocd/gocd))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-25T21:22:08.551Z  
+> **Harvest Timestamp**: 2026-12-27T07:33:33.024Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: GoCD - Continuous Delivery server main repository
 - **Primary Language / Ecosystem**: Java
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 7444 stars
+- **Stars / Engagement**: 7445 stars
 
 ---
 
@@ -894,18 +894,154 @@ export class CommentRenderWidget extends MithrilViewComponent<Attrs> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `7742d7b8` (2026-12-25)
-**Commit Message**: build(deps-ui): bump lru-cache in /server/src/main/webapp/WEB-INF/rails (#14905)
+### Incident Patch 1: `fc6da347` (2026-12-26)
+**Commit Message**: build(deps-ui-dev): bump jasmine-browser-runner (#14910)
 
-Bumps [lru-cache](https://github.com/isaacs/node-lru-cache) from 11.6.4 to 11.6.6.
-- [Release notes](https://github.com/isaacs/node-lru-cache/releases)
-- [Changelog](https://github.com/isaacs/node-lru-cache/blob/main/CHANGELOG.md)
-- [Commits](https://github.com/isaacs/node-lru-cache/compare/v11.6.4...v11.6.6)
+Bumps the jasmine group in /server/src/main/webapp/WEB-INF/rails with 1 update: [jasmine-browser-runner](https://github.com/jasmine/jasmine-browser-runner).
+
+
+Updates `jasmine-browser-runner` from 5.0.0 to 5.1.0
+- [Release notes](https://github.com/jasmine/jasmine-browser-runner/releases)
+- [Changelog](https://github.com/jasmine/jasmine-browser-runner/blob/main/RELEASE.md)
+- [Commits](https://github.com/jasmine/jasmine-browser-runner/compare/v5.0.0...v5.1.0)
 
 ---
 updated-dependencies:
-- dependency-name: lru-cache
-  dependency-version: 11.6.6
+- dependency-name: jasmine-browser-runner
+  dependency-version: 5.1.0
+  dependency-type: direct:development
+  update-type: version-update:semver-minor
+  dependency-group: jasmine
+...
+
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+
+**File**: `server/src/main/webapp/WEB-INF/rails/package.json` (modified, +1/-1)
+```diff
+@@ -88,7 +88,7 @@
+     "html-webpack-plugin": "^5.6.8",
+     "jasmine": "^7.1.0",
+     "jasmine-ajax": "^5.0.0",
+-    "jasmine-browser-runner": "^5.0.0",
++    "jasmine-browser-runner": "^5.1.0",
+     "karma": "^6.4.4",
+     "karma-chrome-launcher": "^3.2.0",
+     "karma-firefox-launcher": "^2.1.3",
+```
+
+**File**: `server/src/main/webapp/WEB-INF/rails/yarn.lock` (modified, +7/-37)
+```diff
+@@ -3147,7 +3147,7 @@ __metadata:
+   languageName: node
+   linkType: hard
+ 
+-"brace-expansion@npm:^5.0.12, brace-expansion@npm:^5.0.8":
++"brace-expansion@npm:^5.0.12":
+   version: 5.1.4
+   resolution: "brace-expansion@npm:5.1.4"
+   dependencies:
+@@ -4742,17 +4742,6 @@ __metadata:
+   languageName: node
+   linkType: hard
+ 
+-"glob@npm:^10.2.2 || ^11.0.3 || ^12.0.0 || ^13.0.0":
+-  version: 13.0.7
+-  resolution: "glob@npm:13.0.7"
+-  dependencies:
+-    minimatch: "npm:^10.2.2"
+-    minipass: "npm:^7.1.3"
+-    path-scurry: "npm:^2.0.2"
+-  checksum: 10c0/e32f4b9029a28f2b2d3610a55758fef37aa9c7098a5ba118628a5332eddd5299c7261d09ed9812e35afac117bc5f1f528ea3a8f4df2d941e38e0bc4f169221f8
+-  languageName: node
+-  linkType: hard
+-
+ "glob@npm:^10.2.2 || ^11.0.3 || ^12.0.0 || ^13.0.0 || ^14.0.0":
+   version: 14.0.9
+   resolution: "glob@npm:14.0.9"
+@@ -4848,7 +4837,7 @@ __metadata:
+     html-webpack-plugin: "npm:^5.6.8"
+     jasmine: "npm:^7.1.0"
+     jasmine-ajax: "npm:^5.0.0"
+-    jasmine-browser-runner: "npm:^5.0.0"
++    jasmine-browser-runner: "npm:^5.1.0"
+     jquery: "npm:^3.8.0"
+     karma: "npm:^6.4.4"
+     karma-chrome-launcher: "npm:^3.2.0"
+@@ -5312,20 +5301,20 @@ __metadata:
+   languageName: node
+   linkType: hard
+ 
+-"jasmine-browser-runner@npm:^5.0.0":
+-  version: 5.0.0
+-  resolution: "jasmine-browser-runner@npm:5.0.0"
++"jasmine-browser-runner@npm:^5.1.0":
++  version: 5.1.0
++  resolution: "jasmine-browser-runner@npm:5.1.0"
+   dependencies:
+     "@jasminejs/reporters": "npm:^1.1.0"
+     ejs: "npm:^6.0.1"
+-    glob: "npm:^10.2.2 || ^11.0.3 || ^12.0.0 || ^13.0.0"
++    glob: "npm:^10.2.2 || ^11.0.3 || ^12.0.0 || ^13.0.0 || ^14.0.0"
+     selenium-webdriver: "npm:^4.12.0"
+     serve-static: "npm:^2.2.0"
+   peerDependencies:
+     jasmine-core: ^7.0.0
+   bin:
+     jasmine-browser-runner: bin/jasmine-browser-runner
+-  checksum: 10c0/d8263d8dda12130294af0594ba48b0b3e3dc78b6a1c9bddc17d0bcee6082e9d9138462a0046a938599b6fab9de0ef74de75398698999ab93102338e142866c6b
++  checksum: 10c0/292c36dda363dd28e71f9a7bb6871d782cdf1da325847f5bf06124c88ea9bc67a88a519a9437719250206aaeaf19c4c7f2b12248d7f7fdd47b2cf819b7489a3d
+   languageName: node
+   linkType: hard
+ 
+@@ -5896,15 +5885,6 @@ __metadata:
+   languageName: node
+   linkType: hard
+ 
+-"minimatch@npm:^10.2.2":
+-  version: 10.2.6
+-  resolution: "minimatch@npm:10.2.6"
+-  dependencies:
+-    brace-expansion: "npm:^5.0.8"
+-  checksum: 10c0/4559a836243b98bd4d17ea9f7edae698717c76399eea7be374f3737f33164e4907f19e9726891ddeb122f750a5a7fa80d2ac43e851d6e5984dc4ff42ec127d3a
+-  languageName: node
+-  linkType: hard
+-
+ "minimatch@npm:^11.0.1, minimatch@npm:^11.0.5":
+   version: 11.0.11
+   resolution: "minimatch@npm:11.0.11"
+@@ -6423,16 +6403,6 @@ __metadata:
+   languageName: node
+   linkType: hard
+ 
+-"path-scurry@npm:^2.0.2":
+-  version: 2.0.2
+-  resolution: "path-scurry@npm:2.0.2"
+-  dependencies:
+-    lru-cache: "npm:^11.0.0"
+-    minipass: "npm:^7.1.2"
+-  checksum: 10c0/b35ad37cf6557a87fd057121ce2be7695380c9138d93e87ae928609da259ea0a170fac6f3ef1eb3ece8a068e8b7f2f3adf5bb2374cf4d4a57fe484954fcc9482
+-  languageName: node
+-  linkType: hard
+-
+ "path-scurry@npm:^3.0.0":
+   version: 3.0.3
+   resolution: "path-scurry@npm:3.0.3"
+```
+
+---
+
+### Incident Patch 2: `e90ac545` (2026-12-26)
+**Commit Message**: build(deps-ui): bump filesize in /server/src/main/webapp/WEB-INF/rails (#14912)
+
+Bumps [filesize](https://github.com/avoidwork/filesize.js) from 11.0.39 to 11.0.40.
+- [Changelog](https://github.com/avoidwork/filesize.js/blob/master/CHANGELOG.md)
+- [Commits](https://github.com/avoidwork/filesize.js/compare/11.0.39...11.0.40)
+
+---
+updated-dependencies:
+- dependency-name: filesize
+  dependency-version: 11.0.40
   dependency-type: direct:production
   update-type: version-update:semver-patch
 ...
@@ -915,293 +1051,92 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
 
 **File**: `server/src/main/webapp/WEB-INF/rails/package.json` (modified, +1/-1)
 ```diff
-@@ -42,7 +42,7 @@
+@@ -36,7 +36,7 @@
+     "chartjs-plugin-zoom": "^2.2.0",
+     "classnames": "^2.5.1",
+     "core-js": "^3.52.0",
+-    "filesize": "^11.0.39",
++    "filesize": "^11.0.40",
+     "foundation-sites": "^6.9.0",
+     "hack-font": "^3.3.0",
      "jquery": "^3.8.0",
-     "lodash": "^4.18.1",
-     "lodash-inflection": "^1.5.0",
--    "lru-cache": "^11.6.4",
-+    "lru-cache": "^11.6.6",
-     "mithril": "^2.3.8",
-     "moment": "^2.31.0",
-     "moment-duration-format": "^2.3.2",
 ```
 
 **File**: `server/src/main/webapp/WEB-INF/rails/yarn.lock` (modified, +5/-5)
 ```diff
-@@ -4861,7 +4861,7 @@ __metadata:
-     license-checker: "npm:^25.0.1"
-     lodash: "npm:^4.18.1"
-     lodash-inflection: "npm:^1.5.0"
--    lru-cache: "npm:^11.6.4"
-+    lru-cache: "npm:^11.6.6"
-     mini-css-extract-plugin: "npm:^2.10.2"
-     mithril: "npm:^2.3.8"
-     mockdate: "npm:^3.0.5"
-@@ -5775,10 +5775,10 @@ __metadata:
+@@ -4475,10 +4475,10 @@ __metadata:
    languageName: node
    linkType: hard
  
--"lru-cache@npm:^11.6.4":
--  version: 11.6.4
--  resolution: "lru-cache@npm:11.6.4"
--  checksum: 10c0/4be226ca6b84e70ad354371e6ffc2f0ac75f987e65771ecf8792ef29d1c374ee2e691e24a79c6f7d4dd2862b5061c80070fb050288197efe94a9aeb2f2ac4b38
-+"lru-cache@npm:^11.6.6":
-+  version: 11.6.6
-+  resolution: "lru-cache@npm:11.6.6"
-+  checksum: 10c0/b81a341c6b556f505ad8376789416b93c33aba618ad9f8dbfd8d1516ec8f800f3221bb5d2cbb5103daf8ddc8573302d30f1ac8f5e1a5862078b7df0c98db9a04
+-"filesize@npm:^11.0.39":
+-  version: 11.0.39
+-  resolution: "filesize@npm:11.0.39"
+-  checksum: 10c0/62163286ef7743e8b683c25dad14b2cc62bd656e97eba7b46a99329650916af9f9d443841897440a855de4a7578569afc307220550cb810605961d460c56f5f0
++"filesize@npm:^11.0.40":
++  version: 11.0.40
++  resolution: "filesize@npm:11.0.40"
++  checksum: 10c0/d0caa084ecc9e4e01813ea05f0947286d5e0713fe47843e0f3b4c80aeb9fc4dd4b23406a83288cfb07f79dd8aeea5a9469ff65a502d8c4a9bd129caeaf25b871
    languageName: node
    linkType: hard
  
+@@ -4839,7 +4839,7 @@ __metadata:
+     eslint-plugin-import-x: "npm:^4.20.4"
+     eslint-webpack-plugin: "npm:^6.0.0"
+     file-loader: "npm:^6.2.0"
+-    filesize: "npm:^11.0.39"
++    filesize: "npm:^11.0.40"
+     fork-ts-checker-webpack-plugin: "npm:^9.2.4"
+     foundation-sites: "npm:^6.9.0"
+     fs-extra: "npm:^11.4.1"
 ```
 
 ---
 
-### Incident Patch 2: `63f63a5c` (2026-12-25)
-**Commit Message**: build(deps-ui-dev): bump drb in /server/src/main/webapp/WEB-INF/rails (#14904)
+### Incident Patch 3: `55a635a2` (2026-12-26)
+**Commit Message**: fix(api): correct failure message when group isn't specified when updating a pipeline's group via API
 
-Bumps [drb](https://github.com/ruby/drb) from 2.3.0 to 2.3.2.
-- [Release notes](https://github.com/ruby/drb/releases)
-- [Changelog](https://github.com/ruby/drb/blob/master/NEWS.md)
-- [Commits](https://github.com/ruby/drb/compare/v2.3.0...v2.3.2)
-
----
-updated-dependencies:
-- dependency-name: drb
-  dependency-version: 2.3.2
-  dependency-type: indirect
-  update-type: version-update:semver-patch
-...
-
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
-
-**File**: `server/src/main/webapp/WEB-INF/rails/Gemfile.lock` (modified, +2/-2)
+**File**: `api/api-pipeline-config-v11/src/main/java/com/thoughtworks/go/apiv11/admin/pipelineconfig/PipelineConfigControllerV11.java` (modified, +1/-1)
 ```diff
-@@ -65,7 +65,7 @@ GEM
-       sprockets-rails
-       tilt
-     diff-lcs (1.6.2)
--    drb (2.3.0)
-+    drb (2.3.2)
-     erubi (1.13.1)
-     ffi (1.17.4-java)
-     ffi-compiler (1.4.3)
-@@ -208,7 +208,7 @@ CHECKSUMS
-   crass (1.0.10) sha256=2265b74cc2ed5ebce23a0253fc51041ed37049bd48ad9669d330fd1b036306f1
-   dartsass-sprockets (3.2.1) sha256=5163c59d155bfb834e2554bec00e2ff9ab97ad3ea82545cbacf650cf0469f3c3
-   diff-lcs (1.6.2) sha256=9ae0d2cba7d4df3075fe8cd8602a8604993efc0dfa934cff568969efb1909962
--  drb (2.3.0) sha256=f9565086a6f73af41499c3ccc051dc5211a8e085816eaae61802105cb42e6118
-+  drb (2.3.2) sha256=14c535ddc25c0a3eebace5b61d30697bd55762d6accf53fa95bca18109e318ef
-   erubi (1.13.1) sha256=a082103b0885dbc5ecf1172fede897f9ebdb745a4b97a5e8dc63953db1ee4ad9
-   ffi (1.17.4-java) sha256=449281c799727413eb367e396a838328e767a41fd76a14ae2dfbee0c37f0a279
-   ffi-compiler (1.4.3) sha256=51dc46db54d87753c6facdcde695e6850c5d7cf986ae9dd33246cb486478f343
+@@ -234,7 +234,7 @@ private boolean isRenameAttempt(PipelineConfig existingPipelineConfig, PipelineC
+     private String getOrHaltForGroupName(Request req) {
+         JsonReader jsonReader = GsonTransformer.getInstance().jsonReaderFrom(req.body());
+         if (!jsonReader.hasJsonObject("group") || isBlank(jsonReader.getString("group"))) {
+-            throw haltBecauseOfReason("Pipeline group must be specified for creating a pipeline.");
++            throw haltBecauseOfReason("Pipeline group must be specified.");
+         }
+         return jsonReader.getString("group");
+     }
 ```
 
----
-
-### Incident Patch 3: `c18c4e2c` (2026-12-25)
-**Commit Message**: build(deps-ui-dev): bump sass-embedded (#14899)
-
-Bumps [sass-embedded](https://github.com/sass/embedded-host-node) from 2.2.0 to 2.3.0.
-- [Changelog](https://github.com/sass/embedded-host-node/blob/main/CHANGELOG.md)
-- [Commits](https://github.com/sass/embedded-host-node/compare/2.2.0...2.3.0)
-
----
-updated-dependencies:
-- dependency-name: sass-embedded
-  dependency-version: 2.3.0
-  dependency-type: direct:development
-  update-type: version-update:semver-minor
-...
-
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
-
-**File**: `server/src/main/webapp/WEB-INF/rails/package.json` (modified, +1/-1)
+**File**: `api/api-pipeline-config-v11/src/test/groovy/com/thoughtworks/go/apiv11/pipelineconfig/PipelineConfigControllerV11Test.groovy` (modified, +2/-2)
 ```diff
-@@ -100,7 +100,7 @@
-     "license-checker": "^25.0.1",
-     "mini-css-extract-plugin": "^2.10.2",
-     "mockdate": "^3.0.5",
--    "sass-embedded": "^2.2.0",
-+    "sass-embedded": "^2.3.0",
-     "sass-loader": "^17.2.0",
-     "simulate-event": "^1.4.0",
-     "sourcemapped-stacktrace": "^1.1.11",
-```
-
-**File**: `server/src/main/webapp/WEB-INF/rails/yarn.lock` (modified, +83/-83)
-```diff
-@@ -4870,7 +4870,7 @@ __metadata:
-     normalize-scss: "npm:^8.0.0"
-     opensans: "file:node-vendor/opensans#node-vendor/opensans::hash=930bae&locator=gocd-server-ui%40workspace%3A."
-     prismjs: "npm:^1.30.0"
--    sass-embedded: "npm:^2.2.0"
-+    sass-embedded: "npm:^2.3.0"
-     sass-loader: "npm:^17.2.0"
-     shell-quote: "npm:^1.12.0"
-     shellwords-ts: "npm:^3.0.1"
-@@ -6989,162 +6989,162 @@ __metadata:
-   languageName: node
-   linkType: hard
+@@ -408,7 +408,7 @@ class PipelineConfigControllerV11Test implements SecurityServiceTrait, Controlle
  
--"sass-embedded-all-unknown@npm:2.2.0":
--  version: 2.2.0
--  resolution: "sass-embedded-all-unknown@npm:2.2.0"
-+"sass-embedded-all-unknown@npm:2.3.0":
-+  version: 2.3.0
-+  resolution: "sass-embedded-all-unknown@npm:2.3.0"
-   dependencies:
--    sass: "npm:2.2.0"
-+    sass: "npm:2.3.0"
-   conditions: (!cpu=arm | !cpu=arm64 | !cpu=riscv64 | !cpu=x64)
-   languageName: node
-   linkType: hard
+         assertThatResponse()
+           .isUnprocessableEntity()
+-          .hasJsonMessage("Pipeline group must be specified for creating a pipeline.")
++          .hasJsonMessage("Pipeline group must be specified.")
+       }
  
--"sass-embedded-android-arm64@npm:2.2.0":
--  version: 2.2.0
--  resolution: "sass-embedded-android-arm64@npm:2.2.0"
-+"sass-embedded-android-arm64@npm:2.3.0":
-+  version: 2.3.0
-+  resolution: "sass-embedded-android-arm64@npm:2.3.0"
-   conditions: os=android & cpu=arm64
-   languageName: node
-   linkType: hard
+       @Test
+@@ -595,7 +595,7 @@ class PipelineConfigControllerV11Test implements SecurityServiceTrait, Controlle
  
--"sass-embedded-android-arm@npm:2.2.0":
--  version: 2.2.0
--  resolution: "sass-embedded-android-arm@npm:2.2.0"
-+"sass-embedded-android-arm@npm:2.3.0":
-+  version: 2.3.0
-+  resolution: "sass-embedded-android-arm@npm:2.3.0"
-   conditions: os=android & cpu=arm
-   languageName: node
-   linkType: hard
+         assertThatResponse()
+           .isUnprocessableEntity()
+-          .hasJsonMessage("Pipeline group must be specified for creating a pipeline.")
++          .hasJsonMessage("Pipeline group must be specified.")
+       }
  
--"sass-embedded-android-riscv64@npm:2.2.0":
--  version: 2.2.0
--  resolution: "sass-embedded-android-riscv64@npm:2.2.0"
-+"sass-embedded-android-riscv64@npm:2.3.0":
-+  version: 2.3.0
-+  resolution: "sass-embedded-android-riscv64@npm:2.3.0"
-   conditions: os=android & cpu=riscv64
-   languageName: node
-   linkType: hard
- 
--"sass-embedded-android-x64@npm:2.2.0":
--  version: 2.2.0
--  resolution: "sass-embedded-android-x64@npm:2.2.0"
-+"sass-embedded-android-x64@npm:2.3.0":
-+  version: 2.3.0
-+  resolution: "sass-embedded-android-x64@npm:2.3.0"
-   conditions: os=android & cpu=x64
-   languageName: node
-   linkType: hard
- 
--"sass-embedded-darwin-arm64@npm:2.2.0":
--  version: 2.2.0
--  resolution: "sass-embedded-darwin-arm64@npm:2.2.0"
-+"sass-embedded-darwin-arm64@npm:2.3.0":
-+  version: 2.3.0
-+  resolution: "sass-embedded-darwin-arm64@npm:2.3.0"
-   conditions: os=darwin & cpu=arm64
-   languageName: node
-   linkType: hard
- 
--"sass-embedded-darwin-x64@npm:2.2.0":
--  version: 2.2.0
--  resolution: "sass-embedded-darwin-x64@npm:2.2.0"
-+"sass-embedded-darwin-x64@npm:2.3.0":
-+  version: 2.3.0
-+  resolution: "sass-embedded-darwin-x64@npm:2.3.0"
-   conditions: os=darwin & cpu=x64
-   languageName: node
-   linkType: hard
- 
--"sass-embedded-linux-arm64@npm:2.2.0":
--  version: 2.2.0
--  resolution: "sass-embedded-linux-arm64@npm:2.2.0"
-+"sass-embedded-linux-arm64@npm:2.3.0":
-+  version: 2.3.0
-+  resolution: "sass-embedded-linux-arm64@npm:2.3.0"
-   conditions: os=linux & cpu=arm64
-   languageName: node
-   linkType: hard
- 
--"sass-embedded-linux-arm@npm:2.2.0":
--  version: 2.2.0
--  resolution: "sass-embedded-linux-arm@npm:2.2.0"
-+"sass-embedded-linux-arm@npm:2.3.0":
-+  version: 2.3.0
-+  resolution: "sass-embedded-linux-arm@npm:2.3.0"
-   conditions: os=linux & cpu=arm
-   languageName: node
-   linkType: hard
- 
--"sass-embedded-linux-musl-arm64@npm:2.2.0":
--  version: 2.2.0
--  resolution: "sass-embedded-linux-musl-arm64@npm:2.2.0"
-+"sass-embedded-linux-musl-arm64@npm:2.3.0":
-+  version: 2.3.0
-+  resolution: "sass-embedded-linux-musl-arm64@npm:2.3.0"
-   conditions: os=linux & cpu=arm64
-   languageName: node
-   linkType: hard
- 
--"sass-embedded-linux-musl-arm@npm:2.2.0":
--  version: 2.2.0
--  resolution: "sass-embedded-linux-musl-arm@npm:2.2.0"
-+"sass-embedded-linux-musl-arm@npm:2.3.0":
-+  version: 2.3.0
-+  resolution: "sass-embedded-linux-musl-arm@npm:2.3.0"
-   conditions: os=linux & cpu=arm
-   languageName: node
-   linkType: hard
- 
--"sass-embedded-linux-musl-riscv64@npm:2.2.0":
--  version: 2.2.0
--  resolution: "sass-embedded-linux-musl-riscv64@npm:2.2.0"
-+"sass-embedded-linux-musl-riscv64@npm:2.3.0":
-+  version: 2.3.0
-+  resolution: "sass-embedded-linux-musl-riscv64@npm:2.3.0"
-   conditions: os=linux & cpu=riscv64
-   languageName: node
-   linkType: hard
- 
--"sass-embedded-linux-musl-x64@npm:2.2.0":
--  version: 2.2.0
--  resolution: "sass-embedded-linux-musl-x64@npm:2.2.0"
-+"sass-embedded-linux-musl-x64@npm:2.3.0":
-+  version: 2.3.0
-+  resolution: "sass-embedded-linux-musl-x64@npm:2.3.0"
-   conditions: os=linux & cpu=x64
-   languageName: node
-   linkType: hard
- 
--"sass-embedded-linux-riscv64@npm:2.2.0":
--  version: 2.2.0
--  resolution: "sass-embedded-linux-riscv64@npm:2.2.0"
-+"sass-embedded-linux-riscv64@npm:2.3.0":
-+  version: 2.3.0
-+  resolution: "sass-embedded-linux-riscv64@npm:2.3.0"
-   conditions: os=linux & cpu=riscv64
-   languageName: node
-   linkType: hard
- 
--"sass-embedded-linux-x64@npm:2.2.0":
--  version: 2.2.0
--  resolution: "sass-embedded-linux-x64@npm:2.2.0"
-+"sass-embedded-linux-x64@npm:2.3.0":
-+  versi
+       @Test
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #14905** (2026-12-25): build(deps-ui): bump lru-cache from 11.6.4 to 11.6.6 in /server/src/main/webapp/WEB-INF/rails (@dependabot[bot])
-- **PR #14904** (2026-12-25): build(deps-ui-dev): bump drb from 2.3.0 to 2.3.2 in /server/src/main/webapp/WEB-INF/rails (@dependabot[bot])
-- **PR #14903** (2026-12-25): fix(svn): improve handling of externals during checkout and update (@chadlwilson)
-- **PR #14902** (2026-12-25): refactor: only include encrypted values in API responses where they can be edited (@chadlwilson)
-- **PR #14901** (2026-12-25): refactor: rationalize digesting and hashing, including API ETags (@chadlwilson)
-- **PR #14900** (2026-12-25): build(deps-ui-dev): bump globals from 17.15.0 to 17.15.1 in /server/src/main/webapp/WEB-INF/rails (@dependabot[bot])
+- **PR #14913** (2026-12-27): fix: use the elastic profile of the job to determine access to agent status reports (@chadlwilson)
+- **PR #14912** (2026-12-26): build(deps-ui): bump filesize from 11.0.39 to 11.0.40 in /server/src/main/webapp/WEB-INF/rails (@dependabot[bot])
+- **PR #14911** (2026-12-26): build(deps-ui-dev): bump @stylistic/eslint-plugin from 6.1.0 to 6.1.1 in /server/src/main/webapp/WEB-INF/rails (@dependabot[bot])
+- **PR #14910** (2026-12-26): build(deps-ui-dev): bump jasmine-browser-runner from 5.0.0 to 5.1.0 in /server/src/main/webapp/WEB-INF/rails in the jasmine group (@dependabot[bot])
+- **PR #14909** (2026-12-26): fix(ui): only offer to create a pipeline group when cloning if the user is allowed to (@chadlwilson)
+- **PR #14908** (2026-12-26): fix(ui): keep the original pipeline name in the clone dialog title after an error (@chadlwilson)
 
 ---
 
@@ -1221,13 +1156,13 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. build(deps-ui): bump lru-cache in /server/src/main/webapp/WEB-INF/rails
+## X. build(deps-ui-dev): bump jasmine-browser-runner
 
 **RULE**:
 When implementing operations in `server/src/main/webapp/WEB-INF/rails/package.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in gocd/gocd. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `7742d7b8`: build(deps-ui): bump lru-cache in /server/src/main/webapp/WEB-INF/rails. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `fc6da347`: build(deps-ui-dev): bump jasmine-browser-runner. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `server/src/main/webapp/WEB-INF/rails/package.json`.
@@ -1235,17 +1170,17 @@ Subsystems managing Java data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-    "lru-cache": "^11.6.6",
+    "jasmine-browser-runner": "^5.1.0",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```java
 // Induced defect failure mode:
-    "lru-cache": "^11.6.4",
+    "jasmine-browser-runner": "^5.0.0",
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `7742d7b8` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `fc6da347` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-27T07:21:57.257Z",
+  "last_updated": "2026-12-27T07:33:49.532Z",
   "directives": [
     {
       "id": "CD-001",
@@ -195292,6 +195292,46 @@
       "source_repo": "zseven-w-openpencil",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-1C0C97-panels-show-and-drag-the-layer-panel-s-s.md",
+      "staged_date": "2026-12-27"
+    },
+    {
+      "id": "CD-811Z",
+      "directive_title": "build(deps-ui-dev): bump jasmine-browser-runner",
+      "source_repo": "gocd-gocd-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-811Z-build-deps-ui-dev-bump-jasmine-browser-runner.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-27",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-82FV",
+      "directive_title": "Simplify scheduled job progress persistence test and bound asynchronous waits",
+      "source_repo": "apache-shardingsphere-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-82FV-simplify-scheduled-job-progress-persistence-test-and-bound-asynchronous-waits.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-27",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-REV-048A15",
+      "directive_title": "build(deps-ui-dev): bump jasmine-browser-runner",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "gocd-gocd",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-048A15-build-deps-ui-dev-bump-jasmine-browser-r.md",
+      "staged_date": "2026-12-27"
+    },
+    {
+      "id": "CD-REV-C28A1D",
+      "directive_title": "Simplify scheduled job progress persistence test and bound asynchronous waits",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "apache-shardingsphere",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-C28A1D-simplify-scheduled-job-progress-persiste.md",
       "staged_date": "2026-12-27"
     }
   ]

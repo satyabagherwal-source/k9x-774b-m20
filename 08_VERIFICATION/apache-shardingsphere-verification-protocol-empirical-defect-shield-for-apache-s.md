@@ -4,22 +4,22 @@
 {
   "source_repository": "apache/shardingsphere",
   "source_url": "https://github.com/apache/shardingsphere",
-  "source_version": "cdf9e0b2",
+  "source_version": "499d504d",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-21T14:46:01.618Z",
+  "timestamp": "2026-12-27T07:33:40.650Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-apache-shardingsphere",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [apache/shardingsphere](https://github.com/apache/shardingsphere) (Revision: `cdf9e0b2`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-21T14:46:01.618Z`  
+> **Provenance**: Harvested from [apache/shardingsphere](https://github.com/apache/shardingsphere) (Revision: `499d504d`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-27T07:33:40.650Z`  
 > **Learning ID**: `learn-github-apache-shardingsphere`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `apache/shardingsphere` (Commit: `cdf9e0b2`)
+- **Target Repository**: `apache/shardingsphere` (Commit: `499d504d`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/apache-shardingsphere-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/apache/shardingsphere](https://github.com/apache/shardingsphere))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T14:45:59.209Z  
+> **Harvest Timestamp**: 2026-12-27T07:33:38.411Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Empowering Data Intelligence with Distributed SQL for Sharding, Scalability, and Security Across All Databases.
 - **Primary Language / Ecosystem**: Java
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 20850 stars
+- **Stars / Engagement**: 20855 stars
 
 ---
 
@@ -1445,13 +1445,13 @@ def compare_github_files(local_paths: Iterable[str], github_files_path: str | No
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #40644** (2026-12-20): **Improve JDBC errors for missing configuration source prefixes**
+- **Issue #40695** (2026-12-27): **Simplify scheduled job progress persistence test and bound asynchronous waits**
+  *Symptoms*: 
+
+- **Issue #40689** (2026-12-27): **Refine production class modifiers and migrate Snowflake clock tests to Mockito**
   *Symptoms*: 
   **Post-Mortem & Fix Analysis**:
-  > ### Summary  The fix addresses a JDBC parsing error at the data source creation boundary. The original flow could treat a colon in the query as the configuration source separator. On a cache miss, JDBC now validates the configuration portion before passing other inputs through the existing parser and loader.  ### Result  Review Result: Mergeable  Both changed files were reviewed. No blocking issues or recommended changes remain.  ### Evidence  The new regression test reproduced the SPI lookup exception on the original implementation and passed after the fix. Separate JDBC verification confirmed the specified message for both examples and preserved the prior outcomes for missing configuration paths, unknown sources, Windows drive-letter paths, missing classpath resources, and loading exceptions.  ### Coverage  The review covered the full local changes to `DriverDataSourceCache.java` and `ShardingSphereDriverTest.java` against baseline `8aeecc153ae4`. Both focused test classes and both l
-
-- **Issue #40643** (2026-12-19): **Add evidence-based response and clarification rules with canary tests**
-  *Symptoms*: 
+  > ### Summary  These changes align production class declarations with the coding standards. Updating the test clock removes the inheritance dependency on TimeService while preserving the 20 base classes that still require both inheritance and direct instantiation.  ### Result  Review Result: Mergeable  No blocking issues or recommended changes remain.  ### Evidence  - Compared 77 compiled artifacts and found no changes beyond the approved scope. - Registration and loading mechanisms for all five SPI implementations remain unchanged. - All 12 Snowflake key generation tests passed. - Checkstyle reported 13 pre-existing warnings.  ### Coverage  The local changes are based on 2438d0a4e6ff and cover 53 files and 66 changed blocks. The review covered code correctness only. CI was not reviewed. Espresso runtime testing was limited by platform requirements.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1468,72 +1468,217 @@ def compare_github_files(local_paths: Iterable[str], github_files_path: str | No
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `cdf9e0b2` (2026-12-20)
-**Commit Message**: Improve JDBC errors for missing configuration source prefixes (#40644)
+### Incident Patch 1: `499d504d` (2026-12-27)
+**Commit Message**: Simplify scheduled job progress persistence test and bound asynchronous waits (#40695)
 
-**File**: `jdbc/src/main/java/org/apache/shardingsphere/driver/jdbc/core/driver/DriverDataSourceCache.java` (modified, +11/-4)
+**File**: `data-pipeline/core/src/test/java/org/apache/shardingsphere/data/pipeline/core/job/progress/persist/PipelineJobProgressPersistServiceTest.java` (modified, +39/-0)
 ```diff
-@@ -21,6 +21,7 @@
- import org.apache.shardingsphere.driver.api.ShardingSphereDataSourceFactory;
- import org.apache.shardingsphere.driver.api.yaml.YamlShardingSphereDataSourceFactory;
- import org.apache.shardingsphere.infra.config.mode.ModeConfiguration;
-+import org.apache.shardingsphere.infra.exception.ShardingSpherePreconditions;
- import org.apache.shardingsphere.infra.url.core.ShardingSphereURL;
+@@ -30,23 +30,31 @@
+ import org.apache.shardingsphere.test.infra.framework.extension.log.LogCaptureAssertion;
+ import org.apache.shardingsphere.test.infra.framework.extension.log.LogCaptureExtension;
+ import org.apache.shardingsphere.test.infra.framework.extension.log.LogCaptureSettings;
++import org.awaitility.Awaitility;
+ import org.junit.jupiter.api.AfterEach;
+ import org.junit.jupiter.api.Test;
+ import org.junit.jupiter.api.extension.ExtendWith;
+ import org.mockito.MockedConstruction;
+ import org.mockito.MockedStatic;
++import org.mockito.ScopedMock;
+ import org.mockito.internal.configuration.plugins.Plugins;
  
- import javax.sql.DataSource;
-@@ -48,16 +49,22 @@ public DataSource get(final String url, final String urlPrefix) {
-         if (dataSourceMap.containsKey(url)) {
-             return dataSourceMap.get(url);
+ import java.lang.reflect.Field;
++import java.util.ArrayList;
++import java.util.Collection;
+ import java.util.Map;
+ import java.util.Optional;
++import java.util.concurrent.ExecutorService;
+ import java.util.concurrent.ThreadLocalRandom;
++import java.util.concurrent.TimeUnit;
++import java.util.concurrent.atomic.AtomicReference;
+ 
+ import static org.hamcrest.MatcherAssert.assertThat;
+ import static org.hamcrest.Matchers.is;
+ import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
+ import static org.junit.jupiter.api.Assertions.assertFalse;
+ import static org.junit.jupiter.api.Assertions.assertTrue;
++import static org.mockito.Mockito.RETURNS_DEEP_STUBS;
+ import static org.mockito.Mockito.doNothing;
+ import static org.mockito.Mockito.mock;
+ import static org.mockito.Mockito.mockConstruction;
+@@ -121,6 +129,37 @@ void assertNotifyPersistSchedulesPendingItem() {
          }
--        return dataSourceMap.computeIfAbsent(url, driverUrl -> createDataSource(ShardingSphereURL.parse(driverUrl.substring(urlPrefix.length()))));
-+        return dataSourceMap.computeIfAbsent(url, driverUrl -> createDataSource(driverUrl.substring(urlPrefix.length())));
-     }
-     
-     @SuppressWarnings("unchecked")
--    private <T extends Throwable> DataSource createDataSource(final ShardingSphereURL url) throws T {
-+    private <T extends Throwable> DataSource createDataSource(final String url) throws T {
-         try {
--            ShardingSphereURLLoadEngine urlLoadEngine = new ShardingSphereURLLoadEngine(url);
-+            int queryIndex = url.indexOf('?');
-+            int configEndIndex = -1 == queryIndex ? url.length() : queryIndex;
-+            int sourceSeparatorIndex = url.indexOf(':');
-+            ShardingSpherePreconditions.checkState(0 == configEndIndex || sourceSeparatorIndex >= 0 && sourceSeparatorIndex < configEndIndex,
-+                    () -> new SQLException("Configuration source prefix is required in JDBC URL. For a classpath resource, use jdbc:shardingsphere:classpath:encrypt.yaml."));
-+            ShardingSphereURL parsedUrl = ShardingSphereURL.parse(url);
-+            ShardingSphereURLLoadEngine urlLoadEngine = new ShardingSphereURLLoadEngine(parsedUrl);
-             Object loadedContent = urlLoadEngine.loadContent();
-             return loadedContent instanceof ModeConfiguration
--                    ? ShardingSphereDataSourceFactory.createDataSource(url.getQueryProps().getProperty("databaseName"), (ModeConfiguration) loadedContent)
-+                    ? ShardingSphereDataSourceFactory.createDataSource(parsedUrl.getQueryProps().getProperty("databaseName"), (ModeConfiguration) loadedContent)
-                     : YamlShardingSphereDataSourceFactory.createDataSource((byte[]) loadedContent);
-         } catch (final IOException ex) {
-             throw (T) new SQLException(ex);
-```
-
-**File**: `jdbc/src/test/java/org/apache/shardingsphere/driver/ShardingSphereDriverTest.java` (modified, +6/-0)
-```diff
-@@ -61,6 +61,12 @@ void assertConnectWithInvalidURL() {
-         assertThrows(SQLException.class, () -> DriverManager.getConnection("jdbc:invalid:xxx"));
      }
      
 +    @Test
-+    void assertConnectWithoutConfigurationSourcePrefix() {
-+        SQLException actual = assertThrows(SQLException.class, () -> DriverManager.getConnection("jdbc:shardingsphere:encrypt.yaml?x=a:b"));
-+        assertThat(actual.getMessage(), is("Configuration source prefix is required in JDBC URL. For a classpath resource, use jdbc:shardingsphere:classpath:encrypt.yaml."));
++    void assertNotifyPersistWhenScheduledItemContextPresent() throws Exception {
++        String jobId = "jTS02_scheduler";
++        int shardingItem = 2;
++        PipelineJobItemContext jobItemContext = mock(PipelineJobItemContext.class);
++        PipelineJobType<?> jobType = mock(PipelineJobType.class, RETURNS_DEEP_STUBS);
++        when(jobType.getType()).thenReturn("TS");
++        Field field = PipelineJobProgressPersistService.class.getDeclaredField("JOB_PERSIST_EXECUTOR");
++        ExecutorService executor = (ExecutorService) Plugins.getMemberAccessor().get(field, PipelineJobProgressPersistService.class);
++        AtomicReference<PipelineJobItemManager<?>> itemManager = new AtomicReference<>();
++        Collection<ScopedMock> mocks = new ArrayList<>(3);
++        try (AutoCloseable ignored = () -> executor.submit(() -> mocks.forEach(ScopedMock::close)).get(5L, TimeUnit.SECONDS)) {
++            executor.submit(() -> {
++                MockedStatic<PipelineJobRegistry> registry = mockStatic(PipelineJobRegistry.class);
++                mocks.add(registry);
++                registry.when(() -> PipelineJobRegistry.getItemContext(jobId, shardingItem)).thenReturn(Optional.of(jobItemContext));
++                MockedStatic<TypedSPILoader> loader = mockStatic(TypedSPILoader.class);
++                mocks.add(loader);
++                loader.when(() -> TypedSPILoader.getService(PipelineJobType.class, "TS")).thenReturn(jobType);
++                mocks.add(mockConstruction(PipelineJobItemManager.class, (mock, context) -> itemManager.set(mock)));
++            }).get(5L, TimeUnit.SECONDS);
++            PipelineJobProgressPersistService.add(jobId, shardingItem);
++            PipelineJobProgressPersistContext persistContext = getJobProgressPersistMap().get(jobId).get(shardingItem);
++            PipelineJobProgressPersistService.notifyPersist(jobId, shardingItem);
++            Awaitility.await().atMost(5L, TimeUnit.SECONDS).untilAsserted(() -> assertThat(persistContext.getUnhandledEventCount().get(), is(0L)));
++            verify(itemManager.get()).updateProgress(jobItemContext);
++        } finally {
++            PipelineJobProgressPersistService.remove(jobId);
++        }
 +    }
 +    
+     @SuppressWarnings("rawtypes")
      @Test
-     void assertDriverWorks() throws SQLException {
-         try (
+     void assertPersistNowUpdatesProgressWhenJobItemContextPresent() {
+```
+
+---
+
+### Incident Patch 2: `f2bff5bd` (2026-12-27)
+**Commit Message**: Refine production class modifiers and migrate Snowflake clock tests to Mockito (#40689)
+
+**File**: `data-pipeline/core/src/main/java/org/apache/shardingsphere/data/pipeline/core/ingest/dumper/inventory/InventoryDumper.java` (modified, +1/-1)
+```diff
+@@ -230,7 +230,7 @@ protected void doStop() {
+         Optional.ofNullable(runningStatement.get()).ifPresent(PipelineJdbcUtils::cancelStatement);
+     }
+     
+-    private class RecordTableInventoryDumpCalculator extends AbstractRecordTableInventoryCalculator<List<DataRecord>, DataRecord> {
++    private final class RecordTableInventoryDumpCalculator extends AbstractRecordTableInventoryCalculator<List<DataRecord>, DataRecord> {
+         
+         RecordTableInventoryDumpCalculator(final int chunkSize) {
+             super(chunkSize, StreamingRangeType.SMALL);
+```
+
+**File**: `data-pipeline/core/src/main/java/org/apache/shardingsphere/data/pipeline/core/ingest/dumper/inventory/query/calculator/AbstractStreamingTableInventoryCalculator.java` (modified, +2/-2)
+```diff
+@@ -52,7 +52,7 @@ public final Iterable<S> calculate(final TableInventoryCalculateParameter param)
+      * It's not thread-safe, it should be executed in only one thread at the same time.
+      */
+     @RequiredArgsConstructor
+-    private class ResultIterable implements Iterable<S> {
++    private final class ResultIterable implements Iterable<S> {
+         
+         private final TableInventoryCalculateParameter param;
+         
+@@ -63,7 +63,7 @@ private class ResultIterable implements Iterable<S> {
+     }
+     
+     @RequiredArgsConstructor
+-    private class ResultIterator implements Iterator<S> {
++    private final class ResultIterator implements Iterator<S> {
+         
+         private final AtomicBoolean currentChunkCalculated = new AtomicBoolean();
+         
+```
+
+**File**: `data-pipeline/core/src/main/java/org/apache/shardingsphere/data/pipeline/core/ingest/record/DataRecord.java` (modified, +1/-1)
+```diff
+@@ -138,7 +138,7 @@ public Key getOldKey() {
+      */
+     @RequiredArgsConstructor
+     @EqualsAndHashCode
+-    public static class Key {
++    public static final class Key {
+         
+         private final String tableName;
+         
+```
+
+**File**: `data-pipeline/core/src/main/java/org/apache/shardingsphere/data/pipeline/core/task/runner/TransmissionTasksRunner.java` (modified, +1/-1)
+```diff
+@@ -128,7 +128,7 @@ public void stop() {
+         incrementalTasks.forEach(PipelineTask::stop);
+     }
+     
+-    private class InventoryTaskExecuteCallback implements ExecuteCallback {
++    private final class InventoryTaskExecuteCallback implements ExecuteCallback {
+         
+         @Override
+         public void onSuccess() {
+```
+
+**File**: `data-pipeline/core/src/main/java/org/apache/shardingsphere/data/pipeline/core/util/PipelineDistributedBarrier.java` (modified, +1/-1)
+```diff
+@@ -178,7 +178,7 @@ public void releaseLatch() {
+         }
+     }
+     
+-    private class PersistRepositoryLazyInitializer extends LazyInitializer<ClusterPersistRepository> {
++    private final class PersistRepositoryLazyInitializer extends LazyInitializer<ClusterPersistRepository> {
+         
+         @Override
+         protected ClusterPersistRepository initialize() {
+```
+
+**File**: `data-pipeline/dialect/mysql/src/main/java/org/apache/shardingsphere/data/pipeline/mysql/ingest/incremental/client/MySQLBinlogClient.java` (modified, +2/-2)
+```diff
+@@ -300,7 +300,7 @@ public Optional<ChannelFuture> closeChannel(final boolean terminate) {
+         return Optional.of(future);
+     }
+     
+-    private class MySQLCommandResponseHandler extends ChannelInboundHandlerAdapter {
++    private final class MySQLCommandResponseHandler extends ChannelInboundHandlerAdapter {
+         
+         @Override
+         public void channelRead(final ChannelHandlerContext ctx, final Object msg) {
+@@ -318,7 +318,7 @@ public void exceptionCaught(final ChannelHandlerContext ctx, final Throwable cau
+         }
+     }
+     
+-    private class MySQLBinlogEventHandler extends ChannelInboundHandlerAdapter {
++    private final class MySQLBinlogEventHandler extends ChannelInboundHandlerAdapter {
+         
+         private final AtomicReference<MySQLBaseBinlogEvent> lastBinlogEvent;
+         
+```
+
+**File**: `data-pipeline/scenario/cdc/core/src/main/java/org/apache/shardingsphere/data/pipeline/cdc/CDCJob.java` (modified, +1/-1)
+```diff
+@@ -225,7 +225,7 @@ private void executeIncrementalTasks(final Collection<CDCJobItemContext> jobItem
+     }
+     
+     @RequiredArgsConstructor
+-    private class CDCExecuteCallback implements ExecuteCallback {
++    private final class CDCExecuteCallback implements ExecuteCallback {
+         
+         private final String identifier;
+         
+```
+
+**File**: `data-pipeline/scenario/cdc/core/src/main/java/org/apache/shardingsphere/data/pipeline/cdc/config/CDCJobConfiguration.java` (modified, +1/-1)
+```diff
+@@ -69,7 +69,7 @@ public int getJobShardingCount() {
+      */
+     @RequiredArgsConstructor
+     @Getter
+-    public static class SinkConfiguration {
++    public static final class SinkConfiguration {
+         
+         private final CDCSinkType sinkType;
+         
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #40695** (2026-12-27): Simplify scheduled job progress persistence test and bound asynchronous waits (@terrymanu)
+- **PR #40689** (2026-12-27): Refine production class modifiers and migrate Snowflake clock tests to Mockito (@terrymanu)
+- **PR #40681** (2026-12-26): Align Java code and tests with coding standards across modules (@terrymanu)
+- **PR #40680** (2026-12-26): Align Java code and tests with coding standards across modules (@terrymanu)
 - **PR #40644** (2026-12-20): Improve JDBC errors for missing configuration source prefixes (@terrymanu)
 - **PR #40643** (2026-12-19): Add evidence-based response and clarification rules with canary tests (@terrymanu)
-- **PR #40642** (2026-12-18): Fix incorrect BIT(1) values in MySQL server-side prepared statement results (@RaigorJiang)
-- **PR #40637** (2026-12-18): Fix MySQL window frame parsing, owner binding and DML test data reset (@FlyingZC)
-- **PR #40635** (2026-12-15): Allow a fresh Checkstyle cache for complete XML reports (@terrymanu)
-- **PR #40634** (closed): Preserve exclusive lower bounds in Pipeline estimated integer splits (@terrymanu)
 
 ---
 
@@ -1553,44 +1698,50 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Improve JDBC errors for missing configuration source prefixes
+## X. Simplify scheduled job progress persistence test and bound asynchronous waits
 
 **RULE**:
-When implementing operations in `jdbc/src/main/java/org/apache/shardingsphere/driver/jdbc/core/driver/DriverDataSourceCache.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/shardingsphere. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `data-pipeline/core/src/test/java/org/apache/shardingsphere/data/pipeline/core/job/progress/persist/PipelineJobProgressPersistServiceTest.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/shardingsphere. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `cdf9e0b2`: Improve JDBC errors for missing configuration source prefixes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `499d504d`: Simplify scheduled job progress persistence test and bound asynchronous waits. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `jdbc/src/main/java/org/apache/shardingsphere/driver/jdbc/core/driver/DriverDataSourceCache.java`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `data-pipeline/core/src/test/java/org/apache/shardingsphere/data/pipeline/core/job/progress/persist/PipelineJobProgressPersistServiceTest.java`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-import org.apache.shardingsphere.infra.exception.ShardingSpherePreconditions;
-        return dataSourceMap.computeIfAbsent(url, driverUrl -> createDataSource(driverUrl.substring(urlPrefix.length())));
-    private <T extends Throwable> DataSource createDataSource(final String url) throws T {
-            int queryIndex = url.indexOf('?');
-            int configEndIndex = -1 == queryIndex ? url.length() : queryIndex;
-            int sourceSeparatorIndex = url.indexOf(':');
-            ShardingSpherePreconditions.checkState(0 == configEndIndex || sourceSeparatorIndex >= 0 && sourceSeparatorIndex < configEndIndex,
-                    () -> new SQLException("Configuration source prefix is required in JDBC URL. For a classpath resource, use jdbc:shardingsphere:classpath:encrypt.yaml."));
-            ShardingSphereURL parsedUrl = ShardingSphereURL.parse(url);
-            ShardingSphereURLLoadEngine urlLoadEngine = new ShardingSphereURLLoadEngine(parsedUrl);
-                    ? ShardingSphereDataSourceFactory.createDataSource(parsedUrl.getQueryProps().getProperty("databaseName"), (ModeConfiguration) loadedContent)
+import org.awaitility.Awaitility;
+import org.mockito.ScopedMock;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicReference;
+import static org.mockito.Mockito.RETURNS_DEEP_STUBS;
+    @Test
+    void assertNotifyPersistWhenScheduledItemContextPresent() throws Exception {
+        String jobId = "jTS02_scheduler";
+        int shardingItem = 2;
+        PipelineJobItemContext jobItemContext = mock(PipelineJobItemContext.class);
+        PipelineJobType<?> jobType = mock(PipelineJobType.class, RETURNS_DEEP_STUBS);
+        when(jobType.getType()).thenReturn("TS");
+        Field field = PipelineJobProgressPersistService.class.getDeclaredField("JOB_PERSIST_EXECUTOR");
+        ExecutorService executor = (ExecutorService) Plugins.getMemberAccessor().get(field, PipelineJobProgressPersistService.class);
+        AtomicReference<PipelineJobItemManager<?>> itemManager = new AtomicReference<>();
+        Collection<ScopedMock> mocks = new ArrayList<>(3);
+        try (AutoCloseable ignored = () -> executor.submit(() -> mocks.forEach(ScopedMock::close)).get(5L, TimeUnit.SEC
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```java
 // Induced defect failure mode:
-        return dataSourceMap.computeIfAbsent(url, driverUrl -> createDataSource(ShardingSphereURL.parse(driverUrl.substring(urlPrefix.length()))));
-    private <T extends Throwable> DataSource createDataSource(final ShardingSphereURL url) throws T {
-            ShardingSphereURLLoadEngine urlLoadEngine = new ShardingSphereURLLoadEngine(url);
-                    ? ShardingSphereDataSourceFactory.createDataSource(url.getQueryProps().getProperty("databaseName"), (ModeConfiguration) loadedContent)
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `cdf9e0b2` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `499d504d` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
