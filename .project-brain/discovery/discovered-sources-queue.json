@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-27T14:40:21.407Z",
+  "updated_at": "2026-12-27T17:14:52.835Z",
   "stats": {
-    "total_discovered": 23321,
-    "approved_pending_harvest": 22182,
+    "total_discovered": 23324,
+    "approved_pending_harvest": 22185,
     "harvested_count": 0,
     "rejected_count": 1139,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 22136,
+      "COMMUNITY_AND_EXPERT": 22139,
       "OFFICIAL_DOCUMENTATION": 694,
       "STANDARDS_AND_SPECIFICATIONS": 269,
       "ENGINEERING_BLOGS": 16,
@@ -505121,6 +505121,72 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/argoproj-argo-workflows-learnings.md",
         "fileName": "argoproj-argo-workflows-learnings.md"
+      }
+    },
+    "SRC-341A0A2DD2FD": {
+      "id": "SRC-341A0A2DD2FD",
+      "url": "https://github.com/kotest/kotest/blob/master/kotest-assertions/kotest-assertions-core/src/jvmMain/kotlin/io/kotest/matchers/bigdecimal/BigDecimalTolerance.kt",
+      "title": "https://github.com/kotest/kotest/blob/master/kotest-assertions/kotest-assertions-core/src/jvmMain/kotlin/io/kotest/matchers/bigdecimal/BigDecimalTolerance.kt",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-27T17:14:50.276Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kotest-kotest-learnings.md",
+        "fileName": "kotest-kotest-learnings.md"
+      }
+    },
+    "SRC-F3159A42CDE2": {
+      "id": "SRC-F3159A42CDE2",
+      "url": "https://github.com/ChrispyBacon-dev/DockFlare",
+      "title": "https://github.com/ChrispyBacon-dev/DockFlare",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-27T17:14:52.459Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/chrispybacon-dev-dockflare-learnings.md",
+        "fileName": "chrispybacon-dev-dockflare-learnings.md"
+      }
+    },
+    "SRC-D1475FB9E5F0": {
+      "id": "SRC-D1475FB9E5F0",
+      "url": "https://github.com/ChrispyBacon-dev/DockFlare/issues/405",
+      "title": "https://github.com/ChrispyBacon-dev/DockFlare/issues/405",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-27T17:14:52.835Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/chrispybacon-dev-dockflare-learnings.md",
+        "fileName": "chrispybacon-dev-dockflare-learnings.md"
       }
     }
   }

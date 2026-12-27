@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-27T16:56:29.003Z",
-  "total_records": 4900,
+  "last_updated": "2026-12-27T17:14:54.007Z",
+  "total_records": 4902,
   "domains": {
     "A": {
       "total": 62,
@@ -2708,7 +2708,7 @@
       ]
     },
     "H": {
-      "total": 1328,
+      "total": 1330,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -4037,7 +4037,9 @@
         "domain_intelligence-technical-construction-intelligence-hf-openai-clip-vit-base-patch32-learnings-co",
         "domain_intelligence-technical-construction-intelligence-google-vit-base-patch16-224-core-invariants",
         "DOM-H-3CAA0D97",
-        "domain_intelligence-technical-construction-intelligence-hf-google-vit-base-patch16-224-learnings-cor"
+        "domain_intelligence-technical-construction-intelligence-hf-google-vit-base-patch16-224-learnings-cor",
+        "domain_intelligence-technical-construction-intelligence-chrispybacon-dev-dockflare-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-chrispybacon-dev-dockflare-learnings-core-in"
       ]
     },
     "I": {
@@ -18654,8 +18656,8 @@
       "title": "Research & Knowledge Intelligence: google/gemma-4-31B-it Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-google-gemma-4-31b-it-research-knowledge-intelligence-google-gemma-4-31b-it-c.md",
       "repository": "google/gemma-4-31B-it",
-      "content_hash": "9260830a879379b48c0b25b81263fa1f93afe4d751cba46c3e04bd7933e60789",
-      "created_at": "2026-12-24T18:32:18.285Z"
+      "content_hash": "787150298df3164ef72eae12a5a31047c22b6746d7d09ad23879f63eac661352",
+      "created_at": "2026-12-27T17:14:25.076Z"
     },
     "domain_intelligence-technical-construction-intelligence-nucleoidai-nucleoid-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-nucleoidai-nucleoid-core-invariants",
@@ -18663,8 +18665,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "d42956d6473811f45a2c0bd16ae5c7a2e11af01f2ecc6a23f704c2da42829a1f",
-      "created_at": "2026-12-27T14:39:33.523Z"
+      "content_hash": "da8bf3bd0b4092e176505f48c1a8dee99c3816b39156015920e77036caa84e7f",
+      "created_at": "2026-12-27T17:14:43.358Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -18714,8 +18716,8 @@
       "title": "Research & Knowledge Intelligence: hf-google-gemma-4-31b-it-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-google-gemma-4-31b-it-learnings-research-knowledge-intelligence-hf-google-gem.md",
       "repository": "hf-google-gemma-4-31b-it-learnings",
-      "content_hash": "aa95e67ab13f5a9b053741710ff48be2f75b0a8aee4c15ae5bd63ccb698ea622",
-      "created_at": "2026-12-24T18:32:29.812Z"
+      "content_hash": "48235eedeca24031e457b90822c71bce508c45543103c479341cd739ac157dcd",
+      "created_at": "2026-12-27T17:14:48.009Z"
     },
     "domain_intelligence-technical-construction-intelligence-nucleoidai-nucleoid-learnings-core-invariant": {
       "record_id": "domain_intelligence-technical-construction-intelligence-nucleoidai-nucleoid-learnings-core-invariant",
@@ -32570,8 +32572,8 @@
       "title": "Quality & Verification Intelligence: kotest/kotest Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-kotest-kotest-quality-verification-intelligence-kotest-kotest-core-invariants.md",
       "repository": "kotest/kotest",
-      "content_hash": "60742200d8def89ec8e17b44a3e1158341d0dd7b65df764e5e771f8daf32a183",
-      "created_at": "2026-12-24T18:49:32.497Z"
+      "content_hash": "4b5c264e494719a122170719e02560155640c86581e4ce50b226932a7828e61a",
+      "created_at": "2026-12-27T17:14:33.055Z"
     },
     "domain_intelligence-technical-construction-intelligence-trailbaseio-trailbase-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-trailbaseio-trailbase-core-invariants",
@@ -32588,8 +32590,8 @@
       "title": "Quality & Verification Intelligence: kotest-kotest-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-kotest-kotest-learnings-quality-verification-intelligence-kotest-kotest-learning.md",
       "repository": "kotest-kotest-learnings",
-      "content_hash": "c9c4167b6d9a88a08e532084d5c672c102220a88291a9cac195411363c877137",
-      "created_at": "2026-12-24T18:49:47.843Z"
+      "content_hash": "894a999dca4c52cad36fee8f325a79e02d2fd67e04375d7785f4d0d696539191",
+      "created_at": "2026-12-27T17:14:51.418Z"
     },
     "domain_intelligence-design-intelligence-unhappychoice-gitlogue-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-unhappychoice-gitlogue-core-invariants",
@@ -89201,6 +89203,24 @@
       "repository": "hf-google-vit-base-patch16-224-learnings",
       "content_hash": "18a0458d9bb49795b49560576f0dac21e351ecd89c53e3301cb064b800afe54f",
       "created_at": "2026-12-27T16:30:32.900Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-chrispybacon-dev-dockflare-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-chrispybacon-dev-dockflare-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: ChrispyBacon-dev/DockFlare Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-chrispybacon-dev-dockflare-technical-construction-intelligence-chrispybacon-dev-.md",
+      "repository": "ChrispyBacon-dev/DockFlare",
+      "content_hash": "96934db0ad384cfb36824ac8b499b4bafb068770399dc08f04a1a449c09f34b8",
+      "created_at": "2026-12-27T17:14:37.108Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-chrispybacon-dev-dockflare-learnings-core-in": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-chrispybacon-dev-dockflare-learnings-core-in",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: chrispybacon-dev-dockflare-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-chrispybacon-dev-dockflare-learnings-technical-construction-intelligence-chrispy.md",
+      "repository": "chrispybacon-dev-dockflare-learnings",
+      "content_hash": "82d995cc1f6276502dbd444010359d9393b3e6e1d7591088d7175e0ac3157009",
+      "created_at": "2026-12-27T17:14:54.007Z"
     }
   }
 }

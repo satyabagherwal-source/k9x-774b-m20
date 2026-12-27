@@ -22245,3 +22245,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-google-vit-base-patch16-224` | `https://huggingface.co/google/vit-base-patch16-224` | `hf-google-` | Multi-dimensional audit evidence | 2026-12-27T16:29:51.066Z |
 | `learn-dom-h-3caa0d97` | `project://hf-google-vit-base-patch16-224` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-google-vit-base-patch16-224-learnings.md` | 2026-12-27T16:30:31.081Z |
 | `learn-huggingface-baai-bge-base-en-v1-5` | `https://huggingface.co/BAAI/bge-base-en-v1.5` | `hf-baai-bg` | Multi-dimensional audit evidence | 2026-12-27T16:56:14.690Z |
+| `learn-huggingface-google-gemma-4-31b-it` | `https://huggingface.co/google/gemma-4-31B-it` | `hf-google-` | Multi-dimensional audit evidence | 2026-12-27T17:14:24.582Z |
+| `learn-github-kotest-kotest` | `https://github.com/kotest/kotest` | `92c1a305` | Multi-dimensional audit evidence | 2026-12-27T17:14:32.087Z |
+| `learn-github-chrispybacon-dev-dockflare` | `https://github.com/ChrispyBacon-dev/DockFlare` | `e0f1f0b2` | Multi-dimensional audit evidence | 2026-12-27T17:14:36.140Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `4ba0a5a7` | Multi-dimensional audit evidence | 2026-12-27T17:14:42.410Z |

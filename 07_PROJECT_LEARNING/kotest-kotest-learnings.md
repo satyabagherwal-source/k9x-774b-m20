@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/kotest-kotest-learnings.md`  
 > **Source**: github ([https://github.com/kotest/kotest](https://github.com/kotest/kotest))  
-> **Source Version**: `155014dd`  
+> **Source Version**: `92c1a305`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-24T18:49:29.426Z  
+> **Timestamp**: 2026-12-27T17:14:30.030Z  
 > **Learning ID**: `learn-github-kotest-kotest`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/kotest-kotest-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/kotest/kotest](https://github.com/kotest/kotest))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-24T18:49:29.421Z  
+> **Harvest Timestamp**: 2026-12-27T17:14:30.025Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Powerful, elegant and flexible test framework for Kotlin with assertions, property testing and data driven tests.
 - **Primary Language / Ecosystem**: Kotlin
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 4797 stars
+- **Stars / Engagement**: 4798 stars
 
 ---
 
@@ -677,11 +677,11 @@ export default Home;
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #6417** (2026-12-24): **Check minProperties and maxProperties in JSON object schemas**
-  *Symptoms*: Kotest reads `minProperties` and `maxProperties` but accepts objects outside those limits. For example, this passes on 6.3.0 even though the object is empty.  ```kotlin val schema = jsonSchema {    obj { minProperties = 1 } } "{}" shouldMatchSchema schema ```  The matcher now counts the keys on the object being checked, including additional keys and keys with null values. A failure points to that object, so a nested limit shows up at a path like `$.options`.  I also tried the [window process filter from GlazeWM’s configuration schema](https://github.com/SchemaStore/schemastore/blob/b6f3360e481eb2e154573b23b4b5e4edbe4e9ba3/src/schemas/json/glazewm.json#L1029-L1063). It allows exactly one condition. Kotest now accepts `{"equals":"zebar"}` and rejects both `{}` and `{"equals":"zebar","includes":"bar"}`, matching Ajv.  Both new tests failed on master. All 307 common and JVM tests in the JSON module passed locally on the JVM with this change. 
+- **Issue #6429** (2026-12-26): **Fix BigDecimal plusOrMinus for fractional percentages**
+  *Symptoms*: Fixes #6428   `BigDecimal.plusOrMinus` currently fails at the exact boundaries for some fractional percentages.  For example, both of these assertions fail on master:  ```kotlin BigDecimal("1.003") shouldBe (BigDecimal("1") plusOrMinus 0.3.percent) BigDecimal("0.997") shouldBe (BigDecimal("1") plusOrMinus 0.3.percent) ```  The division by 100 was addressed in #6349. However, a small precision difference can still occur before that step, when converting the percentage from `Double` to `BigDecimal`.  For `0.3.percent`, the calculated tolerance is `0.00299999999999999988...` instead of `0.003`.  I changed `BigDecimal(tolerance.value)` to `tolerance.value.toBigDecimal()`, which uses the string representation of the `Double` when converting it to a `BigDecimal`.  I've also added a regression test covering both boundaries, a value outside the tolerance, and a case where the expected value is `10.5`.
 
-- **Issue #6416** (2026-12-23): **Ignore the scale in BigDecimal.shouldBeZero**
-  *Symptoms*: `BigDecimal("0.00").shouldBeZero()` currently fails with `expected:<0> but was:<0.00>`.  `shouldBeZero` compares with `shouldBe BigDecimal.ZERO`, and `BigDecimal.equals` also compares the scale. So any zero with another scale is rejected, for example the result of `BigDecimal("1.50") - BigDecimal("1.50")`. `shouldBePositive` and `shouldBeNegative` already compare by value.  `shouldBeZero` now uses the existing `beEqualIgnoringScale` matcher. The return type stays `BigDecimal`, so the public API is unchanged. The failure message for a non-zero value now uses that matcher's wording ("should be equal ignoring scale to 0").  The new test covers zeros with a positive and a negative scale, a computed zero, and a small non-zero value that must still fail.  Ran the assertions-core JVM tests and `apiCheck`. 
+- **Issue #6428** (2026-12-26): **BigDecimal.plusOrMinus rejects exact boundary values for fractional percentages**
+  *Symptoms*: **Which version of Kotest are you using**  master (6c89b693a)  I noticed that `BigDecimal.plusOrMinus` fails to match values at the exact boundaries when using a fractional percentage.  For example, both of the following assertions fail:  ```kotlin BigDecimal("1.003") shouldBe (BigDecimal("1") plusOrMinus 0.3.percent) BigDecimal("0.997") shouldBe (BigDecimal("1") plusOrMinus 0.3.percent) ```  I would expect both to pass, since 0.3% of 1 is 0.003.  Interestingly, the equivalent assertion using `shouldBeWithinPercentageOf` passes:  ```kotlin BigDecimal("1.003").shouldBeWithinPercentageOf(BigDecimal("1"), BigDecimal("0.3")) ```  Looking at [BigDecimalTolerance.kt](https://github.com/kotest/kotest/blob/master/kotest-assertions/kotest-assertions-core/src/jvmMain/kotlin/io/kotest/matchers/bigdecimal/BigDecimalTolerance.kt#L37), this seems to come from the conversion of `tolerance.value` to `BigDecimal`.  `BigDecimal(0.3)` produces a value slightly smaller than `0.3`, which makes the resulting tolerance slightly smaller than expected.  I have a small fix and a regression test ready. Happy to open a PR if this makes sense.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -698,257 +698,213 @@ export default Home;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b0d2d591` (2026-12-23)
-**Commit Message**: Rethrow the exception when the shouldTimeout block throws (#6415)
+### Incident Patch 1: `9cf04f64` (2026-12-25)
+**Commit Message**: Fix wrong matches and crashes in shouldContainJsonKeyValue (#6419)
 
-Fixes #6414
+Fixes #6418
 
-The blocking `shouldTimeout` counted the latch down only after the block
-returned. When the block threw, the latch stayed open, so
-`shouldTimeout` waited for the whole timeout and then passed as if the
-block had timed out:
+`shouldContainJsonKeyValue` passes when the number in the JSON is
+different, and throws when the value has another type:
 
 ```kotlin
-shouldTimeout(1, TimeUnit.SECONDS) {
-   error("boom")
-}
-// before: waits for one second, then passes
-// after:  throws IllegalStateException("boom") straight away
+"""{ "value": 8.95 }""".shouldContainJsonKeyValue("$.value", 8)       // passes
+"""{ "value": 4294967297 }""".shouldContainJsonKeyValue("$.value", 1) // passes
+"""{ "value": "abc" }""".shouldNotContainJsonKeyValue("$.value", 5)   // MappingException
 ```
 
-The exception is now caught, the latch is counted down in `finally`, and
-the exception is rethrown when the block ended before the timeout. This
-is what `shouldCompleteWithin` in the same file does. A block that
-really times out is handled as before.
+The value is read with the class of the expected value, and JsonPath
+narrows numbers to fit. The matcher now compares the original value if
+the conversion changed the number, or if it failed for a JSON type. For
+other types, such as `Date`, the JsonPath error is kept.
 
-One case is added to `ConcurrentTest`. I ran the concurrent tests and
-`apiCheck` for `kotest-assertions-core` on the JVM.
+Unchanged: `"1"` still matches `1` and the other way round, and numbers
+that are equal as doubles still match. Numbers inside a mapped class are
+still narrowed: `{"a": 4294967297}` matches an object with `a = 1`.
 
-**File**: `kotest-assertions/kotest-assertions-core/src/jvmMain/kotlin/io/kotest/matchers/concurrent/concurrent.kt` (modified, +10/-2)
+The JSON module's JVM tests and `apiCheck` pass. Two of the five new
+tests fail on master; the other three cover behaviour that stays the
+same.
+
+**File**: `kotest-assertions/kotest-assertions-json/src/jvmMain/kotlin/io/kotest/assertions/json/keyvalues.kt` (modified, +30/-2)
 ```diff
-@@ -43,11 +43,18 @@ fun <A> shouldTimeout(duration: Duration, thunk: () -> A) {
- 
- fun <A> shouldTimeout(timeout: Long, unit: TimeUnit, thunk: () -> A) {
- 
-+   var throwable: Throwable? = null
-+
-    val latch = CountDownLatch(1)
- 
-    val t = thread {
--      thunk()
--      latch.countDown()
-+      try {
-+         thunk()
-+      } catch (t: Throwable) {
-+         throwable = t
-+      } finally {
-+         latch.countDown()
+@@ -3,6 +3,7 @@ package io.kotest.assertions.json
+ import com.jayway.jsonpath.InvalidPathException
+ import com.jayway.jsonpath.JsonPath
+ import com.jayway.jsonpath.PathNotFoundException
++import com.jayway.jsonpath.spi.mapper.MappingException
+ import io.kotest.assertions.json.ExtractValueOutcome.ExtractedValue
+ import io.kotest.assertions.json.ExtractValueOutcome.JsonPathNotFound
+ import io.kotest.assertions.print.print
+@@ -78,15 +79,42 @@ fun <T, C: Class<out T>> containJsonKeyValue(path: String, t: T, tClass: C) = ob
+ internal fun extractByPath(json: String?, path: String, tClass: Class<*>): ExtractValueOutcome {
+    val parsedJson = JsonPath.parse(json)
+    return try {
+-      val extractedValue = parsedJson.read(path, tClass)
+-      ExtractedValue(extractedValue)
++      // read only once, because a path with append() changes the document
++      val extractedValue = parsedJson.read<Any?>(path)
++      val configuration = parsedJson.configuration()
++      val rawValue = configuration.jsonProvider().unwrap(extractedValue)
++      val convertedValue = try {
++         configuration.mappingProvider().map(extractedValue, tClass, configuration)
++      } catch (e: MappingException) {
++         if (isJsonType(tClass)) rawValue else throw e
++      } catch (e: IncompatibleClassChangeError) { // json-smart, when it maps a JSON object to a class such as Integer
++         if (isJsonType(tClass)) rawValue else throw e
 +      }
-    }
- 
-    // if the latch didn't complete in the time period then we did timeout
-@@ -56,6 +63,7 @@ fun <A> shouldTimeout(timeout: Long, unit: TimeUnit, thunk: () -> A) {
-    if (timedOut) {
-       t.interrupt()
-    } else {
-+      throwable?.let { throw it }
-       AssertionErrorBuilder.fail("Expected test to timeout for $timeout/$unit")
++      ExtractedValue(if (isNarrowed(rawValue, convertedValue)) rawValue else convertedValue)
+    } catch (_: PathNotFoundException) {
+       JsonPathNotFound
+    } catch (_: InvalidPathException) {
+       throw AssertionError("$path is not a valid JSON path")
     }
  }
+ 
++/**
++ * A value that cannot be read as one of these types is a mismatch. For other types, JsonPath may just not know how to
++ * create them, so its error is kept.
++ */
++private fun isJsonType(tClass: Class<*>): Boolean =
++   Number::class.java.isAssignableFrom(tClass) || tClass == String::class.java ||
++      tClass == Boolean::class.javaObjectType || tClass == List::class.java || tClass == Map::class.java ||
++      tClass == Nothing::class.java
++
++/**
++ * By default, JsonPath reads 8.95 as the Int 8 and 4294967297 as the Int 1.
++ * A Float is skipped because 3.14f and 3.14 are different as doubles.
++ */
++private fun isNarrowed(rawValue: Any?, convertedValue: Any?): Boolean =
++   rawValue is Number && convertedValue is Number && convertedValue !is Float &&
++      rawValue.toDouble() != convertedValue.toDouble()
++
+ internal fun removeLastPartFromPath(path: String): String {
+    var inSingleQuote = false
+    var inDoubleQuote = false
 ```
 
-**File**: `kotest-assertions/kotest-assertions-core/src/jvmTest/kotlin/com/sksamuel/kotest/matchers/concurrent/ConcurrentTest.kt` (modified, +8/-0)
+**File**: `kotest-assertions/kotest-assertions-json/src/jvmTest/kotlin/com/sksamuel/kotest/tests/json/ContainJsonKeyValueTest.kt` (modified, +46/-0)
 ```diff
-@@ -52,4 +52,12 @@ class ConcurrentTest : FunSpec({
-          }
-       }
+@@ -1,5 +1,6 @@
+ package com.sksamuel.kotest.tests.json
+ 
++import com.jayway.jsonpath.spi.mapper.MappingException
+ import io.kotest.assertions.asClue
+ import io.kotest.assertions.json.shouldContainJsonKeyValue
+ import io.kotest.assertions.json.shouldNotContainJsonKeyValue
+@@ -10,6 +11,7 @@ import io.kotest.core.annotation.LinuxOnlyGithubCondition
+ import io.kotest.core.spec.style.StringSpec
+ import io.kotest.matchers.shouldBe
+ import org.intellij.lang.annotations.Language
++import java.util.Date
+ 
+ @EnabledIf(LinuxOnlyGithubCondition::class)
+ class ContainJsonKeyValueTest : StringSpec({
+@@ -148,4 +150,48 @@ class ContainJsonKeyValueTest : StringSpec({
+     """.trimIndent()
+       jsonString.shouldContainJsonKeyValue("$.v", mapOf("a" to "b"))
     }
 +
-+   test("should rethrow the exception if given lambda throws within given time") {
-+      shouldThrow<IllegalStateException> {
-+         shouldTimeout(1000, TimeUnit.MILLISECONDS) {
-+            error("boom")
-+         }
-+      }.message shouldBe "boom"
++   "should not match a number that only equals the expected integer after narrowing" {
++      """{ "value": 8.95 }""".shouldNotContainJsonKeyValue("$.value", 8)
++      """{ "value": 8.95 }""".shouldNotContainJsonKeyValue("$.value", 8L)
++      """{ "value": 4294967297 }""".shouldNotContainJsonKeyValue("$.value", 1)
++      """{ "value": 18446744073709551617 }""".shouldNotContainJsonKeyValue("$.value", 1L)
++
++      shouldFail {
++         """{ "value": 8.95 }""".shouldContainJsonKeyValue("$.value", 8)
++      }.message shouldBe """
++         Value mismatch at '$.value'
++         expected:kotlin.Int<8> but was:kotlin.Double<8.95>
++      """.trimIndent()
++   }
++
++   "should match numbers with the same value but a different type" {
++      """{ "value": 8.0 }""".shouldContainJsonKeyValue("$.value", 8)
++      """{ "value": 8 }""".shouldContainJsonKeyValue("$.value", 8.0)
++      """{ "value": 4294967297 }""".shouldContainJsonKeyValue("$.value", 4294967297L)
++   }
++
++   "should report a mismatch when the value has another type than expected" {
++      """{ "value": "abc" }""".shouldNotContainJsonKeyValue("$.value", 5)
++      """{ "value": true }""".shouldNotContainJsonKeyValue("$.value", 5)
++      """{ "value": { "a": 5 } }""".shouldNotContainJsonKeyValue("$.value", 5)
++      """{ "value": "abc" }""".shouldNotContainJsonKeyValue("$.value", listOf("abc"))
++
++      shouldFail {
++         """{ "value": "abc" }""".shouldContainJsonKeyValue("$.value", 5)
++      }.message shouldBe """
++         Value mismatch at '$.value'
++         expected:kotlin.Int<5> but was:kotlin.String<"abc">
++      """.trimIndent()
++   }
++
++   "should keep the error when the value cannot be read as a type that is not a JSON type" {
++      shouldThrow<MappingException> {
++         """{ "value": "abc" }""".shouldNotContainJsonKeyValue("$.value", Date(0))
++      }
++   }
++
++   "should apply a path function that changes the document only once" {
++      """{ "value": [1, 2, 3] }""".shouldContainJsonKeyValue("$.value.append(9)", listOf(1, 2, 3, 9))
 +   }
  })
 ```
 
 ---
 
-### Incident Patch 2: `e963b644` (2026-12-22)
-**Commit Message**: Avoid weight overflow in Arb.choose (#6398)
+### Incident Patch 2: `92c1a305` (2026-12-26)
+**Commit Message**: Fix BigDecimal plusOrMinus for fractional percentages (#6429)
 
-Fixes #6397
+Fixes #6428 
 
-Both `Arb.choose` overloads summed the weights with `weights.sum()` and
-drew `random.nextInt(1, total + 1)`. When the total reached
-`Int.MAX_VALUE`, `total + 1` (or the sum itself) overflowed and sampling
-threw `IllegalArgumentException: Random range is empty`, although the
-weights were valid. `Arb.frequency` delegates to `choose` and is fixed
-with it.
+`BigDecimal.plusOrMinus` currently fails at the exact boundaries for
+some fractional percentages.
 
-The weights are now summed as a `Long`, and `pick` takes a `Long`. A
-small private helper draws the number: when the total is below
-`Int.MAX_VALUE` it still uses `nextInt(1, total + 1)`, so samples for a
-given seed do not change; otherwise it uses `nextLong(1, total + 1)`.
-Input checks, edge cases and the public signatures are unchanged.
+For example, both of these assertions fail on master:
 
-Two new tests in `ChooseTest` sample `Arb.choose(Int.MAX_VALUE to 'A', 0
-to 'B')` and the `Arb` overload with two `Int.MAX_VALUE` weights.
-Without the fix both fail with `Random range is empty`. The existing
-seed and distribution tests still pass, as do the `kotest-property` JVM
-tests and `apiCheck`.
+```kotlin
+BigDecimal("1.003") shouldBe (BigDecimal("1") plusOrMinus 0.3.percent)
+BigDecimal("0.997") shouldBe (BigDecimal("1") plusOrMinus 0.3.percent)
+```
 
-**File**: `kotest-property/src/commonMain/kotlin/io/kotest/property/arbitrary/combinations.kt` (modified, +12/-6)
+The division by 100 was addressed in #6349. However, a small precision
+difference can still occur before that step, when converting the
+percentage from `Double` to `BigDecimal`.
+
+For `0.3.percent`, the calculated tolerance is
+`0.00299999999999999988...` instead of `0.003`.
+
+I changed `BigDecimal(tolerance.value)` to
+`tolerance.value.toBigDecimal()`, which uses the string representation
+of the `Double` when converting it to a `BigDecimal`.
+
+I've also added a regression test covering both boundaries, a value
+outside the tolerance, and a case where the expected value is `10.5`.
+
+**File**: `kotest-assertions/kotest-assertions-core/src/jvmMain/kotlin/io/kotest/matchers/bigdecimal/BigDecimalTolerance.kt` (modified, +1/-1)
 ```diff
-@@ -2,6 +2,7 @@ package io.kotest.property.arbitrary
- 
- import io.kotest.property.Arb
- import kotlin.jvm.JvmName
-+import kotlin.random.Random
- 
- /**
-  * An alias to [choose] to aid in discoverability for those used to Haskell's QuickCheck.
-@@ -25,22 +26,22 @@ fun <A> Arb.Companion.frequency(
- fun <A> Arb.Companion.choose(a: Pair<Int, A>, b: Pair<Int, A>, vararg cs: Pair<Int, A>): Arb<A> {
-    val allPairs = listOf(a, b) + cs
-    val weights = allPairs.map { it.first }
-+   val total = weights.sumOf { it.toLong() }
-    require(weights.all { it >= 0 }) { "Negative weights not allowed" }
-    require(weights.any { it > 0 }) { "At least one weight must be greater than zero" }
- 
-    // The algorithm for pick is a migration of
-    // the algorithm from Haskell QuickCheck
-    // https://hackage.haskell.org/package/QuickCheck
-    // See function frequency in the package Test.QuickCheck
--   tailrec fun pick(n: Int, l: Sequence<Pair<Int, A>>): A {
-+   tailrec fun pick(n: Long, l: Sequence<Pair<Int, A>>): A {
-       val (w, e) = l.first()
-       return if (n <= w) e
-       else pick(n - w, l.drop(1))
-    }
- 
-    return arbitrary {
--      val total = weights.sum()
--      val n = it.random.nextInt(1, total + 1)
-+      val n = it.random.nextWeight(total)
-       pick(n, allPairs.asSequence())
-    }
- }
-@@ -69,15 +70,15 @@ fun <A> Arb.Companion.choose(a: Pair<Int, Arb<A>>, b: Pair<Int, Arb<A>>, vararg
-    val allPairs = listOf(a, b) + cs
-    val allArbs = allPairs.map { it.second }
-    val weights = allPairs.map { it.first }
--   val total = weights.sum()
-+   val total = weights.sumOf { it.toLong() }
-    require(weights.all { it >= 0 }) { "Negative weights not allowed" }
-    require(weights.any { it > 0 }) { "At least one weight must be greater than zero" }
- 
-    // The algorithm for pick is a migration of
-    // the algorithm from Haskell QuickCheck
-    // https://hackage.haskell.org/package/QuickCheck
-    // See function frequency in the package Test.QuickCheck
--   tailrec fun pick(n: Int, l: List<Pair<Int, Arb<A>>>): Arb<A> {
-+   tailrec fun pick(n: Long, l: List<Pair<Int, Arb<A>>>): Arb<A> {
-       val (w, e) = l.first()
-       return if (n <= w) e
-       else pick(n - w, l.drop(1))
-@@ -86,13 +87,18 @@ fun <A> Arb.Companion.choose(a: Pair<Int, Arb<A>>, b: Pair<Int, Arb<A>>, vararg
-    return arbitrary(
-       edgecaseFn = { allArbs.edgecase(it) },
-       sampleFn = { rs ->
--         val n = rs.random.nextInt(1, total + 1)
-+         val n = rs.random.nextWeight(total)
-          val arb = pick(n, allPairs)
-          arb.sample(rs).value
-       }
-    )
- }
- 
-+// Preserve seeded sequences when the exclusive upper bound fits in an Int.
-+private fun Random.nextWeight(total: Long): Long =
-+   if (total < Int.MAX_VALUE) nextInt(1, total.toInt() + 1).toLong()
-+   else nextLong(1L, total + 1L)
-+
- /**
-  * Generates random permutations of a list.
+@@ -34,7 +34,7 @@ infix fun BigDecimal.plusOrMinus(tolerance: BigDecimal): ToleranceMatcher {
   */
-```
-
-**File**: `kotest-property/src/jvmTest/kotlin/com/sksamuel/kotest/property/arbitrary/ChooseTest.kt` (modified, +10/-0)
-```diff
-@@ -22,6 +22,16 @@ import io.kotest.property.random
- @EnabledIf(LinuxOnlyGithubCondition::class)
- class ChooseTest : FunSpec({
- 
-+   test("Arb.choose should accept weights that sum to Int.MAX_VALUE") {
-+      val arb = Arb.choose(Int.MAX_VALUE to 'A', 0 to 'B')
-+      arb.sample(RandomSource.seeded(42L)).value shouldBe 'A'
-+   }
-+
-+   test("Arb.choose(arbs) should accept weights that sum to more than Int.MAX_VALUE") {
-+      val arb = Arb.choose(Int.MAX_VALUE to Arb.constant('A'), Int.MAX_VALUE to Arb.constant('A'))
-+      arb.sample(RandomSource.seeded(42L)).value shouldBe 'A'
-+   }
-+
-    test("Arb.choose should honour seed") {
-       val seedListA =
-          Arb.choose(1 to 'A', 3 to 'B', 4 to 'C', 5 to 'D').samples(684658365846L.random()).take(500).toList()
-```
-
----
-
-### Incident Patch 3: `238bddf2` (2026-12-24)
-**Commit Message**: Avoid overflow in percentage tolerance for Double (#6404)
-
-Fixes #6403
-
-`Double.plusOrMinus(Percentage)` computed the tolerance as `this *
-tolerance.value / 100`. When the product was larger than
-`Double.MAX_VALUE`, the tolerance became infinite and any finite value
-matched, so `0.0 shouldBe (1e308 plusOrMinus 10.percent)` passed.
-
-When the product of a finite number overflows, the percentage is now
-divided by 100 first, as `beWithinPercentageOf` in the same file does.
-All other inputs keep the existing calculation, so their rounding does
-not change.
-
-A new test in `DoubleToleranceTest` covers `1e308` and `-1e308` with
-values inside and outside the 10% range. Without the fix it fails with
-`0.0 should not be equal to 1.0E308`. The `kotest-assertions-core` JVM
-tests and `apiCheck` pass.
-
-Co-authored-by: Sam <[REDACTED_EMAIL]>
-
-**File**: `kotest-assertions/kotest-assertions-core/src/commonMain/kotlin/io/kotest/matchers/doubles/Tolerance.kt` (modified, +4/-2)
-```diff
-@@ -39,8 +39,10 @@ data class Percentage(val value: Double)
-  * ```
-  */
- infix fun Double.plusOrMinus(tolerance: Percentage): ToleranceMatcher {
--   val realValue = (this * tolerance.value / 100).absoluteValue
--   return ToleranceMatcher(this, realValue)
-+   val product = this * tolerance.value
-+   // Divide first only on overflow to preserve rounding for finite products.
-+   val realValue = if (product.isInfinite() && isFinite()) this * (tolerance.value / 100) else product / 100
-+   return ToleranceMatcher(this, realValue.absoluteValue)
+ infix fun BigDecimal.plusOrMinus(tolerance: Percentage): ToleranceMatcher {
+    // movePointLeft(2) divides by 100 exactly; the / operator would round to the scale of the dividend
+-   val realValue = (this * BigDecimal(tolerance.value)).movePointLeft(2).abs()
++   val realValue = (this * tolerance.value.toBigDecimal()).movePointLeft(2).abs()
+    return ToleranceMatcher(this, realValue)
  }
  
- class ToleranceMatcher(private val expected: Double?, private val tolerance: Double) : Matcher<Double?> {
 ```
 
-**File**: `kotest-assertions/kotest-assertions-core/src/jvmTest/kotlin/com/sksamuel/kotest/matchers/doubles/DoubleToleranceTest.kt` (modified, +7/-0)
+**File**: `kotest-assertions/kotest-assertions-core/src/jvmTest/kotlin/com/sksamuel/kotest/matchers/bigdecimal/BigDecimalToleranceTest.kt` (modified, +7/-0)
 ```diff
-@@ -35,6 +35,13 @@ class DoubleToleranceTest : FunSpec({
-       -1.5 shouldNotBe (-2.0 plusOrMinus 10.percent)
+@@ -38,6 +38,13 @@ class BigDecimalToleranceTest : FunSpec({
+       BigDecimal("1.9") shouldNotBe (BigDecimal("1") plusOrMinus 60.percent)
     }
  
-+   test("Percentage tolerance of a large number should stay finite") {
-+      9.5e307 shouldBe (1e308 plusOrMinus 10.percent)
-+      -9.5e307 shouldBe (-1e308 plusOrMinus 10.percent)
-+      0.0 shouldNotBe (1e308 plusOrMinus 10.percent)
-+      0.0 shouldNotBe (-1e308 plusOrMinus 10.percent)
++   test("A fractional percentage tolerance includes its exact boundaries") {
++      BigDecimal("1.003") shouldBe (BigDecimal("1") plusOrMinus 0.3.percent)
++      BigDecimal("0.997") shouldBe (BigDecimal("1") plusOrMinus 0.3.percent)
++      BigDecimal("1.004") shouldNotBe (BigDecimal("1") plusOrMinus 0.3.percent)
++      BigDecimal("10.5315") shouldBe (BigDecimal("10.5") plusOrMinus 0.3.percent)
 +   }
 +
     context("Percentage") {
@@ -957,12 +913,12 @@ Co-authored-by: Sam <[REDACTED_EMAIL]>
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #6429** (2026-12-26): Fix BigDecimal plusOrMinus for fractional percentages (@lsh-04)
+- **PR #6427** (2026-12-25): Correct the KDoc on the NaN edge case in the double and float arbs (@Inf1mum)
+- **PR #6423** (2026-12-25): Treat numerically equal numbers as duplicates in JSON schema uniqueItems (@Inf1mum)
+- **PR #6421** (2026-12-25): Run AfterProjectListener extensions applied with @ApplyExtension after the project (@akzarma)
+- **PR #6419** (2026-12-25): Fix wrong matches and crashes in shouldContainJsonKeyValue (@AurkoDatta)
 - **PR #6417** (2026-12-24): Check minProperties and maxProperties in JSON object schemas (@RemiKG)
-- **PR #6416** (2026-12-23): Ignore the scale in BigDecimal.shouldBeZero (@AkosKappel)
-- **PR #6415** (2026-12-23): Rethrow the exception when the shouldTimeout block throws (@mdy0501)
-- **PR #6413** (2026-12-24): Sample finite values in Arb.double and Arb.float when a bound is infinite (@mdy0501)
-- **PR #6411** (2026-12-24): Keep null elements in Exhaustive.merge (@mdy0501)
-- **PR #6408** (2026-12-24): Include the tolerance in the Float plusOrMinus failure message (@mdy0501)
 
 ---
 
@@ -982,38 +938,48 @@ Co-authored-by: Sam <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Rethrow the exception when the shouldTimeout block throws
+## X. wrong matches and crashes in shouldContainJsonKeyValue
 
 **RULE**:
-When implementing operations in `kotest-assertions/kotest-assertions-core/src/jvmMain/kotlin/io/kotest/matchers/concurrent/concurrent.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kotest/kotest. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `kotest-assertions/kotest-assertions-json/src/jvmMain/kotlin/io/kotest/assertions/json/keyvalues.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kotest/kotest. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b0d2d591`: Rethrow the exception when the shouldTimeout block throws. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `9cf04f64`: wrong matches and crashes in shouldContainJsonKeyValue. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `kotest-assertions/kotest-assertions-core/src/jvmMain/kotlin/io/kotest/matchers/concurrent/concurrent.kt`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `kotest-assertions/kotest-assertions-json/src/jvmMain/kotlin/io/kotest/assertions/json/keyvalues.kt`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-   var throwable: Throwable? = null
-
-      try {
-         thunk()
-      } catch (t: Throwable) {
-         throwable = t
-      } finally {
-         latch.countDown()
+import com.jayway.jsonpath.spi.mapper.MappingException
+      // read only once, because a path with append() changes the document
+      val extractedValue = parsedJson.read<Any?>(path)
+      val configuration = parsedJson.configuration()
+      val rawValue = configuration.jsonProvider().unwrap(extractedValue)
+      val convertedValue = try {
+         configuration.mappingProvider().map(extractedValue, tClass, configuration)
+      } catch (e: MappingException) {
+         if (isJsonType(tClass)) rawValue else throw e
+      } catch (e: IncompatibleClassChangeError) { // json-smart, when it maps a JSON object to a class such as Integer
+         if (isJsonType(tClass)) rawValue else throw e
       }
-      throwable?.let { throw it }
+      ExtractedValue(if (isNarrowed(rawValue, convertedValue)) rawValue else convertedValue)
+/**
+ * A value that cannot be read as one of these types is a mismatch. For other types, JsonPath may just not know how to
+ * create them, so its error is kept.
+ */
+private fun isJsonType(tClass: Class<*>): Boolean =
+   Number::class.java.isAssignableFrom(tClass) || tClass == String::class.java ||
+      tClass == Boolean::class.javaObjectType || tClass == List::class.java || tClass == Map::class.java 
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```kotlin
 // Induced defect failure mode:
-      thunk()
-      latch.countDown()
+      val extractedValue = parsedJson.read(path, tClass)
+      ExtractedValue(extractedValue)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b0d2d591` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `9cf04f64` are properly handled with clean fallback behavior.

@@ -1245,8 +1245,8 @@
     "sourceUrl": "https://huggingface.co/google/gemma-4-31B-it",
     "sourceVersion": "hf-google-gemma-4-31b-it",
     "license": "Open-Source",
-    "contentHash": "196052ae241379d4feadbc8aea37d8c68ed048325e3aa2425d22f585469b997e",
-    "lastHarvestedAt": "2026-12-24T18:32:17.803Z",
+    "contentHash": "2d5cfd067cfbdf44badaacc0ecdf22b02d71aa6c986468d02dc1f044d2424da6",
+    "lastHarvestedAt": "2026-12-27T17:14:24.582Z",
     "learningId": "learn-huggingface-google-gemma-4-31b-it"
   },
   "hf-baai-bge-base-en-v1.5": {
@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "041489de",
+    "sourceVersion": "4ba0a5a7",
     "license": "Apache-2.0",
-    "contentHash": "ad4cbfd897ed25433617c7301ed75e2bd38f26bd67c5d862613bf8288a89a6f3",
-    "lastHarvestedAt": "2026-12-27T14:39:32.434Z",
+    "contentHash": "eae506be8929759d3cf714269d71aeb597b766a420d2f168a43f1def8250c080",
+    "lastHarvestedAt": "2026-12-27T17:14:42.410Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -2573,10 +2573,10 @@
     "repository": "ChrispyBacon-dev/DockFlare",
     "platform": "github",
     "sourceUrl": "https://github.com/ChrispyBacon-dev/DockFlare",
-    "sourceVersion": "9c7bed82",
+    "sourceVersion": "e0f1f0b2",
     "license": "NOASSERTION",
-    "contentHash": "b797618d9e50f963605d391e03fb02db43daafffb67dca67e6441f89d687ce59",
-    "lastHarvestedAt": "2026-10-18T21:45:56.585Z",
+    "contentHash": "4517556f509df76f2c399d480a0885cfb6d91034c8cef37840a822837902be16",
+    "lastHarvestedAt": "2026-12-27T17:14:36.140Z",
     "learningId": "learn-github-chrispybacon-dev-dockflare"
   },
   "pinecone-io-examples": {
@@ -6783,10 +6783,10 @@
     "repository": "kotest/kotest",
     "platform": "github",
     "sourceUrl": "https://github.com/kotest/kotest",
-    "sourceVersion": "155014dd",
+    "sourceVersion": "92c1a305",
     "license": "Apache-2.0",
-    "contentHash": "e457889d4f673fa932b4e1717e7d1ee61fc3efee72840ae9400244fe7c63cc5c",
-    "lastHarvestedAt": "2026-12-24T18:49:31.414Z",
+    "contentHash": "06e8a050aec02910b3811e1378d6f1aa3129a2c0d122f78ab4b506d2da6883f8",
+    "lastHarvestedAt": "2026-12-27T17:14:32.087Z",
     "learningId": "learn-github-kotest-kotest"
   },
   "projectcontour-contour": {

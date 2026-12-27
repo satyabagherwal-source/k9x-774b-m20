@@ -1,21 +1,21 @@
-# Agent Contract: Agent Contract: chrispybacon/dev/dockflare Autonomous Specialist Persona
+# Agent Contract: Agent Contract: ChrispyBacon-dev/DockFlare Autonomous Specialist Persona
 
 <!-- PROVENANCE_START
 {
-  "source_repository": "chrispybacon/dev/dockflare",
-  "source_url": "https://github.com/chrispybacon/dev/dockflare",
-  "source_version": "historical-head",
-  "license": "OPEN_HARVEST",
-  "timestamp": "2026-11-13T00:00:00.000Z",
-  "ai_provider": "universal-multi-artifact-distributor",
+  "source_repository": "ChrispyBacon-dev/DockFlare",
+  "source_url": "https://github.com/ChrispyBacon-dev/DockFlare",
+  "source_version": "e0f1f0b2",
+  "license": "NOASSERTION",
+  "timestamp": "2026-12-27T17:14:36.630Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
-  "learning_id": "unknown",
+  "learning_id": "learn-github-chrispybacon-dev-dockflare",
   "canonical_classification": "agent_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [chrispybacon/dev/dockflare](https://github.com/chrispybacon/dev/dockflare) (Revision: `historical`).  
-> **License**: OPEN_HARVEST | **Timestamp**: `2026-11-13T00:00:00.000Z`  
-> **Learning ID**: `unknown`
+> **Provenance**: Harvested from [ChrispyBacon-dev/DockFlare](https://github.com/ChrispyBacon-dev/DockFlare) (Revision: `e0f1f0b2`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-27T17:14:36.630Z`  
+> **Learning ID**: `learn-github-chrispybacon-dev-dockflare`
 
 
 ## 1. Agent Role & Persona Contract
@@ -24,26 +24,12 @@ PROVENANCE_END -->
 - **Trust Boundary**: Reads and modifies only authorized workspace resources.
 
 ## 2. Operational Capabilities
-> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/chrispybacon-dev-dockflare-learnings.md`  
-> **Source**: github ([https://github.com/ChrispyBacon-dev/DockFlare](https://github.com/ChrispyBacon-dev/DockFlare))  
-> **Source Version**: `9c7bed82`  
-> **License**: NOASSERTION  
-> **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-10-18T21:45:56.416Z  
-> **Learning ID**: `learn-github-chrispybacon-dev-dockflare`  
-> **Pipeline Version**: `2.0.0`  
-> **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
-> **Data Governance**: CLASSIFICATION: PUBLIC. Sanitized against PII/secrets.  
-> **Policy Invariant**: Strictly for engineering retrieval and architecture documentation. Distillation prohibited.  
-
----
-
 # Forensic Learning Record (Deep Inspection): ChrispyBacon-dev/DockFlare
 
 > **Canonical Artifact**: `07_PROJECT_LEARNING/chrispybacon-dev-dockflare-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ChrispyBacon-dev/DockFlare](https://github.com/ChrispyBacon-dev/DockFlare))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-10-18T21:45:56.410Z  
+> **Harvest Timestamp**: 2026-12-27T17:14:34.593Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -53,7 +39,7 @@ PROVENANCE_END -->
 - **Description**: DockFlare: Automate Cloudflare Tunnels with Docker Labels
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: N/A
-- **Stars / Engagement**: 2489 stars
+- **Stars / Engagement**: 2524 stars
 
 ---
 
@@ -1515,6 +1501,23 @@ def _serialize_zone_inventory(func):
             return func(*args, **kwargs)
     return wrapped
 
+def _redact_api_log_data(value):
+    """Remove credential values before an API payload is written to logs."""
+    if isinstance(value, dict):
+        redacted = {}
+        for key, item in value.items():
+            normalized = str(key).lower().replace("-", "_")
+            if ("secret" in normalized or "password" in normalized
+                    or normalized in {"token", "access_token", "refresh_token", "api_key", "authorization", "credential"}):
+                redacted[key] = "[REDACTED]"
+            else:
+                redacted[key] = _redact_api_log_data(item)
+        return redacted
+    if isinstance(value, list):
+        return [_redact_api_log_data(item) for item in value]
+    return value
+
+
 def cf_api_request(method, endpoint, json_data=None, params=None, log_errors=True):
 
     url = f"{config.CF_API_BASE_URL}{endpoint}"
@@ -1524,9 +1527,9 @@ def cf_api_request(method, endpoint, json_data=None, params=None, log_errors=Tru
         if json_data:
 
             try:
-                log_data = json.dumps(json_data)
+                log_data = json.dumps(_redact_api_log_data(json_data))
             except TypeError:
-                log_data = str(json_data) 
+                log_data = "[unserializable request payload]"
             logging.debug(f"CF API Request Data: {log_data[:500]}")
             
         response = requests.request(
@@ -1545,7 +1548,8 @@ def cf_api_request(method, endpoint, json_data=None, params=None, log_errors=Tru
         
         try:
             response_data = response.json()
-            logging.debug(f"CF API Response Body (first 500 chars): {str(response_data)[:500]}")
+            safe_response = _redact_api_log_data(response_data)
+            logging.debug(f"CF API Response Body (first 500 chars): {str(safe_response)[:500]}")
             
             if isinstance(response_data, dict) and 'success' in response_data:
                 if response_data['success']:
@@ -1557,18 +1561,18 @@ def cf_api_request(method, endpoint, json_data=None, params=None, log_errors=Tru
                         error_msg = f"API Error: {cf_errors[0].get('message', 'Unknown error')}"
                         error_code = cf_errors[0].get('code')
                     else:
-                        error_msg = f"API reported failure but no error details provided. Response: {response_data}"
+                        error_msg = f"API reported failure but no error details provided. Response: {safe_response}"
                     if log_errors:
-                        logging.error(f"CF API Request Failed ({method} {url}): {error_msg} - Full Errors: {cf_errors}")
+                        logging.error(f"CF API Request Failed ({method} {url}): {error_msg} - Full Errors: {_redact_api_log_data(cf_errors)}")
                     api_exception = requests.exceptions.RequestException(error_msg, response=response)
                     api_exception.cf_error_code = error_code
                     raise api_exception
             else:
-                logging.warning(f"CF API response for {method} {url} was valid JSON but missing 'success' field. Status: {response.status_code}. Body: {str(response_data)[:200]}")
+                logging.warning(f"CF API response for {method} {url} was valid JSON but missing 'success' field. Status: {response.status_code}. Body: {str(safe_response)[:200]}")
                 raise requests.exceptions.RequestException(f"Unexpected JSON response format from API. Status: {response.status_code}", response=response)
 
         except json.JSONDecodeError:
-            logging.error(f"CF API response for {method} {url} was not valid JSON. Status: {response.status_code}. Body: {response.text[:200]}")
+            logging.error(f"CF API response for {method} {url} was not valid JSON. Status: {response.status_code}.")
             raise requests.exceptions.RequestException(f"Invalid JSON response from API. Status: {response.status_code}", response=response)
             
     except requests.exceptions.RequestException as e:
@@ -1584,11 +1588,11 @@ def cf_api_request(method, endpoint, json_data=None, params=None, log_errors=Tru
                              e.cf_error_code = cf_errors[0].get('code')
                         log_error_msg += f" - API Details: {cf_errors[0].get('message', 'Unknown error')}"
                     else:
-                        log_error_msg += f" - HTTP {e.response.status_code} - Response Text (first 100): {e.response.text[:100]}"
+                        log_error_msg += f" - HTTP {e.response.status_code}"
                     if log_errors:
-                        logging.error(f"CF API Error Response Body: {error_data}")
+                        logging.error(f"CF API Error Response Body: {_redact_api_log_data(error_data)}")
                 except (ValueError, AttributeError, json.JSONDecodeError):
-                    log_error_msg += f" - HTTP {e.response.status_code} - Response Text (first 100): {e.response.text[:100]}"
+                    log_error_msg += f" - HTTP {e.response.status_code}"
             if log_errors:
                 logging.error(log_error_msg)
         raise
@@ -1662,20 +1666,7 @@ def get_zone_details_by_id(zone_id_to_check):
         return None
 
     with _cache_lock:
-        if zone_id_to_check in zone_details_by_id_cache:
-            logging.debug(f"Zone details for ID '{zone_id_to_check}' found in cache.")
-            return zone_details_by_id_cache[zone_id_to_check]
-
-    logging.info(f"Zone details for ID '{zone_id_to_check}' not in cache. Querying Cloudflare API...")
-    endpoint = f"/zones/{zone_id_to_check}"
-    try:
-        response_data = cf_api_request("GET", endpoint)
-        if response_data and response_data.get("success"):
-            zone_data = response_data.get("result")
-            if zone_data and isinstance(zone_data, dict) and zone_data.get("name"):
-                logging.info(f"Found zone details for ID '{zone_id_to_check}': Name '{zone_data['name']}'")
-                with _cache_lock:
- 
+        if zone_id_to_check 
 ```
 
 ### Core Architecture Module: `dockflare/app/core/container_name.py`
@@ -1745,7 +1736,7 @@ from app.core.tunnel_manager import update_cloudflare_config
 from app.core.cloudflare_api import create_cloudflare_dns_record, get_account_zone_inventory, resolve_account_zone
 from app.core.zone_resolver import ZoneResolutionError, normalize_dns_name
 from app.core.access_manager import handle_access_policy_from_labels
-from app.core.utils import get_rule_key, get_source_rule_key, get_label, normalize_access_group_value
+from app.core.utils import get_rule_key, get_source_rule_key, get_label, normalize_access_group_value, requires_access_application
 from app.core import notification_manager
 
 def is_valid_hostname(hostname):
@@ -1839,7 +1830,7 @@ def process_container_start(container_obj):
                     default_access_policy_type_label = None
                 else:
                     logging.warning(f"DOCKER_HANDLER: Cannot migrate 'dockflare.access.policy=authenticate' for {container_name_val}. Cloudflare account email not available. Skipping access policy creation. Use 'dockflare.access.group=<group>' instead.")
-                    default_access_policy_type_label = None
+                    # Keep the requested policy so ingress stays blocked until it can be applied.
 
             if default_access_groups:
                 default_access_group = [gid.strip() for gid in default_access_groups.split(',')]
@@ -1877,8 +1868,7 @@ def process_container_start(container_obj):
                         "access_session_duration": default_access_session_duration_label,
                         "access_app_launcher_visible": default_access_app_launcher_visible_label,
                         "access_allowed_idps_str": default_access_allowed_idps_label_str,
-                        "access_auto_redirect": default_access_auto_redirect_label,
-                        "access_custo
+                        "access_auto_redirect": defaul
 ```
 
 
@@ -1911,827 +1901,193 @@ def process_container_start(container_obj):
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0f29d58f` (2026-09-19)
-**Commit Message**: security fixes - details in changelog
+### Incident Patch 1: `47c7914e` (2026-12-27)
+**Commit Message**: Merge pull request #414 from ChrispyBacon-dev/fix/login-mobile-portal-hang
 
-**File**: `CHANGELOG.md` (modified, +10/-0)
+#405 issue web fix
+
+**File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -12,6 +12,16 @@ All notable changes to this project will be documented in this file.
- - **Email domain lifecycle:** Tearing down a domain now removes its webhook bypass Access app, creating a mailbox that already has a routing rule updates it instead of failing with a 409, and quota KV namespace creation no longer logs "already exists" on every start.
- - **Access Group country picker:** With a lot of countries selected the chip list wouldn't scroll and the dropdown was clipped by the modal. It now scrolls, and the dropdown renders outside the modal.
+@@ -17,6 +17,7 @@ All notable changes to this project will be documented in this file.
+ ### Fixed
+ - **Reconciliation fault isolation:** Unexpected errors in the reconciliation thread now clear the `in_progress` flag and report a failed status instead of leaving reconciliation stuck. Per-rule Access policy failures are logged and emit a failure notification without aborting the rest of the batch.
+ - **Broken v2 API responses:** Removed trailing commas from several `return jsonify(...)` statements that made endpoints return a single-element tuple and respond with HTTP 500, including agent start/stop, manual-rule deletion, force deletion, and Access policy updates.
++- **Login page freeze on mobile:** Fixed the infinite loop in the decorative portal canvas's `safePt()` when the panel is hidden below the `md` breakpoint, which hung the main thread and left the login page blank. The animation now waits until the canvas has a usable size, bounds point sampling, and resumes after resize or orientation changes ([#405](https://github.com/ChrispyBacon-dev/DockFlare/issues/405)).
  
-+### Security
-+- **Outbound email worker hardening:** The worker no longer relays for arbitrary senders - it pins the sender to the configured domain (plus an optional allowlist), validates recipients, strips CR/LF from all headers to block header/MIME injection, stops leaking the `Bcc:` header, encodes attachment filenames, compares the auth secret in constant time, and enforces per-sender hourly/daily rate limits. Mail-manager sanitizes header fields before dispatch too.
-+- **Agent API Access app no longer bypasses everyone:** The `/api/v2/agents/` Cloudflare Access app no longer gets a `bypass` policy for `everyone`, and existing installs are cleaned up on startup. Admin browser bypass, when wanted, is scoped to the configured authorized emails.
-+- **Agent secrets removed from `state.json`:** Agent API keys and tunnel tokens now live only in the encrypted key store, legacy plaintext values are migrated on first load, backups no longer contain them, and rolling a key revokes all previous active keys.
-+- **Mail-manager secrets encrypted at rest:** R2 secret keys, webhook secrets and outbound auth secrets are AES-GCM encrypted in the SQLite DB (`MAIL_SECRET_KEY`, falling back to the bootstrap secret), existing rows are migrated on startup, and DB/directory permissions are tightened.
-+- **Rate limits can't be spoofed:** The client IP used for login/mailbox rate limiting now only trusts forwarded headers from known proxies (Cloudflare ranges, loopback and private ranges by default, overridable via `TRUSTED_PROXY_IPS`).
-+- **Email status no longer leaks secrets:** `/email/status` and the Email page now return a non-secret summary instead of the full config (no private JWT/VAPID keys, R2 secrets or webhook secrets).
-+- **Cross-mailbox folder protection:** Moving a message now requires the target folder to belong to that mailbox and folder listings are mailbox-scoped; any legacy mis-filed messages are repaired on startup.
-+- **Agent UI XSS and CORS:** Agent-supplied fields are HTML-escaped before rendering, and the blanket `Access-Control-Allow-Origin: *` on the master UI was removed.
-+
- 
- ## [v3.1.5] - 2026-09-01
- 
+ ### Changed
+ - **Security dependency refresh (DockFlare):** Authlib 1.10.0, PyJWT 2.15.1, cryptography 51.0.1, urllib3 2.8.1, Werkzeug 3.1.9, pymdown-extensions 11.0.1, plus pinned transitive certifi 2026.11.20, idna 3.22, and oauthlib 4.0.1. `dockflare/requirements.txt` was regenerated with pip-compile; `pip-audit` reports no known vulnerabilities.
 ```
 
-**File**: `docker-compose.yml` (modified, +1/-0)
+**File**: `dockflare/app/templates/login.html` (modified, +23/-7)
 ```diff
-@@ -93,6 +93,7 @@ services:
-       - DOCKFLARE_MASTER_URL=http://dockflare:5000
-       - MAIL_DATA_PATH=/data
-       - INTERNAL_BOOTSTRAP_SECRET=${INTERNAL_BOOTSTRAP_SECRET:?set INTERNAL_BOOTSTRAP_SECRET}
-+      - MAIL_SECRET_KEY=${MAIL_SECRET_KEY:-}
-     volumes:
-       - mail_data:/data
-     depends_on:
-```
-
-**File**: `dockflare/app/__init__.py` (modified, +54/-4)
-```diff
-@@ -21,6 +21,7 @@
- import os
- import json
- import hashlib
-+import ipaddress
+@@ -393,11 +393,13 @@ <h1 class="df-form-heading">{{ t('login.submit') }}</h1>
+         var canvas = document.getElementById('df-portal-canvas');
+         if (!canvas) return;
+         var ctx = canvas.getContext('2d');
++        if (!ctx) return;
+         var W, H, events = [];
  
- from flask import Flask
- from flask_wtf.csrf import CSRFProtect
-@@ -46,11 +47,60 @@
- 
- oauth = None
- 
-+DEFAULT_TRUSTED_PROXY_NETS = (
-+    "127.0.0.0/8", "::1/128",
-+    "10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16", "fc00::/7",
-+    "173.245.48.0/20", "103.21.244.0/22", "103.22.200.0/22", "103.31.4.0/22",
-+    "141.101.64.0/18", "108.162.192.0/18", "190.93.240.0/20", "188.114.96.0/20",
-+    "197.234.240.0/22", "198.41.128.0/17", "162.158.0.0/15", "104.16.0.0/13",
-+    "104.24.0.0/14", "172.64.0.0/13", "131.0.72.0/22",
-+    "2400:cb00::/32", "2606:4700::/32", "2803:f800::/32", "2405:b500::/32",
-+    "2405:8100::/32", "2a06:98c0::/29", "2c0f:f248::/32",
-+)
-+
-+_trusted_proxy_networks_cache = None
-+
-+
-+def _trusted_proxy_networks():
-+    global _trusted_proxy_networks_cache
-+    if _trusted_proxy_networks_cache is not None:
-+        return _trusted_proxy_networks_cache
-+    raw = os.environ.get("TRUSTED_PROXY_IPS", "").strip()
-+    entries = [value.strip() for value in raw.split(",") if value.strip()] if raw else list(DEFAULT_TRUSTED_PROXY_NETS)
-+    networks = []
-+    for entry in entries:
-+        try:
-+            networks.append(ipaddress.ip_network(entry, strict=False))
-+        except ValueError:
-+            logging.warning(f"TRUSTED_PROXY_IPS: ignoring invalid entry '{entry}'")
-+    _trusted_proxy_networks_cache = tuple(networks)
-+    return _trusted_proxy_networks_cache
-+
-+
-+def _is_trusted_proxy(ip_text):
-+    if not ip_text:
-+        return False
-+    try:
-+        address = ipaddress.ip_address(ip_text)
-+    except ValueError:
-+        return False
-+    return any(address in network for network in _trusted_proxy_networks())
-+
-+
-+def get_client_ip():
-+    peer = flask_request.remote_addr or ""
-+    if _is_trusted_proxy(peer):
-+        forwarded = flask_request.headers.get('CF-Connecting-IP')
-+        if not forwarded:
-+            xff = flask_request.headers.get('X-Forwarded-For', '')
-+            forwarded = xff.split(',')[0].strip() if xff else None
-+        if forwarded:
-+            return forwarded
-+    return peer
-+
-+
- def _get_real_ip():
--    return (
--        flask_request.headers.get('CF-Connecting-IP') or
--        get_remote_address()
--    )
-+    return get_client_ip()
- 
- limiter = Limiter(
-     key_func=_get_real_ip,
-```
-
-**File**: `dockflare/app/core/agent_key_store.py` (modified, +33/-0)
-```diff
-@@ -213,3 +213,36 @@ def clear_service_token_secret() -> None:
-         if _CF_SERVICE_TOKEN_KEY in _cached_keys:
-             del _cached_keys[_CF_SERVICE_TOKEN_KEY]
-             _persist_locked()
-+
-+
-+_AGENT_TUNNEL_PREFIX = "__agent_tunnel__"
-+
-+
-+def store_agent_tunnel_token(agent_id, token) -> None:
-+    if not agent_id or not token:
-+        return
-+    _ensure_loaded()
-+    with _store_lock:
-+        _cached_keys[f"{_AGENT_TUNNEL_PREFIX}{agent_id}"] = {"token": token}
-+        _persist_locked()
-+
-+
-+def get_agent_tunnel_token(agent_id):
-+    if not agent_id:
-+        return None
-+    _ensure_loaded()
-+    with _store_lock:
-+        entry = _cached_keys.get(f"{_AGENT_TUNNEL_PREFIX}{agent_id}")
-+        if isinstance(entry, dict):
-+            return entry.get("token")
-+        return None
-+
-+
-+def clear_agent_tunnel_token(agent_id) -> None:
-+    if not agent_id:
-+        return
-+    _ensure_loaded()
-+    with _store_lock:
-+        if f"{_AGENT_TUNNEL_PREFIX}{agent_id}" in _cached_keys:
-+            del _cached_keys[f"{_AGENT_TUNNEL_PREFIX}{agent_id}"]
-+            _persist_locked()
-```
-
-**File**: `dockflare/app/core/service_token_manager.py` (modified, +83/-12)
-```diff
-@@ -34,6 +34,83 @@ def _parse_hostname(public_url):
-     return parsed.hostname
- 
- 
-+def _admin_bypass_emails():
-+    emails = []
-+    try:
-+        from flask import current_app
-+        emails = list(current_app.config.get('OAUTH_AUTHORIZED_USERS') or [])
-+    except Exception:
-+        emails = []
-+    if not emails:
-+        emails = list(getattr(config, 'OAUTH_AUTHORIZED_USERS', []) or [])
-+    return sorted({email.strip() for email in emails if isinstance(email, str) and '@' in email})
-+
-+
-+def _create_scoped_bypass(account_id, app_uuid, emails):
-+    resp = cf_api_request(
-+        "POST",
-+        f"/accounts/{account_id}/access/apps/{app_uuid}/policies",
-+        json_data={
-+            "name": "DockFlare Admin Bypass",
-+            "decision": "bypass",
-+            "precedence": 2,
-+            "include": [{"email": {"email": email}} for email in emails]
-+        }
-+    )
-+    return resp.get("result", {}).get("id")
-+
-+
-+def _policy_includes_everyone(policy):
-+    for rule in policy.get("include") or []:
-+        if isinstance(rule, dict) and "everyone" in rule:
-+            return True
-+    return False
-+
-+
-+def ensure_agent_access_hardening():
-+    data = get_agent_cf_token()
-+    account_id = _account_id()
-+    if not data or not account_id:
-+        return
-+    app_uuid = data.get("app_uuid")
-+    if not app_uuid:
-+        return
-+
-+    try:
-+        resp = cf_api_request("GET", f"/accounts/{account_id}/access/apps/{app_uuid}/policies")
-+        policies = resp.get("result") or []
-+    except Exception as e:
-+        logging.warning(f"Could not list Cloudflare Access policies for the Agent API app: {e}")
-+        return
-+
-+    admin_emails = _admin_bypass_emails()
-+    scoped_bypass = None
-+    broad_bypass_ids = []
-+    for policy in policies:
-+        if policy.get("decision") != "bypass":
-+            continue
-+        policy_id = policy.get("id") or policy.get("uid")
-+        if _policy_includes_everyone(policy):
-+            broad_bypass_ids.append(policy_id)
-+        else:
-+            scoped_bypass = policy_id
-+
-+    for policy_id in broad_bypass_ids:
-+        try:
-+            cf_api_request("DELETE", f"/accounts/{account_id}/access/apps/{app_uuid}/policies/{policy_id}")
-+            logging.warning("Removed an everyone-bypass policy from the Cloudflare Access Agent API application")
-+        except Exception as e:
-+            logging.warning(f"Could not remove broad Access bypass policy {policy_id}: {e}")
-+
-+    if not scoped_bypass and admin_emails:
-+        try:
-+            new_id = _create_scoped_bypass(account_id, app_uuid, admin_emails)
-+            if new_id:
-+                logging.info("Created a scoped admin bypass policy for the Cloudflare Access Agent API application")
-+        except Exception as e:
-+            logging.warning(f"Could not create scoped admin bypass policy: {e}")
-+
-+
- def ensure_agent_service_token(public_url):
-     existing = get_agent_cf_token()
-     existing_secret = agent_key_store.get_service_token_secret()
-@@ -91,17 +168,10 @@ def ensure_agent_service_token(public_url):
-     policy_result = policy_resp.get("result", {})
-     policy_id = policy_result.get("id")
- 
--    bypass_resp = cf_api_request(
--        "POST",
--        f"/accounts/{account_id}/access/apps/{app_uuid}/policies",
--        json_data={
--            "name": "DockFlare Admin Bypass",
--            "decision": "bypass",
--            "precedence": 2,
--            "include": [{"everyone": {}}]
--        }
--    )
--    bypass_policy_id = bypass_resp.get("result", {}).get("id")
-+    admin_emails = _admin_bypass_emails()
-+    bypass_policy_id = None
-+    if admin_emails:
-+        bypass_policy_id = _create_scoped_bypass(account_id, app_uuid, admin_emails)
- 
-     agent_key_store.store_service_token_secret(client_secret)
- 
-@@ -110,8 +180,9 @@ def ensure_agent_service_token(public_url):
-         "token_id": token_id,
-         "app_uuid": app_uuid,
-         "policy_id": policy_id,
--        "bypass_policy_id": bypass_policy_id,
-     }
-+    if bypass_policy_id:
-+        token_data["bypass_policy_id"] = bypass_policy_id
-     set_agent_cf_token(token_data)
- 
-     return {**token_data, "client_secret": client_secret}
-```
-
-**File**: `dockflare/app/core/state_manager.py` (modified, +85/-2)
-```diff
-@@ -91,6 +91,80 @@ def _resolve_remote_policy(reusable_policies, policy_name, decision, include_rul
-     return None
- 
- 
-+_AGENT_STATE_SECRET_FIELDS = ("api_key", "assigned_tunnel_token")
-+
-+
-+def _sanitize_agent_for_state(agent):
-+    clean = dict(agent)
-+    for field in _AGENT_STATE_SECRET_FIELDS:
-+        clean.pop(field, None)
-+    try:
-+        token = agent_key_store.get_agent_tunnel_token(agent.get("id"))
-+    except Exception:
-+        token = None
-+    if token:
-+        clean["has_tunnel_token"] = True
-+    commands = []
-+    for command in clean.get("commands") or []:
-+        if isinstance(command, dict):
-+            command = {key: value for key, value in command.items() if key not in ("token", "tunnel_token")}
-+        commands.append(command)
-+    clean["commands"] = commands
-+    return clean
-+
-+
-+def _scrub_secret_fields(value):
-+    if isinstance(value, dict):
-+        return {
-+            key: _scrub_secret_fields(item)
-+            for key, item in value.items()
-+            if key not in ("token", "tunnel_token", "api_key", "assigned_tunnel_token")
-+        }
-+    if isinstance(value, list):
-+        return [_scrub_secret_fields(item) for item in value]
-+    return value
-+
-+
-+def _migrate_agent_secrets():
-+    moved_keys = 0
-+    moved_tokens = 0
-+    for agent_id, agent_data in list(agents.items()):
-+        if not isinstance(agent_data, dict):
-+            continue
-+        legacy_key = agent_data.get("api_key")
-+        if isinstance(legacy_key, str) and legacy_key:
-+            existing = agent_key_store.get_key(legacy_key)
-+            metadata = dict(existing) if existing else {}
-+            metadata.setdefault("bound_agent_id", agent_id)
-+            metadata.setdefault("status", "active")
-+            agent_key_store.upsert_key(legacy_key, metadata)
-+            moved_keys += 1
-+        legacy_token = agent_data.get("assigned_tunnel_token")
-+        if isinstance(legacy_token, str) and legacy_token:
-+            agent_key_store.store_agent_tunnel_token(agent_id, legacy_token)
-+            moved_tokens += 1
-+        for command in agent_data.get("commands") or []:
-+            if not isinstance(command, dict):
-+                continue
-+            if command.get("action") == "start_tunnel" and not command.get("token"):
-+                token = agent_key_store.get_agent_tunnel_token(agent_id)
-+                if token:
-+                    command["token"] = token
-+            elif command.get("action") == "restart_tunnel" and not command.get("tunnel_token"):
-+                token = agent_key_store.get_agent_tunnel_token(agent_id)
-+                if token:
-+                    command["tunnel_token"] = token
-+        agent_data.pop("api_key", None)
-+        agent_data.pop("assigned_tunnel_token", None)
-+    if moved_keys or moved_tokens:
-+        logging.warning(
-+            "STATE_SECURITY: moved %s plaintext agent key(s) and %s tunnel token(s) out of state.json into the encrypted store",
-+            moved_keys,
-+            moved_tokens,
-+        )
-+    return bool(moved_keys or moved_tokens)
-+
-+
- STATE_SCHEMA_VERSION = 3
- RULE_LIFECYCLE_DEFAULTS = {
-     "source_rule_key": None,
-@@ -331,6 +405,8 @@ def load_state():
-                 )
-             identity_providers.update(idps_to_load)
-             agent_cf_token.update(cf_token_to_load)
-+            if _migrate_agent_secrets():
-+                save_state()
-             key_count = len(agent_key_store.list_keys())
-             logging.info(
-                 "LOAD_STATE: Loaded %s access groups, %s agents and %s agent keys (encrypted backing store).",
-@@ -698,8 +774,15 @@ def save_state():
-         serializable_rules = {}
-         rules_to_iterate = list(managed_rules.items())
-         groups_to_iterate = dict(access_groups)
--        agents_to_iterate = dict(agents)
--        decommissions_to_iterate = dict(agent_decommissions)
-+        agents_to_iterate = {
-+            agent_id: _sanitize_agent_for_state(agent_data)
-+            for agent_id, agent_data in agents.items()
-+            if isinstance(agent_data, dict)
-+        }
-+        decommissions_to_iterate = {
-+            operation_id: _scrub_secret_fields(operation)
-+            for operation_id, operation in agent_decommissions.items()
-+        }
-         idps_to_iterate = dict(identity_providers)
-         cf_token_to_iterate = dict(agent_cf_token)
- 
-```
-
-**File**: `dockflare/app/core/worker_templates/outbound_worker.js` (modified, +196/-46)
-```diff
-@@ -1,94 +1,244 @@
- import { EmailMessage } from "cloudflare:email";
- 
-+const MAX_ATTACHMENTS = 25;
-+const MAX_TOTAL_BYTES = 25 * 1024 * 1024;
-+const MAX_SUBJECT_LENGTH = 998;
-+
-+function json(payload, status) {
-+  return new Response(JSON.stringify(payload), {
-+    status,
-+    headers: { "Content-Type": "application/json" },
-+  });
-+}
-+
-+function stripHeader(value) {
-+  return String(value ?? "").replace(/[\r\n\u0000]+/g, " ").trim();
-+}
-+
-+function hasInjection(value) {
-+  return /[\r\n\u0000]/.test(String(value ?? ""));
-+}
-+
-+async function safeEqual(a, b) {
-+  const encoder = new TextEncoder();
-+  const [da, db] = await Promise.all([
-+    crypto.subtle.digest("SHA-256", encoder.encode(String(a ?? ""))),
-+    crypto.subtle.digest("SHA-256", encoder.encode(String(b ?? ""))),
-+  ]);
-+  const va = new Uint8Array(da);
-+  const vb = new Uint8Array(db);
-+  let diff = va.length ^ vb.length;
-+  for (let i = 0; i < va.length; i++) diff |= va[i] ^ (vb[i] || 0);
-+  return diff === 0;
-+}
-+
-+function parseAddress(value) {
-+  if (typeof value !== "string") return null;
-+  const text = value.trim();
-+  if (hasInjection(text)) return null;
-+  const match = text.match(/<([^<>]+)>/);
-+  const address = (match ? match[1] : text).trim();
-+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(address)) return null;
-+  return address;
-+}
-+
-+function addressList(value) {
-+  const items = Array.isArray(value) ? value : value ? [value] : [];
-+  const seen = [];
-+  for (const item of items) {
-+    const address = parseAddress(item);
-+    if (address && !seen.includes(address)) seen.push(address);
-+  }
-+  return seen;
-+}
-+
-+function sanitizeFilename(name) {
-+  return String(name ?? "").replace(/[\r\n\u0000"\\/]/g, "_").slice(0, 255) || "attachment";
-+}
-+
-+function sanitizeContentType(value) {
-+  const text = stripHeader(value);
-+  if (!/^[a-z0-9!#$&^_.+-]+\/[a-z0-9!#$&^_.+-]+(\s*;.*)?$/i.test(text)) {
-+    return "application/octet-stream";
-+  }
-+  return text.replace(/[\r\n\u0000]/g, "");
-+}
-+
-+async function isRateLimited(env, sender) {
-+  if (!env.RATE_LIMIT_KV) return false;
-+  const now = new Date();
-+  const hourKey = `outbound:${sender}:h:${now.toISOString().slice(0, 13)}`;
-+  const dayKey = `outbound:${sender}:d:${now.toISOString().slice(0, 10)}`;
-+  const hourLimit = parseInt(env.RATE_LIMIT_PER_HOUR || "50", 10);
-+  const dayLimit = parseInt(env.RATE_LIMIT_PER_DAY || "200", 10);
-+  const [hourRaw, dayRaw] = await Promise.all([
-+    env.RATE_LIMIT_KV.get(hourKey),
-+    env.RATE_LIMIT_KV.get(dayKey),
-+  ]);
-+  const hourCount = parseInt(hourRaw || "0", 10);
-+  const dayCount = parseInt(dayRaw || "0", 10);
-+  if (hourCount >= hourLimit || dayCount >= dayLimit) return true;
-+  await Promise.all([
-+    env.RATE_LIMIT_KV.put(hourKey, String(hourCount + 1), { expirationTtl: 7200 }),
-+    env.RATE_LIMIT_KV.put(dayKey, String(dayCount + 1), { expirationTtl: 172800 }),
-+  ]);
-+  return false;
-+}
-+
- export default {
-   async fetch(request, env, ctx) {
-     if (request.method !== "POST") {
--      return new Response("Method not allowed", { status: 405 });
-+      return json({ error: "method not allowed" }, 405);
-     }
--    const authHeader = request.headers.get("Authorization");
--    if (authHeader !== `Bearer ${env.AUTH_SECRET}`) {
--      return new Response("Unauthorized", { status: 401 });
-+
-+    const authHeader = request.headers.get("Authorization") || "";
-+    const provided = authHeader.startsWith("Bearer ") ? authHeader.slice(7) : "";
-+    if (!env.AUTH_SECRET || !(await safeEqual(provided, env.AUTH_SECRET))) {
-+      return json({ error: "unauthorized" }, 401);
-     }
--    const body = await request.json();
--    const toList = Array.isArray(body.to) ? body.to : [body.to];
--    const toHeader = toList.join(", ");
- 
--    const attachments = Array.isArray(body.attachments) ? body.attachments.filter(a => a && a.data_b64) : [];
--    const hasAttachments = attachments.length > 0;
-+    let body;
-+    try {
-+      body = await request.json();
-+    } catch (e) {
-+      return json({ error: "invalid json" }, 400);
-+    }
- 
-+    const domain = String(env.DOMAIN_NAME || "").toLowerCase();
-+    const fromAddress = parseAddress(body.from);
-+    if (!fromAddress) {
-+      return json({ error: "invalid sender" }, 400);
-+    }
-+    if (domain) {
-+      const fromDomain = fromAddress.slice(fromAddress.lastIndexOf("@") + 1).toLowerCase();
-+      if (fromDomain !== domain) {
-+        return json({ error: "sender domain not allowed" }, 403);
-+      }
-+    }
-+    if (env.ALLOWED_SENDERS) {
-+      let allowedSenders = [];
-+      try {
-+        allowedSenders = JSON.parse(env.ALLOWED_SENDERS);
-+      } catch (e) {
-+        allowedSenders = [];
-+      }
-+      if (Array.isArray(allowedSenders) && allowedSenders.length > 0) {
-+        const normalized = allowedSenders.map((a) => String(a).toLowerCase());
-+        if (!normalized.includes(fromAddress.toLowerCase())) {
-+          return json({ error: "sender not allowed" }, 403);
-+        }
-+      }
-+    }
-+
-+   
-```
-
-**File**: `dockflare/app/main.py` (modified, +7/-0)
-```diff
-@@ -316,6 +316,13 @@ def start_core_services():
-         except Exception as e:
-             logging.debug(f"Could not refresh email sending status on startup: {e}")
- 
-+    try:
-+        from app.core.service_token_manager import ensure_agent_access_hardening
-+        with app.app_context():
-+            ensure_agent_access_hardening()
-+    except Exception as e:
-+        logging.warning(f"Agent Access hardening check failed: {e}")
-+
-     notification_manager.end_bootstrap()
-     run_all_background_tasks()
- 
-```
-
----
-
-### Incident Patch 2: `732bf1fc` (2026-09-19)
-**Commit Message**: security hotfixes . mail worker and more fixes
-
-**File**: `CHANGELOG.md` (modified, +3/-1)
-```diff
-@@ -16,7 +16,9 @@ All notable changes to this project will be documented in this file.
- - **Real-time log stream fixed:** The activity log panel no longer reconnects every ~10s or opens duplicate connections. Proper SSE heartbeats, a single reconnect watchdog, per-viewer log fan-out, and it pauses when the tab is hidden.
- 
- ### Security
--- **Outbound email worker hardening:** The worker no longer relays for arbitrary senders - it pins the sender to the configured domain (plus an optional allowlist), validates recipients, strips CR/LF from all headers to block header/MIME injection, stops leaking the `Bcc:` header, encodes attachment filenames, compares the auth secret in constant time, and enforces per-sender hourly/daily rate limits. Mail-manager sanitizes header fields before dispatch too.
-+- **Outbound email worker hardening:** The worker no longer relays for arbitrary senders - it pins the sender to the configured domain (plus an optional allowlist), validates recipients, strips CR/LF from all headers to block header/MIME injection, keeps the sender display name in `From`, stops leaking the `Bcc:` header, encodes attachment filenames, compares the auth secret in constant time, and enforces per-sender hourly/daily rate limits. Mail-manager sanitizes header fields before dispatch too.
-+- **Inbound mail can't be mis-filed by headers:** Mailbox resolution now trusts the SMTP envelope (and the worker's alias result) instead of the spoofable `To:`/`Delivered-To` headers, so with catch-all enabled a sender can no longer drop mail into an arbitrary mailbox.
-+- **Push endpoints can't target internal hosts:** Web Push subscriptions must be HTTPS and resolve to public addresses; invalid or legacy endpoints are rejected on subscribe and cleaned up on send.
- - **Agent API Access app:** The `/api/v2/agents/` Cloudflare Access app keeps an admin bypass policy so the same-origin admin UI can reach those endpoints (an identity `allow` policy breaks the browser request flow), while the endpoints themselves remain protected by the master API key and per-agent keys. Startup now ensures the policy exists instead of creating duplicates.
- - **Agent secrets removed from `state.json`:** Agent API keys and tunnel tokens now live only in the encrypted key store, legacy plaintext values are migrated on first load, backups no longer contain them, and rolling a key revokes all previous active keys.
- - **Mail-manager secrets encrypted at rest:** R2 secret keys, webhook secrets and outbound auth secrets are AES-GCM encrypted in the SQLite DB (`MAIL_SECRET_KEY`, falling back to the bootstrap secret), existing rows are migrated on startup, and DB/directory permissions are tightened.
-```
-
-**File**: `dockflare/app/core/agent_key_store.py` (modified, +3/-2)
-```diff
-@@ -65,8 +65,8 @@ def _fernet() -> Optional[Fernet]:
- def _persist_locked() -> None:
-     fernet = _fernet()
-     if fernet is None:
--        logging.warning("AGENT_KEY_STORE: Persist skipped because Fernet key is unavailable.")
--        return
-+        logging.error("AGENT_KEY_STORE: Persist failed because the encryption key is unavailable.")
-+        raise RuntimeError("Agent key store encryption key is unavailable")
- 
-     payload = {"keys": _cached_keys}
-     try:
-@@ -81,6 +81,7 @@ def _persist_locked() -> None:
-         logging.debug("AGENT_KEY_STORE: Persisted %d keys to encrypted store.", len(_cached_keys))
-     except Exception as err:  # pylint: disable=broad-except
-         logging.error("AGENT_KEY_STORE: Failed to persist key store: %s", err, exc_info=True)
-+        raise
- 
- 
- def _load_locked() -> None:
-```
-
-**File**: `dockflare/app/core/service_token_manager.py` (modified, +5/-3)
-```diff
-@@ -34,14 +34,14 @@ def _parse_hostname(public_url):
-     return parsed.hostname
- 
- 
--def _create_admin_bypass_policy(account_id, app_uuid):
-+def _create_admin_bypass_policy(account_id, app_uuid, precedence=2):
-     resp = cf_api_request(
-         "POST",
-         f"/accounts/{account_id}/access/apps/{app_uuid}/policies",
-         json_data={
-             "name": "DockFlare Admin Bypass",
-             "decision": "bypass",
--            "precedence": 2,
-+            "precedence": precedence,
-             "include": [{"everyone": {}}]
+         function resize() {
+-            W = canvas.width  = canvas.parentElement.clientWidth;
+-            H = canvas.height = canvas.parentElement.clientHeight;
++            var host = canvas.parentElement;
++            W = canvas.width  = host ? host.clientWidth : 0;
++            H = canvas.height = host ? host.clientHeight : 0;
          }
-     )
-@@ -84,7 +84,9 @@ def ensure_agent_access_hardening():
-                 logging.warning(f"Could not remove the redundant admin access policy {policy_id}: {e}")
+         window.addEventListener('resize', resize);
+         resize();
+@@ -417,12 +419,18 @@ <h1 class="df-form-heading">{{ t('login.submit') }}</h1>
+         var LOGO_R = 165;
+         function safePt(pad) {
+             var cx = W / 2, cy = H / 2, x, y, dx, dy;
+-            do {
+-                x = pad + Math.random() * (W - pad * 2);
+-                y = pad + Math.random() * (H - pad * 2);
++            var marginX = Math.min(pad, W / 2);
++            var marginY = Math.min(pad, H / 2);
++            for (var attempt = 0; attempt < 32; attempt++) {
++                x = marginX + Math.random() * (W - marginX * 2);
++                y = marginY + Math.random() * (H - marginY * 2);
+                 dx = x - cx; dy = y - cy;
+-            } while (dx * dx + dy * dy < LOGO_R * LOGO_R);
+-            return { x: x, y: y };
++                if (dx * dx + dy * dy >= LOGO_R * LOGO_R) {
++                    return { x: x, y: y };
++                }
++            }
++            // Hidden or very small panels may have no point outside the logo circle.
++            return { x: cx, y: cy };
+         }
  
-     try:
--        new_id = _create_admin_bypass_policy(account_id, app_uuid)
-+        precedences = [p.get("precedence") for p in policies if isinstance(p.get("precedence"), int)]
-+        next_precedence = (max(precedences) if precedences else 1) + 1
-+        new_id = _create_admin_bypass_policy(account_id, app_uuid, next_precedence)
-         if new_id:
-             logging.info(
-                 "Ensured the Agent API Access app allows the admin UI; the endpoints still require the master or agent API key"
-```
-
-**File**: `dockflare/app/core/state_manager.py` (modified, +11/-3)
-```diff
-@@ -405,8 +405,6 @@ def load_state():
-                 )
-             identity_providers.update(idps_to_load)
-             agent_cf_token.update(cf_token_to_load)
--            if _migrate_agent_secrets():
--                save_state()
-             key_count = len(agent_key_store.list_keys())
-             logging.info(
-                 "LOAD_STATE: Loaded %s access groups, %s agents and %s agent keys (encrypted backing store).",
-@@ -471,7 +469,13 @@ def load_state():
+         function PortalEvent() {
+@@ -584,6 +592,14 @@ <h1 class="df-form-heading">{{ t('login.submit') }}</h1>
+         var lastTime = 0;
  
-                 managed_rules[final_key] = rule_copy
- 
--            migration_needed = schema_version < STATE_SCHEMA_VERSION or migrated_count > 0 or tunnel_name_migration_count > 0 or group_migration_count > 0
-+            agent_secrets_migrated = False
-+            try:
-+                agent_secrets_migrated = _migrate_agent_secrets()
-+            except Exception as e_agent_migrate:
-+                logging.error(f"LOAD_STATE: Agent secret migration failed: {e_agent_migrate}", exc_info=True)
-+
-+            migration_needed = schema_version < STATE_SCHEMA_VERSION or migrated_count > 0 or tunnel_name_migration_count > 0 or group_migration_count > 0 or agent_secrets_migrated
-             if migrated_count > 0:
-                 logging.info(f"LOAD_STATE: Migrated {migrated_count} rules to the new key format.")
-             if tunnel_name_migration_count > 0:
-@@ -898,6 +902,10 @@ def remove_agent(agent_id):
-     with state_lock:
-         if agent_id in agents:
-             del agents[agent_id]
-+            try:
-+                agent_key_store.clear_agent_tunnel_token(agent_id)
-+            except Exception as e:
-+                logging.warning(f"Could not clear stored tunnel token for removed agent {agent_id}: {e}")
-             save_state()
-             return True
-         return False
-```
-
-**File**: `dockflare/app/core/worker_templates/outbound_worker.js` (modified, +2/-1)
-```diff
-@@ -105,6 +105,7 @@ export default {
-     }
- 
-     const domain = String(env.DOMAIN_NAME || "").toLowerCase();
-+    const fromHeaderValue = stripHeader(body.from);
-     const fromAddress = parseAddress(body.from);
-     if (!fromAddress) {
-       return json({ error: "invalid sender" }, 400);
-@@ -183,7 +184,7 @@ export default {
-     const innerBoundary = "b" + crypto.randomUUID().replace(/-/g, "");
-     const outerBoundary = hasAttachments ? "b" + crypto.randomUUID().replace(/-/g, "") : null;
- 
--    let mimeMessage = `From: ${fromAddress}\r\nTo: ${toList.join(", ")}\r\n`;
-+    let mimeMessage = `From: ${fromHeaderValue || fromAddress}\r\nTo: ${toList.join(", ")}\r\n`;
-     if (ccList.length > 0) mimeMessage += `Cc: ${ccList.join(", ")}\r\n`;
-     mimeMessage += `Subject: ${subject}\r\n`;
-     mimeMessage += `Date: ${new Date().toUTCString()}\r\n`;
-```
-
-**File**: `dockflare/app/web/routes.py` (modified, +1/-2)
-```diff
-@@ -1299,9 +1299,8 @@ def force_delete_rule_route(hostname):
- def stream_logs_route():
-     client_id = f"client-{random.randint(1000, 9999)}"
-     logging.debug(f"Log stream client {client_id} connected.")
--    subscriber_id, client_queue = log_broadcaster.subscribe()
--
-     def event_stream():
-+        subscriber_id, client_queue = log_broadcaster.subscribe()
-         try:
-             yield "retry: 5000\n\n"
-             yield f"event: hello\ndata: --- Log stream connected (client {client_id}) ---\n\n"
-```
-
-**File**: `install.sh` (modified, +1/-0)
-```diff
-@@ -533,6 +533,7 @@ ${LABELS_BLOCK}
-       - DOCKFLARE_MASTER_URL=http://dockflare:5000
-       - MAIL_DATA_PATH=/data
-       - INTERNAL_BOOTSTRAP_SECRET=\${INTERNAL_BOOTSTRAP_SECRET:?set INTERNAL_BOOTSTRAP_SECRET}
-+      - MAIL_SECRET_KEY=\${MAIL_SECRET_KEY:?set MAIL_SECRET_KEY}
-     volumes:
-       - mail_data:/data
-     depends_on:
-```
-
-**File**: `mail-manager/app/api/routes.py` (modified, +6/-0)
-```diff
-@@ -129,6 +129,12 @@ def push_subscribe():
-     if not endpoint or not p256dh or not auth_key or not mailbox_address:
-         return jsonify({"error": "endpoint, keys, and mailbox_address are required"}), 400
- 
-+    from app.core.push import validate_push_endpoint
-+    try:
-+        validate_push_endpoint(endpoint)
-+    except ValueError as endpoint_error:
-+        return jsonify({"error": str(endpoint_error)}), 400
-+
-     if not _check_mailbox_access(mailbox_address):
-         return jsonify({"error": "forbidden"}), 403
+         function animate(now) {
++            // The left panel is hidden below the md breakpoint; wait for a usable size.
++            if (!(W > 0 && H > 0)) {
++                events.length = 0;
++                nextSpawn = 0;
++                lastTime = 0;
++                requestAnimationFrame(animate);
++                return;
++            }
+             var delta = lastTime ? Math.min(now - lastTime, 50) : 16.67;
+             lastTime = now;
  
 ```
 
 ---
 
-### Incident Patch 3: `cbad36b2` (2026-09-06)
-**Commit Message**: fix for CVE email routes
+### Incident Patch 2: `7466c880` (2026-12-27)
+**Commit Message**: #405 issue web fix
 
-**File**: `.gitignore` (modified, +1/-1)
+**File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -82,7 +82,6 @@ $RECYCLE.BIN/
- *~
- .directory
- .env
--.claude
- .docs
- /dockflare/tests/
- dockflare-agent/overview.json
-@@ -96,3 +95,4 @@ logs/
- DockFlare-Agent-prd/
- unstable-compose.yml
- unstable-local.yml
-+/artifacts
-\ No newline at end of file
+@@ -17,6 +17,7 @@ All notable changes to this project will be documented in this file.
+ ### Fixed
+ - **Reconciliation fault isolation:** Unexpected errors in the reconciliation thread now clear the `in_progress` flag and report a failed status instead of leaving reconciliation stuck. Per-rule Access policy failures are logged and emit a failure notification without aborting the rest of the batch.
+ - **Broken v2 API responses:** Removed trailing commas from several `return jsonify(...)` statements that made endpoints return a single-element tuple and respond with HTTP 500, including agent start/stop, manual-rule deletion, force deletion, and Access policy updates.
++- **Login page freeze on mobile:** Fixed the infinite loop in the decorative portal canvas's `safePt()` when the panel is hidden below the `md` breakpoint, which hung the main thread and left the login page blank. The animation now waits until the canvas has a usable size, bounds point sampling, and resumes after resize or orientation changes ([#405](https://github.com/ChrispyBacon-dev/DockFlare/issues/405)).
+ 
+ ### Changed
+ - **Security dependency refresh (DockFlare):** Authlib 1.10.0, PyJWT 2.15.1, cryptography 51.0.1, urllib3 2.8.1, Werkzeug 3.1.9, pymdown-extensions 11.0.1, plus pinned transitive certifi 2026.11.20, idna 3.22, and oauthlib 4.0.1. `dockflare/requirements.txt` was regenerated with pip-compile; `pip-audit` reports no known vulnerabilities.
 ```
 
-**File**: `docker-compose.yml` (modified, +2/-0)
+**File**: `dockflare/app/templates/login.html` (modified, +23/-7)
 ```diff
-@@ -60,6 +60,7 @@ services:
-       - REDIS_URL=redis://redis:6379/0
-       - REDIS_DB_INDEX=0  # Optional: specify Redis database index (0-15) for isolation from other containers
-       - DOCKER_HOST=tcp://docker-socket-proxy:2375
-+      - INTERNAL_BOOTSTRAP_SECRET=${INTERNAL_BOOTSTRAP_SECRET:?set INTERNAL_BOOTSTRAP_SECRET}
-     depends_on:
-       docker-socket-proxy:
-         condition: service_started
-@@ -91,6 +92,7 @@ services:
-     environment:
-       - DOCKFLARE_MASTER_URL=http://dockflare:5000
-       - MAIL_DATA_PATH=/data
-+      - INTERNAL_BOOTSTRAP_SECRET=${INTERNAL_BOOTSTRAP_SECRET:?set INTERNAL_BOOTSTRAP_SECRET}
-     volumes:
-       - mail_data:/data
-     depends_on:
+@@ -393,11 +393,13 @@ <h1 class="df-form-heading">{{ t('login.submit') }}</h1>
+         var canvas = document.getElementById('df-portal-canvas');
+         if (!canvas) return;
+         var ctx = canvas.getContext('2d');
++        if (!ctx) return;
+         var W, H, events = [];
+ 
+         function resize() {
+-            W = canvas.width  = canvas.parentElement.clientWidth;
+-            H = canvas.height = canvas.parentElement.clientHeight;
++            var host = canvas.parentElement;
++            W = canvas.width  = host ? host.clientWidth : 0;
++            H = canvas.height = host ? host.clientHeight : 0;
+         }
+         window.addEventListener('resize', resize);
+         resize();
+@@ -417,12 +419,18 @@ <h1 class="df-form-heading">{{ t('login.submit') }}</h1>
+         var LOGO_R = 165;
+         function safePt(pad) {
+             var cx = W / 2, cy = H / 2, x, y, dx, dy;
+-            do {
+-                x = pad + Math.random() * (W - pad * 2);
+-                y = pad + Math.random() * (H - pad * 2);
++            var marginX = Math.min(pad, W / 2);
++            var marginY = Math.min(pad, H / 2);
++            for (var attempt = 0; attempt < 32; attempt++) {
++                x = marginX + Math.random() * (W - marginX * 2);
++                y = marginY + Math.random() * (H - marginY * 2);
+                 dx = x - cx; dy = y - cy;
+-            } while (dx * dx + dy * dy < LOGO_R * LOGO_R);
+-            return { x: x, y: y };
++                if (dx * dx + dy * dy >= LOGO_R * LOGO_R) {
++                    return { x: x, y: y };
++                }
++            }
++            // Hidden or very small panels may have no point outside the logo circle.
++            return { x: cx, y: cy };
+         }
+ 
+         function PortalEvent() {
+@@ -584,6 +592,14 @@ <h1 class="df-form-heading">{{ t('login.submit') }}</h1>
+         var lastTime = 0;
+ 
+         function animate(now) {
++            // The left panel is hidden below the md breakpoint; wait for a usable size.
++            if (!(W > 0 && H > 0)) {
++                events.length = 0;
++                nextSpawn = 0;
++                lastTime = 0;
++                requestAnimationFrame(animate);
++                return;
++            }
+             var delta = lastTime ? Math.min(now - lastTime, 50) : 16.67;
+             lastTime = now;
+ 
 ```
 
-**File**: `dockflare/app/web/email_routes.py` (modified, +10/-8)
+---
+
+### Incident Patch 3: `951de1b2` (2026-10-06)
+**Commit Message**: Merge pull request #404 from Vaso73/fix/manual-rule-tunnel-metadata
+
+fix: restore missing tunnel metadata when editing manual rules
+
+**File**: `dockflare/app/web/routes.py` (modified, +7/-1)
 ```diff
-@@ -1103,25 +1103,27 @@ def email_log_stats():
- 
- 
- def _check_internal_request():
--    # Block any request that carries Cloudflare edge headers (all public internet
--    # requests via the CF tunnel have CF-Ray; internal Docker requests never do)
-+
-     if request.headers.get('CF-Ray') or request.headers.get('CF-Connecting-IP'):
-         return False
- 
--    # Block non-private IPs
-     try:
-         ip = ipaddress.ip_address(request.remote_addr or '')
-         if not ip.is_private:
-             return False
-     except ValueError:
-         return False
- 
--    # If a shared secret is configured, require it
-     expected = os.environ.get('INTERNAL_BOOTSTRAP_SECRET', '')
--    if expected:
--        provided = request.headers.get('X-Bootstrap-Token', '')
--        if not provided or not hmac.compare_digest(provided, expected):
--            return False
-+    if not expected:
-+        logging.warning(
-+            "INTERNAL_BOOTSTRAP_SECRET is not configured; rejecting internal request"
-+        )
-+        return False
-+
-+    provided = request.headers.get('X-Bootstrap-Token', '')
-+    if not provided or not hmac.compare_digest(provided, expected):
-+        return False
- 
-     return True
- 
+@@ -1947,9 +1947,15 @@ def ui_edit_manual_rule_route():
+     new_key = get_rule_key(full_hostname, processed_path)
+     old_hostname = existing.get("hostname")
+     old_zone_id = existing.get("zone_id")
+-    old_tunnel_id = existing.get("tunnel_id") or (tunnel_state.get("id") if not config.USE_EXTERNAL_CLOUDFLARED else config.EXTERNAL_TUNNEL_ID)
++    default_tunnel_id = tunnel_state.get("id") if not config.USE_EXTERNAL_CLOUDFLARED else config.EXTERNAL_TUNNEL_ID
++    old_tunnel_id = existing.get("tunnel_id") or default_tunnel_id
+     target_tunnel_id = existing.get("tunnel_id") or old_tunnel_id
+     target_tunnel_name = existing.get("tunnel_name")
++    if not target_tunnel_name and target_tunnel_id:
++        if target_tunnel_id == default_tunnel_id:
++            target_tunnel_name = tunnel_state.get("name")
++        if not target_tunnel_name:
++            target_tunnel_name = get_tunnel_name_by_id(target_tunnel_id)
+     rule_entry = copy.deepcopy(existing)
+     rule_entry.update({
+             "hostname": full_hostname,
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #415** (2026-12-27): v3.1.7 (@ChrispyBacon-dev)
+- **PR #414** (2026-12-27): #405 issue web fix (@ChrispyBacon-dev)
+- **PR #413** (2026-12-27): Support IPv4, IPv6 and auto for managed cloudflared edge connections (@venku122)
+- **PR #410** (closed): Bump PyJWT, cryptography, urllib3, certifi and oauthlib for security fixes (@trenoncourt)
+- **PR #409** (closed): Update Authlib to 1.9.1 (@katsugtgz)
 - **PR #404** (2026-10-06): fix: restore missing tunnel metadata when editing manual rules (@Vaso73)
-- **PR #400** (2026-09-20): v3.1.6  (@ChrispyBacon-dev)
-- **PR #398** (2026-09-06): merge from stable latest (@ChrispyBacon-dev)
-- **PR #397** (2026-09-04): Update Italian translations (@albanobattistella)
-- **PR #395** (2026-09-01): Unstable merge v3.1.4 (@ChrispyBacon-dev)
-- **PR #394** (2026-09-01): v3.1.5 - RC (@ChrispyBacon-dev)
 
 ---
 
@@ -2751,13 +2107,13 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. security fixes - details in changelog
+## X. Empirical Invariant Guard in CHANGELOG.md
 
 **RULE**:
 When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ChrispyBacon-dev/DockFlare. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `0f29d58f`: security fixes - details in changelog. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `47c7914e`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
@@ -2765,21 +2121,17 @@ Subsystems managing Python data structures, boundary deserialization, API parsin
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-### Security
-- **Outbound email worker hardening:** The worker no longer relays for arbitrary senders - it pins the sender to the configured domain (plus an optional allowlist), validates recipients, strips CR/LF from all headers to block header/MIME injection, stops leaking the `Bcc:` header, encodes attachment filenames, compares the auth secret in constant time, and enforces per-sender hourly/daily rate limits. Mail-manager sanitizes header fields before dispatch too.
-- **Agent API Access app no longer bypasses everyone:** The `/api/v2/agents/` Cloudflare Access app no longer gets a `bypass` policy for `everyone`, and existing installs are cleaned up on startup. Admin browser bypass, when wanted, is scoped to the configured authorized emails.
-- **Agent secrets removed from `state.json`:** Agent API keys and tunnel tokens now live only in the encrypted key store, legacy plaintext values are migrated on first load, backups no longer contain them, and rolling a key revokes all previous active keys.
-- **Mail-manager secrets encrypted at rest:** R2 secret keys, webhook secrets and outbound auth secrets are AES-GCM encrypted in the SQLite DB (`MAIL_SECRET_KEY`, falling back to the boo
+- **Login page freeze on mobile:** Fixed the infinite loop in the decorative portal canvas's `safePt()` when the panel is hidden below the `md` breakpoint, which hung the main thread and left the login page blank. The animation now waits until the canvas has a usable size, bounds point sampling, and resumes after resize or orientation changes ([#405](https://github.com/ChrispyBacon-dev/DockFlare/issues/405)).
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
-// Anti-pattern to NEVER write (induced failure mode):
+// Induced defect failure mode:
 // Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0f29d58f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `47c7914e` are properly handled with clean fallback behavior.
 
 
 ## 3. Decision Protocol & Boundary Restrictions

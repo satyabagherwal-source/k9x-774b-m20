@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-27T16:56:29.918Z",
-  "total_verified_learnings": 9428,
+  "last_updated": "2026-12-27T17:14:54.847Z",
+  "total_verified_learnings": 9429,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 41653,
+  "total_items": 41664,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -225695,13 +225695,13 @@
       "item_id": "candidate_directive-empirical-invariant-guard-in-changelog-md",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-8F35-empirical-invariant-guard-in-changelog-md.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZBMZ-empirical-invariant-guard-in-changelog-md.md",
       "title": "Empirical Invariant Guard in CHANGELOG.md",
-      "repository": "sharkdp-bat-learnings",
+      "repository": "chrispybacon-dev-dockflare-learnings",
       "source_version": "HEAD",
-      "content_hash": "b36433fa18015c431c8085745ebe8cae5623004c63701f4259be69dc9a4d2d9a",
+      "content_hash": "e3e1610bda3aac6e01a7c4298d9607b59584983acfa2728e7f19ecbea0cd1db5",
       "domain_letter": "D",
-      "persisted_at": "2026-12-26T12:54:21.282Z"
+      "persisted_at": "2026-12-27T17:14:53.484Z"
     },
     "domain_intelligence-architecture-intelligence-yvgude-lean-ctx-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-yvgude-lean-ctx-core-invariants",
@@ -239758,8 +239758,8 @@
       "slug": "nucleoidai-nucleoid",
       "platform": "github",
       "source_url": "https://github.com/NucleoidAI/Nucleoid",
-      "source_version": "041489de",
-      "content_hash": "ad4cbfd897ed25433617c7301ed75e2bd38f26bd67c5d862613bf8288a89a6f3",
+      "source_version": "4ba0a5a7",
+      "content_hash": "eae506be8929759d3cf714269d71aeb597b766a420d2f168a43f1def8250c080",
       "dossier_path": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "promoted_rules": [
@@ -240837,6 +240837,11 @@
           "number": 16168,
           "title": "Add ARC dataset for puzzle 94f9d214",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16174,
+          "title": "Add ARC dataset for puzzle bc1d5164",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -240844,7 +240849,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-27T14:39:31.791Z",
+      "verified_at": "2026-12-27T17:14:41.817Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -240898,10 +240903,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "041489de",
-      "content_hash": "20ddad49acce14845bba3be3365f2e5566a040e4364148fe62b7f841de33b224",
+      "source_version": "4ba0a5a7",
+      "content_hash": "3b9b6d20b5e0bbe176f5e20f7a4137c817a7f64ab7654b30a2c8e14a5d56ffa9",
       "domain_letter": "K",
-      "persisted_at": "2026-12-27T14:39:34.356Z"
+      "persisted_at": "2026-12-27T17:14:44.213Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -243150,7 +243155,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/google/gemma-4-31B-it",
       "source_version": "hf-google-gemma-4-31b-it",
-      "content_hash": "196052ae241379d4feadbc8aea37d8c68ed048325e3aa2425d22f585469b997e",
+      "content_hash": "2d5cfd067cfbdf44badaacc0ecdf22b02d71aa6c986468d02dc1f044d2424da6",
       "dossier_path": "07_PROJECT_LEARNING/hf-google-gemma-4-31b-it-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-google-gemma-4-31b-it-learnings.md",
       "promoted_rules": [],
@@ -243159,7 +243164,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-24T18:32:17.249Z",
+      "verified_at": "2026-12-27T17:14:24.062Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -243176,9 +243181,9 @@
       "title": "Research & Knowledge Intelligence: google/gemma-4-31B-it Core Invariants",
       "repository": "google/gemma-4-31B-it",
       "source_version": "hf-google-gemma-4-31b-it",
-      "content_hash": "9260830a879379b48c0b25b81263fa1f93afe4d751cba46c3e04bd7933e60789",
+      "content_hash": "787150298df3164ef72eae12a5a31047c22b6746d7d09ad23879f63eac661352",
       "domain_letter": "D",
-      "persisted_at": "2026-12-24T18:32:18.285Z"
+      "persisted_at": "2026-12-27T17:14:25.076Z"
     },
     "candidate_directive-nuc-105-list-and-population-sorting-by-key": {
       "item_id": "candidate_directive-nuc-105-list-and-population-sorting-by-key",
@@ -243199,10 +243204,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "041489de",
-      "content_hash": "d42956d6473811f45a2c0bd16ae5c7a2e11af01f2ecc6a23f704c2da42829a1f",
+      "source_version": "4ba0a5a7",
+      "content_hash": "da8bf3bd0b4092e176505f48c1a8dee99c3816b39156015920e77036caa84e7f",
       "domain_letter": "H",
-      "persisted_at": "2026-12-27T14:39:33.523Z"
+      "persisted_at": "2026-12-27T17:14:43.358Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian",
@@ -243212,9 +243217,9 @@
       "title": "Research & Knowledge Intelligence: hf-google-gemma-4-31b-it-learnings Core Invariants",
       "repository": "hf-google-gemma-4-31b-it-learnings",
       "source_version": "HEAD",
-      "content_hash": "aa95e67ab13f5a9b053741710ff48be2f75b0a8aee4c15ae5bd63ccb698ea622",
+      "content_hash": "48235eedeca24031e457b90822c71bce508c45543103c479341cd739ac157dcd",
       "domain_letter": "D",
-      "persisted_at": "2026-12-24T18:32:29.812Z"
+      "persisted_at": "2026-12-27T17:14:48.009Z"
     },
     "domain_intelligence-technical-construction-intelligence-nucleoidai-nucleoid-learnings-core-invariant": {
       "item_id": "domain_intelligence-technical-construction-intelligence-nucleoidai-nucleoid-learnings-core-invariant",
@@ -254051,8 +254056,8 @@
       "slug": "kotest-kotest",
       "platform": "github",
       "source_url": "https://github.com/kotest/kotest",
-      "source_version": "155014dd",
-      "content_hash": "e457889d4f673fa932b4e1717e7d1ee61fc3efee72840ae9400244fe7c63cc5c",
+      "source_version": "92c1a305",
+      "content_hash": "06e8a050aec02910b3811e1378d6f1aa3129a2c0d122f78ab4b506d2da6883f8",
       "dossier_path": "07_PROJECT_LEARNING/kotest-kotest-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/kotest-kotest-learnings.md",
       "promoted_rules": [
@@ -254125,6 +254130,11 @@
           "number": 15790,
           "title": "Rethrow the exception when the shouldTimeout block throws",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16173,
+          "title": "wrong matches and crashes in shouldContainJsonKeyValue",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -254132,7 +254142,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-24T18:49:30.929Z",
+      "verified_at": "2026-12-27T17:14:31.575Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -254186,10 +254196,10 @@
       "relative_path": "08_VERIFICATION/kotest-kotest-verification-protocol-empirical-defect-shield-for-kotest-kotest.md",
       "title": "Verification Protocol: Empirical Defect Shield for kotest/kotest",
       "repository": "kotest/kotest",
-      "source_version": "155014dd",
-      "content_hash": "9e28bdfe44a77e92556652dc13db1b92f4e6dc78715eebd9fc9ab1dbb6aaf8a5",
+      "source_version": "92c1a305",
+      "content_hash": "2a719b567bb430d5e4a720f3bc9dd9056766e0d26cec328a908b600e562fad93",
       "domain_letter": "K",
-      "persisted_at": "2026-12-24T18:49:33.049Z"
+      "persisted_at": "2026-12-27T17:14:33.638Z"
     },
     "rule-8536": {
       "learning_id": "rule-8536",
@@ -254493,9 +254503,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for kotest-kotest-learnings",
       "repository": "kotest-kotest-learnings",
       "source_version": "HEAD",
-      "content_hash": "b28265c293268d979dc7b0a188c331dcd910f2893d8d9e4c468d1ba201458075",
+      "content_hash": "0c590f9e4ff4ec72258a710cf9be67f68cdcceaa21b68c34900d39eb8e36bc7e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-24T18:49:48.276Z"
+      "persisted_at": "2026-12-27T17:14:51.862Z"
     },
     "learn-huggingface-microsoft-frognano-4b-2609": {
       "learning_id": "learn-huggingface-microsoft-frognano-4b-2609",
@@ -256318,14 +256328,14 @@
       "category": "ENGINEERING_PATTERN",
       "rule_number": 8545,
       "title": "Empirical Invariant Guard in CHANGELOG.md",
-      "source_url": "https://github.com/sharkdp/bat",
-      "source_version": "902b7eb3",
+      "source_url": "https://github.com/ChrispyBacon-dev/DockFlare",
+      "source_version": "e0f1f0b2",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-26T12:54:00.209Z"
+      "verified_at": "2026-12-27T17:14:35.617Z"
     },
     "domain_intelligence-search-distribution-intelligence-sharkdp-fd-core-invariants": {
       "item_id": "domain_intelligence-search-distribution-intelligence-sharkdp-fd-core-invariants",
@@ -310820,10 +310830,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-kotest-kotest-quality-verification-intelligence-kotest-kotest-core-invariants.md",
       "title": "Quality & Verification Intelligence: kotest/kotest Core Invariants",
       "repository": "kotest/kotest",
-      "source_version": "155014dd",
-      "content_hash": "60742200d8def89ec8e17b44a3e1158341d0dd7b65df764e5e771f8daf32a183",
+      "source_version": "92c1a305",
+      "content_hash": "4b5c264e494719a122170719e02560155640c86581e4ce50b226932a7828e61a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-24T18:49:32.497Z"
+      "persisted_at": "2026-12-27T17:14:33.055Z"
     },
     "rule-9124": {
       "learning_id": "rule-9124",
@@ -310980,9 +310990,9 @@
       "title": "Quality & Verification Intelligence: kotest-kotest-learnings Core Invariants",
       "repository": "kotest-kotest-learnings",
       "source_version": "HEAD",
-      "content_hash": "c9c4167b6d9a88a08e532084d5c672c102220a88291a9cac195411363c877137",
+      "content_hash": "894a999dca4c52cad36fee8f325a79e02d2fd67e04375d7785f4d0d696539191",
       "domain_letter": "K",
-      "persisted_at": "2026-12-24T18:49:47.843Z"
+      "persisted_at": "2026-12-27T17:14:51.418Z"
     },
     "learn-huggingface-xiaomimimo-mimo-v2-6-distill-qwen-9b": {
       "learning_id": "learn-huggingface-xiaomimimo-mimo-v2-6-distill-qwen-9b",
@@ -376546,10 +376556,10 @@
       "relative_path": "12_DECISIONS/ADR-nucleoidai-nucleoid-adr-subsystem-boundary-modular-decoupling-in-nucleoidai-nucl.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "041489de",
-      "content_hash": "c421d25f8d3a3c749db8a3a088fe1964859f65f2997ac12897742662046b2c3b",
+      "source_version": "4ba0a5a7",
+      "content_hash": "e76f6596593550ab9ce14ab80a3e5a97065ac367e0c9b49e648762d50dd52c22",
       "domain_letter": "H",
-      "persisted_at": "2026-12-27T14:39:33.977Z"
+      "persisted_at": "2026-12-27T17:14:43.798Z"
     },
     "rule-10593": {
       "learning_id": "rule-10593",
@@ -587021,6 +587031,163 @@
       "content_hash": "15a10111ee3d7316822672d7be40373b84b47f61815f91a89bbf0cf85419770d",
       "domain_letter": "H",
       "persisted_at": "2026-12-27T16:30:39.139Z"
+    },
+    "rule-16173": {
+      "learning_id": "rule-16173",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16173,
+      "title": "wrong matches and crashes in shouldContainJsonKeyValue",
+      "source_url": "https://github.com/kotest/kotest",
+      "source_version": "92c1a305",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-27T17:14:31.575Z"
+    },
+    "candidate_directive-wrong-matches-and-crashes-in-shouldcontainjsonkeyvalue": {
+      "item_id": "candidate_directive-wrong-matches-and-crashes-in-shouldcontainjsonkeyvalue",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-Z9NO-wrong-matches-and-crashes-in-shouldcontainjsonkeyvalue.md",
+      "title": "wrong matches and crashes in shouldContainJsonKeyValue",
+      "repository": "kotest-kotest-learnings",
+      "source_version": "HEAD",
+      "content_hash": "132b90fc7118013dccfbcb1d1580c7a151f929e17e4c36d817562947dfc44e4b",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-27T17:14:50.916Z"
+    },
+    "learn-github-chrispybacon-dev-dockflare": {
+      "learning_id": "learn-github-chrispybacon-dev-dockflare",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "ChrispyBacon-dev/DockFlare",
+      "repository": "ChrispyBacon-dev/DockFlare",
+      "slug": "chrispybacon-dev-dockflare",
+      "platform": "github",
+      "source_url": "https://github.com/ChrispyBacon-dev/DockFlare",
+      "source_version": "e0f1f0b2",
+      "content_hash": "4517556f509df76f2c399d480a0885cfb6d91034c8cef37840a822837902be16",
+      "dossier_path": "07_PROJECT_LEARNING/chrispybacon-dev-dockflare-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/chrispybacon-dev-dockflare-learnings.md",
+      "promoted_rules": [
+        {
+          "number": 8545,
+          "title": "Empirical Invariant Guard in CHANGELOG.md",
+          "status": "ALREADY_PRESENT_VERIFIED"
+        }
+      ],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-27T17:14:35.617Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "domain_intelligence-technical-construction-intelligence-chrispybacon-dev-dockflare-core-invariants": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-chrispybacon-dev-dockflare-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-chrispybacon-dev-dockflare-technical-construction-intelligence-chrispybacon-dev-.md",
+      "title": "Technical Construction Intelligence: ChrispyBacon-dev/DockFlare Core Invariants",
+      "repository": "ChrispyBacon-dev/DockFlare",
+      "source_version": "e0f1f0b2",
+      "content_hash": "96934db0ad384cfb36824ac8b499b4bafb068770399dc08f04a1a449c09f34b8",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-27T17:14:37.108Z"
+    },
+    "agent_contract-agent-contract-chrispybacon-dev-dockflare-autonomous-specialist-persona": {
+      "item_id": "agent_contract-agent-contract-chrispybacon-dev-dockflare-autonomous-specialist-persona",
+      "artifact_type": "agent_contract",
+      "target_folder": "02_AGENT_INTELLIGENCE",
+      "relative_path": "02_AGENT_INTELLIGENCE/chrispybacon-dev-dockflare-agent-contract-chrispybacon-dev-dockflare-autonomous-.md",
+      "title": "Agent Contract: ChrispyBacon-dev/DockFlare Autonomous Specialist Persona",
+      "repository": "ChrispyBacon-dev/DockFlare",
+      "source_version": "e0f1f0b2",
+      "content_hash": "524091915b5e17a946a2f13f89423b9634eb4b7f3626c04db30e373f501dc8e4",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-27T17:14:37.544Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-chrispybacon-dev-dockflare": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-chrispybacon-dev-dockflare",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/chrispybacon-dev-dockflare-verification-protocol-empirical-defect-shield-for-chr.md",
+      "title": "Verification Protocol: Empirical Defect Shield for ChrispyBacon-dev/DockFlare",
+      "repository": "ChrispyBacon-dev/DockFlare",
+      "source_version": "e0f1f0b2",
+      "content_hash": "c511ad6e33c9943673d008d22f62a337bdaa30755941f7095d60921118b45698",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-27T17:14:37.915Z"
+    },
+    "rule-16174": {
+      "learning_id": "rule-16174",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16174,
+      "title": "Add ARC dataset for puzzle bc1d5164",
+      "source_url": "https://github.com/NucleoidAI/Nucleoid",
+      "source_version": "4ba0a5a7",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-27T17:14:41.817Z"
+    },
+    "candidate_directive-add-arc-dataset-for-puzzle-bc1d5164": {
+      "item_id": "candidate_directive-add-arc-dataset-for-puzzle-bc1d5164",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-Z3GJ-add-arc-dataset-for-puzzle-bc1d5164.md",
+      "title": "Add ARC dataset for puzzle bc1d5164",
+      "repository": "NucleoidAI/Nucleoid",
+      "source_version": "4ba0a5a7",
+      "content_hash": "a01231dcf199a9be2591208c00b9e93e70bfbd2ec6aee90a8483c4174bd27751",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-27T17:14:42.885Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-chrispybacon-dev-dockflare-learnings-core-in": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-chrispybacon-dev-dockflare-learnings-core-in",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-chrispybacon-dev-dockflare-learnings-technical-construction-intelligence-chrispy.md",
+      "title": "Technical Construction Intelligence: chrispybacon-dev-dockflare-learnings Core Invariants",
+      "repository": "chrispybacon-dev-dockflare-learnings",
+      "source_version": "HEAD",
+      "content_hash": "82d995cc1f6276502dbd444010359d9393b3e6e1d7591088d7175e0ac3157009",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-27T17:14:54.007Z"
+    },
+    "agent_contract-agent-contract-chrispybacon-dev-dockflare-learnings-autonomous-specialist-person": {
+      "item_id": "agent_contract-agent-contract-chrispybacon-dev-dockflare-learnings-autonomous-specialist-person",
+      "artifact_type": "agent_contract",
+      "target_folder": "02_AGENT_INTELLIGENCE",
+      "relative_path": "02_AGENT_INTELLIGENCE/chrispybacon-dev-dockflare-learnings-agent-contract-chrispybacon-dev-dockflare-l.md",
+      "title": "Agent Contract: chrispybacon-dev-dockflare-learnings Autonomous Specialist Persona",
+      "repository": "chrispybacon-dev-dockflare-learnings",
+      "source_version": "HEAD",
+      "content_hash": "e3e2c576eb7324bb81f931017013c0ad23bbf8f97a054a256b01aa102d28ca74",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-27T17:14:54.446Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-chrispybacon-dev-dockflare-lea": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-chrispybacon-dev-dockflare-lea",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/chrispybacon-dev-dockflare-learnings-verification-protocol-empirical-defect-shie.md",
+      "title": "Verification Protocol: Empirical Defect Shield for chrispybacon-dev-dockflare-learnings",
+      "repository": "chrispybacon-dev-dockflare-learnings",
+      "source_version": "HEAD",
+      "content_hash": "d1174acac12aa886bb48785c932ac92dea22bb3c66b726d5202ecadbf88ff810",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-27T17:14:54.847Z"
     }
   },
   "ai-builder-brain": {

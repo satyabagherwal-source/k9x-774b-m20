@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-27T16:56:14.702Z",
+  "last_updated": "2026-12-27T17:14:42.421Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1640,14 +1640,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-google-gemma-4-31b-it",
-      "content_hash": "196052ae241379d4feadbc8aea37d8c68ed048325e3aa2425d22f585469b997e",
-      "verified_at": "2026-12-24T18:32:17.814Z",
+      "content_hash": "2d5cfd067cfbdf44badaacc0ecdf22b02d71aa6c986468d02dc1f044d2424da6",
+      "verified_at": "2026-12-27T17:14:24.592Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-24T18:32:17.814Z"
+      "last_updated": "2026-12-27T17:14:24.592Z"
     },
     "BAAI/bge-base-en-v1.5": {
       "repository": "BAAI/bge-base-en-v1.5",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "ad4cbfd897ed25433617c7301ed75e2bd38f26bd67c5d862613bf8288a89a6f3",
-      "verified_at": "2026-12-27T14:39:32.447Z",
+      "content_hash": "eae506be8929759d3cf714269d71aeb597b766a420d2f168a43f1def8250c080",
+      "verified_at": "2026-12-27T17:14:42.420Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-27T14:39:32.447Z"
+      "last_updated": "2026-12-27T17:14:42.420Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -3996,14 +3996,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-chrispybacon-dev-dockflare",
-      "content_hash": "b797618d9e50f963605d391e03fb02db43daafffb67dca67e6441f89d687ce59",
-      "verified_at": "2026-10-18T21:45:56.591Z",
+      "content_hash": "4517556f509df76f2c399d480a0885cfb6d91034c8cef37840a822837902be16",
+      "verified_at": "2026-12-27T17:14:36.150Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-10-18T21:45:56.591Z"
+      "last_updated": "2026-12-27T17:14:36.150Z"
     },
     "pinecone-io/examples": {
       "repository": "pinecone-io/examples",
@@ -10236,14 +10236,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-kotest-kotest",
-      "content_hash": "e457889d4f673fa932b4e1717e7d1ee61fc3efee72840ae9400244fe7c63cc5c",
-      "verified_at": "2026-12-24T18:49:31.425Z",
+      "content_hash": "06e8a050aec02910b3811e1378d6f1aa3129a2c0d122f78ab4b506d2da6883f8",
+      "verified_at": "2026-12-27T17:14:32.097Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-24T18:49:31.425Z"
+      "last_updated": "2026-12-27T17:14:32.098Z"
     },
     "projectcontour/contour": {
       "repository": "projectcontour/contour",
