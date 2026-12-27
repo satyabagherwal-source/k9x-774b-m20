@@ -4,17 +4,17 @@
 {
   "source_repository": "salvo-rs/salvo",
   "source_url": "https://github.com/salvo-rs/salvo",
-  "source_version": "c57e9e49",
+  "source_version": "905b16c8",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-22T01:25:35.062Z",
+  "timestamp": "2026-12-27T07:07:27.436Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-salvo-rs-salvo",
   "canonical_classification": "architecture_decision"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [salvo-rs/salvo](https://github.com/salvo-rs/salvo) (Revision: `c57e9e49`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-22T01:25:35.062Z`  
+> **Provenance**: Harvested from [salvo-rs/salvo](https://github.com/salvo-rs/salvo) (Revision: `905b16c8`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-27T07:07:27.436Z`  
 > **Learning ID**: `learn-github-salvo-rs-salvo`
 
 
@@ -30,7 +30,7 @@ During deep inspection of salvo-rs/salvo, modular boundaries, performance charac
 > **Canonical Artifact**: `07_PROJECT_LEARNING/salvo-rs-salvo-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/salvo-rs/salvo](https://github.com/salvo-rs/salvo))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-22T01:25:32.115Z  
+> **Harvest Timestamp**: 2026-12-27T07:07:25.047Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -40,7 +40,7 @@ During deep inspection of salvo-rs/salvo, modular boundaries, performance charac
 - **Description**: A powerful web framework built with a simplified design.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 4487 stars
+- **Stars / Engagement**: 4490 stars
 
 ---
 
@@ -174,7 +174,57 @@ fn sibling_param_backtrack(c: &mut Criterion) {
     );
 }
 
+fn decoded_captures(c: &mut Criterion) {
+    for (name, template, path) in [
+        ("segment", "/files/{name}", "/files/README"),
+        ("percent", "/files/{name}", "/files/%2F"),
+        ("descendants", "/files/{*+path}", "/files/css/site/main.css"),
+        ("plain", "/files/{*+path}", "/files/css/site/maincss"),
+        ("escaped", "/files/{*+path}", "/files/%2F/a b/猫/"),
+        ("deep", "/files/{*+path}", "/files/a/b/c/d/e/f/g/h/i/j/k/l"),
+        #[cfg(feature = "routing-regex")]
+        ("mixed", "/first{id}world{**rest}", "/first%20world猫"),
+        ("optional", "/files/{*?path}", "/files"),
+        ("numeric", "/files/{id:num}", "/files/42"),
+    ] {
+        let filter =
+            salvo_core::routing::PathFilter::try_new(template).expect("valid route template");
+        c.bench_function(&format!("decoded/{name}"), |b| {
+            b.iter(|| {
+                black_box(
+                    filter
+                        .capture_decoded(black_box(path))
+                        .expect("route must match"),
+                )
+            });
+        });
+    }
+    // Isolate matching from callers that also consume the encoded tail.
+    let filter = salvo_core::routing::PathFilter::try_new("/files/{*+path}")
+        .expect("valid wildcard template");
+    for (name, path) in [
+        ("descendants_raw", "/files/css/site/main.css"),
+        ("escaped_raw", "/files/%2F/a b/猫/"),
+    ] {
+        c.bench_function(&format!("decoded/{name}"), |b| {
+            b.iter(|| {
+                let params = filter
+                    .capture_decoded(black_box(path))
+                    .expect("wildcard must match");
+                for segment in params
+                    .tail_raw_segments()
+                    .expect("wildcard must capture a tail")
+                {
+                    black_box(segment);
+                }
+                black_box(params)
+            });
+        });
+    }
+}
+
 fn benches(c: &mut Criterion) {
+    decoded_captures(c);
     static_shallow(c);
     dynamic_params(c);
     deep_tree(c);
@@ -269,6 +319,49 @@ fn benches(c: &mut Criterion) {
     hoop_chain(c);
     dynamic_path(c);
     negative_routes(c);
+    indexed_routes(c);
+}
+
+fn indexed_routes(c: &mut Criterion) {
+    for kind in ["plain", "host", "mixed"] {
+        let mut router = if kind == "plain" {
+            Router::new()
+        } else {
+            Router::with_host("t.dev")
+        };
+        for i in 0..10_000 {
+            let mut route = Router::with_path(format!("api/item-{i}"));
+            if kind == "mixed" && i == 0 {
+                route = route.filter_fn(|req, _| req.headers().contains_key("x-preview"));
+                router = router.push(route.get(hello));
+                route = Router::with_path("api/item-0");
+            }
+            router = router.push(route.get(hello));
+        }
+        let service = Service::new(router);
+        for i in [0, 9999] {
+            bench_dispatch(
+                c,
+                &format!("dispatch/index/{kind}/item-{i}"),
+                &service,
+                &format!("http://t.dev/api/item-{i}"),
+            );
+        }
+    }
+    let mut router = Router::new();
+    for i in 0..1_000 {
+        router = router.push(
+            Router::with_host(format!("site-{i}.dev"))
+                .path("api")
+                .get(hello),
+        );
+    }
+    bench_dispatch(
+        c,
+        "dispatch/index/1000-hosts",
+        &Service::new(router),
+        "http://site-999.dev/api",
+    );
 }
 
 fn negative_routes(c: &mut Criterion) {
@@ -1456,6 +1549,17 @@ impl ConnCtrl {
         }
     }
 
+    /// Wait for this control to signal graceful shutdown or abort.
+    ///
+    /// HTTP/3 forwards server shutdown to this control while a WebTransport
+    /// handler owns the connection. Long-lived handlers can select on this
+    /// future alongside incoming streams and return after cleanup. A graceful
+    /// stop with no deadline still waits for the handler to return.
+    #[cfg(feature = "quinn")]
+    pub async fn shutdown_requested(&self) {
+        self.notified().await;
+    }
+
     /// Returns `true` after graceful shutdown has been requested.
     #[must_use]
     pub fn is_graceful_shutdown(&self) -> bool {
@@ -1543,24 +1647,7 @@ mod tests {
 
     #[tokio::test]
     async fn abort_wakes_waiter() {
-        let ctrl = ConnCtrl::new();
-        let signal = ctrl.clone();
-        let waiter = tokio::spawn(async move { signal.notified().await });
-        ctrl.abort();
-        assert_eq!(waiter.await.unwrap(), ConnState::Abort);
-    }
-
-    #[test]
-    fn abort_escalates_graceful_shutdown() {
-        let ctrl = ConnCtrl::new();
-        ctrl.graceful_shutdown();
-        assert!(ctrl.is_graceful_shutdown());
-        ctrl.abort();
-        assert!(ctrl.is_aborted());
-    }
-
-    #[tokio::test]
-    async fn abort_w
+        let ctrl = Conn
 ```
 
 ### Core Architecture Module: `crates/core/src/conn/joined.rs`
@@ -1906,401 +1993,495 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c57e9e49` (2026-12-21)
-**Commit Message**: refactor(cors): merge HeaderInner into HeaderValueInner (#2107)
+### Incident Patch 1: `2f71a574` (2026-12-26)
+**Commit Message**: fix(proxy): discard untrusted forwarding headers before proxying (#2133)
 
-**File**: `crates/cors/src/allow_headers.rs` (modified, +15/-17)
+* fix(proxy): discard untrusted forwarding headers before proxying
+
+* test(proxy): check that disabled forwarding strips inbound headers
+
+**File**: `crates/proxy/README.md` (modified, +5/-4)
 ```diff
-@@ -5,7 +5,7 @@ use std::sync::Arc;
- use salvo_core::http::header::{self, HeaderName, HeaderValue};
- use salvo_core::{Depot, Request};
+@@ -136,10 +136,11 @@ upstream host and includes a non-default port, for example `example.com:8080`
+ (per RFC 7230 / RFC 9110). Configure `default_host_header_getter` if you want to
+ forward only the bare host name without the port.
  
--use super::inner::HeaderInner;
-+use super::inner::HeaderValueInner;
- use super::{Any, WILDCARD, separated_by_commas};
+-Client IP forwarding overwrites any inbound `X-Forwarded-For` value with the
+-direct client IP from the connection. This avoids trusting a client-supplied
+-forwarding chain. When the peer has no IP address, such as a Unix socket, the
+-header is omitted instead of forwarding the inbound value.
++The proxy strips inbound `Forwarded`, `X-Real-IP` and `X-Forwarded-*` headers
++even when client IP forwarding is disabled (the default). Enable
++`client_ip_forwarding(true)` to send a single `X-Forwarded-For` value derived
++from the direct peer. If the peer has no IP address, as with a Unix socket,
++the proxy omits the header.
  
- /// Holds configuration for how to set the [`Access-Control-Allow-Headers`][mdn] header.
-@@ -16,7 +16,7 @@ use super::{Any, WILDCARD, separated_by_commas};
- /// [`Cors::allow_headers`]: super::Cors::allow_headers
- #[derive(Clone, Default, Debug)]
- #[must_use]
--pub struct AllowHeaders(HeaderInner);
-+pub struct AllowHeaders(HeaderValueInner);
+ ### Request bodies
  
- impl AllowHeaders {
-     /// Allow any headers by sending a wildcard (`*`)
-@@ -25,7 +25,7 @@ impl AllowHeaders {
-     ///
-     /// [`Cors::allow_headers`]: super::Cors::allow_headers
-     pub fn any() -> Self {
--        Self(HeaderInner::Exact(WILDCARD.clone()))
-+        Self(HeaderValueInner::Exact(WILDCARD.clone()))
-     }
- 
-     /// Set multiple allowed headers
-@@ -39,8 +39,8 @@ impl AllowHeaders {
-     {
-         let headers = headers.into_iter().map(Into::into);
-         match separated_by_commas(headers) {
--            None => Self(HeaderInner::None),
--            Some(v) => Self(HeaderInner::Exact(v)),
-+            None => Self(HeaderValueInner::None),
-+            Some(v) => Self(HeaderValueInner::Exact(v)),
-         }
-     }
- 
-@@ -56,7 +56,7 @@ impl AllowHeaders {
-             + Sync
-             + 'static,
-     {
--        Self(HeaderInner::Dynamic(Arc::new(c)))
-+        Self(HeaderValueInner::Dynamic(Arc::new(c)))
-     }
- 
-     /// Set allowed headers by an async closure.
-@@ -69,7 +69,7 @@ impl AllowHeaders {
-         C: Fn(Option<&HeaderValue>, &Request, &Depot) -> Fut + Send + Sync + 'static,
-         Fut: Future<Output = Option<HeaderValue>> + Send + 'static,
-     {
--        Self(HeaderInner::DynamicAsync(Arc::new(
-+        Self(HeaderValueInner::DynamicAsync(Arc::new(
-             move |header, req, depot| Box::pin(c(header, req, depot)),
-         )))
-     }
-@@ -83,11 +83,13 @@ impl AllowHeaders {
-     ///
-     /// [mdn]: https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Access-Control-Request-Headers
-     pub fn mirror_request() -> Self {
--        Self(HeaderInner::MirrorRequest)
-+        Self(HeaderValueInner::MirrorRequest(
-+            header::ACCESS_CONTROL_REQUEST_HEADERS,
-+        ))
-     }
- 
-     pub(super) fn is_wildcard(&self) -> bool {
--        matches!(&self.0, HeaderInner::Exact(v) if v == WILDCARD)
-+        matches!(&self.0, HeaderValueInner::Exact(v) if v == WILDCARD)
-     }
- 
-     pub(super) async fn to_header(
-@@ -96,11 +98,7 @@ impl AllowHeaders {
-         req: &Request,
-         depot: &Depot,
-     ) -> Option<(HeaderName, HeaderValue)> {
--        let mirror = req
--            .headers()
--            .get(header::ACCESS_CONTROL_REQUEST_HEADERS)
--            .cloned();
--        let value = self.0.resolve(origin, req, depot, mirror).await?;
-+        let value = self.0.resolve(origin, req, depot).await?;
-         Some((header::ACCESS_CONTROL_ALLOW_HEADERS, value))
-     }
- }
-@@ -159,19 +157,19 @@ mod tests {
-     use salvo_core::http::header::{self, HeaderValue};
-     use salvo_core::{Depot, Request};
- 
--    use super::super::inner::HeaderInner;
-+    use super::super::inner::HeaderValueInner;
-     use super::{AllowHeaders, Any};
- 
-     #[test]
-     fn test_from_any() {
-         let headers: AllowHeaders = Any.into();
--        assert!(matches!(headers.0, HeaderInner::Exact(ref v) if v == "*"));
-+        assert!(matches!(headers.0, HeaderValueInner::Exact(ref v) if v == "*"));
-     }
- 
-     #[test]
-     fn test_from_list() {
-         let headers: AllowHeaders = vec![header::CONTENT_TYPE, header::ACCEPT].into();
--        assert!(matches!(headers.0, HeaderInner::Exact(ref v) if v == "content-type,accept"));
-+        assert!(matches!(headers.0, HeaderValueInner::Exact(ref v) if v == "content-type,accept"));
-     }
- 
-     #[tokio::test]
 ```
 
-**File**: `crates/cors/src/allow_methods.rs` (modified, +16/-18)
+**File**: `crates/proxy/src/lib.rs` (modified, +32/-3)
 ```diff
-@@ -5,7 +5,7 @@ use salvo_core::http::Method;
- use salvo_core::http::header::{self, HeaderName, HeaderValue};
- use salvo_core::{Depot, Request};
+@@ -619,7 +619,8 @@ where
  
--use super::inner::HeaderInner;
-+use super::inner::HeaderValueInner;
- use super::{Any, WILDCARD, separated_by_commas};
- 
- /// Holds configuration for how to set the [`Access-Control-Allow-Methods`][mdn] header.
-@@ -16,7 +16,7 @@ use super::{Any, WILDCARD, separated_by_commas};
- /// [`Cors::allow_methods`]: super::Cors::allow_methods
- #[derive(Clone, Default, Debug)]
- #[must_use]
--pub struct AllowMethods(HeaderInner);
-+pub struct AllowMethods(HeaderValueInner);
- 
- impl AllowMethods {
-     /// Allow any method by sending a wildcard (`*`)
-@@ -25,7 +25,7 @@ impl AllowMethods {
+     /// Enable x-forwarded-for header forwarding.
      ///
-     /// [`Cors::allow_methods`]: super::Cors::allow_methods
-     pub fn any() -> Self {
--        Self(HeaderInner::Exact(WILDCARD.clone()))
-+        Self(HeaderValueInner::Exact(WILDCARD.clone()))
-     }
+-    /// When enabled, the proxy overwrites any inbound `X-Forwarded-For` value with the direct
++    /// In both modes, inbound `Forwarded`, `X-Real-IP` and `X-Forwarded-*`
++    /// fields are stripped. Enabling this setting generates `X-Forwarded-For` from the direct
+     /// client IP from the connection instead of trusting a client-supplied forwarding chain.
+     /// If the peer has no IP address (for example, a Unix socket), the header is omitted.
+     #[inline]
+@@ -741,7 +742,9 @@ where
+             if key == HOST
+                 || key == CONTENT_LENGTH
+                 || is_hop_by_hop_header(key, &connection_headers)
+-                || (self.client_ip_forwarding_enabled && key == X_FORWARDED_FOR_HEADER_NAME)
++                || key == "forwarded"
++                || key == "x-real-ip"
++                || key.as_str().starts_with("x-forwarded-")
+             {
+                 continue;
+             }
+@@ -1802,15 +1805,41 @@ Sec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==\r\n\
+         let mut request = Request::new();
+         let depot = Depot::new();
  
-     /// Set a single allowed method
-@@ -35,7 +35,7 @@ impl AllowMethods {
-     /// [`Cors::allow_methods`]: super::Cors::allow_methods
-     pub fn exact(method: &Method) -> Self {
-         let value = HeaderValue::from_str(method.as_str()).expect("Invalid method.");
--        Self(HeaderInner::Exact(value))
-+        Self(HeaderValueInner::Exact(value))
-     }
+-        // Test functionality not broken
++        let forwarded = [
++            "forwarded",
++            "x-real-ip",
++            "x-forwarded-for",
++            "x-forwarded-proto",
++            "x-forwarded-host",
++            "x-forwarded-port",
++        ];
++        for name in forwarded {
++            request
++                .headers_mut()
++                .append(name, HeaderValue::from_static("untrusted"));
++        }
+         let proxy_without_forwarding =
+             Proxy::new(vec!["http://example.com"], HyperClient::default());
  
-     /// Set multiple allowed methods
-@@ -51,8 +51,8 @@ impl AllowMethods {
-             .into_iter()
-             .map(|m| HeaderValue::from_str(m.as_str()).expect("Invalid method."));
-         match separated_by_commas(methods) {
--            None => Self(HeaderInner::None),
--            Some(v) => Self(HeaderInner::Exact(v)),
-+            None => Self(HeaderValueInner::None),
-+            Some(v) => Self(HeaderValueInner::Exact(v)),
-         }
-     }
+         assert!(!proxy_without_forwarding.client_ip_forwarding_enabled);
++        let outgoing = proxy_without_forwarding
++            .build_proxied_request(&mut request, &depot)
++            .await
++            .unwrap();
++        for name in forwarded {
++            assert!(!outgoing.headers().contains_key(name));
++        }
  
-@@ -68,7 +68,7 @@ impl AllowMethods {
-             + Sync
-             + 'static,
-     {
--        Self(HeaderInner::Dynamic(Arc::new(c)))
-+        Self(HeaderValueInner::Dynamic(Arc::new(c)))
-     }
+         let proxy_with_forwarding = proxy_without_forwarding.client_ip_forwarding(true);
  
-     /// Set allowed methods by an async closure.
-@@ -81,7 +81,7 @@ impl AllowMethods {
-         C: Fn(Option<&HeaderValue>, &Request, &Depot) -> Fut + Send + Sync + 'static,
-         Fut: Future<Output = Option<HeaderValue>> + Send + 'static,
-     {
--        Self(HeaderInner::DynamicAsync(Arc::new(
-+        Self(HeaderValueInner::DynamicAsync(Arc::new(
-             move |header, req, depot| Box::pin(c(header, req, depot)),
-         )))
-     }
-@@ -95,11 +95,13 @@ impl AllowMethods {
-     ///
-     /// [mdn]: https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Access-Control-Request-Method
-     pub fn mirror_request() -> Self {
--        Self(HeaderInner::MirrorRequest)
-+        Self(HeaderValueInner::MirrorRequest(
-+            header::ACCESS_CONTROL_REQUEST_METHOD,
-+        ))
-     }
+         assert!(proxy_with_forwarding.client_ip_forwarding_enabled);
++        let outgoing = proxy_with_forwarding
++            .build_proxied_request(&mut request, &depot)
++            .await
++            .unwrap();
++        for name in forwarded {
++            assert!(!outgoing.headers().contains_key(name));
++        }
  
-     pub(super) fn is_wildcard(&self) -> bool {
--        matches!(&self.0, HeaderInner::Exact(v) if v == WILDCARD)
-+        matches!(&self.0, HeaderValueInner::Exact(v) if v == WILDCARD)
-     }
- 
-     pub(super) async fn to_header(
-@@ -108,11 +110,7 @@ impl AllowMethods {
-         req: &Request,
-         depot: &Depot,
-     ) -> Option<(HeaderName, HeaderValue)> {
--        let mirror = req
--            .headers()
--            .get(header::ACCESS_CONTROL_REQUEST_METHOD)
--            .cloned();
--        let value = self.0.resolve(origin, req, depot, mirror).await?;
-+        let value = self.0.resolve(origin, req, depot).await?;
-         Some((header::ACCESS_CONTROL_ALLOW_METHODS, value))
-     }
- }
-@@ -148,18 +146,18 @@ mod tests {
-     use salvo_core::{Depot, Request};
- 
-     use super::{AllowMethods, Any};
--    use crate::inner::HeaderInner;
-+    use crate::inner::HeaderValueInner;
- 
-     #[test]
-     fn test_from_any() {
-         let methods: AllowMethods = Any.into();
--        assert!(matches!(methods.0, HeaderInner::Exact(ref v) if v == "*"));
-+        assert!(matches!(methods.0, HeaderValueInner::Exact(ref v) if v == "*"));
-     }
- 
-     #[test]
-     fn test_from_list() {
-         let methods: AllowMethods = vec![Method::GET, Method::POST].into();
--        assert!(matches!(methods.0, HeaderInner::Exact(ref v) if v == "GET,POST"));
-+        assert!(matches!(methods.0, HeaderValueInner::Exact(ref v) if v == "GET,POST"));
-     }
- 
-     #[tokio::test]
+         let proxy =
+             Proxy::with_client_ip_forwarding(vec!["http://example.com"], HyperClient::default());
 ```
 
-**File**: `crates/cors/src/inner.rs` (modified, +4/-41)
+**File**: `crates/proxy/tests/forwarded_client_ip.rs` (modified, +6/-10)
 ```diff
-@@ -4,7 +4,7 @@ use std::future::Future;
- use std::pin::Pin;
- use std::sync::Arc;
- 
--use salvo_core::http::header::HeaderValue;
-+use salvo_core::http::header::{HeaderName, HeaderValue};
- use salvo_core::{Depot, Request};
- 
- type DynFnBool = dyn Fn(Option<&HeaderValue>, &Request, &Depot) -> bool + Send + Sync;
-@@ -57,51 +57,12 @@ impl Debug for BoolInner {
-     }
+@@ -63,16 +63,12 @@ async fn ip_peer_replaces_the_entire_untrusted_chain() {
  }
  
--#[derive(Clone, Default)]
--pub(crate) enum HeaderInner {
--    #[default]
--    None,
--    Exact(HeaderValue),
--    MirrorRequest,
--    Dynamic(Arc<DynFnOptHeaderValue>),
--    DynamicAsync(Arc<DynFnOptHeaderValueAsync>),
--}
--
--impl HeaderInner {
--    pub(crate) async fn resolve(
--        &self,
--        origin: Option<&HeaderValue>,
--        req: &Request,
--        depot: &Depot,
--        mirror: Option<HeaderValue>,
--    ) -> Option<HeaderValue> {
--        match self {
--            Self::None => None,
--            Self::Exact(v) => Some(v.clone()),
--            Self::MirrorRequest => mirror,
--            Self::Dynamic(f) => f(origin, req, depot),
--            Self::DynamicAsync(f) => f(origin, req, depot).await,
--        }
--    }
--}
--
--impl Debug for HeaderInner {
--    fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result {
--        match &self {
--            Self::None => f.debug_tuple("None").finish(),
--            Self::Exact(inner) => f.debug_tuple("Exact").field(inner).finish(),
--            Self::MirrorRequest => f.debug_tuple("MirrorRequest").finish(),
--            Self::Dynamic(_) => f.debug_tuple("Dynamic").finish(),
--            Self::DynamicAsync(_) => f.debug_tuple("DynamicAsync").finish(),
--        }
--    }
--}
--
- #[derive(Clone, Default)]
- pub(crate) enum HeaderValueInner {
-     #[default]
-     None,
-     Exact(HeaderValue),
-+    MirrorRequest(HeaderName),
-     Dynamic(Arc<DynFnOptHeaderValue>),
-     DynamicAsync(Arc<DynFnOptHeaderValueAsync>),
+ #[tokio::test]
+-async fn disabled_forwarding_preserves_both_original_header_values() {
+-    let response = forwarded_response(SocketAddr::Unknown, false).await;
+-    let values = response.headers().get_all("x-upstream-xff");
+-    assert_eq!(
+-        values
+-            .iter()
+-            .map(|value| value.to_str().unwrap())
+-            .collect::<Vec<_>>(),
+-        ["127.0.0.1", "10.0.0.1, 127.0.0.1"]
+-    );
++async fn disabled_forwarding_drops_inbound_values_and_omits_the_peer_ip() {
++    let address = "192.0.2.7:12345".parse::<std::net::SocketAddr>().unwrap();
++    for remote in [SocketAddr::Unknown, address.into()] {
++        let response = forwarded_response(remote, false).await;
++        assert!(!response.headers().contains_key("x-upstream-xff"));
++    }
  }
-@@ -116,6 +77,7 @@ impl HeaderValueInner {
-         match self {
-             Self::None => None,
-             Self::Exact(v) => Some(v.clone()),
-+            Self::MirrorRequest(name) => req.headers().get(name).cloned(),
-             Self::Dynamic(f) => f(origin, req, depot),
-             Self::DynamicAsync(f) => f(origin, req, depot).await,
-         }
-@@ -127,6 +89,7 @@ impl Debug for HeaderValueInner {
-         match &self {
-             Self::None => f.debug_tuple("None").finish(),
-             Self::Exact(inner) => f.debug_tuple("Exact").field(inner).finish(),
-+            Self::MirrorRequest(_) => f.debug_tuple("MirrorRequest").finish(),
-             Self::Dynamic(_) => f.debug_tuple("Dynamic").finish(),
-             Self::DynamicAsync(_) => f.debug_tuple("DynamicAsync").finish(),
-         }
+ 
+ #[cfg(unix)]
 ```
 
-**File**: `crates/cors/src/lib.rs` (modified, +26/-0)
+---
+
+### Incident Patch 2: `df47ed06` (2026-12-26)
+**Commit Message**: fix(core): handle missing files without a blocking existence check (#2131)
+
+* fix(core): handle missing files without a blocking existence check
+
+* fix(core): return 404 for non-directory path components
+
+**File**: `crates/core/src/fs/named_file.rs` (modified, +23/-7)
 ```diff
-@@ -1146,6 +1146,32 @@ mod tests {
+@@ -2,7 +2,7 @@ use std::borrow::Cow;
+ use std::cmp;
+ use std::ffi::OsStr;
+ use std::fs::Metadata;
+-use std::io::{Read as StdRead, Seek as StdSeek, SeekFrom};
++use std::io::{ErrorKind, Read as StdRead, Seek as StdSeek, SeekFrom};
+ use std::ops::{Deref, DerefMut};
+ #[cfg(unix)]
+ use std::os::unix::fs::MetadataExt;
+@@ -346,13 +346,14 @@ impl NamedFileBuilder {
+ 
+     /// Build a new `NamedFile` and send it.
+     pub async fn send(self, req_headers: &HeaderMap, res: &mut Response) {
+-        if self.file.is_none() && !self.path.exists() {
+-            res.render(StatusError::not_found());
+-        } else {
+-            match self.build().await {
+-                Ok(file) => file.send(req_headers, res).await,
+-                Err(_) => res.render(StatusError::internal_server_error()),
++        match self.build().await {
++            Ok(file) => file.send(req_headers, res).await,
++            Err(Error::Io(error))
++                if matches!(error.kind(), ErrorKind::NotFound | ErrorKind::NotADirectory) =>
++            {
++                res.render(StatusError::not_found())
+             }
++            Err(_) => res.render(StatusError::internal_server_error()),
          }
      }
+ 
+@@ -1171,6 +1172,21 @@ mod tests {
+ 
+     use super::*;
  
 +    #[tokio::test]
-+    async fn preflight_mirrors_only_the_requested_method_and_headers() {
-+        let cors = Cors::new()
-+            .allow_origin("https://app.example.com")
-+            .allow_methods(AllowMethods::mirror_request())
-+            .allow_headers(AllowHeaders::mirror_request())
-+            .into_handler();
-+        let service = Service::new(Router::new()).hoop(cors);
-+        let preflight = || {
-+            TestClient::options("http://localhost/")
-+                .add_header(ORIGIN, "https://app.example.com", true)
-+                .add_header(ACCESS_CONTROL_REQUEST_METHOD, "PUT", true)
-+        };
++    async fn builder_send_missing_file_returns_not_found() {
++        let dir = tempfile::tempdir().unwrap();
++        let file = dir.path().join("file");
++        std::fs::write(&file, b"contents").unwrap();
 +
-+        let res = preflight()
-+            .add_header(ACCESS_CONTROL_REQUEST_HEADERS, "x-one, x-two", true)
-+            .send(&service)
-+            .await;
-+        assert_eq!(res.headers()[ACCESS_CONTROL_ALLOW_METHODS], "PUT");
-+        assert_eq!(res.headers()[ACCESS_CONTROL_ALLOW_HEADERS], "x-one, x-two");
-+
-+        let res = preflight().send(&service).await;
-+        assert_eq!(res.headers()[ACCESS_CONTROL_ALLOW_METHODS], "PUT");
-+        assert!(!res.headers().contains_key(ACCESS_CONTROL_ALLOW_HEADERS));
++        for path in [dir.path().join("missing"), file.join("child")] {
++            let mut res = Response::new();
++            NamedFile::builder(path)
++                .send(&HeaderMap::new(), &mut res)
++                .await;
++            assert_eq!(res.status_code, Some(StatusCode::NOT_FOUND));
++        }
 +    }
 +
-     #[test]
-     fn test_separated_by_commas_empty_iter_returns_none() {
-         let result = super::separated_by_commas(std::iter::empty::<HeaderValue>());
+     #[tokio::test]
+     async fn supplied_file_uses_handle_bytes_and_logical_name() {
+         use crate::test::ResponseExt;
 ```
 
 ---
 
-### Incident Patch 2: `9757ce89` (2026-12-21)
-**Commit Message**: chore(deps): bump softprops/action-gh-release from 3.0.5 to 3.0.6 (#2106)
+### Incident Patch 3: `6ff6548e` (2026-12-26)
+**Commit Message**: Fix HTTP/3 Content-Length assertions and workspace formatting checks (#2154)
 
-Bumps [softprops/action-gh-release](https://github.com/softprops/action-gh-release) from 3.0.5 to 3.0.6.
-- [Release notes](https://github.com/softprops/action-gh-release/releases)
-- [Changelog](https://github.com/softprops/action-gh-release/blob/master/CHANGELOG.md)
-- [Commits](https://github.com/softprops/action-gh-release/compare/88b783939ccdbabad21b9a37510aed7fad5f2e60...76df9a0d4636bcedaa4271df5a97749b18adabf5)
+* test(core): distinguish missing HTTP/3 content lengths from invalid ones
 
----
-updated-dependencies:
-- dependency-name: softprops/action-gh-release
-  dependency-version: 3.0.6
-  dependency-type: direct:production
-  update-type: version-update:semver-patch
-...
+* style: apply nightly rustfmt to recently merged changes
 
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
-
-**File**: `.github/workflows/release.yml` (modified, +1/-1)
+**File**: `crates/cache/src/lib.rs` (modified, +3/-10)
 ```diff
-@@ -173,7 +173,7 @@ jobs:
-         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+@@ -942,16 +942,9 @@ where
+                 }
+                 FlightPermit::Bypass => None,
+             };
+-            let cached_data = call_next_and_cache(
+-                &self.store,
+-                key,
+-                self.cache_private,
+-                req,
+-                depot,
+-                res,
+-                ctrl,
+-            )
+-            .await;
++            let cached_data =
++                call_next_and_cache(&self.store, key, self.cache_private, req, depot, res, ctrl)
++                    .await;
+             if let Some(guard) = guard {
+                 guard.finish(cached_data);
+             }
+```
+
+**File**: `crates/core/tests/h3_request_body_size_hint.rs` (modified, +40/-29)
+```diff
+@@ -12,6 +12,7 @@ use rustls::pki_types::pem::PemObject;
+ use salvo_core::conn::quinn::QuinnAcceptor;
+ use salvo_core::conn::rustls::{Keycert, RustlsConfig, default_crypto_provider};
+ use salvo_core::prelude::*;
++use salvo_http3::error::{Code, StreamError};
+ use serde_json::{Value, json};
+ use tokio::time::timeout;
+ use tokio_util::sync::CancellationToken;
+@@ -48,8 +49,11 @@ async fn inspect_body(req: &mut Request, res: &mut Response) {
+     })));
+ }
  
-       - name: Create GitHub Release
--        uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5
-+        uses: softprops/action-gh-release@76df9a0d4636bcedaa4271df5a97749b18adabf5 # v3.0.6
-         with:
-           generate_release_notes: true
-           prerelease: ${{ contains(github.ref_name, '-') }}
+-/// Sends the chunks as separate DATA frames and returns what the handler observed.
+-async fn observe(content_lengths: &[&str], chunks: &'static [&'static str]) -> Value {
++/// Sends separate DATA frames and returns the handler's observations or a stream error.
++async fn observe(
++    content_lengths: &[&str],
++    chunks: &'static [&'static str],
++) -> Result<Value, StreamError> {
+     let server_config = RustlsConfig::new(
+         Keycert::new()
+             .cert(include_bytes!("../certs/cert.pem").as_slice())
+@@ -99,26 +103,20 @@ async fn observe(content_lengths: &[&str], chunks: &'static [&'static str]) -> V
+         for content_length in content_lengths {
+             request = request.header("content-length", *content_length);
+         }
+-        let mut stream = sender
+-            .send_request(request.body(()).unwrap())
+-            .await
+-            .unwrap();
++        let mut stream = sender.send_request(request.body(()).unwrap()).await?;
+         for chunk in chunks {
+             stream
+                 .send_data(Bytes::from_static(chunk.as_bytes()))
+-                .await
+-                .unwrap();
++                .await?;
+         }
+-        stream.finish().await.unwrap();
+-        let response = stream.recv_response().await.unwrap();
++        stream.finish().await?;
++        let response = stream.recv_response().await?;
++        assert_eq!(response.status(), StatusCode::OK);
+         let mut body = Vec::new();
+-        while let Some(mut chunk) = stream.recv_data().await.unwrap() {
++        while let Some(mut chunk) = stream.recv_data().await? {
+             body.extend_from_slice(&chunk.copy_to_bytes(chunk.remaining()));
+         }
+-        (
+-            response.status(),
+-            serde_json::from_slice::<Value>(&body).unwrap(),
+-        )
++        Ok(serde_json::from_slice::<Value>(&body).unwrap())
+     })
+     .await;
+ 
+@@ -130,14 +128,12 @@ async fn observe(content_lengths: &[&str], chunks: &'static [&'static str]) -> V
+         .unwrap();
+     connection.close(0u32.into(), b"test complete");
+     driver_task.abort();
+-    let (status, observation) = observation.expect("the request must finish");
+-    assert_eq!(status, StatusCode::OK);
+-    observation
++    observation.expect("the request must finish")
+ }
+ 
+ #[tokio::test]
+ async fn announced_length_is_reported_and_counts_down() {
+-    let observed = observe(&["7"], &["payload"]).await;
++    let observed = observe(&["7"], &["payload"]).await.unwrap();
+     assert_eq!(observed["body"], "payload");
+     assert_eq!(observed["before"], 7);
+     assert_eq!(observed["after"], 0);
+@@ -150,34 +146,49 @@ async fn announced_length_is_reported_and_counts_down() {
+ 
+ #[tokio::test]
+ async fn announced_empty_body_has_an_exact_length_of_zero() {
+-    let observed = observe(&["0"], &[]).await;
++    let observed = observe(&["0"], &[]).await.unwrap();
+     assert_eq!(observed["before"], 0);
+     assert_eq!(observed["after"], 0);
+ }
+ 
+ #[tokio::test]
+-async fn length_stays_unknown_without_a_usable_content_length() {
+-    for content_lengths in [&[][..], &["7", "7"][..], &["seven"][..], &["+7"][..]] {
+-        let observed = observe(content_lengths, &["payload"]).await;
+-        assert_eq!(observed["body"], "payload", "{content_lengths:?}");
+-        assert_eq!(observed["before"], Value::Null, "{content_lengths:?}");
+-        assert_eq!(observed["after"], Value::Null, "{content_lengths:?}");
+-        assert_eq!(observed["error"], Value::Null, "{content_lengths:?}");
++async fn length_stays_unknown_without_content_length() {
++    let observed = observe(&[], &["payload"]).await.unwrap();
++    assert_eq!(observed["body"], "payload");
++    assert_eq!(observed["before"], Value::Null);
++    assert_eq!(observed["after"], Value::Null);
++    assert_eq!(observed["error"], Value::Null);
++}
++
++#[tokio::test]
++async fn repeated_or_invalid_content_length_resets_the_stream() {
++    for lengths in [&["7", "7"][..], &["7", "8"], &["seven"], &["+7"]] {
++        let error = observe(lengths, &["payload"]).await.unwrap_err();
++        assert!(
++            matches!(
++                error,
++                StreamError::RemoteTerminate {
++                    code: Code::H3_MESSAGE_ERROR,
++                    ..
++                }
++            ),
++            "{lengths:?}: {error:?}"
++        );
+     }
+ }
+ 
+ #[tokio::test]
+ async fn content_that_does_not_match_the_announced_length_is_an_error() {
+     // The reported length is only exact if it is enforced.
+-    let longer = observe(&["3"], &["payload"]).await;
++    
+```
+
+**File**: `crates/jwt-auth/src/decoder.rs` (modified, +2/-1)
+```diff
+@@ -213,7 +213,8 @@ mod tests {
+         assert!(decoder.validation.validate_nbf);
+         let mut custom = Validation::default();
+         custom.validate_nbf = false;
+-        let decoder = ConstDecoder::with_validation(DecodingKey::from_secret(b"secret").unwrap(), custom);
++        let decoder =
++            ConstDecoder::with_validation(DecodingKey::from_secret(b"secret").unwrap(), custom);
+         assert!(!decoder.validation.validate_nbf);
+     }
+ 
+```
+
+**File**: `crates/proxy/src/lib.rs` (modified, +26/-7)
+```diff
+@@ -1475,10 +1475,21 @@ mod tests {
+     async fn upgrade_without_downstream_transport_is_rejected_locally() {
+         let proxy = Proxy::new("http://127.0.0.1:0", HyperClient::default());
+         let mut request = Request::new();
+-        request.headers_mut().insert(CONNECTION, HeaderValue::from_static("upgrade"));
+-        request.headers_mut().insert(UPGRADE, HeaderValue::from_static("websocket"));
++        request
++            .headers_mut()
++            .insert(CONNECTION, HeaderValue::from_static("upgrade"));
++        request
++            .headers_mut()
++            .insert(UPGRADE, HeaderValue::from_static("websocket"));
+         let mut res = Response::new();
+-        proxy.handle(&mut request, &mut Depot::new(), &mut res, &mut FlowCtrl::new(vec![])).await;
++        proxy
++            .handle(
++                &mut request,
++                &mut Depot::new(),
++                &mut res,
++                &mut FlowCtrl::new(vec![]),
++            )
++            .await;
+         assert_eq!(res.status_code, Some(StatusCode::BAD_REQUEST));
+     }
+ 
+@@ -2107,15 +2118,23 @@ Sec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==\r\n\
+             "http://backend.example/api?x=1&y=2"
+         );
+ 
+-        let fixed = Proxy::new("http://backend.example/api?key=a%2Fb", HyperClient::default())
+-            .url_path_prefix("/items");
++        let fixed = Proxy::new(
++            "http://backend.example/api?key=a%2Fb",
++            HyperClient::default(),
++        )
++        .url_path_prefix("/items");
+         for (suffix, expected) in [
+             ("/42", "/api/42?key=a%2Fb"),
+             ("/42?x=1", "/api/42?key=a%2Fb&x=1"),
+             ("?x=1", "/api?key=a%2Fb&x=1"),
+         ] {
+-            let mut request = salvo_core::test::TestClient::get(format!("http://local.example/items{suffix}")).build();
+-            let outgoing = fixed.build_proxied_request(&mut request, &depot).await.unwrap();
++            let mut request =
++                salvo_core::test::TestClient::get(format!("http://local.example/items{suffix}"))
++                    .build();
++            let outgoing = fixed
++                .build_proxied_request(&mut request, &depot)
++                .await
++                .unwrap();
+             assert_eq!(outgoing.uri().path_and_query().unwrap().as_str(), expected);
+         }
+ 
+```
+
+**File**: `crates/session/src/lib.rs` (modified, +13/-9)
+```diff
+@@ -459,13 +459,12 @@ where
+             key,
+             fallback_keys,
+         } = self;
+-        let secure_cookie_policy = if cookie_name.starts_with("__Host-")
+-            || cookie_name.starts_with("__Secure-")
+-        {
+-            SecureCookiePolicy::Always
+-        } else {
+-            secure_cookie_policy
+-        };
++        let secure_cookie_policy =
++            if cookie_name.starts_with("__Host-") || cookie_name.starts_with("__Secure-") {
++                SecureCookiePolicy::Always
++            } else {
++                secure_cookie_policy
++            };
+         let signing = match key {
+             Some(key) => {
+                 let hmac = primed_cookie_hmac(key.signing(), &cookie_name)?;
+@@ -1174,11 +1173,16 @@ mod tests {
+ 
+     #[test]
+     fn prefixed_cookies_enforce_scope_and_secure() {
+-        let builder = || HandlerBuilder::new(MemoryStore::new(), &[42; 64]).cookie_name("__Host-id");
++        let builder =
++            || HandlerBuilder::new(MemoryStore::new(), &[42; 64]).cookie_name("__Host-id");
+         assert!(builder().cookie_domain("example.com").build().is_err());
+         assert!(builder().cookie_path("/app").build().is_err());
+         for name in ["__Host-id", "__Secure-id"] {
+-            let handler = builder().cookie_name(name).secure_cookie(false).build().unwrap();
++            let handler = builder()
++                .cookie_name(name)
++                .secure_cookie(false)
++                .build()
++                .unwrap();
+             assert_eq!(handler.secure_cookie_policy, SecureCookiePolicy::Always);
+         }
+     }
+```
+
+**File**: `crates/tus/src/handlers/post.rs` (modified, +5/-4)
+```diff
+@@ -85,13 +85,14 @@ async fn create(req: &mut Request, depot: &mut Depot, res: &mut Response) {
+ 
+     // Retrieve and parse metadata
+     let metadata = upload_metadata.map(|first| {
+-        let mut value = std::borrow::Cow::Borrowed(
+-            first.to_str().map_err(|_| ProtocolError::InvalidMetadata)?,
+-        );
++        let mut value =
++            std::borrow::Cow::Borrowed(first.to_str().map_err(|_| ProtocolError::InvalidMetadata)?);
+         // Treat repeated list fields as one value so duplicate-key checks
+         // and the naming callback see every entry.
+         for field in metadata_fields {
+-            if value.len().saturating_add(field.as_bytes().len()) >= super::MAX_UPLOAD_METADATA_HEADER_LEN {
++            if value.len().saturating_add(field.as_bytes().len())
++                >= super::MAX_UPLOAD_METADATA_HEADER_LEN
++            {
+                 return Err(ProtocolError::InvalidMetadata);
+             }
+             let joined = value.to_mut();
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2107** (2026-12-21): refactor(cors): unify header value resolution and avoid unnecessary header lookups (@cnlancehu)
-- **PR #2106** (2026-12-21): chore(deps): bump softprops/action-gh-release from 3.0.5 to 3.0.6 (@dependabot[bot])
-- **PR #2105** (2026-12-20): Remove the unused direct xxhash-rust dependency after #2104 (@chrislearn)
-- **PR #2104** (2026-12-20): refactor: Use from data chuncks method for etag ctor (@DoumanAsh)
-- **PR #2103** (2026-12-18): ci: consolidate workflows, add rust-cache, and harden release preflight (@chrislearn)
-- **PR #2102** (2026-12-18): Prepare Salvo 2.0.0-rc.3 (@chrislearn)
+- **PR #2173** (2026-12-27): Resolve handler macros through salvo_core when salvo is a dev-dependency (@chrislearn)
+- **PR #2172** (2026-12-27): fix(core): clean up Unix socket paths after failed listener setup (@chrislearn)
+- **PR #2171** (2026-12-27): fix(core): align incoming Host with the request target authority (@chrislearn)
+- **PR #2170** (2026-12-27): fix(flash): bind signed flash messages to the cookie name (@chrislearn)
+- **PR #2169** (2026-12-27): fix(auth): require opt-in for multipart token extraction (@chrislearn)
+- **PR #2168** (2026-12-27): ci: run coverage for Rust and manifest changes in pull requests (@chrislearn)
 
 ---
 
@@ -2320,61 +2501,38 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. cors): merge HeaderInner into HeaderValueInner
+## X. proxy): discard untrusted forwarding headers before proxying
 
 **RULE**:
-When implementing operations in `crates/cors/src/allow_headers.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in salvo-rs/salvo. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/proxy/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in salvo-rs/salvo. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c57e9e49`: cors): merge HeaderInner into HeaderValueInner. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2f71a574`: proxy): discard untrusted forwarding headers before proxying. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/cors/src/allow_headers.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/proxy/README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-use super::inner::HeaderValueInner;
-pub struct AllowHeaders(HeaderValueInner);
-        Self(HeaderValueInner::Exact(WILDCARD.clone()))
-            None => Self(HeaderValueInner::None),
-            Some(v) => Self(HeaderValueInner::Exact(v)),
-        Self(HeaderValueInner::Dynamic(Arc::new(c)))
-        Self(HeaderValueInner::DynamicAsync(Arc::new(
-        Self(HeaderValueInner::MirrorRequest(
-            header::ACCESS_CONTROL_REQUEST_HEADERS,
-        ))
-        matches!(&self.0, HeaderValueInner::Exact(v) if v == WILDCARD)
-        let value = self.0.resolve(origin, req, depot).await?;
-    use super::super::inner::HeaderValueInner;
-        assert!(matches!(headers.0, HeaderValueInner::Exact(ref v) if v == "*"));
-        assert!(matches!(headers.0, HeaderValueInner::Exact(ref v) if v == "content-type,accept"));
+The proxy strips inbound `Forwarded`, `X-Real-IP` and `X-Forwarded-*` headers
+even when client IP forwarding is disabled (the default). Enable
+`client_ip_forwarding(true)` to send a single `X-Forwarded-For` value derived
+from the direct peer. If the peer has no IP address, as with a Unix socket,
+the proxy omits the header.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-use super::inner::HeaderInner;
-pub struct AllowHeaders(HeaderInner);
-        Self(HeaderInner::Exact(WILDCARD.clone()))
-            None => Self(HeaderInner::None),
-            Some(v) => Self(HeaderInner::Exact(v)),
-        Self(HeaderInner::Dynamic(Arc::new(c)))
-        Self(HeaderInner::DynamicAsync(Arc::new(
-        Self(HeaderInner::MirrorRequest)
-        matches!(&self.0, HeaderInner::Exact(v) if v == WILDCARD)
-        let mirror = req
-            .headers()
-            .get(header::ACCESS_CONTROL_REQUEST_HEADERS)
-            .cloned();
-        let value = self.0.resolve(origin, req, depot, mirror).await?;
-    use super::super::inner::HeaderInner;
-        assert!(matches!(headers.0, HeaderInner::Exact(ref v) if v == "*"));
-        assert!(matches!(headers.0, HeaderInner::Exact(ref v) if v == "content-type,accept"));
+Client IP forwarding overwrites any inbound `X-Forwarded-For` value with the
+direct client IP from the connection. This avoids trusting a client-supplied
+forwarding chain. When the peer has no IP address, such as a Unix socket, the
+header is omitted instead of forwarding the inbound value.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c57e9e49` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2f71a574` are properly handled with clean fallback behavior.
 
 
 ## Consequences

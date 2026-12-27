@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-27T06:53:56.887Z",
+  "last_updated": "2026-12-27T07:07:27.048Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1325,14 +1325,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-baidu-unlimited-ocr",
-      "content_hash": "2bb853fe5d257f24f45fa356ad7310b067c87de614f409ee52442e0f20b561c0",
-      "verified_at": "2026-12-24T12:09:00.313Z",
+      "content_hash": "95159d8caa53079618cad512f2f1f64c6f5b55b7f9fb7a5d5968e058887e0dcb",
+      "verified_at": "2026-12-27T07:07:24.767Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-24T12:09:00.313Z"
+      "last_updated": "2026-12-27T07:07:24.767Z"
     },
     "Aleph-Alpha/Kolibri-1": {
       "repository": "Aleph-Alpha/Kolibri-1",
@@ -8346,14 +8346,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-salvo-rs-salvo",
-      "content_hash": "99f22dbac689e0eb6fee82ccd578fd219afb57f3b3ae1369a3ec03d3e07d4662",
-      "verified_at": "2026-12-22T01:25:34.511Z",
+      "content_hash": "26c0223140ac333d9d5220cde16a7d5ee43781f1ed5ef2f5f84e0d64768fe6cf",
+      "verified_at": "2026-12-27T07:07:27.047Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T01:25:34.511Z"
+      "last_updated": "2026-12-27T07:07:27.047Z"
     },
     "react/metro": {
       "repository": "react/metro",

@@ -22151,3 +22151,5 @@
 | `CYCLE-20261227-SHPH` | `2026-12-27T06:53:43.205Z` | `deepseek-ai/DeepSeek-V3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-deepseek-ai-deepseek-v3-learnings.md` | Yes (`9684decc...`) |
 | `CYCLE-20261227-SQMS` | `2026-12-27T06:53:54.772Z` | `meshery/meshery` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16126` | Yes (`fb562b53...`) |
 | `CYCLE-20261227-SS8X` | `2026-12-27T06:53:56.865Z` | `RustCrypto/hashes` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16127` | Yes (`cddc5278...`) |
+| `CYCLE-20261227-A3M7` | `2026-12-27T07:07:24.751Z` | `baidu/Unlimited-OCR` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-baidu-unlimited-ocr-learnings.md` | Yes (`95159d8c...`) |
+| `CYCLE-20261227-A5DH` | `2026-12-27T07:07:27.029Z` | `salvo-rs/salvo` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16128` | Yes (`26c02231...`) |

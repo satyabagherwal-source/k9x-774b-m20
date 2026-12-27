@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-27T06:54:12.377Z",
+  "last_updated": "2026-12-27T07:07:42.759Z",
   "total_records": 4881,
   "domains": {
     "A": {
@@ -13174,8 +13174,8 @@
       "title": "Technical Construction Intelligence: salvo-rs/salvo Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-salvo-rs-salvo-technical-construction-intelligence-salvo-rs-salvo-core-invariant.md",
       "repository": "salvo-rs/salvo",
-      "content_hash": "6c6728c39b35295c6ebe82eb264abef5175d53c27735e96967b7a4cf5ab7471a",
-      "created_at": "2026-12-22T01:25:35.528Z"
+      "content_hash": "a956c41ae800bcec391e70713578af37ba2a7ebf2f825460cc42fd75dce7f5b8",
+      "created_at": "2026-12-27T07:07:27.788Z"
     },
     "domain_intelligence-architecture-intelligence-zulip-zulip-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-zulip-zulip-core-invariants",
@@ -13201,8 +13201,8 @@
       "title": "Technical Construction Intelligence: salvo-rs-salvo-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-salvo-rs-salvo-learnings-technical-construction-intelligence-salvo-rs-salvo-lear.md",
       "repository": "salvo-rs-salvo-learnings",
-      "content_hash": "4c4301bf9e618adcfcfafa9a0ac9ad01f0ac026f8ac74393d88d8404dc031fa7",
-      "created_at": "2026-12-22T01:25:56.965Z"
+      "content_hash": "166f4a4863a556bf53303eaf4b76e9cf54aa14ddd29e8e720b315d8120023068",
+      "created_at": "2026-12-27T07:07:39.592Z"
     },
     "DOM-D-A812096F": {
       "record_id": "DOM-D-A812096F",
@@ -16502,8 +16502,8 @@
       "title": "Research & Knowledge Intelligence: baidu/Unlimited-OCR Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-baidu-unlimited-ocr-research-knowledge-intelligence-baidu-unlimited-ocr-core-.md",
       "repository": "baidu/Unlimited-OCR",
-      "content_hash": "efe12644d6ecfe03c74822bc61d95d1752eb95130654c0951d48d1771e1ffc7b",
-      "created_at": "2026-12-24T12:09:00.748Z"
+      "content_hash": "d93099fb72fac57e3d57eb95334781e642cb7c347173c31d96b28ad1f55d3c81",
+      "created_at": "2026-12-27T07:07:25.158Z"
     },
     "DOM-D-2A203D84": {
       "record_id": "DOM-D-2A203D84",
@@ -16553,8 +16553,8 @@
       "title": "Research & Knowledge Intelligence: hf-baidu-unlimited-ocr-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-baidu-unlimited-ocr-learnings-research-knowledge-intelligence-hf-baidu-unlimi.md",
       "repository": "hf-baidu-unlimited-ocr-learnings",
-      "content_hash": "940facbef75eb4a008ef096e677da9ba76576cea35b900fa504f6bab9f0579d5",
-      "created_at": "2026-12-24T12:09:18.691Z"
+      "content_hash": "7ca09d26e4c57b1bf89a31a4de4207ed966e4456a7d07b1b2946d0642ba6f256",
+      "created_at": "2026-12-27T07:07:40.937Z"
     },
     "domain_intelligence-research-knowledge-intelligence-aleph-alpha-kolibri-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-aleph-alpha-kolibri-1-core-invariants",
@@ -85977,8 +85977,8 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-zseven-w-openpencil-learnings-quality-verification-intelligence-zseven-w-openpen.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "73e598038a5ba92539cf922949d15e12e9342307eb65d6f57df3bd3a18ed8643",
-      "created_at": "2026-12-27T04:50:00.791Z"
+      "content_hash": "aa834f295560d122334285e3c5bbce0b80988363df60a00c340b9540cc69d266",
+      "created_at": "2026-12-27T07:07:42.759Z"
     },
     "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar": {
       "record_id": "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar",

@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-27T06:53:56.881Z",
-  "total_cycles_completed": 20776,
-  "total_learnings_persisted": 20776,
-  "total_rules_promoted": 17443,
+  "last_updated": "2026-12-27T07:07:27.044Z",
+  "total_cycles_completed": 20778,
+  "total_learnings_persisted": 20778,
+  "total_rules_promoted": 17444,
   "history": [
-    {
-      "timestamp": "2026-12-26T04:07:01.347Z",
-      "repository": "prometheus/prometheus",
-      "learningId": "learn-github-prometheus-prometheus",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-26T04:07:04.602Z",
-      "repository": "StarTrail-org/LEANN",
-      "learningId": "learn-github-startrail-org-leann",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-26T04:19:00.803Z",
       "repository": "fabio-rovai/open-ontologies",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-27T06:53:56.881Z",
       "repository": "RustCrypto/hashes",
       "learningId": "learn-github-rustcrypto-hashes",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-27T07:07:24.764Z",
+      "repository": "baidu/Unlimited-OCR",
+      "learningId": "learn-huggingface-baidu-unlimited-ocr",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-27T07:07:27.044Z",
+      "repository": "salvo-rs/salvo",
+      "learningId": "learn-github-salvo-rs-salvo",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

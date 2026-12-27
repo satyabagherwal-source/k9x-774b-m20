@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261224-DK4H",
-    "timestamp": "2026-12-24T16:10:57.953Z",
-    "repository": "open-ani/animeko",
-    "learningId": "learn-github-open-ani-animeko",
-    "contentHash": "ae07e76f60d8fd6bf6c55b8e85b06eb58ff16ff2f779710957ce5370a9d50004",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261224-DQTS",
-    "timestamp": "2026-12-24T16:11:06.640Z",
-    "repository": "GreptimeTeam/greptimedb",
-    "learningId": "learn-github-greptimeteam-greptimedb",
-    "contentHash": "a233c954cf6d4fe56e15a0727824a57cfaceb1390fd465defb30963de2519d0e",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261224-XE2R",
     "timestamp": "2026-12-24T16:26:23.235Z",
     "repository": "Qwen/Qwen3-VL-8B-Instruct",
@@ -7490,6 +7460,36 @@
     "repository": "RustCrypto/hashes",
     "learningId": "learn-github-rustcrypto-hashes",
     "contentHash": "cddc52786708f2587ea0aa3498898eb886b9bd067992c45371ac61e4410f16dd",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261227-A3M7",
+    "timestamp": "2026-12-27T07:07:24.751Z",
+    "repository": "baidu/Unlimited-OCR",
+    "learningId": "learn-huggingface-baidu-unlimited-ocr",
+    "contentHash": "95159d8caa53079618cad512f2f1f64c6f5b55b7f9fb7a5d5968e058887e0dcb",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261227-A5DH",
+    "timestamp": "2026-12-27T07:07:27.029Z",
+    "repository": "salvo-rs/salvo",
+    "learningId": "learn-github-salvo-rs-salvo",
+    "contentHash": "26c0223140ac333d9d5220cde16a7d5ee43781f1ed5ef2f5f84e0d64768fe6cf",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

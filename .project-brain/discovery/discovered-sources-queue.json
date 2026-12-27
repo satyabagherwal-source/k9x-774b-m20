@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-27T06:54:11.222Z",
+  "updated_at": "2026-12-27T07:07:38.475Z",
   "stats": {
-    "total_discovered": 23257,
+    "total_discovered": 23261,
     "approved_pending_harvest": 22126,
     "harvested_count": 0,
-    "rejected_count": 1131,
+    "rejected_count": 1135,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 22077,
+      "COMMUNITY_AND_EXPERT": 22081,
       "OFFICIAL_DOCUMENTATION": 694,
       "STANDARDS_AND_SPECIFICATIONS": 264,
       "ENGINEERING_BLOGS": 16,
@@ -503769,6 +503769,66 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rustcrypto-hashes-learnings.md",
         "fileName": "rustcrypto-hashes-learnings.md"
+      }
+    },
+    "SRC-5D79F65D9CCA": {
+      "id": "SRC-5D79F65D9CCA",
+      "url": "http://t.dev/api/item-%7Bi",
+      "title": "http://t.dev/api/item-%7Bi",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-27T07:07:37.335Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/salvo-rs-salvo-learnings.md",
+        "fileName": "salvo-rs-salvo-learnings.md"
+      }
+    },
+    "SRC-A75B22915E5A": {
+      "id": "SRC-A75B22915E5A",
+      "url": "http://site-999.dev/api",
+      "title": "http://site-999.dev/api",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-27T07:07:37.526Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/salvo-rs-salvo-learnings.md",
+        "fileName": "salvo-rs-salvo-learnings.md"
+      }
+    },
+    "SRC-B48C1635BD46": {
+      "id": "SRC-B48C1635BD46",
+      "url": "http://backend.example/api?key=a%2Fb",
+      "title": "http://backend.example/api?key=a%2Fb",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-27T07:07:38.263Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/salvo-rs-salvo-learnings.md",
+        "fileName": "salvo-rs-salvo-learnings.md"
+      }
+    },
+    "SRC-87C6CBBF1395": {
+      "id": "SRC-87C6CBBF1395",
+      "url": "http://local.example/items%7Bsuffix",
+      "title": "http://local.example/items%7Bsuffix",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-27T07:07:38.475Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/salvo-rs-salvo-learnings.md",
+        "fileName": "salvo-rs-salvo-learnings.md"
       }
     }
   }

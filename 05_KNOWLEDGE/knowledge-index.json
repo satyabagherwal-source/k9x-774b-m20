@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-27T06:54:12.799Z",
+  "last_updated": "2026-12-27T07:07:43.077Z",
   "total_verified_learnings": 9428,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 41526,
+  "total_items": 41529,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "70d8b7f4c230a73d392371c7a962666da3e8ffda1ae9becd16eb80209a220209",
+      "content_hash": "bf58742b067996db1702a37b5b04e2bb20fc5f5a1bc38246424105bac052418a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-27T04:50:01.151Z"
+      "persisted_at": "2026-12-27T07:07:43.077Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -216989,8 +216989,8 @@
       "slug": "salvo-rs-salvo",
       "platform": "github",
       "source_url": "https://github.com/salvo-rs/salvo",
-      "source_version": "c57e9e49",
-      "content_hash": "99f22dbac689e0eb6fee82ccd578fd219afb57f3b3ae1369a3ec03d3e07d4662",
+      "source_version": "905b16c8",
+      "content_hash": "26c0223140ac333d9d5220cde16a7d5ee43781f1ed5ef2f5f84e0d64768fe6cf",
       "dossier_path": "07_PROJECT_LEARNING/salvo-rs-salvo-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/salvo-rs-salvo-learnings.md",
       "promoted_rules": [
@@ -217048,6 +217048,11 @@
           "number": 15371,
           "title": "merge HeaderInner into HeaderValueInner",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16128,
+          "title": "discard untrusted forwarding headers before proxying",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -217055,7 +217060,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-22T01:25:33.945Z",
+      "verified_at": "2026-12-27T07:07:26.575Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -217083,10 +217088,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-salvo-rs-salvo-technical-construction-intelligence-salvo-rs-salvo-core-invariant.md",
       "title": "Technical Construction Intelligence: salvo-rs/salvo Core Invariants",
       "repository": "salvo-rs/salvo",
-      "source_version": "c57e9e49",
-      "content_hash": "6c6728c39b35295c6ebe82eb264abef5175d53c27735e96967b7a4cf5ab7471a",
+      "source_version": "905b16c8",
+      "content_hash": "a956c41ae800bcec391e70713578af37ba2a7ebf2f825460cc42fd75dce7f5b8",
       "domain_letter": "H",
-      "persisted_at": "2026-12-22T01:25:35.528Z"
+      "persisted_at": "2026-12-27T07:07:27.788Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-salvo-rs-salvo": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-salvo-rs-salvo",
@@ -217095,10 +217100,10 @@
       "relative_path": "12_DECISIONS/ADR-salvo-rs-salvo-adr-subsystem-boundary-modular-decoupling-in-salvo-rs-salvo.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in salvo-rs/salvo",
       "repository": "salvo-rs/salvo",
-      "source_version": "c57e9e49",
-      "content_hash": "daf7f359a08832420ebd7c674c54470923ede926faad91c564bba2b52e9b8fb7",
+      "source_version": "905b16c8",
+      "content_hash": "89c98dd639acefa96435e4aca0c752a96e05fb2d8c14bb722fde631721b019cb",
       "domain_letter": "H",
-      "persisted_at": "2026-12-22T01:25:35.938Z"
+      "persisted_at": "2026-12-27T07:07:28.104Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-salvo-rs-salvo": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-salvo-rs-salvo",
@@ -217107,10 +217112,10 @@
       "relative_path": "08_VERIFICATION/salvo-rs-salvo-verification-protocol-empirical-defect-shield-for-salvo-rs-salvo.md",
       "title": "Verification Protocol: Empirical Defect Shield for salvo-rs/salvo",
       "repository": "salvo-rs/salvo",
-      "source_version": "c57e9e49",
-      "content_hash": "19bb2f530c100bed6c58a25d1091d2a3b8366c9d97a0b75ebf2f361e83922101",
+      "source_version": "905b16c8",
+      "content_hash": "e03b0e89d7eb105461bdcdb8527ecd1b42f69c924fec53a03900133d68edccd4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T01:25:36.298Z"
+      "persisted_at": "2026-12-27T07:07:28.386Z"
     },
     "learn-github-zulip-zulip": {
       "learning_id": "learn-github-zulip-zulip",
@@ -217481,9 +217486,9 @@
       "title": "Technical Construction Intelligence: salvo-rs-salvo-learnings Core Invariants",
       "repository": "salvo-rs-salvo-learnings",
       "source_version": "HEAD",
-      "content_hash": "4c4301bf9e618adcfcfafa9a0ac9ad01f0ac026f8ac74393d88d8404dc031fa7",
+      "content_hash": "166f4a4863a556bf53303eaf4b76e9cf54aa14ddd29e8e720b315d8120023068",
       "domain_letter": "H",
-      "persisted_at": "2026-12-22T01:25:56.965Z"
+      "persisted_at": "2026-12-27T07:07:39.592Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-salvo-rs-salvo-learnings": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-salvo-rs-salvo-learnings",
@@ -217493,9 +217498,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in salvo-rs-salvo-learnings",
       "repository": "salvo-rs-salvo-learnings",
       "source_version": "HEAD",
-      "content_hash": "d019463e5a47f3d61b0146b4632af9d391c992fdf72185edcf5c460e9ba44d28",
+      "content_hash": "088c7ae0e236bbd1dc54a16e78db1d27cd9d31eadf4031ceccee4f63771d6594",
       "domain_letter": "H",
-      "persisted_at": "2026-12-22T01:25:57.366Z"
+      "persisted_at": "2026-12-27T07:07:39.894Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-salvo-rs-salvo-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-salvo-rs-salvo-learnings",
@@ -217505,9 +217510,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for salvo-rs-salvo-learnings",
       "repository": "salvo-rs-salvo-learnings",
       "source_version": "HEAD",
-      "content_hash": "553b555579e78ac7cb58851a95ab40d8d5771054941c6067b2259bc602002851",
+      "content_hash": "da40736cf62d42a88ec909556322411ee965bebee386946940201244340bdc82",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T01:25:57.710Z"
+      "persisted_at": "2026-12-27T07:07:40.163Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-cloudflare-clef-flash-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-cloudflare-clef-flash-learnings-core-invarian",
@@ -233980,7 +233985,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/baidu/Unlimited-OCR",
       "source_version": "hf-baidu-unlimited-ocr",
-      "content_hash": "2bb853fe5d257f24f45fa356ad7310b067c87de614f409ee52442e0f20b561c0",
+      "content_hash": "95159d8caa53079618cad512f2f1f64c6f5b55b7f9fb7a5d5968e058887e0dcb",
       "dossier_path": "07_PROJECT_LEARNING/hf-baidu-unlimited-ocr-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-baidu-unlimited-ocr-learnings.md",
       "promoted_rules": [],
@@ -233989,7 +233994,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-24T12:08:59.716Z",
+      "verified_at": "2026-12-27T07:07:24.330Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -234006,9 +234011,9 @@
       "title": "Research & Knowledge Intelligence: baidu/Unlimited-OCR Core Invariants",
       "repository": "baidu/Unlimited-OCR",
       "source_version": "hf-baidu-unlimited-ocr",
-      "content_hash": "efe12644d6ecfe03c74822bc61d95d1752eb95130654c0951d48d1771e1ffc7b",
+      "content_hash": "d93099fb72fac57e3d57eb95334781e642cb7c347173c31d96b28ad1f55d3c81",
       "domain_letter": "D",
-      "persisted_at": "2026-12-24T12:09:00.748Z"
+      "persisted_at": "2026-12-27T07:07:25.158Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-baidu-unlimited-ocr-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-baidu-unlimited-ocr-learnings-core-invariants",
@@ -234018,9 +234023,9 @@
       "title": "Research & Knowledge Intelligence: hf-baidu-unlimited-ocr-learnings Core Invariants",
       "repository": "hf-baidu-unlimited-ocr-learnings",
       "source_version": "HEAD",
-      "content_hash": "940facbef75eb4a008ef096e677da9ba76576cea35b900fa504f6bab9f0579d5",
+      "content_hash": "7ca09d26e4c57b1bf89a31a4de4207ed966e4456a7d07b1b2946d0642ba6f256",
       "domain_letter": "D",
-      "persisted_at": "2026-12-24T12:09:18.691Z"
+      "persisted_at": "2026-12-27T07:07:40.937Z"
     },
     "learn-huggingface-aleph-alpha-kolibri-1": {
       "learning_id": "learn-huggingface-aleph-alpha-kolibri-1",
@@ -570423,9 +570428,9 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "73e598038a5ba92539cf922949d15e12e9342307eb65d6f57df3bd3a18ed8643",
+      "content_hash": "aa834f295560d122334285e3c5bbce0b80988363df60a00c340b9540cc69d266",
       "domain_letter": "K",
-      "persisted_at": "2026-12-27T04:50:00.791Z"
+      "persisted_at": "2026-12-27T07:07:42.759Z"
     },
     "candidate_directive-dev-__rt-throttle": {
       "item_id": "candidate_directive-dev-__rt-throttle",
@@ -584785,13 +584790,13 @@
       "item_id": "candidate_directive-panels-show-and-drag-the-layer-panel-s-scrollbars",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-DE7F-panels-show-and-drag-the-layer-panel-s-scrollbars.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-AH8H-panels-show-and-drag-the-layer-panel-s-scrollbars.md",
       "title": "panels): show and drag the layer panel's scrollbars",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "62f03d4fc9b91902952f1a5b5da726a1de2c4f79e0c3c06db402c07e1709be13",
+      "content_hash": "e5a97b9497d38364c49c622df3c99559cd619ccea923a5395521d69b83777a53",
       "domain_letter": "K",
-      "persisted_at": "2026-12-27T04:50:00.364Z"
+      "persisted_at": "2026-12-27T07:07:42.402Z"
     },
     "rule-16117": {
       "learning_id": "rule-16117",
@@ -585193,6 +585198,44 @@
       "content_hash": "31579cff30f3577dc9a326aab9f80ed9147d379400a68225d97021379ae53bc3",
       "domain_letter": "G",
       "persisted_at": "2026-12-27T06:54:11.902Z"
+    },
+    "rule-16128": {
+      "learning_id": "rule-16128",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16128,
+      "title": "discard untrusted forwarding headers before proxying",
+      "source_url": "https://github.com/salvo-rs/salvo",
+      "source_version": "905b16c8",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-27T07:07:26.575Z"
+    },
+    "candidate_directive-discard-untrusted-forwarding-headers-before-proxying": {
+      "item_id": "candidate_directive-discard-untrusted-forwarding-headers-before-proxying",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-A5OR-discard-untrusted-forwarding-headers-before-proxying.md",
+      "title": "discard untrusted forwarding headers before proxying",
+      "repository": "salvo-rs/salvo",
+      "source_version": "905b16c8",
+      "content_hash": "3341f1d73048a4bb868dafd0bb2418aa3ab54ac5136ebe15e9a1e233c3b7b95c",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-27T07:07:27.437Z"
+    },
+    "candidate_directive-proxy-discard-untrusted-forwarding-headers-before-proxying": {
+      "item_id": "candidate_directive-proxy-discard-untrusted-forwarding-headers-before-proxying",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-AESB-proxy-discard-untrusted-forwarding-headers-before-proxying.md",
+      "title": "proxy): discard untrusted forwarding headers before proxying",
+      "repository": "salvo-rs-salvo-learnings",
+      "source_version": "HEAD",
+      "content_hash": "d3dbbacaadeae9087492ae1b129506662a5250e7b99347b55e76306858d44c72",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-27T07:07:39.229Z"
     }
   },
   "ai-builder-brain": {

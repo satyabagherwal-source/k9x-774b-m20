@@ -66,8 +66,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-27T06:54:01.246Z",
-    "lastVerified": "2026-12-27T06:54:01.246Z",
+    "lastChecked": "2026-12-27T07:07:36.225Z",
+    "lastVerified": "2026-12-27T07:07:36.225Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -208,9 +208,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-27T06:06:09.538Z",
+    "lastChecked": "2026-12-27T07:07:36.219Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-27T06:06:09.538Z"
+    "lastVerified": "2026-12-27T07:07:36.219Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -1197,9 +1197,9 @@
   "build-trust-ockam": {
     "name": "ockam",
     "officialUrl": "https://github.com/build-trust/ockam",
-    "lastChecked": "2026-12-26T23:49:08.167Z",
+    "lastChecked": "2026-12-27T07:07:31.420Z",
     "revisionIdentifier": "0435d8d7",
-    "lastVerified": "2026-12-26T23:49:08.167Z"
+    "lastVerified": "2026-12-27T07:07:31.420Z"
   },
   "valeriansaliou-sonic": {
     "name": "sonic",
@@ -4476,5 +4476,60 @@
     "lastChecked": "2026-12-27T06:53:51.741Z",
     "revisionIdentifier": "193aef90",
     "lastVerified": "2026-12-27T06:53:51.741Z"
+  },
+  "salvo-rs-salvo": {
+    "name": "salvo-rs/salvo",
+    "officialUrl": "https://github.com/salvo-rs/salvo",
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-27T07:07:25.047Z",
+    "lastVerified": "2026-12-27T07:07:25.047Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-salvo-rs-salvo",
+    "contentHash": "26c0223140ac333d9d5220cde16a7d5ee43781f1ed5ef2f5f84e0d64768fe6cf",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 24,
+    "closedIssuesCount": 1,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-baidu-unlimited-ocr": {
+    "name": "baidu/Unlimited-OCR",
+    "officialUrl": "https://huggingface.co/baidu/Unlimited-OCR",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-27T07:07:23.751Z",
+    "lastVerified": "2026-12-27T07:07:23.751Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-baidu-unlimited-ocr",
+    "contentHash": "95159d8caa53079618cad512f2f1f64c6f5b55b7f9fb7a5d5968e058887e0dcb",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "benoitvallon-react-native-nw-react-calculator": {
+    "name": "react-native-nw-react-calculator",
+    "officialUrl": "https://github.com/benoitvallon/react-native-nw-react-calculator",
+    "lastChecked": "2026-12-27T07:07:26.392Z",
+    "revisionIdentifier": "4f9628fa",
+    "lastVerified": "2026-12-27T07:07:26.392Z"
+  },
+  "bridgecrewio-checkov": {
+    "name": "checkov",
+    "officialUrl": "https://github.com/bridgecrewio/checkov",
+    "lastChecked": "2026-12-27T07:07:28.916Z",
+    "revisionIdentifier": "abaf2cee",
+    "lastVerified": "2026-12-27T07:07:28.916Z"
+  },
+  "etcd-io-etcd": {
+    "name": "etcd",
+    "officialUrl": "https://github.com/etcd-io/etcd",
+    "lastChecked": "2026-12-27T07:07:33.727Z",
+    "revisionIdentifier": "f85a0b35",
+    "lastVerified": "2026-12-27T07:07:33.727Z"
   }
 }

@@ -22184,3 +22184,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-deepseek-ai-deepseek-v3` | `https://huggingface.co/deepseek-ai/DeepSeek-V3` | `hf-deepsee` | Multi-dimensional audit evidence | 2026-12-27T06:53:43.211Z |
 | `learn-github-meshery-meshery` | `https://github.com/meshery/meshery` | `343efd96` | Multi-dimensional audit evidence | 2026-12-27T06:53:54.778Z |
 | `learn-github-rustcrypto-hashes` | `https://github.com/RustCrypto/hashes` | `894cab35` | Multi-dimensional audit evidence | 2026-12-27T06:53:56.872Z |
+| `learn-huggingface-baidu-unlimited-ocr` | `https://huggingface.co/baidu/Unlimited-OCR` | `hf-baidu-u` | Multi-dimensional audit evidence | 2026-12-27T07:07:24.758Z |
+| `learn-github-salvo-rs-salvo` | `https://github.com/salvo-rs/salvo` | `905b16c8` | Multi-dimensional audit evidence | 2026-12-27T07:07:27.038Z |

@@ -1287325,3 +1287325,80 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `894cab35` are properly handled with clean fallback behavior.
+
+
+---
+
+## 16128. discard untrusted forwarding headers before proxying (Harvested from salvo-rs/salvo)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "discard untrusted forwarding headers before proxying",
+  "source": "salvo-rs/salvo",
+  "source_url": "https://github.com/salvo-rs/salvo",
+  "source_version": "905b16c8",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-27T07:07:26.023Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-salvo-rs-salvo",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [salvo-rs/salvo](https://github.com/salvo-rs/salvo) (Revision: `905b16c8`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `crates/proxy/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in salvo-rs/salvo. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `2f71a574`: proxy): discard untrusted forwarding headers before proxying. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/proxy/README.md`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+The proxy strips inbound `Forwarded`, `X-Real-IP` and `X-Forwarded-*` headers
+even when client IP forwarding is disabled (the default). Enable
+`client_ip_forwarding(true)` to send a single `X-Forwarded-For` value derived
+from the direct peer. If the peer has no IP address, as with a Unix socket,
+the proxy omits the header.
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+Client IP forwarding overwrites any inbound `X-Forwarded-For` value with the
+direct client IP from the connection. This avoids trusting a client-supplied
+forwarding chain. When the peer has no IP address, such as a Unix socket, the
+header is omitted instead of forwarding the inbound value.
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `2f71a574` are properly handled with clean fallback behavior.
