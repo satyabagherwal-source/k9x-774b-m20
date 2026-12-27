@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-27T19:45:42.121Z",
-  "total_records": 4902,
+  "last_updated": "2026-12-27T20:04:31.109Z",
+  "total_records": 4904,
   "domains": {
     "A": {
       "total": 62,
@@ -152,7 +152,7 @@
       ]
     },
     "D": {
-      "total": 1567,
+      "total": 1568,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1720,7 +1720,8 @@
         "domain_intelligence-research-knowledge-intelligence-pimalaya-himalaya-core-invariants",
         "domain_intelligence-research-knowledge-intelligence-pimalaya-himalaya-learnings-core-invariants",
         "domain_intelligence-research-knowledge-intelligence-xiaochangxu-avbox-core-invariants",
-        "domain_intelligence-research-knowledge-intelligence-xiaochangxu-avbox-learnings-core-invariants"
+        "domain_intelligence-research-knowledge-intelligence-xiaochangxu-avbox-learnings-core-invariants",
+        "DOM-D-C1BB1715"
       ]
     },
     "E": {
@@ -4043,7 +4044,7 @@
       ]
     },
     "I": {
-      "total": 292,
+      "total": 293,
       "record_ids": [
         "DOM-I-16F011E5",
         "DOM-I-BF0A22A6",
@@ -4336,7 +4337,8 @@
         "domain_intelligence-content-information-intelligence-karakeep-app-karakeep-core-invariants",
         "domain_intelligence-content-information-intelligence-karakeep-app-karakeep-learnings-core-invariants",
         "domain_intelligence-content-information-intelligence-authelia-authelia-core-invariants",
-        "domain_intelligence-content-information-intelligence-authelia-authelia-learnings-core-invariants"
+        "domain_intelligence-content-information-intelligence-authelia-authelia-learnings-core-invariants",
+        "DOM-I-DB272CA8"
       ]
     },
     "J": {
@@ -18665,8 +18667,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "b05acf44f9f75137df8ed8c8ee522415e5edee067154c1fcde43eba627ad7b4e",
-      "created_at": "2026-12-27T18:57:31.123Z"
+      "content_hash": "471257e50a58236c24df8c358bcbb0078da5352aa9d3db0249f35d02b7109c8a",
+      "created_at": "2026-12-27T20:02:50.831Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -18725,8 +18727,8 @@
       "title": "Technical Construction Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-learnings-technical-construction-intelligence-nucleoidai-nuc.md",
       "repository": "nucleoidai-nucleoid-learnings",
-      "content_hash": "519ddfd4c54aa9cddb70d1469768c0a7199e2da421702591b2d5aa51e21ad82d",
-      "created_at": "2026-12-27T18:57:41.109Z"
+      "content_hash": "673d1376b237a72baa9499864c0275fc95515a0034d226a67d853683af3860bb",
+      "created_at": "2026-12-27T20:04:31.109Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp",
@@ -19472,8 +19474,8 @@
       "title": "Research & Knowledge Intelligence: autotrust/AutoTrust-Decider-Pro-Vision-27B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-autotrust-jev-27b-vl-research-knowledge-intelligence-autotrust-autotrust-deci.md",
       "repository": "autotrust/AutoTrust-Decider-Pro-Vision-27B",
-      "content_hash": "ea8d0437f937abf0f4df35de7e4b7184b7f5a7a39038c2ed892507977aa6ed8a",
-      "created_at": "2026-12-24T20:39:26.989Z"
+      "content_hash": "4c67ea958aa3cad836ed39a196b1a094b89d7b74af7123c3ae461db9ee04a46c",
+      "created_at": "2026-12-27T20:02:33.898Z"
     },
     "domain_intelligence-technical-construction-intelligence-tokio-rs-tokio-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-tokio-rs-tokio-learnings-core-invariants",
@@ -19532,8 +19534,8 @@
       "title": "Research & Knowledge Intelligence: hf-autotrust-jev-27b-vl-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-autotrust-jev-27b-vl-learnings-research-knowledge-intelligence-hf-autotrust-j.md",
       "repository": "hf-autotrust-jev-27b-vl-learnings",
-      "content_hash": "e8d85decbe5f17084186f8de717a4f00f0a1a1a0cdbdccc5ee2de2bface7e4e8",
-      "created_at": "2026-12-24T20:39:41.360Z"
+      "content_hash": "74e444ffb36c47f5a68963383c0cf6459509651c0620cf16d83e432fdc8d5cc7",
+      "created_at": "2026-12-27T20:02:55.160Z"
     },
     "domain_intelligence-technical-construction-intelligence-starrocks-starrocks-learnings-core-invariant": {
       "record_id": "domain_intelligence-technical-construction-intelligence-starrocks-starrocks-learnings-core-invariant",
@@ -25246,8 +25248,8 @@
       "title": "Architecture Intelligence: fabio-rovai/open-ontologies Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-fabio-rovai-open-ontologies-architecture-intelligence-fabio-rovai-open-ontologie.md",
       "repository": "fabio-rovai/open-ontologies",
-      "content_hash": "baa2f7f5ecbee23a3f1b011b16930f4877cc950fef9cb974ca9d830cd9f8f8b5",
-      "created_at": "2026-12-26T04:19:01.578Z"
+      "content_hash": "f2e180fa41afc7ac18e81be7b6d7ef82bf121aa2e39d2327dd2357abe05af1c1",
+      "created_at": "2026-12-27T20:02:44.933Z"
     },
     "DOM-D-5FCF2E96": {
       "record_id": "DOM-D-5FCF2E96",
@@ -25306,8 +25308,8 @@
       "title": "Architecture Intelligence: fabio-rovai-open-ontologies-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-fabio-rovai-open-ontologies-learnings-architecture-intelligence-fabio-rovai-open.md",
       "repository": "fabio-rovai-open-ontologies-learnings",
-      "content_hash": "600c0696621b1af9db3372f5f01243261de2b2dbe14ae7968aa263aa76db33d7",
-      "created_at": "2026-12-26T04:19:15.798Z"
+      "content_hash": "fac92b83af0003c3b36b21100564123e252d273a23eef46f6a719d1ff60ab476",
+      "created_at": "2026-12-27T20:03:39.597Z"
     },
     "domain_intelligence-research-knowledge-intelligence-cactus-compute-mirage-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-cactus-compute-mirage-core-invariants",
@@ -89221,6 +89223,90 @@
       "repository": "chrispybacon-dev-dockflare-learnings",
       "content_hash": "82d995cc1f6276502dbd444010359d9393b3e6e1d7591088d7175e0ac3157009",
       "created_at": "2026-12-27T17:14:54.007Z"
+    },
+    "DOM-I-DB272CA8": {
+      "record_id": "DOM-I-DB272CA8",
+      "domain_letter": "I",
+      "domain_id": "content_information",
+      "domain_name": "Content & Information Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "I",
+          "id": "content_information",
+          "name": "Content & Information Intelligence"
+        }
+      ],
+      "title": "The crate description, the contributing guide and the Python README call the rea",
+      "content": "When implementing operations in `CONTRIBUTING.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in fabio-rovai/open-ontologies. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "46023db7d338403ac65870f0b1b85964dcd63331af10674c2d1db8477fdc7033",
+      "summary": "Prevents defects observed in production commit `64ed5f61`: The crate description, the contributing guide and the Python README call the reas -> When implementing operations in `CONTRIBUTING.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/c",
+      "provenance": {
+        "source_uri": "project://fabio-rovai-open-ontologies/fabio-rovai-open-ontologies-learnings.md",
+        "source_version": "7805bf34",
+        "observed_at": "2026-12-27T20:02:41.468Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (fabio-rovai-open-ontologies)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of fabio-rovai-open-ontologies"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "I"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.64,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-27T20:03:36.144Z"
+    },
+    "DOM-D-C1BB1715": {
+      "record_id": "DOM-D-C1BB1715",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): NucleoidAI/Nucleoid",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  \n> **Source**: github ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  \n> **Source Version**: `e8481f42`  \n> **License**: Apache-2.0  \n> **Synthesized By**: zero-clone-struct",
+      "content_hash": "df7c2178e05f898e78c79552050ee63c2cf252c3d7076eafa0bca10a3ff4f300",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  \n> **Source**: github ([https://github.com/Nucleo -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  \n> **Source**: github ([https://github.com/Nucleo",
+      "provenance": {
+        "source_uri": "project://nucleoidai-nucleoid/nucleoidai-nucleoid-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-27T20:03:40.500Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (nucleoidai-nucleoid)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of nucleoidai-nucleoid"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-27T20:04:28.284Z"
     }
   }
 }

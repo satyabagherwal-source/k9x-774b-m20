@@ -22269,3 +22269,8 @@ Every entry in this ledger must capture:
 | `learn-github-topgrade-rs-topgrade` | `https://github.com/topgrade-rs/topgrade` | `6c896780` | Multi-dimensional audit evidence | 2026-12-27T19:45:20.563Z |
 | `learn-github-prometheus-prometheus` | `https://github.com/prometheus/prometheus` | `af9983c9` | Multi-dimensional audit evidence | 2026-12-27T19:45:28.271Z |
 | `learn-github-clickhouse-clickhouse` | `https://github.com/ClickHouse/ClickHouse` | `d6938504` | Multi-dimensional audit evidence | 2026-12-27T19:45:34.569Z |
+| `learn-huggingface-autotrust-jev-27b-vl` | `https://huggingface.co/autotrust/JEV-27B-VL` | `hf-autotru` | Multi-dimensional audit evidence | 2026-12-27T20:02:33.295Z |
+| `learn-github-fabio-rovai-open-ontologies` | `https://github.com/fabio-rovai/open-ontologies` | `7805bf34` | Multi-dimensional audit evidence | 2026-12-27T20:02:43.837Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `e8481f42` | Multi-dimensional audit evidence | 2026-12-27T20:02:50.279Z |
+| `learn-dom-i-db272ca8` | `project://fabio-rovai-open-ontologies` | `7805bf34` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/fabio-rovai-open-ontologies-learnings.md` | 2026-12-27T20:03:36.239Z |
+| `learn-dom-d-c1bb1715` | `project://nucleoidai-nucleoid` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md` | 2026-12-27T20:04:28.371Z |

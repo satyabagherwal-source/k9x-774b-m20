@@ -2,15 +2,15 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-27T19:29:07.567Z",
+  "updated_at": "2026-12-27T20:03:38.297Z",
   "stats": {
-    "total_discovered": 23336,
-    "approved_pending_harvest": 22197,
+    "total_discovered": 23340,
+    "approved_pending_harvest": 22198,
     "harvested_count": 0,
-    "rejected_count": 1139,
+    "rejected_count": 1142,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 22151,
-      "OFFICIAL_DOCUMENTATION": 694,
+      "COMMUNITY_AND_EXPERT": 22154,
+      "OFFICIAL_DOCUMENTATION": 695,
       "STANDARDS_AND_SPECIFICATIONS": 269,
       "ENGINEERING_BLOGS": 16,
       "SECURITY_ADVISORIES": 182,
@@ -505451,6 +505451,73 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/domcyrus-rustnet-learnings.md",
         "fileName": "domcyrus-rustnet-learnings.md"
+      }
+    },
+    "SRC-6FC0CAF37A21": {
+      "id": "SRC-6FC0CAF37A21",
+      "url": "http://a.example/X",
+      "title": "http://a.example/X",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-27T20:03:37.115Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/fabio-rovai-open-ontologies-learnings.md",
+        "fileName": "fabio-rovai-open-ontologies-learnings.md"
+      }
+    },
+    "SRC-217D0FE600A6": {
+      "id": "SRC-217D0FE600A6",
+      "url": "http://b.example/Y",
+      "title": "http://b.example/Y",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-27T20:03:37.414Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/fabio-rovai-open-ontologies-learnings.md",
+        "fileName": "fabio-rovai-open-ontologies-learnings.md"
+      }
+    },
+    "SRC-9FC5E612E9B5": {
+      "id": "SRC-9FC5E612E9B5",
+      "url": "http://example.org/scaffold-repro",
+      "title": "http://example.org/scaffold-repro",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-27T20:03:37.722Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/fabio-rovai-open-ontologies-learnings.md",
+        "fileName": "fabio-rovai-open-ontologies-learnings.md"
+      }
+    },
+    "SRC-981B630DB05D": {
+      "id": "SRC-981B630DB05D",
+      "url": "https://docs.rs/open-ontologies",
+      "title": "https://docs.rs/open-ontologies",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "OFFICIAL_DOCUMENTATION",
+      "authorityTier": "AUTHORITATIVE_DOC",
+      "trustScore": 0.92,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-27T20:03:38.297Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/fabio-rovai-open-ontologies-learnings.md",
+        "fileName": "fabio-rovai-open-ontologies-learnings.md"
       }
     }
   }

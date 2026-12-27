@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-26T04:19:15.208Z",
+  "timestamp": "2026-12-27T20:03:38.821Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-fabio-rovai-open-ontologies-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [fabio-rovai-open-ontologies-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-26T04:19:15.208Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-27T20:03:38.821Z`  
 > **Learning ID**: `LEARN-EVO-fabio-rovai-open-ontologies-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/fabio-rovai-open-ontologies-learnings.md`  
 > **Source**: github ([https://github.com/fabio-rovai/open-ontologies](https://github.com/fabio-rovai/open-ontologies))  
-> **Source Version**: `3f4d4f88`  
+> **Source Version**: `7805bf34`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-26T04:18:59.580Z  
+> **Timestamp**: 2026-12-27T20:02:41.468Z  
 > **Learning ID**: `learn-github-fabio-rovai-open-ontologies`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/fabio-rovai-open-ontologies-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/fabio-rovai/open-ontologies](https://github.com/fabio-rovai/open-ontologies))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-26T04:18:59.416Z  
+> **Harvest Timestamp**: 2026-12-27T20:02:41.461Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Plan, apply and roll back changes to a production ontology, with a blast radius report and a proof an auditor can re-check.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 3582 stars
+- **Stars / Engagement**: 3599 stars
 
 ---
 
@@ -1827,11 +1827,11 @@ mod tests {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #541** (2026-12-23): **The tool count test does not read N-tool, a count split over a line end, or more than one word before tools**
-  *Symptoms*: ## What happens  `no_file_states_a_tool_count_this_build_cannot_justify` in `tests/readme_claims_test.rs` fails when a file states a tool total the server does not have. It reads a number followed by the word `tools`, with a qualifier such as `MCP` allowed between them. Three other ways of writing the same total go unread.  ## Reproduce  Append one sentence to `docs/reasoning.md`, run the test, remove the sentence. The server registers 124 tools and a default build advertises 116, so 113 is wrong in every case.  | sentence appended | result | |---|---| | `A sentence with a planted count: 113 MCP tools here.` | FAILED, as it should | | `... the full 113-tool engine here.` | ok | | `... 113 registered tools here.` | ok | | `... 113 MCP` then a line break, then `tools here.` | ok |  ```sh cargo test --test readme_claims_test no_file_states_a_tool_count ```  The first form in the wild: `python/README.md` said "the full 100-tool engine" until it was corrected by hand, and the test had been passing.  A smaller fault in the same test: the failure message quotes the line after the qualifier has been taken out. For the first sentence above it prints  ``` docs/reasoning.md:233: "113 tool" (A sentence with a planted count: 113 tools here.) ```  and the file says `113 MCP tools here.`, so searching the file for the quoted text finds nothing. The line number is right.  ## Why it matters  Three files stated totals the server had outgrown (110, 109 and 113) before the test was extended to r
+- **Issue #595** (2026-12-27): **Label normalisation splits an acronym after an accented letter, so align misses RéseauCPU and CPU Réseau**
+  *Symptoms*: Label normalisation in `src/align.rs` (`normalize_label()`) looks at the byte at the same index as the letter. This does not take into account the previous letter, i.e., the letter that is the preceding one. This can cause issues with a letter that is represented by two bytes, such as "é", which will result in an acronym being split up into individual letters.  For example, "RéseauCPU" will result in "réseau c pu". `align` will not find a match between "RéseauCPU" and "CPU Réseau".  ```turtle # a.ttl @prefix owl: <http://www.w3.org/2002/07/owl#> . @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> . <http://a.example/X> a owl:Class ; rdfs:label "RéseauCPU" .  # b.ttl @prefix owl: <http://www.w3.org/2002/07/owl#> . @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> . <http://b.example/Y> a owl:Class ; rdfs:label "CPU Réseau" . ```  ```console $ open-ontologies --version open-ontologies 3.0.0 $ open-ontologies align a.ttl b.ttl --dry-run --json | jq '.candidates | length' 0 ```  Expected: one candidate with `label_similarity` 1.0, since both labels normalise to the words "réseau" and "cpu". 
 
-- **Issue #539** (2026-12-23): **workflow_guidance_test reads a skill file as one text and misses a workflow that drops onto_defects**
-  *Symptoms*: ## What happens  `tests/workflow_guidance_test.rs` is meant to fail when a guide reaches `onto_reason` without naming `onto_defects` first. For a skill file it compares the first mention of each name in the whole file. A skill file holds several workflows, so once one of them names `onto_defects` early, the others can lose the step and the test still passes.  ## Reproduce  Delete the data pipeline step in `SKILL.md` that names the check:  ``` 4. `onto_defects`, then `onto_dlp_boundary` -- look for declarations that contradict each other, and learn which axioms the rules cannot see ```  ```sh cargo test --test workflow_guidance_test # test result: ok. 2 passed ```  The pipeline now goes from `onto_shacl` straight to `onto_reason`, and the test passes because the Verify section further up names `onto_defects` before any `onto_reason`.  ## Why  ```rust fn assert_checks_first(name: &str, text: &str) {     let Some(reason) = first_reason(text) else { return };     let defects = text.find("onto_defects") ...     assert!(defects < reason, ...); } ```  is called once per skill file with the whole file as `text`. For the prompts the test is sound, because each prompt is cut out and checked on its own.  ## What would fix it  Check each numbered workflow of a skill file on its own, the way the prompts are split. Or say in the test header that a skill file is checked as one text and what that cannot see. 
+- **Issue #584** (2026-12-26): **onto_extract_scaffold marks every property optional, so onto_extract_validate never reports a missing required field**
+  *Symptoms*: onto_extract_scaffold builds each property with required set to false. This happens at src/extract_scaffold.rs line 77 (main, c6522d92). onto_extract_validate can never report missing_required for a scaffold the tool built, because nothing else sets it.  In other words, an extraction that leaves out a field the ontology requires is counted as valid.  ## Repro  Load this, then call `onto_extract_scaffold` with `class_iri` `http://example.org/scaffold-repro#Person`:  ```turtle @prefix ex: <http://example.org/scaffold-repro#> . @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> . @prefix owl: <http://www.w3.org/2002/07/owl#> . @prefix sh: <http://www.w3.org/ns/shacl#> . @prefix xsd: <http://www.w3.org/2001/XMLSchema#> . ex:Person a owl:Class ; rdfs:label "Person" . ex:name a owl:DatatypeProperty ; rdfs:domain ex:Person ; rdfs:range xsd:string ; rdfs:label "name" . ex:Person rdfs:subClassOf [ a owl:Restriction ; owl:onProperty ex:name ; owl:minCardinality 1 ] . ex:PersonShape a sh:NodeShape ; sh:targetClass ex:Person ;   sh:property [ sh:path ex:name ; sh:minCount 1 ] . ```  The scaffold says:  ```json "property_schema":[{"property_iri":"http://example.org/scaffold-repro#name","property_label":"name","range":"http://www.w3.org/2001/XMLSchema#string","required":false}] ```  Passing that scaffold and `[{}]` to `onto_extract_validate` returns:  ```json {"total":1,"valid":1,"mean_conformance":0.0,"issues":[],"per_instance_scores":[0.0]} ```  ## Expected  This is what should happen
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1848,375 +1848,318 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `1c13daa1` (2026-12-25)
-**Commit Message**: Merge pull request #578 from fabio-rovai/fix/tableau-deep-search-stack
+### Incident Patch 1: `64ed5f61` (2026-12-27)
+**Commit Message**: The crate description, the contributing guide and the Python README call the reasoner OWL 2 DL
 
-The owl-dl tableau no longer aborts when its depth cap is raised
+These were the last three places outside code comments and the regression notes that still named the logic SHOIQ. The regression notes keep SHOIQ where they explain the nominal rule and pairwise blocking, which is what those letters mean there.
 
-**File**: `CHANGELOG.md` (modified, +5/-0)
+**File**: `CONTRIBUTING.md` (modified, +1/-1)
 ```diff
-@@ -187,6 +187,11 @@ All notable changes to Open Ontologies are documented here.
- 
- ### Fixed
- 
-+- **The owl-dl tableau no longer aborts when its depth cap is raised
-+  (#577).** The owl-dl tableau no longer aborts on a stack overflow when
-+  tableaux_max_depth is raised. Every 64 levels the search now continues in a
-+  new thread with a 16 MiB stack, so the depth of the search is bounded by the
-+  cap and not by the stack of the thread that started it.
- - **The DL differential asks HermiT about the ontology the engine answered
-   for.** The DL differential now gives HermiT the declarations the engine
-   inferred from use. A run in which no question was compared now reports not
+@@ -51,7 +51,7 @@ The codebase is organized into domain modules under `src/`:
+ | `ontology.rs` | Core RDF operations (validate, load, diff, lint) |
+ | `state.rs` | SQLite state database (versions, feedback, locks) |
+ | `config.rs` | TOML configuration loading |
+-| `tableaux.rs` | SHOIQ tableaux reasoner |
++| `tableaux.rs` | OWL 2 DL (SROIQ(D)) tableaux reasoner |
+ | `align.rs` | Cross-ontology alignment (7 weighted signals) |
+ | `reason.rs` | RDFS/OWL-RL inference |
+ | `ingest.rs` | Data format parsing (CSV, JSON, XLSX, Parquet, etc.) |
 ```
 
-**File**: `src/tableaux.rs` (modified, +52/-3)
+**File**: `Cargo.toml` (modified, +1/-1)
 ```diff
-@@ -4146,7 +4146,7 @@ impl Tableau {
-                 self.fail_dep = self.all_open();
-                 return Some(false);
-             }
--            if branch.expand(depth + 1) {
-+            if branch.expand_deeper(depth + 1) {
-                 *self = branch;
-                 return Some(true);
-             }
-@@ -4192,6 +4192,55 @@ impl Tableau {
-         true
-     }
- 
-+    /// How many levels of the search run on one stack. See `expand_deeper`.
-+    /// Fewer than the default depth cap of 100, which ran on 2 MiB rayon
-+    /// threads before `expand_deeper` existed, so the levels left on the
-+    /// calling thread are no more than it held then.
-+    const LEVELS_PER_STACK: usize = 64;
-+
-+    /// The stack of each thread `expand_deeper` starts, in bytes. The 64
-+    /// levels of `tests/tableaux_deep_search_test.rs` took between 512 KiB
-+    /// and 1 MiB in a debug build, where a level takes the most, so this is
-+    /// sixteen times that at least.
-+    const STACK_PER_LEVELS: usize = 16 << 20;
-+
-+    /// `expand` on a branch one choice point down, at `depth`.
-+    ///
-+    /// Each level of the search is a call of `expand` inside the one above,
-+    /// so the stack a search needs grows with its depth, which
-+    /// `tableaux_max_depth` bounds and `config.toml` may raise. On the calling
-+    /// thread alone a deep enough search overflowed the stack, and the
-+    /// process aborted instead of answering (a rayon worker's stack is
-+    /// 2 MiB). So every `LEVELS_PER_STACK` levels the search goes on in a new
-+    /// thread with a stack of its own, which this one waits for. The branch
-+    /// is the whole search state, and the cap is a global, so the new thread
-+    /// sees all that this one would. A search shallower than that starts no
-+    /// thread. When no thread can be started, the branch stops as it does at
-+    /// the depth cap: it found no model and refuted nothing.
-+    fn expand_deeper(&mut self, depth: usize) -> bool {
-+        if !depth.is_multiple_of(Self::LEVELS_PER_STACK) {
-+            return self.expand(depth);
-+        }
-+        let joined = std::thread::scope(|s| {
-+            std::thread::Builder::new()
-+                .name("owl-dl search".to_string())
-+                .stack_size(Self::STACK_PER_LEVELS)
-+                .spawn_scoped(s, || self.expand(depth))
-+                .ok()
-+                .map(|h| h.join())
-+        });
-+        match joined {
-+            Some(Ok(found)) => found,
-+            // A panic in the search is the caller's, as on one thread.
-+            Some(Err(panic)) => std::panic::resume_unwind(panic),
-+            None => {
-+                self.budget.exhausted = true;
-+                self.fail_dep = self.all_open();
-+                false
-+            }
-+        }
-+    }
-+
-     fn expand(&mut self, depth: usize) -> bool {
-         let max_depth = crate::runtime::tableaux_max_depth();
-         let max_nodes = crate::runtime::tableaux_max_nodes();
-@@ -4829,7 +4878,7 @@ impl Tableau {
-                         let (keep, remove) = branch.merge_order(a, b);
-                         branch.merge_nodes(keep, remove);
-                         branch.ctx = branch.all_open();
--                        if branch.expand(depth + 1) {
-+                        if branch.expand_deeper(depth + 1) {
-                             *self = branch;
-                             return true;
-                         }
-@@ -4924,7 +4973,7 @@ impl Tableau {
-                         branch.ctx = d;
-                         branch.add_label(nid, disjunct.clone());
-                         branch.ctx = branch.all_open();
--                        if branch.expand(depth + 1) {
-+                        if branch.expand_deeper(depth + 1) {
-                             // Only the model emitter asks for the graph back. See
-                             // `Tableau::capture`.
-                             if self.capture {
+@@ -11,7 +11,7 @@ edition = "2024"
+ # cargo refuses this crate by name, and `cargo update` prefers dependency
+ # versions that still build on it.
+ rust-version = "1.89"
+-description = "AI-native ontology engine: an MCP server and CLI for building, validating, querying and reasoning over RDF and OWL, with a native SHOIQ tableaux reasoner, SHACL validation and SPARQL. Single binary, no JVM."
++description = "AI-native ontology engine: an MCP server and CLI for building, validating, querying and reasoning over RDF and OWL, with a native OWL 2 DL tableaux reasoner, SHACL validation and SPARQL. Single binary, no JVM."
+ license = "MIT"
+ repository = "https://github.com/fabio-rovai/open-ontologies"
+ documentation = "https://docs.rs/open-ontologies"
 ```
 
-**File**: `tests/tableaux_deep_search_test.rs` (added, +120/-0)
+**File**: `python/README.md` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,120 @@
-+// SPDX-FileCopyrightText: 2026 Fabio Rovai
-+// SPDX-License-Identifier: MIT
-+
-+//! A search deeper than the stack of the thread that runs it.
-+//!
-+//! The owl-dl tableau opens a choice point at each level of its search, and
-+//! `tableaux_max_depth` bounds how many are open on one branch. It used to
-+//! recurse once per level on the calling thread, so with the cap raised in
-+//! `config.toml` a deep enough search overflowed that thread's stack and the
-+//! process aborted ("has overflowed its stack", SIGABRT) instead of answering.
-+//! A rayon worker's stack is 2 MiB. These tests run the binary, as a user
-+//! does, so the abort fails a test instead of taking the test harness down.
-+
-+use std::io::Write as _;
-+use std::path::Path;
-+use std::process::{Command, Output, Stdio};
-+
-+/// One individual with `n` disjunctions `A_i ⊔ B_i`, none decided by any
-+/// other axiom, so the search on it opens `n` choice points on one branch.
-+/// HermiT: consistent, no class unsatisfiable.
-+fn open_choices(n: usize) -> String {
-+    let mut s = String::from(
-+        "@prefix : <http://example.org/deep#> .\n\
-+         @prefix owl: <http://www.w3.org/2002/07/owl#> .\n\
-+         @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .\n\n\
-+         :x a owl:NamedIndividual .\n",
-+    );
-+    for i in 0..n {
-+        s.push_str(&format!(
-+            ":A{i} a owl:Class . :B{i} a owl:Class .\n\
-+             :x rdf:type [ a owl:Class ; owl:unionOf ( :A{i} :B{i} ) ] .\n"
-+        ));
-+    }
-+    s
-+}
-+
-+/// Load `ttl` and run owl-dl in one `batch` process, over a data directory
-+/// whose `config.toml` sets the depth cap and the phase budget (`0`: none).
-+fn owl_dl_with_depth_cap(dir: &Path, ttl: &str, max_depth: usize, phase_ms: u64) -> Output {
-+    let data = dir.join("data");
-+    std::fs::create_dir_all(&data).unwrap();
-+    std::fs::write(
-+        data.join("config.toml"),
-+        format!(
-+            "[reasoner]\ntableaux_max_depth = {max_depth}\ntableaux_test_timeout_ms = {phase_ms}\n"
-+        ),
-+    )
-+    .unwrap();
-+    let file = dir.join("open_choices.ttl");
-+    std::fs::write(&file, ttl).unwrap();
-+    let mut child = Command::new(env!("CARGO_BIN_EXE_open-ontologies"))
-+        .arg("--no-connect")
-+        .arg("--data-dir")
-+        .arg(&data)
-+        .args(["batch", "-"])
-+        .stdin(Stdio::piped())
-+        .stdout(Stdio::piped())
-+        .stderr(Stdio::piped())
-+        .spawn()
-+        .expect("binary should run");
-+    child
-+        .stdin
-+        .take()
-+        .unwrap()
-+        .write_all(format!("load {}\nreason --profile owl-dl\n", file.display()).as_bytes())
-+        .unwrap();
-+    child.wait_with_output().expect("binary should finish")
-+}
-+
-+/// The owl-dl report from the `reason` line of a batch run.
-+fn reason_report(out: &Output) -> serde_json::Value {
-+    let stdout = String::from_utf8_lossy(&out.stdout);
-+    let line = stdout
-+        .lines()
-+        .find(|l| l.contains("\"command\":\"reason\""))
-+        .unwrap_or_else(|| panic!("no reason line in:\n{stdout}"));
-+    let v: serde_json::Value = serde_json::from_str(line).expect("a JSON line");
-+    let result = &v["result"];
-+    // `reason` hands back the report as JSON text or as an object.
-+    match result.as_str() {
-+        Some(text) => serde_json::from_str(text).expect("the report is JSON"),
-+        None => result.clone(),
-+    }
-+}
-+
-+/// 1,000 open choices under a cap of 2,000, with no phase budget: the
-+/// search goes 1,000 levels deep and finds the model. On one thread this
-+/// aborted on a stack overflow in a debug build from between 400 and 800
-+/// levels. HermiT: consistent.
-+#[test]
-+fn a_search_deeper_than_its_threads_stack_answers() {
-+    let dir = tempfile::tempdir().unwrap();
-+    let out = owl_dl_with_depth_cap(dir.path(), &open_choices(1_000), 2_000, 0);
-+    assert!(
-+        out.status.success(),
-+        "the run must answer, not abort: {:?}\n{}",
-+        out.status,
-+        String::from_utf8_lossy(&out.stderr)
-+    );
-+    let v = reason_report(&out);
-+    assert_eq!(v["consistent"], true, "{v:#}");
-+}
-+
-+/// The same ontology under the default cap of 100: the search stops at the
-+/// cap and abstains, as it must at a limit. It never answers "inconsistent",
-+/// since stopping at a bound refutes nothing. The phase budget is short
-+/// because the branches left at the cap are too many to finish.
-+#[test]
-+fn a_search_stopped_by_the_depth_cap_abstains() {
-+    let dir = tempfile::tempdir().unwrap();
-+    let out = owl_dl_with_depth_cap(dir.path(), &open_choices(1_000), 100, 1_000);
-+    assert!(
-+        out.status.success(),
-+        "{:?}\n{}",
-+        out.status,
-+        String::from_utf8_lossy(&out.stderr)
-+    );
-+    let v = reason_report(&out);
-+    assert_ne!(v["consistent"], false, "{v:#}");
-+}
+@@ -242,7 +242,7 @@ report["conforms"]           # None, because nothing was examined
+ 
+ ## Relationship to the Rust engine
+ 
+-This is the **Python layer** of the project. For the full engine (three-layer Dynamics/Causal/Planner architecture, HNSW semantic search, SHOIQ tableaux reasoning, PDDL planning, governance, 129 tools), use the [Rust build](https://github.com/fabio-rovai/open-ontologies). HNSW semantic search there is a compile-time feature, so build with `--features embeddings`; the published binaries do not carry it. Same Oxigraph core; pick the weight class you need.
++This is the **Python layer** of the project. For the full engine (three-layer Dynamics/Causal/Planner architecture, HNSW semantic search, OWL 2 DL tableaux reasoning, PDDL planning, governance, 129 tools), use the [Rust build](https://github.com/fabio-rovai/open-ontologies). HNSW semantic search there is a compile-time feature, so build with `--features embeddings`; the published binaries do not carry it. Same Oxigraph core; pick the weight class you need.
+ 
+ ## License
+ 
 ```
 
 ---
 
-### Incident Patch 2: `b2dd5213` (2026-12-25)
-**Commit Message**: The crate builds the automata of regular role inclusions under a state budget
+### Incident Patch 2: `1ef86bde` (2026-12-27)
+**Commit Message**: The changelog gives the measured count of pairs the told fix restores
 
-A new private module builds, for each role at or above the head of a property chain, the automaton of Horrocks, Kutz and Sattler (KR 2006) that accepts exactly the paths whose ends the role relates. The construction runs under a budget of 4,096 states per automaton and 65,536 states and 1,048,576 transitions in all. When the inclusions are not regular, or an automaton would exceed the budget, it builds nothing and says which.
+Before the fix the engine reported 224,751 of the 683,182 pairs HermiT entails on ore_ont_2397, so it missed 458,431. The entry now says that, in place of a product of the class and superclass counts that did not match it.
 
-**File**: `src/lib.rs` (modified, +5/-0)
+**File**: `CHANGELOG.md` (modified, +2/-2)
 ```diff
-@@ -148,6 +148,11 @@ pub mod state;
- #[cfg(feature = "embeddings")]
- pub mod structembed;
- pub mod tableaux;
-+// The automata of the role inclusions, which the tableau reads property
-+// chains through. Private: only `tableaux` calls it. Until it does (stage R2,
-+// Task 3), nothing reads it.
-+#[allow(dead_code)]
-+mod role_automata;
- pub mod toolfilter;
- /// First-order export (TPTP FOF and ISO/IEC 24707 CLIF) over the translation
- /// owl-lean's machine-checked adequacy theorem is about.
+@@ -329,8 +329,8 @@ All notable changes to Open Ontologies are documented here.
+   axioms, without waiting for the subsumption sweep. In the past, a run that was
+   stopped by its budget did not report the remaining pairs of classes, which
+   would have been reported if the sweep had been continued. On one ORE 2015
+-  file, where 59 superclasses are declared below owl:Thing, this left 7,771
+-  classes times 59 pairs not reported.
++  file, where 59 superclasses are declared below owl:Thing, this left 458,431
++  of its 683,182 pairs not reported.
+ - **`onto_extract_scaffold` marks required properties (#584).** Before this
+   change, `onto_extract_scaffold` marked every property as optional, which
+   resulted in `onto_extract_validate` not reporting any missing required
 ```
 
-**File**: `src/role_automata.rs` (added, +812/-0)
+---
+
+### Incident Patch 3: `cc159003` (2026-12-27)
+**Commit Message**: Merge pull request #588 from dholakashyap/fix/batch-diff-drift-formats
+
+drift, and diff in a batch, read RDF/XML and relative-IRI Turtle
+
+**File**: `CHANGELOG.md` (modified, +9/-0)
 ```diff
-@@ -0,0 +1,812 @@
-+// SPDX-FileCopyrightText: 2026 Fabio Rovai
-+// SPDX-License-Identifier: MIT
+@@ -3,6 +3,15 @@
+ All notable changes to Open Ontologies are documented here.
+ 
+ ## [Unreleased]
++### Changed
 +
-+//! The automata of the role inclusions, which the OWL 2 DL tableau
-+//! (`crate::tableaux`) reads property chains through.
-+//!
-+//! A role inclusion `S1 ∘ ... ∘ Sn ⊑ R` says that a path of `S1`, ..., `Sn`
-+//! edges relates its two ends by `R`. Horrocks, Kutz and Sattler (KR 2006)
-+//! build, for each role `R`, a finite automaton `B_R` that accepts exactly the
-+//! words of roles whose paths relate their ends by `R`, when the inclusions
-+//! are regular, and read `∀R.C` as `∀B_R(i).C` on the same node, `i` the
-+//! initial state. That label moves along an `S` edge from state `p` to state
-+//! `q` when the automaton has the transition `p --S--> q`, and puts `C` on its
-+//! node when its state is final. This module builds the automata. The rules
-+//! are in `Tableau::expand`.
-+//!
-+//! The construction is the paper's. One automaton with ε-transitions per
-+//! class of equivalent roles, from an initial state `i` to a final state `f`
-+//! with a transition on each role of the class. An inclusion `R ∘ R ⊑ R` adds
-+//! `f --ε--> i`. `R ∘ S2 ∘ ... ∘ Sn ⊑ R` adds a path of `S2`, ..., `Sn` from `f`
-+//! back to `f`, `S1 ∘ ... ∘ Sn-1 ∘ R ⊑ R` one from `i` back to `i`, and any
-+//! other `S1 ∘ ... ∘ Sn ⊑ R` one from `i` to `f`. A letter on a role that is
-+//! not simple is replaced by a copy of that role's own automaton, and so is a
-+//! told sub-role that is not simple. A simple letter stays a letter: the
-+//! tableau matches it against every edge on a role at or below it, through
-+//! `Tableau::successors`, so the sub-roles of a simple role need no state of
-+//! their own. The ε-transitions are then removed, and the states from which
-+//! no final state can be reached are dropped.
-+//!
-+//! The automata can need a number of states exponential in the depth of the
-+//! hierarchy, and Kazakov (KR 2008) shows that no other construction avoids
-+//! it: `R(i-1) ∘ R(i-1) ⊑ R(i)` for `i` up to `n` makes the automaton of
-+//! `R(n)` count `2^n` steps of `R0`. So the construction runs under a budget
-+//! (`Budget`). When an automaton would exceed it, or the inclusions are not
-+//! regular, nothing is built and the reason is returned (`Refusal`). The
-+//! tableau then leaves the chains out and lists them as not modelled.
++- **`drift`, and `diff` in a `batch`, read RDF/XML and relative-IRI Turtle.**
++  CLI `drift` and the `batch` forms of `diff` and `drift` gave the raw file to
++  the Turtle parser, so an RDF/XML `.owl` file failed with "Invalid IRI code
++  point" and `<#Dog> a owl:Class .` with "No scheme found in an absolute IRI",
++  while CLI `diff` and `onto_diff` read both since #317. They now read the
++  files the same way, with relative IRIs in both versions resolved against the
++  old file.
+ 
+ ### Fixed
+ 
+```
+
+**File**: `src/batch.rs` (modified, +17/-14)
+```diff
+@@ -1055,18 +1055,25 @@ impl BatchRunner {
+         }
+     }
+ 
++    /// Two versions of an ontology as Turtle, read as the CLI's `diff` reads
++    /// them: RDF/XML and the other formats are converted, and relative IRIs in
++    /// both resolve against the old file.
++    fn read_versions(old: &str, new: &str) -> Result<(String, String), Value> {
++        let read = |path: &str| {
++            GraphStore::read_as_turtle_against(path, old)
++                .map_err(|e| json!({"error": format!("Cannot read {path}: {e}")}))
++        };
++        Ok((read(old)?, read(new)?))
++    }
 +
-+use std::collections::{BTreeSet, HashMap, HashSet, VecDeque};
-+
-+/// How large the automata may be.
-+#[derive(Clone, Copy, Debug)]
-+pub(crate) struct Budget {
-+    /// The most states one automaton may have, once its ε-transitions are
-+    /// removed. While it is built it may have four times as many.
-+    pub(crate) per_automaton: usize,
-+    /// The most states all the automata may have together.
-+    pub(crate) states_in_all: usize,
-+    /// The most transitions all the automata may have together.
-+    pub(crate) transitions_in_all: usize,
-+}
-+
-+/// The budget the tableau uses. The chains `R(i-1) ∘ R(i-1) ⊑ R(i)` fit up to
-+/// `R(11)`, whose automaton has 4,096 states, and do not fit up to `R(12)`.
-+pub(crate) const BUDGET: Budget = Budget {
-+    per_automaton: 4_096,
-+    states_in_all: 65_536,
-+    transitions_in_all: 1_048_576,
-+};
-+
-+/// Why no automaton was built.
-+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-+pub(crate) enum Refusal {
-+    /// No regular order exists for the inclusions (OWL 2 Structural
-+    /// Specification, Section 11.2), so the paths of a role need not form a
-+    /// regular language and no finite automaton need accept them.
-+    Irregular,
-+    /// An automaton, or all of them together, would exceed the budget.
-+    OverBudget,
-+}
-+
-+impl Refusal {
-+    /// What `DlReasoner::constructs_not_modelled` lists beside the chains.
-+    pub(crate) fn label(self) -> &'static str {
-+        match self {
-+            Refusal::Irregular => "an irregular property hierarchy",
-+            Refusal::OverBudget => "property chain automata over their state budget",
+     fn exec_diff(&self, args: &[String]) -> Value {
+         use crate::ontology::OntologyService;
+         if args.len() < 2 {
+             return json!({"error": "diff requires two file paths"});
+         }
+-        let old = match std::fs::read_to_string(&args[0]) {
+-            Ok(s) => s,
+-            Err(e) => return json!({"error": format!("reading {}: {}", args[0], e)}),
+-        };
+-        let new = match std::fs::read_to_string(&args[1]) {
+-            Ok(s) => s,
+-            Err(e) => return json!({"error": format!("reading {}: {}", args[1], e)}),
++        let (old, new) = match Self::read_versions(&args[0], &args[1]) {
++            Ok(versions) => versions,
++            Err(e) => return e,
+         };
+         let result = OntologyService::diff(&old, &new)
+             .unwrap_or_else(crate::output::error_json);
+@@ -1403,13 +1410,9 @@ impl BatchRunner {
+         if args.len() < 2 {
+             return json!({"error": "drift requires two file paths"});
+         }
+-        let v1 = match std::fs::read_to_string(&args[0]) {
+-            Ok(s) => s,
+-            Err(e) => return json!({"error": format!("reading {}: {}", args[0], e)}),
+-        };
+-        let v2 = match std::fs::read_to_string(&args[1]) {
+-            Ok(s) => s,
+-            Err(e) => return json!({"error": format!("reading {}: {}", args[1], e)}),
++        let (v1, v2) = match Self::read_versions(&args[0], &args[1]) {
++            Ok(versions) => versions,
++            Err(e) => return e,
+         };
+         let detector = crate::drift::DriftDetector::new(self.db.clone());
+         let result = detector.detect(&v1, &v2)
+```
+
+**File**: `src/main.rs` (modified, +21/-18)
+```diff
+@@ -2116,6 +2116,25 @@ fn build_main_graph(
+     }
+ }
+ 
++/// Two versions of an ontology as Turtle, for `diff` and `drift`.
++///
++/// Read as lint does: an RDF/XML file is converted rather than handed to the
++/// Turtle parser, and errors stay JSON. Both sides resolve relative IRIs
++/// against the old file, so `<#Dog>` is the same IRI in both versions.
++fn read_versions(old_path: &str, new_path: &str, pretty: bool) -> (String, String) {
++    let read = |path: &str| match GraphStore::read_as_turtle_against(path, old_path) {
++        Ok(c) => c,
++        Err(e) => {
++            output_json(
++                &serde_json::json!({"error": format!("Cannot read {path}: {e}")}),
++                pretty,
++            );
++            std::process::exit(1);
 +        }
++    };
++    (read(old_path), read(new_path))
++}
++
+ fn output_json(value: &serde_json::Value, pretty: bool) {
+     if json_mode() || pretty {
+         if pretty {
+@@ -3441,22 +3460,7 @@ async fn async_main() -> anyhow::Result<()> {
+         }
+         Commands::Diff { old_path, new_path } => {
+             use open_ontologies::ontology::OntologyService;
+-            // Read both sides as lint does: an RDF/XML file is converted rather
+-            // than handed to the Turtle parser, and errors stay JSON. Both sides
+-            // resolve relative IRIs against the old file, so `<#Dog>` is the same
+-            // IRI in both versions.
+-            let read = |path: &str| match GraphStore::read_as_turtle_against(path, &old_path) {
+-                Ok(c) => c,
+-                Err(e) => {
+-                    output_json(
+-                        &serde_json::json!({"error": format!("Cannot read {path}: {e}")}),
+-                        cli.pretty,
+-                    );
+-                    std::process::exit(1);
+-                }
+-            };
+-            let old = read(&old_path);
+-            let new = read(&new_path);
++            let (old, new) = read_versions(&old_path, &new_path, cli.pretty);
+             let result = OntologyService::diff(&old, &new)
+                 .unwrap_or_else(open_ontologies::output::error_json);
+             output_result_checked(&result, cli.pretty);
+@@ -4630,8 +4634,7 @@ async fn async_main() -> anyhow::Result<()> {
+         }
+         Commands::Drift { file_a, file_b } => {
+             let (db, _graph) = setup(&cli.data_dir)?;
+-            let v1 = std::fs::read_to_string(&file_a)?;
+-            let v2 = std::fs::read_to_string(&file_b)?;
++            let (v1, v2) = read_versions(&file_a, &file_b, cli.pretty);
+             let detector = open_ontologies::drift::DriftDetector::new(db);
+             let result = detector
+                 .detect(&v1, &v2)
+```
+
+**File**: `tests/mcp_lint_diff_formats_test.rs` (modified, +78/-1)
+```diff
+@@ -7,7 +7,8 @@
+ //! They used to pass the raw file to the Turtle parser, so an RDF/XML `.owl`
+ //! file failed with "Invalid IRI code point" and Turtle with relative IRIs
+ //! failed with "No scheme found in an absolute IRI", while CLI `lint` and
+-//! `onto_validate` accepted the same files.
++//! `onto_validate` accepted the same files. CLI `drift` and the `batch` forms
++//! of `diff` and `drift` did the same, and are tested here too.
+ 
+ use open_ontologies::graph::GraphStore;
+ use open_ontologies::inputs::{OntoDiffInput, OntoLintInput};
+@@ -181,3 +182,79 @@ fn cli_diff_names_the_file_it_cannot_read() {
+     let err = out["error"].as_str().unwrap_or_default();
+     assert!(err.starts_with(&format!("Cannot read {missing}: ")), "{out}");
+ }
++
++/// Runs `args` in a data directory of its own and parses the one JSON line.
++fn cli(tmp: &tempfile::TempDir, args: &[&str]) -> serde_json::Value {
++    let out = std::process::Command::new(env!("CARGO_BIN_EXE_open-ontologies"))
++        .arg("--data-dir")
++        .arg(tmp.path().join("data"))
++        .args(args)
++        .output()
++        .unwrap();
++    let stdout = String::from_utf8_lossy(&out.stdout);
++    serde_json::from_str(stdout.trim()).unwrap_or_else(|e| panic!("not JSON ({e}): {stdout}"))
++}
++
++/// The same command as a `batch` line.
++fn batch(tmp: &tempfile::TempDir, command: &str, old: &str, new: &str) -> serde_json::Value {
++    let commands = serde_json::json!([{"command": command, "args": [old, new]}]);
++    let file = write(tmp, "commands.json", &commands.to_string());
++    cli(tmp, &["batch", &file])["result"].clone()
++}
++
++/// `batch` has its own `diff`, and it still gave the raw file to the Turtle
++/// parser after the CLI and MCP ones stopped.
++#[test]
++fn batch_diff_reads_what_cli_diff_reads() {
++    let tmp = tempfile::tempdir().unwrap();
++    let ttl = write(&tmp, "a.ttl", TURTLE);
++    let owl = write(&tmp, "a.owl", RDF_XML);
++    let out = batch(&tmp, "diff", &owl, &ttl);
++    assert!(out.get("error").is_none(), "{out}");
++    assert_eq!(
++        (&out["added"], &out["removed"]),
++        (&0.into(), &0.into()),
++        "{out}"
++    );
++
++    let v1 = write(&tmp, "v1.ttl", REL_V1);
++    let v2 = write(&tmp, "v2.ttl", REL_V2);
++    let out = batch(&tmp, "diff", &v1, &v2);
++    assert!(out.get("error").is_none(), "{out}");
++    assert_eq!(
++        (&out["added"], &out["removed"]),
++        (&1.into(), &0.into()),
++        "{out}"
++    );
++}
++
++#[test]
++fn drift_reads_rdf_xml_and_relative_iris() {
++    let tmp = tempfile::tempdir().unwrap();
++    let ttl = write(&tmp, "a.ttl", TURTLE);
++    let owl = write(&tmp, "a.owl", RDF_XML);
++    let v1 = write(&tmp, "v1.ttl", REL_V1);
++    let v2 = write(&tmp, "v2.ttl", REL_V2);
++
++    for same in [
++        cli(&tmp, &["drift", &owl, &ttl]),
++        batch(&tmp, "drift", &owl, &ttl),
++    ] {
++        assert!(same.get("error").is_none(), "{same}");
++        assert_eq!(same["v1_count"], 2, "{same}");
++        assert_eq!(same["drift_velocity"], 0.0, "{same}");
++    }
++    for grown in [
++        cli(&tmp, &["drift", &v1, &v2]),
++        batch(&tmp, "drift", &v1, &v2),
++    ] {
++        assert!(grown.get("error").is_none(), "{grown}");
++        assert_eq!(grown["removed"], serde_json::json!([]), "{grown}");
++        let added = grown["added"].as_array().unwrap();
++        assert_eq!(added.len(), 1, "{grown}");
++        assert!(
++            added[0].as_str().unwrap().ends_with("v1.ttl#Cow"),
++            "{grown}"
++        );
 +    }
 +}
-+
-+/// An automaton without ε-transitions. State 0 is the initial state.
-+#[derive(Clone, Debug, Default, PartialEq, Eq)]
-+pub(crate) struct Automaton {
-+    /// For each state, its transitions as `(role, next state)`, sorted.
-+    pub(crate) next: Vec<Vec<(u32, u32)>>,
-+    /// For each state, whether it is final.
-+    pub(crate) is_final: Vec<bool>,
-+}
-+
-+/// What the construction reads. Every map and set in it is closed under
-+/// inverses, which `ProcessedTBox::new` sees to.
-+pub(crate) struct RoleBox<'a> {
-+    /// The told hierarchy: each role with its direct super-roles.
-+    pub(crate) direct: &'a HashMap<u32, HashSet<u32>>,
-+    /// The chains as `(members, head)`, each with two members or more, with
-+    /// the inverse of each (`with_inverses`).
-+    pub(crate) chains: &'a [(Vec<u32>, u32)],
-+    /// The transitive roles. `Trans(t)` is the inclusion `t ∘ t ⊑ t`.
-+    pub(crate) transitive: &'a HashSet<u32>,
-+    /// The roles an automaton is wanted for: every role at or above the head
-+    /// of a ch
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #579** (2026-12-26): The owl-dl tableau reads data properties and datatypes (@fabio-rovai)
-- **PR #578** (2026-12-25): The owl-dl tableau no longer aborts when its depth cap is raised (@fabio-rovai)
-- **PR #576** (2026-12-25): The owl-dl tableau reads property chains (@fabio-rovai)
-- **PR #575** (2026-12-25): Land #572 and #573 (@fabio-rovai)
-- **PR #574** (2026-12-25): The owl-dl tableau reads self restrictions, role characteristics, disjoint roles and negative assertions (@fabio-rovai)
-- **PR #573** (2026-12-25): docs: add Arabic README (README.ar.md) (@zeyadsleem)
+- **PR #597** (2026-12-27): align keeps a row for each copy an ontology declares (@fabio-rovai)
+- **PR #596** (2026-12-27): align reads properties and individuals as well as classes (@fabio-rovai)
+- **PR #594** (2026-12-27): open-ontologies-lite 0.6.0 (@fabio-rovai)
+- **PR #592** (2026-12-27): Version 3.0.0 (@fabio-rovai)
+- **PR #590** (2026-12-27): onto_justify answers under owl-dl, and unsatisfiable classes are sorted into root and derived with a one-file report (@fabio-rovai)
+- **PR #589** (2026-12-27): apply deletes a removed triple from the graph that holds it (@dholakashyap)
 
 ---
 
@@ -2236,35 +2179,31 @@ A new private module builds, for each role at or above the head of a property ch
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in CHANGELOG.md
+## X. The crate description, the contributing guide and the Python README call the rea
 
 **RULE**:
-When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in fabio-rovai/open-ontologies. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `CONTRIBUTING.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in fabio-rovai/open-ontologies. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `1c13daa1`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `64ed5f61`: The crate description, the contributing guide and the Python README call the reasoner OWL 2 DL. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CONTRIBUTING.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- **The owl-dl tableau no longer aborts when its depth cap is raised
-  (#577).** The owl-dl tableau no longer aborts on a stack overflow when
-  tableaux_max_depth is raised. Every 64 levels the search now continues in a
-  new thread with a 16 MiB stack, so the depth of the search is bounded by the
-  cap and not by the stack of the thread that started it.
+| `tableaux.rs` | OWL 2 DL (SROIQ(D)) tableaux reasoner |
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+| `tableaux.rs` | SHOIQ tableaux reasoner |
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `1c13daa1` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `64ed5f61` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

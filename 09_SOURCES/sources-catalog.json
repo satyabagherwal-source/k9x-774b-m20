@@ -95,8 +95,8 @@
     "sourceUrl": "https://huggingface.co/autotrust/JEV-27B-VL",
     "sourceVersion": "hf-autotrust-jev-27b-vl",
     "license": "Open-Source",
-    "contentHash": "9a5a9fee2bdd89d28c0b05b3abd7ad2ef912328e085b185e5e890686b5c76018",
-    "lastHarvestedAt": "2026-12-24T20:39:26.477Z",
+    "contentHash": "0c5ef649d077f4f03129fd5d6fef5921713a99cf5b40116bb93c5c821f838f34",
+    "lastHarvestedAt": "2026-12-27T20:02:33.295Z",
     "learningId": "learn-huggingface-autotrust-jev-27b-vl"
   },
   "hf-autotrust-gev-26b-decide": {
@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "ab0daeb1",
+    "sourceVersion": "e8481f42",
     "license": "Apache-2.0",
-    "contentHash": "2abf79f1a6b6ae2bba9631fb968242d41aa913d18a6960c0d7157b60d63492fd",
-    "lastHarvestedAt": "2026-12-27T18:57:30.274Z",
+    "contentHash": "cabb90b0bf3d3d16a63c678a7f0a8c04d8db01de5f730083b0f576d7cdaf45c0",
+    "lastHarvestedAt": "2026-12-27T20:02:50.279Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -11443,10 +11443,10 @@
     "repository": "fabio-rovai/open-ontologies",
     "platform": "github",
     "sourceUrl": "https://github.com/fabio-rovai/open-ontologies",
-    "sourceVersion": "3f4d4f88",
+    "sourceVersion": "7805bf34",
     "license": "MIT",
-    "contentHash": "d10fe531c589fcd1740c48ba5c2a81b27a9ec8fb8879ccbe6b0adc75826c9b56",
-    "lastHarvestedAt": "2026-12-26T04:19:00.795Z",
+    "contentHash": "eda2ec81cdadf4941c9f91c44f8318e17ab267b94cc6a040089fd4039e103874",
+    "lastHarvestedAt": "2026-12-27T20:02:43.837Z",
     "learningId": "learn-github-fabio-rovai-open-ontologies"
   },
   "hf-liquidai-lfm3-vl-2b": {

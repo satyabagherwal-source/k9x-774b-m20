@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-27T19:45:41.734Z",
+  "last_updated": "2026-12-27T20:03:39.077Z",
   "directives": [
     {
       "id": "CD-001",
@@ -196472,6 +196472,17 @@
       "source_repo": "prometheus-prometheus-learnings",
       "source_commit": "HEAD",
       "staged_file": "11_INBOX/candidate-directives/CD-D9BA-config-return-an-error-for-an-empty-alertmanagers-entry.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-27",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-0CLG",
+      "directive_title": "The crate description, the contributing guide and the Python README call the rea",
+      "source_repo": "fabio-rovai-open-ontologies-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-0CLG-the-crate-description-the-contributing-guide-and-the-python-readme-call-the-rea.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-27",

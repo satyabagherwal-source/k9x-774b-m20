@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-27T19:45:42.693Z",
+  "last_updated": "2026-12-27T20:04:31.992Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-27T16:56:24.804Z",
@@ -773,9 +773,9 @@
       "staged_for_review": 1
     },
     "nucleoidai-nucleoid-learnings.md": {
-      "processed_at": "2026-12-27T18:57:38.438Z",
-      "promoted_canonical": 0,
-      "staged_for_review": 1
+      "processed_at": "2026-12-27T20:04:28.371Z",
+      "promoted_canonical": 1,
+      "staged_for_review": 0
     },
     "tableproapp-tablepro-learnings.md": {
       "processed_at": "2026-12-25T07:30:57.793Z",
@@ -788,9 +788,9 @@
       "staged_for_review": 1
     },
     "fabio-rovai-open-ontologies-learnings.md": {
-      "processed_at": "2026-12-26T04:19:14.222Z",
-      "promoted_canonical": 0,
-      "staged_for_review": 1
+      "processed_at": "2026-12-27T20:03:36.239Z",
+      "promoted_canonical": 1,
+      "staged_for_review": 0
     },
     "starrocks-starrocks-learnings.md": {
       "processed_at": "2026-12-27T11:08:59.175Z",
@@ -2663,7 +2663,7 @@
       "staged_for_review": 0
     },
     "hf-autotrust-jev-27b-vl-learnings.md": {
-      "processed_at": "2026-12-24T20:39:40.795Z",
+      "processed_at": "2026-12-27T20:02:54.479Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -5413,7 +5413,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 14193,
-  "total_canonical_promoted": 1244,
+  "total_dossiers_evaluated": 14196,
+  "total_canonical_promoted": 1246,
   "total_staged_for_review": 10473
 }

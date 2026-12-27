@@ -77,8 +77,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-27T19:45:38.416Z",
-    "lastVerified": "2026-12-27T19:45:38.416Z",
+    "lastChecked": "2026-12-27T20:02:54.188Z",
+    "lastVerified": "2026-12-27T20:02:54.188Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -280,13 +280,13 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-27T18:57:28.052Z",
-    "lastVerified": "2026-12-27T18:57:28.052Z",
+    "lastChecked": "2026-12-27T20:02:49.081Z",
+    "lastVerified": "2026-12-27T20:02:49.081Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "2abf79f1a6b6ae2bba9631fb968242d41aa913d18a6960c0d7157b60d63492fd",
-    "promotedRulesCount": 1,
+    "contentHash": "cabb90b0bf3d3d16a63c678a7f0a8c04d8db01de5f730083b0f576d7cdaf45c0",
+    "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
@@ -1219,9 +1219,9 @@
   "build-trust-ockam": {
     "name": "ockam",
     "officialUrl": "https://github.com/build-trust/ockam",
-    "lastChecked": "2026-12-27T07:07:31.420Z",
+    "lastChecked": "2026-12-27T20:02:39.305Z",
     "revisionIdentifier": "0435d8d7",
-    "lastVerified": "2026-12-27T07:07:31.420Z"
+    "lastVerified": "2026-12-27T20:02:39.305Z"
   },
   "valeriansaliou-sonic": {
     "name": "sonic",
@@ -6153,5 +6153,60 @@
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "medialab-xan": {
+    "name": "xan",
+    "officialUrl": "https://github.com/medialab/xan",
+    "lastChecked": "2026-12-27T20:02:29.295Z",
+    "revisionIdentifier": "ad810073",
+    "lastVerified": "2026-12-27T20:02:29.295Z"
+  },
+  "hf-autotrust-jev-27b-vl": {
+    "name": "autotrust/AutoTrust-Decider-Pro-Vision-27B",
+    "officialUrl": "https://huggingface.co/autotrust/JEV-27B-VL",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-27T20:02:32.044Z",
+    "lastVerified": "2026-12-27T20:02:32.044Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-autotrust-jev-27b-vl",
+    "contentHash": "0c5ef649d077f4f03129fd5d6fef5921713a99cf5b40116bb93c5c821f838f34",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hasaneyldrm-exercises-dataset": {
+    "name": "exercises-dataset",
+    "officialUrl": "https://github.com/hasaneyldrm/exercises-dataset",
+    "lastChecked": "2026-12-27T20:02:34.500Z",
+    "revisionIdentifier": "7455efae",
+    "lastVerified": "2026-12-27T20:02:34.500Z"
+  },
+  "fabio-rovai-open-ontologies": {
+    "name": "fabio-rovai/open-ontologies",
+    "officialUrl": "https://github.com/fabio-rovai/open-ontologies",
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-27T20:02:41.461Z",
+    "lastVerified": "2026-12-27T20:02:41.461Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-fabio-rovai-open-ontologies",
+    "contentHash": "eda2ec81cdadf4941c9f91c44f8318e17ab267b94cc6a040089fd4039e103874",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 5,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "libsql-libsql": {
+    "name": "libsql",
+    "officialUrl": "https://github.com/libsql/libsql",
+    "lastChecked": "2026-12-27T20:02:41.860Z",
+    "revisionIdentifier": "ebdb7b6d",
+    "lastVerified": "2026-12-27T20:02:41.860Z"
   }
 }
