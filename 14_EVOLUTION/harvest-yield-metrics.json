@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-27T19:11:38.861Z",
-  "total_cycles_completed": 20850,
-  "total_learnings_persisted": 20850,
+  "last_updated": "2026-12-27T19:28:55.999Z",
+  "total_cycles_completed": 20852,
+  "total_learnings_persisted": 20852,
   "total_rules_promoted": 17501,
   "history": [
-    {
-      "timestamp": "2026-12-26T16:01:49.874Z",
-      "repository": "SupersonicLabs/Julia-1",
-      "learningId": "learn-huggingface-supersoniclabs-julia-1",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-26T16:01:51.908Z",
-      "repository": "FalkorDB/FalkorDB",
-      "learningId": "learn-github-falkordb-falkordb",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-26T16:25:14.814Z",
       "repository": "apple/LensVLM-9B",
@@ -1403,6 +1389,20 @@
       "repository": "dragonflydb/dragonfly",
       "learningId": "learn-github-dragonflydb-dragonfly",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-27T19:28:54.027Z",
+      "repository": "mudler/locate-anything.cpp-gguf",
+      "learningId": "learn-huggingface-mudler-locate-anything-cpp-gguf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-27T19:28:55.999Z",
+      "repository": "domcyrus/rustnet",
+      "learningId": "learn-github-domcyrus-rustnet",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

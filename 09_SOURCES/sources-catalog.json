@@ -75,8 +75,8 @@
     "sourceUrl": "https://huggingface.co/mudler/locate-anything.cpp-gguf",
     "sourceVersion": "hf-mudler-locate-anything.cpp-gguf",
     "license": "Open-Source",
-    "contentHash": "2947728ea6f72f06d8b3c3ca83ad06f45dc301deb09a7480a7876a3f407ca758",
-    "lastHarvestedAt": "2026-12-24T20:13:23.879Z",
+    "contentHash": "a27800368a8eb00e4b93d6f677ef112ab8fabd6a43a071bfefe0ace96ab6fbc4",
+    "lastHarvestedAt": "2026-12-27T19:28:54.021Z",
     "learningId": "learn-huggingface-mudler-locate-anything-cpp-gguf"
   },
   "hf-jialinyyzz-humanizer": {
@@ -6823,10 +6823,10 @@
     "repository": "domcyrus/rustnet",
     "platform": "github",
     "sourceUrl": "https://github.com/domcyrus/rustnet",
-    "sourceVersion": "13b824e3",
+    "sourceVersion": "366760d7",
     "license": "Apache-2.0",
-    "contentHash": "4027c24cb4f33e333d41b5bcf1547ba3053d99040bcff6489514f6bd6f74bbc7",
-    "lastHarvestedAt": "2026-12-24T21:56:38.260Z",
+    "contentHash": "703da35dfdaed1a98ac06abd3f45520a55ca2d699b6ef457a3632451ea2a58dc",
+    "lastHarvestedAt": "2026-12-27T19:28:55.897Z",
     "learningId": "learn-github-domcyrus-rustnet"
   },
   "futurice-pepperoni-app-kit": {

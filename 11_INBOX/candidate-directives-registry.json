@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-27T19:11:47.300Z",
+  "last_updated": "2026-12-27T19:29:12.718Z",
   "directives": [
     {
       "id": "CD-001",
@@ -194922,11 +194922,11 @@
       "domain_letter": "H"
     },
     {
-      "id": "CD-W878",
+      "id": "CD-S26M",
       "directive_title": "panels): show and drag the layer panel's scrollbars",
       "source_repo": "zseven-w-openpencil-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-W878-panels-show-and-drag-the-layer-panel-s-scrollbars.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-S26M-panels-show-and-drag-the-layer-panel-s-scrollbars.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-27",
@@ -196392,6 +196392,37 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-27",
       "domain_letter": "H"
+    },
+    {
+      "id": "CD-RPL9",
+      "directive_title": "document IP2Location LITE in Chinese and Japanese guides",
+      "source_repo": "domcyrus/rustnet",
+      "source_commit": "366760d7",
+      "staged_file": "11_INBOX/candidate-directives/CD-RPL9-document-ip2location-lite-in-chinese-and-japanese-guides.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-27",
+      "domain_letter": "B"
+    },
+    {
+      "id": "CD-RZPA",
+      "directive_title": "docs: document IP2Location LITE in Chinese and Japanese guides",
+      "source_repo": "domcyrus-rustnet-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-RZPA-docs-document-ip2location-lite-in-chinese-and-japanese-guides.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-27",
+      "domain_letter": "B"
+    },
+    {
+      "id": "CD-REV-C0C63A",
+      "directive_title": "panels): show and drag the layer panel's scrollbars",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zseven-w-openpencil",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-C0C63A-panels-show-and-drag-the-layer-panel-s-s.md",
+      "staged_date": "2026-12-27"
     }
   ]
 }

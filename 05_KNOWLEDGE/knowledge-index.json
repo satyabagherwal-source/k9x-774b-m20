@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-27T19:11:48.014Z",
+  "last_updated": "2026-12-27T19:29:13.544Z",
   "total_verified_learnings": 9429,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 41684,
+  "total_items": 41686,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "c4560b83c03bfe78fddcee83e25bd9d24a7d39ab115fcb680156d2b9a12fdde9",
+      "content_hash": "877669e0b7ab93f0d5901b6a57aa9667a83a72fbf003deea327ae85faab1872f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-27T18:08:29.338Z"
+      "persisted_at": "2026-12-27T19:29:13.544Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -232327,8 +232327,8 @@
       "slug": "domcyrus-rustnet",
       "platform": "github",
       "source_url": "https://github.com/domcyrus/rustnet",
-      "source_version": "13b824e3",
-      "content_hash": "4027c24cb4f33e333d41b5bcf1547ba3053d99040bcff6489514f6bd6f74bbc7",
+      "source_version": "366760d7",
+      "content_hash": "703da35dfdaed1a98ac06abd3f45520a55ca2d699b6ef457a3632451ea2a58dc",
       "dossier_path": "07_PROJECT_LEARNING/domcyrus-rustnet-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/domcyrus-rustnet-learnings.md",
       "promoted_rules": [
@@ -232443,7 +232443,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-24T21:56:37.844Z",
+      "verified_at": "2026-12-27T19:28:55.376Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -232485,10 +232485,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-domcyrus-rustnet-product-intelligence-domcyrus-rustnet-core-invariants.md",
       "title": "Product Intelligence: domcyrus/rustnet Core Invariants",
       "repository": "domcyrus/rustnet",
-      "source_version": "13b824e3",
-      "content_hash": "4e6d04375ef60ad87bd98d67b93d49017e02e01455169b0f1e694fcf7f835981",
+      "source_version": "366760d7",
+      "content_hash": "021131267ef61b80d566471004c7fe2933496a7c6b44f171dd202208649483ad",
       "domain_letter": "B",
-      "persisted_at": "2026-12-24T21:56:39.018Z"
+      "persisted_at": "2026-12-27T19:28:56.771Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-domcyrus-rustnet": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-domcyrus-rustnet",
@@ -232497,10 +232497,10 @@
       "relative_path": "08_VERIFICATION/domcyrus-rustnet-verification-protocol-empirical-defect-shield-for-domcyrus-rust.md",
       "title": "Verification Protocol: Empirical Defect Shield for domcyrus/rustnet",
       "repository": "domcyrus/rustnet",
-      "source_version": "13b824e3",
-      "content_hash": "639bcd5bcb07f42a7fb8ae51c5862a8a739e0b798762b1073d3ae0c67e7ff3aa",
+      "source_version": "366760d7",
+      "content_hash": "a355bcad64cfa18be7912f7c94b0f96c1aeffa17555f321cdfd981b33e065634",
       "domain_letter": "K",
-      "persisted_at": "2026-12-24T21:56:39.369Z"
+      "persisted_at": "2026-12-27T19:28:57.196Z"
     },
     "learn-github-aws-amplify-amplify-js": {
       "learning_id": "learn-github-aws-amplify-amplify-js",
@@ -232628,9 +232628,9 @@
       "title": "Product Intelligence: domcyrus-rustnet-learnings Core Invariants",
       "repository": "domcyrus-rustnet-learnings",
       "source_version": "HEAD",
-      "content_hash": "a9ab8f31b45b814253430058e5c34c4e36572eb9c1f0eba50e717523b1369c78",
+      "content_hash": "33c0ca55ee8f5809a91ed97812d307b96060758f1e08e08b52449eaa50abfe69",
       "domain_letter": "B",
-      "persisted_at": "2026-12-24T21:56:57.694Z"
+      "persisted_at": "2026-12-27T19:29:09.949Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-domcyrus-rustnet-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-domcyrus-rustnet-learnings",
@@ -232640,9 +232640,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for domcyrus-rustnet-learnings",
       "repository": "domcyrus-rustnet-learnings",
       "source_version": "HEAD",
-      "content_hash": "67d68cbd19e64cc497bf7b997499e694a9c03da638a71e72781681537f3deda3",
+      "content_hash": "a3f960b32a46eb6afddf6cde124d10c0d56badfb133b4bdc669eb5c2892b02d0",
       "domain_letter": "K",
-      "persisted_at": "2026-12-24T21:56:57.991Z"
+      "persisted_at": "2026-12-27T19:29:10.328Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-mistralai-mixtral-8x7b-instruct-v0-1-learning": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-mistralai-mixtral-8x7b-instruct-v0-1-learning",
@@ -246088,7 +246088,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/mudler/locate-anything.cpp-gguf",
       "source_version": "hf-mudler-locate-anything.cpp-gguf",
-      "content_hash": "2947728ea6f72f06d8b3c3ca83ad06f45dc301deb09a7480a7876a3f407ca758",
+      "content_hash": "a27800368a8eb00e4b93d6f677ef112ab8fabd6a43a071bfefe0ace96ab6fbc4",
       "dossier_path": "07_PROJECT_LEARNING/hf-mudler-locate-anything.cpp-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-mudler-locate-anything.cpp-gguf-learnings.md",
       "promoted_rules": [
@@ -246108,7 +246108,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-24T20:13:23.306Z",
+      "verified_at": "2026-12-27T19:28:53.594Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -246125,9 +246125,9 @@
       "title": "Research & Knowledge Intelligence: mudler/locate-anything.cpp-gguf Core Invariants",
       "repository": "mudler/locate-anything.cpp-gguf",
       "source_version": "hf-mudler-locate-anything.cpp-gguf",
-      "content_hash": "985d1927d9ce86a87174ff7d4ceca30b91bd6b3ddf5f36503b4e77ac47bec3dc",
+      "content_hash": "0bb478eaff99e0090d5d524c8423966f5eff892bb097b9557630ef15c44adac8",
       "domain_letter": "D",
-      "persisted_at": "2026-12-24T20:13:24.405Z"
+      "persisted_at": "2026-12-27T19:28:54.439Z"
     },
     "learn-github-zed-industries-zed": {
       "learning_id": "learn-github-zed-industries-zed",
@@ -246396,9 +246396,9 @@
       "title": "Research & Knowledge Intelligence: hf-mudler-locate-anything.cpp-gguf-learnings Core Invariants",
       "repository": "hf-mudler-locate-anything.cpp-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "fb5e9714f1261d4561ec23fac605402231ce1a22d7485ed892e806e02b592892",
+      "content_hash": "353214d2461c1e8fe11d42c571da1931f6f0d65f98770d7d9c534b3daf7e06c3",
       "domain_letter": "D",
-      "persisted_at": "2026-12-24T20:13:48.082Z"
+      "persisted_at": "2026-12-27T19:29:11.193Z"
     },
     "learn-huggingface-jialinyyzz-humanizer": {
       "learning_id": "learn-huggingface-jialinyyzz-humanizer",
@@ -570681,9 +570681,9 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "ce5eb859cf64c0b7f738ef0865e76c014f4f68afe5f6de45314f3ca7f749088a",
+      "content_hash": "eb84f177b86a9397e764bcc6ec21dc9b577d227ff7ba0954539ddf12777e01cc",
       "domain_letter": "K",
-      "persisted_at": "2026-12-27T18:08:28.846Z"
+      "persisted_at": "2026-12-27T19:29:13.147Z"
     },
     "candidate_directive-dev-__rt-throttle": {
       "item_id": "candidate_directive-dev-__rt-throttle",
@@ -585048,13 +585048,13 @@
       "item_id": "candidate_directive-panels-show-and-drag-the-layer-panel-s-scrollbars",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-W878-panels-show-and-drag-the-layer-panel-s-scrollbars.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-S26M-panels-show-and-drag-the-layer-panel-s-scrollbars.md",
       "title": "panels): show and drag the layer panel's scrollbars",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "bbcc24a146d8b238abb5e6dd5d1aae18393f807545b20c82a5c43dbc956cc7d9",
+      "content_hash": "f0d267881e30c3ecb2fed52cf87271447b73b86a6a47c82344fdb1aaa837d788",
       "domain_letter": "K",
-      "persisted_at": "2026-12-27T18:08:28.293Z"
+      "persisted_at": "2026-12-27T19:29:12.718Z"
     },
     "rule-16117": {
       "learning_id": "rule-16117",
@@ -587477,6 +587477,30 @@
       "content_hash": "fc3336538e3ccd3f30f368e83fc8a6d748079bdff3564ef440fd1d66312cb62f",
       "domain_letter": "H",
       "persisted_at": "2026-12-27T19:11:47.300Z"
+    },
+    "candidate_directive-document-ip2location-lite-in-chinese-and-japanese-guides": {
+      "item_id": "candidate_directive-document-ip2location-lite-in-chinese-and-japanese-guides",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-RPL9-document-ip2location-lite-in-chinese-and-japanese-guides.md",
+      "title": "document IP2Location LITE in Chinese and Japanese guides",
+      "repository": "domcyrus/rustnet",
+      "source_version": "366760d7",
+      "content_hash": "b330c34a024abecb221fac414f82b134e0efbd5fce5a00ea18d03da621e6c5a9",
+      "domain_letter": "B",
+      "persisted_at": "2026-12-27T19:28:56.398Z"
+    },
+    "candidate_directive-docs-document-ip2location-lite-in-chinese-and-japanese-guides": {
+      "item_id": "candidate_directive-docs-document-ip2location-lite-in-chinese-and-japanese-guides",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-RZPA-docs-document-ip2location-lite-in-chinese-and-japanese-guides.md",
+      "title": "docs: document IP2Location LITE in Chinese and Japanese guides",
+      "repository": "domcyrus-rustnet-learnings",
+      "source_version": "HEAD",
+      "content_hash": "466c80ca98302126ef53ca364300f5f9e1b560d80aff96be5521bde4f2c1a885",
+      "domain_letter": "B",
+      "persisted_at": "2026-12-27T19:29:09.504Z"
     }
   },
   "ai-builder-brain": {

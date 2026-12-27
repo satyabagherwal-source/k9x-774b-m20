@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-27T19:11:47.675Z",
+  "last_updated": "2026-12-27T19:29:13.147Z",
   "total_records": 4902,
   "domains": {
     "A": {
@@ -16023,8 +16023,8 @@
       "title": "Product Intelligence: domcyrus/rustnet Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-domcyrus-rustnet-product-intelligence-domcyrus-rustnet-core-invariants.md",
       "repository": "domcyrus/rustnet",
-      "content_hash": "4e6d04375ef60ad87bd98d67b93d49017e02e01455169b0f1e694fcf7f835981",
-      "created_at": "2026-12-24T21:56:39.018Z"
+      "content_hash": "021131267ef61b80d566471004c7fe2933496a7c6b44f171dd202208649483ad",
+      "created_at": "2026-12-27T19:28:56.771Z"
     },
     "domain_intelligence-technical-construction-intelligence-aws-amplify-amplify-js-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-aws-amplify-amplify-js-core-invariants",
@@ -16041,8 +16041,8 @@
       "title": "Product Intelligence: domcyrus-rustnet-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-domcyrus-rustnet-learnings-product-intelligence-domcyrus-rustnet-learnings-core-.md",
       "repository": "domcyrus-rustnet-learnings",
-      "content_hash": "a9ab8f31b45b814253430058e5c34c4e36572eb9c1f0eba50e717523b1369c78",
-      "created_at": "2026-12-24T21:56:57.694Z"
+      "content_hash": "33c0ca55ee8f5809a91ed97812d307b96060758f1e08e08b52449eaa50abfe69",
+      "created_at": "2026-12-27T19:29:09.949Z"
     },
     "DOM-D-2D29CC33": {
       "record_id": "DOM-D-2D29CC33",
@@ -19238,8 +19238,8 @@
       "title": "Research & Knowledge Intelligence: mudler/locate-anything.cpp-gguf Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-mudler-locate-anything-cpp-gguf-research-knowledge-intelligence-mudler-locate.md",
       "repository": "mudler/locate-anything.cpp-gguf",
-      "content_hash": "985d1927d9ce86a87174ff7d4ceca30b91bd6b3ddf5f36503b4e77ac47bec3dc",
-      "created_at": "2026-12-24T20:13:24.405Z"
+      "content_hash": "0bb478eaff99e0090d5d524c8423966f5eff892bb097b9557630ef15c44adac8",
+      "created_at": "2026-12-27T19:28:54.439Z"
     },
     "domain_intelligence-content-information-intelligence-zed-industries-zed-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-zed-industries-zed-core-invariants",
@@ -19307,8 +19307,8 @@
       "title": "Research & Knowledge Intelligence: hf-mudler-locate-anything.cpp-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-mudler-locate-anything-cpp-gguf-learnings-research-knowledge-intelligence-hf-.md",
       "repository": "hf-mudler-locate-anything.cpp-gguf-learnings",
-      "content_hash": "fb5e9714f1261d4561ec23fac605402231ce1a22d7485ed892e806e02b592892",
-      "created_at": "2026-12-24T20:13:48.082Z"
+      "content_hash": "353214d2461c1e8fe11d42c571da1931f6f0d65f98770d7d9c534b3daf7e06c3",
+      "created_at": "2026-12-27T19:29:11.193Z"
     },
     "domain_intelligence-research-knowledge-intelligence-jialinyyzz-humanizer-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-jialinyyzz-humanizer-core-invariants",
@@ -85998,8 +85998,8 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-zseven-w-openpencil-learnings-quality-verification-intelligence-zseven-w-openpen.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "ce5eb859cf64c0b7f738ef0865e76c014f4f68afe5f6de45314f3ca7f749088a",
-      "created_at": "2026-12-27T18:08:28.846Z"
+      "content_hash": "eb84f177b86a9397e764bcc6ec21dc9b577d227ff7ba0954539ddf12777e01cc",
+      "created_at": "2026-12-27T19:29:13.147Z"
     },
     "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar": {
       "record_id": "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar",

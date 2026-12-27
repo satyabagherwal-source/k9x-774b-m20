@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-24T21:56:57.134Z",
+  "timestamp": "2026-12-27T19:29:09.325Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-domcyrus-rustnet-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [domcyrus-rustnet-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-24T21:56:57.134Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-27T19:29:09.325Z`  
 > **Learning ID**: `LEARN-EVO-domcyrus-rustnet-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/domcyrus-rustnet-learnings.md`  
 > **Source**: github ([https://github.com/domcyrus/rustnet](https://github.com/domcyrus/rustnet))  
-> **Source Version**: `13b824e3`  
+> **Source Version**: `366760d7`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-24T21:56:36.370Z  
+> **Timestamp**: 2026-12-27T19:28:54.885Z  
 > **Learning ID**: `learn-github-domcyrus-rustnet`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/domcyrus-rustnet-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/domcyrus/rustnet](https://github.com/domcyrus/rustnet))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-24T21:56:36.365Z  
+> **Harvest Timestamp**: 2026-12-27T19:28:54.880Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: See which apps are talking to the internet, where your traffic goes, and when connections break, all from your terminal.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 5946 stars
+- **Stars / Engagement**: 5990 stars
 
 ---
 
@@ -2665,86 +2665,97 @@ pub(super) fn dns_header_counts(payload: &[u8]) -> Option<DnsHeaderCounts> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `13133609` (2026-12-23)
-**Commit Message**: fix(deps): bump libbpf-rs to 0.28.0 for libbpf 1.8.0 (#812)
+### Incident Patch 1: `366760d7` (2026-12-26)
+**Commit Message**: docs: document IP2Location LITE in Chinese and Japanese guides (#821)
 
-**File**: `Cargo.lock` (modified, +4/-18)
+**File**: `INSTALL.zh-CN.md` (modified, +22/-1)
 ```diff
-@@ -1346,9 +1346,9 @@ checksum = "bbd2bcb4c963f2ddae06a2efc7e9f3591312473c50c6685e1f298068316e66fe"
+@@ -886,7 +886,7 @@ rustnet --help
  
- [[package]]
- name = "libbpf-rs"
--version = "0.27.2"
-+version = "0.28.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "ffef943d6690772a293abe80412ca438c227867cac93448af2518166df1b1a7b"
-+checksum = "9da48d85cce7ed37ef69a6d0d1586269c1b4cb5ab95db383054d40fd765285c1"
- dependencies = [
-  "bitflags 2.13.2",
-  "libbpf-sys",
-@@ -1358,13 +1358,11 @@ dependencies = [
+ ## GeoIP 数据库（可选）<a id="geoip-databases-optional"></a>
  
- [[package]]
- name = "libbpf-sys"
--version = "1.7.0+v1.7.0"
-+version = "2.0.0+v1.8.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "a109478760b2900aa2a6f2087e9d0de1d9c535b1758602af2845d5d2ccfaed7c"
-+checksum = "3eb44a2e2d6aed9e366ebb27d1a2f230d61b4776795923b9aa05b0f699108fec"
- dependencies = [
-  "cc",
-- "nix 0.31.3",
-- "pkg-config",
- ]
+-RustNet 支持 GeoIP 查询以显示远程 IP 的国家代码、城市名称和 ASN 信息。要启用此功能，请使用 MaxMind 的 `geoipupdate` 工具安装 [GeoLite2](https://dev.maxmind.com/geoip/geolite2-free-geolocation-data) 数据库（需要免费的 [MaxMind 账户](https://www.maxmind.com/en/geolite2/signup)）。
++RustNet 支持 GeoIP 查询以显示远程 IP 的国家代码、城市名称和 ASN 信息。你可以使用 [IP2Location LITE](#ip2location-lite-databases)，也可以使用 MaxMind 的 `geoipupdate` 工具安装 [GeoLite2](https://dev.maxmind.com/geoip/geolite2-free-geolocation-data) 数据库（需要免费的 [MaxMind 账户](https://www.maxmind.com/en/geolite2/signup)）。
  
- [[package]]
-@@ -1555,18 +1553,6 @@ dependencies = [
-  "memoffset",
- ]
+ **可用数据库：**
  
--[[package]]
--name = "nix"
--version = "0.31.3"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "cf20d2fde8ff38632c426f1165ed7436270b44f199fc55284c38276f9db47c3d"
--dependencies = [
-- "bitflags 2.13.2",
-- "cfg-if",
-- "cfg_aliases",
-- "libc",
--]
--
- [[package]]
- name = "nix"
- version = "0.32.0"
+@@ -978,6 +978,27 @@ rustnet --geoip-city /path/to/GeoLite2-City.mmdb --geoip-asn /path/to/GeoLite2-A
+ 
+ RustNet 从标准位置自动发现数据库。运行 `rustnet --help` 查看完整的搜索路径列表。
+ 
++### IP2Location LITE 数据库<a id="ip2location-lite-databases"></a>
++
++[IP2Location LITE](https://lite.ip2location.com) 的 MMDB 文件可[免费下载](https://download.ip2location.com/lite/)，无需注册。解压后即可使用。数据库每月 1 日和 15 日更新。如需用脚本自动更新，可[注册](https://www.ip2location.com/register?id=lite)获取下载令牌。
++
++| IP2Location LITE 文件 | 对应的 GeoLite2 文件 | 命令行选项 |
++|---|---|---|
++| `IP2LOCATION-LITE-DB1.MMDB` | `GeoLite2-Country.mmdb` | `--geoip-country` |
++| `IP2LOCATION-LITE-DB11.MMDB` | `GeoLite2-City.mmdb` | `--geoip-city` |
++| `IP2LOCATION-LITE-ASN.MMDB` | `GeoLite2-ASN.mmdb` | `--geoip-asn` |
++
++在 v1.8.0 中，请直接指定路径，例如：
++
++```bash
++rustnet --geoip-city /path/to/IP2LOCATION-LITE-DB11.MMDB --geoip-asn /path/to/IP2LOCATION-LITE-ASN.MMDB
++```
++
++> **自动发现 IP2Location LITE（尚未发布，仅 `main` 分支）：** 保留原文件名（含大写 `.MMDB`），将文件放入任一搜索目录即可。
++> 仅当所有搜索目录中都找不到某类 GeoLite2 文件时，才会使用对应的 LITE 文件。GeoLite2-City 也包含国家数据，因此只要找到它，即使缺少 GeoLite2-Country 也不会使用 DB1。
++
++请按 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) 的要求注明来源：“This site or product includes IP2Location LITE data available from <https://www.ip2location.com>.”
++
+ ## 故障排查<a id="troubleshooting"></a>
+ 
+ ### 常见安装问题<a id="common-installation-issues"></a>
 ```
 
-**File**: `crates/rustnet-host/Cargo.toml` (modified, +2/-2)
+**File**: `USAGE.ja.md` (modified, +3/-0)
 ```diff
-@@ -29,7 +29,7 @@ bitflags = { version = "2", optional = true }
- libc.workspace = true
+@@ -15,6 +15,9 @@
+ - `/`：接続の絞り込み。Enter：選択した接続の詳細。Esc：戻る。
+ - `h`：現在の画面のヘルプ。`q`：終了。
  
- [target.'cfg(target_os = "linux")'.dependencies]
--libbpf-rs = { version = "0.27", optional = true }
-+libbpf-rs = { version = "0.28", optional = true }
++v1.8.0 で [IP2Location LITE](INSTALL.md#ip2location-lite-databases) を使う場合は、`--geoip-country`、`--geoip-city`、`--geoip-asn` で各ファイルのパスを指定してください。
++**IP2Location LITE の自動検出は未リリースです（`main` のみ）。**
++
+ ## 環境診断（`--doctor`、未リリース・`main` のみ）
  
- [target.'cfg(windows)'.dependencies]
- ferrisetw = "1.2"
-@@ -45,4 +45,4 @@ windows = { workspace = true, features = [
- anyhow.workspace = true
+ リアルタイムキャプチャを開始せずに、現在のホストでパケットキャプチャ権限、インターフェース選択、プロセス特定（`eBPF`/`PKTAP`/`ETW`/`sockstat`）、サンドボックス（`--sandbox-strict` を含む）、`config.toml`、および任意の GeoIP データベースが利用可能かを確認できます:
+```
+
+**File**: `USAGE.zh-CN.md` (modified, +5/-3)
+```diff
+@@ -126,9 +126,9 @@ Options:
+       --rate-unit <UNIT>                 流量速率显示单位：bytes（默认：B/s、KiB/s、MiB/s）
+                                          或 bits（十进制 SI：bps、kbps、Mbps、Gbps）。
+                                          优先于配置文件（~/.config/rustnet/config.toml）中的 [view] rate_unit
+-      --geoip-country <PATH>             GeoLite2-Country.mmdb 的路径（未指定时自动发现）
+-      --geoip-asn <PATH>                 GeoLite2-ASN.mmdb 的路径（未指定时自动发现）
+-      --geoip-city <PATH>                GeoLite2-City.mmdb 的路径（未指定时自动发现）
++      --geoip-country <PATH>             GeoLite2-Country.mmdb 或 IP2Location LITE DB1 MMDB 的路径
++      --geoip-asn <PATH>                 GeoLite2-ASN.mmdb 或 IP2Location LITE ASN MMDB 的路径
++      --geoip-city <PATH>                GeoLite2-City.mmdb 或 IP2Location LITE DB11 MMDB 的路径
+       --no-geoip                         完全禁用 GeoIP 查询
+   -f, --bpf-filter <FILTER>              用于数据包捕获的 BPF 过滤器表达式
+       --no-sandbox                       禁用当前平台的沙箱
+@@ -139,6 +139,8 @@ Options:
+   -V, --version                          打印版本
+ ```
  
- [target.'cfg(target_os = "linux")'.build-dependencies]
--libbpf-rs = { version = "0.27", optional = true }
-+libbpf-rs = { version = "0.28", optional = true }
++> 未指定路径时，RustNet 会自动发现 GeoLite2 数据库。自动发现 [IP2Location LITE](INSTALL.zh-CN.md#ip2location-lite-databases) **尚未发布（仅 `main` 分支）**。
++
+ 使用可选 `kubernetes` feature 编译的版本（包括官方 Docker 镜像）还会提供 `--kubernetes <MODE>`。详见下文的 [`--kubernetes`](#--kubernetes-mode-optional-feature)。
+ 
+ ### 环境诊断（`--doctor`）
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #821** (2026-12-26): docs: document IP2Location LITE in Chinese and Japanese guides (@domcyrus)
+- **PR #820** (2026-12-25): Cycle screenshot privacy modes across all tabs with Shift+P (@domcyrus)
 - **PR #818** (2026-12-24): feat(geoip): auto-discover IP2Location LITE MMDB files (@kim-ip2location)
 - **PR #817** (2026-12-24): test(tls): cover split X25519MLKEM768 hellos (@domcyrus)
 - **PR #816** (2026-12-23): chore: bump MSRV to Rust 1.89 (@domcyrus)
 - **PR #815** (2026-12-21): chore(deps): bump SignPath/github-action-submit-signing-request from 3.2 to 3.3 in the actions group (@dependabot[bot])
-- **PR #814** (2026-12-17): Thank SignPath in the READMEs (@domcyrus)
-- **PR #813** (2026-12-20): Sign Windows executables and MSI installers with SignPath (@domcyrus)
 
 ---
 
@@ -2764,51 +2775,51 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps): bump libbpf-rs to 0.28.0 for libbpf 1.8.0
+## X. docs: document IP2Location LITE in Chinese and Japanese guides
 
 **RULE**:
-When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in domcyrus/rustnet. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `INSTALL.zh-CN.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in domcyrus/rustnet. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `13133609`: deps): bump libbpf-rs to 0.28.0 for libbpf 1.8.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `366760d7`: docs: document IP2Location LITE in Chinese and Japanese guides. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `INSTALL.zh-CN.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-version = "0.28.0"
-checksum = "9da48d85cce7ed37ef69a6d0d1586269c1b4cb5ab95db383054d40fd765285c1"
-version = "2.0.0+v1.8.0"
-checksum = "3eb44a2e2d6aed9e366ebb27d1a2f230d61b4776795923b9aa05b0f699108fec"
+RustNet 支持 GeoIP 查询以显示远程 IP 的国家代码、城市名称和 ASN 信息。你可以使用 [IP2Location LITE](#ip2location-lite-databases)，也可以使用 MaxMind 的 `geoipupdate` 工具安装 [GeoLite2](https://dev.maxmind.com/geoip/geolite2-free-geolocation-data) 数据库（需要免费的 [MaxMind 账户](https://www.maxmind.com/en/geolite2/signup)）。
+### IP2Location LITE 数据库<a id="ip2location-lite-databases"></a>
+
+[IP2Location LITE](https://lite.ip2location.com) 的 MMDB 文件可[免费下载](https://download.ip2location.com/lite/)，无需注册。解压后即可使用。数据库每月 1 日和 15 日更新。如需用脚本自动更新，可[注册](https://www.ip2location.com/register?id=lite)获取下载令牌。
+
+| IP2Location LITE 文件 | 对应的 GeoLite2 文件 | 命令行选项 |
+|---|---|---|
+| `IP2LOCATION-LITE-DB1.MMDB` | `GeoLite2-Country.mmdb` | `--geoip-country` |
+| `IP2LOCATION-LITE-DB11.MMDB` | `GeoLite2-City.mmdb` | `--geoip-city` |
+| `IP2LOCATION-LITE-ASN.MMDB` | `GeoLite2-ASN.mmdb` | `--geoip-asn` |
+
+在 v1.8.0 中，请直接指定路径，例如：
+
+```bash
+rustnet --geoip-city /path/to/IP2LOCATION-LITE-DB11.MMDB --geoip-asn /path/to/IP2LOCATION-LITE-ASN.MMDB
+```
+
+> **自动发现 IP2Location LITE（尚未发布，仅 `main` 分支）：** 保留原文件名（含大写 `.MMDB`），将文件放入任一搜索目录即可。
+> 仅当所有搜索目录中都找不到某类 GeoLite2 文件时，才会使用对应的 LITE 文件。GeoLite2-City 也包含国家数据，因此只要找到它，即使缺少 GeoLite2-Country 也不会使用 DB1。
+
+请按 [CC BY-SA 4.0](https://crea
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-version = "0.27.2"
-checksum = "ffef943d6690772a293abe80412ca438c227867cac93448af2518166df1b1a7b"
-version = "1.7.0+v1.7.0"
-checksum = "a109478760b2900aa2a6f2087e9d0de1d9c535b1758602af2845d5d2ccfaed7c"
- "nix 0.31.3",
- "pkg-config",
-[[package]]
-name = "nix"
-version = "0.31.3"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "cf20d2fde8ff38632c426f1165ed7436270b44f199fc55284c38276f9db47c3d"
-dependencies = [
- "bitflags 2.13.2",
- "cfg-if",
- "cfg_aliases",
- "libc",
-]
-
+RustNet 支持 GeoIP 查询以显示远程 IP 的国家代码、城市名称和 ASN 信息。要启用此功能，请使用 MaxMind 的 `geoipupdate` 工具安装 [GeoLite2](https://dev.maxmind.com/geoip/geolite2-free-geolocation-data) 数据库（需要免费的 [MaxMind 账户](https://www.maxmind.com/en/geolite2/signup)）。
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `13133609` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `366760d7` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

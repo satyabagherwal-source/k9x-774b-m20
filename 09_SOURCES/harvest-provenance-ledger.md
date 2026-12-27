@@ -22263,3 +22263,5 @@ Every entry in this ledger must capture:
 | `learn-github-envoyproxy-envoy` | `https://github.com/envoyproxy/envoy` | `470908c2` | Multi-dimensional audit evidence | 2026-12-27T19:11:34.797Z |
 | `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `208018ab` | Multi-dimensional audit evidence | 2026-12-27T19:11:37.377Z |
 | `learn-github-dragonflydb-dragonfly` | `https://github.com/dragonflydb/dragonfly` | `d8d5a817` | Multi-dimensional audit evidence | 2026-12-27T19:11:38.854Z |
+| `learn-huggingface-mudler-locate-anything-cpp-gguf` | `https://huggingface.co/mudler/locate-anything.cpp-gguf` | `hf-mudler-` | Multi-dimensional audit evidence | 2026-12-27T19:28:54.021Z |
+| `learn-github-domcyrus-rustnet` | `https://github.com/domcyrus/rustnet` | `366760d7` | Multi-dimensional audit evidence | 2026-12-27T19:28:55.897Z |
