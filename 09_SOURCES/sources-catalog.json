@@ -1155,8 +1155,8 @@
     "sourceUrl": "https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct",
     "sourceVersion": "hf-qwen-qwen3-vl-8b-instruct",
     "license": "Open-Source",
-    "contentHash": "90f6882f99c42a5326ec7be2b011c61f98b308ca61da9110405f660504458845",
-    "lastHarvestedAt": "2026-12-24T16:26:23.241Z",
+    "contentHash": "82c756eb8e397c793e77cb5bb7ab59294af802805d721000e7fc28abec1dcd2a",
+    "lastHarvestedAt": "2026-12-27T12:41:00.034Z",
     "learningId": "learn-huggingface-qwen-qwen3-vl-8b-instruct"
   },
   "hf-nomic-ai-nomic-embed-text-v1.5": {
@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "1004cbb2",
+    "sourceVersion": "6cb57bba",
     "license": "Apache-2.0",
-    "contentHash": "c097b3feb7c060e74a2b54a828e428e7e53bf35b340a509d35d1329b7e2dcea2",
-    "lastHarvestedAt": "2026-12-27T11:08:09.688Z",
+    "contentHash": "af0f6fe247cde4d368cfef754b8a50b5f1d3e41437c705c4c072f0b53f3b92e4",
+    "lastHarvestedAt": "2026-12-27T12:41:16.945Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -5423,10 +5423,10 @@
     "repository": "ydb-platform/ydb",
     "platform": "github",
     "sourceUrl": "https://github.com/ydb-platform/ydb",
-    "sourceVersion": "39c1025b",
+    "sourceVersion": "047aae2c",
     "license": "Apache-2.0",
-    "contentHash": "e0b13594776767d3ba850848ef09cccfcc7e0995ed5240bcd139382c5b06a45e",
-    "lastHarvestedAt": "2026-12-26T01:56:38.553Z",
+    "contentHash": "713ede251705d9ca85069b8272e73527be7f0a0a085ca1b53fd31d3637771419",
+    "lastHarvestedAt": "2026-12-27T12:41:17.132Z",
     "learningId": "learn-github-ydb-platform-ydb"
   },
   "arco-design-arco-design-vue": {
@@ -6143,10 +6143,10 @@
     "repository": "Dicklesworthstone/destructive_command_guard",
     "platform": "github",
     "sourceUrl": "https://github.com/Dicklesworthstone/destructive_command_guard",
-    "sourceVersion": "d1c5b176",
+    "sourceVersion": "e0e4077d",
     "license": "NOASSERTION",
-    "contentHash": "a2f25694e86f61675abb9e797ebfbb308612c8343f0089fd63ba0965f1a7d249",
-    "lastHarvestedAt": "2026-12-24T17:33:37.330Z",
+    "contentHash": "f574489fb43fa87f31e578ef2f95b5ff809e76ea8496f474c08da1d1d53c2a4d",
+    "lastHarvestedAt": "2026-12-27T12:41:02.805Z",
     "learningId": "learn-github-dicklesworthstone-destructive_command_guard"
   },
   "xinthink-react-native-material-kit": {
@@ -15563,10 +15563,10 @@
     "repository": "authelia/authelia",
     "platform": "github",
     "sourceUrl": "https://github.com/authelia/authelia",
-    "sourceVersion": "7ef45796",
+    "sourceVersion": "f55c051f",
     "license": "Apache-2.0",
-    "contentHash": "c0a5ad6a00c95f4f885b684adefb35615b317cf9dff24fa42cfda461f9822755",
-    "lastHarvestedAt": "2026-12-27T03:01:13.310Z",
+    "contentHash": "dd1b89496059f36f9355431bc5ebfae28550002a4aa650a92f9a1f8005dba1ba",
+    "lastHarvestedAt": "2026-12-27T12:41:14.203Z",
     "learningId": "learn-github-authelia-authelia"
   },
   "hf-ista-daslab-nemochonk-nano-95b-a7b-preview-gsq-rco-gguf": {

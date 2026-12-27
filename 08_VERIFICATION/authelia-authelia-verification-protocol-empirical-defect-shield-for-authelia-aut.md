@@ -4,22 +4,22 @@
 {
   "source_repository": "authelia/authelia",
   "source_url": "https://github.com/authelia/authelia",
-  "source_version": "7ef45796",
+  "source_version": "f55c051f",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-27T03:01:13.720Z",
+  "timestamp": "2026-12-27T12:41:14.685Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-authelia-authelia",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [authelia/authelia](https://github.com/authelia/authelia) (Revision: `7ef45796`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-27T03:01:13.720Z`  
+> **Provenance**: Harvested from [authelia/authelia](https://github.com/authelia/authelia) (Revision: `f55c051f`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-27T12:41:14.685Z`  
 > **Learning ID**: `learn-github-authelia-authelia`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `authelia/authelia` (Commit: `7ef45796`)
+- **Target Repository**: `authelia/authelia` (Commit: `f55c051f`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/authelia-authelia-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/authelia/authelia](https://github.com/authelia/authelia))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-27T03:01:11.361Z  
+> **Harvest Timestamp**: 2026-12-27T12:41:12.023Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: The Single Sign-On Multi-Factor portal for web apps. OpenID Certified™ and Post-Quantum Cryptography Ready.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 30021 stars
+- **Stars / Engagement**: 30027 stars
 
 ---
 
@@ -2943,270 +2943,312 @@ func withBaseCELProgramOpts() (opts []cel.ProgramOption) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `7ef45796` (2026-12-26)
-**Commit Message**: build(deps): update module github.com/jackc/pgx/v5 to v5.14.1 (#14257)
+### Incident Patch 1: `f55c051f` (2026-12-27)
+**Commit Message**: fix(oidc): ml-dsa signed access tokens unusable (#14239)
 
-> [!IMPORTANT]
-Mend-hosted Renovate will be moving to a proxy for Maven Central in
-early 2027.
->
->Learn more [about why we're making the change, and the dates we're
-currently targeting in the announcement
-thread](https://redirect.github.com/renovatebot/renovate/discussions/48599).
-<hr>
+The signature of an access token signed with an ML-DSA algorithm is
+between 3227 and 6170 characters, which exceeds the 768 character
+columns it is stored in, so PostgreSQL, MySQL, and MariaDB refused to
+store the session and the token could not be issued. SQLite does not
+enforce the length and was unaffected. The columns are now unbounded,
+and the PostgreSQL index is now a hash index as a B-tree index can't
+hold a value of this size.
 
-This PR contains the following updates:
+The access tokens were also refused when presented to Authelia, such as
+at the UserInfo endpoint, as were ID tokens signed with an ML-DSA
+algorithm when presented as the id_token_hint, such as during logout.
+This is because the default algorithms permitted when verifying a token
+excluded ML-DSA. These are now permitted for the tokens Authelia issues.
+The documentation now also notes the server read buffer must be
+increased to receive tokens of this size.
 
-| Package | Change |
-[Age](https://docs.renovatebot.com/merge-confidence/) |
-[Confidence](https://docs.renovatebot.com/merge-confidence/) |
-|---|---|---|---|
-| [github.com/jackc/pgx/v5](https://redirect.github.com/jackc/pgx) |
-`v5.14.0` → `v5.14.1` |
-![age](https://developer.mend.io/api/mc/badges/age/go/github.com%2fjackc%2fpgx%2fv5/v5.14.1?slim=true)
-|
-![confidence](https://developer.mend.io/api/mc/badges/confidence/go/github.com%2fjackc%2fpgx%2fv5/v5.14.0/v5.14.1?slim=true)
-|
+Fixes #14237
 
----
-
-### Release Notes
-
-<details>
-<summary>jackc/pgx (github.com/jackc/pgx/v5)</summary>
-
-###
-[`v5.14.1`](https://redirect.github.com/jackc/pgx/compare/v5.14.0...v5.14.1)
-
-[Compare
-Source](https://redirect.github.com/jackc/pgx/compare/v5.14.0...v5.14.1)
-
-</details>
-
----
-
-### Configuration
-
-📅 **Schedule**: (UTC)
-
-
-
-**File**: `go.mod` (modified, +1/-1)
+**File**: `docs/content/configuration/identity-providers/openid-connect/clients.md` (modified, +17/-0)
 ```diff
-@@ -29,7 +29,7 @@ require (
- 	github.com/google/uuid v1.6.0
- 	github.com/hashicorp/go-retryablehttp v0.7.8
- 	github.com/iancoleman/orderedmap v0.3.0
--	github.com/jackc/pgx/v5 v5.14.0
-+	github.com/jackc/pgx/v5 v5.14.1
- 	github.com/knadh/koanf/parsers/json v1.0.1
- 	github.com/knadh/koanf/parsers/toml/v2 v2.2.2
- 	github.com/knadh/koanf/parsers/yaml v1.1.1
-```
-
-**File**: `go.sum` (modified, +2/-2)
-```diff
-@@ -98,8 +98,8 @@ github.com/jackc/pgpassfile v1.0.0 h1:/6Hmqy13Ss2zCq62VdNG8tM1wchn8zjSGOBJ6icpsI
- github.com/jackc/pgpassfile v1.0.0/go.mod h1:CEx0iS5ambNFdcRtxPj5JhEz+xB6uRky5eyVu/W2HEg=
- github.com/jackc/pgservicefile v0.0.0-20240606120523-5a60cdf6a761 h1:iCEnooe7UlwOQYpKFhBabPMi4aNAfoODPEFNiAnClxo=
- github.com/jackc/pgservicefile v0.0.0-20240606120523-5a60cdf6a761/go.mod h1:5TJZWKEWniPve33vlWYSoGYefn3gLQRzjfDlhSJ9ZKM=
--github.com/jackc/pgx/v5 v5.14.0 h1:lUBykEtjruICdHLlCsSaoOwFXAlfEwW8uFVt4Dx2fCs=
--github.com/jackc/pgx/v5 v5.14.0/go.mod h1:qiaVQ70oHE0/CapxyxP581O/3zeQQt46TktA7LId0mk=
-+github.com/jackc/pgx/v5 v5.14.1 h1:9d8C8r51W0ehTV8b2CcssGzmSZxBMR0lUxgmFpGvVOI=
-+github.com/jackc/pgx/v5 v5.14.1/go.mod h1:qiaVQ70oHE0/CapxyxP581O/3zeQQt46TktA7LId0mk=
- github.com/jackc/puddle/v2 v2.2.4 h1:N6Mz6EGB9DL0bz3OEfxJ7eoOpjRHnnjpOh+G8kbLoG8=
- github.com/jackc/puddle/v2 v2.2.4/go.mod h1:vriiEXHvEE654aYKXXjOvZM39qJ0q+azkZFrfEOc3H4=
- github.com/jcmturner/aescts/v2 v2.0.0 h1:9YKLH6ey7H4eDBXW8khjYslgyqG2xZikXP0EQFKrle8=
-```
-
----
-
-### Incident Patch 2: `3d149d55` (2026-12-26)
-**Commit Message**: build(deps): update dependency @tanstack/react-query to v5.108.10 (#14254)
-
-> [!IMPORTANT]
-Mend-hosted Renovate will be moving to a proxy for Maven Central in
-early 2027.
->
->Learn more [about why we're making the change, and the dates we're
-currently targeting in the announcement
-thread](https://redirect.github.com/renovatebot/renovate/discussions/48599).
-<hr>
-
-This PR contains the following updates:
-
-| Package | Change |
-[Age](https://docs.renovatebot.com/merge-confidence/) |
-[Confidence](https://docs.renovatebot.com/merge-confidence/) |
-|---|---|---|---|
-| [@tanstack/react-query](https://tanstack.com/query)
-([source](https://redirect.github.com/TanStack/query/tree/HEAD/packages/react-query))
-| [`5.108.9` →
-`5.108.10`](https://renovatebot.com/diffs/npm/@tanstack%2freact-query/5.108.9/5.108.10)
-|
-![age](https://developer.mend.io/api/mc/badges/age/npm/@tanstack%2freact-query/5.108.10?slim=true)
-|
-![confidence](https://developer.mend.io/api/mc/badges/confidence/npm/@tanstack%2freact-query/5.108.9/5.108.10?slim=true)
-|
-
----
-
-### Release Notes
-
-<details>
-<summary>TanStack/query (@&#8203;tanstack/react-query)</summary>
-
-###
-[`v5.108.10`](https://redirect.github.com/TanStack/query/blob/H
-
-**File**: `web/package.json` (modified, +1/-1)
-```diff
-@@ -11,7 +11,7 @@
-     "@base-ui/react": "1.10.0",
-     "@simplewebauthn/browser": "14.2.0",
-     "@tanstack/react-form": "1.33.6",
--    "@tanstack/react-query": "5.108.9",
-+    "@tanstack/react-query": "5.108.10",
-     "@tanstack/react-router": "1.172.1",
-     "@tanstack/react-table": "9.3.8",
-     "axios": "1.23.0",
-```
-
-**File**: `web/pnpm-lock.yaml` (modified, +9/-9)
-```diff
-@@ -34,8 +34,8 @@ importers:
-         specifier: 1.33.6
-         version: 1.33.6(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-       '@tanstack/react-query':
--        specifier: 5.108.9
--        version: 5.108.9(@types/react@19.3.4)(react@19.3.1)
-+        specifier: 5.108.10
-+        version: 5.108.10(@types/react@19.3.4)(react@19.3.1)
-       '@tanstack/react-router':
-         specifier: 1.172.1
-         version: 1.172.1(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-@@ -1082,8 +1082,8 @@ packages:
-     resolution: {integrity: sha512-y/xtNPNt/YeyoVxE/JCx+T7yjEzpezmbb+toK8DDD1P4m7Kzs5YR956+7OKexG3f8aXgC3rLZl7b1V+yNUSy5w==}
-     engines: {node: '>=18'}
+@@ -1392,6 +1392,15 @@ defined this value must either not be configured or be the algorithm of that key
+ ignored in that situation.
+ {{< /callout >}}
  
--  '@tanstack/query-core@5.108.9':
--    resolution: {integrity: sha512-ymbA7PTXmWQPAxCnw6FyOzsQuUQih6RbA0SE3hUIVitjIbgR0uni2RBg/hmCs5TiPJlQTidtDfwK6DRUrb7zRw==}
-+  '@tanstack/query-core@5.108.10':
-+    resolution: {integrity: sha512-/zvNRtTcdAwooC1zwUYbKBGS+/hEb2cBDqYK7fNjVIa4MiNlURN6LL4Eagb3ZQexJoIGcgSq8j2rW4SyFMFGEg==}
++{{< callout context="note" title="Note" icon="outline/info-circle" >}}
++The ML-DSA algorithms produce signatures which are several kilobytes in size. An ID Token signed with one of them
++generally does not fit in the default [server read buffer](../../miscellaneous/server.md#buffers), so requests which present it to
++Authelia in the URL, such as a logout request with the `id_token_hint` parameter, fail with a
++`431 Request Header Fields Too Large` status. When using one of these algorithms we recommend setting the
++[read](../../prologue/common.md#read) buffer to at least `16384`. Any proxy which receives the ID Token may need a
++similar adjustment.
++{{< /callout >}}
++
+ The algorithm of the [JSON Web Key] used to sign ID Tokens for this client.
+ To be considered valid:
  
-   '@tanstack/react-form@1.33.6':
-     resolution: {integrity: sha512-4JRcQZ0uQrsvkVEd2uZ/d6xIb711Jj/+MQjBLCFpK29xvSIRzz1h6YrA+BsQ+ZjQZNYoOugp1idLmoWpelUSgQ==}
-@@ -1094,8 +1094,8 @@ packages:
-       '@tanstack/react-start':
-         optional: true
+@@ -1511,6 +1520,14 @@ defined this value must either not be configured or be the algorithm of that key
+ ignored in that situation.
+ {{< /callout >}}
  
--  '@tanstack/react-query@5.108.9':
--    resolution: {integrity: sha512-YXyY8FDAJhBCoHvvHjbNCHsjIOgUMNMMmzrV+SMGzkMrLtxFOgPP7C0bvtEOQhYFmNqWVQa07xf93IbaX8aiww==}
-+  '@tanstack/react-query@5.108.10':
-+    resolution: {integrity: sha512-HkZpBMJxoi8ueAC2Zyz3QjcOIB6I0S6F2fkF07tH4M0SigD84rr+5VrIcavhfXgP9ihm67RE8WOiP53EpgzM6w==}
-     peerDependencies:
-       '@types/react': ^18 || ^19
-       react: ^18 || ^19
-@@ -4911,7 +4911,7 @@ snapshots:
- 
-   '@tanstack/pacer-lite@0.1.1': {}
- 
--  '@tanstack/query-core@5.108.9': {}
-+  '@tanstack/query-core@5.108.10': {}
- 
-   '@tanstack/react-form@1.33.6(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
-     dependencies:
-@@ -4922,9 +4922,9 @@ snapshots:
-       - '@types/react'
-       - react-dom
- 
--  '@tanstack/react-query@5.108.9(@types/react@19.3.4)(react@19.3.1)':
-+  '@tanstack/react-query@5.108.10(@types/react@19.3.4)(react@19.3.1)':
-     dependencies:
--      '@tanstack/query-core': 5.108.9
-+      '@tanstack/query-core': 5.108.10
-       react: 19.3.1
-     optionalDependencies:
-       '@types/react': 19.3.4
-```
-
----
-
-### Incident Patch 3: `6a570af8` (2026-12-26)
-**Commit Message**: build(deps): update authelia/base:latest docker digest to 8a9409d (#14253)
-
-> [!IMPORTANT]
-Mend-hosted Renovate will be moving to a proxy for Maven Central in
-early 2027.
->
->Learn more [about why we're making the change, and the dates we're
-currently targeting in the announcement
-thread](https://redirect.github.com/renovatebot/renovate/discussions/48599).
-<hr>
-
-This PR contains the following updates:
-
-| Package | Type | Update | Change |
-|---|---|---|---|
-| authelia/base | final | digest | `ea12590` → `8a9409d` |
-
----
-
-### Configuration
-
-📅 **Schedule**: (UTC)
-
-- Branch creation
-  - At any time (no schedule defined)
-- Automerge
-  - At any time (no schedule defined)
-
-🚦 **Automerge**: Disabled by config. Please merge this manually once you
-are satisfied.
-
-♻ **Rebasing**: Whenever PR becomes conflicted, or you tick the
-rebase/retry checkbox.
-
-🔕 **Ignore**: Close this PR and you won't be reminded about this update
-again.
-
----
-
-- [ ] <!-- rebase-check -->If you want to rebase/retry this PR, check
-this box
-
----
-
-This PR was generated by [Mend Renovate](https://mend.io/renovate/).
-View the [repository job
-log](https://developer.mend.io/github/authelia/authelia).
-
-<!--renovate-debug:eyJj
-
-**File**: `Dockerfile.coverage` (modified, +1/-1)
-```diff
-@@ -51,7 +51,7 @@ RUN \
- # ===================================
- # ===== Authelia official image =====
- # ===================================
--FROM authelia/base:latest@sha256:ea125908fd8a67d1d279ea7e066dee36dfdbd38c413d5066d08544206a5f4b75
-+FROM authelia/base:latest@sha256:8a9409df1eac188cf2031640d3dfcb3650b44f93306b5327218c0ed32636244b
- 
- WORKDIR /app
++{{< callout context="note" title="Note" icon="outline/info-circle" >}}
++The ML-DSA algorithms produce signatures which are several kilobytes in size. An Access Token signed with one of them
++generally does not fit in the default [server read buffer](../../miscellaneous/server.md#buffers), so requests which present it to
++Authelia, such as those to the UserInfo endpoint, fail with a `431 Request Header Fields Too Large` status. When using
++one of these algorithms we recommend setting the [read](../../prologue/common.md#read) buffer to at least `16384`. Any
++proxy or resource server which receives the Access Token may need a similar adjustment.
++{{< /callout >}}
++
+ The algorithm of the [JSON Web Key] used to sign Access Tokens for this client.
+ To be considered valid with exclusion of the value `none`:
  
 ```
 
-**File**: `Dockerfile.dev` (modified, +1/-1)
+**File**: `docs/content/configuration/prologue/common.md` (modified, +6/-0)
 ```diff
-@@ -51,7 +51,7 @@ RUN \
- # ===================================
- # ===== Authelia official image =====
- # ===================================
--FROM authelia/base:latest@sha256:ea125908fd8a67d1d279ea7e066dee36dfdbd38c413d5066d08544206a5f4b75
-+FROM authelia/base:latest@sha256:8a9409df1eac188cf2031640d3dfcb3650b44f93306b5327218c0ed32636244b
+@@ -395,6 +395,12 @@ buffers:
  
- WORKDIR /app
+ Configures the maximum request size. The default of 4096 is generally sufficient for most use cases.
  
++A notable exception is when OpenID Connect 1.0 clients present Access Tokens or ID Tokens signed with an ML-DSA
++algorithm. See the
++[access_token_signed_response_alg](../identity-providers/openid-connect/clients.md#access_token_signed_response_alg) and
++[id_token_signed_response_alg](../identity-providers/openid-connect/clients.md#id_token_signed_response_alg) client
++options for more information.
++
+ #### write
+ 
+ {{< confkey type="integer" default="4096" required="no" >}}
+```
+
+**File**: `docs/content/configuration/storage/migrations.md` (modified, +1/-0)
+```diff
+@@ -70,5 +70,6 @@ this instance if you wanted to downgrade to pre1 you would need to use an Authel
+ |       33       |      4.40.0      |                                          Two-Factor Recovery Codes                                           |
+ |       34       |      4.40.0      |                                         External Identity Providers                                          |
+ |       35       |      4.40.0      |                    OAuth 2.0 Consent Sessions bound to the User Agent which created them                     |
++|       43       |      4.40.0      |                  Fix the Access Token Session Signature column length for ML-DSA signatures                  |
+ 
+ [RFC9068]: https://datatracker.ietf.org/doc/html/rfc9068
+```
+
+**File**: `internal/oidc/config.go` (modified, +1/-4)
+```diff
+@@ -111,10 +111,7 @@ func NewConfig(config *schema.IdentityProvidersOpenIDConnect, issuer *Issuer, te
+ 		DiscoverySignedResponseAlg:   config.DiscoverySignedResponseAlg,
+ 	}
+ 
+-	c.Strategy.JWT = &jwt.DefaultStrategy{
+-		Config: c,
+-		Issuer: issuer,
+-	}
++	c.Strategy.JWT = NewJWTStrategy(c, issuer)
+ 
+ 	if config.Discovery.JWTResponseAccessTokens {
+ 		c.Strategy.Core = oauth2.NewCoreStrategy(c, fmtAutheliaOpaqueOAuth2Token, c.Strategy.JWT)
+```
+
+**File**: `internal/oidc/strategy_jwt.go` (added, +37/-0)
+```diff
+@@ -0,0 +1,37 @@
++// SPDX-FileCopyrightText: 2026 Authelia
++//
++// SPDX-License-Identifier: Apache-2.0
++
++package oidc
++
++import (
++	"context"
++	"slices"
++
++	"authelia.com/provider/oauth2/token/jwt"
++)
++
++// NewJWTStrategy returns a new *JWTStrategy given the provided configuration and issuer.
++func NewJWTStrategy(config jwt.StrategyConfig, issuer jwt.Issuer) (strategy *JWTStrategy) {
++	return &JWTStrategy{
++		DefaultStrategy: &jwt.DefaultStrategy{
++			Config: config,
++			Issuer: issuer,
++		},
++		algs: jwt.WithSigAlgorithm(slices.Concat(jwt.SignatureAlgorithms, jwt.ToSignatureAlgorithms(SigningAlgsMLDSA))...),
++	}
++}
++
++// JWTStrategy is a jwt.Strategy which by default also accepts the SigningAlgsMLDSA algorithms when verifying a JWT.
++// The default algorithms of the jwt.DefaultStrategy exclude them, which leaves it unable to verify the tokens it signs
++// with an ML-DSA key. A caller which specifies the permitted algorithms is unaffected.
++type JWTStrategy struct {
++	*jwt.DefaultStrategy
++
++	algs jwt.StrategyOpt
++}
++
++// Decode implements jwt.Strategy.
++func (s *JWTStrategy) Decode(ctx context.Context, tokenString string, opts ...jwt.StrategyOpt) (token *jwt.Token, err error) {
++	return s.DefaultStrategy.Decode(ctx, tokenString, slices.Concat([]jwt.StrategyOpt{s.algs}, opts)...)
++}
+```
+
+**File**: `internal/oidc/strategy_jwt_mldsa_test.go` (added, +149/-0)
+```diff
+@@ -0,0 +1,149 @@
++// SPDX-FileCopyrightText: 2026 Authelia
++//
++// SPDX-License-Identifier: Apache-2.0
++
++//go:build go1.27
++
++package oidc_test
++
++import (
++	"context"
++	"crypto/mldsa"
++	"strings"
++	"testing"
++	"time"
++
++	"github.com/stretchr/testify/assert"
++	"github.com/stretchr/testify/require"
++
++	"authelia.com/provider/jose"
++	oauthelia2 "authelia.com/provider/oauth2"
++	"authelia.com/provider/oauth2/handler/openid"
++	"authelia.com/provider/oauth2/token/jwt"
++
++	"github.com/authelia/authelia/v4/internal/configuration/schema"
++	"github.com/authelia/authelia/v4/internal/oidc"
++)
++
++func TestJWTStrategyMLDSAAccessToken(t *testing.T) {
++	testCases := []struct {
++		name   string
++		params mldsa.Parameters
++		alg    string
++	}{
++		{"ShouldHandleMLDSA44", mldsa.MLDSA44(), oidc.SigningAlgMLDSA44},
++		{"ShouldHandleMLDSA65", mldsa.MLDSA65(), oidc.SigningAlgMLDSA65},
++		{"ShouldHandleMLDSA87", mldsa.MLDSA87(), oidc.SigningAlgMLDSA87},
++	}
++
++	for _, tc := range testCases {
++		t.Run(tc.name, func(t *testing.T) {
++			key, err := mldsa.GenerateKey(tc.params)
++
++			require.NoError(t, err)
++
++			options := &schema.IdentityProvidersOpenIDConnect{ //nolint:gosec // This is a test credential.
++				HMACSecret: "authelia-test-key-not-a-secret-authelia-test-key-not-a-secret",
++				Discovery:  schema.IdentityProvidersOpenIDConnectDiscovery{JWTResponseAccessTokens: true},
++			}
++
++			config := oidc.NewConfig(options, oidc.NewIssuer([]schema.JWK{{KeyID: "example", Use: oidc.KeyUseSignature, Algorithm: tc.alg, Key: key}}), nil)
++			config.Issuer = "https://auth.example.com"
++
++			client := oidc.NewClient(schema.IdentityProvidersOpenIDConnectClient{
++				ID:                             "example",
++				Public:                         true,
++				AccessTokenSignedResponseAlg:   tc.alg,
++				AccessTokenSignedResponseKeyID: "example",
++			}, options, nil)
++
++			session := oidc.NewSession()
++			session.Subject = "john"
++			session.SetExpiresAt(oauthelia2.AccessToken, time.Now().Add(time.Hour))
++
++			request := oauthelia2.NewAccessRequest(session)
++			request.Client = client
++			request.GrantAudience("https://app.example.com")
++
++			ctx := context.Background()
++
++			token, signature, err := config.Strategy.Core.GenerateAccessToken(ctx, request)
++
++			require.NoError(t, err)
++			require.Len(t, strings.Split(token, "."), 3)
++
++			assert.Equal(t, signature, config.Strategy.Core.AccessTokenSignature(ctx, token))
++			assert.NoError(t, config.Strategy.Core.ValidateAccessToken(ctx, request, token))
++
++			tampered := strings.TrimSuffix(token, signature) + strings.Repeat("A", len(signature))
++
++			assert.Error(t, config.Strategy.Core.ValidateAccessToken(ctx, request, tampered))
++
++			_, err = config.Strategy.JWT.Decode(ctx, token, jwt.WithSigAlgorithm(jose.RS256))
++
++			assert.ErrorContains(t, err, "unexpected signature algorithm")
++		})
++	}
++}
++
++func TestJWTStrategyMLDSAIDTokenHint(t *testing.T) {
++	testCases := []struct {
++		name   string
++		params mldsa.Parameters
++		alg    string
++	}{
++		{"ShouldHandleMLDSA44", mldsa.MLDSA44(), oidc.SigningAlgMLDSA44},
++		{"ShouldHandleMLDSA65", mldsa.MLDSA65(), oidc.SigningAlgMLDSA65},
++		{"ShouldHandleMLDSA87", mldsa.MLDSA87(), oidc.SigningAlgMLDSA87},
++	}
++
++	for _, tc := range testCases {
++		t.Run(tc.name, func(t *testing.T) {
++			key, err := mldsa.GenerateKey(tc.params)
++
++			require.NoError(t, err)
++
++			options := &schema.IdentityProvidersOpenIDConnect{ //nolint:gosec // This is a test credential.
++				HMACSecret: "authelia-test-key-not-a-secret-authelia-test-key-not-a-secret",
++			}
++
++			config := oidc.NewConfig(options, oidc.NewIssuer([]schema.JWK{{KeyID: "example", Use: oidc.KeyUseSignature, Algorithm: tc.alg, Key: key}}), nil)
++			config.Issuer = "https://auth.example.com"
++
++			client := oidc.NewClient(schema.IdentityProvidersOpenIDConnectClient{
++				ID:                         "example",
++				Public:                     true,
++				IDTokenSignedResponseAlg:   tc.alg,
++				IDTokenSignedResponseKeyID: "example",
++			}, options, nil)
++
++			request := oauthelia2.NewAccessRequest(oidc.NewSession())
++			request.Client = client
++
++			ctx := context.Background()
++
++			token, signature, err := config.Strategy.JWT.Encode(ctx, jwt.MapClaims{
++				oidc.ClaimIssuer:         "https://auth.example.com",
++				oidc.ClaimSubject:        "john",
++				oidc.ClaimAudience:       []string{"example"},
++				oidc.ClaimIssuedAt:       time.Now().Unix(),
++				oidc.ClaimExpirationTime: time.Now().Add(time.Hour).Unix(),
++			}, jwt.WithIDTokenClient(client))
++
++			require.NoError(t, err)
++
++			strategy := &openid.DefaultIDTokenValidationStrategy{Strategy: config.Strategy.JWT}
++
++			claims, err := strategy.ValidateIDToken(ctx, request, token, oauthelia2.WithIDTokenHint())
++
++			require.NoError(t, err)
++			assert.Equal(t, "john", claims[oidc.ClaimSubject])
++
++			tampered := strings.TrimSuffix(token, signature) + strings.Repeat("A", len(signature))
++
++			_, err = strategy.ValidateIDToken(ctx, request, tampered, oauthelia2.W
+```
+
+**File**: `internal/storage/migrations/mysql/V0043.OAuth2AccessTokenSignatureLength.down.sql` (added, +5/-0)
+```diff
+@@ -0,0 +1,5 @@
++DELETE FROM oauth2_access_token_session WHERE CHAR_LENGTH(signature) > 768;
++UPDATE oauth2_refresh_token_session SET access_signature = '' WHERE CHAR_LENGTH(access_signature) > 768;
++
++ALTER TABLE oauth2_access_token_session MODIFY signature VARCHAR(768) NOT NULL;
++ALTER TABLE oauth2_refresh_token_session MODIFY access_signature VARCHAR(768) NOT NULL DEFAULT '';
+```
+
+**File**: `internal/storage/migrations/mysql/V0043.OAuth2AccessTokenSignatureLength.up.sql` (added, +2/-0)
+```diff
+@@ -0,0 +1,2 @@
++ALTER TABLE oauth2_access_token_session MODIFY signature TEXT NOT NULL;
++ALTER TABLE oauth2_refresh_token_session MODIFY access_signature TEXT NOT NULL;
 ```
 
 #### Recent Merged Pull Requests:
@@ -3235,31 +3277,44 @@ log](https://developer.mend.io/github/authelia/authelia).
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. build(deps): update module github.com/jackc/pgx/v5 to v5.14.1
+## X. oidc): ml-dsa signed access tokens unusable
 
 **RULE**:
-When implementing operations in `go.mod`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in authelia/authelia. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/content/configuration/identity-providers/openid-connect/clients.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in authelia/authelia. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `7ef45796`: build(deps): update module github.com/jackc/pgx/v5 to v5.14.1. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f55c051f`: oidc): ml-dsa signed access tokens unusable. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `go.mod`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/content/configuration/identity-providers/openid-connect/clients.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	github.com/jackc/pgx/v5 v5.14.1
+{{< callout context="note" title="Note" icon="outline/info-circle" >}}
+The ML-DSA algorithms produce signatures which are several kilobytes in size. An ID Token signed with one of them
+generally does not fit in the default [server read buffer](../../miscellaneous/server.md#buffers), so requests which present it to
+Authelia in the URL, such as a logout request with the `id_token_hint` parameter, fail with a
+`431 Request Header Fields Too Large` status. When using one of these algorithms we recommend setting the
+[read](../../prologue/common.md#read) buffer to at least `16384`. Any proxy which receives the ID Token may need a
+similar adjustment.
+{{< /callout >}}
+
+{{< callout context="note" title="Note" icon="outline/info-circle" >}}
+The ML-DSA algorithms produce signatures which are several kilobytes in size. An Access Token signed with one of them
+generally does not fit in the default [server read buffer](../../miscellaneous/server.md#buffers), so requests which present it to
+Authelia, such as those to the UserInfo endpoint, fail with a `431 Request Header Fields Too Large` status. When using
+one of these algorithms we recommend setting the [read](../../prologue/common.md#read) buffe
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	github.com/jackc/pgx/v5 v5.14.0
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `7ef45796` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f55c051f` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

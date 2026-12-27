@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-27T12:18:14.846Z",
+  "last_updated": "2026-12-27T12:41:31.371Z",
   "total_verified_learnings": 9428,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 41611,
+  "total_items": 41620,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -239141,7 +239141,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct",
       "source_version": "hf-qwen-qwen3-vl-8b-instruct",
-      "content_hash": "90f6882f99c42a5326ec7be2b011c61f98b308ca61da9110405f660504458845",
+      "content_hash": "82c756eb8e397c793e77cb5bb7ab59294af802805d721000e7fc28abec1dcd2a",
       "dossier_path": "07_PROJECT_LEARNING/hf-qwen-qwen3-vl-8b-instruct-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-qwen-qwen3-vl-8b-instruct-learnings.md",
       "promoted_rules": [],
@@ -239150,7 +239150,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-24T16:26:22.824Z",
+      "verified_at": "2026-12-27T12:40:59.460Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -239167,9 +239167,9 @@
       "title": "Research & Knowledge Intelligence: Qwen/Qwen3-VL-8B-Instruct Core Invariants",
       "repository": "Qwen/Qwen3-VL-8B-Instruct",
       "source_version": "hf-qwen-qwen3-vl-8b-instruct",
-      "content_hash": "3be3b295a9cb44b022757b655cca2b66ba42cc49b31fe94f3c5636e5baa0f025",
+      "content_hash": "ab8b2c955956ff554b35ccba2b994afecd22cf59a1b07fb85be7745c1e32bf9a",
       "domain_letter": "D",
-      "persisted_at": "2026-12-24T16:26:23.633Z"
+      "persisted_at": "2026-12-27T12:41:00.526Z"
     },
     "learn-github-zenbu-labs-terminal-browser": {
       "learning_id": "learn-github-zenbu-labs-terminal-browser",
@@ -240878,10 +240878,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "1004cbb2",
-      "content_hash": "3756c3075b974be749d8907efd3766cb85e855b0f1a2701a984f305ea609745b",
+      "source_version": "6cb57bba",
+      "content_hash": "3c8763bee62e847c86389b189daabd79aa225bb05a1b89f5a1304165c313e772",
       "domain_letter": "K",
-      "persisted_at": "2026-12-27T11:08:11.568Z"
+      "persisted_at": "2026-12-27T12:41:19.069Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -240915,9 +240915,9 @@
       "title": "Research & Knowledge Intelligence: hf-qwen-qwen3-vl-8b-instruct-learnings Core Invariants",
       "repository": "hf-qwen-qwen3-vl-8b-instruct-learnings",
       "source_version": "HEAD",
-      "content_hash": "9846f990228b3d77947e03c5065f5c54e9c10a2cf673bd4539fc2c73933fe33d",
+      "content_hash": "a1bab506373bb20f5f9b647178fad90d8f0085fbde68d15794bb4a0af2eb66e9",
       "domain_letter": "D",
-      "persisted_at": "2026-12-24T16:26:46.702Z"
+      "persisted_at": "2026-12-27T12:41:22.853Z"
     },
     "domain_intelligence-content-information-intelligence-okteto-okteto-learnings-core-invariants": {
       "item_id": "domain_intelligence-content-information-intelligence-okteto-okteto-learnings-core-invariants",
@@ -249876,8 +249876,8 @@
       "slug": "ydb-platform-ydb",
       "platform": "github",
       "source_url": "https://github.com/ydb-platform/ydb",
-      "source_version": "39c1025b",
-      "content_hash": "e0b13594776767d3ba850848ef09cccfcc7e0995ed5240bcd139382c5b06a45e",
+      "source_version": "047aae2c",
+      "content_hash": "713ede251705d9ca85069b8272e73527be7f0a0a085ca1b53fd31d3637771419",
       "dossier_path": "07_PROJECT_LEARNING/ydb-platform-ydb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/ydb-platform-ydb-learnings.md",
       "promoted_rules": [
@@ -250040,6 +250040,11 @@
           "number": 15992,
           "title": "Require heartbeat replies in both directions in the IPv6 mock cluster test",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16161,
+          "title": "[BlobStorage] Fix delayed synchronization of a bridge pile after a pool is made",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -250047,7 +250052,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-26T01:56:38.035Z",
+      "verified_at": "2026-12-27T12:41:16.460Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -250089,10 +250094,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-ydb-platform-ydb-technical-construction-intelligence-ydb-platform-ydb-core-invar.md",
       "title": "Technical Construction Intelligence: ydb-platform/ydb Core Invariants",
       "repository": "ydb-platform/ydb",
-      "source_version": "165fbb10",
-      "content_hash": "9d1d27cde334b8812a3f8fcfe82ff8e83055efe95bb7f8ab3a85fe4822dc6c1f",
+      "source_version": "047aae2c",
+      "content_hash": "805e4747be6e1d30566bb2035509707518b5ecd506e189dfad06bff0d821d455",
       "domain_letter": "H",
-      "persisted_at": "2026-12-24T16:26:41.597Z"
+      "persisted_at": "2026-12-27T12:41:18.221Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-ydb-platform-ydb": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-ydb-platform-ydb",
@@ -272134,8 +272139,8 @@
       "slug": "dicklesworthstone-destructive_command_guard",
       "platform": "github",
       "source_url": "https://github.com/Dicklesworthstone/destructive_command_guard",
-      "source_version": "d1c5b176",
-      "content_hash": "a2f25694e86f61675abb9e797ebfbb308612c8343f0089fd63ba0965f1a7d249",
+      "source_version": "e0e4077d",
+      "content_hash": "f574489fb43fa87f31e578ef2f95b5ff809e76ea8496f474c08da1d1d53c2a4d",
       "dossier_path": "07_PROJECT_LEARNING/dicklesworthstone-destructive_command_guard-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/dicklesworthstone-destructive_command_guard-learnings.md",
       "promoted_rules": [
@@ -272243,6 +272248,11 @@
           "number": 15782,
           "title": "end a body where bash does when a line ends in CR [skip ci]",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16159,
+          "title": "a program named at run time may be the shell that reads the pipe [ski",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -272250,7 +272260,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-24T17:33:36.721Z",
+      "verified_at": "2026-12-27T12:41:02.213Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -272292,34 +272302,34 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dicklesworthstone-destructive_command_guard-architecture-intelligence-dickleswor.md",
       "title": "Architecture Intelligence: Dicklesworthstone/destructive_command_guard Core Invariants",
       "repository": "Dicklesworthstone/destructive_command_guard",
-      "source_version": "d1c5b176",
-      "content_hash": "12259cbbee40b4c70de706b0d8bfefca55fcff6a1d39688380767e9bd7d65dc3",
+      "source_version": "e0e4077d",
+      "content_hash": "04ba604b03dbb7054a601df07811e6db2059c488195fe3f9ae7820a7ba001d15",
       "domain_letter": "G",
-      "persisted_at": "2026-12-24T17:33:38.480Z"
+      "persisted_at": "2026-12-27T12:41:03.834Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-dicklesworthstone-destructive_comma": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-dicklesworthstone-destructive_comma",
       "artifact_type": "architecture_decision",
       "target_folder": "12_DECISIONS",
-      "relative_path": "12_DECISIONS/ADR-dicklesworthstone-destructive_command_guard-learnings-adr-subsystem-boundary-mod.md",
-      "title": "ADR: Subsystem Boundary & Modular Decoupling in dicklesworthstone-destructive_command_guard-learnings",
-      "repository": "dicklesworthstone-destructive_command_guard-learnings",
-      "source_version": "HEAD",
-      "content_hash": "79aab7c126ffcbaf7c1a7c5370edd97e457712bc1e28d1403fa1e512550d69c7",
+      "relative_path": "12_DECISIONS/ADR-dicklesworthstone-destructive_command_guard-adr-subsystem-boundary-modular-decou.md",
+      "title": "ADR: Subsystem Boundary & Modular Decoupling in Dicklesworthstone/destructive_command_guard",
+      "repository": "Dicklesworthstone/destructive_command_guard",
+      "source_version": "e0e4077d",
+      "content_hash": "1e424a92cd0f5915244e75c5cea1efe9cf0591a8c2e9586bd417dc140b267650",
       "domain_letter": "G",
-      "persisted_at": "2026-12-24T17:34:44.337Z"
+      "persisted_at": "2026-12-27T12:41:04.309Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-dicklesworthstone-destructive_": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-dicklesworthstone-destructive_",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/dicklesworthstone-destructive_command_guard-learnings-verification-protocol-empi.md",
-      "title": "Verification Protocol: Empirical Defect Shield for dicklesworthstone-destructive_command_guard-learnings",
-      "repository": "dicklesworthstone-destructive_command_guard-learnings",
-      "source_version": "HEAD",
-      "content_hash": "3cfa44a980b67dd154ab334134bdf87c715d1c1c8051fb7530119d5ff9840f39",
+      "relative_path": "08_VERIFICATION/dicklesworthstone-destructive_command_guard-verification-protocol-empirical-defe.md",
+      "title": "Verification Protocol: Empirical Defect Shield for Dicklesworthstone/destructive_command_guard",
+      "repository": "Dicklesworthstone/destructive_command_guard",
+      "source_version": "e0e4077d",
+      "content_hash": "0d013a396a3090e8c82df44af5a284541e34b12af10a574e723b87b4d4f9a154",
       "domain_letter": "K",
-      "persisted_at": "2026-12-24T17:34:44.848Z"
+      "persisted_at": "2026-12-27T12:41:04.713Z"
     },
     "rule-8661": {
       "learning_id": "rule-8661",
@@ -276006,9 +276016,9 @@
       "title": "Technical Construction Intelligence: ydb-platform-ydb-learnings Core Invariants",
       "repository": "ydb-platform-ydb-learnings",
       "source_version": "HEAD",
-      "content_hash": "47803c607be23fa77aa93aafbb02deae0e7e9155c9a63f65efb34ae00024013a",
+      "content_hash": "10bb43d25857926edba7f1fd0d33119d6f0d12d582c4f363e38751df2b80c5f3",
       "domain_letter": "H",
-      "persisted_at": "2026-12-24T16:26:47.909Z"
+      "persisted_at": "2026-12-27T12:41:30.927Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-ydb-platform-ydb-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-ydb-platform-ydb-learnings",
@@ -276018,9 +276028,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for ydb-platform-ydb-learnings",
       "repository": "ydb-platform-ydb-learnings",
       "source_version": "HEAD",
-      "content_hash": "2033590f3618b8675937cbb28a2fa404440ed56b3a2c5cc03201fb6b432c36b6",
+      "content_hash": "44dda48fd36d7d047ee091c679ba76d1092b751cfca6ae820c42626d3a9ee4bd",
       "domain_letter": "K",
-      "persisted_at": "2026-12-26T01:56:44.827Z"
+      "persisted_at": "2026-12-27T12:41:31.371Z"
     },
     "rule-8694": {
       "learning_id": "rule-8694",
@@ -376484,10 +376494,10 @@
       "relative_path": "12_DECISIONS/ADR-nucleoidai-nucleoid-adr-subsystem-boundary-modular-decoupling-in-nucleoidai-nucl.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "1004cbb2",
-      "content_hash": "17f3377afc0a8f1df26aa2aa9a74a47c09853eea49bc413fb12596030463ab0c",
+      "source_version": "6cb57bba",
+      "content_hash": "f1461f95699f2d653aac1d134b9317d5ce9ae09aee234dd19069088a331d36ec",
       "domain_letter": "H",
-      "persisted_at": "2026-12-27T11:08:11.138Z"
+      "persisted_at": "2026-12-27T12:41:18.648Z"
     },
     "rule-10593": {
       "learning_id": "rule-10593",
@@ -579933,8 +579943,8 @@
       "slug": "authelia-authelia",
       "platform": "github",
       "source_url": "https://github.com/authelia/authelia",
-      "source_version": "7ef45796",
-      "content_hash": "c0a5ad6a00c95f4f885b684adefb35615b317cf9dff24fa42cfda461f9822755",
+      "source_version": "f55c051f",
+      "content_hash": "dd1b89496059f36f9355431bc5ebfae28550002a4aa650a92f9a1f8005dba1ba",
       "dossier_path": "07_PROJECT_LEARNING/authelia-authelia-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/authelia-authelia-learnings.md",
       "promoted_rules": [
@@ -579952,6 +579962,11 @@
           "number": 16109,
           "title": "build(deps): update module github.com/jackc/pgx/v5 to v5.14.1",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16160,
+          "title": "ml-dsa signed access tokens unusable",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -579959,7 +579974,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-27T03:01:12.880Z",
+      "verified_at": "2026-12-27T12:41:13.609Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -580013,10 +580028,10 @@
       "relative_path": "08_VERIFICATION/authelia-authelia-verification-protocol-empirical-defect-shield-for-authelia-aut.md",
       "title": "Verification Protocol: Empirical Defect Shield for authelia/authelia",
       "repository": "authelia/authelia",
-      "source_version": "7ef45796",
-      "content_hash": "9a46e581821d90ae73d3be0cec23507d0d15ab38fbdb84de5fc66c6dac7742dd",
+      "source_version": "f55c051f",
+      "content_hash": "0dc5a1d2b85d0c16c765a5a6f5b301c564d0e6e22be64ec9eaeb4e93d984dee0",
       "domain_letter": "K",
-      "persisted_at": "2026-12-27T03:01:14.503Z"
+      "persisted_at": "2026-12-27T12:41:15.633Z"
     },
     "rule-15990": {
       "learning_id": "rule-15990",
@@ -580076,9 +580091,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for authelia-authelia-learnings",
       "repository": "authelia-authelia-learnings",
       "source_version": "HEAD",
-      "content_hash": "e8ef300af22ff0f7cdd14decc5d556b0615893732486f00e775f8042dd223a9a",
+      "content_hash": "685c0281bff00c0d46ca25092ddc99231af04d63cf3ac1bcb4fc4a419fac483c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-26T18:55:52.874Z"
+      "persisted_at": "2026-12-27T12:41:29.377Z"
     },
     "candidate_directive-file-engine-use-per-region-lifecycle-locks": {
       "item_id": "candidate_directive-file-engine-use-per-region-lifecycle-locks",
@@ -586424,6 +586439,120 @@
       "content_hash": "481dfeb9ed778238b5f22924425c20dfa76a745543865386d260f8693142cf4a",
       "domain_letter": "J",
       "persisted_at": "2026-12-27T12:18:13.588Z"
+    },
+    "rule-16159": {
+      "learning_id": "rule-16159",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16159,
+      "title": "a program named at run time may be the shell that reads the pipe [ski",
+      "source_url": "https://github.com/Dicklesworthstone/destructive_command_guard",
+      "source_version": "e0e4077d",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-27T12:41:02.213Z"
+    },
+    "candidate_directive-a-program-named-at-run-time-may-be-the-shell-that-reads-the-pipe-ski": {
+      "item_id": "candidate_directive-a-program-named-at-run-time-may-be-the-shell-that-reads-the-pipe-ski",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-760U-a-program-named-at-run-time-may-be-the-shell-that-reads-the-pipe-ski.md",
+      "title": "a program named at run time may be the shell that reads the pipe [ski",
+      "repository": "Dicklesworthstone/destructive_command_guard",
+      "source_version": "e0e4077d",
+      "content_hash": "77c908d2d73d9e20c7bfcc2372741347d5dbc87b4b25b949744a6b6424df2aef",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-27T12:41:03.296Z"
+    },
+    "rule-16160": {
+      "learning_id": "rule-16160",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16160,
+      "title": "ml-dsa signed access tokens unusable",
+      "source_url": "https://github.com/authelia/authelia",
+      "source_version": "f55c051f",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-27T12:41:13.610Z"
+    },
+    "candidate_directive-ml-dsa-signed-access-tokens-unusable": {
+      "item_id": "candidate_directive-ml-dsa-signed-access-tokens-unusable",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-7ET8-ml-dsa-signed-access-tokens-unusable.md",
+      "title": "ml-dsa signed access tokens unusable",
+      "repository": "authelia/authelia",
+      "source_version": "f55c051f",
+      "content_hash": "973cf6b09ffaccbf80bb3264d1122cfbd6eec143d7a1c23852b3b7d1ffc626e4",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-27T12:41:14.686Z"
+    },
+    "domain_intelligence-content-information-intelligence-authelia-authelia-core-invariants": {
+      "item_id": "domain_intelligence-content-information-intelligence-authelia-authelia-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-authelia-authelia-content-information-intelligence-authelia-authelia-core-invari.md",
+      "title": "Content & Information Intelligence: authelia/authelia Core Invariants",
+      "repository": "authelia/authelia",
+      "source_version": "f55c051f",
+      "content_hash": "2edd787b42b5efdf4698c00415ab5d271588e2f679ac8604334a0ae32854286d",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-27T12:41:15.173Z"
+    },
+    "rule-16161": {
+      "learning_id": "rule-16161",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16161,
+      "title": "[BlobStorage] Fix delayed synchronization of a bridge pile after a pool is made",
+      "source_url": "https://github.com/ydb-platform/ydb",
+      "source_version": "047aae2c",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-27T12:41:16.460Z"
+    },
+    "candidate_directive-blobstorage-fix-delayed-synchronization-of-a-bridge-pile-after-a-pool-is-made": {
+      "item_id": "candidate_directive-blobstorage-fix-delayed-synchronization-of-a-bridge-pile-after-a-pool-is-made",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-7QYU-blobstorage-fix-delayed-synchronization-of-a-bridge-pile-after-a-pool-is-made.md",
+      "title": "[BlobStorage] Fix delayed synchronization of a bridge pile after a pool is made",
+      "repository": "ydb-platform-ydb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "f09404f2b3e2a7fd77d61f4b208bdc6961e33ae638d1e05a46ed55c465ec7342",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-27T12:41:30.439Z"
+    },
+    "candidate_directive-oidc-ml-dsa-signed-access-tokens-unusable": {
+      "item_id": "candidate_directive-oidc-ml-dsa-signed-access-tokens-unusable",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-7PEO-oidc-ml-dsa-signed-access-tokens-unusable.md",
+      "title": "oidc): ml-dsa signed access tokens unusable",
+      "repository": "authelia-authelia-learnings",
+      "source_version": "HEAD",
+      "content_hash": "857e35bfd9f3100a6a8dcc9679504bf824b4921bbd79613ae69069cc778bc2b7",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-27T12:41:28.417Z"
+    },
+    "domain_intelligence-content-information-intelligence-authelia-authelia-learnings-core-invariants": {
+      "item_id": "domain_intelligence-content-information-intelligence-authelia-authelia-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-authelia-authelia-learnings-content-information-intelligence-authelia-authelia-l.md",
+      "title": "Content & Information Intelligence: authelia-authelia-learnings Core Invariants",
+      "repository": "authelia-authelia-learnings",
+      "source_version": "HEAD",
+      "content_hash": "73e9a96902c069853832234e69dc7f266b8136fc0679354ff9c1ff365f78b723",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-27T12:41:28.929Z"
     }
   },
   "ai-builder-brain": {

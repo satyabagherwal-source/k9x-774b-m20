@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-27T12:18:04.975Z",
+  "last_updated": "2026-12-27T12:41:17.147Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1535,14 +1535,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-qwen-qwen3-vl-8b-instruct",
-      "content_hash": "90f6882f99c42a5326ec7be2b011c61f98b308ca61da9110405f660504458845",
-      "verified_at": "2026-12-24T16:26:23.251Z",
+      "content_hash": "82c756eb8e397c793e77cb5bb7ab59294af802805d721000e7fc28abec1dcd2a",
+      "verified_at": "2026-12-27T12:41:00.044Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-24T16:26:23.251Z"
+      "last_updated": "2026-12-27T12:41:00.044Z"
     },
     "nomic-ai/nomic-embed-text-v1.5": {
       "repository": "nomic-ai/nomic-embed-text-v1.5",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "c097b3feb7c060e74a2b54a828e428e7e53bf35b340a509d35d1329b7e2dcea2",
-      "verified_at": "2026-12-27T11:08:09.699Z",
+      "content_hash": "af0f6fe247cde4d368cfef754b8a50b5f1d3e41437c705c4c072f0b53f3b92e4",
+      "verified_at": "2026-12-27T12:41:17.105Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-27T11:08:09.699Z"
+      "last_updated": "2026-12-27T12:41:17.105Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -8256,14 +8256,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-ydb-platform-ydb",
-      "content_hash": "e0b13594776767d3ba850848ef09cccfcc7e0995ed5240bcd139382c5b06a45e",
-      "verified_at": "2026-12-26T01:56:38.565Z",
+      "content_hash": "713ede251705d9ca85069b8272e73527be7f0a0a085ca1b53fd31d3637771419",
+      "verified_at": "2026-12-27T12:41:17.145Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-26T01:56:38.565Z"
+      "last_updated": "2026-12-27T12:41:17.145Z"
     },
     "arco-design/arco-design-vue": {
       "repository": "arco-design/arco-design-vue",
@@ -9336,14 +9336,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dicklesworthstone-destructive_command_guard",
-      "content_hash": "a2f25694e86f61675abb9e797ebfbb308612c8343f0089fd63ba0965f1a7d249",
-      "verified_at": "2026-12-24T17:33:37.342Z",
+      "content_hash": "f574489fb43fa87f31e578ef2f95b5ff809e76ea8496f474c08da1d1d53c2a4d",
+      "verified_at": "2026-12-27T12:41:02.816Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-24T17:33:37.342Z"
+      "last_updated": "2026-12-27T12:41:02.816Z"
     },
     "xinthink/react-native-material-kit": {
       "repository": "xinthink/react-native-material-kit",
@@ -23556,14 +23556,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-authelia-authelia",
-      "content_hash": "c0a5ad6a00c95f4f885b684adefb35615b317cf9dff24fa42cfda461f9822755",
-      "verified_at": "2026-12-27T03:01:13.322Z",
+      "content_hash": "dd1b89496059f36f9355431bc5ebfae28550002a4aa650a92f9a1f8005dba1ba",
+      "verified_at": "2026-12-27T12:41:14.215Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-27T03:01:13.322Z"
+      "last_updated": "2026-12-27T12:41:14.215Z"
     },
     "ISTA-DASLab/NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-GGUF": {
       "repository": "ISTA-DASLab/NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-GGUF",

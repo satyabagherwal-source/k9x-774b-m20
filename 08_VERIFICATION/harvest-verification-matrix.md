@@ -22190,3 +22190,8 @@
 | `CYCLE-20261227-79RK` | `2026-12-27T12:13:08.528Z` | `komi-store/komi-store` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16157` | Yes (`91652ac1...`) |
 | `CYCLE-20261227-7GRT` | `2026-12-27T12:13:17.609Z` | `GreptimeTeam/greptimedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16158` | Yes (`8439ce19...`) |
 | `CYCLE-20261227-DMHR` | `2026-12-27T12:18:04.959Z` | `openai-community/gpt2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-openai-community-gpt2-learnings.md` | Yes (`a76f876c...`) |
+| `CYCLE-20261227-73I4` | `2026-12-27T12:41:00.028Z` | `Qwen/Qwen3-VL-8B-Instruct` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-qwen-qwen3-vl-8b-instruct-learnings.md` | Yes (`82c756eb...`) |
+| `CYCLE-20261227-75N4` | `2026-12-27T12:41:02.800Z` | `Dicklesworthstone/destructive_command_guard` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16159` | Yes (`f574489f...`) |
+| `CYCLE-20261227-7EFP` | `2026-12-27T12:41:14.197Z` | `authelia/authelia` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16160` | Yes (`dd1b8949...`) |
+| `CYCLE-20261227-7GJV` | `2026-12-27T12:41:16.939Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md` | Yes (`af0f6fe2...`) |
+| `CYCLE-20261227-7GP3` | `2026-12-27T12:41:17.127Z` | `ydb-platform/ydb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16161` | Yes (`713ede25...`) |

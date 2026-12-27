@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-27T12:18:13.588Z",
+  "last_updated": "2026-12-27T12:41:30.439Z",
   "directives": [
     {
       "id": "CD-001",
@@ -195831,6 +195831,70 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-27",
       "domain_letter": "J"
+    },
+    {
+      "id": "CD-760U",
+      "directive_title": "a program named at run time may be the shell that reads the pipe [ski",
+      "source_repo": "Dicklesworthstone/destructive_command_guard",
+      "source_commit": "e0e4077d",
+      "staged_file": "11_INBOX/candidate-directives/CD-760U-a-program-named-at-run-time-may-be-the-shell-that-reads-the-pipe-ski.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-27",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-7ET8",
+      "directive_title": "ml-dsa signed access tokens unusable",
+      "source_repo": "authelia/authelia",
+      "source_commit": "f55c051f",
+      "staged_file": "11_INBOX/candidate-directives/CD-7ET8-ml-dsa-signed-access-tokens-unusable.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-27",
+      "domain_letter": "F"
+    },
+    {
+      "id": "CD-7H2K",
+      "directive_title": "NUC 281 Interactive Fixed Clock",
+      "source_repo": "NucleoidAI/Nucleoid",
+      "source_commit": "6cb57bba",
+      "staged_file": "11_INBOX/candidate-directives/CD-7H2K-nuc-281-interactive-fixed-clock.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-27",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-7QYU",
+      "directive_title": "[BlobStorage] Fix delayed synchronization of a bridge pile after a pool is made",
+      "source_repo": "ydb-platform-ydb-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-7QYU-blobstorage-fix-delayed-synchronization-of-a-bridge-pile-after-a-pool-is-made.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-27",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-7PEO",
+      "directive_title": "oidc): ml-dsa signed access tokens unusable",
+      "source_repo": "authelia-authelia-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-7PEO-oidc-ml-dsa-signed-access-tokens-unusable.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-27",
+      "domain_letter": "F"
+    },
+    {
+      "id": "CD-REV-5D3976",
+      "directive_title": "[BlobStorage] Fix delayed synchronization of a bridge pile after a pool is made",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "ydb-platform-ydb",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-5D3976--blobstorage-fix-delayed-synchronization.md",
+      "staged_date": "2026-12-27"
     }
   ]
 }

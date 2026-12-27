@@ -4,24 +4,24 @@
 {
   "source_repository": "ydb-platform/ydb",
   "source_url": "https://github.com/ydb-platform/ydb",
-  "source_version": "165fbb10",
+  "source_version": "047aae2c",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-24T16:26:41.232Z",
+  "timestamp": "2026-12-27T12:41:17.669Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-ydb-platform-ydb",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [ydb-platform/ydb](https://github.com/ydb-platform/ydb) (Revision: `165fbb10`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-24T16:26:41.232Z`  
+> **Provenance**: Harvested from [ydb-platform/ydb](https://github.com/ydb-platform/ydb) (Revision: `047aae2c`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-27T12:41:17.669Z`  
 > **Learning ID**: `learn-github-ydb-platform-ydb`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), J (Search & Distribution Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 51%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 52%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from ydb-platform/ydb:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/ydb-platform-ydb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ydb-platform/ydb](https://github.com/ydb-platform/ydb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-24T16:26:38.868Z  
+> **Harvest Timestamp**: 2026-12-27T12:41:14.826Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: YDB is an open source Distributed SQL Database that combines high availability and scalability with strong consistency and ACID transactions
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 4795 stars
+- **Stars / Engagement**: 4794 stars
 
 ---
 
@@ -2079,480 +2079,755 @@ impl Remappable for noncontiguous::NFA {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `43d39f1c` (2026-12-24)
-**Commit Message**: Suppress gRPC timer thread leaks in stripped TSAN binaries (#64701)
+### Incident Patch 1: `06481edf` (2026-12-26)
+**Commit Message**: [BlobStorage] Fix delayed synchronization of a bridge pile after a pool is made ordinary, and follow-ups for vertical syncer slots (#64966)
 
-Co-authored-by: Artem Ermoshkin <[REDACTED_EMAIL]>
-
-**File**: `ydb/public/sdk/cpp/src/library/grpc/client/tsan.supp` (modified, +2/-0)
+**File**: `ydb/core/blobstorage/ut_blobstorage/bridge_pool_mode.cpp` (modified, +36/-0)
 ```diff
-@@ -4,3 +4,5 @@
- thread:grpc_core::Executor::SetThreading
- thread:grpc_core::Executor::Enqueue
- thread:start_timer_thread_and_unlock
-+# Stripped binaries may only expose the caller of the static timer helper.
-+thread:grpc_timer_manager_init
-```
-
----
-
-### Incident Patch 2: `f3d082d8` (2026-12-24)
-**Commit Message**: [YDBBUGS-1477] Fix bloom indexes with mismatching numeric types. (#64516)
-
-**File**: `ydb/core/kqp/ut/olap/indexes/indexes_ut.cpp` (modified, +59/-0)
-```diff
-@@ -3525,6 +3525,11 @@ Y_UNIT_TEST(RenameLocalBloomIndex, EUseQueryService) {
-             SELECT COUNT(*) FROM `/Root/bloomEqualTypesTable` WHERE int_col = 99999
-         )", "int_col");
- 
-+        checkSkipOnAbsentEqual(R"(
-+            --!syntax_v1
-+            SELECT COUNT(*) FROM `/Root/bloomEqualTypesTable` WHERE ts_col = Timestamp("2024-01-04T00:00:00Z")
-+        )", "ts_col");
-+
-         checkSkipOnAbsentEqual(R"(
-             --!syntax_v1
-             SELECT COUNT(*) FROM `/Root/bloomEqualTypesTable` WHERE message = "missing"
-@@ -3583,6 +3588,60 @@ Y_UNIT_TEST(RenameLocalBloomIndex, EUseQueryService) {
-         )", "[[11u;]]");
+@@ -1505,6 +1505,42 @@ Y_UNIT_TEST_SUITE(BridgePoolMode) {
+         }
      }
  
-+    Y_UNIT_TEST(BloomFilterEqualWithMismatchedNumericTypes) {
-+        const bool UseQueryService = true;
-+        auto settings = TKikimrSettings().SetColumnShardAlterObjectEnabled(true).SetWithSampleTables(false);
-+        settings.AppConfig.MutableTableServiceConfig()->SetEnableOlapSink(true);
-+        settings.AppConfig.MutableColumnShardConfig()->SetDisabledOnSchemeShard(false);
-+        TKikimrRunner kikimr(settings);
-+        auto csController = NYDBTest::TControllers::RegisterCSControllerGuard<NYDBTest::NColumnShard::TController>();
-+        csController->SetOverridePeriodicWakeupActivationPeriod(TDuration::Seconds(1));
-+        csController->SetOverrideLagForCompactionBeforeTierings(TDuration::Seconds(1));
-+
-+        ExecQuery(kikimr, UseQueryService, R"(
-+            --!syntax_v1
-+            CREATE TABLE `/Root/bloomInt32PredicateTable` (
-+                id Int32 NOT NULL,
-+                v Int64,
-+                PRIMARY KEY (id),
-+                INDEX idx_v_bf LOCAL USING bloom_filter ON (v) WITH (false_positive_probability = 0.01)
-+            ) PARTITION BY HASH(id) WITH (STORE = COLUMN, PARTITION_COUNT = 1)
-+        )");
-+
-+        ExecQuery(kikimr, UseQueryService, R"(
-+            --!syntax_v1
-+            UPSERT INTO `/Root/bloomInt32PredicateTable` (id, v) VALUES (1, 5l);
-+        )");
-+
-+        CompactColumnTable(kikimr, "/Root/bloomInt32PredicateTable");
-+        ExecQuery(kikimr, UseQueryService, R"(
-+            ALTER OBJECT `/Root/bloomInt32PredicateTable` (TYPE TABLE) SET (ACTION=UPSERT_OPTIONS, SCHEME_NEED_ACTUALIZATION=`true`);
-+        )");
-+        csController->WaitActualization(TDuration::Seconds(10));
-+
-+        const TString query = R"(
-+            --!syntax_v1
-+            DECLARE $value AS Int32;
-+            SELECT COUNT(*) FROM `/Root/bloomInt32PredicateTable` WHERE v = $value
-+        )";
-+        const auto countWithInt32Predicate = [&](const i32 value) {
-+            auto params = kikimr.GetTableClient().GetParamsBuilder().AddParam("$value").Int32(value).Build().Build();
-+            auto it = kikimr.GetTableClient().StreamExecuteScanQuery(query, params).GetValueSync();
-+            UNIT_ASSERT_C(it.IsSuccess(), it.GetIssues().ToString());
-+            return StreamResultToYson(it);
++    // the parts of the pile getting back don't need to be synced when their pool is made ordinary, so the pile doesn't wait
++    // for them to be deleted
++    Y_UNIT_TEST(MakeOrdinaryWhilePileIsBeingSynced) {
++        TSyncerTracker tracker;
++        TEnvironmentSetup env(MakeTwoPileSettings());
++        env.CreatePool();
++        env.Sim(TDuration::Seconds(30));
++        const ui32 groupId = GetLogicalPoolGroups(env, 1).front();
++        const ui32 partId = GetPileGroups(env, groupId).at(1);
++        TDataChecker checker(env);
++        checker.Write(groupId);
++        env.Runtime->FilterFunction = [&](ui32 nodeId, std::unique_ptr<IEventHandle>& ev) {
++            return tracker.OnEvent(nodeId, ev);
 +        };
++        SwitchBridgePileState(env, 1, NKikimrBridge::TClusterState::DISCONNECTED);
++        WaitForPileState(env, 1, NKikimrBridge::TClusterState::DISCONNECTED);
++        tracker.Hold = true;
++        SwitchBridgePileState(env, 1, NKikimrBridge::TClusterState::NOT_SYNCHRONIZED_1);
++        WaitForPileState(env, 1, NKikimrBridge::TClusterState::NOT_SYNCHRONIZED_2);
++        WaitUntil(env, [&] { return !tracker.Held.empty(); }, "syncer finished");
++        env.Sim(TDuration::Seconds(30)); // the static group is synced by now
++        UNIT_ASSERT_EQUAL(GetPileState(env, 1), NKikimrBridge::TClusterState::NOT_SYNCHRONIZED_2);
 +
-+        const intptr_t approvedBefore = csController->GetIndexesApprovedOnSelect().Val();
-+        CompareYson("[[1u;]]", countWithInt32Predicate(5));
-+        UNIT_ASSERT_C(csController->GetIndexesApprovedOnSelect().Val() > approvedBefore,
-+            "Expected bloom index to retain the portion for an existing Int32 parameter");
++        const auto response = ChangeStoragePoolBridgeMode(env, 1, false);
++        UNIT_ASSERT_C(response.GetSuccess(), response.GetErrorDescription());
++        WaitUntil(env, [&] { return GetPileState(env, 1) == NKikimrBridge::TClusterState::SYNCHRONIZED; },
++            "pile synchronized", TDuration::Seconds(1), 15);
++        UNIT_ASSERT_C(HasGroup(env.FetchBaseConfig(), partId), "part deleted before the delay passed");
 +
-+        const intptr_t skippedBefore = csController->GetIndexesSkippingOnSelect().Val();
-+        CompareYson("[[0u;]]", countWithInt32Predicate(6));
-+        UNIT_ASSERT_C(csController->GetIndexesSkippingOnSelect().Val() > skippedBefore,
-+            "Expected bloom index to skip the absent Int32 parameter");
++        checker.Write(groupId);
++        WaitUntil(env, [&] { return HasOnlyPart(env, GetGroupInfo(env, groupId), 0); }, "group with the only part");
++        checker.Write(groupId);
++        checker.CheckAll();
++        env.Runtime->FilterFunction = {};
 +    }
 +
-     Y_UNIT_TEST(TestIndicesNotWorkingOnNotSupportedDataTypes) {
-         const bool UseQueryService = true;
-         auto settings = TKikimrSettings()
+     // the part dropped by the pool made ordinary stops getting requests for the whole delay before it is deleted, even
+     // when the pool has been made bridged and ordinary again in between
+     Y_UNIT_TEST(RepeatedModeChanges) {
 ```
 
-**File**: `ydb/core/tx/columnshard/engines/storage/indexes/bloom/meta.cpp` (modified, +108/-14)
+**File**: `ydb/core/blobstorage/ut_blobstorage/bridge_syncer.cpp` (modified, +167/-3)
 ```diff
-@@ -2,6 +2,7 @@
+@@ -1486,6 +1486,50 @@ Y_UNIT_TEST_SUITE(BridgeSyncerLimit) {
+         test.FinishSync(1);
+     }
  
- #include <ydb/core/formats/arrow/hash/calcer.h>
- #include <ydb/core/local_indexes/bloom/sizing.h>
-+#include <ydb/core/tx/columnshard/engines/scheme/index_info.h>
- #include <ydb/core/tx/columnshard/engines/storage/chunks/data.h>
- #include <ydb/core/tx/columnshard/engines/storage/indexes/bits_storage/array_power2.h>
- #include <ydb/core/tx/program/program.h>
-@@ -10,15 +11,101 @@
- #include <ydb/library/formats/arrow/hash/xx_hash.h>
- 
- #include <contrib/libs/apache/arrow/cpp/src/arrow/array/builder_primitive.h>
-+#include <contrib/libs/apache/arrow/cpp/src/arrow/compute/cast.h>
-+#include <contrib/libs/apache/arrow/cpp/src/arrow/type_traits.h>
- #include <library/cpp/deprecated/atomic/atomic.h>
- 
- #include <bit>
- #include <cmath>
-+#include <limits>
- 
- #define YDB_LOG_THIS_FILE_COMPONENT NKikimrServices::TX_COLUMNSHARD
- 
- namespace NKikimr::NOlap::NIndexes {
- 
-+namespace {
++    // The slot kept has no syncer, so the ones running get the whole rate.
++    Y_UNIT_TEST(KeptSlotTakesNoRate) {
++        constexpr ui64 totalRate = 160'000'000;
++        TLimitedSyncersEnv test(2, 1);
++        auto& env = test.Env;
++        auto& tracker = test.Tracker;
++        std::map<ui32, ui64> rates;
++        NBridgeTest::TEventHold commits(env, [&](IEventHandle& ev) {
++            return ev.GetTypeRewrite() == TEvBlobStorage::EvPut &&
++                ev.Get<TEvBlobStorage::TEvPut>()->Id.TabletID() == env.TabletId;
++        });
++        bool committing = false;
++        env.Runtime->FilterFunction = [&](ui32 nodeId, std::unique_ptr<IEventHandle>& ev) {
++            if (ev->GetTypeRewrite() == TEvBlobStorage::EvControllerNodeServiceSetUpdate) {
++                const auto& record = ev->Get<TEvBlobStorage::TEvControllerNodeServiceSetUpdate>()->Record;
++                if (record.HasBridgeSyncNodeRateBytesPerSecond()) {
++                    rates[nodeId] = record.GetBridgeSyncNodeRateBytesPerSecond();
++                }
++            }
++            return (!committing || commits.Filter(nodeId, ev)) && tracker.OnEvent(nodeId, ev);
++        };
++        auto checkRates = [&](size_t numRunning) {
++            UNIT_ASSERT_VALUES_EQUAL(tracker.GetNumRunning(), numRunning);
++            for (const auto& [nodeId, targets] : tracker.NodeSyncers) {
++                if (!targets.empty()) {
++                    UNIT_ASSERT_VALUES_EQUAL_C(rates[nodeId], totalRate / numRunning, "nodeId# " << nodeId);
++                }
++            }
++        };
++        SetBridgeSyncTotalRate(env, totalRate);
++        env.Sim(TDuration::Seconds(5));
++        checkRates(2);
 +
-+struct TFloatingScalarValue {
-+    double Value;
-+    int Precision;
-+};
++        const ui32 vertical = tracker.Started.front().second;
++        committing = true;
++        UNIT_ASSERT(test.Finish(vertical).empty());
++        UNIT_ASSERT(commits.HasHeld());
++        checkRates(1);
++        commits.Release();
++        env.Sim(TDuration::Seconds(5));
++        UNIT_ASSERT_VALUES_EQUAL(tracker.Started.back().second, vertical);
++        checkRates(2);
++    }
 +
-+std::optional<TFloatingScalarValue> GetFloatingScalarValue(const std::shared_ptr<arrow::Scalar>& scalar) {
-+    std::optional<TFloatingScalarValue> result;
-+    NArrow::SwitchType(scalar->type->id(), [&](const auto& type) {
-+        using T = typename std::decay_t<decltype(type)>::T;
-+        if constexpr (arrow::is_physical_floating_type<T>::value) {
-+            using TScalar = typename arrow::TypeTraits<T>::ScalarType;
-+            result = TFloatingScalarValue{ static_cast<double>(static_cast<const TScalar&>(*scalar).value),
-+                std::numeric_limits<typename T::c_type>::digits };
+     // There is nothing to keep the slot for after the last stage.
+     Y_UNIT_TEST(SyncedVerticalGroupGivesSlotUpBeforeCommit) {
+         TLimitedSyncersEnv test(1, 1);
+@@ -1545,6 +1589,7 @@ Y_UNIT_TEST_SUITE(BridgeSyncerLimit) {
+         auto& tracker = test.Tracker;
+         const ui32 vertical = tracker.Started.front().second;
+         UNIT_ASSERT(test.Finish(vertical) == std::vector<ui32>{vertical});
++        NBridgeTest::WaitUntil(env, [&] { return tracker.FindHeld(vertical); }, "syncer finished", TDuration::Seconds(1));
+ 
+         const auto groups = env.GetGroups();
+         const auto it = std::ranges::find_if(groups, [&](ui32 groupId) {
+@@ -1555,14 +1600,12 @@ Y_UNIT_TEST_SUITE(BridgeSyncerLimit) {
+         request.AddCommand()->MutableDeleteSpecificGroups()->AddGroupIds(*it);
+         const auto response = env.Invoke(request);
+         UNIT_ASSERT_C(response.GetSuccess(), response.GetErrorDescription());
++        tracker.Release(env, vertical); // the node learns that the group is gone when it reports the syncer
+         env.Sim(TDuration::Seconds(5));
+ 
+         UNIT_ASSERT_VALUES_EQUAL(tracker.GetNumRunning(), 1);
+         const ui32 next = tracker.Started.back().second;
+         UNIT_ASSERT_VALUES_UNEQUAL(next, vertical);
+-        std::erase_if(tracker.Held, [&](const auto& held) {
+-            return held.second->template Get<NStorage::TEvNodeWardenNotifySyncerFinished>()->TargetGroupId.GetRawId() == vertical;
+-        });
+         UNIT_ASSERT(test.Finish(next) == std::vector<ui32>{next});
+         test.FinishSync(1);
+     }
+@@ -1653,6 +1696,127 @@ Y_UNIT_TEST_SUITE(BridgeSyncerLimit) {
+         test.FinishSync(TLimitedSyncersEnv::NumGroups);
+     }
+ 
++    // The group has been vertical before the limit was turned off, which doesn't matter when the limit is back.
++    Y_UNIT_TEST(LimitTurnedOffAndBackPicksVerticalGroupAnew) {
++        TLimitedSyncersEnv test(TLimitedSyncersEnv::NumGroups, 1); // no group waits, so BSC has no syncers to start
++        auto& env = test.Env;
++        const auto running = test.GetRunning();
++        const ui32 before = *running.begin();
++        const ui32 after = *running.rbegin();
++        UNIT_ASSERT(test.Finish(before) == std::vector<ui32>{before});
++
++        for (ui32 maxSyncers : {0, 1}) {
++            NBridgeTest::SetBridgeSyncMaxSyncers(env, maxSyncers);
++            env.Sim(TDuration::Seconds(5));
 +        }
-+        return true;
-+    });
-+    return result;
-+}
-+
-+std::shared_ptr<arrow::Scalar> GetOppositeFloatingZero(const std::shared_ptr<arrow::Scalar>& scalar) {
-+    std::shared_ptr<arrow::Scalar> result;
-+    NArrow::SwitchType(scalar->type->id(), [&](const auto& type) {
-+        using T = typename std::decay_t<decltype(type)>::T;
-+        if constexpr (arrow::is_physical_floating_type<T>::value) {
-+            using TScalar = typename arrow::TypeTraits<T>::ScalarType;
-+            const auto value = static_cast<const TScalar&>(*scalar).value;
-+            if (value == 0) {
-+                result = std::make_shared<TScalar>(-value);
++        UNIT_ASSERT(test.GetRunning() == running);
++        UNIT_ASSERT(test.Finish(after).empty());
++        for (ui32 target : running) {
++            if (target != after) {
++                const auto started = test.Finish(target);
++                UNIT_ASSERT(started.empty() || started == std::vector<ui32>{after});
 +            }
 +        }
-+        return true;
-+    });
-+    return result;
-+}
-+
-+bool IsByteHashedType(const std::shared_ptr<arrow::DataType>& type) {
-+    return NArrow::SwitchType(type->id(), [](const auto& typeTag) {
-+        using T = typename std::decay_t<decltype(typeTag)>::T;
-+        return arrow::has_string_view<T>::value;
-+    });
-+}
-+
-+// Value with byte representation corresponding to column type
-+std::shared_ptr<arrow::Scalar> GetHashableScalar(
-+    const std::shared_ptr<arrow::Scalar>& value, const std::shared_ptr<arrow::DataType>& columnType) {
-+    if (value->type->Equals(columnType) || (IsByteHashedType(value->type) && IsByteHashedType(columnType))) {
-+        return value;
-+    }
-+
-+    const auto sourceType = value->type->id();
-+    const auto targetType = columnType->id();
-+    // Timestamp literals are represented as UInt64 microseconds.
-+    if (sourceType == arrow::Type::UINT64 && columnType->Equals(arrow::timestamp(arrow::TimeUnit::MICRO))) {
-+        return value;
-+    }
-+    if (!(arrow::is_integer(sourceType) || arrow::is_floating(sourceType)) ||
-+        !(arrow::is_integer(targetType) || arrow::is_floating(targetType))) {
-+        return nullptr;
-+    }
-+
-+    if (const auto floating = GetFloatingScalarValue(value); floating && arrow::is_integer(targetType)) {
-+        // Distinct large integers can compare equal after conversion to a floating-point type.
-+        if (!std::isfinite(floating->Value) || std::abs(floating->Value) >= std::ldexp(1.0, floating->Precision)) {
-+            return nullptr;
-+        }
-+    }
-+
-+    const auto casted = arrow::compute::Cast(arrow::Datum(value), columnType);
-+    if (!casted.ok()) {
-+        return nullptr;
-+    }
-+    const auto hashValue = casted->scalar();
-+    if (const auto floating = GetFloatingScalarValue(hashValue); floating && !std::isfinite(floating->Value)) {
-+        return nullptr;
-+    }
-+    const auto restored = arrow::compute::Cast(*casted, value->type);
-+    return restored.ok() && restored->scalar()->Equals(*value) ? hashValue : nullptr;
-+}
-+
-+}   // namespace
-+
- std::vector<std::shared_ptr<NChunks::TPortionIndexChunk>> TBloomIndexMeta::DoBuildIndexImpl(
-     TChunkedBatchReader& reader, const ui32 recordsCount) const {
-     const ui32 hashesCount = Request.ResolvedHashesCount();
-@@ -101,29 +188,36 @@ std::vector<std::shared_ptr<NChunks::TPortionIndexChunk>> TBloomIndexMeta::DoBui
- }
- 
- bool TBloomIndexMeta::DoCheckValueImpl(const IBitsStorageViewer& data, const std::optional<ui64> category,
--    const std::shared_ptr<arrow::Scalar>& value, const NArrow::NSSA::TIndexCheckOperation& op, const TIndexInfo&) const {
-+    const std::shared_ptr<arrow::Scalar>& value, const NArrow::NSSA::TIndexCheckOperation& op, const TIndexInfo& info) c
++        UNIT_ASSERT(test.GetRunning() == std::set<ui32>{after});
++        te
 ```
 
-**File**: `ydb/core/tx/columnshard/engines/storage/indexes/bloom/ut/bloom_ut.cpp` (modified, +113/-0)
+**File**: `ydb/core/mind/bscontroller/bridge.cpp` (modified, +9/-6)
 ```diff
-@@ -10,6 +10,7 @@
- 
- #include <contrib/libs/apache/arrow/cpp/src/arrow/array/builder_binary.h>
- #include <contrib/libs/apache/arrow/cpp/src/arrow/array/builder_primitive.h>
-+#include <contrib/libs/apache/arrow/cpp/src/arrow/array/util.h>
- #include <library/cpp/testing/unittest/registar.h>
- #include <yql/essentials/types/binary_json/write.h>
- 
-@@ -91,6 +92,36 @@ std::shared_ptr<NIndexes::TBloomIndexMeta> MakeBloomMeta(const double falsePosit
-         NIndexes::IBitsStorageConstructor::GetDefault());
+@@ -1937,6 +1937,15 @@ void TBlobStorageController::EnqueueSyncer(TSyncerState& syncerState, bool stage
+     ScheduleSyncers();
  }
  
-+using TBloomCheck = std::pair<std::shared_ptr<arrow::Scalar>, bool>;
-+
-+std::vector<TBloomCheck> MakeZeroChecks(const bool expected) {
-+    return {
-+        { std::make_shared<arrow::FloatScalar>(0.0f), expected },
-+        { std::make_shared<arrow::FloatScalar>(-0.0f), expected },
-+        { std::make_shared<arrow::DoubleScalar>(0.0), expected },
-+        { std::make_shared<arrow::DoubleScalar>(-0.0), expected },
-+        { std::make_shared<arrow::Int32Scalar>(0), expected },
-+        { std::make_shared<arrow::UInt64Scalar>(0), expected },
-+    };
-+}
-+
-+void CheckBloomValues(
-+    const NScheme::TTypeInfo& columnType, const std::shared_ptr<arrow::Scalar>& storedValue, const std::vector<TBloomCheck>& checks) {
-+    const auto schema = MakeBloomSchema(columnType, NIndexes::NDefaults::FalsePositiveProbability, std::nullopt);
-+    const auto array = arrow::MakeArrayFromScalar(*storedValue, 1).ValueOrDie();
-+    const auto chunk = BuildColumnChunkFromArray(*schema, ValueColumnId, array);
-+    const THashMap<ui32, std::vector<std::shared_ptr<IPortionDataChunk>>> data = { { ValueColumnId, { chunk } } };
-+    const auto index = schema->GetIndexInfo().GetIndexVerified(BloomIndexId).GetObjectPtrVerifiedAs<NIndexes::TBloomIndexMeta>();
-+    const auto result = index->BuildIndexOptional(data, 1, schema->GetIndexInfo());
-+    UNIT_ASSERT(result);
-+    UNIT_ASSERT_VALUES_EQUAL(result->size(), 1);
-+    const NArrow::NSSA::TIndexCheckOperation operation(NArrow::NSSA::TIndexCheckOperation::EOperation::Equals, true);
-+    for (const auto& [value, expected] : checks) {
-+        UNIT_ASSERT_VALUES_EQUAL_C(
-+            index->CheckValue(result->front()->GetData(), std::nullopt, value, operation, schema->GetIndexInfo()), expected, value->ToString());
++void TBlobStorageController::TrimVerticalSyncTargets() {
++    while (VerticalSyncTargets.size() > GetMaxVerticalSyncTargets()) {
++        const auto it = VerticalSyncTargets.begin();
++        TSyncerState& syncerState = TargetGroupToSyncerState.at(*it);
++        VerticalSyncTargets.erase(it);
++        EnqueueSyncer(syncerState);
 +    }
 +}
 +
- }   // namespace
- 
- Y_UNIT_TEST_SUITE(TBloomIndexSizing) {
-@@ -220,4 +251,86 @@ Y_UNIT_TEST_SUITE(TBloomReuseCompatibility) {
+ void TBlobStorageController::ScheduleSyncers() {
+     // A rejoining pile can have thousands of blocked targets. Coalesce changes that can make them runnable.
+     if (!Loaded || SyncersScheduled || (SyncersRequiringAction.Empty() && !BridgeSyncNodeRatesDirty)) {
+@@ -1988,12 +1997,6 @@ void TBlobStorageController::ProcessSyncers(THashSet<TNodeId> nodesToUpdate, TSy
+         SyncersScheduled = false;
      }
- }
  
-+Y_UNIT_TEST_SUITE(TBloomIndexCheck) {
-+    Y_UNIT_TEST(MismatchedIntegerScalars) {
-+        CheckBloomValues(NScheme::TTypeInfo(NScheme::NTypeIds::Int64), std::make_shared<arrow::Int64Scalar>(5),
-+            {
-+                { std::make_shared<arrow::Int32Scalar>(5), true },
-+                { std::make_shared<arrow::Int32Scalar>(6), false },
-+                { std::make_shared<arrow::DoubleScalar>(5.0), true },
-+                { std::make_shared<arrow::DoubleScalar>(6.0), false },
-+                { std::make_shared<arrow::DoubleScalar>(5.5), true },
-+            });
-+        CheckBloomValues(NScheme::TTypeInfo(NScheme::NTypeIds::Uint64), std::make_shared<arrow::UInt64Scalar>(5),
-+            {
-+                { std::make_shared<arrow::Int32Scalar>(5), true },
-+                { std::make_shared<arrow::Int32Scalar>(6), false },
-+                { std::make_shared<arrow::Int32Scalar>(-1), true },
-+            });
-+        CheckBloomValues(NScheme::TTypeInfo(NScheme::NTypeIds::Uint8), std::make_shared<arrow::UInt8Scalar>(5),
-+            {
-+                { std::make_shared<arrow::Int32Scalar>(5), true },
-+                { std::make_shared<arrow::Int32Scalar>(6), false },
-+                { std::make_shared<arrow::Int32Scalar>(256), true },
-+            });
-+    }
-+
-+    Y_UNIT_TEST(MismatchedFloatingScalars) {
-+        CheckBloomValues(NScheme::TTypeInfo(NScheme::NTypeIds::Float), std::make_shared<arrow::FloatScalar>(1.5f),
-+            {
-+                { std::make_shared<arrow::DoubleScalar>(1.5), true },
-+                { std::make_shared<arrow::DoubleScalar>(2.0), false },
-+                { std::make_shared<arrow::DoubleScalar>(1.50000001), true },
-+            });
-+        CheckBloomValues(NScheme::TTypeInfo(NScheme::NTypeIds::Float), std::make_shared<arrow::FloatScalar>(-0.0f),
-+            {
-+                { std::make_shared<arrow::DoubleScalar>(0.0), true },
-+            });
-+    }
-+
-+    Y_UNIT_TEST(LargeFloatingScalarDoesNotSkipInteger) {
-+        CheckBloomValues(NScheme::TTypeInfo(NScheme::NTypeIds::Int64), std::make_shared<arrow::Int64Scalar>(9007199254740993LL),
-+            {
-+                { std::make_shared<arrow::DoubleScalar>(9007199254740992.0), true },
-+            });
-+    }
-+
-+    Y_UNIT_TEST(TimestampLiteralSkipsAbsentValue) {
-+        CheckBloomValues(NScheme::TTypeInfo(NScheme::NTypeIds::Timestamp),
-+            std::make_shared<arrow::TimestampScalar>(1000000, arrow::timestamp(arrow::TimeUnit::MICRO)),
-+            {
-+                { std::make_shared<arrow::UInt64Scalar>(1000000), true },
+-    while (VerticalSyncTargets.size() > GetMaxVerticalSyncTargets()) { // the settings have changed
+-        const auto it = VerticalSyncTargets.begin();
+-        TSyncerState& syncerState = TargetGroupToSyncerState.at(*it);
+-        VerticalSyncTargets.erase(it);
+-        EnqueueSyncer(syncerState);
+-    }
+     size_t numKeptSlots = std::ranges::count_if(VerticalSyncTargets, [&](TGroupId targetGroupId) {
+         return TargetGroupToSyncerState.at(targetGroupId).NodeIds.empty();
+     });
 ```
 
-**File**: `ydb/core/tx/columnshard/engines/storage/indexes/bloom/ya.make` (modified, +1/-0)
+**File**: `ydb/core/mind/bscontroller/cmds_storage_pool.cpp` (modified, +2/-0)
 ```diff
-@@ -11,6 +11,7 @@ PEERDIR(
-     ydb/core/protos
-     ydb/core/formats/arrow
-     ydb/core/tx/columnshard/engines/storage/indexes/portions
-+    ydb/core/tx/columnshard/engines/scheme
-     ydb/core/tx/columnshard/engines/storage/indexes/helper
-     ydb/core/tx/columnshard/engines/storage/indexes/bits_storage
- )
+@@ -554,6 +554,8 @@ namespace NKikimr::NBsController {
+             MakeStoragePoolGroupsBridged(id);
+         } else {
+             MakeStoragePoolGroupsOrdinary(id, cmd.GetRetainPileName());
++            // the pile may have been waiting only for the parts that don't need to be synced anymore
++            Callbacks.push_back([&self = Self] { self.CheckUnsyncedBridgePiles(); });
+         }
+         Callbacks.push_back([&self = Self] { self.CheckBridgeGroupModes(); });
+     }
+```
+
+**File**: `ydb/core/mind/bscontroller/config_cmd.cpp` (modified, +1/-0)
+```diff
+@@ -223,6 +223,7 @@ namespace NKikimr::NBsController {
+                             db.Table<T>().Key(true).Update<T::BridgeSyncVerticalSlots>(Self->BridgeSyncVerticalSlots);
+                             Self->ScheduleSyncers();
+                         }
++                        Self->TrimVerticalSyncTargets();
+                         return;
+                     }
+ 
+```
+
+**File**: `ydb/core/mind/bscontroller/impl.h` (modified, +1/-0)
+```diff
+@@ -2811,6 +2811,7 @@ class TBlobStorageController : public NKikimr::NTabletFlatExecutor::TTabletActor
+ 
+     // the target from VerticalSyncTargets stays there only when its next stage has just been committed
+     void EnqueueSyncer(TSyncerState& syncerState, bool stageCommitted = false);
++    void TrimVerticalSyncTargets(); // to be called when the settings change
+     void ScheduleSyncers();
+     void HandleProcessSyncers();
+     void ProcessSyncers(THashSet<TNodeId> nodesToUpdate = {}, TSyncerState *only = nullptr);
 ```
 
 ---
 
-### Incident Patch 3: `1bd89a8a` (2026-12-24)
-**Commit Message**: YDBBUGS-1595 Verify storage pool binding before test cluster startup completes (#64487)
+### Incident Patch 2: `f34bd8b2` (2026-12-26)
+**Commit Message**: Show peak memory in KQP statistics and current usage on the Plan2svg timeline (#65017)
 
-**File**: `ydb/tests/library/clients/kikimr_client.py` (modified, +95/-19)
+**File**: `ydb/core/kqp/executer_actor/kqp_executer_stats.cpp` (modified, +1/-1)
 ```diff
-@@ -1,5 +1,6 @@
- #!/usr/bin/env python
- # -*- coding: utf-8 -*-
-+import logging
- import time
- import os
+@@ -1685,7 +1685,7 @@ void TQueryExecutionStats::ExportAggExecStats(TAggExecStat* metrics) {
+     ui64 hopLateEventsCount = 0;
  
-@@ -12,7 +13,7 @@
- 
- from google.protobuf.text_format import Parse
- from ydb.core.protos import blobstorage_base3_pb2
--from ydb.core.protos import blobstorage_config_pb2
-+from ydb.core.protos import blobstorage_config_pb2, flat_tx_scheme_pb2
- import ydb.core.protos.msgbus_pb2 as msgbus
- import ydb.core.protos.grpc_pb2_grpc as grpc_server
- from ydb.core.protos.schemeshard import operations_pb2 as schemeshard_pb2
-@@ -21,6 +22,8 @@
- from ydb.public.api.protos.draft.ydb_tablet_pb2 import RestartTabletRequest
- from collections import namedtuple
- 
-+logger = logging.getLogger(__name__)
-+
- 
- class FlatTxId(namedtuple('FlatTxId', ['tx_id', 'schemeshard_tablet_id'])):
-     @staticmethod
-@@ -119,12 +122,15 @@ def describe(self, path, token):
-     def _get_invoke_callee(self, method):
-         return getattr(self._stub, method)
- 
-+    def _invoke_once(self, request, method):
-+        callee = self._get_invoke_callee(method)
-+        return callee(request, timeout=self.__timeout)
-+
-     def invoke(self, request, method):
-         retry = self.__retry_count
-         while True:
-             try:
--                callee = self._get_invoke_callee(method)
--                return callee(request, timeout=self.__timeout)
-+                return self._invoke_once(request, method)
-             except (RuntimeError, grpc.RpcError):
-                 retry -= 1
- 
-@@ -185,26 +191,96 @@ def __poll(self, flat_transaction_response, token):
- 
-         return self.send_request(request, 'SchemeOperationStatus')
- 
--    def bind_storage_pools(self, domain_name, spools, token=None):
-+    def bind_storage_pools(self, domain_name, spools, token=None, timeout_seconds=120):
-         request = msgbus.TSchemeOperation()
-         if token:
-             request.SecurityToken = token
--        scheme_transaction = request.Transaction
--        scheme_operation = scheme_transaction.ModifyScheme
--        scheme_operation.WorkingDir = '/'
--        scheme_operation.OperationType = schemeshard_pb2.ESchemeOpAlterSubDomain
--        domain_description = scheme_operation.SubDomain
--        domain_description.Name = domain_name
-+        operation = request.Transaction.ModifyScheme
-+        operation.WorkingDir = '/'
-+        operation.OperationType = schemeshard_pb2.ESchemeOpAlterSubDomain
-+        operation.SubDomain.Name = domain_name
-         for name, kind in spools.items():
--            domain_description.StoragePools.add(Name=name, Kind=kind)
--        return self.ddl_exec_status(
--            FlatTxId.from_response(
--                self.invoke(
--                    request, 'SchemeOperation'
--                )
--            ),
--            token
--        )
-+            operation.SubDomain.StoragePools.add(Name=name, Kind=kind)
-+
-+        deadline = time.time() + timeout_seconds
-+        return self._bind_storage_pools_with_retry(request, domain_name, spools, token, deadline)
-+
-+    def _bind_storage_pools_with_retry(self, request, domain_name, spools, token, deadline):
-+        attempts = 0
-+        while True:
-+            attempts += 1
-+            try:
-+                response = self._invoke_once(request, 'SchemeOperation')
-+            except grpc.RpcError as error:
-+                if error.code() not in (grpc.StatusCode.UNAVAILABLE, grpc.StatusCode.DEADLINE_EXCEEDED):
-+                    raise
-+                reason = error.code()
-+            else:
-+                if MessageBusStatus.is_ok_status(response.Status):
-+                    break
-+                failed = response.Status == MessageBusStatus.MSTATUS_ERROR
-+                if failed and attempts > 1 and response.SchemeStatus == flat_tx_scheme_pb2.StatusMultipleModifications:
-+                    # An earlier proposal may still be running. Do not start another alter.
-+                    return self._wait_for_storage_pools(domain_name, spools, token, deadline)
-+                if not failed or response.SchemeStatus != flat_tx_scheme_pb2.StatusNotAvailable:
-+                    raise RuntimeError("Cannot bind storage pools to /%s on attempt %d: %s" % (
-+                        domain_name, attempts, response))
-+                reason = response
-+
-+            # A lost reply does not mean the proposal was rejected.
-+            logger.warning(
-+                "Checking storage pools on /%s after bind attempt %d: %s", domain_name, attempts, reason
-+            )
-+            time.sleep(0.5)
-+            result = self._wait_for_storage_pools(domain_name, spools, token, deadline, retry_on_mismatch=True)
-+            if result is not None:
-+                return result
-+
-+        if response.Status == MessageBusStatus.MSTATUS_INPROGRESS:
-+            response = self._wait_for_scheme_transaction(response, token, deadline)
-+        self._wait_for_storage_pools(domain_name, spools, token, deadline)
-+        return response
-+
-+    def _wait_for_scheme_transaction(self, response, token, deadl
+     for (const auto& [stageId, stageStat] : StageStats) {
+-        memoryUsageBytes += stageStat.MaxMemoryUsage.Sum;
++        memoryUsageBytes += stageStat.MemoryUsage.Sum;
+         tasksCount += stageStat.Task2Index.size();
+         for (auto b : stageStat.IngressBytes) {
+             inputBytes += b;
 ```
 
-**File**: `ydb/tests/library/harness/kikimr_runner.py` (modified, +1/-1)
+**File**: `ydb/core/kqp/executer_actor/kqp_executer_stats.h` (modified, +3/-0)
 ```diff
-@@ -710,7 +710,7 @@ def __run(self, timeout_seconds=240):
+@@ -350,6 +350,9 @@ struct TNodeExecutionStats {
  
-         if len(pools) > 0:
-             logger.info("Binding storage pools to domain %s: %s", self.domain_name, pools)
--            self.client.bind_storage_pools(self.domain_name, pools, token=root_token)
-+            self.client.bind_storage_pools(self.domain_name, pools, token=root_token, timeout_seconds=timeout_seconds)
-             default_pool_name = list(pools.keys())[0]
-         else:
-             default_pool_name = ""
+     THistoryStats<TGlobalMemoryUsage> GlobalMemoryUsage;
+ 
++    TNodeExecutionStats() {
++        MemoryUsage.Scale = 1_MB;
++    }
+     void Resize(ui32 taskCount);
+     void SetHistorySampleCount(ui32 historySampleCount);
+     void UpdateStats(const NYql::NDqProto::TDqTaskStats& taskStats, NYql::NDqProto::EComputeState state, ui64 memoryUsage, ui64 maxMemoryUsage);
+```
+
+**File**: `ydb/core/kqp/executer_actor/kqp_executer_stats_ut.cpp` (modified, +45/-0)
+```diff
+@@ -30,6 +30,51 @@ TStageExecutionStats PreparedStage(ui32 taskCount) {
+ 
+ Y_UNIT_TEST_SUITE(KqpExecuterStats) {
+ 
++    Y_UNIT_TEST(CurrentAndPeakMemoryUsage) {
++        TQueryExecutionStats query(Ydb::Table::QueryStatsCollection::STATS_COLLECTION_PROFILE, nullptr, nullptr, 0);
++        auto& stage = query.StageStats[1];
++        stage = PreparedStage(2);
++        TNodeExecutionStats node;
++        stage.SetHistorySampleCount(32);
++        node.SetHistorySampleCount(32);
++
++        auto report = [&](ui64 taskId, ui64 bytes, ui64 peakBytes) {
++            auto task = TaskStats(taskId);
++            stage.UpdateStats(7, task, NYql::NDqProto::COMPUTE_STATE_EXECUTING, bytes, peakBytes, 0);
++            node.UpdateStats(task, NYql::NDqProto::COMPUTE_STATE_EXECUTING, bytes, peakBytes);
++        };
++        auto check = [&](ui64 bytes, ui64 minMB, ui64 maxMB) {
++            TAggExecStat metrics;
++            query.ExportAggExecStats(&metrics);
++            UNIT_ASSERT_VALUES_EQUAL(metrics.MemoryUsageBytes, bytes);
++            for (auto* memory : {&stage.MemoryUsage, &node.MemoryUsage}) {
++                NYql::NDqProto::TDqStatsAggr stats;
++                memory->ExportAggStats(0, stats);
++                UNIT_ASSERT_VALUES_EQUAL(stats.GetCnt(), 2);
++                UNIT_ASSERT_VALUES_EQUAL(stats.GetMin(), minMB);
++                UNIT_ASSERT_VALUES_EQUAL(stats.GetMax(), maxMB);
++                UNIT_ASSERT_VALUES_EQUAL(stats.GetSum(), bytes / 1_MB);
++                UNIT_ASSERT(!stats.GetHistory().empty());
++                UNIT_ASSERT_VALUES_EQUAL(stats.GetHistory().rbegin()->GetValue(), bytes / 1_MB);
++            }
++        };
++
++        report(1, 2_MB, 2_MB);
++        report(2, 4_MB, 4_MB);
++        check(6_MB, 2, 4);
++        report(1, 8_MB, 8_MB);
++        check(12_MB, 4, 8);
++        report(1, 1_MB + 512_KB, 8_MB);
++        check(5_MB + 512_KB, 1, 4);
++
++        for (auto* peak : {&stage.MaxMemoryUsage, &node.MaxMemoryUsage}) {
++            NYql::NDqProto::TDqStatsAggr stats;
++            peak->ExportAggStats(stats);
++            UNIT_ASSERT_VALUES_EQUAL(stats.GetSum(), 12_MB);
++            UNIT_ASSERT(stats.GetHistory().empty());
++        }
++    }
++
+     Y_UNIT_TEST(StageNodeCountedOnFirstReport) {
+         auto stage = PreparedStage(3);
+         Report(stage, 7, 1, NYql::NDqProto::COMPUTE_STATE_EXECUTING);
+```
+
+**File**: `ydb/core/kqp/query_plan/query_plan.cpp` (modified, +1/-3)
+```diff
+@@ -990,9 +990,7 @@ TString AddExecStatsToTxPlan(const TString& txPlanJson, const NYql::NDqProto::TD
+                 if ((*stat)->HasSourceCpuTimeUs()) {
+                     FillAggrStat(stats, (*stat)->GetSourceCpuTimeUs(), "SourceCpuTimeUs");
+                 }
+-                if ((*stat)->HasMemoryUsageMB()) {
+-                    FillAggrStat(stats, (*stat)->GetMemoryUsageMB(), "MemoryUsageMB");
+-                }
++                FillAggrStat(stats, (*stat)->GetMemoryUsageMB(), "MemoryUsageMB");
+                 if ((*stat)->HasMaxMemoryUsage()) {
+                     FillAggrStat(stats, (*stat)->GetMaxMemoryUsage(), "MaxMemoryUsage");
+                 }
+```
+
+**File**: `ydb/core/kqp/ut/query/kqp_stats_ut.cpp` (modified, +10/-1)
+```diff
+@@ -1498,6 +1498,9 @@ Y_UNIT_TEST(StageNodesFull) {
+         if (node.IsMap()) {
+             if (auto* stats = node.GetMapSafe().FindPtr("Stats"); stats && stats->IsMap() && stats->Has("Nodes")) {
+                 ++stagesWithNodes;
++                UNIT_ASSERT_C(stats->GetValueByPath("MemoryUsageMB.History"), plan);
++                UNIT_ASSERT_C(stats->GetValueByPath("MaxMemoryUsage.Sum"), plan);
++                UNIT_ASSERT_C(!stats->GetValueByPath("MaxMemoryUsage.History"), plan);
+                 ui64 tasks = 0;
+                 ui64 finished = 0;
+                 ui64 lastNodeId = 0;
+@@ -1548,7 +1551,13 @@ Y_UNIT_TEST(StatsProfile) {
+     NJson::ReadJsonTree(result.GetQueryPlan(), &plan, true);
+ 
+     auto node1 = FindPlanNodeByKv(plan, "Node Type", "ResultSet");
+-    UNIT_ASSERT_GE(node1.GetMap().at("Nodes").GetArraySafe().size(), 1);
++    const auto& nodes = node1.GetMap().at("Nodes").GetArraySafe();
++    UNIT_ASSERT_GE(nodes.size(), 1);
++    for (const auto& node : nodes) {
++        UNIT_ASSERT_C(node.GetValueByPath("MemoryUsageMB.History"), plan);
++        UNIT_ASSERT_C(node.GetValueByPath("MaxMemoryUsage.Sum"), plan);
++        UNIT_ASSERT_C(!node.GetValueByPath("MaxMemoryUsage.History"), plan);
++    }
+ }
+ 
+ // The per node memory history of a profiled query carries what the query holds on the node (Memory + ExternalMemory
+```
+
+**File**: `ydb/library/plan2svg/render.cpp` (modified, +0/-2)
+```diff
+@@ -798,8 +798,6 @@ void TPlan::PrintMemoryStrip(const std::shared_ptr<TStage>& s, ui32& y0, ui64 px
+ 
+     if (s->MemoryUsage && !s->MemoryUsage->History.Values.empty()) {
+         PrintValues(s->Svg, s->MemoryUsage->History, px, y0, pw, INTERNAL_HEIGHT, "Max MEM " + FormatBytes(s->MemoryUsage->History.MaxValue * 1_MB), Config.Palette.Mem.Medium, Config.Palette.Mem.Medium);
+-    } else if (s->MaxMemoryUsage && !s->MaxMemoryUsage->History.Values.empty()) {
+-        PrintValues(s->Svg, s->MaxMemoryUsage->History, px, y0, pw, INTERNAL_HEIGHT, "Max MEM " + FormatBytes(s->MaxMemoryUsage->History.MaxValue), Config.Palette.Mem.Medium, Config.Palette.Mem.Medium);
+     }
+ 
+     if (s->SpillingComputeBytes && !s->SpillingComputeBytes->History.Deriv.empty()) {
+```
+
+**File**: `ydb/library/plan2svg/ut/data/cluster_nodes.json` (modified, +1/-1)
+```diff
+@@ -1 +1 @@
+-{"Plan":{"Plans":[{"PlanNodeId":14,"Plans":[{"PlanNodeId":13,"Plans":[{"PlanNodeId":12,"Plans":[{"PlanNodeId":11,"Plans":[{"PlanNodeId":10,"Plans":[{"PlanNodeId":9,"Plans":[{"PlanNodeId":8,"Plans":[{"PlanNodeId":7,"Plans":[{"PlanNodeId":6,"Plans":[{"Tables":["lineitem"],"PlanNodeId":5,"Operators":[{"Inputs":[{"InternalOperatorId":1}],"E-Rows":"60003790.2","Predicate":"l_shipdate > 9204","Pushdown":"True","Name":"Filter","E-Size":"1091184527","E-Cost":"0"},{"Scan":"Parallel","E-Size":"1.091184527e+10","Name":"TableFullScan","Inputs":[],"Path":"/Root/tpch100/lineitem","E-Rows":"600037902","Table":"lineitem","ReadColumns":["l_orderkey (-∞, +∞)","l_linenumber (-∞, +∞)","l_discount","l_extendedprice","l_shipdate"],"SsaProgram":{"Command":[{"Assign":{"Constant":{"Uint16":9204},"Column":{"Id":17}}},{"Assign":{"Function":{"YqlOperationId":15,"KernelIdx":0,"FunctionType":2,"Arguments":[{"Id":12},{"Id":17}]},"Column":{"Id":18}}},{"Assign":{"Constant":{"Uint8":0},"Column":{"Id":19}}},{"Assign":{"Function":{"YqlOperationId":17,"KernelIdx":1,"FunctionType":2,"Arguments":[{"Id":18},{"Id":19}]},"Column":{"Id":20}}},{"Filter":{"Predicate":{"Id":20}}},{"Projection":{"Columns":[{"Id":3},{"Id":4},{"Id":7}]}}]},"E-Cost":"0"}],"Node Type":"Filter-TableFullScan","Stats":{"WaitOutputTimeUs":{"Count":16,"Sum":389803493,"Max":26105415,"Min":23368849,"History":[2265,16063,3995,22690750,4424,24156481,5875,47708893,6658,53428438,7247,69743972,8726,89700839,10001,110444534,11001,110444534,12001,118090227,12544,137389627,13803,167967914,14328,183512546,14820,188801471,15556,200946332,16609,220120215,17002,220907953,19002,257391373,19441,263285374,20002,271288818,20404,279052915,22002,301958509,22377,310492826,24491,340854713,25003,346667193,25395,353822683,26403,370745940,27002,380240160,27318,384827715,28311,388098509,29224,389803164,29998,389803493]},"ComputeNodes":[{"Tasks":[{"FinishTimeMs":1752678667957,"Host":"mr-nvme-testing-004.ydb.yandex.net","IngressBytes":668254808,"WaitOutputTimeUs":24804468,"OutputRows":20641003,"StartTimeMs":1752678640162,"IngressRows":20641003,"ComputeTimeUs":648652,"NodeId":7,"OutputChannels":[{"WaitTimeUs":9455001,"ChannelId":42,"Rows":20641003,"DstStageId":2,"Bytes":495496408}],"WaitInputTimeUs":68997,"TaskId":11,"OutputBytes":495496408}],"PeakMemoryUsageBytes":2557824,"DurationUs":27795000,"CpuTimeUs":705383}],"UseLlvm":"undefined","Table":[{"Path":"/Root/tpch100/lineitem","ReadRows":{"Count":16,"Sum":323494519,"Max":20852491,"Min":19580992},"ReadBytes":{"Count":16,"Sum":10473172664,"Max":675101792,"Min":633936926}}],"OutputRows":{"Count":16,"Sum":323494519,"Max":20852491,"Min":19580992},"IngressBytes":{"Count":16,"Sum":10473172664,"Max":675101792,"Min":633936926},"PhysicalStageId":0,"FinishedTasks":16,"IngressRows":{"Count":16,"Sum":323494519,"Max":20852491,"Min":19580992},"DurationUs":{"Count":16,"Sum":436292000,"Max":27795000,"Min":26481000},"MaxMemoryUsage":{"Count":16,"Sum":48234496,"Max":3145728,"Min":1048576,"History":[0,1048576,1,2097152,3,13631488,9,15728640,27,16777216,1000,16777216,1969,18874368,1980,20971520,2073,20971520,2076,23068672,2098,23068672,2100,25165824,2111,27262976,2167,27262976,2169,29360128,2197,29360128,2202,31457280,2204,33554432,2205,35651584,2226,37748736,2313,39845888,2314,39845888,2317,41943040,2321,44040192,2331,46137344,2404,46137344,2406,48234496,29998,48234496]},"BaseTimeMs":1752678637959,"Output":[{"Pop":{"Rows":{"Count":16,"Sum":323494519,"Max":20852491,"Min":19580992},"LastMessageMs":{"Count":16,"Sum":461473,"Max":29997,"Min":27811},"Chunks":{"Count":16,"Sum":5547,"Max":522,"Min":244},"ResumeMessageMs":{"Count":16,"Sum":438735,"Max":29224,"Min":26402},"FirstMessageMs":{"Count":16,"Sum":35029,"Max":2331,"Min":1969},"ActiveMessageMs":{"Count":16,"Max":29997,"Min":1969},"Bytes":{"Count":16,"Sum":7765627092,"Max":500572998,"Min":470051408},"PauseMessageMs":{"Count":16,"Sum":39598,"Max":2684,"Min":2249},"ActiveTimeUs":{"Count":16,"Sum":426444000,"Max":27743000,"Min":25608000},"WaitTimeUs":{"Count":16,"Sum":140709228,"Max":10692659,"Min":7185683},"WaitPeriods":{"Count":16,"Sum":741,"Max":52,"Min":42},"WaitMessageMs":{"Count":16,"Max":29224,"Min":2249}},"Name":"7","Push":{"Rows":{"Count":16,"Sum":323494519,"Max":20852491,"Min":19580992},"LastMessageMs":{"Count":16,"Sum":437679,"Max":29224,"Min":26427},"Chunks":{"Count":16,"Sum":89292,"Max":5804,"Min":5356},"ResumeMessageMs":{"Count":16,"Sum":437344,"Max":29224,"Min":26403},"FirstMessageMs":{"Count":16,"Sum":35029,"Max":2331,"Min":1969},"ActiveMessageMs":{"Count":16,"Max":29224,"Min":1969},"Bytes":{"Count":16,"Sum":6328447600,"Max":411707699,"Min":376942573},"PauseMessageMs":{"Count":16,"Sum":326,"Max":36,"Min":3},"ActiveTimeUs":{"Count":16,"Sum":402650000,"Max":26970000,"Min":24239000},"WaitTimeUs":{"Count":16,"Sum":97653931,"Max":7966956,"Min":3794738},"WaitPeriods":{"Count":16,"Sum":1046,"Max":110,"Min":58},"WaitMessageMs":{"Count":16,"Max":29224,"Min":3}}}],"CpuTimeUs":{"Count":16,"Sum":10084301,"Max":663
+```
+
+**File**: `ydb/library/plan2svg/ut/data/cte_ingress.json` (modified, +1/-1)
+```diff
+@@ -1 +1 @@
+-{"Plan":{"Node Type":"Query","PlanNodeType":"Query","Plans":[{"Node Type":"ResultSet_1_0","PlanNodeId":18,"PlanNodeType":"ResultSet","Plans":[{"CTE Name":"precompute_0_2","Node Type":"ConstantExpr-ConstantExpr","Operators":[{"Inputs":[{"InternalOperatorId":1}],"Iterator":"precompute_0_2","Name":"Iterator"},{"Inputs":[],"Member":"precompute_0_2","Name":"Member"}],"PlanNodeId":17,"Stats":{"BaseTimeMs":1723705166389,"CpuTimeUs":{"Count":1,"History":[5,1073],"Max":1073,"Min":1073,"Sum":1073},"DurationUs":{"Count":1,"Max":3000,"Min":3000,"Sum":3000},"MaxMemoryUsage":{"Count":1,"History":[5,524288],"Max":524288,"Min":524288,"Sum":524288},"Output":[{"Name":"RESULT","Pop":{"Bytes":{"Count":1,"History":[5,12],"Max":12,"Min":12,"Sum":12},"Chunks":{"Count":1,"Max":1,"Min":1,"Sum":1},"FirstMessageMs":{"Count":1,"Max":2,"Min":2,"Sum":2},"LastMessageMs":{"Count":1,"Max":2,"Min":2,"Sum":2},"Rows":{"Count":1,"Max":1,"Min":1,"Sum":1}},"Push":{"Chunks":{"Count":1,"Max":1,"Min":1,"Sum":1},"FirstMessageMs":{"Count":1,"Max":1,"Min":1,"Sum":1},"LastMessageMs":{"Count":1,"Max":1,"Min":1,"Sum":1},"Rows":{"Count":1,"Max":1,"Min":1,"Sum":1}}}],"OutputBytes":{"Count":1,"Max":12,"Min":12,"Sum":12},"OutputRows":{"Count":1,"Max":1,"Min":1,"Sum":1},"PhysicalStageId":0,"ResultBytes":{"Count":1,"Max":12,"Min":12,"Sum":12},"ResultRows":{"Count":1,"Max":1,"Min":1,"Sum":1},"StageDurationUs":3000,"Tasks":1,"UseLlvm":"undefined"}}]},{"Node Type":"ResultSet_1_1","PlanNodeId":16,"PlanNodeType":"ResultSet","Plans":[{"CTE Name":"precompute_0_1","Node Type":"ConstantExpr-ConstantExpr","Operators":[{"Inputs":[{"InternalOperatorId":1}],"Iterator":"precompute_0_1","Name":"Iterator"},{"Inputs":[],"Member":"precompute_0_1","Name":"Member"}],"PlanNodeId":15,"Stats":{"BaseTimeMs":1723705166389,"CpuTimeUs":{"Count":1,"History":[3,521],"Max":521,"Min":521,"Sum":521},"DurationUs":{"Count":1,"Max":1000,"Min":1000,"Sum":1000},"MaxMemoryUsage":{"Count":1,"History":[3,524288],"Max":524288,"Min":524288,"Sum":524288},"Output":[{"Name":"RESULT","Pop":{"Bytes":{"Count":1,"History":[3,5],"Max":5,"Min":5,"Sum":5},"Chunks":{"Count":1,"Max":1,"Min":1,"Sum":1},"FirstMessageMs":{"Count":1,"Max":1,"Min":1,"Sum":1},"LastMessageMs":{"Count":1,"Max":1,"Min":1,"Sum":1},"Rows":{"Count":1,"Max":1,"Min":1,"Sum":1}},"Push":{"Chunks":{"Count":1,"Max":1,"Min":1,"Sum":1},"FirstMessageMs":{"Count":1,"Max":1,"Min":1,"Sum":1},"LastMessageMs":{"Count":1,"Max":1,"Min":1,"Sum":1},"Rows":{"Count":1,"Max":1,"Min":1,"Sum":1}}}],"OutputBytes":{"Count":1,"Max":5,"Min":5,"Sum":5},"OutputRows":{"Count":1,"Max":1,"Min":1,"Sum":1},"PhysicalStageId":1,"ResultBytes":{"Count":1,"Max":5,"Min":5,"Sum":5},"ResultRows":{"Count":1,"Max":1,"Min":1,"Sum":1},"StageDurationUs":1000,"Tasks":1,"UseLlvm":"undefined"}}]},{"Node Type":"ResultSet_1_2","PlanNodeId":14,"PlanNodeType":"ResultSet","Plans":[{"CTE Name":"precompute_0_0","Node Type":"ConstantExpr-ConstantExpr","Operators":[{"Inputs":[{"InternalOperatorId":1}],"Iterator":"precompute_0_0","Name":"Iterator"},{"Inputs":[],"Member":"precompute_0_0","Name":"Member"}],"PlanNodeId":13,"Stats":{"BaseTimeMs":1723705166389,"CpuTimeUs":{"Count":1,"History":[84,469],"Max":469,"Min":469,"Sum":469},"DurationUs":{"Count":1,"Max":82000,"Min":82000,"Sum":82000},"MaxMemoryUsage":{"Count":1,"History":[84,524288],"Max":524288,"Min":524288,"Sum":524288},"Output":[{"Name":"RESULT","Pop":{"Bytes":{"Count":1,"History":[84,4],"Max":4,"Min":4,"Sum":4},"Chunks":{"Count":1,"Max":1,"Min":1,"Sum":1},"FirstMessageMs":{"Count":1,"Max":2,"Min":2,"Sum":2},"LastMessageMs":{"Count":1,"Max":2,"Min":2,"Sum":2},"Rows":{"Count":1,"Max":1,"Min":1,"Sum":1}},"Push":{"Chunks":{"Count":1,"Max":1,"Min":1,"Sum":1},"FirstMessageMs":{"Count":1,"Max":2,"Min":2,"Sum":2},"LastMessageMs":{"Count":1,"Max":2,"Min":2,"Sum":2},"Rows":{"Count":1,"Max":1,"Min":1,"Sum":1}}}],"OutputBytes":{"Count":1,"Max":4,"Min":4,"Sum":4},"OutputRows":{"Count":1,"Max":1,"Min":1,"Sum":1},"PhysicalStageId":2,"ResultBytes":{"Count":1,"Max":4,"Min":4,"Sum":4},"ResultRows":{"Count":1,"Max":1,"Min":1,"Sum":1},"StageDurationUs":82000,"Tasks":1,"UseLlvm":"undefined"}}]},{"Node Type":"Precompute_0_1","Parent Relationship":"InitPlan","PlanNodeId":6,"PlanNodeType":"Materialize","Plans":[{"Node Type":"Aggregate-Limit","Operators":[{"Inputs":[{"InternalOperatorId":1}],"Name":"Aggregate"},{"Inputs":[{"ExternalPlanNodeId":4}],"Limit":"1","Name":"Limit"}],"PlanNodeId":5,"Plans":[{"CTE Name":"Stage_5","Node Type":"UnionAll","PlanNodeId":4,"PlanNodeType":"Connection"}],"Stats":{"BaseTimeMs":1723705164501,"CpuTimeUs":{"Count":1,"History":[6,3486,201,3518,1807,3518,1871,3774,1872,3777],"Max":3777,"Min":3777,"Sum":3777},"DurationUs":{"Count":1,"Max":1000,"Min":1000,"Sum":1000},"Input":[{"Name":"8","Pop":{"Bytes":{"Count":1,"History":[6,0,1807,0,1871,5,1872,5],"Max":5,"Min":5,"Sum":5},"Chunks":{"Count":1,"Max":1,"Min":1,"Sum":1},"FirstMessageMs":{"Count":1,"Max":1871,"Min":1871,"Sum":1871},"LastMessageMs":{"Count":1,"Max":1871,"Min":1871,"S
+```
+
+---
+
+### Incident Patch 3: `7be0d228` (2026-12-26)
+**Commit Message**: Fix stale and overestimated load in MLP read balancing (#65031)
+
+Co-authored-by: Grok Build <[REDACTED_EMAIL]>
+
+**File**: `ydb/core/persqueue/events/internal/protos/events.proto` (modified, +1/-1)
+```diff
+@@ -186,7 +186,7 @@ message TEvMLPConsumerStatus {
+     optional uint64 MessageCount = 9;
+     optional uint64 LockedMessageCount = 10;
+     optional uint64 DelayedMessageCount = 11;
+-    // Messages that can be returned to readers. Locked and delayed messages are not included.
++    // Messages that can be returned to readers. Locked, delayed and expired messages are not included.
+     // With KeepMessageOrder it is the number of available groups, otherwise it includes an estimate
+     // for the messages that are not fetched yet.
+     optional uint64 ReadyMessageCount = 12;
+```
+
+**File**: `ydb/core/persqueue/pqrb/read_balancer__mlp_balancing.cpp` (modified, +11/-5)
+```diff
+@@ -70,9 +70,13 @@ TStructuredMessage TMLPConsumer::LogPrefix() const {
+         {"consumer", ConsumerName});
+ }
+ 
+-const TPartitionGraph::Node* TMLPConsumer::PickNextPartition(ui32 maxNumberOfMessages) {
++const TPartitionGraph::Node* TMLPConsumer::PickNextPartition(ui32 maxNumberOfMessages, TInstant now) {
+     if (AppData()->FeatureFlags.GetEnableMLPLoadAwareReadBalancing()) {
+-        if (const auto partitionId = PartitionSelector.Select(maxNumberOfMessages)) {
++        if (PartitionSelectorOutdated) {
++            PartitionSelector.SetPartitions(PartitionsForBalancing);
++            PartitionSelectorOutdated = false;
++        }
++        if (const auto partitionId = PartitionSelector.Select(maxNumberOfMessages, now)) {
+             return GetPartitionGraph().GetPartition(*partitionId);
+         }
+     }
+@@ -115,7 +119,7 @@ TPrepareGetPartitionResponse TMLPConsumer::PrepareGetPartitionResponse(const TSt
+         }
+     }
+ 
+-    result.Node = PickNextPartition(maxNumberOfMessages);
++    result.Node = PickNextPartition(maxNumberOfMessages, now);
+     if (!result.Node) {
+         return result;
+     }
+@@ -205,7 +209,7 @@ bool TMLPConsumer::SetUseForReading(
+         }
+ 
+         if (load) {
+-            PartitionSelector.UpdateLoad(partitionId, *load);
++            PartitionSelector.UpdateLoad(partitionId, *load, TAppData::TimeProvider->Now());
+         }
+ 
+         status.Generation = generation;
+@@ -241,7 +245,9 @@ void TMLPConsumer::Rebuild() {
+             PartitionsForBalancing.push_back(partitionId);
+         }
+     }
+-    PartitionSelector.SetPartitions(PartitionsForBalancing);
++    // The selector is updated by the next read request: rebuilds are frequent when the tablet starts,
++    // and the selector is not used at all when the feature flag is disabled.
++    PartitionSelectorOutdated = true;
+ 
+     LOG_D("Rebuild partitions for balancing", {"partitionsForBalancing", JoinSeq(",", PartitionsForBalancing)});
+ }
+```
+
+**File**: `ydb/core/persqueue/pqrb/read_balancer__mlp_balancing.h` (modified, +3/-1)
+```diff
+@@ -59,14 +59,16 @@ class TMLPConsumer : public TLogPrefix {
+ private:
+     TDuration GetReceiveAttemptIdPeriod() const;
+     TReceiveAttemptPartitionDelete MakeDeleteKey(const TString& receiveAttemptId) const;
+-    const TPartitionGraph::Node* PickNextPartition(ui32 maxNumberOfMessages);
++    const TPartitionGraph::Node* PickNextPartition(ui32 maxNumberOfMessages, TInstant now);
+ 
+     const TMLPBalancer& Balancer;
+     const TString ConsumerName;
+ 
+     ui32 PartitionIterator = 0;
+     std::vector<ui32> PartitionsForBalancing;
+     TMLPPartitionSelector PartitionSelector;
++    // PartitionsForBalancing has changed since it was passed to PartitionSelector.
++    bool PartitionSelectorOutdated = false;
+ 
+     // Mapping of SQS FIFO receive-request-attempt-id to the partition it was routed to.
+     struct TReceiveAttemptPartition {
+```
+
+**File**: `ydb/core/persqueue/pqrb/read_balancer__mlp_partition_selector.cpp` (modified, +20/-3)
+```diff
+@@ -28,7 +28,7 @@ void TMLPPartitionSelector::SetPartitions(const std::vector<ui32>& partitionIds)
+     }
+ }
+ 
+-void TMLPPartitionSelector::UpdateLoad(ui32 partitionId, const TMLPReadLoad& load) {
++void TMLPPartitionSelector::UpdateLoad(ui32 partitionId, const TMLPReadLoad& load, TInstant now) {
+     auto& partition = Partitions[partitionId];
+     Exclude(partitionId, partition);
+ 
+@@ -37,16 +37,29 @@ void TMLPPartitionSelector::UpdateLoad(ui32 partitionId, const TMLPReadLoad& loa
+     partition.UncoveredMessages = load.ReadyMessages - covered;
+     partition.WaitingRequests = load.WaitingRequests - covered;
+     partition.DelayedMessages = load.DelayedMessages;
++    partition.ReportedAt = now;
+ 
+     Include(partitionId, partition);
+ }
+ 
+-std::optional<ui32> TMLPPartitionSelector::Select(ui64 maxNumberOfMessages) {
++std::optional<ui32> TMLPPartitionSelector::Select(ui64 maxNumberOfMessages, TInstant now) {
+     if (PartitionIds.empty()) {
+         return std::nullopt;
+     }
+ 
+-    const ui32 partitionId = ShouldSelectCovered() ? std::get<ui32>(*Covered.begin()) : SelectUncovered();
++    ui32 partitionId = SelectCandidate();
++    // Each iteration drops an outdated load, so the loop is finite.
++    while (true) {
++        auto& candidate = Partitions[partitionId];
++        if (candidate.UncoveredMessages == 0 || now - candidate.ReportedAt <= LoadTtl) {
++            break;
++        }
++        Exclude(partitionId, candidate);
++        candidate.UncoveredMessages = 0;
++        candidate.DelayedMessages = 0;
++        Include(partitionId, candidate);
++        partitionId = SelectCandidate();
++    }
+ 
+     auto& partition = Partitions[partitionId];
+     Exclude(partitionId, partition);
+@@ -83,6 +96,10 @@ void TMLPPartitionSelector::Exclude(ui32 partitionId, const TPartition& partitio
+     }
+ }
+ 
++ui32 TMLPPartitionSelector::SelectCandidate() {
++    return ShouldSelectCovered() ? std::get<ui32>(*Covered.begin()) : SelectUncovered();
++}
++
+ bool TMLPPartitionSelector::ShouldSelectCovered() {
+     if (TotalUncovered == 0) {
+         return true;
+```
+
+**File**: `ydb/core/persqueue/pqrb/read_balancer__mlp_partition_selector.h` (modified, +9/-2)
+```diff
+@@ -3,6 +3,7 @@
+ #include <library/cpp/containers/absl/btree_set.h>
+ #include <library/cpp/containers/absl/flat_hash_map.h>
+ 
++#include <util/datetime/base.h>
+ #include <util/system/types.h>
+ 
+ #include <optional>
+@@ -31,23 +32,28 @@ struct TMLPReadLoad {
+ //   Among equal ones, the partition with more delayed messages is preferred.
+ // * While there are uncovered messages, every IdlePartitionPeriod-th request goes to a partition
+ //   that has neither uncovered messages nor waiting requests, so that it is not left without readers.
++// * If a partition has not reported its load for LoadTtl (its tablet is down, for example), its messages
++//   are not taken into account until the next report.
+ class TMLPPartitionSelector {
+ public:
+     static constexpr ui64 IdlePartitionPeriod = 10;
++    // Partitions report their load every second.
++    static constexpr TDuration LoadTtl = TDuration::Seconds(5);
+ 
+     // Replaces the set of partitions to choose from. The known load of the partitions is kept.
+     void SetPartitions(const std::vector<ui32>& partitionIds);
+     // Replaces the estimate for the partition with the reported load.
+-    void UpdateLoad(ui32 partitionId, const TMLPReadLoad& load);
++    void UpdateLoad(ui32 partitionId, const TMLPReadLoad& load, TInstant now);
+     // Returns nullopt if there are no partitions to choose from.
+-    std::optional<ui32> Select(ui64 maxNumberOfMessages);
++    std::optional<ui32> Select(ui64 maxNumberOfMessages, TInstant now);
+ 
+ private:
+     struct TPartition {
+         // Ready messages that are not covered by read requests.
+         ui64 UncoveredMessages = 0;
+         ui64 WaitingRequests = 0;
+         ui64 DelayedMessages = 0;
++        TInstant ReportedAt;
+         // Number of the last request routed to the partition.
+         ui64 LastSelection = 0;
+         // Position in PartitionIds. Empty if the partition does not take part in balancing.
+@@ -63,6 +69,7 @@ class TMLPPartitionSelector {
+     void Include(ui32 partitionId, const TPartition& partition);
+     void Exclude(ui32 partitionId, const TPartition& partition);
+ 
++    ui32 SelectCandidate();
+     bool ShouldSelectCovered();
+     ui32 SelectUncovered() const;
+ 
+```
+
+**File**: `ydb/core/persqueue/pqrb/ut/mlp_partition_selector_ut.cpp` (modified, +60/-28)
+```diff
+@@ -8,10 +8,12 @@ namespace NKikimr::NPQ::NBalancing {
+ 
+ namespace {
+ 
+-std::map<ui32, size_t> SelectMany(TMLPPartitionSelector& selector, size_t count, ui64 maxNumberOfMessages = 1) {
++constexpr TInstant Now = TInstant::Seconds(1000);
++
++std::map<ui32, size_t> SelectMany(TMLPPartitionSelector& selector, size_t count, ui64 maxNumberOfMessages = 1, TInstant now = Now) {
+     std::map<ui32, size_t> result;
+     for (size_t i = 0; i < count; ++i) {
+-        const auto partitionId = selector.Select(maxNumberOfMessages);
++        const auto partitionId = selector.Select(maxNumberOfMessages, now);
+         UNIT_ASSERT(partitionId.has_value());
+         ++result[*partitionId];
+     }
+@@ -24,10 +26,10 @@ Y_UNIT_TEST_SUITE(TMLPPartitionSelectorTests) {
+ 
+ Y_UNIT_TEST(NoPartitions) {
+     TMLPPartitionSelector selector;
+-    UNIT_ASSERT(!selector.Select(1).has_value());
++    UNIT_ASSERT(!selector.Select(1, Now).has_value());
+ 
+-    selector.UpdateLoad(0, {.ReadyMessages = 10});
+-    UNIT_ASSERT_C(!selector.Select(1).has_value(), "Only the partitions from SetPartitions may be chosen");
++    selector.UpdateLoad(0, {.ReadyMessages = 10}, Now);
++    UNIT_ASSERT_C(!selector.Select(1, Now).has_value(), "Only the partitions from SetPartitions may be chosen");
+ }
+ 
+ Y_UNIT_TEST(EvenWithoutMessages) {
+@@ -41,8 +43,8 @@ Y_UNIT_TEST(EvenWithoutMessages) {
+ Y_UNIT_TEST(ProportionalToReadyMessages) {
+     TMLPPartitionSelector selector;
+     selector.SetPartitions({0, 1});
+-    selector.UpdateLoad(0, {.ReadyMessages = 1000});
+-    selector.UpdateLoad(1, {.ReadyMessages = 3000});
++    selector.UpdateLoad(0, {.ReadyMessages = 1000}, Now);
++    selector.UpdateLoad(1, {.ReadyMessages = 3000}, Now);
+ 
+     const auto counts = SelectMany(selector, 400);
+     UNIT_ASSERT_DOUBLES_EQUAL(static_cast<double>(counts.at(0)), 100, 10);
+@@ -57,7 +59,7 @@ Y_UNIT_TEST(LaggingPartitionsAmongMany) {
+     }
+     selector.SetPartitions(partitions);
+     for (ui32 i = 0; i < 40; ++i) {
+-        selector.UpdateLoad(i, i < 10 ? TMLPReadLoad{.ReadyMessages = 1000} : TMLPReadLoad{.WaitingRequests = 90});
++        selector.UpdateLoad(i, i < 10 ? TMLPReadLoad{.ReadyMessages = 1000} : TMLPReadLoad{.WaitingRequests = 90}, Now);
+     }
+ 
+     const auto counts = SelectMany(selector, 1000);
+@@ -71,7 +73,7 @@ Y_UNIT_TEST(LaggingPartitionsAmongMany) {
+ Y_UNIT_TEST(BurstBetweenReportsIsSpread) {
+     TMLPPartitionSelector selector;
+     selector.SetPartitions({0, 1, 2});
+-    selector.UpdateLoad(0, {.ReadyMessages = 5});
++    selector.UpdateLoad(0, {.ReadyMessages = 5}, Now);
+ 
+     // Five requests cover the messages, the rest are spread evenly.
+     const std::map<ui32, size_t> expected = {{0, 6}, {1, 1}, {2, 1}};
+@@ -81,19 +83,19 @@ Y_UNIT_TEST(BurstBetweenReportsIsSpread) {
+ Y_UNIT_TEST(MaxNumberOfMessagesIsAccounted) {
+     TMLPPartitionSelector selector;
+     selector.SetPartitions({0, 1});
+-    selector.UpdateLoad(0, {.ReadyMessages = 20});
++    selector.UpdateLoad(0, {.ReadyMessages = 20}, Now);
+ 
+     // Two requests cover all the messages.
+     const std::map<ui32, size_t> covering = {{0, 2}};
+     UNIT_ASSERT(SelectMany(selector, 2, 10) == covering);
+-    UNIT_ASSERT_VALUES_EQUAL(*selector.Select(10), 1);
++    UNIT_ASSERT_VALUES_EQUAL(*selector.Select(10, Now), 1);
+ }
+ 
+ Y_UNIT_TEST(FewestWaitingRequests) {
+     TMLPPartitionSelector selector;
+     selector.SetPartitions({0, 1});
+-    selector.UpdateLoad(0, {.WaitingRequests = 5});
+-    selector.UpdateLoad(1, {.WaitingRequests = 2});
++    selector.UpdateLoad(0, {.WaitingRequests = 5}, Now);
++    selector.UpdateLoad(1, {.WaitingRequests = 2}, Now);
+ 
+     const std::map<ui32, size_t> levelled = {{1, 3}};
+     UNIT_ASSERT(SelectMany(selector, 3) == levelled);
+@@ -104,8 +106,8 @@ Y_UNIT_TEST(FewestWaitingRequests) {
+ Y_UNIT_TEST(WaitingRequestsCoverReadyMessages) {
+     TMLPPartitionSelector selector;
+     selector.SetPartitions({0, 1});
+-    selector.UpdateLoad(0, {.ReadyMessages = 10, .WaitingRequests = 10});
+-    selector.UpdateLoad(1, {.ReadyMessages = 5});
++    selector.UpdateLoad(0, {.ReadyMessages = 10, .WaitingRequests = 10}, Now);
++    selector.UpdateLoad(1, {.ReadyMessages = 5}, Now);
+ 
+     const std::map<ui32, size_t> expected = {{1, 5}};
+     UNIT_ASSERT(SelectMany(selector, 5) == expected);
+@@ -116,7 +118,7 @@ Y_UNIT_TEST(ReportReplacesEstimate) {
+     selector.SetPartitions({0, 1});
+     SelectMany(selector, 10);
+ 
+-    selector.UpdateLoad(0, {.WaitingRequests = 0});
++    selector.UpdateLoad(0, {.WaitingRequests = 0}, Now);
+     // Partition 1 still has five requests by the estimate.
+     const std::map<ui32, size_t> expected = {{0, 5}};
+     UNIT_ASSERT(SelectMany(selector, 5) == expected);
+@@ -125,20 +127,20 @@ Y_UNIT_TEST(ReportReplacesEstimate) {
+ Y_UNIT_TEST(IdlePartitionIsNotLeftWithoutReaders) {
+     TMLPPartitionSelector selector;
+     selector.SetPartitions({0, 1});
+-    selector.UpdateLoad(0, {.ReadyMessages = 1000000});
++    selector.UpdateLoad(0, {.ReadyMessages = 1000000}, Now)
+```
+
+**File**: `ydb/core/persqueue/pqtablet/partition/mlp/mlp_consumer.cpp` (modified, +13/-5)
+```diff
+@@ -437,6 +437,7 @@ void TConsumerActor::HandleOnInit(TEvKeyValue::TEvResponse::TPtr& ev) {
+     }
+ 
+     Storage->FinishInitialization();
++    StorageRecovered = true;
+     CommitIfNeeded();
+     UpdateLockedGroupsIdInChildPartitions(true);
+ 
+@@ -1336,11 +1337,18 @@ void TConsumerActor::NotifyPQRB(bool force) {
+         ev->Record.SetLockedMessageCount(metrics.LockedMessageCount);
+         ev->Record.SetDelayedMessageCount(metrics.DelayedMessageCount);
+         ev->Record.SetMessageCount(GetMessageCountInQueue(*Storage, PartitionEndOffset));
+-        ev->Record.SetReadyMessageCount(Storage->GetReadyMessageCount(PartitionEndOffset));
+-        // The requests that have not been processed yet may get messages, so they are not waiting.
+-        ev->Record.SetWaitingReadRequestCount(CountIf(ReadRequestsQueue, [](const TReadRequest& request) {
+-            return request.WaitForMessagesStartedAt != TInstant::Max();
+-        }));
++        if (StorageRecovered) {
++            ev->Record.SetReadyMessageCount(Storage->GetReadyMessageCount(PartitionEndOffset));
++            // The requests that have not been processed yet may get messages, so they are not waiting.
++            ev->Record.SetWaitingReadRequestCount(CountIf(ReadRequestsQueue, [](const TReadRequest& request) {
++                return request.WaitForMessagesStartedAt != TInstant::Max();
++            }));
++        } else {
++            // It is not known yet which messages are committed, and all the requests wait for the recovery.
++            // The field is set explicitly: without it PQRB estimates ready messages by MessageCount.
++            ev->Record.SetReadyMessageCount(0);
++            ev->Record.SetWaitingReadRequestCount(ReadRequestsQueue.size());
++        }
+ 
+         Send(PartitionActorId, std::move(ev));
+         LastUseForReading = useForReading;
+```
+
+**File**: `ydb/core/persqueue/pqtablet/partition/mlp/mlp_consumer.h` (modified, +2/-0)
+```diff
+@@ -126,6 +126,8 @@ class TConsumerActor : public TBaseTabletActor<TConsumerActor>
+     TActorId DLQMoverActorId;
+ 
+     std::unique_ptr<TStorage> Storage;
++    // The snapshot and WAL have been applied to Storage.
++    bool StorageRecovered = false;
+ 
+     struct TReadRequest {
+         TEvPQ::TEvMLPReadRequest::TPtr Ev;
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #64737** (2026-12-24): Fix [Backport stable-26-1] PR #54367: [YDBDOCS-2753] Clarify important reader flag and add consumer usage example for streaming queries (@AlejandroMokhovani)
-- **PR #64734** (2026-12-24): Update muted_ya (release-asan) in stable-26-4-1 (@ydbot)
-- **PR #64733** (2026-12-24): Update muted_ya (relwithdebinfo) in stable-26-4-1 (@ydbot)
-- **PR #64732** (2026-12-24): Mute unstable tests (@UgnineSirdis)
-- **PR #64731** (2026-12-24): Update muted_ya (relwithdebinfo) in main (@ydbot)
-- **PR #64724** (2026-12-24): Update muted_ya (relwithdebinfo) in main (@ydbot)
+- **PR #65077** (2026-12-27): Update muted_ya (release-asan) in main (@ydbot)
+- **PR #65073** (2026-12-27): Update muted_ya (relwithdebinfo) in main (@ydbot)
+- **PR #65071** (2026-12-27): Update muted_ya (relwithdebinfo) in main (@ydbot)
+- **PR #65070** (2026-12-27): Update muted_ya (relwithdebinfo) in stable-26-4-1 (@ydbot)
+- **PR #65069** (2026-12-27): Update muted_ya (relwithdebinfo) in stable-26-3-1 (@ydbot)
+- **PR #65067** (2026-12-27): Sync branches 261227-0047: main to prestable-27-1-1 (@ydbot)
 
 ---
 
@@ -2572,22 +2847,41 @@ Co-authored-by: Artem Ermoshkin <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Suppress gRPC timer thread leaks in stripped TSAN binaries
+## X. [BlobStorage] Fix delayed synchronization of a bridge pile after a pool is made 
 
 **RULE**:
-When implementing operations in `ydb/public/sdk/cpp/src/library/grpc/client/tsan.supp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ydb-platform/ydb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `ydb/core/blobstorage/ut_blobstorage/bridge_pool_mode.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ydb-platform/ydb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `43d39f1c`: Suppress gRPC timer thread leaks in stripped TSAN binaries. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `06481edf`: [BlobStorage] Fix delayed synchronization of a bridge pile after a pool is made ordinary, and follow-ups for vertical syncer slots. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `ydb/public/sdk/cpp/src/library/grpc/client/tsan.supp`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `ydb/core/blobstorage/ut_blobstorage/bridge_pool_mode.cpp`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-# Stripped binaries may only expose the caller of the static timer helper.
-thread:grpc_timer_manager_init
+    // the parts of the pile getting back don't need to be synced when their pool is made ordinary, so the pile doesn't wait
+    // for them to be deleted
+    Y_UNIT_TEST(MakeOrdinaryWhilePileIsBeingSynced) {
+        TSyncerTracker tracker;
+        TEnvironmentSetup env(MakeTwoPileSettings());
+        env.CreatePool();
+        env.Sim(TDuration::Seconds(30));
+        const ui32 groupId = GetLogicalPoolGroups(env, 1).front();
+        const ui32 partId = GetPileGroups(env, groupId).at(1);
+        TDataChecker checker(env);
+        checker.Write(groupId);
+        env.Runtime->FilterFunction = [&](ui32 nodeId, std::unique_ptr<IEventHandle>& ev) {
+            return tracker.OnEvent(nodeId, ev);
+        };
+        SwitchBridgePileState(env, 1, NKikimrBridge::TClusterState::DISCONNECTED);
+        WaitForPileState(env, 1, NKikimrBridge::TClusterState::DISCONNECTED);
+        tracker.Hold = true;
+        SwitchBridgePileState(env, 1, NKikimrBridge::TClusterState::NOT_SYNCHRONIZED_1);
+        WaitForPileState(env, 1, NKikimrBridge::TClusterState::NOT_SYNCHRONIZED_2);
+        WaitUntil(env, [&] { return !tracker.Held.empty(); }, "syncer finished");
+        env.Sim(TDuration::Seconds(30)); // t
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2597,7 +2891,7 @@ thread:grpc_timer_manager_init
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `43d39f1c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `06481edf` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

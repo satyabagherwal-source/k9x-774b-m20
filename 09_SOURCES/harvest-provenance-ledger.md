@@ -22223,3 +22223,8 @@ Every entry in this ledger must capture:
 | `learn-github-komi-store-komi-store` | `https://github.com/komi-store/komi-store` | `cadc0bf2` | Multi-dimensional audit evidence | 2026-12-27T12:13:08.533Z |
 | `learn-github-greptimeteam-greptimedb` | `https://github.com/GreptimeTeam/greptimedb` | `3b934e74` | Multi-dimensional audit evidence | 2026-12-27T12:13:17.615Z |
 | `learn-huggingface-openai-community-gpt2` | `https://huggingface.co/openai-community/gpt2` | `hf-openai-` | Multi-dimensional audit evidence | 2026-12-27T12:18:04.964Z |
+| `learn-huggingface-qwen-qwen3-vl-8b-instruct` | `https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct` | `hf-qwen-qw` | Multi-dimensional audit evidence | 2026-12-27T12:41:00.034Z |
+| `learn-github-dicklesworthstone-destructive_command_guard` | `https://github.com/Dicklesworthstone/destructive_command_guard` | `e0e4077d` | Multi-dimensional audit evidence | 2026-12-27T12:41:02.805Z |
+| `learn-github-authelia-authelia` | `https://github.com/authelia/authelia` | `f55c051f` | Multi-dimensional audit evidence | 2026-12-27T12:41:14.203Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `6cb57bba` | Multi-dimensional audit evidence | 2026-12-27T12:41:16.945Z |
+| `learn-github-ydb-platform-ydb` | `https://github.com/ydb-platform/ydb` | `047aae2c` | Multi-dimensional audit evidence | 2026-12-27T12:41:17.132Z |
