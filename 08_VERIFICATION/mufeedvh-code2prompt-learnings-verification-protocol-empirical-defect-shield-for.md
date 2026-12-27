@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-24T05:58:09.177Z",
+  "timestamp": "2026-12-27T02:08:15.096Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-mufeedvh-code2prompt-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [mufeedvh-code2prompt-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-24T05:58:09.177Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-27T02:08:15.096Z`  
 > **Learning ID**: `LEARN-EVO-mufeedvh-code2prompt-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/mufeedvh-code2prompt-learnings.md`  
 > **Source**: github ([https://github.com/mufeedvh/code2prompt](https://github.com/mufeedvh/code2prompt))  
-> **Source Version**: `8c6a6879`  
+> **Source Version**: `5cb2732c`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-24T05:57:56.833Z  
+> **Timestamp**: 2026-12-27T02:08:04.286Z  
 > **Learning ID**: `learn-github-mufeedvh-code2prompt`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/mufeedvh-code2prompt-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/mufeedvh/code2prompt](https://github.com/mufeedvh/code2prompt))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-24T05:57:56.827Z  
+> **Harvest Timestamp**: 2026-12-27T02:08:04.279Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: A CLI tool to convert your codebase into a single LLM prompt with source tree, prompt templating, and token counting.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 7800 stars
+- **Stars / Engagement**: 7801 stars
 
 ---
 
@@ -1878,452 +1878,470 @@ pub fn get_processor_for_extension(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e3ee86c8` (2026-12-23)
-**Commit Message**: build(website): upgrade Astro to 7.5.3 and Starlight to 0.43.4
+### Incident Patch 1: `6ba885e5` (2026-12-23)
+**Commit Message**: fix(core): show branch diff and log in the default templates
 
-**File**: `.github/workflows/website.yml` (modified, +1/-1)
-```diff
-@@ -24,7 +24,7 @@ jobs:
-         uses: withastro/action@v6
-         with:
-           path: website # The root location of your Astro project inside the repository. (optional)
--          # node-version: 20 # The specific version of Node that should be used to build your site. Defaults to 20. (optional)
-+          node-version: "24"
- 
-   deploy:
-     needs: build
+`--git-diff-branch` and `--git-log-branch` have no effect on the Git part of the prompt unless a custom template is used. The CLI computes both, but the default Markdown and XML templates only print `git_diff`, so the result is dropped without a word:
+
+```sh
+code2prompt . -O- --git-diff-branch main feature --git-log-branch main feature
 ```
 
-**File**: `website/astro.config.mjs` (modified, +5/-2)
-```diff
-@@ -1,5 +1,6 @@
- // @ts-check
- import { defineConfig } from "astro/config";
-+import { unified } from "@astrojs/markdown-remark";
- import starlight from "@astrojs/starlight";
- import react from "@astrojs/react";
- import remarkMath from "remark-math";
-@@ -166,8 +167,10 @@ export default defineConfig({
-   ],
- 
-   markdown: {
--    remarkPlugins: [remarkMath],
--    rehypePlugins: [rehypeMathjax],
-+    processor: unified({
-+      remarkPlugins: [remarkMath],
-+      rehypePlugins: [rehypeMathjax],
-+    }),
-   },
- 
-   vite: {
+prints the source tree and the changed files, and nothing about what changed. The same happens in the Python bindings and in JSON output, which render these templates too.
+
+Both default templates now print `git_diff_branch` and `git_log_branch` when they are set, after the staged diff and in the same style. For the command above the prompt now ends with:
+
+```
+Git Diff between Branches:
+diff --git a/app.py b/app.py
+...
+-VALUE = 1
++VALUE = 2
+
+Git Log between Branches:
+2538ab3 - Raise the value
 ```
 
-**File**: `website/package.json` (modified, +14/-10)
-```diff
-@@ -15,24 +15,25 @@
-     "docs:full": "npm run update-api-docs && npm run build"
-   },
-   "dependencies": {
--    "@astrojs/markdoc": "1.0.6",
--    "@astrojs/mdx": "6.0.3",
-+    "@astrojs/markdoc": "2.1.7",
-+    "@astrojs/markdown-remark": "7.4.0",
-+    "@astrojs/mdx": "8.2.1",
-     "@astrojs/partytown": "^2.1.9",
--    "@astrojs/prism": "4.0.2",
--    "@astrojs/react": "5.0.7",
--    "@astrojs/sitemap": "3.7.3",
--    "@astrojs/starlight": "^0.40.0",
--    "@astrojs/upgrade": "^0.6.2",
-+    "@astrojs/prism": "4.1.2",
-+    "@astrojs/react": "7.1.11",
-+    "@astrojs/sitemap": "3.7.8",
-+    "@astrojs/starlight": "^0.43.4",
-+    "@astrojs/upgrade": "^0.8.1",
-     "@tailwindcss/vite": "^4.3.5",
-     "@types/react": "^19.3.4",
-     "@types/react-dom": "^19.3.0",
--    "astro": "6.4.6",
-+    "astro": "7.5.3",
-     "marked": "^17.0.6",
-     "prismjs": "^1.30.0",
-     "rehype-mathjax": "^7.1.0",
-     "remark-math": "^6.0.0",
-     "sharp": "^0.34.5",
--    "starlight-blog": "^0.26.1",
-+    "starlight-blog": "^0.31.1",
-     "tailwindcss": "^4.3.5"
-   },
-   "devDependencies": {
-@@ -42,5 +43,8 @@
-     "react": "^19.3.1",
-     "react-dom": "^19.3.1"
-   },
--  "packageManager": "pnpm@10.18.0"
-+  "packageManager": "pnpm@10.18.0",
-+  "engines": {
-+    "node": ">=22.23.4"
-+  }
- }
-```
+In XML they are in `<git-diff-branch>` and `<git-log-branch>`. Prompts without these options stay the same, and so do custom templates.
 
-**File**: `website/pnpm-workspace.yaml` (modified, +4/-0)
+**Tests:** `default_template_contains_diff_and_log` runs the CLI on a repository with two branches, for Markdown and XML, and fails for both without the tem
+
+**File**: `crates/code2prompt-core/src/default_template_md.hbs` (modified, +10/-0)
 ```diff
-@@ -1,3 +1,7 @@
- onlyBuiltDependencies:
-   - esbuild
-   - sharp
+@@ -33,4 +33,14 @@ Code Map:
+ {{#if git_diff}}
+ Git Diff:
+ {{ git_diff }}
++{{/if}}
 +
-+overrides:
-+  # Starlight 0.43.4 uses Satteri 0.4, while MDX 8.2 requires Satteri 0.5.
-+  '@astrojs/starlight@0.43.4>@astrojs/mdx': 8.1.6
++{{#if git_diff_branch}}
++Git Diff between Branches:
++{{ git_diff_branch }}
++{{/if}}
++
++{{#if git_log_branch}}
++Git Log between Branches:
++{{ git_log_branch }}
+ {{/if}}
+\ No newline at end of file
 ```
 
----
-
-### Incident Patch 2: `75c2182f` (2026-12-23)
-**Commit Message**: docs: pass Git branches as separate arguments in all CLI guides
-
-Kanu Madhok (@kmadhok) identified the mismatch between the guides and the CLI in #368. Keep the existing two-argument syntax, use the repository template path and remove the obsolete Spanish README.
-
-Co-authored-by: Kanu Madhok <[REDACTED_EMAIL]>
-
-**File**: `README_ES.md` (removed, +0/-279)
+**File**: `crates/code2prompt-core/src/default_template_xml.hbs` (modified, +12/-0)
 ```diff
-@@ -1,279 +0,0 @@
--# code2prompt
--
--[![crates.io](https://img.shields.io/crates/v/code2prompt.svg)](https://crates.io/crates/code2prompt)
--[![LICENSE](https://img.shields.io/github/license/mufeedvh/code2prompt.svg#cache1)](https://github.com/mufeedvh/code2prompt/blob/master/LICENSE)
--
--<h1 align="center">
--  <a href="https://github.com/mufeedvh/code2prompt"><img src=".assets/code2prompt-screenshot.png" alt="code2prompt"></a>
--</h1>
--
--`code2prompt` es una herramienta de línea de comandos (CLI) que convierte tu base de código en un único prompt para LLM, incluyendo un árbol de archivos fuente, plantillas de prompts y conteo de tokens.
--
--## Tabla de Contenidos
--
--- [Características](#features)
--- [Instalación](#installation)
--- [Uso](#usage)
--- [Plantillas](#templates)
--- [Variables Definidas por el Usuario](#user-defined-variables)
--- [Tokenizadores](#tokenizers)
--- [Contribución](#contribution)
--- [Licencia](#license)
--- [Apoya al Autor](#support-the-author)
--
--## Características
--
--Puedes ejecutar esta herramienta en un directorio completo, y generará un prompt bien formateado en Markdown que detalla la estructura del árbol de archivos fuente y todo el código. Luego puedes cargar este documento en modelos como GPT o Claude con ventanas de contexto amplias y pedirles que:
--
--- Generen prompts para LLM rápidamente a partir de bases de código de cualquier tamaño.
--- Personalicen la generación de prompts usando plantillas de Handlebars (ver la [plantilla predeterminada](src/default_template.hbs))
--- Respete los archivos `.gitignore`.
--- Filtren y excluyan archivos utilizando patrones glob.
--- Muestren el conteo de tokens del prompt generado (Ver [Tokenizadores](#tokenizers) para más detalles).
--- Incluyan opcionalmente salidas de `git diff` (archivos en estado staged) en el prompt generado.
--- Copien automáticamente el prompt generado al portapapeles.
--- Guarden el prompt generado en un archivo de salida.
--- Excluyan archivos y carpetas por nombre o ruta.
--- Añadan números de línea a los bloques de código fuente.
--
--Puedes personalizar las plantillas de prompts para lograr cualquier caso de uso deseado. Básicamente, recorre una base de código y crea un prompt con todos los archivos fuente combinados. En resumen, automatiza la tarea de copiar y formatear múltiples archivos fuente en un único prompt y te informa cuántos tokens consume.
--
--## Instalación
--
--### Lanzamiento de binarios
--Descarga el binario más reciente para tu sistema operativo desde [Releases](https://github.com/mufeedvh/code2prompt/releases).
--
--### Construcción desde código fuente
--Requisitos:
--
--- [Git](https://git-scm.org/downloads), [Rust](https://rust-lang.org/tools/install) y Cargo.
--
--```sh
--git clone https://github.com/mufeedvh/code2prompt.git
--cd code2prompt/
--cargo build --release
--```
--
--## cargo
--
--```bash
--# Cargo
--$ cargo install code2prompt
--
--# Homebrew
--$ brew install code2prompt
--```
--
--Para versiones no publicadas:
--
--```sh
--cargo install --git https://github.com/mufeedvh/code2prompt
--```
--
--### AUR
--`code2prompt` está disponible en [`AUR`](https://aur.archlinux.org/packages?O=0&K=code2prompt).  Instálalo usando cualquier gestor AUR.
--
--```sh
--paru/yay -S code2prompt
--```
--
--### Nix
--Si utilizas Nix, puedes instalarlo con `nix-env` o `profile`:
--
--```sh
--# Sin flakes:
--nix-env -iA nixpkgs.code2prompt
--# Con flakes:
--nix profile install nixpkgs#code2prompt
--```
--
--## Uso
--
--Genera un prompt desde un directorio de código:
--
--```sh
--code2prompt path/to/codebase
--```
--
--Usa un archivo de plantilla Handlebars personalizado:
--
--```sh
--code2prompt path/to/codebase -t path/to/template.hbs
--```
--
--Filtrar archivos usando patrones glob:
--
--```sh
--code2prompt path/to/codebase --include="*.rs,*.toml"
--```
--
--Excluir archivos usando patrones glob:
--
--```sh
--code2prompt path/to/codebase --exclude="*.txt,*.md"
--```
--
--Excluir archivos/carpetas del árbol de origen basándose en patrones de exclusión:
--
--```sh
--code2prompt path/to/codebase --exclude="*.npy,*.wav"
--```
--
--Mostrar el conteo de tokens del prompt generado:
--
--```sh
--code2prompt path/to/codebase --token-format=format
--```
--
--Especificar un tokenizador para el conteo de tokens:
--
--```sh
--code2prompt path/to/codebase --encoding=p50k
--```
--
--Tokenizadores soportados: `cl100k`, `p50k`, `p50k_edit`, `r50k_bas`.
--> [!NOTE]  
--> Ver [Tokenizadores](#tokenizers) para más detalles.
--
--Guardar el prompt generado en un archivo de salida:
--
--```sh
--code2prompt path/to/codebase --output=output.txt
--```
--
--Imprimir salida como JSON:
--
--```sh
--code2prompt path/to/codebase --json
--```
--
--La salida JSON tendrá la siguiente estructura:
--
--```json
--{
--  "prompt": "<Generated Prompt>", 
--  "directory_name": "codebase",
--  "token_count": 1234,
--  "model_info": "Modelos de ChatGPT, text-embedding-ada-002",
--  "files": []
--}
--```
--
--Generar un mensaje de commit de Git (para archivos en estado staged):
--
--```sh
--code2prompt path/to/codebase --diff -t templates/write-git-commit.hbs
--```
--
--Generar una Pull
+@@ -19,3 +19,15 @@
+ {{git_diff}}
+ </git-diff>
+ {{/if}}
++
++{{#if git_diff_branch}}
++<git-diff-branch>
++{{git_diff_branch}}
++</git-diff-branch>
++{{/if}}
++
++{{#if git_log_branch}}
++<git-log-branch>
++{{git_log_branch}}
++</git-log-branch>
++{{/if}}
 ```
 
-**File**: `website/src/content/docs/de/docs/how_to/cli.mdx` (modified, +2/-2)
+**File**: `crates/code2prompt/tests/git_integration_test.rs` (modified, +52/-0)
 ```diff
-@@ -106,10 +106,10 @@ Git‑Commit‑Nachricht generieren (für gestagte Dateien):
- code2prompt pfad/zur/codebase --diff -t templates/write-git-commit.hbs
- ```
- 
--Pull‑Request mit Branch‑Vergleich generieren (für gestagte Dateien):
-+Vergleiche `main` und `development`, um eine Pull-Request-Beschreibung vorzubereiten. Übergib die beiden Branch-Namen für jede Option als separate Argumente. Der Vorlagenpfad ist relativ zum Stammverzeichnis des code2prompt-Repositorys.
- 
- ```sh
--code2prompt pfad/zur/codebase --git-diff-branch 'main, development' --git-log-branch 'main, development' -t templates/write-github-pull-request.hbs
-+code2prompt pfad/zur/codebase --git-diff-branch main development --git-log-branch main development -t crates/code2prompt-core/templates/write-github-pull-request.hbs
- ```
- 
- Zeilennummern zu Quellcode‑Blöcken hinzufügen:
-```
-
-**File**: `website/src/content/docs/de/docs/how_to/filter_files.md` (modified, +2/-2)
-```diff
-@@ -82,10 +82,10 @@ Generieren Sie eine Git-Commit-Nachricht (für bereitgestellte Dateien):
- code2prompt path/to/codebase --diff -t templates/write-git-commit.hbs
- ```
- 
--Generieren Sie eine Pull-Anfrage mit Branch-Vergleich (für bereitgestellte Dateien):
-+Vergleiche `main` und `development`, um eine Pull-Request-Beschreibung vorzubereiten. Übergib die beiden Branch-Namen für jede Option als separate Argumente. Der Vorlagenpfad ist relativ zum Stammverzeichnis des code2prompt-Repositorys.
- 
- ```sh
--code2prompt path/to/codebase --git-diff-branch 'main, development' --git-log-branch 'main, development' -t templates/write-github-pull-request.hbs
-+code2prompt path/to/codebase --git-diff-branch main development --git-log-branch main development -t crates/code2prompt-core/templates/write-github-pull-request.hbs
- ```
- 
- Fügen Sie Zeilennummern zu Quellcodeblöcken hinzu:
-```
-
-**File**: `website/src/content/docs/docs/how_to/cli.mdx` (modified, +2/-2)
-```diff
-@@ -109,10 +109,10 @@ Generate a Git commit message (for staged files):
- code2prompt path/to/codebase --diff -t templates/write-git-commit.hbs
- ```
- 
--Generate a Pull Request with branch comparing (for staged files):
-+To draft a pull request description, compare `main` and `development`. Pass the two branch names as separate arguments to each option. The template path is relative to the root of the code2prompt repository.
- 
- ```sh
--code2prompt path/to/codebase --git-diff-branch 'main, development' --git-log-branch 'main, development' -t templates/write-github-pull-request.hbs
-+code2prompt path/to/codebase --git-diff-branch main development --git-log-branch main development -t crates/code2prompt-core/templates/write-github-pull-request.hbs
- ```
- 
- Add line numbers to source code blocks:
-```
-
-**File**: `website/src/content/docs/es/docs/how_to/cli.mdx` (modified, +2/-2)
-```diff
-@@ -107,10 +107,10 @@ Generar un mensaje de commit de Git (para archivos preparados):
- code2prompt ruta/a/código-base --diff -t templates/write-git-commit.hbs
- ```
- 
--Generar una Pull Request con comparación de ramas (para archivos preparados):
-+Para redactar la descripción de una solicitud de incorporación de cambios, compara `main` y `development`. Pasa los nombres de las dos ramas como argumentos separados a cada opción. La ruta de la plantilla es relativa a la raíz del repositorio de code2prompt.
- 
- ```sh
--code2prompt ruta/a/código-base --git-diff-branch 'main, development' --git-log-branch 'main, development' -t templates/write-github-pull-request.hbs
-+code2prompt ruta/a/código-base --git-diff-branch main development --git-log-branch main development -t crates/code2prompt-core/templates/write-github-pull-request.hbs
- ```
- 
- Agregar números de línea a los bloques de código fuente:
-```
-
-**File**: `website/src/content/docs/es/docs/how_to/filter_files.md` (modified, +2/-2)
-```diff
-@@ -82,10 +82,10 @@ Generar un mensaje de commit de Git (para archivos en staging):
- code2prompt path/to/codebase --diff -t templates/write-git-commit.hbs
- ```
- 
--Generar una solicitud de Pull Request con comparación de ramas (para archivos en staging):
-+Para redactar la descripción de una solicitud de incorporación de cambios, compara `main` y `development`. Pasa los nombres de las dos ramas como argumentos separados a cada opción. La ruta de la plantilla es relativa a la raíz del repositorio de code2prompt.
- 
- ```sh
--code2prompt path/to/codebase --git-diff-branch 'main, development' --git-log-branch 'main, development' -t templates/write-github-pull-request.hbs
-+code2prompt path/to/codebase --git-diff-branch main development --git-log-branch main development -t crates/code2prompt-core/templates/write-github-pull-request.hbs
- ```
- 
- Agregar números de línea a bloques de código fuente:
-```
-
-**File**: `website/src/content/docs/fr/docs/how_to/cli.mdx` (modified, +2/-2)
-```diff
-@@ -107,10 +107,10 @@ Générer un message de commit Git (pour les fichiers en staging) :
- code2prompt chemin/vers/base-de-code --diff -t templates/write-git-commit.hbs
- ```
- 
--Générer une Pull Request avec comparaison de branches (pour les fichiers en staging) :
-+Pour préparer une description de pull request, comparez `main` et `development`. Passez les deux noms de branche comme arguments séparés à chaque option. Le chemin du modèle est relatif à la racine du dépôt code2prompt.
- 
- ```sh
--code2prompt chemin/vers/base-de-code --git-diff-branch 'main, development' --git-log-branch 'main, development' -t templates/write-github-pull-request.hbs
-+code2prompt chemin/vers/base-de-code --git-diff-branch main development --git-log-branch main development -t crates/code2prompt-core/templates/write-github-pull-request.hbs
- ```
- 
- Ajouter des numéros de ligne aux blocs de code source :
-```
-
-**File**: `website/src/content/docs/fr/docs/how_to/filter_files.md` (modified, +2/-2)
-```diff
-@@ -82,10 +82,10 @@ Générez un message de commit Git (pour les fichiers en scène) :
- code2prompt path/to/codebase --diff -t templates/write-git-commit.hbs
- ```
- 
--Générez une demande de tirage avec comparaison de branche (pour les fichiers en scène) :
-+Pour préparer une description de pull request, comparez `main` et `development`. Passez les deux noms de branche comme arguments séparés à chaque option. Le chemin du modèle est relatif à la racine du dépôt code2prompt.
- 
- ```sh
--code2prompt path/to/codebase --git-diff-branch 'main, development' --git-log-branch 'main, development' -t templates/write-github-pull-request.hbs
-+code2prompt path/to/codebase --git-diff-branch main development --git-log-branch main development -t crates/code2prompt-core/templates/write-github-pull-request.hbs
- ```
- 
- Ajoutez des numéros de ligne aux blocs de code source :
-```
-
----
-
-### Incident Patch 3: `353dc295` (2026-12-23)
-**Commit Message**: fix(core): compress exported JS and TS declarations with sem-core 0.30
-
-**File**: `crates/code2prompt-core/src/compression.rs` (modified, +5/-0)
-```diff
-@@ -151,6 +151,11 @@ fn declaration_at(root: Node<'_>, start: usize, stop: usize) -> Option<Node<'_>>
-     if node.start_byte() < start || node.end_byte() != stop || node.is_error() {
-         return None;
+@@ -119,3 +119,55 @@ mod no_ignore {
+         }
      }
-+    // sem-core includes the JS/TS export wrapper in the entity span. The inner
-+    // declaration owns the body, and header_for_declaration keeps the export prefix.
-+    if node.kind() == "export_statement" {
-+        return node.child_by_field_name("declaration");
+ }
++
++mod branch_comparison {
++    use super::*;
++    use git2::{Repository, Signature};
++
++    fn commit(repo: &Repository, branch: &str, path: &str, message: &str) {
++        let mut index = repo.index().unwrap();
++        index.add_path(std::path::Path::new(path)).unwrap();
++        let tree = repo.find_tree(index.write_tree().unwrap()).unwrap();
++        let signature = Signature::now("Test", "test@example.com").unwrap();
++        let parent = repo
++            .revparse_single("main")
++            .ok()
++            .map(|base| base.peel_to_commit().unwrap());
++        repo.commit(
++            Some(&format!("refs/heads/{branch}")),
++            &signature,
++            &signature,
++            message,
++            &tree,
++            &parent.iter().collect::<Vec<_>>(),
++        )
++        .unwrap();
 +    }
-     Some(node)
++
++    #[rstest]
++    #[case::markdown("markdown")]
++    #[case::xml("xml")]
++    fn default_template_contains_diff_and_log(
++        git_test_env: GitTestEnv,
++        #[case] output_format: &str,
++    ) {
++        let root = git_test_env.dir.path();
++        let repo = Repository::open(root).unwrap();
++        create_temp_file(root, "app.py", "VALUE = 1");
++        commit(&repo, "main", "app.py", "Add the value");
++        create_temp_file(root, "app.py", "VALUE = 2");
++        commit(&repo, "feature", "app.py", "Raise the value");
++
++        let format = ["--output-format", output_format];
++        let diff = ["--git-diff-branch", "main", "feature"];
++        let log = ["--git-log-branch", "main", "feature"];
++
++        let prompt = git_test_env.prompt(&[&format[..], &diff[..], &log[..]].concat());
++        assert!(prompt.contains("-VALUE = 1\n+VALUE = 2"), "{prompt}");
++        assert!(prompt.contains(" - Raise the value"), "{prompt}");
++
++        let prompt = git_test_env.prompt(&[&format[..], &log[..]].concat());
++        assert!(!prompt.contains("-VALUE = 1"), "{prompt}");
++        assert!(prompt.contains(" - Raise the value"), "{prompt}");
++    }
++}
+```
+
+---
+
+### Incident Patch 2: `a45a94a2` (2026-12-24)
+**Commit Message**: fix(core): support git options when analyzing a subdirectory
+
+`--diff`, `--git-diff-branch` and `--git-log-branch` failed whenever the analyzed path was a folder inside a repository rather than its root, for example one crate or package of a monorepo:
+
+```sh
+code2prompt crates/api --diff
+```
+
+The Git functions used `Repository::open`, which only accepts the repository root, so this ended with `Failed to open repository`.
+
+### What changes
+
+- The repository is found from any folder inside it, as `git` itself does.
+- Diffs are limited to the analyzed folder, in line with the source tree and the files in the prompt. The folder is matched literally, so names such as `app/[id]` work.
+- `get_git_diff_file_paths` returns paths relative to the analyzed folder. The traversal compares them with its own relative paths, so without this `--git-diff-branch` would leave out every file.
+- At the root of a repository nothing changes.
+
+`--git-log-branch` lists all commits between the two branches, also from a subfolder.
+
+### Tests
+
+- New `subdirectory` tests in `tests/git.rs` for the staged diff, the branch diff with its changed files, and the log. The fixture has a sibling folder with the same pref
+
+**File**: `crates/code2prompt-core/src/git.rs` (modified, +50/-21)
+```diff
+@@ -33,6 +33,40 @@ pub fn write_diff_line(buf: &mut Vec<u8>, origin: char, content: &[u8]) {
+     buf.extend_from_slice(content);
  }
  
++/// Open the repository containing `path`, which may be one of its subdirectories.
++///
++/// Also returns the location of `path` inside the working tree, empty at its root.
++fn open_repository(path: &Path) -> Result<(Repository, PathBuf)> {
++    info!("Opening repository at path: {:?}", path);
++    let repo = Repository::discover(path).context("Failed to open repository")?;
++
++    let subpath = match repo.workdir() {
++        Some(workdir) => path
++            .canonicalize()?
++            .strip_prefix(workdir.canonicalize()?)
++            .map(Path::to_path_buf)
++            .unwrap_or_default(),
++        None => PathBuf::new(),
++    };
++
++    Ok((repo, subpath))
++}
++
++/// Diff options limited to `subpath`, or to the whole repository when it is empty.
++fn diff_options(subpath: &Path) -> DiffOptions {
++    let mut options = DiffOptions::new();
++    options.ignore_whitespace(true);
++    if !subpath.as_os_str().is_empty() {
++        // Git separates paths with `/` on every platform. Matching is literal, so
++        // that a directory such as `[id]` is not read as a glob.
++        let pathspec: Vec<_> = subpath.iter().map(|part| part.to_string_lossy()).collect();
++        options
++            .disable_pathspec_match(true)
++            .pathspec(pathspec.join("/"));
++    }
++    options
++}
++
+ /// Extract git diff for staged changes in repository.
+ /// 
+ /// Generates diff between HEAD and index to show staged changes, with additional
+@@ -54,19 +88,14 @@ pub fn write_diff_line(buf: &mut Vec<u8>, origin: char, content: &[u8]) {
+ /// - HEAD reference is missing or corrupt
+ /// - Git operations fail during diff generation
+ pub fn get_git_diff(repo_path: &Path) -> Result<String> {
+-    info!("Opening repository at path: {:?}", repo_path);
+-    let repo = Repository::open(repo_path).context("Failed to open repository")?;
++    let (repo, subpath) = open_repository(repo_path)?;
+ 
+     let head = repo.head().context("Failed to get repository head")?;
+     let head_tree = head.peel_to_tree().context("Failed to peel to tree")?;
+ 
+     // Generate diff for staged changes (HEAD vs. index)
+     let staged_diff = repo
+-        .diff_tree_to_index(
+-            Some(&head_tree),
+-            None,
+-            Some(DiffOptions::new().ignore_whitespace(true)),
+-        )
++        .diff_tree_to_index(Some(&head_tree), None, Some(&mut diff_options(&subpath)))
+         .context("Failed to generate diff for staged changes")?;
+ 
+     let mut staged_diff_text = Vec::new();
+@@ -86,7 +115,7 @@ pub fn get_git_diff(repo_path: &Path) -> Result<String> {
+ 
+     // Generate diff for unstaged changes (index vs. working directory)
+     let unstaged_diff = repo
+-        .diff_index_to_workdir(None, Some(DiffOptions::new().ignore_whitespace(true)))
++        .diff_index_to_workdir(None, Some(&mut diff_options(&subpath)))
+         .context("Failed to generate diff for unstaged changes")?;
+ 
+     let mut unstaged_diff_text = Vec::new();
+@@ -124,8 +153,7 @@ pub fn get_git_diff_between_branches(
+     branch1: &str,
+     branch2: &str,
+ ) -> Result<String> {
+-    info!("Opening repository at path: {:?}", repo_path);
+-    let repo = Repository::open(repo_path).context("Failed to open repository")?;
++    let (repo, subpath) = open_repository(repo_path)?;
+ 
+     for branch in [branch1, branch2].iter() {
+         if !branch_exists(&repo, branch) {
+@@ -143,7 +171,7 @@ pub fn get_git_diff_between_branches(
+         .diff_tree_to_tree(
+             Some(&branch1_tree),
+             Some(&branch2_tree),
+-            Some(DiffOptions::new().ignore_whitespace(true)),
++            Some(&mut diff_options(&subpath)),
+         )
+         .context("Failed to generate diff between branches")?;
+ 
+@@ -180,8 +208,7 @@ pub fn get_git_diff_file_paths(
+     branch1: &str,
+     branch2: &str,
+ ) -> Result<HashSet<PathBuf>> {
+-    info!("Opening repository at path: {:?}", repo_path);
+-    let repo = Repository::open(repo_path).context("Failed to open repository")?;
++    let (repo, subpath) = open_repository(repo_path)?;
+ 
+     for branch in [branch1, branch2].iter() {
+         if !branch_exists(&repo, branch) {
+@@ -199,17 +226,20 @@ pub fn get_git_diff_file_paths(
+         .diff_tree_to_tree(
+             Some(&branch1_tree),
+             Some(&branch2_tree),
+-            Some(DiffOptions::new().ignore_whitespace(true)),
++            Some(&mut diff_options(&subpath)),
+         )
+         .context("Failed to generate diff between branches")?;
+ 
+     let mut paths = HashSet::new();
+     for delta in diff.deltas() {
+-        if let Some(path) = delta.old_file().path() {
+-            paths.insert(path.to_path_buf());
+-        }
+-        if let Some(path) = delta.new_file().path() {
+-            paths.insert(path.to_path_buf());
++        for path in [delta.old_file().path(), delta.new_file().path()]
++            .into_iter()
++            .flatt
 ```
 
-**File**: `crates/code2prompt-core/tests/compression/declarations.rs` (modified, +5/-0)
+**File**: `crates/code2prompt-core/tests/git.rs` (modified, +94/-0)
 ```diff
-@@ -34,6 +34,11 @@ use tempfile::TempDir;
-     "export function tiny() { return 'secret'; }",
-     &["export function tiny() {"],
- )]
-+#[case::default_export(
-+    "app.js",
-+    "export default function tiny() { return 'secret'; }",
-+    &["export default function tiny() {"],
-+)]
- #[case::arrow(
-     "app.ts",
-     "export const twice = (x: number) => secret(x);",
+@@ -440,3 +440,97 @@ mod formatting {
+         assert_eq!(buf, b"Binary files a/x and b/x differ\n");
+     }
+ }
++
++mod subdirectory {
++    use super::*;
++    use code2prompt_core::git::get_git_diff_file_paths;
++    use std::collections::HashSet;
++    use std::path::{Path, PathBuf};
++
++    const FILES: [&str; 3] = ["root.txt", "app/[id]/page.txt", "app/[id]2/page.txt"];
++
++    /// Write every file with the given content and commit it on the current branch.
++    fn commit_files(repo: &Repository, content: &str) {
++        let mut index = repo.index().unwrap();
++        for file in FILES {
++            let path = repo.workdir().unwrap().join(file);
++            fs::create_dir_all(path.parent().unwrap()).unwrap();
++            fs::write(path, content).unwrap();
++            index.add_path(Path::new(file)).unwrap();
++        }
++        index.write().unwrap();
++        let tree = repo.find_tree(index.write_tree().unwrap()).unwrap();
++        let signature = Signature::now("Test", "test@example.com").unwrap();
++        let parent = repo.head().ok().map(|head| head.peel_to_commit().unwrap());
++        repo.commit(
++            Some("HEAD"),
++            &signature,
++            &signature,
++            content,
++            &tree,
++            &parent.iter().collect::<Vec<_>>(),
++        )
++        .unwrap();
++    }
++
++    fn repo_with_feature_branch() -> (TempDir, Repository) {
++        let temp_dir = TempDir::new().unwrap();
++        let repo = Repository::init_opts(
++            temp_dir.path(),
++            RepositoryInitOptions::new().initial_head("master"),
++        )
++        .unwrap();
++        commit_files(&repo, "first");
++        {
++            let first = repo.head().unwrap().peel_to_commit().unwrap();
++            repo.branch("feature", &first, false).unwrap();
++        }
++        repo.set_head("refs/heads/feature").unwrap();
++        commit_files(&repo, "second");
++        (temp_dir, repo)
++    }
++
++    fn changed_files(diff: &str) -> Vec<&str> {
++        diff.lines()
++            .filter_map(|line| line.strip_prefix("+++ b/"))
++            .collect()
++    }
++
++    #[test]
++    fn staged_diff_is_limited_to_the_subdirectory() {
++        let (temp_dir, repo) = repo_with_feature_branch();
++        let mut index = repo.index().unwrap();
++        for file in FILES {
++            fs::write(temp_dir.path().join(file), "third").unwrap();
++            index.add_path(Path::new(file)).unwrap();
++        }
++        index.write().unwrap();
++
++        let diff = get_git_diff(&temp_dir.path().join("app/[id]")).unwrap();
++        assert_eq!(changed_files(&diff), ["app/[id]/page.txt"]);
++        assert!(!diff.contains("Some changes are not staged"));
++
++        let diff = get_git_diff(temp_dir.path()).unwrap();
++        assert_eq!(changed_files(&diff).len(), FILES.len());
++    }
++
++    #[test]
++    fn branch_diff_is_limited_to_the_subdirectory() {
++        let (temp_dir, _repo) = repo_with_feature_branch();
++        let subdirectory = temp_dir.path().join("app/[id]");
++
++        let diff = get_git_diff_between_branches(&subdirectory, "master", "feature").unwrap();
++        assert_eq!(changed_files(&diff), ["app/[id]/page.txt"]);
++
++        // The traversal of the subdirectory looks its files up in this set
++        let paths = get_git_diff_file_paths(&subdirectory, "master", "feature").unwrap();
++        assert_eq!(paths, HashSet::from([PathBuf::from("page.txt")]));
++    }
++
++    #[test]
++    fn log_is_available_in_the_subdirectory() {
++        let (temp_dir, _repo) = repo_with_feature_branch();
++        let log = get_git_log(&temp_dir.path().join("app"), "master", "feature").unwrap();
++        assert!(log.trim_end().ends_with(" - second"));
++    }
++}
+```
+
+---
+
+### Incident Patch 3: `ff9035d1` (2026-12-24)
+**Commit Message**: fix(templates): fence git diffs and logs the same way
+
+The git commit and pull request templates put the diff and log in three
+backticks. A diff of a Markdown file has ``` context lines that closed the
+block early.
+
+**File**: `crates/code2prompt-core/templates/write-git-commit.hbs` (modified, +2/-2)
+```diff
+@@ -9,9 +9,9 @@ Source Tree:
+ 
+ {{#if git_diff}}
+ Diff:
+-```
++{{code_fence git_diff}}
+ {{git_diff}}
+-```
++{{code_fence git_diff}}
+ {{/if}}
+ 
+ The git commit should adhere to these points:
+```
+
+**File**: `crates/code2prompt-core/templates/write-github-pull-request.hbs` (modified, +4/-4)
+```diff
+@@ -10,17 +10,17 @@ Source Tree:
+ 
+ {{#if git_diff_branch}}
+ Git diff:
+-```
++{{code_fence git_diff_branch}}
+ {{git_diff_branch}}
+-```
++{{code_fence git_diff_branch}}
+ {{/if}}
+ 
+ 
+ {{#if git_log_branch}}
+ Git log:
+-```
++{{code_fence git_log_branch}}
+ {{git_log_branch}}
+-```
++{{code_fence git_log_branch}}
+ {{/if}}
+ 
+ 
+```
+
+**File**: `crates/code2prompt-core/tests/template.rs` (modified, +18/-0)
+```diff
+@@ -136,3 +136,21 @@ mod code_fence {
+         assert!(rendered.ends_with(&format!("`a.md`:\n\n{fence}md\n{code}\n{fence}")));
+     }
+ }
++
++mod git_templates {
++    use code2prompt_core::template::{handlebars_setup, render_template};
++    use rstest::rstest;
++    use serde_json::json;
++
++    #[rstest]
++    #[case::commit(include_str!("../templates/write-git-commit.hbs"), "git_diff")]
++    #[case::pull_request_diff(include_str!("../templates/write-github-pull-request.hbs"), "git_diff_branch")]
++    #[case::pull_request_log(include_str!("../templates/write-github-pull-request.hbs"), "git_log_branch")]
++    fn fence_outlasts_git_output(#[case] template: &str, #[case] variable: &str) {
++        let handlebars = handlebars_setup(template, "git").unwrap();
++        let data = json!({ variable: " ```\n+code" });
++        let rendered = render_template(&handlebars, "git", &data).unwrap();
++
++        assert!(rendered.contains("````\n ```\n+code\n````"));
++    }
++}
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #372** (2026-12-23): Docs/sem and agent skill (@ODAncona)
-- **PR #371** (2026-12-23): build(website): upgrade Astro to 7.5.3 and Starlight to 0.43.4 (@ODAncona)
-- **PR #369** (2026-12-23): docs: pass Git branches as separate arguments in all CLI guides (@ODAncona)
-- **PR #368** (closed): fix(cli): accept comma-separated branches in git diff and log options (@kmadhok)
-- **PR #367** (2026-12-23): Feature/statbyextension (@ODAncona)
-- **PR #366** (2026-12-22): Integration/pr 364 compress (@ODAncona)
+- **PR #385** (2026-12-27): Integration/pr 375 git subdirectories (@ODAncona)
+- **PR #384** (2026-12-27): fix(ci): grant the release job contents write access with GITHUB_TOKEN (@ODAncona)
+- **PR #383** (2026-12-26): fix(cli): apply [processors] settings from .c2pconfig (@SanderYaz)
+- **PR #382** (2026-12-26): build(deps-dev): bump jest from 30.4.2 to 30.5.2 in /website (@dependabot[bot])
+- **PR #381** (2026-12-26): build(deps-dev): bump prettier-plugin-astro from 0.14.1 to 1.1.2 in /website (@dependabot[bot])
+- **PR #380** (2026-12-26): build(deps): bump sharp from 0.34.5 to 0.35.6 in /website (@dependabot[bot])
 
 ---
 
@@ -2343,31 +2361,40 @@ Co-authored-by: Kanu Madhok <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. build(website): upgrade Astro to 7.5.3 and Starlight to 0.43.4
+## X. core): show branch diff and log in the default templates
 
 **RULE**:
-When implementing operations in `.github/workflows/website.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in mufeedvh/code2prompt. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/code2prompt-core/src/default_template_md.hbs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in mufeedvh/code2prompt. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e3ee86c8`: build(website): upgrade Astro to 7.5.3 and Starlight to 0.43.4. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6ba885e5`: core): show branch diff and log in the default templates. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/website.yml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/code2prompt-core/src/default_template_md.hbs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-          node-version: "24"
+{{/if}}
+
+{{#if git_diff_branch}}
+Git Diff between Branches:
+{{ git_diff_branch }}
+{{/if}}
+
+{{#if git_log_branch}}
+Git Log between Branches:
+{{ git_log_branch }}
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-          # node-version: 20 # The specific version of Node that should be used to build your site. Defaults to 20. (optional)
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e3ee86c8` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6ba885e5` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

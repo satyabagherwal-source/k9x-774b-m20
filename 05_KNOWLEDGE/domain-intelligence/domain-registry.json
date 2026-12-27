@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-27T01:51:04.560Z",
+  "last_updated": "2026-12-27T02:08:19.416Z",
   "total_records": 4871,
   "domains": {
     "A": {
@@ -10686,8 +10686,8 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-learnings-architecture-intelligence-zulip-zulip-learnings-core-invar.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "761287ebe3f92a7a9049817af35c35b54d0d53b9a671a22a06f193fdfab584b8",
-      "created_at": "2026-12-27T00:37:26.786Z"
+      "content_hash": "1d4672506df733444f20621a10e72a9509363c574e3f39956b8924f276417f1f",
+      "created_at": "2026-12-27T02:08:19.416Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -14148,8 +14148,8 @@
       "title": "Research & Knowledge Intelligence: timm/mobilenetv3_small_100.lamb_in1k Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-timm-mobilenetv3_small_100-lamb_in1k-research-knowledge-intelligence-timm-mob.md",
       "repository": "timm/mobilenetv3_small_100.lamb_in1k",
-      "content_hash": "b1cf7b9eef199171aafba5600cef219ab29e2038248ec3336579ae2fc25f1507",
-      "created_at": "2026-12-24T05:28:58.987Z"
+      "content_hash": "65365b47368e0b17e73c66c839b9efe183369bc25a496a9f9aaff71919581c52",
+      "created_at": "2026-12-27T02:08:03.872Z"
     },
     "domain_intelligence-architecture-intelligence-infiniflow-infinity-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-infiniflow-infinity-core-invariants",
@@ -14235,8 +14235,8 @@
       "title": "Research & Knowledge Intelligence: hf-timm-mobilenetv3_small_100.lamb_in1k-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-timm-mobilenetv3_small_100-lamb_in1k-learnings-research-knowledge-intelligenc.md",
       "repository": "hf-timm-mobilenetv3_small_100.lamb_in1k-learnings",
-      "content_hash": "24e3ed6dd1582386cbe75bcf7c0573600b6ad9584e1a01b6ab4aa6d11b3ced92",
-      "created_at": "2026-12-24T05:29:22.257Z"
+      "content_hash": "fe6ebbd4a87d2591830d269d75825431855b72168dd063bad1ec31e111c3ac81",
+      "created_at": "2026-12-27T02:08:17.457Z"
     },
     "domain_intelligence-technical-construction-intelligence-compvis-stable-diffusion-v1-4-core-invariant": {
       "record_id": "domain_intelligence-technical-construction-intelligence-compvis-stable-diffusion-v1-4-core-invariant",
@@ -85108,8 +85108,8 @@
       "title": "Content & Information Intelligence: mufeedvh/code2prompt Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-mufeedvh-code2prompt-content-information-intelligence-mufeedvh-code2prompt-core-.md",
       "repository": "mufeedvh/code2prompt",
-      "content_hash": "5d7dc929c35313ddd88f9177c769ea17e5e9cebf6f300b044307fe882cf4e900",
-      "created_at": "2026-12-24T05:57:59.423Z"
+      "content_hash": "a19b4d7aec4b0a578f60285c58637b9c1ad7baa2664795ee38d4eef8e8fe12bd",
+      "created_at": "2026-12-27T02:08:07.794Z"
     },
     "domain_intelligence-content-information-intelligence-mufeedvh-code2prompt-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-mufeedvh-code2prompt-learnings-core-invariants",
@@ -85117,8 +85117,8 @@
       "title": "Content & Information Intelligence: mufeedvh-code2prompt-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-mufeedvh-code2prompt-learnings-content-information-intelligence-mufeedvh-code2pr.md",
       "repository": "mufeedvh-code2prompt-learnings",
-      "content_hash": "e1ba702cc6f0b71aa6e0c966479e7b6bd6b00b48447a0c17211d5f84e220cc1c",
-      "created_at": "2026-12-24T05:58:09.729Z"
+      "content_hash": "5848d982f93d5082a5e1a6d77d93fa52b031ace91785f0667a6db6249c4a4e39",
+      "created_at": "2026-12-27T02:08:15.875Z"
     },
     "DOM-H-21156534": {
       "record_id": "DOM-H-21156534",

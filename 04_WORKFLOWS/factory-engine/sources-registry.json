@@ -43,9 +43,9 @@
   "gravitl-netmaker": {
     "name": "netmaker",
     "officialUrl": "https://github.com/gravitl/netmaker",
-    "lastChecked": "2026-12-26T19:17:52.333Z",
+    "lastChecked": "2026-12-27T02:08:09.547Z",
     "revisionIdentifier": "33388992",
-    "lastVerified": "2026-12-26T19:17:52.333Z"
+    "lastVerified": "2026-12-27T02:08:09.547Z"
   },
   "mintplex-labs-anything-llm": {
     "name": "anything-llm",
@@ -66,8 +66,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-27T01:50:56.900Z",
-    "lastVerified": "2026-12-27T01:50:56.900Z",
+    "lastChecked": "2026-12-27T02:08:14.241Z",
+    "lastVerified": "2026-12-27T02:08:14.241Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -207,9 +207,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-27T01:04:49.927Z",
+    "lastChecked": "2026-12-27T02:08:14.232Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-27T01:04:49.927Z"
+    "lastVerified": "2026-12-27T02:08:14.232Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -3355,5 +3355,60 @@
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "mufeedvh-code2prompt": {
+    "name": "mufeedvh/code2prompt",
+    "officialUrl": "https://github.com/mufeedvh/code2prompt",
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-27T02:08:04.279Z",
+    "lastVerified": "2026-12-27T02:08:04.279Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-mufeedvh-code2prompt",
+    "contentHash": "9c82ee94401a8a7b3cae63b9aa662f58e229bcae331147cf57981d232b4a71ba",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 19,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-timm-mobilenetv3_small_100.lamb_in1k": {
+    "name": "timm/mobilenetv3_small_100.lamb_in1k",
+    "officialUrl": "https://huggingface.co/timm/mobilenetv3_small_100.lamb_in1k",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-27T02:08:01.950Z",
+    "lastVerified": "2026-12-27T02:08:01.950Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-timm-mobilenetv3_small_100-lamb_in1k",
+    "contentHash": "f78649f2d8bf4fa6020ded445e94f9ed8578416f13bf82a840358189c567dbe5",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "dylanvann-react-native-fast-image": {
+    "name": "react-native-fast-image",
+    "officialUrl": "https://github.com/DylanVann/react-native-fast-image",
+    "lastChecked": "2026-12-27T02:08:04.523Z",
+    "revisionIdentifier": "93623d57",
+    "lastVerified": "2026-12-27T02:08:04.523Z"
+  },
+  "apptainer-singularity": {
+    "name": "singularity",
+    "officialUrl": "https://github.com/apptainer/singularity",
+    "lastChecked": "2026-12-27T02:08:07.282Z",
+    "revisionIdentifier": "9dceb424",
+    "lastVerified": "2026-12-27T02:08:07.282Z"
+  },
+  "risingwavelabs-risingwave": {
+    "name": "risingwave",
+    "officialUrl": "https://github.com/risingwavelabs/risingwave",
+    "lastChecked": "2026-12-27T02:08:11.900Z",
+    "revisionIdentifier": "1eab1415",
+    "lastVerified": "2026-12-27T02:08:11.900Z"
   }
 }

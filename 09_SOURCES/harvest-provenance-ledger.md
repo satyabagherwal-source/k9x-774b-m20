@@ -22133,3 +22133,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-comfy-org-minimax-h3` | `https://huggingface.co/Comfy-Org/MiniMax-H3` | `hf-comfy-o` | Multi-dimensional audit evidence | 2026-12-27T01:50:35.789Z |
 | `learn-github-pixeltable-pixeltable` | `https://github.com/pixeltable/pixeltable` | `c5dff2ac` | Multi-dimensional audit evidence | 2026-12-27T01:50:50.481Z |
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `bbbba8dd` | Multi-dimensional audit evidence | 2026-12-27T01:50:52.419Z |
+| `learn-huggingface-timm-mobilenetv3_small_100-lamb_in1k` | `https://huggingface.co/timm/mobilenetv3_small_100.lamb_in1k` | `hf-timm-mo` | Multi-dimensional audit evidence | 2026-12-27T02:08:03.331Z |
+| `learn-github-mufeedvh-code2prompt` | `https://github.com/mufeedvh/code2prompt` | `5cb2732c` | Multi-dimensional audit evidence | 2026-12-27T02:08:06.707Z |

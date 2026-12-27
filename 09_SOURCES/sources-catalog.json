@@ -785,8 +785,8 @@
     "sourceUrl": "https://huggingface.co/timm/mobilenetv3_small_100.lamb_in1k",
     "sourceVersion": "hf-timm-mobilenetv3_small_100.lamb_in1k",
     "license": "Open-Source",
-    "contentHash": "aacc146252f0896090ebfd29ee0fe3428126343ce01569533bb15b214cd43201",
-    "lastHarvestedAt": "2026-12-24T05:28:58.620Z",
+    "contentHash": "f78649f2d8bf4fa6020ded445e94f9ed8578416f13bf82a840358189c567dbe5",
+    "lastHarvestedAt": "2026-12-27T02:08:03.331Z",
     "learningId": "learn-huggingface-timm-mobilenetv3_small_100-lamb_in1k"
   },
   "hf-amazon-chronos-2": {
@@ -4593,10 +4593,10 @@
     "repository": "mufeedvh/code2prompt",
     "platform": "github",
     "sourceUrl": "https://github.com/mufeedvh/code2prompt",
-    "sourceVersion": "8c6a6879",
+    "sourceVersion": "5cb2732c",
     "license": "MIT",
-    "contentHash": "7fada61cac572e92a16a36ac44f4fe8c6e72c35e2c21cbd443ebff3c2cae73fe",
-    "lastHarvestedAt": "2026-12-24T05:57:58.673Z",
+    "contentHash": "9c82ee94401a8a7b3cae63b9aa662f58e229bcae331147cf57981d232b4a71ba",
+    "lastHarvestedAt": "2026-12-27T02:08:06.707Z",
     "learningId": "learn-github-mufeedvh-code2prompt"
   },
   "react-native-image-picker-react-native-image-picker": {

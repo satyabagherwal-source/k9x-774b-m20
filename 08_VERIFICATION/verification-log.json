@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261224-DK69",
-    "timestamp": "2026-12-24T11:03:02.241Z",
-    "repository": "mistralai/Mixtral-8x7B-Instruct-v0.1",
-    "learningId": "learn-huggingface-mistralai-mixtral-8x7b-instruct-v0-1",
-    "contentHash": "d9e50231fc3c67502ea11ba6c2a1b5e55829172218061431757f5996aba1543f",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261224-DWVU",
-    "timestamp": "2026-12-24T11:03:18.714Z",
-    "repository": "NucleoidAI/Nucleoid",
-    "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "8a03304ae94f7303787a1be7f1a4251f678d13c2a220918800e9f2324c55b77c",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261224-Z7YJ",
     "timestamp": "2026-12-24T11:19:52.843Z",
     "repository": "meta-llama/Llama-2-7b",
@@ -7490,6 +7460,36 @@
     "repository": "dathere/qsv",
     "learningId": "learn-github-dathere-qsv",
     "contentHash": "c68c5d997c53e9b7a89f0dc99edae885e9951ecd282b0184f98e6c64c097dbe4",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261227-L4HO",
+    "timestamp": "2026-12-27T02:08:03.324Z",
+    "repository": "timm/mobilenetv3_small_100.lamb_in1k",
+    "learningId": "learn-huggingface-timm-mobilenetv3_small_100-lamb_in1k",
+    "contentHash": "f78649f2d8bf4fa6020ded445e94f9ed8578416f13bf82a840358189c567dbe5",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261227-L73G",
+    "timestamp": "2026-12-27T02:08:06.700Z",
+    "repository": "mufeedvh/code2prompt",
+    "learningId": "learn-github-mufeedvh-code2prompt",
+    "contentHash": "9c82ee94401a8a7b3cae63b9aa662f58e229bcae331147cf57981d232b4a71ba",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

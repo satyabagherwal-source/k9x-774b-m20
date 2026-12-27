@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-27T01:50:52.428Z",
-  "total_cycles_completed": 20727,
-  "total_learnings_persisted": 20727,
-  "total_rules_promoted": 17416,
+  "last_updated": "2026-12-27T02:08:06.716Z",
+  "total_cycles_completed": 20729,
+  "total_learnings_persisted": 20729,
+  "total_rules_promoted": 17417,
   "history": [
-    {
-      "timestamp": "2026-12-25T20:49:24.164Z",
-      "repository": "bridgecrewio/checkov",
-      "learningId": "learn-github-bridgecrewio-checkov",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-25T20:49:27.217Z",
-      "repository": "freenet/freenet-core",
-      "learningId": "learn-github-freenet-freenet-core",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-25T21:06:14.969Z",
       "repository": "inclusionAI/Ling-3.3-flash",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-27T01:50:52.428Z",
       "repository": "dathere/qsv",
       "learningId": "learn-github-dathere-qsv",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-27T02:08:03.340Z",
+      "repository": "timm/mobilenetv3_small_100.lamb_in1k",
+      "learningId": "learn-huggingface-timm-mobilenetv3_small_100-lamb_in1k",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-27T02:08:06.716Z",
+      "repository": "mufeedvh/code2prompt",
+      "learningId": "learn-github-mufeedvh-code2prompt",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

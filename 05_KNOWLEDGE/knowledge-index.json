@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-27T01:51:04.985Z",
+  "last_updated": "2026-12-27T02:08:19.876Z",
   "total_verified_learnings": 9426,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 41452,
+  "total_items": 41455,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112203,9 +112203,9 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "761287ebe3f92a7a9049817af35c35b54d0d53b9a671a22a06f193fdfab584b8",
+      "content_hash": "1d4672506df733444f20621a10e72a9509363c574e3f39956b8924f276417f1f",
       "domain_letter": "G",
-      "persisted_at": "2026-12-27T00:37:26.786Z"
+      "persisted_at": "2026-12-27T02:08:19.416Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings",
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "b3bccf575f359ee17f818c1a0033f77f7c1ce09e7f5bac77552691545876d593",
+      "content_hash": "280f8ad121419c065635f21370b99f5410344657a588fc6ba3f4923653c33af8",
       "domain_letter": "K",
-      "persisted_at": "2026-12-27T00:37:27.206Z"
+      "persisted_at": "2026-12-27T02:08:19.876Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -222580,7 +222580,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/timm/mobilenetv3_small_100.lamb_in1k",
       "source_version": "hf-timm-mobilenetv3_small_100.lamb_in1k",
-      "content_hash": "aacc146252f0896090ebfd29ee0fe3428126343ce01569533bb15b214cd43201",
+      "content_hash": "f78649f2d8bf4fa6020ded445e94f9ed8578416f13bf82a840358189c567dbe5",
       "dossier_path": "07_PROJECT_LEARNING/hf-timm-mobilenetv3_small_100.lamb_in1k-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-timm-mobilenetv3_small_100.lamb_in1k-learnings.md",
       "promoted_rules": [],
@@ -222589,7 +222589,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-24T05:28:58.185Z",
+      "verified_at": "2026-12-27T02:08:02.730Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -222606,9 +222606,9 @@
       "title": "Research & Knowledge Intelligence: timm/mobilenetv3_small_100.lamb_in1k Core Invariants",
       "repository": "timm/mobilenetv3_small_100.lamb_in1k",
       "source_version": "hf-timm-mobilenetv3_small_100.lamb_in1k",
-      "content_hash": "b1cf7b9eef199171aafba5600cef219ab29e2038248ec3336579ae2fc25f1507",
+      "content_hash": "65365b47368e0b17e73c66c839b9efe183369bc25a496a9f9aaff71919581c52",
       "domain_letter": "D",
-      "persisted_at": "2026-12-24T05:28:58.987Z"
+      "persisted_at": "2026-12-27T02:08:03.872Z"
     },
     "learn-github-infiniflow-infinity": {
       "learning_id": "learn-github-infiniflow-infinity",
@@ -223172,9 +223172,9 @@
       "title": "Research & Knowledge Intelligence: hf-timm-mobilenetv3_small_100.lamb_in1k-learnings Core Invariants",
       "repository": "hf-timm-mobilenetv3_small_100.lamb_in1k-learnings",
       "source_version": "HEAD",
-      "content_hash": "24e3ed6dd1582386cbe75bcf7c0573600b6ad9584e1a01b6ab4aa6d11b3ced92",
+      "content_hash": "fe6ebbd4a87d2591830d269d75825431855b72168dd063bad1ec31e111c3ac81",
       "domain_letter": "D",
-      "persisted_at": "2026-12-24T05:29:22.257Z"
+      "persisted_at": "2026-12-27T02:08:17.457Z"
     },
     "learn-huggingface-compvis-stable-diffusion-v1-4": {
       "learning_id": "learn-huggingface-compvis-stable-diffusion-v1-4",
@@ -566691,8 +566691,8 @@
       "slug": "mufeedvh-code2prompt",
       "platform": "github",
       "source_url": "https://github.com/mufeedvh/code2prompt",
-      "source_version": "8c6a6879",
-      "content_hash": "7fada61cac572e92a16a36ac44f4fe8c6e72c35e2c21cbd443ebff3c2cae73fe",
+      "source_version": "5cb2732c",
+      "content_hash": "9c82ee94401a8a7b3cae63b9aa662f58e229bcae331147cf57981d232b4a71ba",
       "dossier_path": "07_PROJECT_LEARNING/mufeedvh-code2prompt-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/mufeedvh-code2prompt-learnings.md",
       "promoted_rules": [
@@ -566705,6 +566705,11 @@
           "number": 15722,
           "title": "build(website): upgrade Astro to 7.5.3 and Starlight to 0.43.4",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16103,
+          "title": "show branch diff and log in the default templates",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -566712,7 +566717,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-24T05:57:58.224Z",
+      "verified_at": "2026-12-27T02:08:06.098Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -566754,10 +566759,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-mufeedvh-code2prompt-content-information-intelligence-mufeedvh-code2prompt-core-.md",
       "title": "Content & Information Intelligence: mufeedvh/code2prompt Core Invariants",
       "repository": "mufeedvh/code2prompt",
-      "source_version": "8c6a6879",
-      "content_hash": "5d7dc929c35313ddd88f9177c769ea17e5e9cebf6f300b044307fe882cf4e900",
+      "source_version": "5cb2732c",
+      "content_hash": "a19b4d7aec4b0a578f60285c58637b9c1ad7baa2664795ee38d4eef8e8fe12bd",
       "domain_letter": "I",
-      "persisted_at": "2026-12-24T05:57:59.423Z"
+      "persisted_at": "2026-12-27T02:08:07.794Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-mufeedvh-code2prompt": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-mufeedvh-code2prompt",
@@ -566766,10 +566771,10 @@
       "relative_path": "08_VERIFICATION/mufeedvh-code2prompt-verification-protocol-empirical-defect-shield-for-mufeedvh-.md",
       "title": "Verification Protocol: Empirical Defect Shield for mufeedvh/code2prompt",
       "repository": "mufeedvh/code2prompt",
-      "source_version": "8c6a6879",
-      "content_hash": "dff179db153e6481258af0f82949f2739bfc5500629dd98bfc1b713de155b11a",
+      "source_version": "5cb2732c",
+      "content_hash": "84c3352a794e5bb7a5e470559f7bd253f34efeefd3384f505b06f26da8cb806f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-24T05:57:59.742Z"
+      "persisted_at": "2026-12-27T02:08:08.305Z"
     },
     "rule-15635": {
       "learning_id": "rule-15635",
@@ -566869,9 +566874,9 @@
       "title": "Content & Information Intelligence: mufeedvh-code2prompt-learnings Core Invariants",
       "repository": "mufeedvh-code2prompt-learnings",
       "source_version": "HEAD",
-      "content_hash": "e1ba702cc6f0b71aa6e0c966479e7b6bd6b00b48447a0c17211d5f84e220cc1c",
+      "content_hash": "5848d982f93d5082a5e1a6d77d93fa52b031ace91785f0667a6db6249c4a4e39",
       "domain_letter": "I",
-      "persisted_at": "2026-12-24T05:58:09.729Z"
+      "persisted_at": "2026-12-27T02:08:15.875Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-mufeedvh-code2prompt-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-mufeedvh-code2prompt-learnings",
@@ -566881,9 +566886,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for mufeedvh-code2prompt-learnings",
       "repository": "mufeedvh-code2prompt-learnings",
       "source_version": "HEAD",
-      "content_hash": "ac0fb0b00fd4569e563808e1946a15f9e9aa59751b5d4347f08aa71e8c2472ef",
+      "content_hash": "212eabab586671f64a2c6bfe136aba5e802fb070113767181ab716418800323e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-24T05:58:10.041Z"
+      "persisted_at": "2026-12-27T02:08:16.381Z"
     },
     "rule-15638": {
       "learning_id": "rule-15638",
@@ -582452,13 +582457,13 @@
       "item_id": "candidate_directive-message_edit-message_delete-fix-time-limits-under-client-clock-skew",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-CL9L-message_edit-message_delete-fix-time-limits-under-client-clock-skew.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-LGGA-message_edit-message_delete-fix-time-limits-under-client-clock-skew.md",
       "title": "message_edit, message_delete: Fix time limits under client clock skew.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "1d0ee3fc89fc24ec0ecb2a59fa7fd62c7ff7aee1aa89aa1db1da6dcad93467e5",
+      "content_hash": "df672417b084dbd6b1a7c434eed5ea0e89f24276f0351d7b94f5b4c7d47f3806",
       "domain_letter": "G",
-      "persisted_at": "2026-12-27T00:37:26.314Z"
+      "persisted_at": "2026-12-27T02:08:18.827Z"
     },
     "rule-16060": {
       "learning_id": "rule-16060",
@@ -584101,6 +584106,44 @@
       "content_hash": "07f9b38d03deffce6a981f2de31f2ae045882eeaa6cb2553df625ecef3a6b28b",
       "domain_letter": "G",
       "persisted_at": "2026-12-27T01:51:04.090Z"
+    },
+    "rule-16103": {
+      "learning_id": "rule-16103",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16103,
+      "title": "show branch diff and log in the default templates",
+      "source_url": "https://github.com/mufeedvh/code2prompt",
+      "source_version": "5cb2732c",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-27T02:08:06.098Z"
+    },
+    "candidate_directive-show-branch-diff-and-log-in-the-default-templates": {
+      "item_id": "candidate_directive-show-branch-diff-and-log-in-the-default-templates",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-L7I6-show-branch-diff-and-log-in-the-default-templates.md",
+      "title": "show branch diff and log in the default templates",
+      "repository": "mufeedvh/code2prompt",
+      "source_version": "5cb2732c",
+      "content_hash": "3af6c58d69cc1e6ce107f99ccce65981de0a42a2f8ed05d575f2b5022ec00c51",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-27T02:08:07.232Z"
+    },
+    "candidate_directive-core-show-branch-diff-and-log-in-the-default-templates": {
+      "item_id": "candidate_directive-core-show-branch-diff-and-log-in-the-default-templates",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-LDRH-core-show-branch-diff-and-log-in-the-default-templates.md",
+      "title": "core): show branch diff and log in the default templates",
+      "repository": "mufeedvh-code2prompt-learnings",
+      "source_version": "HEAD",
+      "content_hash": "8840cec0b0c1b9fdf6315952d426f619e012491c96fd3cb33f099d986848dbda",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-27T02:08:15.342Z"
     }
   },
   "ai-builder-brain": {
