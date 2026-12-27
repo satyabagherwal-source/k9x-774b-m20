@@ -22311,3 +22311,6 @@ Every entry in this ledger must capture:
 | `learn-github-agent-of-empires-agent-of-empires` | `https://github.com/agent-of-empires/agent-of-empires` | `86f4feb3` | Multi-dimensional audit evidence | 2026-12-27T23:32:32.253Z |
 | `learn-github-microsoft-react-native-windows` | `https://github.com/microsoft/react-native-windows` | `15112f25` | Multi-dimensional audit evidence | 2026-12-27T23:32:36.159Z |
 | `learn-dom-h-086d40a8` | `project://microsoft-react-native-windows` | `15112f25` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/microsoft-react-native-windows-learnings.md` | 2026-12-27T23:33:22.738Z |
+| `learn-huggingface-phocinae-phocinae-largha-150m-v1` | `https://huggingface.co/Phocinae/Phocinae-Largha-150M-v1` | `hf-phocina` | Multi-dimensional audit evidence | 2026-12-27T23:51:53.130Z |
+| `learn-github-pamburus-hl` | `https://github.com/pamburus/hl` | `68c35036` | Multi-dimensional audit evidence | 2026-12-27T23:51:56.075Z |
+| `learn-github-crosspaste-crosspaste-desktop` | `https://github.com/CrossPaste/crosspaste-desktop` | `7fe2bbd4` | Multi-dimensional audit evidence | 2026-12-27T23:52:01.773Z |

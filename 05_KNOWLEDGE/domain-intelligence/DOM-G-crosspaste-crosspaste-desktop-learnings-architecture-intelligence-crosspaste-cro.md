@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-25T00:23:32.864Z",
+  "timestamp": "2026-12-27T23:52:15.270Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-crosspaste-crosspaste-desktop-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [crosspaste-crosspaste-desktop-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-25T00:23:32.864Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-27T23:52:15.270Z`  
 > **Learning ID**: `LEARN-EVO-crosspaste-crosspaste-desktop-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: J (Search & Distribution Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), H (Technical Construction Intelligence), L (Deployment & Operations Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 66%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), J (Search & Distribution Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 79%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from crosspaste-crosspaste-desktop-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/crosspaste-crosspaste-desktop-learnings.md`  
 > **Source**: github ([https://github.com/CrossPaste/crosspaste-desktop](https://github.com/CrossPaste/crosspaste-desktop))  
-> **Source Version**: `482a5e23`  
+> **Source Version**: `7fe2bbd4`  
 > **License**: AGPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-25T00:23:23.913Z  
+> **Timestamp**: 2026-12-27T23:51:59.263Z  
 > **Learning ID**: `learn-github-crosspaste-crosspaste-desktop`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/crosspaste-crosspaste-desktop-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/CrossPaste/crosspaste-desktop](https://github.com/CrossPaste/crosspaste-desktop))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-25T00:23:23.906Z  
+> **Harvest Timestamp**: 2026-12-27T23:51:59.252Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Cross-device clipboard sync for macOS, Windows & Linux — end-to-end encrypted, LAN-only, no cloud. OCR, CLI and MCP server built in.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 2811 stars
+- **Stars / Engagement**: 2813 stars
 
 ---
 
@@ -417,12 +417,22 @@ impl MainWindowController {
             .borrow_mut()
             .navigate_and_clear_stack(route, None);
         self.on_route_changed(prev_route, route, trigger);
+        self.account_check_session_if_due();
+        let show_removed = {
+            let store = self.stores.account.borrow();
+            let snap = store.snapshot();
+            !snap.signed_in && snap.removed_from_account
+        };
+        if show_removed && self.active_app_modal.borrow().is_none() {
+            self.open_app_modal(ActiveAppModal::AccountRemovedNotice);
+        }
 
         if let Some(token) = activation_token {
             self.window.set_startup_id(&token);
         }
         self.window.set_visible(true);
         self.window.present();
+        self.render_devices_modal();
         if self.always_on_top.get() {
             self.apply_x11_always_on_top();
         }
@@ -449,6 +459,7 @@ impl MainWindowController {
         }
         self.window.set_visible(true);
         self.window.present();
+        self.render_devices_modal();
         if self.always_on_top.get() {
             self.apply_x11_always_on_top();
         }
@@ -584,6 +595,15 @@ impl MainWindowController {
             self.reschedule_notification_time_refresh();
         }
 
+        // Entering/leaving Account resets and refreshes page-scoped account & device details.
+        if prev == MainWindowRoute::Account && next != MainWindowRoute::Account {
+            self.account_reset_page_state();
+        }
+        let is_signed_in = self.stores.account.borrow().snapshot().signed_in;
+        if next == MainWindowRoute::Account && is_signed_in {
+            self.account_reset_and_refresh_page();
+        }
+
         self.render_all();
     }
 
@@ -591,15 +611,26 @@ impl MainWindowController {
         self.stop_pairing_code_session();
         self.stop_storage_stats_refresh();
         self.stop_notification_time_refresh();
+        self.stop_account_resend_countdown_timer();
+        if self.router.borrow().current_route() == MainWindowRoute::Account {
+            self.account_reset_page_state();
+        }
         self.stores
             .settings
             .borrow_mut()
             .set_pending_mcp_copy(false);
         self.cancel_pending_share_action();
         self.end_search_height_preview();
-        if self.active_app_modal.borrow_mut().take().is_some() {
+        let taken_modal = self.active_app_modal.borrow_mut().take();
+        if let Some(modal) = taken_modal {
+            if matches!(modal, ActiveAppModal::AccountSignIn)
+                && self.stores.account.borrow_mut().close_sign_in_modal()
+            {
+                self.account_cancel_pending_sign_in();
+            }
             self.run_app_modal_cleanup();
             self.active_set_shortcut_modal.borrow_mut().take();
+            self.active_account_sign_in_modal.borrow_mut().take();
             self.rendered_app_modal_seq.set(None);
             if self.active_pairing_modal.borrow().is_none()
                 && self.active_devices_dialog.borrow().is_none()
@@ -607,36 +638,7 @@ impl MainWindowController {
                 clear_box(&self.devices_modal_host);
                 self.devices_modal_open.set(false);
                 self.devices_modal_host.set_visible(false);
-                self.main_row.set_can_focus(true);
-                self.main_row.set_can_target(true);
-            }
-        }
-    }
-
-    /// Returns true when the Main Window is hidden and has no mounted page UI, so background
-    /// store events skip building GTK widget trees until the window is presented.
-    pub(super) fn should_skip_background_render(&self) -> bool {
-        !self.window.is_visible() && !self.has_rendered_ui.get()
-    }
-
-    /// Unmounts the rendered sidebar/content widget trees and reclaims freed allocator pages
-    /// when the Main Window closes/hides so QR surfaces and settings pages do not stay resident.
-    pub(super) fn teardown_hidden_ui(&self) {
-        if let Some(src) = self.pairing_countdown_source.borrow_mut().take() {
-            src.remove();
-        }
-        self.active_token_popup.borrow_mut().take();
-        clear_box(&self.token_overlay_host);
-        self.token_overlay_host.set_visible(false);
-        self.active_storage_stats_table.borrow_mut().take();
-        self.active_storage_counters.borrow_mut().take();
-        self.active_network_counters.borrow_mut().take();
-        self.active_mcp_page.borrow_mut().take();
-        self.active_notification_center.borrow_mut().take();
-        self.active_pairing_code_view.borrow_mut().take();
-        self.active_transfer_bottom_bar.borrow_mut().take();
-        self.active_export_chips.borrow_mut().take();
-        clear_box(&self.conte
+                self.main_ro
 ```
 
 ### Core Architecture Module: `apps/linux/src/ui/main_window/render.rs`
@@ -645,7 +647,7 @@ impl MainWindowController {
 
 use std::rc::Rc;
 
-use crosspaste_ui_core::{DeviceConnectState, NearbyDeviceViewModel, PairedDeviceViewModel};
+use crosspaste_ui_core::{DeviceConnectState, DeviceUiModel, NearbyDeviceViewModel};
 use gtk4::glib;
 use gtk4::prelude::*;
 
@@ -905,7 +907,7 @@ impl MainWindowController {
         } else {
             let lbl = gtk4::Label::new(Some(&sanitize_for_gtk_label(&title_text)));
             lbl.add_css_class("cp-main-title");
-            lbl.set_xal
+            lbl.set_xalign(0.0)
 ```
 
 ### Core Architecture Module: `apps/linux/src/ui/search/lifecycle.rs`
@@ -1547,6 +1549,7 @@ public final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate,
     private let settingsStore: SettingsStore
     private let shortcutsStore: ShortcutsStore
     private let devicesStore: DevicesStore
+    private let accountStore: AccountStore
     private let storageStore: StorageStore
     private let notificationStore: NotificationStore
     private let updateStore: UpdateCheckStore
@@ -1581,6 +1584,7 @@ public final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate,
         self.settingsStore = SettingsStore(localeStore: localeStore)
         self.shortcutsStore = ShortcutsStore(localeStore: localeStore)
         self.devicesStore = DevicesStore()
+        self.accountStore = AccountStore(localeStore: localeStore)
         self.storageStore = StorageStore()
         self.notificationStore = NotificationStore()
         self.updateStore = UpdateCheckStore()
@@ -1597,6 +1601,7 @@ public final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate,
             settingsStore: settingsStore,
             shortcutsStore: shortcutsStore,
             devicesStore: devicesStore,
+            accountStore: accountStore,
             storageStore: storageStore,
             notificationStore: notificationStore,
             updateStore: updateStore,
@@ -1615,9 +1620,7 @@ public final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate,
             self?.store.refreshRelativeTimes()
             self?.notificationStore.refreshSavedNotificationsLocalizationAndTimes()
         }
-        self.settingsStore.onSettingsChanged = { [weak self] next in
-            self?.panelController.updateConfiguredHeight(CGFloat(next.searchWindowHeight))
-        
+        self.setti
 ```
 
 ### Core Architecture Module: `apps/macos/Sources/CrossPasteCore/Controllers/AppLifecycleController.swift`
@@ -2357,752 +2360,1345 @@ public final class FloatingPanelController: NSObject, NSWindowDelegate {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `89e55e06` (2026-12-22)
-**Commit Message**: :bug: Prevent stack overflow and quadratic parsing on deeply nested HTML (#5427)
+### Incident Patch 1: `cb6f2695` (2026-12-26)
+**Commit Message**: :bug: enforce enableEncryptSync across all paired sync routes with client retry (#5478)
 
-Fixes the P0 stack-overflow crash on small background-thread stacks (such as macOS GCD's 512 KiB `com.crosspaste.macos.richtext-preview` queue) when previewing or parsing deeply nested clipboard HTML, and unifies the size/depth pre-parse guard across `crosspaste-core` and `crosspaste-ui-core` to avoid quadratic `html5ever` tree construction.
+Enforce the enableEncryptSync channel policy uniformly across all paired sync and pull endpoints while preserving legacy v3 client compatibility.
 
-Summary of changes:
-- Reused and exposed `MAX_HTML_PARSE_BYTES`, `MAX_HTML_NESTING_DEPTH`, `should_use_linear_fallback`, and `extract_rich_text_plain_fallback` from `crates/crosspaste-core/src/html.rs` (synced from PR #5426 because `main` did not yet include the guard), with a bounded open-element tracker honoring HTML5 implicit sibling closure, self-closing `<svg/>`/`<math/>` roots, and foreign HTML integration points (`<foreignObject>`, `<desc>`, `<title>`, MathML integration points).
-- Guarded `crates/crosspaste-core/src/html_color.rs::get_background_color` with `should_use_linear_fallback` (returns `None`).
-- Replaced mutually recursive `DocBuilder::walk_children` / `walk_element` in `crates/crosspaste-ui-core/src/rich_text.rs` with an explicit heap `Vec<Walk
+- Add shared routing auth helpers (AuthorizedIconPull, PairedChannelContext, enforce_receive_channel, bounded drain_rejected_body) and enforce enableEncryptSync across POST /sync/paste, POST /sync/file/push, POST /sync/paste/push/complete, POST /sync/icon/push/{source}, and GET /pull/icon/{source}.
+- Drain rejected plaintext request bodies only after peer/session validation with bounded O(1) memory and timeout so HTTP/1.1 clients reliably receive 400 DECRYPT_FAIL before TCP close.
+- Share per-peer encrypted-sync caching on PasteClient and align HTTP and WebSocket delivery paths (including HTTP-to-WS fallback and cached reverse WS) with #5355 encrypted retry.
+- Export ProtectedPaired route metadata from net::tls and add an exhaustive table-driven security policy test covering all ProtectedPaired routes plus large-body retry and WS wire tests.
 
-**File**: `Cargo.lock` (modified, +1/-0)
+**File**: `crates/crosspaste-app/src/net/client_api/pull.rs` (modified, +73/-47)
 ```diff
-@@ -986,6 +986,7 @@ dependencies = [
-  "crosspaste-crypto",
-  "crosspaste-platform",
-  "crosspaste-storage",
-+ "ego-tree",
-  "encoding_rs",
-  "fluent-bundle",
-  "fluent-syntax",
-```
-
-**File**: `crates/crosspaste-core/src/html.rs` (modified, +1721/-31)
-```diff
-@@ -6,6 +6,8 @@
- //! The rest of `HtmlUtils` (preview truncation, rich-text sanitizing, charset meta) comes with
- //! the UI.
+@@ -1,7 +1,6 @@
+ //! Paste-record and file chunk requests from Kotlin `PullClientApi`.
  
-+use std::sync::OnceLock;
-+
- use ego_tree::{NodeId, NodeRef};
- use html5ever::driver::{self, ParseOpts};
- use html5ever::tendril::TendrilSink;
-@@ -16,6 +18,14 @@ use scraper::{ElementRef, Html, HtmlTreeSink, Node};
+-use std::collections::HashSet;
+-use std::sync::{Arc, Mutex};
++use std::sync::Arc;
+ use std::time::Duration;
  
- use crate::text::kotlin_trim;
- 
-+/// Inputs larger than this use the linear fallback instead of html5ever DOM tree construction
-+/// (which is quadratic in nesting depth).
-+pub const MAX_HTML_PARSE_BYTES: usize = 512 * 1024;
-+/// Maximum estimated open-element nesting depth allowed for full DOM parsing.
-+pub const MAX_HTML_NESTING_DEPTH: usize = 512;
-+/// Maximum depth copied iteratively when expanding `<noscript>` body fragments.
-+const MAX_COPY_SUBTREE_DEPTH: usize = 512;
-+
- /// The `<body>` (or `<frameset>`) of a parsed document, as ksoup's `Document.body()` finds it.
- fn body_of(document: &Html) -> Option<ElementRef<'_>> {
-     document
-@@ -25,20 +35,1471 @@ fn body_of(document: &Html) -> Option<ElementRef<'_>> {
-         .find(|e| matches!(e.value().name(), "body" | "frameset"))
+ use crosspaste_core::dto::pull::{FILE_PULL_PATH, ICON_PULL_PREFIX, PullFileRequest};
+@@ -24,10 +23,6 @@ pub struct PullClientApi {
+     paste_client: Arc<PasteClient>,
+     encrypt_sync: bool,
+     config_manager: Option<Arc<crate::config::ConfigManager>>,
+-    /// Peers that rejected an unencrypted pull with `DECRYPT_FAIL` because their local
+-    /// `enableEncryptSync` requires encrypted transport (Kotlin `#5355`). Cached per peer so
+-    /// subsequent pulls/file chunks skip the plaintext round-trip.
+-    encrypted_peers: Mutex<HashSet<String>>,
  }
  
-+fn is_void_element(name_lower: &str) -> bool {
-+    matches!(
-+        name_lower,
-+        "area"
-+            | "base"
-+            | "br"
-+            | "col"
-+            | "embed"
-+            | "hr"
-+            | "img"
-+            | "input"
-+            | "link"
-+            | "meta"
-+            | "param"
-+            | "source"
-+            | "track"
-+            | "wbr"
-+    )
-+}
-+
-+fn is_raw_text_skip_element(name_lower: &str) -> bool {
-+    matches!(
-+        name_lower,
-+        "script" | "style" | "iframe" | "noembed" | "noframes" | "xmp"
-+    )
-+}
-+
-+fn is_raw_text_scan_element(name_lower: &str) -> bool {
-+    is_raw_text_skip_element(name_lower) || matches!(name_lower, "textarea" | "title")
-+}
-+
-+enum TagScan {
-+    /// `<` was not followed by an ASCII-alphabetic tag name; treat `<` as literal text.
-+    NotATag,
-+    /// A tag name started, but no closing `>` exists before EOF.
-+    Unclosed,
-+    Complete {
-+        next: usize,
-+        name_lower: String,
-+        is_closing: bool,
-+        self_closing: bool,
-+    },
-+}
-+
-+/// Scans a `<...>` tag starting right after `<` (at byte index `start`) while honoring quoted
-+/// attribute values. Requires tag names to start with an ASCII letter so prose such as `<3` is
-+/// never mistaken for markup.
-+fn scan_tag(bytes: &[u8], start: usize) -> TagScan {
-+    let len = bytes.len();
-+    if start >= len {
-+        return TagScan::NotATag;
-+    }
-+    let mut i = start;
-+    let is_closing = bytes[i] == b'/';
-+    if is_closing {
-+        i += 1;
-+    }
-+    let name_start = i;
-+    if i >= len || !bytes[i].is_ascii_alphabetic() {
-+        return TagScan::NotATag;
-+    }
-+    i += 1;
-+    while i < len && (bytes[i].is_ascii_alphanumeric() || bytes[i] == b'-' || bytes[i] == b':') {
-+        i += 1;
-+    }
-+    let Ok(name_raw) = std::str::from_utf8(&bytes[name_start..i]) else {
-+        return TagScan::NotATag;
-+    };
-+    let name_lower = name_raw.to_ascii_lowercase();
-+
-+    let mut quote: Option<u8> = None;
-+    let mut last_non_ws: u8 = 0;
-+    while i < len {
-+        let b = bytes[i];
-+        if let Some(q) = quote {
-+            if b == q {
-+                quote = None;
+ impl PullClientApi {
+@@ -36,7 +31,6 @@ impl PullClientApi {
+             paste_client,
+             encrypt_sync,
+             config_manager: None,
+-            encrypted_peers: Mutex::default(),
+         }
+     }
+ 
+@@ -51,26 +45,44 @@ impl PullClientApi {
+             .map_or(self.encrypt_sync, |m| m.current().sync.enable_encrypt_sync)
+     }
+ 
+-    fn should_encrypt(&self, peer: &str) -> bool {
+-        if self.paste_client.peer_uses_tls(peer) {
+-            return false;
+-        }
+-        self.encrypt_sync() || crate::concurrency::lock(&self.encrypted_peers).contains(peer)
++    fn should_encrypt(&self, peer: &str, use_tls: bool) -> bool {
++        !use_tls && (self.encrypt_sync() || self.paste_client.peer_requires_encrypt_sync(peer))
+     }
+ 
+     fn remember_encrypted_peer(&self, peer: &str) {
+-        crate::concurrency::lock(&self.encrypted_peers).insert(peer.to_owned());
++        self.paste_client.remember_peer_requires_encrypt_sync(peer);
+     }
+ 
+     fn is_decrypt_fail(error: &ClientApiError) -> bool {
+         error.error_code() == Some(Code::DECRYPT_FAIL.code())
+     }
+ 
++    fn resolve_retry_result<T>(
++        &self,
++        peer: &str,
++        first_err: ClientApiError,
++        retry: ClientApiResult<T>,
++    ) -> ClientApiResult<T> {
++        match retry {
++            Ok(value) => {
++                self.remember_encrypted_peer(peer);
++                Ok(value)
 +            }
-+            i += 1;
-+            continue;
-+        }
-+        match b {
-+            b'"' | b'\'' => {
-+                quote = Some(b);
-+                last_non_ws = b;
-+            }
-+            b'>' => {
-+                let self_closing = !is_closing && last_non_ws == b'/';
-+                return TagScan::Complete {
-+                    next: i + 1,
-+                    name_lower,
-+                    is_closing,
-+                    self_closing,
-+                };
-+            }
-+            b if !b.is_ascii_whitespace() => {
-+                last_non_ws = b;
-+            }
-+            _ => {}
-+        }
-+        i += 1;
-+    }
-+    TagScan::Unclosed
-+}
-+
-+/// Finds the byte index right after the matching `</tag_name>` (case-insensitive) starting from `from`.
-+fn find_raw_text_close(bytes: &[u8], from: usize, tag_name_lower: &str) -> usize {
-+    let len = bytes.len();
-+    let tag_bytes = tag_name_lower.as_bytes();
-+    let mut i = from;
-+    while i + 2 + tag_bytes.len() <= len {
-+        if bytes[i] == b'<' && bytes[i + 1] == b'/' {
-+            let candidate_start = i + 2;
-+            let candidate_end = candidate_start + tag_bytes.len();
-+            if bytes[candidate_start..candidate_end].eq_ignore_ascii_case(tag_bytes) {
-+                let mut j = candidate_end;
-+                while j < len && bytes[j].is_ascii_whitespace() {
-+                    j += 1;
++            Err(ClientApiError::EncryptFail) => Err(first_err),
++            Err(err) => {
++                if !Self::is_decrypt_fail(&err) {
++                    self.remember_encrypted_peer(peer);
 +                }
-+                if j < len && (bytes[j] == b'>' || bytes[j] == b'/') {
-+                    while j < len && bytes[j] != b'>' {
-+                        j += 1;
-+                    }
-+                    return (j + 1).min(len);
-+    
++                Err(err)
++            }
++        }
++    }
++
+     async fn send_file_chunk(
+         &self,
+         request: &PullFileRequest,
+         peer: &str,
+-        address: &HostAndPort,
++        url: &str,
+         secure: bool,
+     ) -> ClientApiResult<crate::net::paste_client::PasteResponse> {
+         let target = Target {
+@@ -82,11 +94,7 @@ impl PullClientApi {
+                 .post_json(
+                     request,
+                     Some(target),
+-                    &self.paste_client.peer_url(
+-                        peer,
+-                        address,
+-                        FILE_PULL_PATH.trim_start_matches('/'),
+-                    ),
++                    url,
+                     CHUNK_TIMEOUT,
+                     HeaderMap::new(),
+                     Some(if target.secure {
+@@ -107,15 +115,13 @@ impl PullClientApi {
+         expected_size: usize,
+     ) -> ClientApiResult<Vec<u8>> {
+         let use_tls = self.paste_client.peer_uses_tls(peer);
+-        let encrypted = self.should_encrypt(peer);
+-        let response = match self
+-            .send_file_chunk(request, peer, address, encrypted)
+-            .await
+-        {
++        let url = address.url_for_tls(FILE_PULL_PATH.trim_start_matches('/'), use_tls);
++        let encrypted = self.should_encrypt(peer, use_tls);
++        let response = match self.send_file_chunk(request, peer, &url, encrypted).await {
+             Ok(response) => response,
+             Err(err) if !use_tls && !encrypted && Self::is_decrypt_fail(&err) => {
+-                self.remember_encrypted_peer(peer);
+-                self.send_file_chunk(request, peer, address, true).await?
++                let retry = self.send_file_chunk(request, peer, &url, true).await;
++                self.resolve_retry_result(peer, err, retry)?
+             }
+             Err(err) => return Err(err),
+         };
+@@ -137,33 +143,53 @@ impl PullClientApi {
+         Ok(response.body)
+     }
+ 
+-    pub async fn pull_icon(
++    async fn send_icon_pull(
+         &self,
+-        source: &str,
++        url: Url,
+         peer: &str,
+-        address: &HostAndPort,
+-    ) -> ClientApiResult<Vec<u8>> {
+-        let mut url = Url::parse(&self.paste_client.peer_url(
+-            peer,
+-            address,
+-            ICON_PULL_PREFIX.trim_matches('/'),
+-        ))
+-        .map_err(|error| ClientApiError::with_code(Code::PULL_ICON_TASK_FAIL, error.to_string()))?;
+-        url.path_segments_mut()
+-            .map_err(|()| ClientApiError::with_code(Code::PULL_ICON_TASK_FAIL, "Invalid icon URL"))?
+-            .push(sou
 ```
 
-**File**: `crates/crosspaste-core/src/html_color.rs` (modified, +59/-4)
+**File**: `crates/crosspaste-app/src/net/client_api/push.rs` (modified, +166/-84)
 ```diff
-@@ -23,17 +23,18 @@ use crate::text::{is_kotlin_whitespace, java_is_letter, kotlin_trim};
- /// The background color of the document as an ARGB integer: the body's, else that of its only
- /// content child or main container, else that of an ancestor of the body.
- pub fn get_background_color(html: &str) -> Option<i32> {
-+    if crate::html::should_use_linear_fallback(html) {
-+        return None;
-+    }
-     let opts = ParseOpts {
-         tree_builder: TreeBuilderOpts {
-             scripting_enabled: true,
-             ..Default::default()
-         },
-         ..Default::default()
-     };
--    // html5ever's tree construction is quadratic in the nesting depth of block elements (tens
--    // of thousands of nested `<div>` take seconds), where ksoup's is not. Only a pathological
--    // pasteboard reaches that, but any pasted HTML lands here, so the capture bounds the input
--    // and keeps this off the UI thread.
-+    // `should_use_linear_fallback` guards html5ever's quadratic tree construction against both
-+    // oversized (> 512 KiB) and deeply nested (> 512 open elements) HTML documents.
-     let document = driver::parse_document(HtmlTreeSink::new(Html::new_document()), opts).one(html);
-     let root = document.root_element();
-     // ksoup `body()`: the first `body` or `frameset` child of `html`.
-@@ -368,4 +369,58 @@ mod tests {
-             Some(-65536)
-         );
+@@ -1,8 +1,10 @@
+ //! Kotlin `PushClientApi` for preparing, uploading and completing a file push.
+ 
++use std::future::Future;
+ use std::sync::Arc;
+ use std::time::Duration;
+ 
++use axum::body::Bytes;
+ use crosspaste_core::dto::push::{
+     FILE_PUSH_PATH, ICON_PUSH_PREFIX, PUSH_COMPLETE_PATH, PUSH_PREPARE_PATH, PushCompleteResponse,
+     PushPrepareResponse, headers,
+@@ -50,6 +52,49 @@ impl PushClientApi {
+             .map_or(self.encrypt_sync, |m| m.current().sync.enable_encrypt_sync)
      }
-+
-+    fn run_on_512k_stack<F, R>(f: F) -> R
-+    where
-+        F: FnOnce() -> R + Send + 'static,
-+        R: Send + 'static,
-+    {
-+        std::thread::Builder::new()
-+            .stack_size(512 * 1024)
-+            .spawn(f)
-+            .expect("spawn 512 KiB stack thread")
-+            .join()
-+            .expect("512 KiB stack thread completed without panic or overflow")
+ 
++    fn should_encrypt(&self, peer: &str, use_tls: bool) -> bool {
++        !use_tls && (self.encrypt_sync() || self.paste_client.peer_requires_encrypt_sync(peer))
 +    }
 +
-+    #[test]
-+    fn guards_deep_and_oversized_html_on_512k_stack_without_false_positive_on_svg() {
-+        let within_threshold = format!(
-+            "<body style=\"background-color: #112233\">{}ok{}</body>",
-+            "<div>".repeat(400),
-+            "</div>".repeat(400)
-+        );
-+        let deep_600 = format!(
-+            "<body style=\"background-color: #112233\">{}ok{}</body>",
-+            "<div>".repeat(600),
-+            "</div>".repeat(600)
-+        );
-+        let deep_2000 = format!(
-+            "<body style=\"background-color: #112233\">{}ok{}</body>",
-+            "<div>".repeat(2_000),
-+            "</div>".repeat(2_000)
-+        );
-+        let oversized = format!(
-+            "<body style=\"background-color: #112233\">{}</body>",
-+            "a".repeat(crate::html::MAX_HTML_PARSE_BYTES + 1)
-+        );
-+        let inline_svg = format!(
-+            "<body style=\"background-color: #1E1E1E\"><svg>{}</svg><p>Chart</p></body>",
-+            "<path d=\"M0 0L1 1\"/>".repeat(520)
-+        );
++    fn is_decrypt_fail(error: &ClientApiError) -> bool {
++        error.error_code() == Some(Code::DECRYPT_FAIL.code())
++    }
 +
-+        run_on_512k_stack(move || {
-+            assert_eq!(
-+                get_background_color(&within_threshold),
-+                Some(0xFF11_2233_u32 as i32)
-+            );
-+            assert_eq!(get_background_color(&deep_600), None);
-+            assert_eq!(get_background_color(&deep_2000), None);
-+            assert_eq!(get_background_color(&oversized), None);
-+            assert_eq!(
-+                get_background_color(&inline_svg),
-+                Some(0xFF1E_1E1E_u32 as i32)
-+            );
++    /// Executes a push HTTP call and, if a legacy v3 peer rejects an unencrypted request with
++    /// `DECRYPT_FAIL` because its local `enableEncryptSync` is enabled (`#5355`), retries once
++    /// with encryption and caches the peer on [`PasteClient`].
++    async fn send_with_encrypt_retry<T, F, Fut>(
++        &self,
++        peer: &str,
++        use_tls: bool,
++        mut send: F,
++    ) -> ClientApiResult<T>
++    where
++        F: FnMut(bool) -> Fut,
++        Fut: Future<Output = ClientApiResult<T>>,
++    {
++        let encrypted = self.should_encrypt(peer, use_tls);
++        match send(encrypted).await {
++            Ok(value) => Ok(value),
++            Err(err) if !use_tls && !encrypted && Self::is_decrypt_fail(&err) => {
++                match send(true).await {
++                    Ok(value) => {
++                        self.paste_client.remember_peer_requires_encrypt_sync(peer);
++                        Ok(value)
++                    }
++                    Err(ClientApiError::EncryptFail) => Err(err),
++                    Err(retry_err) => {
++                        if !Self::is_decrypt_fail(&retry_err) {
++                            self.paste_client.remember_peer_requires_encrypt_sync(peer);
++                        }
++                        Err(retry_err)
++                    }
++                }
++            }
++            Err(err) => Err(err),
++        }
++    }
++
+     #[cfg(test)]
+     pub(crate) fn with_chunk_timeout(mut self, timeout: Duration) -> Self {
+         self.chunk_timeout = timeout;
+@@ -82,21 +127,29 @@ impl PushClientApi {
+         {
+             request_headers.insert(RELAY_SEEN_HEADER, value);
+         }
+-        request_json(
+-            self.paste_client
+-                .post_push_json(
+-                    paste,
+-                    self.target(peer),
+-                    &self.paste_client.peer_url(
+-                        peer,
+-                        address,
+-                        PUSH_PREPARE_PATH.trim_start_matches('/'),
+-                    ),
+-                    DEFAULT_TIMEOUT,
+-                    request_headers,
++        let use_tls = self.paste_client.peer_uses_tls(peer);
++        let url = address.url_for_tls(PUSH_PREPARE_PATH.trim_start_matches('/'), use_tls);
++        self.send_with_encrypt_retry(peer, use_tls, |secure| {
++            let headers = request_headers.clone();
++            let url = url.clone();
++            async move {
++                request_json(
++                    self.paste_client
++                        .post_push_json(
++                            paste,
++                            Target {
++                                app_instance_id: peer,
++                                secure,
++                            },
++                            &url,
++                            DEFAULT_TIMEOUT,
++                            headers,
++                        )
++                        .await,
+                 )
+-                .await,
+-        )
++            }
++        })
++        .await
+     }
+ 
+     pub async fn push_chunk(
+@@ -109,22 +162,32 @@ impl PushClientApi {
+     ) -> ClientApiResult<()> {
+         let mut request_headers = session_headers(session)?;
+         request_headers.insert(headers::CHUNK_INDEX, index.into());
+-        request_unit(
+-            self.paste_client
+-                .post_binary(
+-                    bytes,
+-                    "application/octet-stream",
+-                    self.target(peer),
+-                    &self.paste_client.peer_url(
+-                        peer,
+-                        address,
+-                        FILE_PUSH_PATH.trim_start_matches('/'),
+-                    ),
+-                    self.chunk_timeout,
+-                    request_headers,
++        let use_tls = self.paste_client.peer_uses_tls(peer);
++        let url = address.url_for_tls(FILE_PUSH_PATH.trim_start_matches('/'), use_tls);
++        let payload = Bytes::from(bytes);
++        self.send_with_encrypt_retry(peer, use_tls, |secure| {
++            let headers = request_headers.clone();
++            let url = url.clone();
++            let payload = payload.clone();
++            async move {
++                requ
+```
+
+**File**: `crates/crosspaste-app/src/net/paste_client.rs` (modified, +62/-10)
+```diff
+@@ -19,13 +19,15 @@
+ //! caller do; the largest is a 16 MiB file chunk.
+ 
+ use std::borrow::Cow;
+-use std::collections::HashMap;
++use std::collections::{HashMap, HashSet};
+ use std::future::Future;
+ use std::net::{IpAddr, SocketAddr};
+ use std::pin::Pin;
+ use std::sync::{Arc, Mutex};
+ use std::time::Duration;
+ 
++use axum::body::Bytes;
++
+ use crosspaste_core::dto::pull::{FILE_PULL_PATH, ICON_PULL_PREFIX};
+ use crosspaste_core::dto::push::{
+     FILE_PUSH_PATH, ICON_PUSH_PREFIX, PUSH_COMPLETE_PATH, PUSH_PREPARE_PATH,
+@@ -139,6 +141,10 @@ pub struct PasteClient {
+     unpinned_tls_client: reqwest::Client,
+     dns_resolver: Arc<DnsResolverFn>,
+     peer_tls_clients: Mutex<PeerTlsPool>,
++    /// Legacy v3 peers that rejected an unencrypted request with `DECRYPT_FAIL` because their
++    /// local `enableEncryptSync` requires encrypted transport (Kotlin `#5355`). Shared across
++    /// pull, push, and live paste delivery so all routes skip extra plaintext round-trips.
++    encrypted_peers: Mutex<HashSet<String>>,
+ }
+ 
+ impl PasteClient {
+@@ -178,6 +184,7 @@ impl PasteClient {
+                 revision,
+                 clients: HashMap::new(),
+             }),
++            encrypted_peers: Mutex::default(),
+         }
+     }
+ 
+@@ -344,6 +351,18 @@ impl PasteClient {
+         to.url_for_tls(path, self.peer_uses_tls(peer_app_instance_id))
+     }
+ 
++    /// Returns whether `peer_app_instance_id` previously required application-layer encryption on
++    /// a non-TLS v3 transport (`#5355`).
++    pub(crate) fn peer_requires_encrypt_sync(&self, peer_app_instance_id: &str) -> bool {
++        lock(&self.encrypted_peers).contains(peer_app_instance_id)
++    }
++
++    /// Remembers that `peer_app_instance_id` requires application-layer encryption on non-TLS
++    /// transports so subsequent pull, push, and live paste calls skip the plaintext round-trip.
++    pub(crate) fn remember_peer_requires_encrypt_sync(&self, peer_app_instance_id: &str) {
++        lock(&self.encrypted_peers).insert(peer_app_instance_id.to_owned());
++    }
++
+     /// Evicts any pooled pinned-TLS HTTP clients for `peer_app_instance_id` immediately so rotated
+     /// pins never reuse connections opened under a previous server SPKI.
+     pub(crate) fn invalidate_peer_tls_pool(&self, peer_app_instance_id: &str) {
+@@ -508,7 +527,7 @@ impl PasteClient {
+             .timeout(timeout);
+         self.send(
+             request,
+-            Some((json, "application/json")),
++            Some((Bytes::from(json), "application/json")),
+             target,
+             use_tls,
+             response_limit,
+@@ -526,6 +545,28 @@ impl PasteClient {
+         url: &str,
+         timeout: Duration,
+         headers: HeaderMap,
++    ) -> ClientApiResult<PasteResponse> {
++        self.post_binary_bytes(
++            Bytes::from(bytes),
++            content_type,
++            target,
++            url,
++            timeout,
++            headers,
++        )
++        .await
++    }
++
++    /// Reference-counted counterpart to [`Self::post_binary`] so encrypted retry paths can resend
++    /// large file chunks without copying the payload buffer.
++    pub(crate) async fn post_binary_bytes(
++        &self,
++        bytes: Bytes,
++        content_type: &'static str,
++        target: Target<'_>,
++        url: &str,
++        timeout: Duration,
++        headers: HeaderMap,
+     ) -> ClientApiResult<PasteResponse> {
+         let (client, resolved_url, use_tls) = self.select_client_and_url(url, Some(target))?;
+         let request = client
+@@ -558,8 +599,14 @@ impl PasteClient {
+         })?;
+         let client = self.plaintext_client_for_probe(resolved)?;
+         let request = client.post(url).headers(headers).timeout(timeout);
+-        self.send(request, Some((json, "application/json")), None, false, None)
+-            .await
++        self.send(
++            request,
++            Some((Bytes::from(json), "application/json")),
++            None,
++            false,
++            None,
++        )
++        .await
+     }
+ 
+     pub async fn get(
+@@ -1007,7 +1054,7 @@ impl PasteClient {
+     async fn send(
+         &self,
+         mut request: RequestBuilder,
+-        body: Option<(Vec<u8>, &'static str)>,
++        body: Option<(Bytes, &'static str)>,
+         target: Option<Target<'_>>,
+         use_tls: bool,
+         response_limit: Option<usize>,
+@@ -1022,11 +1069,16 @@ impl PasteClient {
+             }
+         }
+         if let Some((bytes, content_type)) = body {
+-            let (body, content_type) = match &processor {
+-                Some(processor) => (processor.encrypt(&bytes), "application/json"),
+-                None => (bytes, content_type),
+-            };
+-            request = request.header(CONTENT_TYPE, content_type).body(body);
++            match &processor {
++                Some(processor) => {
++                    request = request
++                        .header(CONTENT_TYPE, "application/json")
++                        .body(processor.encrypt(&bytes));
++       
+```
+
+**File**: `crates/crosspaste-app/src/net/tls/mod.rs` (modified, +28/-18)
+```diff
+@@ -40,7 +40,7 @@ pub use server_config::build_server_config;
+ 
+ /// Classification of LAN sync routes for transport security enforcement.
+ #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+-enum RoutePolicy {
++pub(crate) enum RoutePolicy {
+     /// Discovery and pre-pairing routes: allowed over plaintext and anonymous/self-signed TLS.
+     PublicDualStack,
+     /// TLS certificate bootstrap routes: TLS only (`426 Upgrade Required` on plaintext).
+@@ -54,7 +54,29 @@ enum RoutePolicy {
+     ProtectedPaired,
+ }
+ 
+-fn classify_route(path: &str) -> RoutePolicy {
++/// Exact paths classified as [`RoutePolicy::ProtectedPaired`]. Exposed to security policy tests
++/// so every protected route is verified exhaustively.
++pub(crate) const PROTECTED_PAIRED_EXACT_PATHS: &[&str] = &[
++    "/sync/heartbeat",
++    "/sync/heartbeat/syncInfo",
++    "/sync/control/challenge",
++    "/sync/control/notifyExit",
++    "/sync/control/notifyRemove",
++    PUSH_PREPARE_PATH,
++    FILE_PUSH_PATH,
++    PUSH_COMPLETE_PATH,
++    "/pull/paste",
++    "/pull/pasteBatch",
++    "/pull/pasteBatchById",
++    FILE_PULL_PATH,
++    "/ws/sync",
++];
++
++/// Path prefixes classified as [`RoutePolicy::ProtectedPaired`].
++pub(crate) const PROTECTED_PAIRED_PREFIXES: &[&str] =
++    &[ENDPOINT_PROOF_PREFIX, ICON_PUSH_PREFIX, ICON_PULL_PREFIX];
++
++pub(crate) fn classify_route(path: &str) -> RoutePolicy {
+     match path {
+         "/sync/telnet"
+         | "/sync/syncInfo"
+@@ -67,22 +89,10 @@ fn classify_route(path: &str) -> RoutePolicy {
+         | "/sync/pairing/v3/cancel" => RoutePolicy::PublicDualStack,
+         TLS_BOOTSTRAP_CHALLENGE_PATH | TLS_BOOTSTRAP_CONFIRM_PATH => RoutePolicy::TlsBootstrapOnly,
+         "/sync/notifyExit" | "/sync/notifyRemove" => RoutePolicy::LegacyUnauthenticatedNotice,
+-        "/sync/heartbeat"
+-        | "/sync/heartbeat/syncInfo"
+-        | "/sync/control/challenge"
+-        | "/sync/control/notifyExit"
+-        | "/sync/control/notifyRemove"
+-        | PUSH_PREPARE_PATH
+-        | FILE_PUSH_PATH
+-        | PUSH_COMPLETE_PATH
+-        | "/pull/paste"
+-        | "/pull/pasteBatch"
+-        | "/pull/pasteBatchById"
+-        | FILE_PULL_PATH
+-        | "/ws/sync" => RoutePolicy::ProtectedPaired,
+-        _ if path.starts_with(ENDPOINT_PROOF_PREFIX)
+-            || path.starts_with(ICON_PUSH_PREFIX)
+-            || path.starts_with(ICON_PULL_PREFIX) =>
++        _ if PROTECTED_PAIRED_EXACT_PATHS.contains(&path)
++            || PROTECTED_PAIRED_PREFIXES
++                .iter()
++                .any(|prefix| path.starts_with(prefix)) =>
+         {
+             RoutePolicy::ProtectedPaired
+         }
+```
+
+**File**: `crates/crosspaste-app/src/net/tls/tests.rs` (modified, +1042/-13)
+```diff
+@@ -155,6 +155,8 @@ struct DualStackServer {
+     server: PasteServer,
+     secure_store: Arc<SecureStore>,
+     sync_manager: Arc<crate::sync::sync_manager::SyncManager>,
++    paste_dao: Arc<SqlPasteDao>,
++    paths: Arc<UserDataPathProvider>,
+     server_spki: SpkiSha256,
+     port: u16,
+     addr: SocketAddr,
+@@ -178,9 +180,10 @@ impl DualStackServer {
+             Arc::new(PasteClient::new(SERVER_ID.into(), secure_store.clone())),
+         ));
+         let (pairing_service, _, _) = service(SERVER_ID, Options::default(), transport);
+-        let sync = crate::routing::sync::test_support::fixture_with_pairing(
++        let sync = crate::routing::sync::test_support::fixture_with_pairing_and_db(
+             SERVER_ID,
+             secure_store.clone(),
++            db.clone(),
+             true,
+             true,
+             pairing_service.acceptance_window().clone(),
+@@ -201,18 +204,21 @@ impl DualStackServer {
+             )
+             .with_encrypt_sync(true),
+         );
+-        let paste = Arc::new(PasteRouting::new(
+-            SERVER_ID.into(),
+-            sync.routing.sync_manager.clone(),
+-            paste_dao.clone(),
+-            8,
+-            Arc::new(PushSessionManager::new(
+-                paste_dao,
+-                paths,
+-                secure_store.secure_key_pair().clone(),
+-                &AppConfig::default(),
+-            )),
+-        ));
++        let paste = Arc::new(
++            PasteRouting::new(
++                SERVER_ID.into(),
++                sync.routing.sync_manager.clone(),
++                paste_dao.clone(),
++                8,
++                Arc::new(PushSessionManager::new(
++                    paste_dao.clone(),
++                    paths.clone(),
++                    secure_store.secure_key_pair().clone(),
++                    &AppConfig::default(),
++                )),
++            )
++            .with_encrypt_sync(true),
++        );
+         let ws_connector = WsClientConnector::new(
+             sync.routing.app_info.clone(),
+             secure_store.clone(),
+@@ -257,6 +263,8 @@ impl DualStackServer {
+             server,
+             secure_store,
+             sync_manager,
++            paste_dao,
++            paths,
+             server_spki,
+             port,
+             addr: SocketAddr::from(([127, 0, 0, 1], port)),
+@@ -1223,3 +1231,1024 @@ async fn upgraded_websocket_holds_connection_permit_until_closed() {
+ 
+     server.stop().await;
+ }
++
++/// Exhaustive table-driven security policy test covering every single `ProtectedPaired` route
++/// classified by `net::tls::classify_route` (both exact paths and path prefixes) under
++/// `enable_encrypt_sync = true`:
++/// 1. Completeness: the table covers 100% of `PROTECTED_PAIRED_EXACT_PATHS` and
++///    `PROTECTED_PAIRED_PREFIXES`.
++/// 2. Ratcheted v4 peer over plaintext -> `426 Upgrade Required` (`UNTRUSTED_IDENTITY`).
++/// 3. Anonymous TLS (no client cert) -> `401 Unauthorized` (`UNTRUSTED_IDENTITY`).
++/// 4. Impersonating mTLS (`PEER_A_ID` cert claiming `PEER_B_ID`) -> `400 NOT_MATCH_APP_INSTANCE_ID`.
++/// 5. Legacy v3 peer over plaintext WITHOUT `secure: 1` -> `400 DECRYPT_FAIL` on all data-plane
++///    and authenticated control routes, ignored on `heartbeat/syncInfo`, rejected on unauthenticated
++///    `/ws/sync`, and allowed on liveness/challenge/proof routes.
++/// 6. Legacy v3 peer over plaintext WITH `secure: 1` (valid ECDH ciphertext) -> accepted (`200`).
++/// 7. Authenticated v4 mTLS peer over HTTPS WITHOUT `secure: 1` -> accepted (`200`, no AES header).
++#[tokio::test]
++async fn protected_paired_routes_security_policy_table() {
++    use std::collections::BTreeSet;
++
++    use crosspaste_core::dto::pull::{FILE_PULL_PATH, ICON_PULL_PREFIX, PullFileRequest};
++    use crosspaste_core::dto::push::{
++        FILE_PUSH_PATH, ICON_PUSH_PREFIX, PUSH_COMPLETE_PATH, PUSH_PREPARE_PATH,
++        PushCompleteResponse, PushPrepareResponse, headers as push_headers,
++    };
++    use crosspaste_core::paste::{
++        FileInfoTree, PasteData, PasteItem, PasteType, create, paste_state,
++    };
++    use crosspaste_storage::paste::SourceIcon;
++
++    use crate::net::sync_api::ENDPOINT_PROOF_PREFIX;
++    use crate::net::tls::{
++        PROTECTED_PAIRED_EXACT_PATHS, PROTECTED_PAIRED_PREFIXES, RoutePolicy, classify_route,
++    };
++
++    #[derive(Clone, Copy)]
++    enum Method {
++        Get,
++        Post,
++        Ws,
++    }
++
++    #[derive(Clone, Copy, PartialEq, Eq)]
++    enum V3PlaintextPolicy {
++        /// Must be rejected with `400 DECRYPT_FAIL` when `enable_encrypt_sync = true`.
++        RejectDecryptFail,
++        /// `POST /sync/heartbeat/syncInfo`: acknowledged with version without mutating peer state.
++        IgnoreSyncInfoMutation,
++        /// Non-confidential liveness/proof/challenge routes allowed over legacy v3 plaintext.
++        AllowPlaintext,
++        /// WebSocket without `authVersion=1` is rejected before upgrade.
++        RejectUnauthenticatedWs,
++    }
++
++    struct RouteCase {
++        
+```
+
+**File**: `crates/crosspaste-app/src/routing/auth.rs` (added, +277/-0)
+```diff
+@@ -0,0 +1,277 @@
++//! Shared channel-authorization extractors for paired LAN sync routes.
++//!
++//! Enforces target identity, `enableEncryptSync` transport confidentiality (reusing
++//! `AuthorizedPull` semantics: mTLS authenticated as `caller`, or `secure: 1` on legacy v3
++//! plaintext transport), and paired peer / direction permissions consistently across pull, paste,
++//! and push endpoints.
++
++use std::sync::Arc;
++use std::time::Duration;
++
++use axum::body::Body;
++use axum::extract::{FromRequestParts, Request};
++use axum::http::HeaderValue;
++use axum::http::request::Parts;
++use axum::response::Response;
++use crosspaste_core::exception::StandardErrorCode;
++use futures_util::StreamExt;
++
++use crate::net::paste_client::{HEADER_SECURE, HEADER_TARGET_APP_INSTANCE_ID};
++use crate::net::plugin::encrypted_http_body::request_ciphertext_limit;
++use crate::net::response::{AppInstanceId, fail_response};
++use crate::net::tls::TransportContext;
++use crate::sync::sync_manager::SyncManager;
++
++/// Maximum time spent draining a rejected unencrypted body from an already-authorized peer/session
++/// before returning `400 DECRYPT_FAIL` so HTTP/1.1 does not trigger TCP RST mid-upload.
++const REJECTED_BODY_DRAIN_TIMEOUT: Duration = Duration::from_secs(2);
++
++/// State interface shared by paired route groups (`PullRouting`, `PasteRouting`).
++pub(crate) trait PairedRoutingState: Send + Sync {
++    fn app_instance_id(&self) -> &str;
++    fn require_encrypt_sync(&self) -> bool;
++    fn sync_manager(&self) -> &SyncManager;
++}
++
++#[derive(Clone, Copy)]
++enum TargetHeaderMode {
++    Required,
++    /// Kotlin `PullClientApi` omits `targetAppInstanceId` on `GET /pull/icon/{source}`; reject
++    /// only when present and mismatched.
++    Optional,
++}
++
++#[derive(Clone, Copy)]
++enum PeerPermission {
++    /// Peer must exist in `SyncManager`; `allow_send`/`allow_receive` is not re-checked
++    /// (used for mid-session push chunks and completion authorized by a session token).
++    PairedOnly,
++    /// Peer must exist and have `allow_send == true`.
++    AllowSend,
++}
++
++/// Drains a rejected plaintext request body in O(1) memory (bounded by the route's ciphertext
++/// limit and [`REJECTED_BODY_DRAIN_TIMEOUT`]) before returning `400 DECRYPT_FAIL`. This prevents
++/// HTTP/1.1 from closing a socket with unread bytes in the kernel receive buffer (which emits TCP
++/// RST and can hide `DECRYPT_FAIL` from large-body clients retrying under `#5355`).
++pub(crate) async fn drain_rejected_body(body: Body, path: &str) {
++    let max_bytes = request_ciphertext_limit(path).max(0) as u64;
++    let mut stream = body.into_data_stream();
++    let mut drained: u64 = 0;
++    let _ = tokio::time::timeout(REJECTED_BODY_DRAIN_TIMEOUT, async {
++        while let Some(frame) = stream.next().await {
++            let Ok(frame) = frame else {
++                break;
++            };
++            drained = drained.saturating_add(frame.len() as u64);
++            if drained > max_bytes {
++                break;
++            }
++        }
++    })
++    .await;
++}
++
++/// Pre-parsed channel authorization context for body-bearing paired POST routes (`POST /sync/paste`,
++/// `POST /sync/file/push`, `POST /sync/icon/push/{source}`). Lets routes drain a rejected
++/// unencrypted body *only* after confirming the caller is an authorized paired peer/session while
++/// still rejecting unauthenticated/invalid requests with zero body reads.
++pub(crate) struct PairedChannelContext {
++    pub peer: String,
++    pub encrypt_satisfied: bool,
++    pub paired: bool,
++    pub allow_receive: bool,
++}
++
++impl<S: PairedRoutingState> FromRequestParts<Arc<S>> for PairedChannelContext {
++    type Rejection = Response;
++
++    async fn from_request_parts(
++        parts: &mut Parts,
++        state: &Arc<S>,
++    ) -> Result<Self, Self::Rejection> {
++        let AppInstanceId(peer) = AppInstanceId::from_request_parts(parts, state).await?;
++        let target_ok = parts
++            .headers
++            .get(HEADER_TARGET_APP_INSTANCE_ID)
++            .and_then(|value| value.to_str().ok())
++            == Some(state.app_instance_id());
++        if !target_ok {
++            return Err(fail_response(StandardErrorCode::NOT_MATCH_APP_INSTANCE_ID));
++        }
++        let encrypt_satisfied =
++            is_encrypt_sync_satisfied(parts, &peer, state.require_encrypt_sync());
++        let (paired, allow_receive) = match state.sync_manager().get_sync_handler(&peer) {
++            Some(handler) => (true, handler.current_sync_runtime_info().allow_receive),
++            None => (false, false),
++        };
++        Ok(Self {
++            peer,
++            encrypt_satisfied,
++            paired,
++            allow_receive,
++        })
++    }
++}
++
++/// Enforces `enableEncryptSync` + paired peer + `allow_receive` for body-bearing receive routes
++/// (`POST /sync/paste`, `POST /sync/icon/push/{source}`), draining the body in O(1) memory before
++/// replying `DECRYPT_FAIL` only when the caller is a paired peer
+```
+
+**File**: `crates/crosspaste-app/src/routing/mod.rs` (modified, +1/-0)
+```diff
+@@ -8,6 +8,7 @@ use tokio::sync::oneshot;
+ 
+ use crate::concurrency::lock;
+ 
++pub(crate) mod auth;
+ pub mod control_challenge_store;
+ pub mod pairing_v3;
+ pub mod paste;
+```
+
+**File**: `crates/crosspaste-app/src/routing/paste/mod.rs` (modified, +35/-18)
+```diff
+@@ -12,11 +12,9 @@ use crosspaste_core::exception::StandardErrorCode;
+ use crosspaste_core::paste::PasteData;
+ use crosspaste_storage::paste::SqlPasteDao;
+ 
+-use crate::net::paste_client::HEADER_TARGET_APP_INSTANCE_ID;
+ use crate::net::plugin::server_encryption::{ReceiveError, receive_body};
+-use crate::net::response::{
+-    AppInstanceId, fail_response, fail_response_with, receive_json, success_response,
+-};
++use crate::net::response::{fail_response, fail_response_with, receive_json, success_response};
++use crate::routing::auth::{PairedChannelContext, PairedRoutingState, enforce_receive_channel};
+ use crate::sync::paste_pull_service::PastePullService;
+ use crate::sync::paste_receive::{bind_peer, non_file_limit_bytes, store_live};
+ use crate::sync::paste_sync_service::{PasteSyncService, RELAY_SEEN_HEADER};
+@@ -29,6 +27,7 @@ pub struct PasteRouting {
+     pub(super) push_sessions: Arc<PushSessionManager>,
+     pub(super) paste_dao: Arc<SqlPasteDao>,
+     max_non_file_bytes: i64,
++    enable_encrypt_sync: bool,
+     config_manager: Option<Arc<crate::config::ConfigManager>>,
+     paste_sync: Option<Arc<PasteSyncService>>,
+     pub(super) file_pull: Option<Arc<PastePullService>>,
+@@ -48,12 +47,18 @@ impl PasteRouting {
+             paste_dao,
+             push_sessions,
+             max_non_file_bytes: non_file_limit_bytes(max_non_file_paste_size),
++            enable_encrypt_sync: false,
+             config_manager: None,
+             paste_sync: None,
+             file_pull: None,
+         }
+     }
+ 
++    pub fn with_encrypt_sync(mut self, enabled: bool) -> Self {
++        self.enable_encrypt_sync = enabled;
++        self
++    }
++
+     pub fn with_config_manager(
+         mut self,
+         config_manager: Arc<crate::config::ConfigManager>,
+@@ -62,6 +67,14 @@ impl PasteRouting {
+         self
+     }
+ 
++    pub(super) fn require_encrypt_sync(&self) -> bool {
++        self.config_manager
++            .as_ref()
++            .map_or(self.enable_encrypt_sync, |m| {
++                m.current().sync.enable_encrypt_sync
++            })
++    }
++
+     fn live_max_non_file_bytes(&self) -> i64 {
+         self.config_manager
+             .as_ref()
+@@ -80,6 +93,20 @@ impl PasteRouting {
+     }
+ }
+ 
++impl PairedRoutingState for PasteRouting {
++    fn app_instance_id(&self) -> &str {
++        &self.app_instance_id
++    }
++
++    fn require_encrypt_sync(&self) -> bool {
++        self.require_encrypt_sync()
++    }
++
++    fn sync_manager(&self) -> &SyncManager {
++        &self.sync_manager
++    }
++}
++
+ pub fn paste_routing(routing: Arc<PasteRouting>) -> Router {
+     Router::new()
+         .route(
+@@ -92,23 +119,13 @@ pub fn paste_routing(routing: Arc<PasteRouting>) -> Router {
+ 
+ async fn sync_paste(
+     State(routing): State<Arc<PasteRouting>>,
+-    AppInstanceId(peer): AppInstanceId,
++    ctx: PairedChannelContext,
+     request: Request,
+ ) -> Response {
+-    let target = request
+-        .headers()
+-        .get(HEADER_TARGET_APP_INSTANCE_ID)
+-        .and_then(|value| value.to_str().ok());
+-    if target != Some(routing.app_instance_id.as_str()) {
+-        return fail_response(StandardErrorCode::NOT_MATCH_APP_INSTANCE_ID);
+-    }
+-    let Some(handler) = routing.sync_manager.get_sync_handler(&peer) else {
+-        return fail_response(StandardErrorCode::NOT_FOUND_APP_INSTANCE_ID);
++    let (peer, request) = match enforce_receive_channel(ctx, request).await {
++        Ok(authorized) => authorized,
++        Err(response) => return response,
+     };
+-    if !handler.current_sync_runtime_info().allow_receive {
+-        return fail_response(StandardErrorCode::SYNC_NOT_ALLOW_RECEIVE_BY_USER);
+-    }
+-
+     let headers = request.headers().clone();
+     let push_mode = headers
+         .get(push_headers::SYNC_MODE)
+```
+
+---
+
+### Incident Patch 2: `648b1204` (2026-12-27)
+**Commit Message**: :memo: add AGENTS.md symlink and document security and utility invariants (#5482)
+
+Add an AGENTS.md -> CLAUDE.md symlink and document durable engineering invariants in CLAUDE.md covering Rust utility crate reuse, protected LAN data-plane route auth and enableEncryptSync (preserving legacy v3 control exceptions), bounded clipboard reads and ImageIO pixel caps, UI-thread serialization for non-blocking account FFI commands, and Cloud API contract alignment.
+
+**File**: `AGENTS.md` (added, +1/-0)
+```diff
+@@ -0,0 +1 @@
++CLAUDE.md
+\ No newline at end of file
+```
+
+**File**: `CLAUDE.md` (modified, +5/-0)
+```diff
+@@ -15,6 +15,11 @@ CrossPaste Desktop — a native Rust core with SwiftUI + AppKit (macOS), WinUI 3
+ - **Keep version-controlled documentation durable and timeless.** Committed docs (`docs/`, `doc/`, `README*.md`, `CLAUDE.md`) exist to help contributors understand the architecture, wire/UI contracts, release process, and usage. Never commit ephemeral AI working notes, task/parity checklists, implementation plans, progress trackers, release-drill playbooks, or dated verification logs to Git; keep them under `/ai/` (gitignored) or outside the repository.
+ - Struct field order is wire order. Do not reorder fields of serialized types.
+ - Port the Kotlin tests that cover logic (not just serialization) as Rust unit tests.
++- **Reuse existing Rust utility modules before writing new helpers.** Legacy Kotlin `com.crosspaste.utils` is archived on `archive/kotlin-v2`; check `crates/crosspaste-core/src/` (`time`, `text`, `file_utils`, `file_name_normalizer`, `codec`, `html`, `rtf`, `net`) and `crates/crosspaste-app/src/` (`striped_mutex`, `concurrency`, `persist`) first.
++- **Enforce pairing credentials and `enableEncryptSync` across protected LAN data-plane routes.** All protected LAN pull, paste, push, icon, and WebSocket routes must verify both a live `SyncHandler` and real pairing credentials (authenticated mTLS peer identity or persisted ECDH public key in `SecureStore`) and enforce `enableEncryptSync` on non-mTLS v3 peers (never trusting a spoofed `secure: 1` header over unauthenticated TLS); legacy v3 control routes under `ProtectedPaired` (heartbeat, endpoint proof, control challenge) retain their documented plaintext compatibility exceptions in the route security matrix. Update the exhaustive route security matrix tests in `crates/crosspaste-app/src/net/tls/tests.rs` whenever adding or modifying a protected route.
++- **Keep clipboard reads and image decoding strictly bounded.** Enforce byte caps before copying native clipboard payloads (`PasteboardReadOptions` and bounded platform readers across macOS, Windows, and Linux), and validate image header pixel counts (`MAX_PIXELS`) before decoding pixels to guard against OOM and decompression bombs.
++- **Serialize non-blocking account FFI commands on the UI thread.** Invoke non-blocking account state/cancellation FFI calls (`account_cancel_pending_sign_in`, `account_reset_page_state`, `account_refresh_page`, `account_begin_sign_in_attempt`, etc.) synchronously on the UI thread across macOS, Windows, and Linux shells so background worker threads cannot reorder UI intent.
++- **Keep Cloud API contracts aligned.** Treat `crosspaste-cloud/docs/openapi.yaml` and `crates/crosspaste-app/src/account/{client,types}.rs` (`https://api.crosspastecloud.com`) as authoritative whenever evolving account or sync endpoints.
+ - **macOS and Windows UI/runtime builds are verified locally, not automatically in CI.** GitHub's macOS and Windows runners are too expensive for automatic per-commit/per-PR runs; the maintainer runs macOS builds on a real Mac and Windows builds/tests on the LAN Windows machine (`win-test`). Never add automatic `push`/`pull_request` macOS or Windows runner jobs to CI (keep any Windows workflow `workflow_dispatch`-only), and never treat their absence as a review blocker. By the same token, verify platform-specific code locally (on this Mac, via `win-test`, or with `cargo check`/`cargo clippy --target <triple> --all-targets`), not by adding an automatic CI job.
+ 
+ ## Commands
+```
+
+---
+
+### Incident Patch 3: `1030a1ea` (2026-12-27)
+**Commit Message**: :bug: track Wayland clipboard echoes in FIFO queue and guard inline read-back (#5480)
+
+Fixes the Linux Wayland clipboard echo tracking and inline read-back race condition ([Desktop P1-10]):
+
+- Replaced single-boolean `awaiting_own_echo` / single `current_own_source_id` echo tracking in `crates/crosspaste-platform/src/linux/wayland.rs` with a bounded FIFO `SelectionEchoTracker` (`VecDeque<PendingOwnEcho>`, `MAX_PENDING_OWN_ECHOES = 32`) tagged with per-write unique internal echo-token MIMEs so external offers with identical public MIMEs never drain pending own echoes, and cleaned up cancelled entries in `on_source_cancelled`.
+- Guarded `handle_read_mime` inline read-back via `ActiveSelection` so memory payloads are served only when the active selection precisely matches both `expected_change_count` and `current_own_source_id`, preventing `source_2` data from ever responding to `source_1` or external selection MIMEs.
+- Propagated `own_write_origin_change_count` from Wayland resyncs through `Pasteboard` / `LinuxPasteboard` to `PasteboardService` so `owner_change_count` and `current_paste_id` rebind cleanly after intervening external events without blocking clipboard queries when no ca
+
+**File**: `crates/crosspaste-app/src/paste/pasteboard_service/mod.rs` (modified, +47/-7)
+```diff
+@@ -96,6 +96,10 @@ pub struct PasteboardService {
+     /// `CurrentPaste`, additionally bound to the clipboard's `change_count` so external copies,
+     /// pre-launch content, or excluded/concealed copies never resolve to a stale history row).
+     current_paste: Arc<Mutex<Option<(i64, i64)>>>,
++    /// `(write_change_count, paste_id)` of CrossPaste's most recent successful `write()`, kept
++    /// across transient intervening external events so a delayed Wayland own-write echo resync can
++    /// rebind `owner_change_count` and `current_paste` to the new monotonic `change_count`.
++    last_own_write: Mutex<Option<(i64, Option<i64>)>>,
+     /// Conflated one-slot queue for incoming remote pastes (Kotlin `Channel.CONFLATED`).
+     remote_write_slot: Mutex<Option<PasteData>>,
+     remote_write_notify: Notify,
+@@ -201,6 +205,7 @@ impl PasteboardService {
+             write_lock: tokio::sync::Mutex::new(()),
+             owner_change_count: Mutex::new(None),
+             current_paste: Arc::new(Mutex::new(None)),
++            last_own_write: Mutex::new(None),
+             remote_write_slot: Mutex::new(None),
+             remote_write_notify: Notify::new(),
+             peer_catalog: None,
+@@ -398,13 +403,28 @@ impl PasteboardService {
+             .current_paste
+             .lock()
+             .unwrap_or_else(|poisoned| poisoned.into_inner());
+-        let (recorded_change_count, paste_id) = recorded?;
+-        let live_change_count = blocking(&self.pasteboard, |p| p.change_count()).await;
+-        if live_change_count == recorded_change_count {
+-            Some(paste_id)
+-        } else {
+-            None
++        let last_own_write = *crate::concurrency::lock(&self.last_own_write);
++        if recorded.is_none() && !matches!(last_own_write, Some((_, Some(_)))) {
++            return None;
++        }
++        let (live_change_count, resynced_origin) = blocking(&self.pasteboard, |p| {
++            let live = p.change_count();
++            let origin = p.own_write_origin_change_count(live);
++            (live, origin)
++        })
++        .await;
++        if let Some((recorded_change_count, paste_id)) = recorded
++            && live_change_count == recorded_change_count
++        {
++            return Some(paste_id);
+         }
++        if let Some(origin_count) = resynced_origin
++            && let Some((write_count, Some(paste_id))) = last_own_write
++            && origin_count == write_count
++        {
++            return Some(paste_id);
++        }
++        None
+     }
+ 
+     /// Writes a single [`PasteItem`] to the clipboard (Kotlin `tryWritePasteboard(pasteItem)`).
+@@ -485,6 +505,8 @@ impl PasteboardService {
+                 *crate::concurrency::lock(&self.owner_change_count) = Some(new_change_count);
+                 *crate::concurrency::lock(&self.current_paste) =
+                     paste_id.map(|id| (new_change_count, id));
++                *crate::concurrency::lock(&self.last_own_write) =
++                    Some((new_change_count, paste_id));
+                 true
+             }
+             None => {
+@@ -632,7 +654,16 @@ impl PasteboardService {
+         let (change, first_change, is_own_write) = {
+             let _guard = self.write_lock.lock().await;
+             let known = self.change_count.load(Ordering::Relaxed);
+-            let change = blocking(&self.pasteboard, move |p| p.change(known)).await;
++            let (change, resynced_origin) = blocking(&self.pasteboard, move |p| {
++                let change = p.change(known);
++                let origin = if change.change_count != known {
++                    p.own_write_origin_change_count(change.change_count)
++                } else {
++                    None
++                };
++                (change, origin)
++            })
++            .await;
+             if change.change_count == known {
+                 return None;
+             }
+@@ -646,8 +677,17 @@ impl PasteboardService {
+ 
+             let is_own_write = {
+                 let mut owner = crate::concurrency::lock(&self.owner_change_count);
++                let last_write = *crate::concurrency::lock(&self.last_own_write);
+                 if *owner == Some(change.change_count) {
+                     true
++                } else if let Some(origin) = resynced_origin
++                    && let Some((write_count, paste_id)) = last_write
++                    && origin == write_count
++                {
++                    *owner = Some(change.change_count);
++                    *crate::concurrency::lock(&self.current_paste) =
++                        paste_id.map(|id| (change.change_count, id));
++                    true
+                 } else {
+                     *owner = None;
+                     let mut current = crate::concurrency::lock(&self.current_paste);
+```
+
+**File**: `crates/crosspaste-app/src/paste/pasteboard_service/tests.rs` (modified, +76/-0)
+```diff
+@@ -122,6 +122,7 @@ struct FakePasteboard {
+ #[derive(Default)]
+ struct FakeState {
+     change_count: i64,
++    own_write_origin_change_count: Option<i64>,
+     remote: Option<RemoteSource>,
+     concealed: bool,
+     from_crosspaste: bool,
+@@ -149,6 +150,18 @@ impl FakePasteboard {
+     fn copy(&self, text: &str) {
+         let mut state = self.state.lock().unwrap();
+         state.change_count += 1;
++        state.own_write_origin_change_count = None;
++        state.contents = Some(PasteboardContents {
++            representations: vec![Representation::Text(text.into())],
 +        });
 +    }
++
++    fn resync_own_write_echo(&self, origin_change_count: i64, text: &str) {
++        let mut state = self.state.lock().unwrap();
++        state.change_count += 1;
++        state.own_write_origin_change_count = Some(origin_change_count);
++        state.from_crosspaste = true;
++        state.concealed = false;
+         state.contents = Some(PasteboardContents {
+             representations: vec![Representation::Text(text.into())],
+         });
+@@ -160,6 +173,15 @@ impl Pasteboard for FakePasteboard {
+         self.state.lock().unwrap().change_count
+     }
+ 
++    fn own_write_origin_change_count(&self, live_change_count: i64) -> Option<i64> {
++        let state = self.state.lock().unwrap();
++        if state.change_count == live_change_count {
++            state.own_write_origin_change_count
++        } else {
++            None
++        }
++    }
++
+     fn change(&self, known: i64) -> PasteboardChange {
+         let mut state = self.state.lock().unwrap();
+         if std::mem::take(&mut state.panic_once) {
+@@ -262,6 +284,7 @@ impl Pasteboard for FakePasteboard {
+             return None;
+         }
+         state.change_count += 1;
++        state.own_write_origin_change_count = None;
+         state.from_crosspaste = local_only;
+         state.concealed = false;
+         state.contents = Some(contents.clone());
+@@ -1056,6 +1079,59 @@ async fn current_paste_id_tracks_live_clipboard_and_clears_on_external_or_skippe
+     assert_eq!(f.service.current_paste_id().await, Some(first_id));
  }
+ 
++#[tokio::test(flavor = "multi_thread")]
++async fn current_paste_id_rebinds_after_intervening_external_event_and_own_echo_resync() {
++    let f = fixture(RECORD_PRE_LAUNCH, r#"["1Password"]"#);
++
++    // Capture a stored history record.
++    f.pasteboard.copy("history-item");
++    assert!(poll(&f, false).await);
++    let history_id = f.dao.get_latest_loaded_paste_data().unwrap().unwrap().id;
++    let history_paste = f.dao.get_loaded_paste_data(history_id).unwrap().unwrap();
++
++    // Write the stored paste back to the clipboard (records write_change_count + history_id).
++    assert!(
++        f.service
++            .try_write_pasteboard(&history_paste, true, None)
++            .await
++    );
++    let write_count = f.pasteboard.change_count();
++    assert_eq!(f.service.current_paste_id().await, Some(history_id));
++    assert!(f.service.is_owner());
++
++    // An already-queued external selection arrives before our Wayland echo; polling clears
++    // ownership and `current_paste` for the intervening external event.
++    {
++        let mut state = f.pasteboard.state.lock().unwrap();
++        state.from_crosspaste = false;
++        state.app = Some("1Password".into());
++    }
++    f.pasteboard.copy("intervening-external");
++    assert!(!poll(&f, false).await);
++    assert_eq!(f.service.current_paste_id().await, None);
++    assert!(!f.service.is_owner());
++
++    // Our delayed Wayland echo arrives and resyncs snapshot metadata under a new monotonic
++    // change_count while carrying `own_write_origin_change_count = Some(write_count)`.
++    f.pasteboard
++        .resync_own_write_echo(write_count, "history-item");
++
++    // Even before the poll wakes up, `current_paste_id` resolves back to `history_id`.
++    assert_eq!(f.service.current_paste_id().await, Some(history_id));
++
++    // Polling observes the resynced own echo as our own write (no duplicate capture), restores
++    // ownership, and rebinds `current_paste` to the new change_count.
++    assert!(!poll(&f, false).await);
++    assert!(f.service.is_owner());
++    assert_eq!(f.service.current_paste_id().await, Some(history_id));
++
++    // A subsequent genuine external copy clears `own_write_origin_change_count` and invalidates
++    // `current_paste_id` again.
++    f.pasteboard.state.lock().unwrap().from_crosspaste = false;
++    f.pasteboard.copy("later-external");
++    assert_eq!(f.service.current_paste_id().await, None);
++}
++
+ #[tokio::test(flavor = "multi_thread")]
+ async fn duplicate_image_copy_keeps_current_paste_id_bound_to_kept_record() {
+     let dir = tempfile::tempdir().unwrap();
 ```
 
-**File**: `crates/crosspaste-ui-core/Cargo.toml` (modified, +1/-0)
+**File**: `crates/crosspaste-platform/src/linux/pasteboard.rs` (modified, +12/-0)
 ```diff
-@@ -12,6 +12,7 @@ crosspaste-app = { path = "../crosspaste-app" }
- crosspaste-core = { path = "../crosspaste-core" }
- crosspaste-crypto = { path = "../crosspaste-crypto" }
- crosspaste-platform = { path = "../crosspaste-platform" }
-+ego-tree = { workspace = true }
- encoding_rs = { workspace = true }
- fluent-bundle = { workspace = true }
- fluent-syntax = { workspace = true }
+@@ -227,6 +227,18 @@ impl Pasteboard for LinuxPasteboard {
+             .change_count()
+     }
+ 
++    fn own_write_origin_change_count(&self, live_change_count: i64) -> Option<i64> {
++        self.maybe_fallback_to_x11();
++        let guard = self.active.read().unwrap_or_else(|e| e.into_inner());
++        let offset = guard.change_count_offset;
++        let live_raw = live_change_count.checked_sub(offset)?;
++        let origin_raw = match &guard.backend {
++            Backend::Wayland(w) => w.own_write_origin_change_count(live_raw)?,
++            Backend::X11(_) => return None,
++        };
++        Some(offset.saturating_add(origin_raw))
++    }
++
+     fn change(&self, known: i64) -> PasteboardChange {
+         self.maybe_fallback_to_x11();
+         let guard = self.active.read().unwrap_or_else(|e| e.into_inner());
 ```
 
-**File**: `crates/crosspaste-ui-core/src/rich_text.rs` (modified, +439/-143)
+**File**: `crates/crosspaste-platform/src/linux/wayland.rs` (modified, +834/-82)
 ```diff
-@@ -5,7 +5,11 @@
- //! byte or UTF-16 offset ranges, avoiding UTF-8 / UTF-16 / scalar-index translation mismatches
- //! across Rust, AppKit (`NSRange`), WinUI, and GTK.
+@@ -4,7 +4,7 @@
+ //! Pure Rust (`wayland-client` without the C `system` feature), so no `libwayland-client`
+ //! development headers are required at build time or runtime.
  
-+use crosspaste_core::html::{
-+    MAX_HTML_PARSE_BYTES, extract_rich_text_plain_fallback, should_use_linear_fallback,
-+};
- use crosspaste_core::paste::color_parser;
-+use ego_tree::iter::Children;
- use html5ever::driver::{self, ParseOpts};
- use html5ever::tendril::TendrilSink;
- use html5ever::tree_builder::TreeBuilderOpts;
-@@ -258,7 +262,12 @@ fn is_paragraph_container(tag: &str) -> bool {
- ///   `<del>`, `<font color>`) and inline CSS (`font-weight`, `font-style`, `text-decoration`,
- ///   `color`, `background-color`) onto [`RichTextStyle`].
- /// - Ignores layout-only CSS properties such as `text-indent` safely without failing.
-+/// - Oversized or deeply nested inputs skip `html5ever` via [`should_use_linear_fallback`] and
-+///   return normalized plain-text paragraphs from [`extract_rich_text_plain_fallback`].
- pub fn parse_html_to_rich_text(html: &str) -> RichTextDocument {
-+    if should_use_linear_fallback(html) {
-+        return rich_text_from_plain_text_fallback(html);
+-use std::collections::HashMap;
++use std::collections::{HashMap, VecDeque};
+ use std::io::{self, Read, Write};
+ use std::os::fd::{AsFd, AsRawFd, FromRawFd, OwnedFd, RawFd};
+ use std::sync::atomic::{AtomicBool, AtomicU64, AtomicUsize, Ordering};
+@@ -44,10 +44,24 @@ const SEND_STALL_TIMEOUT: Duration = Duration::from_secs(10);
+ const CMD_TIMEOUT: Duration = Duration::from_secs(2);
+ const MAX_READ_BYTES: usize = 64 * 1024 * 1024;
+ const MAX_CONCURRENT_SENDS: usize = 32;
++const MAX_PENDING_OWN_ECHOES: usize = 32;
++const WAYLAND_ECHO_TOKEN_MIME_PREFIX: &str = "application/x-crosspaste-wayland-echo-";
++
++fn make_echo_token_mime(seq: u64) -> String {
++    format!(
++        "{WAYLAND_ECHO_TOKEN_MIME_PREFIX}{}-{seq}",
++        std::process::id()
++    )
++}
++
++fn is_echo_token_mime(mime: &str) -> bool {
++    normalize_mime(mime).starts_with(WAYLAND_ECHO_TOKEN_MIME_PREFIX)
++}
+ 
+ #[derive(Debug, Clone, Default)]
+ pub(crate) struct WaylandSnapshotMeta {
+     pub change_count: i64,
++    pub own_write_origin_change_count: Option<i64>,
+     pub from_crosspaste: bool,
+     pub concealed: bool,
+     pub mime_types: Vec<String>,
+@@ -221,6 +235,15 @@ impl WaylandBackend {
+             .change_count
+     }
+ 
++    pub(crate) fn own_write_origin_change_count(&self, live_change_count: i64) -> Option<i64> {
++        let guard = self.meta.lock().unwrap_or_else(|e| e.into_inner());
++        if guard.change_count == live_change_count {
++            guard.own_write_origin_change_count
++        } else {
++            None
++        }
 +    }
-     let opts = ParseOpts {
-         tree_builder: TreeBuilderOpts {
-             // Keep scripting enabled so `<noscript>` is treated consistently as raw omitted data.
-@@ -283,6 +292,14 @@ pub fn parse_html_to_rich_text(html: &str) -> RichTextDocument {
-     builder.finish()
- }
- 
-+fn rich_text_from_plain_text_fallback(html: &str) -> RichTextDocument {
-+    let text = extract_rich_text_plain_fallback(html);
-+    RichTextDocument {
-+        paragraphs: vec![RichTextParagraph::new(vec![RichTextRun::plain(text)])],
++
+     pub(crate) fn change(&self, known: i64) -> PasteboardChange {
+         let guard = self.meta.lock().unwrap_or_else(|e| e.into_inner());
+         if guard.change_count == known {
+@@ -377,7 +400,265 @@ impl ActiveOffer {
+ struct StoredSource {
+     payloads: HashMap<String, Arc<Vec<u8>>>,
+     mime_set: Vec<String>,
++}
++
++#[derive(Debug, Clone, PartialEq, Eq)]
++struct PendingOwnEcho<Id = ObjectId> {
++    source_id: Id,
++    echo_token_mime: String,
++    normalized_mimes: Vec<String>,
+     local_only: bool,
++    write_change_count: i64,
++}
++
++impl<Id> PendingOwnEcho<Id> {
++    fn new(
++        source_id: Id,
++        echo_token_mime: String,
++        mime_set: &[String],
++        local_only: bool,
++        write_change_count: i64,
++    ) -> Self {
++        Self {
++            source_id,
++            echo_token_mime: normalize_mime(&echo_token_mime),
++            normalized_mimes: mime_set.iter().map(|m| normalize_mime(m)).collect(),
++            local_only,
++            write_change_count,
++        }
 +    }
-+    .normalized()
++
++    fn matches_subset_mimes(
++        &self,
++        offered_normalized: &[String],
++        offered_from_crosspaste: bool,
++    ) -> bool {
++        if self.local_only != offered_from_crosspaste {
++            return false;
++        }
++        if self.normalized_mimes.is_empty() {
++            return false;
++        }
++        self.normalized_mimes
++            .iter()
++            .all(|m| offered_normalized.contains(m))
++    }
++
++    fn matches_exact_mimes(
++        &self,
++        offered_normalized: &[String],
++        offered_from_crosspaste: bool,
++    ) -> bool {
++        if !self.matches_subset_mimes(offered_normalized, offered_from_crosspaste) {
++            return false;
++        }
++        offered_normalized
++            .iter()
++            .all(|m| self.normalized_mimes.contains(m))
++    }
 +}
 +
- #[derive(Default)]
- struct DocBuilder {
-     paragraphs: Vec<RichTextParagraph>,
-@@ -300,82 +317,128 @@ struct DocBuilder {
-     current_block_placeholder_br: bool,
- }
- 
-+struct BlockExitState {
-+    is_paragraph_container: bool,
-+    has_no_children: bool,
-+    para_count_before: usize,
-+    had_br_placeholder: bool,
++#[derive(Debug, Clone, PartialEq, Eq)]
++enum ActiveSelection<Id = ObjectId> {
++    Empty,
++    OwnSource { source_id: Id, change_count: i64 },
++    ExternalOffer { offer_id: Id, change_count: i64 },
 +}
 +
-+struct WalkFrame<'a> {
-+    children: Children<'a, Node>,
-+    style: RichTextStyle,
-+    preformatted: bool,
-+    block_exit: Option<BlockExitState>,
++#[derive(Debug, Clone, PartialEq, Eq)]
++enum SelectionEchoOutcome<Id = ObjectId> {
++    OwnEcho {
++        source_id: Id,
++        write_change_count: i64,
++        needs_meta_resync: bool,
++    },
++    External,
 +}
 +
- impl DocBuilder {
--    fn walk_children(&mut self, parent: ElementRef<'_>, style: RichTextStyle, preformatted: bool) {
--        for child in parent.children() {
-+    /// Iteratively walks the DOM subtree using an explicit heap stack (`O(1)` call stack) so
-+    /// deeply nested HTML within [`should_use_linear_fallback`] limits cannot overflow small
-+    /// background-thread stacks (such as macOS GCD's 512 KiB worker queues).
-+    fn walk_children(
++#[derive(Debug, Clone, PartialEq, Eq)]
++enum ReadMimeTarget<'a, Id = ObjectId> {
++    InlineOwn(&'a Id),
++    ExternalOffer(&'a Id),
++    Unavailable,
++}
++
++/// Tracks CrossPaste's in-flight Wayland selection echoes in FIFO order and guards inline
++/// read-back so `handle_read_mime` only serves memory payloads when the active selection matches
++/// `current_own_source_id`.
++struct SelectionEchoTracker<Id = ObjectId> {
++    pending_own_echoes: VecDeque<PendingOwnEcho<Id>>,
++    current_own_source_id: Option<Id>,
++    active_selection: ActiveSelection<Id>,
++}
++
++impl<Id> Default for SelectionEchoTracker<Id> {
++    fn default() -> Self {
++        Self {
++            pending_own_echoes: VecDeque::new(),
++            current_own_source_id: None,
++            active_selection: ActiveSelection::Empty,
++        }
++    }
++}
++
++impl<Id: Clone + PartialEq> SelectionEchoTracker<Id> {
++    fn record_own_write(
 +        &mut self,
-+        root: ElementRef<'_>,
-+        initial_style: RichTextStyle,
-+        initial_pre: bool,
-+    ) {
-+        let mut stack = vec![WalkFrame {
-+            children: root.children(),
-+            style: initial_style,
-+            preformatted: initial_pre,
-+            block_exit: None,
-+        }];
-+
-+        while let Some(frame) = stack.last_mut() {
-+            let Some(child) = frame.children.next() else {
-+                let finished = stack.pop().expect("frame just peeked");
-+                if let Some(exit) = finished.block_exit {
-+                    if self.has_inline_content {
-+                        self.commit_paragraph();
-+                    } else if self.current_block_placeholder_br {
-+                        // `<p><br></p>` or `<div><br></div>` — represents exactly one blank paragraph.
-+                        self.paragraphs.push(RichTextParagraph::default());
-+                        self.current_block_placeholder_br = false;
-+                        self.last_was_br = false;
-+                    } else if exit.is_paragraph_container
-+                        && self.paragraphs.len() == exit.para_count_before
-+                        && exit.has_no_children
-+                    {
-+                        // Explicitly empty `<p></p>` preserves an empty paragraph.
-+                        self.paragraphs.push(RichTextParagraph::default());
-+                    } else {
-+                        self.current_block_placeholder_br = exit.had_br_placeholder;
-+                    }
-+                    self.pending_space = false;
-+                    self.last_was_br = false;
-+                }
-+                continue;
-+            };
-+
-+            let inherited_style = frame.style;
-+            let inherited_pre = frame.preformatted;
-             match child.value() {
-                 Node::Text(text) => {
--                    self.push_text(text, style, preformatted);
-+                    self.push_text(text, inherited_style, inherited_pre);
-                 }
-                 Node::Element(_) => {
-                     let Some(el) = ElementRef::wrap(child) else {
-                         continue;
-                     };
--                    self.walk_element(el, style, preformatted);
-+                    let tag = el.value().name();
-+                    if
++        source_id: Id,
++        echo_token_mime: String,
++        mime_set: &[Strin
 ```
 
-**File**: `docs/rewrite/divergences/capture.md` (modified, +1/-1)
+**File**: `crates/crosspaste-platform/src/pasteboard.rs` (modified, +10/-0)
 ```diff
-@@ -5,7 +5,7 @@ Pasteboard capture, image and file naming, HTML, RTF, color, URL parsing, and se
- - **Pasteboard capture reads the native clipboard, not AWT.** Kotlin sees the pasteboard through the JDK's `DataFlavor` mapping, so some captured values are AWT artifacts rather than pasteboard content; Rust takes the content as `NSPasteboard` gives it. Nine of the 82 capture cases of `kotlin_pasteboard_golden.json` differ, each listed with its reason in `DIVERGENCES` in `crates/crosspaste-app/src/paste/capture_golden_tests.rs` (the test fails if one starts to match): text is decoded by Java's UTF-8 decoder, one U+FFFD for an encoded surrogate where Rust gives three (`text_invalid_sequences`); AWT turns the HTML's `\r\n` into `\n` (`html_crlf`) and cuts it at the first NUL (`html_nul`); Kotlin unwraps a `CF_HTML` header (`Version:...`) and re-serializes the HTML with ksoup, which on macOS Rust keeps as the pasteboard holds it, since `CF_HTML` is a Windows format its reader will unwrap (`html_ms_format`); AWT's file list holds only the first file when it is an image, whereas AppKit lists all copied files (`file_images`, `file_image_and_text_file`); AWT drops a file list (and its URL) naming a missing file and keeps its icon as an image, whereas AppKit lists the file, whose copy fails, leaving the text and URL (`file_missing`); and AWT scales a TIFF by its DPI metadata (4×3 pixels at 1 dpi become 288×216), whereas ImageIO keeps the pixel size (`image_tiff`, `image_html_jpeg_upper`).
- - **Copied image naming reads the clipboard's first HTML representation.** `MacosPasteboard` keeps only the first item's HTML, RTF, URL, and decodable image, and `DesktopImageTypePlugin` reads `contents.html()` across the snapshot rather than an item-scoped flavor group. On a multi-item clipboard where HTML and the image live on different items, Rust uses the first HTML item's `<img>` (or falls back to `{uuid}.png` when that HTML has none).
- - **Uppercase `.WEBP` extensions use the configured WebP encoder.** `DesktopImageHandler::write_image` lowercases the format before choosing the libwebp encoder (lossy quality 75, compressed alpha, sharp YUV); Kotlin's `specialFormatWriteMap["webp"]` lookup is case-sensitive, so `foo.WEBP` falls through to ImageIO's default WebP writer parameters. Both produce WebP files.
--- **HTML longer than 128 KiB gets no background color at capture.** html5ever's tree construction is quadratic in nesting depth (about 0.2 s for 128 KiB of nested `<div>`s, 3 s for 440 KiB), and any copied HTML reaches it, so larger HTML is recorded with a transparent background where Kotlin parses it with ksoup. The bound covers only the background: the search text (and the text `GenerateTextPlugin` derives when the paste has none) still parses the whole HTML, up to `maxNonFilePasteSize` (8 MiB by default), so a pathologically deep document can hold a capture's blocking worker for a long time, never the UI.
-+- **HTML longer than 128 KiB gets no background color at capture, and HTML over 512 KiB or nested deeper than 512 levels uses a linear fallback.** html5ever's tree construction is quadratic in nesting depth (about 0.2 s for 128 KiB of nested `<div>`s, 3 s for 440 KiB), and any copied HTML reaches it, so larger HTML is recorded with a transparent background where Kotlin parses it with ksoup. `crosspaste-core::html::should_use_linear_fallback` is the shared pre-check (512 KiB / 512 open elements via a bounded tracker honoring implicit sibling closure, comments, raw-text elements, and `<svg>`/`<math>` foreign-content breakout rules): `get_html_text` falls back to linear `O(N)` plain-text extraction (skipping explicit/implicit `<head>` metadata while preserving body `<noscript>` and copying `<noscript>` subtrees iteratively up to 512 levels), `first_img_src` returns `None`, `is_single_img_in_body` returns `false`, `html_color::get_background_color` returns `None`, `crosspaste-ui-core::rich_text::parse_html_to_rich_text` returns normalized plain-text paragraphs from `extract_rich_text_plain_fallback` (omitting explicit/implicit `<head>` and editor-omitted subtrees, coalescing block breaks, separating table cells with a space, preserving `<pre>` whitespace, and normalizing CRLF once; while its DOM walker runs iteratively on an explicit heap stack), and `truncate_html_for_preview` checks the guard before passing through short HTML so small deeply nested payloads never bypass depth protection.
- - **A normalized file name never ends in half a surrogate pair.** Kotlin's `FileNameNormalizer` cuts a long base name per UTF-16 unit, counting each surrogate half as one byte (the JDK encodes a lone surrogate as `?`). When the cut falls between the halves of a pair, Kotlin keeps the high surrogate alone; Rust counts the same way but drops the whole character. Only a base name of about 250 UTF-8 bytes or more with a character outside the BMP at the cut is affected.
- - **An undecodable `sourceExclusions` or `sourceExclusionPatterns` excludes
-```
-
----
-
-### Incident Patch 2: `c1ec7e5e` (2026-12-23)
-**Commit Message**: :arrow_up: Update quinn-proto to 0.11.19 for security alerts #35 and #40 (#5431)
-
-Updates quinn (0.11.9 -> 0.11.12) and quinn-proto (0.11.13 -> 0.11.19) in Cargo.lock via cargo update -p quinn.
-
-Although reqwest 0.13.5 only references quinn behind the disabled optional http3 feature, updating Cargo.lock clears open Dependabot high-severity alerts #35 (CVE-2026-31812 / GHSA-6xvm-j4wr-6v98, fixed in 0.11.14) and #40 (GHSA-4w2j-m93h-cj5j, fixed in 0.11.15). quinn-proto 0.11.19 requires MSRV 1.85 (<= workspace rust-version 1.89) and adds chacha20 0.10.2, rand 0.10.5, and rand_pcg 0.10.3 to Cargo.lock.
-
-Verified with cargo fmt --check, cargo clippy --all-targets -- -D warnings, cargo test (1,557 passed, 0 failed, 5 ignored), and CI/check.
-
-**File**: `Cargo.lock` (modified, +41/-11)
-```diff
-@@ -532,6 +532,17 @@ version = "0.2.2"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "f079e83a288787bcd14a6aea84cee5c87a67c5a3e660c30f557a3d24761b3527"
+@@ -188,6 +188,16 @@ pub trait Pasteboard: Send + Sync {
+     /// The change counter alone.
+     fn change_count(&self) -> i64;
  
-+[[package]]
-+name = "chacha20"
-+version = "0.10.2"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "65c35e4b699c7e15ccbe7ee35c005e4fc0a278d22238a2857e6ce2dadeda1b06"
-+dependencies = [
-+ "cfg-if",
-+ "cpufeatures 0.3.1",
-+ "rand_core 0.10.1",
-+]
++    /// When a backend resyncs an in-flight own write after an intervening external selection and
++    /// advances `change_count`, returns the original `change_count` returned by
++    /// [`Pasteboard::write`] for `live_change_count`.
++    ///
++    /// Upper layers use this to rebind ownership and `current_paste_id` to `live_change_count`
++    /// while keeping `change_count` monotonic and rejecting stale external reads.
++    fn own_write_origin_change_count(&self, _live_change_count: i64) -> Option<i64> {
++        None
++    }
 +
- [[package]]
- name = "chardetng"
- version = "0.1.17"
-@@ -1069,7 +1080,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "d045de693cb712d0b22c6a64be5b953f67b3ce00ab5ad3dd5d8b441886ab8e1a"
- dependencies = [
-  "quote",
-- "syn 2.0.119",
-+ "syn 3.0.10",
- ]
+     /// The change counter, with the markers scanned when it differs from `known`.
+     fn change(&self, known: i64) -> PasteboardChange;
  
- [[package]]
-@@ -1706,11 +1717,9 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "899def5c37c4fd7b2664648c28120ecec138e4d395b459e5ca34f9cce2dd77fd"
- dependencies = [
-  "cfg-if",
-- "js-sys",
-  "libc",
-  "r-efi 5.3.0",
-  "wasip2",
-- "wasm-bindgen",
- ]
- 
- [[package]]
-@@ -3130,9 +3139,9 @@ dependencies = [
- 
- [[package]]
- name = "quinn"
--version = "0.11.9"
-+version = "0.11.12"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "b9e20a958963c291dc322d98411f541009df2ced7b5a4f2bd52337638cfccf20"
-+checksum = "4051e23e9185c255a7e33ef59cdbca87a22d359052eecd22fc6b901fb37d9d11"
- dependencies = [
-  "bytes",
-  "cfg_aliases",
-@@ -3150,15 +3159,16 @@ dependencies = [
- 
- [[package]]
- name = "quinn-proto"
--version = "0.11.13"
-+version = "0.11.19"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "f1906b49b0c3bc04b5fe5d86a77925ae6524a19b816ae38ce1e426255f1d8a31"
-+checksum = "0e750cca55fe4f0439a15d0bb529da9651e79993e8e72c61a899a36d462befbe"
- dependencies = [
-  "aws-lc-rs",
-  "bytes",
-- "getrandom 0.3.4",
-+ "getrandom 0.4.3",
-  "lru-slab",
-- "rand",
-+ "rand 0.10.5",
-+ "rand_pcg",
-  "ring",
-  "rustc-hash",
-  "rustls",
-@@ -3215,6 +3225,17 @@ dependencies = [
-  "rand_core 0.9.5",
- ]
- 
-+[[package]]
-+name = "rand"
-+version = "0.10.5"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "c3c39e495a89562f371647a166266ac5e2e5e1734a9961edbf41222eab2697d7"
-+dependencies = [
-+ "chacha20",
-+ "getrandom 0.4.3",
-+ "rand_core 0.10.1",
-+]
-+
- [[package]]
- name = "rand_chacha"
- version = "0.9.0"
-@@ -3240,6 +3261,15 @@ version = "0.10.1"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "63b8176103e19a2643978565ca18b50549f6101881c443590420e4dc998a3c69"
- 
-+[[package]]
-+name = "rand_pcg"
-+version = "0.10.3"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "eb95882a1e14462c69aea9984bb261293ccfe6022ef8de0eda18bd5afb0052df"
-+dependencies = [
-+ "rand_core 0.10.1",
-+]
-+
- [[package]]
- name = "redox_syscall"
- version = "0.5.18"
-@@ -4031,7 +4061,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "32497e9a4c7b38532efcdebeef879707aa9f794296a4f0244f6f69e9bc8574bd"
- dependencies = [
-  "fastrand",
-- "getrandom 0.3.4",
-+ "getrandom 0.4.3",
-  "once_cell",
-  "rustix",
-  "windows-sys 0.61.2",
-@@ -4404,7 +4434,7 @@ dependencies = [
-  "http",
-  "httparse",
-  "log",
-- "rand",
-+ "rand 0.9.5",
-  "sha1",
-  "thiserror 2.0.21",
- ]
-```
-
----
-
-### Incident Patch 3: `cbb5f3db` (2026-12-22)
-**Commit Message**: :bug: Fix Windows Pairing v3 PIN dialog ignoring typed digits (#5425)
-
-Replaces the 1x1 non-hit-testable hidden TextBox in PairingV3DialogController with a full-row chromeless hit-test-visible TextBox (CrossPasteHiddenPinTextBoxStyle) so TextChanged fires reliably on Windows 11 / WinUI 3.
-
-- Add minimal chromeless CrossPasteHiddenPinTextBoxStyle in App.xaml without border, delete button, placeholder, or focused visual-state overrides.
-- Span _hiddenPinInput across the full PIN row (Opacity = 0.0, InputScope = Number, MaxLength = 0, SelectionFlyout/ContextFlyout = null) above the non-hit-testable digit boxes so clicks focus it directly and formatted pastes are sanitized without truncation.
-- Keep selection snapped to the end on GotFocus, FocusPinInput, and PointerReleased (detached on Dispose), delegate FocusActiveModal to FocusPinInput when editable, and handle Escape on _cardHost for the active pairing controller.
-
-**File**: `apps/windows/src/CrossPaste.Windows/App.xaml` (modified, +44/-0)
-```diff
-@@ -219,6 +219,50 @@
-                 </Setter>
-             </Style>
- 
-+            <!-- Minimal chromeless TextBox style for the full-row hidden Pairing v3 PIN input overlay (no border, delete button, placeholder, or focused visual-state overrides). -->
-+            <Style x:Key="CrossPasteHiddenPinTextBoxStyle" TargetType="TextBox">
-+                <Setter Property="Background" Value="Transparent" />
-+                <Setter Property="BorderBrush" Value="Transparent" />
-+                <Setter Property="BorderThickness" Value="0" />
-+                <Setter Property="Padding" Value="0" />
-+                <Setter Property="MinWidth" Value="0" />
-+                <Setter Property="MinHeight" Value="0" />
-+                <Setter Property="IsTabStop" Value="True" />
-+                <Setter Property="HorizontalContentAlignment" Value="Stretch" />
-+                <Setter Property="VerticalContentAlignment" Value="Center" />
-+                <Setter Property="ScrollViewer.HorizontalScrollMode" Value="Auto" />
-+                <Setter Property="ScrollViewer.VerticalScrollMode" Value="Disabled" />
-+                <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Hidden" />
-+                <Setter Property="ScrollViewer.VerticalScrollBarVisibility" Value="Hidden" />
-+                <Setter Property="ScrollViewer.IsDeferredScrollingEnabled" Value="False" />
-+                <Setter Property="UseSystemFocusVisuals" Value="False" />
-+                <Setter Property="Template">
-+                    <Setter.Value>
-+                        <ControlTemplate TargetType="TextBox">
-+                            <Grid Background="Transparent">
-+                                <ScrollViewer
-+                                    x:Name="ContentElement"
-+                                    Margin="0"
-+                                    Padding="{TemplateBinding Padding}"
-+                                    Foreground="{TemplateBinding Foreground}"
-+                                    HorizontalScrollMode="{TemplateBinding ScrollViewer.HorizontalScrollMode}"
-+                                    HorizontalScrollBarVisibility="{TemplateBinding ScrollViewer.HorizontalScrollBarVisibility}"
-+                                    VerticalScrollMode="{TemplateBinding ScrollViewer.VerticalScrollMode}"
-+                                    VerticalScrollBarVisibility="{TemplateBinding ScrollViewer.VerticalScrollBarVisibility}"
-+                                    IsHorizontalRailEnabled="{TemplateBinding ScrollViewer.IsHorizontalRailEnabled}"
-+                                    IsVerticalRailEnabled="{TemplateBinding ScrollViewer.IsVerticalRailEnabled}"
-+                                    IsDeferredScrollingEnabled="{TemplateBinding ScrollViewer.IsDeferredScrollingEnabled}"
-+                                    HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
-+                                    VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
-+                                    IsTabStop="False"
-+                                    AutomationProperties.AccessibilityView="Raw"
-+                                    ZoomMode="Disabled" />
-+                            </Grid>
-+                        </ControlTemplate>
-+                    </Setter.Value>
-+                </Setter>
-+            </Style>
-+
-             <!-- Tag submenu ToggleMenuFlyoutItem: leading color dot flush left, auto-sizing label up to MaxWidth, trailing check. -->
-             <Style x:Key="CrossPasteTagToggleMenuFlyoutItemStyle" TargetType="ToggleMenuFlyoutItem">
-                 <Setter Property="Background" Value="Transparent" />
-```
-
-**File**: `apps/windows/src/CrossPaste.Windows/Views/Overlays/DevicesModalOverlay.cs` (modified, +48/-14)
-```diff
-@@ -134,6 +134,12 @@ public void FocusActiveModal()
-                 return;
-             }
- 
-+            if (_activePairingController is not null && _activePairingController.CanFocusPinInput)
-+            {
-+                _activePairingController.FocusPinInput();
-+                return;
-+            }
-+
-             if (FocusManager.FindFirstFocusableElement(_cardHost) is Control target && target.IsEnabled)
-             {
-                 _ = target.Focus(FocusState.Programmatic);
-@@ -323,10 +329,14 @@ private void OnCardHostPreviewKeyDown(object sender, KeyRoutedEventArgs e)
-             return;
-         }
- 
--        if (e.Key == VirtualKey.Escape && _activePairingController is null)
-+        if (e.Key == VirtualKey.Escape)
-         {
-             e.Handled = true;
--            if (!IsNonPairingDialogBusy)
-+            if (_activePairingController is not null)
-+            {
-+                _activePairingController.CancelPairing();
-+            }
-+            else if (!IsNonPairingDialogBusy)
-             {
-                 _devicesStore.ActiveDialog = null;
-             }
-@@ -985,6 +995,7 @@ private sealed class PairingV3DialogController
-         private readonly Border[] _digitCarets = new Border[DevicesInputValidation.PinLength];
-         private readonly DispatcherTimer _caretBlinkTimer;
-         private readonly TextBox _hiddenPinInput;
-+        private readonly PointerEventHandler _pinPointerReleasedHandler;
-         private readonly TextBlock _errorText;
-         private readonly TextBlock _terminalStateText;
-         private readonly StackPanel _actionsPanel;
-@@ -1122,6 +1133,7 @@ public PairingV3DialogController(
-             var boxesGrid = new Grid
-             {
-                 FlowDirection = FlowDirection.LeftToRight,
-+                IsHitTestVisible = false,
-             };
-             for (var i = 0; i < DevicesInputValidation.PinLength; i++)
-             {
-@@ -1181,17 +1193,22 @@ public PairingV3DialogController(
-                 SyncPinBoxesVisuals();
-             };
- 
-+            var pinInputScope = new InputScope();
-+            pinInputScope.Names.Add(new InputScopeName(InputScopeNameValue.Number));
-+
-             _hiddenPinInput = new TextBox
-             {
--                Width = 1,
--                Height = 1,
--                MinWidth = 1,
--                MinHeight = 1,
--                MaxLength = DevicesInputValidation.PinLength,
--                Opacity = 0.001,
--                IsHitTestVisible = false,
--                HorizontalAlignment = HorizontalAlignment.Left,
--                VerticalAlignment = VerticalAlignment.Top,
-+                Style = Application.Current.Resources["CrossPasteHiddenPinTextBoxStyle"] as Style,
-+                HorizontalAlignment = HorizontalAlignment.Stretch,
-+                VerticalAlignment = VerticalAlignment.Stretch,
-+                Height = TokenViewMetrics.DigitBoxHeight,
-+                MinWidth = 0,
-+                MinHeight = TokenViewMetrics.DigitBoxHeight,
-+                MaxLength = 0,
-+                Opacity = 0.0,
-+                InputScope = pinInputScope,
-+                SelectionFlyout = null,
-+                ContextFlyout = null,
-                 BorderThickness = new Thickness(0),
-                 Padding = new Thickness(0),
-             };
-@@ -1200,6 +1217,7 @@ public PairingV3DialogController(
-                 _pinFocused = true;
-                 _needsAutoFocus = false;
-                 _caretVisible = true;
-+                SnapPinSelectionToEnd();
-                 SyncPinBoxesVisuals();
-             };
-             _hiddenPinInput.LostFocus += (_, _) =>
-@@ -1208,15 +1226,23 @@ public PairingV3DialogController(
-                 _caretVisible = true;
-                 SyncPinBoxesVisuals();
-             };
-+            _pinPointerReleasedHandler = (_, _) =>
-+            {
-+                if (!_disposed && !InputLocked && !IsTerminal)
-+                {
-+                    SnapPinSelectionToEnd();
-+                }
-+            };
-+            _hiddenPinInput.AddHandler(UIElement.PointerReleasedEvent, _pinPointerReleasedHandler, handledEventsToo: true);
-             _hiddenPinInput.TextChanged += OnHiddenPinTextChanged;
-             _hiddenPinInput.KeyDown += OnHiddenPinKeyDown;
- 
-             _pinRowHost = new Grid
-             {
-                 Background = new SolidColorBrush(Colors.Transparent),
-             };
--            _pinRowHost.Children.Add(_hiddenPinInput);
-             _pinRowHost.Children.Add(boxesGrid);
-+            _pinRowHost.Children.Add(_hiddenPinInput);
-             _pinRowHost.Tapped += (_, e) =>
-             {
-                 e.Handled = true;
-@@ -1298,6 +1324,7 @@ public PairingV3DialogController(
-         }
- 
-         public Border Root { get; }
-+        public bool CanFocusPinInput => !_disposed && !InputLocked && !IsTerminal;
- 
-         private PairingSessionViewModel? CurrentSession =>
-             _devicesStore.LatestInitiatorSession(_device.AppInstanceId);
-@@ -1381,6 +140
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5458** (2026-12-24): :construction_worker: Default Windows releases to NativeAot with signed uninstaller and 10-locale MSIX checks (@guiyanakuang)
-- **PR #5457** (2026-12-24): :sparkles: Wire service plugin runtime into UI core, FFI, and native shells (@guiyanakuang)
-- **PR #5456** (2026-12-24): :memo: highlight v3.0.0 native architecture improvements in README files (@guiyanakuang)
-- **PR #5455** (2026-12-24): :sparkles: Add manual workflow to update Microsoft Store listings and screenshots (@guiyanakuang)
-- **PR #5454** (2026-12-24): :sparkles: Support 10 locales in Microsoft Store manifest and release notes (@guiyanakuang)
-- **PR #5451** (2026-12-24): :memo: mark v3.0.0 native architecture as released in README files (@guiyanakuang)
+- **PR #5487** (2026-12-27): :sparkles: Add cloud sync storage v11, pasteUuid wire support, CloudEnvelope v1/v2, and content key store (@guiyanakuang)
+- **PR #5486** (2026-12-27): :hammer: Consolidate sync target planning, remote paste ingest, and DeviceUiModel (@guiyanakuang)
+- **PR #5485** (2026-12-27): :wrench: Ignore local Claude workspace files in .gitignore and .dockerignore (@guiyanakuang)
+- **PR #5484** (2026-12-27): feat: add Stage 4 plugin account bridge and CrossMouse discovery prompts (@guiyanakuang)
+- **PR #5483** (2026-12-27): :bug: harden export/import against symlinks, ZIP bombs, and unbounded lines (@guiyanakuang)
+- **PR #5482** (2026-12-27): :memo: add AGENTS.md symlink and document security and utility invariants (@guiyanakuang)
 
 ---
 
@@ -3122,31 +3718,87 @@ Replaces the 1x1 non-hit-testable hidden TextBox in PairingV3DialogController wi
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. :bug: Prevent stack overflow and quadratic parsing on deeply nested HTML
+## X. :bug: enforce enableEncryptSync across all paired sync routes with client retry
 
 **RULE**:
-When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in CrossPaste/crosspaste-desktop. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/crosspaste-app/src/net/client_api/pull.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in CrossPaste/crosspaste-desktop. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `89e55e06`: :bug: Prevent stack overflow and quadratic parsing on deeply nested HTML. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `cb6f2695`: :bug: enforce enableEncryptSync across all paired sync routes with client retry. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/crosspaste-app/src/net/client_api/pull.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
- "ego-tree",
+use std::sync::Arc;
+    fn should_encrypt(&self, peer: &str, use_tls: bool) -> bool {
+        !use_tls && (self.encrypt_sync() || self.paste_client.peer_requires_encrypt_sync(peer))
+        self.paste_client.remember_peer_requires_encrypt_sync(peer);
+    fn resolve_retry_result<T>(
+        &self,
+        peer: &str,
+        first_err: ClientApiError,
+        retry: ClientApiResult<T>,
+    ) -> ClientApiResult<T> {
+        match retry {
+            Ok(value) => {
+                self.remember_encrypted_peer(peer);
+                Ok(value)
+            }
+            Err(ClientApiError::EncryptFail) => Err(first_err),
+            Err(err) => {
+                if !Self::is_decrypt_fail(&err) {
+                    self.remember_encrypted_peer(peer);
+                }
+                Err(err)
+            }
+        }
+    }
+
+        url: &str,
+                    url,
+        let url = address.url_for_tls(FILE_PULL_PATH.trim_start_matches('/'), use_tls);
+        let encrypted = self.should_encrypt(peer, use_tls);
+        let response = match self.send_file_chunk(request, peer, &url, encrypted).await {
+                let retry = self.send_file_chunk(request, peer, &url, true).await;
+      
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+use std::collections::HashSet;
+use std::sync::{Arc, Mutex};
+    /// Peers that rejected an unencrypted pull with `DECRYPT_FAIL` because their local
+    /// `enableEncryptSync` requires encrypted transport (Kotlin `#5355`). Cached per peer so
+    /// subsequent pulls/file chunks skip the plaintext round-trip.
+    encrypted_peers: Mutex<HashSet<String>>,
+            encrypted_peers: Mutex::default(),
+    fn should_encrypt(&self, peer: &str) -> bool {
+        if self.paste_client.peer_uses_tls(peer) {
+            return false;
+        }
+        self.encrypt_sync() || crate::concurrency::lock(&self.encrypted_peers).contains(peer)
+        crate::concurrency::lock(&self.encrypted_peers).insert(peer.to_owned());
+        address: &HostAndPort,
+                    &self.paste_client.peer_url(
+                        peer,
+                        address,
+                        FILE_PULL_PATH.trim_start_matches('/'),
+                    ),
+        let encrypted = self.should_encrypt(peer);
+        let response = match self
+            .send_file_chunk(request, peer, address, encrypted)
+            .await
+        {
+                self.remember_encrypted_peer(peer);
+                self.send
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `89e55e06` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `cb6f2695` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

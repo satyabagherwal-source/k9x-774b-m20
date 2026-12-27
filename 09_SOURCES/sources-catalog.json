@@ -465,8 +465,8 @@
     "sourceUrl": "https://huggingface.co/Phocinae/Phocinae-Largha-150M-v1",
     "sourceVersion": "hf-phocinae-phocinae-largha-150m-v1",
     "license": "Open-Source",
-    "contentHash": "199cbd326eacc2764d730961b540731946a2130085becd5a543f67f479c20124",
-    "lastHarvestedAt": "2026-12-25T00:07:37.243Z",
+    "contentHash": "203e7839cd3f90841f539a93d74ae2fe5f32d2ea49f6b11752675a5a08f1fd84",
+    "lastHarvestedAt": "2026-12-27T23:51:53.130Z",
     "learningId": "learn-huggingface-phocinae-phocinae-largha-150m-v1"
   },
   "hf-comfy-org-qwen-image-2.1": {
@@ -7473,10 +7473,10 @@
     "repository": "pamburus/hl",
     "platform": "github",
     "sourceUrl": "https://github.com/pamburus/hl",
-    "sourceVersion": "c07da35f",
+    "sourceVersion": "68c35036",
     "license": "MIT",
-    "contentHash": "772634e36d815980636e80b4e2ce128d436c3d1c3a757956df90523001f45d01",
-    "lastHarvestedAt": "2026-12-25T01:53:19.458Z",
+    "contentHash": "b9f893f00fbcd6ac1aa5d060db127bca522525e94a1945d0909931a2426d8762",
+    "lastHarvestedAt": "2026-12-27T23:51:56.075Z",
     "learningId": "learn-github-pamburus-hl"
   },
   "linkwarden-linkwarden": {
@@ -7603,10 +7603,10 @@
     "repository": "CrossPaste/crosspaste-desktop",
     "platform": "github",
     "sourceUrl": "https://github.com/CrossPaste/crosspaste-desktop",
-    "sourceVersion": "482a5e23",
+    "sourceVersion": "7fe2bbd4",
     "license": "AGPL-3.0",
-    "contentHash": "77133128f87f9facf1cbfc1895abe619fda3183a273aab6d42a9e6a787ecd90c",
-    "lastHarvestedAt": "2026-12-25T00:23:26.179Z",
+    "contentHash": "2f72329ed7a49f74ae0a0001af413c6eb39428af3e049ee45a9cb0324d39aeb7",
+    "lastHarvestedAt": "2026-12-27T23:52:01.773Z",
     "learningId": "learn-github-crosspaste-crosspaste-desktop"
   },
   "infiniflow-infinity": {

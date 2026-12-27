@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-27T23:33:24.715Z",
+  "last_updated": "2026-12-27T23:52:15.558Z",
   "directives": [
     {
       "id": "CD-001",
@@ -197012,6 +197012,48 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-27",
       "domain_letter": "H"
+    },
+    {
+      "id": "CD-5XP1",
+      "directive_title": "close the gaps of the merge queue before its status is required",
+      "source_repo": "pamburus/hl",
+      "source_commit": "68c35036",
+      "staged_file": "11_INBOX/candidate-directives/CD-5XP1-close-the-gaps-of-the-merge-queue-before-its-status-is-required.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-27",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-6CAT",
+      "directive_title": ":bug: enforce enableEncryptSync across all paired sync routes with client retry",
+      "source_repo": "crosspaste-crosspaste-desktop-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-6CAT-bug-enforce-enableencryptsync-across-all-paired-sync-routes-with-client-retry.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-27",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-69OX",
+      "directive_title": "ci: close the gaps of the merge queue before its status is required",
+      "source_repo": "pamburus-hl-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-69OX-ci-close-the-gaps-of-the-merge-queue-before-its-status-is-required.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-27",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-174ECC",
+      "directive_title": ":bug: enforce enableEncryptSync across all paired sync routes with client retry",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "crosspaste-crosspaste-desktop",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-174ECC--bug-enforce-enableencryptsync-across-al.md",
+      "staged_date": "2026-12-27"
     }
   ]
 }

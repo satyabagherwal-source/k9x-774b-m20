@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-27T23:32:36.350Z",
+  "last_updated": "2026-12-27T23:52:01.786Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1835,14 +1835,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-phocinae-phocinae-largha-150m-v1",
-      "content_hash": "199cbd326eacc2764d730961b540731946a2130085becd5a543f67f479c20124",
-      "verified_at": "2026-12-25T00:07:37.252Z",
+      "content_hash": "203e7839cd3f90841f539a93d74ae2fe5f32d2ea49f6b11752675a5a08f1fd84",
+      "verified_at": "2026-12-27T23:51:53.142Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-25T00:07:37.252Z"
+      "last_updated": "2026-12-27T23:51:53.142Z"
     },
     "microsoft/FrogNano-4B-2609": {
       "repository": "microsoft/FrogNano-4B-2609",
@@ -11256,14 +11256,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-pamburus-hl",
-      "content_hash": "772634e36d815980636e80b4e2ce128d436c3d1c3a757956df90523001f45d01",
-      "verified_at": "2026-12-25T01:53:19.470Z",
+      "content_hash": "b9f893f00fbcd6ac1aa5d060db127bca522525e94a1945d0909931a2426d8762",
+      "verified_at": "2026-12-27T23:51:56.087Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-25T01:53:19.470Z"
+      "last_updated": "2026-12-27T23:51:56.087Z"
     },
     "linkwarden/linkwarden": {
       "repository": "linkwarden/linkwarden",
@@ -11451,14 +11451,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-crosspaste-crosspaste-desktop",
-      "content_hash": "77133128f87f9facf1cbfc1895abe619fda3183a273aab6d42a9e6a787ecd90c",
-      "verified_at": "2026-12-25T00:23:26.191Z",
+      "content_hash": "2f72329ed7a49f74ae0a0001af413c6eb39428af3e049ee45a9cb0324d39aeb7",
+      "verified_at": "2026-12-27T23:52:01.785Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-25T00:23:26.191Z"
+      "last_updated": "2026-12-27T23:52:01.785Z"
     },
     "infiniflow/infinity": {
       "repository": "infiniflow/infinity",

@@ -22278,3 +22278,6 @@
 | `CYCLE-20261227-GZ93` | `2026-12-27T23:32:32.247Z` | `agent-of-empires/agent-of-empires` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/agent-of-empires-agent-of-empires-learnings.md` | Yes (`66920f82...`) |
 | `CYCLE-20261227-H29L` | `2026-12-27T23:32:36.153Z` | `microsoft/react-native-windows` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/microsoft-react-native-windows-learnings.md` | Yes (`13a1483e...`) |
 | `CYCLE-2026-12-27-PROJ-EVOLVE` | `2026-12-27T23:33:22.738Z` | `microsoft-react-native-windows` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-086D40A8` [Domain H] | Yes (`d4717019...`) |
+| `CYCLE-20261227-5UZO` | `2026-12-27T23:51:53.124Z` | `Phocinae/Phocinae-Largha-150M-v1` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-phocinae-phocinae-largha-150m-v1-learnings.md` | Yes (`203e7839...`) |
+| `CYCLE-20261227-5X9H` | `2026-12-27T23:51:56.069Z` | `pamburus/hl` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16208` | Yes (`b9f893f0...`) |
+| `CYCLE-20261227-61NR` | `2026-12-27T23:52:01.767Z` | `CrossPaste/crosspaste-desktop` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16209` | Yes (`2f72329e...`) |

@@ -77,8 +77,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-27T23:32:41.349Z",
-    "lastVerified": "2026-12-27T23:32:41.349Z",
+    "lastChecked": "2026-12-27T23:52:06.524Z",
+    "lastVerified": "2026-12-27T23:52:06.524Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -125,24 +125,24 @@
   "microsoft-security-101": {
     "name": "Security-101",
     "officialUrl": "https://github.com/microsoft/Security-101",
-    "lastChecked": "2026-12-27T12:57:42.018Z",
+    "lastChecked": "2026-12-27T23:51:59.387Z",
     "revisionIdentifier": "c0b437cb",
-    "lastVerified": "2026-12-27T12:57:42.018Z"
+    "lastVerified": "2026-12-27T23:51:59.387Z"
   },
   "meilisearch-meilisearch": {
     "name": "meilisearch",
     "officialUrl": "https://github.com/meilisearch/meilisearch",
-    "lastChecked": "2026-12-26T07:36:32.283Z",
+    "lastChecked": "2026-12-27T23:52:01.685Z",
     "revisionIdentifier": "0c7f8f47",
-    "lastVerified": "2026-12-26T07:36:32.283Z"
+    "lastVerified": "2026-12-27T23:52:01.685Z"
   },
   "dathere-qsv": {
     "name": "qsv",
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-27T22:41:28.065Z",
-    "lastVerified": "2026-12-27T22:41:28.065Z",
+    "lastChecked": "2026-12-27T23:52:04.643Z",
+    "lastVerified": "2026-12-27T23:52:04.643Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -832,9 +832,9 @@
   "flux-iac-tofu-controller": {
     "name": "tofu-controller",
     "officialUrl": "https://github.com/flux-iac/tofu-controller",
-    "lastChecked": "2026-12-26T12:08:19.686Z",
+    "lastChecked": "2026-12-27T23:51:56.901Z",
     "revisionIdentifier": "35544ff7",
-    "lastVerified": "2026-12-26T12:08:19.686Z"
+    "lastVerified": "2026-12-27T23:51:56.901Z"
   },
   "mimblewimble-grin": {
     "name": "grin",
@@ -6910,6 +6910,57 @@
     "contentHash": "13a1483e0d235cc8a6bb35e27697eff0055a9b31c5a24071b41d26049a35e9f0",
     "promotedRulesCount": 0,
     "recentFixesCount": 1,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "pamburus-hl": {
+    "name": "pamburus/hl",
+    "officialUrl": "https://github.com/pamburus/hl",
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-27T23:51:53.369Z",
+    "lastVerified": "2026-12-27T23:51:53.369Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-pamburus-hl",
+    "contentHash": "b9f893f00fbcd6ac1aa5d060db127bca522525e94a1945d0909931a2426d8762",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 2,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-phocinae-phocinae-largha-150m-v1": {
+    "name": "Phocinae/Phocinae-Largha-150M-v1",
+    "officialUrl": "https://huggingface.co/Phocinae/Phocinae-Largha-150M-v1",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-27T23:51:51.787Z",
+    "lastVerified": "2026-12-27T23:51:51.787Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-phocinae-phocinae-largha-150m-v1",
+    "contentHash": "203e7839cd3f90841f539a93d74ae2fe5f32d2ea49f6b11752675a5a08f1fd84",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "crosspaste-crosspaste-desktop": {
+    "name": "CrossPaste/crosspaste-desktop",
+    "officialUrl": "https://github.com/CrossPaste/crosspaste-desktop",
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-27T23:51:59.252Z",
+    "lastVerified": "2026-12-27T23:51:59.252Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-crosspaste-crosspaste-desktop",
+    "contentHash": "2f72329ed7a49f74ae0a0001af413c6eb39428af3e049ee45a9cb0324d39aeb7",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 15,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"

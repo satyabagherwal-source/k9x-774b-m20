@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-27T23:33:25.259Z",
-  "total_records": 4914,
+  "last_updated": "2026-12-27T23:52:16.021Z",
+  "total_records": 4916,
   "domains": {
     "A": {
       "total": 62,
@@ -2711,7 +2711,7 @@
       ]
     },
     "H": {
-      "total": 1336,
+      "total": 1338,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -4048,7 +4048,9 @@
         "domain_intelligence-technical-construction-intelligence-hf-sc117-qwen3-8-flash-next-gsq-rco-ablitera",
         "domain_intelligence-technical-construction-intelligence-oblador-react-native-vector-icons-core-invar",
         "domain_intelligence-technical-construction-intelligence-oblador-react-native-vector-icons-learnings-",
-        "DOM-H-086D40A8"
+        "DOM-H-086D40A8",
+        "domain_intelligence-technical-construction-intelligence-pamburus-hl-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-pamburus-hl-learnings-core-invariants"
       ]
     },
     "I": {
@@ -20757,8 +20759,8 @@
       "title": "Research & Knowledge Intelligence: Phocinae/Phocinae-Largha-150M-v1 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-phocinae-phocinae-largha-150m-v1-research-knowledge-intelligence-phocinae-pho.md",
       "repository": "Phocinae/Phocinae-Largha-150M-v1",
-      "content_hash": "a56a6d70f58d71f2fb1ce27feebe6564ff18da0c01662b1cbb3b3f28d06c711c",
-      "created_at": "2026-12-25T00:07:37.697Z"
+      "content_hash": "7ec6623f134e82f2fd025fe327eb7faba0fdc20b15efcd0118a9f4418acc674d",
+      "created_at": "2026-12-27T23:51:53.721Z"
     },
     "domain_intelligence-quality-verification-intelligence-automattic-harper-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-automattic-harper-core-invariants",
@@ -20844,8 +20846,8 @@
       "title": "Research & Knowledge Intelligence: hf-phocinae-phocinae-largha-150m-v1-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-phocinae-phocinae-largha-150m-v1-learnings-research-knowledge-intelligence-hf.md",
       "repository": "hf-phocinae-phocinae-largha-150m-v1-learnings",
-      "content_hash": "ba3596b64df71cadaba41f9a76e748ce6e6c00b0d55785ab82ddc89e7106bd09",
-      "created_at": "2026-12-25T00:07:57.314Z"
+      "content_hash": "735fc0d49599f87ecd8e182c797bc7adf1861331f0457afcca430be4ac01c665",
+      "created_at": "2026-12-27T23:52:14.113Z"
     },
     "domain_intelligence-content-information-intelligence-kotest-kotest-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-kotest-kotest-learnings-core-invariants",
@@ -33158,8 +33160,8 @@
       "title": "Architecture Intelligence: CrossPaste/crosspaste-desktop Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-crosspaste-crosspaste-desktop-architecture-intelligence-crosspaste-crosspaste-de.md",
       "repository": "CrossPaste/crosspaste-desktop",
-      "content_hash": "3c9400848b1430bccee97e9664574deea8a16468f3cef09e8433e8a7e8997062",
-      "created_at": "2026-12-25T00:23:27.239Z"
+      "content_hash": "a0035ad297565994036e75ca001c75570fd5322f74fa189bb6c68ed1daedbf7f",
+      "created_at": "2026-12-27T23:52:02.784Z"
     },
     "domain_intelligence-design-intelligence-baai-bge-m3-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-baai-bge-m3-core-invariants",
@@ -33321,8 +33323,8 @@
       "title": "Architecture Intelligence: crosspaste-crosspaste-desktop-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-crosspaste-crosspaste-desktop-learnings-architecture-intelligence-crosspaste-cro.md",
       "repository": "crosspaste-crosspaste-desktop-learnings",
-      "content_hash": "23ae16dc8b51901ff49df91634247dacfa25bdd3c944d666bbeb2fbf4680b07b",
-      "created_at": "2026-12-25T00:23:33.605Z"
+      "content_hash": "4a1053a7eba9c8e4bcf9b6687bae67fd222bebe0f4219a5c8bae3fb059525acd",
+      "created_at": "2026-12-27T23:52:16.021Z"
     },
     "domain_intelligence-design-intelligence-qwen-qwen3-0-6b-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-qwen-qwen3-0-6b-core-invariants",
@@ -89473,6 +89475,24 @@
       "confidence": 0.86,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-27T23:33:22.654Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-pamburus-hl-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-pamburus-hl-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: pamburus/hl Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-pamburus-hl-technical-construction-intelligence-pamburus-hl-core-invariants.md",
+      "repository": "pamburus/hl",
+      "content_hash": "fd4eafaeed21a45ff8a003e83352d805918e4a09845b85f3bf2c1ecf1e27c5cb",
+      "created_at": "2026-12-27T23:51:57.131Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-pamburus-hl-learnings-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-pamburus-hl-learnings-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: pamburus-hl-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-pamburus-hl-learnings-technical-construction-intelligence-pamburus-hl-learnings-.md",
+      "repository": "pamburus-hl-learnings",
+      "content_hash": "29a45e4c5c763f71a8f41e4b62bc9becfb7878bff3f049dff61649a5aa4351e6",
+      "created_at": "2026-12-27T23:52:12.663Z"
     }
   }
 }
