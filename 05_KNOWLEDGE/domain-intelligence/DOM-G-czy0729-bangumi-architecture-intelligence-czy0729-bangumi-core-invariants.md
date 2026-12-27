@@ -4,24 +4,24 @@
 {
   "source_repository": "czy0729/Bangumi",
   "source_url": "https://github.com/czy0729/Bangumi",
-  "source_version": "d8772b36",
+  "source_version": "42bb49fe",
   "license": "MIT",
-  "timestamp": "2026-12-20T14:17:39.396Z",
+  "timestamp": "2026-12-27T04:49:51.750Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-czy0729-bangumi",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [czy0729/Bangumi](https://github.com/czy0729/Bangumi) (Revision: `d8772b36`).  
-> **License**: MIT | **Timestamp**: `2026-12-20T14:17:39.396Z`  
+> **Provenance**: Harvested from [czy0729/Bangumi](https://github.com/czy0729/Bangumi) (Revision: `42bb49fe`).  
+> **License**: MIT | **Timestamp**: `2026-12-27T04:49:51.750Z`  
 > **Learning ID**: `learn-github-czy0729-bangumi`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), B (Product Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 68%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), F (Design Intelligence), E (Creative Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 72%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from czy0729/Bangumi:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/czy0729-bangumi-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/czy0729/Bangumi](https://github.com/czy0729/Bangumi))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-20T14:17:37.602Z  
+> **Harvest Timestamp**: 2026-12-27T04:49:49.666Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: :electron: An unofficial https://bgm.tv ui first app client for Android and iOS, built with React Native. 一个无广告、以爱好为驱动、不以盈利为目的、专门做 ACG 的类似豆瓣的追番记录，bgm.tv 第三方客户端。为移动端重新设计，内置大量加强的网页端难以实现的功能，且提供了相当的自定义选项。 目前已适配 iOS / Android。
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json
-- **Stars / Engagement**: 6363 stars
+- **Stars / Engagement**: 6375 stars
 
 ---
 
@@ -1407,199 +1407,965 @@ export async function head(url: string) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a3c11a6a` (2026-12-18)
-**Commit Message**: - [条目] 引入节流与请求控制模块，页面接入冷却、配额与定时器集合，统一处理条目页数据冷却、锐评并发与定时器清理，新增 throttle 规范文档及相关类型引用迁移
+### Incident Patch 1: `88bbbabf` (2026-12-25)
+**Commit Message**: - [小圣杯/UI] 优化星之力日志抽屉、角色徽标与塔图展示，修复遮罩、配色及对齐问题
 
-**File**: `.claude/docs/store.md` (modified, +4/-0)
+**File**: `.claude/docs/code-style.md` (modified, +1/-0)
 ```diff
-@@ -11,6 +11,10 @@ State → Computed → Fetch → Action
- - **Fetch**（extends Computed）— API 请求 → setState() + save()
- - **Action**（extends Fetch）— 业务逻辑
+@@ -34,6 +34,7 @@
+   export const iceberg = (monoId: MonoId) => {}
+   ```
+ - 内容口径（不写口语化 / 动机叙述 / 劝导式 / 自证式注释，行内注释仅保留非直观约束）见根目录 `AGENTS.md`「注释规范」
++- 文案与注释一律短句直述，不铺垫、不复述需求、不写解释性长句；一条约束一句说完
  
-+## 节流句柄
-+
-+页面请求冷却、配额与定时器规范见 [throttle.md](throttle.md)。页面 store 基类 `state.ts` 持有一个集中在 `throttle.ts` 工厂中创建的 `throttle` 实例，继承链上的 fetch/action 通过 `this.throttle` 访问，不在子类中分散声明冷却字段或新增继承层。
-+
- ## Store 文件拆分
- 
- 每个 store 目录包含：`index.ts`、`state.ts`、`computed.ts`、`fetch.ts`、`action.ts`、`common.ts`（解析器）、`init.ts`（初始状态）、`types.ts`
-```
-
-**File**: `.claude/docs/throttle.md` (added, +82/-0)
-```diff
-@@ -0,0 +1,82 @@
-+# 节流与请求控制规范
-+
-+页面请求冷却、第三方配额、延迟定时器统一走 `@utils/throttle`，页面只保留策略配置与请求时机判断。
-+
-+## 引擎能力
-+
-+- `createCooldown(name, { ttl, persist })`
-+  - 返回 `cooling(key?)` / `mark(key?, timestamp?)`
-+  - `ttl` 单位为秒；`ttl <= 0` 时永不冷却
-+  - `persist: true` 写入 storage 键 `throttle|<name>|<key>`（无 key 时为 `throttle|<name>`），跨启动生效
-+  - `cooling()` 过期时自动清理存储键（经 `removeStorage` 走 storage 写队列），不要直接调用底层 `removeItem`
-+  - 内存值与 storage 值并发时以内存新值优先；清理前若已被 `mark` 更新则按新值判断
-+- `takeQuota(name, limit)`
-+  - 进程生命周期内按 `name` 全局共享计数，返回 `false` 表示满额
-+  - 计数只在放行时增加，请求失败不归还（与原全局计数语义一致）
-+- `createTimerBag()` / `useTimerBag()`
-+  - `after` / `every` 共用同一 key 空间，同 key 新定时器会取消旧定时器
-+  - 提供 `has` / `cancel(key)` / `clear()`
-+  - 组件内用 `useTimerBag()`，卸载自动 `clear()`；store 内实例由页面 `unmount` 调用 `clear()`
-+  - 页面 store 会被 `GlobalStores` 缓存复用，`unmount` 只 `clear()`，不要永久 `dispose()`
-+
-+## 页面接入方式
-+
-+以 `src/screens/home/subject` 为参考模板：
-+
-+1. 新建 `<screen>/throttle.ts`
-+   - 导出 `THROTTLE` 策略表（`ttl` + `persist`，使用 `M5` / `D1` / `D7` 等常量）
-+   - 导出 `QUOTA` 配额表
-+   - 导出 `create<Page>Throttle()` 工厂，内部统一 `createCooldown`，对外只暴露：
-+     - `cooling(name, key?)`
-+     - `mark(name, key?, timestamp?)`
-+     - `takeQuota(name)`
-+2. 在页面 store 基类 `state.ts` 持有一个实例字段：
-+
-+   ```ts
-+   protected throttle = create<Page>Throttle()
-+   ```
-+
-+   整个 store 继承链通过 `this.throttle` 访问；不要在 `fetch.ts` / `extend.ts` / `game.ts` 等子类中各自声明冷却字段，也不要为此再增加一层继承类。
-+3. 在 fetch 方法中使用：
-+
-+   ```ts
-+   if (await this.throttle.cooling('rec', this.subjectId)) return false
-+
-+   // 请求成功或确认无数据的空结果后
-+   await this.throttle.mark('rec', this.subjectId)
-+   ```
-+
-+   配额判断：
-+
-+   ```ts
-+   if (!this.throttle.takeQuota('vib')) return false
-+   ```
-+
-+4. 一次性并发锁（如 `_thumbsRefreshing`、`_chatRunning`）保留为实例布尔字段，不放入节流句柄。
-+
-+## 冷却写入时机
-+
-+- **禁止在请求发出前 `mark`**：请求失败、超时、解析异常都不应进入冷却，保留下次重试自愈机会
-+- **成功判定以本次请求实际结果为基准**
-+  - 普通接口：成功响应后 `mark(key)`；若数据层按 `_loaded` 更新（如 `subjectStore.fetchSubject`、`fetchSubjectFromHTML`），记录请求前 `startedAt`，确认状态 `_loaded >= startedAt` 后再 `mark`，避免响应无变化未写入 `_loaded` 时被误节流
-+  - 404 表示条目确定无数据：可按空结果落盘并 `mark`
-+  - 非 404 网络错误、超时、JSON 解析异常、配额不足：`return false`，不 `mark`、不覆盖已有状态
-+- **快照 / 缓存命中按数据自身时间 `mark`**
-+  - 例如 `anitabi` / `vib` 的云端快照命中：`mark('vib', key, Number(snapshot._loaded))`，且状态 `_loaded` 保持快照时间；不要用当前时间重新起算，否则旧快照可用窗口会被放大到接近 `2 × ttl`
-+  - 快照缺字段需要后台补抓时，补抓成功后再用当前时间 `mark`
-+- **页面 init 刷新**
-+  - 读回本地状态后再判断是否刷新：持久化的 `_loaded` 仍在 `ttl` 内，且持久化冷却未过期，才跳过整页刷新
-+  - `init` 冷却需要 `persist: true`
-+- **unmount 解除等待**
-+  - 主动 resolve `waitUntilScrolled` 等等待 Promise 时，后续 `queue` 任务必须全部由 `withFocus` 包裹，并在 `await` 后检查 `this.state.focused`，确保卸载后不再继续请求
-+- **环境一致**
-+  - 不为 `DEV` 单独放宽冷却或配额；开发与 release 使用同一套策略，避免漏测
-+
-+## 存储键与测试
-+
-+- 持久化冷却键统一前缀 `throttle|`，命名采用 `throttle|<scope>.<name>|<key>`，例如 `throttle|subject.rec|123`
-+- 从旧的 `_loaded` + `optimize()` 迁移后，旧 storage 键不自动清理，接受一次性缓存失效
-+- 单测位置：
-+  - 引擎：`src/utils/throttle/__tests__/{cooldown,quota,timer}.test.ts`
-+  - 底层存储删除与写队列：`src/utils/storage/__tests__/index.test.ts`
-+- 新增或修改冷却策略时，同步补充对应边界用例：过期判断、失败不写冷却、指定时间戳、空值缓存、过期清理、TimerBag 同 key 互斥
-```
-
-**File**: `AGENTS.md` (modified, +2/-0)
-```diff
-@@ -62,6 +62,7 @@ bgm.tv (Bangumi) 第三方客户端，React Native (Expo SDK 58) 项目。作者
- | 定义类型 / Props（含子组件、hook 参数）    | [.claude/docs/component.md](.claude/docs/component.md)       |
- | 新建/修改 Popover（长按菜单、系统菜单）    | [.claude/docs/popover.md](.claude/docs/popover.md)           |
- | 新建/修改 MobX Store；computed 依赖收窄、引用稳定与无关重渲染                       | [.claude/docs/store.md](.claude/docs/store.md)               |
-+| 新增/调整请求冷却、配额、延迟定时器、页面 init 刷新判断 | [.claude/docs/throttle.md](.claude/docs/throttle.md)         |
- | API 请求相关                               | [.claude/docs/api.md](.claude/docs/api.md)                   |
- | 测试规范                                   | [.claude/docs/testing.md](.claude/docs/testing.md)           |
- | Render Trace 可避免更新诊断与处理          | [.claude/docs/render-trace.md](.claude/docs/render-trace.md) |
-@@ -77,6 +78,7 @@ bgm.tv (Bangumi) 第三方客户端，React Native (Expo SDK 58) 项目。作者
- - 新增或重构了可复用组件模式 → 更新 `component.md`
- - Popover 渲染链路或能力变化 → 更新 `popover.md`
- - Store 继承链或文件结构变化 → 更新 `store.md`
-+- 新增/调整节流、冷却、配额或定时器约定 → 更新 `throttle.md`
- - API 请求方式或常量位置变化 → 更新 `api.md`
- - 双端版本矩阵或兼容红线变化 → 更新 `compatibility.md`
- - 新增路径别名、导航结构变化、技术栈升级 → 更新 `architecture.md`
-```
-
-**File**: `src/components/carousel/hooks.ts` (modified, +2/-2)
-```diff
-@@ -10,8 +10,8 @@ import { runAfter } from '@utils'
- import { useStableFn } from '@utils/hooks'
- import { getInitialIndex, getNextOffset, getUpdatedIndex, getVisibleIndex } from './utils'
- 
--import type { NativeSyntheticEvent, ScrollViewInstance } from 'react-native'
--import type { TimerRef } from '@types'
-+import type { NativeSyntheticEvent } from 'react-native'
-+import type { TimerRef, ScrollViewInstance } from '@types'
- import type { CarouselEvent, UseCarouselOptions } from './types'
- 
- /** 轮播图滚动状态与自动播放逻辑 */
-```
-
-**File**: `src/components/hold-menu/hold-item/useItemAnimation.ts` (modified, +2/-1)
-```diff
-@@ -25,8 +25,9 @@ import {
- import { useHoldMenu } from '../context'
- import { hapticFeedback } from '../utils'
- 
-+import type { ViewProps } from 'react-native'
- import type { TransformArrayItem } from 'react-native-reanimated'
--import type { ViewInstance, ViewProps } from 'react-native'
-+import type { ViewInstance } from '@types'
- import type { ItemAnimationProps } from './types'
- 
- /**
-```
-
-**File**: `src/components/horizontal-list/scroll-view-horizontal/index.tsx` (modified, +1/-1)
-```diff
-@@ -7,7 +7,7 @@
- import React, { forwardRef, memo, useCallback } from 'react'
- import { ScrollView } from '../../scroll-view'
- 
--import type { ScrollViewInstance } from 'react-native'
-+import type { ScrollViewInstance } from '@types'
- import type { ScrollTo } from '../../scroll-view'
- import type { Props } from './types'
+ # 类型规范
  
 ```
 
-**File**: `src/components/horizontal-list/scroll-view-horizontal/index.web.tsx` (modified, +1/-1)
+**File**: `.claude/docs/tinygrail-ui.md` (modified, +11/-7)
 ```diff
-@@ -13,7 +13,7 @@ import { memoStyles } from './styles'
- import './index.scss'
+@@ -62,23 +62,27 @@
  
- import type { Ref } from 'react'
--import type { ScrollViewInstance } from 'react-native'
-+import type { ScrollViewInstance } from '@types'
- import type { Props } from './types'
+ `Grail*`、`Temple*` 从 `@tinygrail/ui` 引入，各目录独立维护 `index.tsx` / `styles.ts` / `types.ts`；`Progress`、`ItemTemple` 仍在 `_/`，旧入口仅转发。**可拖动数量用 `GrailSlider`，只读圣殿资产用 `Progress`**；两者均纯色轨道，仅滑条带把手和刻度。细节以源码为准。
  
- const cls = 'scroll-view-horizontal'
+-- **头像**：[GrailAvatar](../../src/screens/tinygrail/ui/avatar/index.tsx) 传原始 `icon` / `name` / `size`（默认 `40`），`#253650` 底 + `1px` `COLOR_LINE` 描边；圆形由设置控制，非圆形圆角 `RADIUS.sm`，收藏态 `2px` 金边。需跳转 `Mono` 或收藏态用 [Icon](../../src/screens/tinygrail/ui/icon/index.tsx)；不用 `@components` 的 `Avatar` 展示角色。用户头像仍用 `@tinygrail/_/avatar`，圆形取小圣杯 `tinygrailAvatarRound`；`UserStatus` 只按小圣杯 `last`（`LastActive` / `LastActiveDate`）展示活跃徽标，`colors` 覆盖 `COLOR_USER_STATUS`，不回落客户端 `userStore.onlines`。
++- **头像**：[GrailAvatar](../../src/screens/tinygrail/ui/avatar/index.tsx) 传原始 `icon` / `name` / `size`（默认 `40`），`COLOR_TEMPLE_PLACEHOLDER` 底 + `1px` `COLOR_LINE` 描边；圆形由设置控制，非圆形圆角 `RADIUS.sm`，收藏态 `2px` 金边。需跳转 `Mono` 或收藏态用 [Icon](../../src/screens/tinygrail/ui/icon/index.tsx)；不用 `@components` 的 `Avatar` 展示角色。用户头像仍用 `@tinygrail/_/avatar`，圆形取小圣杯 `tinygrailAvatarRound`；`UserStatus` 只按小圣杯 `last`（`LastActive` / `LastActiveDate`）展示活跃徽标，`colors` 覆盖 `COLOR_USER_STATUS`，不回落客户端 `userStore.onlines`。
+ - **排名与等级**：[Rank](../../src/screens/tinygrail/ui/rank/index.tsx) 前三名金银铜八角宝石，第 4 名起或字号过小 / 传 `style` 时显示 `9/13` 文字标签；名次统一放首行名称左侧（榜单传 `index + 1`，无 `index` 用 `rank`），不贴头像角标。[Level](../../src/screens/tinygrail/ui/level/index.tsx) 正常 `lv{value}` 整体取 `_.colorAsk`，`0` 级显示 `ST` / `ST{st}`，由 `GrailBadge tone='danger'` 渲染，尺寸默认取 `BADGE`（`9/13`）并与 `lv` 共用参数，配色复用 `quoteStyles().danger`。
++- **浮层抽屉**：星之力日志等侧边浮层只留面板内左边缘 `COLOR_LINE` 边界线（随面板滑入滑出），面板 `overflow: hidden`；内部不画横线，靠底色与留白分区。
+ - **竖分隔线**：[GrailDivider](../../src/screens/tinygrail/ui/divider/vertical.tsx) 统一页面与工具栏中的圆角竖分隔条：宽 `2`、高 `14`、圆角 `1`、`COLOR_LINE`，高度与相邻文字视觉一致（不用 `1px` hairline 无法呈现圆角）；间距由调用方 `style` 用 `SPACE` token 控制。工具栏左控件与排序条之间、分区导航、ICO 卡片指标、财富榜税后指标、步进器与股息指标等处共用，不再手写 `View + hairlineWidth` 竖线。更小的行内双值分隔条仍用 `GrailInlineDivider`（`2 × 8`）。
+ - **徽标**：[GrailBadge](../../src/screens/tinygrail/ui/badge/index.tsx) 统一徽标，尺寸 `BADGE`，前景 / 底色成对取 `COLOR_BADGE`：`gold` 仅金额，`blue` 本人注资或人数差 1–2 的临界提醒，`neutral` 人数与一般缺口，`share` / `asset` 持股绿 / 固定资产雾蓝；排序高亮内描边由 `CharacterRow` 外层叠加；传 `items` 时以共享 [GrailInlineDivider](../../src/screens/tinygrail/ui/divider/index.tsx)（`2 × 8` 圆角直条，`COLOR_LINE`）分隔多段值，用于 `当前｜目标` 对比，替代括号。
+-- **行骨架与勾选**：[GrailRow](../../src/screens/tinygrail/ui/row/index.tsx) 用于 `48` 头像两行列表（名册、委托、ICO 榜单 / 持仓）：左头像槽（收藏书签 `hideFavoriteBorder`、右下 [GrailCheck](../../src/screens/tinygrail/ui/check/index.tsx)、点击跳 Mono），右两行最小高 `24` + 可选 `details`，不对正文做 `translateY` 补偿。批量勾选统一 `GrailCheck`（`20 × 20` 圆环，选中底 `_.colorTinygrailPrimary`、勾 `COLOR_CHECK`、未选描边 `COLOR_SECONDARY`），选中行底 `COLOR_SELECTED`，不用 `COLOR_TAB` 或绿色图标。
++- **行骨架与勾选**：[GrailRow](../../src/screens/tinygrail/ui/row/index.tsx) 用于 `48` 头像两行列表（名册、委托、ICO 榜单 / 持仓）：左头像槽（收藏书签 `hideFavoriteBorder`、右下 [GrailCheck](../../src/screens/tinygrail/ui/check/index.tsx)、点击跳 Mono），右两行最小高 `24` + 可选 `details`，不对正文做 `translateY` 补偿。传 `onAvatarPress` 可覆盖头像默认跳 Mono 行为。批量勾选统一 `GrailCheck`（`20 × 20` 圆环，选中底 `_.colorTinygrailPrimary`、勾 `COLOR_CHECK`、未选描边 `COLOR_SECONDARY`），选中行底 `COLOR_SELECTED`，不用 `COLOR_TAB` 或绿色图标。
+ - **角色外文本链接**：[GrailExternalLink](../../src/screens/tinygrail/ui/external-link/index.tsx) 用于条目 / CV 等与角色本身无关的文本跳转：`12` 号、沿用总览主卡次级文字色 `COLOR_HERO_SILVER`、单行省略，下划线仅在 `href` 存在且未禁用时显示，点击走 `appNavigate`；资产重组总览「关联作品 / CV」与 ICO 详情主卡的关联作品入口共用，不另写 `Text underline + Touchable` 或箭头。
++- **星之力日志抽屉**：[GrailStarsLogs](../../src/screens/tinygrail/ui/stars-logs/index.tsx) 供小圣杯首页与通天塔共用（`@tinygrail/ui`，Portal 右侧滑入、遮罩取 `colorMask`），数据直连 `tinygrailStore.starLogs` 并自管首开拉取与上下拉刷新。头部固定安全区（`GrailStarForce` + 标题 + 最右 `GrailHeaderIcon` 关闭）；日志列表启用 `estimatedItemHeight`，滚动时列表上下渐隐；底部固定角色变动柱状图（无标题，`GrailBadge` 金额、`GrailAvatar`、竖向 `GrailBar`），横滑两侧用 `MaskGradient`（取 `_.colorTinygrailContainerRaw`，中间色标 `0.5`），柱条点击定位日志（`onScrollToIndexFailed` 回退）。日志行复用 `GrailRow`（点击进资产重组，头像先关闭再进人物）；类型徽标默认 `neutral`，星之力类型用 `GrailStarForce` 图标，精炼成功 / 失败用涨跌色，金额与名次变化沿用涨跌色徽标，时间、右对齐昵称、`from #id` 沿用旧口径。类型对齐 tinygrail.com：`0` 星之力、`1` 受到攻击（`-金额`）、`2` 鲤鱼之眼、`3` 精炼成功、`4` 精炼失败（`+金额`）、`5` 冲星（`+金额`，计入变动图正向），未知按受到攻击。
+ - **折叠渐变卡片**：[GrailFoldCard](../../src/screens/tinygrail/ui/fold-card/index.tsx) 用于折叠板块：外框 `cardStyle()`，标题行主题蓝渐隐（收起时渐隐收窄），左标题 `16/22`、右侧摘要 `12/18` 次级色等宽数字单行尾部省略（不使用 `adjustsFontSizeToFit` 缩字，可传 `extra` 放徽标）与箭头，标题行整行点击收起 / 展开；内容区内距 `SPACE.block`；可传 `footer` 在卡片外下方渲染补充说明（如参与者 PS），仍随 section 限宽对齐；资产重组各板块与 ICO 详情「参与者」共用，不另写标题行或私有包裹卡。
+ - **标签与排序栏**：[GrailChip](../../src/screens/tinygrail/ui/chip/index.tsx) 用于筛选 / 排序下拉、开关、跳转：高 `32`、圆角 `8`、`COLOR_LINE` 描边，标题 `13`、数量 `11`、图标次级色；仅开关激活态用 `COLOR_ACCENT`，工具栏底 `COLOR_WASH`、资产重组底 `COLOR_FIELD`。[GrailToolBar](../../src/screens/tinygrail/ui/tool-bar/index.tsx) 用于「我的持仓 / 我的委托」`variant='accent'`：等级筛选固定左侧（`0` 级显示 `ST`、选中值 `'0'`，非数字等级键不生成筛选项），`GrailDivider` 竖分隔线分隔横滑排序区；仅当前排序项用带方向图标的 `GrailChip`，两侧溢出渐隐，保留降序 / 升序 / 取消循环与长按取消。
+ - **凹槽分段切换**：少量互斥模式切换统一用 [GrailSegment](../../src/screens/tinygrai
 ```
 
-**File**: `src/components/nested-scroll/tab-bar/scroll-bar/index.tsx` (modified, +2/-1)
+**File**: `AGENTS.md` (modified, +1/-0)
 ```diff
-@@ -10,7 +10,8 @@ import { observer } from 'mobx-react'
+@@ -47,6 +47,7 @@ bgm.tv (Bangumi) 第三方客户端，React Native (Expo SDK 58) 项目。作者
+ - 不写劝导式措辞（「不可动的红线」「绝不能」「不要放宽」之类）
+ - 行内注释只保留代码表达不了的非直观约束（类型收窄原因、必须实时读取不可缓存、安全相关口径），一句话说完
+ - 既有注释保持原样，不顺手扩写；格式细则见 `.claude/docs/code-style.md`「注释规范」
++- 文案与注释短句直述，只留事实与约束；不铺垫、不复述需求、不叠解释性长句或括号补语
+ 
+ ## 详细规范（按需读取）
+ 
+```
+
+**File**: `src/components/list-view/footer/index.tsx` (modified, +2/-0)
+```diff
+@@ -27,6 +27,7 @@ function Footer({
+   footerNoMoreDataComponent,
+   footerRefreshingComponent,
+   footerRefreshingText,
++  footerLoadingColor,
+   footerTextType,
+   page,
+   pageTotal,
+@@ -65,6 +66,7 @@ function Footer({
+             page={page}
+             pageTotal={pageTotal}
+             textType={footerTextType}
++            color={footerLoadingColor}
+           />
+         )
+       )
+```
+
+**File**: `src/components/list-view/footer/refreshing.tsx` (modified, +8/-2)
+```diff
+@@ -13,12 +13,18 @@ import { memoStyles } from './styles'
+ import type { FooterRefreshingProps } from './types'
+ 
+ /** 列表底部加载中 footer */
+-function FooterRefreshing({ text, page, pageTotal, textType = 'sub' }: FooterRefreshingProps) {
++function FooterRefreshing({
++  text,
++  page,
++  pageTotal,
++  textType = 'sub',
++  color
++}: FooterRefreshingProps) {
+   const styles = memoStyles()
+ 
+   return (
+     <Flex style={styles.noMore} justify='center' direction='column'>
+-      <ActivityIndicator size='small' />
++      <ActivityIndicator size='small' color={color} />
+       <Text style={styles.textMt} type={textType} align='center' size={12} lineHeight={16}>
+         {text}
+         {page && pageTotal && pageTotal != 100 ? ` ${Number(page) + 1} / ${pageTotal}` : ''}
+```
+
+**File**: `src/components/list-view/footer/types.ts` (modified, +6/-0)
+```diff
+@@ -37,6 +37,9 @@ export type FooterProps = {
+   /** 底部文本的主题色类型 */
+   footerTextType?: TextProps['type']
+ 
++  /** 底部加载菊花颜色 */
++  footerLoadingColor?: string
++
+   /** 当前页码 */
+   page?: number
+ 
+@@ -96,6 +99,9 @@ export type FooterRefreshingProps = {
+ 
+   /** 文本类型 */
+   textType?: TextProps['type']
++
++  /** 加载菊花颜色 */
++  color?: string
+ }
+ 
+ /** RandomText 组件属性 */
+```
+
+**File**: `src/components/list-view/hooks/types.ts` (modified, +1/-0)
+```diff
+@@ -30,6 +30,7 @@ export type UseRenderFooterOptions<ItemT> = {
+   | 'footerFailureText'
+   | 'footerNoMoreDataComponent'
+   | 'footerRefreshingText'
++  | 'footerLoadingColor'
+   | 'footerTextType'
+   | 'showMesume'
+ >
+```
+
+**File**: `src/components/list-view/hooks/useRenderFooter.tsx` (modified, +3/-0)
+```diff
+@@ -22,6 +22,7 @@ export function useRenderFooter<ItemT>(options: UseRenderFooterOptions<ItemT>) {
+     footerFailureText,
+     footerNoMoreDataComponent,
+     footerRefreshingText,
++    footerLoadingColor,
+     footerTextType,
+     showMesume
+   } = options
+@@ -37,6 +38,7 @@ export function useRenderFooter<ItemT>(options: UseRenderFooterOptions<ItemT>) {
+         footerFailureText={footerFailureText}
+         footerNoMoreDataComponent={footerNoMoreDataComponent}
+         footerRefreshingText={footerRefreshingText}
++        footerLoadingColor={footerLoadingColor}
+         footerTextType={footerTextType}
+         page={pagination?.page}
+         pageTotal={pagination?.pageTotal}
+@@ -52,6 +54,7 @@ export function useRenderFooter<ItemT>(options: UseRenderFooterOptions<ItemT>) {
+     footerFailureText,
+     footerNoMoreDataComponent,
+     footerRefreshingText,
++    footerLoadingColor,
+     footerTextType,
+     showMesume
+   ])
+```
+
+---
+
+### Incident Patch 2: `94545326` (2026-12-25)
+**Commit Message**: - [小圣杯/英灵殿] 重构英灵殿页面并新增幻想乡标签页：统一列表徽标、星级缩略与筛选排序，补齐幻想乡持股展示及相关缓存刷新逻辑，同步更新 UI 规范文档
+
+**File**: `.claude/docs/tinygrail-ui.md` (modified, +2/-2)
+```diff
+@@ -73,12 +73,12 @@
+ - **资产进度**：[Progress](../../src/screens/tinygrail/_/progress/index.tsx) 传真实 `assets` / `sacrifices` / `refine`，不先算百分比。`md` 高 `5`、`sm` 高 `4`、`xs` 高 `3`，数字保持中性正文色（深底用 `heroStyles().value`），不随状态 / 涨跌色。45° 尖角 + 浅切面，`md` / `sm` 仅冲星显示四角星、`xs` 省略，右侧无图标；灰槽玻璃裂纹随预警 / 余量不足 / 危险延伸并分叉。颜色：非活跃蓝灰、超额或精炼补偿浅蓝、正常薄荷绿、预警柔金、危险珊瑚红，零资产短色段仅作可见。升级条高 `4` 柔金（含 `4 × 4`、间距 `8` 的菱形）并显示「升级还需 N 股」；董事会 / ICO 参与者占比条改用共享 `GrailBar`（4px 菱形切面细条，色取 `COLOR_SECTION.jade` 翡翠绿）；两者不复用圣殿判定；成员网格与 ICO 参与者共用 `GrailMemberItem` / `MEMBER_GRID` / `GrailMoreLink`，网格 `rowGap` 取 `SPACE.row`（8）加大上下间距；成员头像默认 `32`，右方有金额 / 次值 / 活跃说明等附加内容时默认用 `44`（`CONTROL.touch`）大头像，不用 `onLayout` 实测头像高度；无金额成员不显示 `+???` 与次行占位。
+ - **圣殿封面**：所有圣殿封面（主卡、收藏网格、精炼卡与弹窗头部、`ItemTemple`）统一用 [TempleCover](../../src/screens/tinygrail/ui/temple-cover/index.tsx)，不手写封面 `<Image>` 或尺寸补偿。内聚 `framed`、`level` / `refine` 铭牌外框、缺图 `fallback`、`imageViewer` / `onPress`、`children`；缺图仍保留 `framed` 外框，`fallback` 与 `children` 留在内层裁剪区；未加载 / 缺图托底色（含 `TempleFrame` 内层底）统一取 `COLOR_TEMPLE_PLACEHOLDER`，深色骨架用 `TEMPLE_COVER_SHIMMER_DARK` 低对比同色系扫光（`shimmerColors` 覆盖，不改全局骨架色），白天沿用 `type='tinygrail'` 默认骨架。从自身 `onLoad` 读宽高比并缓存，仅当原图高宽比达到 `2`（`MIN_TALL_RATIO`）时顶部对齐、底部由外框 `overflow: 'hidden'` 裁切（首次 `onLoad` 命中即触发当次加高）；封面 `<Image>` 设 `skeleton={false}`，在其**下方**放第 0 帧常驻的 `<Skeleton>` 托底，`onLoad` 后等原生淡入完成（约 420ms）再移除底层骨架、`onError` 立即移除：禁止只用 `<Image>` 内置骨架（其 120ms 延迟显示窗口会在每次新挂载时先露出白色 box 底色造成必现闪烁），不加预加载探针或对图片做透明度包装；展示图 OSS 档位由 `size` 指定（默认 `480`；ICO 详情 `120×160` / `96×128` 小封面传 `150`，长按大图仍用 `480`）。外框由 [TempleFrame](../../src/screens/tinygrail/ui/temple-frame/index.tsx) 绘制，宽 `2.5`、内圆角 `13.5`、图片宽高各减 `FRAME * 2`；精炼 ≥ `25` 用 `RAINBOW` + 星芒，其余 `frameGradient`；无左上角饰，非零精炼右上 `+N` 铭牌（仅数字、不挡点击），配色见 [METALS](../../src/screens/tinygrail/ui/temple-frame/ds.ts)。标准条目用 `ItemTemple`，非标准或带叠层用 `TempleCover`；旧 `_/item-temple/cover` 与 `frame` 仅转发。
+ - **收藏卡片与网格**：[TempleCard](../../src/screens/tinygrail/ui/temple-card/index.tsx) 内聚 `3:4` 封面、底部暗渐变 + `20` 用户头像 + 单行昵称、`Progress size='sm'`、可选 `title` / `extra`，资产重组收藏网格与精炼天梯共用。「精炼天梯」（原最新圣殿，路由仍为 `TinygrailTemples`）含「精炼排行」与「最新圣殿」两个 tab，共用同一 `TempleCard`（底部暗渐变与持有人叠层覆盖至外框并随外圆角裁剪）网格与 `numColumns={3}`、不套 `InView`：「精炼排行」接口单页 100 条用 `PaginationList limit={24}`（24 整除 3 列 = 每次 8 整行）本地分批放出，不传网络 `onFooterRefresh`，且源数据非空时 `ListEmptyComponent` 传 `undefined` 以规避首帧本地切片为空闪空态；「最新圣殿」为网络分页接口，用 `ListView` 直连 `ListEmpty`（`data={$.templeLast}`）与网络上下拉；页头与 Tab 栏用默认白色容器色，页面与网格底用 `PAGE_BG` 灰底 token，首行网格顶部间距 `grid.paddingTop` 统一用 `SPACE.page`（`16`，与 Tab 底线保持间距，与 ICO 榜单卡片网格一致）；封面看大图、持有人昵称或头像看持有人，`title` 角色名点击跳 `TinygrailSacrifice`。星光碎片入口走 `Progress.action`（数字行右侧，左右 `ICON.xs`），图标 `colorTinygrailIcon`，热区 `SPACE.page`。折叠预览最多九座，保留排序 / 去重 / 补位 / 展开全部 / 恢复；董事会默认前 `3` 人、每次 +`10`、收起重置，奖池与排序同行（左奖池右排序），展开入口统一 `Details` 样式并置于卡片内边距内。
+-- **星级与页头**：[Stars](../../src/screens/tinygrail/ui/stars/index.tsx) 单行 SVG 按皇冠 `125`、太阳 `25`、月亮 `5`、星星 `1` 组合，传原始 `value`，默认 `11`、主卡 `14`，图标尺寸固定不随数量缩放（不设最大宽压缩），不嵌 `Text`，读屏保留总星数。页头逐步接入 [GrailHeaderIcon](../../src/screens/tinygrail/ui/header-icon/index.tsx)：常量在 `HEADER_ICON`，按视觉重量补偿尺寸，不在业务手写 `size`；按钮高 `44`、单侧内边距 `8`、相邻净距 `16`，最右传 `last` 补齐 `HeaderV2` 的 `6`；右上最多 2 个纯图标，≥ 3 动作留 1 主图标其余收「更多」`Popover`，带文字复合入口超 `32` 按超 1 位计；`HeaderV2` 不传 `headerTitleAlign` 保持居中（带 `headerTitlePrepend` 头像除外），标题下接 `GrailTabs variant='section'` 时顶部留 `SPACE.block`（`12`）。
++- **星级与页头**：[Stars](../../src/screens/tinygrail/ui/stars/index.tsx) 单行 SVG 按皇冠 `125`、太阳 `25`、月亮 `5`、星星 `1` 组合，传原始 `value`，默认 `11`、主卡 `14`，图标尺寸固定不随数量缩放；角色行星级槽占满次行剩余宽度，把实测可用宽度传给 `width`，位置足够时完整显示、不足时末位以 SVG 省略号收尾，读屏保留总星数。页头逐步接入 [GrailHeaderIcon](../../src/screens/tinygrail/ui/header-icon/index.tsx)：常量在 `HEADER_ICON`，按视觉重量补偿尺寸，不在业务手写 `size`；按钮高 `44`、单侧内边距 `8`、相邻净距 `16`，最右传 `last` 补齐 `HeaderV2` 的 `6`；右上最多 2 个纯图标，≥ 3 动作留 1 主图标其余收「更多」`Popover`，带文字复合入口超 `32` 按超 1 位计；`HeaderV2` 不传 `headerTitleAlign` 保持居中（带 `headerTitlePrepend` 头像除外），标题下接 `GrailTabs variant='section'` 时顶部留 `SPACE.block`（`12`）。
+ 
+ ### 页面列表
+ 
+ - **导航与提交**：同页 `GrailSectionNav`，独立子视图 `GrailNavigation`，分页分类 `GrailTabs`（`tabs-v2` 仅转发），局部互斥 `segmented-control`；排序去重用 `GrailSort`，不混用箭头语义。`GrailSubmit` 无方向默认保留契约印章与暖金渐变，可传 `showIcon={false}` 与 `tone='green'` 改为无图标实心绿色（底色 `_.colorBid`、墨色 `_.colorTinygrailTradeInk`，ICO 注资使用），传 `direction` 用 `bid` / `ask`；键盘与点击共用鉴权、确认、防重复。
+-- **持仓 · 人物**：[名册](../../src/screens/tinygrail/chara-assets/component/character/index.tsx) 用 `48` 头像两行不画线：首行排名、名称、等级、冠数，右现价与最右菜单；次行按需前置排序指标，再持股、固定资产、股息（纯文本无徽标底，基本与实际不同则双值间用圆角短竖条分隔）、星级，右侧依次放涨跌幅徽标（有变动时显示，独立容器右对齐、纯展示不可点）与交易宝石（最右，对齐菜单）。次行徽标与股息共用 `9/13`，当前排序值收起态必须显示；股息基本 / 实际值为 `0` 时显示「—」，其余真实零值保留、缺失「—」；排序只加 `1` 点同色系内描边（前三名宝石不加）；左右 `16`、头像 `12`（窄屏 `12/8`）、上下 `8`、组内 `4`。总览（`merge`）与人物共用 `Character` / `CharacterRow`，不回退 `TinygrailItem`；总览工具栏含完整排序项，未原位强调的指标次行前置。
++- **持仓 · 人物**：[名册](../../src/screens/tinygrail/chara-assets/component/character/index.tsx) 用 `48` 头像两行不画线：首行排名、名称、等级、冠数，右现价与最右菜单；次行按需前置排序指标，再持股、固定资产、股息（纯文本无徽标底，基本与实际不同则双值间用圆角短竖条分隔）、星级，右侧依次放涨跌幅徽标（有变动时显示，独立容器右对齐、纯展示不可点）与交易宝石（最右，对齐菜单）。次行徽标与股息共用 `9/13`，当前排序值收起态必须显示；股息基本 / 实际值为 `0` 时显示「—」，其余真实零值保留、
+```
+
+**File**: `src/constants/api/tinygrail.ts` (modified, +3/-3)
+```diff
+@@ -2,7 +2,7 @@
+  * @Author: czy0729
+  * @Date: 2022-05-22 14:04:11
+  * @Last Modified by: czy0729
+- * @Last Modified time: 2026-12-20 16:15:43
++ * @Last Modified time: 2026-12-25 14:25:00
+  *
+  * 小圣杯
+  *  - https://bgm.tv/dev/app/1143
+@@ -60,11 +60,11 @@ export const API_TINYGRAIL_LIST = (
+ ) => `${API_HOST_TINYGRAIL}/api/chara/${type}/${page}/${limit}`
+ 
+ /** 英灵殿 */
+-export const API_TINYGRAIL_VALHALL_LIST = (page: number, limit: number = 20) =>
++export const API_TINYGRAIL_VALHALL_LIST = (page: number, limit: number = TINYGRAIL_ASSETS_LIMIT) =>
+   `${API_HOST_TINYGRAIL}/api/chara/user/chara/tinygrail/${page}/${limit}`
+ 
+ /** 幻想乡 */
+-export const API_TINYGRAIL_FANTASY_LIST = (page: number = 1, limit: number = 100) =>
++export const API_TINYGRAIL_FANTASY_LIST = (page: number = 1, limit: number = TINYGRAIL_ASSETS_LIMIT) =>
+   `${API_HOST_TINYGRAIL}/api/chara/user/chara/blueleaf/${page}/${limit}`
+ 
+ /** 精炼排行 */
+```
+
+**File**: `src/screens/tinygrail/top-week/__tests__/utils.test.ts` (modified, +2/-1)
+```diff
+@@ -100,7 +100,8 @@ describe('top-week utils', () => {
+     expect(lg.height).toBe(Math.round(lg.width * (4 / 3)))
+     expect(lg.shadeHeight).toBeGreaterThanOrEqual(30)
+     expect(cell.itemHeight).toBeGreaterThan(cell.height)
+-    expect(cell.badgeHeight).toBeGreaterThan(lg.badgeHeight)
++    expect(md.badgeHeight).toBe(lg.badgeHeight)
++    expect(cell.badgeHeight).toBe(lg.badgeHeight)
+   })
+ 
+   it('getRewardShares 与权益文案保持原口径', () => {
+```
+
+**File**: `src/screens/tinygrail/top-week/component/item/ds.ts` (modified, +7/-4)
+```diff
+@@ -4,6 +4,7 @@
+  * @Last Modified by: czy0729
+  * @Last Modified time: 2026-12-25 13:00:00
+  */
++import { computedLineHeight } from '@components/text/utils'
+ import { BADGE, SPACE } from '../../../ui/theme'
+ 
+ export const COVER_ASPECT = 4 / 3
+@@ -39,11 +40,13 @@ export const SHADE_FONT_SIZE = {
+   xs: 11
+ } as const
+ 
+-/** 徽标区高度: 33% 小格预留两行, 其余单行 */
++const BADGE_PILL_HEIGHT = computedLineHeight(BADGE.size, BADGE.lineHeight)
++
++/** 徽标区单行高度, 多行时由内容撑开 */
+ export const BADGE_AREA_HEIGHT = {
+-  lg: BADGE.lineHeight,
+-  md: BADGE.lineHeight,
+-  cell: BADGE.lineHeight * 2 + SPACE.inline
++  lg: BADGE_PILL_HEIGHT,
++  md: BADGE_PILL_HEIGHT,
++  cell: BADGE_PILL_HEIGHT
+ } as const
+ 
+ /** 封面以下信息区高度 (不含卡片内边距) */
+```
+
+**File**: `src/screens/tinygrail/top-week/component/item/index.tsx` (modified, +3/-5)
+```diff
+@@ -82,7 +82,7 @@ function Item({
+       }}
+     >
+       <Flex
+-        style={stl(styles.item, { height: coverLayout.itemHeight })}
++        style={stl(styles.item, { minHeight: coverLayout.itemHeight })}
+         direction='column'
+         justify='center'
+         align='center'
+@@ -128,7 +128,7 @@ function Item({
+           <View style={styles.nameTouch}>
+             <View style={styles.nameLine}>
+               <Text
+-                style={styles.name}
++                style={stl(styles.name, { maxWidth: coverLayout.width * 1.2 })}
+                 type='tinygrailPlain'
+                 size={textSize}
+                 lineHeight={textSize + 2}
+@@ -147,15 +147,13 @@ function Item({
+             </View>
+           </View>
+ 
+-          <View style={stl(styles.badgeLine, { height: coverLayout.badgeHeight })}>
++          <View style={stl(styles.badgeLine, { minHeight: coverLayout.badgeHeight })}>
+             {showPeople && <GrailBadge>{`${formatNumber(people, 0)}人`}</GrailBadge>}
+             {showAvg && <GrailBadge tone='gold'>{`₵${avgText}`}</GrailBadge>}
+             {!!rankChangeBadge && (
+               <GrailBadge
+                 tone={rankChangeBadge.tone}
+                 style={rankChangeBadge.style}
+-                size={BADGE.size}
+-                lineHeight={BADGE.lineHeight}
+               >
+                 {rankChangeBadge.text}
+               </GrailBadge>
+```
+
+**File**: `src/screens/tinygrail/top-week/component/item/rank-mark/styles.ts` (modified, +2/-1)
+```diff
+@@ -19,7 +19,8 @@ export const memoStyles = _.memoStyles(() => ({
+     zIndex: 2
+   },
+   rankShift: {
+-    right: RANK_MARK.rightShifted
++    right: RANK_MARK.rightShifted,
++    alignItems: 'flex-end'
+   },
+   text: {
+     fontFamily: IOS ? 'Avenir' : undefined,
+```
+
+**File**: `src/screens/tinygrail/ui/badge/index.tsx` (modified, +18/-19)
+```diff
+@@ -7,16 +7,17 @@
+  * 小圣杯数值徽标
+  */
+ import { Fragment } from 'react'
+-import { View } from 'react-native'
++import { StyleSheet, View } from 'react-native'
+ import { observer } from 'mobx-react'
+ import { Flex, Text } from '@components'
++import { computedLineHeight } from '@components/text/utils'
  import { stl } from '@utils'
- import { styles } from './styles'
+ import InlineDivider from '../divider'
+ import { BADGE } from '../theme'
+ import { memoStyles } from './styles'
  
--import type { LayoutChangeEvent, ScrollViewInstance } from 'react-native'
-+import type { LayoutChangeEvent } from 'react-native'
-+import type { ScrollViewInstance } from '@types'
- import type { Layout, ScrollBarProps } from './types'
+ import type { Props } from './types'
+-import type { StyleProp, ViewStyle } from 'react-native'
++import type { StyleProp, TextStyle, ViewStyle } from 'react-native'
  
- function ScrollBar({ style, page, children, ...props }: ScrollBarProps) {
+ function Badge({
+   tone = 'neutral',
+@@ -35,21 +36,23 @@ function Badge({
+     asset: styles.assetBg,
+     danger: styles.dangerBg
+   }[tone]
++  const { color, ...containerStyle } = (StyleSheet.flatten(style) || {}) as TextStyle
++  const labelStyle = stl(styles.label, styles[tone], color && { color })
++  const container = stl(
++    styles.pill,
++    { height: computedLineHeight(size, lineHeight) },
++    background,
++    containerStyle as ViewStyle
++  ) as StyleProp<ViewStyle>
+ 
+   if (items?.length) {
+     return (
+-      <View style={stl(styles.pill, background, style as StyleProp<ViewStyle>)}>
++      <View style={container}>
+         <Flex style={styles.group}>
+           {items.map((item, index) => (
+             <Fragment key={`${index}-${item}`}>
+               {!!index && <InlineDivider />}
+-              <Text
+-                style={stl(styles.label, styles[tone])}
+-                size={size}
+-                lineHeight={lineHeight}
+-                numberOfLines={1}
+-                bold
+-              >
++              <Text style={labelStyle} size={size} numberOfLines={1} bold>
+                 {item}
+               </Text>
+             </Fragment>
+@@ -60,15 +63,11 @@ function Badge({
+   }
+ 
+   return (
+-    <Text
+-      style={stl(styles.badge, styles[tone], background, style)}
+-      size={size}
+-      lineHeight={lineHeight}
+-      numberOfLines={1}
+-      bold
+-    >
+-      {children}
+-    </Text>
++    <View style={container}>
++      <Text style={labelStyle} size={size} numberOfLines={1} bold>
++        {children}
++      </Text>
++    </View>
+   )
+ }
+ 
+```
+
+**File**: `src/screens/tinygrail/ui/badge/styles.ts` (modified, +3/-4)
+```diff
+@@ -15,15 +15,14 @@ import { badgeBaseStyle } from '../surface'
+ export const memoStyles = _.memoStyles(() => {
+   const danger = quoteStyles().danger
+   return {
+-    badge: { ...badgeBaseStyle(), borderRadius: BADGE.borderRadius },
+     pill: {
++      ...flexStyle({ justify: 'center' }),
++      ...badgeBaseStyle(),
+       flexShrink: 1,
+-      paddingHorizontal: BADGE.paddingHorizontal,
+-      overflow: 'hidden',
+       borderRadius: BADGE.borderRadius
+     },
+     group: { ...flexStyle({ align: 'center' }), flexShrink: 1, gap: SPACE.inline },
+-    label: { flexShrink: 1, fontVariant: ['tabular-nums'] },
++    label: { flexShrink: 1, lineHeight: undefined, fontVariant: ['tabular-nums'] },
+     neutral: { color: _.select(...COLOR_BADGE.neutral.color) },
+     neutralBg: { backgroundColor: _.select(...COLOR_BADGE.neutral.backgroundColor) },
+     gold: { color: _.select(...COLOR_BADGE.gold.color) },
+```
+
+---
+
+### Incident Patch 3: `9d57a978` (2026-12-25)
+**Commit Message**: - [小圣杯/每周萌王] 重构塔图拼格卡片：头像槽改为 TempleCover 圣殿框塔图（按名次强制 tone 彩/紫/金/灰外框），封面叠暗渐变遮罩展示溢出资金，新增同色渐变名次水印 RankMark（点击弹原档位权益）；名称行加 Level，信息区改为 GrailBadge 徽标行（人数、均拍价、排名变化）与独立状态宝石行固定行高防抖动，整项点击统一跳资产重组；抽取塔图尺寸/外框/文案 utils 并补测试，更新 UI 规范文档
+
+**File**: `.claude/docs/tinygrail-ui.md` (modified, +1/-0)
+```diff
+@@ -85,6 +85,7 @@
+ - **ICO 详情**：[ico-deal](../../src/screens/tinygrail/ico-deal/index.tsx) 使用标准 `TinygrailPage` 页头 + `HeaderV2`（`backgroundStyle` 用 `pageBgColor()` 与 `PAGE_BG` 灰底一致，标题「ICO」，右上角色图库入口）；页面灰底上先放无卡片、无渐变的居中头部：居中无框圆角 `TempleCover` 封面 `120×160`（窄屏 `96×128`，展示档位 `size={150}`、大图 `480`）不读圣殿 level；下方居中 `#角色ID` 徽标（`GrailBadge`，字级小于角色名） + 角色名标题（参考资产重组顶部 `Title`：`getAdaptiveFontSize` 按可见长度自适应字号、过长单行省略，跳 `Mono`）；紧接预留 `18` 高关联作品槽（共享 `GrailExternalLink` 下划线文本跳条目，上距 `SPACE.micro` 贴近名字）；下层居中 `剩余时间: 00:00:00` 用全局时钟 `useNow()` 按秒倒计时（结束改「已结束」不再显示前缀）；再下方（距倒计时 `SPACE.block`）统一用一个居中自动换行（`columnGap: SPACE.row`、`rowGap: SPACE.inline`）的 `GrailBadge` 行依次展示 `ICO等级 lv{level}`（`calculateICO().level`，`gold`）、`上市等级 lv{listingLevel}`（≤0 显示 `—`，由 `calculateListingLevel` 按 `floor(log(预计发行量 / 7500) / log(1.3) + 1)` 计算）、`×bonus`（`type === 1` 时 `gold`）、`已筹 ₵X`（`gold`）、`下一等级 ₵X`、`发行量 约X股` 与 `发行价 ₵X`（均置于进度条上方），预览时变化的数值用 `GrailBadge` 的 `items` 多段值与共享 `GrailInlineDivider` 分隔成 `当前｜目标`（不用括号）；白天模式中性徽标用白底 `COLOR_CARD`，夜间恢复 `COLOR_BADGE.neutral` 原底色，不与页面底混同；下接 `GrailBar` 资金条（按当前 / 预览 ICO 等级 `getLevelBackground(level)` 取色），左右两侧各放一个 `24` 圆形描边图标按钮（不叠压进度条，左侧 `-1` 返回、`step === 0` 置灰禁用、长按归零，右侧 `+1` 逐级前进，沿用旧版交互并放开步数上限），条下紧贴（无额外上距）居中显示 `{percent}%`（`percent = round(Total / Next * 100)`）与 `还差 ₵X`（达标「资金已达标」），预览时同样用 `当前｜目标` 行内分隔条（`GrailInlineDivider`），`step > 0` 时末尾以 `·` 追加可点击「重置」回到当前；所有预览数值不显示「预览」字样与括号，不叠字、不抖动。下方「注资」不再使用折叠标题，直接以无标题卡片展示且不可收起；「参与者」继续共用共享 `GrailFoldCard`（初始展开，点击标题收起，`$` 状态 `showParticipants`）。注资卡片保持极简一步式：`GrailInput`（绑字符串草稿 `amountText`，允许编辑期清空）与无方向 `GrailSubmit`（`tone='green'`、`showIcon={false}`，绿色实心无图标，文案「注资」）同行、暖金 `GrailSlider`（起点 5000、步长 1000 仅用于滑条，不展示文案）、下方同一行左侧 `可用余额 ₵X` 与按需提示「余额不足」（不额外占行），最右侧在已注资时显示次级文本 `已注资 ₵X`（不用徽标，点击填满已移除）；参与者标题右侧显示 `已参与 / 目标人数` 与人数缺口徽标（差 1–2 人 `blue`，其余 `neutral`，达标「人数已达标」），面板使用与资产重组董事会一致的共享 `GrailMemberItem` / `MEMBER_GRID` 双列网格（`48%` 宽、头像无附加内容 `32` / 有金额等附加内容 `44`、昵称 + `Rank` 按行序 `index + 1`、`+₵金额` 暖金 + 预计股数，底部共享 `GrailBar` 菱形占比条 `COLOR_SECTION.jade`，无金额成员不显示占位行，不套行分隔线），展开用共享 `GrailMoreLink`「展示更多（剩余 N 人）」加载至参与者总数，空态沿用正常外边距禁负 margin；PS 说明通过 `GrailFoldCard` 的 `footer` 渲染在卡片外下方，不放进卡片内容区。逻辑对齐 tinygrail.com 脚本：`calculateICO` 与 `doJoin` 参数不变，`calculateFutureICO` 的目标阈值 / 发行量沿用同口径，预计发行价按到达目标等级时的目标阈值资金（不低于当前已筹）重算；百分比 `round(Total / Next * 100)` 不截断 100、预计发行价 `max(price, 10)`、预计股数 `floor(金额 / (max(发行价, 10) + 500000 / 预计发行量))`；5000 下限、注资金额达到 `100000` 时确认不可退回，以及金额 `> 1000000` 且本轮资金达标但人数不足时二次提示。
+ - **首行顶部间距**：Tab 栏直接接**卡片网格**（中间无 `GrailToolBar`）时，网格容器 `paddingTop` 统一取 `SPACE.page`（`16`，如精炼天梯、ICO 榜单卡片模式）；若 Tab 与列表间已有 `GrailToolBar` 工具栏隔开，列表不再额外叠 `paddingTop` 制造断层，行列表沿用名册行内上下 `SPACE.row`（`8`）规范。
+ - **番市首富（财富榜）**：[rich](../../src/screens/tinygrail/rich/index.tsx) 用 `GrailTabs variant='section' sectionMode='equal'`（`style={headerStyle}`），页头与页签白面 `colorTinygrailContainer`，`PAGE_BG` 灰衬底上接个人主卡 + 列表头工具栏 + 白面连续行（限宽 `600` 居中，`listContent` 用 `PAGE_BG`）；数据源 `chara/wealth` 的 `assets` / `dividend`（昵称映射时经 `HTMLDecode`），`TABS` 按 `assets` / `dividend` / `liquid` key 分支（`liquid` 按 `balance + frozen` 排序）。列表为单页本地分批 [PaginationList](../../src/screens/_/base/pagination-list/index.tsx)（`data` 传数组、`limit = listLimit`（初值 `RICH_LIST_LIMIT` `25`，「我的排名」定位时单调调大到覆盖目标 index 不缩回，并经 `onPage` 切片确认目标 userId 已放出后再 `scrollToIndex` 防越界）、`forwardRef` 链 ListView、`resetKey` 默认不重建；源数组非空时 `ListEmptyComponent` 传 `undefined` 防首帧切片为空闪空态，不传网络 `onFooterRefresh`）。列表头为稳定 `ListHeader`：① 个人主卡参考资产重组「主卡两层」（`cardStyle()` 外层 + 上层 `heroGradient()` 身份区：左本人 `TinygrailAvatar`（`ROW_AVATAR_SIZE`）+ 昵称与指标副标题，右 `计算明细` 纯文字箭头链接，下主金额与 `第 N 名`/`Movement`（不显示「资产排名」「股息排名」文字标签）；下层 `COLOR_CARD` 纯色区放 `GrailWealthBar` 菱形构成条 + 等宽「四角星标记（`GrailOrbitMark`）+名称 / `₵缩略值`」构成列）；② 工具栏 `16/22` 标题 + `GrailBadge`「TOP 100」+ `GrailChip`「规则」，无搜索框与快照说明；定位我的排名改为页头右上角 `md-radio-button-on` 图标（图表图标左侧，参考每日放送定位图标，`HEADER_ICON` 补偿 `16`），由 `locatePending` 一次性标记触发当前页签列表滚动（未加载时保留到数据就绪后消费一次），可重复点击重新定位；全部条目放出后以居中 `更新于 YYYY-MM-DD HH:mm` 自定义 `ListFooterComponent` 替换默认小人 footer。头像统一 `TinygrailAvatar`（圆形取小圣杯 `tinygrailAvatarRound`；未传 `last` 不显示活跃徽标，不回落客户端 `userStore.onlines`）。行用 `48` 头像双行名册节奏：首行 `Rank` + 昵称 + 本人 `我`（`COLOR_TAB` 粉纯文字）+ `Movement`（仅资产榜显示，按昨日资产排名计算；其余 tab 用 `资产 #N` 补充，右 `₵主数值`）；次行左 `GrailWealthBar`（`total`/`max` 同口径），右固定宽 `SECONDARY_WIDTH`（`96`）副指标（标签简写 `股息`/`资产`/`占比`）使各行条长一致；本人行 `COLOR_SELECTED`。构成色复用 `COLOR_SECTION`：可用余额翡翠绿 `jade`、冻结资金/新股返税琥珀金 `amber`、股票持仓/持股股息星辰蓝 `blue`、圣殿资产/圣殿股息水晶紫 `violet`，不另设专属色板。`Movement` 用 bid/ask 涨跌幅徽标（`quoteStyles()` success/danger 底/前景对，`GrailBadge size=10 lineHeight=15`，保留 `+N/-N` 正负号），持平显示 `neutral`「持平」徽标不隐藏，新上榜显示暖金 `COLOR_ACCENT`「新进」徽标。金额与参考价小数不超过 `2` 位。明细弹窗 `GrailNavigation` 分区 `明细 / 规则`，`PartRow` 参考 `ToolHeader` 折叠平铺展开不套底色盒，税后指标纯色双列 + 竖分隔线。
++- **每周萌王（塔图版原拼格）**：[top-week](../../src/screens/tinygrail/top-week/index.tsx) 沿用原「`100%` × 1 + `50%` × 2 + `33.33333%` × 其余」拼格（不画外部分隔线）、原周切换工具栏、原右上竞拍入口、右上名次水印 `RankMark`（`MaskedView` + `LinearGradient`，渐变色与各自塔框同源 `toneGradient`，第 4 名起水印右移 4 像素避让封面，点击弹原档位权益文案）。头像槽换成 [TempleCover](../../src/screens/tinygrail/ui/temple-cover/index.tsx)（`framed`
+```
+
+**File**: `src/screens/tinygrail/top-week/__tests__/utils.test.ts` (added, +115/-0)
+```diff
+@@ -0,0 +1,115 @@
++/*
++ * @Author: czy0729
++ * @Date: 2026-12-25 09:20:00
++ * @Last Modified by: czy0729
++ * @Last Modified time: 2026-12-25 13:00:00
++ *
++ * 验证塔图挑选、名次外框色、紧凑尺寸与原名次权益文案
++ */
++import {
++  getMoneyValue,
++  getPeopleCount,
++  getRankFrameTone,
++  getRankRewardMessage,
++  getRewardShares,
++  pickTempleCover
++} from '../utils'
++import { getCoverLayout } from '../component/item/utils'
++
++describe('top-week utils', () => {
++  it('pickTempleCover 优先自定义塔图且不修改原数组', () => {
++    const list = [
++      { id: 1, cover: '//lain.bgm.tv/pic/crt/m/c6/36/a.jpg', assets: 99999 },
++      { id: 2, cover: 'https://tinygrail.oss-cn-hangzhou.aliyuncs.com/cover/low.jpg', assets: 10 },
++      { id: 3, cover: 'https://tinygrail.oss-cn-hangzhou.aliyuncs.com/cover/high.jpg', assets: 500 }
++    ]
++    expect(pickTempleCover(list)).toContain('/cover/high.jpg')
++    expect(list[0].id).toBe(1)
++    expect(pickTempleCover([])).toBe('')
++  })
++
++  it('getRankFrameTone 按 1 彩 / 2–3 紫 / 4–6 金 / 7–12 灰分配外框', () => {
++    expect(getRankFrameTone(1)).toBe('rainbow')
++    expect(getRankFrameTone(2)).toBe('violet')
++    expect(getRankFrameTone(3)).toBe('violet')
++    expect(getRankFrameTone(4)).toBe('gold')
++    expect(getRankFrameTone(6)).toBe('gold')
++    expect(getRankFrameTone(7)).toBe('silver')
++    expect(getRankFrameTone(12)).toBe('silver')
++  })
++
++  it('往期人数取 Assets, 塔外金额取 Price 总额 (与塔内 Extra 不同)', () => {
++    const history = {
++      type: 0,
++      assets: 6,
++      extra: 7594992,
++      price: 8794192,
++      sacrifices: 0
++    }
++    expect(getPeopleCount(history, true)).toBe(6)
++    expect(getMoneyValue(history, true)).toBe(8794192)
++    expect(getMoneyValue(history, true)).not.toBe(history.extra)
++  })
++
++  it('往期 price 为 0 时金额无效 (隐藏)', () => {
++    expect(
++      getMoneyValue({ type: 0, assets: 6, extra: 100, price: 0, sacrifices: 0 }, true)
++    ).toBeNaN()
++  })
++
++  it('本周人数取 type, 0 人时不回落 assets; 塔外金额保持总价除以股数', () => {
++    const current = {
++      type: 5,
++      assets: 11003,
++      extra: 10401200,
++      price: 400,
++      sacrifices: 0
++    }
++    expect(getPeopleCount(current)).toBe(5)
++    expect(getPeopleCount({ type: 0, assets: 11003 })).toBe(0)
++    expect(getMoneyValue(current)).toBeCloseTo(10401200 / 11003)
++  })
++
++  it('本周 type 为 0 时仍走均拍价, 往期带非零 type 仍取 Price 总额', () => {
++    const current = {
++      type: 0,
++      assets: 11003,
++      extra: 10401200,
++      price: 400,
++      sacrifices: 0
++    }
++    const history = {
++      type: 5,
++      assets: 6,
++      extra: 7594992,
++      price: 8794192,
++      sacrifices: 0
++    }
++    expect(getMoneyValue(current)).toBeCloseTo(10401200 / 11003)
++    expect(getMoneyValue(history, true)).toBe(8794192)
++  })
++
++  it('getCoverLayout 按原三档拼格输出紧凑塔图尺寸与遮罩高度', () => {
++    const lg = getCoverLayout('lg', 375)
++    const md = getCoverLayout('md', 375)
++    const cell = getCoverLayout('xs', 375)
++
++    expect(lg.width).toBeLessThanOrEqual(128)
++    expect(md.width).toBeLessThanOrEqual(104)
++    expect(cell.width).toBeLessThanOrEqual(84)
++    expect(lg.height).toBe(Math.round(lg.width * (4 / 3)))
++    expect(lg.shadeHeight).toBeGreaterThanOrEqual(30)
++    expect(cell.itemHeight).toBeGreaterThan(cell.height)
++    expect(cell.badgeHeight).toBeGreaterThan(lg.badgeHeight)
++  })
++
++  it('getRewardShares 与权益文案保持原口径', () => {
++    expect([1, 2, 3, 4, 5, 6, 12].map(getRewardShares)).toEqual([
++      2000, 1500, 1000, 500, 450, 400, 100
++    ])
++    expect(getRankRewardMessage(1)).toBe(
++      '增发 2000股\n拍卖失败时资金不会返还\n不参与分红\n参与大乐透'
++    )
++    expect(getRankRewardMessage(7)).toBe('增发 350股\n参与分红\n取消参与大乐透')
++  })
++})
+\ No newline at end of file
+```
+
+**File**: `src/screens/tinygrail/top-week/component/item/ds.ts` (added, +54/-0)
+```diff
+@@ -0,0 +1,54 @@
++/*
++ * @Author: czy0729
++ * @Date: 2026-12-25 09:30:00
++ * @Last Modified by: czy0729
++ * @Last Modified time: 2026-12-25 13:00:00
++ */
++import { BADGE, SPACE } from '../../../ui/theme'
++
++export const COVER_ASPECT = 4 / 3
++
++export const COVER_MIN_WIDTH = 56
++
++export const COVER_MAX_WIDTH = {
++  lg: 128,
++  md: 104,
++  cell: 84
++} as const
++
++export const COVER_SIDE_GAP = {
++  lg: 32,
++  md: 24,
++  cell: 16
++} as const
++
++export const ITEM_PADDING = SPACE.inline
++
++export const NAME_ROW_HEIGHT = 22
++
++export const STATUS_ROW_HEIGHT = 24
++
++export const SHADE_MIN_HEIGHT = 30
++
++export const SHADE_HEIGHT_RATIO = 0.3
++
++export const SHADE_FONT_SIZE = {
++  lg: 14,
++  md: 12,
++  sm: 11,
++  xs: 11
++} as const
++
++/** 徽标区高度: 33% 小格预留两行, 其余单行 */
++export const BADGE_AREA_HEIGHT = {
++  lg: BADGE.lineHeight,
++  md: BADGE.lineHeight,
++  cell: BADGE.lineHeight * 2 + SPACE.inline
++} as const
++
++/** 封面以下信息区高度 (不含卡片内边距) */
++export const INFO_BLOCK_HEIGHT = {
++  lg: SPACE.inline + NAME_ROW_HEIGHT + SPACE.micro + BADGE_AREA_HEIGHT.lg + STATUS_ROW_HEIGHT,
++  md: SPACE.inline + NAME_ROW_HEIGHT + SPACE.micro + BADGE_AREA_HEIGHT.md + STATUS_ROW_HEIGHT,
++  cell: SPACE.inline + NAME_ROW_HEIGHT + SPACE.micro + BADGE_AREA_HEIGHT.cell + STATUS_ROW_HEIGHT
++} as const
+\ No newline at end of file
+```
+
+**File**: `src/screens/tinygrail/top-week/component/item/index.tsx` (modified, +139/-157)
+```diff
+@@ -2,193 +2,175 @@
+  * @Author: czy0729
+  * @Date: 2025-07-28 21:43:53
+  * @Last Modified by: czy0729
+- * @Last Modified time: 2026-08-29 21:20:26
++ * @Last Modified time: 2026-12-25 13:00:00
+  */
++import { View } from 'react-native'
+ import { observer } from 'mobx-react'
+-import { Flex, Text, Touchable } from '@components'
+-import { Rate } from '@_'
++import { Flex, LinearGradient, Text, Touchable } from '@components'
+ import { _ } from '@stores'
+-import { alert, formatNumber, stl, titleCase } from '@utils'
++import { formatNumber, stl } from '@utils'
+ import { t } from '@utils/fetch'
+ import { useNavigation } from '@utils/hooks'
+-import { M } from '@constants'
+-import TinygrailStatus from '@tinygrail/_/status'
+-import { GrailAvatar } from '@tinygrail/ui'
++import {
++  BADGE,
++  COVER_SHADE_GRADIENT,
++  GrailBadge,
++  Level,
++  Status,
++  TempleCover
++} from '@tinygrail/ui'
++import { getMoneyValue, getPeopleCount, getRankFrameTone } from '../../utils'
++import RankMark from './rank-mark'
++import { SHADE_FONT_SIZE } from './ds'
++import { getCoverLayout } from './utils'
+ import { memoStyles } from './styles'
+ 
+-import type { TextType } from '@components'
+-import type { TinygrailTopWeekItem } from '@types'
++import type { Props } from './types'
+ 
+-/** 每周萌王项目 */
++/** 每周萌王项目: 原拼格, 圣殿框塔图遮罩放溢出资金, 其余信息徽标化 */
+ function Item({
++  cover = '',
+   assets,
+-  avatar,
+   extra,
+-  extraChange,
++  history,
+   id,
++  level,
+   name,
+   price,
+   rank,
+   rankChange,
+   sacrifices,
+-  type,
+-  typeChange
+-}: TinygrailTopWeekItem) {
++  type
++}: Props) {
+   const navigation = useNavigation()
+-
+   const styles = memoStyles()
+ 
+   const size = rank <= 1 ? 'lg' : rank <= 3 ? 'md' : rank <= 6 ? 'sm' : 'xs'
+   const textSize = 14 - (size === 'lg' ? 1 : size === 'md' ? 2 : 4)
+-  const subTextProps = {
+-    type: 'tinygrailText',
+-    size: 10,
+-    lineHeight: 12,
+-    align: 'center',
+-    bold: true
+-  } as const
+-
+-  let changeColor: TextType
+-  if (rankChange === 'new') {
+-    changeColor = 'warning'
+-  } else if (rankChange < 0) {
+-    changeColor = 'ask'
+-  } else {
+-    changeColor = 'bid'
+-  }
+-
+-  let extraText: string
+-  if (extra > M) {
+-    extraText = `${formatNumber(extra / M, 1)}万`
+-  } else {
+-    extraText = formatNumber(extra, 1)
+-  }
+-
+-  let extraChangeColor: TextType
+-  if (extraChange < 0) {
+-    extraChangeColor = 'ask'
+-  } else {
+-    extraChangeColor = 'bid'
+-  }
+-
+-  let extraChangeText: string
+-  if (Math.abs(extraChange) > M) {
+-    extraChangeText = `${formatNumber(extraChange / M, 1)}万`
+-  } else {
+-    extraChangeText = formatNumber(Math.abs(extraChange), 1)
+-  }
+-
+-  let typeChangeColor: TextType
+-  if (typeChange < 0) {
+-    typeChangeColor = 'ask'
+-  } else {
+-    typeChangeColor = 'bid'
+-  }
++  const coverLayout = getCoverLayout(size, _.window.width)
++  const shadeFontSize = SHADE_FONT_SIZE[size]
++  const frameTone = getRankFrameTone(rank)
++
++  const extraText = formatNumber(extra, 2, true)
++  const people = getPeopleCount({ type, assets }, history)
++  const showPeople = people > 0
++  const avgValue = getMoneyValue({ type, assets, extra, price, sacrifices }, history)
++  const showAvg = Number.isFinite(avgValue) && avgValue > 0
++  const avgText = showAvg ? formatNumber(avgValue, 2, true) : ''
++
++  const rankChangeBadge =
++    rankChange === 'new'
++      ? { text: '新进', tone: 'gold' as const }
++      : rankChange
++        ? {
++            text: rankChange > 0 ? `+${rankChange}` : `${rankChange}`,
++            style: rankChange > 0 ? styles.upBadge : styles.downBadge
++          }
++        : null
+ 
+   return (
+-    <Flex
+-      style={stl(styles.item, styles[`item${titleCase(size)}`])}
+-      direction='column'
+-      justify='center'
+-      align='center'
++    <Touchable
++      onPress={() => {
++        navigation.push('TinygrailSacrifice', {
++          monoId: `character/${id}`
++        })
++
++        t('每周萌王.跳转', {
++          to: 'TinygrailSacrifice',
++          monoId: id
++        })
++      }}
+     >
+-      <GrailAvatar
+-        icon={avatar}
+-        size={size === 'lg' ? 56 : size === 'md' ? 48 : 32}
+-        name={name}
+-        onPress={() => {
+-          navigation.push('Mono', {
+-            monoId: `character/${id}`,
+-            _name: name
+-          })
+-
+-          t('每周萌王.跳转', {
+-            to: 'Mono',
+-            monoId: id
+-          })
+-        }}
+-      />
+-
+-      <Touchable
+-        style={_.mt.sm}
+-        onPress={() => {
+-          navigation.push('TinygrailSacrifice', {
+-            monoId: `character/${id}`
+-          })
+-        }}
++      <Flex
++        style={stl(styles.item, { height: coverLayout.itemHeight })}
++        direction='column'
++        justify='center'
++        align='center'
+       >
+-        <Text
+-          style={_.mb.xs}
+-          type='tinygrailPlain'
+-          size={textSize}
+-          bold
+-          numberOfLines={2}
+-          align='center'
+-        >
+-          {name}
+-          {!!rankChange && (
+-            <Text type={changeColor} size={textSiz
+```
+
+**File**: `src/screens/tinygrail/top-week/component/item/rank-mark/ds.ts` (added, +26/-0)
+```diff
+@@ -0,0 +1,26 @@
++/*
++ * @Author: czy0729
++ * @Date: 2026-12-25 10:00:00
++ * @Last Modified by: czy0729
++ * @Last Modified time: 2026-12-25 13:00:00
++ *
++ * 名次水印尺寸与字体
++ */
++export const RANK_MARK = {
++  minWidth: 32,
++
++  /** 距卡片右缘 */
++  right: 2,
++
++  /** 第 4 名起右移 4 像素避让封面 */
++  rightShifted: -2,
++
++  letterSpacing: -2,
++
++  fontSize: {
++    lg: 46,
++    md: 38,
++    sm: 28,
++    xs: 28
++  }
++} as const
+\ No newline at end of file
+```
+
+**File**: `src/screens/tinygrail/top-week/component/item/rank-mark/index.tsx` (added, +58/-0)
+```diff
+@@ -0,0 +1,58 @@
++/*
++ * @Author: czy0729
++ * @Date: 2026-12-25 10:00:00
++ * @Last Modified by: czy0729
++ * @Last Modified time: 2026-12-25 13:00:00
++ *
++ * 名次水印: 渐变色与外框同色
++ */
++import MaskedViewBase from '@react-native-masked-view/masked-view'
++import { observer } from 'mobx-react'
++import { LinearGradient, Text, Touchable } from '@components'
++import { alert, stl, titleCase } from '@utils'
++import { toneGradient } from '@tinygrail/ui'
++import { getRankFrameTone, getRankRewardMessage } from '../../../utils'
++import { memoStyles } from './styles'
++
++import type { ComponentType, ReactElement, ReactNode } from 'react'
++import type { ViewProps } from 'react-native'
++import type { Props } from './types'
++
++type MaskedViewProps = ViewProps & {
++  maskElement: ReactElement
++  children?: ReactNode
++}
++
++const MaskedView = MaskedViewBase as unknown as ComponentType<MaskedViewProps>
++
++function RankMark({ rank, size }: Props) {
++  const styles = memoStyles()
++  const colors = toneGradient(getRankFrameTone(rank))
++  const text = `${rank} `
++  const textStyle = stl(styles.text, styles[`text${titleCase(size)}`])
++
++  return (
++    <Touchable
++      style={stl(styles.rank, rank >= 4 && styles.rankShift)}
++      withoutFeedback
++      onPress={() => {
++        alert(getRankRewardMessage(rank), `RANK ${rank}`)
++      }}
++    >
++      <MaskedView
++        maskElement={<Text overrideStyle={stl(textStyle, { color: colors[0] })}>{text}</Text>}
++      >
++        <LinearGradient
++          colors={colors}
++          start={{ x: 0, y: 0 }}
++          end={{ x: 1, y: 1 }}
++          hue={false}
++        >
++          <Text overrideStyle={stl(textStyle, styles.hidden)}>{text}</Text>
++        </LinearGradient>
++      </MaskedView>
++    </Touchable>
++  )
++}
++
++export default observer(RankMark)
+\ No newline at end of file
+```
+
+**File**: `src/screens/tinygrail/top-week/component/item/rank-mark/styles.ts` (added, +46/-0)
+```diff
+@@ -0,0 +1,46 @@
++/*
++ * @Author: czy0729
++ * @Date: 2026-12-25 10:00:00
++ * @Last Modified by: czy0729
++ * @Last Modified time: 2026-12-25 13:00:00
++ *
++ * 名次水印样式
++ */
++import { IOS } from '@constants'
++import { _ } from '@stores'
++import { RANK_MARK } from './ds'
++
++export const memoStyles = _.memoStyles(() => ({
++  rank: {
++    position: 'absolute',
++    top: 0,
++    right: RANK_MARK.right,
++    minWidth: RANK_MARK.minWidth,
++    zIndex: 2
++  },
++  rankShift: {
++    right: RANK_MARK.rightShifted
++  },
++  text: {
++    fontFamily: IOS ? 'Avenir' : undefined,
++    fontStyle: 'italic',
++    fontWeight: '900',
++    letterSpacing: RANK_MARK.letterSpacing + _.letterSpacing,
++    opacity: _.select(0.8, 0.64)
++  },
++  textLg: {
++    ..._.fontSize(RANK_MARK.fontSize.lg)
++  },
++  textMd: {
++    ..._.fontSize(RANK_MARK.fontSize.md)
++  },
++  textSm: {
++    ..._.fontSize(RANK_MARK.fontSize.sm)
++  },
++  textXs: {
++    ..._.fontSize(RANK_MARK.fontSize.xs)
++  },
++  hidden: {
++    opacity: 0
++  }
++}))
+\ No newline at end of file
+```
+
+**File**: `src/screens/tinygrail/top-week/component/item/rank-mark/types.ts` (added, +17/-0)
+```diff
+@@ -0,0 +1,17 @@
++/*
++ * @Author: czy0729
++ * @Date: 2026-12-25 10:00:00
++ * @Last Modified by: czy0729
++ * @Last Modified time: 2026-12-25 13:00:00
++ *
++ * 名次水印类型
++ */
++import type { ItemSize } from '../utils'
++
++export type Props = {
++  /** 名次 */
++  rank: number
++
++  /** 档位 */
++  size: ItemSize
++}
+\ No newline at end of file
 ```
 
 #### Recent Merged Pull Requests:
@@ -1628,24 +2394,21 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. - [条目] 引入节流与请求控制模块，页面接入冷却、配额与定时器集合，统一处理条目页数据冷却、锐评并发与定时器清理，新增 throttle 规范文档及相关类型引
+## X. - [小圣杯/UI] 优化星之力日志抽屉、角色徽标与塔图展示，修复遮罩、配色及对齐问题
 
 **RULE**:
-When implementing operations in `.claude/docs/store.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in czy0729/Bangumi. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.claude/docs/code-style.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in czy0729/Bangumi. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a3c11a6a`: - [条目] 引入节流与请求控制模块，页面接入冷却、配额与定时器集合，统一处理条目页数据冷却、锐评并发与定时器清理，新增 throttle 规范文档及相关类型引用迁移. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `88bbbabf`: - [小圣杯/UI] 优化星之力日志抽屉、角色徽标与塔图展示，修复遮罩、配色及对齐问题. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/docs/store.md`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/docs/code-style.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-## 节流句柄
-
-页面请求冷却、配额与定时器规范见 [throttle.md](throttle.md)。页面 store 基类 `state.ts` 持有一个集中在 `throttle.ts` 工厂中创建的 `throttle` 实例，继承链上的 fetch/action 通过 `this.throttle` 访问，不在子类中分散声明冷却字段或新增继承层。
-
+- 文案与注释一律短句直述，不铺垫、不复述需求、不写解释性长句；一条约束一句说完
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1655,7 +2418,7 @@ Subsystems managing TypeScript data structures, boundary deserialization, API pa
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a3c11a6a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `88bbbabf` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-27T04:37:49.409Z",
+  "last_updated": "2026-12-27T04:50:00.364Z",
   "directives": [
     {
       "id": "CD-001",
@@ -194922,15 +194922,44 @@
       "domain_letter": "H"
     },
     {
-      "id": "CD-XQ74",
+      "id": "CD-DE7F",
       "directive_title": "panels): show and drag the layer panel's scrollbars",
       "source_repo": "zseven-w-openpencil-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-XQ74-panels-show-and-drag-the-layer-panel-s-scrollbars.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-DE7F-panels-show-and-drag-the-layer-panel-s-scrollbars.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-27",
       "domain_letter": "K"
+    },
+    {
+      "id": "CD-DCDJ",
+      "directive_title": "- [小圣杯/UI] 优化星之力日志抽屉、角色徽标与塔图展示，修复遮罩、配色及对齐问题",
+      "source_repo": "czy0729-bangumi-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-DCDJ-ui.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-27",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-EF4781",
+      "directive_title": "- [小圣杯/UI] 优化星之力日志抽屉、角色徽标与塔图展示，修复遮罩、配色及对齐问题",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "czy0729-bangumi",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-EF4781--ui-.md",
+      "staged_date": "2026-12-27"
+    },
+    {
+      "id": "CD-REV-55771B",
+      "directive_title": "panels): show and drag the layer panel's scrollbars",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zseven-w-openpencil",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-55771B-panels-show-and-drag-the-layer-panel-s-s.md",
+      "staged_date": "2026-12-27"
     }
   ]
 }

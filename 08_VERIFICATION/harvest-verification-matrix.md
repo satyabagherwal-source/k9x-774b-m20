@@ -22129,3 +22129,5 @@
 | `CYCLE-20261227-XBRH` | `2026-12-27T04:37:30.701Z` | `openai/gpt-oss-120b` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-openai-gpt-oss-120b-learnings.md` | Yes (`3e242c14...`) |
 | `CYCLE-20261227-XDYG` | `2026-12-27T04:37:33.544Z` | `actix/actix-web` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16115` | Yes (`4b4086de...`) |
 | `CYCLE-20261227-XISV` | `2026-12-27T04:37:39.823Z` | `ZSeven-W/op-studio` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16116` | Yes (`47278faa...`) |
+| `CYCLE-20261227-CZKK` | `2026-12-27T04:49:41.396Z` | `meta-llama/Meta-Llama-3-8B-Instruct` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-meta-llama-meta-llama-3-8b-instruct-learnings.md` | Yes (`120968bc...`) |
+| `CYCLE-20261227-D796` | `2026-12-27T04:49:51.354Z` | `czy0729/Bangumi` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16117` | Yes (`9ac70eaa...`) |

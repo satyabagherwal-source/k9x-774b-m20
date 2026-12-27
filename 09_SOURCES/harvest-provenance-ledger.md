@@ -22162,3 +22162,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-openai-gpt-oss-120b` | `https://huggingface.co/openai/gpt-oss-120b` | `hf-openai-` | Multi-dimensional audit evidence | 2026-12-27T04:37:30.705Z |
 | `learn-github-actix-actix-web` | `https://github.com/actix/actix-web` | `f5e1c513` | Multi-dimensional audit evidence | 2026-12-27T04:37:33.548Z |
 | `learn-github-zseven-w-op-studio` | `https://github.com/ZSeven-W/openpencil` | `08571b93` | Multi-dimensional audit evidence | 2026-12-27T04:37:39.827Z |
+| `learn-huggingface-meta-llama-meta-llama-3-8b-instruct` | `https://huggingface.co/meta-llama/Meta-Llama-3-8B-Instruct` | `hf-meta-ll` | Multi-dimensional audit evidence | 2026-12-27T04:49:41.401Z |
+| `learn-github-czy0729-bangumi` | `https://github.com/czy0729/Bangumi` | `42bb49fe` | Multi-dimensional audit evidence | 2026-12-27T04:49:51.359Z |

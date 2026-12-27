@@ -905,8 +905,8 @@
     "sourceUrl": "https://huggingface.co/meta-llama/Meta-Llama-3-8B-Instruct",
     "sourceVersion": "hf-meta-llama-meta-llama-3-8b-instruct",
     "license": "Open-Source",
-    "contentHash": "3de3e6a34894bee8783a3a25f1701aaa37655f34a110c99661770cc1d9edeed1",
-    "lastHarvestedAt": "2026-12-24T08:35:26.354Z",
+    "contentHash": "120968bc8c26c0a520ca8b39d34f7f88efa7f39a3341516c5868fbf4fe623904",
+    "lastHarvestedAt": "2026-12-27T04:49:41.401Z",
     "learningId": "learn-huggingface-meta-llama-meta-llama-3-8b-instruct"
   },
   "hf-openai-gpt-oss-120b": {
@@ -5303,10 +5303,10 @@
     "repository": "czy0729/Bangumi",
     "platform": "github",
     "sourceUrl": "https://github.com/czy0729/Bangumi",
-    "sourceVersion": "91f0f9a7",
+    "sourceVersion": "42bb49fe",
     "license": "MIT",
-    "contentHash": "609798ac21ac7c00907337b6971e371e9be4eb0f3f58e7cc22b6e31641edd444",
-    "lastHarvestedAt": "2026-12-24T08:55:46.121Z",
+    "contentHash": "9ac70eaaf0804d5893fd799d8420da18f42207e97c7676383e36fc5f512de6e7",
+    "lastHarvestedAt": "2026-12-27T04:49:51.359Z",
     "learningId": "learn-github-czy0729-bangumi"
   },
   "aquasecurity-tfsec": {
