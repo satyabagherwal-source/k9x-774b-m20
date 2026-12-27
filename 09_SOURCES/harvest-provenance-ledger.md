@@ -22199,3 +22199,6 @@ Every entry in this ledger must capture:
 | `learn-github-cilium-cilium` | `https://github.com/cilium/cilium` | `a6620aa8` | Multi-dimensional audit evidence | 2026-12-27T08:51:58.249Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `fe06cb46` | Multi-dimensional audit evidence | 2026-12-27T08:56:33.699Z |
 | `learn-dom-k-2b8c990f` | `project://nucleoidai-nucleoid` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md` | 2026-12-27T08:57:18.736Z |
+| `learn-github-trinodb-trino` | `https://github.com/trinodb/trino` | `90cc627b` | Multi-dimensional audit evidence | 2026-12-27T09:27:39.216Z |
+| `learn-huggingface-naiveai-naive-n0-5-flash` | `https://huggingface.co/NaiveAI/Naive-N0.5-Flash` | `hf-naiveai` | Multi-dimensional audit evidence | 2026-12-27T09:31:20.293Z |
+| `learn-github-projectdiscovery-nuclei` | `https://github.com/projectdiscovery/nuclei` | `d115e10d` | Multi-dimensional audit evidence | 2026-12-27T09:33:14.530Z |

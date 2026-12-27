@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-27T08:56:33.711Z",
+  "last_updated": "2026-12-27T09:33:14.544Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1430,14 +1430,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-naiveai-naive-n0-5-flash",
-      "content_hash": "abac61bf5e05abcd4348a15fc3ffb3a50ecd353d10114509b370cff620aa7939",
-      "verified_at": "2026-12-24T14:28:24.111Z",
+      "content_hash": "ca621b82ad929e8ae229be2f526269ade7d4a56e644e9600816aa65cdae9e74a",
+      "verified_at": "2026-12-27T09:31:20.304Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-24T14:28:24.111Z"
+      "last_updated": "2026-12-27T09:31:20.304Z"
     },
     "openai/clip-vit-base-patch32": {
       "repository": "openai/clip-vit-base-patch32",
@@ -5301,14 +5301,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-projectdiscovery-nuclei",
-      "content_hash": "18978b65e040de64022496c6bf0a75df496a52f3416e247840d3af52d6a46d3d",
-      "verified_at": "2026-12-27T01:20:55.776Z",
+      "content_hash": "f6b83a2159452581940cb97c33865f240e586eea4bc66dabe438d5f15d57a925",
+      "verified_at": "2026-12-27T09:33:14.543Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-27T01:20:55.777Z"
+      "last_updated": "2026-12-27T09:33:14.543Z"
     },
     "okteto/okteto": {
       "repository": "okteto/okteto",
@@ -7731,14 +7731,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-trinodb-trino",
-      "content_hash": "2b78ba3ca409371bd3f82dc0efe21ab7625caf90165b2ff8bda31be8b1fff26c",
-      "verified_at": "2026-12-26T00:25:09.347Z",
+      "content_hash": "e0d59b561ed08f5353028ae28869664506867e1cb99a6d8825aed8f79cfde1e3",
+      "verified_at": "2026-12-27T09:27:39.228Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-26T00:25:09.347Z"
+      "last_updated": "2026-12-27T09:27:39.228Z"
     },
     "pinterest/gestalt": {
       "repository": "pinterest/gestalt",

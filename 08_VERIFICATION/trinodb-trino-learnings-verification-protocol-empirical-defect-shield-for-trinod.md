@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-26T00:25:21.562Z",
+  "timestamp": "2026-12-27T09:33:23.456Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-trinodb-trino-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [trinodb-trino-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-26T00:25:21.562Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-27T09:33:23.456Z`  
 > **Learning ID**: `LEARN-EVO-trinodb-trino-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/trinodb-trino-learnings.md`  
 > **Source**: github ([https://github.com/trinodb/trino](https://github.com/trinodb/trino))  
-> **Source Version**: `9e06724a`  
+> **Source Version**: `90cc627b`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-26T00:25:06.851Z  
+> **Timestamp**: 2026-12-27T09:27:37.076Z  
 > **Learning ID**: `learn-github-trinodb-trino`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/trinodb-trino-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/trinodb/trino](https://github.com/trinodb/trino))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-26T00:25:06.844Z  
+> **Harvest Timestamp**: 2026-12-27T09:27:32.360Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Official repository of Trino, the distributed SQL query engine for big data, formerly known as PrestoSQL (https://trino.io)
 - **Primary Language / Ecosystem**: Java
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 13628 stars
+- **Stars / Engagement**: 13629 stars
 
 ---
 
@@ -1879,324 +1879,469 @@ export const SqlBlock = ({ language, code }) => {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `9e06724a` (2026-12-25)
-**Commit Message**: Fix Parquet statistics of extreme timestamps
+### Incident Patch 1: `a98f997a` (2026-12-26)
+**Commit Message**: Gather small aggregated join builds locally
 
-The smallest timestamps in microseconds can be read, but converting
-them for the comparison with a filter overflowed, and the query failed
-because of corrupted statistics. Extreme values in milliseconds had the
-same problem.
+A small build is gathered to avoid the slower partitioned lookup, but
+not when its partitioned local exchange is below an aggregation.
 
-Read the data without using statistics that cannot be converted.
+CPU time of a join with a build grouped on the join keys, probe of
+4.5M rows, task concurrency 8, median of three rounds of 25 runs:
 
-**File**: `lib/trino-parquet/src/main/java/io/trino/parquet/predicate/TupleDomainParquetPredicate.java` (modified, +14/-2)
+  build source rows    before     after
+              1.5K     116 ms     86 ms
+               15K     138 ms    107 ms
+              750K     631 ms    475 ms
+
+**File**: `core/trino-main/src/main/java/io/trino/sql/planner/iterative/rule/UseNonPartitionedJoinLookupSource.java` (modified, +30/-11)
 ```diff
-@@ -479,7 +479,13 @@ private static Domain getDomain(
-                         return Domain.create(ValueSet.all(type), hasNullValue);
-                     }
+@@ -17,7 +17,6 @@
+ import com.google.common.collect.ImmutableList;
+ import io.trino.Session;
+ import io.trino.cost.StatsProvider;
+-import io.trino.matching.Capture;
+ import io.trino.matching.Captures;
+ import io.trino.matching.Pattern;
+ import io.trino.operator.join.spilling.LookupJoinOperator;
+@@ -26,9 +25,12 @@
+ import io.trino.sql.planner.iterative.Lookup;
+ import io.trino.sql.planner.iterative.Rule;
+ import io.trino.sql.planner.optimizations.PlanNodeSearcher;
++import io.trino.sql.planner.plan.AggregationNode;
+ import io.trino.sql.planner.plan.ExchangeNode;
++import io.trino.sql.planner.plan.FilterNode;
+ import io.trino.sql.planner.plan.JoinNode;
+ import io.trino.sql.planner.plan.PlanNode;
++import io.trino.sql.planner.plan.ProjectNode;
+ import io.trino.sql.planner.plan.TableScanNode;
+ import io.trino.sql.planner.plan.UnnestNode;
+ import io.trino.sql.planner.plan.ValuesNode;
+@@ -40,8 +42,7 @@
+ import static io.trino.sql.planner.SystemPartitioningHandle.SINGLE_DISTRIBUTION;
+ import static io.trino.sql.planner.plan.ExchangeNode.Scope.LOCAL;
+ import static io.trino.sql.planner.plan.ExchangeNode.Type.GATHER;
+-import static io.trino.sql.planner.plan.Patterns.Join.right;
+-import static io.trino.sql.planner.plan.Patterns.exchange;
++import static io.trino.sql.planner.plan.ExchangeNode.gatheringExchange;
+ import static io.trino.sql.planner.plan.Patterns.join;
  
--                    rangesBuilder.addValue(timestampEncoder.getTimestamp(decodeInt96Timestamp(Binary.fromConstantByteArray(minSlice.getBytes()))));
-+                    try {
-+                        rangesBuilder.addValue(timestampEncoder.getTimestamp(decodeInt96Timestamp(Binary.fromConstantByteArray(minSlice.getBytes()))));
-+                    }
-+                    catch (ArithmeticException e) {
-+                        // The conversion overflows for values near the limits of the type, so these statistics are not used
-+                        return Domain.create(ValueSet.all(type), hasNullValue);
-+                    }
-                 }
-                 return Domain.create(rangesBuilder.build(), hasNullValue);
-             }
-@@ -512,7 +518,13 @@ private static Domain getDomain(
-                         }
-                     }
+ /**
+@@ -60,16 +61,13 @@
+  *         localExchange(gather)
+  * </pre>
+  * for small build sides.
++ * When the partitioned exchange is below an aggregation, projection or filter, the gathering exchange is added on top of the build.
+  * Avoiding partitioned exchange on the probe side improves {@link LookupJoinOperator} performance.
+  */
+ public class UseNonPartitionedJoinLookupSource
+         implements Rule<JoinNode>
+ {
+-    private static final Capture<ExchangeNode> RIGHT_EXCHANGE_NODE = Capture.newCapture();
+-    private static final Pattern<JoinNode> JOIN_PATTERN = join()
+-            .with(right().matching(exchange()
+-                    .matching(UseNonPartitionedJoinLookupSource::canBeTranslatedToLocalGather)
+-                    .capturedAs(RIGHT_EXCHANGE_NODE)));
++    private static final Pattern<JoinNode> JOIN_PATTERN = join();
  
--                    rangesBuilder.addRangeInclusive(timestampEncoder.getTimestamp(min), timestampEncoder.getTimestamp(max));
-+                    try {
-+                        rangesBuilder.addRangeInclusive(timestampEncoder.getTimestamp(min), timestampEncoder.getTimestamp(max));
-+                    }
-+                    catch (ArithmeticException e) {
-+                        // The conversion overflows for values near the limits of the type, so these statistics are not used
-+                        return Domain.create(ValueSet.all(type), hasNullValue);
-+                    }
-                 }
-                 return Domain.create(rangesBuilder.build(), hasNullValue);
-             }
-```
-
-**File**: `lib/trino-parquet/src/test/java/io/trino/parquet/TestTupleDomainParquetPredicate.java` (modified, +8/-1)
-```diff
-@@ -711,6 +711,10 @@ private void testTimestampInt96(int precision, LocalDateTime baseTime, Object ba
-         assertThat(getDomain(columnDescriptor, timestampType, 10, timestampColumnStats(baseTime, baseTime), ID, UTC)).isEqualTo(singleValue(timestampType, baseDomainValue));
-         // INT96 binary ranges ignored when min <> max
-         assertThat(getDomain(columnDescriptor, timestampType, 10, timestampColumnStats(baseTime.minusSeconds(10), baseTime), ID, UTC)).isEqualTo(create(ValueSet.all(timestampType), false));
-+
-+        // the conversion of the smallest microseconds overflows
-+        LocalDateTime smallestTime = LocalDateTime.of(-290308, 12, 21, 19, 59, 5, 224192000);
-+        assertThat(getDomain(columnDescriptor, timestampType, 10, timestampColumnStats(smallestTime, smallestTime), ID, UTC)).isEqualTo(create(ValueSet.all(timestampType), false));
-     }
- 
-     @Test
-@@ -775,6 +779,9 @@ else if (baseDomainValue instanceof LongTimestamp longTimestamp) {
-         long maxValue = toEpochWithPrecision(maxTime, parquetPrecision);
-         assertThat(getDomain(columnDescriptor, timestampType, 10, longColumnStats(minValue, minValue), ID, UTC)).isEqualTo(singleValue(timestampType, baseDomainValue));
-         assertThat(getDomain(columnDescriptor, timestampType, 10, longColumnStats(minValue, maxValue), ID, UTC)).isEqualTo(create(ValueSet.ofRanges(range(timestampType, baseDomainValue, true, maxDomainValue, true)), false));
-+
-+        // the conversion of the smallest and largest values may overflow
-+        assertThat(getDomain(columnDescriptor, timestampType, 10, longColumnStats(Long.MIN_VALUE, Long.MAX_VALUE), ID, UTC).contains(singleValue(timestampType, baseDomainValue))).isTrue();
-     }
- 
-     @Test
-@@ -853,7 +860,7 @@ private static byte[] toParquetEncoding(LocalDateTime timestamp)
- 
-         Slice slice = Slices.allocate(12);
-         slice.setLong(0, timeOfDayNanos);
--        slice.setInt(8, millisToJulianDay(timestamp.atZone(ZoneOffset.UTC).toInstant().toEpochMilli()));
-+        slice.setInt(8, millisToJulianDay(startOfDay));
-         return slice.byteArray();
-     }
- 
-```
-
----
-
-### Incident Patch 2: `c0ba1f5e` (2026-12-24)
-**Commit Message**: Fix BenchmarkTransformKey and BenchmarkTransformValue
-
-Both benchmarks failed during JMH @Setup with ClassCastException
-(Integer cannot be cast to Long/Double) because createChannel passed
-an int position to writeNativeValue for BIGINT and DOUBLE keys.
-BenchmarkTransformValue also failed during setup when resolving
-transform_values because it passed a unary (T) -> T lambda type
-instead of a binary (K, V) -> BOOLEAN lambda matching its comparison
-body.
-
-**File**: `core/trino-main/src/test/java/io/trino/operator/scalar/BenchmarkTransformKey.java` (modified, +4/-1)
-```diff
-@@ -140,19 +140,22 @@ private static Block createChannel(int positionCount, MapType mapType, Type elem
-         {
-             MapBlockBuilder mapBlockBuilder = mapType.createBlockBuilder(null, 1);
-             mapBlockBuilder.buildEntry((keyBuilder, valueBuilder) -> {
-+                Object key;
-                 Object value;
-                 for (int position = 0; position < positionCount; position++) {
-                     if (elementType.equals(BIGINT)) {
-+                        key = (long) position;
-                         value = ThreadLocalRandom.current().nextLong();
-                     }
-                     else if (elementType.equals(DOUBLE)) {
-+                        key = (double) position;
-                         value = ThreadLocalRandom.current().nextDouble();
-                     }
-                     else {
-                         throw new UnsupportedOperationException();
-                     }
-                     // Use position as the key to avoid collision
--                    writeNativeValue(elementType, keyBuilder, position);
-+                    writeNativeValue(elementType, keyBuilder, key);
-                     writeNativeValue(elementType, valueBuilder, value);
-                 }
-             });
-```
-
-**File**: `core/trino-main/src/test/java/io/trino/operator/scalar/BenchmarkTransformValue.java` (modified, +4/-3)
-```diff
-@@ -57,6 +57,7 @@
- import static io.trino.memory.context.AggregatedMemoryContext.newSimpleAggregatedMemoryContext;
- import static io.trino.spi.function.OperatorType.LESS_THAN;
- import static io.trino.spi.type.BigintType.BIGINT;
-+import static io.trino.spi.type.BooleanType.BOOLEAN;
- import static io.trino.spi.type.DoubleType.DOUBLE;
- import static io.trino.spi.type.TypeUtils.writeNativeValue;
- import static io.trino.spi.type.VarcharType.VARCHAR;
-@@ -125,7 +126,7 @@ public void setup()
-             MapType mapType = mapType(elementType, elementType);
-             ResolvedFunction resolvedFunction = functionResolution.resolveFunction(
-                     name,
--                    fromTypes(mapType, new FunctionType(ImmutableList.of(elementType), elementType)));
-+                    fromTypes(mapType, new FunctionType(ImmutableList.of(elementType, elementType), BOOLEAN)));
-             ResolvedFunction lessThan = functionResolution.resolveOperator(LESS_THAN, ImmutableList.of(elementType, elementType));
-             projectionsBuilder.add(call(
-                     resolvedFunction,
-@@ -150,11 +151,11 @@ private static Block createChannel(int positionCount, MapType mapType, Type elem
-                 Object value;
-                 for (int position = 0; position < positionCount; position++) {
-                     if (elementType.equals(BIGINT)) {
--                        key = position;
-+                        key = (long) position;
-                         value = ThreadLocalRandom.current().nextLong();
-                     }
-                     else if (elementType.equals(DOUBLE)) {
--                        key = position;
-+                        key = (double) position;
-                         value = ThreadLocalRandom.current().nextDouble();
-                     }
-                     else if (elementType.equals(VARCHAR)) {
-```
-
----
-
-### Incident Patch 3: `248329f3` (2026-12-25)
-**Commit Message**: Fix encrypted Parquet reads that skip pages
-
-Each page of an encrypted Parquet column is bound to its position in the
-column chunk. When the column index skipped pages, the reader counted
-only the pages it read, so it used the wrong position for every page
-after a skipped one, and the query failed with a tag mismatch.
-
-Decrypt a page with its position among all pages of the column chunk.
-
-**File**: `lib/trino-parquet/src/main/java/io/trino/parquet/DataPage.java` (modified, +3/-0)
-```diff
-@@ -44,6 +44,9 @@ public int getValueCount()
-         return valueCount;
-     }
- 
-+    /**
-+     * @return the position of this page among all data pages of its column chunk, including the pages skipped with a column index
-+     */
-     public int getPageIndex()
-     {
-         return pageIndex;
-```
-
-**File**: `lib/trino-parquet/src/main/java/io/trino/parquet/reader/FilteredOffsetIndex.java` (modified, +6/-0)
-```diff
-@@ -68,6 +68,12 @@ public int getCompressedPageSize(int pageIndex)
-         return offsetIndex.getCompressedPageSize(indexMap[pageIndex]);
-     }
- 
-+    @Override
-+    public int getPageOrdinal(int pageIndex)
-+    {
-+        return offsetIndex.getPageOrdinal(indexMap[pageIndex]);
-+    }
-+
      @Override
-     public long getFirstRowIndex(int pageIndex)
+     public Pattern<JoinNode> getPattern()
+@@ -86,7 +84,12 @@ public boolean isEnabled(Session session)
+     @Override
+     public Result apply(JoinNode node, Captures captures, Context context)
      {
-```
-
-**File**: `lib/trino-parquet/src/main/java/io/trino/parquet/reader/ParquetColumnChunkIterator.java` (modified, +10/-4)
-```diff
-@@ -152,12 +152,12 @@ public Page next()
-                 }
-                 case DATA_PAGE -> {
-                     checkPageOffset(pageOffset, OptionalInt.empty());
--                    result = readDataPageV1(pageHeader, uncompressedPageSize, compressedPageSize, getFirstRowIndex(dataPageCount, offsetIndex), dataPageCount);
-+                    result = readDataPageV1(pageHeader, uncompressedPageSize, compressedPageSize, getFirstRowIndex(dataPageCount, offsetIndex), getDataPageOrdinal());
-                     ++dataPageCount;
-                 }
-                 case DATA_PAGE_V2 -> {
-                     checkPageOffset(pageOffset, OptionalInt.of(pageHeader.getData_page_header_v2().getNum_rows()));
--                    result = readDataPageV2(pageHeader, uncompressedPageSize, compressedPageSize, getFirstRowIndex(dataPageCount, offsetIndex), dataPageCount);
-+                    result = readDataPageV2(pageHeader, uncompressedPageSize, compressedPageSize, getFirstRowIndex(dataPageCount, offsetIndex), getDataPageOrdinal());
-                     ++dataPageCount;
-                 }
-                 default -> {
-@@ -247,7 +247,7 @@ private byte[] getPageHeaderAAD()
-         checkState(decryptionContext.isPresent());
- 
-         if (dataPageHeaderAad != null) {
--            AesCipherUtils.quickUpdatePageAAD(dataPageHeaderAad, dataPageCount);
-+            AesCipherUtils.quickUpdatePageAAD(dataPageHeaderAad, getDataPageOrdinal());
-             return dataPageHeaderAad;
+-        double buildSideRowCount = getSourceTablesRowCount(node.getRight(), context);
++        PlanNode build = context.getLookup().resolve(node.getRight());
++        if (!isPartitionedByLocalExchange(build, context.getLookup())) {
++            return Result.empty();
++        }
++
++        double buildSideRowCount = getSourceTablesRowCount(build, context);
+         if (Double.isNaN(buildSideRowCount)) {
+             // buildSideRowCount = NaN means stats are not available or build side contains join
+             return Result.empty();
+@@ -96,11 +99,27 @@ public Result apply(JoinNode node, Captures captures, Context context)
+             return Result.empty();
          }
  
-@@ -256,10 +256,16 @@ private byte[] getPageHeaderAAD()
-                 ModuleType.DataPageHeader,
-                 metadata.getRowGroupOrdinal(),
-                 metadata.getColumnOrdinal(),
--                dataPageCount);
-+                getDataPageOrdinal());
-         return dataPageHeaderAad;
+-        ExchangeNode rightSideExchange = captures.get(RIGHT_EXCHANGE_NODE);
+-        ExchangeNode singleThreadedExchange = toGatheringExchange(rightSideExchange);
++        ExchangeNode singleThreadedExchange;
++        if (build instanceof ExchangeNode rightSideExchange) {
++            singleThreadedExchange = toGatheringExchange(rightSideExchange);
++        }
++        else {
++            singleThreadedExchange = gatheringExchange(context.getIdAllocator().getNextId(), LOCAL, node.getRight());
++        }
+         return Result.ofPlanNode(node.replaceChildren(ImmutableList.of(node.getLeft(), singleThreadedExchange)));
      }
  
-+    // The offset index has only the pages to read, but a page is encrypted with its position among all data pages of the column chunk
-+    private int getDataPageOrdinal()
++    private static boolean isPartitionedByLocalExchange(PlanNode build, Lookup lookup)
 +    {
-+        return offsetIndex == null ? dataPageCount : offsetIndex.getPageOrdinal(dataPageCount);
++        return PlanNodeSearcher.searchFrom(build, lookup)
++                .where(ExchangeNode.class::isInstance)
++                .recurseOnlyWhen(node -> node instanceof AggregationNode || node instanceof ProjectNode || node instanceof FilterNode)
++                .findFirst()
++                .map(ExchangeNode.class::cast)
++                .filter(UseNonPartitionedJoinLookupSource::canBeTranslatedToLocalGather)
++                .isPresent();
 +    }
 +
-     private byte[] getDictionaryPageHeaderAAD()
+     private static ExchangeNode toGatheringExchange(ExchangeNode exchangeNode)
      {
-         checkState(decryptionContext.isPresent());
+         return new ExchangeNode(
 ```
 
-**File**: `lib/trino-parquet/src/test/java/io/trino/parquet/crypto/TestParquetEncryption.java` (modified, +35/-1)
+**File**: `core/trino-main/src/test/java/io/trino/sql/planner/iterative/rule/TestUseNonPartitionedJoinLookupSource.java` (modified, +45/-0)
 ```diff
-@@ -29,6 +29,7 @@
- import io.trino.spi.block.Block;
- import io.trino.spi.block.IntArrayBlock;
- import io.trino.spi.connector.SourcePage;
-+import io.trino.spi.predicate.Domain;
- import io.trino.spi.predicate.TupleDomain;
- import io.trino.testing.services.junit.SequentialMethods;
- import org.apache.hadoop.conf.Configuration;
-@@ -631,6 +632,28 @@ void encryptedBloomFilterPruningTwoColumns()
-         }
+@@ -14,6 +14,7 @@
+ package io.trino.sql.planner.iterative.rule;
+ 
+ import com.google.common.collect.ImmutableList;
++import com.google.common.collect.ImmutableMap;
+ import io.trino.cost.PlanNodeStatsEstimate;
+ import io.trino.sql.planner.Symbol;
+ import io.trino.sql.planner.iterative.rule.test.BaseRuleTest;
+@@ -25,6 +26,7 @@
+ import org.junit.jupiter.api.Test;
+ 
+ import static io.trino.SystemSessionProperties.JOIN_PARTITIONED_BUILD_MIN_ROW_COUNT;
++import static io.trino.sql.planner.assertions.PlanMatchPattern.aggregation;
+ import static io.trino.sql.planner.assertions.PlanMatchPattern.exchange;
+ import static io.trino.sql.planner.assertions.PlanMatchPattern.join;
+ import static io.trino.sql.planner.assertions.PlanMatchPattern.values;
+@@ -70,6 +72,49 @@ public void testLocalRepartitioningExchangeChangedToGather()
+                                 .right(exchange(LOCAL, GATHER, values("b")))));
      }
  
 +    @Test
-+    void encryptedColumnIndexPruning()
-+            throws IOException
++    public void testGatherAddedAboveAggregationOverLocalRepartitioningExchange()
 +    {
-+        File file = createTempFile("pme-column-index", ".parquet").toFile();
-+        file.deleteOnExit();
-+
-+        writeSingleColumnFile(file, /*compressed*/ false, /*encryptFooter*/ true, /*columnEncryptedWithFooterKey*/ false, Optional.empty(), () -> range(0, 1000), OptionalInt.empty(), OptionalInt.empty());
-+
-+        List<Integer> values = readSingleColumnFile(
-+                file,
-+                new TestingKeyRetriever(Optional.of(KEY_FOOT), Optional.of(KEY_AGE), Optional.empty()),
-+                /*checkFooterIntegrity*/ true,
-+                Optional.empty(),
-+                Domain.multipleValues(INTEGER, List.of(350L, 750L)));
-+
-+        // the pages before, between, and after the matching pages are skipped
-+        assertThat(values)
-+                .contains(350, 750)
-+                .doesNotContain(0, 550, 999);
++        tester().assertThat(new UseNonPartitionedJoinLookupSource())
++                .on(p -> {
++                    Symbol a = p.symbol("a");
++                    Symbol b = p.symbol("b");
++                    return p.join(
++                            INNER,
++                            p.values(a),
++                            p.aggregation(aggregation -> aggregation
++                                    .singleGroupingSet(b)
++                                    .source(repartitioningExchange(p, b, p.values(b)))));
++                })
++                .matches(
++                        join(INNER, builder -> builder
++                                .left(values("a"))
++                                .right(exchange(LOCAL, GATHER,
++                                        aggregation(ImmutableMap.of(),
++                                                exchange(LOCAL, REPARTITION, values("b")))))));
 +    }
 +
-     /**
-      * Single‑column writer with knobs.
-      */
-@@ -877,6 +900,17 @@ private static List<Integer> readSingleColumnFile(
-             boolean checkFooterIntegrity,
-             Optional<byte[]> aadPrefix)
-             throws IOException
++    @Test
++    public void testAggregationOverLocalRepartitioningExchangeNotChangedIfBuildSideTooBig()
 +    {
-+        return readSingleColumnFile(file, keyRetriever, checkFooterIntegrity, aadPrefix, Domain.all(INTEGER));
++        tester()
++                .assertThat(new UseNonPartitionedJoinLookupSource())
++                .overrideStats("source", PlanNodeStatsEstimate.builder()
++                        .setOutputRowCount(5_000_001)
++                        .build())
++                .on(p -> {
++                    Symbol a = p.symbol("a");
++                    Symbol b = p.symbol("b");
++                    return p.join(
++                            INNER,
++                            p.values(a),
++                            p.aggregation(aggregation -> aggregation
++                                    .singleGroupingSet(b)
++                                    .source(repartitioningExchange(p, b, p.values(new PlanNodeId("source"), b)))));
++                })
++                .doesNotFire();
 +    }
 +
-+    private static List<Integer> readSingleColumnFile(
-+            File file,
-+            DecryptionKeyRetriever keyRetriever,
-+            boolean checkFooterIntegrity,
-+            Optional<byte[]> aadPrefix,
-+            Domain ageDomain)
-+            throws IOException
+     @Test
+     public void testLeftRepartitionNotChanged()
      {
-         ParquetDataSource source = new FileParquetDataSource(file, ParquetReaderOptions.builder().build());
+```
+
+---
+
+### Incident Patch 2: `f872789a` (2026-12-24)
+**Commit Message**: Stop counting index builds as task output
+
+The index loader registered its index-build pipeline as an output
+pipeline, although that pipeline ends in the index builder, which
+records every row it buffers for the join as output. Index joins
+therefore reported the index rows as task, stage and query output: a
+join returning 7367 rows reported 13149, the extra bytes counted
+toward the query output data size limit, output blocked time included
+time the index buffer was full, and the last operator of that output
+pipeline was the index builder rather than the stage output operator.
+
+Register the index-build pipeline as a non-output pipeline.
+
+**File**: `core/trino-main/src/main/java/io/trino/operator/index/IndexLoader.java` (modified, +1/-1)
+```diff
+@@ -245,7 +245,7 @@ private synchronized void initializeStateIfNecessary()
+         if (pipelineContext == null) {
+             TaskContext taskContext = taskContextReference.get();
+             checkState(taskContext != null, "Task context must be set before index can be built");
+-            pipelineContext = taskContext.addPipelineContext(indexBuildDriverFactoryProvider.getPipelineId(), true, true, false);
++            pipelineContext = taskContext.addPipelineContext(indexBuildDriverFactoryProvider.getPipelineId(), true, false, false);
+         }
+         if (indexSnapshotLoader == null) {
+             indexSnapshotLoader = new IndexSnapshotLoader(
+```
+
+**File**: `testing/trino-testing/src/main/java/io/trino/testing/AbstractTestIndexedQueries.java` (modified, +18/-0)
+```diff
+@@ -61,6 +61,24 @@ public void testExplainAnalyzeIndexJoin()
+                 """);
+     }
  
-@@ -897,7 +931,7 @@ private static List<Integer> readSingleColumnFile(
-         Map<List<String>, ColumnDescriptor> byPath = ImmutableMap.of(
-                 ImmutableList.of("age"), descriptor);
++    @Test
++    public void testIndexJoinOutputPositions()
++    {
++        assertQueryStats(
++                getSession(),
++                """
++                SELECT *
++                FROM (
++                  SELECT *
++                  FROM lineitem
++                  WHERE partkey % 8 = 0) l
++                JOIN orders o
++                  ON l.orderkey = o.orderkey
++                """,
++                queryStats -> assertThat(queryStats.getOutputPositions()).isEqualTo(7367),
++                results -> assertThat(results.getRowCount()).isEqualTo(7367));
++    }
++
+     @Test
+     public void testBasicIndexJoin()
+     {
+```
+
+---
+
+### Incident Patch 3: `1524a5ff` (2026-12-26)
+**Commit Message**: Flip partitioned joins with no build exchange
+
+A build already partitioned on the join keys has no local exchange, so
+the rule never flipped it.
+
+**File**: `core/trino-main/src/main/java/io/trino/sql/planner/iterative/rule/AdaptiveReorderPartitionedJoin.java` (modified, +32/-47)
+```diff
+@@ -15,11 +15,9 @@
+ package io.trino.sql.planner.iterative.rule;
  
--        TupleDomain<ColumnDescriptor> domain = TupleDomain.all();
-+        TupleDomain<ColumnDescriptor> domain = TupleDomain.withColumnDomains(ImmutableMap.of(descriptor, ageDomain));
-         TupleDomainParquetPredicate predicate = new TupleDomainParquetPredicate(
-                 domain, ImmutableList.of(descriptor), UTC);
+ import com.google.common.collect.ImmutableList;
+-import com.google.common.collect.ImmutableSet;
+ import com.google.common.collect.Lists;
+ import io.airlift.units.DataSize;
+ import io.trino.Session;
+-import io.trino.matching.Capture;
+ import io.trino.matching.Captures;
+ import io.trino.matching.Pattern;
+ import io.trino.metadata.Metadata;
+@@ -36,7 +34,6 @@
  
+ import java.util.List;
+ import java.util.Optional;
+-import java.util.Set;
+ 
+ import static com.google.common.base.Verify.verify;
+ import static com.google.common.collect.ImmutableList.toImmutableList;
+@@ -52,15 +49,10 @@
+ import static io.trino.sql.planner.plan.AggregationNode.Step.PARTIAL;
+ import static io.trino.sql.planner.plan.ChildReplacer.replaceChildren;
+ import static io.trino.sql.planner.plan.ExchangeNode.Scope.LOCAL;
+-import static io.trino.sql.planner.plan.ExchangeNode.Type.GATHER;
+ import static io.trino.sql.planner.plan.ExchangeNode.partitionedExchange;
+ import static io.trino.sql.planner.plan.ExchangeNode.roundRobinExchange;
+ import static io.trino.sql.planner.plan.JoinNode.DistributionType.PARTITIONED;
+-import static io.trino.sql.planner.plan.Patterns.Join.right;
+-import static io.trino.sql.planner.plan.Patterns.aggregation;
+-import static io.trino.sql.planner.plan.Patterns.exchange;
+ import static io.trino.sql.planner.plan.Patterns.join;
+-import static io.trino.sql.planner.plan.Patterns.source;
+ import static io.trino.sql.planner.plan.SimplePlanRewriter.rewriteWith;
+ import static java.util.Objects.requireNonNull;
+ 
+@@ -82,30 +74,14 @@
+  *      - Exchange (LOCAL) (if needed, derived using source stream properties)
+  *          - left side (partitioned)
+  * </pre>
++ * A right side with no local exchange on top, whose streams are partitioned on exactly the join keys, in join order,
++ * moves to the left unchanged.
+  */
+ public class AdaptiveReorderPartitionedJoin
+         implements Rule<JoinNode>
+ {
+-    private static final Capture<ExchangeNode> LOCAL_EXCHANGE_NODE = Capture.newCapture();
+     private static final Pattern<JoinNode> PATTERN = join()
+-            .matching(AdaptiveReorderPartitionedJoin::isPartitionedJoin)
+-            .or(
+-                    // In case partial aggregation is missing
+-                    prev -> prev.with(right().matching(
+-                            exchange()
+-                                    .matching(exchangeNode -> exchangeNode.getScope().equals(LOCAL)
+-                                            // Skip when exchange is gather
+-                                            && !exchangeNode.getType().equals(GATHER))
+-                                    .capturedAs(LOCAL_EXCHANGE_NODE))),
+-                    // In case partial aggregation is present
+-                    prev -> prev.with(right().matching(
+-                            aggregation().matching(node -> node.getStep() == PARTIAL)
+-                                    .with(source().matching(
+-                                            exchange()
+-                                                    .matching(exchangeNode -> exchangeNode.getScope().equals(LOCAL)
+-                                                            // Skip when exchange is gather
+-                                                            && !exchangeNode.getType().equals(GATHER))
+-                                                    .capturedAs(LOCAL_EXCHANGE_NODE))))));
++            .matching(AdaptiveReorderPartitionedJoin::isPartitionedJoin);
+ 
+     private final Metadata metadata;
+ 
+@@ -116,7 +92,6 @@ public AdaptiveReorderPartitionedJoin(Metadata metadata)
+ 
+     private static boolean isPartitionedJoin(JoinNode joinNode)
+     {
+-        // Check if the join is partitioned and does not have hash symbols
+         return joinNode.getDistributionType().equals(Optional.of(PARTITIONED));
+     }
+ 
+@@ -136,28 +111,41 @@ public boolean isEnabled(Session session)
+     @Override
+     public Result apply(JoinNode joinNode, Captures captures, Context context)
+     {
+-        ExchangeNode localExchangeNode = captures.get(LOCAL_EXCHANGE_NODE);
+-        // Check if the captured exchange node is the build side local exchange node, otherwise bail out
++        if (!flipJoinBasedOnStats(joinNode, context)) {
++            return Result.empty();
++        }
+         List<Symbol> buildSymbols = Lists.transform(joinNode.getCriteria(), JoinNode.EquiJoinClause::getRight);
+-        if (!isBuildSideLocalExchangeNode(localExchangeNode, ImmutableSet.copyOf(buildSymbols))) {
++        if (!isExactlyPartitionedOnBuildSymbols(joinNode.getRight(), buildSymbols, metadata, context)) {
+             return Result.empty();
+         }
+-
+-        if (flipJoinBasedOnStats(joinNode, context) && !hasOutputStreamGuarantees(joinNode, metadata, context)) {
+-            return Result.ofPlanNode(flipJoinAndFixLocalExchanges(joinNode, localExchangeNode.getId(), metadata, context));
++        if (hasOutputStreamGuarantees(joinNode, metadata, con
+```
+
+**File**: `core/trino-main/src/test/java/io/trino/sql/planner/iterative/rule/TestAdaptiveReorderPartitionedJoin.java` (modified, +146/-0)
+```diff
+@@ -33,6 +33,7 @@
+ import org.junit.jupiter.api.Test;
+ 
+ import java.util.Optional;
++import java.util.function.BiFunction;
+ 
+ import static com.google.common.collect.ImmutableList.toImmutableList;
+ import static io.trino.SystemSessionProperties.RETRY_POLICY;
+@@ -51,6 +52,7 @@
+ import static io.trino.sql.planner.plan.ExchangeNode.Type.REPARTITION;
+ import static io.trino.sql.planner.plan.JoinNode.DistributionType.PARTITIONED;
+ import static io.trino.sql.planner.plan.JoinType.INNER;
++import static io.trino.sql.planner.plan.JoinType.RIGHT;
+ import static io.trino.testing.TestingSession.testSessionBuilder;
+ 
+ public class TestAdaptiveReorderPartitionedJoin
+@@ -292,6 +294,94 @@ public void testReorderPartitionedJoinWithProbePartitionedInJoinKeyOrder()
+                                                         REPARTITION))))));
+     }
+ 
++    @Test
++    public void testReorderPartitionedJoinWithBuildPartitionedBelowFinalAggregation()
++    {
++        assertWithFinalAggregationOverLocalExchange(new Symbol(BIGINT, "buildSymbol1"), new Symbol(BIGINT, "buildSymbol2"))
++                .matches(
++                        join(INNER, builder -> builder
++                                .equiCriteria(ImmutableList.of(
++                                        equiJoinClause("buildSymbol1", "probeSymbol1"),
++                                        equiJoinClause("buildSymbol2", "probeSymbol2")))
++                                .distributionType(PARTITIONED)
++                                .left(aggregation(
++                                        ImmutableMap.of(),
++                                        FINAL,
++                                        exchange(
++                                                LOCAL,
++                                                REPARTITION,
++                                                ImmutableList.of(),
++                                                ImmutableSet.of("buildSymbol1", "buildSymbol2"),
++                                                remoteSource(
++                                                        ImmutableList.of(new PlanFragmentId("2")),
++                                                        ImmutableList.of("buildSymbol1", "buildSymbol2", "buildSymbol3"),
++                                                        REPARTITION))))
++                                .right(exchange(
++                                        LOCAL,
++                                        REPARTITION,
++                                        ImmutableList.of(),
++                                        ImmutableSet.of("probeSymbol1", "probeSymbol2"),
++                                        remoteSource(
++                                                ImmutableList.of(new PlanFragmentId("1")),
++                                                ImmutableList.of("probeSymbol1", "probeSymbol2"),
++                                                REPARTITION)))));
++    }
++
++    @Test
++    public void testNoChangesWhenBuildIsPartitionedInAnotherKeyOrderBelowFinalAggregation()
++    {
++        assertWithFinalAggregationOverLocalExchange(new Symbol(BIGINT, "buildSymbol2"), new Symbol(BIGINT, "buildSymbol1"))
++                .doesNotFire();
++    }
++
++    @Test
++    public void testNoChangesWhenBuildIsPartitionedOnSubsetOfJoinKeysBelowFinalAggregation()
++    {
++        assertWithFinalAggregationOverLocalExchange(new Symbol(BIGINT, "buildSymbol1"))
++                .doesNotFire();
++    }
++
++    @Test
++    public void testNoChangesWhenBuildIsPartitionedOnSupersetOfJoinKeysBelowFinalAggregation()
++    {
++        assertWithFinalAggregationOverLocalExchange(new Symbol(BIGINT, "buildSymbol1"), new Symbol(BIGINT, "buildSymbol2"), new Symbol(BIGINT, "buildSymbol3"))
++                .doesNotFire();
++    }
++
++    @Test
++    public void testNoChangesWhenBuildIsNotPartitioned()
++    {
++        assertWithBuildSide((_, buildRemoteSource) -> buildRemoteSource)
++                .doesNotFire();
++    }
++
++    @Test
++    public void testNoChangesWhenBuildExchangeIsNotOnJoinKeys()
++    {
++        assertWithBuildSide((p, buildRemoteSource) -> localHashExchange(p, buildRemoteSource, p.symbol("symbol1", BIGINT)))
++                .doesNotFire();
++    }
++
++    @Test
++    public void testNoChangesWhenJoinHasNoKeys()
++    {
++        RuleTester ruleTester = tester();
++        ruleTester.assertThat(new AdaptiveReorderPartitionedJoin(ruleTester.getMetadata()))
++                .setSystemProperty(RETRY_POLICY, TASK.name())
++                .overrideStats("buildRemoteSourceId", PlanNodeStatsEstimate.builder()
++                        .setOutputRowCount(20_000_000_000L)
++                        .build())
++                .overrideStats("probeRemoteSourceId", PlanNodeStatsEstimate.builder()
++                        .setOutputRowCount(10_000_000_000L)
++                        .build())
++                .on(p -> p.join(
++                        RIGHT,
++                        PARTITIONED,
++                        remoteSourceNod
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #33104** (closed): Derive UTF-8 prefix ranges for non-ASCII LIKE and starts_with (@dmd4)
+- **PR #33072** (2026-12-26): Keep columns that only a lambda uses (@dain)
 - **PR #33071** (2026-12-26): Fix Parquet statistics of extreme timestamps (@dain)
 - **PR #33070** (2026-12-26): Fix encrypted Parquet reads that skip pages (@dain)
 - **PR #33069** (2026-12-26): Find negative zero with bloom filters (@dain)
 - **PR #33068** (2026-12-26): Fix statistics of padded short decimals (@dain)
-- **PR #33055** (2026-12-24): Temporarily disable JDK 28-ea on CI (@dain)
-- **PR #33047** (2026-12-25): Fix negated Regulator columnar filters (@wendigo)
 
 ---
 
@@ -2216,45 +2361,63 @@ Decrypt a page with its position among all pages of the column chunk.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Parquet statistics of extreme timestamps
+## X. Gather small aggregated join builds locally
 
 **RULE**:
-When implementing operations in `lib/trino-parquet/src/main/java/io/trino/parquet/predicate/TupleDomainParquetPredicate.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in trinodb/trino. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `core/trino-main/src/main/java/io/trino/sql/planner/iterative/rule/UseNonPartitionedJoinLookupSource.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in trinodb/trino. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `9e06724a`: Parquet statistics of extreme timestamps. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a98f997a`: Gather small aggregated join builds locally. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `lib/trino-parquet/src/main/java/io/trino/parquet/predicate/TupleDomainParquetPredicate.java`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `core/trino-main/src/main/java/io/trino/sql/planner/iterative/rule/UseNonPartitionedJoinLookupSource.java`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-                    try {
-                        rangesBuilder.addValue(timestampEncoder.getTimestamp(decodeInt96Timestamp(Binary.fromConstantByteArray(minSlice.getBytes()))));
-                    }
-                    catch (ArithmeticException e) {
-                        // The conversion overflows for values near the limits of the type, so these statistics are not used
-                        return Domain.create(ValueSet.all(type), hasNullValue);
-                    }
-                    try {
-                        rangesBuilder.addRangeInclusive(timestampEncoder.getTimestamp(min), timestampEncoder.getTimestamp(max));
-                    }
-                    catch (ArithmeticException e) {
-                        // The conversion overflows for values near the limits of the type, so these statistics are not used
-                        return Domain.create(ValueSet.all(type), hasNullValue);
-                    }
+import io.trino.sql.planner.plan.AggregationNode;
+import io.trino.sql.planner.plan.FilterNode;
+import io.trino.sql.planner.plan.ProjectNode;
+import static io.trino.sql.planner.plan.ExchangeNode.gatheringExchange;
+ * When the partitioned exchange is below an aggregation, projection or filter, the gathering exchange is added on top of the build.
+    private static final Pattern<JoinNode> JOIN_PATTERN = join();
+        PlanNode build = context.getLookup().resolve(node.getRight());
+        if (!isPartitionedByLocalExchange(build, context.getLookup())) {
+            return Result.empty();
+        }
+
+        double buildSideRowCount = getSourceTablesRowCount(build, context);
+        ExchangeNode singleThreadedExchange;
+        if (build instanceof ExchangeNode rightSideExchange) {
+            singleThreadedExchange = toGatheringExchange(rightSideExchange);
+        }
+        else {
+            singleThreadedExchange = gatheringExchange(context.getIdAllocator().getNextId(), LOCAL, node.getRight());
+        }
+    private static boolean isPartitionedByLocalExchange(PlanNode build, Lookup lookup)
+    {
+        return PlanNodeSearcher.searchFrom(build, lookup)
+                .where(ExchangeNo
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```java
 // Induced defect failure mode:
-                    rangesBuilder.addValue(timestampEncoder.getTimestamp(decodeInt96Timestamp(Binary.fromConstantByteArray(minSlice.getBytes()))));
-                    rangesBuilder.addRangeInclusive(timestampEncoder.getTimestamp(min), timestampEncoder.getTimestamp(max));
+import io.trino.matching.Capture;
+import static io.trino.sql.planner.plan.Patterns.Join.right;
+import static io.trino.sql.planner.plan.Patterns.exchange;
+    private static final Capture<ExchangeNode> RIGHT_EXCHANGE_NODE = Capture.newCapture();
+    private static final Pattern<JoinNode> JOIN_PATTERN = join()
+            .with(right().matching(exchange()
+                    .matching(UseNonPartitionedJoinLookupSource::canBeTranslatedToLocalGather)
+                    .capturedAs(RIGHT_EXCHANGE_NODE)));
+        double buildSideRowCount = getSourceTablesRowCount(node.getRight(), context);
+        ExchangeNode rightSideExchange = captures.get(RIGHT_EXCHANGE_NODE);
+        ExchangeNode singleThreadedExchange = toGatheringExchange(rightSideExchange);
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `9e06724a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a98f997a` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

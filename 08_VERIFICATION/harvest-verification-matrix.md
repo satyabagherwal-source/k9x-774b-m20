@@ -22166,3 +22166,6 @@
 | `CYCLE-20261227-0K9W` | `2026-12-27T08:51:58.244Z` | `cilium/cilium` | Commit diff / Patch analysis | `VERIFIED` | `Rule EXISTING` | Yes (`e7159d1a...`) |
 | `CYCLE-20261227-6GT9` | `2026-12-27T08:56:33.693Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16135, Rule 16136, Rule 16137` | Yes (`0ca9994d...`) |
 | `CYCLE-2026-12-27-PROJ-EVOLVE` | `2026-12-27T08:57:18.736Z` | `nucleoidai-nucleoid` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-2B8C990F` [Domain K] | Yes (`7b1a0366...`) |
+| `CYCLE-20261227-AG96` | `2026-12-27T09:27:39.210Z` | `trinodb/trino` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16138` | Yes (`e0d59b56...`) |
+| `CYCLE-20261227-F6U7` | `2026-12-27T09:31:20.287Z` | `NaiveAI/Naive-N0.5-Flash` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-naiveai-naive-n0.5-flash-learnings.md` | Yes (`ca621b82...`) |
+| `CYCLE-20261227-HMZG` | `2026-12-27T09:33:14.524Z` | `projectdiscovery/nuclei` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16139` | Yes (`f6b83a21...`) |

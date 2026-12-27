@@ -4,22 +4,22 @@
 {
   "source_repository": "projectdiscovery/nuclei",
   "source_url": "https://github.com/projectdiscovery/nuclei",
-  "source_version": "e14e6e2a",
+  "source_version": "d115e10d",
   "license": "MIT",
-  "timestamp": "2026-12-27T01:20:56.260Z",
+  "timestamp": "2026-12-27T09:33:15.014Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-projectdiscovery-nuclei",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [projectdiscovery/nuclei](https://github.com/projectdiscovery/nuclei) (Revision: `e14e6e2a`).  
-> **License**: MIT | **Timestamp**: `2026-12-27T01:20:56.260Z`  
+> **Provenance**: Harvested from [projectdiscovery/nuclei](https://github.com/projectdiscovery/nuclei) (Revision: `d115e10d`).  
+> **License**: MIT | **Timestamp**: `2026-12-27T09:33:15.014Z`  
 > **Learning ID**: `learn-github-projectdiscovery-nuclei`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `projectdiscovery/nuclei` (Commit: `e14e6e2a`)
+- **Target Repository**: `projectdiscovery/nuclei` (Commit: `d115e10d`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/projectdiscovery/nuclei](https://github.com/projectdiscovery/nuclei))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-27T01:20:53.436Z  
+> **Harvest Timestamp**: 2026-12-27T09:27:28.439Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Nuclei is a fast, customizable vulnerability scanner powered by the global security community and built on a simple YAML-based DSL, enabling collaboration to tackle trending vulnerabilities on the internet. It helps you find vulnerabilities in your applications, APIs, networks, DNS, and cloud configurations.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 34043 stars
+- **Stars / Engagement**: 34049 stars
 
 ---
 
@@ -2040,783 +2040,327 @@ func (w *WorkPool) resize(ctx context.Context, config WorkPoolConfig) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `afb4414d` (2026-12-26)
-**Commit Message**: fix(markdown): keep the content of code blocks as it is (#9135)
+### Incident Patch 1: `d115e10d` (2026-12-27)
+**Commit Message**: fix(network): stop a cancelled scan between the steps of a request (#8838)
 
-**File**: `pkg/reporting/exporters/markdown/util/markdown_formatter.go` (modified, +50/-13)
+**File**: `pkg/protocols/network/request.go` (modified, +50/-8)
 ```diff
-@@ -12,8 +12,8 @@ func (markdownFormatter MarkdownFormatter) MakeBold(text string) string {
- }
+@@ -544,7 +544,36 @@ func (request *Request) executeRequestWithPayloads(variables map[string]interfac
+ 	inputEvents := make(map[string]interface{})
+ 	var stepDurations []time.Duration
  
- func (markdownFormatter MarkdownFormatter) CreateCodeBlock(title string, content string, language string) string {
--	escapedContent := escapeCodeBlockMarkdown(content)
--	return fmt.Sprintf("\n%s\n```%s\n%s\n```\n", markdownFormatter.MakeBold(title), language, escapedContent)
-+	content, fence := fenceContent(content)
-+	return fmt.Sprintf("\n%s\n%s%s\n%s\n%s\n", markdownFormatter.MakeBold(title), fence, language, content, fence)
- }
- 
- func (markdownFormatter MarkdownFormatter) CreateTable(headers []string, rows [][]string) (string, error) {
-@@ -28,19 +28,56 @@ func (markdownFormatter MarkdownFormatter) CreateHorizontalLine() string {
- 	return CreateHorizontalLine()
- }
- 
--// escapeCodeBlockMarkdown only escapes the bare minimum characters needed
--// for code blocks and other sections where readability is important
-+// maxBacktickRun is the longest run of backticks that a code block keeps.
-+// cmark-gfm stores the length of a fence in one byte, so a fence of more than
-+// 255 backticks is closed by a line of 255.
-+const maxBacktickRun = 254
-+
-+// fenceContent returns the content of a code block and a fence that the content
-+// cannot close: one backtick longer than the longest run of backticks in it, and
-+// at least three.
- //
--// For content inside code blocks, we only need to escape backticks
--// and backslashes to prevent breaking out
--func escapeCodeBlockMarkdown(text string) string {
--	minimalChars := []string{
--		"\\", "`",
-+// Backslash escapes do not work inside a code block, they would be shown as part
-+// of the content, so the content is kept as it is. Only a run of backticks that
-+// is too long for any fence is split with spaces.
-+func fenceContent(content string) (string, string) {
-+	longest := longestBacktickRun(content)
-+	if longest > maxBacktickRun {
-+		content = splitBacktickRuns(content)
-+		longest = maxBacktickRun
- 	}
-+	return content, strings.Repeat("`", max(3, longest+1))
-+}
-+
-+// splitBacktickRuns puts a space after every maxBacktickRun backticks of a run
-+// that goes on. Shorter runs and the rest of the text stay as they are.
-+func splitBacktickRuns(text string) string {
-+	var builder strings.Builder
-+	run := 0
-+	for i := 0; i < len(text); i++ {
-+		switch {
-+		case text[i] != '`':
-+			run = 0
-+		case run == maxBacktickRun:
-+			builder.WriteByte(' ')
-+			run = 1
-+		default:
-+			run++
+-	for _, input := range request.Inputs {
++	scanContext := input.Context()
++	var (
++		cancelErr    error
++		inFlightRead bool
++	)
++	for step, input := range request.Inputs {
++		// A cancelled scan stops between the steps of the request. The step in
++		// flight is allowed to finish, because it has already been sent, but
++		// the steps after it are not started: each of them would wait out the
++		// read timeout of a scan that is already over.
++		//
++		// The final read after this loop belongs to that step in flight, not to
++		// a step of its own: it reads the response to data that has already
++		// been sent, and a matcher reads those bytes, so it is not skipped
++		// here. A one-step request therefore still waits out the read timeout
++		// once when the scan is cancelled, which is the same bound the step in
++		// flight already has.
++		//
++		// The steps already answered still go to the matchers below, as they
++		// did before the check, and the request then reports the cancellation.
++		if err := scanContext.Err(); err != nil {
++			if step == 0 {
++				// nothing was sent: a skipped request is a processed request, not a failure.
++				request.options.Progress.IncrementRequests()
++				return err
++			}
++			cancelErr = err
++			inFlightRead = request.Inputs[step-1].Read > 0
++			break
 +		}
-+		builder.WriteByte(text[i])
-+	}
-+	return builder.String()
-+}
- 
--	result := text
--	for _, char := range minimalChars {
--		result = strings.ReplaceAll(result, char, "\\"+char)
-+func longestBacktickRun(text string) int {
-+	longest, run := 0, 0
-+	for i := 0; i < len(text); i++ {
-+		if text[i] != '`' {
-+			run = 0
-+			continue
-+		}
-+		run++
-+		longest = max(longest, run)
- 	}
--	return result
-+	return longest
- }
-```
-
-**File**: `pkg/reporting/exporters/markdown/util/markdown_utils_test.go` (modified, +37/-37)
-```diff
-@@ -90,53 +90,53 @@ func TestCreateTemplateInfoTable3Columns(t *testing.T) {
- 	require.Equal(t, expected, table)
- }
- 
--func TestEscapeCodeBlockMarkdown(t *testing.T) {
-+func TestCreateCodeBlockKeepsContent(t *testing.T) {
-+	testCases := []struct {
-+		name    string
-+		content string
-+		fence   string
-+	}{
-+		{"plain text", "GET / HTTP/1.1", "```"},
-+		{"empty", "", "```"},
-+		{"backslashes", `curl -d '{"a":"line\nnext"}' 'C:\dir'`, "```"},
-+		{"backticks", "echo `id`", "```"},
-+		{"code block", "before\n```\n# heading\n```\nafter", "````"},
-+		{"longer run", "```\n`````\n````", "``````"},
-+		{"run at the end", "text ```", "````"},
-+		{"longest run that is kept", strings.Repeat("`", 254) + "\n# heading", strings.Repeat("`", 255)},
-+	}
-+
-+	for _, tc := range testCases {
-+		t.Run(tc.name, func(t *testing.T) {
-+			block := MarkdownFormatter{}.CreateCodeBlock("Response", tc.content, "http")
-+			require.Equal(t, "\n**Response**\n"+tc.fence+"http\n"+tc.content+"\n"+tc.fence+"\n", block)
-+		})
-+	}
-+}
-+
-+// A fence of more than 255 backticks is closed by a line of 255 in cmark-gfm, so
-+// no run in the content may be that long.
-+func TestCreateCodeBlockSplitsLongBacktickRuns(t *testing.T) {
-+	run := func(length int) string { return strings.Repeat("`", length) }
- 	testCases := []struct {
- 		name     string
--		input    string
-+		content  string
- 		expected string
- 	}{
-+		{"one too many", run(255) + "\n# heading", run(254) + " `\n# heading"},
-+		{"two full runs", run(508) + "\n# heading", run(254) + " " + run(254) + "\n# heading"},
-+		{"three runs", run(509), run(254) + " " + run(254) + " `"},
- 		{
--			name:     "no special characters",
--			input:    "normal text without special chars",
--			expected: "normal text without special chars",
--		},
--		{
--			name:     "with backticks",
--			input:    "text with `backticks` inside",
--			expected: "text with \\`backticks\\` inside",
--		},
--		{
--			name:     "with backslashes",
--			input:    "text with \\ backslash",
--			expected: "text with \\\\ backslash",
--		},
--		{
--			name:     "with both backticks and backslashes",
--			input:    "text with `backticks` and \\ backslash",
--			expected: "text with \\`backticks\\` and \\\\ backslash",
--		},
--		{
--			name:     "with code block",
--			input:    "```code block```",
--			expected: "\\`\\`\\`code block\\`\\`\\`",
--		},
--		{
--			name:     "with escaped backtick",
--			input:    "escaped \\` backtick",
--			expected: "escaped \\\\\\` backtick",
--		},
--		{
--			name:     "with multiple consecutive backticks",
--			input:    "``double backticks``",
--			expected: "\\`\\`double backticks\\`\\`",
-+			"only the run that is too long",
-+			"a  b\n" + run(254) + "\n" + run(255) + "\n" + run(3) + " c",
-+			"a  b\n" + run(254) + "\n" + run(254) + " `\n" + run(3) + " c",
- 		},
- 	}
- 
- 	for _, tc := range testCases {
- 		t.Run(tc.name, func(t *testing.T) {
--			result := escapeCodeBlockMarkdown(tc.input)
--			require.Equal(t, tc.expected, result, "Failed to properly escape markdown for code blocks")
-+			block := MarkdownFormatter{}.CreateCodeBlock("Response", tc.content, "http")
-+			require.Equal(t, "\n**Response**\n"+run(255)+"http\n"+tc.expected+"\n"+run(255)+"\n", block)
- 		})
- 	}
- }
-```
-
-**File**: `pkg/reporting/format/format_utils_test.go` (modified, +5/-2)
-```diff
-@@ -70,6 +70,9 @@ func TestCreateReportDescription_MarkdownInjection(t *testing.T) {
- 	result := CreateReportDescription(event, &util.MarkdownFormatter{}, false)
- 	fmt.Println(result)
- 
--	require.NotContains(t, result, "```\r\n\r\nReferences:\r\n- https://rce.ee/pwned")
--	require.NotContains(t, result, "```sh\r\nbash -i >& /dev/tcp")
-+	// The response is kept as it is, in a block that the backticks in it cannot
-+	// close: only a line of at least as many backticks as the fence would.
-+	const fence = "````"
-+	require.Contains(t, result, "**Response**\n"+fence+"http\n"+event.Response+"\n"+fence+"\n")
-+	require.NotContains(t, event.Response, fence)
- }
-```
-
----
-
-### Incident Patch 2: `e14e6e2a` (2026-12-27)
-**Commit Message**: fix(http): keep a User-Agent the template sets out of the shared-response key (#8911)
-
-**File**: `pkg/protocols/http/build_request.go` (modified, +9/-2)
-```diff
-@@ -19,6 +19,7 @@ import (
- 	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/protocolstate"
- 	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/render"
- 	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/utils/vardump"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/http/httpclientpool"
- 	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/http/race"
- 	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/http/raw"
- 	protocolutils "github.com/projectdiscovery/nuclei/v3/pkg/protocols/utils"
-@@ -827,8 +828,14 @@ func (r *requestGenerator) fillRequest(req *retryablehttp.Request, values map[st
- 	}
- 
- 	if !r.request.Unsafe {
--		userAgent := useragent.PickRandom()
--		httputil.SetHeader(req, "User-Agent", userAgent.Raw)
-+		if _, set := req.Header["User-Agent"]; !set {
-+			userAgent := useragent.PickRandom()
-+			httputil.SetHeader(req, "User-Agent", userAgent.Raw)
-+			// nuclei picked this one, so it is not part of what the template
-+			// asks for: another template sending the same request with a
-+			// different pick is the same request on the wire.
-+			req.WithContext(httpclientpool.WithPickedUserAgent(req.Context(), userAgent.Raw))
-+		}
- 	}
- 
- 	// Only set these headers on non-raw requests
-```
-
-**File**: `pkg/protocols/http/build_request_test.go` (modified, +46/-0)
-```diff
-@@ -9,6 +9,7 @@ import (
- 	"testing"
- 	"time"
- 
-+	"github.com/projectdiscovery/retryablehttp-go"
- 	"github.com/stretchr/testify/require"
- 
- 	"github.com/projectdiscovery/nuclei/v3/internal/tests/testutils"
-@@ -21,6 +22,7 @@ import (
- 	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/generators"
- 	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/interactsh"
- 	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/variables"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/http/httpclientpool"
- 	"github.com/projectdiscovery/nuclei/v3/pkg/utils"
- 	"github.com/projectdiscovery/nuclei/v3/pkg/utils/httpbody"
- 	yaml "github.com/projectdiscovery/nuclei/v3/pkg/utils/yaml"
-@@ -850,3 +852,47 @@ func TestMakeRequestHostHeaderCaseVariantsAreDeterministic(t *testing.T) {
- 		}), "a single case variant is used as-is")
- 	}
- }
-+
-+// fillRequest picks a User-Agent for a template that sets none, and marks the
-+// request with the value it picked, which is what keeps the pick out of the
-+// shared request key. A template that sets its own keeps it, and no pick is
-+// marked.
-+func TestFillRequestMarksTheUserAgentItPicked(t *testing.T) {
-+	options := testutils.DefaultOptions
-+	testutils.Init(options)
-+
-+	makeRequest := func(t *testing.T, templateID string, headers map[string]string) *retryablehttp.Request {
-+		t.Helper()
-+		request := &Request{
-+			ID:      templateID,
-+			Name:    templateID,
-+			Path:    []string{"{{BaseURL}}/"},
-+			Method:  HTTPMethodTypeHolder{MethodType: HTTPGet},
-+			Headers: headers,
-+		}
-+		executerOpts := testutils.NewMockExecuterOptions(options, &testutils.TemplateInfo{
-+			ID:   templateID,
-+			Info: model.Info{SeverityHolder: severity.Holder{Severity: severity.Low}, Name: templateID},
-+		})
-+		require.NoError(t, request.Compile(executerOpts))
-+
-+		generator := request.newGenerator(false)
-+		inputData, payloads, _ := generator.nextValue()
-+		generated, err := generator.Make(context.Background(), contextargs.NewWithInput(context.Background(), "https://example.com"), inputData, payloads, map[string]interface{}{})
-+		require.NoError(t, err)
-+		return generated.request
-+	}
-+
-+	t.Run("picked", func(t *testing.T) {
-+		req := makeRequest(t, "testing-http-picked-user-agent", nil)
-+		sent := req.Header.Get("User-Agent")
-+		require.NotEmpty(t, sent, "a template that sets no User-Agent gets one from nuclei")
-+		require.Equal(t, sent, httpclientpool.PickedUserAgent(req.Context()), "the pick is marked on the request")
-+	})
-+
-+	t.Run("set by the template", func(t *testing.T) {
-+		req := makeRequest(t, "testing-http-own-user-agent", map[string]string{"User-Agent": "myprop/1.0"})
-+		require.Equal(t, "myprop/1.0", req.Header.Get("User-Agent"))
-+		require.Empty(t, httpclientpool.PickedUserAgent(req.Context()), "a User-Agent the template set is not a pick")
-+	})
-+}
-```
-
-**File**: `pkg/protocols/http/httpclientpool/shared_responses.go` (modified, +22/-13)
-```diff
-@@ -18,7 +18,6 @@ import (
- 	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/contextargs"
- 	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/protocolstate"
- 	"github.com/projectdiscovery/nuclei/v3/pkg/types"
--	"github.com/projectdiscovery/useragent"
- )
- 
- // Templates send many requests another template already sent to the same
-@@ -262,17 +261,26 @@ func (s *storedResponse) copyFor(req *http.Request) *http.Response {
- 	return &resp
- }
- 
--// randomUserAgents are the values nuclei picks a User-Agent from for every
--// request a template does not set one for. Two templates sending the same
--// request almost never pick the same one, and either could have picked the
--// other's, so a picked User-Agent is left out of the key.
--var randomUserAgents = sync.OnceValue(func() map[string]struct{} {
--	values := make(map[string]struct{}, len(useragent.UserAgents))
--	for _, userAgent := range useragent.UserAgents {
--		values[userAgent.Raw] = struct{}{}
--	}
--	return values
--})
-+// pickedUserAgentKey carries the User-Agent nuclei picked for a request.
-+type pickedUserAgentKey struct{}
-+
-+// WithPickedUserAgent marks the request of a template that does not set a
-+// User-Agent, so the one nuclei picked for it is left out of the key: two
-+// templates sending the same request almost never pick the same value, and
-+// either could have picked the other's. Only that exact value is left out, so
-+// a User-Agent the template sets, or a custom header or a payload that
-+// replaces the pick, is part of the request as usual.
-+func WithPickedUserAgent(ctx context.Context, value string) context.Context {
-+	return context.WithValue(ctx, pickedUserAgentKey{}, value)
-+}
-+
-+// PickedUserAgent returns the User-Agent nuclei picked for this request, or ""
-+// when the template set its own. Only a picked value is left out of the shared
-+// request key.
-+func PickedUserAgent(ctx context.Context) string {
-+	picked, _ := ctx.Value(pickedUserAgentKey{}).(string)
-+	return picked
-+}
- 
- // dialIPOverride returns the canonical dial IP override for req, matching
- // fastdialer.pinnedIP precedence (fastdialer.IP over per-host ResolveOverride).
-@@ -313,9 +321,10 @@ func sharedRequestKey(req *http.Request) string {
- 		key.WriteByte(':')
- 		key.WriteString(sni)
- 	}
-+	pickedUserAgent := PickedUserAgent(req.Context())
- 	for _, name := range slices.Sorted(maps.Keys(req.Header)) {
- 		values := req.Header[name]
--		if _, picked := randomUserAgents()[req.Header.Get("User-Agent")]; name == "User-Agent" && len(values) == 1 && picked {
-+		if name == "User-Agent" && pickedUserAgent != "" && len(values) == 1 && values[0] == pickedUserAgent {
- 			continue
- 		}
- 		for _, value := range values {
-```
-
-**File**: `pkg/protocols/http/httpclientpool/shared_responses_test.go` (modified, +67/-3)
-```diff
-@@ -48,6 +48,22 @@ func sharedGet(t *testing.T, transport http.RoundTripper, method, url, templateI
- 	return string(body)
- }
- 
-+// sharedGetPickedUserAgent sends a GET whose User-Agent nuclei picked, the way
-+// build_request marks it, so the key leaves that value out.
-+func sharedGetPickedUserAgent(t *testing.T, transport http.RoundTripper, url, templateID, picked, sent string) string {
-+	t.Helper()
-+	ctx := WithPickedUserAgent(WithSharedResponse(context.Background(), templateID), picked)
-+	req, err := http.NewRequestWithContext(ctx, http.MethodGet, url, nil)
-+	require.NoError(t, err)
-+	req.Header["User-Agent"] = []string{sent}
-+	resp, err := transport.RoundTrip(req)
-+	require.NoError(t, err)
-+	defer func() { _ = resp.Body.Close() }()
-+	body, err := io.ReadAll(resp.Body)
-+	require.NoError(t, err)
-+	return string(body)
-+}
-+
- func TestSharedResponsesSendEachRequestOncePerScan(t *testing.T) {
- 	var hits atomic.Int32
- 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-@@ -78,9 +94,8 @@ func TestSharedResponsesSendEachRequestOncePerScan(t *testing.T) {
- 	sharedGet(t, transport, http.MethodGet, server.URL+"/a", "three", http.Header{"Cookie": {"session=1"}})
- 	require.EqualValues(t, 4, hits.Load(), "other cookies make another request")
- 
--	picked := func(i int) http.Header { return http.Header{"User-Agent": {useragent.UserAgents[i].Raw}} }
--	sharedGet(t, transport, http.MethodGet, server.URL+"/b", "one", picked(0))
--	sharedGet(t, transport, http.MethodGet, server.URL+"/b", "two", picked(1))
-+	sharedGetPickedUserAgent(t, transport, server.URL+"/b", "one", useragent.UserAgents[0].Raw, useragent.UserAgents[0].Raw)
-+	sharedGetPickedUserAgent(t, transport, server.URL+"/b", "two", useragent.UserAgents[1].Raw, useragent.UserAgents[1].Raw)
- 	require.EqualValues(t, 5, hits.Load(), "a User-Agent nuclei picked at random is not part of the request")
- 	sharedGet(t, transport, http.MethodGet, server.URL+"/b", "three", http.Header{"User-Agent": {"custom-scanner"}})
- 	require.EqualValues(t, 6, hits.Load(), "one a template sets is")
-@@ -429,3 +444,52 @@ func TestSharedResponsesIsolateDialIPAndSNI(t *testing.T) {
- 	require.Equal(t, bSNIA, do(context.WithValue(context.Background(), fastdialer.SniName, "vhost-a.test"), "https://sni.test/", "tpl-sni-6"))
- 	require.EqualValues(t, 10, hits.Load())
- }
-+
-+// TestSharedResponsesKeepDistinctExplicitUserAgents pins a reuse decision that
-+// costs a result: two templates that set different User-Agent values taken
-+// from nuclei's own list send different bytes, so the second one must not be
-+// handed the first one's response.
-+func TestSharedResponsesKeepDistinctExplicitUserAgents(t *testing.T) {
-+	require.GreaterOrEqual(t, len(useragent.UserAgents), 2)
-+	var hits atomic.Int32
-+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-+		hits.Add(1)
-+		_, _ = io.WriteString(w, "ua:"+r.UserAgent())
-+	}))
-+	defer server.Close()
-+	transport := newSharingTransport(http.DefaultTransport)
-+
-+	first := sharedGet(t, transport, http.MethodGet, server.URL+"/a", "one", http.Header{"User-Agent": {useragent.UserAgents[0].Raw}})
-+	second := sharedGet(t, transport, http.MethodGet, server.URL+"/a", "two", http.Header{"User-Agent": {useragent.UserAgents[1].Raw}})
-+
-+	require.Equal(t, "ua:"+useragent.UserAgents[0].Raw, first)
-+	require.Equal(t, "ua:"+useragent.UserAgents[1].Raw, second)
-+	require.Equal(t, int32(2), hits.Load(), "each distinct User-Agent has to reach the server")
-+
-+	third := sharedGet(t, transport, http.MethodGet, server.URL+"/a", "three", http.Header{"User-Agent": {useragent.UserAgents[1].Raw}})
-+	require.Equal(t, second, third)
-+	require.Equal(t, int32(2), hits.Load(), "the same explicit User-Agent still shares a response")
-+}
-+
-+// TestSharedResponsesKeepAReplacedPickedUserAgent covers the marker being
-+// stale: a custom header or a payload can replace the User-Agent nuclei
-+// picked, and the value that goes on the wire is the template's, so two
-+// different replacements must not share a response.
-+func TestSharedResponsesKeepAReplacedPickedUserAgent(t *testing.T) {
-+	var hits atomic.Int32
-+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-+		hits.Add(1)
-+		_, _ = io.WriteString(w, "ua:"+r.UserAgent())
-+	}))
-+	defer server.Close()
-+	transport := newSharingTransport(http.DefaultTransport)
-+
-+	picked := useragent.UserAgents[0].Raw
-+	send := func(templateID, value string) string {
-+		return sharedGetPickedUserAgent(t, transport, server.URL+"/a", templateID, picked, value)
-+	}
-+
-+	require.Equal(t, "ua:"+picked+" myprop/one", send("one", picked+" myprop/one"))
-+	require.Equal(t, "ua:"+picked+" myprop/two", send("two", picked+" myprop/two"))
-+	require.Equal(t, int32(2), hits.Load(), "a replaced pick is the template's User-Agent")
-+}
-```
-
-**File**: `pkg/protocols/http/request_fuzz.go` (modified, +9/-0)
-```diff
-@@ -25,6 +25,7 @@ import (
- 	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/hosterrorscache"
- 	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/interactsh"
- 	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/utils/vardump"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/http/httpclientpool"
- 	protocolutils "github.com/projectdiscovery/nuclei/v3/pkg/protocols/utils"
- 	"github.com/projectdiscovery/nuclei/v3/pkg/types"
- 	"github.com/projectdiscovery/retryablehttp-go"
-@@ -98,6 +99,10 @@ func (request *Request) executeFuzzingRule(input *contextargs.Context, previous
- 	}
- 	userAgent := useragent.PickRandom()
- 	baseRequest.Header.Set("User-Agent", userAgent.Raw)
-+	// marked like build_request does: the key leaves the pick out only while
-+	// it is still the value sent, so a template header or a fuzzed User-Agent
-+	// that replaces it stays in the key
-+	baseRequest.WithContext(httpclientpool.WithPickedUserAgent(baseRequest.Context(), userAgent.Raw))
- 	request.addHeadersToRequest(baseRequest)
- 
- 	// execute with one value first to checks its applicability
-@@ -146,6 +151,10 @@ func (request *Request) executeAllFuzzingRules(input *contextargs.Context, value
- 				default:
- 				}
- 
-+				// the fuzz components clone the request without its context
-+				if picked := httpclientpool.PickedUserAgent(baseRequest.Context()); picked != "" && gr.Request != nil {
-+					gr.Request.WithContext(httpclientpool.WithPickedUserAgent(gr.Request.Context(), picked))
+ 		result, err := render.Render(render.Input{
+ 			EvalContext:  request.options.EvalContext(),
+ 			Text:         input.Data,
+@@ -590,6 +619,12 @@ func (request *Request) executeRequestWithPayloads(variables map[string]interfac
+ 		if input.Read > 0 {
+ 			buffer, err := readExactly(conn, int64(input.Read), request.options.Options.GetTimeouts().TcpReadTimeout)
+ 			if err != nil {
++				// A read that ends on a cancelled scan is the cancellation, not a
++				// failed request of a scan that is already over.
++				if ctxErr := scanContext.Err(); ctxErr != nil {
++					request.options.Progress.IncrementRequests()
++					return ctxErr
 +				}
- 				// TODO: replace this after scanContext Refactor
- 				keepGoing, err := request.executeGeneratedFuzzingRequest(gr, input, callback)
- 				if err != nil {
-```
-
-**File**: `pkg/protocols/http/request_fuzz_test.go` (modified, +40/-0)
-```diff
-@@ -76,3 +76,43 @@ func TestFuzzingRequestWithRawAndPayloadsCountsNothingUpFront(t *testing.T) {
- 	require.NoError(t, request.Compile(executorOptions))
- 	require.Zero(t, request.Requests())
- }
-+
-+// A URL input carries no User-Agent, so the fuzzing path picks one per
-+// template. Two templates that send the same mutated request share one
-+// response, the way templates that set no User-Agent do outside fuzzing.
-+func TestFuzzingRequestsFromAURLShareAResponseAcrossTemplates(t *testing.T) {
-+	var received atomic.Int64
-+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-+		received.Add(1)
-+	}))
-+	defer server.Close()
-+
-+	options := testutils.DefaultOptions.Copy()
-+	options.SetExecutionID(t.Name())
-+	options.DAST = true
-+	// other tests in the package leave a custom User-Agent in the defaults
-+	options.CustomHeaders = nil
-+	testutils.Init(options)
-+	t.Cleanup(func() { testutils.Cleanup(options) })
-+
-+	send := func(templateID string, headers map[string]string) {
-+		executorOptions := testutils.NewMockExecuterOptions(options, &testutils.TemplateInfo{ID: templateID})
-+		t.Cleanup(executorOptions.RateLimiter.Stop)
-+		request := &Request{Headers: headers, Fuzzing: []*fuzz.Rule{
-+			{Part: "query", Type: "postfix", Mode: "single", Fuzz: fuzz.SliceOrMapSlice{Value: []string{"x1"}}},
-+		}}
-+		require.NoError(t, request.Compile(executorOptions))
-+		require.True(t, request.sharesResponse)
-+
-+		input := contextargs.NewWithInput(context.Background(), server.URL+"/?a=1")
-+		require.NoError(t, request.executeFuzzingRule(input, nil, func(*output.InternalWrappedEvent) {}))
-+	}
-+
-+	send("fuzz-one", nil)
-+	send("fuzz-two", nil)
-+	require.EqualValues(t, 1, received.Load(), "the User-Agent nuclei picked is not part of the request")
-+
-+	send("fuzz-three", map[string]string{"User-Agent": "myprop/one"})
-+	send("fuzz-four", map[string]string{"User-Agent": "myprop/two"})
-+	require.EqualValues(t, 3, received.Load(), "one a template sets replaces the pick and is")
-+}
-```
-
-**File**: `pkg/protocols/http/retry_after_wiring_test.go` (modified, +4/-1)
-```diff
-@@ -270,8 +270,11 @@ func TestMakeReservedBuildsRequestWithInputContext(t *testing.T) {
- 	require.NotNil(t, generated.request)
- 	require.Nil(t, generated.request.Context().Value(contextKey("stage")),
- 		"the built request keeps the input context, not the one its waits ran on")
--	require.Equal(t, context.Background(), generated.request.Context(),
-+	// fillRequest marks the User-Agent it picked on the request's context, so
-+	// compare what the context governs, not its identity
-+	require.Nil(t, generated.request.Context().Done(),
- 		"the request is built on the input's context")
-+	require.NoError(t, generated.request.Context().Err())
- 	// The wait context still governs the wait itself; see
- 	// TestReserveBodyQueuesBuildsOnLearnedSize for the timeout that proves it.
- }
-```
-
----
-
-### Incident Patch 3: `558a6362` (2026-12-27)
-**Commit Message**: fix(templates): give a cluster its own options and record its matches safely (#8839)
-
-**File**: `pkg/protocols/common/helpers/responsehighlighter/response_highlighter_test.go` (modified, +1/-1)
-```diff
-@@ -291,7 +291,7 @@ func TestHighlightSearchesARepeatedMatchOnce(t *testing.T) {
- 	case got := <-done:
- 		require.Equal(t, addColor(body), got.plain)
- 		require.Equal(t, dump, stripEscapeSequences(got.hexDump))
--	case <-time.After(5 * time.Second):
-+	case <-time.After(60 * time.Second):
- 		t.Fatal("Highlight is quadratic in the copies of a repeated match")
- 	}
- }
-```
-
-**File**: `pkg/templates/cluster.go` (modified, +20/-6)
-```diff
-@@ -169,7 +169,10 @@ func ClusterTemplates(templatesList []*Template, options *protocols.ExecutorOpti
- 	clusters := Cluster(templatesList)
- 	for _, cluster := range clusters {
- 		if len(cluster) > 1 {
--			executerOpts := options
-+			// The options are the engine's, shared with every other cluster and
-+			// with the templates that are not clustered. A cluster names itself
-+			// on the request it runs, which carries its own options, so the
-+			// shared ones are passed through untouched.
- 			clusterID := fmt.Sprintf("cluster-%s", ClusterID(cluster))
- 
- 			// Collect all template IDs in this cluster
-@@ -188,8 +191,7 @@ func ClusterTemplates(templatesList []*Template, options *protocols.ExecutorOpti
- 			for _, req := range cluster[0].RequestsSSL {
- 				req.Options().TemplateID = clusterID
+ 				request.options.Progress.IncrementFailedRequestsBy(1)
+ 				return errkit.Wrap(err, "could not read response from connection")
  			}
--			executerOpts.TemplateID = clusterID
--			executer := NewClusterExecuter(cluster, executerOpts)
-+			executer := NewClusterExecuter(cluster, options)
- 			finalTemplatesList = append(finalTemplatesList, &Template{
- 				ID:            clusterID,
- 				RequestsDNS:   cluster[0].RequestsDNS,
-@@ -390,7 +392,11 @@ func onCatchAllPage(event *output.InternalWrappedEvent, operator *clusteredOpera
- 
- // Execute executes the protocol group and returns true or false if results were found.
- func (e *ClusterExecuter) Execute(ctx *scan.ScanContext) (bool, error) {
--	var results bool
-+	// A request reports its responses on the goroutines that read them, and an
-+	// out-of-band response is reported by the interactsh poller, so the
-+	// callback can run on more than one goroutine and after the request
-+	// returned. The match is recorded behind an atomic for that reason.
-+	var results atomic.Bool
- 
- 	clusterOperators := e.operatorsFor(ctx.Input.MetaInput)
- 	if len(clusterOperators) == 0 {
-@@ -437,7 +443,7 @@ func (e *ClusterExecuter) Execute(ctx *scan.ScanContext) (bool, error) {
- 					res.TemplateVerifier = operator.templateVerifier
- 					res.TemplateEncoded = operator.templateEncoded
- 				}
--				results = true
-+				results.Store(true)
- 
- 				// A caller can install a callback on the context: a workflow
- 				// step collects the extracts a later step may reference that
-@@ -497,7 +503,7 @@ func (e *ClusterExecuter) Execute(ctx *scan.ScanContext) (bool, error) {
- 	if errors.Is(err, hosterrorscache.ErrUnresponsiveHost) {
- 		err = nil
+@@ -640,12 +675,19 @@ func (request *Request) executeRequestWithPayloads(variables map[string]interfac
+ 		bufferSize = -1
  	}
--	return results, err
-+	return results.Load(), err
+ 
+-	final, readErr := ConnReadNWithTimeout(conn, int64(bufferSize), request.options.Options.GetTimeouts().TcpReadTimeout)
+-	if readErr != nil {
+-		// The final read is optional (#4737), so its end is not an error. It
+-		// writes no trace entry: that would put an error in -elog and in the
+-		// -hps error table for a request that may have matched.
+-		gologger.Verbose().Msgf("could not read more data from %s: %s", actualAddress, readErr)
++	// A step in flight that read its own answer has nothing left for the final
++	// read once the scan is cancelled; one that reads nothing gets its answer
++	// here.
++	var final []byte
++	if cancelErr == nil || !inFlightRead {
++		var readErr error
++		final, readErr = ConnReadNWithTimeout(conn, int64(bufferSize), request.options.Options.GetTimeouts().TcpReadTimeout)
++		if readErr != nil {
++			// The final read is optional (#4737), so its end is not an error. It
++			// writes no trace entry: that would put an error in -elog and in the
++			// -hps error table for a request that may have matched.
++			gologger.Verbose().Msgf("could not read more data from %s: %s", actualAddress, readErr)
++		}
+ 	}
+ 	responseBuilder.Write(final)
+ 
+@@ -694,7 +736,7 @@ func (request *Request) executeRequestWithPayloads(variables map[string]interfac
+ 
+ 	dumpResponse(event, request, response, actualAddress, address)
+ 
+-	return nil
++	return cancelErr
  }
  
- // ExecuteWithResults executes the protocol requests and returns results instead of writing them.
-@@ -519,6 +525,14 @@ func (e *ClusterExecuter) ExecuteWithResults(ctx *scan.ScanContext) ([]*output.R
- 	// subtemplates through that callback, so logging to a private context would
- 	// silently drop every subtemplate of a clustered step.
- 	err := e.requests.ExecuteWithResults(inputItem, dynamicValues, nil, func(event *output.InternalWrappedEvent) {
-+		if event == nil {
-+			// A protocol can report nothing for a response it could not read;
-+			// Execute ignores such an event too.
-+			return
-+		}
-+		if event.InternalEvent == nil {
-+			event.InternalEvent = make(map[string]interface{})
-+		}
- 		for _, operator := range clusterOperators {
- 			clonedEvent := event.CloneShallow()
- 
+ func addDurationFields(event output.InternalEvent, durations []time.Duration) {
 ```
 
-**File**: `pkg/templates/cluster_identity_test.go` (added, +205/-0)
+**File**: `pkg/protocols/network/request_read_cancel_test.go` (added, +99/-0)
 ```diff
-@@ -0,0 +1,205 @@
-+package templates
+@@ -0,0 +1,99 @@
++package network //nolint:testpackage // it uses the unexported request helpers of this package
 +
 +import (
 +	"context"
-+	"sync"
++	"fmt"
++	"io"
++	"net"
 +	"testing"
++	"time"
 +
 +	"github.com/stretchr/testify/require"
 +
 +	"github.com/projectdiscovery/nuclei/v3/internal/tests/testutils"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/model"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/model/types/severity"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/operators"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/operators/extractors"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/operators/matchers"
 +	"github.com/projectdiscovery/nuclei/v3/pkg/output"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/protocols"
 +	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/contextargs"
-+	httpprotocol "github.com/projectdiscovery/nuclei/v3/pkg/protocols/http"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/scan"
-+	templateTypes "github.com/projectdiscovery/nuclei/v3/pkg/templates/types"
++	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/protocolinit"
++	"github.com/projectdiscovery/nuclei/v3/pkg/types"
 +)
 +
-+// A cluster names itself on the request it runs, not on the engine's options.
-+// Those options are shared with the other clusters and with the templates that
-+// are not clustered, so an id written there would leave the id of the last
-+// cluster clustered for all of them, and the caller's options would come back
-+// renamed.
-+//
-+//nolint:paralleltest // testutils.Init state is shared
-+func TestClusterTemplatesKeepsEachClusterOwnID(t *testing.T) {
-+	options := testutils.DefaultOptions.Copy()
-+	testutils.Init(options)
++// A read that ends because the scan was cancelled reports the cancellation, and
++// counts as a processed request instead of a failed one: the scan is over, the
++// target did not fail.
++func TestCanceledScanReportsTheCancellation(t *testing.T) {
++	var listenConfig net.ListenConfig
 +
-+	engineOptions := testutils.NewMockExecuterOptions(options, &testutils.TemplateInfo{
-+		ID:   "engine-template",
-+		Info: model.Info{SeverityHolder: severity.Holder{Severity: severity.Low}, Name: "engine"},
-+	})
-+	t.Cleanup(engineOptions.RateLimiter.Stop)
++	listener, err := listenConfig.Listen(t.Context(), "tcp", "127.0.0.1:0")
++	require.NoError(t, err)
++	t.Cleanup(func() { _ = listener.Close() })
 +
-+	// every template of a scan is compiled with its own options, as the loader
-+	// hands each parsed template its own copy
-+	member := func(id, path string) *Template {
-+		options := engineOptions.Copy()
-+		request := &httpprotocol.Request{Path: []string{path}}
-+		request.Method = httpprotocol.HTTPMethodTypeHolder{MethodType: httpprotocol.HTTPGet}
-+		require.NoError(t, request.Compile(options))
-+
-+		template := &Template{ID: id, Path: id + ".yaml", RequestsHTTP: []*httpprotocol.Request{request}}
-+		template.Options = options
-+		return template
-+	}
-+
-+	// two clusters: one per path
-+	members := []*Template{
-+		member("first-a", "{{BaseURL}}/first"),
-+		member("first-b", "{{BaseURL}}/first"),
-+		member("second-a", "{{BaseURL}}/second"),
-+		member("second-b", "{{BaseURL}}/second"),
-+	}
-+
-+	final, clustered, _ := ClusterTemplates(members, engineOptions)
-+	require.Equal(t, 4, clustered, "every member is clustered")
-+	require.Len(t, final, 2, "one template per cluster")
-+
-+	ids := make(map[string]struct{}, len(final))
-+	for _, template := range final {
-+		cluster, ok := template.Executer.(*ClusterExecuter)
-+		require.True(t, ok, "the template of a cluster runs the cluster executer")
-+		request, ok := cluster.requests.(*httpprotocol.Request)
-+		require.True(t, ok, "a cluster of http templates runs an http request")
-+		require.Equal(t, template.ID, request.Options().TemplateID,
-+			"a cluster names itself on the request it runs")
-+		ids[request.Options().TemplateID] = struct{}{}
-+	}
-+	require.Len(t, ids, 2, "each cluster carries its own id")
-+
-+	require.Equal(t, "engine-template", engineOptions.TemplateID,
-+		"clustering leaves the caller's options as they were")
-+}
-+
-+// scriptedRequest is a request whose execution is written by the test: it
-+// reports the events it is given, on the goroutines it chooses, and matches
-+// whatever it is asked about.
-+type scriptedRequest struct {
-+	events []*output.InternalWrappedEvent
-+	// concurrent reports every event from its own goroutine at once.
-+	concurrent bool
-+}
-+
-+func (r *scriptedRequest) Compile(*protocols.ExecutorOptions) error { return nil }
-+func (r *scriptedRequest) Requests() int                            { return len(r.events) }
-+func (r *scriptedRequest) GetID() string                            { return "" }
-+func (r *scriptedRequest) Type() templateTypes.ProtocolType         { return templateTypes.HTTPProtocol }
-+func (r *scriptedRequest) GetCompiledOperators() []*operators.Operators {
-+	return nil
-+}
-+func (r *scriptedRequest) Match(map[string]interface{}, *matchers.Matcher) (bool, []string) {
-+	return true, nil
-+}
-+func (r *scriptedRequest) Extract(map[string]interface{}, *extractors.Extractor) map[string]struct{} {
-+	return nil
-+}
-+func (r *scriptedRequest) MakeResultEventItem(*output.InternalWrappedEvent) *output.ResultEvent {
-+	return nil
-+}
-+func (r *scriptedRequest) MakeResultEvent(*output.InternalWrappedEvent) []*output.ResultEvent {
-+	return nil
-+}
-+func (r *scriptedRequest) ExecuteWithResults(_ *contextargs.Context, _, _ output.InternalEvent, callback protocols.OutputEventCallback) error {
-+	if !r.concurrent {
-+		for _, event := range r.events {
-+			callback(event)
++	received := make(chan error, 1)
++	go func() {
++		conn, err := listener.Accept()
++		if err != nil {
++			received <- err
++			return
 +		}
-+		return nil
-+	}
++		defer func() { _ = conn.Close() }()
++		if err := conn.SetReadDeadline(time.Now().Add(5 * time.Second)); err != nil {
++			received <- err
++			return
++		}
++		var data [len("ping")]byte
++		if _, err := io.ReadFull(conn, data[:]); err != nil {
++			received <- err
++			return
++		}
++		if string(data[:]) != "ping" {
++			received <- fmt.Errorf("expected ping, got %q", data[:])
++			return
++		}
++		received <- nil
++		// Leave the client waiting for a reply until the test ends.
++		<-t.Context().Done()
++	}()
 +
-+	var wg sync.WaitGroup
-+	for _, event := range r.events {
-+		wg.Go(func() { callback(event) })
++	options := testutils.DefaultOptions.Copy()
++	options.Timeout = 1
++	options.SetExecutionID(t.Name())
++	testutils.Init(options)
++	t.Cleanup(func() { protocolinit.Close(options.ExecutionId) })
++
++	executerOpts := testutils.NewMockExecuterOptions(options, &testutils.TemplateInfo{ID: "network-read-cancel"})
++	request := &Request{
++		ID:      "network-read-cancel",
++		Address: []string{"{{Hostname}}"},
++		Inputs:  []*Input{{Data: "ping", Read: 4, Name: "first"}},
 +	}
-+	wg.Wait()
-+	
++	require.NoError(t, request.Compile(executerOpts))
++	// the dial timeout does not bound the read: the read runs to TcpReadTimeout,
++	// which the default puts at five seconds on every run
++	request.options.Options.SetTimeouts(&types.Timeouts{TcpReadTimeout: time.Second})
++	progress := countRequests(request)
++
++	ctx, cancel := context.WithCancel(t.Context())
++	defer cancel()
++	done := make(chan error, 1)
++	go func() {
++		input := contextargs.NewWithInput(ctx, listener.Addr().String())
++		done <- request.ExecuteWithResults(input, nil, nil, func(*output.InternalWrappedEvent) {})
++	}()
++	select {
++	case err := <-received:
++		require.NoError(t, err, "the peer must receive the request before cancellation")
++	case err := <-done:
++		t.Fatalf("request ended before the peer received it: %v", err)
++	case <-time.After(5 * time.Second):
++		t.Fatal("the peer did not receive the request")
++	}
++	cancel()
++
++	select {
++	case err := <-done:
++		require.ErrorIs(t, err, context.Canceled, "the read failure was reported instead of the cancellation")
++		require.EqualValues(t, 0, progress.errors.Load(), "a cancellation is not a failed request")
++		require.EqualValues(t, 1, progress.requests.Load(), "a cancelled request is a processed request")
++	case <-time.After(8 * time.Second):
++		t.Fatal("the read did not end with the scan")
++	}
++}
+```
+
+**File**: `pkg/protocols/network/request_steps_cancel_test.go` (added, +112/-0)
+```diff
+@@ -0,0 +1,112 @@
++package network //nolint:testpackage // it uses the unexported request helpers of this package
++
++import (
++	"context"
++	"net"
++	"testing"
++	"time"
++
++	"github.com/stretchr/testify/require"
++
++	"github.com/projectdiscovery/nuclei/v3/internal/tests/testutils"
++	"github.com/projectdiscovery/nuclei/v3/pkg/operators"
++	"github.com/projectdiscovery/nuclei/v3/pkg/operators/matchers"
++	"github.com/projectdiscovery/nuclei/v3/pkg/output"
++	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/contextargs"
++	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/protocolinit"
++)
++
++// A request of several steps stops between them once the scan is cancelled.
++// The step in flight is allowed to finish, because it has already been sent,
++// but the steps after it are not started: each of them would wait out the read
++// timeout of a scan that is already over.
++func TestCanceledScanStopsBetweenSteps(t *testing.T) {
++	ctx, cancel := context.WithCancel(context.Background())
++	t.Cleanup(cancel)
++
++	var listenConfig net.ListenConfig
++
++	listener, err := listenConfig.Listen(t.Context(), "tcp", "127.0.0.1:0")
++	require.NoError(t, err)
++	t.Cleanup(func() { _ = listener.Close() })
++
++	// The first step arrives, the scan is cancelled, and only then is that step
++	// answered: the answer reaches the step in flight, and the step after it
++	// would start on a scan that is already over.
++	received := make(chan string, 2)
++	go func() {
++		conn, err := listener.Accept()
++		if err != nil {
++			return
++		}
++		defer func() { _ = conn.Close() }()
++
++		buffer := make([]byte, 16)
++		read, err := conn.Read(buffer)
++		if err != nil {
++			return
++		}
++		received <- string(buffer[:read])
++
++		cancel()
++		_, _ = conn.Write([]byte("abc"))
++
++		// the step after the cancellation must never arrive.
++		read, err = conn.Read(buffer)
++		if err != nil {
++			return
++		}
++		received <- string(buffer[:read])
++	}()
++
++	options := testutils.DefaultOptions.Copy()
++	options.Timeout = 1
++	options.SetExecutionID(t.Name())
++	testutils.Init(options)
++	t.Cleanup(func() { protocolinit.Close(options.ExecutionId) })
++
++	executerOpts := testutils.NewMockExecuterOptions(options, &testutils.TemplateInfo{ID: "network-steps-cancel"})
++	request := &Request{
++		ID:      "network-steps-cancel",
++		Address: []string{"{{Hostname}}"},
++		Inputs: []*Input{
++			{Data: "one", Read: 3, Name: "first"},
++			{Data: "two", Read: 3, Name: "second"},
++		},
++		Operators: operators.Operators{Matchers: []*matchers.Matcher{{
++			Part:  "raw",
++			Type:  matchers.MatcherTypeHolder{MatcherType: matchers.WordsMatcher},
++			Words: []string{"abc"},
++		}}},
++	}
++	require.NoError(t, request.Compile(executerOpts))
++	progress := countRequests(request)
++
++	input := contextargs.NewWithInput(ctx, listener.Addr().String())
++	start := time.Now()
++	var matched bool
++	err = request.ExecuteWithResults(input, nil, nil, func(event *output.InternalWrappedEvent) {
++		if event != nil && event.OperatorsResult != nil && event.OperatorsResult.Matched {
++			matched = true
++		}
++	})
++	elapsed := time.Since(start)
++
++	require.ErrorIs(t, err, context.Canceled, "the request reported a read failure instead of the cancellation")
++	require.Less(t, elapsed, 2*time.Second, "the request kept sending its steps after the scan was cancelled")
++	require.EqualValues(t, 1, progress.requests.Load(), "a skipped request is a processed request")
++	require.EqualValues(t, 0, progress.errors.Load(), "a cancellation is not a failed request")
++	require.True(t, matched, "the answer of the step in flight did not reach the matchers")
++
++	select {
++	case step := <-received:
++		require.Equal(t, "one", step, "the step in flight is the one that was sent")
++	case <-time.After(2 * time.Second):
++		t.Fatal("the first step was never sent")
++	}
++	select {
++	case step := <-received:
++		t.Fatalf("the step after the cancellation was sent: %q", step)
++	case <-time.After(200 * time.Millisecond):
++	}
++}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #9244** (closed): fix(rate-limit): refuse a negative rate or window before the scan starts (@hakarrr)
+- **PR #9234** (closed): fix(config): refuse a key the ignore file and the reporting config do not know (@hakarrr)
 - **PR #9200** (closed): fix(yaml): read include directives as directives and report a typed key collision (@hakarrr)
 - **PR #9189** (2026-12-26): core: pass a work pool to executeTemplateWithTargets in the origin-scoped tests (@hakarrr)
 - **PR #9152** (2026-12-26): fix(protocolstate): deny a target when the execution has no dialers to judge it by (@hakarrr)
 - **PR #9150** (2026-12-26): fix(raw input): read the request line and the body the way the capture wrote them (@hakarrr)
-- **PR #9148** (2026-12-26): fix(headless): release the profile dir and chrome process when startup fails (@hakarrr)
-- **PR #9146** (2026-12-26): utils: read a target's scheme in any case (@hakarrr)
 
 ---
 
@@ -2836,66 +2380,65 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. markdown): keep the content of code blocks as it is
+## X. network): stop a cancelled scan between the steps of a request
 
 **RULE**:
-When implementing operations in `pkg/reporting/exporters/markdown/util/markdown_formatter.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in projectdiscovery/nuclei. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/protocols/network/request.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in projectdiscovery/nuclei. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `afb4414d`: markdown): keep the content of code blocks as it is. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d115e10d`: network): stop a cancelled scan between the steps of a request. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/reporting/exporters/markdown/util/markdown_formatter.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/protocols/network/request.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	content, fence := fenceContent(content)
-	return fmt.Sprintf("\n%s\n%s%s\n%s\n%s\n", markdownFormatter.MakeBold(title), fence, language, content, fence)
-// maxBacktickRun is the longest run of backticks that a code block keeps.
-// cmark-gfm stores the length of a fence in one byte, so a fence of more than
-// 255 backticks is closed by a line of 255.
-const maxBacktickRun = 254
-
-// fenceContent returns the content of a code block and a fence that the content
-// cannot close: one backtick longer than the longest run of backticks in it, and
-// at least three.
-// Backslash escapes do not work inside a code block, they would be shown as part
-// of the content, so the content is kept as it is. Only a run of backticks that
-// is too long for any fence is split with spaces.
-func fenceContent(content string) (string, string) {
-	longest := longestBacktickRun(content)
-	if longest > maxBacktickRun {
-		content = splitBacktickRuns(content)
-		longest = maxBacktickRun
-	return content, strings.Repeat("`", max(3, longest+1))
-}
-
-// splitBacktickRuns puts a space after every maxBacktickRun backticks of a run
-// that goes on. Shorter runs and the rest of the text stay as they are.
-func splitBacktickRuns
+	scanContext := input.Context()
+	var (
+		cancelErr    error
+		inFlightRead bool
+	)
+	for step, input := range request.Inputs {
+		// A cancelled scan stops between the steps of the request. The step in
+		// flight is allowed to finish, because it has already been sent, but
+		// the steps after it are not started: each of them would wait out the
+		// read timeout of a scan that is already over.
+		//
+		// The final read after this loop belongs to that step in flight, not to
+		// a step of its own: it reads the response to data that has already
+		// been sent, and a matcher reads those bytes, so it is not skipped
+		// here. A one-step request therefore still waits out the read timeout
+		// once when the scan is cancelled, which is the same bound the step in
+		// flight already has.
+		//
+		// The steps already answered still go to the matchers below, as they
+		// did before the check, and the request then reports the cancellation.
+		if err := scanContext.Err(); err != nil {
+			if step == 0 {
+				// nothing was sent: a skipped request is a processed request, not a failure.
+				request.options.Progress.IncrementRequests()
+				return err
+			}
+			cancelErr = err
+			inFlightRead = request.Inp
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	escapedContent := escapeCodeBlockMarkdown(content)
-	return fmt.Sprintf("\n%s\n```%s\n%s\n```\n", markdownFormatter.MakeBold(title), language, escapedContent)
-// escapeCodeBlockMarkdown only escapes the bare minimum characters needed
-// for code blocks and other sections where readability is important
-// For content inside code blocks, we only need to escape backticks
-// and backslashes to prevent breaking out
-func escapeCodeBlockMarkdown(text string) string {
-	minimalChars := []string{
-		"\\", "`",
-	result := text
-	for _, char := range minimalChars {
-		result = strings.ReplaceAll(result, char, "\\"+char)
-	return result
+	for _, input := range request.Inputs {
+	final, readErr := ConnReadNWithTimeout(conn, int64(bufferSize), request.options.Options.GetTimeouts().TcpReadTimeout)
+	if readErr != nil {
+		// The final read is optional (#4737), so its end is not an error. It
+		// writes no trace entry: that would put an error in -elog and in the
+		// -hps error table for a request that may have matched.
+		gologger.Verbose().Msgf("could not read more data from %s: %s", actualAddress, readErr)
+	return nil
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `afb4414d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d115e10d` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
