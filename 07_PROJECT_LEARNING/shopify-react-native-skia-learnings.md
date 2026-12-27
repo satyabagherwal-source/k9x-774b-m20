@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/shopify-react-native-skia-learnings.md`  
 > **Source**: github ([https://github.com/Shopify/react-native-skia](https://github.com/Shopify/react-native-skia))  
-> **Source Version**: `9e3fed76`  
+> **Source Version**: `28bc9bca`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-24T05:16:46.098Z  
+> **Timestamp**: 2026-12-27T01:34:33.600Z  
 > **Learning ID**: `learn-github-wcandillon-react-native-skia`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/shopify-react-native-skia-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Shopify/react-native-skia](https://github.com/Shopify/react-native-skia))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-24T05:16:46.092Z  
+> **Harvest Timestamp**: 2026-12-27T01:34:33.594Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**:  High performance 2D graphics. Powered by WebGPU.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 8819 stars
+- **Stars / Engagement**: 8824 stars
 
 ---
 
@@ -1690,605 +1690,119 @@ private:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b6ed0dbf` (2026-12-23)
-**Commit Message**: fix(🤖): ask for the highest refresh rate from a TextureView (#4653)
+### Incident Patch 1: `96b7cee7` (2026-12-24)
+**Commit Message**: chore(💚): fix the font of the notes in the color font example (#4663)
 
-* fix(android): ask for the highest refresh rate from a TextureView
-
-Without touch, SurfaceFlinger picks the refresh rate of a window from the
-frames it presented. A canvas animating at a steady 60 fps on a
-TextureView is then taken for 60 Hz content: the app only gets every
-other vsync of a 120 Hz display and can never draw more.
-
-The canvas now votes for the display's highest refresh rate while it
-animates, as it does on a SurfaceView. The vote is cast on a transparent
-pixel in the window, one per window, that only exists meanwhile. A refresh
-rate the app set on the window takes precedence.
-
-* fix(android): make the TextureView refresh rate vote count, and keep it right
-
-SurfaceFlinger weighs a vote by the share of the display its layer covers.
-On a Pixel 8, the vote of a 1 pixel layer held the app at 20 Hz, below what
-it gets without a vote. The layer is now 128 pixels a side.
-
-The present thread now only notes when the canvas animated. A single
-update() on the main thread casts the vote the canvas should have, and runs
-again while it animates. A vote that could not be cast is tried again, a
-late update cannot
-
-**File**: `apps/docs/content/docs/canvas/canvas.mdx` (modified, +3/-1)
+**File**: `apps/example/src/Examples/API/ColorFont/ColorFont.tsx` (modified, +41/-6)
 ```diff
-@@ -195,6 +195,9 @@ Reanimated values and worklets run at the display's rate, so a canvas animated w
+@@ -47,6 +47,7 @@ import {
+   rect,
+   rrect,
+   useClock,
++  useFont,
+   useFonts,
+   vec,
+ } from "react-native-skia";
+@@ -183,10 +184,32 @@ const glow = (() => {
+ // How far the light goes
+ const GLOW_RADIUS = 24;
  
- An app created from an Expo or React Native template before React Native 0.82 may still carry iOS's 60 Hz cap for iPhone: [Reanimated's performance guide](https://docs.swmansion.com/react-native-reanimated/docs/guides/performance/#-enable-120-fps) covers the `Info.plist` opt-in.
+-const noteFont = matchFont({
+-  fontFamily: Platform.select({ ios: "System", default: "sans-serif" }),
+-  fontSize: 16,
+-});
++const NOTE_FONT_SIZE = 16;
++
++// The font of the system, except on the Web, which doesn't have any: there,
++// matchFont throws
++const useNoteFont = () => {
++  const isWeb = Platform.OS === "web";
++  const webFont = useFont(
++    isWeb ? require("../Roboto-Regular.otf") : null,
++    NOTE_FONT_SIZE
++  );
++  const systemFont = useMemo(
++    () =>
++      isWeb
++        ? null
++        : matchFont({
++            fontFamily: Platform.select({
++              ios: "System",
++              macos: "System",
++              default: "sans-serif",
++            }),
++            fontSize: NOTE_FONT_SIZE,
++          }),
++    [isWeb]
++  );
++  return isWeb ? webFont : systemFont;
++};
  
-+On Android, the canvas asks for the display's highest refresh rate while it animates, and lets the rate drop again once the animation stops: from Android 11 on a `SurfaceView`, from Android 12 on a `TextureView`.
-+On a `TextureView`, a refresh rate the app sets on the window (`preferredRefreshRate` or `preferredDisplayModeId`) takes precedence.
-+
- React Native's `requestAnimationFrame` on the JS thread runs at 60 Hz on iOS, so frames recorded from it, as in a [Graphite View](/docs/canvas/graphite) fed from the JS thread, are presented at that rate.
+ // Each line is a paragraph of its own. The rules of the font look far ahead
+ // and far behind: in a single paragraph, adding a line can change the colors
+@@ -365,11 +388,19 @@ interface CodeLayerProps {
+   theme: Theme;
+   scene: Scene;
+   fontMgr: SkTypefaceFontProvider;
++  noteFont: SkFont;
+   fontSize: number;
+   y: number;
+ }
  
- ## Android rendering options
-@@ -218,7 +221,6 @@ That routing costs an extra texture copy and typically a frame of latency, and i
- Each frame goes straight to the system compositor as its own layer, with no extra copy and no involvement of the React Native view hierarchy.
- The price is that it is not really view content: it punches a hole through the window, so parent transforms, clipping, rounded corners, and z-ordering with sibling views do not apply to it.
- Use it for a canvas that is a plain rectangle: a full-screen scene, a game, a video-like surface.
--On an adaptive display (Android 11 and later) the canvas asks for the display's highest refresh rate while it animates, as the window does for regular views, and lets the rate drop again once the animation stops.
- 
- | | `TextureView` | `SurfaceView` |
- | --- | --- | --- |
-```
-
-**File**: `packages/skia/android/src/main/java/com/reactnative/skia/SkiaView.java` (modified, +12/-3)
-```diff
-@@ -335,9 +335,8 @@ protected void onLayout(boolean changed, int left, int top, int right, int botto
-     // Frames --------------------------------------------------------------
- 
-     /**
--     * A frame went to the window. Only a SurfaceView votes (attached in
--     * onSurfaceCreated): a TextureView is composited into its window, which
--     * votes for it. Present thread; called from native.
-+     * A frame went to the window: the display is asked for its highest refresh
-+     * rate while they keep coming. Present thread; called from native.
-      */
-     @DoNotStrip
-     public void onFramePresented() {
-@@ -378,6 +377,14 @@ protected void onDetachedFromWindow() {
-         PresentThread.post(mCancelFrames);
-     }
- 
-+    // A TextureView votes in its window, whose surface goes while the window is
-+    // hidden (see WindowFrameRateLayer).
-+    @Override
-+    protected void onWindowVisibilityChanged(int visibility) {
-+        super.onWindowVisibilityChanged(visibility);
-+        mFrameRateVote.update();
-+    }
-+
-     // Surfaces ------------------------------------------------------------
- 
-     // The callbacks come on the main thread, and post to the present thread,
-@@ -462,6 +469,7 @@ public void onSurfaceDestroyed() {
- 
-     @Override
-     public void onSurfaceTextureCreated(SurfaceTexture surface, int width, int height) {
-+        mFrameRateVote.attachToWindow();
-         if (!hasNativeView()) {
-             return;
-         }
-@@ -484,6 +492,7 @@ public void onSurfaceTextureChanged(SurfaceTexture surface, int width, int heigh
-     // for nothing, and the SurfaceTexture outlives the present in flight.
-     @Override
-     public boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
-+        mFrameRateVote.detach();
-         // An attach or a resize still posted for this SurfaceTexture is stale:
-         // the window over it goes below, and the SurfaceTexture with it.
-         mSurfaceGeneration++;
-```
-
-**File**: `packages/skia/android/src/main/java/com/reactnative/skia/SurfaceFrameRateVote.java` (modified, +101/-79)
-```diff
-@@ -9,24 +9,62 @@
- import android.view.View;
- 
- import androidx.annotation.Nullable;
-+import androidx.annotation.RequiresApi;
- 
- /**
-- * Votes the display's refresh rate for a SurfaceView canvas while it animates.
-+ * Votes the display's refresh rate for a canvas while it animates.
-  *
-  * A SurfaceView is composited in a layer of its own, outside the window that
-- * votes for the app's views, so SurfaceFlinger picks the layer's refresh rate
-- * from its present history alone: a canvas drawing every frame on a display
-- * idling at 60 Hz looks like 60 Hz content and never gets more. Since Android
-- * 11 a layer can say what it wants with Surface.setFrameRate. Once the canvas
-+ * votes for the app's views, and a TextureView is drawn into a window that may
-+ * not vote at all (see WindowFrameRateLayer), so SurfaceFlinger picks the
-+ * refresh rate from the present history alone: a canvas drawing every frame on
-+ * a display idling at 60 Hz looks like 60 Hz content and never gets more. Since
-+ * Android 11 a layer can say what it wants with a frame rate. Once the canvas
-  * presents frames back to back, this asks for the highest rate the display can
-  * switch to seamlessly, as the window does for its own views, and takes the
-  * vote back once the animation stops, whether the canvas stops drawing or
-  * drops back to a few redraws a second: a layer with a vote counts as active
-- * for SurfaceFlinger even when it no longer draws. The surface comes and goes
-- * on the main thread, frames are presented on the present thread, and the
-- * idle check runs on the main looper: the methods are synchronized.
-+ * for SurfaceFlinger even when it no longer draws.
-+ *
-+ * The present thread only notes when the canvas animated. Everything else is
-+ * on the main thread, where update() casts the vote the canvas should have now
-+ * and runs again for as long as it animates: running it late, or once more than
-+ * needed, does no harm, and a vote that could not be cast is tried again.
-  */
- final class SurfaceFrameRateVote {
-+    /** What the vote is cast on. Main thread. */
-+    interface Layer {
-+        /**
-+         * Makes this frame rate the vote, or withdraws the vote (0). Called
-+         * again and again with the same rate while the canvas animates.
-+         */
-+        void setFrameRate(float frameRate);
-+    }
-+
-+    /**
-+     * The layer of a SurfaceView: its surface. This form only switches when the
-+     * display can do so seamlessly, like the vote a window casts for its own
-+     * views: a canvas animation is not worth a blank screen.
-+     */
-+    @RequiresApi(Build.VERSION_CODES.R)
-+    private static final class SurfaceLayer implements Layer {
-+        private final Surface mSurface;
-+        private float mFrameRate = 0;
-+
-+        SurfaceLayer(Surface surface) {
-+            mSurface = surface;
-+        }
-+
-+        @Override
-+        public void setFrameRate(float frameRate) {
-+            if (frameRate == mFrameRate || !mSurface.isValid()) {
-+                return;
-+            }
-+            mSurface.setFrameRate(frameRate, Surface.FRAME_RATE_COMPATIBILITY_DEFAULT);
-+            mFrameRate = frameRate;
-+        }
-+    }
-+
-     private static final String TAG = "SurfaceFrameRateVote";
- 
-     // Presents this close together are an animation (faster than 40 fps). The
-@@ -45,12 +83,14 @@ final class SurfaceFrameRateVote {
- 
-     private final View mView;
-     private final Handler mHandler = new Handler(Looper.getMainLooper());
--    private final Runnable mIdleCheck = this::checkIdle;
-+    private final Runnable mUpdate = this::update;
- 
-+    // Set on the main thread; the present thread only looks whether there is one.
-     @Nullable
--    private Surface mSurface;
--    private boolean mVoting = false;
--    private boolean mIdleCheckPending = false;
-+    private volatile Layer mLayer;
-+
-+    // Shared with the present thread, under the lock.
-+    private boolean mUpdatePending = false;
-     // 0 before the first present on the surface.
-     private long mLastPresentNanos = 0;
-     // The last present that followed its predecessor within
-@@ -62,100 +102,82 @@ final class SurfaceFrameRateVote {
-         mView = view;
-     }
- 
--    /** The surface was created: it is voted on until detach(). */
--    synchronized void attach(Surface surface) {
-+    /** The surface of a SurfaceView was created: it is voted on until detach(). */
-+    void attach(Surface surface) {
-         detach();
--        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) {
--            return;
-+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-+            mLayer = new SurfaceLayer(surface);
-         }
--        mSurface = surface;
-     }
- 
--    /** A frame was presented on the surface. */
-+    /** The TextureView can draw: its window is voted on until detach(). */
-+    void attachToWindow() {
-+        detach();
-+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-+            mLayer = new WindowFrameRateLayer(mView);
-+
-```
-
-**File**: `packages/skia/android/src/main/java/com/reactnative/skia/WindowFrameRateLayer.java` (added, +193/-0)
-```diff
-@@ -0,0 +1,193 @@
-+package com.reactnative.skia;
-+
-+import android.graphics.Canvas;
-+import android.graphics.PixelFormat;
-+import android.graphics.PorterDuff;
-+import android.os.Build;
-+import android.view.AttachedSurfaceControl;
-+import android.view.Surface;
-+import android.view.SurfaceControl;
-+import android.view.View;
-+import android.view.ViewGroup;
-+import android.view.WindowManager;
-+
-+import androidx.annotation.Nullable;
-+import androidx.annotation.RequiresApi;
-+
-+import java.util.HashMap;
-+import java.util.HashSet;
-+import java.util.Map;
-+import java.util.Set;
-+
-+/**
-+ * Where the canvases on a TextureView vote (see SurfaceFrameRateVote).
-+ *
-+ * A TextureView is drawn into its window, and nothing public votes on the
-+ * window's own layer but the window's preferred refresh rate, which is the
-+ * app's to set. View.setRequestedFrameRate is ignored by the displays that do
-+ * not vary their refresh rate (the Galaxy S25). Without a vote,
-+ * SurfaceFlinger goes by the frames the window presented: a canvas animating at
-+ * 60 fps is 60 Hz content, the app then gets every other vsync of a 120 Hz
-+ * display, and can never draw more. So the vote is cast on a layer of our own,
-+ * a transparent patch in the window: SurfaceFlinger counts the votes of the
-+ * layers in a window for the window.
-+ *
-+ * SurfaceFlinger weighs a vote by the share of the display its layer covers, and
-+ * takes scores that are close for equal, the lowest rate then wins: on a Pixel 8,
-+ * a layer of 16 pixels a side or less held the app at 20 Hz, below what it gets
-+ * without a vote. Hence the size of the patch.
-+ *
-+ * There is one per window, whatever the number of canvases, for as long as one
-+ * of them votes. Main thread.
-+ */
-+@RequiresApi(Build.VERSION_CODES.S)
-+final class WindowFrameRateLayer implements SurfaceFrameRateVote.Layer {
-+    /** In pixels. 32 is enough on a Pixel 8 (1080 x 2400); the rest is for larger displays. */
-+    private static final int PATCH_SIZE = 128;
-+
-+    /**
-+     * By the root view of the window. An entry holds on to its window, and goes
-+     * with its last voter: at the latest half a second after it animated.
-+     */
-+    private static final Map<View, Patch> sPatches = new HashMap<>();
-+
-+    private final View mView;
-+    /** The root view of the window this votes in, while it does. */
-+    @Nullable
-+    private View mRoot;
-+
-+    WindowFrameRateLayer(View view) {
-+        mView = view;
-+    }
-+
-+    @Override
-+    public void setFrameRate(float frameRate) {
-+        View root = frameRate > 0 ? findRoot() : null;
-+        if (root != mRoot) {
-+            withdraw();
-+        }
-+        if (root != null) {
-+            vote(root, frameRate);
-+        }
-+    }
-+
-+    /**
-+     * The root view of the window to vote in, or null when there is none to
-+     * vote in now. The surface of a window goes when the window is hidden, and
-+     * the patch in it with it: the vote is cast again in the next one.
-+     */
-+    @Nullable
-+    private View findRoot() {
-+        if (!mView.isAttachedToWindow() || mView.getWindowVisibility() != View.VISIBLE) {
-+            return null;
-+        }
-+        View root = mView.getRootView();
-+        return hasPreference(root) ? null : root;
-+    }
-+
-+    private void vote(View root, float frameRate) {
-+        Patch patch = sPatches.get(root);
-+        if (patch == null) {
-+            AttachedSurfaceControl window = mView.getRootSurfaceControl();
-+            patch = window == null ? null : Patch.create(window, frameRate);
-+            if (patch == null) {
-+                // The window has no surface yet: the next update tries again.
-+                return;
-+            }
-+            sPatches.put(root, patch);
-+        }
-+        patch.setFrameRate(frameRate);
-+        patch.voters.add(this);
-+        mRoot = root;
-+    }
-+
-+    private void withdraw() {
-+        if (mRoot == null) {
-+            return;
-+        }
-+        Patch patch = sPatches.get(mRoot);
-+        if (patch != null) {
-+            patch.voters.remove(this);
-+            if (patch.voters.isEmpty()) {
-+                sPatches.remove(mRoot);
-+                patch.release();
-+            }
-+        }
-+        mRoot = null;
-+    }
-+
-+    /** Whether the app chose the refresh rate of the window. */
-+    private static boolean hasPreference(View root) {
-+        ViewGroup.LayoutParams params = root.getLayoutParams();
-+        if (!(params instanceof WindowManager.LayoutParams)) {
-+            return false;
-+        }
-+        WindowManager.LayoutParams window = (WindowManager.LayoutParams) params;
-+        return window.preferredRefreshRate != 0 || window.preferredDisplayModeId != 0;
-+    }
-+
-+    /** The layer. It needs a buffer: SurfaceFlinger ignores the votes of a layer it does not show. */
-+    private static final class Patch {
-+        final Set<WindowFrameRateLayer> voters = new HashSet<>();
-+        private final SurfaceControl mLayer;
-+        private final Surface mSurface;
-+    
-```
-
----
-
-### Incident Patch 2: `f1144837` (2026-12-19)
-**Commit Message**: fix(🐛): dispose native objects with Symbol.dispose
-
-**File**: `packages/skia/cpp/api/JsiSkNativeObjects.h` (modified, +16/-3)
-```diff
-@@ -337,13 +337,26 @@ class JsiSkWrappingNativeObject : public JsiSkNativeObject<Derived> {
-   }
- 
-   /**
--   * Installs dispose() on the prototype (the shared pieces — __typename__ and
--   * the boxing reconstructor — are installed by
--   * NativeObject::installPrototype). Must be called from definePrototype().
-+   * Installs dispose() on the prototype, also under the symbol that `using`
-+   * looks up (the shared pieces — __typename__ and the boxing reconstructor —
-+   * are installed by NativeObject::installPrototype). Must be called from
-+   * definePrototype().
-    */
-   static void installCommon(jsi::Runtime &runtime, jsi::Object &prototype) {
-     JsiSkNativeObject<Derived>::installHostMethod(runtime, prototype, "dispose",
-                                                   &Derived::dispose);
-+    const auto dispose = prototype.getProperty(runtime, "dispose");
-+    auto symbolCtor = runtime.global().getPropertyAsObject(runtime, "Symbol");
-+    auto symbol = symbolCtor.getProperty(runtime, "dispose");
-+    if (symbol.isSymbol()) {
-+      Derived::defineSymbolProperty(runtime, prototype, symbol, dispose);
-+    }
-+    // What the helpers of Babel use when the runtime has no Symbol.dispose
-+    Derived::defineSymbolProperty(
-+        runtime, prototype,
-+        symbolCtor.getPropertyAsFunction(runtime, "for").callWithThis(
-+            runtime, symbolCtor, "Symbol.dispose"),
-+        dispose);
-   }
- 
- protected:
-```
-
-**File**: `packages/skia/cpp/jsi/NativeObject.h` (modified, +22/-12)
-```diff
-@@ -122,19 +122,9 @@ class NativeObject : public NativeObjectBase,
-     auto symbolCtor = runtime.global().getPropertyAsObject(runtime, "Symbol");
-     auto toStringTag = symbolCtor.getProperty(runtime, "toStringTag");
-     if (!toStringTag.isUndefined()) {
--      // Use Object.defineProperty to set symbol property since setProperty
--      // doesn't support symbols directly
--      auto objectCtor = runtime.global().getPropertyAsObject(runtime, "Object");
--      auto defineProperty =
--          objectCtor.getPropertyAsFunction(runtime, "defineProperty");
--      jsi::Object descriptor(runtime);
--      descriptor.setProperty(
--          runtime, "value",
-+      defineSymbolProperty(
-+          runtime, prototype, toStringTag,
-           jsi::String::createFromUtf8(runtime, Derived::CLASS_NAME));
--      descriptor.setProperty(runtime, "writable", false);
--      descriptor.setProperty(runtime, "enumerable", false);
--      descriptor.setProperty(runtime, "configurable", true);
--      defineProperty.call(runtime, prototype, toStringTag, descriptor);
-     }
- 
-     // `__typename__` (CLASS_NAME) is what the JS type guards read. Worklet
-@@ -343,6 +333,26 @@ class NativeObject : public NativeObjectBase,
-   jsi::Runtime *getCreationRuntime() const { return _creationRuntime; }
- 
- protected:
-+  /**
-+   * Defines a property of the prototype under a symbol. Goes through
-+   * Object.defineProperty, as setProperty does not take symbols.
-+   */
-+  static void defineSymbolProperty(jsi::Runtime &runtime,
-+                                   jsi::Object &prototype,
-+                                   const jsi::Value &symbol,
-+                                   const jsi::Value &value) {
-+    auto defineProperty =
-+        runtime.global()
-+            .getPropertyAsObject(runtime, "Object")
-+            .getPropertyAsFunction(runtime, "defineProperty");
-+    jsi::Object descriptor(runtime);
-+    descriptor.setProperty(runtime, "value", value);
-+    descriptor.setProperty(runtime, "writable", false);
-+    descriptor.setProperty(runtime, "enumerable", false);
-+    descriptor.setProperty(runtime, "configurable", true);
-+    defineProperty.call(runtime, prototype, symbol, descriptor);
-+  }
-+
-   explicit NativeObject(const char *name) : NativeObjectBase(name) {}
- 
-   virtual ~NativeObject() {}
-```
-
-**File**: `packages/skia/src/renderer/__tests__/e2e/Paths.spec.tsx` (modified, +16/-0)
-```diff
-@@ -332,6 +332,22 @@ describe("Paths", () => {
-       return path;
-     });
+-const CodeLayer = ({ theme, scene, fontMgr, fontSize, y }: CodeLayerProps) => {
++const CodeLayer = ({
++  theme,
++  scene,
++  fontMgr,
++  noteFont,
++  fontSize,
++  y,
++}: CodeLayerProps) => {
+   const { width, height } = useWindowDimensions();
+   const progress = useReveal(900);
+   const clip = useCircle(
+@@ -434,6 +465,8 @@ export const ColorFont = () => {
+     GeistMonoHighlight: [require("./GeistMonoHighlight.ttf")],
    });
-+  it("should dispose a path with the symbol that `using` looks up", async () => {
-+    // Called by hand: the e2e app replaces the helpers `using` compiles to.
-+    const isDisposed = await surface.eval((Skia) => {
-+      const path = Skia.PathBuilder.Make().lineTo(10, 10).build();
-+      const symbol: typeof Symbol.dispose =
-+        Symbol.dispose ?? Symbol.for("Symbol.dispose");
-+      path[symbol]();
-+      try {
-+        path.getBounds();
-+        return false;
-+      } catch (e) {
-+        return true;
-+      }
-+    });
-+    expect(isDisposed).toBe(true);
-+  });
-   it("Path with default fillType", async () => {
-     const { Skia } = importSkia();
-     const path = star(Skia);
-```
-
----
-
-### Incident Patch 3: `790adcee` (2026-12-20)
-**Commit Message**: Revert "fix(🐛): dispose native objects with Symbol.dispose"
-
-Moved back to #4635, to be reviewed on its own.
-
-**File**: `packages/skia/cpp/api/JsiSkNativeObjects.h` (modified, +3/-16)
-```diff
-@@ -337,26 +337,13 @@ class JsiSkWrappingNativeObject : public JsiSkNativeObject<Derived> {
-   }
  
-   /**
--   * Installs dispose() on the prototype, also under the symbol that `using`
--   * looks up (the shared pieces — __typename__ and the boxing reconstructor —
--   * are installed by NativeObject::installPrototype). Must be called from
--   * definePrototype().
-+   * Installs dispose() on the prototype (the shared pieces — __typename__ and
-+   * the boxing reconstructor — are installed by
-+   * NativeObject::installPrototype). Must be called from definePrototype().
-    */
-   static void installCommon(jsi::Runtime &runtime, jsi::Object &prototype) {
-     JsiSkNativeObject<Derived>::installHostMethod(runtime, prototype, "dispose",
-                                                   &Derived::dispose);
--    const auto dispose = prototype.getProperty(runtime, "dispose");
--    auto symbolCtor = runtime.global().getPropertyAsObject(runtime, "Symbol");
--    auto symbol = symbolCtor.getProperty(runtime, "dispose");
--    if (symbol.isSymbol()) {
--      Derived::defineSymbolProperty(runtime, prototype, symbol, dispose);
--    }
--    // What the helpers of Babel use when the runtime has no Symbol.dispose
--    Derived::defineSymbolProperty(
--        runtime, prototype,
--        symbolCtor.getPropertyAsFunction(runtime, "for").callWithThis(
--            runtime, symbolCtor, "Symbol.dispose"),
--        dispose);
-   }
- 
- protected:
-```
-
-**File**: `packages/skia/cpp/jsi/NativeObject.h` (modified, +12/-22)
-```diff
-@@ -122,9 +122,19 @@ class NativeObject : public NativeObjectBase,
-     auto symbolCtor = runtime.global().getPropertyAsObject(runtime, "Symbol");
-     auto toStringTag = symbolCtor.getProperty(runtime, "toStringTag");
-     if (!toStringTag.isUndefined()) {
--      defineSymbolProperty(
--          runtime, prototype, toStringTag,
-+      // Use Object.defineProperty to set symbol property since setProperty
-+      // doesn't support symbols directly
-+      auto objectCtor = runtime.global().getPropertyAsObject(runtime, "Object");
-+      auto defineProperty =
-+          objectCtor.getPropertyAsFunction(runtime, "defineProperty");
-+      jsi::Object descriptor(runtime);
-+      descriptor.setProperty(
-+          runtime, "value",
-           jsi::String::createFromUtf8(runtime, Derived::CLASS_NAME));
-+      descriptor.setProperty(runtime, "writable", false);
-+      descriptor.setProperty(runtime, "enumerable", false);
-+      descriptor.setProperty(runtime, "configurable", true);
-+      defineProperty.call(runtime, prototype, toStringTag, descriptor);
-     }
- 
-     // `__typename__` (CLASS_NAME) is what the JS type guards read. Worklet
-@@ -333,26 +343,6 @@ class NativeObject : public NativeObjectBase,
-   jsi::Runtime *getCreationRuntime() const { return _creationRuntime; }
- 
- protected:
--  /**
--   * Defines a property of the prototype under a symbol. Goes through
--   * Object.defineProperty, as setProperty does not take symbols.
--   */
--  static void defineSymbolProperty(jsi::Runtime &runtime,
--                                   jsi::Object &prototype,
--                                   const jsi::Value &symbol,
--                                   const jsi::Value &value) {
--    auto defineProperty =
--        runtime.global()
--            .getPropertyAsObject(runtime, "Object")
--            .getPropertyAsFunction(runtime, "defineProperty");
--    jsi::Object descriptor(runtime);
--    descriptor.setProperty(runtime, "value", value);
--    descriptor.setProperty(runtime, "writable", false);
--    descriptor.setProperty(runtime, "enumerable", false);
--    descriptor.setProperty(runtime, "configurable", true);
--    defineProperty.call(runtime, prototype, symbol, descriptor);
--  }
--
-   explicit NativeObject(const char *name) : NativeObjectBase(name) {}
- 
-   virtual ~NativeObject() {}
-```
-
-**File**: `packages/skia/src/renderer/__tests__/e2e/Paths.spec.tsx` (modified, +0/-16)
-```diff
-@@ -332,22 +332,6 @@ describe("Paths", () => {
-       return path;
++  const noteFont = useNoteFont();
++
+   const [tutorial, setTutorial] = useState({ index: 0, id: 0 });
+   const [step, setStep] = useState(0);
+   const [scene, setScene] = useState(emptyScene);
+@@ -493,7 +526,7 @@ export const ColorFont = () => {
      });
-   });
--  it("should dispose a path with the symbol that `using` looks up", async () => {
--    // Called by hand: the e2e app replaces the helpers `using` compiles to.
--    const isDisposed = await surface.eval((Skia) => {
--      const path = Skia.PathBuilder.Make().lineTo(10, 10).build();
--      const symbol: typeof Symbol.dispose =
--        Symbol.dispose ?? Symbol.for("Symbol.dispose");
--      path[symbol]();
--      try {
--        path.getBounds();
--        return false;
--      } catch (e) {
--        return true;
--      }
--    });
--    expect(isDisposed).toBe(true);
--  });
-   it("Path with default fillType", async () => {
-     const { Skia } = importSkia();
-     const path = star(Skia);
+   }, []);
+ 
+-  const ready = fontMgr !== null;
++  const ready = fontMgr !== null && noteFont !== null;
+   useEffect(() => {
+     if (!ready) {
+       return;
+@@ -560,12 +593,14 @@ export const ColorFont = () => {
+     <View style={[styles.container, { backgroundColor: theme.background }]}>
+       <Canvas style={StyleSheet.absoluteFill}>
+         {fontMgr &&
++          noteFont &&
+           themeLayers.map(({ id, value }) => (
+             <CodeLayer
+               key={id}
+               theme={value}
+               scene={scene}
+               fontMgr={fontMgr}
++              noteFont={noteFont}
+               fontSize={fontSize}
+               y={codeY}
+             />
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #4666** (2026-12-25): refactor: record a DisplayList and present it in one call (@wcandillon)
+- **PR #4663** (2026-12-24): chore(example): fix the font of the notes in the color font example (@wcandillon)
+- **PR #4662** (2026-12-24): chore(example): turn the color font example into animated shader tutorials (@wcandillon)
+- **PR #4660** (2026-12-24): chore(example): add a color font example with Geist Mono Highlight (@wcandillon)
 - **PR #4659** (2026-12-23): fix(🍏): accept device binaries when plutil prints errors to stdout (@wcandillon)
 - **PR #4657** (2026-12-23): chore(deps): bump http-cache-semantics from 4.2.0 to 4.3.0 (@dependabot[bot])
-- **PR #4656** (2026-12-23): chore(deps): bump postcss-selector-parser from 7.1.6 to 7.2.1 (@dependabot[bot])
-- **PR #4654** (2026-12-22): perf: compare the props of a node by what they contain (@wcandillon)
-- **PR #4653** (2026-12-23): fix(android): ask for the highest refresh rate from a TextureView (@wcandillon)
-- **PR #4652** (2026-12-22): perf: only record the nodes a commit changes (@wcandillon)
 
 ---
 
@@ -2308,30 +1822,73 @@ Moved back to #4635, to be reviewed on its own.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. 🤖): ask for the highest refresh rate from a TextureView
+## X. 💚): fix the font of the notes in the color font example
 
 **RULE**:
-When implementing operations in `apps/docs/content/docs/canvas/canvas.mdx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in wcandillon/react-native-skia. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `apps/example/src/Examples/API/ColorFont/ColorFont.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in wcandillon/react-native-skia. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b6ed0dbf`: 🤖): ask for the highest refresh rate from a TextureView. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `96b7cee7`: 💚): fix the font of the notes in the color font example. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/docs/content/docs/canvas/canvas.mdx`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/example/src/Examples/API/ColorFont/ColorFont.tsx`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-On Android, the canvas asks for the display's highest refresh rate while it animates, and lets the rate drop again once the animation stops: from Android 11 on a `SurfaceView`, from Android 12 on a `TextureView`.
-On a `TextureView`, a refresh rate the app sets on the window (`preferredRefreshRate` or `preferredDisplayModeId`) takes precedence.
+  useFont,
+const NOTE_FONT_SIZE = 16;
 
+// The font of the system, except on the Web, which doesn't have any: there,
+// matchFont throws
+const useNoteFont = () => {
+  const isWeb = Platform.OS === "web";
+  const webFont = useFont(
+    isWeb ? require("../Roboto-Regular.otf") : null,
+    NOTE_FONT_SIZE
+  );
+  const systemFont = useMemo(
+    () =>
+      isWeb
+        ? null
+        : matchFont({
+            fontFamily: Platform.select({
+              ios: "System",
+              macos: "System",
+              default: "sans-serif",
+            }),
+            fontSize: NOTE_FONT_SIZE,
+          }),
+    [isWeb]
+  );
+  return isWeb ? webFont : systemFont;
+};
+  noteFont: SkFont;
+const CodeLayer = ({
+  theme,
+  scene,
+  fontMgr,
+  noteFont,
+  fontSize,
+  y,
+}: CodeLayerProps) => {
+  const noteFont = useNoteFont();
+
+  const ready = fontMgr !== null && noteFont !== null;
+          noteFont &&
+              noteFont={noteFont}
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-On an adaptive display (Android 11 and later) the canvas asks for the display's highest refresh rate while it animates, as the window does for regular views, and lets the rate drop again once the animation stops.
+const noteFont = matchFont({
+  fontFamily: Platform.select({ ios: "System", default: "sans-serif" }),
+  fontSize: 16,
+});
+const CodeLayer = ({ theme, scene, fontMgr, fontSize, y }: CodeLayerProps) => {
+  const ready = fontMgr !== null;
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b6ed0dbf` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `96b7cee7` are properly handled with clean fallback behavior.

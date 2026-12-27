@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-27T01:20:55.773Z",
-  "total_cycles_completed": 20721,
-  "total_learnings_persisted": 20721,
-  "total_rules_promoted": 17412,
+  "last_updated": "2026-12-27T01:34:37.990Z",
+  "total_cycles_completed": 20724,
+  "total_learnings_persisted": 20724,
+  "total_rules_promoted": 17414,
   "history": [
-    {
-      "timestamp": "2026-12-25T20:00:11.555Z",
-      "repository": "touchlab/xcode-kotlin",
-      "learningId": "learn-github-touchlab-xcode-kotlin",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-25T20:00:20.767Z",
-      "repository": "NucleoidAI/Nucleoid",
-      "learningId": "learn-github-nucleoidai-nucleoid",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-25T20:17:51.877Z",
-      "repository": "watchexec/watchexec",
-      "learningId": "learn-github-watchexec-watchexec",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-25T20:18:02.136Z",
       "repository": "mimblewimble/grin",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-27T01:20:55.773Z",
       "repository": "projectdiscovery/nuclei",
       "learningId": "learn-github-projectdiscovery-nuclei",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-27T01:34:26.815Z",
+      "repository": "amazon/chronos-2",
+      "learningId": "learn-huggingface-amazon-chronos-2",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-27T01:34:35.566Z",
+      "repository": "wcandillon/react-native-skia",
+      "learningId": "learn-github-wcandillon-react-native-skia",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-27T01:34:37.990Z",
+      "repository": "argoproj/argo-events",
+      "learningId": "learn-github-argoproj-argo-events",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

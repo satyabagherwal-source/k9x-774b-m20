@@ -22094,3 +22094,6 @@
 | `CYCLE-20261227-BWKK` | `2026-12-27T01:04:53.924Z` | `LLPhant/LLPhant` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16097` | Yes (`c4012d1e...`) |
 | `CYCLE-20261227-W8PJ` | `2026-12-27T01:20:42.775Z` | `google-t5/t5-small` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-google-t5-t5-small-learnings.md` | Yes (`91559ab6...`) |
 | `CYCLE-20261227-WIQ7` | `2026-12-27T01:20:55.759Z` | `projectdiscovery/nuclei` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16098` | Yes (`18978b65...`) |
+| `CYCLE-20261227-DWJ6` | `2026-12-27T01:34:26.802Z` | `amazon/chronos-2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-amazon-chronos-2-learnings.md` | Yes (`969ede85...`) |
+| `CYCLE-20261227-E3A8` | `2026-12-27T01:34:35.552Z` | `wcandillon/react-native-skia` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16099` | Yes (`77f7c475...`) |
+| `CYCLE-20261227-E55I` | `2026-12-27T01:34:37.974Z` | `argoproj/argo-events` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16100` | Yes (`2f39853c...`) |

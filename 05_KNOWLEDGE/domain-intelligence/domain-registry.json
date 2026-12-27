@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-27T01:21:06.225Z",
+  "last_updated": "2026-12-27T01:34:46.343Z",
   "total_records": 4871,
   "domains": {
     "A": {
@@ -13974,8 +13974,8 @@
       "title": "Research & Knowledge Intelligence: amazon/chronos-2 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-amazon-chronos-2-research-knowledge-intelligence-amazon-chronos-2-core-invari.md",
       "repository": "amazon/chronos-2",
-      "content_hash": "b4f663c06a010786fa606357ba745ced08f43d8b49a5b98f011facd41c115eaf",
-      "created_at": "2026-12-24T05:03:36.719Z"
+      "content_hash": "3c95318ee420e1823a2c12be5bef158450d9c76c6759fc0763d526c240345ee0",
+      "created_at": "2026-12-27T01:34:27.228Z"
     },
     "domain_intelligence-architecture-intelligence-xudong-huang-may-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-xudong-huang-may-learnings-core-invariants",
@@ -14034,8 +14034,8 @@
       "title": "Research & Knowledge Intelligence: hf-amazon-chronos-2-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-amazon-chronos-2-learnings-research-knowledge-intelligence-hf-amazon-chronos-.md",
       "repository": "hf-amazon-chronos-2-learnings",
-      "content_hash": "f6dd19c6b9888c64ff33e19b3f0eaf5131a7ae1d3933faec1100ff1060c4ece7",
-      "created_at": "2026-12-24T05:03:48.048Z"
+      "content_hash": "8aaf04dec861755fedc22c1f08eae0e0568159314da41813d6884d41be402644",
+      "created_at": "2026-12-27T01:34:42.583Z"
     },
     "domain_intelligence-technical-construction-intelligence-faridsafi-react-native-gifted-chat-learnings": {
       "record_id": "domain_intelligence-technical-construction-intelligence-faridsafi-react-native-gifted-chat-learnings",
@@ -16789,8 +16789,8 @@
       "title": "Technical Construction Intelligence: wcandillon/react-native-skia Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-shopify-react-native-skia-technical-construction-intelligence-wcandillon-react-n.md",
       "repository": "wcandillon/react-native-skia",
-      "content_hash": "19bbc5630a79cda755904da321ff050374648cd73fc9cbd967a2c570f52966be",
-      "created_at": "2026-12-24T05:16:48.991Z"
+      "content_hash": "b7f19f6854efd99d2bbc71abb6353d3a0929e069752abee0a707b8958721c3c6",
+      "created_at": "2026-12-27T01:34:36.373Z"
     },
     "DOM-D-AF708B11": {
       "record_id": "DOM-D-AF708B11",
@@ -16900,8 +16900,8 @@
       "title": "Technical Construction Intelligence: shopify-react-native-skia-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-shopify-react-native-skia-learnings-technical-construction-intelligence-shopify-.md",
       "repository": "shopify-react-native-skia-learnings",
-      "content_hash": "5ed55ccaaa8e9238ba4b5e14a97bdcb7e8c7ecb21e17d4be893b2c0bdf08b83a",
-      "created_at": "2026-12-24T05:17:32.893Z"
+      "content_hash": "cb019880eb415aa3070b0091aa1c04405180a59757358adf2343e6e49c517f17",
+      "created_at": "2026-12-27T01:34:44.150Z"
     },
     "domain_intelligence-research-knowledge-intelligence-pablodawson-minimax-h3-360-orbit-lora-core-invar": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-pablodawson-minimax-h3-360-orbit-lora-core-invar",
@@ -18739,8 +18739,8 @@
       "title": "Architecture Intelligence: argoproj/argo-events Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-argoproj-argo-events-architecture-intelligence-argoproj-argo-events-core-invaria.md",
       "repository": "argoproj/argo-events",
-      "content_hash": "e9986f551002a1c08dda5342926ab98d6ca9a47630019108cd18b2be0e475949",
-      "created_at": "2026-12-24T05:16:49.127Z"
+      "content_hash": "0ff9e58e6b868beca35b4626d2f8d813162c8e2b2b63144d2d905c241cf585c4",
+      "created_at": "2026-12-27T01:34:38.753Z"
     },
     "domain_intelligence-architecture-intelligence-rqlite-rqlite-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-rqlite-rqlite-core-invariants",
@@ -18868,8 +18868,8 @@
       "title": "Architecture Intelligence: argoproj-argo-events-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-argoproj-argo-events-learnings-architecture-intelligence-argoproj-argo-events-le.md",
       "repository": "argoproj-argo-events-learnings",
-      "content_hash": "8976c2e625c90f43a9029dc6e6d69b10840cb21d46e19d6cc4d636f9c8377c16",
-      "created_at": "2026-12-24T05:17:35.343Z"
+      "content_hash": "6dc7725636b96e9cc71c6de1f468222fbba562632eb04fcbcc4e3d4353cd68ae",
+      "created_at": "2026-12-27T01:34:46.343Z"
     },
     "domain_intelligence-research-knowledge-intelligence-lilylilith-qi_2-1_anyangle-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-lilylilith-qi_2-1_anyangle-core-invariants",

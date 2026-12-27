@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261224-MYI9",
-    "timestamp": "2026-12-24T10:14:21.489Z",
-    "repository": "nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF",
-    "learningId": "learn-huggingface-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf",
-    "contentHash": "91bc6e90eeae7e25870fbd321a9789f07a63905eb16116af75cab5049f969fba",
-    "status": "VERIFIED",
-    "promotedRulesCount": 2,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261224-H1YS",
-    "timestamp": "2026-12-24T10:37:45.652Z",
-    "repository": "embassy-rs/embassy",
-    "learningId": "learn-github-embassy-rs-embassy",
-    "contentHash": "90c2e2bd08ddae91fce867ff3654b09ddd08ea06a6c26826fb04a8dabd59ff87",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261224-H5SG",
-    "timestamp": "2026-12-24T10:37:50.608Z",
-    "repository": "react/metro",
-    "learningId": "learn-github-react-metro",
-    "contentHash": "34b07ea905e4c8f003ff6fe146cfab750d6b9c49c5f690f401ad4c0955494d1d",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261224-H82V",
     "timestamp": "2026-12-24T10:37:53.575Z",
     "repository": "aws/aws-cdk",
@@ -7490,6 +7445,51 @@
     "repository": "projectdiscovery/nuclei",
     "learningId": "learn-github-projectdiscovery-nuclei",
     "contentHash": "18978b65e040de64022496c6bf0a75df496a52f3416e247840d3af52d6a46d3d",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261227-DWJ6",
+    "timestamp": "2026-12-27T01:34:26.802Z",
+    "repository": "amazon/chronos-2",
+    "learningId": "learn-huggingface-amazon-chronos-2",
+    "contentHash": "969ede85c3e0f2d3bf5560dad368312a153093cd8181b9d927f8162f334431f4",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261227-E3A8",
+    "timestamp": "2026-12-27T01:34:35.552Z",
+    "repository": "wcandillon/react-native-skia",
+    "learningId": "learn-github-wcandillon-react-native-skia",
+    "contentHash": "77f7c475f17ff46a439ebebf81128a79aba6f4a9b947e1324581fbd13c702c9b",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261227-E55I",
+    "timestamp": "2026-12-27T01:34:37.974Z",
+    "repository": "argoproj/argo-events",
+    "learningId": "learn-github-argoproj-argo-events",
+    "contentHash": "2f39853c3bbe4fddfe8a6aebbfaf82f729f0aee7f08942796b9203b59853c097",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

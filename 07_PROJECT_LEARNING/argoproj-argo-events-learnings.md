@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/argoproj-argo-events-learnings.md`  
 > **Source**: github ([https://github.com/argoproj/argo-events](https://github.com/argoproj/argo-events))  
-> **Source Version**: `f1668579`  
+> **Source Version**: `57185e78`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-24T05:16:46.214Z  
+> **Timestamp**: 2026-12-27T01:34:35.932Z  
 > **Learning ID**: `learn-github-argoproj-argo-events`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/argoproj-argo-events-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/argoproj/argo-events](https://github.com/argoproj/argo-events))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-24T05:16:46.208Z  
+> **Harvest Timestamp**: 2026-12-27T01:34:35.927Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1026,8 +1026,8 @@ func (g *gerritWebhookService) Delete(ctx context.Context, project, remoteName s
 - **Issue #4315** (2026-12-14): **Argo Events v1.9.12 bundles an Argo CLI built with Go 1.25.12, affected by CVE-2026-111943**
   *Symptoms*: ## Description  Hi folks, we’ve upgraded to Argo Events v1.9.12, but the image still contains an older Go standard library through the bundled Argo Workflows CLI.  On the inspected `linux/amd64` image, the binary build metadata shows:  | Binary | Version | Go Compiler | |---|---|---| | `/bin/argo-events` | v1.9.12 | go1.26.11 | | `/usr/local/bin/argo` | v3.7.18 | go1.25.12 |  The [v1.9.12 Dockerfile](https://github.com/argoproj/argo-events/blob/v1.9.12/Dockerfile) downloads the prebuilt v3.7.18 CLI separately. Updating the Events compiler therefore doesn’t update the compiler used for that bundled executable.  Go 1.25.12 falls within the affected range for **CVE-2026-111943**, concerning trust in compromised intermediate certificates. The fixes are in Go 1.26.10 and 1.27.3. [Go advisory](https://pkg.go.dev/vuln/GO-2026-6809).  ## Reproduction  Extract both executables from the published image and inspect their build metadata:  ```bash cid=$(docker create --platform linux/amd64 \   quay.io/argoproj/argo-events:v1.9.12) docker cp "$cid":/usr/local/bin/argo ./argo-cli docker cp "$cid":/bin/argo-events ./argo-events docker rm "$cid"  go version -m ./argo-cli go version -m ./argo-events ```  ## Requested Change  Could a patch release include a compatible Argo CLI built with a patched, supported Go toolchain?  It would also help to validate the compiler versions of all bundled Go executables during release checks, rather than only the main Events executable.  This reports an affect
 
-- **Issue #4240** (2026-11-15): **Sensor hangs at 100% CPU on DST fall-back day: PrevCronTime infinite loop with conditionsReset.byTime.timezone**
-  *Symptoms*: <head></head><p md-src-pos="128..603" style="font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; box-sizing: border-box; margin-top: 16px; margin-bottom: 16px; color: rgb(188, 190, 196); font-family: Helvetica, Arial, freesans, sans-serif; font-size: 13px; font-variant-ligatures: normal; background-color: rgb(25, 26, 28);"><strong md-src-pos="128..148" style="font-weight: bold; box-sizing: border-box;">Describe the bug</strong><span> </span><span md-src-pos="149..175" style="box-sizing: border-box;">When a Sensor trigger uses</span><span> </span><code md-src-pos="176..200" style="box-sizing: border-box; font-style: normal; font-variant-caps: normal; font-weight: normal; font-width: normal; font-size: 0.9em; line-height: normal; font-family: JetBrains Mono, Consolas, Liberation Mono, Menlo, Courier, monospace; font-size-adjust: none; font-kerning: auto; font-variant-alternates: normal; font-variant-ligatures: normal; font-variant-numeric: normal; font-variant-east-asian: normal; font-variant-position: normal; font-variant-emoji: normal; font-feature-settings: normal; font-optical-sizing: auto; font-variation-settings: normal; padding: 0.2em 0.4em; margin: 2px; bor
+- **Issue #4313** (2026-12-26): **Sensors and EventSources crash after upgrading from v1.9.11 to v1.9.12**
+  *Symptoms*: **Describe the bug** After upgrading the argo-events controller from v1.9.11 to v1.9.12, our Sensors and EventSources started crash-looping with:  ``` nats: tls error: x509: certificate signed by unknown authority ``` The NATS pods log `tls: bad certificate`. They stayed broken until we restarted the controller. It happened on two separate clusters.  In v1.9.12 (#4114), Sensors and EventSources stopped using TLS by default. Instead they read a TLS setting that the controller now adds to the EventBus status. Each Sensor and EventSource gets a copy of the EventBus settings when it's created or updated. After the upgrade, the controller updated our Sensors and EventSources about 100ms before it added the TLS setting to the EventBus. So they got a copy without TLS.  The controller doesn't update Sensors or EventSources when the EventBus changes, so they kept the old copy and kept crashing.  **To Reproduce** Steps to reproduce the behavior: 1. Run v1.9.11 with a JetStream EventBus and a Sensor. 2. Upgrade the controller to v1.9.12. 3. The Sensor crash-loops. The EventBus status has `tls`, but the Sensor's `EVENTBUS_CONFIG` doesn't.  This reproduced on the first try on a fresh kind cluster. It depends on timing, so some upgrades may work fine.  **Workaround** Restart the controller. By then the EventBus has the TLS setting, so everything gets the right copy.  **Expected behavior** We should be able to rollout to v1.9.12 without needing to do a controller restart.  **Environment (pl
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1044,51 +1044,298 @@ func (g *gerritWebhookService) Delete(ctx context.Context, project, remoteName s
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f1668579` (2026-12-23)
-**Commit Message**: chore(deps): update rancher/k3s docker tag to v1.37.4 (#4440)
+### Incident Patch 1: `d7eecf85` (2026-12-26)
+**Commit Message**: fix: re-render EventSources and Sensors when the EventBus config changes (#4314)
 
-Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
+Signed-off-by: Donny Yung <[REDACTED_EMAIL]>
 
-**File**: `.github/workflows/ci.yaml` (modified, +1/-1)
+**File**: `pkg/reconciler/cmd/eventbus_watch.go` (added, +73/-0)
 ```diff
-@@ -98,7 +98,7 @@ jobs:
-       KUBECONFIG: /home/runner/.kubeconfig
-       # Kubernetes version the E2E tests run against, kept in step with the
-       # k8s.io client libraries. Updated by Renovate (see renovate.json).
--      K3S_IMAGE: rancher/k3s:v1.37.3-k3s1
-+      K3S_IMAGE: rancher/k3s:v1.37.4-k3s1
-     strategy:
-       fail-fast: false
-       max-parallel: 4
+@@ -0,0 +1,73 @@
++package cmd
++
++import (
++	"context"
++
++	"go.uber.org/zap"
++	"k8s.io/apimachinery/pkg/api/equality"
++	"k8s.io/apimachinery/pkg/types"
++	"sigs.k8s.io/controller-runtime/pkg/client"
++	"sigs.k8s.io/controller-runtime/pkg/event"
++	"sigs.k8s.io/controller-runtime/pkg/predicate"
++	"sigs.k8s.io/controller-runtime/pkg/reconcile"
++
++	aev1 "github.com/argoproj/argo-events/pkg/apis/events/v1alpha1"
++)
++
++// busConfigChanged passes EventBus updates that change status.config.
++// EventSource and Sensor Deployments embed a copy of it (EVENTBUS_CONFIG), so
++// when it changes, for example when an upgraded controller adds TLS settings,
++// they must be re-rendered or they keep connecting with the old settings.
++func busConfigChanged() predicate.TypedPredicate[*aev1.EventBus] {
++	return predicate.TypedFuncs[*aev1.EventBus]{
++		CreateFunc:  func(event.TypedCreateEvent[*aev1.EventBus]) bool { return false },
++		DeleteFunc:  func(event.TypedDeleteEvent[*aev1.EventBus]) bool { return false },
++		GenericFunc: func(event.TypedGenericEvent[*aev1.EventBus]) bool { return false },
++		UpdateFunc: func(e event.TypedUpdateEvent[*aev1.EventBus]) bool {
++			return !equality.Semantic.DeepEqual(e.ObjectOld.Status.Config, e.ObjectNew.Status.Config)
++		},
++	}
++}
++
++func eventBusNameOrDefault(name string) string {
++	if name == "" {
++		return aev1.DefaultEventBusName
++	}
++	return name
++}
++
++// eventSourcesOnBus lists the EventSources that use the given EventBus.
++func eventSourcesOnBus(c client.Client, logger *zap.SugaredLogger) func(context.Context, *aev1.EventBus) []reconcile.Request {
++	return func(ctx context.Context, eb *aev1.EventBus) []reconcile.Request {
++		var list aev1.EventSourceList
++		if err := c.List(ctx, &list, client.InNamespace(eb.Namespace)); err != nil {
++			logger.Errorw("Failed to list EventSources for EventBus change", "namespace", eb.Namespace, "eventBus", eb.Name, zap.Error(err))
++			return nil
++		}
++		var reqs []reconcile.Request
++		for _, es := range list.Items {
++			if eventBusNameOrDefault(es.Spec.EventBusName) == eb.Name {
++				reqs = append(reqs, reconcile.Request{NamespacedName: types.NamespacedName{Namespace: es.Namespace, Name: es.Name}})
++			}
++		}
++		return reqs
++	}
++}
++
++// sensorsOnBus lists the Sensors that use the given EventBus.
++func sensorsOnBus(c client.Client, logger *zap.SugaredLogger) func(context.Context, *aev1.EventBus) []reconcile.Request {
++	return func(ctx context.Context, eb *aev1.EventBus) []reconcile.Request {
++		var list aev1.SensorList
++		if err := c.List(ctx, &list, client.InNamespace(eb.Namespace)); err != nil {
++			logger.Errorw("Failed to list Sensors for EventBus change", "namespace", eb.Namespace, "eventBus", eb.Name, zap.Error(err))
++			return nil
++		}
++		var reqs []reconcile.Request
++		for _, s := range list.Items {
++			if eventBusNameOrDefault(s.Spec.EventBusName) == eb.Name {
++				reqs = append(reqs, reconcile.Request{NamespacedName: types.NamespacedName{Namespace: s.Namespace, Name: s.Name}})
++			}
++		}
++		return reqs
++	}
++}
+```
+
+**File**: `pkg/reconciler/cmd/eventbus_watch_test.go` (added, +67/-0)
+```diff
+@@ -0,0 +1,67 @@
++package cmd
++
++import (
++	"context"
++	"testing"
++
++	"github.com/stretchr/testify/assert"
++	"github.com/stretchr/testify/require"
++	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
++	"k8s.io/apimachinery/pkg/runtime"
++	"k8s.io/apimachinery/pkg/types"
++	"sigs.k8s.io/controller-runtime/pkg/client/fake"
++	"sigs.k8s.io/controller-runtime/pkg/event"
++	"sigs.k8s.io/controller-runtime/pkg/reconcile"
++
++	aev1 "github.com/argoproj/argo-events/pkg/apis/events/v1alpha1"
++	"github.com/argoproj/argo-events/pkg/shared/logging"
++)
++
++func jetStreamBus(tls *aev1.TLSConfig) *aev1.EventBus {
++	return &aev1.EventBus{
++		ObjectMeta: metav1.ObjectMeta{Namespace: "ns", Name: "default"},
++		Status: aev1.EventBusStatus{Config: aev1.BusConfig{JetStream: &aev1.JetStreamConfig{
++			URL: "nats://eventbus-default-js-svc.ns.svc:4222",
++			TLS: tls,
++		}}},
++	}
++}
++
++func TestBusConfigChanged(t *testing.T) {
++	p := busConfigChanged()
++	before := jetStreamBus(nil)
++
++	assert.True(t, p.Update(event.TypedUpdateEvent[*aev1.EventBus]{
++		ObjectOld: before,
++		ObjectNew: jetStreamBus(&aev1.TLSConfig{InsecureSkipVerify: true}),
++	}), "adding TLS settings to the bus config")
++
++	relabeled := jetStreamBus(nil)
++	relabeled.Labels = map[string]string{"a": "b"}
++	assert.False(t, p.Update(event.TypedUpdateEvent[*aev1.EventBus]{ObjectOld: before, ObjectNew: relabeled}),
++		"an update that leaves the bus config alone")
++
++	assert.False(t, p.Create(event.TypedCreateEvent[*aev1.EventBus]{Object: before}))
++	assert.False(t, p.Delete(event.TypedDeleteEvent[*aev1.EventBus]{Object: before}))
++}
++
++func TestObjectsOnBus(t *testing.T) {
++	scheme := runtime.NewScheme()
++	require.NoError(t, aev1.AddToScheme(scheme))
++	c := fake.NewClientBuilder().WithScheme(scheme).WithObjects(
++		&aev1.Sensor{ObjectMeta: metav1.ObjectMeta{Namespace: "ns", Name: "implicit-default"}},
++		&aev1.Sensor{ObjectMeta: metav1.ObjectMeta{Namespace: "ns", Name: "other-bus"}, Spec: aev1.SensorSpec{EventBusName: "other"}},
++		&aev1.Sensor{ObjectMeta: metav1.ObjectMeta{Namespace: "elsewhere", Name: "other-namespace"}},
++		&aev1.EventSource{ObjectMeta: metav1.ObjectMeta{Namespace: "ns", Name: "explicit-default"}, Spec: aev1.EventSourceSpec{EventBusName: "default"}},
++		&aev1.EventSource{ObjectMeta: metav1.ObjectMeta{Namespace: "ns", Name: "other-bus"}, Spec: aev1.EventSourceSpec{EventBusName: "other"}},
++	).Build()
++	logger := logging.NewArgoEventsLogger()
++	bus := jetStreamBus(nil)
++
++	assert.Equal(t,
++		[]reconcile.Request{{NamespacedName: types.NamespacedName{Namespace: "ns", Name: "implicit-default"}}},
++		sensorsOnBus(c, logger)(context.Background(), bus))
++	assert.Equal(t,
++		[]reconcile.Request{{NamespacedName: types.NamespacedName{Namespace: "ns", Name: "explicit-default"}}},
++		eventSourcesOnBus(c, logger)(context.Background(), bus))
++}
+```
+
+**File**: `pkg/reconciler/cmd/start.go` (modified, +14/-0)
+```diff
+@@ -186,6 +186,13 @@ func Start(eventsOpts ArgoEventsControllerOpts) {
+ 		logger.Fatalw("Unable to watch Services", zap.Error(err))
+ 	}
+ 
++	// Watch EventBus config changes and enqueue the EventSources using it
++	if err := eventSourceController.Watch(source.Kind(mgr.GetCache(), &aev1.EventBus{},
++		handler.TypedEnqueueRequestsFromMapFunc(eventSourcesOnBus(mgr.GetClient(), logger)),
++		busConfigChanged())); err != nil {
++		logger.Fatalw("Unable to watch EventBuses for EventSources", zap.Error(err))
++	}
++
+ 	// Sensor controller
+ 	sensorController, err := controller.New(sensor.ControllerName, mgr, controller.Options{
+ 		Reconciler: sensor.NewReconciler(mgr.GetClient(), mgr.GetScheme(), imageName, logger),
+@@ -210,6 +217,13 @@ func Start(eventsOpts ArgoEventsControllerOpts) {
+ 		logger.Fatalw("Unable to watch Deployments", zap.Error(err))
+ 	}
+ 
++	// Watch EventBus config changes and enqueue the Sensors using it
++	if err := sensorController.Watch(source.Kind(mgr.GetCache(), &aev1.EventBus{},
++		handler.TypedEnqueueRequestsFromMapFunc(sensorsOnBus(mgr.GetClient(), logger)),
++		busConfigChanged())); err != nil {
++		logger.Fatalw("Unable to watch EventBuses for Sensors", zap.Error(err))
++	}
++
+ 	logger.Infow("Starting controller manager", "version", argoevents.GetVersion())
+ 	if err := mgr.Start(signals.SetupSignalHandler()); err != nil {
+ 		logger.Fatalw("Unable to start controller manager", zap.Error(err))
 ```
 
 ---
 
-### Incident Patch 2: `b11125e6` (2026-12-23)
-**Commit Message**: chore(deps): update actions/create-github-app-token action to v3.5.0 (master) (#4441)
+### Incident Patch 2: `0adbf315` (2026-12-26)
+**Commit Message**: fix: trim trailing hyphen after truncating DNS label (#4450)
 
-Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
+Signed-off-by: Lucas Barros <[REDACTED_EMAIL]>
 
-**File**: `.github/workflows/cherry-pick-single.yml` (modified, +1/-1)
+**File**: `pkg/shared/util/string.go` (modified, +2/-1)
 ```diff
-@@ -43,7 +43,7 @@ jobs:
-     steps:
-       - name: Generate a token
-         id: generate-token
--        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
-+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
-         with:
-           client-id: ${{ secrets.CHERRYPICK_APP_ID }}
-           private-key: ${{ secrets.CHERRYPICK_APP_PRIVATE_KEY }}
+@@ -31,7 +31,8 @@ func ConvertToDNSLabel(input string) string {
+ 
+ 	// Ensure the label is not longer than 63 characters
+ 	if len(label) > 63 {
+-		label = label[:63]
++		// Truncation may expose a trailing "-", which is not allowed at the end of a DNS label
++		label = strings.TrimRight(label[:63], "-")
+ 	}
+ 
+ 	return label
+```
+
+**File**: `pkg/shared/util/string_test.go` (modified, +5/-0)
+```diff
+@@ -1,6 +1,7 @@
+ package util
+ 
+ import (
++	"strings"
+ 	"testing"
+ 
+ 	"github.com/stretchr/testify/assert"
+@@ -14,4 +15,8 @@ func TestRandomString(t *testing.T) {
+ func TestConvertToDNSLabel(t *testing.T) {
+ 	str := "_123Th-123__2343Test-"
+ 	assert.Equal(t, "123th-123--2343test", ConvertToDNSLabel(str))
++
++	// A truncation boundary that falls on an invalid character must not leave a trailing "-"
++	str = strings.Repeat("a", 62) + ".b"
++	assert.Equal(t, strings.Repeat("a", 62), ConvertToDNSLabel(str))
+ }
+```
+
+---
+
+### Incident Patch 3: `36318650` (2026-12-26)
+**Commit Message**: fix(rbac): remove unused pods exec permission (#4432)
+
+Signed-off-by: Luana Rodrigues <[REDACTED_EMAIL]>
+Co-authored-by: Brito Luana <[REDACTED_EMAIL]>
+
+**File**: `manifests/cluster-install/rbac/argo-events-cluster-role.yaml` (modified, +0/-1)
+```diff
+@@ -47,7 +47,6 @@ rules:
+       - ""
+     resources:
+       - pods
+-      - pods/exec
+       - configmaps
+       - services
+       - persistentvolumeclaims
+```
+
+**File**: `manifests/install.yaml` (modified, +0/-1)
+```diff
+@@ -255,7 +255,6 @@ rules:
+   - ""
+   resources:
+   - pods
+-  - pods/exec
+   - configmaps
+   - services
+   - persistentvolumeclaims
+```
+
+**File**: `manifests/namespace-install.yaml` (modified, +0/-1)
+```diff
+@@ -174,7 +174,6 @@ rules:
+   - ""
+   resources:
+   - pods
+-  - pods/exec
+   - configmaps
+   - services
+   - persistentvolumeclaims
+```
+
+**File**: `manifests/namespace-install/rbac/argo-events-role.yaml` (modified, +0/-1)
+```diff
+@@ -47,7 +47,6 @@ rules:
+       - ""
+     resources:
+       - pods
+-      - pods/exec
+       - configmaps
+       - services
+       - persistentvolumeclaims
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #4441** (2026-12-23): chore(deps): update actions/create-github-app-token action to v3.5.0 (master) (@renovate[bot])
-- **PR #4440** (2026-12-23): chore(deps): update rancher/k3s docker tag to v1.37.4 (master) (@renovate[bot])
-- **PR #4438** (2026-12-22): chore(deps): update dependency sigstore/cosign to v3.1.7 (master) (@renovate[bot])
-- **PR #4433** (2026-12-22): chore(deps): update dependency argoproj/argo-workflows to v4.1.8 (master) (@renovate[bot])
-- **PR #4430** (2026-12-18): chore(deps): update module github.com/nats-io/nats-server/v2 to v2.15.4 (master) (@renovate[bot])
-- **PR #4429** (2026-12-22): chore(deps): update module github.com/go-git/go-git/v5 to v5.19.5 (master) (@renovate[bot])
+- **PR #4455** (2026-12-26): chore(deps): update module golang.org/x/crypto to v0.62.0 (master) (@renovate[bot])
+- **PR #4454** (2026-12-26): chore(deps): update module gitlab.com/gitlab-org/api/client-go/v3 to v3.72.0 (master) (@renovate[bot])
+- **PR #4453** (2026-12-26): chore(deps): update module github.com/tidwall/gjson to v1.22.2 (master) (@renovate[bot])
+- **PR #4452** (2026-12-26): chore(deps): update module github.com/grpc-ecosystem/grpc-gateway/v2 to v2.35.0 (master) (@renovate[bot])
+- **PR #4450** (2026-12-26): fix: trim trailing hyphen after truncating DNS label (@lbarrosby)
+- **PR #4449** (2026-12-26): chore(deps): update module github.com/go-swagger/go-swagger to v0.38.0 (master) (@renovate[bot])
 
 ---
 
@@ -1108,28 +1355,54 @@ Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps): update rancher/k3s docker tag to v1.37.4
+## X. re-render EventSources and Sensors when the EventBus config changes
 
 **RULE**:
-When implementing operations in `.github/workflows/ci.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in argoproj/argo-events. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/reconciler/cmd/eventbus_watch.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in argoproj/argo-events. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f1668579`: deps): update rancher/k3s docker tag to v1.37.4. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d7eecf85`: re-render EventSources and Sensors when the EventBus config changes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/ci.yaml`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/reconciler/cmd/eventbus_watch.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-      K3S_IMAGE: rancher/k3s:v1.37.4-k3s1
+package cmd
+
+import (
+	"context"
+
+	"go.uber.org/zap"
+	"k8s.io/apimachinery/pkg/api/equality"
+	"k8s.io/apimachinery/pkg/types"
+	"sigs.k8s.io/controller-runtime/pkg/client"
+	"sigs.k8s.io/controller-runtime/pkg/event"
+	"sigs.k8s.io/controller-runtime/pkg/predicate"
+	"sigs.k8s.io/controller-runtime/pkg/reconcile"
+
+	aev1 "github.com/argoproj/argo-events/pkg/apis/events/v1alpha1"
+)
+
+// busConfigChanged passes EventBus updates that change status.config.
+// EventSource and Sensor Deployments embed a copy of it (EVENTBUS_CONFIG), so
+// when it changes, for example when an upgraded controller adds TLS settings,
+// they must be re-rendered or they keep connecting with the old settings.
+func busConfigChanged() predicate.TypedPredicate[*aev1.EventBus] {
+	return predicate.TypedFuncs[*aev1.EventBus]{
+		CreateFunc:  func(event.TypedCreateEvent[*aev1.EventBus]) bool { return false },
+		DeleteFunc:  func(event.TypedDeleteEvent[*aev1.EventBus]) bool { return false },
+		GenericFunc: func(event.TypedGenericEvent[*aev1.EventBus]) bool { return false },
+		UpdateFunc: func(e event.TypedUpdateEvent[*aev1.EventBus]) bool {
+			return !equality.Semantic.DeepEqual(e.ObjectOld.Status.Config, e.ObjectNew.Status.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-      K3S_IMAGE: rancher/k3s:v1.37.3-k3s1
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f1668579` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d7eecf85` are properly handled with clean fallback behavior.

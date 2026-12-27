@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-27T01:21:07.551Z",
+  "last_updated": "2026-12-27T01:34:46.940Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-27T00:37:25.408Z",
@@ -1743,7 +1743,7 @@
       "staged_for_review": 1
     },
     "argoproj-argo-events-learnings.md": {
-      "processed_at": "2026-12-24T05:17:33.633Z",
+      "processed_at": "2026-12-27T01:34:44.829Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2213,7 +2213,7 @@
       "staged_for_review": 1
     },
     "hf-amazon-chronos-2-learnings.md": {
-      "processed_at": "2026-12-24T05:03:47.415Z",
+      "processed_at": "2026-12-27T01:34:42.087Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -2458,9 +2458,9 @@
       "staged_for_review": 0
     },
     "shopify-react-native-skia-learnings.md": {
-      "processed_at": "2026-12-24T05:17:31.250Z",
-      "promoted_canonical": 1,
-      "staged_for_review": 0
+      "processed_at": "2026-12-27T01:34:42.990Z",
+      "promoted_canonical": 0,
+      "staged_for_review": 1
     },
     "hf-pablodawson-minimax-h3-360-orbit-lora-learnings.md": {
       "processed_at": "2026-12-24T13:49:06.315Z",
@@ -5398,7 +5398,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 14040,
+  "total_dossiers_evaluated": 14043,
   "total_canonical_promoted": 1237,
-  "total_staged_for_review": 10370
+  "total_staged_for_review": 10372
 }

@@ -22127,3 +22127,6 @@ Every entry in this ledger must capture:
 | `learn-github-llphant-llphant` | `https://github.com/LLPhant/LLPhant` | `6ef54781` | Multi-dimensional audit evidence | 2026-12-27T01:04:53.930Z |
 | `learn-huggingface-google-t5-t5-small` | `https://huggingface.co/google-t5/t5-small` | `hf-google-` | Multi-dimensional audit evidence | 2026-12-27T01:20:42.781Z |
 | `learn-github-projectdiscovery-nuclei` | `https://github.com/projectdiscovery/nuclei` | `e14e6e2a` | Multi-dimensional audit evidence | 2026-12-27T01:20:55.765Z |
+| `learn-huggingface-amazon-chronos-2` | `https://huggingface.co/amazon/chronos-2` | `hf-amazon-` | Multi-dimensional audit evidence | 2026-12-27T01:34:26.809Z |
+| `learn-github-wcandillon-react-native-skia` | `https://github.com/Shopify/react-native-skia` | `28bc9bca` | Multi-dimensional audit evidence | 2026-12-27T01:34:35.559Z |
+| `learn-github-argoproj-argo-events` | `https://github.com/argoproj/argo-events` | `57185e78` | Multi-dimensional audit evidence | 2026-12-27T01:34:37.982Z |

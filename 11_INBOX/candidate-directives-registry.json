@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-27T01:21:05.700Z",
+  "last_updated": "2026-12-27T01:34:45.978Z",
   "directives": [
     {
       "id": "CD-001",
@@ -194487,6 +194487,46 @@
       "source_repo": "zvec-ai-zvec-grep",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-0F1346-index-skip-password-protected-pdfs-and-u.md",
+      "staged_date": "2026-12-27"
+    },
+    {
+      "id": "CD-E9N7",
+      "directive_title": "💚): fix the font of the notes in the color font example",
+      "source_repo": "shopify-react-native-skia-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-E9N7-fix-the-font-of-the-notes-in-the-color-font-example.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-27",
+      "domain_letter": "F"
+    },
+    {
+      "id": "CD-EBBT",
+      "directive_title": "re-render EventSources and Sensors when the EventBus config changes",
+      "source_repo": "argoproj-argo-events-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-EBBT-re-render-eventsources-and-sensors-when-the-eventbus-config-changes.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-27",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-5A4575",
+      "directive_title": "💚): fix the font of the notes in the color font example",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "shopify-react-native-skia",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-5A4575--fix-the-font-of-the-notes-in-the-color-.md",
+      "staged_date": "2026-12-27"
+    },
+    {
+      "id": "CD-REV-0B9E9D",
+      "directive_title": "re-render EventSources and Sensors when the EventBus config changes",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "argoproj-argo-events",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-0B9E9D-re-render-eventsources-and-sensors-when-.md",
       "staged_date": "2026-12-27"
     }
   ]

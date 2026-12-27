@@ -795,8 +795,8 @@
     "sourceUrl": "https://huggingface.co/amazon/chronos-2",
     "sourceVersion": "hf-amazon-chronos-2",
     "license": "Open-Source",
-    "contentHash": "c162d874ee36202be8e328be1357efb88cb98cb6653691f61bedc6955e1f9557",
-    "lastHarvestedAt": "2026-12-24T05:03:36.142Z",
+    "contentHash": "969ede85c3e0f2d3bf5560dad368312a153093cd8181b9d927f8162f334431f4",
+    "lastHarvestedAt": "2026-12-27T01:34:26.809Z",
     "learningId": "learn-huggingface-amazon-chronos-2"
   },
   "hf-compvis-stable-diffusion-v1-4": {
@@ -3963,10 +3963,10 @@
     "repository": "argoproj/argo-events",
     "platform": "github",
     "sourceUrl": "https://github.com/argoproj/argo-events",
-    "sourceVersion": "f1668579",
+    "sourceVersion": "57185e78",
     "license": "Apache-2.0",
-    "contentHash": "bc68bb33529455ee0f448c20a952b5c2e9d706664538540fdc07b9183c1cbdd8",
-    "lastHarvestedAt": "2026-12-24T05:16:48.221Z",
+    "contentHash": "2f39853c3bbe4fddfe8a6aebbfaf82f729f0aee7f08942796b9203b59853c097",
+    "lastHarvestedAt": "2026-12-27T01:34:37.982Z",
     "learningId": "learn-github-argoproj-argo-events"
   },
   "helixdb-helix-db": {
@@ -4753,10 +4753,10 @@
     "repository": "wcandillon/react-native-skia",
     "platform": "github",
     "sourceUrl": "https://github.com/Shopify/react-native-skia",
-    "sourceVersion": "9e3fed76",
+    "sourceVersion": "28bc9bca",
     "license": "MIT",
-    "contentHash": "decfabd48b3af17427afb4066a5b86873c4d5f05526fb3e42db22938e4a03707",
-    "lastHarvestedAt": "2026-12-24T05:16:48.178Z",
+    "contentHash": "77f7c475f17ff46a439ebebf81128a79aba6f4a9b947e1324581fbd13c702c9b",
+    "lastHarvestedAt": "2026-12-27T01:34:35.559Z",
     "learningId": "learn-github-wcandillon-react-native-skia"
   },
   "saltstack-salt": {
