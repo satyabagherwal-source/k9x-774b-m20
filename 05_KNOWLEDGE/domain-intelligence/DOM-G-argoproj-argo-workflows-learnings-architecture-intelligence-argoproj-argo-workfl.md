@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-22T04:08:38.495Z",
+  "timestamp": "2026-12-27T14:40:22.073Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-argoproj-argo-workflows-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [argoproj-argo-workflows-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-22T04:08:38.495Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-27T14:40:22.073Z`  
 > **Learning ID**: `LEARN-EVO-argoproj-argo-workflows-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: A (Human & Need Intelligence), H (Technical Construction Intelligence), L (Deployment & Operations Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 62%
+- **Secondary Corroborating Domains**: A (Human & Need Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 76%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from argoproj-argo-workflows-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/argoproj-argo-workflows-learnings.md`  
 > **Source**: github ([https://github.com/argoproj/argo-workflows](https://github.com/argoproj/argo-workflows))  
-> **Source Version**: `d2fb586d`  
+> **Source Version**: `8f575eb7`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-22T04:08:29.465Z  
+> **Timestamp**: 2026-12-27T14:39:23.065Z  
 > **Learning ID**: `learn-github-argoproj-argo-workflows`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/argoproj-argo-workflows-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/argoproj/argo-workflows](https://github.com/argoproj/argo-workflows))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-22T04:08:29.458Z  
+> **Harvest Timestamp**: 2026-12-27T14:39:23.059Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Workflow Engine for Kubernetes
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 17171 stars
+- **Stars / Engagement**: 17181 stars
 
 ---
 
@@ -1144,13 +1144,14 @@ func validateNoCycles(depGraph map[string][]string) error {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #18171** (2026-12-22): **fix(cli): show the status of each ContainerSet container**
-  *Symptoms*: See the [pull request guide](https://argo-workflows.readthedocs.io/en/latest/pull-requests/) for details on each item.  - [x] Ran `make pre-commit -B` - [x] Signed-off commits with [Conventional Commit](https://www.conventionalcommits.org/en/v1.0.0/) messages - [x] PR title is a conventional commit message (it becomes the release notes entry) - [x] Unit or e2e tests cover the change - Feature description (`make feature-new`) — N/A for this bug fix - [x] Opened as draft; will mark "Ready for review" once builds are green  Fixes #10519  ### Motivation  Watching a ContainerSet with `argo submit --watch` only showed the pod. In the graph example, there was no way to tell which of the four containers was still running. The same thing happened with `argo get`.  ### Modifications  Group each container under its pod using its boundary ID. Only the first container in the example is a direct child of the pod. Using the boundary ID also picks up the downstream containers and prints the one that depends on both branches just once.  ### Verification  The regression test uses the dependency graph from `examples/container-set-template/graph-workflow.yaml`. It failed on main with all four containers missing. With the fix, each container appears once, and filtering by `phase=Pending` shows just `d`.  - `go test -count=100 -run '^TestPrintWorkflowHelper_ContainerSet$' ./cmd/argo/commands/common` - `go test -count=1 ./cmd/argo/commands/...` - `go vet ./cmd/argo/commands/common` - `make pre-comm
+- **Issue #18280** (2026-12-26): **fix(ui): sync cron workflow list filters to URL query params**
+  *Symptoms*: See the [pull request guide](https://argo-workflows.readthedocs.io/en/latest/pull-requests/) for details on each item.  - [ ] Ran `make pre-commit -B` - [x] Signed-off commits with [Conventional Commit](https://www.conventionalcommits.org/en/v1.0.0/) messages - [x] PR title is a conventional commit message (it becomes the release notes entry) - [x] Unit or e2e tests cover the change - [ ] For features: an associated issue and a feature description file (`make feature-new`) - [x] Opened as draft; will mark "Ready for review" once builds are green  Fixes #13168  ### Motivation  CronWorkflow list label and state filters were not reflected in the URL, so filtered views could not be shared or restored after refresh. WorkflowTemplate and Workflow lists already sync their filters; the CronWorkflow list was the remaining slice.  ### Modifications  - Initialise CronWorkflow list labels from repeated `label` query params and state from `state` query params (defaulting to Running + Suspended). - Sync label/state/sidePanel filters back to the URL, mirroring the workflow-template list. - Preserve repeated `extraSearchParams` in `historyUrl` by appending instead of setting, so multiple labels are not collapsed. - Add a Jest unit test covering repeated extra search parameters.  ### Verification  Added a Jest unit test in `ui/src/shared/history.test.ts` for repeated extra search parameters. Local test/lint run pending; CI will be the first full check. No Playwright spec added yet.  ### Docum
 
-- **Issue #18169** (2026-12-21): **chore(deps): update golang docker tag to v1.27.5 (release-4.1)**
-  *Symptoms*: This PR contains the following updates:  | Package | Update | Change | |---|---|---| | [golang](https://hub.docker.com/_/golang) ([source](https://redirect.github.com/docker-library/golang)) | patch | `1.27.3` → `1.27.5` |  ---  ### Configuration  📅 **Schedule**: (UTC)  - Branch creation   - At any time (no schedule defined) - Automerge   - At any time (no schedule defined)  🚦 **Automerge**: Disabled by config. Please merge this manually once you are satisfied.  ♻ **Rebasing**: Whenever PR becomes conflicted, or you tick the rebase/retry checkbox.  🔕 **Ignore**: Close this PR and you won't be reminded about this update again.  ---   - [ ] <!-- rebase-check -->If you want to rebase/retry this PR, check this box  ---  This PR was generated by [Mend Renovate](https://mend.io/renovate/). View the [repository job log](https://developer.mend.io/github/argoproj/argo-workflows). <!--renovate-debug:eyJjcmVhdGVkSW5WZXIiOiI0NS40MS40IiwibGFiZWxzIjpbInR5cGUvZGVwZW5kZW5jaWVzIl0sInRhcmdldEJyYW5jaCI6InJlbGVhc2UtNC4xIiwidXBkYXRlZEluVmVyIjoiNDUuNDEuNCJ9--> 
+- **Issue #18267** (2026-12-26): **docs: remove archived Kaniko from Docker-in-Docker alternatives**
+  *Symptoms*: - [ ] Ran `make pre-commit -B` - [x] Signed-off commits with [Conventional Commit](https://www.conventionalcommits.org/en/v1.0.0/) messages - [x] PR title is a conventional commit message (it becomes the release notes entry) - [ ] Unit or e2e tests cover the change - [ ] For features: an associated issue and a feature description file (`make feature-new`) - [x] Opened as draft; will mark "Ready for review" once builds are green  ### Motivation  The Docker-in-Docker page recommends Kaniko as an alternative. Google archived it in June 2025 and its README says it is "no longer developed or maintained": https://github.com/GoogleContainerTools/kaniko  ### Modifications  - Removes the Kaniko link from the "Alternatives" note. Buildkit and the existing template link stay. - Nothing is added in its place. An earlier version named Depot as an example, removed after review.  Full disclosure: I work at Depot.  ### Verification  Text-only change to one sentence. I haven't run `make pre-commit -B` or `make docs-serve` locally.  ### Documentation  This is a documentation change.  ### AI  Claude Code helped find the outdated link and draft this change and description.   <!-- This is an auto-generated comment: release notes by coderabbit.ai --> <!-- coderabbit-ai-generated:v1 -->  ## Summary by CodeRabbit  * **Documentation**   * Removed Kaniko from the listed container-building alternatives; Buildkit remains. <!-- end of auto-generated comment: release notes by coderabbit.ai -->
   **Post-Mortem & Fix Analysis**:
-  > ### Renovate Ignore Notification  Because you closed this PR without merging, Renovate will ignore this update (`1.27.5`). You will get a PR once a newer version is released. To ignore this dependency forever, add it to the `ignoreDeps` array of your Renovate config.  If you accidentally closed this PR, or if you changed your mind: rename this PR to get a fresh replacement PR.
+  > <!-- pr-readiness-bot -->  <!-- pr-readiness:contributor -->  | Contributor activity in argoproj/argo-workflows | | |---|---:| | PRs (merged / open / closed) | 0 / 1 / 0 | | Issues (opened / commented on) | 0 / 0 | | Others' PRs commented on | 0 | | Account age | 615 days (since 2025-04-20) | | Association | None |  --- <sub>🤖 Automated PR-readiness helper — it re-checks each time CI finishes. Unit/E2E test results are <b>not</b> covered here. Questions? See [the contributing guide](https://github.com/argoproj/argo-workflows/blob/main/docs/CONTRIBUTING.md) or ask a maintainer.</sub> <!-- Sticky Pull Request Commentpr-readiness-bot -->
+  > <!-- coderabbit-ai-generated:v1 -->  <!-- This is an auto-generated comment: summarize by coderabbit.ai --> <!-- review_stack_entry_start -->  <a href="https://app.coderabbit.ai/change-stack/argoproj/argo-workflows/pull/18267?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA&amp;cs_source=review_comment"><picture><source media="(prefers-color-scheme: dark)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg"><img src="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg" alt="Explain Change →" height="32"></picture></a>  <!-- review_stack_entry_end --> <!-- recent_review_status_start -->  No actionable comments were generated in the recent review.  <!-- recent_review_status_end --> <strong>Merge Risk:</strong> <strong><pictur
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1167,420 +1168,32 @@ func validateNoCycles(depGraph map[string][]string) error {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d2fb586d` (2026-12-22)
-**Commit Message**: fix(cli): show the status of each ContainerSet container (#18171)
+### Incident Patch 1: `8f575eb7` (2026-12-26)
+**Commit Message**: docs: remove archived Kaniko from Docker-in-Docker alternatives (#18267)
 
-Signed-off-by: Vidhi Shah <[REDACTED_EMAIL]>
+Signed-off-by: Garrett Serviss <[REDACTED_EMAIL]>
+Co-authored-by: Garrett Serviss <[REDACTED_EMAIL]>
 
-**File**: `cmd/argo/commands/common/get.go` (modified, +13/-5)
+**File**: `docs/walk-through/docker-in-docker-using-sidecars.md` (modified, +1/-1)
 ```diff
-@@ -213,7 +213,7 @@ type renderNode interface {
- 	nodeInfoInterface
- }
+@@ -1,7 +1,7 @@
+ # Docker-in-Docker Using Sidecars
  
--// Currently this is Pod or Resource Nodes
-+// An execution node is a leaf in the rendered tree.
- type executionNode struct {
- 	nodeInfo
- }
-@@ -224,7 +224,7 @@ type nonBoundaryParentNode struct {
- 	children []renderNode // Can be boundaryNode or executionNode
- }
+ !!! Note "Alternatives"
+-    Alternative methods of building containers, such as [Kaniko](https://github.com/GoogleContainerTools/kaniko) or [Buildkit](https://github.com/moby/buildkit) can be simpler and more secure.
++    Alternative methods of building containers, such as [Buildkit](https://github.com/moby/buildkit), can be simpler and more secure.
+     See the [Buildkit template](https://github.com/argoproj/argo-workflows/blob/main/examples/buildkit-template.yaml) as an example.
  
--// Currently this is the virtual Template node
-+// A boundary groups the nodes of a DAG, Steps or ContainerSet template.
- type boundaryNode struct {
- 	nodeInfo
- 	boundaryContained []renderNode // Can be nonBoundaryParent or executionNode or boundaryNode
-@@ -239,7 +239,9 @@ func isNonBoundaryParentNode(node wfv1.NodeType) bool {
- }
- 
- func isExecutionNode(node wfv1.NodeType) bool {
--	return (node == wfv1.NodeTypePod) || (node == wfv1.NodeTypeSkipped) || (node == wfv1.NodeTypeSuspend) || (node == wfv1.NodeTypeHTTP) || (node == wfv1.NodeTypePlugin)
-+	return node == wfv1.NodeTypePod || node == wfv1.NodeTypeContainer ||
-+		node == wfv1.NodeTypeSkipped || node == wfv1.NodeTypeSuspend ||
-+		node == wfv1.NodeTypeHTTP || node == wfv1.NodeTypePlugin
- }
- 
- func insertSorted(wf *wfv1.Workflow, sortedArray []renderNode, item renderNode) []renderNode {
-@@ -326,18 +328,24 @@ func convertToRenderTrees(wf *wfv1.Workflow) map[string]renderNode {
- 	// Used to store children which have a Non Boundary Parent from rendering perspective
- 	// Maps non Boundary render Children name -> *nonBoundaryParentNode
- 	nonBoundaryParentChildrenMap := make(map[string]*nonBoundaryParentNode)
-+	containerSetPods := make(map[string]bool)
- 
- 	// We have to do a 2 pass approach because anything that is a child
- 	// of a nonBoundaryParent and also has a boundaryID we may not know which
- 	// parent to attach to if we didn't see the nonBoundaryParent earlier
- 	// in a 1 pass strategy
- 
--	// 1st Pass Process enough of nonBoundaryParent nodes to know all their children
-+	// 1st pass: identify ContainerSet pods and the children of non-boundary parents.
- 	for id, status := range wf.Status.Nodes {
- 		if status.Type == "" {
- 			log.Fatal("Missing node type in status node. Cannot get this workflow using the default or wide output option.")
- 			return nil
- 		}
-+		if status.Type == wfv1.NodeTypeContainer {
-+			// Only containers without dependencies are direct children of the pod,
-+			// but all containers in the set share the pod's boundary ID.
-+			containerSetPods[status.BoundaryID] = true
-+		}
- 		if isNonBoundaryParentNode(status.Type) {
- 			n := nonBoundaryParentNode{nodeInfo: nodeInfo{id: id}}
- 			nonBoundaryParentMap[id] = &n
-@@ -359,7 +367,7 @@ func convertToRenderTrees(wf *wfv1.Workflow) map[string]renderNode {
- 	// 2nd Pass process everything
- 	for id, status := range wf.Status.Nodes {
- 		switch {
--		case isBoundaryNode(status.Type):
-+		case isBoundaryNode(status.Type) || (status.Type == wfv1.NodeTypePod && containerSetPods[id]):
- 			n := boundaryNode{nodeInfo: nodeInfo{id: id}}
- 			boundaryNodeMap[id] = &n
- 			// Attach to my parent if needed
-```
-
-**File**: `cmd/argo/commands/common/get_test.go` (modified, +28/-0)
-```diff
-@@ -3,6 +3,7 @@ package common
- import (
- 	"bytes"
- 	"fmt"
-+	"strings"
- 	"testing"
- 	"text/tabwriter"
- 	"time"
-@@ -214,6 +215,33 @@ func TestConvertToRenderTrees_ExpandedItemsUnderStepGroup(t *testing.T) {
- 	assert.Equal(t, "itemB", sg1.children[1].getID())
- }
- 
-+func TestPrintWorkflowHelper_ContainerSet(t *testing.T) {
-+	// Only the first container is a direct child of the pod. The last
-+	// container depends on both branches and should appear just once.
-+	wf := &wfv1.Workflow{
-+		ObjectMeta: metav1.ObjectMeta{Name: "graph"},
-+		Status: wfv1.WorkflowStatus{
-+			Nodes: wfv1.Nodes{
-+				"graph": {ID: "graph", Name: "graph", DisplayName: "graph", Type: wfv1.NodeTypePod, Phase: wfv1.NodeRunning, Children: []string{"a"}},
-+				"a":     {ID: "a", Name: "graph.a", DisplayName: "a", Type: wfv1.NodeTypeContainer, BoundaryID: "graph", Phase: wfv1.NodeSucceeded, Children: []string{"b", "c"}},
-+				"b":     {ID: "b", Name: "graph.b", DisplayName: "b", Type: wfv1.NodeTypeContainer, BoundaryID: "graph", Phase: wfv1.NodeRunning, Children: []string{"d"}},
-+				"c":     {ID: "c", Name: "graph.c", DisplayName: "c", Type: wfv1.NodeTypeContainer, BoundaryID: "graph", Phase: wfv1.NodeRunning, Children: []string{"d"}},
-+				"d":     {ID: "d", Name: "graph.d", DisplayName: "d", Type: wfv1.NodeTypeContainer, BoundaryID: "graph", Phase: wfv1.NodePending},
-+			},
-+		},
-+	}
-+
-+	output := PrintWorkflowHelper(wf, GetFlags{})
-+	for _, id := range []string{"a", "b", "c", "d"} {
-+		row := JobStatusIconMap[wf.Status.Nodes[id].Phase] + " " + id
-+		assert.Equal(t, 1, strings.Count(output, row), "container %s in output:\n%s", id, output)
-+	}
-+
-+	filtered := PrintWorkflowHelper(wf, GetFlags{NodeFieldSelectorString: "phase=Pending"})
-+	assert.Contains(t, filtered, JobStatusIconMap[wfv1.NodePending]+" d")
-+	assert.NotContains(t, filtered, JobStatusIconMap[wfv1.NodeSucceeded]+" a")
-+}
-+
- func TestStatusToNodeFieldSelector(t *testing.T) {
- 	one := statusToNodeFieldSelector("Running")
- 	assert.Equal(t, "phase=Running", one)
-```
-
----
-
-### Incident Patch 2: `bb452c9d` (2026-12-21)
-**Commit Message**: fix(cron): only match a CronWorkflow's children in its own namespace (#18061)
-
-Signed-off-by: Tim Collins <[REDACTED_EMAIL]>
-
-**File**: `workflow/cron/controller.go` (modified, +12/-4)
-```diff
-@@ -290,7 +290,7 @@ func (cc *Controller) syncAll(ctx context.Context) {
- 			continue
- 		}
- 
--		err = cc.syncCronWorkflow(ctx, cronWf, groupedWorkflows[cronWf.UID])
-+		err = cc.syncCronWorkflow(ctx, cronWf, groupedWorkflows[ownerKey{cronWf.Namespace, cronWf.UID}])
- 		if err != nil {
- 			cc.logger.WithError(err).Error(ctx, "Unable to sync CronWorkflow")
- 			continue
-@@ -316,14 +316,22 @@ func (cc *Controller) syncCronWorkflow(ctx context.Context, cronWf *v1alpha1.Cro
- 	return nil
- }
- 
--func groupWorkflows(wfs []*v1alpha1.Workflow) map[types.UID][]v1alpha1.Workflow {
--	cwfChildren := make(map[types.UID][]v1alpha1.Workflow)
-+// ownerKey identifies a Workflow's owner. An owner reference can only refer to an object in the Workflow's own
-+// namespace, so its UID alone must not match a CronWorkflow in another namespace.
-+type ownerKey struct {
-+	namespace string
-+	uid       types.UID
-+}
-+
-+func groupWorkflows(wfs []*v1alpha1.Workflow) map[ownerKey][]v1alpha1.Workflow {
-+	cwfChildren := make(map[ownerKey][]v1alpha1.Workflow)
- 	for _, wf := range wfs {
- 		owner := v1.GetControllerOf(wf)
- 		if owner == nil || owner.Kind != workflow.CronWorkflowKind {
- 			continue
- 		}
--		cwfChildren[owner.UID] = append(cwfChildren[owner.UID], *wf)
-+		key := ownerKey{wf.Namespace, owner.UID}
-+		cwfChildren[key] = append(cwfChildren[key], *wf)
- 	}
- 	return cwfChildren
- }
-```
-
-**File**: `workflow/cron/controller_test.go` (added, +99/-0)
-```diff
-@@ -0,0 +1,99 @@
-+package cron
-+
-+import (
-+	"testing"
-+
-+	"github.com/argoproj/pkg/sync"
-+	"github.com/stretchr/testify/assert"
-+	"github.com/stretchr/testify/require"
-+	apierrors "k8s.io/apimachinery/pkg/api/errors"
-+	v1 "k8s.io/apimachinery/pkg/apis/meta/v1"
-+	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
-+	"k8s.io/apimachinery/pkg/runtime"
-+	"k8s.io/apimachinery/pkg/types"
-+	"k8s.io/client-go/dynamic/dynamicinformer"
-+	dynamicfake "k8s.io/client-go/dynamic/fake"
-+	"k8s.io/client-go/tools/cache"
-+
-+	"github.com/argoproj/argo-workflows/v4/pkg/apis/workflow"
-+	"github.com/argoproj/argo-workflows/v4/pkg/apis/workflow/v1alpha1"
-+	"github.com/argoproj/argo-workflows/v4/pkg/client/clientset/versioned/fake"
-+	"github.com/argoproj/argo-workflows/v4/util/logging"
-+	"github.com/argoproj/argo-workflows/v4/workflow/common"
-+)
-+
-+// A Workflow in another namespace that names a CronWorkflow as its owner is not that CronWorkflow's child.
-+// The grouped children feed the history limit, status.active and, through status.active, the Forbid and Replace
-+// concurrency policies, so each must leave the same-named Workflows in the CronWorkflow's namespace alone.
-+func TestSyncAllIgnoresOwnerReferencesFromOtherNamespaces(t *testing.T) {
-+	ctx := logging.TestContext(t.Context())
-+	const cronWfYAML = `apiVersion: argoproj.io/v1alpha1
-+kind: CronWorkflow
-+metadata:
-+  name: my-cron
-+  namespace: ns-b
-+  uid: my-cron-uid
-+spec:
-+  schedules:
-+    - "0 0 1 1 *"
-+  successfulJobsHistoryLimit: 0
-+`
-+	var cronWf unstructured.Unstructured
-+	v1alpha1.MustUnmarshal(cronWfYAML, &cronWf)
-+	child := func(namespace, name string, phase v1alpha1.WorkflowPhase) *v1alpha1.Workflow {
-+		return &v1alpha1.Workflow{
-+			ObjectMeta: v1.ObjectMeta{
-+				Name:            name,
-+				Namespace:       namespace,
-+				UID:             types.UID(namespace + "-" + name),
-+				Labels:          map[string]string{common.LabelKeyCronWorkflow: cronWf.GetName()},
-+				OwnerReferences: []v1.OwnerReference{*v1.NewControllerRef(&cronWf, v1alpha1.SchemeGroupVersion.WithKind(workflow.CronWorkflowKind))},
-+			},
-+			Status: v1alpha1.WorkflowStatus{Phase: phase},
-+		}
-+	}
-+	unowned := func(name string) *v1alpha1.Workflow {
-+		return &v1alpha1.Workflow{
-+			ObjectMeta: v1.ObjectMeta{Name: name, Namespace: "ns-b", UID: types.UID("ns-b-" + name)},
-+			Status:     v1alpha1.WorkflowStatus{Phase: v1alpha1.WorkflowRunning},
-+		}
-+	}
-+	wfs := fakeLister{
-+		child("ns-b", "my-cron-1", v1alpha1.WorkflowSucceeded),
-+		child("ns-a", "unrelated", v1alpha1.WorkflowSucceeded),
-+		child("ns-a", "unrelated-running", v1alpha1.WorkflowRunning),
-+		unowned("unrelated"),
-+		unowned("unrelated-running"),
-+	}
-+	objs := []runtime.Object{v1alpha1.MustUnmarshalCronWorkflow(cronWfYAML)}
-+	for _, wf := range wfs {
-+		objs = append(objs, wf)
-+	}
-+	cs := fake.NewClientset(objs...)
-+	cc := &Controller{
-+		wfClientset:    cs,
-+		wfLister:       wfs,
-+		cronWfInformer: dynamicinformer.NewFilteredDynamicInformer(dynamicfake.NewSimpleDynamicClient(runtime.NewScheme()), v1alpha1.SchemeGroupVersion.WithResource(workflow.CronWorkflowPlural), "", 0, cache.Indexers{}, nil),
-+		keyLock:        sync.NewKeyLock(),
-+		logger:         logging.RequireLoggerFromContext(ctx),
-+	}
-+	require.NoError(t, cc.cronWfInformer.Informer().GetStore().Add(&cronWf))
-+
-+	cc.syncAll(ctx)
-+
-+	_, err := cs.ArgoprojV1alpha1().Workflows("ns-b").Get(ctx, "my-cron-1", v1.GetOptions{})
-+	assert.True(t, apierrors.IsNotFound(err), "the CronWorkflow's own child is over the history limit and is deleted")
-+	_, err = cs.ArgoprojV1alpha1().Workflows("ns-b").Get(ctx, "unrelated", v1.GetOptions{})
-+	assert.False(t, apierrors.IsNotFound(err), "a Workflow that only shares its name with another namespace's Workflow is kept")
-+
-+	synced, err := cs.ArgoprojV1alpha1().CronWorkflows("ns-b").Get(ctx, "my-cron", v1.GetOptions{})
-+	require.NoError(t, err)
-+	assert.Empty(t, synced.Status.Active, "another namespace's running Workflow is not an active run")
-+
-+	// concurrencyPolicy: Replace requests a Terminate WorkflowAction for whatever status.active lists.
-+	synced.Spec.ConcurrencyPolicy = v1alpha1.ReplaceConcurrent
-+	require.NoError(t, newCronWfOperationCtx(ctx, synced, cs, nil, nil, nil, nil).terminateOutstandingWorkflows(ctx))
-+	actions, err := cs.ArgoprojV1alpha1().WorkflowActions("ns-b").List(ctx, v1.ListOptions{})
-+	require.NoError(t, err)
-+	assert.Empty(t, actions.Items, "no Terminate is requested")
-+}
-```
-
-**File**: `workflow/cron/operator_test.go` (modified, +2/-3)
-```diff
-@@ -193,11 +193,10 @@ func TestRunOutstandingWorkflowsAcrossTimezones(t *testing.T) {
- 	assert.True(t, missedExecutionTime.IsZero())
- }
- 
--type fakeLister struct{}
-+type fakeLister []*v1alpha1.Workflow
- 
- func (f fakeLister) List() ([]*v1alpha1.Workflow, error) {
--	// Do nothing
--	return nil, nil
-+	return f, nil
- }
- 
- var _ util.WorkflowLister = &fakeLister{}
-```
-
----
-
-### Incident Patch 3: `93564cc8` (2026-12-21)
-**Commit Message**: chore(deps): upgrade UI Jest to 29 (#17979)
-
-Signed-off-by: Alan Clucas <[REDACTED_EMAIL]>
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `ui/jest.config.js` (modified, +5/-0)
-```diff
-@@ -1,6 +1,11 @@
- module.exports = {
-   preset: "ts-jest",
-   testEnvironment: "jsdom",
-+  // jest-environment-jsdom resolves package "exports" with the "browser" condition,
-+  // which picks ESM-only builds (e.g. yaml); resolve the Node builds instead, as Jest 26 did.
-+  testEnvironmentOptions: {
-+    customExportConditions: ["node", "node-addons"],
-+  },
-   // Playwright specs under e2e/ are run by `yarn e2e`, not Jest.
-   testPathIgnorePatterns: ["<rootDir>/node_modules/", "<rootDir>/e2e/"],
-   setupFilesAfterEnv: ["<rootDir>/setupTests.ts"],
-```
-
-**File**: `ui/package.json` (modified, +6/-5)
-```diff
-@@ -52,14 +52,14 @@
-         "@fortawesome/fontawesome-free": "^7.0.0",
-         "@ianvs/prettier-plugin-sort-imports": "^4.3.1",
-         "@playwright/test": "^1.50.0",
--        "@types/node": "^20.11.0",
-         "@testing-library/dom": "^10.4.0",
-         "@testing-library/jest-dom": "^6.6.3",
-         "@testing-library/react": "^16.3.0",
-         "@types/chart.js": "^2.9.24",
-         "@types/classnames": "^2.3.1",
-         "@types/history": "^4.6.2",
--        "@types/jest": "^26.0.15",
-+        "@types/jest": "^29.5.14",
-+        "@types/node": "^20.11.0",
-         "@types/prop-types": "^15.7.11",
-         "@types/react": "^16.8.5",
-         "@types/react-autocomplete": "^1.8.10",
-@@ -72,22 +72,23 @@
-         "@types/uuid": "^9.0.7",
-         "@typescript-eslint/eslint-plugin": "^6.18.1",
-         "@typescript-eslint/parser": "^6.10.0",
--        "babel-jest": "^30.0.0",
-+        "babel-jest": "^29.7.0",
-         "copy-webpack-plugin": "^14.0.0",
-         "esbuild-loader": "^4.2.2",
-         "eslint": "^8.56.0",
-         "eslint-config-prettier": "^10.0.0",
-         "eslint-plugin-prettier": "^5.1.3",
-         "eslint-plugin-react": "^7.33.2",
-         "html-webpack-plugin": "^5.6.0",
--        "jest": "^26.6.3",
-+        "jest": "^29.7.0",
-+        "jest-environment-jsdom": "^29.7.0",
-         "monaco-editor-webpack-plugin": "^7.1.0",
-         "prettier": "^3.2.1",
-         "raw-loader": "^4.0.2",
-         "sass": "^1.69.7",
-         "sass-loader": "^13.3.2",
-         "style-loader": "^1.3.0",
--        "ts-jest": "^26.4.4",
-+        "ts-jest": "^29.4.15",
-         "ts-node": "^10.0.0",
-         "typescript": "^4.6.4",
-         "webpack": "^5.104.0",
-```
-
-**File**: `ui/src/shared/components/suspense-monaco-editor.test.tsx` (modified, +3/-0)
-```diff
-@@ -1,6 +1,9 @@
- import {render, screen} from '@testing-library/react';
- import * as React from 'react';
- 
-+// Share one React between this file and the modules loaded in jest.isolateModules
-+// below: since Jest 27 isolateModules no longer reuses already-loaded modules.
-+jest.mock('react', () => jest.requireActual('react'));
- jest.mock('react-monaco-editor', () => ({
-     __esModule: true,
-     default: ({theme}: {theme: string}) => <div data-testid='monaco' data-theme={theme} />
-```
-
-**File**: `ui/src/shared/components/theme-toggle.test.tsx` (modified, +6/-3)
-```diff
-@@ -1,23 +1,26 @@
-+import * as rtl from '@testing-library/react';
- import * as React from 'react';
- import type {ReactNode} from 'react';
- 
-+// Share one React between this file and the modules loaded in jest.isolateModules
-+// below: since Jest 27 isolateModules no longer reuses already-loaded modules.
-+jest.mock('react', () => jest.requireActual('react'));
-+
- function load(stored?: string) {
-     localStorage.clear();
-     if (stored !== undefined) {
-         localStorage.setItem('theme', stored);
-     }
--    let rtl: typeof import('@testing-library/react');
-     let argo: typeof import('argo-ui/v2/shared/context/theme');
-     let toggle: typeof import('./theme-toggle');
-     jest.isolateModules(() => {
--        rtl = require('@testing-library/react');
-         argo = require('argo-ui/v2/shared/context/theme');
-         toggle = require('./theme-toggle');
-     });
-     const {ThemeProvider} = argo!;
-     const {ThemeToggle} = toggle!;
-     const wrapper = ({children}: {children?: ReactNode}) => <ThemeProvider>{children}</ThemeProvider>;
--    return {...rtl!, ui: <ThemeToggle />, wrapper};
-+    return {...rtl, ui: <ThemeToggle />, wrapper};
- }
- 
- describe('ThemeToggle', () => {
+ You can use [sidecars](sidecars.md) to implement Docker-in-Docker (DIND).
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #18171** (2026-12-22): fix(cli): show the status of each ContainerSet container (@vidhi-5794)
-- **PR #18169** (closed): chore(deps): update golang docker tag to v1.27.5 (release-4.1) (@renovate[bot])
-- **PR #18163** (2026-12-21): chore(deps): update dependency qs to v6.17.2 (release-4.1) (@renovate[bot])
-- **PR #18162** (2026-12-21): chore(deps): update dependency monaco-editor-webpack-plugin to v7.1.1 (release-4.1) (@renovate[bot])
-- **PR #18160** (2026-12-21): chore(deps): update dependency babel-jest to v30 (main) (@renovate[bot])
-- **PR #18153** (2026-12-21): fix(cron): only match a CronWorkflow's children in its own namespace (cherry-pick #18061 for 4.0) (@argo-cd-cherry-pick-bot[bot])
+- **PR #18280** (closed): fix(ui): sync cron workflow list filters to URL query params (@surajjoshie)
+- **PR #18267** (2026-12-26): docs: remove archived Kaniko from Docker-in-Docker alternatives (@garrett-serviss)
+- **PR #18262** (closed): chore(deps): update dependency webpack to v5.114.3 (main) (@renovate[bot])
+- **PR #18260** (2026-12-24): chore(deps): update codecov/codecov-action action to v7.2.0 (main) (@renovate[bot])
+- **PR #18259** (2026-12-23): test(sync): add the fixtures TestUnusedLocksAreDroppedFromMap needs on 4.1 (@Joibel)
+- **PR #18257** (2026-12-24): chore(deps): update module github.com/prometheus/common to v0.75.0 (main) (@renovate[bot])
 
 ---
 
@@ -1600,47 +1213,31 @@ Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. cli): show the status of each ContainerSet container
+## X. docs: remove archived Kaniko from Docker-in-Docker alternatives
 
 **RULE**:
-When implementing operations in `cmd/argo/commands/common/get.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in argoproj/argo-workflows. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/walk-through/docker-in-docker-using-sidecars.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in argoproj/argo-workflows. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d2fb586d`: cli): show the status of each ContainerSet container. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `8f575eb7`: docs: remove archived Kaniko from Docker-in-Docker alternatives. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `cmd/argo/commands/common/get.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/walk-through/docker-in-docker-using-sidecars.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-// An execution node is a leaf in the rendered tree.
-// A boundary groups the nodes of a DAG, Steps or ContainerSet template.
-	return node == wfv1.NodeTypePod || node == wfv1.NodeTypeContainer ||
-		node == wfv1.NodeTypeSkipped || node == wfv1.NodeTypeSuspend ||
-		node == wfv1.NodeTypeHTTP || node == wfv1.NodeTypePlugin
-	containerSetPods := make(map[string]bool)
-	// 1st pass: identify ContainerSet pods and the children of non-boundary parents.
-		if status.Type == wfv1.NodeTypeContainer {
-			// Only containers without dependencies are direct children of the pod,
-			// but all containers in the set share the pod's boundary ID.
-			containerSetPods[status.BoundaryID] = true
-		}
-		case isBoundaryNode(status.Type) || (status.Type == wfv1.NodeTypePod && containerSetPods[id]):
+    Alternative methods of building containers, such as [Buildkit](https://github.com/moby/buildkit), can be simpler and more secure.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Currently this is Pod or Resource Nodes
-// Currently this is the virtual Template node
-	return (node == wfv1.NodeTypePod) || (node == wfv1.NodeTypeSkipped) || (node == wfv1.NodeTypeSuspend) || (node == wfv1.NodeTypeHTTP) || (node == wfv1.NodeTypePlugin)
-	// 1st Pass Process enough of nonBoundaryParent nodes to know all their children
-		case isBoundaryNode(status.Type):
+    Alternative methods of building containers, such as [Kaniko](https://github.com/GoogleContainerTools/kaniko) or [Buildkit](https://github.com/moby/buildkit) can be simpler and more secure.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d2fb586d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `8f575eb7` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

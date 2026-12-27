@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-27T14:17:42.112Z",
+  "last_updated": "2026-12-27T14:40:26.388Z",
   "total_verified_learnings": 9428,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 41634,
+  "total_items": 41640,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -212405,8 +212405,8 @@
       "slug": "argoproj-argo-workflows",
       "platform": "github",
       "source_url": "https://github.com/argoproj/argo-workflows",
-      "source_version": "c77d93ca",
-      "content_hash": "6fa4961b528e5926be28ac074873791a94ec5b45ec3ce6ec3c396bff664ca3c1",
+      "source_version": "8f575eb7",
+      "content_hash": "3a3aac2fb861782c2f47a0aecd00f6769fb460de2344349e770d406bc6fb2428",
       "dossier_path": "07_PROJECT_LEARNING/argoproj-argo-workflows-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/argoproj-argo-workflows-learnings.md",
       "promoted_rules": [
@@ -212559,6 +212559,11 @@
           "number": 15785,
           "title": "label artifact GC pods with the instance ID label key",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16166,
+          "title": "remove archived Kaniko from Docker-in-Docker alternatives",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -212566,7 +212571,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-24T17:47:48.916Z",
+      "verified_at": "2026-12-27T14:39:24.842Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -212620,10 +212625,10 @@
       "relative_path": "08_VERIFICATION/argoproj-argo-workflows-verification-protocol-empirical-defect-shield-for-argopr.md",
       "title": "Verification Protocol: Empirical Defect Shield for argoproj/argo-workflows",
       "repository": "argoproj/argo-workflows",
-      "source_version": "c77d93ca",
-      "content_hash": "f9510cd7f1caca97fe49a71e4660400572732e3210b3bc6e7072d1575b8776b8",
+      "source_version": "8f575eb7",
+      "content_hash": "4e3ffd03f41c16c16f5b0fb4f73600c44ba0afb18b4780a9aeee74e5cccbc919",
       "domain_letter": "K",
-      "persisted_at": "2026-12-24T17:47:50.487Z"
+      "persisted_at": "2026-12-27T14:39:26.963Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-psrben-visionhope-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-psrben-visionhope-learnings-core-invariants",
@@ -212669,9 +212674,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for argoproj-argo-workflows-learnings",
       "repository": "argoproj-argo-workflows-learnings",
       "source_version": "HEAD",
-      "content_hash": "5f3c0a2b159630d37ca232355357be7a2c38777108646131e74e8962a1fb834b",
+      "content_hash": "7c0d5ea11b2e46058d2e15230bd31d05654fbcd900f7f646c99d0a8dd369f276",
       "domain_letter": "K",
-      "persisted_at": "2026-12-24T17:48:01.041Z"
+      "persisted_at": "2026-12-27T14:40:23.305Z"
     },
     "learn-huggingface-ista-daslab-qwen3-8-flash-next-gsq-rco-coder-gguf": {
       "learning_id": "learn-huggingface-ista-daslab-qwen3-8-flash-next-gsq-rco-coder-gguf",
@@ -239753,8 +239758,8 @@
       "slug": "nucleoidai-nucleoid",
       "platform": "github",
       "source_url": "https://github.com/NucleoidAI/Nucleoid",
-      "source_version": "1004cbb2",
-      "content_hash": "c097b3feb7c060e74a2b54a828e428e7e53bf35b340a509d35d1329b7e2dcea2",
+      "source_version": "041489de",
+      "content_hash": "ad4cbfd897ed25433617c7301ed75e2bd38f26bd67c5d862613bf8288a89a6f3",
       "dossier_path": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "promoted_rules": [
@@ -240827,6 +240832,11 @@
           "number": 16147,
           "title": "Add ARC dataset for puzzle f2829549",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16168,
+          "title": "Add ARC dataset for puzzle 94f9d214",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -240834,7 +240844,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-27T11:08:09.060Z",
+      "verified_at": "2026-12-27T14:39:31.791Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -240888,10 +240898,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "6cb57bba",
-      "content_hash": "3c8763bee62e847c86389b189daabd79aa225bb05a1b89f5a1304165c313e772",
+      "source_version": "041489de",
+      "content_hash": "20ddad49acce14845bba3be3365f2e5566a040e4364148fe62b7f841de33b224",
       "domain_letter": "K",
-      "persisted_at": "2026-12-27T12:41:19.069Z"
+      "persisted_at": "2026-12-27T14:39:34.356Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -242499,7 +242509,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/argmaxinc/whisperkit-coreml",
       "source_version": "hf-argmaxinc-whisperkit-coreml",
-      "content_hash": "8199470be6dbb0db6025f5cc96b9b6f36e410cbfb6848e076fd38445d3346c49",
+      "content_hash": "c4bf0f83b299ba2f412d1f0b2966c4a7f279099e5cd0a04106a17a81f93890f3",
       "dossier_path": "07_PROJECT_LEARNING/hf-argmaxinc-whisperkit-coreml-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-argmaxinc-whisperkit-coreml-learnings.md",
       "promoted_rules": [],
@@ -242508,7 +242518,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-24T17:33:33.708Z",
+      "verified_at": "2026-12-27T14:39:13.764Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -242525,9 +242535,9 @@
       "title": "Research & Knowledge Intelligence: argmaxinc/whisperkit-coreml Core Invariants",
       "repository": "argmaxinc/whisperkit-coreml",
       "source_version": "hf-argmaxinc-whisperkit-coreml",
-      "content_hash": "d2f093cc2de6446d5bf603ef78bfe2d0fe897c808a90dafa5d686a6853cc1aa7",
+      "content_hash": "85832203eb77d48b297c6fb91a7f38f4038c6c973905232c997d50e4dcea2706",
       "domain_letter": "D",
-      "persisted_at": "2026-12-24T17:33:34.860Z"
+      "persisted_at": "2026-12-27T14:39:14.847Z"
     },
     "candidate_directive-clean-up-json-enumerator-source-logging-for-per-source-debug": {
       "item_id": "candidate_directive-clean-up-json-enumerator-source-logging-for-per-source-debug",
@@ -242573,9 +242583,9 @@
       "title": "Research & Knowledge Intelligence: hf-argmaxinc-whisperkit-coreml-learnings Core Invariants",
       "repository": "hf-argmaxinc-whisperkit-coreml-learnings",
       "source_version": "HEAD",
-      "content_hash": "356545071e11324768a6852b6d15029df3f11905b71ea44987977993b26dfcb7",
+      "content_hash": "92b5a602c4ddc593356dd20f42dd6c26eeada201d4b7493528db1243145d67cb",
       "domain_letter": "D",
-      "persisted_at": "2026-12-24T17:33:56.660Z"
+      "persisted_at": "2026-12-27T14:39:38.302Z"
     },
     "domain_intelligence-architecture-intelligence-nucleoidai-nucleoid-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-nucleoidai-nucleoid-learnings-core-invariants",
@@ -243178,10 +243188,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "1004cbb2",
-      "content_hash": "7141a4ef05f9a986899f64c9376927a25b7320bb6cca6f2ff2da419af1c7bfe4",
+      "source_version": "041489de",
+      "content_hash": "d42956d6473811f45a2c0bd16ae5c7a2e11af01f2ecc6a23f704c2da42829a1f",
       "domain_letter": "H",
-      "persisted_at": "2026-12-27T11:08:10.673Z"
+      "persisted_at": "2026-12-27T14:39:33.523Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian",
@@ -252073,9 +252083,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for ytsaurus-ytsaurus-learnings",
       "repository": "ytsaurus-ytsaurus-learnings",
       "source_version": "HEAD",
-      "content_hash": "87b694a7c55e34b28e2bf34cc3d2162ec70e02c822b1c731ab64ff880e819fbc",
+      "content_hash": "bf2d3171ec6f209e7a7df0a49059ceb7593ca27d96333df2679b7a6b67a79e06",
       "domain_letter": "K",
-      "persisted_at": "2026-12-26T03:39:34.350Z"
+      "persisted_at": "2026-12-27T14:40:26.388Z"
     },
     "learn-huggingface-sc117-qwen3-8-flash-next-gsq-rco-abliterated-gguf": {
       "learning_id": "learn-huggingface-sc117-qwen3-8-flash-next-gsq-rco-abliterated-gguf",
@@ -276692,9 +276702,9 @@
       "title": "Technical Construction Intelligence: ytsaurus-ytsaurus-learnings Core Invariants",
       "repository": "ytsaurus-ytsaurus-learnings",
       "source_version": "HEAD",
-      "content_hash": "f6a93883081290c428c4bb6a81ba4bbef8eb1f56a28f3e5084c4e257d44de856",
+      "content_hash": "bbb7e47298879fcc89f713aa338e778e2a01d5b516a644fd8a86dc10352651b3",
       "domain_letter": "H",
-      "persisted_at": "2026-12-26T03:39:33.911Z"
+      "persisted_at": "2026-12-27T14:40:25.920Z"
     },
     "rule-8701": {
       "learning_id": "rule-8701",
@@ -354995,10 +355005,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-argoproj-argo-workflows-architecture-intelligence-argoproj-argo-workflows-core-i.md",
       "title": "Architecture Intelligence: argoproj/argo-workflows Core Invariants",
       "repository": "argoproj/argo-workflows",
-      "source_version": "d2fb586d",
-      "content_hash": "dbf893531d789e2e4b5454a084f38df7915b4607dd34cfefca95be76934a32f4",
+      "source_version": "8f575eb7",
+      "content_hash": "80db08501f8af3446a1517b391fc7b18f10c49a17e97d633a08144c54bdb03a4",
       "domain_letter": "G",
-      "persisted_at": "2026-12-22T04:08:32.648Z"
+      "persisted_at": "2026-12-27T14:39:26.447Z"
     },
     "candidate_directive-resource-ignore-unspecified-container-timestamps": {
       "item_id": "candidate_directive-resource-ignore-unspecified-container-timestamps",
@@ -355020,9 +355030,9 @@
       "title": "Architecture Intelligence: argoproj-argo-workflows-learnings Core Invariants",
       "repository": "argoproj-argo-workflows-learnings",
       "source_version": "HEAD",
-      "content_hash": "8a9c65abfadd86fa59f986ebc7afab2fb7c80f9ccbf04d9c4b1b0a463b936808",
+      "content_hash": "a3cfd64fdebb11d17cda92e434cb59e7457dd48c9ae2b9eac9058b5b813f8ed1",
       "domain_letter": "G",
-      "persisted_at": "2026-12-22T04:08:39.179Z"
+      "persisted_at": "2026-12-27T14:40:22.832Z"
     },
     "rule-10064": {
       "learning_id": "rule-10064",
@@ -376515,10 +376525,10 @@
       "relative_path": "12_DECISIONS/ADR-nucleoidai-nucleoid-adr-subsystem-boundary-modular-decoupling-in-nucleoidai-nucl.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "6cb57bba",
-      "content_hash": "f1461f95699f2d653aac1d134b9317d5ce9ae09aee234dd19069088a331d36ec",
+      "source_version": "041489de",
+      "content_hash": "c421d25f8d3a3c749db8a3a088fe1964859f65f2997ac12897742662046b2c3b",
       "domain_letter": "H",
-      "persisted_at": "2026-12-27T12:41:18.648Z"
+      "persisted_at": "2026-12-27T14:39:33.977Z"
     },
     "rule-10593": {
       "learning_id": "rule-10593",
@@ -586750,6 +586760,82 @@
       "content_hash": "94574657d16d4ea6cbf4061ea4eec20ff9c337e2e3168b1a1c66199f1f7d02aa",
       "domain_letter": "G",
       "persisted_at": "2026-12-27T13:43:49.196Z"
+    },
+    "rule-16166": {
+      "learning_id": "rule-16166",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16166,
+      "title": "remove archived Kaniko from Docker-in-Docker alternatives",
+      "source_url": "https://github.com/argoproj/argo-workflows",
+      "source_version": "8f575eb7",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-27T14:39:24.842Z"
+    },
+    "candidate_directive-remove-archived-kaniko-from-docker-in-docker-alternatives": {
+      "item_id": "candidate_directive-remove-archived-kaniko-from-docker-in-docker-alternatives",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-FEHD-remove-archived-kaniko-from-docker-in-docker-alternatives.md",
+      "title": "remove archived Kaniko from Docker-in-Docker alternatives",
+      "repository": "argoproj/argo-workflows",
+      "source_version": "8f575eb7",
+      "content_hash": "8afb9ada23a7f30ed8cab5b95ffa3f02100b00be34f7c797717e67f1696a5d94",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-27T14:39:25.970Z"
+    },
+    "rule-16168": {
+      "learning_id": "rule-16168",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16168,
+      "title": "Add ARC dataset for puzzle 94f9d214",
+      "source_url": "https://github.com/NucleoidAI/Nucleoid",
+      "source_version": "041489de",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-27T14:39:31.791Z"
+    },
+    "candidate_directive-add-arc-dataset-for-puzzle-94f9d214": {
+      "item_id": "candidate_directive-add-arc-dataset-for-puzzle-94f9d214",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-FJX8-add-arc-dataset-for-puzzle-94f9d214.md",
+      "title": "Add ARC dataset for puzzle 94f9d214",
+      "repository": "NucleoidAI/Nucleoid",
+      "source_version": "041489de",
+      "content_hash": "a622d60e9d1078dfe070b1fa5984f2832cce768cb838c70319147287bc78c582",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-27T14:39:33.022Z"
+    },
+    "candidate_directive-docs-remove-archived-kaniko-from-docker-in-docker-alternatives": {
+      "item_id": "candidate_directive-docs-remove-archived-kaniko-from-docker-in-docker-alternatives",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-GLY5-docs-remove-archived-kaniko-from-docker-in-docker-alternatives.md",
+      "title": "docs: remove archived Kaniko from Docker-in-Docker alternatives",
+      "repository": "argoproj-argo-workflows-learnings",
+      "source_version": "HEAD",
+      "content_hash": "4adff0ddcf77e3b1cbc951100314382ce6a8f884f303c33d2136ba7f4740f019",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-27T14:40:22.302Z"
+    },
+    "candidate_directive-shallow-merge-maximum-uncompressed-block-size": {
+      "item_id": "candidate_directive-shallow-merge-maximum-uncompressed-block-size",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-GOC2-shallow-merge-maximum-uncompressed-block-size.md",
+      "title": "shallow merge maximum uncompressed block size",
+      "repository": "ytsaurus-ytsaurus-learnings",
+      "source_version": "HEAD",
+      "content_hash": "c2003d14ca5b0853d406d09b6efa233ba5e46a8fda8a03d241ad5e1657a3e6d7",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-27T14:40:25.394Z"
     }
   },
   "ai-builder-brain": {

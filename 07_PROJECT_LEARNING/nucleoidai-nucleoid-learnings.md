@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source**: github ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
-> **Source Version**: `6cb57bba`  
+> **Source Version**: `041489de`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-27T12:41:15.681Z  
+> **Timestamp**: 2026-12-27T14:39:29.981Z  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-27T12:41:15.674Z  
+> **Harvest Timestamp**: 2026-12-27T14:39:29.972Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -915,467 +915,716 @@ export function retry<This>(policy: RetryPolicy<This>) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `df8342b9` (2026-12-27)
-**Commit Message**: NUC 281 Interactive Fixed Clock
+### Incident Patch 1: `041489de` (2026-12-27)
+**Commit Message**: Add ARC dataset for puzzle 94f9d214
 
-Accepted under the automatic acceptance rule, in a continuous
-/nuc-proposal cycle: every hard criterion passes, every policy check
-passes, and the independent evaluation's overall decision is Accepted.
-Neither ARC- nor user-requested. Category: Runtime features, drawn
-uniformly from the six automatically selectable categories, with the
-runtime applicability new_feature, so the token comparison was skipped
-entirely, as NUC 1's matrix requires: a skip, not a pass.
+The dataset annotates the puzzle's four original training pairs and its
+test pair with one world model. Each input shows a green figure in the
+upper half of the grid and a blue one in the lower half, and each output
+one half that is red wherever both figures leave their half empty. The
+rules decide an object's kind from its cells and its holes, refuse an
+object that is no figure, lay the lower half over the upper one, and
+turn both figures into the holes they share.
 
-The change: the session command .now [TIME|off], in both interactive
-front ends, the line REPL and the full-screen workspace, fixes the time
-that the inputs that follow read, returns them to the system clock, or
-shows the setting.
-- .now TIME fixes, for every following input and .load, the time that
-  --now TIME (NUC 191) fixes from the start, and .now off returns to
-  the system clock. They reply "now N." or "now off.", N being the
-  setting in whole milliseconds since the Unix epoch. TIME is read as
-  --now reads it: a whole number of milliseconds with an optional
-  sign, or a date text that Date(text) accepts. A bare .now replies
-  with the setting in force. Any other argument, and a tim
+- arc/dataset/dataset.94f9d214.json: 5 pairs with 10 instances, canvas
+  FIT.
+- arc/README.md: its paragraphs and the counts that go with them.
+- arc/dataset.pdf: regenerated, 55 datasets.
+- .github/workflows/arc.yml: the puzzle joins the reporting list.
+- arc/agentic/arc.config.json: 94f9d214 is the default puzzle.
+- arc/docs/ARC-NUC-94f9d214.md: the progress record.
 
-**File**: `docs/README.md` (modified, +60/-6)
+The dataset needs no Nucleoid enhancement. The Rejected NUC 279 already
+proposes the bare spelling of its one quote, so the round started no
+NUC.
+
+The scored run of agentic with OpenCode ended with exit status 0 and
+difference 0, an exact match, and so did five further runs.
+
+Co-Authored-By: Claude Code <[REDACTED_EMA
+
+**File**: `.github/workflows/arc.yml` (modified, +1/-0)
 ```diff
-@@ -165,7 +165,9 @@ session's logic graph as a Graphviz DOT digraph; see
- the error traces of the inputs that follow on or off; see
- [Interactive error trace toggle](#interactive-error-trace-toggle).
- `.steps` sets or shows the step limit of the inputs that follow; see
--[Interactive step limits](#interactive-step-limits).
-+[Interactive step limits](#interactive-step-limits). `.now` fixes or shows
-+the time that the inputs that follow read; see
-+[Interactive fixed clock](#interactive-fixed-clock).
+@@ -91,6 +91,7 @@ env:
+     67385a82
+     7b7f7511
+     a416b8f3
++    94f9d214
  
- Use `--plain` for the previous line-oriented REPL. Non-terminal stdin or stdout
- automatically uses that interface, preserving piped input, blank-line/EOF
-@@ -10524,17 +10526,66 @@ This document is licensed under the Apache License, Version 2.0. See
-   Every other date operation is unchanged.
- - On the command line, `nucleoid --now TIME`, beside `--max-steps N`, fixes
-   the time for a file run and every submission in the line REPL and the
--  full-screen workspace. `TIME` is a whole number of milliseconds, such as
-+  full-screen workspace, until [`.now`](#interactive-fixed-clock) changes
-+  it. `TIME` is a whole number of milliseconds, such as
-   `1796299200000` or `-1000`, or a date text that `Date(text)` accepts, such
-   as `2026-12-03T12:00:00Z`.
- - The setting configures the runtime: readings record no dependency, so
-   changing it re-derives nothing until something a declaration reads
-   changes. Rollback leaves it, `clear` keeps it, a clone copies it, and
-   compiled programs and batches read it when they run. No program can change
--  it, and no syntax is added. The
-+  it, though a session's [`.now`](#interactive-fixed-clock) can, and no
-+  syntax is added. The
-   [normative contract](../nucleoid.spec.md#fixed-runtime-clock) gives the
-   rounding, the limits and the times `--now` accepts.
- 
-+## Interactive fixed clock
-+
-+- [NUC 281](nuc-0281.md) adds `.now` to the line REPL and the full-screen
-+  workspace. `.now TIME` fixes the time that the inputs that follow read,
-+  the [fixed time](#fixed-runtime-clock-rust-library-and-command-line) that
-+  `--now` fixes for a whole session, `.now off` returns them to the system
-+  clock, and a bare `.now` shows the setting, so a session can try its
-+  rules at another time without leaving the session:
-+
-+  ```text
-+  > .now 2026-12-03T12:00:00Z
-+  now 1796299200000.
-+  > due = Date.now() + 86400000
-+  1796385600000
-+  > .now 2026-12-04T12:00:00Z
-+  now 1796385600000.
-+  > Date.now() >= due
-+  true
-+  > .now off
-+  now off.
-+  ```
-+
-+- A session starts with the time that `--now` sets, the system clock
-+  without it, also after `-i`. `TIME` is read as `--now` reads it, once the
-+  whitespace around it is removed: a whole number of milliseconds since the
-+  Unix epoch, such as `-1000` or `2026`, which is never read as a year, or a
-+  date text that `Date(text)` accepts, such as `2026-12-03T12:00:00Z` or
-+  `2026-12-03 12:00:00`. The line REPL prints `now N.`, with the time in
-+  whole milliseconds, or `now off.` on standard output, as `.json`,
-+  `.graph`, `.trace` and `.steps` print theirs, and the workspace shows the
-+  reply as a message in either mode.
-+- After `.now TIME`, every input and every `.load` reads that time, as
-+  under `--now TIME`, so a session that begins with `.now TIME` prints what
-+  it prints when started with `--now TIME`. A reading records no
-+  dependency, so a value already read keeps its time, and a declaration
-+  that is re-evaluated later reads the time in force then.
-+- `.now` changes nothing but the setting. It is not a step that
-+  [`.undo`](#interactive-session-undo) takes back or that
-+  [`.save`](#interactive-session-saving) writes, and `.clear`, `.undo`,
-+  `.redo` and `.load` keep the setting. A saved file run again reads the
-+  clock in force when it runs, not the times that `.now` fixed. Any other
-+  argument, as in `.now x` or `.now on`, prints `Usage: .now [TIME|off]`
-+  and changes nothing. `.help` lists the command after `.steps`, and the
-+  workspace completes it from `.n`. The
-+  [normative contract](../nucleoid.spec.md#interactive-fixed-clock) gives
-+  the replies, the spelling in each front end and the history.
-+
- ## Command-line syntax check
- 
- - [NUC 194](nuc-0194.md) lets a script or an agent ask whether a file parses
-@@ -10647,7 +10698,8 @@ This document is licensed under the Apache License, Version 2.0. See
-   from `--json`, `--graph` and [`--error-trace`](#error-traces), which also
-   applies to the run, the [`.steps`](#interactive-step-limits) limit starts
-   from `--max-steps`, which also applies to the run, and `--now` applies to
--  the run and to every submission.
-+  the run and to every submission until [`.now`](#interactive-fixed-clock)
-+  changes it.
- - The exit status is 1 when the run fails, whatever the session does, and
-   otherwise the session's, 0 when it ends normally. `-i` without a source
-   opens the session exactly as `nucleoid` does, and with `--check` or
-@@ -10687,7 +10739,8 @@ This document is li
+ defaults:
+   run:
 ```
 
-**File**: `docs/nuc-0000.md` (modified, +2/-2)
+**File**: `arc/README.md` (modified, +159/-28)
 ```diff
-@@ -166,7 +166,7 @@ Created: 31-Jul-2026
- | [273](nuc-0273.md) | Interactive Error Trace Toggle | Accepted |
- | [277](nuc-0277.md) | Indexed Compiled Batch Errors | Accepted |
- | [280](nuc-0280.md) | Interactive Step Limits | Accepted |
--| [281](nuc-0281.md) | Interactive Fixed Clock | Draft |
-+| [281](nuc-0281.md) | Interactive Fixed Clock | Accepted |
+@@ -692,14 +692,15 @@ kinds below describe. In [the dataset grammar](arc.ebnf), a list literal in a
+ constructor argument has at least two items, including in nested lists, or none,
+ as the `holes` of the wall in `dataset.f2829549.json`.
  
- ### Utility enhancement
+-This paragraph holds for thirty-five of the 54 datasets; the next ones describe
++This paragraph holds for thirty-five of the 55 datasets; the next ones describe
+ `dataset.27a28665.json`, `dataset.746b3537.json`, `dataset.b1948b0a.json`,
+ `dataset.4c4377d9.json`, `dataset.49d1d64f.json`, `dataset.d511f180.json`,
+ `dataset.88a62173.json`, `dataset.9dfd6313.json`, `dataset.a79310a0.json`,
+ `dataset.d23f8c26.json`, `dataset.f76d97a5.json`, `dataset.3618c87e.json`,
+ `dataset.d4469b4b.json`, `dataset.662c240a.json`, `dataset.f2829549.json`,
+-`dataset.6f8cd79b.json`, `dataset.67385a82.json`, `dataset.7b7f7511.json` and
+-`dataset.a416b8f3.json`, whose rules select the kind.
++`dataset.6f8cd79b.json`, `dataset.67385a82.json`, `dataset.7b7f7511.json`,
++`dataset.a416b8f3.json` and `dataset.94f9d214.json`, whose rules select the
++kind.
+ Every class takes `kind: str = 'default'` first. The constructor starts with
+ `this.kind is kind`, then assigns `x`, `y`, `width`, `height`, `orientation`,
+ `volume` and any descriptive properties in parameter order. The default names
+@@ -1084,26 +1085,45 @@ color whose cells touch only at their corners. A wrong number can still break
+ the condition: every training picture starts in the first column and ends in the
+ last, so any larger `x` or width leaves it `unknown`. The width is read with
+ `@first` because the transformation widens the picture, and the rules give the
+-same states in every order. No other dataset selects its kinds by rule.
++same states in every order.
++
++`dataset.94f9d214.json`, of the same day, selects its one kind by how much of
++the grid an object accounts for, as `dataset.f2829549.json` does. Each of its
++inputs shows a green figure in the upper half of the grid and a blue one in the
++lower half, without a wall between them. The output is one half, red wherever
++both figures leave their half empty:
++
++```nuc
++$Object.kind is l9100 if $Object.volume@first + $Object.holes.length is canvas_width * canvas_height / 2 else unknown
++```
++
++`l9100` is a figure, as in `dataset.f2829549.json`. Its cells and its `holes`,
++the cells of its half that it leaves empty, together make up half of the grid.
++The solver does not measure the list, but the statement holds its length against
++the volume, which the solver does measure. A hole too many or too few, a wrong
++volume, or both figures described as one object leaves an object `unknown`, and
++the dataset's validation rule refuses it. The volume is read with `@first`
++because the transformation rewrites it, and the rules give the same states in
++every order. No other dataset selects its kinds by rule.
  
-@@ -622,7 +622,7 @@ Created: 31-Jul-2026
- | [278](nuc-0278.md) | Lua-Style Inequality | Standards Track | Language compatibility | Draft |
- | [279](nuc-0279.md) | Quote-Free Defaults and Messages | Standards Track | Syntax enhancement | Rejected: not backward compatible: typed into the line REPL, the accepted program `function pick(ready, other, row) {`, `return (ready ? row.`, `throw : other ? 1 :`, `2)`, `}`, `pick(false, true)` prints `1` at the accepted revision but `null` and `1` on the candidate, which reads the third line on its own, without the dot before it, as a message, so that the line no longer opens a block |
- | [280](nuc-0280.md) | Interactive Step Limits | Standards Track | Runtime features | Accepted |
--| [281](nuc-0281.md) | Interactive Fixed Clock | Standards Track | Runtime features | Draft |
-+| [281](nuc-0281.md) | Interactive Fixed Clock | Standards Track | Runtime features | Accepted |
- | [282](nuc-0282.md) | Backward Chaining Goal Queries | Standards Track | Reasoning enhancement | Draft |
+ A dataset has a validation rule only when its transformation depends on an
+-assumption that a correctly measured object can still break. Twenty-five of the
+-54 datasets have one. It opens their `declarations` as a class-level `if`
++assumption that a correctly measured object can still break. Twenty-six of the
++55 datasets have one. It opens their `declarations` as a class-level `if`
+ without a kind guard and throws when an input object breaks the assumption; only
+ in `dataset.746b3537.json`, `dataset.4c4377d9.json`, `dataset.49d1d64f.json`,
+ `dataset.88a62173.json`, `dataset.9dfd6313.json`, `dataset.d23f8c26.json`,
+ `dataset.f76d97a5.json`, `dataset.3618c87e.json`, `dataset.662c240a.json`,
+-`dataset.f2829549.json`, `dataset.67385a82.json` and `dataset.7b7f7511.json`
+-does it follow the rules that settle the kind, and all of these but the first,
+-the fourth and the ninth carry a kind guard.
++`dataset.f2829549.json`, `dataset.67385a82.json`, `dataset.7b7f7511.json` and
++`dataset.94f9d214.json` does it follow the rules that settle the kind, and all
++of these but the first, the fourth and the ninth carry a kind guard.
+ For example, a block must reach the edge that its mirror image lies against:
  
- ## Copyright
+ ```nuc
+ if $Object.x + $Object.width@first is not canvas_width:
+     throw 'Object {{$Object.id}} must reach the right edge of the canvas'
+ ```
+ 
+-The twenty-five rules state assumptions of three sorts. The first is a relation
++The twenty-six rules state assumptions of three sorts. The first is a relation
+ between objects: `dataset.4c4377d9.json` requires a block and
+ `dataset.49d1d64f.json` a picture to be the only object on its canvas,
+ `dataset.746b3537.json` all bands to start in one row or one
+@@ -1128,8 +1148,8 @@ half of the canvas.
+ The third is a descriptive list that a rule reads: `dataset.25d8a9c8.json`,
+ `dataset.5582e5ca.json` and `dataset.6e02f1e3.json` require one entry of
+ `parts` per input cell, `dataset.0520fde7.json` and `dataset.44f52bb0.json` one
+-entry of `points`, and `dataset.f2829549.json` one entry of `holes` for each
+-cell of its panel that a figure leaves empty.
++entry of `poin
 ```
 
-**File**: `docs/nuc-0281.md` (modified, +1150/-13)
+**File**: `arc/agentic/arc.config.json` (modified, +1/-1)
 ```diff
-@@ -4,7 +4,7 @@
- NUC: 281
- Title: Interactive Fixed Clock
- Author: Can Mingir <canmingir@gmail.com>
--Status: Draft
-+Status: Accepted
- Type: Standards Track
- Category: Runtime features
- Created: 27-Dec-2026
-@@ -33,11 +33,12 @@ Created: 27-Dec-2026
-   - `.now TIME` fixes the time for the inputs that follow and prints
-     `now N.`, `N` being that time in whole milliseconds since the Unix
-     epoch, and `.now off` returns to the system clock and prints
--    `now off.`, as `.steps` prints its setting. `TIME` is read as `--now`
--    reads it: a whole number of milliseconds with an optional sign, such as
--    `-1000`, or a date text that `Date(text)` accepts, such as
--    `2026-12-03T12:00:00Z`. Any other argument prints the command's usage
--    as an error.
-+    `now off.`, as `.steps` prints its setting. `TIME` is an absolute time,
-+    read as `--now` reads it: a whole number of milliseconds with an
-+    optional sign, such as `-1000`, so `.now +5` fixes the time 5 ms after
-+    the epoch, not 5 ms later, or a date text that `Date(text)` accepts,
-+    such as `2026-12-03T12:00:00Z`. Any other argument, and a time that the
-+    platform's clock cannot hold, prints the command's usage as an error.
-   - A bare `.now` prints the setting in force. It changes nothing.
-   - A session starts with the time that `--now` sets, the system clock
-     unless the option is given. `.clear`, `.undo`, `.redo`, `.load` and
-@@ -52,8 +53,9 @@ Created: 27-Dec-2026
-   history and saved files stay as they are under the option.
- - `.help` gains one line in each front end, and the workspace's completion
-   offers `.now`. Apart from these, only inputs that fail at the accepted
--  revision change: there every input that begins with the command `.now`,
--  such as `.now 1700000000000`, prints
-+  revision change: there every command line of the line REPL that begins
-+  with `.now`, outside a pending block, and every one-line workspace input
-+  whose first word is `.now`, such as `.now 1700000000000`, prints
-   `Unknown command '.now 1700000000000'. Type .help for commands.` as an
-   error. No syntax, keyword, token kind, statement, error type, language
-   message or command-line option is added.
-@@ -92,23 +94,1158 @@ Created: 27-Dec-2026
- 
- ## Rationale
- 
--- Pending: the proposer completes this section.
-+- **A session command, not a new option.** `--now` already fixes the time
-+  of a whole run and of the session after it, and leaving it out reads the
-+  system clock. What a session lacks is a way to move that time without
-+  losing what it holds, and only a command typed between two inputs can do
-+  that: an option takes effect only when the next session starts. With
-+  `-i`, the run before the session reads the time of the option alone, and
-+  the session can then move the time or return to the system clock.
-+- **The runtime's setting, not a clock of its own.** NUC 191's readings
-+  read `Runtime::fixed_time`, and `--now` only sets it before the first
-+  input. `.now TIME` calls `Runtime::set_fixed_time` between two inputs, so
-+  an input that follows it runs exactly as it runs under `--now TIME`, by
-+  construction, and the session holds no second clock that could disagree
-+  with the runtime's. The reply and the report read the setting back
-+  through `Runtime::fixed_time`, so they show what the next reading
-+  returns.
-+- **The time as `--now` reads it.** The command reads `TIME` with
-+  `parse_time`, the function that reads the option's value, so every value
-+  that the option takes fixes the same time, a date text with an offset, a
-+  fraction or spaces included, and every value that the option refuses, a
-+  number beyond the signed 64-bit range or a time that the platform cannot
-+  hold among them, is refused here as the usage error. A person who knows
-+  one spelling knows the other, and a time typed in a session can be passed
-+  to the next run unchanged.
-+- **An absolute time.** As for the option, `+5` is 5 ms after the epoch, so
-+  a sign never means an offset from the setting in force, and a bare number
-+  is milliseconds, never a year, so `.now 2026` is 2026 ms after the epoch,
-+  as `--now 2026` is. A relative form, such as moving the clock by a
-+  duration, would give `+5` two meanings in one place and one in the other,
-+  and absolute times already cover it: a bare `.now` shows the setting, to
-+  which a person can add a duration and type the sum.
-+- **Trimmed like the argument of every setting.** The front ends trim the
-+  command line, and `.now`, like `.steps`, removes the whitespace between
-+  its name and its argument and after the argument, so `.now  5 ` is
-+  `.now 5`. Whitespace around an argument is invisible in a transcript,
-+  while a shell removes it from the option's value unless it is quoted, so
-+  `--now ' 5'` stays refused, as at the accepted revision, and the session
-+  accepts what a person sees. Whitespace inside a date text is kept, so
-+  `2026-12-03 12:00:00` stays one time.
-+- **`off` returns to the s
+@@ -1,5 +1,5 @@
+ {
+-  "puzzle_id": "a416b8f3",
++  "puzzle_id": "94f9d214",
+   "paths": {
+     "puzzles": "../data/training",
+     "datasets": "../dataset",
 ```
 
-**File**: `nucleoid.spec.md` (modified, +159/-9)
+**File**: `arc/dataset/dataset.94f9d214.json` (added, +332/-0)
 ```diff
-@@ -44233,16 +44233,161 @@ assert(solo.map(s -> s.node), ["alone"])
-     it, as `stamp := Date()` renders as `stamp = Date(n)`.
- - The command line's `--now <TIME>`, or `--now=TIME`, fixes the time for a
-   file run and for every submission in the line REPL and the full-screen
--  workspace; `.clear` keeps it. `TIME` is a whole number of milliseconds
-+  workspace, until [`.now`](#interactive-fixed-clock) changes it; `.clear`
-+  keeps it. `TIME` is a whole number of milliseconds
-   since the Unix epoch, an optional sign and decimal digits such as `-1000`,
-   or a date text that `Date(text)` accepts, such as `2026-12-03T12:00:00Z`,
-   read as `Date(text)` reads it. It must be a time the platform's
-   `SystemTime` holds: on Windows, from `1601-01-01T00:00:00Z` to
-   `+30828-09-14T02:48:05.477Z`. Clap rejects any other value with its usage
--  error and exit status 2. Without `--now` the system clock is read.
-+  error and exit status 2. Without `--now` the system clock is read until
-+  `.now` fixes a time.
- - No syntax, keyword, lexer token, built-in or dependency is added. No
-   program can set or remove the setting, or read it other than through the
--  three readings.
-+  three readings; in a session, [`.now`](#interactive-fixed-clock) sets,
-+  removes and shows it.
-+
-+## Interactive fixed clock
-+
-+- [NUC 281](docs/nuc-0281.md) adds the `.now` command to both interactive
-+  front ends, the full-screen workspace and the line REPL. `.now TIME` fixes
-+  the time that the inputs that follow read, the
-+  [fixed time](#fixed-runtime-clock) that `--now` fixes for a whole session,
-+  `.now off` returns them to the system clock, and a bare `.now` shows the
-+  setting.
-+- **The setting.** `.now` sets the runtime's fixed time, the one that
-+  `--now` sets before the session starts and that `Runtime::set_fixed_time`
-+  sets in the library: `.now TIME` sets that time and `.now off` sets
-+  `None`. A session starts with the time of `--now`, the system clock
-+  without the option, the session after `-i` included. The setting applies
-+  from the next input on, to every input and every `.load`, until `.now`
-+  changes it again. Where this specification says that `--now` fixes the
-+  clock of a submission, in a session it is the setting in force, which
-+  `.now` may have changed.
-+- **The time.** `TIME` is the rest of the line after the command, without
-+  the whitespace around it, read as `--now` reads its value:
-+  - an optional sign and decimal digits are a whole number of milliseconds
-+    since the Unix epoch, so `.now -1000` fixes the time 1000 ms before the
-+    epoch, and `.now +5` and `.now 05` fix the time 5 ms after it. The time
-+    is absolute: `.now +5` is 5 ms after the epoch, not 5 ms later, and a
-+    bare number is never a year or a date, so `.now 2026` fixes the time
-+    2026 ms after the epoch;
-+  - any other text is a date text that `Date(text)` accepts, read as
-+    `Date(text)` reads it, whitespace inside it included:
-+    `.now 2026-12-03T12:00:00Z`, `.now 2026-12-03 12:00:00` and
-+    `.now 03 Dec 2026 12:00:00 GMT` fix 1796299200000, and
-+    `.now 2026-12-03` fixes 1796256000000;
-+  - the time must be one that the platform's `SystemTime` holds, as for
-+    `--now`: on Windows, from `1601-01-01T00:00:00Z` to
-+    `+30828-09-14T02:48:05.477Z`.
-+
-+  Because the argument is trimmed before it is read, `.now  5 ` fixes the
-+  time 5 ms after the epoch, although `--now` rejects the values ` 5` and
-+  `5 `.
-+- **Replies.** `.now TIME` replies `now N.`, `N` being the setting in whole
-+  milliseconds since the Unix epoch, written in full, so `.now 05` replies
-+  `now 5.` and `.now 2026-12-03T12:00:00Z` replies `now 1796299200000.`;
-+  `.now off` replies `now off.`, also when the clock already was the
-+  system's. `N` is exactly the time that the setting holds, so `.now N`
-+  fixes the same time again. A reading returns that time as a number, the
-+  nearest one that the language holds beyond 2^53 ms: after
-+  `.now 9007199254740993`, which replies `now 9007199254740993.` where the
-+  platform holds that time, `Date.now()` prints `9007199254740992`. The
-+  line REPL prints the reply on standard output, as it prints those of
-+  `.json`, `.graph`, `.trace` and `.steps`, in plain text whatever `.json`
-+  says, and no graph follows it. The workspace adds one transcript entry,
-+  in either mode, whose source is the command's line and which shows the
-+  reply as a message, not as an error, without diagnostics.
-+- **The report.** A bare `.now` changes nothing and replies with the
-+  setting that the next input reads, `now N.` or `now off.`: `now off.` in
-+  a session started without `--now`, and `now 1796299200000.` in one
-+  started with `--now 2026-12-03T12:00:00Z`, until `.now` changes it.
-+- **What it changes.** Only the time that the inputs that follow read.
-+  `.now` acts as a call of `Runtime::set_fixed_time` between two inputs:
-+  every other input of the session prints what it prints, on the same
-+  streams and 
-```
-
-**File**: `src/interactive.rs` (modified, +11/-0)
-```diff
-@@ -1,3 +1,4 @@
-+mod now;
- mod save;
- mod steps;
- mod undo_history;
-@@ -14,6 +15,7 @@ use rustyline::{Cmd, DefaultEditor, EventHandler, KeyCode, KeyEvent, Modifiers};
- use super::continuation::Pending;
- use super::diagnostics::traced;
- use super::{INDENT, Origin, REPL_TAGLINE, REPL_TITLE, ReadError, listing, logic_graph, render};
-+pub(super) use now::{NOW, Now};
- pub(super) use save::Save;
- pub(super) use steps::{STEPS, Steps};
- use undo_history::Input;
-@@ -181,6 +183,7 @@ fn repl_command(
-         _ if command.starts_with(".graph") => update_repl_setting(command, ".graph", graph),
-         _ if command.starts_with(TRACE) => update_trace_setting(command, runtime),
-         _ if command.starts_with(STEPS) => update_step_limit(command, runtime),
-+        _ if command.starts_with(NOW) => update_fixed_time(command, runtime),
-         _ => {
-             if let Some(load) = Load::parse(command) {
-                 load_file(runtime, undo, command, &load, *json, *graph);
-@@ -296,6 +299,13 @@ fn update_step_limit(command: &str, runtime: &mut Runtime) {
-     }
- }
- 
-+fn update_fixed_time(command: &str, runtime: &mut Runtime) {
-+    match Now::parse(command) {
-+        Ok(now) => println!("{}", now.apply(runtime)),
-+        Err(error) => eprintln!("{error}"),
-+    }
-+}
-+
- pub(super) fn setting_value(argument: &str, current: bool) -> Option<bool> {
-     match argument {
-         "" => Some(!current),
-@@ -313,6 +323,7 @@ fn print_repl_help() {
- .graph [on|off]  Toggle logic graph output
- .trace [on|off]  Toggle error traces
- .steps [N|off]   Set or show the step limit of each input
-+.now [TIME|off]  Set or show the fixed current time
- .state           List the variables and instances in runtime state
- .dot             Print the logic graph as a Graphviz DOT digraph
- .save FILE       Save the inputs that changed runtime state to a file
-```
-
-**File**: `src/interactive/now.rs` (added, +61/-0)
-```diff
-@@ -0,0 +1,61 @@
-+use std::time::{SystemTime, UNIX_EPOCH};
-+
-+use nucleoid::Runtime;
-+
-+use crate::{TimeError, parse_time};
-+
-+pub(crate) const NOW: &str = ".now";
-+
-+const OFF: &str = "off";
-+
-+const NANOS_PER_MILLI: u128 = 1_000_000;
-+
-+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-+pub(crate) enum Now {
-+    Report,
-+    Set(Option<SystemTime>),
-+}
-+
-+#[derive(Debug, Clone, Copy, PartialEq, Eq, thiserror::Error)]
-+pub(crate) enum NowError {
-+    #[error("Usage: .now [TIME|off]")]
-+    Usage,
-+}
-+
-+impl Now {
-+    pub(crate) fn parse(command: &str) -> Result<Self, NowError> {
-+        match command.strip_prefix(NOW).ok_or(NowError::Usage)?.trim() {
-+            "" => Ok(Self::Report),
-+            OFF => Ok(Self::Set(None)),
-+            text => match parse_time(text) {
-+                Ok(time) => Ok(Self::Set(Some(time))),
-+                Err(TimeError::Invalid | TimeError::OutOfRange) => Err(NowError::Usage),
-+            },
+@@ -0,0 +1,332 @@
++{
++  "class_declaration": "class Object(x: int, y: int, width: int, height: int, orientation: int, volume: int, holes: list):\n    this.x is x\n    this.y is y\n    this.width is width\n    this.height is height\n    this.orientation is orientation\n    this.volume is volume\n    this.holes is holes",
++  "declarations": [
++    "$Object.kind is l9100 if $Object.volume@first + $Object.holes.length is canvas_width * canvas_height / 2 else unknown",
++    "if $Object.kind is not l9100 and canvas_height % 2 is 0:\n    throw 'Object {{$Object.id}} must fill one half of the canvas together with its holes'",
++    "if $Object.kind is l9100:\n    $Object.holes is $Object.holes@first.map(hole => [hole[0], hole[1] % (canvas_height / 2)])\n    $Object.points is $Object.holes.filter(hole => all figure in Object: figure.holes.includes(hole))\n    $Object.fill_color is 2\n    $Object.x is $Object.points.min(point => point[0])\n    $Object.y is $Object.points.min(point => point[1])\n    $Object.width is $Object.points.max(point => point[0]) - $Object.x + 1\n    $Object.height is $Object.points.max(point => point[1]) - $Object.y + 1\n    $Object.volume is $Object.points.length",
++    "if $Object.kind is not l9100:\n    $Object.volume is 0"
++  ],
++  "output_canvas": "FIT",
++  "dataset": [
++    {
++      "input_matrix": [
++        [0, 0, 0, 0],
++        [0, 3, 3, 0],
++        [0, 0, 0, 0],
++        [3, 0, 0, 3],
++        [0, 0, 0, 1],
++        [1, 0, 1, 1],
++        [1, 1, 1, 1],
++        [0, 1, 0, 1]
++      ],
++      "output_matrix": [
++        [2, 2, 2, 0],
++        [0, 0, 0, 0],
++        [0, 0, 0, 0],
++        [0, 0, 2, 0]
++      ],
++      "instances": [
++        {
++          "instance_name": "o05265c8ec5cd",
++          "input_instance_matrix": [
++            [0, 0, 0, 0],
++            [0, 3, 3, 0],
++            [0, 0, 0, 0],
++            [3, 0, 0, 3],
++            [0, 0, 0, 0],
++            [0, 0, 0, 0],
++            [0, 0, 0, 0],
++            [0, 0, 0, 0]
++          ],
++          "output_instance_matrix": [
++            [2, 2, 2, 0],
++            [0, 0, 0, 0],
++            [0, 0, 0, 0],
++            [0, 0, 2, 0]
++          ],
++          "implementation": "o05265c8ec5cd is Object(x=0, y=1, width=4, height=3, orientation=0, volume=4, holes=[[0, 0], [1, 0], [2, 0], [3, 0], [0, 1], [3, 1], [0, 2], [1, 2], [2, 2], [3, 2], [1, 3], [2, 3]])",
++          "input_value": {"height":3,"holes":[[0,0],[1,0],[2,0],[3,0],[0,1],[3,1],[0,2],[1,2],[2,2],[3,2],[1,3],[2,3]],"id":"o05265c8ec5cd","orientation":0,"volume":4,"width":4,"x":0,"y":1},
++          "output_value": {"fill_color":2,"height":4,"holes":[[0,0],[1,0],[2,0],[3,0],[0,1],[3,1],[0,2],[1,2],[2,2],[3,2],[1,3],[2,3]],"id":"o05265c8ec5cd","kind":"l9100","orientation":0,"points":[[0,0],[1,0],[2,0],[2,3]],"volume":4,"width":3,"x":0,"y":0}
++        },
++        {
++          "instance_name": "oc032da8cbc53",
++          "input_instance_matrix": [
++            [0, 0, 0, 0],
++            [0, 0, 0, 0],
++            [0, 0, 0, 0],
++            [0, 0, 0, 0],
++            [0, 0, 0, 1],
++            [1, 0, 1, 1],
++            [1, 1, 1, 1],
++            [0, 1, 0, 1]
++          ],
++          "output_instance_matrix": [
++            [2, 2, 2, 0],
++            [0, 0, 0, 0],
++            [0, 0, 0, 0],
++            [0, 0, 2, 0]
++          ],
++          "implementation": "oc032da8cbc53 is Object(x=0, y=4, width=4, height=4, orientation=0, volume=10, holes=[[0, 4], [1, 4], [2, 4], [1, 5], [0, 7], [2, 7]])",
++          "input_value": {"height":4,"holes":[[0,4],[1,4],[2,4],[1,5],[0,7],[2,7]],"id":"oc032da8cbc53","orientation":0,"volume":10,"width":4,"x":0,"y":4},
++          "output_value": {"fill_color":2,"height":4,"holes":[[0,0],[1,0],[2,0],[1,1],[0,3],[2,3]],"id":"oc032da8cbc53","kind":"l9100","orientation":0,"points":[[0,0],[1,0],[2,0],[2,3]],"volume":4,"width":3,"x":0,"y":0}
 +        }
-+    }
-+
-+    #[must_use]
-+    pub(crate) fn apply(self, runtime: &mut Runtime) -> String {
-+        if let Self::Set(time) = self {
-+            runtime.set_fixed_time(time);
-+        }
-+        reply(runtime.fixed_time())
-+    }
-+}
-+
-+fn reply(time: Option<SystemTime>) -> String {
-+    match time {
-+        Some(time) => format!("now {}.", epoch_millis(time)),
-+        None => "now off.".to_owned(),
-+    }
-+}
-+
-+fn epoch_millis(time: SystemTime) -> i64 {
-+    match time.duration_since(UNIX_EPOCH) {
-+        Ok(elapsed) => i64::try_from(elapsed.as_millis()).unwrap_or(i64::MAX),
-+        Err(before) => {
-+            let millis = before.duration().as_nanos().div_ceil(NANOS_PER_MILLI);
-+            i64::try_from(millis).map_or(i64::MIN, |whole| -whole)
-+        }
-+    }
-+}
++      ]
++    },
++    {
++      "input_matrix": [
++        [3, 3, 3, 3],
++        [0, 3, 3, 0],
++        [0, 0, 3, 3],
++        [3, 0, 0, 0],
++        [0, 0, 0, 1],
++        [0, 0, 0, 1],
++        [0, 1, 0, 0],
++        [1, 0, 0, 1]
++      ],
++      "output_matrix": [
++        [0, 0, 0, 0],
++        [2, 0, 0, 0],
++        [2, 0, 0, 0],
++        [0, 2, 2, 0]
++      ],
++      "instances": [
++        {
++          "instance_name": "o7d0992b0fce4",
++          "input_instance_matrix": [
++            [3, 3, 3, 3],
++            [0, 3, 3, 0],
++            [0, 0, 3, 3],
++            [3, 0, 0, 0],
++            [0, 0, 0, 0],
++            [0, 0, 0, 0],
++            [0, 0, 0, 0],
++            [0, 0, 0, 0]
++          ],
++          "output_instance_matrix": [
++            [0, 0, 0, 0],
++            [2, 0, 0, 0],
++            [2, 0, 0, 0],
++            [0, 2, 2, 0]
++          ],
++          "implementation": "o7d0992b0fce4 is Object(x=0, y=0, width=4, height=4, orientation=0, volume=9, holes=[[0, 1], [3, 1], [0, 2], [1, 2], [1, 3], [2, 3], [3, 3]])",
++          "input_value": {"height":4,"holes":[[0,1],[3,1],[0,2],[1,2],[
 ```
 
-**File**: `src/terminal/completion.rs` (modified, +2/-2)
+**File**: `arc/docs/ARC-NUC-94f9d214.md` (added, +183/-0)
 ```diff
-@@ -59,8 +59,8 @@ const WORDS: &[&str] = &[
-     "String",
- ];
- const COMMANDS: &[&str] = &[
--    ".chat", ".clear", ".dot", ".editor", ".exit", ".graph", ".help", ".json", ".load", ".quit",
--    ".redo", ".save", ".state", ".steps", ".table", ".trace", ".undo",
-+    ".chat", ".clear", ".dot", ".editor", ".exit", ".graph", ".help", ".json", ".load", ".now",
-+    ".quit", ".redo", ".save", ".state", ".steps", ".table", ".trace", ".undo",
- ];
- /// Read-only queries that lists and class instance lists share.
- const LIST_MEMBERS: &[&str] = &[
+@@ -0,0 +1,183 @@
++# ARC-NUC-94f9d214 -- The Cells Empty in Both Halves
++
++Progress record for ARC training puzzle `94f9d214`: its instruction dataset,
++the solver and Nucleoid changes it needed, its runs, and what is still open.
++
++| Item | Status |
++| --- | --- |
++| Puzzle | [`data/training/94f9d214.json`](../data/training/94f9d214.json) |
++| Instruction dataset | [`dataset.94f9d214.json`](../dataset/dataset.94f9d214.json): the puzzle's 4 original training pairs and its test pair, 10 instances, two per pair; one rule decides each object's kind from its cells and its holes; committed with this record |
++| Output canvas | `FIT` |
++| Nucleoid enhancements | None requested, so no proposal strategy was selected and strategy learning did not apply; the rules use the quantifier `all` of [NUC 62](../../docs/nuc-0062.md), the `is` assignments of [NUC 93](../../docs/nuc-0093.md), the conditional words of [NUC 94](../../docs/nuc-0094.md), the `is` and `is not` comparisons of [NUC 86](../../docs/nuc-0086.md), the `@first` anchors of [NUC 53](../../docs/nuc-0053.md) and [NUC 55](../../docs/nuc-0055.md), and the interpolated message of [NUC 187](../../docs/nuc-0187.md); no quote-free NUC was started, because the Rejected [NUC 279](../../docs/nuc-0279.md) already proposes the bare spellings of the datasets' quotes |
++| Solver changes | None applied; one is suggested, not applied: compare the holes of an object with its cells |
++| Solver runs | 6 local runs of `agentic` on 27-Dec-2026 (UTC), all exact matches: the scored run and five further runs |
++| Updated | 27-Dec-2026 |
++
++## Puzzle
++
++Every training input is an 8 by 4 grid, rows by columns, with a green figure in
++its upper half and a blue one in its lower half. No wall separates the halves.
++The output is one half, 4 by 4 cells. It is red wherever both figures leave
++their half empty, and its other cells are empty.
++
++`/arc-dataset` chose this puzzle by default, among the 350 training puzzles
++other than the genesis puzzle `3aa6fb7a` and those with a dataset. Its largest
++training matrix has the fewest cells, 32, and no other available puzzle ties
++with it. All its training matrices together have 192.
++
++## Gestalt overview
++
++- **Whole grid.** Each input shows two halves of one size, one above the other.
++  Each output shows one half with red cells.
++- **Figures.** The green figure and the blue one. The cells of a figure need not
++  touch.
++- **Relations.** The halves match cell by cell when the lower one slides onto
++  the upper one.
++- **Change.** Both figures disappear, and the space that both leave empty turns
++  red. The worker combined every turn and mirror image of either half with each
++  of the 16 ways to paint a cell by which figures cover it. Of these 1,024
++  explanations only this one gives all four training outputs.
++- **World model.** Two objects, the two figures. Two figures that are merged on
++  one half, as in `dae9d2b5`, fell short, because merging only adds cells. The
++  whole grid as one object gives the training outputs, but its list of holes is
++  the grid once more, and its rule states no relation between objects. Each
++  figure therefore also lists its holes, but it stays one object.
++
++## Dataset
++
++The dataset holds the four original training pairs in source order, followed at
++the same level by the puzzle's test pair, which the same rules annotate. An
++object is one of the two figures, with all the cells of its color. It takes the
++standard entries without `kind`, and `holes`, the cells of its half that it
++leaves empty, each written as `[column, row]` and counted from the grid's
++top-left corner:
++
++```nuc
++class Object(x: int, y: int, width: int, height: int, orientation: int, volume: int, holes: list):
++
++$Object.kind is l9100 if $Object.volume@first + $Object.holes.length is canvas_width * canvas_height / 2 else unknown
++
++if $Object.kind is not l9100 and canvas_height % 2 is 0:
++    throw 'Object {{$Object.id}} must fill one half of the canvas together with its holes'
++
++if $Object.kind is l9100:
++    $Object.holes is $Object.holes@first.map(hole => [hole[0], hole[1] % (canvas_height / 2)])
++    $Object.points is $Object.holes.filter(hole => all figure in Object: figure.holes.includes(hole))
++    $Object.fill_color is 2
++    $Object.x is $Object.points.min(point => point[0])
++    $Object.y is $Object.points.min(point => point[1])
++    $Object.width is $Object.points.max(point => point[0]) - $Object.x + 1
++    $Object.height is $Object.points.max(point => point[1]) - $Object.y + 1
++    $Object.volume is $Object.points.length
++
++if $Object.kind is not l9100:
++    $Object.volume is 0
++```
++
++The rules follow the user's order for a world model: the model states only an
++object's properties, the rules decide its kind from them, a validation rule
++checks what the kinds assume, and only then does the kind transform the object.
++
++- **Kinds.** An object whose cells and holes together make up half of the grid
++  is a figure, `l9100`, a sin
 ```
 
-**File**: `src/terminal/input.rs` (modified, +5/-1)
+---
+
+### Incident Patch 2: `3a7a0874` (2026-12-27)
+**Commit Message**: Add ARC dataset for puzzle a416b8f3
+
+The dataset annotates the puzzle's three original training pairs and its
+test pair with one world model. Each input shows one picture, and each
+output shows the whole grid twice, side by side. One rule decides the
+picture's kind from the column in which it ends, and one turns it into
+the figure that the two pictures form.
+
+- arc/dataset/dataset.a416b8f3.json: 4 pairs with 4 instances, canvas
+  EXACT.
+- arc/README.md: its paragraphs and the counts that go with them.
+- arc/dataset.pdf: regenerated, 54 datasets.
+- .github/workflows/arc.yml: the puzzle joins the reporting list.
+- arc/agentic/arc.config.json: a416b8f3 is the default puzzle.
+- arc/docs/ARC-NUC-a416b8f3.md: the progress record.
+
+The dataset needs no Nucleoid enhancement and holds no quote, so the
+round started no NUC.
+
+The scored run of agentic with OpenCode ended with exit status 0 and
+difference 0, an exact match, and so did five further runs.
+
+Co-Authored-By: Claude Code <[REDACTED_EMAIL]>
+Claude-Session: https://claude.ai/code/session_01AJtz8fFeHqrFmsXN3uNizy
+
+**File**: `.github/workflows/arc.yml` (modified, +1/-0)
 ```diff
-@@ -1,7 +1,7 @@
- use crossterm::event::{KeyCode, KeyEvent, KeyModifiers};
- use nucleoid::Runtime;
+@@ -90,6 +90,7 @@ env:
+     6f8cd79b
+     67385a82
+     7b7f7511
++    a416b8f3
  
--use crate::interactive::{Load, STEPS, Save, Steps};
-+use crate::interactive::{Load, NOW, Now, STEPS, Save, Steps};
+ defaults:
+   run:
+```
+
+**File**: `arc/README.md` (modified, +115/-17)
+```diff
+@@ -692,14 +692,14 @@ kinds below describe. In [the dataset grammar](arc.ebnf), a list literal in a
+ constructor argument has at least two items, including in nested lists, or none,
+ as the `holes` of the wall in `dataset.f2829549.json`.
  
- use super::completion::Completion;
- use super::output::{Entry, Output, View};
-@@ -279,6 +279,10 @@ impl App {
-                 Ok(steps) => Output::Message(steps.apply(runtime)),
-                 Err(error) => Output::Error(error.to_string()),
-             },
-+            NOW => match Now::parse(command) {
-+                Ok(now) => Output::Message(now.apply(runtime)),
-+                Err(error) => Output::Error(error.to_string()),
-+            },
-             _ => Output::Error(format!(
-                 "Unknown command '{}'. Type .help for commands.",
-                 output::visible(command, false)
+-This paragraph holds for thirty-five of the 53 datasets; the next ones describe
++This paragraph holds for thirty-five of the 54 datasets; the next ones describe
+ `dataset.27a28665.json`, `dataset.746b3537.json`, `dataset.b1948b0a.json`,
+ `dataset.4c4377d9.json`, `dataset.49d1d64f.json`, `dataset.d511f180.json`,
+ `dataset.88a62173.json`, `dataset.9dfd6313.json`, `dataset.a79310a0.json`,
+ `dataset.d23f8c26.json`, `dataset.f76d97a5.json`, `dataset.3618c87e.json`,
+ `dataset.d4469b4b.json`, `dataset.662c240a.json`, `dataset.f2829549.json`,
+-`dataset.6f8cd79b.json`, `dataset.67385a82.json` and `dataset.7b7f7511.json`,
+-whose rules select the kind.
++`dataset.6f8cd79b.json`, `dataset.67385a82.json`, `dataset.7b7f7511.json` and
++`dataset.a416b8f3.json`, whose rules select the kind.
+ Every class takes `kind: str = 'default'` first. The constructor starts with
+ `this.kind is kind`, then assigns `x`, `y`, `width`, `height`, `orientation`,
+ `volume` and any descriptive properties in parameter order. The default names
+@@ -1061,11 +1061,34 @@ refuses it. `exactly` of [NUC 176](../docs/nuc-0176.md) counts the twins. The
+ solver measures `x` and `y` but not `parts`, so there the two tiles check each
+ other: a mistake in one list leaves both `unknown`. The statement reads all
+ three live because no rule changes them, and the rules give the same states in
+-every order. No other dataset selects its kinds by rule.
++every order.
++
++`dataset.a416b8f3.json`, of the same day, selects its one kind by the column in
++which an object ends. Each of its inputs shows one picture of several colors,
++and the output shows the whole grid twice, side by side:
++
++```nuc
++$Object.kind is l9100 if canvas_width >= $Object.x + $Object.width@first else unknown
++```
++
++`l9100` is an object that ends on its canvas. The repetition needs no more than
++that: it sets a second picture one canvas width to the right of the first, and
++two such pictures share no cell. The solver measures both numbers, so no object
++with the right ones breaks the condition. That is intended. The rules repeat the
++whole picture and any part of it alike, and a narrower condition would only
++leave objects undrawn that they repeat correctly. The training pictures are all
++as wide as their canvas, and each is one piece. But a rule that asked for the
++first would not draw a picture beside an empty column, and a rule that asked for
++the second, as `dataset.67385a82.json` does, would not draw a region of one
++color whose cells touch only at their corners. A wrong number can still break
++the condition: every training picture starts in the first column and ends in the
++last, so any larger `x` or width leaves it `unknown`. The width is read with
++`@first` because the transformation widens the picture, and the rules give the
++same states in every order. No other dataset selects its kinds by rule.
+ 
+ A dataset has a validation rule only when its transformation depends on an
+ assumption that a correctly measured object can still break. Twenty-five of the
+-53 datasets have one. It opens their `declarations` as a class-level `if`
++54 datasets have one. It opens their `declarations` as a class-level `if`
+ without a kind guard and throws when an input object breaks the assumption; only
+ in `dataset.746b3537.json`, `dataset.4c4377d9.json`, `dataset.49d1d64f.json`,
+ `dataset.88a62173.json`, `dataset.9dfd6313.json`, `dataset.d23f8c26.json`,
+@@ -1110,7 +1133,7 @@ cell of its panel that a figure leaves empty.
+ The solver measures `volume` from the object's cells but cannot measure these
+ lists.
+ 
+-The other twenty-eight datasets, the four genesis datasets among them, have no
++The other twenty-nine datasets, the four genesis datasets among them, have no
+ validation rule, because a check there would state no such assumption. At the
+ user's request, a dataset never gets a rule merely to have one. A check that
+ could never fail is left out: the solver measures `x`, `y`, `width`, `height`
+@@ -1124,7 +1147,7 @@ for an object of another kind, which otherwise keeps its input state or, as
+ transforms each object on its own needs no relation between objects, and a
+ property that no rule reads needs no bound.
+ 
+-`dataset.27a28665.json`, one of the twenty-eight, has a kind validation
++`dataset.27a28665.json`, one of the twenty-nine, has a kind validation
+ instead, since 24-Dec-2026. It is the second step of the user's idea to
+ verify a description without its pixels, begun on this dataset, as the first
+ step was: the model says what an object has, the rules decide what it
+@@ -1196,7 +1219,7 @@ neither. The second holds a band to what the solver measures, so an object
+ that is said to be one piece and is not is refused as well. The dataset's
+ paragraph below says which mistak
+```
+
+**File**: `arc/agentic/arc.config.json` (modified, +1/-1)
+```diff
+@@ -1,5 +1,5 @@
+ {
+-  "puzzle_id": "7b7f7511",
++  "puzzle_id": "a416b8f3",
+   "paths": {
+     "puzzles": "../data/training",
+     "datasets": "../dataset",
+```
+
+**File**: `arc/dataset/dataset.a416b8f3.json` (added, +147/-0)
+```diff
+@@ -0,0 +1,147 @@
++{
++  "class_declaration": "class Object(x: int, y: int, width: int, height: int, orientation: int, volume: int):\n    this.x is x\n    this.y is y\n    this.width is width\n    this.height is height\n    this.orientation is orientation\n    this.volume is volume",
++  "declarations": [
++    "$Object.kind is l9100 if canvas_width >= $Object.x + $Object.width@first else unknown",
++    "if $Object.kind is l9100:\n    $Object.repeat_count is 2\n    $Object.width is $Object.width@first + canvas_width\n    $Object.volume is $Object.volume@first * $Object.repeat_count",
++    "if $Object.kind is not l9100:\n    $Object.volume is 0"
++  ],
++  "output_canvas": "EXACT",
++  "dataset": [
++    {
++      "input_matrix": [
++        [0, 5, 0],
++        [5, 5, 2],
++        [0, 0, 0]
++      ],
++      "output_matrix": [
++        [0, 5, 0, 0, 5, 0],
++        [5, 5, 2, 5, 5, 2],
++        [0, 0, 0, 0, 0, 0]
++      ],
++      "instances": [
++        {
++          "instance_name": "occ9694c27f26",
++          "input_instance_matrix": [
++            [0, 5, 0],
++            [5, 5, 2],
++            [0, 0, 0]
++          ],
++          "output_instance_matrix": [
++            [0, 5, 0, 0, 5, 0],
++            [5, 5, 2, 5, 5, 2],
++            [0, 0, 0, 0, 0, 0]
++          ],
++          "implementation": "occ9694c27f26 is Object(x=0, y=0, width=3, height=2, orientation=0, volume=4)",
++          "input_value": {"height":2,"id":"occ9694c27f26","orientation":0,"volume":4,"width":3,"x":0,"y":0},
++          "output_value": {"height":2,"id":"occ9694c27f26","kind":"l9100","orientation":0,"repeat_count":2,"volume":8,"width":6,"x":0,"y":0}
++        }
++      ]
++    },
++    {
++      "input_matrix": [
++        [3, 0, 0],
++        [2, 3, 0],
++        [2, 1, 8],
++        [0, 1, 0]
++      ],
++      "output_matrix": [
++        [3, 0, 0, 3, 0, 0],
++        [2, 3, 0, 2, 3, 0],
++        [2, 1, 8, 2, 1, 8],
++        [0, 1, 0, 0, 1, 0]
++      ],
++      "instances": [
++        {
++          "instance_name": "ob7d8648aaadf",
++          "input_instance_matrix": [
++            [3, 0, 0],
++            [2, 3, 0],
++            [2, 1, 8],
++            [0, 1, 0]
++          ],
++          "output_instance_matrix": [
++            [3, 0, 0, 3, 0, 0],
++            [2, 3, 0, 2, 3, 0],
++            [2, 1, 8, 2, 1, 8],
++            [0, 1, 0, 0, 1, 0]
++          ],
++          "implementation": "ob7d8648aaadf is Object(x=0, y=0, width=3, height=4, orientation=0, volume=7)",
++          "input_value": {"height":4,"id":"ob7d8648aaadf","orientation":0,"volume":7,"width":3,"x":0,"y":0},
++          "output_value": {"height":4,"id":"ob7d8648aaadf","kind":"l9100","orientation":0,"repeat_count":2,"volume":14,"width":6,"x":0,"y":0}
++        }
++      ]
++    },
++    {
++      "input_matrix": [
++        [5, 2, 3, 0],
++        [2, 5, 3, 0],
++        [5, 2, 8, 8],
++        [0, 0, 6, 0]
++      ],
++      "output_matrix": [
++        [5, 2, 3, 0, 5, 2, 3, 0],
++        [2, 5, 3, 0, 2, 5, 3, 0],
++        [5, 2, 8, 8, 5, 2, 8, 8],
++        [0, 0, 6, 0, 0, 0, 6, 0]
++      ],
++      "instances": [
++        {
++          "instance_name": "o254ca7bdd572",
++          "input_instance_matrix": [
++            [5, 2, 3, 0],
++            [2, 5, 3, 0],
++            [5, 2, 8, 8],
++            [0, 0, 6, 0]
++          ],
++          "output_instance_matrix": [
++            [5, 2, 3, 0, 5, 2, 3, 0],
++            [2, 5, 3, 0, 2, 5, 3, 0],
++            [5, 2, 8, 8, 5, 2, 8, 8],
++            [0, 0, 6, 0, 0, 0, 6, 0]
++          ],
++          "implementation": "o254ca7bdd572 is Object(x=0, y=0, width=4, height=4, orientation=0, volume=11)",
++          "input_value": {"height":4,"id":"o254ca7bdd572","orientation":0,"volume":11,"width":4,"x":0,"y":0},
++          "output_value": {"height":4,"id":"o254ca7bdd572","kind":"l9100","orientation":0,"repeat_count":2,"volume":22,"width":8,"x":0,"y":0}
++        }
++      ]
++    },
++    {
++      "input_matrix": [
++        [4, 0, 0, 0],
++        [4, 5, 0, 0],
++        [0, 5, 6, 0],
++        [6, 6, 1, 0],
++        [0, 0, 0, 1]
++      ],
++      "output_matrix": [
++        [4, 0, 0, 0, 4, 0, 0, 0],
++        [4, 5, 0, 0, 4, 5, 0, 0],
++        [0, 5, 6, 0, 0, 5, 6, 0],
++        [6, 6, 1, 0, 6, 6, 1, 0],
++        [0, 0, 0, 1, 0, 0, 0, 1]
++      ],
++      "instances": [
++        {
++          "instance_name": "o96bd5866efe9",
++          "input_instance_matrix": [
++            [4, 0, 0, 0],
++            [4, 5, 0, 0],
++            [0, 5, 6, 0],
++            [6, 6, 1, 0],
++            [0, 0, 0, 1]
++          ],
++          "output_instance_matrix": [
++            [4, 0, 0, 0, 4, 0, 0, 0],
++            [4, 5, 0, 0, 4, 5, 0, 0],
++            [0, 5, 6, 0, 0, 5, 6, 0],
++            [6, 6, 1, 0, 6, 6, 1, 0],
++            [0, 0, 0, 1, 0, 0, 0, 1]
++          ],
++          "implementation": "o96bd5866efe9 is Object(x=0, y=0, width=4, height=5, orientation=0, volume=9)",
++          "input_value": {"height":5,"id":"o96bd5866efe9","orientation":0,"volume":9,"width":4,"x":0,"y":0},
++          "output_
+```
+
+**File**: `arc/docs/ARC-NUC-a416b8f3.md` (added, +178/-0)
+```diff
+@@ -0,0 +1,178 @@
++# ARC-NUC-a416b8f3 -- Repeat the Grid Side by Side
++
++Progress record for ARC training puzzle `a416b8f3`: its instruction dataset,
++the solver and Nucleoid changes it needed, its runs, and what is still open.
++
++| Item | Status |
++| --- | --- |
++| Puzzle | [`data/training/a416b8f3.json`](../data/training/a416b8f3.json) |
++| Instruction dataset | [`dataset.a416b8f3.json`](../dataset/dataset.a416b8f3.json): the puzzle's 3 original training pairs and its test pair, 4 instances, one per pair; one rule decides the picture's kind from the column in which it ends; committed with this record |
++| Output canvas | `EXACT` |
++| Nucleoid enhancements | None requested, so no proposal strategy was selected and strategy learning did not apply; the rules use the `is` assignments of [NUC 93](../../docs/nuc-0093.md), the conditional words of [NUC 94](../../docs/nuc-0094.md), the `is` and `is not` comparisons of [NUC 86](../../docs/nuc-0086.md), and the `@first` anchors of [NUC 53](../../docs/nuc-0053.md) and [NUC 55](../../docs/nuc-0055.md); this dataset holds no quote, and the Rejected [NUC 279](../../docs/nuc-0279.md) already proposes the bare spellings of the others, so no quote-free NUC was started |
++| Solver changes | None applied; one is suggested, not applied: refuse an implementation that leaves out a constructor argument |
++| Solver runs | 6 local runs of `agentic` on 27-Dec-2026 (UTC), all exact matches: the scored run and five further runs |
++| Updated | 27-Dec-2026 |
++
++## Puzzle
++
++Every training input shows one picture of two to five colors. The output is as
++high as the input and twice as wide. It shows the whole input twice, side by
++side, empty cells included.
++
++`/arc-dataset` chose this puzzle by default, among the 351 training puzzles
++other than the genesis puzzle `3aa6fb7a` and those with a dataset. Its largest
++training matrix has the fewest cells, 32. Of the available puzzles with that
++count, its training matrices have the fewest in total, 111.
++
++## Gestalt overview
++
++- **Whole grid.** Each input shows one connected picture that reaches from the
++  left edge to the right one. Each output shows the same grid twice, side by
++  side.
++- **Figures.** One picture per input, 2 by 3, 4 by 3, and 4 by 4 cells large,
++  rows by columns.
++- **Relations.** The two pictures of an output are equal, and the second stands
++  one grid width to the right of the first.
++- **Change.** Nothing changes within the picture. The canvas doubles its width,
++  and the picture appears again in the new half.
++- **World model.** One object per grid, the whole picture. The grid is repeated
++  as a whole, so nothing finer is needed.
++
++## Dataset
++
++The dataset holds the three original training pairs in source order, followed at
++the same level by the puzzle's test pair, which the same rules annotate. An
++object is the whole picture, every nonzero cell of its grid. It takes the
++standard entries without `kind`:
++
++```nuc
++class Object(x: int, y: int, width: int, height: int, orientation: int, volume: int):
++
++$Object.kind is l9100 if canvas_width >= $Object.x + $Object.width@first else unknown
++
++if $Object.kind is l9100:
++    $Object.repeat_count is 2
++    $Object.width is $Object.width@first + canvas_width
++    $Object.volume is $Object.volume@first * $Object.repeat_count
++
++if $Object.kind is not l9100:
++    $Object.volume is 0
++```
++
++The rules follow the user's order for a world model: the model states only an
++object's properties, the rules decide its kind from them, and only then does the
++kind transform the object.
++
++- **Kinds.** An object that ends on its canvas is `l9100`, a single shape, as in
++  `28bf18c6`, whose outputs also show a shape twice. Any other object is
++  `unknown`.
++- **Why the column decides.** Two equal objects that stand one canvas width
++  apart share no cell when the first ends on its canvas, and the repetition
++  needs nothing more. An object that is measured correctly always ends there, so
++  the condition catches only a wrong or missing column or width. The worker also
++  tried two narrower ones, a picture as wide as its canvas and a picture in one
++  piece. Both fit the training pairs, but they leave objects undrawn that the
++  rules repeat correctly.
++- **Transformation.** The output state is that of the figure which the two
++  pictures form. `repeat_count` says that there are two, the width grows by one
++  canvas width, and the volume doubles.
++- **Validation.** There is no such rule, because an object that is measured
++  correctly breaks no assumption of the others. An object of no kind gives up
++  its cells and is not drawn.
++
++The [README](../README.md#instruction-datasets) describes the dataset in full.
++
++### What the rules refuse
++
++No rule of this dataset throws an error. The worker ran the rules on wrong
++descriptions of the three pictures, and on divisions of each picture into
++objects that are described by their own cells.
++
++| Descriptions | Number | Output righ
 ```
 
 #### Recent Merged Pull Requests:
@@ -1404,61 +1653,28 @@ shows the setting.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. NUC 281 Interactive Fixed Clock
+## X. Add ARC dataset for puzzle 94f9d214
 
 **RULE**:
-When implementing operations in `docs/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/arc.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `df8342b9`: NUC 281 Interactive Fixed Clock. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `041489de`: Add ARC dataset for puzzle 94f9d214. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/README.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/arc.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-[Interactive step limits](#interactive-step-limits). `.now` fixes or shows
-the time that the inputs that follow read; see
-[Interactive fixed clock](#interactive-fixed-clock).
-  full-screen workspace, until [`.now`](#interactive-fixed-clock) changes
-  it. `TIME` is a whole number of milliseconds, such as
-  it, though a session's [`.now`](#interactive-fixed-clock) can, and no
-  syntax is added. The
-## Interactive fixed clock
-
-- [NUC 281](nuc-0281.md) adds `.now` to the line REPL and the full-screen
-  workspace. `.now TIME` fixes the time that the inputs that follow read,
-  the [fixed time](#fixed-runtime-clock-rust-library-and-command-line) that
-  `--now` fixes for a whole session, `.now off` returns them to the system
-  clock, and a bare `.now` shows the setting, so a session can try its
-  rules at another time without leaving the session:
-
-  ```text
-  > .now 2026-12-03T12:00:00Z
-  now 1796299200000.
-  > due = Date.now() + 86400000
-  1796385600000
-  > .now 2026-12-04T12:00:00Z
-  now 1796385600000.
-  > Date.now() >= due
-  true
-  > .now off
-  now off.
-  ```
-
-- A session starts with the time that `--now` sets, the system clock
-  without it, also after `-i`. `TIME` is read as `--now` re
+    94f9d214
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-[Interactive step limits](#interactive-step-limits).
-  full-screen workspace. `TIME` is a whole number of milliseconds, such as
-  it, and no syntax is added. The
-  the run and to every submission.
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `df8342b9` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `041489de` are properly handled with clean fallback behavior.

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-27T14:17:31.917Z",
+  "last_updated": "2026-12-27T14:39:32.448Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1595,14 +1595,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-argmaxinc-whisperkit-coreml",
-      "content_hash": "8199470be6dbb0db6025f5cc96b9b6f36e410cbfb6848e076fd38445d3346c49",
-      "verified_at": "2026-12-24T17:33:34.344Z",
+      "content_hash": "c4bf0f83b299ba2f412d1f0b2966c4a7f279099e5cd0a04106a17a81f93890f3",
+      "verified_at": "2026-12-27T14:39:14.287Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-24T17:33:34.344Z"
+      "last_updated": "2026-12-27T14:39:14.287Z"
     },
     "Qwen/Qwen3-8B": {
       "repository": "Qwen/Qwen3-8B",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "af0f6fe247cde4d368cfef754b8a50b5f1d3e41437c705c4c072f0b53f3b92e4",
-      "verified_at": "2026-12-27T12:41:17.105Z",
+      "content_hash": "ad4cbfd897ed25433617c7301ed75e2bd38f26bd67c5d862613bf8288a89a6f3",
+      "verified_at": "2026-12-27T14:39:32.447Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-27T12:41:17.105Z"
+      "last_updated": "2026-12-27T14:39:32.447Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -8556,14 +8556,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-ytsaurus-ytsaurus",
-      "content_hash": "986e390abfc4fb02e2f0a7b146546552806411f4a8b0623eaed4d6f4fe2c4dc2",
-      "verified_at": "2026-12-26T03:39:24.066Z",
+      "content_hash": "68da04d8c3f828f109dc41824566fdff56a37b5025d6cbe865384bae60c598d4",
+      "verified_at": "2026-12-27T14:39:32.032Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-26T03:39:24.066Z"
+      "last_updated": "2026-12-27T14:39:32.032Z"
     },
     "franken-ui/ui": {
       "repository": "franken-ui/ui",
@@ -8991,14 +8991,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-argoproj-argo-workflows",
-      "content_hash": "6fa4961b528e5926be28ac074873791a94ec5b45ec3ce6ec3c396bff664ca3c1",
-      "verified_at": "2026-12-24T17:47:49.387Z",
+      "content_hash": "3a3aac2fb861782c2f47a0aecd00f6769fb460de2344349e770d406bc6fb2428",
+      "verified_at": "2026-12-27T14:39:25.381Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-24T17:47:49.387Z"
+      "last_updated": "2026-12-27T14:39:25.381Z"
     },
     "postgresml/postgresml": {
       "repository": "postgresml/postgresml",

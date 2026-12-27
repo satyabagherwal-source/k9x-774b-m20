@@ -22234,3 +22234,8 @@ Every entry in this ledger must capture:
 | `learn-github-yvgude-lean-ctx` | `https://github.com/yvgude/lean-ctx` | `63e2a9ba` | Multi-dimensional audit evidence | 2026-12-27T13:43:23.887Z |
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `404d7c34` | Multi-dimensional audit evidence | 2026-12-27T13:43:38.762Z |
 | `learn-huggingface-intfloat-multilingual-e5-small` | `https://huggingface.co/intfloat/multilingual-e5-small` | `hf-intfloa` | Multi-dimensional audit evidence | 2026-12-27T14:17:31.904Z |
+| `learn-huggingface-argmaxinc-whisperkit-coreml` | `https://huggingface.co/argmaxinc/whisperkit-coreml` | `hf-argmaxi` | Multi-dimensional audit evidence | 2026-12-27T14:39:14.275Z |
+| `learn-github-argoproj-argo-workflows` | `https://github.com/argoproj/argo-workflows` | `8f575eb7` | Multi-dimensional audit evidence | 2026-12-27T14:39:25.369Z |
+| `learn-github-ytsaurus-ytsaurus` | `https://github.com/ytsaurus/ytsaurus` | `7b2e0a97` | Multi-dimensional audit evidence | 2026-12-27T14:39:32.019Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `041489de` | Multi-dimensional audit evidence | 2026-12-27T14:39:32.434Z |
+| `learn-dom-l-735ecac1` | `project://argoproj-argo-workflows` | `8f575eb7` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/argoproj-argo-workflows-learnings.md` | 2026-12-27T14:40:19.660Z |

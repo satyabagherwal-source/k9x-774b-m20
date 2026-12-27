@@ -1215,8 +1215,8 @@
     "sourceUrl": "https://huggingface.co/argmaxinc/whisperkit-coreml",
     "sourceVersion": "hf-argmaxinc-whisperkit-coreml",
     "license": "Open-Source",
-    "contentHash": "8199470be6dbb0db6025f5cc96b9b6f36e410cbfb6848e076fd38445d3346c49",
-    "lastHarvestedAt": "2026-12-24T17:33:34.331Z",
+    "contentHash": "c4bf0f83b299ba2f412d1f0b2966c4a7f279099e5cd0a04106a17a81f93890f3",
+    "lastHarvestedAt": "2026-12-27T14:39:14.275Z",
     "learningId": "learn-huggingface-argmaxinc-whisperkit-coreml"
   },
   "hf-qwen-qwen3-8b": {
@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "6cb57bba",
+    "sourceVersion": "041489de",
     "license": "Apache-2.0",
-    "contentHash": "af0f6fe247cde4d368cfef754b8a50b5f1d3e41437c705c4c072f0b53f3b92e4",
-    "lastHarvestedAt": "2026-12-27T12:41:16.945Z",
+    "contentHash": "ad4cbfd897ed25433617c7301ed75e2bd38f26bd67c5d862613bf8288a89a6f3",
+    "lastHarvestedAt": "2026-12-27T14:39:32.434Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -5623,10 +5623,10 @@
     "repository": "ytsaurus/ytsaurus",
     "platform": "github",
     "sourceUrl": "https://github.com/ytsaurus/ytsaurus",
-    "sourceVersion": "08f662e7",
+    "sourceVersion": "7b2e0a97",
     "license": "Apache-2.0",
-    "contentHash": "986e390abfc4fb02e2f0a7b146546552806411f4a8b0623eaed4d6f4fe2c4dc2",
-    "lastHarvestedAt": "2026-12-26T03:39:24.056Z",
+    "contentHash": "68da04d8c3f828f109dc41824566fdff56a37b5025d6cbe865384bae60c598d4",
+    "lastHarvestedAt": "2026-12-27T14:39:32.019Z",
     "learningId": "learn-github-ytsaurus-ytsaurus"
   },
   "franken-ui-ui": {
@@ -5913,10 +5913,10 @@
     "repository": "argoproj/argo-workflows",
     "platform": "github",
     "sourceUrl": "https://github.com/argoproj/argo-workflows",
-    "sourceVersion": "c77d93ca",
+    "sourceVersion": "8f575eb7",
     "license": "Apache-2.0",
-    "contentHash": "6fa4961b528e5926be28ac074873791a94ec5b45ec3ce6ec3c396bff664ca3c1",
-    "lastHarvestedAt": "2026-12-24T17:47:49.377Z",
+    "contentHash": "3a3aac2fb861782c2f47a0aecd00f6769fb460de2344349e770d406bc6fb2428",
+    "lastHarvestedAt": "2026-12-27T14:39:25.369Z",
     "learningId": "learn-github-argoproj-argo-workflows"
   },
   "postgresml-postgresml": {

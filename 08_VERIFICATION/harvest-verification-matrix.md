@@ -22201,3 +22201,8 @@
 | `CYCLE-20261227-FCA1` | `2026-12-27T13:43:23.881Z` | `yvgude/lean-ctx` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16164` | Yes (`3f35f9e1...`) |
 | `CYCLE-20261227-FNR9` | `2026-12-27T13:43:38.757Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16165` | Yes (`08401720...`) |
 | `CYCLE-20261227-N8JE` | `2026-12-27T14:17:31.898Z` | `intfloat/multilingual-e5-small` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-intfloat-multilingual-e5-small-learnings.md` | Yes (`5f4acb37...`) |
+| `CYCLE-20261227-F5GD` | `2026-12-27T14:39:14.269Z` | `argmaxinc/whisperkit-coreml` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-argmaxinc-whisperkit-coreml-learnings.md` | Yes (`c4bf0f83...`) |
+| `CYCLE-20261227-FE0J` | `2026-12-27T14:39:25.363Z` | `argoproj/argo-workflows` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16166` | Yes (`3a3aac2f...`) |
+| `CYCLE-20261227-FJ59` | `2026-12-27T14:39:32.013Z` | `ytsaurus/ytsaurus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16167` | Yes (`68da04d8...`) |
+| `CYCLE-20261227-FJGR` | `2026-12-27T14:39:32.427Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16168` | Yes (`ad4cbfd8...`) |
+| `CYCLE-2026-12-27-PROJ-EVOLVE` | `2026-12-27T14:40:19.660Z` | `argoproj-argo-workflows` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-L-735ECAC1` [Domain L] | Yes (`e7aa952b...`) |

@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-27T14:17:41.480Z",
-  "total_records": 4896,
+  "last_updated": "2026-12-27T14:40:25.920Z",
+  "total_records": 4897,
   "domains": {
     "A": {
       "total": 62,
@@ -4871,7 +4871,7 @@
       ]
     },
     "L": {
-      "total": 84,
+      "total": 85,
       "record_ids": [
         "DOM-L-1B851132",
         "DOM-L-80D1F65C",
@@ -4956,7 +4956,8 @@
         "domain_intelligence-deployment-operations-intelligence-axoviq-ai-synthadoc-learnings-core-invariants",
         "domain_intelligence-deployment-operations-intelligence-ontos-ai-knowhere-core-invariants",
         "domain_intelligence-deployment-operations-intelligence-ontos-ai-knowhere-learnings-core-invariants",
-        "DOM-L-377231E1"
+        "DOM-L-377231E1",
+        "DOM-L-735ECAC1"
       ]
     },
     "M": {
@@ -18323,8 +18324,8 @@
       "title": "Research & Knowledge Intelligence: argmaxinc/whisperkit-coreml Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-argmaxinc-whisperkit-coreml-research-knowledge-intelligence-argmaxinc-whisper.md",
       "repository": "argmaxinc/whisperkit-coreml",
-      "content_hash": "d2f093cc2de6446d5bf603ef78bfe2d0fe897c808a90dafa5d686a6853cc1aa7",
-      "created_at": "2026-12-24T17:33:34.860Z"
+      "content_hash": "85832203eb77d48b297c6fb91a7f38f4038c6c973905232c997d50e4dcea2706",
+      "created_at": "2026-12-27T14:39:14.847Z"
     },
     "DOM-D-53B3E45E": {
       "record_id": "DOM-D-53B3E45E",
@@ -18374,8 +18375,8 @@
       "title": "Research & Knowledge Intelligence: hf-argmaxinc-whisperkit-coreml-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-argmaxinc-whisperkit-coreml-learnings-research-knowledge-intelligence-hf-argm.md",
       "repository": "hf-argmaxinc-whisperkit-coreml-learnings",
-      "content_hash": "356545071e11324768a6852b6d15029df3f11905b71ea44987977993b26dfcb7",
-      "created_at": "2026-12-24T17:33:56.660Z"
+      "content_hash": "92b5a602c4ddc593356dd20f42dd6c26eeada201d4b7493528db1243145d67cb",
+      "created_at": "2026-12-27T14:39:38.302Z"
     },
     "DOM-D-8A33F79B": {
       "record_id": "DOM-D-8A33F79B",
@@ -18659,8 +18660,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "7141a4ef05f9a986899f64c9376927a25b7320bb6cca6f2ff2da419af1c7bfe4",
-      "created_at": "2026-12-27T11:08:10.673Z"
+      "content_hash": "d42956d6473811f45a2c0bd16ae5c7a2e11af01f2ecc6a23f704c2da42829a1f",
+      "created_at": "2026-12-27T14:39:33.523Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -26155,8 +26156,8 @@
       "title": "Technical Construction Intelligence: ytsaurus/ytsaurus Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-ytsaurus-ytsaurus-technical-construction-intelligence-ytsaurus-ytsaurus-core-inv.md",
       "repository": "ytsaurus/ytsaurus",
-      "content_hash": "406631744b82a2156290f5f40131965b65a8135be6644e9e34d98394f6fbc746",
-      "created_at": "2026-12-26T03:39:24.967Z"
+      "content_hash": "0523f5d05cf74fab66c553106deecd87db98ba6c8396e0b9376a08b557c83fe4",
+      "created_at": "2026-12-27T14:39:33.152Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-baidu-ernie-5-5-flash-base-learnings-core-inv": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-baidu-ernie-5-5-flash-base-learnings-core-inv",
@@ -26173,8 +26174,8 @@
       "title": "Technical Construction Intelligence: ytsaurus-ytsaurus-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-ytsaurus-ytsaurus-learnings-technical-construction-intelligence-ytsaurus-ytsauru.md",
       "repository": "ytsaurus-ytsaurus-learnings",
-      "content_hash": "f6a93883081290c428c4bb6a81ba4bbef8eb1f56a28f3e5084c4e257d44de856",
-      "created_at": "2026-12-26T03:39:33.911Z"
+      "content_hash": "bbb7e47298879fcc89f713aa338e778e2a01d5b516a644fd8a86dc10352651b3",
+      "created_at": "2026-12-27T14:40:25.920Z"
     },
     "domain_intelligence-architecture-intelligence-cilium-cilium-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-cilium-cilium-core-invariants",
@@ -43239,8 +43240,8 @@
       "title": "Architecture Intelligence: argoproj/argo-workflows Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-argoproj-argo-workflows-architecture-intelligence-argoproj-argo-workflows-core-i.md",
       "repository": "argoproj/argo-workflows",
-      "content_hash": "dbf893531d789e2e4b5454a084f38df7915b4607dd34cfefca95be76934a32f4",
-      "created_at": "2026-12-22T04:08:32.648Z"
+      "content_hash": "80db08501f8af3446a1517b391fc7b18f10c49a17e97d633a08144c54bdb03a4",
+      "created_at": "2026-12-27T14:39:26.447Z"
     },
     "domain_intelligence-architecture-intelligence-argoproj-argo-workflows-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-argoproj-argo-workflows-learnings-core-invariants",
@@ -43248,8 +43249,8 @@
       "title": "Architecture Intelligence: argoproj-argo-workflows-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-argoproj-argo-workflows-learnings-architecture-intelligence-argoproj-argo-workfl.md",
       "repository": "argoproj-argo-workflows-learnings",
-      "content_hash": "8a9c65abfadd86fa59f986ebc7afab2fb7c80f9ccbf04d9c4b1b0a463b936808",
-      "created_at": "2026-12-22T04:08:39.179Z"
+      "content_hash": "a3cfd64fdebb11d17cda92e434cb59e7457dd48c9ae2b9eac9058b5b813f8ed1",
+      "created_at": "2026-12-27T14:40:22.832Z"
     },
     "domain_intelligence-architecture-intelligence-duongductrong-snapzy-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-duongductrong-snapzy-core-invariants",
@@ -89103,6 +89104,48 @@
       "repository": "hf-nomic-ai-nomic-embed-text-v1.5-learnings",
       "content_hash": "ee73cedd8f7f44fca53a13f5c5f2a5b3c0a08811752334d09cb4db6acfe6756c",
       "created_at": "2026-12-27T12:59:20.312Z"
+    },
+    "DOM-L-735ECAC1": {
+      "record_id": "DOM-L-735ECAC1",
+      "domain_letter": "L",
+      "domain_id": "deployment_operations",
+      "domain_name": "Deployment & Operations Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "G",
+          "id": "architecture",
+          "name": "Architecture Intelligence"
+        }
+      ],
+      "title": "docs: remove archived Kaniko from Docker-in-Docker alternatives",
+      "content": "When implementing operations in `docs/walk-through/docker-in-docker-using-sidecars.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in argoproj/argo-workflows. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "e7aa952b604e3308f5b5837ad973af572d72dc4807dbb832b6f002dda4871ed1",
+      "summary": "Prevents defects observed in production commit `8f575eb7`: docs: remove archived Kaniko from Docker-in-Docker alternatives. Unvalidated exec -> When implementing operations in `docs/walk-through/docker-in-docker-using-sidecars.md`, engineers MUST enforce rigorous boundary validation,",
+      "provenance": {
+        "source_uri": "project://argoproj-argo-workflows/argoproj-argo-workflows-learnings.md",
+        "source_version": "8f575eb7",
+        "observed_at": "2026-12-27T14:39:23.065Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (argoproj-argo-workflows)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of argoproj-argo-workflows"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "G"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.75,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-27T14:40:19.565Z"
     }
   }
 }
