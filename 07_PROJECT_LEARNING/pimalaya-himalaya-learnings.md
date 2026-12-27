@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/pimalaya-himalaya-learnings.md`  
 > **Source**: github ([https://github.com/pimalaya/himalaya](https://github.com/pimalaya/himalaya))  
-> **Source Version**: `4a408ddc`  
+> **Source Version**: `1e627341`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-29T01:24:29.775Z  
+> **Timestamp**: 2026-12-27T03:00:59.086Z  
 > **Learning ID**: `learn-github-pimalaya-himalaya`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/pimalaya-himalaya-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/pimalaya/himalaya](https://github.com/pimalaya/himalaya))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-29T01:24:29.769Z  
+> **Harvest Timestamp**: 2026-12-27T03:00:59.079Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: CLI to manage emails
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 7737 stars
+- **Stars / Engagement**: 7933 stars
 
 ---
 
@@ -41,13 +41,13 @@
 ```
 //! # IMAP utils
 //!
-//! Envelope address conversion, shared by the `fetch` and `thread`
-//! commands, the sequence set argument the message commands take, and
-//! the reading of a command's output.
+//! The address conversion of the `fetch` command's envelopes, the
+//! sequence set argument the message commands take, and the reading of a
+//! command's output.
 
 use anyhow::{Result, anyhow};
 use io_imap::{
-    send::ImapOutput,
+    send::ImapCommandOutput,
     types::{envelope::Address, sequence::SequenceSet},
 };
 use log::warn;
@@ -57,7 +57,7 @@ use crate::unified::message::header;
 
 /// Takes the result out of the output of `command`, warning of the
 /// server's alerts and of the response lines that did not decode whole.
-pub fn output_data<T>(command: &str, output: ImapOutput<T>) -> T {
+pub fn output_data<T>(command: &str, output: ImapCommandOutput<T>) -> T {
     for alert in &output.alerts {
         warn!("server sent an alert: {}", sanitize::text(alert));
     }
@@ -199,14 +199,20 @@ use std::{
 
 use anyhow::{Result, bail};
 use clap::Parser;
-use io_pimdir::{client::producer::PimdirActionStatus, codec::PimdirActionHandle};
+use io_pimdir::{
+    client::{pim::PimdirPimSession, producer::PimdirActionStatus},
+    codec::PimdirActionHandle,
+};
 use pimalaya_cli::{error::CodedError, printer::Printer, prompt, sanitize};
 use schemars::JsonSchema;
 use serde::Serialize;
 
 use crate::{
-    error::ErrorCode,
-    pimdir::client::{PimdirClient, uncancellable},
+    error::code::ErrorCode,
+    pimdir::{
+        raw::{self, cancel_queued, uncancellable},
+        store::queue_row,
+    },
 };
 
 /// Cancel one queued or parked action, by the handle a receipt prints or
@@ -237,8 +243,8 @@ pub struct PimdirQueueCancelCommand {
 
 impl PimdirQueueCancelCommand {
     /// Retracts the queued action the row id names.
-    pub fn execute(self, printer: &mut impl Printer, client: &mut PimdirClient) -> Result<()> {
-        let (named, unconfirmed) = match client.queue_row(&self.id)? {
+    pub fn execute(self, printer: &mut impl Printer, pim: &mut PimdirPimSession) -> Result<()> {
+        let (named, unconfirmed) = match queue_row(pim, &self.id)? {
             PimdirActionStatus::Pending { kind, .. } | PimdirActionStatus::Parked { kind, .. } => {
                 (kind, false)
             }
@@ -270,8 +276,8 @@ impl PimdirQueueCancelCommand {
             bail!("Cancellation aborted");
         }
 
-        let handle = client.named(&self.id)?;
-        let kind = client.cancel_queued(&self.id)?;
+        let handle = raw::named(pim, &self.id)?;
+        let kind = cancel_queued(pim, &self.id)?;
         printer.out(PimdirQueueCancelOutput {
             row: handle.id,
             handle: handle.to_string(),
@@ -313,6 +319,8 @@ impl fmt::Display for PimdirQueueCancelOutput {
 
 #[cfg(test)]
 mod tests {
+    use serde_json::json;
+
     use super::*;
 
     /// Cancelling an unconfirmed row undoes nothing already sent (pimdir
@@ -329,7 +337,7 @@ mod tests {
         let json = serde_json::to_value(&cancelled).unwrap();
         assert_eq!(
             json,
-            serde_json::json!({
+            json!({
                 "row": 9,
                 "handle": "e2646df031cd876334410c4df14ebd86.1.9",
                 "kind": "submit",
@@ -351,16 +359,14 @@ mod tests {
 
 use anyhow::Result;
 use clap::Subcommand;
+use io_pimdir::client::pim::PimdirPimSession;
 use pimalaya_cli::printer::Printer;
 
 use crate::{
-    account::context::Account,
-    pimdir::{
-        client::PimdirClient,
-        queue::{
-            cancel::PimdirQueueCancelCommand, list::PimdirQueueListCommand,
-            show::PimdirQueueShowCommand,
-        },
+    account::Account,
+    pimdir::queue::{
+        cancel::PimdirQueueCancelCommand, list::PimdirQueueListCommand,
+        show::PimdirQueueShowCommand,
     },
 };
 
@@ -387,12 +393,12 @@ impl PimdirQueueCommand {
         self,
         printer: &mut impl Printer,
         account: &mut Account,
-        client: &mut PimdirClient,
+        pim: &mut PimdirPimSession,
     ) -> Result<()> {
         match self {
-            Self::List(cmd) => cmd.execute(printer, account, client),
-            Self::Show(cmd) => cmd.execute(printer, client),
-            Self::Cancel(cmd) => cmd.execute(printer, client),
+            Self::List(cmd) => cmd.execute(printer, account, pim),
+            Self::Show(cmd) => cmd.execute(printer, pim),
+            Self::Cancel(cmd) => cmd.execute(printer, pim),
         }
     }
 }
@@ -411,15 +417,19 @@ use std::fmt;
 
 use anyhow::Result;
 use clap::Parser;
+use io_pim_backends::BackendKind;
+use io_pimdir::client::pim::PimdirPimSession;
 use pimalaya_cli::{listing::Listing, printer::Printer, sanitize};
 use schemars::JsonSchema;
 use serde::Serialize;
 
 use crate::{
-    account::context::Account,
-    error::{ItemError, partial_when, write_item_errors},
-    pimdir::client::PimdirClient,
-    unified::backend::Backend,
+    account::Account,
+    error::{
+        item::{ItemError, partial_when, write_item_errors},
+        pimdir::pimdir_failure,
+    },
+    pimdir::store::{parked_rows, queued_rows, refused_rows},
 };
 
 /// List the rows queued in the account for the sync engine.
@@ -467,11 +477,11 @@ impl PimdirQueueListCommand {
         self,
         printer: &mut impl Printer,
         account: &mut Account,
-        client: &mut PimdirClient,
+        pim: &mut PimdirPimSession,
     ) -> Result<()> {
         let mailboxes = match &self.mailbox {
             Some(mailbox) => vec![account.resolve_mailbox(mailbox).to_string()],
-            None => client.mail_collection_ids()?,
+            None => pim.mail_collection_ids().map_err(pimdir_failure)?,
         };
 
         let mut output = PimdirQueueListOutput {
@@ -484,11 +494,11 @@ impl PimdirQueueListCommand {
         };
 
         for mailbox in &mailboxes {
-            let queued = client.queued_rows(mailbox)?;
+            let queued = queued_rows(pim, mailbox)?;
             output.actions.extend(queued.value);
             output.errors.extend(queued.errors);
-            output.parked.extend(client.parked_rows(mailbox)?);
-            output.refused.extend(client.refused_rows(mailbox)?);
+            output.parked.extend(parked_rows(pim, mailbox)?);
+            output.refused.extend(refused_rows(pim, mailbox)?);
         }
 
         let partial = partial_when(&output.errors);
@@ -577,7 +587,7 @@ pub struct PimdirQueueRefused {
 
 impl fmt::Display for PimdirQueueListOutput {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        let mut listing = Listing::new(&self.account, Some(Backend::Pimdir.as_str()));
+        let mut listing = Listing::new(&self.account, Some(BackendKind::Pimdir.name()));
         if let Some(mailbox) = &self.mailbox {
             listing.head("Mailbox", mailbox);
         }
@@ -632,6 +642,7 @@ fn cells(row: &PimdirQueueRow, state: &str, last: Option<&str>) -> [String; 5] {
 
 #[cfg(test)]
 mod tests {
+    use schemars::schema_for;
     use serde_json::json;
 
     use super::{PimdirQueueListOutput, PimdirQueueRefused, PimdirQueueRow};
@@ -649,14 +660,7 @@ mod tests {
             item_id: None,
             producer: "himalaya".into(),
             queued_at: "2026-11-15T09:00:00Z".into(),
-            attempts: 0,
-            unconfirmed: false,
-            error: None,
-            subject: None,
-        }
-    }
-
-    /// A pending and a parked row print in the one shape, e
+            atte
 ```
 
 ### Core Architecture Module: `src/pimdir/queue/mod.rs`
@@ -684,6 +688,7 @@ use std::fmt;
 use anyhow::Result;
 use clap::Parser;
 use io_pimdir::{
+    client::pim::PimdirPimSession,
     client::producer::{PimdirActionStatus, PimdirReceiptRefusal},
     codec::PimdirActionHandle,
 };
@@ -692,8 +697,9 @@ use schemars::JsonSchema;
 use serde::Serialize;
 
 use crate::pimdir::{
-    client::{PimdirClient, row_not_found, store_reset},
     queue::list::PimdirQueueRow,
+    raw::{named, row_not_found, store_reset},
+    store::{listed_row, queue_row},
 };
 
 /// Show where one queue row stands, by the id `pimdir message add`,
@@ -734,10 +740,10 @@ pub struct PimdirQueueShowCommand {
 
 impl PimdirQueueShowCommand {
     /// Looks the row up in the account's queue and receipts.
-    pub fn execute(self, printer: &mut impl Printer, client: &mut PimdirClient) -> Result<()> {
-        let status = client.queue_row(&self.id)?;
-        let handle = client.named(&self.id)?;
-        let listed = client.listed_row(&handle, &status)?;
+    pub fn execute(self, printer: &mut impl Printer, pim: &mut PimdirPimSession) -> Result<()> {
+        let status = queue_row(pim, &self.id)?;
+        let handle = named(pim, &self.id)?;
+        let listed = listed_row(pim, &handle, &status)?;
         printer.out(PimdirQueueShowOutput::new(&handle, status, listed)?)
     }
 }
@@ -937,720 +943,214 @@ impl PimdirQueueShowOutput {
 impl fmt::Display for PimdirQueueShowOutput {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         let id = &self.handle;
-        let collection = sanitize::text(self.collection.as_deref().unwrap_or_default());
-        let kind = sanitize::text(self.kind
+        let collection = sanitize::text(self.collection.as_deref().unwrap_or
 ```
 
-### Core Architecture Module: `src/account/capability.rs`
+### Core Architecture Module: `src/utils/crlf.rs`
 ```
-//! # Account capability
+//! # CRLF
 //!
-//! The `account capability` command, listing what the account serves of
-//! the unified API, which backend serves each capability and how well.
+//! The line-ending normalisation every raw input goes through.
 
-use std::path::PathBuf;
-
-use anyhow::Result;
-use clap::Parser;
-use pimalaya_cli::{
-    capability::{AccountCapability, AccountCapabilityOutput},
-    printer::Printer,
-};
-
-#[cfg(feature = "pimdir")]
-use crate::pimdir::client::PimdirClient;
-use crate::{
-    cli::resolve_account,
-    unified::{
-        backend::Backend,
-        capability::{self, Resolution, StoreSupport},
-    },
-};
-
-/// List what the account serves of the unified API.
+/// Rewrites bare line feeds to CRLF, idempotently.
 ///
-/// One row per capability: the backend it resolves to, the level it is
-/// served at (`full`, `partial`, `server` when the server decides once
-/// connected, `none`) and what the level leaves out. Read from the
-/// account's configuration and the capability tables, nothing connecting;
-/// on a pimdir account the writes are read from what the store's sources
-/// declare. `--backend` shows the account under that filter.
-#[derive(Debug, Parser)]
-pub struct AccountCapabilityCommand;
+/// A `\n` after `\r` is left alone, so compliant RFC 5322 content is not
+/// corrupted. Works on bytes, as a raw message may carry 8-bit content in
+/// any charset.
+pub fn normalize(input: &[u8]) -> Vec<u8> {
+    let mut out = Vec::with_capacity(input.len());
+    let mut prev = 0;
 
-impl AccountCapabilityCommand {
-    /// Resolves each capability for the account and lists them.
-    pub fn execute(
-        self,
-        printer: &mut impl Printer,
-        config_paths: &[PathBuf],
-        account_name: Option<&str>,
-        backend: Backend,
-    ) -> Result<()> {
-        let (_, name, account_config) = resolve_account(config_paths, account_name)?;
-        let resolution = Resolution::of(&name, &account_config, backend);
+    for &byte in input {
+        if byte == b'\n' && prev != b'\r' {
+            out.push(b'\r');
+        }
+        out.push(byte);
+        prev = byte;
+    }
 
-        #[cfg(feature = "pimdir")]
-        let pimdir = match (resolution.storage, account_config.pimdir) {
-            (Some(Backend::Pimdir), Some(config)) => Some(PimdirClient::new(config)?),
-            _ => None,
+    out
+}
+
+#[cfg(test)]
+mod tests {
+    use super::normalize;
+
+    #[test]
+    fn bare_lf_gains_cr() {
+        assert_eq!(normalize(b"a\nb\n"), b"a\r\nb\r\n");
+    }
+
+    #[test]
+    fn existing_crlf_is_untouched() {
+        assert_eq!(normalize(b"a\r\nb\r\n"), b"a\r\nb\r\n");
+    }
+
+    #[test]
+    fn mixed_endings_converge_to_crlf() {
+        assert_eq!(normalize(b"a\r\nb\nc"), b"a\r\nb\r\nc");
+    }
+
+    #[test]
+    fn lone_cr_is_preserved() {
+        assert_eq!(normalize(b"a\rb"), b"a\rb");
+    }
+
+    #[test]
+    fn non_utf8_bytes_are_kept() {
+        assert_eq!(normalize(b"a\xff\nb"), b"a\xff\r\nb");
+    }
+}
+
+```
+
+### Core Architecture Module: `src/utils/id.rs`
+```
+//! # Id receipts
+//!
+//! What a write in a protocol namespace prints when it has no payload of
+//! its own to show: the item it acted on, by id, or the items.
+//!
+//! The keys keep the meanings the machine output contract gives them:
+//! `id` names the item as it is after the write, `ids` several items in
+//! the order acted on. The sentence of the text form is not data, so it
+//! stays out of the JSON.
+
+use std::fmt;
+
+use pimalaya_cli::sanitize;
+use schemars::JsonSchema;
+use serde::Serialize;
+
+/// The receipt of a write acting on one item.
+#[derive(Debug, Serialize, JsonSchema)]
+pub struct IdReceipt {
+    /// The id of the item acted on, as it is after the write.
+    pub id: String,
+    /// What the text form says was done, as in `Gmail label created`.
+    #[serde(skip)]
+    pub done: &'static str,
+}
+
+impl fmt::Display for IdReceipt {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        writeln!(f, "{}: {}", self.done, sanitize::text(&self.id))
+    }
+}
+
+/// The receipt of a write acting on several items.
+#[cfg(any(feature = "gmail", feature = "maildir", feature = "mbox"))]
+#[derive(Debug, Serialize, JsonSchema)]
+pub struct IdsReceipt {
+    /// The ids of the items acted on, in the order acted on.
+    pub ids: Vec<String>,
+    /// What the text form says was done, as in `Gmail messages modified`.
+    #[serde(skip)]
+    pub done: &'static str,
+}
+
+#[cfg(any(feature = "gmail", feature = "maildir", feature = "mbox"))]
+impl fmt::Display for IdsReceipt {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        let ids = self.ids.join(", ");
+        writeln!(f, "{}: {}", self.done, sanitize::text(&ids))
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use crate::utils::id::IdReceipt;
+    #[cfg(any(feature = "gmail", feature = "maildir", feature = "mbox"))]
+    use crate::utils::id::IdsReceipt;
+
+    #[test]
+    fn the_sentence_stays_out_of_the_json() {
+        let receipt = IdReceipt {
+            id: "Label_1".into(),
+            done: "Gmail label created",
         };
 
-        let mut capabilities = Vec::new();
-
-        for capability in capability::all() {
-            let backend = resolution.transport(capability);
-
-            #[cfg_attr(not(feature = "pimdir"), allow(unused_mut))]
-            let mut support = StoreSupport::from(resolution.support(capability));
-
-            #[cfg(feature = "pimdir")]
-            if let (Some(Backend::Pimdir), Some(client)) = (backend, &pimdir)
-                && let Some(declared) = client.store_support(capability)?
-            {
-                support = declared;
-            }
-
-            capabilities.push(AccountCapability {
-                name: capability.name(),
-                backend: backend.map(|backend| backend.to_string()),
-                level: support.level,
-                detail: support.detail,
-            });
-        }
-
-        printer.out(AccountCapabilityOutput {
-            account: name,
-            capabilities,
-        })
+        assert_eq!(receipt.to_string(), "Gmail label created: Label_1\n");
+        assert_eq!(
+            serde_json::to_string(&receipt).unwrap(),
+            r#"{"id":"Label_1"}"#
+        );
     }
-}
 
-```
-
-### Core Architecture Module: `src/account/check.rs`
-```
-//! # Account check
-//!
-//! The `account check` command, opening one connection per configured
-//! backend so a credential or an endpoint fails here rather than in the
-//! middle of a real command.
-
-#[cfg(feature = "mbox")]
-use std::fs::File;
-use std::path::PathBuf;
-
-use anyhow::Result;
-#[cfg(feature = "mbox")]
-use anyhow::bail;
-use clap::Parser;
-use pimalaya_cli::{
-    account::{AccountCheck, AccountCheckOutput, BackendCheck, BackendCheckTls},
-    error::PartialOutcome,
-    printer::Printer,
-};
-use pimalaya_config::secret::SecretResolver;
-
-#[cfg(feature = "imap")]
-use crate::config::imap::ImapConfig;
-use crate::{
-    cli::resolve_account,
-    config::tls::{RustlsCryptoConfig, TlsConfig, TlsProviderConfig},
-    error::ErrorCode,
-    unified::backend::Backend,
-};
-
-/// Validate the account configuration.
-///
-/// Every backend `--backend` allows is opened, which exercises the same
-/// handshake and authentication paths a real command takes. The report
-/// names each backend, whether it answered and, for a connection over
-/// TLS, the TLS it was configured with: its own `tls` block over the
-/// account's.
-///
-/// The report is printed whole, each backend with its outcome and, when it
-/// failed, its code and why. A failed backend exits the command with
-/// status 3, the report being the output rather than a failure object.
-#[derive(Debug, Parser)]
-pub struct AccountCheckCommand;
-
-impl AccountCheckCommand {
-    /// Checks every allowed backend of the account and prints the report,
-    /// or fails naming every backend that did not answer.
-    pub fn execute(
-        self,
-        printer: &mut impl Printer,
-        config_paths: &[PathBuf],
-        account_name: Option<&str>,
-        backend: Backend,
-    ) -> Result<()> {
-        let (_, name, account_config) = resolve_account(config_paths, account_name)?;
-
-        #[cfg_attr(
-            not(any(
-                feature = "imap",
-                feature = "jmap",
-                feature = "gmail",
-                feature = "msgraph",
-                feature = "maildir",
-                feature = "mbox",
-                feature = "pimdir",
-                feature = "smtp",
-                feature = "sieve"
-            )),
-            allow(unused_mut)
-        )]
-        let mut backends: Vec<BackendCheck<ErrorCode>> = Vec::new();
-
-        #[cfg_attr(
-            not(any(
-                feature = "imap",
-                feature = "jmap",
-                feature = "gmail",
-                feature = "msgraph",
-                feature = "smtp",
-                feature = "sieve"
-            )),
-            allow(unused_mut, unused_variables)
-        )]
-        let mut resolver = SecretResolver::new();
-
-        #[cfg(feature = "imap")]
-        if backend.allows_imap()
-            && let Some(imap_config) = &account_config.imap
-        {
-            let result = connect_imap(imap_config, &mut resolver);
-            let encrypted = crate::imap::client::parse_imap_server(&imap_config.server)
-                .is_ok_and(|server| server.scheme() == "imaps" || imap_config.starttls);
-            backends.push(check(
-                "imap",
-                result,
-                tls_check(&imap_config.tls, encrypted),
-            ));
-        }
-
-        #[cfg(feature = "jmap")]
-        if backend.allows_jmap()
-            && let Some(jmap_config) = &account_config.jmap
-        {
-            let result = connect_jmap(jmap_config, &mut resolver);
-            let encrypted = crate::jmap::client::parse_server_url(&jmap_config.server)
-                .is_ok_and(|server| server.scheme() == "https");
-            backends.push(check(
-                "jmap",
-                result,
-                tls_check(&jmap_config.tls, encrypted),
-            ));
-        }
-
-        #[cfg(feature = "gmail")]
-        if backend.allows_gmail()
-            && let Some(gmail_config) = &account_config.gmail
-        {
-            let result = connect_gmail(gmail_config, &mut resolver);
-            backends.push(check("gmail", result, tls_check(&gmail_config.tls, true)));
-        }
-
-        #[cfg(feature = "msgraph")]
-        if backend.allows_msgraph()
-            && let Some(msgraph_config) = &account_config.msgraph
-        {
-            let result = connect_msgraph(msgraph_config, &mut resolver);
-            backends.push(check(
-                "msgraph",
-                result,
-                tls_check(&msgraph_config.tls, true),
-            ));
-        }
-
-        #[cfg(feature = "maildir")]
-        if backend.allows_maildir()
-            && let Some(maildir_config) = &account_config.maildir
-        {
-            backends.push(check("maildir", connect_maildir(maildir_config), None));
-        }
-
-        #[cfg(feature = "mbox")]
-        if backend.allows_mbox()
-            && let Some(mbox_config) = &account_config.mbox
-        {
-            backends.push(check("mbox", connect_mbox(mbox_config), None));
-        }
-
-        #[cfg(feature = "pimdir")]
-        if backend.allows_pimdir()
-            && let Some(pimdir_config) = &account_config.pimdir
-        {
-            backends.push(check("pimdir", connect_pimdir(pimdir_config), None));
-        }
-
-        #[cfg(feature = "smtp")]
-        if backend.allows_smtp()
-            && let Some(smtp_config) = &account_config.smtp
-        {
-            let result = connect_smtp(smtp_config, &mut resolver);
-            let encrypted = crate::smtp::client::parse_smtp_server(&smtp_config.server)
-                .is_ok_and(|server| server.scheme() == "smtps" || smtp_config.starttls);
-            backends.push(check(
-                "smtp",
-                result,
-                tls_check(&smtp_config.tls, encrypted),
-            ));
-        }
-
-        #[cfg(feature = "sieve")]
-        if backend.allows_sieve()
-            && let Some(sieve_config) = &account_config.sieve
-        {
-            let result = connect_sieve(sieve_config, &mut resolver);
-            let encrypted = crate::sieve::client::parse_sieve_server(&sieve_config.server)
-                .is_ok_and(|server| {
-                    let starttls = sieve_config.starttls.unwrap_or(server.scheme() == "sieve");
-                    server.scheme() == "sieves" || starttls
-                });
-            backends.push(check(
-                "sieve",
-                result,
-                tls_check(&sieve_config.tls, encrypted),
-            ));
-        }
-
-        if backends.is_empty() {
-            return Err(account_config.no_backend_error(&name, backend, Backend::COMPILED));
-        }
-
-        let output = AccountCheckOutput {
-            accounts: vec![AccountCheck {
-                account: name,
-                backends,
-            }],
+    /// An id is the server's: it cannot drive the terminal.
+    #[test]
+    fn an_id_prints_defused() {
+        let receipt = IdReceipt {
+            id: "a\u{1b}[2J".into(),
+            done: "Done",
         };
+        assert_eq!(receipt.to_string(), "Done: a\u{fffd}[2J\n");
+    }
 
-        let ok = output.ok();
-        printer.out(output)?;
-
-        if !ok {
-            return Err(PartialOutcome::default().into());
-        }
-
-        Ok(())
+    #[cfg(any(feature = "gmail", feature = "maildir", feature = "mbox"))]
+    #[test]
+    fn several_ids_print_defused() {
+        let receipt = IdsReceipt {
+            ids: vec!["a\u{1b}[2J".into(), "b".into()],
+            done: "Done",
+        };
+        assert_eq!(receipt.to_string(), "Done: a\u{fffd}[2J, b\n");
     }
 }
 
-/// Opens an authenticated IMAP session and drops it.
-#[cfg(feature = "imap")]
-fn connect_imap(imap_config: &ImapConfig, resolver: &mut SecretResolver) -> Result<()> {
-    use io_imap::{
-        client::{ImapClientStd, ImapClientStdConnectOptions, default_port},
-        session::ImapSessionOpenOptions,
-    };
-    use io_sasl::mechanism::Sasl;
-
-    use crate::{
-        config::proxy::ProxyConfig,
-        imap::{client::parse_imap_server, id::resolve_auto_id_params},
-    };
-
-    let auto_id = resolve_auto_id_params(&imap_config.id)?;
-    let server = parse_imap_server(&imap_config.server)?;
-    let sasl: Option<Sasl> = imap_config
-        .sasl
-        .clone()
-        .map(|cfg| {
-            let host = server.host_str().unwrap_or_default();
-            let port = server.port().unwrap_or(default_port(server.scheme()));
-            cfg.try_into_sasl(host, port, resolver)
-        })
-        .transpose()?;
-    let opts = ImapClientStdConnectOptions {
-        tls: imap_config.tls.clone().into_tls(imap_config.alpn.clone())?,
-        proxy: ProxyConfig::resolve(imap_config.proxy.clone(), resolver)?,
-        sasl,
-        session: ImapSessionOpenOptions {
-            starttls: imap_config.starttls,
-            auto_id,
-            sasl_ir: imap_config.sasl_ir,
-            ..Default::default()
-        },
-    };
-    let _ = ImapClientStd::connect(&server, opts)?;
-
-    Ok(())
-}
-
-/// Opens a JMAP client and fetches the session object.
-#[cfg(feature = "jmap")]
-fn connect_jmap(
-    jmap_config: &crate::config::jmap::JmapConfig,
-    resolver: &mut SecretResolver,
-) -> Result<()> {
-    use io_jmap::client::JmapClientStd;
-
-    use crate::jmap::client::{connect_options, jmap_http_auth, parse_server_url};
-
-    let http_auth = jmap_http_auth(jmap_config.auth.clone(), resolver)?;
-    let opts = connect_options(jmap_config, resolver)?;
-    let url = parse_server_url(&jmap_config.server)?;
-    let mut client = JmapClientStd::connect(&url, http_auth, opts)?;
-    client.session_get(&url)?;
-
-    Ok(())
-}
-
-/// Opens a Gmail client and fetches the account profile.
-#[cfg(feature = "gmail")]
-fn connect_gmail(
-    gmail_config: &crate::config::gmail::GmailConfig,
-    resolver: &mut SecretResolver,
-) -> Result<()> {
-    use io_gmail::v1::client::{GmailClientStd, GmailClientStdConnectOptions};
-    use secrecy::ExposeSecret;
-
-    use crate::{config::proxy::ProxyConfig, gmail::client::gmail_token};
-
-    let token = gmail_token(gmail_config.auth.clone(), resolver)?;
-    let options = GmailClientStdConnectOptions {
-        tls: gmail_config
-            .tls
-            .clone()
-            .into_tls(gmail_config.alpn.clone())?,
-        proxy: ProxyConfig::resolve(gmail_config.proxy.clone(), resolver)?,
-        user_id: gmail_config.user_id.clone(),
-    };
-    let mut client = GmailClientStd::connect(token.expose_secret(), options)?;
-    client.profile_get()?;
-
-    Ok(())
-}
-
-/// Opens a Microsoft Graph client and fetches the signed-in user.
-#[cfg(feature = "msgraph")]
-fn connect_msgraph(
-    msgraph_config: &crate::config::msgraph::MsgraphConfig,
-    resolver: &mut SecretResolver,
-) -> Result<()> {
-    use io_msgraph::v1::client::
 ```
 
-### Core Architecture Module: `src/account/cli.rs`
+### Core Architecture Module: `src/utils/listing.rs`
 ```
-//! # Account command
+//! # Listing
 //!
-//! The `account` command, dispatching onto its subcommands.
+//! What Himalaya's lists print beyond pimalaya-cli's [`Listing`] frame.
+//!
+//! [`Listing`]: pimalaya_cli::listing::Listing
 
-use std::path::PathBuf;
+/// The unread and total counts of a mailbox as one cell, `3/120`, a count
+/// the backend gave none of as `-`, nothing when it gave neither.
+#[cfg(unified)]
+pub fn counts(unread: Option<u64>, total: Option<u64>) -> String {
+    let count = |n: Option<u64>| n.map_or_else(|| String::from("-"), |n| n.to_string());
 
-use anyhow::Result;
-use clap::Subcommand;
-use pimalaya_cli::printer::Printer;
-
-use crate::{
-    account::{
-        capability::AccountCapabilityCommand, check::AccountCheckCommand, list::AccountListCommand,
-    },
-    unified::backend::Backend,
-};
-
-/// Manage accounts defined in the TOML configuration file.
-///
-/// An account is a named group of backend settings. These subcommands
-/// inspect them and validate their connection; creating one means adding
-/// an `[accounts.<name>]` table, as config.sample.toml shows.
-#[derive(Debug, Subcommand)]
-pub enum AccountCommand {
-    #[command(visible_alias = "ls")]
-    List(AccountListCommand),
-    Check(AccountCheckCommand),
-    #[command(alias = "capabilities", alias = "caps")]
-    Capability(AccountCapabilityCommand),
-}
-
-impl AccountCommand {
-    /// Runs the subcommand against the configuration `-c` names.
-    pub fn execute(
-        self,
-        printer: &mut impl Printer,
-        config_paths: &[PathBuf],
-        account_name: Option<&str>,
-        backend: Backend,
-    ) -> Result<()> {
-        match self {
-            Self::List(cmd) => cmd.execute(printer, config_paths),
-            Self::Check(cmd) => cmd.execute(printer, config_paths, account_name, backend),
-            Self::Capability(cmd) => cmd.execute(printer, config_paths, account_name, backend),
-        }
+    match (unread, total) {
+        (None, None) => String::new(),
+        (unread, total) => format!("{}/{}", count(unread), count(total)),
     }
 }
 
 ```
 
-### Core Architecture Module: `src/account/context.rs`
+### Core Architecture Module: `src/utils/mod.rs`
 ```
-//! # Account context
+//! # Utilities
 //!
-//! The merged runtime account every command consumes, folded by the
-//! dispatch layer from the global [`Config`] then from the selected
-//! `[accounts.<name>]` block.
-//!
-//! Defaults are applied by the accessors at consumption time rather than
-//! baked in during the merge, so every field stays an `Option` and the two
-//! layers compose.
+//! The small helpers several command families share: line endings, list
+//! counts, raw output, write receipts and server URLs.
 
-use std::{collections::HashMap, path::PathBuf};
-#[cfg(any(backend, feature = "smtp"))]
-use std::{env::temp_dir, path::Path};
+#[cfg(bindings)]
+pub mod crlf;
+#[cfg(any(
+    feature = "gmail",
+    feature = "msgraph",
+    feature = "jmap",
+    feature = "maildir",
+    feature = "mbox",
+    feature = "sieve"
+))]
+pub mod id;
+pub mod listing;
+#[cfg(any(feature = "gmail", feature = "msgraph"))]
+pub mod output;
+#[cfg(any(
+    feature = "imap",
+    feature = "smtp",
+    feature = "jmap",
+    feature = "sieve"
+))]
+pub mod url;
 
-#[cfg(any(backend, feature = "smtp"))]
-use dirs::download_dir;
-
-use crate::config::{
-    AccountConfig, Config,
-    message::{PostingStyle, SaveCopyConfig},
-};
-#[cfg(any(backend, feature = "smtp"))]
-use crate::unified::email::mailbox::{Mailbox, MailboxRole};
-
-/// chrono `strftime` format of an envelope date.
-#[cfg(any(backend, feature = "smtp"))]
-const DEFAULT_DATETIME_FMT: &str = "%F %R";
-/// Page size of `envelope list` when nothing names one.
-#[cfg(any(backend, feature = "smtp"))]
-const DEFAULT_ENVELOPES_LIST_PAGE_SIZE: u32 = 25;
-/// RFC 3676 section 4.3 signature separator.
-#[cfg(any(backend, feature = "smtp"))]
-const DEFAULT_SIGNATURE_DELIM: &str = "-- \n";
-
-/// Merged runtime account settings consumed by every command.
-#[derive(Debug, Default)]
-pub struct Account {
-    /// Name of the account, from its `[accounts.<name>]` block.
-    pub name: Option<String>,
-    /// Address the account sends as.
-    pub email: Option<String>,
-    /// The IMAP and SMTP logins holding an `@`, which a reply to all
-    /// leaves out beside `email`.
-    pub logins: Vec<String>,
-    /// Name that address carries.
-    pub display_name: Option<String>,
-    /// Signature appended to a composed message.
-    pub signature: Option<String>,
-    /// Separator written before the signature.
-    pub signature_delim: Option<String>,
-    /// Directory attachments are downloaded to.
-    pub downloads_dir: Option<PathBuf>,
-    /// chrono `strftime` format of an envelope date.
-    pub datetime_fmt: Option<String>,
-    /// Whether an envelope date is converted to the local timezone.
-    pub datetime_local_tz: Option<bool>,
-    /// Page size of `envelope list` when `-s/--page-size` is not passed.
-    pub envelopes_list_page_size: Option<u32>,
-    /// Mailbox aliases, keys lowercased, an account entry overwriting the
-    /// global one of the same name.
-    pub mailbox_alias: HashMap<String, String>,
-    /// Mailbox a sent message is copied to when `--save` is not passed.
-    pub save_copy: Option<SaveCopyConfig>,
-    /// Posting style of `message reply` when `--posting-style` is not
-    /// passed.
-    pub reply_posting_style: Option<PostingStyle>,
-    /// Posting style of `message forward` when `--posting-style` is not
-    /// passed.
-    pub forward_posting_style: Option<PostingStyle>,
-}
-
-impl Account {
-    /// Folds the fields `other` sets on top of `self`.
-    pub fn merge(self, other: Self) -> Self {
-        let mut mailbox_alias = self.mailbox_alias;
-        mailbox_alias.extend(other.mailbox_alias);
-
-        Self {
-            name: other.name.or(self.name),
-
-            email: other.email.or(self.email),
-            logins: [self.logins, other.logins].concat(),
-            display_name: other.display_name.or(self.display_name),
-            signature: other.signature.or(self.signature),
-            signature_delim: other.signature_delim.or(self.signature_delim),
-
-            downloads_dir: other.downloads_dir.or(self.downloads_dir),
-
-            datetime_fmt: other.datetime_fmt.or(self.datetime_fmt),
-            datetime_local_tz: other.datetime_local_tz.or(self.datetime_local_tz),
-            envelopes_list_page_size: other
-                .envelopes_list_page_size
-                .or(self.envelopes_list_page_size),
-
-            mailbox_alias,
-            save_copy: other.save_copy.or(self.save_copy),
-            reply_posting_style: other.reply_posting_style.or(self.reply_posting_style),
-            forward_posting_style: other.forward_posting_style.or(self.forward_posting_style),
-        }
-    }
-
-    /// Name of the account, empty until the dispatch names it.
-    #[cfg(any(backend, feature = "sieve"))]
-    pub fn name(&self) -> &str {
-        self.name.as_deref().unwrap_or_default()
-    }
-}
-
-#[cfg(any(backend, feature = "smtp"))]
-impl Account {
-    /// Resolves the `From` header into an address and its name.
-    ///
-    /// Kept apart so the MIME builder quotes. `--from` wins whole, never
-    /// grafted onto the configured name; a `None` address omits the header.
-    pub fn resolve_from<'a>(&'a self, over: Option<&'a str>) -> (Option<&'a str>, Option<&'a str>) {
-        match over {
-            Some(address) => (Some(address), None),
-            None => (self.email.as_deref(), self.display_name.as_deref()),
-        }
-    }
-
-    /// Resolves the signature a composed message ends with.
-    ///
-    /// `--signature` wins, and `--signature-file` answers in the builder
-    /// instead, which is why the configured signature stands down rather
-    /// than shadowing it. With neither, the merged account answers.
-    pub fn resolve_signature<'a>(
-        &'a self,
-        over: Option<&'a str>,
-        file: Option<&Path>,
-    ) -> Option<&'a str> {
-        match (over, file) {
-            (Some(signature), _) => Some(signature),
-            (None, Some(_)) => None,
-            (None, None) => self.signature.as_deref(),
-        }
-    }
-
-    /// Resolves the mailbox a composed message is saved to.
-    ///
-    /// `--save` wins, and `--no-save` skips the configured copy. A
-    /// message that is not sent is saved only when asked, the configured
-    /// copy being about sent mail.
-    pub fn resolve_save<'a>(
-        &'a self,
-        over: Option<&'a str>,
-        no_save: bool,
-        send: bool,
-    ) -> Option<&'a str> {
-        if over.is_some() || no_save || !send {
-            return over;
-        }
-
-        match self.save_copy.as_ref()? {
-            SaveCopyConfig::Enabled(true) => Some(MailboxRole::Sent.as_str()),
-            SaveCopyConfig::Enabled(false) => None,
-            SaveCopyConfig::Mailbox(mailbox) => Some(mailbox),
-        }
-    }
-
-    /// Resolves the posting style of `message reply`, `--posting-style`
-    /// winning and `top` answering when nothing is configured.
-    pub fn resolve_reply_posting_style(&self, over: Option<PostingStyle>) -> PostingStyle {
-        over.or(self.reply_posting_style).unwrap_or_default()
-    }
-
-    /// Resolves the posting style of `message forward`, `--posting-style`
-    /// winning and `top` answering when nothing is configured.
-    pub fn resolve_forward_posting_style(&self, over: Option<PostingStyle>) -> PostingStyle {
-        over.or(self.forward_posting_style).unwrap_or_default()
-    }
-
-    /// Separator written before the signature, verbatim, defaulting to
-    /// the RFC 3676 section 4.3 `"-- \n"`.
-    pub fn signature_delim(&self) -> &str {
-        self.signature_delim
-            .as_deref()
-            .unwrap_or(DEFAULT_SIGNATURE_DELIM)
-    }
-
-    /// Directory attachments are downloaded to, falling back to the
-    /// system one then to the temporary directory.
-    pub fn downloads_dir(&self) -> PathBuf {
-        self.downloads_dir
-            .clone()
-            .or_else(download_dir)
-            .unwrap_or_else(temp_dir)
-    }
-
-    /// chrono `strftime` format of an envelope date, defaulting to
-    /// `%F %R`.
-    pub fn datetime_fmt(&self) -> &str {
-        self.datetime_fmt.as_deref().unwrap_or(DEFAULT_DATETIME_FMT)
-    }
-
-    /// Whether a `Date:` header is converted to the local timezone,
-    /// defaulting to `true`.
-    pub fn datetime_local_tz(&self) -> bool {
-        self.datetime_local_tz.unwrap_or(true)
-    }
-
-    /// Page size of `envelope list` when `-s/--page-size` is not passed,
-    /// defaulting to 25.
-    pub fn envelopes_list_page_size(&self) -> u32 {
-        self.envelopes_list_page_size
-            .unwrap_or(DEFAULT_ENVELOPES_LIST_PAGE_SIZE)
-    }
-
-    /// Resolves `name` through the alias map, case-insensitively.
-    ///
-    /// An unmatched name comes back verbatim, so a caller passes either an
-    /// alias or a raw backend id without knowing which.
-    pub fn resolve_mailbox<'a>(&'a self, name: &'a str) -> &'a str {
-        let key = name.to_lowercase();
-        self.mailbox_alias
-            .get(&key)
-            .map(String::as_str)
-            .unwrap_or(name)
-    }
-
-    /// Overlays the `mailbox.alias.<role>` entries onto the roles the
-    /// backend reported.
-    ///
-    /// The aliased mailbox (by id, else by a unique name) takes the role
-    /// from any other, correcting a mislabelling server. `resolve` maps an
-    /// alias spelled several ways (a Maildir `./` or `/`) onto one id.
-    pub fn apply_role_aliases(
-        &self,
-        mailboxes: &mut [Mailbox],
-        mut resolve: impl FnMut(&str) -> Option<String>,
-    ) {
-        for (key, alias) in &self.mailbox_alias {
-            let Some(role) = MailboxRole::known(key) else {
-                continue;
-            };
-
-            let resolved = resolve(alias);
-            let by_id =
-                |mailbox: &&Mailbox| mailbox.id == *alias || resolved.as_ref() == Some(&mailbox.id);
-
-            let id = match mailboxes.iter().find(by_id) {
-                Some(mailbox) => mailbox.id.clone(),
-                None => {
-                    let mut named = mailboxes.iter().filter(|mailbox| mailbox.name == *alias);
-                    match (named.next(), named.next()) {
-                        (Some(mailbox), None) => mailbox.id.clone(),
-                        _ => continue,
-                    }
-                }
-            };
-
-            for mailbox in mailboxes.iter_mut() {
-                if mailbox.id == id {
-                    mailbox.role = Some(role.clone());
-                } else if mailbox.role.as_ref() == Some(&role) {
-                    mailbox.role = None;
-                }
-            }
-        }
-    }
-}
-
-/// Lowercases every alias key, leaving the values untouched.
-///
-/// Run a
 ```
 
 
@@ -1682,44 +1182,303 @@ impl Account {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4a408ddc` (2026-11-28)
-**Commit Message**: docs: put the Gmail API first, IMAP and SMTP with an Ortie token second
+### Incident Patch 1: `1e627341` (2026-12-26)
+**Commit Message**: build: follow io-pimdir, whose index gives a hostile item up
 
-**File**: `README.md` (modified, +13/-2)
+**File**: `Cargo.lock` (modified, +6/-7)
 ```diff
-@@ -229,11 +229,19 @@ smtp.sasl.plain.password.command = "pass show fastmail"
+@@ -851,8 +851,7 @@ dependencies = [
+ [[package]]
+ name = "ical-rs"
+ version = "0.7.3"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "87c99e9e61b28da43ab66a0c676ba4678b3060cd4ba6690e6295f5e0085b6496"
++source = "git+https://github.com/pimalaya/ical?branch=master#bf3b89ad5d0e56772aacb75f304a7a9c4b590b79"
+ dependencies = [
+  "jiff",
+  "jiff-tzdb",
+@@ -1021,7 +1020,7 @@ dependencies = [
+ [[package]]
+ name = "io-jmap"
+ version = "0.11.1"
+-source = "git+https://github.com/pimalaya/io-jmap?branch=master#7e92390910ea5f386f48f6b2342563e10756ec6e"
++source = "git+https://github.com/pimalaya/io-jmap?branch=master#4fa4f4e23ec3608a25d03d1488a703b221e8cdc8"
+ dependencies = [
+  "base64-codec",
+  "blake3",
+@@ -1043,7 +1042,7 @@ dependencies = [
+ [[package]]
+ name = "io-maildir"
+ version = "0.5.0"
+-source = "git+https://github.com/pimalaya/io-maildir?branch=master#da410f30f5742d1ea76eb4443ccf105385837c7f"
++source = "git+https://github.com/pimalaya/io-maildir?branch=master#de0ee3606fa61630e5925734454c52277e017b6f"
+ dependencies = [
+  "io-env",
+  "io-free",
+@@ -1074,7 +1073,7 @@ dependencies = [
+ [[package]]
+ name = "io-mbox"
+ version = "0.2.0"
+-source = "git+https://github.com/pimalaya/io-mbox?branch=master#2d71988abd265db50f4f02a8ec7b503c6df0d1d1"
++source = "git+https://github.com/pimalaya/io-mbox?branch=master#8cab3544a9ab2524862b6729eb7337d42a303eba"
+ dependencies = [
+  "io-free",
+  "io-fs",
+@@ -1186,7 +1185,7 @@ dependencies = [
+ [[package]]
+ name = "io-pim-backends"
+ version = "0.1.0"
+-source = "git+https://github.com/pimalaya/io-pim-backends?branch=master#54b2bcb4a81c92846d7b1d23f1f1d7b8570ac53c"
++source = "git+https://github.com/pimalaya/io-pim-backends?branch=master#c187c388d1ac413a2e88e1266ae9c576f69bbc09"
+ dependencies = [
+  "io-free",
+  "io-gmail",
+@@ -1204,7 +1203,7 @@ dependencies = [
+ [[package]]
+ name = "io-pimdir"
+ version = "1.0.0"
+-source = "git+https://github.com/pimalaya/io-pimdir?branch=master#a2340967e823d3ca7caf1b2c0a22814f646afffa"
++source = "git+https://github.com/pimalaya/io-pimdir?branch=master#335cc1a69a3fb73528c62a9b7eaf7f9326f34c8c"
+ dependencies = [
+  "blake3",
+  "chrono",
+```
+
+**File**: `Cargo.toml` (modified, +1/-0)
+```diff
+@@ -93,6 +93,7 @@ url = { version = "2.5", default-features = false, optional = true }
  
- ### Gmail
+ [patch.crates-io]
+ base64-codec = { git = "https://github.com/pimalaya/base64-codec", branch = "master" }
++ical-rs = { git = "https://github.com/pimalaya/ical", branch = "master" }
+ io-env = { git = "https://github.com/io-free/io-env", branch = "master" }
+ io-env-std = { git = "https://github.com/io-free/io-env-std", branch = "master" }
+ io-free = { git = "https://github.com/io-free/io-free", branch = "master" }
+```
+
+---
+
+### Incident Patch 2: `c3a8eaab` (2026-12-26)
+**Commit Message**: build: read the io-free crates at their new address
+
+The base crates moved to https://github.com/io-free: the pins, the links
+and the allowed sources name the new organisation. The old addresses
+redirect.
+
+**File**: `CONTRIBUTING.md` (modified, +1/-1)
+```diff
+@@ -19,7 +19,7 @@ Himalaya is the CLI front-end of the Pimalaya email stack, a thin shell driving
+ - local storage semantics belong in [io-maildir](https://github.com/pimalaya/io-maildir) and [io-mbox](https://github.com/pimalaya/io-mbox);
+ - the commands, rendering, composition and the shared cross-protocol surface live here.
  
--Use an [app password](https://myaccount.google.com/apppasswords) for IMAP and SMTP, or an OAuth 2.0 token from [Ortie](https://github.com/pimalaya/ortie) for the Gmail API, replacing both blocks. Special mailboxes live under `[Gmail]/`, so alias them.
-+Use the Gmail API with an OAuth 2.0 token from [Ortie](https://github.com/pimalaya/ortie)'s Google account.
+-The clap, printer, plain text layout (columns and fields), prompt, first-run welcome, REPL loop and MCP protocol come from [pimalaya/cli](https://github.com/pimalaya/cli), the TOML loader, account resolution and secret resolution from [pimalaya/config](https://github.com/pimalaya/config), the modules performing the I/O (network with its TLS and proxy, files, programs, clock) from the std host crate of each domain ([pimalaya/io-net-std](https://github.com/pimalaya/io-net-std) and its siblings io-fs-std, io-env-std, io-process-std, io-random-std and io-time-std), the SASL mechanisms from [pimalaya/io-sasl](https://github.com/pimalaya/io-sasl), and MIME composition from [pimalaya/mml](https://github.com/pimalaya/mml). The src/lib.rs header maps each backend to its crate.
++The clap, printer, plain text layout (columns and fields), prompt, first-run welcome, REPL loop and MCP protocol come from [pimalaya/cli](https://github.com/pimalaya/cli), the TOML loader, account resolution and secret resolution from [pimalaya/config](https://github.com/pimalaya/config), the modules performing the I/O (network with its TLS and proxy, files, programs, clock) from the std host crate of each domain ([io-free/io-net-std](https://github.com/io-free/io-net-std) and its siblings io-fs-std, io-env-std, io-process-std, io-random-std and io-time-std), the SASL mechanisms from [io-free/io-sasl](https://github.com/io-free/io-sasl), and MIME composition from [pimalaya/mml](https://github.com/pimalaya/mml). The src/lib.rs header maps each backend to its crate.
  
- ```toml
- [accounts.gmail]
+ ## Feature matrix
  
-+gmail.auth.token.command = ["ortie", "token", "show", "-a", "google"]
-+```
-+
-+Or IMAP and SMTP, with an [app password](https://myaccount.google.com/apppasswords) or the same Ortie token over `xoauth2` (in place of `plain`, as for Outlook below). Special mailboxes live under `[Gmail]/`, so alias them.
-+
-+```toml
-+[accounts.gmail-imap]
-+
- imap.server = "imaps://imap.gmail.com:993"
- imap.sasl.plain.username = "example@gmail.com"
- imap.sasl.plain.password.command = "pass show gmail"
-@@ -247,7 +255,10 @@ mailbox.alias.drafts = "[Gmail]/Drafts"
- mailbox.alias.trash = "[Gmail]/Trash"
- mailbox.alias.archive = "[Gmail]/All Mail"
+```
+
+**File**: `Cargo.lock` (modified, +30/-30)
+```diff
+@@ -921,15 +921,15 @@ dependencies = [
+ [[package]]
+ name = "io-env"
+ version = "0.1.0"
+-source = "git+https://github.com/pimalaya/io-env?branch=master#f859d7741185ac2d403f36c936294f2a81d0e8c5"
++source = "git+https://github.com/io-free/io-env?branch=master#7d03e2cf67a5cec9aefbaf5a94f5035d6ac46fcb"
+ dependencies = [
+  "io-free",
+ ]
  
--# gmail.auth.token.command = ["ortie", "token", "show", "-a", "gmail"]
-+# imap.sasl.xoauth2.username = "example@gmail.com"
-+# imap.sasl.xoauth2.token.command = ["ortie", "token", "show", "-a", "google"]
-+# smtp.sasl.xoauth2.username = "example@gmail.com"
-+# smtp.sasl.xoauth2.token.command = ["ortie", "token", "show", "-a", "google"]
- ```
+ [[package]]
+ name = "io-env-std"
+ version = "0.1.0"
+-source = "git+https://github.com/pimalaya/io-env-std?branch=master#098abb6ec142eeb44a99fd7c859b404645de5ce7"
++source = "git+https://github.com/io-free/io-env-std?branch=master#909f9f1d0de7f36c57ca863e997d06de0f3cbcb8"
+ dependencies = [
+  "gethostname",
+  "io-env",
+@@ -940,20 +940,20 @@ dependencies = [
+ [[package]]
+ name = "io-free"
+ version = "0.1.0"
+-source = "git+https://github.com/pimalaya/io-free?branch=master#2b6c38eac2506d8989aca6d1cd994dd6986d8a8b"
++source = "git+https://github.com/io-free/io-free?branch=master#bf416be3286789a3f413bd1ce81f0e809c4531de"
  
- ### Outlook
+ [[package]]
+ name = "io-fs"
+ version = "0.1.0"
+-source = "git+https://github.com/pimalaya/io-fs?branch=master#0914e7f04308b30b198b960cbe779a07e04a11f6"
++source = "git+https://github.com/io-free/io-fs?branch=master#e3a9603ee7e44bbf2be842249d7a036ad55feebe"
+ dependencies = [
+  "io-free",
+ ]
+ 
+ [[package]]
+ name = "io-fs-std"
+ version = "0.1.0"
+-source = "git+https://github.com/pimalaya/io-fs-std?branch=master#6ba4e28d7817bb63ae174a7f491842369228e9b2"
++source = "git+https://github.com/io-free/io-fs-std?branch=master#eac66657d17d39e76e306dc144fee8e2258de63d"
+ dependencies = [
+  "io-free",
+  "io-fs",
+@@ -964,7 +964,7 @@ dependencies = [
+ [[package]]
+ name = "io-gmail"
+ version = "0.10.0"
+-source = "git+https://github.com/pimalaya/io-gmail?branch=master#affc3cf506ca96131041a0e58137d3853d229ca8"
++source = "git+https://github.com/pimalaya/io-gmail?branch=master#e75df2ee5ab806c6532983d5a85bba7539aaad35"
+ dependencies = [
+  "base64-codec",
+  "chrono",
+@@ -985,7 +985,7 @@ dependencies = [
+ [[package]]
+ name = "io-http"
+ version = "0.9.0"
+-source = "git+https://github.com/pimalaya/io-http?branch=master#b6b702f1a53b66e440de0eeefafd3e18730e1393"
++source = "git+https://github.com/io-free/io-http?branch=master#48750b7e1dda86631087925f48434f88cfb69493"
+ dependencies = [
+  "base64-codec",
+  "httparse",
+@@ -1001,7 +1001,7 @@ dependencies = [
+ [[package]]
+ name = "io-imap"
+ version = "0.12.0"
+-source = "git+https://github.com/pimalaya/io-imap?branch=master#772356b8038ffe893a2d805ad9fdae475bf056de"
++source = "git+https://github.com/pimalaya/io-imap?branch=master#889a32fd05cfaff502442a9561b7b942f2d3fd01"
+ dependencies = [
+  "base64-codec",
+  "chrono",
+@@ -1021,7 +1021,7 @@ dependencies = [
+ [[package]]
+ name = "io-jmap"
+ version = "0.11.1"
+-source = "git+https://github.com/pimalaya/io-jmap?branch=master#dbd800e04f0c83785589d128c84043556ffa718d"
++source = "git+https://github.com/pimalaya/io-jmap?branch=master#7e92390910ea5f386f48f6b2342563e10756ec6e"
+ dependencies = [
+  "base64-codec",
+  "blake3",
+@@ -1043,7 +1043,7 @@ dependencies = [
+ [[package]]
+ name = "io-maildir"
+ version = "0.5.0"
+-source = "git+https://github.com/pimalaya/io-maildir?branch=master#ad2221115bc14967813e9fed175f737d60e18f25"
++source = "git+https://github.com/pimalaya/io-maildir?branch=master#da410f30f5742d1ea76eb4443ccf105385837c7f"
+ dependencies = [
+  "io-env",
+  "io-free",
+@@ -1058,7 +1058,7 @@ dependencies = [
+ [[package]]
+ name = "io-managesieve"
+ version = "0.6.0"
+-source = "git+https://github.com/pimalaya/io-managesieve?branch=master#ca48bcc9524a5ac08938aae35da1c80df09db3ad"
++source = "git+https://github.com/pimalaya/io-managesieve?branch=master#7d85ffec77a7c58af9ca4c2665ce5799c6c2dcd2"
+ dependencies = [
+  "base64",
+  "io-free",
+@@ -1074,7 +1074,7 @@ dependencies = [
+ [[package]]
+ name = "io-mbox"
+ version = "0.2.0"
+-source = "git+https://github.com/pimalaya/io-mbox?branch=master#2045d2381049710fb5d99652613bc97b5e3baa6e"
++source = "git+https://github.com/pimalaya/io-mbox?branch=master#2d71988abd265db50f4f02a8ec7b503c6df0d1d1"
+ dependencies = [
+  "io-free",
+  "io-fs",
+@@ -1093,7 +1093,7 @@ dependencies = [
+ [[package]]
+ name = "io-msgraph"
+ version = "0.11.1"
+-source = "git+https://github.com/pimalaya/io-msgraph?branch=master#2bbcc17c2e8b563d6b5da11958e7948a230d6b8e"
++source = "git+https://github.com/pimalaya/io-msgraph?branch=master#df744af4a162838dbb54cc602dcdcac2a5f61186"
+ dependencies = [
+  "base64-codec",
+  "chrono",
+@@ -1113,15 +1113,15 @@ dependencies = [
+ [[package]]
+ name = "io-net"
+ version = "0.1.0"
+-source = "git+https://github.com/pimalaya/io-net?branch=master#0f97a92d90a4729e8025904fd48b141738e3d796"
++source = "git+https://github.com/io-free/io-net?branch=master#d31bee7616a618cee6e1fa475ad96e19051636ab"
+ dependencies = [
+  "io-free",
+ ]
+ 
+ [[package]]
+ name = "io-net-std"
+ version = "0.1.0"
+-source = "git+https://github.com/pimalaya/io-net-std?branch=master#c5685483c50636bd4a37131c34c0885b9bdf27cc"
++source = "git+https://github.com/io-free/io-net-std?branch=master#9cf7db08646a1887d350c801673d14c1d16b
+```
+
+**File**: `Cargo.toml` (modified, +18/-18)
+```diff
+@@ -93,34 +93,34 @@ url = { version = "2.5", default-features = false, optional = true }
+ 
+ [patch.crates-io]
+ base64-codec = { git = "https://github.com/pimalaya/base64-codec", branch = "master" }
+-io-env = { git = "https://github.com/pimalaya/io-env", branch = "master" }
+-io-env-std = { git = "https://github.com/pimalaya/io-env-std", branch = "master" }
+-io-free = { git = "https://github.com/pimalaya/io-free", branch = "master" }
+-io-fs = { git = "https://github.com/pimalaya/io-fs", branch = "master" }
+-io-fs-std = { git = "https://github.com/pimalaya/io-fs-std", branch = "master" }
++io-env = { git = "https://github.com/io-free/io-env", branch = "master" }
++io-env-std = { git = "https://github.com/io-free/io-env-std", branch = "master" }
++io-free = { git = "https://github.com/io-free/io-free", branch = "master" }
++io-fs = { git = "https://github.com/io-free/io-fs", branch = "master" }
++io-fs-std = { git = "https://github.com/io-free/io-fs-std", branch = "master" }
+ io-gmail = { git = "https://github.com/pimalaya/io-gmail", branch = "master" }
+-io-http = { git = "https://github.com/pimalaya/io-http", branch = "master" }
++io-http = { git = "https://github.com/io-free/io-http", branch = "master" }
+ io-imap = { git = "https://github.com/pimalaya/io-imap", branch = "master" }
+ io-jmap = { git = "https://github.com/pimalaya/io-jmap", branch = "master" }
+ io-maildir = { git = "https://github.com/pimalaya/io-maildir", branch = "master" }
+ io-managesieve = { git = "https://github.com/pimalaya/io-managesieve", branch = "master" }
+ io-mbox = { git = "https://github.com/pimalaya/io-mbox", branch = "master" }
+ io-msgraph = { git = "https://github.com/pimalaya/io-msgraph", branch = "master" }
+-io-net = { git = "https://github.com/pimalaya/io-net", branch = "master" }
+-io-net-std = { git = "https://github.com/pimalaya/io-net-std", branch = "master" }
+-io-notify = { git = "https://github.com/pimalaya/io-notify", branch = "master" }
+-io-oauth = { git = "https://github.com/pimalaya/io-oauth", branch = "master" }
++io-net = { git = "https://github.com/io-free/io-net", branch = "master" }
++io-net-std = { git = "https://github.com/io-free/io-net-std", branch = "master" }
++io-notify = { git = "https://github.com/io-free/io-notify", branch = "master" }
++io-oauth = { git = "https://github.com/io-free/io-oauth", branch = "master" }
+ io-pim = { git = "https://github.com/pimalaya/io-pim", branch = "master" }
+ io-pim-backends = { git = "https://github.com/pimalaya/io-pim-backends", branch = "master" }
+ io-pimdir = { git = "https://github.com/pimalaya/io-pimdir", branch = "master" }
+-io-process = { git = "https://github.com/pimalaya/io-process", branch = "master" }
+-io-process-std = { git = "https://github.com/pimalaya/io-process-std", branch = "master" }
+-io-random = { git = "https://github.com/pimalaya/io-random", branch = "master" }
+-io-random-std = { git = "https://github.com/pimalaya/io-random-std", branch = "master" }
+-io-sasl = { git = "https://github.com/pimalaya/io-sasl", branch = "master" }
++io-process = { git = "https://github.com/io-free/io-process", branch = "master" }
++io-process-std = { git = "https://github.com/io-free/io-process-std", branch = "master" }
++io-random = { git = "https://github.com/io-free/io-random", branch = "master" }
++io-random-std = { git = "https://github.com/io-free/io-random-std", branch = "master" }
++io-sasl = { git = "https://github.com/io-free/io-sasl", branch = "master" }
+ io-smtp = { git = "https://github.com/pimalaya/io-smtp", branch = "master" }
+-io-socks = { git = "https://github.com/pimalaya/io-socks", branch = "master" }
+-io-time = { git = "https://github.com/pimalaya/io-time", branch = "master" }
+-io-time-std = { git = "https://github.com/pimalaya/io-time-std", branch = "master" }
++io-socks = { git = "https://github.com/io-free/io-socks", branch = "master" }
++io-time = { git = "https://github.com/io-free/io-time", branch = "master" }
++io-time-std = { git = "https://github.com/io-free/io-time-std", branch = "master" }
+ pimalaya-cli = { git = "https://github.com/pimalaya/cli", branch = "master" }
+ pimalaya-config = { git = "https://github.com/pimalaya/config", branch = "master" }
+```
+
+**File**: `deny.toml` (modified, +1/-1)
+```diff
+@@ -14,7 +14,7 @@ targets = [
+ ]
+ 
+ [sources]
+-allow-org.github = ["pimalaya"]
++allow-org.github = ["io-free", "pimalaya"]
+ unknown-git = "deny"
+ unknown-registry = "deny"
+ 
 ```
 
 #### Recent Merged Pull Requests:
@@ -1748,41 +1507,39 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. docs: put the Gmail API first, IMAP and SMTP with an Ortie token second
+## X. build: follow io-pimdir, whose index gives a hostile item up
 
 **RULE**:
-When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pimalaya/himalaya. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pimalaya/himalaya. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4a408ddc`: docs: put the Gmail API first, IMAP and SMTP with an Ortie token second. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `1e627341`: build: follow io-pimdir, whose index gives a hostile item up. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-Use the Gmail API with an OAuth 2.0 token from [Ortie](https://github.com/pimalaya/ortie)'s Google account.
-gmail.auth.token.command = ["ortie", "token", "show", "-a", "google"]
-```
-
-Or IMAP and SMTP, with an [app password](https://myaccount.google.com/apppasswords) or the same Ortie token over `xoauth2` (in place of `plain`, as for Outlook below). Special mailboxes live under `[Gmail]/`, so alias them.
-
-```toml
-[accounts.gmail-imap]
-
-# imap.sasl.xoauth2.username = "example@gmail.com"
-# imap.sasl.xoauth2.token.command = ["ortie", "token", "show", "-a", "google"]
-# smtp.sasl.xoauth2.username = "example@gmail.com"
-# smtp.sasl.xoauth2.token.command = ["ortie", "token", "show", "-a", "google"]
+source = "git+https://github.com/pimalaya/ical?branch=master#bf3b89ad5d0e56772aacb75f304a7a9c4b590b79"
+source = "git+https://github.com/pimalaya/io-jmap?branch=master#4fa4f4e23ec3608a25d03d1488a703b221e8cdc8"
+source = "git+https://github.com/pimalaya/io-maildir?branch=master#de0ee3606fa61630e5925734454c52277e017b6f"
+source = "git+https://github.com/pimalaya/io-mbox?branch=master#8cab3544a9ab2524862b6729eb7337d42a303eba"
+source = "git+https://github.com/pimalaya/io-pim-backends?branch=master#c187c388d1ac413a2e88e1266ae9c576f69bbc09"
+source = "git+https://github.com/pimalaya/io-pimdir?branch=master#335cc1a69a3fb73528c62a9b7eaf7f9326f34c8c"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-Use an [app password](https://myaccount.google.com/apppasswords) for IMAP and SMTP, or an OAuth 2.0 token from [Ortie](https://github.com/pimalaya/ortie) for the Gmail API, replacing both blocks. Special mailboxes live under `[Gmail]/`, so alias them.
-# gmail.auth.token.command = ["ortie", "token", "show", "-a", "gmail"]
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "87c99e9e61b28da43ab66a0c676ba4678b3060cd4ba6690e6295f5e0085b6496"
+source = "git+https://github.com/pimalaya/io-jmap?branch=master#7e92390910ea5f386f48f6b2342563e10756ec6e"
+source = "git+https://github.com/pimalaya/io-maildir?branch=master#da410f30f5742d1ea76eb4443ccf105385837c7f"
+source = "git+https://github.com/pimalaya/io-mbox?branch=master#2d71988abd265db50f4f02a8ec7b503c6df0d1d1"
+source = "git+https://github.com/pimalaya/io-pim-backends?branch=master#54b2bcb4a81c92846d7b1d23f1f1d7b8570ac53c"
+source = "git+https://github.com/pimalaya/io-pimdir?branch=master#a2340967e823d3ca7caf1b2c0a22814f646afffa"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4a408ddc` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `1e627341` are properly handled with clean fallback behavior.

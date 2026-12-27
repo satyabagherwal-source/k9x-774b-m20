@@ -845,8 +845,8 @@
     "sourceUrl": "https://huggingface.co/openai/whisper-large-v3",
     "sourceVersion": "hf-openai-whisper-large-v3",
     "license": "Open-Source",
-    "contentHash": "545d4638d3e7283d9fe798d38330a4ea5bc10fc5d1b666a85d9fe44151a3053e",
-    "lastHarvestedAt": "2026-12-24T06:29:36.270Z",
+    "contentHash": "079742c9d4bceb9d9a355ea8e879f5cec4d274d028e439a1620dbcb42ff94bef",
+    "lastHarvestedAt": "2026-12-27T03:00:59.038Z",
     "learningId": "learn-huggingface-openai-whisper-large-v3"
   },
   "hf-black-forest-labs-flux.1-schnell": {
@@ -4743,10 +4743,10 @@
     "repository": "pimalaya/himalaya",
     "platform": "github",
     "sourceUrl": "https://github.com/pimalaya/himalaya",
-    "sourceVersion": "4a408ddc",
+    "sourceVersion": "1e627341",
     "license": "Apache-2.0",
-    "contentHash": "08f98ab034f09724504e693b19e29360c20457d283295bee8ec63a365b226f60",
-    "lastHarvestedAt": "2026-11-29T01:24:31.094Z",
+    "contentHash": "f77580f31c929fbea78bcbbed6d85fc9126d917611f9927ae4ea31fe727c7f5a",
+    "lastHarvestedAt": "2026-12-27T03:01:01.088Z",
     "learningId": "learn-github-pimalaya-himalaya"
   },
   "shopify-react-native-skia": {
@@ -5203,10 +5203,10 @@
     "repository": "wix/react-native-ui-lib",
     "platform": "github",
     "sourceUrl": "https://github.com/wix/react-native-ui-lib",
-    "sourceVersion": "d9ab2e6a",
+    "sourceVersion": "2b621ee5",
     "license": "MIT",
-    "contentHash": "82caa8d02f548514222563787a2f967029d4e2139b5a930cc1e6977a600a2240",
-    "lastHarvestedAt": "2026-11-14T08:44:03.209Z",
+    "contentHash": "aee4b5331fe7185912f30ed95dd9533431db7057c5bb3ba5c7db45f6733373b0",
+    "lastHarvestedAt": "2026-12-27T03:01:06.068Z",
     "learningId": "learn-github-wix-react-native-ui-lib"
   },
   "goss-org-goss": {
@@ -15563,10 +15563,10 @@
     "repository": "authelia/authelia",
     "platform": "github",
     "sourceUrl": "https://github.com/authelia/authelia",
-    "sourceVersion": "2e6726c6",
+    "sourceVersion": "7ef45796",
     "license": "Apache-2.0",
-    "contentHash": "fada076d9ab153c64651d5466603b5b88b6295dd89b0f98821953729fa471423",
-    "lastHarvestedAt": "2026-12-26T18:55:38.500Z",
+    "contentHash": "c0a5ad6a00c95f4f885b684adefb35615b317cf9dff24fa42cfda461f9822755",
+    "lastHarvestedAt": "2026-12-27T03:01:13.310Z",
     "learningId": "learn-github-authelia-authelia"
   },
   "hf-ista-daslab-nemochonk-nano-95b-a7b-preview-gsq-rco-gguf": {

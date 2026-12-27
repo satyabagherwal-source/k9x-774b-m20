@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-27T02:46:48.575Z",
+  "last_updated": "2026-12-27T03:02:14.472Z",
   "total_verified_learnings": 9427,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 41466,
+  "total_items": 41477,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113954,10 +113954,10 @@
       "relative_path": "08_VERIFICATION/pimalaya-himalaya-verification-protocol-empirical-defect-shield-for-pimalaya-him.md",
       "title": "Verification Protocol: Empirical Defect Shield for pimalaya/himalaya",
       "repository": "pimalaya/himalaya",
-      "source_version": "4a408ddc",
-      "content_hash": "ca8ad16be895e2e195233c778081dc763852bb6500361cdbc50a932fcf023956",
+      "source_version": "1e627341",
+      "content_hash": "04fde63c58cca838bab3e6d4eb2f308f7152ce5fac2d958d1bfe26a159f4b2d6",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T01:24:31.800Z"
+      "persisted_at": "2026-12-27T03:01:02.296Z"
     },
     "candidate_directive-report-zero-progress-for-zero-height-android-keyboards-1731": {
       "item_id": "candidate_directive-report-zero-progress-for-zero-height-android-keyboards-1731",
@@ -114015,9 +114015,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for pimalaya-himalaya-learnings",
       "repository": "pimalaya-himalaya-learnings",
       "source_version": "HEAD",
-      "content_hash": "a390051ca985fb8a709d16ef5673267a4463733b724186f79866727b454a07c2",
+      "content_hash": "8f4dd0c5a9cff348efc44847151f4f1b873c0d07d69c651262880b7b594be122",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T01:24:41.626Z"
+      "persisted_at": "2026-12-27T03:01:34.691Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-inclusionai-ming-image-0-1-design-learnings-c": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-inclusionai-ming-image-0-1-design-learnings-c",
@@ -224573,7 +224573,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/openai/whisper-large-v3",
       "source_version": "hf-openai-whisper-large-v3",
-      "content_hash": "545d4638d3e7283d9fe798d38330a4ea5bc10fc5d1b666a85d9fe44151a3053e",
+      "content_hash": "079742c9d4bceb9d9a355ea8e879f5cec4d274d028e439a1620dbcb42ff94bef",
       "dossier_path": "07_PROJECT_LEARNING/hf-openai-whisper-large-v3-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-openai-whisper-large-v3-learnings.md",
       "promoted_rules": [
@@ -224608,7 +224608,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-24T06:29:35.752Z",
+      "verified_at": "2026-12-27T03:00:58.542Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -237623,14 +237623,19 @@
       "slug": "wix-react-native-ui-lib",
       "platform": "github",
       "source_url": "https://github.com/wix/react-native-ui-lib",
-      "source_version": "d9ab2e6a",
-      "content_hash": "82caa8d02f548514222563787a2f967029d4e2139b5a930cc1e6977a600a2240",
+      "source_version": "2b621ee5",
+      "content_hash": "aee4b5331fe7185912f30ed95dd9533431db7057c5bb3ba5c7db45f6733373b0",
       "dossier_path": "07_PROJECT_LEARNING/wix-react-native-ui-lib-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/wix-react-native-ui-lib-learnings.md",
       "promoted_rules": [
         {
           "number": 8471,
           "title": "View, FloatingButton, Toast - keep content clear of the iOS 26 bottom tab bar",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16108,
+          "title": "replace StyleSheet.absoluteFillObject, removed in React Native 0.85",
           "status": "PROMOTED_AND_VERIFIED"
         }
       ],
@@ -237639,7 +237644,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-14T08:44:02.971Z",
+      "verified_at": "2026-12-27T03:01:05.636Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -237693,10 +237698,10 @@
       "relative_path": "08_VERIFICATION/wix-react-native-ui-lib-verification-protocol-empirical-defect-shield-for-wix-re.md",
       "title": "Verification Protocol: Empirical Defect Shield for wix/react-native-ui-lib",
       "repository": "wix/react-native-ui-lib",
-      "source_version": "d9ab2e6a",
-      "content_hash": "32347c72756d9b2a05e06ec48ecdd0d9519fad99b55fab8729571c520705b92e",
+      "source_version": "2b621ee5",
+      "content_hash": "94a7aa11106a65639166a864802a74e250e804063fb78d1d9aba5bcc30fd3947",
       "domain_letter": "K",
-      "persisted_at": "2026-11-14T08:44:03.604Z"
+      "persisted_at": "2026-12-27T03:01:07.240Z"
     },
     "learn-huggingface-baai-bge-reranker-v2-m3": {
       "learning_id": "learn-huggingface-baai-bge-reranker-v2-m3",
@@ -238064,9 +238069,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for wix-react-native-ui-lib-learnings",
       "repository": "wix-react-native-ui-lib-learnings",
       "source_version": "HEAD",
-      "content_hash": "f78a261294cfa74b8a109274db40f5fc57d8278cc6b2e917319889b544eac36a",
+      "content_hash": "a664642c0e510761acc72b41c0d162a9244a0f443f4cd4e941b9532d742c1890",
       "domain_letter": "K",
-      "persisted_at": "2026-11-14T08:54:38.575Z"
+      "persisted_at": "2026-12-27T03:02:14.472Z"
     },
     "learn-huggingface-jonatasgrosman-wav2vec2-large-xlsr-53-japanese": {
       "learning_id": "learn-huggingface-jonatasgrosman-wav2vec2-large-xlsr-53-japanese",
@@ -267717,8 +267722,8 @@
       "slug": "pimalaya-himalaya",
       "platform": "github",
       "source_url": "https://github.com/pimalaya/himalaya",
-      "source_version": "4a408ddc",
-      "content_hash": "08f98ab034f09724504e693b19e29360c20457d283295bee8ec63a365b226f60",
+      "source_version": "1e627341",
+      "content_hash": "f77580f31c929fbea78bcbbed6d85fc9126d917611f9927ae4ea31fe727c7f5a",
       "dossier_path": "07_PROJECT_LEARNING/pimalaya-himalaya-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/pimalaya-himalaya-learnings.md",
       "promoted_rules": [
@@ -267781,6 +267786,11 @@
           "number": 11186,
           "title": "put the Gmail API first, IMAP and SMTP with an Ortie token second",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16107,
+          "title": "follow io-pimdir, whose index gives a hostile item up",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -267788,7 +267798,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-29T01:24:30.816Z",
+      "verified_at": "2026-12-27T03:01:00.645Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -318749,9 +318759,9 @@
       "title": "Research & Knowledge Intelligence: openai/whisper-large-v3 Core Invariants",
       "repository": "openai/whisper-large-v3",
       "source_version": "hf-openai-whisper-large-v3",
-      "content_hash": "f907efed38ab431a8c72f813b95181ec5c1127c7a2e3d04561dd1106376d21ab",
+      "content_hash": "93e5a14ca876b7637402dca5bdce5ebcb66ac085faa12377a668884a225f7294",
       "domain_letter": "D",
-      "persisted_at": "2026-12-24T06:29:36.639Z"
+      "persisted_at": "2026-12-27T03:00:59.459Z"
     },
     "rule-9275": {
       "learning_id": "rule-9275",
@@ -318787,9 +318797,9 @@
       "title": "Research & Knowledge Intelligence: hf-openai-whisper-large-v3-learnings Core Invariants",
       "repository": "hf-openai-whisper-large-v3-learnings",
       "source_version": "HEAD",
-      "content_hash": "f8d3202c2dee740aeadd650d3d6e77888a0859e61c83d3fc494c41ce5a15b131",
+      "content_hash": "b312d7a97d95d3f46b334a56018e4d12f05c3caf566272ea7fd146fd221e077a",
       "domain_letter": "D",
-      "persisted_at": "2026-12-24T06:29:48.325Z"
+      "persisted_at": "2026-12-27T03:01:35.481Z"
     },
     "candidate_directive-deps-update-dependency-trufflesecurity-trufflehog-to-v3-99-9": {
       "item_id": "candidate_directive-deps-update-dependency-trufflesecurity-trufflehog-to-v3-99-9",
@@ -579687,8 +579697,8 @@
       "slug": "authelia-authelia",
       "platform": "github",
       "source_url": "https://github.com/authelia/authelia",
-      "source_version": "2e6726c6",
-      "content_hash": "fada076d9ab153c64651d5466603b5b88b6295dd89b0f98821953729fa471423",
+      "source_version": "7ef45796",
+      "content_hash": "c0a5ad6a00c95f4f885b684adefb35615b317cf9dff24fa42cfda461f9822755",
       "dossier_path": "07_PROJECT_LEARNING/authelia-authelia-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/authelia-authelia-learnings.md",
       "promoted_rules": [
@@ -579701,6 +579711,11 @@
           "number": 16079,
           "title": "build(deps): update dependency i18next to v27.2.17",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16109,
+          "title": "build(deps): update module github.com/jackc/pgx/v5 to v5.14.1",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -579708,7 +579723,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-26T18:55:37.906Z",
+      "verified_at": "2026-12-27T03:01:12.880Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -579750,10 +579765,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-authelia-authelia-technical-construction-intelligence-authelia-authelia-core-inv.md",
       "title": "Technical Construction Intelligence: authelia/authelia Core Invariants",
       "repository": "authelia/authelia",
-      "source_version": "2e6726c6",
-      "content_hash": "c69f2a0585fa433068b722b2c097fcc4b0f15efe2a71ec51b2b4b3bc4c110cf5",
+      "source_version": "7ef45796",
+      "content_hash": "cd14e2362651b09f5af22cab0c05a121723203d749aaafeacf6f32fed434f0fd",
       "domain_letter": "H",
-      "persisted_at": "2026-12-26T18:55:39.548Z"
+      "persisted_at": "2026-12-27T03:01:14.100Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-authelia-authelia": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-authelia-authelia",
@@ -579762,10 +579777,10 @@
       "relative_path": "08_VERIFICATION/authelia-authelia-verification-protocol-empirical-defect-shield-for-authelia-aut.md",
       "title": "Verification Protocol: Empirical Defect Shield for authelia/authelia",
       "repository": "authelia/authelia",
-      "source_version": "2e6726c6",
-      "content_hash": "3325687677014ca7648be1f80a6c7f8cf167b7359887fe29b1f50d608402e79f",
+      "source_version": "7ef45796",
+      "content_hash": "9a46e581821d90ae73d3be0cec23507d0d15ab38fbdb84de5fc66c6dac7742dd",
       "domain_letter": "K",
-      "persisted_at": "2026-12-26T18:55:39.993Z"
+      "persisted_at": "2026-12-27T03:01:14.503Z"
     },
     "rule-15990": {
       "learning_id": "rule-15990",
@@ -584312,6 +584327,144 @@
       "content_hash": "6cd16d366c18e9f4462b217f306406f5d11fb50491ec2660629f98fe170124b5",
       "domain_letter": "D",
       "persisted_at": "2026-12-27T02:46:47.375Z"
+    },
+    "rule-16107": {
+      "learning_id": "rule-16107",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16107,
+      "title": "follow io-pimdir, whose index gives a hostile item up",
+      "source_url": "https://github.com/pimalaya/himalaya",
+      "source_version": "1e627341",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-27T03:01:00.645Z"
+    },
+    "candidate_directive-follow-io-pimdir-whose-index-gives-a-hostile-item-up": {
+      "item_id": "candidate_directive-follow-io-pimdir-whose-index-gives-a-hostile-item-up",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-H8SJ-follow-io-pimdir-whose-index-gives-a-hostile-item-up.md",
+      "title": "follow io-pimdir, whose index gives a hostile item up",
+      "repository": "pimalaya/himalaya",
+      "source_version": "1e627341",
+      "content_hash": "4cad5507a25ee7d6d9c44776c1710db69ca6516b37532c39d16a7de80cabbac6",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-27T03:01:01.508Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-pimalaya-himalaya-core-invariants": {
+      "item_id": "domain_intelligence-research-knowledge-intelligence-pimalaya-himalaya-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-pimalaya-himalaya-research-knowledge-intelligence-pimalaya-himalaya-core-invaria.md",
+      "title": "Research & Knowledge Intelligence: pimalaya/himalaya Core Invariants",
+      "repository": "pimalaya/himalaya",
+      "source_version": "1e627341",
+      "content_hash": "50fe353caa207a5f957cc51d4270c62e062a76640847a462d00b1cbe47f2d29a",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-27T03:01:01.895Z"
+    },
+    "rule-16108": {
+      "learning_id": "rule-16108",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16108,
+      "title": "replace StyleSheet.absoluteFillObject, removed in React Native 0.85",
+      "source_url": "https://github.com/wix/react-native-ui-lib",
+      "source_version": "2b621ee5",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-27T03:01:05.636Z"
+    },
+    "candidate_directive-replace-stylesheet-absolutefillobject-removed-in-react-native-0-85": {
+      "item_id": "candidate_directive-replace-stylesheet-absolutefillobject-removed-in-react-native-0-85",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ISG9-replace-stylesheet-absolutefillobject-removed-in-react-native-0-85.md",
+      "title": "replace StyleSheet.absoluteFillObject, removed in React Native 0.85",
+      "repository": "wix-react-native-ui-lib-learnings",
+      "source_version": "HEAD",
+      "content_hash": "688c0ed5b6db07548c51090587d716b74d4e8414349300331cb4becac8af0003",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-27T03:02:13.642Z"
+    },
+    "domain_intelligence-architecture-intelligence-wix-react-native-ui-lib-core-invariants": {
+      "item_id": "domain_intelligence-architecture-intelligence-wix-react-native-ui-lib-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-wix-react-native-ui-lib-architecture-intelligence-wix-react-native-ui-lib-core-i.md",
+      "title": "Architecture Intelligence: wix/react-native-ui-lib Core Invariants",
+      "repository": "wix/react-native-ui-lib",
+      "source_version": "2b621ee5",
+      "content_hash": "e4ebaf66408a56b21738e6899fc22bb4df1bfe08f66d40d7c02abfccb3da992a",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-27T03:01:06.851Z"
+    },
+    "rule-16109": {
+      "learning_id": "rule-16109",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16109,
+      "title": "build(deps): update module github.com/jackc/pgx/v5 to v5.14.1",
+      "source_url": "https://github.com/authelia/authelia",
+      "source_version": "7ef45796",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-27T03:01:12.880Z"
+    },
+    "candidate_directive-build-deps-update-module-github-com-jackc-pgx-v5-to-v5-14-1": {
+      "item_id": "candidate_directive-build-deps-update-module-github-com-jackc-pgx-v5-to-v5-14-1",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-HI7R-build-deps-update-module-github-com-jackc-pgx-v5-to-v5-14-1.md",
+      "title": "build(deps): update module github.com/jackc/pgx/v5 to v5.14.1",
+      "repository": "authelia/authelia",
+      "source_version": "7ef45796",
+      "content_hash": "4612d7add4584f18f26beb9c20b8a5423ea5ea2abfb2aa6bbcff6ae7655caa98",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-27T03:01:13.721Z"
+    },
+    "candidate_directive-build-follow-io-pimdir-whose-index-gives-a-hostile-item-up": {
+      "item_id": "candidate_directive-build-follow-io-pimdir-whose-index-gives-a-hostile-item-up",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-HXUP-build-follow-io-pimdir-whose-index-gives-a-hostile-item-up.md",
+      "title": "build: follow io-pimdir, whose index gives a hostile item up",
+      "repository": "pimalaya-himalaya-learnings",
+      "source_version": "HEAD",
+      "content_hash": "994a01ad378922b6e5c82c2c6e3f25525b5b5efb8c7e9a22f3b0f03c2c8acc75",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-27T03:01:33.986Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-pimalaya-himalaya-learnings-core-invariants": {
+      "item_id": "domain_intelligence-research-knowledge-intelligence-pimalaya-himalaya-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-pimalaya-himalaya-learnings-research-knowledge-intelligence-pimalaya-himalaya-le.md",
+      "title": "Research & Knowledge Intelligence: pimalaya-himalaya-learnings Core Invariants",
+      "repository": "pimalaya-himalaya-learnings",
+      "source_version": "HEAD",
+      "content_hash": "935447789cc7a528178b9b8005017235c53a4279b37863fc08b1a3448e2107bf",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-27T03:01:34.352Z"
+    },
+    "domain_intelligence-architecture-intelligence-wix-react-native-ui-lib-learnings-core-invariants": {
+      "item_id": "domain_intelligence-architecture-intelligence-wix-react-native-ui-lib-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-wix-react-native-ui-lib-learnings-architecture-intelligence-wix-react-native-ui-.md",
+      "title": "Architecture Intelligence: wix-react-native-ui-lib-learnings Core Invariants",
+      "repository": "wix-react-native-ui-lib-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a2a948b0b0e0e7f632645c1c75628da6e64e231f85032208f92812ce7628d54b",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-27T03:02:14.078Z"
     }
   },
   "ai-builder-brain": {

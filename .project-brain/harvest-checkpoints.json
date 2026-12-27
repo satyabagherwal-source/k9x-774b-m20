@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-27T02:46:01.666Z",
+  "last_updated": "2026-12-27T03:01:13.322Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1085,14 +1085,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-openai-whisper-large-v3",
-      "content_hash": "545d4638d3e7283d9fe798d38330a4ea5bc10fc5d1b666a85d9fe44151a3053e",
-      "verified_at": "2026-12-24T06:29:36.278Z",
+      "content_hash": "079742c9d4bceb9d9a355ea8e879f5cec4d274d028e439a1620dbcb42ff94bef",
+      "verified_at": "2026-12-27T03:00:59.049Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-24T06:29:36.278Z"
+      "last_updated": "2026-12-27T03:00:59.049Z"
     },
     "black-forest-labs/FLUX.1-schnell": {
       "repository": "black-forest-labs/FLUX.1-schnell",
@@ -7236,14 +7236,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-pimalaya-himalaya",
-      "content_hash": "08f98ab034f09724504e693b19e29360c20457d283295bee8ec63a365b226f60",
-      "verified_at": "2026-11-29T01:24:31.103Z",
+      "content_hash": "f77580f31c929fbea78bcbbed6d85fc9126d917611f9927ae4ea31fe727c7f5a",
+      "verified_at": "2026-12-27T03:01:01.098Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-29T01:24:31.103Z"
+      "last_updated": "2026-12-27T03:01:01.098Z"
     },
     "wcandillon/react-native-skia": {
       "repository": "wcandillon/react-native-skia",
@@ -7926,14 +7926,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-wix-react-native-ui-lib",
-      "content_hash": "82caa8d02f548514222563787a2f967029d4e2139b5a930cc1e6977a600a2240",
-      "verified_at": "2026-11-14T08:44:03.218Z",
+      "content_hash": "aee4b5331fe7185912f30ed95dd9533431db7057c5bb3ba5c7db45f6733373b0",
+      "verified_at": "2026-12-27T03:01:06.078Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-14T08:44:03.218Z"
+      "last_updated": "2026-12-27T03:01:06.078Z"
     },
     "goss-org/goss": {
       "repository": "goss-org/goss",
@@ -23556,14 +23556,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-authelia-authelia",
-      "content_hash": "fada076d9ab153c64651d5466603b5b88b6295dd89b0f98821953729fa471423",
-      "verified_at": "2026-12-26T18:55:38.513Z",
+      "content_hash": "c0a5ad6a00c95f4f885b684adefb35615b317cf9dff24fa42cfda461f9822755",
+      "verified_at": "2026-12-27T03:01:13.322Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-26T18:55:38.513Z"
+      "last_updated": "2026-12-27T03:01:13.322Z"
     },
     "ISTA-DASLab/NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-GGUF": {
       "repository": "ISTA-DASLab/NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-GGUF",

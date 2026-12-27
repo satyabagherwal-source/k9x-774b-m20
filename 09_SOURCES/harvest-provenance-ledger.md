@@ -22143,3 +22143,8 @@ Every entry in this ledger must capture:
 | `learn-huggingface-nvidia-nvidia-nemotron-labs-dory2-0-4b-bf16` | `https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16` | `hf-nvidia-` | Multi-dimensional audit evidence | 2026-12-27T02:45:46.825Z |
 | `learn-github-materializeinc-materialize` | `https://github.com/MaterializeInc/materialize` | `ef5b940d` | Multi-dimensional audit evidence | 2026-12-27T02:46:01.657Z |
 | `learn-dom-d-41fd5fa9` | `project://hf-nvidia-nvidia-nemotron-labs-dory2.0-4b-bf16` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-nvidia-nvidia-nemotron-labs-dory2.0-4b-bf16-learnings.md` | 2026-12-27T02:46:38.543Z |
+| `learn-huggingface-openai-whisper-large-v3` | `https://huggingface.co/openai/whisper-large-v3` | `hf-openai-` | Multi-dimensional audit evidence | 2026-12-27T03:00:59.038Z |
+| `learn-github-pimalaya-himalaya` | `https://github.com/pimalaya/himalaya` | `1e627341` | Multi-dimensional audit evidence | 2026-12-27T03:01:01.088Z |
+| `learn-github-wix-react-native-ui-lib` | `https://github.com/wix/react-native-ui-lib` | `2b621ee5` | Multi-dimensional audit evidence | 2026-12-27T03:01:06.068Z |
+| `learn-github-authelia-authelia` | `https://github.com/authelia/authelia` | `7ef45796` | Multi-dimensional audit evidence | 2026-12-27T03:01:13.310Z |
+| `learn-dom-h-c7664336` | `project://wix-react-native-ui-lib` | `2b621ee5` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/wix-react-native-ui-lib-learnings.md` | 2026-12-27T03:02:12.364Z |

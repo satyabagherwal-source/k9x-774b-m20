@@ -22110,3 +22110,8 @@
 | `CYCLE-20261227-XN0K` | `2026-12-27T02:45:46.820Z` | `nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nvidia-nvidia-nemotron-labs-dory2.0-4b-bf16-learnings.md` | Yes (`1fccaf89...`) |
 | `CYCLE-20261227-XYGK` | `2026-12-27T02:46:01.652Z` | `MaterializeInc/materialize` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16106` | Yes (`d5b6abc4...`) |
 | `CYCLE-2026-12-27-PROJ-EVOLVE` | `2026-12-27T02:46:38.543Z` | `hf-nvidia-nvidia-nemotron-labs-dory2.0-4b-bf16` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-41FD5FA9` [Domain D] | Yes (`9f6950ff...`) |
+| `CYCLE-20261227-H6VR` | `2026-12-27T03:00:59.031Z` | `openai/whisper-large-v3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-openai-whisper-large-v3-learnings.md` | Yes (`079742c9...`) |
+| `CYCLE-20261227-H8GO` | `2026-12-27T03:01:01.080Z` | `pimalaya/himalaya` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16107` | Yes (`f77580f3...`) |
+| `CYCLE-20261227-HCB0` | `2026-12-27T03:01:06.060Z` | `wix/react-native-ui-lib` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16108` | Yes (`aee4b533...`) |
+| `CYCLE-20261227-HHW7` | `2026-12-27T03:01:13.303Z` | `authelia/authelia` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16109` | Yes (`c0a5ad6a...`) |
+| `CYCLE-2026-12-27-PROJ-EVOLVE` | `2026-12-27T03:02:12.364Z` | `wix-react-native-ui-lib` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-C7664336` [Domain H] | Yes (`9e133e68...`) |

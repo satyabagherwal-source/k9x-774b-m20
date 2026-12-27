@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-27T02:46:47.793Z",
-  "total_records": 4874,
+  "last_updated": "2026-12-27T03:02:14.078Z",
+  "total_records": 4879,
   "domains": {
     "A": {
       "total": 62,
@@ -151,7 +151,7 @@
       ]
     },
     "D": {
-      "total": 1563,
+      "total": 1565,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1715,7 +1715,9 @@
         "DOM-D-8045AACC",
         "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-bf16-core",
         "DOM-D-41FD5FA9",
-        "domain_intelligence-research-knowledge-intelligence-hf-nvidia-nvidia-nemotron-labs-dory2-0-4b-bf16-l"
+        "domain_intelligence-research-knowledge-intelligence-hf-nvidia-nvidia-nemotron-labs-dory2-0-4b-bf16-l",
+        "domain_intelligence-research-knowledge-intelligence-pimalaya-himalaya-core-invariants",
+        "domain_intelligence-research-knowledge-intelligence-pimalaya-himalaya-learnings-core-invariants"
       ]
     },
     "E": {
@@ -1972,7 +1974,7 @@
       ]
     },
     "G": {
-      "total": 716,
+      "total": 718,
       "record_ids": [
         "DOM-G-D1C40B63",
         "domain_intelligence-architecture-intelligence-zulip-zulip-learnings-core-invariants",
@@ -2689,11 +2691,13 @@
         "domain_intelligence-architecture-intelligence-thebaselab-codeapp-core-invariants",
         "domain_intelligence-architecture-intelligence-thebaselab-codeapp-learnings-core-invariants",
         "domain_intelligence-architecture-intelligence-fjall-rs-fjall-core-invariants",
-        "domain_intelligence-architecture-intelligence-fjall-rs-fjall-learnings-core-invariants"
+        "domain_intelligence-architecture-intelligence-fjall-rs-fjall-learnings-core-invariants",
+        "domain_intelligence-architecture-intelligence-wix-react-native-ui-lib-core-invariants",
+        "domain_intelligence-architecture-intelligence-wix-react-native-ui-lib-learnings-core-invariants"
       ]
     },
     "H": {
-      "total": 1323,
+      "total": 1324,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -4017,7 +4021,8 @@
         "DOM-H-34A66BEE",
         "domain_intelligence-technical-construction-intelligence-runanywhereai-runanywhere-sdks-core-invarian",
         "DOM-H-D01602FA",
-        "domain_intelligence-technical-construction-intelligence-runanywhereai-runanywhere-sdks-learnings-cor"
+        "domain_intelligence-technical-construction-intelligence-runanywhereai-runanywhere-sdks-learnings-cor",
+        "DOM-H-C7664336"
       ]
     },
     "I": {
@@ -34672,8 +34677,8 @@
       "title": "Research & Knowledge Intelligence: openai/whisper-large-v3 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openai-whisper-large-v3-research-knowledge-intelligence-openai-whisper-large-.md",
       "repository": "openai/whisper-large-v3",
-      "content_hash": "f907efed38ab431a8c72f813b95181ec5c1127c7a2e3d04561dd1106376d21ab",
-      "created_at": "2026-12-24T06:29:36.639Z"
+      "content_hash": "93e5a14ca876b7637402dca5bdce5ebcb66ac085faa12377a668884a225f7294",
+      "created_at": "2026-12-27T03:00:59.459Z"
     },
     "DOM-D-30CF6F55": {
       "record_id": "DOM-D-30CF6F55",
@@ -34723,8 +34728,8 @@
       "title": "Research & Knowledge Intelligence: hf-openai-whisper-large-v3-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openai-whisper-large-v3-learnings-research-knowledge-intelligence-hf-openai-w.md",
       "repository": "hf-openai-whisper-large-v3-learnings",
-      "content_hash": "f8d3202c2dee740aeadd650d3d6e77888a0859e61c83d3fc494c41ce5a15b131",
-      "created_at": "2026-12-24T06:29:48.325Z"
+      "content_hash": "b312d7a97d95d3f46b334a56018e4d12f05c3caf566272ea7fd146fd221e077a",
+      "created_at": "2026-12-27T03:01:35.481Z"
     },
     "domain_intelligence-architecture-intelligence-trailbaseio-trailbase-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-trailbaseio-trailbase-core-invariants",
@@ -87661,8 +87666,8 @@
       "title": "Technical Construction Intelligence: authelia/authelia Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-authelia-authelia-technical-construction-intelligence-authelia-authelia-core-inv.md",
       "repository": "authelia/authelia",
-      "content_hash": "c69f2a0585fa433068b722b2c097fcc4b0f15efe2a71ec51b2b4b3bc4c110cf5",
-      "created_at": "2026-12-26T18:55:39.548Z"
+      "content_hash": "cd14e2362651b09f5af22cab0c05a121723203d749aaafeacf6f32fed434f0fd",
+      "created_at": "2026-12-27T03:01:14.100Z"
     },
     "domain_intelligence-technical-construction-intelligence-authelia-authelia-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-authelia-authelia-learnings-core-invariants",
@@ -88775,6 +88780,84 @@
       "repository": "hf-nvidia-nvidia-nemotron-labs-dory2.0-4b-bf16-learnings",
       "content_hash": "a63eca6e7570b92d45dfb7bcaaef0e57037d6f8c661c0548a921838e89071c46",
       "created_at": "2026-12-27T02:46:39.289Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-pimalaya-himalaya-core-invariants": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-pimalaya-himalaya-core-invariants",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: pimalaya/himalaya Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-pimalaya-himalaya-research-knowledge-intelligence-pimalaya-himalaya-core-invaria.md",
+      "repository": "pimalaya/himalaya",
+      "content_hash": "50fe353caa207a5f957cc51d4270c62e062a76640847a462d00b1cbe47f2d29a",
+      "created_at": "2026-12-27T03:01:01.895Z"
+    },
+    "domain_intelligence-architecture-intelligence-wix-react-native-ui-lib-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-wix-react-native-ui-lib-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: wix/react-native-ui-lib Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-wix-react-native-ui-lib-architecture-intelligence-wix-react-native-ui-lib-core-i.md",
+      "repository": "wix/react-native-ui-lib",
+      "content_hash": "e4ebaf66408a56b21738e6899fc22bb4df1bfe08f66d40d7c02abfccb3da992a",
+      "created_at": "2026-12-27T03:01:06.851Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-pimalaya-himalaya-learnings-core-invariants": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-pimalaya-himalaya-learnings-core-invariants",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: pimalaya-himalaya-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-pimalaya-himalaya-learnings-research-knowledge-intelligence-pimalaya-himalaya-le.md",
+      "repository": "pimalaya-himalaya-learnings",
+      "content_hash": "935447789cc7a528178b9b8005017235c53a4279b37863fc08b1a3448e2107bf",
+      "created_at": "2026-12-27T03:01:34.352Z"
+    },
+    "DOM-H-C7664336": {
+      "record_id": "DOM-H-C7664336",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "H",
+          "id": "technical_construction",
+          "name": "Technical Construction Intelligence"
+        }
+      ],
+      "title": "replace StyleSheet.absoluteFillObject, removed in React Native 0.85",
+      "content": "When implementing operations in `demo/src/screens/componentScreens/TabControllerScreen/tab1.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in wix/react-native-ui-lib. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "9e133e6866dd0eef533aeb09ac85dd59cb5cd45c2ecf9d11af91699cc78e77b3",
+      "summary": "Prevents defects observed in production commit `2b621ee5`: replace StyleSheet.absoluteFillObject, removed in React Native 0.85. Unvalidated  -> When implementing operations in `demo/src/screens/componentScreens/TabControllerScreen/tab1.tsx`, engineers MUST enforce rigorous boundary v",
+      "provenance": {
+        "source_uri": "project://wix-react-native-ui-lib/wix-react-native-ui-lib-learnings.md",
+        "source_version": "2b621ee5",
+        "observed_at": "2026-12-27T03:01:04.100Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (wix-react-native-ui-lib)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of wix-react-native-ui-lib"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "H"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.7,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-27T03:02:12.301Z"
+    },
+    "domain_intelligence-architecture-intelligence-wix-react-native-ui-lib-learnings-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-wix-react-native-ui-lib-learnings-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: wix-react-native-ui-lib-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-wix-react-native-ui-lib-learnings-architecture-intelligence-wix-react-native-ui-.md",
+      "repository": "wix-react-native-ui-lib-learnings",
+      "content_hash": "a2a948b0b0e0e7f632645c1c75628da6e64e231f85032208f92812ce7628d54b",
+      "created_at": "2026-12-27T03:02:14.078Z"
     }
   }
 }
