@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-26T23:49:19.366Z",
+  "last_updated": "2026-12-27T00:05:24.388Z",
   "directives": [
     {
       "id": "CD-001",
@@ -187861,14 +187861,14 @@
       "domain_letter": "H"
     },
     {
-      "id": "CD-4OEU",
+      "id": "CD-7EAQ",
       "directive_title": "index): skip password-protected PDFs and unsupported security handlers",
       "source_repo": "zvec-ai-zvec-grep-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-4OEU-index-skip-password-protected-pdfs-and-unsupported-security-handlers.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-7EAQ-index-skip-password-protected-pdfs-and-unsupported-security-handlers.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-12-26",
+      "date_staged": "2026-12-27",
       "domain_letter": "D"
     },
     {
@@ -194321,6 +194321,46 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-1DC819-android-register-newarch-oldarch-as-kotl.md",
       "staged_date": "2026-12-26"
+    },
+    {
+      "id": "CD-76NW",
+      "directive_title": "stop claiming CI checks complexity in pre_pr_check.sh",
+      "source_repo": "doobidoo/mcp-memory-service",
+      "source_commit": "f0f32287",
+      "staged_file": "11_INBOX/candidate-directives/CD-76NW-stop-claiming-ci-checks-complexity-in-pre_pr_check-sh.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-27",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-178482",
+      "directive_title": "Forensic Learning Record (Deep Inspection): sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "hf-sentence-transformers-paraphrase-multilingual-minilm-l12-v2",
+      "domain_letter": "M",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-178482-forensic-learning-record-deep-inspection.md",
+      "staged_date": "2026-12-27"
+    },
+    {
+      "id": "CD-7BW8",
+      "directive_title": "scripts): stop claiming CI checks complexity in pre_pr_check.sh",
+      "source_repo": "doobidoo-mcp-memory-service-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-7BW8-scripts-stop-claiming-ci-checks-complexity-in-pre_pr_check-sh.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-27",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-7BE06F",
+      "directive_title": "index): skip password-protected PDFs and unsupported security handlers",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zvec-ai-zvec-grep",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-7BE06F-index-skip-password-protected-pdfs-and-u.md",
+      "staged_date": "2026-12-27"
     }
   ]
 }

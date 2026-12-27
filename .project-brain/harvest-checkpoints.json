@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-26T23:49:01.899Z",
+  "last_updated": "2026-12-27T00:05:14.030Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -890,14 +890,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-sentence-transformers-paraphrase-multilingual-minilm-l12-v2",
-      "content_hash": "821394acddd91116d2aa84cd209b5045557e9f866d6cffe7ed7367b935abee2d",
-      "verified_at": "2026-12-24T03:30:05.710Z",
+      "content_hash": "caa0af6fd9a5a0a35402b98666373397b6310053d44498f46ec217661cfcc8cc",
+      "verified_at": "2026-12-27T00:04:59.887Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-24T03:30:05.710Z"
+      "last_updated": "2026-12-27T00:04:59.887Z"
     },
     "google-bert/bert-base-uncased": {
       "repository": "google-bert/bert-base-uncased",
@@ -5061,14 +5061,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-doobidoo-mcp-memory-service",
-      "content_hash": "703a5f8a0ce2eb5e7c8a15c48581f081dc9e800dbe63bf4be1e211f8c8326d7a",
-      "verified_at": "2026-12-25T14:06:49.521Z",
+      "content_hash": "5cd3447ae6b40d1beeb48c86093829aa36507ac22884758c6fd169ec14d7720a",
+      "verified_at": "2026-12-27T00:05:14.029Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-25T14:06:49.521Z"
+      "last_updated": "2026-12-27T00:05:14.029Z"
     },
     "21st-dev/magic-mcp": {
       "repository": "21st-dev/magic-mcp",

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-26T23:49:19.904Z",
+  "last_updated": "2026-12-27T00:05:24.857Z",
   "total_records": 4871,
   "domains": {
     "A": {
@@ -13251,8 +13251,8 @@
       "title": "Research & Knowledge Intelligence: sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sentence-transformers-paraphrase-multilingual-minilm-l12-v2-research-knowledg.md",
       "repository": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
-      "content_hash": "3beb8c37aa6d1216d76d1dc104e4ceb290a46f3a03faecd66af9fe35edf0ffae",
-      "created_at": "2026-12-24T03:30:06.180Z"
+      "content_hash": "3fc8101b5fbbfa5ab2e9a2aa0cf4d69d36fd55aa7e345665891e152796615507",
+      "created_at": "2026-12-27T00:05:00.380Z"
     },
     "domain_intelligence-content-information-intelligence-temporalio-temporal-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-temporalio-temporal-core-invariants",
@@ -13275,11 +13275,11 @@
     "domain_intelligence-research-knowledge-intelligence-hf-sentence-transformers-paraphrase-multilingual": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-sentence-transformers-paraphrase-multilingual",
       "domain_letter": "D",
-      "title": "Research & Knowledge Intelligence: hf-sentence-transformers-paraphrase-multilingual-mpnet-base-v2-learnings Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sentence-transformers-paraphrase-multilingual-mpnet-base-v2-learnings-researc.md",
-      "repository": "hf-sentence-transformers-paraphrase-multilingual-mpnet-base-v2-learnings",
-      "content_hash": "ad97905798988bbea7b9f2e7f4fcdbc0c2f45bab7dc45ded5679fe300b569f8d",
-      "created_at": "2026-12-24T18:49:44.196Z"
+      "title": "Research & Knowledge Intelligence: hf-sentence-transformers-paraphrase-multilingual-minilm-l12-v2-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sentence-transformers-paraphrase-multilingual-minilm-l12-v2-learnings-researc.md",
+      "repository": "hf-sentence-transformers-paraphrase-multilingual-minilm-l12-v2-learnings",
+      "content_hash": "04e45fcf5da6d005c6fae20c6ec6dd521842b4f44f5039c2af5f4b6203f9fc32",
+      "created_at": "2026-12-27T00:05:19.791Z"
     },
     "domain_intelligence-content-information-intelligence-temporalio-temporal-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-temporalio-temporal-learnings-core-invariants",
@@ -15821,8 +15821,8 @@
       "title": "Technical Construction Intelligence: doobidoo/mcp-memory-service Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-doobidoo-mcp-memory-service-technical-construction-intelligence-doobidoo-mcp-mem.md",
       "repository": "doobidoo/mcp-memory-service",
-      "content_hash": "765046b7beab1f6896459adc5168e159feb76738d5ac4f0285d05c49e3633055",
-      "created_at": "2026-12-25T14:06:50.270Z"
+      "content_hash": "9c60d31bec91e6696d1dc22114cd3977551e878ebfa6bfa96909f33331990375",
+      "created_at": "2026-12-27T00:05:14.981Z"
     },
     "DOM-D-0BBA6E16": {
       "record_id": "DOM-D-0BBA6E16",
@@ -24537,8 +24537,8 @@
       "title": "Technical Construction Intelligence: doobidoo-mcp-memory-service-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-doobidoo-mcp-memory-service-learnings-technical-construction-intelligence-doobid.md",
       "repository": "doobidoo-mcp-memory-service-learnings",
-      "content_hash": "8c663f199c39460caf76b07016f08d6dbe6ebe1b77073833a9400f7c98048f79",
-      "created_at": "2026-12-25T14:07:31.240Z"
+      "content_hash": "3994f383d68be13d2af219903ff327498de859dd54a078b64c8093ee0a4eaa37",
+      "created_at": "2026-12-27T00:05:21.785Z"
     },
     "domain_intelligence-technical-construction-intelligence-lottie-react-native-lottie-react-native-core": {
       "record_id": "domain_intelligence-technical-construction-intelligence-lottie-react-native-lottie-react-native-core",
@@ -26042,8 +26042,8 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-zvec-ai-zvec-grep-learnings-research-knowledge-intelligence-zvec-ai-zvec-grep-le.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "3b26121fd53cc9f0b550d998527908a923aeb704d73ef06540bf171728d3aae6",
-      "created_at": "2026-12-26T23:35:18.272Z"
+      "content_hash": "8469da0acaca827ba1568d8cf6542911bcf4f80b618ea57a933e0c4fe4746bd4",
+      "created_at": "2026-12-27T00:05:24.857Z"
     },
     "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants",
